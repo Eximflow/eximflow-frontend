@@ -22,6 +22,10 @@ const HISTORY: Record<AutomationKey, [number, number, number, number, number]> =
   live_tracking: [19, 118, 102, 13, 76],
   collections: [6, 59, 49, 8, 0],
   purser: [9, 52, 38, 10, 0],
+  documentation_desk: [0, 0, 0, 0, 0],
+  logistics_desk: [0, 0, 0, 0, 0],
+  collections_desk: [0, 0, 0, 0, 0],
+  sales_desk: [0, 0, 0, 0, 0],
 };
 
 export function listAutomations(): AutomationRead[] {

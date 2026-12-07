@@ -15,6 +15,8 @@ const LOCATIONS = "kushalninjatech/eximflow-frontend#17";
 const TALLY = "kushalninjatech/eximflow-frontend#23";
 const SECURITY = "kushalninjatech/eximflow-frontend#24";
 const ONBOARDING = "kushalninjatech/eximflow-frontend#29";
+const DRIVES = "kushalninjatech/eximflow-frontend#151";
+const RESIDENCY = "kushalninjatech/eximflow-frontend#36";
 /** No frontend ticket owns the domain yet. */
 const UNTRACKED = "UNTRACKED";
 
@@ -103,6 +105,15 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   restore_master_entry: UNTRACKED,
   dismiss_getting_started: UNTRACKED,
   restore_getting_started: UNTRACKED,
+  // drives (connect, browse, update)
+  browse_drive: DRIVES,
+  connect_drive: DRIVES,
+  disconnect_drive: DRIVES,
+  list_drives: DRIVES,
+  update_drive: DRIVES,
+  // data residency
+  get_workspace_residency: RESIDENCY,
+  get_country_pack_residency: RESIDENCY,
   // FX-01 realised FX
   payments_realised_fx: UNTRACKED,
 };

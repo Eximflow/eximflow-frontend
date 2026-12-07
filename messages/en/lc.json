@@ -61,7 +61,10 @@
     "utilized": "Utilised",
     "expired": "Expired",
     "closed": "Closed",
-    "cancelled": "Cancelled"
+    "cancelled": "Cancelled",
+    "application_draft": "Application draft",
+    "applied": "Applied to the bank",
+    "issued": "Issued"
   },
   "countdown": {
     "latest_shipment": "Latest shipment",
@@ -328,7 +331,10 @@
       "utilized": "Mark utilised",
       "expired": "Mark expired",
       "closed": "Close",
-      "cancelled": "Cancel LC"
+      "cancelled": "Cancel LC",
+      "application_draft": "Mark application draft",
+      "applied": "Mark applied to the bank",
+      "issued": "Mark issued"
     },
     "reason": "Reason",
     "refusals": {

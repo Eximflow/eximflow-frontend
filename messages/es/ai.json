@@ -17,7 +17,9 @@
     "delete_data": "Eliminar datos",
     "confirm_memory": "Recordar un dato aprendido por la IA",
     "adopt_rule": "Añadir una regla de documentos sugerida",
-    "apply_record_change": "Actualizar un registro con lo que leyó la IA"
+    "apply_record_change": "Actualizar un registro con lo que leyó la IA",
+    "submit_lc_application": "Presentar una solicitud de carta de crédito al banco",
+    "save_to_drive": "Guardar documentos en tu unidad"
   },
   "recipientClasses": {
     "regular_forwarder": "Transitarios y socios logísticos",
@@ -26,7 +28,8 @@
     "bank": "Bancos",
     "government": "Sistemas del gobierno",
     "new_recipient": "Destinatarios nuevos",
-    "other": "Internos"
+    "other": "Internos",
+    "own_storage": "Tu propia unidad"
   },
   "levels": {
     "always_ask": "Preguntar siempre",
@@ -62,7 +65,10 @@
     "allowance_exhausted": "La asignación de acciones automáticas de este mes se agotó, así que queda pendiente de tu aprobación.",
     "untrusted_trigger": "Surgió de un mensaje o documento externo, así que una persona lo revisa primero.",
     "ai_free_text": "Redactado por la IA y no con tu propia plantilla, así que una persona lo lee primero.",
-    "no_gate": "Esto aún no puede ejecutarse solo: todavía no ha alcanzado ese nivel."
+    "no_gate": "Esto aún no puede ejecutarse solo: todavía no ha alcanzado ese nivel.",
+    "policy_daily_cap": "Alcanzó el límite de hoy para ejecutarse solo, así que lo revisa una persona.",
+    "workspace_daily_cap": "Tu espacio de trabajo alcanzó el límite de hoy para acciones automáticas, así que lo revisa una persona.",
+    "anomaly_hold": "Hoy se ejecutó solo mucho más de lo habitual, así que una persona revisa este primero."
   },
   "automations": {
     "title": "Automatizaciones",
@@ -122,7 +128,11 @@
     "freight_quotes": "Cotizaciones de flete",
     "live_tracking": "Seguimiento en vivo",
     "collections": "Cobranza",
-    "purser": "Purser"
+    "purser": "Purser",
+    "documentation_desk": "Puesto de documentación",
+    "logistics_desk": "Puesto de logística",
+    "collections_desk": "Puesto de cobranza",
+    "sales_desk": "Puesto de ventas"
   },
   "deskNames": {
     "documentation": "Puesto de documentación",

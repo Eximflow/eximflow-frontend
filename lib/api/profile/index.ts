@@ -30,6 +30,10 @@ const KIND_LABEL: Record<NotificationKind, string> = {
   ai_allowance: "AI allowances",
   expiry_reminder: "KYC files and registrations expiring",
   integration_failed: "Integrations that stopped working",
+  access_request: "Requests for access",
+  lead_received: "New leads",
+  automation_demoted: "Automations set back to always ask",
+  autonomy_digest: "Summary of what ran on its own",
 };
 
 function seedPrefs(): NotificationPreferences {
@@ -39,7 +43,8 @@ function seedPrefs(): NotificationPreferences {
     daily_digest: true,
     digest_hour: 8,
     email_available: true,
-    kinds: kinds.map((kind) => ({ kind, label: KIND_LABEL[kind], in_app: true, email: ["approval_waiting", "cutoff_near", "payment_overdue", "mention"].includes(kind) })),
+    push_available: false,
+    kinds: kinds.map((kind) => ({ kind, label: KIND_LABEL[kind], in_app: true, push: false, email: ["approval_waiting", "cutoff_near", "payment_overdue", "mention"].includes(kind) })),
   };
 }
 

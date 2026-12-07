@@ -475,6 +475,7 @@ export function uploadDocument(input: Omit<UploadDocumentInput, "file"> & { file
     const ship = input.shipment_id ? shipmentSpec(input.shipment_id) : undefined;
     if (input.shipment_id && !ship) throw mockError(422, "We couldn't find the shipment to link this document to.", { field: "shipment_id" });
     const doc: DocumentRead = {
+      signed: false,
       id,
       lineage_id: previous?.lineage_id ?? id,
       document_type_code: type,
@@ -911,6 +912,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
     const id = newId("document");
     const created = now();
     const doc: DocumentRead = {
+      signed: false,
       id,
       lineage_id: existingDoc?.lineage_id ?? id,
       document_type_code: req.type,
@@ -1856,6 +1858,7 @@ export function mergeSet(id: string): DocumentSet {
   const mergedId = newId("document");
   const at = now();
   state.docs.push({
+    signed: false,
     id: mergedId,
     lineage_id: mergedId,
     document_type_code: "OTHER",

@@ -61,7 +61,10 @@
     "utilized": "مستخدم",
     "expired": "منتهي الصلاحية",
     "closed": "مغلق",
-    "cancelled": "ملغى"
+    "cancelled": "ملغى",
+    "application_draft": "مسودة الطلب",
+    "applied": "قُدّم إلى البنك",
+    "issued": "صادر"
   },
   "countdown": {
     "latest_shipment": "آخر موعد للشحن",
@@ -328,7 +331,10 @@
       "utilized": "علّمه مستخدمًا",
       "expired": "علّمه منتهي الصلاحية",
       "closed": "أغلق",
-      "cancelled": "ألغِ الاعتماد"
+      "cancelled": "ألغِ الاعتماد",
+      "application_draft": "علّمه مسودة طلب",
+      "applied": "علّمه مقدّمًا إلى البنك",
+      "issued": "علّمه صادرًا"
     },
     "reason": "السبب",
     "refusals": {

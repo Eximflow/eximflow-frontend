@@ -42,7 +42,7 @@ export function LcRecord({ id }: { id: string }) {
   const move = useTransitionLetterOfCredit(id);
   const write = useLcWrite(lc);
   const [dialog, setDialog] = useState<"request" | "amend" | "link" | null>(null);
-  useBreadcrumb(lc ? `${lc.lc_number}` : null);
+  useBreadcrumb(lc ? (lc.lc_number ?? t("shared.notStated")) : null);
 
   const ended = lc ? isEnded(lc.status) : false;
   const ro = !canWrite;
@@ -101,8 +101,8 @@ export function LcRecord({ id }: { id: string }) {
         header={
           lc
             ? {
-                ref: lc.lc_number,
-                title: firstLine(lc.applicant) ?? lc.lc_number,
+                ref: lc.lc_number ?? t("shared.notStated"),
+                title: firstLine(lc.applicant) ?? lc.lc_number ?? t("shared.notStated"),
                 party: bankName(lc.issuing_bank) ? { name: bankName(lc.issuing_bank)!, role: t("register.columns.issuingBank") } : null,
                 status: <StatusText tone={LC_TONE[lc.status]}>{t(`status.${lc.status}`)}</StatusText>,
                 facts: [

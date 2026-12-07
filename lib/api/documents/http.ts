@@ -97,7 +97,7 @@ export const httpDocumentsApi: DocumentsApi = {
   exportGenerated: async (id, format) => (await raw(`/generated-documents/${enc(id)}/export`, { query: { format }, as: "blob" })).blob(),
   data: (id, opts = {}) => api.get("/documents/{document_id}/data", { path: { document_id: id }, signal: opts.signal }),
   updateData: (id, body, opts) => api.put("/documents/{document_id}/data", { path: { document_id: id }, body, ifMatch: opts.ifMatch }),
-  finalize: (id) => api.post("/documents/{document_id}/finalize", { path: { document_id: id } }),
+  finalize: (id) => api.post("/documents/{document_id}/finalize", { path: { document_id: id }, body: {} }),
   revise: (id, reason, opts = {}) => api.post("/documents/{document_id}/revise", { path: { document_id: id }, body: { reason }, idempotencyKey: opts.idempotencyKey }),
   versions: (id, opts = {}) => api.get("/documents/{document_id}/versions", { path: { document_id: id }, signal: opts.signal }),
   diff: (id, against, opts = {}) => api.get("/documents/{document_id}/diff", { path: { document_id: id }, query: { against: against ?? undefined }, signal: opts.signal }),

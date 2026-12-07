@@ -17,7 +17,9 @@
     "delete_data": "Supprimer des données",
     "confirm_memory": "Mémoriser un fait appris par l’IA",
     "adopt_rule": "Ajouter une règle documentaire suggérée",
-    "apply_record_change": "Mettre à jour un enregistrement avec ce que l’IA a lu"
+    "apply_record_change": "Mettre à jour un enregistrement avec ce que l’IA a lu",
+    "submit_lc_application": "Soumettre une demande de crédit documentaire à la banque",
+    "save_to_drive": "Enregistrer les documents dans votre espace de stockage"
   },
   "recipientClasses": {
     "regular_forwarder": "Transitaires et partenaires logistiques",
@@ -26,7 +28,8 @@
     "bank": "Banques",
     "government": "Systèmes officiels",
     "new_recipient": "Nouveaux destinataires",
-    "other": "Interne"
+    "other": "Interne",
+    "own_storage": "Votre propre espace de stockage"
   },
   "levels": {
     "always_ask": "Toujours demander",
@@ -62,7 +65,10 @@
     "allowance_exhausted": "L’allocation d’actions automatiques de ce mois est épuisée, cette action attend donc votre validation.",
     "untrusted_trigger": "Déclenché par un message ou un document externe, donc une personne le vérifie d’abord.",
     "ai_free_text": "Rédigé par l’IA plutôt qu’avec votre propre modèle, donc une personne le relit d’abord.",
-    "no_gate": "Cela ne peut pas encore s’exécuter seul : ce niveau n’est pas encore atteint."
+    "no_gate": "Cela ne peut pas encore s’exécuter seul : ce niveau n’est pas encore atteint.",
+    "policy_daily_cap": "Il a atteint la limite du jour pour s’exécuter seul, donc une personne le vérifie.",
+    "workspace_daily_cap": "Votre espace de travail a atteint la limite du jour pour les actions automatiques, donc une personne le vérifie.",
+    "anomaly_hold": "Beaucoup plus d’actions que d’habitude se sont exécutées seules aujourd’hui, donc une personne vérifie celle-ci d’abord."
   },
   "automations": {
     "title": "Automatisations",
@@ -122,7 +128,11 @@
     "freight_quotes": "Offres de fret",
     "live_tracking": "Suivi en direct",
     "collections": "Recouvrement",
-    "purser": "Purser"
+    "purser": "Purser",
+    "documentation_desk": "Poste documentation",
+    "logistics_desk": "Poste logistique",
+    "collections_desk": "Poste recouvrement",
+    "sales_desk": "Poste ventes"
   },
   "deskNames": {
     "documentation": "Poste documentation",

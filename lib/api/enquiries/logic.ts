@@ -196,7 +196,7 @@ export function lostTransition(reason: string, note?: string | null): Requiremen
   return { to: "lost", reason: n ? `${r}: ${n}` : r };
 }
 
-export const SOURCE_LABELS: Readonly<Record<RequirementSource, string>> = { email: "Email", whatsapp: "WhatsApp", phone: "Phone", portal: "Buyer portal", manual: "Typed in" };
+export const SOURCE_LABELS: Readonly<Record<RequirementSource, string>> = { email: "Email", whatsapp: "WhatsApp", phone: "Phone", portal: "Buyer portal", manual: "Typed in", website: "Website", marketplace: "Marketplace" };
 
 export interface FollowUpDue {
   at: string;

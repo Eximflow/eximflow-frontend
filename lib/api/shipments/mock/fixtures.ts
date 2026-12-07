@@ -509,6 +509,7 @@ function requirementsOf(spec: Spec, id: string, dg: boolean, food: boolean): { r
     if (docId) {
       const issued = d.code === "BL" || d.code === "AWB" ? at(spec.etd, 6) : at(spec.etd, -5 * 24);
       docs.push({
+        signed: false,
         id: docId,
         lineage_id: uid(`lineage:${spec.n}:${d.code}`),
         shipment_id: id,
@@ -1135,7 +1136,7 @@ function build(spec: Spec): Built {
     tracking_events: tracking.events,
     positions: tracking.positions,
     free_time: reached(spec.progress, "arrived") && containers.length
-      ? containers.map((c) => ({ kind: "demurrage" as const, container_number: c.container_number, starts_at: at(spec.etd, spec.transit * 24 + 10), expires_at: at(spec.etd, spec.transit * 24 + 10 + 7 * 24), last_free_day: day((spec.etd + spec.transit + 7) * DAY), days_left: Math.max(0, Math.ceil(spec.etd + spec.transit + 7)), running: !reached(spec.progress, "delivered"), stopped_at: reached(spec.progress, "delivered") ? at(spec.etd, spec.transit * 24 + 72) : null }))
+      ? containers.map((c) => ({ kind: "demurrage" as const, container_number: c.container_number, starts_at: at(spec.etd, spec.transit * 24 + 10), expires_at: at(spec.etd, spec.transit * 24 + 10 + 7 * 24), last_free_day: day((spec.etd + spec.transit + 7) * DAY), days_left: Math.max(0, Math.ceil(spec.etd + spec.transit + 7)), days_over: 0, running: !reached(spec.progress, "delivered"), stopped_at: reached(spec.progress, "delivered") ? at(spec.etd, spec.transit * 24 + 72) : null }))
       : [],
     trips: tripsOf(spec, id, containers),
     costs: costsOf(spec, lines),

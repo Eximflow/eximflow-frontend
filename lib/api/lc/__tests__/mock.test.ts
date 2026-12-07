@@ -75,7 +75,7 @@ describe("letters of credit: create (LC-02)", () => {
   it("parses a pasted MT700, links the shipment and tells other screens", async () => {
     const events: StreamEvent[] = [];
     const off = subscribeMockStream((e) => events.push(e));
-    const lc = await lcMock.create({ mt700: NEW_MT700, shipment_id: sid("sh", 15) });
+    const lc = await lcMock.create({ role: "beneficiary", mt700: NEW_MT700, shipment_id: sid("sh", 15) });
     off();
     expect(lc).toMatchObject({ lc_number: "KEB-26-77001", currency: "USD", amount: "50000", source: "mt700", status: "received", expiry_date: "2027-03-01" });
     expect(lc.documents!.map((d) => [d.document_type_code, d.is_risky])).toEqual([
@@ -88,21 +88,21 @@ describe("letters of credit: create (LC-02)", () => {
   });
 
   it("enters terms by hand, with the required ones", async () => {
-    const lc = await lcMock.create({ lc_number: "MAN-1", expiry_date: isoDay(60), currency: "EUR", amount: 1000, documents_required_text: "1. INVOICE\n2. PACKING LIST" });
+    const lc = await lcMock.create({ role: "beneficiary", lc_number: "MAN-1", expiry_date: isoDay(60), currency: "EUR", amount: 1000, documents_required_text: "1. INVOICE\n2. PACKING LIST" });
     expect(lc).toMatchObject({ source: "manual", amount: "1000", presentation_days: 21 });
     expect(lc.documents!.map((d) => d.document_type_code)).toEqual(["CI", "PL"]);
-    const missing = await fails(lcMock.create({ lc_number: "MAN-2", currency: "EUR", amount: 1 }));
+    const missing = await fails(lcMock.create({ role: "beneficiary", lc_number: "MAN-2", currency: "EUR", amount: 1 }));
     expect(missing.code).toBe("field_required");
   });
 
   it("refuses both sources, unreadable text, a taken number and dates after expiry", async () => {
-    expect((await fails(lcMock.create({ mt700: NEW_MT700, lc_number: "X" }))).code).toBe("mt700_and_terms");
-    const unreadable = await fails(lcMock.create({ mt700: "not swift" }));
+    expect((await fails(lcMock.create({ role: "beneficiary", mt700: NEW_MT700, lc_number: "X" }))).code).toBe("mt700_and_terms");
+    const unreadable = await fails(lcMock.create({ role: "beneficiary", mt700: "not swift" }));
     expect(unreadable.kind).toBe("validation");
     expect(unreadable.message).toMatch(/couldn't read this MT700/);
-    expect((await fails(lcMock.create({ mt700: mt700Text({ number: "GPB/ILC/26/04417", issueDays: 0, expiryDays: 30, expiryPlace: "X", issuingBank: "B", applicant: "A", amount: "1,", currency: "USD", availableWith: "ANY", partial: "ALLOWED", tranship: "ALLOWED", pol: "A", pod: "B", goods: "G", docs: ["INVOICE"], conditions: ["NONE"], charges: "C", confirmation: "WITHOUT" }) }))).kind).toBe("conflict");
-    expect((await fails(lcMock.create({ lc_number: "D-1", expiry_date: "2027-01-01", latest_shipment_date: "2027-02-01", currency: "USD", amount: "5" }))).code).toBe("lc_dates");
-    expect((await fails(lcMock.create({ mt700: NEW_MT700, sales_order_id: "nope" }))).code).toBe("link_target_not_found");
+    expect((await fails(lcMock.create({ role: "beneficiary", mt700: mt700Text({ number: "GPB/ILC/26/04417", issueDays: 0, expiryDays: 30, expiryPlace: "X", issuingBank: "B", applicant: "A", amount: "1,", currency: "USD", availableWith: "ANY", partial: "ALLOWED", tranship: "ALLOWED", pol: "A", pod: "B", goods: "G", docs: ["INVOICE"], conditions: ["NONE"], charges: "C", confirmation: "WITHOUT" }) }))).kind).toBe("conflict");
+    expect((await fails(lcMock.create({ role: "beneficiary", lc_number: "D-1", expiry_date: "2027-01-01", latest_shipment_date: "2027-02-01", currency: "USD", amount: "5" }))).code).toBe("lc_dates");
+    expect((await fails(lcMock.create({ role: "beneficiary", mt700: NEW_MT700, sales_order_id: "nope" }))).code).toBe("link_target_not_found");
   });
 });
 
@@ -220,7 +220,7 @@ describe("letters of credit: permissions and the operation layer", () => {
   it("a viewer reads but can't write", async () => {
     setCurrentDemo("demo_viewer");
     expect((await lcMock.list({})).items.length).toBeGreaterThan(0);
-    expect((await fails(lcMock.create({ mt700: NEW_MT700 }))).kind).toBe("forbidden");
+    expect((await fails(lcMock.create({ role: "beneficiary", mt700: NEW_MT700 }))).kind).toBe("forbidden");
   });
 
   it("serves the typed operations in mock mode, requiring If-Match on writes", async () => {

@@ -224,7 +224,7 @@ export function LinkLcDialog({ open, onClose, lc }: { open: boolean; onClose: ()
       onClose={onClose}
       size="md"
       title={t("links.add")}
-      description={t("links.help", { number: lc.lc_number })}
+      description={t("links.help", { number: lc.lc_number ?? t("shared.notStated") })}
       dismissible={!link.isPending}
       footer={
         <>

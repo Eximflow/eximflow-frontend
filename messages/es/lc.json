@@ -61,7 +61,10 @@
     "utilized": "Utilizada",
     "expired": "Vencida",
     "closed": "Cerrada",
-    "cancelled": "Cancelada"
+    "cancelled": "Cancelada",
+    "application_draft": "Borrador de solicitud",
+    "applied": "Solicitada al banco",
+    "issued": "Emitida"
   },
   "countdown": {
     "latest_shipment": "Último embarque",
@@ -328,7 +331,10 @@
       "utilized": "Marcar como utilizada",
       "expired": "Marcar como vencida",
       "closed": "Cerrar",
-      "cancelled": "Cancelar carta de crédito"
+      "cancelled": "Cancelar carta de crédito",
+      "application_draft": "Marcar como borrador de solicitud",
+      "applied": "Marcar como solicitada al banco",
+      "issued": "Marcar como emitida"
     },
     "reason": "Motivo",
     "refusals": {

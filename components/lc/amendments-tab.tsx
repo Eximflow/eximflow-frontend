@@ -183,7 +183,7 @@ export function RecordAmendmentDialog({ open, onClose, lc }: { open: boolean; on
       onClose={onClose}
       size="lg"
       title={t("amendments.record")}
-      description={t("amendments.recordHelp", { number: lc.lc_number })}
+      description={t("amendments.recordHelp", { number: lc.lc_number ?? t("shared.notStated") })}
       dismissible={!add.isPending}
       footer={
         <>

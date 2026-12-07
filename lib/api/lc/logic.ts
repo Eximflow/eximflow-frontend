@@ -615,7 +615,7 @@ export function firstLine(text: string | null | undefined): string | null {
 
 export interface LCRow {
   id: string;
-  number: string;
+  number: string | null;
   status: LCStatus;
   applicant: string | null;
   issuingBank: string | null;
