@@ -12,7 +12,8 @@
     "notify_party": "Partie à notifier",
     "consignee": "Destinataire",
     "trucker": "Transporteur routier",
-    "other": "Autre"
+    "other": "Autre",
+    "agent": "Représentant commercial"
   },
   "status": {
     "active": "Actif",

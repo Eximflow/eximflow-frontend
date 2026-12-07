@@ -99,7 +99,7 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
     }
   };
 
-  const lcOptions = lcs.items.filter((l) => !isEnded(l.status) && (l.status === "accepted" || l.status === "utilized" || l.id === lcId)).map((l) => ({ value: l.id, label: l.lc_number, hint: `${l.balance ? formatDecimal(l.balance, { scale: 2 }) : formatDecimal(l.amount, { scale: 2 })} ${l.currency}` }));
+  const lcOptions = lcs.items.filter((l) => !isEnded(l.status) && (l.status === "accepted" || l.status === "utilized" || l.id === lcId)).map((l) => ({ value: l.id, label: l.lc_number ?? t("shared.notStated"), hint: `${l.balance ? formatDecimal(l.balance, { scale: 2 }) : formatDecimal(l.amount, { scale: 2 })} ${l.currency}` }));
 
   return (
     <PaddedDialog

@@ -282,6 +282,7 @@ export function sampleFixtures(): ShadowSample[] {
       model: "decide-1",
       prompt_version: "2026-11",
       status: match ? "compared" : "pending",
+      reviewed: false,
       observe_until: fromNow(-x.hoursAgo * HOUR + 3 * DAY),
       match,
     };

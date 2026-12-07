@@ -86,7 +86,7 @@ export function LcRegister() {
         value: (r) => r.number,
         cell: (r) => (
           <span className="flex min-w-0 items-center gap-1.5">
-            <RefChip value={r.number} href={`/letters-of-credit/${r.id}`} size="sm" />
+            <RefChip value={r.number ?? t("shared.notStated")} href={`/letters-of-credit/${r.id}`} size="sm" />
             {r.attention.length > 0 && (
               <Tooltip content={r.attention.map((a) => t(`register.attention.${a}`)).join(" · ")}>
                 <span role="img" className={cn(r.attention.includes("expiring") || r.attention.includes("shipment_date_passed") ? "text-block-ink" : "text-warn-ink")} aria-label={r.attention.map((a) => t(`register.attention.${a}`)).join(", ")}>

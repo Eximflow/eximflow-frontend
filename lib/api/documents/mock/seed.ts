@@ -342,6 +342,7 @@ export function extractionFor(docId: string, docType: string, fields: readonly F
 
 function docRow(o: Partial<DocumentRead> & Pick<DocumentRead, "id" | "document_type_code" | "source" | "status" | "original_filename" | "created_at">): DocumentRead {
   return {
+    signed: false,
     archived_at: null,
     created_by: USERS.ops,
     doc_number: null,

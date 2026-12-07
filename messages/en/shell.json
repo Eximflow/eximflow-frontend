@@ -635,7 +635,14 @@
       "cutoff_near": "Cut-offs and deadlines",
       "payment_overdue": "Overdue payments",
       "shipment_alert": "Shipment alerts",
-      "export_ready": "Exports ready to download"
+      "export_ready": "Exports ready to download",
+      "ai_allowance": "AI allowances",
+      "expiry_reminder": "KYC files and registrations expiring",
+      "integration_failed": "Integrations that stopped working",
+      "access_request": "Requests for access",
+      "lead_received": "New leads",
+      "automation_demoted": "Automations set back to always ask",
+      "autonomy_digest": "Summary of what ran on its own"
     },
     "weekStart": "First day of the week",
     "weekStartWorkspace": "Workspace default ({day})",

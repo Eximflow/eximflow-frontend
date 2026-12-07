@@ -635,7 +635,14 @@
       "cutoff_near": "Cierres y vencimientos",
       "payment_overdue": "Pagos vencidos",
       "shipment_alert": "Alertas de embarques",
-      "export_ready": "Exportaciones listas para descargar"
+      "export_ready": "Exportaciones listas para descargar",
+      "ai_allowance": "Cupos de IA",
+      "expiry_reminder": "Archivos KYC y registros por vencer",
+      "integration_failed": "Integraciones que dejaron de funcionar",
+      "access_request": "Solicitudes de acceso",
+      "lead_received": "Nuevos clientes potenciales",
+      "automation_demoted": "Automatizaciones devueltas a «preguntar siempre»",
+      "autonomy_digest": "Resumen de lo que se ejecutó solo"
     },
     "weekStart": "Primer día de la semana",
     "weekStartWorkspace": "Predeterminado del espacio de trabajo ({day})",

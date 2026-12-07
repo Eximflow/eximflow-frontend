@@ -41,7 +41,9 @@
     "whatsapp": "WhatsApp",
     "phone": "الهاتف",
     "portal": "بوابة المشتري",
-    "manual": "أُدخل يدويًا"
+    "manual": "أُدخل يدويًا",
+    "website": "الموقع الإلكتروني",
+    "marketplace": "السوق الإلكتروني"
   },
   "paymentMethod": {
     "advance": "دفع مقدّم",

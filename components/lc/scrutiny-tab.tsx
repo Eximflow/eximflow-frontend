@@ -274,7 +274,7 @@ export function RequestAmendmentDialog({ open, onClose, lc, onMarkRequested }: {
   const toast = useToast();
   const ai = useAiFeature("document_drafting");
   const q = useLcScrutiny(open ? lc.id : null);
-  const raw = amendmentRequest(lc.lc_number, q.data?.items ?? []);
+  const raw = amendmentRequest(lc.lc_number ?? t("shared.notStated"), q.data?.items ?? []);
   const req = { ...raw, clauses: raw.clauses.map((c) => ({ ...c, current: clauseText({ clause_key: c.key, text: c.current }, lc, t) })) };
   const [busy, setBusy] = useState(false);
   const text = [
@@ -283,7 +283,7 @@ export function RequestAmendmentDialog({ open, onClose, lc, onMarkRequested }: {
     ...req.clauses.flatMap((c, i) => [`${i + 1}. ${c.key} ${c.label}`, `   ${t("request.current")}: ${c.current}`, `   ${t("request.asked")}: ${c.proposed ?? "—"}`, ...(c.comment ? [`   ${t("request.why")}: ${c.comment}`] : []), ""]),
     t("request.closing"),
   ].join("\n");
-  const composeHref = `/inbox?compose=1&subject_type=letter_of_credit&subject_id=${encodeURIComponent(lc.id)}&title=${encodeURIComponent(t("request.subject", { number: lc.lc_number }))}&body=${encodeURIComponent(text)}${ai.enabled ? "&draft=ai" : ""}`;
+  const composeHref = `/inbox?compose=1&subject_type=letter_of_credit&subject_id=${encodeURIComponent(lc.id)}&title=${encodeURIComponent(t("request.subject", { number: lc.lc_number ?? t("shared.notStated") }))}&body=${encodeURIComponent(text)}${ai.enabled ? "&draft=ai" : ""}`;
   const canMark = lc.status === "under_review" || lc.status === "received";
   return (
     <PaddedDialog

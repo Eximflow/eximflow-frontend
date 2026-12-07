@@ -158,6 +158,7 @@ function create(body: RequirementCreate): Requirement {
     ref: nextNumber("rfq"),
     status: "new",
     source_channel: body.source_channel ?? "manual",
+    lead_duplicates: 0,
     source_message_id: body.source_message_id ?? null,
     customer_id: body.customer_id ?? null,
     customer_name: null,

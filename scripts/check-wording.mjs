@@ -15,7 +15,8 @@ function walk(dir) {
     if (statSync(p).isDirectory()) {
       if (name !== "__tests__") walk(p);
     }
-    else if (ok.test(name) && !name.endsWith(".d.ts")) check(p);
+    // operations.gen.ts is generated from the backend contract (operation ids are not user-facing text).
+    else if (ok.test(name) && !name.endsWith(".d.ts") && name !== "operations.gen.ts") check(p);
   }
 }
 

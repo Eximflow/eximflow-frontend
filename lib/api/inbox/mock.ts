@@ -250,6 +250,7 @@ export const inboxMock: InboxApi = {
     const now = new Date().toISOString();
     const docId = newUid("doc");
     const doc: DocumentRead = {
+      signed: false,
       id: docId,
       lineage_id: docId,
       document_type_code: body.document_type_code ?? "other",

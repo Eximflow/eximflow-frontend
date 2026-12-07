@@ -199,7 +199,8 @@ function addLink(rec: LcRecord, type: "sales_order" | "shipment", subjectId: str
 function create(body: LCCreateInput): LetterOfCredit {
   requirePermission("trade:write");
   const { mt700, status = "received", sales_order_id, shipment_id, ...terms } = body;
-  const given = Object.entries(terms).filter(([, v]) => v !== null && v !== undefined && v !== "");
+  // `role` (import or export) is not a term: the mock only creates export LCs.
+  const given = Object.entries(terms).filter(([k, v]) => k !== "role" && v !== null && v !== undefined && v !== "");
   if (mt700 && given.length) unprocessable("Paste the MT700 or enter the terms by hand, not both.", "mt700_and_terms");
   let built: ReturnType<typeof buildLc>;
   const id = newId("lc");
@@ -219,7 +220,7 @@ function create(body: LCCreateInput): LetterOfCredit {
     checkDates(manual);
     built = buildLc({ id, status, mt700: null, manual, createdAt, salesOrderId: sales_order_id, shipmentId: shipment_id });
   }
-  numberTaken(built.lc.lc_number);
+  if (built.lc.lc_number) numberTaken(built.lc.lc_number);
   if (sales_order_id) linkTarget("sales_order", sales_order_id);
   if (shipment_id) linkTarget("shipment", shipment_id);
   const rec: LcRecord = { lc: built.lc, raw_text: built.raw_text, scrutiny_version: 0, scrutiny: {} };

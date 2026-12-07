@@ -72,7 +72,7 @@ export function NewLcDialog({ open, onClose, onCreated, shipment: initialShipmen
     if (mode === "paste") {
       if (!parsed) return setError(t("create.pasteFirst"));
       if (!parsed.ok) return setError(t("create.unreadable", { reason: parsed.reason }));
-      body = { mt700: text, ...links() } as LCCreateInput;
+      body = { mt700: text, role: "beneficiary", ...links() } as LCCreateInput;
     } else {
       if (!form.validateAll()) return;
       const v = form.values;
@@ -88,11 +88,11 @@ export function NewLcDialog({ open, onClose, onCreated, shipment: initialShipmen
         setError(issues.map((i) => `${tr(i.field)}: ${t(`terms.issues.${i.code}`)}`).join(" · "));
         return;
       }
-      body = { ...(terms as Partial<LCCreateInput>), ...links() } as LCCreateInput;
+      body = { ...(terms as Partial<LCCreateInput>), role: "beneficiary", ...links() } as LCCreateInput;
     }
     try {
       const lc = await create.mutateAsync(body);
-      toast(t("create.created", { number: lc.lc_number }), { tone: "ok" });
+      toast(t("create.created", { number: lc.lc_number ?? t("shared.notStated") }), { tone: "ok" });
       setText("");
       form.reset();
       onCreated(lc);

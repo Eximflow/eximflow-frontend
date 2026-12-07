@@ -98,6 +98,7 @@ function requirement(s: ReqSpec): Requirement {
     ref: `RFQ-26-${String(230 + s.n).padStart(4, "0")}`,
     status: s.status,
     source_channel: s.source,
+    lead_duplicates: 0,
     source_message_id: s.source === "email" || s.source === "whatsapp" ? sid("m", s.n) : null,
     customer_id: s.customer ? cust(s.customer).id : null,
     customer_name: s.customer ? cust(s.customer).name : null,

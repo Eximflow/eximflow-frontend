@@ -41,7 +41,9 @@
     "whatsapp": "WhatsApp",
     "phone": "Téléphone",
     "portal": "Portail acheteur",
-    "manual": "Saisie"
+    "manual": "Saisie",
+    "website": "Site web",
+    "marketplace": "Place de marché"
   },
   "paymentMethod": {
     "advance": "Paiement anticipé",

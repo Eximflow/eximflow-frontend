@@ -4,6 +4,9 @@ import type { BankSubmissionStatus, Bucket } from "@/lib/api/bank-submissions";
 
 /** Colour = meaning: review states want attention, accepted and utilised are good, ended ones are quiet. */
 export const LC_TONE: Record<LCStatus, Tone> = {
+  application_draft: "neutral",
+  applied: "info",
+  issued: "ok",
   draft_received: "warn",
   received: "warn",
   under_review: "info",

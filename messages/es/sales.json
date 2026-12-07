@@ -41,7 +41,9 @@
     "whatsapp": "WhatsApp",
     "phone": "Teléfono",
     "portal": "Portal del comprador",
-    "manual": "Introducida a mano"
+    "manual": "Introducida a mano",
+    "website": "Sitio web",
+    "marketplace": "Marketplace"
   },
   "paymentMethod": {
     "advance": "Pago anticipado",

@@ -12,7 +12,8 @@
     "notify_party": "Parte a notificar",
     "consignee": "Consignatario",
     "trucker": "Transportista terrestre",
-    "other": "Otro"
+    "other": "Otro",
+    "agent": "Representante de ventas"
   },
   "status": {
     "active": "Activa",

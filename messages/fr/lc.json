@@ -61,7 +61,10 @@
     "utilized": "Utilisé",
     "expired": "Expiré",
     "closed": "Clôturé",
-    "cancelled": "Annulé"
+    "cancelled": "Annulé",
+    "application_draft": "Projet de demande",
+    "applied": "Demandé à la banque",
+    "issued": "Émis"
   },
   "countdown": {
     "latest_shipment": "Dernière expédition",
@@ -328,7 +331,10 @@
       "utilized": "Marquer comme utilisé",
       "expired": "Marquer comme expiré",
       "closed": "Clôturer",
-      "cancelled": "Annuler le crédit"
+      "cancelled": "Annuler le crédit",
+      "application_draft": "Marquer comme projet de demande",
+      "applied": "Marquer comme demandé à la banque",
+      "issued": "Marquer comme émis"
     },
     "reason": "Motif",
     "refusals": {

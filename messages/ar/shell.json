@@ -635,7 +635,14 @@
       "cutoff_near": "المواعيد النهائية لاستلام الشحنات وغيرها",
       "payment_overdue": "المدفوعات المتأخرة",
       "shipment_alert": "تنبيهات الشحنات",
-      "export_ready": "ملفات تصدير جاهزة للتنزيل"
+      "export_ready": "ملفات تصدير جاهزة للتنزيل",
+      "ai_allowance": "حصص الذكاء الاصطناعي",
+      "expiry_reminder": "ملفات KYC والتسجيلات على وشك الانتهاء",
+      "integration_failed": "عمليات تكامل توقفت عن العمل",
+      "access_request": "طلبات الوصول",
+      "lead_received": "عملاء محتملون جدد",
+      "automation_demoted": "أتمتة أُعيدت إلى «اسأل دائمًا»",
+      "autonomy_digest": "ملخص ما نُفّذ تلقائيًا"
     },
     "weekStart": "أول يوم في الأسبوع",
     "weekStartWorkspace": "الافتراضي لمساحة العمل ({day})",

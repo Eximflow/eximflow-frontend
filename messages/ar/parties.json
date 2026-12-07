@@ -12,7 +12,8 @@
     "notify_party": "الطرف المُخطَر",
     "consignee": "المرسَل إليه",
     "trucker": "شركة نقل بري",
-    "other": "أخرى"
+    "other": "أخرى",
+    "agent": "مندوب مبيعات"
   },
   "status": {
     "active": "نشط",
