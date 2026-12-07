@@ -12245,6 +12245,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workspaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a workspace
+         * @description Screened, provisioned with its country pack and created in the sign-in provider, with you
+         *     as its owner. Requires an `Idempotency-Key`: a retry with the same key and body answers the
+         *     same workspace. Works with or without an active workspace in the session; API keys are
+         *     refused.
+         */
+        post: operations["create_workspace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -47369,6 +47392,57 @@ export interface components {
             size: components["schemas"]["WidgetSize"];
             /** Title */
             title?: string | null;
+        };
+        /** WorkspaceCreate */
+        WorkspaceCreate: {
+            /**
+             * Base Currency
+             * @description ISO 4217
+             */
+            base_currency: string;
+            /**
+             * Country
+             * @description ISO 3166-1 alpha-2; a country without its own pack uses the global one.
+             */
+            country: string;
+            /**
+             * Data Region
+             * @description Where the workspace's data lives; this deployment's region.
+             */
+            data_region?: string | null;
+            /** Name */
+            name: string;
+            /** Trade Roles */
+            trade_roles: components["schemas"]["TradeRole"][];
+        };
+        /** WorkspaceCreated */
+        WorkspaceCreated: {
+            /** Base Currency */
+            base_currency: string;
+            /** Country */
+            country: string;
+            /** Data Region */
+            data_region: string;
+            /** External Org Id */
+            external_org_id: string;
+            /** Fiscal Year Start Month */
+            fiscal_year_start_month: number;
+            /** Name */
+            name: string;
+            /**
+             * Screening
+             * @enum {string}
+             */
+            screening: "clear" | "review";
+            /** Slug */
+            slug: string;
+            /**
+             * Tenant Id
+             * Format: uuid
+             */
+            tenant_id: string;
+            /** Trade Roles */
+            trade_roles: components["schemas"]["TradeRole"][];
         };
         /**
          * WorkspaceDeleteRequest
@@ -117127,6 +117201,59 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_workspace: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkspaceCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceCreated"];
                 };
             };
             /** @description Conflicts with the record's current state. */
