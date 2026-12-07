@@ -4,6 +4,7 @@ import { resetProductsMock, setMockPermissions } from "@/lib/api/products";
 import { specFixtures } from "@/lib/api/products/fixtures";
 import { mockPurchasingApi, resetPurchasingMock } from "@/lib/api/purchasing";
 import { poId, SALES_ORDERS, SHIPMENTS } from "@/lib/api/purchasing/fixtures";
+import { dayFromNow } from "@/lib/api/core/mock";
 import { fixtureId } from "@/lib/api/products/mock-kit";
 import {
   allocationIssue,
@@ -31,6 +32,8 @@ async function err(p: Promise<unknown>): Promise<ApiError> {
 }
 
 const TODAY = "2026-12-02";
+/** The lot fixtures expire relative to the real day, so the FEFO test reads "today" from the same clock. */
+const FIXTURE_TODAY = dayFromNow(0);
 const poLine = (n: number) => fixtureId(0x42, n);
 
 beforeEach(() => {
@@ -87,12 +90,12 @@ describe("stock logic", () => {
   it("suggests first-expiry-first-out picks with a shortfall", () => {
     const lots = lotFixtures() as Lot[];
     const ipa = lots[0].product_id;
-    const r = suggestFefo(lots, ipa, "5000", TODAY);
+    const r = suggestFefo(lots, ipa, "5000", FIXTURE_TODAY);
     // Lot 1 (expires in 25 days, 3200 free) first, then lot 7 (3200 free of 6400).
     expect(r).toEqual({ picks: [{ lot_id: lotId(1), lot_no: "IPA-2609-01", quantity: "3200" }, { lot_id: lotId(7), lot_no: "IPA-2611-02", quantity: "1800" }], shortfall: "0" });
-    expect(suggestFefo(lots, ipa, "7000", TODAY).shortfall).toBe("600");
+    expect(suggestFefo(lots, ipa, "7000", FIXTURE_TODAY).shortfall).toBe("600");
     // Expired rice is never picked.
-    expect(suggestFefo(lots, lots[3].product_id, "10", TODAY).shortfall).toBe("10");
+    expect(suggestFefo(lots, lots[3].product_id, "10", FIXTURE_TODAY).shortfall).toBe("10");
   });
 
   it("summarises stock by product", () => {
