@@ -41,7 +41,9 @@
     "whatsapp": "WhatsApp",
     "phone": "Phone",
     "portal": "Buyer portal",
-    "manual": "Typed in"
+    "manual": "Typed in",
+    "website": "Website",
+    "marketplace": "Marketplace"
   },
   "paymentMethod": {
     "advance": "Advance payment",

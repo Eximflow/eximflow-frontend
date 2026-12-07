@@ -635,7 +635,14 @@
       "cutoff_near": "Dates limites et échéances",
       "payment_overdue": "Paiements en retard",
       "shipment_alert": "Alertes d’expédition",
-      "export_ready": "Exports prêts à télécharger"
+      "export_ready": "Exports prêts à télécharger",
+      "ai_allowance": "Allocations d’IA",
+      "expiry_reminder": "Dossiers KYC et enregistrements arrivant à échéance",
+      "integration_failed": "Intégrations qui ont cessé de fonctionner",
+      "access_request": "Demandes d’accès",
+      "lead_received": "Nouveaux prospects",
+      "automation_demoted": "Automatisations remises sur « toujours demander »",
+      "autonomy_digest": "Résumé de ce qui s’est exécuté seul"
     },
     "weekStart": "Premier jour de la semaine",
     "weekStartWorkspace": "Valeur par défaut de l’espace de travail ({day})",
