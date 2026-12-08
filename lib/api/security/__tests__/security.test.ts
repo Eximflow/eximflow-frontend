@@ -30,6 +30,14 @@ describe("security", () => {
     resetSetupMocks();
     expect((await m.policy()).session_two_factor).toBe(true);
   });
+  it("ac5_mock_refuses_true_without_own_second_factor_even_when_already_on", async () => {
+    await m.savePolicy({ require_two_factor: true });
+    setMockSessionTwoFactor(false);
+    const e = await fails(m.savePolicy({ require_two_factor: true }));
+    expect(e.status).toBe(409);
+    expect(e.code).toBe("two_factor_enable_first");
+    expect((await m.savePolicy({ require_two_factor: false })).require_two_factor).toBe(false);
+  });
   it("ac4_mock_save_needs_settings_manage", async () => {
     setMockActor({ role: "admin" });
     expect((await m.savePolicy({ require_two_factor: true })).require_two_factor).toBe(true);

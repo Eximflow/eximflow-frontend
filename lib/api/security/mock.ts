@@ -34,7 +34,7 @@ export const securityMock: SecurityApi = {
     act(() => {
       requirePermission("settings:manage");
       const next = body.require_two_factor;
-      if (next && !requireTwoFactor && !sessionTwoFactor) throw problem(409, "Set up two-step sign-in on your own account before requiring it for everyone.", { code: "two_factor_enable_first" });
+      if (next && !sessionTwoFactor) throw problem(409, "Set up two-step sign-in on your own account before requiring it for everyone.", { code: "two_factor_enable_first" });
       if (next !== requireTwoFactor) {
         requireTwoFactor = next;
         audit({ subject_type: "tenant", subject_id: null, action: "update", summary: next ? "Two-step sign-in is now required" : "Two-step sign-in is no longer required" });
