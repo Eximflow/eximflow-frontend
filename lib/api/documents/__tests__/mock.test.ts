@@ -413,12 +413,29 @@ describe("the document check (DOC-09, DOC-13)", () => {
     expect(out.corrections.find((c) => c.source === "CI")).toMatchObject({ approval_id: null, skipped: "own_document" });
   });
 
-  it("builds the consistency matrix (MOCK endpoint)", async () => {
+  it("AC2 builds the consistency view in the backend's shape", async () => {
     const m = await api.consistency(S("EXP-0409"));
-    expect(m.columns.map((c) => c.source).slice(0, 2)).toEqual(["MASTER", "LC"]);
-    expect(m.rows[0].state).toBe("mismatch");
-    expect(m.rows.find((r) => r.field_key === "consignee.text")?.cells.BL_DRAFT.state).toBe("mismatch");
-    expect(m.counts.mismatch).toBeGreaterThanOrEqual(2);
+    expect(m).toMatchObject({ shipment_ref: "EXP-0409", rules_source: "starter", as_of: new Date().toISOString().slice(0, 10) });
+    expect(m.matrix_sha256.length).toBeGreaterThan(0);
+    const sources = m.columns.map((c) => c.source);
+    expect(sources.slice(0, 2)).toEqual(["MASTER", "LC"]);
+    for (const core of ["CI", "PL", "EXPORT_DECL"]) expect(sources).toContain(core);
+    expect(sources.includes("BL") || sources.includes("BL_DRAFT")).toBe(true);
+    for (const c of m.columns.filter((x) => x.core && !x.document_id && x.kind !== "letter_of_credit")) expect(typeof c.present).toBe("boolean");
+    expect(m.columns.some((c) => !c.present)).toBe(true);
+    for (const r of m.rows) expect(r.cells.map((c) => c.source)).toEqual(sources);
+    const consignee = m.rows.find((r) => r.field_key === "consignee.text")!;
+    expect(consignee.status).toBe("mismatch");
+    const bl = consignee.cells.find((c) => c.source === "BL_DRAFT")!;
+    expect(bl.status).toBe("mismatch");
+    const subject = bl.flags!.find((f) => f.role === "subject")!;
+    expect(subject.discrepancy_id).toBeTruthy();
+    const open = await api.discrepancies({ shipment_id: S("EXP-0409"), status: ["open"] });
+    expect(open.items.map((d) => d.id)).toContain(subject.discrepancy_id);
+    expect(consignee.cells.some((c) => c.flags!.some((f) => f.role === "reference"))).toBe(true);
+    expect(m.summary.mismatched_fields).toBeGreaterThanOrEqual(2);
+    expect(m.summary.open_discrepancies).toBeGreaterThan(0);
+    expect((await fails(api.consistency("nope"))).status).toBe(404);
   });
 });
 

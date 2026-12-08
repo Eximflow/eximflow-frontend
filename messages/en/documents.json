@@ -947,12 +947,23 @@
     "state": {
       "match": "Agrees",
       "missing": "Missing",
-      "mismatch": "Differs"
+      "mismatch": "Differs",
+      "info": "Check"
     },
     "sources": {
       "master": "Your records",
       "lc": "Letter of credit"
-    }
+    },
+    "rules": {
+      "tenant": "Your check rules",
+      "starter": "Starter rules"
+    },
+    "asOf": "As of {date}",
+    "unrecorded": "{count, plural, one {# finding not recorded yet} other {# findings not recorded yet}}: run the check to decide them.",
+    "notRecorded": "Run the check to decide it.",
+    "notReceived": "Not received yet",
+    "empty": "No documents to compare yet.",
+    "noReference": "No document to compare with."
   },
   "templates": {
     "title": "Document templates",

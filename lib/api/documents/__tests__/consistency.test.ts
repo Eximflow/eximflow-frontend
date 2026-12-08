@@ -106,29 +106,64 @@ describe("reconcile across runs", () => {
 });
 
 describe("matrix (DOC-09)", () => {
-  it("rows per field, a cell per source, mismatches first", () => {
-    const m = matrix(
-      "shp",
+  const build = (discrepancies: Discrepancy[] = [{ id: "d1", field_key: "consignee.text", subject_source: "BL_DRAFT", rule_key: "consignee_lc", status: "open" } as Discrepancy]) =>
+    matrix(
+      { id: "shp", ref: "EXP-1" },
       rules,
       [
         src("MASTER", { "consignee.text": "TO ORDER OF NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
         src("LC", { "consignee.text": "TO ORDER OF NORDBANK" }),
         src("BL_DRAFT", { "consignee.text": "Rhein Chemie", "goods.gross_weight_kg": "18590", "transport.bl_number": null }, "doc-bl"),
       ],
-      [{ id: "d1", field_key: "consignee.text", status: "open" } as Discrepancy],
-      "run-1",
-      new Date("2026-12-02T00:00:00Z"),
+      discrepancies,
+      { id: "run-1", at: "2026-12-02T00:00:00Z" },
+      new Date("2026-12-02T10:00:00Z"),
     );
-    expect(m.columns.map((c) => c.source)).toEqual(["MASTER", "LC", "BL_DRAFT"]);
-    expect(m.rows.map((r) => [r.field_key, r.state])).toEqual([
-      ["consignee.text", "mismatch"],
-      ["transport.bl_number", "missing"],
-      ["goods.gross_weight_kg", "match"],
+
+  it("columns: the sources in order, then the core documents nothing was received for", () => {
+    const m = build();
+    expect(m.columns.map((c) => [c.source, c.kind, c.present, c.core])).toEqual([
+      ["MASTER", "master", true, false],
+      ["LC", "letter_of_credit", true, true],
+      ["BL_DRAFT", "document", true, true],
+      ["CI", "document", false, true],
+      ["PL", "document", false, true],
+      ["EXPORT_DECL", "customs_declaration", false, true],
     ]);
-    expect(m.rows[0]).toMatchObject({ reference: "LC", severity: "blocking", discrepancy_ids: ["d1"] });
-    expect(m.rows[0].cells.BL_DRAFT).toMatchObject({ state: "mismatch", value: "Rhein Chemie", evidence_ref: "doc-bl:consignee.text" });
-    expect(m.rows[2].cells.LC.state).toBe("not_applicable");
-    expect(m.counts).toEqual({ match: 1, mismatch: 1, missing: 1 });
-    expect(m).toMatchObject({ check_run_id: "run-1", computed_at: "2026-12-02T00:00:00.000Z" });
+    expect(m.columns[2]).toMatchObject({ document_id: "doc-bl", label: "BL draft" });
+  });
+
+  it("rows per field, one cell per column in column order, with status, flags and the recorded discrepancy", () => {
+    const m = build();
+    expect(m.rows.map((r) => [r.field_key, r.status, r.severity])).toEqual([
+      ["consignee.text", "mismatch", "blocking"],
+      ["goods.gross_weight_kg", "ok", null],
+      ["transport.bl_number", "info", "info"],
+    ]);
+    for (const r of m.rows) expect(r.cells.map((c) => c.source)).toEqual(m.columns.map((c) => c.source));
+    const [consignee, gross, bl] = m.rows;
+    const bld = consignee.cells[2];
+    expect(bld).toMatchObject({ status: "mismatch", value: "Rhein Chemie", evidence_ref: "doc-bl:consignee.text", severity: "blocking" });
+    expect(bld.flags).toEqual([expect.objectContaining({ role: "subject", rule_key: "consignee_lc", discrepancy_id: "d1", decision: "open" })]);
+    expect(consignee.cells[1].flags).toEqual([expect.objectContaining({ role: "reference", rule_key: "consignee_lc" })]);
+    expect(consignee.cells[1].status).toBe("ok");
+    expect(consignee.cells[3]).toMatchObject({ status: "empty", value: null });
+    expect(gross.cells[1]).toMatchObject({ status: "empty", value: null, flags: [] });
+    expect(gross.cells[2].status).toBe("ok");
+    // a value the check asks for and the document doesn't state
+    expect(bl.cells[2]).toMatchObject({ status: "missing", value: null, severity: "info" });
+  });
+
+  it("summary counts subject findings; unrecorded ones have no discrepancy yet", () => {
+    expect(build().summary).toEqual({ fields: 3, mismatched_fields: 1, blocking: 1, warnings: 0, info: 1, unrecorded: 1, open_discrepancies: 1 });
+    expect(build([]).summary).toMatchObject({ unrecorded: 2, open_discrepancies: 0 });
+  });
+
+  it("header facts: starter rules, as-of date, last run and a stable opaque digest", () => {
+    const m = build();
+    expect(m).toMatchObject({ shipment_id: "shp", shipment_ref: "EXP-1", rules_source: "starter", as_of: "2026-12-02", computed_at: "2026-12-02T10:00:00.000Z", last_check_run_id: "run-1", last_check_run_at: "2026-12-02T00:00:00Z" });
+    expect(m.matrix_sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(build().matrix_sha256).toBe(m.matrix_sha256);
+    expect(build([]).matrix_sha256).not.toBe(m.matrix_sha256);
   });
 });
