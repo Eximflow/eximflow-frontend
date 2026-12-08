@@ -232,6 +232,8 @@ export const PRESENTATION: Partial<Record<ReportKey, Presentation>> = {
 function columnType(c: ServerColumn): ColumnType {
   switch (c.type) {
     case "money":
+      // No currency source at all: a plain number the table shows without a code.
+      if (!c.currency && !c.currency_column) return "number";
       return c.currency ? "money_base" : "money";
     case "quantity":
       return "quantity";
@@ -456,11 +458,10 @@ function cell(
         (c.currency_column ? values[c.currency_column] : null) ??
         c.currency ??
         null;
-      // No currency to read (neither a currency column nor a base one): leave it null, never guess the base.
-      return {
-        amount: String(v),
-        currency: (currency === null ? null : String(currency)) as string,
-      };
+      // A row whose currency can't be read has no honest money value: "Not stated" beats a guessed code.
+      return currency === null
+        ? null
+        : { amount: String(v), currency: String(currency) };
     }
     case "quantity": {
       const unit = c.unit_column ? values[c.unit_column] : null;

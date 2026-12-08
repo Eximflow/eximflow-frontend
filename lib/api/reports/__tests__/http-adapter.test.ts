@@ -222,10 +222,14 @@ describe("reports over the report engine (#21)", () => {
     expect(JSON.parse(String(spy.mock.calls[0][1]?.body)).filters).toEqual({});
   });
 
-  it("a money cell with no currency source has a null currency, not the base", async () => {
-    stubFetch(() => reportData({ columns: [col("amt", "money")], rows: [{ id: "r", links: {}, values: { amt: "5.00" } }], totals: { count: 1, values: {} }, groups: [] }));
+  it("a money column with no currency source renders the amount without a code, never \"null\"", async () => {
+    stubFetch(() => reportData({ columns: [col("amt", "money"), col("amt2", "money", { currency_column: "cur" }), col("cur", "text")], rows: [{ id: "r", links: {}, values: { amt: "5.00", amt2: "7.00", cur: null } }], totals: { count: 1, values: {} }, groups: [] }));
     const r = await reportsHttp.run("ageing", {});
-    expect(r.rows[0].cells.amt).toEqual({ amount: "5.00", currency: null });
+    expect(r.columns.find((c) => c.key === "amt")?.type).toBe("number");
+    expect(r.rows[0].cells.amt).toBe("5.00");
+    expect(r.rows[0].cells.amt2).toBeNull();
+    expect(JSON.stringify(r.rows[0].cells)).not.toContain("null\"");
+    expect(JSON.stringify(r.rows[0].cells.amt)).not.toMatch(/currency/);
   });
 
   it("failed export error and 422 too_many_rows reach the failure callback", async () => {
