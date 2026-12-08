@@ -10,7 +10,7 @@
  * Mock mode: per-kind fixtures (synthetic, evidence-linked). Module agents add theirs with `registerDraftFixture`.
  */
 import { useMutation } from "@tanstack/react-query";
-import { getApiMode, mockResponse, request } from "@/lib/api/core";
+import { ApiError, getApiMode, mockResponse } from "@/lib/api/core";
 import type { Evidence } from "@/lib/api/core/types";
 
 export interface DraftField {
@@ -33,7 +33,7 @@ export interface AiDraft {
   kind: string;
   fields: DraftField[];
   /** Things the AI could not find (shown as "Not stated"). */
-  missing: { path: string; label: string }[];
+  missing: { path: string; label: string; reason?: string }[];
   run: { id: string; model: string; prompt_version: string };
 }
 
@@ -108,8 +108,13 @@ async function mockDraft(kind: string, req: DraftRequest): Promise<AiDraft> {
 /** POST /ai/drafts. Saves nothing; the caller applies accepted fields to its form. */
 export async function createAiDraft(kind: string, req: DraftRequest): Promise<AiDraft> {
   if (getApiMode() === "mock") return mockDraft(kind, req);
-  // MOCK: POST /ai/drafts not in openapi.json (API_PLAN.md AI-09); path and body as planned.
-  return request<AiDraft>("/ai/drafts", { method: "POST", body: { kind, subject: req.subject, current: req.current, instruction: req.instruction } });
+  // The real kinds (quotation, party, contact) use `useFormDraft`; every other kind has no backend draft yet.
+  throw draftKindUnavailable();
+}
+
+/** The client-side refusal for fixture-only kinds in http mode: no request is made. */
+export function draftKindUnavailable(): ApiError {
+  return new ApiError({ title: "Not available", status: 501, detail: "Drafting this form with AI isn't available yet.", details: { code: "draft_kind_unavailable" } });
 }
 
 /** Draft a form of `formKind` ("quotation", "party", "shipment", …). */
