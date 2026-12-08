@@ -144264,6 +144264,18 @@
             }
           },
           {
+            "description": "Also list archived templates (workspace admins).",
+            "in": "query",
+            "name": "include_archived",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Also list archived templates (workspace admins).",
+              "title": "Include Archived",
+              "type": "boolean"
+            }
+          },
+          {
             "in": "query",
             "name": "cursor",
             "required": false,
