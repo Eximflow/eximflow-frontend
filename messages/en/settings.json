@@ -1188,7 +1188,18 @@
       "title": "Delete workspace",
       "meta": "Owners only",
       "body": "Removes every record, file and message after a 30-day grace period. Download a full export first if you may need your data."
-    }
+    },
+    "twoStep": {
+      "on": "Two-step sign-in is now required",
+      "off": "Two-step sign-in is no longer required",
+      "confirmTitle": "Require two-step sign-in for everyone?",
+      "confirmBody": "Anyone who hasn't set up two-step sign-in is signed out on their next action and asked to set it up before they can continue.",
+      "confirm": "Require it",
+      "ownFirst": "Set up two-step sign-in on your own account first, then sign in again. You can't require it while your own sign-in doesn't use it."
+    },
+    "readOnlyAdmins": "Owners and admins change the sign-in policy.",
+    "sso": "Single sign-on",
+    "sessionsManagedElsewhere": "Your devices and sign-ins are managed in your account settings."
   },
   "billing": {
     "intro": "Your plan, what you've used this period, and your invoices.",

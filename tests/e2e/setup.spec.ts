@@ -418,6 +418,20 @@ test.describe("audit, security, billing (SET-14, SET-15, SET-16, SET-17)", () =>
     await page.keyboard.press("Escape");
   });
 
+  test("requiring two-step sign-in asks first", async ({ page }) => {
+    await page.goto("/settings/security");
+    const sw = page.getByRole("switch", { name: /^Require two-step sign-in/ });
+    await expect(sw).toHaveAttribute("aria-checked", "false");
+    await expect(sw).toBeEnabled();
+    await sw.click();
+    const d = page.getByRole("dialog", { name: "Require two-step sign-in for everyone?" });
+    await expect(d.getByText(/signed out on their next action/)).toBeVisible();
+    await d.getByRole("button", { name: "Require it" }).click();
+    await expect(d).toBeHidden();
+    await expect(sw).toHaveAttribute("aria-checked", "true");
+    await noHorizontalScroll(page);
+  });
+
   test("billing shows usage against the plan", async ({ page }) => {
     await page.goto("/settings/billing");
     await expect(page.getByRole("meter", { name: /Seats/ })).toBeVisible();

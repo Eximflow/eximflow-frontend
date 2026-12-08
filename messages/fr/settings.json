@@ -1188,7 +1188,18 @@
       "title": "Supprimer l’espace de travail",
       "meta": "Propriétaires uniquement",
       "body": "Supprime tous les enregistrements, fichiers et messages après un délai de grâce de 30 jours. Téléchargez d’abord un export complet si vous pourriez avoir besoin de vos données."
-    }
+    },
+    "twoStep": {
+      "on": "La connexion en deux étapes est désormais obligatoire",
+      "off": "La connexion en deux étapes n'est plus obligatoire",
+      "confirmTitle": "Exiger la connexion en deux étapes pour tout le monde ?",
+      "confirmBody": "Toute personne qui n'a pas configuré la connexion en deux étapes est déconnectée à sa prochaine action et doit la configurer avant de continuer.",
+      "confirm": "L'exiger",
+      "ownFirst": "Configurez d'abord la connexion en deux étapes sur votre propre compte, puis reconnectez-vous. Vous ne pouvez pas l'exiger tant que votre propre connexion ne l'utilise pas."
+    },
+    "readOnlyAdmins": "Les propriétaires et les administrateurs modifient la politique de connexion.",
+    "sso": "Authentification unique",
+    "sessionsManagedElsewhere": "Vos appareils et connexions se gèrent dans les paramètres de votre compte."
   },
   "billing": {
     "intro": "Votre abonnement, votre consommation sur la période et vos factures.",
