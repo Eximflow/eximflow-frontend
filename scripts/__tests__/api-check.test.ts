@@ -117,6 +117,7 @@ describe("api:check and contract:sync", () => {
     expect(readFileSync(join(d, "openapi.json")).equals(readFileSync(join(base, "openapi.json")))).toBe(true);
     const bad = spawnSync("node", [sync, join(d, "nope.json"), "--dest", d], { encoding: "utf8" });
     expect(bad.status).toBe(1);
+    expect(readFileSync(join(d, "openapi.json")).equals(readFileSync(join(base, "openapi.json")))).toBe(true);
   });
 
   it("gen-operations --out writes only the given file", () => {

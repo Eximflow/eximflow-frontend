@@ -42,10 +42,9 @@ try {
     const a = spawnSync(join(root, "node_modules/.bin/openapi-typescript"), [contract, "-o", genSchema], { encoding: "utf8" });
     const b = spawnSync("node", [join(root, "scripts/gen-operations.mjs"), contract, "--out", genOps], { encoding: "utf8" });
     if (a.status !== 0 || b.status !== 0) {
-      console.log(`api:check: generating from ${show(contract)} failed\n${a.stderr}${b.stderr}`);
+      console.log(`api:check: generating from ${show(contract)} failed\n${a.error?.message ?? a.stderr ?? ""}${b.error?.message ?? b.stderr ?? ""}`);
       code = 1;
     } else {
-      let count = 0;
       for (const [committed, generated] of [[schema, genSchema], [ops, genOps]]) {
         const want = readFileSync(generated);
         const have = existsSync(committed) ? readFileSync(committed) : Buffer.alloc(0);
@@ -56,7 +55,7 @@ try {
       }
       if (code === 0) {
         const m = /\((\d+) operations\)/.exec(readFileSync(genOps, "utf8"));
-        count = m ? m[1] : "?";
+        const count = m ? m[1] : "?";
         console.log(`api:check: ${show(schema)} and ${show(ops)} match ${show(contract)} (${count} operations)`);
       } else {
         console.log("Run pnpm contract:sync (new backend contract) or pnpm api:types (snapshot already updated) and commit the result.");

@@ -6,7 +6,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -45,7 +45,7 @@ const destPath = destDir ? resolve(destDir, "openapi.json") : resolve(root, "con
 const before = existsSync(destPath) ? count(destPath) : 0;
 mkdirSync(dirname(destPath), { recursive: true });
 copyFileSync(src, destPath);
-console.log(`contract:sync: ${src} → ${destPath.startsWith(root) ? "contracts/openapi.json" : destPath} (${before ?? 0} → ${after} operations)`);
+console.log(`contract:sync: ${src} → ${destPath.startsWith(root + "/") ? relative(root, destPath) : destPath} (${before ?? 0} → ${after} operations)`);
 if (destDir) process.exit(0);
 
 const run = (cmd, cmdArgs) => {

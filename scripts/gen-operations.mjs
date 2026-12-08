@@ -16,6 +16,7 @@ const outIdx = args.indexOf("--out");
 const outArg = outIdx >= 0 ? args[outIdx + 1] : undefined;
 const positional = args.filter((a, i) => !a.startsWith("--") && !(outIdx >= 0 && i === outIdx + 1));
 const candidates = [positional[0], process.env.OPENAPI_URL, "contracts/openapi.json", "../eximflow-backend/openapi.json", "../../eximflow-backend/openapi.json"];
+// The source path resolves against the repo root; --out resolves against the current directory.
 const src = candidates.filter(Boolean).map((p) => resolve(root, p)).find((p) => existsSync(p));
 if (!src) throw new Error("openapi.json not found: pass its path as the first argument");
 const out = outArg ? resolve(process.cwd(), outArg) : resolve(root, "lib/api/operations.gen.ts");
