@@ -1,8 +1,11 @@
 "use client";
 
 // Top bar help: shortcuts, ask Purser how to, contact support.
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useToast } from "@/components/ui/toast";
+import { errorMessage, isApiError } from "@/lib/api/core";
+import { supportPage, useCreateSupportRequest } from "@/lib/api/support";
 import { useAiEnabled } from "./ai-state";
 import { Drawer } from "./drawer";
 import { ShellIcon } from "./nav-icons";
@@ -54,24 +57,30 @@ export function HelpMenu() {
   );
 }
 
-/** "Contact support": a short message to the EximFlow team. MOCK: POST /support/requests not in openapi.json. */
+/** "Contact support": a short message to the EximFlow team. POST /support/requests; the reply quotes a SUP- reference. */
 export function SupportDrawer() {
   const t = useT("shell");
   const shell = useShell();
   const session = useSession();
   const toast = useToast();
   const [text, setText] = useState("");
-  const [sending, setSending] = useState(false);
+  const pathname = usePathname();
+  const create = useCreateSupportRequest();
+  const sending = create.isPending;
   const open = shell.surface === "support";
-  const send = async () => {
+  const send = () => {
     if (!text.trim()) return;
-    setSending(true);
-    // MOCK: POST /support/requests not in openapi.json — delivered by the backend's support inbox when it exists.
-    await new Promise((r) => setTimeout(r, 400));
-    setSending(false);
-    setText("");
-    shell.close();
-    toast(t("support.sent"));
+    create.mutate(
+      { kind: "question", message: text.trim().slice(0, 2000), page: supportPage(pathname) },
+      {
+        onSuccess: (res) => {
+          setText("");
+          shell.close();
+          toast(t("support.sentRef", { reference: res.reference }));
+        },
+        onError: (err) => toast(isApiError(err, "rate_limited") ? t("states.requestsLimited") : errorMessage(err)),
+      },
+    );
   };
   return (
     <Drawer

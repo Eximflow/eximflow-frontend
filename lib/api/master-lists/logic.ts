@@ -3,6 +3,7 @@
  * Checks return problem codes; screens translate them (`lists.master.problems.<code>`) and the mock
  * server answers with the English copy in `PROBLEM_COPY`.
  */
+import { isApiError } from "@/lib/api/core/errors";
 import type { MasterEntry, MasterEntryInput, MasterListKind, PlaceKind, UnitKind } from "./api";
 
 export const MASTER_KINDS: MasterListKind[] = ["units", "package_types", "ports"];
@@ -42,6 +43,9 @@ export const PROBLEM_COPY: Record<MasterProblem, string> = {
   nearest_port_format: "Use the port's UN/LOCODE, like INNSA.",
 };
 
+/** A create/edit body as the form or the mock holds it: any field may be absent or null. */
+export type MasterDraft = { [K in keyof MasterEntryInput]?: MasterEntryInput[K] | null };
+
 const POSITIVE = /^(?:0|[1-9]\d{0,11})(?:\.\d{1,6})?$/;
 const isPositive = (v: string) => POSITIVE.test(v) && /[1-9]/.test(v);
 
@@ -51,7 +55,7 @@ export function normaliseCode(code: string): string {
 }
 
 /** Field → problem for one entry. `standard` holds the codes of the standard list for that kind (units: code → unit kind). */
-export function masterEntryProblems(kind: MasterListKind, v: Partial<MasterEntryInput>, standard: { codes?: ReadonlySet<string>; unitKinds?: ReadonlyMap<string, UnitKind> } = {}): Partial<Record<keyof MasterEntryInput, MasterProblem>> {
+export function masterEntryProblems(kind: MasterListKind, v: MasterDraft, standard: { codes?: ReadonlySet<string>; unitKinds?: ReadonlyMap<string, UnitKind> } = {}): Partial<Record<keyof MasterEntryInput, MasterProblem>> {
   const e: Partial<Record<keyof MasterEntryInput, MasterProblem>> = {};
   const code = normaliseCode(v.code ?? "");
   if (!code) e.code = "code_required";
@@ -66,11 +70,11 @@ export function masterEntryProblems(kind: MasterListKind, v: Partial<MasterEntry
     if (!v.unit_kind) e.unit_kind = "unit_kind_required";
     if (!v.base_code) e.base_code = "base_required";
     else if (v.unit_kind && standard.unitKinds && standard.unitKinds.get(v.base_code) !== v.unit_kind) e.base_code = "base_kind";
-    if (!v.factor_to_base || !isPositive(v.factor_to_base.trim())) e.factor_to_base = "factor_positive";
+    if (!v.factor_to_base || !isPositive(String(v.factor_to_base).trim())) e.factor_to_base = "factor_positive";
   }
   if (kind === "package_types") {
     for (const f of ["length_cm", "width_cm", "height_cm", "tare_kg"] as const) {
-      const x = v[f]?.trim();
+      const x = v[f] == null ? undefined : String(v[f]).trim();
       if (x && !isPositive(x)) e[f] = "dimension_positive";
     }
   }
@@ -120,4 +124,16 @@ export function matchesEntry(e: MasterEntry, q: string): boolean {
   const s = q.trim().toLowerCase();
   if (!s) return true;
   return [e.code, e.name, e.notes, e.nearest_port, e.country_code, e.symbol].some((x) => x?.toLowerCase().includes(s));
+}
+
+/**
+ * The text for the Code field when the server refuses a create/edit because of the code (409):
+ * `code_is_standard` shows the catalogue text (`standardText`), `code_taken` the server's own detail.
+ * Any other error gives `undefined`: the caller rethrows it.
+ */
+export function codeConflictMessage(err: unknown, standardText: string): string | undefined {
+  if (!isApiError(err, "conflict")) return undefined;
+  if (err.code === "code_is_standard") return standardText;
+  if (err.code === "code_taken") return err.message;
+  return undefined;
 }
