@@ -753,6 +753,37 @@
       "per_lot": "Por lote",
       "per_unit": "Por unidad",
       "percent": "Porcentaje"
+    },
+    "pack": {
+      "howLabel": "Tasa de {programme}",
+      "manual": "Escribir una tasa",
+      "pack": "Tasa del paquete de tu país",
+      "asOf": "Tasas vigentes el {date} para mercancías a {country}",
+      "asOfNoDestination": "Tasas vigentes el {date}. El comprador no tiene país, así que solo se aplican las tasas sin límite de destino.",
+      "loadFailed": "No se pudieron cargar las tasas del paquete de tu país. Aún puedes escribir una tasa.",
+      "noLongerInPack": "El paquete de tu país ya no tiene tasas para {programme}. Escribe una tasa en su lugar.",
+      "matched": "coincide con {prefix}",
+      "fromHs": "Código SA: el producto no tiene código nacional de exportación",
+      "notified": "notificada {rate}%",
+      "cap": "Tope {amount} {currency} por {unit}",
+      "inForce": "Vigente del {from} al {to}",
+      "inForceOpen": "Vigente desde el {from}",
+      "sources": "Fuentes",
+      "addCode": "Añadir el código de exportación",
+      "status": {
+        "applied": "Aplicada",
+        "unverified": "No aplicada: la tasa aún no se ha comprobado con su fuente",
+        "no_code": "Este producto no tiene código de exportación para tu país",
+        "no_rate": "No hay tasa vigente para este código, fecha y destino",
+        "cap_unit": "No aplicada: el tope es por una unidad a la que esta línea no se puede convertir",
+        "fx_missing": "No aplicada: falta el tipo de cambio de la moneda del tope"
+      },
+      "unverifiedBanner": "Las tasas de {n} línea(s) aún no se han comprobado con su fuente, así que no se cuentan. Revisa las fuentes y úsalas si son correctas.",
+      "useAnyway": "Usar las tasas sin comprobar de todos modos",
+      "undoConfirm": "No usarlas",
+      "confirmedPending": "Confirmaste esta tasa. Cuenta cuando guardes la hoja de costes.",
+      "confirmedSaved": "Aplicada: confirmaste esta tasa",
+      "ladderPending": "Las tasas del paquete de tu país se suman a «Con incentivos» cuando guardes la hoja de costes."
     }
   },
   "marginDialog": {
