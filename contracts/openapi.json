@@ -1,6 +1,167 @@
 {
   "components": {
     "schemas": {
+      "AIDraftCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/JsonValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current"
+          },
+          "instruction": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instruction"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DraftKind"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DraftSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DraftSubject"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "AIDraftCreate",
+        "type": "object"
+      },
+      "AIDraftKindRead": {
+        "properties": {
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/DraftKindFieldRead"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DraftKind"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "fields"
+        ],
+        "title": "AIDraftKindRead",
+        "type": "object"
+      },
+      "AIDraftOutcome": {
+        "additionalProperties": false,
+        "properties": {
+          "changed": {
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Changed",
+            "type": "array"
+          },
+          "kept": {
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Kept",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "saved",
+              "discarded"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "AIDraftOutcome",
+        "type": "object"
+      },
+      "AIDraftRead": {
+        "properties": {
+          "draft_id": {
+            "format": "uuid",
+            "title": "Draft Id",
+            "type": "string"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/DraftFieldRead"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DraftKind"
+          },
+          "missing": {
+            "items": {
+              "$ref": "#/components/schemas/DraftMissingRead"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "run": {
+            "$ref": "#/components/schemas/DraftRunRead"
+          }
+        },
+        "required": [
+          "draft_id",
+          "kind",
+          "fields",
+          "missing",
+          "run"
+        ],
+        "title": "AIDraftRead",
+        "type": "object"
+      },
       "AIFeature": {
         "description": "One switch per AI feature. Keys match `AutomationKey` where the feature is an automation.",
         "enum": [
@@ -21,7 +182,9 @@
           "collections_desk",
           "sales_desk",
           "form_drafts",
-          "report_questions"
+          "report_questions",
+          "voice_notes",
+          "translation"
         ],
         "title": "AIFeature",
         "type": "string"
@@ -27212,6 +27375,129 @@
         "title": "DeskPlanItemRead",
         "type": "object"
       },
+      "DeskSummaryRead": {
+        "description": "One desk on the overview: its mode, its cases by bucket, spend and accuracy.",
+        "properties": {
+          "accuracy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MeasuredRate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "action_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Action Types",
+            "type": "array"
+          },
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "cases_over_budget": {
+            "title": "Cases Over Budget",
+            "type": "integer"
+          },
+          "done_7d": {
+            "title": "Done 7D",
+            "type": "integer"
+          },
+          "feature_key": {
+            "title": "Feature Key",
+            "type": "string"
+          },
+          "in_progress": {
+            "title": "In Progress",
+            "type": "integer"
+          },
+          "jobs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Jobs",
+            "type": "array"
+          },
+          "key": {
+            "$ref": "#/components/schemas/DeskKey"
+          },
+          "last_turn_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Turn At"
+          },
+          "mode": {
+            "enum": [
+              "off",
+              "shadow",
+              "on"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "mode_label": {
+            "title": "Mode Label",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "open_cases": {
+            "title": "Open Cases",
+            "type": "integer"
+          },
+          "paused_cases": {
+            "title": "Paused Cases",
+            "type": "integer"
+          },
+          "scheduled": {
+            "title": "Scheduled",
+            "type": "integer"
+          },
+          "spent_usd_month": {
+            "title": "Spent Usd Month",
+            "type": "string"
+          },
+          "waiting_for_you": {
+            "title": "Waiting For You",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "feature_key",
+          "available",
+          "mode",
+          "mode_label",
+          "open_cases",
+          "paused_cases",
+          "waiting_for_you",
+          "scheduled",
+          "in_progress",
+          "done_7d",
+          "cases_over_budget",
+          "spent_usd_month",
+          "last_turn_at",
+          "accuracy",
+          "jobs",
+          "action_types"
+        ],
+        "title": "DeskSummaryRead",
+        "type": "object"
+      },
       "DeskTurnPage": {
         "properties": {
           "items": {
@@ -31237,6 +31523,333 @@
           "complete"
         ],
         "title": "DocumentsTrackRead",
+        "type": "object"
+      },
+      "DraftEvidenceRead": {
+        "properties": {
+          "bbox": {
+            "anyOf": [
+              {
+                "maxItems": 4,
+                "minItems": 4,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bbox"
+          },
+          "document_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Id"
+          },
+          "kind": {
+            "enum": [
+              "message",
+              "document",
+              "text",
+              "record"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "message_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Id"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "record_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Id"
+          },
+          "record_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Type"
+          },
+          "source_label": {
+            "title": "Source Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "source_label"
+        ],
+        "title": "DraftEvidenceRead",
+        "type": "object"
+      },
+      "DraftFieldRead": {
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/DraftEvidenceRead"
+            },
+            "minItems": 1,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "reasoning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reasoning"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "label",
+          "value",
+          "confidence",
+          "evidence"
+        ],
+        "title": "DraftFieldRead",
+        "type": "object"
+      },
+      "DraftKind": {
+        "enum": [
+          "quotation",
+          "party",
+          "contact"
+        ],
+        "title": "DraftKind",
+        "type": "string"
+      },
+      "DraftKindFieldRead": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "label"
+        ],
+        "title": "DraftKindFieldRead",
+        "type": "object"
+      },
+      "DraftMissingRead": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "not_stated",
+              "evidence_not_found",
+              "invalid_value",
+              "no_catalogue_match",
+              "no_list_price",
+              "tax_id_invalid"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "label",
+          "reason"
+        ],
+        "title": "DraftMissingRead",
+        "type": "object"
+      },
+      "DraftRunRead": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "prompt_version": {
+            "title": "Prompt Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "model",
+          "prompt_version"
+        ],
+        "title": "DraftRunRead",
+        "type": "object"
+      },
+      "DraftSource": {
+        "additionalProperties": false,
+        "description": "Exactly one of `message_id`, `document_id` or `text`.",
+        "properties": {
+          "document_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Id"
+          },
+          "message_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Id"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "title": "DraftSource",
+        "type": "object"
+      },
+      "DraftSubject": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SubjectType"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "title": "DraftSubject",
         "type": "object"
       },
       "DrawdownRead": {
@@ -63829,6 +64442,208 @@
         "title": "NavCountsRead",
         "type": "object"
       },
+      "NextStepItemRead": {
+        "properties": {
+          "approval_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Id"
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline"
+          },
+          "decided_by_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By Name"
+          },
+          "depends_on": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Depends On",
+            "type": "array"
+          },
+          "desk": {
+            "$ref": "#/components/schemas/DeskKey"
+          },
+          "desk_name": {
+            "title": "Desk Name",
+            "type": "string"
+          },
+          "done_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Done At"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "next_action": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeskNextActionRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "integer"
+          },
+          "proposed_by_desk": {
+            "title": "Proposed By Desk",
+            "type": "boolean"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "provenance_label": {
+            "title": "Provenance Label",
+            "type": "string"
+          },
+          "scheduled_for": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled For"
+          },
+          "state": {
+            "$ref": "#/components/schemas/OpenItemState"
+          },
+          "state_label": {
+            "title": "State Label",
+            "type": "string"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "waiting_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waiting On"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "deadline",
+          "depends_on",
+          "priority",
+          "waiting_on",
+          "provenance",
+          "provenance_label",
+          "state",
+          "state_label",
+          "approval_id",
+          "task_id",
+          "scheduled_for",
+          "done_at",
+          "next_action",
+          "proposed_by_desk",
+          "decided_by_name",
+          "desk",
+          "desk_name"
+        ],
+        "title": "NextStepItemRead",
+        "type": "object"
+      },
+      "NextStepsRead": {
+        "description": "The desks' open items on one record, computed from its facts: no model is called.",
+        "properties": {
+          "ai_planning": {
+            "title": "Ai Planning",
+            "type": "boolean"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NextStepItemRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_type": {
+            "title": "Subject Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject_type",
+          "subject_id",
+          "items",
+          "ai_planning",
+          "generated_at"
+        ],
+        "title": "NextStepsRead",
+        "type": "object"
+      },
       "NotificationKind": {
         "description": "What a notification is about; preferences are kept per kind.",
         "enum": [
@@ -90088,6 +90903,178 @@
         "title": "ReportAmountRead",
         "type": "object"
       },
+      "ReportAskAlternative": {
+        "properties": {
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "report_key": {
+            "$ref": "#/components/schemas/ReportKey"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report_key",
+          "title",
+          "explanation"
+        ],
+        "title": "ReportAskAlternative",
+        "type": "object"
+      },
+      "ReportAskCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "ReportAskCreate",
+        "type": "object"
+      },
+      "ReportAskDropped": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "reason"
+        ],
+        "title": "ReportAskDropped",
+        "type": "object"
+      },
+      "ReportAskQuery": {
+        "properties": {
+          "filters": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "group_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group By"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort"
+          }
+        },
+        "required": [
+          "filters",
+          "group_by",
+          "sort"
+        ],
+        "title": "ReportAskQuery",
+        "type": "object"
+      },
+      "ReportAskRead": {
+        "properties": {
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/ReportAskAlternative"
+            },
+            "title": "Alternatives",
+            "type": "array"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "dropped": {
+            "items": {
+              "$ref": "#/components/schemas/ReportAskDropped"
+            },
+            "title": "Dropped",
+            "type": "array"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "query": {
+            "$ref": "#/components/schemas/ReportAskQuery"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "report_key": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReportKey"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReportQuestionStatus"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "status",
+          "report_key",
+          "title",
+          "query",
+          "explanation",
+          "confidence",
+          "alternatives",
+          "dropped"
+        ],
+        "title": "ReportAskRead",
+        "type": "object"
+      },
       "ReportCatalogue": {
         "properties": {
           "base_currency": {
@@ -90560,6 +91547,16 @@
         ],
         "title": "ReportOption",
         "type": "object"
+      },
+      "ReportQuestionStatus": {
+        "description": "How one question asked of the reports ended (`report_question_runs.status`).",
+        "enum": [
+          "answered",
+          "unsupported",
+          "failed"
+        ],
+        "title": "ReportQuestionStatus",
+        "type": "string"
       },
       "ReportRateRead": {
         "description": "1 `currency` = `rate` units of the base currency (ADR 0103).",
@@ -127626,6 +128623,265 @@
         ]
       }
     },
+    "/api/v1/ai/drafts": {
+      "post": {
+        "description": "Values come with a verbatim quote from the source (or the record they come from) and a\nconfidence; prices, customers and products come from your records, never from the source.\nFields already filled in `current` are never offered. 403 permission or `costs_hidden`, 404\nsubject or source, 409 `ai_feature_disabled` / `document_not_ready`, 422\n`draft_source_required` / `draft_subject_unsupported` / `document_no_text` / `draft_failed`,\n503 `draft_deferred`.",
+        "operationId": "create_ai_draft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIDraftCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AIDraftRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Draft the empty fields of a form with AI, each with its evidence",
+        "tags": [
+          "ai"
+        ],
+        "x-screens": [
+          "AI-09"
+        ]
+      }
+    },
+    "/api/v1/ai/drafts/kinds": {
+      "get": {
+        "description": "Form paths; list items are written with `*` (for example `lines.*.quantity`).",
+        "operationId": "list_ai_draft_kinds",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AIDraftKindRead"
+                  },
+                  "title": "Response List Ai Draft Kinds",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the forms Draft with AI can fill and their fields",
+        "tags": [
+          "ai"
+        ],
+        "x-screens": [
+          "AI-09"
+        ]
+      }
+    },
+    "/api/v1/ai/drafts/{draft_id}/outcome": {
+      "post": {
+        "description": "Only your own draft (404 `ai_draft_not_found` otherwise); 409 `draft_already_decided`;\n422 `draft_outcome_invalid` for repeated, overlapping or too many paths.",
+        "operationId": "record_ai_draft_outcome",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "draft_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Draft Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIDraftOutcome"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Record whether a drafted form was saved or discarded",
+        "tags": [
+          "ai"
+        ],
+        "x-screens": [
+          "AI-09"
+        ]
+      }
+    },
     "/api/v1/ai/features": {
       "get": {
         "description": "Every AI feature's effective state for this workspace, why, and the manual way.",
@@ -141266,6 +142522,197 @@
         "summary": "Ask AI to look at a record now",
         "tags": [
           "desk cases"
+        ],
+        "x-screens": [
+          "AI-10",
+          "AI-11"
+        ]
+      }
+    },
+    "/api/v1/desks": {
+      "get": {
+        "description": "Always four rows, in desk order, with the cases the caller may read.",
+        "operationId": "list_desks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DeskSummaryRead"
+                  },
+                  "title": "Response List Desks",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the desks",
+        "tags": [
+          "desks"
+        ],
+        "x-screens": [
+          "AI-10",
+          "AI-11"
+        ]
+      }
+    },
+    "/api/v1/desks/{desk}/turns": {
+      "get": {
+        "description": "Newest first, across the desk's cases on records the caller may read.",
+        "operationId": "list_desk_turns",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "desk",
+            "required": true,
+            "schema": {
+              "title": "Desk",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 200,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeskTurnPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List a desk's turns",
+        "tags": [
+          "desks"
         ],
         "x-screens": [
           "AI-10",
@@ -162781,6 +164228,113 @@
         ]
       }
     },
+    "/api/v1/invoices/{invoice_id}/next-steps": {
+      "get": {
+        "operationId": "get_invoice_next_steps",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "invoice_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invoice Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "desk",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeskKey"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Desk"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextStepsRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Next steps on an invoice",
+        "tags": [
+          "desks"
+        ],
+        "x-screens": [
+          "AI-10"
+        ]
+      }
+    },
     "/api/v1/invoices/{invoice_id}/notes": {
       "get": {
         "operationId": "list_invoice_notes",
@@ -179838,6 +181392,113 @@
         ],
         "x-screens": [
           "ENQ-06"
+        ]
+      }
+    },
+    "/api/v1/orders/requirements/{requirement_id}/next-steps": {
+      "get": {
+        "operationId": "get_requirement_next_steps",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "requirement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Requirement Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "desk",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeskKey"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Desk"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextStepsRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Next steps on an enquiry",
+        "tags": [
+          "desks"
+        ],
+        "x-screens": [
+          "AI-10"
         ]
       }
     },
@@ -205294,6 +206955,97 @@
         ]
       }
     },
+    "/api/v1/reports/ask": {
+      "post": {
+        "description": "The report, filters, grouping and sort that answer a question, checked against the report\nas the caller sees it. No report data and no SQL: open the query in the report viewer. A model\nfailure is a 200 with `status: \"failed\"` and the way to do it by hand.",
+        "operationId": "ask_report_question",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportAskCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportAskRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Answer a question with a report and its filters",
+        "tags": [
+          "reports"
+        ],
+        "x-screens": [
+          "RPT-01",
+          "RPT-02"
+        ]
+      }
+    },
     "/api/v1/reports/{key}": {
       "get": {
         "description": "Filters, grouping and sort are checked against the report as the caller sees it (422).\nMoney is exact (string decimals) with its currency column; base-currency figures use the\nlisted rates and stay empty while a rate is missing. Times are in the workspace's zone.",
@@ -220061,6 +221813,113 @@
         "x-screens": [
           "SHP-03h",
           "SHP-15"
+        ]
+      }
+    },
+    "/api/v1/shipments/{shipment_id}/next-steps": {
+      "get": {
+        "operationId": "get_shipment_next_steps",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Shipment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "desk",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeskKey"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Desk"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextStepsRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Next steps on a shipment",
+        "tags": [
+          "desks"
+        ],
+        "x-screens": [
+          "AI-10"
         ]
       }
     },
