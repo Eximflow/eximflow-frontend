@@ -33,6 +33,7 @@ import { AnalysisPanel } from "./analysis-panel";
 import { FollowUpDialog } from "./follow-up-dialog";
 import { ReasonDialog } from "../reason-dialog";
 import { lostReasons } from "../stage-moves";
+import { NextStepsPanel } from "@/components/ai-ops/next-steps";
 import { Amount, ChainStrip, PlaceName, Qty, SalesStatus, Section, salesDependentHref, useSalesAccess, useSalesT, useSalesTx, ScrollX } from "../shared";
 
 export function EnquiryScreen({ id }: { id: string }) {
@@ -285,6 +286,7 @@ export function EnquiryScreen({ id }: { id: string }) {
                 ) : undefined,
                 related: r.quotations.map((q) => ({ id: q.id, ref: t("quotation.revision", { n: q.revision }), label: t("chain.quotation"), href: SALES_ROUTES.quotation(q.id), type: "quotation", status: <SalesStatus status={q.status} /> })),
                 comments: <CommentsPanel subject={subject} compact readOnly={!access.canWrite} />,
+                extra: <NextStepsPanel subjectType="requirement" subjectId={r.id} className="px-4 py-4" />,
               }
             : undefined
         }

@@ -177,7 +177,10 @@
       "dry_run": "Aurait agi (mode fantôme)"
     },
     "nextSteps": "Prochaines étapes",
-    "nextStepsManual": "Liste de contrôle (IA désactivée pour ce poste)",
+    "nextStepsManual": "Liste de contrôle",
+    "plannedBy": "Planifié par {desk}",
+    "plannedByDesks": "Planifié par les postes",
+    "notAvailable": "Pas encore disponible.",
     "subtitle": "Des postes d’IA calqués sur les rôles de votre équipe",
     "purpose": {
       "documentation": "Lit, vérifie et rédige les documents ; relance les corrections et les dépôts.",

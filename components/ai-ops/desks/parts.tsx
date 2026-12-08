@@ -159,7 +159,7 @@ export function TurnRow({ turn, showCase }: { turn: DeskTurn; showCase?: boolean
           <Chip tone={tone} className="h-5">
             {tx(`desks.turnKinds.${h.kind}`)}
           </Chip>
-          {showCase && <span className="mono whitespace-nowrap text-ink-3">{turn.subject_ref}</span>}
+          {showCase && turn.subject_ref && <span className="mono whitespace-nowrap text-ink-3">{turn.subject_ref}</span>}
           <time dateTime={turn.started_at} className="ms-auto tabular-nums" suppressHydrationWarning>
             {formatRelative(turn.started_at, now)}
           </time>

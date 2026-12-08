@@ -177,7 +177,10 @@
       "dry_run": "Lo habría hecho (modo sombra)"
     },
     "nextSteps": "Próximos pasos",
-    "nextStepsManual": "Lista de comprobación (la IA está desactivada en este puesto)",
+    "nextStepsManual": "Lista de comprobación",
+    "plannedBy": "Planificado por {desk}",
+    "plannedByDesks": "Planificado por los puestos",
+    "notAvailable": "Aún no disponible.",
     "subtitle": "Puestos de IA organizados como los roles de tu equipo",
     "purpose": {
       "documentation": "Lee, revisa y redacta documentos; persigue correcciones y presentaciones.",

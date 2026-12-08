@@ -20,6 +20,7 @@ import { RiskDot } from "../parts/risk-chip";
 import { RouteCard } from "../parts/route-card";
 import { useShipmentRecord } from "../record/context";
 import { Section, SectionState, TabTitle } from "./section";
+import { NextStepsPanel } from "@/components/ai-ops/next-steps";
 
 /** Where each risk reason is fixed. */
 function reasonTab(code: string): "booking" | "tracking" | "money" | "tasks" | "documents" | null {
@@ -292,6 +293,9 @@ export function PlanTab() {
           <InlandTrips />
         </div>
         <div className="flex min-w-0 flex-col gap-4">
+          <div className="rounded-card border border-hairline bg-panel px-4 py-3.5 shadow-raise md:px-5">
+            <NextStepsPanel subjectType="shipment" subjectId={ctx.id} />
+          </div>
           <DocumentsProgress />
           <Section title={t("deadline.title")} className={cn(ctx.railVisible && "hidden")}>
             <DeadlineList deadlines={s?.next_deadlines ?? []} placeZone={portTimeZone(d.pol) ?? undefined} placeLabel={d.pol ?? undefined} limit={8} />
