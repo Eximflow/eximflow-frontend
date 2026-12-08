@@ -501,7 +501,8 @@
         "tooMany": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
         "signedOut": "Tu sesión ha terminado. Vuelve a iniciar sesión para crear el espacio de trabajo.",
         "fields": "Hay datos que corregir. Revisa los campos de abajo.",
-        "generic": "No hemos podido crear el espacio de trabajo. Inténtalo de nuevo."
+        "generic": "No hemos podido crear el espacio de trabajo. Inténtalo de nuevo.",
+        "openFailed": "Tu espacio de trabajo está listo, pero no hemos podido abrirlo. Inténtalo de nuevo."
       }
     },
     "invite": {

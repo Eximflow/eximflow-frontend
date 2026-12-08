@@ -501,7 +501,8 @@
         "tooMany": "Trop de tentatives. Patientez quelques minutes, puis réessayez.",
         "signedOut": "Votre session a pris fin. Reconnectez-vous pour créer l’espace de travail.",
         "fields": "Certaines informations sont à corriger. Vérifiez les champs ci-dessous.",
-        "generic": "Nous n’avons pas pu créer l’espace de travail. Réessayez."
+        "generic": "Nous n’avons pas pu créer l’espace de travail. Réessayez.",
+        "openFailed": "Votre espace de travail est prêt, mais nous n’avons pas pu l’ouvrir. Réessayez."
       }
     },
     "invite": {
