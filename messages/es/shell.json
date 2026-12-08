@@ -523,7 +523,9 @@
       "revokedBody": "Esta invitación se retiró. Pide a {name} una nueva.",
       "revokedBodyNoName": "Esta invitación se retiró. Pide una nueva a la persona que te invitó.",
       "expiredBodyNoName": "Esta invitación ha caducado. Pide a la persona que te invitó que te envíe una nueva.",
-      "finishing": "Abriendo el espacio de trabajo al que te invitaron."
+      "finishing": "Abriendo el espacio de trabajo al que te invitaron.",
+      "otherAccount": "Has iniciado sesión como {email}. Esta invitación es para {invited}. Cierra sesión para aceptarla.",
+      "signOut": "Cerrar sesión para aceptar"
     },
     "reset": {
       "title": "Restablece tu contraseña",

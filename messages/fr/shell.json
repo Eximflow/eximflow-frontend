@@ -523,7 +523,9 @@
       "revokedBody": "Cette invitation a été retirée. Demandez-en une nouvelle à {name}.",
       "revokedBodyNoName": "Cette invitation a été retirée. Demandez-en une nouvelle à la personne qui vous a invité.",
       "expiredBodyNoName": "Cette invitation a expiré. Demandez à la personne qui vous a invité de vous en envoyer une nouvelle.",
-      "finishing": "Ouverture de l’espace de travail auquel vous êtes invité."
+      "finishing": "Ouverture de l’espace de travail auquel vous êtes invité.",
+      "otherAccount": "Vous êtes connecté en tant que {email}. Cette invitation est destinée à {invited}. Déconnectez-vous pour l’accepter.",
+      "signOut": "Se déconnecter pour accepter"
     },
     "reset": {
       "title": "Réinitialisez votre mot de passe",
