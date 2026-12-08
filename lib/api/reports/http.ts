@@ -23,7 +23,7 @@ const enc = encodeURIComponent;
 export const reportsHttp: ReportsApi = {
   catalogue: async (signal) => toCatalogue(await callOp("list_reports", { signal })),
 
-  run: async (key, query, signal) => toReportResult(await callOp("get_report", { path: { key: toBackendKey(key) }, query: toBackendQuery(query), signal })),
+  run: async (key, query, signal) => toReportResult(await callOp("get_report", { path: { key: toBackendKey(key) }, query: toBackendQuery(query, toBackendKey(key)), signal })),
 
   // MOCK: POST /reports/ask {question} not in openapi.json (AI twin; "questions answered as reports", AG2).
   ask: (question, signal) => request<ReportAskResult>("/reports/ask", { method: "POST", body: { question }, signal, idempotencyKey: false }),

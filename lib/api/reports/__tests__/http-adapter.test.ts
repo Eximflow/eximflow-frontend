@@ -204,4 +204,55 @@ describe("reports over the report engine (#21)", () => {
     expect(polls).toBe(2);
     expect(calls[1].url).toMatch(/\/api\/v1\/exports\/e1$/);
   });
+
+  it("q and rate_source go only to reports that define them", async () => {
+    const calls = stubFetch(() => reportData({ key: "lc" }));
+    const params = (i: number) => JSON.parse(new URL(calls[i].url, "http://x").searchParams.get("filters") ?? "{}");
+    await reportsHttp.run("lc", { q: "x", rate_source: "bank", filters: { status: "open" } });
+    expect(params(0)).toEqual({ status: "open" });
+    await reportsHttp.run("order-book", { q: "x", rate_source: "bank" });
+    expect(params(1)).toEqual({ q: "x" });
+    await reportsHttp.run("ageing", { q: "x", rate_source: "bank" });
+    expect(params(2)).toEqual({ q: "x", rate_source: "bank" });
+    await reportsHttp.run("sales", { q: "x" });
+    expect(calls[3].url).not.toContain("filters=");
+    stubFetch(() => ({ id: "e", status: "queued", report: "lc", format: "csv", resource: "report", columns: [], filters: {} }));
+    const spy = vi.mocked(fetch);
+    await reportsHttp.startExport({ report: "lc", format: "csv", query: { q: "x", rate_source: "bank" } });
+    expect(JSON.parse(String(spy.mock.calls[0][1]?.body)).filters).toEqual({});
+  });
+
+  it("a money cell with no currency source has a null currency, not the base", async () => {
+    stubFetch(() => reportData({ columns: [col("amt", "money")], rows: [{ id: "r", links: {}, values: { amt: "5.00" } }], totals: { count: 1, values: {} }, groups: [] }));
+    const r = await reportsHttp.run("ageing", {});
+    expect(r.rows[0].cells.amt).toEqual({ amount: "5.00", currency: null });
+  });
+
+  it("failed export error and 422 too_many_rows reach the failure callback", async () => {
+    const { useReportExport } = await import("../hooks");
+    const { renderHook } = await import("@testing-library/react");
+    const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+    const { createElement } = await import("react");
+    const wrapper = ({ children }: { children: React.ReactNode }) => createElement(QueryClientProvider, { client: new QueryClient() }, children);
+    const req = { report: "ageing" as const, format: "pdf" as const, query: {} };
+
+    stubFetch((c) =>
+      c.method === "POST"
+        ? { id: "e1", status: "queued", report: "receivables-ageing", format: "pdf", resource: "report", columns: [], filters: {} }
+        : { id: "e1", status: "failed", error: "Renderer crashed", report: "receivables-ageing", format: "pdf", resource: "report", columns: [], filters: {} },
+    );
+    const failed = vi.fn();
+    const { result } = renderHook(() => useReportExport({ intervalMs: 1 }), { wrapper });
+    await result.current(req, { onFailed: failed });
+    expect(failed).toHaveBeenCalledWith("Renderer crashed");
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(JSON.stringify({ title: "Too many rows", status: 422, detail: "PDF exports are limited to 2,000 rows.", code: "too_many_rows", rows: 5000, limit: 2000 }), { status: 422, headers: { "content-type": "application/problem+json" } })),
+    );
+    const failed2 = vi.fn();
+    await result.current(req, { onFailed: failed2 });
+    expect(failed2).toHaveBeenCalledTimes(1);
+    expect(String(failed2.mock.calls[0][0])).toContain("2,000 rows");
+  });
 });

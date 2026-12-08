@@ -314,7 +314,8 @@ const FILTER_TYPE: Partial<Record<ServerFilter["type"], FilterType>> = {
 function toFilters(filters: ServerFilter[]): ReportFilterDef[] {
   const out: ReportFilterDef[] = [];
   for (const f of filters) {
-    if (f.key === "q" || f.key === "rate_source") continue;
+    if (f.key === "q" || f.key === "rate_source" || f.key === "dimension")
+      continue;
     const type = FILTER_TYPE[f.type];
     if (!type) continue;
     const def: ReportFilterDef = { key: f.key, label: f.label, type };
@@ -383,9 +384,13 @@ export function toCatalogue(c: Schema<"ReportCatalogue">): ReportCatalogue {
 
 /* ------------------------------------------------------------------ query */
 
+/** Reports without a `q` filter (backend `app/core/reports.py`); only receivables-ageing has `rate_source`. */
+const NO_SEARCH: ReadonlySet<BackendKey> = new Set(["lc", "sales"]);
+
 /** The set filters as the JSON object the backend takes (`q` and `rate_source` ride along when set). */
 export function toBackendFilters(
   query: Pick<ReportQuery, "filters" | "q" | "rate_source">,
+  backendKey: BackendKey,
 ): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(query.filters ?? {})) {
@@ -397,8 +402,10 @@ export function toBackendFilters(
       out[k] = range;
     } else out[k] = v;
   }
-  if (query.q) out.q = query.q;
-  if (query.rate_source) out.rate_source = query.rate_source;
+  // The server answers 422 unknown_filter for a key the report doesn't define.
+  if (query.q && !NO_SEARCH.has(backendKey)) out.q = query.q;
+  if (query.rate_source && backendKey === "receivables-ageing")
+    out.rate_source = query.rate_source;
   return out;
 }
 
@@ -411,8 +418,11 @@ export interface BackendReportQuery {
 }
 
 /** `ReportQuery` → the `get_report` query string params. No `filters` when none are set; `limit` is clamped to 200. */
-export function toBackendQuery(query: ReportQuery): BackendReportQuery {
-  const filters = toBackendFilters(query);
+export function toBackendQuery(
+  query: ReportQuery,
+  backendKey: BackendKey,
+): BackendReportQuery {
+  const filters = toBackendFilters(query, backendKey);
   const out: BackendReportQuery = {};
   if (Object.keys(filters).length) out.filters = JSON.stringify(filters);
   if (query.group_by) out.group_by = query.group_by;
@@ -436,7 +446,6 @@ function cell(
   c: ServerColumn,
   type: ColumnType,
   values: ReportRow["cells"] | Record<string, boolean | number | string | null>,
-  base: string,
 ): ReportCellValue {
   const v = values[c.key] ?? null;
   if (v === null) return null;
@@ -446,8 +455,12 @@ function cell(
       const currency =
         (c.currency_column ? values[c.currency_column] : null) ??
         c.currency ??
-        base;
-      return { amount: String(v), currency: String(currency) };
+        null;
+      // No currency to read (neither a currency column nor a base one): leave it null, never guess the base.
+      return {
+        amount: String(v),
+        currency: (currency === null ? null : String(currency)) as string,
+      };
     }
     case "quantity": {
       const unit = c.unit_column ? values[c.unit_column] : null;
@@ -527,7 +540,7 @@ export function toReportResult(data: Schema<"ReportData">): ReportResult {
   const rows: ReportRow[] = data.rows.map((r) => {
     const cells: Record<string, ReportCellValue> = {};
     for (const c of data.columns)
-      cells[c.key] = cell(c, types.get(c.key)!, r.values, base);
+      cells[c.key] = cell(c, types.get(c.key)!, r.values);
     const linked = refs.find((c) => r.links[c.key]);
     return {
       id: r.id,
@@ -584,7 +597,7 @@ export function toExportBody(req: {
   return {
     report: toBackendKey(req.report),
     format: req.format as Schema<"ExportCreate">["format"],
-    filters: toBackendFilters(req.query) as Schema<"ExportCreate">["filters"],
+    filters: toBackendFilters(req.query, toBackendKey(req.report)) as Schema<"ExportCreate">["filters"],
     group_by: req.query.group_by ?? null,
     sort: req.query.sort ?? null,
     columns: req.columns ?? null,

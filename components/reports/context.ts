@@ -93,13 +93,15 @@ export interface ReportLabels {
   ) => string;
 }
 
+const NO_OPTION_LABELS: Record<string, Record<string, string>> = {};
+
 /** Labels for one report (or the catalogue when `reportKey` is null), in the home pack's words. */
 export function useReportLabels(
   reportKey: ReportKey | null,
   homePack: string | null,
   groups: readonly GroupOption[] = [],
   /** Server labels for enum codes, by field then code (http mode). Used after the translations. */
-  optionLabels: Record<string, Record<string, string>> = {},
+  optionLabels: Record<string, Record<string, string>> = NO_OPTION_LABELS,
 ): ReportLabels {
   const { tl, has } = useReportsT();
   return useMemo(() => {
