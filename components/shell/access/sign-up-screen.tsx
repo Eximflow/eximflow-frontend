@@ -4,20 +4,33 @@
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { TextInput } from "@/components/ui/text-input";
 import { useLocale } from "@/lib/i18n";
+import { ApiError } from "@/lib/api/core";
+import { useIdempotencyKey } from "@/lib/api/core/mutations";
+import { useCreateWorkspace } from "@/lib/api/workspaces/hooks";
 import { ShellIcon } from "../nav-icons";
 import { DEMO_WORKSPACES, useSession as useAuth } from "@/lib/auth";
 import { useShellSession as useSession } from "../session";
 import { useT } from "../i18n";
-import { ClerkWidget, clerkEnabled } from "./clerk";
+import { ClerkOrgBridge, ClerkWidget } from "./clerk";
+import { useClerkOrgApi } from "./clerk-org-api";
 import { AuthCard, AuthFrame, AuthHeading, Notice, authPrimary, authSecondary, emailValid } from "./frame";
 import { CountryPicker, CurrencyPicker } from "@/components/ui/pickers";
 import { homeCurrency } from "./geo";
 
 type Role = "exporter" | "importer" | "trader";
+
+/** Server field (422 `loc`) → the form field that shows its message. */
+const FIELD_OF: Record<string, string> = { name: "company", country: "country", base_currency: "currency", trade_roles: "roles" };
+
+/** Failures worth retrying with the same Idempotency-Key (decision 5). */
+function keepsKey(err: unknown): boolean {
+  if (!(err instanceof ApiError)) return true;
+  return err.kind === "network" || err.status === 429 || err.status === 503 || err.code === "workspace_creation_in_progress";
+}
 
 function regionName(code: string, locale: string): string {
   try {
@@ -43,8 +56,18 @@ export function SignUpScreen() {
   const client = useQueryClient();
   const session = useSession();
   const auth = useAuth();
+  const isClerk = auth.kind === "clerk";
   const adding = params.get("new") === "1" && session.signedIn;
-  const [step, setStep] = useState<1 | 2>(adding ? 2 : 1);
+  const [demoStep, setStep] = useState<1 | 2>(adding ? 2 : 1);
+  // Clerk: step 1 is Clerk's widget, which comes back to /sign-up?new=1 signed in; step 2 follows the session.
+  const step: 1 | 2 = isClerk ? (adding ? 2 : 1) : demoStep;
+  const { org, onReady } = useClerkOrgApi();
+  const createWorkspace = useCreateWorkspace();
+  const idem = useIdempotencyKey();
+  const [failure, setFailure] = useState<{ text: string; signedOut?: boolean } | null>(null);
+  const failed = useRef(false);
+  /** The org of a workspace the backend already created (201): a retry only activates it, never POSTs again. */
+  const createdOrg = useRef<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -75,15 +98,70 @@ export function SignUpScreen() {
     setErrors(errs);
     if (Object.keys(errs).length) return;
     setBusy(true);
-    // MOCK: POST /workspaces not in openapi.json — in production Clerk creates the organisation, the backend's
-    // Clerk webhook (POST /webhooks/clerk) provisions the tenant, then PATCH /workspace sets country and currency.
+    if (isClerk) return createInClerk();
+    // Demo only: the backend's fake-token auth can't create a Clerk organisation, so demo step 2 makes no request.
     await new Promise((r) => setTimeout(r, 600));
     client.clear();
     auth.signInDemo(adding && session.subject ? session.subject : "demo_owner", DEMO_WORKSPACES[0].org);
     router.push("/onboarding");
   };
 
-  const toggleRole = (r: Role) => setRoles((cur) => (cur.includes(r) ? cur.filter((x) => x !== r) : [...cur, r]));
+  /** ACC-02 / ACC-05 with Clerk: the backend creates the workspace and its Clerk organisation (ADR 0457). */
+  const createInClerk = async () => {
+    setFailure(null);
+    try {
+      if (!createdOrg.current) {
+        const body = { name: company.trim(), country, base_currency: currency || "USD", trade_roles: roles };
+        const ws = await createWorkspace.mutateAsync({ body, idempotencyKey: idem.key() });
+        createdOrg.current = ws.external_org_id;
+      }
+      await org?.setActiveOrg(createdOrg.current);
+      client.clear();
+      router.push("/onboarding");
+      failed.current = false;
+      idem.reset();
+    } catch (err) {
+      failed.current = true;
+      if (err instanceof ApiError && err.code === "idempotency_key_reused") idem.reset();
+      else if (!keepsKey(err)) idem.reset();
+      setFailure(createdOrg.current ? { text: t("access.signUp.errors.openFailed") } : failureOf(err));
+      if (err instanceof ApiError && err.status === 422 && err.code !== "auth_provider_refused") {
+        const fields: Record<string, string> = {};
+        for (const [k, msg] of Object.entries(err.fieldErrors)) {
+          const field = FIELD_OF[k.split(".")[0]];
+          if (field) fields[field] ??= msg;
+        }
+        setErrors(fields);
+      }
+      setBusy(false);
+    }
+  };
+
+  const failureOf = (err: unknown): { text: string; signedOut?: boolean } => {
+    if (!(err instanceof ApiError)) return { text: t("access.signUp.errors.generic") };
+    if (err.status === 401) return { text: t("access.signUp.errors.signedOut"), signedOut: true };
+    if (err.code === "jurisdiction_restricted") return { text: t("access.signUp.errors.jurisdictionRestricted") };
+    if (err.code === "workspace_limit") return { text: t("access.signUp.errors.limit") };
+    if (err.code === "workspace_creation_in_progress") return { text: t("access.signUp.errors.inProgress") };
+    if (err.code === "auth_provider_refused") return { text: t("access.signUp.errors.providerRefused") };
+    if (err.status === 503 || err.code === "auth_provider_unavailable") return { text: t("access.signUp.errors.providerUnavailable") };
+    if (err.status === 429) return { text: t("access.signUp.errors.tooMany") };
+    if (err.status === 422) return { text: t("access.signUp.errors.fields") };
+    return { text: t("access.signUp.errors.generic") };
+  };
+
+  /** A changed form after a failure is a different request: it gets a new Idempotency-Key. */
+  const edited = () => {
+    // Once the workspace exists, edits don't make a new one: a retry only activates it.
+    if (!failed.current || createdOrg.current) return;
+    failed.current = false;
+    idem.reset();
+  };
+
+  const toggleRole = (r: Role) => {
+    edited();
+    setRoles((cur) => (cur.includes(r) ? cur.filter((x) => x !== r) : [...cur, r]));
+  };
 
   return (
     <AuthFrame>
@@ -92,7 +170,10 @@ export function SignUpScreen() {
         title={step === 1 ? t("access.signUp.title") : adding ? t("access.signUp.addTitle") : t("access.signUp.companyTitle")}
         sub={step === 1 ? t("access.signUp.sub") : t("access.signUp.companySub")}
       />
-      {clerkEnabled && step === 1 ? (
+      {isClerk && <ClerkOrgBridge onReady={onReady} />}
+      {isClerk && auth.status === "loading" ? (
+        <div aria-busy="true" className="h-48 animate-pulse rounded-panel bg-hover" />
+      ) : isClerk && step === 1 ? (
         <AuthCard>
           <ClerkWidget kind="sign-up" redirectUrl="/sign-up?new=1" />
         </AuthCard>
@@ -128,12 +209,35 @@ export function SignUpScreen() {
         </AuthCard>
       ) : (
         <AuthCard>
+          {failure && (
+            <Notice tone="block">
+              {failure.text}
+              {failure.signedOut && (
+                <>
+                  {" "}
+                  <Link href="/sign-in" className="font-medium">
+                    {t("access.signUp.signIn")}
+                  </Link>
+                </>
+              )}
+            </Notice>
+          )}
           <form onSubmit={create} noValidate className="flex flex-col gap-4">
-            <TextInput label={t("access.fields.company")} autoComplete="organization" value={company} onChange={(v: string) => setCompany(v)} error={errors.company} />
+            <TextInput
+              label={t("access.fields.company")}
+              autoComplete="organization"
+              value={company}
+              onChange={(v: string) => {
+                edited();
+                setCompany(v);
+              }}
+              error={errors.company}
+            />
             <CountryPicker
               label={t("access.fields.country")}
               value={country}
               onChange={(v) => {
+                edited();
                 setCountry(v);
                 if (v) setCurrency(homeCurrency(v));
               }}
@@ -141,7 +245,16 @@ export function SignUpScreen() {
               hint={t("access.signUp.countryHint")}
               placeholder={t("access.signUp.countryPick")}
             />
-            <CurrencyPicker label={t("access.fields.currency")} value={currency || "USD"} onChange={setCurrency} hint={t("access.signUp.currencyHint")} />
+            <CurrencyPicker
+              label={t("access.fields.currency")}
+              value={currency || "USD"}
+              onChange={(v) => {
+                edited();
+                setCurrency(v);
+              }}
+              error={errors.currency}
+              hint={t("access.signUp.currencyHint")}
+            />
             <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
               <legend className="mb-1.5 text-[13px] font-medium text-ink-2">{t("access.signUp.rolesLabel")}</legend>
               <div className="grid grid-cols-3 gap-1.5">
@@ -168,7 +281,7 @@ export function SignUpScreen() {
                   {t("common.back")}
                 </button>
               )}
-              <button type="submit" className={authPrimary} disabled={busy}>
+              <button type="submit" className={authPrimary} disabled={busy || (isClerk && !org)}>
                 {busy ? t("access.signUp.creating") : t("access.signUp.create", { company: company.trim() || t("access.signUp.workspace") })}
               </button>
             </div>

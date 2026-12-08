@@ -4,7 +4,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { TextInput } from "@/components/ui/text-input";
 import { ShellIcon } from "../nav-icons";
@@ -12,12 +12,34 @@ import { DEMO_IDENTITIES, DEMO_SUBJECTS, DEMO_WORKSPACES, useSession, type DemoI
 import { clearSignedOutFlag, initialsOf, useJustSignedOut } from "../session";
 import { Avatar } from "../user-menu";
 import { useT } from "../i18n";
-import { ClerkWidget, clerkEnabled } from "./clerk";
+import { ClerkOrgBridge, ClerkWidget } from "./clerk";
+import { useClerkOrgApi } from "./clerk-org-api";
 import { AuthCard, AuthFrame, AuthHeading, Divider, Notice, authPrimary, authSecondary, emailValid } from "./frame";
 
-/** Only same-site paths are followed after sign-in. */
+/** Characters that let a path become another origin (`/\evil.com`) or hide one: backslash and control characters. */
+const UNSAFE_PATH = /[\\\u0000-\u001f\u007f]/;
+
+/**
+ * Only same-site paths are followed after sign-in: a relative path that parses to this origin, with no backslash or
+ * control character (raw or percent-encoded). Anything else is "/". Returns pathname + search + hash.
+ */
 export function safeNext(next: string | null): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  if (!next || !next.startsWith("/") || next.startsWith("//")) return "/";
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(next);
+  } catch {
+    return "/";
+  }
+  if (UNSAFE_PATH.test(next) || UNSAFE_PATH.test(decoded) || decoded.startsWith("//")) return "/";
+  const origin = typeof window !== "undefined" ? window.location.origin : "http://localhost";
+  try {
+    const url = new URL(next, origin);
+    if (url.origin !== origin) return "/";
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return "/";
+  }
 }
 
 export function SignInScreen() {
@@ -31,7 +53,30 @@ export function SignInScreen() {
   const [pending, setPending] = useState<string | null>(null);
 
   const auth = useSession();
+  const isClerk = auth.kind === "clerk";
+  const { org, onReady } = useClerkOrgApi();
+  // Clerk's widget comes back here (`?continue=1`) so a person without an active workspace gets one (decision 9).
+  const continueParam = isClerk && params.get("continue") === "1";
+  const continuing = continueParam && org?.isSignedIn === true;
+  const started = useRef(false);
   const justOut = useJustSignedOut();
+
+  useEffect(() => {
+    if (!continuing || !org || started.current) return;
+    started.current = true;
+    void (async () => {
+      try {
+        if (org.activeOrgId) return router.replace(next);
+        const [first] = await org.memberOrgIds();
+        if (!first) return router.replace("/sign-up?new=1");
+        await org.setActiveOrg(first);
+        client.clear();
+        router.replace(next);
+      } catch {
+        router.replace(next);
+      }
+    })();
+  }, [continuing, org, next, client, router]);
   const people = DEMO_SUBJECTS.map((s) => DEMO_IDENTITIES[s]);
   const enter = (u: DemoIdentity) => {
     setPending(u.subject);
@@ -54,9 +99,15 @@ export function SignInScreen() {
       <AuthHeading title={t("access.signIn.title")} sub={t("access.signIn.sub")} />
       {(params.get("signedOut") || justOut) && <Notice tone="ok">{t("access.signIn.signedOut")}</Notice>}
       {params.get("reset") && <Notice tone="ok">{t("access.signIn.resetDone")}</Notice>}
-      {clerkEnabled ? (
+      {isClerk && <ClerkOrgBridge onReady={onReady} />}
+      {continueParam && (!org || org.isSignedIn) ? (
+        <div aria-busy="true" className="flex items-center gap-3 text-[14px] text-ink-3">
+          <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-line border-t-action" />
+          {t("access.signIn.continuing")}
+        </div>
+      ) : isClerk ? (
         <AuthCard>
-          <ClerkWidget kind="sign-in" redirectUrl={next} />
+          <ClerkWidget kind="sign-in" redirectUrl={`/sign-in?continue=1&next=${encodeURIComponent(next)}`} />
         </AuthCard>
       ) : (
         <>

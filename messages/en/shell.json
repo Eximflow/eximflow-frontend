@@ -453,7 +453,8 @@
       "continueAs": "Continue as {name}, {role}",
       "new": "New to EximFlow?",
       "create": "Create a workspace",
-      "forgot": "Forgot your password?"
+      "forgot": "Forgot your password?",
+      "continuing": "Opening your workspace…"
     },
     "signUp": {
       "step": "Step {step} of {total}",
@@ -490,6 +491,18 @@
         "1": "Fair",
         "2": "Good",
         "3": "Strong"
+      },
+      "errors": {
+        "jurisdictionRestricted": "We can’t open a workspace for this country.",
+        "limit": "You’ve created 5 workspaces in the last 24 hours. Try again tomorrow.",
+        "inProgress": "Your workspace is still being created. Try again in a minute.",
+        "providerRefused": "The sign-in service refused this company name. Try a different name.",
+        "providerUnavailable": "The sign-in service isn’t responding. Try again.",
+        "tooMany": "Too many attempts. Wait a few minutes and try again.",
+        "signedOut": "Your session ended. Sign in again to create the workspace.",
+        "fields": "Some details need fixing. Check the fields below.",
+        "generic": "We couldn’t create the workspace. Try again.",
+        "openFailed": "Your workspace is ready, but we couldn’t open it. Try again."
       }
     },
     "invite": {
@@ -507,7 +520,13 @@
       "toSignIn": "Go to sign in",
       "join": "Join {workspace}",
       "joining": "Joining…",
-      "haveAccount": "Already have an EximFlow account?"
+      "haveAccount": "Already have an EximFlow account?",
+      "revokedBody": "This invitation was withdrawn. Ask {name} for a new one.",
+      "revokedBodyNoName": "This invitation was withdrawn. Ask the person who invited you for a new one.",
+      "expiredBodyNoName": "This invitation has expired. Ask the person who invited you to send a new one.",
+      "finishing": "Opening the workspace you were invited to.",
+      "otherAccount": "You’re signed in as {email}. This invitation is for {invited}. Sign out to accept it.",
+      "signOut": "Sign out to accept"
     },
     "reset": {
       "title": "Reset your password",
@@ -530,7 +549,8 @@
       "saving": "Saving…",
       "expiredTitle": "This reset link has expired",
       "expiredBody": "Reset links work for 30 minutes. Request a new one and use it straight away.",
-      "newLink": "Send a new link"
+      "newLink": "Send a new link",
+      "clerkSub": "Enter your email, then choose “Forgot password?” to get a code."
     },
     "demoTitles": {
       "demo_owner": "Director",

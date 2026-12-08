@@ -453,7 +453,8 @@
       "continueAs": "Continuar como {name}, {role}",
       "new": "¿Eres nuevo en EximFlow?",
       "create": "Crear un espacio de trabajo",
-      "forgot": "¿Olvidaste tu contraseña?"
+      "forgot": "¿Olvidaste tu contraseña?",
+      "continuing": "Abriendo tu espacio de trabajo…"
     },
     "signUp": {
       "step": "Paso {step} de {total}",
@@ -490,6 +491,18 @@
         "1": "Aceptable",
         "2": "Buena",
         "3": "Segura"
+      },
+      "errors": {
+        "jurisdictionRestricted": "No podemos abrir un espacio de trabajo para este país.",
+        "limit": "Has creado 5 espacios de trabajo en las últimas 24 horas. Inténtalo de nuevo mañana.",
+        "inProgress": "Tu espacio de trabajo aún se está creando. Inténtalo de nuevo en un minuto.",
+        "providerRefused": "El servicio de inicio de sesión rechazó este nombre de empresa. Prueba con otro nombre.",
+        "providerUnavailable": "El servicio de inicio de sesión no responde. Inténtalo de nuevo.",
+        "tooMany": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+        "signedOut": "Tu sesión ha terminado. Vuelve a iniciar sesión para crear el espacio de trabajo.",
+        "fields": "Hay datos que corregir. Revisa los campos de abajo.",
+        "generic": "No hemos podido crear el espacio de trabajo. Inténtalo de nuevo.",
+        "openFailed": "Tu espacio de trabajo está listo, pero no hemos podido abrirlo. Inténtalo de nuevo."
       }
     },
     "invite": {
@@ -507,7 +520,13 @@
       "toSignIn": "Ir a iniciar sesión",
       "join": "Unirme a {workspace}",
       "joining": "Uniéndote…",
-      "haveAccount": "¿Ya tienes una cuenta de EximFlow?"
+      "haveAccount": "¿Ya tienes una cuenta de EximFlow?",
+      "revokedBody": "Esta invitación se retiró. Pide a {name} una nueva.",
+      "revokedBodyNoName": "Esta invitación se retiró. Pide una nueva a la persona que te invitó.",
+      "expiredBodyNoName": "Esta invitación ha caducado. Pide a la persona que te invitó que te envíe una nueva.",
+      "finishing": "Abriendo el espacio de trabajo al que te invitaron.",
+      "otherAccount": "Has iniciado sesión como {email}. Esta invitación es para {invited}. Cierra sesión para aceptarla.",
+      "signOut": "Cerrar sesión para aceptar"
     },
     "reset": {
       "title": "Restablece tu contraseña",
@@ -530,7 +549,8 @@
       "saving": "Guardando…",
       "expiredTitle": "Este enlace de restablecimiento caducó",
       "expiredBody": "Los enlaces de restablecimiento funcionan durante 30 minutos. Solicita uno nuevo y úsalo de inmediato.",
-      "newLink": "Enviar un enlace nuevo"
+      "newLink": "Enviar un enlace nuevo",
+      "clerkSub": "Introduce tu correo y elige «¿Olvidaste tu contraseña?» para recibir un código."
     },
     "demoTitles": {
       "demo_owner": "Director",

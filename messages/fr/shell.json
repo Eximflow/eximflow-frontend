@@ -453,7 +453,8 @@
       "continueAs": "Continuer en tant que {name}, {role}",
       "new": "Nouveau sur EximFlow ?",
       "create": "Créer un espace de travail",
-      "forgot": "Mot de passe oublié ?"
+      "forgot": "Mot de passe oublié ?",
+      "continuing": "Ouverture de votre espace de travail…"
     },
     "signUp": {
       "step": "Étape {step} sur {total}",
@@ -490,6 +491,18 @@
         "1": "Moyen",
         "2": "Bon",
         "3": "Robuste"
+      },
+      "errors": {
+        "jurisdictionRestricted": "Nous ne pouvons pas ouvrir d’espace de travail pour ce pays.",
+        "limit": "Vous avez créé 5 espaces de travail au cours des dernières 24 heures. Réessayez demain.",
+        "inProgress": "Votre espace de travail est encore en cours de création. Réessayez dans une minute.",
+        "providerRefused": "Le service de connexion a refusé ce nom d’entreprise. Essayez un autre nom.",
+        "providerUnavailable": "Le service de connexion ne répond pas. Réessayez.",
+        "tooMany": "Trop de tentatives. Patientez quelques minutes, puis réessayez.",
+        "signedOut": "Votre session a pris fin. Reconnectez-vous pour créer l’espace de travail.",
+        "fields": "Certaines informations sont à corriger. Vérifiez les champs ci-dessous.",
+        "generic": "Nous n’avons pas pu créer l’espace de travail. Réessayez.",
+        "openFailed": "Votre espace de travail est prêt, mais nous n’avons pas pu l’ouvrir. Réessayez."
       }
     },
     "invite": {
@@ -507,7 +520,13 @@
       "toSignIn": "Aller à la connexion",
       "join": "Rejoindre {workspace}",
       "joining": "Connexion à l’espace…",
-      "haveAccount": "Vous avez déjà un compte EximFlow ?"
+      "haveAccount": "Vous avez déjà un compte EximFlow ?",
+      "revokedBody": "Cette invitation a été retirée. Demandez-en une nouvelle à {name}.",
+      "revokedBodyNoName": "Cette invitation a été retirée. Demandez-en une nouvelle à la personne qui vous a invité.",
+      "expiredBodyNoName": "Cette invitation a expiré. Demandez à la personne qui vous a invité de vous en envoyer une nouvelle.",
+      "finishing": "Ouverture de l’espace de travail auquel vous êtes invité.",
+      "otherAccount": "Vous êtes connecté en tant que {email}. Cette invitation est destinée à {invited}. Déconnectez-vous pour l’accepter.",
+      "signOut": "Se déconnecter pour accepter"
     },
     "reset": {
       "title": "Réinitialisez votre mot de passe",
@@ -530,7 +549,8 @@
       "saving": "Enregistrement…",
       "expiredTitle": "Ce lien de réinitialisation a expiré",
       "expiredBody": "Les liens de réinitialisation sont valables 30 minutes. Demandez-en un nouveau et utilisez-le aussitôt.",
-      "newLink": "Envoyer un nouveau lien"
+      "newLink": "Envoyer un nouveau lien",
+      "clerkSub": "Saisissez votre e-mail, puis choisissez « Mot de passe oublié ? » pour recevoir un code."
     },
     "demoTitles": {
       "demo_owner": "Directeur",
