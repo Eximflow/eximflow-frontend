@@ -34,7 +34,7 @@ describe("Next steps panel (#47)", () => {
     panel();
     await waitFor(() => expect(screen.getByRole("heading", { level: 2, name: /Checklist/ })).toBeTruthy());
     expect(document.querySelector('[data-next-steps="manual"]')).not.toBeNull();
-    expect(document.querySelector("section svg[data-ai-mark], section [data-ai-mark]")).toBeNull();
+    expect(document.querySelector("[data-next-steps] [data-ai-mark]")).toBeNull();
     expect(screen.getByText("Step a")).toBeTruthy();
   });
 
@@ -43,6 +43,7 @@ describe("Next steps panel (#47)", () => {
     panel();
     await waitFor(() => expect(screen.getByRole("heading", { level: 2, name: /Planned by Documentation desk/ })).toBeTruthy());
     expect(document.querySelector('[data-next-steps="ai"]')).not.toBeNull();
+    expect(document.querySelector("[data-next-steps] [data-ai-mark]")).not.toBeNull();
   });
 
   it("ac6_planned_by_several_desks", async () => {

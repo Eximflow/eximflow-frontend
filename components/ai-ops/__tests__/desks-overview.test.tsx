@@ -102,8 +102,14 @@ describe("desks overview on the real API (#47)", () => {
   });
 
   it("ac3_shadow_refusal_shows_reason_and_rolls_back", async () => {
+    let refused = false;
     stub((r) => {
-      if (r.method === "PUT") return problem(409, "ai_shadow_unsupported", "Logistics desk can't measure in the background; turn it on or off instead.");
+      if (r.method === "PUT") {
+        refused = true;
+        return problem(409, "ai_shadow_unsupported", "Logistics desk can't measure in the background; turn it on or off instead.") as Response;
+      }
+      // After the refusal the refetch never resolves, so only the optimistic rollback can put "Off" back.
+      if (isDesks(r) && refused) return new Promise<Response>(() => {}) as unknown as Response;
       return isDesks(r) ? json(four({ logistics: { mode: "off" } })) : null;
     });
     render(<Providers><DesksScreen /></Providers>);

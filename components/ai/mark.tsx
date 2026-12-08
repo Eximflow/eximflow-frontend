@@ -9,7 +9,7 @@ export const LOW_CONFIDENCE = 0.9;
 export function AiMark({ size = 16, className, title }: { size?: number; className?: string; title?: string }) {
   const id = useId().replace(/:/g, "");
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" className={cn("shrink-0", className)} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
+    <svg data-ai-mark="" width={size} height={size} viewBox="0 0 16 16" className={cn("shrink-0", className)} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
       <defs>
         <linearGradient id={`ai-${id}`} x1="1" y1="15" x2="15" y2="1" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="var(--color-ai-cyan)" />

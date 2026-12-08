@@ -57,7 +57,7 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
         actions={d.data && (actor.permissions.includes("settings:manage") ? <ModeControl desk={desk} mode={d.data.mode} disabled={!d.data.available} /> : <ModeChip mode={d.data.mode} />)}
       />
       <PageBody>
-        {d.data?.mode === "off" && <p className="m-0 rounded-control border border-line bg-subtle px-3 py-2.5 text-[13px] text-ink-3">{t("desks.offNote")}</p>}
+        {d.data?.mode === "off" && d.data.available && <p className="m-0 rounded-control border border-line bg-subtle px-3 py-2.5 text-[13px] text-ink-3">{t("desks.offNote")}</p>}
         {d.data?.mode === "shadow" && <p className="m-0 rounded-control border border-transparent px-3 py-2.5 text-[13px] text-ink-2 ring-ai">{t("desks.shadowNote")}</p>}
         <div className="grid items-start gap-5 wide:grid-cols-[minmax(0,1fr)_400px]">
           <div className="flex min-w-0 flex-col gap-5">
