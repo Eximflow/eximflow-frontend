@@ -98,6 +98,8 @@ export function useReportLabels(
   reportKey: ReportKey | null,
   homePack: string | null,
   groups: readonly GroupOption[] = [],
+  /** Server labels for enum codes, by field then code (http mode). Used after the translations. */
+  optionLabels: Record<string, Record<string, string>> = {},
 ): ReportLabels {
   const { tl, has } = useReportsT();
   return useMemo(() => {
@@ -106,7 +108,7 @@ export function useReportLabels(
       const k = `${codeSection(reportKey, field)}.${value}`;
       if (has(k)) return tl(k);
       if (has(`status.${value}`)) return tl(`status.${value}`);
-      return value;
+      return optionLabels[field]?.[value] ?? value;
     };
     return {
       title: (k) => (has(`reports.${k}.title`) ? tl(`reports.${k}.title`) : k),
@@ -154,7 +156,7 @@ export function useReportLabels(
         return serverLabel;
       },
     };
-  }, [tl, has, reportKey, homePack, groups]);
+  }, [tl, has, reportKey, homePack, groups, optionLabels]);
 }
 
 const BLOCK = new Set([

@@ -508,6 +508,8 @@
     "subtotal": "Subtotal",
     "other": "Other",
     "baseNote": "Base-currency figures at {source} rates of {date}",
+    "notes": "Notes on these figures",
+    "chartPartial": "Chart covers the first {count} rows. Narrow the filters to see all of them.",
     "missingRates": "No exchange rate for {currencies}. Those amounts are left out of base-currency totals.",
     "hiddenForRole": "Hidden for your role",
     "loadMore": "Show more rows",

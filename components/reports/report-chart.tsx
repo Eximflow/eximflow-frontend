@@ -5,7 +5,7 @@
  * calls for. Data comes from the same filters grouped by the chart's dimension when the report can group that
  * way (exact totals over every row), else from rows. Bars that map to a filter drill down on click / Enter.
  */
-import { useMemo } from "react";
+import { useMemo, type ReactElement } from "react";
 import { BarChart, LineChart } from "@/components/ui/chart";
 import { Skeleton, LineDrawing } from "@/components/ui/primitives";
 import { formatDecimal, formatMoneyCompact } from "@/lib/format";
@@ -141,141 +141,23 @@ export function ReportChart({
       ? "line"
       : spec.kind;
 
-  if (def.key === "sales" && data.compare && kind !== "line") {
-    return (
-      <Dumbbell
-        title={title}
-        data={data}
-        format={format}
-        onSelect={drill}
-        canSelect={canSelect}
-        currentLabel={tl("chart.thisPeriod")}
-        previousLabel={tl("chart.previousPeriod")}
-        refetching={refetching}
-      />
-    );
-  }
-  switch (kind) {
-    case "hbar":
+  const chart = ((): ReactElement => {
+    if (def.key === "sales" && data.compare && kind !== "line") {
       return (
-        <RankedBars
+        <Dumbbell
           title={title}
           data={data}
           format={format}
           onSelect={drill}
           canSelect={canSelect}
-          refetching={refetching}
-        />
-      );
-    case "stacked_bar":
-      if (def.key === "ageing")
-        return (
-          <RankedBars
-            title={title}
-            data={data}
-            format={format}
-            onSelect={drill}
-            canSelect={canSelect}
-            palette="sequential"
-            refetching={refetching}
-          />
-        );
-      if (!data.chronological && data.categories.length > 6)
-        return (
-          <RankedBars
-            title={title}
-            data={data}
-            format={format}
-            onSelect={drill}
-            canSelect={canSelect}
-            refetching={refetching}
-          />
-        );
-      return (
-        <BarChart
-          title={title}
-          categories={data.categories}
-          series={data.series.map((x) => ({
-            ...x,
-            label: x.label === spec.measure ? title : x.label,
-          }))}
-          format={format}
-          stacked
-          height={height}
-          refetching={refetching}
-        />
-      );
-    case "diverging_bar": {
-      const open = onOpenRow
-        ? (k: string) => {
-            const row = result?.rows.find(
-              (r) => r.cells[spec.dimension] === k || r.id === k,
-            );
-            if (row?.href) onOpenRow(row.href);
-          }
-        : undefined;
-      return (
-        <DivergingBars
-          title={title}
-          data={data}
-          format={format}
-          onSelect={open}
-          positiveLabel={tl("chart.abovePlan")}
-          negativeLabel={tl("chart.belowPlan")}
+          currentLabel={tl("chart.thisPeriod")}
+          previousLabel={tl("chart.previousPeriod")}
           refetching={refetching}
         />
       );
     }
-    case "meter_list": {
-      const open = onOpenRow
-        ? (k: string) => {
-            const row = result?.rows.find((r) => r.cells[spec.dimension] === k);
-            if (row?.href) onOpenRow(row.href);
-          }
-        : undefined;
-      return (
-        <MeterList
-          title={title}
-          data={data}
-          format={format}
-          formatTotal={(v) =>
-            formatMoneyCompact({
-              amount: v.toFixed(2),
-              currency: result?.base_currency ?? "USD",
-            })
-          }
-          onSelect={open}
-          refetching={refetching}
-        />
-      );
-    }
-    case "segmented":
-      return (
-        <SegmentedBar
-          title={title}
-          data={data}
-          format={format}
-          refetching={refetching}
-        />
-      );
-    case "line":
-    case "area":
-      return (
-        <LineChart
-          title={title}
-          categories={data.categories}
-          series={data.series.map((x) => ({
-            ...x,
-            label: x.label === spec.measure ? title : x.label,
-          }))}
-          format={format}
-          height={height}
-          refetching={refetching}
-        />
-      );
-    case "bar":
-    default:
-      if (!data.chronological && data.categories.length > 8)
+    switch (kind) {
+      case "hbar":
         return (
           <RankedBars
             title={title}
@@ -286,18 +168,149 @@ export function ReportChart({
             refetching={refetching}
           />
         );
-      return (
-        <BarChart
-          title={title}
-          categories={data.categories}
-          series={data.series.map((x) => ({
-            ...x,
-            label: x.label === spec.measure ? title : x.label,
-          }))}
-          format={format}
-          height={height}
-          refetching={refetching}
-        />
-      );
-  }
+      case "stacked_bar":
+        if (def.key === "ageing")
+          return (
+            <RankedBars
+              title={title}
+              data={data}
+              format={format}
+              onSelect={drill}
+              canSelect={canSelect}
+              palette="sequential"
+              refetching={refetching}
+            />
+          );
+        if (!data.chronological && data.categories.length > 6)
+          return (
+            <RankedBars
+              title={title}
+              data={data}
+              format={format}
+              onSelect={drill}
+              canSelect={canSelect}
+              refetching={refetching}
+            />
+          );
+        return (
+          <BarChart
+            title={title}
+            categories={data.categories}
+            series={data.series.map((x) => ({
+              ...x,
+              label: x.label === spec.measure ? title : x.label,
+            }))}
+            format={format}
+            stacked
+            height={height}
+            refetching={refetching}
+          />
+        );
+      case "diverging_bar": {
+        const open = onOpenRow
+          ? (k: string) => {
+              const row = result?.rows.find(
+                (r) => r.cells[spec.dimension] === k || r.id === k,
+              );
+              if (row?.href) onOpenRow(row.href);
+            }
+          : undefined;
+        return (
+          <DivergingBars
+            title={title}
+            data={data}
+            format={format}
+            onSelect={open}
+            positiveLabel={tl("chart.abovePlan")}
+            negativeLabel={tl("chart.belowPlan")}
+            refetching={refetching}
+          />
+        );
+      }
+      case "meter_list": {
+        const open = onOpenRow
+          ? (k: string) => {
+              const row = result?.rows.find(
+                (r) => r.cells[spec.dimension] === k,
+              );
+              if (row?.href) onOpenRow(row.href);
+            }
+          : undefined;
+        return (
+          <MeterList
+            title={title}
+            data={data}
+            format={format}
+            formatTotal={(v) =>
+              formatMoneyCompact({
+                amount: v.toFixed(2),
+                currency: result?.base_currency ?? "USD",
+              })
+            }
+            onSelect={open}
+            refetching={refetching}
+          />
+        );
+      }
+      case "segmented":
+        return (
+          <SegmentedBar
+            title={title}
+            data={data}
+            format={format}
+            refetching={refetching}
+          />
+        );
+      case "line":
+      case "area":
+        return (
+          <LineChart
+            title={title}
+            categories={data.categories}
+            series={data.series.map((x) => ({
+              ...x,
+              label: x.label === spec.measure ? title : x.label,
+            }))}
+            format={format}
+            height={height}
+            refetching={refetching}
+          />
+        );
+      case "bar":
+      default:
+        if (!data.chronological && data.categories.length > 8)
+          return (
+            <RankedBars
+              title={title}
+              data={data}
+              format={format}
+              onSelect={drill}
+              canSelect={canSelect}
+              refetching={refetching}
+            />
+          );
+        return (
+          <BarChart
+            title={title}
+            categories={data.categories}
+            series={data.series.map((x) => ({
+              ...x,
+              label: x.label === spec.measure ? title : x.label,
+            }))}
+            format={format}
+            height={height}
+            refetching={refetching}
+          />
+        );
+    }
+  })();
+  if (!result?.next_cursor) return chart;
+  return (
+    <div className="flex flex-col gap-2">
+      {chart}
+      <p className="m-0 text-[12px] text-ink-4">
+        {tl("viewer.chartPartial", { count: result.rows.length })}
+      </p>
+    </div>
+  );
 }

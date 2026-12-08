@@ -88,6 +88,8 @@ export interface ReportColumn {
   options?: string[];
   /** Pinned at the start of the table (the reference column). */
   pinned?: boolean;
+  /** For `status` columns from the server: code → the server's label (used when there is no translation). */
+  option_labels?: Record<string, string>;
 }
 
 export type FilterType = "date_range" | "enum" | "party" | "person" | "country" | "currency" | "port" | "text" | "boolean" | "number_range";
@@ -105,6 +107,8 @@ export interface ReportFilterDef {
   pack_term?: PackTerm | null;
   /** Text filters: substring (default) or starts-with (codes such as HS). */
   match?: "contains" | "prefix";
+  /** For `enum` filters from the server: code → the server's label. */
+  option_labels?: Record<string, string>;
 }
 
 export interface GroupOption {
@@ -167,7 +171,8 @@ export interface ReportCatalogueEntry extends ReportDefinition {
 export interface ReportCatalogue {
   items: ReportCatalogueEntry[];
   base_currency: string;
-  home_pack: string;
+  home_pack: string | null;
+  time_zone?: string;
 }
 
 /* ------------------------------------------------------------------ running a report */
@@ -267,6 +272,8 @@ export interface ReportResult {
   /** Rates used for base-currency columns, and currencies with no rate (their base amounts are null). */
   rates: FxRateUsed[];
   missing_rates: string[];
+  /** Server notes about the figures (for example why base amounts are blank). */
+  notes?: string[];
 }
 
 /* ------------------------------------------------------------------ saved views */

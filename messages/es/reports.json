@@ -508,6 +508,8 @@
     "subtotal": "Subtotal",
     "other": "Otros",
     "baseNote": "Cifras en moneda base con tipos de {source} del {date}",
+    "notes": "Notas sobre estas cifras",
+    "chartPartial": "El gráfico cubre las primeras {count} filas. Acota los filtros para verlas todas.",
     "missingRates": "No hay tipo de cambio para {currencies}. Esos importes quedan fuera de los totales en moneda base.",
     "hiddenForRole": "Oculto para tu rol",
     "loadMore": "Mostrar más filas",
