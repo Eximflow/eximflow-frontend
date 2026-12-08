@@ -38,6 +38,7 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
   const matrix = useMemo(() => buildMatrix(automations.data ?? [], [], { actions: DESK_ACTIONS[desk], columns: RECIPIENT_CLASSES }), [automations.data, desk]);
   const jobs = (accuracy.data?.jobs ?? []).filter((j) => j.job === `${desk}_desk` || (DESK_JOBS[desk] as readonly string[]).includes(j.job));
   const active = cases.items.filter((c) => c.status !== "closed");
+  const caseRefs = useMemo(() => new Map(cases.items.map((c) => [c.id, c.subject_ref])), [cases.items]);
 
   if (!ai.loading && !ai.enabled)
     return (
@@ -51,9 +52,9 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
     <div data-screen="AI-DSK-D">
       <PageHeader
         title={deskName(desk)}
-        meta={d.data ? tx(`modeHints.${d.data.mode}`) : undefined}
+        meta={d.data ? (d.data.available ? tx(`modeHints.${d.data.mode}`) : t("desks.notAvailable")) : undefined}
         crumbs={[{ label: t("desks.title"), href: "/ai/desks" }, { label: deskName(desk) }]}
-        actions={d.data && (actor.permissions.includes("settings:manage") ? <ModeControl desk={desk} mode={d.data.mode} /> : <ModeChip mode={d.data.mode} />)}
+        actions={d.data && (actor.permissions.includes("settings:manage") ? <ModeControl desk={desk} mode={d.data.mode} disabled={!d.data.available} /> : <ModeChip mode={d.data.mode} />)}
       />
       <PageBody>
         {d.data?.mode === "off" && <p className="m-0 rounded-control border border-line bg-subtle px-3 py-2.5 text-[13px] text-ink-3">{t("desks.offNote")}</p>}
@@ -91,7 +92,7 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
               ) : (
                 <ul className="m-0 list-none divide-y divide-hairline p-0">
                   {turns.items.slice(0, 12).map((x) => (
-                    <TurnRow key={x.id} turn={x} showCase />
+                    <TurnRow key={x.id} turn={caseRefs.has(x.case_id) ? { ...x, subject_ref: caseRefs.get(x.case_id) ?? "" } : x} showCase />
                   ))}
                 </ul>
               )}

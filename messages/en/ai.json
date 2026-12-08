@@ -177,7 +177,10 @@
       "dry_run": "Would have (shadow mode)"
     },
     "nextSteps": "Next steps",
-    "nextStepsManual": "Checklist (AI is off for this desk)",
+    "nextStepsManual": "Checklist",
+    "plannedBy": "Planned by {desk}",
+    "plannedByDesks": "Planned by the desks",
+    "notAvailable": "Not available yet.",
     "subtitle": "AI workers shaped like your team's roles",
     "purpose": {
       "documentation": "Reads, checks and drafts documents; chases corrections and filings.",

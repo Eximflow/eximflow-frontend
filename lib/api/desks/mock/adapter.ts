@@ -6,7 +6,9 @@ import * as s from "./state";
 export const mockDesksApi: DesksApi = {
   accuracy: () => runMock(() => deskAccuracyOverview()),
   desks: () => runMock(() => s.listDesks()),
-  setMode: (desk, mode) => runMock(() => s.setDeskMode(desk, mode)),
+  setMode: async (desk, mode) => {
+    await runMock(() => s.setDeskMode(desk, mode));
+  },
   cases: (f = {}, opts = {}) => runMock(() => s.listCases(f, opts.cursor, opts.limit)),
   getCase: (id) => runMock(() => s.getCase(id)),
   caseTurns: (id, opts = {}) => runMock(() => s.listTurns({ case_id: id }, opts.cursor, opts.limit)),

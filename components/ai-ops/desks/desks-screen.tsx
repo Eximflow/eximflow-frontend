@@ -68,7 +68,8 @@ function DeskCard({ d, canSetMode }: { d: DeskRead; canSetMode: boolean }) {
         </div>
       </dl>
       <footer className="mt-auto flex flex-wrap items-center gap-3 border-t border-hairline px-4 py-2.5">
-        {canSetMode ? <ModeControl desk={d.key} mode={d.mode} /> : <span className="text-[12px] text-ink-4">{tx(`modeHints.${d.mode}`)}</span>}
+        {canSetMode && <ModeControl desk={d.key} mode={d.mode} disabled={!d.available} />}
+        {(!canSetMode || !d.available) && <span className="text-[12px] text-ink-4">{d.available ? tx(`modeHints.${d.mode}`) : t("desks.notAvailable")}</span>}
         <Link href={`/ai/desks/${d.key}`} className="ms-auto inline-flex items-center gap-1 text-[13px] font-medium max-md:min-h-11 pointer-coarse:min-h-11">
           {t("desks.open")}
           <IconChevronRight size={11} className="rtl:-scale-x-100" />

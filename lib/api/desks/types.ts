@@ -1,14 +1,11 @@
 /**
  * Desks (plan §6.5, ADR 0210 §4): role-shaped AI workers that plan over a record and its linked records for weeks.
- * None of these endpoints is in openapi.json yet (backend waves AG1.1 runtime and AG2 desks); the shapes follow
- * `docs/plans/AI-agentic.md` N1–N5 and ADR 0210 §4.2. Every type here is MOCK until `pnpm api:types` has them.
+ * Every operation is on the contract and mapped in `http.ts`, except desk planner accuracy (mock-only, no endpoint):
  *
- *   GET  /desks                                  desk list with counts and switches         (MOCK)
- *   GET  /desks/{desk}/turns                     what a desk did recently                    (MOCK)
- *   PUT  /ai/features/{desk}_desk  {mode}        off | shadow | on                           (MOCK: AIFeature lacks desk keys)
- *   GET  /desk-cases  ?desk&status&subject_type&subject_id                                    (real: list_desk_cases)
- *   GET  /desk-cases/{case_id} · GET …/turns · POST …/pause · …/resume · …/wake              (real, mapped in http.ts)
- *   GET  /shipments/{id}/next-steps · /invoices/{id}/next-steps · /orders/requirements/{id}/next-steps (planned N2–N5)
+ *   GET  /desks · GET /desks/{desk}/turns                    list_desks · list_desk_turns
+ *   PUT  /ai/features/{desk}_desk  {mode}                    set_ai_feature (off | shadow | on)
+ *   GET  /desk-cases … pause · resume · wake                 the case operations
+ *   GET  /shipments/{id}/next-steps · /invoices/{id}/next-steps · /orders/requirements/{id}/next-steps
  */
 import type { ActionType, AutomationKey, DeskKey, FeatureMode } from "@/lib/api/autonomy/catalogue";
 import type { MeasuredRate } from "@/lib/api/autonomy/types";
@@ -131,6 +128,8 @@ export interface DeskRead {
   key: DeskKey;
   name: string;
   feature_key: `${DeskKey}_desk`;
+  /** False while the desk isn't built: it reads "off" whatever its switch says, so it can't be switched. */
+  available: boolean;
   mode: FeatureMode;
   /** Why it's in this mode ("Off for this workspace"). */
   mode_label: string;
@@ -166,7 +165,7 @@ export interface NextSteps {
   generated_at: string;
 }
 
-/* ------------------------------------------------------------------ desk accuracy (MOCK) */
+/* ------------------------------------------------------------------ desk accuracy (mock-only) */
 
 /**
  * The backend measures 7 shadow-mode jobs (`GET /ai/accuracy`, generated types in `lib/api/autonomy`); it has no

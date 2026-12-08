@@ -4,13 +4,6 @@
     "/ai/activity/[runId]": [
       "GET /api/v1/ai/runs/{id} 404"
     ],
-    "/ai/desks": [
-      "GET /api/v1/desks 404"
-    ],
-    "/ai/desks/[desk]": [
-      "GET /api/v1/desks 404",
-      "GET /api/v1/desks/logistics/turns 404"
-    ],
     "/ai/desks/cases/[caseId]": [
       "GET /api/v1/desk-cases/{id} 404",
       "GET /api/v1/desk-cases/{id}/turns 404"
@@ -180,13 +173,6 @@
     ],
     "/ai/activity/[runId]": [
       "GET /api/v1/ai/runs/{id} 404"
-    ],
-    "/ai/desks": [
-      "GET /api/v1/desks 404"
-    ],
-    "/ai/desks/[desk]": [
-      "GET /api/v1/desks 404",
-      "GET /api/v1/desks/logistics/turns 404"
     ],
     "/ai/desks/cases/[caseId]": [
       "GET /api/v1/desk-cases/{id} 404",

@@ -50,6 +50,7 @@ export function listDesks(): DeskRead[] {
       key,
       name: DESK_NAMES[key],
       feature_key: deskFeatureKey(key),
+      available: true,
       mode: modes[key],
       mode_label: MODE_LABEL[modes[key]],
       open_cases: own.filter((c) => c.status === "active").length,

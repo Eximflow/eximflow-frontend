@@ -1,19 +1,18 @@
 /**
- * Desks over HTTP. The six case operations are the contract's (`list_desk_cases`, `get_desk_case`,
- * `list_desk_case_turns`, `pause_desk_case`, `resume_desk_case`, `wake_desk_case`); the readers below map the
- * backend's names onto the screen's view types. `GET /desks`, `/desks/{desk}/turns` and next steps stay MOCK (backend #67).
+ * Desks over HTTP, all on the contract: `list_desks`, `list_desk_turns`, `set_ai_feature`, the six case operations
+ * (`list_desk_cases`, `get_desk_case`, `list_desk_case_turns`, `pause_desk_case`, `resume_desk_case`, `wake_desk_case`)
+ * and the three next-steps reads. The readers below map the backend's names onto the screen's view types.
+ * Only desk planner accuracy has no endpoint (MOCK).
  */
 import { callOp, callOpWithMeta } from "@/lib/api/core/ops";
 import type { components } from "@/lib/api/schema";
-import { request } from "@/lib/api/core/http";
 import { deskFeatureKey } from "@/lib/api/autonomy/catalogue";
 import type { DesksApi } from "./api";
+import type { ActionType, AutomationKey } from "@/lib/api/autonomy/catalogue";
 import type { CaseLink, DeskAccuracyOverview, DeskCase, DeskRead, DeskTurn, DeskTurnPage, NextSteps, OpenItem, TurnResult, TurnSelection } from "./types";
 
 type S = components["schemas"];
 
-const enc = encodeURIComponent;
-const NEXT_STEPS_PATH = { shipment: "/shipments", invoice: "/invoices", requirement: "/orders/requirements" } as const;
 
 export function toOpenItem(i: S["DeskPlanItemRead"]): OpenItem {
   return {
@@ -31,6 +30,54 @@ export function toOpenItem(i: S["DeskPlanItemRead"]): OpenItem {
     proposed_by_desk: i.proposed_by_desk,
     decided_by_name: i.decided_by_name,
   };
+}
+
+/** `GET /desks` row to the screen's `DeskRead`. */
+export function toDeskRead(r: S["DeskSummaryRead"]): DeskRead {
+  return {
+    key: r.key,
+    name: r.name,
+    feature_key: r.feature_key as DeskRead["feature_key"],
+    available: r.available,
+    mode: r.mode,
+    mode_label: r.mode_label,
+    open_cases: r.open_cases,
+    paused_cases: r.paused_cases,
+    waiting_for_you: r.waiting_for_you,
+    scheduled: r.scheduled,
+    in_progress: r.in_progress,
+    done_7d: r.done_7d,
+    cases_over_budget: r.cases_over_budget,
+    spent_usd_month: r.spent_usd_month,
+    last_turn_at: r.last_turn_at,
+    accuracy: r.accuracy ?? null,
+    jobs: (r.jobs ?? []) as AutomationKey[],
+    action_types: (r.action_types ?? []) as ActionType[],
+  };
+}
+
+/** A record's next step. Ids carry the desk (`documentation:bl_draft`): two desks may use the same key. */
+export function toNextStepItem(i: S["NextStepItemRead"]): NextSteps["items"][number] {
+  return {
+    id: `${i.desk}:${i.key}`,
+    code: i.key,
+    title: i.title,
+    state: i.state,
+    due_at: i.deadline,
+    depends_on: (i.depends_on ?? []).map((k) => `${i.desk}:${k}`),
+    approval_id: i.approval_id,
+    task_id: i.task_id,
+    scheduled_for: i.scheduled_for,
+    done_at: i.done_at,
+    next_action: i.next_action ? { kind: i.next_action.kind, label: i.next_action.label } : null,
+    proposed_by_desk: i.proposed_by_desk,
+    decided_by_name: i.decided_by_name,
+    desk: i.desk,
+  };
+}
+
+export function toNextSteps(r: S["NextStepsRead"]): NextSteps {
+  return { subject_type: r.subject_type, subject_id: r.subject_id, ai_planning: r.ai_planning, generated_at: r.generated_at, items: (r.items ?? []).map(toNextStepItem) };
 }
 
 /** Open steps first, then the finished ones (the plan meter counts both). */
@@ -95,7 +142,7 @@ export function toDeskTurn(r: S["DeskTurnRead"]): DeskTurn {
     id: r.id,
     case_id: r.case_id,
     desk: r.desk,
-    // Turns are read per case, which carries the reference; the cross-case feed is backend #67.
+    // The turn carries no record reference; the desk page fills it from the desk's cases.
     subject_ref: "",
     trigger: { kind, label: r.trigger_label },
     status: r.status,
@@ -115,10 +162,11 @@ export function toDeskTurn(r: S["DeskTurnRead"]): DeskTurn {
 export const httpDesksApi: DesksApi = {
   // MOCK: desk planner accuracy has no endpoint; /ai/accuracy measures 7 other jobs. Nothing to show over http yet.
   accuracy: async (): Promise<DeskAccuracyOverview> => ({ window_days: 30, as_of: new Date().toISOString(), jobs: [] }),
-  // MOCK: GET /desks not in openapi.json
-  desks: (opts = {}) => request<DeskRead[]>("/desks", { signal: opts.signal }),
-  // MOCK: PUT /ai/features/{desk}_desk with {mode} — desk keys and `mode` are not in openapi.json yet (AG1.2)
-  setMode: (desk, mode) => request<DeskRead>(`/ai/features/${deskFeatureKey(desk)}`, { method: "PUT", body: { enabled: mode !== "off", mode } }),
+  desks: async (opts = {}) => ((await callOp("list_desks", { signal: opts.signal })) ?? []).map(toDeskRead),
+  // `set_ai_feature` answers every feature, not a desk row; the hook re-fetches the desks.
+  setMode: async (desk, mode) => {
+    await callOp("set_ai_feature", { path: { key: deskFeatureKey(desk) }, body: { mode } });
+  },
   cases: async (f = {}, opts = {}) => {
     const page = await callOp("list_desk_cases", {
       query: { desk: f.desk, status: f.status, subject_type: f.subject_type as S["SubjectType"] | null | undefined, subject_id: f.subject_id, cursor: opts.cursor, limit: opts.limit },
@@ -131,8 +179,10 @@ export const httpDesksApi: DesksApi = {
     const page = await callOp("list_desk_case_turns", { path: { case_id: id }, query: { cursor: opts.cursor, limit: opts.limit }, signal: opts.signal });
     return { items: (page.items ?? []).map(toDeskTurn), next_cursor: page.next_cursor ?? null };
   },
-  // MOCK: GET /desks/{desk}/turns not in openapi.json
-  deskTurns: (desk, opts = {}) => request<DeskTurnPage>(`/desks/${enc(desk)}/turns`, { query: { cursor: opts.cursor, limit: opts.limit }, signal: opts.signal }),
+  deskTurns: async (desk, opts = {}): Promise<DeskTurnPage> => {
+    const page = await callOp("list_desk_turns", { path: { desk }, query: { cursor: opts.cursor, limit: opts.limit }, signal: opts.signal });
+    return { items: (page.items ?? []).map(toDeskTurn), next_cursor: page.next_cursor ?? null };
+  },
   pause: async (id, opts = {}) => toDeskCase(await callOp("pause_desk_case", { path: { case_id: id }, body: {}, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey })),
   resume: async (id, opts = {}) => toDeskCase(await callOp("resume_desk_case", { path: { case_id: id }, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey })),
   wake: async (id) => {
@@ -157,6 +207,11 @@ export const httpDesksApi: DesksApi = {
       cost_usd: "0",
     };
   },
-  // MOCK: GET /shipments/{id}/next-steps, /invoices/{id}/next-steps, /orders/requirements/{id}/next-steps not in openapi.json
-  nextSteps: (type, id, desk, opts = {}) => request<NextSteps>(`${NEXT_STEPS_PATH[type]}/${enc(id)}/next-steps`, { query: { desk: desk ?? undefined }, signal: opts.signal }),
+  nextSteps: async (type, id, desk, opts = {}) => {
+    const query = { desk: desk ?? undefined };
+    const signal = opts.signal;
+    if (type === "shipment") return toNextSteps(await callOp("get_shipment_next_steps", { path: { shipment_id: id }, query, signal }));
+    if (type === "invoice") return toNextSteps(await callOp("get_invoice_next_steps", { path: { invoice_id: id }, query, signal }));
+    return toNextSteps(await callOp("get_requirement_next_steps", { path: { requirement_id: id }, query, signal }));
+  },
 };
