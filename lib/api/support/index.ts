@@ -24,7 +24,8 @@ function validReference(v: unknown): string | null {
 
 /** The id to quote for an error: the API's traceId first, else Next's digest, else null. */
 export function errorReference(error: unknown): string | null {
-  if (isApiError(error) && error.traceId) return validReference(error.traceId);
+  const tr = isApiError(error) ? validReference(error.traceId) : null;
+  if (tr) return tr;
   const digest = (error as { digest?: unknown } | null | undefined)?.digest;
   return validReference(digest);
 }

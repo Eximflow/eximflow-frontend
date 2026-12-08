@@ -63,6 +63,8 @@ describe("support and access requests (#31)", () => {
     const api = new ApiError({ title: "x", status: 500, traceId: "abc123" });
     expect(errorReference(api)).toBe("abc123");
     expect(errorReference(Object.assign(new Error("x"), { digest: "4021" }))).toBe("4021");
+    const badTrace = new ApiError({ title: "x", status: 500, traceId: "bad trace!" });
+    expect(errorReference(Object.assign(badTrace, { digest: "4021" }))).toBe("4021");
     expect(errorReference(new Error("x"))).toBeNull();
     expect(errorReference(Object.assign(new Error("x"), { digest: "bad value!" }))).toBeNull();
   });

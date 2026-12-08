@@ -127,6 +127,16 @@ describe("support and access on the shell (#31)", () => {
     expect(screen.getByRole("button", { name: "Ask for access" })).toBeEnabled();
   });
 
+  it("ac4_rate_limited_drawer_keeps_text_and_says_try_later", async () => {
+    stub(() => limited);
+    renderWithProviders(<SupportDrawer />);
+    fireEvent.change(await screen.findByRole("textbox"), { target: { value: "Help" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send to support" }));
+    expect(await screen.findByText("You’ve sent several requests. Try again later.")).toBeInTheDocument();
+    expect(close).not.toHaveBeenCalled();
+    expect(screen.getByRole("textbox")).toHaveValue("Help");
+  });
+
   it("ac4_other_error_keeps_the_drawer_text", async () => {
     stub(() => ({ status: 409, body: { title: "Conflict", status: 409, detail: "Support is closed right now." } }));
     renderWithProviders(<SupportDrawer />);
