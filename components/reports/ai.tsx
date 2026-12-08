@@ -17,42 +17,80 @@ import { Textarea } from "@/components/ui/text-input";
 import { Skeleton } from "@/components/ui/primitives";
 import { ApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
+import { useLocale } from "@/lib/i18n";
 import { useAiFeature } from "@/lib/api/me";
+import { usePermission } from "@/lib/permissions";
 import {
   defaultViewState,
-  reportDefinition,
   reportHref,
   viewStateToSearchParams,
   type ReportAskResult,
+  type ReportCatalogueEntry,
   type ReportHighlight,
   type ReportKey,
   type ReportQuery,
 } from "@/lib/api/reports";
-import { useAskReport, useReportSummary } from "@/lib/api/reports/hooks";
+import { useAskReport, useReportCatalogue, useReportSummary } from "@/lib/api/reports/hooks";
 import { useDialogFocus, useReportsT } from "./context";
 import type { Tone } from "@/lib/api/core/types";
 
-/** The link that opens a report with an asked-for query. */
+/**
+ * The link that opens a report with an asked-for query. Built with the server catalogue entry (the viewer reads the
+ * URL with it); without the entry the report opens with its defaults.
+ */
 export function askHref(
+  entry: ReportCatalogueEntry | null,
   key: ReportKey,
   query: ReportAskResult["query"],
 ): string {
-  const def = reportDefinition(key);
-  if (!def) return reportHref(key);
-  const base = defaultViewState(def);
-  const sp = viewStateToSearchParams(def, {
+  if (!entry) return reportHref(key);
+  const base = defaultViewState(entry);
+  const sp = viewStateToSearchParams(entry, {
     ...base,
     filters: (query.filters ?? {}) as typeof base.filters,
-    group_by: query.group_by === undefined ? base.group_by : query.group_by,
+    group_by: query.group_by ?? base.group_by,
     sort: query.sort ?? base.sort,
     q: query.q ?? null,
   });
+  if (query.rate_source) sp.set("rate", query.rate_source);
   const qs = sp.toString();
   return `${reportHref(key)}${qs ? `?${qs}` : ""}`;
 }
 
 export function useAskAvailable(): boolean {
-  return useAiFeature("purser").enabled;
+  const ai = useAiFeature("report_questions");
+  const canRead = usePermission("trade:read");
+  return ai.enabled && canRead;
+}
+
+const MIN_QUESTION = 3;
+
+function AlternativeChips({
+  items,
+  titleOf,
+  onClose,
+}: {
+  items: ReportAskResult["alternatives"];
+  titleOf: (k: ReportKey) => string;
+  onClose: () => void;
+}) {
+  return (
+    <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+      {items.map((a) => (
+        <li key={a.report_key}>
+          <Link
+            data-ask-alternative
+            href={reportHref(a.report_key)}
+            title={a.explanation}
+            onClick={onClose}
+            className="hit-y inline-flex items-center rounded-full border border-hairline px-3 text-[13px] text-action hover:underline max-md:min-h-9"
+          >
+            {titleOf(a.report_key)}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function AskReportDialog({
@@ -67,14 +105,28 @@ export function AskReportDialog({
   const { tl } = useReportsT();
   const focusRef = useDialogFocus<HTMLFormElement>(open);
   const ask = useAskReport();
+  const catalogue = useReportCatalogue();
   const router = useRouter();
+  const locale = useLocale();
   const errorText = useErrorText();
   const [question, setQuestion] = useState("");
   const result = ask.data;
   const aiOff =
     ask.error instanceof ApiError && ask.error.kind === "ai_disabled";
+  const canAsk = question.trim().length >= MIN_QUESTION;
   const submit = () => {
-    if (question.trim()) ask.mutate(question.trim());
+    if (canAsk) ask.mutate(question.trim());
+  };
+  const answeredKey = result?.status === "answered" ? result.report_key : null;
+  const entry = answeredKey
+    ? (catalogue.data?.items.find((r) => r.key === answeredKey) ?? null)
+    : null;
+  const droppedLabel = (key: string) => {
+    if (key === "group_by") return tl("viewer.groupBy");
+    if (key === "sort") return tl("viewer.sort");
+    if (key === "q") return tl("viewer.search");
+    if (key === "rate_source") return tl("viewer.rateSource");
+    return entry?.filters.find((f) => f.key === key)?.label ?? key;
   };
   return (
     <Dialog
@@ -91,12 +143,13 @@ export function AskReportDialog({
       footer={
         <>
           <Button onClick={onClose}>{tl("views.cancel")}</Button>
-          {result ? (
+          {answeredKey && result ? (
             <Button
               variant="primary"
+              disabled={!entry && catalogue.isPending}
               onClick={() => {
                 onClose();
-                router.push(askHref(result.report_key, result.query));
+                router.push(askHref(entry, answeredKey, result.query));
               }}
             >
               {tl("ai.open")}
@@ -106,7 +159,7 @@ export function AskReportDialog({
               variant="ai"
               onClick={submit}
               loading={ask.isPending}
-              disabled={!question.trim()}
+              disabled={!canAsk}
             >
               {tl("ai.askAction")}
             </Button>
@@ -132,7 +185,7 @@ export function AskReportDialog({
           }}
           placeholder={tl("ai.askPlaceholder")}
           rows={2}
-          maxLength={300}
+          maxLength={500}
           autoFocus
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
@@ -155,7 +208,53 @@ export function AskReportDialog({
             {aiOff ? tl("ai.off") : errorText(ask.error)}
           </p>
         )}
-        {result && (
+        {result?.status === "failed" && (
+          <p
+            role="status"
+            className="m-0 rounded-control border border-warn-line bg-warn-tint px-3 py-2 text-[13px] text-warn-ink"
+          >
+            {result.explanation}
+          </p>
+        )}
+        {result?.status === "unsupported" && (
+          <div
+            role="status"
+            className="flex flex-col gap-3 rounded-card border border-hairline bg-panel p-4"
+          >
+            <div>
+              <p className="m-0 text-[15px] font-semibold text-ink">
+                {tl("ai.unsupported")}
+              </p>
+              <p className="m-0 mt-1 text-[13px] text-ink-3">
+                {result.explanation}
+              </p>
+            </div>
+            {result.alternatives[0] && (
+              <Link
+                href={reportHref(result.alternatives[0].report_key)}
+                onClick={onClose}
+                className="hit-y text-[13px] font-medium text-action hover:underline max-md:min-h-9"
+              >
+                {tl("ai.closest", {
+                  title: titleOf(result.alternatives[0].report_key),
+                })}
+              </Link>
+            )}
+            {result.alternatives.length > 1 && (
+              <div className="border-t border-hairline pt-3">
+                <p className="m-0 mb-1.5 text-[12px] font-medium text-ink-4">
+                  {tl("ai.tryInstead")}
+                </p>
+                <AlternativeChips
+                  items={result.alternatives.slice(1)}
+                  titleOf={titleOf}
+                  onClose={onClose}
+                />
+              </div>
+            )}
+          </div>
+        )}
+        {answeredKey && result && (
           <section
             aria-live="polite"
             className="ring-ai flex flex-col gap-3 rounded-card border border-hairline bg-panel p-4"
@@ -166,31 +265,31 @@ export function AskReportDialog({
             </div>
             <div>
               <p className="m-0 text-[15px] font-semibold text-ink">
-                {titleOf(result.report_key)}
+                {titleOf(answeredKey)}
               </p>
               <p className="m-0 mt-1 text-[13px] text-ink-3">
                 {tl("ai.readAs", { explanation: result.explanation })}
               </p>
+              {result.dropped.length > 0 && (
+                <p className="m-0 mt-1 text-[12.5px] text-ink-4">
+                  {tl("ai.dropped", {
+                    items: new Intl.ListFormat(locale, {
+                      type: "conjunction",
+                    }).format(result.dropped.map((d) => droppedLabel(d.key))),
+                  })}
+                </p>
+              )}
             </div>
             {result.alternatives.length > 0 && (
               <div className="border-t border-hairline pt-3">
                 <p className="m-0 mb-1.5 text-[12px] font-medium text-ink-4">
                   {tl("ai.notWhatIMeant")}
                 </p>
-                <ul className="m-0 flex list-none flex-col gap-1 p-0">
-                  {result.alternatives.slice(0, 2).map((a) => (
-                    <li key={a.report_key}>
-                      <Link
-                        href={reportHref(a.report_key)}
-                        onClick={onClose}
-                        className="hit-y text-[13px] text-action hover:underline"
-                      >
-                        {titleOf(a.report_key)}{" "}
-                        <span className="text-ink-4">· {a.explanation}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <AlternativeChips
+                  items={result.alternatives}
+                  titleOf={titleOf}
+                  onClose={onClose}
+                />
               </div>
             )}
           </section>

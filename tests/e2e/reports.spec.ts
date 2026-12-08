@@ -146,6 +146,32 @@ test.describe("RPT-01 catalogue", () => {
       page.getByRole("button", { name: "Summarise with AI" }),
     ).toHaveCount(0);
   });
+
+  test("Ask in words opens the report with the filters set; an unsupported question links the closest report", async ({
+    page,
+  }) => {
+    test.skip(isPhone(page), "desktop flow");
+    await page.goto("/reports");
+    await page.getByRole("button", { name: "Ask in words" }).click();
+    const box = page.getByRole("textbox", { name: "Your question" });
+    await box.fill("Which buyers in Germany owe us money overdue?");
+    await page.getByRole("button", { name: "Find the report" }).click();
+    await page.getByRole("button", { name: "Open this report" }).click();
+    await expect(page).toHaveURL(/\/reports\/ageing\?.*overdue_only=true/);
+    await expect(page.locator("[data-row-id]").first()).toBeVisible();
+
+    await page.goto("/reports");
+    await page.getByRole("button", { name: "Ask in words" }).click();
+    await page.getByRole("textbox", { name: "Your question" }).fill("what's going on?");
+    await page.getByRole("button", { name: "Find the report" }).click();
+    await expect(
+      page.getByText("No report answers that question yet."),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Closest report:/ })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Open this report" }),
+    ).toHaveCount(0);
+  });
 });
 
 test.describe("RPT-02 viewer", () => {
