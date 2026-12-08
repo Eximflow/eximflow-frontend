@@ -103,21 +103,25 @@ describe("desks overview on the real API (#47)", () => {
 
   it("ac3_shadow_refusal_shows_reason_and_rolls_back", async () => {
     let refused = false;
+    let release: () => void = () => {};
+    const gate = new Promise<void>((res) => (release = res));
     stub((r) => {
       if (r.method === "PUT") {
         refused = true;
         return problem(409, "ai_shadow_unsupported", "Logistics desk can't measure in the background; turn it on or off instead.") as Response;
       }
-      // After the refusal the refetch never resolves, so only the optimistic rollback can put "Off" back.
-      if (isDesks(r) && refused) return new Promise<Response>(() => {}) as unknown as Response;
+      // After the refusal the refetch is held back, so only the optimistic rollback can put "Off" back.
+      if (isDesks(r) && refused) return gate.then(() => json(four({ logistics: { mode: "off" } }))) as unknown as Response;
       return isDesks(r) ? json(four({ logistics: { mode: "off" } })) : null;
     });
     render(<Providers><DesksScreen /></Providers>);
     await waitFor(() => expect(document.querySelectorAll("[data-desk]").length).toBe(4));
     const card = document.querySelector('[data-desk="logistics"]') as HTMLElement;
     fireEvent.click(within(card).getByRole("tab", { name: "Shadow mode" }));
-    await waitFor(() => expect(screen.getByText(/can't measure in the background/)).toBeTruthy());
     await waitFor(() => expect(within(card).getByRole("tab", { name: "Off" }).getAttribute("aria-selected")).toBe("true"));
+    expect(within(card).getByRole("tab", { name: "Shadow mode" }).getAttribute("aria-selected")).toBe("false");
+    release();
+    await waitFor(() => expect(screen.getByText(/can't measure in the background/)).toBeTruthy());
   });
 
   it("ac3_no_switch_without_settings_manage", async () => {
