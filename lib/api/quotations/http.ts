@@ -51,6 +51,7 @@ export const quotationsHttp: QuotationsApi = {
   recordResponse: (id, body, opts) => callOp("record_quotation_response", { path: path(id), body, idempotencyKey: opts?.idempotencyKey }),
   costSheet: (id) => callOp("get_cost_sheet", { path: path(id) }),
   saveCostSheet: (id, body, sheetVersion) => callOp("put_cost_sheet", { path: path(id), body, ifMatch: etagFor(sheetVersion) }),
+  incentiveRates: (id) => callOp("list_quotation_incentive_rates", { path: path(id) }),
   calculate: (body) => callOp("calculate_costing", { body, idempotencyKey: false }),
   lookupPrice: (query) => callOp("lookup_price", { query }),
 };

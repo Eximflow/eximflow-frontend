@@ -169,12 +169,16 @@ export function interpretQuestion(question: string, ctx: { now: number; timeZone
   const query: Omit<ReportQuery, "cursor" | "limit"> = { filters, group_by: group_by ?? def.default_group_by, sort: def.default_sort };
   const confident = hits.length === 1 ? 0.92 : hits.length > 1 ? 0.71 : 0.42;
   return {
+    id: crypto.randomUUID(),
     question,
+    status: "answered",
     report_key: key,
+    title: def.title,
     query,
     explanation: said.join(", "),
     confidence: confident,
-    alternatives: [...new Set(hits.slice(1))].slice(0, 2).map((k) => ({ report_key: k, explanation: REPORTS.find((r) => r.key === k)!.title })),
+    alternatives: [...new Set(hits.slice(1))].slice(0, 2).map((k) => ({ report_key: k, title: REPORTS.find((r) => r.key === k)!.title, explanation: REPORTS.find((r) => r.key === k)!.title })),
+    dropped: [],
   };
 }
 

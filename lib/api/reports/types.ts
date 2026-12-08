@@ -472,16 +472,25 @@ export interface DashboardUpdate {
 
 /* ------------------------------------------------------------------ AI twin */
 
-/** "Ask in words": the AI turns a question into a report query the person can run, edit or save. */
+export type ReportAskStatus = Schema<"ReportQuestionStatus">; // "answered" | "unsupported" | "failed"
+
+/** "Ask in words": the AI turns a question into a report query the person can open and edit. */
 export interface ReportAskResult {
+  id: string;
   question: string;
-  report_key: ReportKey;
+  status: ReportAskStatus;
+  /** Frontend key; null unless answered. */
+  report_key: ReportKey | null;
+  title: string | null;
+  /** Frontend-shaped: q and rate_source lifted out of filters. */
   query: Omit<ReportQuery, "cursor" | "limit">;
   /** One sentence on how the question was read ("Receivables ageing, buyers in Germany, 60+ days"). */
   explanation: string;
   confidence: number;
-  /** Other readings when unsure. */
-  alternatives: { report_key: ReportKey; explanation: string }[];
+  /** Other readings when unsure (up to 3). */
+  alternatives: { report_key: ReportKey; title: string; explanation: string }[];
+  /** Parts of the question the report can't apply (a filter key, "group_by" or "sort"). */
+  dropped: { key: string; reason: string }[];
 }
 
 export interface ReportHighlight {
