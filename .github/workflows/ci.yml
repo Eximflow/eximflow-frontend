@@ -21,6 +21,7 @@ jobs:
       - run: pnpm test
       - run: pnpm check:wording
       - run: pnpm check:strings
+      - run: pnpm api:check
 
   e2e:
     runs-on: ubuntu-latest
