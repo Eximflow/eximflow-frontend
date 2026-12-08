@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { etagOf } from "@/lib/api/core/etag";
 import { removeFrom, useSetupMutation } from "@/lib/api/setup/query";
-import type { MasterEntry, MasterEntryInput, MasterListKind } from "./api";
+import type { MasterEntry, MasterEntryInput, MasterEntryPatch, MasterListKind } from "./api";
 import { masterListsApi } from "./index";
 
 export const masterListKeys = {
@@ -21,7 +21,7 @@ export function useCreateMasterEntry(kind: MasterListKind) {
 }
 
 export function useUpdateMasterEntry(kind: MasterListKind) {
-  return useSetupMutation({ mutationFn: ({ entry, patch }: { entry: MasterEntry; patch: Partial<MasterEntryInput> }) => masterListsApi().update(kind, entry.id, patch, etagOf(entry)), invalidate: () => [masterListKeys.kind(kind)] });
+  return useSetupMutation({ mutationFn: ({ entry, patch }: { entry: MasterEntry; patch: MasterEntryPatch }) => masterListsApi().update(kind, entry.id, patch, etagOf(entry)), invalidate: () => [masterListKeys.kind(kind)] });
 }
 
 export function useArchiveMasterEntry(kind: MasterListKind) {

@@ -257,7 +257,8 @@
     "privacy": "Support sees your message and the page you were on, never your records unless you share them.",
     "send": "Send to support",
     "sending": "Sending…",
-    "sent": "Sent to EximFlow support. We’ll reply by email."
+    "sent": "Sent to EximFlow support. We’ll reply by email.",
+    "sentRef": "Sent to EximFlow support. Quote {reference} if you write to us."
   },
   "userMenu": {
     "label": "Account menu for {name}",
@@ -380,7 +381,9 @@
       "retry": "Try again",
       "report": "Report the problem",
       "reported": "Reported. Support will follow up by email.",
-      "ref": "Reference {ref}"
+      "ref": "Reference {ref}",
+      "reporting": "Reporting…",
+      "reportedRef": "Reported. Quote {reference} if you write to us."
     },
     "noAccess": {
       "eyebrow": "No access",
@@ -391,7 +394,10 @@
       "whoToAsk": "Who can give access",
       "ask": "Ask for access",
       "asked": "Access requested",
-      "sent": "Request sent to {name} and the other admins."
+      "sent": "Request sent to {name} and the other admins.",
+      "asking": "Asking…",
+      "sentCount": "{count, plural, =0 {Request saved. No owner or admin could be told right now.} one {Sent to # person} other {Sent to # people}}",
+      "already": "You already asked for this page today. The owners and admins have it."
     },
     "suspended": {
       "eyebrow": "Workspace on hold",
@@ -401,7 +407,8 @@
       "safe": "Nothing has been deleted. Records, documents and history are kept as they were.",
       "billing": "Update billing",
       "switch": "Switch workspace"
-    }
+    },
+    "requestsLimited": "You’ve sent several requests. Try again later."
   },
   "access": {
     "meta": {

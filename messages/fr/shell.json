@@ -257,7 +257,8 @@
     "privacy": "Le support voit votre message et la page où vous étiez, jamais vos enregistrements sauf si vous les partagez.",
     "send": "Envoyer au support",
     "sending": "Envoi…",
-    "sent": "Envoyé au support EximFlow. Nous vous répondrons par e-mail."
+    "sent": "Envoyé au support EximFlow. Nous vous répondrons par e-mail.",
+    "sentRef": "Envoyé au support EximFlow. Indiquez {reference} si vous nous écrivez."
   },
   "userMenu": {
     "label": "Menu du compte de {name}",
@@ -380,7 +381,9 @@
       "retry": "Réessayer",
       "report": "Signaler le problème",
       "reported": "Signalé. Le support reviendra vers vous par e-mail.",
-      "ref": "Référence {ref}"
+      "ref": "Référence {ref}",
+      "reporting": "Signalement…",
+      "reportedRef": "Signalé. Indiquez {reference} si vous nous écrivez."
     },
     "noAccess": {
       "eyebrow": "Pas d’accès",
@@ -391,7 +394,10 @@
       "whoToAsk": "Qui peut donner l’accès",
       "ask": "Demander l’accès",
       "asked": "Accès demandé",
-      "sent": "Demande envoyée à {name} et aux autres administrateurs."
+      "sent": "Demande envoyée à {name} et aux autres administrateurs.",
+      "asking": "Demande en cours…",
+      "sentCount": "{count, plural, =0 {Demande enregistrée. Aucun propriétaire ni administrateur n’a pu être prévenu pour l’instant.} one {Envoyé à # personne} other {Envoyé à # personnes}}",
+      "already": "Vous avez déjà demandé l’accès à cette page aujourd’hui. Les propriétaires et administrateurs l’ont reçu."
     },
     "suspended": {
       "eyebrow": "Espace de travail suspendu",
@@ -401,7 +407,8 @@
       "safe": "Rien n’a été supprimé. Les enregistrements, documents et l’historique sont conservés tels quels.",
       "billing": "Mettre à jour la facturation",
       "switch": "Changer d’espace de travail"
-    }
+    },
+    "requestsLimited": "Vous avez envoyé plusieurs demandes. Réessayez plus tard."
   },
   "access": {
     "meta": {
