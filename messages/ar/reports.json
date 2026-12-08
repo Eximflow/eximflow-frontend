@@ -895,7 +895,11 @@
     "hide": "إخفاء",
     "hideEvidence": "أخفِ الصفوف",
     "nothing": "لا شيء لافت في هذه الصفوف.",
-    "question": "سؤالك"
+    "question": "سؤالك",
+    "unsupported": "لا يوجد تقرير يجيب عن هذا السؤال بعد.",
+    "closest": "أقرب تقرير: {title}",
+    "tryInstead": "تقارير أخرى يمكنك تجربتها",
+    "dropped": "لم يُطبَّق: {items}"
   },
   "chart": {
     "abovePlan": "أفضل من المحسوب",

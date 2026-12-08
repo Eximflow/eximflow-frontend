@@ -8,6 +8,7 @@ import { recordHref } from "@/lib/api/operations/logic";
 import { isFilterSet, ratio } from "./logic";
 import type {
   ColumnSensitivity,
+  ReportAskResult,
   ColumnTotal,
   ColumnType,
   FilterType,
@@ -611,4 +612,47 @@ export function toExportJob(job: Schema<"ExportRead">): ReportExportJob {
     ...job,
     report: (fromBackendKey(job.report) ?? job.report) as ReportKey,
   } as unknown as ReportExportJob;
+}
+
+/* ------------------------------------------------------------------ ask */
+
+/**
+ * `ReportAskRead` → the frontend's ask result: keys mapped back, `q` and `rate_source` lifted out of the filters.
+ * An answer for a report the frontend doesn't have reads as "unsupported"; unknown alternatives are dropped.
+ */
+export function toAskResult(r: Schema<"ReportAskRead">): ReportAskResult {
+  const key = fromBackendKey(r.report_key);
+  const { q, rate_source, ...filters } = (r.query.filters ?? {}) as Record<
+    string,
+    unknown
+  >;
+  const answered = r.status === "answered" && key !== null;
+  return {
+    id: r.id,
+    question: r.question,
+    status: answered
+      ? "answered"
+      : r.status === "answered"
+        ? "unsupported"
+        : r.status,
+    report_key: answered ? key : null,
+    title: answered ? r.title : null,
+    query: {
+      filters: filters as ReportQuery["filters"],
+      group_by: r.query.group_by ?? null,
+      sort: r.query.sort ?? null,
+      q: typeof q === "string" ? q : null,
+      rate_source:
+        typeof rate_source === "string"
+          ? (rate_source as ReportQuery["rate_source"])
+          : null,
+    },
+    explanation: r.explanation,
+    confidence: r.confidence,
+    alternatives: r.alternatives.flatMap((a) => {
+      const k = fromBackendKey(a.report_key);
+      return k ? [{ report_key: k, title: a.title, explanation: a.explanation }] : [];
+    }),
+    dropped: r.dropped.map((d) => ({ key: d.key, reason: d.reason })),
+  };
 }

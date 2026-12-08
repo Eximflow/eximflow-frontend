@@ -7,10 +7,10 @@
 import { rememberSalesOutboxItem } from "@/lib/api/sales/outbox";
 import { defineMockOp, hasMockOp } from "@/lib/api/core/ops";
 import { ROLE_PERMISSIONS } from "@/lib/permissions-map";
-import { dec } from "@/lib/api/sales/decimal";
+import { dec, sum, type Dec } from "@/lib/api/sales/decimal";
 import { mocked, switchable } from "@/lib/api/sales/adapter";
 import { registerSalesStream, withEvents } from "@/lib/api/sales/stream";
-import { applyLadder, calculateCosting } from "@/lib/api/sales/costing";
+import { applyLadder, calculateCosting, type CostingResultRead } from "@/lib/api/sales/costing";
 import { chargeRules } from "@/lib/api/sales/incoterms";
 import { roundMoney } from "@/lib/api/sales/pricing";
 import { customerById, productById, USD_PER } from "@/lib/api/sales/fixtures/directory";
@@ -74,7 +74,7 @@ import type {
   QuotationUpdate,
   QuotationVersions,
 } from "@/lib/api/sales/types";
-import type { OutboundMessage, PriceLookupQuery, QuotationsApi, SendMessageInput } from "./api";
+import type { IncentiveLineRate, IncentiveRatesPreview, OutboundMessage, PriceLookupQuery, QuotationsApi, SendMessageInput } from "./api";
 import { quotationsHttp } from "./http";
 
 const W = (v: number | undefined) => (v === undefined ? undefined : `W/"${v}"`);
@@ -524,16 +524,106 @@ const INCENTIVES = [
   { code: "DBK", name: "Duty drawback" },
 ];
 
+/** The programmes the mock pack has dated rate data for (DBK has none: `incentive_pack_no_data`). */
+const PACK_RATE_PROGRAMMES = [{ code: "RODTEP", name: "RoDTEP" }];
+
+const RATE_STATUS_LABELS: Record<string, string> = {
+  applied: "Applied",
+  unverified: "Not applied: the rate still has to be confirmed against its source",
+  no_code: "Not applied: the product has no export code for your country",
+  no_rate: "Not applied: no rate in force for this code, date and destination",
+};
+
 /**
- * Typed rates only: the mock has no pack rate data (backend `incentive_pack_no_data`), and a typed rate needs its
- * number (backend `incentive_manual_needs_rate`).
+ * The pack's rate per quotation line, by line number (ADR 0138): 1 is an unchecked rate, 2 an applied rate with a
+ * cap, 3 and on have no export code. `confirm` marks the unchecked row as confirmed, as a saved result does.
  */
-function typedIncentives(rows: readonly { code: string; source?: "manual" | "pack"; rate_pct?: string | number | null }[]) {
-  return rows.map((i) => {
-    if (i.source === "pack") throw unprocessable(`Your country pack has no ${i.code} rates to take.`, "incentive_pack_no_data");
-    if (i.rate_pct === null || i.rate_pct === undefined) throw unprocessable(`Enter the rate of ${i.code}, or take it from your country pack.`, "incentive_manual_needs_rate");
-    return { code: i.code, rate_pct: i.rate_pct, name: INCENTIVES.find((x) => x.code === i.code)?.name ?? i.code };
+function mockLineRates(q: Quotation, confirmed: ReadonlySet<string>): IncentiveLineRate[] {
+  const source = "https://www.dgft.gov.in/";
+  return PACK_RATE_PROGRAMMES.flatMap((p) =>
+    q.lines.map((l): IncentiveLineRate => {
+      const base = { programme: p.code, ref: l.id, line_no: l.line_no, confirmed: false, notes: [], sources: [source] };
+      if (l.line_no === 1) {
+        return { ...base, tariff_code: "29054400", code_source: "classification", status: confirmed.has(p.code) ? "applied" : "unverified", status_label: RATE_STATUS_LABELS[confirmed.has(p.code) ? "applied" : "unverified"], applied: confirmed.has(p.code), confirmed: confirmed.has(p.code), rate_pct: "0.9000", notified_rate_pct: "0.9000", cap_amount: null, matched_prefix: "290544", valid_from: "2026-04-01", valid_to: null, verified: false };
+      }
+      if (l.line_no === 2) {
+        return { ...base, tariff_code: "17049090", code_source: "hs_code", status: "applied", status_label: RATE_STATUS_LABELS.applied, applied: true, rate_pct: "1.2000", notified_rate_pct: "1.2000", cap_amount: "4.2000", cap_currency: q.currency, cap_unit: "KGM", matched_prefix: "170490", valid_from: "2026-04-01", valid_to: "2027-03-31", verified: true };
+      }
+      return { ...base, tariff_code: null, code_source: "none", status: "no_code", status_label: RATE_STATUS_LABELS.no_code, applied: false, rate_pct: null, notified_rate_pct: null, cap_amount: null, valid_from: null, valid_to: null, verified: null, sources: [] };
+    }),
+  );
+}
+
+function incentiveRates(id: string): IncentiveRatesPreview {
+  const q = requireQuotation(id);
+  if (q.trade_direction !== "export") throw unprocessable("Incentives apply to export quotations only.", "incentive_needs_export");
+  return {
+    quotation_id: id,
+    country: "IN",
+    rates_on: todayIso(),
+    destination_country: customerById(q.customer_id ?? "")?.country ?? null,
+    programmes: PACK_RATE_PROGRAMMES,
+    rates: mockLineRates(q, new Set()),
+  };
+}
+
+type IncentiveIn = { code: string; source?: "manual" | "pack"; rate_pct?: string | number | null; confirm_unverified?: boolean };
+
+/**
+ * A typed rate needs its number (backend `incentive_manual_needs_rate`); a pack entry takes none
+ * (`incentive_pack_no_rate`) and needs pack data for the programme (`incentive_pack_no_data`).
+ */
+function checkIncentives(rows: readonly IncentiveIn[]) {
+  for (const i of rows) {
+    if (i.source === "pack") {
+      if (i.rate_pct !== null && i.rate_pct !== undefined) throw unprocessable(`Take ${i.code} from your country pack, or type a rate, not both.`, "incentive_pack_no_rate");
+      if (!PACK_RATE_PROGRAMMES.some((p) => p.code === i.code)) throw unprocessable(`Your country pack has no ${i.code} rates to take.`, "incentive_pack_no_data");
+    } else if (i.rate_pct === null || i.rate_pct === undefined) throw unprocessable(`Enter the rate of ${i.code}, or take it from your country pack.`, "incentive_manual_needs_rate");
+  }
+}
+
+const incentiveName = (code: string) => INCENTIVES.find((x) => x.code === code)?.name ?? code;
+
+/** The typed (manual) programmes, as the costing port takes them. */
+function typedIncentives(rows: readonly IncentiveIn[]) {
+  checkIncentives(rows);
+  return rows.filter((i) => i.source !== "pack").map((i) => ({ code: i.code, rate_pct: i.rate_pct as string | number, name: incentiveName(i.code) }));
+}
+
+const pctShare = (part: Dec, whole: Dec): string | null => (whole.isZero() ? null : part.mul(100).div(whole).round(2).toFixed(2));
+
+/**
+ * Adds the pack programmes to a calculated result: on every term but EXW, round(FOB line total × rate / 100) per
+ * counted line (an unchecked rate only once confirmed, when it reads as applied), as in ADR 0138. Caps are shown but not enforced here (the
+ * backend converts units and currencies; the mock has no unit conversion), so `capped` is always false.
+ */
+function withPackIncentives(read: CostingResultRead, packs: readonly { code: string; confirm: boolean }[], rates: readonly IncentiveLineRate[]): CostingResultRead {
+  if (!packs.length) return read;
+  const d = read.minor_units;
+  const fob = read.ladder.find((t) => t.incoterm === "FOB");
+  const ladder = read.ladder.map((t) => {
+    if (t.incoterm === "EXW" || !fob) return t;
+    const found = packs.map((p) => {
+      const lines = rates
+        .filter((r) => r.programme === p.code && r.applied && r.rate_pct)
+        .flatMap((r) => {
+          const i = fob.lines.findIndex((l) => l.ref === r.ref);
+          if (i < 0) return [];
+          return [{ ref: r.ref, rate_pct: r.rate_pct as string, amount: dec(fob.lines[i].line_total).mul(r.rate_pct as string).div(100).round(d), capped: false }];
+        });
+      return { code: p.code, name: incentiveName(p.code), rate_pct: null, amount: sum(lines.map((l) => l.amount)), lines: lines.map((l) => ({ ...l, amount: l.amount.toFixed(d) })) };
+    });
+    const total = sum([...t.incentives.map((i) => i.amount), ...found.map((f) => f.amount)]);
+    const withInc = dec(t.margin_amount).add(total);
+    return {
+      ...t,
+      incentives: [...t.incentives, ...found.map((f) => ({ ...f, amount: f.amount.toFixed(d) }))],
+      incentives_total: total.toFixed(d),
+      margin_with_incentives: withInc.toFixed(d),
+      margin_with_incentives_pct: pctShare(withInc, dec(t.price_total)),
+    };
   });
+  return { ...read, ladder };
 }
 
 function costSheet(id: string): CostSheet {
@@ -578,7 +668,9 @@ function saveCostSheet(id: string, body: CostSheetPut, ifMatch: string | undefin
     if (!INCENTIVES.some((i) => i.code === inc.code)) throw unprocessable(`${inc.code} isn't an export incentive of your country pack.`, "incentive_unknown");
   }
   const costed = body.lines.map((l) => q.lines.find((x) => x.id === l.quotation_line_id)!);
-  const incentives = typedIncentives(body.incentives ?? []);
+  const incentiveRows = (body.incentives ?? []) as IncentiveIn[];
+  const incentives = typedIncentives(incentiveRows);
+  const packs = incentiveRows.filter((i) => i.source === "pack").map((i) => ({ code: i.code, confirm: i.confirm_unverified === true }));
   const outcome = guarded(() =>
     calculateCosting({
       currency: q.currency,
@@ -591,6 +683,9 @@ function saveCostSheet(id: string, body: CostSheetPut, ifMatch: string | undefin
       lines: body.lines.map((l, i) => ({ quantity: costed[i].quantity, unit: costed[i].unit, unit_cost: l.unit_cost ?? "0", packing_cost: l.packing_cost ?? "0", cost_currency: l.cost_currency ?? null, target_unit_price: l.target_unit_price ?? null, ref: l.quotation_line_id })),
     }),
   );
+  const rates = mockLineRates(q, new Set(packs.filter((p) => p.confirm).map((p) => p.code))).filter((r) => costed.some((c) => c.id === r.ref));
+  const result = packs.length ? { ...withPackIncentives(outcome.read, packs, rates), incentive_rates: rates, rates_on: todayIso(), destination_country: customerById(q.customer_id ?? "")?.country ?? null } : outcome.read;
+  const stored = incentiveRows.map((i) => (i.source === "pack" ? { code: i.code, name: incentiveName(i.code), source: "pack", confirm_unverified: i.confirm_unverified === true, rates_on: todayIso(), destination_country: customerById(q.customer_id ?? "")?.country ?? null } : { code: i.code, name: incentiveName(i.code), source: "manual", rate_pct: i.rate_pct }));
   const now = nowIso();
   const sheet: CostSheet = {
     ...current,
@@ -600,9 +695,9 @@ function saveCostSheet(id: string, body: CostSheetPut, ifMatch: string | undefin
     target_incoterm: body.target_incoterm ?? null,
     elements: (body.elements ?? []) as CostSheet["elements"],
     fx_rates: (body.fx_rates ?? []) as CostSheet["fx_rates"],
-    incentives: incentives as CostSheet["incentives"],
+    incentives: stored as CostSheet["incentives"],
     lines: body.lines.map((l, i) => ({ quotation_line_id: l.quotation_line_id, line_no: costed[i].line_no, description: costed[i].description, quantity: costed[i].quantity, unit: costed[i].unit, unit_cost: decText(l.unit_cost) ?? "0", packing_cost: decText(l.packing_cost) ?? "0", cost_currency: l.cost_currency ?? null, target_unit_price: decText(l.target_unit_price) })),
-    result: outcome.read,
+    result,
     computed_at: now,
     applied_at: body.apply_to_quotation ? now : current.applied_at,
   };
@@ -698,6 +793,7 @@ const quotationsBase: QuotationsApi = {
   recordResponse: (id, body) => mocked(() => recordResponse(id, body)),
   costSheet: (id) => mocked(() => costSheet(id)),
   saveCostSheet: (id, body, sheetVersion) => mocked(() => saveCostSheet(id, body, W(sheetVersion))),
+  incentiveRates: (id) => mocked(() => incentiveRates(id)),
   calculate: (body) =>
     mocked(() =>
       guarded(
@@ -765,6 +861,7 @@ export function registerQuotationMockOps(): void {
   defineMockOp("record_quotation_response", (init) => quotationsMock.recordResponse(id(init), init.body!));
   defineMockOp("get_cost_sheet", (init) => quotationsMock.costSheet(id(init)));
   defineMockOp("put_cost_sheet", (init) => mocked(() => saveCostSheet(id(init), init.body!, init.ifMatch)));
+  defineMockOp("list_quotation_incentive_rates", (init) => quotationsMock.incentiveRates(id(init)));
   defineMockOp("calculate_costing", (init) => quotationsMock.calculate(init.body!));
   // Owned by the price-lists domain; serve it only until that mock registers its own.
   if (!hasMockOp("lookup_price")) defineMockOp("lookup_price", (init) => quotationsMock.lookupPrice(init.query!));

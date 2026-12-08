@@ -895,7 +895,11 @@
     "hide": "Hide",
     "hideEvidence": "Hide rows",
     "nothing": "Nothing stands out in these rows.",
-    "question": "Your question"
+    "question": "Your question",
+    "unsupported": "No report answers that question yet.",
+    "closest": "Closest report: {title}",
+    "tryInstead": "Other reports to try",
+    "dropped": "Not applied: {items}"
   },
   "chart": {
     "abovePlan": "Better than costed",

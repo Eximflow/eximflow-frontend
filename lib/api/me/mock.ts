@@ -27,6 +27,7 @@ const AI_FEATURES: [AiFeatureKey, string, string, string][] = [
   ["skills", "Skills", "Reusable instructions the AI follows for your workspace.", "Follow your own checklists."],
   ["import_mapping", "Import mapping", "Maps columns of your spreadsheets to EximFlow fields.", "Map columns by hand in the import wizard."],
   ["form_drafts", "Draft with AI", "Fills a form from an email, a document or pasted text for you to check.", "Fill in the form yourself."],
+  ["report_questions", "Questions answered as reports", "Answers a question by opening the right report with its filters set.", "Open the report and set its filters yourself."],
 ];
 
 const state = {
