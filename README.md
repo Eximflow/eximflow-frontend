@@ -30,6 +30,14 @@ E2E_BASE_URL=http://localhost:3000 pnpm exec playwright test   # against a serve
 
 CI (`.github/workflows/ci.yml`) runs both jobs on every push and PR. At handover: 304 unit/component tests in 47 files, 176 e2e tests (174 pass; 2 are skipped by design on phone — Approvals filters are hidden there, and ⌘K is desktop-only). Every route is also checked for HTTP status, an `h1`, no console errors, no horizontal scroll at 390px and no "agent" in the page (`tests/e2e/routes.spec.ts`).
 
+## Contract snapshot
+
+`contracts/openapi.json` is a byte-for-byte copy of the backend `dev` contract; `lib/api/schema.d.ts` and `lib/api/operations.gen.ts` are generated from it.
+
+- After a backend API change: `pnpm contract:sync [path]` (default source: the orchestrator's dev-contract copy, or `OPENAPI_URL`) refreshes the snapshot and the client together.
+- `pnpm api:check` regenerates both files into a temp dir and fails if they differ from the committed ones. It runs in `pnpm check` and in the CI `check` job.
+- Never edit `contracts/`, `lib/api/schema.d.ts` or `lib/api/operations.gen.ts` by hand.
+
 ## Screens
 
 | Route | Screen | Canvas board |
