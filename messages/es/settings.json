@@ -1188,7 +1188,18 @@
       "title": "Eliminar espacio de trabajo",
       "meta": "Solo propietarios",
       "body": "Elimina todos los registros, archivos y mensajes tras un periodo de gracia de 30 días. Descarga antes una exportación completa si puedes necesitar tus datos."
-    }
+    },
+    "twoStep": {
+      "on": "El inicio de sesión en dos pasos ahora es obligatorio",
+      "off": "El inicio de sesión en dos pasos ya no es obligatorio",
+      "confirmTitle": "¿Exigir el inicio de sesión en dos pasos a todos?",
+      "confirmBody": "Quien no haya configurado el inicio de sesión en dos pasos cerrará sesión en su próxima acción y deberá configurarlo antes de continuar.",
+      "confirm": "Exigirlo",
+      "ownFirst": "Primero configura el inicio de sesión en dos pasos en tu propia cuenta y vuelve a iniciar sesión. No puedes exigirlo mientras tu propio inicio de sesión no lo use."
+    },
+    "readOnlyAdmins": "Los propietarios y administradores cambian la política de inicio de sesión.",
+    "sso": "Inicio de sesión único",
+    "sessionsManagedElsewhere": "Tus dispositivos e inicios de sesión se gestionan en la configuración de tu cuenta."
   },
   "billing": {
     "intro": "Tu plan, lo que has usado este periodo y tus facturas.",
