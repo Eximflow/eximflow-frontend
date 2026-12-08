@@ -15,8 +15,8 @@ import { KIND_LABELS, PLANNED_KINDS } from "@/lib/api/data-imports";
 import { useImportSummary } from "@/components/data/data-screen";
 import { useIntegrations } from "@/lib/api/integrations/hooks";
 import { CATALOGUE } from "@/lib/api/integrations";
-import { laneErrors, laneFacts, packsForLanes, type OnboardingState, type TradeLane } from "@/lib/api/onboarding";
-import { useUpdateOnboarding } from "@/lib/api/onboarding/hooks";
+import { useOnboarding } from "@/lib/api/onboarding/hooks";
+import { laneErrors, laneFacts, packsForLanes, type TradeLane } from "@/lib/api/onboarding";
 import { usePackList, useTogglePack } from "@/lib/api/country-packs/hooks";
 import { toggledCodes } from "@/lib/api/country-packs";
 import { useInstallStarterRulePacks, useRequiredDocumentsPreview } from "@/lib/api/rule-packs/hooks";
@@ -368,20 +368,21 @@ const CATS = ["chemicals", "pharma", "textiles", "agri", "food", "engineering", 
 const INCOTERMS = ["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DDP"] as const;
 const MODES = ["sea", "air", "road", "rail"] as const;
 
-export function LanesStep({ state }: { state: OnboardingState }) {
+export function LanesStep() {
   const { t, tx } = useOnbT();
   const ws = useWorkspace();
   const home = ws.data?.country ?? "IN";
   const ai = useAiEnabled();
-  const update = useUpdateOnboarding();
+  const refresh = useRefreshProgress();
   const install = useInstallStarterRulePacks();
   const packs = usePackList();
   const toggle = useTogglePack();
   const run = useRun();
   const { permissions } = usePermissions();
   const canEdit = permissions.includes("settings:manage");
-  const suggested = !state.trade_lanes.length && ai.enabled;
-  const [lanes, setLanes] = useState<TradeLane[]>(() => (state.trade_lanes.length ? state.trade_lanes : suggested ? [{ product_category: "chemicals", hs_prefix: "29", destination_country: "DE", incoterm: "CIF", transport_mode: "sea" }] : [{ product_category: "chemicals", hs_prefix: null, destination_country: "", incoterm: "FOB", transport_mode: "sea" }]));
+  const done = useOnboarding().data?.steps.find((x) => x.key === "trade_lanes")?.state === "done";
+  const suggested = ai.enabled && !done;
+  const [lanes, setLanes] = useState<TradeLane[]>(() => (suggested ? [{ product_category: "chemicals", hs_prefix: "29", destination_country: "DE", incoterm: "CIF", transport_mode: "sea" }] : [{ product_category: "chemicals", hs_prefix: null, destination_country: "", incoterm: "FOB", transport_mode: "sea" }]));
   const [fromAi, setFromAi] = useState(suggested);
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -396,7 +397,6 @@ export function LanesStep({ state }: { state: OnboardingState }) {
     if (valid.length !== lanes.length || !packs.data) return;
     setBusy(true);
     const ok = await run(async () => {
-      await update.mutateAsync({ current: state, patch: { trade_lanes: lanes } });
       await install.mutateAsync();
       const missing = needed.filter((c) => !packs.data!.enabled.includes(c));
       let list = packs.data!;
@@ -404,15 +404,17 @@ export function LanesStep({ state }: { state: OnboardingState }) {
         await toggle.mutateAsync({ list, code, on: true });
         list = { ...list, enabled: toggledCodes(list, code, true) };
       }
+      await refresh();
       return true;
-    }, { success: t("lanes.saved", { count: needed.length }) });
+    }, { success: t("lanes.applied", { count: needed.length }) });
     setBusy(false);
     void ok;
   };
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
       <div className="flex flex-col gap-3">
-        {fromAi && (
+        <Callout tone="info">{t("lanes.guide")}</Callout>
+        {fromAi && !done && (
           <div className="flex items-center gap-2 rounded-control bg-subtle px-3 py-2 text-[12.5px] text-ink-3">
             <AiLabel>{t("lanes.suggested")}</AiLabel>
             <span>{t("lanes.suggestedBody")}</span>
@@ -440,7 +442,7 @@ export function LanesStep({ state }: { state: OnboardingState }) {
             </Button>
             <span className="flex-1" />
             <Button variant="primary" loading={busy} onClick={save} disabled={!lanes.length}>
-              {needed.length ? t("lanes.saveWithPacks", { count: needed.length }) : t("lanes.save")}
+              {needed.length ? t("lanes.applyWithPacks", { count: needed.length }) : t("lanes.apply")}
             </Button>
           </div>
         )}

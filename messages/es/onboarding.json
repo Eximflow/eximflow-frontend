@@ -66,6 +66,9 @@
       "title": "Ya está todo listo",
       "body": "Esto es lo que quedó configurado. Lo que omitiste se puede terminar desde Configuración.",
       "needed": ""
+    },
+    "registrations": {
+      "short": "Registros"
     }
   },
   "company": {
@@ -194,7 +197,11 @@
     "previewMeta": "De {from} a {to}",
     "previewEmpty": "Elige un destino",
     "pickDestination": "Elige un destino para ver los documentos.",
-    "previewFoot": "{count, plural, one {# documento} other {# documentos}} de {packs}"
+    "previewFoot": "{count, plural, one {# documento} other {# documentos}} de {packs}",
+    "apply": "Activar las reglas de estas rutas",
+    "applyWithPacks": "{count, plural, one {Instalar las reglas y activar # paquete de país} other {Instalar las reglas y activar # paquetes de país}}",
+    "applied": "{count, plural, =0 {Reglas instaladas} one {Reglas instaladas; # paquete de país activado} other {Reglas instaladas; # paquetes de país activados}}",
+    "guide": "Estas rutas son una guía: muestran los documentos que necesita cada una. Todavía no se guardan. Sí se guardan las reglas y los paquetes de país que activan."
   },
   "checklist": {
     "title": "Primeros pasos",
@@ -204,6 +211,23 @@
     "first_quote": "Envía tu primera cotización",
     "first_shipment": "Abre tu primer embarque",
     "first_document": "Genera tu primer documento",
-    "invite_team": "Invita a tu equipo"
+    "invite_team": "Invita a tu equipo",
+    "showAgain": "Mostrar la lista de primeros pasos en Inicio",
+    "restored": "La lista de primeros pasos vuelve a estar en Inicio."
+  },
+  "requiredCompany": "Necesitas los datos de tu empresa antes de poder emitir documentos.",
+  "missing": {
+    "company": {
+      "legal_name": "Añade la razón social de la empresa.",
+      "address": "Añade el domicilio registrado.",
+      "country": "Elige el país de la empresa.",
+      "currency": "Elige la moneda base."
+    },
+    "registrations": "Añade al menos un registro (identificación fiscal, licencia de exportación…).",
+    "bank": "Añade la cuenta bancaria en la que te pagan los compradores.",
+    "team": "Invita a un compañero.",
+    "data_import": "Importa o añade tus terceros y productos.",
+    "channels": "Conecta una cuenta de correo o de WhatsApp.",
+    "trade_lanes": "Instala las reglas de documentos de tus rutas comerciales."
   }
 }

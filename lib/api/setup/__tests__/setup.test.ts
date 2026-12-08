@@ -14,7 +14,6 @@ const ROLES = "kushalninjatech/eximflow-frontend#18";
 const LOCATIONS = "kushalninjatech/eximflow-frontend#17";
 const TALLY = "kushalninjatech/eximflow-frontend#23";
 const SECURITY = "kushalninjatech/eximflow-frontend#24";
-const ONBOARDING = "kushalninjatech/eximflow-frontend#29";
 const DRIVES = "kushalninjatech/eximflow-frontend#151";
 const RESIDENCY = "kushalninjatech/eximflow-frontend#36";
 /** No frontend ticket owns the domain yet. */
@@ -55,10 +54,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   // SET-15 workspace sign-in policy
   get_workspace_security: SECURITY,
   update_workspace_security: SECURITY,
-  // ONB-01…07 onboarding progress
-  get_onboarding: ONBOARDING,
-  complete_onboarding_step: ONBOARDING,
-  skip_onboarding_step: ONBOARDING,
   // SET-19 API keys
   list_api_keys: UNTRACKED,
   get_api_key: UNTRACKED,
@@ -97,14 +92,12 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   // SET-01 purchasing settings
   get_purchasing_settings: UNTRACKED,
   set_purchasing_settings: UNTRACKED,
-  // TODO(sync): master entries + getting-started dismiss/restore are new backend ops without a screen or mock yet
+  // TODO(sync): master entries are new backend ops without a screen or mock yet
   list_master_entries: UNTRACKED,
   create_master_entry: UNTRACKED,
   update_master_entry: UNTRACKED,
   archive_master_entry: UNTRACKED,
   restore_master_entry: UNTRACKED,
-  dismiss_getting_started: UNTRACKED,
-  restore_getting_started: UNTRACKED,
   // drives (connect, browse, update)
   browse_drive: DRIVES,
   connect_drive: DRIVES,

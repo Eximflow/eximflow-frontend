@@ -1,5 +1,5 @@
 /**
- * Onboarding (ONB-01…08): wizard progress (`// MOCK:` endpoints), step logic and lanes → facts. Each step's
+ * Onboarding (ONB-01…08): wizard progress (the backend onboarding operations), step logic and lanes → facts. Each step's
  * data goes through its own domain (workspace, registrations, bank-accounts, members, imports, integrations,
  * country-packs, rule-packs). 
  */
