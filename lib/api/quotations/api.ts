@@ -34,6 +34,8 @@ export type QuotationBoardQuery = BoardQuery<QuotationQuery>;
 export type PriceLookupQuery = NonNullable<OpInit<"lookup_price">["query"]>;
 export type OutboundMessage = OpResult<"send_message">;
 export type MessageChannel = "email" | "whatsapp";
+export type IncentiveRatesPreview = OpResult<"list_quotation_incentive_rates">;
+export type IncentiveLineRate = IncentiveRatesPreview["rates"][number];
 
 export interface WriteOptions {
   idempotencyKey?: string;
@@ -91,6 +93,8 @@ export interface QuotationsApi {
   costSheet(id: string): Promise<CostSheet>;
   /** Save the sheet (If-Match = the sheet's version), optionally applying its prices to a draft. */
   saveCostSheet(id: string, body: CostSheetPut, sheetVersion: number): Promise<CostSheet>;
+  /** QUO-03 pack rates per line (ADR 0138): what each incentive programme would give today, nothing is confirmed or stored. */
+  incentiveRates(id: string): Promise<IncentiveRatesPreview>;
   /** Stateless Incoterm ladder and reverse calculation (nothing stored). */
   calculate(body: CostingRequest): Promise<CostingResult>;
   /** Price to pre-fill a quotation line from the price lists. */

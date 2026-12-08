@@ -753,6 +753,40 @@
       "per_lot": "Par lot",
       "per_unit": "Par unité",
       "percent": "Pourcentage"
+    },
+    "pack": {
+      "howLabel": "Taux pour {programme}",
+      "manual": "Saisir un taux",
+      "pack": "Taux du pack de votre pays",
+      "asOf": "Taux en vigueur le {date} pour les marchandises à destination de {country}",
+      "asOfNoDestination": "Taux en vigueur le {date}. L'acheteur n'a pas de pays : seuls les taux sans limite de destination s'appliquent.",
+      "loadFailed": "Les taux du pack de votre pays n'ont pas pu se charger. Vous pouvez toujours saisir un taux.",
+      "noLongerInPack": "Le pack de votre pays n'a plus de taux pour {programme}. Saisissez un taux à la place.",
+      "matched": "correspond à {prefix}",
+      "fromHs": "Code SH : le produit n'a pas de code national d'exportation",
+      "notified": "notifié {rate}%",
+      "cap": "Plafond",
+      "inForce": "En vigueur du {from} au {to}",
+      "inForceOpen": "En vigueur depuis le {from}",
+      "sources": "Sources",
+      "addCode": "Ajouter le code d'exportation",
+      "status": {
+        "applied": "Appliqué",
+        "unverified": "Non appliqué : le taux n'a pas encore été vérifié auprès de sa source",
+        "no_code": "Ce produit n'a pas de code d'exportation pour votre pays",
+        "no_rate": "Aucun taux en vigueur pour ce code, cette date et cette destination",
+        "cap_unit": "Non appliqué : le plafond est exprimé dans une unité vers laquelle cette ligne ne peut pas être convertie",
+        "fx_missing": "Non appliqué : pas de taux de change pour la devise du plafond"
+      },
+      "unverifiedBanner": "Les taux de {n} ligne(s) n'ont pas encore été vérifiés auprès de leur source ; ils ne sont donc pas comptés. Consultez les sources, puis utilisez-les s'ils sont corrects.",
+      "useAnyway": "Utiliser quand même les taux non vérifiés",
+      "undoConfirm": "Ne pas les utiliser",
+      "confirmedPending": "Vous avez confirmé ce taux. Il sera compté à l'enregistrement de la feuille de coûts.",
+      "confirmedSaved": "Appliqué : vous avez confirmé ce taux",
+      "ladderPending": "Les taux du pack de votre pays s'ajoutent à « Avec incitations » à l'enregistrement de la feuille de coûts.",
+      "capPer": "par {unit}",
+      "rate": "{rate} %",
+      "packKept": "{programme} reste sur le taux du pack de votre pays ; la feuille de coûts le conserve à l'enregistrement."
     }
   },
   "marginDialog": {
