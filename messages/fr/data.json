@@ -169,6 +169,9 @@
       "step1": "Dans Tally, activez le serveur XML sur le port 9000 et gardez ouverte la société vers laquelle vous envoyez.",
       "step2": "Créez une clé sous Clés du connecteur et enregistrez-la dans un fichier sur l’ordinateur Tally.",
       "step3": "Indiquez l’adresse EximFlow dans les réglages du connecteur et lancez sa vérification. Le connecteur apparaît ici en une minute."
+    },
+    "tile": {
+      "attention": "{count, plural, one {# à vérifier} other {# à vérifier}}"
     }
   },
   "title": "Import et export",

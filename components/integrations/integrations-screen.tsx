@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CATALOGUE, minutesSince, providerState, stateTone, type CatalogueCategory, type CatalogueEntry, type Provider, type ProviderStatus } from "@/lib/api/integrations";
 import { useConnectIntegration, useDisconnectIntegration, useIntegrations, useSyncIntegration } from "@/lib/api/integrations/hooks";
-import { connectionTone, needsAttentionCount } from "@/lib/api/tally";
+import { connectionTone } from "@/lib/api/tally";
 import { useTallyStatus } from "@/lib/api/tally/hooks";
 import { useT } from "@/lib/i18n";
 import { ErrorPanel } from "@/components/patterns";
@@ -84,12 +84,13 @@ function TallyTileStatus() {
   const s = q.data;
   if (q.isPending) return <div aria-busy="true" className="skeleton mt-1 h-4 w-48 rounded" />;
   if (!s) return null;
-  const attention = needsAttentionCount(s.counts);
+  const { failed, needs_attention: attention } = s.counts;
   return (
     <p className="m-0 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-ink-4">
       <StatusLabel tone={connectionTone(s.connection)}>{td(`tally.connection.${s.connection}`)}</StatusLabel>
       <span>{s.company ? t("integrations.tally.company", { company: s.company }) : t("integrations.tally.noCompany")}</span>
-      {attention > 0 && <span className="text-block-ink">{t("integrations.tally.failed", { count: attention })}</span>}
+      {failed > 0 && <span className="text-block-ink">{t("integrations.tally.failed", { count: failed })}</span>}
+      {attention > 0 && <span className="text-warn-ink">{td("tally.tile.attention", { count: attention })}</span>}
     </p>
   );
 }

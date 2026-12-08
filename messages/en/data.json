@@ -169,6 +169,9 @@
       "step1": "In Tally, turn on the XML server on port 9000 and keep the company you send to open.",
       "step2": "Create a bridge key under Bridge keys and save it in a file on the Tally computer.",
       "step3": "Put the EximFlow address in the bridge's settings and run its check. The bridge shows here within a minute."
+    },
+    "tile": {
+      "attention": "{count, plural, one {# needs a look} other {# need a look}}"
     }
   },
   "title": "Import and export",

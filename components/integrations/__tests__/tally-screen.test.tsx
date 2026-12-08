@@ -285,7 +285,8 @@ describe("no access and the Integrations tile (AC5)", () => {
     const tile = await screen.findByRole("region", { name: "Tally" });
     await within(tile).findByText("Online");
     expect(within(tile).getByText(/Meridian Exports Pvt Ltd \(2026-27\)/)).toBeTruthy();
-    expect(within(tile).getByText("3 failed")).toBeTruthy(); // failed 1 + needs attention 2
+    expect(within(tile).getByText("1 failed")).toBeTruthy();
+    expect(within(tile).getByText("2 need a look")).toBeTruthy();
     expect(within(tile).getByRole("link", { name: "Tally settings" }).getAttribute("href")).toBe("/integrations/tally");
     expect(screen.queryByRole("button", { name: /Sync now/ })).toBeNull();
     cleanup();
@@ -298,6 +299,24 @@ describe("no access and the Integrations tile (AC5)", () => {
     expect(within(viewerTile).queryByText("Online")).toBeNull();
     expect(tallyRequests()).toEqual([]);
     expect(screen.queryByRole("button", { name: /Sync now/ })).toBeNull();
+  });
+});
+
+describe("Integrations tile counts (AC5)", () => {
+  const counts = { pending: 0, leased: 0, succeeded: 4, cancelled: 0, superseded: 0 };
+  it("shows failures only when nothing needs a look", async () => {
+    await serve("demo_owner", { status: { counts: { ...counts, failed: 2, needs_attention: 0 } } });
+    renderWithProviders(<IntegrationsScreen />);
+    const tile = await screen.findByRole("region", { name: "Tally" });
+    await within(tile).findByText("2 failed");
+    expect(within(tile).queryByText(/need(s)? a look/)).toBeNull();
+  });
+  it("shows the needs-a-look count only when nothing failed", async () => {
+    await serve("demo_owner", { status: { counts: { ...counts, failed: 0, needs_attention: 1 } } });
+    renderWithProviders(<IntegrationsScreen />);
+    const tile = await screen.findByRole("region", { name: "Tally" });
+    await within(tile).findByText("1 needs a look");
+    expect(within(tile).queryByText(/failed/)).toBeNull();
   });
 });
 

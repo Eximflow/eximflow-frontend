@@ -13,7 +13,7 @@ export const tallyHttp: TallyApi = {
   refreshMasters: () => callOp("refresh_tally_masters"),
   syncLog: (query = {}) => callOp("list_tally_sync_log", { query }),
   syncItem: (id) => callOp("get_tally_sync_item", { path: { tally_sync_item_id: id } }),
-  // A plain retry sends no body (the contract types it `RetryRequest | null`; an absent body is the same to the server).
+  // The generated type requires `body`, but the backend treats a missing body as RetryRequest() (a plain retry).
   retry: (id, opts) => callOp("retry_tally_sync_item", { path: { tally_sync_item_id: id }, body: (opts?.confirmInTally ? { confirm_in_tally: true } : undefined) as RetryBody }),
   bridgeKeys: (query = {}) => callOp("list_tally_bridge_keys", { query }),
   createBridgeKey: (label) => callOp("create_tally_bridge_key", { body: { label } }),

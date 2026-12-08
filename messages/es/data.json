@@ -169,6 +169,9 @@
       "step1": "En Tally, activa el servidor XML en el puerto 9000 y deja abierta la empresa a la que envías.",
       "step2": "Crea una clave en Claves del puente y guárdala en un archivo en el equipo de Tally.",
       "step3": "Pon la dirección de EximFlow en la configuración del puente y ejecuta su comprobación. El puente aparece aquí en un minuto."
+    },
+    "tile": {
+      "attention": "{count, plural, one {# requiere revisión} other {# requieren revisión}}"
     }
   },
   "title": "Importar y exportar",
