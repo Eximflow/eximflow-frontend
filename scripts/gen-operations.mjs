@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Writes lib/api/operations.gen.ts from the backend's openapi.json: every operationId → [method, path, domain].
- * Run with `pnpm api:types` (it chains this) or `node scripts/gen-operations.mjs [openapi.json]`.
+ * Run with `pnpm api:types` (it chains this) or `node scripts/gen-operations.mjs [openapi.json] [--out file]`.
  * The typed client (`lib/api/core/ops.ts`) uses it to call an operation by id and to build its query key.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -10,10 +10,15 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // The backend repo sits next to this one (or two levels up from a worktree under eximflow-frontend-wt/).
-const candidates = [process.argv[2], process.env.OPENAPI_URL, "../eximflow-backend/openapi.json", "../../eximflow-backend/openapi.json"];
+// Arguments: [openapi.json] [--out <file>] (default out: lib/api/operations.gen.ts).
+const args = process.argv.slice(2);
+const outIdx = args.indexOf("--out");
+const outArg = outIdx >= 0 ? args[outIdx + 1] : undefined;
+const positional = args.filter((a, i) => !a.startsWith("--") && !(outIdx >= 0 && i === outIdx + 1));
+const candidates = [positional[0], process.env.OPENAPI_URL, "contracts/openapi.json", "../eximflow-backend/openapi.json", "../../eximflow-backend/openapi.json"];
 const src = candidates.filter(Boolean).map((p) => resolve(root, p)).find((p) => existsSync(p));
 if (!src) throw new Error("openapi.json not found: pass its path as the first argument");
-const out = resolve(root, "lib/api/operations.gen.ts");
+const out = outArg ? resolve(process.cwd(), outArg) : resolve(root, "lib/api/operations.gen.ts");
 const spec = JSON.parse(readFileSync(src, "utf8"));
 const PREFIX = "/api/v1";
 const VERBS = ["get", "post", "put", "patch", "delete"];
