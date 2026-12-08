@@ -3,6 +3,7 @@ import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { problem } from "@/lib/api/setup/mock-kit";
+import { countryPacksMock } from "@/lib/api/country-packs/mock";
 import { rulePacksMock } from "@/lib/api/rule-packs/mock";
 import type { Onboarding } from "@/lib/api/onboarding";
 import { onboarding } from "./fixtures";
@@ -152,7 +153,7 @@ describe("OnboardingScreen (ONB-01…07)", () => {
     h.step = "lanes";
     renderWithProviders(<OnboardingScreen />);
     await screen.findByText("Documents this lane needs");
-    expect(screen.queryByRole("button", { name: /^Save lanes/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^(Switch on the rules|Install the rules)/ })).toBeNull();
     expect(screen.getByRole("button", { name: "Remove lane 1" })).toBeDisabled();
   });
 
@@ -160,16 +161,25 @@ describe("OnboardingScreen (ONB-01…07)", () => {
     h.step = "lanes";
     current = onboarding({ company: { state: "done", mark: "completed", data_ready: true } });
     const install = vi.spyOn(rulePacksMock, "installStarter");
+    await countryPacksMock.setEnabled([]);
+    const setEnabled = vi.spyOn(countryPacksMock, "setEnabled");
     renderWithProviders(<OnboardingScreen />);
     await screen.findByText(/Country packs these lanes need/);
     const calls = h.api.get.mock.calls.length;
     current = onboarding({ company: { state: "done", mark: "completed", data_ready: true }, trade_lanes: { state: "done", data_ready: true } });
-    fireEvent.click(screen.getByRole("button", { name: /^Save lanes/ }));
+    expect(screen.getByText(/aren't kept yet/)).toBeInTheDocument();
+    expect(screen.getByText("Suggested by AI")).toBeInTheDocument();
+    expect(screen.queryByText(/lanes saved/i)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^(Switch on the rules|Install the rules)/ }));
     await waitFor(() => expect(install).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(setEnabled).toHaveBeenCalled());
+    expect(await screen.findByText(/^Rules installed/)).toBeInTheDocument();
     await waitFor(() => expect(h.api.get.mock.calls.length).toBeGreaterThan(calls));
     expect((await screen.findAllByText("Done")).length).toBeGreaterThan(0);
     for (const k of ["complete", "skip", "dismiss", "restore"] as const) expect(h.api[k]).not.toHaveBeenCalled();
+    expect(screen.queryByText("Suggested by AI")).toBeNull();
     install.mockRestore();
+    setEnabled.mockRestore();
   });
 
   it("AC6 ready lists the seven steps and restores the checklist", async () => {

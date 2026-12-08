@@ -197,7 +197,11 @@
     "previewMeta": "De {from} à {to}",
     "previewEmpty": "Choisissez une destination",
     "pickDestination": "Choisissez une destination pour voir les documents.",
-    "previewFoot": "{count, plural, one {# document} other {# documents}} issus de {packs}"
+    "previewFoot": "{count, plural, one {# document} other {# documents}} issus de {packs}",
+    "apply": "Activer les règles de ces courants",
+    "applyWithPacks": "{count, plural, one {Installer les règles et activer # pack pays} other {Installer les règles et activer # packs pays}}",
+    "applied": "{count, plural, =0 {Règles installées} one {Règles installées ; # pack pays activé} other {Règles installées ; # packs pays activés}}",
+    "guide": "Ces courants sont un guide : ils montrent les documents requis pour chacun. Ils ne sont pas encore conservés. Les règles et les packs pays qu'ils activent le sont."
   },
   "checklist": {
     "title": "Premiers pas",

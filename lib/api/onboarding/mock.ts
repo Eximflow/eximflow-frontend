@@ -3,6 +3,8 @@ import { bankAccountsTable } from "@/lib/api/bank-accounts/mock";
 import { importsTable } from "@/lib/api/data-imports/mock";
 import { providersTable } from "@/lib/api/integrations/mock";
 import { invitationsTable, membersTable } from "@/lib/api/members/mock";
+import { listParties } from "@/lib/api/parties/mock/state";
+import { mockProducts } from "@/lib/api/products/mock";
 import { registrationsTable } from "@/lib/api/registrations/mock";
 import { rulePacksTable } from "@/lib/api/rule-packs/mock";
 import { act, mockActor, nowIso, onMockReset, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
@@ -79,6 +81,8 @@ function evidence(): Record<BackendStep, { missing: string[]; counts: Record<str
   const members = membersTable.all().length;
   const invitations = invitationsTable.all().filter((i) => i.status === "sent" || i.status === "pending").length;
   const imports = importsTable.all().filter((i) => i.status === "completed").length;
+  const hasParties = listParties({}, { limit: 1 }).items.length > 0;
+  const hasProducts = mockProducts().some((x) => !x.archived_at);
   const connections = providersTable.all().reduce((n, p) => n + p.connections.filter((c) => c.status === "active").length, 0);
   const packs = rulePacksTable.all().filter((r) => !r.pack.archived_at).length;
   return {
@@ -86,7 +90,7 @@ function evidence(): Record<BackendStep, { missing: string[]; counts: Record<str
     registrations: { missing: registrations ? [] : ["registrations"], counts: { registrations } },
     bank: { missing: banks ? [] : ["bank"], counts: { bank_accounts: banks } },
     team: { missing: members > 1 || invitations ? [] : ["team"], counts: { members, invitations } },
-    data_import: { missing: imports ? [] : ["data_import"], counts: { imports } },
+    data_import: { missing: imports || (hasParties && hasProducts) ? [] : ["data_import"], counts: { imports } },
     channels: { missing: connections ? [] : ["channels"], counts: { connections } },
     trade_lanes: { missing: packs ? [] : ["trade_lanes"], counts: { rule_packs: packs } },
   };

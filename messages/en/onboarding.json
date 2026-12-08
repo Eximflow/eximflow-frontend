@@ -197,7 +197,11 @@
     "previewMeta": "{from} to {to}",
     "previewEmpty": "Pick a destination",
     "pickDestination": "Choose a destination to see the documents.",
-    "previewFoot": "{count, plural, one {# document} other {# documents}} from {packs}"
+    "previewFoot": "{count, plural, one {# document} other {# documents}} from {packs}",
+    "apply": "Switch on the rules for these lanes",
+    "applyWithPacks": "{count, plural, one {Install the rules and switch on # country pack} other {Install the rules and switch on # country packs}}",
+    "applied": "{count, plural, =0 {Rules installed} one {Rules installed; # country pack on} other {Rules installed; # country packs on}}",
+    "guide": "These lanes are a guide: they show the documents each one needs. They aren't kept yet. The rules and country packs they switch on are."
   },
   "checklist": {
     "title": "Getting started",

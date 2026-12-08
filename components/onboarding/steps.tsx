@@ -15,6 +15,7 @@ import { KIND_LABELS, PLANNED_KINDS } from "@/lib/api/data-imports";
 import { useImportSummary } from "@/components/data/data-screen";
 import { useIntegrations } from "@/lib/api/integrations/hooks";
 import { CATALOGUE } from "@/lib/api/integrations";
+import { useOnboarding } from "@/lib/api/onboarding/hooks";
 import { laneErrors, laneFacts, packsForLanes, type TradeLane } from "@/lib/api/onboarding";
 import { usePackList, useTogglePack } from "@/lib/api/country-packs/hooks";
 import { toggledCodes } from "@/lib/api/country-packs";
@@ -379,7 +380,8 @@ export function LanesStep() {
   const run = useRun();
   const { permissions } = usePermissions();
   const canEdit = permissions.includes("settings:manage");
-  const suggested = ai.enabled;
+  const done = useOnboarding().data?.steps.find((x) => x.key === "trade_lanes")?.state === "done";
+  const suggested = ai.enabled && !done;
   const [lanes, setLanes] = useState<TradeLane[]>(() => (suggested ? [{ product_category: "chemicals", hs_prefix: "29", destination_country: "DE", incoterm: "CIF", transport_mode: "sea" }] : [{ product_category: "chemicals", hs_prefix: null, destination_country: "", incoterm: "FOB", transport_mode: "sea" }]));
   const [fromAi, setFromAi] = useState(suggested);
   const [tried, setTried] = useState(false);
@@ -404,14 +406,15 @@ export function LanesStep() {
       }
       await refresh();
       return true;
-    }, { success: t("lanes.saved", { count: needed.length }) });
+    }, { success: t("lanes.applied", { count: needed.length }) });
     setBusy(false);
     void ok;
   };
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
       <div className="flex flex-col gap-3">
-        {fromAi && (
+        <Callout tone="info">{t("lanes.guide")}</Callout>
+        {fromAi && !done && (
           <div className="flex items-center gap-2 rounded-control bg-subtle px-3 py-2 text-[12.5px] text-ink-3">
             <AiLabel>{t("lanes.suggested")}</AiLabel>
             <span>{t("lanes.suggestedBody")}</span>
@@ -439,7 +442,7 @@ export function LanesStep() {
             </Button>
             <span className="flex-1" />
             <Button variant="primary" loading={busy} onClick={save} disabled={!lanes.length}>
-              {needed.length ? t("lanes.saveWithPacks", { count: needed.length }) : t("lanes.save")}
+              {needed.length ? t("lanes.applyWithPacks", { count: needed.length }) : t("lanes.apply")}
             </Button>
           </div>
         )}

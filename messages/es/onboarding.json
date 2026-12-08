@@ -197,7 +197,11 @@
     "previewMeta": "De {from} a {to}",
     "previewEmpty": "Elige un destino",
     "pickDestination": "Elige un destino para ver los documentos.",
-    "previewFoot": "{count, plural, one {# documento} other {# documentos}} de {packs}"
+    "previewFoot": "{count, plural, one {# documento} other {# documentos}} de {packs}",
+    "apply": "Activar las reglas de estas rutas",
+    "applyWithPacks": "{count, plural, one {Instalar las reglas y activar # paquete de país} other {Instalar las reglas y activar # paquetes de país}}",
+    "applied": "{count, plural, =0 {Reglas instaladas} one {Reglas instaladas; # paquete de país activado} other {Reglas instaladas; # paquetes de país activados}}",
+    "guide": "Estas rutas son una guía: muestran los documentos que necesita cada una. Todavía no se guardan. Sí se guardan las reglas y los paquetes de país que activan."
   },
   "checklist": {
     "title": "Primeros pasos",
