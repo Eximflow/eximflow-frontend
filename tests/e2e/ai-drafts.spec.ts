@@ -34,7 +34,7 @@ async function draftFromText(page: Page, opener: string | RegExp) {
 
 test.describe("party drawer", () => {
   test("Fill from a document or email: review, use fields, values land in the form, nothing is saved", async ({ page }) => {
-    await page.goto("/parties/new");
+    await page.goto("/parties?new=1");
     const drawer = page.locator("[data-screen=PTY-02]");
     await expect(drawer).toBeVisible();
     const review = await draftFromText(page, "Fill from a document or email");
