@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
-import { formatRelative } from "@/lib/format";
+import { formatDate, formatRelative } from "@/lib/format";
 import { useAiFeature } from "@/lib/api/me";
 import { usePermission } from "@/lib/permissions";
 import { FocusBar } from "@/components/shell/focus-shell";
@@ -16,7 +16,7 @@ import { ErrorPanel, StatusText, usePhone } from "@/components/patterns";
 import { Button, Segmented } from "@/components/ui";
 import { IconCheckCircle, IconRefresh, IconSpark } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
-import { useAiCheckShipment, useConsistency, useDiscrepancies, useRecordBrief, useRunShipmentCheck, type ConsistencyMatrix, type ConsistencyRow, type ConsistencySourceColumn } from "@/lib/api/documents";
+import { useAiCheckShipment, useConsistency, useDiscrepancies, useRecordBrief, useRunShipmentCheck, type ConsistencyCell, type ConsistencyColumn, type ConsistencyRead, type ConsistencyRow } from "@/lib/api/documents";
 import { SEVERITY_TONE, humanSource } from "@/lib/api/documents/logic";
 import { DiscrepancyCard } from "./discrepancies";
 import { useDocT, useErrorCopy, useTypeNames } from "./shared";
@@ -24,13 +24,21 @@ import { useDocT, useErrorCopy, useTypeNames } from "./shared";
 type Filter = "problems" | "all";
 
 const CELL: Record<string, string> = {
-  match: "text-ink-2",
+  ok: "text-ink-2",
   mismatch_blocking: "bg-block-tint text-block-ink font-medium",
   mismatch_warning: "bg-warn-tint text-warn-ink font-medium",
   mismatch_info: "bg-subtle text-ink-2",
   missing: "text-ink-4 italic",
-  not_applicable: "text-ink-5",
+  empty: "text-ink-5",
 };
+
+const cellOf = (r: ConsistencyRow, source: string): ConsistencyCell | undefined => r.cells.find((c) => c.source === source);
+const flagsOf = (c: ConsistencyCell | undefined) => c?.flags ?? [];
+const hasMissing = (r: ConsistencyRow) => r.cells.some((c) => c.status === "missing");
+/** Sort order: blocking, warning, info, a missing value, then the rows that agree. */
+const rank = (r: ConsistencyRow) => (r.status === "mismatch" ? (r.severity === "blocking" ? 0 : 1) : r.status === "info" ? 2 : hasMissing(r) ? 3 : 4);
+/** Rows that need a look: a finding, or a value the check expects and doesn't find. */
+const isProblem = (r: ConsistencyRow) => r.status !== "ok" || hasMissing(r);
 
 export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
   const t = useDocT();
@@ -58,7 +66,7 @@ export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
   );
 }
 
-function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix }) {
+function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyRead }) {
   const t = useDocT();
   const toast = useToast();
   const errorText = useErrorCopy();
@@ -70,19 +78,30 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix })
   const ai = useAiCheckShipment(shipmentId);
   const discrepancies = useDiscrepancies({ shipment_id: shipmentId }, { limit: 200 });
   const [filter, setFilter] = useState<Filter>("all");
-  const [selected, setSelected] = useState<string | null>(m.rows.find((r) => r.state === "mismatch")?.field_key ?? null);
+  const [selected, setSelected] = useState<string | null>(() => [...m.rows].sort((a, b) => rank(a) - rank(b)).find((r) => rank(r) <= 1)?.field_key ?? null);
 
   const byId = useMemo(() => new Map(discrepancies.items.map((d) => [d.id, d])), [discrepancies.items]);
   const rows = useMemo(() => {
-    const rank = (r: ConsistencyRow) => (r.state === "mismatch" ? (r.severity === "blocking" ? 0 : r.severity === "warning" ? 1 : 2) : r.state === "missing" ? 3 : 4);
     const sorted = [...m.rows].sort((a, b) => rank(a) - rank(b));
-    return filter === "problems" ? sorted.filter((r) => r.state !== "match") : sorted;
+    return filter === "problems" ? sorted.filter(isProblem) : sorted;
   }, [m.rows, filter]);
   const row = m.rows.find((r) => r.field_key === selected) ?? null;
+  const labelOf = (source: string) => {
+    const c = m.columns.find((x) => x.source === source);
+    return c ? colLabel(c) : sourceLabel(source);
+  };
+  // What the selected row's findings are about: the cell the others are compared with, the recorded decisions, and what no check run has recorded yet.
+  const detailOf = (r: ConsistencyRow) => {
+    const subjects = r.cells.flatMap((c) => flagsOf(c).filter((f) => f.role === "subject"));
+    // The cell the others are compared with: a `reference` flag, or the `lc` flag the backend puts on a letter-of-credit term row.
+    const reference = r.cells.find((c) => flagsOf(c).some((f) => f.role === "reference")) ?? r.cells.find((c) => flagsOf(c).some((f) => f.role === "lc"));
+    return { reference, recorded: [...new Set(subjects.map((f) => f.discrepancy_id).filter((x): x is string => !!x))], unrecorded: subjects.filter((f) => !f.discrepancy_id) };
+  };
 
   const sourceLabel = (src: string) => (src === "MASTER" ? t("consistency.sources.master") : src === "LC" ? t("consistency.sources.lc") : capital(humanSource(src)));
-  const colLabel = (c: ConsistencySourceColumn) => (c.document_type_code ? typeName(c.document_type_code) : sourceLabel(c.source));
-  const cellClass = (r: ConsistencyRow, state: string) => CELL[state === "mismatch" ? `mismatch_${r.severity ?? "warning"}` : state] ?? "";
+  const colLabel = (c: ConsistencyColumn) => (c.kind === "master" ? t("consistency.sources.master") : c.kind === "letter_of_credit" ? t("consistency.sources.lc") : c.kind === "document" ? typeName(c.source.split("#")[0]) || c.label : c.label);
+  const cellClass = (r: ConsistencyRow, c: ConsistencyCell) => CELL[c.status === "mismatch" ? `mismatch_${c.severity ?? r.severity ?? "warning"}` : c.status === "info" ? "mismatch_info" : c.status] ?? "";
+  const shown = (c: ConsistencyCell | undefined) => !!c && c.status !== "empty";
 
   const runCheck = () => run.mutate(undefined, { onSuccess: (r) => toast(t("review.checked", { count: r.blocking_count + r.warning_count })), onError: (e) => toast(errorText(e), { tone: "block" }) });
   const runAi = () =>
@@ -95,23 +114,24 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix })
       onError: (e) => toast(errorText(e), { tone: "block" }),
     });
 
-  const detail = row && (
+  const info = row ? detailOf(row) : null;
+  const detail = row && info && (
     <section aria-label={t("consistency.detail", { field: row.label })} className="flex min-w-0 flex-col gap-3 rounded-card border border-hairline bg-panel p-4 shadow-raise">
       <header className="flex items-start justify-between gap-2">
         <div>
           <h2 className="m-0 text-[15px] font-semibold text-ink">{row.label}</h2>
-          <p className="m-0 text-[12.5px] text-ink-4">{t("consistency.reference", { source: sourceLabel(row.reference) })}</p>
+          <p className="m-0 text-[12.5px] text-ink-4">{info.reference ? t("consistency.reference", { source: labelOf(info.reference.source) }) : t("consistency.noReference")}</p>
         </div>
         <RowState row={row} />
       </header>
       <dl className={cn("m-0 flex flex-col divide-y divide-line-soft rounded-control border border-line-soft", phone && "hidden")}>
         {m.columns.map((c) => {
-          const cell = row.cells[c.source];
-          if (!cell || cell.state === "not_applicable") return null;
+          const cell = cellOf(row, c.source);
+          if (!cell || !shown(cell)) return null;
           return (
-            <div key={c.source} className={cn("flex items-start justify-between gap-3 px-3 py-2", cell.state === "mismatch" && cellClass(row, "mismatch"))}>
-              <dt className={cn("shrink-0 text-[12.5px]", cell.state !== "mismatch" && "text-ink-4")}>{colLabel(c)}</dt>
-              <dd className={cn("m-0 min-w-0 text-end text-[12.5px] [overflow-wrap:anywhere]", looksCoded(cell.value) && "mono")}>
+            <div key={c.source} className={cn("flex items-start justify-between gap-3 px-3 py-2", cell.status === "mismatch" && cellClass(row, cell))}>
+              <dt className={cn("shrink-0 text-[12.5px]", cell.status !== "mismatch" && "text-ink-4")}>{colLabel(c)}</dt>
+              <dd className={cn("m-0 min-w-0 text-end text-[12.5px] [overflow-wrap:anywhere]", looksCoded(cell.value ?? null) && "mono")}>
                 {cell.document_id ? (
                   <Link href={`/documents/${cell.document_id}`} className="hit-y text-inherit hover:underline">
                     {cell.value ?? t("findings.notStated")}
@@ -124,14 +144,18 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix })
           );
         })}
       </dl>
-      {row.discrepancy_ids.length === 0 ? (
-        <p className="m-0 text-[12.5px] text-ink-4">{row.state === "match" ? t("consistency.agrees") : t("consistency.noFinding")}</p>
-      ) : (
-        row.discrepancy_ids.map((did) => {
-          const d = byId.get(did);
-          return d ? <DiscrepancyCard key={did} d={d} /> : <span key={did} className="skeleton h-24 rounded-card" />;
-        })
-      )}
+      {info.recorded.length === 0 && info.unrecorded.length === 0 && <p className="m-0 text-[12.5px] text-ink-4">{row.status === "ok" ? t("consistency.agrees") : t("consistency.noFinding")}</p>}
+      {info.recorded.map((did) => {
+        const d = byId.get(did);
+        return d ? <DiscrepancyCard key={did} d={d} /> : <span key={did} className="skeleton h-24 rounded-card" />;
+      })}
+      {info.unrecorded.map((f) => (
+        <article key={`${f.rule_key}|${f.explanation}`} aria-label={f.rule_name} className="flex flex-col gap-1 rounded-control border border-line-soft bg-subtle p-3 text-[12.5px]">
+          <h3 className="m-0 text-[13px] font-medium text-ink">{f.rule_name}</h3>
+          <p className="m-0 text-ink-2">{f.explanation}</p>
+          <p className="m-0 text-ink-4">{t("consistency.notRecorded")}</p>
+        </article>
+      ))}
     </section>
   );
 
@@ -139,16 +163,22 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix })
     <>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line-soft bg-panel px-4 py-3 md:px-5">
         <dl className="m-0 flex items-center gap-4 text-[13px]">
-          {(["mismatch", "missing", "match"] as const).map((k) => (
-            <div key={k} className="flex items-baseline gap-1.5">
-              <dd className={cn("m-0 text-[18px] font-semibold tabular", k === "mismatch" && m.counts.mismatch ? "text-block-ink" : k === "missing" && m.counts.missing ? "text-warn-ink" : "text-ink")}>{m.counts[k]}</dd>
-              <dt className="text-ink-4">{t(`consistency.counts.${k}`)}</dt>
-            </div>
-          ))}
+          {(["mismatch", "match"] as const).map((k) => {
+            const n = k === "mismatch" ? m.summary.mismatched_fields : m.summary.fields - m.summary.mismatched_fields;
+            return (
+              <div key={k} className="flex items-baseline gap-1.5">
+                <dd className={cn("m-0 text-[18px] font-semibold tabular", k === "mismatch" && n ? "text-block-ink" : "text-ink")}>{n}</dd>
+                <dt className="text-ink-4">{t(`consistency.counts.${k}`)}</dt>
+              </div>
+            );
+          })}
         </dl>
+        <span className="text-[12.5px] text-ink-4">{t(`consistency.rules.${m.rules_source}`)}</span>
+        <span className="text-[12.5px] text-ink-4">{t("consistency.asOf", { date: formatDate(m.as_of, { day: "numeric", month: "short", year: "numeric" }, "UTC") })}</span>
         <span className="text-[12.5px] text-ink-4">{t("consistency.computed", { when: formatRelative(m.computed_at) })}</span>
+        {m.summary.unrecorded > 0 && <span className="basis-full text-[12.5px] text-warn-ink">{t("consistency.unrecorded", { count: m.summary.unrecorded })}</span>}
         <span className="ms-auto flex flex-wrap items-center gap-2">
-          <Segmented<Filter> value={filter} onChange={setFilter} label={t("consistency.filter")} items={[{ key: "all", label: t("consistency.all") }, { key: "problems", label: t("consistency.problems"), count: m.counts.mismatch + m.counts.missing }]} />
+          <Segmented<Filter> value={filter} onChange={setFilter} label={t("consistency.filter")} items={[{ key: "all", label: t("consistency.all") }, { key: "problems", label: t("consistency.problems"), count: m.rows.filter(isProblem).length }]} />
           {canTrade && (
             <Button variant="secondary" icon={<IconRefresh size={14} />} onClick={runCheck} loading={run.isPending}>
               {t("review.runCheck")}
@@ -163,7 +193,9 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix })
       </div>
 
       <main className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] gap-3 bg-canvas p-3 md:p-4 xl:grid-cols-[minmax(0,1fr)_380px] ultra:grid-cols-[minmax(0,1fr)_440px]">
-        {rows.length === 0 ? (
+        {m.rows.length === 0 ? (
+          <p className="m-0 flex items-center justify-center gap-2 rounded-card border border-dashed border-line p-8 text-[14px] text-ink-4">{t("consistency.empty")}</p>
+        ) : rows.length === 0 ? (
           <p className="m-0 flex items-center justify-center gap-2 rounded-card border border-ok-line bg-ok-tint p-8 text-[14px] text-ok-ink">
             <IconCheckCircle size={16} />
             {t("consistency.allAgree")}
@@ -177,14 +209,15 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix })
                     <span className="text-[14px] font-medium text-ink">{r.label}</span>
                     <RowState row={r} />
                   </span>
-                  {r.state !== "match" && (
+                  {r.status !== "ok" && (
                     <span className="flex min-w-0 flex-col gap-1">
                       {m.columns
-                        .filter((c) => r.cells[c.source] && r.cells[c.source].state !== "not_applicable")
-                        .map((c) => (
-                          <span key={c.source} className={cn("flex justify-between gap-3 rounded px-1.5 py-0.5 text-[12.5px]", cellClass(r, r.cells[c.source].state))}>
-                            <span className={cn("shrink-0", r.cells[c.source].state !== "mismatch" && "text-ink-4")}>{colLabel(c)}</span>
-                            <span className={cn("min-w-0 truncate", looksCoded(r.cells[c.source].value) && "mono")}>{r.cells[c.source].value ?? t("findings.notStated")}</span>
+                        .map((c) => ({ c, cell: cellOf(r, c.source) }))
+                        .filter((x) => shown(x.cell))
+                        .map(({ c, cell }) => (
+                          <span key={c.source} className={cn("flex justify-between gap-3 rounded px-1.5 py-0.5 text-[12.5px]", cellClass(r, cell!))}>
+                            <span className={cn("shrink-0", cell!.status !== "mismatch" && "text-ink-4")}>{colLabel(c)}</span>
+                            <span className={cn("min-w-0 truncate", looksCoded(cell!.value ?? null) && "mono")}>{cell!.value ?? t("findings.notStated")}</span>
                           </span>
                         ))}
                     </span>
@@ -206,14 +239,18 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix })
                     {m.columns.map((c) => (
                       <th key={c.source} scope="col" className="sticky top-0 z-10 min-w-[150px] border-b border-line-soft bg-subtle px-3 py-2 text-start align-bottom font-medium">
                         <span className="block text-[12px] text-ink-2">{colLabel(c)}</span>
-                        {c.doc_number &&
+                        {!c.present ? (
+                          <span className="block text-[11.5px] font-normal text-ink-4">{t("consistency.notReceived")}</span>
+                        ) : (
+                          (c.document_number ?? c.record_ref) &&
                           (c.document_id ? (
                             <Link href={`/documents/${c.document_id}`} className="hit-y mono block truncate text-[11.5px] font-normal text-action hover:underline">
-                              {c.doc_number}
+                              {c.document_number ?? c.record_ref}
                             </Link>
                           ) : (
-                            <span className="mono block truncate text-[11.5px] font-normal text-ink-4">{c.doc_number}</span>
-                          ))}
+                            <span className="mono block truncate text-[11.5px] font-normal text-ink-4">{c.document_number ?? c.record_ref}</span>
+                          ))
+                        )}
                       </th>
                     ))}
                   </tr>
@@ -230,8 +267,8 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix })
                           </button>
                         </th>
                         {m.columns.map((c) => {
-                          const cell = r.cells[c.source];
-                          if (!cell || cell.state === "not_applicable")
+                          const cell = cellOf(r, c.source);
+                          if (!cell || !shown(cell))
                             return (
                               <td key={c.source} className="border-b border-line-soft px-3 py-2 text-ink-6">
                                 —
@@ -239,13 +276,13 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyMatrix })
                             );
                           const text = cell.value ?? t("findings.notStated");
                           return (
-                            <td key={c.source} className={cn("max-w-[260px] border-b border-line-soft px-3 py-2 align-top", cellClass(r, cell.state))}>
+                            <td key={c.source} className={cn("max-w-[260px] border-b border-line-soft px-3 py-2 align-top", cellClass(r, cell))}>
                               {cell.document_id ? (
-                                <Link href={`/documents/${cell.document_id}`} title={text} className={cn("hit-y line-clamp-3 text-inherit [overflow-wrap:anywhere] hover:underline", looksCoded(cell.value) && "mono")}>
+                                <Link href={`/documents/${cell.document_id}`} title={text} className={cn("hit-y line-clamp-3 text-inherit [overflow-wrap:anywhere] hover:underline", looksCoded(cell.value ?? null) && "mono")}>
                                   {text}
                                 </Link>
                               ) : (
-                                <span title={text} className={cn("line-clamp-3 [overflow-wrap:anywhere]", looksCoded(cell.value) && "mono")}>
+                                <span title={text} className={cn("line-clamp-3 [overflow-wrap:anywhere]", looksCoded(cell.value ?? null) && "mono")}>
                                   {text}
                                 </span>
                               )}
@@ -278,13 +315,13 @@ const looksCoded = (v: string | null) => !!v && /^[\d\s.,:/+-]+$|^[A-Z0-9][A-Z0-
 
 function RowState({ row, compact }: { row: ConsistencyRow; compact?: boolean }) {
   const t = useDocT();
-  if (row.state === "match")
-    return (
-      <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-ok-ink">
-        <IconCheckCircle size={13} />
-        {!compact && t("consistency.state.match")}
-      </span>
-    );
-  if (row.state === "missing") return <StatusText tone="warn">{t("consistency.state.missing")}</StatusText>;
-  return <StatusText tone={SEVERITY_TONE[row.severity ?? "warning"]}>{t("consistency.state.mismatch")}</StatusText>;
+  if (row.status === "mismatch") return <StatusText tone={SEVERITY_TONE[row.severity ?? "warning"]}>{t("consistency.state.mismatch")}</StatusText>;
+  if (row.status === "info") return <StatusText tone="info">{t("consistency.state.info")}</StatusText>;
+  if (hasMissing(row)) return <StatusText tone="warn">{t("consistency.state.missing")}</StatusText>;
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-ok-ink">
+      <IconCheckCircle size={13} />
+      {!compact && t("consistency.state.match")}
+    </span>
+  );
 }

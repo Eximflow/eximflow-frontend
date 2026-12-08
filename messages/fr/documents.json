@@ -947,12 +947,23 @@
     "state": {
       "match": "Concorde",
       "missing": "Manquant",
-      "mismatch": "Diffère"
+      "mismatch": "Diffère",
+      "info": "À vérifier"
     },
     "sources": {
       "master": "Vos enregistrements",
       "lc": "Crédit documentaire"
-    }
+    },
+    "rules": {
+      "tenant": "Vos règles de contrôle",
+      "starter": "Règles de départ"
+    },
+    "asOf": "Au {date}",
+    "unrecorded": "{count, plural, one {# constat pas encore enregistré} other {# constats pas encore enregistrés}} : lancez le contrôle pour les trancher.",
+    "notRecorded": "Lancez le contrôle pour le trancher.",
+    "notReceived": "Pas encore reçu",
+    "empty": "Aucun document à comparer pour l'instant.",
+    "noReference": "Aucun document de comparaison."
   },
   "templates": {
     "title": "Modèles de documents",

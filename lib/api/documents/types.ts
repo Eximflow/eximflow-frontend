@@ -1,7 +1,7 @@
 /**
  * Types for Group I (documents and templates). Everything the backend publishes comes from the generated contract
  * (`lib/api/schema.d.ts`); the few shapes for endpoints that aren't in openapi.json yet (document sets, courier
- * dispatches, per-buyer template variants, the consistency matrix) are written here and marked `MOCK`.
+ * dispatches, per-buyer template variants) are written here and marked `MOCK`.
  */
 import type { Schema } from "@/lib/api/core/typed";
 
@@ -324,42 +324,11 @@ export interface CourierDispatchUpdate extends Partial<Omit<CourierDispatchCreat
   delivered_at?: string | null;
 }
 
-/* ---------------- MOCK: consistency matrix (DOC-09) ---------------- */
+/* ---------------- consistency view (DOC-09) ---------------- */
 
-export type ConsistencyCellState = "match" | "mismatch" | "missing" | "not_applicable";
-
-export interface ConsistencySourceColumn {
-  /** "MASTER" (the records) or a document type code ("CI", "PL", "BL_DRAFT", "LC"…), as the check names sources. */
-  source: string;
-  document_id: string | null;
-  document_type_code: string | null;
-  doc_number: string | null;
-}
-
-export interface ConsistencyCell {
-  value: string | null;
-  document_id: string | null;
-  evidence_ref: string | null;
-  state: ConsistencyCellState;
-}
-
-export interface ConsistencyRow {
-  field_key: string;
-  label: string;
-  /** The source every other cell is compared with. */
-  reference: string;
-  cells: Record<string, ConsistencyCell>;
-  state: "match" | "mismatch" | "missing";
-  discrepancy_ids: string[];
-  severity: Severity | null;
-}
-
-/** MOCK: `GET /shipments/{id}/consistency` is not in openapi.json (API_PLAN: P1, "new"). */
-export interface ConsistencyMatrix {
-  shipment_id: string;
-  check_run_id: string | null;
-  computed_at: string;
-  columns: ConsistencySourceColumn[];
-  rows: ConsistencyRow[];
-  counts: { match: number; mismatch: number; missing: number };
-}
+export type ConsistencyRead = Schema<"ConsistencyRead">;
+export type ConsistencyColumn = Schema<"ConsistencyColumn">;
+export type ConsistencyRow = Schema<"ConsistencyRow">;
+export type ConsistencyCell = Schema<"ConsistencyCell">;
+export type ConsistencyFlag = Schema<"ConsistencyFlag">;
+export type ConsistencySummary = Schema<"ConsistencySummary">;

@@ -108,19 +108,24 @@ describe("documents http adapter", () => {
 
   it("calls the P1 endpoints that aren't in openapi.json at their expected paths (MOCK)", async () => {
     const calls = stub(200, {});
-    await documentsApi.consistency("s1");
     await documentsApi.documentSets("s1");
     await documentsApi.mergeDocumentSet("set1");
     await documentsApi.createDispatch({ shipment_id: "s1", courier: "dhl", awb: "1", recipient_name: "B", recipient_country: "PE", contents: [] }, { idempotencyKey: "k" });
     await documentsApi.updateVariant("CI", "v1", { locale: "pt-BR" }, { ifMatch: etagFor(2) });
     expect(calls.map((c) => `${c.method} ${c.url.pathname}`)).toEqual([
-      "GET /api/v1/shipments/s1/consistency",
       "GET /api/v1/document-sets",
       "POST /api/v1/document-sets/set1/merge",
       "POST /api/v1/courier-dispatches",
       "PATCH /api/v1/templates/CI/variants/v1",
     ]);
-    expect(calls[4].headers["If-Match"]).toBe('W/"2"');
+    expect(calls[3].headers["If-Match"]).toBe('W/"2"');
+  });
+
+  it("AC1 get_shipment_consistency calls the generated operation", async () => {
+    const calls = stub(200, { shipment_id: "s1", rows: [], columns: [] });
+    const out = await documentsApi.consistency("s1");
+    expect(calls.map((c) => `${c.method} ${c.url.pathname}`)).toEqual(["GET /api/v1/shipments/s1/consistency"]);
+    expect(out.shipment_id).toBe("s1");
   });
 
   it("builds page image URLs", () => {

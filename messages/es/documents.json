@@ -947,12 +947,23 @@
     "state": {
       "match": "Coincide",
       "missing": "Falta",
-      "mismatch": "Difiere"
+      "mismatch": "Difiere",
+      "info": "Revisar"
     },
     "sources": {
       "master": "Tus registros",
       "lc": "Carta de crédito"
-    }
+    },
+    "rules": {
+      "tenant": "Tus reglas de revisión",
+      "starter": "Reglas iniciales"
+    },
+    "asOf": "A fecha de {date}",
+    "unrecorded": "{count, plural, one {# hallazgo sin registrar} other {# hallazgos sin registrar}}: ejecuta la revisión para decidirlos.",
+    "notRecorded": "Ejecuta la revisión para decidirlo.",
+    "notReceived": "Aún no recibido",
+    "empty": "Todavía no hay documentos que comparar.",
+    "noReference": "No hay documento con el que comparar."
   },
   "templates": {
     "title": "Plantillas de documentos",

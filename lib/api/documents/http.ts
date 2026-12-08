@@ -10,7 +10,7 @@ import { request } from "@/lib/api/core/http";
 import { api } from "@/lib/api/core/typed";
 import { getLocaleContext } from "@/lib/locale-context";
 import type { DocumentsApi } from "./api";
-import type { ConsistencyMatrix, CourierDispatch, DocumentSet, ProposalOutcome, TemplateVariant } from "./types";
+import type { CourierDispatch, DocumentSet, ProposalOutcome, TemplateVariant } from "./types";
 
 const enc = encodeURIComponent;
 // `body: body as never` below: our inputs leave server-defaulted fields optional (`WithDefaults` in types.ts);
@@ -112,8 +112,7 @@ export const httpDocumentsApi: DocumentsApi = {
   dismissDiscrepancy: (id, note) => api.post("/discrepancies/{discrepancy_id}/dismiss", { path: { discrepancy_id: id }, body: { note: note ?? null } }),
   requestCorrection: (id, body, opts = {}) => api.post("/discrepancies/{discrepancy_id}/request-correction", { path: { discrepancy_id: id }, body: body as never, idempotencyKey: opts.idempotencyKey }),
   aiCheckShipment: (shipmentId) => api.post("/shipments/{shipment_id}/ai-check", { path: { shipment_id: shipmentId } }),
-  // MOCK: GET /shipments/{shipment_id}/consistency not in openapi.json
-  consistency: (shipmentId, opts = {}) => request<ConsistencyMatrix>(`/shipments/${enc(shipmentId)}/consistency`, { signal: opts.signal }),
+  consistency: (shipmentId, opts = {}) => api.get("/shipments/{shipment_id}/consistency", { path: { shipment_id: shipmentId }, signal: opts.signal }),
 
   requirements: (shipmentId, opts = {}) => api.get("/shipments/{shipment_id}/requirements", { path: { shipment_id: shipmentId }, signal: opts.signal }),
   addRequirement: (shipmentId, body, opts = {}) => api.post("/shipments/{shipment_id}/requirements", { path: { shipment_id: shipmentId }, body: body as never, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey }),

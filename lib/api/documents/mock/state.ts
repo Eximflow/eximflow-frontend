@@ -31,7 +31,7 @@ import type {
   CheckRunRequest,
   CheckWorkflow,
   ComposeDocType,
-  ConsistencyMatrix,
+  ConsistencyRead,
   CorrectionRequestCreate,
   CourierDispatch,
   CourierDispatchCreate,
@@ -1362,11 +1362,11 @@ export function aiCheckShipment(shipmentId: string): CheckWorkflow {
   return structuredClone({ shipment_id: run.shipment_id, check_run: run, ai_reviews: reviews, corrections, ai_run_ids: [aiRun], cost_usd: (0.004 * Math.max(1, reviews.length)).toFixed(4) });
 }
 
-export function consistency(shipmentId: string): ConsistencyMatrix {
+export function consistency(shipmentId: string): ConsistencyRead {
   const spec = shipmentSpec(shipmentId);
   if (!spec) throw mockError(404, "Shipment not found.", undefined, "Not found");
   const last = [...state.checkRuns].reverse().find((r) => r.shipment_id === spec.id);
-  return matrix(spec.id, CHECK_RULES, sourcesFor(spec), state.discrepancies.filter((d) => d.shipment_id === spec.id), last?.id ?? null);
+  return matrix({ id: spec.id, ref: spec.ref }, CHECK_RULES, sourcesFor(spec), state.discrepancies.filter((d) => d.shipment_id === spec.id), last ? { id: last.id, at: last.finished_at ?? last.started_at } : null);
 }
 
 /* ---------------- required documents (DOC-12) ---------------- */

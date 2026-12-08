@@ -17,7 +17,7 @@ import type {
   CheckRun,
   CheckRunRequest,
   CheckWorkflow,
-  ConsistencyMatrix,
+  ConsistencyRead,
   CorrectionRequestCreate,
   CourierDispatch,
   CourierDispatchCreate,
@@ -178,8 +178,8 @@ export interface DocumentsApi {
   requestCorrection(id: string, body: CorrectionRequestCreate, opts?: WriteOpts): Promise<ProposalOutcome>;
   /** ai_check_shipment: POST /shipments/{id}/ai-check (needs Document check switched on). */
   aiCheckShipment(shipmentId: string): Promise<CheckWorkflow>;
-  /** MOCK: GET /shipments/{id}/consistency not in openapi.json. */
-  consistency(shipmentId: string, opts?: ReadOpts): Promise<ConsistencyMatrix>;
+  /** get_shipment_consistency: GET /shipments/{id}/consistency (computed when asked; works with AI off). */
+  consistency(shipmentId: string, opts?: ReadOpts): Promise<ConsistencyRead>;
 
   /* required documents (DOC-12) */
   /** shipment_requirements: GET /shipments/{id}/requirements */
