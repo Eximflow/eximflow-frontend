@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * Clerk's hosted sign-in / sign-up, themed to our tokens. Loaded only when NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is set
- * (see access/clerk.ts); until the Clerk app exists, the demo sign-in covers development (plan §13).
+ * Clerk's prebuilt sign-in / sign-up, themed to our tokens. Loaded only in Clerk mode (see access/clerk.ts), inside
+ * the app's single ClerkProvider (lib/auth/clerk-session.tsx); a second provider here would throw.
  */
-import { ClerkProvider, SignIn, SignUp } from "@clerk/nextjs";
+import { SignIn, SignUp } from "@clerk/nextjs";
 
 const appearance = {
   variables: {
@@ -20,14 +20,11 @@ const appearance = {
   elements: { card: { boxShadow: "none", border: "0" }, rootBox: { width: "100%" } },
 };
 
+/** `redirectUrl` becomes Clerk's `forceRedirectUrl`: where the person lands after signing in or up. */
 export default function ClerkWidget({ kind, redirectUrl }: { kind: "sign-in" | "sign-up"; redirectUrl: string }) {
-  return (
-    <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY} appearance={appearance}>
-      {kind === "sign-in" ? (
-        <SignIn routing="hash" signUpUrl="/sign-up" forceRedirectUrl={redirectUrl} />
-      ) : (
-        <SignUp routing="hash" signInUrl="/sign-in" forceRedirectUrl={redirectUrl} />
-      )}
-    </ClerkProvider>
+  return kind === "sign-in" ? (
+    <SignIn routing="hash" signUpUrl="/sign-up" forceRedirectUrl={redirectUrl} appearance={appearance} />
+  ) : (
+    <SignUp routing="hash" signInUrl="/sign-in" forceRedirectUrl={redirectUrl} appearance={appearance} />
   );
 }

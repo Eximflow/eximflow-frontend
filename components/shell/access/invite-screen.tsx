@@ -1,60 +1,75 @@
 "use client";
 
-// ACC-03 Accept invitation: shows the workspace and role, then joins (signing up when the person is new).
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+// ACC-03 Accept invitation: shows the workspace and role (real preview_invitation), then joins. With Clerk, Clerk's
+// prebuilt sign-up / sign-in takes the invitation ticket from the URL (`__clerk_ticket`, `__clerk_status`) and comes
+// back to `?joined=1`, where the invited workspace is made active. The demo keeps its own join form.
+import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { TextInput } from "@/components/ui/text-input";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { mockResponse } from "@/lib/api/core";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { formatDate } from "@/lib/format";
 import { DEMO_IDENTITIES, DEMO_SUBJECTS, DEMO_WORKSPACES, useSession } from "@/lib/auth";
-import type { Role } from "@/lib/permissions";
+import { useInvitationPreview } from "@/lib/api/workspaces/hooks";
 import { initialsOf } from "../session";
 import { Avatar } from "../user-menu";
 import { WorkspaceMark } from "../workspace-switcher";
 import { useT } from "../i18n";
+import { ClerkOrgBridge, ClerkWidget } from "./clerk";
+import { useClerkOrgApi } from "./clerk-org-api";
 import { AuthCard, AuthFrame, AuthHeading, Notice, authPrimary, authSecondary } from "./frame";
 
-interface Invitation {
-  token: string;
-  status: "pending" | "expired" | "accepted";
-  workspace: { id: string; org: string; name: string; initial: string; country: string };
-  role: Role;
-  email: string;
-  invitedBy: { name: string; initials: string };
-  expiresAt: string;
-}
-
-// MOCK: GET /invitations/{token} not in openapi.json (invitations are listed per workspace; the public lookup by token
-// and POST /invitations/{token}/accept are expected with Clerk organisation invitations).
-async function fetchInvitation(token: string): Promise<Invitation | null> {
-  const ws = DEMO_WORKSPACES[0];
-  const base = {
-    token,
-    workspace: { id: ws.tenantId, org: ws.org, name: ws.name, initial: ws.name[0], country: ws.country },
-    role: "operations" as Role,
-    email: "new.colleague@meridian.example",
-    invitedBy: { name: DEMO_IDENTITIES.demo_owner.name, initials: initialsOf(DEMO_IDENTITIES.demo_owner.name) },
-    expiresAt: new Date(Date.now() + 6 * 86_400_000).toISOString(),
-  };
-  if (token === "missing" || token.length < 3) return mockResponse(null);
-  if (token === "expired") return mockResponse({ ...base, status: "expired", expiresAt: new Date(Date.now() - 2 * 86_400_000).toISOString() });
-  if (token === "used") return mockResponse({ ...base, status: "accepted" });
-  return mockResponse({ ...base, status: "pending" });
+function Busy({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <AuthFrame>
+      <div aria-busy="true">
+        <AuthHeading title={title} sub={sub} />
+        <span aria-hidden="true" className="block size-5 animate-spin rounded-full border-2 border-line border-t-action" />
+      </div>
+    </AuthFrame>
+  );
 }
 
 export function InviteScreen({ token }: { token: string }) {
   const t = useT("shell");
   const router = useRouter();
+  const params = useSearchParams();
   const client = useQueryClient();
   const auth = useSession();
-  const q = useQuery({ queryKey: ["invitations", token], queryFn: () => fetchInvitation(token) });
+  const isClerk = auth.kind === "clerk";
+  const { org, onReady } = useClerkOrgApi();
+  const q = useInvitationPreview(token);
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const inv = q.data;
+
+  // Read, never stored: Clerk's widget reads the ticket from the URL itself.
+  const clerkStatus = params.get("__clerk_status");
+  const joined = params.get("joined") === "1" || clerkStatus === "complete";
+  // Decision 6-7: back from Clerk (`?joined=1`), Clerk says the ticket is used, or already signed in (except when
+  // Clerk asks for a sign-in, which accepts the ticket for the current session).
+  const finishing = isClerk && org?.isSignedIn === true && (joined || clerkStatus !== "sign_in");
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (!finishing || !org || started.current) return;
+    started.current = true;
+    void (async () => {
+      try {
+        const orgId = await org.orgForInvitation(token);
+        if (orgId) {
+          await org.setActiveOrg(orgId);
+          client.clear();
+        }
+      } catch {
+        // No match to activate: home, with Clerk's active workspace left as it is.
+      } finally {
+        router.replace("/");
+      }
+    })();
+  }, [finishing, org, token, client, router]);
 
   const join = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,16 +79,28 @@ export function InviteScreen({ token }: { token: string }) {
     setErrors(errs);
     if (Object.keys(errs).length || !inv) return;
     setBusy(true);
+    // Demo only: no request; signs in the demo person with the invited role.
     await new Promise((r) => setTimeout(r, 500));
     client.clear();
     const person = DEMO_SUBJECTS.find((s) => DEMO_IDENTITIES[s].role === inv.role) ?? "demo_owner";
-    auth.signInDemo(person, inv.workspace.org);
+    auth.signInDemo(person, DEMO_WORKSPACES[0].org);
     router.push("/");
   };
+
+  const bridge = isClerk ? <ClerkOrgBridge onReady={onReady} /> : null;
+
+  if (finishing || (isClerk && joined && !org))
+    return (
+      <>
+        {bridge}
+        <Busy title={t("access.invite.joining")} sub={t("access.invite.finishing")} />
+      </>
+    );
 
   if (q.isPending)
     return (
       <AuthFrame>
+        {bridge}
         <div aria-busy="true" className="flex flex-col gap-3">
           <div className="h-8 w-2/3 animate-pulse rounded bg-hover" />
           <div className="h-4 w-full animate-pulse rounded bg-hover" />
@@ -85,6 +112,7 @@ export function InviteScreen({ token }: { token: string }) {
   if (!inv)
     return (
       <AuthFrame>
+        {bridge}
         <AuthHeading eyebrow={t("access.invite.eyebrow")} title={t("access.invite.missingTitle")} sub={t("access.invite.missingBody")} />
         <Link href="/sign-in" className={authPrimary}>
           {t("access.invite.toSignIn")}
@@ -92,31 +120,43 @@ export function InviteScreen({ token }: { token: string }) {
       </AuthFrame>
     );
 
-  const role = t(`roles.${inv.role}`);
+  const role = inv.role_label;
+  const by = inv.invited_by;
+  const joinUrl = `/invite/${encodeURIComponent(token)}?joined=1`;
   return (
     <AuthFrame>
-      <AuthHeading
-        eyebrow={t("access.invite.eyebrow")}
-        title={t("access.invite.title", { workspace: inv.workspace.name })}
-        sub={t("access.invite.sub", { name: inv.invitedBy.name, role })}
-      />
+      {bridge}
+      <AuthHeading eyebrow={t("access.invite.eyebrow")} title={t("access.invite.title", { workspace: inv.workspace_name })} sub={by ? t("access.invite.sub", { name: by, role }) : undefined} />
       <AuthCard className="mb-4">
         <div className="flex items-center gap-3">
-          <WorkspaceMark ws={{ id: inv.workspace.id, initial: inv.workspace.initial }} size={40} />
+          <WorkspaceMark ws={{ id: token, initial: inv.workspace_initial }} size={40} />
           <div className="min-w-0 flex-1">
-            <p className="m-0 truncate text-[15px] font-semibold text-ink">{inv.workspace.name}</p>
-            <p className="m-0 text-[12.5px] text-ink-4">{t("access.invite.as", { role, email: inv.email })}</p>
+            <p className="m-0 truncate text-[15px] font-semibold text-ink">{inv.workspace_name}</p>
+            <p className="m-0 text-[12.5px] text-ink-4">{t("access.invite.as", { role, email: inv.email_masked })}</p>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2 border-t border-line pt-3 text-[12.5px] text-ink-3">
-          <Avatar initials={inv.invitedBy.initials} size={22} />
-          <span className="min-w-0 flex-1 truncate">{t("access.invite.from", { name: inv.invitedBy.name })}</span>
-          <span className="shrink-0 text-ink-4">{inv.status === "expired" ? t("access.invite.expiredOn", { date: formatDate(inv.expiresAt) }) : t("access.invite.expires", { date: formatDate(inv.expiresAt) })}</span>
+          {by && (
+            <>
+              <Avatar initials={initialsOf(by)} size={22} />
+              <span className="min-w-0 flex-1 truncate">{t("access.invite.from", { name: by })}</span>
+            </>
+          )}
+          <span className={by ? "shrink-0 text-ink-4" : "min-w-0 flex-1 text-ink-4"}>
+            {inv.status === "expired" ? t("access.invite.expiredOn", { date: formatDate(inv.expires_at) }) : t("access.invite.expires", { date: formatDate(inv.expires_at) })}
+          </span>
         </div>
       </AuthCard>
       {inv.status === "expired" ? (
         <>
-          <Notice tone="warn">{t("access.invite.expiredBody", { name: inv.invitedBy.name })}</Notice>
+          <Notice tone="warn">{by ? t("access.invite.expiredBody", { name: by }) : t("access.invite.expiredBodyNoName")}</Notice>
+          <Link href="/sign-in" className={authSecondary}>
+            {t("access.invite.toSignIn")}
+          </Link>
+        </>
+      ) : inv.status === "revoked" ? (
+        <>
+          <Notice tone="warn">{by ? t("access.invite.revokedBody", { name: by }) : t("access.invite.revokedBodyNoName")}</Notice>
           <Link href="/sign-in" className={authSecondary}>
             {t("access.invite.toSignIn")}
           </Link>
@@ -128,14 +168,18 @@ export function InviteScreen({ token }: { token: string }) {
             {t("access.invite.toSignIn")}
           </Link>
         </>
+      ) : isClerk ? (
+        <AuthCard>
+          <ClerkWidget kind={clerkStatus === "sign_in" ? "sign-in" : "sign-up"} redirectUrl={joinUrl} />
+        </AuthCard>
       ) : (
         <AuthCard>
           <form onSubmit={join} noValidate className="flex flex-col gap-4">
-            <TextInput label={t("access.fields.email")} value={inv.email} readOnly disabled onChange={() => {}} />
+            <TextInput label={t("access.fields.email")} value={inv.email_masked} readOnly disabled onChange={() => {}} />
             <TextInput label={t("access.fields.name")} autoComplete="name" value={name} onChange={(v: string) => setName(v)} error={errors.name} />
             <TextInput label={t("access.fields.password")} type="password" autoComplete="new-password" value={password} onChange={(v: string) => setPassword(v)} error={errors.password} hint={t("access.signUp.passwordHint")} />
             <button type="submit" className={authPrimary} disabled={busy}>
-              {busy ? t("access.invite.joining") : t("access.invite.join", { workspace: inv.workspace.name })}
+              {busy ? t("access.invite.joining") : t("access.invite.join", { workspace: inv.workspace_name })}
             </button>
             <p className="m-0 text-center text-[12.5px] text-ink-4">
               {t("access.invite.haveAccount")}{" "}

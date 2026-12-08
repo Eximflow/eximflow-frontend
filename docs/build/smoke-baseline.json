@@ -42,6 +42,9 @@
     "/integrations/tally": [
       "@error"
     ],
+    "/invite/[token]": [
+      "GET /api/v1/invitations/inv-demo-token/preview 404"
+    ],
     "/letters-of-credit/[id]/presentations": [
       "@error"
     ],
@@ -226,6 +229,9 @@
       "GET /api/v1/integrations/tally 403",
       "GET /api/v1/integrations/tally/mappings 403",
       "GET /api/v1/integrations/tally/sync-log 403"
+    ],
+    "/invite/[token]": [
+      "GET /api/v1/invitations/inv-demo-token/preview 404"
     ],
     "/letters-of-credit/[id]/presentations": [
       "@error"

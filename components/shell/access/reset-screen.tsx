@@ -1,17 +1,37 @@
 "use client";
 
-// ACC-04 Reset password: ask for a link, then (from the emailed link, ?token=) choose a new password.
-// Hosted by Clerk in production. MOCK: POST /auth/password-resets and POST /auth/password-resets/{token} not in
-// openapi.json — Clerk's reset flow replaces both.
+// ACC-04 Reset password. With Clerk: Clerk's prebuilt sign-in ("Forgot password?" → emailed code → new password);
+// EximFlow has no reset endpoint. Demo only: ask for a link, then (from the "emailed" link, ?token=) choose a new
+// password, both with a fake wait and no request.
 import Link from "next/link";
 import { TextInput } from "@/components/ui/text-input";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useSession } from "@/lib/auth";
 import { ShellIcon } from "../nav-icons";
 import { useT } from "../i18n";
+import { ClerkWidget } from "./clerk";
 import { AuthCard, AuthFrame, AuthHeading, Notice, authPrimary, authSecondary, emailValid } from "./frame";
 
+/** Demo only: stands in for the email round trip. */
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+function ClerkReset() {
+  const t = useT("shell");
+  return (
+    <>
+      <AuthHeading title={t("access.reset.title")} sub={t("access.reset.clerkSub")} />
+      <AuthCard>
+        <ClerkWidget kind="sign-in" redirectUrl="/" />
+      </AuthCard>
+      <p className="mt-6 text-center text-[13px]">
+        <Link href="/sign-in" className="font-medium">
+          {t("access.reset.back")}
+        </Link>
+      </p>
+    </>
+  );
+}
 
 function RequestLink() {
   const t = useT("shell");
@@ -140,6 +160,13 @@ function ChoosePassword({ token }: { token: string }) {
 
 export function ResetScreen() {
   const params = useSearchParams();
+  const auth = useSession();
   const token = params.get("token");
+  if (auth.kind === "clerk")
+    return (
+      <AuthFrame>
+        <ClerkReset />
+      </AuthFrame>
+    );
   return <AuthFrame>{token ? <ChoosePassword token={token} /> : <RequestLink />}</AuthFrame>;
 }
