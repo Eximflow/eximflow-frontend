@@ -61,7 +61,26 @@
       "apply": "{count, plural, =0 {Choisissez les champs à utiliser} one {Utiliser # champ} other {Utiliser # champs}}",
       "selectAll": "Tout sélectionner",
       "selected": "{n} sur {total} sélectionnés",
-      "useField": "Utiliser la valeur suggérée pour {label}"
+      "useField": "Utiliser la valeur suggérée pour {label}",
+      "busy": "La rédaction est très sollicitée en ce moment. Réessayez dans quelques minutes.",
+      "missing": {
+        "invalid_value": "Trouvé, mais la valeur n’est pas valide",
+        "no_catalogue_match": "Aucun produit correspondant dans votre catalogue",
+        "no_list_price": "Aucun tarif ne s’applique",
+        "tax_id_invalid": "Trouvé, mais il échoue au contrôle d’enregistrement"
+      },
+      "source": {
+        "description": "Choisissez la source du brouillon. Seuls les champs vides sont remplis et rien n’est enregistré tant que vous n’enregistrez pas le formulaire.",
+        "label": "Rédiger à partir de",
+        "enquiry": "Demande {ref}",
+        "document": "Un document",
+        "documentPlaceholder": "Rechercher des documents",
+        "text": "Texte collé",
+        "textLabel": "Texte à partir duquel rédiger",
+        "textHint": "Collez un e-mail, une signature ou une commande. Jusqu’à 20 000 caractères.",
+        "submit": "Rédiger",
+        "cancel": "Annuler"
+      }
     },
     "autonomy": {
       "always_ask": "Toujours demander",

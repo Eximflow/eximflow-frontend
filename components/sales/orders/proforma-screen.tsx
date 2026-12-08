@@ -7,6 +7,7 @@ import { notFound, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { isApiError } from "@/lib/api/core/errors";
+import { getApiMode } from "@/lib/api/core/config";
 import { useErrorText } from "@/lib/i18n/errors";
 import { AiMark } from "@/components/ai";
 import { Banner, ErrorPanel, RecordPageSkeleton } from "@/components/patterns";
@@ -76,7 +77,7 @@ export function ProformaScreen({ id }: { id: string }) {
   }
 
   useEffect(() => {
-    if (params.get("ai") === "1" && so && access.aiDrafting.enabled && !draft && !aiDraft.isPending && !aiDraft.isSuccess) aiDraft.mutate(id, { onSuccess: (d) => d.fields.length && setDraft(d) });
+    if (params.get("ai") === "1" && so && getApiMode() === "mock" && access.aiDrafting.enabled && !draft && !aiDraft.isPending && !aiDraft.isSuccess) aiDraft.mutate(id, { onSuccess: (d) => d.fields.length && setDraft(d) });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once when the order loads with ?ai=1
   }, [so?.id]);
 
@@ -166,7 +167,7 @@ export function ProformaScreen({ id }: { id: string }) {
         crumbs={[{ label: t("titles.orders"), href: SALES_ROUTES.orders }, { label: so.ref, href: SALES_ROUTES.order(id), mono: true }, { label: t("titles.proforma") }]}
         actions={
           <>
-            {access.aiDrafting.enabled && actions.draftPiWithAi.allowed && (
+            {getApiMode() === "mock" && access.aiDrafting.enabled && actions.draftPiWithAi.allowed && (
               <Button variant="ai" icon={<AiMark size={13} />} loading={aiDraft.isPending} onClick={() => aiDraft.mutate(id, { onSuccess: (d) => (d.fields.length ? setDraft(d) : toast(d.summary, { tone: "info" })), onError: (err) => toast(errorText(err), { tone: "block" }) })}>
                 {t("actions.draftWithAi")}
               </Button>

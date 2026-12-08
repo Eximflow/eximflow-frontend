@@ -7,17 +7,18 @@ import { notFound, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { isApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
-import { AiMark } from "@/components/ai";
+import { AiMark, useFormDraft } from "@/components/ai";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { applyQuotationDraft, quotationCurrent } from "./draft-adapter";
 import { Banner, CommentsPanel, DateText, FilesPanel, HistoryList, RecordPage } from "@/components/patterns";
 import { useToast } from "@/components/ui";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useShortcut } from "@/components/shell/shortcuts";
-import { SALES_ROUTES, applyDraft, nextStep, salesChain, type AiDraft } from "@/lib/api/sales";
-import type { QuotationDraftPayload } from "@/lib/api/quotations";
-import { quotationActions, updateBody } from "@/lib/api/quotations/logic";
-import { useArchiveQuotation, useDraftQuotationWithAi, useExpireQuotation, useQuotation, useQuotationVersions, useRestoreQuotation } from "@/lib/api/quotations";
+import { SALES_ROUTES, nextStep, salesChain } from "@/lib/api/sales";
+import { quotationActions } from "@/lib/api/quotations/logic";
+import { useArchiveQuotation, useExpireQuotation, useQuotation, useQuotationVersions, useRestoreQuotation } from "@/lib/api/quotations";
 import { useEnquiry } from "@/lib/api/enquiries";
-import { QuoteEditor, editorStateFrom, type EditorState, type QRow, type SaveStatus } from "./quote-editor";
+import { QuoteEditor, editorStateFrom, type EditorState, type SaveStatus } from "./quote-editor";
 import { SendQuotationDialog } from "./send-dialog";
 import { CompareDrawer, MarginDialog, ResponseDialog, ResponsesList, ReviseDialog } from "./quote-dialogs";
 import { ConvertDialog } from "./convert-dialog";
@@ -25,7 +26,6 @@ import { CostSheetTab } from "./cost-sheet";
 import { FollowUpDialog } from "../enquiries/follow-up-dialog";
 import { ReasonDialog } from "../reason-dialog";
 import { rejectReasons } from "../stage-moves";
-import { SalesDraftReview } from "../ai-draft";
 import { Amount, ChainStrip, MarginText, SalesStatus, Section, ValidityText, salesDependentHref, useSalesAccess, useSalesT, useSalesTx, useToday } from "../shared";
 import { useRejectQuotation } from "@/lib/api/quotations";
 
@@ -48,13 +48,32 @@ export function QuotationScreen({ id }: { id: string }) {
   const restore = useRestoreQuotation();
   const expire = useExpireQuotation();
   const reject = useRejectQuotation();
-  const aiDraft = useDraftQuotationWithAi();
   const [dialog, setDialog] = useState<DialogKind>(params.get("send") === "1" ? "send" : null);
-  const [draft, setDraft] = useState<AiDraft<QuotationDraftPayload> | null>(null);
   const [state, setState] = useState<EditorState | null>(null);
   const [stateKey, setStateKey] = useState<string | null>(null);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>({ kind: "saved", at: 0 });
   const [paused, setPaused] = useState(false);
+  const outcome = useDraftOutcome();
+  const draft = useFormDraft({
+    kind: "quotation",
+    subject: { type: "quotation", id },
+    enquiry: q?.requirement_id && enquiry.data ? { id: enquiry.data.id, ref: enquiry.data.ref } : undefined,
+    current: () => (q && state ? quotationCurrent(q, state, access.canSeeCosts) : {}),
+    apply: (fields, d) => {
+      if (!state) return [];
+      const r = applyQuotationDraft(state, fields, d.fields);
+      if (r.applied.length) {
+        setState(r.state);
+        setPaused(true);
+      }
+      return r.applied;
+    },
+    outcome,
+  });
+  // The editor starts over for another record or status: a draft applied to the old state has no save to report.
+  useEffect(() => {
+    outcome.discarded();
+  }, [stateKey, outcome]);
   const label = q ? (q.revision > 1 ? `${q.ref} r${q.revision}` : q.ref) : "";
   useBreadcrumb(q ? `${label}${q.customer_name ? ` · ${q.customer_name}` : ""}` : null);
 
@@ -83,27 +102,6 @@ export function QuotationScreen({ id }: { id: string }) {
   useShortcut(actions?.send.allowed ? { id: "quotation-send", keys: "mod+shift+enter", group: "records", label: t("actions.approveAndSend"), allowInInput: true, run: openSend } : null);
 
   if (isApiError(quotation.error, "not_found")) notFound();
-
-  const runAiDraft = () =>
-    aiDraft.mutate(id, {
-      onSuccess: (d) => (d.fields.length ? setDraft(d) : toast(d.summary, { tone: "info" })),
-      onError: (err) => toast(errorText(err), { tone: "block" }),
-    });
-
-  const applyAi = (paths: string[]) => {
-    if (!q || !state || !draft) return;
-    const body = updateBody(state.rows, state.terms, { incoterm_place: state.header.incoterm_place || null, payment_terms: state.header.payment_terms || null, valid_until: state.header.valid_until || null }, { includeCosts: access.canSeeCosts });
-    const merged = applyDraft(body as Record<string, unknown>, draft as AiDraft<Record<string, unknown>>, paths) as typeof body;
-    const lines = (merged.lines ?? []).map((l, i) => ({ ...state.rows[i], unit_price: l.unit_price ? String(l.unit_price) : state.rows[i]?.unit_price ?? "" }));
-    setState({
-      rows: lines.length ? (lines as QRow[]) : state.rows,
-      terms: { ...state.terms, freight_amount: merged.freight_amount ? String(merged.freight_amount) : state.terms.freight_amount, insurance_rate_pct: merged.insurance_rate_pct ? String(merged.insurance_rate_pct) : state.terms.insurance_rate_pct },
-      header: { ...state.header, incoterm_place: merged.incoterm_place ?? state.header.incoterm_place, payment_terms: merged.payment_terms ?? state.header.payment_terms, valid_until: merged.valid_until ?? state.header.valid_until },
-    });
-    setPaused(true);
-    setDraft(null);
-    toast(t("ai.appliedCount", { count: paths.length }), { tone: "info" });
-  };
 
   const primary = (() => {
     if (!q || !actions || !step) return null;
@@ -165,7 +163,7 @@ export function QuotationScreen({ id }: { id: string }) {
                 primary,
                 secondary: [
                   { label: t("actions.preview"), href: SALES_ROUTES.quotationPreview(id) },
-                  { label: t("actions.draftWithAi"), tone: "ai" as const, icon: <AiMark size={13} />, hidden: !access.canWrite || !access.aiDrafting.enabled || !editable, onClick: runAiDraft, disabledReason: aiDraft.isPending ? t("ai.drafting") : null },
+                  { label: t("actions.draftWithAi"), tone: "ai" as const, icon: <AiMark size={13} />, hidden: !access.canWrite || !access.aiDrafting.enabled || !editable || !draft.available, onClick: draft.open, disabledReason: draft.pending ? t("ai.drafting") : null },
                   { label: t("actions.approveMargin"), hidden: !decideNow, onClick: () => setDialog("margin-decide") },
                   { label: t("actions.recordResponse"), hidden: !access.canWrite || !actions.recordResponse.allowed, onClick: () => setDialog("response") },
                   { label: t("actions.revise"), hidden: !access.canWrite || !actions.revise.allowed || step?.kind === "revise", onClick: () => setDialog("revise") },
@@ -229,6 +227,7 @@ export function QuotationScreen({ id }: { id: string }) {
                       onStatus={onStatus}
                       autosavePaused={paused}
                       onResumeAutosave={() => setPaused(false)}
+                      onSaved={outcome.saved}
                     />
                   ),
                 },
@@ -309,7 +308,7 @@ export function QuotationScreen({ id }: { id: string }) {
             onConfirm={(reason) => reject.mutateAsync({ id, body: { reason }, version: q.version })}
           />
           <FollowUpDialog open={dialog === "followUp"} onClose={() => setDialog(null)} subject={{ type: "quotation", id, ref: label }} />
-          {draft && <SalesDraftReview draft={draft} words={{ yes: t("common.yes"), no: t("common.no") }} current={{}} onApply={applyAi} onClose={() => setDraft(null)} />}
+          {draft.element}
         </>
       )}
     </>

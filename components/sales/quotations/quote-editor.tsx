@@ -10,7 +10,7 @@ import { GridEditor, Banner, type GridColumn as PGridColumn, type GridRow, type 
 import { Button, CurrencyPicker, DateInput, MoneyText, NumberInput, Segmented, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { useShortcut } from "@/components/shell/shortcuts";
 import { useUnsavedWork } from "@/components/shell/system-banners";
-import { INCOTERM_CODES, chargeRules, priceLine, validateIncoterm, type Quotation } from "@/lib/api/sales";
+import { INCOTERM_CODES, chargeRules, priceLine, validateIncoterm, type Quotation, type QuotationUpdate } from "@/lib/api/sales";
 import { productBySkuSync, searchProducts, directorySku, supplierName } from "@/lib/api/sales/directory";
 import { emptyGridRow, isBlankRow, liveTotals, parseNumberCell, rowsFromLines, termsFrom, updateBody, validateRow, type QuoteGridRow, type QuoteTerms } from "@/lib/api/quotations/logic";
 import { quotationsApi, useUpdateQuotation } from "@/lib/api/quotations";
@@ -54,6 +54,7 @@ export function QuoteEditor({
   onStatus,
   autosavePaused,
   onResumeAutosave,
+  onSaved,
 }: {
   q: Quotation;
   editable: boolean;
@@ -64,6 +65,8 @@ export function QuoteEditor({
   /** After "Draft with AI" the person saves themselves: nothing saves itself. */
   autosavePaused: boolean;
   onResumeAutosave: () => void;
+  /** After a save succeeded, with the body that was sent. */
+  onSaved?: (body: QuotationUpdate) => void;
 }) {
   const t = useSalesT();
   const toast = useToast();
@@ -102,6 +105,7 @@ export function QuoteEditor({
         const body = updateBody(s.rows, s.terms, { incoterm_place: s.header.incoterm_place || null, payment_terms: s.header.payment_terms || null, valid_until: s.header.valid_until || null, notes: s.header.notes || null }, { includeCosts: costsVisible });
         const saved = await update.mutateAsync({ body, version: version.current });
         version.current = saved.version;
+        onSaved?.(body);
         setDirty(false);
         setStatus({ kind: "saved", at: Date.now() });
         if (force) onResumeAutosave();
@@ -114,7 +118,7 @@ export function QuoteEditor({
         return false;
       }
     },
-    [costsVisible, errorText, onResumeAutosave, q.id, update],
+    [costsVisible, errorText, onResumeAutosave, onSaved, q.id, update],
   );
 
   // Autosave: 1.2 s after the last change, when every cell is valid and nothing waits for review.

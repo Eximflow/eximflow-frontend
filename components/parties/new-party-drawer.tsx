@@ -6,7 +6,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CountryPicker, CurrencyPicker, IncotermPicker, MultiSelect, Callout, Button, useToast } from "@/components/ui";
-import { DraftWithAiButton } from "@/components/ai";
+import { FormDraftButton } from "@/components/ai";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { applyPartyDraft, partyOutcomeNormaliser } from "./draft-adapters";
 import { useDebounced, type FieldSpec, type FormState, type FormValues } from "@/components/patterns";
 import { ApiError } from "@/lib/api/core/errors";
 import { useCreateParty, useParties, type Channel, type Incoterm, type Party, type PartyCreate, type PartyRole } from "@/lib/api/parties";
@@ -191,12 +193,14 @@ export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { op
   const [probable, setProbable] = useState(false);
   const openAfter = useRef<string | null>(null);
   const fields = usePartyFields(country, { mode: "create", onCountry: setCountry });
+  const outcome = useDraftOutcome(partyOutcomeNormaliser);
   const initial = useMemo<FormValues>(() => ({ roles: defaultRole ?? "customer", legal_name: initialName ?? "" }), [defaultRole, initialName]);
 
   return (
     <FormDrawer
       open={open}
       onClose={() => {
+        outcome.discarded();
         setAck(false);
         setCountry("");
         // After "Add party" the record opens; closing must not put the list URL back over it.
@@ -219,22 +223,13 @@ export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { op
         <>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="m-0 text-[13px] text-ink-3">{t("create.intro")}</p>
-            <DraftWithAiButton
-              formKind="party"
-              feature="document_reading"
+            <FormDraftButton
+              kind="party"
               size="sm"
               label={t("create.fillFromDocument")}
-              current={form.values}
-              onApply={(vals) => {
-                for (const [path, value] of Object.entries(vals)) {
-                  if (path === "tax_id") {
-                    const c = String(vals.country ?? form.values.country ?? "");
-                    form.setValue(c === "US" ? taxField("EIN") : OTHER_FIELD, value);
-                  } else if (path === "email") form.setValue("email_domains", normalizeEmailDomain(value));
-                  else if (fields.some((f) => f.name === path)) form.setValue(path, value);
-                }
-                if (vals.country) setCountry(vals.country);
-              }}
+              outcome={outcome}
+              current={() => ({ ...partyBodyFrom(form.values, fields) })}
+              apply={(picked, draft) => applyPartyDraft(form, picked, setCountry, draft.fields)}
             />
           </div>
           <DuplicateHint form={form} acknowledged={ack} onAcknowledge={() => setAck(true)} onProbable={setProbable} />
@@ -257,6 +252,7 @@ export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { op
         const r = validateParty(body, "create");
         try {
           const party = await create.mutateAsync(r.value as PartyCreate);
+          outcome.saved(r.value);
           toast(t("create.created", { name: partyName(party) }), { tone: "ok", action: { label: t("create.open"), onClick: () => router.push(`/parties/${party.id}`) } });
           setAck(false);
           if (!another) openAfter.current = `/parties/${party.id}`;

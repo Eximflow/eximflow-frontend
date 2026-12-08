@@ -61,7 +61,26 @@
       "apply": "{count, plural, =0 {Choose fields to use} one {Use # field} other {Use # fields}}",
       "selectAll": "Select all",
       "selected": "{n} of {total} selected",
-      "useField": "Use the suggested {label}"
+      "useField": "Use the suggested {label}",
+      "busy": "Drafting is busy right now. Try again in a few minutes.",
+      "missing": {
+        "invalid_value": "Found, but not a valid value",
+        "no_catalogue_match": "No matching product in your catalogue",
+        "no_list_price": "No list price applies",
+        "tax_id_invalid": "Found, but it fails the registration check"
+      },
+      "source": {
+        "description": "Choose what to draft from. Only empty fields are filled, and nothing is saved until you save the form.",
+        "label": "Draft from",
+        "enquiry": "Enquiry {ref}",
+        "document": "A document",
+        "documentPlaceholder": "Search documents",
+        "text": "Pasted text",
+        "textLabel": "Text to draft from",
+        "textHint": "Paste an email, a signature or an order. Up to 20,000 characters.",
+        "submit": "Draft",
+        "cancel": "Cancel"
+      }
     },
     "autonomy": {
       "always_ask": "Always ask",

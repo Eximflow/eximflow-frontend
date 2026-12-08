@@ -61,7 +61,26 @@
       "apply": "{count, plural, =0 {Elige los campos que usarás} one {Usar # campo} other {Usar # campos}}",
       "selectAll": "Seleccionar todo",
       "selected": "{n} de {total} seleccionados",
-      "useField": "Usar el valor sugerido de {label}"
+      "useField": "Usar el valor sugerido de {label}",
+      "busy": "La redacción está ocupada ahora mismo. Inténtalo de nuevo en unos minutos.",
+      "missing": {
+        "invalid_value": "Encontrado, pero no es un valor válido",
+        "no_catalogue_match": "Ningún producto coincide en tu catálogo",
+        "no_list_price": "No se aplica ningún precio de lista",
+        "tax_id_invalid": "Encontrado, pero no supera la comprobación del registro"
+      },
+      "source": {
+        "description": "Elige de dónde redactar. Solo se rellenan los campos vacíos y no se guarda nada hasta que guardes el formulario.",
+        "label": "Redactar a partir de",
+        "enquiry": "Consulta {ref}",
+        "document": "Un documento",
+        "documentPlaceholder": "Buscar documentos",
+        "text": "Texto pegado",
+        "textLabel": "Texto a partir del cual redactar",
+        "textHint": "Pega un correo, una firma o un pedido. Hasta 20 000 caracteres.",
+        "submit": "Redactar",
+        "cancel": "Cancelar"
+      }
     },
     "autonomy": {
       "always_ask": "Preguntar siempre",

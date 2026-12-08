@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import type { Evidence } from "@/lib/api/core/types";
 import { useAiEnabled, useAiFeature, type AiFeatureKey } from "@/lib/api/me";
+import { getApiMode } from "@/lib/api/core/config";
+import { lookupPath } from "@/lib/api/ai-drafts/form-drafts";
 import { useAiDraft, type AiDraft, type DraftField, type DraftRequest } from "@/lib/api/ai-drafts";
 import { cn } from "@/lib/cn";
 import { Button, type ButtonSize } from "@/components/ui/button";
@@ -42,7 +44,8 @@ export function DraftWithAiButton({ formKind, subject, current, currentDisplay, 
   const enabled = feature ? gate.enabled : ws.enabled;
   const draft = useAiDraft(formKind);
   const [review, setReview] = useState<AiDraft | null>(null);
-  if (!enabled) return null;
+  // Fixture drafting is a mock-mode demo; the real kinds use FormDraftButton.
+  if (!enabled || getApiMode() !== "mock") return null;
   const run = () =>
     draft.mutate(
       { subject, current },
@@ -78,7 +81,8 @@ export function DraftWithAiButton({ formKind, subject, current, currentDisplay, 
 }
 
 /** Field-by-field review of an AI draft: current → suggested, confidence, evidence; accept all or per field. */
-export function DraftReviewDialog({ draft, current, currentDisplay, onApply, onClose, onOpenEvidence }: { draft: AiDraft; current?: Record<string, unknown>; currentDisplay?: Record<string, string>; onApply: (fields: DraftField[]) => void; onClose: () => void; onOpenEvidence?: (e: Evidence) => void }) {
+export function DraftReviewDialog({ draft, current, currentDisplay, onApply, onClose, onDiscard, onOpenEvidence }: { draft: AiDraft; current?: Record<string, unknown>; currentDisplay?: Record<string, string>; onApply: (fields: DraftField[]) => void; onClose: () => void; /** Discard, Esc and close call this (default: onClose). */ onDiscard?: () => void; onOpenEvidence?: (e: Evidence) => void }) {
+  const discard = onDiscard ?? onClose;
   const t = useUiT();
   const [picked, setPicked] = useState<Set<string>>(() => new Set(draft.fields.filter((f) => f.confidence >= LOW_CONFIDENCE).map((f) => f.path)));
   const all = picked.size === draft.fields.length;
@@ -91,14 +95,14 @@ export function DraftReviewDialog({ draft, current, currentDisplay, onApply, onC
       return n;
     });
   const show = (path: string) => {
-    const v = current?.[path];
+    const v = lookupPath(current, path);
     if (v === undefined || v === null || v === "") return null;
     return currentDisplay?.[path] ?? String(v);
   };
   return (
     <Dialog
       open
-      onClose={onClose}
+      onClose={discard}
       size="lg"
       title={
         <span className="inline-flex items-center gap-2">
@@ -109,7 +113,7 @@ export function DraftReviewDialog({ draft, current, currentDisplay, onApply, onC
       footer={
         <>
           <span className="me-auto text-[12px] text-ink-4 max-md:hidden">{t("ai.draft.nothingSaved")}</span>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={discard}>
             {t("ai.draft.discard")}
           </Button>
           <Button variant="primary" disabled={!chosen.length} onClick={() => onApply(chosen)}>
@@ -159,7 +163,7 @@ export function DraftReviewDialog({ draft, current, currentDisplay, onApply, onC
           <li key={x.path} className="flex items-center gap-3 px-5 py-3 text-[13px]">
             <span className="w-4" />
             <span className="flex-1 text-ink-3">{x.label}</span>
-            <NotStated />
+            {!x.reason || x.reason === "not_stated" || x.reason === "evidence_not_found" ? <NotStated /> : <span className="text-ink-4">{t(`ai.draft.missing.${x.reason}`)}</span>}
           </li>
         ))}
       </ul>
