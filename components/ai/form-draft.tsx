@@ -1,7 +1,7 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ApiError } from "@/lib/api/core/errors";
 import { useAiFeature } from "@/lib/api/me";
 import { createFormDraft, DRAFT_TEXT_MAX, skipFilled, toUiDraft, useDraftKindAvailable, type DraftOutcomeSession, type FormDraftKind, type FormDraftSource, type FormDraftSubject } from "@/lib/api/ai-drafts/form-drafts";
@@ -55,6 +55,25 @@ export function useFormDraft({ kind, subject, enquiry, current, apply, outcome }
   const [error, setError] = useState<string | null>(null);
   const [review, setReview] = useState<{ full: AiDraft; shown: AiDraft; before: Record<string, unknown> } | null>(null);
 
+  // A draft nobody will review still gets its outcome: abort a request in flight, discard one that lands late,
+  // and discard the open review when the form goes away.
+  const alive = useRef(true);
+  const abort = useRef<AbortController | null>(null);
+  const reviewId = useRef<string | null>(null);
+  const outcomeRef = useRef(outcome);
+  useEffect(() => {
+    reviewId.current = review?.full.draft_id ?? null;
+    outcomeRef.current = outcome;
+  });
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      abort.current?.abort();
+      if (reviewId.current) outcomeRef.current.discardNow(reviewId.current);
+    };
+  }, []);
+
   const open = () => {
     setChoice(enquiry ? "enquiry" : "document");
     setError(null);
@@ -75,15 +94,19 @@ export function useFormDraft({ kind, subject, enquiry, current, apply, outcome }
     setPending(true);
     setError(null);
     const before = current();
+    const ctl = new AbortController();
+    abort.current = ctl;
     try {
-      const d = await createFormDraft(kind, s, before, subject);
+      const d = await createFormDraft(kind, s, before, subject, ctl.signal);
       const ui = toUiDraft(d);
+      if (!alive.current) return outcome.discardNow(ui.draft_id);
       setSourceOpen(false);
       if (!ui.fields.length && !ui.missing.length) {
         toast(t("ai.draft.nothing"), { tone: "info" });
         outcome.discardNow(ui.draft_id);
       } else setReview({ full: ui, shown: { ...ui, fields: ui.fields.filter((f) => !COMPANION.test(f.path)) }, before });
     } catch (err) {
+      if (!alive.current) return;
       const code = err instanceof ApiError ? err.code : undefined;
       const status = err instanceof ApiError ? err.status : 0;
       if (status === 503 && code === "draft_deferred") setError(t("ai.draft.busy"));
@@ -93,7 +116,7 @@ export function useFormDraft({ kind, subject, enquiry, current, apply, outcome }
         void client.invalidateQueries({ queryKey: ["ai"] });
       } else setError(errorText(err));
     } finally {
-      setPending(false);
+      if (alive.current) setPending(false);
     }
   };
 

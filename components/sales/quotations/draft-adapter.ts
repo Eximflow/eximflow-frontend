@@ -54,7 +54,9 @@ export function applyQuotationDraft(state: EditorState, fields: readonly DraftFi
     while (keys.length <= n) {
       const fresh = { ...emptyGridRow(), id: "" } as QRow;
       fresh.id = fresh.key;
-      rows = [...rows, fresh];
+      // New lines go after the last real line, before the grid's trailing blank row.
+      const last = keys.length ? rows.findIndex((r) => r.id === keys[keys.length - 1]) + 1 : 0;
+      rows = [...rows.slice(0, last), fresh, ...rows.slice(last)];
       keys.push(fresh.id);
     }
     return rows.findIndex((r) => r.id === keys[n]);

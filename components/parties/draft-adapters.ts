@@ -69,7 +69,7 @@ export const partyOutcomeNormaliser: OutcomeNormaliser = (path, drafted, saved, 
   }
   if (/^email_domains\.\d+$/.test(path)) {
     const list = (lookupPath(saved, "email_domains") as string[] | undefined) ?? [];
-    return list.includes(drafted.trim().toLowerCase());
+    return list.includes(normalizeEmailDomain(drafted));
   }
   return null;
 };

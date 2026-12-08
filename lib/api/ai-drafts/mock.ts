@@ -6,6 +6,7 @@ import { defineMockOp, type OpResult } from "@/lib/api/core/ops";
 import { mockError, mockResponse } from "@/lib/api/core/mock";
 import { requireAi, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
 import { newUuid } from "@/lib/api/ai-admin/ids";
+import { isFilledValue } from "./paths";
 
 type Kind = "quotation" | "party" | "contact";
 type Field = OpResult<"create_ai_draft">["fields"][number];
@@ -115,14 +116,6 @@ export function resetDraftMock(): void {
   drafts.clear();
   outcomes.length = 0;
   if (registered) defineHandlers();
-}
-
-function isFilledValue(v: unknown): boolean {
-  if (v === null || v === undefined) return false;
-  if (typeof v === "string") return v.trim().length > 0;
-  if (Array.isArray(v)) return v.length > 0;
-  if (typeof v === "object") return Object.keys(v as object).length > 0;
-  return true;
 }
 
 function filled(obj: unknown, path: string): boolean {

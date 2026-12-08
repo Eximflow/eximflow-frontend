@@ -3,6 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { render } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ToastProvider } from "@/components/ui/toast";
 import { callOp, defineMockOp, setApiMode } from "@/lib/api/core";
 import { mockAiFeatures, mockMe } from "@/lib/api/me/mock";
 import { resetMockGates } from "@/lib/api/me";
@@ -67,12 +69,12 @@ async function reviewDialog() {
   return (await screen.findByRole("button", { name: /^(Use \d+ fields?|Choose fields to use)$/ })).closest("dialog") as HTMLElement;
 }
 
-async function draftFromText(text = "Harborline Imports Inc.") {
+async function draftFromText(text = "Harborline Imports Inc.", first = true) {
   const user = userEvent.setup();
   fireEvent.click(await screen.findByRole("button", { name: "Fill from a document or email" }));
   const dlg = await screen.findByRole("dialog");
   await user.click(within(dlg).getByRole("radio", { name: "Pasted text" }));
-  expect(within(dlg).getByRole("button", { name: "Draft" })).toBeDisabled();
+  if (first) expect(within(dlg).getByRole("button", { name: "Draft" })).toBeDisabled();
   fireEvent.change(within(dlg).getByLabelText("Text to draft from"), { target: { value: text } });
   fireEvent.click(within(dlg).getByRole("button", { name: "Draft" }));
 }
@@ -183,6 +185,42 @@ describe("gates", () => {
   });
 });
 
+describe("unmount", () => {
+  const record = () => {
+    const calls: { id: string; body: unknown }[] = [];
+    defineMockOp("record_ai_draft_outcome", ({ path, body }) => {
+      calls.push({ id: path!.draft_id, body });
+      return undefined as never;
+    });
+    return calls;
+  };
+
+  it("discards the draft whose review is still open when the form goes away", async () => {
+    const calls = record();
+    defineMockOp("create_ai_draft", () => draft() as never);
+    const { unmount } = render(<Host />, { wrapper: Providers });
+    await draftFromText();
+    await reviewDialog();
+    unmount();
+    await waitFor(() => expect(calls).toEqual([{ id: DRAFT_ID, body: { status: "discarded", kept: [], changed: [] } }]));
+  });
+
+  it("aborts a request in flight and discards a draft that lands after unmount", async () => {
+    const calls = record();
+    let release: () => void = () => {};
+    defineMockOp("create_ai_draft", async () => {
+      await new Promise<void>((r) => (release = r));
+      return draft() as never;
+    });
+    const { unmount } = render(<Host />, { wrapper: Providers });
+    await draftFromText();
+    await waitFor(() => expect(typeof release).toBe("function"));
+    unmount();
+    release();
+    await waitFor(() => expect(calls).toEqual([{ id: DRAFT_ID, body: { status: "discarded", kept: [], changed: [] } }]));
+  });
+});
+
 describe("errors", () => {
   const failWith = (status: number, code: string, detail = "Server words") => defineMockOp("create_ai_draft", async () => {
     const { mockError } = await import("@/lib/api/core/mock");
@@ -203,11 +241,32 @@ describe("errors", () => {
       expect(await within(dlg).findByText(`Words for ${c}`)).toBeInTheDocument();
       expect(within(dlg).getByRole("alert")).toHaveTextContent(`Words for ${c}`);
     }
+    failWith(422, "draft_source_required", "Choose a source");
+    fireEvent.click(within(dlg).getByRole("button", { name: "Draft" }));
+    expect(await within(dlg).findByRole("alert")).toHaveTextContent("Choose a source");
     // 409 ai_feature_disabled: dialog closes, toast, ["ai"] refetched.
     failWith(409, "ai_feature_disabled", "AI is off");
     fireEvent.click(within(dlg).getByRole("button", { name: "Draft" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(await screen.findByText("AI is off")).toBeInTheDocument();
+  });
+
+  it("invalidates the [\"ai\"] queries on 403 and on ai_feature_disabled", async () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const spy = vi.spyOn(qc, "invalidateQueries");
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={qc}>
+        <ToastProvider>{children}</ToastProvider>
+      </QueryClientProvider>
+    );
+    render(<Host />, { wrapper });
+    failWith(403, "forbidden", "Not allowed");
+    await draftFromText();
+    await waitFor(() => expect(spy).toHaveBeenCalledWith({ queryKey: ["ai"] }));
+    spy.mockClear();
+    failWith(409, "ai_feature_disabled", "AI is off");
+    await draftFromText("Harborline Imports Inc.", false);
+    await waitFor(() => expect(spy).toHaveBeenCalledWith({ queryKey: ["ai"] }));
   });
 
   it("403 closes the dialog with a toast", async () => {

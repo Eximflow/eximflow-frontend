@@ -70,6 +70,10 @@ export function QuotationScreen({ id }: { id: string }) {
     },
     outcome,
   });
+  // The editor starts over for another record or status: a draft applied to the old state has no save to report.
+  useEffect(() => {
+    outcome.discarded();
+  }, [stateKey, outcome]);
   const label = q ? (q.revision > 1 ? `${q.ref} r${q.revision}` : q.ref) : "";
   useBreadcrumb(q ? `${label}${q.customer_name ? ` · ${q.customer_name}` : ""}` : null);
 

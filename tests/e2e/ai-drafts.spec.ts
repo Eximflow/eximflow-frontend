@@ -17,16 +17,17 @@ async function noHorizontalScroll(page: Page) {
   expect(over).toBeLessThanOrEqual(1);
 }
 
-async function draftFromText(page: Page, opener: string | RegExp) {
-  await page.getByRole("button", { name: opener }).filter({ visible: true }).first().click();
-  const source = page.getByRole("dialog").filter({ hasText: "Choose what to draft from" });
+/** The "Draft with AI" dialogs: the source step, then the review (both are named "Draft with AI"; only the open one counts). */
+async function draftFromText(page: Page, open: () => Promise<void>) {
+  await open();
+  const source = page.getByRole("dialog", { name: "Draft with AI" }).filter({ hasText: "Choose what to draft from" });
   await expect(source).toBeVisible();
   await noHorizontalScroll(page);
   await source.getByRole("radio", { name: "Pasted text" }).click();
   await expect(source.getByRole("button", { name: "Draft", exact: true })).toBeDisabled();
   await source.getByLabel("Text to draft from").fill("Harborline Imports Inc.\nLong Beach, CA 90802\nEIN 84-2219031\ndana@harborline.example");
   await source.getByRole("button", { name: "Draft", exact: true }).click();
-  const review = page.getByRole("dialog").filter({ has: page.getByRole("button", { name: /^Use \d+ fields?$/ }) });
+  const review = page.getByRole("dialog", { name: "Draft with AI" }).filter({ has: page.getByRole("button", { name: /^Use \d+ fields?$/ }) });
   await expect(review).toBeVisible();
   await noHorizontalScroll(page);
   return review;
@@ -37,7 +38,7 @@ test.describe("party drawer", () => {
     await page.goto("/parties?new=1");
     const drawer = page.locator("[data-screen=PTY-02]");
     await expect(drawer).toBeVisible();
-    const review = await draftFromText(page, "Fill from a document or email");
+    const review = await draftFromText(page, () => page.getByRole("button", { name: "Fill from a document or email" }).click());
     await expect(review.getByText("Legal name")).toBeVisible();
     await expect(review.getByText(/\d+% confident/).first()).toBeVisible();
     await expect(review.getByText("Not stated")).toBeVisible();
@@ -55,13 +56,22 @@ test.describe("quotation editor", () => {
   test("Draft with AI fills empty terms and lines; the person saves", async ({ page }) => {
     await page.goto(`/sales/quotations/${QT0125}`);
     await expect(page.locator("[data-screen=QUO-02]")).toBeVisible();
-    const open = page.getByRole("button", { name: "Draft with AI" }).filter({ visible: true }).first();
-    if (!(await open.isVisible().catch(() => false))) await page.getByRole("button", { name: /more/i }).first().click();
-    const review = await draftFromText(page, "Draft with AI");
+    // Only empty fields are offered: clear the named place so the draft has something to fill.
+    const place = page.getByLabel("Named place");
+    await place.fill("");
+    const review = await draftFromText(page, async () => {
+      const direct = page.getByRole("button", { name: "Draft with AI", exact: true }).filter({ visible: true });
+      if (await direct.count()) await direct.first().click();
+      else {
+        // Narrow screens keep one secondary action in the header; the rest is under "More".
+        await page.getByRole("button", { name: /^More( actions)?$/ }).filter({ visible: true }).first().click();
+        await page.getByRole("menuitem", { name: "Draft with AI" }).click();
+      }
+    });
     await expect(review.getByText(/\d+% confident/).first()).toBeVisible();
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(page.getByText(/fields? filled by AI/)).toBeVisible();
-    await expect(page.getByText(/saved/i).filter({ hasText: /filled/ })).toHaveCount(0);
+    await expect(place).toHaveValue("Hamburg");
     await noHorizontalScroll(page);
   });
 });

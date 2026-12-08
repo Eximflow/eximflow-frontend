@@ -10,7 +10,7 @@ vi.mock("next/navigation", () => ({
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { callOp, setApiMode } from "@/lib/api/core";
 import { resetMockGates } from "@/lib/api/me";
-import { resetPartiesMock } from "@/lib/api/parties";
+import { partiesApi, resetPartiesMock } from "@/lib/api/parties";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
 import { NewPartyDrawer } from "../new-party-drawer";
@@ -68,6 +68,17 @@ describe("party drafting", () => {
     expect(o.status).toBe("saved");
     expect(o.changed).toEqual(["legal_name"]);
     expect(o.kept).toEqual(expect.arrayContaining(["country", "email_domains.0"]));
+  });
+
+  it("a failed save posts nothing", async () => {
+    const spy = vi.spyOn(partiesApi, "create").mockRejectedValue(new Error("boom"));
+    await draftAndUse();
+    await waitFor(() => expect(screen.getByLabelText(/Legal name/)).toHaveValue("Harborline Imports Inc."));
+    fireEvent.click(screen.getAllByRole("button", { name: "Add party" }).at(-1)!);
+    await waitFor(() => expect(spy).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 50));
+    expect(mockDraftOutcomes()).toHaveLength(0);
+    spy.mockRestore();
   });
 
   it("close_posts_discarded", async () => {
