@@ -4,9 +4,6 @@
     "/ai/activity/[runId]": [
       "GET /api/v1/ai/runs/{id} 404"
     ],
-    "/ai/autonomy": [
-      "GET /api/v1/ai/settings 404"
-    ],
     "/ai/desks": [
       "GET /api/v1/desks 404"
     ],
@@ -116,7 +113,7 @@
       "GET /api/v1/report-schedules 404"
     ],
     "/reports/[key]": [
-      "@error"
+      "GET /api/v1/saved-views 422"
     ],
     "/reports/dashboards/[id]": [
       "GET /api/v1/dashboards/{id} 404"
@@ -186,9 +183,6 @@
     ],
     "/ai/activity/[runId]": [
       "GET /api/v1/ai/runs/{id} 404"
-    ],
-    "/ai/autonomy": [
-      "GET /api/v1/ai/settings 404"
     ],
     "/ai/desks": [
       "GET /api/v1/desks 404"
@@ -301,7 +295,7 @@
       "GET /api/v1/report-schedules 404"
     ],
     "/reports/[key]": [
-      "@error"
+      "GET /api/v1/saved-views 422"
     ],
     "/reports/dashboards/[id]": [
       "GET /api/v1/dashboards/{id} 404"
@@ -353,5 +347,6 @@
     "/stock/lots/[id]/coa": [
       "GET /api/v1/lots/{id} 404"
     ]
-  }
+  },
+  "_saved_views": "/reports/[key] saved views answer 422 on the real backend until backend #603 (saved-view contract) lands; FE #21 left it as known."
 }
