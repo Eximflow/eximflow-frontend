@@ -102,6 +102,7 @@ export const NEVER_AUTOMATIC: ReadonlySet<ActionType> = new Set<ActionType>([
   "delete_data",
   "confirm_memory",
   "adopt_rule",
+  "submit_lc_application",
 ]);
 
 /** Recipient classes no policy may make automatic. */
