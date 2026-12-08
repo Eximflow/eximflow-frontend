@@ -2,7 +2,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
-import { calls, clerk, clerkModule, clerkSetActive, nav, order, renderIn, resetFakes, session, stubFetch, type Reply } from "./clerk-mock";
+import { calls, clerk, clerkModule, clerkSetActive, clerkSignOut, nav, order, renderIn, resetFakes, session, stubFetch, type Reply } from "./clerk-mock";
 
 vi.mock("next/navigation", async () => (await import("./fakes")).navigationModule);
 vi.mock("@clerk/nextjs", async () => (await import("./fakes")).clerkModule);
@@ -153,6 +153,58 @@ describe("invitation with Clerk (#10)", () => {
     renderIn(session("clerk"), <InviteScreen token={ID} />);
     await waitFor(() => expect(order).toEqual(["replace:/"]));
     expect(clerkSetActive).not.toHaveBeenCalled();
+  });
+});
+
+describe("invitation when already signed in with Clerk (#10 review)", () => {
+  const signedIn = () => session("clerk");
+
+  it("ac4_signed_in_states_win_over_finishing", async () => {
+    clerk.isSignedIn = true;
+    nav.params = new URLSearchParams("__clerk_ticket=t&__clerk_status=sign_up");
+    const cases: [Reply, RegExp | string][] = [
+      [{ status: 200, body: preview({ status: "expired", expires_at: "2026-12-01T10:00:00Z" }) }, "This invitation has expired. Ask Asha to send a new one."],
+      [{ status: 200, body: preview({ status: "revoked" }) }, "This invitation was withdrawn. Ask Asha for a new one."],
+      [notFound, "It may have been withdrawn or mistyped. Ask the person who invited you for a new link."],
+    ];
+    for (const [reply, text] of cases) {
+      answer(reply);
+      const r = renderIn(signedIn(), <InviteScreen token={ID} />);
+      expect(await screen.findByText(text)).toBeInTheDocument();
+      await new Promise((ok) => setTimeout(ok, 20));
+      expect(nav.router.replace).not.toHaveBeenCalled();
+      expect(clerkSetActive).not.toHaveBeenCalled();
+      r.unmount();
+    }
+  });
+
+  it("ac5_signed_in_same_account_accepted_finishes", async () => {
+    clerk.isSignedIn = true;
+    clerk.memberships = [{ createdAt: new Date(), organization: { id: "org_X" }, publicMetadata: { eximflow_invitation_id: ID } }];
+    answer({ status: 200, body: preview({ status: "accepted" }) });
+    nav.params = new URLSearchParams();
+    renderIn(signedIn(), <InviteScreen token={ID} />);
+    await waitFor(() => expect(order).toEqual(["setActive:org_X", "clear", "replace:/"]));
+  });
+
+  it("ac4_signed_in_as_another_account_asks_to_sign_out", async () => {
+    clerk.isSignedIn = true;
+    clerk.email = "priya@meridian-exports.example";
+    for (const status of ["pending", "accepted"]) {
+      answer({ status: 200, body: preview({ status }) });
+      nav.params = new URLSearchParams("__clerk_ticket=t&__clerk_status=sign_up");
+      const r = renderIn(signedIn(), <InviteScreen token={ID} />);
+      expect(await screen.findByText("You’re signed in as p***@m***.example. This invitation is for t***@l***.example. Sign out to accept it.")).toBeInTheDocument();
+      expect(screen.queryByTestId("clerk-sign-up")).toBeNull();
+      await new Promise((ok) => setTimeout(ok, 20));
+      expect(nav.router.replace).not.toHaveBeenCalled();
+      expect(clerkSetActive).not.toHaveBeenCalled();
+      if (status === "pending") {
+        fireEvent.click(screen.getByRole("button", { name: "Sign out to accept" }));
+        await waitFor(() => expect(clerkSignOut).toHaveBeenCalledTimes(1));
+      }
+      r.unmount();
+    }
   });
 });
 

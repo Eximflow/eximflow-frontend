@@ -35,13 +35,34 @@ export const clerk = {
   isLoaded: true,
   isSignedIn: true,
   orgId: null as string | null,
+  email: "tomas@lisboa.example" as string | null,
   memberships: [] as FakeMembership[],
+  /** Rejections queued for the next setActive calls. */
+  setActiveFailures: 0,
 };
 
 const clerkObject = {
-  setActive: vi.fn(async ({ organization }: { organization: string }) => void order.push(`setActive:${organization}`)),
-  user: { getOrganizationMemberships: vi.fn(async () => ({ data: clerk.memberships, total_count: clerk.memberships.length })) },
+  setActive: vi.fn(async ({ organization }: { organization: string }) => {
+    order.push(`setActive:${organization}`);
+    if (clerk.setActiveFailures > 0) {
+      clerk.setActiveFailures -= 1;
+      throw new Error("Clerk setActive failed");
+    }
+  }),
+  signOut: vi.fn(async ({ redirectUrl }: { redirectUrl?: string }) => void order.push(`signOut:${redirectUrl}`)),
+  user: {
+    get primaryEmailAddress() {
+      return clerk.email ? { emailAddress: clerk.email } : null;
+    },
+    /** Pages of `pageSize` (1-based `initialPage`), like Clerk. */
+    getOrganizationMemberships: vi.fn(async ({ initialPage = 1, pageSize = 10 }: { initialPage?: number; pageSize?: number } = {}) => ({
+      data: clerk.memberships.slice((initialPage - 1) * pageSize, initialPage * pageSize),
+      total_count: clerk.memberships.length,
+    })),
+  },
 };
+export const clerkSignOut = clerkObject.signOut;
+export const clerkMemberships = clerkObject.user.getOrganizationMemberships;
 export const clerkSetActive = clerkObject.setActive;
 const memberships = { revalidate: vi.fn(async () => {}) };
 

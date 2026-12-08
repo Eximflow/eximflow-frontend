@@ -8,7 +8,7 @@ vi.mock("next/navigation", async () => (await import("./fakes")).navigationModul
 vi.mock("@clerk/nextjs", async () => (await import("./fakes")).clerkModule);
 
 import { ResetScreen } from "../reset-screen";
-import { SignInScreen } from "../sign-in-screen";
+import { SignInScreen, safeNext } from "../sign-in-screen";
 
 beforeEach(() => {
   resetFakes();
@@ -82,5 +82,28 @@ describe("reset and sign-in continuation with Clerk (#10)", () => {
     renderIn(session("clerk", { status: "signed-out" }), <SignInScreen />);
     expect(await screen.findByTestId("clerk-sign-in")).toBeInTheDocument();
     expect(nav.router.replace).not.toHaveBeenCalled();
+  });
+
+  it("ac6_safe_next_rejects_other_origins", async () => {
+    for (const bad of ["/\\evil.com", "/%5Cevil.com", "/%5cevil.com", "//evil.com", "https://evil.com", "/\\t/evil.com", "/\t/evil.com", "/%2F%2Fevil.com", "javascript:alert(1)", null, ""]) {
+      expect(safeNext(bad)).toBe("/");
+    }
+    expect(safeNext("/orders?x=1")).toBe("/orders?x=1");
+    expect(safeNext("/shipments/42#docs")).toBe("/shipments/42#docs");
+
+    // The continuation never follows an unsafe next.
+    nav.params = new URLSearchParams([["continue", "1"], ["next", "/\\evil.com"]]);
+    clerk.orgId = "org_A";
+    renderIn(session("clerk"), <SignInScreen />);
+    await waitFor(() => expect(order).toEqual(["replace:/"]));
+  });
+
+  it("ac6_member_org_ids_page_through_all_memberships", async () => {
+    nav.params = new URLSearchParams("continue=1&next=/shipments");
+    clerk.memberships = Array.from({ length: 150 }, (_, i) => membership(`org_${i}`, new Date(Date.UTC(2026, 0, 1) + i * 86_400_000).toISOString()));
+    renderIn(session("clerk"), <SignInScreen />);
+    await waitFor(() => expect(order).toContain("replace:/shipments"));
+    // The newest is on the second page of Clerk's results.
+    expect(order[0]).toBe("setActive:org_149");
   });
 });

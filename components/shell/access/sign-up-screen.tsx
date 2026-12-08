@@ -66,6 +66,8 @@ export function SignUpScreen() {
   const idem = useIdempotencyKey();
   const [failure, setFailure] = useState<{ text: string; signedOut?: boolean } | null>(null);
   const failed = useRef(false);
+  /** The org of a workspace the backend already created (201): a retry only activates it, never POSTs again. */
+  const createdOrg = useRef<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -108,13 +110,16 @@ export function SignUpScreen() {
   const createInClerk = async () => {
     setFailure(null);
     try {
-      const body = { name: company.trim(), country, base_currency: currency || "USD", trade_roles: roles };
-      const ws = await createWorkspace.mutateAsync({ body, idempotencyKey: idem.key() });
-      idem.reset();
-      failed.current = false;
-      await org?.setActiveOrg(ws.external_org_id);
+      if (!createdOrg.current) {
+        const body = { name: company.trim(), country, base_currency: currency || "USD", trade_roles: roles };
+        const ws = await createWorkspace.mutateAsync({ body, idempotencyKey: idem.key() });
+        createdOrg.current = ws.external_org_id;
+      }
+      await org?.setActiveOrg(createdOrg.current);
       client.clear();
       router.push("/onboarding");
+      failed.current = false;
+      idem.reset();
     } catch (err) {
       failed.current = true;
       if (err instanceof ApiError && err.code === "idempotency_key_reused") idem.reset();
@@ -147,7 +152,8 @@ export function SignUpScreen() {
 
   /** A changed form after a failure is a different request: it gets a new Idempotency-Key. */
   const edited = () => {
-    if (!failed.current) return;
+    // Once the workspace exists, edits don't make a new one: a retry only activates it.
+    if (!failed.current || createdOrg.current) return;
     failed.current = false;
     idem.reset();
   };

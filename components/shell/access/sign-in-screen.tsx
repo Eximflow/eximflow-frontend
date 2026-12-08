@@ -16,9 +16,30 @@ import { ClerkOrgBridge, ClerkWidget } from "./clerk";
 import { useClerkOrgApi } from "./clerk-org-api";
 import { AuthCard, AuthFrame, AuthHeading, Divider, Notice, authPrimary, authSecondary, emailValid } from "./frame";
 
-/** Only same-site paths are followed after sign-in. */
+/** Characters that let a path become another origin (`/\evil.com`) or hide one: backslash and control characters. */
+const UNSAFE_PATH = /[\\\u0000-\u001f\u007f]/;
+
+/**
+ * Only same-site paths are followed after sign-in: a relative path that parses to this origin, with no backslash or
+ * control character (raw or percent-encoded). Anything else is "/". Returns pathname + search + hash.
+ */
 export function safeNext(next: string | null): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  if (!next || !next.startsWith("/") || next.startsWith("//")) return "/";
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(next);
+  } catch {
+    return "/";
+  }
+  if (UNSAFE_PATH.test(next) || UNSAFE_PATH.test(decoded) || decoded.startsWith("//")) return "/";
+  const origin = typeof window !== "undefined" ? window.location.origin : "http://localhost";
+  try {
+    const url = new URL(next, origin);
+    if (url.origin !== origin) return "/";
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return "/";
+  }
 }
 
 export function SignInScreen() {

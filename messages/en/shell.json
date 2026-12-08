@@ -523,7 +523,9 @@
       "revokedBody": "This invitation was withdrawn. Ask {name} for a new one.",
       "revokedBodyNoName": "This invitation was withdrawn. Ask the person who invited you for a new one.",
       "expiredBodyNoName": "This invitation has expired. Ask the person who invited you to send a new one.",
-      "finishing": "Opening the workspace you were invited to."
+      "finishing": "Opening the workspace you were invited to.",
+      "otherAccount": "You’re signed in as {email}. This invitation is for {invited}. Sign out to accept it.",
+      "signOut": "Sign out to accept"
     },
     "reset": {
       "title": "Reset your password",

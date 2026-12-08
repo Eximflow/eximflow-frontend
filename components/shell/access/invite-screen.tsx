@@ -16,7 +16,7 @@ import { Avatar } from "../user-menu";
 import { WorkspaceMark } from "../workspace-switcher";
 import { useT } from "../i18n";
 import { ClerkOrgBridge, ClerkWidget } from "./clerk";
-import { useClerkOrgApi } from "./clerk-org-api";
+import { maskEmail, useClerkOrgApi } from "./clerk-org-api";
 import { AuthCard, AuthFrame, AuthHeading, Notice, authPrimary, authSecondary } from "./frame";
 
 function Busy({ title, sub }: { title: string; sub?: string }) {
@@ -48,9 +48,14 @@ export function InviteScreen({ token }: { token: string }) {
   // Read, never stored: Clerk's widget reads the ticket from the URL itself.
   const clerkStatus = params.get("__clerk_status");
   const joined = params.get("joined") === "1" || clerkStatus === "complete";
-  // Decision 6-7: back from Clerk (`?joined=1`), Clerk says the ticket is used, or already signed in (except when
-  // Clerk asks for a sign-in, which accepts the ticket for the current session).
-  const finishing = isClerk && org?.isSignedIn === true && (joined || clerkStatus !== "sign_in");
+  // Decision 7: finish when back from Clerk (`?joined=1`) or Clerk says the ticket is used; or when signed in to the
+  // invited account and the invitation is pending or accepted (except a pending one where Clerk asks for a sign-in,
+  // which accepts the ticket for the current session). Expired, revoked and unknown links show their state.
+  const signedIn = isClerk && org?.isSignedIn === true;
+  const live = inv?.status === "pending" || inv?.status === "accepted";
+  const sameAccount = Boolean(inv && org?.email && maskEmail(org.email) === inv.email_masked);
+  const finishing = signedIn && (joined || (live && sameAccount && !(inv?.status === "pending" && clerkStatus === "sign_in")));
+  const otherAccount = signedIn && !joined && live && !sameAccount;
   const started = useRef(false);
 
   useEffect(() => {
@@ -147,7 +152,14 @@ export function InviteScreen({ token }: { token: string }) {
           </span>
         </div>
       </AuthCard>
-      {inv.status === "expired" ? (
+      {otherAccount && org ? (
+        <>
+          <Notice tone="warn">{t("access.invite.otherAccount", { email: org.email ? maskEmail(org.email) : "***", invited: inv.email_masked })}</Notice>
+          <button type="button" className={authPrimary} onClick={() => void org.signOut(window.location.pathname + window.location.search)}>
+            {t("access.invite.signOut")}
+          </button>
+        </>
+      ) : inv.status === "expired" ? (
         <>
           <Notice tone="warn">{by ? t("access.invite.expiredBody", { name: by }) : t("access.invite.expiredBodyNoName")}</Notice>
           <Link href="/sign-in" className={authSecondary}>

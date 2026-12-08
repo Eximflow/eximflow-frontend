@@ -2,7 +2,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
-import { calls, nav, order, renderIn, resetFakes, session, stubFetch, type Call, type Reply } from "./clerk-mock";
+import { calls, clerk, nav, order, renderIn, resetFakes, session, stubFetch, type Call, type Reply } from "./clerk-mock";
 
 vi.mock("next/navigation", async () => (await import("./fakes")).navigationModule);
 vi.mock("@clerk/nextjs", async () => (await import("./fakes")).clerkModule);
@@ -124,6 +124,24 @@ describe("sign-up with Clerk (#10)", () => {
     await submit();
     await waitFor(() => expect(order).toContain("push:/onboarding"));
     expect(key(7)).toBe(key(6));
+  });
+});
+
+describe("sign-up activation retry (#10 review)", () => {
+  it("ac1_activation_failure_retry_does_not_post_again", async () => {
+    replies(created());
+    clerk.setActiveFailures = 1;
+    renderClerkStep2();
+    await fillStep2();
+    await submit();
+    expect(await screen.findByRole("alert")).toHaveTextContent("We couldn’t create the workspace. Try again.");
+    expect(nav.router.push).not.toHaveBeenCalled();
+    // Even an edit after the failure doesn't make a second workspace.
+    fireEvent.change(screen.getByLabelText("Company name"), { target: { value: "Lisboa Trade Lda." } });
+    await submit();
+    await waitFor(() => expect(order).toContain("push:/onboarding"));
+    expect(creates()).toHaveLength(1);
+    expect(order).toEqual(["setActive:org_2abc", "setActive:org_2abc", "clear", "push:/onboarding"]);
   });
 });
 

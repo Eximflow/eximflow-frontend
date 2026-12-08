@@ -348,5 +348,6 @@
       "GET /api/v1/lots/{id} 404"
     ]
   },
-  "_saved_views": "/reports/[key] saved views answer 422 on the real backend until backend #603 (saved-view contract) lands; FE #21 left it as known."
+  "_saved_views": "/reports/[key] saved views answer 422 on the real backend until backend #603 (saved-view contract) lands; FE #21 left it as known.",
+  "_invite_preview": "/invite/[token] (demo_owner, demo_viewer): the http smoke opens /invite/inv-demo-token, a demo token with no invitation on the backend, so preview_invitation answers 404 invitation_not_found and the screen shows its not-found state; expected since FE #10."
 }

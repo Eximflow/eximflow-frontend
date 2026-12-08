@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import { vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { SessionContext, type SessionValue } from "@/lib/auth/session-context";
-import { clerk, clerkModule, clerkSetActive, nav, order } from "./fakes";
+import { clerk, clerkMemberships, clerkModule, clerkSetActive, clerkSignOut, nav, order } from "./fakes";
 
-export { clerk, clerkModule, clerkSetActive, nav, order };
+export { clerk, clerkMemberships, clerkModule, clerkSetActive, clerkSignOut, nav, order };
 
 export function session(kind: "clerk" | "demo", over: Partial<SessionValue> = {}): SessionValue {
   return { kind, status: "signed-in", subject: kind === "demo" ? "demo_owner" : null, signInDemo: vi.fn(), signOut: vi.fn(async () => {}), expire: vi.fn(), ...over };
@@ -52,7 +52,11 @@ export function resetFakes() {
   clerk.isSignedIn = true;
   clerk.orgId = null;
   clerk.memberships = [];
+  clerk.email = "tomas@lisboa.example";
+  clerk.setActiveFailures = 0;
   clerkSetActive.mockClear();
+  clerkSignOut.mockClear();
+  clerkMemberships.mockClear();
   clerkModule.ClerkProvider.mockClear();
   clerkModule.SignIn.mockClear();
   clerkModule.SignUp.mockClear();
