@@ -1,5 +1,5 @@
 import "@/components/ui/__tests__/helpers";
-import { fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
@@ -161,22 +161,31 @@ describe("ask in words dialog (#55)", () => {
 
   it("ac4_hidden_without_feature_or_permission", async () => {
     const wrapper = ({ children }: { children: ReactNode }) => <Providers>{children}</Providers>;
+    const settled = async () => {
+      const seen = (p: string) => (fetch as unknown as ReturnType<typeof vi.fn>).mock.results.length > 0 && (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.some((c) => String(c[0] instanceof Request ? c[0].url : c[0]).includes(p));
+      await waitFor(() => expect(seen("/ai/features") && seen("/me")).toBe(true));
+      // let both responses resolve and render
+      await act(async () => {
+        await Promise.all((fetch as unknown as ReturnType<typeof vi.fn>).mock.results.map((r) => r.value));
+        await new Promise((r) => setTimeout(r));
+      });
+    };
     const on = renderHook(() => useAskAvailable(), { wrapper });
     await waitFor(() => expect(on.result.current).toBe(true));
     on.unmount();
 
-    reportQuestions = false;
-    const off = renderHook(() => useAskAvailable(), { wrapper });
-    await waitFor(() => expect(fetch).toHaveBeenCalled());
-    await new Promise((r) => setTimeout(r, 50));
-    expect(off.result.current).toBe(false);
-    off.unmount();
-
-    reportQuestions = true;
-    permissions = ["tenant:read"];
-    const noPerm = renderHook(() => useAskAvailable(), { wrapper });
-    await new Promise((r) => setTimeout(r, 50));
-    expect(noPerm.result.current).toBe(false);
+    for (const [feature, perms] of [
+      [false, ["trade:read"]],
+      [true, ["tenant:read"]],
+    ] as const) {
+      vi.mocked(fetch).mockClear();
+      reportQuestions = feature;
+      permissions = [...perms];
+      const hook = renderHook(() => useAskAvailable(), { wrapper });
+      await settled();
+      expect(hook.result.current).toBe(false);
+      hook.unmount();
+    }
   });
 
   it("ac4_409_shows_ai_off", async () => {
@@ -205,5 +214,11 @@ describe("ask in words dialog (#55)", () => {
     const alert = await screen.findByRole("alert");
     expect(alert).not.toHaveTextContent("AI is off for this workspace");
     expect(alert.textContent?.length).toBeGreaterThan(0);
+    askResponse = () => json({ type: "about:blank", title: "Validation failed", status: 422, detail: "Check the highlighted fields." }, 422);
+    fireEvent.change(box, { target: { value: "abcd" } });
+    fireEvent.click(button);
+    const alert422 = await screen.findByRole("alert");
+    expect(alert422).not.toHaveTextContent("AI is off for this workspace");
+    expect(alert422.textContent?.length).toBeGreaterThan(0);
   });
 });

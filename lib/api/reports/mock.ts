@@ -139,6 +139,7 @@ const FIELD_TEXT: Record<string, string> = {
   groupByInvalid: "This report can't be grouped that way",
   groupByRequired: "Choose what to chart by",
   nameTaken: "There's already a dashboard with this name",
+  questionTooShort: "Ask in at least 3 characters",
 };
 
 /** 422 with one issue per field, `loc` like the backend's (["body", "recipients", 0, "email"]). */
@@ -453,7 +454,7 @@ export const reportsMockApi: ReportsApi = {
 
   async ask(question) {
     if (!session().askAi) throw mockError(409, "Questions answered as reports is off for this workspace.", { code: "ai_feature_disabled", feature: "report_questions" }, "AI is off");
-    if (question.trim().length < 3) throw validation({ question: "nameRequired" });
+    if (question.trim().length < 3) throw validation({ question: "questionTooShort" });
     const s = session();
     const read = interpretQuestion(question, { now: Date.now(), timeZone: s.timeZone, fiscalStartMonth: s.fiscalStartMonth });
     if (read.confidence < 0.5)

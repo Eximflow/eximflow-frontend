@@ -17,6 +17,7 @@ import { Textarea } from "@/components/ui/text-input";
 import { Skeleton } from "@/components/ui/primitives";
 import { ApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
+import { useLocale } from "@/lib/i18n";
 import { useAiFeature } from "@/lib/api/me";
 import { usePermission } from "@/lib/permissions";
 import {
@@ -106,6 +107,7 @@ export function AskReportDialog({
   const ask = useAskReport();
   const catalogue = useReportCatalogue();
   const router = useRouter();
+  const locale = useLocale();
   const errorText = useErrorText();
   const [question, setQuestion] = useState("");
   const result = ask.data;
@@ -122,6 +124,8 @@ export function AskReportDialog({
   const droppedLabel = (key: string) => {
     if (key === "group_by") return tl("viewer.groupBy");
     if (key === "sort") return tl("viewer.sort");
+    if (key === "q") return tl("viewer.search");
+    if (key === "rate_source") return tl("viewer.rateSource");
     return entry?.filters.find((f) => f.key === key)?.label ?? key;
   };
   return (
@@ -142,6 +146,7 @@ export function AskReportDialog({
           {answeredKey && result ? (
             <Button
               variant="primary"
+              disabled={!entry && catalogue.isPending}
               onClick={() => {
                 onClose();
                 router.push(askHref(entry, answeredKey, result.query));
@@ -268,9 +273,9 @@ export function AskReportDialog({
               {result.dropped.length > 0 && (
                 <p className="m-0 mt-1 text-[12.5px] text-ink-4">
                   {tl("ai.dropped", {
-                    items: result.dropped
-                      .map((d) => droppedLabel(d.key))
-                      .join(", "),
+                    items: new Intl.ListFormat(locale, {
+                      type: "conjunction",
+                    }).format(result.dropped.map((d) => droppedLabel(d.key))),
                   })}
                 </p>
               )}
