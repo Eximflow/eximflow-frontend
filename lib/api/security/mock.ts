@@ -1,13 +1,23 @@
 import { DAY, fromNow, HOUR, MIN } from "@/lib/api/core/mock";
-import { act, audit, checkIfMatch, fixtureId, invalidField, mockTable, onMockReset, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
+import { act, audit, fixtureId, mockTable, onMockReset, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import type { SecurityApi, SecurityPolicy, SessionInfo } from "./api";
-import { policyErrors } from "./logic";
 
-const policyFixture = (): SecurityPolicy => ({ require_two_factor: false, allowed_sign_in: ["password", "google", "microsoft"], session_timeout_hours: 72, data_region: "in-west-1", members_without_two_factor: 3, version: 2 });
-let policy = policyFixture();
+const SSO_TEXT = "Single sign-on (SAML or OIDC) is set up for your company's email domain by EximFlow support in the sign-in provider; contact support to connect your identity provider.";
+
+let requireTwoFactor = false;
+/** Whether the mock caller's own session has a verified second factor (`session_two_factor`). */
+let sessionTwoFactor = true;
 onMockReset(() => {
-  policy = policyFixture();
+  requireTwoFactor = false;
+  sessionTwoFactor = true;
 });
+
+/** Test and demo setter: the mock caller's session has (or lacks) a second factor. Reset by `resetSetupMocks`. */
+export function setMockSessionTwoFactor(on: boolean): void {
+  sessionTwoFactor = on;
+}
+
+const policy = (): SecurityPolicy => ({ require_two_factor: requireTwoFactor, session_two_factor: sessionTwoFactor, sso: SSO_TEXT });
 
 const sessionsTable = mockTable<SessionInfo>(
   () => [
@@ -19,18 +29,17 @@ const sessionsTable = mockTable<SessionInfo>(
 );
 
 export const securityMock: SecurityApi = {
-  policy: () => respond(policy),
-  savePolicy: (body, ifMatch) =>
+  policy: () => respond(policy()),
+  savePolicy: (body) =>
     act(() => {
-      requirePermission("tenant:manage");
-      checkIfMatch(policy.version, ifMatch);
-      const e = policyErrors(body);
-      const [f] = Object.keys(e);
-      if (f) throw invalidField(f, e[f]);
-      const before = policy;
-      policy = { ...policy, ...body, version: policy.version + 1 };
-      audit({ subject_type: "tenant", subject_id: null, action: "update", summary: body.require_two_factor && !before.require_two_factor ? "Two-step sign-in is now required" : "Security settings updated" });
-      return policy;
+      requirePermission("settings:manage");
+      const next = body.require_two_factor;
+      if (next && !requireTwoFactor && !sessionTwoFactor) throw problem(409, "Set up two-step sign-in on your own account before requiring it for everyone.", { code: "two_factor_enable_first" });
+      if (next !== requireTwoFactor) {
+        requireTwoFactor = next;
+        audit({ subject_type: "tenant", subject_id: null, action: "update", summary: next ? "Two-step sign-in is now required" : "Two-step sign-in is no longer required" });
+      }
+      return policy();
     }),
   sessions: () => respond(sessionsTable.all()),
   revokeSession: (id) =>

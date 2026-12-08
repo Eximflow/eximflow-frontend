@@ -1,20 +1,12 @@
 /**
- * Security (SET-15). API_PLAN §2 says "no API: Clerk's own components" for two-factor and sessions; the
- * workspace-wide policy (require two-step, allowed sign-in methods, session length) has no endpoint yet.
- * These shapes are ours; the http adapter calls the paths we'd expect and is marked `// MOCK:`.
+ * Security (SET-15). The workspace sign-in policy is the backend's `GET/PUT /workspace/security` (ADR 0119 §3–§4):
+ * owners and admins require two-step sign-in for everyone; `sso` is the server's explanatory sentence.
+ * Sessions are Clerk-owned (E03, backend #4); their shapes are ours and only the mock serves them.
  */
-export type SignInMethod = "password" | "email_code" | "google" | "microsoft" | "saml_sso";
+import type { Schema } from "@/lib/api/core/typed";
 
-export interface SecurityPolicy {
-  require_two_factor: boolean;
-  allowed_sign_in: SignInMethod[];
-  session_timeout_hours: number;
-  /** Where the workspace's data lives (`TenantRead.home_cell`), read-only. */
-  data_region: string;
-  /** Members without two-step sign-in, so the owner sees who a "require" would lock out. */
-  members_without_two_factor: number;
-  version: number;
-}
+export type SecurityPolicy = Schema<"SecurityPolicyRead">;
+export type SecurityPolicyUpdate = Schema<"SecurityPolicyUpdate">;
 
 export interface SessionInfo {
   id: string;
@@ -28,7 +20,8 @@ export interface SessionInfo {
 
 export interface SecurityApi {
   policy(): Promise<SecurityPolicy>;
-  savePolicy(body: Pick<SecurityPolicy, "require_two_factor" | "allowed_sign_in" | "session_timeout_hours">, ifMatch: string): Promise<SecurityPolicy>;
+  /** No `If-Match`: the policy has no version. 409 `two_factor_enable_first` when enabling without your own second factor. */
+  savePolicy(body: SecurityPolicyUpdate): Promise<SecurityPolicy>;
   /** My signed-in devices (Clerk sessions). */
   sessions(): Promise<SessionInfo[]>;
   revokeSession(id: string): Promise<void>;
