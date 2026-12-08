@@ -895,7 +895,11 @@
     "hide": "Ocultar",
     "hideEvidence": "Ocultar filas",
     "nothing": "Nada destaca en estas filas.",
-    "question": "Tu pregunta"
+    "question": "Tu pregunta",
+    "unsupported": "Ningún informe responde todavía a esa pregunta.",
+    "closest": "Informe más cercano: {title}",
+    "tryInstead": "Otros informes que puede probar",
+    "dropped": "No aplicado: {items}"
   },
   "chart": {
     "abovePlan": "Mejor que lo presupuestado",

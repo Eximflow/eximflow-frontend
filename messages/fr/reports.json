@@ -895,7 +895,11 @@
     "hide": "Masquer",
     "hideEvidence": "Masquer les lignes",
     "nothing": "Rien ne ressort de ces lignes.",
-    "question": "Votre question"
+    "question": "Votre question",
+    "unsupported": "Aucun rapport ne répond encore à cette question.",
+    "closest": "Rapport le plus proche : {title}",
+    "tryInstead": "Autres rapports à essayer",
+    "dropped": "Non appliqué : {items}"
   },
   "chart": {
     "abovePlan": "Meilleur que le prévisionnel",
