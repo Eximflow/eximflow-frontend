@@ -267,10 +267,21 @@ export function ReportViewer({ reportKey }: { reportKey: ReportKey }) {
   const definition = useReportDefinition(reportKey);
   const ws = useReportWorkspace();
   const homePack = definition.homePack ?? ws.homePack;
+  const entryData = definition.data;
+  const optionLabels = useMemo(() => {
+    const out: Record<string, Record<string, string>> = {};
+    for (const x of [
+      ...(entryData?.columns ?? []),
+      ...(entryData?.filters ?? []),
+    ])
+      if (x.option_labels) out[x.key] = { ...out[x.key], ...x.option_labels };
+    return out;
+  }, [entryData]);
   const labels = useReportLabels(
     reportKey,
     homePack,
-    definition.data?.group_by,
+    entryData?.group_by,
+    optionLabels,
   );
   useBreadcrumb(labels.title(reportKey));
 
@@ -404,6 +415,17 @@ function ReportScreen({
   );
   const report = useReport(def.key, query);
   const first = report.first ?? null;
+  // The server sends subtotals only for the groups on each page: collect them from every loaded page.
+  const mergedGroups = useMemo(() => {
+    const seen = new Map<string, ReportResult["groups"][number]>();
+    for (const p of report.pages)
+      for (const g of p.groups) if (!seen.has(g.key)) seen.set(g.key, g);
+    return [...seen.values()];
+  }, [report.pages]);
+  const tableResult = useMemo(
+    () => (first ? { ...first, groups: mergedGroups } : null),
+    [first, mergedGroups],
+  );
   const facets = useReportFacetRows(def.key);
   const options = useCallback(
     (key: string) => facetOptions(def, key, facets.data?.rows ?? [], labels),
@@ -711,6 +733,20 @@ function ReportScreen({
             {tl("catalogue.hiddenColumns", { count: hidden.length })}
           </p>
         )}
+        {first?.notes && first.notes.length > 0 && (
+          <div
+            role="note"
+            aria-label={tl("viewer.notes")}
+            className="m-0 flex items-start gap-2 rounded-control border border-line bg-subtle px-3 py-2 text-[13px] text-ink-3"
+          >
+            <IconInfo size={15} className="mt-0.5 shrink-0 text-ink-4" />
+            <ul className="m-0 list-none space-y-1 p-0 break-words">
+              {first.notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
+        )}
         {first && first.missing_rates.length > 0 && (
           <p
             role="status"
@@ -871,7 +907,7 @@ function ReportScreen({
                   >
                     <ReportTable
                       reportKey={def.key}
-                      result={first}
+                      result={tableResult ?? first}
                       rows={report.items}
                       columns={columns}
                       labels={labels}

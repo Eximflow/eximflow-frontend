@@ -508,6 +508,8 @@
     "subtotal": "Sous-total",
     "other": "Autre",
     "baseNote": "Montants en devise de référence aux taux {source} du {date}",
+    "notes": "Notes sur ces chiffres",
+    "chartPartial": "Le graphique couvre les {count} premières lignes. Affinez les filtres pour tout voir.",
     "missingRates": "Aucun taux de change pour {currencies}. Ces montants sont exclus des totaux en devise de référence.",
     "hiddenForRole": "Masqué pour votre rôle",
     "loadMore": "Afficher plus de lignes",
