@@ -20,7 +20,7 @@ You build ONE GitHub issue (written to `docs/agents/TICKET_STANDARD.md`). The is
 
 ## The API contract
 
-- Types come from `lib/api/schema.d.ts`, generated from the backend's `openapi.json`. To regenerate (only if the ticket says so): `OPENAPI_URL=/Users/kushaldulani/Documents/projects/nt/eximflow/eximflow-wt/dev-contract/openapi.json pnpm api:types` (the backend `dev` contract, refreshed by the orchestrator).
+- Types come from `lib/api/schema.d.ts` and `lib/api/operations.gen.ts`, generated from the committed backend contract `contracts/openapi.json` (FE #138). To update it (only if the ticket says so): `pnpm contract:sync /Users/kushaldulani/Documents/projects/nt/eximflow/eximflow-wt/dev-contract/openapi.json`, then bump the operation count in `tests/unit/api/ops.test.ts`. CI runs `pnpm api:check`: never hand-edit the generated files.
 - Never call an endpoint that isn't in `schema.d.ts` without a `// MOCK: <METHOD path> not in openapi.json` marker, and only if the ticket says so. Mock → real: the http adapter calls the generated operation, the marker goes, the mock returns the same typed shape, both modes work.
 - Production builds run `NEXT_PUBLIC_API_MODE=http`. Every screen must render its loading, empty, error and no-access states against the real API.
 
