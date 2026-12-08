@@ -7,9 +7,10 @@ import { cn } from "@/lib/cn";
 import { isApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Banner, GridSkeleton } from "@/components/patterns";
-import { Button, EmptyState, IconButton, IconClose, IconPlus, MoneyText, NumberInput, Select, TextInput, useToast } from "@/components/ui";
-import { CostingError, INCOTERM_CODES, LADDER, calculateCosting, type CostBasis, type CostElementCode, type CostSheet, type IncotermCode, type Quotation } from "@/lib/api/sales";
-import { useCostSheet, useSaveCostSheet } from "@/lib/api/quotations";
+import { Button, EmptyState, IconButton, IconClose, IconPlus, MoneyText, NumberInput, Segmented, Select, Skeleton, TextInput, useToast } from "@/components/ui";
+import { CostingError, INCOTERM_CODES, LADDER, calculateCosting, type CostBasis, type CostElementCode, type CostingResult, type CostSheet, type CostSheetPut, type IncotermCode, type Quotation } from "@/lib/api/sales";
+import { useCostSheet, useQuotationIncentiveRates, useSaveCostSheet } from "@/lib/api/quotations";
+import { IncentiveRatesPanel } from "./incentive-rates-panel";
 import { useSalesT, useSalesTx, ScrollX } from "../shared";
 
 const CODES: CostElementCode[] = ["packing", "inland_origin", "export_clearance", "origin_terminal", "main_freight", "insurance", "destination_terminal", "inland_destination", "unloading", "import_clearance", "duties_taxes", "finance", "commission", "bank_charges", "other"];
@@ -41,11 +42,17 @@ interface FxState {
   quote: string;
   rate: string;
 }
+type IncentiveSource = "manual" | "pack";
+interface IncentiveState {
+  source: IncentiveSource;
+  rate_pct: string;
+  confirm_unverified: boolean;
+}
 interface SheetState {
   lines: LineState[];
   elements: ElementState[];
   fx: FxState[];
-  incentives: Record<string, string>;
+  incentives: Record<string, IncentiveState>;
   margin_pct: string;
   target_incoterm: string;
 }
@@ -59,7 +66,8 @@ function fromSheet(c: CostSheet): SheetState {
     lines: c.lines.map((l) => ({ quotation_line_id: l.quotation_line_id, line_no: l.line_no, description: l.description, quantity: l.quantity, unit: l.unit, unit_cost: l.unit_cost === "0" ? "" : l.unit_cost, cost_currency: l.cost_currency ?? "", packing_cost: l.packing_cost === "0" ? "" : l.packing_cost, target_unit_price: l.target_unit_price ?? "" })),
     elements: (c.elements as Record<string, unknown>[]).map((e) => ({ key: key(), code: e.code as CostElementCode, basis: e.basis as CostBasis, amount: s(e.amount), rate_pct: s(e.rate_pct), cover_pct: s(e.cover_pct), currency: s(e.currency), line: s(e.line) })),
     fx: (c.fx_rates as Record<string, unknown>[]).map((f) => ({ key: key(), base: s(f.base), quote: s(f.quote), rate: s(f.rate) })),
-    incentives: Object.fromEntries((c.incentives as Record<string, unknown>[]).map((i) => [s(i.code), s(i.rate_pct)])),
+    // A sheet saved before ADR 0138 has no source: that is a typed rate.
+    incentives: Object.fromEntries((c.incentives as Record<string, unknown>[]).map((i) => [s(i.code), { source: i.source === "pack" ? "pack" : "manual", rate_pct: s(i.rate_pct), confirm_unverified: i.confirm_unverified === true } satisfies IncentiveState])),
     margin_pct: c.margin_pct ?? "",
     target_incoterm: c.target_incoterm ?? "",
   };
@@ -73,12 +81,23 @@ function toPut(st: SheetState, apply: boolean) {
     lines: st.lines.map((l) => ({ quotation_line_id: l.quotation_line_id, unit_cost: l.unit_cost || "0", cost_currency: orNull(l.cost_currency), packing_cost: l.packing_cost || "0", target_unit_price: orNull(l.target_unit_price) })),
     elements: st.elements.map((e) => ({ code: e.code, basis: e.basis, amount: e.basis === "percent" ? null : orNull(e.amount), rate_pct: e.basis === "percent" ? orNull(e.rate_pct) : null, cover_pct: e.basis === "percent" && e.code === "insurance" ? orNull(e.cover_pct) : null, currency: orNull(e.currency), line: e.line ? Number(e.line) : null })),
     fx_rates: st.fx.filter((f) => f.base && f.quote && f.rate).map((f) => ({ base: f.base.toUpperCase(), quote: f.quote.toUpperCase(), rate: f.rate })),
-    incentives: Object.entries(st.incentives)
-      .filter(([, r]) => r.trim())
-      .map(([code, rate_pct]) => ({ code, rate_pct, source: "manual" as const, confirm_unverified: false })),
+    incentives: Object.entries(st.incentives).flatMap(([code, i]): CostSheetPut["incentives"] & object => {
+      // A pack entry never carries a rate (the server refuses both); a blank typed rate is left out.
+      if (i.source === "pack") return [{ code, source: "pack", confirm_unverified: i.confirm_unverified }];
+      return i.rate_pct.trim() ? [{ code, rate_pct: i.rate_pct, source: "manual", confirm_unverified: false }] : [];
+    }),
     margin_pct: orNull(st.margin_pct),
     target_incoterm: (orNull(st.target_incoterm) as IncotermCode | null) ?? null,
   };
+}
+
+/** The typed rates only: the client port can't price per-line, capped pack rates (see the ladder in the editor). */
+const manualRates = (st: SheetState) => Object.entries(st.incentives).filter(([, i]) => i.source === "manual" && i.rate_pct.trim());
+
+interface ClientOutcome {
+  result: CostingResult | null;
+  error: string | null;
+  hint?: string;
 }
 
 export function CostSheetTab({ q, canEdit }: { q: Quotation; canEdit: boolean }) {
@@ -100,9 +119,13 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
   const [error, setError] = useState<string | null>(null);
   const currency = sheet.currency;
   const programs = sheet.available_incentives;
+  const packRates = useQuotationIncentiveRates(q.id, { enabled: programs.length > 0 });
+  const stored = useMemo(() => fromSheet(sheet), [sheet]);
+  const onPack = Object.values(st.incentives).some((i) => i.source === "pack");
+  const unchanged = useMemo(() => JSON.stringify(toPut(st, false)) === JSON.stringify(toPut(stored, false)), [st, stored]);
 
-  const outcome = useMemo(() => {
-    if (!st.lines.length) return { result: null, error: null } as { result: null; error: null; hint?: string };
+  const clientOutcome = useMemo(() => {
+    if (!st.lines.length) return { result: null, error: null } as ClientOutcome;
     try {
       const out = calculateCosting({
         currency,
@@ -112,9 +135,7 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
         lines: st.lines.map((l) => ({ quantity: l.quantity, unit: l.unit, unit_cost: l.unit_cost || "0", packing_cost: l.packing_cost || "0", cost_currency: orNull(l.cost_currency), target_unit_price: orNull(l.target_unit_price), ref: String(l.line_no) })),
         elements: toPut(st, false).elements,
         fx_rates: toPut(st, false).fx_rates,
-        incentives: Object.entries(st.incentives)
-          .filter(([, r]) => r.trim())
-          .map(([code, rate_pct]) => ({ code, name: programs.find((p) => p.code === code)?.name ?? code, rate_pct })),
+        incentives: manualRates(st).map(([code, i]) => ({ code, name: programs.find((p) => p.code === code)?.name ?? code, rate_pct: i.rate_pct })),
       });
       return { result: out.read, error: null };
     } catch (err) {
@@ -122,8 +143,13 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
       return { result: null, error: err instanceof CostingError ? err.message : String(err) };
     }
   }, [st, currency, q.incoterm, programs]);
+  // With a pack programme the ladder shows the server's figures while nothing has changed since load; after an edit it
+  // falls back to the typed programmes only (D3), and says so.
+  const showSaved = onPack && unchanged && !!sheet.result;
+  const outcome: ClientOutcome = showSaved ? { result: sheet.result as CostingResult, error: null } : clientOutcome;
 
   const editable = canEdit;
+  const packLines = st.lines.map((l) => ({ line_no: l.line_no, description: l.description, product_id: q.lines.find((x) => x.id === l.quotation_line_id)?.product_id ?? null }));
   const setLine = (i: number, patch: Partial<LineState>) => setSt((x) => ({ ...x, lines: x.lines.map((l, n) => (n === i ? { ...l, ...patch } : l)) }));
   const setEl = (k: string, patch: Partial<ElementState>) => setSt((x) => ({ ...x, elements: x.elements.map((e) => (e.key === k ? { ...e, ...patch } : e)) }));
   const used = new Set(st.elements.map((e) => e.code));
@@ -226,16 +252,98 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
                   {editable && <IconButton label={t("costing.removeRate")} icon={<IconClose size={14} />} onClick={() => setSt((x) => ({ ...x, fx: x.fx.filter((y) => y.key !== f.key) }))} />}
                 </div>
               ))}
-              {programs.length > 0 && (
-                <div className="flex flex-col gap-2 border-t border-line-soft pt-3">
-                  <h3 className="m-0 text-[13px] font-semibold">{t("costing.incentives")}</h3>
-                  {programs.map((p) => (
-                    <NumberInput key={p.code} label={p.name} value={st.incentives[p.code] ?? ""} onChange={(v) => setSt((x) => ({ ...x, incentives: { ...x.incentives, [p.code]: v } }))} scale={4} min="0" suffix="%" disabled={!editable} />
-                  ))}
-                </div>
-              )}
             </div>
           </section>
+
+          {programs.length > 0 && (
+            <section aria-labelledby="incentives" className="rounded-card border border-hairline bg-panel" data-testid="incentives">
+              <header className="border-b border-line-soft px-4 py-2.5 md:px-5">
+                <h2 id="incentives" className="m-0 text-[14px] font-semibold">
+                  {t("costing.incentives")}
+                </h2>
+              </header>
+              {packRates.isError && (
+                <p role="alert" className="m-4 mb-0 rounded-control bg-warn-tint px-3 py-2 text-[13px] text-warn-ink md:mx-5">
+                  {t("costing.pack.loadFailed")}
+                </p>
+              )}
+              <ul className="m-0 flex list-none flex-col divide-y divide-line-soft p-0">
+                {programs.map((p) => {
+                  const entry = st.incentives[p.code] ?? { source: "manual", rate_pct: "", confirm_unverified: false };
+                  const set = (patch: Partial<IncentiveState>) => setSt((x) => ({ ...x, incentives: { ...x.incentives, [p.code]: { ...(x.incentives[p.code] ?? entry), ...patch } } }));
+                  const preview = packRates.data;
+                  const offered = !!preview?.programmes.some((x) => x.code === p.code);
+                  const onPackNow = entry.source === "pack";
+                  const gone = onPackNow && !!preview && !offered;
+                  const storedPack = stored.incentives[p.code]?.source === "pack" && stored.incentives[p.code].confirm_unverified;
+                  const rateInput = (
+                    <NumberInput
+                      label={p.name}
+                      value={entry.rate_pct}
+                      // Typing a rate on a programme the pack can't serve (or whose rates failed to load) means a typed rate.
+                      onChange={(v) => set({ rate_pct: v, source: "manual", confirm_unverified: false })}
+                      scale={4}
+                      min="0"
+                      suffix="%"
+                      disabled={!editable}
+                    />
+                  );
+                  return (
+                    <li key={p.code} className="flex flex-col gap-2.5 px-4 py-3 md:px-5">
+                      {offered && preview ? (
+                        <>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[13px] font-medium">{p.name}</span>
+                            {editable ? (
+                              <Segmented
+                                label={t("costing.pack.howLabel", { programme: p.name })}
+                                value={entry.source}
+                                onChange={(k) => set({ source: k, confirm_unverified: false })}
+                                items={[
+                                  { key: "manual", label: t("costing.pack.manual") },
+                                  { key: "pack", label: t("costing.pack.pack") },
+                                ]}
+                              />
+                            ) : (
+                              <span className="text-[12.5px] text-ink-3">{t(entry.source === "pack" ? "costing.pack.pack" : "costing.pack.manual")}</span>
+                            )}
+                          </div>
+                          {onPackNow ? (
+                            <IncentiveRatesPanel
+                              programme={p}
+                              preview={preview}
+                              savedRates={sheet.result?.incentive_rates}
+                              confirm={entry.confirm_unverified}
+                              savedConfirm={!!storedPack}
+                              canEdit={editable}
+                              lines={packLines}
+                              onConfirm={(c) => set({ confirm_unverified: c })}
+                            />
+                          ) : (
+                            rateInput
+                          )}
+                        </>
+                      ) : onPackNow && packRates.isLoading ? (
+                        <div className="flex flex-col gap-2" data-testid="pack-rates-loading">
+                          <span className="text-[13px] font-medium">{p.name}</span>
+                          <Skeleton className="h-16 w-full" />
+                        </div>
+                      ) : (
+                        <>
+                          {gone && (
+                            <p role="alert" className="m-0 text-[12.5px] text-warn-ink">
+                              {t("costing.pack.noLongerInPack", { programme: p.name })}
+                            </p>
+                          )}
+                          {rateInput}
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
         </div>
 
         <section aria-labelledby="ladder" className="h-fit rounded-card border border-hairline bg-panel 2xl:sticky 2xl:top-[72px]">
@@ -245,6 +353,7 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
             </h2>
             <span className="text-[12px] text-ink-4">{t("costing.ladderHint", { currency })}</span>
           </header>
+          {onPack && !showSaved && <p className="m-0 border-b border-line-soft px-4 py-2 text-[12.5px] text-ink-3 md:px-5">{t("costing.pack.ladderPending")}</p>}
           {outcome.error ? (
             <p role="alert" className="m-4 rounded-control bg-block-tint px-3 py-2 text-[13px] text-block-ink md:m-5">
               {outcome.error}

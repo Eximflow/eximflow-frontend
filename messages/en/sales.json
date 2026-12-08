@@ -753,6 +753,37 @@
       "per_lot": "Per lot",
       "per_unit": "Per unit",
       "percent": "Percent"
+    },
+    "pack": {
+      "howLabel": "Rate for {programme}",
+      "manual": "Type a rate",
+      "pack": "Rate from your country pack",
+      "asOf": "Rates in force on {date} for goods to {country}",
+      "asOfNoDestination": "Rates in force on {date}. The buyer has no country, so only rates without a destination limit apply.",
+      "loadFailed": "Your country pack's rates couldn't load. You can still type a rate.",
+      "noLongerInPack": "Your country pack no longer has rates for {programme}. Type a rate instead.",
+      "matched": "matches {prefix}",
+      "fromHs": "HS code: no national export code on the product",
+      "notified": "notified {rate}%",
+      "cap": "Cap {amount} {currency} per {unit}",
+      "inForce": "In force {from} to {to}",
+      "inForceOpen": "In force from {from}",
+      "sources": "Sources",
+      "addCode": "Add the export code",
+      "status": {
+        "applied": "Applied",
+        "unverified": "Not applied: the rate hasn't been checked against its source yet",
+        "no_code": "No export code on this product for your country",
+        "no_rate": "No rate in force for this code, date and destination",
+        "cap_unit": "Not applied: the cap is per a unit this line can't be converted to",
+        "fx_missing": "Not applied: no exchange rate for the cap's currency"
+      },
+      "unverifiedBanner": "Rates on {n} line(s) haven't been checked against their source yet, so they aren't counted. Check the sources, then use them if they're right.",
+      "useAnyway": "Use the unchecked rates anyway",
+      "undoConfirm": "Don't use them",
+      "confirmedPending": "You confirmed this rate. It counts when you save the cost sheet.",
+      "confirmedSaved": "Applied: you confirmed this rate",
+      "ladderPending": "Rates from your country pack are added to \"With incentives\" when you save the cost sheet."
     }
   },
   "marginDialog": {
