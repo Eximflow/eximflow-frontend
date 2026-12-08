@@ -33,7 +33,8 @@ export function TemplatesScreen() {
   const templates = useTemplates(null, { limit: 200 });
   const builtins = useBuiltinTemplates();
   const [showArchived, setShowArchived] = useState(false);
-  const archived = useArchivedTemplates(showArchived);
+  const canSeeArchived = usePermission("records:archived");
+  const archived = useArchivedTemplates(showArchived && canSeeArchived);
 
   const rows = useMemo<Row[]>(
     () =>
@@ -62,7 +63,7 @@ export function TemplatesScreen() {
 
   return (
     <div data-screen="TPL-01">
-      <PageHeader title={t("templates.title")} crumbs={[{ label: t("templates.settings"), href: "/settings" }, { label: t("templates.title") }]} meta={t("templates.meta")} actions={<Switch size="sm" checked={showArchived} onChange={setShowArchived} label={t("templates.showArchived")} />} />
+      <PageHeader title={t("templates.title")} crumbs={[{ label: t("templates.settings"), href: "/settings" }, { label: t("templates.title") }]} meta={t("templates.meta")} actions={canSeeArchived ? <Switch size="sm" checked={showArchived} onChange={setShowArchived} label={t("templates.showArchived")} /> : undefined} />
       <PageBody>
         {templates.query.error ? (
           <ErrorPanel error={templates.query.error} onRetry={() => templates.query.refetch()} />
@@ -71,7 +72,7 @@ export function TemplatesScreen() {
         ) : (
           <DataTable label={t("templates.title")} rows={rows} columns={columns} getRowId={(r) => r.type} rowHref={(r) => `/settings/templates/${r.type}`} sorting="client" fill={false} persistKey="templates" />
         )}
-        {showArchived && <ArchivedTemplates rows={archived.data ?? []} loading={archived.isLoading} error={archived.error} />}
+        {showArchived && canSeeArchived && <ArchivedTemplates rows={archived.data ?? []} loading={archived.isLoading} error={archived.error} />}
         <p className="m-0 max-w-3xl text-[12.5px] leading-[18px] text-ink-4">{t("templates.footnote")}</p>
       </PageBody>
     </div>

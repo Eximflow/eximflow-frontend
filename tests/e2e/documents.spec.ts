@@ -411,6 +411,17 @@ test.describe("TPL-04 template designer", () => {
     await noHorizontalScroll(page);
   });
 
+  test("Show archived is offered to owners and admins only (records:archived)", async ({ page }) => {
+    await open(page, "/settings/templates");
+    await expect(page.getByRole("heading", { level: 1, name: "Document templates" })).toBeVisible({ timeout: 60_000 });
+    await page.getByRole("switch", { name: "Show archived" }).click();
+    await expect(page.getByRole("region", { name: "Archived templates" })).toBeVisible();
+    await cookies(page, { ef_demo_subject: "demo_viewer" });
+    await open(page, "/settings/templates");
+    await expect(page.getByRole("heading", { level: 1, name: "Document templates" })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole("switch", { name: "Show archived" })).toHaveCount(0);
+  });
+
   test("a viewer sees the layout but can't change it", async ({ page }) => {
     await cookies(page, { ef_demo_subject: "demo_viewer" });
     await open(page, "/settings/templates/CI/design");
