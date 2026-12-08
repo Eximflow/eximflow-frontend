@@ -418,7 +418,9 @@ describe("the document check (DOC-09, DOC-13)", () => {
     expect(m).toMatchObject({ shipment_ref: "EXP-0409", rules_source: "starter", as_of: new Date().toISOString().slice(0, 10) });
     expect(m.matrix_sha256.length).toBeGreaterThan(0);
     const sources = m.columns.map((c) => c.source);
-    expect(sources.slice(0, 2)).toEqual(["MASTER", "LC"]);
+    expect(sources.slice(0, 2)).toEqual(["MASTER", "BOOKING"]);
+    expect(sources.indexOf("LC")).toBeGreaterThan(sources.indexOf("CI"));
+    expect(sources.indexOf("EXPORT_DECL")).toBeGreaterThan(sources.indexOf("LC"));
     for (const core of ["CI", "PL", "EXPORT_DECL"]) expect(sources).toContain(core);
     expect(sources.includes("BL") || sources.includes("BL_DRAFT")).toBe(true);
     for (const c of m.columns.filter((x) => x.core && !x.document_id && x.kind !== "letter_of_credit")) expect(typeof c.present).toBe("boolean");

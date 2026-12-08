@@ -160,3 +160,51 @@ describe("DOC-09 consistency screen", () => {
     expect(within(list).queryByText("Export declaration")).toBeNull();
   });
 });
+
+describe("DOC-09 review fixes", () => {
+  const lcRow = (): ConsistencyRead => ({
+    ...VIEW,
+    rows: [
+      {
+        ...VIEW.rows[1],
+        field_key: "goods.description",
+        label: "Goods description",
+        status: "mismatch",
+        severity: "warning",
+        cells: [
+          { source: "MASTER", value: "Resin", status: "ok", flags: [] },
+          { source: "LC", value: "Resin, grade A", status: "ok", flags: [{ rule_key: "lc.goods", rule_name: "Goods as the LC words them", severity: "warning", role: "lc", explanation: "The LC words the goods differently." }] },
+          { source: "BL_DRAFT", value: "Resin", status: "mismatch", severity: "warning", flags: [{ rule_key: "lc.goods", rule_name: "Goods as the LC words them", severity: "warning", role: "subject", explanation: "Goods differ.", discrepancy_id: null, decision: null }] },
+          { source: "EXPORT_DECL", value: null, status: "empty", flags: [] },
+        ],
+      },
+    ],
+    summary: { ...VIEW.summary, fields: 1, mismatched_fields: 1, blocking: 0, warnings: 1 },
+  });
+
+  it("compares with the cell carrying an lc flag when no reference flag exists", async () => {
+    vi.spyOn(documentsApi, "consistency").mockResolvedValue(lcRow());
+    renderScreen();
+    const detail = await screen.findByRole("region", { name: "Goods description across the documents" });
+    expect(within(detail).getByText("Compared with Letter of credit")).toBeInTheDocument();
+  });
+
+  it("shows a decided finding's card and doesn't list it as unrecorded", async () => {
+    const view = lcRow();
+    view.rows[0].cells[2].flags![0].discrepancy_id = "dx";
+    view.rows[0].cells[2].flags![0].decision = "accepted";
+    vi.spyOn(documentsApi, "consistency").mockResolvedValue(view);
+    renderScreen();
+    const detail = await screen.findByRole("region", { name: "Goods description across the documents" });
+    expect(within(detail).queryByText("Run the check to decide it.")).toBeNull();
+  });
+
+  it("selects on arrival the first blocking or warning row of the sorted list, not the first in reading order", async () => {
+    const view = lcRow();
+    view.rows = [...view.rows, VIEW.rows[0]]; // a warning row first in reading order, the blocking consignee row after it
+    vi.spyOn(documentsApi, "consistency").mockResolvedValue(view);
+    renderScreen();
+    expect(await screen.findByRole("region", { name: "Consignee across the documents" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Goods description across the documents" })).toBeNull();
+  });
+});

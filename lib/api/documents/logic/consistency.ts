@@ -223,6 +223,14 @@ export function countOpen(discrepancies: readonly Pick<Discrepancy, "status" | "
 const CORE_SOURCES = ["CI", "PL", "BL", "LC", "EXPORT_DECL"] as const;
 const CORE_SET = new Set<string>([...CORE_SOURCES, "BL_DRAFT"]);
 
+const TRANSPORT_TYPES = ["BL_DRAFT", "BL", "SWB", "AWB", "CMR", "CIM"];
+/** The backend's column order: the records, the booking, invoice, packing list, transport document, LC, export declaration. */
+const COLUMN_ORDER = ["MASTER", "BOOKING", "CI", "PL", ...TRANSPORT_TYPES, "LC", "EXPORT_DECL"];
+const columnRank = (source: string) => {
+  const i = COLUMN_ORDER.indexOf(source.split("#")[0]);
+  return i === -1 ? COLUMN_ORDER.length : i;
+};
+
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function kindOf(source: string): ConsistencyColumn["kind"] {
@@ -273,11 +281,23 @@ export function matrix(shipment: { id: string; ref: string }, rules: readonly Ch
     locked: false,
   }));
   const have = new Set(sources.map((s) => s.source));
+  // The booking column is always there (nothing in the mock states booking values, so its cells are empty).
+  if (!have.has("BOOKING")) columns.push({ source: "BOOKING", kind: "booking", label: "Booking", core: false, present: true, generated: false, locked: false });
   for (const core of CORE_SOURCES) {
     if (have.has(core) || (core === "BL" && have.has("BL_DRAFT"))) continue;
     columns.push({ source: core, kind: kindOf(core), label: capitalise(humanSource(core)), core: true, present: false, generated: false, locked: false });
   }
+  columns.sort((a, b) => columnRank(a.source) - columnRank(b.source) || a.source.localeCompare(b.source));
   const open = discrepancies.filter((d) => d.status === "open");
+  // Decisions people made: by fingerprint first, then rule + field + document; an open one wins over a decided one.
+  const decided = discrepancies.filter((d) => d.status === "open" || d.status === "accepted" || d.status === "dismissed");
+  const byFingerprint = new Map(decided.map((d) => [d.fingerprint, d]));
+  const byRule = new Map<string, Discrepancy>();
+  for (const d of decided) {
+    const k = `${d.rule_key}|${d.field_key}|${d.subject_source}`;
+    if (!byRule.has(k) || d.status === "open") byRule.set(k, d);
+  }
+  const decisionFor = (f: CheckFinding) => byFingerprint.get(f.fingerprint) ?? byRule.get(`${f.rule_key}|${f.field_key}|${f.subject_source}`);
   const findings = evaluate(rules, sources);
   const fields = new Map<string, CheckRuleDef[]>();
   for (const r of applicableRules(rules, sources)) fields.set(r.field_key, [...(fields.get(r.field_key) ?? []), r]);
@@ -296,13 +316,14 @@ export function matrix(shipment: { id: string; ref: string }, rules: readonly Ch
       const flags: ConsistencyFlag[] = mine
         .filter((f) => f.subject_source === c.source)
         .map((f) => {
-          const d = open.find((x) => x.field_key === field && x.subject_source === c.source && x.rule_key === f.rule_key) ?? open.find((x) => x.field_key === field && x.subject_source === c.source);
+          const d = decisionFor(f);
           return { rule_key: f.rule_key, rule_name: f.rule_name, severity: f.severity, role: "subject", explanation: f.explanation, suggested_fix: f.suggested_fix, reference: null, discrepancy_id: d?.id ?? null, decision: d?.status ?? null };
         });
       for (const rule of fieldRules) {
         const f = mine.find((x) => x.rule_key === rule.rule_key);
-        if (f && rule.reference === c.source) flags.push({ rule_key: rule.rule_key, rule_name: rule.rule_name, severity: rule.severity, role: "reference", explanation: f.explanation, suggested_fix: null, reference: null, discrepancy_id: null, decision: null });
+        if (f && rule.reference === c.source) flags.push({ rule_key: rule.rule_key, rule_name: rule.rule_name, severity: rule.severity, role: "reference", explanation: f.explanation, suggested_fix: null, reference: null, discrepancy_id: decisionFor(f)?.id ?? null, decision: decisionFor(f)?.status ?? null });
       }
+      flags.sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || a.rule_key.localeCompare(b.rule_key));
       const subject = flags.filter((f) => f.role === "subject");
       const severity = subject.reduce<Severity | null>((acc, f) => worst(acc, f.severity), null);
       const status: ConsistencyCell["status"] = subject.length && value === null ? "missing" : severity === "blocking" || severity === "warning" ? "mismatch" : severity === "info" ? "info" : value !== null ? "ok" : "empty";

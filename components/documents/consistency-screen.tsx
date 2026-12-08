@@ -35,6 +35,8 @@ const CELL: Record<string, string> = {
 const cellOf = (r: ConsistencyRow, source: string): ConsistencyCell | undefined => r.cells.find((c) => c.source === source);
 const flagsOf = (c: ConsistencyCell | undefined) => c?.flags ?? [];
 const hasMissing = (r: ConsistencyRow) => r.cells.some((c) => c.status === "missing");
+/** Sort order: blocking, warning, info, a missing value, then the rows that agree. */
+const rank = (r: ConsistencyRow) => (r.status === "mismatch" ? (r.severity === "blocking" ? 0 : 1) : r.status === "info" ? 2 : hasMissing(r) ? 3 : 4);
 /** Rows that need a look: a finding, or a value the check expects and doesn't find. */
 const isProblem = (r: ConsistencyRow) => r.status !== "ok" || hasMissing(r);
 
@@ -76,11 +78,10 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyRead }) {
   const ai = useAiCheckShipment(shipmentId);
   const discrepancies = useDiscrepancies({ shipment_id: shipmentId }, { limit: 200 });
   const [filter, setFilter] = useState<Filter>("all");
-  const [selected, setSelected] = useState<string | null>(m.rows.find((r) => r.status === "mismatch")?.field_key ?? null);
+  const [selected, setSelected] = useState<string | null>(() => [...m.rows].sort((a, b) => rank(a) - rank(b)).find((r) => rank(r) <= 1)?.field_key ?? null);
 
   const byId = useMemo(() => new Map(discrepancies.items.map((d) => [d.id, d])), [discrepancies.items]);
   const rows = useMemo(() => {
-    const rank = (r: ConsistencyRow) => (r.status === "mismatch" ? (r.severity === "blocking" ? 0 : 1) : r.status === "info" ? 2 : hasMissing(r) ? 3 : 4);
     const sorted = [...m.rows].sort((a, b) => rank(a) - rank(b));
     return filter === "problems" ? sorted.filter(isProblem) : sorted;
   }, [m.rows, filter]);
@@ -92,7 +93,8 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyRead }) {
   // What the selected row's findings are about: the cell the others are compared with, the recorded decisions, and what no check run has recorded yet.
   const detailOf = (r: ConsistencyRow) => {
     const subjects = r.cells.flatMap((c) => flagsOf(c).filter((f) => f.role === "subject"));
-    const reference = r.cells.find((c) => flagsOf(c).some((f) => f.role === "reference"));
+    // The cell the others are compared with: a `reference` flag, or the `lc` flag the backend puts on a letter-of-credit term row.
+    const reference = r.cells.find((c) => flagsOf(c).some((f) => f.role === "reference")) ?? r.cells.find((c) => flagsOf(c).some((f) => f.role === "lc"));
     return { reference, recorded: [...new Set(subjects.map((f) => f.discrepancy_id).filter((x): x is string => !!x))], unrecorded: subjects.filter((f) => !f.discrepancy_id) };
   };
 

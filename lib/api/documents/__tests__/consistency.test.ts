@@ -124,13 +124,14 @@ describe("matrix (DOC-09)", () => {
     const m = build();
     expect(m.columns.map((c) => [c.source, c.kind, c.present, c.core])).toEqual([
       ["MASTER", "master", true, false],
-      ["LC", "letter_of_credit", true, true],
-      ["BL_DRAFT", "document", true, true],
+      ["BOOKING", "booking", true, false],
       ["CI", "document", false, true],
       ["PL", "document", false, true],
+      ["BL_DRAFT", "document", true, true],
+      ["LC", "letter_of_credit", true, true],
       ["EXPORT_DECL", "customs_declaration", false, true],
     ]);
-    expect(m.columns[2]).toMatchObject({ document_id: "doc-bl", label: "BL draft" });
+    expect(m.columns[4]).toMatchObject({ document_id: "doc-bl", label: "BL draft" });
   });
 
   it("rows per field, one cell per column in column order, with status, flags and the recorded discrepancy", () => {
@@ -142,21 +143,31 @@ describe("matrix (DOC-09)", () => {
     ]);
     for (const r of m.rows) expect(r.cells.map((c) => c.source)).toEqual(m.columns.map((c) => c.source));
     const [consignee, gross, bl] = m.rows;
-    const bld = consignee.cells[2];
+    const bld = consignee.cells[4];
     expect(bld).toMatchObject({ status: "mismatch", value: "Rhein Chemie", evidence_ref: "doc-bl:consignee.text", severity: "blocking" });
     expect(bld.flags).toEqual([expect.objectContaining({ role: "subject", rule_key: "consignee_lc", discrepancy_id: "d1", decision: "open" })]);
-    expect(consignee.cells[1].flags).toEqual([expect.objectContaining({ role: "reference", rule_key: "consignee_lc" })]);
-    expect(consignee.cells[1].status).toBe("ok");
-    expect(consignee.cells[3]).toMatchObject({ status: "empty", value: null });
-    expect(gross.cells[1]).toMatchObject({ status: "empty", value: null, flags: [] });
-    expect(gross.cells[2].status).toBe("ok");
+    expect(consignee.cells[5].flags).toEqual([expect.objectContaining({ role: "reference", rule_key: "consignee_lc", discrepancy_id: "d1", decision: "open" })]);
+    expect(consignee.cells[5].status).toBe("ok");
+    expect(consignee.cells[6]).toMatchObject({ status: "empty", value: null });
+    expect(gross.cells[5]).toMatchObject({ status: "empty", value: null, flags: [] });
+    expect(gross.cells[4].status).toBe("ok");
     // a value the check asks for and the document doesn't state
-    expect(bl.cells[2]).toMatchObject({ status: "missing", value: null, severity: "info" });
+    expect(bl.cells[4]).toMatchObject({ status: "missing", value: null, severity: "info" });
   });
 
   it("summary counts subject findings; unrecorded ones have no discrepancy yet", () => {
     expect(build().summary).toEqual({ fields: 3, mismatched_fields: 1, blocking: 1, warnings: 0, info: 1, unrecorded: 1, open_discrepancies: 1 });
     expect(build([]).summary).toMatchObject({ unrecorded: 2, open_discrepancies: 0 });
+  });
+
+  it("a decided finding keeps its card and isn't unrecorded; an open one wins over a decided one", () => {
+    const accepted = { id: "d2", field_key: "consignee.text", subject_source: "BL_DRAFT", rule_key: "consignee_lc", status: "accepted", fingerprint: "old" } as Discrepancy;
+    const m = build([{ ...accepted, fingerprint: fingerprint("consignee_lc", "consignee.text", "BL_DRAFT") }]);
+    const flag = m.rows[0].cells[4].flags![0];
+    expect(flag).toMatchObject({ discrepancy_id: "d2", decision: "accepted" });
+    expect(m.summary).toMatchObject({ unrecorded: 1, open_discrepancies: 0 });
+    const open = { ...accepted, id: "d3", status: "open", fingerprint: "other" } as Discrepancy;
+    expect(build([accepted, open]).rows[0].cells[4].flags![0]).toMatchObject({ discrepancy_id: "d3", decision: "open" });
   });
 
   it("header facts: starter rules, as-of date, last run and a stable opaque digest", () => {
