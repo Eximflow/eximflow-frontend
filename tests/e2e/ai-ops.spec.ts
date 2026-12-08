@@ -54,6 +54,8 @@ test.describe("Approvals 2.0 (desktop)", () => {
     await expect(detailTitle(page)).toHaveText(first ?? "");
     const allTab = page.getByRole("tab", { name: /^All/ });
     const before = Number((await allTab.textContent())?.replace(/\D/g, ""));
+    // A decides only while focus is in the queue (#181), so focus the selected row first.
+    await queue(page).getByRole("button", { name: first ?? "" }).focus();
     await page.keyboard.press("a");
     await expect(allTab).toHaveText(new RegExp(`${before - 1}$`));
     await expect(queue(page).getByRole("button", { name: first ?? "" })).toHaveCount(0);
