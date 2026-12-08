@@ -124,7 +124,7 @@ export function SignUpScreen() {
       failed.current = true;
       if (err instanceof ApiError && err.code === "idempotency_key_reused") idem.reset();
       else if (!keepsKey(err)) idem.reset();
-      setFailure(failureOf(err));
+      setFailure(createdOrg.current ? { text: t("access.signUp.errors.openFailed") } : failureOf(err));
       if (err instanceof ApiError && err.status === 422 && err.code !== "auth_provider_refused") {
         const fields: Record<string, string> = {};
         for (const [k, msg] of Object.entries(err.fieldErrors)) {

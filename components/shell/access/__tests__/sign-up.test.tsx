@@ -134,7 +134,8 @@ describe("sign-up activation retry (#10 review)", () => {
     renderClerkStep2();
     await fillStep2();
     await submit();
-    expect(await screen.findByRole("alert")).toHaveTextContent("We couldn’t create the workspace. Try again.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your workspace is ready, but we couldn’t open it. Try again.");
+    expect(screen.getByRole("alert")).not.toHaveTextContent("We couldn’t create the workspace");
     expect(nav.router.push).not.toHaveBeenCalled();
     // Even an edit after the failure doesn't make a second workspace.
     fireEvent.change(screen.getByLabelText("Company name"), { target: { value: "Lisboa Trade Lda." } });

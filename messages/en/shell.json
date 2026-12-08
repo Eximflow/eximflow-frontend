@@ -501,7 +501,8 @@
         "tooMany": "Too many attempts. Wait a few minutes and try again.",
         "signedOut": "Your session ended. Sign in again to create the workspace.",
         "fields": "Some details need fixing. Check the fields below.",
-        "generic": "We couldn’t create the workspace. Try again."
+        "generic": "We couldn’t create the workspace. Try again.",
+        "openFailed": "Your workspace is ready, but we couldn’t open it. Try again."
       }
     },
     "invite": {
