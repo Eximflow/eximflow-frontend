@@ -96,6 +96,7 @@ function session() {
     enabledPacks: overrides.enabledPacks ?? (ws.country === "IN" ? MOCK_ENABLED_PACKS : ["EU", "US"]),
     fiscalStartMonth: ws.country === "IN" ? 4 : 1,
     ai: overrides.ai ?? mockAiFeatures().features.find((f) => f.key === "purser")?.enabled ?? true,
+    askAi: overrides.ai ?? mockAiFeatures().features.find((f) => f.key === "report_questions")?.enabled ?? true,
   };
 }
 
@@ -451,10 +452,23 @@ export const reportsMockApi: ReportsApi = {
   },
 
   async ask(question) {
-    if (!session().ai) throw mockError(409, "Purser is off for this workspace.", { code: "ai_feature_disabled", feature: "purser" }, "AI is off");
-    if (!question.trim()) throw validation({ question: "nameRequired" });
+    if (!session().askAi) throw mockError(409, "Questions answered as reports is off for this workspace.", { code: "ai_feature_disabled", feature: "report_questions" }, "AI is off");
+    if (question.trim().length < 3) throw validation({ question: "nameRequired" });
     const s = session();
-    return mockResponse(interpretQuestion(question, { now: Date.now(), timeZone: s.timeZone, fiscalStartMonth: s.fiscalStartMonth }));
+    const read = interpretQuestion(question, { now: Date.now(), timeZone: s.timeZone, fiscalStartMonth: s.fiscalStartMonth });
+    if (read.confidence < 0.5)
+      return mockResponse({
+        ...read,
+        status: "unsupported" as const,
+        report_key: null,
+        title: null,
+        query: { filters: {}, group_by: null, sort: null },
+        confidence: 0,
+        explanation: "No report answers that question. Open the closest report and set its filters yourself.",
+        alternatives: [{ report_key: read.report_key!, title: read.title!, explanation: read.title! }],
+        dropped: [],
+      });
+    return mockResponse(read);
   },
 
   async summary(key, query) {
