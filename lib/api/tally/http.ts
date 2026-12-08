@@ -1,19 +1,22 @@
-import { request } from "@/lib/api/core/http";
-import type { SyncLogEntry, TallyApi, TallyMappings, TallyStatus } from "./api";
+/** Tally over the typed operations (real paths and schema types from openapi.json). */
+import { callOp } from "@/lib/api/core/ops";
+import { etagFor } from "@/lib/api/core/etag";
+import type { Schema } from "@/lib/api/core/typed";
+import type { TallyApi } from "./api";
+
+type RetryBody = Schema<"RetryRequest"> | null;
 
 export const tallyHttp: TallyApi = {
-  // MOCK: GET /integrations/tally not in openapi.json (TLY-01 is C7, API_PLAN §14)
-  status: () => request<TallyStatus>("/integrations/tally"),
-  // MOCK: GET /integrations/tally/mappings not in openapi.json
-  mappings: () => request<TallyMappings>("/integrations/tally/mappings"),
-  // MOCK: PUT /integrations/tally/mappings not in openapi.json
-  saveMappings: (body, ifMatch) => request<TallyMappings>("/integrations/tally/mappings", { method: "PUT", body, ifMatch }),
-  // MOCK: GET /integrations/tally/sync-log not in openapi.json
-  syncLog: (query) => request<{ items: SyncLogEntry[]; next_cursor: string | null }>("/integrations/tally/sync-log", { query }),
-  // MOCK: POST /integrations/tally/sync-log/{id}/retry not in openapi.json
-  retry: (id) => request<SyncLogEntry>(`/integrations/tally/sync-log/${encodeURIComponent(id)}/retry`, { method: "POST" }),
-  // MOCK: POST /integrations/tally/sync not in openapi.json (API_PLAN lists none; "Sync now" needs one)
-  syncNow: () => request<TallyStatus>("/integrations/tally/sync", { method: "POST" }),
-  // MOCK: POST /integrations/tally/bridge-keys not in openapi.json (pairs the bridge that calls /bridge/tally/register)
-  createBridgeKey: () => request<{ key: string; expires_at: string }>("/integrations/tally/bridge-keys", { method: "POST" }),
+  status: () => callOp("get_tally_status"),
+  mappings: () => callOp("get_tally_mappings"),
+  saveMappings: (body, version) => callOp("set_tally_mappings", { body, ifMatch: etagFor(version) }),
+  refreshMasters: () => callOp("refresh_tally_masters"),
+  syncLog: (query = {}) => callOp("list_tally_sync_log", { query }),
+  syncItem: (id) => callOp("get_tally_sync_item", { path: { tally_sync_item_id: id } }),
+  // The generated type requires `body`, but the backend treats a missing body as RetryRequest() (a plain retry).
+  retry: (id, opts) => callOp("retry_tally_sync_item", { path: { tally_sync_item_id: id }, body: (opts?.confirmInTally ? { confirm_in_tally: true } : undefined) as RetryBody }),
+  bridgeKeys: (query = {}) => callOp("list_tally_bridge_keys", { query }),
+  createBridgeKey: (label) => callOp("create_tally_bridge_key", { body: { label } }),
+  rotateBridgeKey: (id, body) => callOp("rotate_tally_bridge_key", { path: { bridge_key_id: id }, body: { overlap_hours: body?.overlap_hours ?? 24, ...(body?.label ? { label: body.label } : {}) } }),
+  revokeBridgeKey: (id) => callOp("revoke_tally_bridge_key", { path: { bridge_key_id: id } }),
 };

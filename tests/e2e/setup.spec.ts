@@ -257,9 +257,11 @@ test.describe("integrations and Tally (SET-13, TLY-01)", () => {
   test("retries a failed Tally voucher and saves the mapping", async ({ page }) => {
     test.skip(isPhone(page));
     await page.goto("/integrations/tally");
-    await page.getByRole("button", { name: "Retry" }).first().click();
-    await toast(page, /Retrying/);
-    await page.getByLabel("Export sales").fill("Export Sales (LUT) 2026");
+    const log = page.getByRole("region", { name: "Sync log" });
+    await log.getByRole("button", { name: "Retry" }).first().click();
+    await toast(page, /Queued again/);
+    await expect(page.getByRole("button", { name: /Sync now/ })).toHaveCount(0);
+    await page.getByLabel("Customer ledger name").fill("{display_name}");
     await page.getByRole("button", { name: "Save mapping" }).click();
     await toast(page, /Mapping saved/);
   });

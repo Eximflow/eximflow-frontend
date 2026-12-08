@@ -8,11 +8,18 @@ import { registerSetupDomains } from "@/lib/api/setup";
 const MINE = ["ONB-", "SET-", "IMX-", "TLY-", "FX-01", "AI-08"];
 
 /** Owned elsewhere: /me and AI switches (F0 core). */
-const OWNED_ELSEWHERE: readonly OperationId[] = ["me", "list_ai_features", "set_ai_feature"];
+const OWNED_ELSEWHERE: readonly OperationId[] = [
+  "me",
+  "list_ai_features",
+  "set_ai_feature",
+  // called by the Windows Tally bridge, never by the web app
+  "register_tally_bridge",
+  "lease_tally_jobs",
+  "report_tally_job",
+];
 
 const ROLES = "kushalninjatech/eximflow-frontend#18";
 const LOCATIONS = "kushalninjatech/eximflow-frontend#17";
-const TALLY = "kushalninjatech/eximflow-frontend#23";
 const SECURITY = "kushalninjatech/eximflow-frontend#24";
 const DRIVES = "kushalninjatech/eximflow-frontend#151";
 const RESIDENCY = "kushalninjatech/eximflow-frontend#36";
@@ -36,21 +43,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   create_location: LOCATIONS,
   update_location: LOCATIONS,
   delete_location: LOCATIONS,
-  // TLY-01 Tally (the screen and the desktop bridge's calls)
-  get_tally_status: TALLY,
-  get_tally_mappings: TALLY,
-  set_tally_mappings: TALLY,
-  list_tally_sync_log: TALLY,
-  get_tally_sync_item: TALLY,
-  retry_tally_sync_item: TALLY,
-  refresh_tally_masters: TALLY,
-  list_tally_bridge_keys: TALLY,
-  create_tally_bridge_key: TALLY,
-  rotate_tally_bridge_key: TALLY,
-  revoke_tally_bridge_key: TALLY,
-  register_tally_bridge: TALLY,
-  lease_tally_jobs: TALLY,
-  report_tally_job: TALLY,
   // SET-15 workspace sign-in policy
   get_workspace_security: SECURITY,
   update_workspace_security: SECURITY,

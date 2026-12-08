@@ -1,4 +1,4 @@
-/** Tally (TLY-01, at /integrations/tally): every endpoint is `// MOCK:` until backend wave B3A ships it. */
+/** Tally (TLY-01, at /integrations/tally): the 11 web-facing operations on the typed client, mocked per operation. */
 import { byMode } from "@/lib/api/setup/adapter";
 import { tallyHttp } from "./http";
 import { tallyMock } from "./mock";
