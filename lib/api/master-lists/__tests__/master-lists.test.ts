@@ -66,3 +66,11 @@ describe("master lists mock", () => {
     expect((await fails(m.list("units", { include_archived: true }))).status).toBe(403);
   });
 });
+
+describe("master list kinds", () => {
+  it("stores the server's singular kind", async () => {
+    expect((await m.create("units", { code: "BG50", name: "Bag of 50 kg", unit_kind: "weight", base_code: "KGM", factor_to_base: "50" })).kind).toBe("unit");
+    expect((await m.create("package_types", { code: "PL2", name: "Pallet" })).kind).toBe("package_type");
+    expect((await m.create("ports", { code: "INZAB", name: "Siding", country_code: "IN", place_kind: "icd" })).kind).toBe("place");
+  });
+});

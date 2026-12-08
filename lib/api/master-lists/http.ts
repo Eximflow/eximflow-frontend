@@ -1,21 +1,26 @@
-import { request } from "@/lib/api/core/http";
+import { api } from "@/lib/api/core/typed";
 import type { MasterEntry, MasterListsApi } from "./api";
 
-type Page = { items: MasterEntry[]; next_cursor: string | null };
-const base = (kind: string) => `/master-lists/${encodeURIComponent(kind)}`;
+/** Most pages one list follows; a workspace's own codes fit in one or two. */
+const MAX_PAGES = 20;
 
-/** Custom list entries (SET-10, P1). The standard lists are the typed `/reference/*` operations in `lib/api/reference`. */
+/** Custom list entries (SET-10) on the typed client. The standard lists are the `/reference/*` operations in `lib/api/reference`. */
 export const masterListsHttp: MasterListsApi = {
-  // MOCK: GET /master-lists/{kind} not in openapi.json (SET-10 is P1, API_PLAN §2)
-  list: (kind, query) => request<Page>(base(kind), { query: { ...query, limit: 200 } }),
-  // MOCK: POST /master-lists/{kind} not in openapi.json
-  create: (kind, body, opts) => request<MasterEntry>(base(kind), { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /master-lists/{kind}/{id} not in openapi.json
-  update: (kind, id, body, ifMatch) => request<MasterEntry>(`${base(kind)}/${encodeURIComponent(id)}`, { method: "PATCH", body, ifMatch }),
-  // MOCK: DELETE /master-lists/{kind}/{id} not in openapi.json
-  archive: async (kind, id, ifMatch) => {
-    await request<void>(`${base(kind)}/${encodeURIComponent(id)}`, { method: "DELETE", ifMatch });
+  async list(kind, query = {}) {
+    const items: MasterEntry[] = [];
+    let cursor: string | undefined;
+    for (let page = 0; page < MAX_PAGES; page++) {
+      const res = await api.get("/master-lists/{kind}", { path: { kind }, query: { ...(query.include_archived ? { include_archived: true } : {}), limit: 200, ...(cursor ? { cursor } : {}) } });
+      items.push(...res.items);
+      if (!res.next_cursor) return { items, next_cursor: null };
+      cursor = res.next_cursor;
+    }
+    return { items, next_cursor: cursor ?? null };
   },
-  // MOCK: POST /master-lists/{kind}/{id}/restore not in openapi.json
-  restore: (kind, id) => request<MasterEntry>(`${base(kind)}/${encodeURIComponent(id)}/restore`, { method: "POST" }),
+  create: (kind, body, opts) => api.post("/master-lists/{kind}", { path: { kind }, body, idempotencyKey: opts?.idempotencyKey }),
+  update: (kind, entry_id, body, ifMatch) => api.patch("/master-lists/{kind}/{entry_id}", { path: { kind, entry_id }, body, ifMatch }),
+  archive: async (kind, entry_id, ifMatch) => {
+    await api.delete("/master-lists/{kind}/{entry_id}", { path: { kind, entry_id }, ifMatch });
+  },
+  restore: (kind, entry_id) => api.post("/master-lists/{kind}/{entry_id}/restore", { path: { kind, entry_id } }),
 };

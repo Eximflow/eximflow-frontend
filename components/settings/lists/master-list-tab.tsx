@@ -2,7 +2,7 @@
 
 // SET-10 Master lists: the workspace's own units, package types and places, beside the standard lists they extend.
 import { useDeferredValue, useMemo, useState } from "react";
-import { masterEntryProblems, matchesEntry, normaliseCode, packageSize, packageVolumeM3, PLACE_KINDS, trimZeros, unitEquation, UNIT_KINDS, type MasterEntry, type MasterEntryInput, type MasterListKind, type PlaceKind, type UnitKind } from "@/lib/api/master-lists";
+import { codeConflictMessage, masterEntryProblems, matchesEntry, normaliseCode, packageSize, packageVolumeM3, PLACE_KINDS, trimZeros, unitEquation, UNIT_KINDS, type MasterEntry, type MasterEntryInput, type MasterListKind, type PlaceKind, type UnitKind } from "@/lib/api/master-lists";
 import { useArchiveMasterEntry, useCreateMasterEntry, useMasterList, useRestoreMasterEntry, useUpdateMasterEntry } from "@/lib/api/master-lists/hooks";
 import { matchesQuery, usePackageTypes, usePortSearch, useUnits, type PackageTypeRead, type PortRead, type UnitRead } from "@/lib/api/reference";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
@@ -282,8 +282,14 @@ function EntryDrawer({ kind, editing, onClose }: { kind: MasterListKind; editing
       initial={initial}
       onSave={async (v) => {
         const body = toInput(v);
-        if (r) await update.mutateAsync({ entry: r, patch: body });
-        else await create.mutateAsync(body);
+        try {
+          if (r) await update.mutateAsync({ entry: r, patch: body });
+          else await create.mutateAsync(body);
+        } catch (err) {
+          const text = codeConflictMessage(err, tx("lists.master.problems.code_standard"));
+          if (text) throwIfErrors({ code: text });
+          throw err;
+        }
       }}
     />
   );
