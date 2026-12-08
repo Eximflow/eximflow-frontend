@@ -272,7 +272,6 @@ test.describe("Desks and case view", () => {
 test.describe("Next steps on records", () => {
   test("shows on a shipment, an invoice and an enquiry", async ({ page }) => {
     await page.goto("/shipments/EXP-0418");
-    if (isPhone(page)) await page.getByRole("tab", { name: "Plan" }).click();
     await expect(page.locator("[data-next-steps]").first()).toBeVisible();
     if (!isPhone(page)) await axe(page);
     await page.goto("/payments/invoices/00000000-0000-4000-8004-000000005002");
