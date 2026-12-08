@@ -85,8 +85,8 @@ describe("QUO-03 pack incentives in the cost sheet", () => {
     expect(within(a).getByText("matches 290544")).toBeInTheDocument();
     expect(within(a).getByText("1.2%")).toBeInTheDocument();
     expect(within(a).getByText("notified 1.5%")).toBeInTheDocument();
-    expect(within(a).getByText(/^Cap\s+per kg$/)).toBeInTheDocument();
-    expect(within(a).getByText(/4\.2.*INR|INR.*4\.2/)).toBeInTheDocument();
+    expect(within(a).getByText((_, el) => el?.tagName === "SPAN" && /^Cap.*per kg$/.test(el.textContent ?? "") && !!el.querySelector("span"))).toBeInTheDocument();
+    expect(a.textContent).toMatch(/Cap.*4\.20?.*INR.*per kg/);
     expect(within(a).getByText(/In force .* to .*2027/)).toBeInTheDocument();
     expect(within(a).getByText("Applied")).toBeInTheDocument();
     const link = within(a).getByRole("link", { name: "www.dgft.gov.in" });
