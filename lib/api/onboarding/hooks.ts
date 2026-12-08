@@ -1,34 +1,51 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { etagFor } from "@/lib/api/core/etag";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSetupMutation } from "@/lib/api/setup/query";
-import type { OnboardingPatch, OnboardingState } from "./api";
+import type { BackendStep, Onboarding } from "./api";
 import { onboardingApi } from "./index";
 
 export const onboardingKeys = { state: ["onboarding"] as const };
 
 /** Wizard progress + checklist. Steps read "done" from the real data, so refetch after any step's write. */
 export function useOnboarding(options: { enabled?: boolean } = {}) {
-  return useQuery({ queryKey: onboardingKeys.state, queryFn: () => onboardingApi().state(), enabled: options.enabled });
+  return useQuery({ queryKey: onboardingKeys.state, queryFn: () => onboardingApi().get(), enabled: options.enabled });
 }
 
-export function useUpdateOnboarding() {
+function useCache() {
+  const client = useQueryClient();
+  return (data: Onboarding) => client.setQueryData(onboardingKeys.state, data);
+}
+
+/** Mark backend steps completed, in order (each only when its data is ready; the backend says 409 otherwise). */
+export function useCompleteSteps() {
+  const put = useCache();
   return useSetupMutation({
-    mutationFn: ({ current, patch }: { current: Pick<OnboardingState, "version">; patch: OnboardingPatch }) => onboardingApi().update(patch, etagFor(current.version)),
-    optimistic: [
-      {
-        key: onboardingKeys.state,
-        update: (old, { patch }) => {
-          const o = old as OnboardingState | undefined;
-          if (!o) return old;
-          if ("checklist_dismissed" in patch) return { ...o, checklist: { ...o.checklist, dismissed: patch.checklist_dismissed } };
-          if ("trade_lanes" in patch) return { ...o, trade_lanes: patch.trade_lanes };
-          if ("step" in patch) return { ...o, steps: { ...o.steps, [patch.step]: { status: patch.status, at: null } } };
-          return old;
-        },
-      },
-    ],
+    mutationFn: async (steps: readonly BackendStep[]) => {
+      let last: Onboarding | undefined;
+      for (const step of steps) last = await onboardingApi().complete(step);
+      return last;
+    },
+    onSuccess: (result) => result && put(result),
+    invalidate: () => [onboardingKeys.state],
+  });
+}
+
+export function useSkipStep() {
+  const put = useCache();
+  return useSetupMutation({
+    mutationFn: (step: BackendStep) => onboardingApi().skip(step),
+    onSuccess: put,
+    invalidate: () => [onboardingKeys.state],
+  });
+}
+
+/** Hide (true) or bring back (false) the getting-started checklist on Home, for the signed-in person. */
+export function useSetChecklistDismissed() {
+  const put = useCache();
+  return useSetupMutation({
+    mutationFn: (dismissed: boolean) => (dismissed ? onboardingApi().dismiss() : onboardingApi().restore()),
+    onSuccess: put,
     invalidate: () => [onboardingKeys.state],
   });
 }

@@ -15,8 +15,7 @@ import { KIND_LABELS, PLANNED_KINDS } from "@/lib/api/data-imports";
 import { useImportSummary } from "@/components/data/data-screen";
 import { useIntegrations } from "@/lib/api/integrations/hooks";
 import { CATALOGUE } from "@/lib/api/integrations";
-import { laneErrors, laneFacts, packsForLanes, type OnboardingState, type TradeLane } from "@/lib/api/onboarding";
-import { useUpdateOnboarding } from "@/lib/api/onboarding/hooks";
+import { laneErrors, laneFacts, packsForLanes, type TradeLane } from "@/lib/api/onboarding";
 import { usePackList, useTogglePack } from "@/lib/api/country-packs/hooks";
 import { toggledCodes } from "@/lib/api/country-packs";
 import { useInstallStarterRulePacks, useRequiredDocumentsPreview } from "@/lib/api/rule-packs/hooks";
@@ -368,20 +367,20 @@ const CATS = ["chemicals", "pharma", "textiles", "agri", "food", "engineering", 
 const INCOTERMS = ["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DDP"] as const;
 const MODES = ["sea", "air", "road", "rail"] as const;
 
-export function LanesStep({ state }: { state: OnboardingState }) {
+export function LanesStep() {
   const { t, tx } = useOnbT();
   const ws = useWorkspace();
   const home = ws.data?.country ?? "IN";
   const ai = useAiEnabled();
-  const update = useUpdateOnboarding();
+  const refresh = useRefreshProgress();
   const install = useInstallStarterRulePacks();
   const packs = usePackList();
   const toggle = useTogglePack();
   const run = useRun();
   const { permissions } = usePermissions();
   const canEdit = permissions.includes("settings:manage");
-  const suggested = !state.trade_lanes.length && ai.enabled;
-  const [lanes, setLanes] = useState<TradeLane[]>(() => (state.trade_lanes.length ? state.trade_lanes : suggested ? [{ product_category: "chemicals", hs_prefix: "29", destination_country: "DE", incoterm: "CIF", transport_mode: "sea" }] : [{ product_category: "chemicals", hs_prefix: null, destination_country: "", incoterm: "FOB", transport_mode: "sea" }]));
+  const suggested = ai.enabled;
+  const [lanes, setLanes] = useState<TradeLane[]>(() => (suggested ? [{ product_category: "chemicals", hs_prefix: "29", destination_country: "DE", incoterm: "CIF", transport_mode: "sea" }] : [{ product_category: "chemicals", hs_prefix: null, destination_country: "", incoterm: "FOB", transport_mode: "sea" }]));
   const [fromAi, setFromAi] = useState(suggested);
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -396,7 +395,6 @@ export function LanesStep({ state }: { state: OnboardingState }) {
     if (valid.length !== lanes.length || !packs.data) return;
     setBusy(true);
     const ok = await run(async () => {
-      await update.mutateAsync({ current: state, patch: { trade_lanes: lanes } });
       await install.mutateAsync();
       const missing = needed.filter((c) => !packs.data!.enabled.includes(c));
       let list = packs.data!;
@@ -404,6 +402,7 @@ export function LanesStep({ state }: { state: OnboardingState }) {
         await toggle.mutateAsync({ list, code, on: true });
         list = { ...list, enabled: toggledCodes(list, code, true) };
       }
+      await refresh();
       return true;
     }, { success: t("lanes.saved", { count: needed.length }) });
     setBusy(false);

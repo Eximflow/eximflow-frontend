@@ -66,6 +66,9 @@
       "title": "Vous êtes prêt",
       "body": "Voici ce qui est configuré. Tout ce qui a été passé peut être terminé depuis les Paramètres.",
       "needed": ""
+    },
+    "registrations": {
+      "short": "Enregistrements"
     }
   },
   "company": {
@@ -204,6 +207,23 @@
     "first_quote": "Envoyer votre premier devis",
     "first_shipment": "Ouvrir votre première expédition",
     "first_document": "Générer votre premier document",
-    "invite_team": "Inviter votre équipe"
+    "invite_team": "Inviter votre équipe",
+    "showAgain": "Afficher la liste de démarrage sur l'accueil",
+    "restored": "La liste de démarrage est de retour sur l'accueil."
+  },
+  "requiredCompany": "Les informations de votre entreprise sont nécessaires avant de pouvoir émettre des documents.",
+  "missing": {
+    "company": {
+      "legal_name": "Ajoutez la raison sociale de l'entreprise.",
+      "address": "Ajoutez l'adresse du siège.",
+      "country": "Choisissez le pays de l'entreprise.",
+      "currency": "Choisissez la devise de base."
+    },
+    "registrations": "Ajoutez au moins un enregistrement (numéro fiscal, licence d'exportation…).",
+    "bank": "Ajoutez le compte bancaire sur lequel les acheteurs vous paient.",
+    "team": "Invitez un collègue.",
+    "data_import": "Importez ou ajoutez vos tiers et vos produits.",
+    "channels": "Connectez une messagerie ou un compte WhatsApp.",
+    "trade_lanes": "Installez les règles documentaires de vos courants d'échanges."
   }
 }

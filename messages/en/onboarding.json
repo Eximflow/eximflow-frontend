@@ -66,6 +66,9 @@
       "title": "You're ready",
       "body": "Here's what's set up. Anything skipped can be finished from Settings.",
       "needed": ""
+    },
+    "registrations": {
+      "short": "Registrations"
     }
   },
   "company": {
@@ -204,6 +207,23 @@
     "first_quote": "Send your first quotation",
     "first_shipment": "Open your first shipment",
     "first_document": "Generate your first document",
-    "invite_team": "Invite your team"
+    "invite_team": "Invite your team",
+    "showAgain": "Show the getting-started checklist on Home",
+    "restored": "The checklist is back on Home."
+  },
+  "requiredCompany": "Your company details are needed before you can issue documents.",
+  "missing": {
+    "company": {
+      "legal_name": "Add the company's legal name.",
+      "address": "Add the registered address.",
+      "country": "Choose the company's country.",
+      "currency": "Choose the base currency."
+    },
+    "registrations": "Add at least one registration (tax id, export licence…).",
+    "bank": "Add the bank account buyers pay into.",
+    "team": "Invite a colleague.",
+    "data_import": "Import or add your parties and products.",
+    "channels": "Connect an email or WhatsApp account.",
+    "trade_lanes": "Install the document rules for your trade lanes."
   }
 }

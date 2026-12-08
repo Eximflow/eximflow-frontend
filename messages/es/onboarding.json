@@ -66,6 +66,9 @@
       "title": "Ya está todo listo",
       "body": "Esto es lo que quedó configurado. Lo que omitiste se puede terminar desde Configuración.",
       "needed": ""
+    },
+    "registrations": {
+      "short": "Registros"
     }
   },
   "company": {
@@ -204,6 +207,23 @@
     "first_quote": "Envía tu primera cotización",
     "first_shipment": "Abre tu primer embarque",
     "first_document": "Genera tu primer documento",
-    "invite_team": "Invita a tu equipo"
+    "invite_team": "Invita a tu equipo",
+    "showAgain": "Mostrar la lista de primeros pasos en Inicio",
+    "restored": "La lista de primeros pasos vuelve a estar en Inicio."
+  },
+  "requiredCompany": "Necesitas los datos de tu empresa antes de poder emitir documentos.",
+  "missing": {
+    "company": {
+      "legal_name": "Añade la razón social de la empresa.",
+      "address": "Añade el domicilio registrado.",
+      "country": "Elige el país de la empresa.",
+      "currency": "Elige la moneda base."
+    },
+    "registrations": "Añade al menos un registro (identificación fiscal, licencia de exportación…).",
+    "bank": "Añade la cuenta bancaria en la que te pagan los compradores.",
+    "team": "Invita a un compañero.",
+    "data_import": "Importa o añade tus terceros y productos.",
+    "channels": "Conecta una cuenta de correo o de WhatsApp.",
+    "trade_lanes": "Instala las reglas de documentos de tus rutas comerciales."
   }
 }

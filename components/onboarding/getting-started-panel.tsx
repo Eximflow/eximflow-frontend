@@ -3,8 +3,8 @@
 // ONB-08 Getting-started checklist: a panel Home places; links to each first step; dismissible.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CHECKLIST, checklistLeft, showChecklist } from "@/lib/api/onboarding";
-import { useOnboarding, useUpdateOnboarding } from "@/lib/api/onboarding/hooks";
+import { CHECKLIST, showChecklist } from "@/lib/api/onboarding";
+import { useOnboarding, useSetChecklistDismissed } from "@/lib/api/onboarding/hooks";
 import { Button, IconButton } from "@/components/ui";
 import { IconCheck, IconClose, IconChevronRight } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
@@ -14,13 +14,12 @@ import { useOnbT } from "./onboarding-screen";
 export function GettingStartedPanel({ className, force }: { className?: string; force?: boolean }) {
   const { t, tx } = useOnbT();
   const q = useOnboarding();
-  const update = useUpdateOnboarding();
+  const setDismissed = useSetChecklistDismissed();
   const run = useRun();
   const router = useRouter();
   const s = q.data;
   if (!s || (!force && !showChecklist(s))) return null;
-  const left = checklistLeft(s);
-  const done = CHECKLIST.length - left;
+  const { done, total } = s.checklist;
   return (
     <section data-screen="ONB-08" aria-labelledby="gs-h" className={cn("rounded-card border border-hairline bg-panel shadow-raise", className)}>
       <div className="flex items-start justify-between gap-3 px-4 pt-4">
@@ -28,16 +27,17 @@ export function GettingStartedPanel({ className, force }: { className?: string; 
           <h2 id="gs-h" className="m-0 text-[14.5px] font-semibold text-ink">
             {t("checklist.title")}
           </h2>
-          <p className="m-0 mt-0.5 text-[12.5px] text-ink-4">{t("checklist.progress", { done, total: CHECKLIST.length })}</p>
+          <p className="m-0 mt-0.5 text-[12.5px] text-ink-4">{t("checklist.progress", { done, total })}</p>
         </div>
-        <IconButton label={t("checklist.dismiss")} icon={<IconClose size={13} />} variant="ghost" size="sm" onClick={() => run(() => update.mutateAsync({ current: s, patch: { checklist_dismissed: true } }))} />
+        <IconButton label={t("checklist.dismiss")} icon={<IconClose size={13} />} variant="ghost" size="sm" onClick={() => run(() => setDismissed.mutateAsync(true))} />
       </div>
       <div className="mx-4 mt-3 h-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
-        <div className="h-full rounded-full bg-ok transition-[width] duration-300" style={{ width: `${Math.round((done / CHECKLIST.length) * 100)}%` }} />
+        <div className="h-full rounded-full bg-ok transition-[width] duration-300" style={{ width: `${Math.round((done / Math.max(total, 1)) * 100)}%` }} />
       </div>
       <ul className="m-0 list-none p-2">
-        {CHECKLIST.map((c) => {
-          const ok = s.checklist.items[c.key];
+        {s.checklist.items.map((item) => {
+          const ok = item.done;
+          const c = { key: item.key, href: CHECKLIST.find((x) => x.key === item.key)?.href ?? "/" };
           return (
             <li key={c.key}>
               <Link href={c.href} className="group flex items-center gap-3 rounded-control px-2 py-2 text-[13px] hover:bg-subtle max-md:min-h-11 pointer-coarse:min-h-11">
@@ -49,7 +49,7 @@ export function GettingStartedPanel({ className, force }: { className?: string; 
           );
         })}
       </ul>
-      {!s.completed_at && (
+      {!s.finished && (
         <div className="border-t border-line-soft px-4 py-3">
           <Button size="sm" variant="secondary" onClick={() => router.push("/onboarding")}>
             {t("checklist.resume")}

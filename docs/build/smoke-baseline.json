@@ -48,9 +48,6 @@
     "/licences/[id]": [
       "GET /api/v1/licences/{id} 404"
     ],
-    "/onboarding": [
-      "GET /api/v1/workspace/onboarding 404"
-    ],
     "/parties/[id]": [
       "@error"
     ],
@@ -232,9 +229,6 @@
     ],
     "/letters-of-credit/[id]/presentations": [
       "@error"
-    ],
-    "/onboarding": [
-      "GET /api/v1/workspace/onboarding 404"
     ],
     "/parties/[id]": [
       "@error"
