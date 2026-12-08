@@ -765,7 +765,7 @@
       "matched": "matches {prefix}",
       "fromHs": "HS code: no national export code on the product",
       "notified": "notified {rate}%",
-      "cap": "Cap {amount} {currency} per {unit}",
+      "cap": "Cap",
       "inForce": "In force {from} to {to}",
       "inForceOpen": "In force from {from}",
       "sources": "Sources",
@@ -783,7 +783,10 @@
       "undoConfirm": "Don't use them",
       "confirmedPending": "You confirmed this rate. It counts when you save the cost sheet.",
       "confirmedSaved": "Applied: you confirmed this rate",
-      "ladderPending": "Rates from your country pack are added to \"With incentives\" when you save the cost sheet."
+      "ladderPending": "Rates from your country pack are added to \"With incentives\" when you save the cost sheet.",
+      "capPer": "per {unit}",
+      "rate": "{rate}%",
+      "packKept": "{programme} stays on your country pack's rate, and the sheet keeps it when you save."
     }
   },
   "marginDialog": {

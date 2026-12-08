@@ -538,13 +538,13 @@ const RATE_STATUS_LABELS: Record<string, string> = {
  * The pack's rate per quotation line, by line number (ADR 0138): 1 is an unchecked rate, 2 an applied rate with a
  * cap, 3 and on have no export code. `confirm` marks the unchecked row as confirmed, as a saved result does.
  */
-function mockLineRates(q: Quotation, confirm: boolean): IncentiveLineRate[] {
+function mockLineRates(q: Quotation, confirmed: ReadonlySet<string>): IncentiveLineRate[] {
   const source = "https://www.dgft.gov.in/";
   return PACK_RATE_PROGRAMMES.flatMap((p) =>
     q.lines.map((l): IncentiveLineRate => {
       const base = { programme: p.code, ref: l.id, line_no: l.line_no, confirmed: false, notes: [], sources: [source] };
       if (l.line_no === 1) {
-        return { ...base, tariff_code: "29054400", code_source: "classification", status: "unverified", status_label: RATE_STATUS_LABELS.unverified, applied: confirm, confirmed: confirm, rate_pct: "0.9000", notified_rate_pct: "0.9000", cap_amount: null, matched_prefix: "290544", valid_from: "2026-04-01", valid_to: null, verified: false };
+        return { ...base, tariff_code: "29054400", code_source: "classification", status: confirmed.has(p.code) ? "applied" : "unverified", status_label: RATE_STATUS_LABELS[confirmed.has(p.code) ? "applied" : "unverified"], applied: confirmed.has(p.code), confirmed: confirmed.has(p.code), rate_pct: "0.9000", notified_rate_pct: "0.9000", cap_amount: null, matched_prefix: "290544", valid_from: "2026-04-01", valid_to: null, verified: false };
       }
       if (l.line_no === 2) {
         return { ...base, tariff_code: "17049090", code_source: "hs_code", status: "applied", status_label: RATE_STATUS_LABELS.applied, applied: true, rate_pct: "1.2000", notified_rate_pct: "1.2000", cap_amount: "4.2000", cap_currency: q.currency, cap_unit: "KGM", matched_prefix: "170490", valid_from: "2026-04-01", valid_to: "2027-03-31", verified: true };
@@ -563,7 +563,7 @@ function incentiveRates(id: string): IncentiveRatesPreview {
     rates_on: todayIso(),
     destination_country: customerById(q.customer_id ?? "")?.country ?? null,
     programmes: PACK_RATE_PROGRAMMES,
-    rates: mockLineRates(q, false),
+    rates: mockLineRates(q, new Set()),
   };
 }
 
@@ -594,7 +594,7 @@ const pctShare = (part: Dec, whole: Dec): string | null => (whole.isZero() ? nul
 
 /**
  * Adds the pack programmes to a calculated result: on every term but EXW, round(FOB line total × rate / 100) per
- * counted line (unchecked rates only when confirmed), as in ADR 0138. Caps are shown but not enforced here (the
+ * counted line (an unchecked rate only once confirmed, when it reads as applied), as in ADR 0138. Caps are shown but not enforced here (the
  * backend converts units and currencies; the mock has no unit conversion), so `capped` is always false.
  */
 function withPackIncentives(read: CostingResultRead, packs: readonly { code: string; confirm: boolean }[], rates: readonly IncentiveLineRate[]): CostingResultRead {
@@ -605,7 +605,7 @@ function withPackIncentives(read: CostingResultRead, packs: readonly { code: str
     if (t.incoterm === "EXW" || !fob) return t;
     const found = packs.map((p) => {
       const lines = rates
-        .filter((r) => r.programme === p.code && r.applied && r.rate_pct && (r.status === "applied" || p.confirm))
+        .filter((r) => r.programme === p.code && r.applied && r.rate_pct)
         .flatMap((r) => {
           const i = fob.lines.findIndex((l) => l.ref === r.ref);
           if (i < 0) return [];
@@ -683,7 +683,7 @@ function saveCostSheet(id: string, body: CostSheetPut, ifMatch: string | undefin
       lines: body.lines.map((l, i) => ({ quantity: costed[i].quantity, unit: costed[i].unit, unit_cost: l.unit_cost ?? "0", packing_cost: l.packing_cost ?? "0", cost_currency: l.cost_currency ?? null, target_unit_price: l.target_unit_price ?? null, ref: l.quotation_line_id })),
     }),
   );
-  const rates = mockLineRates(q, packs.some((p) => p.confirm)).filter((r) => costed.some((c) => c.id === r.ref));
+  const rates = mockLineRates(q, new Set(packs.filter((p) => p.confirm).map((p) => p.code))).filter((r) => costed.some((c) => c.id === r.ref));
   const result = packs.length ? { ...withPackIncentives(outcome.read, packs, rates), incentive_rates: rates, rates_on: todayIso(), destination_country: customerById(q.customer_id ?? "")?.country ?? null } : outcome.read;
   const stored = incentiveRows.map((i) => (i.source === "pack" ? { code: i.code, name: incentiveName(i.code), source: "pack", confirm_unverified: i.confirm_unverified === true, rates_on: todayIso(), destination_country: customerById(q.customer_id ?? "")?.country ?? null } : { code: i.code, name: incentiveName(i.code), source: "manual", rate_pct: i.rate_pct }));
   const now = nowIso();

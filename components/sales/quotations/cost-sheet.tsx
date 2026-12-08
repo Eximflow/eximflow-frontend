@@ -335,6 +335,7 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
                               {t("costing.pack.noLongerInPack", { programme: p.name })}
                             </p>
                           )}
+                          {packRates.isError && onPackNow && <p className="m-0 text-[12.5px] text-ink-3">{t("costing.pack.packKept", { programme: p.name })}</p>}
                           {rateInput}
                         </>
                       )}

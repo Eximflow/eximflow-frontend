@@ -765,7 +765,7 @@
       "matched": "coincide con {prefix}",
       "fromHs": "Código SA: el producto no tiene código nacional de exportación",
       "notified": "notificada {rate}%",
-      "cap": "Tope {amount} {currency} por {unit}",
+      "cap": "Tope",
       "inForce": "Vigente del {from} al {to}",
       "inForceOpen": "Vigente desde el {from}",
       "sources": "Fuentes",
@@ -783,7 +783,10 @@
       "undoConfirm": "No usarlas",
       "confirmedPending": "Confirmaste esta tasa. Cuenta cuando guardes la hoja de costes.",
       "confirmedSaved": "Aplicada: confirmaste esta tasa",
-      "ladderPending": "Las tasas del paquete de tu país se suman a «Con incentivos» cuando guardes la hoja de costes."
+      "ladderPending": "Las tasas del paquete de tu país se suman a «Con incentivos» cuando guardes la hoja de costes.",
+      "capPer": "por {unit}",
+      "rate": "{rate} %",
+      "packKept": "{programme} sigue con la tasa del paquete de tu país y la hoja de costes la mantiene al guardar."
     }
   },
   "marginDialog": {

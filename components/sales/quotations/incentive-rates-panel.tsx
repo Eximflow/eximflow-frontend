@@ -4,7 +4,7 @@
 // fetches the preview and owns the confirm flag; nothing here saves or confirms anything by itself.
 import Link from "next/link";
 import { Banner } from "@/components/patterns";
-import { Button, Pill, countryName, unitLabel } from "@/components/ui";
+import { Button, MoneyText, Pill, countryName, unitLabel } from "@/components/ui";
 import { formatDate, formatDecimal } from "@/lib/format";
 import type { Tone } from "@/lib/api/core/types";
 import type { IncentiveLineRate, IncentiveRatesPreview } from "@/lib/api/quotations";
@@ -64,7 +64,7 @@ export function IncentiveRatesPanel({
     const saved = savedRates?.find((x) => x.programme === r.programme && x.line_no === r.line_no);
     if (saved?.status === "fx_missing") return { text: tx("costing.pack.status.fx_missing"), tone: "warn" };
     if (r.status === "unverified") {
-      if (savedConfirm) return { text: t("costing.pack.confirmedSaved"), tone: "ok" };
+      if (confirm && savedConfirm) return { text: t("costing.pack.confirmedSaved"), tone: "ok" };
       if (confirm) return { text: t("costing.pack.confirmedPending"), tone: "warn" };
     }
     if ((t as unknown as { has: (k: string) => boolean }).has(`costing.pack.status.${r.status}`)) return { text: tx(`costing.pack.status.${r.status}`), tone: TONES[r.status] ?? "neutral" };
@@ -76,7 +76,7 @@ export function IncentiveRatesPanel({
   return (
     <div className="flex flex-col gap-2.5" data-testid={`pack-rates-${programme.code}`}>
       <p className="m-0 text-[12.5px] text-ink-3">{preview.destination_country ? t("costing.pack.asOf", { date: when, country: countryName(preview.destination_country) }) : t("costing.pack.asOfNoDestination", { date: when })}</p>
-      {canEdit && unverified > 0 && !(savedConfirm && confirm) && (
+      {canEdit && unverified > 0 && (
         <Banner
           tone="warn"
           action={
@@ -119,9 +119,15 @@ export function IncentiveRatesPanel({
               )}
               {r.rate_pct && (
                 <p className="m-0 flex flex-wrap items-baseline gap-x-2">
-                  <span className="mono tabular text-[13px] font-medium">{plain(r.rate_pct)}%</span>
+                  <span className="mono tabular text-[13px] font-medium">{t("costing.pack.rate", { rate: plain(r.rate_pct) })}</span>
                   {r.notified_rate_pct && r.notified_rate_pct !== r.rate_pct && <span className="text-ink-3">{t("costing.pack.notified", { rate: plain(r.notified_rate_pct) })}</span>}
-                  {r.cap_amount && <span className="text-ink-3">{t("costing.pack.cap", { amount: plain(r.cap_amount), currency: r.cap_currency ?? "", unit: r.cap_unit ? unitLabel(r.cap_unit) : "—" })}</span>}
+                  {r.cap_amount && (
+                    <span className="inline-flex flex-wrap items-baseline gap-1 text-ink-3">
+                      {t("costing.pack.cap")}
+                      {r.cap_currency ? <MoneyText amount={r.cap_amount} currency={r.cap_currency} size="sm" /> : plain(r.cap_amount)}
+                      {t("costing.pack.capPer", { unit: r.cap_unit ? unitLabel(r.cap_unit) : "—" })}
+                    </span>
+                  )}
                 </p>
               )}
               {r.valid_from && <p className="m-0 text-ink-3">{open ? t("costing.pack.inForceOpen", { from: formatDate(r.valid_from, DATE) }) : t("costing.pack.inForce", { from: formatDate(r.valid_from, DATE), to: formatDate(r.valid_to as string, DATE) })}</p>}

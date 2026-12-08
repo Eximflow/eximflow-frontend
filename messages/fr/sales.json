@@ -765,7 +765,7 @@
       "matched": "correspond à {prefix}",
       "fromHs": "Code SH : le produit n'a pas de code national d'exportation",
       "notified": "notifié {rate}%",
-      "cap": "Plafond {amount} {currency} par {unit}",
+      "cap": "Plafond",
       "inForce": "En vigueur du {from} au {to}",
       "inForceOpen": "En vigueur depuis le {from}",
       "sources": "Sources",
@@ -783,7 +783,10 @@
       "undoConfirm": "Ne pas les utiliser",
       "confirmedPending": "Vous avez confirmé ce taux. Il sera compté à l'enregistrement de la feuille de coûts.",
       "confirmedSaved": "Appliqué : vous avez confirmé ce taux",
-      "ladderPending": "Les taux du pack de votre pays s'ajoutent à « Avec incitations » à l'enregistrement de la feuille de coûts."
+      "ladderPending": "Les taux du pack de votre pays s'ajoutent à « Avec incitations » à l'enregistrement de la feuille de coûts.",
+      "capPer": "par {unit}",
+      "rate": "{rate} %",
+      "packKept": "{programme} reste sur le taux du pack de votre pays ; la feuille de coûts le conserve à l'enregistrement."
     }
   },
   "marginDialog": {

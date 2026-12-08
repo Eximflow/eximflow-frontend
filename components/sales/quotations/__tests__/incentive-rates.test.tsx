@@ -85,7 +85,8 @@ describe("QUO-03 pack incentives in the cost sheet", () => {
     expect(within(a).getByText("matches 290544")).toBeInTheDocument();
     expect(within(a).getByText("1.2%")).toBeInTheDocument();
     expect(within(a).getByText("notified 1.5%")).toBeInTheDocument();
-    expect(within(a).getByText(/Cap 4\.2 INR per kg/)).toBeInTheDocument();
+    expect(within(a).getByText(/^Cap\s+per kg$/)).toBeInTheDocument();
+    expect(within(a).getByText(/4\.2.*INR|INR.*4\.2/)).toBeInTheDocument();
     expect(within(a).getByText(/In force .* to .*2027/)).toBeInTheDocument();
     expect(within(a).getByText("Applied")).toBeInTheDocument();
     const link = within(a).getByRole("link", { name: "www.dgft.gov.in" });
@@ -150,6 +151,25 @@ describe("QUO-03 pack incentives in the cost sheet", () => {
     const fob = saved.result!.ladder.find((t) => t.incoterm === "FOB")!;
     expect(fob.incentives[0].lines).toHaveLength(2);
     expect(fobCell()).toBe(`${fob.margin_with_incentives_pct}%`);
+  });
+
+  it("a saved confirmation does not carry over when the source is switched away and back", async () => {
+    const q = await draft();
+    await storedPack(q.id, true);
+    const save = vi.spyOn(quotationsMock, "saveCostSheet");
+    await open(q.id);
+    const u = user();
+    expect(await screen.findByText("Applied: you confirmed this rate")).toBeInTheDocument();
+    // The banner stays while a confirmation is saved, with the way to clear it.
+    expect(screen.getByRole("button", { name: "Don't use them" })).toBeInTheDocument();
+    const tabs = screen.getByRole("tablist", { name: "Rate for RoDTEP" });
+    await u.click(within(tabs).getByRole("tab", { name: "Type a rate" }));
+    await u.click(within(tabs).getByRole("tab", { name: "Rate from your country pack" }));
+    expect(screen.queryByText("Applied: you confirmed this rate")).not.toBeInTheDocument();
+    expect(screen.getByText("Not applied: the rate hasn't been checked against its source yet")).toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: "Save cost sheet" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    expect(save.mock.calls[0][1].incentives).toEqual([{ code: "RODTEP", source: "pack", confirm_unverified: false }]);
   });
 
   it("ladder uses the saved server result for pack programmes until edited", async () => {
