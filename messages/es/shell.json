@@ -257,7 +257,8 @@
     "privacy": "Soporte ve tu mensaje y la página en la que estabas, nunca tus registros salvo que los compartas.",
     "send": "Enviar a soporte",
     "sending": "Enviando…",
-    "sent": "Enviado al soporte de EximFlow. Te responderemos por correo electrónico."
+    "sent": "Enviado al soporte de EximFlow. Te responderemos por correo electrónico.",
+    "sentRef": "Enviado al soporte de EximFlow. Indica {reference} si nos escribes."
   },
   "userMenu": {
     "label": "Menú de la cuenta de {name}",
@@ -380,7 +381,9 @@
       "retry": "Reintentar",
       "report": "Informar del problema",
       "reported": "Problema informado. Soporte te contactará por correo electrónico.",
-      "ref": "Referencia {ref}"
+      "ref": "Referencia {ref}",
+      "reporting": "Informando…",
+      "reportedRef": "Informado. Indica {reference} si nos escribes."
     },
     "noAccess": {
       "eyebrow": "Sin acceso",
@@ -391,7 +394,10 @@
       "whoToAsk": "Quién puede dar acceso",
       "ask": "Solicitar acceso",
       "asked": "Acceso solicitado",
-      "sent": "Solicitud enviada a {name} y a los demás administradores."
+      "sent": "Solicitud enviada a {name} y a los demás administradores.",
+      "asking": "Solicitando…",
+      "sentCount": "{count, plural, =0 {Solicitud guardada. Ahora mismo no se pudo avisar a ningún propietario ni administrador.} one {Enviado a # persona} other {Enviado a # personas}}",
+      "already": "Ya pediste acceso a esta página hoy. Los propietarios y administradores lo tienen."
     },
     "suspended": {
       "eyebrow": "Espacio de trabajo en pausa",
@@ -401,7 +407,8 @@
       "safe": "No se eliminó nada. Los registros, documentos e historial se conservan tal como estaban.",
       "billing": "Actualizar facturación",
       "switch": "Cambiar de espacio de trabajo"
-    }
+    },
+    "requestsLimited": "Has enviado varias solicitudes. Inténtalo de nuevo más tarde."
   },
   "access": {
     "meta": {

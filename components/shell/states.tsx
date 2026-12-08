@@ -9,6 +9,8 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useToast } from "@/components/ui/toast";
+import { errorMessage, isApiError } from "@/lib/api/core";
+import { accessPath, accessWhat, errorReference, errorReportMessage, supportPage, useCreateAccessRequest, useCreateSupportRequest } from "@/lib/api/support";
 import { itemForPath } from "./nav";
 import { ShellIcon, type ShellIconName } from "./nav-icons";
 import { useShell } from "./shell-context";
@@ -115,7 +117,21 @@ function SearchInstead() {
 export function ErrorScreen({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const t = useT("shell");
   const toast = useToast();
-  const ref = error.digest ?? null;
+  const pathname = usePathname();
+  const report = useCreateSupportRequest();
+  const [reported, setReported] = useState<string | null>(null);
+  const ref = errorReference(error);
+  const send = () =>
+    report.mutate(
+      { kind: "error_report", message: errorReportMessage(error), error_reference: ref, page: supportPage(pathname) },
+      {
+        onSuccess: (res) => {
+          setReported(res.reference);
+          toast(t("states.error.reportedRef", { reference: res.reference }));
+        },
+        onError: (err) => toast(isApiError(err, "rate_limited") ? t("states.requestsLimited") : errorMessage(err)),
+      },
+    );
   return (
     <div role="alert">
       <StateScreen
@@ -129,21 +145,15 @@ export function ErrorScreen({ error, reset }: { error: Error & { digest?: string
               <ShellIcon name="refresh" size={14} />
               {t("states.error.retry")}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                // MOCK: POST /support/requests not in openapi.json — reports the error reference to support.
-                toast(t("states.error.reported"));
-              }}
-              className={secondaryBtn}
-            >
-              {t("states.error.report")}
+            <button type="button" onClick={send} disabled={report.isPending || reported !== null} className={secondaryBtn}>
+              {report.isPending ? t("states.error.reporting") : t("states.error.report")}
             </button>
           </>
         }
       >
         <p className="m-0">{t("states.error.body")}</p>
         {ref && <p className="mono m-0 mt-2 text-[12px] text-ink-4">{t("states.error.ref", { ref })}</p>}
+        {reported && <p className="m-0 mt-2 text-[13px] text-ink-2">{t("states.error.reportedRef", { reference: reported })}</p>}
       </StateScreen>
     </div>
   );
@@ -161,6 +171,8 @@ export function NoAccess({ permission, what }: { permission: Permission; what?: 
   const label = usePermissionLabel();
   const session = useSession();
   const toast = useToast();
+  const pathname = usePathname();
+  const ask = useCreateAccessRequest();
   const [asked, setAsked] = useState(false);
   const admins = adminsFor().filter((a) => a.subject !== session.subject);
   return (
@@ -173,15 +185,22 @@ export function NoAccess({ permission, what }: { permission: Permission; what?: 
         <>
           <button
             type="button"
-            disabled={asked}
-            onClick={() => {
-              // MOCK: POST /access-requests not in openapi.json — notifies the workspace's owners and admins.
-              setAsked(true);
-              toast(t("states.noAccess.sent", { name: admins[0]?.name ?? "" }));
-            }}
+            disabled={asked || ask.isPending}
+            onClick={() =>
+              ask.mutate(
+                { path: accessPath(pathname), what: accessWhat(what ?? label(permission)) },
+                {
+                  onSuccess: (res) => {
+                    setAsked(true);
+                    toast(res.already_requested ? t("states.noAccess.already") : t("states.noAccess.sentCount", { count: res.notified }));
+                  },
+                  onError: (err) => toast(isApiError(err, "rate_limited") ? t("states.requestsLimited") : errorMessage(err)),
+                },
+              )
+            }
             className={primaryBtn}
           >
-            {asked ? t("states.noAccess.asked") : t("states.noAccess.ask")}
+            {asked ? t("states.noAccess.asked") : ask.isPending ? t("states.noAccess.asking") : t("states.noAccess.ask")}
           </button>
           <Link href="/" className={secondaryBtn}>
             {t("states.backHome")}
