@@ -2,6 +2,7 @@
  * LC-02 / LC-05 AI twin (`document_reading`): read an LC (MT700) or amendment (MT707) from a PDF or scan into the
  * SWIFT text the person reviews before saving. Nothing is saved here.
  */
+import { apiErrorFrom } from "@/lib/api/core/errors";
 import { mockError, mockResponse } from "@/lib/api/core/mock";
 import { callOp, defineMockOp } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
@@ -57,6 +58,15 @@ function mockRead(file: File, kind: SwiftKind): SwiftReading {
   if (!(ACCEPTED.test(file.name) || /^(application\/pdf|image\/(png|jpeg|tiff))$/.test(file.type))) {
     throw mockError(415, "Upload a PDF, PNG, JPEG or TIFF file.", undefined, "Unsupported media type");
   }
+  if (/^eicar/i.test(file.name)) {
+    // The virus scan: 422 with problem type `file-rejected` and no details.code (backend FileRejectedError).
+    throw apiErrorFrom({ type: "https://eximflow.online/problems/file-rejected", title: "The file was rejected", status: 422, detail: "This file was blocked by the virus scan." });
+  }
+  if (kind !== "mt700" && kind !== "mt707") throw mockError(422, "Pick a message type: mt700 or mt707.", undefined, "Unprocessable");
+  if (kind === "mt700" && /mt707/i.test(file.name)) {
+    // The document is an amendment: the backend notes it among the unsure entries as a sentence, not a tag.
+    return { ...mt700Reading(), unsure: [":39A:", "message type (the document looks like MT707)"] };
+  }
   if (kind === "mt707") {
     return {
       ai_run_id: RUN_ID,
@@ -71,6 +81,10 @@ function mockRead(file: File, kind: SwiftKind): SwiftReading {
       unsure: [],
     };
   }
+  return mt700Reading();
+}
+
+function mt700Reading(): SwiftReading {
   return {
     ai_run_id: RUN_ID,
     confidence: 0.74,
@@ -91,7 +105,7 @@ defineMockOp("read_swift_from_document", async (init) => {
   const kind = init.form?.get("kind");
   if (!(file instanceof File)) throw mockError(422, "Choose a file to read.", undefined, "Unprocessable");
   await mockResponse(null);
-  return mockRead(file, kind === "mt707" ? "mt707" : "mt700");
+  return mockRead(file, kind as SwiftKind);
 });
 
 /** POST /ai/read-swift (`document_reading`): the SWIFT text to review. Nothing is saved. */
@@ -107,10 +121,18 @@ export function tagName(tag: string): string {
   return tag.replace(/:/g, "").trim().toUpperCase();
 }
 
+/** Tags look like `:39A:`; other `unsure` entries are sentences (the document looks like another message type). */
+const TAG = /^:?\d{2}[A-Z]?:?$/;
+
+/** The `unsure` entries that are notes rather than tags, e.g. "message type (the document looks like MT707)". */
+export function unsureNotes(reading: Pick<SwiftReading, "unsure">): { found: string | null }[] {
+  return reading.unsure.filter((u) => !TAG.test(u.trim())).map((u) => ({ found: /\bMT\d{3}\b/i.exec(u)?.[0].toUpperCase() ?? null }));
+}
+
 /** The reading's lines to check: each unsure tag with the text lines it covers in `text` (for the "Check this" list). */
 export function unsureLines(reading: Pick<SwiftReading, "text" | "unsure" | "evidence">): { tag: string; line: string | null; evidence: SwiftEvidence[] }[] {
   const lines = reading.text.split("\n");
-  return reading.unsure.map((raw) => {
+  return reading.unsure.filter((u) => TAG.test(u.trim())).map((raw) => {
     const tag = tagName(raw);
     const line = lines.find((l) => l.toUpperCase().startsWith(`:${tag}:`)) ?? null;
     return { tag, line, evidence: reading.evidence.filter((e) => tagName(e.tag) === tag) };

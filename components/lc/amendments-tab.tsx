@@ -194,7 +194,7 @@ export function RecordAmendmentDialog({ open, onClose, lc }: { open: boolean; on
     >
       <div className="flex flex-col gap-4">
         <Textarea label={t("amendments.pasteMt707")} value={text} onChange={setText} rows={8} className="mono" spellCheck={false} dir="ltr" />
-        <ReadSwiftFromDocument kind="mt707" title={t("amendments.readPdf")} onText={setText} />
+        <ReadSwiftFromDocument kind="mt707" title={t("amendments.readPdf")} dropTitle={t("amendments.dropPdf")} hint={t("amendments.dropPdfHint")} text={text} onText={setText} />
         {preview && !preview.ok && <Callout tone="block">{t("amendments.unreadable", { reason: preview.reason })}</Callout>}
         {preview?.ok && (
           <section className="flex flex-col gap-2 rounded-card border border-hairline bg-subtle p-3.5" aria-live="polite">

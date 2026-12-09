@@ -4,7 +4,7 @@ import { ApiError } from "@/lib/api/core/errors";
 import { resetMockGates, setMockWorkspaceAi } from "@/lib/api/me";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { parseMt700, parseMt707 } from "../mt700";
-import { readSwiftDocument, SWIFT_READ_MAX_BYTES, tagName, unsureLines } from "../read";
+import { readSwiftDocument, SWIFT_READ_MAX_BYTES, tagName, unsureLines, unsureNotes, type SwiftKind } from "../read";
 
 const pdf = (name = "lc.pdf", bytes: BlobPart[] = ["%PDF-1.4"]) => new File(bytes, name, { type: "application/pdf" });
 
@@ -72,5 +72,28 @@ describe("what the backend refuses, the mock refuses (AC3)", () => {
     const err = await fails(readSwiftDocument(pdf(), "mt700"));
     expect(err.status).toBe(409);
     expect(err.problem.details?.code).toBe("ai_feature_disabled");
+  });
+
+  it("422 with problem type file-rejected for the virus scan", async () => {
+    const err = await fails(readSwiftDocument(pdf("eicar.pdf"), "mt700"));
+    expect(err.status).toBe(422);
+    expect(err.problem.type).toMatch(/\/file-rejected$/);
+  });
+
+  it("422 for an unknown kind", async () => {
+    expect((await fails(readSwiftDocument(pdf(), "mt999" as SwiftKind))).status).toBe(422);
+  });
+});
+
+describe("unsure entries", () => {
+  it("only tags become lines to check; sentences become notes", () => {
+    const r = { text: ":39A:X", evidence: [], unsure: [":39A:", "46A", "message type (the document looks like MT707)"] };
+    expect(unsureLines(r).map((l) => l.tag)).toEqual(["39A", "46A"]);
+    expect(unsureNotes(r)).toEqual([{ found: "MT707" }]);
+  });
+
+  it("reads an MT700 that is really an amendment with the sentence in unsure", async () => {
+    const r = await readSwiftDocument(pdf("mt707-scan.pdf"), "mt700");
+    expect(unsureNotes(r)).toEqual([{ found: "MT707" }]);
   });
 });

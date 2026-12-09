@@ -147,7 +147,7 @@ export function NewLcDialog({ open, onClose, onCreated, shipment: initialShipmen
               <p id="mt700-hint" className="m-0 text-[12.5px] text-ink-4">
                 {t("create.pasteHint")}
               </p>
-              <ReadSwiftFromDocument kind="mt700" title={t("create.readPdf")} onText={(v) => setText(v)} />
+              <ReadSwiftFromDocument kind="mt700" title={t("create.readPdf")} text={text} onText={(v) => setText(v)} />
             </div>
             <Mt700Preview parsed={parsed} />
           </div>
