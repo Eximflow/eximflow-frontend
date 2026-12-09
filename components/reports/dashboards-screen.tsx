@@ -27,12 +27,13 @@ import {
   useRestoreDashboard,
 } from "@/lib/api/reports/hooks";
 import { useReportLabels, useReportsT, useReportWorkspace } from "./context";
-import { DashboardNameDialog } from "./dashboard";
+import { usePermission } from "@/lib/permissions";
+import { DashboardNameDialog, useDashboardErrorText } from "./dashboard";
 
 export function useNewDashboard() {
   const router = useRouter();
-  const errorText = useErrorText();
-  const ws = useReportWorkspace();
+  const errorText = useDashboardErrorText();
+  const canTeam = usePermission("settings:manage");
   const create = useCreateDashboard();
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +41,7 @@ export function useNewDashboard() {
     <DashboardNameDialog
       open={open}
       mode="create"
-      canTeam={ws.permissions.includes("tenant:manage")}
+      canTeam={canTeam}
       busy={create.isPending}
       error={error}
       onClose={() => {

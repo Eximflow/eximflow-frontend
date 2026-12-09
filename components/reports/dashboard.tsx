@@ -24,6 +24,7 @@ import {
 import { formatDecimal, formatMoneyCompact } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
 import { ApiError } from "@/lib/api/core/errors";
+import { useErrorText } from "@/lib/i18n/errors";
 import {
   DATE_PRESETS,
   MAIN_DATE_FILTER,
@@ -108,6 +109,7 @@ function WidgetFrame({
   label,
   compactLink,
   chartLine,
+  invalid,
 }: {
   title: string;
   href?: string;
@@ -119,14 +121,17 @@ function WidgetFrame({
   compactLink?: boolean;
   /** A chart's legend and "Show table" share the title's line from tablet up (no empty row under the title). */
   chartLine?: boolean;
+  /** The backend rejected this widget (422 `widget_invalid`). */
+  invalid?: boolean;
 }) {
   const { tl } = useReportsT();
   return (
     <section
       aria-label={label ?? title}
+      data-widget-invalid={invalid ? "" : undefined}
       className={cn(
         "flex min-w-0 flex-col gap-3 rounded-card border bg-panel p-4 shadow-raise",
-        editing ? "border-dashed border-ink-6" : "border-hairline",
+        invalid ? "border-block-line ring-2 ring-block-line" : editing ? "border-dashed border-ink-6" : "border-hairline",
         chartLine && WIDGET_CHART_LINE,
         className,
       )}
@@ -161,21 +166,50 @@ function WidgetFrame({
         )}
         {editing && toolbar}
       </header>
+      {invalid && (
+        <p role="alert" className="m-0 text-[12.5px] text-block-ink">
+          {tl("dashboard.widgetInvalid")}
+        </p>
+      )}
       {children}
     </section>
   );
 }
 
-export function WidgetView({
+/** A widget: "Hidden for your role" when the backend withheld it, otherwise the live widget. */
+export function WidgetView(props: {
+  widget: DashboardWidget;
+  entry: ReportCatalogueEntry | undefined;
+  editing?: boolean;
+  toolbar?: React.ReactNode;
+  invalid?: boolean;
+}) {
+  const { widget } = props;
+  const { tl } = useReportsT();
+  const labels = useReportLabels(widget.report_key, null, props.entry?.group_by);
+  if (widget.unavailable)
+    return (
+      <WidgetFrame title={widget.title ?? labels.title(widget.report_key)} editing={props.editing} toolbar={props.toolbar} invalid={props.invalid}>
+        <p data-widget-unavailable="" className="m-0 text-[13px] text-ink-4">
+          {tl("viewer.hiddenForRole")}
+        </p>
+      </WidgetFrame>
+    );
+  return <LiveWidget {...props} />;
+}
+
+function LiveWidget({
   widget,
   entry,
   editing,
   toolbar,
+  invalid,
 }: {
   widget: DashboardWidget;
   entry: ReportCatalogueEntry | undefined;
   editing?: boolean;
   toolbar?: React.ReactNode;
+  invalid?: boolean;
 }) {
   const { tl } = useReportsT();
   const ws = useReportWorkspace();
@@ -206,7 +240,7 @@ export function WidgetView({
 
   if (!entry || !entry.available)
     return (
-      <WidgetFrame title={title} editing={editing} toolbar={toolbar}>
+      <WidgetFrame title={title} editing={editing} toolbar={toolbar} invalid={invalid}>
         <p className="m-0 text-[13px] text-ink-4">
           {entry?.unavailable_reason === "forbidden"
             ? tl("catalogue.unavailable.forbidden")
@@ -400,6 +434,7 @@ export function WidgetView({
       href={href}
       editing={editing}
       toolbar={toolbar}
+      invalid={invalid}
       compactLink={widget.kind === "kpi"}
       chartLine={
         widget.kind === "chart" &&
@@ -419,9 +454,11 @@ export interface BoardProps {
   dashboard: Dashboard;
   editing: boolean;
   onChange?: (widgets: DashboardWidget[]) => void;
+  /** Index of the widget the backend rejected (422 `widget_invalid`, `details.widget_index`). */
+  invalidIndex?: number | null;
 }
 
-export function DashboardBoard({ dashboard, editing, onChange }: BoardProps) {
+export function DashboardBoard({ dashboard, editing, onChange, invalidIndex }: BoardProps) {
   const { tl } = useReportsT();
   const catalogue = useReportCatalogue();
   const labels = useReportLabels(null, catalogue.data?.home_pack ?? null);
@@ -529,6 +566,7 @@ export function DashboardBoard({ dashboard, editing, onChange }: BoardProps) {
               entry={entry}
               editing={editing}
               toolbar={toolbar}
+              invalid={invalidIndex === i}
             />
           </li>
         );
@@ -951,4 +989,23 @@ export function DashboardNameDialog({
       </form>
     </Dialog>
   );
+}
+
+/** The index of the widget a 422 `widget_invalid` points at, or null. */
+export function invalidWidgetIndex(e: unknown): number | null {
+  if (!(e instanceof ApiError) || e.code !== "widget_invalid") return null;
+  const i = e.problem.details?.widget_index;
+  return typeof i === "number" ? i : null;
+}
+
+/** Error copy for dashboard writes: the two 403 codes get their own message, the rest the shared one. */
+export function useDashboardErrorText(): (e: unknown) => string {
+  const { tl } = useReportsT();
+  const errorText = useErrorText();
+  return (e) =>
+    e instanceof ApiError && e.code === "team_dashboard_not_allowed"
+      ? tl("dashboard.errors.teamNotAllowed")
+      : e instanceof ApiError && e.code === "default_not_allowed"
+        ? tl("dashboard.errors.defaultNotAllowed")
+        : errorText(e);
 }

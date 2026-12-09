@@ -421,56 +421,33 @@ export interface ScheduleListQuery {
 
 /* ------------------------------------------------------------------ dashboards */
 
-export type WidgetKind = "kpi" | "chart" | "table";
-export type WidgetSize = "s" | "m" | "l";
+export type WidgetKind = Schema<"WidgetKind">;
+export type WidgetSize = Schema<"WidgetSize">;
 
-export interface DashboardWidget {
-  id: string;
-  kind: WidgetKind;
-  title: string | null;
+/**
+ * A widget, from the generated `WidgetRead` with the frontend's own report keys and filter values (the HTTP
+ * adapter maps backend report keys both ways). `unavailable: true` means the caller's role can't see its data.
+ */
+export type DashboardWidget = Omit<Schema<"WidgetRead">, "report_key" | "filters" | "unavailable"> & {
   report_key: ReportKey;
-  saved_view_id: string | null;
   /** Filters on top of the view's (e.g. this quarter). */
   filters: Record<string, FilterValue>;
-  /** KPI and chart: the numeric column. */
-  measure: string | null;
-  /** Chart and table: the group-by key. */
-  group_by: string | null;
-  chart_kind: ChartKind | null;
-  /** KPI: compare with the previous period of the date filter. */
-  compare: "previous_period" | null;
-  size: WidgetSize;
-}
+  unavailable?: boolean;
+};
 
-export interface Dashboard {
-  id: string;
-  name: string;
-  description: string | null;
-  scope: Schema<"SavedViewScope">;
-  owner_user_id: string | null;
-  /** The team's default dashboard (Reports opens on it). One per workspace. */
-  is_default: boolean;
-  widgets: DashboardWidget[];
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-  version: number;
-}
+/** The generated `DashboardRead` with frontend widgets. */
+export type Dashboard = Omit<Schema<"DashboardRead">, "widgets"> & { widgets: DashboardWidget[] };
 
-export interface DashboardCreate {
-  name: string;
-  description?: string | null;
-  scope?: Schema<"SavedViewScope">;
-  widgets?: Omit<DashboardWidget, "id">[] | DashboardWidget[];
-  is_default?: boolean;
-}
+/** The generated `DashboardCreate` with optional defaults and frontend widgets (ids are kept on update only). */
+export type DashboardCreate = { name: string } & Partial<Pick<Schema<"DashboardCreate">, "description" | "scope" | "is_default">> & {
+    widgets?: (DashboardWidget | Omit<DashboardWidget, "id">)[];
+  };
 
-export interface DashboardUpdate {
+export type DashboardUpdate = Partial<Pick<NonNullable<Schema<"DashboardUpdate">>, "description">> & {
   name?: string;
-  description?: string | null;
-  widgets?: (DashboardWidget | Omit<DashboardWidget, "id">)[];
   is_default?: boolean;
-}
+  widgets?: (DashboardWidget | Omit<DashboardWidget, "id">)[];
+};
 
 /* ------------------------------------------------------------------ AI twin */
 

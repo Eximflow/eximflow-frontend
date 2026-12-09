@@ -6,11 +6,16 @@
 import { request } from "@/lib/api/core/http";
 import { callOp } from "@/lib/api/core/ops";
 import type { Page } from "@/lib/api/core/types";
+import type { Schema } from "@/lib/api/core/typed";
 import type { ReportsApi } from "./api";
 import { reportQueryToParams } from "./logic";
-import { toBackendKey, toBackendQuery, toCatalogue, toExportBody, toExportJob, toReportResult, toAskResult } from "./adapt";
+import { fromBackendKey, toBackendKey, toBackendQuery, toCatalogue, toExportBody, toExportJob, toReportResult, toAskResult } from "./adapt";
 import type {
   Dashboard,
+  DashboardCreate,
+  DashboardUpdate,
+  DashboardWidget,
+  ReportKey,
   ReportSchedule,
   ReportSummary,
   ScheduleRun,
@@ -18,6 +23,28 @@ import type {
 import { createViewVia, deleteViewVia, listViewsVia, updateViewVia } from "./views";
 
 const enc = encodeURIComponent;
+
+/** A widget from the backend: its report key mapped to the frontend's (an unknown key is kept; the widget then reads "not available"). */
+function toWidget(w: Schema<"WidgetRead">): DashboardWidget {
+  return { ...w, report_key: (fromBackendKey(w.report_key) ?? w.report_key) as ReportKey, filters: w.filters as DashboardWidget["filters"], unavailable: w.unavailable ?? false };
+}
+
+export function toDashboard(d: Schema<"DashboardRead">): Dashboard {
+  return { ...d, widgets: d.widgets.map(toWidget) };
+}
+
+/** A widget as saved: backend report key, no `unavailable`, and no placeholder ids from optimistic edits. */
+function toWriteWidget(w: DashboardWidget | Omit<DashboardWidget, "id">): Schema<"WidgetWrite"> {
+  const rest: Partial<DashboardWidget> = { ...w };
+  delete rest.unavailable;
+  const id = "id" in w && w.id && !w.id.startsWith("pending-") ? w.id : null;
+  return { ...rest, id, report_key: toBackendKey(w.report_key) } as Schema<"WidgetWrite">;
+}
+
+function toDashboardBody(body: DashboardCreate | DashboardUpdate) {
+  const { widgets, ...rest } = body;
+  return { ...rest, ...(widgets ? { widgets: widgets.map(toWriteWidget) } : {}) };
+}
 
 export const reportsHttp: ReportsApi = {
   catalogue: async (signal) => toCatalogue(await callOp("list_reports", { signal })),
@@ -74,18 +101,21 @@ export const reportsHttp: ReportsApi = {
     const list = await callOp("list_members", { signal });
     return list.filter((m) => m.status === "active").map((m) => ({ id: m.user_id, email: m.email, name: m.full_name }));
   },
-  // MOCK: GET /dashboards not in openapi.json (owner dashboard, Build Map #171 / B3B).
-  listDashboards: async (q, signal) => (await request<{ items: Dashboard[] }>("/dashboards", { query: { include_archived: q.include_archived }, signal })).items,
-  // MOCK: GET /dashboards/{id} not in openapi.json.
-  getDashboard: (id, signal) => request<Dashboard>(`/dashboards/${enc(id)}`, { signal }),
-  // MOCK: POST /dashboards not in openapi.json.
-  createDashboard: (body, opts) => request<Dashboard>("/dashboards", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /dashboards/{id} not in openapi.json.
-  updateDashboard: (id, body, ifMatch) => request<Dashboard>(`/dashboards/${enc(id)}`, { method: "PATCH", body, ifMatch }),
-  // MOCK: DELETE /dashboards/{id} not in openapi.json (archives; 409 has_dependents).
-  archiveDashboard: async (id, ifMatch) => {
-    await request(`/dashboards/${enc(id)}`, { method: "DELETE", ifMatch });
+  listDashboards: async (q, signal) => {
+    const out: Dashboard[] = [];
+    let cursor: string | null | undefined;
+    do {
+      const page = await callOp("list_dashboards", { query: { include_archived: q.include_archived, cursor, limit: 100 }, signal });
+      out.push(...page.items.map(toDashboard));
+      cursor = page.next_cursor;
+    } while (cursor && out.length < 1000);
+    return out;
   },
-  // MOCK: POST /dashboards/{id}/restore not in openapi.json.
-  restoreDashboard: (id) => request<Dashboard>(`/dashboards/${enc(id)}/restore`, { method: "POST", idempotencyKey: false }),
+  getDashboard: async (id, signal) => toDashboard(await callOp("get_dashboard", { path: { dashboard_id: id }, signal })),
+  createDashboard: async (body, opts) => toDashboard(await callOp("create_dashboard", { body: toDashboardBody(body) as Schema<"DashboardCreate">, idempotencyKey: opts?.idempotencyKey })),
+  updateDashboard: async (id, body, ifMatch) => toDashboard(await callOp("update_dashboard", { path: { dashboard_id: id }, body: toDashboardBody(body) as Schema<"DashboardUpdate">, ifMatch })),
+  archiveDashboard: async (id, ifMatch) => {
+    await callOp("archive_dashboard", { path: { dashboard_id: id }, ifMatch });
+  },
+  restoreDashboard: async (id) => toDashboard(await callOp("restore_dashboard", { path: { dashboard_id: id } })),
 };

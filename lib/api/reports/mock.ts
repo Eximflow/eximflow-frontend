@@ -10,7 +10,7 @@
  *   `active ↔ paused` toggles, "Send now" only once approved, If-Match on every write (428 without, 412 stale),
  *   archive/restore, only the creator or a workspace manager edits.
  * - Dashboards: ≤ 12 widgets, widgets must reference a report and a numeric measure, team dashboards need
- *   `tenant:manage`, one team default, archiving a dashboard a schedule emails → 409 has_dependents.
+ *   `settings:manage`, one team default, archiving a dashboard a schedule emails → 409 has_dependents.
  * - Saved views run on F0's `/saved-views` mock (page `report:<key>`); deleting one that a schedule or widget
  *   uses → 409 has_dependents.
  *
@@ -746,7 +746,7 @@ export const reportsMockApi: ReportsApi = {
       if (prior && dashboards.has(prior)) return mockResponse(dashboards.get(prior));
     }
     const scope = body.scope ?? "user";
-    if ((scope === "team" || body.is_default) && !has("tenant:manage")) throw forbidden("Only owners and admins make team dashboards.");
+    if ((scope === "team" || body.is_default) && !has("settings:manage")) throw forbidden("Only owners and admins make team dashboards.");
     const errors = validateDashboard(body, { definitions: REPORTS });
     if (!errors.name && nameTaken(body.name, scope)) errors.name = "nameTaken";
     if (Object.keys(errors).length) throw validation(errors);
@@ -771,7 +771,7 @@ export const reportsMockApi: ReportsApi = {
   async updateDashboard(id, body: DashboardUpdate, ifMatch) {
     const current = dashboards.get(id);
     checkVersion(current.version, ifMatch);
-    if (current.scope === "team" ? !has("tenant:manage") : current.owner_user_id !== session().userId) throw forbidden(current.scope === "team" ? "Only owners and admins change team dashboards." : "Only its owner changes this dashboard.");
+    if (current.scope === "team" ? !has("settings:manage") : current.owner_user_id !== session().userId) throw forbidden(current.scope === "team" ? "Only owners and admins change team dashboards." : "Only its owner changes this dashboard.");
     if (body.is_default && current.scope !== "team") throw validation({ is_default: "nameRequired" });
     const errors = validateDashboard(body, { definitions: REPORTS, partial: true });
     if (body.name !== undefined && !errors.name && nameTaken(body.name, current.scope, id)) errors.name = "nameTaken";
@@ -791,7 +791,7 @@ export const reportsMockApi: ReportsApi = {
   async archiveDashboard(id, ifMatch) {
     const current = dashboards.get(id);
     checkVersion(current.version, ifMatch);
-    if (current.scope === "team" ? !has("tenant:manage") : current.owner_user_id !== session().userId) throw forbidden("You can't archive this dashboard.");
+    if (current.scope === "team" ? !has("settings:manage") : current.owner_user_id !== session().userId) throw forbidden("You can't archive this dashboard.");
     const sch = schedules.list().filter((s) => s.target.kind === "dashboard" && s.target.dashboard_id === id);
     if (sch.length) throw mockError(409, "Scheduled reports still email this dashboard.", { code: "has_dependents", dependents: [{ subject_type: "report_schedule", label: "Scheduled reports", count: sch.length, refs: sch.map((s) => s.name) }] }, "Still in use");
     dashboards.update(id, { is_default: false }, ifMatch);

@@ -29,8 +29,8 @@ import {
   IconPlus,
 } from "@/components/ui/icons";
 import { DependentsList, ErrorPanel } from "@/components/patterns";
-import { ApiError } from "@/lib/api/core/errors";
-import { useErrorText } from "@/lib/i18n/errors";
+import { ApiError, isConflictError } from "@/lib/api/core/errors";
+import { usePermission } from "@/lib/permissions";
 import type { Dashboard, DashboardWidget } from "@/lib/api/reports";
 import {
   reportsKeys,
@@ -46,6 +46,8 @@ import {
   BoardSkeleton,
   DashboardBoard,
   DashboardNameDialog,
+  invalidWidgetIndex,
+  useDashboardErrorText,
 } from "./dashboard";
 import { ScheduleDialog } from "./schedule-dialog";
 
@@ -69,7 +71,7 @@ export function canEditDashboard(
 ): boolean {
   if (d.archived_at) return false;
   return d.scope === "team"
-    ? ws.permissions.includes("tenant:manage")
+    ? ws.permissions.includes("settings:manage")
     : d.owner_user_id === ws.userId || !d.owner_user_id;
 }
 
@@ -79,7 +81,7 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
   const ws = useReportWorkspace();
   const router = useRouter();
   const toast = useToast();
-  const errorText = useErrorText();
+  const errorText = useDashboardErrorText();
   const update = useUpdateDashboard();
   const archive = useArchiveDashboard();
   const restore = useRestoreDashboard();
@@ -91,8 +93,10 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
   const [archiving, setArchiving] = useState(false);
   const [blocked, setBlocked] = useState<ApiError | null>(null);
   const [scheduling, setScheduling] = useState(false);
+  const [invalidIndex, setInvalidIndex] = useState<number | null>(null);
+  const [stale, setStale] = useState(false);
   const canEdit = !!dashboard && canEditDashboard(dashboard, ws);
-  const manage = ws.permissions.includes("tenant:manage");
+  const manage = usePermission("settings:manage");
 
   // Edits in quick succession (two moves in a row) run one after another, each with the version the previous
   // one returned, so they never trip over their own If-Match.
@@ -105,9 +109,15 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
     queue.current = queue.current.then(() => {
       const latest =
         qc.getQueryData<Dashboard>(reportsKeys.dashboard(id)) ?? dashboard;
+      setInvalidIndex(null);
       return update
         .mutateAsync({ dashboard: latest, body: { widgets } })
-        .catch((e) => toast(errorText(e), { tone: "block" }));
+        .catch((e) => {
+          if (isConflictError(e) || (e instanceof ApiError && e.kind === "precondition_failed")) return setStale(true);
+          const bad = invalidWidgetIndex(e);
+          if (bad !== null) setInvalidIndex(bad);
+          toast(errorText(e), { tone: "block" });
+        });
     });
   };
 
@@ -286,6 +296,26 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
           </div>
         )}
       </Dialog>
+      <Dialog
+        open={stale}
+        onClose={() => setStale(false)}
+        size="sm"
+        title={tl("dashboard.staleTitle")}
+        description={tl("dashboard.staleBody")}
+        footer={
+          <Button
+            variant="primary"
+            onClick={() => {
+              setStale(false);
+              void qc.invalidateQueries({ queryKey: ["dashboards"] });
+            }}
+          >
+            {tl("dashboard.reload")}
+          </Button>
+        }
+      >
+        <div />
+      </Dialog>
       <ScheduleDialog
         open={scheduling}
         onClose={() => setScheduling(false)}
@@ -301,6 +331,7 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
     setAdding,
     setScheduling,
     saveWidgets,
+    invalidIndex,
     update,
     restore,
   };
@@ -451,6 +482,7 @@ export function DashboardScreen({ id }: { id: string }) {
           dashboard={d}
           editing={editingNow}
           onChange={actions.saveWidgets}
+          invalidIndex={actions.invalidIndex}
         />
         {!d.widgets.length && actions.canEdit && !editingNow && (
           <div className="flex justify-center">
