@@ -18,6 +18,7 @@ import { useGoodsReceipts, useReverseGoodsReceipt } from "@/lib/api/stock/hooks"
 import { ReceiptDialog } from "@/components/stock/receipt-dialog";
 import { Section, useApiErrorText, useLooseT, usePermSet, useToday } from "@/components/products/shared";
 import { Amount, CargoReady, PoStatus } from "./common";
+import { PoBillsTab } from "./po-bills-tab";
 import { PoLines, useMissingText } from "./po-lines";
 import { AcknowledgeDialog, AdvanceDialog, IssueDialog } from "./po-dialogs";
 import "@/components/products/ai-fixtures";
@@ -227,22 +228,7 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
           },
           { id: "receipts", label: t("tabs.receipts"), count: receipts.items.length || null, content: <ReceiptsTab po={d} receipts={receipts.items} loading={receipts.query.isLoading} canReceive={write_ && ["issued", "acknowledged", "in_production", "ready", "dispatched"].includes(d.status)} onReceive={() => setDialog("receive")} /> },
           { id: "advances", label: t("tabs.advances"), count: paymentList.length || null, content: <AdvancesTab po={d} payments={paymentList} loading={payments.isLoading} hidden={costsHidden} canRecord={g.canRecordAdvance} onRecord={() => setDialog("advance")} /> },
-          {
-            id: "bills",
-            label: t("tabs.bills"),
-            content: (
-              <Section title={t("bills.title")} description={t("bills.description")}>
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 md:px-5">
-                  <p className="m-0 max-w-prose text-[13px] text-ink-3">{costsHidden ? t("guards.costsHidden") : t("bills.body", { ref: d.ref })}</p>
-                  {!costsHidden && (
-                    <ButtonLink href={`/payments/bills?purchase_order=${encodeURIComponent(d.ref)}`} variant="secondary" size="sm">
-                      {t("bills.open")}
-                    </ButtonLink>
-                  )}
-                </div>
-              </Section>
-            ),
-          },
+          { id: "bills", label: t("tabs.bills"), content: <PoBillsTab po={d} hidden={costsHidden} canAdd={perms.has("finance:write") && d.status !== "draft" && d.status !== "cancelled"} /> },
           {
             id: "documents",
             label: t("tabs.documents"),
