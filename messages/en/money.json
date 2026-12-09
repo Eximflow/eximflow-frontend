@@ -688,7 +688,7 @@
     "noClaims": "No credited claims without a scrip for this programme.",
     "creditedTotal": "Credited: {amount}",
     "expiryHint": "Filled from the country pack",
-    "movements": "Uses and transfers",
+    "movements": "History",
     "movementsTitle": "{number}: uses and transfers",
     "noMovements": "Nothing used or transferred yet.",
     "reverse": "Reverse",

@@ -32,7 +32,7 @@ test.describe("scrips on the real-API screens (INC-03)", () => {
     await expect(page.getByText(/Scrip transferred · discount/).first()).toBeVisible();
 
     await page.getByRole("button", { name: "Actions for RODTEP-SCRIP-2026-000814" }).click();
-    await page.getByRole("menuitem", { name: "Uses and transfers" }).click();
+    await page.getByRole("menuitem", { name: "History", exact: true }).click();
     const list = page.getByRole("dialog", { name: /uses and transfers/ });
     await list.getByRole("button", { name: "Reverse" }).first().click();
     const confirm = page.getByRole("dialog", { name: "Reverse this entry" });

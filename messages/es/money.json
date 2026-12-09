@@ -688,7 +688,7 @@
     "noClaims": "No hay reclamaciones acreditadas sin scrip para este programa.",
     "creditedTotal": "Acreditado: {amount}",
     "expiryHint": "Se completa desde el paquete de país",
-    "movements": "Usos y transferencias",
+    "movements": "Historial",
     "movementsTitle": "{number}: usos y transferencias",
     "noMovements": "Aún no se ha usado ni transferido nada.",
     "reverse": "Revertir",

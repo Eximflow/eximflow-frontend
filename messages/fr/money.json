@@ -688,7 +688,7 @@
     "noClaims": "Aucune demande créditée sans scrip pour ce programme.",
     "creditedTotal": "Crédité : {amount}",
     "expiryHint": "Renseignée à partir du pack pays",
-    "movements": "Utilisations et cessions",
+    "movements": "Historique",
     "movementsTitle": "{number} : utilisations et cessions",
     "noMovements": "Rien n'a encore été utilisé ni cédé.",
     "reverse": "Annuler",

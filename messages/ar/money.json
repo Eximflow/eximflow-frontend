@@ -688,7 +688,7 @@
     "noClaims": "لا توجد مطالبات مقيدة بلا سكريب لهذا البرنامج.",
     "creditedTotal": "المقيد: {amount}",
     "expiryHint": "يُملأ من حزمة البلد",
-    "movements": "الاستخدامات والتحويلات",
+    "movements": "السجل",
     "movementsTitle": "{number}: الاستخدامات والتحويلات",
     "noMovements": "لم يُستخدم شيء ولم يُحوَّل بعد.",
     "reverse": "عكس",
