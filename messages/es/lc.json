@@ -257,6 +257,24 @@
       "extendWhy": "La fecha ya pasó o pasará antes de que se pueda embarcar la mercancía."
     }
   },
+  "read": {
+    "done": "Leído con un {pct} % de confianza. No se guarda nada hasta que guardes la carta de crédito; revisa primero el texto.",
+    "doneAmendment": "Leído con un {pct} % de confianza. No se guarda nada hasta que registres la enmienda; revisa primero el texto.",
+    "notParsed": "El texto aún no se puede interpretar. Corrígelo en el cuadro antes de guardar.",
+    "checkHeading": "{count, plural, one {# línea por revisar} other {# líneas por revisar}}",
+    "checkThis": "Revisa esto",
+    "notFound": "No aparece en el texto. Añádelo a mano si el documento lo incluye.",
+    "evidence": "Dónde se leyó",
+    "evidencePage": "Página {page}",
+    "chooseFile": "Elige un PDF o una imagen de la carta de crédito.",
+    "errors": {
+      "tooLarge": "Este archivo supera los 10 MB. Divídelo o comprímelo e inténtalo de nuevo.",
+      "unsupported": "Sube un archivo PDF, PNG, JPEG o TIFF, o pega el texto SWIFT.",
+      "unreadable": "No pudimos leer campos SWIFT de este archivo. Sube una copia más nítida o pega el texto SWIFT.",
+      "off": "La lectura de documentos está desactivada en tu espacio de trabajo. Pega el texto SWIFT.",
+      "blocked": "El análisis antivirus bloqueó este archivo."
+    }
+  },
   "amendments": {
     "title": "Enmiendas",
     "record": "Registrar enmienda",

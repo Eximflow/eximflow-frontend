@@ -257,6 +257,24 @@
       "extendWhy": "La date est passée, ou le sera avant que les marchandises puissent partir."
     }
   },
+  "read": {
+    "done": "Lu avec une confiance de {pct} %. Rien n’est enregistré tant que vous n’enregistrez pas la lettre de crédit ; vérifiez d’abord le texte.",
+    "doneAmendment": "Lu avec une confiance de {pct} %. Rien n’est enregistré tant que vous n’enregistrez pas l’amendement ; vérifiez d’abord le texte.",
+    "notParsed": "Le texte n’est pas encore interprétable. Corrigez-le dans la zone avant d’enregistrer.",
+    "checkHeading": "{count, plural, one {# ligne à vérifier} other {# lignes à vérifier}}",
+    "checkThis": "À vérifier",
+    "notFound": "Introuvable dans le texte. Ajoutez-le à la main si le document le contient.",
+    "evidence": "Où cela a été lu",
+    "evidencePage": "Page {page}",
+    "chooseFile": "Choisissez un PDF ou une image de la lettre de crédit.",
+    "errors": {
+      "tooLarge": "Ce fichier dépasse 10 Mo. Découpez-le ou compressez-le, puis réessayez.",
+      "unsupported": "Téléversez un fichier PDF, PNG, JPEG ou TIFF, ou collez le texte SWIFT.",
+      "unreadable": "Nous n’avons pas pu lire de champs SWIFT dans ce fichier. Téléversez une copie plus nette ou collez le texte SWIFT.",
+      "off": "La lecture de documents est désactivée pour votre espace de travail. Collez le texte SWIFT.",
+      "blocked": "Ce fichier a été bloqué par l’analyse antivirus."
+    }
+  },
   "amendments": {
     "title": "Modifications",
     "record": "Enregistrer une modification",
