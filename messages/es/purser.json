@@ -28,6 +28,7 @@
       "older": "Anteriores"
     },
     "untitled": "Nueva conversación",
+    "showArchived": "Mostrar archivadas",
     "messages": "{count, plural, one {# mensaje} other {# mensajes}}",
     "skill": "Habilidad · {name}",
     "label": "Conversaciones",

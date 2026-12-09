@@ -28,6 +28,7 @@
       "older": "Older"
     },
     "untitled": "New conversation",
+    "showArchived": "Show archived",
     "messages": "{count, plural, one {# message} other {# messages}}",
     "skill": "Skill · {name}",
     "label": "Conversations",
@@ -836,7 +837,7 @@
     "propose_memory": "Suggested a fact to confirm"
   },
   "errors": {
-    "archived": "This conversation is archived. Restore it to ask again.",
+    "archived": "Restore this conversation to continue.",
     "skillNotActive": "That skill has no active version. Start the conversation without it, or activate a version in Skills.",
     "tryAgain": "Ask again",
     "generic": "That didn't work. Try again."

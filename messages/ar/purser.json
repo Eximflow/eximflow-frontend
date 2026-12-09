@@ -28,6 +28,7 @@
       "older": "أقدم"
     },
     "untitled": "محادثة جديدة",
+    "showArchived": "عرض المؤرشفة",
     "messages": "{count, plural, one {رسالة واحدة} two {رسالتان} few {# رسائل} many {# رسالة} other {# رسالة}}",
     "skill": "مهارة · {name}",
     "label": "المحادثات",
