@@ -37,6 +37,20 @@ describe("incentivesHttp.calendar", () => {
     expect(url.searchParams.getAll("kind")).toEqual(["registration_renewal", "claim_deadline"]);
   });
 
+  it("sends exactly from and to, and no kind, when no kind is filtered", async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ items: [] }), { status: 200, headers: { "content-type": "application/json" } }));
+    vi.stubGlobal("fetch", fetchMock);
+    setApiMode("http");
+    await incentivesHttp.calendar({ from: "2026-09-11", to: "2027-06-08" });
+    const calls = fetchMock.mock.calls as unknown as [unknown, unknown?][];
+    const first = calls[0]![0];
+    const url = new URL(first instanceof Request ? first.url : String(first), "http://localhost");
+    expect([...url.searchParams.entries()]).toEqual([
+      ["from", "2026-09-11"],
+      ["to", "2027-06-08"],
+    ]);
+  });
+
   it("mock mode still serves the calendar through the switchable adapter", async () => {
     setApiMode("mock");
     const res = await incentivesApi.calendar({ kind: ["registration_renewal"] });
