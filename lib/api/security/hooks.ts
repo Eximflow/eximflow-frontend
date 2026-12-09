@@ -3,9 +3,8 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getApiMode } from "@/lib/api/core/config";
 import { useSession } from "@/lib/auth/session-context";
-import type { ClerkSessionsApi } from "@/components/settings/security/clerk-sessions-api";
 import { removeFrom, useSetupMutation } from "@/lib/api/setup/query";
-import type { SecurityPolicy, SecurityPolicyUpdate, SessionInfo } from "./api";
+import type { ClerkSessionsApi, SecurityPolicy, SecurityPolicyUpdate, SessionInfo } from "./api";
 import { securityApi } from "./index";
 
 export const securityKeys = { policy: ["workspace", "security"] as const, sessions: ["me", "sessions"] as const, clerkSessions: ["me", "sessions", "clerk"] as const };

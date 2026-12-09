@@ -25,16 +25,22 @@ export interface ClerkSessionLike {
   } | null;
 }
 
-/** IPv4 keeps the first two octets (`103.21.•••.•••`), IPv6 the first two groups (`2401:4900:•••`); missing → "". */
+const IPV4 = /^(\d{1,3})\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/;
+
+/**
+ * IPv4 keeps the first two octets (`103.21.•••.•••`), also inside an IPv4-mapped IPv6 (`::ffff:103.21.4.5`); IPv6
+ * keeps at most the first two groups written before any `::` (`2401:4900:•••`, `2401::1` → `2401:•••`, `::1` → "").
+ * Missing or unreadable → "".
+ */
 export function maskIp(ip: string | null | undefined): string {
   const a = (ip ?? "").trim();
   if (!a) return "";
-  if (a.includes(":")) {
-    const groups = a.split(":").filter(Boolean);
-    return groups.length ? `${groups.slice(0, 2).join(":")}:•••` : "";
-  }
-  const octets = a.split(".");
-  return octets.length === 4 ? `${octets[0]}.${octets[1]}.•••.•••` : "";
+  const v4 = IPV4.exec(a.replace(/^::ffff:/i, ""));
+  if (v4) return `${v4[1]}.${v4[2]}.•••.•••`;
+  if (!a.includes(":")) return "";
+  // Only the groups before "::" are the prefix; anything after it is the tail of the address.
+  const head = a.split("::")[0].split(":").filter(Boolean);
+  return head.length ? `${head.slice(0, 2).join(":")}:•••` : "";
 }
 
 /**

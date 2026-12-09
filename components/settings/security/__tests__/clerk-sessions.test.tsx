@@ -115,7 +115,9 @@ describe("SET-15 sessions from Clerk (#11)", () => {
     // A rejected revoke shows the error and keeps the row.
     revokeFailures = 1;
     fireEvent.click(within(row(panel, /iPhone · Safari 18/)).getByRole("button", { name: "Sign out" }));
-    expect(await screen.findByRole("alert")).toBeTruthy();
+    const failed = await screen.findByText("Something went wrong. Try again.");
+    expect(failed.closest("[role='alert']")).toBeTruthy();
+    expect(screen.queryByText("Signed out of iPhone")).toBeNull();
     await waitFor(() => expect(row(panel, /iPhone · Safari 18/)).toBeTruthy());
     expect(phone.revoke).toHaveBeenCalledTimes(1);
 

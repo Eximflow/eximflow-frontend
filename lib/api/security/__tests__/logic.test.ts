@@ -9,7 +9,16 @@ describe("security logic: Clerk sessions (#11)", () => {
 
   it("maskIp keeps the first two IPv6 groups", () => {
     expect(maskIp("2401:4900:1c2a:5f::1")).toBe("2401:4900:•••");
-    expect(maskIp("::1")).toBe("1:•••");
+    expect(maskIp("2401::1")).toBe("2401:•••");
+    expect(maskIp("2401:4900::5f:1")).toBe("2401:4900:•••");
+    // Nothing before "::": no prefix to show.
+    expect(maskIp("::1")).toBe("");
+    expect(maskIp("fe80::1c2a:5f%en0")).toBe("fe80:•••");
+  });
+
+  it("maskIp applies the IPv4 rule to IPv4-mapped IPv6", () => {
+    expect(maskIp("::ffff:103.21.4.5")).toBe("103.21.•••.•••");
+    expect(maskIp("::FFFF:49.36.12.7")).toBe("49.36.•••.•••");
   });
 
   it("maskIp returns empty for missing or odd input", () => {

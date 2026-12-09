@@ -53,22 +53,25 @@ export function WorkspaceList({ onDone }: { onDone?: () => void }) {
   const notReady = clerkMode && !org;
   const choose = async (ws: Workspace) => {
     if (notReady) return;
-    onDone?.();
-    if (ws.id === session.workspace.id) return;
+    if (ws.id === session.workspace.id) return onDone?.();
     if (clerkMode) {
       try {
         if (!ws.org || !org) throw new Error("No Clerk organisation for this workspace.");
         await org.setActiveOrg(ws.org);
       } catch {
+        onDone?.();
         toast(t("workspace.switchFailed", { name: ws.name }), { tone: "block" });
         return;
       }
-      // Everything cached belongs to the old workspace.
-      client.clear();
+      // Everything cached belongs to the old workspace: drop it all to its initial state (nothing from the old
+      // workspace stays on screen) and refetch what's mounted with the new organisation's token, even on "/".
+      void client.resetQueries();
       router.push("/");
+      onDone?.();
       toast(t("workspace.switched", { name: ws.name }));
       return;
     }
+    onDone?.();
     // Everything cached belongs to the old workspace.
     client.removeQueries();
     switchWorkspace(ws);

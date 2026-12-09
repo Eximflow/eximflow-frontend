@@ -7,14 +7,9 @@
  * hands the screen this API through `onReady`; `null` until Clerk has loaded.
  */
 import { useCallback, useState } from "react";
-import type { SessionInfo } from "@/lib/api/security";
+import type { ClerkSessionsApi } from "@/lib/api/security";
 
-export interface ClerkSessionsApi {
-  /** The signed-in person's sessions: the current one first, then the most recently active. */
-  list(): Promise<SessionInfo[]>;
-  /** End another session. Rejects for the current session (the list never offers it). */
-  revoke(id: string): Promise<void>;
-}
+export type { ClerkSessionsApi };
 
 export interface ClerkSessionsBridgeProps {
   onReady: (api: ClerkSessionsApi | null) => void;
