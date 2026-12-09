@@ -397,20 +397,19 @@ export function cargoReadyTone(days: number | null): "neutral" | "warn" | "block
 
 /* ================================================================ supplier advances (PO-05) */
 
-/** The total of advances that count against the order: paid, recorded, approved or waiting. */
+/** The total of payments that count against the order: drafted and recorded (not cancelled). */
 export function advancesTotal(payments: readonly Pick<OutgoingPayment, "amount" | "currency" | "status">[], currency: string): string {
-  const counted = payments.filter((p) => p.currency === currency && p.status !== "rejected" && p.status !== "cancelled");
+  const counted = payments.filter((p) => p.currency === currency && p.status !== "cancelled");
   return toFixed(quantize(sum(counted.map((p) => p.amount)), minorUnits(currency) ?? 2));
 }
 
 /** An advance form check: positive amount in the order's currency, not above what's left to pay. */
-export function advanceIssue(d: { amount: string; currency: string; paid_on?: string | null; reference?: string | null }, order: { currency: string; total_amount: string | null }, alreadyCounted: string): Issue | null {
+export function advanceIssue(d: { amount: string; currency: string }, order: { currency: string; total_amount: string | null }, alreadyCounted: string): Issue | null {
   const amt = tryDec(d.amount);
   if (!amt || cmp(amt, 0) <= 0) return { code: "amount_positive", field: "amount" };
   const mu = minorUnits(d.currency) ?? 2;
   if (cmp(quantize(amt, mu, "down"), amt) !== 0) return { code: "too_precise", field: "amount", params: { currency: d.currency } };
   if (d.currency !== order.currency) return { code: "currency_mismatch", field: "currency", params: { currency: d.currency, expected: order.currency } };
-  if (!!d.paid_on !== !!d.reference) return { code: d.paid_on ? "reference_required" : "paid_on_required", field: d.paid_on ? "reference" : "paid_on" };
   if (order.total_amount && cmp(add(alreadyCounted, amt), order.total_amount) > 0) {
     return { code: "advance_exceeds_total", field: "amount", params: { left: toFixed(quantize(sub(order.total_amount, alreadyCounted), mu)) } };
   }
