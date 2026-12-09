@@ -254,6 +254,8 @@ test.describe("keyboard: each page's main action", () => {
       await expect(dlg).toBeVisible();
       await expect.poll(() => dlg.evaluate((d) => d.contains(document.activeElement))).toBe(true);
       await page.keyboard.press("Escape");
+      // The first field may be a combobox that opens its list on focus (#181): that Escape closes the list, the next the dialog.
+      if (await dlg.isVisible()) await page.keyboard.press("Escape");
       await expect(dlg).toBeHidden();
       await expect.poll(() => page.evaluate(() => (document.activeElement?.textContent ?? "").trim())).toMatch(control);
     });

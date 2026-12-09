@@ -55,6 +55,8 @@ test.describe("SHP-01 Shipments list", () => {
     const dialog = page.getByRole("dialog", { name: "New shipment" });
     await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
+    // The first field is a combobox that opens its list on focus (#181): that Escape closes the list, the next the dialog.
+    if (await dialog.isVisible()) await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   });
 
