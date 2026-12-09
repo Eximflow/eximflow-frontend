@@ -1,0 +1,159 @@
+{
+  "title": "Entités juridiques",
+  "intro": "Les sociétés par lesquelles votre groupe commerce. Chacune a son propre profil, sa devise de base, son exercice et sa numérotation ; l’une est l’entité par défaut des nouveaux enregistrements.",
+  "readOnly": "Les propriétaires et les administrateurs modifient les entités juridiques.",
+  "add": "Ajouter une entité juridique",
+  "showArchived": "Afficher les archivées",
+  "tabs": {
+    "label": "Vues des entités juridiques",
+    "entities": "Entités",
+    "group": "Groupe",
+    "intercompany": "Opérations intragroupe"
+  },
+  "col": {
+    "code": "Code",
+    "legalName": "Raison sociale",
+    "country": "Pays",
+    "currency": "Devise de base"
+  },
+  "badge": {
+    "default": "Par défaut",
+    "archived": "Archivée le {date}"
+  },
+  "empty": {
+    "title": "Aucune entité juridique pour l’instant",
+    "body": "Ajoutez la société par laquelle vous commercez. Un groupe de plusieurs sociétés ajoute chacune d’elles ici."
+  },
+  "actions": {
+    "edit": "Modifier",
+    "makeDefault": "Définir par défaut",
+    "nowDefault": "{code} est maintenant l’entité par défaut",
+    "delete": "Retirer"
+  },
+  "delete": {
+    "title": "Retirer {code} ?",
+    "body": "L’entité est archivée et disparaît des listes. Le retrait est refusé tant qu’elle a des commandes, des factures ou d’autres enregistrements.",
+    "confirm": "Retirer l’entité",
+    "done": "{code} retirée"
+  },
+  "form": {
+    "addTitle": "Ajouter une entité juridique",
+    "editTitle": "Modifier {code}",
+    "create": "Ajouter l’entité",
+    "save": "Enregistrer les modifications",
+    "code": "Code de l’entité",
+    "codeHelp": "Un code court utilisé dans les listes et les références, par exemple SYN-HK.",
+    "legalName": "Raison sociale",
+    "tradeName": "Nom commercial",
+    "country": "Pays",
+    "countryHelp": "Détermine le pack pays : identifiants fiscaux, déclarations et vocabulaire.",
+    "baseCurrency": "Devise de base",
+    "fyStart": "L’exercice commence en",
+    "timezone": "Fuseau horaire",
+    "addressSection": "Adresse du siège",
+    "line1": "Adresse",
+    "city": "Ville",
+    "region": "État ou région",
+    "postalCode": "Code postal",
+    "notes": "Notes",
+    "makeDefault": "Faire de celle-ci l’entité par défaut",
+    "makeDefaultHelp": "Les nouveaux enregistrements démarrent dans l’entité par défaut, sauf si la personne ne travaille que dans une autre."
+  },
+  "errors": {
+    "code": "Saisissez un code court pour cette entité.",
+    "codeFormat": "Utilisez des lettres, des chiffres, des points, des tirets ou des tirets bas (20 au maximum).",
+    "legalName": "Saisissez la raison sociale.",
+    "country": "Choisissez un pays.",
+    "currency": "Choisissez la devise de base.",
+    "month": "Choisissez le mois de début de l’exercice.",
+    "timezone": "Choisissez un fuseau horaire.",
+    "address": "Renseignez l’adresse et la ville, ou laissez l’adresse vide."
+  },
+  "detail": {
+    "title": "{code}",
+    "edit": "Modifier l’entité",
+    "address": "Adresse du siège",
+    "registrations": "Immatriculations",
+    "noRegistrations": "Aucune immatriculation enregistrée pour cette entité.",
+    "manageRegistrations": "Gérer les immatriculations",
+    "linked": "Enregistrements liés",
+    "bankAccounts": "{count, plural, one {compte bancaire} other {comptes bancaires}}",
+    "locations": "{count, plural, one {site} other {sites}}",
+    "tabs": {
+      "label": "Sections de l’entité",
+      "profile": "Profil",
+      "numbering": "Numérotation"
+    },
+    "status": {
+      "active": "Active",
+      "expiring": "Expire bientôt",
+      "expired": "Expirée",
+      "not_yet_valid": "Pas encore valide"
+    }
+  },
+  "numbering": {
+    "intro": "Séries de références de {code}. Elles sont distinctes de celles des autres entités : chaque société garde sa propre séquence.",
+    "list": "Séries de numérotation",
+    "edit": "Modifier",
+    "editSeries": "Modifier la numérotation de {name}",
+    "editTitle": "Numérotation de {name}",
+    "workspaceSeries": "Utilise la série de l’espace de travail",
+    "setUp": "Configurer",
+    "setUpSeries": "Configurer la numérotation de {name} pour cette entité"
+  },
+  "group": {
+    "consolidated": "Consolidé",
+    "consolidatedMeta": "En {currency}, hors opérations intragroupe, au {date}",
+    "perEntity": "Chiffres par entité",
+    "baseCurrency": "Devise de base {currency}",
+    "none": "Rien d’ouvert",
+    "intercompany": "{amount} intragroupe",
+    "unconverted": "Non converti : {list}",
+    "footnote": "Les chiffres consolidés excluent les opérations entre vos propres entités, pour que rien ne soit compté deux fois.",
+    "measures": {
+      "open_sales_orders": "Commandes clients ouvertes",
+      "open_purchase_orders": "Commandes fournisseurs ouvertes",
+      "receivables": "Créances clients"
+    },
+    "empty": {
+      "title": "Aucun chiffre pour l’instant",
+      "body": "Les chiffres apparaissent dès que vos entités ont des commandes ou des factures."
+    }
+  },
+  "intercompany": {
+    "filter": "Afficher les opérations de",
+    "allEntities": "Toutes les entités",
+    "hint": "Chaque paire associe une commande client dans une entité et la commande fournisseur correspondante dans une autre.",
+    "col": {
+      "trade": "Vendeur vers acheteur",
+      "salesOrder": "Commande client",
+      "purchaseOrder": "Commande fournisseur",
+      "total": "Total",
+      "created": "Liée le"
+    },
+    "openSalesOrder": "Ouvrir la commande client {ref}",
+    "openPurchaseOrder": "Ouvrir la commande fournisseur {ref}",
+    "noTotal": "Non indiqué",
+    "empty": {
+      "title": "Aucune opération intragroupe",
+      "body": "Quand l’une de vos entités vend à une autre, la commande client et sa commande fournisseur sont listées ici."
+    }
+  },
+  "member": {
+    "col": "Entités",
+    "all": "Toutes les entités",
+    "set": "Définir les entités",
+    "title": "Entités de {name}",
+    "body": "Choisissez les entités juridiques dans lesquelles cette personne travaille. Elle ne voit et ne crée des enregistrements que dans celles-ci.",
+    "scope": "Entités dans lesquelles cette personne travaille",
+    "optAll": "Toutes les entités",
+    "optAllHelp": "Aucune limite : elle travaille dans toutes les entités, y compris celles ajoutées plus tard.",
+    "optSome": "Seulement les entités que je choisis",
+    "optSomeHelp": "La première choisie est son entité de rattachement pour les nouveaux enregistrements.",
+    "pick": "Choisir des entités",
+    "pickOne": "Choisissez au moins une entité, ou passez à toutes les entités.",
+    "cancel": "Annuler",
+    "save": "Enregistrer les entités",
+    "saved": "Entités de {name} enregistrées"
+  }
+}

@@ -7,6 +7,7 @@ import { Button } from "./button";
 import { useUiT } from "./i18n";
 import { IconChevronRight, IconClose } from "./icons";
 import { Kbd } from "./kbd";
+import { useToastClear } from "./toast";
 import m from "./motion.module.css";
 import { menuItem, surface } from "./styles";
 
@@ -134,8 +135,10 @@ export function DialogBody({ children, className }: { children: ReactNode; class
 
 /** Action row: secondary actions first, primary last; full-width stacked on phones. */
 export function DialogFooter({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useToastClear(ref);
   return (
-    <div className={cn("flex flex-wrap items-center justify-end gap-2 border-t border-hairline bg-subtle px-5 py-3 max-md:flex-col-reverse max-md:items-stretch max-md:pb-[max(12px,env(safe-area-inset-bottom))] max-md:[&>*]:w-full", className)}>
+    <div ref={ref} className={cn("flex flex-wrap items-center justify-end gap-2 border-t border-hairline bg-subtle px-5 py-3 max-md:flex-col-reverse max-md:items-stretch max-md:pb-[max(12px,env(safe-area-inset-bottom))] max-md:[&>*]:w-full", className)}>
       {children}
     </div>
   );

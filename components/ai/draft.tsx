@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import type { Evidence } from "@/lib/api/core/types";
 import { useAiEnabled, useAiFeature, type AiFeatureKey } from "@/lib/api/me";
 import { getApiMode } from "@/lib/api/core/config";
@@ -84,6 +84,7 @@ export function DraftWithAiButton({ formKind, subject, current, currentDisplay, 
 export function DraftReviewDialog({ draft, current, currentDisplay, onApply, onClose, onDiscard, onOpenEvidence }: { draft: AiDraft; current?: Record<string, unknown>; currentDisplay?: Record<string, string>; onApply: (fields: DraftField[]) => void; onClose: () => void; /** Discard, Esc and close call this (default: onClose). */ onDiscard?: () => void; onOpenEvidence?: (e: Evidence) => void }) {
   const discard = onDiscard ?? onClose;
   const t = useUiT();
+  const uid = useId();
   const [picked, setPicked] = useState<Set<string>>(() => new Set(draft.fields.filter((f) => f.confidence >= LOW_CONFIDENCE).map((f) => f.path)));
   const all = picked.size === draft.fields.length;
   const chosen = useMemo(() => draft.fields.filter((f) => picked.has(f.path)), [draft.fields, picked]);
@@ -127,12 +128,14 @@ export function DraftReviewDialog({ draft, current, currentDisplay, onApply, onC
         <span className="text-[12px] text-ink-4">{t("ai.draft.selected", { n: picked.size, total: draft.fields.length })}</span>
       </div>
       <ul className="m-0 list-none divide-y divide-hairline p-0">
-        {draft.fields.map((f) => {
+        {draft.fields.map((f, i) => {
           const before = show(f.path);
           const low = f.confidence < LOW_CONFIDENCE;
+          const unverified = f.evidence.some((e) => e.verified === false);
+          const noteId = `${uid}-note-${i}`;
           return (
             <li key={f.path} className={cn("flex gap-3 px-5 py-3.5", picked.has(f.path) && "bg-ai-tint/40")}>
-              <Checkbox checked={picked.has(f.path)} onChange={(on) => toggle(f.path, on)} ariaLabel={t("ai.draft.useField", { label: f.label })} />
+              <Checkbox checked={picked.has(f.path)} onChange={(on) => toggle(f.path, on)} ariaLabel={t("ai.draft.useField", { label: f.label })} describedBy={unverified ? noteId : undefined} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <span className="text-[13px] font-medium text-ink-2">{f.label}</span>
@@ -150,8 +153,8 @@ export function DraftReviewDialog({ draft, current, currentDisplay, onApply, onC
                   )}
                   <span className={cn("font-medium", low ? "text-warn-ink" : "text-ink")}>{f.display ?? f.value}</span>
                 </div>
-                {f.evidence.some((e) => e.verified === false) && (
-                  <p role="note" className="m-0 mt-1 text-[12px] text-warn-ink">
+                {unverified && (
+                  <p id={noteId} role="note" className="m-0 mt-1 text-[12px] text-warn-ink">
                     {t("ai.draft.unverifiedNote")}
                   </p>
                 )}

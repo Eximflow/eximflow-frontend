@@ -296,6 +296,9 @@
     "/settings/ai/usage": [
       "GET /api/v1/ai/usage 403"
     ],
+    "/settings/api-keys": [
+      "GET /api/v1/api-keys 403"
+    ],
     "/settings/data/import": [
       "GET /api/v1/imports/templates/parties 403"
     ],
@@ -328,5 +331,6 @@
       "GET /api/v1/lots/{id} 404"
     ]
   },
-  "_invite_preview": "/invite/[token] (demo_owner, demo_viewer): the http smoke opens /invite/inv-demo-token, a demo token with no invitation on the backend, so preview_invitation answers 404 invitation_not_found and the screen shows its not-found state; expected since FE #10."
+  "_invite_preview": "/invite/[token] (demo_owner, demo_viewer): the http smoke opens /invite/inv-demo-token, a demo token with no invitation on the backend, so preview_invitation answers 404 invitation_not_found and the screen shows its not-found state; expected since FE #10.",
+  "_api_keys_viewer": "/settings/api-keys (demo_viewer): the backend requires integrations:manage to read API keys (api_keys.py READ = manager), so a viewer opening the URL directly gets 403 and the screen shows its no-access state; expected since FE #165 (the section is hidden from viewers)."
 }

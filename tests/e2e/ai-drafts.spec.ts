@@ -46,9 +46,47 @@ test.describe("party drawer", () => {
     await expect(page.getByText(/fields? filled by AI/)).toBeVisible();
     await expect(page.getByLabel(/Legal name/)).toHaveValue("Harborline Imports Inc.");
     await expect(page.getByText(/Review the form, then save as usual/)).toBeVisible();
+    // A toast that appears under the resting pointer pauses its timer (hover) and can cover the submit button: move away first.
+    await page.mouse.move(2, 2);
+    await expect(page.getByText(/Review the form, then save as usual/)).toBeHidden({ timeout: 15_000 });
     await page.getByRole("button", { name: "Add party" }).last().click();
     await expect(page.getByText(/Added Harborline/)).toBeVisible();
     await noHorizontalScroll(page);
+  });
+});
+
+test.describe("toast over a drawer (FE #221)", () => {
+  test("with the pointer resting on a toast, the drawer's primary button is still clickable", async ({ page }) => {
+    await page.goto("/parties?new=1");
+    await expect(page.locator("[data-screen=PTY-02]")).toBeVisible();
+    const review = await draftFromText(page, () => page.getByRole("button", { name: "Fill from a document or email" }).click());
+    await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
+    const toast = page.getByRole("status").filter({ hasText: /Added Harborline/ });
+    // Rest the pointer where the toast will appear (bottom end), over the drawer's action bar.
+    const first = page.getByRole("button", { name: "Add party" }).last();
+    await first.hover();
+    await first.click();
+    await expect(toast).toBeVisible();
+    // The record opens; keep the pointer on the toast (pausing it) and open a drawer by keyboard.
+    const tb = (await toast.boundingBox())!;
+    await page.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2);
+    await page.getByRole("button", { name: "Edit details" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("form[data-screen=PTY-03]")).toBeVisible();
+    const save = page.getByRole("button", { name: "Save changes" });
+    await expect(save).toBeVisible();
+    await expect.poll(async () => {
+      const t = await toast.boundingBox();
+      const s = await save.boundingBox();
+      return !!t && !!s && t.y + t.height <= s.y + 1;
+    }, "the toast clears the action bar").toBe(true);
+    const topmost = await save.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return hit === el || el.contains(hit);
+    });
+    expect(topmost).toBe(true);
+    await save.click({ timeout: 5000 });
   });
 });
 

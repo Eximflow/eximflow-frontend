@@ -76,6 +76,7 @@
         "description": "Choose what to draft from. Only empty fields are filled, and nothing is saved until you save the form.",
         "label": "Draft from",
         "enquiry": "Enquiry {ref}",
+        "message": "The email you are replying to",
         "document": "A document",
         "documentPlaceholder": "Search documents",
         "text": "Pasted text",

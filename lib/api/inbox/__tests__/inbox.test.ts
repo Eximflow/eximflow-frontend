@@ -23,6 +23,7 @@ import {
   sortRiskFlags,
   toRowView,
   topRisk,
+  lastInboundId,
   whatsAppWindowClosesAt,
   whatsAppWindowOpen,
 } from "..";
@@ -47,6 +48,15 @@ beforeEach(() => {
   mockSession.reset();
 });
 afterEach(() => mockSession.reset());
+
+describe("lastInboundId", () => {
+  const msg = (id: string, direction: "inbound" | "outbound", sent_at: string | null) => ({ id, direction, sent_at });
+  it("is the newest inbound message, ignoring newer outbound and null dates", () => {
+    const d = { messages: [msg("a", "inbound", "2026-12-01T09:00:00Z"), msg("b", "inbound", "2026-12-02T09:00:00Z"), msg("c", "outbound", "2026-12-03T09:00:00Z"), msg("d", "inbound", null)] };
+    expect(lastInboundId(d as never)).toBe("b");
+    expect(lastInboundId({ messages: [msg("c", "outbound", "2026-12-03T09:00:00Z")] } as never)).toBeNull();
+  });
+});
 
 describe("inbox rules (pure)", () => {
   const t = (over: Partial<ThreadSummary>): ThreadSummary => ({ ...T(1).detail, ...over });

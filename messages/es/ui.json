@@ -76,6 +76,7 @@
         "description": "Elige de dónde redactar. Solo se rellenan los campos vacíos y no se guarda nada hasta que guardes el formulario.",
         "label": "Redactar a partir de",
         "enquiry": "Consulta {ref}",
+        "message": "El correo al que respondes",
         "document": "Un documento",
         "documentPlaceholder": "Buscar documentos",
         "text": "Texto pegado",

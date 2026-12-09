@@ -12,6 +12,7 @@ import "@/lib/api/members/mock";
 import "@/lib/api/roles/mock";
 import "@/lib/api/approval-limits/mock";
 import "@/lib/api/numbering/mock";
+import "@/lib/api/entities/mock";
 import "@/lib/api/payment-terms/mock";
 import "@/lib/api/locations/mock";
 import "@/lib/api/master-lists/mock";
@@ -26,6 +27,7 @@ import "@/lib/api/workspace-audit/mock";
 import "@/lib/api/security/mock";
 import "@/lib/api/billing/mock";
 import "@/lib/api/onboarding/mock";
+import "@/lib/api/api-keys/mock"; // SET-19 API keys (#165)
 import { registerSetupStreamRules } from "./stream";
 
 export { resetSetupMocks, setMockActor, mockActor } from "./mock-kit";
