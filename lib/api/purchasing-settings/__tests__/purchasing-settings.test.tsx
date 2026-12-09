@@ -67,7 +67,7 @@ describe("purchasing settings mock adapter", () => {
     const saved = await m.set({ ...BODY }, etagOf(cur));
     expect(saved).toMatchObject({ price_tolerance_pct: "3", default_match_type: "two_way", expiry_alert_days: 45, version: 4 });
     expect((await m.get()).version).toBe(4);
-    expect(mockAuditRows().some((r) => r.summary.startsWith("Purchasing settings"))).toBe(true);
+    expect(mockAuditRows().some((r) => (r.summary ?? "").startsWith("Purchasing settings"))).toBe(true);
   });
   it("answers 422 on the field and checks permissions", async () => {
     const cur = await m.get();
