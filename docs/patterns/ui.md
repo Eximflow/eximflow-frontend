@@ -128,7 +128,9 @@ sparkline), `EmptyState` (`drawing="ship|doc|inbox|…"` + one sentence + next a
 - `Popover`, `Tooltip` (`shortcut`), `DropdownMenu` and `ContextMenu` from one `MenuEntry[]` (items, checks,
   labels, separators, submenus, `tone: "danger"`). CommandPalette belongs to the shell.
 - `const toast = useToast(); toast("Archived 3 parties", { undo: restore })` — undo shows a countdown bar;
-  `tone` ok/info/warn/block, `description`, `action`.
+  `tone` ok/info/warn/block, `description`, `action`. `DialogFooter` (drawers and sheets, and dialogs whose footer reaches
+  the bottom) lifts the toast stack above itself while it touches the viewport bottom (`--toast-lift`), so a toast never
+  covers the primary button. A modal `Dialog` (native `<dialog>`, top layer) still hides toasts behind its backdrop (filed separately).
 
 ## 8. Charts and map (lazy)
 
