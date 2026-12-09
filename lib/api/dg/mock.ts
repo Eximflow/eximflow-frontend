@@ -4,6 +4,7 @@
  * a final declaration changes only with a reason (409 dg_declaration_final), and finalize refuses an incomplete
  * declaration (409 dg_declaration_incomplete with the issues) before drafting the DGD document.
  */
+import { defineMockOp } from "@/lib/api/core/ops";
 import { etagFor, versionOf } from "@/lib/api/core/etag";
 import { mockError } from "@/lib/api/core/mock";
 import { mockDelay as delay } from "@/lib/api/shipment-ops/adapter";
@@ -13,7 +14,7 @@ import { isDecimalString } from "@/lib/api/shipment-ops/decimal";
 import { isMassUnit, isVolumeUnit } from "@/lib/api/shipment-ops/units";
 import { containersRead, draftDocument, generatedDocumentRead, opsOf } from "@/lib/api/shipment-ops/state";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
-import { applyDgWrite, buildDgLines, mergeDgLines, validateDgDeclaration } from "./logic";
+import { applyDgWrite, buildDgLines, dgMissing, mergeDgLines, validateDgDeclaration } from "./logic";
 import type { DgApi } from "./api";
 import type { DgDeclaration } from "./types";
 
@@ -42,10 +43,13 @@ export function dgRead(shipmentId: string): DgDeclaration {
       doc_number: null,
       approval_id: null,
       finalized_at: null,
+      missing: [],
       updated_at: new Date().toISOString(),
     };
+    d.dg.missing = dgMissing(d.dg);
   } else if (d.dg.status === "draft") {
     d.dg = { ...d.dg, lines: mergeDgLines(fresh, d.dg.lines) };
+    d.dg.missing = dgMissing(d.dg);
   }
   return structuredClone(d.dg);
 }
@@ -68,7 +72,7 @@ export const mockDgApi: DgApi & { finalize: NonNullable<DgApi["finalize"]> } = {
     const issues: { field: string; msg: string }[] = [];
     body.lines?.forEach((l, i) => {
       if (!current.lines.some((x) => x.line_id === l.line_id)) issues.push({ field: `lines.${i}.line_id`, msg: "This cargo line has no dangerous goods." });
-      if (l.net_quantity && !isDecimalString(l.net_quantity)) issues.push({ field: `lines.${i}.net_quantity`, msg: "Input should be a valid decimal" });
+      if (l.net_quantity != null && l.net_quantity !== "" && !isDecimalString(String(l.net_quantity))) issues.push({ field: `lines.${i}.net_quantity`, msg: "Input should be a valid decimal" });
       if (l.net_quantity_unit && !isMassUnit(l.net_quantity_unit) && !isVolumeUnit(l.net_quantity_unit)) issues.push({ field: `lines.${i}.net_quantity_unit`, msg: "Give a mass or volume unit (KGM, LTR…)." });
     });
     if (issues.length) throw invalid(issues);
@@ -86,7 +90,7 @@ export const mockDgApi: DgApi & { finalize: NonNullable<DgApi["finalize"]> } = {
     if (!current.lines.length) throw notFound("Dangerous goods on this shipment");
     if (current.status === "final") throw conflict("dg_declaration_final", "The DG declaration is final. Give a reason to revise it.");
     const problems = validateDgDeclaration(current, { fcl: s.mode === "sea" && s.is_fcl });
-    if (problems.length) throw conflict("dg_declaration_incomplete", "The DG declaration isn't complete yet.", { issues: problems });
+    if (problems.length) throw conflict("dg_declaration_incomplete", "The DG declaration isn't complete yet.", { issues: problems, missing: current.missing });
     const d = opsOf(s.id);
     const rec = draftDocument(s.id, "DGD");
     const now = new Date().toISOString();
@@ -103,3 +107,13 @@ export const mockDgApi: DgApi & { finalize: NonNullable<DgApi["finalize"]> } = {
     throw notFound("Dangerous goods data");
   },
 };
+
+let registered = false;
+
+/** Registers the mock behind the typed `get_dg_declaration` / `put_dg_declaration` operations. */
+export function registerDgMocks(): void {
+  if (registered) return;
+  registered = true;
+  defineMockOp("get_dg_declaration", ({ path }) => mockDgApi.get(path!.shipment_id));
+  defineMockOp("put_dg_declaration", async ({ path, body, ifMatch }) => (await mockDgApi.save(path!.shipment_id, body!, { ifMatch })).data);
+}

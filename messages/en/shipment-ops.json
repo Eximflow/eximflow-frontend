@@ -859,7 +859,18 @@
     "sdsMatch": "UN {un}, class {cls}, PG {pg} match SDS section 14.",
     "noDgBody": "None of the cargo lines' products carry dangerous goods data. If one should, add it on the product.",
     "productsLink": "Open products",
-    "sdsHelp": "Compares the UN number, class and packing group with each product's safety data sheet."
+    "sdsHelp": "Compares the UN number, class and packing group with each product's safety data sheet.",
+    "missingTitle": "Still needed to finalize",
+    "missing": {
+      "emergency_contact_name": "Emergency contact name",
+      "emergency_contact_phone": "24-hour emergency phone",
+      "signatory_name": "Name of the person signing",
+      "place_of_signing": "Place of signing"
+    },
+    "missingTechnical": "Technical name for line {line} (N.O.S.)",
+    "staleTitle": "This declaration changed",
+    "staleBody": "Someone changed it after you loaded it. Reload to see the latest version; your unsaved edits will be replaced.",
+    "reload": "Reload"
   },
   "closed": {
     "title": {
