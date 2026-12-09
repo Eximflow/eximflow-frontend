@@ -32,8 +32,7 @@
     "count": "Encaissements",
     "gains": "Gains",
     "losses": "Pertes",
-    "net": "Net",
-    "missing": "Non valorisés"
+    "net": "Net"
   },
   "empty": "Aucun encaissement en devise étrangère sur cette période",
   "missing": {
@@ -54,6 +53,8 @@
     "invoice": "Gain/perte de change réalisé sur cette facture",
     "payment": "Gain/perte de change réalisé sur ce paiement",
     "missing": "Taux manquant pour {currency} au {date}",
-    "addRate": "Ajouter un taux"
+    "addRate": "Ajouter un taux",
+    "error": "Impossible de charger le gain/perte de change réalisé.",
+    "retry": "Réessayer"
   }
 }

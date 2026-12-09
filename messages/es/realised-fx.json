@@ -32,8 +32,7 @@
     "count": "Cobros",
     "gains": "Ganancias",
     "losses": "Pérdidas",
-    "net": "Neto",
-    "missing": "Sin valorar"
+    "net": "Neto"
   },
   "empty": "No hay cobros en moneda extranjera en este periodo",
   "missing": {
@@ -54,6 +53,8 @@
     "invoice": "Ganancia/pérdida realizada en esta factura",
     "payment": "Ganancia/pérdida realizada en este pago",
     "missing": "Falta el tipo de {currency} del {date}",
-    "addRate": "Añadir tipo"
+    "addRate": "Añadir tipo",
+    "error": "No se pudo cargar la ganancia/pérdida realizada.",
+    "retry": "Reintentar"
   }
 }
