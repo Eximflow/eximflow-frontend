@@ -1,29 +1,35 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { etagOf } from "@/lib/api/core/etag";
-import { removeFrom, useSetupMutation } from "@/lib/api/setup/query";
-import type { Location, LocationInput, LocationKind } from "./api";
-import { locationsApi } from "./index";
+import { useQueryClient } from "@tanstack/react-query";
+import { useInfiniteOp, useOp, useOpMutation } from "@/lib/api/core/hooks";
+import { isConflictError } from "@/lib/api/core/errors";
+import type { OpInit } from "@/lib/api/core/ops";
+import "./mock";
 
-export const locationKeys = { all: ["locations"] as const, list: (q: { include_archived?: boolean; kind?: LocationKind } = {}) => ["locations", "list", q] as const };
+export type LocationFilters = NonNullable<OpInit<"list_locations">["query"]>;
 
-export function useLocations(query: { include_archived?: boolean; kind?: LocationKind } = {}) {
-  return useQuery({ queryKey: locationKeys.list(query), queryFn: () => locationsApi().list(query), select: (p) => p.items });
+/** Sites of the workspace, filtered on the server; `loadMore` pages on. */
+export function useLocations(filters: LocationFilters = {}, enabled = true) {
+  return useInfiniteOp("list_locations", { query: filters }, { limit: 50, enabled });
 }
 
-export function useCreateLocation() {
-  return useSetupMutation({ mutationFn: (body: LocationInput, { idempotencyKey }) => locationsApi().create(body, { idempotencyKey }), invalidate: () => [locationKeys.all] });
+/** One site with its registrations (read-only). */
+export function useLocation(location_id: string | null | undefined) {
+  return useOp("get_location", { path: { location_id: location_id ?? "" } }, { enabled: !!location_id });
 }
 
+/** After a 412 the cached record is stale: refetch so a retry sends the current ETag. */
+function useRefetchOnConflict() {
+  const client = useQueryClient();
+  return (err: unknown) => {
+    if (isConflictError(err)) void client.invalidateQueries({ queryKey: ["locations"] });
+  };
+}
+
+export const useCreateLocation = () => useOpMutation("create_location", { invalidate: ["locations"] });
 export function useUpdateLocation() {
-  return useSetupMutation({ mutationFn: ({ location, patch }: { location: Location; patch: Partial<LocationInput> }) => locationsApi().update(location.id, patch, etagOf(location)), invalidate: () => [locationKeys.all] });
+  return useOpMutation("update_location", { invalidate: ["locations"], onError: useRefetchOnConflict() });
 }
-
 export function useArchiveLocation() {
-  return useSetupMutation({
-    mutationFn: (l: Location) => locationsApi().archive(l.id, etagOf(l)),
-    optimistic: [{ key: locationKeys.all, update: (old, l) => removeFrom<Location>(old, l.id) }],
-    invalidate: () => [locationKeys.all],
-  });
+  return useOpMutation("delete_location", { invalidate: ["locations"], onError: useRefetchOnConflict() });
 }

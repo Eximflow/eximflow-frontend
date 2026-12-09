@@ -382,12 +382,12 @@ test.describe("master lists (SET-10)", () => {
 });
 
 test.describe("locations, packs, templates, messages (SET-05, SET-11, TPL-01/02, MSG-02)", () => {
-  test("the registered office can't be archived", async ({ page }) => {
+  test("a site in use can't be archived", async ({ page }) => {
     await page.goto("/settings/locations");
-    await page.getByRole("button", { name: "Actions for Head office, Mumbai" }).click();
+    await page.getByRole("button", { name: "Actions for Ankleshwar plant" }).click();
     await page.getByRole("menuitem", { name: "Archive" }).click();
     await page.getByRole("button", { name: "Archive site" }).click();
-    await expect(page.getByText(/registered office can't be archived/)).toBeVisible();
+    await expect(page.getByText(/still used by 2 open shipments/)).toBeVisible();
   });
 
   test("a country pack opens with its dated rules", async ({ page }) => {

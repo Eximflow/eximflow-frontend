@@ -1,51 +1,32 @@
-/** Branches and locations (SET-05): site kinds, India's GSTIN-per-state check, registered-office rule. */
-import { checkRegistrationNumber } from "@/lib/api/registrations/logic";
-import type { Location, LocationInput, LocationKind } from "./api";
+/** Branches and locations (SET-05): types from the contract, kinds, and the checks the form runs first. */
+import type { Schema } from "@/lib/api/core/typed";
 import { tSetup } from "@/lib/api/setup/copy";
 
-export const KIND_LABELS: Record<LocationKind, string> = { office: "Office", factory: "Factory", warehouse: "Warehouse", branch: "Branch" };
+export type Location = Schema<"LocationRead">;
+export type LocationDetail = Schema<"LocationDetail">;
+export type LocationCreate = Schema<"LocationCreate">;
+export type LocationUpdate = Schema<"LocationUpdate">;
+export type LocationKind = Schema<"LocationKind">;
+export type LocationRegistration = NonNullable<LocationDetail["registrations"]>[number];
 
-/** GST state codes for the states the demo uses (the code is the GSTIN's first two digits). */
-export const GST_STATE_CODES: Record<string, string> = {
-  "07": "Delhi",
-  "08": "Rajasthan",
-  "09": "Uttar Pradesh",
-  "19": "West Bengal",
-  "24": "Gujarat",
-  "27": "Maharashtra",
-  "29": "Karnataka",
-  "32": "Kerala",
-  "33": "Tamil Nadu",
-  "36": "Telangana",
-};
+/** The site kinds the backend knows, in display order. */
+export const LOCATION_KINDS: readonly LocationKind[] = ["head_office", "branch", "plant", "warehouse", "other"];
 
-/** Does a GSTIN's state code match the site's state? Null when not applicable or matching. */
-export function gstinStateMismatch(gstin: string | null | undefined, region: string | null | undefined): string | null {
-  if (!gstin || !region) return null;
-  const state = GST_STATE_CODES[gstin.slice(0, 2)];
-  if (!state) return null;
-  return state.toLowerCase() === region.trim().toLowerCase() ? null : tSetup("logic.locations.gstin_state", { state, region });
-}
+export type LocationFormValues = { name: string; code: string; kind: string; line1: string; city: string; country: string };
 
-export function validateLocationForm(v: Partial<LocationInput>): Record<string, string> {
+/** Client-side checks that mirror the backend, keyed by field name (messages are already translated). */
+export function validateLocationForm(v: Partial<LocationFormValues>): Record<string, string> {
   const e: Record<string, string> = {};
   if (!v.name?.trim()) e.name = tSetup("logic.locations.name");
-  if (!v.address?.line1?.trim()) e["address.line1"] = tSetup("logic.common.street");
-  if (!v.address?.city?.trim()) e["address.city"] = tSetup("logic.common.city");
-  if (!/^[A-Z]{2}$/.test(v.address?.country ?? "")) e["address.country"] = tSetup("logic.common.country");
-  if (v.tax_id && v.tax_id_type && v.address?.country) {
-    const r = checkRegistrationNumber(v.address.country, v.tax_id_type, v.tax_id);
-    if (!r.ok) e.tax_id = r.message;
-    else if (v.tax_id_type === "GSTIN") {
-      const m = gstinStateMismatch(r.value, v.address.region);
-      if (m) e.tax_id = m;
-    }
-  }
-  if (v.default_port && !/^[A-Z]{2}[A-Z2-9]{3}$/.test(v.default_port)) e.default_port = tSetup("logic.common.unlocode");
+  if (!v.code?.trim()) e.code = tSetup("logic.locations.code");
+  if (!v.kind || !LOCATION_KINDS.includes(v.kind as LocationKind)) e.kind = tSetup("logic.locations.kind");
+  if (!v.line1?.trim()) e.line1 = tSetup("logic.common.street");
+  if (!v.city?.trim()) e.city = tSetup("logic.common.city");
+  if (!/^[A-Za-z]{2}$/.test(v.country?.trim() ?? "")) e.country = tSetup("logic.common.country");
   return e;
 }
 
-/** Only one registered office: choosing one clears the others. */
-export function withRegisteredOffice(list: readonly Location[], id: string): Location[] {
-  return list.map((l) => ({ ...l, is_registered_office: l.id === id }));
+/** One line for a site's address: street, city, region and postal code. */
+export function locationAddress(l: Pick<Location, "line1" | "line2" | "city" | "region" | "postal_code">): string {
+  return [l.line1, l.line2, l.city, [l.region, l.postal_code].filter(Boolean).join(" ")].filter(Boolean).join(", ");
 }
