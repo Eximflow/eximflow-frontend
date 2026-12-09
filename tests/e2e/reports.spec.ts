@@ -342,7 +342,9 @@ test.describe("saved views contract (#207)", () => {
     await page.locator('a[href="/reports"]:visible').first().click();
     await page.getByRole("link", { name: /Biggest balance by buyer/ }).click();
     await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("buyer");
-    await expect(page).toHaveURL(/sort=-balance_value_base/);
+    // `?view=` applies the saved sort without writing it to the URL: assert on the rendered sort.
+    await expect(page.getByRole("columnheader", { name: /Balance value/ }).first()).toHaveAttribute("aria-sort", "descending");
+    await expect(page.getByRole("columnheader", { name: /^Delay/ })).not.toHaveAttribute("aria-sort", /.+/);
   });
 });
 
