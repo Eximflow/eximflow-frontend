@@ -69,14 +69,17 @@ function build(s: RunSeed): AiRunDetail {
   let t = start;
   for (const [kind] of s.steps) t += kind === "read" ? 1_400 : kind === "tool" ? 300 : kind === "decide" ? 2_100 : 400;
   const calls: LlmCall[] = [];
+  let callEnd = start;
   if (output > 0 || s.status === "failed" || s.status === "deferred") {
     const attempts = s.fallback ? 2 : 1;
     for (let a = 1; a <= attempts; a++) {
       callSeq += 1;
       const failed = (s.fallback && a === 1) || s.status === "failed" || s.status === "deferred";
+      const latency = failed ? 30_000 : 1_800 + (callSeq % 7) * 230;
+      callEnd += latency; // a call's row is written when it ends
       calls.push({
         id: fixtureId(0xea, callSeq),
-        created_at: new Date(start + 500 * a).toISOString(),
+        created_at: new Date(callEnd).toISOString(),
         attempt: a,
         purpose: a === 1 ? "primary" : "fallback",
         status: failed ? "failed" : "succeeded",
@@ -85,10 +88,11 @@ function build(s: RunSeed): AiRunDetail {
         input_tokens: failed ? 0 : input,
         output_tokens: failed ? 0 : output,
         cost_usd: failed ? "0.000000" : cost(tier, input, cached, output),
-        latency_ms: failed ? 30_000 : 1_800 + (callSeq % 7) * 230,
+        latency_ms: latency,
       });
     }
   }
+  t = Math.max(t, callEnd);
   const total = calls.reduce((sum, c) => sum + Number(c.cost_usd) * 1_000_000, 0);
   return {
     id: s.id,

@@ -46,7 +46,7 @@ describe("runs mock", () => {
     await approvalsApi.approve(a.id, { allow_similar: false });
     expect((await aiRunsApi.get(a.ai_run_id!)).outcome).toBe("approved");
     const auto = await approvalsApi.get(APPROVAL_IDS.autoSent);
-    expect((await aiRunsApi.get(auto.ai_run_id!)).outcome).toBe("wrote_data");
+    expect((await aiRunsApi.get(auto.ai_run_id!)).outcome).toBe("approved");
   });
   it("returns run detail with calls, links and exact cost", async () => {
     const a = await approvalsApi.get(APPROVAL_IDS.blCorrection);
@@ -97,15 +97,14 @@ describe("runs mock", () => {
   it("an unknown run id is a not-found error over http", async () => {
     setApiMode("http");
     vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ code: "not_found", title: "Not found", detail: "AI run not found", status: 404 }), { status: 404, headers: { "content-type": "application/problem+json" } }));
-    await expect(httpAiRunsApi.get("nope")).rejects.toBeInstanceOf(ApiError);
+    await expect(httpAiRunsApi.get("nope")).rejects.toMatchObject({ code: "not_found", status: 404 });
   });
 });
 
 describe("runs logic", () => {
   it("maps approval statuses to outcomes and tones", () => {
-    expect(outcomeFromApproval({ status: "approved", decided_by_policy: true })).toBe("wrote_data");
-    expect(outcomeFromApproval({ status: "approved", decided_by_policy: false })).toBe("approved");
-    expect(outcomeFromApproval({ status: "cancelled", decided_by_policy: true })).toBe("undone");
+    expect(outcomeFromApproval({ status: "approved" })).toBe("approved");
+    expect(outcomeFromApproval({ status: "cancelled" })).toBe("undone");
     expect(outcomeTone("failed")).toBe("block");
     expect(outcomeTone("shadow")).toBe("ai");
     expect(needsAttention({ outcome: "no_action", status: "deferred" })).toBe(true);
@@ -113,8 +112,9 @@ describe("runs logic", () => {
   });
   it("lays provider calls out as a waterfall", () => {
     const call = (id: string, at: string, latency_ms: number) => ({ id, created_at: at, attempt: 1, purpose: "primary", status: "succeeded", model: "m", provider: "p", input_tokens: 1, output_tokens: 1, cost_usd: null, latency_ms });
-    const run = { created_at: "2026-12-02T10:00:00.000Z", finished_at: "2026-12-02T10:00:10.000Z", latency_ms: 10_000, calls: [call("a", "2026-12-02T10:00:00.000Z", 2000), call("b", "2026-12-02T10:00:05.000Z", 5000)] } as never;
+    const run = { created_at: "2026-12-02T10:00:00.000Z", finished_at: "2026-12-02T10:00:10.000Z", latency_ms: 10_000, calls: [call("a", "2026-12-02T10:00:02.000Z", 2000), call("b", "2026-12-02T10:00:10.000Z", 5000)] } as never;
     const bars = timeline(run);
+    // Rows are written when a call ends, so a call started `latency_ms` earlier.
     expect(bars[0]).toMatchObject({ start: 0, width: 0.2, durationMs: 2000 });
     expect(bars[1]).toMatchObject({ start: 0.5, width: 0.5, durationMs: 5000 });
   });
@@ -125,7 +125,7 @@ describe("runs logic", () => {
     expect(t.costUsd).toMatch(/^\d+\.\d{6}$/);
     expect(t.byOutcome.waiting).toBeGreaterThan(0);
     expect(t.cacheShare).toBeGreaterThan(0.5);
-    expect(runTotals([]).costUsd).toBe("0.000000");
+    expect(runTotals([]).costUsd).toBeNull();
   });
   it("maps activity to the AiActivityItem props", async () => {
     const feed = await aiRunsApi.activity("shipment", SHIPMENT_IDS["EXP-0418"]);

@@ -10,7 +10,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAiEnabled } from "@/lib/api/me";
-import { toActivityItem, useAiActivity } from "@/lib/api/ai-runs";
+import { isUuid, toActivityItem, useAiActivity } from "@/lib/api/ai-runs";
+import { useShipmentKey } from "@/lib/api/shipments";
 import { AiActivityItem } from "@/components/ai";
 import { useAssistTab } from "@/components/shell/assist-panel";
 import { Button } from "@/components/ui";
@@ -25,12 +26,16 @@ export interface ActivitySubject {
 export function AiActivityFeed({ subject, limit, compact }: { subject: ActivitySubject; limit?: number; compact?: boolean }) {
   const { t } = useAiT();
   const ai = useAiEnabled();
-  const feed = useAiActivity(ai.enabled ? subject.type : null, subject.id);
+  // The API takes a record's UUID. A shipment route may carry its reference (EXP-0418): resolve it once. Other
+  // records without a UUID have no feed to ask for.
+  const shipment = useShipmentKey(subject.type === "shipment" ? subject.id : "");
+  const subjectId = subject.type === "shipment" ? shipment.id : isUuid(subject.id) ? subject.id : null;
+  const feed = useAiActivity(ai.enabled ? subject.type : null, subjectId);
   if (!ai.loading && !ai.enabled) return null;
   const items = limit ? feed.items.slice(0, limit) : feed.items;
   return (
     <div className="flex flex-col" data-ai-activity={`${subject.type}:${subject.id}`}>
-      {feed.query.isLoading ? (
+      {feed.query.isLoading || shipment.isLoading ? (
         <div className="flex flex-col gap-3 py-2" aria-hidden="true">
           {[0, 1, 2].map((i) => (
             <div key={i} className="flex gap-3">
@@ -68,7 +73,7 @@ export function AiActivityFeed({ subject, limit, compact }: { subject: ActivityS
           {t("common.loadMore")}
         </Button>
       )}
-      <Link href={`/ai/activity?subject_type=${encodeURIComponent(subject.type)}&subject_id=${encodeURIComponent(subject.id)}`} className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-medium">
+      <Link href={`/ai/activity?subject_type=${encodeURIComponent(subject.type)}&subject_id=${encodeURIComponent(subjectId ?? subject.id)}`} className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-medium">
         {t("runs.allForRecord")}
         <IconChevronRight size={10} className="rtl:-scale-x-100" />
       </Link>

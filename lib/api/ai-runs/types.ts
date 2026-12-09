@@ -72,7 +72,7 @@ export interface ActivityEntry {
   desk: DeskKey | null;
   job: RunJob;
   text: string;
-  outcome: "pending" | "approved" | "edited" | "rejected" | "sent" | "undone" | null;
+  outcome: "pending" | "approved" | "edited" | "rejected" | "undone" | null;
   run_id: string | null;
   approval_id: string | null;
 }

@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { isApiError } from "@/lib/api/core/errors";
 import { useAiEnabled } from "@/lib/api/me";
-import { timeline, useAiRun, type LlmCall } from "@/lib/api/ai-runs";
+import { isUuid, timeline, useAiRun, type LlmCall } from "@/lib/api/ai-runs";
 import { formatDateTime, formatNumber } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { useBreadcrumb } from "@/components/shell/shell-context";
@@ -29,7 +29,8 @@ export function RunScreen({ id }: { id: string }) {
   const { t, tx } = useAiT();
   const ai = useAiEnabled();
   const deskName = useDeskName();
-  const run = useAiRun(id);
+  const invalidId = !isUuid(id); // the API takes UUIDs only: anything else is not a run
+  const run = useAiRun(invalidId ? null : id);
   const ms = useMs();
   const r = run.data;
   useBreadcrumb(r ? jobLabel(tx, r.job) : null);
@@ -46,7 +47,7 @@ export function RunScreen({ id }: { id: string }) {
       <div data-screen="AI-RUN-D">
         <PageHeader title={t("runs.detail")} />
         <PageBody>
-          {isApiError(run.error, "not_found") ? (
+          {invalidId || isApiError(run.error, "not_found") ? (
             <div className="py-10 text-center">
               <p className="m-0 text-[15px] font-semibold">{t("runs.notFound")}</p>
               <ButtonLink href="/ai/activity" variant="secondary" className="mt-3">
@@ -142,7 +143,7 @@ export function RunScreen({ id }: { id: string }) {
             <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1.5 px-4 py-3 text-[13px]">
               {r.links.documents.map((d, i) => (
                 <li key={d}>
-                  <Link href={`/documents/${d}`} className="font-medium">
+                  <Link href={`/documents/${d}`} className="inline-flex min-h-11 items-center font-medium">
                     {t("runs.links.document", { n: i + 1 })}
                   </Link>
                 </li>

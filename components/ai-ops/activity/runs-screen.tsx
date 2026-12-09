@@ -116,7 +116,7 @@ export function RunsScreen() {
         )}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <Kpi label={t("runs.totals.runs")} value={loading ? "–" : formatNumber(totals.count)} sub={!loading && totals.byOutcome.waiting ? t("runs.totals.waiting", { count: totals.byOutcome.waiting }) : undefined} />
-          <Kpi label={t("runs.totals.cost")} value={totals.costUsd === null ? "—" : loading ? "–" : usd(totals.costUsd, 2)} sub={totals.costUsd === null && !loading && items.length ? t("runs.totals.costHidden") : t("runs.totals.costSub")} />
+          <Kpi label={t("runs.totals.cost")} value={loading || !items.length ? "–" : totals.costUsd === null ? "—" : usd(totals.costUsd, 2)} sub={!loading && items.length && totals.costUsd === null ? t("runs.totals.costHidden") : t("runs.totals.costSub")} />
           <Kpi label={t("runs.totals.tokens")} value={loading ? "–" : formatNumber(totals.inputTokens + totals.outputTokens)} sub={loading ? undefined : t("runs.totals.tokensSub", { input: formatNumber(totals.inputTokens), output: formatNumber(totals.outputTokens) })} />
           <Kpi label={t("runs.totals.cache")} value={loading ? "–" : formatPercent(totals.cacheShare)} sub={t("runs.totals.cacheSub")} />
         </div>

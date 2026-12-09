@@ -16,12 +16,12 @@ export function resetAiRunsMock(): void {
   runs = runFixtures();
 }
 
-export function outcomeFromApproval(a: Pick<Approval, "status" | "decided_by_policy">): RunOutcome {
+export function outcomeFromApproval(a: Pick<Approval, "status">): RunOutcome {
   switch (a.status) {
     case "pending":
       return "waiting";
     case "approved":
-      return a.decided_by_policy ? "wrote_data" : "approved";
+      return "approved";
     case "edited_and_approved":
       return "edited";
     case "rejected":
@@ -48,10 +48,10 @@ function summaryOf(r: AiRunDetail): AiRun {
   return run as AiRun;
 }
 
-/** The API hides costs from roles that cannot see them (`cost_usd: null`). */
+/** The API hides costs from roles that cannot see them (`cost_usd: null`): `can_see_costs` is finance:read or trade:write. */
 function costVisible(): boolean {
-  const role = mockActor().role;
-  return role === "owner" || role === "admin";
+  const { permissions } = mockActor();
+  return permissions.includes("finance:read") || permissions.includes("trade:write");
 }
 
 function redact<T extends { cost_usd: string | null }>(r: T): T {
