@@ -158,6 +158,10 @@ function transition(id: string, to: SalesOrderStatus, reason: string | null | un
   ensureLive(so);
   checkVersion(so.version, ifMatch);
   if (to === "pi_issued") return issueProforma(so, null);
+  if (to === "confirmed" && so.status !== "confirmed") {
+    const held = creditHold(so);
+    if (held) return d.salesOrders.update(id, { credit_hold: held } as Partial<SalesOrder>);
+  }
   const refusal = transitionRefusal("sales order", SALES_ORDER_TRANSITIONS, so.status, to, reason);
   if (refusal) throw conflict(refusal.message, refusal.code === "bad_transition" ? { from: so.status, to } : { to });
   return d.salesOrders.update(id, {
@@ -165,6 +169,37 @@ function transition(id: string, to: SalesOrderStatus, reason: string | null | un
     confirmed_at: to === "confirmed" ? nowIso() : so.confirmed_at,
     status_reason: reason ?? so.status_reason,
   });
+}
+
+/**
+ * Confirming over the buyer's limit doesn't confirm: the order stays as it is with a pending `credit_hold`, and the
+ * backend answers 202 (ADR 0132). Only orders in the buyer's base currency count here.
+ */
+function creditHold(so: SalesOrder): SalesOrder["credit_hold"] {
+  if (so.credit_hold?.status === "pending") return so.credit_hold;
+  const x = creditExposure(so.customer_id);
+  const limit = x.limits.find((l) => l.id === x.binding_limit_id)?.base_amount;
+  if (!limit || !so.total_amount || so.currency !== x.base_currency) return null;
+  const after = dec(x.total).add(so.total_amount);
+  if (!after.gt(limit)) return null;
+  return {
+    amounts_visible: true,
+    currency: x.base_currency,
+    decided_at: null,
+    decided_by: null,
+    decision_note: null,
+    exposure_amount: x.total,
+    id: `hold-${so.id}`,
+    limit_amount: limit,
+    limit_id: x.binding_limit_id,
+    order_amount: so.total_amount,
+    over_by: after.sub(limit).toFixed(digitsOf(x.base_currency)),
+    reason: "over_limit",
+    requested_at: nowIso(),
+    requested_by: null,
+    status: "pending",
+    status_label: "Waiting for credit approval",
+  };
 }
 
 function issuePi(id: string, piDate: string | null | undefined, ifMatch?: string): SalesOrder {

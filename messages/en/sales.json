@@ -277,7 +277,7 @@
     "overLimit": "Over the buyer's credit limit",
     "noLimit": "No credit limit set for this buyer",
     "decide": "Confirming is your call; owners approve orders over the limit.",
-    "otherCurrency": "The buyer's limit is in {currency}; this order isn't added to it.",
+    "otherCurrency": "Exposure is shown in {currency}, the workspace's base currency. This order is in another currency, so it isn't added.",
     "overdue": "{amount} overdue",
     "used": "{pct}% of the limit used",
     "unconverted": "{amounts} not counted: no exchange rate.",

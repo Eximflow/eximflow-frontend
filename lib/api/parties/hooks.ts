@@ -449,12 +449,12 @@ export function useDecideFact(partyId: string) {
 /* ---------------- merge, screening, credit ---------------- */
 
 /** PTY-09 what a merge moves and what conflicts, before anything changes. `partyId` is the duplicate. */
-export function useMergePreview(partyId: string | null | undefined, intoPartyId: string | null | undefined, takeFromDuplicate: readonly string[]) {
+export function useMergePreview(partyId: string | null | undefined, intoPartyId: string | null | undefined, takeFromDuplicate: readonly string[], enabled = true) {
   const picks = [...takeFromDuplicate].sort();
   return useQuery({
     queryKey: partiesKeys.part(partyId ?? "", "merge-preview", { into: intoPartyId ?? "", take: picks }),
     queryFn: ({ signal }) => partiesApi.mergePreview(partyId as string, { intoPartyId: intoPartyId as string, takeFromDuplicate: picks }, { signal }),
-    enabled: !!partyId && !!intoPartyId && partyId !== intoPartyId,
+    enabled: enabled && !!partyId && !!intoPartyId && partyId !== intoPartyId,
     retry: false,
   });
 }

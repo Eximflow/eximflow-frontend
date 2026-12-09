@@ -1,4 +1,4 @@
-import { renderHook, screen, waitFor } from "@testing-library/react";
+import { renderHook, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
@@ -13,7 +13,9 @@ import { aiState } from "../enquiries/enquiries-screen";
 import { proformaPaper } from "../orders/proforma-paper";
 import { ReasonDialog } from "../reason-dialog";
 import { useStageMoves } from "../stage-moves";
+import { formatMoneyParts } from "@/lib/format";
 import { CreditPanel } from "../credit-panel";
+import { SalesOrderScreen } from "../orders/order-screen";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({
@@ -128,6 +130,21 @@ describe("SO-08 credit panel", () => {
     renderWithProviders(<CreditPanel held partyId="c0000000-0000-4000-8000-000000000004" order={{ id: "", total_amount: "500000.00", currency: "USD" }} />);
     expect(await screen.findByText("Held for credit approval")).toBeInTheDocument();
     const x = await salesOrdersApi.creditExposure("c0000000-0000-4000-8000-000000000004");
-    expect(screen.getByTestId("credit-panel").textContent).toContain(Number(x.total).toLocaleString("en-US", { minimumFractionDigits: 2 }));
+    expect(screen.getByTestId("credit-panel").textContent).toContain(formatMoneyParts({ amount: x.total, currency: x.base_currency }).amount);
+  });
+
+  it("AC3 confirming an order over the buyer's limit answers with a pending hold: the dialog stays open and shows the live exposure", async () => {
+    const buyer = "c0000000-0000-4000-8000-000000000004";
+    const order = salesDb().salesOrders.list({ filter: (o) => o.status === "pi_issued" || o.status === "draft" })[0];
+    salesDb().salesOrders.update(order.id, { customer_id: buyer, currency: "USD", total_amount: "5000000.00" });
+    renderWithProviders(<SalesOrderScreen id={order.id} />);
+    await userEvent.click(await screen.findByRole("button", { name: /^Confirm order$/ }, { timeout: 4000 }));
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.click(within(dialog).getByRole("button", { name: /^Confirm order$/ }));
+    expect(await within(dialog).findByText("Held for credit approval", undefined, { timeout: 4000 })).toBeInTheDocument();
+    expect(salesDb().salesOrders.get(order.id).credit_hold?.status).toBe("pending");
+    expect(salesDb().salesOrders.get(order.id).status).not.toBe("confirmed");
+    const x = await salesOrdersApi.creditExposure(buyer);
+    expect(within(dialog).getByTestId("credit-panel").textContent).toContain(formatMoneyParts({ amount: x.total, currency: x.base_currency }).amount);
   });
 });

@@ -3,13 +3,15 @@
 // PTY-03e Terms and credit — the defaults new quotes and orders start from (inline edit, If-Match), and the credit
 // limit with its history and the live exposure against it (P1); PTY-11 Credit limit.
 import { useMemo, useState } from "react";
-import { Button, Callout, EmptyState, Skeleton, useToast } from "@/components/ui";
+import { Button, Callout, ConfirmDialog, EmptyState, Skeleton, useToast } from "@/components/ui";
 import { IconPlus } from "@/components/ui/icons";
 import { DateText, ErrorPanel, FieldList, HiddenForRole, InlineField, MoneyText, NotStated, StatusText, type FieldSpec, type FormValues } from "@/components/patterns";
 import { usePermission } from "@/lib/permissions";
 import { useErrorText } from "@/lib/i18n/errors";
+import { ApiError, apiErrorFrom } from "@/lib/api/core/errors";
+import { formatMoney } from "@/lib/format";
 import { useCurrencies, useIncoterms } from "@/lib/api/reference";
-import { useArchiveCreditLimit, useCreateCreditLimit, useCreditLimits, useUpdateCreditLimit, usePartyExposure, type Channel, type CreditLimitSource, type Incoterm, type PartyCreditLimit, type PartyDetail } from "@/lib/api/parties";
+import { useArchiveCreditLimit, useCreateCreditLimit, useCreditLimits, useUpdateCreditLimit, usePartyExposure, type Channel, type CreditLimitSource, type Incoterm, type PartyCreditLimit, type PartyCreditLimitUpdate, type PartyDetail } from "@/lib/api/parties";
 import { bindingLimit, compareDecimal, isPositive, NEAR_LIMIT_PCT, sumBase, today, validateCreditLimit } from "@/lib/api/parties/logic";
 import { usePartyWrite } from "./use-party-write";
 import { FormDrawer, Section, issuesToErrors, languageName, languageOptions, orNull, usePartiesT } from "./shared";
@@ -112,13 +114,17 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
   const t = usePartiesT();
   const toast = useToast();
   const errorText = useErrorText();
-  const canSee = usePermission("finance:read");
+  // The backend's read routes allow finance:read or approvals:decide.
+  const canSeeFinance = usePermission("finance:read");
+  const canDecide = usePermission("approvals:decide");
+  const canSee = canSeeFinance || canDecide;
   const canSet = usePermission("finance:write");
   const limits = useCreditLimits(canSee ? p.id : null);
   const exposure = usePartyExposure(canSee ? p.id : null);
   const archive = useArchiveCreditLimit(p.id);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<PartyCreditLimit | null>(null);
+  const [archiving, setArchiving] = useState<PartyCreditLimit | null>(null);
   const e = exposure.data;
   const binding = e ? bindingLimit(e) : null;
   const pctText = binding?.utilisation_pct ?? null;
@@ -128,7 +134,10 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
   const sum = (xs: NonNullable<typeof e>["open_orders"]) => ({ amount: sumBase(xs, base), currency: base });
   const live = (l: PartyCreditLimit) => !l.archived_at && l.state !== "expired";
   const remove = (l: PartyCreditLimit) =>
-    archive.mutate({ id: l.id, version: l.version }, { onSuccess: () => toast(t("credit.archived"), { tone: "ok" }), onError: (err) => toast(errorText(err), { tone: "block" }) });
+    archive.mutateAsync({ id: l.id, version: l.version }).then(
+      () => toast(t("credit.archived"), { tone: "ok" }),
+      (err) => toast(errorText(err), { tone: "block" }),
+    );
 
   return (
     <Section
@@ -198,7 +207,7 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
               </dl>
               {!!e.unconverted?.length && (
                 <Callout tone="warn" title={t("credit.unconvertedTitle")}>
-                  {t("credit.unconvertedBody", { amounts: e.unconverted.map((u) => `${u.amount} ${u.currency}`).join(", ") })}
+                  {t("credit.unconvertedBody", { amounts: e.unconverted.map((u) => formatMoney({ amount: u.amount, currency: u.currency })).join(", ") })}
                 </Callout>
               )}
             </div>
@@ -217,7 +226,7 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
             ) : (
               <ul className="m-0 flex list-none flex-col divide-y divide-line-soft rounded-card border border-hairline p-0">
                 {limits.data.map((l) => (
-                  <LimitRow key={l.id} limit={l} onEdit={canSet && !readOnly && live(l) ? () => setEditing(l) : undefined} onArchive={canSet && !readOnly && live(l) ? () => remove(l) : undefined} />
+                  <LimitRow key={l.id} limit={l} onEdit={canSet && !readOnly && live(l) ? () => setEditing(l) : undefined} onArchive={canSet && !readOnly && live(l) ? () => setArchiving(l) : undefined} />
                 ))}
               </ul>
             )}
@@ -226,6 +235,19 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
       )}
       {adding && <CreditLimitDrawer party={p} open onClose={() => setAdding(false)} />}
       {editing && <CreditLimitDrawer party={p} limit={editing} open onClose={() => setEditing(null)} />}
+      <ConfirmDialog
+        open={!!archiving}
+        onClose={() => setArchiving(null)}
+        title={t("credit.archiveTitle")}
+        confirmLabel={t("credit.archive")}
+        tone="danger"
+        onConfirm={async () => {
+          if (archiving) await remove(archiving);
+          setArchiving(null);
+        }}
+      >
+        {archiving && t("credit.archiveBody", { amount: formatMoney({ amount: archiving.amount, currency: archiving.currency }) })}
+      </ConfirmDialog>
     </Section>
   );
 }
@@ -245,12 +267,12 @@ function LimitRow({ limit: l, onEdit, onArchive }: { limit: PartyCreditLimit; on
       </span>
       <StatusText tone={STATUS_TONE[l.state]}>{t(`credit.statuses.${l.state === "upcoming" ? "scheduled" : l.state}`)}</StatusText>
       {onEdit && (
-        <Button size="sm" variant="ghost" onClick={onEdit} aria-label={t("credit.editLabel", { amount: `${l.amount} ${l.currency}` })}>
+        <Button size="sm" variant="ghost" onClick={onEdit} aria-label={t("credit.editLabel", { amount: formatMoney({ amount: l.amount, currency: l.currency }) })}>
           {t("actions.edit")}
         </Button>
       )}
       {onArchive && (
-        <Button size="sm" variant="ghost" onClick={onArchive} aria-label={t("credit.archiveLabel", { amount: `${l.amount} ${l.currency}` })}>
+        <Button size="sm" variant="ghost" onClick={onArchive} aria-label={t("credit.archiveLabel", { amount: formatMoney({ amount: l.amount, currency: l.currency }) })}>
           {t("credit.archive")}
         </Button>
       )}
@@ -267,14 +289,14 @@ export function CreditLimitDrawer({ party, limit, open, onClose }: { party: Part
   const fields = useMemo<FieldSpec[]>(
     () => [
       { name: "amount", label: t("credit.fields.amount"), type: "money", required: true, currencyField: "currency", currencies: [...new Set([party.credit_limit_currency, party.default_currency, "USD", "EUR", "GBP", "AED", "INR", "JPY", "CNY", "BRL"].filter((x): x is string => !!x))] },
-      { name: "source", label: t("credit.fields.source"), type: "select", required: true, options: SOURCES.map((s) => ({ value: s, label: t(`credit.sources.${s}`) })) },
+      { name: "source", label: t("credit.fields.source"), type: "select", required: true, hidden: () => !!limit, options: SOURCES.map((s) => ({ value: s, label: t(`credit.sources.${s}`) })) },
       { name: "insurer_name", label: t("credit.fields.provider"), type: "text", hidden: (v) => v.source === "internal", placeholder: t("credit.fields.providerHint") },
       { name: "policy_reference", label: t("credit.fields.policyRef"), type: "text", hidden: (v) => v.source === "internal" },
       { name: "valid_from", label: t("credit.fields.validFrom"), type: "date", required: true },
       { name: "valid_to", label: t("credit.fields.validTo"), type: "date" },
       { name: "conditions", label: t("credit.fields.conditions"), type: "textarea", span: 2, maxLength: 1000 },
     ],
-    [t, party.credit_limit_currency, party.default_currency],
+    [t, limit, party.credit_limit_currency, party.default_currency],
   );
   const initial = useMemo<FormValues>(
     () =>
@@ -293,6 +315,12 @@ export function CreditLimitDrawer({ party, limit, open, onClose }: { party: Part
     valid_to: orNull(v.valid_to),
     conditions: orNull(v.conditions),
   });
+  // The PATCH body has no `source`: a limit's source can't change (CreditLimitUpdate).
+  const updateBody = (v: FormValues): PartyCreditLimitUpdate => {
+    const { source: _source, ...rest } = body(v);
+    void _source;
+    return { ...rest, insurer_name: limit?.source === "internal" ? null : rest.insurer_name, policy_reference: limit?.source === "internal" ? null : rest.policy_reference };
+  };
   return (
     <FormDrawer
       open={open}
@@ -305,9 +333,14 @@ export function CreditLimitDrawer({ party, limit, open, onClose }: { party: Part
       submitLabel={limit ? t("form.saveChanges") : t("credit.set")}
       check={(v) => issuesToErrors(validateCreditLimit(body(v)), (i) => t(`credit.issues.${i.code}`))}
       onSubmit={async (v) => {
-        const b = body(v);
-        if (limit) await update.mutateAsync({ limit, patch: b });
-        else await create.mutateAsync(b);
+        try {
+          if (limit) await update.mutateAsync({ limit, patch: updateBody(v) });
+          else await create.mutateAsync(body(v));
+        } catch (err) {
+          // Two live limits from one source can't overlap: say what to do instead of the generic conflict.
+          if (err instanceof ApiError && err.code === "credit_limit_overlap") throw apiErrorFrom({ ...err.problem, detail: t("credit.overlap") });
+          throw err;
+        }
         toast(t("credit.saved"), { tone: "ok" });
       }}
     />

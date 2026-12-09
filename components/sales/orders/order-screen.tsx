@@ -102,7 +102,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
   const runTransition = (to: SalesOrder["status"], reason?: string) =>
     transition.mutateAsync({ id, body: { to, reason: reason ?? null }, version: so?.version }).then(() => toast(t("pipeline.moved", { ref: so?.ref ?? "", status: tx(`status.${to}`) }), { tone: "ok" }));
 
-  // Confirming over the buyer's limit comes back as a credit hold (202 with a pending hold, or a 409): keep the
+  // Confirming over the buyer's limit comes back as a credit hold (202 with a pending hold): keep the
   // dialog open and show the backend's live exposure for this buyer.
   const [held, setHeld] = useState(false);
   const showHold = () => {
@@ -117,10 +117,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
         toast(t("pipeline.moved", { ref: so?.ref ?? "", status: tx("status.confirmed") }), { tone: "ok" });
         setDialog(null);
       })
-      .catch((err) => {
-        if (isApiError(err, "conflict")) showHold();
-        toast(errorText(err), { tone: "block" });
-      });
+      .catch((err) => toast(errorText(err), { tone: "block" }));
 
   const issuePi = () =>
     issue.mutate(

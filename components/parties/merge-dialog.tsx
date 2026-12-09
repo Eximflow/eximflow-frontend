@@ -47,8 +47,8 @@ export function MergeDialog({ open, onClose, survivorId, duplicateId }: { open: 
   const picks = take ?? new Set(defaultTakeFromDuplicate(rows));
   const combined = survivor && duplicate ? mergedParty(survivor, duplicate, [...picks]) : null;
   const refusal = survivor && duplicate && actor ? mergeRefusal(duplicate, survivor, actor) : null;
-  // What the backend says moves, conflicts or blocks, for exactly these two records and picks.
-  const preview = useMergePreview(duplicate?.id, survivor?.id, [...picks]);
+  // What the backend says moves, conflicts or blocks, for exactly these two records and picks (not asked when the merge is refused here).
+  const preview = useMergePreview(duplicate?.id, survivor?.id, [...picks], !refusal);
   const [reverify, setReverify] = useState(false);
   // Likely duplicates of this record (same registration, name or email domain), offered before the search.
   const token = a.data?.legal_name.split(/[\s,.\-–]+/).find((w) => w.length >= 3) ?? "";
@@ -132,6 +132,7 @@ export function MergeDialog({ open, onClose, survivorId, duplicateId }: { open: 
               ]}
             />
             {refusal && <Callout tone="block">{t(`merge.refusals.${refusal}`)}</Callout>}
+            <Callout tone="warn">{t("merge.irreversible")}</Callout>
             {preview.data?.blockers.map((b) => (
               <Callout key={b} tone="block">
                 {b}

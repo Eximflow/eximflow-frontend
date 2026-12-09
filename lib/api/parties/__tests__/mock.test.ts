@@ -306,7 +306,7 @@ describe("P1: merge, screening, credit", () => {
     expect((await api.listScreenings(pid))[0].id).toBe(s.id);
   });
 
-  it("a new active limit replaces the old one and drives exposure; limits can be archived", async () => {
+  it("overlapping live limits of one source are refused (409 credit_limit_overlap); ending the old one first works", async () => {
     const pid = id("savannah");
     const e0 = await api.exposure(pid);
     expect(e0).toMatchObject({ base_currency: "USD", total: "285700.00", status: "over_limit", headroom: "-35700.00" });
@@ -315,7 +315,12 @@ describe("P1: merge, screening, credit", () => {
     expect((await rejects(api.createCreditLimit(pid, { amount: "1", currency: "USD", source: "internal", valid_from: "2026-01-01" }))).kind).toBe("forbidden");
     setPartiesMockActor(null);
     const today = new Date().toISOString().slice(0, 10);
-    const l = await api.createCreditLimit(pid, { amount: "400000.00", currency: "USD", source: "internal", valid_from: today });
+    const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+    const clash = await rejects(api.createCreditLimit(pid, { amount: "400000.00", currency: "USD", source: "credit_insurer", insurer_name: "Insurer", valid_from: today }));
+    expect(clash).toMatchObject({ kind: "conflict", code: "credit_limit_overlap" });
+    const old = (await api.listCreditLimits(pid)).find((x) => x.state === "active")!;
+    await api.updateCreditLimit(pid, old.id, { valid_to: yesterday }, { ifMatch: etagFor(old.version) });
+    const l = await api.createCreditLimit(pid, { amount: "400000.00", currency: "USD", source: "credit_insurer", insurer_name: "Insurer", valid_from: today });
     expect(l.state).toBe("active");
     const limits = await api.listCreditLimits(pid);
     expect(limits.filter((x) => x.state === "active").map((x) => x.id)).toEqual([l.id]);

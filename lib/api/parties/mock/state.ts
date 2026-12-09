@@ -934,18 +934,20 @@ function syncPartyLimit(partyId: string) {
   }
 }
 
+/** ADR 0132 §1: two live limits of one party and source can't cover the same day (409 `credit_limit_overlap`). */
+function overlapCheck(partyId: string, source: string, from: string, to: string | null, exceptId: string | null): void {
+  const clash = db.credit.list({ filter: (l) => l.party_id === partyId && l.source === source && l.id !== exceptId }).find((l) => (l.valid_from ?? "") <= (to ?? "9999-12-31") && (l.valid_to ?? "9999-12-31") >= from);
+  if (clash) fail(409, "Conflict", "This party already has a live limit from the same source for those dates. End the current limit first (set its end date), then set the new one.", { code: "credit_limit_overlap", credit_limit_id: clash.id });
+}
+
 export function createCreditLimit(partyId: string, body: PartyCreditLimitCreate, idempotencyKey?: string): PartyCreditLimit {
   need("finance:write", "Only finance or an owner can set credit limits.");
   writableParty(partyId);
   return idempotent(idempotencyKey, () => {
     const issues = validateCreditLimit(body);
     if (issues.length) invalid(issues.map((i) => ({ field: i.field, msg: CREDIT_ISSUE_TEXT[i.code], type: i.code })));
-    const on = today();
-    const from = body.valid_from ?? on;
-    // A limit that starts now replaces the one in force: that one ends the day before.
-    if (from <= on) {
-      for (const l of listCreditLimits(partyId).filter((x) => x.state === "active")) db.credit.update(l.id, { valid_to: dayBefore(from) });
-    }
+    const from = body.valid_from ?? today();
+    overlapCheck(partyId, body.source ?? "internal", from, body.valid_to ?? null, null);
     const t = now();
     const rec = db.credit.create({
       id: newId(), party_id: partyId, amount: String(body.amount), currency: body.currency, source: body.source ?? "internal", source_label: "", state: "active", insurer_name: body.insurer_name ?? null, policy_reference: body.policy_reference ?? null,
@@ -966,6 +968,8 @@ export function updateCreditLimit(partyId: string, limitId: string, body: PartyC
   if (sent.amount !== undefined) sent.amount = String(sent.amount);
   const issues = validateCreditLimit({ ...current, ...sent, } as PartyCreditLimitCreate);
   if (issues.length) invalid(issues.map((i) => ({ field: i.field, msg: CREDIT_ISSUE_TEXT[i.code], type: i.code })));
+  const next = { ...current, ...sent };
+  overlapCheck(partyId, current.source, next.valid_from ?? "", next.valid_to ?? null, limitId);
   const saved = db.credit.update(limitId, sent, ifMatch);
   syncPartyLimit(partyId);
   return readLimit(saved);

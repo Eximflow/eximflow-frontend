@@ -8,7 +8,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: nav.push, refresh: vi.fn() }),
   usePathname: () => "/parties",
 }));
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { ApiError, setApiMode } from "@/lib/api/core";
 import { createTranslator } from "next-intl";
@@ -251,7 +251,34 @@ describe("audit pass additions", () => {
     expect(await screen.findByText("Over the limit", undefined, { timeout: 4000 })).toBeTruthy();
     expect(screen.getByText("Shipped, not invoiced")).toBeTruthy();
     expect(await screen.findByText(/National export credit agency/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /^Archive the 250000.00 USD limit$/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Archive the \$250,000\.00 limit$/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Archive$/ }, { timeout: 4000 }));
     await waitFor(() => expect(screen.queryByText(/National export credit agency/)).toBeNull(), { timeout: 4000 });
+  });
+
+  it("PTY-11 editing a limit PATCHes without `source` (CreditLimitUpdate has none) and an overlap says what to do", async () => {
+    const { PartyTerms } = await import("../party-terms");
+    setCurrentDemo("demo_finance");
+    const spy = vi.spyOn(partiesApi, "updateCreditLimit");
+    const party = await partiesApi.get(PARTY_IDS.savannah);
+    render(
+      <Providers>
+        <PartyTerms party={party} readOnly={false} />
+      </Providers>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /^Change the \$250,000\.00 limit$/ }, { timeout: 4000 }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Save changes$/ }));
+    await waitFor(() => expect(spy).toHaveBeenCalled(), { timeout: 4000 });
+    expect(spy.mock.calls[0][2]).not.toHaveProperty("source");
+    expect(spy.mock.calls[0][2]).toMatchObject({ amount: "250000.00", currency: "USD" });
+    spy.mockRestore();
+    // A new limit from the same source for dates the live one covers: refused with a plain next step.
+    fireEvent.click(screen.getByRole("button", { name: /^Set credit limit$/ }));
+    const dialog = await screen.findByRole("dialog", { name: "Set credit limit" });
+    fireEvent.change(within(dialog).getByRole("textbox", { name: /^Amount/ }), { target: { value: "400000" } });
+    fireEvent.change(within(dialog).getByLabelText(/^Set by/), { target: { value: "credit_insurer" } });
+    fireEvent.change(await within(dialog).findByLabelText(/^Insurer/), { target: { value: "Some insurer" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Set credit limit" }));
+    expect(await within(dialog).findByText(/End the current limit first/, undefined, { timeout: 4000 })).toBeTruthy();
   });
 });

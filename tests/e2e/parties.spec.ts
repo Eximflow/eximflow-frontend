@@ -357,15 +357,20 @@ test.describe("PTY-09/10/11 and linked tabs", () => {
     await expect(page.getByText("Possible match").first()).toBeVisible();
   });
 
-  test("credit limit: a new limit replaces the active one (the old one shows Expired)", async ({ page }) => {
+  test("credit limit: an own limit is added next to the insurer's; a second overlapping one is refused", async ({ page }) => {
     await openRecord(page, ID.rhein, "terms");
-    await page.getByRole("button", { name: "Set credit limit" }).click();
-    const dialog = page.getByRole("dialog", { name: "Set credit limit" });
-    await dialog.getByRole("textbox", { name: /^Amount/ }).fill("900000");
-    await dialog.getByRole("button", { name: "Set credit limit" }).click();
+    const set = async () => {
+      await page.getByRole("button", { name: "Set credit limit" }).click();
+      const dialog = page.getByRole("dialog", { name: "Set credit limit" });
+      await dialog.getByRole("textbox", { name: /^Amount/ }).fill("900000");
+      await dialog.getByRole("button", { name: "Set credit limit" }).click();
+      return dialog;
+    };
+    await set();
     await expect(page.getByText("Credit limit set")).toBeVisible();
-    await expect(page.getByText("Expired").first()).toBeVisible();
     await expect(page.getByText(/9,00,000\.00|900,000\.00/).first()).toBeVisible();
+    const dialog = await set();
+    await expect(dialog.getByText(/End the current limit first/).first()).toBeVisible();
   });
 
   test("files, history, messages and activity show this party's own records", async ({ page }) => {

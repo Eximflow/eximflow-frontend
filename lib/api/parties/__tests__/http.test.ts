@@ -108,6 +108,12 @@ describe("parties http adapter", () => {
     expect(calls[5].headers["If-Match"]).toBe('W/"2"');
   });
 
+  it("PATCHes a credit limit with exactly the fields CreditLimitUpdate allows (no source)", async () => {
+    const calls = stub(200, {});
+    await partiesApi.updateCreditLimit("p1", "l1", { amount: "2.00", currency: "USD", insurer_name: "Ins", policy_reference: null, valid_from: "2026-12-01", valid_to: null, conditions: null }, { ifMatch: etagFor(3) });
+    expect(calls[0].body).toEqual({ amount: "2.00", currency: "USD", insurer_name: "Ins", policy_reference: null, valid_from: "2026-12-01", valid_to: null, conditions: null });
+  });
+
   it("calls the screenings paths that aren't in openapi.json yet", async () => {
     const calls = stub(200, {});
     await partiesApi.listScreenings("p1");

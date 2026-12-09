@@ -3,6 +3,7 @@
 // SO-08 Credit check — the buyer's exposure against their limit when confirming (QUO-09, SO-02). Never blocks by
 // itself; the person decides.
 import { cn } from "@/lib/cn";
+import { formatMoney } from "@/lib/format";
 import { Callout, Skeleton } from "@/components/ui";
 import { NotStated } from "@/components/patterns";
 import { creditCheck, useCreditExposure } from "@/lib/api/sales-orders";
@@ -61,7 +62,7 @@ export function CreditPanel({ partyId, order, held, className }: { partyId: stri
           </dd>
         </div>
       </dl>
-      {!!x.unconverted?.length && <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.unconverted", { amounts: x.unconverted.map((u) => `${u.amount} ${u.currency}`).join(", ") })}</p>}
+      {!!x.unconverted?.length && <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.unconverted", { amounts: x.unconverted.map((u) => formatMoney({ amount: u.amount, currency: u.currency })).join(", ") })}</p>}
       {!sameCurrency && <p className="m-0 text-[12px] text-ink-4">{t("credit.otherCurrency", { currency: x.base_currency })}</p>}
       {c.overLimit && <p className="m-0 text-[12px] text-ink-3">{t("credit.decide")}</p>}
     </section>
