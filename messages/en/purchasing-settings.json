@@ -1,0 +1,38 @@
+{
+  "title": "Purchasing",
+  "intro": "The rules goods receipts, lots and supplier bill matching follow. Changes apply to new receipts and bills.",
+  "readOnly": "You can see these settings but not change them. Ask an admin.",
+  "matching": "Matching tolerances",
+  "receiving": "Receiving",
+  "fields": {
+    "price": "Price tolerance",
+    "quantity": "Quantity tolerance",
+    "amount": "Amount tolerance",
+    "matchType": "Default match type",
+    "overReceipt": "Over-receipt allowed",
+    "expiryDays": "Expiry alert"
+  },
+  "help": {
+    "price": "Accept a supplier price up to this much above the purchase order, for example 2.5% above.",
+    "quantity": "Accept a billed quantity up to this much different from what was received.",
+    "amount": "Accept a bill total up to this much different from the matched lines.",
+    "matchType": "How a supplier bill is checked before it can be paid.",
+    "overReceipt": "How much more than the ordered quantity a goods receipt may record, for example 5% over.",
+    "expiryDays": "Raise an alert this many days before a lot expires."
+  },
+  "matchType": {
+    "two_way": "Two-way",
+    "three_way": "Three-way"
+  },
+  "matchHelp": {
+    "two_way": "The purchase order and the bill must agree.",
+    "three_way": "The purchase order, goods receipt and bill must agree."
+  },
+  "days": "days",
+  "required": "Enter a value.",
+  "save": "Save settings",
+  "saved": "Purchasing settings saved.",
+  "conflict": "Someone changed these settings; reload",
+  "reload": "Reload",
+  "loadError": "The purchasing settings could not be loaded."
+}
