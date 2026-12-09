@@ -107,6 +107,10 @@
       "label": "Intégrations",
       "description": "E-mail, WhatsApp, Tally et plus"
     },
+    "api-keys": {
+      "label": "Clés d’API",
+      "description": "Clés pour vos propres systèmes : portées, rotation et journal des requêtes"
+    },
     "data": {
       "label": "Import et export",
       "description": "Importer des données depuis Excel ; imports et exports passés"

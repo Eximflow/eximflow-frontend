@@ -1,0 +1,118 @@
+{
+  "intro": "Les clés permettent à vos propres systèmes d’utiliser l’API EximFlow. Chaque clé agit au nom d’un membre et seulement dans les portées choisies.",
+  "readOnly": "Seules les personnes qui gèrent les intégrations peuvent créer ou modifier des clés.",
+  "create": "Créer une clé",
+  "showRevoked": "Afficher les clés révoquées",
+  "tableLabel": "Clés d’API",
+  "col": {
+    "name": "Nom",
+    "keyId": "ID de clé",
+    "hint": "Clé",
+    "scopes": "Portées",
+    "member": "Au nom de",
+    "state": "État",
+    "lastUsed": "Dernière utilisation",
+    "expires": "Expire"
+  },
+  "values": {
+    "never": "Jamais",
+    "neverUsed": "Jamais utilisée",
+    "anyIp": "Toute IP",
+    "moreScopes": "+{count} de plus",
+    "noMember": "Non indiqué",
+    "memberInactive": "{name} (désactivé)",
+    "perMinute": "{count, plural, one {# requête par minute} other {# requêtes par minute}}"
+  },
+  "state": {
+    "active": "Active",
+    "rotating": "En rotation",
+    "expired": "Expirée",
+    "revoked": "Révoquée"
+  },
+  "empty": {
+    "title": "Aucune clé d’API pour l’instant",
+    "body": "Créez une clé pour connecter votre ERP, votre entrepôt ou d’autres systèmes."
+  },
+  "actions": {
+    "details": "Détails",
+    "edit": "Modifier",
+    "rotate": "Renouveler",
+    "revoke": "Révoquer"
+  },
+  "form": {
+    "createTitle": "Créer une clé d’API",
+    "createBody": "La clé s’affiche une seule fois, juste après sa création.",
+    "editTitle": "Modifier {name}",
+    "name": "Nom",
+    "namePlaceholder": "Synchro ERP",
+    "nameRequired": "Donnez un nom à la clé.",
+    "scopes": "Portées",
+    "scopesHelp": "Ce que la clé peut lire ou modifier. Elle ne fait jamais plus que le membre au nom duquel elle agit.",
+    "scopesRequired": "Choisissez au moins une portée.",
+    "member": "Au nom de",
+    "memberHelp": "La clé peut faire ce que ce membre peut faire, dans ses portées.",
+    "memberYou": "Vous",
+    "expires": "Expire le",
+    "expiresHelp": "Laissez vide pour une clé sans expiration.",
+    "ipAllowlist": "Liste d’IP autorisées",
+    "ipHelp": "Une adresse IP ou un réseau par ligne, par exemple 203.0.113.0/24. Vide signifie toute IP.",
+    "ipTooMany": "Utilisez au plus {max} entrées.",
+    "ipInvalid": "Ce n’est pas une adresse IP ni un réseau : {value}",
+    "rateLimit": "Requêtes par minute",
+    "rateHelp": "Laissez vide pour utiliser la valeur par défaut de l’espace de travail.",
+    "submitCreate": "Créer la clé",
+    "save": "Enregistrer les modifications",
+    "cancel": "Annuler",
+    "saved": "Clé mise à jour",
+    "conflict": "Quelqu’un a modifié cette clé ; rechargez.",
+    "reload": "Recharger"
+  },
+  "secret": {
+    "createdTitle": "Copiez votre nouvelle clé",
+    "rotatedTitle": "Copiez la nouvelle clé de {name}",
+    "warning": "Copiez cette clé maintenant. Elle ne sera plus affichée.",
+    "label": "Clé d’API",
+    "copy": "Copier",
+    "copied": "Clé copiée",
+    "copyFailed": "Copie impossible. Sélectionnez la clé et copiez-la vous-même.",
+    "rotatedNote": "L’ancienne clé reste valable jusqu’au {date}.",
+    "done": "Terminé"
+  },
+  "rotate": {
+    "title": "Renouveler {name} ?",
+    "body": "Une nouvelle clé remplace celle-ci. L’ancienne reste valable pendant le chevauchement choisi, pour que vos systèmes basculent sans interruption.",
+    "overlap": "Chevauchement en heures",
+    "overlapHelp": "0 arrête l’ancienne clé tout de suite ; au plus {max} heures.",
+    "confirm": "Renouveler la clé"
+  },
+  "revoke": {
+    "title": "Révoquer {name} ?",
+    "body": "Les systèmes qui utilisent cette clé s’arrêtent aussitôt. Cette action est irréversible.",
+    "confirm": "Révoquer la clé",
+    "done": "Clé révoquée"
+  },
+  "detail": {
+    "facts": "Détails de la clé",
+    "created": "Créée",
+    "rateLimit": "Limite de débit",
+    "ipAllowlist": "Liste d’IP autorisées",
+    "lastUsedFrom": "Dernière utilisation depuis",
+    "rotatingUntil": "L’ancienne clé reste valable jusqu’au {date}",
+    "log": "Journal des requêtes",
+    "logEmpty": "Aucune requête pour l’instant",
+    "loadMore": "Charger plus",
+    "col": {
+      "time": "Heure",
+      "request": "Requête",
+      "outcome": "Résultat",
+      "ip": "IP"
+    }
+  },
+  "outcome": {
+    "allowed": "Autorisée",
+    "route_not_public": "Hors de l’API publique",
+    "scope_missing": "Portée manquante",
+    "ip_denied": "IP non autorisée",
+    "rate_limited": "Limite de débit atteinte"
+  }
+}

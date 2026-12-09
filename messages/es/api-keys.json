@@ -1,0 +1,118 @@
+{
+  "intro": "Las claves permiten que tus propios sistemas usen la API de EximFlow. Cada clave actúa como un miembro y solo dentro de los alcances que elijas.",
+  "readOnly": "Solo quienes gestionan las integraciones pueden crear o cambiar claves.",
+  "create": "Crear clave",
+  "showRevoked": "Mostrar revocadas",
+  "tableLabel": "Claves de API",
+  "col": {
+    "name": "Nombre",
+    "keyId": "ID de clave",
+    "hint": "Clave",
+    "scopes": "Alcances",
+    "member": "Actúa como",
+    "state": "Estado",
+    "lastUsed": "Último uso",
+    "expires": "Vence"
+  },
+  "values": {
+    "never": "Nunca",
+    "neverUsed": "Nunca usada",
+    "anyIp": "Cualquier IP",
+    "moreScopes": "+{count} más",
+    "noMember": "No indicado",
+    "memberInactive": "{name} (desactivado)",
+    "perMinute": "{count, plural, one {# solicitud por minuto} other {# solicitudes por minuto}}"
+  },
+  "state": {
+    "active": "Activa",
+    "rotating": "En rotación",
+    "expired": "Vencida",
+    "revoked": "Revocada"
+  },
+  "empty": {
+    "title": "Aún no hay claves de API",
+    "body": "Crea una clave para conectar tu ERP, tu almacén u otros sistemas."
+  },
+  "actions": {
+    "details": "Detalles",
+    "edit": "Editar",
+    "rotate": "Rotar",
+    "revoke": "Revocar"
+  },
+  "form": {
+    "createTitle": "Crear clave de API",
+    "createBody": "La clave se muestra una sola vez, justo después de crearla.",
+    "editTitle": "Editar {name}",
+    "name": "Nombre",
+    "namePlaceholder": "Sincronización ERP",
+    "nameRequired": "Ponle un nombre a la clave.",
+    "scopes": "Alcances",
+    "scopesHelp": "Lo que la clave puede leer o cambiar. Nunca hace más que el miembro en cuyo nombre actúa.",
+    "scopesRequired": "Elige al menos un alcance.",
+    "member": "Actúa como",
+    "memberHelp": "La clave puede hacer lo que puede este miembro, dentro de sus alcances.",
+    "memberYou": "Tú",
+    "expires": "Vence el",
+    "expiresHelp": "Déjalo vacío para una clave que no vence.",
+    "ipAllowlist": "Lista de IP permitidas",
+    "ipHelp": "Una dirección IP o red por línea, como 203.0.113.0/24. Vacío significa cualquier IP.",
+    "ipTooMany": "Usa como máximo {max} entradas.",
+    "ipInvalid": "No es una dirección IP ni una red: {value}",
+    "rateLimit": "Solicitudes por minuto",
+    "rateHelp": "Déjalo vacío para usar el valor predeterminado del espacio de trabajo.",
+    "submitCreate": "Crear clave",
+    "save": "Guardar cambios",
+    "cancel": "Cancelar",
+    "saved": "Clave actualizada",
+    "conflict": "Alguien cambió esta clave; recarga.",
+    "reload": "Recargar"
+  },
+  "secret": {
+    "createdTitle": "Copia tu nueva clave",
+    "rotatedTitle": "Copia la nueva clave de {name}",
+    "warning": "Copia esta clave ahora. No se volverá a mostrar.",
+    "label": "Clave de API",
+    "copy": "Copiar",
+    "copied": "Clave copiada",
+    "copyFailed": "No se pudo copiar. Selecciona la clave y cópiala tú.",
+    "rotatedNote": "La clave anterior sigue funcionando hasta el {date}.",
+    "done": "Listo"
+  },
+  "rotate": {
+    "title": "¿Rotar {name}?",
+    "body": "Una clave nueva reemplaza a esta. La anterior sigue funcionando durante la superposición que indiques, para que tus sistemas cambien sin cortes.",
+    "overlap": "Superposición en horas",
+    "overlapHelp": "0 detiene la clave anterior ahora; como máximo {max} horas.",
+    "confirm": "Rotar clave"
+  },
+  "revoke": {
+    "title": "¿Revocar {name}?",
+    "body": "Los sistemas que usan esta clave dejan de funcionar al instante. No se puede deshacer.",
+    "confirm": "Revocar clave",
+    "done": "Clave revocada"
+  },
+  "detail": {
+    "facts": "Detalles de la clave",
+    "created": "Creada",
+    "rateLimit": "Límite de solicitudes",
+    "ipAllowlist": "Lista de IP permitidas",
+    "lastUsedFrom": "Último uso desde",
+    "rotatingUntil": "La clave anterior funciona hasta el {date}",
+    "log": "Registro de solicitudes",
+    "logEmpty": "Aún no hay solicitudes",
+    "loadMore": "Cargar más",
+    "col": {
+      "time": "Hora",
+      "request": "Solicitud",
+      "outcome": "Resultado",
+      "ip": "IP"
+    }
+  },
+  "outcome": {
+    "allowed": "Permitida",
+    "route_not_public": "Fuera de la API pública",
+    "scope_missing": "Falta un alcance",
+    "ip_denied": "IP no permitida",
+    "rate_limited": "Límite alcanzado"
+  }
+}

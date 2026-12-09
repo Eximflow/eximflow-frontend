@@ -1,0 +1,118 @@
+{
+  "intro": "Keys let your own systems use the EximFlow API. Each key acts as one member and only within the scopes you pick.",
+  "readOnly": "Only people who manage integrations can create or change keys.",
+  "create": "Create key",
+  "showRevoked": "Show revoked",
+  "tableLabel": "API keys",
+  "col": {
+    "name": "Name",
+    "keyId": "Key ID",
+    "hint": "Key",
+    "scopes": "Scopes",
+    "member": "Acts as",
+    "state": "State",
+    "lastUsed": "Last used",
+    "expires": "Expires"
+  },
+  "values": {
+    "never": "Never",
+    "neverUsed": "Never used",
+    "anyIp": "Any IP",
+    "moreScopes": "+{count} more",
+    "noMember": "Not stated",
+    "memberInactive": "{name} (deactivated)",
+    "perMinute": "{count, plural, one {# request a minute} other {# requests a minute}}"
+  },
+  "state": {
+    "active": "Active",
+    "rotating": "Rotating",
+    "expired": "Expired",
+    "revoked": "Revoked"
+  },
+  "empty": {
+    "title": "No API keys yet",
+    "body": "Create a key to connect your ERP, warehouse or other systems."
+  },
+  "actions": {
+    "details": "Details",
+    "edit": "Edit",
+    "rotate": "Rotate",
+    "revoke": "Revoke"
+  },
+  "form": {
+    "createTitle": "Create API key",
+    "createBody": "The key is shown once, right after you create it.",
+    "editTitle": "Edit {name}",
+    "name": "Name",
+    "namePlaceholder": "ERP sync",
+    "nameRequired": "Give the key a name.",
+    "scopes": "Scopes",
+    "scopesHelp": "What the key may read or change. It never does more than the member it acts as.",
+    "scopesRequired": "Pick at least one scope.",
+    "member": "Acts as",
+    "memberHelp": "The key can do what this member can, within its scopes.",
+    "memberYou": "You",
+    "expires": "Expires on",
+    "expiresHelp": "Leave empty for a key that doesn't expire.",
+    "ipAllowlist": "IP allow-list",
+    "ipHelp": "One IP address or network per line, such as 203.0.113.0/24. Empty means any IP.",
+    "ipTooMany": "Use at most {max} entries.",
+    "ipInvalid": "Not an IP address or network: {value}",
+    "rateLimit": "Requests per minute",
+    "rateHelp": "Leave empty to use the workspace default.",
+    "submitCreate": "Create key",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saved": "Key updated",
+    "conflict": "Someone changed this key; reload.",
+    "reload": "Reload"
+  },
+  "secret": {
+    "createdTitle": "Copy your new key",
+    "rotatedTitle": "Copy the new key for {name}",
+    "warning": "Copy this key now. It won't be shown again.",
+    "label": "API key",
+    "copy": "Copy",
+    "copied": "Key copied",
+    "copyFailed": "Couldn't copy. Select the key and copy it yourself.",
+    "rotatedNote": "The old key keeps working until {date}.",
+    "done": "Done"
+  },
+  "rotate": {
+    "title": "Rotate {name}?",
+    "body": "A new key replaces this one. The old key keeps working for the overlap you set, so your systems can switch without downtime.",
+    "overlap": "Overlap in hours",
+    "overlapHelp": "0 stops the old key now; at most {max} hours.",
+    "confirm": "Rotate key"
+  },
+  "revoke": {
+    "title": "Revoke {name}?",
+    "body": "Systems using this key stop working at once. This can't be undone.",
+    "confirm": "Revoke key",
+    "done": "Key revoked"
+  },
+  "detail": {
+    "facts": "Key details",
+    "created": "Created",
+    "rateLimit": "Rate limit",
+    "ipAllowlist": "IP allow-list",
+    "lastUsedFrom": "Last used from",
+    "rotatingUntil": "The old key works until {date}",
+    "log": "Request log",
+    "logEmpty": "No requests yet",
+    "loadMore": "Load more",
+    "col": {
+      "time": "Time",
+      "request": "Request",
+      "outcome": "Outcome",
+      "ip": "IP"
+    }
+  },
+  "outcome": {
+    "allowed": "Allowed",
+    "route_not_public": "Not in the public API",
+    "scope_missing": "Missing scope",
+    "ip_denied": "IP not allowed",
+    "rate_limited": "Rate limited"
+  }
+}
