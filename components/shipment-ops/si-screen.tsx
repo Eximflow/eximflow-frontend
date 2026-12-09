@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useAiFeature } from "@/lib/api/me";
+import { isApiError, isConflictError } from "@/lib/api/core/errors";
 import { usePermission } from "@/lib/permissions";
 import { formatDate, formatRelative } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
@@ -42,6 +43,17 @@ function valuesOf(si: ShippingInstructions): Values {
   return Object.fromEntries(SI_EDITABLE_FIELDS.map((k) => [k, si[k]])) as Values;
 }
 
+/** The editable fields a failed save names: 422 `si_field_invalid {field}`, or a validation error with per-field messages. */
+function invalidFields(e: unknown): Partial<Record<SiEditableField, string>> {
+  const out: Partial<Record<SiEditableField, string>> = {};
+  const known = (k: unknown): k is SiEditableField => (SI_EDITABLE_FIELDS as readonly unknown[]).includes(k);
+  if (!isApiError(e)) return out;
+  const field = errorDetails(e).field;
+  if (errorCode(e) === "si_field_invalid" && known(field)) out[field] = e.problem.detail ?? e.message;
+  for (const [k, msg] of Object.entries(e.fieldErrors)) if (known(k)) out[k] = msg;
+  return out;
+}
+
 function issueText(t: OpsT, i: SiIssue): string {
   return t(`si.issue.${i.code}`, { ref: i.ref ?? "" });
 }
@@ -75,6 +87,8 @@ function Si({ facts }: { facts: ShipmentFacts }) {
   const [edits, setEdits] = useState<Partial<Values>>({});
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<SiEditableField, string>>>({});
+  const [stale412, setStale412] = useState(false);
   const [pane, setPane] = useState<"form" | "preview">("form");
   const [sending, setSending] = useState(false);
   const [lcCheck, setLcCheck] = useState<string[] | null>(null);
@@ -90,6 +104,8 @@ function Si({ facts }: { facts: ShipmentFacts }) {
   const issues = current ? siIssues(current, facts) : [];
   const blocking = issues.filter((i) => i.blocking);
   const stale = !!si && siDocumentStale(si);
+  // Send follows the server's status: a `draft` SI has edits the document doesn't carry yet.
+  const sendBlocked = !si || si.status === "draft" || dirty;
   const changedSinceSent = !!si?.sent_at && si.status !== "sent";
 
   const persist = async () => {
@@ -103,13 +119,21 @@ function Si({ facts }: { facts: ShipmentFacts }) {
       return true;
     }
     setSaveError(null);
+    setFieldErrors({});
     try {
       await save.mutateAsync({ body });
       settle();
       setSavedAt(Date.now());
       return true;
     } catch (e) {
-      setSaveError(errorText(e));
+      // 412: someone else saved first (offer a reload). 422 si_field_invalid {field}: mark that field.
+      if (isConflictError(e)) {
+        setStale412(true);
+        return false;
+      }
+      const bad = invalidFields(e);
+      if (Object.keys(bad).length) setFieldErrors(bad);
+      else setSaveError(errorText(e));
       return false;
     }
   };
@@ -123,7 +147,17 @@ function Si({ facts }: { facts: ShipmentFacts }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [edits]);
 
-  const set = <K extends SiEditableField>(k: K, x: Values[K]) => setEdits((p) => ({ ...p, [k]: x }));
+  const set = <K extends SiEditableField>(k: K, x: Values[K]) => {
+    setFieldErrors((e) => (k in e ? Object.fromEntries(Object.entries(e).filter(([f]) => f !== k)) : e));
+    setEdits((p) => ({ ...p, [k]: x }));
+  };
+
+  const reload = async () => {
+    setEdits({});
+    setFieldErrors({});
+    setStale412(false);
+    await q.refetch();
+  };
 
   const draft = async (aiAssist = false) => {
     if (dirty && !(await persist())) return;
@@ -162,7 +196,7 @@ function Si({ facts }: { facts: ShipmentFacts }) {
                 </Button>
               )}
               {canSend ? (
-                <Button size="sm" variant="primary" icon={<IconSend size={14} />} onClick={() => setSending(true)} className="max-md:hidden">
+                <Button size="sm" variant="primary" icon={<IconSend size={14} />} onClick={() => setSending(true)} disabled={sendBlocked} className="max-md:hidden">
                   {t("si.send")}
                 </Button>
               ) : canWrite ? (
@@ -179,7 +213,14 @@ function Si({ facts }: { facts: ShipmentFacts }) {
         ) : (
           <>
             {si.status === "sent" && si.sent_at && <SentBanner si={si} facts={facts} />}
+            {si.status === "draft" && !changedSinceSent && <Callout tone="warn">{t("si.statusDraft")}</Callout>}
+            {si.status === "drafted" && !dirty && <Callout tone="info">{t("si.statusDrafted")}</Callout>}
             {changedSinceSent && <Callout tone="warn">{t("si.changedSinceSent")}</Callout>}
+            {stale412 && (
+              <Callout tone="warn" title={t("si.reloadTitle")} action={<Button size="sm" onClick={() => void reload()} loading={q.isFetching}>{t("si.reload")}</Button>}>
+                {t("si.reloadBody")}
+              </Callout>
+            )}
             {!facts.forwarder && (
               <Callout tone="block" title={t("si.issue.no_forwarder")} action={<Link href={`/shipments/${facts.ref}/parties`} className="hit-y text-[13px] font-medium text-action">{t("si.setForwarder")}</Link>} />
             )}
@@ -195,18 +236,18 @@ function Si({ facts }: { facts: ShipmentFacts }) {
 
                 <Section title={t("si.parties")} aside={canWrite && aiDraft.enabled ? <Button size="sm" variant="ai" onClick={() => void draft(true)} loading={draftDoc.isPending && !!draftDoc.variables?.aiAssist}>{t("si.draftWithAi")}</Button> : undefined}>
                   <div className="grid gap-4 md:grid-cols-2">
-                    <PartyBlock label={t("si.shipper")} field="shipper" v={v} si={si} set={set} readOnly={readOnly} />
-                    <PartyBlock label={t("si.consignee")} field="consignee" v={v} si={si} set={set} readOnly={readOnly} hint={toOrder ? <span className="inline-flex items-center gap-1"><IconLock size={11} />{t("si.lcConsigneeHint", { wording: facts.lc!.consignee_wording })}</span> : undefined} />
-                    <PartyBlock label={t("si.notify")} field="notify" v={v} si={si} set={set} readOnly={readOnly} />
-                    <PartyBlock label={t("si.alsoNotify")} field="also_notify" v={v} si={si} set={set} readOnly={readOnly} optional />
+                    <PartyBlock label={t("si.shipper")} field="shipper" v={v} si={si} set={set} readOnly={readOnly} errors={fieldErrors} />
+                    <PartyBlock label={t("si.consignee")} field="consignee" v={v} si={si} set={set} readOnly={readOnly} errors={fieldErrors} hint={toOrder ? <span className="inline-flex items-center gap-1"><IconLock size={11} />{t("si.lcConsigneeHint", { wording: facts.lc!.consignee_wording })}</span> : undefined} />
+                    <PartyBlock label={t("si.notify")} field="notify" v={v} si={si} set={set} readOnly={readOnly} errors={fieldErrors} />
+                    <PartyBlock label={t("si.alsoNotify")} field="also_notify" v={v} si={si} set={set} readOnly={readOnly} errors={fieldErrors} optional />
                   </div>
                 </Section>
 
                 <Section title={t("si.document")}>
                   <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    <Select label={t("si.docType")} value={v.transport_document_type} onChange={(x) => set("transport_document_type", x as Values["transport_document_type"])} options={["BL", "AWB", "CMR", "CIM"].map((x) => ({ value: x, label: t(`si.docTypes.${x as "BL"}`) }))} disabled={readOnly} />
+                    <Select label={t("si.docType")} value={v.transport_document_type} onChange={(x) => set("transport_document_type", x as Values["transport_document_type"])} options={["BL", "AWB", "CMR", "CIM"].map((x) => ({ value: x, label: t(`si.docTypes.${x as "BL"}`) }))} error={fieldErrors.transport_document_type} disabled={readOnly} />
                     {v.transport_document_type === "BL" && (
-                      <Select label={t("td.blForm")} value={v.bl_form ?? ""} onChange={(x) => set("bl_form", (x || null) as Values["bl_form"])} options={BL_FORMS.map((f) => ({ value: f, label: t(`transportDocument.blForm.${f}`) }))} placeholder={t("td.choose")} disabled={readOnly} error={issues.some((i) => i.code === "bl_form_required") ? t("si.issue.bl_form_required") : undefined} />
+                      <Select label={t("td.blForm")} value={v.bl_form ?? ""} onChange={(x) => set("bl_form", (x || null) as Values["bl_form"])} options={BL_FORMS.map((f) => ({ value: f, label: t(`transportDocument.blForm.${f}`) }))} placeholder={t("td.choose")} disabled={readOnly} error={fieldErrors.bl_form ?? (issues.some((i) => i.code === "bl_form_required") ? t("si.issue.bl_form_required") : undefined)} />
                     )}
                     <NumberInput
                       label={t("td.originals")}
@@ -217,11 +258,12 @@ function Si({ facts }: { facts: ShipmentFacts }) {
                       max="99"
                       steppers
                       disabled={readOnly}
+                      error={fieldErrors.originals_count}
                       hint={facts.lc ? <span className={cn(v.originals_count !== null && v.originals_count !== facts.lc.originals_required && "text-warn-ink")}>{t("si.lcOriginals", { count: facts.lc.originals_required })}</span> : undefined}
                     />
-                    <NumberInput label={t("td.copies")} value={v.copies_count === null ? "" : String(v.copies_count)} onChange={(x) => set("copies_count", x === "" ? null : Number(x))} scale={0} min="0" max="99" steppers disabled={readOnly} optional />
-                    <Select label={t("td.freight")} value={v.freight_terms ?? ""} onChange={(x) => set("freight_terms", (x || null) as Values["freight_terms"])} options={[{ value: "prepaid", label: t("td.prepaid") }, { value: "collect", label: t("td.collect") }]} placeholder={t("td.choose")} disabled={readOnly} />
-                    <TextInput label={t("si.payableAt")} value={v.freight_payable_at ?? ""} onChange={(x) => set("freight_payable_at", x || null)} disabled={readOnly} optional />
+                    <NumberInput label={t("td.copies")} value={v.copies_count === null ? "" : String(v.copies_count)} onChange={(x) => set("copies_count", x === "" ? null : Number(x))} scale={0} min="0" max="99" steppers error={fieldErrors.copies_count} disabled={readOnly} optional />
+                    <Select label={t("td.freight")} value={v.freight_terms ?? ""} onChange={(x) => set("freight_terms", (x || null) as Values["freight_terms"])} options={[{ value: "prepaid", label: t("td.prepaid") }, { value: "collect", label: t("td.collect") }]} placeholder={t("td.choose")} error={fieldErrors.freight_terms} disabled={readOnly} />
+                    <TextInput label={t("si.payableAt")} value={v.freight_payable_at ?? ""} onChange={(x) => set("freight_payable_at", x || null)} error={fieldErrors.freight_payable_at} disabled={readOnly} optional />
                   </div>
                 </Section>
 
@@ -233,8 +275,8 @@ function Si({ facts }: { facts: ShipmentFacts }) {
                     <Fact label={t("si.pod")} value={si.port_of_discharge} />
                   </dl>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    <TextInput label={t("si.placeOfReceipt")} value={v.place_of_receipt ?? ""} onChange={(x) => set("place_of_receipt", x || null)} disabled={readOnly} optional />
-                    <TextInput label={t("si.placeOfDelivery")} value={v.place_of_delivery ?? ""} onChange={(x) => set("place_of_delivery", x || null)} disabled={readOnly} optional />
+                    <TextInput label={t("si.placeOfReceipt")} value={v.place_of_receipt ?? ""} onChange={(x) => set("place_of_receipt", x || null)} error={fieldErrors.place_of_receipt} disabled={readOnly} optional />
+                    <TextInput label={t("si.placeOfDelivery")} value={v.place_of_delivery ?? ""} onChange={(x) => set("place_of_delivery", x || null)} error={fieldErrors.place_of_delivery} disabled={readOnly} optional />
                   </div>
                 </Section>
 
@@ -244,15 +286,15 @@ function Si({ facts }: { facts: ShipmentFacts }) {
 
                 <Section title={t("si.marksAndClauses")}>
                   <div className="grid gap-4 md:grid-cols-2">
-                    <EditedField field="shipping_marks" si={si} v={v} set={set} readOnly={readOnly}>
+                    <EditedField field="shipping_marks" si={si} v={v} set={set} readOnly={readOnly} errors={fieldErrors}>
                       <Textarea label={t("si.marks")} value={v.shipping_marks ?? ""} onChange={(x) => set("shipping_marks", x || null)} rows={4} disabled={readOnly} optional />
                     </EditedField>
-                    <EditedField field="lc_clauses" si={si} v={v} set={set} readOnly={readOnly}>
+                    <EditedField field="lc_clauses" si={si} v={v} set={set} readOnly={readOnly} errors={fieldErrors}>
                       <Textarea label={si.lc_number ? t("si.lcClausesFor", { number: si.lc_number }) : t("si.lcClauses")} value={v.lc_clauses ?? ""} onChange={(x) => set("lc_clauses", x || null)} rows={4} disabled={readOnly} optional />
                     </EditedField>
                   </div>
                   <div className="mt-4">
-                    <EditedField field="special_instructions" si={si} v={v} set={set} readOnly={readOnly}>
+                    <EditedField field="special_instructions" si={si} v={v} set={set} readOnly={readOnly} errors={fieldErrors}>
                       <Textarea label={t("si.special")} value={v.special_instructions ?? ""} onChange={(x) => set("special_instructions", x || null)} rows={3} disabled={readOnly} optional />
                     </EditedField>
                   </div>
@@ -305,7 +347,7 @@ function Si({ facts }: { facts: ShipmentFacts }) {
                   </Button>
                 )}
                 {canSend && (
-                  <Button variant="primary" className="h-11 flex-1" onClick={() => setSending(true)}>
+                  <Button variant="primary" className="h-11 flex-1" onClick={() => setSending(true)} disabled={sendBlocked}>
                     {t("si.send")}
                   </Button>
                 )}
@@ -343,13 +385,18 @@ function Fact({ label, value, mono }: { label: string; value: string | null | un
   );
 }
 
-function EditedField({ field, si, set, readOnly, children }: { field: SiEditableField; si: ShippingInstructions; v: Values; set: <K extends SiEditableField>(k: K, x: Values[K]) => void; readOnly: boolean; children: React.ReactNode }) {
+function EditedField({ field, si, set, readOnly, errors, children }: { field: SiEditableField; si: ShippingInstructions; v: Values; set: <K extends SiEditableField>(k: K, x: Values[K]) => void; readOnly: boolean; errors: Partial<Record<SiEditableField, string>>; children: React.ReactNode }) {
   const t = useOpsT();
   const edited = si.edited_fields.includes(field);
   const master = si.master_values?.[field];
   return (
     <div className="relative flex flex-col gap-1">
       {children}
+      {errors[field] && (
+        <p role="alert" data-field-error={field} className="m-0 text-[12.5px] text-block-ink">
+          {errors[field]}
+        </p>
+      )}
       {edited && (
         <div className="flex items-center gap-2 text-[12px] text-ink-4">
           <span className="size-1.5 rounded-full bg-action" aria-hidden="true" />
@@ -365,9 +412,9 @@ function EditedField({ field, si, set, readOnly, children }: { field: SiEditable
   );
 }
 
-function PartyBlock({ label, field, v, si, set, readOnly, hint, optional }: { label: string; field: "shipper" | "consignee" | "notify" | "also_notify"; v: Values; si: ShippingInstructions; set: <K extends SiEditableField>(k: K, x: Values[K]) => void; readOnly: boolean; hint?: React.ReactNode; optional?: boolean }) {
+function PartyBlock({ label, field, v, si, set, readOnly, errors, hint, optional }: { errors: Partial<Record<SiEditableField, string>>; label: string; field: "shipper" | "consignee" | "notify" | "also_notify"; v: Values; si: ShippingInstructions; set: <K extends SiEditableField>(k: K, x: Values[K]) => void; readOnly: boolean; hint?: React.ReactNode; optional?: boolean }) {
   return (
-    <EditedField field={field} si={si} v={v} set={set} readOnly={readOnly}>
+    <EditedField field={field} si={si} v={v} set={set} readOnly={readOnly} errors={errors}>
       <Textarea label={label} value={(v[field] as string | null) ?? ""} onChange={(x) => set(field, (x || (field === "shipper" || field === "consignee" ? "" : null)) as Values[typeof field])} rows={4} disabled={readOnly} hint={hint} optional={optional} />
     </EditedField>
   );

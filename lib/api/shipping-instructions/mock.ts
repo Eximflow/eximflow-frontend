@@ -79,6 +79,7 @@ export function siRead(shipmentId: string): ShippingInstructions {
       version: 1,
       status: sent ? "sent" : doc ? "drafted" : "draft",
       edited_fields: [],
+      master_values: {},
       document_id: doc?.document_id ?? null,
       generated_document_id: doc?.generated_document_id ?? null,
       doc_number: doc?.doc_number ?? null,
@@ -88,9 +89,7 @@ export function siRead(shipmentId: string): ShippingInstructions {
       updated_at: doc?.created_at ?? new Date().toISOString(),
     };
   }
-  const { master_values: _stale, ...stored } = d.si;
-  void _stale;
-  d.si = refreshSi(stored, prefill);
+  d.si = refreshSi(d.si, prefill);
   const master = Object.fromEntries(d.si.edited_fields.map((k) => [k, ((prefill as unknown as Record<string, string | number | null>)[k] ?? null)]));
   return structuredClone({ ...d.si, master_values: master });
 }
@@ -225,6 +224,8 @@ let registered = false;
 export function registerShippingInstructionsMocks(): void {
   if (registered) return;
   registered = true;
+  defineMockOp("get_shipping_instructions", ({ path }) => mockShippingInstructionsApi.get(path!.shipment_id));
+  defineMockOp("put_shipping_instructions", async ({ path, body, ifMatch }) => (await mockShippingInstructionsApi.save(path!.shipment_id, body!, { ifMatch })).data);
   defineMockOp("send_shipping_instructions", ({ path, body }) => mockShippingInstructionsApi.send(path!.shipment_id, body!));
   // Undo belongs to the messages domain (outbox); serve it here only when nothing else does.
   if (!hasMockOp("undo")) defineMockOp("undo", ({ path }) => undoSiSend(path!.outbox_item_id) as never);
