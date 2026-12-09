@@ -79,7 +79,7 @@ test("quotation builder: pick a product, move across cells, save with Ctrl/⌘+S
   await page.keyboard.type("12");
   await page.keyboard.press("Enter");
   await page.keyboard.press("ControlOrMeta+s");
-  await expect(page.getByText(/^Saved/).first()).toBeVisible();
+  await expect(page.getByText("All changes saved")).toBeVisible();
 });
 
 test("document review: J/K move, keys are ignored while typing, Esc returns focus to the finding", async ({ page }) => {
