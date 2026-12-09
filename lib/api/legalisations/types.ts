@@ -18,7 +18,7 @@ export const JOB_STATUSES: readonly JobStatus[] = ["pending", "in_progress", "do
 export const STEP_STATUSES: readonly StepStatus[] = ["pending", "submitted", "done", "rejected"];
 
 /** Error codes the screen words in its own copy. */
-export const LEGALISATION_ERROR_CODES = ["legalisation_document_foreign", "step_transition_invalid", "steps_locked", "reason_required"] as const;
+export const LEGALISATION_ERROR_CODES = ["legalisation_document_foreign", "step_transition_invalid", "steps_locked", "reason_required", "legalisation_steps_required", "step_dates_invalid", "legalisation_fee", "fee_precision", "step_out_of_order", "step_reopen_blocked"] as const;
 export type LegalisationErrorCode = (typeof LEGALISATION_ERROR_CODES)[number];
 
 export interface WriteOpts {

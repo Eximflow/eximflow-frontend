@@ -7,12 +7,15 @@ import { useState } from "react";
 import { ErrorPanel } from "@/components/patterns";
 import { Button, EmptyState, Pill } from "@/components/ui";
 import { IconPlus } from "@/components/ui/icons";
+import { usePermission } from "@/lib/permissions";
 import { JOB_STATUS_TONE, useLegalisations } from "@/lib/api/legalisations";
 import { Section } from "@/components/shipments/tabs/section";
 import { LegalisationDrawer, NeededByLabel } from "./legalisation-drawer";
 import { useDocT } from "./shared";
 
-export function LegalisationsSection({ shipmentId, canWrite }: { shipmentId: string; canWrite: boolean }) {
+export function LegalisationsSection({ shipmentId, canWrite: shipmentWritable }: { shipmentId: string; canWrite: boolean }) {
+  // Writes need the shipment to be editable and the documents:write permission.
+  const canWrite = usePermission("documents:write") && shipmentWritable;
   const t = useDocT();
   const q = useLegalisations(shipmentId);
   const [drawer, setDrawer] = useState<{ jobId: string | null } | null>(null);

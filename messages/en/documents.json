@@ -1397,7 +1397,8 @@
       "saved": "Steps saved.",
       "reset": "Discard changes",
       "saveFirst": "Save the step changes before recording progress.",
-      "none": "No steps yet."
+      "none": "No steps yet.",
+      "required": "The buyer has no rule for these documents. Add the steps yourself."
     },
     "step": {
       "submit": "Mark submitted",
@@ -1431,8 +1432,15 @@
       "steps_locked": "The steps can't change once one has started.",
       "reason_required": "Say why it was rejected.",
       "conflict": "Someone changed this job after you opened it. Reload to see their changes.",
-      "reload": "Reload"
+      "reload": "Reload",
+      "legalisation_steps_required": "None of these documents has a legalisation rule on the buyer, so add the steps yourself.",
+      "step_dates_invalid": "The dates don't fit the step's status, or it finished before it was submitted.",
+      "legalisation_fee": "That fee has more decimals than the currency allows.",
+      "fee_precision": "That fee has more decimals than the currency allows.",
+      "step_out_of_order": "Finish the previous step before submitting this one.",
+      "step_reopen_blocked": "Reopen the later steps first: one of them has already started."
     },
-    "started": "Legalisation started."
+    "started": "Legalisation started.",
+    "notFound": "This legalisation job is no longer on the shipment."
   }
 }

@@ -23,11 +23,8 @@ test.describe("DOC-15 Legalisation", () => {
     await expect(drawer.getByRole("heading", { name: "Start legalisation" })).toBeVisible();
 
     const boxes = drawer.getByRole("checkbox");
-    // The shipment's documents come from the documents mock; a shipment without any says so and stops here.
-    if ((await boxes.count()) === 0) {
-      await expect(drawer.getByText(/no documents yet/)).toBeVisible();
-      return;
-    }
+    await expect(boxes.first()).toBeVisible();
+    expect(await boxes.count()).toBeGreaterThan(0);
     await boxes.first().click();
     await drawer.getByLabel(/Destination country/).fill("AE");
     await drawer.getByRole("button", { name: "Start", exact: true }).click();
@@ -35,6 +32,9 @@ test.describe("DOC-15 Legalisation", () => {
     // The steps the server filled in; only the first can be recorded.
     await expect(drawer.getByText("Chamber of commerce")).toBeVisible();
     await expect(drawer.getByText("Embassy")).toBeVisible();
+    // A pending step can only be submitted first; done and reject come after.
+    await expect(drawer.getByRole("button", { name: "Mark done" })).toHaveCount(0);
+    await drawer.getByRole("button", { name: "Mark submitted" }).click();
     await expect(drawer.getByRole("button", { name: "Mark done" })).toHaveCount(1);
     await drawer.getByRole("button", { name: "Mark done" }).click();
     await drawer.getByLabel(/Reference/).fill("COC-7781");

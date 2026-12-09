@@ -52,13 +52,3 @@ export function useUpdateLegalisationStep(shipmentId: string) {
     onSuccess: replace,
   });
 }
-
-export function useArchiveLegalisation(shipmentId: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (job: Pick<LegalisationJob, "id" | "version">) => legalisationsApi().archive(shipmentId, job.id, etagFor(job.version)),
-    onSuccess: (_v, job) => {
-      qc.setQueryData<LegalisationJob[]>(legalisationKeys.list(shipmentId), (rows) => rows?.filter((r) => r.id !== job.id));
-    },
-  });
-}

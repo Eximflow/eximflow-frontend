@@ -1,5 +1,8 @@
 /** DOC-15 Legalisation: the rules the screen and the mock share (pure, no I/O). */
 import type { Money, JobStatus, LegalisationJob, LegalisationStepIn, LegalisationStepRow, StepStatus } from "./types";
+import { getLocaleContext } from "@/lib/locale-context";
+import { money, sum } from "@/lib/api/lc/decimal";
+import { todayIn } from "@/lib/api/payments/dates";
 import { LEGALISATION_ERROR_CODES, type LegalisationErrorCode } from "./types";
 
 export const JOB_STATUS_TONE: Record<JobStatus, "neutral" | "info" | "ok" | "block"> = { pending: "neutral", in_progress: "info", done: "ok", blocked: "block" };
@@ -25,12 +28,24 @@ export function jobStatusOf(steps: readonly Pick<LegalisationStepRow, "status">[
   return "pending";
 }
 
-/** Whole-currency total of the fees paid so far; null when none, or when currencies differ. */
+/** The backend's step moves (legalisation_constants.STEP_TRANSITIONS); the same status is a no-op edit. */
+export const STEP_TRANSITIONS: Record<StepStatus, readonly StepStatus[]> = {
+  pending: ["submitted"],
+  submitted: ["done", "rejected", "pending"],
+  rejected: ["submitted", "pending"],
+  done: ["submitted"],
+};
+
+/** What a person can do to the next step: pending submits, submitted is done or rejected, rejected resubmits. */
+export function stepActions(status: StepStatus): { submit: boolean; done: boolean; reject: boolean } {
+  return { submit: status === "pending" || status === "rejected", done: status === "submitted", reject: status === "submitted" };
+}
+
+/** Total of the fees paid so far; null when none, or when currencies differ. */
 export function feesTotalOf(steps: readonly Pick<LegalisationStepRow, "fee">[]): Money | null {
   const fees = steps.map((s) => s.fee).filter((f): f is Money => !!f);
   if (fees.length === 0 || new Set(fees.map((f) => f.currency)).size > 1) return null;
-  const cents = fees.reduce((sum, f) => sum + Math.round(Number(f.amount) * 100), 0);
-  return { amount: (cents / 100).toFixed(2), currency: fees[0].currency };
+  return { amount: money(sum(fees.map((f) => f.amount)), fees[0].currency), currency: fees[0].currency };
 }
 
 export type NeededByTone = "neutral" | "warn" | "block";
@@ -56,8 +71,10 @@ export function neededByInfo(neededBy: string | null | undefined, status: JobSta
   return { days, tone: days < 0 ? "block" : days <= NEEDED_BY_WARN_DAYS ? "warn" : "neutral" };
 }
 
+/** Today in the workspace's own day (not UTC), "YYYY-MM-DD". */
 export function todayIso(now: Date = new Date()): string {
-  return now.toISOString().slice(0, 10);
+  const ctx = getLocaleContext();
+  return todayIn(ctx.workspaceTimeZone ?? ctx.timeZone ?? "UTC", now.getTime());
 }
 
 export interface DoneInput {
@@ -101,9 +118,12 @@ export function legalisationErrorCode(err: unknown): LegalisationErrorCode | nul
   return typeof code === "string" && (LEGALISATION_ERROR_CODES as readonly string[]).includes(code) ? (code as LegalisationErrorCode) : null;
 }
 
-/** Default chains the mock offers (the server pre-fills from the buyer's rules; this is demo data only). */
+/** Default chains the mock offers (the server pre-fills from the buyer's rules; none known means `legalisation_steps_required`; demo data only). */
 export function defaultStepKinds(country: string | null | undefined): LegalisationStepIn[] {
+  if (!country) return [];
   const apostille = ["DE", "FR", "ES", "IT", "NL", "BE", "PL", "PT", "GB", "US", "JP", "BR", "MX", "ZA", "TR", "AU", "NZ", "IE", "SE"];
-  const kinds = country && apostille.includes(country.toUpperCase()) ? (["chamber_of_commerce", "apostille"] as const) : (["chamber_of_commerce", "ministry_of_foreign_affairs", "embassy"] as const);
+  const gulf = ["AE", "SA", "KW", "QA", "OM", "BH", "EG", "JO"];
+  const c = country.toUpperCase();
+  const kinds = apostille.includes(c) ? (["notary", "apostille"] as const) : gulf.includes(c) ? (["chamber_of_commerce", "ministry_of_foreign_affairs", "embassy"] as const) : [];
   return kinds.map((kind) => ({ kind }));
 }

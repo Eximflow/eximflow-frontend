@@ -7,11 +7,16 @@
  */
 import { defineMockOp } from "@/lib/api/core/ops";
 import { DAY, fromNow } from "@/lib/api/core/mock";
+import { money, toPlain, dec } from "@/lib/api/lc/decimal";
+import { currencyMinorUnits } from "@/lib/format";
 import { shipmentsApi } from "@/lib/api/shipments";
 import { act, checkIfMatch, invalidField, mockUuid, notFound, onMockReset, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import type { LegalisationsApi } from "./api";
-import { actionableStepId, canEditSteps, defaultStepKinds, feesTotalOf, jobStatusOf, todayIso } from "./logic";
-import type { LegalisationDocument, LegalisationJob, LegalisationStepIn, LegalisationStepRow, LegalisationStepUpdate, StepStatus } from "./types";
+import { STEP_TRANSITIONS, canEditSteps, defaultStepKinds, feesTotalOf, jobStatusOf, todayIso } from "./logic";
+import type { LegalisationDocument, LegalisationJob, LegalisationStepIn, LegalisationStepRow, LegalisationStepUpdate } from "./types";
+
+/** More decimals than the currency allows (backend `fits_minor_unit`). */
+const fitsMinor = (amount: string, currency: string) => (toPlain(dec(amount)).split(".")[1]?.length ?? 0) <= currencyMinorUnits(currency);
 
 let jobs: LegalisationJob[] = [];
 let seq = 0;
@@ -54,15 +59,13 @@ async function documentsOf(shipmentId: string, ids: readonly string[]): Promise<
   });
 }
 
-const ALLOWED: Record<StepStatus, StepStatus[]> = { pending: ["submitted", "done", "rejected"], submitted: ["done", "rejected"], rejected: ["submitted", "done"], done: [] };
-
 export const legalisationsMock: LegalisationsApi = {
   async list(shipmentId) {
     requirePermission("trade:read");
     return respond(jobs.filter((j) => j.shipment_id === shipmentId && !j.archived_at).sort((a, b) => b.created_at.localeCompare(a.created_at)));
   },
   async create(shipmentId, body, opts = {}) {
-    requirePermission("trade:write");
+    requirePermission("documents:write");
     const key = opts.idempotencyKey;
     if (key && created.has(key)) return respond(created.get(key)!);
     await respond(undefined);
@@ -70,6 +73,8 @@ export const legalisationsMock: LegalisationsApi = {
     const documents = await documentsOf(shipmentId, body.document_ids);
     const shipment = await shipmentsApi.get(shipmentId);
     const country = body.destination_country ?? shipment.destination_country ?? "";
+    const chain = body.steps ?? defaultStepKinds(country);
+    if (chain.length === 0) throw problem(422, "None of these documents has a legalisation rule on the buyer, so add the steps yourself.", { code: "legalisation_steps_required" });
     const now = new Date().toISOString();
     const job: LegalisationJob = {
       id: nextId(),
@@ -78,7 +83,7 @@ export const legalisationsMock: LegalisationsApi = {
       documents,
       needed_by: body.needed_by ?? null,
       note: body.note ?? null,
-      steps: (body.steps?.length ? body.steps : defaultStepKinds(country)).map((s, i) => stepRow(i + 1, s)),
+      steps: chain.map((s, i) => stepRow(i + 1, s)),
       status: "pending",
       fees_total: null,
       archived_at: null,
@@ -92,10 +97,10 @@ export const legalisationsMock: LegalisationsApi = {
   },
   update: (shipmentId, jobId, body, ifMatch) =>
     act(() => {
-      requirePermission("trade:write");
+      requirePermission("documents:write");
       const job = find(shipmentId, jobId);
       checkIfMatch(job.version, ifMatch);
-      if (body.steps && !canEditSteps(job)) throw problem(409, "Steps can't change once one has started.", { code: "steps_locked" });
+      if (body.steps && !canEditSteps(job)) throw problem(422, "The steps can't be replaced once one of them has moved. Edit the step instead.", { code: "steps_locked" });
       if (body.steps) job.steps = body.steps.map((s, i) => stepRow(i + 1, s));
       if (body.needed_by !== undefined) job.needed_by = body.needed_by;
       if (body.note !== undefined) job.note = body.note;
@@ -103,32 +108,44 @@ export const legalisationsMock: LegalisationsApi = {
     }),
   updateStep: (shipmentId, jobId, stepId, body: LegalisationStepUpdate, ifMatch) =>
     act(() => {
-      requirePermission("trade:write");
+      requirePermission("documents:write");
       const job = find(shipmentId, jobId);
       checkIfMatch(job.version, ifMatch);
       const step = job.steps.find((s) => s.id === stepId);
       if (!step) throw notFound("Step");
-      if (actionableStepId(job) !== step.id) throw problem(409, "Steps go in order: finish the one before first.", { code: "step_transition_invalid" });
+      const idx = job.steps.findIndex((s) => s.id === step.id);
       const to = body.status ?? step.status;
-      if (!ALLOWED[step.status].includes(to)) throw problem(409, "That step can't move that way.", { code: "step_transition_invalid" });
-      if (to === "rejected" && !body.reason?.trim()) throw problem(422, "Say why it was rejected.", { code: "reason_required" });
-      if (to === "done" && !body.done_on) throw invalidField("done_on", "Enter the date it was done.");
+      if (to !== step.status && !STEP_TRANSITIONS[step.status].includes(to)) throw problem(422, `That step can't move to ${to} while it is ${step.status}.`, { code: "step_transition_invalid" });
+      if (to === "submitted" && job.steps.slice(0, idx).some((s) => s.status !== "done")) throw problem(422, "Finish the previous step before submitting this one.", { code: "step_out_of_order" });
+      if (step.status === "done" && to !== "done" && job.steps.slice(idx + 1).some((s) => s.status !== "pending")) throw problem(422, "Reopen the later steps first: one of them has already started.", { code: "step_reopen_blocked" });
+      if (to === "rejected" && !body.reason?.trim()) throw problem(422, "Say why the authority rejected this step.", { code: "reason_required" });
+      const fromStatus = step.status;
+      const submittedOn = to === "pending" ? null : (body.submitted_on ?? (to === "submitted" && fromStatus !== "submitted" ? todayIso() : step.submitted_on));
+      const doneOn = to === "done" ? (body.done_on ?? step.done_on) : null;
+      if ((to === "done" && (!submittedOn || !doneOn)) || (submittedOn && doneOn && doneOn < submittedOn)) throw problem(422, "The dates don't fit the step's status, or it finished before it was submitted.", { code: "step_dates_invalid" });
+      if (body.fee && !/^\d+(\.\d+)?$/.test(String(body.fee.amount))) throw problem(422, "That fee has more decimals than the currency allows.", { code: "legalisation_fee" });
+      if (body.fee && !fitsMinor(String(body.fee.amount), body.fee.currency)) throw problem(422, "That fee has more decimals than the currency allows.", { code: "legalisation_fee" });
       step.status = to;
+      step.submitted_on = submittedOn;
+      step.done_on = doneOn;
       if (body.authority_name !== undefined) step.authority_name = body.authority_name;
-      if (to === "submitted") step.submitted_on = body.submitted_on ?? todayIso();
       if (to === "done") {
-        step.done_on = body.done_on ?? todayIso();
-        step.submitted_on ??= body.submitted_on ?? step.done_on;
-        step.reference = body.reference ?? null;
-        step.fee = body.fee ? { amount: Number(body.fee.amount).toFixed(2), currency: body.fee.currency } : null;
+        step.reference = body.reference ?? step.reference;
+        if (body.fee !== undefined) step.fee = body.fee ? { amount: money(body.fee.amount, body.fee.currency), currency: body.fee.currency } : null;
         step.reason = null;
       }
       if (to === "rejected") step.reason = body.reason!.trim();
+      if (to === "pending" || to === "submitted") {
+        step.reason = to === "submitted" ? null : step.reason;
+        if (to === "pending") step.reason = null;
+        step.reference = null;
+        step.fee = null;
+      }
       return settle(job);
     }),
   archive: (shipmentId, jobId, ifMatch) =>
     act(() => {
-      requirePermission("trade:write");
+      requirePermission("documents:write");
       const job = find(shipmentId, jobId);
       checkIfMatch(job.version, ifMatch);
       job.archived_at = new Date().toISOString();

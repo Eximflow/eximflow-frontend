@@ -1397,7 +1397,8 @@
       "saved": "Étapes enregistrées.",
       "reset": "Annuler les modifications",
       "saveFirst": "Enregistrez les modifications des étapes avant de noter une avancée.",
-      "none": "Aucune étape pour l'instant."
+      "none": "Aucune étape pour l'instant.",
+      "required": "L'acheteur n'a aucune règle pour ces documents. Ajoutez vous-même les étapes."
     },
     "step": {
       "submit": "Marquer comme transmis",
@@ -1431,8 +1432,15 @@
       "steps_locked": "Les étapes ne peuvent plus changer dès que l'une a commencé.",
       "reason_required": "Indiquez pourquoi il a été refusé.",
       "conflict": "Quelqu'un a modifié ce dossier après son ouverture. Rechargez pour voir ses modifications.",
-      "reload": "Recharger"
+      "reload": "Recharger",
+      "legalisation_steps_required": "Aucun de ces documents n'a de règle de légalisation chez l'acheteur : ajoutez vous-même les étapes.",
+      "step_dates_invalid": "Les dates ne correspondent pas au statut de l'étape, ou elle s'est terminée avant d'être transmise.",
+      "legalisation_fee": "Ces frais ont plus de décimales que la devise n'en permet.",
+      "fee_precision": "Ces frais ont plus de décimales que la devise n'en permet.",
+      "step_out_of_order": "Terminez l'étape précédente avant de transmettre celle-ci.",
+      "step_reopen_blocked": "Rouvrez d'abord les étapes suivantes : l'une d'elles a déjà commencé."
     },
-    "started": "Légalisation lancée."
+    "started": "Légalisation lancée.",
+    "notFound": "Ce dossier de légalisation n'est plus sur l'expédition."
   }
 }

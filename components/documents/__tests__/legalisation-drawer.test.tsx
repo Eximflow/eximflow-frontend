@@ -8,11 +8,14 @@ import { resetMockGates } from "@/lib/api/me/mock";
 import { ApiError } from "@/lib/api/core/errors";
 import { shipmentsApi } from "@/lib/api/shipments";
 import { legalisationsApi, legalisationsMock, resetLegalisationsMock, type LegalisationJob } from "@/lib/api/legalisations";
+import { addDays } from "@/lib/api/payments/dates";
+import { todayIso } from "@/lib/api/legalisations";
 import { LegalisationDrawer, NeededByLabel } from "../legalisation-drawer";
 import { LegalisationsSection } from "../legalisations-section";
 
 const SHIPMENT = "sh000000-0000-4000-8000-000000000017";
-const isoIn = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+/** A date `days` from the workspace's today (the component counts in the workspace day, not UTC). */
+const isoIn = (days: number) => addDays(todayIso(), days);
 
 /** The shipment's documents as the documents tab lists them (the documents mock keeps its own world). */
 const DOCS = [
@@ -26,7 +29,7 @@ beforeEach(() => {
   stubDocuments();
   resetLegalisationsMock();
   resetMockGates();
-  setCurrentDemo(null);
+  setCurrentDemo("demo_owner");
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -78,20 +81,27 @@ describe("DOC-15 legalisation drawer", () => {
   it("ac2_next_step_only: only the first step that isn't done can be recorded; done asks for the date, reject for a reason, and the status follows", async () => {
     const job = await seed();
     renderDrawer(job.id);
+    // Pending steps can only be submitted; done and reject come after.
+    expect(await screen.findByRole("button", { name: "Mark submitted" })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Mark submitted" })).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: "Mark done" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Reject" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Mark submitted" }));
     expect(await screen.findByRole("button", { name: "Mark done" })).toBeTruthy();
-    expect(screen.getAllByRole("button", { name: "Mark done" })).toHaveLength(1);
-    expect(screen.getAllByRole("button", { name: "Reject" })).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: "Mark submitted" })).toBeNull();
 
-    // Done: needs a date (cleared here), reference and fee are optional.
+    // Done: the date is today; reference and fee are optional.
     fireEvent.click(screen.getByRole("button", { name: "Mark done" }));
     fireEvent.change(screen.getByLabelText(/Reference/), { target: { value: "COC-7781" } });
     fireEvent.click(screen.getByRole("button", { name: "Save as done" }));
     await waitFor(() => expect(screen.getByText(/COC-7781/)).toBeTruthy());
     expect(screen.getByText("In progress")).toBeTruthy();
-    // The next step is now the only actionable one.
-    expect(screen.getAllByRole("button", { name: "Mark done" })).toHaveLength(1);
+    // The next step is now the only actionable one, and it starts with Submit.
     const second = screen.getAllByRole("listitem").filter((li) => li.hasAttribute("data-step-status"))[1];
-    expect(within(second).getByRole("button", { name: "Mark done" })).toBeTruthy();
+    expect(within(second).getByRole("button", { name: "Mark submitted" })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Mark submitted" })).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Mark submitted" }));
+    await screen.findByRole("button", { name: "Reject" });
 
     // Reject needs a reason.
     fireEvent.click(screen.getByRole("button", { name: "Reject" }));
@@ -107,7 +117,7 @@ describe("DOC-15 legalisation drawer", () => {
     const job = await seed();
     renderDrawer(job.id, false);
     expect(await screen.findByText("You can view this job but not change it.")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Mark done" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Mark submitted" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Add a step" })).toBeNull();
   });
 
@@ -131,7 +141,7 @@ describe("DOC-15 legalisation drawer", () => {
   it("ac4_errors: the codes become messages; a stale version offers a reload that shows the newer job", async () => {
     const job = await seed();
     renderDrawer(job.id);
-    await screen.findByRole("button", { name: "Mark done" });
+    await screen.findByRole("button", { name: "Mark submitted" });
 
     const spy = vi.spyOn(legalisationsMock, "updateStep");
     const problem = (status: number, code: string) => new ApiError({ title: "x", status, detail: "raw server text", details: { code } });
@@ -167,7 +177,7 @@ describe("DOC-15 legalisation drawer", () => {
     );
     expect(document.querySelector(".skeleton")).not.toBeNull();
     expect(await screen.findByText("No legalisation yet")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Start legalisation" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Start legalisation" })).toBeTruthy();
     unmount();
 
     // Read-only people don't get the start button.
@@ -215,7 +225,24 @@ describe("DOC-15 legalisation drawer", () => {
     await act(async () => {
       fireEvent.click(row);
     });
-    expect(await screen.findByRole("button", { name: "Mark done" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Mark submitted" })).toBeTruthy();
+  });
+
+  it("not found: a loaded list without the job says so", async () => {
+    renderDrawer("00000000-0000-4000-8000-00000000ffff");
+    expect(await screen.findByText(/no longer on the shipment/)).toBeTruthy();
+  });
+
+  it("steps required: no buyer rule asks for steps, then the job starts with them", async () => {
+    renderDrawer();
+    fireEvent.click((await screen.findAllByRole("checkbox"))[0]);
+    fireEvent.change(screen.getByLabelText(/Destination country/), { target: { value: "ZZ" } });
+    fireEvent.click(screen.getByRole("button", { name: "Start" }));
+    expect((await screen.findAllByText(/add the steps yourself/)).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: "Add a step" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Start" }));
+    expect(await screen.findByText("Steps")).toBeTruthy();
+    await waitFor(async () => expect((await legalisationsApi().list(SHIPMENT))[0]?.steps.map((s) => s.kind)).toEqual(["chamber_of_commerce"]));
   });
 
   it("create: a shipment with no documents says so instead of an empty list", async () => {

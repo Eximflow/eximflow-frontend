@@ -30,6 +30,7 @@ import {
   useLegalisations,
   useUpdateLegalisation,
   useUpdateLegalisationStep,
+  stepActions,
   validateDone,
   validateReason,
   type LegalisationJob,
@@ -90,6 +91,10 @@ export function LegalisationDrawer({ open, onClose, shipmentId, jobId, canWrite,
           <CreateForm shipmentId={shipmentId} canWrite={canWrite} onClose={onClose} onCreated={onCreated} />
         ) : list.error ? (
           <ErrorPanel error={list.error} onRetry={() => list.refetch()} compact />
+        ) : list.data && !job ? (
+          <p role="alert" className="m-0 text-[13px] text-ink-3">
+            {t("legalisation.notFound")}
+          </p>
         ) : !job ? (
           <div className="flex flex-col gap-2" aria-hidden="true">
             {[0, 1, 2].map((i) => (
@@ -117,15 +122,20 @@ function CreateForm({ shipmentId, canWrite, onClose, onCreated }: { shipmentId: 
   const [neededBy, setNeededBy] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [tried, setTried] = useState(false);
+  // No buyer rule for these documents (422 legalisation_steps_required): the person adds the steps.
+  const [steps, setSteps] = useState<LegalisationStepIn[] | null>(null);
   const items = (docs.data?.items ?? []).filter((d) => d.is_current && !d.archived_at);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setTried(true);
-    if (picked.length === 0) return;
+    if (picked.length === 0 || (steps && steps.length === 0)) return;
     create.mutate(
-      { document_ids: picked, destination_country: country.trim().toUpperCase() || null, needed_by: neededBy, note: note.trim() || null },
+      { document_ids: picked, ...(steps ? { steps } : {}), destination_country: country.trim().toUpperCase() || null, needed_by: neededBy, note: note.trim() || null },
       {
+        onError: (e) => {
+          if (legalisationErrorCode(e) === "legalisation_steps_required") setSteps((s) => s ?? [{ kind: "chamber_of_commerce" }]);
+        },
         onSuccess: (job) => {
           toast(t("legalisation.started"), { tone: "ok" });
           onCreated?.(job.id);
@@ -170,6 +180,26 @@ function CreateForm({ shipmentId, canWrite, onClose, onCreated }: { shipmentId: 
       <TextInput label={t("legalisation.fields.destination")} hint={t("legalisation.fields.destinationHint")} value={country} onChange={(v) => setCountry(v.toUpperCase())} maxLength={2} optional className="max-w-40" />
       <DateInput label={t("legalisation.fields.neededBy")} value={neededBy} onChange={setNeededBy} optional />
       <Textarea label={t("legalisation.fields.note")} value={note} onChange={setNote} rows={2} maxLength={500} optional />
+      {steps && (
+        <section aria-labelledby="leg-new-steps" className="flex flex-col gap-2">
+          <h3 id="leg-new-steps" className="m-0 text-[13px] font-semibold text-ink">
+            {t("legalisation.steps.title")}
+          </h3>
+          <p className="m-0 text-[12.5px] text-ink-4">{t("legalisation.steps.required")}</p>
+          <ol className="m-0 flex list-none flex-col gap-2 p-0">
+            {steps.map((st, i) => (
+              <li key={i} className="flex items-center gap-2">
+                <span className="mono w-5 text-[12px] text-ink-4">{i + 1}</span>
+                <Select label={t("legalisation.steps.kindLabel", { number: i + 1 })} labelHidden value={st.kind} onChange={(v) => setSteps((d) => (d ?? []).map((x, j) => (j === i ? { ...x, kind: v as LegalisationStepIn["kind"] } : x)))} options={STEP_KINDS.map((k) => ({ value: k, label: t(`legalisation.kind.${k}`) }))} className="min-w-0 flex-1" />
+                <IconButton label={t("legalisation.steps.remove", { name: t(`legalisation.kind.${st.kind}`) })} icon={<IconClose size={14} />} size="sm" disabled={steps.length <= 1} onClick={() => setSteps((d) => (d ?? []).filter((_, j) => j !== i))} />
+              </li>
+            ))}
+          </ol>
+          <Button size="sm" variant="ghost" icon={<IconPlus size={13} />} className="self-start" onClick={() => setSteps((d) => [...(d ?? []), { kind: "other" }])}>
+            {t("legalisation.steps.add")}
+          </Button>
+        </section>
+      )}
       {create.error && (
         <p role="alert" className="m-0 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[13px] text-block-ink">
           {errorText(create.error)}
@@ -384,7 +414,7 @@ function StepActions({ step, blocked, busy, onRecord }: { step: LegalisationStep
           onRecord(step, { status: "done", done_on: doneOn!, reference: reference.trim() || null, fee: amount ? { amount, currency: fee.currency } : null }, close);
         }}
       >
-        <DateInput label={t("legalisation.step.doneOn")} value={doneOn} onChange={setDoneOn} max={today} required error={tried && doneErrors.done_on ? t(doneErrors.done_on === "future" ? "legalisation.validation.doneOnFuture" : "legalisation.validation.doneOnRequired") : undefined} />
+        <DateInput label={t("legalisation.step.doneOn")} value={doneOn} onChange={setDoneOn} min={step.submitted_on ?? undefined} max={today} required error={tried && doneErrors.done_on ? t(doneErrors.done_on === "future" ? "legalisation.validation.doneOnFuture" : "legalisation.validation.doneOnRequired") : undefined} />
         <TextInput label={t("legalisation.step.reference")} value={reference} onChange={setReference} optional />
         <MoneyInput label={t("legalisation.step.fee")} hint={t("legalisation.step.feeHint")} value={fee} onChange={setFee} error={tried && doneErrors.fee_amount ? t("legalisation.validation.feeNumber") : undefined} />
         <div className="flex justify-end gap-2">
@@ -422,17 +452,20 @@ function StepActions({ step, blocked, busy, onRecord }: { step: LegalisationStep
       </form>
     );
   }
+  const can = stepActions(step.status);
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-hairline pt-3">
-      {step.status !== "submitted" && (
+      {can.submit && (
         <Button size="sm" variant="secondary" disabled={blocked} loading={busy} onClick={() => onRecord(step, { status: "submitted", submitted_on: today }, () => {})}>
           {step.status === "rejected" ? t("legalisation.step.resubmit") : t("legalisation.step.submit")}
         </Button>
       )}
-      <Button size="sm" variant="action" disabled={blocked} onClick={() => setMode("done")}>
-        {t("legalisation.step.done")}
-      </Button>
-      {step.status !== "rejected" && (
+      {can.done && (
+        <Button size="sm" variant="action" disabled={blocked} onClick={() => setMode("done")}>
+          {t("legalisation.step.done")}
+        </Button>
+      )}
+      {can.reject && (
         <Button size="sm" variant="danger" disabled={blocked} onClick={() => setMode("reject")}>
           {t("legalisation.step.reject")}
         </Button>
