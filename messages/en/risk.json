@@ -770,5 +770,90 @@
     "clearFilters": "Clear filters",
     "downloadCsv": "Download as CSV",
     "fixFields": "{count, plural, one {# field needs attention} other {# fields need attention}}"
+  },
+  "exportLicences": {
+    "title": "Export licences",
+    "subtitle": "Licences for controlled goods: balances, validity, permitted countries and end users.",
+    "noun": "export licence",
+    "one": "Export licence",
+    "emptyTitle": "No export licences yet",
+    "emptyBody": "Licences recorded for controlled goods appear here with what is left on each.",
+    "number": "Licence",
+    "regime": "Control list",
+    "authority": "Authority",
+    "kindLabel": "Type",
+    "kind": {
+      "individual": "Individual",
+      "global": "Global",
+      "general": "General"
+    },
+    "statusLabel": "Status",
+    "status": {
+      "valid": "Valid",
+      "not_yet_valid": "Not yet valid",
+      "expired": "Expired",
+      "exhausted": "Exhausted"
+    },
+    "quick": {
+      "valid": "Valid",
+      "expiring": "Expiring in 60 days"
+    },
+    "validity": "Validity",
+    "validFrom": "Valid from",
+    "validTo": "Valid to",
+    "openEnded": "No end date",
+    "valueLeft": "Value left",
+    "quantityLeft": "Quantity left",
+    "ofCap": "of {cap}",
+    "noCap": "No cap",
+    "balances": "Balances",
+    "balanceLabel": "{what}: {pct}% left",
+    "countries": "Permitted countries",
+    "endUsers": "Permitted end users",
+    "anyCountry": "Not restricted to countries",
+    "anyEndUser": "Not restricted to named end users",
+    "tabs": {
+      "overview": "Overview",
+      "drawdowns": "Drawdowns",
+      "statements": "End-user statements"
+    },
+    "drawdown": {
+      "date": "Date",
+      "note": "Used for",
+      "value": "Value",
+      "quantity": "Quantity",
+      "source": "Source",
+      "reversed": "Reversed: {reason}",
+      "emptyTitle": "Nothing drawn yet",
+      "emptyBody": "Shipments that use this licence are listed here.",
+      "caption": "Drawdowns on this licence"
+    },
+    "statement": {
+      "add": "Add statement",
+      "title": "Add an end-user statement",
+      "hint": "The signed statement from the end user. The file is stored as a document on their record.",
+      "party": "End user",
+      "signedOn": "Signed on",
+      "validTo": "Valid to",
+      "drop": "Drop the signed statement or drag it here",
+      "dropHint": "PDF or image, up to 25 MB",
+      "save": "Upload and add",
+      "cancel": "Cancel",
+      "fileRequired": "Choose the signed statement.",
+      "partyRequired": "Choose the end user.",
+      "added": "Statement added",
+      "remove": "Remove",
+      "removed": "Statement removed",
+      "signed": "Signed {date}",
+      "until": "valid to {date}",
+      "document": "Signed statement",
+      "emptyTitle": "No end-user statements",
+      "emptyBody": "Upload the signed statement for each end user this licence covers.",
+      "expired": "Expired"
+    },
+    "linkCard": {
+      "title": "Export licences",
+      "body": "Balances, validity and end-user statements for controlled goods."
+    }
   }
 }
