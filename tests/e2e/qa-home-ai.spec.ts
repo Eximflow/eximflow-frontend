@@ -218,6 +218,9 @@ async function skipToMain(page: Page) {
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Enter");
+  // Tab only counts from <main> once the jump has landed; pressing it earlier starts from the sidebar.
+  await expect(page).toHaveURL(/#main$/);
+  await expect(page.locator("#main")).toBeFocused();
 }
 
 test.describe("keyboard", () => {
@@ -244,6 +247,8 @@ test.describe("keyboard", () => {
 
   test("home: New shipment from the keyboard", async ({ page }) => {
     await open(page, "/");
+    // The header actions mount once the person's permissions load; tabbing earlier walks past them.
+    await expect(page.getByRole("link", { name: "New shipment" })).toBeVisible();
     await skipToMain(page);
     await tabTo(page, (el) => el.text === "New shipment", 10);
     await page.keyboard.press("Enter");
