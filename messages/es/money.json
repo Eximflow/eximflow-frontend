@@ -734,6 +734,29 @@
       "fixRegistration": "Actualizar registros",
       "fixBuyer": "Actualizar los identificadores del comprador",
       "fixEInvoice": "Añadir referencia de factura electrónica"
-    }
+    },
+    "doc": {
+      "CI": "Factura comercial",
+      "CUSTOMS_DEC": "Declaración de aduana",
+      "BL": "Conocimiento de embarque",
+      "SWB": "Guía marítima",
+      "AWB": "Guía aérea",
+      "CMR": "Carta de porte por carretera",
+      "COO": "Certificado de origen",
+      "COO_PREF": "Certificado de origen preferencial",
+      "FREIGHT_INV": "Factura de flete",
+      "PAYMENT_ADVICE": "Aviso de pago"
+    },
+    "period": {
+      "year": "{count, plural, one {# año} other {# años}}",
+      "month": "{count, plural, one {# mes} other {# meses}}",
+      "week": "{count, plural, one {# semana} other {# semanas}}",
+      "day": "{count, plural, one {# día} other {# días}}",
+      "workingDay": "{count, plural, one {# día hábil} other {# días hábiles}}"
+    },
+    "within": "en un plazo de {period}",
+    "endOfMonth": "trasladado al final de ese mes",
+    "dayOfMonth": "trasladado al día {day} de ese mes",
+    "anyOf": "uno de {sets}"
   }
 }

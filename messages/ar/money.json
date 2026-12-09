@@ -734,6 +734,29 @@
       "fixRegistration": "تحديث التسجيلات",
       "fixBuyer": "تحديث معرّفات المشتري",
       "fixEInvoice": "إضافة مرجع الفاتورة الإلكترونية"
-    }
+    },
+    "doc": {
+      "CI": "الفاتورة التجارية",
+      "CUSTOMS_DEC": "البيان الجمركي",
+      "BL": "بوليصة الشحن البحري",
+      "SWB": "بوليصة الشحن البحري غير القابلة للتداول",
+      "AWB": "بوليصة الشحن الجوي",
+      "CMR": "وثيقة النقل البري",
+      "COO": "شهادة المنشأ",
+      "COO_PREF": "شهادة المنشأ التفضيلية",
+      "FREIGHT_INV": "فاتورة الشحن",
+      "PAYMENT_ADVICE": "إشعار الدفع"
+    },
+    "period": {
+      "year": "{count, plural, one {# سنة} two {# سنتان} few {# سنوات} many {# سنة} other {# سنة}}",
+      "month": "{count, plural, one {# شهر} two {# شهران} few {# أشهر} many {# شهرًا} other {# شهر}}",
+      "week": "{count, plural, one {# أسبوع} two {# أسبوعان} few {# أسابيع} many {# أسبوعًا} other {# أسبوع}}",
+      "day": "{count, plural, one {# يوم} two {# يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "workingDay": "{count, plural, one {# يوم عمل} two {# يوما عمل} few {# أيام عمل} many {# يوم عمل} other {# يوم عمل}}"
+    },
+    "within": "خلال {period}",
+    "endOfMonth": "يُنقل إلى نهاية ذلك الشهر",
+    "dayOfMonth": "يُنقل إلى اليوم {day} من ذلك الشهر",
+    "anyOf": "أحد {sets}"
   }
 }

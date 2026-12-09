@@ -734,6 +734,29 @@
       "fixRegistration": "Mettre à jour les immatriculations",
       "fixBuyer": "Mettre à jour les identifiants de l'acheteur",
       "fixEInvoice": "Ajouter la référence de facture électronique"
-    }
+    },
+    "doc": {
+      "CI": "Facture commerciale",
+      "CUSTOMS_DEC": "Déclaration en douane",
+      "BL": "Connaissement",
+      "SWB": "Lettre de transport maritime",
+      "AWB": "Lettre de transport aérien",
+      "CMR": "Lettre de voiture routière",
+      "COO": "Certificat d'origine",
+      "COO_PREF": "Certificat d'origine préférentielle",
+      "FREIGHT_INV": "Facture de fret",
+      "PAYMENT_ADVICE": "Avis de paiement"
+    },
+    "period": {
+      "year": "{count, plural, one {# an} other {# ans}}",
+      "month": "{count, plural, one {# mois} other {# mois}}",
+      "week": "{count, plural, one {# semaine} other {# semaines}}",
+      "day": "{count, plural, one {# jour} other {# jours}}",
+      "workingDay": "{count, plural, one {# jour ouvré} other {# jours ouvrés}}"
+    },
+    "within": "sous {period}",
+    "endOfMonth": "reporté à la fin de ce mois",
+    "dayOfMonth": "reporté au jour {day} de ce mois",
+    "anyOf": "l'un de {sets}"
   }
 }
