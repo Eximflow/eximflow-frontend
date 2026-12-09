@@ -196,7 +196,19 @@ describe("AC3 the smoke CI job", () => {
 
   it("is valid YAML: the workflow parses and the smoke job is gated, bounded and uploads its results", () => {
     const wf = parse(yml, { strict: true, uniqueKeys: true });
-    expect(Object.keys(wf.jobs)).toEqual(["check", "e2e", "smoke"]);
+    expect(Object.keys(wf.jobs).sort()).toEqual(["check", "e2e", "e2e-build", "e2e-shard", "smoke"]);
+    // `e2e` stays the single e2e result: it needs the one build and the whole shard matrix, and fails unless both passed.
+    const e2e = wf.jobs.e2e;
+    expect(e2e.needs).toEqual(["e2e-build", "e2e-shard"]);
+    expect(wf.jobs["e2e-shard"].needs).toBe("e2e-build");
+    const shards: number[] = wf.jobs["e2e-shard"].strategy.matrix.shard;
+    expect(shards).toEqual(Array.from({ length: shards.length }, (_, i) => i + 1));
+    expect(wf.jobs["e2e-shard"].strategy["fail-fast"]).toBe(false);
+    const run = wf.jobs["e2e-shard"].steps.find((s: { run?: string }) => String(s.run).includes("pnpm e2e"));
+    expect(run.run).toContain(`--shard=\${{ matrix.shard }}/${shards.length}`);
+    const result = e2e.steps.at(-1).run as string;
+    expect(result).toContain("needs.e2e-build.result }}\" = success");
+    expect(result).toContain("needs.e2e-shard.result }}\" = success");
     const smoke = wf.jobs.smoke;
     expect(smoke["timeout-minutes"]).toBe(40);
     expect(smoke.if).toContain("github.ref == 'refs/heads/dev'");
