@@ -770,5 +770,90 @@
     "clearFilters": "Borrar filtros",
     "downloadCsv": "Descargar como CSV",
     "fixFields": "{count, plural, one {# campo requiere atención} other {# campos requieren atención}}"
+  },
+  "exportLicences": {
+    "title": "Licencias de exportación",
+    "subtitle": "Licencias para bienes controlados: saldos, vigencia, países y usuarios finales permitidos.",
+    "noun": "licencia de exportación",
+    "one": "Licencia de exportación",
+    "emptyTitle": "Aún no hay licencias de exportación",
+    "emptyBody": "Las licencias registradas para bienes controlados aparecen aquí con lo que queda en cada una.",
+    "number": "Licencia",
+    "regime": "Lista de control",
+    "authority": "Autoridad",
+    "kindLabel": "Tipo",
+    "kind": {
+      "individual": "Individual",
+      "global": "Global",
+      "general": "General"
+    },
+    "statusLabel": "Estado",
+    "status": {
+      "valid": "Vigente",
+      "not_yet_valid": "Aún no vigente",
+      "expired": "Vencida",
+      "exhausted": "Agotada"
+    },
+    "quick": {
+      "valid": "Vigentes",
+      "expiring": "Vencen en 60 días"
+    },
+    "validity": "Vigencia",
+    "validFrom": "Vigente desde",
+    "validTo": "Vigente hasta",
+    "openEnded": "Sin fecha de fin",
+    "valueLeft": "Valor restante",
+    "quantityLeft": "Cantidad restante",
+    "ofCap": "de {cap}",
+    "noCap": "Sin tope",
+    "balances": "Saldos",
+    "balanceLabel": "{what}: queda el {pct}%",
+    "countries": "Países permitidos",
+    "endUsers": "Usuarios finales permitidos",
+    "anyCountry": "Sin restricción de países",
+    "anyEndUser": "Sin restricción de usuarios finales",
+    "tabs": {
+      "overview": "Resumen",
+      "drawdowns": "Consumos",
+      "statements": "Declaraciones de usuario final"
+    },
+    "drawdown": {
+      "date": "Fecha",
+      "note": "Uso",
+      "value": "Valor",
+      "quantity": "Cantidad",
+      "source": "Origen",
+      "reversed": "Revertido: {reason}",
+      "emptyTitle": "Aún no se ha consumido nada",
+      "emptyBody": "Aquí aparecen los envíos que usan esta licencia.",
+      "caption": "Consumos de esta licencia"
+    },
+    "statement": {
+      "add": "Añadir declaración",
+      "title": "Añadir una declaración de usuario final",
+      "hint": "La declaración firmada del usuario final. El archivo se guarda como documento en su ficha.",
+      "party": "Usuario final",
+      "signedOn": "Firmada el",
+      "validTo": "Válida hasta",
+      "drop": "Suelta aquí la declaración firmada",
+      "dropHint": "PDF o imagen, hasta 25 MB",
+      "save": "Subir y añadir",
+      "cancel": "Cancelar",
+      "fileRequired": "Elige la declaración firmada.",
+      "partyRequired": "Elige el usuario final.",
+      "added": "Declaración añadida",
+      "remove": "Quitar",
+      "removed": "Declaración eliminada",
+      "signed": "Firmada {date}",
+      "until": "válida hasta {date}",
+      "document": "Declaración firmada",
+      "emptyTitle": "Sin declaraciones de usuario final",
+      "emptyBody": "Sube la declaración firmada de cada usuario final que cubre esta licencia.",
+      "expired": "Vencida"
+    },
+    "linkCard": {
+      "title": "Licencias de exportación",
+      "body": "Saldos, vigencia y declaraciones de usuario final para bienes controlados."
+    }
   }
 }

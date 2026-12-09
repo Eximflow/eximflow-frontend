@@ -770,5 +770,90 @@
     "clearFilters": "Effacer les filtres",
     "downloadCsv": "Télécharger en CSV",
     "fixFields": "{count, plural, one {# champ à vérifier} other {# champs à vérifier}}"
+  },
+  "exportLicences": {
+    "title": "Licences d'exportation",
+    "subtitle": "Licences pour biens contrôlés : soldes, validité, pays et utilisateurs finaux autorisés.",
+    "noun": "licence d'exportation",
+    "one": "Licence d'exportation",
+    "emptyTitle": "Aucune licence d'exportation pour l'instant",
+    "emptyBody": "Les licences enregistrées pour les biens contrôlés apparaissent ici avec le solde de chacune.",
+    "number": "Licence",
+    "regime": "Liste de contrôle",
+    "authority": "Autorité",
+    "kindLabel": "Type",
+    "kind": {
+      "individual": "Individuelle",
+      "global": "Globale",
+      "general": "Générale"
+    },
+    "statusLabel": "Statut",
+    "status": {
+      "valid": "Valide",
+      "not_yet_valid": "Pas encore valide",
+      "expired": "Expirée",
+      "exhausted": "Épuisée"
+    },
+    "quick": {
+      "valid": "Valides",
+      "expiring": "Expirent sous 60 jours"
+    },
+    "validity": "Validité",
+    "validFrom": "Valide à partir du",
+    "validTo": "Valide jusqu'au",
+    "openEnded": "Sans date de fin",
+    "valueLeft": "Valeur restante",
+    "quantityLeft": "Quantité restante",
+    "ofCap": "sur {cap}",
+    "noCap": "Sans plafond",
+    "balances": "Soldes",
+    "balanceLabel": "{what} : {pct} % restant",
+    "countries": "Pays autorisés",
+    "endUsers": "Utilisateurs finaux autorisés",
+    "anyCountry": "Non limitée à des pays",
+    "anyEndUser": "Non limitée à des utilisateurs finaux nommés",
+    "tabs": {
+      "overview": "Aperçu",
+      "drawdowns": "Utilisations",
+      "statements": "Déclarations d'utilisateur final"
+    },
+    "drawdown": {
+      "date": "Date",
+      "note": "Utilisé pour",
+      "value": "Valeur",
+      "quantity": "Quantité",
+      "source": "Source",
+      "reversed": "Annulé : {reason}",
+      "emptyTitle": "Rien n'a encore été utilisé",
+      "emptyBody": "Les expéditions qui utilisent cette licence sont listées ici.",
+      "caption": "Utilisations de cette licence"
+    },
+    "statement": {
+      "add": "Ajouter une déclaration",
+      "title": "Ajouter une déclaration d'utilisateur final",
+      "hint": "La déclaration signée de l'utilisateur final. Le fichier est conservé comme document sur sa fiche.",
+      "party": "Utilisateur final",
+      "signedOn": "Signée le",
+      "validTo": "Valable jusqu'au",
+      "drop": "Déposez ici la déclaration signée",
+      "dropHint": "PDF ou image, jusqu'à 25 Mo",
+      "save": "Téléverser et ajouter",
+      "cancel": "Annuler",
+      "fileRequired": "Choisissez la déclaration signée.",
+      "partyRequired": "Choisissez l'utilisateur final.",
+      "added": "Déclaration ajoutée",
+      "remove": "Retirer",
+      "removed": "Déclaration retirée",
+      "signed": "Signée {date}",
+      "until": "valable jusqu'au {date}",
+      "document": "Déclaration signée",
+      "emptyTitle": "Aucune déclaration d'utilisateur final",
+      "emptyBody": "Téléversez la déclaration signée de chaque utilisateur final couvert par cette licence.",
+      "expired": "Expirée"
+    },
+    "linkCard": {
+      "title": "Licences d'exportation",
+      "body": "Soldes, validité et déclarations d'utilisateur final pour les biens contrôlés."
+    }
   }
 }
