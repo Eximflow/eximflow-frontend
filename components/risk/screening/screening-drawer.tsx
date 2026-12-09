@@ -192,6 +192,9 @@ export function ScreeningDrawer({ id, onClose, onOpen }: { id: string | null; on
   const matches = useMemo(() => sortMatches(s?.matches ?? []), [s?.matches]);
   const pending = matches.filter((m) => m.status === "pending");
   const active = pending.find((m) => m.id === activeId) ?? pending[0] ?? null;
+  // On phone the sticky footer also authorises: the focused pending match, else the first confirmed one.
+  const authorisable = active ?? matches.find((m) => m.status === "confirmed") ?? null;
+  const footerMatch = rights.cleared && active ? active : authorisable;
   const href = s ? contextHref(s) : null;
 
   const confirm = async (body: MatchDecide) => {
@@ -249,7 +252,7 @@ export function ScreeningDrawer({ id, onClose, onOpen }: { id: string | null; on
             {t("screening.hold.body", { party })}
           </Callout>
         )}
-        {s.pending_count === 0 && s.confirmed_count > 0 && (
+        {s.confirmed_count > 0 && (
           <Callout tone="block" title={t("screening.confirmedHold.title")}>
             {t("screening.confirmedHold.body", { party })}
           </Callout>
@@ -312,19 +315,26 @@ export function ScreeningDrawer({ id, onClose, onOpen }: { id: string | null; on
         ) : undefined
       }
       footer={
-        phone && rights.cleared && active ? (
+        phone && ((rights.cleared && active) || (rights.authorised && authorisable)) ? (
           <div className="flex w-full flex-col gap-2">
             <span className="truncate text-[12px] text-ink-4" dir="auto">
-              {t("screening.decidingFor", { name: active.matched_name })}
+              {t("screening.decidingFor", { name: (footerMatch as ScreeningMatch).matched_name })}
             </span>
-            <div className="grid grid-cols-2 gap-2">
-              <Button size="lg" onClick={() => setDeciding({ match: active, decision: "cleared" })}>
-                {t("screening.actions.clear")}
+            {rights.cleared && active && (
+              <div className="grid grid-cols-2 gap-2">
+                <Button size="lg" onClick={() => setDeciding({ match: active, decision: "cleared" })}>
+                  {t("screening.actions.clear")}
+                </Button>
+                <Button size="lg" variant="danger" onClick={() => setDeciding({ match: active, decision: "confirmed" })}>
+                  {t("screening.actions.confirm")}
+                </Button>
+              </div>
+            )}
+            {rights.authorised && authorisable && (
+              <Button size="lg" variant="ghost" icon={<IconShield size={14} />} onClick={() => setDeciding({ match: authorisable, decision: "authorised" })}>
+                {t("screening.actions.authorise")}
               </Button>
-              <Button size="lg" variant="danger" onClick={() => setDeciding({ match: active, decision: "confirmed" })}>
-                {t("screening.actions.confirm")}
-              </Button>
-            </div>
+            )}
           </div>
         ) : undefined
       }

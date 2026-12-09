@@ -1,6 +1,6 @@
 /**
  * Parties domain types (Group D). Everything the backend publishes comes from the generated contract
- * (`lib/api/schema.d.ts`); only the P1 endpoints that aren't in openapi.json yet (merge, screenings, credit
+ * (`lib/api/schema.d.ts`); only the P1 endpoints that aren't in openapi.json yet (merge, credit
  * limits, exposure) are written by hand below, each marked `// MOCK:` with the endpoint it stands for.
  */
 import type { QueryOf, Schema } from "@/lib/api/core/typed";
@@ -108,36 +108,6 @@ export interface PartyMergeResult {
   contacts_moved: number;
   addresses_moved: number;
   bank_accounts_moved: number;
-}
-
-export type ScreeningResult = "clear" | "potential_match" | "match";
-
-/**
- * A hand-recorded sanctions check (the old PTY-10 form; `logic/screening.ts` still validates it). The party record
- * now shows the backend's screenings (`@/lib/api/risk`: list_party_screenings, screen_party).
- */
-export interface PartyScreening {
-  id: string;
-  party_id: string;
-  /** Lists checked, e.g. "UN consolidated", "OFAC SDN", "EU consolidated", "UK OFSI". */
-  lists: string[];
-  screened_at: string;
-  result: ScreeningResult;
-  /** Required for a potential match or a match: what was found and why it is (not) the party. */
-  note: string | null;
-  /** Provider or tool reference for the check, when there is one. */
-  reference: string | null;
-  reviewer_id: string;
-  reviewer_name: string;
-  created_at: string;
-}
-
-export interface PartyScreeningCreate {
-  lists: string[];
-  screened_at: string;
-  result: ScreeningResult;
-  note?: string | null;
-  reference?: string | null;
 }
 
 export type CreditLimitSource = "internal" | "credit_insurer" | "export_credit_agency" | "bank";

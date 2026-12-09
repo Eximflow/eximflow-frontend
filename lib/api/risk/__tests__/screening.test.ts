@@ -25,15 +25,16 @@ describe("screening rules", () => {
     expect(validateDecision({ status: "pending" }, { decision: "cleared", reason: "Different country and registration no." })).toEqual([]);
     expect(validateDecision({ status: "pending" }, { decision: "cleared", reason: "nope" }).map((i) => i.code)).toEqual(["reason_too_short"]);
     expect(validateDecision({ status: "pending" }, { reason: "long enough reason" }).map((i) => i.code)).toEqual(["decision_required"]);
-    expect(validateDecision({ status: "cleared" }, { decision: "confirmed", reason: "long enough reason" }).map((i) => i.code)).toContain("already_decided");
+    expect(validateDecision({ status: "cleared" }, { decision: "confirmed", reason: "long enough reason" })).toEqual([]);
+    expect(validateDecision({ status: "superseded" }, { decision: "confirmed", reason: "long enough reason" }).map((i) => i.code)).toContain("already_decided");
     expect(validateDecision({ status: "confirmed" }, { decision: "authorised", reason: "Licence covers these goods." }).map((i) => i.code)).toEqual(["authorisation_reference_required"]);
     expect(validateDecision({ status: "confirmed" }, { decision: "authorised", reason: "Licence covers these goods.", authorisation_reference: "OFSI INT/2026/123" })).toEqual([]);
   });
 
-  it("AC3: which decisions a match still takes, and the permission each needs", () => {
+  it("AC3: any match but a superseded one can be (re)decided, and the permission each decision needs", () => {
     expect(decisionsFor({ status: "pending" })).toEqual(["cleared", "confirmed", "authorised"]);
-    expect(decisionsFor({ status: "confirmed" })).toEqual(["authorised"]);
-    expect(decisionsFor({ status: "cleared" })).toEqual([]);
+    expect(decisionsFor({ status: "confirmed" })).toEqual(["cleared", "confirmed", "authorised"]);
+    expect(decisionsFor({ status: "cleared" })).toEqual(["cleared", "confirmed", "authorised"]);
     expect(decisionsFor({ status: "superseded" })).toEqual([]);
     expect(permissionFor("cleared")).toBe("screening:decide");
     expect(permissionFor("confirmed")).toBe("screening:decide");

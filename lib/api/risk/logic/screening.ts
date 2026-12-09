@@ -6,7 +6,8 @@
  * - `cleared` (not the listed party) and `confirmed` (it is) need `screening:decide` (owners, finance);
  *   `authorised` (it is, but this trade is permitted) needs `screening:authorise` (owners) and the licence or
  *   legal basis as `authorisation_reference`; every decision needs a reason a reviewer can read later (≥ 10);
- * - only matches of the party's latest screening can be decided (409 `match_superseded`);
+ * - only matches of the party's latest screening can be decided, and a decision can be changed (409
+ *   `match_superseded` for an older run's);
  * - nothing is ever auto-rejected or reported; a confirmed match is the person's call on what to do with the trade.
  */
 import type { Tone } from "@/lib/api/core/types";
@@ -23,11 +24,12 @@ export const MATCH_DECISIONS: readonly MatchDecision[] = ["cleared", "confirmed"
 
 export type DecideIssueCode = "decision_required" | "reason_too_short" | "already_decided" | "authorisation_reference_required";
 
-/** Which decisions a match still takes: a pending one any; a confirmed one only an owner's authorisation. */
+/**
+ * Which decisions a match takes: any match of the latest run that isn't superseded can be decided, and decided
+ * again (the backend answers 409 `match_superseded` otherwise; ADR 0235 §4).
+ */
 export function decisionsFor(m: Pick<ScreeningMatch, "status">): MatchDecision[] {
-  if (m.status === "pending") return ["cleared", "confirmed", "authorised"];
-  if (m.status === "confirmed") return ["authorised"];
-  return [];
+  return m.status === "superseded" ? [] : ["cleared", "confirmed", "authorised"];
 }
 
 export function validateDecision(match: Pick<ScreeningMatch, "status">, input: Partial<MatchDecide>): { field: string; code: DecideIssueCode }[] {

@@ -96,7 +96,6 @@ function build(seed: PartiesSeed) {
     credit: createMockStore<PartyCreditLimit>(seed.creditLimits, { label: "Credit limit" }),
     contacts: seed.contacts,
     addresses: seed.addresses,
-    screenings: seed.screenings,
     figures: seed.figures,
     dependents: seed.dependents,
     idempotency: new Map<string, unknown>(),
@@ -816,7 +815,6 @@ export function mergeParties(partyId: string, body: PartyMergeRequest, idempoten
       else db.rules.update(r.id, { party_id: survivor.id });
     }
     for (const f of db.facts.list({ filter: (x) => x.scope_id === duplicate.id })) db.facts.update(f.id, { scope_id: survivor.id });
-    db.screenings = db.screenings.map((s) => (s.party_id === duplicate.id ? { ...s, party_id: survivor.id } : s));
     for (const l of db.credit.list({ filter: (x) => x.party_id === duplicate.id })) db.credit.update(l.id, { party_id: survivor.id, status: "superseded" });
 
     const repointed: Dependent[] = db.dependents[duplicate.id] ?? [];

@@ -98,7 +98,7 @@ describe("screening mock", () => {
     expect((await riskApi.listPartyScreenings(pid)).items[0].id).toBe(res.id);
   });
 
-  it("AC3: deciding needs screening:decide and If-Match; 412 on stale, 422 short reason, 409 once decided", async () => {
+  it("AC3: deciding needs screening:decide and If-Match; 412 on stale, 422 short reason; a decision can be changed", async () => {
     const [held] = (await riskApi.listScreenings({ unresolved: true, party_id: PARTIES.baltic.id })).items;
     const detail = await riskApi.getScreening(held.id);
     const m = detail.matches.find((x) => x.status === "pending")!;
@@ -117,7 +117,10 @@ describe("screening mock", () => {
     expect(decided).toMatchObject({ status: "cleared", decision_reason: body.reason, version: m.version + 1 });
     const after = await riskApi.getScreening(held.id);
     expect(after.pending_count).toBe(0);
-    expect((await fails(riskApi.decideMatch(m.id, body, { ifMatch: etagFor(decided.version) }))).code).toBe("already_decided");
+    // A decision can be changed on the latest run (as the backend allows).
+    const changed = await riskApi.decideMatch(m.id, { decision: "confirmed", reason: "Registry extract shows the same directors." }, { ifMatch: etagFor(decided.version) });
+    expect(changed.status).toBe("confirmed");
+    expect((await riskApi.getScreening(held.id)).confirmed_count).toBe(1);
   });
 
   it("AC3: authorising a confirmed match is for owners, with a reference; it releases the hold", async () => {
