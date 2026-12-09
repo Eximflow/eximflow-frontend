@@ -25,7 +25,7 @@ test("toast is above a modal dialog and clickable", async ({ page }) => {
   const toast = page.getByRole("status").filter({ hasText: "VAT number looks valid" });
   await expect(toast).toBeVisible();
   // One toast region, inside the dialog as a popover.
-  await expect(page.locator('[aria-live="polite"]').filter({ has: page.getByRole("status") })).toHaveCount(1);
+  await expect(page.locator('[aria-live="polite"].z-\\[150\\]')).toHaveCount(1);
   await expect(dialog.locator('[aria-live="polite"][popover="manual"]')).toHaveCount(1);
 
   // The toast, not the backdrop or the dialog, is what is at its own centre.

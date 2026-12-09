@@ -56,13 +56,25 @@ export function Dialog({ open, onClose, title, description, children, footer, si
   const titleId = useId();
   const descId = useId();
   const opener = useRef<HTMLElement | null>(null);
+  const modal = useRef(false);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
+    // Dev double effects (StrictMode) pop the dialog on the simulated unmount while it stays open: re-register it.
+    if (open && d.open) {
+      let isModal = modal.current;
+      try {
+        isModal ||= d.matches(":modal");
+      } catch {
+        /* no :modal support (jsdom): rely on having called showModal() */
+      }
+      if (isModal) pushModal(d);
+    }
     if (open && !d.open) {
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       if (typeof d.showModal === "function") {
         d.showModal();
+        modal.current = true;
         pushModal(d);
       } else d.setAttribute("open", "");
       // Initial focus on the first field, not the close button the platform would pick.
@@ -71,6 +83,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
     if (!open && d.open) {
       if (typeof d.close === "function") {
         d.close();
+        modal.current = false;
         popModal(d);
       } else d.removeAttribute("open");
       // Focus goes back to what opened the dialog.
@@ -99,7 +112,12 @@ export function Dialog({ open, onClose, title, description, children, footer, si
         if (dismissible) onClose();
       }}
       onClose={() => {
-        if (ref.current) popModal(ref.current);
+        // Native closes that skip our effect (Esc past preventDefault, form method=dialog) leave the stack here;
+        // a late event for a dialog that has since reopened must not pop it.
+        if (ref.current && !ref.current.open) {
+          modal.current = false;
+          popModal(ref.current);
+        }
         if (open) onClose();
       }}
       onClick={(e) => dismissible && e.target === ref.current && onClose()}

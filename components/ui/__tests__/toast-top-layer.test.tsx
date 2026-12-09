@@ -1,5 +1,5 @@
 import { act, render, screen } from "@testing-library/react";
-import { useEffect } from "react";
+import { StrictMode, useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Dialog } from "@/components/ui/overlay";
 import { useToast } from "@/components/ui/toast";
@@ -59,6 +59,10 @@ function App({ one, two }: { one: boolean; two?: boolean }) {
   );
 }
 
+/** The region's classes on origin/dev (components/ui/toast.tsx), which must not change with no modal open. */
+const REGION_CLASS =
+  "pointer-events-none fixed inset-x-0 bottom-[max(calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom)),calc(var(--toast-lift,0px)+0.75rem))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-[calc(var(--toast-lift,0px)+1.5rem)] md:items-end md:px-6";
+
 const regions = () => document.querySelectorAll('[aria-live="polite"]');
 const dialogs = () => Array.from(document.querySelectorAll("dialog"));
 
@@ -70,8 +74,7 @@ describe("toast over a modal dialog", () => {
     const region = regions()[0]!;
     expect(region.closest("dialog")).toBeNull();
     expect(region.hasAttribute("popover")).toBe(false);
-    expect(region.className).toContain("z-[150]");
-    expect(region.className).not.toContain("bg-transparent");
+    expect(region.className).toBe(REGION_CLASS);
     expect(showPopover).not.toHaveBeenCalled();
   });
 
@@ -107,7 +110,6 @@ describe("toast over a modal dialog", () => {
     expect(regions()[0]).toHaveTextContent("First");
     expect(regions()[0]).toHaveTextContent("Second");
 
-    rerender(<App one two={false} />);
     rerender(<App one={false} />);
     expect(regions()).toHaveLength(1);
     expect(regions()[0]!.closest("dialog")).toBeNull();
@@ -136,5 +138,31 @@ describe("toast over a modal dialog", () => {
     act(() => popModal(stray));
     expect(regions()).toHaveLength(1);
     expect(regions()[0]!.closest("dialog")).toBeNull();
+  });
+
+  it("keeps the stack for a dialog that mounts already open under StrictMode", () => {
+    render(
+      <StrictMode>
+        <App one />
+      </StrictMode>,
+    );
+    act(() => void push("Strict"));
+    expect(regions()).toHaveLength(1);
+    expect(regions()[0]!.closest("dialog")).toBe(dialogs()[0]);
+    expect(regions()[0]).toHaveTextContent("Strict");
+  });
+
+  it("returns to the page when the dialog is closed natively", () => {
+    render(<App one />);
+    act(() => void push("Native"));
+    const d = dialogs()[0]!;
+    expect(regions()[0]!.closest("dialog")).toBe(d);
+    act(() => {
+      d.close();
+      d.dispatchEvent(new Event("close"));
+    });
+    expect(regions()).toHaveLength(1);
+    expect(regions()[0]!.closest("dialog")).toBeNull();
+    expect(regions()[0]).toHaveTextContent("Native");
   });
 });
