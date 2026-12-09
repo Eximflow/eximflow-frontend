@@ -1190,7 +1190,10 @@
       "signOut": "Sign out",
       "signedOut": "Signed out of {device}",
       "signOutOthers": "Sign out everywhere else",
-      "allOut": "Signed out of your other devices"
+      "allOut": "Signed out of your other devices",
+      "unknownDevice": "Unknown device",
+      "unknownLocation": "Unknown location",
+      "loadFailed": "Couldn't load where you're signed in. Try again."
     },
     "danger": {
       "title": "Delete workspace",
