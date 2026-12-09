@@ -33,6 +33,7 @@
     "confident": "{pct} % de confianza",
     "checkThis": "Revisa esto",
     "page": "p. {page}",
+    "unverified": "No verificado",
     "openEvidence": "Abrir evidencia: {source}",
     "why": "¿Por qué?",
     "whyTitle": "Por qué este valor",
@@ -63,7 +64,9 @@
       "selected": "{n} de {total} seleccionados",
       "useField": "Usar el valor sugerido de {label}",
       "busy": "La redacción está ocupada ahora mismo. Inténtalo de nuevo en unos minutos.",
+      "unverifiedNote": "Leído de una imagen escaneada y no encontrado en el texto del documento. Compruébalo con la fuente antes de usarlo.",
       "missing": {
+        "unsupported_fact": "Omitido: la fuente no lo indica",
         "invalid_value": "Encontrado, pero no es un valor válido",
         "no_catalogue_match": "Ningún producto coincide en tu catálogo",
         "no_list_price": "No se aplica ningún precio de lista",
