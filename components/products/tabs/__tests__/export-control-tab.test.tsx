@@ -24,6 +24,7 @@ function renderTab(readOnly = false) {
   return render(<ExportControlTab product={product} readOnly={readOnly} />, { wrapper: Wrapper });
 }
 
+const meLoaded = (c: QueryClient) => c.getQueryCache().findAll({ queryKey: ["me"] }).some((q) => q.state.status === "success");
 const card = async (regime: string) => {
   await screen.findByRole("heading", { name: /US EAR/ });
   return document.querySelector(`[data-regime="${regime}"]`) as HTMLElement;
@@ -90,7 +91,9 @@ describe("PRD-14 export control tab", () => {
     setCurrentDemo("demo_viewer");
     renderTab();
     await card("ear");
-    await waitFor(() => expect(screen.queryByRole("button", { name: "Classify" })).toBeNull());
+    // Permissions must have loaded, or "no button" would be true while /me is still loading.
+    await waitFor(() => expect(meLoaded(client)).toBe(true));
+    expect(screen.queryByRole("button", { name: "Classify" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Remove" })).toBeNull();
   });

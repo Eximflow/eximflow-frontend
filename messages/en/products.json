@@ -761,12 +761,13 @@
       "notListedHint": "Shows as {code}.",
       "reviewOn": "Review by",
       "evidence": "Evidence document",
-      "evidenceDrop": "Drop the classification letter or drag it here",
+      "evidenceDrop": "Drop the classification letter here or choose a file",
       "evidenceHint": "PDF or image, up to 25 MB",
       "notes": "Notes",
       "save": "Save classification",
       "cancel": "Cancel",
-      "codeRequired": "Enter the control code, or tick Not listed."
+      "codeRequired": "Enter the control code, or tick Not listed.",
+      "evidenceLabel": "{regime} classification"
     },
     "saved": "Classification saved",
     "removed": "Classification removed",

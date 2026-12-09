@@ -178,7 +178,7 @@ function ClassifyDialog({ product: p, regime, existing, onClose }: { product: Pr
   const upload = useUploadFile();
   const [code, setCode] = useState(existing?.code ?? "");
   const [notListed, setNotListed] = useState(existing?.not_listed ?? false);
-  const [method, setMethod] = useState<ClassificationMethod>(existing?.method ?? "advisor");
+  const [method, setMethod] = useState<ClassificationMethod>(existing?.method ?? "self");
   const [reviewOn, setReviewOn] = useState(existing?.review_on ?? "");
   const [notes, setNotes] = useState(existing?.notes ?? "");
   const [file, setFile] = useState<File | null>(null);
@@ -197,18 +197,20 @@ function ClassifyDialog({ product: p, regime, existing, onClose }: { product: Pr
     try {
       let evidence: string | null | undefined = existing?.evidence_document_id;
       if (file) {
-        const up = (await upload.mutateAsync({ form: uploadForm({ type: "product", id: p.id }, file, `${regime.name} classification`) } as never)) as { document_id: string };
+        const up = (await upload.mutateAsync({ form: uploadForm({ type: "product", id: p.id }, file, t("exportControl.dialog.evidenceLabel", { regime: regime.name })) } as never)) as { document_id: string };
         evidence = up.document_id;
       }
-      const body = { code: notListed ? null : code.trim(), not_listed: notListed, method, review_on: reviewOn || null, notes: notes.trim() || null, evidence_document_id: evidence ?? null, list_version: existing?.list_version ?? regime.list_version };
+      const body = { code: notListed ? null : code.trim(), not_listed: notListed, method, review_on: reviewOn || null, notes: notes.trim() || null, evidence_document_id: evidence ?? null };
       if (existing) await update.mutateAsync({ path: { product_id: p.id, classification_id: existing.id }, body, ifMatch: etagOf(existing) });
-      else await create.mutateAsync({ path: { product_id: p.id }, body: { ...body, regime: regime.code } });
+      else await create.mutateAsync({ path: { product_id: p.id }, body: { ...body, regime: regime.code, list_version: regime.list_version } });
       toast(t("exportControl.saved"), { tone: "ok" });
       onClose();
     } catch (err) {
       const fields = apiFieldErrors(err);
+      const shown = ["code", "review_on"];
       if (Object.keys(fields).length) setFieldErrors(fields);
-      else setError(errorText(err));
+      // A 422 on a field this dialog does not show still gets said.
+      if (Object.keys(fields).length === 0 || Object.keys(fields).some((k) => !shown.includes(k))) setError(errorText(err));
     }
   };
 

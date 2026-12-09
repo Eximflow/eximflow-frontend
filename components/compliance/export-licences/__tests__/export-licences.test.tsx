@@ -17,6 +17,7 @@ import { ExportLicencesLinkCard } from "../link-card";
 const url = vi.hoisted(() => ({ query: "" }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/compliance/export-licences", useSearchParams: () => new URLSearchParams(url.query) }));
 
+const meLoaded = (c: QueryClient) => c.getQueryCache().findAll({ queryKey: ["me"] }).some((q) => q.state.status === "success");
 let client: QueryClient;
 function renderIt(node: ReactNode) {
   client = makeQueryClient();
@@ -104,7 +105,8 @@ describe("ECL-02 export licence record", () => {
     setCurrentDemo("demo_viewer");
     renderIt(<ExportLicenceScreen id={await licenceId("D2026-014477")} />);
     await screen.findByText("D2026-014477");
-    await waitFor(() => expect(screen.queryByRole("button", { name: "Add statement" })).toBeNull());
+    await waitFor(() => expect(meLoaded(client)).toBe(true));
+    expect(screen.queryByRole("button", { name: "Add statement" })).toBeNull();
   });
 });
 

@@ -11,7 +11,7 @@ const CODE_PATTERN = "^[0-9][A-E][0-9]{3}[a-z]?$";
 
 function regime(code: string, name: string, authority: string, list_name: string, list_version: string, not_listed_code: string | null, pattern = CODE_PATTERN): ExportRegime {
   return {
-    status: "verified",
+    status: "to_verify", // MOCK: stand-in data, not a verified list
     sources: [],
     verify: null,
     effective_from: null,
@@ -246,7 +246,7 @@ export function registerExportControlMocks(): void {
   defineMockOp("create_export_licence_end_user_statement", ({ path, body }) => {
     findLicence(path!.licence_id);
     const now = new Date().toISOString();
-    const row: EndUserStatement = { id: nextId("xeu"), licence_id: path!.licence_id, party_id: body!.party_id, document_id: body!.document_id ?? nextId("doc"), signed_on: body!.signed_on ?? null, valid_to: body!.valid_to ?? null, archived_at: null, created_at: now, updated_at: now };
+    const row: EndUserStatement = { id: nextId("xeu"), licence_id: path!.licence_id, party_id: body!.party_id, document_id: body!.document_id, signed_on: body!.signed_on ?? null, valid_to: body!.valid_to ?? null, archived_at: null, created_at: now, updated_at: now };
     statements.set(path!.licence_id, [row, ...(statements.get(path!.licence_id) ?? [])]);
     return mockResponse(row);
   });

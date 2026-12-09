@@ -849,7 +849,11 @@
       "document": "Signed statement",
       "emptyTitle": "No end-user statements",
       "emptyBody": "Upload the signed statement for each end user this licence covers.",
-      "expired": "Expired"
+      "expired": "Expired",
+      "uploadLabel": "End-user statement {number}",
+      "removeTitle": "Remove this statement?",
+      "removeBody": "The statement is detached from the licence. The document stays on the end user's record.",
+      "removeConfirm": "Remove statement"
     },
     "linkCard": {
       "title": "Export licences",
