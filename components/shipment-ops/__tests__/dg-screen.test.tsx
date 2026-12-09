@@ -61,9 +61,13 @@ describe("SHP-20 DG declaration (#91)", () => {
     await user.click(await screen.findByRole("button", { name: "Revise" }));
     const dialog = await screen.findByRole("dialog");
     await user.click(within(dialog).getByRole("button", { name: /revise/i }));
-    expect(await within(dialog).findByText(/reason/i)).toBeTruthy();
+    expect(await within(dialog).findByText("Say why it's being revised.")).toBeTruthy();
     expect((await dgApi.get(SHIPMENT_IDS.s0418)).status).toBe("final");
-    await user.type(within(dialog).getByRole("textbox"), "Carrier asked for a change");
+    await user.type(within(dialog).getByRole("textbox"), "no");
+    await user.click(within(dialog).getByRole("button", { name: /revise/i }));
+    expect(await screen.findByText("Give a reason of at least 5 characters.")).toBeTruthy();
+    expect((await dgApi.get(SHIPMENT_IDS.s0418)).status).toBe("final");
+    await user.type(within(dialog).getByRole("textbox"), " - carrier asked for a change");
     await user.click(within(dialog).getByRole("button", { name: /revise/i }));
     await waitFor(async () => expect((await dgApi.get(SHIPMENT_IDS.s0418)).status).toBe("draft"));
   });
@@ -90,7 +94,26 @@ describe("SHP-20 DG declaration (#91)", () => {
     renderScreen();
     const list = await screen.findByTestId("dg-missing");
     expect(list.closest("aside")?.className).toContain("max-lg:order-first");
-    expect(finaliseButtons()).toHaveLength(2);
-    for (const b of finaliseButtons()) expect((b as HTMLButtonElement).disabled).toBe(true);
+    const [desktop, phone] = finaliseButtons();
+    expect(desktop.className).toContain("max-md:hidden");
+    expect(phone.closest("div")?.className).toMatch(/fixed .*bottom-0.*md:hidden/);
+    for (const b of [desktop, phone]) expect((b as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("ac2b_stale_server_missing_clears: the server disagrees, the person fixes the field, autosave, Finalise enables", async () => {
+    const user = userEvent.setup();
+    await dgApi.save(SHIPMENT_IDS.s0418, { signatory_name: "Priya Kulkarni" });
+    const real = await mockDgApi.get(SHIPMENT_IDS.s0418);
+    vi.spyOn(mockDgApi, "get").mockResolvedValueOnce({ ...real, missing: ["place_of_signing"] });
+    renderScreen();
+    const list = await screen.findByTestId("dg-missing");
+    expect(within(list).getByText("Place of signing")).toBeTruthy();
+    const place = screen.getByLabelText(/Place of signing/);
+    await user.clear(place);
+    await user.type(place, "Mundra");
+    await waitFor(() => expect(screen.queryByTestId("dg-missing")).toBeNull());
+    await waitFor(() => expect((finaliseButtons()[0] as HTMLButtonElement).disabled).toBe(false), { timeout: 4000 });
+    await user.click(finaliseButtons()[0]);
+    expect(await screen.findByText(/DGD .* drafted/)).toBeTruthy();
   });
 });

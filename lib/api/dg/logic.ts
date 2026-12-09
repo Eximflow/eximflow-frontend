@@ -134,7 +134,8 @@ export function mergeDgLines(fresh: readonly DgDeclarationLine[], saved: readonl
 /** Header fields a DGD can't be drafted without (same order as the backend's `missing`). */
 export const DG_REQUIRED_HEADER = ["emergency_contact_name", "emergency_contact_phone", "signatory_name", "place_of_signing"] as const;
 
-const isNos = (name: string) => /N\.?O\.?S\.?\s*$/i.test(name.trim());
+/** The backend rule: "N.O.S." (dots required) anywhere in the uppercased proper shipping name. */
+const isNos = (name: string) => name.toUpperCase().includes("N.O.S.");
 
 /** What the declaration still needs: empty required header fields, then `lines.<line_no>.technical_name` per n.o.s. line. */
 export function dgMissing(d: Pick<DgDeclaration, "lines" | "emergency_contact_name" | "emergency_contact_phone" | "signatory_name" | "place_of_signing">): string[] {

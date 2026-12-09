@@ -16,7 +16,7 @@ import { useShortcut } from "@/components/shell/shortcuts";
 import { ErrorPanel, FormSkeleton } from "@/components/patterns";
 import { AiLabel } from "@/components/ai";
 import { Button, Callout, Countdown, EmptyState, NumberInput, Select, Switch, TextInput, Textarea, useToast } from "@/components/ui";
-import { errorCode, errorDetails, useOpsErrorText, useOpsT, type OpsT, qty, useOpsCanWrite, isShipmentClosed, ClosedNotice } from "./shared";
+import { errorCode, useOpsErrorText, useOpsT, type OpsT, qty, useOpsCanWrite, isShipmentClosed, ClosedNotice } from "./shared";
 import { ReviseDialog } from "./packing-list-screen";
 import { useCutoffs } from "./use-cutoffs";
 
@@ -34,10 +34,9 @@ function missingText(t: OpsT, key: string): string {
   const line = /^lines\.(\d+)\.technical_name$/.exec(key);
   if (line) return t("dgForm.missingTechnical", { line: line[1] });
   const header = ["emergency_contact_name", "emergency_contact_phone", "signatory_name", "place_of_signing"] as const;
-  return (header as readonly string[]).includes(key) ? t(`dgForm.missing.${key as (typeof header)[number]}`) : key;
+  return (header as readonly string[]).includes(key) ? t(`dgForm.missing.${key as (typeof header)[number]}`) : t("dgForm.missingOther");
 }
 
-const now = () => Date.now();
 const isStaleError = (e: unknown): boolean => e instanceof ApiError && e.status === 412;
 
 function NoDg({ t }: { t: OpsT }) {
@@ -78,9 +77,8 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
   const dgCutoff = views.find((v) => v.kind === "dg");
   const [headEdits, setHeadEdits] = useState<Partial<Head>>({});
   const [lineEdits, setLineEdits] = useState<Record<string, Partial<LineEdit>>>({});
-  const [savedAt, setSavedAt] = useState<number | null>(null);
+  const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [serverMissing, setServerMissing] = useState<string[] | null>(null);
   const [stale, setStale] = useState(false);
   const [revising, setRevising] = useState(false);
   const [sds, setSds] = useState<string[] | null>(null);
@@ -97,7 +95,7 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
   // Header issues (contact, signatory, place) are the `missing` checklist; the list below keeps the line checks.
   const issues = merged ? validateDgDeclaration(merged, { fcl }).filter((i) => i.code === "line" || i.code === "no_dg_lines") : [];
   // The server's `missing` for what is saved; recomputed from the same rule while there are unsaved edits.
-  const missing = serverMissing ?? (merged ? (dirty ? dgMissing(merged) : merged.missing) : []);
+  const missing = (merged ? (dirty ? dgMissing(merged) : merged.missing) : []);
   const numbers = useMemo(() => Object.fromEntries((containers.data ?? []).map((c) => [c.id, c.container_number ? formatContainerNumber(c.container_number) : t("containers.unnumberedOne")])), [containers.data, t]);
 
   const persist = async (extra: Partial<DgDeclarationWrite> = {}) => {
@@ -115,7 +113,7 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
       await save.mutateAsync({ body });
       setHeadEdits((e) => Object.fromEntries(Object.entries(e).filter(([k, x]) => x !== (sentHead as Record<string, unknown>)[k])) as Partial<Head>);
       setLineEdits((e) => (JSON.stringify(e) === sentLines ? {} : e));
-      setSavedAt(now());
+      setSaved(true);
       return true;
     } catch (e) {
       if (isStaleError(e)) setStale(true);
@@ -136,7 +134,6 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
   const setL = (id: string, patch: Partial<LineEdit>) => setLineEdits((p) => ({ ...p, [id]: { ...p[id], ...patch } }));
 
   const doFinalize = async () => {
-    setServerMissing(null);
     if (dirty && !(await persist())) return;
     try {
       const r = await finalize.mutateAsync();
@@ -146,20 +143,19 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
         action: r.declaration.approval_id ? { label: t("packingForm.openApprovals"), onClick: () => router.push(`/approvals?id=${r.declaration.approval_id}`) } : undefined,
       });
     } catch (e) {
-      if (errorCode(e) === "dg_declaration_incomplete") setServerMissing(((errorDetails(e).missing as string[] | undefined) ?? []).slice());
+      if (errorCode(e) === "dg_declaration_incomplete") void q.refetch();
       else toast(errorText(e), { tone: "block" });
     }
   };
 
   useShortcut(canWrite && !final ? { id: "dg-save", keys: "mod+s", group: "records", label: t("shortcuts.save"), allowInInput: true, run: (e) => (e.preventDefault(), void persist()) } : null);
 
-  const saveState: SaveState = save.isPending ? { status: "saving" } : saveError ? { status: "error", retry: () => void persist() } : dirty ? { status: "dirty" } : savedAt ? { status: "saved", at: savedAt } : { status: "idle" };
+  const saveState: SaveState = save.isPending ? { status: "saving" } : saveError ? { status: "error", retry: () => void persist() } : dirty ? { status: "dirty" } : saved && d ? { status: "saved", at: Date.parse(d.updated_at) } : { status: "idle" };
   const shown = issues;
   const reload = async () => {
     setHeadEdits({});
     setLineEdits({});
     setStale(false);
-    setServerMissing(null);
     await q.refetch();
   };
   const emptyState = q.error ? errorCode(q.error) === "no_dg_lines" : false;
@@ -375,6 +371,10 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
           busy={save.isPending}
           onClose={() => setRevising(false)}
           onRevise={async (reason) => {
+            if (reason.trim().length < 5) {
+              toast(t("dgForm.reasonTooShort"), { tone: "block" });
+              return;
+            }
             if (await persist({ revision_reason: reason })) {
               toast(t("dgForm.revised"), { tone: "ok" });
               setRevising(false);
