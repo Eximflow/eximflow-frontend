@@ -24,7 +24,9 @@ test("toast is above a modal dialog and clickable", async ({ page }) => {
   await dialog.getByRole("button", { name: "Check VAT number" }).click();
   const toast = page.getByRole("status").filter({ hasText: "VAT number looks valid" });
   await expect(toast).toBeVisible();
-  await expect(page.locator('[aria-live="polite"]')).toHaveCount(1);
+  // One toast region, inside the dialog as a popover.
+  await expect(page.locator('[aria-live="polite"]').filter({ has: page.getByRole("status") })).toHaveCount(1);
+  await expect(dialog.locator('[aria-live="polite"][popover="manual"]')).toHaveCount(1);
 
   // The toast, not the backdrop or the dialog, is what is at its own centre.
   const box = (await toast.boundingBox())!;
@@ -44,7 +46,7 @@ test("toast is above a modal dialog and clickable", async ({ page }) => {
 
   await dialog.getByRole("button", { name: "Save party" }).click();
   await expect(dialog).toBeHidden();
-  const saved = page.getByRole("status").filter({ hasText: "Saved" });
+  const saved = page.getByRole("status").filter({ hasText: "Saved Rheinfeld" });
   await expect(saved).toBeVisible();
   expect(await saved.evaluate((el) => el.closest("dialog"))).toBeNull();
 });
