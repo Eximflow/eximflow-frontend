@@ -107,7 +107,7 @@ describe("SET-05 branches and locations (#17)", () => {
     await user.click(await screen.findByRole("menuitem", { name: "Archive" }));
     const confirm = await screen.findByRole("dialog", { name: "Archive Ankleshwar plant?" });
     await user.click(within(confirm).getByRole("button", { name: "Archive site" }));
-    expect(await within(confirm).findByText(/still used by 2 open shipments/)).toBeTruthy();
+    expect(await within(confirm).findByText("Open shipments")).toBeTruthy();
     expect(locationsTable.find(LOCATION_PLANT).archived_at).toBeNull();
   });
 

@@ -387,7 +387,7 @@ test.describe("locations, packs, templates, messages (SET-05, SET-11, TPL-01/02,
     await page.getByRole("button", { name: "Actions for Ankleshwar plant" }).click();
     await page.getByRole("menuitem", { name: "Archive" }).click();
     await page.getByRole("button", { name: "Archive site" }).click();
-    await expect(page.getByText(/still used by 2 open shipments/)).toBeVisible();
+    await expect(page.getByText("Open shipments")).toBeVisible();
   });
 
   test("a country pack opens with its dated rules", async ({ page }) => {

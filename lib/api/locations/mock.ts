@@ -1,7 +1,8 @@
 import { defineMockOp } from "@/lib/api/core/ops";
-import { act, audit, checkIfMatch, checkIncludeArchived, invalidField, mockTable, mockUuid, nowIso, pageOf, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
+import { act, audit, checkIfMatch, checkIncludeArchived, hasDependents, invalidField, mockTable, mockUuid, nowIso, pageOf, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import { entitiesTable } from "@/lib/api/entities/mock";
 import { ENTITY_IN } from "@/lib/api/entities/fixtures";
+import type { Dependent } from "@/lib/api/core/errors";
 import { LOCATION_REGISTRATIONS, LOCATION_USAGE, locationFixtures } from "./fixtures";
 import { validateLocationForm, type Location, type LocationDetail } from "./logic";
 
@@ -10,7 +11,7 @@ export const locationsTable = mockTable(locationFixtures, "Location");
 const KIND_LABEL: Record<string, string> = { head_office: "Head office", branch: "Branch", plant: "Plant", warehouse: "Warehouse", other: "Other" };
 
 function check(v: Partial<Location>) {
-  const e = validateLocationForm(v);
+  const e = validateLocationForm({ ...v, phone: v.phone ?? undefined, email: v.email ?? undefined });
   const [f] = Object.keys(e);
   if (f) throw invalidField(f, e[f]);
 }
@@ -73,6 +74,7 @@ export function registerLocationMockOps(): void {
       if (l.archived_at) throw problem(409, "This site is archived. Restore it first.", { code: "subject_archived" });
       const patch: Record<string, unknown> = {};
       for (const [k, v] of Object.entries(body ?? {})) if (v !== undefined && (v !== null || NULLABLE.includes(k))) patch[k] = v;
+      if (body && "timezone" in body && !String(body.timezone ?? "").trim()) throw invalidField("timezone", "Choose a time zone.");
       const next = { ...l, ...patch } as Location;
       if (typeof patch.country === "string") next.country = patch.country.toUpperCase();
       if (patch.kind) next.kind_label = KIND_LABEL[next.kind] ?? "";
@@ -89,8 +91,13 @@ export function registerLocationMockOps(): void {
       const l = locationsTable.find(path!.location_id);
       checkIfMatch(l.version, ifMatch);
       if (l.archived_at) throw problem(409, "This site is archived. Restore it first.", { code: "subject_archived" });
-      const used = LOCATION_USAGE[l.id];
-      if (used) throw problem(409, `${l.name} is still used by ${used}. Move or finish that work first.`, { code: "in_use" });
+      // The backend's ensure_no_dependents: open shipments and live registrations that point at the site.
+      const dependents: Dependent[] = [];
+      const shipments = LOCATION_USAGE[l.id] ?? [];
+      if (shipments.length) dependents.push({ subject_type: "shipment", label: "Open shipments", count: shipments.length, refs: shipments });
+      const regs = (LOCATION_REGISTRATIONS[l.id] ?? []).filter((r) => !r.archived_at);
+      if (regs.length) dependents.push({ subject_type: "registration", label: "Registrations", count: regs.length, refs: regs.map((r) => r.number) });
+      if (dependents.length) throw hasDependents(`${l.name} is still used by other records. Move or finish that work first.`, dependents);
       locationsTable.put({ ...l, archived_at: nowIso(), version: l.version + 1 });
       audit({ subject_type: "location", subject_id: l.id, action: "delete", summary: `Archived ${l.name}` });
       return undefined;

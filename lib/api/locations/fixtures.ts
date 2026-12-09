@@ -38,5 +38,5 @@ export const LOCATION_REGISTRATIONS: Record<string, LocationRegistration[]> = {
   [LOCATION_PLANT]: [reg(2, LOCATION_PLANT, "GSTIN", "GSTIN", "24AAACM1234C1Z6", "IN"), reg(3, LOCATION_PLANT, "FACTORY", "Factory licence", "GJ-ANK-0042", "IN")],
 };
 
-/** Sites with open work: archiving them is refused (409 `in_use`). */
-export const LOCATION_USAGE: Record<string, string> = { [LOCATION_PLANT]: "2 open shipments" };
+/** Sites with open work: archiving them is refused (409 `has_dependents`). */
+export const LOCATION_USAGE: Record<string, string[]> = { [LOCATION_PLANT]: ["EXP-0412", "EXP-0418"] };

@@ -7,8 +7,9 @@ import { useArchiveLocation, useCreateLocation, useLocations, useUpdateLocation,
 import { useEntities } from "@/lib/api/entities/hooks";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
 import { etagOf } from "@/lib/api/core/etag";
+import { isApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
-import { ErrorPanel, SectionDrawer, type FieldSpec, type FormValues } from "@/components/patterns";
+import { DependentsList, ErrorPanel, SectionDrawer, type FieldSpec, type FormValues } from "@/components/patterns";
 import { Button, Checkbox, Combobox, ConfirmDialog, CountryPicker, EmptyState, Flag, IconButton, Pill, Select, TextInput, DropdownMenu } from "@/components/ui";
 import { IconBuilding, IconMore, IconPlus } from "@/components/ui/icons";
 import { Panel, ReadOnlyNote, SettingsPage, str, throwIfErrors, useHas, useRun, useSettingsT, zoneOptions } from "../kit";
@@ -201,7 +202,7 @@ export function LocationsScreen() {
         location={editing}
         open={editingId === "new" || !!editing}
         onClose={() => setEditingId(null)}
-        entities={entityList.filter((e) => !e.archived_at).map((e) => ({ value: e.id, label: `${e.code} · ${e.legal_name}` }))}
+        entities={entityList.filter((e) => !e.archived_at || e.id === editing?.entity_id).map((e) => ({ value: e.id, label: `${e.code} · ${e.legal_name}` }))}
         defaultEntityId={entityList.find((e) => e.is_default)?.id ?? entityList[0]?.id}
       />
       <ConfirmDialog
@@ -221,7 +222,12 @@ export function LocationsScreen() {
           }
         }}
       >
-        {archiveError ? (
+        {isApiError(archiveError, "has_dependents") ? (
+          <div className="flex flex-col gap-2">
+            <p className="m-0 text-block-ink">{t("locations.inUse")}</p>
+            <DependentsList dependents={archiveError.dependents} />
+          </div>
+        ) : archiveError ? (
           <p role="alert" className="m-0 text-block-ink">
             {errorText(archiveError)}
           </p>
@@ -248,7 +254,7 @@ function LocationForm({ location, open, onClose, entities, defaultEntityId }: { 
       ? [{ name: "entity_id", label: t("locations.fields.entity"), type: "select" as const, required: true, readOnly: !!location, options: entities, span: 2 as const }]
       : []),
     { name: "country", label: t("locations.fields.country"), type: "custom", required: true, render: (p) => <CountryPicker id={p.id} value={p.value} onChange={(v) => p.onChange(v)} invalid={p.invalid} /> },
-    { name: "timezone", label: t("locations.fields.timezone"), type: "custom", render: (p) => <Combobox id={p.id} value={p.value} onChange={(v) => p.onChange(v)} options={zoneOptions(p.value)} invalid={p.invalid} /> },
+    { name: "timezone", label: t("locations.fields.timezone"), type: "custom", required: !!location, render: (p) => <Combobox id={p.id} value={p.value} onChange={(v) => p.onChange(v)} options={zoneOptions(p.value)} invalid={p.invalid} /> },
     { name: "line1", label: t("company.fields.line1"), type: "text", required: true, span: 2, section: t("locations.sections.address") },
     { name: "line2", label: t("company.fields.line2"), type: "text", span: 2, section: t("locations.sections.address") },
     { name: "city", label: t("company.fields.city"), type: "text", required: true, section: t("locations.sections.address") },
@@ -268,7 +274,7 @@ function LocationForm({ location, open, onClose, entities, defaultEntityId }: { 
     : { kind: "warehouse", entity_id: defaultEntityId ?? "", country: ws.data?.country ?? "", timezone: ws.data?.timezone ?? "" };
 
   const save = async (v: FormValues) => {
-    const problems = validateLocationForm({ name: str(v.name), code: str(v.code), kind: str(v.kind), line1: str(v.line1), city: str(v.city), country: str(v.country) });
+    const problems = validateLocationForm({ name: str(v.name), code: str(v.code), kind: str(v.kind), line1: str(v.line1), city: str(v.city), country: str(v.country), phone: str(v.phone), email: str(v.email), ...(location ? { timezone: str(v.timezone) } : {}) });
     throwIfErrors(problems);
     const core = {
       name: str(v.name),
@@ -280,16 +286,15 @@ function LocationForm({ location, open, onClose, entities, defaultEntityId }: { 
       region: str(v.region) || null,
       postal_code: str(v.postal_code) || null,
       country: str(v.country).toUpperCase(),
-      timezone: str(v.timezone) || null,
       email: str(v.email) || null,
       phone: str(v.phone) || null,
       notes: str(v.notes) || null,
     };
     if (location) {
-      const body: LocationUpdate = core;
+      const body: LocationUpdate = { ...core, timezone: str(v.timezone) };
       await update.mutateAsync({ path: { location_id: location.id }, body, ifMatch: etagOf(location) });
     } else {
-      const body: LocationCreate = { ...core, entity_id: str(v.entity_id) || undefined };
+      const body: LocationCreate = { ...core, timezone: str(v.timezone) || null, entity_id: str(v.entity_id) || undefined };
       await create.mutateAsync({ body });
     }
   };

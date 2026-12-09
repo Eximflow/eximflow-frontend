@@ -1125,7 +1125,8 @@
         "expired": "Expired",
         "not_yet_valid": "Not valid yet"
       }
-    }
+    },
+    "inUse": "Open work or registrations still use this site:"
   },
   "audit": {
     "subjects": {
@@ -1732,7 +1733,10 @@
     "locations": {
       "name": "Give the site a name.",
       "code": "Give the site a short code.",
-      "kind": "Choose what kind of site this is."
+      "kind": "Choose what kind of site this is.",
+      "phone": "Use the international format, like +912255500100.",
+      "email": "Enter a valid email address.",
+      "timezone": "Choose a time zone."
     },
     "users": {
       "make_owner": "Only an owner can make someone an owner.",
