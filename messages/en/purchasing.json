@@ -137,7 +137,8 @@
     "agency_required": "Name the inspection agency.",
     "date_future": "The date can't be in the future.",
     "lots_required": "Choose at least one lot.",
-    "has_dependents": "Other records still use this one."
+    "has_dependents": "Other records still use this one.",
+    "supplier_not_invited": "That supplier wasn't asked to quote."
   },
   "common": {
     "cancel": "Cancel",
@@ -622,7 +623,8 @@
       "sent": "Sent",
       "quoted": "Quotes in",
       "awarded": "Awarded",
-      "closed": "Closed"
+      "closed": "Closed",
+      "cancelled": "Cancelled"
     },
     "emptyTitle": "No RFQs yet",
     "emptyBody": "Ask several suppliers for a price, compare their quotes and award one.",
@@ -650,6 +652,31 @@
     "quantityRequired": "Enter the quantity",
     "suppliersRequired": "Choose at least one supplier",
     "send": "{count, plural, =0 {Send RFQ} one {Send to # supplier} other {Send to # suppliers}}",
-    "created": "{ref} sent to {count, plural, one {# supplier} other {# suppliers}}"
+    "createdDraft": "{ref} saved as a draft",
+    "saveDraft": "Save draft",
+    "sendNow": "Send now",
+    "sendNowHint": "Each supplier's message goes for approval first; nothing is emailed until it is approved.",
+    "sendAction": "Send for approval",
+    "sentForApproval": "Sent for approval: {count, plural, one {# message} other {# messages}}",
+    "openApprovals": "Open approvals",
+    "readOnly": "You can view RFQs but not change them.",
+    "close": "Close RFQ",
+    "cancel": "Cancel RFQ",
+    "closeTitle": "Close {ref}",
+    "cancelTitle": "Cancel {ref}",
+    "reason": "Reason",
+    "reasonRequired": "Give a reason",
+    "statusReason": "Reason: {reason}",
+    "awardTitle": "Award to {supplier}",
+    "alsoCreatePo": "Also create a draft purchase order",
+    "alsoCreatePoHint": "Pre-filled from the winning quote; you review it before it goes to the supplier.",
+    "poCreated": "Draft purchase order {ref} created",
+    "poCreatedNoRef": "Draft purchase order created",
+    "openPo": "Open purchase order",
+    "conflict": "Someone changed this RFQ. It has been refreshed; try again.",
+    "errors": {
+      "not_editable": "This RFQ can't change in its current status. It has been refreshed.",
+      "rfq_not_draft": "Only a draft RFQ can be edited or sent. It has been refreshed."
+    }
   }
 }
