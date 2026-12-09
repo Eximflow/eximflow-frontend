@@ -165,3 +165,23 @@ describe("api keys mock adapter (ac7)", () => {
     expect(scopes).toHaveLength(12);
   });
 });
+
+describe("api keys hooks", () => {
+  it("hand the token to onSecret and keep it out of the mutation result and cache, even while observed", async () => {
+    const { renderHook, act: hookAct } = await import("@testing-library/react");
+    const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+    const { useCreateApiKey } = await import("@/lib/api/api-keys/hooks");
+    const qc = new QueryClient();
+    const got: string[] = [];
+    const { result } = renderHook(() => useCreateApiKey((s) => got.push(s.token)), { wrapper: ({ children }) => <QueryClientProvider client={qc}>{children}</QueryClientProvider> });
+    let returned: unknown;
+    await hookAct(async () => {
+      returned = await result.current.mutateAsync({ name: "Hook key", scopes: ["orders:read"] });
+    });
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatch(/^efk_/);
+    expect(returned).not.toHaveProperty("token");
+    expect(JSON.stringify(qc.getMutationCache().getAll().map((m) => m.state))).not.toContain(got[0]);
+    expect(JSON.stringify(qc.getQueryCache().getAll().map((q) => q.state))).not.toContain(got[0]);
+  });
+});
