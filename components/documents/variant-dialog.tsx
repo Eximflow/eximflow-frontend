@@ -6,6 +6,7 @@
 // the packing list, the buyer's PO, amount in words) and wording (declaration, payment note, marks, footer).
 // One variant per buyer and type. The preview shows the template in the chosen language.
 import { useMemo, useState } from "react";
+import { ApiError } from "@/lib/api/core";
 import { usePermission } from "@/lib/permissions";
 import { useDebounced } from "@/components/patterns";
 import { Button, Checkbox, Combobox, Dialog, Select, Textarea, type Option } from "@/components/ui";
@@ -14,6 +15,13 @@ import { useArchiveVariant, useCreateVariant, useParties, useTemplatePreview, us
 import { availableLanguages, defaultVariantOptions, pickTemplate } from "@/lib/api/documents/logic";
 import { useLanguageName } from "./generate-dialog";
 import { HtmlSheet, useDocT, useErrorCopy } from "./shared";
+
+/** Languages the backend says compose can print (422 `language_unavailable`, `available`), from the problem body. */
+function availableFrom(e: unknown): string[] {
+  const p = e instanceof ApiError ? (e.problem as ApiError["problem"] & { available?: unknown }) : null;
+  const list = p?.details?.available ?? p?.available;
+  return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string") : [];
+}
 
 const OPTIONS: (keyof VariantOptions)[] = ["show_hs_codes", "show_net_weight", "show_origin_per_line", "show_unit_prices", "show_buyer_po", "amount_in_words"];
 const SLOTS: VariantWordingSlot[] = ["declaration", "payment_note", "marks_note", "footer"];
@@ -54,6 +62,20 @@ export function VariantDialog({ type, variantId, templates, builtins, onClose }:
   const preview = useTemplatePreview(debounced ? { document_type_code: type, source: debounced, letterhead_lines: picked.kind === "workspace" ? picked.template.letterhead_lines : [] } : null);
   const languageAvailable = langs.includes(effectiveLocale.split("-")[0]);
 
+  const failure = (e: unknown): string => {
+    const code = e instanceof ApiError ? e.code : undefined;
+    if (code === "language_unavailable") {
+      const available = availableFrom(e);
+      const wanted = languageName(locale || effectiveLocale);
+      return available.length ? t("variants.errors.language_unavailable", { language: wanted, available: available.map(languageName).join(", ") }) : t("variants.errors.language_unavailableNone", { language: wanted });
+    }
+    if (code === "variant_party_invalid") return t("variants.errors.variant_party_invalid");
+    if (code === "variant_exists") return t("variants.errors.variant_exists");
+    if (code === "variant_wording_invalid") return t("variants.errors.variant_wording_invalid");
+    if (code === "variant_template_mismatch") return t("variants.errors.variant_template_mismatch");
+    return errorText(e);
+  };
+
   const save = async () => {
     setError(null);
     if (!party) return setError(t("variants.partyRequired"));
@@ -64,7 +86,7 @@ export function VariantDialog({ type, variantId, templates, builtins, onClose }:
       toast(existing ? t("variants.saved", { party: existing.party_name }) : t("variants.created", { party: chosenParty?.name ?? "" }), { tone: "ok" });
       onClose();
     } catch (e) {
-      setError(errorText(e));
+      setError(failure(e));
     }
   };
 
@@ -87,7 +109,7 @@ export function VariantDialog({ type, variantId, templates, builtins, onClose }:
                 variant="ghost"
                 className="me-auto"
                 loading={archive.isPending}
-                onClick={() => archive.mutate({ id: existing.id, version: existing.version }, { onSuccess: () => (toast(t("variants.archived", { party: existing.party_name })), onClose()), onError: (e) => setError(errorText(e)) })}
+                onClick={() => archive.mutate({ id: existing.id, version: existing.version }, { onSuccess: () => (toast(t("variants.archived", { party: existing.party_name })), onClose()), onError: (e) => setError(failure(e)) })}
               >
                 {t("variants.archive")}
               </Button>
@@ -111,6 +133,7 @@ export function VariantDialog({ type, variantId, templates, builtins, onClose }:
             void save();
           }}
         >
+          <p className="m-0 text-[13px] leading-[19px] text-ink-3">{t("variants.helper")}</p>
           <Combobox label={t("variants.party")} value={party} onChange={(v) => setParty(v)} options={partyOptions} onQueryChange={setQ} serverFiltered disabled={!!existing || readOnly} selectedOption={existing && !partyOptions.some((o) => o.value === existing.party_id) ? { value: existing.party_id, label: existing.party_name } : undefined} placeholder={t("variants.partyPlaceholder")} />
           <div className="grid gap-4 md:grid-cols-2">
             <Select label={t("variants.language")} value={locale} onChange={setLocale} options={langOptions} disabled={readOnly} hint={languageAvailable ? t("variants.languageHint") : t("variants.languageMissing", { language: languageName(effectiveLocale) })} />

@@ -19,7 +19,7 @@ import { apply as applyOverrides, carried, changes as overrideChanges, diff as d
 import { applyUpdate, isOverdue, refusedFields, settled, statusFromDocument, validateCreate, validateWaive } from "../logic/requirements";
 import { notFinal, renumber, validateItems } from "../logic/sets";
 import { composeSubject, FIELD_GROUP_ORDER } from "../logic/status";
-import { applyDefault, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
+import { applyDefault, availableLanguages, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
 import { mimeOf, validateFile, validateUploadMeta, UPLOAD_MAX_BYTES, UPLOAD_MIME_TYPES } from "../logic/upload";
 import type {
   ApprovalRead,
@@ -1691,11 +1691,23 @@ function variantOf(type: ComposeDocType, id: string): TemplateVariant {
 
 export const listVariants = (type: ComposeDocType) => structuredClone(state.variants.filter((v) => v.document_type_code === type && !v.archived_at).sort((a, b) => a.party_name.localeCompare(b.party_name)));
 
+/** Same checks as the backend: wording can't carry template syntax; the language must be one compose can print. */
+function checkVariantInput(type: ComposeDocType, body: { locale?: string | null; wording?: TemplateVariantUpdate["wording"] }) {
+  for (const text of Object.values(body.wording ?? {})) {
+    if (typeof text === "string" && (text.includes("{{") || text.includes("{%"))) throw mockError(422, "Remove {{ or {% from the wording.", { code: "variant_wording_invalid" });
+  }
+  if (body.locale) {
+    const available = availableLanguages(state.templates, BUILTIN_TEMPLATES, type);
+    if (!available.includes(body.locale.split("-")[0])) throw mockError(422, `Documents can't print in ${body.locale} yet.`, { code: "language_unavailable", available });
+  }
+}
+
 export function createVariant(type: ComposeDocType, body: TemplateVariantCreate, idempotencyKey?: string): TemplateVariant {
   require("settings:manage", "change templates");
   return once(idempotencyKey, () => {
     const party = Object.values(PARTIES).find((p) => partyId(p.key) === body.party_id);
-    if (!party) throw mockError(422, "Choose a buyer from your parties.", { field: "party_id" });
+    if (!party) throw mockError(422, "Choose a customer or consignee.", { code: "variant_party_invalid", field: "party_id" });
+    checkVariantInput(type, body);
     if (variantFor(state.variants, type, body.party_id)) throw mockError(409, `${party.name} already has a variant for this document.`, { code: "variant_exists" });
     if (body.template_id) {
       const t = templateOf(body.template_id);
@@ -1727,6 +1739,7 @@ export function updateVariant(type: ComposeDocType, id: string, body: TemplateVa
   require("settings:manage", "change templates");
   const v = variantOf(type, id);
   checkIfMatch(v.version, ifMatch);
+  checkVariantInput(type, body);
   if (body.template_id) {
     const t = templateOf(body.template_id);
     if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { field: "template_id" });
