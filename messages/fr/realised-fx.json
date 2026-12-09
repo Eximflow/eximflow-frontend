@@ -1,0 +1,59 @@
+{
+  "title": "Gain/perte de change réalisé",
+  "intro": "Gain ou perte de change sur les sommes reçues en devise étrangère, valorisés en {currency}. Les gains sont positifs, les pertes négatives.",
+  "tabs": {
+    "label": "Vues des taux de change",
+    "rates": "Taux",
+    "realised": "Gain/perte réalisé"
+  },
+  "filters": {
+    "from": "Du",
+    "to": "Au",
+    "groupBy": "Regrouper par",
+    "groups": {
+      "month": "Mois",
+      "customer": "Client",
+      "shipment": "Expédition",
+      "invoice": "Facture",
+      "payment": "Paiement"
+    }
+  },
+  "totals": {
+    "label": "Totaux de la période",
+    "net": "Gain ou perte net",
+    "gains": "Gains",
+    "losses": "Pertes",
+    "count": "Encaissements valorisés",
+    "countValue": "{count, plural, one {# encaissement} other {# encaissements}}"
+  },
+  "table": {
+    "label": "Gain ou perte réalisé par groupe",
+    "group": "Groupe",
+    "count": "Encaissements",
+    "gains": "Gains",
+    "losses": "Pertes",
+    "net": "Net",
+    "missing": "Non valorisés"
+  },
+  "empty": "Aucun encaissement en devise étrangère sur cette période",
+  "missing": {
+    "title": "{count, plural, one {# encaissement ne peut pas être valorisé} other {# encaissements ne peuvent pas être valorisés}} pour l'instant",
+    "line": "Taux manquant pour {currency} au {date}",
+    "add": "Ajouter un taux"
+  },
+  "card": {
+    "title": "Gain/perte de change réalisé ce mois-ci",
+    "empty": "Aucun encaissement en devise étrangère ce mois-ci",
+    "open": "Voir le détail",
+    "net": "Net",
+    "gains": "Gains",
+    "losses": "Pertes",
+    "missing": "{count, plural, one {# encaissement ne peut pas être valorisé} other {# encaissements ne peuvent pas être valorisés}} pour l'instant"
+  },
+  "summary": {
+    "invoice": "Gain/perte de change réalisé sur cette facture",
+    "payment": "Gain/perte de change réalisé sur ce paiement",
+    "missing": "Taux manquant pour {currency} au {date}",
+    "addRate": "Ajouter un taux"
+  }
+}
