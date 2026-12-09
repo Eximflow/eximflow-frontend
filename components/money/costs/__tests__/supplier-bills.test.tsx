@@ -93,7 +93,7 @@ describe("CST-01 Supplier bills segment (AC1)", () => {
 
   it("ac1_filters_go_to_the_api_as_status_match_status_supplier_and_due_by", async () => {
     await serve("demo_owner");
-    search = new URLSearchParams("f=status:in:draft,approved&f=match:in:mismatch&f=supplier:in:pty_1&f=due:before:2026-12-31");
+    search = new URLSearchParams("f=status:in:draft,approved&f=match:in:mismatch&f=supplier:in:pty_1&f=due:between:2026-12-01,2026-12-31");
     render();
     await waitFor(() => expect(calls("GET", /^\/vendor-bills$/).length).toBeGreaterThan(0));
     const q = calls("GET", /^\/vendor-bills$/).at(-1)!.query;
@@ -199,5 +199,60 @@ describe("Hidden amounts (AC6)", () => {
     render();
     const drawer = await screen.findByRole("dialog", { name: new RegExp(hiddenBills[0].ref) });
     expect((await within(drawer).findAllByText("Hidden for your role")).length).toBeGreaterThan(0);
+  });
+});
+
+describe("Review fixes", () => {
+  it("issue_severity_uses_the_backends_values_and_tones", async () => {
+    const bills = await serve("demo_owner");
+    const b = bills.find((x) => x.supplier_bill_number === "KS-0457")!;
+    const issues = [
+      { code: "price_over", label: "Price above the order", severity: "mismatch", detail: {} },
+      { code: "qty_within", label: "Quantity within tolerance", severity: "within_tolerance", detail: {} },
+      { code: "price_under", label: "Price below the order", severity: "info", detail: {} },
+    ];
+    await serve("demo_owner", { bills: [{ ...b, issues }] as unknown as SupplierBillDetail[] });
+    search = new URLSearchParams(`id=${b.id}`);
+    render();
+    const drawer = await screen.findByRole("dialog", { name: new RegExp(b.ref) });
+    const cls = async (label: string) => (await within(drawer).findAllByText(label))[0].className;
+    expect(await cls("Price above the order")).toContain("block");
+    expect(await cls("Quantity within tolerance")).toContain("warn");
+    const info = await cls("Price below the order");
+    expect(info).not.toContain("block");
+    expect(info).not.toContain("warn");
+  });
+
+  it("approve_that_comes_back_409_bill_mismatch_refetches_and_asks_for_a_reason", async () => {
+    const bills = await serve("demo_owner");
+    const ok = bills.find((x) => x.supplier_bill_number === "KS-0457")!;
+    let mismatched = false;
+    const bad = { ...bills.find((x) => x.supplier_bill_number === "CW-2291")!, id: ok.id, version: ok.version + 1 };
+    await serve("demo_owner", {
+      bills: [ok],
+      route: (r) => {
+        if (r.method === "POST" && r.path.endsWith("/transitions") && !(r.body as { reason?: string }).reason) {
+          mismatched = true;
+          return json({ title: "Conflict", status: 409, code: "bill_mismatch", detail: "No match" }, 409);
+        }
+        if (r.method === "GET" && r.path === `/vendor-bills/${ok.id}` && mismatched) return json(bad);
+        return undefined;
+      },
+    });
+    search = new URLSearchParams(`id=${ok.id}`);
+    render();
+    const drawer = await screen.findByRole("dialog", { name: new RegExp(ok.ref) });
+    fireEvent.click(await within(drawer).findByRole("button", { name: "Approve" }));
+    await screen.findByRole("dialog", { name: /despite the mismatch/ });
+    expect(calls("GET", new RegExp(`^/vendor-bills/${ok.id}$`)).length).toBeGreaterThan(1);
+  });
+
+  it("expected_amount_reads_as_money", async () => {
+    const bills = await serve("demo_owner");
+    const b = bills.find((x) => x.supplier_bill_number === "CW-2291")!;
+    search = new URLSearchParams(`id=${b.id}`);
+    render();
+    const drawer = await screen.findByRole("dialog", { name: new RegExp(b.ref) });
+    expect((await within(drawer).findAllByText(/Order says .*[0-9],[0-9]/)).length).toBeGreaterThan(0);
   });
 });

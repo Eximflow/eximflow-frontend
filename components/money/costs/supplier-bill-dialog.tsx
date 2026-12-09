@@ -97,8 +97,9 @@ export function SupplierBillDialog({
   const setLine = (id: string, patch: Partial<LineDraft>) => setEdited(lines.map((l) => (l.line_id === id ? { ...l, ...patch } : l)));
 
   const complete = lines.filter((l) => num(l.quantity) && num(l.unit_price));
+  const incomplete = lines.length > complete.length;
   const totals = billTotals(complete, { freight, other, tax }, currency || "USD");
-  const missing = !poId || !billNo.trim() || !billDate || complete.length === 0;
+  const missing = !poId || !billNo.trim() || !billDate || complete.length === 0 || incomplete;
   const busy = create.isPending || update.isPending;
 
   async function submit() {
@@ -188,8 +189,8 @@ export function SupplierBillDialog({
                   <span className="truncate text-[13px] font-medium">{l.description}</span>
                   {l.ordered && <span className="text-[12px] text-ink-4">{t("supplierBills.dialog.ordered", { qty: toPlain(l.ordered), unit: l.unit })}</span>}
                 </div>
-                <TextInput label={t("supplierBills.dialog.quantity")} labelHidden={i > 0} mono inputMode="decimal" value={l.quantity} onChange={(v) => setLine(l.line_id, { quantity: v })} />
-                <TextInput label={t("supplierBills.dialog.unitPrice")} labelHidden={i > 0} mono inputMode="decimal" value={l.unit_price} onChange={(v) => setLine(l.line_id, { unit_price: v })} />
+                <TextInput label={t("supplierBills.dialog.quantity")} labelHidden={i > 0} mono inputMode="decimal" value={l.quantity} onChange={(v) => setLine(l.line_id, { quantity: v })} error={touched && !num(l.quantity) ? t("common.required") : undefined} />
+                <TextInput label={t("supplierBills.dialog.unitPrice")} labelHidden={i > 0} mono inputMode="decimal" value={l.unit_price} onChange={(v) => setLine(l.line_id, { unit_price: v })} error={touched && !num(l.unit_price) ? t("common.required") : undefined} />
                 <IconButton label={t("supplierBills.dialog.removeLine")} icon={<IconClose size={14} />} onClick={() => setEdited(lines.filter((x) => x.line_id !== l.line_id))} />
               </div>
             ))

@@ -21,6 +21,7 @@ import {
   type SupplierBillDetail,
   type SupplierBillStatus,
 } from "@/lib/api/supplier-bills";
+import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Amount, Dialog, Drawer, StatusPill, inValues, useFittedColumns, useMoneyAccess, useMoneyT, useSetParams, useUrlFlag } from "../shared";
 import { SupplierBillDialog } from "./supplier-bill-dialog";
@@ -45,7 +46,7 @@ export function SupplierBillsScreen({ meta }: { meta: React.ReactNode }) {
       { id: "status", label: t("supplierBills.statusLabel"), type: "enum", options: SUPPLIER_BILL_STATUSES.map((s) => ({ value: s, label: t(`supplierBills.status.${s}`) })), value: (r) => r.status },
       { id: "match", label: t("supplierBills.match"), type: "enum", options: MATCH_STATUSES.map((s) => ({ value: s, label: t(`supplierBills.matchStatus.${s}`) })), value: (r) => r.match_status },
       { id: "supplier", label: t("supplierBills.supplier"), type: "ref", param: "supplier_id", options: suppliers.items.map((p) => ({ value: p.id, label: p.legal_name })), value: (r) => r.supplier_id },
-      { id: "due", label: t("supplierBills.dueBy"), type: "date", operators: ["before"], param: "due_by", value: (r) => r.due_date },
+      { id: "due", label: t("supplierBills.dueDate"), type: "date", operators: ["between"], value: (r) => r.due_date },
     ],
     [t, suppliers.items],
   );
@@ -62,7 +63,7 @@ export function SupplierBillsScreen({ meta }: { meta: React.ReactNode }) {
     status: inValues(list.clauses, "status") as SupplierBillStatus[] | undefined,
     match_status: inValues(list.clauses, "match") as MatchStatus[] | undefined,
     supplier_id: inValues(list.clauses, "supplier")?.[0],
-    due_by: dueClause?.values[0],
+    due_by: dueClause?.op === "between" ? dueClause.values[1] : undefined, // inclusive: the server returns bills due on that day
     q: list.q || undefined,
     include_archived: list.archived || undefined,
   });
@@ -138,7 +139,7 @@ function Issues({ issues, empty }: { issues: MatchIssue[]; empty?: string }) {
     <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
       {issues.map((i, n) => (
         <li key={`${i.code}-${n}`} className="flex items-start gap-2 text-[13px]">
-          <StatusPill tone={i.severity === "error" ? "block" : "warn"}>{i.label}</StatusPill>
+          <StatusPill tone={i.severity === "mismatch" ? "block" : i.severity === "within_tolerance" ? "warn" : "neutral"}>{i.label}</StatusPill>
           <span className="mono text-[11.5px] text-ink-4">{i.code}</span>
         </li>
       ))}
@@ -212,7 +213,22 @@ function SupplierBillDrawer({ id, onClose, canWrite, onEdit }: { id: string | nu
       setError(errorText(e));
     }
   };
-  const approve = (reason?: string) => run(() => transition.mutateAsync({ path: { vendor_bill_id: b!.id }, body: { to: "approved", reason: reason ?? null }, ifMatch: billEtag(b!) }), t("supplierBills.record.approved"));
+  const approve = async (reason?: string) => {
+    setError(null);
+    try {
+      await transition.mutateAsync({ path: { vendor_bill_id: b!.id }, body: { to: "approved", reason: reason ?? null }, ifMatch: billEtag(b!) });
+      toast(t("supplierBills.record.approved"), { tone: "ok" });
+      setDialog(null);
+    } catch (e) {
+      // Approving re-runs the match: if it now mismatches, show the issues and ask for the reason.
+      if (!reason && isApiError(e) && e.code === "bill_mismatch") {
+        await q.refetch();
+        setDialog("approve");
+        return;
+      }
+      setError(errorText(e));
+    }
+  };
   const cancel = (reason: string) => run(() => transition.mutateAsync({ path: { vendor_bill_id: b!.id }, body: { to: "cancelled", reason }, ifMatch: billEtag(b!) }), t("supplierBills.record.cancelled"));
   const rematch = () => run(() => match.mutateAsync({ path: { vendor_bill_id: b!.id }, ifMatch: billEtag(b!) }), t("supplierBills.record.rematched"));
 
@@ -308,7 +324,7 @@ function SupplierBillDrawer({ id, onClose, canWrite, onEdit }: { id: string | nu
                         <Amount amount={l.line_amount} currency={b.currency} visible={visible} />
                         {visible && l.expected_amount && l.expected_amount !== l.line_amount && (
                           <span className="text-[11.5px] text-ink-4">
-                            {t("supplierBills.record.expected", { amount: l.expected_amount })}
+                            {t("supplierBills.record.expected", { amount: formatMoney({ amount: l.expected_amount, currency: b.currency }) })}
                           </span>
                         )}
                       </span>

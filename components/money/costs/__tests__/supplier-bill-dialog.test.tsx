@@ -86,6 +86,18 @@ describe("CST-02 create and edit (AC2)", () => {
     expect(requests.some((r) => r.method === "POST")).toBe(false);
   });
 
+  it("ac2_a_line_without_a_price_is_flagged_inline_not_dropped", async () => {
+    const { po } = await serve();
+    renderWithProviders(<SupplierBillDialog open onClose={() => {}} initialPoId={po.id} />);
+    const dialog = await screen.findByRole("dialog", { name: "Add supplier bill" });
+    await within(dialog).findByText(po.lines[0].description);
+    fireEvent.change(within(dialog).getByLabelText(/Supplier bill no\./), { target: { value: "X-1" } });
+    fireEvent.change(within(dialog).getByLabelText("Unit price"), { target: { value: "" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Add bill" }));
+    expect(await within(dialog).findByText("Required")).toBeTruthy();
+    expect(requests.some((r) => r.method === "POST")).toBe(false);
+  });
+
   it("ac2_edit_sends_if_match_with_the_bills_version", async () => {
     const { bill } = await serve();
     const onSaved = vi.fn();

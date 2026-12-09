@@ -33,7 +33,7 @@ interface Input {
   notes?: string | null;
 }
 
-function issue(code: string, label: string, severity: "warning" | "error", detail: Record<string, string> = {}): MatchIssue {
+function issue(code: string, label: string, severity: "mismatch" | "within_tolerance" | "info", detail: Record<string, string> = {}): MatchIssue {
   return { code, label, severity, detail };
 }
 
@@ -50,11 +50,11 @@ function build(id: string, base: { ref: string; version: number; created_at: str
     const expected = pl.unit_price ? money(mul(pl.quantity, pl.unit_price), currency) : null;
     const issues: MatchIssue[] = [];
     if (matchType !== "none") {
-      if (cmp(l.quantity as string, pl.quantity) > 0) issues.push(issue("qty_over_ordered", "More than ordered", "error", { ordered: pl.quantity, billed: toPlain(l.quantity as string) }));
-      if (pl.unit_price && cmp(l.unit_price as string, pl.unit_price) > 0) issues.push(issue("price_over", "Price above the order", "error", { ordered: pl.unit_price, billed: toPlain(l.unit_price as string) }));
-      else if (pl.unit_price && cmp(l.unit_price as string, pl.unit_price) < 0) issues.push(issue("price_under", "Price below the order", "warning", { ordered: pl.unit_price, billed: toPlain(l.unit_price as string) }));
+      if (cmp(l.quantity as string, pl.quantity) > 0) issues.push(issue("qty_over_ordered", "More than ordered", "mismatch", { ordered: pl.quantity, billed: toPlain(l.quantity as string) }));
+      if (pl.unit_price && cmp(l.unit_price as string, pl.unit_price) > 0) issues.push(issue("price_over", "Price above the order", "mismatch", { ordered: pl.unit_price, billed: toPlain(l.unit_price as string) }));
+      else if (pl.unit_price && cmp(l.unit_price as string, pl.unit_price) < 0) issues.push(issue("price_under", "Price below the order", "info", { ordered: pl.unit_price, billed: toPlain(l.unit_price as string) }));
     }
-    const status: MatchStatus = matchType === "none" ? "not_applicable" : issues.some((x) => x.severity === "error") ? "mismatch" : issues.length ? "within_tolerance" : "matched";
+    const status: MatchStatus = matchType === "none" ? "not_applicable" : issues.some((x) => x.severity === "mismatch") ? "mismatch" : issues.some((x) => x.severity === "within_tolerance") ? "within_tolerance" : "matched";
     return {
       id: `vbl_mock_${++seq}`,
       line_no: i + 1,
@@ -84,10 +84,10 @@ function build(id: string, base: { ref: string; version: number; created_at: str
   const total = money(add(add(add(subtotal, freight), other), tax), currency);
   const issues: MatchIssue[] = [];
   if (matchType !== "none" && input.stated_total_amount != null && input.stated_total_amount !== "" && cmp(input.stated_total_amount as string, total) !== 0) {
-    issues.push(issue("stated_total_differs", "The supplier's total differs from ours", "error", { stated: toPlain(input.stated_total_amount as string), computed: total }));
+    issues.push(issue("stated_total_differs", "The supplier's total differs from ours", "mismatch", { stated: toPlain(input.stated_total_amount as string), computed: total }));
   }
   const all = [...issues, ...lines.flatMap((l) => l.issues)];
-  const match: MatchStatus = matchType === "none" ? "not_applicable" : all.some((x) => x.severity === "error") ? "mismatch" : all.length ? "within_tolerance" : "matched";
+  const match: MatchStatus = matchType === "none" ? "not_applicable" : all.some((x) => x.severity === "mismatch") ? "mismatch" : all.some((x) => x.severity === "within_tolerance") ? "within_tolerance" : "matched";
   const supplier = PARTIES.find((p) => p.id === po.supplier_id);
   return {
     id,
