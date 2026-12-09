@@ -369,10 +369,10 @@ test.describe("TPL-04 template designer", () => {
     await open(page, "/settings/templates/PL/design");
     await expect(blocks(page).first()).toBeVisible({ timeout: 60_000 });
     const count = await blocks(page).count();
-    await page.getByRole("button", { name: "Add Route" }).dragTo(blocks(page).first(), { targetPosition: { x: 40, y: 4 } });
+    await page.getByRole("button", { name: "Add Footer" }).dragTo(blocks(page).first(), { targetPosition: { x: 40, y: 4 } });
     await expect(blocks(page)).toHaveCount(count + 1);
-    await expect(blocks(page).first()).toHaveAttribute("aria-label", `Route, 1 of ${count + 1}`);
-    await expect(page.getByRole("button", { name: "Route (already on the page)" })).toBeDisabled();
+    await expect(blocks(page).first()).toHaveAttribute("aria-label", `Footer, 1 of ${count + 1}`);
+    await expect(page.getByRole("button", { name: "Footer (already on the page)" })).toBeDisabled();
   });
 
   test("a source edited by hand after the designer saved it asks before reopening the layout", async ({ page }) => {
