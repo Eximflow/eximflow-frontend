@@ -337,7 +337,7 @@ function DrawdownDialog({ f, onClose }: { f: BankFacility; onClose: () => void }
   const [serverLimit, setServerLimit] = useState(false);
   const refusal = drawn ? drawdownRefusal(f, f.drawdowns, { amount: amount.amount, drawn_on: drawn, due_on: due }) : null;
   const overLimit = refusal === "limit_exceeded" || serverLimit;
-  const blocking = refusal && refusal !== "limit_exceeded" ? refusal : null;
+  const blocking = refusal && refusal !== "limit_exceeded" ? refusal : drawn && due && due < drawn ? ("due_before_drawn" as const) : null;
   const save = async () => {
     setError(null);
     setAmountError(null);

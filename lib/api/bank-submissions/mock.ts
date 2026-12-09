@@ -505,7 +505,10 @@ export const bankSubmissionsMock: BankSubmissionsApi = {
       }
       if (interest_rate_pct !== undefined) f.interest_rate_pct = interest_rate_pct === null ? null : String(interest_rate_pct);
       if (name != null) f.name = name;
-      if (currency != null && !f.drawdowns.length) f.currency = currency;
+      if (currency != null && currency !== f.currency) {
+        if (f.drawdowns.length) unprocessable("The currency can't change once a drawdown exists.", "currency_locked");
+        f.currency = currency;
+      }
       if (rest.bank_id) f.bank_id = rest.bank_id;
       if (rest.tenor_days !== undefined) f.tenor_days = rest.tenor_days;
       if (rest.notes !== undefined) f.notes = rest.notes;
@@ -523,9 +526,7 @@ export const bankSubmissionsMock: BankSubmissionsApi = {
       ensureVersion(version, f.version);
       const open = f.drawdowns.filter((d) => !d.repaid_on);
       if (open.length) {
-        conflict("Drawdowns are still outstanding on this facility; repay them first.", "has_dependents", {
-          dependents: [{ subject_type: "bank_facility_drawdown", label: "Outstanding drawdowns", count: open.length, refs: open.map((d) => d.reference ?? d.id).slice(0, 5) }],
-        });
+        conflict("Drawdowns are still outstanding on this facility; repay them first.", "facility_has_outstanding", { outstanding: open.length });
       }
       f.archived_at = nowIso();
       f.version += 1;
@@ -540,7 +541,7 @@ export const bankSubmissionsMock: BankSubmissionsApi = {
       if (code === "amount_positive") unprocessable("The amount must be more than zero.", code);
       if (body.currency && body.currency !== f.currency) unprocessable(`This facility is in ${f.currency}.`, "drawdown_currency_mismatch");
       if (code === "limit_exceeded" && !body.allow_excess) unprocessable(`Only ${facilityFigures(f, f.drawdowns).available} ${f.currency} is available on this facility.`, "facility_limit_exceeded");
-      if (code === "due_before_drawn") unprocessable("The due date can't be before the drawdown.", code);
+      if (body.due_on && body.due_on < body.drawn_on) unprocessable("The due date can't be before the drawdown.", "due_before_drawn");
       f.drawdowns.push({
         id: newId("dd"),
         facility_id: f.id,

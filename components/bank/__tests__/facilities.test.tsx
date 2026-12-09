@@ -95,7 +95,7 @@ describe("BNK-05 bank facilities (#142)", () => {
   it("ac4_archive_dependents", async () => {
     const user = userEvent.setup();
     const archive = vi.spyOn(bankSubmissionsApi, "archiveFacility").mockRejectedValue(
-      problem(409, "facility_has_outstanding", { dependents: [{ subject_type: "bank_facility_drawdown", label: "Outstanding drawdowns", count: 1, refs: ["BS-26-0013 Savannah D/P"] }] }),
+      problem(409, "facility_has_outstanding", { outstanding: 1 }),
     );
     renderScreen();
     await user.click(within(await card(/Foreign bill discounting/)).getByRole("button", { name: "Archive" }));
@@ -104,7 +104,7 @@ describe("BNK-05 bank facilities (#142)", () => {
     await waitFor(() => expect(archive).toHaveBeenCalled());
     expect(archive.mock.calls[0][1]).toBe(1);
     expect(await screen.findByText("This facility can't be archived yet")).toBeTruthy();
-    expect(within(screen.getByRole("dialog")).getByText(/Outstanding drawdowns/)).toBeTruthy();
+    expect(within(screen.getByRole("dialog")).getByText("Server says facility_has_outstanding.")).toBeTruthy();
   });
 
   it("ac5_states", async () => {
