@@ -151,10 +151,13 @@ jobs:
       NEXT_PUBLIC_DEV_CATALOGUE: "1"
       # Point Playwright at the server started below; it then skips its own `pnpm build && pnpm start`.
       E2E_BASE_URL: http://localhost:3100
+      # Playwright's CI default is half the cores (2 of 4). Mock mode keeps its data in each browser tab, so tests
+      # share nothing and 4 workers next to the small `next start` server stay stable (#270 measurements).
+      E2E_WORKERS: "4"
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: pnpm exec playwright install --with-deps chromium
+      - uses: ./.github/actions/playwright
       - uses: actions/download-artifact@v4
         with:
           name: next-build
@@ -172,7 +175,7 @@ jobs:
           PROJECTS: ${{ needs.changes.outputs.projects }}
           MODE: ${{ needs.changes.outputs.mode }}
         run: |
-          args=($SPECS $PROJECTS --shard=${{ matrix.shard }}/${{ needs.changes.outputs.shards }} --reporter=blob,github)
+          args=($SPECS $PROJECTS --shard=${{ matrix.shard }}/${{ needs.changes.outputs.shards }} --workers=$E2E_WORKERS --reporter=blob,github)
           [ -n "$GREP" ] && args+=(--grep "$GREP")
           # A small selection can leave a shard empty; the full suite never does.
           [ "$MODE" = selective ] && args+=(--pass-with-no-tests)
@@ -253,7 +256,7 @@ jobs:
         with:
           # The post-job cache prune failed the job once (uv exit 2) after every step passed.
           enable-cache: false
-      - run: pnpm exec playwright install --with-deps chromium
+      - uses: ./.github/actions/playwright
       - name: Backend stack (postgres, redis, qdrant, rustfs)
         working-directory: backend
         run: docker compose up -d --wait postgres redis qdrant rustfs
