@@ -177,6 +177,13 @@ export function lastInboundAt(d: Pick<ThreadDetail, "messages">): string | null 
   return last;
 }
 
+/** The newest inbound message of the thread: what a reply answers. */
+export function lastInboundId(d: Pick<ThreadDetail, "messages">): string | null {
+  let best: { id: string; at: string } | null = null;
+  for (const m of d.messages) if (m.direction === "inbound" && (!best || (m.sent_at ?? "") >= best.at)) best = { id: m.id, at: m.sent_at ?? "" };
+  return best?.id ?? null;
+}
+
 /** Why a manual reply can't be written (the backend allows replies to archived conversations; a reply brings them back on the next message). */
 export function replyBlocker(t: Pick<ThreadSummary, "party_id">, can: { tradeWrite: boolean; decide: boolean }): ReplyBlocker | null {
   if (!can.tradeWrite || !can.decide) return "no_permission";

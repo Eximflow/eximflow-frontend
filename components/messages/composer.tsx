@@ -16,7 +16,7 @@ import { useErrorText } from "@/lib/i18n/errors";
 import type { ApiError, SubjectType } from "@/lib/api/core";
 import { Banner, Button, Checkbox, ConfirmDialog, DateTimeInput, Drawer, Flag, Segmented, Select, Switch, TextInput, Textarea, useToast } from "@/components/ui";
 import { IconAlert, IconClock, IconPaperclip, IconSend } from "@/components/ui/icons";
-import { lastInboundAt, replySubject, whatsAppWindowClosesAt } from "@/lib/api/inbox";
+import { lastInboundAt, lastInboundId, replySubject, whatsAppWindowClosesAt } from "@/lib/api/inbox";
 import { useReplyToThread, useThread } from "@/lib/api/inbox/hooks";
 import {
   MAX_ATTACHMENT_BYTES,
@@ -75,6 +75,7 @@ export function Composer({ mode, onClose }: { mode: ComposerMode; onClose: () =>
           defaultSubject={mode.kind === "reply" ? replySubject(d?.subject) : null}
           senderAddress={mode.kind === "reply" ? (d?.messages.find((m) => m.direction === "inbound")?.from_address ?? null) : null}
           lastInbound={mode.kind === "reply" && d ? lastInboundAt(d) : null}
+          lastInboundId={mode.kind === "reply" && d ? lastInboundId(d) : null}
           onClose={onClose}
         />
       )}
@@ -92,6 +93,7 @@ function ComposerForm({
   defaultSubject,
   senderAddress,
   lastInbound,
+  lastInboundId,
   onClose,
 }: {
   mode: ComposerMode;
@@ -103,6 +105,7 @@ function ComposerForm({
   defaultSubject: string | null;
   senderAddress: string | null;
   lastInbound: string | null;
+  lastInboundId: string | null;
   onClose: () => void;
 }) {
   const t = useT("inbox");
@@ -206,7 +209,10 @@ function ComposerForm({
   };
 
   const done = (m: OutboundMessage) => {
-    outcome.saved({ subject: channel === "email" ? shownSubject : undefined, body: shownBody });
+    // The send can be undone, so the draft's outcome waits for the undo window: `saved` once it closes, `discarded` if undone (the backend takes one outcome per draft).
+    const held = outcome.hold({ subject: channel === "email" ? shownSubject : undefined, body: shownBody });
+    const windowMs = m.undo_until ? Math.max(0, Date.parse(m.undo_until) - now) : 30_000;
+    const settle = setTimeout(held.saved, Math.min(windowMs + 1000, 2_000_000_000));
     rememberUndo(m.outbox_item_id, m.undo_until);
     const label = m.status === "scheduled" && m.send_at ? t("composer.scheduledToast", { time: formatTime(m.send_at) }) : t("composer.sentToast");
     // The composer closes now, so the undo runs outside its hooks (callbacks of an unmounted mutation never fire).
@@ -214,6 +220,8 @@ function ComposerForm({
       messagesApi
         .undo(m.outbox_item_id)
         .then(() => {
+          clearTimeout(settle);
+          held.discarded();
           toast(t("undo.done"), { tone: "ok" });
           return Promise.all([qc.invalidateQueries({ queryKey: ["messages"] }), qc.invalidateQueries({ queryKey: ["inbox"] }), qc.invalidateQueries({ queryKey: ["approvals"] })]);
         })
@@ -361,7 +369,7 @@ function ComposerForm({
         />
         {canSend && (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <FormDraftButton kind="message" size="sm" subject={subject} outcome={outcome} current={draftCurrent} apply={applyDraft} />
+            <FormDraftButton kind="message" size="sm" subject={subject} message={lastInboundId ? { id: lastInboundId } : undefined} outcome={outcome} current={draftCurrent} apply={applyDraft} />
           </div>
         )}
         {channel === "email" && <TextInput label={t("composer.subject")} value={shownSubject} onChange={setSubjectLine} />}

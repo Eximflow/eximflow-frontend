@@ -6,6 +6,7 @@ import { defineMockOp, setApiMode } from "@/lib/api/core";
 import { resetMockGates } from "@/lib/api/me";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
+import { threadsSeed } from "@/lib/api/inbox/seed";
 import { Composer } from "../composer";
 
 const uid = (ns: string, n: number) => `${[...ns.slice(0, 4).padEnd(4, "-")].map((c) => c.charCodeAt(0).toString(16).padStart(2, "0")).join("").slice(0, 8)}-0000-4000-8000-${n.toString(16).padStart(12, "0")}`;
@@ -32,6 +33,7 @@ afterEach(() => {
   setCurrentDemo(null);
   setApiMode(null);
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const open = () => render(<Composer mode={{ kind: "record", subject: { type: "shipment", id: SHIP } }} onClose={() => {}} />, { wrapper: Providers });
@@ -44,7 +46,7 @@ async function draftFromText(text = "Please send the documents.") {
   fireEvent.change(within(dlg).getByLabelText("Text to draft from"), { target: { value: text } });
   fireEvent.click(within(dlg).getByRole("button", { name: "Draft" }));
 }
-const useAll = async () => fireEvent.click(await screen.findByRole("button", { name: /^Use \d+ fields?$/ }, { timeout: 5000 }));
+const chooseAll = async () => fireEvent.click(await screen.findByRole("button", { name: /^Use \d+ fields?$/ }, { timeout: 5000 }));
 const field_ = (name: string) => screen.getByRole("textbox", { name }) as HTMLInputElement | HTMLTextAreaElement;
 
 describe("composer Draft with AI", () => {
@@ -55,7 +57,7 @@ describe("composer Draft with AI", () => {
     await screen.findByRole("textbox", { name: "Subject" });
     fireEvent.change(field_("Subject"), { target: { value: "My subject" } });
     await draftFromText();
-    await useAll();
+    await chooseAll();
     expect(bodies[0]!.current).toEqual({ channel: "email", subject: "My subject" });
     expect(field_("Subject").value).toBe("My subject");
     await waitFor(() => expect(field_("Message").value).toBe("Drafted body"));
@@ -68,7 +70,7 @@ describe("composer Draft with AI", () => {
     fireEvent.click(await screen.findByRole("tab", { name: "WhatsApp" }));
     expect(screen.queryByRole("textbox", { name: "Subject" })).toBeNull();
     await draftFromText();
-    await useAll();
+    await chooseAll();
     expect(bodies[0]!.current).toEqual({ channel: "whatsapp" });
     await waitFor(() => expect(field_("Message").value).toBe("Drafted body"));
     fireEvent.click(screen.getByRole("tab", { name: "Email" }));
@@ -87,7 +89,7 @@ describe("composer Draft with AI", () => {
     await draftFromText();
     fireEvent.click(screen.getByRole("tab", { name: "WhatsApp" }));
     release();
-    await useAll();
+    await chooseAll();
     await waitFor(() => expect(field_("Message").value).toBe("Drafted body"));
     fireEvent.click(screen.getByRole("tab", { name: "Email" }));
     expect(field_("Subject").value).toBe("");
@@ -104,29 +106,85 @@ describe("composer Draft with AI", () => {
     await waitFor(() => expect(field_("Message").value).not.toBe(""), { timeout: 5000 });
     const before = field_("Message").value;
     await draftFromText();
-    await useAll();
+    await chooseAll();
     await waitFor(() => expect(screen.queryByRole("button", { name: /^Use \d+ fields?$/ })).toBeNull());
     expect(field_("Message").value).toBe(before);
   });
 
-  it("reports discarded when the composer closes unsent, and saved after a send", async () => {
+  it("reports discarded when the composer closes unsent", async () => {
     const first = open();
     await screen.findByRole("textbox", { name: "Subject" });
     await draftFromText();
-    await useAll();
+    await chooseAll();
     await waitFor(() => expect(field_("Message").value).not.toBe(""), { timeout: 5000 });
     first.unmount();
     await waitFor(() => expect(mockDraftOutcomes()).toEqual([expect.objectContaining({ status: "discarded" })]));
+  });
 
-    resetDraftMock();
-    open();
+  // The send's undo window (and the toast) run on long timers: capture them so the test decides when the window closes.
+  function captureLongTimers() {
+    const real = globalThis.setTimeout;
+    const fired: (() => void)[] = [];
+    vi.spyOn(globalThis, "setTimeout").mockImplementation(((fn: () => void, ms?: number, ...rest: unknown[]) => {
+      if ((ms ?? 0) >= 20_000) {
+        fired.push(fn);
+        return 0 as never;
+      }
+      return real(fn, ms, ...rest);
+    }) as never);
+    return () => fired.forEach((f) => f());
+  }
+  async function draftAndSend() {
     await screen.findByRole("textbox", { name: "Subject" });
     await draftFromText();
-    await useAll();
+    await chooseAll();
     await waitFor(() => expect(field_("Message").value).not.toBe(""), { timeout: 5000 });
     fireEvent.click(screen.getByRole("button", { name: "Send email" }));
     const confirm = await screen.findByRole("button", { name: "Send anyway" }, { timeout: 1500 }).catch(() => null);
     if (confirm) fireEvent.click(confirm);
+  }
+
+  it("reports saved once the undo window closes after a send", async () => {
+    const closeWindow = captureLongTimers();
+    open();
+    await draftAndSend();
+    await screen.findByRole("button", { name: /^Undo/ }, { timeout: 5000 });
+    expect(mockDraftOutcomes()).toEqual([]);
+    closeWindow();
     await waitFor(() => expect(mockDraftOutcomes()).toEqual([expect.objectContaining({ status: "saved", changed: [] })]), { timeout: 5000 });
+  });
+
+  it("reports discarded, once, when the send is undone", async () => {
+    const closeWindow = captureLongTimers();
+    open();
+    await draftAndSend();
+    fireEvent.click(await screen.findByRole("button", { name: /^Undo/ }, { timeout: 5000 }));
+    await waitFor(() => expect(mockDraftOutcomes()).toEqual([expect.objectContaining({ status: "discarded", kept: [], changed: [] })]), { timeout: 5000 });
+    // The window timer firing afterwards must not report a second outcome.
+    closeWindow();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(mockDraftOutcomes()).toHaveLength(1);
+  });
+
+  it("reply mode offers the inbound email as the draft source", async () => {
+    const thread = threadsSeed()[0]!.detail;
+    const inbound = thread.messages.filter((m) => m.direction === "inbound").sort((a, b) => (a.sent_at ?? "").localeCompare(b.sent_at ?? "")).at(-1)!;
+    const bodies: { source?: Record<string, unknown>; subject?: unknown }[] = [];
+    defineMockOp("create_ai_draft", ({ body }) => (bodies.push(body as never), draftOf() as never));
+    render(<Composer mode={{ kind: "reply", threadId: thread.id }} onClose={() => {}} />, { wrapper: Providers });
+    fireEvent.click(await screen.findByRole("button", { name: "Draft with AI" }));
+    const dlg = await screen.findByRole("dialog", { name: "Draft with AI" });
+    expect(within(dlg).getByRole("radio", { name: "The email you are replying to" })).toBeChecked();
+    fireEvent.click(within(dlg).getByRole("button", { name: "Draft" }));
+    await waitFor(() => expect(bodies).toHaveLength(1));
+    expect(bodies[0]!.source).toEqual({ message_id: inbound.id });
+    expect(bodies[0]!.subject).toEqual({ type: "message_thread", id: thread.id });
+  });
+
+  it("a new message has no inbound email source", async () => {
+    open();
+    fireEvent.click(await screen.findByRole("button", { name: "Draft with AI" }));
+    const dlg = await screen.findByRole("dialog", { name: "Draft with AI" });
+    expect(within(dlg).queryByRole("radio", { name: "The email you are replying to" })).toBeNull();
   });
 });
