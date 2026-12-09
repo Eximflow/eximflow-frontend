@@ -39,19 +39,30 @@ commit=$(git commit-tree "HEAD^{tree}" -p HEAD -m "$message")
 git push -q origin "${commit}:refs/heads/${gate}" 2> >(grep -v '^remote:' >&2)
 trap 'git push -q origin --delete "$gate" >/dev/null 2>&1 || true' EXIT
 
+# Polling is deliberately slow: every orchestrator and builder shares one token's 5,000 REST calls an hour, and
+# 20-second `gh run watch` loops from ~10 gates drained it on 2026-12-09 (s15b). API errors (rate limit, network)
+# are retried, never read as a failed gate.
 id=""
-for _ in $(seq 1 36); do
+for _ in $(seq 1 60); do
   # By branch, not --workflow: gh resolves a workflow name only from the default branch (main).
   id=$(gh run list --branch "$gate" --limit 5 --json databaseId,workflowName \
-    --jq '[.[] | select(.workflowName == "agent-gate")][0].databaseId // empty')
+    --jq '[.[] | select(.workflowName == "agent-gate")][0].databaseId // empty' 2>/dev/null || true)
   [ -n "$id" ] && break
-  sleep 5
+  sleep 30
 done
 if [ -z "$id" ]; then echo "cloud-gate: no run started for $gate" >&2; exit 3; fi
 
-url=$(gh run view "$id" --json url --jq .url)
+url="https://github.com/$(gh repo view --json nameWithOwner --jq .nameWithOwner)/actions/runs/${id}"
 echo "cloud-gate: running ${url} (vitest: ${vitest:-none}; e2e: ${e2e:-none}; http: ${http:-none})"
-if gh run watch "$id" --exit-status --interval 20 >/dev/null 2>&1; then
+sleep 120
+result=""
+while :; do
+  # One REST call per minute; "completed <conclusion>" when done, nothing while running or on an API error.
+  result=$(gh run view "$id" --json status,conclusion --jq 'select(.status == "completed") | .conclusion' 2>/dev/null || true)
+  [ -n "$result" ] && break
+  sleep 60
+done
+if [ "$result" = "success" ]; then
   echo "cloud-gate: PASSED ${url}"
   exit 0
 fi
