@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { Button, Callout, Checkbox, Combobox, DateInput, Drawer, FileDrop, Pill, Segmented, Select, Textarea, TextInput, formatBytes, type Option } from "@/components/ui";
 import { useToast } from "@/components/ui/toast";
 import { useErrorText } from "@/lib/i18n/errors";
-import { useParties } from "@/lib/api/parties";
+import { formatDate } from "@/lib/format";
 import { relatedHref, useShipmentLines } from "@/lib/api/shipments";
 import { useUploadDocument } from "@/lib/api/documents";
 import {
@@ -21,6 +21,7 @@ import {
   pickForm,
   toLinesIn,
   useCreateOriginCertificate,
+  useIssuingBodies,
   useOriginForms,
   useTransitionOriginCertificate,
   useUpdateOriginCertificate,
@@ -93,12 +94,12 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
   const [reason, setReason] = useState("");
 
   const packForms = useMemo(() => forms.data ?? [], [forms.data]);
-  const parties = useParties({ role: "certifying_body", q: bodyQ || undefined }, { enabled: open && editable });
+  const parties = useIssuingBodies(bodyQ, open && editable);
   const bodyOptions = useMemo<Option[]>(() => {
-    const list: Option[] = (parties.items ?? []).map((p) => ({ value: p.id, label: p.display_name ?? p.legal_name, ...(p.country ? { hint: p.country } : {}) }));
+    const list: Option[] = (parties.data ?? []).map((p) => ({ value: p.id, label: p.name, ...(p.country ? { hint: p.country } : {}) }));
     if (cert?.issuing_body_party_id && cert.issuing_body_name && !list.some((o) => o.value === cert.issuing_body_party_id)) list.unshift({ value: cert.issuing_body_party_id, label: cert.issuing_body_name });
     return list;
-  }, [parties.items, cert]);
+  }, [parties.data, cert]);
 
   const formOptions = useMemo<Option[]>(() => {
     const list: Option[] = packForms.map((f) => ({ value: f.code, label: f.name, ...(f.verified ? {} : { hint: t("origin.fields.toVerify") }) }));
@@ -133,22 +134,26 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
     });
   const patchLine = (id: string, patch: Partial<LineDraft>) => setPicked((p) => (p[id] ? { ...p, [id]: { ...p[id], ...patch } } : p));
 
+  const buildBody = () => ({
+    kind,
+    form_code: fromPack ? formCode : FREE_FORM_CODE,
+    form_name: formName.trim(),
+    agreement_code: preferential ? agreement.trim() || null : null,
+    issuing_body_party_id: body || null,
+    lines: toLinesIn(Object.values(picked), kind),
+  });
+  // Unsaved edits on a draft are saved before a step is taken, so the step acts on what the person sees.
+  const signature = JSON.stringify([kind, formCode, formName, agreement, body, Object.values(picked)]);
+  const [initialSignature] = useState(signature);
+  const dirty = !!cert && editable && signature !== initialSignature;
+
   const save = async () => {
     setTried(true);
     setError(null);
     if (problems.length) return;
-    const code = fromPack ? formCode : FREE_FORM_CODE;
-    const common = {
-      kind,
-      form_code: code,
-      form_name: formName.trim(),
-      agreement_code: preferential ? agreement.trim() || null : null,
-      issuing_body_party_id: body || null,
-      lines: toLinesIn(Object.values(picked), kind),
-    };
     try {
-      if (cert) await update.mutateAsync({ cert, body: common });
-      else await create.mutateAsync(common);
+      if (cert) await update.mutateAsync({ cert, body: buildBody() });
+      else await create.mutateAsync(buildBody());
       toast(cert ? t("origin.drawer.saved") : t("origin.drawer.created"), { tone: "ok" });
       onClose();
     } catch (e) {
@@ -165,19 +170,22 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
     setTried(true);
     setError(null);
     if (!cert || !step || stepProblem()) return;
+    if (dirty && problems.length) return;
     try {
+      let target = cert;
+      if (dirty) target = await update.mutateAsync({ cert, body: buildBody() });
       let payload: OriginTransitionBody;
       if (step === "applied") payload = { to: "applied", applied_on: on!, application_ref: ref.trim() || null };
       else if (step === "issued") {
         let documentId = uploadedId;
         if (file && !documentId) {
-          const doc = await upload.mutateAsync({ file, filename: file.name, document_type_code: "COO_CERT", shipment_id: cert.shipment_id, doc_number: number.trim(), issued_on: on });
+          const doc = await upload.mutateAsync({ file, filename: file.name, document_type_code: "COO_CERT", shipment_id: target.shipment_id, doc_number: number.trim(), issued_on: on });
           documentId = doc.id;
           setUploadedId(doc.id);
         }
         payload = { to: "issued", certificate_no: number.trim(), issued_on: on!, issued_document_id: documentId };
       } else payload = { to: step, reason: reason.trim() };
-      await transition.mutateAsync({ cert, body: payload });
+      await transition.mutateAsync({ cert: target, body: payload });
       toast(t("origin.drawer.transitioned", { status: t(`origin.status.${step === "applied" ? "applied" : step}`) }), { tone: "ok" });
       onClose();
     } catch (e) {
@@ -226,7 +234,14 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
 
         {editable && (
           <>
-            <Segmented<OriginKind> label={t("origin.fields.kind")} value={kind} onChange={setKind} items={KINDS.map((k) => ({ key: k, label: t(`origin.kind.${k}`) }))} className="self-start" />
+            {chosenForm ? (
+              <div className="flex flex-col gap-1">
+                <span className="text-[13px] font-medium text-ink-2">{t("origin.fields.kind")}</span>
+                <span className="text-[13.5px] text-ink" data-testid="origin-kind-locked">{t(`origin.kind.${kind}`)}</span>
+              </div>
+            ) : (
+              <Segmented<OriginKind> label={t("origin.fields.kind")} value={kind} onChange={setKind} items={KINDS.map((k) => ({ key: k, label: t(`origin.kind.${k}`) }))} className="self-start" />
+            )}
             {fromPack ? (
               <div className="flex flex-col gap-1.5">
                 <Select label={t("origin.fields.form")} value={formCode} onChange={chooseForm} options={formOptions} placeholder={t("origin.fields.formPlaceholder")} error={showProblem("form") ? t("origin.problems.form") : undefined} />
@@ -243,7 +258,7 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
               options={bodyOptions}
               onQueryChange={setBodyQ}
               serverFiltered
-              loading={parties.query.isFetching}
+              loading={parties.isFetching}
               placeholder={t("origin.fields.issuingBodyPlaceholder")}
               emptyText={t("origin.fields.issuingBodyEmpty")}
               clearable
@@ -335,9 +350,9 @@ function Summary({ cert }: { cert: OriginCertificate }) {
     cert.agreement_code ? [t("origin.fields.agreement"), cert.agreement_code] : null,
     cert.issuing_body_name ? [t("origin.fields.issuingBody"), cert.issuing_body_name] : null,
     [t("origin.detail.reference"), cert.application_ref ?? "–"],
-    [t("origin.detail.appliedOn"), cert.applied_on ?? "–"],
+    [t("origin.detail.appliedOn"), cert.applied_on ? formatDate(cert.applied_on, { day: "numeric", month: "short", year: "numeric" }) : "–"],
     cert.status === "issued" ? [t("origin.detail.number"), <span key="n" className="mono">{cert.certificate_no}</span>] : null,
-    cert.status === "issued" ? [t("origin.detail.issuedOn"), cert.issued_on ?? "–"] : null,
+    cert.status === "issued" ? [t("origin.detail.issuedOn"), cert.issued_on ? formatDate(cert.issued_on, { day: "numeric", month: "short", year: "numeric" }) : "–"] : null,
     cert.reason ? [t("origin.detail.reason"), cert.reason] : null,
     cert.status === "issued"
       ? [

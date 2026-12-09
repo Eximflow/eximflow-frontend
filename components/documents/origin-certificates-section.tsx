@@ -5,13 +5,16 @@
 import { useState } from "react";
 import { Button, EmptyState, Pill } from "@/components/ui";
 import { formatDate } from "@/lib/format";
+import { usePermission } from "@/lib/permissions";
 import { Section, SectionState } from "@/components/shipments/tabs/section";
 import { STATUS_TONE, useOriginCertificates, type OriginCertificate, type OriginTransitionTarget } from "@/lib/api/origin-certificates";
 import { OriginCertificateDrawer } from "./origin-certificate-drawer";
 import { useDocT } from "./shared";
 
-export function OriginCertificatesSection({ shipmentId, canWrite }: { shipmentId: string; canWrite: boolean }) {
+export function OriginCertificatesSection({ shipmentId, canWrite: shipmentWritable }: { shipmentId: string; canWrite: boolean }) {
   const t = useDocT();
+  // The documents route's own permission gates every write here, on top of the shipment being writable.
+  const canWrite = usePermission("documents:write") && shipmentWritable;
   const list = useOriginCertificates(shipmentId);
   const [open, setOpen] = useState(false);
   const [currentId, setCurrentId] = useState<string | null>(null);

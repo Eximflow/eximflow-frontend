@@ -6,19 +6,19 @@ export const NEXT_STEPS: Record<OriginCertificateStatus, OriginTransitionTarget[
   draft: ["applied", "cancelled"],
   applied: ["issued", "rejected", "cancelled"],
   issued: [],
-  rejected: [],
+  rejected: ["cancelled"],
   cancelled: [],
 };
 
 export const nextSteps = (c: Pick<OriginCertificate, "status">): OriginTransitionTarget[] => NEXT_STEPS[c.status];
-/** Issued, rejected and cancelled certificates are read-only; only a draft's lines and form change. */
+/** Issued, rejected and cancelled certificates are read-only (a rejected one can still be cancelled); only a draft's lines and form change. */
 export const isDraft = (c: Pick<OriginCertificate, "status">) => c.status === "draft";
 export const isLocked = (c: Pick<OriginCertificate, "status">) => c.status === "issued";
 
 export const STATUS_TONE: Record<OriginCertificateStatus, "neutral" | "info" | "ok" | "block" | "warn"> = { draft: "neutral", applied: "info", issued: "ok", rejected: "block", cancelled: "neutral" };
 
 /** The backend's refusal codes this screen has words for. */
-export const ORIGIN_ERROR_CODES = ["agreement_required", "criterion_on_non_preferential", "certificate_line_foreign", "issuing_body_invalid", "form_unknown", "certificate_transition_invalid", "certificate_issued_locked"] as const;
+export const ORIGIN_ERROR_CODES = ["agreement_required", "criterion_on_non_preferential", "certificate_line_foreign", "issuing_body_invalid", "form_unknown", "certificate_transition_invalid", "certificate_issued_locked", "certificate_not_draft", "certificate_cancelled", "agreement_on_non_preferential", "origin_country_required", "issued_before_applied", "exporting_country_required"] as const;
 export type OriginErrorCode = (typeof ORIGIN_ERROR_CODES)[number];
 
 export function originErrorCode(err: unknown): OriginErrorCode | null {

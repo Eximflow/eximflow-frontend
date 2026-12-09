@@ -6,6 +6,7 @@ import { shipmentsApi } from "@/lib/api/shipments/client";
 import { shipmentId as demoShipment } from "@/lib/api/shipments/mock/ids";
 import type { OriginCertificate, OriginCertificateLine, OriginFormSpec } from "./types";
 import { NEXT_STEPS } from "./logic";
+import { DEMO_ISSUING_BODIES, demoIssuingBodyName } from "./fixtures";
 
 const store = new Map<string, OriginCertificate[]>();
 const seeded = new Set<string>();
@@ -54,7 +55,7 @@ async function rows(id: string): Promise<OriginCertificate[]> {
     if (id === demoShipment(1)) {
       const lines = await linesOf(id);
       list.push(
-        mk(id, { kind: "non_preferential", form_code: "COO-NP", form_name: "Certificate of Origin (chamber of commerce)", status: "issued", certificate_no: "COC-2026-1182", issued_on: dayFromNow(-3), applied_on: dayFromNow(-5), lines }),
+        mk(id, { kind: "non_preferential", form_code: "COO-NP", form_name: "Certificate of Origin (chamber of commerce)", issuing_body_party_id: DEMO_ISSUING_BODIES[0].id, issuing_body_name: DEMO_ISSUING_BODIES[0].name, status: "issued", certificate_no: "COC-2026-1182", issued_on: dayFromNow(-3), applied_on: dayFromNow(-5), lines }),
         mk(id, { kind: "preferential", form_code: "FTA-EFTA", form_name: "EUR.1 movement certificate", agreement_code: "TEPA", status: "applied", applied_on: dayFromNow(-1), application_ref: "APP-771", lines: lines.map((l) => ({ ...l, origin_criterion: "WO" })) }),
       );
     }
@@ -94,7 +95,7 @@ export function registerOriginCertificateMocks() {
       if (body.kind !== "preferential" && l.origin_criterion) throw mockError(422, "Criterion applies to preferential certificates only.", { code: "criterion_on_non_preferential" });
       return { ...line, line_no: i + 1, origin_country: l.origin_country ?? line.origin_country, origin_criterion: l.origin_criterion ?? null };
     });
-    const row = mk(path.shipment_id, { kind: body.kind, form_code: body.form_code, form_name: body.form_name, agreement_code: body.agreement_code ?? null, issuing_body_party_id: body.issuing_body_party_id ?? null, issuing_body_name: body.issuing_body_party_id ? "Issuing body" : null, exporting_country: body.exporting_country ?? "IN", importing_country: body.importing_country ?? "DE", worksheet_ref: body.worksheet_ref ?? null, status: "draft", lines, created_at: fromNow(0), updated_at: fromNow(0) });
+    const row = mk(path.shipment_id, { kind: body.kind, form_code: body.form_code, form_name: body.form_name, agreement_code: body.agreement_code ?? null, issuing_body_party_id: body.issuing_body_party_id ?? null, issuing_body_name: demoIssuingBodyName(body.issuing_body_party_id), exporting_country: body.exporting_country ?? "IN", importing_country: body.importing_country ?? "DE", worksheet_ref: body.worksheet_ref ?? null, status: "draft", lines, created_at: fromNow(0), updated_at: fromNow(0) });
     list.push(row);
     return mockResponse(row);
   });
@@ -105,7 +106,8 @@ export function registerOriginCertificateMocks() {
     const c = find(await rows(path.shipment_id), path.certificate_id);
     guardVersion(c, ifMatch);
     if (c.status === "issued") throw refuse("certificate_issued_locked", "An issued certificate can't be changed.");
-    if (c.status !== "draft" && (body.lines || body.form_code || body.form_name)) throw refuse("certificate_transition_invalid", "Lines and form change only in draft.");
+    if (c.status === "cancelled") throw refuse("certificate_cancelled", "A cancelled certificate can't be changed.");
+    if (c.status !== "draft" && (body.lines || body.form_code || body.form_name || body.agreement_code !== undefined || body.issuing_body_party_id !== undefined)) throw refuse("certificate_not_draft", "Form, agreement, issuing body and lines change only in draft.");
     const kind = body.kind ?? c.kind;
     if (kind === "preferential" && !(body.agreement_code ?? c.agreement_code)) throw mockError(422, "A preferential certificate needs its agreement.", { code: "agreement_required" });
     if (body.lines) {
@@ -116,7 +118,7 @@ export function registerOriginCertificateMocks() {
         return { ...prev, line_no: i + 1, origin_country: l.origin_country ?? prev.origin_country, origin_criterion: l.origin_criterion ?? null };
       });
     }
-    Object.assign(c, { kind, form_code: body.form_code ?? c.form_code, form_name: body.form_name ?? c.form_name, agreement_code: body.agreement_code === undefined ? c.agreement_code : body.agreement_code, issuing_body_party_id: body.issuing_body_party_id === undefined ? c.issuing_body_party_id : body.issuing_body_party_id, version: c.version + 1, updated_at: fromNow(0) });
+    Object.assign(c, { kind, form_code: body.form_code ?? c.form_code, form_name: body.form_name ?? c.form_name, agreement_code: body.agreement_code === undefined ? c.agreement_code : body.agreement_code, issuing_body_party_id: body.issuing_body_party_id === undefined ? c.issuing_body_party_id : body.issuing_body_party_id, issuing_body_name: body.issuing_body_party_id === undefined ? c.issuing_body_name : demoIssuingBodyName(body.issuing_body_party_id), version: c.version + 1, updated_at: fromNow(0) });
     return mockResponse(c);
   });
 
@@ -126,6 +128,8 @@ export function registerOriginCertificateMocks() {
     const c = find(await rows(path.shipment_id), path.certificate_id);
     guardVersion(c, ifMatch);
     if (c.status === "issued") throw refuse("certificate_issued_locked", "An issued certificate can't be changed.");
+    if (c.status === "cancelled") throw refuse("certificate_cancelled", "A cancelled certificate can't be changed.");
+    if (body.to === "issued" && c.applied_on && body.issued_on < c.applied_on) throw refuse("issued_before_applied", "The issue date can't be before the application date.");
     if (!NEXT_STEPS[c.status].includes(body.to)) throw refuse("certificate_transition_invalid", `A ${c.status} certificate can't move to ${body.to}.`);
     c.status = body.to;
     if (body.to === "applied") Object.assign(c, { applied_on: body.applied_on, application_ref: body.application_ref ?? null });

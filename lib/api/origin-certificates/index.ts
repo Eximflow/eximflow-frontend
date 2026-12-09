@@ -9,3 +9,4 @@ export * from "./hooks";
 export { originCertificatesApi } from "./http";
 export { originCertificateKeys } from "./keys";
 export { resetOriginCertificatesMock } from "./mock";
+export type { IssuingBody } from "./fixtures";
