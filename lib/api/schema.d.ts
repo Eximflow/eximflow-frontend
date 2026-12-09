@@ -59727,6 +59727,8 @@ export interface operations {
         parameters: {
             query?: {
                 type?: components["schemas"]["ComposeDocType"] | null;
+                /** @description Also list archived templates (workspace admins). */
+                include_archived?: boolean;
                 cursor?: string | null;
                 limit?: number | null;
             };

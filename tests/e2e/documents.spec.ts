@@ -411,6 +411,20 @@ test.describe("TPL-04 template designer", () => {
     await noHorizontalScroll(page);
   });
 
+  test("Show archived is offered to owners and admins; a viewer is stopped at No access", async ({ page }) => {
+    await open(page, "/settings/templates");
+    await expect(page.getByRole("heading", { level: 1, name: "Document templates" })).toBeVisible({ timeout: 60_000 });
+    await page.getByRole("switch", { name: "Show archived" }).click();
+    await expect(page.getByRole("region", { name: "Archived templates" })).toBeVisible();
+    await cookies(page, { ef_demo_subject: "demo_viewer" });
+    await open(page, "/settings/templates");
+    // The shell gates /settings/templates on settings:manage (components/shell/nav.ts), and only owner/admin hold it
+    // (both also hold records:archived), so a viewer lands on No access and never sees the switch.
+    await expect(page.getByText("No access", { exact: true })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole("heading", { level: 1, name: "Document templates" })).toHaveCount(0);
+    await expect(page.getByRole("switch", { name: "Show archived" })).toHaveCount(0);
+  });
+
   test("a viewer sees the layout but can't change it", async ({ page }) => {
     await cookies(page, { ef_demo_subject: "demo_viewer" });
     await open(page, "/settings/templates/CI/design");
