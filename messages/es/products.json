@@ -720,5 +720,135 @@
     "skipped": "{count, plural, one {Se omite # línea con un producto archivado.} other {Se omiten # líneas con productos archivados.}}",
     "confirm": "Crear copia en borrador",
     "done": "Se creó {ref} como borrador"
+  },
+  "origin": {
+    "tab": "Origen",
+    "title": "Reglas de origen",
+    "subtitle": "Compruebe de qué está hecho el producto frente a un acuerdo comercial. Una hoja confirmada es la prueba de un certificado de origen preferencial.",
+    "new": "Nueva hoja",
+    "noteNoWrite": "Su rol puede leer las hojas pero no cambiarlas.",
+    "emptyTitle": "Aún no hay hojas de origen",
+    "emptyBody": "Introduzca el precio y la lista de materiales de un acuerdo comercial para ver si el producto cumple.",
+    "open": "Abrir hoja",
+    "validUntil": "Válida hasta el {date}",
+    "noEnd": "Sin fecha de fin",
+    "confirmedOn": "Confirmada el {date}",
+    "notConfirmed": "Sin confirmar",
+    "version": "Versión {n}",
+    "replaced": "Sustituida por una versión más reciente",
+    "status": {
+      "pass": "Cumple",
+      "fail": "No cumple",
+      "archived": "Archivada",
+      "confirmed": "Confirmada"
+    },
+    "rules": {
+      "CTH": "CTH",
+      "CTSH": "CTSH",
+      "CC": "CC",
+      "RVC": "RVC",
+      "WO": "WO",
+      "CTH_OR_RVC": "CTH o RVC"
+    },
+    "basis": {
+      "EXW": "En fábrica (EXW)",
+      "FOB": "Franco a bordo (FOB)"
+    },
+    "dialog": {
+      "title": "Nueva hoja de origen",
+      "hint": "Elija el acuerdo y el precio sobre el que se mide el contenido de valor. La lista de materiales se añade a continuación.",
+      "create": "Crear hoja",
+      "cancel": "Cancelar",
+      "agreementPlaceholder": "Elegir un acuerdo",
+      "toVerify": "{name} (reglas aún sin verificar)",
+      "agreementRequired": "Elija un acuerdo.",
+      "priceRequired": "Introduzca un precio superior a cero."
+    },
+    "screen": {
+      "title": "Hoja de origen",
+      "titleLoading": "Hoja de origen",
+      "subtitle": "{sku} · {name}",
+      "done": "Volver al producto"
+    },
+    "fields": {
+      "agreement": "Acuerdo comercial",
+      "basis": "Base del precio",
+      "price": "Precio",
+      "currency": "Moneda (los insumos la usan también)"
+    },
+    "grid": {
+      "label": "Lista de materiales",
+      "title": "Lista de materiales",
+      "hint": "Cada insumo con su código SA, país de origen y valor en la moneda del precio.",
+      "description": "Insumo",
+      "hs": "Código SA",
+      "origin": "Origen",
+      "value": "Valor ({currency})",
+      "pickHs": "Buscar código SA",
+      "pickCountry": "País",
+      "rowNoun": "insumos"
+    },
+    "save": {
+      "saving": "Actualizando el resultado…",
+      "saved": "El resultado está al día",
+      "invalid": "Corrija las celdas marcadas para actualizar el resultado."
+    },
+    "result": {
+      "title": "Resultado",
+      "qualifies": "Cumple · {rule}",
+      "fails": "No cumple · {rule}",
+      "rvc": "Contenido de valor regional",
+      "rvcLabel": "Contenido de valor regional {pct} %",
+      "rvcAgainst": "{pct} % frente a {threshold} % exigido",
+      "rvcOnly": "{pct} %",
+      "shift": "Cambio de clasificación arancelaria",
+      "shiftOk": "Cada insumo no originario cambia de partida",
+      "shiftBad": "Un insumo conserva la partida del producto",
+      "shiftNone": "No forma parte de esta regla",
+      "deMinimis": "De minimis",
+      "deMinimisUsed": "Usado ({pct} % permitido)",
+      "deMinimisUnused": "No necesario ({pct} % permitido)",
+      "inputs": "Insumos",
+      "noInputs": "Añada los insumos arriba para ver cómo cuenta cada uno.",
+      "inputLine": "{n}. {description}",
+      "values": "Originarios {originating} · no originarios {non}",
+      "stale": "Resultado de la última versión guardada"
+    },
+    "findings": {
+      "originating": "Originario",
+      "shift_ok": "Cambio de partida correcto",
+      "fails": "No cumple",
+      "de_minimis": "De minimis"
+    },
+    "confirm": {
+      "button": "Confirmar hoja",
+      "title": "¿Confirmar esta hoja?",
+      "body": "Se bloquea como prueba de un certificado de origen. Cambiarla más tarde crea una nueva versión y archiva esta.",
+      "yes": "Confirmar",
+      "cancel": "Cancelar",
+      "done": "Hoja confirmada",
+      "needsPass": "Solo se puede confirmar una hoja que cumple.",
+      "unsaved": "Espere a que se actualice el resultado antes de confirmar."
+    },
+    "locked": {
+      "title": "Confirmada el {date}",
+      "body": "Esta hoja es una prueba de solo lectura. Edítela para iniciar una nueva versión; esta se archiva.",
+      "edit": "Editar (nueva versión)",
+      "editing": "Está editando una nueva versión. Su primer cambio la crea y archiva la confirmada.",
+      "created": "Versión {n} creada; la confirmada queda archivada."
+    },
+    "errors": {
+      "origin_agreement_unknown": "Ese acuerdo comercial no se conoce. Elija uno de la lista.",
+      "origin_input_currency_mismatch": "Un insumo está en otra moneda distinta del precio. Los insumos deben usar la moneda del precio.",
+      "origin_worksheet_not_passing": "Solo se puede confirmar una hoja que cumple.",
+      "origin_worksheet_confirmed": "Esta hoja ya está confirmada.",
+      "origin_worksheet_archived": "Una versión más reciente sustituyó a esta. Abra la última.",
+      "price_amount_positive": "Introduzca un precio superior a cero.",
+      "description_required": "Describa el insumo.",
+      "hs_format": "Un código SA tiene de 4 a 12 dígitos.",
+      "origin_required": "Elija el país de origen.",
+      "value_required": "Introduzca el valor.",
+      "value_format": "Use dígitos con hasta 4 decimales."
+    }
   }
 }

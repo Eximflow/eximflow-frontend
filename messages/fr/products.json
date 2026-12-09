@@ -720,5 +720,135 @@
     "skipped": "{count, plural, one {# ligne avec un produit archivé est ignorée.} other {# lignes avec des produits archivés sont ignorées.}}",
     "confirm": "Créer la copie en brouillon",
     "done": "{ref} créée en brouillon"
+  },
+  "origin": {
+    "tab": "Origine",
+    "title": "Règles d'origine",
+    "subtitle": "Vérifiez la composition du produit au regard d'un accord commercial. Une fiche confirmée sert de preuve pour un certificat d'origine préférentielle.",
+    "new": "Nouvelle fiche",
+    "noteNoWrite": "Votre rôle peut lire les fiches mais pas les modifier.",
+    "emptyTitle": "Aucune fiche d'origine pour l'instant",
+    "emptyBody": "Saisissez le prix et la nomenclature d'un accord commercial pour voir si le produit est éligible.",
+    "open": "Ouvrir la fiche",
+    "validUntil": "Valable jusqu'au {date}",
+    "noEnd": "Sans date de fin",
+    "confirmedOn": "Confirmée le {date}",
+    "notConfirmed": "Non confirmée",
+    "version": "Version {n}",
+    "replaced": "Remplacée par une version plus récente",
+    "status": {
+      "pass": "Éligible",
+      "fail": "Non éligible",
+      "archived": "Archivée",
+      "confirmed": "Confirmée"
+    },
+    "rules": {
+      "CTH": "CTH",
+      "CTSH": "CTSH",
+      "CC": "CC",
+      "RVC": "RVC",
+      "WO": "WO",
+      "CTH_OR_RVC": "CTH ou RVC"
+    },
+    "basis": {
+      "EXW": "Départ usine (EXW)",
+      "FOB": "Franco à bord (FOB)"
+    },
+    "dialog": {
+      "title": "Nouvelle fiche d'origine",
+      "hint": "Choisissez l'accord et le prix sur lequel la valeur ajoutée est mesurée. Vous ajoutez la nomenclature ensuite.",
+      "create": "Créer la fiche",
+      "cancel": "Annuler",
+      "agreementPlaceholder": "Choisir un accord",
+      "toVerify": "{name} (règles pas encore vérifiées)",
+      "agreementRequired": "Choisissez un accord.",
+      "priceRequired": "Saisissez un prix supérieur à zéro."
+    },
+    "screen": {
+      "title": "Fiche d'origine",
+      "titleLoading": "Fiche d'origine",
+      "subtitle": "{sku} · {name}",
+      "done": "Retour au produit"
+    },
+    "fields": {
+      "agreement": "Accord commercial",
+      "basis": "Base du prix",
+      "price": "Prix",
+      "currency": "Devise (les intrants la reprennent)"
+    },
+    "grid": {
+      "label": "Nomenclature",
+      "title": "Nomenclature",
+      "hint": "Chaque intrant avec son code SH, son pays d'origine et sa valeur dans la devise du prix.",
+      "description": "Intrant",
+      "hs": "Code SH",
+      "origin": "Origine",
+      "value": "Valeur ({currency})",
+      "pickHs": "Rechercher un code SH",
+      "pickCountry": "Pays",
+      "rowNoun": "intrants"
+    },
+    "save": {
+      "saving": "Mise à jour du résultat…",
+      "saved": "Le résultat est à jour",
+      "invalid": "Corrigez les cellules signalées pour mettre à jour le résultat."
+    },
+    "result": {
+      "title": "Résultat",
+      "qualifies": "Éligible · {rule}",
+      "fails": "Non éligible · {rule}",
+      "rvc": "Teneur en valeur régionale",
+      "rvcLabel": "Teneur en valeur régionale {pct} %",
+      "rvcAgainst": "{pct} % pour {threshold} % requis",
+      "rvcOnly": "{pct} %",
+      "shift": "Changement de position tarifaire",
+      "shiftOk": "Chaque intrant non originaire change de position",
+      "shiftBad": "Un intrant garde la position du produit",
+      "shiftNone": "Hors de cette règle",
+      "deMinimis": "De minimis",
+      "deMinimisUsed": "Utilisé ({pct} % autorisés)",
+      "deMinimisUnused": "Inutile ({pct} % autorisés)",
+      "inputs": "Intrants",
+      "noInputs": "Ajoutez les intrants ci-dessus pour voir comment chacun compte.",
+      "inputLine": "{n}. {description}",
+      "values": "Originaires {originating} · non originaires {non}",
+      "stale": "Résultat de la dernière version enregistrée"
+    },
+    "findings": {
+      "originating": "Originaire",
+      "shift_ok": "Changement de position ok",
+      "fails": "Échec",
+      "de_minimis": "De minimis"
+    },
+    "confirm": {
+      "button": "Confirmer la fiche",
+      "title": "Confirmer cette fiche ?",
+      "body": "Elle est verrouillée comme preuve pour un certificat d'origine. La modifier plus tard crée une nouvelle version et archive celle-ci.",
+      "yes": "Confirmer",
+      "cancel": "Annuler",
+      "done": "Fiche confirmée",
+      "needsPass": "Seule une fiche éligible peut être confirmée.",
+      "unsaved": "Attendez la mise à jour du résultat avant de confirmer."
+    },
+    "locked": {
+      "title": "Confirmée le {date}",
+      "body": "Cette fiche est une preuve en lecture seule. Modifiez-la pour démarrer une nouvelle version ; celle-ci est archivée.",
+      "edit": "Modifier (nouvelle version)",
+      "editing": "Vous modifiez une nouvelle version. Votre première modification la crée et archive la version confirmée.",
+      "created": "Version {n} créée ; la version confirmée est archivée."
+    },
+    "errors": {
+      "origin_agreement_unknown": "Cet accord commercial est inconnu. Choisissez-en un dans la liste.",
+      "origin_input_currency_mismatch": "Un intrant est dans une autre devise que le prix. Les intrants doivent utiliser la devise du prix.",
+      "origin_worksheet_not_passing": "Seule une fiche éligible peut être confirmée.",
+      "origin_worksheet_confirmed": "Cette fiche est déjà confirmée.",
+      "origin_worksheet_archived": "Une version plus récente a remplacé celle-ci. Ouvrez la dernière.",
+      "price_amount_positive": "Saisissez un prix supérieur à zéro.",
+      "description_required": "Décrivez l'intrant.",
+      "hs_format": "Un code SH compte de 4 à 12 chiffres.",
+      "origin_required": "Choisissez le pays d'origine.",
+      "value_required": "Saisissez la valeur.",
+      "value_format": "Utilisez des chiffres, avec 4 décimales au plus."
+    }
   }
 }
