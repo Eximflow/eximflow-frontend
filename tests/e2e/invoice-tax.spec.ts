@@ -29,7 +29,7 @@ test.describe("invoice tax treatment", () => {
     const alert = page.getByRole("alert").filter({ hasText: "Can't issue yet" });
     await expect(alert).toContainText("LUT registration expired on 31 Mar 2026");
     await expect(alert.getByRole("link", { name: "Update registrations" })).toHaveAttribute("href", "/settings/registrations");
-    await alert.getByRole("button", { name: "Add e-invoice reference" }).click();
+    await page.getByRole("button", { name: "Add e-invoice reference" }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel(/^Reference/).fill("nope");
     await dialog.getByRole("button", { name: "Save reference" }).click();

@@ -23,7 +23,7 @@ export function FinalizeProblems({ problems, customerId, onAddEInvoice, onPickTr
               : p.kind === "registration_missing"
                 ? t("taxTreatment.problems.registration_missing", { registration: reg })
                 : p.kind === "registration_expired"
-                  ? t("taxTreatment.problems.registration_expired", { registration: reg, date: p.valid_to ? formatDate(p.valid_to, { day: "numeric", month: "short", year: "numeric" }) : "" })
+                  ? t("taxTreatment.problems.registration_expired", { registration: reg, date: p.valid_to ? formatDate(p.valid_to, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "" })
                   : p.kind === "buyer_id_missing"
                     ? t("taxTreatment.problems.buyer_id_missing", { id: buyer })
                     : p.kind === "buyer_id_invalid"
@@ -45,7 +45,7 @@ export function FinalizeProblems({ problems, customerId, onAddEInvoice, onPickTr
                 {t("taxTreatment.problems.fixEInvoice")}
               </button>
             ) : (
-              <Link href={`/parties/${customerId}/identifiers`} className={link}>
+              <Link href={`/parties/${customerId}/overview`} className={link}>
                 {t("taxTreatment.problems.fixBuyer")}
               </Link>
             );

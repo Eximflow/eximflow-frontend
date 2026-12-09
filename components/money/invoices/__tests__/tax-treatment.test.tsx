@@ -9,6 +9,7 @@ import { defineMockOp } from "@/lib/api/core/ops";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { invoicesApi, mockTaxTreatments, resetTaxMock, type InvoiceDetail } from "@/lib/api/invoices";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
+import { PARTY_TAB_SEGMENTS } from "@/components/parties/tabs";
 import { FinalizeProblems } from "../finalize-problems";
 import { TaxTreatmentField } from "../tax-treatment-field";
 
@@ -33,6 +34,7 @@ beforeEach(() => {
   qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
 });
 afterEach(() => {
+  defineMockOp("list_invoice_tax_treatments", () => mockTaxTreatments());
   setApiMode(null);
   setCurrentDemo(null);
 });
@@ -44,16 +46,17 @@ describe("TaxTreatmentField", () => {
     expect(await screen.findByText("Export under LUT")).toBeInTheDocument();
     expect(screen.getByText(/SUPPLY MEANT FOR EXPORT UNDER LETTER OF UNDERTAKING/)).toBeInTheDocument();
     expect(screen.getByText(/Needs: LUT · IRN/)).toBeInTheDocument();
-    expect(screen.getByText(/Proof: export declaration within 3 months/)).toBeInTheDocument();
+    expect(screen.getByText(/Proof: Customs declaration, one of Bill of lading \/ Air waybill, within 3 months/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("combobox", { name: /Tax treatment/ }));
+    expect(await screen.findByText("Doesn't apply to this destination")).toBeInTheDocument();
+    expect(screen.getByText("Buyer has no tax registration number")).toBeInTheDocument();
   });
 
   it("AC5 says so quietly when the country pack states no treatments", async () => {
-    const off = defineMockOp("list_invoice_tax_treatments", () => ({ ...mockTaxTreatments(), pack_states_treatments: false, options: [], default_code: null }));
+    defineMockOp("list_invoice_tax_treatments", () => ({ ...mockTaxTreatments(), pack_states_treatments: false, options: [], default_code: null }));
     const inv = await draft();
     render(wrap(<TaxTreatmentField invoice={inv} canWrite />));
     expect(await screen.findByText("Your country pack doesn't state tax treatments yet.")).toBeInTheDocument();
-    defineMockOp("list_invoice_tax_treatments", () => mockTaxTreatments());
-    void off;
   });
 
   it("AC5 tags a rule to verify", async () => {
@@ -71,14 +74,12 @@ describe("TaxTreatmentField", () => {
   });
 
   it("AC7 shows an error with a retry when the treatments can't load", async () => {
-    const bad = defineMockOp("list_invoice_tax_treatments", () => {
+    defineMockOp("list_invoice_tax_treatments", () => {
       throw new Error("boom");
     });
     const inv = await draft();
     render(wrap(<TaxTreatmentField invoice={inv} canWrite />));
     expect(await screen.findByText("Couldn't load the tax treatments.")).toBeInTheDocument();
-    defineMockOp("list_invoice_tax_treatments", () => mockTaxTreatments());
-    void bad;
   });
 
   it("AC4 shows the server's message inline for an invalid reference, then saves a valid one", async () => {
@@ -96,7 +97,7 @@ describe("TaxTreatmentField", () => {
 });
 
 describe("FinalizeProblems", () => {
-  it("AC3 lists each problem with its fix link", () => {
+  it("AC3 lists each problem with its fix link; the buyer link points at a real party tab", () => {
     const onAdd = vi.fn();
     render(
       wrap(
@@ -113,7 +114,8 @@ describe("FinalizeProblems", () => {
     );
     expect(screen.getByText(/LUT registration expired on 31 Mar 2026/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Update registrations" })).toHaveAttribute("href", "/settings/registrations");
-    expect(screen.getByRole("link", { name: "Update the buyer's ids" })).toHaveAttribute("href", "/parties/c1/identifiers");
+    expect(screen.getByRole("link", { name: "Update the buyer's ids" })).toHaveAttribute("href", "/parties/c1/overview");
+    expect(PARTY_TAB_SEGMENTS).toContain("overview");
     fireEvent.click(screen.getByRole("button", { name: "Add e-invoice reference" }));
     expect(onAdd).toHaveBeenCalled();
   });

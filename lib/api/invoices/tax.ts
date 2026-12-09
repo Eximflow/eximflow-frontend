@@ -114,7 +114,7 @@ const MOCK_OPTIONS: TaxTreatmentOption[] = [
     required_registrations: ["LUT"],
     buyer_ids: [],
     e_invoice: "IRN",
-    evidence: { any_of: [], documents: ["export declaration"], due: "within 3 months", end_of_month: false, rule: null },
+    evidence: { any_of: [["BL"], ["AWB"]], documents: ["CUSTOMS_DEC"], due: "P3M", end_of_month: false, day_of_month: null, day_count: "calendar", rule: null },
     status: "verified",
     verify: null,
     applicable: true,
@@ -129,7 +129,7 @@ const MOCK_OPTIONS: TaxTreatmentOption[] = [
     required_registrations: [],
     buyer_ids: [],
     e_invoice: "IRN",
-    evidence: { any_of: [], documents: ["shipping bill", "proof of payment"], due: "within 3 months", end_of_month: false, rule: null },
+    evidence: { any_of: [], documents: ["CUSTOMS_DEC", "PAYMENT_ADVICE"], due: "P3M", end_of_month: true, day_of_month: null, day_count: "calendar", rule: null },
     status: "to_verify",
     verify: "Refund timelines changed recently; confirm with your tax adviser.",
     applicable: true,
@@ -212,7 +212,7 @@ export function mockPutEInvoice(inv: InvoiceDetail, body: EInvoiceRecord): Invoi
   return overlayTax(inv);
 }
 
-/** Refuse issuing a commercial draft whose treatment isn't ready (mock mode); a proforma is never refused. */
+/** Refuse issuing a commercial draft whose treatment isn't ready (mock mode); a proforma is never refused. The e-invoice reference never refuses an issue (it gates sending). */
 export function mockFinalizeCheck(inv: InvoiceDetail): void {
   if (inv.status !== "draft" || inv.kind !== "commercial") return;
   const s = mockState.get(inv.id);
@@ -223,7 +223,6 @@ export function mockFinalizeCheck(inv: InvoiceDetail): void {
   else {
     const fact = { fact_status: opt.status, verify: opt.verify };
     if (opt.required_registrations.includes("LUT")) problems.push({ kind: "registration_expired", registration: "LUT", valid_to: MOCK_LUT_ENDED, ...fact });
-    if (opt.e_invoice && !s?.e) problems.push({ kind: "e_invoice_reference_missing", scheme: opt.e_invoice, label: opt.e_invoice, ...fact });
   }
   if (!problems.length) return;
   throw mockError(422, "This invoice can't be issued under its tax treatment yet. Fix each problem listed (the treatment, a registration or the buyer's tax id) and issue it again.", { code: "invoice_tax_requirements_unmet", problems }, "Unprocessable");

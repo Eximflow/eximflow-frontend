@@ -23,7 +23,7 @@ export function TaxTreatmentField({ invoice, canWrite, onEditEInvoice, eInvoiceO
   const close = onEInvoiceClose ?? (() => setOwnOpen(false));
   const draft = invoice.status === "draft";
   const editable = canWrite && draft;
-  const eInvoiceEditable = canWrite && (draft || invoice.status === "open" || invoice.status === "partially_paid") && invoice.kind === "commercial";
+  const eInvoiceEditable = canWrite && invoice.kind === "commercial" && (draft || invoice.status === "open" || ((invoice.status === "partially_paid" || invoice.status === "paid") && !invoice.e_invoice_reference));
 
   if (q.isLoading) return <section aria-busy="true" aria-label={t("taxTreatment.loading")} className="h-24 animate-pulse rounded-card border border-line-soft bg-panel" />;
   if (q.error || !q.data)
@@ -108,8 +108,7 @@ export function TaxTreatmentField({ invoice, canWrite, onEditEInvoice, eInvoiceO
 function Details({ option }: { option: TaxTreatmentOption }) {
   const t = useMoneyT();
   const needs = [...option.required_registrations, ...option.buyer_ids.map((b) => t("taxTreatment.buyerId", { id: b })), ...(option.e_invoice ? [option.e_invoice] : [])];
-  const ev = option.evidence;
-  const proof = ev ? [ev.documents.join(", "), ev.due].filter(Boolean).join(" ") : "";
+  const proof = evidenceText(t, option.evidence);
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-2">
@@ -145,4 +144,39 @@ export function ProformaTaxTreatment({ customerId, salesOrderId, canWrite }: { c
   const inv = useInvoice(idq.data ?? null);
   if (!inv.data) return null;
   return <TaxTreatmentField invoice={inv.data} canWrite={canWrite} id="proforma-tax-treatment" />;
+}
+
+type MoneyT = ReturnType<typeof useMoneyT>;
+const DOC_CODES = ["CI", "CUSTOMS_DEC", "BL", "SWB", "AWB", "CMR", "COO", "COO_PREF", "FREIGHT_INV", "PAYMENT_ADVICE"] as const;
+
+/** A document code (CUSTOMS_DEC, BL…) in words; a code the catalogue doesn't know shows as it is. */
+function docLabel(t: MoneyT, code: string): string {
+  const c = code.toUpperCase() as (typeof DOC_CODES)[number];
+  return DOC_CODES.includes(c) ? t(`taxTreatment.doc.${c}`) : code;
+}
+
+/** An ISO 8601 period ("P3M", "P10D", "P2W", "P1Y") in words; anything else comes back as written. */
+function periodText(t: MoneyT, iso: string, working: boolean): string {
+  const m = /^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?$/.exec(iso);
+  if (!m) return iso;
+  const [, y, mo, w, d] = m;
+  const parts: string[] = [];
+  if (y) parts.push(t("taxTreatment.period.year", { count: Number(y) }));
+  if (mo) parts.push(t("taxTreatment.period.month", { count: Number(mo) }));
+  if (w) parts.push(t("taxTreatment.period.week", { count: Number(w) }));
+  if (d) parts.push(t(working ? "taxTreatment.period.workingDay" : "taxTreatment.period.day", { count: Number(d) }));
+  return parts.length ? parts.join(" ") : iso;
+}
+
+/** "Customs declaration, Payment advice, one of Bill of lading / Air waybill, within 3 months". */
+export function evidenceText(t: MoneyT, ev: TaxTreatmentOption["evidence"]): string {
+  if (!ev) return "";
+  const parts = ev.documents.map((c) => docLabel(t, c));
+  const choices = ev.any_of.filter((set) => set.length > 0);
+  if (choices.length) parts.push(t("taxTreatment.anyOf", { sets: choices.map((set) => set.map((c) => docLabel(t, c)).join(" + ")).join(" / ") }));
+  const out = [parts.join(", ")];
+  if (ev.due) out.push(t("taxTreatment.within", { period: periodText(t, ev.due, ev.day_count === "working") }));
+  if (ev.end_of_month) out.push(t("taxTreatment.endOfMonth"));
+  else if (ev.day_of_month) out.push(t("taxTreatment.dayOfMonth", { day: ev.day_of_month }));
+  return out.filter(Boolean).join(", ");
 }

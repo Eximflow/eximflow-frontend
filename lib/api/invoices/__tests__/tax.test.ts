@@ -47,7 +47,7 @@ describe("invoice tax treatments (mock agrees with the contract shapes)", () => 
     );
     expect(err).toBeInstanceOf(ApiError);
     const problems = finalizeProblems(err);
-    expect(problems?.map((p) => p.kind)).toEqual(["registration_expired", "e_invoice_reference_missing"]);
+    expect(problems?.map((p) => p.kind)).toEqual(["registration_expired"]);
     expect(problems?.[0]).toMatchObject({ registration: "LUT", valid_to: "2026-03-31" });
     expect((await invoicesApi.get(inv.id)).status).toBe("draft");
     expect(finalizeProblems(new Error("x"))).toBeNull();
@@ -61,10 +61,9 @@ describe("invoice tax treatments (mock agrees with the contract shapes)", () => 
     expect((await invoicesApi.get(inv.id)).e_invoice_scheme).toBe("IRN");
   });
 
-  it("issues once the treatment needs no registration and the reference is recorded", async () => {
+  it("issues once the treatment needs no registration (the e-invoice reference never refuses an issue)", async () => {
     const inv = await draft();
     const a = await callOp("update_invoice", { path: { invoice_id: inv.id }, body: { tax_treatment_code: "export_igst" }, ifMatch: etagFor(inv.version) });
-    await callOp("put_invoice_e_invoice", { path: { invoice_id: inv.id }, body: { scheme: "IRN", reference: "b".repeat(64) }, ifMatch: etagFor(a.version) });
     const done = await invoicesApi.finalize(inv.id, null, a.version);
     expect(done.status).toBe("open");
     expect(done.tax_treatment?.code).toBe("export_igst");
