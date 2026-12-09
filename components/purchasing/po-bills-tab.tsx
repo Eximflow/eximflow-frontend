@@ -24,7 +24,7 @@ export function PoBillsTab({ po, hidden, canAdd }: { po: { id: string; ref: stri
   return (
     <Section
       title={t("bills.title")}
-      description={t("bills.body", { ref: po.ref })}
+      description={t("bills.intro", { ref: po.ref })}
       actions={
         canAdd && !hidden ? (
           <ButtonLink href={`/payments/costs?segment=supplier&new=1&po=${encodeURIComponent(po.id)}`} variant="primary" size="sm">

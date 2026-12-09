@@ -361,6 +361,7 @@
     "description": "Bills against this order live in Money.",
     "body": "Open the supplier bills for {ref} to see what's billed and paid.",
     "open": "Open bills",
+    "intro": "Supplier bills filed against {ref}.",
     "new": "Add bill",
     "emptyTitle": "No bills for this order yet",
     "emptyBody": "Add the supplier's bill to check it against the order and the goods received.",
