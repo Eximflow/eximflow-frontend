@@ -38,6 +38,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { FormDraftButton } from "@/components/ai";
 import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { rememberUndo } from "./undo";
+import { holdSendOutcome, outcomeUndone } from "@/lib/api/messages/held-outcomes";
 
 export type ComposerMode = { kind: "reply"; threadId: string } | { kind: "record"; subject: { type: SubjectType; id: string }; partyId?: string | null; channel?: MessageChannel | null };
 
@@ -73,7 +74,7 @@ export function Composer({ mode, onClose }: { mode: ComposerMode; onClose: () =>
           initialChannel={channel ?? "email"}
           channelFixed={mode.kind === "reply"}
           defaultSubject={mode.kind === "reply" ? replySubject(d?.subject) : null}
-          senderAddress={mode.kind === "reply" ? (d?.messages.find((m) => m.direction === "inbound")?.from_address ?? null) : null}
+          senderAddress={mode.kind === "reply" && d ? (d.messages.find((m) => m.id === lastInboundId(d))?.from_address ?? null) : null}
           lastInbound={mode.kind === "reply" && d ? lastInboundAt(d) : null}
           lastInboundId={mode.kind === "reply" && d ? lastInboundId(d) : null}
           onClose={onClose}
@@ -211,8 +212,7 @@ function ComposerForm({
   const done = (m: OutboundMessage) => {
     // The send can be undone, so the draft's outcome waits for the undo window: `saved` once it closes, `discarded` if undone (the backend takes one outcome per draft).
     const held = outcome.hold({ subject: channel === "email" ? shownSubject : undefined, body: shownBody });
-    const windowMs = m.undo_until ? Math.max(0, Date.parse(m.undo_until) - now) : 30_000;
-    const settle = setTimeout(held.saved, Math.min(windowMs + 1000, 2_000_000_000));
+    holdSendOutcome(m, held);
     rememberUndo(m.outbox_item_id, m.undo_until);
     const label = m.status === "scheduled" && m.send_at ? t("composer.scheduledToast", { time: formatTime(m.send_at) }) : t("composer.sentToast");
     // The composer closes now, so the undo runs outside its hooks (callbacks of an unmounted mutation never fire).
@@ -220,8 +220,7 @@ function ComposerForm({
       messagesApi
         .undo(m.outbox_item_id)
         .then(() => {
-          clearTimeout(settle);
-          held.discarded();
+          outcomeUndone(m.outbox_item_id);
           toast(t("undo.done"), { tone: "ok" });
           return Promise.all([qc.invalidateQueries({ queryKey: ["messages"] }), qc.invalidateQueries({ queryKey: ["inbox"] }), qc.invalidateQueries({ queryKey: ["approvals"] })]);
         })

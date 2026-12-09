@@ -7,7 +7,9 @@ import { resetMockGates } from "@/lib/api/me";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
 import { threadsSeed } from "@/lib/api/inbox/seed";
+import { messagesApi } from "@/lib/api/messages";
 import { Composer } from "../composer";
+import { UndoChip } from "../undo";
 
 const uid = (ns: string, n: number) => `${[...ns.slice(0, 4).padEnd(4, "-")].map((c) => c.charCodeAt(0).toString(16).padStart(2, "0")).join("").slice(0, 8)}-0000-4000-8000-${n.toString(16).padStart(12, "0")}`;
 const SHIP = uid("shp", 418);
@@ -162,6 +164,24 @@ describe("composer Draft with AI", () => {
     await waitFor(() => expect(mockDraftOutcomes()).toEqual([expect.objectContaining({ status: "discarded", kept: [], changed: [] })]), { timeout: 5000 });
     // The window timer firing afterwards must not report a second outcome.
     closeWindow();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(mockDraftOutcomes()).toHaveLength(1);
+  });
+
+  it("undo from the Sending-in chip reports discarded once, never saved", async () => {
+    const closeWindow = captureLongTimers();
+    open();
+    await draftAndSend();
+    await screen.findByRole("button", { name: /^Undo/ }, { timeout: 5000 });
+    const log = await messagesApi.communicationLog({ subject_type: "shipment", subject_id: SHIP });
+    const outboxId = log.items[0]!.outbox_item_id!;
+    // Another surface (thread pane, approval detail) shows the chip for the same message.
+    render(<UndoChip outboxItemId={outboxId} status="queued" />, { wrapper: Providers });
+    const chips = screen.getAllByRole("button", { name: /^Undo/ });
+    fireEvent.click(chips[chips.length - 1]!);
+    await waitFor(() => expect(mockDraftOutcomes()).toEqual([expect.objectContaining({ status: "discarded" })]), { timeout: 5000 });
+    closeWindow();
+    window.dispatchEvent(new Event("pagehide"));
     await new Promise((r) => setTimeout(r, 50));
     expect(mockDraftOutcomes()).toHaveLength(1);
   });
