@@ -4,14 +4,13 @@
  */
 import { DESK_JOBS, DESK_KEYS, type DeskKey } from "@/lib/api/autonomy/catalogue";
 import { addDecimal } from "@/lib/api/autonomy/logic/decimal";
-import type { ActivityEntry, AiRun, AiRunDetail, RunJob, RunOutcome, RunStep } from "./types";
+import type { ActivityEntry, AiRun, AiRunDetail, LlmCall, RunJob, RunOutcome } from "./types";
 
-export const RUN_OUTCOMES: readonly RunOutcome[] = ["waiting", "approved", "edited", "done_for_you", "rejected", "undone", "expired", "wrote_data", "no_action", "needs_review", "failed", "shadow"];
+export const RUN_OUTCOMES: readonly RunOutcome[] = ["waiting", "approved", "edited", "rejected", "undone", "expired", "wrote_data", "no_action", "needs_review", "failed", "shadow"];
 
 export function outcomeTone(o: RunOutcome): "ok" | "warn" | "block" | "neutral" | "ai" {
   switch (o) {
     case "approved":
-    case "done_for_you":
     case "wrote_data":
       return "ok";
     case "waiting":
@@ -35,9 +34,6 @@ export interface ActivityItemModel {
   text: string;
   at: string;
   outcome?: NonNullable<ActivityEntry["outcome"]>;
-  by?: string;
-  confidence?: number;
-  evidence?: ActivityEntry["evidence"];
   href?: string;
 }
 
@@ -49,37 +45,35 @@ export function toActivityItem(e: ActivityEntry): ActivityItemModel {
     text: e.text,
     at: e.at,
     outcome: e.outcome ?? undefined,
-    by: e.by ?? undefined,
-    confidence: e.confidence ? Number(e.confidence) : undefined,
-    evidence: e.evidence.length ? e.evidence : undefined,
     href: e.approval_id && e.outcome === "pending" ? `/approvals?id=${e.approval_id}` : e.run_id ? `/ai/activity/${e.run_id}` : undefined,
   };
 }
 
 export interface TimelineBar {
-  step: RunStep;
+  call: LlmCall;
   /** Offset from the run's start and width, as fractions of the whole run (0..1). */
   start: number;
   width: number;
-  durationMs: number | null;
+  durationMs: number;
 }
 
-/** The run's steps as a waterfall. */
-export function timeline(run: Pick<AiRunDetail, "created_at" | "finished_at" | "steps">, now = Date.now()): TimelineBar[] {
+/** The run's provider calls as a waterfall: each call starts when it was made and lasts its latency. */
+export function timeline(run: Pick<AiRunDetail, "created_at" | "finished_at" | "latency_ms" | "calls">): TimelineBar[] {
   const t0 = Date.parse(run.created_at);
-  const end = run.finished_at ? Date.parse(run.finished_at) : now;
-  const total = Math.max(1, end - t0);
-  return run.steps.map((step) => {
-    const s = Date.parse(step.started_at);
-    const f = step.finished_at ? Date.parse(step.finished_at) : null;
-    const d = f === null ? null : f - s;
-    return { step, start: Math.max(0, (s - t0) / total), width: Math.max(0.01, ((f ?? end) - s) / total), durationMs: d };
-  });
+  const ends = run.calls.map((c) => Date.parse(c.created_at) - t0 + c.latency_ms);
+  const total = Math.max(1, run.latency_ms, run.finished_at ? Date.parse(run.finished_at) - t0 : 0, ...ends);
+  return run.calls.map((call) => ({
+    call,
+    start: Math.min(1, Math.max(0, (Date.parse(call.created_at) - t0) / total)),
+    width: Math.max(0.01, call.latency_ms / total),
+    durationMs: call.latency_ms,
+  }));
 }
 
 export interface RunTotals {
   count: number;
-  costUsd: string;
+  /** Null when the role cannot see costs. */
+  costUsd: string | null;
   inputTokens: number;
   outputTokens: number;
   byOutcome: Partial<Record<RunOutcome, number>>;
@@ -94,7 +88,7 @@ export function runTotals(runs: readonly AiRun[]): RunTotals {
   const cached = runs.reduce((n, r) => n + r.cached_input_tokens, 0);
   return {
     count: runs.length,
-    costUsd: addDecimal(runs.map((r) => r.cost_usd), 6),
+    costUsd: runs.length && runs.every((r) => r.cost_usd === null) ? null : addDecimal(runs.flatMap((r) => (r.cost_usd === null ? [] : [r.cost_usd])), 6),
     inputTokens: input,
     outputTokens: runs.reduce((n, r) => n + r.output_tokens, 0),
     byOutcome,

@@ -1,8 +1,9 @@
 /**
  * AI activity and runs (plan §6.6): the runs list, run detail, and every record's AI activity feed.
- * All endpoints are MOCK until the backend publishes them (see types.ts).
+ * Served by list_ai_runs, get_ai_run and list_ai_activity (see types.ts).
  */
 export type * from "./types";
+export { activityFromRun, activityPage } from "./activity";
 export type { AiRunsApi } from "./api";
 export { aiRunsApi } from "./adapter";
 export { httpAiRunsApi } from "./http";

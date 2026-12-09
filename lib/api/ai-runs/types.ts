@@ -1,114 +1,50 @@
 /**
  * AI activity and runs (plan §6.6): every record's AI activity feed, the runs list (filters by desk, job,
- * outcome) and the run detail (steps, tools, evidence, timings, cost). The backend records runs in `ai_runs` and
- * `llm_calls` (ADR 0015, `app/schemas/ai_run.py`) but publishes no endpoint for them yet, so these types follow
- * `AIRunRead` / `LLMCallRead` plus the agentic fields of ADR 0210, and are MOCK until openapi.json has them:
- *
- *   GET /ai/runs        ?desk&job&outcome&status&mode&subject_type&subject_id&cursor&limit   (MOCK)
- *   GET /ai/runs/{id}                                                                        (MOCK)
- *   GET /ai/activity    ?subject_type&subject_id&cursor&limit                                (MOCK)
+ * outcome) and the run detail (provider calls and links). Served by `list_ai_runs`, `get_ai_run` and
+ * `list_ai_activity` (backend #40). The backend sends no confidence, per-step evidence or raw inputs and outputs
+ * (privacy), and `cost_usd` is null for roles that cannot see costs. `list_ai_activity` returns run summaries; the
+ * feed lines (`ActivityEntry`) are derived from them in `activity.ts`.
  */
+import type { components } from "@/lib/api/schema";
 import type { AutomationKey, DeskKey } from "@/lib/api/autonomy/catalogue";
 
-/** `ai_runs.status` (backend AIRunStatus). */
+type S = components["schemas"];
+
+/** `ai_runs.status`. */
 export type AiRunStatus = "running" | "succeeded" | "needs_review" | "deferred" | "failed";
 export type ModelTier = "decide" | "fast" | "frontier";
 /** What came of a run, for people: the approval's fate, or what it did. */
-export type RunOutcome = "waiting" | "approved" | "edited" | "rejected" | "undone" | "expired" | "done_for_you" | "wrote_data" | "no_action" | "needs_review" | "failed" | "shadow";
+export type RunOutcome = S["AIRunOutcome"];
 /** A job: an automation, a desk planner, or a reader. */
 export type RunJob = AutomationKey | `${DeskKey}_desk`;
 
 export interface RunSubject {
   type: string;
   id: string;
-  ref: string;
+  ref: string | null;
 }
 
-export interface AiRun {
-  id: string;
-  created_at: string;
-  finished_at: string | null;
+/** A run in the list (`AIRunSummaryRead`, with the string enums narrowed). */
+export interface AiRun extends Omit<S["AIRunSummaryRead"], "job" | "desk" | "status" | "tier" | "subject"> {
   job: RunJob;
-  job_label: string;
   desk: DeskKey | null;
-  /** "Read the draft BL and compared it with LC-26-0012". */
-  summary: string;
-  workflow: string;
-  task: string;
-  tier: ModelTier;
   status: AiRunStatus;
-  outcome: RunOutcome;
-  mode: "on" | "shadow";
-  model: string | null;
-  provider: string | null;
-  prompt_id: string;
-  prompt_version: string;
-  attempts: number;
+  tier: ModelTier;
   subject: RunSubject | null;
-  approval_id: string | null;
-  desk_case_id: string | null;
-  input_tokens: number;
-  cached_input_tokens: number;
-  output_tokens: number;
-  /** Decimal string, USD. */
-  cost_usd: string;
-  latency_ms: number;
-  /** 0..1 decimal string when the run produced a calibrated confidence. */
-  confidence: string | null;
-  reason: string | null;
-  error: string | null;
-  trace_id: string;
 }
 
-export type StepKind = "read" | "check" | "decide" | "tool" | "propose" | "write" | "wait";
-
-export interface RunEvidence {
-  source_label: string;
-  document_id?: string;
-  message_id?: string;
-  page?: number;
-  quote?: string;
-}
-
-export interface RunStep {
-  id: string;
-  kind: StepKind;
-  /** "Read draft BL (2 pages)", "Compared 14 fields with LC-26-0012". */
-  label: string;
-  started_at: string;
-  finished_at: string | null;
-  status: "ok" | "warning" | "failed" | "skipped";
-  /** Tool or reader name for tool steps ("lookup_party", "ocr"). */
-  tool: string | null;
-  detail: string | null;
-  evidence: RunEvidence[];
-}
-
-/** One provider call (backend `LLMCallRead`, without request ids). */
-export interface LlmCall {
-  id: string;
-  created_at: string;
-  attempt: number;
+/** One provider call (`LLMCallSummaryRead`). `cost_usd` is null when costs are hidden. */
+export interface LlmCall extends Omit<S["LLMCallSummaryRead"], "purpose" | "status"> {
   purpose: "primary" | "fallback" | "second_opinion" | "repair" | "judge";
   status: "succeeded" | "failed" | "refused" | "invalid";
-  model: string;
-  provider: string;
-  input_tokens: number;
-  cached_input_tokens: number;
-  output_tokens: number;
-  cost_usd: string;
-  latency_ms: number;
-  error: string | null;
 }
 
+/** Where a run leads: its approval, desk case and documents, and how many audit entries it wrote. */
+export type RunLinks = S["AIRunLinks"];
+
 export interface AiRunDetail extends AiRun {
-  steps: RunStep[];
   calls: LlmCall[];
-  /** Read-only tools it used, with counts. */
-  tools: { name: string; count: number }[];
-  evidence: RunEvidence[];
-  /** What it produced, summarised for people (never raw prompts). */
-  output_summary: string | null;
+  links: RunLinks;
 }
 
 export interface AiRunPage {
@@ -126,7 +62,7 @@ export interface RunFilters {
   subject_id?: string | null;
 }
 
-/** One line of a record's AI activity feed: what AI read, decided, proposed, and what happened. */
+/** One line of a record's AI activity feed: what AI read, decided or proposed, and what happened. */
 export interface ActivityEntry {
   id: string;
   at: string;
@@ -137,12 +73,8 @@ export interface ActivityEntry {
   job: RunJob;
   text: string;
   outcome: "pending" | "approved" | "edited" | "rejected" | "sent" | "undone" | null;
-  /** Who decided ("Priya Nair"), or null for automatic. */
-  by: string | null;
-  confidence: string | null;
   run_id: string | null;
   approval_id: string | null;
-  evidence: RunEvidence[];
 }
 
 export interface ActivityPage {

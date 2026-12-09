@@ -1,7 +1,8 @@
 /**
  * Synthetic AI runs: one behind every AI-proposed approval, desk turns that used a model, document reading,
  * intake, tracking, Purser, shadow-mode runs, and runs that needed review, were deferred or failed.
- * Steps, calls and costs are invented but shaped like `ai_runs` / `llm_calls`.
+ * Calls and costs are invented but shaped like `AIRunDetailRead` / `LLMCallSummaryRead`. The seeds still describe
+ * steps, tools and evidence: they set the run's timing but are not part of the API, so they are not returned.
  */
 import { HOUR, MIN } from "@/lib/api/core/mock";
 import type { AutomationKey, DeskKey } from "@/lib/api/autonomy/catalogue";
@@ -9,7 +10,11 @@ import { AUTOMATION_NAMES, DESK_NAMES } from "@/lib/api/autonomy/labels";
 import { fixtureId } from "@/lib/api/autonomy/mock/actor";
 import { approvalFixtures, SHIPMENT_IDS } from "@/lib/api/approvals/mock/fixtures";
 import { caseFixtures, turnFixtures } from "@/lib/api/desks/mock/fixtures";
-import type { AiRunDetail, AiRunStatus, LlmCall, ModelTier, RunJob, RunOutcome, RunStep, RunSubject } from "../types";
+import type { AiRunDetail, AiRunStatus, LlmCall, ModelTier, RunJob, RunOutcome, RunSubject } from "../types";
+
+type StepKind = "read" | "check" | "decide" | "tool" | "propose" | "write" | "wait";
+type StepStatus = "ok" | "warning" | "failed" | "skipped";
+type Evidence = { source_label: string; page?: number; quote?: string };
 
 const MODELS: Record<ModelTier, [string, string]> = {
   decide: ["claude-haiku-5-5", "anthropic"],
@@ -22,7 +27,6 @@ export function jobLabel(job: RunJob): string {
   return job.endsWith("_desk") ? DESK_NAMES[job.slice(0, -5) as DeskKey] : AUTOMATION_NAMES[job as AutomationKey];
 }
 
-let stepSeq = 0;
 let callSeq = 0;
 
 function cost(tier: ModelTier, input: number, cached: number, output: number): string {
@@ -46,9 +50,9 @@ interface RunSeed {
   approvalId?: string | null;
   caseId?: string | null;
   confidence?: string | null;
-  steps: [RunStep["kind"], string, RunStep["status"]?, string?][];
+  steps: [StepKind, string, StepStatus?, string?][];
   tools?: string[];
-  evidence?: AiRunDetail["evidence"];
+  evidence?: Evidence[];
   output?: string | null;
   reason?: string | null;
   error?: string | null;
@@ -63,23 +67,7 @@ function build(s: RunSeed): AiRunDetail {
   const cached = Math.round(input * 0.6);
   const output = s.status === "failed" || s.status === "deferred" ? 0 : 180 + ((s.id.charCodeAt(s.id.length - 2) * 11) % 400);
   let t = start;
-  const steps: RunStep[] = s.steps.map(([kind, label, status = "ok", detail]) => {
-    stepSeq += 1;
-    const dur = kind === "read" ? 1_400 : kind === "tool" ? 300 : kind === "decide" ? 2_100 : 400;
-    const step: RunStep = {
-      id: fixtureId(0xe9, stepSeq),
-      kind,
-      label,
-      started_at: new Date(t).toISOString(),
-      finished_at: status === "skipped" ? null : new Date(t + dur).toISOString(),
-      status,
-      tool: kind === "tool" ? (s.tools?.[0] ?? "lookup_record") : null,
-      detail: detail ?? null,
-      evidence: kind === "read" || kind === "check" ? (s.evidence ?? []) : [],
-    };
-    t += dur;
-    return step;
-  });
+  for (const [kind] of s.steps) t += kind === "read" ? 1_400 : kind === "tool" ? 300 : kind === "decide" ? 2_100 : 400;
   const calls: LlmCall[] = [];
   if (output > 0 || s.status === "failed" || s.status === "deferred") {
     const attempts = s.fallback ? 2 : 1;
@@ -95,11 +83,9 @@ function build(s: RunSeed): AiRunDetail {
         model: a === 1 ? model : "gpt-6.1-terra",
         provider: a === 1 ? provider : "openai",
         input_tokens: failed ? 0 : input,
-        cached_input_tokens: failed ? 0 : cached,
         output_tokens: failed ? 0 : output,
         cost_usd: failed ? "0.000000" : cost(tier, input, cached, output),
         latency_ms: failed ? 30_000 : 1_800 + (callSeq % 7) * 230,
-        error: failed ? "Provider timed out" : null,
       });
     }
   }
@@ -112,7 +98,6 @@ function build(s: RunSeed): AiRunDetail {
     job_label: jobLabel(s.job),
     desk: s.desk,
     summary: s.summary,
-    workflow: s.job.endsWith("_desk") ? "desk_turn" : s.job,
     task: s.job.endsWith("_desk") ? `desk_plan_${s.desk}` : `${s.job}_main`,
     tier,
     status: s.status ?? "succeeded",
@@ -127,26 +112,20 @@ function build(s: RunSeed): AiRunDetail {
     approval_id: s.approvalId ?? null,
     desk_case_id: s.caseId ?? null,
     input_tokens: calls.reduce((n, c) => n + c.input_tokens, 0),
-    cached_input_tokens: calls.reduce((n, c) => n + c.cached_input_tokens, 0),
+    cached_input_tokens: calls.some((c) => c.status === "succeeded") ? cached * calls.filter((c) => c.status === "succeeded").length : 0,
     output_tokens: calls.reduce((n, c) => n + c.output_tokens, 0),
     cost_usd: (Math.round(total) / 1_000_000).toFixed(6),
     latency_ms: t - start,
-    confidence: s.confidence ?? null,
     reason: s.reason ?? null,
     error: s.error ?? null,
-    trace_id: `trace-${s.id.slice(-8)}`,
-    steps,
     calls,
-    tools: (s.tools ?? []).map((name, i) => ({ name, count: i === 0 ? 2 : 1 })),
-    evidence: s.evidence ?? [],
-    output_summary: s.output ?? null,
+    links: { approval_id: s.approvalId ?? null, desk_case_id: s.caseId ?? null, documents: [], audit_count: s.approvalId ? 2 : 1 },
   };
 }
 
 const shipment = (ref: string): RunSubject => ({ type: "shipment", id: SHIPMENT_IDS[ref], ref });
 
 export function runFixtures(): AiRunDetail[] {
-  stepSeq = 0;
   callSeq = 0;
   const seeds: RunSeed[] = [];
 
@@ -155,7 +134,7 @@ export function runFixtures(): AiRunDetail[] {
     if (!a.ai_run_id) continue;
     const job: RunJob = a.automation ?? "purser";
     const subject = a.subject_type && a.subject_id ? { type: a.subject_type, id: a.subject_id, ref: a.subject_ref ?? a.subject_id.slice(-6) } : null;
-    const r = a.reasoning as { trigger?: string; reasoning?: string; evidence?: AiRunDetail["evidence"] };
+    const r = a.reasoning as { trigger?: string; reasoning?: string; evidence?: Evidence[] };
     seeds.push({
       id: a.ai_run_id,
       job,
