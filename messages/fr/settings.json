@@ -1052,49 +1052,79 @@
     }
   },
   "locations": {
-    "intro": "Là où vous travaillez et d’où vous expédiez. Chaque site peut avoir son propre identifiant fiscal (un GSTIN par État en Inde, un numéro de TVA pour un entrepôt dans l’UE) ; le siège social s’imprime sur les documents.",
+    "intro": "Là où vous travaillez et d’où vous expédiez : bureaux, succursales, usines et entrepôts de chaque entité juridique. Les immatriculations fiscales apparaissent sur chaque site et se gèrent dans Immatriculations.",
     "readOnly": "Les propriétaires et administrateurs gèrent les sites.",
     "add": "Ajouter un site",
     "addConfirm": "Ajouter le site",
     "editTitle": "Modifier {name}",
     "actionsFor": "Actions pour {name}",
-    "registeredOffice": "Siège social",
-    "makeRegistered": "Définir comme siège social",
-    "nowRegistered": "{name} est désormais le siège social",
-    "shipsFrom": "Expédie depuis",
     "kinds": {
-      "office": "Bureau",
-      "factory": "Usine",
+      "head_office": "Siège",
+      "branch": "Établissement",
+      "plant": "Usine",
       "warehouse": "Entrepôt",
-      "branch": "Établissement"
+      "other": "Autre"
     },
     "sections": {
-      "tax": "Immatriculation fiscale de ce site"
+      "address": "Adresse",
+      "contact": "Contact"
     },
     "fields": {
       "name": "Nom du site",
       "kind": "Type",
       "country": "Pays",
-      "port": "Port habituel",
-      "taxIdType": "Type d’identifiant",
-      "taxId": "Numéro",
-      "registered": "C’est le siège social"
+      "code": "Code",
+      "entity": "Entité juridique",
+      "timezone": "Fuseau horaire",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "notes": "Notes"
     },
     "placeholders": {
       "name": "Usine d’Ankleshwar"
     },
     "help": {
-      "port": "Les expéditions de ce site utilisent par défaut ce port ou ce port sec.",
-      "taxId": "Vérifié par rapport au pack pays ; en Inde, l’État du GSTIN doit correspondre au site.",
-      "registered": "Un seul site peut être le siège social."
+      "code": "Un code court, unique au sein de l’entité juridique."
     },
     "archiveTitle": "Archiver {name} ?",
     "archiveConfirm": "Archiver le site",
     "archiveBody": "Il ne sera plus proposé sur les nouvelles expéditions.",
-    "inUse": "Des travaux en cours utilisent encore ce site :",
     "empty": {
       "title": "Aucun site pour l’instant",
       "body": "Ajoutez vos bureaux, usines et entrepôts pour que les expéditions et documents reprennent la bonne adresse et le bon identifiant fiscal."
+    },
+    "filters": {
+      "label": "Filtrer les sites",
+      "search": "Rechercher par nom, code ou ville",
+      "kind": "Type",
+      "allKinds": "Tous les types",
+      "country": "Pays",
+      "allCountries": "Tous les pays",
+      "entity": "Entité juridique",
+      "allEntities": "Toutes les entités",
+      "showArchived": "Afficher les archivés",
+      "clear": "Effacer les filtres"
+    },
+    "view": "Voir les détails",
+    "archivedBadge": "Archivé",
+    "loadMore": "Afficher plus",
+    "noMatch": {
+      "title": "Aucun site ne correspond",
+      "body": "Essayez une autre recherche ou effacez les filtres."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Modifier le site",
+      "registrations": "Immatriculations",
+      "noRegistrations": "Aucune immatriculation sur ce site pour l’instant.",
+      "manageRegistrations": "Gérer les immatriculations",
+      "validTo": "jusqu’au {date}",
+      "status": {
+        "active": "Actif",
+        "expiring": "Expire bientôt",
+        "expired": "Expiré",
+        "not_yet_valid": "Pas encore valide"
+      }
     }
   },
   "audit": {
@@ -1700,8 +1730,9 @@
       "lowers": "Les numéros {from} à {to} sont peut-être déjà utilisés. Abaisser le compteur peut créer des références en double."
     },
     "locations": {
-      "gstin_state": "Ce GSTIN est enregistré dans l’État {state}, mais le site se trouve dans {region}.",
-      "name": "Donnez un nom au site."
+      "name": "Donnez un nom au site.",
+      "code": "Donnez un code court au site.",
+      "kind": "Choisissez le type de site."
     },
     "users": {
       "make_owner": "Seul un propriétaire peut désigner un propriétaire.",
