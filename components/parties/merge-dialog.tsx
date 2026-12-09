@@ -5,11 +5,11 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button, Callout, Flag, Dialog, DialogBody, PartyPicker, RadioGroup, Skeleton, useToast } from "@/components/ui";
-import { NotStated } from "@/components/patterns";
+import { ErrorPanel, NotStated } from "@/components/patterns";
 import { useErrorText } from "@/lib/i18n/errors";
 import { formatDate } from "@/lib/format";
-import { useMergeParties, useParties, useParty, usePartyActor, type MergeableField, type Party } from "@/lib/api/parties";
-import { compareForMerge, conflictingTaxIds, defaultTakeFromDuplicate, findDuplicates, mergeRefusal, mergedParty, partyName } from "@/lib/api/parties/logic";
+import { useMergeParties, useMergePreview, useParties, useParty, usePartyActor, type MergeableField, type Party } from "@/lib/api/parties";
+import { compareForMerge, defaultTakeFromDuplicate, findDuplicates, mergeRefusal, mergedParty, partyName } from "@/lib/api/parties/logic";
 import { usePartiesT, type PartiesT } from "./shared";
 
 const FIELD_KEY: Record<MergeableField, Parameters<PartiesT>[0]> = {
@@ -45,9 +45,11 @@ export function MergeDialog({ open, onClose, survivorId, duplicateId }: { open: 
   const rows = useMemo(() => (survivor && duplicate ? compareForMerge(survivor, duplicate) : []), [survivor, duplicate]);
   const [take, setTake] = useState<Set<MergeableField> | null>(null);
   const picks = take ?? new Set(defaultTakeFromDuplicate(rows));
-  const preview = survivor && duplicate ? mergedParty(survivor, duplicate, [...picks]) : null;
+  const combined = survivor && duplicate ? mergedParty(survivor, duplicate, [...picks]) : null;
   const refusal = survivor && duplicate && actor ? mergeRefusal(duplicate, survivor, actor) : null;
-  const clashes = survivor && duplicate ? conflictingTaxIds(survivor, duplicate) : [];
+  // What the backend says moves, conflicts or blocks, for exactly these two records and picks.
+  const preview = useMergePreview(duplicate?.id, survivor?.id, [...picks]);
+  const [reverify, setReverify] = useState(false);
   // Likely duplicates of this record (same registration, name or email domain), offered before the search.
   const token = a.data?.legal_name.split(/[\s,.\-–]+/).find((w) => w.length >= 3) ?? "";
   const all = useParties({ q: token }, { limit: 50, enabled: open && !duplicateId && !!token });
@@ -56,10 +58,11 @@ export function MergeDialog({ open, onClose, survivorId, duplicateId }: { open: 
   const run = async () => {
     if (!survivor || !duplicate || refusal) return;
     try {
-      const r = await merge.mutateAsync({ partyId: duplicate.id, body: { into_party_id: survivor.id, take_from_duplicate: [...picks] } });
-      toast(t("merge.done", { contacts: r.contacts_moved, records: r.repointed.reduce((s, d) => s + d.count, 0) }), { tone: "ok" });
+      const fields = Object.fromEntries([...picks].map((f) => [f, "source" as const]));
+      const r = await merge.mutateAsync({ partyId: duplicate.id, body: { into_party_id: survivor.id, fields, reverify_bank_accounts: reverify } });
+      toast(t("merge.doneMoved", { records: r.moves.reduce((n, m) => n + m.count, 0), name: partyName(r.target) }), { tone: "ok" });
       onClose();
-      router.push(`/parties/${survivor.id}`);
+      router.push(`/parties/${r.target.id}`);
     } catch (err) {
       toast(errorText(err), { tone: "block" });
     }
@@ -77,7 +80,7 @@ export function MergeDialog({ open, onClose, survivorId, duplicateId }: { open: 
           <Button variant="secondary" onClick={onClose}>
             {t("form.cancel")}
           </Button>
-          <Button variant="primary" loading={merge.isPending} disabled={!survivor || !duplicate || !!refusal} onClick={() => void run()}>
+          <Button variant="primary" loading={merge.isPending} disabled={!survivor || !duplicate || !!refusal || !preview.data || preview.data.blockers.length > 0} onClick={() => void run()}>
             {survivor && duplicate ? t("merge.submit", { from: partyName(duplicate), into: partyName(survivor) }) : t("merge.submitEmpty")}
           </Button>
         </>
@@ -129,7 +132,17 @@ export function MergeDialog({ open, onClose, survivorId, duplicateId }: { open: 
               ]}
             />
             {refusal && <Callout tone="block">{t(`merge.refusals.${refusal}`)}</Callout>}
-            {clashes.length > 0 && <Callout tone="warn">{t("merge.taxClash", { types: clashes.join(", ") })}</Callout>}
+            {preview.data?.blockers.map((b) => (
+              <Callout key={b} tone="block">
+                {b}
+              </Callout>
+            ))}
+            {preview.data?.conflicts.map((c) => (
+              <Callout key={c.code + c.message} tone="warn">
+                {c.message}
+              </Callout>
+            ))}
+            {preview.error && <ErrorPanel error={preview.error} onRetry={() => void preview.refetch()} compact />}
             <div className="overflow-x-auto rounded-card border border-hairline">
               <table className="w-full min-w-[520px] border-collapse text-[13px]">
                 <caption className="sr-only">{t("merge.fieldsCaption")}</caption>
@@ -187,12 +200,32 @@ export function MergeDialog({ open, onClose, survivorId, duplicateId }: { open: 
                 </tbody>
               </table>
             </div>
-            {preview && (
+            {combined && (
               <div className="rounded-card border border-hairline bg-subtle px-3.5 py-3 text-[13px] text-ink-3">
                 <p className="m-0 font-medium text-ink">{t("merge.combined")}</p>
-                <p className="m-0 mt-1">{t("merge.combinedRoles", { roles: preview.roles.map((r) => t(`roles.${r}`)).join(", ") })}</p>
-                <p className="m-0">{t("merge.combinedIds", { ids: preview.tax_ids.map((x) => `${x.type} ${x.value}`).join(", ") || "–" })}</p>
-                <p className="m-0 mt-1">{t("merge.moves", { name: duplicate ? partyName(duplicate) : "" })}</p>
+                <p className="m-0 mt-1">{t("merge.combinedRoles", { roles: combined.roles.map((r) => t(`roles.${r}`)).join(", ") })}</p>
+                <p className="m-0">{t("merge.combinedIds", { ids: combined.tax_ids.map((x) => `${x.type} ${x.value}`).join(", ") || "–" })}</p>
+                <p className="m-0 mt-2 font-medium text-ink">{t("merge.movesTitle", { name: duplicate ? partyName(duplicate) : "" })}</p>
+                {preview.isLoading ? (
+                  <Skeleton className="mt-1 h-10" />
+                ) : preview.data?.moves.length ? (
+                  <ul className="m-0 mt-1 flex list-none flex-col gap-0.5 p-0" data-testid="merge-moves">
+                    {preview.data.moves.map((m) => (
+                      <li key={`${m.table}.${m.column}`} className="flex justify-between gap-3">
+                        <span>{m.label}</span>
+                        <span className="tabular">{m.count}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : preview.data ? (
+                  <p className="m-0 mt-1">{t("merge.noMoves")}</p>
+                ) : null}
+                {!!preview.data?.bank_accounts_to_reverify && (
+                  <label className="mt-2 flex cursor-pointer items-start gap-2">
+                    <input type="checkbox" checked={reverify} onChange={(e) => setReverify(e.target.checked)} className="mt-1 accent-action" />
+                    {t("merge.reverifyBank", { count: preview.data.bank_accounts_to_reverify })}
+                  </label>
+                )}
               </div>
             )}
           </>

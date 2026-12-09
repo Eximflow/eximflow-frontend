@@ -3,18 +3,19 @@
 // PTY-03e Terms and credit — the defaults new quotes and orders start from (inline edit, If-Match), and the credit
 // limit with its history and the live exposure against it (P1); PTY-11 Credit limit.
 import { useMemo, useState } from "react";
-import { Button, EmptyState, Skeleton, useToast } from "@/components/ui";
+import { Button, Callout, EmptyState, Skeleton, useToast } from "@/components/ui";
 import { IconPlus } from "@/components/ui/icons";
 import { DateText, ErrorPanel, FieldList, HiddenForRole, InlineField, MoneyText, NotStated, StatusText, type FieldSpec, type FormValues } from "@/components/patterns";
 import { usePermission } from "@/lib/permissions";
+import { useErrorText } from "@/lib/i18n/errors";
 import { useCurrencies, useIncoterms } from "@/lib/api/reference";
-import { useCreateCreditLimit, useCreditLimits, useUpdateCreditLimit, usePartyExposure, type Channel, type CreditLimitSource, type Incoterm, type PartyCreditLimit, type PartyDetail } from "@/lib/api/parties";
-import { compareDecimal, isPositive, today, validateCreditLimit } from "@/lib/api/parties/logic";
+import { useArchiveCreditLimit, useCreateCreditLimit, useCreditLimits, useUpdateCreditLimit, usePartyExposure, type Channel, type CreditLimitSource, type Incoterm, type PartyCreditLimit, type PartyDetail } from "@/lib/api/parties";
+import { bindingLimit, compareDecimal, isPositive, NEAR_LIMIT_PCT, sumBase, today, validateCreditLimit } from "@/lib/api/parties/logic";
 import { usePartyWrite } from "./use-party-write";
 import { FormDrawer, Section, issuesToErrors, languageName, languageOptions, orNull, usePartiesT } from "./shared";
 
 const CHANNELS: Channel[] = ["email", "whatsapp", "phone", "portal"];
-const SOURCES: CreditLimitSource[] = ["internal", "credit_insurer", "export_credit_agency", "bank"];
+const SOURCES: CreditLimitSource[] = ["internal", "credit_insurer"];
 
 export function PartyTerms({ party: p, readOnly }: { party: PartyDetail; readOnly: boolean }) {
   const t = usePartiesT();
@@ -104,19 +105,30 @@ export function PartyTerms({ party: p, readOnly }: { party: PartyDetail; readOnl
   );
 }
 
-const STATUS_TONE = { active: "ok", scheduled: "info", expired: "neutral", superseded: "neutral" } as const;
+const STATUS_TONE = { active: "ok", upcoming: "info", expired: "neutral" } as const;
+const EXPOSURE_KEY = { no_limit: "no_limit", within_limit: "within_limit", over_limit: "over_limit", unknown: "unknown" } as const;
 
 function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: boolean }) {
   const t = usePartiesT();
+  const toast = useToast();
+  const errorText = useErrorText();
   const canSee = usePermission("finance:read");
   const canSet = usePermission("finance:write");
   const limits = useCreditLimits(canSee ? p.id : null);
   const exposure = usePartyExposure(canSee ? p.id : null);
+  const archive = useArchiveCreditLimit(p.id);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<PartyCreditLimit | null>(null);
   const e = exposure.data;
-  const pct = e?.utilisation_pct ? Math.min(100, Number(e.utilisation_pct)) : 0;
-  const tone = e?.status === "over" ? "block" : e?.status === "near" ? "warn" : "ok";
+  const binding = e ? bindingLimit(e) : null;
+  const pctText = binding?.utilisation_pct ?? null;
+  const pct = pctText ? Math.min(100, Math.max(0, Number(pctText))) : 0;
+  const tone = e?.status === "over_limit" ? "block" : pctText && compareDecimal(pctText, NEAR_LIMIT_PCT) >= 0 ? "warn" : "ok";
+  const base = e?.base_currency ?? "";
+  const sum = (xs: NonNullable<typeof e>["open_orders"]) => ({ amount: sumBase(xs, base), currency: base });
+  const live = (l: PartyCreditLimit) => !l.archived_at && l.state !== "expired";
+  const remove = (l: PartyCreditLimit) =>
+    archive.mutate({ id: l.id, version: l.version }, { onSuccess: () => toast(t("credit.archived"), { tone: "ok" }), onError: (err) => toast(errorText(err), { tone: "block" }) });
 
   return (
     <Section
@@ -144,10 +156,15 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
           ) : e ? (
             <div className="flex flex-col gap-3" aria-label={t("credit.exposureTitle")}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-[13px] font-medium text-ink-2">{t("credit.exposureTitle")}</span>
-                <StatusText tone={e.status === "no_limit" ? "neutral" : tone}>{t(`credit.exposure.${e.status}`)}</StatusText>
+                <span className="text-[13px] font-medium text-ink-2">
+                  {t("credit.exposureTitle")}{" "}
+                  <span className="font-normal text-ink-4">
+                    · {t("credit.asOf")} <DateText value={e.as_of} />
+                  </span>
+                </span>
+                <StatusText tone={e.status === "no_limit" || e.status === "unknown" ? "neutral" : tone}>{t(`credit.exposure.${EXPOSURE_KEY[e.status]}`)}</StatusText>
               </div>
-              {e.limit && (
+              {binding?.utilisation_pct && (
                 <div className="flex flex-col gap-1.5">
                   <div
                     role="meter"
@@ -159,16 +176,17 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
                   >
                     <div className={`h-full rounded-full transition-[width] duration-300 ${tone === "block" ? "bg-block" : tone === "warn" ? "bg-warn" : "bg-ok"}`} style={{ width: `${pct}%` }} />
                   </div>
-                  <span className="text-[12px] text-ink-4 tabular">{t("credit.used", { pct: e.utilisation_pct ?? "0" })}</span>
+                  <span className="text-[12px] text-ink-4 tabular">{t("credit.used", { pct: binding.utilisation_pct })}</span>
                 </div>
               )}
-              <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 xl:grid-cols-5">
+              <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 xl:grid-cols-6">
                 {[
-                  [t("credit.limit"), e.limit],
-                  [t("credit.openOrders"), e.open_orders],
-                  [t("credit.receivables"), e.receivables],
-                  [t("credit.exposureTotal"), e.exposure],
-                  [t("credit.available"), e.available],
+                  [t("credit.limit"), binding ? { amount: binding.amount, currency: binding.currency } : null],
+                  [t("credit.openOrders"), sum(e.open_orders)],
+                  [t("credit.receivables"), sum(e.unpaid_invoices)],
+                  [t("credit.shippedNotInvoiced"), sum(e.shipped_not_invoiced)],
+                  [t("credit.exposureTotal"), { amount: e.total, currency: base }],
+                  [t("credit.available"), e.headroom != null ? { amount: e.headroom, currency: base } : null],
                 ].map(([label, m]) => (
                   <div key={label as string} className="flex min-w-0 flex-col gap-0.5">
                     <dt className="text-[11.5px] font-medium uppercase tracking-[0.05em] text-ink-4">{label as string}</dt>
@@ -178,6 +196,11 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
                   </div>
                 ))}
               </dl>
+              {!!e.unconverted?.length && (
+                <Callout tone="warn" title={t("credit.unconvertedTitle")}>
+                  {t("credit.unconvertedBody", { amounts: e.unconverted.map((u) => `${u.amount} ${u.currency}`).join(", ") })}
+                </Callout>
+              )}
             </div>
           ) : null}
 
@@ -185,6 +208,8 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
             <h3 className="m-0 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-ink-4">{t("credit.history")}</h3>
             {limits.isLoading ? (
               <Skeleton className="h-16" />
+            ) : limits.error ? (
+              <ErrorPanel error={limits.error} onRetry={() => void limits.refetch()} compact />
             ) : !limits.data?.length ? (
               <EmptyState compact title={t("credit.emptyTitle")}>
                 {t("credit.emptyBody")}
@@ -192,7 +217,7 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
             ) : (
               <ul className="m-0 flex list-none flex-col divide-y divide-line-soft rounded-card border border-hairline p-0">
                 {limits.data.map((l) => (
-                  <LimitRow key={l.id} limit={l} onEdit={canSet && !readOnly && (l.status === "active" || l.status === "scheduled") ? () => setEditing(l) : undefined} />
+                  <LimitRow key={l.id} limit={l} onEdit={canSet && !readOnly && live(l) ? () => setEditing(l) : undefined} onArchive={canSet && !readOnly && live(l) ? () => remove(l) : undefined} />
                 ))}
               </ul>
             )}
@@ -205,23 +230,28 @@ function CreditSection({ party: p, readOnly }: { party: PartyDetail; readOnly: b
   );
 }
 
-function LimitRow({ limit: l, onEdit }: { limit: PartyCreditLimit; onEdit?: () => void }) {
+function LimitRow({ limit: l, onEdit, onArchive }: { limit: PartyCreditLimit; onEdit?: () => void; onArchive?: () => void }) {
   const t = usePartiesT();
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3.5 py-2.5 text-[13px]">
       <MoneyText value={{ amount: l.amount, currency: l.currency }} className="min-w-28 font-medium" />
       <span className="min-w-0 flex-1 text-ink-3">
-        {t(`credit.sources.${l.source}`)}
-        {l.provider && ` · ${l.provider}`}
-        {l.policy_ref && <span className="mono ms-1.5 whitespace-nowrap text-[12px] text-ink-4">{l.policy_ref}</span>}
+        {l.source_label || t(`credit.sources.${l.source}`)}
+        {l.insurer_name && ` · ${l.insurer_name}`}
+        {l.policy_reference && <span className="mono ms-1.5 whitespace-nowrap text-[12px] text-ink-4">{l.policy_reference}</span>}
       </span>
       <span className="text-[12.5px] text-ink-4">
-        <DateText value={l.valid_from} /> – {l.valid_to ? <DateText value={l.valid_to} /> : t("credit.openEnded")}
+        {l.valid_from ? <DateText value={l.valid_from} /> : <NotStated />} – {l.valid_to ? <DateText value={l.valid_to} /> : t("credit.openEnded")}
       </span>
-      <StatusText tone={STATUS_TONE[l.status]}>{t(`credit.statuses.${l.status}`)}</StatusText>
+      <StatusText tone={STATUS_TONE[l.state]}>{t(`credit.statuses.${l.state === "upcoming" ? "scheduled" : l.state}`)}</StatusText>
       {onEdit && (
         <Button size="sm" variant="ghost" onClick={onEdit} aria-label={t("credit.editLabel", { amount: `${l.amount} ${l.currency}` })}>
           {t("actions.edit")}
+        </Button>
+      )}
+      {onArchive && (
+        <Button size="sm" variant="ghost" onClick={onArchive} aria-label={t("credit.archiveLabel", { amount: `${l.amount} ${l.currency}` })}>
+          {t("credit.archive")}
         </Button>
       )}
     </li>
@@ -238,8 +268,8 @@ export function CreditLimitDrawer({ party, limit, open, onClose }: { party: Part
     () => [
       { name: "amount", label: t("credit.fields.amount"), type: "money", required: true, currencyField: "currency", currencies: [...new Set([party.credit_limit_currency, party.default_currency, "USD", "EUR", "GBP", "AED", "INR", "JPY", "CNY", "BRL"].filter((x): x is string => !!x))] },
       { name: "source", label: t("credit.fields.source"), type: "select", required: true, options: SOURCES.map((s) => ({ value: s, label: t(`credit.sources.${s}`) })) },
-      { name: "provider", label: t("credit.fields.provider"), type: "text", hidden: (v) => v.source === "internal", placeholder: t("credit.fields.providerHint") },
-      { name: "policy_ref", label: t("credit.fields.policyRef"), type: "text", hidden: (v) => v.source === "internal" },
+      { name: "insurer_name", label: t("credit.fields.provider"), type: "text", hidden: (v) => v.source === "internal", placeholder: t("credit.fields.providerHint") },
+      { name: "policy_reference", label: t("credit.fields.policyRef"), type: "text", hidden: (v) => v.source === "internal" },
       { name: "valid_from", label: t("credit.fields.validFrom"), type: "date", required: true },
       { name: "valid_to", label: t("credit.fields.validTo"), type: "date" },
       { name: "conditions", label: t("credit.fields.conditions"), type: "textarea", span: 2, maxLength: 1000 },
@@ -249,7 +279,7 @@ export function CreditLimitDrawer({ party, limit, open, onClose }: { party: Part
   const initial = useMemo<FormValues>(
     () =>
       limit
-        ? { amount: limit.amount, currency: limit.currency, source: limit.source, provider: limit.provider ?? "", policy_ref: limit.policy_ref ?? "", valid_from: limit.valid_from, valid_to: limit.valid_to ?? "", conditions: limit.conditions ?? "" }
+        ? { amount: limit.amount, currency: limit.currency, source: limit.source, insurer_name: limit.insurer_name ?? "", policy_reference: limit.policy_reference ?? "", valid_from: limit.valid_from ?? "", valid_to: limit.valid_to ?? "", conditions: limit.conditions ?? "" }
         : { currency: party.credit_limit_currency ?? party.default_currency ?? "USD", source: "internal", valid_from: today() },
     [party, limit],
   );
@@ -257,8 +287,8 @@ export function CreditLimitDrawer({ party, limit, open, onClose }: { party: Part
     amount: String(v.amount ?? ""),
     currency: String(v.currency ?? ""),
     source: String(v.source ?? "internal") as CreditLimitSource,
-    provider: v.source === "internal" ? null : orNull(v.provider),
-    policy_ref: v.source === "internal" ? null : orNull(v.policy_ref),
+    insurer_name: v.source === "internal" ? null : orNull(v.insurer_name),
+    policy_reference: v.source === "internal" ? null : orNull(v.policy_reference),
     valid_from: String(v.valid_from ?? ""),
     valid_to: orNull(v.valid_to),
     conditions: orNull(v.conditions),

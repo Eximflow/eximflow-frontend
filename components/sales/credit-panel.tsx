@@ -3,22 +3,29 @@
 // SO-08 Credit check — the buyer's exposure against their limit when confirming (QUO-09, SO-02). Never blocks by
 // itself; the person decides.
 import { cn } from "@/lib/cn";
-import { Skeleton } from "@/components/ui";
+import { Callout, Skeleton } from "@/components/ui";
 import { NotStated } from "@/components/patterns";
 import { creditCheck, useCreditExposure } from "@/lib/api/sales-orders";
 import { Amount, useSalesT } from "./shared";
 
-export function CreditPanel({ partyId, order, className }: { partyId: string; order: { id: string; total_amount: string | null; currency: string }; className?: string }) {
+/** `held`: confirming just came back as a credit hold or refusal, so say why and show the buyer's live exposure. */
+export function CreditPanel({ partyId, order, held, className }: { partyId: string; order: { id: string; total_amount: string | null; currency: string }; held?: boolean; className?: string }) {
   const t = useSalesT();
   const exposure = useCreditExposure(partyId);
   if (exposure.isLoading) return <Skeleton className={cn("h-24 w-full", className)} />;
   if (!exposure.data) return null;
   const x = exposure.data;
   const c = creditCheck(x, order);
-  const sameCurrency = order.currency === x.currency;
+  const sameCurrency = order.currency === x.base_currency;
   const pct = c.utilisation === null ? null : Math.min(100, Math.round(c.utilisation * 100));
   return (
-    <section aria-labelledby="credit-check" className={cn("flex flex-col gap-3 rounded-control border p-3", c.tone === "block" ? "border-block-line bg-block-tint/60" : c.tone === "warn" ? "border-warn-line bg-warn-tint/60" : "border-hairline bg-subtle", className)} data-testid="credit-panel">
+    <div className={cn("flex flex-col gap-2", className)}>
+      {held && (
+        <Callout tone="block" title={t("credit.heldTitle")}>
+          {t("credit.heldBody")}
+        </Callout>
+      )}
+    <section aria-labelledby="credit-check" className={cn("flex flex-col gap-3 rounded-control border p-3", c.tone === "block" ? "border-block-line bg-block-tint/60" : c.tone === "warn" ? "border-warn-line bg-warn-tint/60" : "border-hairline bg-subtle")} data-testid="credit-panel">
       <div className="flex items-center justify-between gap-2">
         <h3 id="credit-check" className="m-0 text-[13px] font-semibold">
           {t("credit.title")}
@@ -54,9 +61,10 @@ export function CreditPanel({ partyId, order, className }: { partyId: string; or
           </dd>
         </div>
       </dl>
-      {Number(x.overdue_amount) > 0 && <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.overdue", { amount: `${x.overdue_amount} ${x.currency}` })}</p>}
-      {!sameCurrency && <p className="m-0 text-[12px] text-ink-4">{t("credit.otherCurrency", { currency: x.currency })}</p>}
+      {!!x.unconverted?.length && <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.unconverted", { amounts: x.unconverted.map((u) => `${u.amount} ${u.currency}`).join(", ") })}</p>}
+      {!sameCurrency && <p className="m-0 text-[12px] text-ink-4">{t("credit.otherCurrency", { currency: x.base_currency })}</p>}
       {c.overLimit && <p className="m-0 text-[12px] text-ink-3">{t("credit.decide")}</p>}
     </section>
+    </div>
   );
 }

@@ -29,6 +29,8 @@ import {
   useSalesOrder,
   useSalesOrderVersions,
   useTransitionSalesOrder,
+  creditHeld,
+  salesOrderKeys,
   useUpdateSalesOrder,
 } from "@/lib/api/sales-orders";
 import { supplierName } from "@/lib/api/sales/directory";
@@ -100,6 +102,26 @@ export function SalesOrderScreen({ id }: { id: string }) {
   const runTransition = (to: SalesOrder["status"], reason?: string) =>
     transition.mutateAsync({ id, body: { to, reason: reason ?? null }, version: so?.version }).then(() => toast(t("pipeline.moved", { ref: so?.ref ?? "", status: tx(`status.${to}`) }), { tone: "ok" }));
 
+  // Confirming over the buyer's limit comes back as a credit hold (202 with a pending hold, or a 409): keep the
+  // dialog open and show the backend's live exposure for this buyer.
+  const [held, setHeld] = useState(false);
+  const showHold = () => {
+    setHeld(true);
+    void qc.invalidateQueries({ queryKey: salesOrderKeys.credit(so?.customer_id ?? "") });
+  };
+  const confirmOrder = () =>
+    transition
+      .mutateAsync({ id, body: { to: "confirmed", reason: null }, version: so?.version })
+      .then((res) => {
+        if (creditHeld(res)) return showHold();
+        toast(t("pipeline.moved", { ref: so?.ref ?? "", status: tx("status.confirmed") }), { tone: "ok" });
+        setDialog(null);
+      })
+      .catch((err) => {
+        if (isApiError(err, "conflict")) showHold();
+        toast(errorText(err), { tone: "block" });
+      });
+
   const issuePi = () =>
     issue.mutate(
       { body: null, version: so?.version },
@@ -115,7 +137,10 @@ export function SalesOrderScreen({ id }: { id: string }) {
       case "issue_pi":
         return { label: t("actions.issueProforma"), hidden: !access.canWrite, onClick: issuePi, disabledReason: issue.isPending ? t("common.loading") : actions.issuePi.allowed ? null : actions.issuePi.reason };
       case "confirm":
-        return { label: t("actions.confirmOrder"), hidden: !access.canWrite, onClick: () => setDialog("confirm"), disabledReason: actions.confirm.allowed ? null : actions.confirm.reason };
+        return { label: t("actions.confirmOrder"), hidden: !access.canWrite, onClick: () => {
+            setHeld(false);
+            setDialog("confirm");
+          }, disabledReason: actions.confirm.allowed ? null : actions.confirm.reason };
       case "create_purchase_orders":
         return { label: t("actions.createPurchaseOrders"), hidden: !access.canWrite || !access.canSeeCosts, onClick: () => setDialog("pos"), disabledReason: actions.createPurchaseOrders.allowed ? null : actions.createPurchaseOrders.reason };
       case "create_shipment":
@@ -368,11 +393,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                 <Button
                   variant="primary"
                   loading={transition.isPending}
-                  onClick={() =>
-                    void runTransition("confirmed")
-                      .then(() => setDialog(null))
-                      .catch((err) => toast(errorText(err), { tone: "block" }))
-                  }
+                  onClick={() => void confirmOrder()}
                 >
                   {t("actions.confirmOrder")}
                 </Button>
@@ -380,7 +401,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
             }
           >
             <DialogBody>
-              <CreditPanel partyId={so.customer_id} order={so} />
+              <CreditPanel partyId={so.customer_id} order={so} held={held} />
             </DialogBody>
           </Dialog>
         </>

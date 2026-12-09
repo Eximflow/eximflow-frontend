@@ -6,7 +6,7 @@
  *
  * Synchronous on purpose: the adapter (adapter.ts) adds latency and copies; tests call these directly.
  */
-import { apiErrorFrom, type Dependent, type Problem, type ValidationIssue } from "@/lib/api/core/errors";
+import { apiErrorFrom, type Problem, type ValidationIssue } from "@/lib/api/core/errors";
 import { createMockStore, mockPage } from "@/lib/api/core/mock";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { recordAuditMock } from "@/lib/api/audit";
@@ -18,8 +18,8 @@ import { comparePartiesByName, groupKeys, groupLabel, matchesQuery, PARTY_ISSUE_
 import { taxIdIssueText, unassessedTaxId, type TaxIdIssueCode } from "../logic/tax-ids";
 import { RULE_ISSUE_TEXT, validateRule } from "../logic/document-requirements";
 import { decided, sortFacts } from "../logic/memory";
-import { activeLimit, computeExposure, CREDIT_ISSUE_TEXT, limitStatus, today, validateCreditLimit } from "../logic/credit";
-import { mergedParty, mergeRefusal, MERGE_REFUSAL_TEXT } from "../logic/merge";
+import { activeLimit, computeExposure, CREDIT_ISSUE_TEXT, dayBefore, limitStatus, today, validateCreditLimit } from "../logic/credit";
+import { compareForMerge, conflictingTaxIds, mergedParty, mergeRefusal, MERGE_REFUSAL_TEXT } from "../logic/merge";
 import { SCREENING_ISSUE_TEXT, validateScreening } from "../logic/screening";
 import { sortContacts } from "../logic/contacts";
 import { EMPTY_FIGURES, partiesSeed, type AddressRecord, type BankRecord, type ContactRecord, type Figures, type PartiesSeed, type StoredParty } from "./fixtures";
@@ -39,6 +39,7 @@ import type {
   DocumentRequirementUpdate,
   DocumentRequirementWrite,
   LearnedFact,
+  MergeableField,
   Party,
   PartyBankAccount,
   PartyBankAccountCreate,
@@ -52,6 +53,9 @@ import type {
   PartyExposure,
   PartyFilters,
   PartyGroupBy,
+  MergeConflict,
+  MergeMove,
+  PartyMergePreview,
   PartyMergeRequest,
   PartyMergeResult,
   PartyPage,
@@ -778,7 +782,49 @@ function decide(factId: string, decision: "confirm" | "reject", note?: string | 
 export const confirmFact = (factId: string, note?: string | null) => decide(factId, "confirm", note);
 export const rejectFact = (factId: string, note?: string | null) => decide(factId, "reject", note);
 
-/* ---------------- P1: merge ---------------- */
+/* ---------------- merge ---------------- */
+
+/** What a merge of `partyId` (the duplicate) moves, counted the way the backend reports it. */
+function mergeMoves(partyId: string): MergeMove[] {
+  const moves: MergeMove[] = [
+    { table: "contacts", column: "party_id", label: "Contacts", count: db.contacts.filter((c) => c.party_id === partyId && !c.archived_at).length },
+    { table: "addresses", column: "party_id", label: "Addresses", count: db.addresses.filter((x) => x.party_id === partyId && !x.archived_at).length },
+    { table: "party_bank_accounts", column: "party_id", label: "Bank accounts", count: db.bank.list({ filter: (x) => x.party_id === partyId }).length },
+    { table: "party_document_requirements", column: "party_id", label: "Document rules", count: db.rules.list({ filter: (x) => x.party_id === partyId }).length },
+    { table: "party_credit_limits", column: "party_id", label: "Credit limits", count: db.credit.list({ filter: (x) => x.party_id === partyId }).length },
+    { table: "party_screenings", column: "party_id", label: "Screenings", count: db.screenings.filter((x) => x.party_id === partyId).length },
+    ...(db.dependents[partyId] ?? []).map((d) => ({ table: d.subject_type, column: "party_id", label: d.label, count: d.count })),
+  ];
+  return moves.filter((m) => m.count > 0);
+}
+
+const takenFields = (take: readonly string[] | undefined) => (take ?? []) as MergeableField[];
+
+export function previewMerge(partyId: string, intoPartyId: string, take?: readonly string[]): PartyMergePreview {
+  const duplicate = party(partyId);
+  if (!db.parties.has(intoPartyId)) notFound("Party");
+  const survivor = party(intoPartyId);
+  const refusal = mergeRefusal(duplicate, survivor, actingAs());
+  const picks = takenFields(take);
+  const bank = db.bank.list({ filter: (x) => x.party_id === partyId }).length;
+  const conflicts: MergeConflict[] = conflictingTaxIds(survivor, duplicate).map((type) => ({ code: "tax_id_conflict", message: `Both records have a ${type} number and they differ. Check which one is right.` }));
+  return {
+    source: readParty(duplicate),
+    target: readParty(survivor),
+    blockers: refusal ? [MERGE_REFUSAL_TEXT[refusal]] : [],
+    conflicts,
+    fields: compareForMerge(survivor, duplicate).map((r) => ({
+      field: r.field,
+      source: r.duplicate ?? null,
+      target: r.survivor ?? null,
+      taken_from: r.conflict || r.fillFromDuplicate ? (picks.includes(r.field) ? "source" : "target") : null,
+      result: picks.includes(r.field) ? (r.duplicate ?? null) : (r.survivor ?? null),
+      note: "",
+    })),
+    moves: mergeMoves(partyId),
+    bank_accounts_to_reverify: bank,
+  };
+}
 
 export function mergeParties(partyId: string, body: PartyMergeRequest, idempotencyKey?: string): PartyMergeResult {
   return idempotent(idempotencyKey, () => {
@@ -789,29 +835,26 @@ export function mergeParties(partyId: string, body: PartyMergeRequest, idempoten
     if (refusal === "no_permission") fail(403, "Forbidden", MERGE_REFUSAL_TEXT.no_permission, { permission: "master:write" });
     if (refusal) fail(409, "Conflict", MERGE_REFUSAL_TEXT[refusal], { code: refusal === "archived" ? "subject_archived" : "same_party" });
 
-    const merged = mergedParty(survivor, duplicate, body.take_from_duplicate ?? []);
+    const taken = Object.entries(body.fields ?? {}).filter(([, from]) => from === "source").map(([f]) => f as MergeableField);
+    const conflicts: MergeConflict[] = previewMerge(partyId, body.into_party_id, taken).conflicts;
+    const moves = mergeMoves(duplicate.id);
+    const merged = mergedParty(survivor, duplicate, taken);
     const patch = omit(merged, ["id", "version", "created_at", "updated_at", "archived_at"]);
     const saved = db.parties.update(survivor.id, patch);
 
     const survivorHasPrimary = db.contacts.some((c) => c.party_id === survivor.id && c.is_primary && !c.archived_at);
-    let contactsMoved = 0;
     db.contacts = db.contacts.map((c) => {
       if (c.party_id !== duplicate.id || c.archived_at) return c;
-      contactsMoved += 1;
       return { ...c, party_id: survivor.id, is_primary: survivorHasPrimary ? false : c.is_primary };
     });
-    let addressesMoved = 0;
     db.addresses = db.addresses.map((a) => {
       if (a.party_id !== duplicate.id || a.archived_at) return a;
-      addressesMoved += 1;
       const clash = db.addresses.some((x) => x.party_id === survivor.id && x.kind === a.kind && x.is_default && !x.archived_at);
       return { ...a, party_id: survivor.id, is_default: clash ? false : a.is_default };
     });
-    let banksMoved = 0;
     for (const b of db.bank.list().filter((x) => x.party_id === duplicate.id)) {
       const clash = db.bank.list().some((x) => x.party_id === survivor.id && x.currency === b.currency && x.is_default);
       db.bank.update(b.id, { party_id: survivor.id, is_default: clash ? false : b.is_default });
-      banksMoved += 1;
     }
     for (const r of db.rules.list({ filter: (x) => x.party_id === duplicate.id })) {
       const clash = db.rules.list({ filter: (x) => x.party_id === survivor.id && x.document_type_code === r.document_type_code }).length > 0;
@@ -820,10 +863,9 @@ export function mergeParties(partyId: string, body: PartyMergeRequest, idempoten
     }
     for (const f of db.facts.list({ filter: (x) => x.scope_id === duplicate.id })) db.facts.update(f.id, { scope_id: survivor.id });
     db.screenings = db.screenings.map((s) => (s.party_id === duplicate.id ? { ...s, party_id: survivor.id } : s));
-    for (const l of db.credit.list({ filter: (x) => x.party_id === duplicate.id })) db.credit.update(l.id, { party_id: survivor.id, status: "superseded" });
+    for (const l of db.credit.list({ filter: (x) => x.party_id === duplicate.id })) db.credit.update(l.id, { party_id: survivor.id, valid_to: l.valid_to && l.valid_to < today() ? l.valid_to : dayBefore(today()) });
 
-    const repointed: Dependent[] = db.dependents[duplicate.id] ?? [];
-    db.dependents[survivor.id] = [...(db.dependents[survivor.id] ?? []), ...repointed];
+    db.dependents[survivor.id] = [...(db.dependents[survivor.id] ?? []), ...(db.dependents[duplicate.id] ?? [])];
     db.dependents[duplicate.id] = [];
     const a = figures(survivor.id);
     const b = figures(duplicate.id);
@@ -843,7 +885,7 @@ export function mergeParties(partyId: string, body: PartyMergeRequest, idempoten
     db.figures[duplicate.id] = { ...EMPTY_FIGURES };
     db.parties.update(duplicate.id, { notes: [duplicate.notes, `Merged into ${survivor.legal_name}.`].filter(Boolean).join("\n") });
     db.parties.archive(duplicate.id);
-    return { party: readParty(saved), merged_party_id: duplicate.id, repointed, contacts_moved: contactsMoved, addresses_moved: addressesMoved, bank_accounts_moved: banksMoved };
+    return { merge_id: newId(), merged_at: now(), source_party_id: duplicate.id, target: readParty(saved), moves, conflicts };
   });
 }
 
@@ -866,15 +908,22 @@ export function recordScreening(partyId: string, body: PartyScreeningCreate, ide
   });
 }
 
-/* ---------------- P1: credit limits and exposure ---------------- */
+/* ---------------- credit limits and exposure ---------------- */
 
 function readLimit(l: PartyCreditLimit): PartyCreditLimit {
-  return { ...l, status: l.status === "superseded" ? "superseded" : limitStatus(l, today()) };
+  return { ...l, state: limitStatus(l, today()), source_label: SOURCE_LABEL[l.source] };
 }
 
-export function listCreditLimits(partyId: string): PartyCreditLimit[] {
+const SOURCE_LABEL: Record<PartyCreditLimit["source"], string> = { internal: "Set by us", credit_insurer: "Credit insurer" };
+
+export function listCreditLimits(partyId: string, includeArchived = false): PartyCreditLimit[] {
   party(partyId);
-  return db.credit.list({ filter: (l) => l.party_id === partyId, sort: (a, b) => b.valid_from.localeCompare(a.valid_from) }).map(readLimit);
+  return db.credit.list({ includeArchived, filter: (l) => l.party_id === partyId, sort: (a, b) => (b.valid_from ?? "").localeCompare(a.valid_from ?? "") }).map(readLimit);
+}
+
+function creditLimit(partyId: string, limitId: string): PartyCreditLimit {
+  if (!db.credit.has(limitId) || db.credit.get(limitId).party_id !== partyId) notFound("Credit limit");
+  return db.credit.get(limitId);
 }
 
 function syncPartyLimit(partyId: string) {
@@ -892,13 +941,15 @@ export function createCreditLimit(partyId: string, body: PartyCreditLimitCreate,
     const issues = validateCreditLimit(body);
     if (issues.length) invalid(issues.map((i) => ({ field: i.field, msg: CREDIT_ISSUE_TEXT[i.code], type: i.code })));
     const on = today();
-    if (body.valid_from <= on) {
-      for (const l of listCreditLimits(partyId).filter((x) => x.status === "active")) db.credit.update(l.id, { status: "superseded", valid_to: l.valid_to && l.valid_to < on ? l.valid_to : on });
+    const from = body.valid_from ?? on;
+    // A limit that starts now replaces the one in force: that one ends the day before.
+    if (from <= on) {
+      for (const l of listCreditLimits(partyId).filter((x) => x.state === "active")) db.credit.update(l.id, { valid_to: dayBefore(from) });
     }
     const t = now();
     const rec = db.credit.create({
-      id: newId(), party_id: partyId, amount: body.amount, currency: body.currency, source: body.source, provider: body.provider ?? null, policy_ref: body.policy_ref ?? null,
-      valid_from: body.valid_from, valid_to: body.valid_to ?? null, conditions: body.conditions ?? null, status: "active", version: 1, created_at: t, updated_at: t,
+      id: newId(), party_id: partyId, amount: String(body.amount), currency: body.currency, source: body.source ?? "internal", source_label: "", state: "active", insurer_name: body.insurer_name ?? null, policy_reference: body.policy_reference ?? null,
+      valid_from: from, valid_to: body.valid_to ?? null, conditions: body.conditions ?? null, archived_at: null, version: 1, created_at: t, updated_at: t,
     });
     syncPartyLimit(partyId);
     return readLimit(rec);
@@ -909,28 +960,38 @@ export function updateCreditLimit(partyId: string, limitId: string, body: PartyC
   need("finance:write", "Only finance or an owner can set credit limits.");
   needIfMatch(ifMatch);
   writableParty(partyId);
-  if (!db.credit.has(limitId) || db.credit.get(limitId).party_id !== partyId) notFound("Credit limit");
-  const current = db.credit.get(limitId);
-  if (current.status === "superseded") fail(409, "Conflict", "This limit was replaced by a newer one. Change the newer one.", { code: "superseded" });
-  const sent = Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)) as PartyCreditLimitUpdate;
-  const issues = validateCreditLimit({ ...current, ...sent });
+  const current = creditLimit(partyId, limitId);
+  // `undefined` leaves a field alone; `null` clears the optional ones, and means "unchanged" for amount and currency.
+  const sent = Object.fromEntries(Object.entries(body).filter(([k, v]) => v !== undefined && (v !== null || !["amount", "currency"].includes(k)))) as Partial<PartyCreditLimit>;
+  if (sent.amount !== undefined) sent.amount = String(sent.amount);
+  const issues = validateCreditLimit({ ...current, ...sent, } as PartyCreditLimitCreate);
   if (issues.length) invalid(issues.map((i) => ({ field: i.field, msg: CREDIT_ISSUE_TEXT[i.code], type: i.code })));
-  const saved = db.credit.update(limitId, sent as Partial<PartyCreditLimit>, ifMatch);
+  const saved = db.credit.update(limitId, sent, ifMatch);
   syncPartyLimit(partyId);
   return readLimit(saved);
+}
+
+export function archiveCreditLimit(partyId: string, limitId: string, ifMatch?: string): void {
+  need("finance:write", "Only finance or an owner can set credit limits.");
+  needIfMatch(ifMatch);
+  writableParty(partyId);
+  creditLimit(partyId, limitId);
+  db.credit.archive(limitId, ifMatch);
+  syncPartyLimit(partyId);
 }
 
 export function partyExposure(partyId: string): PartyExposure {
   const p = party(partyId);
   const f = figures(partyId);
-  const limit = activeLimit(listCreditLimits(partyId), today()) ?? (p.credit_limit_amount && p.credit_limit_currency ? { amount: p.credit_limit_amount, currency: p.credit_limit_currency } : null);
+  const active = listCreditLimits(partyId).filter((l) => l.state === "active");
+  const limits = active.length ? active : p.credit_limit_amount && p.credit_limit_currency ? [{ id: "", amount: p.credit_limit_amount, currency: p.credit_limit_currency, source: "internal" as const, valid_to: null }] : [];
   return computeExposure({
     partyId,
-    limit,
-    baseCurrency: p.default_currency ?? "USD",
-    openOrders: f.open_sales_order_value.map((t) => ({ amount: t.amount, currency: t.currency })),
-    receivables: f.receivables.map((t) => ({ amount: t.amount, currency: t.currency })),
-    overdue: f.receivables.map((t) => ({ amount: t.overdue_amount, currency: t.currency })),
+    limits,
+    baseCurrency: limits[0]?.currency ?? p.default_currency ?? "USD",
+    openOrders: f.open_sales_order_value,
+    unpaidInvoices: f.receivables,
+    asOf: today(),
   });
 }
 

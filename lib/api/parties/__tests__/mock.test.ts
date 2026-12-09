@@ -277,18 +277,24 @@ describe("learned facts", () => {
 });
 
 describe("P1: merge, screening, credit", () => {
-  it("merges the duplicate into the survivor, moving contacts, addresses and open work", async () => {
+  it("previews a merge (moves, conflicts, blockers) and then merges, moving contacts, addresses and open work", async () => {
     const dup = id("dup-rhein");
     const into = id("rhein-chemie");
     const before = await api.listContacts(into);
-    const r = await api.merge(dup, { into_party_id: into, take_from_duplicate: ["notes"] });
-    expect(r).toMatchObject({ merged_party_id: dup, contacts_moved: 1, addresses_moved: 1 });
-    expect(r.party.notes).toMatch(/duplicate/);
+    const preview = await api.mergePreview(dup, { intoPartyId: into, takeFromDuplicate: ["notes"] });
+    expect(preview.blockers).toEqual([]);
+    expect(preview.moves).toEqual(expect.arrayContaining([expect.objectContaining({ table: "contacts", count: 1 }), expect.objectContaining({ table: "addresses", count: 1 })]));
+    expect(preview.fields.find((f) => f.field === "notes")).toMatchObject({ taken_from: "source" });
+    expect((await api.mergePreview(into, { intoPartyId: into })).blockers).toHaveLength(1);
+    const r = await api.merge(dup, { into_party_id: into, fields: { notes: "source" }, reverify_bank_accounts: false });
+    expect(r).toMatchObject({ source_party_id: dup, target: { id: into } });
+    expect(r.moves).toEqual(preview.moves);
+    expect(r.target.notes).toMatch(/duplicate/);
     const after = await api.listContacts(into);
     expect(after).toHaveLength(before.length + 1);
     expect(after.filter((c) => c.is_primary)).toHaveLength(1);
     expect((await api.get(dup)).archived_at).not.toBeNull();
-    expect((await rejects(api.merge(into, { into_party_id: into }))).kind).toBe("conflict");
+    expect((await rejects(api.merge(into, { into_party_id: into, reverify_bank_accounts: false }))).kind).toBe("conflict");
   });
 
   it("records screenings with the reviewer; a match needs a note", async () => {
@@ -300,22 +306,28 @@ describe("P1: merge, screening, credit", () => {
     expect((await api.listScreenings(pid))[0].id).toBe(s.id);
   });
 
-  it("a new active limit supersedes the old one and drives exposure", async () => {
+  it("a new active limit replaces the old one and drives exposure; limits can be archived", async () => {
     const pid = id("savannah");
     const e0 = await api.exposure(pid);
-    expect(e0).toMatchObject({ currency: "USD", limit: { amount: "250000.00" }, exposure: { amount: "285700.00" }, status: "over" });
+    expect(e0).toMatchObject({ base_currency: "USD", total: "285700.00", status: "over_limit", headroom: "-35700.00" });
+    expect(e0.limits[0]).toMatchObject({ amount: "250000.00", utilisation_pct: "114.28" });
     setPartiesMockActor("demo_ops");
     expect((await rejects(api.createCreditLimit(pid, { amount: "1", currency: "USD", source: "internal", valid_from: "2026-01-01" }))).kind).toBe("forbidden");
     setPartiesMockActor(null);
     const today = new Date().toISOString().slice(0, 10);
     const l = await api.createCreditLimit(pid, { amount: "400000.00", currency: "USD", source: "internal", valid_from: today });
-    expect(l.status).toBe("active");
+    expect(l.state).toBe("active");
     const limits = await api.listCreditLimits(pid);
-    expect(limits.filter((x) => x.status === "active").map((x) => x.id)).toEqual([l.id]);
+    expect(limits.filter((x) => x.state === "active").map((x) => x.id)).toEqual([l.id]);
     expect((await api.get(pid)).credit_limit_amount).toBe("400000.00");
-    expect(await api.exposure(pid)).toMatchObject({ status: "ok", utilisation_pct: "71.43" });
+    expect(await api.exposure(pid)).toMatchObject({ status: "within_limit", binding_limit_id: l.id });
+    expect((await api.exposure(pid)).limits[0].utilisation_pct).toBe("71.43");
     const upd = await api.updateCreditLimit(pid, l.id, { amount: "300000.00" }, { ifMatch: etagFor(1) });
     expect(upd.version).toBe(2);
-    expect(await api.exposure(pid)).toMatchObject({ status: "near", utilisation_pct: "95.23", available: { amount: "14300.00" } });
+    expect(await api.exposure(pid)).toMatchObject({ status: "within_limit", headroom: "14300.00" });
+    await api.archiveCreditLimit(pid, l.id, { ifMatch: etagFor(2) });
+    expect((await api.listCreditLimits(pid)).map((x) => x.id)).not.toContain(l.id);
+    expect((await api.listCreditLimits(pid, { includeArchived: true })).find((x) => x.id === l.id)?.archived_at).toBeTruthy();
   });
+
 });

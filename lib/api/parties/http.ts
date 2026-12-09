@@ -1,6 +1,6 @@
 /**
  * The parties http adapter: the typed client (`api`, paths and types from openapi.json) for everything the
- * backend publishes; `request()` with hand-written types for the P1 endpoints marked `// MOCK:`.
+ * backend publishes; `request()` only for the screenings still marked `// MOCK:`.
  */
 import { api } from "@/lib/api/core/typed";
 import { request } from "@/lib/api/core/http";
@@ -66,18 +66,20 @@ export const httpPartiesApi: PartiesApi = {
   confirmFact: (factId, note) => api.post("/memory/{memory_id}/confirm", { path: { memory_id: factId }, body: note ? { note } : null }),
   rejectFact: (factId, note) => api.post("/memory/{memory_id}/reject", { path: { memory_id: factId }, body: note ? { note } : null }),
 
-  // MOCK: POST /parties/{party_id}/merge not in openapi.json
-  merge: (partyId, body, opts = {}) => request(`/parties/${enc(partyId)}/merge`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
+  mergePreview: (partyId, params, opts = {}) =>
+    api.get("/parties/{party_id}/merge-preview", { path: { party_id: partyId }, query: { into_party_id: params.intoPartyId, take_from_duplicate: params.takeFromDuplicate?.length ? params.takeFromDuplicate : undefined }, signal: opts.signal }),
+  merge: (partyId, body, opts = {}) => api.post("/parties/{party_id}/merge", { path: { party_id: partyId }, body, idempotencyKey: opts.idempotencyKey }),
   // MOCK: GET /parties/{party_id}/screenings not in openapi.json
   listScreenings: (partyId, opts = {}) => request(`/parties/${enc(partyId)}/screenings`, { signal: opts.signal }),
   // MOCK: POST /parties/{party_id}/screenings not in openapi.json
   recordScreening: (partyId, body, opts = {}) => request(`/parties/${enc(partyId)}/screenings`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: GET /parties/{party_id}/credit-limits not in openapi.json
-  listCreditLimits: (partyId, opts = {}) => request(`/parties/${enc(partyId)}/credit-limits`, { signal: opts.signal }),
-  // MOCK: POST /parties/{party_id}/credit-limits not in openapi.json
-  createCreditLimit: (partyId, body, opts = {}) => request(`/parties/${enc(partyId)}/credit-limits`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: PATCH /parties/{party_id}/credit-limits/{credit_limit_id} not in openapi.json
-  updateCreditLimit: (partyId, limitId, body, opts) => request(`/parties/${enc(partyId)}/credit-limits/${enc(limitId)}`, { method: "PATCH", body, ifMatch: opts.ifMatch }),
-  // MOCK: GET /parties/{party_id}/exposure not in openapi.json
-  exposure: (partyId, opts = {}) => request(`/parties/${enc(partyId)}/exposure`, { signal: opts.signal }),
+
+  listCreditLimits: (partyId, opts = {}) => api.get("/parties/{party_id}/credit-limits", { path: { party_id: partyId }, query: { include_archived: opts.includeArchived }, signal: opts.signal }),
+  createCreditLimit: (partyId, body, opts = {}) => api.post("/parties/{party_id}/credit-limits", { path: { party_id: partyId }, body, idempotencyKey: opts.idempotencyKey }),
+  updateCreditLimit: (partyId, limitId, body, opts) =>
+    api.patch("/parties/{party_id}/credit-limits/{credit_limit_id}", { path: { party_id: partyId, credit_limit_id: limitId }, body, ifMatch: opts.ifMatch }),
+  archiveCreditLimit: async (partyId, limitId, opts) => {
+    await api.delete("/parties/{party_id}/credit-limits/{credit_limit_id}", { path: { party_id: partyId, credit_limit_id: limitId }, ifMatch: opts.ifMatch });
+  },
+  exposure: (partyId, opts = {}) => api.get("/parties/{party_id}/exposure", { path: { party_id: partyId }, signal: opts.signal }),
 };

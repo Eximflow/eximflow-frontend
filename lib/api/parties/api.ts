@@ -32,6 +32,7 @@ import type {
   PartyExposure,
   PartyFilters,
   PartyGroupBy,
+  PartyMergePreview,
   PartyMergeRequest,
   PartyMergeResult,
   PartyPage,
@@ -112,19 +113,27 @@ export interface PartiesApi {
   /** reject_memory: POST /memory/{memory_id}/reject. */
   rejectFact(factId: string, note?: string | null): Promise<LearnedFact>;
 
-  /* P1 — MOCK: not in openapi.json yet */
-  /** MOCK: POST /parties/{party_id}/merge (PTY-09). */
+  /* merge (PTY-09) */
+  /** preview_party_merge: GET /parties/{party_id}/merge-preview (`partyId` is the duplicate). */
+  mergePreview(partyId: string, params: { intoPartyId: string; takeFromDuplicate?: string[] }, opts?: { signal?: AbortSignal }): Promise<PartyMergePreview>;
+  /** merge_party: POST /parties/{party_id}/merge. */
   merge(partyId: string, body: PartyMergeRequest, opts?: WriteOpts): Promise<PartyMergeResult>;
+
+  /* screenings (PTY-10) — MOCK: not in openapi.json yet */
   /** MOCK: GET /parties/{party_id}/screenings (PTY-10). */
   listScreenings(partyId: string, opts?: { signal?: AbortSignal }): Promise<PartyScreening[]>;
   /** MOCK: POST /parties/{party_id}/screenings. */
   recordScreening(partyId: string, body: PartyScreeningCreate, opts?: WriteOpts): Promise<PartyScreening>;
-  /** MOCK: GET /parties/{party_id}/credit-limits (PTY-11). */
-  listCreditLimits(partyId: string, opts?: { signal?: AbortSignal }): Promise<PartyCreditLimit[]>;
-  /** MOCK: POST /parties/{party_id}/credit-limits. */
+
+  /* credit limits and exposure (PTY-11, PTY-03e, SO-08) */
+  /** list_credit_limits: GET /parties/{party_id}/credit-limits. */
+  listCreditLimits(partyId: string, opts?: { includeArchived?: boolean; signal?: AbortSignal }): Promise<PartyCreditLimit[]>;
+  /** create_credit_limit: POST /parties/{party_id}/credit-limits. */
   createCreditLimit(partyId: string, body: PartyCreditLimitCreate, opts?: WriteOpts): Promise<PartyCreditLimit>;
-  /** MOCK: PATCH /parties/{party_id}/credit-limits/{credit_limit_id}. */
+  /** update_credit_limit: PATCH /parties/{party_id}/credit-limits/{credit_limit_id} (If-Match). */
   updateCreditLimit(partyId: string, limitId: string, body: PartyCreditLimitUpdate, opts: WriteOpts): Promise<PartyCreditLimit>;
-  /** MOCK: GET /parties/{party_id}/exposure (PTY-03e, SO-08). */
+  /** delete_credit_limit: DELETE …/{credit_limit_id} (If-Match); archives the limit. */
+  archiveCreditLimit(partyId: string, limitId: string, opts: WriteOpts): Promise<void>;
+  /** get_exposure: GET /parties/{party_id}/exposure. */
   exposure(partyId: string, opts?: { signal?: AbortSignal }): Promise<PartyExposure>;
 }

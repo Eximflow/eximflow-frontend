@@ -123,4 +123,11 @@ describe("SO-08 credit panel", () => {
     expect(await screen.findByText("Credit check")).toBeInTheDocument();
     expect(screen.getByText("Over the buyer's credit limit")).toBeInTheDocument();
   });
+
+  it("after a credit hold it says why and shows the buyer's live exposure numbers", async () => {
+    renderWithProviders(<CreditPanel held partyId="c0000000-0000-4000-8000-000000000004" order={{ id: "", total_amount: "500000.00", currency: "USD" }} />);
+    expect(await screen.findByText("Held for credit approval")).toBeInTheDocument();
+    const x = await salesOrdersApi.creditExposure("c0000000-0000-4000-8000-000000000004");
+    expect(screen.getByTestId("credit-panel").textContent).toContain(Number(x.total).toLocaleString("en-US", { minimumFractionDigits: 2 }));
+  });
 });

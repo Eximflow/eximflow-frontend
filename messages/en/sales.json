@@ -279,7 +279,10 @@
     "decide": "Confirming is your call; owners approve orders over the limit.",
     "otherCurrency": "The buyer's limit is in {currency}; this order isn't added to it.",
     "overdue": "{amount} overdue",
-    "used": "{pct}% of the limit used"
+    "used": "{pct}% of the limit used",
+    "unconverted": "{amounts} not counted: no exchange rate.",
+    "heldTitle": "Held for credit approval",
+    "heldBody": "This order is over the buyer's credit limit, so it wasn't confirmed. The figures below are the buyer's live exposure; a credit approval confirms it."
   },
   "lostReasons": {
     "price": "Price too high",

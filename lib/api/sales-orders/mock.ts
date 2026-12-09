@@ -696,20 +696,26 @@ function creditExposure(partyId: string): CreditExposure {
   const digits = digitsOf(c.currency);
   const inCur = (amount: string, cur: string) => (cur === c.currency ? dec(amount) : dec(amount).mul(USD_PER[cur] ?? "1").div(USD_PER[c.currency] ?? "1")).round(digits);
   const ordersAmount = sum(open.map((s) => inCur(s.total_amount as string, s.currency)));
-  const exposure = ordersAmount;
   const limit = c.credit_limit ? dec(c.credit_limit) : null;
+  const headroom = limit ? limit.sub(ordersAmount) : null;
+  const status = !limit ? "no_limit" : ordersAmount.gt(limit) ? "over_limit" : "within_limit";
   return {
     party_id: partyId,
-    currency: c.currency,
-    limit: limit ? limit.toFixed(digits) : null,
-    open_orders_amount: ordersAmount.toFixed(digits),
-    open_invoices_amount: Dec.ZERO.toFixed(digits),
-    overdue_amount: Dec.ZERO.toFixed(digits),
-    exposure: exposure.toFixed(digits),
-    available: limit ? limit.sub(exposure).toFixed(digits) : null,
-    over_limit: limit ? exposure.gt(limit) : false,
-    orders: open.map((s) => ({ id: s.id, ref: s.ref, status: s.status, amount: s.total_amount as string, currency: s.currency })),
-    as_of: nowIso(),
+    as_of: nowIso().slice(0, 10),
+    base_currency: c.currency,
+    binding_limit_id: limit ? `limit-${partyId}` : null,
+    headroom: headroom ? headroom.toFixed(digits) : null,
+    limits: limit
+      ? [{ id: `limit-${partyId}`, amount: limit.toFixed(digits), currency: c.currency, base_amount: limit.toFixed(digits), headroom: (headroom as Dec).toFixed(digits), utilisation_pct: limit.isPositive() ? ordersAmount.div(limit).mul(100).round(2).toString() : null, source: "internal", valid_to: null }]
+      : [],
+    open_orders: open.length ? [{ amount: ordersAmount.toFixed(digits), currency: c.currency, count: open.length, base_amount: ordersAmount.toFixed(digits) }] : [],
+    shipped_not_invoiced: [],
+    unpaid_invoices: [],
+    unconverted: [],
+    unvalued_shipments: [],
+    total: ordersAmount.toFixed(digits),
+    status,
+    status_label: status === "no_limit" ? "No credit limit set" : status === "over_limit" ? "Over the limit" : "Within the limit",
   };
 }
 
