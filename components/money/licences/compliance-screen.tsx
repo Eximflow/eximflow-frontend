@@ -124,7 +124,10 @@ function Item({ item: i, today }: { item: ComplianceItem; today: string }) {
       <Link href={i.href} className="flex items-center justify-between gap-3 px-4 py-3 text-ink transition-colors hover:bg-subtle max-md:min-h-14">
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className="truncate text-[13.5px] font-medium">{i.title}</span>
-          <span className="text-[12px] text-ink-4">{t(`compliance.kind.${i.kind}`)}</span>
+          <span className="flex items-center gap-1.5 text-[12px] text-ink-4">
+            {t(`compliance.kind.${i.kind}`)}
+            <span className="mono rounded bg-canvas px-1.5 py-px text-[10.5px] uppercase text-ink-3">{i.pack_code}</span>
+          </span>
         </span>
         <span className="flex shrink-0 flex-col items-end gap-0.5">
           <span className="text-[13px] tabular-nums">{formatDate(i.due_on, { day: "numeric", month: "short", year: "numeric" })}</span>

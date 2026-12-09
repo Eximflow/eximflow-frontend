@@ -1,6 +1,6 @@
 /**
  * Incentives (INC-01…03), licences (LIC-01…03) and the compliance calendar (CMP-01). Claims are in openapi.json;
- * scrips, licences and the calendar are P1 (`// MOCK:` in http.ts) and typed here in the backend's style.
+ * scrips and licences are P1 (`// MOCK:` in http.ts) and typed here in the backend's style.
  * Programmes, licence schemes and calendar kinds come from the country pack.
  */
 import type { QueryOf, Schema } from "@/lib/api/core/typed";
@@ -152,28 +152,11 @@ export interface LicenceLinkCreate {
   value: string;
 }
 
-// ---------------------------------------------------------------- CMP-01 compliance calendar (P1) `// MOCK: GET /compliance/calendar`
+// ---------------------------------------------------------------- CMP-01 compliance calendar (`list_compliance_calendar`)
 
-export type ComplianceKind = "registration_renewal" | "licence_expiry" | "eo_due" | "realisation_deadline" | "scrip_expiry" | "claim_deadline" | "certificate_expiry";
-
-export interface ComplianceItem {
-  id: string;
-  kind: ComplianceKind;
-  kind_label: string;
-  title: string;
-  due_on: string;
-  subject_type: string;
-  subject_id: string;
-  href: string;
-  pack_code: string;
-  done: boolean;
-}
-
-export interface ComplianceQuery {
-  from?: string | null;
-  to?: string | null;
-  kind?: ComplianceKind[] | null;
-}
+export type ComplianceItem = Schema<"ComplianceItem">;
+export type ComplianceKind = Schema<"ComplianceKind">;
+export type ComplianceQuery = QueryOf<"/compliance/calendar">;
 
 export interface WriteOptions {
   idempotencyKey?: string;
@@ -193,5 +176,5 @@ export interface IncentivesApi {
   licence(id: string): Promise<Licence>;
   createLicence(body: LicenceCreate, opts?: WriteOptions): Promise<Licence>;
   linkLicence(id: string, body: LicenceLinkCreate, version: number): Promise<Licence>;
-  calendar(query?: ComplianceQuery): Promise<{ items: ComplianceItem[] }>;
+  calendar(query?: ComplianceQuery): Promise<Schema<"ComplianceCalendar">>;
 }
