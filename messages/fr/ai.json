@@ -490,6 +490,20 @@
       "rejected": "Rejeté",
       "done": "Terminé",
       "dismiss": "Ignorer"
+    },
+    "reportWrong": {
+      "action": "C'était une erreur",
+      "title": "Signaler une erreur",
+      "whatWasWrong": "Qu'est-ce qui n'allait pas ?",
+      "required": "Choisissez ce qui n'allait pas.",
+      "noteLabel": "Autre chose à nous dire ? (facultatif)",
+      "noteHint": "Votre note est transmise aux personnes qui ajustent cette automatisation.",
+      "noteTooLong": "2 000 caractères maximum.",
+      "confirm": "Signaler l'erreur",
+      "criticalTitle": "L'automatisation passera en « Toujours demander »",
+      "criticalBody": "Un mauvais destinataire, dossier, fait ou une mauvaise langue est une erreur grave : les actions similaires demanderont l'accord d'une personne tant que quelqu'un ne le rétablit pas.",
+      "demotedToast": "{automation} : « {action} » demandera désormais toujours avant d'envoyer",
+      "reported": "Merci, signalé comme erreur."
     }
   },
   "runs": {
@@ -747,7 +761,8 @@
       "save": "Enregistrer les limites",
       "saved": "Limites enregistrées.",
       "conflict": "Quelqu’un a modifié ces limites après leur ouverture. Les dernières valeurs sont affichées ; refaites votre modification."
-    }
+    },
+    "demotedScan": "le contrôle de sécurité a bloqué un message"
   },
   "memory": {
     "title": "Faits appris",
