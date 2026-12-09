@@ -568,12 +568,11 @@
     "yes": "Autorisé",
     "no": "Non autorisé",
     "customTitle": "Rôles personnalisés",
-    "customMeta": "Partez d’un rôle, ajustez les autorisations et masquez les champs sensibles",
+    "customMeta": "Choisissez les autorisations et masquez les champs sensibles. Personne ne peut donner à un rôle plus qu’il n’a.",
     "customEmpty": "Aucun rôle personnalisé pour l’instant. Les sept rôles ci-dessus conviennent à la plupart des équipes.",
-    "basedOn": "Basé sur {role}",
     "hides": "Masque {what}",
     "permCount": "{count} autorisations",
-    "drawerBody": "Un rôle personnalisé part d’un rôle fixe. Les personnes qui le détiennent agissent avec exactement les autorisations que vous cochez.",
+    "drawerBody": "Les personnes qui détiennent un rôle personnalisé agissent avec exactement les autorisations que vous cochez. Leur rôle fixe détermine toujours leur limite d’approbation.",
     "fields": {
       "name": "Nom du rôle",
       "description": "À quoi il sert",
@@ -586,19 +585,20 @@
     },
     "help": {
       "basedOn": "Choisit les autorisations de départ ; modifiez-les ci-dessous.",
-      "ownerOnly": "L’export ou la suppression de l’espace de travail restent réservés aux propriétaires."
+      "ownerOnly": "L’export ou la suppression de l’espace de travail restent réservés aux propriétaires.",
+      "notYours": "Vous ne pouvez donner que des autorisations que vous détenez vous-même."
     },
     "hidden": {
-      "costs": "coûts fournisseurs",
-      "margins": "marges",
-      "supplier_identity": "noms des fournisseurs",
-      "bank_details": "coordonnées bancaires"
+      "cost": "coûts fournisseurs",
+      "margin": "marges",
+      "supplier": "noms des fournisseurs",
+      "bank": "coordonnées bancaires"
     },
     "hiddenHelp": {
-      "costs": "Les prix d’achat et le coût rendu apparaissent masqués.",
-      "margins": "Les marges et chiffres de bénéfice apparaissent masqués.",
-      "supplier_identity": "Les noms des fournisseurs sont remplacés par un code.",
-      "bank_details": "Les numéros bancaires restent masqués."
+      "cost": "Les prix d’achat et le coût rendu apparaissent masqués.",
+      "margin": "Les marges et chiffres de bénéfice apparaissent masqués.",
+      "supplier": "Les noms des fournisseurs apparaissent masqués.",
+      "bank": "Les numéros bancaires complets restent masqués."
     },
     "errors": {
       "name": "Donnez un nom au rôle."
@@ -606,7 +606,44 @@
     "archiveTitle": "Archiver {name} ?",
     "archiveConfirm": "Archiver le rôle",
     "archiveBody": "Personne ne détient ce rôle. Il pourra être restauré plus tard.",
-    "archiveInUse": "{count, plural, one {# personne détient} other {# personnes détiennent}} ce rôle. Attribuez-leur d’abord un autre rôle."
+    "archiveInUse": "{count, plural, one {# personne détient} other {# personnes détiennent}} ce rôle. Attribuez-leur d’abord un autre rôle.",
+    "fixedTitle": "Rôles fixes",
+    "fixedReadOnly": "Les rôles fixes sont fournis par EximFlow et ne peuvent pas être modifiés. Créez un rôle personnalisé pour en ajuster un.",
+    "kind": {
+      "fixed": "Fixe",
+      "custom": "Personnalisé"
+    },
+    "hidesSome": "Masque {what} à certains endroits",
+    "wider": "Ce rôle a des accès que vous n’avez pas : seule une personne disposant de ces accès peut le modifier.",
+    "permGroupOther": "Filtrage des sanctions et autres",
+    "fieldClass": {
+      "cost": "Masquer les coûts fournisseurs",
+      "margin": "Masquer les marges",
+      "supplier": "Masquer les noms des fournisseurs",
+      "bank": "Masquer les coordonnées bancaires complètes"
+    },
+    "hiddenYours": "Également masqué pour vous, donc il reste masqué sur les rôles que vous créez.",
+    "hiddenOnly": "Masquer seulement sur certains enregistrements",
+    "hiddenSome": "{count, plural, one {Masqué sur # type d’enregistrement} other {Masqué sur # types d’enregistrement}}",
+    "resource": {
+      "quotation": "Devis",
+      "sales_order": "Commandes clients",
+      "purchase_order": "Bons de commande",
+      "cost_sheet": "Fiches de coûts",
+      "freight": "Devis de fret et coût rendu",
+      "customs_job": "Dossiers du commissionnaire en douane",
+      "document": "Documents",
+      "approval": "Approbations",
+      "bank_account": "Comptes bancaires",
+      "vendor_bill": "Factures fournisseurs",
+      "outgoing_payment": "Paiements aux fournisseurs",
+      "stock": "Lots et réceptions de marchandises",
+      "sample": "Demandes d’échantillons",
+      "product_supplier": "Fournisseurs agréés des produits"
+    },
+    "archiveBlocked": "{count, plural, one {# personne détient encore} other {# personnes détiennent encore}} ce rôle.",
+    "pickerFixed": "Rôles fixes",
+    "pickerCustom": "Rôles personnalisés"
   },
   "limits": {
     "intro": "Ce que chaque rôle peut engager seul. Au-delà du plafond, le travail part chez quelqu’un qui peut l’approuver. Le plafond personnel d’une personne remplace celui de son rôle.",
