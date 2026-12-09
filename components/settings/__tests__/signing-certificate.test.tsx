@@ -6,10 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui/toast";
 import { makeQueryClient } from "@/lib/api/core/query-client";
 import { setApiMode } from "@/lib/api/core";
-import { MOCK_WRONG_PASSWORD, resetSigningMock } from "@/lib/api/signing";
+import { MOCK_WRONG_PASSWORD, resetSigningMock, setMockSigningCertificate } from "@/lib/api/signing";
 import { tenantFixture } from "@/lib/api/workspace/fixtures";
 import { setCurrentDemo } from "@/lib/auth/demo";
-import { SigningCertificateSection } from "../company/signing-certificate";
+import { SigningCertificateSection, SigningCertificateSummary } from "../company/signing-certificate";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/settings/company", useSearchParams: () => new URLSearchParams() }));
 
@@ -142,5 +142,39 @@ describe("signing certificate (E08, SET-02 signatories)", () => {
       for (const spy of [...consoleSpies, setItem]) expect(JSON.stringify(spy.mock.calls)).not.toContain(secret);
     }
     expect(document.body.innerHTML).not.toContain(SECRET);
+  });
+
+  it("ac1_summary_read_only_in_company_list (holder, valid until in UTC, status)", async () => {
+    setCurrentDemo("demo_viewer");
+    setMockSigningCertificate(WITHOUT_CERT.id, {
+      signatory_id: WITHOUT_CERT.id,
+      subject: "CN=Priya Nair, O=Meridian Exports Private Limited, C=IN",
+      issuer: "CN=Synthetic CA",
+      serial: "AB12",
+      not_before: "2026-01-01T00:30:00Z",
+      // Late on 30 Nov in UTC: still 30 Nov when shown, whatever the viewer's zone.
+      not_after: "2027-11-30T23:30:00Z",
+      fingerprint_sha256: "ab".repeat(32),
+      uploaded_at: "2026-01-02T00:00:00Z",
+      expired: false,
+    });
+    client = makeQueryClient();
+    const Wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={client}>
+        <ToastProvider>{children}</ToastProvider>
+      </QueryClientProvider>
+    );
+    const view = render(
+      <>
+        <SigningCertificateSummary signatoryId={WITHOUT_CERT.id} />
+        <SigningCertificateSummary signatoryId={"00000003-0000-4000-8000-000000000098"} />
+      </>,
+      { wrapper: Wrapper },
+    );
+    const line = await screen.findByTestId("signing-certificate-summary");
+    expect(line.textContent).toMatch(/Signing certificate: Priya Nair · valid until 30 Nov 2027/);
+    expect(within(line).getByText("Valid")).toBeTruthy();
+    expect(await screen.findByText("No signing certificate")).toBeTruthy();
+    expect(view.container.querySelector("button")).toBeNull();
   });
 });

@@ -263,7 +263,7 @@ function Viewer({ doc }: { doc: DocumentDetail }) {
             ) : (
               docDiscrepancies.map((d) => <DiscrepancyCard key={d.id} d={d} issuerPartyId={doc.issuer_party_id} />)
             )}
-            {(doc.locked_at || doc.signed) && <SignaturesPanel documentId={doc.id} className="mt-2 border-t border-line-soft pt-3" />}
+            {(doc.mime_type === "application/pdf" || doc.signed) && <SignaturesPanel documentId={doc.id} className="mt-2 border-t border-line-soft pt-3" />}
           </div>
         )}
         {tab === "versions" && <VersionHistory documentId={doc.id} onOpenVersion={(v) => router.push(`/documents/${v}`)} />}

@@ -9,7 +9,8 @@ import { tenantFixture } from "@/lib/api/workspace/fixtures";
 import { setCurrentDemo, type DemoSubject } from "@/lib/auth/demo";
 import { FinalizeDialog } from "../lifecycle-dialogs";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/documents/d1", useSearchParams: () => new URLSearchParams() }));
+const push = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push, replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/documents/d1", useSearchParams: () => new URLSearchParams() }));
 
 const [ASHA, PRIYA] = tenantFixture().signatories!;
 const DOC = { id: "doc-ci-1", version: 1, shipment_id: null, sales_order_id: null, purchase_order_id: null, quotation_id: null, source: "generated", doc_number: "CI-0409" } as const;
@@ -51,6 +52,7 @@ beforeEach(() => {
   resetSigningMock();
 });
 afterEach(() => {
+  push.mockReset();
   setCurrentDemo(null);
   setApiMode(null);
   vi.restoreAllMocks();
@@ -122,5 +124,31 @@ describe("finalise: sign digitally (DOC-06)", () => {
       fireEvent.click(screen.getByRole("button", { name: /Finalise|Finalize/ }));
     });
     expect(await screen.findByText("This signatory has no signing certificate.")).toBeTruthy();
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("opens the signed version (a new document) after signing, and leaves the old detail cache alone", async () => {
+    const onDone = vi.fn();
+    const onClose = vi.fn();
+    vi.spyOn(signingApi, "finalizeSigned").mockResolvedValueOnce({ document: { id: "doc-ci-2", version: 2, shipment_id: null, signed: true } as never, closed_approval_ids: [] });
+    setCurrentDemo("demo_owner");
+    render(
+      <Providers>
+        <FinalizeDialog doc={DOC as never} title="Commercial invoice" guard={{ ok: true }} onClose={onClose} onDone={onDone} />
+      </Providers>,
+    );
+    const box = await waitFor(() => {
+      const el = option(ASHA.name);
+      expect(el).not.toBeNull();
+      return el!;
+    });
+    fireEvent.click(box);
+    expect((screen.getByLabelText(/Reason/) as HTMLInputElement).maxLength).toBe(120);
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /Finalise|Finalize/ }));
+    });
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/documents/doc-ci-2"));
+    expect(onDone).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalled();
   });
 });

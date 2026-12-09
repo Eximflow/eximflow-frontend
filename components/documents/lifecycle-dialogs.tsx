@@ -20,6 +20,7 @@ type Doc = Pick<DocumentRead, "id" | "version" | "shipment_id" | "sales_order_id
 
 export function FinalizeDialog({ doc, title, guard, onClose, onDone, onShowFindings }: { doc: Doc; title: string; guard: Guard; onClose: () => void; onDone?: () => void; onShowFindings?: () => void }) {
   const t = useDocT();
+  const router = useRouter();
   const toast = useToast();
   const errorText = useErrorCopy();
   const finalize = useFinalizeDocument(doc.id);
@@ -44,7 +45,9 @@ export function FinalizeDialog({ doc, title, guard, onClose, onDone, onShowFindi
     try {
       const res = signing ? await finalizeSigned.mutateAsync({ signatory_id: signer.id, reason: reason.trim() || null }) : await finalize.mutateAsync();
       toast(signing ? t("signatures.sign.done", { title }) : t("finalize.done", { title }), { tone: "ok", description: res.closed_approval_ids?.length ? t("finalize.closedApprovals", { count: res.closed_approval_ids.length }) : undefined });
-      onDone?.();
+      // Signing makes the next version (a new document): open it instead of the caller's next step.
+      if (signing && res.document.id !== doc.id) router.push(`/documents/${res.document.id}`);
+      else onDone?.();
       onClose();
     } catch (e) {
       const rules = isApiError(e) ? ((e.problem.details?.blocking_rules as string[] | undefined) ?? []) : [];
@@ -117,7 +120,7 @@ export function FinalizeDialog({ doc, title, guard, onClose, onDone, onShowFindi
                     disabled={pending}
                   />
                 )}
-                <TextInput label={t("signatures.sign.reason")} value={reason} onChange={setReason} placeholder={t("signatures.sign.reasonPlaceholder")} maxLength={200} optional disabled={pending} />
+                <TextInput label={t("signatures.sign.reason")} value={reason} onChange={setReason} placeholder={t("signatures.sign.reasonPlaceholder")} maxLength={120} optional disabled={pending} />
               </div>
             )}
           </div>

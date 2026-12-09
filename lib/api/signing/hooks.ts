@@ -8,7 +8,6 @@ import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/rea
 import { useCallback, useMemo, useState } from "react";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { documentsKeys } from "@/lib/api/documents/keys";
-import type { DocumentDetail } from "@/lib/api/documents/types";
 import { useMe } from "@/lib/api/me";
 import { useMembers } from "@/lib/api/members/hooks";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
@@ -104,7 +103,7 @@ export function useSignableSignatories(options: { enabled?: boolean } = {}) {
   return { list, preferred };
 }
 
-/** DOC-06 finalise and sign: lock the document and sign the finalised PDF as the signatory. */
+/** DOC-06 finalise and sign: lock the document and sign the finalised PDF as the signatory; answers the new (signed) version. */
 export function useFinalizeAndSign(documentId: string) {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();
@@ -112,9 +111,11 @@ export function useFinalizeAndSign(documentId: string) {
     mutationFn: (sign: SignRequest) => signingApi.finalizeSigned(documentId, sign, { idempotencyKey: idem.key() }),
     onSuccess: (res) => {
       idem.reset();
-      qc.setQueryData<DocumentDetail>(documentsKeys.detail(documentId), (d) => (d ? { ...d, ...res.document } : d));
+      // The signed file is the next version (a new document id): the finalised one stays as it was on the server,
+      // so neither cache entry is overwritten with the other's data; both refetch.
       const keys: (readonly unknown[])[] = [
         documentsKeys.detail(documentId),
+        documentsKeys.detail(res.document.id),
         documentsKeys.lists(),
         documentsKeys.generated.all,
         documentsKeys.approvals,

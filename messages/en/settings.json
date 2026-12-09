@@ -1781,6 +1781,8 @@
       "not_signatory": "Only this signatory or an owner can sign as them.",
       "sign_requires_final": "Only a finalised document can be signed.",
       "no_certificate": "This signatory has no signing certificate."
-    }
+    },
+    "summary": "Signing certificate: {holder} · valid until {date}",
+    "unavailable": "Signing certificate unavailable"
   }
 }

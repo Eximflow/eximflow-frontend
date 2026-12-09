@@ -27,6 +27,7 @@ import { countryName } from "@/components/ui/display";
 import { formatDate } from "@/lib/format";
 import { zoneOptions, fieldError, flattenErrors, Panel, PanelHead, QueryGate, ReadOnlyNote, SettingsPage, str, useHas, useRun, useSettingsT, StatusLabel } from "../kit";
 import { SignatoriesDrawer } from "./signatories";
+import { SigningCertificateSummary } from "./signing-certificate";
 
 type Drawer = "identity" | "address" | "money" | "signatories" | null;
 const TRADE_ROLES: TradeRole[] = ["exporter", "importer", "trader"];
@@ -290,6 +291,9 @@ function CompanyBody({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
                   <div className="text-[12.5px] text-ink-4">
                     {s.designation}
                     {memberName(s.membership_id) ? ` · ${t("company.linkedTo", { name: memberName(s.membership_id)! })}` : ""}
+                  </div>
+                  <div className="mt-1">
+                    <SigningCertificateSummary signatoryId={s.id} />
                   </div>
                 </div>
                 <div className="flex items-center gap-2">

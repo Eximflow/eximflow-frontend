@@ -1,13 +1,16 @@
 /**
  * Mock signing: certificates per signatory and signatures per document, synthetic and relative to now. Behaves like
  * the API: a wrong password or unreadable file is 422 `certificate_invalid`, an expired one 422
- * `certificate_expired`, signing without a certificate 409 `no_certificate`. The password is checked and dropped,
- * never kept. Registered behind the generic typed operations too, so `callOp` gets the same data.
+ * `certificate_expired`, signing without a certificate 404 `no_certificate`, signing as someone else's signatory
+ * (not an owner) 403 `not_signatory`. A signed finalise answers the NEXT version (a new document id, `signed: true`),
+ * like the API. The password is checked and dropped, never kept. Registered behind the generic typed operations too, so `callOp` gets the same data.
  */
 import { DAY, fromNow, mockError, mockResponse } from "@/lib/api/core/mock";
 import { defineMockOp } from "@/lib/api/core/ops";
 import { mockDocumentsApi } from "@/lib/api/documents/mock/adapter";
+import { mockActor, mockUuid } from "@/lib/api/setup/mock-kit";
 import { tenantFixture } from "@/lib/api/workspace/fixtures";
+import { mockTenant } from "@/lib/api/workspace/mock";
 import type { SigningApi } from "./api";
 import { isUsableCertificate } from "./logic";
 import type { DocumentSignature, SigningCertificate } from "./types";
@@ -98,10 +101,21 @@ export const mockSigningApi: SigningApi = {
   },
   signatures: (documentId) => mockResponse(signatures.get(documentId) ?? []),
   finalizeSigned: async (documentId, sign) => {
+    const actor = mockActor();
+    const signatory = mockTenant().signatories?.find((s) => s.id === sign.signatory_id);
+    if (actor.role !== "owner" && (!signatory || signatory.membership_id !== actor.membership_id)) {
+      throw mockError(403, "Only this signatory's member or an owner can sign as them.", { code: "not_signatory" }, "Forbidden");
+    }
     const c = certs.get(sign.signatory_id);
-    if (!c) throw mockError(409, "This signatory has no signing certificate.", { code: "no_certificate" });
+    if (!c) throw mockError(404, "This signatory has no signing certificate.", { code: "no_certificate" }, "Not found");
     if (!isUsableCertificate(c)) throw mockError(422, "This signatory's certificate has expired.", { code: "certificate_expired" });
-    const res = await mockDocumentsApi.finalize(documentId);
+    const locked = await mockDocumentsApi.finalize(documentId);
+    // The signed file is the next version of the document: a new id that supersedes the finalised one.
+    // (The documents mock keeps no record of it, so the demo can't open that version yet.)
+    const res = {
+      ...locked,
+      document: { ...locked.document, id: mockUuid(), version: locked.document.version + 1, supersedes_id: locked.document.id, is_current: true, signed: true },
+    };
     const sig: DocumentSignature = {
       field_name: "Signature1",
       signer_name: cn(c.subject),
@@ -114,7 +128,7 @@ export const mockSigningApi: SigningApi = {
       revocation_checked: false,
       problems: ["chain_not_verified", "revocation_not_checked"],
     };
-    for (const id of new Set([documentId, res.document.id])) signatures.set(id, [sig]);
+    signatures.set(res.document.id, [sig]);
     return res;
   },
 };

@@ -5,6 +5,7 @@ import { setTenantId, setTokenSource } from "@/lib/auth/token";
 import { DOCUMENTS_MOCK_IDS, mockDocumentsApi, resetDocumentsMock } from "@/lib/api/documents";
 import { etagFor } from "@/lib/api/core/etag";
 import { tenantFixture } from "@/lib/api/workspace/fixtures";
+import { setCurrentDemo } from "@/lib/auth/demo";
 import { httpSigningApi, mockSigningApi, MOCK_WRONG_PASSWORD, resetSigningMock, setMockSigningCertificate } from "@/lib/api/signing";
 import { formatFingerprint, isUsableCertificate, listedProblems, maySignAs, preferredSignatory, signatureVerdict, signingErrorCode } from "../logic";
 import type { SigningCertificate } from "../types";
@@ -91,7 +92,10 @@ describe("mock adapter", () => {
     resetSigningMock();
     resetDocumentsMock();
   });
-  afterEach(() => setApiMode(null));
+  afterEach(() => {
+    setApiMode(null);
+    setCurrentDemo(null);
+  });
 
   it("seeds the default signatory with a valid certificate and agrees with the typed operation", async () => {
     const def = tenantFixture().signatories!.find((s) => s.is_default)!;
@@ -117,15 +121,49 @@ describe("mock adapter", () => {
 
   it("finalises and signs, then lists the signature; no certificate is no_certificate", async () => {
     const id = DOCUMENTS_MOCK_IDS.document("0409-ci");
-    expect(signingErrorCode(await mockSigningApi.finalizeSigned(id, { signatory_id: SIG }).catch((e) => e))).toBe("no_certificate");
+    const none = await mockSigningApi.finalizeSigned(id, { signatory_id: SIG }).catch((e) => e);
+    expect(signingErrorCode(none)).toBe("no_certificate");
+    expect(none.status).toBe(404);
     setMockSigningCertificate(SIG, CERT);
     // Clear the demo's blocking finding so the document can be finalised.
     await mockDocumentsApi.updateData(id, { overrides: {}, reason: "Back to the LC's consignee" }, { ifMatch: etagFor(1) });
     const res = await mockSigningApi.finalizeSigned(id, { signatory_id: SIG, reason: "Commercial invoice" });
+    // The signed file is the next version: a new document that supersedes the finalised one.
+    expect(res.document.id).not.toBe(id);
+    expect(res.document).toMatchObject({ supersedes_id: id, signed: true, is_current: true });
+    expect(await mockSigningApi.signatures(id)).toEqual([]);
     const sigs = await mockSigningApi.signatures(res.document.id);
     expect(sigs).toHaveLength(1);
     expect(signatureVerdict(sigs[0])).toBe("ok");
     expect(sigs[0].revocation_checked).toBe(false);
+  });
+});
+
+describe("mock not_signatory", () => {
+  beforeEach(() => {
+    setApiMode("mock");
+    resetSigningMock();
+    resetDocumentsMock();
+  });
+  afterEach(() => {
+    setApiMode(null);
+    setCurrentDemo(null);
+  });
+
+  it("refuses signing as another member's signatory with 403 not_signatory; owners and the linked member pass", async () => {
+    const [asha, priya] = tenantFixture().signatories!;
+    const id = DOCUMENTS_MOCK_IDS.document("0409-ci");
+    // An admin who isn't Asha's member.
+    setCurrentDemo("demo_admin");
+    const e = await mockSigningApi.finalizeSigned(id, { signatory_id: asha.id }).catch((x) => x);
+    expect(signingErrorCode(e)).toBe("not_signatory");
+    expect(e.status).toBe(403);
+    // Priya's own member gets past the signatory check (and then needs a certificate).
+    setCurrentDemo("demo_ops");
+    expect(signingErrorCode(await mockSigningApi.finalizeSigned(id, { signatory_id: priya.id }).catch((x) => x))).toBe("no_certificate");
+    // An owner may sign as Priya too.
+    setCurrentDemo("demo_owner");
+    expect(signingErrorCode(await mockSigningApi.finalizeSigned(id, { signatory_id: priya.id }).catch((x) => x))).toBe("no_certificate");
   });
 });
 

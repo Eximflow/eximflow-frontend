@@ -55,9 +55,38 @@ export function SigningCertificateSection({ signatoryId, name }: { signatoryId: 
   );
 }
 
+/** Certificate validity is an instant in UTC; show the calendar date in UTC so it doesn't shift a day by zone. */
+function certDate(iso: string): string {
+  return formatDate(iso, { day: "numeric", month: "short", year: "numeric" }, "UTC");
+}
+
+/** The certificate's holder: the subject's common name, else the whole subject. */
+function holderOf(subject: string): string {
+  return /(?:^|,\s*)CN=([^,]+)/.exec(subject)?.[1]?.trim() || subject;
+}
+
+/**
+ * The read-only line in the company screen's signatories list (everyone who can see the company sees it): holder,
+ * valid until, status. Quiet when there's nothing to say (loading, no access).
+ */
+export function SigningCertificateSummary({ signatoryId }: { signatoryId: string }) {
+  const { t } = useSettingsT();
+  const q = useSigningCertificate(signatoryId);
+  if (q.isLoading) return <span className="skeleton inline-block h-3.5 w-40 rounded" aria-hidden="true" />;
+  if (q.error) return isApiError(q.error, "forbidden") ? null : <span className="text-[12.5px] text-ink-4">{t("signing.unavailable")}</span>;
+  if (!q.data) return <span className="text-[12.5px] text-ink-4">{t("signing.none")}</span>;
+  const usable = isUsableCertificate(q.data);
+  return (
+    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-ink-3" data-testid="signing-certificate-summary">
+      <span className="min-w-0 break-all">{t("signing.summary", { holder: holderOf(q.data.subject), date: certDate(q.data.not_after) })}</span>
+      <StatusLabel tone={usable ? "ok" : "block"}>{usable ? t("signing.valid") : t("signing.expired")}</StatusLabel>
+    </span>
+  );
+}
+
 function CertificateFacts({ cert }: { cert: SigningCertificate }) {
   const { t } = useSettingsT();
-  const date = (iso: string) => formatDate(iso, { day: "numeric", month: "short", year: "numeric" });
+  const date = certDate;
   return (
     <div className="flex min-w-0 flex-col gap-1">
     <KeyValueList
