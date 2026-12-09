@@ -1,7 +1,7 @@
 "use client";
 
 // CST-01 (Supplier bills segment) and CST-02 (the supplier bill) — bills from suppliers against purchase orders.
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { DataTable, DateText, ErrorPanel, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { Button, Callout, HiddenForRole, KeyValueList, PartyChip, RefChip, Skeleton, Textarea, useToast } from "@/components/ui";
 import { isApiError } from "@/lib/api/core/errors";
@@ -37,6 +37,8 @@ export function SupplierBillsScreen({ meta }: { meta: React.ReactNode }) {
   const [poParam] = useUrlFlag("po");
   const setParams = useSetParams();
   const [editing, setEditing] = useState<SupplierBillDetail | null>(null);
+  // The dialog calls onSaved then onClose; both rewrite the URL from the same location, so the second would drop `id`.
+  const saved = useRef(false);
 
   const fields = useMemo<FilterField<SupplierBill>[]>(
     () => [
@@ -124,7 +126,7 @@ export function SupplierBillsScreen({ meta }: { meta: React.ReactNode }) {
           setEditing(b);
         }}
       />
-      <SupplierBillDialog open={!!creating} initialPoId={poParam} onClose={() => setParams({ new: null, po: null })} onSaved={(b) => setParams({ new: null, po: null, id: b.id })} />
+      <SupplierBillDialog open={!!creating} initialPoId={poParam} onClose={() => (saved.current ? (saved.current = false) : setParams({ new: null, po: null }))} onSaved={(b) => ((saved.current = true), setParams({ new: null, po: null, id: b.id }))} />
       <SupplierBillDialog open={!!editing} bill={editing} onClose={() => setEditing(null)} onSaved={(b) => setOpenId(b.id)} />
     </>
   );
