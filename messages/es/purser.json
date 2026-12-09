@@ -595,6 +595,7 @@
       "dismissed": "Descartado"
     },
     "aiOff": "La IA está desactivada: la redacción de los mensajes sale de tus plantillas. Las opciones, los costos y los retrasos se calculan igual.",
+    "aiWorded": "Opciones redactadas con IA",
     "booking": "Reserva",
     "buyerLabel": "Comprador",
     "chooseShipment": "Elige un embarque",
