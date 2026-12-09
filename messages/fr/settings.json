@@ -115,6 +115,10 @@
       "label": "Clés d’API",
       "description": "Clés pour vos propres systèmes : portées, rotation et journal des requêtes"
     },
+    "purchasing": {
+      "label": "Achats",
+      "description": "Tolérances de rapprochement, sur-réception et alertes d'expiration"
+    },
     "data": {
       "label": "Import et export",
       "description": "Importer des données depuis Excel ; imports et exports passés"

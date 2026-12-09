@@ -115,6 +115,10 @@
       "label": "Claves de API",
       "description": "Claves para tus propios sistemas: alcances, rotación y registro de solicitudes"
     },
+    "purchasing": {
+      "label": "Compras",
+      "description": "Tolerancias de conciliación, recepción en exceso y alertas de caducidad"
+    },
     "data": {
       "label": "Importar y exportar",
       "description": "Trae datos desde Excel; importaciones y exportaciones anteriores"
