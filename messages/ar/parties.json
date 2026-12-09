@@ -437,7 +437,11 @@
     "taxClash": "لكل من السجلين {types} مختلف. تحقق من الصحيح قبل الدمج.",
     "submit": "ادمج {from} في {into}",
     "submitEmpty": "ادمج",
-    "done": "تم الدمج. انتقل {contacts, plural, one {جهة اتصال واحدة} two {جهتا اتصال} few {# جهات اتصال} many {# جهة اتصال} other {# جهة اتصال}} و{records, plural, one {سجل واحد} two {سجلان} few {# سجلات} many {# سجلًا} other {# سجل}}."
+    "done": "تم الدمج. انتقل {contacts, plural, one {جهة اتصال واحدة} two {جهتا اتصال} few {# جهات اتصال} many {# جهة اتصال} other {# جهة اتصال}} و{records, plural, one {سجل واحد} two {سجلان} few {# سجلات} many {# سجلًا} other {# سجل}}.",
+    "movesTitle": "ما سينتقل من {name}",
+    "noMoves": "لا شيء آخر سينتقل.",
+    "reverifyBank": "التحقق مجددًا من {count, plural, one {الحساب البنكي المنقول} two {الحسابين البنكيين المنقولين} few {# حسابات بنكية منقولة} many {# حسابًا بنكيًا منقولًا} other {# حساب بنكي منقول}}",
+    "doneMoved": "تم الدمج. انتقل {records, plural, one {سجل واحد} two {سجلان} few {# سجلات} many {# سجلًا} other {# سجل}} إلى {name}."
   },
   "screening": {
     "results": {
@@ -492,7 +496,10 @@
       "no_limit": "بلا حد ائتمان",
       "ok": "ضمن الحد",
       "near": "قريب من الحد",
-      "over": "فوق الحد"
+      "over": "فوق الحد",
+      "within_limit": "ضمن الحد",
+      "over_limit": "فوق الحد",
+      "unknown": "تعذّر الحساب"
     },
     "issues": {
       "amount_positive": "يجب أن يكون الحد أكبر من صفر.",
@@ -531,7 +538,14 @@
     },
     "editTitle": "غيّر حد الائتمان",
     "editDescription": "صحّح تفاصيل الحد، أو أنهِه بتاريخ.",
-    "editLabel": "غيّر الحد البالغ {amount}"
+    "editLabel": "غيّر الحد البالغ {amount}",
+    "asOf": "اعتبارًا من",
+    "shippedNotInvoiced": "مشحون ولم يُفوتَر",
+    "unconvertedTitle": "غير محسوب في الإجمالي",
+    "unconvertedBody": "لا يوجد سعر صرف لـ {amounts}، لذلك لا يُضاف إلى التعرّض.",
+    "archive": "أرشفة",
+    "archived": "تمت أرشفة حد الائتمان",
+    "archiveLabel": "أرشفة الحد البالغ {amount}"
   },
   "list": {
     "title": "الجهات",

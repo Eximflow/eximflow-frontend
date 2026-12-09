@@ -437,7 +437,11 @@
     "taxClash": "Les deux enregistrements ont un {types} différent. Vérifiez lequel est correct avant de fusionner.",
     "submit": "Fusionner {from} dans {into}",
     "submitEmpty": "Fusionner",
-    "done": "Fusion effectuée. {contacts, plural, one {# contact transféré} other {# contacts transférés}} et {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}}."
+    "done": "Fusion effectuée. {contacts, plural, one {# contact transféré} other {# contacts transférés}} et {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}}.",
+    "movesTitle": "Transféré depuis {name}",
+    "noMoves": "Rien d'autre n'est transféré.",
+    "reverifyBank": "Vérifier à nouveau {count, plural, one {le compte bancaire transféré} other {les # comptes bancaires transférés}}",
+    "doneMoved": "Fusion effectuée. {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}} vers {name}."
   },
   "screening": {
     "results": {
@@ -492,7 +496,10 @@
       "no_limit": "Aucun plafond de crédit",
       "ok": "Dans la limite",
       "near": "Proche du plafond",
-      "over": "Au-delà du plafond"
+      "over": "Au-delà du plafond",
+      "within_limit": "Dans la limite",
+      "over_limit": "Au-delà du plafond",
+      "unknown": "Impossible à calculer"
     },
     "issues": {
       "amount_positive": "Le plafond doit être supérieur à zéro.",
@@ -531,7 +538,14 @@
     },
     "editTitle": "Modifier le plafond de crédit",
     "editDescription": "Corrigez les informations du plafond, ou mettez-y fin avec une date.",
-    "editLabel": "Modifier le plafond de {amount}"
+    "editLabel": "Modifier le plafond de {amount}",
+    "asOf": "Au",
+    "shippedNotInvoiced": "Expédié, non facturé",
+    "unconvertedTitle": "Non compté dans le total",
+    "unconvertedBody": "Il n'y a pas de taux de change pour {amounts} : ce montant n'est pas ajouté à l'exposition.",
+    "archive": "Archiver",
+    "archived": "Plafond de crédit archivé",
+    "archiveLabel": "Archiver le plafond de {amount}"
   },
   "list": {
     "title": "Tiers",
