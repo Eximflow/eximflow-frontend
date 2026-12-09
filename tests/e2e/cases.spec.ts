@@ -71,6 +71,7 @@ test.describe("cases", () => {
     const urgent = page.getByRole("textbox", { name: /Response target for Urgent cases/ });
     await expect(urgent).toHaveValue("4");
     await urgent.fill("2");
+    await urgent.press("Tab");
     await page.getByRole("button", { name: "Save targets" }).click();
     await expect(page.getByText("Response targets saved")).toBeVisible();
   });

@@ -30,7 +30,6 @@ function TargetsForm({ settings }: { settings: CaseSettings }) {
   const [tried, setTried] = useState(false);
   const problems = Object.fromEntries(CASE_PRIORITIES.map((p) => [p, hoursProblem(values[p])])) as Record<CasePriority, ReturnType<typeof hoursProblem>>;
   const invalid = CASE_PRIORITIES.some((p) => problems[p]);
-  const dirty = CASE_PRIORITIES.some((p) => values[p] !== initial[p]);
 
   const save = () => {
     setTried(true);
@@ -73,7 +72,7 @@ function TargetsForm({ settings }: { settings: CaseSettings }) {
           <p className="m-0 text-[12.5px] text-ink-4">{c("settings.hint")}</p>
           {canManage && (
             <div className="flex justify-end">
-              <Button type="submit" variant="primary" loading={update.isPending} disabled={!dirty}>
+              <Button type="submit" variant="primary" loading={update.isPending}>
                 {c("settings.save")}
               </Button>
             </div>

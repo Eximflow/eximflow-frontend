@@ -66,9 +66,9 @@ export function CasesScreen() {
     () => [
       { id: "ref", header: c("col.ref"), kind: "ref", width: 140, hideable: false, value: (r) => r.ref, cell: (r) => <RefChip value={r.ref} href={caseHref(r)} size="sm" />, card: "title" },
       { id: "subject", header: c("col.subject"), minWidth: 240, value: (r) => r.subject, cell: (r) => <span className="truncate text-ink" dir="auto">{r.subject}</span>, card: "subtitle" },
-      { id: "party", header: c("col.party"), kind: "party", width: 200, value: (r) => r.party_name, cell: (r) => (r.party_name ? <span className="truncate" dir="auto">{r.party_name}</span> : <NotStated />), card: "meta" },
+      { id: "party", header: c("col.party"), kind: "party", width: 200, value: (r) => r.party_name, cell: (r) => (r.party_name ? <span className="truncate" dir="auto">{r.party_name}</span> : <NotStated />), card: "subtitle" },
       { id: "category", header: c("col.category"), width: 130, value: (r) => r.category, cell: (r) => <span className="text-[12.5px] text-ink-3">{c(`category.${r.category}`)}</span>, card: "hidden" },
-      { id: "priority", header: c("col.priority"), width: 110, value: (r) => priorityRank(r.priority), cell: (r) => <PriorityPill priority={r.priority} />, card: "meta" },
+      { id: "priority", header: c("col.priority"), width: 110, value: (r) => priorityRank(r.priority), cell: (r) => <PriorityPill priority={r.priority} />, card: "subtitle" },
       {
         id: "owner",
         header: c("col.owner"),
@@ -83,7 +83,7 @@ export function CasesScreen() {
           ) : (
             <span className="text-[12.5px] text-ink-4">{c("unassigned")}</span>
           ),
-        card: "meta",
+        card: "hidden",
       },
       {
         id: "due",
