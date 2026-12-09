@@ -89,10 +89,13 @@ test.beforeAll(async () => {
       incoterm: "FOB",
       incoterm_place: "Nhava Sheva",
       payment_method: "advance",
+      trade_direction: "export",
+      trade_flow: "direct",
+      insurance_cover_pct: "110",
       customer_po_number: uniq("PO"),
       lines: [
-        { product_id: yarn, description: "Combed cotton yarn Ne 30/1", quantity: "2000", unit: "KGM", unit_price: "2.45", packing: "25 kg bales" },
-        { product_id: cumin, description: "Cumin seeds Singapore quality 99%", quantity: "1000", unit: "KGM", unit_price: "3.2", packing: "25 kg PP bags" },
+        { product_id: yarn, description: "Combed cotton yarn Ne 30/1", quantity: "2000", unit: "KGM", unit_price: "2.45", discount_pct: "0", packing: "25 kg bales" },
+        { product_id: cumin, description: "Cumin seeds Singapore quality 99%", quantity: "1000", unit: "KGM", unit_price: "3.2", discount_pct: "0", packing: "25 kg PP bags" },
       ],
     },
   });
@@ -310,6 +313,6 @@ test("AC6 · recording gate-in, loaded and departed moves the ops track; the API
   expect(d.milestones.find((m) => m.code === "SAILED")?.actual_at).toBeTruthy();
   expect(d.tracks.regulatory.state).not.toBe("cleared");
   expect(d.tracks.ops.state).toBe("gated_in");
-  const changes = await ops().get("/shipments/{shipment_id}/track-changes", { path: { shipment_id: ship.id }, query: { track: "ops" } });
+  const changes = await ops().get("/shipments/{shipment_id}/track-changes", { path: { shipment_id: ship.id }, query: { track: ["ops"] } });
   expect(changes.items.map((c) => c.to_state)).toEqual(expect.arrayContaining(["booked", "gated_in"]));
 });
