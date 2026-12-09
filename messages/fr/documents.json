@@ -1429,7 +1429,13 @@
       "issuing_body_invalid": "Ce tiers ne peut pas émettre de certificats. Choisissez un organisme certificateur.",
       "form_unknown": "Ce formulaire ne figure pas dans le pack pays. Choisissez-en un dans la liste.",
       "certificate_transition_invalid": "Cette étape n'est pas disponible depuis le statut actuel du certificat. Rechargez pour voir où il en est.",
-      "certificate_issued_locked": "Un certificat émis ne peut pas être modifié."
+      "certificate_issued_locked": "Un certificat émis ne peut pas être modifié.",
+      "certificate_not_draft": "Le formulaire, l'accord, l'organisme émetteur et les lignes ne peuvent changer que tant que le certificat est un brouillon.",
+      "certificate_cancelled": "Un certificat annulé ne peut pas être modifié.",
+      "agreement_on_non_preferential": "L'accord ne s'applique qu'aux certificats préférentiels. Effacez-le ou changez le type.",
+      "origin_country_required": "Chaque ligne doit avoir son pays d'origine.",
+      "issued_before_applied": "La date d'émission ne peut pas précéder la date de la demande.",
+      "exporting_country_required": "L'envoi n'a pas de pays exportateur. Renseignez-le d'abord sur l'envoi."
     }
   }
 }

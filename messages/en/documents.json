@@ -1429,7 +1429,13 @@
       "issuing_body_invalid": "That party can't issue certificates. Pick a certifying body.",
       "form_unknown": "That form is not in the country pack. Pick one from the list.",
       "certificate_transition_invalid": "That step is not available from the certificate's current status. Reload to see where it stands.",
-      "certificate_issued_locked": "An issued certificate can't be changed."
+      "certificate_issued_locked": "An issued certificate can't be changed.",
+      "certificate_not_draft": "Form, agreement, issuing body and lines can only change while the certificate is a draft.",
+      "certificate_cancelled": "A cancelled certificate can't be changed.",
+      "agreement_on_non_preferential": "Agreement applies to preferential certificates only. Clear it or switch the kind.",
+      "origin_country_required": "Every line needs its country of origin.",
+      "issued_before_applied": "The issue date can't be before the application date.",
+      "exporting_country_required": "The shipment has no exporting country. Set it on the shipment first."
     }
   }
 }
