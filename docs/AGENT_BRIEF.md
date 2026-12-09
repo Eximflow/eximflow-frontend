@@ -27,7 +27,7 @@ You build ONE GitHub issue (written to `docs/agents/TICKET_STANDARD.md`). The is
 ## Tests
 
 - Vitest + Testing Library in `__tests__/`: adapters (http + mock agree), logic, hooks, screen states. Name tests after the ACs.
-- Add the Playwright spec your ticket names, but do **not** run Playwright (one run at a time on this machine): the orchestrator runs it at review.
+- Add the Playwright spec your ticket names and run it through the cloud gate (`scripts/agents/cloud-gate.sh "<vitest paths>" "<spec>"`), never locally (one Playwright run at a time on this machine).
 - Synthetic data only. Relative times (`fromNow`) in fixtures; never a fixed "now" against relative fixtures.
 
 ## Gate before your final commit
