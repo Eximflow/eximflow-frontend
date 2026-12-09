@@ -893,6 +893,7 @@
       "no_packing_list": "Guarda primero la lista de empaque.",
       "labels_too_many": "Más de 2.000 etiquetas: imprime un rango.",
       "package_range_invalid": "El rango de bultos no es válido. Usa números de la lista de empaque, como 1-20 o 1-20,25."
-    }
+    },
+    "noDraftRole": "Tu rol no puede preparar documentos, así que las etiquetas solo se pueden previsualizar."
   }
 }

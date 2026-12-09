@@ -893,6 +893,7 @@
       "no_packing_list": "Enregistrez d'abord la liste de colisage.",
       "labels_too_many": "Plus de 2 000 étiquettes : imprimez une plage.",
       "package_range_invalid": "La plage de colis n'est pas valide. Utilisez des numéros de la liste de colisage, comme 1-20 ou 1-20,25."
-    }
+    },
+    "noDraftRole": "Votre rôle ne permet pas de préparer des documents : les étiquettes ne peuvent qu'être prévisualisées."
   }
 }
