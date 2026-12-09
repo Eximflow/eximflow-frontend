@@ -4,10 +4,11 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core/config";
-import { ApiError } from "@/lib/api/core/errors";
+import { ApiError, ConflictError } from "@/lib/api/core/errors";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { reportsApi, resetReportsMock } from "@/lib/api/reports";
 import type { Dashboard } from "@/lib/api/reports";
+import { reportsMockApi } from "@/lib/api/reports/mock";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn(), back: vi.fn(), prefetch: vi.fn() }),
@@ -27,6 +28,7 @@ beforeEach(() => {
 afterEach(() => {
   setCurrentDemo(null);
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const base = (over: Partial<Dashboard["widgets"][number]> = {}): Dashboard["widgets"][number] => ({
@@ -81,7 +83,8 @@ describe("dashboards (#157)", () => {
       </Providers>
     );
     const { unmount } = render(dialog(false));
-    expect(await screen.findByRole("radio", { name: /Everyone in the workspace/ })).toBeDisabled();
+    expect(await screen.findByRole("radio", { name: /Only me/ })).toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: /Everyone in the workspace/ })).not.toBeInTheDocument();
     unmount();
     render(dialog(true));
     expect(await screen.findByRole("radio", { name: /Everyone in the workspace/ })).toBeEnabled();
@@ -108,5 +111,52 @@ describe("dashboards (#157)", () => {
     await waitFor(() => expect(screen.queryByRole("button", { name: "Edit dashboard" })).not.toBeInTheDocument());
     expect(screen.queryByText("Make the team's default")).not.toBeInTheDocument();
     unmount();
+  });
+
+  async function openEditing() {
+    const mine = await reportsApi.createDashboard({
+      name: "Mine",
+      widgets: [base({ id: "w1", title: "Open exceptions" }), base({ id: "w2", title: "Second" })] as never,
+    });
+    render(
+      <Providers>
+        <DashboardScreen id={mine.id} />
+      </Providers>,
+    );
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Edit dashboard" }));
+    return user;
+  }
+
+  it("a 412 on save opens the reload dialog with its explanation", async () => {
+    vi.spyOn(reportsMockApi, "updateDashboard").mockRejectedValue(new ConflictError({ title: "Stale", status: 412, details: { current_version: 5 } }));
+    const user = await openEditing();
+    await user.click(await screen.findByRole("button", { name: /Remove Open exceptions/ }));
+    expect(await screen.findByText("This dashboard changed")).toBeInTheDocument();
+    expect(screen.getByText(/Someone saved a newer version/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reload" })).toBeInTheDocument();
+  });
+
+  it("a 422 with details.widget_index highlights that widget and clears when the list changes", async () => {
+    vi.spyOn(reportsMockApi, "updateDashboard").mockRejectedValueOnce(new ApiError({ title: "Invalid", status: 422, details: { widget_index: 0 } }));
+    const user = await openEditing();
+    await user.click(await screen.findByRole("button", { name: /Remove Second/ }));
+    await waitFor(() => expect(document.querySelectorAll("[data-widget-invalid]")).toHaveLength(1));
+    // The next edit starts a new save and clears the highlight.
+    await user.click(await screen.findByRole("button", { name: /Remove Second/ }));
+    await waitFor(() => expect(document.querySelectorAll("[data-widget-invalid]")).toHaveLength(0));
+  });
+
+  it("restoring an archived team dashboard needs settings:manage", async () => {
+    const team = await reportsApi.createDashboard({ name: "Finance", scope: "team" });
+    await reportsApi.archiveDashboard(team.id, `"${team.version}"`);
+    setCurrentDemo("demo_sales");
+    render(
+      <Providers>
+        <DashboardScreen id={team.id} />
+      </Providers>,
+    );
+    await screen.findByText(/This dashboard is archived/);
+    expect(screen.queryByRole("button", { name: "Restore" })).not.toBeInTheDocument();
   });
 });

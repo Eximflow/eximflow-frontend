@@ -117,5 +117,5 @@ export const reportsHttp: ReportsApi = {
   archiveDashboard: async (id, ifMatch) => {
     await callOp("archive_dashboard", { path: { dashboard_id: id }, ifMatch });
   },
-  restoreDashboard: async (id) => toDashboard(await callOp("restore_dashboard", { path: { dashboard_id: id } })),
+  restoreDashboard: async (id, ifMatch) => toDashboard(await callOp("restore_dashboard", { path: { dashboard_id: id }, ifMatch })),
 };

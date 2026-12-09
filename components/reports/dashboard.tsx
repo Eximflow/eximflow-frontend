@@ -974,14 +974,9 @@ export function DashboardNameDialog({
               onChange={setScope}
               options={[
                 { value: "user", label: tl("dashboard.scope.user") },
-                {
-                  value: "team",
-                  label: tl("dashboard.scope.team"),
-                  disabled: !canTeam,
-                  description: !canTeam
-                    ? tl("dashboard.teamNeedsManage")
-                    : undefined,
-                },
+                ...(canTeam
+                  ? [{ value: "team" as const, label: tl("dashboard.scope.team") }]
+                  : []),
               ]}
             />
           </div>
@@ -991,9 +986,9 @@ export function DashboardNameDialog({
   );
 }
 
-/** The index of the widget a 422 `widget_invalid` points at, or null. */
+/** The index of the widget a 422 points at (`details.widget_index`), or null. */
 export function invalidWidgetIndex(e: unknown): number | null {
-  if (!(e instanceof ApiError) || e.code !== "widget_invalid") return null;
+  if (!(e instanceof ApiError) || e.status !== 422) return null;
   const i = e.problem.details?.widget_index;
   return typeof i === "number" ? i : null;
 }

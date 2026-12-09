@@ -71,8 +71,9 @@ describe("dashboards over HTTP", () => {
     expect(calls[2]).toMatchObject({ method: "DELETE" });
     expect(calls[2].headers.get("if-match")).toBe('"3"');
 
-    await reportsHttp.restoreDashboard("d1");
+    await reportsHttp.restoreDashboard("d1", '"4"');
     expect(calls[3].method).toBe("POST");
+    expect(calls[3].headers.get("if-match")).toBe('"4"');
     expect(calls[3].url).toContain("/dashboards/d1/restore");
   });
 

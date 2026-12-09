@@ -79,5 +79,6 @@ export interface ReportsApi {
   updateDashboard(id: string, body: DashboardUpdate, ifMatch: string): Promise<Dashboard>;
   /** 409 has_dependents when a schedule emails the dashboard. */
   archiveDashboard(id: string, ifMatch: string): Promise<void>;
-  restoreDashboard(id: string): Promise<Dashboard>;
+  /** `ifMatch` is the version the person last saw (the backend answers 428 without it; optional only so the in-memory mock keeps its older call shape). */
+  restoreDashboard(id: string, ifMatch?: string): Promise<Dashboard>;
 }

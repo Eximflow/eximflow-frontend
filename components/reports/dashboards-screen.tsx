@@ -74,10 +74,13 @@ function DashboardCard({
   d,
   onRestore,
   restoring,
+  canRestore,
 }: {
   d: Dashboard;
   onRestore: () => void;
   restoring: boolean;
+  /** A team dashboard is restored by people with settings:manage. */
+  canRestore: boolean;
 }) {
   const { tl } = useReportsT();
   const catalogue = useReportCatalogue();
@@ -118,11 +121,13 @@ function DashboardCard({
     return (
       <li className="flex min-h-[150px] flex-col gap-2 rounded-card border border-dashed border-ink-6 bg-panel p-4 opacity-80">
         {body}
-        <div>
-          <Button size="sm" onClick={onRestore} loading={restoring}>
-            {tl("schedule.restore")}
-          </Button>
-        </div>
+        {canRestore && (
+          <div>
+            <Button size="sm" onClick={onRestore} loading={restoring}>
+              {tl("schedule.restore")}
+            </Button>
+          </div>
+        )}
       </li>
     );
   return (
@@ -144,6 +149,7 @@ export function DashboardsScreen() {
   const errorText = useErrorText();
   const [archived, setArchived] = useState(false);
   const q = useDashboards(archived ? { include_archived: true } : {});
+  const canTeam = usePermission("settings:manage");
   const restore = useRestoreDashboard();
   const nd = useNewDashboard();
   const list = [...(q.data ?? [])].sort(
@@ -218,9 +224,10 @@ export function DashboardsScreen() {
               <DashboardCard
                 key={d.id}
                 d={d}
-                restoring={restore.isPending && restore.variables === d.id}
+                restoring={restore.isPending && restore.variables?.id === d.id}
+                canRestore={d.scope !== "team" || canTeam}
                 onRestore={() =>
-                  restore.mutate(d.id, {
+                  restore.mutate(d, {
                     onSuccess: () =>
                       toast(tl("dashboard.restored"), { tone: "ok" }),
                     onError: (e) => toast(errorText(e), { tone: "block" }),

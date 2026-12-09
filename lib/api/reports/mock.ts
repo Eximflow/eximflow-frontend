@@ -800,8 +800,9 @@ export const reportsMockApi: ReportsApi = {
     return mockResponse(undefined);
   },
 
-  async restoreDashboard(id) {
+  async restoreDashboard(id, ifMatch) {
     const d = dashboards.get(id);
+    if (ifMatch) checkVersion(d.version, ifMatch);
     if (!d.archived_at) throw mockError(400, "This dashboard isn't archived.", { code: "not_archived" }, "Nothing to restore");
     const row = dashboards.restore(id);
     emit("dashboard.restored", "dashboard", id);
