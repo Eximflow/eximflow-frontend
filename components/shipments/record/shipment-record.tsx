@@ -39,6 +39,7 @@ import {
   type ShipmentSummary,
   type TransitionOption,
 } from "@/lib/api/shipments";
+import { useDestinationRequirementOpen } from "@/lib/api/shipments/requirements-reference";
 import { headerVM, portTimeZone, tabCounts, tabHref, tabOfPath, tabsFor, type ShipmentTab } from "@/lib/api/shipments/logic";
 import { useShipLabels, useShipT } from "../i18n";
 import { PhasePill, TrackLanes } from "../parts/track-lanes";
@@ -463,6 +464,13 @@ export function ShipmentRecord({ routeKey, children }: { routeKey: string; child
   useEffect(() => {
     if (d && routeKey === d.id) router.replace(pathname.replace(`/shipments/${routeKey}`, `/shipments/${d.ref}`), { scroll: false });
   }, [d, routeKey, pathname, router]);
+
+  // BM-117: a stage move refused for an open destination requirement points at the compliance tab.
+  const toast = useToast();
+  const toComplianceTab = useCallback(() => {
+    toast(t("compliance.dest.openToast"), { tone: "block", action: { label: t("compliance.dest.openToastAction"), onClick: () => router.push(tabHref(routeKey, "compliance")) } });
+  }, [toast, t, router, routeKey]);
+  useDestinationRequirementOpen(toComplianceTab);
 
   useStreamEvent("shipment.", (e) => {
     if (d && e.subject_id === d.id) setPulse((n) => n + 1);

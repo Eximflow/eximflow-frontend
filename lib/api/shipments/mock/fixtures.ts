@@ -468,6 +468,55 @@ function docSpecs(spec: Spec, dg: boolean, food: boolean): DocSpec[] {
   return out;
 }
 
+// BEGIN BM-117 destination requirements (references, registrations, statements)
+/** Demo destination rows for a shipment going to `country` (the rule packs would compute these on the server). */
+export function destinationRequirementsFor(country: string | null | undefined, dueAt: string): RequiredDocument[] {
+  const base = (over: Partial<RequiredDocument> & Pick<RequiredDocument, "document_type_code" | "name" | "requirement_kind" | "provider">): RequiredDocument => ({
+    level: "mandatory",
+    needed_by_stage: "docs",
+    blocks_customs: false,
+    status: "missing",
+    status_label: "Missing",
+    current_document_id: null,
+    lead_time_days: null,
+    due_at: dueAt,
+    overdue: false,
+    owner_user_id: null,
+    sources: [],
+    reasons: [],
+    notes: [],
+    note: null,
+    depends_on: [],
+    buyer_instructions: null,
+    added_manually: false,
+    waived_at: null,
+    waived_by: null,
+    waived_reason: null,
+    statement_documents: [],
+    holds_shipment: false,
+    ...over,
+  });
+  switch (country) {
+    case "EG":
+      return [
+        base({ document_type_code: "REF_ACID", name: "Advance Cargo Information (ACID) number", requirement_kind: "reference", provider: "buyer", reference_label: "ACID number", reference_pattern: "^\\d{19}$", blocks_stage: "docs", holds_shipment: true, sources: ["Egypt import rules (ACI)"], fact_status: "to_verify", fact_verify: "Egypt's ACI scheme applies to this goods category." }),
+      ];
+    case "US":
+      return [
+        base({ document_type_code: "REF_ISF", name: "ISF filing number", requirement_kind: "reference", provider: "broker", reference_label: "ISF number", reference_pattern: "^[A-Z0-9]{8,14}$", blocks_stage: "docs", holds_shipment: true, sources: ["US CBP (10+2)"] }),
+        base({ document_type_code: "STMT_ISPM15", name: "ISPM 15 wood packaging mark", requirement_kind: "statement", provider: "us", statement_text: "All wood packaging used in this shipment is treated and marked according to ISPM 15.", sources: ["ISPM 15"], fact_status: "verified" }),
+      ];
+    case "AE":
+      return [base({ document_type_code: "REG_IMPORT_LICENCE", name: "Importer licence", requirement_kind: "registration", provider: "buyer", registration_type: "importer_licence", sources: ["UAE import rules"], fact_status: "to_verify", fact_verify: "Confirm the buyer's licence category covers this commodity." })];
+    case "DE":
+    case "NL":
+      return [base({ document_type_code: "REG_CBAM", name: "CBAM authorised declarant", requirement_kind: "registration", provider: "buyer", registration_type: "cbam_declarant", status: "approved", status_label: "Approved", sources: ["EU CBAM"], fact_status: "verified" })];
+    default:
+      return [];
+  }
+}
+// END BM-117
+
 function requirementsOf(spec: Spec, id: string, dg: boolean, food: boolean): { reqs: RequiredDocument[]; docs: ShipmentDocument[] } {
   if (spec.progress === "draft") return { reqs: [], docs: [] };
   const reqs: RequiredDocument[] = [];
@@ -548,6 +597,8 @@ function requirementsOf(spec: Spec, id: string, dg: boolean, food: boolean): { r
       });
     }
   }
+  // BM-117: the destination's references, registrations and statements sit beside the documents.
+  if (spec.dir !== "import") reqs.push(...destinationRequirementsFor(PORTS[spec.pod]?.country ?? spec.pod.slice(0, 2), at(spec.etd, -72)));
   return { reqs, docs };
 }
 
