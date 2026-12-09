@@ -296,10 +296,10 @@ test.describe("TPL-01 / TPL-02 / TPL-03 templates", () => {
     await expect(source).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText("Renders on the sample shipment.")).toBeVisible({ timeout: 20_000 });
     const text = await source.inputValue();
-    await source.fill(text.replace("{{ doc_number }}", "{{ doc_numbr }}"));
+    await source.fill(text.replace("{{ doc.number }}", "{{ doc.numbr }}"));
     await expect(page.getByText(/^Line \d+:/)).toBeVisible({ timeout: 10_000 });
-    await source.fill(text.replace(/\{\{\s*totals\.total\s*\}\}/g, ""));
-    await expect(page.getByText(/must print totals\.total/)).toBeVisible({ timeout: 10_000 });
+    await source.fill(text.replace(/\{\{\s*totals\.amount\s*\}\}/g, ""));
+    await expect(page.getByText(/must print totals\.amount/)).toBeVisible({ timeout: 10_000 });
   });
 
   test("a buyer variant prints in the buyer's language", async ({ page }) => {

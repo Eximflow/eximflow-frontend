@@ -222,8 +222,8 @@ interface TplSpec {
 /** Meridian's English invoice, made in the designer: the standard blocks plus the route and a registered-office footer. */
 function meridianInvoiceLayout(): Layout {
   let l = defaultLayout("CI", "en");
-  const refs = l.blocks.findIndex((b) => b.kind === "references");
-  l = addBlock(l, "route", refs + 1, "CI").layout;
+  // The default invoice layout already carries the route (the ports are agreed values).
+  if (!l.blocks.some((b) => b.kind === "route")) l = addBlock(l, "route", l.blocks.findIndex((b) => b.kind === "references") + 1, "CI").layout;
   const r = addBlock(l, "footer", l.blocks.length, "CI");
   l = updateBlock(r.layout, r.id, { text: "Meridian Exports Private Limited · Registered office: Lotus Corporate Park, Goregaon (E), Mumbai 400063\nThis invoice is issued electronically and is valid without a signature when sent through EximFlow." });
   return l;
