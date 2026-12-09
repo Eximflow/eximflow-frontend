@@ -5,10 +5,13 @@ import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { initials, matchesMember, parseInviteList, roleChangeRefusal, removalRefusal, shownInvitationStatus, type Invitation, type Member } from "@/lib/api/members";
 import { useInvitations, useInvite, useMembers, useRemoveMember, useRevokeInvitation, useUpdateMember } from "@/lib/api/members/hooks";
-import { assignableRoles, roleChangeDiff, ROLE_ORDER, type Role, type Permission } from "@/lib/api/roles/logic";
+import { assignableRoles, permissionDiff, permissionKeys, permissionsFor, permissionsWithin, splitRoles, ROLE_ORDER, type Role, type Permission } from "@/lib/api/roles/logic";
+import type { CustomRole } from "@/lib/api/roles";
+import { useRoles } from "@/lib/api/roles/hooks";
 import { effectiveLimit } from "@/lib/api/approval-limits";
 import { useApprovalLimits } from "@/lib/api/approval-limits/hooks";
 import { useMe } from "@/lib/api/me";
+import { usePermissions } from "@/lib/permissions";
 import { DataTable, MoneyText, SectionDrawer, type TableColumn } from "@/components/patterns";
 import { Avatar, Button, ConfirmDialog, Dialog, DialogFooter, Drawer, Segmented, Select, TextInput, Textarea, CurrencyPicker } from "@/components/ui";
 import { IconPlus, IconSearch } from "@/components/ui/icons";
@@ -90,7 +93,8 @@ function MembersTable({ canManage }: { canManage: boolean }) {
   const run = useRun();
   const params = useSearchParams();
   const [search, setSearch] = useState(params.get("q") ?? "");
-  const [changing, setChanging] = useState<{ member: Member; to: Role } | null>(null);
+  // role picker (FE #18): `custom` set = give the member that custom role; their fixed role stays.
+  const [changing, setChanging] = useState<{ member: Member; to: Role; custom?: CustomRole } | null>(null);
   const [limitFor, setLimitFor] = useState<Member | null>(null);
   const [removing, setRemoving] = useState<Member | null>(null);
   const all = useMemo(() => q.data ?? [], [q.data]);
@@ -101,6 +105,26 @@ function MembersTable({ canManage }: { canManage: boolean }) {
     [all, search],
   );
   const options = assignableRoles(actorRef.role);
+  // role picker (FE #18): live custom roles the actor may give (never more than they hold themselves)
+  const roles = useRoles();
+  const { permissions: myPermissions } = usePermissions();
+  const customRoles = useMemo(() => splitRoles(roles.data ?? []).custom, [roles.data]);
+  const customOptions = options.length ? customRoles.filter((r) => permissionsWithin(permissionKeys(r), myPermissions)) : [];
+  const pickerValue = (m: Member) => (m.custom_role ? `custom:${m.custom_role.id}` : m.role);
+  const roleLabel = (m: Member) => m.custom_role?.name ?? role.name(m.role);
+  const permsOf = (m: Member): Iterable<Permission> => {
+    const c = m.custom_role && customRoles.find((r) => r.id === m.custom_role!.id);
+    return c ? permissionKeys(c) : permissionsFor(m.role);
+  };
+  const pick = (m: Member, v: string) => {
+    if (v === pickerValue(m)) return;
+    if (v.startsWith("custom:")) {
+      const custom = customRoles.find((r) => `custom:${r.id}` === v);
+      if (custom) setChanging({ member: m, to: m.role, custom });
+    } else setChanging({ member: m, to: v as Role });
+  };
+  const targetName = (c: { to: Role; custom?: CustomRole }) => c.custom?.label ?? role.name(c.to);
+  // end role picker
   // entities (FE #166)
   const entityScope = useMemberEntitiesBlock(canManage);
   // end entities
@@ -133,9 +157,17 @@ function MembersTable({ canManage }: { canManage: boolean }) {
       card: "badge",
       cell: (m) => {
         const editable = canManage && m.status !== "disabled" && options.length > 0 && (m.role !== "owner" || actorRef.role === "owner");
-        if (!editable) return <span className="text-ink-2">{role.name(m.role)}</span>;
-        const opts = [...new Set([m.role, ...options])].map((r) => ({ value: r, label: role.name(r) }));
-        return <Select size="sm" label={t("users.roleFor", { name: m.full_name })} labelHidden value={m.role} options={opts} onChange={(v) => v !== m.role && setChanging({ member: m, to: v as Role })} />;
+        if (!editable) return <span className="text-ink-2">{roleLabel(m)}</span>;
+        // Owners never hold a custom role (ADR 0145 §5), so their picker lists fixed roles only.
+        const custom = m.role === "owner" ? [] : customOptions;
+        const held = m.custom_role && !custom.some((r) => r.id === m.custom_role!.id) ? [{ value: pickerValue(m), label: m.custom_role.name, group: t("roles.pickerCustom") }] : [];
+        const fixedGroup = custom.length || held.length ? t("roles.pickerFixed") : undefined;
+        const opts = [
+          ...[...new Set([m.role, ...options])].map((r) => ({ value: r as string, label: role.name(r), group: fixedGroup })),
+          ...custom.map((r) => ({ value: `custom:${r.id}`, label: r.label, group: t("roles.pickerCustom") })),
+          ...held,
+        ];
+        return <Select size="sm" label={t("users.roleFor", { name: m.full_name })} labelHidden value={pickerValue(m)} options={opts} onChange={(v) => pick(m, v)} />;
       },
     },
     {
@@ -166,7 +198,7 @@ function MembersTable({ canManage }: { canManage: boolean }) {
     ...(entityScope.shown ? [entityScope.column] : []), // entities (FE #166)
   ];
 
-  const diff = changing ? roleChangeDiff(changing.member.role, changing.to) : null;
+  const diff = changing ? permissionDiff(permsOf(changing.member), changing.custom ? permissionKeys(changing.custom) : permissionsFor(changing.to)) : null;
   const refusal = changing ? roleChangeRefusal(actorRef, changing.member, { role: changing.to }, all) : null;
 
   return (
@@ -210,8 +242,8 @@ function MembersTable({ canManage }: { canManage: boolean }) {
       <Dialog
         open={!!changing}
         onClose={() => setChanging(null)}
-        title={changing ? t("users.changeRoleTitle", { name: changing.member.full_name, role: role.name(changing.to) }) : ""}
-        description={changing ? role.description(changing.to) : undefined}
+        title={changing ? t("users.changeRoleTitle", { name: changing.member.full_name, role: targetName(changing) }) : ""}
+        description={changing ? (changing.custom ? changing.custom.description || undefined : role.description(changing.to)) : undefined}
         footer={
           <DialogFooter>
             <Button variant="secondary" onClick={() => setChanging(null)}>
@@ -224,10 +256,11 @@ function MembersTable({ canManage }: { canManage: boolean }) {
               onClick={async () => {
                 const c = changing!;
                 setChanging(null);
-                await run(() => update.mutateAsync({ member: c.member, patch: { role: c.to } }), { success: t("users.roleChanged", { name: c.member.full_name, role: role.name(c.to) }) });
+                const patch = c.custom ? { custom_role_id: c.custom.id } : c.member.custom_role ? { role: c.to, custom_role_id: null } : { role: c.to };
+                await run(() => update.mutateAsync({ member: c.member, patch }), { success: t("users.roleChanged", { name: c.member.full_name, role: targetName(c) }) });
               }}
             >
-              {changing ? t("users.changeRoleConfirm", { role: role.name(changing.to) }) : ""}
+              {changing ? t("users.changeRoleConfirm", { role: targetName(changing) }) : ""}
             </Button>
           </DialogFooter>
         }
