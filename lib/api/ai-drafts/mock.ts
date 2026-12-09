@@ -10,8 +10,6 @@ import { isFilledValue } from "./paths";
 
 type Kind = "quotation" | "party" | "contact" | "message";
 
-/** Mock: a document with this id is a scan read from its page images, so its evidence is unverified. */
-export const SCANNED_DOCUMENT_ID = "5ca77ed0-0000-4000-8000-000000000209";
 type Field = OpResult<"create_ai_draft">["fields"][number];
 type Missing = OpResult<"create_ai_draft">["missing"][number];
 type Evidence = Field["evidence"][number];
@@ -111,9 +109,9 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
   message: {
     fields: [
       f("subject", "Subject", "Shipment SH-26-0412: documents attached", 0.9, "documents for shipment SH-26-0412"),
-      f("body", "Message", "Dear Dana,\n\nPlease find the shipping documents for SH-26-0412 attached. The vessel departs on the date in the booking confirmation.\n\nKind regards", 0.88, "documents for shipment SH-26-0412"),
+      f("body", "Message", "Dear Dana,\n\nPlease find the shipping documents for SH-26-0412 attached. The vessel departs on the date in the booking confirmation.\n\nKind regards", 0.92, "documents for shipment SH-26-0412"),
     ],
-    missing: [{ path: "body.price", label: "Price per unit", reason: "unsupported_fact" }],
+    missing: [],
   },
 };
 
@@ -147,7 +145,6 @@ function filled(obj: unknown, path: string): boolean {
 
 const SUBJECTS = new Set(["requirement", "document", "party", "quotation"]);
 
-const scanned = (id: string | null | undefined) => id === SCANNED_DOCUMENT_ID;
 
 let registered = false;
 export function registerDraftMocks(): void {
@@ -182,13 +179,14 @@ function defineHandlers(): void {
           ? { label: "Pasted text", make: (quote) => ({ kind: "text", quote, source_label: "Pasted text" }) }
           : { label: "Enquiry", make: (quote) => ({ kind: "record", record_type: "requirement", record_id: b.subject!.id, quote, source_label: "Enquiry" }) };
     const fx = FIXTURES[b.kind];
-    // A message is email only (no subject on WhatsApp); a scanned source is read from its page images.
+    // A message is email only (no subject on WhatsApp). When the source asks for a price the backend drops the whole
+    // text (`unsupported_fact`): the mock does the same when the pasted text says "price".
     const whatsapp = b.kind === "message" && current.channel === "whatsapp";
-    const unverified = scanned(s?.document_id);
+    const unsupported = b.kind === "message" && /price/i.test(s?.text ?? "");
     const fields: Field[] = fx.fields
-      .filter((x) => !filled(current, x.path) && !(whatsapp && x.path === "subject"))
-      .map(({ quote, ...rest }) => ({ ...rest, evidence: [{ ...src.make(quote), verified: !unverified }] }));
-    const missing = fx.missing.filter((m) => !filled(current, m.path));
+      .filter((x) => !filled(current, x.path) && !(whatsapp && x.path === "subject") && !(unsupported && x.path === "body"))
+      .map(({ quote, ...rest }) => ({ ...rest, evidence: [{ ...src.make(quote), verified: true }] }));
+    const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
     const id = newUuid();
     drafts.set(id, { count: fields.length, decided: false });
     return mockResponse({ draft_id: id, kind: b.kind, fields, missing, run: { id: newUuid(), model: "eximflow-drafts", prompt_version: `${b.kind}@1` } });

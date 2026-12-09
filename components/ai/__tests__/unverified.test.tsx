@@ -9,7 +9,7 @@ const server: FormDraft = {
   draft_id: "11111111-1111-4111-8111-111111111111",
   kind: "message",
   fields: [{ path: "body", label: "Message", value: "Dear Dana", display: null, confidence: 0.9, reasoning: null, evidence: [{ kind: "document", message_id: null, document_id: "d1", record_type: null, record_id: null, page: 1, bbox: null, quote: "shipment SH-26-0412", source_label: "Scanned letter", verified: false }] }],
-  missing: [{ path: "body.price", label: "Price per unit", reason: "unsupported_fact" }],
+  missing: [{ path: "body", label: "Message", reason: "unsupported_fact" }],
   run: { id: "22222222-2222-4222-8222-222222222222", model: "m", prompt_version: "v" },
 } as FormDraft;
 
@@ -23,6 +23,6 @@ describe("message drafts", () => {
       </Providers>,
     );
     expect(screen.getByText(/Read from a scanned image/)).toBeTruthy();
-    expect(screen.getByText("Left out: the source doesn’t state it")).toBeTruthy();
+    expect(screen.getByText("Left out: it mentioned a figure or link that isn’t in the source")).toBeTruthy();
   });
 });

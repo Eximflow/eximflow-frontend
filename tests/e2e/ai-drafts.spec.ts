@@ -97,12 +97,14 @@ test.describe("message composer", () => {
     await source.getByRole("button", { name: "Draft", exact: true }).click();
     const review = page.getByRole("dialog", { name: "Draft with AI" }).filter({ has: page.getByRole("button", { name: /^Use \d+ fields?$/ }) });
     await expect(review).toBeVisible();
-    await expect(review.getByText("Left out: the source doesn’t state it")).toBeVisible();
     // The subject was typed, so only the message body is offered.
     await expect(review.getByText("Subject", { exact: true })).toHaveCount(0);
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(drawer.getByRole("textbox", { name: "Subject" })).toHaveValue("My own subject");
     await expect(drawer.getByRole("textbox", { name: "Message" })).toHaveValue(/Please find the shipping documents/);
+    // Nothing is sent: after a real pause the composer is still open (a send closes it) and no send toast appeared.
+    await page.waitForTimeout(1500);
+    await expect(drawer).toBeVisible();
     await expect(page.getByText("Sending in 30 seconds")).toHaveCount(0);
     await noHorizontalScroll(page);
   });

@@ -66,7 +66,7 @@
       "busy": "Drafting is busy right now. Try again in a few minutes.",
       "unverifiedNote": "Read from a scanned image and not found in the document text. Check it against the source before you use it.",
       "missing": {
-        "unsupported_fact": "Left out: the source doesn’t state it",
+        "unsupported_fact": "Left out: it mentioned a figure or link that isn’t in the source",
         "invalid_value": "Found, but not a valid value",
         "no_catalogue_match": "No matching product in your catalogue",
         "no_list_price": "No list price applies",

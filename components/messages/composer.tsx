@@ -65,7 +65,7 @@ export function Composer({ mode, onClose }: { mode: ComposerMode; onClose: () =>
         </div>
       ) : (
         <ComposerForm
-          key={`${partyId}:${channel}`}
+          key={`${partyId}:${channel}:${subject.type}:${subject.id}`}
           mode={mode}
           subject={subject}
           partyId={partyId}

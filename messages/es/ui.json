@@ -66,7 +66,7 @@
       "busy": "La redacción está ocupada ahora mismo. Inténtalo de nuevo en unos minutos.",
       "unverifiedNote": "Leído de una imagen escaneada y no encontrado en el texto del documento. Compruébalo con la fuente antes de usarlo.",
       "missing": {
-        "unsupported_fact": "Omitido: la fuente no lo indica",
+        "unsupported_fact": "Omitido: mencionaba una cifra o un enlace que no está en la fuente",
         "invalid_value": "Encontrado, pero no es un valor válido",
         "no_catalogue_match": "Ningún producto coincide en tu catálogo",
         "no_list_price": "No se aplica ningún precio de lista",
