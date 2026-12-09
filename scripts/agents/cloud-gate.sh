@@ -5,10 +5,12 @@
 #   scripts/agents/cloud-gate.sh "<vitest args>" ["<playwright args>"]
 #   e.g. scripts/agents/cloud-gate.sh "components/money/forwards lib/api/payments" "tests/e2e/money/forwards.spec.ts"
 #        scripts/agents/cloud-gate.sh "" "tests/e2e/routes.spec.ts -g settings"     # e2e only
+#        scripts/agents/cloud-gate.sh "" "" "tests/e2e/http/masters.spec.ts"         # http e2e on the real backend
 #
 # The gate (.github/workflows/agent-gate.yml) runs: pnpm typecheck, lint, check:wording, check:strings,
 # check:catalogues, api:check, then `pnpm vitest run <vitest args>` and, if given, `pnpm e2e <playwright args>`
-# in mock mode (desktop + phone). Prints the run URL, then PASSED, or FAILED with the failed steps' log tail.
+# in mock mode (desktop + phone) and `pnpm e2e:http <http args>` against backend `dev` (migrated, demo seed, fake
+# providers; the same stack as CI's `smoke` job). Prints the run URL, then PASSED, or FAILED with the failed steps' log tail.
 # Exit code = gate result.
 #
 # How: pushes HEAD plus one empty commit (message "gate: <vitest args>" and "e2e: <playwright args>") to
@@ -23,8 +25,10 @@ fi
 
 vitest="${1:-}"
 e2e="${2:-}"
+http="${3:-}"
 message="gate: ${vitest}"
 if [ -n "$e2e" ]; then message="${message}"$'\n'"e2e: ${e2e}"; fi
+if [ -n "$http" ]; then message="${message}"$'\n'"http: ${http}"; fi
 
 sha=$(git rev-parse HEAD)
 slug=$(git rev-parse --abbrev-ref HEAD | tr '/' '-')
@@ -46,7 +50,7 @@ done
 if [ -z "$id" ]; then echo "cloud-gate: no run started for $gate" >&2; exit 3; fi
 
 url=$(gh run view "$id" --json url --jq .url)
-echo "cloud-gate: running ${url} (vitest: ${vitest:-none}; e2e: ${e2e:-none})"
+echo "cloud-gate: running ${url} (vitest: ${vitest:-none}; e2e: ${e2e:-none}; http: ${http:-none})"
 if gh run watch "$id" --exit-status --interval 20 >/dev/null 2>&1; then
   echo "cloud-gate: PASSED ${url}"
   exit 0
