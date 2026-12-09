@@ -338,7 +338,8 @@ test.describe("saved views contract (#207)", () => {
     await expect(page).toHaveURL(/view=/);
     // The request shape (sort/columns/display as view fields) is asserted on the mock store in
     // lib/api/reports/__tests__/saved-views-contract.test.ts; here: the view reopens with its sort and grouping.
-    await page.goto("/reports");
+    // Client-side navigation: the mock store is in memory, so a full reload would drop the saved view.
+    await page.locator('a[href="/reports"]:visible').first().click();
     await page.getByRole("link", { name: /Biggest balance by buyer/ }).click();
     await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("buyer");
     await expect(page).toHaveURL(/sort=-balance_value_base/);
