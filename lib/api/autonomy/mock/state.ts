@@ -191,7 +191,7 @@ export function demotePolicy(id: string, reason: RejectReasonCode | "scan_blocke
   const row = getPolicyRow(id);
   row.level = "always_ask";
   row.demoted_at = new Date().toISOString();
-  row.demoted_reason = reason as PolicyRow["demoted_reason"];
+  row.demoted_reason = reason === "scan_blocked" ? "scan_blocked" : "critical_error";
   row.version += 1;
   row.updated_at = row.demoted_at;
   row.updated_by = null;

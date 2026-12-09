@@ -257,7 +257,7 @@ export function reportWrong(outboxItemId: string, reasonCode: RejectReasonCode, 
   }
   if (a.reject_reason_code) throw mockError(409, "This was already reported as wrong.", { code: "already_reported" }, "Conflict");
   const text = note?.trim() ? note.trim() : null;
-  if (text && text.length > 2000) badRequest("The note is too long (2,000 characters at most).", "note_too_long");
+  if (text && text.length > 2000) throw mockError(422, "The note is too long (2,000 characters at most).", { errors: [{ loc: ["body", "note"], msg: "String should have at most 2000 characters", type: "string_too_long" }] }, "Validation error");
   a.reject_reason_code = reasonCode;
   a.version += 1;
   const row = a.autonomy_policy_id ? getPolicyRow(a.autonomy_policy_id) : a.automation ? findPolicyRow(a.automation, a.action_type, a.recipient.effective_class ?? "other") : undefined;

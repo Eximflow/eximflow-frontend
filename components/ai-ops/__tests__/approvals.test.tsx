@@ -85,13 +85,19 @@ describe("AI-03 approval detail", () => {
 });
 
 describe("AI-03 report wrong (action placement)", () => {
-  it("offers 'This was wrong' on an automatic item, not on one a person approved or on a pending one", () => {
+  it("offers 'This was wrong' on an automatic item", () => {
     renderDetail(APPROVAL_IDS.autoSent, actor("owner"));
     expect(screen.getByRole("button", { name: "This was wrong" })).toBeInTheDocument();
   });
 
-  it("does not offer it on an item a person approved, or on a pending one", () => {
+  it("does not offer it on an item a person approved", () => {
     renderDetail(APPROVAL_IDS.approvedPriya, actor("owner"));
+    expect(screen.queryByRole("button", { name: "This was wrong" })).toBeNull();
+  });
+
+  it("does not offer it on a pending one", () => {
+    renderDetail(APPROVAL_IDS.blCorrection, actor("owner"));
+    expect(getApproval(APPROVAL_IDS.blCorrection).status).toBe("pending");
     expect(screen.queryByRole("button", { name: "This was wrong" })).toBeNull();
   });
 });

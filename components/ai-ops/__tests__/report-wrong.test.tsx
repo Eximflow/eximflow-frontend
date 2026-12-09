@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactNode } from "react";
+import { ToastProvider } from "@/components/ui/toast";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import "@/components/ui/__tests__/helpers";
 import { Providers } from "@/components/ui/__tests__/helpers";
@@ -11,10 +14,14 @@ import { getPolicyRow, resetAutonomyMock } from "@/lib/api/autonomy/mock/state";
 import { POLICY_IDS } from "@/lib/api/autonomy/mock/fixtures";
 import { ROLE_PERMISSIONS } from "@/lib/permissions-map";
 import { ApprovalDetail } from "../approvals/approval-detail";
+import { AutomationsScreen } from "../automations/automations-screen";
 
-function renderDetail(id: string, role: keyof typeof ROLE_PERMISSIONS = "owner") {
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/automations", useSearchParams: () => new URLSearchParams() }));
+
+function renderDetail(id: string, role: keyof typeof ROLE_PERMISSIONS = "owner", qc?: QueryClient) {
+  const Wrap = qc ? ({ children }: { children: ReactNode }) => <QueryClientProvider client={qc}><ToastProvider>{children}</ToastProvider></QueryClientProvider> : Providers;
   render(
-    <Providers>
+    <Wrap>
       <ApprovalDetail
         approval={getApproval(id)}
         actor={{ id: null, role, permissions: ROLE_PERMISSIONS[role], limit: null }}
@@ -31,7 +38,7 @@ function renderDetail(id: string, role: keyof typeof ROLE_PERMISSIONS = "owner")
         onReject={vi.fn()}
         personName={() => null}
       />
-    </Providers>,
+    </Wrap>,
   );
 }
 
@@ -82,6 +89,16 @@ describe("This was wrong (AI-02/AI-03)", () => {
     expect(screen.queryByRole("button", { name: "This was wrong" })).toBeNull();
   });
 
+  it("AC2: refreshes the policies after a report", async () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const spy = vi.spyOn(qc, "invalidateQueries");
+    renderDetail(APPROVAL_IDS.autoSent, "owner", qc);
+    open();
+    fireEvent.click(screen.getByRole("radio", { name: "Wrong recipient" }));
+    fireEvent.click(screen.getByRole("button", { name: /Report as wrong/ }));
+    await waitFor(() => expect(spy).toHaveBeenCalledWith({ queryKey: ["automations"] }));
+  });
+
   it("AC2: a non-critical reason reports without lowering the policy", async () => {
     renderDetail(APPROVAL_IDS.autoSent);
     open();
@@ -107,7 +124,7 @@ describe("This was wrong (AI-02/AI-03)", () => {
 describe("report-wrong mock and http adapter match the backend", () => {
   it("refuses a second report, a person-approved item and an over-long note", async () => {
     const auto = getApproval(APPROVAL_IDS.autoSent);
-    await expect(approvalsApi.reportWrong(auto.outbox_item_id!, "tone", "x".repeat(2001))).rejects.toMatchObject({ status: 400 });
+    await expect(approvalsApi.reportWrong(auto.outbox_item_id!, "tone", "x".repeat(2001))).rejects.toMatchObject({ status: 422 });
     await approvalsApi.reportWrong(auto.outbox_item_id!, "tone");
     await expect(approvalsApi.reportWrong(auto.outbox_item_id!, "tone")).rejects.toMatchObject({ status: 409, code: "already_reported" });
     const person = getApproval(APPROVAL_IDS.approvedPriya);
@@ -126,5 +143,17 @@ describe("report-wrong mock and http adapter match the backend", () => {
     expect(calls[0].init.method).toBe("POST");
     expect(JSON.parse(String(calls[0].init.body))).toEqual({ reason_code: "tone", note: "too curt" });
     expect((calls[0].init.headers as Record<string, string>)["Idempotency-Key"]).toBe("key-1");
+  });
+});
+
+describe("demotion badge in Automations", () => {
+  it("shows when and why a policy was lowered", async () => {
+    render(
+      <Providers>
+        <AutomationsScreen />
+      </Providers>,
+    );
+    const badges = await screen.findAllByText(/Lowered to Always ask after a mistake/);
+    expect(badges[0]).toHaveTextContent("Lowered after a mistake was reported");
   });
 });

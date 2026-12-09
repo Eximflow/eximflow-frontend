@@ -49,7 +49,7 @@ export interface PolicyRow {
   demoted_reason: PolicyRowDemotion;
   max_auto_per_day: number | null;
 }
-type PolicyRowDemotion = "wrong_recipient" | "wrong_record" | "wrong_fact" | "wrong_language" | "scan_blocked" | null;
+type PolicyRowDemotion = "critical_error" | "scan_blocked" | "gate_reset" | null;
 
 function stats(consecutive: number, asIs: number, edited: number, rejected: number, lastRejectionDaysAgo: number | null, lastDecisionHoursAgo: number | null, lastWasRejection = false): PolicyStats {
   const lastDecision = lastDecisionHoursAgo === null ? null : fromNow(-lastDecisionHoursAgo * HOUR);
@@ -119,7 +119,7 @@ export function policyFixtures(): PolicyRow[] {
       updated_at: fromNow(-3 * DAY),
       updated_by: null,
       demoted_at: fromNow(-3 * DAY),
-      demoted_reason: "wrong_fact",
+      demoted_reason: "critical_error",
     }),
     row(P.documentsToCustomers, "document_drafting", "send_document", "customer", "always_ask", stats(9, 26, 9, 2, 14, 12), { updated_by: null, updated_at: fromNow(-70 * DAY) }),
     row(P.inboxReplies, "smart_inbox", "send_message", "customer", "always_ask", stats(24, 71, 18, 4, 22, 1), { updated_by: null, updated_at: fromNow(-70 * DAY) }),

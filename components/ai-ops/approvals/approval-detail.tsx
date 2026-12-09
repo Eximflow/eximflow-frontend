@@ -289,10 +289,11 @@ function ReportWrong({ a }: { a: Approval }) {
   const submit = async (code: RejectReasonCode, note: string | null) => {
     setError(null);
     try {
+      const who = a.recipient.class_label ?? a.recipient.party_name;
       const res = await report.mutateAsync({ outboxItemId: a.outbox_item_id!, reasonCode: code, note });
       setOpen(false);
       setGone(true);
-      toast(res.demoted ? t("approvals.reportWrong.demotedToast", { automation: a.automation_name, action: a.action_label }) : t("approvals.reportWrong.reported"), { tone: res.demoted ? "warn" : "ok" });
+      toast(res.demoted ? (who ? t("approvals.reportWrong.demotedToastTo", { automation: a.automation_name, action: a.action_label, recipient: who }) : t("approvals.reportWrong.demotedToast", { automation: a.automation_name, action: a.action_label })) : t("approvals.reportWrong.reported"), { tone: res.demoted ? "warn" : "ok" });
     } catch (err) {
       if (isApiError(err, "conflict") && err.code === "not_automatic") {
         setOpen(false);

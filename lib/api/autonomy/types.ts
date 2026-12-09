@@ -18,12 +18,15 @@ export type PolicyStats = Schema<"PolicyStats">;
 export type AutonomySuggestion = Schema<"AutonomySuggestionRead">;
 export type LevelSuggestion = Schema<"LevelSuggestionRead">;
 
+/** Why a policy was lowered without a person asking (backend `DemotionReason`). */
+export type DemotionReason = "critical_error" | "scan_blocked" | "gate_reset";
+
 /** MOCK (AG1.3): who last set a policy and whether it was demoted automatically after a critical error. */
 export interface PolicyAgenticFields {
   updated_by?: string | null;
   updated_by_name?: string | null;
   demoted_at?: string | null;
-  demoted_reason?: RejectReasonCode | "scan_blocked" | null;
+  demoted_reason?: DemotionReason | null;
   max_auto_per_day?: number | null;
 }
 export type Policy = PolicyRead & PolicyAgenticFields;

@@ -503,7 +503,8 @@
       "criticalTitle": "This will set the automation to always ask",
       "criticalBody": "A wrong recipient, record, fact or language is a serious mistake, so similar actions will ask a person first until someone raises it again.",
       "demotedToast": "{automation}: \"{action}\" will now always ask before sending",
-      "reported": "Thanks, reported as wrong."
+      "reported": "Thanks, reported as wrong.",
+      "demotedToastTo": "{automation}: \"{action}\" to {recipient} will now always ask before sending"
     }
   },
   "runs": {
@@ -762,7 +763,11 @@
       "saved": "Limits saved.",
       "conflict": "Someone changed these limits after you opened them. The latest values are shown; make your change again."
     },
-    "demotedScan": "the safety check stopped a message"
+    "demotedReasons": {
+      "critical_error": "Lowered after a mistake was reported",
+      "scan_blocked": "The safety check stopped a message",
+      "gate_reset": "Reset when safety checks started"
+    }
   },
   "memory": {
     "title": "Learned facts",
