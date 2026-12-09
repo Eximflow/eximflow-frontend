@@ -35,6 +35,8 @@ describe("Purser history: archived (AC2)", () => {
     expect(screen.queryByText(archivedTitle)).toBeNull();
     fireEvent.click(screen.getByRole("switch", { name: "Show archived" }));
     await waitFor(() => expect(screen.getByText(archivedTitle)).toBeTruthy());
+    const heading = screen.getByRole("heading", { name: "Archived" });
+    expect(heading.textContent).not.toMatch(/\d/);
     fireEvent.click(screen.getByRole("switch", { name: "Show archived" }));
     await waitFor(() => expect(screen.queryByText(archivedTitle)).toBeNull());
   });

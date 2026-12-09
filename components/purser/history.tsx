@@ -136,7 +136,12 @@ export function HistoryPanel({ activeId, onNew, onOpen, className }: { activeId:
           </div>
         )}
         {history.query.error ? <ErrorPanel error={history.query.error} onRetry={() => void history.query.refetch()} compact /> : null}
-        {empty && !history.query.error && <p className="m-0 px-3 py-6 text-center text-[12.5px] leading-5 text-ink-4">{q.trim() ? t("page.noMatches", { q: q.trim() }) : t("page.emptyHistory")}</p>}
+        {empty && (
+          <p className="m-0 px-3 py-6 text-center text-[12.5px] leading-5 text-ink-4">
+            {q.trim() ? t("page.noMatches", { q: q.trim() }) : t("page.emptyHistory")}
+            {!showArchived && !q.trim() && <span className="mt-1 block">{t("history.archivedHint")}</span>}
+          </p>
+        )}
         {history.groups.map((g) => (
           <section key={g.group} className="mt-2 first:mt-0">
             <h2 className="m-0 px-3 pb-1 pt-2 text-[11.5px] font-medium text-ink-4">{t(`history.groups.${g.group}`)}</h2>
@@ -147,15 +152,10 @@ export function HistoryPanel({ activeId, onNew, onOpen, className }: { activeId:
             </ul>
           </section>
         ))}
-        {history.hasMore && (
-          <button type="button" onClick={() => history.loadMore()} className="mx-3 mt-2 text-[12.5px] font-medium text-action hover:text-action-hover">
-            {t("history.loadMore")}
-          </button>
-        )}
         {showArchived && history.archived.length > 0 && (
           <section className="mt-4 border-t border-line-soft pt-2" aria-label={t("page.archived")}>
             <h2 className="m-0 px-3 pb-1 pt-2 text-[11.5px] font-medium text-ink-4">
-              {t("page.archived")} <span className="tabular-nums">· {history.archived.length}</span>
+              {t("page.archived")}
             </h2>
             <ul className="m-0 flex list-none flex-col gap-px p-0 motion-safe:animate-fade">
               {history.archived.map((c) => (
@@ -163,6 +163,11 @@ export function HistoryPanel({ activeId, onNew, onOpen, className }: { activeId:
               ))}
             </ul>
           </section>
+        )}
+        {history.hasMore && (
+          <button type="button" onClick={() => history.loadMore()} className="mx-3 mt-2 text-[12.5px] font-medium text-action hover:text-action-hover">
+            {t("history.loadMore")}
+          </button>
         )}
       </nav>
     </div>
