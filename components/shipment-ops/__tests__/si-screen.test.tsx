@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { setApiMode } from "@/lib/api/core/config";
 import { setCurrentDemo } from "@/lib/auth/demo";
-import { mockError } from "@/lib/api/core/mock";
 import { SHIPMENT_IDS } from "@/lib/api/shipment-ops/fixtures";
 import { opsOf, resetShipmentOps } from "@/lib/api/shipment-ops/state";
 import { mockShippingInstructionsApi, resetSiMock, siRead } from "@/lib/api/shipping-instructions";
@@ -61,25 +60,53 @@ describe("SHP-13 shipping instructions screen", () => {
     second.unmount();
 
     seedStatus("sent");
-    renderScreen();
+    const third = renderScreen();
     expect(await screen.findByText(/^Sent to /)).toBeTruthy();
+    third.unmount();
+
+    // Never drafted: no stale-document banner, Send opens the drawer, whose send is blocked with not_drafted.
+    const d = opsOf(S);
+    d.si = { ...siRead(S), status: "draft", document_id: null, drafted_version: null, doc_number: null };
+    renderScreen();
+    await screen.findByLabelText(/^Consignee/);
+    expect(screen.queryByText(/Edited since the last SI document/)).toBeNull();
+    const send = (await screen.findAllByRole("button", { name: "Send to forwarder" }))[0] as HTMLButtonElement;
+    expect(send.disabled).toBe(false);
+    fireEvent.click(send);
+    expect((await screen.findAllByText("Draft the SI document before sending.")).length).toBeGreaterThan(0);
+    expect((screen.getByRole("button", { name: "Approve & send" }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it("ac4_errors: 422 si_field_invalid marks the field; 412 offers a reload", async () => {
     seedStatus("drafted");
-    const save = vi.spyOn(mockShippingInstructionsApi, "save");
-    save.mockRejectedValueOnce(mockError(422, "Consignee is too long.", { code: "si_field_invalid", field: "consignee" }, "Invalid"));
     renderScreen();
     const consignee = (await screen.findByLabelText(/^Consignee/)) as HTMLTextAreaElement;
-    fireEvent.change(consignee, { target: { value: "Changed consignee" } });
+    // Over the backend's 1000-character limit: the mock answers 422 si_field_invalid {field: consignee}.
+    fireEvent.change(consignee, { target: { value: "x".repeat(1001) } });
     fireEvent.keyDown(document.body, { key: "s", ctrlKey: true });
     const alert = await screen.findByRole("alert", {}, { timeout: 4000 });
     expect(alert.getAttribute("data-field-error")).toBe("consignee");
 
-    save.mockRejectedValueOnce(mockError(412, "Someone changed these shipping instructions.", { current_version: 9 }, "The record changed since you loaded it"));
+    // Someone else saved in between: the version moved on, so the next save is a 412.
+    const d = opsOf(S);
+    d.si = { ...d.si!, version: d.si!.version + 1 };
     fireEvent.change(consignee, { target: { value: "Changed again" } });
     fireEvent.keyDown(document.body, { key: "s", ctrlKey: true });
     expect(await screen.findByRole("button", { name: "Reload" }, { timeout: 4000 })).toBeTruthy();
+  });
+
+  it("reset: Reset to master data PUTs the master value", async () => {
+    seedStatus("drafted");
+    const master = siRead(S).consignee;
+    await mockShippingInstructionsApi.save(S, { consignee: "Edited consignee" }, {});
+    const save = vi.spyOn(mockShippingInstructionsApi, "save");
+    renderScreen();
+    const reset = await screen.findByRole("button", { name: "Reset to master data" });
+    fireEvent.click(reset);
+    fireEvent.keyDown(document.body, { key: "s", ctrlKey: true });
+    await waitFor(() => expect(save).toHaveBeenCalled(), { timeout: 4000 });
+    expect(save.mock.calls[0][1]).toEqual({ consignee: master });
+    await waitFor(() => expect(siRead(S).edited_fields).not.toContain("consignee"));
   });
 
   it("ac5_phone: the data/preview switch and the bottom action bar are there for phones", async () => {

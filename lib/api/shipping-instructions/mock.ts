@@ -94,20 +94,20 @@ export function siRead(shipmentId: string): ShippingInstructions {
   return structuredClone({ ...d.si, master_values: master });
 }
 
+/** The backend's content rules (si_draft_service): a bad field answers 422 `si_field_invalid {field}`. */
 function checkWrite(w: ShippingInstructionsWrite) {
-  const issues: { field: string; msg: string }[] = [];
-  if (w.transport_document_type && !["BL", "AWB", "CMR", "CIM"].includes(w.transport_document_type)) issues.push({ field: "transport_document_type", msg: "Input should be 'BL', 'AWB', 'CMR' or 'CIM'" });
-  if (w.bl_form && !["order", "straight", "sea_waybill"].includes(w.bl_form)) issues.push({ field: "bl_form", msg: "Input should be 'order', 'straight' or 'sea_waybill'" });
+  const bad = (field: string, msg: string) => unprocessable("si_field_invalid", msg, { field });
+  if (w.transport_document_type && !["BL", "AWB", "CMR", "CIM"].includes(w.transport_document_type)) throw bad("transport_document_type", "Input should be 'BL', 'AWB', 'CMR' or 'CIM'");
+  if (w.bl_form && !["order", "straight", "sea_waybill"].includes(w.bl_form)) throw bad("bl_form", "Input should be 'order', 'straight' or 'sea_waybill'");
   for (const k of ["originals_count", "copies_count"] as const) {
     const n = w[k];
-    if (n !== null && n !== undefined && (!Number.isInteger(n) || n < 0 || n > 99)) issues.push({ field: k, msg: "Input should be between 0 and 99" });
+    if (n !== null && n !== undefined && (!Number.isInteger(n) || n < 0 || n > 9)) throw bad(k, "Use a whole number from 0 to 9.");
   }
-  for (const k of ["shipper", "consignee"] as const) if (k in w && !w[k]?.trim()) issues.push({ field: k, msg: "String should have at least 1 character" });
-  for (const [k, max] of [["shipper", 2000], ["consignee", 2000], ["notify", 2000], ["also_notify", 2000], ["shipping_marks", 2000], ["lc_clauses", 5000], ["special_instructions", 5000]] as const) {
+  for (const k of ["shipper", "consignee"] as const) if (k in w && !w[k]?.trim()) throw invalid([{ field: k, msg: "String should have at least 1 character" }]);
+  for (const [k, max] of [["shipper", 1000], ["consignee", 1000], ["notify", 1000], ["also_notify", 1000], ["shipping_marks", 1000], ["lc_clauses", 4000], ["special_instructions", 2000], ["freight_payable_at", 200], ["place_of_receipt", 200], ["place_of_delivery", 200]] as const) {
     const v = w[k];
-    if (typeof v === "string" && v.length > max) issues.push({ field: k, msg: `String should have at most ${max} characters` });
+    if (typeof v === "string" && v.length > max) throw bad(k, `Keep this to ${max} characters or fewer.`);
   }
-  if (issues.length) throw invalid(issues);
 }
 
 function message(s: OpsShipment, si: ShippingInstructions, forwarder: NonNullable<OpsShipment["forwarder"]>, contacts: { id: string; name: string }[], body: { channel?: "email" | "whatsapp"; subject?: string | null; body?: string | null; send_at?: string | null; template_id?: string | null }): OutboundMessage {

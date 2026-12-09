@@ -214,7 +214,7 @@ function Si({ facts }: { facts: ShipmentFacts }) {
         ) : (
           <>
             {si.status === "sent" && si.sent_at && <SentBanner si={si} facts={facts} />}
-            {si.status === "draft" && !changedSinceSent && <Callout tone="warn">{t("si.statusDraft")}</Callout>}
+            {si.status === "draft" && !!si.document_id && !changedSinceSent && <Callout tone="warn">{t("si.statusDraft")}</Callout>}
             {si.status === "drafted" && !dirty && <Callout tone="info">{t("si.statusDrafted")}</Callout>}
             {changedSinceSent && <Callout tone="warn">{t("si.changedSinceSent")}</Callout>}
             {stale412 && (
@@ -256,13 +256,13 @@ function Si({ facts }: { facts: ShipmentFacts }) {
                       onChange={(x) => set("originals_count", x === "" ? null : Number(x))}
                       scale={0}
                       min="0"
-                      max="99"
+                      max="9"
                       steppers
                       disabled={readOnly}
                       error={fieldErrors.originals_count}
                       hint={facts.lc ? <span className={cn(v.originals_count !== null && v.originals_count !== facts.lc.originals_required && "text-warn-ink")}>{t("si.lcOriginals", { count: facts.lc.originals_required })}</span> : undefined}
                     />
-                    <NumberInput label={t("td.copies")} value={v.copies_count === null ? "" : String(v.copies_count)} onChange={(x) => set("copies_count", x === "" ? null : Number(x))} scale={0} min="0" max="99" steppers error={fieldErrors.copies_count} disabled={readOnly} optional />
+                    <NumberInput label={t("td.copies")} value={v.copies_count === null ? "" : String(v.copies_count)} onChange={(x) => set("copies_count", x === "" ? null : Number(x))} scale={0} min="0" max="9" steppers error={fieldErrors.copies_count} disabled={readOnly} optional />
                     <Select label={t("td.freight")} value={v.freight_terms ?? ""} onChange={(x) => set("freight_terms", (x || null) as Values["freight_terms"])} options={[{ value: "prepaid", label: t("td.prepaid") }, { value: "collect", label: t("td.collect") }]} placeholder={t("td.choose")} error={fieldErrors.freight_terms} disabled={readOnly} />
                     <TextInput label={t("si.payableAt")} value={v.freight_payable_at ?? ""} onChange={(x) => set("freight_payable_at", x || null)} error={fieldErrors.freight_payable_at} disabled={readOnly} optional />
                   </div>
