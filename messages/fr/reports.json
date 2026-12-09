@@ -599,6 +599,7 @@
     "inUseTitle": "Cette vue est encore utilisée",
     "menuLabel": "Vues enregistrées : {name}",
     "nameRequired": "Donnez un nom à la vue",
+    "teamRestricted": "Les vues d'équipe ne peuvent pas inclure de colonnes de montants ou de coûts",
     "saveHelp": "Conserve les filtres, le regroupement, le tri, les colonnes et le graphique.",
     "saveTitle": "Enregistrer cette vue",
     "teamShort": "Équipe",

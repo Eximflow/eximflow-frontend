@@ -599,6 +599,7 @@
     "inUseTitle": "Esta vista todavía está en uso",
     "menuLabel": "Vistas guardadas: {name}",
     "nameRequired": "Ponle nombre a la vista",
+    "teamRestricted": "Las vistas de equipo no pueden incluir columnas de importes ni de costes",
     "saveHelp": "Conserva los filtros, la agrupación, el orden, las columnas y el gráfico.",
     "saveTitle": "Guardar esta vista",
     "teamShort": "Equipo",
