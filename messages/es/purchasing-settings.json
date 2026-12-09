@@ -1,0 +1,38 @@
+{
+  "title": "Compras",
+  "intro": "Las reglas que siguen las recepciones de mercancía, los lotes y la conciliación de facturas de proveedores. Los cambios se aplican a las nuevas recepciones y facturas.",
+  "readOnly": "Puede ver estos ajustes, pero no cambiarlos. Pídaselo a un administrador.",
+  "matching": "Tolerancias de conciliación",
+  "receiving": "Recepción",
+  "fields": {
+    "price": "Tolerancia de precio",
+    "quantity": "Tolerancia de cantidad",
+    "amount": "Tolerancia de importe",
+    "matchType": "Tipo de conciliación predeterminado",
+    "overReceipt": "Recepción en exceso permitida",
+    "expiryDays": "Alerta de caducidad"
+  },
+  "help": {
+    "price": "Acepte un precio del proveedor hasta este porcentaje por encima de la orden de compra, por ejemplo un 2,5 % más.",
+    "quantity": "Acepte una cantidad facturada que difiera de la recibida hasta este porcentaje.",
+    "amount": "Acepte un total de factura que difiera de las líneas conciliadas hasta este porcentaje.",
+    "matchType": "Cómo se revisa una factura de proveedor antes de poder pagarla.",
+    "overReceipt": "Cuánto más que la cantidad pedida puede registrar una recepción, por ejemplo un 5 % más.",
+    "expiryDays": "Avise con estos días de antelación a la caducidad de un lote."
+  },
+  "matchType": {
+    "two_way": "A dos vías",
+    "three_way": "A tres vías"
+  },
+  "matchHelp": {
+    "two_way": "La orden de compra y la factura deben coincidir.",
+    "three_way": "La orden de compra, la recepción de mercancía y la factura deben coincidir."
+  },
+  "days": "días",
+  "required": "Introduzca un valor.",
+  "save": "Guardar ajustes",
+  "saved": "Ajustes de compras guardados.",
+  "conflict": "Alguien cambió estos ajustes; recargue",
+  "reload": "Recargar",
+  "loadError": "No se pudieron cargar los ajustes de compras."
+}

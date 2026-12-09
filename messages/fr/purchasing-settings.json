@@ -1,0 +1,38 @@
+{
+  "title": "Achats",
+  "intro": "Les règles suivies par les réceptions de marchandises, les lots et le rapprochement des factures fournisseur. Les changements s'appliquent aux nouvelles réceptions et factures.",
+  "readOnly": "Vous pouvez consulter ces réglages sans les modifier. Demandez à un administrateur.",
+  "matching": "Tolérances de rapprochement",
+  "receiving": "Réception",
+  "fields": {
+    "price": "Tolérance de prix",
+    "quantity": "Tolérance de quantité",
+    "amount": "Tolérance de montant",
+    "matchType": "Type de rapprochement par défaut",
+    "overReceipt": "Sur-réception autorisée",
+    "expiryDays": "Alerte d'expiration"
+  },
+  "help": {
+    "price": "Accepter un prix fournisseur jusqu'à ce pourcentage au-dessus de la commande, par exemple 2,5 % de plus.",
+    "quantity": "Accepter une quantité facturée qui diffère de la quantité reçue jusqu'à ce pourcentage.",
+    "amount": "Accepter un total de facture qui diffère des lignes rapprochées jusqu'à ce pourcentage.",
+    "matchType": "Comment une facture fournisseur est contrôlée avant de pouvoir être payée.",
+    "overReceipt": "De combien une réception peut dépasser la quantité commandée, par exemple 5 % de plus.",
+    "expiryDays": "Alerter ce nombre de jours avant l'expiration d'un lot."
+  },
+  "matchType": {
+    "two_way": "À deux voies",
+    "three_way": "À trois voies"
+  },
+  "matchHelp": {
+    "two_way": "La commande et la facture doivent concorder.",
+    "three_way": "La commande, la réception de marchandises et la facture doivent concorder."
+  },
+  "days": "jours",
+  "required": "Saisissez une valeur.",
+  "save": "Enregistrer les réglages",
+  "saved": "Réglages d'achats enregistrés.",
+  "conflict": "Quelqu'un a modifié ces réglages ; rechargez",
+  "reload": "Recharger",
+  "loadError": "Impossible de charger les réglages d'achats."
+}

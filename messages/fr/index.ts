@@ -30,6 +30,7 @@ import portals from "./portals.json";
 import ai from "./ai.json";
 import purser from "./purser.json";
 import apiKeys from "./api-keys.json"; // SET-19 (#165)
+import purchasingSettings from "./purchasing-settings.json"; // SET-01 Purchasing (#168)
 import entities from "./entities.json";
 
 const fr = {
@@ -62,6 +63,7 @@ const fr = {
   ai,
   purser,
   "api-keys": apiKeys, // SET-19 (#165)
+  "purchasing-settings": purchasingSettings, // SET-01 Purchasing (#168)
   entities,
 };
 
