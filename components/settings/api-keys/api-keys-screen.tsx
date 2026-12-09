@@ -101,7 +101,6 @@ export function ApiKeysScreen() {
             sorting="server"
             onRowOpen={(k) => setDetailId(k.id)}
             rowActions={actions}
-            rowMuted={(k) => k.state === "revoked" || k.state === "expired"}
             hasMore={list.hasMore}
             loadingMore={list.isLoadingMore}
             onLoadMore={() => void list.loadMore()}
