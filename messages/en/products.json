@@ -729,12 +729,10 @@
     "noteNoWrite": "Your role can read worksheets but not change them.",
     "emptyTitle": "No origin worksheets yet",
     "emptyBody": "Enter the price and the bill of materials for a trade agreement to see whether the product qualifies.",
-    "loadError": "The origin worksheets didn't load.",
     "open": "Open worksheet",
     "validUntil": "Valid until {date}",
     "noEnd": "No end date",
     "confirmedOn": "Confirmed {date}",
-    "confirmedBy": "Confirmed {date} by {who}",
     "notConfirmed": "Not confirmed",
     "version": "Version {n}",
     "replaced": "Replaced by a newer version",
@@ -770,17 +768,13 @@
       "title": "Origin worksheet",
       "titleLoading": "Origin worksheet",
       "subtitle": "{sku} · {name}",
-      "done": "Back to product",
-      "notFound": "This worksheet isn't available."
+      "done": "Back to product"
     },
     "fields": {
       "agreement": "Trade agreement",
-      "hs": "Product HS code",
       "basis": "Price basis",
       "price": "Price",
-      "currency": "Currency (inputs use it too)",
-      "validFrom": "Valid from",
-      "validTo": "Valid until"
+      "currency": "Currency (inputs use it too)"
     },
     "grid": {
       "label": "Bill of materials",
@@ -797,8 +791,7 @@
     "save": {
       "saving": "Updating result…",
       "saved": "Result is up to date",
-      "invalid": "Fix the marked cells to update the result.",
-      "failed": "The last change wasn't saved."
+      "invalid": "Fix the marked cells to update the result."
     },
     "result": {
       "title": "Result",
