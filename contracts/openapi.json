@@ -31636,6 +31636,11 @@
           "source_label": {
             "title": "Source Label",
             "type": "string"
+          },
+          "verified": {
+            "default": true,
+            "title": "Verified",
+            "type": "boolean"
           }
         },
         "required": [
@@ -31710,7 +31715,8 @@
         "enum": [
           "quotation",
           "party",
-          "contact"
+          "contact",
+          "message"
         ],
         "title": "DraftKind",
         "type": "string"
@@ -31750,7 +31756,8 @@
               "invalid_value",
               "no_catalogue_match",
               "no_list_price",
-              "tax_id_invalid"
+              "tax_id_invalid",
+              "unsupported_fact"
             ],
             "title": "Reason",
             "type": "string"
@@ -128625,7 +128632,7 @@
     },
     "/api/v1/ai/drafts": {
       "post": {
-        "description": "Values come with a verbatim quote from the source (or the record they come from) and a\nconfidence; prices, customers and products come from your records, never from the source.\nFields already filled in `current` are never offered. 403 permission or `costs_hidden`, 404\nsubject or source, 409 `ai_feature_disabled` / `document_not_ready`, 422\n`draft_source_required` / `draft_subject_unsupported` / `document_no_text` / `draft_failed`,\n503 `draft_deferred`.",
+        "description": "Values come with a verbatim quote from the source (or the record they come from) and a\nconfidence; prices, customers and products come from your records, never from the source.\nFields already filled in `current` are never offered. Kind `message` writes the composer's\n`subject` (email only; `current.channel`) and `body` and never states a figure, link or\naddress the source or instruction doesn't (`unsupported_fact`). A scanned document is read\nby OCR, else from its page images (`evidence[].verified` false). 403 permission or\n`costs_hidden`, 404\nsubject or source, 409 `ai_feature_disabled` / `document_not_ready`, 422\n`draft_source_required` / `draft_subject_unsupported` / `document_no_text` / `draft_failed`,\n503 `draft_deferred`.",
         "operationId": "create_ai_draft",
         "requestBody": {
           "content": {
