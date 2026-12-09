@@ -4,7 +4,8 @@
  * (INC-03), licences (LIC-01…03) and the compliance calendar (CMP-01). Same rules as the contract resources:
  * versions (412), state checks (409), input checks (422), role checks (403), live events.
  */
-import { dayFromNow, mockPage } from "@/lib/api/core/mock";
+import { dayFromNow, mockError, mockPage } from "@/lib/api/core/mock";
+import type { ApiError } from "@/lib/api/core/errors";
 import * as D from "../decimal";
 import { addDays, compareDates } from "../dates";
 import { conflict, notFound, unprocessable } from "../adapter";
@@ -558,18 +559,23 @@ function scripRead(x: Scrip): Scrip {
   return { ...r, amounts_visible: false, face_value: "0", utilised_amount: "0", transferred_amount: "0", balance_amount: "0", transfer_discount: "0", credited_total: null, movements: r.movements.map((m) => ({ ...m, amount: "0", price: null, discount: null })) };
 }
 
+/** The backend's scrip error codes (`details.code`) that have no shared money copy. */
+function scripError(status: 409 | 422, code: string, detail: string): ApiError {
+  return mockError(status, detail, { code }, status === 409 ? "Conflict" : "Unprocessable");
+}
+
 function findScrip(id: string): Scrip {
   const x = s().scrips.find((y) => y.id === id);
   if (!x) throw notFound("scrip_not_found");
   return x;
 }
 
-export function listScrips(q: { status?: string[] | null; programme_code?: string | null; expiring_before?: string | null } = {}): { items: Scrip[]; next_cursor: string | null } {
+export function listScrips(q: { status?: string[] | null; programme_code?: string | null; expiring_before?: string | null; cursor?: string | null; limit?: number | null } = {}): { items: Scrip[]; next_cursor: string | null } {
   requireRead();
   const rows = s()
     .scrips.map(scripRead)
     .filter((x) => (!q.status?.length || q.status.includes(x.status)) && (!q.programme_code || x.programme_code === q.programme_code) && (!q.expiring_before || compareDates(x.expires_on, q.expiring_before) <= 0));
-  return mockPage(rows.sort((a, b) => compareDates(a.expires_on, b.expires_on)), { limit: 200 });
+  return mockPage(rows.sort((a, b) => compareDates(a.expires_on, b.expires_on)), { cursor: q.cursor, limit: q.limit ?? 50 });
 }
 
 /** The pack gives a scrip its validity when the caller leaves the expiry out (mock: 12 months from issue). */
@@ -583,9 +589,18 @@ export function createScrip(body: ScripCreate): Scrip {
   requireWrite();
   const prog = programmeFor(WORKSPACE.pack, body.programme_code);
   if (!prog) throw unprocessable("programme_unknown", { programme: body.programme_code }, "programme_code");
-  if (!prog.scrip) throw unprocessable("programme_unknown", { programme: prog.name }, "programme_code");
+  if (!prog.scrip) throw scripError(422, "programme_has_no_scrips", `${prog.name} doesn't pay in scrips.`);
   if (!D.isPositiveAmount(body.face_value)) throw unprocessable("amount_not_positive", undefined, "face_value");
   if (!D.fitsMinorUnit(body.face_value, body.currency)) throw unprocessable("amount_precision", { currency: body.currency }, "face_value");
+  const credited: string[] = [];
+  for (const cid of body.incentive_ids ?? []) {
+    const c = incentiveRecs().find((y) => y.id === cid);
+    if (!c) throw unprocessable("incentive_not_found");
+    if (c.programme_code !== prog.code) throw scripError(422, "incentive_programme_mismatch", `That claim is under ${c.programme_code}, not ${prog.code}.`);
+    if (c.status !== "received" || c.received_amount == null) throw scripError(422, "incentive_not_credited", "That claim hasn't been credited yet.");
+    if (c.currency !== body.currency) throw scripError(422, "incentive_currency_mismatch", `That claim is in ${c.currency ?? ""}, the scrip in ${body.currency}.`);
+    credited.push(c.received_amount);
+  }
   const x: Scrip = {
     id: newId(KIND.scrip),
     number: body.number,
@@ -602,7 +617,7 @@ export function createScrip(body: ScripCreate): Scrip {
     status: "active",
     status_label: SCRIP_STATUS_LABELS.active,
     incentive_ids: body.incentive_ids ?? [],
-    credited_total: null,
+    credited_total: credited.length ? D.roundMoney(D.sum(credited), body.currency) : null,
     transfer_discount: "0",
     notes: body.notes ?? null,
     movements: [],
@@ -619,6 +634,7 @@ function move(id: string, kind: "utilise" | "transfer", body: ScripUtilise | Scr
   requireWrite();
   const x = findScrip(id);
   checkVersion(x.version, ifMatch, true);
+  if (kind === "transfer" && !programmeFor(x.pack_code, x.programme_code)?.scrip) throw scripError(422, "scrip_not_transferable", `${x.programme_name} scrips can't be transferred.`);
   const p = scripProblem(x, body, today());
   if (p) raise(p);
   const amount = D.roundMoney(body.amount, x.currency);
@@ -645,7 +661,7 @@ export function updateScrip(id: string, body: ScripUpdate, ifMatch?: string | nu
   requireWrite();
   const x = findScrip(id);
   checkVersion(x.version, ifMatch, true);
-  if (body.expires_on && !body.expiry_reason) throw unprocessable("scrip_expired", { date: body.expires_on }, "expiry_reason");
+  if (body.expires_on && compareDates(body.expires_on, x.issued_on) <= 0) throw scripError(422, "scrip_dates", "The expiry must be after the issue date.");
   if (body.expires_on) x.expires_on = body.expires_on;
   if (body.notes !== undefined) x.notes = body.notes;
   x.version += 1;
@@ -658,7 +674,7 @@ export function reverseScripMovement(id: string, movementId: string, reason: str
   checkVersion(x.version, ifMatch, true);
   const m = x.movements.find((y) => y.id === movementId);
   if (!m) throw notFound("scrip_not_found");
-  if (m.reversed_at) throw notFound("scrip_not_found");
+  if (m.reversed_at) throw scripError(409, "movement_reversed", "That entry is already reversed.");
   m.reversed_at = now();
   m.reversal_reason = reason;
   if (m.kind === "utilise") x.utilised_amount = D.roundMoney(D.sub(x.utilised_amount, m.amount), x.currency);

@@ -9,6 +9,7 @@ import { mockError } from "@/lib/api/core/mock";
 import * as ops from "@/lib/api/core/ops";
 import { incentivesApi, incentivesHttp, incentivesMock, type Scrip } from "@/lib/api/incentives";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
+import { incentiveRecs } from "@/lib/api/payments/mock/db";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { AddScripDialog, ScripActionDialog, ScripMovementsDialog, scripProgrammes, scripTransferable } from "../scrip-dialogs";
 
@@ -81,6 +82,38 @@ describe("scrip dialogs in mock mode", () => {
     const after = (await incentivesApi.scrips()).items;
     expect(after.length).toBe(before + 1);
     expect(after.find((s) => s.number === "RODTEP-NEW-1")?.expires_on).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it("ticking a credited claim sends its id and the credited total as the face value", async () => {
+    // The seed has no credited RODTEP claim without a scrip: credit two so one pick and a total are both visible.
+    const free = incentiveRecs().filter((c) => c.programme_code === "RODTEP" && !c.scrip_ref).slice(0, 2);
+    expect(free.length).toBeGreaterThan(0);
+    free.forEach((c, i) => Object.assign(c, { status: "received", currency: "INR", received_amount: i === 0 ? "1250.00" : "500.00" }));
+    const claim = free[0]!;
+    const create = vi.spyOn(incentivesMock, "createScrip");
+    render(<AddScripDialog open onClose={() => undefined} />, { wrapper: Providers });
+    fireEvent.change(screen.getByLabelText(/^Scrip number/), { target: { value: "RODTEP-CLAIMS-1" } });
+    const box = await screen.findByRole("checkbox", { name: new RegExp(claim.declaration_ref ?? claim.id.slice(0, 8)) });
+    fireEvent.click(box);
+    expect(screen.getByText(/^Credited:/)).toBeTruthy();
+    await waitFor(() => expect((screen.getByRole("button", { name: "Add scrip" }) as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(screen.getByRole("button", { name: "Add scrip" }));
+    await waitFor(() => expect(create).toHaveBeenCalled());
+    const body = create.mock.calls[0]![0];
+    expect(body.incentive_ids).toEqual([claim.id]);
+    expect(Number(body.face_value)).toBe(Number(claim.received_amount));
+    expect(body.currency).toBe(claim.currency);
+  });
+
+  it("the mock refuses what the backend refuses: a non-scrip programme, a claim not credited, a second reversal", async () => {
+    const code = async (p: Promise<unknown>) => p.then(() => "ok", (e: { problem?: { details?: { code?: string } } }) => e.problem?.details?.code);
+    const base = { number: "N1", currency: "INR", face_value: "100", issued_on: "2026-12-01" };
+    expect(await code(incentivesApi.createScrip({ ...base, programme_code: "DBK" }))).toBe("programme_has_no_scrips");
+    const open = (await incentivesApi.list({ programme: "RODTEP" })).items.find((c) => c.status !== "received");
+    if (open) expect(await code(incentivesApi.createScrip({ ...base, programme_code: "RODTEP", incentive_ids: [open.id] }))).toBe("incentive_not_credited");
+    const s = await partlyUsed();
+    const after = await incentivesApi.reverseScripMovement(s.id, s.movements[0]!.id, "Wrong bill", s.version);
+    expect(await code(incentivesApi.reverseScripMovement(s.id, s.movements[0]!.id, "Again", after.version))).toBe("movement_reversed");
   });
 
   it("shows a backend code inline when creating fails", async () => {

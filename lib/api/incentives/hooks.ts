@@ -18,6 +18,7 @@ import type {
   LicenceLinkCreate,
   Scrip,
   ScripCreate,
+  ScripPage,
   ScripQuery,
   ScripTransfer,
   ScripUpdate,
@@ -81,8 +82,9 @@ export function useUpdateIncentive() {
 
 // ---------------------------------------------------------------- INC-03 scrips
 
+/** INC-03: every page of scrips, following the cursor (the screen loads more on demand). */
 export function useScrips(query: ScripQuery = {}) {
-  return useQuery({ queryKey: [...incentiveKeys.scrips(), query] as const, queryFn: () => incentivesApi.scrips(query) });
+  return useCursorList<Scrip, ScripPage>({ queryKey: [...incentiveKeys.scrips(), "infinite", query], fetchPage: (cursor) => incentivesApi.scrips({ ...query, cursor }) });
 }
 
 export function useCreateScrip() {

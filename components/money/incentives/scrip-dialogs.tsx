@@ -17,18 +17,15 @@ type Programme = ReturnType<typeof useHomePack>["programmes"][number];
  */
 export function scripProgrammes(packCode: string | null, programmes: readonly Programme[]): Programme[] {
   return programmes.filter((p) => {
-    const terms = (p as { scrip?: unknown }).scrip;
-    return terms !== undefined ? !!terms : !!packCode && !!programmeFor(packCode, p.code)?.scrip;
+    return p.scrip !== undefined ? !!p.scrip : !!packCode && !!programmeFor(packCode, p.code)?.scrip;
   });
 }
 
 /** A programme whose scrips can't be sold hides "Transfer". Unknown terms count as transferable. */
 export function scripTransferable(programmes: readonly Programme[], code: string): boolean {
-  const terms = (programmes.find((p) => p.code === code) as { scrip?: { transferable?: boolean } | null } | undefined)?.scrip;
-  return terms?.transferable !== false;
+  return programmes.find((p) => p.code === code)?.scrip?.transferable !== false;
 }
 
-const CREDITED = ["sanctioned", "received"] as const;
 
 export function ScripActionDialog({ scrip: s, kind, onClose }: { scrip: Scrip; kind: "utilise" | "transfer"; onClose: () => void }) {
   const t = useProceedsT();
@@ -44,7 +41,7 @@ export function ScripActionDialog({ scrip: s, kind, onClose }: { scrip: Scrip; k
   const [on, setOn] = useState<string | null>(today);
   const [error, setError] = useState<string | null>(null);
   const body = kind === "utilise" ? { amount, reference: ref, on } : { amount, counterparty: ref, price, on };
-  const p = amount ? scripProblem(s as Scrip, body, today) : null;
+  const p = amount ? scripProblem(s, body, today) : null;
   const ready = !!amount && !!ref.trim() && (kind === "utilise" || !!price);
   const busy = utilise.isPending || transfer.isPending;
   const discount = kind === "transfer" && amount && price && D.isPositive(amount) && D.isDecimal(price) ? D.sub(amount, price) : null;
@@ -139,17 +136,21 @@ export function AddScripDialog({ open, onClose }: { open: boolean; onClose: () =
       setError(null);
     }
   }
-  const claims = useIncentives({ programme, status: [...CREDITED] }, { enabled: open && !!programme });
-  const free = claims.items.filter((c) => !c.scrip_ref);
+  const claims = useIncentives({ programme, status: ["received"] }, { enabled: open && !!programme });
+  // Only credited claims (received, with the amount) that no scrip holds yet; after the first pick, only its currency.
+  const credited_ = claims.items.filter((c) => !c.scrip_ref && c.received_amount != null);
+  const firstPick = credited_.find((c) => c.id === picked[0]);
+  const free = firstPick ? credited_.filter((c) => c.currency === firstPick.currency) : credited_;
   const chosen = free.filter((c) => picked.includes(c.id));
-  const currency = chosen[0]?.currency ?? baseCurrency;
-  const credited = chosen.reduce((sum, c) => D.add(sum, c.received_amount ?? c.claimed_amount ?? c.expected_amount ?? "0"), "0");
+  const currency = firstPick?.currency ?? baseCurrency;
+  const credited = D.sum(chosen.map((c) => c.received_amount));
   const ready = number.trim() && programme && face && issued;
   function toggle(id: string, on: boolean) {
     const next = on ? [...picked, id] : picked.filter((x) => x !== id);
     setPicked(next);
-    const sum = free.filter((c) => next.includes(c.id)).reduce((acc, c) => D.add(acc, c.received_amount ?? c.claimed_amount ?? c.expected_amount ?? "0"), "0");
-    if (D.isPositive(sum)) setFace(D.roundMoney(sum, currency));
+    const first = credited_.find((c) => c.id === next[0]);
+    const sum = D.sum(credited_.filter((c) => next.includes(c.id)).map((c) => c.received_amount));
+    if (first && D.isPositive(sum)) setFace(D.roundMoney(sum, first.currency ?? currency));
   }
   async function submit() {
     if (!ready) return;
@@ -196,7 +197,7 @@ export function AddScripDialog({ open, onClose }: { open: boolean; onClose: () =
             <p className="text-[12.5px] text-ink-4">{tm("scrip.noClaims")}</p>
           ) : (
             free.map((c) => (
-              <Checkbox key={c.id} checked={picked.includes(c.id)} onChange={(on) => toggle(c.id, on)} label={`${c.declaration_ref ?? c.id.slice(0, 8)} · ${moneyLabel(c.received_amount ?? c.claimed_amount ?? c.expected_amount, c.currency)}`} />
+              <Checkbox key={c.id} checked={picked.includes(c.id)} onChange={(on) => toggle(c.id, on)} label={`${c.declaration_ref ?? c.id.slice(0, 8)} · ${moneyLabel(c.received_amount, c.currency)}`} />
             ))
           )}
           {chosen.length > 0 && <p className="text-[12px] text-ink-4">{tm("scrip.creditedTotal", { amount: moneyLabel(credited, currency) })}</p>}
@@ -222,14 +223,11 @@ export function ScripMovementsDialog({ scrip: s, canWrite, onClose }: { scrip: S
   const [target, setTarget] = useState<ScripMovement | null>(null);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
-  // The version moves on after a reversal: the dialog follows the scrip it was opened for until it closes.
-  const [version, setVersion] = useState(s.version);
   async function submit() {
     if (!target || !reason.trim()) return;
     setError(null);
     try {
-      const res = await reverse.mutateAsync({ id: s.id, movementId: target.id, reason: reason.trim(), version });
-      setVersion(res.version);
+      await reverse.mutateAsync({ id: s.id, movementId: target.id, reason: reason.trim(), version: s.version });
       toast(tm("scrip.reversedToast"), { tone: "ok" });
       onClose();
     } catch (e) {

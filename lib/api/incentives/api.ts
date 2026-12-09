@@ -18,10 +18,8 @@ export type IncentiveQuery = QueryOf<"/incentives">;
 
 export type ScripStatus = Schema<"ScripStatus">;
 export type ScripMovement = Schema<"ScripMovementRead">;
-type ScripRecord = Schema<"ScripRead">;
-/** The generated read model; the fields added with the real API stay optional so older fixtures still type. */
-export type Scrip = Omit<ScripRecord, "credited_total" | "transfer_discount" | "notes"> & Partial<Pick<ScripRecord, "credited_total" | "transfer_discount" | "notes">>;
-export type ScripPage = { items: Scrip[]; next_cursor?: string | null };
+export type Scrip = Schema<"ScripRead">;
+export type ScripPage = Schema<"Page_ScripRead_">;
 export type ScripCreate = Schema<"ScripCreate">;
 export type ScripUpdate = Schema<"ScripUpdate">;
 export type ScripUtilise = Schema<"ScripUtilise">;

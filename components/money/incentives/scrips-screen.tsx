@@ -43,7 +43,7 @@ export function ScripsScreen() {
     [t],
   );
   const list = useListState<Scrip>({ page: "scrips", fields, quickFilters: quick, defaults: { sort: [{ id: "expires_on", desc: false }] } });
-  const rows = useMemo(() => list.apply(q.data?.items ?? [], { search: (r) => [r.number, r.programme_name].join(" ") }), [list, q.data]);
+  const rows = useMemo(() => list.apply(q.items, { search: (r) => [r.number, r.programme_name].join(" ") }), [list, q.items]);
 
   const columns = useMemo<TableColumn<Scrip>[]>(
     () => [
@@ -69,6 +69,7 @@ export function ScripsScreen() {
         },
         card: "subtitle",
       },
+      { id: "credited", header: tm("scrip.credited"), kind: "money", money: (r) => (r.amounts_visible && r.credited_total != null ? { amount: r.credited_total, currency: r.currency } : null), card: "hidden" },
       { id: "face", header: t("scrip.face"), kind: "money", money: (r) => (r.amounts_visible ? { amount: r.face_value, currency: r.currency } : null), card: "hidden" },
       { id: "used", hidden: true, header: t("scrip.utilised"), kind: "money", money: (r) => (r.amounts_visible ? { amount: r.utilised_amount, currency: r.currency } : null), card: "hidden" },
       { id: "transferred", header: t("scrip.transferred"), kind: "money", money: (r) => (r.amounts_visible ? { amount: r.transferred_amount, currency: r.currency } : null), hidden: true, card: "hidden" },
@@ -98,7 +99,7 @@ export function ScripsScreen() {
     ],
     [t, tm, today],
   );
-  const fitted = useFittedColumns(columns, ["transferred", "programme", "face"]);
+  const fitted = useFittedColumns(columns, ["transferred", "credited", "programme", "face"]);
 
   return (
     <>
@@ -115,9 +116,9 @@ export function ScripsScreen() {
           { id: "expires_on", label: t("scrip.expires") },
           { id: "balance", label: t("scrip.balance") },
         ]}
-        loading={q.isLoading}
-        error={q.error}
-        onRetry={() => q.refetch()}
+        loading={q.query.isLoading}
+        error={q.query.error}
+        onRetry={() => q.query.refetch()}
         isEmpty={rows.length === 0}
         empty={{ title: t("scrip.emptyTitle"), body: t("scrip.emptyBody") }}
       >
@@ -137,6 +138,9 @@ export function ScripsScreen() {
             ];
           }}
           onRowOpen={(r) => (canWrite && D.isPositive(r.balance_amount) && r.status !== "expired" ? setActing({ s: r, kind: "utilise" }) : r.movements.length > 0 ? setViewing(r) : undefined)}
+          hasMore={q.hasMore}
+          loadingMore={q.isLoadingMore}
+          onLoadMore={q.loadMore}
           persistKey="money-scrips"
         />
       </ListPage>
