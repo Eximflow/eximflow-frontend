@@ -1763,8 +1763,6 @@
     "noRules": "Aucune règle de résidence ne s’applique.",
     "toVerify": "Règle à vérifier",
     "duty": "Votre devoir de responsable du traitement :",
-    "source": "Source {n}",
-    "error": "Impossible de charger les règles de région des données.",
-    "retry": "Réessayer"
+    "source": "Source {n}"
   }
 }

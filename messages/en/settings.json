@@ -1763,8 +1763,6 @@
     "noRules": "No residency rules apply.",
     "toVerify": "Rule to verify",
     "duty": "Your duty as data controller:",
-    "source": "Source {n}",
-    "error": "Couldn’t load the data-region rules.",
-    "retry": "Try again"
+    "source": "Source {n}"
   }
 }
