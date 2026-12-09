@@ -360,7 +360,32 @@
     "title": "Facturas de proveedor",
     "description": "Las facturas de esta orden están en Dinero.",
     "body": "Abre las facturas de proveedor de {ref} para ver lo facturado y pagado.",
-    "open": "Abrir facturas"
+    "open": "Abrir facturas",
+    "intro": "Facturas de proveedor registradas para {ref}.",
+    "new": "Añadir factura",
+    "emptyTitle": "Aún no hay facturas de esta orden",
+    "emptyBody": "Añade la factura del proveedor para compararla con la orden y la mercancía recibida.",
+    "ref": "Factura",
+    "billNo": "N.º de factura del proveedor",
+    "due": "Vence",
+    "total": "Total",
+    "settled": "Liquidado",
+    "match": "Conciliación",
+    "status": "Estado",
+    "openBill": "Abrir la factura {ref}",
+    "matchStatus": {
+      "matched": "Conciliada",
+      "within_tolerance": "Dentro de la tolerancia",
+      "mismatch": "Con diferencias",
+      "not_applicable": "Sin verificar"
+    },
+    "statuses": {
+      "draft": "Borrador",
+      "approved": "Aprobada",
+      "partially_paid": "Pagada en parte",
+      "paid": "Pagada",
+      "cancelled": "Cancelada"
+    }
   },
   "docs": {
     "title": "Documento de la orden de compra",
