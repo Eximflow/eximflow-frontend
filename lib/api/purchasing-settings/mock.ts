@@ -43,9 +43,9 @@ export const purchasingSettingsMock: PurchasingSettingsApi = {
         version: before.version + 1,
       };
       purchasingSettingsTable.put(next);
-      const { version: _b, ...was } = before;
-      const { version: _a, ...now } = next;
-      audit({ subject_type: "purchasing_settings", subject_id: null, action: "update", summary: "Purchasing settings changed", diffs: diffOf(was, now) });
+      const { version, ...was } = before;
+      const { version: nextVersion, ...now } = next;
+      audit({ subject_type: "purchasing_settings", subject_id: null, action: "update", summary: `Purchasing settings changed (v${version} to v${nextVersion})`, diffs: diffOf(was, now) });
       return next;
     }),
 };
