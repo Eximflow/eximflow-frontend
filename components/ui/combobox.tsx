@@ -298,7 +298,7 @@ export function Combobox(props: ComboboxProps) {
           notify(e.target.value);
         }}
         onFocus={() => {
-          setOpen(true);
+          // WAI-ARIA combobox: the list opens on click, typing or ArrowDown, not on focus (dialogs focus their first field).
           if (onQueryChange && query === null) onQueryChange("");
         }}
         onClick={() => setOpen(true)}
@@ -559,7 +559,7 @@ export function MultiSelect(props: MultiSelectProps) {
           setOpen(true);
           notify(e.target.value);
         }}
-        onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
         onBlur={() => {
           setOpen(false);
           setQuery("");
