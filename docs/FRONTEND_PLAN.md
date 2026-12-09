@@ -368,3 +368,4 @@ All core APIs for C0–C6 exist on the backend `main` today; C7 (reports, import
 | Flag icon set and non-Latin fonts | F0 | Open-licensed SVG flags; Noto Sans families |
 | Dark mode | F0 | Yes, from F0 |
 | Design review cadence | every wave | Owner reviews each wave on staging against this plan before the next starts |
+
