@@ -121,12 +121,12 @@ test.describe("SHP-03d Booking", () => {
     await page.getByTestId("td-card").getByRole("button", { name: "Approve draft" }).click();
     const drawer = page.getByRole("dialog").filter({ hasText: "Check and approve the draft" });
     await drawer.getByRole("button", { name: "Approve draft" }).click();
-    await expect(page.getByText("Draft approved").first()).toBeVisible();
+    // The toast comes once the write and its refetch have settled. Until then the issue step is rebuilt under the pointer.
+    await expect(page.getByRole("status").getByText("Draft approved")).toBeVisible();
     const issue = page.getByRole("dialog").filter({ hasText: "Record the issued document" });
     await expect(issue.getByRole("textbox", { name: /^Issue date/ })).not.toHaveValue("");
     await issue.getByRole("button", { name: "Record issue" }).click();
-    // The toast comes once the write and its refetch have settled; the release step is rebuilt before then.
-    await expect(page.getByText("Issue recorded").first()).toBeVisible();
+    await expect(page.getByRole("status").getByText("Issue recorded")).toBeVisible();
     await expect(page.getByRole("dialog").getByRole("heading", { name: "Record the release" })).toBeVisible();
     const release = page.getByRole("dialog").filter({ hasText: "Record the release" });
     await expect(release.getByRole("combobox", { name: "Release method" })).toContainText("Presented to the bank");

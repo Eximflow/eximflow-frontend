@@ -247,6 +247,8 @@ test.describe("keyboard", () => {
 
   test("home: New shipment from the keyboard", async ({ page }) => {
     await open(page, "/");
+    // The header actions mount once the person's permissions load; tabbing earlier walks past them.
+    await expect(page.getByRole("link", { name: "New shipment" })).toBeVisible();
     await skipToMain(page);
     await tabTo(page, (el) => el.text === "New shipment", 10);
     await page.keyboard.press("Enter");
