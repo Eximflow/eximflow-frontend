@@ -45,7 +45,7 @@ test.describe("ORG-01 origin worksheet", () => {
     await expect(page).toHaveURL(new RegExp(`/products/${IPA}/origin/`));
     const result = page.getByTestId("origin-result");
     await expect(result.getByText("Qualifies · CTH or RVC")).toBeVisible();
-    await expect(result.getByText("85.0 %").first()).toBeVisible();
+    await expect(result.getByText("85.0 %", { exact: true }).first()).toBeVisible();
     await expect(result.getByText("Originating", { exact: true })).toBeVisible();
     await expect(result.getByText("Tariff shift ok")).toBeVisible();
     if (isPhone(page)) await noHorizontalScroll(page);
@@ -55,17 +55,14 @@ test.describe("ORG-01 origin worksheet", () => {
     test.skip(isPhone(page), "the spreadsheet grid is for keyboards; phones get cards");
     await openSeeded(page);
     const grid = page.getByRole("grid", { name: "Bill of materials" });
-    await grid.focus();
-    await page.keyboard.press("Control+ArrowUp");
-    await page.keyboard.press("Home");
-    // Second input (the catalyst): same heading as the product, and most of the price.
-    await page.keyboard.press("ArrowDown");
-    await page.keyboard.press("ArrowRight");
+    // Second input (the catalyst, grid row 3): same heading as the product, and most of the price. Cells are
+    // targeted by row and column, and the HS picker is closed before the next cell is touched.
+    const cell = (row: number, col: number) => grid.locator(`[role="row"][aria-rowindex="${row}"] [role="gridcell"][aria-colindex="${col}"]`);
+    await cell(3, 2).click();
     await page.keyboard.type("29051100");
     await page.keyboard.press("Enter");
-    await page.keyboard.press("ArrowUp");
-    await page.keyboard.press("ArrowRight");
-    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("listbox")).toHaveCount(0);
+    await cell(3, 4).click();
     await page.keyboard.type("700");
     await page.keyboard.press("Enter");
     const result = page.getByTestId("origin-result");

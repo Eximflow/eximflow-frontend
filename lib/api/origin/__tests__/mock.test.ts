@@ -46,6 +46,21 @@ describe("origin worksheets (mock)", () => {
     expect(isApiError(err) && err.code).toBe("origin_input_currency_mismatch");
   });
 
+  it("refuses prices finer than the currency, a missing HS code and a validity that ends before it starts", async () => {
+    await expect(api.create(IPA, { ...body, price_amount: "10.555" })).rejects.toMatchObject({ code: "origin_amount_precision" });
+    await expect(api.create(IPA, { ...body, hs_code: "" } as typeof body)).rejects.toMatchObject({ code: "origin_hs_code_required" });
+    await expect(api.create(IPA, { ...body, valid_from: "2026-05-01", valid_to: "2026-04-01" } as typeof body)).rejects.toMatchObject({ code: "origin_validity_order" });
+    await expect(api.create(IPA, { ...body, valid_from: "2000-01-01" } as typeof body)).rejects.toMatchObject({ code: "origin_agreement_not_in_force" });
+  });
+
+  it("refuses an edit to a replaced version with subject_archived", async () => {
+    const w = await api.create(IPA, body);
+    const c = await api.confirm(w.id, w.version);
+    await api.update(w.id, { price_amount: "1200" }, c.version);
+    const old = (await api.list(IPA, { include_archived: true })).items.find((x) => x.id === w.id)!;
+    await expect(api.update(w.id, { price_amount: "1300" }, old.version)).rejects.toMatchObject({ code: "subject_archived" });
+  });
+
   it("refuses an unknown agreement, a stale version and confirming a failing worksheet", async () => {
     await expect(api.create(IPA, { ...body, agreement_code: "NOPE" })).rejects.toMatchObject({ code: "origin_agreement_unknown" });
     const w = await api.create(IPA, body);

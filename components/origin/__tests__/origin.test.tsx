@@ -64,7 +64,8 @@ describe("origin tab on the real API", () => {
     unmount();
     vi.stubGlobal("fetch", vi.fn(async () => json({ title: "Forbidden", status: 403, detail: "no", code: "forbidden", details: { permission: "trade:read" } }, 403)));
     render(<Providers><OriginTab product={mockProduct(PEPPER)!} readOnly={false} /></Providers>);
-    await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("You don't have access to this")).toBeTruthy());
+    expect(screen.getByText("Your role can't see trade.")).toBeTruthy();
   });
 });
 
@@ -74,11 +75,36 @@ describe("origin worksheet screen", () => {
     render(<Providers><OriginWorksheetScreen productId={IPA} worksheetId={seed.id} /></Providers>);
     await waitFor(() => expect(screen.getByTestId("origin-result")).toBeTruthy());
     expect(screen.getByText("Qualifies · CTH or RVC")).toBeTruthy();
-    expect(screen.getAllByText(/62\.5 %|60\.0 %|\d+\.\d %/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText("85.0 %").length).toBeGreaterThan(0);
     expect(screen.getAllByTestId("origin-input-finding")).toHaveLength(2);
     expect(screen.getByText("Originating")).toBeTruthy();
     expect(screen.getByText("Tariff shift ok")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Confirm worksheet" })).toBeTruthy();
+  });
+
+  it("ac2_a_save_that_fails_the_shift_flips_the_result_and_marks_the_input_as_failing", async () => {
+    const [seed] = (await mockOriginApi.list(IPA)).items;
+    render(<Providers><OriginWorksheetScreen productId={IPA} worksheetId={seed.id} /></Providers>);
+    await waitFor(() => expect(screen.getByText("Qualifies · CTH or RVC")).toBeTruthy());
+    // The server's answer to a save whose second input keeps the product's heading and most of the price.
+    const saved = await mockOriginApi.update(seed.id, { inputs: [{ ...seed.inputs[0] }, { ...seed.inputs[1], hs_code: "29051100", value: "700" }] }, seed.version);
+    expect(saved.result_status).toBe("fail");
+    vi.spyOn(mockOriginApi, "update").mockResolvedValueOnce(saved);
+    fireEvent.change(await screen.findByLabelText("Price"), { target: { value: "1001" } });
+    await waitFor(() => expect(screen.getByText("Doesn't qualify · CTH or RVC")).toBeTruthy(), { timeout: 4000 });
+    expect(screen.getByText("Fails")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Confirm worksheet" }).hasAttribute("disabled")).toBe(true);
+  });
+
+  it("ac4_use_the_price_currency_for_all_inputs_clears_the_mismatch", async () => {
+    const [seed] = (await mockOriginApi.list(IPA)).items;
+    const update = vi.spyOn(mockOriginApi, "update").mockRejectedValueOnce(unprocessable("origin_input_currency_mismatch", "x"));
+    render(<Providers><OriginWorksheetScreen productId={IPA} worksheetId={seed.id} /></Providers>);
+    fireEvent.change(await screen.findByLabelText("Price"), { target: { value: "1200" } });
+    const fix = await screen.findByRole("button", { name: "Use USD for all inputs" }, { timeout: 4000 });
+    fireEvent.click(fix);
+    await waitFor(() => expect(screen.queryByTestId("origin-error")).toBeNull());
+    update.mockRestore();
   });
 
   it("ac3_confirm_locks_the_worksheet_and_offers_a_new_version", async () => {
