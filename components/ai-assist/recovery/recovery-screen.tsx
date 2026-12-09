@@ -85,10 +85,15 @@ export function RecoveryScreen() {
   const setParams = useSetParams();
   const [planning, setPlanning] = useState(false);
   const ai = useAiEnabled();
-  const list = useExceptions({});
-  const open = list.items.filter((e) => e.status === "open");
-  const closed = list.items.filter((e) => e.status !== "open");
-  const current = list.items.find((e) => e.id === id);
+  // The server pages newest first across every status, so each section asks for its own status.
+  const openList = useExceptions({ status: "open" });
+  const resolvedList = useExceptions({ status: "resolved" });
+  const dismissedList = useExceptions({ status: "dismissed" });
+  const list = openList;
+  const open = openList.items;
+  const closed = [...resolvedList.items, ...dismissedList.items].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  const closedMore = resolvedList.hasMore || dismissedList.hasMore;
+  const current = [...open, ...closed].find((e) => e.id === id);
   const hidden = isApiError(list.query.error, "costs_hidden");
 
   const openRow = (e: ExceptionListItem) => setParams({ shipment: e.shipment_id, id: e.id }, { push: true });
@@ -143,6 +148,11 @@ export function RecoveryScreen() {
                   ))}
                 </ul>
               )}
+              {openList.hasMore && (
+                <Button variant="ghost" className="my-2 self-center" onClick={() => void openList.loadMore()}>
+                  {t("exceptions.loadMore")}
+                </Button>
+              )}
             </section>
             {closed.length > 0 && (
               <section aria-labelledby="closed-plans" className="overflow-hidden rounded-panel border border-hairline bg-panel shadow-raise">
@@ -157,12 +167,19 @@ export function RecoveryScreen() {
                     <ExceptionRow key={e.id} e={e} i={i} onOpen={() => openRow(e)} />
                   ))}
                 </ul>
+                {closedMore && (
+                  <Button
+                    variant="ghost"
+                    className="my-2 self-center"
+                    onClick={() => {
+                      void resolvedList.loadMore();
+                      void dismissedList.loadMore();
+                    }}
+                  >
+                    {t("exceptions.loadMore")}
+                  </Button>
+                )}
               </section>
-            )}
-            {list.hasMore && (
-              <Button variant="ghost" className="self-center" onClick={() => void list.loadMore()}>
-                {t("exceptions.loadMore")}
-              </Button>
             )}
           </>
         )}

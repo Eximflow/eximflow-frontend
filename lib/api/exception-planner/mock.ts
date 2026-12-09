@@ -13,6 +13,7 @@ import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { badRequest, conflict, requireCostAccess, requirePermission, mockActor } from "@/lib/api/ai-admin/mock-gates";
 import { fixtureUuid, newUuid } from "@/lib/api/ai-admin/ids";
 import { PARTIES, SHIPMENTS, partyById, shipmentById, type WorldShipment } from "@/lib/api/ai-admin/world";
+import { mockAiFeatures } from "@/lib/api/me/mock";
 import { EXCEPTION_SUMMARY, planOptions, type PlanInput } from "./logic";
 import type { ExceptionKind, ExceptionListItem, ShipmentException } from "./types";
 
@@ -117,7 +118,8 @@ export function registerExceptionPlannerMocks(): void {
     guardRead();
     const items: ExceptionListItem[] = rows
       .filter((r) => (!query?.status || r.status === query.status) && (!query?.shipment_id || r.shipment_id === query.shipment_id))
-      .sort((a, b) => Number(b.status === "open") - Number(a.status === "open") || Date.parse(b.created_at) - Date.parse(a.created_at))
+      // Backend page_all: created_at, id descending (no open-first), live shipments only.
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0))
       .map((r) => ({ ...r, shipment_ref: shipmentById(r.shipment_id)!.ref }));
     return mockResponse(mockPage(items, { cursor: query?.cursor, limit: query?.limit ?? undefined }));
   });
@@ -141,11 +143,12 @@ export function registerExceptionPlannerMocks(): void {
     if (s.status === "closed") throw conflict("shipment_closed", "This shipment is closed.");
     const kind = body!.kind;
     if (body?.note && body.note.length > 1000) throw badRequest("note_too_long", "Keep the note under 1,000 characters.", { field: "note" });
-    const fresh = build(newUuid(), s, kind, { ageHours: 0, note: body?.note ?? null });
+    const wording = mockAiFeatures().enabled ? "ai" : "template";
+    const fresh = build(newUuid(), s, kind, { ageHours: 0, note: body?.note ?? null, wording });
     const existing = rows.find((r) => r.shipment_id === s.id && r.kind === kind && r.status === "open");
     let row: ShipmentException;
     if (existing) {
-      row = { ...existing, facts: fresh.facts, options: fresh.options, summary: fresh.summary, note: body?.note ?? existing.note, version: existing.version + 1 };
+      row = { ...existing, facts: fresh.facts, options: fresh.options, summary: fresh.summary, wording, note: body?.note ?? existing.note, version: existing.version + 1 };
       rows = rows.map((r) => (r.id === row.id ? row : r));
     } else {
       row = fresh;

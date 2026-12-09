@@ -106,10 +106,12 @@ describe("planner logic", () => {
 });
 
 describe("planner mock", () => {
-  it("lists open exceptions first across shipments with the shipment ref", async () => {
+  it("lists exceptions newest first across shipments with the shipment ref", async () => {
     const page = await exceptionPlannerApi.all();
-    expect(page.items.slice(0, 3).every((x) => x.status === "open")).toBe(true);
+    const times = page.items.map((x) => Date.parse(x.created_at));
+    expect(times).toEqual([...times].sort((a, b) => b - a));
     expect(page.items[0]).toMatchObject({ shipment_ref: "EXP-0421", wording: "ai" });
+    expect((await exceptionPlannerApi.all({ status: "open" })).items.every((x) => x.status === "open")).toBe(true);
     expect((await exceptionPlannerApi.all({ status: "resolved" })).items).toHaveLength(1);
     const first = page.items[0];
     expect(exceptionTone(first)).toBe("block");
@@ -127,6 +129,13 @@ describe("planner mock", () => {
     const all = (await exceptionPlannerApi.all()).items;
     expect(all.filter(isAiWorded).length).toBeGreaterThan(0);
     expect(all.some((x) => x.wording === "template" && !isAiWorded(x))).toBe(true);
+  });
+
+  it("words new and re-planned rows by AI when AI is on", async () => {
+    const s = ship("EXP-0425");
+    const e = await exceptionPlannerApi.plan(s.id, { kind: "eta_slip" });
+    expect(e.wording).toBe("ai");
+    expect((await exceptionPlannerApi.plan(s.id, { kind: "eta_slip" })).wording).toBe("ai");
   });
 
   it("re-planning an open exception of the same kind refreshes it", async () => {
@@ -183,6 +192,10 @@ describe("planner mock", () => {
     await exceptionPlannerApi.all({ status: "open", shipmentId: "s1", limit: 5 });
     expect(calls[0].url).toMatch(/\/shipments\/s1\/exceptions\/e1\/choose$/);
     expect((calls[0].init.headers as Record<string, string>)["If-Match"]).toBe('W/"3"');
-    expect(calls[1].url).toMatch(/\/api\/v1\/exceptions\?.*status=open/);
+    expect(calls[1].url).toMatch(/\/api\/v1\/exceptions\?/);
+    const q = new URL(calls[1].url, "http://x").searchParams;
+    expect(q.get("status")).toBe("open");
+    expect(q.get("shipment_id")).toBe("s1");
+    expect(q.get("limit")).toBe("5");
   });
 });
