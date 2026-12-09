@@ -189,7 +189,7 @@ export const BUILTIN_LANGUAGES = Object.keys(LABELS);
 export function builtinSource(type: ComposeDocType, lang: string): string {
   const t = LABELS[lang] ?? LABELS.en;
   const dir = lang === "ar" ? ' dir="rtl"' : "";
-  const priced = type !== "PL" && type !== "SI" && type !== "VGM" && type !== "COO";
+  const priced = type !== "LABELS" && type !== "PL" && type !== "SI" && type !== "VGM" && type !== "COO";
   const lines = priced
     ? `{% for line in lines %}<tr><td>{{ line.description }}</td><td>{{ line.hs_code }}</td><td class="n">{{ line.quantity }} {{ line.unit }}</td><td class="n">{{ line.unit_price }}</td><td class="n">{{ line.amount }}</td></tr>{% endfor %}`
     : `{% for line in lines %}<tr><td>{{ line.description }}</td><td>{{ line.marks }}</td><td class="n">{{ line.packages_count }}</td><td class="n">{{ line.net_weight }}</td><td class="n">{{ line.gross_weight }}</td></tr>{% endfor %}`;

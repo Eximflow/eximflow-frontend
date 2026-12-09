@@ -893,6 +893,7 @@
       "no_packing_list": "Save the packing list first.",
       "labels_too_many": "More than 2,000 labels - print a range.",
       "package_range_invalid": "The package range isn't valid. Use numbers from the packing list, like 1-20 or 1-20,25."
-    }
+    },
+    "noDraftRole": "Your role can't draft documents, so labels can only be previewed."
   }
 }

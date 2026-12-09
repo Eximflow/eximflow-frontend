@@ -5,6 +5,8 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMe } from "@/lib/api/me";
+import { usePermission } from "@/lib/permissions";
+import { createStore, type Store } from "@/components/shell/store";
 import { useDocumentPreview, useGenerateDocument, type GenerateRequest } from "@/lib/api/documents";
 import { HtmlSheet } from "@/components/documents/shared";
 import { Button, Dialog, Segmented, TextInput, useToast } from "@/components/ui";
@@ -24,30 +26,39 @@ export interface LabelsChoice {
 export const DEFAULT_LABELS_CHOICE: LabelsChoice = { per: "package", pageSize: "A4", perPage: 4, range: "" };
 const PER_PAGE: LabelsPerPage[] = [1, 2, 4, 6, 8];
 
-const storageKey = (workspaceId: string) => `ef.labels.choice.${workspaceId}`;
+/** What is remembered per workspace: the layout, not the package range. */
+type Remembered = Pick<LabelsChoice, "per" | "pageSize" | "perPage">;
+const stores = new Map<string, Store<Remembered>>();
 
-/** The last choice made in this workspace (this browser). Anything unreadable falls back to the defaults. */
-export function readLabelsChoice(workspaceId: string): LabelsChoice {
-  try {
-    const raw = JSON.parse(window.localStorage.getItem(storageKey(workspaceId)) ?? "null") as Partial<LabelsChoice> | null;
-    if (!raw) return DEFAULT_LABELS_CHOICE;
-    return {
-      per: raw.per === "pallet" ? "pallet" : "package",
-      pageSize: raw.pageSize === "100x150mm" ? "100x150mm" : "A4",
-      perPage: PER_PAGE.includes(raw.perPage as LabelsPerPage) ? (raw.perPage as LabelsPerPage) : 4,
-      range: typeof raw.range === "string" ? raw.range : "",
-    };
-  } catch {
-    return DEFAULT_LABELS_CHOICE;
+function storeFor(workspaceId: string): Store<Remembered> {
+  let st = stores.get(workspaceId);
+  if (!st) {
+    st = createStore<Remembered>(`ef.labels.choice.${workspaceId}`, { per: DEFAULT_LABELS_CHOICE.per, pageSize: DEFAULT_LABELS_CHOICE.pageSize, perPage: DEFAULT_LABELS_CHOICE.perPage }, {
+      merge: (raw, initial) => {
+        const r = (raw ?? {}) as Partial<Remembered>;
+        return {
+          per: r.per === "pallet" ? "pallet" : initial.per,
+          pageSize: r.pageSize === "100x150mm" ? "100x150mm" : initial.pageSize,
+          perPage: PER_PAGE.includes(r.perPage as LabelsPerPage) ? (r.perPage as LabelsPerPage) : initial.perPage,
+        };
+      },
+    });
+    stores.set(workspaceId, st);
   }
+  return st;
 }
 
-export function saveLabelsChoice(workspaceId: string, choice: LabelsChoice) {
-  try {
-    window.localStorage.setItem(storageKey(workspaceId), JSON.stringify(choice));
-  } catch {
-    /* private mode: the choice just isn't remembered */
-  }
+/** The last layout chosen in this workspace (this browser); the defaults until the workspace is known. */
+export function readLabelsChoice(workspaceId: string | null): LabelsChoice {
+  if (!workspaceId) return DEFAULT_LABELS_CHOICE;
+  const st = storeFor(workspaceId);
+  st.reload();
+  return { ...st.get(), range: "" };
+}
+
+export function saveLabelsChoice(workspaceId: string | null, choice: LabelsChoice) {
+  if (!workspaceId) return;
+  storeFor(workspaceId).set({ per: choice.per, pageSize: choice.pageSize, perPage: choice.perPage });
 }
 
 /** The `generate_document` / `preview_document` body for LABELS. */
@@ -67,24 +78,37 @@ export function LabelsDialog({ open, onClose, shipmentId }: { open: boolean; onC
   const toast = useToast();
   const errorText = useOpsErrorText();
   const generate = useGenerateDocument();
-  const workspaceId = useMe().data?.tenant.id ?? "workspace";
+  const workspaceId = useMe().data?.tenant.id ?? null;
+  const canDraft = usePermission("documents:write");
+  const canPreview = usePermission("trade:read");
   const [choice, setChoice] = useState<LabelsChoice>(DEFAULT_LABELS_CHOICE);
   const [previewing, setPreviewing] = useState<GenerateRequest | null>(null);
   const [problem, setProblem] = useState<unknown>(null);
 
-  // The last choice for this workspace, each time the dialog opens.
-  const [wasOpen, setWasOpen] = useState(false);
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) {
-      setChoice(readLabelsChoice(workspaceId));
-      setPreviewing(null);
-      setProblem(null);
+  // The last layout for this workspace, each time the dialog opens (and once the workspace is known).
+  const [touched, setTouched] = useState(false);
+  const [synced, setSynced] = useState<string | null>(null);
+  const target = open ? (workspaceId ?? "pending") : null;
+  if (synced !== target) {
+    setSynced(target);
+    if (target) {
+      const fresh = synced === null;
+      // A workspace that arrives after the person started choosing doesn't overwrite what they picked.
+      if (fresh || !touched) {
+        const saved = readLabelsChoice(workspaceId);
+        setChoice((c) => ({ ...saved, range: fresh ? "" : c.range }));
+      }
+      if (fresh) {
+        setTouched(false);
+        setPreviewing(null);
+        setProblem(null);
+      }
     }
   }
 
   const request = useMemo(() => labelsRequest(shipmentId, choice), [shipmentId, choice]);
   const change = (patch: Partial<LabelsChoice>) => {
+    setTouched(true);
     setChoice((c) => ({ ...c, ...patch }));
     setPreviewing(null);
     setProblem(null);
@@ -101,6 +125,7 @@ export function LabelsDialog({ open, onClose, shipmentId }: { open: boolean; onC
   };
 
   const draft = async () => {
+    if (!canDraft) return;
     setProblem(null);
     try {
       saveLabelsChoice(workspaceId, choice);
@@ -126,10 +151,10 @@ export function LabelsDialog({ open, onClose, shipmentId }: { open: boolean; onC
           <Button variant="secondary" onClick={onClose} disabled={generate.isPending}>
             {t("labels.cancel")}
           </Button>
-          <Button variant="secondary" onClick={() => { saveLabelsChoice(workspaceId, choice); setProblem(null); setPreviewing(request); }} loading={preview.isFetching}>
+          <Button variant="secondary" onClick={() => { saveLabelsChoice(workspaceId, choice); setProblem(null); setPreviewing(request); }} loading={preview.isFetching} disabled={!canPreview}>
             {t("labels.preview")}
           </Button>
-          <Button variant="primary" onClick={draft} loading={generate.isPending}>
+          <Button variant="primary" onClick={draft} loading={generate.isPending} disabled={!canDraft}>
             {t("labels.submit")}
           </Button>
         </>
@@ -181,6 +206,7 @@ export function LabelsDialog({ open, onClose, shipmentId }: { open: boolean; onC
           )}
           <TextInput label={t("labels.range")} value={choice.range} onChange={(range) => change({ range })} placeholder="1-20" hint={t("labels.rangeHint")} />
 
+          {!canDraft && <p className="m-0 text-[12.5px] leading-[18px] text-ink-4">{t("labels.noDraftRole")}</p>}
           {failure != null && (
             <div role="alert" className="flex flex-col gap-1 rounded-card border border-block-line bg-block-tint px-3.5 py-3 text-[13px] text-block-ink">
               <span className="flex items-center gap-2 font-medium">

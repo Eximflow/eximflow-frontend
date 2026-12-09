@@ -4,7 +4,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ApiError } from "@/lib/api/core/errors";
-import { getApiMode } from "@/lib/api/core/config";
 import { cn } from "@/lib/cn";
 import { useShipmentFacts, type ShipmentFacts } from "@/lib/api/shipment-ops/facts";
 import { formatContainerNumber, useContainers } from "@/lib/api/containers";
@@ -404,6 +403,11 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
       />
       <main data-screen="SHP-11" className="mx-auto flex w-full max-w-[1880px] flex-col gap-5 px-4 pb-32 pt-5 md:px-6 md:pb-10">
         <ClosedNotice facts={facts} />
+        {pl.data && !pl.data.exists && (
+          <p data-testid="labels-hint" className="m-0 text-[12.5px] text-ink-4">
+            {t("labels.action")}: {t("labels.saveFirst")}
+          </p>
+        )}
         {!pl.data || !draft ? (
           pl.error ? <ErrorPanel error={pl.error} onRetry={() => pl.refetch()} /> : <GridSkeleton />
         ) : (
@@ -567,7 +571,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
           }}
         />
       )}
-      <LabelsDialog open={labelsOpen} onClose={() => setLabelsOpen(false)} shipmentId={getApiMode() === "mock" ? facts.ref : facts.id} />
+      <LabelsDialog open={labelsOpen} onClose={() => setLabelsOpen(false)} shipmentId={facts.id} />
       {write.dialog}
     </>
   );
