@@ -25,7 +25,9 @@ test.describe("DOC-15 Legalisation", () => {
     const boxes = drawer.getByRole("checkbox");
     // Mock limitation: the documents mock and the shipments mock use different shipment ids, so once the documents
     // module is loaded no shipment record lists documents in mock mode. Then the drawer must say so and refuse to start.
-    if ((await drawer.getByText(/no documents yet/).count()) > 0) {
+    const empty = drawer.getByText(/no documents yet/);
+    await expect(boxes.first().or(empty)).toBeVisible();
+    if ((await empty.count()) > 0) {
       await drawer.getByRole("button", { name: "Start", exact: true }).click();
       await expect(drawer.getByText("Choose at least one document.")).toBeVisible();
       return;
