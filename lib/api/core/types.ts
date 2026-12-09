@@ -40,6 +40,8 @@ export interface Evidence {
   bbox?: [number, number, number, number];
   quote?: string;
   source_label: string;
+  /** False when the quote was read from a scanned image and not found in the document's text. */
+  verified?: boolean;
 }
 
 export interface AiMeta {

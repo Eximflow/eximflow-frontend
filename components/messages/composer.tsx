@@ -33,7 +33,10 @@ import {
 } from "@/lib/api/messages";
 import { useAttachmentOptions, useMessageTemplates, useParty, useRecipients, useRecordParty, useRenderedTemplate, useSendMessage } from "@/lib/api/messages/hooks";
 import { messagesApi } from "@/lib/api/messages";
+import type { DraftField } from "@/lib/api/ai-drafts";
 import { useQueryClient } from "@tanstack/react-query";
+import { FormDraftButton } from "@/components/ai";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { rememberUndo } from "./undo";
 
 export type ComposerMode = { kind: "reply"; threadId: string } | { kind: "record"; subject: { type: SubjectType; id: string }; partyId?: string | null; channel?: MessageChannel | null };
@@ -193,7 +196,17 @@ function ComposerForm({
     }
   };
 
+  // Draft with AI: only text the person hasn't typed is offered; the drafted text goes into the same fields and nothing is sent.
+  const outcome = useDraftOutcome();
+  const draftCurrent = (): Record<string, unknown> => ({ channel, ...(channel === "email" && shownSubject.trim() ? { subject: shownSubject } : {}), ...(shownBody.trim() ? { body: shownBody } : {}) });
+  const applyDraft = (picked: DraftField[]): DraftField[] => {
+    const take = picked.filter((f) => (f.path === "subject" && channel === "email") || f.path === "body");
+    for (const f of take) (f.path === "subject" ? setSubjectLine : setBody)(f.value);
+    return take;
+  };
+
   const done = (m: OutboundMessage) => {
+    outcome.saved({ subject: channel === "email" ? shownSubject : undefined, body: shownBody });
     rememberUndo(m.outbox_item_id, m.undo_until);
     const label = m.status === "scheduled" && m.send_at ? t("composer.scheduledToast", { time: formatTime(m.send_at) }) : t("composer.sentToast");
     // The composer closes now, so the undo runs outside its hooks (callbacks of an unmounted mutation never fire).
@@ -346,6 +359,11 @@ function ComposerForm({
           }}
           options={[{ value: "", label: t("composer.noTemplate") }, ...usable.map((x) => ({ value: x.id, label: x.name, hint: x.locale, description: x.purpose_label }))]}
         />
+        {canSend && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <FormDraftButton kind="message" size="sm" subject={subject} outcome={outcome} current={draftCurrent} apply={applyDraft} />
+          </div>
+        )}
         {channel === "email" && <TextInput label={t("composer.subject")} value={shownSubject} onChange={setSubjectLine} />}
         <Textarea
           label={channel === "whatsapp" && docs.length ? t("composer.caption") : t("composer.body")}

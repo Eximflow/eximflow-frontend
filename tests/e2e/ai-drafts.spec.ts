@@ -75,3 +75,35 @@ test.describe("quotation editor", () => {
     await noHorizontalScroll(page);
   });
 });
+
+/**
+ * FE #209 — "Draft with AI" in the message composer (MSG-01), mock mode. The drafted subject and body go into the
+ * composer for review; text the person already typed is kept; nothing is sent.
+ */
+const uid = (ns: string, n: number) =>
+  `${[...ns.slice(0, 4).padEnd(4, "-")].map((c) => c.charCodeAt(0).toString(16).padStart(2, "0")).join("").slice(0, 8)}-0000-4000-8000-${n.toString(16).padStart(12, "0")}`;
+const SHIPMENT_0418 = uid("shp", 418);
+
+test.describe("message composer", () => {
+  test("drafted text is shown for review; typed text is kept; nothing is sent", async ({ page }) => {
+    await page.goto(`/inbox?compose=shipment:${SHIPMENT_0418}`);
+    const drawer = page.getByRole("dialog", { name: "New message" });
+    await expect(drawer).toBeVisible();
+    await drawer.getByRole("textbox", { name: "Subject" }).fill("My own subject");
+    await drawer.getByRole("button", { name: "Draft with AI" }).click();
+    const source = page.getByRole("dialog", { name: "Draft with AI" }).filter({ hasText: "Choose what to draft from" });
+    await source.getByRole("radio", { name: "Pasted text" }).click();
+    await source.getByLabel("Text to draft from").fill("Please send the shipping documents for SH-26-0412.");
+    await source.getByRole("button", { name: "Draft", exact: true }).click();
+    const review = page.getByRole("dialog", { name: "Draft with AI" }).filter({ has: page.getByRole("button", { name: /^Use \d+ fields?$/ }) });
+    await expect(review).toBeVisible();
+    await expect(review.getByText("Left out: the source doesn’t state it")).toBeVisible();
+    // The subject was typed, so only the message body is offered.
+    await expect(review.getByText("Subject", { exact: true })).toHaveCount(0);
+    await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
+    await expect(drawer.getByRole("textbox", { name: "Subject" })).toHaveValue("My own subject");
+    await expect(drawer.getByRole("textbox", { name: "Message" })).toHaveValue(/Please find the shipping documents/);
+    await expect(page.getByText("Sending in 30 seconds")).toHaveCount(0);
+    await noHorizontalScroll(page);
+  });
+});

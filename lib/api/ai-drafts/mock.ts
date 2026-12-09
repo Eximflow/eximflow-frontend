@@ -8,7 +8,10 @@ import { requireAi, requirePermission, validationError } from "@/lib/api/ai-admi
 import { newUuid } from "@/lib/api/ai-admin/ids";
 import { isFilledValue } from "./paths";
 
-type Kind = "quotation" | "party" | "contact";
+type Kind = "quotation" | "party" | "contact" | "message";
+
+/** Mock: a document with this id is a scan read from its page images, so its evidence is unverified. */
+export const SCANNED_DOCUMENT_ID = "5ca77ed0-0000-4000-8000-000000000209";
 type Field = OpResult<"create_ai_draft">["fields"][number];
 type Missing = OpResult<"create_ai_draft">["missing"][number];
 type Evidence = Field["evidence"][number];
@@ -59,9 +62,17 @@ const KINDS: OpResult<"list_ai_draft_kinds"> = [
       { path: "whatsapp", label: "WhatsApp" },
     ],
   },
+  {
+    kind: "message",
+    label: "Message",
+    fields: [
+      { path: "subject", label: "Subject" },
+      { path: "body", label: "Message" },
+    ],
+  },
 ];
 
-type Src = { label: string; make: (quote: string) => Evidence };
+type Src = { label: string; make: (quote: string) => Omit<Evidence, "verified"> };
 
 const f = (path: string, label: string, value: string, confidence: number, quote: string, extra: Partial<Field> = {}): Omit<Field, "evidence"> & { quote: string } => ({ path, label, value, confidence, quote, display: null, reasoning: null, ...extra });
 
@@ -97,6 +108,13 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
     ],
     missing: [{ path: "whatsapp", label: "WhatsApp", reason: "not_stated" }],
   },
+  message: {
+    fields: [
+      f("subject", "Subject", "Shipment SH-26-0412: documents attached", 0.9, "documents for shipment SH-26-0412"),
+      f("body", "Message", "Dear Dana,\n\nPlease find the shipping documents for SH-26-0412 attached. The vessel departs on the date in the booking confirmation.\n\nKind regards", 0.88, "documents for shipment SH-26-0412"),
+    ],
+    missing: [{ path: "body.price", label: "Price per unit", reason: "unsupported_fact" }],
+  },
 };
 
 interface Offered {
@@ -129,6 +147,8 @@ function filled(obj: unknown, path: string): boolean {
 
 const SUBJECTS = new Set(["requirement", "document", "party", "quotation"]);
 
+const scanned = (id: string | null | undefined) => id === SCANNED_DOCUMENT_ID;
+
 let registered = false;
 export function registerDraftMocks(): void {
   if (registered) return;
@@ -146,7 +166,7 @@ function defineHandlers(): void {
     requirePermission("trade:write");
     requireAi("form_drafts");
     const b = body!;
-    if (b.subject && !SUBJECTS.has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
+    if (b.subject && b.kind !== "message" && !SUBJECTS.has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
     const s = b.source;
     const given = s ? [s.message_id, s.document_id, s.text].filter((x) => x !== undefined && x !== null).length : 0;
     if (s && given !== 1) throw validationError({ source: "Give exactly one of message_id, document_id or text." });
@@ -162,7 +182,12 @@ function defineHandlers(): void {
           ? { label: "Pasted text", make: (quote) => ({ kind: "text", quote, source_label: "Pasted text" }) }
           : { label: "Enquiry", make: (quote) => ({ kind: "record", record_type: "requirement", record_id: b.subject!.id, quote, source_label: "Enquiry" }) };
     const fx = FIXTURES[b.kind];
-    const fields: Field[] = fx.fields.filter((x) => !filled(current, x.path)).map(({ quote, ...rest }) => ({ ...rest, evidence: [src.make(quote)] }));
+    // A message is email only (no subject on WhatsApp); a scanned source is read from its page images.
+    const whatsapp = b.kind === "message" && current.channel === "whatsapp";
+    const unverified = scanned(s?.document_id);
+    const fields: Field[] = fx.fields
+      .filter((x) => !filled(current, x.path) && !(whatsapp && x.path === "subject"))
+      .map(({ quote, ...rest }) => ({ ...rest, evidence: [{ ...src.make(quote), verified: !unverified }] }));
     const missing = fx.missing.filter((m) => !filled(current, m.path));
     const id = newUuid();
     drafts.set(id, { count: fields.length, decided: false });

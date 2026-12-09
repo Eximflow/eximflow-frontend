@@ -65,8 +65,8 @@ export function toUiDraft(d: FormDraft): AiDraft {
       reasoning: f.reasoning ?? undefined,
       evidence: f.evidence.map<Evidence>((e) =>
         e.kind === "document"
-          ? { source_label: e.source_label, quote: e.quote ?? undefined, document_id: e.document_id ?? undefined, page: e.page ?? undefined, bbox: e.bbox ?? undefined }
-          : { source_label: e.source_label, quote: e.quote ?? undefined },
+          ? { source_label: e.source_label, quote: e.quote ?? undefined, document_id: e.document_id ?? undefined, page: e.page ?? undefined, bbox: e.bbox ?? undefined, ...(e.verified === false ? { verified: false } : {}) }
+          : { source_label: e.source_label, quote: e.quote ?? undefined, ...(e.verified === false ? { verified: false } : {}) },
       ),
     })),
     missing: d.missing.map((m) => ({ path: m.path, label: m.label, reason: m.reason })),
