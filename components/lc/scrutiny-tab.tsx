@@ -180,8 +180,8 @@ export function ScrutinyTab({ lc, readOnly, onRequestAmendment }: { lc: LetterOf
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="mono rounded-chip bg-subtle px-1.5 py-0.5 text-[11.5px] text-ink-3">{item.clause_key}</span>
-                    <span className="text-[13.5px] font-semibold text-ink">{item.label}</span>
+                    <span className="mono shrink-0 rounded-chip bg-subtle px-1.5 py-0.5 text-[11.5px] text-ink-3">{item.clause_key}</span>
+                    <span className="min-w-0 break-words text-[13.5px] font-semibold text-ink">{item.label}</span>
                     {item.stale && <Pill tone="warn">{t("scrutiny.stale")}</Pill>}
                   </div>
                   <Segmented<ScrutinyDecision | "none">

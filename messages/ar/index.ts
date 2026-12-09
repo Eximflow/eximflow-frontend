@@ -30,6 +30,7 @@ import portals from "./portals.json";
 import ai from "./ai.json";
 import purser from "./purser.json";
 import apiKeys from "./api-keys.json"; // SET-19 (#165)
+import entities from "./entities.json";
 
 const ar = {
   common,
@@ -61,6 +62,7 @@ const ar = {
   ai,
   purser,
   "api-keys": apiKeys, // SET-19 (#165)
+  entities,
 };
 
 export default ar;

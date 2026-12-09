@@ -5,6 +5,7 @@
  * (`opKey(operationId, init)` → `[domain, operationId, params]`) so live updates and mutations invalidate by domain:
  * `["message-templates"]`, `["messages"]`, `["interactions"]`.
  */
+import { outcomeUndone } from "./held-outcomes";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { etagFor, opKey, type Subject } from "@/lib/api/core";
 import { useCursorList } from "@/lib/api/core/pagination";
@@ -150,7 +151,11 @@ export function useSendMessage() {
 export function useUndoSend() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (outboxItemId: string) => messagesApi.undo(outboxItemId),
+    mutationFn: async (outboxItemId: string) => {
+      const r = await messagesApi.undo(outboxItemId);
+      outcomeUndone(outboxItemId);
+      return r;
+    },
     onSettled: () => Promise.all([qc.invalidateQueries({ queryKey: ["messages"] }), qc.invalidateQueries({ queryKey: ["inbox"] }), qc.invalidateQueries({ queryKey: ["approvals"] })]),
   });
 }

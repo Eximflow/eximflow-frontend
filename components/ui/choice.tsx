@@ -24,6 +24,8 @@ export interface CheckboxProps {
   label?: ReactNode;
   /** Accessible name when there is no visible label (table row selection). */
   ariaLabel?: string;
+  /** Id of an element that describes this checkbox (a note beside the row). */
+  describedBy?: string;
   description?: ReactNode;
   disabled?: boolean;
   id?: string;
@@ -32,7 +34,7 @@ export interface CheckboxProps {
 }
 
 /** Checkbox with label and optional description; supports indeterminate (select-all). */
-export function Checkbox({ checked, onChange, label, ariaLabel, description, disabled, id, className, invalid }: CheckboxProps) {
+export function Checkbox({ checked, onChange, label, ariaLabel, describedBy, description, disabled, id, className, invalid }: CheckboxProps) {
   const auto = useId();
   const cid = id ?? auto;
   return (
@@ -44,6 +46,7 @@ export function Checkbox({ checked, onChange, label, ariaLabel, description, dis
           onCheckedChange={(v) => onChange(v === true)}
           disabled={disabled}
           aria-label={label ? undefined : ariaLabel}
+          aria-describedby={describedBy}
           aria-invalid={invalid || undefined}
           className={cn(box, "hit size-4 rounded-[5px] border-ink-6 hover:border-ink-5 data-[state=checked]:border-action data-[state=checked]:bg-action data-[state=indeterminate]:border-action data-[state=indeterminate]:bg-action", invalid && "border-block")}
         >

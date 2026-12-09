@@ -63,6 +63,10 @@
       "label": "Établissements et sites",
       "description": "Bureaux, usines et entrepôts ; identifiants fiscaux par site"
     },
+    "entities": {
+      "label": "Entités juridiques",
+      "description": "Les sociétés par lesquelles votre groupe commerce : profil, numérotation et synthèse du groupe"
+    },
     "users": {
       "label": "Utilisateurs",
       "description": "Inviter des personnes, changer les rôles et plafonds de validation, désactiver"

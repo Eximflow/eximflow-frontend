@@ -76,6 +76,7 @@
         "description": "Choisissez la source du brouillon. Seuls les champs vides sont remplis et rien n’est enregistré tant que vous n’enregistrez pas le formulaire.",
         "label": "Rédiger à partir de",
         "enquiry": "Demande {ref}",
+        "message": "L’e-mail auquel vous répondez",
         "document": "Un document",
         "documentPlaceholder": "Rechercher des documents",
         "text": "Texte collé",

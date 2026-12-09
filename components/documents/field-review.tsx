@@ -292,7 +292,7 @@ function FieldRow({
             {f.is_high_stakes && <span className="shrink-0 rounded-[4px] bg-subtle px-1 text-[10.5px] font-medium uppercase tracking-[0.04em] text-ink-4 ring-1 ring-inset ring-hairline">{t("fields.highStakes")}</span>}
           </div>
           {editing ? null : (
-            <button type="button" onClick={onSelect} className={cn("hit-y", "mt-0.5 block max-w-full text-start text-[14px] leading-5 text-ink [overflow-wrap:anywhere]", MONO.has(f.data_type) && "mono text-[13px]")}>
+            <button type="button" onClick={onSelect} className={cn("hit-y", "mt-0.5 block min-w-6 max-w-full text-start text-[14px] leading-5 text-ink [overflow-wrap:anywhere]", MONO.has(f.data_type) && "mono text-[13px]")}>
               {f.value ?? <span className="text-ink-4">{t("fields.empty")}</span>}
             </button>
           )}

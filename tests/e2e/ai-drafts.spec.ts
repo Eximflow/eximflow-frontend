@@ -46,6 +46,9 @@ test.describe("party drawer", () => {
     await expect(page.getByText(/fields? filled by AI/)).toBeVisible();
     await expect(page.getByLabel(/Legal name/)).toHaveValue("Harborline Imports Inc.");
     await expect(page.getByText(/Review the form, then save as usual/)).toBeVisible();
+    // A toast that appears under the resting pointer pauses its timer (hover) and can cover the submit button: move away first.
+    await page.mouse.move(2, 2);
+    await expect(page.getByText(/Review the form, then save as usual/)).toBeHidden({ timeout: 15_000 });
     await page.getByRole("button", { name: "Add party" }).last().click();
     await expect(page.getByText(/Added Harborline/)).toBeVisible();
     await noHorizontalScroll(page);

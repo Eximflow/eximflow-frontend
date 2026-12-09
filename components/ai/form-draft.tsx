@@ -24,6 +24,8 @@ export interface UseFormDraftOptions {
   subject?: FormDraftSubject;
   /** The enquiry behind the form: offered as the default source. */
   enquiry?: { id: string; ref: string };
+  /** The inbound email being answered (reply mode): offered as the default source. */
+  message?: { id: string };
   /** Every filled form value, in the create-body shape. Read when the person drafts and again when they apply. */
   current: () => Record<string, unknown>;
   /** Put the chosen fields into the form; return what was applied. The second argument is the whole draft. */
@@ -31,13 +33,13 @@ export interface UseFormDraftOptions {
   outcome: DraftOutcomeSession;
 }
 
-type Choice = "enquiry" | "document" | "text";
+type Choice = "enquiry" | "message" | "document" | "text";
 
 /** Price provenance rides with its price: it isn't a row the person chooses. */
 const COMPANION = /\.price_source(_ref)?$/;
 
 /** "Draft with AI" for a real kind: pick a source, review the fields, put the chosen ones in the form. Saves nothing. */
-export function useFormDraft({ kind, subject, enquiry, current, apply, outcome }: UseFormDraftOptions) {
+export function useFormDraft({ kind, subject, enquiry, message, current, apply, outcome }: UseFormDraftOptions) {
   const t = useUiT();
   const toast = useToast();
   const errorText = useErrorText();
@@ -75,13 +77,14 @@ export function useFormDraft({ kind, subject, enquiry, current, apply, outcome }
   }, []);
 
   const open = () => {
-    setChoice(enquiry ? "enquiry" : "document");
+    setChoice(enquiry ? "enquiry" : message ? "message" : "document");
     setError(null);
     setSourceOpen(true);
   };
 
   const source = (): FormDraftSource | null => {
     if (choice === "enquiry" && enquiry) return { kind: "enquiry", requirementId: enquiry.id };
+    if (choice === "message" && message) return { kind: "message", messageId: message.id };
     if (choice === "document" && doc.startsWith("document:")) return { kind: "document", documentId: doc.slice("document:".length) };
     if (choice === "text" && text.trim()) return { kind: "text", text };
     return null;
@@ -151,7 +154,7 @@ export function useFormDraft({ kind, subject, enquiry, current, apply, outcome }
             value={choice}
             onChange={setChoice}
             disabled={pending}
-            options={[...(enquiry ? [{ value: "enquiry" as const, label: t("ai.draft.source.enquiry", { ref: enquiry.ref }) }] : []), { value: "document" as const, label: t("ai.draft.source.document") }, { value: "text" as const, label: t("ai.draft.source.text") }]}
+            options={[...(message ? [{ value: "message" as const, label: t("ai.draft.source.message") }] : []), ...(enquiry ? [{ value: "enquiry" as const, label: t("ai.draft.source.enquiry", { ref: enquiry.ref }) }] : []), { value: "document" as const, label: t("ai.draft.source.document") }, { value: "text" as const, label: t("ai.draft.source.text") }]}
           />
           {choice === "document" && <RecordPicker types={["document"]} value={doc} onChange={setDoc} label={t("ai.draft.source.document")} labelHidden placeholder={t("ai.draft.source.documentPlaceholder")} disabled={pending} />}
           {choice === "text" && <Textarea label={t("ai.draft.source.textLabel")} hint={t("ai.draft.source.textHint")} value={text} onChange={setText} maxLength={DRAFT_TEXT_MAX} rows={6} disabled={pending} />}
