@@ -27,6 +27,9 @@ jobs:
           if [ -z "$id" ]; then echo "no CI run for $BRANCH yet: the next push runs in full"; exit 0; fi
           status=$(gh run view "$id" --json status --jq .status)
           if [ "$status" != completed ]; then
+            # Its `changes` job hasn't read the labels yet (e.g. the PR was opened with ci:full): it will run in full.
+            decided=$(gh run view "$id" --json jobs --jq '[.jobs[] | select(.name == "changes" and .status == "completed")] | length')
+            if [ "$decided" = 0 ]; then echo "run $id has not chosen its tests yet: it sees ci:full itself"; exit 0; fi
             gh run cancel "$id" || true
             for _ in $(seq 1 30); do [ "$(gh run view "$id" --json status --jq .status)" = completed ] && break; sleep 5; done
           fi
