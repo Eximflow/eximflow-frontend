@@ -700,6 +700,7 @@
     "reversedToast": "Écriture annulée",
     "discountHint": "remise {amount}",
     "discountLine": "Cédé · remise {amount}",
-    "transferredDiscount": "Scrip cédé · remise {amount}"
+    "transferredDiscount": "Scrip cédé · remise {amount}",
+    "credited": "Crédité par les demandes"
   }
 }

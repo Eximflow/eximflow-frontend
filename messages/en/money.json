@@ -700,6 +700,7 @@
     "reversedToast": "Entry reversed",
     "discountHint": "discount {amount}",
     "discountLine": "Transferred · discount {amount}",
-    "transferredDiscount": "Scrip transferred · discount {amount}"
+    "transferredDiscount": "Scrip transferred · discount {amount}",
+    "credited": "Credited from claims"
   }
 }

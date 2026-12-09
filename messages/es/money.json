@@ -700,6 +700,7 @@
     "reversedToast": "Movimiento revertido",
     "discountHint": "descuento {amount}",
     "discountLine": "Transferido · descuento {amount}",
-    "transferredDiscount": "Scrip transferido · descuento {amount}"
+    "transferredDiscount": "Scrip transferido · descuento {amount}",
+    "credited": "Acreditado por reclamaciones"
   }
 }

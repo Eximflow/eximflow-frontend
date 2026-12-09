@@ -700,6 +700,7 @@
     "reversedToast": "تم عكس القيد",
     "discountHint": "خصم {amount}",
     "discountLine": "تم التحويل · خصم {amount}",
-    "transferredDiscount": "تم تحويل السكريب · خصم {amount}"
+    "transferredDiscount": "تم تحويل السكريب · خصم {amount}",
+    "credited": "المقيد من المطالبات"
   }
 }
