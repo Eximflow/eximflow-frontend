@@ -1,6 +1,6 @@
 /**
- * Incentives (INC-01…03), licences (LIC-01…03) and the compliance calendar (CMP-01). Claims are in openapi.json;
- * scrips, licences and the calendar are P1 (`// MOCK:` in http.ts) and typed here in the backend's style.
+ * Incentives (INC-01…03), licences (LIC-01…03) and the compliance calendar (CMP-01). Claims and scrips are in openapi.json;
+ * licences and the calendar are P1 (`// MOCK:` in http.ts) and typed here in the backend's style.
  * Programmes, licence schemes and calendar kinds come from the country pack.
  */
 import type { QueryOf, Schema } from "@/lib/api/core/typed";
@@ -14,66 +14,19 @@ export type Blocker = Schema<"BlockerRead">;
 export type BlockerAction = Schema<"BlockerAction">;
 export type IncentiveQuery = QueryOf<"/incentives">;
 
-// ---------------------------------------------------------------- INC-03 scrips (P1) `// MOCK: /scrips`
+// ---------------------------------------------------------------- INC-03 scrips
 
-export type ScripStatus = "active" | "partly_used" | "used" | "transferred" | "expired";
-
-export interface ScripMovement {
-  id: string;
-  kind: "utilise" | "transfer";
-  amount: string;
-  on: string;
-  /** Utilise: the bill of entry; transfer: the buyer of the scrip. */
-  reference: string | null;
-  counterparty: string | null;
-  /** Transfer: price received, in the scrip's currency. */
-  price: string | null;
-}
-
-export interface Scrip {
-  id: string;
-  number: string;
-  pack_code: string;
-  programme_code: string;
-  programme_name: string;
-  currency: string;
-  face_value: string;
-  issued_on: string;
-  expires_on: string;
-  utilised_amount: string;
-  transferred_amount: string;
-  balance_amount: string;
-  status: ScripStatus;
-  status_label: string;
-  incentive_ids: string[];
-  movements: ScripMovement[];
-  amounts_visible: boolean;
-  version: number;
-  created_at: string;
-}
-
-export interface ScripCreate {
-  number: string;
-  programme_code: string;
-  currency: string;
-  face_value: string;
-  issued_on: string;
-  expires_on: string;
-  incentive_ids?: string[];
-}
-
-export interface ScripUtilise {
-  amount: string;
-  reference: string;
-  on?: string | null;
-}
-
-export interface ScripTransfer {
-  amount: string;
-  counterparty: string;
-  price: string;
-  on?: string | null;
-}
+export type ScripStatus = Schema<"ScripStatus">;
+export type ScripMovement = Schema<"ScripMovementRead">;
+type ScripRecord = Schema<"ScripRead">;
+/** The generated read model; the fields added with the real API stay optional so older fixtures still type. */
+export type Scrip = Omit<ScripRecord, "credited_total" | "transfer_discount" | "notes"> & Partial<Pick<ScripRecord, "credited_total" | "transfer_discount" | "notes">>;
+export type ScripPage = { items: Scrip[]; next_cursor?: string | null };
+export type ScripCreate = Schema<"ScripCreate">;
+export type ScripUpdate = Schema<"ScripUpdate">;
+export type ScripUtilise = Schema<"ScripUtilise">;
+export type ScripTransfer = Schema<"ScripTransfer">;
+export type ScripQuery = QueryOf<"/scrips">;
 
 // ---------------------------------------------------------------- LIC-01…03 licences (P1) `// MOCK: /licences`
 
@@ -185,8 +138,11 @@ export interface IncentivesApi {
   create(body: IncentiveCreate, opts?: WriteOptions): Promise<Incentive>;
   /** INC-02 (If-Match: the claim's version). */
   update(id: string, body: IncentiveUpdate, version: number): Promise<Incentive>;
-  scrips(): Promise<{ items: Scrip[]; next_cursor: string | null }>;
+  scrips(query?: ScripQuery): Promise<ScripPage>;
   createScrip(body: ScripCreate, opts?: WriteOptions): Promise<Scrip>;
+  updateScrip(id: string, body: ScripUpdate, version: number): Promise<Scrip>;
+  /** Undo a use or transfer (If-Match: the scrip's version); the reason is kept in the scrip's history. */
+  reverseScripMovement(id: string, movementId: string, reason: string, version: number): Promise<Scrip>;
   utiliseScrip(id: string, body: ScripUtilise, version: number): Promise<Scrip>;
   transferScrip(id: string, body: ScripTransfer, version: number): Promise<Scrip>;
   licences(): Promise<{ items: Licence[]; next_cursor: string | null }>;

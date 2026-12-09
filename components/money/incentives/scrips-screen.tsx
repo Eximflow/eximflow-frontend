@@ -4,19 +4,21 @@
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useMemo, useState } from "react";
 import { DataTable, DateText, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
-import { Button, Callout, DateInput, MoneyInput, Select, TextInput, useToast } from "@/components/ui";
-import { realisedPct, scripProblem, useCreateScrip, useScrips, useTransferScrip, useUtiliseScrip, type Scrip, type ScripStatus } from "@/lib/api/incentives";
+import { useScrips, type Scrip, type ScripStatus } from "@/lib/api/incentives";
 import * as D from "@/lib/api/payments/decimal";
-import { cn } from "@/lib/cn";
-import { useErrorText } from "@/lib/i18n/errors";
-import { formatDate } from "@/lib/format";
-import { moneyLabel, Dialog, IncentiveTabs, TableMoney, Meter, StatusPill, useHomePack, useMoneyAccess, useMoneyT, useProceedsT, useSetParams, useUrlFlag, useWorkspaceDay, useFittedColumns } from "../shared";
+import { moneyLabel, IncentiveTabs, TableMoney, Meter, StatusPill, useHomePack, useMoneyAccess, useMoneyT, useProceedsT, useSetParams, useUrlFlag, useWorkspaceDay, useFittedColumns } from "../shared";
+import { AddScripDialog, ScripActionDialog, ScripMovementsDialog, scripTransferable } from "./scrip-dialogs";
+
+/** A live scrip this close to its expiry gets a warning pill. */
+const EXPIRING_DAYS = 60;
 
 const STATUSES: ScripStatus[] = ["active", "partly_used", "used", "transferred", "expired"];
 const tone = (s: ScripStatus) => (s === "active" ? "ok" : s === "partly_used" ? "info" : s === "expired" ? "block" : "neutral");
 
 export function ScripsScreen() {
   const t = useProceedsT();
+  const tm = useMoneyT();
+  const pack = useHomePack();
   useBreadcrumb(t("scrip.title"));
   const { canWrite } = useMoneyAccess();
   const { today } = useWorkspaceDay();
@@ -24,6 +26,7 @@ export function ScripsScreen() {
   const [creating] = useUrlFlag("new");
   const setParams = useSetParams();
   const [acting, setActing] = useState<{ s: Scrip; kind: "utilise" | "transfer" } | null>(null);
+  const [viewing, setViewing] = useState<Scrip | null>(null);
 
   const fields = useMemo<FilterField<Scrip>[]>(
     () => [
@@ -56,9 +59,11 @@ export function ScripsScreen() {
           const days = Math.round((Date.parse(r.expires_on) - Date.parse(today)) / 86_400_000);
           const live = r.status === "active" || r.status === "partly_used";
           return (
-            <span className="flex flex-col leading-tight">
+            <span className="flex flex-col items-start leading-tight">
               <DateText value={r.expires_on} />
-              {live && <span className={cn("text-[11.5px] font-medium", days < 0 ? "text-block-ink" : days <= 30 ? "text-block-ink" : days <= 60 ? "text-warn-ink" : "text-ink-4")}>{days < 0 ? t("scrip.expired") : t("scrip.daysLeft", { count: days })}</span>}
+              {live && days < 0 && <span className="text-[11.5px] font-medium text-block-ink">{t("scrip.expired")}</span>}
+              {live && days >= 0 && days <= EXPIRING_DAYS && <StatusPill tone={days <= 30 ? "block" : "warn"}>{t("scrip.daysLeft", { count: days })}</StatusPill>}
+              {live && days > EXPIRING_DAYS && <span className="text-[11.5px] font-medium text-ink-4">{t("scrip.daysLeft", { count: days })}</span>}
             </span>
           );
         },
@@ -82,9 +87,16 @@ export function ScripsScreen() {
         sum: true,
         card: "meta",
       },
-      { id: "status", header: t("scrip.statusLabel"), kind: "status", value: (r) => r.status, cell: (r) => <StatusPill tone={tone(r.status)}>{t(`scrip.status.${r.status}`)}</StatusPill>, card: "badge" },
+      { id: "status", header: t("scrip.statusLabel"), kind: "status", value: (r) => r.status, cell: (r) => (
+          <span className="flex flex-col items-start gap-0.5">
+            <StatusPill tone={tone(r.status)}>{t(`scrip.status.${r.status}`)}</StatusPill>
+            {r.amounts_visible && D.isPositive(r.transfer_discount ?? "0") && <span className="text-[11.5px] text-ink-4">{tm("scrip.discountLine", { amount: moneyLabel(r.transfer_discount, r.currency) })}</span>}
+          </span>
+        ),
+        card: "badge",
+      },
     ],
-    [t, today],
+    [t, tm, today],
   );
   const fitted = useFittedColumns(columns, ["transferred", "programme", "face"]);
 
@@ -116,154 +128,21 @@ export function ScripsScreen() {
           columns={fitted}
           getRowId={(r) => r.id}
           sorting="client"
-          rowActions={(r) =>
-            canWrite && D.isPositive(r.balance_amount) && r.status !== "expired"
-              ? [
-                  { id: "utilise", label: t("scrip.utilise"), onSelect: () => setActing({ s: r, kind: "utilise" }) },
-                  { id: "transfer", label: t("scrip.transfer"), onSelect: () => setActing({ s: r, kind: "transfer" }) },
-                ]
-              : []
-          }
-          onRowOpen={(r) => (canWrite && D.isPositive(r.balance_amount) && r.status !== "expired" ? setActing({ s: r, kind: "utilise" }) : undefined)}
+          rowActions={(r) => {
+            const live = canWrite && D.isPositive(r.balance_amount) && r.status !== "expired";
+            return [
+              ...(live ? [{ id: "utilise", label: t("scrip.utilise"), onSelect: () => setActing({ s: r, kind: "utilise" }) }] : []),
+              ...(live && scripTransferable(pack.programmes, r.programme_code) ? [{ id: "transfer", label: t("scrip.transfer"), onSelect: () => setActing({ s: r, kind: "transfer" }) }] : []),
+              ...(r.movements.length > 0 ? [{ id: "movements", label: tm("scrip.movements"), onSelect: () => setViewing(r) }] : []),
+            ];
+          }}
+          onRowOpen={(r) => (canWrite && D.isPositive(r.balance_amount) && r.status !== "expired" ? setActing({ s: r, kind: "utilise" }) : r.movements.length > 0 ? setViewing(r) : undefined)}
           persistKey="money-scrips"
         />
       </ListPage>
       {acting && <ScripActionDialog scrip={acting.s} kind={acting.kind} onClose={() => setActing(null)} />}
+      {viewing && <ScripMovementsDialog scrip={viewing} canWrite={canWrite} onClose={() => setViewing(null)} />}
       <AddScripDialog open={!!creating} onClose={() => setParams({ new: null })} />
     </>
-  );
-}
-
-function ScripActionDialog({ scrip: s, kind, onClose }: { scrip: Scrip; kind: "utilise" | "transfer"; onClose: () => void }) {
-  const t = useProceedsT();
-  const tm = useMoneyT();
-  const errorText = useErrorText();
-  const toast = useToast();
-  const { today } = useWorkspaceDay();
-  const utilise = useUtiliseScrip();
-  const transfer = useTransferScrip();
-  const [amount, setAmount] = useState(s.balance_amount);
-  const [ref, setRef] = useState("");
-  const [price, setPrice] = useState("");
-  const [on, setOn] = useState<string | null>(today);
-  const [error, setError] = useState<string | null>(null);
-  const body = kind === "utilise" ? { amount, reference: ref, on } : { amount, counterparty: ref, price, on };
-  const p = amount ? scripProblem(s, body, today) : null;
-  const ready = !!amount && !!ref.trim() && (kind === "utilise" || !!price);
-  const busy = utilise.isPending || transfer.isPending;
-  async function submit() {
-    if (!ready || p) return;
-    setError(null);
-    try {
-      if (kind === "utilise") await utilise.mutateAsync({ id: s.id, version: s.version, body: { amount, reference: ref.trim(), on } });
-      else await transfer.mutateAsync({ id: s.id, version: s.version, body: { amount, counterparty: ref.trim(), price, on } });
-      toast(kind === "utilise" ? t("scrip.utilised_toast") : t("scrip.transferred_toast"), { tone: "ok" });
-      onClose();
-    } catch (e) {
-      setError(errorText(e));
-    }
-  }
-  return (
-    <Dialog
-      open
-      onClose={onClose}
-      size="sm"
-      title={kind === "utilise" ? t("scrip.utiliseTitle", { number: s.number }) : t("scrip.transferTitle", { number: s.number })}
-      description={t("scrip.balanceLeft", { amount: moneyLabel(s.balance_amount, s.currency), date: formatDate(s.expires_on, { day: "numeric", month: "short", year: "numeric" }) })}
-      footer={
-        <>
-          <Button variant="ghost" onClick={onClose}>
-            {t("common.cancel")}
-          </Button>
-          <Button variant="primary" onClick={submit} loading={busy} disabled={!ready || !!p}>
-            {kind === "utilise" ? t("scrip.utilise") : t("scrip.transfer")}
-          </Button>
-        </>
-      }
-    >
-      <form noValidate className="flex flex-col gap-3" onSubmit={(e) => (e.preventDefault(), void submit())}>
-        <MoneyInput label={t("scrip.amount")} required currencyLocked value={{ amount, currency: s.currency }} onChange={(m) => setAmount(m.amount)} />
-        <TextInput label={kind === "utilise" ? t("scrip.billOfEntry") : t("scrip.buyer")} required mono={kind === "utilise"} value={ref} onChange={setRef} />
-        {kind === "transfer" && (
-          <MoneyInput
-            label={t("scrip.price")}
-            required
-            currencyLocked
-            value={{ amount: price, currency: s.currency }}
-            onChange={(m) => setPrice(m.amount)}
-            hint={price && amount && D.isPositive(amount) ? t("scrip.realisedPct", { pct: realisedPct(amount, price) }) : undefined}
-          />
-        )}
-        <DateInput label={t("scrip.on")} value={on} onChange={setOn} max={today} />
-        {p && <Callout tone="block">{tm(`rules.${p.key}`, p.params ?? {})}</Callout>}
-        {error && <Callout tone="block">{error}</Callout>}
-      </form>
-    </Dialog>
-  );
-}
-
-function AddScripDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const t = useProceedsT();
-  const errorText = useErrorText();
-  const pack = useHomePack();
-  const { today, baseCurrency } = useWorkspaceDay();
-  const create = useCreateScrip();
-  const [number, setNumber] = useState("");
-  const [programme, setProgramme] = useState("");
-  const [face, setFace] = useState("");
-  const [issued, setIssued] = useState<string | null>(today);
-  const [expires, setExpires] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [wasOpen, setWasOpen] = useState(false);
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) {
-      setNumber("");
-      setProgramme(pack.programmes[0]?.code ?? "");
-      setFace("");
-      setIssued(today);
-      setExpires(null);
-      setError(null);
-    }
-  }
-  const ready = number.trim() && programme && face && issued && expires;
-  async function submit() {
-    if (!ready) return;
-    setError(null);
-    try {
-      await create.mutateAsync({ number: number.trim(), programme_code: programme, currency: baseCurrency, face_value: face, issued_on: issued!, expires_on: expires! });
-      onClose();
-    } catch (e) {
-      setError(errorText(e));
-    }
-  }
-  return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      size="sm"
-      title={t("scrip.add")}
-      footer={
-        <>
-          <Button variant="ghost" onClick={onClose}>
-            {t("common.cancel")}
-          </Button>
-          <Button variant="primary" onClick={submit} loading={create.isPending} disabled={!ready}>
-            {t("scrip.addConfirm")}
-          </Button>
-        </>
-      }
-    >
-      <form noValidate className="flex flex-col gap-3" onSubmit={(e) => (e.preventDefault(), void submit())}>
-        <TextInput label={t("scrip.number")} required mono value={number} onChange={setNumber} />
-        <Select label={t("scrip.programme")} required value={programme} onChange={setProgramme} options={pack.programmes.map((p) => ({ value: p.code, label: p.name }))} />
-        <MoneyInput label={t("scrip.face")} required currencyLocked value={{ amount: face, currency: baseCurrency }} onChange={(m) => setFace(m.amount)} />
-        <div className="grid grid-cols-2 gap-3">
-          <DateInput label={t("scrip.issued")} required value={issued} onChange={setIssued} />
-          <DateInput label={t("scrip.expires")} required value={expires} onChange={setExpires} min={issued ?? undefined} />
-        </div>
-        {error && <Callout tone="block">{error}</Callout>}
-      </form>
-    </Dialog>
   );
 }
