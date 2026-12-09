@@ -155,13 +155,14 @@ function defineHandlers(): void {
     const current = b.current ?? {};
     if (Object.keys(current).length > 200) throw validationError({ current: "At most 200 keys." });
     const src: Src = s?.document_id
-      ? { label: "Uploaded document", make: (quote) => ({ kind: "document", document_id: s.document_id, page: 1, quote, source_label: "Uploaded document" }) }
+      ? { label: "Uploaded document", make: (quote) => ({ kind: "document", verified: true, document_id: s.document_id, page: 1, quote, source_label: "Uploaded document" }) }
       : s?.message_id
-        ? { label: "Email", make: (quote) => ({ kind: "message", message_id: s.message_id, quote, source_label: "Email" }) }
+        ? { label: "Email", make: (quote) => ({ kind: "message", verified: true, message_id: s.message_id, quote, source_label: "Email" }) }
         : s
-          ? { label: "Pasted text", make: (quote) => ({ kind: "text", quote, source_label: "Pasted text" }) }
-          : { label: "Enquiry", make: (quote) => ({ kind: "record", record_type: "requirement", record_id: b.subject!.id, quote, source_label: "Enquiry" }) };
-    const fx = FIXTURES[b.kind];
+          ? { label: "Pasted text", make: (quote) => ({ kind: "text", verified: true, quote, source_label: "Pasted text" }) }
+          : { label: "Enquiry", make: (quote) => ({ kind: "record", verified: true, record_type: "requirement", record_id: b.subject!.id, quote, source_label: "Enquiry" }) };
+    // MOCK: kind `message` (composer drafts) has no fixture yet; it falls back to the contact fixture.
+    const fx = FIXTURES[b.kind === "message" ? "contact" : b.kind];
     const fields: Field[] = fx.fields.filter((x) => !filled(current, x.path)).map(({ quote, ...rest }) => ({ ...rest, evidence: [src.make(quote)] }));
     const missing = fx.missing.filter((m) => !filled(current, m.path));
     const id = newUuid();

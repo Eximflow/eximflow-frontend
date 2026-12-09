@@ -136,7 +136,7 @@ describe("helpers", () => {
   });
 
   it("maps evidence: only a document keeps its place in the file", () => {
-    const ev = (kind: "document" | "text") => ({ kind, message_id: null, document_id: "d1", record_type: null, record_id: null, page: 2, bbox: null, quote: "q", source_label: "S" });
+    const ev = (kind: "document" | "text") => ({ kind, verified: true, message_id: null, document_id: "d1", record_type: null, record_id: null, page: 2, bbox: null, quote: "q", source_label: "S" });
     const ui = toUiDraft({ draft_id: DRAFT_ID, kind: "party", fields: [{ path: "p", label: "P", value: "v", display: null, confidence: 0.9, reasoning: null, evidence: [ev("document"), ev("text")] }], missing: [{ path: "m", label: "M", reason: "not_stated" }], run: { id: "r", model: "m", prompt_version: "v" } });
     expect(ui.fields[0].evidence[0]).toMatchObject({ document_id: "d1", page: 2 });
     expect(ui.fields[0].evidence[1]).toEqual({ source_label: "S", quote: "q" });
