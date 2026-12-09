@@ -39,11 +39,13 @@ export function KeyFormDialog(props: Props) {
   const busy = create.isPending || update.isPending;
   const toggle = (key: ApiScope, on: boolean) => setPicked((p) => (on ? [...p, key] : p.filter((x) => x !== key)));
   const rateValue = rate ? Number(rate) : null;
+  // On edit the API can't clear the limit (null keeps the old value), so an empty box is a mistake to point out.
+  const rateError = submitted && editing && !rate ? t("form.rateRequired", { max: MAX_RATE_LIMIT }) : undefined;
 
   const submit = async () => {
     setSubmitted(true);
     setError(null);
-    if (!name.trim() || !picked.length || ipProblem) return;
+    if (!name.trim() || !picked.length || ipProblem || (editing && !rate)) return;
     try {
       if (!editing) {
         const body: ApiKeyCreate = { name: name.trim(), scopes: picked, ip_allowlist: ipList };
@@ -132,7 +134,7 @@ export function KeyFormDialog(props: Props) {
             </div>
           )}
           <Textarea label={t("form.ipAllowlist")} value={ips} onChange={setIps} rows={3} hint={ipError ? undefined : t("form.ipHelp")} error={ipError} optional />
-          <NumberInput label={t("form.rateLimit")} value={rate} onChange={setRate} min="1" max={String(MAX_RATE_LIMIT)} scale={0} hint={t("form.rateHelp")} optional />
+          <NumberInput label={t("form.rateLimit")} value={rate} onChange={setRate} min="1" max={String(MAX_RATE_LIMIT)} scale={0} hint={rateError || editing ? undefined : t("form.rateHelp")} error={rateError} optional={!editing} />
           {error && (
             <p role="alert" className="m-0 text-[12.5px] text-block-ink">
               {error}

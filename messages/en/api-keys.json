@@ -60,6 +60,7 @@
     "ipInvalid": "Not an IP address or network: {value}",
     "rateLimit": "Requests per minute",
     "rateHelp": "Leave empty to use the workspace default.",
+    "rateRequired": "Enter a whole number from 1 to {max}.",
     "submitCreate": "Create key",
     "save": "Save changes",
     "cancel": "Cancel",

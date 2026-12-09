@@ -15,10 +15,11 @@ export interface ApiKeyListQuery {
 export interface ApiKeysApi {
   list(query?: ApiKeyListQuery): Promise<CursorPage<ApiKey>>;
   get(id: string): Promise<ApiKey>;
-  create(body: ApiKeyCreate, idempotencyKey?: string): Promise<ApiKeySecret>;
+  /** No Idempotency-Key (ADR 0146 §1: a stored replay would have to keep the token). */
+  create(body: ApiKeyCreate): Promise<ApiKeySecret>;
   /** `ifMatch` = `etagOf(key)`. */
   update(id: string, body: ApiKeyUpdate, ifMatch: string): Promise<ApiKey>;
-  rotate(id: string, overlapHours: number, idempotencyKey?: string): Promise<ApiKeySecret>;
+  rotate(id: string, overlapHours: number): Promise<ApiKeySecret>;
   revoke(id: string, idempotencyKey?: string): Promise<ApiKey>;
   requests(id: string, query?: { cursor?: string | null; limit?: number | null }): Promise<CursorPage<ApiKeyRequest>>;
   scopes(): Promise<ApiScopeInfo[]>;

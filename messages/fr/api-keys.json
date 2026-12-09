@@ -60,6 +60,7 @@
     "ipInvalid": "Ce n’est pas une adresse IP ni un réseau : {value}",
     "rateLimit": "Requêtes par minute",
     "rateHelp": "Laissez vide pour utiliser la valeur par défaut de l’espace de travail.",
+    "rateRequired": "Saisissez un nombre entier de 1 à {max}.",
     "submitCreate": "Créer la clé",
     "save": "Enregistrer les modifications",
     "cancel": "Annuler",

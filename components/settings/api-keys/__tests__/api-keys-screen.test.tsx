@@ -121,6 +121,16 @@ describe("SET-19 API keys (#165)", () => {
     // While open: the token is in the dialog only, never in a cache, storage or the URL.
     expect(everywhere()).not.toContain(token);
 
+    // Only Done closes it: no close button, Esc (the dialog's cancel event) or backdrop click.
+    expect(within(secret).queryByRole("button", { name: /close/i })).toBeNull();
+    const esc = new Event("cancel", { cancelable: true });
+    fireEvent(secret, esc);
+    expect(esc.defaultPrevented).toBe(true);
+    fireEvent.keyDown(secret, { key: "Escape" });
+    fireEvent.click(secret);
+    expect(screen.getByRole("dialog", { name: "Copy your new key" })).toBe(secret);
+    expect(secret.querySelector("[data-secret]")!.textContent).toBe(token);
+
     fireEvent.click(within(secret).getByRole("button", { name: "Done" }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Copy your new key" })).toBeNull());
     // The new key is listed by its public id only.
@@ -190,6 +200,18 @@ describe("SET-19 API keys (#165)", () => {
     expect(update).toHaveBeenLastCalledWith(ERP_ID, { name: "Mine" }, etagOf({ version: 2 }));
     fireEvent.click(within(form).getByRole("button", { name: "Reload" }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Edit ERP sync (main)" })).toBeNull());
+
+    // Clearing the rate limit on edit is pointed out, not silently ignored.
+    drawer = await openDetail("BI dashboard");
+    fireEvent.click(within(drawer).getByRole("button", { name: "Edit" }));
+    form = await dialog("Edit BI dashboard");
+    const calls = update.mock.calls.length;
+    fireEvent.change(within(form).getByRole("textbox", { name: /Requests per minute/ }), { target: { value: "" } });
+    fireEvent.click(within(form).getByRole("button", { name: "Save changes" }));
+    expect(await within(form).findByText("Enter a whole number from 1 to 6000.")).toBeTruthy();
+    expect(update.mock.calls.length).toBe(calls);
+    fireEvent.click(within(form).getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Edit ERP sync (main)" })).toBeNull());
   });
 
   it("ac5_request_log_outcomes", async () => {
@@ -201,6 +223,25 @@ describe("SET-19 API keys (#165)", () => {
     await waitFor(() => expect(within(log).getAllByRole("row")).toHaveLength(65));
     for (const label of ["Allowed", "Not in the public API", "Missing scope", "IP not allowed", "Rate limited"]) expect(within(log).getAllByText(label).length).toBeGreaterThan(0);
     expect(within(drawer).queryByRole("button", { name: "Load more" })).toBeNull();
+  });
+
+  it("ac6_row_menu_has_no_write_actions_without_permission", async () => {
+    const menuItems = async () => {
+      const trigger = within(await rowOf("ERP sync")).getByRole("button", { name: /actions/i });
+      fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" });
+      fireEvent.keyDown(trigger, { key: "Enter" });
+      await screen.findByRole("menuitem", { name: "Details" });
+      return screen.getAllByRole("menuitem").map((m) => m.textContent);
+    };
+    const owner = renderScreen();
+    await screen.findByRole("button", { name: "Create key" });
+    expect(await menuItems()).toEqual(["Details", "Edit", "Rotate", "Revoke"]);
+    owner.unmount();
+
+    setCurrentDemo("demo_viewer");
+    renderScreen();
+    await screen.findByText("Only people who manage integrations can create or change keys.");
+    expect(await menuItems()).toEqual(["Details"]);
   });
 
   it("ac6_no_write_without_permission", async () => {

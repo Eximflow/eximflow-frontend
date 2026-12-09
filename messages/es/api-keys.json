@@ -60,6 +60,7 @@
     "ipInvalid": "No es una dirección IP ni una red: {value}",
     "rateLimit": "Solicitudes por minuto",
     "rateHelp": "Déjalo vacío para usar el valor predeterminado del espacio de trabajo.",
+    "rateRequired": "Escribe un número entero de 1 a {max}.",
     "submitCreate": "Crear clave",
     "save": "Guardar cambios",
     "cancel": "Cancelar",

@@ -4,7 +4,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { etagOf } from "@/lib/api/core/etag";
 import { useInfiniteOp, useOp, useOpMutation } from "@/lib/api/core/hooks";
-import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { apiKeysApi } from "./index";
 import { apiKeyKeys } from "./keys";
 import { splitSecret, type ApiKey, type ApiKeyCreate, type ApiKeySecret, type ApiKeyUpdate, type IssuedSecret } from "./logic";
@@ -39,24 +38,23 @@ export function useRevokeApiKey() {
 /**
  * A write whose answer carries the secret. The token goes to `onSecret` (the screen's local state, cleared when
  * its dialog closes) and never into TanStack Query: the mutation's result is the key *without* the token, and
- * the mutation is dropped from the cache as soon as nothing observes it (`gcTime: 0`). Nothing is logged.
+ * the mutation is dropped from the cache as soon as nothing observes it (`gcTime: 0`). Nothing is logged. No
+ * Idempotency-Key (ADR 0146 §1): a replayable stored answer would have to keep the token.
  */
-function useSecretMutation<V>(run: (vars: V, idempotencyKey: string) => Promise<ApiKeySecret>, onSecret: (issued: IssuedSecret) => void) {
+function useSecretMutation<V>(run: (vars: V) => Promise<ApiKeySecret>, onSecret: (issued: IssuedSecret) => void) {
   const client = useQueryClient();
-  const idem = useIdempotencyKey();
   const handler = useRef(onSecret);
   useEffect(() => {
     handler.current = onSecret;
   }, [onSecret]);
   return useMutation<ApiKey, Error, V>({
     mutationFn: async (vars) => {
-      const issued = splitSecret(await run(vars, idem.key()));
+      const issued = splitSecret(await run(vars));
       handler.current(issued);
       return issued.key;
     },
     gcTime: 0,
     onSuccess: async () => {
-      idem.reset();
       await client.invalidateQueries({ queryKey: apiKeyKeys.all });
     },
   });
@@ -64,10 +62,10 @@ function useSecretMutation<V>(run: (vars: V, idempotencyKey: string) => Promise<
 
 /** Create a key; the token is handed to `onSecret` once. */
 export function useCreateApiKey(onSecret: (issued: IssuedSecret) => void) {
-  return useSecretMutation((body: ApiKeyCreate, key) => apiKeysApi.create(body, key), onSecret);
+  return useSecretMutation((body: ApiKeyCreate) => apiKeysApi.create(body), onSecret);
 }
 
 /** Rotate a key (the old one keeps working for `overlapHours`); the new token is handed to `onSecret` once. */
 export function useRotateApiKey(onSecret: (issued: IssuedSecret) => void) {
-  return useSecretMutation(({ key, overlapHours }: { key: ApiKey; overlapHours: number }, idem) => apiKeysApi.rotate(key.id, overlapHours, idem), onSecret);
+  return useSecretMutation(({ key, overlapHours }: { key: ApiKey; overlapHours: number }) => apiKeysApi.rotate(key.id, overlapHours), onSecret);
 }

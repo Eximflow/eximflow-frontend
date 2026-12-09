@@ -40,6 +40,9 @@ export function ApiKeysScreen() {
 
   const onCreated = useCallback((issued: IssuedSecret) => setSecret({ issued }), []);
   const onRotated = useCallback((issued: IssuedSecret, until: string) => setSecret({ issued, oldUntil: until }), []);
+  // After a rotation the list refetches: prefer the server's expiry of the old key over the local estimate.
+  const oldKey = secret?.issued.key.rotated_from_id ? list.items.find((k) => k.id === secret.issued.key.rotated_from_id) : undefined;
+  const secretView = secret && secret.oldUntil && oldKey?.expires_at ? { ...secret, oldUntil: oldKey.expires_at } : secret;
 
   const actions = (k: ApiKey) => [
     { id: "details", label: t("actions.details"), onSelect: () => setDetailId(k.id) },
@@ -152,7 +155,7 @@ export function ApiKeysScreen() {
       >
         {t("revoke.body")}
       </ConfirmDialog>
-      <SecretDialog view={secret} onClose={() => setSecret(null)} onCopied={() => toast(t("secret.copied"), { tone: "ok" })} />
+      <SecretDialog view={secretView} onClose={() => setSecret(null)} onCopied={() => toast(t("secret.copied"), { tone: "ok" })} />
     </SettingsPage>
   );
 }

@@ -36,6 +36,8 @@ export function SecretDialog({ view, onClose, onCopied }: { view: SecretView | n
     <Dialog
       open={!!view}
       onClose={close}
+      // The token can't be shown again: no Esc, backdrop click or close button; only Done closes it.
+      dismissible={false}
       size="md"
       title={view?.oldUntil ? t("secret.rotatedTitle", { name: view.issued.key.name }) : t("secret.createdTitle")}
       footer={

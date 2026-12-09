@@ -50,7 +50,7 @@ describe("api keys logic", () => {
 });
 
 describe("api keys http adapter", () => {
-  it("calls each operation's contract path with If-Match and Idempotency-Key", async () => {
+  it("calls each operation's contract path, If-Match on edit and no Idempotency-Key on create or rotate", async () => {
     setApiMode("http");
     const calls: { url: string; method: string; headers: Headers; body?: unknown }[] = [];
     const key = { id: "k1", version: 3 };
@@ -64,9 +64,9 @@ describe("api keys http adapter", () => {
     );
     await apiKeysHttp.list({ include_revoked: true });
     await apiKeysHttp.get("k1");
-    await apiKeysHttp.create({ name: "ERP sync", scopes: ["orders:read"] }, "idem-1");
+    await apiKeysHttp.create({ name: "ERP sync", scopes: ["orders:read"] });
     await apiKeysHttp.update("k1", { name: "ERP" }, etagOf(key));
-    await apiKeysHttp.rotate("k1", 12, "idem-2");
+    await apiKeysHttp.rotate("k1", 12);
     await apiKeysHttp.revoke("k1", "idem-3");
     await apiKeysHttp.requests("k1", { cursor: "50" });
     await apiKeysHttp.scopes();
@@ -80,7 +80,8 @@ describe("api keys http adapter", () => {
       "GET /api-keys/k1/requests?cursor=50",
       "GET /api-scopes",
     ]);
-    expect(calls[2].headers.get("Idempotency-Key")).toBe("idem-1");
+    expect(calls[2].headers.has("Idempotency-Key")).toBe(false);
+    expect(calls[4].headers.has("Idempotency-Key")).toBe(false);
     expect(calls[3].headers.get("If-Match")).toBe(etagOf(key));
     expect(calls[4].body).toEqual({ overlap_hours: 12 });
   });
