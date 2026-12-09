@@ -46,15 +46,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   // SET-15 workspace sign-in policy
   get_workspace_security: SECURITY,
   update_workspace_security: SECURITY,
-  // SET-19 API keys
-  list_api_keys: UNTRACKED,
-  get_api_key: UNTRACKED,
-  create_api_key: UNTRACKED,
-  update_api_key: UNTRACKED,
-  rotate_api_key: UNTRACKED,
-  revoke_api_key: UNTRACKED,
-  list_api_key_requests: UNTRACKED,
-  list_api_scopes: UNTRACKED,
   // SET-20 webhooks
   list_webhook_subscriptions: UNTRACKED,
   get_webhook_subscription: UNTRACKED,

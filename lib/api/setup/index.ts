@@ -27,6 +27,7 @@ import "@/lib/api/workspace-audit/mock";
 import "@/lib/api/security/mock";
 import "@/lib/api/billing/mock";
 import "@/lib/api/onboarding/mock";
+import "@/lib/api/api-keys/mock"; // SET-19 API keys (#165)
 import { registerSetupStreamRules } from "./stream";
 
 export { resetSetupMocks, setMockActor, mockActor } from "./mock-kit";
