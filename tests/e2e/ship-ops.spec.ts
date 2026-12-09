@@ -125,6 +125,8 @@ test.describe("SHP-03d Booking", () => {
     const issue = page.getByRole("dialog").filter({ hasText: "Record the issued document" });
     await expect(issue.getByRole("textbox", { name: /^Issue date/ })).not.toHaveValue("");
     await issue.getByRole("button", { name: "Record issue" }).click();
+    // The toast comes once the write and its refetch have settled; the release step is rebuilt before then.
+    await expect(page.getByText("Issue recorded").first()).toBeVisible();
     await expect(page.getByRole("dialog").getByRole("heading", { name: "Record the release" })).toBeVisible();
     const release = page.getByRole("dialog").filter({ hasText: "Record the release" });
     await expect(release.getByRole("combobox", { name: "Release method" })).toContainText("Presented to the bank");

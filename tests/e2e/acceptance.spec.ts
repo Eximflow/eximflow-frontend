@@ -344,6 +344,7 @@ test.describe("acceptance: one export from sign-in to reports, AI off", () => {
     await page.getByRole("dialog").filter({ hasText: "Check and approve the draft" }).getByRole("button", { name: "Approve draft" }).click();
     await expect(page.getByText("Draft approved").first()).toBeVisible();
     await page.getByRole("dialog").filter({ hasText: "Record the issued document" }).getByRole("button", { name: "Record issue" }).click();
+    await expect(page.getByText("Issue recorded").first()).toBeVisible();
     await page.getByRole("dialog").filter({ hasText: "Record the release" }).getByRole("button", { name: "Record release" }).click();
     await expect(page.getByRole("dialog").getByText("Released", { exact: true }).first()).toBeVisible();
 
