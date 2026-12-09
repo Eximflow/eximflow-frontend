@@ -78,8 +78,10 @@ test("quotation builder: pick a product, move across cells, save with Ctrl/⌘+S
   await page.keyboard.press("ArrowRight");
   await page.keyboard.type("12");
   await page.keyboard.press("Enter");
+  // Autosave waits 1.2 s after the last change, so Ctrl/⌘+S must save well before it: dirty first, saved within 800 ms.
+  await expect(page.getByText("Unsaved changes")).toBeVisible({ timeout: 1_000 });
   await page.keyboard.press("ControlOrMeta+s");
-  await expect(page.getByText("All changes saved")).toBeVisible();
+  await expect(page.getByText("All changes saved")).toBeVisible({ timeout: 800 });
 });
 
 test("document review: J/K move, keys are ignored while typing, Esc returns focus to the finding", async ({ page }) => {

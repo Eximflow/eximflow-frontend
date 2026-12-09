@@ -214,6 +214,7 @@ function AgeingTable({ report, rows, cols }: { report: AgeingReport; rows: Rows;
                 <tr key={c.currency} className={cn(i === 0 && "border-t border-line-soft", "hover:bg-subtle/60")}>
                   {i === 0 ? (
                     <th scope="row" rowSpan={row.currencies.length + (grouped ? 1 : 0)} className="sticky start-0 z-[1] bg-panel px-3 py-2.5 text-start align-top font-medium shadow-[1px_0_0_var(--color-line-soft)]">
+                      {/* 128 px: at 1024 the buckets table must fit beside a classic ~15 px scrollbar and wider Linux (CI) font metrics. */}
                       <span className="block max-w-32 truncate" title={row.label}>{row.label}</span>
                       {row.shares && <ShareBar shares={row.shares} />}
                     </th>
