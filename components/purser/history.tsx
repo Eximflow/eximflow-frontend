@@ -6,8 +6,8 @@ import { cn } from "@/lib/cn";
 import { formatRelative } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { useArchiveConversation, useConversations, type ConversationRead } from "@/lib/api/purser";
-import { DropdownMenu, Skeleton, useToast } from "@/components/ui";
-import { IconArchive, IconChevronDown, IconMore, IconPlus, IconRestore, IconSearch, IconSpark } from "@/components/ui/icons";
+import { DropdownMenu, Skeleton, Switch, useToast } from "@/components/ui";
+import { IconArchive, IconMore, IconPlus, IconRestore, IconSearch, IconSpark } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/patterns";
 
 function Row({ c, active, onOpen, archived }: { c: ConversationRead; active: boolean; onOpen?: () => void; archived?: boolean }) {
@@ -78,15 +78,15 @@ function onListKey(e: KeyboardEvent<HTMLElement>) {
   items[next]?.focus();
 }
 
-/** Conversation history: search, new conversation, groups by recency, archived conversations below. */
+/** Conversation history: search, new conversation, groups by recency; "Show archived" lists archived ones below (`include_archived`). */
 export function HistoryPanel({ activeId, onNew, onOpen, className }: { activeId: string | null; onNew?: () => void; onOpen?: () => void; className?: string }) {
   const t = useT("purser");
   const [q, setQ] = useState("");
   const [showArchived, setShowArchived] = useState(false);
-  const history = useConversations(q);
+  const history = useConversations(q, { includeArchived: showArchived });
   const search = useRef<HTMLInputElement>(null);
   const loading = history.query.isLoading;
-  const empty = !loading && !history.active.length && !history.archived.length;
+  const empty = !loading && !history.query.error && !history.active.length && !history.archived.length;
 
   return (
     <div className={cn("flex min-h-0 flex-col", className)}>
@@ -122,6 +122,7 @@ export function HistoryPanel({ activeId, onNew, onOpen, className }: { activeId:
             className="h-8 w-full rounded-control border border-line bg-panel pe-2 ps-8 text-[13px] text-ink outline-none placeholder:text-ink-4 focus:border-action max-md:h-11 pointer-coarse:h-11 max-md:text-[16px]"
           />
         </div>
+        <Switch size="sm" checked={showArchived} onChange={setShowArchived} label={t("history.showArchived")} className="px-1 text-[12.5px]" />
       </div>
       <nav aria-label={t("history.label")} onKeyDown={onListKey} className="shell-scroll min-h-0 flex-1 overflow-y-auto px-2 pb-4">
         {loading && (
@@ -151,25 +152,16 @@ export function HistoryPanel({ activeId, onNew, onOpen, className }: { activeId:
             {t("history.loadMore")}
           </button>
         )}
-        {history.archived.length > 0 && (
-          <section className="mt-4 border-t border-line-soft pt-2">
-            <button
-              type="button"
-              aria-expanded={showArchived}
-              onClick={() => setShowArchived((s) => !s)}
-              className="flex h-8 w-full items-center gap-1.5 rounded-control px-3 text-[12px] font-medium text-ink-4 hover:text-ink max-md:h-11 pointer-coarse:h-11"
-            >
-              <IconChevronDown size={12} className={cn("transition-transform", !showArchived && "-rotate-90 rtl:rotate-90")} />
-              {t("page.archived")}
-              <span className="tabular-nums">· {history.archived.length}</span>
-            </button>
-            {showArchived && (
-              <ul className="m-0 flex list-none flex-col gap-px p-0 motion-safe:animate-fade">
-                {history.archived.map((c) => (
-                  <Row key={c.id} c={c} active={c.id === activeId} onOpen={onOpen} archived />
-                ))}
-              </ul>
-            )}
+        {showArchived && history.archived.length > 0 && (
+          <section className="mt-4 border-t border-line-soft pt-2" aria-label={t("page.archived")}>
+            <h2 className="m-0 px-3 pb-1 pt-2 text-[11.5px] font-medium text-ink-4">
+              {t("page.archived")} <span className="tabular-nums">· {history.archived.length}</span>
+            </h2>
+            <ul className="m-0 flex list-none flex-col gap-px p-0 motion-safe:animate-fade">
+              {history.archived.map((c) => (
+                <Row key={c.id} c={c} active={c.id === activeId} onOpen={onOpen} archived />
+              ))}
+            </ul>
           </section>
         )}
       </nav>
