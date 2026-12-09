@@ -32,7 +32,7 @@ export function formOf(s: PurchasingSettings): PurchasingForm {
     quantity_tolerance_pct: trimDecimal(s.quantity_tolerance_pct),
     amount_tolerance_pct: trimDecimal(s.amount_tolerance_pct),
     over_receipt_pct: trimDecimal(s.over_receipt_pct),
-    // The read type also allows "none" (nothing set yet); the form offers the two real choices and starts on three-way.
+    // The generated read type also lists "none", which the update cannot send; narrow it to the two real choices.
     default_match_type: s.default_match_type === "two_way" ? "two_way" : "three_way",
     expiry_alert_days: String(s.expiry_alert_days),
   };

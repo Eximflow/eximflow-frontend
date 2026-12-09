@@ -58,10 +58,12 @@ function SettingsForm({ settings, canEdit, onReload }: { settings: PurchasingSet
       const fields = (err as { fieldErrors?: Record<string, string> }).fieldErrors ?? {};
       const mine = Object.fromEntries(Object.entries(fields).filter(([k]) => k in form)) as Errors;
       if (Object.keys(mine).length) setErrors(mine);
-      else setError(errorText(err));
+      // Anything the form can't show on a field still reaches the person.
+      if (!Object.keys(mine).length || Object.keys(fields).some((k) => !(k in form))) setError(errorText(err));
     }
   };
 
+  const K = { price: "price_tolerance_pct", quantity: "quantity_tolerance_pct", amount: "amount_tolerance_pct", overReceipt: "over_receipt_pct" } as const;
   const pct = (k: "price_tolerance_pct" | "quantity_tolerance_pct" | "amount_tolerance_pct" | "over_receipt_pct", label: string, help: string) => (
     <PercentInput label={label} value={form[k]} onChange={(v) => set(k, v)} scale={4} hint={help} error={errors[k]} disabled={!canEdit} />
   );
@@ -77,9 +79,9 @@ function SettingsForm({ settings, canEdit, onReload }: { settings: PurchasingSet
     >
       <Panel className="flex flex-col gap-4 p-5">
         <h2 className="eyebrow m-0">{t("matching")}</h2>
-        {pct("price_tolerance_pct", t("fields.price"), t("help.price"))}
-        {pct("quantity_tolerance_pct", t("fields.quantity"), t("help.quantity"))}
-        {pct("amount_tolerance_pct", t("fields.amount"), t("help.amount"))}
+        {pct("price_tolerance_pct", t("fields.price"), t("help.price", { value: form[K.price] || "0" }))}
+        {pct("quantity_tolerance_pct", t("fields.quantity"), t("help.quantity", { value: form[K.quantity] || "0" }))}
+        {pct("amount_tolerance_pct", t("fields.amount"), t("help.amount", { value: form[K.amount] || "0" }))}
         <div className="flex flex-col gap-1.5">
           <span className="text-[13px] font-medium text-ink">{t("fields.matchType")}</span>
           <Segmented<MatchType>
@@ -95,8 +97,8 @@ function SettingsForm({ settings, canEdit, onReload }: { settings: PurchasingSet
       </Panel>
       <Panel className="flex flex-col gap-4 p-5">
         <h2 className="eyebrow m-0">{t("receiving")}</h2>
-        {pct("over_receipt_pct", t("fields.overReceipt"), t("help.overReceipt"))}
-        <NumberInput label={t("fields.expiryDays")} value={form.expiry_alert_days} onChange={(v) => set("expiry_alert_days", v)} scale={0} min="0" suffix={t("days")} hint={t("help.expiryDays")} error={errors.expiry_alert_days} disabled={!canEdit} />
+        {pct("over_receipt_pct", t("fields.overReceipt"), t("help.overReceipt", { value: form[K.overReceipt] || "0" }))}
+        <NumberInput label={t("fields.expiryDays")} value={form.expiry_alert_days} onChange={(v) => set("expiry_alert_days", v)} scale={0} min="0" max="365" suffix={t("days")} hint={t("help.expiryDays")} error={errors.expiry_alert_days} disabled={!canEdit} />
       </Panel>
       {conflict && (
         <Callout tone="warn">

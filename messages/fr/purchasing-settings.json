@@ -13,11 +13,11 @@
     "expiryDays": "Alerte d'expiration"
   },
   "help": {
-    "price": "Accepter un prix fournisseur jusqu'à ce pourcentage au-dessus de la commande, par exemple 2,5 % de plus.",
-    "quantity": "Accepter une quantité facturée qui diffère de la quantité reçue jusqu'à ce pourcentage.",
-    "amount": "Accepter un total de facture qui diffère des lignes rapprochées jusqu'à ce pourcentage.",
+    "price": "Accepter un prix fournisseur jusqu'à {value} % au-dessus de la commande.",
+    "quantity": "Accepter une quantité facturée qui diffère de la quantité reçue jusqu'à {value} %.",
+    "amount": "Accepter un total de facture qui diffère des lignes rapprochées jusqu'à {value} %.",
     "matchType": "Comment une facture fournisseur est contrôlée avant de pouvoir être payée.",
-    "overReceipt": "De combien une réception peut dépasser la quantité commandée, par exemple 5 % de plus.",
+    "overReceipt": "Autoriser une réception jusqu'à {value} % au-dessus de la quantité commandée.",
     "expiryDays": "Alerter ce nombre de jours avant l'expiration d'un lot."
   },
   "matchType": {
@@ -33,6 +33,5 @@
   "save": "Enregistrer les réglages",
   "saved": "Réglages d'achats enregistrés.",
   "conflict": "Quelqu'un a modifié ces réglages ; rechargez",
-  "reload": "Recharger",
-  "loadError": "Impossible de charger les réglages d'achats."
+  "reload": "Recharger"
 }

@@ -8,7 +8,7 @@ import type { PurchasingSettingsApi } from "./api";
 import { PCT_FIELDS, type PurchasingSettings } from "./logic";
 
 const KEY = "purchasing-settings";
-const MAX_EXPIRY_DAYS = 3650;
+const MAX_EXPIRY_DAYS = 365;
 
 export const purchasingSettingsTable = mockTable<PurchasingSettings>(
   () => [{ price_tolerance_pct: "2.5000", quantity_tolerance_pct: "0.0000", amount_tolerance_pct: "1.0000", over_receipt_pct: "5.0000", default_match_type: "three_way", expiry_alert_days: 30, version: 3 }],

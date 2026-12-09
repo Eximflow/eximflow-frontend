@@ -73,6 +73,7 @@ describe("purchasing settings mock adapter", () => {
     const cur = await m.get();
     expect((await fails(m.set({ ...BODY, price_tolerance_pct: "150" }, etagOf(cur)))).fieldErrors.price_tolerance_pct).toMatch(/0 to 100/);
     expect((await fails(m.set({ ...BODY, expiry_alert_days: -1 }, etagOf(cur)))).fieldErrors.expiry_alert_days).toMatch(/days/);
+    expect((await fails(m.set({ ...BODY, expiry_alert_days: 366 }, etagOf(cur)))).status).toBe(422);
     setMockActor({ role: "sales" });
     expect((await fails(m.set({ ...BODY }, etagOf(cur)))).status).toBe(403);
     setMockActor({ role: "viewer" });

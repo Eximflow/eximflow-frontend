@@ -47,7 +47,7 @@ describe("SET-01 Purchasing settings (#168)", () => {
     expect((await box(/^Amount tolerance/)).value).toBe("1");
     expect((await box(/^Over-receipt allowed/)).value).toBe("5");
     expect((await box(/^Expiry alert/)).value).toBe("30");
-    expect(screen.getByText(/Accept a supplier price up to this much above the purchase order/)).toBeTruthy();
+    expect(screen.getByText(/Accept a supplier price up to 2\.5% above the purchase order/)).toBeTruthy();
     expect(screen.getByText(/The purchase order, goods receipt and bill must agree\./)).toBeTruthy();
     expect(screen.getByRole("tab", { name: "Three-way", selected: true })).toBeTruthy();
   });

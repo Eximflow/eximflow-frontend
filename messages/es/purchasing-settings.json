@@ -13,11 +13,11 @@
     "expiryDays": "Alerta de caducidad"
   },
   "help": {
-    "price": "Acepte un precio del proveedor hasta este porcentaje por encima de la orden de compra, por ejemplo un 2,5 % más.",
-    "quantity": "Acepte una cantidad facturada que difiera de la recibida hasta este porcentaje.",
-    "amount": "Acepte un total de factura que difiera de las líneas conciliadas hasta este porcentaje.",
+    "price": "Acepte un precio del proveedor hasta un {value} % por encima de la orden de compra.",
+    "quantity": "Acepte una cantidad facturada que difiera hasta un {value} % de la recibida.",
+    "amount": "Acepte un total de factura que difiera hasta un {value} % de las líneas conciliadas.",
     "matchType": "Cómo se revisa una factura de proveedor antes de poder pagarla.",
-    "overReceipt": "Cuánto más que la cantidad pedida puede registrar una recepción, por ejemplo un 5 % más.",
+    "overReceipt": "Permita una recepción de hasta un {value} % más que la cantidad pedida.",
     "expiryDays": "Avise con estos días de antelación a la caducidad de un lote."
   },
   "matchType": {
@@ -33,6 +33,5 @@
   "save": "Guardar ajustes",
   "saved": "Ajustes de compras guardados.",
   "conflict": "Alguien cambió estos ajustes; recargue",
-  "reload": "Recargar",
-  "loadError": "No se pudieron cargar los ajustes de compras."
+  "reload": "Recargar"
 }

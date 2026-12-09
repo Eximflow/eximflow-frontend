@@ -13,11 +13,11 @@
     "expiryDays": "Expiry alert"
   },
   "help": {
-    "price": "Accept a supplier price up to this much above the purchase order, for example 2.5% above.",
-    "quantity": "Accept a billed quantity up to this much different from what was received.",
-    "amount": "Accept a bill total up to this much different from the matched lines.",
+    "price": "Accept a supplier price up to {value}% above the purchase order.",
+    "quantity": "Accept a billed quantity up to {value}% different from what was received.",
+    "amount": "Accept a bill total up to {value}% different from the matched lines.",
     "matchType": "How a supplier bill is checked before it can be paid.",
-    "overReceipt": "How much more than the ordered quantity a goods receipt may record, for example 5% over.",
+    "overReceipt": "Allow a goods receipt up to {value}% over the ordered quantity.",
     "expiryDays": "Raise an alert this many days before a lot expires."
   },
   "matchType": {
@@ -33,6 +33,5 @@
   "save": "Save settings",
   "saved": "Purchasing settings saved.",
   "conflict": "Someone changed these settings; reload",
-  "reload": "Reload",
-  "loadError": "The purchasing settings could not be loaded."
+  "reload": "Reload"
 }
