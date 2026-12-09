@@ -1741,5 +1741,46 @@
   },
   "language": {
     "machineTranslated": "Traduction automatique — relecture en cours"
+  },
+  "signing": {
+    "title": "Certificat de signature",
+    "help": "Un fichier PKCS#12 (.p12 ou .pfx) contenant la clé et le certificat de ce signataire. Les documents finalisés avec « Signer numériquement » sont signés avec.",
+    "none": "Aucun certificat de signature",
+    "loading": "Chargement du certificat de signature…",
+    "subject": "Titulaire",
+    "issuer": "Émetteur",
+    "validity": "Valide",
+    "validRange": "Du {from} au {to}",
+    "fingerprint": "Empreinte SHA-256",
+    "serial": "Numéro de série",
+    "uploadedOn": "Importé le {date}",
+    "valid": "Valide",
+    "expired": "Expiré",
+    "file": "Fichier du certificat",
+    "fileHint": "PKCS#12 (.p12 ou .pfx)",
+    "chosen": "Choisi : {name}",
+    "password": "Mot de passe du certificat",
+    "passwordHint": "Utilisé une seule fois pour ouvrir le fichier. EximFlow ne le conserve pas.",
+    "upload": "Importer le certificat",
+    "replace": "Remplacer le certificat",
+    "remove": "Retirer",
+    "removeLabel": "Retirer le certificat de signature de {name}",
+    "removeTitle": "Retirer le certificat de signature de {name} ?",
+    "removeBody": "Les documents ne sont plus signés avec. Le certificat est archivé, pas supprimé.",
+    "removeConfirm": "Retirer le certificat",
+    "removed": "Certificat de signature retiré",
+    "saved": "Certificat de signature enregistré",
+    "readOnly": "Seules les personnes qui gèrent les paramètres peuvent modifier les certificats de signature.",
+    "noAccess": "Vous n'avez pas accès aux certificats de signature.",
+    "saveFirst": "Enregistrez d'abord ce signataire, puis ajoutez un certificat de signature.",
+    "errors": {
+      "fileRequired": "Choisissez un fichier .p12 ou .pfx.",
+      "fileType": "Choisissez un fichier PKCS#12 (.p12 ou .pfx).",
+      "certificate_invalid": "Impossible d'ouvrir ce certificat - vérifiez le fichier et le mot de passe",
+      "certificate_expired": "Ce certificat a expiré. Importez-en un encore valide.",
+      "not_signatory": "Seul ce signataire ou un propriétaire peut signer en son nom.",
+      "sign_requires_final": "Seul un document finalisé peut être signé.",
+      "no_certificate": "Ce signataire n'a pas de certificat de signature."
+    }
   }
 }

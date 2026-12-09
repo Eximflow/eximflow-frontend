@@ -1741,5 +1741,46 @@
   },
   "language": {
     "machineTranslated": "Traducción automática — revisión en curso"
+  },
+  "signing": {
+    "title": "Certificado de firma",
+    "help": "Un archivo PKCS#12 (.p12 o .pfx) con la clave y el certificado de este firmante. Los documentos finalizados con \"Firmar digitalmente\" se firman con él.",
+    "none": "Sin certificado de firma",
+    "loading": "Cargando el certificado de firma…",
+    "subject": "Titular",
+    "issuer": "Emisor",
+    "validity": "Válido",
+    "validRange": "Del {from} al {to}",
+    "fingerprint": "Huella SHA-256",
+    "serial": "Número de serie",
+    "uploadedOn": "Subido el {date}",
+    "valid": "Válido",
+    "expired": "Caducado",
+    "file": "Archivo del certificado",
+    "fileHint": "PKCS#12 (.p12 o .pfx)",
+    "chosen": "Elegido: {name}",
+    "password": "Contraseña del certificado",
+    "passwordHint": "Se usa una sola vez para abrir el archivo. EximFlow no la guarda.",
+    "upload": "Subir certificado",
+    "replace": "Reemplazar certificado",
+    "remove": "Quitar",
+    "removeLabel": "Quitar el certificado de firma de {name}",
+    "removeTitle": "¿Quitar el certificado de firma de {name}?",
+    "removeBody": "Los documentos dejan de firmarse con él. El certificado se archiva, no se elimina.",
+    "removeConfirm": "Quitar certificado",
+    "removed": "Certificado de firma quitado",
+    "saved": "Certificado de firma guardado",
+    "readOnly": "Solo quienes gestionan la configuración pueden cambiar los certificados de firma.",
+    "noAccess": "No tienes acceso a los certificados de firma.",
+    "saveFirst": "Guarda primero este firmante y luego añade un certificado de firma.",
+    "errors": {
+      "fileRequired": "Elige un archivo .p12 o .pfx.",
+      "fileType": "Elige un archivo PKCS#12 (.p12 o .pfx).",
+      "certificate_invalid": "No se pudo abrir este certificado - revisa el archivo y la contraseña",
+      "certificate_expired": "Este certificado ha caducado. Sube uno que siga siendo válido.",
+      "not_signatory": "Solo este firmante o un propietario puede firmar en su nombre.",
+      "sign_requires_final": "Solo se puede firmar un documento finalizado.",
+      "no_certificate": "Este firmante no tiene certificado de firma."
+    }
   }
 }
