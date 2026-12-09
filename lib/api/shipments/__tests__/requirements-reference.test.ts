@@ -4,7 +4,7 @@ import { mockShipmentsApi, resetShipmentsMock } from "..";
 import { shipmentId } from "../mock/ids";
 import { blockingStage, destinationGroups, isDestinationRequirementOpen, mockRecordReference } from "../requirements-reference";
 
-const S = shipmentId(8); // EXP-0415 goes to Alexandria
+const S = shipmentId(21); // EXP-0429 goes to Alexandria
 beforeEach(() => resetShipmentsMock());
 
 describe("destination requirements", () => {

@@ -29,7 +29,7 @@ afterEach(() => resetShipmentsMock());
 
 describe("DestinationRequirements", () => {
   it("AC1: an IN to EG shipment shows ACID under References, blocking Ready to ship; a valid value marks it received", async () => {
-    await show(8);
+    await show(21);
     expect(await screen.findByText("References")).toBeTruthy();
     expect(screen.getByText("Advance Cargo Information (ACID) number")).toBeTruthy();
     expect(screen.getByText("Blocks: Ready to ship")).toBeTruthy();
