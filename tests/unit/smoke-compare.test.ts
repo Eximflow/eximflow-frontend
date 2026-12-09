@@ -166,16 +166,22 @@ describe("AC3 the smoke CI job", () => {
   const job = yml.slice(yml.indexOf("\n  smoke:"));
 
   it("is a job of the workflow, after the existing ones, with a 40 minute limit", () => {
-    expect(yml).toMatch(/^jobs:\n {2}check:/m);
+    // `changes` (#270) decides what the run has to prove; the test jobs follow it.
+    expect(yml).toMatch(/^jobs:\n(?: {2}#.*\n)* {2}changes:/m);
+    expect(yml.indexOf("\n  changes:")).toBeLessThan(yml.indexOf("\n  check:"));
     expect(yml.indexOf("\n  check:")).toBeLessThan(yml.indexOf("\n  e2e:"));
     expect(yml.indexOf("\n  e2e:")).toBeLessThan(yml.indexOf("\n  smoke:"));
     expect(job).toMatch(/timeout-minutes: 40/);
   });
 
-  it("runs only on push to dev and PRs into dev", () => {
+  it("runs only in full runs: pushes to dev/main, merge queue, nightly, and PRs labelled ci:full (#270)", () => {
     expect(yml).toMatch(/push:\n\s+branches: \[main, dev\]\n\s+pull_request:/);
-    expect(job).toContain("github.ref == 'refs/heads/dev'");
-    expect(job).toContain("github.base_ref == 'dev'");
+    expect(job).toContain("if: needs.changes.outputs.full_run == 'true'");
+    // A run is full unless it is a pull_request without the ci:full label.
+    const changes = yml.slice(yml.indexOf("\n  changes:"), yml.indexOf("\n  check:"));
+    expect(changes).toContain("full=true");
+    expect(changes).toContain(`if [ "\${{ github.event_name }}" = pull_request ]`);
+    expect(changes).toContain("grep -qx 'ci:full'");
   });
 
   it("checks out the backend at dev, runs the three smokes and uploads the results", () => {
@@ -196,23 +202,26 @@ describe("AC3 the smoke CI job", () => {
 
   it("is valid YAML: the workflow parses and the smoke job is gated, bounded and uploads its results", () => {
     const wf = parse(yml, { strict: true, uniqueKeys: true });
-    expect(Object.keys(wf.jobs).sort()).toEqual(["check", "e2e", "e2e-build", "e2e-shard", "smoke"]);
-    // `e2e` stays the single e2e result: it needs the one build and the whole shard matrix, and fails unless both passed.
+    expect(Object.keys(wf.jobs).sort()).toEqual(["changes", "check", "ci", "e2e", "e2e-build", "e2e-shard", "smoke"]);
+    // `e2e` stays the single e2e result: it needs the one build and the whole shard matrix, and fails unless both
+    // passed (or `changes` found no spec to run).
     const e2e = wf.jobs.e2e;
-    expect(e2e.needs).toEqual(["e2e-build", "e2e-shard"]);
-    expect(wf.jobs["e2e-shard"].needs).toBe("e2e-build");
-    const shards: number[] = wf.jobs["e2e-shard"].strategy.matrix.shard;
-    expect(shards).toEqual(Array.from({ length: shards.length }, (_, i) => i + 1));
+    expect(e2e.needs).toEqual(["changes", "e2e-build", "e2e-shard"]);
+    expect(wf.jobs["e2e-shard"].needs).toEqual(["changes", "e2e-build"]);
+    // The shard list and count come from scripts/ci/select-e2e.mjs (1..n).
+    expect(wf.jobs["e2e-shard"].strategy.matrix.shard).toBe("${{ fromJSON(needs.changes.outputs.shard_list) }}");
     expect(wf.jobs["e2e-shard"].strategy["fail-fast"]).toBe(false);
-    const run = wf.jobs["e2e-shard"].steps.find((s: { run?: string }) => String(s.run).includes("pnpm e2e"));
-    expect(run.run).toContain(`--shard=\${{ matrix.shard }}/${shards.length}`);
+    const run = wf.jobs["e2e-shard"].steps.find((s: { run?: string }) => String(s.run).includes("playwright test"));
+    expect(run.run).toContain("--shard=${{ matrix.shard }}/${{ needs.changes.outputs.shards }}");
     const result = e2e.steps.at(-1).run as string;
     expect(result).toContain("needs.e2e-build.result }}\" = success");
     expect(result).toContain("needs.e2e-shard.result }}\" = success");
+    // `ci` is the one result for the whole run: every job that ran must have passed.
+    expect(wf.jobs.ci.needs).toEqual(["changes", "check", "e2e", "smoke"]);
+    expect(wf.jobs.ci.if).toBe("always()");
     const smoke = wf.jobs.smoke;
     expect(smoke["timeout-minutes"]).toBe(40);
-    expect(smoke.if).toContain("github.ref == 'refs/heads/dev'");
-    expect(smoke.if).toContain("github.base_ref == 'dev'");
+    expect(smoke.if).toBe("needs.changes.outputs.full_run == 'true'");
     expect(wf.on.push.branches).toEqual(["main", "dev"]);
     const backend = smoke.steps.find((s: { with?: Record<string, string> }) => s.with?.repository === "kushalninjatech/eximflow-backend");
     expect(backend.with.ref).toBe("dev");
