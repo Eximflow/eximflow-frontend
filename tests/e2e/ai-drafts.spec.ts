@@ -55,36 +55,35 @@ test.describe("party drawer", () => {
 test.describe("toast over a drawer (FE #221)", () => {
   test("with the pointer resting on a toast, the drawer's primary button is still clickable", async ({ page }) => {
     await page.goto("/parties?new=1");
-    const drawer = page.locator("[data-screen=PTY-02]");
-    await expect(drawer).toBeVisible();
+    await expect(page.locator("[data-screen=PTY-02]")).toBeVisible();
     const review = await draftFromText(page, () => page.getByRole("button", { name: "Fill from a document or email" }).click());
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
-    await page.getByRole("button", { name: "Add party" }).last().click();
     const toast = page.getByRole("status").filter({ hasText: /Added Harborline/ });
+    // Rest the pointer where the toast will appear (bottom end), over the drawer's action bar.
+    const first = page.getByRole("button", { name: "Add party" }).last();
+    await first.hover();
+    await first.click();
     await expect(toast).toBeVisible();
-    // The new party's record opens; open its edit drawer, then rest the pointer on the (still showing) toast.
-    // The pointer parks on the toast first (pausing it); the keyboard opens the drawer so the pointer stays put.
+    // The record opens; keep the pointer on the toast (pausing it) and open a drawer by keyboard.
     const tb = (await toast.boundingBox())!;
     await page.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2);
-    const editButton = page.getByRole("button", { name: "Edit details" });
-    await editButton.focus();
+    await page.getByRole("button", { name: "Edit details" }).focus();
     await page.keyboard.press("Enter");
-    const edit = page.locator("[data-screen=PTY-03]");
-    await expect(edit).toBeVisible();
-    await page.waitForTimeout(500);
-    await expect(toast).toBeVisible();
-    const add = page.getByRole("button", { name: "Save changes" });
-    await expect(add).toBeVisible();
-    const ab = (await add.boundingBox())!;
-    const tb2 = (await toast.boundingBox())!;
-    expect(tb2.y + tb2.height, "the toast sits above the action bar").toBeLessThanOrEqual(ab.y + 1);
-    const topmost = await add.evaluate((el) => {
+    await expect(page.locator("form[data-screen=PTY-03]")).toBeVisible();
+    const save = page.getByRole("button", { name: "Save changes" });
+    await expect(save).toBeVisible();
+    await expect.poll(async () => {
+      const t = await toast.boundingBox();
+      const s = await save.boundingBox();
+      return !!t && !!s && t.y + t.height <= s.y + 1;
+    }, "the toast clears the action bar").toBe(true);
+    const topmost = await save.evaluate((el) => {
       const r = el.getBoundingClientRect();
       const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
       return hit === el || el.contains(hit);
     });
     expect(topmost).toBe(true);
-    await add.click({ timeout: 5000 });
+    await save.click({ timeout: 5000 });
   });
 });
 

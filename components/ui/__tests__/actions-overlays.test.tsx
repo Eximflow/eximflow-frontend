@@ -118,17 +118,47 @@ describe("Toast", () => {
 });
 
 describe("Toast clears dialog footers", () => {
-  it("lifts the toast stack while a footer reaches the bottom edge and restores it on close", () => {
-    const rect = (top: number, bottom: number) => ({ top, bottom, height: bottom - top, left: 0, right: 0, width: 0, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
-    const spy = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(rect(window.innerHeight - 64, window.innerHeight));
-    const { unmount } = render(
-      <Dialog open onClose={() => {}} title="Add party" footer={<button type="button">Add party</button>}>
-        <p>Body</p>
-      </Dialog>,
-    );
-    expect(document.documentElement.style.getPropertyValue("--toast-lift")).toBe("64px");
+  const rect = (top: number, bottom: number) => ({ top, bottom, height: bottom - top, left: 0, right: 0, width: 0, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+  const lift = () => document.documentElement.style.getPropertyValue("--toast-lift");
+  const H = window.innerHeight;
+  function mockRects(byLabel: Record<string, DOMRect>) {
+    return vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const label = this.querySelector("button")?.textContent ?? "";
+      return byLabel[label] ?? rect(0, 0);
+    });
+  }
+  const footerDialog = (label: string) => (
+    <Dialog key={label} open onClose={() => {}} title={label} footer={<button type="button">{label}</button>}>
+      <p>Body</p>
+    </Dialog>
+  );
+
+  it("lifts while a footer reaches the bottom edge and restores it on close", () => {
+    const spy = mockRects({ A: rect(H - 64, H) });
+    const { unmount } = render(footerDialog("A"));
+    expect(lift()).toBe("64px");
     unmount();
-    expect(document.documentElement.style.getPropertyValue("--toast-lift")).toBe("");
+    expect(lift()).toBe("");
+    spy.mockRestore();
+  });
+
+  it("recomputes to the remaining footer when two are removed in reverse order", () => {
+    const spy = mockRects({ A: rect(H - 64, H), B: rect(H - 120, H) });
+    const a = render(footerDialog("A"));
+    const b = render(footerDialog("B"));
+    expect(lift()).toBe("120px");
+    b.unmount();
+    expect(lift()).toBe("64px");
+    a.unmount();
+    expect(lift()).toBe("");
+    spy.mockRestore();
+  });
+
+  it("does not lift for a footer away from the bottom", () => {
+    const spy = mockRects({ A: rect(200, 264) });
+    const { unmount } = render(footerDialog("A"));
+    expect(lift()).toBe("");
+    unmount();
     spy.mockRestore();
   });
 });

@@ -63,22 +63,45 @@ function syncToastLift() {
   else style.removeProperty("--toast-lift");
 }
 
+let frame = 0;
+function scheduleSync() {
+  if (frame) return;
+  frame = window.requestAnimationFrame(() => {
+    frame = 0;
+    syncToastLift();
+  });
+}
+
+/** Listeners live only while a footer is registered: scroll (footers inside a scrolling body), window and visual-viewport (iOS keyboard) changes. */
+function listen(on: boolean) {
+  const vv = window.visualViewport;
+  const m = on ? "addEventListener" : "removeEventListener";
+  window[m]("scroll", scheduleSync, { capture: true, passive: true });
+  window[m]("resize", scheduleSync);
+  vv?.[m]("resize", scheduleSync);
+  vv?.[m]("scroll", scheduleSync);
+  if (!on && frame) {
+    window.cancelAnimationFrame(frame);
+    frame = 0;
+  }
+}
+
 /** A dialog/drawer action bar registers here so toasts rise above it instead of covering its primary button. */
 export function useToastClear(ref: { current: HTMLElement | null }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (footers.size === 0) listen(true);
     footers.add(el);
     syncToastLift();
-    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(syncToastLift);
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleSync);
     ro?.observe(el);
-    window.addEventListener("resize", syncToastLift);
     const settle = window.setTimeout(syncToastLift, 400); // after the open animation (a transform ResizeObserver cannot see)
     return () => {
       window.clearTimeout(settle);
       footers.delete(el);
       ro?.disconnect();
-      window.removeEventListener("resize", syncToastLift);
+      if (footers.size === 0) listen(false);
       syncToastLift();
     };
   }, [ref]);
