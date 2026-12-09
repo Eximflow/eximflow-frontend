@@ -676,7 +676,12 @@
     "conflict": "Quelqu'un a modifié cette demande. Elle a été actualisée ; réessayez.",
     "errors": {
       "not_editable": "Cette demande ne peut pas être modifiée dans son état actuel. Elle a été actualisée.",
-      "rfq_not_draft": "Seule une demande en brouillon peut être modifiée ou envoyée. Elle a été actualisée."
+      "rfq_not_draft": "Seule une demande en brouillon peut être modifiée ou envoyée. Elle a été actualisée.",
+      "supplier_no_contact": "{name} n'a aucun contact avec une adresse e-mail, nous ne pouvons donc pas demander de prix.",
+      "rfq_not_sent": "Envoyez la demande avant d'enregistrer des offres.",
+      "invalid_transition": "Une demande à l'état {status} ne peut pas passer à {to}.",
+      "quote_not_found": "Nous n'avons pas trouvé cette offre dans cette demande.",
+      "reason_required": "Indiquez le motif de l'annulation de cette demande."
     }
   }
 }

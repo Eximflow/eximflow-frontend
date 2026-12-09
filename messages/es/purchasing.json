@@ -676,7 +676,12 @@
     "conflict": "Alguien modificó esta solicitud. Se ha actualizado; inténtelo de nuevo.",
     "errors": {
       "not_editable": "Esta solicitud no se puede modificar en su estado actual. Se ha actualizado.",
-      "rfq_not_draft": "Solo se puede editar o enviar una solicitud en borrador. Se ha actualizado."
+      "rfq_not_draft": "Solo se puede editar o enviar una solicitud en borrador. Se ha actualizado.",
+      "supplier_no_contact": "{name} no tiene ningún contacto con correo electrónico, así que no podemos pedirle cotización.",
+      "rfq_not_sent": "Envíe la solicitud antes de registrar cotizaciones.",
+      "invalid_transition": "Una solicitud en estado {status} no puede pasar a {to}.",
+      "quote_not_found": "No encontramos esa cotización en esta solicitud.",
+      "reason_required": "Indique el motivo para cancelar esta solicitud."
     }
   }
 }

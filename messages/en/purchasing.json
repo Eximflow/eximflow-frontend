@@ -676,7 +676,12 @@
     "conflict": "Someone changed this RFQ. It has been refreshed; try again.",
     "errors": {
       "not_editable": "This RFQ can't change in its current status. It has been refreshed.",
-      "rfq_not_draft": "Only a draft RFQ can be edited or sent. It has been refreshed."
+      "rfq_not_draft": "Only a draft RFQ can be edited or sent. It has been refreshed.",
+      "supplier_no_contact": "{name} has no contact with an email address, so we can't ask for a quote.",
+      "rfq_not_sent": "Send the request before recording quotes.",
+      "invalid_transition": "A request that is {status} can't be moved to {to}.",
+      "quote_not_found": "We couldn't find that quote on this request.",
+      "reason_required": "Give a reason for cancelling this RFQ."
     }
   }
 }
