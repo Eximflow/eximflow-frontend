@@ -1781,6 +1781,8 @@
       "not_signatory": "Solo este firmante o un propietario puede firmar en su nombre.",
       "sign_requires_final": "Solo se puede firmar un documento finalizado.",
       "no_certificate": "Este firmante no tiene certificado de firma."
-    }
+    },
+    "summary": "Certificado de firma: {holder} · válido hasta el {date}",
+    "unavailable": "Certificado de firma no disponible"
   }
 }
