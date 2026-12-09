@@ -49,6 +49,41 @@ export function useToastOffset(bottom: string) {
   }, [bottom]);
 }
 
+const footers = new Set<HTMLElement>();
+
+/** Distance the toast stack must rise so it clears every open footer that reaches the viewport's bottom edge. */
+function syncToastLift() {
+  let lift = 0;
+  for (const el of footers) {
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && r.bottom >= window.innerHeight - 24) lift = Math.max(lift, window.innerHeight - r.top);
+  }
+  const style = document.documentElement.style;
+  if (lift > 0) style.setProperty("--toast-lift", `${Math.ceil(lift)}px`);
+  else style.removeProperty("--toast-lift");
+}
+
+/** A dialog/drawer action bar registers here so toasts rise above it instead of covering its primary button. */
+export function useToastClear(ref: { current: HTMLElement | null }) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    footers.add(el);
+    syncToastLift();
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(syncToastLift);
+    ro?.observe(el);
+    window.addEventListener("resize", syncToastLift);
+    const settle = window.setTimeout(syncToastLift, 400); // after the open animation (a transform ResizeObserver cannot see)
+    return () => {
+      window.clearTimeout(settle);
+      footers.delete(el);
+      ro?.disconnect();
+      window.removeEventListener("resize", syncToastLift);
+      syncToastLift();
+    };
+  }, [ref]);
+}
+
 const ICON: Record<ToastTone, ReactNode> = {
   ok: <IconCheck size={14} className="text-ok" />,
   block: <IconAlert size={14} className="text-block" />,
@@ -129,7 +164,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={push}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-6 md:items-end md:px-6">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[max(calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom)),calc(var(--toast-lift,0px)+0.75rem))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-[calc(var(--toast-lift,0px)+1.5rem)] md:items-end md:px-6">
         {toasts.map((t) => (
           <ToastView key={t.id} t={t} onDismiss={dismiss} />
         ))}

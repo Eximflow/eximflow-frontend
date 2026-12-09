@@ -116,3 +116,19 @@ describe("Toast", () => {
     vi.useRealTimers();
   });
 });
+
+describe("Toast clears dialog footers", () => {
+  it("lifts the toast stack while a footer reaches the bottom edge and restores it on close", () => {
+    const rect = (top: number, bottom: number) => ({ top, bottom, height: bottom - top, left: 0, right: 0, width: 0, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+    const spy = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(rect(window.innerHeight - 64, window.innerHeight));
+    const { unmount } = render(
+      <Dialog open onClose={() => {}} title="Add party" footer={<button type="button">Add party</button>}>
+        <p>Body</p>
+      </Dialog>,
+    );
+    expect(document.documentElement.style.getPropertyValue("--toast-lift")).toBe("64px");
+    unmount();
+    expect(document.documentElement.style.getPropertyValue("--toast-lift")).toBe("");
+    spy.mockRestore();
+  });
+});
