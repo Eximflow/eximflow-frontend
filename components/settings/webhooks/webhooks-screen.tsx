@@ -93,7 +93,12 @@ export function WebhooksScreen() {
       card: "badge",
       cell: (w) => {
         const s = stateOf(w);
-        return <StatusLabel tone={stateTone(s)}>{tx(`state.${s}`)}</StatusLabel>;
+        return (
+          <span className="flex min-w-0 flex-col items-start gap-0.5">
+            <StatusLabel tone={stateTone(s)}>{tx(`state.${s}`)}</StatusLabel>
+            {s === "failing" && w.failing_since && <span className="text-[12px] text-ink-4">{t("values.failingSince", { date: formatDateTime(w.failing_since) })}</span>}
+          </span>
+        );
       },
     },
     { id: "last_success", header: t("col.lastSuccess"), value: (w) => w.last_success_at ?? "", width: 140, card: "subtitle", cell: (w) => <span className="text-ink-3" title={w.last_success_at ? formatDateTime(w.last_success_at) : undefined}>{w.last_success_at ? formatRelative(w.last_success_at) : t("values.never")}</span> },

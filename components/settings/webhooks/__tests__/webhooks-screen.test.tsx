@@ -83,6 +83,7 @@ describe("SET-20 webhooks (#167)", () => {
     const fin = await rowOf(FIN_URL);
     expect(within(fin).getByText("Disabled — failing")).toBeTruthy();
     expect(within(fin).getByText("Finance")).toBeTruthy();
+    expect(within(fin).getByText(/^since /)).toBeTruthy();
     expect(within(await rowOf(CRM_URL)).getByText("Disabled")).toBeTruthy();
     expect(within(await rowOf("https://docs.example.com/inbound/eximflow")).getByText("Documentation desk")).toBeTruthy();
     // Archived only on request.
@@ -272,6 +273,31 @@ describe("SET-20 webhooks (#167)", () => {
     expect(redeliver).toHaveBeenCalledWith(FAILED_DELIVERY);
     await user.click(within(drawer).getByRole("button", { name: "Back to deliveries" }));
     expect(await within(drawer).findByRole("table", { name: "Deliveries" })).toBeTruthy();
+  });
+
+  it("ac2_role_picker_offers_only_roles_within_your_access", async () => {
+    const user = userEvent.setup();
+    // An admin lacks finance:write, bank:reveal and bank:verify, so Finance (and Owner) can't be picked.
+    setCurrentDemo("demo_admin");
+    renderScreen();
+    await table();
+    await user.click((await screen.findAllByRole("button", { name: "Add webhook" }))[0]);
+    const form = await dialog("Add webhook");
+    await user.click(within(form).getByRole("combobox", { name: /Acts as/ }));
+    expect(await screen.findByRole("option", { name: "Operations" })).toBeTruthy();
+    const names = screen.getAllByRole("option").map((o) => o.textContent);
+    expect(names).toEqual(expect.arrayContaining(["Admin", "Sales", "Operations", "Purchasing", "Viewer"]));
+    expect(names).not.toContain("Finance");
+    expect(names).not.toContain("Owner");
+    await user.keyboard("{Escape}");
+    await user.click(within(form).getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Add webhook" })).toBeNull());
+
+    // Editing a subscription that already acts as Finance keeps that role visible.
+    const drawer = await openDetail(FIN_URL, "Accounts receivable");
+    await user.click(within(drawer).getByRole("button", { name: "Edit" }));
+    const edit = await dialog("Edit webhook");
+    expect(within(edit).getByRole("combobox", { name: /Acts as/ }).textContent).toContain("Finance");
   });
 
   it("ac5_no_write_without_permission", async () => {

@@ -5,7 +5,7 @@
 import { useState } from "react";
 import { canSend, deliveryTone, DELIVERY_STATUSES, isLive, payloadText, stateOf, stateTone, type Webhook, type WebhookDelivery, type WebhookDeliveryStatus } from "@/lib/api/webhooks";
 import { useRedeliverWebhook, useWebhookDeliveries, useWebhookDelivery } from "@/lib/api/webhooks/hooks";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime, formatNumber } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
 import { ErrorPanel } from "@/components/patterns";
 import { Button, Drawer, KeyValueList, Select } from "@/components/ui";
@@ -128,7 +128,7 @@ function DeliveryLog({ id, onOpen }: { id: string; onOpen: (d: WebhookDelivery) 
                   <tr key={d.id} className="border-t border-line-soft">
                     <td className="whitespace-nowrap px-3 py-2 text-ink-3">{formatDateTime(d.created_at)}</td>
                     <td className="px-3 py-2">
-                      <button type="button" className="mono text-start text-action hover:underline" aria-label={t("detail.open", { event: d.event_type })} onClick={() => onOpen(d)}>
+                      <button type="button" className="mono inline-flex items-center text-start text-action hover:underline max-md:min-h-11" aria-label={t("detail.open", { event: d.event_type })} onClick={() => onOpen(d)}>
                         {d.event_type}
                       </button>
                       {d.source !== "event" && <span className="ms-2 text-ink-4">{tx(`source.${d.source}`)}</span>}
@@ -230,7 +230,7 @@ function DeliveryView({ id, webhook, canManage, onBack }: { id: string; webhook:
                           <StatusLabel tone={a.succeeded ? "ok" : "block"}>{a.succeeded ? t("delivery.ok") : t("delivery.failed")}</StatusLabel>
                           <span className="ms-2 text-ink-3">{[a.status_code, a.error && a.error !== `HTTP ${a.status_code}` ? a.error : null].filter(Boolean).join(" · ")}</span>
                         </td>
-                        <td className="px-3 py-2 text-ink-3">{a.duration_ms != null ? t("delivery.durationMs", { ms: a.duration_ms }) : ""}</td>
+                        <td className="px-3 py-2 text-ink-3">{a.duration_ms != null ? t("delivery.durationMs", { ms: formatNumber(a.duration_ms) }) : ""}</td>
                         <td className="mono px-3 py-2 text-ink-3">
                           <bdi className="break-all">{a.response_excerpt ?? ""}</bdi>
                         </td>
