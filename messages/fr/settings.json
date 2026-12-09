@@ -601,7 +601,9 @@
       "bank": "Les numéros bancaires complets restent masqués."
     },
     "errors": {
-      "name": "Donnez un nom au rôle."
+      "name": "Donnez un nom au rôle.",
+      "nameLong": "Le nom ne peut pas dépasser {max} caractères.",
+      "descriptionLong": "La description ne peut pas dépasser {max} caractères."
     },
     "archiveTitle": "Archiver {name} ?",
     "archiveConfirm": "Archiver le rôle",
