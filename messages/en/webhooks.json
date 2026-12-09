@@ -1,0 +1,159 @@
+{
+  "intro": "Webhooks send events to your own systems as they happen. Each subscription acts as a role and its payloads only carry what that role may read.",
+  "create": "Add webhook",
+  "showArchived": "Show archived",
+  "tableLabel": "Webhooks",
+  "col": {
+    "url": "Endpoint",
+    "events": "Events",
+    "actsAs": "Acts as",
+    "status": "Status",
+    "lastSuccess": "Last success",
+    "lastFailure": "Last failure"
+  },
+  "values": {
+    "never": "Never",
+    "eventCount": "{count, plural, one {# event} other {# events}}",
+    "noDescription": "No description",
+    "roleUnknown": "Not stated"
+  },
+  "state": {
+    "active": "Active",
+    "failing": "Disabled — failing",
+    "disabled": "Disabled",
+    "archived": "Archived"
+  },
+  "empty": {
+    "title": "No webhooks yet",
+    "body": "Add a webhook to send shipment, document and payment events to your ERP or other systems."
+  },
+  "actions": {
+    "details": "Details",
+    "edit": "Edit",
+    "enable": "Enable",
+    "disable": "Disable",
+    "rotate": "Rotate secret",
+    "test": "Send test event",
+    "archive": "Archive"
+  },
+  "toast": {
+    "enabled": "Webhook enabled",
+    "disabled": "Webhook disabled",
+    "testQueued": "Test event queued",
+    "redelivered": "Redelivery queued",
+    "archived": "Webhook archived",
+    "saved": "Webhook updated",
+    "copied": "Secret copied"
+  },
+  "form": {
+    "createTitle": "Add webhook",
+    "createBody": "The signing secret is shown once, right after you add the webhook.",
+    "editTitle": "Edit webhook",
+    "url": "Endpoint URL",
+    "urlPlaceholder": "https://hooks.example.com/eximflow",
+    "urlHelp": "An https:// address on the public internet.",
+    "urlRequired": "Enter the endpoint URL.",
+    "urlHttps": "Use an https:// address.",
+    "urlCredentials": "Don't put a user name or password in the address.",
+    "urlTooLong": "Use at most {max} characters.",
+    "description": "Description",
+    "descriptionPlaceholder": "ERP shipment sync",
+    "role": "Acts as",
+    "roleHelp": "Payloads only carry what this role may read. It can't see more than you.",
+    "customRoles": "Custom roles",
+    "fixedRoles": "Roles",
+    "events": "Events",
+    "eventsHelp": "Events this role can't read are unavailable.",
+    "eventsRequired": "Pick at least one event.",
+    "eventNeeds": "Needs “{permission}”",
+    "sample": "Sample payload for {event}",
+    "sampleShort": "Sample payload",
+    "eventsLoading": "Loading events…",
+    "cancel": "Cancel",
+    "submitCreate": "Add webhook",
+    "save": "Save changes",
+    "conflict": "Someone changed this webhook; reload.",
+    "reload": "Reload"
+  },
+  "secret": {
+    "createdTitle": "Copy your signing secret",
+    "rotatedTitle": "Copy the new signing secret",
+    "warning": "Copy now, it won't be shown again.",
+    "label": "Signing secret",
+    "copy": "Copy",
+    "copyFailed": "Couldn't copy. Select the secret and copy it by hand.",
+    "oldValidUntil": "Old secret valid until {date}",
+    "done": "Done"
+  },
+  "rotate": {
+    "title": "Rotate the signing secret?",
+    "body": "A new secret signs every delivery. The old one also signs for the overlap so your endpoint can switch without rejecting deliveries.",
+    "overlap": "Overlap in hours",
+    "overlapHelp": "0 to {max} hours. 0 stops the old secret at once.",
+    "confirm": "Rotate secret"
+  },
+  "archive": {
+    "title": "Archive this webhook?",
+    "body": "It stops for good and queued deliveries are cancelled. The delivery log stays.",
+    "confirm": "Archive webhook"
+  },
+  "detail": {
+    "facts": "Webhook details",
+    "description": "Description",
+    "secret": "Signing secret",
+    "oldSecretUntil": "Old secret valid until {date}",
+    "failingSince": "Disabled — failing since {date}",
+    "failures": "Failures in a row",
+    "created": "Added",
+    "eventsTitle": "Events",
+    "deliveries": "Deliveries",
+    "deliveriesLabel": "Deliveries",
+    "statusFilter": "Status",
+    "allStatuses": "All statuses",
+    "deliveriesEmpty": "No deliveries yet.",
+    "loadMore": "Load more",
+    "col": {
+      "time": "Time",
+      "event": "Event",
+      "status": "Status",
+      "attempts": "Attempts",
+      "response": "Last response"
+    },
+    "attemptsCount": "{count, plural, one {# attempt} other {# attempts}}",
+    "nextRetry": "Next retry {date}",
+    "open": "Open delivery {event}"
+  },
+  "delivery": {
+    "back": "Back to deliveries",
+    "title": "Delivery",
+    "payload": "Payload",
+    "attempts": "Attempts",
+    "attemptsEmpty": "Not attempted yet.",
+    "redeliver": "Redeliver",
+    "redeliverHelp": "Sends the same event again as a new delivery.",
+    "redeliveryOf": "Redelivery of an earlier delivery",
+    "deliveredAt": "Delivered {date}",
+    "col": {
+      "no": "#",
+      "time": "Time",
+      "result": "Result",
+      "duration": "Duration",
+      "response": "Response"
+    },
+    "ok": "Succeeded",
+    "failed": "Failed",
+    "durationMs": "{ms} ms"
+  },
+  "status": {
+    "pending": "Pending",
+    "retrying": "Retrying",
+    "succeeded": "Succeeded",
+    "failed": "Failed",
+    "cancelled": "Cancelled"
+  },
+  "source": {
+    "event": "Event",
+    "test": "Test",
+    "redelivery": "Redelivery"
+  }
+}
