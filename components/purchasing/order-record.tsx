@@ -449,7 +449,7 @@ function ReverseDialog({ receipt, onClose }: { receipt: import("@/lib/api/stock"
   );
 }
 
-function AdvancesTab({ po, payments, loading, hidden, canRecord, onRecord }: { po: PurchaseOrderDetail; payments: OutgoingPayment[]; loading: boolean; hidden: boolean; canRecord: boolean; onRecord: () => void }) {
+export function AdvancesTab({ po, payments, loading, hidden, canRecord, onRecord }: { po: PurchaseOrderDetail; payments: OutgoingPayment[]; loading: boolean; hidden: boolean; canRecord: boolean; onRecord: () => void }) {
   const t = useT("purchasing");
   const toast = useToast();
   const errorText = useApiErrorText("purchasing");
@@ -499,17 +499,21 @@ function AdvancesTab({ po, payments, loading, hidden, canRecord, onRecord }: { p
                   {p.cancel_reason ? ` · ${t("advances.cancelReason", { reason: p.cancel_reason })}` : ""}
                 </span>
               </span>
-              {canRecord && p.status === "drafted" && (
+              {canRecord && p.status !== "cancelled" && (
                 <span className="flex flex-wrap gap-1.5">
                   <Button size="sm" variant="ghost" onClick={() => setCancelling(p)}>
                     {t("advances.cancel")}
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => setEditing(p)}>
-                    {t("advances.edit")}
-                  </Button>
-                  <Button size="sm" variant="secondary" onClick={() => record.mutateAsync({ id: p.id, version: p.version }).then((r) => toast(t("advance.recorded", { ref: r.ref }), { tone: "ok" })).catch((e) => toast(errorText(e), { tone: "block" }))}>
-                    {t("advances.record")}
-                  </Button>
+                  {p.status === "drafted" && (
+                    <>
+                    <Button size="sm" variant="ghost" onClick={() => setEditing(p)}>
+                      {t("advances.edit")}
+                    </Button>
+                    <Button size="sm" variant="secondary" onClick={() => record.mutateAsync({ id: p.id, version: p.version }).then((r) => toast(t("advance.recorded", { ref: r.ref }), { tone: "ok" })).catch((e) => toast(errorText(e), { tone: "block" }))}>
+                      {t("advances.record")}
+                    </Button>
+                    </>
+                  )}
                 </span>
               )}
             </li>

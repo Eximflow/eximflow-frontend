@@ -157,7 +157,7 @@ export function useUpdateSupplierPayment(purchaseOrderId: string) {
 export function useRecordSupplierPayment(purchaseOrderId: string) {
   return useOptimisticMutation<OutgoingPayment, { id: string; version: number }>({
     mutationFn: ({ id, version }) => purchasingApi().transitionPayment(id, { to: "recorded" }, version),
-    optimistic: ({ id }) => [{ key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: "recorded" } : p)) }],
+    optimistic: ({ id }) => [{ key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: "recorded", status_label: "Recorded" } : p)) }],
     invalidate: () => [purchasingKeys.payments(purchaseOrderId)],
   });
 }
@@ -166,7 +166,7 @@ export function useRecordSupplierPayment(purchaseOrderId: string) {
 export function useCancelSupplierPayment(purchaseOrderId: string) {
   return useOptimisticMutation<OutgoingPayment, { id: string; reason: string; version: number }>({
     mutationFn: ({ id, reason, version }) => purchasingApi().transitionPayment(id, { to: "cancelled", reason }, version),
-    optimistic: ({ id, reason }) => [{ key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: "cancelled", cancel_reason: reason } : p)) }],
+    optimistic: ({ id, reason }) => [{ key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: "cancelled", status_label: "Cancelled", cancel_reason: reason } : p)) }],
     invalidate: () => [purchasingKeys.payments(purchaseOrderId)],
   });
 }

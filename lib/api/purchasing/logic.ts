@@ -128,7 +128,8 @@ export function purchaseOrderGuards(po: Pick<PurchaseOrderRead, "status" | "arch
     canRestore: archived && has(perms, PERM.recordsArchived),
     canCancel: write && !archived && canTransition(po.status, "cancelled"),
     costsVisible: po.costs_visible,
-    canRecordAdvance: (has(perms, PERM.financeWrite) || write) && !archived && open && po.status !== "draft",
+    /** Outgoing payments are written with finance:write alone (backend WRITE guard); trade:write does not suffice. */
+    canRecordAdvance: has(perms, PERM.financeWrite) && !archived && open && po.status !== "draft",
     readOnlyReason: archived ? "archived" : !open ? "closed" : write ? null : "no_permission",
   };
 }

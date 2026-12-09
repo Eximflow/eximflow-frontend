@@ -66,6 +66,21 @@ describe("outgoing payments: mock mode (typed operations, schema-typed fixtures)
     expect((await err(callOp("list_outgoing_payments", { query: { purchase_order_id: poId(2) } }))).kind).toBe("costs_hidden");
   });
 
+  it("writes need finance:write; trade:write alone gets 403", async () => {
+    setMockPermissions(["trade:read", "trade:write", "master:read"]);
+    const [p] = (await callOp("list_outgoing_payments", { query: { purchase_order_id: poId(2) } })).items;
+    const body = { kind: "advance", payee_party_id: p.payee_party_id, purchase_order_id: poId(2), amount: "1", currency: "INR", payment_date: "2026-12-01", method: "cash", record: false } as const;
+    expect((await err(callOp("create_outgoing_payment", { body }))).status).toBe(403);
+    expect((await err(callOp("update_outgoing_payment", { path: { outgoing_payment_id: p.id }, body: { notes: "x" }, ifMatch: `W/"${p.version}"` }))).status).toBe(403);
+    expect((await err(callOp("transition_outgoing_payment", { path: { outgoing_payment_id: p.id }, body: { to: "recorded" }, ifMatch: `W/"${p.version}"` }))).status).toBe(403);
+  });
+
+  it("a recorded payment can be cancelled with a reason", async () => {
+    const [rec] = (await callOp("list_outgoing_payments", { query: { purchase_order_id: poId(5), status: ["recorded"] } })).items;
+    const out = await callOp("transition_outgoing_payment", { path: { outgoing_payment_id: rec.id }, body: { to: "cancelled", reason: "Bank returned it" }, ifMatch: `W/"${rec.version}"` });
+    expect(out).toMatchObject({ status: "cancelled", status_label: "Cancelled", cancel_reason: "Bank returned it" });
+  });
+
   it("the purchasing adapter follows the mode", () => {
     expect(purchasingApi()).toBe(mockPurchasingApi);
   });

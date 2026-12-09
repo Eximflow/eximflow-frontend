@@ -1,7 +1,7 @@
 "use client";
 
 // PO-04 Record acknowledgement · PO-05 Record advance to supplier · issue confirmation
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { DraftWithAiButton } from "@/components/ai";
 import { Button, Callout, DateInput, Dialog, NumberInput, Segmented, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { useT } from "@/lib/i18n";
@@ -139,6 +139,8 @@ export function AdvanceDialog({ po, payments, payment, onClose }: { po: Purchase
   const create = useCreateSupplierPayment(po.id);
   const update = useUpdateSupplierPayment(po.id);
   const record = useRecordSupplierPayment(po.id);
+  // The latest saved version: a draft saved and then failing to record must retry with the new If-Match, not the stale one.
+  const version = useRef(payment?.version ?? 0);
   const [kind, setKind] = useState<OutgoingPayment["kind"]>(payment?.kind ?? "advance");
   const [amount, setAmount] = useState(payment?.amount ?? "");
   const [paidOn, setPaidOn] = useState(payment?.payment_date ?? today);
@@ -165,8 +167,9 @@ export function AdvanceDialog({ po, payments, payment, onClose }: { po: Purchase
     try {
       let saved: OutgoingPayment;
       if (payment) {
-        saved = await update.mutateAsync({ id: payment.id, body: fields, version: payment.version });
-        if (recordNow) saved = await record.mutateAsync({ id: payment.id, version: saved.version });
+        saved = await update.mutateAsync({ id: payment.id, body: fields, version: version.current });
+        version.current = saved.version;
+        if (recordNow) saved = await record.mutateAsync({ id: payment.id, version: version.current });
       } else {
         saved = await create.mutateAsync({ ...fields, payee_party_id: po.supplier_id, record: recordNow });
       }

@@ -8,7 +8,7 @@
  */
 import type { Dependent } from "@/lib/api/core/errors";
 import { mockResponse } from "@/lib/api/core/mock";
-import { toFixed, toPlain, tryDec } from "@/lib/api/products/decimal";
+import { cmp, toFixed, toPlain, tryDec } from "@/lib/api/products/decimal";
 import { checkVersion, conflict, fieldError, forbidden, hasDependents, matchesQuery, mockCan, mockCostsVisible, newId, notFound, nowIso, pageOf, requirePermission, todayIso, unprocessable } from "@/lib/api/products/mock-kit";
 import { mockProduct, registerProductDependents } from "@/lib/api/products/mock";
 import { partyById, partyHasRole } from "@/lib/api/products/parties";
@@ -432,7 +432,7 @@ function readAccess(): void {
 }
 
 function writeAccess(): void {
-  if (!mockCan("finance:write") && !mockCan("trade:write")) throw forbidden("Your role doesn't allow this.");
+  if (!mockCan("finance:write")) throw forbidden("Your role doesn't allow this (needs finance:write).");
 }
 
 function requirePayment(id: string): OutgoingPayment {
@@ -554,7 +554,8 @@ export async function updatePayment(id: string, body: OutgoingPaymentUpdate, ver
   if (patch.method) next.method_label = METHOD_LABEL[patch.method];
   if (patch.kind) next.kind_label = KIND_LABEL[patch.kind];
   if (p.status === "drafted") {
-    if (!tryDec(next.amount) || Number(next.amount) <= 0) throw fieldError("amount", "amount_positive", "amount_positive");
+    const amt = tryDec(next.amount);
+    if (!amt || cmp(amt, 0) <= 0) throw fieldError("amount", "amount_positive", "amount_positive");
     const o = next.purchase_order_id ? requireOrder(next.purchase_order_id) : null;
     if (o) checkAgainstOrder(o, next.payee_party_id, next.amount, next.currency, p.id);
   }

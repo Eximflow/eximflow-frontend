@@ -39,10 +39,6 @@
     "expired": "Expired {date}"
   },
   "payment": {
-    "awaiting_approval": "Waiting for approval",
-    "approved": "Approved, not paid",
-    "rejected": "Rejected",
-    "paid": "Paid",
     "recorded": "Recorded",
     "cancelled": "Cancelled"
   },
@@ -110,9 +106,6 @@
     "paid_on_required": "Add the date it was paid.",
     "paid_on_future": "The payment date can't be after today.",
     "not_payable": "Advances go against an issued, open purchase order.",
-    "not_pending": "This payment isn't waiting for a decision.",
-    "not_approved": "Only an approved payment can be marked paid.",
-    "already_paid": "A paid payment can't be cancelled.",
     "costs_hidden": "Your role can't see supplier costs.",
     "po_not_receivable": "Goods can be received only against an issued, open purchase order.",
     "po_line_unknown": "This line isn't on the purchase order.",
