@@ -1,0 +1,55 @@
+#!/bin/bash
+# Run a ticket's verification gate on GitHub's runners instead of this Mac (#240, backend #664).
+#
+# Usage, from the ticket's worktree after committing:
+#   scripts/agents/cloud-gate.sh "<vitest args>" ["<playwright args>"]
+#   e.g. scripts/agents/cloud-gate.sh "components/money/forwards lib/api/payments" "tests/e2e/money/forwards.spec.ts"
+#        scripts/agents/cloud-gate.sh "" "tests/e2e/routes.spec.ts -g settings"     # e2e only
+#
+# The gate (.github/workflows/agent-gate.yml) runs: pnpm typecheck, lint, check:wording, check:strings,
+# check:catalogues, api:check, then `pnpm vitest run <vitest args>` and, if given, `pnpm e2e <playwright args>`
+# in mock mode (desktop + phone). Prints the run URL, then PASSED, or FAILED with the failed steps' log tail.
+# Exit code = gate result.
+#
+# How: pushes HEAD plus one empty commit (message "gate: <vitest args>" and "e2e: <playwright args>") to
+# gate/<branch>-<sha7>-<time>, watches the run, and deletes that branch afterwards. The ticket branch itself is
+# neither changed nor pushed. Uncommitted changes are not tested, so the script refuses to run with any.
+set -euo pipefail
+
+if ! git diff --quiet || ! git diff --cached --quiet; then
+  echo "cloud-gate: commit your changes first (the gate tests the committed HEAD)" >&2
+  exit 2
+fi
+
+vitest="${1:-}"
+e2e="${2:-}"
+message="gate: ${vitest}"
+if [ -n "$e2e" ]; then message="${message}"$'\n'"e2e: ${e2e}"; fi
+
+sha=$(git rev-parse HEAD)
+slug=$(git rev-parse --abbrev-ref HEAD | tr '/' '-')
+gate="gate/${slug}-${sha:0:7}-$(date +%s)"
+commit=$(git commit-tree "HEAD^{tree}" -p HEAD -m "$message")
+
+git push -q origin "${commit}:refs/heads/${gate}"
+trap 'git push -q origin --delete "$gate" >/dev/null 2>&1 || true' EXIT
+
+id=""
+for _ in $(seq 1 36); do
+  # By branch, not --workflow: gh resolves a workflow name only from the default branch (main).
+  id=$(gh run list --branch "$gate" --limit 5 --json databaseId,workflowName \
+    --jq '[.[] | select(.workflowName == "agent-gate")][0].databaseId // empty')
+  [ -n "$id" ] && break
+  sleep 5
+done
+if [ -z "$id" ]; then echo "cloud-gate: no run started for $gate" >&2; exit 3; fi
+
+url=$(gh run view "$id" --json url --jq .url)
+echo "cloud-gate: running ${url} (vitest: ${vitest:-none}; e2e: ${e2e:-none})"
+if gh run watch "$id" --exit-status --interval 20 >/dev/null 2>&1; then
+  echo "cloud-gate: PASSED ${url}"
+  exit 0
+fi
+gh run view "$id" --log-failed 2>/dev/null | tail -150 || true
+echo "cloud-gate: FAILED ${url}"
+exit 1

@@ -1,0 +1,73 @@
+name: agent-gate
+
+# A ticket's verification gate on GitHub's runners instead of the orchestrator's Mac, which allows one Playwright run
+# at a time (#240, backend #664). `scripts/agents/cloud-gate.sh` pushes the ticket's committed HEAD plus one empty
+# commit to a throwaway `gate/...` branch. Its message holds the arguments:
+#   line 1  "gate: <vitest args>"        (empty: no unit tests beyond the checks)
+#   line 2  "e2e: <playwright args>"     (optional: named specs, mock mode, desktop + phone)
+# The script deletes the branch afterwards. One job per gate, so it stays cheap next to the PR CI.
+
+on:
+  push:
+    branches: ["gate/**"]
+
+concurrency:
+  group: agent-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GATE_MESSAGE: ${{ github.event.head_commit.message }}
+      # Same as CI's mock e2e build (NEXT_PUBLIC_* are inlined at build time).
+      NEXT_PUBLIC_API_MODE: mock
+      NEXT_PUBLIC_MOCK_LATENCY_MS: "250"
+      NEXT_PUBLIC_DEV_CATALOGUE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Parse gate arguments
+        id: args
+        run: |
+          first="${GATE_MESSAGE%%$'\n'*}"
+          vitest="${first#gate: }"
+          e2e=""
+          if [[ "$GATE_MESSAGE" == *$'\n'"e2e: "* ]]; then e2e="${GATE_MESSAGE#*$'\n'e2e: }"; e2e="${e2e%%$'\n'*}"; fi
+          echo "vitest args: ${vitest:-none}"; echo "e2e args: ${e2e:-none}"
+          { echo "vitest<<EOF"; echo "$vitest"; echo "EOF"; echo "e2e<<EOF"; echo "$e2e"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+      # Every check runs even when an earlier one failed, so one gate run reports every problem.
+      - name: Types
+        run: pnpm typecheck
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: pnpm lint
+      - name: Wording, strings, catalogues, generated client
+        if: ${{ !cancelled() }}
+        run: pnpm check:wording && pnpm check:strings && pnpm check:catalogues && pnpm api:check
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.args.outputs.vitest != '' }}
+        env:
+          ARGS: ${{ steps.args.outputs.vitest }}
+        run: printf '%s' "$ARGS" | xargs pnpm vitest run
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.args.outputs.e2e != '' }}
+        run: pnpm exec playwright install --with-deps chromium
+      - name: e2e (mock mode; Playwright builds and starts the app itself)
+        if: ${{ !cancelled() && steps.args.outputs.e2e != '' }}
+        env:
+          ARGS: ${{ steps.args.outputs.e2e }}
+        run: printf '%s' "$ARGS" | xargs pnpm e2e --reporter=line,github
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.args.outputs.e2e != ''
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
