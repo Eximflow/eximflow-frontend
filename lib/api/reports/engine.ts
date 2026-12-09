@@ -455,7 +455,8 @@ export function runReport(ds: FxDataset, key: ReportKey, query: ReportQuery, ctx
       ? rows.filter((r) => r.dims.pending !== false)
       : rows;
   const q: ReportQuery = key === "sales" ? { ...query, group_by: null, filters: {} } : query;
-  const result = runPipeline(def, filtered, q, pctx(rates.list(), [...rates.missing].sort()));
+  const piped = runPipeline(def, filtered, q, pctx(rates.list(), [...rates.missing].sort()));
+  const result = query.groups_only && q.group_by ? { ...piped, rows: [] } : piped;
   if (key === "sales") {
     // The dimension is the row, not a grouping; the applied filters are the sales filters.
     const dim = query.group_by && def.group_by.some((g) => g.key === query.group_by) ? query.group_by : def.default_group_by;

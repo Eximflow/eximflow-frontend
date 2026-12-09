@@ -532,9 +532,11 @@ function ReportScreen({
     const base = state.chart ? { ...def.chart, ...state.chart } : def.chart;
     // A chart of a figure this role can't see has nothing to draw: the table carries the page.
     if (hidden.includes(base.measure)) return null;
+    // A team view's chart may name a figure this viewer's columns don't include (`display` isn't validated server-side).
+    if (state.chart && first && base.measure !== "count" && !first.columns.some((c) => c.key === base.measure)) return def.chart;
     // Sales: the chart follows the chosen dimension.
     return def.key === "sales" ? { ...base, dimension: "dimension" } : base;
-  }, [def.chart, def.key, state.chart, hidden]);
+  }, [def.chart, def.key, state.chart, hidden, first]);
   const showChart = !!chartSpec && state.show !== "table";
   const showTable = state.show !== "chart" || !chartSpec;
   const sideBySide =

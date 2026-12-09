@@ -60,10 +60,13 @@ export function chartQuery(
   query: ReportQuery,
 ): ReportQuery {
   const canGroup = def.group_by.some((g) => g.key === spec.dimension);
+  const group_by =
+    def.key === "sales" ? query.group_by : canGroup ? spec.dimension : null;
+  // Grouped charts read the groups only (exact totals, no rows); ungrouped ones still need rows.
   return {
     ...query,
-    group_by:
-      def.key === "sales" ? query.group_by : canGroup ? spec.dimension : null,
+    group_by,
+    groups_only: !!group_by && def.key !== "sales",
     cursor: null,
     limit: 500,
   };
