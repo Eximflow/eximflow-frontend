@@ -233,12 +233,14 @@ function EventRow({ e, past }: { e: CalendarEvent; past: boolean }) {
   const href = recordHref(e.subject_type, e.subject_id);
   const tone = CALENDAR_TONE[e.kind];
   const zones = !e.all_day && e.time_zone ? formatInZones(e.at, e.time_zone) : null;
+  // Past and done rows step back with lighter text, not opacity (60% opacity fails WCAG AA contrast).
+  const dim = past || e.done;
   return (
-    <li className={cn("flex items-start gap-3 px-3 py-2.5", (past || e.done) && "opacity-60")}>
-      <span className="w-14 shrink-0 pt-0.5 text-[12px] tabular text-ink-3">{e.all_day ? t("calendar.allDay") : formatTime(e.at)}</span>
-      <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", DOT[tone])} aria-hidden="true" />
+    <li className="flex items-start gap-3 px-3 py-2.5">
+      <span className={cn("w-14 shrink-0 pt-0.5 text-[12px] tabular", dim ? "text-ink-4" : "text-ink-3")}>{e.all_day ? t("calendar.allDay") : formatTime(e.at)}</span>
+      <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", DOT[tone], dim && "opacity-60")} aria-hidden="true" />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className={cn("flex items-center gap-1.5 text-[13px] text-ink", e.done && "line-through")}>
+        <span className={cn("flex items-center gap-1.5 text-[13px]", dim ? "text-ink-3" : "text-ink", e.done && "line-through")}>
           {e.done && <IconCheck size={12} className="text-ok" />}
           {e.label}
         </span>
