@@ -444,7 +444,7 @@ export function defaultViewState(def: Pick<ReportDefinition, "default_group_by" 
 }
 
 /** What goes into `SavedViewCreate`/`Update` for a report view: `sort`, `columns` and `display` are fields of their own. */
-export function viewStateToSavedView(state: ReportViewState): {
+export function viewStateToSavedView(state: ReportViewState, def?: Pick<ReportDefinition, "default_sort"> | null): {
   filters: SavedView["filters"];
   group_by: string | null;
   sort: string | null;
@@ -459,7 +459,9 @@ export function viewStateToSavedView(state: ReportViewState): {
   return {
     filters: filters as SavedView["filters"],
     group_by: state.group_by,
-    sort: state.sort,
+    // The report's own default sort is sent as null: the backend checks team views against the least-privileged
+    // role, so naming a sort column (sales' value) in a team view would be a 422 `unknown_sort`.
+    sort: state.sort && state.sort !== def?.default_sort ? state.sort : null,
     columns: state.columns?.length ? state.columns : null,
     display: display as NonNullable<SavedView["display"]>,
     layout: "list",
@@ -468,11 +470,15 @@ export function viewStateToSavedView(state: ReportViewState): {
 }
 
 /**
- * A saved view → the report view state (tolerant: unknown or missing parts fall back to the report's defaults).
- * `returnedColumns` are the columns the viewer actually gets: a chart whose measure isn't one of them (a team
- * view made by someone who sees more) is ignored, since `display` isn't validated server-side.
+ * Whether a view's chart measure can be drawn with the columns this viewer gets back. `display` isn't validated
+ * server-side, so a team view made by someone who sees more may name a column the viewer doesn't have.
  */
-export function savedViewToReportView(sv: SavedView, def: ReportDefinition, returnedColumns?: readonly string[]): ReportView {
+export function chartMeasureAvailable(measure: string, returnedColumns: readonly { key: string }[] | null | undefined): boolean {
+  return measure === "count" || !returnedColumns || returnedColumns.some((c) => c.key === measure);
+}
+
+/** A saved view → the report view state (tolerant: unknown or missing parts fall back to the report's defaults). */
+export function savedViewToReportView(sv: SavedView, def: ReportDefinition): ReportView {
   const f = (sv.filters ?? {}) as Record<string, unknown>;
   const d = (sv.display ?? {}) as Record<string, unknown>;
   const base = defaultViewState(def);
@@ -480,11 +486,7 @@ export function savedViewToReportView(sv: SavedView, def: ReportDefinition, retu
   const show = d.show === "table" || d.show === "chart" || d.show === "both" ? d.show : base.show;
   const cols = Array.isArray(sv.columns) ? sv.columns.filter((c): c is string => typeof c === "string" && def.columns.some((x) => x.key === c)) : null;
   const rawChart = d.chart && typeof d.chart === "object" && !Array.isArray(d.chart) ? (d.chart as Record<string, unknown>) : null;
-  const chartOk =
-    rawChart &&
-    typeof rawChart.measure === "string" &&
-    typeof rawChart.dimension === "string" &&
-    (rawChart.measure === "count" || !returnedColumns || returnedColumns.includes(rawChart.measure));
+  const chartOk = rawChart && typeof rawChart.measure === "string" && typeof rawChart.dimension === "string";
   const chart = chartOk ? (rawChart as unknown as ReportViewState["chart"]) : base.chart;
   return {
     id: sv.id,

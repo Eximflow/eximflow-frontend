@@ -334,16 +334,10 @@ test.describe("saved views contract (#207)", () => {
     await page.getByRole("menuitem", { name: "Save view" }).click();
     const save = page.getByRole("dialog", { name: "Save this view" });
     await save.getByRole("textbox", { name: "View name" }).fill("Biggest balance by buyer");
-    const created = page.waitForRequest((r) => r.url().includes("/saved-views") && r.method() === "POST", { timeout: 3000 }).catch(() => null);
     await save.getByRole("button", { name: "Save view" }).click();
     await expect(page).toHaveURL(/view=/);
-    const req = await created;
-    if (req) {
-      const body = req.postDataJSON();
-      expect(body.page).toBe("report:order-book");
-      expect(body.sort).toBe("-balance_value_base");
-      expect(body.filters.s).toBeUndefined();
-    }
+    // The request shape (sort/columns/display as view fields) is asserted on the mock store in
+    // lib/api/reports/__tests__/saved-views-contract.test.ts; here: the view reopens with its sort and grouping.
     await page.goto("/reports");
     await page.getByRole("link", { name: /Biggest balance by buyer/ }).click();
     await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("buyer");

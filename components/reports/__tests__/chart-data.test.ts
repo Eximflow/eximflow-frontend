@@ -7,6 +7,7 @@ import { OTHER_KEY } from "@/lib/api/reports/logic";
 import type { ReportKey } from "@/lib/api/reports/types";
 import type { ReportLabels } from "../context";
 import { buildChartData, drillFilter, isChronological } from "../chart-data";
+import { chartQuery } from "../report-chart";
 import { facetOptions } from "../filter-bar";
 import { codeTone } from "../context";
 
@@ -217,5 +218,26 @@ describe("status tones", () => {
     expect(codeTone("pending_approval")).toBe("warn");
     expect(codeTone("credited")).toBe("ok");
     expect(codeTone("planning")).toBe("neutral");
+  });
+});
+
+describe("chartQuery: when a chart reads groups only", () => {
+  const q = { filters: {} };
+  const spec = (k: ReportKey) => reportDefinition(k)!.chart!;
+  const go = (k: ReportKey) => chartQuery(reportDefinition(k)!, spec(k), q);
+
+  it("plain grouped charts (order book by buyer) use groups_only", () => {
+    expect(go("order-book")).toMatchObject({ group_by: "buyer", groups_only: true });
+  });
+  it("series charts read rows: shipment register, pending documents, incentives", () => {
+    for (const k of ["shipment-register", "pending-documents", "incentives"] as ReportKey[]) expect(go(k).groups_only).toBe(false);
+  });
+  it("ageing by bucket and sales read rows", () => {
+    expect(go("ageing").groups_only).toBe(false);
+    expect(go("sales").groups_only).toBe(false);
+  });
+  it("a chart that can't group has no group_by and no groups_only", () => {
+    const def = reportDefinition("order-book")!;
+    expect(chartQuery(def, { dimension: "not_a_group" } as never, q)).toMatchObject({ group_by: null, groups_only: false });
   });
 });

@@ -599,6 +599,7 @@
     "inUseTitle": "This view is still in use",
     "menuLabel": "Saved views: {name}",
     "nameRequired": "Name the view",
+    "teamRestricted": "Team views can't include amount or cost columns",
     "saveHelp": "Keeps the filters, grouping, sort, columns and chart.",
     "saveTitle": "Save this view",
     "teamShort": "Team",

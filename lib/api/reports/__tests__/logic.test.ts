@@ -35,6 +35,7 @@ import {
   ratio,
   reportAvailability,
   reportQueryToParams,
+  chartMeasureAvailable,
   reportViewPage,
   resultPoints,
   samePeriodLastYear,
@@ -264,14 +265,21 @@ describe("saved report views", () => {
     expect(reportViewPage("incentives")).toBe("report:incentives-pending");
   });
 
-  it("ignores a chart measure that isn't in the returned columns", () => {
-    const display = { show: "both", chart: { kind: "bar", measure: "unit_cost", dimension: "buyer" } };
-    const row = { ...sv({}), display } as SavedView;
-    expect(savedViewToReportView(row, ob, ["order", "buyer"]).state.chart).toEqual(defaultViewState(ob).chart);
-    expect(savedViewToReportView(row, ob, ["order", "unit_cost"]).state.chart).toMatchObject({ measure: "unit_cost" });
+  it("sends the report's default sort as null, so a team view never names a restricted sort column", () => {
+    const sales = def("sales");
+    const state: ReportViewState = { ...defaultViewState(sales), sort: sales.default_sort };
+    expect(viewStateToSavedView(state, sales).sort).toBeNull();
+    expect(viewStateToSavedView({ ...state, sort: "-other" }, sales).sort).toBe("-other");
   });
 
-  it("tolerates views saved by older versions", () => {
+  it("ignores a chart measure that isn't in the returned columns", () => {
+    expect(chartMeasureAvailable("unit_cost", [{ key: "order" }, { key: "buyer" }])).toBe(false);
+    expect(chartMeasureAvailable("unit_cost", [{ key: "unit_cost" }])).toBe(true);
+    expect(chartMeasureAvailable("count", [{ key: "order" }])).toBe(true);
+    expect(chartMeasureAvailable("unit_cost", undefined)).toBe(true);
+  });
+
+  it("falls back to defaults for unknown filters, columns, show values and group-bys", () => {
     const view = savedViewToReportView({ ...sv({ rf: { status: ["bogus"] }, } as never, "not-a-group"), columns: ["gone"], display: { show: "weird" } }, ob);
     expect(view.state.filters).toEqual({});
     expect(view.state.columns).toBeNull();

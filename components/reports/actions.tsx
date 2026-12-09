@@ -298,6 +298,11 @@ export function ViewsMenu({
   const { tl } = useReportsT();
   const toast = useToast();
   const errorText = useErrorText();
+  /** A team view is checked against the least-privileged role: amount and cost columns are refused. */
+  const viewSaveError = (e: unknown, scope: string) =>
+    scope === "team" && e instanceof ApiError && e.status === 422 && (e.code === "unknown_sort" || e.code === "unknown_column")
+      ? tl("views.teamRestricted")
+      : errorText(e);
   const create = useCreateReportView(def.key);
   const update = useUpdateReportView(def.key);
   const remove = useDeleteReportView(def.key);
@@ -334,7 +339,7 @@ export function ViewsMenu({
           toast(tl("views.saved"), { tone: "ok" });
           onSaved(v);
         },
-        onError: (e) => toast(errorText(e), { tone: "block" }),
+        onError: (e) => toast(viewSaveError(e, current.scope), { tone: "block" }),
       },
     );
   }
@@ -443,7 +448,7 @@ export function ViewsMenu({
                   setDialog(null);
                   onSaved(v);
                 },
-                onError: (e) => setError(errorText(e)),
+                onError: (e) => setError(viewSaveError(e, current.scope)),
               },
             );
             return;
@@ -460,7 +465,7 @@ export function ViewsMenu({
                 setError(
                   e instanceof ApiError && e.fieldErrors.name
                     ? e.fieldErrors.name
-                    : errorText(e),
+                    : viewSaveError(e, scope === "team" ? "team" : "user"),
                 ),
             },
           );

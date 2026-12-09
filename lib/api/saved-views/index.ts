@@ -11,6 +11,7 @@ import { useMutation } from "@tanstack/react-query";
 import { createMockStore, defineMockOp, etagOf, mockResponse, mockError, fromNow, DAY, HOUR, request, getApiMode } from "@/lib/api/core";
 import { useOp, useOpMutation } from "@/lib/api/core/hooks";
 import type { Schema } from "@/lib/api/core/typed";
+import { RESTRICTED } from "@/lib/api/reports/adapt";
 import { demoPerson } from "@/lib/auth/demo-person";
 
 export type SavedView = Schema<"SavedViewRead">;
@@ -79,9 +80,18 @@ defineMockOp("list_saved_views", ({ query }) =>
   ),
 );
 defineMockOp("get_saved_view", ({ path }) => mockResponse(strip(savedViewsStore.get(path!.saved_view_id))));
+/** Columns a team view may not name: the backend checks them against the least-privileged role (`unknown_sort` / `unknown_column`). */
+function checkTeamReportView(page: string, scope: string, sort: string | null | undefined, columns: string[] | null | undefined) {
+  if (scope !== "team" || !page.startsWith("report:")) return;
+  const restricted = RESTRICTED[page.slice("report:".length) as keyof typeof RESTRICTED] ?? [];
+  if (sort && restricted.includes(sort.replace(/^-/, ""))) throw mockError(422, "A team view can't sort by this column", { code: "unknown_sort" }, "Unprocessable");
+  if (columns?.some((c) => restricted.includes(c))) throw mockError(422, "A team view can't include this column", { code: "unknown_column" }, "Unprocessable");
+}
+
 defineMockOp("create_saved_view", ({ body }) => {
   const b = body!;
   if (!b.name.trim()) throw mockError(422, "Name the view", undefined, "Validation failed");
+  checkTeamReportView(b.page, b.scope ?? "user", b.sort, b.columns);
   const now = new Date().toISOString();
   return mockResponse(
     strip(
@@ -104,7 +114,11 @@ defineMockOp("create_saved_view", ({ body }) => {
   );
 });
 defineMockOp("update_saved_view", ({ path, body, ifMatch }) => {
-  const patch = Object.fromEntries(Object.entries(body ?? {}).filter(([, v]) => v !== null && v !== undefined)) as Partial<SavedView>;
+  // An explicit null clears sort, columns, group_by and display; for any other field it means "unchanged".
+  const clearable = new Set(["sort", "columns", "group_by", "display"]);
+  const patch = Object.fromEntries(Object.entries(body ?? {}).filter(([k, v]) => v !== undefined && (v !== null || clearable.has(k)))) as Partial<SavedView>;
+  const existing = savedViewsStore.get(path!.saved_view_id);
+  checkTeamReportView(existing.page, existing.scope, "sort" in patch ? patch.sort : existing.sort, "columns" in patch ? patch.columns : existing.columns);
   return mockResponse(strip(savedViewsStore.update(path!.saved_view_id, patch, ifMatch)));
 });
 defineMockOp("delete_saved_view", ({ path }) => {

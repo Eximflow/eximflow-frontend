@@ -6,6 +6,7 @@
  * way (exact totals over every row), else from rows. Bars that map to a filter drill down on click / Enter.
  */
 import { useMemo, type ReactElement } from "react";
+import { ApiError } from "@/lib/api/core/errors";
 import { BarChart, LineChart } from "@/components/ui/chart";
 import { Skeleton, LineDrawing } from "@/components/ui/primitives";
 import { formatDecimal, formatMoneyCompact } from "@/lib/format";
@@ -62,11 +63,12 @@ export function chartQuery(
   const canGroup = def.group_by.some((g) => g.key === spec.dimension);
   const group_by =
     def.key === "sales" ? query.group_by : canGroup ? spec.dimension : null;
-  // Grouped charts read the groups only (exact totals, no rows); ungrouped ones still need rows.
+  // Only plain grouped charts read the groups alone (exact totals, no rows). Series charts (and ageing by bucket)
+  // are built from rows, sales has no grouping, and ungrouped charts need rows too.
   return {
     ...query,
     group_by,
-    groups_only: !!group_by && def.key !== "sales",
+    groups_only: !!group_by && !spec.series_by && def.key !== "sales" && def.key !== "ageing",
     cursor: null,
     limit: 500,
   };
@@ -101,7 +103,12 @@ export function ReportChart({
 }: ReportChartProps) {
   const { tl } = useReportsT();
   const q = useMemo(() => chartQuery(def, spec, query), [def, spec, query]);
-  const fetched = useReportPreview(def.key, q, { enabled: !given });
+  const grouped = useReportPreview(def.key, q, { enabled: !given });
+  // More groups than the server will total (`too_many_groups`): draw from rows instead.
+  const tooMany = grouped.error instanceof ApiError && grouped.error.code === "too_many_groups";
+  const rowsQuery = useMemo(() => ({ ...q, groups_only: false }), [q]);
+  const fromRows = useReportPreview(def.key, rowsQuery, { enabled: !given && tooMany });
+  const fetched = tooMany ? fromRows : grouped;
   const result = given ?? fetched.data ?? null;
   const data = useMemo(
     () =>

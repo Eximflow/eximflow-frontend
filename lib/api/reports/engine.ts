@@ -5,6 +5,7 @@
  * deadlines and the sales period comparison.
  */
 import type { Permission } from "@/lib/permissions-map";
+import { mockError } from "@/lib/api/core/mock";
 import { buildAgeingReport, ageingToRows } from "./ageing";
 import { reportDefinition } from "./catalogue";
 import { BUYERS, PEOPLE, PORTS, fxRate, type FxDataset, type FxShipment } from "./fixtures";
@@ -429,6 +430,9 @@ function salesRows(ds: FxDataset, ctx: EngineContext, rates: RateBook, query: Re
   });
 }
 
+/** The most groups a `groups_only` run totals (backend cap). */
+export const MAX_GROUPS = 1000;
+
 /** Run one report for one person against the dataset. */
 export function runReport(ds: FxDataset, key: ReportKey, query: ReportQuery, ctx: EngineContext): ReportResult {
   const def = reportDefinition(key)!;
@@ -456,6 +460,10 @@ export function runReport(ds: FxDataset, key: ReportKey, query: ReportQuery, ctx
       : rows;
   const q: ReportQuery = key === "sales" ? { ...query, group_by: null, filters: {} } : query;
   const piped = runPipeline(def, filtered, q, pctx(rates.list(), [...rates.missing].sort()));
+  if (query.groups_only) {
+    if (!query.group_by) throw mockError(422, "groups_only needs a group_by", { code: "group_by_required" }, "Unprocessable");
+    if (piped.groups.length > MAX_GROUPS) throw mockError(422, "Too many groups to total; read rows instead", { code: "too_many_groups" }, "Unprocessable");
+  }
   const result = query.groups_only && q.group_by ? { ...piped, rows: [] } : piped;
   if (key === "sales") {
     // The dimension is the row, not a grouping; the applied filters are the sales filters.
