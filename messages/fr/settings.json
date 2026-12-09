@@ -1125,7 +1125,8 @@
         "expired": "Expiré",
         "not_yet_valid": "Pas encore valide"
       }
-    }
+    },
+    "inUse": "Des travaux en cours ou des immatriculations utilisent encore ce site :"
   },
   "audit": {
     "subjects": {
@@ -1732,7 +1733,10 @@
     "locations": {
       "name": "Donnez un nom au site.",
       "code": "Donnez un code court au site.",
-      "kind": "Choisissez le type de site."
+      "kind": "Choisissez le type de site.",
+      "phone": "Utilisez le format international, par exemple +912255500100.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "timezone": "Choisissez un fuseau horaire."
     },
     "users": {
       "make_owner": "Seul un propriétaire peut désigner un propriétaire.",

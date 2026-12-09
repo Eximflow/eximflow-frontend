@@ -1125,7 +1125,8 @@
         "expired": "Vencido",
         "not_yet_valid": "Aún no válido"
       }
-    }
+    },
+    "inUse": "Hay trabajo abierto o registros que todavía usan esta sede:"
   },
   "audit": {
     "subjects": {
@@ -1732,7 +1733,10 @@
     "locations": {
       "name": "Ponle nombre a la sede.",
       "code": "Ponle un código corto a la sede.",
-      "kind": "Elige qué tipo de sede es."
+      "kind": "Elige qué tipo de sede es.",
+      "phone": "Usa el formato internacional, como +912255500100.",
+      "email": "Introduce un correo electrónico válido.",
+      "timezone": "Elige una zona horaria."
     },
     "users": {
       "make_owner": "Solo un propietario puede nombrar propietario a alguien.",
