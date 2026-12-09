@@ -150,6 +150,11 @@ export function DraftReviewDialog({ draft, current, currentDisplay, onApply, onC
                   )}
                   <span className={cn("font-medium", low ? "text-warn-ink" : "text-ink")}>{f.display ?? f.value}</span>
                 </div>
+                {f.evidence.some((e) => e.verified === false) && (
+                  <p role="note" className="m-0 mt-1 text-[12px] text-warn-ink">
+                    {t("ai.draft.unverifiedNote")}
+                  </p>
+                )}
                 {f.evidence[0] && (
                   <div className="-mx-2 mt-1 max-w-md">
                     <EvidenceLink evidence={f.evidence[0]} onOpen={onOpenEvidence} />
