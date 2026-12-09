@@ -12,6 +12,7 @@ import "@/lib/api/members/mock";
 import "@/lib/api/roles/mock";
 import "@/lib/api/approval-limits/mock";
 import "@/lib/api/numbering/mock";
+import "@/lib/api/entities/mock";
 import "@/lib/api/payment-terms/mock";
 import "@/lib/api/locations/mock";
 import "@/lib/api/master-lists/mock";

@@ -29,6 +29,7 @@ import risk from "./risk.json";
 import portals from "./portals.json";
 import ai from "./ai.json";
 import purser from "./purser.json";
+import entities from "./entities.json";
 
 const es = {
   common,
@@ -59,6 +60,7 @@ const es = {
   portals,
   ai,
   purser,
+  entities,
 };
 
 export default es;

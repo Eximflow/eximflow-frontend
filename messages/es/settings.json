@@ -63,6 +63,10 @@
       "label": "Sucursales y ubicaciones",
       "description": "Oficinas, fábricas y almacenes; identificadores fiscales por sede"
     },
+    "entities": {
+      "label": "Entidades legales",
+      "description": "Las empresas con las que opera tu grupo: perfil, numeración y resumen del grupo"
+    },
     "users": {
       "label": "Usuarios",
       "description": "Invita a personas, cambia roles y límites de aprobación, desactiva"

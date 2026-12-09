@@ -63,6 +63,10 @@
       "label": "Branches and locations",
       "description": "Offices, factories and warehouses; tax ids per site"
     },
+    "entities": {
+      "label": "Legal entities",
+      "description": "The companies your group trades through: profile, numbering, group summary"
+    },
     "users": {
       "label": "Users",
       "description": "Invite people, change roles and approval limits, deactivate"
