@@ -22,7 +22,7 @@ registerDraftMocks();
 
 export type FormDraftKind = Schema<"DraftKind">;
 export type FormDraft = OpResult<"create_ai_draft">;
-export type FormDraftSource = { kind: "enquiry"; requirementId: string } | { kind: "document"; documentId: string } | { kind: "text"; text: string };
+export type FormDraftSource = { kind: "enquiry"; requirementId: string } | { kind: "document"; documentId: string } | { kind: "message"; messageId: string } | { kind: "text"; text: string };
 export type FormDraftSubject = { type: Schema<"SubjectType">; id: string };
 
 /** The longest pasted text the backend takes. */
@@ -40,7 +40,7 @@ export function draftRequestBody(kind: FormDraftKind, source: FormDraftSource, c
   const body: Schema<"AIDraftCreate"> = { kind, current: clean as Schema<"AIDraftCreate">["current"] };
   if (source.kind === "enquiry") body.subject = { type: "requirement", id: source.requirementId };
   else {
-    body.source = source.kind === "document" ? { document_id: source.documentId } : { text: source.text };
+    body.source = source.kind === "document" ? { document_id: source.documentId } : source.kind === "message" ? { message_id: source.messageId } : { text: source.text };
     if (subject) body.subject = subject;
   }
   return body;
@@ -107,6 +107,11 @@ export function computeOutcome(applied: Record<string, string>, saved: unknown, 
   return { kept, changed };
 }
 
+export interface DraftOutcomeHold {
+  saved: () => void;
+  discarded: () => void;
+}
+
 export interface DraftOutcomeSession {
   /** A draft whose fields went into the form: report it when the form saves or closes. */
   track: (draftId: string, applied: Record<string, string>) => void;
@@ -114,6 +119,11 @@ export interface DraftOutcomeSession {
   discardNow: (draftId: string) => void;
   /** The form's own save succeeded with this body: report `saved` for every applied draft. */
   saved: (body: unknown) => void;
+  /**
+   * The form's send went out but can still be taken back: hold the applied drafts without reporting. Settle the
+   * returned handle once: `saved()` when the window closes, `discarded()` when the send is undone.
+   */
+  hold: (body: unknown) => DraftOutcomeHold;
   /** The form closed or unmounted without a successful save: report `discarded` for every applied draft. */
   discarded: () => void;
 }
@@ -153,6 +163,26 @@ export function useDraftOutcome(normalise?: OutcomeNormaliser): DraftOutcomeSess
           const { kept, changed } = computeOutcome(applied, body, normaliseRef.current);
           post(id, { status: "saved", kept, changed });
         }
+      },
+      hold: (body) => {
+        const held = [...map];
+        map.clear();
+        let settled = false;
+        return {
+          saved: () => {
+            if (settled) return;
+            settled = true;
+            for (const [id, applied] of held) {
+              const { kept, changed } = computeOutcome(applied, body, normaliseRef.current);
+              post(id, { status: "saved", kept, changed });
+            }
+          },
+          discarded: () => {
+            if (settled) return;
+            settled = true;
+            for (const [id] of held) post(id, { status: "discarded", kept: [], changed: [] });
+          },
+        };
       },
       discarded: () => {
         for (const id of [...map.keys()]) discardNow(id);

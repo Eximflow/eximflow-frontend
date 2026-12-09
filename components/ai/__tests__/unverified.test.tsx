@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { DraftReviewDialog } from "@/components/ai";
 import type { AiDraft } from "@/lib/api/ai-drafts";
@@ -24,5 +24,34 @@ describe("message drafts", () => {
     );
     expect(screen.getByText(/Read from a scanned image/)).toBeTruthy();
     expect(screen.getByText("Left out: it mentioned a figure or link that isn’t in the source")).toBeTruthy();
+  });
+
+  it("evidence button name keeps the Unverified badge; the note describes the row's checkbox", () => {
+    const onOpen = vi.fn();
+    render(
+      <Providers>
+        <DraftReviewDialog draft={toUiDraft(server)} onApply={() => {}} onClose={() => {}} onOpenEvidence={onOpen} />
+      </Providers>,
+    );
+    const btn = screen.getByRole("button", { name: /Scanned letter/ });
+    expect(btn.getAttribute("aria-label")).toMatch(/Unverified/);
+    fireEvent.click(btn);
+    expect(onOpen).toHaveBeenCalled();
+    const box = screen.getByRole("checkbox", { name: /Message/ });
+    const note = screen.getByRole("note");
+    expect(box.getAttribute("aria-describedby")).toBe(note.id);
+    expect(note.id).not.toBe("");
+  });
+
+  it("a verified row has no description and an unchanged evidence name", () => {
+    const ok = structuredClone(server);
+    ok.fields[0]!.evidence[0]!.verified = true;
+    render(
+      <Providers>
+        <DraftReviewDialog draft={toUiDraft(ok)} onApply={() => {}} onClose={() => {}} onOpenEvidence={() => {}} />
+      </Providers>,
+    );
+    expect(screen.getByRole("checkbox", { name: /Message/ }).getAttribute("aria-describedby")).toBeNull();
+    expect(screen.getByRole("button", { name: /Scanned letter/ }).getAttribute("aria-label")).not.toMatch(/Unverified/);
   });
 });
