@@ -3,14 +3,15 @@
 // PRD-03g Suppliers: approval status, supplier code and MOQ, last price (hidden without cost access)
 import { useMe } from "@/lib/api/me";
 import { useState } from "react";
-import { DateText, HiddenForRole } from "@/components/patterns";
+import { DateText, HiddenForRole, NoAccess } from "@/components/patterns";
+import { isApiError } from "@/lib/api/core/errors";
 import Link from "next/link";
 import { Button, Checkbox, ConfirmDialog, CurrencyPicker, DateInput, Dialog, IconEdit, IconPlus, IconTrash, NumberInput, PartyChip, PartyPicker, Pill, Select, Skeleton, Textarea, TextInput, useToast, unitLabel } from "@/components/ui";
 import { formatDecimal } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import type { ProductDetail, ProductSupplier, SupplierApproval, SupplierCreate, SupplierUpdate } from "@/lib/api/products";
 import { useAddProductSupplier, useProductSuppliers, useRemoveProductSupplier, useUpdateProductSupplier } from "@/lib/api/products/hooks";
-import { Section, useApiErrorText, useApiFieldErrors, usePermSet } from "../shared";
+import { Section, useApiErrorText, useApiFieldErrors } from "../shared";
 
 const APPROVALS: SupplierApproval[] = ["pending", "approved", "conditional", "suspended", "rejected"];
 const APPROVAL_TONE: Record<SupplierApproval, "neutral" | "ok" | "warn" | "block"> = { pending: "neutral", approved: "ok", conditional: "warn", suspended: "block", rejected: "block" };
@@ -21,8 +22,6 @@ const supplierHidden = (s: ProductSupplier) => !s.supplier_id || !s.supplier_nam
 
 export function SuppliersTab({ product: p, readOnly }: { product: ProductDetail; readOnly: boolean }) {
   const t = useT("products");
-  const { perms } = usePermSet();
-  const canSetCosts = perms.has("finance:read") || perms.has("trade:write");
   const suppliers = useProductSuppliers(p.id);
   const remove = useRemoveProductSupplier(p.id);
   const toast = useToast();
@@ -45,7 +44,9 @@ export function SuppliersTab({ product: p, readOnly }: { product: ProductDetail;
         ) : undefined
       }
     >
-      {suppliers.isError ? (
+      {suppliers.isError && (isApiError(suppliers.error, "forbidden") || isApiError(suppliers.error, "costs_hidden")) ? (
+        <NoAccess compact permission="master:read" />
+      ) : suppliers.isError ? (
         <div role="alert" className="flex flex-col items-start gap-2 px-5 py-8">
           <p className="m-0 text-[13.5px] text-block-ink">{errorText(suppliers.error)}</p>
           <Button size="sm" variant="secondary" onClick={() => void suppliers.refetch()}>
@@ -133,7 +134,7 @@ export function SuppliersTab({ product: p, readOnly }: { product: ProductDetail;
           ))}
         </ul>
       )}
-      {editing && <SupplierDialog product={p} link={editing.link} costs={editing.link ? editing.link.costs_visible : canSetCosts} onClose={() => setEditing(null)} />}
+      {editing && <SupplierDialog product={p} link={editing.link} costs={editing.link ? editing.link.costs_visible : rows.length ? rows.every((s) => s.costs_visible) : true} onClose={() => setEditing(null)} />}
       <ConfirmDialog
         open={!!removing}
         onClose={() => setRemoving(null)}
@@ -200,7 +201,10 @@ function SupplierDialog({ product: p, link, costs, onClose }: { product: Product
       preferred: f.preferred,
       approved_on: f.approved_on || null,
       notes: f.notes || null,
-      ...(costs ? { last_price: f.last_price || null, last_price_currency: f.last_price ? f.currency : null, last_price_unit: f.last_price ? (link?.last_price_unit ?? p.unit) : null } : {}),
+      // A role without cost access is refused any price key, even null: send them only for a price being set or cleared.
+      ...(costs && (f.last_price || link?.last_price)
+        ? { last_price: f.last_price || null, last_price_currency: f.last_price ? f.currency : null, last_price_unit: f.last_price ? (link?.last_price_unit ?? p.unit) : null }
+        : {}),
     };
     try {
       if (link) await update.mutateAsync({ linkId: link.id, body: shared satisfies SupplierUpdate, version: link.version });

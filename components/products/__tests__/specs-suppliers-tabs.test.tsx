@@ -9,7 +9,7 @@ import type { ProductDetail, ProductSupplier, SpecRevision } from "@/lib/api/pro
 import { SpecsTab } from "../tabs/specs-tab";
 import { SuppliersTab } from "../tabs/suppliers-tab";
 
-const perms = vi.hoisted(() => ({ value: ["master:read", "master:write", "finance:read", "trade:write"] as string[] }));
+const perms = vi.hoisted(() => ({ value: ["master:read", "master:write", "finance:read", "trade:write", "records:archived"] as string[] }));
 vi.mock("../shared", async (orig) => ({ ...(await orig<typeof import("../shared")>()), usePermSet: () => ({ perms: new Set(perms.value), ready: true }) }));
 
 const product = { id: pid(1), unit: "KGM", grade: "Standard" } as unknown as ProductDetail;
@@ -19,7 +19,7 @@ type Req = { url: string; method: string; body: unknown; headers: Headers };
 let reqs: Req[] = [];
 let specs: SpecRevision[] = [];
 let suppliers: ProductSupplier[] = [];
-let listError = false;
+let listError: false | 403 | 500 = false;
 
 function stub() {
   reqs = [];
@@ -32,6 +32,7 @@ function stub() {
       const path = new URL(url).pathname;
       if (/\/products\/[^/]+\/specs$/.test(path) || /\/products\/[^/]+\/suppliers$/.test(path)) {
         if (method === "GET") {
+          if (listError === 403) return json({ title: "Forbidden", status: 403, detail: "no", code: "costs_hidden" }, 403);
           if (listError) return json({ title: "Server error", status: 500, detail: "boom" }, 500);
           const archived = new URL(url).searchParams.get("include_archived") === "true";
           const all = path.endsWith("/specs") ? specs : suppliers;
@@ -49,7 +50,7 @@ function stub() {
 const writes = () => reqs.filter((r) => r.method !== "GET");
 
 beforeEach(() => {
-  perms.value = ["master:read", "master:write", "finance:read", "trade:write"];
+  perms.value = ["master:read", "master:write", "finance:read", "trade:write", "records:archived"];
   specs = specRevisionFixtures().filter((s) => s.product_id === pid(1));
   suppliers = supplierFixtures().filter((s) => s.product_id === pid(1));
   listError = false;
@@ -85,6 +86,13 @@ describe("Specifications tab on the real API (#16)", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Show archived" }));
     expect(await screen.findByText("Revision 9")).toBeTruthy();
     expect(reqs.some((r) => r.url.includes("include_archived=true"))).toBe(true);
+  });
+
+  it("show_archived_needs_records_archived", async () => {
+    perms.value = ["master:read", "master:write"];
+    render(<Providers><SpecsTab product={product} readOnly={false} /></Providers>);
+    await screen.findByText("Revision 2");
+    expect(screen.queryByRole("checkbox", { name: "Show archived" })).toBeNull();
   });
 
   it("ac2_active_is_read_only_and_new_revision_creates_a_draft_based_on_it", async () => {
@@ -135,7 +143,7 @@ describe("Specifications tab on the real API (#16)", () => {
     expect(await screen.findByText("No specification yet")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "New specification" })).toBeNull();
     unmount();
-    listError = true;
+    listError = 500;
     render(<Providers><SpecsTab product={product} readOnly={false} /></Providers>);
     expect(await screen.findByRole("alert")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
@@ -202,8 +210,25 @@ describe("Approved suppliers tab on the real API (#16)", () => {
     expect(await screen.findByText("No approved suppliers")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Add supplier" })).toBeNull();
     unmount();
-    listError = true;
+    listError = 500;
     render(<Providers><SuppliersTab product={product} readOnly={false} /></Providers>);
     expect(await screen.findByRole("alert")).toBeTruthy();
+  });
+
+  it("a 403 on the list shows the no-access state, not Try again", async () => {
+    listError = 403;
+    render(<Providers><SuppliersTab product={product} readOnly={false} /></Providers>);
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+  });
+
+  it("add without a price sends no price keys", async () => {
+    suppliers = [];
+    render(<Providers><SuppliersTab product={product} readOnly={false} /></Providers>);
+    fireEvent.click((await screen.findAllByRole("button", { name: "Add supplier" }))[0]);
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Add supplier" }));
+    expect(await within(dialog).findByText("Choose the supplier")).toBeTruthy();
+    expect(writes()).toHaveLength(0);
   });
 });

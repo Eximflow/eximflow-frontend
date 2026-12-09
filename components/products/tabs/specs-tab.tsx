@@ -7,7 +7,9 @@ import { Button, Checkbox, ConfirmDialog, DateInput, Dialog, IconEdit, IconPlus,
 import { useT } from "@/lib/i18n";
 import { groupByGrade, isDraftSpec, type ProductDetail, type SpecParameter, type SpecRevision, type SpecStatus } from "@/lib/api/products";
 import { useCreateSpec, useDeleteSpec, useSpecRevisions, useUpdateSpec } from "@/lib/api/products/hooks";
-import { Section, useApiErrorText, useApiFieldErrors, useToday } from "../shared";
+import { NoAccess } from "@/components/patterns";
+import { isApiError } from "@/lib/api/core/errors";
+import { Section, useApiErrorText, useApiFieldErrors, usePermSet, useToday } from "../shared";
 import { limitText } from "./spec-checks";
 import { SpecEditor } from "./spec-editor";
 
@@ -23,8 +25,11 @@ function ParameterLimit({ p }: { p: SpecParameter }) {
 
 export function SpecsTab({ product: p, readOnly }: { product: ProductDetail; readOnly: boolean }) {
   const t = useT("products");
+  const { perms } = usePermSet();
+  const canSeeArchived = perms.has("records:archived");
   const [showArchived, setShowArchived] = useState(false);
-  const specs = useSpecRevisions(p.id, showArchived);
+  const specs = useSpecRevisions(p.id, canSeeArchived && showArchived);
+  const [creatingFrom, setCreatingFrom] = useState<string | null>(null);
   const create = useCreateSpec(p.id);
   const toast = useToast();
   const errorText = useApiErrorText("products");
@@ -36,12 +41,15 @@ export function SpecsTab({ product: p, readOnly }: { product: ProductDetail; rea
   const groups = groupByGrade(rows);
 
   const newRevision = async (from: SpecRevision) => {
+    setCreatingFrom(from.id);
     try {
       const draft = await create.mutateAsync({ based_on_spec_id: from.id });
       toast(t("specs.revisionCreated", { n: draft.revision }), { tone: "ok" });
       setEditing(draft);
     } catch (err) {
       toast(errorText(err), { tone: "block" });
+    } finally {
+      setCreatingFrom(null);
     }
   };
 
@@ -52,7 +60,7 @@ export function SpecsTab({ product: p, readOnly }: { product: ProductDetail; rea
       description={t("specs.subtitleVersioned")}
       actions={
         <span className="flex flex-wrap items-center gap-3">
-          <Checkbox checked={showArchived} onChange={setShowArchived} label={t("specs.showArchived")} />
+          {canSeeArchived && <Checkbox checked={showArchived} onChange={setShowArchived} label={t("specs.showArchived")} />}
           {!readOnly && (
             <Button size="sm" variant="secondary" icon={<IconPlus size={14} />} onClick={() => setAdding(true)}>
               {t("specs.newSpec")}
@@ -67,6 +75,8 @@ export function SpecsTab({ product: p, readOnly }: { product: ProductDetail; rea
             <Skeleton key={i} className="h-10" />
           ))}
         </div>
+      ) : specs.isError && (isApiError(specs.error, "forbidden") || isApiError(specs.error, "costs_hidden")) ? (
+        <NoAccess compact permission="master:read" />
       ) : specs.isError ? (
         <div role="alert" className="flex flex-col items-start gap-2 px-5 py-8">
           <p className="m-0 text-[13.5px] text-block-ink">{errorText(specs.error)}</p>
@@ -108,7 +118,7 @@ export function SpecsTab({ product: p, readOnly }: { product: ProductDetail; rea
                                 </Button>
                               </>
                             ) : r.status === "active" ? (
-                              <Button size="sm" variant="secondary" loading={create.isPending} onClick={() => void newRevision(r)}>
+                              <Button size="sm" variant="secondary" loading={creatingFrom === r.id} disabled={creatingFrom !== null} onClick={() => void newRevision(r)}>
                                 {t("specs.newRevision")}
                               </Button>
                             ) : null}

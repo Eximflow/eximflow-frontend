@@ -255,12 +255,16 @@ export function useSpecRevisions(id: string | null | undefined, includeArchived 
   });
 }
 
-/** The parameters of the specifications in force, flat: what the certificate-of-analysis screens check results against. */
+/** The parameters of the specification in force for the product's grade, flat: what the certificate-of-analysis screens check results against. */
 export function useProductSpecs(id: string | null | undefined) {
   return useQuery({
-    queryKey: productKeys.specList(id ?? "", false),
-    queryFn: async ({ signal }) => (await productsApi().specs(id!, { limit: 200 }, signal)).items,
-    select: activeSpecLines,
+    queryKey: productKeys.specLines(id ?? ""),
+    // The product's grade picks the revision, so both load before the lines are shown.
+    queryFn: async ({ signal }) => {
+      const [page, product] = await Promise.all([productsApi().specs(id!, { limit: 200 }, signal), productsApi().get(id!, signal)]);
+      return { items: page.items, grade: product.grade ?? null };
+    },
+    select: (d) => activeSpecLines(d.items, d.grade),
     enabled: !!id,
   });
 }

@@ -1,5 +1,6 @@
 // Pure checks and text for specification parameters (PRD-06), shared by the tab, the editor and the CoA screens.
 import type { ProductSpec } from "@/lib/api/products";
+import { cmp, tryDec } from "@/lib/api/products/decimal";
 import type { IssueLike } from "../shared";
 
 /** The checks (mirror the mock's, PRD-06): a parameter, a limit, and max not below min. */
@@ -7,7 +8,9 @@ export function checkSpecDraft(s: { parameter: string; min_value: string; max_va
   const out: IssueLike[] = [];
   if (!s.parameter.trim()) out.push({ code: "parameter_required", field: "parameter" });
   if (!s.min_value && !s.max_value && !s.text_limit.trim()) out.push({ code: "limit_required", field: "min_value" });
-  if (s.min_value && s.max_value && Number(s.min_value) > Number(s.max_value)) out.push({ code: "limits_order", field: "max_value" });
+  const lo = s.min_value ? tryDec(s.min_value) : null;
+  const hi = s.max_value ? tryDec(s.max_value) : null;
+  if (lo && hi && cmp(lo, hi) > 0) out.push({ code: "limits_order", field: "max_value" });
   return out;
 }
 

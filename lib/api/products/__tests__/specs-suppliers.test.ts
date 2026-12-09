@@ -82,6 +82,19 @@ describe("specifications and suppliers: mock adapter", () => {
     expect((await api.spec(pid(1), draft.id)).archived_at).not.toBeNull();
   });
 
+  it("the CoA lines come from the revision in force for the product's grade only", async () => {
+    const standard = (await api.specs(pid(1), { status: "active" })).items[0];
+    const pharma = await api.createSpec(pid(1), { grade: "Pharma", effective_from: "2026-01-01", parameters: [P("Assay", { min_value: "99" })] });
+    await api.updateSpec(pid(1), pharma.id, { status: "active" }, pharma.version);
+    const all = (await api.specs(pid(1))).items;
+    expect(activeSpecLines(all, "Pharma").map((l) => l.parameter)).toEqual(["Assay"]);
+    expect(activeSpecLines(all, "standard").map((l) => l.parameter)).toEqual(standard.parameters.map((p) => p.name));
+    // No matching grade, several in force: the Standard one.
+    expect(activeSpecLines(all, "Technical")[0].parameter).toBe(standard.parameters[0].name);
+    // No matching grade, a single one in force: that one.
+    expect(activeSpecLines((await api.specs(pid(6))).items, "Whatever").length).toBeGreaterThan(0);
+  });
+
   it("the generic operations answer in mock mode", async () => {
     const page = await callOp("list_product_specs", { path: { product_id: pid(1) } });
     expect(page.items.length).toBeGreaterThan(0);

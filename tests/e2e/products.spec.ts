@@ -256,6 +256,8 @@ test.describe("PRD-03 audit flows", () => {
     await create.getByRole("button", { name: "Create draft" }).click();
     const editor = page.getByRole("dialog", { name: /^Revision 1 · Pharma/ });
     await editor.getByRole("button", { name: "Add parameter" }).click();
+    await editor.getByRole("button", { name: "Save draft" }).click();
+    await expect(editor.getByText("Name the parameter.")).toBeVisible();
     await editor.getByRole("textbox", { name: "Parameter" }).fill("Acidity");
     await editor.getByRole("textbox", { name: "Maximum" }).fill("0.002");
     await editor.getByRole("button", { name: "Save draft" }).click();

@@ -45,6 +45,8 @@ export const productKeys = {
   priceHistory: (id: string, q: PriceHistoryQuery = {}) => [...opKey("get_product_price_history", { path: { product_id: id }, query: q }), "infinite"] as const,
   /** Prefix of every specs query of the product (lists with and without archived). */
   specs: (id: string) => ["products", "specs", id] as const,
+  /** The flat lines of the revision in force (CoA screens); under the `specs` prefix so writes refresh it. */
+  specLines: (id: string) => ["products", "specs", id, "lines"] as const,
   specList: (id: string, includeArchived = false) => ["products", "specs", id, { includeArchived }] as const,
   suppliers: (id: string) => ["products", "suppliers", id] as const,
   supplierList: (id: string, includeArchived = false) => ["products", "suppliers", id, { includeArchived }] as const,
