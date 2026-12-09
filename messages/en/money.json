@@ -721,7 +721,6 @@
     },
     "emptyTitle": "No supplier bills yet",
     "emptyBody": "Add a supplier's bill against a purchase order to check it against what was ordered and received.",
-    "hiddenTitle": "Hidden for your role",
     "hiddenBody": "Supplier bills show what we pay suppliers. Ask an admin for access to costs.",
     "dialog": {
       "editTitle": "Edit bill {bill}",
@@ -730,13 +729,11 @@
       "orderPlaceholder": "Choose a purchase order",
       "orderHint": "Only issued orders can be billed.",
       "lines": "Billed lines",
-      "line": "Line",
       "quantity": "Quantity",
       "unitPrice": "Unit price",
       "ordered": "Ordered {qty} {unit}",
       "removeLine": "Remove line",
       "noLines": "Choose a purchase order to fill the lines from it.",
-      "loadingLines": "Loading the order lines",
       "freight": "Freight",
       "other": "Other charges",
       "tax": "Tax",
@@ -768,7 +765,6 @@
       "cancelled": "Bill cancelled",
       "reason": "Reason",
       "reasonRequired": "Give a reason.",
-      "confirm": "Confirm",
       "back": "Go back",
       "issues": "Match problems",
       "noIssues": "Nothing to fix: the bill matches.",
@@ -777,9 +773,7 @@
       "expected": "Order says {amount}",
       "ordered": "Ordered {qty} {unit}",
       "approvedNote": "Approval note",
-      "statusReason": "Reason",
-      "matchedAt": "Matched {when}",
-      "draftOnly": "Only a draft bill can be edited."
+      "statusReason": "Reason"
     }
   }
 }
