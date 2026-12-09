@@ -503,7 +503,8 @@
       "criticalTitle": "L'automatisation passera en « Toujours demander »",
       "criticalBody": "Un mauvais destinataire, dossier, fait ou une mauvaise langue est une erreur grave : les actions similaires demanderont l'accord d'une personne tant que quelqu'un ne le rétablit pas.",
       "demotedToast": "{automation} : « {action} » demandera désormais toujours avant d'envoyer",
-      "reported": "Merci, signalé comme erreur."
+      "reported": "Merci, signalé comme erreur.",
+      "demotedToastTo": "{automation} : « {action} » pour {recipient} demandera désormais toujours avant d'envoyer"
     }
   },
   "runs": {
@@ -762,7 +763,11 @@
       "saved": "Limites enregistrées.",
       "conflict": "Quelqu’un a modifié ces limites après leur ouverture. Les dernières valeurs sont affichées ; refaites votre modification."
     },
-    "demotedScan": "le contrôle de sécurité a bloqué un message"
+    "demotedReasons": {
+      "critical_error": "Abaissé après une erreur signalée",
+      "scan_blocked": "Le contrôle de sécurité a bloqué un message",
+      "gate_reset": "Réinitialisé au démarrage des contrôles de sécurité"
+    }
   },
   "memory": {
     "title": "Faits appris",
