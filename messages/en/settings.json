@@ -1741,5 +1741,30 @@
   },
   "language": {
     "machineTranslated": "Machine-translated — review in progress"
+  },
+  "retention": {
+    "title": "Kept after deletion",
+    "meta": "Records the law makes us keep, and until when",
+    "empty": "Nothing is kept: no statutory records.",
+    "count": "{count, plural, one {# record} other {# records}}",
+    "until": "kept until {date}",
+    "defaultBasis": "EximFlow default: {years} years",
+    "startAssumed": "start date assumed"
+  },
+  "residency": {
+    "title": "Data region",
+    "meta": "Your workspace is hosted in {region}",
+    "metaNone": "Where your data is hosted",
+    "empty": "No legal entities yet.",
+    "entity": "Legal entity in {country}",
+    "suggested": "Suggested regions: {regions}",
+    "noSuggestion": "No region is suggested for this country.",
+    "mismatch": "Your workspace is hosted in {region}, not in a suggested region ({regions}). Check whether your local rules need a different region.",
+    "noRules": "No residency rules apply.",
+    "toVerify": "Rule to verify",
+    "duty": "Your duty as data controller:",
+    "source": "Source {n}",
+    "error": "Couldn’t load the data-region rules.",
+    "retry": "Try again"
   }
 }

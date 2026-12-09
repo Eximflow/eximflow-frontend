@@ -1741,5 +1741,30 @@
   },
   "language": {
     "machineTranslated": "Traduction automatique — relecture en cours"
+  },
+  "retention": {
+    "title": "Conservé après la suppression",
+    "meta": "Les enregistrements que la loi nous impose de conserver, et jusqu’à quand",
+    "empty": "Rien n’est conservé : aucun enregistrement légal.",
+    "count": "{count, plural, one {# enregistrement} other {# enregistrements}}",
+    "until": "conservé jusqu’au {date}",
+    "defaultBasis": "Règle par défaut d’EximFlow : {years} ans",
+    "startAssumed": "date de départ supposée"
+  },
+  "residency": {
+    "title": "Région des données",
+    "meta": "Votre espace de travail est hébergé en {region}",
+    "metaNone": "Où vos données sont hébergées",
+    "empty": "Aucune entité juridique pour l’instant.",
+    "entity": "Entité juridique en {country}",
+    "suggested": "Régions suggérées : {regions}",
+    "noSuggestion": "Aucune région n’est suggérée pour ce pays.",
+    "mismatch": "Votre espace de travail est hébergé en {region}, hors des régions suggérées ({regions}). Vérifiez si vos règles locales exigent une autre région.",
+    "noRules": "Aucune règle de résidence ne s’applique.",
+    "toVerify": "Règle à vérifier",
+    "duty": "Votre devoir de responsable du traitement :",
+    "source": "Source {n}",
+    "error": "Impossible de charger les règles de région des données.",
+    "retry": "Réessayer"
   }
 }
