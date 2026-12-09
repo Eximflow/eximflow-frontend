@@ -83,15 +83,23 @@
       "label": "Sections de l’entité",
       "profile": "Profil",
       "numbering": "Numérotation"
+    },
+    "status": {
+      "active": "Active",
+      "expiring": "Expire bientôt",
+      "expired": "Expirée",
+      "not_yet_valid": "Pas encore valide"
     }
   },
   "numbering": {
     "intro": "Séries de références de {code}. Elles sont distinctes de celles des autres entités : chaque société garde sa propre séquence.",
-    "none": "Aucune série n’est encore définie pour cette entité.",
     "list": "Séries de numérotation",
     "edit": "Modifier",
     "editSeries": "Modifier la numérotation de {name}",
-    "editTitle": "Numérotation de {name}"
+    "editTitle": "Numérotation de {name}",
+    "workspaceSeries": "Utilise la série de l’espace de travail",
+    "setUp": "Configurer",
+    "setUpSeries": "Configurer la numérotation de {name} pour cette entité"
   },
   "group": {
     "consolidated": "Consolidé",

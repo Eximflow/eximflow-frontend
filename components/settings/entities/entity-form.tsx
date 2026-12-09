@@ -49,7 +49,7 @@ export function EntityForm({ entity, open, onClose }: { entity: Entity | null; o
         notes: entity.notes ?? "",
         is_default: false,
       }
-    : { fiscal_year_start_month: String(ws.data?.fiscal_year_start_month ?? 4), timezone: ws.data?.timezone ?? "", country: "", base_currency: "", is_default: false };
+    : { fiscal_year_start_month: ws.data ? String(ws.data.fiscal_year_start_month) : "", timezone: ws.data?.timezone ?? "", country: "", base_currency: "", is_default: false };
 
   const save = async (v: FormValues) => {
     const problems = validateEntityForm({ code: str(v.code), legal_name: str(v.legal_name), country: str(v.country), base_currency: str(v.base_currency), fiscal_year_start_month: str(v.fiscal_year_start_month), timezone: str(v.timezone) });

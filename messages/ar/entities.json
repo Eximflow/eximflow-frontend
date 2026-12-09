@@ -83,15 +83,23 @@
       "label": "أقسام الكيان",
       "profile": "الملف",
       "numbering": "الترقيم"
+    },
+    "status": {
+      "active": "ساري",
+      "expiring": "ينتهي قريبًا",
+      "expired": "منتهي",
+      "not_yet_valid": "غير ساري بعد"
     }
   },
   "numbering": {
     "intro": "سلاسل المراجع الخاصة بـ {code}. وهي منفصلة عن سلاسل الكيانات الأخرى، فتحتفظ كل شركة بتسلسلها الخاص.",
-    "none": "لم تُعدّ أي سلسلة لهذا الكيان بعد.",
     "list": "سلاسل الترقيم",
     "edit": "تعديل",
     "editSeries": "تعديل ترقيم {name}",
-    "editTitle": "ترقيم {name}"
+    "editTitle": "ترقيم {name}",
+    "workspaceSeries": "تستخدم سلسلة مساحة العمل",
+    "setUp": "إعداد",
+    "setUpSeries": "إعداد ترقيم {name} لهذا الكيان"
   },
   "group": {
     "consolidated": "الموحّد",

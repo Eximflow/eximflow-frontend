@@ -83,15 +83,23 @@
       "label": "Entity sections",
       "profile": "Profile",
       "numbering": "Numbering"
+    },
+    "status": {
+      "active": "Active",
+      "expiring": "Expiring soon",
+      "expired": "Expired",
+      "not_yet_valid": "Not valid yet"
     }
   },
   "numbering": {
     "intro": "Reference series for {code}. They are separate from the other entities' series, so each company keeps its own sequence.",
-    "none": "No series set up for this entity yet.",
     "list": "Numbering series",
     "edit": "Edit",
     "editSeries": "Edit {name} numbering",
-    "editTitle": "{name} numbering"
+    "editTitle": "{name} numbering",
+    "workspaceSeries": "Uses the workspace series",
+    "setUp": "Set up",
+    "setUpSeries": "Set up {name} numbering for this entity"
   },
   "group": {
     "consolidated": "Consolidated",

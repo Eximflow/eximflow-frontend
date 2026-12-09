@@ -76,11 +76,17 @@ function EntityList({ canEdit }: { canEdit: boolean }) {
   const remove = useDeleteEntity();
   const run = useRun();
   const errorText = useErrorText();
-  const [open, setOpen] = useState<Entity | null>(null);
-  const [editing, setEditing] = useState<Entity | null>(null);
+  // Keep ids, not records: after a refetch (say, a 412) the drawers and the next write use the current version.
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<Entity | null>(null);
   const [deleteError, setDeleteError] = useState<unknown>(null);
   const rows = useMemo(() => [...(q.data?.items ?? [])].sort((a, b) => Number(!!a.archived_at) - Number(!!b.archived_at) || Number(b.is_default) - Number(a.is_default) || a.code.localeCompare(b.code)), [q.data]);
+
+  const open = rows.find((e) => e.id === openId) ?? null;
+  const editing = rows.find((e) => e.id === editingId) ?? null;
+  const setOpen = (e: Entity | null) => setOpenId(e?.id ?? null);
+  const setEditing = (e: Entity | null) => setEditingId(e?.id ?? null);
 
   const columns: TableColumn<Entity>[] = [
     {

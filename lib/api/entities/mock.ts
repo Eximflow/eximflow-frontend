@@ -100,9 +100,9 @@ export function registerEntityMockOps(): void {
     act(() => {
       requirePermission("settings:manage");
       const e = liveEntity(path!.entity_id);
-      if (e.is_default) throw problem(409, "The default entity can't be removed. Make another entity the default first.", { code: "entity_is_default" });
+      if (e.is_default) throw problem(409, "The default entity can't be removed. Make another entity the default first.", { code: "entity_default" });
       const used = ENTITY_USAGE[e.id];
-      if (used) throw problem(409, `This entity has records (${used}) and can't be removed. Move or finish that work first.`, { code: "entity_in_use" });
+      if (used) throw problem(409, `This entity has records (${used}) and can't be removed. Move or finish that work first.`, { code: "has_dependents" });
       entitiesTable.put({ ...e, archived_at: nowIso(), version: e.version + 1 });
       audit({ subject_type: "entity", subject_id: e.id, action: "delete", summary: `Removed ${e.code}` });
       emitMockStreamEvent({ type: "entity.archived", subject_type: "entity", subject_id: e.id });
@@ -158,7 +158,7 @@ export function registerEntityMockOps(): void {
       const id = path!.member_id;
       const member = membersTable.find(id);
       const ids = [...new Set(body?.entity_ids ?? [])];
-      if (member.role === "owner" && ids.length) throw problem(409, "Owners work in every entity, so they can't be limited.", { code: "owner_not_restricted" });
+      if (member.role === "owner" && ids.length) throw problem(422, "Owners work in every entity, so they can't be limited.", { code: "owner_unrestricted" });
       for (const eid of ids) if (!entitiesTable.maybe(eid) || entitiesTable.find(eid).archived_at) throw invalidField("entity_ids", "Choose entities that exist and aren't removed.");
       if (memberScopeTable.maybe(id)) memberScopeTable.put({ member_id: id, entity_ids: ids });
       else memberScopeTable.append({ member_id: id, entity_ids: ids });

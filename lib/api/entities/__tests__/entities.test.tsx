@@ -149,7 +149,7 @@ describe("entities mock adapter", () => {
     expect(await callOp("put_member_entities", { path: { member_id: kiran }, body: { entity_ids: [ENTITY_IN, ENTITY_HK] } })).toMatchObject({ home_entity_id: ENTITY_IN, restricted: true });
     expect((await fails(callOp("put_member_entities", { path: { member_id: kiran }, body: { entity_ids: ["nope"] } }))).fieldErrors).toHaveProperty("entity_ids");
     const owner = memberMembershipId(1);
-    expect((await fails(callOp("put_member_entities", { path: { member_id: owner }, body: { entity_ids: [ENTITY_HK] } }))).status).toBe(409);
+    expect((await fails(callOp("put_member_entities", { path: { member_id: owner }, body: { entity_ids: [ENTITY_HK] } }))).status).toBe(422);
     setMockActor({ role: "sales" });
     expect((await fails(callOp("put_member_entities", { path: { member_id: kiran }, body: { entity_ids: [] } }))).status).toBe(403);
   });

@@ -161,6 +161,40 @@ describe("SET-18 legal entities (#166)", () => {
     expect(entitySeriesTable.find(`${ENTITY_IN}:invoice`).template).toBe("SYN/{fy}/{seq:4}");
   });
 
+  it("ac3_set_up_a_series_the_entity_does_not_have_yet", async () => {
+    const user = userEvent.setup();
+    renderScreen();
+    await user.click(await rowOf("SYN-HK"));
+    const drawer = await screen.findByRole("dialog", { name: "SYN-HK" });
+    await user.click(await within(drawer).findByRole("tab", { name: "Numbering" }));
+    // Every document series is listed; those without an entity series say they use the workspace's.
+    expect((await within(drawer).findAllByText("Uses the workspace series")).length).toBeGreaterThan(5);
+    expect(entitySeriesTable.maybe(`${ENTITY_HK}:purchase_order`)).toBeUndefined();
+    await user.click(within(drawer).getByRole("button", { name: "Set up Purchase orders numbering for this entity" }));
+    const tpl = await within(drawer).findByRole("textbox", { name: "Template" });
+    await user.clear(tpl);
+    await user.type(tpl, "HKPO-{{seq:4}");
+    await user.click(within(drawer).getByRole("button", { name: "Save series" }));
+    await waitFor(() => expect(entitySeriesTable.maybe(`${ENTITY_HK}:purchase_order`)).toMatchObject({ template: "HKPO-{seq:4}", version: 1 }));
+    expect(await within(drawer).findByText("HKPO-{seq:4}")).toBeTruthy();
+  });
+
+  it("ac2_a_stale_version_is_refetched_so_the_retry_works", async () => {
+    const user = userEvent.setup();
+    renderScreen();
+    await rowOf("SYN-HK");
+    // A colleague saves first: the list on screen is now one version behind.
+    const hk = entitiesTable.find(ENTITY_HK);
+    entitiesTable.put({ ...hk, version: hk.version + 1 });
+    await user.click(within(await rowOf("SYN-HK")).getByRole("button", { name: "Actions for SYN-HK" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Make default" }));
+    await waitFor(() => expect(entitiesTable.find(ENTITY_HK).is_default).toBe(false));
+    // The failed write refetched the list; the second try carries the current version and succeeds.
+    await user.click(within(await rowOf("SYN-HK")).getByRole("button", { name: "Actions for SYN-HK" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Make default" }));
+    await waitFor(() => expect(entitiesTable.find(ENTITY_HK).is_default).toBe(true));
+  });
+
   it("ac4_group_summary_gated", async () => {
     // Finance can read the group; the tab is offered and shows per-entity and consolidated figures.
     setCurrentDemo("demo_finance");

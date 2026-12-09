@@ -37,7 +37,7 @@ export function EntityDetailDrawer({ entity, onClose, onEdit }: { entity: Entity
 }
 
 function Profile({ id, onEdit }: { id: string; onEdit: (e: Entity) => void }) {
-  const { t } = useEntitiesT();
+  const { t, tx } = useEntitiesT();
   const { tx: settings } = useSettingsT();
   const has = useHas();
   const q = useEntity(id);
@@ -79,7 +79,7 @@ function Profile({ id, onEdit }: { id: string; onEdit: (e: Entity) => void }) {
                 <span className="text-ink-2">{r.type_name}</span>
                 <span className="flex items-center gap-2">
                   <span className="mono text-ink">{r.number}</span>
-                  <StatusLabel tone={r.status === "active" ? "ok" : r.status === "expired" ? "block" : "warn"}>{r.status}</StatusLabel>
+                  <StatusLabel tone={r.status === "active" ? "ok" : r.status === "expired" ? "block" : "warn"}>{tx(`detail.status.${r.status}`)}</StatusLabel>
                 </span>
               </li>
             ))}
@@ -115,9 +115,15 @@ function Numbering({ entity }: { entity: Entity }) {
   const save = usePutEntityNumbering();
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const today = useMemo(() => new Date(), []);
-  const rows = useMemo(() => [...(q.data ?? [])].sort((a, b) => Object.keys(DEFAULT_SERIES).indexOf(a.key) - Object.keys(DEFAULT_SERIES).indexOf(b.key)), [q.data]);
+  // The API lists only the series an entity has of its own; every other key follows the workspace series until set up.
+  const rows = useMemo(() => {
+    const own = new Map((q.data ?? []).map((s) => [s.key, s]));
+    return Object.keys(DEFAULT_SERIES).map((key) => ({ key, own: own.get(key) ?? null }));
+  }, [q.data]);
   const name = (key: string) => label("numbering.series", key, DEFAULT_SERIES[key]?.label ?? key);
-  const editing = rows.find((r) => r.key === editingKey);
+  const editingRow = rows.find((r) => r.key === editingKey);
+  // A series the entity doesn't have yet starts from the default pattern; version 0 means "create" (no If-Match).
+  const editing: NumberingSeries | undefined = editingRow && (editingRow.own ?? { key: editingRow.key, template: DEFAULT_SERIES[editingRow.key].template, reset: DEFAULT_SERIES[editingRow.key].reset, next_value: 1, period_label: null, version: 0 });
   if (q.error) return <ErrorPanel error={q.error} onRetry={() => void q.refetch()} compact />;
   if (q.isPending) return <div className="skeleton h-[160px] rounded-card" aria-busy="true" />;
   if (editing) {
@@ -131,7 +137,7 @@ function Numbering({ entity }: { entity: Entity }) {
           series={editing}
           fyMonth={entity.fiscal_year_start_month}
           onDone={() => setEditingKey(null)}
-          submit={(body: NumberingSeriesWrite) => save.mutateAsync({ path: { entity_id: entity.id, key: editing.key }, body, ifMatch: etagOf(editing) })}
+          submit={(body: NumberingSeriesWrite) => save.mutateAsync({ path: { entity_id: entity.id, key: editing.key }, body, ifMatch: editing.version > 0 ? etagOf(editing) : undefined })}
         />
       </div>
     );
@@ -139,29 +145,31 @@ function Numbering({ entity }: { entity: Entity }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="m-0 text-[13px] text-ink-3">{t("numbering.intro", { code: entity.code })}</p>
-      {rows.length === 0 ? (
-        <p className="m-0 text-[13px] text-ink-4">{t("numbering.none")}</p>
-      ) : (
-        <ul aria-label={t("numbering.list")} className="m-0 flex list-none flex-col divide-y divide-hairline rounded-card border border-hairline p-0">
-          {rows.map((s: NumberingSeries) => (
-            <li key={s.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-2.5">
-              <div className="min-w-0">
-                <div className="text-[13.5px] font-medium text-ink">{name(s.key)}</div>
-                <div className="mono text-[12.5px] text-ink-3">{s.template}</div>
-                <div className="text-[12px] text-ink-4">{tx(`numbering.reset.${s.reset}`)}</div>
-              </div>
-              <div className="flex items-center gap-2">
-                <RefChip value={previewNext(s, today, entity.fiscal_year_start_month)} size="sm" />
-                {canEdit && (
-                  <Button size="sm" variant="secondary" aria-label={t("numbering.editSeries", { name: name(s.key) })} onClick={() => setEditingKey(s.key)}>
-                    {t("numbering.edit")}
-                  </Button>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul aria-label={t("numbering.list")} className="m-0 flex list-none flex-col divide-y divide-hairline rounded-card border border-hairline p-0">
+        {rows.map(({ key, own: s }) => (
+          <li key={key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-2.5">
+            <div className="min-w-0">
+              <div className="text-[13.5px] font-medium text-ink">{name(key)}</div>
+              {s ? (
+                <>
+                  <div className="mono text-[12.5px] text-ink-3">{s.template}</div>
+                  <div className="text-[12px] text-ink-4">{tx(`numbering.reset.${s.reset}`)}</div>
+                </>
+              ) : (
+                <div className="text-[12.5px] text-ink-4">{t("numbering.workspaceSeries")}</div>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              {s && <RefChip value={previewNext(s, today, entity.fiscal_year_start_month)} size="sm" />}
+              {canEdit && (
+                <Button size="sm" variant="secondary" aria-label={s ? t("numbering.editSeries", { name: name(key) }) : t("numbering.setUpSeries", { name: name(key) })} onClick={() => setEditingKey(key)}>
+                  {s ? t("numbering.edit") : t("numbering.setUp")}
+                </Button>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

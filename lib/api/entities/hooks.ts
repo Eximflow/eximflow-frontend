@@ -1,6 +1,8 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { useOp, useInfiniteOp, useOpMutation } from "@/lib/api/core/hooks";
+import { isConflictError } from "@/lib/api/core/errors";
 import type { OpInit } from "@/lib/api/core/ops";
 import { ALL } from "@/lib/api/setup/adapter";
 import "./mock";
@@ -32,8 +34,20 @@ export function useMemberEntities(member_id: string | null | undefined) {
   return useOp("get_member_entities", { path: { member_id: member_id ?? "" } }, { enabled: !!member_id });
 }
 
+/** After a 412 the cached record is stale: refetch so a retry sends the current ETag. */
+function useRefetchOnConflict() {
+  const client = useQueryClient();
+  return (err: unknown) => {
+    if (isConflictError(err)) void client.invalidateQueries({ queryKey: ["entities"] });
+  };
+}
+
 export const useCreateEntity = () => useOpMutation("create_entity", { invalidate: ["entities"] });
-export const useUpdateEntity = () => useOpMutation("update_entity", { invalidate: ["entities"] });
+export function useUpdateEntity() {
+  return useOpMutation("update_entity", { invalidate: ["entities"], onError: useRefetchOnConflict() });
+}
 export const useDeleteEntity = () => useOpMutation("delete_entity", { invalidate: ["entities", MEMBER_SCOPE] });
-export const usePutEntityNumbering = () => useOpMutation("put_entity_numbering_series", { invalidate: ["entities"] });
+export function usePutEntityNumbering() {
+  return useOpMutation("put_entity_numbering_series", { invalidate: ["entities"], onError: useRefetchOnConflict() });
+}
 export const usePutMemberEntities = () => useOpMutation("put_member_entities", { invalidate: [MEMBER_SCOPE] });

@@ -13,6 +13,7 @@ import { useEntitiesT } from "./t";
 
 type Scope = "all" | "some";
 
+// One get_member_entities call per row: the API has no batch read, and react-query caches each by member.
 function Scoped({ member }: { member: Member }) {
   const { t } = useEntitiesT();
   const entities = useEntities();
@@ -36,7 +37,6 @@ export function useMemberEntitiesBlock(canManage: boolean) {
     header: t("member.col"),
     value: (m) => m.full_name,
     width: 200,
-    card: "meta",
     cell: (m) => <Scoped member={m} />,
   };
   const action = (m: Member) => (shown && canManage && m.role !== "owner" && m.status !== "disabled" ? [{ id: "entities", label: t("member.set"), hidden: false, onSelect: () => setMember(m) }] : []);
@@ -58,7 +58,7 @@ function MemberEntitiesDialog({ member, onClose }: { member: Member | null; onCl
   const picked = edit?.picked ?? loaded?.entity_ids ?? [];
   const setMode = (m: Scope) => setEdit({ mode: m, picked });
   const toggle = (id: string, on: boolean) => setEdit({ mode, picked: on ? [...picked, id] : picked.filter((x) => x !== id) });
-  const empty = mode === "some" && picked.length === 0;
+  const empty = mode === "some" && !picked.some((id) => entities.some((e) => e.id === id));
   const name = member?.full_name ?? "";
   return (
     <Dialog
@@ -76,7 +76,7 @@ function MemberEntitiesDialog({ member, onClose }: { member: Member | null; onCl
             disabled={empty || !loaded}
             loading={put.isPending}
             onClick={async () => {
-              const ok = await run(() => put.mutateAsync({ path: { member_id: member!.membership_id }, body: { entity_ids: mode === "all" ? [] : picked } }), { success: t("member.saved", { name }) });
+              const ok = await run(() => put.mutateAsync({ path: { member_id: member!.membership_id }, body: { entity_ids: mode === "all" ? [] : picked.filter((id) => entities.some((e) => e.id === id)) } }), { success: t("member.saved", { name }) });
               if (ok) onClose();
             }}
           >

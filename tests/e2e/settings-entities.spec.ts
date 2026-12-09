@@ -78,7 +78,7 @@ for (const [label, viewport] of [["desktop width", DESKTOP], ["phone width (390 
       await page.getByRole("button", { name: "Add legal entity" }).click();
       const form = page.getByRole("dialog", { name: "Add legal entity" });
       await form.getByRole("button", { name: "Add entity" }).click();
-      await expect(form.getByText("Enter the legal name.").first()).toBeVisible();
+      await expect(form.getByText(/is required/).first()).toBeVisible();
       await form.getByRole("textbox", { name: /Entity code/ }).fill("SYN-AE");
       await form.getByRole("textbox", { name: /Legal name/ }).fill("Synthetic Gulf FZE");
       await pick(form, page, /Country/, /United Arab Emirates/);

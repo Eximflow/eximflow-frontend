@@ -83,15 +83,23 @@
       "label": "Secciones de la entidad",
       "profile": "Perfil",
       "numbering": "Numeración"
+    },
+    "status": {
+      "active": "Vigente",
+      "expiring": "Vence pronto",
+      "expired": "Vencida",
+      "not_yet_valid": "Aún no válida"
     }
   },
   "numbering": {
     "intro": "Series de referencia de {code}. Son independientes de las de las demás entidades, así que cada empresa lleva su propia secuencia.",
-    "none": "Esta entidad aún no tiene series.",
     "list": "Series de numeración",
     "edit": "Editar",
     "editSeries": "Editar numeración de {name}",
-    "editTitle": "Numeración de {name}"
+    "editTitle": "Numeración de {name}",
+    "workspaceSeries": "Usa la serie del espacio de trabajo",
+    "setUp": "Configurar",
+    "setUpSeries": "Configurar la numeración de {name} para esta entidad"
   },
   "group": {
     "consolidated": "Consolidado",
