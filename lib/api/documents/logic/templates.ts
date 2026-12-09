@@ -138,7 +138,7 @@ function renderNodes(nodes: Node[], scope: Scope, used: Set<string>, strict: boo
       if (!r.found && strict) throw new TemplateError("unknown_variable", n.line, `Unknown list "${n.path}"`);
       used.add(n.path);
       const items = Array.isArray(r.value) ? r.value : [];
-      for (const [i, item] of items.entries()) out += renderNodes(n.body, { ...scope, [n.item]: item, loop: { index: i + 1, first: i === 0, last: i === items.length - 1 } }, used, strict);
+      for (const [i, item] of items.entries()) out += renderNodes(n.body, { ...scope, [n.item]: item, loop: { index: i + 1, index0: i, first: i === 0, last: i === items.length - 1 } }, used, strict);
     }
   }
   return out;
@@ -156,10 +156,10 @@ export function renderTemplate(src: string, data: Scope, opts: { strict?: boolea
  * backend's agreement check on CI, PL, PI and quotations).
  */
 export const AGREEMENT_KEYS: Partial<Record<ComposeDocType, readonly string[]>> = {
-  CI: ["doc_number", "doc_date", "buyer.name", "totals.total", "currency"],
-  PI: ["doc_number", "doc_date", "buyer.name", "totals.total", "currency"],
-  QUOTATION: ["doc_number", "buyer.name", "totals.total", "currency"],
-  PL: ["doc_number", "doc_date", "buyer.name", "packing.packages"],
+  CI: ["doc.number", "doc.date", "buyer.name", "totals.amount", "terms.currency"],
+  PI: ["doc.number", "doc.date", "buyer.name", "totals.amount", "terms.currency"],
+  QUOTATION: ["doc.number", "buyer.name", "totals.amount", "terms.currency"],
+  PL: ["doc.number", "doc.date", "buyer.name", "totals.packages"],
 };
 
 function mentions(src: string, key: string): boolean {

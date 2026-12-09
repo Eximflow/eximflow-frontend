@@ -49,13 +49,13 @@ describe("renderTemplate", () => {
 });
 
 describe("validateTemplate", () => {
-  const sample = { doc_number: "S-1", doc_date: "2026-12-01", buyer: { name: "B" }, totals: { total: "1.00" }, currency: "USD", packing: { packages: 1 } };
+  const sample = { doc: { number: "S-1", date: "2026-12-01" }, buyer: { name: "B" }, totals: { amount: "1.00", packages: 1 }, terms: { currency: "USD" } };
 
   it("an invoice must print the values other documents and the records agree on", () => {
-    const res = validateTemplate("CI", "{{ doc_number }} {{ buyer.name }}", sample);
+    const res = validateTemplate("CI", "{{ doc.number }} {{ buyer.name }}", sample);
     expect(res.ok).toBe(false);
-    expect(res.error).toMatchObject({ code: "template_disagrees", fields: ["doc_date", "totals.total", "currency"] });
-    expect(validateTemplate("CI", "{{ doc_number }}{{ doc_date }}{{ buyer.name }}{{ totals.total }}{{ currency }}", sample)).toMatchObject({ ok: true });
+    expect(res.error).toMatchObject({ code: "template_disagrees", fields: ["doc.date", "totals.amount", "terms.currency"] });
+    expect(validateTemplate("CI", "{{ doc.number }}{{ doc.date }}{{ buyer.name }}{{ totals.amount }}{{ terms.currency }}", sample)).toMatchObject({ ok: true });
   });
 
   it("broken syntax is template_invalid with the line", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import backendView from "./fixtures/backend-view.ci.json";
 import {
   addBlock,
   availableKinds,
@@ -7,6 +8,7 @@ import {
   canRemoveBlock,
   defaultLayout,
   layoutSource,
+  legacyLayoutSource,
   layoutWords,
   moveBlock,
   moveLayoutItem,
@@ -18,9 +20,11 @@ import {
   removeBlock,
   requiredItems,
   updateBlock,
+  type BlockKind,
   type Layout,
 } from "../logic/layout";
-import { renderTemplate, validateTemplate } from "../logic/templates";
+import { LEGACY_SOURCE_NAMES } from "../logic/template-view";
+import { parseTemplate, renderTemplate, validateTemplate } from "../logic/templates";
 import { sampleContext, templateView } from "../mock/compose";
 import { SHIPMENTS } from "../mock/world";
 import type { ComposeDocType } from "../types";
@@ -41,7 +45,7 @@ describe("defaultLayout", () => {
     expect(ci.blocks.map((b) => b.kind)).toContain("totals");
     expect(ci.blocks.map((b) => b.kind)).toContain("declaration");
     expect(pl.blocks.map((b) => b.kind)).toContain("packing");
-    expect(pl.blocks.find((b) => b.kind === "lines")!.items!.filter((i) => i.on).map((i) => i.key)).toEqual(["description", "marks", "packages_count", "net_weight", "gross_weight"]);
+    expect(pl.blocks.find((b) => b.kind === "lines")!.items!.filter((i) => i.on).map((i) => i.key)).toEqual(["description", "hs_code", "marks", "quantity", "packages_count", "net_weight", "gross_weight"]);
   });
 
   it("words the page in the template's language, English where a word is missing", () => {
@@ -89,7 +93,7 @@ describe("layoutSource and readLayout", () => {
 
   it("prints optional values only when there is one", () => {
     const l: Layout = { v: 1, lang: "en", blocks: [newBlock("references", "en", "b1")] };
-    const scope = { references: { shipment: "EXP-1", order: null, pi: null, buyer_po: "PO-9", lc: null } };
+    const scope = { refs: { shipment: "EXP-1", sales_order: "", pi_number: "", customer_po: "PO-9" }, lc: null };
     const { html } = renderTemplate(layoutSource(l), scope);
     expect(html).toContain("EXP-1");
     expect(html).toContain("PO-9");
@@ -175,3 +179,117 @@ describe("edits", () => {
     expect(items.find((i) => i.key === "buyer")!.label).toBe("Comprador");
   });
 });
+
+/** Every path a template source reads, with `{% for x in list %}` variables resolved to the list's first entry. */
+function pathsRead(src: string): string[] {
+  const out: string[] = [];
+  const loops = new Map<string, string>();
+  for (const m of src.matchAll(/\{\{\s*([^}]*?)\s*\}\}|\{%\s*([^%]*?)\s*%\}/g)) {
+    const tag = m[2];
+    const forM = tag && /^for\s+(\w+)\s+in\s+(\S+)$/.exec(tag);
+    if (forM) {
+      loops.set(forM[1], forM[2]);
+      out.push(forM[2]);
+      continue;
+    }
+    const raw = m[1] ?? (tag ? /^if\s+(?:not\s+)?(\S+)$/.exec(tag)?.[1] : undefined);
+    if (!raw || raw.startsWith("loop.")) continue;
+    const [head, ...rest] = raw.split(".");
+    out.push(loops.has(head) ? [loops.get(head), ...rest].join(".") : raw);
+  }
+  return [...new Set(out)];
+}
+
+const resolve = (root: unknown, path: string): unknown => {
+  let node = root;
+  for (const seg of path.split(".")) {
+    // `lines.0` style: the first entry of a list.
+    if (Array.isArray(node)) node = node[0];
+    if (node === null || typeof node !== "object" || !(seg in (node as object))) return undefined;
+    node = (node as Record<string, unknown>)[seg];
+  }
+  return node;
+};
+
+describe("the backend's template view", () => {
+  const everything = (type: ComposeDocType): Layout => {
+    const l = defaultLayout(type, "en");
+    return { ...l, blocks: l.blocks.map((b) => (b.items ? { ...b, items: b.items.map((i) => ({ ...i, on: true })) } : b)) };
+  };
+  const fullPage = BLOCK_KINDS.reduce((l, k) => (l.blocks.some((b) => b.kind === k) ? l : addBlock(l, k, l.blocks.length).layout), everything("CI"));
+
+  it("AC1: every source a block reads exists in the backend view (fixture from build_view)", () => {
+    const paths = pathsRead(layoutSource({ ...fullPage, blocks: fullPage.blocks.map((b) => (b.items ? { ...b, items: b.items.map((i) => ({ ...i, on: true })) } : b)) }));
+    expect(paths.length).toBeGreaterThan(30);
+    const missing = paths.filter((p) => resolve(backendView, p) === undefined);
+    expect(missing).toEqual([]);
+  });
+
+  it("AC3: the mock's view is the backend's shape, so the same sources resolve against it", () => {
+    const view = sample("CI");
+    const paths = pathsRead(layoutSource(fullPage));
+    expect(paths.filter((p) => resolve(view, p) === undefined)).toEqual([]);
+    expect(Object.keys(view).sort()).toEqual(Object.keys(backendView).sort());
+    for (const key of Object.keys(backendView) as (keyof typeof backendView)[]) {
+      const real = backendView[key] as unknown;
+      if (real && typeof real === "object" && !Array.isArray(real)) expect(Object.keys((view[key] ?? {}) as object).sort()).toEqual(Object.keys(real).sort());
+    }
+  });
+
+  it.each(["CI", "PI", "PL", "QUOTATION", "COO", "SI", "VGM", "LC_COVER"] as ComposeDocType[])("AC3: the default %s layout parses and renders strictly in mock mode", (type) => {
+    const src = layoutSource(defaultLayout(type, "en"));
+    expect(() => parseTemplate(src)).not.toThrow();
+    expect(() => renderTemplate(src, sample(type))).not.toThrow();
+  });
+
+  it("prints the values the backend's agreement check reads back, each in a data-field", () => {
+    const src = layoutSource(defaultLayout("CI", "en"));
+    for (const key of ["doc.number", "doc.date", "buyer.name", "buyer.address", "seller.name", "consignee.text", "notify.text", "incoterm", "transport.pol", "transport.pod", "invoice.currency", "invoice.amount", "lc.number", "goods.description"]) expect(src).toContain(`data-field="${key}"`);
+    expect(src).toContain('data-field="lines.{{ loop.index0 }}.hs_code"');
+    expect(layoutSource(defaultLayout("PL", "en"))).toContain('data-field="totals.packages"');
+  });
+});
+
+describe("layouts saved before the blocks followed the backend's view", () => {
+  it("AC4: opens as the layout, flagged so the next save writes the new names", () => {
+    const l = defaultLayout("CI", "es");
+    const old = legacyLayoutSource(l);
+    expect(old).toContain("{{ doc_number }}");
+    expect(old).toContain("{% for l in letterhead_lines %}");
+    expect(old).not.toContain("letterhead.lines");
+    expect(readLayout(old)).toEqual({ state: "layout", layout: l, legacy: true });
+    // Saving writes the new names.
+    const saved = layoutSource(l);
+    expect(saved).toContain("letterhead.lines");
+    expect(saved).not.toContain("letterhead_lines");
+  });
+
+  it("AC4: an old save that was hand-edited is still reported as edited", () => {
+    const old = legacyLayoutSource(defaultLayout("CI", "en")).replace("</article>", "<p>extra</p></article>");
+    expect(readLayout(old).state).toBe("edited");
+  });
+
+  it("AC4: every old name maps to a name of the backend's view, and the old page really used it", () => {
+    const old = legacyLayoutSource(everythingOn());
+    const now = layoutSource(everythingOn());
+    for (const [from, to] of Object.entries(LEGACY_SOURCE_NAMES)) {
+      if (from === "title" || from === "references.lc" || from === "route.voyage" || from === "currency") continue; // read only in some blocks; covered below
+      expect(resolve(backendView, to.replace(/^line\./, "lines.")) !== undefined || to === "containers").toBe(true);
+      expect(old.includes(from)).toBe(true);
+      expect(now.includes(to)).toBe(true);
+    }
+    expect(old).toContain("{{ title }}");
+    expect(old).toContain("{{ currency }}");
+    expect(now).toContain("{{ doc.type }}");
+  });
+});
+
+function everythingOn(): Layout {
+  const l = defaultLayout("PL", "en");
+  const all = (kind: BlockKind) => newBlock(kind, "en", "x", "CI");
+  void all;
+  let out: Layout = { ...l, blocks: [] };
+  for (const k of BLOCK_KINDS) out = addBlock(out, k, out.blocks.length, "CI").layout;
+  out = { ...out, blocks: out.blocks.map((b) => (b.items ? { ...b, items: b.items.map((i) => ({ ...i, on: true })) } : b)) };
+  return updateBlock(out, out.blocks.find((b) => b.kind === "title")!.id, { text: "" });
+}

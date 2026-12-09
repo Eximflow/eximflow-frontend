@@ -1572,7 +1572,8 @@ function checkSource(type: ComposeDocType, source: string, letterhead: readonly 
   const lh = validateLetterhead(letterhead);
   if (lh) throw mockError(422, lh === "too_many" ? "Use at most 6 letterhead lines." : "Letterhead lines must be at most 120 characters, with no blank lines in between.", { field: "letterhead_lines" });
   const sample = sampleContext(type, SHIPMENTS[0]);
-  const res = validateTemplate(type, source, { ...templateViewOf(sample), letterhead_lines: letterhead });
+  const view = templateViewOf(sample);
+  const res = validateTemplate(type, source, { ...view, letterhead: { ...view.letterhead, lines: [...letterhead] } });
   if (!res.ok) {
     const e = res.error!;
     if (e.code === "template_disagrees") throw mockError(422, `The template doesn't print these values exactly as in your records: ${e.fields.join(", ")}.`, { kind: "agreement", fields: e.fields });

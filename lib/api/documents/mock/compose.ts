@@ -5,6 +5,7 @@
  * only what the mock API answers for `preview_document`, `generated_document_html` and `preview_template`.
  */
 import { sumDecimals } from "../logic/decimal";
+import type { LineView, PartyView, TemplateView } from "../logic/template-view";
 import { renderTemplate } from "../logic/templates";
 import type { BuiltinTemplate, ComposeDocType, Json } from "../types";
 import { goodsTotal, invoiceTotal, MERIDIAN, type PartySpec, type ShipmentSpec, typeName } from "./world";
@@ -134,40 +135,163 @@ export function composeContext(s: ShipmentSpec, type: ComposeDocType, docNumber:
 
 /* ---------------- the view templates render against ---------------- */
 
-/** Flattens the context into the names templates use (`buyer.name`, `totals.total`, `lines`, `packing.packages`…). */
-export function templateView(ctx: Record<string, Json>): Record<string, unknown> {
+const countryName = (code: Json | undefined): string => {
+  const c = typeof code === "string" ? code : "";
+  try {
+    return (c && new Intl.DisplayNames(["en"], { type: "region" }).of(c)) || c;
+  } catch {
+    return c;
+  }
+};
+const str = (v: Json | undefined): string => (v === null || v === undefined ? "" : String(v));
+
+/** The names templates use, in the backend's shape (`build_view`): `doc.number`, `buyer.name`, `totals.amount`, `lines`… */
+export function templateView(ctx: Record<string, Json>): TemplateView {
   const m = (ctx.master ?? {}) as Record<string, Json>;
   const lines = (Array.isArray(m.lines) ? m.lines : []) as Record<string, Json>[];
-  const partyView = (p: Json | undefined) => {
+  const containers = (Array.isArray(m.containers) ? m.containers : []) as Record<string, Json>[];
+  const partyView = (p: Json | undefined): PartyView => {
     const x = (p ?? {}) as Record<string, Json>;
     const a = (x.address ?? {}) as Record<string, Json>;
-    return { name: x.name ?? "", country: x.country ?? "", address: [...((a.lines as string[]) ?? []), [a.postal_code, a.city].filter(Boolean).join(" ")].filter(Boolean), tax_ids: x.tax_ids ?? [] };
+    const address = [...((a.lines as string[]) ?? []), [a.postal_code, a.city].filter(Boolean).join(" "), countryName(x.country).toUpperCase()].filter(Boolean);
+    return { name: str(x.name), address, block: [str(x.name), ...address], country: str(x.country), country_name: countryName(x.country), tax_ids: ((x.tax_ids as { type: string; value: string }[]) ?? []).map((t) => ({ type: t.type, value: t.value })) };
   };
   const lc = m.lc as Record<string, Json> | null;
+  const booking = m.booking as Record<string, Json> | null;
+  const t = (m.totals ?? {}) as Record<string, Json>;
+  const sig = m.signatory as Record<string, Json> | null;
+  const sum = (key: string) => sumDecimals(lines.map((l) => (l[key] as string) ?? null)) ?? "";
+  const lineViews: LineView[] = lines.map((l, i) => ({
+    no: Number(l.line_no ?? i + 1),
+    sku: str(l.sku),
+    description: str(l.description),
+    hs_code: str(l.hs_code),
+    quantity: str(l.quantity),
+    unit: str(l.unit),
+    packages: str(l.packages_count),
+    package_type: str(l.package_type),
+    net_weight: str(l.net_weight),
+    gross_weight: str(l.gross_weight),
+    weight_unit: str(l.weight_unit),
+    volume: str(l.volume),
+    volume_unit: str(l.volume_unit),
+    unit_price: str(l.unit_price),
+    amount: str(l.amount),
+    origin: countryName(l.origin_country),
+    marks: str(l.marks),
+    dg: null,
+  }));
+  const lineIds = (v: Json | undefined) => ((v as string[]) ?? []).map(String);
   return {
-    doc_type: ctx.doc_type,
-    title: typeName(String(ctx.doc_type)),
-    doc_number: ctx.doc_number,
-    doc_date: ctx.doc_date,
-    letterhead_lines: m.letterhead_lines ?? [],
+    doc: { type: String(ctx.doc_type), number: str(ctx.doc_number), date: str(ctx.doc_date), lang: "en", dir: "ltr", font_faces: [], statements: [], tax: null, export_control: null },
+    letterhead: { lines: lineIds(m.letterhead_lines), logo: null, image: null },
+    bank: (m.bank as Record<string, unknown> | null) ?? null,
+    signatory: sig ? { name: str(sig.name), designation: str(sig.designation), signature: null } : null,
     seller: partyView(m.seller),
     buyer: partyView(m.buyer),
-    consignee_lines: m.consignee_lines ?? [],
-    notify_lines: m.notify_lines ?? [],
-    references: { shipment: m.shipment_ref, order: m.sales_order_ref, pi: m.pi_number, buyer_po: m.customer_po_number, lc: lc?.lc_number ?? null },
-    terms: { incoterm: `${m.incoterm ?? ""} ${m.incoterm_place ?? ""}`.trim(), payment: m.payment_terms },
-    route: { pol: m.pol_name, pod: m.pod_name, vessel: (m.booking as Record<string, Json> | null)?.vessel_name ?? null, voyage: (m.booking as Record<string, Json> | null)?.voyage_no ?? null },
-    currency: m.currency,
-    lines,
-    goods_description: ctx.goods_description,
-    totals: m.totals ?? {},
-    packing: {
-      packages: lines.reduce((n, l) => n + Number(l.packages_count ?? 0), 0),
-      net: sumDecimals(lines.map((l) => (l.net_weight as string) ?? null)),
-      gross: sumDecimals(lines.map((l) => (l.gross_weight as string) ?? null)),
-      containers: ((m.containers as Record<string, Json>[]) ?? []).map((c) => c.number).join(", "),
+    consignee: { lines: lineIds(m.consignee_lines), text: lineIds(m.consignee_lines).join("\n") },
+    notify: { lines: lineIds(m.notify_lines), text: lineIds(m.notify_lines).join("\n") },
+    refs: {
+      shipment: str(m.shipment_ref),
+      sales_order: str(m.sales_order_ref),
+      pi_number: str(m.pi_number),
+      pi_date: str(m.pi_date),
+      customer_po: str(m.customer_po_number),
+      customer_po_date: str(m.customer_po_date),
+      quotation: "",
+      revision: "",
+      valid_until: "",
+      purchase_order: "",
+      cargo_ready_date: "",
+      invoice_number: "",
+      invoice_date: "",
     },
-    signatory: m.signatory ?? {},
+    terms: { incoterm: str(m.incoterm), incoterm_place: str(m.incoterm_place), payment_terms: str(m.payment_terms), payment_method: str(m.payment_method), currency: str(m.currency), latest_ship_date: "", partial_shipment: "", transhipment: "" },
+    transport: {
+      mode: str(m.mode),
+      pol: str(m.pol),
+      pod: str(m.pod),
+      pol_name: str(m.pol_name),
+      pod_name: str(m.pod_name),
+      place_of_receipt: "",
+      place_of_delivery: "",
+      origin_country: countryName(m.origin_country),
+      destination_country: countryName(m.destination_country),
+      vessel: str(booking?.vessel_name),
+      voyage: str(booking?.voyage_no),
+      booking_number: str(booking?.booking_number),
+      etd: str(booking?.etd),
+      eta: str(booking?.eta),
+      si_cutoff: "",
+      vgm_cutoff: "",
+      doc_cutoff: "",
+      carrier: null,
+      forwarder: null,
+    },
+    goods: { description: str(ctx.goods_description) || lineViews.map((l) => l.description).join(", ") },
+    lines: lineViews,
+    containers: containers.map((c) => ({
+      number: str(c.number),
+      size_type: str(c.size_type),
+      seals: ((c.seals as string[]) ?? []).join(", "),
+      tare_weight: str(c.tare_weight),
+      cargo_weight: str(c.cargo_weight),
+      vgm_weight: str(c.vgm_weight),
+      weight_unit: str(c.weight_unit),
+      vgm_method: str(c.vgm_method),
+      packages: str(c.packages_count),
+      net_weight: str(c.net_weight),
+      gross_weight: str(c.gross_weight),
+      content_weight_unit: str(c.content_weight_unit),
+    })),
+    totals: {
+      subtotal: str(t.subtotal),
+      discount: str(t.discount_total),
+      freight: str(t.freight),
+      insurance: str(t.insurance),
+      advance: str(t.advance),
+      amount: str(t.total),
+      advance_received: "",
+      amount_due: "",
+      amount_drawn: str(t.total),
+      net_weight_kg: sum("net_weight"),
+      gross_weight_kg: sum("gross_weight"),
+      packages: String(lines.reduce((n, l) => n + Number(l.packages_count ?? 0), 0)),
+      container_count: String(containers.length),
+      volume_m3: "",
+    },
+    packages: [],
+    packing: null,
+    vgm: null,
+    declarations: [],
+    certificate: null,
+    advice: null,
+    analysis: null,
+    load_plan: null,
+    bill: null,
+    enclosures: [],
+    lc_terms: null,
+    lc: lc
+      ? {
+          number: str(lc.lc_number),
+          issue_date: str(lc.issue_date),
+          issuing_bank: str(lc.issuing_bank),
+          applicant: str(lc.applicant),
+          beneficiary: str(lc.beneficiary),
+          amount: str(lc.amount),
+          currency: str(lc.currency),
+          expiry_date: str(lc.expiry_date),
+          expiry_place: str(lc.expiry_place),
+          latest_shipment_date: str(lc.latest_shipment_date),
+          goods_description: str(lc.goods_description),
+          presentation_days: str(lc.presentation_days),
+          required_documents: lineIds(lc.required_documents),
+        }
+      : null,
+    si: null,
+    dg_declaration: null,
+    labels: null,
+    origin_certificate: null,
   };
 }
 
@@ -192,23 +316,24 @@ export function builtinSource(type: ComposeDocType, lang: string): string {
   const priced = type !== "PL" && type !== "SI" && type !== "VGM" && type !== "COO";
   const lines = priced
     ? `{% for line in lines %}<tr><td>{{ line.description }}</td><td>{{ line.hs_code }}</td><td class="n">{{ line.quantity }} {{ line.unit }}</td><td class="n">{{ line.unit_price }}</td><td class="n">{{ line.amount }}</td></tr>{% endfor %}`
-    : `{% for line in lines %}<tr><td>{{ line.description }}</td><td>{{ line.marks }}</td><td class="n">{{ line.packages_count }}</td><td class="n">{{ line.net_weight }}</td><td class="n">{{ line.gross_weight }}</td></tr>{% endfor %}`;
+    : `{% for line in lines %}<tr><td>{{ line.description }}</td><td>{{ line.marks }}</td><td class="n">{{ line.packages }}</td><td class="n">{{ line.net_weight }}</td><td class="n">{{ line.gross_weight }}</td></tr>{% endfor %}`;
   const head = priced ? `<th>${t.description}</th><th>${t.hs}</th><th>${t.qty}</th><th>${t.price}</th><th>${t.amount}</th>` : `<th>${t.description}</th><th>Marks</th><th>${t.packages}</th><th>${t.net}</th><th>${t.gross}</th>`;
   const totals = priced
-    ? `<p class="total">${t.total}: {{ currency }} {{ totals.total }}</p>`
-    : `<p class="total">${t.packages}: {{ packing.packages }} · ${t.net}: {{ packing.net }} · ${t.gross}: {{ packing.gross }}</p>`;
-  const buyerBlock = `<div><h3>${t.buyer}</h3><p>{{ buyer.name }}<br>{{ buyer.address }}</p></div>`;
+    ? `<p class="total">${t.total}: {{ terms.currency }} {{ totals.amount }}</p>`
+    : `<p class="total">${t.packages}: {{ totals.packages }} · ${t.net}: {{ totals.net_weight_kg }} · ${t.gross}: {{ totals.gross_weight_kg }}</p>`;
+  const list = (path: string) => `{% for l in ${path} %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}`;
+  const buyerBlock = `<div><h3>${t.buyer}</h3><p>{{ buyer.name }}<br>${list("buyer.address")}</p></div>`;
   return [
     `<article class="doc"${dir} lang="${lang}">`,
-    `<header>{% for l in letterhead_lines %}<div class="lh">{{ l }}</div>{% endfor %}</header>`,
-    `<h1>{{ title }}</h1>`,
-    `<p class="meta">${t.number}: {{ doc_number }} · ${t.date}: {{ doc_date }}</p>`,
-    `<section class="parties"><div><h3>${t.seller}</h3><p>{{ seller.name }}<br>{{ seller.address }}</p></div>${buyerBlock}<div><h3>${t.consignee}</h3><p>{{ consignee_lines }}</p></div><div><h3>${t.notify}</h3><p>{{ notify_lines }}</p></div></section>`,
-    `{% if goods_description %}<p class="goods">{{ goods_description }}</p>{% endif %}`,
+    `<header>{% for l in letterhead.lines %}<div class="lh">{{ l }}</div>{% endfor %}</header>`,
+    `<h1>${typeName(type)}</h1>`,
+    `<p class="meta">${t.number}: {{ doc.number }} · ${t.date}: {{ doc.date }}</p>`,
+    `<section class="parties"><div><h3>${t.seller}</h3><p>{{ seller.name }}<br>${list("seller.address")}</p></div>${buyerBlock}<div><h3>${t.consignee}</h3><p>${list("consignee.lines")}</p></div><div><h3>${t.notify}</h3><p>${list("notify.lines")}</p></div></section>`,
+    `{% if goods.description %}<p class="goods">{{ goods.description }}</p>{% endif %}`,
     `<table><thead><tr>${head}</tr></thead><tbody>${lines}</tbody></table>`,
     totals,
-    `<p class="terms">${t.terms}: {{ terms.incoterm }} · {{ terms.payment }}</p>`,
-    `<footer>${t.signed} {{ seller.name }}<br>{{ signatory.name }}, {{ signatory.designation }}</footer>`,
+    `<p class="terms">${t.terms}: {{ terms.incoterm }} · {{ terms.payment_terms }}</p>`,
+    `<footer>${t.signed} {{ seller.name }}<br>{% if signatory %}{{ signatory.name }}, {{ signatory.designation }}{% endif %}</footer>`,
     `</article>`,
   ].join("\n");
 }
