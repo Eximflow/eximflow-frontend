@@ -246,6 +246,13 @@ jobs:
       CONC: "3"
     steps:
       - uses: actions/checkout@v4
+      # The http-mode build's own Next cache (NEXT_PUBLIC_* differ from the mock build's). It also keeps the
+      # downloaded Google fonts: one run failed when the fetch did (#270).
+      - uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: nextjs-http-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('**/*.[jt]s', '**/*.[jt]sx', '**/*.json', '**/*.css', '!node_modules/**', '!.next/**') }}
+          restore-keys: nextjs-http-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - uses: actions/checkout@v4
         with:
           repository: kushalninjatech/eximflow-backend
