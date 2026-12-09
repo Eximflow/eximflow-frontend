@@ -100,7 +100,6 @@
     "dropPdf": "Suelta aquí el PDF de la carta de crédito",
     "dropPdfHint": "El texto se coloca en el cuadro para que lo revises.",
     "reading": "Leyendo…",
-    "readDone": "Leída con un {pct} % de confianza. Revisa los campos resaltados antes de guardar.",
     "savedHint": "Guardada.",
     "pastePlaceholder": ":20:NUMERO-CARTA-CREDITO\n:31D:261231LUGAR\n:32B:USD100000,00\n:46A:+FACTURA COMERCIAL FIRMADA…"
   },
@@ -266,14 +265,15 @@
     "notFound": "No aparece en el texto. Añádelo a mano si el documento lo incluye.",
     "evidence": "Dónde se leyó",
     "evidencePage": "Página {page}",
-    "chooseFile": "Elige un PDF o una imagen de la carta de crédito.",
     "errors": {
       "tooLarge": "Este archivo supera los 10 MB. Divídelo o comprímelo e inténtalo de nuevo.",
       "unsupported": "Sube un archivo PDF, PNG, JPEG o TIFF, o pega el texto SWIFT.",
       "unreadable": "No pudimos leer campos SWIFT de este archivo. Sube una copia más nítida o pega el texto SWIFT.",
       "off": "La lectura de documentos está desactivada en tu espacio de trabajo. Pega el texto SWIFT.",
       "blocked": "El análisis antivirus bloqueó este archivo."
-    }
+    },
+    "wrongType": "Esto parece un {found}, no el tipo de mensaje que elegiste. Revisa el texto antes de usarlo.",
+    "wrongTypeUnknown": "Puede ser un tipo de mensaje distinto del que elegiste. Revisa el texto antes de usarlo."
   },
   "amendments": {
     "title": "Enmiendas",
@@ -304,7 +304,9 @@
     "accepted": "Enmienda {n} aceptada; las condiciones se actualizaron",
     "rejected": "Enmienda {n} rechazada",
     "rejectTitle": "¿Rechazar la enmienda {n}?",
-    "readPdf": "Leer el MT707 de un PDF"
+    "readPdf": "Leer el MT707 de un PDF",
+    "dropPdf": "Suelta aquí el PDF de la enmienda",
+    "dropPdfHint": "El texto MT707 pasa al cuadro para que lo revises."
   },
   "links": {
     "title": "Pedidos y embarques vinculados",
