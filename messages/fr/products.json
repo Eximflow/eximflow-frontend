@@ -761,12 +761,13 @@
       "notListedHint": "S'affiche comme {code}.",
       "reviewOn": "À revoir avant le",
       "evidence": "Document de preuve",
-      "evidenceDrop": "Déposez ici la lettre de classement",
+      "evidenceDrop": "Déposez ici la lettre de classement ou choisissez un fichier",
       "evidenceHint": "PDF ou image, jusqu'à 25 Mo",
       "notes": "Notes",
       "save": "Enregistrer le classement",
       "cancel": "Annuler",
-      "codeRequired": "Saisissez le code de contrôle ou cochez Non listé."
+      "codeRequired": "Saisissez le code de contrôle ou cochez Non listé.",
+      "evidenceLabel": "Classement {regime}"
     },
     "saved": "Classement enregistré",
     "removed": "Classement retiré",

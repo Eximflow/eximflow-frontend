@@ -849,7 +849,11 @@
       "document": "Declaración firmada",
       "emptyTitle": "Sin declaraciones de usuario final",
       "emptyBody": "Sube la declaración firmada de cada usuario final que cubre esta licencia.",
-      "expired": "Vencida"
+      "expired": "Vencida",
+      "uploadLabel": "Declaración de usuario final {number}",
+      "removeTitle": "¿Quitar esta declaración?",
+      "removeBody": "La declaración se separa de la licencia. El documento sigue en la ficha del usuario final.",
+      "removeConfirm": "Quitar declaración"
     },
     "linkCard": {
       "title": "Licencias de exportación",

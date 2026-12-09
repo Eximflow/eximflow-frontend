@@ -761,12 +761,13 @@
       "notListedHint": "Se muestra como {code}.",
       "reviewOn": "Revisar antes del",
       "evidence": "Documento de evidencia",
-      "evidenceDrop": "Suelta aquí la carta de clasificación",
+      "evidenceDrop": "Suelta aquí la carta de clasificación o elige un archivo",
       "evidenceHint": "PDF o imagen, hasta 25 MB",
       "notes": "Notas",
       "save": "Guardar clasificación",
       "cancel": "Cancelar",
-      "codeRequired": "Introduce el código de control o marca No incluido."
+      "codeRequired": "Introduce el código de control o marca No incluido.",
+      "evidenceLabel": "Clasificación de {regime}"
     },
     "saved": "Clasificación guardada",
     "removed": "Clasificación eliminada",

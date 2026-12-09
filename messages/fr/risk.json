@@ -849,7 +849,11 @@
       "document": "Déclaration signée",
       "emptyTitle": "Aucune déclaration d'utilisateur final",
       "emptyBody": "Téléversez la déclaration signée de chaque utilisateur final couvert par cette licence.",
-      "expired": "Expirée"
+      "expired": "Expirée",
+      "uploadLabel": "Déclaration d'utilisateur final {number}",
+      "removeTitle": "Retirer cette déclaration ?",
+      "removeBody": "La déclaration est détachée de la licence. Le document reste sur la fiche de l'utilisateur final.",
+      "removeConfirm": "Retirer la déclaration"
     },
     "linkCard": {
       "title": "Licences d'exportation",

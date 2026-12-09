@@ -761,12 +761,13 @@
       "notListedHint": "يظهر بصيغة {code}.",
       "reviewOn": "المراجعة بحلول",
       "evidence": "مستند الدليل",
-      "evidenceDrop": "أفلت خطاب التصنيف هنا أو اسحبه",
+      "evidenceDrop": "أفلت خطاب التصنيف هنا أو اختر ملفًا",
       "evidenceHint": "PDF أو صورة حتى 25 ميغابايت",
       "notes": "ملاحظات",
       "save": "حفظ التصنيف",
       "cancel": "إلغاء",
-      "codeRequired": "أدخل رمز الرقابة أو حدد غير مدرج."
+      "codeRequired": "أدخل رمز الرقابة أو حدد غير مدرج.",
+      "evidenceLabel": "تصنيف {regime}"
     },
     "saved": "تم حفظ التصنيف",
     "removed": "تمت إزالة التصنيف",
