@@ -169,6 +169,11 @@ const MOCK_OPTIONS: TaxTreatmentOption[] = [
 
 const mockState = new Map<string, { code?: string | null; e?: { scheme: string; reference: string; qr: string | null; at: string } }>();
 
+/** Forget stored treatments and references (tests). */
+export function resetTaxMock(): void {
+  mockState.clear();
+}
+
 /** Show the stored treatment and e-invoice reference on an invoice read (mock mode). */
 export function overlayTax<T extends InvoiceDetail>(d: T): T {
   const s = mockState.get(d.id);
