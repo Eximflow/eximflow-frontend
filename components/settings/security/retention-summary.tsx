@@ -2,7 +2,7 @@
 
 // SET-17: what the law makes EximFlow keep after the workspace is deleted, per document type (ADR 0282).
 import { useDocumentTypes } from "@/lib/api/documents/hooks";
-import { basisLabel, DEFAULT_RETENTION_YEARS, isDefaultBasis, type RetentionSummaryItem } from "@/lib/api/workspace/residency";
+import { DEFAULT_RETENTION_YEARS, isDefaultBasis, type RetentionSummaryItem } from "@/lib/api/workspace/residency";
 import { formatDate } from "@/lib/format";
 import { Panel, PanelHead, useSettingsT } from "../kit";
 
@@ -25,9 +25,9 @@ export function RetentionSummary({ items }: { items: readonly RetentionSummaryIt
                 {names.get(r.document_type) ?? r.document_type} <span className="text-ink-4">· {t("retention.count", { count: r.count })}</span>
               </div>
               <div className="min-w-0 text-[12.5px] text-ink-3">
-                {t("retention.until", { date: formatDate(r.retain_until_max, { day: "numeric", month: "short", year: "numeric" }) })}
+                {t("retention.until", { date: formatDate(`${r.retain_until_max}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") })}
                 {" · "}
-                {isDefaultBasis(r.basis) ? t("retention.defaultBasis", { years: DEFAULT_RETENTION_YEARS }) : basisLabel(r.basis)}
+                {isDefaultBasis(r.basis) ? t("retention.defaultBasis", { years: DEFAULT_RETENTION_YEARS }) : <span className="mono">{r.basis}</span>}
                 {r.start_assumed && <span className="text-ink-4"> · {t("retention.startAssumed")}</span>}
               </div>
             </li>

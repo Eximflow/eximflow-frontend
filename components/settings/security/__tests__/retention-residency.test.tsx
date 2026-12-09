@@ -1,5 +1,5 @@
 import "@/components/ui/__tests__/helpers";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core/config";
@@ -8,7 +8,9 @@ import { setCurrentDemo } from "@/lib/auth/demo";
 import { workspaceMock } from "@/lib/api/workspace/mock";
 import { tenantFixture } from "@/lib/api/workspace/fixtures";
 import { mockMe } from "@/lib/api/me/mock";
-import { mockResidency, mockRetentionSummary, residencyKeys } from "@/lib/api/workspace/residency";
+import { setLocaleContext } from "@/lib/locale-context";
+import { setMockHome } from "@/lib/api/setup/mock-kit";
+import { mockResidency } from "@/lib/api/workspace/residency";
 import { DeletionBanner } from "../deletion";
 import { ResidencyCard } from "../residency-card";
 import { RetentionSummary } from "../retention-summary";
@@ -36,9 +38,23 @@ describe("retention summary (AC: kept after deletion)", () => {
     const rows = await screen.findAllByRole("listitem");
     expect(within(rows[0]!).getByText(/120 records/)).toBeTruthy();
     expect(rows[0]!.textContent).toMatch(/31 Dec 2034/);
-    expect(rows[0]!.textContent).toMatch(/Accounting vouchers \(DE\)/);
+    expect(rows[0]!.textContent).toMatch(/EU:ACCOUNTING_VOUCHERS:DE/);
     expect(rows[1]!.textContent).toMatch(/EximFlow default: 10 years/);
     expect(rows[1]!.textContent).toMatch(/start date assumed/);
+  });
+  it("prints a date-only value as that calendar day in a negative-offset zone", async () => {
+    const before = setLocaleContext({});
+    setLocaleContext({ timeZone: "America/Los_Angeles" });
+    try {
+      render(
+        <Providers>
+          <RetentionSummary items={[{ document_type: "CI", count: 2, retain_until_max: "2034-12-31", basis: "default", start_assumed: false }]} />
+        </Providers>,
+      );
+      expect((await screen.findAllByRole("listitem"))[0]!.textContent).toMatch(/31 Dec 2034/);
+    } finally {
+      setLocaleContext({ timeZone: before.timeZone });
+    }
   });
   it("shows a loading state and an empty state", () => {
     const { rerender } = render(
@@ -54,7 +70,7 @@ describe("retention summary (AC: kept after deletion)", () => {
     );
     expect(screen.getByText(/Nothing is kept/)).toBeTruthy();
   });
-  it("the banner shows the rows once a deletion is scheduled (mock serves the same shape)", async () => {
+  it("the banner shows a rendered row once a deletion is scheduled (mock serves the same shape)", async () => {
     await workspaceMock.requestDeletion(tenantFixture().name);
     render(
       <Providers>
@@ -62,68 +78,80 @@ describe("retention summary (AC: kept after deletion)", () => {
       </Providers>,
     );
     expect(await screen.findByText("Kept after deletion")).toBeTruthy();
-    expect(mockRetentionSummary().length).toBeGreaterThan(0);
-    expect((await workspaceMock.deletionRequest())?.retention_summary).toHaveLength(mockRetentionSummary().length);
+    const row = (await screen.findAllByRole("listitem")).find((li) => /120 records/.test(li.textContent ?? ""));
+    expect(row).toBeTruthy();
+    expect(row!.textContent).toMatch(/kept until 31 Dec \d{4}/);
+    expect(row!.textContent).toMatch(/EU:ACCOUNTING_VOUCHERS:DE/);
   });
 });
 
 describe("residency card (AC2, AC3, AC4)", () => {
-  it("shows each entity with suggested regions, rules, a warn note on mismatch and the to-verify tag", async () => {
+  it("shows each entity by name with suggested regions, rules, a warn note on mismatch and the to-verify tag", async () => {
     render(
       <Providers>
         <ResidencyCard />
       </Providers>,
     );
-    const de = await screen.findByRole("region", { name: "Legal entity in DE" });
-    expect(de.textContent).toMatch(/Suggested regions: European Union \(Frankfurt\)/);
-    expect(de.textContent).toMatch(/not in a suggested region/);
-    expect(de.textContent).toMatch(/Rule to verify/);
-    expect(de.textContent).toMatch(/Your duty as data controller:/);
-    const link = within(de).getByRole("link", { name: "Source 1" });
+    const hk = await screen.findByRole("region", { name: "Synthetic Trading (HK) Ltd" });
+    expect(hk.textContent).toMatch(/Suggested regions:/);
+    expect(hk.textContent).toMatch(/not in a suggested region/);
+    expect(hk.textContent).toMatch(/Rule to verify/);
+    expect(hk.textContent).toMatch(/Your duty as data controller:/);
+    const link = within(hk).getByRole("link", { name: "Source 1" });
     expect(link.getAttribute("target")).toBe("_blank");
     expect(link.getAttribute("rel")).toMatch(/noopener/);
-    const inn = screen.getByRole("region", { name: "Legal entity in IN" });
+    const inn = screen.getByRole("region", { name: "Synthetic Exports Pvt Ltd" });
     expect(inn.textContent).not.toMatch(/not in a suggested region/);
-    expect(inn.textContent).not.toMatch(/Rule to verify/);
+    expect(inn.textContent).toMatch(/Rule to verify/);
   });
-  it("shows an error state with retry when the API fails (http)", async () => {
+  it("the mock never presents a rule as verified and follows the workspace home", () => {
+    expect(mockResidency().entities.every((e) => e.rules.every((r) => r.status === "to_verify"))).toBe(true);
+    setMockHome({ country: "AE" });
+    expect(mockResidency().home_cell).toBe("me-central-1");
+  });
+  it("falls back to the country name when the entity list has no name", async () => {
     setApiMode("http");
-    const me = mockMe();
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (url: string) => {
-        const path = new URL(url, "http://x").pathname.replace(/^\/api\/v1/, "");
-        if (path === "/me") return json(me);
-        if (path === "/workspace") return json(tenantFixture());
-        if (path === "/workspace/residency") return json({ title: "Server error", status: 500, detail: "Boom" }, 500);
-        return json({ title: "Not found", status: 404, detail: "Not found" }, 404);
-      }),
-    );
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      const path = new URL(url, "http://x").pathname.replace(/^\/api\/v1/, "");
+      if (path === "/workspace/residency") return json({ home_cell: "in-west-1", entities: [{ entity_id: "3f2c8c1e-0000-4000-8000-000000000001", country: "DE", suggested_cells: ["eu-central-1"], matches_suggestion: false, rules: [] }] });
+      if (path === "/workspace") return json(tenantFixture());
+      return json(path === "/me" ? mockMe() : { title: "Not found", status: 404, detail: "Not found" }, path === "/me" ? 200 : 404);
+    }));
     render(
       <Providers>
         <ResidencyCard />
       </Providers>,
     );
-    await waitFor(() => expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy(), { timeout: 5000 });
+    expect(await screen.findByRole("region", { name: "Legal entity in Germany" })).toBeTruthy();
+  });
+  it("a 403 names the missing permission in the error panel", async () => {
+    setApiMode("http");
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      const path = new URL(url, "http://x").pathname.replace(/^\/api\/v1/, "");
+      if (path === "/workspace/residency") return json({ title: "Forbidden", status: 403, detail: "You can't see this.", details: { code: "permission_denied" } }, 403);
+      if (path === "/workspace") return json(tenantFixture());
+      return json(path === "/me" ? mockMe() : { title: "Not found", status: 404, detail: "Not found" }, path === "/me" ? 200 : 404);
+    }));
+    render(
+      <Providers>
+        <ResidencyCard />
+      </Providers>,
+    );
+    expect(await screen.findByRole("alert", {}, { timeout: 5000 })).toBeTruthy();
   });
   it("shows the empty state when there are no entities", async () => {
     setApiMode("http");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (url: string) => {
-        const path = new URL(url, "http://x").pathname.replace(/^\/api\/v1/, "");
-        if (path === "/workspace/residency") return json({ home_cell: "in-west-1", entities: [] });
-        if (path === "/workspace") return json(tenantFixture());
-        return json(mockMe());
-      }),
-    );
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      const path = new URL(url, "http://x").pathname.replace(/^\/api\/v1/, "");
+      if (path === "/workspace/residency") return json({ home_cell: "in-west-1", entities: [] });
+      if (path === "/workspace") return json(tenantFixture());
+      return json(path === "/me" ? mockMe() : { title: "Not found", status: 404, detail: "Not found" }, path === "/me" ? 200 : 404);
+    }));
     render(
       <Providers>
         <ResidencyCard />
       </Providers>,
     );
     expect(await screen.findByText("No legal entities yet.")).toBeTruthy();
-    expect(residencyKeys.detail()).toBeTruthy();
-    expect(mockResidency().entities.length).toBe(2);
   });
 });

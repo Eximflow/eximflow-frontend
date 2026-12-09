@@ -5,7 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api/core/typed";
 import { defineMockOp, opKey } from "@/lib/api/core/ops";
 import { byMode } from "@/lib/api/setup/adapter";
-import { fixtureId, respond } from "@/lib/api/setup/mock-kit";
+import { mockHome, respond } from "@/lib/api/setup/mock-kit";
+import { ENTITY_HK, ENTITY_IN } from "@/lib/api/entities/fixtures";
 import type { Schema } from "@/lib/api/core/typed";
 
 export type WorkspaceResidency = Schema<"WorkspaceResidencyRead">;
@@ -23,73 +24,41 @@ export function isDefaultBasis(basis: string): boolean {
   return basis === DEFAULT_RETENTION_BASIS;
 }
 
-/** Rule codes read "EU:ACCOUNTING_VOUCHERS:DE": show the readable middle ("Accounting vouchers") and the member state. */
-export function basisLabel(basis: string): string {
-  const parts = basis.split(":");
-  const name = (parts[1] ?? parts[0] ?? basis).toLowerCase().replace(/_/g, " ");
-  const pretty = name.charAt(0).toUpperCase() + name.slice(1);
-  return parts[2] ? `${pretty} (${parts[2]})` : pretty;
-}
-
-/** Entities whose workspace cell isn't one the pack suggests. */
-export function mismatchedEntities(r: WorkspaceResidency): EntityResidency[] {
-  return r.entities.filter((e) => !e.matches_suggestion);
-}
-
 export const residencyHttp = { get: (): Promise<WorkspaceResidency> => api.get("/workspace/residency") };
 
+/** The pack's suggested cell for each demo country (synthetic). */
+const CELL_FOR: Record<string, string> = { IN: "in-west-1", AE: "me-central-1", DE: "eu-central-1", HK: "me-central-1" };
+
+/** Demo entities and rules. Every rule is `to_verify`: this is demo wording, not legal text. */
 export function mockResidency(): WorkspaceResidency {
-  return {
-    home_cell: "in-west-1",
-    entities: [
-      {
-        entity_id: fixtureId(3, 31),
-        country: "IN",
-        suggested_cells: ["in-west-1", "ap-south-1"],
-        matches_suggestion: true,
-        rules: [
-          {
-            code: "IN:BOOKS_OF_ACCOUNT",
-            summary: "Books of account may be kept electronically if a copy is accessible in India.",
-            legal_basis: "Companies (Accounts) Rules, 2014, rule 3",
-            records_in_country: true,
-            authorisation: null,
-            tenant_duty: "Keep a copy of your books of account reachable from India and tell the registrar if the server moves abroad.",
-            status: "verified",
-            sources: ["https://example.com/sources/in-books-of-account"],
-            verify: null,
-            current: true,
-            effective_from: null,
-            effective_to: null,
-            member_state: null,
-          },
-        ],
-      },
-      {
-        entity_id: fixtureId(3, 32),
-        country: "DE",
-        suggested_cells: ["eu-central-1"],
-        matches_suggestion: false,
-        rules: [
-          {
-            code: "EU:ACCOUNTING_VOUCHERS:DE",
-            summary: "Accounting records may be stored in another EU state if they can be made available on request.",
-            legal_basis: "Abgabenordnung section 146",
-            records_in_country: false,
-            authorisation: "Notify the tax office when records are kept outside Germany.",
-            tenant_duty: "You decide where records are kept and answer the tax office's requests.",
-            status: "to_verify",
-            sources: ["https://example.com/sources/de-ao-146"],
-            verify: "Confirm the current wording with your tax adviser.",
-            current: true,
-            effective_from: null,
-            effective_to: null,
-            member_state: "DE",
-          },
-        ],
-      },
-    ],
+  const home_cell = CELL_FOR[mockHome().country] ?? "in-west-1";
+  const entity = (entity_id: string, country: string, code: string, source: string): EntityResidency => {
+    const suggested_cells = [CELL_FOR[country] ?? home_cell];
+    return {
+      entity_id,
+      country,
+      suggested_cells,
+      matches_suggestion: suggested_cells.includes(home_cell),
+      rules: [
+        {
+          code,
+          summary: "Demo rule: records may need to stay in the country or be available on request.",
+          legal_basis: "Demo text, not a legal citation",
+          records_in_country: true,
+          authorisation: null,
+          tenant_duty: "Demo text: you decide where records are kept and answer the authority's requests.",
+          status: "to_verify",
+          sources: [source],
+          verify: "Demo text: confirm with the official source before relying on it.",
+          current: true,
+          effective_from: null,
+          effective_to: null,
+          member_state: null,
+        },
+      ],
+    };
   };
+  return { home_cell, entities: [entity(ENTITY_IN, "IN", "IN:DEMO_RECORDS", "https://www.mca.gov.in/"), entity(ENTITY_HK, "HK", "HK:DEMO_RECORDS", "https://www.elegislation.gov.hk/")] };
 }
 
 export const residencyMock = { get: (): Promise<WorkspaceResidency> => respond(mockResidency()) };
@@ -100,7 +69,7 @@ export function registerResidencyMockOps(): void {
 }
 registerResidencyMockOps();
 
-/** Mock-mode deletion preview rows, same shape the API returns. */
+/** Mock-mode retention rows (same shape the API returns once a deletion is scheduled). */
 export function mockRetentionSummary(): RetentionSummaryItem[] {
   const end = (y: number) => `${new Date().getUTCFullYear() + y}-12-31`;
   return [

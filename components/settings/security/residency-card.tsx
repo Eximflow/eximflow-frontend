@@ -4,49 +4,55 @@
 import { regionLabel } from "@/lib/api/security";
 import { useWorkspaceResidency, type EntityResidency } from "@/lib/api/workspace/residency";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
-import { Button, Callout, Pill } from "@/components/ui";
-import { Panel, PanelHead, useSettingsT } from "../kit";
+import { useEntities } from "@/lib/api/entities/hooks";
+import { useLocale } from "@/lib/i18n/provider";
+import { Callout, Pill } from "@/components/ui";
+import { Panel, PanelHead, QueryGate, useSettingsT } from "../kit";
 
 export function ResidencyCard() {
   const { t } = useSettingsT();
   const q = useWorkspaceResidency();
   const ws = useWorkspace();
+  const entities = useEntities();
+  const names = new Map((entities.data?.items ?? []).map((e) => [e.id, e.legal_name]));
   const home = q.data?.home_cell ?? ws.data?.home_cell;
   return (
     <Panel as="section" aria-labelledby="residency-h">
       <PanelHead title={<span id="residency-h">{t("residency.title")}</span>} meta={home ? t("residency.meta", { region: regionLabel(home) }) : t("residency.metaNone")} />
-      {q.error ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 text-[13px] text-ink-3">
-          <span>{t("residency.error")}</span>
-          <Button size="sm" variant="secondary" onClick={() => q.refetch()}>
-            {t("residency.retry")}
-          </Button>
-        </div>
-      ) : q.isPending ? (
-        <div className="skeleton m-4 h-20 rounded-control" aria-busy="true" />
-      ) : (
-        (() =>
+      <QueryGate query={q} fields={3}>
+        {() =>
           q.data!.entities.length === 0 ? (
             <p className="m-0 p-4 text-[13px] text-ink-3">{t("residency.empty")}</p>
           ) : (
             <div className="flex min-w-0 flex-col divide-y divide-hairline">
               {q.data!.entities.map((e) => (
-                <Entity key={e.entity_id} entity={e} home={q.data!.home_cell} />
+                <Entity key={e.entity_id} entity={e} home={q.data!.home_cell} name={names.get(e.entity_id)} />
               ))}
             </div>
-          ))()
-      )}
+          )
+        }
+      </QueryGate>
     </Panel>
   );
 }
 
-function Entity({ entity, home }: { entity: EntityResidency; home: string }) {
+function countryName(code: string, locale: string): string {
+  try {
+    return new Intl.DisplayNames([locale], { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+function Entity({ entity, home, name }: { entity: EntityResidency; home: string; name?: string }) {
   const { t } = useSettingsT();
+  const locale = useLocale();
+  const label = name ?? t("residency.entity", { country: countryName(entity.country, locale) });
   const regions = entity.suggested_cells.map(regionLabel).join(", ");
   return (
-    <section className="flex min-w-0 flex-col gap-3 p-4" aria-label={t("residency.entity", { country: entity.country })}>
+    <section className="flex min-w-0 flex-col gap-3 p-4" aria-label={label}>
       <div className="min-w-0">
-        <div className="text-[13.5px] font-medium text-ink">{t("residency.entity", { country: entity.country })}</div>
+        <div className="text-[13.5px] font-medium text-ink">{label}</div>
         <div className="text-[12.5px] text-ink-3">{entity.suggested_cells.length ? t("residency.suggested", { regions }) : t("residency.noSuggestion")}</div>
       </div>
       {!entity.matches_suggestion && <Callout tone="warn">{t("residency.mismatch", { region: regionLabel(home), regions })}</Callout>}
