@@ -30,6 +30,13 @@ You build ONE GitHub issue (written to `docs/agents/TICKET_STANDARD.md`). The is
 - Add the Playwright spec your ticket names and run it through the cloud gate (`scripts/agents/cloud-gate.sh "<vitest paths>" "<spec>"`), never locally (one Playwright run at a time on this machine).
 - Synthetic data only. Relative times (`fromNow`) in fixtures; never a fixed "now" against relative fixtures.
 
+## What CI runs (#270)
+
+- **Pull request:** typecheck, lint (cached), wording/strings/catalogues/api:check, the unit tests vitest links to your change (`--changed`) plus the tests that read files from disk, and only the e2e specs your change reaches (`scripts/ci/select-e2e.mjs`: changed specs, specs visiting the routes your files reach, the matching `routes.spec.ts` rows), desktop only unless your diff is responsive (breakpoint classes, media queries, viewport/phone code). The `changes` job's log says what was picked and why. No real-backend smoke. Docs-only PRs skip the tests.
+- **Everything runs** when a shared file changes (`components/ui`, `components/shell`, `lib/api/core`, Playwright/Next/TS config, lockfile, `ci.yml`), and on every push to dev/main, the merge queue and the nightly run: all specs, desktop + phone, smoke. Shell-wide or i18n-plumbing changes add the sweeps (all of `routes.spec`, global, shell, f0-core, i18n-*).
+- **Label `ci:full`** on a PR runs the full suite there (adding it re-runs the latest CI run). Use it for risky cross-cutting changes before merge.
+- The cloud gate (`scripts/agents/cloud-gate.sh`) is unchanged: it runs exactly the specs you name.
+
 ## Gate before your final commit
 
 ```
