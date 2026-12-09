@@ -763,9 +763,10 @@
       "critical_errors": "{count, plural, one {# erreur critique parmi les derniers éléments} other {# erreurs critiques parmi les derniers éléments}}",
       "golden_not_run": "Jeu de référence pas encore exécuté (il faut {need} %)",
       "golden": "Jeu de référence {actual} % < {need} %",
-      "max_auto_per_day": "La limite quotidienne {actual} dépasse le {need} de la porte",
-      "no_gate": "Cette action n'a pas de porte",
-      "level": "Ce niveau ne peut pas être défini avant d'avoir gagné le précédent"
+      "max_auto_per_day": "La limite quotidienne {actual} dépasse les {need} autorisés",
+      "no_gate": "Cette action n'a pas de seuil",
+      "level_after_ask_if_unsure": "Ce niveau ne peut être défini qu'après avoir gagné « Demander en cas de doute »",
+      "level_above": "Ce niveau est supérieur à ce que le seuil permet"
     }
   },
   "memory": {

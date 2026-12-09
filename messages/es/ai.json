@@ -763,9 +763,10 @@
       "critical_errors": "{count, plural, one {# error crítico entre los últimos elementos} other {# errores críticos entre los últimos elementos}}",
       "golden_not_run": "Conjunto de referencia aún sin ejecutar (requiere {need}%)",
       "golden": "Conjunto de referencia {actual}% < {need}%",
-      "max_auto_per_day": "El límite diario {actual} supera el {need} de la puerta",
-      "no_gate": "Esta acción no tiene puerta",
-      "level": "Este nivel no se puede fijar hasta ganar el anterior"
+      "max_auto_per_day": "El límite diario {actual} supera el {need} permitido",
+      "no_gate": "Esta acción no tiene umbral",
+      "level_after_ask_if_unsure": "Este nivel solo se puede fijar después de ganar «Preguntar si hay dudas»",
+      "level_above": "Este nivel es superior al que permite el umbral"
     }
   },
   "memory": {
