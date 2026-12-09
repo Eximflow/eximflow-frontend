@@ -217,6 +217,64 @@ export function grantablePermissions(catalogue: readonly { key: Permission; assi
   return new Set(catalogue.filter((p) => p.assignable && mine.has(p.key) && p.key !== ALWAYS_GRANTED).map((p) => p.key));
 }
 
+/** Backend `RESOURCE_CLASSES` (app/core/access_policy.py): the field classes each resource carries. */
+export const RESOURCE_CLASSES: Readonly<Record<SensitiveResource, readonly FieldClass[]>> = {
+  quotation: ["cost", "margin", "supplier"],
+  sales_order: ["cost", "margin", "supplier"],
+  purchase_order: ["cost", "supplier"],
+  cost_sheet: ["cost", "margin"],
+  freight: ["cost"],
+  customs_job: ["cost"],
+  document: ["cost", "supplier", "bank"],
+  approval: ["cost"],
+  bank_account: ["bank"],
+  vendor_bill: ["cost", "supplier"],
+  outgoing_payment: ["cost", "supplier"],
+  stock: ["cost", "supplier"],
+  sample: ["cost"],
+  product_supplier: ["cost", "supplier"],
+};
+
+/**
+ * Backend `base_hidden(permissions)` (ADR 0145 §2): cost, margin and supplier without `finance:read` or
+ * `trade:write`; full bank numbers on bank accounts without `bank:reveal`; bank fields on documents without
+ * `finance:read`.
+ */
+export function baseHidden(perms: Iterable<Permission>): HiddenField[] {
+  const s = new Set(perms);
+  const out: HiddenField[] = [];
+  if (!s.has("finance:read") && !s.has("trade:write")) out.push(...(["cost", "margin", "supplier"] as const).map((c) => ({ field_class: c, resource: null })));
+  if (!s.has("bank:reveal")) out.push({ field_class: "bank", resource: "bank_account" });
+  if (!s.has("finance:read")) out.push({ field_class: "bank", resource: "document" });
+  return normaliseHidden(out);
+}
+
+/** Everything `rules` hides: a class-wide rule, or every resource carrying the class. */
+function coversRule(rules: readonly HiddenField[], h: HiddenField): boolean {
+  if (h.resource != null) return hides(rules, h.field_class, h.resource);
+  if (hides(rules, h.field_class)) return true;
+  return (Object.keys(RESOURCE_CLASSES) as SensitiveResource[]).filter((r) => RESOURCE_CLASSES[r].includes(h.field_class)).every((r) => hides(rules, h.field_class, r));
+}
+
+/**
+ * Backend `is_within`: the role grants no permission the caller lacks and hides at least what the caller
+ * can't see (`callerHidden`: the caller's explicit rules plus `baseHidden` of their permissions).
+ */
+export function roleWithin(role: Pick<RoleInfo, "permissions" | "hidden_fields">, callerPermissions: Iterable<Permission>, callerHidden: readonly HiddenField[]): boolean {
+  const perms = permissionKeys(role);
+  if (!permissionsWithin(perms, callerPermissions)) return false;
+  const effective = normaliseHidden([...(role.hidden_fields ?? []), ...baseHidden(perms)]);
+  return callerHidden.every((h) => coversRule(effective, h));
+}
+
+/** What the caller can't see: their explicit rules (`/me` `hidden_fields`) plus what their permissions hide. */
+export function callerHiddenFields(meHidden: readonly HiddenField[] | null | undefined, callerPermissions: Iterable<Permission>): HiddenField[] {
+  return normaliseHidden([...(meHidden ?? []), ...baseHidden(callerPermissions)]);
+}
+
+export const ROLE_NAME_MAX = 80;
+export const ROLE_DESCRIPTION_MAX = 500;
+
 /** The members count a 409 `has_dependents` on archive names, if any (`dependents.members` or a list of `{count}`). */
 export function dependentMembers(details: Record<string, unknown> | null | undefined): number | null {
   const d = details?.dependents;

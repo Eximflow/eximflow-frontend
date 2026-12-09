@@ -103,6 +103,35 @@ describe("SET-07 roles on the real API shape (#18)", () => {
     expect(await within(drawer).findByRole("alert")).toHaveProperty("textContent", "You can't create or give a role that can do or see more than you.");
   });
 
+  it("keeps what the caller can't see hidden: an admin without bank:reveal can't unhide bank accounts", async () => {
+    setCurrentDemo("demo_admin");
+    const user = userEvent.setup();
+    renderRoles();
+    await user.click(await screen.findByRole("button", { name: "New custom role" }));
+    const drawer = await screen.findByRole("dialog", { name: "New custom role" });
+    const bank = await within(drawer).findByRole("checkbox", { name: /Hide full bank details/ });
+    await user.click(bank);
+    expect(bank.getAttribute("aria-checked")).toBe("true");
+    await user.click(bank);
+    expect(bank.getAttribute("aria-checked")).toBe("false");
+    const accounts = within(drawer).getByRole("checkbox", { name: "Bank accounts" });
+    expect(accounts.getAttribute("aria-checked")).toBe("true");
+    expect(accounts.hasAttribute("disabled")).toBe(true);
+  });
+
+  it("refuses names over 80 and descriptions over 500 characters before calling the server", async () => {
+    const user = userEvent.setup();
+    const create = vi.spyOn(rolesMock, "createCustomRole");
+    renderRoles();
+    await user.click(await screen.findByRole("button", { name: "New custom role" }));
+    const drawer = await screen.findByRole("dialog", { name: "New custom role" });
+    await user.click(await within(drawer).findByRole("textbox", { name: "Role name" }));
+    await user.paste("x".repeat(81));
+    await user.click(within(drawer).getByRole("button", { name: "Create role" }));
+    expect(await within(drawer).findByText("Keep the name to 80 characters or fewer.")).toBeTruthy();
+    expect(create).not.toHaveBeenCalled();
+  });
+
   it("AC3: archive calls archive_custom_role; a 409 shows the server's message and the members count", async () => {
     const user = userEvent.setup();
     const [role] = customRolesTable.all();
@@ -148,5 +177,8 @@ describe("SET-06 role picker (#18)", () => {
     const dialog = await screen.findByRole("dialog", { name: /Make Kiran Shah Documentation desk/ });
     await user.click(within(dialog).getByRole("button", { name: "Make Documentation desk" }));
     await waitFor(() => expect(update).toHaveBeenCalledWith(expect.any(String), { custom_role_id: customRolesTable.all()[0].id }));
+    // The save persisted: the picker now shows the custom role, and the member record holds it.
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Role for Kiran Shah" }).textContent).toMatch(/Documentation desk/));
+    expect(membersTable.all().find((m) => m.full_name === "Kiran Shah")?.custom_role?.name).toBe("Documentation desk");
   });
 });

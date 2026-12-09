@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { initials, matchesMember, parseInviteList, roleChangeRefusal, removalRefusal, shownInvitationStatus, type Invitation, type Member } from "@/lib/api/members";
 import { useInvitations, useInvite, useMembers, useRemoveMember, useRevokeInvitation, useUpdateMember } from "@/lib/api/members/hooks";
-import { assignableRoles, permissionDiff, permissionKeys, permissionsFor, permissionsWithin, splitRoles, ROLE_ORDER, type Role, type Permission } from "@/lib/api/roles/logic";
+import { assignableRoles, callerHiddenFields, permissionDiff, permissionKeys, permissionsFor, roleWithin, splitRoles, ROLE_ORDER, type Role, type Permission } from "@/lib/api/roles/logic";
 import type { CustomRole } from "@/lib/api/roles";
 import { useRoles } from "@/lib/api/roles/hooks";
 import { effectiveLimit } from "@/lib/api/approval-limits";
@@ -109,7 +109,9 @@ function MembersTable({ canManage }: { canManage: boolean }) {
   const roles = useRoles();
   const { permissions: myPermissions } = usePermissions();
   const customRoles = useMemo(() => splitRoles(roles.data ?? []).custom, [roles.data]);
-  const customOptions = options.length ? customRoles.filter((r) => permissionsWithin(permissionKeys(r), myPermissions)) : [];
+  const myHidden = useMemo(() => callerHiddenFields(me.data?.hidden_fields, myPermissions), [me.data?.hidden_fields, myPermissions]);
+  // Backend `is_within`: no permission the actor lacks, and hides at least what the actor can't see.
+  const customOptions = options.length ? customRoles.filter((r) => roleWithin(r, myPermissions, myHidden)) : [];
   const pickerValue = (m: Member) => (m.custom_role ? `custom:${m.custom_role.id}` : m.role);
   const roleLabel = (m: Member) => m.custom_role?.name ?? role.name(m.role);
   const permsOf = (m: Member): Iterable<Permission> => {

@@ -3,7 +3,7 @@
 // SET-07 Roles and permissions: one `list_roles` call; fixed roles read-only, custom roles (ADR 0145) editable.
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ALWAYS_GRANTED, PERMISSION_GROUPS, dependentMembers, grantablePermissions, hides, normaliseHidden, permissionKeys, permissionsWithin, splitRoles, withCallerHidden, type Permission, type Role } from "@/lib/api/roles/logic";
+import { ALWAYS_GRANTED, PERMISSION_GROUPS, ROLE_DESCRIPTION_MAX, ROLE_NAME_MAX, callerHiddenFields, roleWithin, dependentMembers, grantablePermissions, hides, permissionKeys, splitRoles, withCallerHidden, type Permission, type Role } from "@/lib/api/roles/logic";
 import type { AccessCatalogue, CustomRole, FieldClass, HiddenField, RoleInfo, SensitiveResource } from "@/lib/api/roles";
 import { useAccessCatalogue, useArchiveCustomRole, useCreateCustomRole, useRoles, useUpdateCustomRole } from "@/lib/api/roles/hooks";
 import { ApiError } from "@/lib/api/core/errors";
@@ -54,7 +54,10 @@ export function RolesScreen() {
   const [archiving, setArchiving] = useState<CustomRole | null>(null);
   const [archiveError, setArchiveError] = useState<{ message: string; members: number | null } | null>(null);
   const { fixed, custom } = useMemo(() => splitRoles(q.data ?? []), [q.data]);
-  const editable = (r: CustomRole) => canManage && permissionsWithin(permissionKeys(r), mine);
+  const me = useMe();
+  const callerHidden = useMemo(() => callerHiddenFields(me.data?.hidden_fields, mine), [me.data?.hidden_fields, mine]);
+  // Backend `is_within`: no permission the caller lacks, and hides at least what the caller can't see.
+  const editable = (r: CustomRole) => canManage && roleWithin(r, mine, callerHidden);
   const closeArchive = () => {
     setArchiving(null);
     setArchiveError(null);
@@ -278,8 +281,8 @@ function CustomRoleForm({ role: existing, fixed, catalogue, onDone }: { role: Cu
   const update = useUpdateCustomRole();
   const errorText = useErrorText();
   const grantable = useMemo(() => grantablePermissions(catalogue.permissions, mine), [catalogue.permissions, mine]);
-  // The caller's own hidden fields stay hidden on any role they make (no field they can't see).
-  const callerHidden = useMemo(() => normaliseHidden(me.data?.hidden_fields ?? []), [me.data?.hidden_fields]);
+  // What the caller can't see stays hidden on any role they make (explicit rules plus what their permissions hide).
+  const callerHidden = useMemo(() => callerHiddenFields(me.data?.hidden_fields, mine), [me.data?.hidden_fields, mine]);
   const starts = fixed.filter((r) => r.role && r.role !== "owner");
   const [start, setStart] = useState<string>(starts.some((r) => r.role === "sales") ? "sales" : (starts[0]?.role ?? ""));
   const startPermissions = (key: string) => permissionKeys(starts.find((r) => r.role === key) ?? { permissions: [] }).filter((p) => grantable.has(p));
@@ -297,9 +300,10 @@ function CustomRoleForm({ role: existing, fixed, catalogue, onDone }: { role: Cu
   const setHidden = (h: HiddenField, on: boolean) =>
     setV((x) => {
       const others = x.hidden.filter((y) => !(y.field_class === h.field_class && (y.resource ?? null) === (h.resource ?? null)));
-      return { ...x, hidden: normaliseHidden(on ? [...others, h] : others) };
+      return { ...x, hidden: withCallerHidden(on ? [...others, h] : others, callerHidden) };
     });
-  const nameError = tried && !v.name.trim() ? t("roles.errors.name") : null;
+  const nameError = !tried ? null : !v.name.trim() ? t("roles.errors.name") : v.name.trim().length > ROLE_NAME_MAX ? t("roles.errors.nameLong", { max: ROLE_NAME_MAX }) : null;
+  const descriptionError = tried && v.description.trim().length > ROLE_DESCRIPTION_MAX ? t("roles.errors.descriptionLong", { max: ROLE_DESCRIPTION_MAX }) : null;
 
   return (
     <form
@@ -308,7 +312,7 @@ function CustomRoleForm({ role: existing, fixed, catalogue, onDone }: { role: Cu
       onSubmit={async (e) => {
         e.preventDefault();
         setTried(true);
-        if (!v.name.trim()) return;
+        if (!v.name.trim() || v.name.trim().length > ROLE_NAME_MAX || v.description.trim().length > ROLE_DESCRIPTION_MAX) return;
         setError(null);
         const body = { name: v.name.trim(), description: v.description.trim() || null, permissions: [...new Set([ALWAYS_GRANTED, ...v.permissions])], hidden_fields: withCallerHidden(v.hidden, callerHidden) };
         try {
@@ -322,7 +326,7 @@ function CustomRoleForm({ role: existing, fixed, catalogue, onDone }: { role: Cu
       }}
     >
       <TextInput label={t("roles.fields.name")} value={v.name} onChange={(name) => setV((x) => ({ ...x, name }))} error={nameError} placeholder={t("roles.placeholders.name")} />
-      <Textarea label={t("roles.fields.description")} value={v.description} onChange={(description) => setV((x) => ({ ...x, description }))} rows={2} />
+      <Textarea label={t("roles.fields.description")} value={v.description} onChange={(description) => setV((x) => ({ ...x, description }))} rows={2} maxLength={ROLE_DESCRIPTION_MAX} error={descriptionError} />
       {!existing && starts.length > 0 && (
         <Select
           label={t("roles.fields.basedOn")}

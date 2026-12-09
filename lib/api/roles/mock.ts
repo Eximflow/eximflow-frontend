@@ -2,7 +2,7 @@ import { defineMockOp } from "@/lib/api/core/ops";
 import { membersTable } from "@/lib/api/members/mock";
 import { act, audit, checkIfMatch, checkIncludeArchived, fixtureId, invalidField, mockActor, mockTable, mockUuid, nowIso, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import type { AccessCatalogue, CustomRoleCreate, CustomRoleUpdate, FieldClass, HiddenField, RoleInfo, RolesApi, SensitiveResource } from "./api";
-import { ALL_PERMISSIONS, ALWAYS_GRANTED, PERMISSION_LABELS, ROLE_DESCRIPTIONS, ROLE_LABELS, ROLE_ORDER, hides, normaliseHidden, permissionsFor, type Permission } from "./logic";
+import { ALL_PERMISSIONS, ALWAYS_GRANTED, PERMISSION_LABELS, ROLE_DESCRIPTIONS, ROLE_LABELS, ROLE_ORDER, RESOURCE_CLASSES, hides, normaliseHidden, permissionsFor, type Permission } from "./logic";
 
 /** A stored custom role (backend `custom_roles`); reads go through `toRead`. */
 interface CustomRoleRow {
@@ -21,23 +21,23 @@ const CATALOGUE_PERMISSIONS = Object.keys(PERMISSION_LABELS).sort() as Permissio
 
 const FIELD_CLASS_LABELS: Record<FieldClass, string> = { cost: "Costs (what we pay suppliers)", margin: "Margins", supplier: "Supplier names", bank: "Full bank details" };
 
-/** Backend `RESOURCE_CLASSES` (app/core/access_policy.py). */
-const RESOURCES: readonly [SensitiveResource, string, FieldClass[]][] = [
-  ["quotation", "Quotations", ["cost", "margin", "supplier"]],
-  ["sales_order", "Sales orders", ["cost", "margin", "supplier"]],
-  ["purchase_order", "Purchase orders", ["cost", "supplier"]],
-  ["cost_sheet", "Cost sheets", ["cost", "margin"]],
-  ["freight", "Freight quotes and landed cost", ["cost"]],
-  ["customs_job", "Customs broker jobs", ["cost"]],
-  ["document", "Documents", ["cost", "supplier", "bank"]],
-  ["approval", "Approvals", ["cost"]],
-  ["bank_account", "Bank accounts", ["bank"]],
-  ["vendor_bill", "Supplier bills", ["cost", "supplier"]],
-  ["outgoing_payment", "Payments to suppliers", ["cost", "supplier"]],
-  ["stock", "Lots and goods receipts", ["cost", "supplier"]],
-  ["sample", "Sample requests", ["cost"]],
-  ["product_supplier", "Approved suppliers of products", ["cost", "supplier"]],
-];
+const RESOURCE_LABELS: Record<SensitiveResource, string> = {
+  quotation: "Quotations",
+  sales_order: "Sales orders",
+  purchase_order: "Purchase orders",
+  cost_sheet: "Cost sheets",
+  freight: "Freight quotes and landed cost",
+  customs_job: "Customs broker jobs",
+  document: "Documents",
+  approval: "Approvals",
+  bank_account: "Bank accounts",
+  vendor_bill: "Supplier bills",
+  outgoing_payment: "Payments to suppliers",
+  stock: "Lots and goods receipts",
+  sample: "Sample requests",
+  product_supplier: "Approved suppliers of products",
+};
+const RESOURCES = (Object.keys(RESOURCE_CLASSES) as SensitiveResource[]).map((k) => [k, RESOURCE_LABELS[k], [...RESOURCE_CLASSES[k]]] as const);
 
 function customFixtures(): CustomRoleRow[] {
   return [
@@ -87,7 +87,8 @@ function fixedRoles(): RoleInfo[] {
       kind: "fixed",
       label: ROLE_LABELS[role],
       description: ROLE_DESCRIPTIONS[role],
-      member_count: members.filter((m) => m.role === role && !m.custom_role).length,
+      // Backend `count_by_role`: every member whose fixed role this is, custom role or not.
+      member_count: members.filter((m) => m.role === role).length,
       permissions: ALL_PERMISSIONS.filter((p) => perms.has(p)).map((key) => ({ key, label: PERMISSION_LABELS[key] })),
       sees_full_bank_details: perms.has("bank:reveal"),
     };
@@ -128,7 +129,7 @@ export const rolesMock: RolesApi = {
     respond<AccessCatalogue>({
       permissions: CATALOGUE_PERMISSIONS.map((key) => ({ key, label: PERMISSION_LABELS[key], assignable: !OWNER_ONLY.includes(key) })),
       field_classes: (Object.keys(FIELD_CLASS_LABELS) as FieldClass[]).map((key) => ({ key, label: FIELD_CLASS_LABELS[key] })),
-      resources: RESOURCES.map(([key, label, field_classes]) => ({ key, label, field_classes })),
+      resources: RESOURCES.map(([key, label, field_classes]) => ({ key, label, field_classes: [...field_classes] })),
     }),
   createCustomRole: (body) =>
     act(() => {

@@ -601,7 +601,9 @@
       "bank": "Full bank numbers stay masked."
     },
     "errors": {
-      "name": "Give the role a name."
+      "name": "Give the role a name.",
+      "nameLong": "Keep the name to {max} characters or fewer.",
+      "descriptionLong": "Keep the description to {max} characters or fewer."
     },
     "archiveTitle": "Archive {name}?",
     "archiveConfirm": "Archive role",

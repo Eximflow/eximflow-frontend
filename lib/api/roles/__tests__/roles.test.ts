@@ -2,11 +2,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { etagOf, setApiMode } from "@/lib/api/core";
-import { membersTable } from "@/lib/api/members/mock";
+import { membersMock, membersTable } from "@/lib/api/members/mock";
 import { resetSetupMocks, setMockActor } from "@/lib/api/setup/mock-kit";
 import { fails } from "@/lib/api/setup/__tests__/helpers";
 import {
   ALL_PERMISSIONS,
+  baseHidden,
+  callerHiddenFields,
+  roleWithin,
   PERMISSION_GROUPS,
   canSeeCosts,
   dependentMembers,
@@ -75,6 +78,22 @@ describe("custom role logic", () => {
   });
 });
 
+describe("is_within (permissions and hidden fields)", () => {
+  const role = (permissions: string[], hidden_fields: { field_class: "cost" | "margin" | "supplier" | "bank"; resource: null | "bank_account" | "quotation" }[] = []) =>
+    ({ permissions: permissions.map((key) => ({ key, label: key })), hidden_fields }) as Parameters<typeof roleWithin>[0];
+  it("hides at least what the caller can't see", () => {
+    expect(baseHidden(["tenant:read", "finance:read"])).toEqual([{ field_class: "bank", resource: "bank_account" }]);
+    const admin = callerHiddenFields([], ["tenant:read", "finance:read", "trade:write"]);
+    // Without bank:reveal the role hides bank accounts by itself.
+    expect(roleWithin(role(["tenant:read", "trade:read"]), ["tenant:read", "finance:read", "trade:read"], admin)).toBe(true);
+    const sales = callerHiddenFields([{ field_class: "cost", resource: null }], ["tenant:read", "trade:write", "finance:read"]);
+    expect(roleWithin(role(["tenant:read", "trade:write"]), ["tenant:read", "trade:write"], sales)).toBe(false);
+    expect(roleWithin(role(["tenant:read", "trade:write"], [{ field_class: "cost", resource: null }]), ["tenant:read", "trade:write"], sales)).toBe(true);
+    expect(roleWithin(role(["tenant:read", "trade:write"], [{ field_class: "cost", resource: "quotation" }]), ["tenant:read", "trade:write"], sales)).toBe(false);
+    expect(roleWithin(role(["tenant:read", "bank:reveal"]), ["tenant:read"], [])).toBe(false);
+  });
+});
+
 describe("roles mock adapter", () => {
   it("lists fixed roles with member counts and custom roles with `kind`", async () => {
     const roles = await m.list();
@@ -111,6 +130,20 @@ describe("roles mock adapter", () => {
     expect(err.status).toBe(409);
     expect(err.code).toBe("has_dependents");
     expect(dependentMembers(err.problem.details as Record<string, unknown>)).toBe(1);
+  });
+  it("counts custom-role holders under their fixed role too (count_by_role)", async () => {
+    const before = (await m.list()).find((r) => r.role === "operations")!.member_count;
+    const [r] = splitRoles(await m.list()).custom;
+    const member = membersTable.all().find((x) => x.role === "operations")!;
+    await membersMock.update(member.membership_id, { custom_role_id: r.id });
+    const after = await m.list();
+    expect(after.find((x) => x.role === "operations")!.member_count).toBe(before);
+    expect(after.find((x) => x.id === r.id)!.member_count).toBe(1);
+    expect(membersTable.find(member.membership_id).custom_role).toEqual({ id: r.id, name: r.label });
+    await membersMock.update(member.membership_id, { custom_role_id: null });
+    expect(membersTable.find(member.membership_id).custom_role).toBeNull();
+    const owner = membersTable.all().find((x) => x.role === "owner")!;
+    expect((await fails(membersMock.update(owner.membership_id, { custom_role_id: r.id }))).code).toBe("owner_fixed_role");
   });
   it("serves the access catalogue with owner-only permissions not assignable", async () => {
     const c = await m.catalogue();
