@@ -250,15 +250,29 @@ describe("saved report views", () => {
   it("stores the state under short keys and reads it back", () => {
     const state: ReportViewState = { ...defaultViewState(ob), filters: { delayed: true, status: ["confirmed"] }, group_by: "buyer", sort: "-balance_value_base", columns: ["order", "buyer"], show: "chart" };
     const body = viewStateToSavedView(state);
-    expect(body.filters).toMatchObject({ rf: { delayed: true, status: ["confirmed"] }, s: "-balance_value_base", cols: ["order", "buyer"], show: "chart" });
-    const view = savedViewToReportView(sv(body.filters, body.group_by), ob);
+    expect(body.filters).toEqual({ rf: { delayed: true, status: ["confirmed"] } });
+    expect(body).toMatchObject({ sort: "-balance_value_base", columns: ["order", "buyer"], display: { show: "chart" } });
+    const view = savedViewToReportView({ ...sv(body.filters, body.group_by), sort: body.sort, columns: body.columns, display: body.display }, ob);
     expect(view).toMatchObject({ id: "v1", report_key: "order-book", version: 3 });
     expect(isViewDirty(view.state, state)).toBe(false);
     expect(reportViewPage("order-book")).toBe("report:order-book");
   });
 
+  it("names the page by the backend key", () => {
+    expect(reportViewPage("ageing")).toBe("report:receivables-ageing");
+    expect(reportViewPage("realisation")).toBe("report:realisation-pending");
+    expect(reportViewPage("incentives")).toBe("report:incentives-pending");
+  });
+
+  it("ignores a chart measure that isn't in the returned columns", () => {
+    const display = { show: "both", chart: { kind: "bar", measure: "unit_cost", dimension: "buyer" } };
+    const row = { ...sv({}), display } as SavedView;
+    expect(savedViewToReportView(row, ob, ["order", "buyer"]).state.chart).toEqual(defaultViewState(ob).chart);
+    expect(savedViewToReportView(row, ob, ["order", "unit_cost"]).state.chart).toMatchObject({ measure: "unit_cost" });
+  });
+
   it("tolerates views saved by older versions", () => {
-    const view = savedViewToReportView(sv({ rf: { status: ["bogus"] }, cols: ["gone"], show: "weird" } as never, "not-a-group"), ob);
+    const view = savedViewToReportView({ ...sv({ rf: { status: ["bogus"] }, } as never, "not-a-group"), columns: ["gone"], display: { show: "weird" } }, ob);
     expect(view.state.filters).toEqual({});
     expect(view.state.columns).toBeNull();
     expect(view.state.show).toBe("both");
