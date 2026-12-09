@@ -54,6 +54,11 @@ export function OverlaysSection() {
           <DialogBody className="flex flex-col gap-4">
             <TextInput label="Legal name" value={name} onChange={setName} required />
             <TextInput label="Website" value="" onChange={() => {}} optional placeholder="rheinfeld.example" />
+            <div>
+              <Button variant="secondary" onClick={() => toast("VAT number looks valid", { tone: "info" })}>
+                Check VAT number
+              </Button>
+            </div>
           </DialogBody>
         </Dialog>
         <ConfirmDialog

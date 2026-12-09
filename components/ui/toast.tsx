@@ -1,10 +1,12 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useUiT } from "./i18n";
 import { IconAlert, IconCheck, IconClose, IconInfo } from "./icons";
 import m from "./motion.module.css";
+import { useTopModal } from "./top-layer";
 
 export type ToastTone = "ok" | "block" | "info" | "warn";
 
@@ -184,14 +186,47 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     return id;
   }, []);
 
+  const top = useTopModal();
+  const regionRef = useRef<HTMLDivElement>(null);
+  // While a modal dialog is open the region lives inside it as a popover: top-layer popovers stack above the dialog's
+  // backdrop, and a dialog's descendants are not inert.
+  useLayoutEffect(() => {
+    const el = regionRef.current;
+    if (!top || !el) return;
+    try {
+      el.showPopover?.();
+    } catch {
+      /* no popover API (jsdom, old browsers): the region still renders inside the dialog */
+    }
+    return () => {
+      try {
+        if (el.isConnected) el.hidePopover?.();
+      } catch {
+        /* already hidden */
+      }
+    };
+  }, [top]);
+
+  const region = (
+    <div
+      ref={regionRef}
+      aria-live="polite"
+      popover={top ? "manual" : undefined}
+      className={cn(
+        "pointer-events-none fixed inset-x-0 bottom-[max(calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom)),calc(var(--toast-lift,0px)+0.75rem))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-[calc(var(--toast-lift,0px)+1.5rem)] md:items-end md:px-6",
+        top && "m-0 h-auto w-auto overflow-visible border-0 bg-transparent p-0 top-auto",
+      )}
+    >
+      {toasts.map((t) => (
+        <ToastView key={t.id} t={t} onDismiss={dismiss} />
+      ))}
+    </div>
+  );
+
   return (
     <ToastContext.Provider value={push}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[max(calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom)),calc(var(--toast-lift,0px)+0.75rem))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-[calc(var(--toast-lift,0px)+1.5rem)] md:items-end md:px-6">
-        {toasts.map((t) => (
-          <ToastView key={t.id} t={t} onDismiss={dismiss} />
-        ))}
-      </div>
+      {top ? createPortal(region, top) : region}
     </ToastContext.Provider>
   );
 }
