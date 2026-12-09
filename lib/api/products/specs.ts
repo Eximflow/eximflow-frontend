@@ -1,0 +1,44 @@
+/**
+ * Specification helpers (PRD-03e): grouping revisions per grade, what may change on which status, and the
+ * flat parameter lines of the versions in force that the certificate-of-analysis screens read.
+ */
+import type { ProductSpec, SpecParameter, SpecRevision } from "./types";
+
+/** A revision is editable (parameters, dates) only while it is a draft; active and superseded ones are frozen. */
+export const isDraftSpec = (s: Pick<SpecRevision, "status" | "archived_at">): boolean => s.status === "draft" && !s.archived_at;
+
+/** Grades in order of first appearance, each with its revisions newest first. */
+export function groupByGrade(revisions: readonly SpecRevision[]): { grade: string; revisions: SpecRevision[] }[] {
+  const groups = new Map<string, SpecRevision[]>();
+  for (const r of revisions) groups.set(r.grade, [...(groups.get(r.grade) ?? []), r]);
+  return [...groups].map(([grade, list]) => ({ grade, revisions: list.sort((a, b) => b.revision - a.revision) }));
+}
+
+/** The limit text for a parameter: its accepted answers, else nothing. */
+export function acceptedText(p: Pick<SpecParameter, "accepted_values">): string | null {
+  return p.accepted_values.length ? p.accepted_values.join(", ") : null;
+}
+
+/** The parameters of the revisions in force (status active, not archived), as flat lines. */
+export function activeSpecLines(revisions: readonly SpecRevision[]): ProductSpec[] {
+  let position = 0;
+  return revisions
+    .filter((r) => r.status === "active" && !r.archived_at)
+    .flatMap((r) =>
+      [...r.parameters]
+        .sort((a, b) => a.position - b.position)
+        .map<ProductSpec>((p) => ({
+          id: p.id,
+          product_id: r.product_id,
+          parameter: p.name,
+          method: p.method,
+          unit: p.unit,
+          min_value: p.kind === "numeric" ? p.min_value : null,
+          max_value: p.kind === "numeric" ? p.max_value : null,
+          text_limit: acceptedText(p),
+          position: ++position,
+          version: r.version,
+          updated_at: r.updated_at,
+        })),
+    );
+}

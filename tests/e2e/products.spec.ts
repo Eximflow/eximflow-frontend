@@ -246,18 +246,23 @@ test.describe("PRD-03 audit flows", () => {
     await expect(page.getByText("BR pack · version 1")).toBeVisible();
   });
 
-  test("specification dialog needs a limit, then adds the parameter", async ({ page }) => {
+  test("a new specification is a draft: add a parameter in the editor, see it under its grade", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto(`/products/${IPA}/specs`);
-    await page.getByRole("button", { name: "Add parameter" }).first().click();
-    const dialog = page.getByRole("dialog", { name: "Add parameter" });
-    await dialog.getByRole("textbox", { name: "Parameter" }).fill("Acidity");
-    await dialog.getByRole("button", { name: "Add parameter" }).click();
-    await expect(dialog).toBeVisible();
-    await dialog.getByRole("textbox", { name: "Maximum" }).fill("0.002");
-    await dialog.getByRole("button", { name: "Add parameter" }).click();
-    await expect(dialog).toBeHidden();
-    await expect(page.getByText("Acidity")).toBeVisible();
+    await expect(page.getByText("Revision 2").first()).toBeVisible();
+    await page.getByRole("button", { name: "New specification" }).click();
+    const create = page.getByRole("dialog", { name: "New specification" });
+    await create.getByRole("textbox", { name: "Grade" }).fill("Pharma");
+    await create.getByRole("button", { name: "Create draft" }).click();
+    const editor = page.getByRole("dialog", { name: /^Revision 1 · Pharma/ });
+    await editor.getByRole("button", { name: "Add parameter" }).click();
+    await editor.getByRole("textbox", { name: "Parameter" }).fill("Acidity");
+    await editor.getByRole("textbox", { name: "Maximum" }).fill("0.002");
+    await editor.getByRole("button", { name: "Save draft" }).click();
+    await expect(editor).toBeHidden();
+    const group = page.getByRole("group", { name: "Grade Pharma" });
+    await group.getByText("1 parameter").click();
+    await expect(group.getByText("Acidity")).toBeVisible();
   });
 
   test("a supplier picked from parties is approved, priced in the workspace currency", async ({ page }) => {
