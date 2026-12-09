@@ -84,7 +84,7 @@ export function WebhooksScreen() {
       ),
     },
     { id: "events", header: t("col.events"), value: (w) => w.event_types.length, width: 110, card: "meta", cell: (w) => <span className="text-ink-3">{t("values.eventCount", { count: w.event_types.length })}</span> },
-    { id: "acts_as", header: t("col.actsAs"), value: (w) => w.acts_as.label, width: 160, card: "meta", cell: (w) => <span className="text-ink-2">{w.acts_as.label || t("values.roleUnknown")}</span> },
+    { id: "acts_as", header: t("col.actsAs"), value: (w) => w.acts_as.label, width: 160, card: "subtitle", cell: (w) => <span className="text-ink-2">{w.acts_as.label || t("values.roleUnknown")}</span> },
     {
       id: "status",
       header: t("col.status"),
@@ -96,7 +96,7 @@ export function WebhooksScreen() {
         return <StatusLabel tone={stateTone(s)}>{tx(`state.${s}`)}</StatusLabel>;
       },
     },
-    { id: "last_success", header: t("col.lastSuccess"), value: (w) => w.last_success_at ?? "", width: 140, card: "meta", cell: (w) => <span className="text-ink-3" title={w.last_success_at ? formatDateTime(w.last_success_at) : undefined}>{w.last_success_at ? formatRelative(w.last_success_at) : t("values.never")}</span> },
+    { id: "last_success", header: t("col.lastSuccess"), value: (w) => w.last_success_at ?? "", width: 140, card: "subtitle", cell: (w) => <span className="text-ink-3" title={w.last_success_at ? formatDateTime(w.last_success_at) : undefined}>{w.last_success_at ? formatRelative(w.last_success_at) : t("values.never")}</span> },
     { id: "last_failure", header: t("col.lastFailure"), value: (w) => w.last_failure_at ?? "", width: 140, cell: (w) => <span className="text-ink-3" title={w.last_failure_at ? formatDateTime(w.last_failure_at) : undefined}>{w.last_failure_at ? formatRelative(w.last_failure_at) : t("values.never")}</span> },
   ];
 
