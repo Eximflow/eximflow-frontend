@@ -1741,5 +1741,46 @@
   },
   "language": {
     "machineTranslated": "Machine-translated — review in progress"
+  },
+  "signing": {
+    "title": "Signing certificate",
+    "help": "A PKCS#12 file (.p12 or .pfx) with this signatory's key and certificate. Documents finalised with \"Sign digitally\" are signed with it.",
+    "none": "No signing certificate",
+    "loading": "Loading the signing certificate…",
+    "subject": "Subject",
+    "issuer": "Issuer",
+    "validity": "Valid",
+    "validRange": "{from} to {to}",
+    "fingerprint": "SHA-256 fingerprint",
+    "serial": "Serial number",
+    "uploadedOn": "Uploaded {date}",
+    "valid": "Valid",
+    "expired": "Expired",
+    "file": "Certificate file",
+    "fileHint": "PKCS#12 (.p12 or .pfx)",
+    "chosen": "Chosen: {name}",
+    "password": "Certificate password",
+    "passwordHint": "Used once to open the file. EximFlow doesn't keep it.",
+    "upload": "Upload certificate",
+    "replace": "Replace certificate",
+    "remove": "Remove",
+    "removeLabel": "Remove {name}'s signing certificate",
+    "removeTitle": "Remove {name}'s signing certificate?",
+    "removeBody": "Documents are no longer signed with it. The certificate is archived, not deleted.",
+    "removeConfirm": "Remove certificate",
+    "removed": "Signing certificate removed",
+    "saved": "Signing certificate saved",
+    "readOnly": "Only people who manage settings can change signing certificates.",
+    "noAccess": "You don't have access to signing certificates.",
+    "saveFirst": "Save this signatory first, then add a signing certificate.",
+    "errors": {
+      "fileRequired": "Choose a .p12 or .pfx file.",
+      "fileType": "Choose a PKCS#12 file (.p12 or .pfx).",
+      "certificate_invalid": "Couldn't open this certificate - check the file and password",
+      "certificate_expired": "This certificate has expired. Upload one that is still valid.",
+      "not_signatory": "Only this signatory or an owner can sign as them.",
+      "sign_requires_final": "Only a finalised document can be signed.",
+      "no_certificate": "This signatory has no signing certificate."
+    }
   }
 }

@@ -1326,5 +1326,46 @@
       "footnote": "Nothing changes until you save. Template settings keep the source editor for wording the designer can't express."
     },
     "saveShort": "Save"
+  },
+  "signatures": {
+    "title": "Digital signatures",
+    "loading": "Checking the signatures…",
+    "empty": "No digital signatures in this file.",
+    "noAccess": "You don't have access to this document's signatures.",
+    "unknownSigner": "Unknown signer",
+    "wholeDocument": "Whole document",
+    "partOfDocument": "Part of the document",
+    "state": {
+      "ok": "Valid",
+      "warn": "Check",
+      "block": "Not valid"
+    },
+    "revocationNotChecked": "Revocation not checked",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Changed after signing",
+      "signature_invalid": "The signature doesn't match the file",
+      "not_whole_document": "Doesn't cover the whole document",
+      "illegal_modifications": "Changed after signing in a way that isn't allowed",
+      "certificate_not_valid_at_signing_time": "The certificate wasn't valid when this was signed",
+      "chain_not_verified": "Certificate chain not verified",
+      "revocation_not_checked": "Revocation not checked",
+      "signature_unreadable": "The signature can't be read"
+    },
+    "sign": {
+      "option": "Sign digitally as {name}",
+      "signatory": "Sign as",
+      "reason": "Reason",
+      "reasonPlaceholder": "e.g. Commercial invoice",
+      "hint": "The finalised PDF is signed with {name}'s certificate and becomes the next version.",
+      "done": "{title} finalised and signed"
+    },
+    "errors": {
+      "certificate_invalid": "Couldn't open this certificate - check the file and password",
+      "certificate_expired": "This signatory's certificate has expired.",
+      "not_signatory": "Only this signatory or an owner can sign as them.",
+      "sign_requires_final": "Only a finalised document can be signed.",
+      "no_certificate": "This signatory has no signing certificate."
+    }
   }
 }

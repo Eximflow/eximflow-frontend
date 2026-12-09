@@ -7,11 +7,13 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { isApiError } from "@/lib/api/core/errors";
-import { Button, Dialog, RefChip, Textarea } from "@/components/ui";
+import { Button, Checkbox, Dialog, RefChip, Select, Textarea, TextInput } from "@/components/ui";
 import { IconAlert, IconCheckCircle, IconLock } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import { useFinalizeDocument, useRecordBrief, useReviseDocument, type DocumentRead } from "@/lib/api/documents";
 import { validateRevisionReason, type Guard } from "@/lib/api/documents/logic";
+import { useFinalizeAndSign, useSignableSignatories } from "@/lib/api/signing";
+import { signingErrorCode } from "@/lib/api/signing/logic";
 import { guardText, useDocT, useErrorCopy } from "./shared";
 
 type Doc = Pick<DocumentRead, "id" | "version" | "shipment_id" | "sales_order_id" | "purchase_order_id" | "quotation_id" | "source" | "doc_number">;
@@ -27,17 +29,27 @@ export function FinalizeDialog({ doc, title, guard, onClose, onDone, onShowFindi
   const [error, setError] = useState<{ text: string; rules: string[] } | null>(null);
   const refused = guardText(t, guard);
   const linked = [shipment.data, order.data, po.data].filter(Boolean);
+  // Sign digitally (E08): offered only for a signatory this member may sign as, with a usable certificate.
+  const signable = useSignableSignatories({ enabled: !refused });
+  const finalizeSigned = useFinalizeAndSign(doc.id);
+  const [sign, setSign] = useState(false);
+  const [signatoryId, setSignatoryId] = useState<string | null>(null);
+  const [reason, setReason] = useState("");
+  const signer = signable.list.find((x) => x.signatory.id === signatoryId)?.signatory ?? signable.preferred;
+  const signing = sign && !!signer && !refused;
+  const pending = finalize.isPending || finalizeSigned.isPending;
 
   const run = async () => {
     setError(null);
     try {
-      const res = await finalize.mutateAsync();
-      toast(t("finalize.done", { title }), { tone: "ok", description: res.closed_approval_ids?.length ? t("finalize.closedApprovals", { count: res.closed_approval_ids.length }) : undefined });
+      const res = signing ? await finalizeSigned.mutateAsync({ signatory_id: signer.id, reason: reason.trim() || null }) : await finalize.mutateAsync();
+      toast(signing ? t("signatures.sign.done", { title }) : t("finalize.done", { title }), { tone: "ok", description: res.closed_approval_ids?.length ? t("finalize.closedApprovals", { count: res.closed_approval_ids.length }) : undefined });
       onDone?.();
       onClose();
     } catch (e) {
       const rules = isApiError(e) ? ((e.problem.details?.blocking_rules as string[] | undefined) ?? []) : [];
-      setError({ text: errorText(e), rules });
+      const code = signingErrorCode(e);
+      setError({ text: code ? t(`signatures.errors.${code}`) : errorText(e), rules });
     }
   };
 
@@ -46,15 +58,15 @@ export function FinalizeDialog({ doc, title, guard, onClose, onDone, onShowFindi
       open
       onClose={onClose}
       size="md"
-      dismissible={!finalize.isPending}
+      dismissible={!pending}
       title={t("finalize.title", { title })}
       description={t("finalize.description")}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={finalize.isPending}>
+          <Button variant="secondary" onClick={onClose} disabled={pending}>
             {t("finalize.keepDraft")}
           </Button>
-          <Button variant="primary" icon={<IconLock size={14} />} onClick={run} loading={finalize.isPending} disabled={!!refused}>
+          <Button variant="primary" icon={<IconLock size={14} />} onClick={run} loading={pending} disabled={!!refused}>
             {t("finalize.confirm", { number: doc.doc_number ?? title })}
           </Button>
         </>
@@ -90,6 +102,25 @@ export function FinalizeDialog({ doc, title, guard, onClose, onDone, onShowFindi
               </li>
             ))}
           </ul>
+        )}
+        {!refused && signer && (
+          <div className="flex flex-col gap-3 rounded-card border border-hairline bg-subtle px-3.5 py-3" data-testid="finalize-sign">
+            <Checkbox checked={sign} onChange={setSign} label={t("signatures.sign.option", { name: signer.name })} description={sign ? t("signatures.sign.hint", { name: signer.name }) : undefined} disabled={pending} />
+            {sign && (
+              <div className="grid gap-3 sm:grid-cols-2">
+                {signable.list.length > 1 && (
+                  <Select
+                    label={t("signatures.sign.signatory")}
+                    value={signer.id}
+                    onChange={(v) => setSignatoryId(v)}
+                    options={signable.list.map((x) => ({ value: x.signatory.id, label: `${x.signatory.name} (${x.signatory.designation})` }))}
+                    disabled={pending}
+                  />
+                )}
+                <TextInput label={t("signatures.sign.reason")} value={reason} onChange={setReason} placeholder={t("signatures.sign.reasonPlaceholder")} maxLength={200} optional disabled={pending} />
+              </div>
+            )}
+          </div>
         )}
         {linked.length > 0 && (
           <div className="flex flex-col gap-1.5">
