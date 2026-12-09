@@ -137,7 +137,8 @@
     "agency_required": "Indiquez la société d’inspection.",
     "date_future": "La date ne peut pas être dans le futur.",
     "lots_required": "Choisissez au moins un lot.",
-    "has_dependents": "D’autres enregistrements utilisent encore celui-ci."
+    "has_dependents": "D’autres enregistrements utilisent encore celui-ci.",
+    "supplier_not_invited": "Ce fournisseur n'a pas été invité à chiffrer."
   },
   "common": {
     "cancel": "Annuler",
@@ -622,7 +623,8 @@
       "sent": "Envoyée",
       "quoted": "Offres reçues",
       "awarded": "Attribuée",
-      "closed": "Clôturée"
+      "closed": "Clôturée",
+      "cancelled": "Annulée"
     },
     "emptyTitle": "Aucune demande de prix pour l’instant",
     "emptyBody": "Demandez un prix à plusieurs fournisseurs, comparez leurs offres et retenez-en une.",
@@ -650,6 +652,31 @@
     "quantityRequired": "Saisissez la quantité",
     "suppliersRequired": "Choisissez au moins un fournisseur",
     "send": "{count, plural, =0 {Envoyer la demande de prix} one {Envoyer à # fournisseur} other {Envoyer à # fournisseurs}}",
-    "created": "{ref} envoyée à {count, plural, one {# fournisseur} other {# fournisseurs}}"
+    "createdDraft": "{ref} enregistrée comme brouillon",
+    "saveDraft": "Enregistrer le brouillon",
+    "sendNow": "Envoyer maintenant",
+    "sendNowHint": "Le message de chaque fournisseur passe d'abord en approbation ; rien n'est envoyé par e-mail tant qu'il n'est pas approuvé.",
+    "sendAction": "Envoyer pour approbation",
+    "sentForApproval": "Envoyé pour approbation : {count, plural, one {# message} other {# messages}}",
+    "openApprovals": "Ouvrir les approbations",
+    "readOnly": "Vous pouvez consulter les demandes de prix, mais pas les modifier.",
+    "close": "Clôturer la demande",
+    "cancel": "Annuler la demande",
+    "closeTitle": "Clôturer {ref}",
+    "cancelTitle": "Annuler {ref}",
+    "reason": "Motif",
+    "reasonRequired": "Indiquez un motif",
+    "statusReason": "Motif : {reason}",
+    "awardTitle": "Attribuer à {supplier}",
+    "alsoCreatePo": "Créer aussi un brouillon de bon de commande",
+    "alsoCreatePoHint": "Prérempli à partir de l'offre retenue ; vous le relisez avant l'envoi au fournisseur.",
+    "poCreated": "Brouillon de bon de commande {ref} créé",
+    "poCreatedNoRef": "Brouillon de bon de commande créé",
+    "openPo": "Ouvrir le bon de commande",
+    "conflict": "Quelqu'un a modifié cette demande. Elle a été actualisée ; réessayez.",
+    "errors": {
+      "not_editable": "Cette demande ne peut pas être modifiée dans son état actuel. Elle a été actualisée.",
+      "rfq_not_draft": "Seule une demande en brouillon peut être modifiée ou envoyée. Elle a été actualisée."
+    }
   }
 }

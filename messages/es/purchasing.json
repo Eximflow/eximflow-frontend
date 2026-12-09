@@ -137,7 +137,8 @@
     "agency_required": "Indica la empresa de inspección.",
     "date_future": "La fecha no puede ser futura.",
     "lots_required": "Elige al menos un lote.",
-    "has_dependents": "Otros registros todavía usan este."
+    "has_dependents": "Otros registros todavía usan este.",
+    "supplier_not_invited": "Ese proveedor no fue invitado a cotizar."
   },
   "common": {
     "cancel": "Cancelar",
@@ -622,7 +623,8 @@
       "sent": "Enviada",
       "quoted": "Cotizaciones recibidas",
       "awarded": "Adjudicada",
-      "closed": "Cerrada"
+      "closed": "Cerrada",
+      "cancelled": "Cancelada"
     },
     "emptyTitle": "Aún no hay solicitudes de cotización",
     "emptyBody": "Pide precio a varios proveedores, compara sus cotizaciones y adjudica una.",
@@ -650,6 +652,31 @@
     "quantityRequired": "Introduce la cantidad",
     "suppliersRequired": "Elige al menos un proveedor",
     "send": "{count, plural, =0 {Enviar solicitud} one {Enviar a # proveedor} other {Enviar a # proveedores}}",
-    "created": "{ref} enviada a {count, plural, one {# proveedor} other {# proveedores}}"
+    "createdDraft": "{ref} guardada como borrador",
+    "saveDraft": "Guardar borrador",
+    "sendNow": "Enviar ahora",
+    "sendNowHint": "El mensaje de cada proveedor pasa primero por aprobación; no se envía nada por correo hasta que se apruebe.",
+    "sendAction": "Enviar a aprobación",
+    "sentForApproval": "Enviado a aprobación: {count, plural, one {# mensaje} other {# mensajes}}",
+    "openApprovals": "Abrir aprobaciones",
+    "readOnly": "Puede ver las solicitudes de cotización, pero no modificarlas.",
+    "close": "Cerrar solicitud",
+    "cancel": "Cancelar solicitud",
+    "closeTitle": "Cerrar {ref}",
+    "cancelTitle": "Cancelar {ref}",
+    "reason": "Motivo",
+    "reasonRequired": "Indique el motivo",
+    "statusReason": "Motivo: {reason}",
+    "awardTitle": "Adjudicar a {supplier}",
+    "alsoCreatePo": "Crear también un borrador de orden de compra",
+    "alsoCreatePoHint": "Se rellena con la oferta ganadora; la revisa antes de enviarla al proveedor.",
+    "poCreated": "Borrador de orden de compra {ref} creado",
+    "poCreatedNoRef": "Borrador de orden de compra creado",
+    "openPo": "Abrir orden de compra",
+    "conflict": "Alguien modificó esta solicitud. Se ha actualizado; inténtelo de nuevo.",
+    "errors": {
+      "not_editable": "Esta solicitud no se puede modificar en su estado actual. Se ha actualizado.",
+      "rfq_not_draft": "Solo se puede editar o enviar una solicitud en borrador. Se ha actualizado."
+    }
   }
 }
