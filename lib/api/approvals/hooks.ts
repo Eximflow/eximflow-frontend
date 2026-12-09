@@ -160,8 +160,10 @@ export function useUndoApproval() {
 /** "This was wrong" on something done automatically (AG1.3). */
 export function useReportWrong() {
   const qc = useQueryClient();
+  const idem = useIdempotencyKey();
   return useMutation({
-    mutationFn: ({ outboxItemId, reasonCode, note }: { outboxItemId: string; reasonCode: RejectReasonCode; note?: string | null }) => approvalsApi.reportWrong(outboxItemId, reasonCode, note),
+    mutationFn: ({ outboxItemId, reasonCode, note }: { outboxItemId: string; reasonCode: RejectReasonCode; note?: string | null }) => approvalsApi.reportWrong(outboxItemId, reasonCode, note, { idempotencyKey: idem.key() }),
+    onSuccess: () => idem.reset(),
     onSettled: () => settle(qc),
   });
 }
