@@ -1,4 +1,4 @@
-// CASE-02 Case record
+// CAS-02 Case record
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n/server";
 import { CaseScreen } from "@/components/cases/case-screen";

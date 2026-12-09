@@ -1,5 +1,5 @@
 /**
- * Cases domain (CASE-01, CASE-02): buyer and supplier issues with an owner, priority, due time and linked records;
+ * Cases domain (CAS-01, CAS-02): buyer and supplier issues with an owner, priority, due time and linked records;
  * opened from an inbox conversation in one click. One interface (`CasesApi`), two adapters (`casesHttp`,
  * `casesMock`) chosen per call by the API mode. Screens use `@/lib/api/cases/hooks`.
  */

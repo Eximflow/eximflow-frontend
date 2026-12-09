@@ -10,7 +10,7 @@ import { mockThreads } from "@/lib/api/inbox/mock";
 import { linkTargetsSeed } from "@/lib/api/inbox/seed";
 import type { CasesApi } from "./api";
 import { DEFAULT_RESPONSE_HOURS, dueFrom, isUnresolved, transitionAllowed, CASE_LINK_TYPES } from "./logic";
-import { CASE_REF, casesSeed, partyName } from "./seed";
+import { CASE_REF, casesSeed, partyName, partyOptionsSeed } from "./seed";
 import type { CaseLinkOption, CaseLinkType, CasePriority, CaseRead, CaseSettings } from "./types";
 
 let cases: CaseRead[] = casesSeed();
@@ -211,6 +211,10 @@ export const casesMock: CasesApi = {
     settings = { response_hours: { ...settings.response_hours, ...body.response_hours }, version: settings.version + 1 };
     emitMock("case.settings_updated", "case", null);
     return mockResponse(structuredClone(settings));
+  },
+  partyOptions: async (q) => {
+    const needle = q.trim().toLowerCase();
+    return mockResponse(partyOptionsSeed().filter((p) => !needle || p.label.toLowerCase().includes(needle)));
   },
   linkTargets: async (q) => {
     requirePermission("trade:read");

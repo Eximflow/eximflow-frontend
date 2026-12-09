@@ -1,5 +1,5 @@
 /**
- * Cases (CASE-01 list, CASE-02 record): requests and complaints from buyers and suppliers, tracked to resolution.
+ * Cases (CAS-01 list, CAS-02 record): requests and complaints from buyers and suppliers, tracked to resolution.
  * Everything the API sends or takes comes from the generated contract; only view models are declared here.
  */
 import type { QueryOf, Schema, Tone } from "@/lib/api/core";
@@ -27,7 +27,7 @@ export interface CasePage {
 }
 
 /** A record a case can be linked to: the five kinds the backend accepts (`CASE_LINK_TYPES`). */
-export type CaseLinkType = "sales_order" | "purchase_order" | "shipment" | "invoice" | "return";
+export type CaseLinkType = "sales_order" | "purchase_order" | "shipment" | "invoice";
 
 export interface CaseLinkOption {
   type: CaseLinkType;

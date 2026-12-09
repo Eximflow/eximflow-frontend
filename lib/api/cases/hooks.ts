@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * TanStack Query hooks for Cases (CASE-01, CASE-02). Keys follow F0's `opKey` convention, so `["cases"]` invalidates
+ * TanStack Query hooks for Cases (CAS-01, CAS-02). Keys follow F0's `opKey` convention, so `["cases"]` invalidates
  * the whole domain. Writes update the open record at once (optimistic), roll back if the server refuses, and refetch.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -24,7 +24,7 @@ export const caseKeys = {
 
 /* ------------------------------------------------------------------ reads */
 
-/** CASE-01: cases for the filters, newest first, loading more as the list scrolls. */
+/** CAS-01: cases for the filters, newest first, loading more as the list scrolls. */
 export function useCases(q: CaseListQuery = {}, opts: { enabled?: boolean } = {}) {
   return useCursorList<CaseRead, CasePage>({
     queryKey: caseKeys.list(q),
@@ -33,21 +33,27 @@ export function useCases(q: CaseListQuery = {}, opts: { enabled?: boolean } = {}
   });
 }
 
-/** CASE-02: one case. */
+/** CAS-02: one case. */
 export function useCase(id: string | null | undefined) {
   return useQuery({ queryKey: caseKeys.detail(id ?? ""), queryFn: ({ signal }) => casesApi.get(id!, signal), enabled: !!id });
 }
 
 /**
- * The case a conversation was opened as. `list_cases` has no thread filter, so this reads the newest 200 cases
+ * The case a conversation was opened as. `list_cases` has no thread filter, so this lists the party's cases
  * (archived included) and matches on `message_thread_id`; `data` is null when the conversation has no case.
+ * Skipped when the conversation has no party (it can't have a case).
  */
-export function useCaseForThread(threadId: string | null | undefined, opts: { enabled?: boolean } = {}) {
+export function useCaseForThread(threadId: string | null | undefined, partyId: string | null | undefined, opts: { enabled?: boolean } = {}) {
   return useQuery({
-    queryKey: [...caseKeys.forThreads(), threadId ?? ""],
-    queryFn: async ({ signal }) => caseForThread((await casesApi.list({ include_archived: true, limit: 200 }, signal)).items, threadId),
-    enabled: !!threadId && (opts.enabled ?? true),
+    queryKey: [...caseKeys.forThreads(), threadId ?? "", partyId ?? ""],
+    queryFn: async ({ signal }) => caseForThread((await casesApi.list({ party_id: partyId!, include_archived: true, limit: 200 }, signal)).items, threadId),
+    enabled: !!threadId && !!partyId && (opts.enabled ?? true),
   });
+}
+
+/** Parties to filter the list by: `GET /parties?q=`. */
+export function usePartyOptionsLoader() {
+  return (q: string) => casesApi.partyOptions(q);
 }
 
 /** CASE settings: response hours per priority. */
@@ -55,7 +61,7 @@ export function useCaseSettings() {
   return useQuery({ queryKey: caseKeys.settings(), queryFn: ({ signal }) => casesApi.getSettings(signal) });
 }
 
-/** Orders, shipments, invoices and returns the "Link a record" picker offers. */
+/** Orders, shipments and invoices the "Link a record" picker offers. */
 export function useCaseLinkTargets(q: string, enabled = true) {
   return useQuery({ queryKey: caseKeys.linkTargets(q), queryFn: ({ signal }) => casesApi.linkTargets(q, signal), enabled, placeholderData: (prev) => prev });
 }
@@ -83,12 +89,15 @@ export function useCreateCase() {
   });
 }
 
-/** CASE-03: open a case from an inbox conversation. 409 `thread_already_has_case` → look the case up and show it. */
+/** CAS-03: open a case from an inbox conversation. 409 `thread_already_has_case` → look the case up and show it. */
 export function useCreateCaseFromThread() {
+  const qc = useQueryClient();
   const after = useAfterWrite();
   return useMutation({
     mutationFn: ({ threadId, body }: { threadId: string; body: CaseFromThread }) => casesApi.createFromThread(threadId, body),
     onSuccess: (c) => after(c),
+    // 409 thread_already_has_case: someone else opened it; refresh so the thread shows that case's link.
+    onError: () => qc.invalidateQueries({ queryKey: caseKeys.forThreads() }),
   });
 }
 

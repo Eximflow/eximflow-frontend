@@ -1,4 +1,4 @@
-// CASE-01 Cases
+// CAS-01 Cases
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ListPageSkeleton } from "@/components/patterns";

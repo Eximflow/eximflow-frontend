@@ -16,7 +16,7 @@ export interface CaseWriteOpts {
   idempotencyKey?: string;
 }
 
-/** Cases (CASE-01, CASE-02). Screens use the hooks in ./hooks.ts. */
+/** Cases (CAS-01, CAS-02). Screens use the hooks in ./hooks.ts. */
 export interface CasesApi {
   /** `GET /cases` (list_cases): newest first. */
   list(q?: CaseListQuery, signal?: AbortSignal): Promise<CasePage>;
@@ -38,6 +38,8 @@ export interface CasesApi {
   getSettings(signal?: AbortSignal): Promise<CaseSettings>;
   /** `PUT /settings/cases` (update_case_settings), If-Match. */
   updateSettings(body: CaseSettingsUpdate, ifMatch: string): Promise<CaseSettings>;
-  /** Orders, shipments, invoices and returns to link to: the five list endpoints, searched by number. */
+  /** Parties for the list filter, searched by name. */
+  partyOptions(q: string, signal?: AbortSignal): Promise<{ value: string; label: string; hint?: string }[]>;
+  /** Orders, shipments and invoices to link to: the list endpoints, searched by number. */
   linkTargets(q: string, signal?: AbortSignal): Promise<CaseLinkOption[]>;
 }

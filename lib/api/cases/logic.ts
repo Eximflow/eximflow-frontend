@@ -5,7 +5,7 @@ import type { CaseCategory, CaseDue, CaseLinkType, CaseMove, CasePriority, CaseR
 export const CASE_STATUSES: readonly CaseStatus[] = ["open", "waiting_on_party", "waiting_on_us", "reopened", "resolved", "closed"];
 export const CASE_PRIORITIES: readonly CasePriority[] = ["urgent", "high", "normal", "low"];
 export const CASE_CATEGORIES: readonly CaseCategory[] = ["documents", "quality", "delivery", "payment", "commercial", "other"];
-export const CASE_LINK_TYPES: readonly CaseLinkType[] = ["sales_order", "purchase_order", "shipment", "invoice", "return"];
+export const CASE_LINK_TYPES: readonly CaseLinkType[] = ["sales_order", "purchase_order", "shipment", "invoice"];
 /** A case that still needs someone's attention. */
 export const UNRESOLVED: readonly CaseStatus[] = ["open", "waiting_on_party", "waiting_on_us", "reopened"];
 

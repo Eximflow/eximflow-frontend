@@ -1,6 +1,6 @@
 "use client";
 
-// CASE-02: "Link a record" picker and "Resolve with note" dialog.
+// CAS-02: "Link a record" picker and "Resolve with note" dialog.
 import { useState } from "react";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Dialog, TextInput, Textarea } from "@/components/ui";

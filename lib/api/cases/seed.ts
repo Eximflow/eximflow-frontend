@@ -16,6 +16,7 @@ const PARTY_NAME: Record<string, string> = {
   [PARTY.porto]: "Porto Santos Bombas Ltda",
   [PARTY.osaka]: "Osaka Fine Foods KK",
 };
+export const partyOptionsSeed = () => Object.entries(PARTY_NAME).map(([value, label]) => ({ value, label }));
 export const partyName = (id: string): string | null => PARTY_NAME[id] ?? null;
 
 interface S {

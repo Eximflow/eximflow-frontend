@@ -1,6 +1,6 @@
 "use client";
 
-// CASE-03 "Open a case" in an inbox conversation (category, priority, subject), and the case link once it exists.
+// CAS-03 "Open a case" in an inbox conversation (category, priority, subject), and the case link once it exists.
 import Link from "next/link";
 import { useState } from "react";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -26,9 +26,9 @@ export function ThreadCaseAction({ thread }: { thread: ThreadForCase }) {
   const { c } = useCasesT();
   const canWrite = usePermission("trade:write");
   const canRead = usePermission("trade:read");
-  const existing = useCaseForThread(thread.id, { enabled: canRead });
+  const existing = useCaseForThread(thread.id, thread.party_id, { enabled: canRead });
   const [open, setOpen] = useState(false);
-  if (!canRead || existing.isPending) return null;
+  if (!canRead || (existing.isPending && existing.fetchStatus !== "idle")) return null;
   const found = existing.data;
   if (found) {
     return (

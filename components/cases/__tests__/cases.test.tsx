@@ -9,6 +9,7 @@ import { mockSession, MOCK_MEMBERS } from "@/lib/api/operations/mock-kit";
 import { resetInboxMock } from "@/lib/api/inbox";
 import { threadsSeed } from "@/lib/api/inbox/seed";
 import { casesApi, casesMock, resetCasesMock } from "@/lib/api/cases";
+import { PARTY } from "@/lib/api/messages/seed";
 import { SEED_THREAD } from "@/lib/api/cases/seed";
 import { CasesScreen } from "../cases-screen";
 import { CaseScreen } from "../case-screen";
@@ -64,7 +65,7 @@ describe("AC1 · opening a case from an inbox conversation", () => {
   });
 
   it("a conversation that already has a case shows its link instead of the button", async () => {
-    renderWithProviders(<ThreadCaseAction thread={{ id: SEED_THREAD.bl, subject: "BL draft v2", party_id: "p" }} />);
+    renderWithProviders(<ThreadCaseAction thread={{ id: SEED_THREAD.bl, subject: "BL draft v2", party_id: PARTY.busan }} />);
     expect(await screen.findByRole("link", { name: "Open case CASE-26-0001" })).toHaveAttribute("href", expect.stringContaining("/cases/"));
     expect(screen.queryByRole("button", { name: "Open a case" })).toBeNull();
   });
@@ -78,6 +79,7 @@ describe("AC1 · opening a case from an inbox conversation", () => {
     await userEvent.click(within(await screen.findByRole("dialog", { name: "Open a case" })).getByRole("button", { name: "Open case" }));
     expect(await screen.findByText("This conversation already has a case.")).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(await screen.findByRole("link", { name: /Open case CASE-26-\d{4}/ })).toBeInTheDocument();
   });
 
   it("is disabled without a party, and hidden for people who can only read", async () => {

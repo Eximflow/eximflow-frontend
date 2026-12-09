@@ -1,17 +1,20 @@
 "use client";
 
-// CASE-01 Cases: what buyers and suppliers raised, who owns it, when it's due. "Mine" and "Overdue" quick filters.
+// CAS-01 Cases: what buyers and suppliers raised, who owns it, when it's due. "Mine" and "Overdue" quick filters.
 import { useMemo } from "react";
 import { DataTable, DateText, ListPage, NotStated, useListState, type FilterClause, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { Avatar, RefChip } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useNow } from "@/lib/use-now";
 import { CASE_CATEGORIES, CASE_PRIORITIES, CASE_STATUSES, caseDue, priorityRank, searchText, type CaseListQuery, type CasePriority, type CaseRead, type CaseStatus } from "@/lib/api/cases";
-import { useCases } from "@/lib/api/cases/hooks";
+import { useCases, usePartyOptionsLoader } from "@/lib/api/cases/hooks";
 import { useMeId, useWorkspacePeople } from "@/lib/api/operations/hooks";
 import { caseHref, CaseStatusText, PriorityPill, useCasesT } from "./shared";
 
-/** What `list_cases` understands: status, priority, category, owner and overdue. The rest filters the loaded rows. */
+/**
+ * What `list_cases` understands: q, status, party, owner, priority, category and overdue. Party, owner, priority and
+ * category go to the server with one value; with several, the filter applies to the loaded rows only.
+ */
 export function serverQuery(list: { q: string; clauses: FilterClause[] }, meId: string): CaseListQuery {
   const out: CaseListQuery = {};
   if (list.q.trim()) out.q = list.q.trim();
@@ -22,6 +25,8 @@ export function serverQuery(list: { q: string; clauses: FilterClause[] }, meId: 
   if (priority?.values.length === 1) out.priority = priority.values[0] as CasePriority;
   const category = pick("category");
   if (category?.values.length === 1) out.category = category.values[0] as CaseRead["category"];
+  const party = pick("party");
+  if (party?.values.length === 1) out.party_id = party.values[0];
   const owner = pick("owner");
   if (owner?.values.length === 1) out.owner_id = owner.values[0] === "me" ? meId : owner.values[0];
   if (list.clauses.some((c) => c.field === "overdue" && c.op === "is_true")) out.overdue = true;
@@ -33,6 +38,7 @@ export function CasesScreen() {
   const meId = useMeId();
   const people = useWorkspacePeople();
   const now = useNow(60_000);
+  const loadParties = usePartyOptionsLoader();
 
   const fields = useMemo<FilterField<CaseRead>[]>(
     () => [
@@ -40,12 +46,12 @@ export function CasesScreen() {
       { id: "priority", label: c("col.priority"), type: "enum", options: CASE_PRIORITIES.map((s) => ({ value: s, label: c(`priority.${s}`) })), value: (r) => r.priority },
       { id: "category", label: c("col.category"), type: "enum", options: CASE_CATEGORIES.map((s) => ({ value: s, label: c(`category.${s}`) })), value: (r) => r.category },
       { id: "owner", label: c("col.owner"), type: "user", options: (people.data ?? []).filter((p) => p.canTrade).map((p) => ({ value: p.id, label: p.name })), value: (r) => r.owner_id },
-      { id: "party", label: c("col.party"), type: "text", value: (r) => r.party_name },
+      { id: "party", label: c("col.party"), type: "ref", operators: ["in"], loadOptions: loadParties, value: (r) => r.party_id },
       { id: "overdue", label: c("quick.overdue"), type: "boolean", value: (r) => caseDue(r, now).kind === "overdue" },
       { id: "due", label: c("col.due"), type: "date", value: (r) => r.due_at },
       { id: "created", label: c("col.opened"), type: "date", value: (r) => r.created_at },
     ],
-    [c, people.data, now],
+    [c, people.data, now, loadParties],
   );
   const quick = useMemo<QuickFilter[]>(
     () => [
@@ -111,7 +117,7 @@ export function CasesScreen() {
   return (
     <ListPage
       list={list}
-      screen="CASE-01"
+      screen="CAS-01"
       title={c("title")}
       noun={c("noun")}
       count={shown.length}

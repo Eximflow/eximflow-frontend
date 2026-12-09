@@ -1,6 +1,6 @@
 "use client";
 
-/** Labels and small pieces shared by the cases screens (CASE-01..03). Strings live in messages/en/inbox.json `cases.*`. */
+/** Labels and small pieces shared by the cases screens (CAS-01..03). Strings live in messages/en/inbox.json `cases.*`. */
 import { StatusText } from "@/components/patterns";
 import { Pill } from "@/components/ui";
 import { useT } from "@/lib/i18n";

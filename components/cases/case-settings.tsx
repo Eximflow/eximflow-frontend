@@ -3,17 +3,20 @@
 // Case settings (response targets per priority, in hours) for Settings → Lists → Cases. `settings:manage` edits;
 // everyone else reads.
 import { useMemo, useState } from "react";
-import { ErrorPanel, FormSkeleton } from "@/components/patterns";
+import { ErrorPanel, FormSkeleton, NoAccess } from "@/components/patterns";
 import { Panel, PanelHead, ReadOnlyNote } from "@/components/settings/kit";
 import { Button, NumberInput, useToast } from "@/components/ui";
 import { useErrorText } from "@/lib/i18n/errors";
-import { usePermission } from "@/lib/permissions";
+import { usePermission, usePermissions } from "@/lib/permissions";
 import { CASE_PRIORITIES, DEFAULT_RESPONSE_HOURS, hoursProblem, MAX_RESPONSE_HOURS, type CasePriority, type CaseSettings } from "@/lib/api/cases";
 import { useCaseSettings, useUpdateCaseSettings } from "@/lib/api/cases/hooks";
 import { useCasesT } from "./shared";
 
 export function CaseResponseTargets() {
+  const { ready } = usePermissions();
+  const canRead = usePermission("trade:read");
   const settings = useCaseSettings();
+  if (ready && !canRead) return <NoAccess permission="trade:read" compact />;
   if (settings.isPending) return <FormSkeleton />;
   if (settings.isError) return <ErrorPanel error={settings.error} onRetry={() => void settings.refetch()} />;
   return <TargetsForm key={settings.data.version} settings={settings.data} />;

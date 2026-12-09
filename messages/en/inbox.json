@@ -606,15 +606,14 @@
       "removed": "Unlinked {ref}",
       "added": "Linked {ref}",
       "pickTitle": "Link a record",
-      "pickDescription": "Choose the order, shipment, invoice or return this case is about.",
+      "pickDescription": "Choose the order, shipment or invoice this case is about.",
       "search": "Search by number or party",
       "noResults": "No matching records.",
       "kind": {
         "sales_order": "Sales order",
         "purchase_order": "Purchase order",
         "shipment": "Shipment",
-        "invoice": "Invoice",
-        "return": "Return"
+        "invoice": "Invoice"
       },
       "conversation": "Linked conversation",
       "openConversation": "Open the conversation",

@@ -1,6 +1,6 @@
 "use client";
 
-// CASE-02 Case record: header (status, priority, owner, due), description, linked records, linked conversation,
+// CAS-02 Case record: header (status, priority, owner, due), description, linked records, linked conversation,
 // transitions, and comments / files / tasks / history through the record framework.
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -89,7 +89,7 @@ export function CaseScreen({ id }: { id: string }) {
   return (
     <>
       <RecordPage
-        screen="CASE-02"
+        screen="CAS-02"
         noun={c("record.noun")}
         loading={q.isLoading}
         error={q.error}
