@@ -32,8 +32,7 @@
     "count": "Receipts",
     "gains": "Gains",
     "losses": "Losses",
-    "net": "Net",
-    "missing": "Not valued"
+    "net": "Net"
   },
   "empty": "No foreign-currency receipts in this period",
   "missing": {
@@ -54,6 +53,8 @@
     "invoice": "Realised gain/loss on this invoice",
     "payment": "Realised gain/loss on this payment",
     "missing": "Rate missing for {currency} on {date}",
-    "addRate": "Add rate"
+    "addRate": "Add rate",
+    "error": "Couldn't load the realised gain/loss.",
+    "retry": "Retry"
   }
 }

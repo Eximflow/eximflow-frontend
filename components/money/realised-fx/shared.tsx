@@ -24,6 +24,16 @@ export function GainText({ amount, currency, className }: { amount: string; curr
   );
 }
 
+/** The losses total as the ticket shows it ("Losses ₹3,200"): the server's figure without its minus, in the block tone. */
+export function LossText({ amount, currency, className }: { amount: string; currency: string; className?: string }) {
+  const zero = D.isZero(amount);
+  return (
+    <span className={cn("mono tabular whitespace-nowrap", toneInk[zero ? "neutral" : "block"], className)} data-tone={zero ? "neutral" : "block"}>
+      {formatMoney({ amount: D.abs(amount), currency })}
+    </span>
+  );
+}
+
 /** "Rate missing for EUR on 14 Nov" with a link to add it (FX-01's add-rate flow). */
 export function MissingRateLine({ rate, className }: { rate: MissingRate; className?: string }) {
   const t = useRealisedT();

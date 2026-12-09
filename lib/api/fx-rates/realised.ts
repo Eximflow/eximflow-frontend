@@ -12,6 +12,8 @@ import { dayFromNow } from "@/lib/api/core/mock";
 import { fixtureId, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import { usePermission } from "@/lib/permissions";
 import * as D from "@/lib/api/payments/decimal";
+import { db as moneyDb } from "@/lib/api/payments/mock/db";
+import { customer, SHIPMENTS } from "@/lib/api/payments/mock/directory";
 
 export type RealisedFxReport = Schema<"RealisedFxReport">;
 export type RealisedFxLine = Schema<"RealisedFxLine">;
@@ -34,71 +36,64 @@ export function useRealisedFx(query: RealisedFxQuery, opts: { enabled?: boolean 
   return useOp("payments_realised_fx", { query }, { enabled: canRead && (opts.enabled ?? true), staleTime: 30_000 });
 }
 
-/* ---------------------------------------------------------------- mock (synthetic USD and EUR receipts against an INR base) */
+/* ---------------------------------------------------------------- mock (the money demo's own foreign-currency receipts, valued against an INR base) */
 
 const BASE = "INR";
-const CUSTOMERS = { us: { id: fixtureId(169, 1), name: "Synthetic Buyer Inc" }, de: { id: fixtureId(169, 2), name: "Synthetic Buyer GmbH" } };
-const SHIPMENTS = { a: { id: fixtureId(169, 11), ref: "SYN-SHP-0001" }, b: { id: fixtureId(169, 12), ref: "SYN-SHP-0002" } };
-
-/** A day this month: `daysAgo` back from today, but never before the 1st. */
-function thisMonth(daysAgo: number): string {
-  const first = `${dayFromNow(0).slice(0, 8)}01`;
-  const d = dayFromNow(-daysAgo);
-  return d < first ? first : d;
-}
+/** Booked rates (1 unit of currency in INR) when the invoice was issued; the realised rate drifts from them. */
+const BOOKED: Record<string, string> = { USD: "83.0000", EUR: "90.1000", GBP: "105.2000" };
 
 const rate = (currency: string, value: string, on: string, id: number): FxRateUsed => ({ currency, base_currency: BASE, rate: value, rate_date: on, basis: "rate_table", basis_label: "Rate table", source: "bank", inverse: false, fx_rate_id: fixtureId(169, 100 + id) });
 
-interface Seed {
-  n: number;
-  customer: keyof typeof CUSTOMERS;
-  shipment: keyof typeof SHIPMENTS;
-  currency: "USD" | "EUR";
-  amount: string;
-  booked: string;
-  realised: string | null;
-  bookedBase: string;
-  realisedBase: string | null;
-  gain: string | null;
-  daysAgo: number;
-}
-
-const SEEDS: Seed[] = [
-  { n: 1, customer: "us", shipment: "a", currency: "USD", amount: "10000.00", booked: "83.0000", realised: "84.5000", bookedBase: "830000.00", realisedBase: "845000.00", gain: "15000.00", daysAgo: 5 },
-  { n: 2, customer: "us", shipment: "b", currency: "USD", amount: "2000.00", booked: "84.0000", realised: "83.4000", bookedBase: "168000.00", realisedBase: "166800.00", gain: "-1200.00", daysAgo: 4 },
-  { n: 3, customer: "de", shipment: "a", currency: "EUR", amount: "5000.00", booked: "90.1000", realised: "91.0000", bookedBase: "450500.00", realisedBase: "455000.00", gain: "4500.00", daysAgo: 2 },
-  { n: 4, customer: "de", shipment: "b", currency: "EUR", amount: "3000.00", booked: "90.1000", realised: null, bookedBase: "270300.00", realisedBase: null, gain: null, daysAgo: 1 },
-];
-
-function lineOf(s: Seed): RealisedFxLine {
-  const on = thisMonth(s.daysAgo);
-  return {
-    invoice_id: fixtureId(169, 200 + s.n),
-    invoice_ref: `SYN-INV-${String(s.n).padStart(4, "0")}`,
-    payment_id: fixtureId(169, 300 + s.n),
-    payment_reference: `SYN-RCPT-${String(s.n).padStart(4, "0")}`,
-    allocation_id: fixtureId(169, 400 + s.n),
-    advance_id: null,
-    customer_id: CUSTOMERS[s.customer].id,
-    shipment_id: SHIPMENTS[s.shipment].id,
-    kind: "receipt",
-    kind_label: "Receipt",
-    status: s.realised ? "computed" : "realised_rate_missing",
-    status_label: s.realised ? "Valued" : "Rate missing",
-    invoice_currency: s.currency,
-    invoice_amount: s.amount,
-    payment_currency: s.currency,
-    amount: s.amount,
-    bank_charges: "0.00",
-    base_currency: BASE,
-    booked_rate: rate(s.currency, s.booked, thisMonth(s.daysAgo + 20), s.n),
-    realised_rate: s.realised ? rate(s.currency, s.realised, on, 10 + s.n) : null,
-    booked_base: s.bookedBase,
-    realised_base: s.realisedBase,
-    gain: s.gain,
-    missing: s.realised ? null : { currency: s.currency, base_currency: BASE, on },
-    realised_on: on,
-  };
+/**
+ * One line per live foreign-currency allocation of the money demo, so the ids match the demo's invoices and receipts
+ * (INV-02 and the receipt drawer show their line). `realised_on` is the receipt's value date. Gains are synthetic:
+ * the realised rate drifts from the booked one by a fixed step; the newest receipt has no rate (a missing rate).
+ */
+function demoLines(): RealisedFxLine[] {
+  const s = moneyDb();
+  const foreign = s.allocations
+    .filter((a) => !a.reversed_at)
+    .map((a) => ({ a, inv: s.invoices.find((i) => i.id === a.invoice_id), pay: s.payments.find((p) => p.id === a.payment_id) }))
+    .filter((x) => x.inv && x.pay && x.inv.currency !== BASE && BOOKED[x.inv.currency])
+    .sort((x, y) => x.pay!.value_date.localeCompare(y.pay!.value_date) || x.a.id.localeCompare(y.a.id));
+  const newest = foreign.length - 1;
+  return foreign.map(({ a, inv, pay }, n) => {
+    const cur = inv!.currency;
+    const on = pay!.value_date;
+    const booked = BOOKED[cur]!;
+    const hasRate = n !== newest;
+    const realised = D.round(D.mul(booked, D.add("1", D.mul(String((n % 5) - 2), "0.004"))), 4);
+    const bookedBase = D.money(D.mul(a.amount, booked), BASE);
+    const realisedBase = hasRate ? D.money(D.mul(a.amount, realised), BASE) : null;
+    const shipment = SHIPMENTS.find((x) => x.id === inv!.shipment_id);
+    return {
+      invoice_id: inv!.id,
+      invoice_ref: inv!.ref,
+      payment_id: pay!.id,
+      payment_reference: pay!.bank_reference ?? null,
+      allocation_id: a.id,
+      advance_id: null,
+      customer_id: inv!.customer_id,
+      shipment_id: shipment?.id ?? null,
+      kind: "receipt",
+      kind_label: "Receipt",
+      status: hasRate ? "computed" : "realised_rate_missing",
+      status_label: hasRate ? "Valued" : "Rate missing",
+      invoice_currency: cur,
+      invoice_amount: a.amount,
+      payment_currency: pay!.currency,
+      amount: a.amount,
+      bank_charges: a.bank_charges ?? "0.00",
+      base_currency: BASE,
+      booked_rate: rate(cur, booked, inv!.issue_date, n),
+      realised_rate: hasRate ? rate(cur, realised, on, 50 + n) : null,
+      booked_base: bookedBase,
+      realised_base: realisedBase,
+      gain: realisedBase ? D.money(D.sub(realisedBase, bookedBase), BASE) : null,
+      missing: hasRate ? null : { currency: cur, base_currency: BASE, on },
+      realised_on: on,
+    } satisfies RealisedFxLine;
+  });
 }
 
 function totalsOf(lines: readonly RealisedFxLine[]): RealisedFxTotals {
@@ -118,9 +113,9 @@ function groupKey(by: RealisedFxGroupBy, l: RealisedFxLine): { key: string; labe
     case "month":
       return { key: l.realised_on.slice(0, 7), label: new Date(`${l.realised_on.slice(0, 7)}-01T00:00:00Z`).toLocaleDateString("en", { month: "long", year: "numeric", timeZone: "UTC" }) };
     case "customer":
-      return { key: l.customer_id, label: Object.values(CUSTOMERS).find((c) => c.id === l.customer_id)?.name ?? l.customer_id };
+      return { key: l.customer_id, label: customer(l.customer_id)?.name ?? l.customer_id };
     case "shipment":
-      return { key: l.shipment_id ?? "none", label: Object.values(SHIPMENTS).find((s) => s.id === l.shipment_id)?.ref ?? "No shipment" };
+      return { key: l.shipment_id ?? "none", label: SHIPMENTS.find((x) => x.id === l.shipment_id)?.ref ?? "No shipment" };
     case "invoice":
       return { key: l.invoice_id, label: l.invoice_ref ?? l.invoice_id };
     case "payment":
@@ -133,7 +128,7 @@ export function realisedFxMock(query: RealisedFxQuery = {}): RealisedFxReport {
   requirePermission("finance:read");
   const date_to = query.date_to ?? dayFromNow(0);
   const date_from = query.date_from ?? `${date_to.slice(0, 8)}01`;
-  const lines = SEEDS.map(lineOf)
+  const lines = demoLines()
     .filter((l) => l.realised_on >= date_from && l.realised_on <= date_to)
     .filter((l) => !query.customer_id || l.customer_id === query.customer_id)
     .filter((l) => !query.shipment_id || l.shipment_id === query.shipment_id)
@@ -164,7 +159,7 @@ export function realisedFxMock(query: RealisedFxQuery = {}): RealisedFxReport {
     group_by: by,
     totals: totalsOf(lines),
     groups,
-    ...(query.lines ? { lines } : {}),
+    lines: query.lines ? lines : [],
     missing_rates: [...missing.values()],
     rates: [...rates.values()],
   };

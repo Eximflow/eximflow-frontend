@@ -8,16 +8,51 @@ import { formatDate } from "@/lib/format";
 import { useMoneyAccess, useWorkspaceDay } from "../shared";
 import { FX_RATES_HREF, GainText, useRealisedT } from "./shared";
 
-export function RealisedFxSummary({ by, id, from }: { by: "invoice" | "payment"; id: string; from: string }) {
-  const { canRead } = useMoneyAccess();
-  if (!canRead) return null;
-  return <SummaryBody by={by} id={id} from={from} />;
+/** The day of an invoice's earliest allocation (advances can predate the invoice), or null when it has none. */
+export function earliestAllocation(inv: { allocations?: readonly { created_at: string }[] | null; reversed_allocations?: readonly { created_at: string }[] | null }): string | null {
+  const days = [...(inv.allocations ?? []), ...(inv.reversed_allocations ?? [])].map((a) => a.created_at.slice(0, 10)).sort();
+  return days[0] ?? null;
 }
 
-function SummaryBody({ by, id, from }: { by: "invoice" | "payment"; id: string; from: string }) {
+export interface RealisedFxSummaryProps {
+  by: "invoice" | "payment";
+  id: string;
+  /** The record's own currency: nothing to realise when it is the workspace's base currency. */
+  currency: string;
+  customerId?: string | null;
+  /** Range to look in. Receipt: its value date both ends. Invoice: the earliest allocation date, else a bounded wide range. */
+  from?: string | null;
+  to?: string | null;
+}
+
+export function RealisedFxSummary(props: RealisedFxSummaryProps) {
+  const { canRead } = useMoneyAccess();
+  if (!canRead) return null;
+  return <SummaryBody {...props} />;
+}
+
+/** Two years back: wide enough for advances received before the invoice, bounded so the backend accepts it. */
+const wideFrom = (today: string) => `${Number(today.slice(0, 4)) - 2}${today.slice(4)}`;
+
+function SummaryBody({ by, id, currency, customerId, from, to }: RealisedFxSummaryProps) {
   const t = useRealisedT();
-  const { today, ready } = useWorkspaceDay();
-  const q = useRealisedFx({ date_from: from, date_to: today, group_by: by, lines: true }, { enabled: ready && !!from });
+  const { today, ready, baseCurrency } = useWorkspaceDay();
+  const enabled = ready && currency !== baseCurrency;
+  const q = useRealisedFx(
+    { date_from: from ?? wideFrom(today), date_to: to ?? today, group_by: by, lines: true, ...(customerId ? { customer_id: customerId } : {}) },
+    { enabled },
+  );
+  if (!enabled) return null;
+  if (q.error) {
+    return (
+      <p role="alert" className="m-0 flex flex-wrap items-center gap-x-2 text-[13px] text-ink-3" data-testid={`realised-fx-${by}-error`}>
+        <span>{t("summary.error")}</span>
+        <button type="button" onClick={() => void q.refetch()} className="hit-y font-medium text-action hover:underline">
+          {t("summary.retry")}
+        </button>
+      </p>
+    );
+  }
   const r = q.data;
   const mine: RealisedFxLine[] = (r?.lines ?? []).filter((l) => (by === "invoice" ? l.invoice_id : l.payment_id) === id);
   if (!r || mine.length === 0) return null;

@@ -101,7 +101,7 @@ function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: bool
       />
 
       {/* --- #169 realised fx */}
-      <RealisedFxSummary by="payment" id={p.id} from={p.value_date} />
+      <RealisedFxSummary by="payment" id={p.id} currency={p.currency} customerId={p.payer_party_id} from={p.value_date} to={p.value_date} />
       {/* --- end #169 */}
 
       <section aria-labelledby="rcpt-allocs">

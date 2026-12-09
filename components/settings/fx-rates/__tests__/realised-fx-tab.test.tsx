@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core/config";
 import { defineMockOp } from "@/lib/api/core/ops";
+import { formatMoney } from "@/lib/format";
+import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
 import { registerRealisedFxMockOps, realisedFxMock } from "@/lib/api/fx-rates";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { setCurrentDemo } from "@/lib/auth/demo";
@@ -17,6 +19,8 @@ vi.mock("next/navigation", () => ({
 
 const { FxRatesScreen } = await import("../fx-rates-screen");
 
+const ALL = "2000-01-01";
+
 const renderScreen = () =>
   render(
     <Providers>
@@ -26,6 +30,7 @@ const renderScreen = () =>
 
 beforeEach(() => {
   resetSetupMocks();
+  resetAllMoneyMocks();
   registerRealisedFxMockOps();
   nav.search = "tab=realised";
   nav.replace.mockReset();
@@ -39,18 +44,23 @@ afterEach(() => {
 
 describe("FX-01 realised gain/loss (#169)", () => {
   it("ac1_totals_groups_states", async () => {
+    // the demo's receipts can fall outside the current month: serve them for any range
+    defineMockOp("payments_realised_fx", ({ query }) => realisedFxMock({ ...query, date_from: ALL, date_to: query?.date_to }));
+    const expected = realisedFxMock({ date_from: ALL, group_by: "month" });
     const { container, unmount } = renderScreen();
     expect(await screen.findByRole("tab", { name: "Realised gain/loss" })).toBeTruthy();
     expect(container.querySelector("[aria-busy='true']")).toBeTruthy();
     const list = await screen.findByLabelText("Totals for the period");
-    const net = within(list).getByText(/18,300\.00/);
-    expect(net.getAttribute("data-tone")).toBe("ok");
-    expect(within(list).getByText(/19,500\.00/)).toBeTruthy();
-    expect(within(list).getByText(/1,200\.00/).getAttribute("data-tone")).toBe("block");
-    expect(within(list).getByText("4 receipts")).toBeTruthy();
+    const money = (amount: string) => formatMoney({ amount, currency: "INR" });
+    const netText = within(list).getByText((_, el) => el?.getAttribute("data-tone") != null && el.textContent!.includes(money(expected.totals.net).replace("−", "")));
+    expect(netText.getAttribute("data-tone")).toBe(expected.totals.net.startsWith("-") ? "block" : "ok");
+    expect(within(list).getByText((_, el) => el?.getAttribute("data-tone") === "ok" && el.textContent === `+${money(expected.totals.gains)}`)).toBeTruthy();
+    // losses read as in the ticket: the server's figure without its minus, in the block tone
+    const losses = within(list).getByText((_, el) => el?.textContent === money(expected.totals.losses.replace("-", "")) && el.getAttribute("data-tone") === "block");
+    expect(losses).toBeTruthy();
+    expect(within(list).getByText(`${expected.totals.count} receipts`)).toBeTruthy();
     // grouped by month: this month's row, with the server's figures
-    const month = realisedFxMock({ group_by: "month" }).groups[0]!;
-    expect(await screen.findByText(month.label)).toBeTruthy();
+    for (const g of expected.groups) expect(await screen.findByText(g.label)).toBeTruthy();
     unmount();
 
     // empty
@@ -68,9 +78,10 @@ describe("FX-01 realised gain/loss (#169)", () => {
   });
 
   it("ac2_missing_rates_link", async () => {
+    defineMockOp("payments_realised_fx", ({ query }) => realisedFxMock({ ...query, date_from: ALL, date_to: query?.date_to }));
     renderScreen();
     expect(await screen.findByText("1 receipt can't be valued yet")).toBeTruthy();
-    expect(screen.getByText(/Rate missing for EUR on/)).toBeTruthy();
+    expect(screen.getByText(/Rate missing for [A-Z]{3} on/)).toBeTruthy();
     const add = screen.getByRole("link", { name: "Add rate" });
     expect(add.getAttribute("href")).toBe("/settings/fx-rates");
   });

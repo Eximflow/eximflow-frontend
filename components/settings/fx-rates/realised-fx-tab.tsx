@@ -5,7 +5,7 @@
 import { useState } from "react";
 import { DataTable, ErrorPanel, type TableColumn } from "@/components/patterns";
 import { useWorkspaceDay } from "@/components/money/shared";
-import { GainText, MissingRateLine, useRealisedT } from "@/components/money/realised-fx/shared";
+import { GainText, LossText, MissingRateLine, useRealisedT } from "@/components/money/realised-fx/shared";
 import { Callout, DateInput, Select, Skeleton } from "@/components/ui";
 import { REALISED_GROUPS, useRealisedFx, type RealisedFxGroup, type RealisedFxGroupBy } from "@/lib/api/fx-rates";
 import { Panel } from "../kit";
@@ -26,7 +26,7 @@ export function RealisedFxTab() {
     { id: "group", header: t("table.group"), value: (g) => g.label, card: "title", cell: (g) => <span className="font-medium text-ink">{g.label}</span> },
     { id: "count", header: t("table.count"), value: (g) => g.totals.count, width: 110, align: "end", cell: (g) => <span className="tabular text-ink-2">{g.totals.count}</span> },
     { id: "gains", header: t("table.gains"), value: (g) => g.totals.gains, width: 170, align: "end", cell: (g) => <GainText amount={g.totals.gains} currency={g.totals.base_currency} /> },
-    { id: "losses", header: t("table.losses"), value: (g) => g.totals.losses, width: 170, align: "end", cell: (g) => <GainText amount={g.totals.losses} currency={g.totals.base_currency} /> },
+    { id: "losses", header: t("table.losses"), value: (g) => g.totals.losses, width: 170, align: "end", cell: (g) => <LossText amount={g.totals.losses} currency={g.totals.base_currency} /> },
     { id: "net", header: t("table.net"), value: (g) => g.totals.net, width: 170, align: "end", card: "subtitle", cell: (g) => <GainText amount={g.totals.net} currency={g.totals.base_currency} className="font-semibold" /> },
   ];
 
@@ -59,7 +59,7 @@ export function RealisedFxTab() {
                 <GainText amount={r.totals.gains} currency={base} className="text-[16px]" />
               </Tile>
               <Tile label={t("totals.losses")}>
-                <GainText amount={r.totals.losses} currency={base} className="text-[16px]" />
+                <LossText amount={r.totals.losses} currency={base} className="text-[16px]" />
               </Tile>
               <Tile label={t("totals.count")}>
                 <span className="tabular text-[16px] text-ink">{t("totals.countValue", { count: r.totals.count })}</span>

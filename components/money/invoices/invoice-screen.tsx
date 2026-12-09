@@ -35,7 +35,7 @@ import { formatDate } from "@/lib/format";
 import { AllocateDialog } from "../receipts/allocate-dialog";
 import { RecordReceiptDrawer } from "../receipts/record-receipt";
 import { moneyLabel, Amount, StatusPill, useHomePack, useMoneyAccess, useMoneyT, useRuleText, useSetParams, useUrlFlag, useWorkspaceDay } from "../shared";
-import { RealisedFxSummary } from "../realised-fx/line-summary"; // #169
+import { earliestAllocation, RealisedFxSummary } from "../realised-fx/line-summary"; // #169
 import { CancelNoteDialog, NoteDialog } from "./note-dialog";
 import { NextStepsPanel } from "@/components/ai-ops/next-steps";
 
@@ -342,7 +342,7 @@ function Overview({ inv, write, canWrite }: { inv: InvoiceDetail; write: ReturnT
         {/* --- #169 realised fx */}
         {!draft && inv.status !== "cancelled" && (
           <div className="mt-3">
-            <RealisedFxSummary by="invoice" id={inv.id} from={inv.issue_date} />
+            <RealisedFxSummary by="invoice" id={inv.id} currency={inv.currency} customerId={inv.customer_id} from={earliestAllocation(inv)} />
           </div>
         )}
         {/* --- end #169 */}

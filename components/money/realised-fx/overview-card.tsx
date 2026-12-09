@@ -6,7 +6,7 @@ import { ErrorPanel } from "@/components/patterns";
 import { Card, IconArrowRight, Skeleton } from "@/components/ui";
 import { useRealisedFx } from "@/lib/api/fx-rates";
 import { useMoneyAccess, useWorkspaceDay } from "../shared";
-import { GainText, REALISED_TAB_HREF, useRealisedT } from "./shared";
+import { GainText, LossText, REALISED_TAB_HREF, useRealisedT } from "./shared";
 
 export function RealisedFxCard() {
   const { canRead } = useMoneyAccess();
@@ -36,7 +36,7 @@ function CardBody() {
         <p className="m-0 text-[13px] text-ink-4">{t("card.empty")}</p>
       ) : (
         <>
-          <dl className="m-0 grid grid-cols-3 gap-3">
+          <dl className="m-0 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="flex flex-col gap-0.5">
               <dt className="text-[12px] text-ink-4">{t("card.net")}</dt>
               <dd className="m-0 text-[17px] font-semibold">
@@ -52,7 +52,7 @@ function CardBody() {
             <div className="flex flex-col gap-0.5">
               <dt className="text-[12px] text-ink-4">{t("card.losses")}</dt>
               <dd className="m-0 text-[14px]">
-                <GainText amount={r.totals.losses} currency={r.base_currency} />
+                <LossText amount={r.totals.losses} currency={r.base_currency} />
               </dd>
             </div>
           </dl>

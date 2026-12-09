@@ -3,10 +3,14 @@ import { callOp, hasMockOp, opMeta } from "@/lib/api/core/ops";
 import { setApiMode } from "@/lib/api/core/config";
 import { resetSetupMocks, setMockActor } from "@/lib/api/setup/mock-kit";
 import { fails } from "@/lib/api/setup/__tests__/helpers";
+import { db as moneyDb, resetAllMoneyMocks } from "@/lib/api/payments/mock";
 import { realisedFxMock, REALISED_GROUPS, registerRealisedFxMockOps } from "@/lib/api/fx-rates";
+
+const ALL_TIME = "2000-01-01";
 
 beforeEach(() => {
   resetSetupMocks();
+  resetAllMoneyMocks();
   setApiMode("mock");
   registerRealisedFxMockOps();
 });
@@ -40,24 +44,45 @@ describe("payments_realised_fx (#169)", () => {
     expect(REALISED_GROUPS).toEqual(["month", "customer", "shipment", "invoice", "payment"]);
   });
 
-  it("serves USD and EUR receipts against an INR base, one with a missing rate", async () => {
-    const r = await callOp("payments_realised_fx", { query: { group_by: "customer", lines: true } });
+  it("serves the demo's foreign-currency receipts against an INR base, one with a missing rate", async () => {
+    const r = await callOp("payments_realised_fx", { query: { date_from: ALL_TIME, group_by: "customer", lines: true } });
+    const lines = r.lines!;
     expect(r.base_currency).toBe("INR");
     expect(r.group_by).toBe("customer");
-    expect(r.totals).toMatchObject({ gains: "19500.00", losses: "-1200.00", net: "18300.00", count: 4, missing: 1 });
-    expect(r.groups.map((g) => g.label).sort()).toEqual(["Synthetic Buyer GmbH", "Synthetic Buyer Inc"]);
-    expect(new Set(r.lines!.map((l) => l.invoice_currency))).toEqual(new Set(["USD", "EUR"]));
-    const missing = r.lines!.find((l) => l.missing)!;
-    expect(missing).toMatchObject({ gain: null, realised_rate: null, status: "realised_rate_missing" });
-    expect(r.missing_rates).toEqual([{ currency: "EUR", base_currency: "INR", on: missing.realised_on }]);
+    expect(lines.length).toBeGreaterThan(2);
+    expect(r.totals).toMatchObject({ count: lines.length, missing: 1 });
+    expect(new Set(lines.map((l) => l.invoice_currency)).size).toBeGreaterThan(1);
+    // the ids are the demo's own invoices and receipts, so INV-02 and the receipt drawer find their line
+    const s = moneyDb();
+    for (const l of lines) {
+      expect(s.invoices.some((i) => i.id === l.invoice_id)).toBe(true);
+      expect(s.payments.some((p) => p.id === l.payment_id)).toBe(true);
+    }
+    const missing = lines.filter((l) => l.missing);
+    expect(missing).toHaveLength(1);
+    expect(missing[0]).toMatchObject({ gain: null, realised_rate: null, status: "realised_rate_missing" });
+    expect(r.missing_rates).toEqual([{ currency: missing[0]!.invoice_currency, base_currency: "INR", on: missing[0]!.realised_on }]);
+    expect(r.groups.length).toBeGreaterThan(0);
     expect(r.rates.length).toBeGreaterThan(0);
   });
 
-  it("filters by currency and range, and leaves the lines out unless asked", async () => {
-    const usd = await callOp("payments_realised_fx", { query: { currency: "USD" } });
-    expect(usd.lines).toBeUndefined();
-    expect(usd.totals).toMatchObject({ count: 2, missing: 0, net: "13800.00" });
-    const none = await callOp("payments_realised_fx", { query: { date_from: "2020-01-01", date_to: "2020-01-31", group_by: "month" } });
+  it("always returns lines (empty unless asked), like the backend", async () => {
+    const r = await callOp("payments_realised_fx", { query: { date_from: ALL_TIME } });
+    expect(r.lines).toEqual([]);
+    expect(r.totals.count).toBeGreaterThan(0);
+    expect(r.groups).toEqual([]);
+  });
+
+  it("filters by customer and by the receipt's value date", async () => {
+    const all = (await callOp("payments_realised_fx", { query: { date_from: ALL_TIME, lines: true } })).lines!;
+    const one = all[0]!;
+    const byCustomer = await callOp("payments_realised_fx", { query: { date_from: ALL_TIME, customer_id: one.customer_id, lines: true } });
+    expect(byCustomer.lines!.length).toBeGreaterThan(0);
+    expect(byCustomer.lines!.every((l) => l.customer_id === one.customer_id)).toBe(true);
+    const byDay = await callOp("payments_realised_fx", { query: { date_from: one.realised_on, date_to: one.realised_on, lines: true } });
+    expect(byDay.lines!.some((l) => l.payment_id === one.payment_id)).toBe(true);
+    expect(byDay.lines!.every((l) => l.realised_on === one.realised_on)).toBe(true);
+    const none = await callOp("payments_realised_fx", { query: { date_from: "2000-01-01", date_to: "2000-01-31", group_by: "month" } });
     expect(none.totals).toMatchObject({ count: 0, gains: "0.00", losses: "0.00" });
     expect(none.groups).toEqual([]);
   });
