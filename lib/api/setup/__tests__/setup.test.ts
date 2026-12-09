@@ -55,18 +55,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   revoke_api_key: UNTRACKED,
   list_api_key_requests: UNTRACKED,
   list_api_scopes: UNTRACKED,
-  // SET-18 entities (and SET-06 member entities)
-  list_entities: UNTRACKED,
-  get_entity: UNTRACKED,
-  create_entity: UNTRACKED,
-  update_entity: UNTRACKED,
-  delete_entity: UNTRACKED,
-  get_group_summary: UNTRACKED,
-  list_intercompany_links: UNTRACKED,
-  list_entity_numbering_series: UNTRACKED,
-  put_entity_numbering_series: UNTRACKED,
-  get_member_entities: UNTRACKED,
-  put_member_entities: UNTRACKED,
   // SET-20 webhooks
   list_webhook_subscriptions: UNTRACKED,
   get_webhook_subscription: UNTRACKED,
