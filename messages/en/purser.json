@@ -29,6 +29,7 @@
     },
     "untitled": "New conversation",
     "showArchived": "Show archived",
+    "archivedHint": "Archived conversations are hidden. Turn on Show archived to see them.",
     "messages": "{count, plural, one {# message} other {# messages}}",
     "skill": "Skill · {name}",
     "label": "Conversations",

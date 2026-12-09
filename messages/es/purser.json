@@ -29,6 +29,7 @@
     },
     "untitled": "Nueva conversación",
     "showArchived": "Mostrar archivadas",
+    "archivedHint": "Las conversaciones archivadas están ocultas. Activa «Mostrar archivadas» para verlas.",
     "messages": "{count, plural, one {# mensaje} other {# mensajes}}",
     "skill": "Habilidad · {name}",
     "label": "Conversaciones",
