@@ -618,7 +618,13 @@
     "latency": "Durée",
     "workflow": "Workflow",
     "traceId": "Identifiant de trace",
-    "noPrompts": "Les prompts et les sorties brutes du modèle ne sont jamais affichés."
+    "noPrompts": "Les prompts et les sorties brutes du modèle ne sont jamais affichés.",
+    "task": "Tâche",
+    "links": {
+      "title": "Lié",
+      "document": "Document {n}",
+      "audit": "{count, plural, one {# entrée d’audit} other {# entrées d’audit}}"
+    }
   },
   "accuracy": {
     "title": "Précision",

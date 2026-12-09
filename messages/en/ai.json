@@ -618,7 +618,13 @@
     "latency": "Time",
     "workflow": "Workflow",
     "traceId": "Trace id",
-    "noPrompts": "Prompts and raw model output are never shown."
+    "noPrompts": "Prompts and raw model output are never shown.",
+    "task": "Task",
+    "links": {
+      "title": "Linked",
+      "document": "Document {n}",
+      "audit": "{count, plural, one {# audit entry} other {# audit entries}}"
+    }
   },
   "accuracy": {
     "title": "Accuracy",

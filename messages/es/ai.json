@@ -618,7 +618,13 @@
     "latency": "Tiempo",
     "workflow": "Flujo de trabajo",
     "traceId": "Id de traza",
-    "noPrompts": "Nunca se muestran las instrucciones ni la salida bruta del modelo."
+    "noPrompts": "Nunca se muestran las instrucciones ni la salida bruta del modelo.",
+    "task": "Tarea",
+    "links": {
+      "title": "Vinculado",
+      "document": "Documento {n}",
+      "audit": "{count, plural, one {# registro de auditoría} other {# registros de auditoría}}"
+    }
   },
   "accuracy": {
     "title": "Precisión",
