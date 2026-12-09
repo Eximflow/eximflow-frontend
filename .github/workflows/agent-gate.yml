@@ -21,10 +21,6 @@ jobs:
     timeout-minutes: 45
     env:
       GATE_MESSAGE: ${{ github.event.head_commit.message }}
-      # Same as CI's mock e2e build (NEXT_PUBLIC_* are inlined at build time).
-      NEXT_PUBLIC_API_MODE: mock
-      NEXT_PUBLIC_MOCK_LATENCY_MS: "250"
-      NEXT_PUBLIC_DEV_CATALOGUE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -63,6 +59,11 @@ jobs:
         if: ${{ !cancelled() && steps.args.outputs.e2e != '' }}
         env:
           ARGS: ${{ steps.args.outputs.e2e }}
+          # Same as CI's mock e2e build (NEXT_PUBLIC_* are inlined at build time). Only here: unit tests run
+          # without them, as in CI's `check` job.
+          NEXT_PUBLIC_API_MODE: mock
+          NEXT_PUBLIC_MOCK_LATENCY_MS: "250"
+          NEXT_PUBLIC_DEV_CATALOGUE: "1"
         run: printf '%s' "$ARGS" | xargs pnpm e2e --reporter=line,github
       - uses: actions/upload-artifact@v4
         if: failure() && steps.args.outputs.e2e != ''
