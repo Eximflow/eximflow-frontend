@@ -495,8 +495,6 @@
   "runs": {
     "title": "AI runs",
     "detail": "Run",
-    "steps": "Steps",
-    "tools": "Tools used",
     "calls": "Model calls",
     "cost": "Cost",
     "timing": "Timing",
@@ -505,7 +503,6 @@
       "waiting": "Waiting for you",
       "approved": "Approved",
       "edited": "Edited and approved",
-      "done_for_you": "Done for you",
       "rejected": "Rejected",
       "undone": "Undone",
       "expired": "Expired",
@@ -521,15 +518,6 @@
       "needs_review": "Needs review",
       "deferred": "Deferred",
       "failed": "Failed"
-    },
-    "stepKinds": {
-      "read": "Read",
-      "check": "Checked",
-      "decide": "Decided",
-      "tool": "Looked up",
-      "propose": "Proposed",
-      "write": "Wrote",
-      "wait": "Waited"
     },
     "activity": "AI activity",
     "activityEmpty": "No AI activity on this record yet.",
@@ -589,16 +577,12 @@
     "attempts": "{count, plural, one {# attempt} other {# attempts}}",
     "tokens": "Tokens",
     "cached": "{pct}% from cache",
-    "confidence": "Confidence",
     "tiers": {
       "decide": "Small model",
       "fast": "Fast model",
       "frontier": "Large model"
     },
-    "output": "What it produced",
     "stepTiming": "Took {time}",
-    "noTools": "No tools used.",
-    "noEvidence": "No evidence recorded.",
     "noCalls": "No model calls: rules decided.",
     "purpose": "Purpose",
     "purposes": {
@@ -616,8 +600,6 @@
       "invalid": "Invalid output"
     },
     "latency": "Time",
-    "workflow": "Workflow",
-    "traceId": "Trace id",
     "noPrompts": "Prompts and raw model output are never shown.",
     "task": "Task",
     "links": {

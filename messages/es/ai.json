@@ -495,8 +495,6 @@
   "runs": {
     "title": "Ejecuciones de IA",
     "detail": "Ejecución",
-    "steps": "Pasos",
-    "tools": "Herramientas usadas",
     "calls": "Llamadas al modelo",
     "cost": "Costo",
     "timing": "Tiempos",
@@ -505,7 +503,6 @@
       "waiting": "Pendiente para ti",
       "approved": "Aprobado",
       "edited": "Editado y aprobado",
-      "done_for_you": "Hecho por ti",
       "rejected": "Rechazado",
       "undone": "Deshecho",
       "expired": "Caducado",
@@ -521,15 +518,6 @@
       "needs_review": "Requiere revisión",
       "deferred": "Aplazada",
       "failed": "Fallida"
-    },
-    "stepKinds": {
-      "read": "Leyó",
-      "check": "Revisó",
-      "decide": "Decidió",
-      "tool": "Consultó",
-      "propose": "Propuso",
-      "write": "Escribió",
-      "wait": "Esperó"
     },
     "activity": "Actividad de IA",
     "activityEmpty": "Todavía no hay actividad de IA en este registro.",
@@ -589,16 +577,12 @@
     "attempts": "{count, plural, one {# intento} other {# intentos}}",
     "tokens": "Tokens",
     "cached": "{pct} % de caché",
-    "confidence": "Confianza",
     "tiers": {
       "decide": "Modelo pequeño",
       "fast": "Modelo rápido",
       "frontier": "Modelo grande"
     },
-    "output": "Lo que produjo",
     "stepTiming": "Tardó {time}",
-    "noTools": "No se usaron herramientas.",
-    "noEvidence": "No se registró evidencia.",
     "noCalls": "Sin llamadas al modelo: decidieron las reglas.",
     "purpose": "Finalidad",
     "purposes": {
@@ -616,8 +600,6 @@
       "invalid": "Salida no válida"
     },
     "latency": "Tiempo",
-    "workflow": "Flujo de trabajo",
-    "traceId": "Id de traza",
     "noPrompts": "Nunca se muestran las instrucciones ni la salida bruta del modelo.",
     "task": "Tarea",
     "links": {
