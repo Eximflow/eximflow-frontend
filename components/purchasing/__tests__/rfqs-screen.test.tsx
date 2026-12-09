@@ -5,10 +5,11 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui/toast";
 import { setApiMode } from "@/lib/api/core";
+import { defineMockOp } from "@/lib/api/core/ops";
 import { makeQueryClient } from "@/lib/api/core/query-client";
-import { setMockPermissions } from "@/lib/api/products/mock-kit";
+import { conflict, fieldError, preconditionFailed, setMockPermissions } from "@/lib/api/products/mock-kit";
 import { resetPurchasingMock } from "@/lib/api/purchasing";
-import { resetRfqMock, rfqApi } from "@/lib/api/purchasing/rfq";
+import { bestQuoteIds, rankQuotes, resetRfqMock, rfqApi, type RfqQuote } from "@/lib/api/purchasing/rfq";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { RfqsScreen } from "../rfqs-screen";
 
@@ -158,5 +159,82 @@ describe("ac5_states", () => {
     setMockPermissions([]);
     renderScreen();
     expect(await screen.findByText("You don't have access to this")).toBeTruthy();
+  });
+});
+
+describe("transitions follow the backend map", () => {
+  it("closed only from awarded; cancelled from every non-terminal status, awarded included", async () => {
+    const all = await rfqApi().list();
+    const by = (ref: string) => all.find((r) => r.ref === ref)!;
+    await expect(rfqApi().transition(by("RFQ-26-0002").id, "closed", "done")).rejects.toMatchObject({ status: 409, code: "invalid_transition" });
+    await expect(rfqApi().transition(by("RFQ-26-0001").id, "closed", "done")).rejects.toMatchObject({ code: "invalid_transition" });
+    await expect(rfqApi().transition(by("RFQ-26-0004").id, "cancelled", "  ")).rejects.toMatchObject({ status: 422, code: "reason_required" });
+    for (const ref of ["RFQ-26-0004", "RFQ-26-0002", "RFQ-26-0001"]) expect((await rfqApi().transition(by(ref).id, "cancelled", "Not needed")).status).toBe("cancelled");
+    expect((await rfqApi().transition(by("RFQ-26-0003").id, "closed", "Delivered")).status).toBe("closed");
+    await expect(rfqApi().transition(by("RFQ-26-0003").id, "cancelled", "late")).rejects.toMatchObject({ code: "invalid_transition" });
+  });
+
+  it("the drawer offers Close only on awarded and Cancel on every non-terminal status", async () => {
+    renderScreen();
+    let drawer = await openRfq("RFQ-26-0003");
+    expect(within(drawer).getByRole("button", { name: "Close RFQ" })).toBeTruthy();
+    expect(within(drawer).getByRole("button", { name: "Cancel RFQ" })).toBeTruthy();
+    expect(within(drawer).queryByRole("button", { name: "Enter quote" })).toBeNull();
+    fireEvent.keyDown(drawer, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    drawer = await openRfq("RFQ-26-0001");
+    expect(within(drawer).queryByRole("button", { name: "Close RFQ" })).toBeNull();
+    expect(within(drawer).getByRole("button", { name: "Cancel RFQ" })).toBeTruthy();
+  });
+});
+
+describe("hidden costs", () => {
+  const q = (id: string, price: string | null, lead: number): RfqQuote => ({ id, supplier_id: id, supplier_name: id, supplier_country: null, unit_price: price, currency: "USD", lead_time_days: lead, valid_until: null, incoterm: null, notes: null, received_at: "2026-12-01T00:00:00Z" });
+  it("leaves unpriced quotes out of the best price and sorts them last", () => {
+    const quotes = [q("hidden", null, 1), q("a", "2", 9), q("b", "1", 9)];
+    expect(rankQuotes(quotes).map((x) => x.id)).toEqual(["b", "a", "hidden"]);
+    expect([...bestQuoteIds(quotes)]).toEqual(["b"]);
+    expect(bestQuoteIds([q("hidden", null, 1)]).size).toBe(0);
+  });
+});
+
+describe("server errors in dialogs", () => {
+  it("ac3: a server field error reaches the supplier field", async () => {
+    defineMockOp("add_supplier_rfq_quote", () => {
+      throw fieldError("supplier_id", "supplier_not_invited", "supplier_not_invited");
+    });
+    renderScreen();
+    const drawer = await openRfq("RFQ-26-0002");
+    fireEvent.click(within(drawer).getByRole("button", { name: "Enter quote" }));
+    const dialog = await screen.findByRole("dialog", { name: /Quote for RFQ-26-0002/ });
+    fireEvent.change(within(dialog).getByRole("textbox", { name: /Price per/ }), { target: { value: "1.5" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save quote" }));
+    expect(await within(dialog).findByText("That supplier wasn't asked to quote.")).toBeTruthy();
+  });
+
+  it("ac4: a 409 on award shows its text and refreshes the RFQ", async () => {
+    defineMockOp("award_supplier_rfq", async ({ path }) => {
+      await rfqApi().transition(path!.rfq_id, "cancelled", "Withdrawn elsewhere");
+      throw conflict("not_editable", "locked");
+    });
+    renderScreen();
+    const drawer = await openRfq("RFQ-26-0001");
+    fireEvent.click(within(drawer).getAllByRole("button", { name: "Award" })[0]);
+    const dialog = await screen.findByRole("dialog", { name: /Award to/ });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Award" }));
+    expect(await within(dialog).findByText("This RFQ can't change in its current status. It has been refreshed.")).toBeTruthy();
+    expect((await screen.findAllByText("Cancelled")).length).toBeGreaterThan(0);
+  });
+
+  it("ac4: a 412 on award shows the conflict text", async () => {
+    defineMockOp("award_supplier_rfq", () => {
+      throw preconditionFailed("stale", "stale");
+    });
+    renderScreen();
+    const drawer = await openRfq("RFQ-26-0001");
+    fireEvent.click(within(drawer).getAllByRole("button", { name: "Award" })[0]);
+    const dialog = await screen.findByRole("dialog", { name: /Award to/ });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Award" }));
+    expect(await within(dialog).findByText("Someone changed this RFQ. It has been refreshed; try again.")).toBeTruthy();
   });
 });

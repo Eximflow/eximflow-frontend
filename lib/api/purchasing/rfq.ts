@@ -12,7 +12,7 @@ import { DAY, fromNow, mockResponse } from "@/lib/api/core/mock";
 import { DEFAULT_PAGE_SIZE, useCursorList } from "@/lib/api/core/pagination";
 import type { Schema } from "@/lib/api/core/typed";
 import { cmp, tryDec } from "@/lib/api/products/decimal";
-import { checkVersion, conflict, fieldError, fixtureId, newId, notFound, nowIso, pageOf, requirePermission } from "@/lib/api/products/mock-kit";
+import { checkVersion, conflict, fieldError, fixtureId, newId, notFound, nowIso, pageOf, requirePermission, unprocessable } from "@/lib/api/products/mock-kit";
 import { pid } from "@/lib/api/products/fixtures";
 import { partyById, SUPPLIERS } from "@/lib/api/products/parties";
 import { mockProduct } from "@/lib/api/products/mock";
@@ -33,15 +33,19 @@ export interface RfqListQuery {
 
 /** Quotes ranked for comparison: cheapest in each currency first, then shortest lead time. */
 export function rankQuotes(quotes: readonly RfqQuote[]): RfqQuote[] {
-  return [...quotes].sort((a, b) => a.currency.localeCompare(b.currency) || cmp(a.unit_price ?? "0", b.unit_price ?? "0") || (a.lead_time_days ?? 999) - (b.lead_time_days ?? 999));
+  // A quote without a price (costs hidden from this person) sorts after every priced one.
+  return [...quotes].sort(
+    (a, b) => Number(a.unit_price == null) - Number(b.unit_price == null) || a.currency.localeCompare(b.currency) || (a.unit_price != null && b.unit_price != null ? cmp(a.unit_price, b.unit_price) : 0) || (a.lead_time_days ?? 999) - (b.lead_time_days ?? 999),
+  );
 }
 
 /** The best quote per currency (lowest price), for the "Best price" tag. */
 export function bestQuoteIds(quotes: readonly RfqQuote[]): Set<string> {
   const best = new Map<string, RfqQuote>();
   for (const q of quotes) {
+    if (q.unit_price == null) continue;
     const cur = best.get(q.currency);
-    if (!cur || cmp(q.unit_price ?? "0", cur.unit_price ?? "0") < 0) best.set(q.currency, q);
+    if (!cur || cmp(q.unit_price, cur.unit_price ?? q.unit_price) < 0) best.set(q.currency, q);
   }
   return new Set([...best.values()].map((q) => q.id));
 }
@@ -96,12 +100,24 @@ let rfqs: Rfq[] | null = null;
 const store = () => (rfqs ??= fixtures());
 export function resetRfqMock(): void {
   rfqs = null;
+  registerRfqMockOps(); // tests may have replaced a handler
 }
 const find = (id: string): Rfq => store().find((x) => x.id === id) ?? (() => { throw notFound("RFQ"); })();
 const save = (next: Rfq): Rfq => {
   rfqs = store().map((x) => (x.id === next.id ? next : x));
   return structuredClone(next);
 };
+/** The backend's SUPPLIER_RFQ_TRANSITIONS: `closed` only from awarded; `cancelled` from every non-terminal status. */
+export const RFQ_TRANSITIONS: Record<RfqStatus, readonly RfqStatus[]> = {
+  draft: ["sent", "cancelled"],
+  sent: ["quoted", "cancelled"],
+  quoted: ["awarded", "cancelled"],
+  awarded: ["closed", "cancelled"],
+  closed: [],
+  cancelled: [],
+};
+export const rfqCanMoveTo = (from: RfqStatus, to: RfqStatus): boolean => RFQ_TRANSITIONS[from].includes(to);
+
 const requireDraft = (r: Rfq) => {
   if (r.status !== "draft") throw conflict("rfq_not_draft", "Only a draft RFQ can be edited or sent.");
 };
@@ -145,7 +161,8 @@ const mock = {
   addQuote: async (id: string, q: RfqQuoteIn): Promise<Rfq> => {
     requirePermission("trade:write");
     const r = find(id);
-    if (r.status === "awarded" || r.status === "closed" || r.status === "cancelled" || r.status === "draft") throw conflict("not_editable", "This RFQ can't take quotes.");
+    if (r.status === "draft") throw conflict("rfq_not_sent", "Send the request before recording quotes.");
+    if (r.status === "awarded" || r.status === "closed" || r.status === "cancelled") throw conflict("not_editable", "This RFQ can't take quotes.");
     if (!r.supplier_ids.includes(q.supplier_id)) throw fieldError("supplier_id", "supplier_not_invited", "supplier_not_invited");
     if (!q.currency || q.currency.length < 3) throw fieldError("currency", "unknown_currency", "unknown_currency");
     const price = tryDec(String(q.unit_price));
@@ -171,16 +188,14 @@ const mock = {
   transition: async (id: string, b: Schema<"SupplierRfqTransition">, ifMatch: string | undefined): Promise<Rfq> => {
     requirePermission("trade:write");
     const r = find(id);
-    if (r.status === "awarded" || r.status === "closed" || r.status === "cancelled") throw conflict("not_editable", "This RFQ is already finished.");
+    if (!rfqCanMoveTo(r.status, b.to)) throw conflict("invalid_transition", `A request that is ${r.status} can't be moved to ${b.to}.`, { status: r.status, to: b.to });
+    if (b.to === "cancelled" && !(b.reason ?? "").trim()) throw unprocessable("reason_required", "Give a reason.");
     checkVersion(r.version, ifMatch, false);
     return mockResponse(save({ ...r, status: b.to, status_reason: b.reason ?? null, version: r.version + 1 }));
   },
 };
 
-let registered = false;
 export function registerRfqMockOps(): void {
-  if (registered) return;
-  registered = true;
   defineMockOp("list_supplier_rfqs", ({ query }) => mock.list(query ?? {}));
   defineMockOp("get_supplier_rfq", ({ path }) => mock.get(path!.rfq_id));
   defineMockOp("create_supplier_rfq", ({ body }) => mock.create(body!));

@@ -26,7 +26,7 @@ function useRfqError(): (e: unknown) => string {
   const generic = useApiErrorText("purchasing");
   return (e) => {
     if (isConflictError(e)) return lt("rfq.conflict");
-    if (isApiError(e) && e.code && lt.has(`rfq.errors.${e.code}`)) return lt(`rfq.errors.${e.code}`);
+    if (isApiError(e) && e.code && lt.has(`rfq.errors.${e.code}`)) return lt(`rfq.errors.${e.code}`, (e.problem.details ?? {}) as Record<string, unknown>);
     return generic(e);
   };
 }
@@ -78,7 +78,7 @@ export function RfqsScreen() {
       >
         <DataTable label={t("rfq.title")} list={list} rows={rows} columns={columns} getRowId={(r) => r.id} sorting="client" onRowOpen={(r) => setOpen(r.id)} hasMore={rfqs.hasMore} loadingMore={rfqs.isLoadingMore} onLoadMore={() => void rfqs.loadMore()} persistKey="rfqs" />
       </ListPage>
-      {current && <RfqDrawer rfq={current} canWrite={canWrite} onClose={() => setOpen(null)} />}
+      {current && <RfqDrawer key={current.id} rfq={current} canWrite={canWrite} onClose={() => setOpen(null)} />}
       {creating && <NewRfqDialog onClose={() => setCreating(false)} onCreated={(id) => setOpen(id)} />}
     </>
   );
@@ -98,8 +98,9 @@ function RfqDrawer({ rfq, canWrite, onClose }: { rfq: Rfq; canWrite: boolean; on
   const ranked = rankQuotes(rfq.quotes);
   const best = bestQuoteIds(rfq.quotes);
   const waiting = rfq.supplier_ids.filter((s) => !rfq.quotes.some((q) => q.supplier_id === s));
-  const finished = rfq.status === "awarded" || rfq.status === "closed" || rfq.status === "cancelled";
-  const canQuote = canWrite && (rfq.status === "sent" || rfq.status === "quoted");
+  const terminal = rfq.status === "closed" || rfq.status === "cancelled";
+  const locked = terminal || rfq.status === "awarded";
+  const canQuote = canWrite && rfq.costs_visible && (rfq.status === "sent" || rfq.status === "quoted");
   const sentToast = () => toast(t("rfq.sentForApproval", { count: rfq.supplier_ids.length }), { tone: "ok", action: { label: t("rfq.openApprovals"), onClick: () => router.push("/approvals") } });
   return (
     <Drawer open onClose={onClose} size="md" title={`${rfq.ref} · ${rfq.product_name}`} description={t("rfq.drawerHint", { qty: qtyText(rfq.quantity), unit: unitLabel(rfq.unit) })}>
@@ -108,19 +109,20 @@ function RfqDrawer({ rfq, canWrite, onClose }: { rfq: Rfq; canWrite: boolean; on
         {notice && <Callout tone="warn">{notice}</Callout>}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <StatusText tone={TONE[rfq.status]}>{lt(`rfq.statuses.${rfq.status}`)}</StatusText>
-          {canWrite && !finished && (
+          {canWrite && !terminal && (
             <span className="flex flex-wrap items-center gap-2">
               {rfq.status === "draft" && (
                 <Button
                   size="sm"
                   variant="primary"
                   loading={send.isPending}
-                  onClick={() =>
-                    send
+                  onClick={() => {
+                    setNotice(null);
+                    void send
                       .mutateAsync(rfq.version)
                       .then(sentToast)
-                      .catch((e) => setNotice(rfqError(e)))
-                  }
+                      .catch((e) => setNotice(rfqError(e)));
+                  }}
                 >
                   {t("rfq.sendAction")}
                 </Button>
@@ -130,7 +132,7 @@ function RfqDrawer({ rfq, canWrite, onClose }: { rfq: Rfq; canWrite: boolean; on
                   {t("rfq.enterQuote")}
                 </Button>
               )}
-              {rfq.status !== "draft" && (
+              {rfq.status === "awarded" && (
                 <Button size="sm" variant="ghost" onClick={() => setEnding("closed")}>
                   {t("rfq.close")}
                 </Button>
@@ -188,7 +190,7 @@ function RfqDrawer({ rfq, canWrite, onClose }: { rfq: Rfq; canWrite: boolean; on
             })}
           </ul>
         )}
-        {waiting.length > 0 && !finished && (
+        {waiting.length > 0 && !locked && (
           <p className="m-0 text-[12.5px] text-ink-4">
             {t("rfq.waitingFor", { names: waiting.map((s) => SUPPLIERS.find((x) => x.id === s)?.name ?? "").join(", ") })}
           </p>
