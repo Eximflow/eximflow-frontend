@@ -233,7 +233,11 @@ export interface paths {
          * Draft the empty fields of a form with AI, each with its evidence
          * @description Values come with a verbatim quote from the source (or the record they come from) and a
          *     confidence; prices, customers and products come from your records, never from the source.
-         *     Fields already filled in `current` are never offered. 403 permission or `costs_hidden`, 404
+         *     Fields already filled in `current` are never offered. Kind `message` writes the composer's
+         *     `subject` (email only; `current.channel`) and `body` and never states a figure, link or
+         *     address the source or instruction doesn't (`unsupported_fact`). A scanned document is read
+         *     by OCR, else from its page images (`evidence[].verified` false). 403 permission or
+         *     `costs_hidden`, 404
          *     subject or source, 409 `ai_feature_disabled` / `document_not_ready`, 422
          *     `draft_source_required` / `draft_subject_unsupported` / `document_no_text` / `draft_failed`,
          *     503 `draft_deferred`.
@@ -21653,6 +21657,11 @@ export interface components {
             record_type?: string | null;
             /** Source Label */
             source_label: string;
+            /**
+             * Verified
+             * @default true
+             */
+            verified: boolean;
         };
         /** DraftFieldRead */
         DraftFieldRead: {
@@ -21675,7 +21684,7 @@ export interface components {
          * DraftKind
          * @enum {string}
          */
-        DraftKind: "quotation" | "party" | "contact";
+        DraftKind: "quotation" | "party" | "contact" | "message";
         /** DraftKindFieldRead */
         DraftKindFieldRead: {
             /** Label */
@@ -21693,7 +21702,7 @@ export interface components {
              * Reason
              * @enum {string}
              */
-            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid";
+            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact";
         };
         /** DraftRunRead */
         DraftRunRead: {
@@ -41292,6 +41301,18 @@ export interface components {
         };
         /** SavedViewCreate */
         SavedViewCreate: {
+            /**
+             * Columns
+             * @description Column keys in display order; null means the report's default columns. Checked against the report on report pages.
+             */
+            columns?: string[] | null;
+            /**
+             * Display
+             * @description Presentation hints the server stores without reading (up to 2,000 bytes). Recommended: {"show": "table"|"chart"|"both", "chart": {"kind", "measure", "dimension", "series_by", "top"} | null}.
+             */
+            display?: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
             /** Filters */
             filters?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -41310,14 +41331,25 @@ export interface components {
              * @default false
              */
             show_empty: boolean;
+            /**
+             * Sort
+             * @description A column key; `-` for descending.
+             */
+            sort?: string | null;
         };
         /** SavedViewRead */
         SavedViewRead: {
+            /** Columns */
+            columns?: string[] | null;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
+            /** Display */
+            display?: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
             /** Filters */
             filters: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -41338,6 +41370,8 @@ export interface components {
             scope: components["schemas"]["SavedViewScope"];
             /** Show Empty */
             show_empty: boolean;
+            /** Sort */
+            sort?: string | null;
             /**
              * Updated At
              * Format: date-time
@@ -41353,6 +41387,18 @@ export interface components {
         SavedViewScope: "user" | "team";
         /** SavedViewUpdate */
         SavedViewUpdate: {
+            /**
+             * Columns
+             * @description Column keys in display order; null means the report's default columns. Checked against the report on report pages.
+             */
+            columns?: string[] | null;
+            /**
+             * Display
+             * @description Presentation hints the server stores without reading (up to 2,000 bytes). Recommended: {"show": "table"|"chart"|"both", "chart": {"kind", "measure", "dimension", "series_by", "top"} | null}.
+             */
+            display?: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
             /** Filters */
             filters?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -41364,6 +41410,11 @@ export interface components {
             name?: string | null;
             /** Show Empty */
             show_empty?: boolean | null;
+            /**
+             * Sort
+             * @description A column key; null clears it (the report's default sort).
+             */
+            sort?: string | null;
         };
         /**
          * ScreenedList
@@ -99695,6 +99746,8 @@ export interface operations {
                 sort?: string | null;
                 cursor?: string | null;
                 limit?: number | null;
+                /** @description Every group's subtotals and the totals, no rows (for charts). Needs group_by; cursor and limit are ignored. */
+                groups_only?: boolean;
             };
             header?: never;
             path: {
