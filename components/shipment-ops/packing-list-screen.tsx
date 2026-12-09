@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ApiError } from "@/lib/api/core/errors";
+import { getApiMode } from "@/lib/api/core/config";
 import { cn } from "@/lib/cn";
 import { useShipmentFacts, type ShipmentFacts } from "@/lib/api/shipment-ops/facts";
 import { formatContainerNumber, useContainers } from "@/lib/api/containers";
@@ -34,6 +35,7 @@ import { DraftWithAiButton } from "@/components/ai";
 import { ErrorPanel, GridEditor, GridSkeleton, type GridColumn, type GridRow, StatusText } from "@/components/patterns";
 import { Button, Callout, Dialog, DropdownMenu, IconButton, NumberInput, TextInput, Textarea, useToast } from "@/components/ui";
 import { IconMore, IconPlus, IconSpark } from "@/components/ui/icons";
+import { LabelsDialog } from "./labels-dialog";
 import { errorCode, errorDetails, useOpsErrorText, useOpsT, useOpsWrite, type OpsT, qty, trimZeros, useOpsCanWrite, ClosedNotice } from "./shared";
 
 /* ------------------------------------------------------------------ grid rows */
@@ -196,6 +198,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const write = useOpsWrite(facts);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [dirty, setDirty] = useState(false);
+  const [labelsOpen, setLabelsOpen] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [serverRows, setServerRows] = useState<Record<string, Record<string, string>>>({});
   const [listError, setListError] = useState<string | null>(null);
@@ -363,6 +366,9 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
         actions={
           <div className="flex items-center gap-1.5">
             {pl.data && <StatusText tone={final ? "ok" : "info"} className="max-md:hidden">{final ? t("packingList.finalRev", { revision: pl.data.revision }) : t("packingList.state.draft")}</StatusText>}
+            <Button size="sm" variant="secondary" onClick={() => setLabelsOpen(true)} disabled={!pl.data?.exists} title={pl.data?.exists ? undefined : t("labels.saveFirst")}>
+              {t("labels.action")}
+            </Button>
             {canWrite && !final && (
               <Button size="sm" variant="secondary" onClick={() => void doSave()} disabled={!dirty} loading={save.isPending} className="max-md:hidden" aria-keyshortcuts="Meta+S">
                 {t("packingForm.save")}
@@ -561,6 +567,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
           }}
         />
       )}
+      <LabelsDialog open={labelsOpen} onClose={() => setLabelsOpen(false)} shipmentId={getApiMode() === "mock" ? facts.ref : facts.id} />
       {write.dialog}
     </>
   );
