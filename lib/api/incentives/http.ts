@@ -3,7 +3,7 @@ import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
 import { request } from "@/lib/api/core/http";
 import type { Query } from "@/lib/api/core/config";
-import type { ComplianceItem, IncentivesApi, Licence, Scrip } from "./api";
+import type { ComplianceItem, IncentivesApi, Licence } from "./api";
 
 const id = (v: string) => encodeURIComponent(v);
 

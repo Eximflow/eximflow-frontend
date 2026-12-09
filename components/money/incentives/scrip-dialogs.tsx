@@ -118,7 +118,9 @@ export function AddScripDialog({ open, onClose }: { open: boolean; onClose: () =
   const create = useCreateScrip();
   const programmes = scripProgrammes(pack.code, pack.programmes);
   const [number, setNumber] = useState("");
-  const [programme, setProgramme] = useState("");
+  const [chosenProgramme, setProgramme] = useState("");
+  // The pack can still be loading when the dialog opens: until one is picked, the first scrip programme stands.
+  const programme = programmes.some((p) => p.code === chosenProgramme) ? chosenProgramme : (programmes[0]?.code ?? "");
   const [face, setFace] = useState("");
   const [issued, setIssued] = useState<string | null>(today);
   const [expires, setExpires] = useState<string | null>(null);
@@ -129,7 +131,7 @@ export function AddScripDialog({ open, onClose }: { open: boolean; onClose: () =
     setWasOpen(open);
     if (open) {
       setNumber("");
-      setProgramme(programmes[0]?.code ?? "");
+      setProgramme("");
       setFace("");
       setIssued(today);
       setExpires(null);
