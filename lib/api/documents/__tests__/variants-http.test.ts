@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { etagFor, setApiMode } from "@/lib/api/core";
 import { resetMockGates } from "@/lib/api/me/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
-import { DOCUMENTS_MOCK_IDS as ids, documentsApi, resetDocumentsMock } from "../index";
+import { DOCUMENTS_MOCK_IDS as ids, documentsApi, recordsApi, resetDocumentsMock } from "../index";
 
 interface Call {
   url: URL;
@@ -79,11 +79,26 @@ describe("buyer variants adapter", () => {
     expect(Object.keys(list[0]).sort()).toEqual(Object.keys(VARIANT).sort());
     expect(Object.keys(list[0].options).sort()).toEqual(Object.keys(VARIANT.options).sort());
     const created = await documentsApi.createVariant("PL", { party_id: ids.party("saigon"), locale: "en" });
+    // All four wording slots are always there, null when unset (as the backend returns them).
+    expect(Object.keys(list[0].wording).sort()).toEqual(["declaration", "footer", "marks_note", "payment_note"]);
+    expect(Object.keys(created.wording).sort()).toEqual(["declaration", "footer", "marks_note", "payment_note"]);
+    expect(created.wording.footer).toBeNull();
+    const cleared = await documentsApi.updateVariant("PL", created.id, { wording: { footer: "Thanks" } }, { ifMatch: etagFor(1) });
+    const back = await documentsApi.updateVariant("PL", created.id, { wording: { footer: null } }, { ifMatch: etagFor(2) });
+    expect(cleared.wording.footer).toBe("Thanks");
+    expect(back.wording).toEqual({ declaration: null, payment_note: null, marks_note: null, footer: null });
     expect(Object.keys(created).sort()).toEqual(Object.keys(VARIANT).sort());
-    const bad = await documentsApi.updateVariant("PL", created.id, { wording: { footer: "{{ x }}" } }, { ifMatch: etagFor(1) }).catch((e: { code?: string }) => e);
+    const bad = await documentsApi.updateVariant("PL", created.id, { wording: { footer: "{{ x }}" } }, { ifMatch: etagFor(3) }).catch((e: { code?: string }) => e);
     expect((bad as { code?: string }).code).toBe("variant_wording_invalid");
-    const lang = await documentsApi.updateVariant("PL", created.id, { locale: "xx" }, { ifMatch: etagFor(1) }).catch((e: { code?: string; problem?: { details?: { available?: string[] } } }) => e);
+    const lang = await documentsApi.updateVariant("PL", created.id, { locale: "xx" }, { ifMatch: etagFor(3) }).catch((e: { code?: string; problem?: { details?: { available?: string[] } } }) => e);
     expect((lang as { code?: string }).code).toBe("language_unavailable");
     expect((lang as { problem: { details: { available: string[] } } }).problem.details.available).toContain("en");
+  });
+
+  it("the buyer picker asks for customers and consignees only, once each", async () => {
+    setApiMode("http");
+    const calls = stub(200, { items: [], next_cursor: null });
+    await recordsApi().parties({ q: "rh", roles: ["customer", "consignee"] });
+    expect(calls.map((c) => c.url.searchParams.get("role")).sort()).toEqual(["consignee", "customer"]);
   });
 });

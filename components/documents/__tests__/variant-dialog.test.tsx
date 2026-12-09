@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
+import { usePermissions } from "@/lib/permissions";
 import { ApiError } from "@/lib/api/core";
 import { setApiMode } from "@/lib/api/core";
 import { setCurrentDemo } from "@/lib/auth/demo";
@@ -21,7 +22,13 @@ beforeEach(() => {
 /** The screen opens the dialog with the list already cached; the gate does the same here. */
 function Gate({ children }: { children: ReactNode }) {
   const variants = useTemplateVariants("CI");
-  return variants.data ? <>{children}</> : null;
+  const { ready } = usePermissions();
+  return variants.data ? (
+    <>
+      {ready && <span data-testid="permissions-ready" />}
+      {children}
+    </>
+  ) : null;
 }
 
 async function open() {
@@ -62,7 +69,7 @@ describe("buyer variant dialog", () => {
   it("ac3_read_only_without_permission: a viewer sees no save, archive or editable controls", async () => {
     setCurrentDemo("demo_viewer");
     await open();
-    await new Promise((r) => setTimeout(r, 100)); // let the person's permissions load
+    await screen.findByTestId("permissions-ready");
     expect(screen.queryByRole("button", { name: "Save settings" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Remove settings" })).toBeNull();
     expect(screen.getAllByRole("button", { name: "Close" }).length).toBeGreaterThan(0);

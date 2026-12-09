@@ -84,7 +84,7 @@ import type {
 import { BUILTIN_TEMPLATES, builtinSource, composeContext, documentHtml, sampleContext, templateView as templateViewOf } from "./compose";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
 import { generatedPages, receivedPages, slotBox } from "./pages";
-import { buildSeed, DAY_MS, extractionFor, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
+import { buildSeed, DAY_MS, extractionFor, fullWording, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
 import { CANONICAL_FIELDS, CHECK_RULES, DOCUMENT_TYPES, EXPECTED_FIELDS, fieldMeta, lcValues, masterValues, PARTIES, printedValues, PURCHASE_ORDERS, QUOTATIONS, receivedBaseValues, SALES_ORDERS, SHIPMENTS, shipmentSpec, type ShipmentSpec, typeName } from "./world";
 
 /* ---------------- state ---------------- */
@@ -1711,7 +1711,7 @@ export function createVariant(type: ComposeDocType, body: TemplateVariantCreate,
     if (variantFor(state.variants, type, body.party_id)) throw mockError(409, `${party.name} already has a variant for this document.`, { code: "variant_exists" });
     if (body.template_id) {
       const t = templateOf(body.template_id);
-      if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { field: "template_id" });
+      if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { code: "variant_template_mismatch", field: "template_id" });
     }
     const v: TemplateVariant = {
       id: newId("variant"),
@@ -1722,7 +1722,7 @@ export function createVariant(type: ComposeDocType, body: TemplateVariantCreate,
       locale: body.locale ?? party.language,
       template_id: body.template_id ?? null,
       options: { show_hs_codes: true, show_net_weight: true, show_origin_per_line: false, show_unit_prices: type !== "PL", show_buyer_po: true, amount_in_words: type === "CI" || type === "PI", ...(body.options ?? {}) },
-      wording: body.wording ?? {},
+      wording: fullWording(body.wording ?? {}),
       notes: body.notes ?? null,
       version: 1,
       created_at: now(),
@@ -1742,12 +1742,14 @@ export function updateVariant(type: ComposeDocType, id: string, body: TemplateVa
   checkVariantInput(type, body);
   if (body.template_id) {
     const t = templateOf(body.template_id);
-    if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { field: "template_id" });
+    if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { code: "variant_template_mismatch", field: "template_id" });
   }
-  if (body.locale !== undefined) v.locale = body.locale;
+  // null puts the language back to the buyer's own.
+  if (body.locale !== undefined) v.locale = body.locale ?? Object.values(PARTIES).find((p) => partyId(p.key) === v.party_id)?.language ?? "en";
   if (body.template_id !== undefined) v.template_id = body.template_id;
   if (body.options) v.options = { ...v.options, ...body.options };
-  if (body.wording) v.wording = { ...v.wording, ...body.wording };
+  // Only slots that are sent change; null clears one.
+  if (body.wording) v.wording = fullWording({ ...v.wording, ...Object.fromEntries(Object.entries(body.wording).filter(([, x]) => x !== undefined)) });
   if (body.notes !== undefined) v.notes = body.notes;
   v.version += 1;
   v.updated_at = now();

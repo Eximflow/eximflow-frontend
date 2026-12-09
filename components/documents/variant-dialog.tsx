@@ -11,7 +11,7 @@ import { usePermission } from "@/lib/permissions";
 import { useDebounced } from "@/components/patterns";
 import { Button, Checkbox, Combobox, Dialog, Select, Textarea, type Option } from "@/components/ui";
 import { useToast } from "@/components/ui/toast";
-import { useArchiveVariant, useCreateVariant, useParties, useTemplatePreview, useTemplateVariants, useUpdateVariant, type BuiltinTemplate, type ComposeDocType, type DocumentTemplate, type VariantOptions, type VariantWordingSlot } from "@/lib/api/documents";
+import { useArchiveVariant, useCreateVariant, useParties, useTemplatePreview, useTemplateVariants, useUpdateVariant, type BuiltinTemplate, type ComposeDocType, type DocumentTemplate, type PartyRole, type VariantOptions, type VariantWordingSlot } from "@/lib/api/documents";
 import { availableLanguages, defaultVariantOptions, pickTemplate } from "@/lib/api/documents/logic";
 import { useLanguageName } from "./generate-dialog";
 import { HtmlSheet, useDocT, useErrorCopy } from "./shared";
@@ -24,6 +24,8 @@ function availableFrom(e: unknown): string[] {
 }
 
 const OPTIONS: (keyof VariantOptions)[] = ["show_hs_codes", "show_net_weight", "show_origin_per_line", "show_unit_prices", "show_buyer_po", "amount_in_words"];
+/** Who can have a buyer variant (the backend accepts customers and consignees only). */
+const BUYER_ROLES: PartyRole[] = ["customer", "consignee"];
 const SLOTS: VariantWordingSlot[] = ["declaration", "payment_note", "marks_note", "footer"];
 
 export function VariantDialog({ type, variantId, templates, builtins, onClose }: { type: ComposeDocType; variantId: string | null; templates: DocumentTemplate[]; builtins: BuiltinTemplate[]; onClose: () => void }) {
@@ -38,13 +40,13 @@ export function VariantDialog({ type, variantId, templates, builtins, onClose }:
   const update = useUpdateVariant(type);
   const archive = useArchiveVariant(type);
   const [q, setQ] = useState("");
-  const parties = useParties(q);
+  const parties = useParties(q, { roles: BUYER_ROLES });
 
   const [party, setParty] = useState(existing?.party_id ?? "");
   const [locale, setLocale] = useState(existing?.locale ?? "");
   const [templateId, setTemplateId] = useState(existing?.template_id ?? "");
   const [options, setOptions] = useState<VariantOptions>(existing?.options ?? defaultVariantOptions(type));
-  const [wording, setWording] = useState<Partial<Record<VariantWordingSlot, string>>>(existing?.wording ?? {});
+  const [wording, setWording] = useState<Partial<Record<VariantWordingSlot, string>>>(() => Object.fromEntries(SLOTS.map((k) => [k, existing?.wording[k] ?? ""])));
   const [notes, setNotes] = useState(existing?.notes ?? "");
   const [error, setError] = useState<string | null>(null);
   const readOnly = !canManage;
@@ -79,10 +81,14 @@ export function VariantDialog({ type, variantId, templates, builtins, onClose }:
   const save = async () => {
     setError(null);
     if (!party) return setError(t("variants.partyRequired"));
-    const clean = Object.fromEntries(Object.entries(wording).filter(([, v]) => v?.trim())) as Partial<Record<VariantWordingSlot, string>>;
+    // The backend merges only the fields that are sent: an edit sends null for a cleared slot (and for the language
+    // when it goes back to the buyer's own); a new variant just leaves unset ones out.
+    const text = (k: VariantWordingSlot) => wording[k]?.trim() || null;
+    const edited = Object.fromEntries(SLOTS.map((k) => [k, text(k)]));
+    const created = Object.fromEntries(SLOTS.filter((k) => text(k)).map((k) => [k, text(k)]));
     try {
-      if (existing) await update.mutateAsync({ id: existing.id, version: existing.version, body: { locale: locale || undefined, template_id: templateId || null, options, wording: clean, notes: notes.trim() || null } });
-      else await create.mutateAsync({ party_id: party, locale: locale || undefined, template_id: templateId || null, options, wording: clean, notes: notes.trim() || null });
+      if (existing) await update.mutateAsync({ id: existing.id, version: existing.version, body: { locale: locale || null, template_id: templateId || null, options, wording: edited, notes: notes.trim() || null } });
+      else await create.mutateAsync({ party_id: party, locale: locale || undefined, template_id: templateId || null, options, wording: created, notes: notes.trim() || null });
       toast(existing ? t("variants.saved", { party: existing.party_name }) : t("variants.created", { party: chosenParty?.name ?? "" }), { tone: "ok" });
       onClose();
     } catch (e) {

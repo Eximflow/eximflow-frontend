@@ -161,20 +161,17 @@ export type BrandImage = Schema<"BrandImageRead">;
 /** Layout options a buyer variant can switch (TPL-03). */
 export type VariantOptions = Schema<"VariantOptions">;
 
-/** A buyer's choices for one document type. Wording keeps only the slots that were set. */
-export type TemplateVariant = Omit<Schema<"TemplateVariantRead">, "wording"> & {
-  /** Wording that replaces the template's for this buyer, by slot. */
-  wording: Partial<Record<VariantWordingSlot, string>>;
-};
+/** A buyer's choices for one document type. The backend always returns all four wording slots, null when unset. */
+export type TemplateVariant = Schema<"TemplateVariantRead">;
 
 export type VariantWordingSlot = "declaration" | "payment_note" | "marks_note" | "footer";
 
 export interface TemplateVariantCreate {
   party_id: string;
-  locale?: string;
+  locale?: string | null;
   template_id?: string | null;
   options?: Partial<VariantOptions>;
-  wording?: TemplateVariant["wording"];
+  wording?: Schema<"VariantWordingIn">;
   notes?: string | null;
 }
 
