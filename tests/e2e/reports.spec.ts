@@ -323,6 +323,31 @@ test.describe("RPT-02 viewer", () => {
   });
 });
 
+test.describe("saved views contract (#207)", () => {
+  test("a saved view keeps its sort and grouping as view fields and reopens the same", async ({
+    page,
+  }) => {
+    test.skip(isPhone(page), "desktop flow");
+    await page.goto("/reports/order-book?sort=-balance_value_base&group_by=buyer");
+    await expect(page.locator("table tbody tr").first()).toBeVisible();
+    await page.getByRole("button", { name: /Saved views:/ }).click();
+    await page.getByRole("menuitem", { name: "Save view" }).click();
+    const save = page.getByRole("dialog", { name: "Save this view" });
+    await save.getByRole("textbox", { name: "View name" }).fill("Biggest balance by buyer");
+    await save.getByRole("button", { name: "Save view" }).click();
+    await expect(page).toHaveURL(/view=/);
+    // The request shape (sort/columns/display as view fields) is asserted on the mock store in
+    // lib/api/reports/__tests__/saved-views-contract.test.ts; here: the view reopens with its sort and grouping.
+    // Client-side navigation: the mock store is in memory, so a full reload would drop the saved view.
+    await page.locator('a[href="/reports"]:visible').first().click();
+    await page.getByRole("link", { name: /Biggest balance by buyer/ }).click();
+    await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("buyer");
+    // `?view=` applies the saved sort without writing it to the URL: assert on the rendered sort.
+    await expect(page.getByRole("columnheader", { name: /^Balance value \(base\)/ })).toHaveAttribute("aria-sort", "descending");
+    await expect(page.getByRole("columnheader", { name: /^Delay/ })).not.toHaveAttribute("aria-sort", /.+/);
+  });
+});
+
 test.describe("dashboards", () => {
   test("default dashboard loads widgets independently; reorder by keyboard and add a widget", async ({
     page,

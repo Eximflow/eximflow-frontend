@@ -419,9 +419,16 @@ export function filterChips(def: Pick<ReportDefinition, "filters">, filters: Rec
 
 /* ================================================================== saved views and URL state */
 
-/** The `page` a report's saved views live under (`/saved-views?page=report:<key>`, API_PLAN §14). */
+/** Frontend report keys the backend names differently (the other keys are the same on both sides). */
+export const BACKEND_KEY_MAP: Partial<Record<ReportKey, string>> = {
+  ageing: "receivables-ageing",
+  realisation: "realisation-pending",
+  incentives: "incentives-pending",
+};
+
+/** The `page` a report's saved views live under (`/saved-views?page=report:<backend key>`). */
 export function reportViewPage(key: ReportKey): string {
-  return `report:${key}`;
+  return `report:${BACKEND_KEY_MAP[key] ?? key}`;
 }
 
 export function defaultViewState(def: Pick<ReportDefinition, "default_group_by" | "default_sort" | "chart">): ReportViewState {
@@ -436,24 +443,51 @@ export function defaultViewState(def: Pick<ReportDefinition, "default_group_by" 
   };
 }
 
-/** What goes into `SavedViewCreate`/`Update` for a report view (state under short keys in `filters`). */
-export function viewStateToSavedView(state: ReportViewState): { filters: SavedView["filters"]; group_by: string | null; layout: "list"; show_empty: false } {
-  const filters: Record<string, unknown> = { rf: state.filters, show: state.show };
-  if (state.sort) filters.s = state.sort;
+/** What goes into `SavedViewCreate`/`Update` for a report view: `sort`, `columns` and `display` are fields of their own. */
+export function viewStateToSavedView(state: ReportViewState, def?: Pick<ReportDefinition, "default_sort"> | null): {
+  filters: SavedView["filters"];
+  group_by: string | null;
+  sort: string | null;
+  columns: string[] | null;
+  display: NonNullable<SavedView["display"]>;
+  layout: "list";
+  show_empty: false;
+} {
+  const filters: Record<string, unknown> = { rf: state.filters };
   if (state.q) filters.q = state.q;
-  if (state.columns?.length) filters.cols = state.columns;
-  if (state.chart) filters.chart = state.chart;
-  return { filters: filters as SavedView["filters"], group_by: state.group_by, layout: "list", show_empty: false };
+  const display: Record<string, unknown> = { show: state.show, chart: state.chart ?? null };
+  return {
+    filters: filters as SavedView["filters"],
+    group_by: state.group_by,
+    // The report's own default sort is sent as null: the backend checks team views against the least-privileged
+    // role, so naming a sort column (sales' value) in a team view would be a 422 `unknown_sort`.
+    sort: state.sort && state.sort !== def?.default_sort ? state.sort : null,
+    columns: state.columns?.length ? state.columns : null,
+    display: display as NonNullable<SavedView["display"]>,
+    layout: "list",
+    show_empty: false,
+  };
+}
+
+/**
+ * Whether a view's chart measure can be drawn with the columns this viewer gets back. `display` isn't validated
+ * server-side, so a team view made by someone who sees more may name a column the viewer doesn't have.
+ */
+export function chartMeasureAvailable(measure: string, returnedColumns: readonly { key: string }[] | null | undefined): boolean {
+  return measure === "count" || !returnedColumns || returnedColumns.some((c) => c.key === measure);
 }
 
 /** A saved view → the report view state (tolerant: unknown or missing parts fall back to the report's defaults). */
 export function savedViewToReportView(sv: SavedView, def: ReportDefinition): ReportView {
   const f = (sv.filters ?? {}) as Record<string, unknown>;
+  const d = (sv.display ?? {}) as Record<string, unknown>;
   const base = defaultViewState(def);
   const rf = f.rf && typeof f.rf === "object" && !Array.isArray(f.rf) ? (f.rf as Record<string, FilterValue>) : {};
-  const show = f.show === "table" || f.show === "chart" || f.show === "both" ? f.show : base.show;
-  const cols = Array.isArray(f.cols) ? (f.cols as unknown[]).filter((c): c is string => typeof c === "string" && def.columns.some((d) => d.key === c)) : null;
-  const chart = f.chart && typeof f.chart === "object" ? (f.chart as ReportViewState["chart"]) : base.chart;
+  const show = d.show === "table" || d.show === "chart" || d.show === "both" ? d.show : base.show;
+  const cols = Array.isArray(sv.columns) ? sv.columns.filter((c): c is string => typeof c === "string" && def.columns.some((x) => x.key === c)) : null;
+  const rawChart = d.chart && typeof d.chart === "object" && !Array.isArray(d.chart) ? (d.chart as Record<string, unknown>) : null;
+  const chartOk = rawChart && typeof rawChart.measure === "string" && typeof rawChart.dimension === "string";
+  const chart = chartOk ? (rawChart as unknown as ReportViewState["chart"]) : base.chart;
   return {
     id: sv.id,
     report_key: def.key,
@@ -465,7 +499,7 @@ export function savedViewToReportView(sv: SavedView, def: ReportDefinition): Rep
     state: {
       filters: normaliseFilters(def, rf),
       group_by: sv.group_by && def.group_by.some((g) => g.key === sv.group_by) ? sv.group_by : sv.group_by === null ? null : base.group_by,
-      sort: typeof f.s === "string" ? f.s : base.sort,
+      sort: typeof sv.sort === "string" ? sv.sort : base.sort,
       q: typeof f.q === "string" ? f.q : null,
       columns: cols && cols.length ? cols : null,
       chart,

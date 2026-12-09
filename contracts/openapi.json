@@ -101428,6 +101428,32 @@
       "SavedViewCreate": {
         "additionalProperties": false,
         "properties": {
+          "columns": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[a-z][a-z0-9_]{0,38}$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Column keys in display order; null means the report's default columns. Checked against the report on report pages.",
+            "title": "Columns"
+          },
+          "display": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "description": "Presentation hints the server stores without reading (up to 2,000 bytes). Recommended: {\"show\": \"table\"|\"chart\"|\"both\", \"chart\": {\"kind\", \"measure\", \"dimension\", \"series_by\", \"top\"} | null}.",
+            "title": "Display",
+            "type": "object"
+          },
           "filters": {
             "additionalProperties": {
               "$ref": "#/components/schemas/JsonValue"
@@ -101468,6 +101494,19 @@
             "default": false,
             "title": "Show Empty",
             "type": "boolean"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "pattern": "^-?[a-z][a-z0-9_]{0,38}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A column key; `-` for descending.",
+            "title": "Sort"
           }
         },
         "required": [
@@ -101479,10 +101518,31 @@
       },
       "SavedViewRead": {
         "properties": {
+          "columns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Columns"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
             "type": "string"
+          },
+          "display": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Display",
+            "type": "object"
           },
           "filters": {
             "additionalProperties": {
@@ -101536,6 +101596,17 @@
             "title": "Show Empty",
             "type": "boolean"
           },
+          "sort": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort"
+          },
           "updated_at": {
             "format": "date-time",
             "title": "Updated At",
@@ -101574,6 +101645,39 @@
       "SavedViewUpdate": {
         "additionalProperties": false,
         "properties": {
+          "columns": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[a-z][a-z0-9_]{0,38}$",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Column keys in display order; null means the report's default columns. Checked against the report on report pages.",
+            "title": "Columns"
+          },
+          "display": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/JsonValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Presentation hints the server stores without reading (up to 2,000 bytes). Recommended: {\"show\": \"table\"|\"chart\"|\"both\", \"chart\": {\"kind\", \"measure\", \"dimension\", \"series_by\", \"top\"} | null}.",
+            "title": "Display"
+          },
           "filters": {
             "anyOf": [
               {
@@ -101633,6 +101737,19 @@
               }
             ],
             "title": "Show Empty"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "pattern": "^-?[a-z][a-z0-9_]{0,38}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A column key; null clears it (the report's default sort).",
+            "title": "Sort"
           }
         },
         "title": "SavedViewUpdate",
@@ -207167,6 +207284,18 @@
                 }
               ],
               "title": "Limit"
+            }
+          },
+          {
+            "description": "Every group's subtotals and the totals, no rows (for charts). Needs group_by; cursor and limit are ignored.",
+            "in": "query",
+            "name": "groups_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Every group's subtotals and the totals, no rows (for charts). Needs group_by; cursor and limit are ignored.",
+              "title": "Groups Only",
+              "type": "boolean"
             }
           }
         ],

@@ -41301,6 +41301,18 @@ export interface components {
         };
         /** SavedViewCreate */
         SavedViewCreate: {
+            /**
+             * Columns
+             * @description Column keys in display order; null means the report's default columns. Checked against the report on report pages.
+             */
+            columns?: string[] | null;
+            /**
+             * Display
+             * @description Presentation hints the server stores without reading (up to 2,000 bytes). Recommended: {"show": "table"|"chart"|"both", "chart": {"kind", "measure", "dimension", "series_by", "top"} | null}.
+             */
+            display?: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
             /** Filters */
             filters?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -41319,14 +41331,25 @@ export interface components {
              * @default false
              */
             show_empty: boolean;
+            /**
+             * Sort
+             * @description A column key; `-` for descending.
+             */
+            sort?: string | null;
         };
         /** SavedViewRead */
         SavedViewRead: {
+            /** Columns */
+            columns?: string[] | null;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
+            /** Display */
+            display?: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
             /** Filters */
             filters: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -41347,6 +41370,8 @@ export interface components {
             scope: components["schemas"]["SavedViewScope"];
             /** Show Empty */
             show_empty: boolean;
+            /** Sort */
+            sort?: string | null;
             /**
              * Updated At
              * Format: date-time
@@ -41362,6 +41387,18 @@ export interface components {
         SavedViewScope: "user" | "team";
         /** SavedViewUpdate */
         SavedViewUpdate: {
+            /**
+             * Columns
+             * @description Column keys in display order; null means the report's default columns. Checked against the report on report pages.
+             */
+            columns?: string[] | null;
+            /**
+             * Display
+             * @description Presentation hints the server stores without reading (up to 2,000 bytes). Recommended: {"show": "table"|"chart"|"both", "chart": {"kind", "measure", "dimension", "series_by", "top"} | null}.
+             */
+            display?: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
             /** Filters */
             filters?: {
                 [key: string]: components["schemas"]["JsonValue"];
@@ -41373,6 +41410,11 @@ export interface components {
             name?: string | null;
             /** Show Empty */
             show_empty?: boolean | null;
+            /**
+             * Sort
+             * @description A column key; null clears it (the report's default sort).
+             */
+            sort?: string | null;
         };
         /**
          * ScreenedList
@@ -99704,6 +99746,8 @@ export interface operations {
                 sort?: string | null;
                 cursor?: string | null;
                 limit?: number | null;
+                /** @description Every group's subtotals and the totals, no rows (for charts). Needs group_by; cursor and limit are ignored. */
+                groups_only?: boolean;
             };
             header?: never;
             path: {

@@ -5,7 +5,7 @@
  */
 import type { Schema } from "@/lib/api/core/typed";
 import { recordHref } from "@/lib/api/operations/logic";
-import { isFilterSet, ratio } from "./logic";
+import { BACKEND_KEY_MAP, isFilterSet, ratio } from "./logic";
 import type {
   ColumnSensitivity,
   ReportAskResult,
@@ -39,11 +39,7 @@ export const MAX_REPORT_LIMIT = 200;
 
 /* ------------------------------------------------------------------ keys */
 
-const KEY_MAP: Partial<Record<ReportKey, BackendKey>> = {
-  ageing: "receivables-ageing",
-  realisation: "realisation-pending",
-  incentives: "incentives-pending",
-};
+const KEY_MAP = BACKEND_KEY_MAP as Partial<Record<ReportKey, BackendKey>>;
 
 const BACKEND_KEYS: readonly BackendKey[] = [
   "order-book",
@@ -418,6 +414,7 @@ export interface BackendReportQuery {
   sort?: string;
   cursor?: string;
   limit?: number;
+  groups_only?: boolean;
 }
 
 /** `ReportQuery` → the `get_report` query string params. No `filters` when none are set; `limit` is clamped to 200. */
@@ -430,6 +427,11 @@ export function toBackendQuery(
   if (Object.keys(filters).length) out.filters = JSON.stringify(filters);
   if (query.group_by) out.group_by = query.group_by;
   if (query.sort) out.sort = query.sort;
+  // Every group's subtotals and the totals, no rows (charts); needs group_by, and cursor/limit are ignored.
+  if (query.groups_only && query.group_by) {
+    out.groups_only = true;
+    return out;
+  }
   if (query.cursor) out.cursor = query.cursor;
   if (query.limit)
     out.limit = Math.max(1, Math.min(query.limit, MAX_REPORT_LIMIT));

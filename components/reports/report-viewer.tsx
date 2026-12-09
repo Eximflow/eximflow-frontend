@@ -43,6 +43,7 @@ import {
   datePreset,
   defaultViewState,
   isFilterSet,
+  chartMeasureAvailable,
   isViewDirty,
   localDate,
   searchParamsToViewState,
@@ -529,12 +530,14 @@ function ReportScreen({
   /* ---- chart ---- */
   const chartSpec: ReportChartSpec | null = useMemo(() => {
     if (!def.chart) return null;
-    const base = state.chart ? { ...def.chart, ...state.chart } : def.chart;
+    // A team view's chart may name a figure this viewer doesn't get (`display` isn't validated server-side): use the report's.
+    const own = state.chart && chartMeasureAvailable(state.chart.measure, first?.columns) ? state.chart : null;
+    const base = own ? { ...def.chart, ...own } : def.chart;
     // A chart of a figure this role can't see has nothing to draw: the table carries the page.
     if (hidden.includes(base.measure)) return null;
     // Sales: the chart follows the chosen dimension.
     return def.key === "sales" ? { ...base, dimension: "dimension" } : base;
-  }, [def.chart, def.key, state.chart, hidden]);
+  }, [def.chart, def.key, state.chart, hidden, first?.columns]);
   const showChart = !!chartSpec && state.show !== "table";
   const showTable = state.show !== "chart" || !chartSpec;
   const sideBySide =

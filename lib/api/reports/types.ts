@@ -189,6 +189,8 @@ export interface ReportQuery {
   q?: string | null;
   /** FX rate source used for base-currency columns (ageing and every `money_base` column). */
   rate_source?: Schema<"FxRateSource"> | null;
+  /** Every group's subtotals and the totals, no rows (charts). Needs `group_by`. */
+  groups_only?: boolean;
   cursor?: string | null;
   limit?: number | null;
 }
