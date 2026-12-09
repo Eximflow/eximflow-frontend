@@ -15,7 +15,8 @@
     "never": "Nunca",
     "eventCount": "{count, plural, one {# evento} other {# eventos}}",
     "noDescription": "Sin descripción",
-    "roleUnknown": "No indicado"
+    "roleUnknown": "No indicado",
+    "failingSince": "desde {date}"
   },
   "state": {
     "active": "Activo",

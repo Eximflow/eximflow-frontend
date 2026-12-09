@@ -2,7 +2,7 @@
   "intro": "ترسل الـ Webhooks الأحداث إلى أنظمتك فور وقوعها. يعمل كل اشتراك بصفة دور، ولا تحمل بياناته إلا ما يُسمح لهذا الدور بقراءته.",
   "create": "إضافة Webhook",
   "showArchived": "عرض المؤرشفة",
-  "tableLabel": "Webhooks",
+  "tableLabel": "خطافات الويب",
   "col": {
     "url": "نقطة الاستقبال",
     "events": "الأحداث",
@@ -15,7 +15,8 @@
     "never": "أبدًا",
     "eventCount": "{count, plural, zero {لا أحداث} one {حدث واحد} two {حدثان} few {# أحداث} many {# حدثًا} other {# حدث}}",
     "noDescription": "لا يوجد وصف",
-    "roleUnknown": "غير مذكور"
+    "roleUnknown": "غير مذكور",
+    "failingSince": "منذ {date}"
   },
   "state": {
     "active": "نشط",
