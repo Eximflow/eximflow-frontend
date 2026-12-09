@@ -441,7 +441,8 @@
     "movesTitle": "Se trasladan desde {name}",
     "noMoves": "No se traslada nada más.",
     "reverifyBank": "Verificar de nuevo {count, plural, one {la cuenta bancaria trasladada} other {las # cuentas bancarias trasladadas}}",
-    "doneMoved": "Fusionado. {records, plural, one {Se trasladó # registro} other {Se trasladaron # registros}} a {name}."
+    "doneMoved": "Fusionado. {records, plural, one {Se trasladó # registro} other {Se trasladaron # registros}} a {name}.",
+    "irreversible": "Una fusión no se puede deshacer. El duplicado se archiva y sus registros pasan a la parte que se conserva de forma definitiva."
   },
   "screening": {
     "results": {
@@ -545,7 +546,10 @@
     "unconvertedBody": "No hay tipo de cambio para {amounts}, así que no se suma a la exposición.",
     "archive": "Archivar",
     "archived": "Límite de crédito archivado",
-    "archiveLabel": "Archivar el límite de {amount}"
+    "archiveLabel": "Archivar el límite de {amount}",
+    "archiveTitle": "¿Archivar este límite de crédito?",
+    "archiveBody": "El límite de {amount} deja de contar para esta parte.",
+    "overlap": "Esta parte ya tiene un límite vigente de la misma fuente para esas fechas. Primero termina el límite actual poniéndole fecha de fin y luego define el nuevo."
   },
   "list": {
     "title": "Contrapartes",

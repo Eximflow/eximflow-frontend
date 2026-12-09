@@ -441,7 +441,8 @@
     "movesTitle": "Transféré depuis {name}",
     "noMoves": "Rien d'autre n'est transféré.",
     "reverifyBank": "Vérifier à nouveau {count, plural, one {le compte bancaire transféré} other {les # comptes bancaires transférés}}",
-    "doneMoved": "Fusion effectuée. {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}} vers {name}."
+    "doneMoved": "Fusion effectuée. {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}} vers {name}.",
+    "irreversible": "Une fusion est irréversible. Le doublon est archivé et ses enregistrements passent définitivement au tiers conservé."
   },
   "screening": {
     "results": {
@@ -545,7 +546,10 @@
     "unconvertedBody": "Il n'y a pas de taux de change pour {amounts} : ce montant n'est pas ajouté à l'exposition.",
     "archive": "Archiver",
     "archived": "Plafond de crédit archivé",
-    "archiveLabel": "Archiver le plafond de {amount}"
+    "archiveLabel": "Archiver le plafond de {amount}",
+    "archiveTitle": "Archiver ce plafond de crédit ?",
+    "archiveBody": "Le plafond de {amount} ne compte plus pour ce tiers.",
+    "overlap": "Ce tiers a déjà un plafond en vigueur de la même source pour ces dates. Terminez d'abord le plafond actuel en lui donnant une date de fin, puis définissez le nouveau."
   },
   "list": {
     "title": "Tiers",

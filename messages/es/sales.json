@@ -277,7 +277,7 @@
     "overLimit": "Por encima del límite de crédito del comprador",
     "noLimit": "No hay límite de crédito para este comprador",
     "decide": "Confirmar es decisión tuya; los propietarios aprueban los pedidos por encima del límite.",
-    "otherCurrency": "El límite del comprador está en {currency}; este pedido no se suma a él.",
+    "otherCurrency": "La exposición se muestra en {currency}, la moneda base del espacio de trabajo. Este pedido está en otra moneda, así que no se suma.",
     "overdue": "{amount} vencido",
     "used": "{pct} % del límite usado",
     "unconverted": "{amounts} no se cuenta: no hay tipo de cambio.",
