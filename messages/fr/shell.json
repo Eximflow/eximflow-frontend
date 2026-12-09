@@ -123,7 +123,8 @@
     "yours": "Vos espaces de travail",
     "onHold": "Suspendu",
     "create": "Créer un espace de travail",
-    "switched": "Vous êtes passé à {name}"
+    "switched": "Vous êtes passé à {name}",
+    "switchFailed": "Impossible de passer à {name}. Réessayez."
   },
   "topbar": {
     "breadcrumb": "Fil d’Ariane",
