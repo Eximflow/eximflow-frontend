@@ -31,13 +31,16 @@ function TargetsForm({ settings }: { settings: CaseSettings }) {
   const problems = Object.fromEntries(CASE_PRIORITIES.map((p) => [p, hoursProblem(values[p])])) as Record<CasePriority, ReturnType<typeof hoursProblem>>;
   const invalid = CASE_PRIORITIES.some((p) => problems[p]);
 
-  const save = () => {
+  const save = async () => {
     setTried(true);
     if (invalid) return;
-    update.mutate(
-      { version: settings.version, body: { response_hours: Object.fromEntries(CASE_PRIORITIES.map((p) => [p, Number(values[p])])) as Record<CasePriority, number> } },
-      { onSuccess: () => toast(c("settings.saved"), { tone: "ok" }), onError: (err) => toast(errorText(err), { tone: "block" }) },
-    );
+    try {
+      // The form remounts when the new version arrives, so the toasts are sent from here, not from mutate callbacks.
+      await update.mutateAsync({ version: settings.version, body: { response_hours: Object.fromEntries(CASE_PRIORITIES.map((p) => [p, Number(values[p])])) as Record<CasePriority, number> } });
+      toast(c("settings.saved"), { tone: "ok" });
+    } catch (err) {
+      toast(errorText(err), { tone: "block" });
+    }
   };
 
   return (
@@ -49,7 +52,7 @@ function TargetsForm({ settings }: { settings: CaseSettings }) {
           className="flex flex-col gap-4 px-4 py-4"
           onSubmit={(e) => {
             e.preventDefault();
-            save();
+            void save();
           }}
         >
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
