@@ -43,7 +43,7 @@ function renderScreen() {
 function seedStatus(status: "draft" | "drafted" | "sent") {
   const si = siRead(S);
   const d = opsOf(S);
-  d.si = { ...si, status, document_id: status === "draft" ? si.document_id : "doc-1", doc_number: "SI/0418", drafted_version: status === "draft" ? null : si.version, sent_at: status === "sent" ? new Date().toISOString() : null, sent_message_id: status === "sent" ? "msg-1" : null };
+  d.si = { ...si, status, document_id: "doc-1", doc_number: "SI/0418", drafted_version: status === "draft" ? si.version - 1 : si.version, sent_at: status === "sent" ? new Date().toISOString() : null, sent_message_id: status === "sent" ? "msg-1" : null };
 }
 
 describe("SHP-13 shipping instructions screen", () => {

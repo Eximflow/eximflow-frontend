@@ -104,8 +104,9 @@ function Si({ facts }: { facts: ShipmentFacts }) {
   const issues = current ? siIssues(current, facts) : [];
   const blocking = issues.filter((i) => i.blocking);
   const stale = !!si && siDocumentStale(si);
-  // Send follows the server's status: a `draft` SI has edits the document doesn't carry yet.
-  const sendBlocked = !si || si.status === "draft" || dirty;
+  // Send follows the server's status: a `draft` SI with a document has edits that document doesn't carry yet.
+  // (A never-drafted SI still opens the send drawer, which offers "Draft SI document" first.)
+  const sendBlocked = !si || (si.status === "draft" && !!si.document_id) || dirty;
   const changedSinceSent = !!si?.sent_at && si.status !== "sent";
 
   const persist = async () => {
