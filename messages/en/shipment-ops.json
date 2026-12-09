@@ -870,7 +870,9 @@
     "missingTechnical": "Technical name for line {line} (N.O.S.)",
     "staleTitle": "This declaration changed",
     "staleBody": "Someone changed it after you loaded it. Reload to see the latest version; your unsaved edits will be replaced.",
-    "reload": "Reload"
+    "reload": "Reload",
+    "missingOther": "Another detail is still needed",
+    "reasonTooShort": "Give a reason of at least 5 characters."
   },
   "closed": {
     "title": {

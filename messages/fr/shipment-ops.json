@@ -870,7 +870,9 @@
     "missingTechnical": "Nom technique de la ligne {line} (N.S.A.)",
     "staleTitle": "Cette déclaration a changé",
     "staleBody": "Quelqu'un l'a modifiée après son chargement. Rechargez pour voir la dernière version ; vos modifications non enregistrées seront remplacées.",
-    "reload": "Recharger"
+    "reload": "Recharger",
+    "missingOther": "Un autre détail est encore nécessaire",
+    "reasonTooShort": "Indiquez un motif d'au moins 5 caractères."
   },
   "closed": {
     "title": {

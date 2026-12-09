@@ -870,7 +870,9 @@
     "missingTechnical": "Nombre técnico de la línea {line} (N.E.P.)",
     "staleTitle": "Esta declaración cambió",
     "staleBody": "Alguien la cambió después de que la cargaste. Recarga para ver la última versión; tus cambios sin guardar se reemplazarán.",
-    "reload": "Recargar"
+    "reload": "Recargar",
+    "missingOther": "Falta otro dato",
+    "reasonTooShort": "Indica un motivo de al menos 5 caracteres."
   },
   "closed": {
     "title": {
