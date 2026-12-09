@@ -468,8 +468,9 @@ export function ShipmentRecord({ routeKey, children }: { routeKey: string; child
   // BM-117: a stage move refused for an open destination requirement points at the compliance tab.
   const toast = useToast();
   const toComplianceTab = useCallback(() => {
+    if (dialog) return; // the Change status dialog is already showing the refusal
     toast(t("compliance.dest.openToast"), { tone: "block", action: { label: t("compliance.dest.openToastAction"), onClick: () => router.push(tabHref(routeKey, "compliance")) } });
-  }, [toast, t, router, routeKey]);
+  }, [toast, t, router, routeKey, dialog]);
   useDestinationRequirementOpen(toComplianceTab);
 
   useStreamEvent("shipment.", (e) => {

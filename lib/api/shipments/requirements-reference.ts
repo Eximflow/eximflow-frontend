@@ -13,7 +13,6 @@ import { mockError } from "@/lib/api/core/mock";
 import { etagFor } from "@/lib/api/core/etag";
 import { shipmentsKeys } from "./keys";
 import { mutateShipment, recordOf } from "./mock/state";
-import { mockShipmentsApi } from "./mock/adapter";
 import type { RequiredDocument, ShipmentDetail, ShipmentRequirements } from "./types";
 
 export type RequirementKind = NonNullable<RequiredDocument["requirement_kind"]>;
@@ -73,6 +72,19 @@ export function useDestinationRequirementOpen(onOpen: (err: unknown) => void): v
   );
 }
 
+/** The stage each ops state reaches, for the mock's "moving past a blocking stage" check. */
+const OPS_STAGE: Record<string, NonNullable<RequiredDocument["blocks_stage"]>> = { booked: "booking", cargo_ready: "docs", gated_in: "customs", sailed: "at_sea", arrived: "arrived", delivered: "payment" };
+const STAGE_ORDER = ["planning", "booking", "docs", "customs", "at_sea", "arrived", "payment"];
+
+/** Mock of the 409 rule: rows still holding the shipment at a stage this forward ops move would pass. */
+export function openDestinationRequirements(reqs: readonly RequiredDocument[], move: { track: string; from_state: string; to_state: string }): RequiredDocument[] {
+  if (move.track !== "ops") return [];
+  const to = OPS_STAGE[move.to_state];
+  const from = OPS_STAGE[move.from_state];
+  if (!to || (from && STAGE_ORDER.indexOf(from) >= STAGE_ORDER.indexOf(to))) return [];
+  return reqs.filter((d) => d.holds_shipment && blockingStage(d) && STAGE_ORDER.indexOf(blockingStage(d)!) <= STAGE_ORDER.indexOf(to));
+}
+
 /* ---------------- record a reference ---------------- */
 
 function etagOf(qc: ReturnType<typeof useQueryClient>, id: string): string | undefined {
@@ -108,5 +120,6 @@ export async function mockRecordReference(id: string, code: string, value: strin
     const d = rec.requirements.find((x) => x.document_type_code === code)!;
     Object.assign(d, { status: "received", status_label: "Received", reference_value: trimmed, reference_recorded_at: new Date().toISOString(), holds_shipment: false, overdue: false });
   });
+  const { mockShipmentsApi } = await import("./mock/adapter");
   return mockShipmentsApi.requirements(id);
 }

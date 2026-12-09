@@ -72,6 +72,7 @@ export const PORTS: Record<string, MockPort> = Object.fromEntries(
     port("INMAA", "Chennai", 13.1, 80.3, "Asia/Kolkata"),
     port("INBOM", "Mumbai Airport", 19.09, 72.87, "Asia/Kolkata"),
     port("DEHAM", "Hamburg", 53.55, 10.0, "Europe/Berlin"),
+    port("EGALY", "Alexandria", 31.2, 29.92, "Africa/Cairo"),
     port("NLRTM", "Rotterdam", 51.9, 4.1, "Europe/Amsterdam"),
     port("KRPUS", "Busan", 35.1, 129.0, "Asia/Seoul"),
     port("AEJEA", "Jebel Ali", 25.0, 55.06, "Asia/Dubai"),
@@ -242,7 +243,7 @@ const SPECS: Spec[] = [
   { n: 5, ref: "EXP-0427", party: "savannah", pol: "INMUN", pod: "USSAV", incoterm: "FOB", place: "Mundra", pay: "open_account", days: 45, currency: "USD", etd: 6, transit: 31, progress: "cargo_ready", lines: [["castings", 18, "86.50"], ["flanges", 10, "41.20"]], owner: "demo_ops2", cha: "mundra-cha", vessel: ["Atlantic Harmony", "035W", "9801177"] },
   { n: 6, ref: "EXP-0409", party: "veldhuis", pol: "INNSA", pod: "NLRTM", incoterm: "FCA", place: "Nhava Sheva", pay: "dp", currency: "EUR", etd: 1, transit: 22, progress: "gated_in", lines: [["api", 160, "6.80"]], owner: "demo_ops", forwarder: "elbe-forwarding", cha: "mundra-cha", vessel: ["Scheldt Express", "0212W", "9741630"] },
   { n: 7, ref: "EXP-0391", party: "busan-textile", pol: "INNSA", pod: "KRPUS", incoterm: "CIF", place: "Busan", pay: "lc_sight", currency: "USD", etd: -12, transit: 19, progress: "sailed", lines: [["yarn", 600, "3.10"], ["fabric", 120, "0.92"]], owner: "demo_ops2", cha: "mundra-cha", vessel: ["Han River Star", "031E", "9723301"], etaSlipHours: 60, exception: "transshipment_delay", incentive: "eligible" },
-  { n: 8, ref: "EXP-0415", party: "al-noor", pol: "INMUN", pod: "AEJEA", incoterm: "CFR", place: "Jebel Ali", pay: "advance", currency: "USD", etd: 5, transit: 5, progress: "planning", lines: [["rice", 1080, "1.16"]], owner: "demo_ops2", forwarder: "gulf-cargo", cha: "mundra-cha" },
+  { n: 8, ref: "EXP-0415", party: "al-noor", pol: "INMUN", pod: "EGALY", incoterm: "CFR", place: "Alexandria", pay: "advance", currency: "USD", etd: 5, transit: 5, progress: "planning", lines: [["rice", 1080, "1.16"]], owner: "demo_ops2", forwarder: "gulf-cargo", cha: "mundra-cha" },
   { n: 9, ref: "EXP-0421", party: "rhein-chemie", pol: "INNSA", pod: "DEHAM", incoterm: "CIF", place: "Hamburg", pay: "lc_sight", currency: "EUR", etd: 34, transit: 24, progress: "draft", lines: [], owner: "demo_ops", notes: "Waiting for the buyer's revised PO before adding cargo." },
   { n: 10, ref: "EXP-0433", party: "sao-paulo", pol: "INNSA", pod: "BRSSZ", incoterm: "CFR", place: "Santos", pay: "cad", currency: "USD", etd: 6, transit: 33, progress: "cargo_ready", lines: [["pepper", 380, "6.40"], ["cumin", 200, "3.35"]], owner: "demo_ops", cha: "mundra-cha", vessel: ["Cape Verde Trader", "418W", "9690011"], blocking: 2 },
   { n: 11, ref: "EXP-0396", party: "nairobi", pol: "INMUN", pod: "KEMBA", incoterm: "CFR", place: "Mombasa", pay: "advance", currency: "USD", etd: -46, transit: 14, progress: "paid", lines: [["rice", 1200, "1.12"]], owner: "demo_ops2", cha: "mundra-cha", vessel: ["Kilindini Pride", "077S", "9701452"], realisationStage: "awaiting_certificate", incentive: "claimed" },
@@ -510,7 +511,7 @@ export function destinationRequirementsFor(country: string | null | undefined, d
       return [base({ document_type_code: "REG_IMPORT_LICENCE", name: "Importer licence", requirement_kind: "registration", provider: "buyer", registration_type: "importer_licence", sources: ["UAE import rules"], fact_status: "to_verify", fact_verify: "Confirm the buyer's licence category covers this commodity." })];
     case "DE":
     case "NL":
-      return [base({ document_type_code: "REG_CBAM", name: "CBAM authorised declarant", requirement_kind: "registration", provider: "buyer", registration_type: "cbam_declarant", status: "approved", status_label: "Approved", sources: ["EU CBAM"], fact_status: "verified" })];
+      return [base({ document_type_code: "REG_CBAM", name: "CBAM authorised declarant", requirement_kind: "registration", provider: "buyer", registration_type: "cbam_declarant", status: "approved", status_label: "Approved", sources: ["EU CBAM"], fact_status: "to_verify", fact_verify: "CBAM covers iron and steel, aluminium, cement, fertilisers, hydrogen and electricity. Confirm these goods are in scope." })];
     default:
       return [];
   }

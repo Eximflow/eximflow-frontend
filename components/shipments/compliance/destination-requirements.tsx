@@ -135,7 +135,10 @@ function ReferenceRow({ row }: { row: RequiredDocument }) {
       ) : ctx.canWrite && !ctx.readOnly ? (
         <form onSubmit={submit} className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-start" noValidate>
           <div className="min-w-0 sm:w-72">
-            <TextInput label={label} labelHidden mono placeholder={label} value={value} onChange={setValue} error={error} invalid={!!error} autoComplete="off" />
+            <TextInput label={label} labelHidden mono placeholder={label} value={value} onChange={(v) => {
+                if (record.error) record.reset();
+                setValue(v);
+              }} error={error} invalid={!!error} autoComplete="off" />
           </div>
           <Button type="submit" variant="secondary" loading={record.isPending} disabled={!value.trim()}>
             {t("compliance.dest.enter")}
@@ -152,7 +155,8 @@ function RegistrationRow({ row }: { row: RequiredDocument }) {
   const held = registrationHeld(row);
   // Our own registrations live in settings; a buyer's or supplier's is kept on that party's record.
   const own = row.provider === "us";
-  const partyId = row.provider === "buyer" ? ctx.detail.customer_id : null;
+  const d = ctx.detail;
+  const partyId = { buyer: d.customer_id, supplier: d.shipper_id, broker: d.cha_id, forwarder: d.forwarder_id }[row.provider as string] ?? null;
   const href = own ? "/settings/registrations" : partyId ? relatedHref.party(partyId) : null;
   return (
     <RowShell row={row} status={held ? t("compliance.dest.held") : t("compliance.dest.missing")} tone={held ? "ok" : "warn"}>
