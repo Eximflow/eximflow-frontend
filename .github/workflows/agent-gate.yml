@@ -23,12 +23,16 @@ jobs:
       GATE_MESSAGE: ${{ github.event.head_commit.message }}
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup
+      # Same tsc/eslint caches as CI's `check` job (#270): restored from dev's runs, content-keyed so stale entries
+      # only cost a re-check.
+      - uses: actions/cache@v4
         with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          path: |
+            tsconfig.tsbuildinfo
+            node_modules/.cache/eslint
+          key: check-cache-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'tsconfig.json', 'eslint.config.mjs') }}-${{ github.sha }}
+          restore-keys: check-cache-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'tsconfig.json', 'eslint.config.mjs') }}-
       - name: Parse gate arguments
         id: args
         run: |
@@ -43,7 +47,7 @@ jobs:
         run: pnpm typecheck
       - name: Lint
         if: ${{ !cancelled() }}
-        run: pnpm lint
+        run: pnpm lint --cache --cache-strategy content --cache-location node_modules/.cache/eslint
       - name: Wording, strings, catalogues, generated client
         if: ${{ !cancelled() }}
         run: pnpm check:wording && pnpm check:strings && pnpm check:catalogues && pnpm api:check
@@ -52,9 +56,9 @@ jobs:
         env:
           ARGS: ${{ steps.args.outputs.vitest }}
         run: printf '%s' "$ARGS" | xargs pnpm vitest run
-      - name: Install Chromium
+      - name: Chromium (cached per Playwright version)
         if: ${{ !cancelled() && steps.args.outputs.e2e != '' }}
-        run: pnpm exec playwright install --with-deps chromium
+        uses: ./.github/actions/playwright
       - name: e2e (mock mode; Playwright builds and starts the app itself)
         if: ${{ !cancelled() && steps.args.outputs.e2e != '' }}
         env:
