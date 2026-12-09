@@ -681,5 +681,25 @@
     "maxAmount": "Match for me up to",
     "maxAmountHint": "Leave empty for no limit.",
     "save": "Save settings"
+  },
+  "scrip": {
+    "noProgrammes": "None of your country pack's programmes pays in scrips.",
+    "claims": "Credited claims",
+    "noClaims": "No credited claims without a scrip for this programme.",
+    "creditedTotal": "Credited: {amount}",
+    "expiryHint": "Filled from the country pack",
+    "movements": "Uses and transfers",
+    "movementsTitle": "{number}: uses and transfers",
+    "noMovements": "Nothing used or transferred yet.",
+    "reverse": "Reverse",
+    "reverseTitle": "Reverse this entry",
+    "reason": "Reason",
+    "reasonHint": "Kept in the scrip's history.",
+    "reversed": "Reversed",
+    "reversedBecause": "Reversed: {reason}",
+    "reversedToast": "Entry reversed",
+    "discountHint": "discount {amount}",
+    "discountLine": "Transferred · discount {amount}",
+    "transferredDiscount": "Scrip transferred · discount {amount}"
   }
 }

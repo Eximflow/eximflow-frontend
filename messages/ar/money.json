@@ -681,5 +681,25 @@
     "maxAmount": "طابق نيابةً عني حتى",
     "maxAmountHint": "اتركه فارغًا لعدم وجود حد.",
     "save": "احفظ الإعدادات"
+  },
+  "scrip": {
+    "noProgrammes": "لا يدفع أي برنامج في حزمة بلدك بالسكريب.",
+    "claims": "المطالبات المقيدة",
+    "noClaims": "لا توجد مطالبات مقيدة بلا سكريب لهذا البرنامج.",
+    "creditedTotal": "المقيد: {amount}",
+    "expiryHint": "يُملأ من حزمة البلد",
+    "movements": "الاستخدامات والتحويلات",
+    "movementsTitle": "{number}: الاستخدامات والتحويلات",
+    "noMovements": "لم يُستخدم شيء ولم يُحوَّل بعد.",
+    "reverse": "عكس",
+    "reverseTitle": "عكس هذا القيد",
+    "reason": "السبب",
+    "reasonHint": "يُحفظ في سجل السكريب.",
+    "reversed": "معكوس",
+    "reversedBecause": "عُكس: {reason}",
+    "reversedToast": "تم عكس القيد",
+    "discountHint": "خصم {amount}",
+    "discountLine": "تم التحويل · خصم {amount}",
+    "transferredDiscount": "تم تحويل السكريب · خصم {amount}"
   }
 }

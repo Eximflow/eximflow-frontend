@@ -681,5 +681,25 @@
     "maxAmount": "Rapprocher pour moi jusqu’à",
     "maxAmountHint": "Laissez vide pour aucune limite.",
     "save": "Enregistrer les paramètres"
+  },
+  "scrip": {
+    "noProgrammes": "Aucun programme de votre pack pays ne paie en scrips.",
+    "claims": "Demandes créditées",
+    "noClaims": "Aucune demande créditée sans scrip pour ce programme.",
+    "creditedTotal": "Crédité : {amount}",
+    "expiryHint": "Renseignée à partir du pack pays",
+    "movements": "Utilisations et cessions",
+    "movementsTitle": "{number} : utilisations et cessions",
+    "noMovements": "Rien n'a encore été utilisé ni cédé.",
+    "reverse": "Annuler",
+    "reverseTitle": "Annuler cette écriture",
+    "reason": "Motif",
+    "reasonHint": "Conservé dans l'historique du scrip.",
+    "reversed": "Annulé",
+    "reversedBecause": "Annulé : {reason}",
+    "reversedToast": "Écriture annulée",
+    "discountHint": "remise {amount}",
+    "discountLine": "Cédé · remise {amount}",
+    "transferredDiscount": "Scrip cédé · remise {amount}"
   }
 }

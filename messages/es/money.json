@@ -681,5 +681,25 @@
     "maxAmount": "Conciliar por mí hasta",
     "maxAmountHint": "Déjalo vacío para no poner límite.",
     "save": "Guardar configuración"
+  },
+  "scrip": {
+    "noProgrammes": "Ningún programa de tu paquete de país paga en scrips.",
+    "claims": "Reclamaciones acreditadas",
+    "noClaims": "No hay reclamaciones acreditadas sin scrip para este programa.",
+    "creditedTotal": "Acreditado: {amount}",
+    "expiryHint": "Se completa desde el paquete de país",
+    "movements": "Usos y transferencias",
+    "movementsTitle": "{number}: usos y transferencias",
+    "noMovements": "Aún no se ha usado ni transferido nada.",
+    "reverse": "Revertir",
+    "reverseTitle": "Revertir este movimiento",
+    "reason": "Motivo",
+    "reasonHint": "Se guarda en el historial del scrip.",
+    "reversed": "Revertido",
+    "reversedBecause": "Revertido: {reason}",
+    "reversedToast": "Movimiento revertido",
+    "discountHint": "descuento {amount}",
+    "discountLine": "Transferido · descuento {amount}",
+    "transferredDiscount": "Scrip transferido · descuento {amount}"
   }
 }
