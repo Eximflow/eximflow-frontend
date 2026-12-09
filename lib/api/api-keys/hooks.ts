@@ -8,9 +8,9 @@ import { apiKeysApi } from "./index";
 import { apiKeyKeys } from "./keys";
 import { splitSecret, type ApiKey, type ApiKeyCreate, type ApiKeySecret, type ApiKeyUpdate, type IssuedSecret } from "./logic";
 
-/** The key list (cursor pages); revoked keys only when asked. */
-export function useApiKeys(includeRevoked: boolean) {
-  return useInfiniteOp("list_api_keys", { query: { include_revoked: includeRevoked || undefined } });
+/** The key list (cursor pages); revoked keys only when asked. Needs `integrations:manage`. */
+export function useApiKeys(includeRevoked: boolean, enabled = true) {
+  return useInfiniteOp("list_api_keys", { query: { include_revoked: includeRevoked || undefined } }, { enabled });
 }
 
 /** The fixed scope catalogue with the server's labels. */

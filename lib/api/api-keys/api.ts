@@ -9,7 +9,8 @@ export interface ApiKeyListQuery {
 }
 
 /**
- * Workspace API keys (SET-19). Reads need `tenant:read`; every write `integrations:manage`. `create` and `rotate`
+ * Workspace API keys (SET-19). Every key route, reads included, needs `integrations:manage` (backend
+ * `api_keys.py`); only the scope catalogue is `tenant:read`. `create` and `rotate`
  * answer with the secret (`ApiKeySecret.token`) once; callers hand it to the one-time dialog and never cache it.
  */
 export interface ApiKeysApi {

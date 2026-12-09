@@ -1,6 +1,5 @@
 {
   "intro": "Keys let your own systems use the EximFlow API. Each key acts as one member and only within the scopes you pick.",
-  "readOnly": "Only people who manage integrations can create or change keys.",
   "create": "Create key",
   "showRevoked": "Show revoked",
   "tableLabel": "API keys",

@@ -114,13 +114,20 @@ test.describe("API keys (SET-19)", () => {
     for (const label of ["Allowed", "Not in the public API", "Missing scope", "IP not allowed", "Rate limited"]) await expect(log.getByText(label).first()).toBeVisible();
   });
 
-  test("a viewer sees keys but no write actions", async ({ page }) => {
+  test("an admin (integrations:manage) gets the write actions", async ({ page }) => {
+    await as(page, "demo_admin");
+    await page.goto("/settings/api-keys");
+    await expect(page.getByRole("button", { name: "Create key" }).first()).toBeVisible();
+    const drawer = await openDetail(page, "ERP sync");
+    for (const name of ["Edit", "Rotate", "Revoke"]) await expect(drawer.getByRole("button", { name, exact: true })).toBeVisible();
+  });
+
+  test("a viewer (no integrations:manage) gets the no-access state", async ({ page }) => {
     await as(page, "demo_viewer");
     await page.goto("/settings/api-keys");
-    await expect(screen(page).getByText("Only people who manage integrations can create or change keys.")).toBeVisible();
+    await expect(screen(page).getByText("You don't have access to this")).toBeVisible();
+    await expect(screen(page).getByRole("table")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Create key" })).toHaveCount(0);
-    const drawer = await openDetail(page, "ERP sync");
-    for (const name of ["Edit", "Rotate", "Revoke"]) await expect(drawer.getByRole("button", { name, exact: true })).toHaveCount(0);
   });
 
   test("phone: no sideways scroll, overflow menu and dialogs fit at 390 px", async ({ page }) => {

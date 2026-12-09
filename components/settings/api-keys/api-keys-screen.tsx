@@ -1,16 +1,18 @@
 "use client";
 
 // SET-19 API keys: workspace keys for the public API (ADR 0146): list, create (token shown once), edit, rotate,
-// revoke and each key's request log. Reads need `tenant:read`; writes `integrations:manage`.
+// revoke and each key's request log. Every key route, reads included, needs `integrations:manage` (backend
+// `api_keys.py`): without it the screen shows the no-access state and never asks for the list.
 import { useCallback, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { canEdit, canRevoke, canRotate, MAX_OVERLAP_HOURS, stateTone, type ApiKey, type ApiScope, type IssuedSecret } from "@/lib/api/api-keys";
 import { useApiKeys, useRevokeApiKey } from "@/lib/api/api-keys/hooks";
 import { apiKeyKeys } from "@/lib/api/api-keys/keys";
 import { formatDate, formatRelative } from "@/lib/format";
-import { DataTable, ErrorPanel, ListEmpty, type TableColumn } from "@/components/patterns";
+import { DataTable, ErrorPanel, ListEmpty, NoAccess, type TableColumn } from "@/components/patterns";
+import { usePermissions } from "@/lib/permissions";
 import { Button, ConfirmDialog, IconPlus, Switch, useToast } from "@/components/ui";
-import { DATE_Y, Panel, ReadOnlyNote, SettingsPage, StatusLabel, useHas, useRun, useSettingsT } from "../kit";
+import { DATE_Y, Panel, SettingsPage, StatusLabel, useHas, useRun, useSettingsT } from "../kit";
 import { MemberName, useApiKeysT, useScopeLabel } from "./shared";
 import { KeyDetailDrawer } from "./key-detail";
 import { KeyFormDialog } from "./key-form";
@@ -27,7 +29,9 @@ export function ApiKeysScreen() {
   const client = useQueryClient();
   const scopeLabel = useScopeLabel();
   const [showRevoked, setShowRevoked] = useState(false);
-  const list = useApiKeys(showRevoked);
+  const { ready } = usePermissions();
+  const noAccess = ready && !canManage;
+  const list = useApiKeys(showRevoked, canManage);
   const revoke = useRevokeApiKey();
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<ApiKey | null>(null);
@@ -83,12 +87,15 @@ export function ApiKeysScreen() {
         ) : undefined
       }
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {!canManage ? <ReadOnlyNote>{t("readOnly")}</ReadOnlyNote> : <span />}
-        <Switch checked={showRevoked} onChange={setShowRevoked} label={t("showRevoked")} />
-      </div>
+      {!noAccess && (
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          <Switch checked={showRevoked} onChange={setShowRevoked} label={t("showRevoked")} />
+        </div>
+      )}
       <Panel className="overflow-hidden">
-        {list.query.error ? (
+        {noAccess ? (
+          <NoAccess permission="integrations:manage" />
+        ) : list.query.error ? (
           <ErrorPanel error={list.query.error} onRetry={() => list.query.refetch()} />
         ) : (
           <DataTable

@@ -1,6 +1,5 @@
 {
   "intro": "Las claves permiten que tus propios sistemas usen la API de EximFlow. Cada clave actúa como un miembro y solo dentro de los alcances que elijas.",
-  "readOnly": "Solo quienes gestionan las integraciones pueden crear o cambiar claves.",
   "create": "Crear clave",
   "showRevoked": "Mostrar revocadas",
   "tableLabel": "Claves de API",

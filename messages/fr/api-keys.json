@@ -1,6 +1,5 @@
 {
   "intro": "Les clés permettent à vos propres systèmes d’utiliser l’API EximFlow. Chaque clé agit au nom d’un membre et seulement dans les portées choisies.",
-  "readOnly": "Seules les personnes qui gèrent les intégrations peuvent créer ou modifier des clés.",
   "create": "Créer une clé",
   "showRevoked": "Afficher les clés révoquées",
   "tableLabel": "Clés d’API",

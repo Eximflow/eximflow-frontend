@@ -2,6 +2,7 @@
  * Mock adapter for workspace API keys (SET-19): synthetic keys for Meridian, the backend's rules (permission,
  * If-Match on edits, rotation overlap, revoke is final) and a request log per key. Secrets are made fresh on
  * create and rotate, returned once and never kept: the table stores keys without them, like the server.
+ * Every key route, reads included, needs `integrations:manage` (backend `api_keys.py`); scopes are `tenant:read`.
  */
 import { defineMockOp } from "@/lib/api/core/ops";
 import { DAY, HOUR, MIN } from "@/lib/api/core/mock";
@@ -157,7 +158,7 @@ function checkRate(rate: number | null | undefined): number | null {
 export const apiKeysMock: ApiKeysApi = {
   list: (query = {}) =>
     act(() => {
-      requirePermission("tenant:read");
+      requirePermission("integrations:manage");
       const rows = apiKeysTable
         .all()
         .filter((r) => query.include_revoked || !r.revoked)
@@ -168,7 +169,7 @@ export const apiKeysMock: ApiKeysApi = {
     }),
   get: (id) =>
     act(() => {
-      requirePermission("tenant:read");
+      requirePermission("integrations:manage");
       return read(apiKeysTable.find(id));
     }),
   create: async (body): Promise<ApiKeySecret> => {
@@ -248,7 +249,7 @@ export const apiKeysMock: ApiKeysApi = {
     }),
   requests: (id, query = {}) =>
     act(() => {
-      requirePermission("tenant:read");
+      requirePermission("integrations:manage");
       apiKeysTable.find(id);
       const rows = requestsTable
         .all()

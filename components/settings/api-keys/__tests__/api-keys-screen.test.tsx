@@ -225,37 +225,31 @@ describe("SET-19 API keys (#165)", () => {
     expect(within(drawer).queryByRole("button", { name: "Load more" })).toBeNull();
   });
 
-  it("ac6_row_menu_has_no_write_actions_without_permission", async () => {
-    const menuItems = async () => {
-      const trigger = within(await rowOf("ERP sync")).getByRole("button", { name: /actions/i });
-      fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" });
-      fireEvent.keyDown(trigger, { key: "Enter" });
-      await screen.findByRole("menuitem", { name: "Details" });
-      return screen.getAllByRole("menuitem").map((m) => m.textContent);
-    };
-    const owner = renderScreen();
-    await screen.findByRole("button", { name: "Create key" });
-    expect(await menuItems()).toEqual(["Details", "Edit", "Rotate", "Revoke"]);
-    owner.unmount();
-
-    setCurrentDemo("demo_viewer");
+  it("ac6_member_with_integrations_manage_sees_writes", async () => {
+    setCurrentDemo("demo_admin");
     renderScreen();
-    await screen.findByText("Only people who manage integrations can create or change keys.");
-    expect(await menuItems()).toEqual(["Details"]);
+    expect(await screen.findByRole("button", { name: "Create key" })).toBeTruthy();
+    const trigger = within(await rowOf("ERP sync")).getByRole("button", { name: /actions/i });
+    fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" });
+    fireEvent.keyDown(trigger, { key: "Enter" });
+    await screen.findByRole("menuitem", { name: "Details" });
+    expect(screen.getAllByRole("menuitem").map((m) => m.textContent)).toEqual(["Details", "Edit", "Rotate", "Revoke"]);
   });
 
-  it("ac6_no_write_without_permission", async () => {
+  it("ac6_no_access_without_integrations_manage", async () => {
+    const list = vi.spyOn(apiKeysMock, "list");
     setCurrentDemo("demo_viewer");
-    const view = renderScreen();
-    await rowOf("ERP sync");
-    expect(await screen.findByText("Only people who manage integrations can create or change keys.")).toBeTruthy();
+    renderScreen();
+    expect(await screen.findByText("You don't have access to this")).toBeTruthy();
+    expect(screen.queryByRole("table", { name: "API keys" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Create key" })).toBeNull();
-    const drawer = await openDetail("ERP sync");
-    for (const name of ["Edit", "Rotate", "Revoke"]) expect(within(drawer).queryByRole("button", { name })).toBeNull();
-    view.unmount();
+    expect(screen.queryByRole("switch", { name: "Show revoked" })).toBeNull();
+    expect(list).not.toHaveBeenCalled();
+  });
 
+  it("ac6_server_403_shows_no_access", async () => {
     defineMockOp("list_api_keys", () => {
-      throw problem(403, "You need tenant:read.", { code: "permission_denied", details: { permission: "tenant:read" } });
+      throw problem(403, "You need integrations:manage.", { code: "permission_denied", details: { permission: "integrations:manage" } });
     });
     renderScreen();
     expect(await screen.findByText("You don't have access to this")).toBeTruthy();

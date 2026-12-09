@@ -139,12 +139,17 @@ describe("api keys mock adapter (ac7)", () => {
     expect(await status(apiKeysMock.update(k.id, { name: "x" }, etagOf(revoked)))).toBe(409);
   });
 
-  it("checks permissions: reads for everyone, writes need integrations:manage", async () => {
-    setCurrentDemo("demo_viewer");
+  it("checks permissions like the backend: every key route needs integrations:manage, scopes only tenant:read", async () => {
+    const ERP = "00000046-0000-4000-8000-000000000001";
+    setCurrentDemo("demo_admin");
     expect(await status(apiKeysMock.list())).toBe(200);
+    setCurrentDemo("demo_viewer");
+    expect(await status(apiKeysMock.list())).toBe(403);
+    expect(await status(apiKeysMock.get(ERP))).toBe(403);
+    expect(await status(apiKeysMock.requests(ERP))).toBe(403);
     expect(await status(apiKeysMock.create({ name: "x", scopes: ["orders:read"] }))).toBe(403);
-    const [k] = (await apiKeysMock.list()).items;
-    expect(await status(apiKeysMock.revoke(k.id))).toBe(403);
+    expect(await status(apiKeysMock.revoke(ERP))).toBe(403);
+    expect(await status(apiKeysMock.scopes())).toBe(200);
   });
 
   it("validates like the server", async () => {
