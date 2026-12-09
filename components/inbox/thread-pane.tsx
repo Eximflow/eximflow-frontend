@@ -20,6 +20,7 @@ import { useLinkTargets, useMessageBody, useSaveAttachment, useThread, useUpdate
 import { useCommunicationLog, useParty, useRecipients } from "@/lib/api/messages/hooks";
 import { personName, useWorkspacePeople } from "@/lib/api/operations/hooks";
 import { UndoChip } from "@/components/messages/undo";
+import { ThreadCaseAction } from "@/components/cases/open-case"; // #149
 import { DraftReplyDialog, SmartCard, languageName } from "./smart-card";
 
 export interface ThreadPaneProps {
@@ -145,6 +146,7 @@ function ThreadBody({ d, linkLabel, onBack, onArchive, onToggleRead, onAssign, o
               <span className="text-[12px] text-ink-4">{t("thread.ignored")}</span>
             )}
             <div className="ms-auto flex flex-wrap items-center gap-1.5">
+              <ThreadCaseAction thread={d} /> {/* #149 */}
               {canWrite && (
                 <Button size="sm" variant="secondary" icon={<IconLink size={13} />} onClick={onLink}>
                   {d.link_status === "linked" ? t("actions.relink") : t("actions.link")}

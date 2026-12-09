@@ -498,5 +498,156 @@
       "locale": "Use a code like en, de-DE or pt-BR"
     }
   },
-  "searchShort": "Search"
+  "searchShort": "Search",
+  "cases": {
+    "title": "Cases",
+    "noun": "cases",
+    "nounOne": "case",
+    "search": "Search by number or subject",
+    "unassigned": "Unassigned",
+    "none": "None",
+    "noParty": "No party",
+    "status": {
+      "open": "Open",
+      "waiting_on_party": "Waiting on party",
+      "waiting_on_us": "Waiting on us",
+      "reopened": "Reopened",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    },
+    "category": {
+      "documents": "Documents",
+      "quality": "Quality",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "commercial": "Commercial",
+      "other": "Other"
+    },
+    "col": {
+      "ref": "Case",
+      "subject": "Subject",
+      "party": "Party",
+      "category": "Category",
+      "priority": "Priority",
+      "owner": "Owner",
+      "due": "Due",
+      "status": "Status",
+      "opened": "Opened"
+    },
+    "quick": {
+      "mine": "Mine",
+      "overdue": "Overdue",
+      "open": "Open"
+    },
+    "due": {
+      "overdue": "Overdue",
+      "overdueBy": "Overdue · {when}",
+      "resolved": "Done"
+    },
+    "list": {
+      "emptyTitle": "No cases yet",
+      "emptyBody": "Open a case from a conversation in the Inbox to track a request or complaint to resolution.",
+      "openInbox": "Go to the Inbox"
+    },
+    "open": {
+      "action": "Open a case",
+      "title": "Open a case",
+      "description": "Track this conversation as a case with an owner, a priority and a due time.",
+      "category": "Category",
+      "priority": "Priority",
+      "subject": "Subject",
+      "subjectHint": "Leave it as the conversation's subject or say what the case is about.",
+      "submit": "Open case",
+      "done": "Case {ref} opened",
+      "blocked": "Link this conversation to a customer or supplier before opening a case.",
+      "exists": "This conversation already has case {ref}.",
+      "existsGeneric": "This conversation already has a case.",
+      "view": "View case",
+      "chip": "Case {ref}",
+      "chipLabel": "Open case {ref}"
+    },
+    "record": {
+      "screen": "Case",
+      "noun": "case",
+      "overview": "Overview",
+      "tasks": "Tasks",
+      "files": "Files",
+      "history": "History",
+      "description": "Description",
+      "descriptionEmpty": "No description yet.",
+      "resolution": "How it was resolved",
+      "priority": "Priority",
+      "owner": "Owner",
+      "due": "Due",
+      "category": "Category",
+      "opened": "Opened",
+      "source": "Opened from",
+      "sourceInbox": "Inbox conversation",
+      "sourceManual": "Entered by hand",
+      "closedBanner": "This case is closed. Reopen it to change it.",
+      "readOnly": "Your role can read cases but not change them.",
+      "ownerPlaceholder": "Choose an owner",
+      "moved": "{ref} is now {status}",
+      "saved": "Saved",
+      "conflict": "Someone changed this case. It's reloaded; try again.",
+      "back": "Cases"
+    },
+    "move": {
+      "waiting_on_party": "Waiting on party",
+      "waiting_on_us": "Waiting on us",
+      "open": "Back to open",
+      "resolved": "Resolve with note",
+      "closed": "Close",
+      "reopened": "Reopen"
+    },
+    "resolve": {
+      "title": "Resolve {ref}",
+      "description": "Say what was done. The note stays on the case.",
+      "note": "What was done",
+      "placeholder": "Corrected BL draft v2 sent to the buyer",
+      "required": "Say what was done before resolving",
+      "submit": "Resolve case"
+    },
+    "links": {
+      "title": "Linked records",
+      "empty": "Nothing linked yet. Link the order, shipment or invoice this case is about.",
+      "add": "Link a record",
+      "remove": "Unlink {ref}",
+      "removed": "Unlinked {ref}",
+      "added": "Linked {ref}",
+      "pickTitle": "Link a record",
+      "pickDescription": "Choose the order, shipment, invoice or return this case is about.",
+      "search": "Search by number or party",
+      "noResults": "No matching records.",
+      "kind": {
+        "sales_order": "Sales order",
+        "purchase_order": "Purchase order",
+        "shipment": "Shipment",
+        "invoice": "Invoice",
+        "return": "Return"
+      },
+      "conversation": "Linked conversation",
+      "openConversation": "Open the conversation",
+      "noConversation": "This case wasn't opened from a conversation."
+    },
+    "settings": {
+      "tab": "Cases",
+      "title": "Response targets",
+      "description": "How many hours the team has to respond to a case, by priority. The due time of a new case is set from these.",
+      "hours": "Hours",
+      "hoursFor": "Response target for {priority} cases, in hours",
+      "save": "Save targets",
+      "saved": "Response targets saved",
+      "readOnly": "Only people who manage settings can change response targets.",
+      "range": "Use whole hours from 1 to 1,440",
+      "required": "Enter the hours",
+      "hint": "Applies to cases opened or re-prioritised from now on."
+    }
+  }
 }
