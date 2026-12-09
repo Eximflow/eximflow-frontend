@@ -13,7 +13,7 @@ import { Button, Checkbox, DateInput, Drawer, IconButton, MoneyInput, Pill, Sele
 import { IconArrowDown, IconArrowUp, IconClose, IconPlus } from "@/components/ui/icons";
 import { isApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
-import { usePreferences } from "@/lib/api/me";
+import { useMe } from "@/lib/api/me";
 import { useShipmentDocuments } from "@/lib/api/shipments";
 import {
   JOB_STATUS_TONE,
@@ -356,8 +356,7 @@ function StepFacts({ step, t }: { step: LegalisationStepRow; t: DocT }) {
 /** The buttons (and the small form behind "Mark done" / "Reject") for the one step that can move. */
 function StepActions({ step, blocked, busy, onRecord }: { step: LegalisationStepRow; blocked: boolean; busy: boolean; onRecord: (step: LegalisationStepRow, patch: { status: LegalisationStepRow["status"]; done_on?: string; submitted_on?: string; reference?: string | null; fee?: { amount: string; currency: string } | null; reason?: string }, done: () => void) => void }) {
   const t = useDocT();
-  const { prefs } = usePreferences();
-  const baseCurrency = prefs.baseCurrency;
+  const baseCurrency = useMe().data?.tenant.base_currency || "USD";
   const [mode, setMode] = useState<"done" | "reject" | null>(null);
   const [doneOn, setDoneOn] = useState<string | null>(todayIso());
   const [reference, setReference] = useState("");
