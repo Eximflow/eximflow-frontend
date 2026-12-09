@@ -356,7 +356,32 @@
     "title": "Supplier bills",
     "description": "Bills against this order live in Money.",
     "body": "Open the supplier bills for {ref} to see what's billed and paid.",
-    "open": "Open bills"
+    "open": "Open bills",
+    "intro": "Supplier bills filed against {ref}.",
+    "new": "Add bill",
+    "emptyTitle": "No bills for this order yet",
+    "emptyBody": "Add the supplier's bill to check it against the order and the goods received.",
+    "ref": "Bill",
+    "billNo": "Supplier bill no.",
+    "due": "Due",
+    "total": "Total",
+    "settled": "Settled",
+    "match": "Match",
+    "status": "Status",
+    "openBill": "Open bill {ref}",
+    "matchStatus": {
+      "matched": "Matched",
+      "within_tolerance": "Within tolerance",
+      "mismatch": "Mismatch",
+      "not_applicable": "Not checked"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "approved": "Approved",
+      "partially_paid": "Partly paid",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    }
   },
   "docs": {
     "title": "Purchase order document",

@@ -356,7 +356,32 @@
     "title": "Factures fournisseurs",
     "description": "Les factures liées à cette commande se trouvent dans Argent.",
     "body": "Ouvrez les factures fournisseurs de {ref} pour voir ce qui est facturé et payé.",
-    "open": "Ouvrir les factures"
+    "open": "Ouvrir les factures",
+    "intro": "Factures fournisseurs enregistrées pour {ref}.",
+    "new": "Ajouter une facture",
+    "emptyTitle": "Aucune facture pour cette commande",
+    "emptyBody": "Ajoutez la facture du fournisseur pour la comparer à la commande et aux marchandises reçues.",
+    "ref": "Facture",
+    "billNo": "N° de facture du fournisseur",
+    "due": "Échéance",
+    "total": "Total",
+    "settled": "Réglé",
+    "match": "Rapprochement",
+    "status": "Statut",
+    "openBill": "Ouvrir la facture {ref}",
+    "matchStatus": {
+      "matched": "Rapprochée",
+      "within_tolerance": "Dans la tolérance",
+      "mismatch": "Écart",
+      "not_applicable": "Non vérifiée"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "approved": "Approuvée",
+      "partially_paid": "Partiellement payée",
+      "paid": "Payée",
+      "cancelled": "Annulée"
+    }
   },
   "docs": {
     "title": "Document du bon de commande",
