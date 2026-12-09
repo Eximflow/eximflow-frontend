@@ -7,13 +7,11 @@ import { useMemo, useState } from "react";
 import { ApiError } from "@/lib/api/core/errors";
 import { useT, type T } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
-import { useAiFeature } from "@/lib/api/me";
 import { cn } from "@/lib/cn";
-import { Button, Callout, Combobox, FileDrop, Pill, Segmented, Tag, useToast } from "@/components/ui";
-import { AiLabel } from "@/components/ai";
+import { Button, Callout, Combobox, Pill, Segmented, Tag, useToast } from "@/components/ui";
 import { RecordForm, formatDecimal, useForm, type FieldSpec } from "@/components/patterns";
 import { termIssues, tryParseMt700, useCreateLetterOfCredit, type LCCreateInput, type LetterOfCredit, type ParsedLC } from "@/lib/api/lc";
-import { readSwiftDocument } from "@/lib/api/lc/read";
+import { ReadSwiftFromDocument } from "./read-swift";
 import { useSalesOrderSearch, type ShipmentOption } from "@/lib/api/customs/lookup";
 import { ShipmentPicker } from "@/components/customs/shipment-picker";
 import { PaddedDialog, errorCode } from "@/components/customs/shared";
@@ -25,11 +23,9 @@ export function NewLcDialog({ open, onClose, onCreated, shipment: initialShipmen
   const t = useT("lc");
   const errorText = useErrorText();
   const toast = useToast();
-  const ai = useAiFeature("document_reading");
   const create = useCreateLetterOfCredit();
   const [mode, setMode] = useState<Mode>("paste");
   const [text, setText] = useState("");
-  const [reading, setReading] = useState<{ busy: boolean; confidence?: number; error?: string }>({ busy: false });
   const [shipment, setShipment] = useState<ShipmentOption | null>(initialShipment ?? null);
   const [orderId, setOrderId] = useState("");
   const [orderQ, setOrderQ] = useState("");
@@ -104,18 +100,6 @@ export function NewLcDialog({ open, onClose, onCreated, shipment: initialShipmen
     }
   };
 
-  const readPdf = async (file: File) => {
-    setReading({ busy: true });
-    try {
-      const r = await readSwiftDocument(file, "mt700");
-      setText(r.text);
-      setMode("paste");
-      setReading({ busy: false, confidence: r.confidence });
-    } catch (err) {
-      setReading({ busy: false, error: errorText(err) });
-    }
-  };
-
   const orderOptions = (orders.data ?? []).map((o) => ({ value: o.id, label: o.ref, hint: o.customer ?? undefined }));
 
   return (
@@ -163,14 +147,7 @@ export function NewLcDialog({ open, onClose, onCreated, shipment: initialShipmen
               <p id="mt700-hint" className="m-0 text-[12.5px] text-ink-4">
                 {t("create.pasteHint")}
               </p>
-              {ai.enabled && (
-                <div className="flex flex-col gap-2 rounded-card border border-dashed border-line p-3">
-                  <AiLabel>{t("create.readPdf")}</AiLabel>
-                  <FileDrop compact multiple={false} accept=".pdf,image/*" onFiles={(f) => f[0] && void readPdf(f[0])} disabled={reading.busy} title={reading.busy ? t("create.reading") : t("create.dropPdf")} hint={t("create.dropPdfHint")} />
-                  {reading.confidence !== undefined && <p className="m-0 text-[12px] text-ink-3">{t("create.readDone", { pct: Math.round(reading.confidence * 100) })}</p>}
-                  {reading.error && <p className="m-0 text-[12px] text-block-ink">{reading.error}</p>}
-                </div>
-              )}
+              <ReadSwiftFromDocument kind="mt700" title={t("create.readPdf")} onText={(v) => setText(v)} />
             </div>
             <Mt700Preview parsed={parsed} />
           </div>
