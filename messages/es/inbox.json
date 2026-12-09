@@ -606,15 +606,14 @@
       "removed": "{ref} desvinculado",
       "added": "{ref} vinculado",
       "pickTitle": "Vincular un registro",
-      "pickDescription": "Elige el pedido, el embarque, la factura o la devolución de los que trata este caso.",
+      "pickDescription": "Elige el pedido, el embarque o la factura de los que trata este caso.",
       "search": "Buscar por número o parte",
       "noResults": "No hay registros que coincidan.",
       "kind": {
         "sales_order": "Pedido de venta",
         "purchase_order": "Pedido de compra",
         "shipment": "Embarque",
-        "invoice": "Factura",
-        "return": "Devolución"
+        "invoice": "Factura"
       },
       "conversation": "Conversación vinculada",
       "openConversation": "Abrir la conversación",

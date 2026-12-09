@@ -606,15 +606,14 @@
       "removed": "{ref} dissocié",
       "added": "{ref} lié",
       "pickTitle": "Lier un enregistrement",
-      "pickDescription": "Choisissez la commande, l’expédition, la facture ou le retour dont traite ce dossier.",
+      "pickDescription": "Choisissez la commande, l’expédition ou la facture dont traite ce dossier.",
       "search": "Rechercher par numéro ou partie",
       "noResults": "Aucun enregistrement correspondant.",
       "kind": {
         "sales_order": "Commande client",
         "purchase_order": "Commande d’achat",
         "shipment": "Expédition",
-        "invoice": "Facture",
-        "return": "Retour"
+        "invoice": "Facture"
       },
       "conversation": "Conversation liée",
       "openConversation": "Ouvrir la conversation",

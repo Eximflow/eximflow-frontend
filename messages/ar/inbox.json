@@ -606,15 +606,14 @@
       "removed": "تم إلغاء ربط {ref}",
       "added": "تم ربط {ref}",
       "pickTitle": "اربط سجلًا",
-      "pickDescription": "اختر الطلب أو الشحنة أو الفاتورة أو المرتجع الذي يخصه هذا البلاغ.",
+      "pickDescription": "اختر الطلب أو الشحنة أو الفاتورة التي يخصها هذا البلاغ.",
       "search": "ابحث بالرقم أو الطرف",
       "noResults": "لا توجد سجلات مطابقة.",
       "kind": {
         "sales_order": "أمر بيع",
         "purchase_order": "أمر شراء",
         "shipment": "شحنة",
-        "invoice": "فاتورة",
-        "return": "مرتجع"
+        "invoice": "فاتورة"
       },
       "conversation": "المحادثة المرتبطة",
       "openConversation": "افتح المحادثة",
