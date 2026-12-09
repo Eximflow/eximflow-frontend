@@ -112,7 +112,10 @@ export interface PartyMergeResult {
 
 export type ScreeningResult = "clear" | "potential_match" | "match";
 
-/** MOCK: GET/POST /parties/{party_id}/screenings not in openapi.json. One sanctions / denied-party check (PTY-10). */
+/**
+ * A hand-recorded sanctions check (the old PTY-10 form; `logic/screening.ts` still validates it). The party record
+ * now shows the backend's screenings (`@/lib/api/risk`: list_party_screenings, screen_party).
+ */
 export interface PartyScreening {
   id: string;
   party_id: string;
