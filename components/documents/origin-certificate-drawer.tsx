@@ -319,9 +319,7 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
         )}
 
         {error != null && (
-          <Callout tone="block">
-            <span role="alert">{errorMessage(error)}</span>
-          </Callout>
+          <Callout tone="block">{errorMessage(error)}</Callout>
         )}
       </div>
     </Drawer>
