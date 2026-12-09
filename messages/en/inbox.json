@@ -502,11 +502,8 @@
   "cases": {
     "title": "Cases",
     "noun": "cases",
-    "nounOne": "case",
     "search": "Search by number or subject",
     "unassigned": "Unassigned",
-    "none": "None",
-    "noParty": "No party",
     "status": {
       "open": "Open",
       "waiting_on_party": "Waiting on party",
@@ -545,11 +542,6 @@
       "overdue": "Overdue",
       "open": "Open"
     },
-    "due": {
-      "overdue": "Overdue",
-      "overdueBy": "Overdue · {when}",
-      "resolved": "Done"
-    },
     "list": {
       "emptyTitle": "No cases yet",
       "emptyBody": "Open a case from a conversation in the Inbox to track a request or complaint to resolution.",
@@ -566,9 +558,7 @@
       "submit": "Open case",
       "done": "Case {ref} opened",
       "blocked": "Link this conversation to a customer or supplier before opening a case.",
-      "exists": "This conversation already has case {ref}.",
       "existsGeneric": "This conversation already has a case.",
-      "view": "View case",
       "chip": "Case {ref}",
       "chipLabel": "Open case {ref}"
     },
@@ -587,15 +577,9 @@
       "due": "Due",
       "category": "Category",
       "opened": "Opened",
-      "source": "Opened from",
-      "sourceInbox": "Inbox conversation",
-      "sourceManual": "Entered by hand",
       "closedBanner": "This case is closed. Reopen it to change it.",
       "readOnly": "Your role can read cases but not change them.",
-      "ownerPlaceholder": "Choose an owner",
       "moved": "{ref} is now {status}",
-      "saved": "Saved",
-      "conflict": "Someone changed this case. It's reloaded; try again.",
       "back": "Cases"
     },
     "move": {
