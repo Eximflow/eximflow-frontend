@@ -859,7 +859,18 @@
     "sdsMatch": "UN {un}, clase {cls}, GE {pg} coinciden con la sección 14 de la FDS.",
     "noDgBody": "Ninguno de los productos de las líneas de carga tiene datos de mercancías peligrosas. Si alguno debería tenerlos, añádelos en el producto.",
     "productsLink": "Abrir productos",
-    "sdsHelp": "Compara el número ONU, la clase y el grupo de embalaje con la ficha de datos de seguridad de cada producto."
+    "sdsHelp": "Compara el número ONU, la clase y el grupo de embalaje con la ficha de datos de seguridad de cada producto.",
+    "missingTitle": "Falta para finalizar",
+    "missing": {
+      "emergency_contact_name": "Nombre del contacto de emergencia",
+      "emergency_contact_phone": "Teléfono de emergencia 24 horas",
+      "signatory_name": "Nombre de quien firma",
+      "place_of_signing": "Lugar de la firma"
+    },
+    "missingTechnical": "Nombre técnico de la línea {line} (N.E.P.)",
+    "staleTitle": "Esta declaración cambió",
+    "staleBody": "Alguien la cambió después de que la cargaste. Recarga para ver la última versión; tus cambios sin guardar se reemplazarán.",
+    "reload": "Recargar"
   },
   "closed": {
     "title": {
