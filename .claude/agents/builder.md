@@ -15,7 +15,7 @@ No repo-wide exploration: no broad greps or reading files the ticket doesn't nam
 
 ## Build
 - Work only in the worktree/branch the dispatch gives (`t/<n>-<slug>` from `dev`). Edit only *Owns* files plus one marked block per append-only file.
-- Gate: `pnpm typecheck && pnpm lint && pnpm check:wording` and `pnpm vitest run <ticket test paths>`, each piped through `| tail -60`. Never run Playwright.
+- Quick local checks while working: `pnpm typecheck`, `pnpm vitest run <ticket test paths>` (each piped through `| tail -60`). Final gate: Gate on GitHub's runners: commit, then `scripts/agents/cloud-gate.sh "<vitest paths>" "<playwright spec(s) the ticket names>"` (typecheck, lint, wording, strings, catalogues, api:check, vitest, then the named e2e specs in mock mode); paste its PASSED/FAILED line and run URL. Never run Playwright locally.
 - Commit in small commits; messages end with the Co-Authored-By line.
 
 ## Finish
