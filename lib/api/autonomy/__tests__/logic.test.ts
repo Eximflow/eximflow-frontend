@@ -16,7 +16,7 @@ import {
   type ActionView,
   type PolicyView,
 } from "../logic/policy";
-import { evaluateGate, highestAllowed, raiseRefusal } from "../logic/gates";
+import { evaluateGate, highestAllowed, missingFrom, parseMissing, raiseRefusal } from "../logic/gates";
 import { buildMatrix, cellLock, neverAutomaticList } from "../logic/matrix";
 import { conditionsOf, findPolicy, toPolicyWrite, withPolicyLevel } from "../logic/writes";
 import type { GateEvidence, Policy } from "../types";
@@ -258,5 +258,22 @@ describe("matrix and writes", () => {
     expect(next[0].policies[0].level_label).toBe("Always ask");
     expect(findPolicy(next, "pol-3")?.automation).toBe("live_tracking");
     expect(findPolicy(next, "missing")).toBeNull();
+  });
+});
+
+describe("the 409's missing lines", () => {
+  it("reads the backend's wording into items", () => {
+    expect(parseMissing("samples: 12 of 50")).toEqual({ kind: "samples", more: 38 });
+    expect(parseMissing("lower_bound: 0.8100 < 0.95")).toEqual({ kind: "lower_bound", actual: 81, need: 95 });
+    expect(parseMissing("critical_errors: 2 in the last 200")).toEqual({ kind: "critical_errors", count: 2 });
+    expect(parseMissing("golden_pass5: not run (needs 0.95)")).toEqual({ kind: "golden_not_run", need: 95 });
+    expect(parseMissing("golden_pass5: 0.90 < 0.95")).toEqual({ kind: "golden", actual: 90, need: 95 });
+    expect(parseMissing("max_auto_per_day: 80 above 50")).toEqual({ kind: "max_auto_per_day", actual: 80, need: 50 });
+    expect(parseMissing("gate: none for this action and recipient class")).toEqual({ kind: "no_gate" });
+    expect(parseMissing("something new")).toEqual({ kind: "raw", text: "something new" });
+  });
+  it("takes them from a problem's details, tolerating none", () => {
+    expect(missingFrom({ missing: ["samples: 1 of 2", 5] })).toEqual([{ kind: "samples", more: 1 }]);
+    expect(missingFrom(null)).toEqual([]);
   });
 });

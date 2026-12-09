@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { getApiMode } from "@/lib/api/core/config";
+import { fieldErrorsOf, isApiError } from "@/lib/api/core/errors";
 import { useAiEnabled } from "@/lib/api/me";
 import { useAccuracy, useReviewSample, useShadowSamples, type AccuracyJobRead, type JobKey, type SampleFilters, type ShadowSample, type ShadowVerdict, type VerdictFilter } from "@/lib/api/autonomy";
 import { isAutomationKey } from "@/lib/api/automations";
@@ -18,7 +19,7 @@ import { PageBody, PageHeader } from "@/components/shell/panel";
 import { subjectHref } from "@/components/shell/subject-links";
 import { ErrorPanel, ListEmpty } from "@/components/patterns";
 import { AiMark } from "@/components/ai";
-import { Button, Checkbox, Drawer, Segmented, useToast } from "@/components/ui";
+import { Button, Checkbox, Drawer, Segmented, Textarea, useToast } from "@/components/ui";
 import { IconAlert, IconCheck, IconChevronRight } from "@/components/ui/icons";
 import { AiOffState } from "../ai-off";
 import { ReadinessDrawer } from "../automations/readiness";
@@ -131,11 +132,14 @@ function SampleCard({ s, canReview }: { s: ShadowSample; canReview: boolean }) {
   const now = useNow(60_000);
   const href = subjectHref(s.subject_type, s.subject_id);
   const m = s.match;
-  const reviewed = s.status === "reviewed";
+  const reviewed = !!s.reviewed;
+  const [noting, setNoting] = useState(false);
+  const [note, setNote] = useState("");
+  const [noteError, setNoteError] = useState<string | undefined>();
   const scores = m ? Object.entries(m.field_scores) : [];
   const scoreText = (v: unknown) => (typeof v === "number" ? (v >= 1 ? t("accuracy.scoreSame") : v <= 0 ? t("accuracy.scoreDifferent") : `${Math.round(v * 100)}%`) : outputText(v));
   return (
-    <li className="flex flex-col gap-3 rounded-card border border-hairline bg-panel p-4" data-sample={s.id} data-status={s.status}>
+    <li className="flex flex-col gap-3 rounded-card border border-hairline bg-panel p-4" data-sample={s.id} data-status={s.status} data-reviewed={reviewed}>
       <div className="flex flex-wrap items-center gap-2 text-[12px] text-ink-4">
         {m ? <Chip tone={m.verdict === "miss" ? "block" : m.verdict === "partial" ? "info" : m.verdict === "match" ? "ok" : "warn"}>{tx(`accuracy.verdicts.${m.verdict}`)}</Chip> : <Chip tone="neutral">{tx("accuracy.verdicts.pending")}</Chip>}
         {m?.critical_error && <Chip tone="block" icon={<IconAlert size={10} />}>{t("accuracy.criticalBadge")}</Chip>}
@@ -183,22 +187,50 @@ function SampleCard({ s, canReview }: { s: ShadowSample; canReview: boolean }) {
         </div>
       )}
       {reviewed ? (
-        <p className="m-0 inline-flex items-center gap-1.5 text-[12.5px] text-ok-ink">
-          <IconCheck size={12} />
-          {t("accuracy.reviewed")}
-        </p>
-      ) : canReview && m ? (
-        <div>
-          <Button
-            size="md"
-            variant="secondary"
-            loading={review.isPending}
-            onClick={() => review.mutate({ id: s.id }, { onSuccess: () => toast(t("accuracy.reviewedToast"), { tone: "ok" }), onError: (err) => toast(errorText(err), { tone: "block" }) })}
-            className="max-md:h-11 pointer-coarse:h-11"
-          >
-            {t("accuracy.markReviewed")}
-          </Button>
+        <div className="flex flex-col gap-0.5">
+          <p className="m-0 inline-flex items-center gap-1.5 text-[12.5px] text-ok-ink">
+            <IconCheck size={12} />
+            {t("accuracy.reviewed")}
+            {s.reviewed_at && <span className="text-ink-4"> · {formatRelative(s.reviewed_at, now)}</span>}
+          </p>
+          {s.review_note && <p className="m-0 text-[12.5px] text-ink-3" data-review-note>{s.review_note}</p>}
         </div>
+      ) : canReview && m ? (
+        noting ? (
+          <form
+            className="flex flex-col gap-2"
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              const text = note.trim();
+              if (!text) return setNoteError(t("accuracy.reviewNoteRequired"));
+              setNoteError(undefined);
+              review.mutate(
+                { id: s.id, note: text },
+                {
+                  onSuccess: () => toast(t("accuracy.reviewedToast"), { tone: "ok" }),
+                  onError: (err) => (isApiError(err, "validation") ? setNoteError(fieldErrorsOf(err.problem).note ?? errorText(err)) : toast(errorText(err), { tone: "block" })),
+                },
+              );
+            }}
+          >
+            <Textarea label={t("accuracy.reviewNote")} hint={t("accuracy.reviewNoteHint")} value={note} onChange={setNote} rows={2} maxLength={2000} error={noteError} />
+            <div className="flex gap-2">
+              <Button type="submit" size="md" variant="primary" loading={review.isPending} className="max-md:h-11 pointer-coarse:h-11">
+                {t("accuracy.reviewSave")}
+              </Button>
+              <Button type="button" size="md" variant="ghost" onClick={() => setNoting(false)} className="max-md:h-11 pointer-coarse:h-11">
+                {t("accuracy.reviewCancel")}
+              </Button>
+            </div>
+          </form>
+        ) : (
+          <div>
+            <Button size="md" variant="secondary" onClick={() => setNoting(true)} className="max-md:h-11 pointer-coarse:h-11">
+              {t("accuracy.markReviewed")}
+            </Button>
+          </div>
+        )
       ) : null}
     </li>
   );
@@ -210,7 +242,8 @@ function Samples({ job, canReview, onChangeLevel }: { job: JobKey; canReview: bo
   const { t, tx } = useAiT();
   const [verdict, setVerdict] = useState<VerdictFilter | "all">("all");
   const [critical, setCritical] = useState(false);
-  const filters: SampleFilters = { ...(verdict !== "all" && { verdict }), ...(critical && { critical: true }) };
+  const [reviewedOnly, setReviewedOnly] = useState(false);
+  const filters: SampleFilters = { ...(verdict !== "all" && { verdict }), ...(critical && { critical: true }), ...(reviewedOnly && { reviewed: true }) };
   const samples = useShadowSamples(job, filters);
   return (
     <div className="flex flex-col gap-3">
@@ -225,6 +258,7 @@ function Samples({ job, canReview, onChangeLevel }: { job: JobKey; canReview: bo
       <div className="flex flex-col gap-2" data-sample-filters>
         <Segmented size="sm" label={t("accuracy.filterVerdict")} value={verdict} onChange={setVerdict} items={VERDICT_FILTERS.map((k) => ({ key: k, label: k === "all" ? t("accuracy.all") : tx(`accuracy.verdicts.${k}`) }))} />
         <Checkbox checked={critical} onChange={setCritical} label={t("accuracy.criticalOnly")} />
+        <Checkbox checked={reviewedOnly} onChange={setReviewedOnly} label={t("accuracy.reviewedOnly")} />
       </div>
       {samples.query.isLoading ? (
         <div className="skeleton h-40 rounded-card" aria-hidden="true" />

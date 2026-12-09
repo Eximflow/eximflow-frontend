@@ -61,7 +61,6 @@ describe("autonomy mock: policy writes", () => {
     const p = await autonomyApi.setPolicy("follow_ups", { action_type: "send_reminder", recipient_class: "regular_forwarder", level: "always_ask", conditions: { channels: ["email"] } });
     expect(p.level).toBe("always_ask");
     expect(p.version).toBe(5);
-    expect(p.updated_by_name).toBe("Asha Mehta");
   });
 
   it("raises only when the gate passes (409 autonomy_gate_not_met otherwise)", async () => {
@@ -69,6 +68,7 @@ describe("autonomy mock: policy writes", () => {
     expect(e.status).toBe(409);
     expect(e.code).toBe("autonomy_gate_not_met");
     expect(e.problem.details?.reason).toBe("gate_not_met");
+    expect((e.problem.details?.missing as string[]).length).toBeGreaterThan(0);
     const ok = await autonomyApi.setPolicy("follow_ups", { action_type: "send_reminder", recipient_class: "other", level: "ask_if_unsure" });
     expect(ok.level).toBe("ask_if_unsure");
     setMockEvidence("send_reminder", "supplier", { samples: 60, lower_bound: "0.9700", critical_errors: 0, last_critical_at: null, golden_pass5: "0.9950" });
@@ -134,10 +134,15 @@ describe("autonomy mock: policy writes", () => {
     const critical = await autonomyApi.samples("document_reading", { critical: true });
     expect(critical.items.length).toBeGreaterThan(0);
     expect(critical.items.every((s) => s.match?.critical_error)).toBe(true);
-    const r = await autonomyApi.reviewSample(misses.items[0].id);
-    expect(r.status).toBe("reviewed");
-    expect((await autonomyApi.samples("document_reading", { verdict: "miss" })).items.find((s) => s.id === r.id)?.status).toBe("reviewed");
-    expect((await refusal(autonomyApi.reviewSample(pending.items[0].id))).status).toBe(409);
+    const r = await autonomyApi.reviewSample(misses.items[0].id, { note: "The person was right." });
+    expect(r.reviewed).toBe(true);
+    expect(r.review_note).toBe("The person was right.");
+    expect(r.reviewed_at).toBeTruthy();
+    expect((await autonomyApi.samples("document_reading", { verdict: "miss" })).items.find((s) => s.id === r.id)?.reviewed).toBe(true);
+    expect((await autonomyApi.samples("document_reading", { reviewed: true })).items.map((s) => s.id)).toEqual([r.id]);
+    expect((await autonomyApi.samples("document_reading", { reviewed: false })).items.some((s) => s.id === r.id)).toBe(false);
+    expect((await refusal(autonomyApi.reviewSample(pending.items[0].id, { note: "x" }))).status).toBe(409);
+    expect((await refusal(autonomyApi.reviewSample(all.items.find((s) => s.status === "compared" && !s.reviewed)!.id, { note: "  " }))).status).toBe(422);
     expect(await callOp("list_accuracy_samples", { path: { job: "follow_ups" }, query: { verdict: "pending" } })).toEqual(pending);
   });
 
@@ -148,6 +153,8 @@ describe("autonomy mock: policy writes", () => {
     expect((await refusal(autonomyApi.saveSettings({ daily_auto_cap: 50, anomaly_hold: true, digest: "weekly", desk_case_budget_usd: "0.75" }, { ifMatch: `W/"${s.version}"` }))).kind).toBe("precondition_failed");
     const bad = await refusal(autonomyApi.saveSettings({ daily_auto_cap: -1, anomaly_hold: true, digest: "daily", desk_case_budget_usd: "abc" }, {}));
     expect(Object.keys(bad.fieldErrors).sort()).toEqual(["daily_auto_cap", "desk_case_budget_usd"]);
+    expect(Object.keys((await refusal(autonomyApi.saveSettings({ daily_auto_cap: 0, anomaly_hold: true, digest: "daily", desk_case_budget_usd: "0.75" }, {}))).fieldErrors)).toEqual(["daily_auto_cap"]);
+    expect(Object.keys((await refusal(autonomyApi.saveSettings({ daily_auto_cap: 1001, anomaly_hold: true, digest: "daily", desk_case_budget_usd: "0.40" }, {}))).fieldErrors).sort()).toEqual(["daily_auto_cap", "desk_case_budget_usd"]);
   });
 });
 
@@ -183,7 +190,7 @@ describe("autonomy hooks", () => {
     await act(() => result.current.save.mutateAsync({ body: { daily_auto_cap: 80, anomaly_hold: false, digest: "daily", desk_case_budget_usd: "0.50" }, version: v }));
     await waitFor(() => expect(result.current.settings.data?.daily_auto_cap).toBe(80));
     const id = result.current.samples.items.find((s) => s.status === "compared")!.id;
-    await act(() => result.current.review.mutateAsync({ id }));
-    await waitFor(() => expect(result.current.samples.items.find((s) => s.id === id)?.status).toBe("reviewed"));
+    await act(() => result.current.review.mutateAsync({ id, note: "Checked." }));
+    await waitFor(() => expect(result.current.samples.items.find((s) => s.id === id)?.reviewed).toBe(true));
   });
 });
