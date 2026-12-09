@@ -3,6 +3,7 @@
 // ORG-01 result panel: pass/fail with the rule, RVC % against its threshold, tariff shift, de minimis, per-input chips.
 import { Pill, Ring } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { formatMoney } from "@/lib/format";
 import { useLooseT } from "@/components/products/shared";
 import { useT } from "@/lib/i18n";
 import { findingKind, FINDING_TONE, rvcNumber, type OriginWorksheet } from "@/lib/api/origin";
@@ -60,7 +61,7 @@ export function ResultPanel({ worksheet: w, busy, stale }: { worksheet: OriginWo
             })}
           </ul>
         )}
-        <p className="m-0 text-[12px] text-ink-4">{t("origin.result.values", { originating: r.originating_value, non: r.non_originating_value })}</p>
+        <p className="m-0 text-[12px] text-ink-4">{t("origin.result.values", { originating: formatMoney({ amount: r.originating_value, currency: w.price_currency }), non: formatMoney({ amount: r.non_originating_value, currency: w.price_currency }) })}</p>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { blankInputRow, evaluateOrigin, findingKind, heading, MOCK_AGREEMENTS, rowIssues, rowsReady, toInputs, type InputRow } from "../logic";
+import { evaluateOrigin, MOCK_AGREEMENTS } from "../evaluate";
+import { blankInputRow, findingKind, heading, rowIssues, rowsReady, toInputs, trimDecimal, type InputRow } from "../logic";
 
 const fta = MOCK_AGREEMENTS[0];
 const input = (over: Partial<{ description: string; hs_code: string; origin: string; value: string }> = {}) => ({ description: "Feed", hs_code: "27011900", origin: "DE", value: "300", currency: "USD", ...over });
@@ -53,5 +54,8 @@ describe("input rows", () => {
   it("sends clean inputs: digits-only HS, upper-case country, the row's currency", () => {
     expect(toInputs([row(), blankInputRow("USD")])).toEqual([{ description: "Feed", hs_code: "270119", origin: "DE", value: "12.5", currency: "USD", supplier_party_id: null, evidence_document_id: null }]);
     expect(heading("2905.12.20")).toBe("2905");
+    expect(trimDecimal("1000.0000")).toBe("1000");
+    expect(trimDecimal("12.5000")).toBe("12.5");
+    expect(trimDecimal("7")).toBe("7");
   });
 });

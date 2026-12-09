@@ -3,7 +3,7 @@
 // ORG-01 new worksheet: the agreement and the price; the bill of materials is filled on the worksheet page.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button, CurrencyPicker, Dialog, NumberInput, Segmented, Select, useToast } from "@/components/ui";
+import { Button, CurrencyPicker, Dialog, minorUnits, NumberInput, Segmented, Select, useToast } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { useCreateOriginWorksheet, useOriginAgreements } from "@/lib/api/origin/hooks";
 import type { PriceBasis } from "@/lib/api/origin";
@@ -26,7 +26,7 @@ export function NewWorksheetDialog({ productId, onClose }: { productId: string; 
   const submit = async () => {
     setSubmitted(true);
     setError(null);
-    if (!agreement || !(Number(price) > 0)) return;
+    if (!agreement || !(Number(price) > 0) || (price.split(".")[1] ?? "").length > minorUnits(currency)) return;
     try {
       const w = await create.mutateAsync({ agreement_code: agreement, price_basis: basis, price_amount: price, price_currency: currency, inputs: [] });
       toast(t("origin.dialog.create"), { tone: "ok" });
@@ -72,7 +72,7 @@ export function NewWorksheetDialog({ productId, onClose }: { productId: string; 
           ]}
         />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <NumberInput label={t("origin.fields.price")} value={price} onChange={setPrice} scale={4} min="0" error={submitted && !(Number(price) > 0) ? t("origin.dialog.priceRequired") : undefined} />
+          <NumberInput label={t("origin.fields.price")} value={price} onChange={setPrice} scale={minorUnits(currency)} min="0" error={submitted && !(Number(price) > 0) ? t("origin.dialog.priceRequired") : undefined} />
           <CurrencyPicker label={t("origin.fields.currency")} value={currency} onChange={setCurrency} />
         </div>
         {error && (

@@ -8,6 +8,7 @@ import { Button, IconFile, IconPlus, Skeleton } from "@/components/ui";
 import { NewWorksheetDialog } from "@/components/origin/new-worksheet-dialog";
 import { WorksheetPill } from "@/components/origin/shared";
 import { useLooseT, Section } from "../shared";
+import { memberName, useMembers } from "@/lib/api/comments";
 import { formatDate } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { useOriginWorksheets } from "@/lib/api/origin/hooks";
@@ -19,6 +20,7 @@ export function OriginTab({ product: p, readOnly }: { product: ProductDetail; re
   const t = useT("products");
   const lt = useLooseT("products");
   const list = useOriginWorksheets(p.id);
+  const members = useMembers();
   const [creating, setCreating] = useState(false);
   const items = list.data?.items ?? [];
 
@@ -61,7 +63,7 @@ export function OriginTab({ product: p, readOnly }: { product: ProductDetail; re
                     <span>{lt(`origin.rules.${w.result.rule}`)}</span>
                     <span>{t("origin.version", { n: w.revision_no })}</span>
                     <span>{w.valid_to ? t("origin.validUntil", { date: dayText(`${w.valid_to}T00:00:00Z`) }) : t("origin.noEnd")}</span>
-                    <span>{w.confirmed_at ? t("origin.confirmedOn", { date: dayText(w.confirmed_at) }) : w.archived_at ? t("origin.replaced") : t("origin.notConfirmed")}</span>
+                    <span>{w.confirmed_at ? (memberName(members.data, w.decided_by) ? t("origin.confirmedBy", { date: dayText(w.confirmed_at), name: memberName(members.data, w.decided_by)! }) : t("origin.confirmedOn", { date: dayText(w.confirmed_at) })) : w.archived_at ? t("origin.replaced") : t("origin.notConfirmed")}</span>
                   </span>
                 </span>
                 <span className="flex items-center gap-2">

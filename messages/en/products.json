@@ -774,7 +774,7 @@
       "agreement": "Trade agreement",
       "basis": "Price basis",
       "price": "Price",
-      "currency": "Currency (inputs use it too)"
+      "currency": "Price currency"
     },
     "grid": {
       "label": "Bill of materials",
@@ -842,13 +842,21 @@
       "origin_input_currency_mismatch": "An input is in another currency than the price. Inputs must use the price currency.",
       "origin_worksheet_not_passing": "Only a worksheet that qualifies can be confirmed.",
       "origin_worksheet_confirmed": "This worksheet is already confirmed.",
-      "origin_worksheet_archived": "A newer version replaced this one. Open the latest.",
       "price_amount_positive": "Enter a price above zero.",
       "description_required": "Describe the input.",
       "hs_format": "An HS code has 4 to 12 digits.",
       "origin_required": "Choose the country of origin.",
       "value_required": "Enter the value.",
-      "value_format": "Use digits with up to 4 decimals."
-    }
+      "value_format": "Use digits with up to 4 decimals.",
+      "subject_archived": "A newer version replaced this one. Open the latest.",
+      "origin_amount_precision": "That price has more decimals than the currency allows.",
+      "origin_rule_not_found": "This agreement has no rule for the product's HS code yet.",
+      "origin_hs_code_required": "The worksheet needs the product's HS code. Add it to the product first.",
+      "origin_agreement_not_in_force": "That agreement isn't in force on the valid-from date.",
+      "origin_validity_order": "Valid until can't be before valid from.",
+      "origin_currency_invalid": "That isn't a currency code."
+    },
+    "confirmedBy": "Confirmed {date} by {name}",
+    "useCurrency": "Use {currency} for all inputs"
   }
 }

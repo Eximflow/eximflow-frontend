@@ -6,9 +6,11 @@
  * the new revision. Writes need trade:write; reads trade:read.
  */
 import { mockResponse } from "@/lib/api/core/mock";
+import { minorUnits } from "@/components/ui";
+import { mockActor } from "@/lib/api/setup/mock-kit";
 import { checkVersion, conflict, fieldError, newId, notFound, nowIso, pageOf, requirePermission, todayIso, unprocessable } from "@/lib/api/products/mock-kit";
 import { mockProduct } from "@/lib/api/products/mock";
-import { evaluateOrigin, MOCK_AGREEMENTS } from "./logic";
+import { evaluateOrigin, MOCK_AGREEMENTS } from "./evaluate";
 import type { OriginApi } from "./api";
 import type { OriginInput, OriginInputRead, OriginWorksheet } from "./types";
 
@@ -55,8 +57,20 @@ function checkCurrencies(inputs: readonly OriginInput[], currency: string): void
   if (bad >= 0) throw unprocessable("origin_input_currency_mismatch", `Input ${bad + 1} is in ${inputs[bad].currency}, the price is in ${currency}.`, { index: bad, currency });
 }
 
+/** The backend's checks on the header, in its order (422 codes). */
+function checkHeader(c: Pick<Core, "agreement_code" | "hs_code" | "price_amount" | "price_currency" | "valid_from" | "valid_to">): void {
+  if (!/^[A-Za-z]{3}$/.test(c.price_currency)) throw unprocessable("origin_currency_invalid", `${c.price_currency} isn't a currency code.`);
+  const places = (String(c.price_amount).split(".")[1] ?? "").replace(/0+$/, "").length;
+  if (places > minorUnits(c.price_currency)) throw unprocessable("origin_amount_precision", `${c.price_currency} has ${minorUnits(c.price_currency)} decimals.`);
+  if (!c.hs_code) throw unprocessable("origin_hs_code_required", "The worksheet needs an HS code.");
+  if (c.valid_to && c.valid_from && c.valid_to < c.valid_from) throw unprocessable("origin_validity_order", "Valid until is before valid from.");
+  const a = agreementOf(c.agreement_code);
+  if (c.valid_from && c.valid_from < a.effective_from) throw unprocessable("origin_agreement_not_in_force", `${a.code} is in force from ${a.effective_from}.`);
+}
+
 function build(c: Core & Partial<Pick<OriginWorksheet, "supersedes_id" | "revision_no" | "version">>): OriginWorksheet {
   const agreement = agreementOf(c.agreement_code);
+  checkHeader({ ...c, valid_from: c.valid_from ?? todayIso() });
   checkCurrencies(c.inputs, c.price_currency);
   const result = evaluateOrigin(agreement, c.hs_code, String(c.price_amount), c.inputs);
   const now = nowIso();
@@ -130,7 +144,7 @@ export const mockOriginApi: OriginApi = {
     requirePermission("trade:write");
     const w = find(id);
     checkVersion(w.version, version);
-    if (w.archived_at) throw conflict("origin_worksheet_archived", "This version was replaced by a newer one.");
+    if (w.archived_at) throw conflict("subject_archived", "This version was replaced by a newer one.");
     const core: Core = {
       id: w.id,
       product_id: w.product_id,
@@ -160,7 +174,7 @@ export const mockOriginApi: OriginApi = {
     checkVersion(w.version, version);
     if (w.locked) throw conflict("origin_worksheet_confirmed", "This worksheet is already confirmed.");
     if (w.result.status !== "pass") throw conflict("origin_worksheet_not_passing", "Only a worksheet that qualifies can be confirmed.");
-    const next: OriginWorksheet = { ...w, locked: true, confirmed_at: nowIso(), decided_by: "00000001-0000-7000-8000-000000000001", version: w.version + 1, updated_at: nowIso() };
+    const next: OriginWorksheet = { ...w, locked: true, confirmed_at: nowIso(), decided_by: mockActor().user_id, version: w.version + 1, updated_at: nowIso() };
     store = store.map((x) => (x.id === id ? next : x));
     return mockResponse(next);
   },

@@ -5,11 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ErrorPanel, FormSkeleton, NoAccess } from "@/components/patterns";
 import { FocusBar } from "@/components/shell/focus-shell";
-import { Button, Callout, CurrencyPicker, Dialog, NumberInput, Segmented, Select, useToast } from "@/components/ui";
+import { Button, Callout, CurrencyPicker, Dialog, minorUnits, NumberInput, Segmented, Select, useToast } from "@/components/ui";
 import { useLooseT, usePermSet } from "@/components/products/shared";
+import { isApiError } from "@/lib/api/core/errors";
+import { memberName, useMembers } from "@/lib/api/comments";
 import { formatDate } from "@/lib/format";
 import { useT } from "@/lib/i18n";
-import { blankInputRow, rowsReady, toInputs, toRows, type InputRow, type OriginWorksheet, type PriceBasis } from "@/lib/api/origin";
+import { blankInputRow, rowsReady, toInputs, toRows, trimDecimal, type InputRow, type OriginWorksheet, type PriceBasis } from "@/lib/api/origin";
 import { useConfirmOriginWorksheet, useOriginAgreements, useOriginWorksheet, useUpdateOriginWorksheet } from "@/lib/api/origin/hooks";
 import { useProduct } from "@/lib/api/products/hooks";
 import { InputsGrid } from "./inputs-grid";
@@ -33,7 +35,7 @@ const padRows = (rows: InputRow[], currency: string): InputRow[] => {
   return out;
 };
 
-const draftOf = (w: OriginWorksheet): Draft => ({ agreement: w.agreement_code, basis: w.price_basis, price: w.price_amount, currency: w.price_currency, rows: padRows(toRows(w.inputs), w.price_currency) });
+const draftOf = (w: OriginWorksheet): Draft => ({ agreement: w.agreement_code, basis: w.price_basis, price: trimDecimal(w.price_amount), currency: w.price_currency, rows: padRows(toRows(w.inputs), w.price_currency) });
 
 /** What a save would send, normalised so the server's echo (4 decimals, upper-case) compares equal to the draft. */
 function signature(d: Draft): string {
@@ -85,7 +87,8 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
   const [draft, setDraft] = useState<Draft>(() => draftOf(w));
   const [editingLocked, setEditingLocked] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ text: string; code: string | null } | null>(null);
+  const members = useMembers();
   const [failedKey, setFailedKey] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<number | null>(null);
 
@@ -93,7 +96,8 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
   const readOnly = !canWrite || archived || (w.locked && !editingLocked);
   const dirty = signature(draft) !== signature(draftOf(w));
   const key = signature(draft);
-  const valid = rowsReady(draft.rows) && Number(draft.price) > 0;
+  const scale = minorUnits(draft.currency);
+  const valid = rowsReady(draft.rows) && Number(draft.price) > 0 && (draft.price.split(".")[1] ?? "").length <= scale;
 
   // A change saves itself once it has been still for a moment; a change that failed waits for the next edit.
   useEffect(() => {
@@ -113,7 +117,7 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
         }
       } catch (err) {
         setFailedKey(key);
-        setError(errorText(err));
+        setError({ text: errorText(err), code: isApiError(err) ? (err.code ?? null) : null });
       }
     }, AUTOSAVE_MS);
     return () => clearTimeout(id);
@@ -136,6 +140,7 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
   const busy = update.isPending || (dirty && valid && !error);
   const confirmedDate = w.confirmed_at ? formatDate(w.confirmed_at, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "";
+  const confirmedBy = memberName(members.data, w.decided_by);
   const canConfirm = canWrite && !w.locked && !archived && !dirty && w.result.status === "pass";
 
   const doConfirm = async () => {
@@ -145,7 +150,7 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
       setConfirming(false);
     } catch (err) {
       setConfirming(false);
-      setError(errorText(err));
+      setError({ text: errorText(err), code: isApiError(err) ? (err.code ?? null) : null });
     }
   };
 
@@ -171,15 +176,32 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
         </div>
 
         {w.locked && !archived && (
-          <Callout tone="info" title={t("origin.locked.title", { date: confirmedDate })}>
+          <Callout tone="info" title={confirmedBy ? t("origin.confirmedBy", { date: confirmedDate, name: confirmedBy }) : t("origin.locked.title", { date: confirmedDate })}>
             {editingLocked ? t("origin.locked.editing") : t("origin.locked.body")}
           </Callout>
         )}
         {archived && <Callout tone="warn">{t("origin.replaced")}</Callout>}
         {error && (
-          <Callout tone="block">
+          <Callout
+            tone="block"
+            action={
+              error.code === "origin_input_currency_mismatch" && !readOnly ? (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    setDraft((d) => ({ ...d, rows: d.rows.map((r) => ({ ...r, currency: d.currency })) }));
+                    setError(null);
+                    setFailedKey(null);
+                  }}
+                >
+                  {t("origin.useCurrency", { currency: draft.currency })}
+                </Button>
+              ) : undefined
+            }
+          >
             <span role="alert" data-testid="origin-error">
-              {error}
+              {error.text}
             </span>
           </Callout>
         )}
@@ -195,7 +217,7 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
               { key: "EXW", label: t("origin.basis.EXW"), disabled: readOnly },
             ]}
           />
-          <NumberInput label={t("origin.fields.price")} value={draft.price} onChange={(v) => set("price", v)} scale={4} min="0" disabled={readOnly} />
+          <NumberInput label={t("origin.fields.price")} value={draft.price} onChange={(v) => set("price", v)} scale={scale} min="0" disabled={readOnly} />
           <CurrencyPicker label={t("origin.fields.currency")} value={draft.currency} onChange={(v) => set("currency", v)} disabled={readOnly} />
         </section>
 
