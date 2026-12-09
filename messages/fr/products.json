@@ -774,7 +774,7 @@
       "agreement": "Accord commercial",
       "basis": "Base du prix",
       "price": "Prix",
-      "currency": "Devise (les intrants la reprennent)"
+      "currency": "Devise du prix"
     },
     "grid": {
       "label": "Nomenclature",
@@ -842,13 +842,21 @@
       "origin_input_currency_mismatch": "Un intrant est dans une autre devise que le prix. Les intrants doivent utiliser la devise du prix.",
       "origin_worksheet_not_passing": "Seule une fiche éligible peut être confirmée.",
       "origin_worksheet_confirmed": "Cette fiche est déjà confirmée.",
-      "origin_worksheet_archived": "Une version plus récente a remplacé celle-ci. Ouvrez la dernière.",
       "price_amount_positive": "Saisissez un prix supérieur à zéro.",
       "description_required": "Décrivez l'intrant.",
       "hs_format": "Un code SH compte de 4 à 12 chiffres.",
       "origin_required": "Choisissez le pays d'origine.",
       "value_required": "Saisissez la valeur.",
-      "value_format": "Utilisez des chiffres, avec 4 décimales au plus."
-    }
+      "value_format": "Utilisez des chiffres, avec 4 décimales au plus.",
+      "subject_archived": "Une version plus récente a remplacé celle-ci. Ouvrez la dernière.",
+      "origin_amount_precision": "Ce prix a plus de décimales que la devise n'en autorise.",
+      "origin_rule_not_found": "Cet accord n'a pas encore de règle pour le code SH du produit.",
+      "origin_hs_code_required": "La fiche a besoin du code SH du produit. Ajoutez-le d'abord au produit.",
+      "origin_agreement_not_in_force": "Cet accord n'est pas en vigueur à la date de début de validité.",
+      "origin_validity_order": "La fin de validité ne peut pas précéder le début.",
+      "origin_currency_invalid": "Ce n'est pas un code de devise."
+    },
+    "confirmedBy": "Confirmée le {date} par {name}",
+    "useCurrency": "Utiliser {currency} pour tous les intrants"
   }
 }

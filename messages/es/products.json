@@ -774,7 +774,7 @@
       "agreement": "Acuerdo comercial",
       "basis": "Base del precio",
       "price": "Precio",
-      "currency": "Moneda (los insumos la usan también)"
+      "currency": "Moneda del precio"
     },
     "grid": {
       "label": "Lista de materiales",
@@ -842,13 +842,21 @@
       "origin_input_currency_mismatch": "Un insumo está en otra moneda distinta del precio. Los insumos deben usar la moneda del precio.",
       "origin_worksheet_not_passing": "Solo se puede confirmar una hoja que cumple.",
       "origin_worksheet_confirmed": "Esta hoja ya está confirmada.",
-      "origin_worksheet_archived": "Una versión más reciente sustituyó a esta. Abra la última.",
       "price_amount_positive": "Introduzca un precio superior a cero.",
       "description_required": "Describa el insumo.",
       "hs_format": "Un código SA tiene de 4 a 12 dígitos.",
       "origin_required": "Elija el país de origen.",
       "value_required": "Introduzca el valor.",
-      "value_format": "Use dígitos con hasta 4 decimales."
-    }
+      "value_format": "Use dígitos con hasta 4 decimales.",
+      "subject_archived": "Una versión más reciente sustituyó a esta. Abra la última.",
+      "origin_amount_precision": "Ese precio tiene más decimales de los que admite la moneda.",
+      "origin_rule_not_found": "Este acuerdo aún no tiene regla para el código SA del producto.",
+      "origin_hs_code_required": "La hoja necesita el código SA del producto. Añádalo primero al producto.",
+      "origin_agreement_not_in_force": "Ese acuerdo no está en vigor en la fecha de inicio de validez.",
+      "origin_validity_order": "La validez no puede terminar antes de empezar.",
+      "origin_currency_invalid": "Eso no es un código de moneda."
+    },
+    "confirmedBy": "Confirmada el {date} por {name}",
+    "useCurrency": "Usar {currency} en todos los insumos"
   }
 }
