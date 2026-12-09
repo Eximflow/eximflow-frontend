@@ -763,9 +763,10 @@
       "critical_errors": "{count, plural, one {# critical error among the latest items} other {# critical errors among the latest items}}",
       "golden_not_run": "Golden set not run yet (needs {need}%)",
       "golden": "Golden set {actual}% < {need}%",
-      "max_auto_per_day": "Daily limit {actual} is above the gate's {need}",
-      "no_gate": "There is no gate for this action",
-      "level": "This level can't be set until the one below it is earned"
+      "max_auto_per_day": "Daily limit {actual} is above the {need} allowed",
+      "no_gate": "There is no threshold for this action",
+      "level_after_ask_if_unsure": "This level can only be set after \"Ask if unsure\" is earned",
+      "level_above": "This level is higher than the threshold allows"
     }
   },
   "memory": {

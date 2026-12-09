@@ -36,6 +36,23 @@ describe("ac2_refusal: raising without evidence", () => {
   });
 });
 
+describe("ac2_lowering: lowering a level always works", () => {
+  it("applies Always ask with no refusal", async () => {
+    renderWithProviders(<ReadinessDrawer automation="follow_ups" onClose={() => {}} focus={{ action: "send_reminder", rc: "regular_forwarder" }} />);
+    const card = await waitFor(() => {
+      const el = document.querySelector('[data-readiness="send_reminder:regular_forwarder"]');
+      expect(el).toBeTruthy();
+      return el!;
+    });
+    const radios = Array.from(card.querySelectorAll<HTMLElement>('[role="radio"]'));
+    const current = radios.find((r) => r.getAttribute("aria-checked") === "true")!;
+    expect(current.textContent).not.toMatch(/Always ask/);
+    fireEvent.click(radios.find((r) => /Always ask/.test(r.textContent ?? ""))!);
+    expect(card.querySelector("[data-missing]")).toBeNull();
+    await waitFor(() => expect(card.querySelector('[role="radio"][aria-checked="true"]')?.textContent).toMatch(/Always ask/));
+  });
+});
+
 describe("ac3_limits: workspace AI limits", () => {
   it("shows the field error for an out-of-range cap and saves a valid change", async () => {
     renderWithProviders(<AutonomyScreen />);

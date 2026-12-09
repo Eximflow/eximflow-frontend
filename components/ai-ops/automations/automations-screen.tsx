@@ -42,7 +42,7 @@ function conditionsText(p: Policy, tx: (k: string, v?: Record<string, string | n
 /** Gate checks for a refused raise, loaded on demand. */
 function GateNote({ automation, policy, missing }: { automation: AutomationKey; policy: Policy; missing: MissingItem[] }) {
   const { t } = useAiT();
-  const readiness = useReadiness(automation);
+  const readiness = useReadiness(missing.length ? null : automation);
   const row = readiness.data?.rows.find((r) => r.action_type === policy.action_type && r.recipient_class === policy.recipient_class);
   const gate = gateFor(policy.action_type, policy.recipient_class);
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-// AI autonomy matrix — action types × recipient classes, who set each level and when, the permanent "Never automatic"
+// AI autonomy matrix — action types × recipient classes, each level and when it changed, the permanent "Never automatic"
 // list, earned-autonomy proposals for an owner to accept, and the workspace's AI limits (plan §6.8).
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { fieldErrorsOf, isApiError } from "@/lib/api/core/errors";
@@ -8,6 +8,7 @@ import { useAiEnabled } from "@/lib/api/me";
 import { useAutomations } from "@/lib/api/automations";
 import { useAcceptSuggestion, useAiSettings, useAutonomySuggestions, useReadinessFor, useSaveAiSettings, type AiWorkspaceSettings, type AutomationKey, type AutonomySuggestion } from "@/lib/api/autonomy";
 import { buildMatrix, type MatrixCell } from "@/lib/api/autonomy/logic/matrix";
+import { compareDecimal, isDecimal } from "@/lib/api/autonomy/logic/decimal";
 import { evaluateGate, missingFrom, type MissingItem } from "@/lib/api/autonomy/logic/gates";
 import { AUTOMATION_KEYS, gateFor, type ActionType, type RecipientClass } from "@/lib/api/autonomy/catalogue";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -140,7 +141,7 @@ function LimitsForm({ settings, canEdit, onReload }: { settings: AiWorkspaceSett
   }, [settings]);
   const dirty = cap !== String(settings.daily_auto_cap) || hold !== settings.anomaly_hold || digest !== settings.digest || budget !== settings.desk_case_budget_usd;
   const capError = cap === "" || !/^\d+$/.test(cap) || Number(cap) < 1 || Number(cap) > 1000 ? t("autonomy.limits.capError") : serverErrors.daily_auto_cap;
-  const budgetError = budget === "" || !Number.isFinite(Number(budget)) || Number(budget) < 0.5 || Number(budget) > 100 ? t("autonomy.limits.budgetError") : serverErrors.desk_case_budget_usd;
+  const budgetError = !isDecimal(budget) || compareDecimal(budget, "0.50") < 0 || compareDecimal(budget, "100") > 0 ? t("autonomy.limits.budgetError") : serverErrors.desk_case_budget_usd;
   return (
     <form
       noValidate
@@ -204,6 +205,7 @@ export function AutonomyScreen() {
   const phone = useMediaQuery("(max-width: 767px)");
   const [drawer, setDrawer] = useState<{ key: AutomationKey; action: ActionType; rc: RecipientClass } | null>(null);
   const canManage = isOwnerOrAdmin(actor.role) && actor.permissions.includes("automations:manage");
+  const canEditLimits = actor.permissions.includes("settings:manage");
   // Kept here: a proposal leaves the list while it applies and comes back if refused.
   const [refused, setRefused] = useState<Record<string, MissingItem[]>>({});
   const [hidden, setHidden] = useState<string[]>([]);
@@ -323,7 +325,7 @@ export function AutonomyScreen() {
           ) : settings.error ? (
             <ErrorPanel error={settings.error} onRetry={() => settings.refetch()} compact />
           ) : settings.data ? (
-            <LimitsForm settings={settings.data} canEdit={canManage} onReload={() => settings.refetch()} />
+            <LimitsForm settings={settings.data} canEdit={canEditLimits} onReload={() => settings.refetch()} />
           ) : null}
         </Panel>
       </PageBody>

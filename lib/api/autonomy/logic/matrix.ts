@@ -1,5 +1,5 @@
 /**
- * The autonomy matrix (plan §6.8): action types × recipient classes, each cell the current level, who set it
+ * The autonomy matrix (plan §6.8): action types × recipient classes, each cell the current level, when it changed
  * and when, its gate and any earned-autonomy proposal. Built from `GET /automations` (policies per automation)
  * and, when loaded, the readiness rows.
  */

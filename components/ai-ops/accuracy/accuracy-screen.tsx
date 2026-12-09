@@ -292,6 +292,7 @@ export function AccuracyScreen() {
   const job = (params.get("job") as JobKey | null) ?? null;
   const [readiness, setReadiness] = useState<JobKey | null>(null);
   const canManage = isOwnerOrAdmin(actor.role) && actor.permissions.includes("automations:manage");
+  const canReview = actor.permissions.includes("settings:manage") || actor.permissions.includes("approvals:decide");
   const jobs = acc.data?.jobs ?? [];
   const nothingMeasured = !!acc.data && jobs.every((j) => j.runs === 0);
   const open = (j: JobKey | null) => router.replace(j ? `/ai/accuracy?job=${j}` : "/ai/accuracy", { scroll: false });
@@ -335,7 +336,7 @@ export function AccuracyScreen() {
         <p className="m-0 text-[12px] text-ink-4">{t("accuracy.publishing")}</p>
       </PageBody>
       <Drawer open={!!job} onClose={() => open(null)} size="md" title={job ? t("accuracy.samplesTitle", { job: jobs.find((j) => j.job === job)?.name ?? job }) : ""} description={t("accuracy.samplesHint")}>
-        {job && <Samples key={job} job={job} canReview={canManage} onChangeLevel={canManage && isAutomationKey(job) ? () => setReadiness(job) : null} />}
+        {job && <Samples key={job} job={job} canReview={canReview} onChangeLevel={canManage && isAutomationKey(job) ? () => setReadiness(job) : null} />}
       </Drawer>
       <ReadinessDrawer automation={readiness && isAutomationKey(readiness) ? readiness : null} onClose={() => setReadiness(null)} />
     </div>

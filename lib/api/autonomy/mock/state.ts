@@ -299,13 +299,15 @@ export function listSamples(job: JobKey, filters: SampleFilters = {}, cursor?: s
 
 /** `POST /ai/accuracy/samples/{id}/review`: a person looked at a compared sample and left a note. */
 export function reviewSample(id: string, body: SampleReviewCreate): ShadowSample {
-  const actor = requirePermission("automations:manage");
+  // The backend: require_any(SETTINGS_MANAGE, APPROVALS_DECIDE).
+  const actor = mockActor();
+  if (!actor.permissions.includes("settings:manage") && !actor.permissions.includes("approvals:decide")) requirePermission("settings:manage");
   const s = samples.find((x) => x.id === id) ?? mockNotFound("Sample");
   if (s.status === "pending") throw mockError(409, "This one has not been compared with what your team did yet.", undefined, "Not ready to review");
-  const note = body.note.trim();
-  if (!note || note.length > 2000) {
+  const note = body.note;
+  if (note.length < 1 || note.length > 2000) {
     const err = mockError(422, "Some fields need attention.", undefined, "Validation failed");
-    err.problem.errors = [{ loc: ["body", "note"], msg: "Write a note of up to 2,000 characters." }];
+    err.problem.errors = [{ loc: ["body", "note"], msg: "Write a note of 1 to 2,000 characters." }];
     throw err;
   }
   s.reviewed = true;

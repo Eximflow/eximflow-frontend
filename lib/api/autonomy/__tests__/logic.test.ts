@@ -270,6 +270,9 @@ describe("the 409's missing lines", () => {
     expect(parseMissing("golden_pass5: 0.90 < 0.95")).toEqual({ kind: "golden", actual: 90, need: 95 });
     expect(parseMissing("max_auto_per_day: 80 above 50")).toEqual({ kind: "max_auto_per_day", actual: 80, need: 50 });
     expect(parseMissing("gate: none for this action and recipient class")).toEqual({ kind: "no_gate" });
+    expect(parseMissing("lower_bound: 0.9460 < 0.95")).toEqual({ kind: "lower_bound", actual: 94.6, need: 95 });
+    expect(parseMissing("level: act_then_tell only after ask_if_unsure")).toEqual({ kind: "level_after_ask_if_unsure" });
+    expect(parseMissing("level: act_then_tell above ask_if_unsure")).toEqual({ kind: "level_above" });
     expect(parseMissing("something new")).toEqual({ kind: "raw", text: "something new" });
   });
   it("takes them from a problem's details, tolerating none", () => {

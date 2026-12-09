@@ -113,6 +113,22 @@ describe("ac2: the samples drawer", () => {
   });
 });
 
+describe("review permission (settings:manage or approvals:decide)", () => {
+  it("shows Mark reviewed to an operations member but not to a viewer", async () => {
+    nav.job = "document_reading";
+    setCurrentDemo("demo_viewer");
+    const { unmount } = renderWithProviders(<AccuracyScreen />);
+    const dialog = await screen.findByRole("dialog");
+    await within(dialog).findAllByText("Same");
+    expect(within(dialog).queryByRole("button", { name: "Mark reviewed" })).toBeNull();
+    unmount();
+    cleanup();
+    setCurrentDemo("demo_ops");
+    renderWithProviders(<AccuracyScreen />);
+    expect((await within(await screen.findByRole("dialog")).findAllByRole("button", { name: "Mark reviewed" })).length).toBeGreaterThan(0);
+  });
+});
+
 describe("ac4_states", () => {
   it("shows a skeleton while loading", () => {
     hooks.useAccuracy = () => query({ isLoading: true });

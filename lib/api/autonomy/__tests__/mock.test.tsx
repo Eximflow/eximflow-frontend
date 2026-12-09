@@ -142,7 +142,11 @@ describe("autonomy mock: policy writes", () => {
     expect((await autonomyApi.samples("document_reading", { reviewed: true })).items.map((s) => s.id)).toEqual([r.id]);
     expect((await autonomyApi.samples("document_reading", { reviewed: false })).items.some((s) => s.id === r.id)).toBe(false);
     expect((await refusal(autonomyApi.reviewSample(pending.items[0].id, { note: "x" }))).status).toBe(409);
-    expect((await refusal(autonomyApi.reviewSample(all.items.find((s) => s.status === "compared" && !s.reviewed)!.id, { note: "  " }))).status).toBe(422);
+    const fresh = all.items.find((s) => s.status === "compared" && !s.reviewed)!.id;
+    expect((await refusal(autonomyApi.reviewSample(fresh, { note: "" }))).status).toBe(422);
+    expect((await autonomyApi.reviewSample(fresh, { note: "  " })).reviewed).toBe(true); // the backend has minLength 1 and does not trim
+    setCurrentDemo("demo_viewer");
+    expect((await refusal(autonomyApi.reviewSample(misses.items[0].id, { note: "x" }))).status).toBe(403);
     expect(await callOp("list_accuracy_samples", { path: { job: "follow_ups" }, query: { verdict: "pending" } })).toEqual(pending);
   });
 
