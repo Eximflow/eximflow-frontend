@@ -9,9 +9,9 @@ import { isApiError } from "@/lib/api/core/errors";
 import { usePermission } from "@/lib/permissions";
 import { useAiEnabled } from "@/lib/api/me";
 import { AiMark } from "@/components/ai";
-import { exceptionTone, useExceptions, usePlannableShipments, useShipmentExceptions, type ExceptionListItem } from "@/lib/api/exception-planner";
+import { exceptionTone, isAiWorded, useExceptions, usePlannableShipments, useShipmentExceptions, type ExceptionListItem } from "@/lib/api/exception-planner";
 import { citationHref } from "@/lib/api/purser";
-import { Button, Dialog, Drawer, EmptyState, PartyChip, Select } from "@/components/ui";
+import { Button, Dialog, Drawer, EmptyState, Select } from "@/components/ui";
 import { IconChevronRight, IconPlus } from "@/components/ui/icons";
 import { ErrorPanel, HiddenForRole, StatusText } from "@/components/patterns";
 import { PageBody, PageHeader } from "@/components/shell/panel";
@@ -24,16 +24,16 @@ function ExceptionRow({ e, onOpen, i }: { e: ExceptionListItem; onOpen: () => vo
   const tone = exceptionTone(e);
   return (
     <li style={{ ["--i" as string]: i }} className="stagger">
-      <div className="group/row relative grid grid-cols-1 items-center gap-x-5 gap-y-2 px-4 py-3.5 transition-colors hover:bg-hover/50 md:grid-cols-[110px_minmax(0,1fr)_minmax(0,0.9fr)_150px_16px] md:px-5">
+      <div className="group/row relative grid grid-cols-1 items-center gap-x-5 gap-y-2 px-4 py-3.5 transition-colors hover:bg-hover/50 md:grid-cols-[110px_minmax(0,1fr)_150px_16px] md:px-5">
         <CitationChip type="shipment" label={e.shipment_ref} href={citationHref("shipment", e.shipment_id)} className="relative z-10 mx-0 justify-self-start" />
         <button type="button" onClick={onOpen} className="min-w-0 text-start after:absolute after:inset-0">
           <span className="flex flex-wrap items-center gap-2">
             <span className={cn("text-[13.5px] font-medium", e.status === "open" ? "text-ink" : "text-ink-3")}>{t(`exceptions.kind.${e.kind}`)}</span>
             <span className="text-[12px] text-ink-4">· {formatRelative(e.created_at)}</span>
+            {isAiWorded(e) && <AiMark size={12} title={t("exceptions.aiWorded")} />}
           </span>
           <span className="mt-0.5 line-clamp-1 block text-[12.5px] text-ink-3">{e.summary}</span>
         </button>
-        <span className="min-w-0">{e.buyer_name && <PartyChip name={e.buyer_name} country={e.buyer_country} size="sm" />}</span>
         <StatusText tone={tone}>{e.status === "open" ? t("exceptions.optionsWaiting", { count: e.options.length }) : t(`exceptions.status.${e.status}`)}</StatusText>
         <IconChevronRight size={14} className="hidden text-ink-5 transition-transform group-hover/row:translate-x-0.5 md:block rtl:-scale-x-100" />
       </div>
@@ -172,7 +172,6 @@ export function RecoveryScreen() {
         onClose={() => setParams({ shipment: null, id: null })}
         size="lg"
         title={current ? `${current.shipment_ref} · ${t(`exceptions.kind.${current.kind}`)}` : t("exceptions.title")}
-        description={current ? current.buyer_name : undefined}
       >
         {id && shipment && <RecoveryPlan shipmentId={shipment} exceptionId={id} />}
       </Drawer>
