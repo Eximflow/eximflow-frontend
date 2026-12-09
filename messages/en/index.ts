@@ -31,6 +31,7 @@ import ai from "./ai.json";
 import purser from "./purser.json";
 import apiKeys from "./api-keys.json"; // SET-19 (#165)
 import entities from "./entities.json";
+import realisedFx from "./realised-fx.json"; // #169
 
 const en = {
   common,
@@ -63,6 +64,7 @@ const en = {
   purser,
   "api-keys": apiKeys, // SET-19 (#165)
   entities,
+  "realised-fx": realisedFx,
 };
 
 export default en;

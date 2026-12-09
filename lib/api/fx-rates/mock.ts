@@ -100,3 +100,8 @@ export function registerFxRatesMockOps(): void {
   defineMockOp("archive_fx_rate", ({ path, ifMatch }) => fxRatesMock.archive(path!.fx_rate_id, ifMatch ?? ""));
 }
 registerFxRatesMockOps();
+
+// --- #169 realised fx
+import { registerRealisedFxMockOps } from "./realised";
+registerRealisedFxMockOps();
+// --- end #169

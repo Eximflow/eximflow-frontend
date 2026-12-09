@@ -11,6 +11,7 @@ import * as D from "@/lib/api/payments/decimal";
 import { useErrorText } from "@/lib/i18n/errors";
 import { formatDate, formatMoney } from "@/lib/format";
 import { Drawer, Amount, Meter, StatusPill, useMoneyAccess, useMoneyT } from "../shared";
+import { RealisedFxSummary } from "../realised-fx/line-summary"; // #169
 import { AllocateDialog } from "./allocate-dialog";
 
 export const receiptTone = (s: string) => (s === "allocated" ? "ok" : s === "partially_allocated" ? "warn" : "info");
@@ -98,6 +99,10 @@ function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: bool
           { key: "remitter", label: t("receipt.remitter"), value: p.remitter_text ?? <span className="text-ink-4">{t("common.notStated")}</span>, wide: true },
         ]}
       />
+
+      {/* --- #169 realised fx */}
+      <RealisedFxSummary by="payment" id={p.id} from={p.value_date} />
+      {/* --- end #169 */}
 
       <section aria-labelledby="rcpt-allocs">
         <h3 id="rcpt-allocs" className="eyebrow m-0 mb-2">
