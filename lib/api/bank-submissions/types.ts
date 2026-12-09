@@ -1,4 +1,4 @@
-/** Bank submissions (BNK-01…BNK-05, LC-03f): contract types from openapi.json, plus bank facilities (not yet in the contract). */
+/** Bank submissions (BNK-01…BNK-05, LC-03f): contract types from openapi.json, plus bank facilities (BNK-05). */
 import type { OpInit } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
 
@@ -35,82 +35,20 @@ export const LIVE_SUBMISSION_STATUSES: readonly BankSubmissionStatus[] = ["draft
 export const OPEN_DISCREPANCY_STATUSES: readonly DiscrepancyResolution[] = ["open", "waiver_sought"];
 
 /* ------------------------------------------------------------------ */
-/* Bank facilities (BNK-05, P2). Not in openapi.json yet: API_PLAN §9  */
-/* lists `/bank-facilities` CRUD + `/drawdowns` as new. Hand-written   */
-/* until the backend publishes the schema.                             */
+/* Bank facilities (BNK-05): contract types from openapi.json.         */
 /* ------------------------------------------------------------------ */
 
-export type FacilityKind = "packing_credit" | "pcfc" | "bill_discounting" | "bill_negotiation" | "overdraft";
-export type DrawdownStatus = "outstanding" | "repaid" | "overdue";
+export type FacilityKind = Schema<"FacilityKind">;
+export type DrawdownStatus = Schema<"DrawdownStatus">;
+export type BankFacility = Schema<"BankFacilityRead">;
+export type FacilityDrawdown = Schema<"FacilityDrawdownRead">;
+export type BankFacilityCreate = Schema<"BankFacilityCreate">;
+export type BankFacilityUpdate = Schema<"BankFacilityUpdate">;
+/** `allow_excess` (default false) records a drawdown above what is available, as an excess the bank allowed. */
+export type DrawdownCreate = Omit<Schema<"app__schemas__bank_facility__DrawdownCreate">, "allow_excess"> & { allow_excess?: boolean };
+export type DrawdownRepay = Schema<"DrawdownRepay">;
+export type BankFacilityPage = Schema<"Page_BankFacilityRead_">;
+export type BankFacilityQuery = NonNullable<OpInit<"list_bank_facilities">["query"]>;
 
-export interface BankFacility {
-  id: string;
-  bank_id: string;
-  bank_name: string | null;
-  kind: FacilityKind;
-  /** The bank's name for it ("PCFC – USD", "EPC"). */
-  name: string;
-  currency: string;
-  limit_amount: string;
-  /** Days a drawdown may run before it must be repaid (180 for pre-shipment credit is common). */
-  tenor_days: number | null;
-  /** Annual rate as a decimal string ("7.25"), when known. */
-  interest_rate_pct: string | null;
-  sanctioned_on: string | null;
-  review_on: string | null;
-  notes: string | null;
-  drawn_amount: string;
-  available_amount: string;
-  utilised_pct: string;
-  drawdowns: FacilityDrawdown[];
-  archived_at: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface FacilityDrawdown {
-  id: string;
-  facility_id: string;
-  amount: string;
-  currency: string;
-  drawn_on: string;
-  due_on: string | null;
-  repaid_on: string | null;
-  /** The order, shipment or bill the money financed. */
-  reference: string | null;
-  shipment_id: string | null;
-  bank_submission_id: string | null;
-  status: DrawdownStatus;
-  days_to_due: number | null;
-}
-
-export interface BankFacilityCreate {
-  bank_id: string;
-  kind: FacilityKind;
-  name: string;
-  currency: string;
-  limit_amount: string;
-  tenor_days?: number | null;
-  interest_rate_pct?: string | null;
-  sanctioned_on?: string | null;
-  review_on?: string | null;
-  notes?: string | null;
-}
-
-export type BankFacilityUpdate = Partial<Omit<BankFacilityCreate, "kind">>;
-
-export interface DrawdownCreate {
-  amount: string;
-  drawn_on: string;
-  due_on?: string | null;
-  reference?: string | null;
-  shipment_id?: string | null;
-  bank_submission_id?: string | null;
-}
-
-export interface DrawdownRepay {
-  repaid_on: string;
-}
-
-export const FACILITY_KINDS: readonly FacilityKind[] = ["packing_credit", "pcfc", "bill_discounting", "bill_negotiation", "overdraft"];
+/** The jurisdiction-neutral kinds the backend serves; a saved facility shows the server's `kind_label` (pack-named). */
+export const FACILITY_KINDS: readonly FacilityKind[] = ["pre_shipment", "pre_shipment_fc", "bill_discounting", "bill_negotiation", "overdraft", "import_loan", "trade_loan"];
