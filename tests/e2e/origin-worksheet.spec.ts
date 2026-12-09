@@ -92,7 +92,7 @@ test.describe("ORG-01 origin worksheet", () => {
 
   test("ac4_a_mixed_currency_shows_the_server_error_inline", async ({ page }) => {
     await openSeeded(page);
-    await page.getByRole("combobox", { name: /^Currency/ }).click();
+    await page.getByRole("combobox", { name: /^Price currency/ }).click();
     await page.keyboard.type("EUR");
     await page.getByRole("option", { name: /EUR/ }).first().click();
     await expect(page.getByTestId("origin-error")).toContainText("another currency", { timeout: 10_000 });
