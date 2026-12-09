@@ -132,6 +132,11 @@ describe("mock adapter", () => {
     expect(res.document.id).not.toBe(id);
     expect(res.document).toMatchObject({ supersedes_id: id, signed: true, is_current: true });
     expect(await mockSigningApi.signatures(id)).toEqual([]);
+    // The new version resolves through the documents API, signed and current; the finalised one is superseded.
+    const opened = await mockDocumentsApi.get(res.document.id);
+    expect(opened).toMatchObject({ id: res.document.id, signed: true, is_current: true, supersedes_id: id, version: res.document.version });
+    expect(opened.versions.map((v) => v.id)).toEqual(expect.arrayContaining([id, res.document.id]));
+    expect((await mockDocumentsApi.get(id)).is_current).toBe(false);
     const sigs = await mockSigningApi.signatures(res.document.id);
     expect(sigs).toHaveLength(1);
     expect(signatureVerdict(sigs[0])).toBe("ok");

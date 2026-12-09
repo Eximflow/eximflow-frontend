@@ -8,7 +8,8 @@
 import { DAY, fromNow, mockError, mockResponse } from "@/lib/api/core/mock";
 import { defineMockOp } from "@/lib/api/core/ops";
 import { mockDocumentsApi } from "@/lib/api/documents/mock/adapter";
-import { mockActor, mockUuid } from "@/lib/api/setup/mock-kit";
+import { addSignedVersion } from "@/lib/api/documents/mock/state";
+import { mockActor } from "@/lib/api/setup/mock-kit";
 import { tenantFixture } from "@/lib/api/workspace/fixtures";
 import { mockTenant } from "@/lib/api/workspace/mock";
 import type { SigningApi } from "./api";
@@ -110,12 +111,9 @@ export const mockSigningApi: SigningApi = {
     if (!c) throw mockError(404, "This signatory has no signing certificate.", { code: "no_certificate" }, "Not found");
     if (!isUsableCertificate(c)) throw mockError(422, "This signatory's certificate has expired.", { code: "certificate_expired" });
     const locked = await mockDocumentsApi.finalize(documentId);
-    // The signed file is the next version of the document: a new id that supersedes the finalised one.
-    // (The documents mock keeps no record of it, so the demo can't open that version yet.)
-    const res = {
-      ...locked,
-      document: { ...locked.document, id: mockUuid(), version: locked.document.version + 1, supersedes_id: locked.document.id, is_current: true, signed: true },
-    };
+    // The signed file is the next version of the document: a new id that supersedes the finalised one, stored in
+    // the documents mock so the viewer opens it.
+    const res = { ...locked, document: addSignedVersion(locked.document.id) };
     const sig: DocumentSignature = {
       field_name: "Signature1",
       signer_name: cn(c.subject),
