@@ -14,6 +14,8 @@ import { Avatar, Button, ConfirmDialog, Dialog, DialogFooter, Drawer, Segmented,
 import { IconPlus, IconSearch } from "@/components/ui/icons";
 import { formatDate, formatRelative } from "@/lib/format";
 import { cn } from "@/lib/cn";
+// entities (FE #166): member entity scope
+import { useMemberEntitiesBlock } from "../entities/member-entities";
 import { DrawerBody, Panel, ReadOnlyNote, SettingsPage, str, useHas, useRun, useSettingsT, StatusLabel } from "../kit";
 
 type Tab = "members" | "invitations";
@@ -99,6 +101,9 @@ function MembersTable({ canManage }: { canManage: boolean }) {
     [all, search],
   );
   const options = assignableRoles(actorRef.role);
+  // entities (FE #166)
+  const entityScope = useMemberEntitiesBlock(canManage);
+  // end entities
 
   const columns: TableColumn<Member>[] = [
     {
@@ -158,6 +163,7 @@ function MembersTable({ canManage }: { canManage: boolean }) {
       width: 130,
       cell: (m) => <StatusLabel tone={m.status === "active" ? "ok" : m.status === "disabled" ? "neutral" : "warn"}>{t(`users.status.${m.status}`)}</StatusLabel>,
     },
+    ...(entityScope.shown ? [entityScope.column] : []), // entities (FE #166)
   ];
 
   const diff = changing ? roleChangeDiff(changing.member.role, changing.to) : null;
@@ -183,6 +189,7 @@ function MembersTable({ canManage }: { canManage: boolean }) {
                 const disableRefusal = roleChangeRefusal(actorRef, m, { status: m.status === "disabled" ? "active" : "disabled" }, all);
                 return [
                   { id: "limit", label: t("users.setLimit"), onSelect: () => setLimitFor(m), hidden: m.role === "owner" },
+                  ...entityScope.action(m), // entities (FE #166)
                   {
                     id: "status",
                     label: m.status === "disabled" ? t("users.reactivate") : t("users.deactivate"),
@@ -255,6 +262,7 @@ function MembersTable({ canManage }: { canManage: boolean }) {
         }}
       />
 
+      {entityScope.dialog /* entities (FE #166) */}
       <ConfirmDialog
         open={!!removing}
         onClose={() => setRemoving(null)}

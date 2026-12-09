@@ -1,0 +1,151 @@
+{
+  "title": "Legal entities",
+  "intro": "The companies your group trades through. Each has its own profile, base currency, financial year and numbering; one is the default for new records.",
+  "readOnly": "Owners and admins change legal entities.",
+  "add": "Add legal entity",
+  "showArchived": "Show archived",
+  "tabs": {
+    "label": "Legal entities views",
+    "entities": "Entities",
+    "group": "Group",
+    "intercompany": "Inter-company trades"
+  },
+  "col": {
+    "code": "Code",
+    "legalName": "Legal name",
+    "country": "Country",
+    "currency": "Base currency"
+  },
+  "badge": {
+    "default": "Default",
+    "archived": "Archived {date}"
+  },
+  "empty": {
+    "title": "No legal entities yet",
+    "body": "Add the company you trade through. A group with several companies adds each one here."
+  },
+  "actions": {
+    "edit": "Edit",
+    "makeDefault": "Make default",
+    "nowDefault": "{code} is now the default entity",
+    "delete": "Remove"
+  },
+  "delete": {
+    "title": "Remove {code}?",
+    "body": "The entity is archived and leaves the lists. This is refused while it has orders, invoices or other records.",
+    "confirm": "Remove entity",
+    "done": "{code} removed"
+  },
+  "form": {
+    "addTitle": "Add legal entity",
+    "editTitle": "Edit {code}",
+    "create": "Add entity",
+    "save": "Save changes",
+    "code": "Entity code",
+    "codeHelp": "A short code used in lists and references, such as SYN-HK.",
+    "legalName": "Legal name",
+    "tradeName": "Trade name",
+    "country": "Country",
+    "countryHelp": "Sets the country pack: tax ids, declarations and wording.",
+    "baseCurrency": "Base currency",
+    "fyStart": "Financial year starts",
+    "timezone": "Time zone",
+    "addressSection": "Registered address",
+    "line1": "Street address",
+    "city": "City",
+    "region": "State or region",
+    "postalCode": "Postal code",
+    "notes": "Notes",
+    "makeDefault": "Make this the default entity",
+    "makeDefaultHelp": "New records start in the default entity, unless the person works in only one other."
+  },
+  "errors": {
+    "code": "Enter a short code for this entity.",
+    "codeFormat": "Use letters, numbers, dots, dashes or underscores (up to 20).",
+    "legalName": "Enter the legal name.",
+    "country": "Choose a country.",
+    "currency": "Choose the base currency.",
+    "month": "Choose the month the financial year starts.",
+    "timezone": "Choose a time zone.",
+    "address": "Fill in both the street address and the city, or leave the address empty."
+  },
+  "detail": {
+    "title": "{code}",
+    "edit": "Edit entity",
+    "address": "Registered address",
+    "registrations": "Registrations",
+    "noRegistrations": "No registrations recorded for this entity.",
+    "manageRegistrations": "Manage registrations",
+    "linked": "Linked records",
+    "bankAccounts": "{count, plural, one {bank account} other {bank accounts}}",
+    "locations": "{count, plural, one {location} other {locations}}",
+    "tabs": {
+      "label": "Entity sections",
+      "profile": "Profile",
+      "numbering": "Numbering"
+    }
+  },
+  "numbering": {
+    "intro": "Reference series for {code}. They are separate from the other entities' series, so each company keeps its own sequence.",
+    "none": "No series set up for this entity yet.",
+    "list": "Numbering series",
+    "edit": "Edit",
+    "editSeries": "Edit {name} numbering",
+    "editTitle": "{name} numbering"
+  },
+  "group": {
+    "consolidated": "Consolidated",
+    "consolidatedMeta": "In {currency}, without inter-company trades, as of {date}",
+    "perEntity": "Figures by entity",
+    "baseCurrency": "Base currency {currency}",
+    "none": "Nothing open",
+    "intercompany": "{amount} inter-company",
+    "unconverted": "Not converted: {list}",
+    "footnote": "Consolidated figures leave out trades between your own entities, so nothing is counted twice.",
+    "measures": {
+      "open_sales_orders": "Open sales orders",
+      "open_purchase_orders": "Open purchase orders",
+      "receivables": "Receivables"
+    },
+    "empty": {
+      "title": "No figures yet",
+      "body": "Figures appear once your entities have orders or invoices."
+    }
+  },
+  "intercompany": {
+    "filter": "Show trades for",
+    "allEntities": "All entities",
+    "hint": "Each pair is a sales order in one entity and the matching purchase order in another.",
+    "col": {
+      "trade": "Seller to buyer",
+      "salesOrder": "Sales order",
+      "purchaseOrder": "Purchase order",
+      "total": "Total",
+      "created": "Linked on"
+    },
+    "openSalesOrder": "Open sales order {ref}",
+    "openPurchaseOrder": "Open purchase order {ref}",
+    "noTotal": "Not stated",
+    "empty": {
+      "title": "No inter-company trades",
+      "body": "When one of your entities sells to another, the sales order and its purchase order are listed here."
+    }
+  },
+  "member": {
+    "col": "Entities",
+    "all": "All entities",
+    "set": "Set entities",
+    "title": "Entities for {name}",
+    "body": "Choose which legal entities this person works in. They only see and create records in these.",
+    "scope": "Entities this person works in",
+    "optAll": "All entities",
+    "optAllHelp": "No limit: they work in every entity, including ones added later.",
+    "optSome": "Only the entities I choose",
+    "optSomeHelp": "The first one chosen is their home entity for new records.",
+    "pick": "Choose entities",
+    "pickOne": "Choose at least one entity, or switch to all entities.",
+    "cancel": "Cancel",
+    "save": "Save entities",
+    "saved": "{name}'s entities saved"
+  }
+}

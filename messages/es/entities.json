@@ -1,0 +1,151 @@
+{
+  "title": "Entidades legales",
+  "intro": "Las empresas con las que opera tu grupo. Cada una tiene su propio perfil, moneda base, ejercicio fiscal y numeración; una es la predeterminada para los registros nuevos.",
+  "readOnly": "Los propietarios y administradores cambian las entidades legales.",
+  "add": "Añadir entidad legal",
+  "showArchived": "Mostrar archivadas",
+  "tabs": {
+    "label": "Vistas de entidades legales",
+    "entities": "Entidades",
+    "group": "Grupo",
+    "intercompany": "Operaciones entre empresas del grupo"
+  },
+  "col": {
+    "code": "Código",
+    "legalName": "Razón social",
+    "country": "País",
+    "currency": "Moneda base"
+  },
+  "badge": {
+    "default": "Predeterminada",
+    "archived": "Archivada el {date}"
+  },
+  "empty": {
+    "title": "Aún no hay entidades legales",
+    "body": "Añade la empresa con la que operas. Un grupo con varias empresas añade cada una aquí."
+  },
+  "actions": {
+    "edit": "Editar",
+    "makeDefault": "Hacer predeterminada",
+    "nowDefault": "{code} es ahora la entidad predeterminada",
+    "delete": "Quitar"
+  },
+  "delete": {
+    "title": "¿Quitar {code}?",
+    "body": "La entidad se archiva y sale de las listas. Se rechaza mientras tenga pedidos, facturas u otros registros.",
+    "confirm": "Quitar entidad",
+    "done": "{code} quitada"
+  },
+  "form": {
+    "addTitle": "Añadir entidad legal",
+    "editTitle": "Editar {code}",
+    "create": "Añadir entidad",
+    "save": "Guardar cambios",
+    "code": "Código de la entidad",
+    "codeHelp": "Un código corto que se usa en listas y referencias, como SYN-HK.",
+    "legalName": "Razón social",
+    "tradeName": "Nombre comercial",
+    "country": "País",
+    "countryHelp": "Define el paquete de país: identificadores fiscales, declaraciones y terminología.",
+    "baseCurrency": "Moneda base",
+    "fyStart": "El ejercicio fiscal empieza en",
+    "timezone": "Zona horaria",
+    "addressSection": "Domicilio social",
+    "line1": "Dirección",
+    "city": "Ciudad",
+    "region": "Estado o región",
+    "postalCode": "Código postal",
+    "notes": "Notas",
+    "makeDefault": "Hacer de esta la entidad predeterminada",
+    "makeDefaultHelp": "Los registros nuevos empiezan en la entidad predeterminada, salvo que la persona trabaje en una sola entidad distinta."
+  },
+  "errors": {
+    "code": "Introduce un código corto para esta entidad.",
+    "codeFormat": "Usa letras, números, puntos, guiones o guiones bajos (hasta 20).",
+    "legalName": "Introduce la razón social.",
+    "country": "Elige un país.",
+    "currency": "Elige la moneda base.",
+    "month": "Elige el mes en que empieza el ejercicio fiscal.",
+    "timezone": "Elige una zona horaria.",
+    "address": "Rellena la dirección y la ciudad, o deja la dirección vacía."
+  },
+  "detail": {
+    "title": "{code}",
+    "edit": "Editar entidad",
+    "address": "Domicilio social",
+    "registrations": "Registros",
+    "noRegistrations": "No hay registros anotados para esta entidad.",
+    "manageRegistrations": "Gestionar registros",
+    "linked": "Registros vinculados",
+    "bankAccounts": "{count, plural, one {cuenta bancaria} other {cuentas bancarias}}",
+    "locations": "{count, plural, one {ubicación} other {ubicaciones}}",
+    "tabs": {
+      "label": "Secciones de la entidad",
+      "profile": "Perfil",
+      "numbering": "Numeración"
+    }
+  },
+  "numbering": {
+    "intro": "Series de referencia de {code}. Son independientes de las de las demás entidades, así que cada empresa lleva su propia secuencia.",
+    "none": "Esta entidad aún no tiene series.",
+    "list": "Series de numeración",
+    "edit": "Editar",
+    "editSeries": "Editar numeración de {name}",
+    "editTitle": "Numeración de {name}"
+  },
+  "group": {
+    "consolidated": "Consolidado",
+    "consolidatedMeta": "En {currency}, sin operaciones entre empresas del grupo, a fecha {date}",
+    "perEntity": "Cifras por entidad",
+    "baseCurrency": "Moneda base {currency}",
+    "none": "Nada abierto",
+    "intercompany": "{amount} entre empresas del grupo",
+    "unconverted": "Sin convertir: {list}",
+    "footnote": "Las cifras consolidadas excluyen las operaciones entre tus propias entidades, para que nada se cuente dos veces.",
+    "measures": {
+      "open_sales_orders": "Pedidos de venta abiertos",
+      "open_purchase_orders": "Pedidos de compra abiertos",
+      "receivables": "Cuentas por cobrar"
+    },
+    "empty": {
+      "title": "Aún no hay cifras",
+      "body": "Las cifras aparecen cuando tus entidades tienen pedidos o facturas."
+    }
+  },
+  "intercompany": {
+    "filter": "Mostrar operaciones de",
+    "allEntities": "Todas las entidades",
+    "hint": "Cada par es un pedido de venta en una entidad y el pedido de compra correspondiente en otra.",
+    "col": {
+      "trade": "Vendedor a comprador",
+      "salesOrder": "Pedido de venta",
+      "purchaseOrder": "Pedido de compra",
+      "total": "Total",
+      "created": "Vinculado el"
+    },
+    "openSalesOrder": "Abrir pedido de venta {ref}",
+    "openPurchaseOrder": "Abrir pedido de compra {ref}",
+    "noTotal": "No indicado",
+    "empty": {
+      "title": "No hay operaciones entre empresas del grupo",
+      "body": "Cuando una de tus entidades vende a otra, el pedido de venta y su pedido de compra aparecen aquí."
+    }
+  },
+  "member": {
+    "col": "Entidades",
+    "all": "Todas las entidades",
+    "set": "Definir entidades",
+    "title": "Entidades de {name}",
+    "body": "Elige en qué entidades legales trabaja esta persona. Solo verá y creará registros en ellas.",
+    "scope": "Entidades en las que trabaja esta persona",
+    "optAll": "Todas las entidades",
+    "optAllHelp": "Sin límite: trabaja en todas las entidades, también en las que se añadan después.",
+    "optSome": "Solo las entidades que elija",
+    "optSomeHelp": "La primera que elijas es su entidad de origen para los registros nuevos.",
+    "pick": "Elegir entidades",
+    "pickOne": "Elige al menos una entidad, o cambia a todas las entidades.",
+    "cancel": "Cancelar",
+    "save": "Guardar entidades",
+    "saved": "Entidades de {name} guardadas"
+  }
+}

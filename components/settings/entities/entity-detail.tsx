@@ -1,0 +1,167 @@
+"use client";
+
+// SET-18 entity detail: profile (registrations, bank accounts, locations) and the entity's own numbering series.
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { useEntity, useEntityNumbering, usePutEntityNumbering } from "@/lib/api/entities/hooks";
+import type { Entity } from "@/lib/api/entities";
+import { DEFAULT_SERIES, previewNext, type NumberingSeries, type NumberingSeriesWrite } from "@/lib/api/numbering";
+import { etagOf } from "@/lib/api/core/etag";
+import { formatAddress } from "@/lib/api/workspace";
+import { formatDate } from "@/lib/format";
+import { ErrorPanel } from "@/components/patterns";
+import { Button, Drawer, Flag, KeyValueList, Pill, RefChip, Segmented } from "@/components/ui";
+import { countryName } from "@/components/ui/display";
+import { IconEdit } from "@/components/ui/icons";
+import { SeriesForm } from "../numbering/numbering-screen";
+import { DrawerBody, StatusLabel, useHas, useLabel, useSettingsT } from "../kit";
+import { useEntitiesT } from "./t";
+
+type Tab = "profile" | "numbering";
+
+export function EntityDetailDrawer({ entity, onClose, onEdit }: { entity: Entity | null; onClose: () => void; onEdit: (e: Entity) => void }) {
+  const { t } = useEntitiesT();
+  const [tab, setTab] = useState<Tab>("profile");
+  return (
+    <Drawer open={!!entity} onClose={onClose} title={entity ? t("detail.title", { code: entity.code }) : ""} description={entity?.legal_name} size="md">
+      {entity && (
+        <DrawerBody>
+          <div className="flex flex-col gap-4">
+            <Segmented label={t("detail.tabs.label")} value={tab} onChange={setTab} items={[{ key: "profile", label: t("detail.tabs.profile") }, { key: "numbering", label: t("detail.tabs.numbering") }]} className="self-start" />
+            {tab === "profile" ? <Profile id={entity.id} onEdit={onEdit} /> : <Numbering entity={entity} />}
+          </div>
+        </DrawerBody>
+      )}
+    </Drawer>
+  );
+}
+
+function Profile({ id, onEdit }: { id: string; onEdit: (e: Entity) => void }) {
+  const { t } = useEntitiesT();
+  const { tx: settings } = useSettingsT();
+  const has = useHas();
+  const q = useEntity(id);
+  if (q.error) return <ErrorPanel error={q.error} onRetry={() => void q.refetch()} compact />;
+  if (q.isPending) return <div className="skeleton h-[260px] rounded-card" aria-busy="true" />;
+  const e = q.data;
+  const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-2">
+        {e.is_default && <Pill tone="ok">{t("badge.default")}</Pill>}
+        {e.archived_at && <Pill tone="neutral">{t("badge.archived", { date: formatDate(e.archived_at) })}</Pill>}
+        {has("settings:manage") && !e.archived_at && (
+          <Button size="sm" variant="secondary" icon={<IconEdit size={13} />} onClick={() => onEdit(e)} className="ms-auto">
+            {t("detail.edit")}
+          </Button>
+        )}
+      </div>
+      <KeyValueList
+        items={[
+          { key: "legal", label: t("form.legalName"), value: e.legal_name, wide: true },
+          { key: "trade", label: t("form.tradeName"), value: e.trade_name },
+          { key: "country", label: t("form.country"), value: <span className="inline-flex items-center gap-1.5"><Flag country={e.country} size={14} />{countryName(e.country)}</span> },
+          { key: "currency", label: t("form.baseCurrency"), value: e.base_currency, mono: true },
+          { key: "fy", label: t("form.fyStart"), value: settings(`company.months.${months[e.fiscal_year_start_month - 1]}`) },
+          { key: "tz", label: t("form.timezone"), value: e.timezone },
+          { key: "address", label: t("detail.address"), value: formatAddress(e.registered_address), wide: true },
+          { key: "notes", label: t("form.notes"), value: e.notes, wide: true },
+        ]}
+      />
+      <section aria-labelledby={`${id}-regs`} className="flex flex-col gap-2">
+        <h3 id={`${id}-regs`} className="m-0 text-[13px] font-semibold text-ink">
+          {t("detail.registrations")}
+        </h3>
+        {e.registrations?.length ? (
+          <ul className="m-0 flex list-none flex-col divide-y divide-hairline rounded-card border border-hairline p-0">
+            {e.registrations.map((r) => (
+              <li key={r.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-3 py-2 text-[13px]">
+                <span className="text-ink-2">{r.type_name}</span>
+                <span className="flex items-center gap-2">
+                  <span className="mono text-ink">{r.number}</span>
+                  <StatusLabel tone={r.status === "active" ? "ok" : r.status === "expired" ? "block" : "warn"}>{r.status}</StatusLabel>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="m-0 text-[13px] text-ink-4">{t("detail.noRegistrations")}</p>
+        )}
+        <Link href="/settings/registrations" className="self-start text-[12.5px] text-action hover:underline">
+          {t("detail.manageRegistrations")}
+        </Link>
+      </section>
+      <section aria-label={t("detail.linked")} className="grid grid-cols-2 gap-3">
+        <Link href="/settings/bank-accounts" className="flex flex-col gap-0.5 rounded-card border border-hairline px-3 py-2.5 hover:bg-subtle">
+          <span className="mono text-[18px] font-semibold text-ink">{e.bank_account_count}</span>
+          <span className="text-[12.5px] text-ink-3">{t("detail.bankAccounts", { count: e.bank_account_count })}</span>
+        </Link>
+        <Link href="/settings/locations" className="flex flex-col gap-0.5 rounded-card border border-hairline px-3 py-2.5 hover:bg-subtle">
+          <span className="mono text-[18px] font-semibold text-ink">{e.location_count}</span>
+          <span className="text-[12.5px] text-ink-3">{t("detail.locations", { count: e.location_count })}</span>
+        </Link>
+      </section>
+    </div>
+  );
+}
+
+function Numbering({ entity }: { entity: Entity }) {
+  const { t } = useEntitiesT();
+  const { tx } = useSettingsT();
+  const label = useLabel();
+  const has = useHas();
+  const canEdit = has("settings:manage") && !entity.archived_at;
+  const q = useEntityNumbering(entity.id);
+  const save = usePutEntityNumbering();
+  const [editingKey, setEditingKey] = useState<string | null>(null);
+  const today = useMemo(() => new Date(), []);
+  const rows = useMemo(() => [...(q.data ?? [])].sort((a, b) => Object.keys(DEFAULT_SERIES).indexOf(a.key) - Object.keys(DEFAULT_SERIES).indexOf(b.key)), [q.data]);
+  const name = (key: string) => label("numbering.series", key, DEFAULT_SERIES[key]?.label ?? key);
+  const editing = rows.find((r) => r.key === editingKey);
+  if (q.error) return <ErrorPanel error={q.error} onRetry={() => void q.refetch()} compact />;
+  if (q.isPending) return <div className="skeleton h-[160px] rounded-card" aria-busy="true" />;
+  if (editing) {
+    return (
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="m-0 text-[14px] font-semibold text-ink">{t("numbering.editTitle", { name: name(editing.key) })}</h3>
+        </div>
+        <SeriesForm
+          key={editing.key}
+          series={editing}
+          fyMonth={entity.fiscal_year_start_month}
+          onDone={() => setEditingKey(null)}
+          submit={(body: NumberingSeriesWrite) => save.mutateAsync({ path: { entity_id: entity.id, key: editing.key }, body, ifMatch: etagOf(editing) })}
+        />
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="m-0 text-[13px] text-ink-3">{t("numbering.intro", { code: entity.code })}</p>
+      {rows.length === 0 ? (
+        <p className="m-0 text-[13px] text-ink-4">{t("numbering.none")}</p>
+      ) : (
+        <ul aria-label={t("numbering.list")} className="m-0 flex list-none flex-col divide-y divide-hairline rounded-card border border-hairline p-0">
+          {rows.map((s: NumberingSeries) => (
+            <li key={s.key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-2.5">
+              <div className="min-w-0">
+                <div className="text-[13.5px] font-medium text-ink">{name(s.key)}</div>
+                <div className="mono text-[12.5px] text-ink-3">{s.template}</div>
+                <div className="text-[12px] text-ink-4">{tx(`numbering.reset.${s.reset}`)}</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <RefChip value={previewNext(s, today, entity.fiscal_year_start_month)} size="sm" />
+                {canEdit && (
+                  <Button size="sm" variant="secondary" aria-label={t("numbering.editSeries", { name: name(s.key) })} onClick={() => setEditingKey(s.key)}>
+                    {t("numbering.edit")}
+                  </Button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

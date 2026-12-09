@@ -2,7 +2,7 @@
 
 // SET-09 Numbering: one reference series per document, with tokens, resets and a live preview.
 import { useMemo, useRef, useState } from "react";
-import { DEFAULT_SERIES, lowersSequence, overflowsWidth, previewNext, previewSamples, templateError, type NumberingReset, type NumberingSeries } from "@/lib/api/numbering";
+import { DEFAULT_SERIES, lowersSequence, overflowsWidth, previewNext, previewSamples, templateError, type NumberingReset, type NumberingSeries, type NumberingSeriesWrite } from "@/lib/api/numbering";
 import { useNumberingSeries, useSaveNumberingSeries } from "@/lib/api/numbering/hooks";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
 import { isConflictError } from "@/lib/api/core/errors";
@@ -59,7 +59,11 @@ export function NumberingScreen() {
   );
 }
 
-function SeriesForm({ series, fyMonth, onDone }: { series: NumberingSeries; fyMonth: number; onDone: () => void }) {
+/**
+ * The series editor. `submit` swaps where it saves (a legal entity's own series, SET-18); the default saves the
+ * workspace series. Everything else (token buttons, live preview, warnings) is shared.
+ */
+export function SeriesForm({ series, fyMonth, onDone, submit }: { series: NumberingSeries; fyMonth: number; onDone: () => void; submit?: (body: NumberingSeriesWrite) => Promise<unknown> }) {
   const { t, tx } = useSettingsT();
   const save = useSaveNumberingSeries();
   const run = useRun();
@@ -69,6 +73,7 @@ function SeriesForm({ series, fyMonth, onDone }: { series: NumberingSeries; fyMo
   const [reset, setReset] = useState<NumberingReset>(series.reset);
   const [next, setNext] = useState(String(series.next_value));
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const nextValue = Math.max(1, Number(next) || 1);
   const problem = templateError(template);
   const today = useMemo(() => new Date(), []);
@@ -94,12 +99,17 @@ function SeriesForm({ series, fyMonth, onDone }: { series: NumberingSeries; fyMo
         e.preventDefault();
         if (problem) return;
         setError(null);
+        setBusy(true);
         try {
-          await save.mutateAsync({ series, body: { template, reset, next_value: nextValue } });
+          const body = { template, reset, next_value: nextValue };
+          if (submit) await submit(body);
+          else await save.mutateAsync({ series, body });
           await run(async () => undefined, { success: t("numbering.saved") });
           onDone();
         } catch (err) {
           setError(isConflictError(err) ? t("numbering.conflict") : errorText(err));
+        } finally {
+          setBusy(false);
         }
       }}
     >
@@ -141,7 +151,7 @@ function SeriesForm({ series, fyMonth, onDone }: { series: NumberingSeries; fyMo
         <Button variant="secondary" onClick={onDone}>
           {t("common.cancel")}
         </Button>
-        <Button type="submit" variant="primary" disabled={!!problem} loading={save.isPending}>
+        <Button type="submit" variant="primary" disabled={!!problem} loading={save.isPending || busy}>
           {t("numbering.save")}
         </Button>
       </div>
