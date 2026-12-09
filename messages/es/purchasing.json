@@ -39,10 +39,6 @@
     "expired": "Caducó el {date}"
   },
   "payment": {
-    "awaiting_approval": "Esperando aprobación",
-    "approved": "Aprobado, sin pagar",
-    "rejected": "Rechazado",
-    "paid": "Pagado",
     "recorded": "Registrado",
     "cancelled": "Cancelado"
   },
@@ -110,9 +106,6 @@
     "paid_on_required": "Añade la fecha de pago.",
     "paid_on_future": "La fecha de pago no puede ser posterior a hoy.",
     "not_payable": "Los anticipos se registran contra una orden de compra emitida y abierta.",
-    "not_pending": "Este pago no está esperando una decisión.",
-    "not_approved": "Solo un pago aprobado se puede marcar como pagado.",
-    "already_paid": "No se puede cancelar un pago ya pagado.",
     "costs_hidden": "Tu rol no puede ver los costos de proveedores.",
     "po_not_receivable": "Solo se puede recibir mercancía contra una orden de compra emitida y abierta.",
     "po_line_unknown": "Esta línea no está en la orden de compra.",

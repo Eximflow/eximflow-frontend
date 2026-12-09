@@ -39,10 +39,6 @@
     "expired": "Expiré le {date}"
   },
   "payment": {
-    "awaiting_approval": "En attente de validation",
-    "approved": "Validé, non payé",
-    "rejected": "Rejeté",
-    "paid": "Payé",
     "recorded": "Enregistré",
     "cancelled": "Annulé"
   },
@@ -110,9 +106,6 @@
     "paid_on_required": "Ajoutez la date du paiement.",
     "paid_on_future": "La date de paiement ne peut pas être postérieure à aujourd’hui.",
     "not_payable": "Les acomptes portent sur un bon de commande émis et ouvert.",
-    "not_pending": "Ce paiement n’attend pas de décision.",
-    "not_approved": "Seul un paiement validé peut être marqué comme payé.",
-    "already_paid": "Un paiement effectué ne peut pas être annulé.",
     "costs_hidden": "Votre rôle ne permet pas de voir les coûts fournisseurs.",
     "po_not_receivable": "Les marchandises ne peuvent être réceptionnées que sur un bon de commande émis et ouvert.",
     "po_line_unknown": "Cette ligne ne figure pas sur le bon de commande.",
