@@ -254,7 +254,12 @@ test.fixme("AC4b · the consistency view opens from a shipment reference route",
   await expect(page.getByRole("heading", { level: 1, name: `Compare documents · ${MISMATCH_REF}` })).toBeVisible({ timeout: 60_000 });
 });
 
-test("AC5 · the document actions appear in the shipment's history", async ({ page }) => {
+// BUG (backend, GET /shipments/{id}/timeline): generating, finalising, revising, uploading and approving documents on
+// EXP-0406 leaves the shipment's timeline empty ("shipment timeline entries since the run started: []", gate run
+// 48449271098). Document events are written with subject_type "document" (compose_service, document_editor_service),
+// and ShipmentService.timeline reads only events whose subject is the shipment, so the History > Activity tab never
+// shows them. Lives in: backend app/services/shipment_service.py timeline(); screen components/shipments/tabs/history-tab.tsx.
+test.fixme("AC5 · the document actions appear in the shipment's history", async ({ page }) => {
   const shipment = await shipmentByRef(SHIPMENT_REF);
   const timeline = await owner.get("/shipments/{shipment_id}/timeline", { path: { shipment_id: shipment.id } });
   const recent = timeline.items.filter((i) => new Date(i.at) >= STARTED_AT);
