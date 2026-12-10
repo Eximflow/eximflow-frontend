@@ -1335,5 +1335,121 @@
       "footnote": "No cambia nada hasta que guardes. La configuración de la plantilla mantiene el editor de código para la redacción que el diseñador no puede expresar."
     },
     "saveShort": "Guardar"
+  },
+  "legalisation": {
+    "title": "Legalización",
+    "description": "Sellos y atestaciones que el país del comprador exige antes de aceptar los documentos.",
+    "start": "Iniciar legalización",
+    "empty": "Aún no hay legalizaciones",
+    "emptyBody": "Inicie un trámite cuando el país del comprador necesite documentos sellados por una cámara, un ministerio o una embajada.",
+    "jobTitle": "Legalización · {country}",
+    "jobTitleNone": "Legalización",
+    "open": "Abrir {name}",
+    "documentsCount": "{count, plural, one {# documento} other {# documentos}}",
+    "stepsProgress": "{done} de {total} pasos completados",
+    "neededBy": "Necesario antes del {date}",
+    "neededIn": "{days, plural, =0 {hoy} one {en # día} other {en # días}}",
+    "overdue": "{days, plural, one {# día de retraso} other {# días de retraso}}",
+    "feesTotal": "Tasas pagadas: {amount}",
+    "status": {
+      "pending": "Pendiente",
+      "in_progress": "En curso",
+      "done": "Completada",
+      "blocked": "Bloqueada"
+    },
+    "stepStatus": {
+      "pending": "Pendiente",
+      "submitted": "Presentado",
+      "done": "Hecho",
+      "rejected": "Rechazado"
+    },
+    "kind": {
+      "chamber_of_commerce": "Cámara de comercio",
+      "ministry_of_foreign_affairs": "Ministerio de Asuntos Exteriores",
+      "embassy": "Embajada",
+      "consulate": "Consulado",
+      "apostille": "Apostilla",
+      "notary": "Notaría",
+      "other": "Otro"
+    },
+    "drawer": {
+      "createTitle": "Iniciar legalización",
+      "createDescription": "Elija los documentos. Los pasos se rellenan con las reglas del comprador; puede cambiarlos antes de que empiece el primero.",
+      "close": "Cerrar",
+      "cancel": "Cancelar",
+      "create": "Iniciar",
+      "readOnly": "Puede ver este trámite, pero no modificarlo."
+    },
+    "fields": {
+      "documents": "Documentos a legalizar",
+      "documentsEmpty": "Este embarque aún no tiene documentos. Añádalos primero en la lista de arriba.",
+      "destination": "País de destino",
+      "destinationHint": "Déjelo vacío para usar el destino del embarque.",
+      "neededBy": "Necesario antes de",
+      "note": "Nota"
+    },
+    "details": {
+      "title": "Detalles",
+      "save": "Guardar detalles",
+      "saved": "Detalles guardados."
+    },
+    "steps": {
+      "title": "Pasos",
+      "hint": "Los pasos van en orden. Solo se puede registrar el siguiente.",
+      "locked": "La lista no puede cambiar cuando un paso ya ha empezado.",
+      "add": "Añadir un paso",
+      "moveUp": "Subir {name}",
+      "moveDown": "Bajar {name}",
+      "remove": "Quitar {name}",
+      "kindLabel": "Paso {number}",
+      "save": "Guardar pasos",
+      "saved": "Pasos guardados.",
+      "reset": "Descartar cambios",
+      "saveFirst": "Guarde los cambios de los pasos antes de registrar avances.",
+      "none": "Aún no hay pasos.",
+      "required": "El comprador no tiene reglas para estos documentos. Añada los pasos usted mismo."
+    },
+    "step": {
+      "submit": "Marcar como presentado",
+      "done": "Marcar como hecho",
+      "reject": "Rechazar",
+      "resubmit": "Presentar de nuevo",
+      "doneOn": "Fecha de finalización",
+      "reference": "Referencia",
+      "fee": "Tasa",
+      "feeHint": "Opcional",
+      "reason": "¿Por qué se rechazó?",
+      "confirmDone": "Guardar como hecho",
+      "confirmReject": "Registrar rechazo",
+      "cancel": "Cancelar",
+      "submittedOn": "Presentado el {date}",
+      "doneOnText": "Hecho el {date}",
+      "rejectedBecause": "Rechazado: {reason}",
+      "recorded": "Paso registrado.",
+      "next": "Siguiente"
+    },
+    "validation": {
+      "pickDocuments": "Elija al menos un documento.",
+      "doneOnRequired": "Indique la fecha en que se hizo.",
+      "doneOnFuture": "La fecha no puede ser futura.",
+      "feeNumber": "Indique la tasa como un número.",
+      "reasonRequired": "Indique por qué se rechazó."
+    },
+    "errors": {
+      "legalisation_document_foreign": "Uno de estos documentos no pertenece a este embarque.",
+      "step_transition_invalid": "Ese paso no puede avanzar así. Los pasos van en orden: termine primero el anterior.",
+      "steps_locked": "Los pasos no pueden cambiar cuando uno ya ha empezado.",
+      "reason_required": "Indique por qué se rechazó.",
+      "conflict": "Alguien modificó este trámite después de que lo abriera. Recargue para ver sus cambios.",
+      "reload": "Recargar",
+      "legalisation_steps_required": "Ninguno de estos documentos tiene una regla de legalización en el comprador: añada los pasos usted mismo.",
+      "step_dates_invalid": "Las fechas no concuerdan con el estado del paso, o terminó antes de presentarse.",
+      "legalisation_fee": "Esa tasa tiene más decimales de los que admite la moneda.",
+      "fee_precision": "Esa tasa tiene más decimales de los que admite la moneda.",
+      "step_out_of_order": "Termine el paso anterior antes de presentar este.",
+      "step_reopen_blocked": "Reabra primero los pasos posteriores: uno de ellos ya ha empezado."
+    },
+    "started": "Legalización iniciada.",
+    "notFound": "Este trámite de legalización ya no está en el embarque."
   }
 }

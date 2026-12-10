@@ -1335,5 +1335,121 @@
       "footnote": "Nothing changes until you save. Template settings keep the source editor for wording the designer can't express."
     },
     "saveShort": "Save"
+  },
+  "legalisation": {
+    "title": "Legalisation",
+    "description": "Stamps and attestations a buyer's country asks for before it accepts the documents.",
+    "start": "Start legalisation",
+    "empty": "No legalisation yet",
+    "emptyBody": "Start a job when the buyer's country needs documents stamped by a chamber, ministry or embassy.",
+    "jobTitle": "Legalisation · {country}",
+    "jobTitleNone": "Legalisation",
+    "open": "Open {name}",
+    "documentsCount": "{count, plural, one {# document} other {# documents}}",
+    "stepsProgress": "{done} of {total} steps done",
+    "neededBy": "Needed by {date}",
+    "neededIn": "{days, plural, =0 {today} one {in # day} other {in # days}}",
+    "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+    "feesTotal": "Fees paid: {amount}",
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "done": "Done",
+      "blocked": "Blocked"
+    },
+    "stepStatus": {
+      "pending": "Pending",
+      "submitted": "Submitted",
+      "done": "Done",
+      "rejected": "Rejected"
+    },
+    "kind": {
+      "chamber_of_commerce": "Chamber of commerce",
+      "ministry_of_foreign_affairs": "Foreign ministry",
+      "embassy": "Embassy",
+      "consulate": "Consulate",
+      "apostille": "Apostille",
+      "notary": "Notary",
+      "other": "Other"
+    },
+    "drawer": {
+      "createTitle": "Start legalisation",
+      "createDescription": "Choose the documents. The steps are filled in from the buyer's rules; you can change them before the first one starts.",
+      "close": "Close",
+      "cancel": "Cancel",
+      "create": "Start",
+      "readOnly": "You can view this job but not change it."
+    },
+    "fields": {
+      "documents": "Documents to legalise",
+      "documentsEmpty": "This shipment has no documents yet. Add them in the list above first.",
+      "destination": "Destination country",
+      "destinationHint": "Leave empty to use the shipment's destination.",
+      "neededBy": "Needed by",
+      "note": "Note"
+    },
+    "details": {
+      "title": "Details",
+      "save": "Save details",
+      "saved": "Details saved."
+    },
+    "steps": {
+      "title": "Steps",
+      "hint": "Steps go in order. Only the next one can be recorded.",
+      "locked": "The list can't change once a step has started.",
+      "add": "Add a step",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "remove": "Remove {name}",
+      "kindLabel": "Step {number}",
+      "save": "Save steps",
+      "saved": "Steps saved.",
+      "reset": "Discard changes",
+      "saveFirst": "Save the step changes before recording progress.",
+      "none": "No steps yet.",
+      "required": "The buyer has no rule for these documents. Add the steps yourself."
+    },
+    "step": {
+      "submit": "Mark submitted",
+      "done": "Mark done",
+      "reject": "Reject",
+      "resubmit": "Submit again",
+      "doneOn": "Date done",
+      "reference": "Reference",
+      "fee": "Fee",
+      "feeHint": "Optional",
+      "reason": "Why was it rejected?",
+      "confirmDone": "Save as done",
+      "confirmReject": "Record rejection",
+      "cancel": "Cancel",
+      "submittedOn": "Submitted {date}",
+      "doneOnText": "Done {date}",
+      "rejectedBecause": "Rejected: {reason}",
+      "recorded": "Step recorded.",
+      "next": "Next"
+    },
+    "validation": {
+      "pickDocuments": "Choose at least one document.",
+      "doneOnRequired": "Enter the date it was done.",
+      "doneOnFuture": "The date can't be in the future.",
+      "feeNumber": "Enter the fee as a number.",
+      "reasonRequired": "Say why it was rejected."
+    },
+    "errors": {
+      "legalisation_document_foreign": "One of these documents isn't on this shipment.",
+      "step_transition_invalid": "That step can't move that way. Steps go in order: finish the one before first.",
+      "steps_locked": "The steps can't change once one has started.",
+      "reason_required": "Say why it was rejected.",
+      "conflict": "Someone changed this job after you opened it. Reload to see their changes.",
+      "reload": "Reload",
+      "legalisation_steps_required": "None of these documents has a legalisation rule on the buyer, so add the steps yourself.",
+      "step_dates_invalid": "The dates don't fit the step's status, or it finished before it was submitted.",
+      "legalisation_fee": "That fee has more decimals than the currency allows.",
+      "fee_precision": "That fee has more decimals than the currency allows.",
+      "step_out_of_order": "Finish the previous step before submitting this one.",
+      "step_reopen_blocked": "Reopen the later steps first: one of them has already started."
+    },
+    "started": "Legalisation started.",
+    "notFound": "This legalisation job is no longer on the shipment."
   }
 }
