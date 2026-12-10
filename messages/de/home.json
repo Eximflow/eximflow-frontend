@@ -1,0 +1,207 @@
+{
+  "title": "Betrieb",
+  "greeting": "{greeting}, {name}",
+  "actions": {
+    "import": "Aus Excel importieren",
+    "newShipment": "Neue Sendung",
+    "newShipmentKw": "anlegen buchung sendung export import neu"
+  },
+  "shortcuts": {
+    "refresh": "Betriebsstartseite aktualisieren",
+    "next": "Nächster Eintrag",
+    "prev": "Vorheriger Eintrag"
+  },
+  "errors": {
+    "summary": "Die Betriebsübersicht konnte nicht geladen werden"
+  },
+  "decisions": {
+    "cta": "{count, plural, one {# Entscheidung wartet auf Sie} other {# Entscheidungen warten auf Sie}}",
+    "line": "{count, plural, one {# Entscheidung wartet auf Sie.} other {# Entscheidungen warten auf Sie.}}",
+    "none": "Nichts wartet auf Ihre Entscheidung.",
+    "review": "Prüfen",
+    "oldest": "älteste"
+  },
+  "overnight": {
+    "done": "{count, plural, one {# Aufgabe über Nacht erledigt.} other {# Aufgaben über Nacht erledigt.}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "Nächster harter Annahmeschluss",
+    "left": "{label}: noch {time}",
+    "calendar": "Alle Fristen",
+    "none": "Keine Annahmeschlüsse in Kürze",
+    "noneBody": "Annahmeschlüsse aus Ihren Buchungen erscheinen hier mit einem Live-Countdown."
+  },
+  "documents": {
+    "title": "Dokumente, bereit zum Versand",
+    "all": "Dokumente",
+    "ringLabel": "{pct} Prozent der Dokumente bereit",
+    "mismatches": "blockierende Abweichungen",
+    "awaited": "von anderen erwartet",
+    "inReview": "in Prüfung",
+    "ready": "geprüft und bereit",
+    "reviewMismatches": "{count, plural, one {Die Abweichung prüfen} other {# Abweichungen prüfen}}"
+  },
+  "money": {
+    "title": "Geld in Bewegung",
+    "all": "Zahlungen",
+    "unavailable": "Forderungen sind im Moment nicht verfügbar.",
+    "outstanding": "Offene Forderungen",
+    "nothingOutstanding": "Nichts offen.",
+    "hidden": "Für Ihre Rolle ausgeblendet",
+    "invoices": "{count, plural, one {# Rechnung} other {# Rechnungen}}",
+    "overdue": "{count, plural, =0 {Keine überfälligen Rechnungen} one {# überfällige Rechnung} other {# überfällige Rechnungen}}",
+    "reminders": "{count, plural, =0 {Keine Erinnerungen wartend} one {# Erinnerung wartet} other {# Erinnerungen warten}}",
+    "remindersHint": "Entwurf, wartet auf Freigabe",
+    "realisation": "{count, plural, one {# Export wartet auf Realisierung des Erlöses} other {# Exporte warten auf Realisierung des Erlöses}}"
+  },
+  "atRisk": {
+    "title": "Gefährdet",
+    "all": "Alle Sendungen",
+    "none": "Nichts gefährdet",
+    "noneBody": "Sendungen, die einen Annahmeschluss, ein Dokument oder eine Zahlung verpassen könnten, erscheinen hier.",
+    "noReason": "Braucht einen Blick",
+    "etd": "ETD {date}",
+    "noEtd": "Kein ETD"
+  },
+  "tasks": {
+    "title": "Meine fälligen Aufgaben",
+    "all": "Alle Aufgaben",
+    "completed": "„{title}“ erledigt",
+    "failed": "Die Aufgabe konnte nicht aktualisiert werden. Versuchen Sie es erneut.",
+    "none": "Heute und morgen ist nichts fällig",
+    "noneBody": "Ihnen zugewiesene Aufgaben mit Fälligkeitsdatum erscheinen hier.",
+    "more": "{count, plural, one {# weitere bald fällig} other {# weitere bald fällig}}",
+    "new": "Neue Aufgabe",
+    "group": {
+      "overdue": "Überfällig",
+      "today": "Heute",
+      "tomorrow": "Morgen"
+    }
+  },
+  "phases": {
+    "title": "Sendungen nach Phase",
+    "all": "{count, plural, one {# Sendung} other {# Sendungen}}"
+  },
+  "ai": {
+    "title": "KI im Einsatz",
+    "all": "KI-Aktivität",
+    "none": "Seit gestern keine KI-Arbeit.",
+    "byAutomation": "Arbeit nach Automatisierung"
+  },
+  "activity": {
+    "title": "Letzte Aktivität",
+    "all": "Alle Aktivitäten",
+    "none": "Heute ist noch nichts passiert.",
+    "someone": "Jemand",
+    "ai": "KI",
+    "system": "EximFlow",
+    "viewRun": "KI-Lauf anzeigen",
+    "subject": {
+      "shipment": "Sendung",
+      "sales_order": "Verkaufsauftrag",
+      "purchase_order": "Bestellung",
+      "quotation": "Angebot",
+      "invoice": "Rechnung",
+      "party": "Geschäftspartner",
+      "document": "Dokument",
+      "message_thread": "Unterhaltung",
+      "task": "Aufgabe",
+      "letter_of_credit": "Akkreditiv",
+      "payment": "Zahlung",
+      "approval": "Freigabe",
+      "other": "Datensatz"
+    }
+  },
+  "firstRun": {
+    "title": "Ihre Betriebsstartseite füllt sich mit Ihrer Arbeit",
+    "body": "Legen Sie eine Sendung an oder importieren Sie Ihre offenen Sendungen aus Excel. Annahmeschlüsse, Dokumente, Geld und Aufgaben erscheinen dann jeden Morgen hier.",
+    "hint": "Nichts wird irgendwohin gesendet, bevor Sie es freigeben."
+  },
+  "days": {
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "tomorrow": "Morgen"
+  },
+  "activityPage": {
+    "title": "Aktivität",
+    "noun": "Ereignisse",
+    "meta": "Alles, was Personen, KI und EximFlow getan haben, neueste zuerst.",
+    "search": "Aktivität durchsuchen",
+    "empty": "In diesem Zeitraum ist nichts passiert",
+    "emptyBody": "Änderungen an Sendungen, Aufträgen, Dokumenten, Geld und Aufgaben erscheinen hier, sobald sie passieren.",
+    "loadMore": "Frühere Aktivität laden",
+    "filteredNote": "Filter gelten nur für die bisher geladene Aktivität. Laden Sie frühere Aktivität, um weiter zurückzuschauen.",
+    "fields": {
+      "person": "Person",
+      "record": "Datensatztyp",
+      "when": "Datum"
+    },
+    "quick": {
+      "ai": "KI",
+      "people": "Personen",
+      "shipments": "Sendungen",
+      "week": "Letzte 7 Tage"
+    }
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "unreadMeta": "{count, plural, one {# ungelesen} other {# ungelesen}}",
+    "caughtUp": "Sie sind auf dem neuesten Stand",
+    "preferences": "Benachrichtigungseinstellungen",
+    "markAll": "Alle als gelesen markieren",
+    "allRead": "Alle Benachrichtigungen als gelesen markiert",
+    "failed": "Benachrichtigungen konnten nicht aktualisiert werden. Versuchen Sie es erneut.",
+    "tabsLabel": "Benachrichtigungen anzeigen",
+    "tabs": {
+      "all": "Alle",
+      "unread": "Ungelesen"
+    },
+    "empty": "Noch keine Benachrichtigungen",
+    "emptyUnread": "Sie sind auf dem neuesten Stand",
+    "emptyBody": "Zuweisungen, Erwähnungen, Freigaben und Fristen, die Ihre Aufmerksamkeit brauchen, erscheinen hier.",
+    "unread": "Ungelesen",
+    "open": "Öffnen",
+    "markRead": "„{title}“ als gelesen markieren",
+    "loadMore": "Ältere Benachrichtigungen laden"
+  },
+  "calendar": {
+    "title": "Fristen",
+    "meta": "Annahmeschlüsse, Abfahrten, Akkreditiv-Termine, Zahlungen und Ablaufdaten in einem Kalender.",
+    "viewLabel": "Kalenderansicht",
+    "month": "Monat",
+    "agenda": "Agenda",
+    "prev": "Vorheriger Monat",
+    "next": "Nächster Monat",
+    "today": "Heute",
+    "count": "{count, plural, =0 {Keine Fristen} one {# Frist} other {# Fristen}}",
+    "kindsLabel": "Fristarten anzeigen",
+    "clearKinds": "Alle Arten anzeigen",
+    "more": "+{count} weitere",
+    "dayPanel": "Fristen am ausgewählten Tag",
+    "closeDay": "Schließen",
+    "allDay": "Ganztägig",
+    "zones": "{place} · {viewer} Ihrer Ortszeit",
+    "nextWeek": "Nächste 7 Tage",
+    "nothingNextWeek": "Keine Fristen in den nächsten 7 Tagen.",
+    "empty": "Keine Fristen in diesem Monat",
+    "emptyBody": "Ändern Sie den Monat oder zeigen Sie weitere Fristarten an.",
+    "kinds": {
+      "cutoff": "Annahmeschlüsse",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "Akkreditiv-Vorlage",
+      "lc_expiry": "Akkreditiv-Ablauf",
+      "payment_due": "Fällige Zahlungen",
+      "realisation_due": "Fällige Erlösrealisierung",
+      "licence_expiry": "Ablauf der Lizenz",
+      "certificate_expiry": "Ablauf des Zertifikats",
+      "task_due": "Aufgaben"
+    }
+  },
+  "attention": {
+    "held": "Eine verdächtige Nachricht wurde für Ihre Prüfung zurückgehalten",
+    "reminder": "Erinnerung: {title}",
+    "promiseLate": "Eine Zusage in einer Unterhaltung ist überfällig; ein Follow-up wurde als Entwurf angelegt"
+  }
+}

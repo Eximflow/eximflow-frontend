@@ -169,6 +169,8 @@ export interface VendorBill {
   notes: string | null;
   archived_at: string | null;
   amounts_visible: boolean;
+  /** Set by the real list adapter: the one cost category the list was filtered by (list rows carry no lines). */
+  listed_category?: VendorBillCategory | null;
   version: number;
   created_at: string;
 }

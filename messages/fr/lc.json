@@ -596,11 +596,13 @@
     "title": "Lignes bancaires",
     "new": "Ajouter une ligne",
     "kind": {
-      "packing_credit": "Crédit de préfinancement",
-      "pcfc": "Préfinancement en devises (PCFC)",
+      "pre_shipment": "Crédit de préfinancement",
+      "pre_shipment_fc": "Crédit de préfinancement en devises",
       "bill_discounting": "Escompte d’effets",
       "bill_negotiation": "Négociation d’effets",
-      "overdraft": "Découvert"
+      "overdraft": "Découvert",
+      "import_loan": "Crédit d'importation",
+      "trade_loan": "Crédit commercial"
     },
     "limit": "Plafond",
     "drawn": "Utilisé",
@@ -621,7 +623,8 @@
       "due_before_drawn": "L’échéance ne peut pas précéder le tirage.",
       "facility_archived": "Cette ligne est archivée.",
       "repaid_before_drawn": "Un tirage ne peut pas être remboursé avant d’avoir été tiré.",
-      "already_repaid": "Déjà remboursé."
+      "already_repaid": "Déjà remboursé.",
+      "currency_mismatch": "Cette ligne est en {currency}. Saisissez le montant en {currency}."
     },
     "intro": "Les plafonds accordés par vos banques sur vos exportations. Enregistrez vos tirages et remboursements ; le relevé de la banque fait foi.",
     "showArchived": "Afficher les archivées",
@@ -652,7 +655,12 @@
     "drawn_toast": "Tirage enregistré",
     "repaidOn": "Remboursé le",
     "repaidToast": "Marqué comme remboursé",
-    "saved": "Ligne enregistrée"
+    "saved": "Ligne enregistrée",
+    "excess": {
+      "body": "Cela dépasse le disponible de {available}.",
+      "record": "Enregistrer quand même (la banque a autorisé un dépassement)",
+      "noted": "Sera enregistré comme un dépassement autorisé par la banque."
+    }
   },
   "shared": {
     "reasonRequired": "Indiquez un motif.",

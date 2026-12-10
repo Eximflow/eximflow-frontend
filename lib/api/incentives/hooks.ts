@@ -18,7 +18,10 @@ import type {
   LicenceLinkCreate,
   Scrip,
   ScripCreate,
+  ScripPage,
+  ScripQuery,
   ScripTransfer,
+  ScripUpdate,
   ScripUtilise,
 } from "./api";
 import { incentivesApi } from "./mock";
@@ -77,10 +80,11 @@ export function useUpdateIncentive() {
   });
 }
 
-// ---------------------------------------------------------------- INC-03 scrips (MOCK endpoints)
+// ---------------------------------------------------------------- INC-03 scrips
 
-export function useScrips() {
-  return useQuery({ queryKey: incentiveKeys.scrips(), queryFn: () => incentivesApi.scrips() });
+/** INC-03: every page of scrips, following the cursor (the screen loads more on demand). */
+export function useScrips(query: ScripQuery = {}) {
+  return useCursorList<Scrip, ScripPage>({ queryKey: [...incentiveKeys.scrips(), "infinite", query], fetchPage: (cursor) => incentivesApi.scrips({ ...query, cursor }) });
 }
 
 export function useCreateScrip() {
@@ -93,6 +97,18 @@ export function useUtiliseScrip() {
 
 export function useTransferScrip() {
   return useMoneyMutation<{ id: string; version: number; body: ScripTransfer }, Scrip>({ mutationFn: ({ id, body, version }) => incentivesApi.transferScrip(id, body, version), affects: ["p1"] });
+}
+
+export function useUpdateScrip() {
+  return useMoneyMutation<{ id: string; version: number; body: ScripUpdate }, Scrip>({ mutationFn: ({ id, body, version }) => incentivesApi.updateScrip(id, body, version), affects: ["p1"] });
+}
+
+/** Undo a use or transfer; the reason is kept in the scrip's history. */
+export function useReverseScripMovement() {
+  return useMoneyMutation<{ id: string; version: number; movementId: string; reason: string }, Scrip>({
+    mutationFn: ({ id, movementId, reason, version }) => incentivesApi.reverseScripMovement(id, movementId, reason, version),
+    affects: ["p1"],
+  });
 }
 
 // ---------------------------------------------------------------- LIC-01…03 licences (MOCK endpoints)

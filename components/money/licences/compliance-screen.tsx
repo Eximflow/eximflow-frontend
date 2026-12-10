@@ -3,7 +3,7 @@
 // CMP-01 Compliance calendar — renewals and obligations due: registrations, licence validity, export obligation,
 // realisation and claim deadlines, scrip expiry. Kinds and labels follow the home country pack.
 import Link from "next/link";
-import { useMemo, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { addDays } from "@/lib/api/payments/dates";
 import { ErrorPanel } from "@/components/patterns";
 import { PageBody, PageHeader } from "@/components/shell/panel";
@@ -13,6 +13,7 @@ import { calendarBuckets, useComplianceCalendar, type CalendarBucket, type Compl
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
+import { ExportLicencesLinkCard } from "@/components/compliance/export-licences/link-card"; // ECL-01 link
 import { IncentiveTabs, useProceedsT, useSetParams, useUrlFlag, useWorkspaceDay } from "../shared";
 
 const KINDS: ComplianceKind[] = ["registration_renewal", "licence_expiry", "eo_due", "realisation_deadline", "claim_deadline", "scrip_expiry", "certificate_expiry"];
@@ -28,11 +29,15 @@ export function ComplianceScreen() {
   const setParams = useSetParams();
   const kind = (KINDS as string[]).includes(kindParam ?? "") ? (kindParam as ComplianceKind) : null;
   const view = viewParam === "calendar" ? "calendar" : "agenda";
-  const q = useComplianceCalendar(kind ? { kind: [kind] } : {});
+  // The agenda reads 90 days back (so overdue items show) to 180 ahead; the month view reads the displayed month.
+  const [shown, setShown] = useState<{ from: string; to: string } | null>(null);
+  const onRange = useCallback((r: { from: string; to: string }) => setShown((p) => (p && p.from === r.from && p.to === r.to ? p : r)), []);
+  const range = view === "calendar" && shown ? shown : { from: addDays(today, -90), to: addDays(today, 180) };
+  const q = useComplianceCalendar({ ...range, ...(kind ? { kind: [kind] } : {}) });
   const items = useMemo(() => q.data?.items ?? [], [q.data]);
   const buckets = useMemo(() => calendarBuckets(items, today), [items, today]);
   // Chips come from the whole calendar (the same cached query when no kind is picked), so picking one keeps the others.
-  const all = useComplianceCalendar({});
+  const all = useComplianceCalendar(range);
   const kindsPresent = useMemo(() => KINDS.filter((k) => (all.data?.items ?? []).some((i) => i.kind === k) || k === kind), [all.data, kind]);
 
   const events = useMemo<CalendarEvent[]>(
@@ -55,6 +60,7 @@ export function ComplianceScreen() {
         <IncentiveTabs />
       </div>
       <PageBody>
+        <ExportLicencesLinkCard />
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div role="group" aria-label={t("compliance.filter")} className="flex max-w-full flex-wrap gap-1.5">
             <Chip on={!kind} onClick={() => setParams({ kind: null })}>
@@ -87,7 +93,7 @@ export function ComplianceScreen() {
           </EmptyState>
         ) : view === "calendar" ? (
           <div className="max-md:hidden">
-            <Calendar label={t("compliance.title")} events={events} now={now} defaultMode="month" caption={t("compliance.caption")} />
+            <Calendar label={t("compliance.title")} events={events} now={now} defaultMode="month" onRangeChange={onRange} caption={t("compliance.caption")} />
           </div>
         ) : null}
         {!q.isLoading && !q.error && items.length > 0 && (
@@ -124,7 +130,10 @@ function Item({ item: i, today }: { item: ComplianceItem; today: string }) {
       <Link href={i.href} className="flex items-center justify-between gap-3 px-4 py-3 text-ink transition-colors hover:bg-subtle max-md:min-h-14">
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className="truncate text-[13.5px] font-medium">{i.title}</span>
-          <span className="text-[12px] text-ink-4">{t(`compliance.kind.${i.kind}`)}</span>
+          <span className="flex items-center gap-1.5 text-[12px] text-ink-4">
+            {t(`compliance.kind.${i.kind}`)}
+            <span className="mono rounded bg-canvas px-1.5 py-px text-[10.5px] uppercase text-ink-3">{i.pack_code}</span>
+          </span>
         </span>
         <span className="flex shrink-0 flex-col items-end gap-0.5">
           <span className="text-[13px] tabular-nums">{formatDate(i.due_on, { day: "numeric", month: "short", year: "numeric" })}</span>

@@ -26,3 +26,14 @@ export interface SecurityApi {
   sessions(): Promise<SessionInfo[]>;
   revokeSession(id: string): Promise<void>;
 }
+
+/**
+ * Sessions through Clerk's client SDK (Clerk mode): `ClerkSessionsBridge` (components/settings/security) hands the
+ * screen this API. There is no backend sessions route.
+ */
+export interface ClerkSessionsApi {
+  /** The signed-in person's sessions: the current one first, then the most recently active. */
+  list(): Promise<SessionInfo[]>;
+  /** End another session. Rejects for the current session (the list never offers it). */
+  revoke(id: string): Promise<void>;
+}

@@ -3,6 +3,7 @@ import { DAY } from "@/lib/api/core/mock";
 import { isDecimal } from "@/lib/api/setup/decimal";
 import { act, audit, diffOf, invalidField, mockActor, mockTable, mockUuid, nowIso, pageOf, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import { ROLE_LABELS } from "@/lib/api/roles/logic";
+import { customRolesTable } from "@/lib/api/roles/mock";
 import type { MembersApi } from "./api";
 import { invitationFixtures, memberFixtures } from "./fixtures";
 import { INVITATION_DAYS, inviteRefusal, normaliseEmail, OPEN_INVITATION_STATUSES, removalRefusal, roleChangeRefusal, shownInvitationStatus, type Invitation, type Member } from "./logic";
@@ -28,17 +29,29 @@ export const membersMock: MembersApi = {
         if (!isDecimal(patch.approval_limit_amount) || String(patch.approval_limit_amount).startsWith("-")) throw invalidField("approval_limit_amount", "Enter the limit as an amount, like 25000.");
         if (!(patch.approval_limit_currency ?? target.approval_limit_currency)) throw invalidField("approval_limit_currency", "Choose the limit's currency.");
       }
+      // custom roles (FE #18, ADR 0145 §4): set or clear `custom_role`; owners never hold one.
+      const role = patch.role ?? target.role;
+      let custom_role = role === "owner" ? null : (target.custom_role ?? null);
+      if (patch.custom_role_id != null) {
+        if (role === "owner") throw problem(409, "Owners always have full access; they can't be given a custom role.", { code: "owner_fixed_role" });
+        const r = customRolesTable.maybe(patch.custom_role_id);
+        if (!r) throw problem(422, "Role not found.", { code: "role_not_found" });
+        if (r.archived_at) throw problem(409, "This role is archived.", { code: "role_archived" });
+        custom_role = { id: r.id, name: r.name };
+      } else if ("custom_role_id" in patch) custom_role = null;
+      // end custom roles
       const next: Member = {
         ...target,
-        role: patch.role ?? target.role,
+        role,
+        custom_role,
         status: patch.status ?? target.status,
         approval_limit_amount: "approval_limit_amount" in patch ? (patch.approval_limit_amount == null ? null : String(patch.approval_limit_amount)) : target.approval_limit_amount,
         approval_limit_currency: "approval_limit_amount" in patch && patch.approval_limit_amount == null ? null : (patch.approval_limit_currency ?? target.approval_limit_currency)?.toUpperCase() ?? null,
       };
       membersTable.put(next);
       const diffs = diffOf(
-        { role: target.role, status: target.status, approval_limit: target.approval_limit_amount && `${target.approval_limit_amount} ${target.approval_limit_currency}` },
-        { role: next.role, status: next.status, approval_limit: next.approval_limit_amount && `${next.approval_limit_amount} ${next.approval_limit_currency}` },
+        { role: target.role, custom_role: target.custom_role?.name ?? null, status: target.status, approval_limit: target.approval_limit_amount && `${target.approval_limit_amount} ${target.approval_limit_currency}` },
+        { role: next.role, custom_role: next.custom_role?.name ?? null, status: next.status, approval_limit: next.approval_limit_amount && `${next.approval_limit_amount} ${next.approval_limit_currency}` },
       );
       if (diffs.length) audit({ subject_type: "membership", subject_id: id, action: "update", summary: `Changed ${next.full_name}'s access`, diffs });
       return next;

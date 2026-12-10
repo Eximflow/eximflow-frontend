@@ -17,9 +17,11 @@ describe("stream invalidations for products, price lists, purchasing and stock",
     expect(keys).toEqual(expect.arrayContaining([["orders", "list_purchase_orders"], ["orders", "get_purchase_order", { path: { purchase_order_id: "po1" } }]]));
   });
 
-  it("stock events and supplier-payment approvals", () => {
+  it("stock events and supplier-payment events", () => {
     expect(keysForEvent(ev("goods_receipt.posted"))).toEqual(expect.arrayContaining([["stock"], ["orders", "get_purchase_order"]]));
-    expect(keysForEvent(ev("approval.decided", null, null, { subject_type: "outgoing_payment" }))).toEqual(expect.arrayContaining([["outgoing-payments"]]));
+    // Supplier payments are recorded, never sent: the backend raises no approval on them (FE #15), so their own
+    // events refetch them and an approval event does not.
+    expect(keysForEvent(ev("outgoing_payment.recorded", "outgoing_payment", "op1"))).toEqual(expect.arrayContaining([["outgoing-payments"]]));
     expect(keysForEvent(ev("approval.decided", null, null, { subject_type: "quotation" }))).not.toEqual(expect.arrayContaining([["outgoing-payments"]]));
   });
 });

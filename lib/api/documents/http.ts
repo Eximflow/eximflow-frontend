@@ -137,12 +137,11 @@ export const httpDocumentsApi: DocumentsApi = {
   uploadLogo: (file, filename) => api.put("/workspace/logo", { form: form(file, filename) }),
   uploadLetterhead: (file, filename) => api.put("/workspace/letterhead", { form: form(file, filename) }),
 
-  // MOCK: GET/POST /templates/{doc_type}/variants, PATCH/DELETE /templates/{doc_type}/variants/{id} not in openapi.json
-  variants: (type, opts = {}) => request<TemplateVariant[]>(`/templates/${enc(type)}/variants`, { signal: opts.signal }),
-  createVariant: (type, body, opts = {}) => request<TemplateVariant>(`/templates/${enc(type)}/variants`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  updateVariant: (type, id, body, opts) => request<TemplateVariant>(`/templates/${enc(type)}/variants/${enc(id)}`, { method: "PATCH", body, ifMatch: opts.ifMatch }),
+  variants: async (type, opts = {}) => (await api.get("/templates/{doc_type}/variants", { path: { doc_type: type }, signal: opts.signal })) as TemplateVariant[],
+  createVariant: async (type, body, opts = {}) => (await api.post("/templates/{doc_type}/variants", { path: { doc_type: type }, body, idempotencyKey: opts.idempotencyKey })) as TemplateVariant,
+  updateVariant: async (type, id, body, opts) => (await api.patch("/templates/{doc_type}/variants/{variant_id}", { path: { doc_type: type, variant_id: id }, body, ifMatch: opts.ifMatch })) as TemplateVariant,
   archiveVariant: async (type, id, opts) => {
-    await request<void>(`/templates/${enc(type)}/variants/${enc(id)}`, { method: "DELETE", ifMatch: opts.ifMatch });
+    await api.delete("/templates/{doc_type}/variants/{variant_id}", { path: { doc_type: type, variant_id: id }, ifMatch: opts.ifMatch });
   },
 
   // MOCK: /document-sets (CRUD, POST …/{id}/merge, POST …/{id}/send) not in openapi.json

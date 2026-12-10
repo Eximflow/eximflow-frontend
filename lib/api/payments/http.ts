@@ -4,6 +4,7 @@ import { etagFor } from "@/lib/api/core/etag";
 import { request } from "@/lib/api/core/http";
 import type { Query } from "@/lib/api/core/config";
 import type { PaymentsApi } from "./api";
+import { vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "./real-bills";
 import type { ForwardContract, Page, ShipmentMargin, VendorBill } from "./types";
 
 const id = (v: string) => encodeURIComponent(v);
@@ -28,10 +29,14 @@ export const paymentsHttp: PaymentsApi = {
   // MOCK: POST /fx-contracts/{id}/cancel not in openapi.json.
   cancelForward: (fid, body, version) => request<ForwardContract>(`/fx-contracts/${id(fid)}/cancel`, { method: "POST", body, ifMatch: etagFor(version) }),
 
-  // MOCK: GET /vendor-bills not in openapi.json (API_PLAN §11 CST-01/02, status "new").
-  vendorBills: (query) => request<Page<VendorBill>>("/vendor-bills", { query: q(query) }),
-  // MOCK: GET /vendor-bills/{id} not in openapi.json.
-  vendorBill: (bid) => request<VendorBill>(`/vendor-bills/${id(bid)}`),
+  // The list maps the backend's real bill rows (no lines or allocations on a list row).
+  vendorBills: (query) => {
+    const params = vendorBillQueryToApi(query);
+    // The backend has no "disputed" status: asking for only that matches nothing (an empty status list would match everything).
+    if (query?.status?.length && params.status.length === 0) return Promise.resolve<Page<VendorBill>>({ items: [], next_cursor: null });
+    return request<Page<RealVendorBill>>("/vendor-bills", { query: q(params) }).then((p) => ({ ...p, items: p.items.map((r) => ({ ...vendorBillFromApi(r), listed_category: query?.category ?? null })) }));
+  },
+  vendorBill: (bid) => request<RealVendorBill>(`/vendor-bills/${id(bid)}`).then(vendorBillFromApi),
   // MOCK: POST /vendor-bills not in openapi.json.
   createVendorBill: (body, opts) => request<VendorBill>("/vendor-bills", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
   // MOCK: PATCH /vendor-bills/{id} not in openapi.json.
