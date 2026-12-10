@@ -44,7 +44,6 @@ const families: [string, readonly string[]][] = [
   ["desks.wakeRefusals", ["desk_off", "paused", "closed", "turn_cap"]],
   ["runs.outcomes", RUN_OUTCOMES],
   ["runs.statuses", ["running", "succeeded", "needs_review", "deferred", "failed"]],
-  ["runs.stepKinds", ["read", "check", "decide", "tool", "propose", "write", "wait"]],
   ["runs.purposes", ["primary", "fallback", "second_opinion", "repair", "judge"]],
   ["runs.callStatuses", ["succeeded", "failed", "refused", "invalid"]],
   ["runs.tiers", ["decide", "fast", "frontier"]],

@@ -14,8 +14,8 @@ export interface ApprovalsApi {
   reject(id: string, body: RejectInput, opts?: WriteOpts): Promise<Approval>;
   /** `POST /outbox/{outbox_item_id}/undo` (undo): inside the undo window only. */
   undo(outboxItemId: string): Promise<UndoResult>;
-  /** MOCK `POST /outbox/{outbox_item_id}/report-wrong` (AG1.3): "this was wrong" on an automatic action. */
-  reportWrong(outboxItemId: string, reasonCode: RejectReasonCode, note?: string | null): Promise<ReportWrongResult>;
+  /** `POST /outbox/{outbox_item_id}/report-wrong` (report_outbox_item_wrong): "this was wrong" on an automatic action; 409 `not_automatic` / `already_reported`. */
+  reportWrong(outboxItemId: string, reasonCode: RejectReasonCode, note?: string | null, opts?: WriteOpts): Promise<ReportWrongResult>;
   /** `GET /settings/approval-limits` (get_approval_limits): for the limit check before approving money. */
   limits(opts?: CallOpts): Promise<ApprovalLimits>;
 }

@@ -339,7 +339,7 @@
       "inspection_agency": "Prüfgesellschaft",
       "bank": "Bank",
       "insurer": "Versicherer",
-      "notify_party": "Benachrichtigungsadresse",
+      "notify_party": "Meldeadresse",
       "consignee": "Empfänger",
       "trucker": "Frachtführer",
       "other": "Sonstige"

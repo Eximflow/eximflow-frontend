@@ -164,7 +164,8 @@ describe("conflicts (W-05)", () => {
     expect(await screen.findByText("Someone else changed this order")).toBeInTheDocument();
     expect(screen.getByText(/Arjun Mehta saved this order/)).toBeInTheDocument();
     expect(screen.getByText("Buyer asked")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Save with my choices" }));
+    // The dialog's content is only accessible once its effect has called showModal(): wait for the button, don't query at once.
+    fireEvent.click(await screen.findByRole("button", { name: "Save with my choices" }));
     await waitFor(() => expect(screen.getByTestId("state")).toHaveTextContent("3:DAP:Buyer asked"));
   });
 

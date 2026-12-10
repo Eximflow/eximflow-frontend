@@ -490,13 +490,26 @@
       "rejected": "Rechazado",
       "done": "Hecho",
       "dismiss": "Descartar"
+    },
+    "reportWrong": {
+      "action": "Esto fue un error",
+      "title": "Informar de que fue un error",
+      "whatWasWrong": "¿Qué fue lo incorrecto?",
+      "required": "Elige qué fue lo incorrecto.",
+      "noteLabel": "¿Algo más que debamos saber? (opcional)",
+      "noteHint": "Tu nota llega a quienes ajustan esta automatización.",
+      "noteTooLong": "Máximo 2.000 caracteres.",
+      "confirm": "Informar del error",
+      "criticalTitle": "Esto hará que la automatización pregunte siempre",
+      "criticalBody": "Un destinatario, registro, dato o idioma incorrecto es un error grave, así que las acciones similares pedirán la aprobación de una persona hasta que alguien lo vuelva a permitir.",
+      "demotedToast": "{automation}: «{action}» ahora preguntará siempre antes de enviar",
+      "reported": "Gracias, queda informado como error.",
+      "demotedToastTo": "{automation}: «{action}» para {recipient} ahora preguntará siempre antes de enviar"
     }
   },
   "runs": {
     "title": "Ejecuciones de IA",
     "detail": "Ejecución",
-    "steps": "Pasos",
-    "tools": "Herramientas usadas",
     "calls": "Llamadas al modelo",
     "cost": "Costo",
     "timing": "Tiempos",
@@ -505,7 +518,6 @@
       "waiting": "Pendiente para ti",
       "approved": "Aprobado",
       "edited": "Editado y aprobado",
-      "done_for_you": "Hecho por ti",
       "rejected": "Rechazado",
       "undone": "Deshecho",
       "expired": "Caducado",
@@ -521,15 +533,6 @@
       "needs_review": "Requiere revisión",
       "deferred": "Aplazada",
       "failed": "Fallida"
-    },
-    "stepKinds": {
-      "read": "Leyó",
-      "check": "Revisó",
-      "decide": "Decidió",
-      "tool": "Consultó",
-      "propose": "Propuso",
-      "write": "Escribió",
-      "wait": "Esperó"
     },
     "activity": "Actividad de IA",
     "activityEmpty": "Todavía no hay actividad de IA en este registro.",
@@ -589,16 +592,12 @@
     "attempts": "{count, plural, one {# intento} other {# intentos}}",
     "tokens": "Tokens",
     "cached": "{pct} % de caché",
-    "confidence": "Confianza",
     "tiers": {
       "decide": "Modelo pequeño",
       "fast": "Modelo rápido",
       "frontier": "Modelo grande"
     },
-    "output": "Lo que produjo",
     "stepTiming": "Tardó {time}",
-    "noTools": "No se usaron herramientas.",
-    "noEvidence": "No se registró evidencia.",
     "noCalls": "Sin llamadas al modelo: decidieron las reglas.",
     "purpose": "Finalidad",
     "purposes": {
@@ -616,9 +615,13 @@
       "invalid": "Salida no válida"
     },
     "latency": "Tiempo",
-    "workflow": "Flujo de trabajo",
-    "traceId": "Id de traza",
-    "noPrompts": "Nunca se muestran las instrucciones ni la salida bruta del modelo."
+    "noPrompts": "Nunca se muestran las instrucciones ni la salida bruta del modelo.",
+    "task": "Tarea",
+    "links": {
+      "title": "Vinculado",
+      "document": "Documento {n}",
+      "audit": "{count, plural, one {# registro de auditoría} other {# registros de auditoría}}"
+    }
   },
   "accuracy": {
     "title": "Precisión",
@@ -683,7 +686,13 @@
     "notCompared": "Todavía sin comparar. La IA observa hasta el {when}.",
     "score": "Puntuación",
     "scoreSame": "Igual",
-    "scoreDifferent": "Distinto"
+    "scoreDifferent": "Distinto",
+    "reviewNote": "Nota de revisión",
+    "reviewNoteHint": "Por qué salió así, por ejemplo que la persona tenía razón.",
+    "reviewNoteRequired": "Escribe una nota breve.",
+    "reviewSave": "Guardar revisión",
+    "reviewCancel": "Cancelar",
+    "reviewedOnly": "Solo revisadas"
   },
   "autonomy": {
     "title": "Autonomía",
@@ -700,7 +709,8 @@
       "lower_bound": "Límite inferior {value} (requiere {need})",
       "critical": "{value, plural, =0 {Sin errores críticos} one {# error crítico} other {# errores críticos}}",
       "golden": "Conjunto de referencia {value} (requiere {need})",
-      "none": "No puede ejecutarse solo: no hay umbral para esto"
+      "none": "No puede ejecutarse solo: no hay umbral para esto",
+      "alwaysAsks": "Siempre pregunta: esta acción no puede ejecutarse sola"
     },
     "refusals": {
       "never_automatic": "Esto siempre necesita la aprobación de una persona.",
@@ -732,7 +742,7 @@
       "hint": "Límites de seguridad por encima de cualquier nivel.",
       "cap": "Acciones automáticas por día",
       "capHint": "En todo el espacio de trabajo. Después, todo espera a una persona hasta mañana.",
-      "capError": "Un número entero de 0 a 500.",
+      "capError": "Un número entero de 1 a 1.000.",
       "budget": "Presupuesto mensual por plan de puesto",
       "budgetHint": "Si se supera, el plan sigue en su orden predeterminado sin modelo.",
       "hold": "Retener las acciones automáticas en un día inusual",
@@ -746,7 +756,25 @@
       },
       "save": "Guardar límites",
       "saved": "Límites guardados.",
-      "conflict": "Otra persona cambió estos límites después de que los abrieras. Se muestran los valores más recientes; vuelve a hacer tu cambio."
+      "conflict": "Alguien cambió estos límites después de que los abrieras. Recarga para ver los valores más recientes y vuelve a hacer tu cambio.",
+      "budgetError": "Un importe de 0,50 a 100,00.",
+      "reload": "Recargar"
+    },
+    "demotedReasons": {
+      "critical_error": "Bajado tras informar de un error",
+      "scan_blocked": "La comprobación de seguridad detuvo un mensaje",
+      "gate_reset": "Restablecido al iniciarse las comprobaciones de seguridad"
+    },
+    "missing": {
+      "samples": "{count, plural, one {Falta # muestra más} other {Faltan # muestras más}}",
+      "lower_bound": "Límite inferior de precisión {actual}% < {need}%",
+      "critical_errors": "{count, plural, one {# error crítico entre los últimos elementos} other {# errores críticos entre los últimos elementos}}",
+      "golden_not_run": "Conjunto de referencia aún sin ejecutar (requiere {need}%)",
+      "golden": "Conjunto de referencia {actual}% < {need}%",
+      "max_auto_per_day": "El límite diario {actual} supera el {need} permitido",
+      "no_gate": "Esta acción no tiene umbral",
+      "level_after_ask_if_unsure": "Este nivel solo se puede fijar después de ganar «Preguntar si hay dudas»",
+      "level_above": "Este nivel es superior al que permite el umbral"
     }
   },
   "memory": {

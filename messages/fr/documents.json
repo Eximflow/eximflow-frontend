@@ -1035,6 +1035,7 @@
     "source": "Modèle",
     "sourceHint": "'{{ value }}', '{% for %}', '{% if %}'",
     "valid": "S’affiche correctement sur l’expédition d’exemple.",
+    "checkedByPreview": "Ce modèle utilise des fonctions que l’éditeur ne peut pas vérifier ici. L’aperçu ci-dessous montre le résultat.",
     "mustPrint": "Les documents de ce type doivent imprimer {fields}, pour concorder avec les autres.",
     "errorAtLine": "Ligne {line} : {message}",
     "save": "Enregistrer le modèle",
@@ -1298,6 +1299,7 @@
       "unit_price": "prix unitaire",
       "amount": "montant",
       "goods": "valeur des marchandises",
+      "discount": "remise",
       "freight": "fret",
       "insurance": "assurance",
       "total": "total et devise",
@@ -1335,5 +1337,121 @@
       "footnote": "Rien ne change tant que vous n’enregistrez pas. Les paramètres du modèle conservent l’éditeur de source pour les formulations que le concepteur ne peut pas exprimer."
     },
     "saveShort": "Enregistrer"
+  },
+  "legalisation": {
+    "title": "Légalisation",
+    "description": "Cachets et attestations que le pays de l'acheteur exige avant d'accepter les documents.",
+    "start": "Lancer une légalisation",
+    "empty": "Aucune légalisation pour l'instant",
+    "emptyBody": "Lancez un dossier lorsque le pays de l'acheteur exige des documents visés par une chambre, un ministère ou une ambassade.",
+    "jobTitle": "Légalisation · {country}",
+    "jobTitleNone": "Légalisation",
+    "open": "Ouvrir {name}",
+    "documentsCount": "{count, plural, one {# document} other {# documents}}",
+    "stepsProgress": "{done} étape(s) sur {total} terminée(s)",
+    "neededBy": "Nécessaire avant le {date}",
+    "neededIn": "{days, plural, =0 {aujourd'hui} one {dans # jour} other {dans # jours}}",
+    "overdue": "{days, plural, one {# jour de retard} other {# jours de retard}}",
+    "feesTotal": "Frais payés : {amount}",
+    "status": {
+      "pending": "En attente",
+      "in_progress": "En cours",
+      "done": "Terminée",
+      "blocked": "Bloquée"
+    },
+    "stepStatus": {
+      "pending": "En attente",
+      "submitted": "Transmis",
+      "done": "Fait",
+      "rejected": "Refusé"
+    },
+    "kind": {
+      "chamber_of_commerce": "Chambre de commerce",
+      "ministry_of_foreign_affairs": "Ministère des Affaires étrangères",
+      "embassy": "Ambassade",
+      "consulate": "Consulat",
+      "apostille": "Apostille",
+      "notary": "Notaire",
+      "other": "Autre"
+    },
+    "drawer": {
+      "createTitle": "Lancer une légalisation",
+      "createDescription": "Choisissez les documents. Les étapes sont préremplies d'après les règles de l'acheteur ; vous pouvez les modifier avant que la première ne commence.",
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "create": "Lancer",
+      "readOnly": "Vous pouvez consulter ce dossier, mais pas le modifier."
+    },
+    "fields": {
+      "documents": "Documents à légaliser",
+      "documentsEmpty": "Cette expédition n'a pas encore de documents. Ajoutez-les d'abord dans la liste ci-dessus.",
+      "destination": "Pays de destination",
+      "destinationHint": "Laissez vide pour utiliser la destination de l'expédition.",
+      "neededBy": "Nécessaire avant le",
+      "note": "Note"
+    },
+    "details": {
+      "title": "Détails",
+      "save": "Enregistrer les détails",
+      "saved": "Détails enregistrés."
+    },
+    "steps": {
+      "title": "Étapes",
+      "hint": "Les étapes se suivent dans l'ordre. Seule la suivante peut être enregistrée.",
+      "locked": "La liste ne peut plus changer dès qu'une étape a commencé.",
+      "add": "Ajouter une étape",
+      "moveUp": "Monter {name}",
+      "moveDown": "Descendre {name}",
+      "remove": "Retirer {name}",
+      "kindLabel": "Étape {number}",
+      "save": "Enregistrer les étapes",
+      "saved": "Étapes enregistrées.",
+      "reset": "Annuler les modifications",
+      "saveFirst": "Enregistrez les modifications des étapes avant de noter une avancée.",
+      "none": "Aucune étape pour l'instant.",
+      "required": "L'acheteur n'a aucune règle pour ces documents. Ajoutez vous-même les étapes."
+    },
+    "step": {
+      "submit": "Marquer comme transmis",
+      "done": "Marquer comme fait",
+      "reject": "Refuser",
+      "resubmit": "Transmettre de nouveau",
+      "doneOn": "Date de réalisation",
+      "reference": "Référence",
+      "fee": "Frais",
+      "feeHint": "Facultatif",
+      "reason": "Pourquoi a-t-il été refusé ?",
+      "confirmDone": "Enregistrer comme fait",
+      "confirmReject": "Enregistrer le refus",
+      "cancel": "Annuler",
+      "submittedOn": "Transmis le {date}",
+      "doneOnText": "Fait le {date}",
+      "rejectedBecause": "Refusé : {reason}",
+      "recorded": "Étape enregistrée.",
+      "next": "Suivante"
+    },
+    "validation": {
+      "pickDocuments": "Choisissez au moins un document.",
+      "doneOnRequired": "Indiquez la date de réalisation.",
+      "doneOnFuture": "La date ne peut pas être dans le futur.",
+      "feeNumber": "Saisissez les frais sous forme de nombre.",
+      "reasonRequired": "Indiquez pourquoi il a été refusé."
+    },
+    "errors": {
+      "legalisation_document_foreign": "L'un de ces documents n'appartient pas à cette expédition.",
+      "step_transition_invalid": "Cette étape ne peut pas avancer ainsi. Les étapes se suivent dans l'ordre : terminez d'abord la précédente.",
+      "steps_locked": "Les étapes ne peuvent plus changer dès que l'une a commencé.",
+      "reason_required": "Indiquez pourquoi il a été refusé.",
+      "conflict": "Quelqu'un a modifié ce dossier après son ouverture. Rechargez pour voir ses modifications.",
+      "reload": "Recharger",
+      "legalisation_steps_required": "Aucun de ces documents n'a de règle de légalisation chez l'acheteur : ajoutez vous-même les étapes.",
+      "step_dates_invalid": "Les dates ne correspondent pas au statut de l'étape, ou elle s'est terminée avant d'être transmise.",
+      "legalisation_fee": "Ces frais ont plus de décimales que la devise n'en permet.",
+      "fee_precision": "Ces frais ont plus de décimales que la devise n'en permet.",
+      "step_out_of_order": "Terminez l'étape précédente avant de transmettre celle-ci.",
+      "step_reopen_blocked": "Rouvrez d'abord les étapes suivantes : l'une d'elles a déjà commencé."
+    },
+    "started": "Légalisation lancée.",
+    "notFound": "Ce dossier de légalisation n'est plus sur l'expédition."
   }
 }

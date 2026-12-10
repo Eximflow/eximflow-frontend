@@ -54,14 +54,14 @@
       "GET /api/v1/shipments/{id}/margin 404"
     ],
     "/portal": [
-      "GET /api/v1/portal/me 404"
+      "GET /api/v1/portal/me 403"
     ],
     "/portal/purchase-orders/[id]": [
-      "GET /api/v1/portal/me 404",
+      "GET /api/v1/portal/me 403",
       "GET /api/v1/portal/purchase-orders/{id} 404"
     ],
     "/portal/shipments/[id]": [
-      "GET /api/v1/portal/me 404",
+      "GET /api/v1/portal/me 403",
       "GET /api/v1/portal/shipments/{id} 404"
     ],
     "/price-lists/[id]": [
@@ -237,14 +237,14 @@
       "@error"
     ],
     "/portal": [
-      "GET /api/v1/portal/me 404"
+      "GET /api/v1/portal/me 403"
     ],
     "/portal/purchase-orders/[id]": [
-      "GET /api/v1/portal/me 404",
+      "GET /api/v1/portal/me 403",
       "GET /api/v1/portal/purchase-orders/{id} 404"
     ],
     "/portal/shipments/[id]": [
-      "GET /api/v1/portal/me 404",
+      "GET /api/v1/portal/me 403",
       "GET /api/v1/portal/shipments/{id} 404"
     ],
     "/price-lists/[id]": [
@@ -361,5 +361,6 @@
   "_seed_346": "/purchasing/orders/[id]/preview (demo_owner, demo_viewer) and /price-lists/[id] (demo_viewer): the backend seed modules (#776, #777) gave these routes samples for the first time and they fail; tracked in FE #346, remove these entries with its fix.",
   "_origin_worksheets": "/products/[id]/origin/[worksheetId] (demo_owner, demo_viewer): new in FE #43; the demo seed has no origin worksheets, so the smoke opens a sample id and get_origin_worksheet answers a handled 404.",
   "_export_licences": "/compliance/export-licences/[id] (demo_owner, demo_viewer): new in FE #39; the demo seed has no export licences yet, so the smoke has no sample and skips the route.",
+  "_portal_me": "/portal, /portal/purchase-orders/[id], /portal/shipments/[id] (demo_owner, demo_viewer): backend #834 (BE #182) added GET /portal/me for outside people; the smoke signs in as staff, so it answers 403 instead of the old 404. Expected until the smoke signs in as a portal person.",
   "_cases": "/cases/[id] (demo_owner, demo_viewer): new in FE #149; the demo seed has no cases yet, so the smoke has no sample and skips the route. Drop @skipped once the backend demo seed adds a case."
 }

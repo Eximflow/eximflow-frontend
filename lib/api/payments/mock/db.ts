@@ -891,7 +891,8 @@ export function summary(): PaymentsSummary {
 
 export function ageing(q: AgeingQuery = {}): AgeingReport {
   requireRead(true);
-  const items = openInvoices().map((inv) => ({
+  // Like the backend: `currency` filters the invoices by their own currency (ADR 0103); the base is always the workspace's.
+  const items = openInvoices().filter((inv) => !q.currency || inv.currency === q.currency).map((inv) => ({
     customer_id: inv.customer_id,
     customer_name: customer(inv.customer_id)?.name ?? null,
     currency: inv.currency,
@@ -901,7 +902,7 @@ export function ageing(q: AgeingQuery = {}): AgeingReport {
   }));
   return buildAgeingReport(items, {
     today: today(),
-    baseCurrency: q.currency ?? WORKSPACE.baseCurrency,
+    baseCurrency: WORKSPACE.baseCurrency,
     rates: db().rates,
     groupBy: q.group_by ?? null,
     rateSource: q.rate_source ?? null,
@@ -1391,9 +1392,10 @@ export function createIrm(body: RemittanceCreate, at?: string): RemittanceDetail
   return remittanceRead(rec);
 }
 
-export function allocateIrm(id: string, body: RemittanceAllocate, at?: string): RemittanceDetail {
+export function allocateIrm(id: string, body: RemittanceAllocate, ifMatch?: string | number | null, at?: string): RemittanceDetail {
   requireWrite();
   const r = findIrm(id);
+  checkVersion(r.version, ifMatch, true);
   const available = D.sub(r.amount, D.sum(irmLive(r.id).map((a) => a.amount)));
   const mappable = new Map<string, MappableInvoice>(
     db().invoices.map((i) => [
@@ -1443,9 +1445,10 @@ export function allocateIrm(id: string, body: RemittanceAllocate, at?: string): 
   return remittanceRead(r);
 }
 
-export function undoIrmAllocation(id: string, allocationId: string, reason?: string | null): RemittanceDetail {
+export function undoIrmAllocation(id: string, allocationId: string, reason?: string | null, ifMatch?: string | number | null): RemittanceDetail {
   requireWrite();
   const r = findIrm(id);
+  checkVersion(r.version, ifMatch, true);
   const a = db().remittanceAllocations.find((x) => x.id === allocationId && x.remittance_id === id);
   if (!a) throw notFound("remittance_allocation_not_found");
   if (a.reversed_at) throw conflict("remittance_allocation_reversed");

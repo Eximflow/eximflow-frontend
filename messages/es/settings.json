@@ -115,9 +115,9 @@
       "label": "Claves de API",
       "description": "Claves para tus propios sistemas: alcances, rotación y registro de solicitudes"
     },
-    "purchasing": {
-      "label": "Compras",
-      "description": "Tolerancias de conciliación, recepción en exceso y alertas de caducidad"
+    "webhooks": {
+      "label": "Webhooks",
+      "description": "Envía eventos a tus propios sistemas: suscripciones, secreto de firma, entregas"
     },
     "data": {
       "label": "Importar y exportar",
@@ -134,6 +134,10 @@
     "billing": {
       "label": "Facturación y plan",
       "description": "Plan, puestos, uso y facturas"
+    },
+    "purchasing": {
+      "label": "Compras",
+      "description": "Tolerancias de conciliación, recepción en exceso y alertas de caducidad"
     }
   },
   "home": {

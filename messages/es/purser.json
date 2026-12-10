@@ -28,6 +28,8 @@
       "older": "Anteriores"
     },
     "untitled": "Nueva conversación",
+    "showArchived": "Mostrar archivadas",
+    "archivedHint": "Las conversaciones archivadas están ocultas. Activa «Mostrar archivadas» para verlas.",
     "messages": "{count, plural, one {# mensaje} other {# mensajes}}",
     "skill": "Habilidad · {name}",
     "label": "Conversaciones",
@@ -595,6 +597,7 @@
       "dismissed": "Descartado"
     },
     "aiOff": "La IA está desactivada: la redacción de los mensajes sale de tus plantillas. Las opciones, los costos y los retrasos se calculan igual.",
+    "aiWorded": "Opciones redactadas con IA",
     "booking": "Reserva",
     "buyerLabel": "Comprador",
     "chooseShipment": "Elige un embarque",

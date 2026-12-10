@@ -115,9 +115,9 @@
       "label": "API keys",
       "description": "Keys for your own systems: scopes, rotation and request log"
     },
-    "purchasing": {
-      "label": "Purchasing",
-      "description": "Matching tolerances, over-receipt and expiry alerts"
+    "webhooks": {
+      "label": "Webhooks",
+      "description": "Send events to your own systems: subscriptions, signing secret, deliveries"
     },
     "data": {
       "label": "Import and export",
@@ -134,6 +134,10 @@
     "billing": {
       "label": "Billing and plan",
       "description": "Plan, seats, usage and invoices"
+    },
+    "purchasing": {
+      "label": "Purchasing",
+      "description": "Matching tolerances, over-receipt and expiry alerts"
     }
   },
   "home": {

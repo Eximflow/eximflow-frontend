@@ -7,14 +7,12 @@
 import { useMemo, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
-import { useAiFeature } from "@/lib/api/me";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
-import { Button, Callout, FileDrop, Textarea, useToast } from "@/components/ui";
-import { AiLabel } from "@/components/ai";
+import { Button, Callout, Textarea, useToast } from "@/components/ui";
 import { DateText, StatusText } from "@/components/patterns";
 import { TERM_FIELDS, amendmentChanges, isEnded, parseMt707, useAddLcAmendment, useDecideLcAmendment, useLcAmendments, type LCAmendment, type LetterOfCredit, type TermField } from "@/lib/api/lc";
-import { readSwiftDocument } from "@/lib/api/lc/read";
+import { ReadSwiftFromDocument } from "./read-swift";
 import { PaddedDialog, errorCode, ReasonDialog } from "@/components/customs/shared";
 import type { Tone } from "@/lib/api/core/types";
 
@@ -145,11 +143,9 @@ export function RecordAmendmentDialog({ open, onClose, lc }: { open: boolean; on
   const t = useT("lc");
   const errorText = useErrorText();
   const toast = useToast();
-  const ai = useAiFeature("document_reading");
   const add = useAddLcAmendment(lc.id);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [reading, setReading] = useState(false);
   const preview = useMemo(() => {
     if (!text.trim()) return null;
     try {
@@ -198,29 +194,7 @@ export function RecordAmendmentDialog({ open, onClose, lc }: { open: boolean; on
     >
       <div className="flex flex-col gap-4">
         <Textarea label={t("amendments.pasteMt707")} value={text} onChange={setText} rows={8} className="mono" spellCheck={false} dir="ltr" />
-        {ai.enabled && (
-          <div className="flex flex-col gap-2 rounded-card border border-dashed border-line p-3">
-            <AiLabel>{t("amendments.readPdf")}</AiLabel>
-            <FileDrop
-              compact
-              multiple={false}
-              accept=".pdf,image/*"
-              disabled={reading}
-              title={reading ? t("create.reading") : t("create.dropPdf")}
-              onFiles={async (f) => {
-                if (!f[0]) return;
-                setReading(true);
-                try {
-                  setText((await readSwiftDocument(f[0], "mt707")).text);
-                } catch (err) {
-                  setError(errorText(err));
-                } finally {
-                  setReading(false);
-                }
-              }}
-            />
-          </div>
-        )}
+        <ReadSwiftFromDocument kind="mt707" title={t("amendments.readPdf")} dropTitle={t("amendments.dropPdf")} hint={t("amendments.dropPdfHint")} text={text} onText={setText} />
         {preview && !preview.ok && <Callout tone="block">{t("amendments.unreadable", { reason: preview.reason })}</Callout>}
         {preview?.ok && (
           <section className="flex flex-col gap-2 rounded-card border border-hairline bg-subtle p-3.5" aria-live="polite">

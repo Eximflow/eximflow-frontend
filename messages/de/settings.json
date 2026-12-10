@@ -115,6 +115,10 @@
       "label": "API-Schlüssel",
       "description": "Schlüssel für Ihre eigenen Systeme: Berechtigungen, Rotation und Anfrageprotokoll"
     },
+    "webhooks": {
+      "label": "Webhooks",
+      "description": "Ereignisse an Ihre eigenen Systeme senden: Abonnements, Signaturschlüssel, Zustellungen"
+    },
     "data": {
       "label": "Import und Export",
       "description": "Daten aus Excel einbringen; frühere Importe und Exporte"
