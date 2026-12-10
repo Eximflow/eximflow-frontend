@@ -1,7 +1,7 @@
 /**
  * Types for Group I (documents and templates). Everything the backend publishes comes from the generated contract
  * (`lib/api/schema.d.ts`); the few shapes for endpoints that aren't in openapi.json yet (document sets, courier
- * dispatches, per-buyer template variants) are written here and marked `MOCK`.
+ * dispatches) are written here and marked `MOCK`.
  */
 import type { Schema } from "@/lib/api/core/typed";
 
@@ -156,49 +156,22 @@ export type TemplatePreviewRequest = WithDefaults<Schema<"TemplatePreviewRequest
 export type Brand = Schema<"BrandRead">;
 export type BrandImage = Schema<"BrandImageRead">;
 
-/* ---------------- MOCK: per-buyer template variants (TPL-03) ---------------- */
+/* ---------------- per-buyer template variants (TPL-03) ---------------- */
 
 /** Layout options a buyer variant can switch (TPL-03). */
-export interface VariantOptions {
-  show_hs_codes: boolean;
-  show_net_weight: boolean;
-  show_origin_per_line: boolean;
-  /** Packing lists usually hide prices; some buyers want them. */
-  show_unit_prices: boolean;
-  show_buyer_po: boolean;
-  /** Print the totals in words (common on invoices for South Asia, Middle East and LatAm banks). */
-  amount_in_words: boolean;
-}
+export type VariantOptions = Schema<"VariantOptions">;
 
-/** MOCK: `/templates/{doc_type}/variants` is not in openapi.json (API_PLAN: P1, "new"). */
-export interface TemplateVariant {
-  id: string;
-  document_type_code: ComposeDocType;
-  party_id: string;
-  party_name: string;
-  party_country: string;
-  /** The language this buyer's documents print in (BCP 47, e.g. "es", "pt-BR"). */
-  locale: string;
-  /** The workspace template the variant starts from; null = the type's default template. */
-  template_id: string | null;
-  options: VariantOptions;
-  /** Wording that replaces the template's for this buyer, by slot. */
-  wording: Partial<Record<VariantWordingSlot, string>>;
-  notes: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-}
+/** A buyer's choices for one document type. The backend always returns all four wording slots, null when unset. */
+export type TemplateVariant = Schema<"TemplateVariantRead">;
 
 export type VariantWordingSlot = "declaration" | "payment_note" | "marks_note" | "footer";
 
 export interface TemplateVariantCreate {
   party_id: string;
-  locale?: string;
+  locale?: string | null;
   template_id?: string | null;
   options?: Partial<VariantOptions>;
-  wording?: TemplateVariant["wording"];
+  wording?: Schema<"VariantWordingIn">;
   notes?: string | null;
 }
 

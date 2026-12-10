@@ -1,0 +1,233 @@
+{
+  "title": "{name} einrichten",
+  "subtitle": "Etwa 15 Minuten",
+  "finishLater": "Später fertigstellen",
+  "stepsLabel": "Einrichtungsschritte",
+  "stepOf": "Schritt {n} von {total}",
+  "percent": "{pct} % erledigt",
+  "optional": "Optional",
+  "required": "Für Dokumente erforderlich",
+  "lastStep": "Alles bereit",
+  "help": "Alles hier lässt sich später in den Einstellungen ändern.",
+  "loading": "Wird geladen",
+  "back": "Zurück",
+  "skip": "Vorerst überspringen",
+  "continue": "Weiter",
+  "cancel": "Abbrechen",
+  "stepDone": "Fertig",
+  "status": {
+    "done": "Erledigt",
+    "skipped": "Übersprungen",
+    "todo": "Offen"
+  },
+  "finishStep": "Das abschließen",
+  "checklistTitle": "Sobald Sie drin sind",
+  "requiredLeft": "Firmendaten und ein Bankkonto werden benötigt, bevor Sie Dokumente ausstellen können.",
+  "open": "Meinen Arbeitsbereich öffnen",
+  "steps": {
+    "company": {
+      "short": "Firmendaten",
+      "title": "Ihr Unternehmen",
+      "body": "Die Angaben, die jedes Dokument druckt: Firmenname, Anschrift, die Kennungen, die Ihr Land verlangt, sowie wie Geld und Zeit gezählt werden.",
+      "needed": "Speichern Sie zuerst Ihre Firmendaten."
+    },
+    "bank": {
+      "short": "Bankkonto",
+      "title": "Wohin Käufer Sie bezahlen",
+      "body": "Das Konto, das auf Proforma-Rechnungen und Rechnungen steht. Fügen Sie eines pro Währung hinzu, in der Sie bezahlt werden.",
+      "needed": "Fügen Sie zuerst ein Bankkonto hinzu."
+    },
+    "team": {
+      "short": "Team",
+      "title": "Laden Sie Ihr Team ein",
+      "body": "Jede Person erhält eine Rolle, die bestimmt, was sie sehen und freigeben kann. Das können Sie auch später tun.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Daten importieren",
+      "title": "Bringen Sie Ihre Geschäftspartner und Produkte ein",
+      "body": "Laden Sie die Tabellen hoch, die Sie bereits führen. Die Spalten werden für Sie zugeordnet; bestätigen Sie, bevor etwas angelegt wird.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "E-Mail und WhatsApp",
+      "title": "Verbinden Sie die Orte, an denen Sendungen laufen",
+      "body": "Verbinden Sie Ihr Postfach und WhatsApp, damit Nachrichten beim richtigen Handelsvorgang landen. Ohne Ihre Freigabe wird nichts gesendet.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Handelsrouten",
+      "title": "Was Sie versenden und wohin",
+      "body": "Ihre wichtigsten Produkte und Ziele bestimmen, welche Dokumente jede Sendung braucht und welche Länderpakete aktiv werden.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Bereit",
+      "title": "Sie sind bereit",
+      "body": "Hier ist, was eingerichtet ist. Alles Übersprungene können Sie unter Einstellungen fertigstellen.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Registrierungen"
+    }
+  },
+  "company": {
+    "title": "Firmendaten",
+    "legalName": "Firmenname laut Handelsregister",
+    "legalNameHelp": "Genau so wie eingetragen; wird auf Dokumenten gedruckt.",
+    "name": "Name, unter dem Sie bekannt sind",
+    "tradeName": "Handelsname",
+    "howYouTrade": "Ihre Handelsart",
+    "roles": {
+      "exporter": "Exporteur",
+      "importer": "Importeur",
+      "trader": "Handelsunternehmen"
+    },
+    "address": "Firmenanschrift",
+    "country": "Land",
+    "line1": "Straße und Hausnummer",
+    "city": "Ort",
+    "postalCode": "Postleitzahl",
+    "moneyTime": "Geld und Zeit",
+    "baseCurrency": "Basiswährung",
+    "fyStart": "Geschäftsjahr beginnt im",
+    "timezone": "Zeitzone",
+    "badZone": "Wählen Sie eine Zeitzone aus der Liste.",
+    "save": "Firmendaten speichern",
+    "saved": "Firmendaten gespeichert",
+    "noPermission": "Inhaber und Administratoren pflegen die Firmendaten. Sie können sich das ansehen und weitermachen, wenn sie fertig sind.",
+    "preview": "So wird es gedruckt",
+    "previewDoc": "Proforma-Rechnung",
+    "previewFy": "Geschäftsjahr {fy} · Beträge in {currency}",
+    "registrations": "Registrierungen",
+    "registrationsMeta": "Was das Paket {country} verlangt. Nummern werden während der Eingabe geprüft.",
+    "saveRegistrations": "Registrierungen speichern"
+  },
+  "bank": {
+    "added": "{count, plural, one {# Konto hinzugefügt} other {# Konten hinzugefügt}}",
+    "default": "Standard",
+    "another": "Weitere Währung hinzufügen",
+    "formTitle": "Bankkonto",
+    "formMeta": "Das erste Konto in einer Währung wird automatisch ihr Standardkonto.",
+    "save": "Bankkonto hinzufügen",
+    "saved": "Bankkonto hinzugefügt",
+    "noPermission": "Finanzen oder der Inhaber fügen Bankkonten hinzu. Teilen Sie diesen Schritt mit ihnen: Sie können über ihr Menü „Arbeitsbereich einrichten“ öffnen."
+  },
+  "team": {
+    "invite": "Personen einladen",
+    "inviteMeta": "Adressen einfügen; für jede eine Rolle wählen.",
+    "already": "{count, plural, one {# Person} other {# Personen}} bisher",
+    "invited": "Eingeladen",
+    "noPermission": "Inhaber und Administratoren laden Personen ein."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Geschäftspartner",
+      "products": "Produkte",
+      "contacts": "Kontakte"
+    },
+    "kindHelp": {
+      "parties": "Käufer, Lieferanten, Spediteure und Banken.",
+      "products": "Artikel mit HS-Codes, Einheiten und Ursprung.",
+      "contacts": "Personen bei Ihren Geschäftspartnern, mit E-Mail und Telefon."
+    },
+    "start": "Import starten",
+    "planned": "Demnächst: {list}.",
+    "help": "Brauchen Sie Hilfe? Unser Team kann Ihre Daten für Sie importieren.",
+    "done": "Bisher importiert",
+    "plannedKinds": {
+      "price_lists": "Preislisten",
+      "open_orders": "offene Aufträge",
+      "open_shipments": "offene Sendungen",
+      "open_invoices": "offene Rechnungen",
+      "open_realisation_entries": "offene Erlösrealisierungen",
+      "open_lcs": "offene Akkreditive"
+    }
+  },
+  "connect": {
+    "note": "Jede Person kann ihr eigenes Postfach später unter Einstellungen verbinden. Verwenden Sie Tally?",
+    "tally": "Tally-Bridge einrichten",
+    "noPermission": "Inhaber und Administratoren verbinden Dienste."
+  },
+  "lanes": {
+    "suggested": "Von KI vorgeschlagen",
+    "suggestedBody": "Aus den importierten Sendungen. Ändern Sie alles, was falsch ist.",
+    "product": "Produkt",
+    "hs": "HS-Kapitel",
+    "destination": "Zielort",
+    "incoterm": "Incoterm",
+    "mode": "Transportart",
+    "remove": "Handelsroute {n} entfernen",
+    "add": "Handelsroute hinzufügen",
+    "save": "Handelsrouten speichern",
+    "saveWithPacks": "{count, plural, one {Handelsrouten speichern und # Länderpaket aktivieren} other {Handelsrouten speichern und # Länderpakete aktivieren}}",
+    "saved": "{count, plural, =0 {Handelsrouten gespeichert} one {Handelsrouten gespeichert; # Länderpaket aktiv} other {Handelsrouten gespeichert; # Länderpakete aktiv}}",
+    "packs": "Diese Handelsrouten benötigen folgende Länderpakete:",
+    "categories": {
+      "chemicals": "Chemie",
+      "pharma": "Pharma",
+      "textiles": "Textilien",
+      "agri": "Agrar",
+      "food": "Lebensmittel",
+      "engineering": "Maschinenbau",
+      "ceramics": "Keramik",
+      "electronics": "Elektronik",
+      "other": "Sonstiges"
+    },
+    "modes": {
+      "sea": "See",
+      "air": "Luft",
+      "road": "Straße",
+      "rail": "Schiene"
+    },
+    "stages": {
+      "planning": "Planung",
+      "booking": "Buchung",
+      "docs": "Dokumente",
+      "customs": "Zoll",
+      "at_sea": "Auf See",
+      "arrived": "Angekommen",
+      "payment": "Zahlung"
+    },
+    "errors": {
+      "hs": "2 bis 8 Ziffern.",
+      "destination": "Wählen Sie das Ziel."
+    },
+    "previewTitle": "Dokumente, die diese Handelsroute benötigt",
+    "previewMeta": "{from} nach {to}",
+    "previewEmpty": "Wählen Sie ein Ziel",
+    "pickDestination": "Wählen Sie ein Ziel, um die Dokumente zu sehen.",
+    "previewFoot": "{count, plural, one {# Dokument} other {# Dokumente}} aus {packs}",
+    "apply": "Regeln für diese Handelsrouten aktivieren",
+    "applyWithPacks": "{count, plural, one {Regeln installieren und # Länderpaket aktivieren} other {Regeln installieren und # Länderpakete aktivieren}}",
+    "applied": "{count, plural, =0 {Regeln installiert} one {Regeln installiert; # Länderpaket aktiv} other {Regeln installiert; # Länderpakete aktiv}}",
+    "guide": "Diese Handelsrouten dienen als Orientierung: Sie zeigen die Dokumente, die jede benötigt. Sie werden noch nicht gespeichert. Die Regeln und Länderpakete, die sie aktivieren, schon."
+  },
+  "checklist": {
+    "title": "Erste Schritte",
+    "progress": "{done} von {total} erledigt",
+    "dismiss": "Checkliste ausblenden",
+    "resume": "Einrichtung abschließen",
+    "first_quote": "Senden Sie Ihr erstes Angebot",
+    "first_shipment": "Öffnen Sie Ihre erste Sendung",
+    "first_document": "Erstellen Sie Ihr erstes Dokument",
+    "invite_team": "Laden Sie Ihr Team ein",
+    "showAgain": "Checkliste „Erste Schritte“ auf der Startseite anzeigen",
+    "restored": "Die Checkliste ist wieder auf der Startseite."
+  },
+  "requiredCompany": "Ihre Firmendaten werden benötigt, bevor Sie Dokumente ausstellen können.",
+  "missing": {
+    "company": {
+      "legal_name": "Tragen Sie den Firmennamen laut Handelsregister ein.",
+      "address": "Tragen Sie die eingetragene Anschrift ein.",
+      "country": "Wählen Sie das Land des Unternehmens.",
+      "currency": "Wählen Sie die Basiswährung."
+    },
+    "registrations": "Tragen Sie mindestens eine Registrierung ein (Steuer-ID, Ausfuhrlizenz …).",
+    "bank": "Tragen Sie das Bankkonto ein, auf das Käufer zahlen.",
+    "team": "Laden Sie eine Kollegin oder einen Kollegen ein.",
+    "data_import": "Importieren oder erfassen Sie Ihre Geschäftspartner und Produkte.",
+    "channels": "Verbinden Sie ein E-Mail- oder WhatsApp-Konto.",
+    "trade_lanes": "Installieren Sie die Dokumentenregeln für Ihre Handelsrouten."
+  }
+}

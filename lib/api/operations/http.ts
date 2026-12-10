@@ -1,13 +1,12 @@
 /** Home and work over the real API: typed client and real paths; untyped `request()` only for MOCK endpoints. */
 import { api, request } from "@/lib/api/core";
 import type { NotificationsApi, OperationsApi, TasksApi } from "./api";
-import type { CalendarRange, Playbook, PlaybookApplyResult, ShipmentPlan } from "./types";
+import type { Playbook, PlaybookApplyResult, ShipmentPlan } from "./types";
 
 export const operationsHttp: OperationsApi = {
   summary: (q, signal) => api.get("/operations/summary", { query: q, signal }),
   activity: (q, signal) => api.get("/activity", { query: q, signal }),
-  // MOCK: GET /calendar not in openapi.json (CAL-01, P1; API_PLAN "new").
-  calendar: (q, signal) => request<CalendarRange>("/calendar", { query: { from: q.from, to: q.to, kind: q.kinds }, signal }),
+  calendar: (q, signal) => api.get("/calendar", { query: { from: q.from, to: q.to, kind: q.kinds }, signal }),
   // MOCK: GET /playbooks not in openapi.json (TSK-03, P1).
   listPlaybooks: (q, signal) => request<{ items: Playbook[] }>("/playbooks", { query: { include_archived: q?.include_archived }, signal }),
   // MOCK: POST /playbooks not in openapi.json.

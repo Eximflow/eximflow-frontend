@@ -4,17 +4,44 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArchiveDialog, DataTable, DateText, ErrorPanel, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
-import { Button, Callout, KeyValueList, MoneyInput, PartyChip, Skeleton, useToast } from "@/components/ui";
-import { useArchiveVendorBill, useUpdateVendorBill, useVendorBill, useVendorBills, useVendors, type VendorBill, type VendorBillStatus } from "@/lib/api/payments";
+import { Button, Callout, KeyValueList, MoneyInput, PartyChip, Segmented, Skeleton, useToast } from "@/components/ui";
+import { useArchiveVendorBill, useUpdateVendorBill, useVendorBill, useVendorBills, useVendors, type VendorBill, type VendorBillCategory, type VendorBillStatus } from "@/lib/api/payments";
 import * as D from "@/lib/api/payments/decimal";
+import { getApiMode } from "@/lib/api/core/config";
+import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Drawer, Amount, MoneyTabs, StatusPill, inValues, useMoneyAccess, useMoneyT, useSetParams, useUrlFlag, useFittedColumns } from "../shared";
+import { SupplierBillsScreen } from "./supplier-bills-screen";
 import { BILL_CATEGORIES, VendorBillDialog } from "./vendor-bill-dialog";
 
+// The real backend has no "disputed" bill status: the status and its quick filter exist in mock mode only.
 const STATUSES: VendorBillStatus[] = ["unpaid", "partly_paid", "paid", "disputed"];
 const tone = (s: VendorBillStatus) => (s === "paid" ? "ok" : s === "disputed" ? "block" : s === "partly_paid" ? "warn" : "neutral");
 
+/** CST-01 hosts two segments: supplier bills against purchase orders (real API) and shipment costs (mock, E09). */
 export function CostsScreen() {
+  const t = useMoneyT();
+  const [segment] = useUrlFlag("segment");
+  const setParams = useSetParams();
+  const active = segment === "supplier" ? "supplier" : "shipment";
+  const meta = (
+    <div className="flex flex-col items-start gap-3">
+      <MoneyTabs />
+      <Segmented
+        label={t("supplierBills.segmentLabel")}
+        value={active}
+        onChange={(k) => setParams({ segment: k === "supplier" ? "supplier" : null, id: null, new: null, po: null })}
+        items={[
+          { key: "supplier", label: t("supplierBills.segmentSupplier") },
+          { key: "shipment", label: t("supplierBills.segmentShipment") },
+        ]}
+      />
+    </div>
+  );
+  return active === "supplier" ? <SupplierBillsScreen meta={meta} /> : <ShipmentCosts meta={meta} />;
+}
+
+function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
   const t = useMoneyT();
   const { canWrite } = useMoneyAccess();
   const vendors = useVendors();
@@ -23,24 +50,27 @@ export function CostsScreen() {
   const setParams = useSetParams();
   const [editing, setEditing] = useState<VendorBill | null>(null);
 
+  const hasDisputed = getApiMode() !== "http";
   const fields = useMemo<FilterField<VendorBill>[]>(
     () => [
-      { id: "status", label: t("costs.statusLabel"), type: "enum", options: STATUSES.map((s) => ({ value: s, label: t(`costs.status.${s}`) })), value: (r) => r.status },
+      { id: "status", label: t("costs.statusLabel"), type: "enum", options: STATUSES.filter((s) => !hasDisputed || s !== "disputed").map((s) => ({ value: s, label: t(`costs.status.${s}`) })), value: (r) => r.status },
       { id: "vendor", label: t("costs.vendor"), type: "ref", param: "vendor_id", options: (vendors.data ?? []).map((v) => ({ value: v.id, label: v.name })), value: (r) => r.vendor_id },
-      { id: "category", label: t("costs.category.label"), type: "enum", options: BILL_CATEGORIES.map((c) => ({ value: c, label: t(`costs.category.${c}`) })), value: (r) => r.lines.map((l) => l.category) },
+      { id: "category", label: t("costs.category.label"), type: "enum", options: BILL_CATEGORIES.map((c) => ({ value: c, label: t(`costs.category.${c}`) })), value: (r) => (r.lines.length ? r.lines.map((l) => l.category) : r.listed_category ? [r.listed_category] : []), operators: ["in"] },
       { id: "due_date", label: t("costs.dueDate"), type: "date", value: (r) => r.due_date },
     ],
-    [t, vendors.data],
+    [t, vendors.data, hasDisputed],
   );
   const quick = useMemo<QuickFilter[]>(
     () => [
       { id: "unpaid", label: t("costs.quick.unpaid"), clauses: [{ field: "status", op: "in", values: ["unpaid", "partly_paid"] }] },
-      { id: "disputed", label: t("costs.status.disputed"), clauses: [{ field: "status", op: "in", values: ["disputed"] }] },
+      ...(hasDisputed ? [{ id: "disputed", label: t("costs.status.disputed"), clauses: [{ field: "status" as const, op: "in" as const, values: ["disputed"] }] }] : []),
     ],
-    [t],
+    [t, hasDisputed],
   );
   const list = useListState<VendorBill>({ page: "vendor-bills", fields, quickFilters: quick, defaults: { sort: [{ id: "bill_date", desc: true }] } });
-  const bills = useVendorBills({ status: inValues(list.clauses, "status") as VendorBillStatus[] | undefined, vendor_id: inValues(list.clauses, "vendor")?.[0], include_archived: list.archived, limit: 100 });
+  // The backend filters by one cost category at a time.
+  const category = inValues(list.clauses, "category")?.[0] as VendorBillCategory | undefined;
+  const bills = useVendorBills({ status: inValues(list.clauses, "status") as VendorBillStatus[] | undefined, vendor_id: inValues(list.clauses, "vendor")?.[0], category, include_archived: list.archived, limit: 100 });
   const rows = useMemo(() => list.apply(bills.items, { search: (r) => [r.bill_no, r.vendor_name, ...r.allocations.map((a) => a.shipment_ref)].join(" ") }), [list, bills.items]);
 
   const columns = useMemo<TableColumn<VendorBill>[]>(
@@ -57,7 +87,12 @@ export function CostsScreen() {
         width: 150,
         header: t("costs.shipments"),
         value: (r) => r.allocations.map((a) => a.shipment_ref).join(", "),
-        cell: (r) => (r.allocations.length ? <span className="mono block truncate text-[12px] text-ink-3">{r.allocations.map((a) => a.shipment_ref).join(", ")}</span> : <span className="text-warn-ink text-[12.5px]">{t("costs.notAllocated")}</span>),
+        cell: (r) => {
+          // A list row has no allocation lines: judge from the amount allocated to shipments.
+          if (r.allocations.length) return <span className="mono block truncate text-[12px] text-ink-3">{r.allocations.map((a) => a.shipment_ref).join(", ")}</span>;
+          if (D.isPositive(r.allocated_amount)) return <span className="text-[12.5px] text-ink-3">{t("costs.allocatedOf", { allocated: formatMoney({ amount: r.allocated_amount, currency: r.currency }, { display: "code" }), total: formatMoney({ amount: r.total, currency: r.currency }, { display: "code" }) })}</span>;
+          return <span className="text-warn-ink text-[12.5px]">{t("costs.notAllocated")}</span>;
+        },
         card: "hidden",
       },
       { id: "status", width: 130, header: t("costs.statusLabel"), kind: "status", value: (r) => r.status, cell: (r) => <StatusPill tone={tone(r.status)}>{t(`costs.status.${r.status}`)}</StatusPill>, card: "badge" },
@@ -73,7 +108,7 @@ export function CostsScreen() {
         screen="CST-01"
         title={t("costs.title")}
         noun={t("costs.noun")}
-        meta={<MoneyTabs />}
+        meta={meta}
         count={rows.length}
         primaryAction={canWrite ? { label: t("costs.new"), onClick: () => setParams({ new: "1" }), shortcut: "C" } : null}
         sortOptions={[

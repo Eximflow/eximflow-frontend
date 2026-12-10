@@ -9,7 +9,7 @@ import { useCompleteSteps, useOnboarding, useSetChecklistDismissed, useSkipStep 
 import { resetMockOnboardingToNew } from "@/lib/api/onboarding/mock";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
 import { getApiMode } from "@/lib/api/core/config";
-import { useT } from "@/lib/i18n";
+import { usePreloadNamespaces, useT } from "@/lib/i18n";
 import { FocusBar } from "@/components/shell/focus-shell";
 import { ErrorPanel, FormSkeleton } from "@/components/patterns";
 import { Button, Callout } from "@/components/ui";
@@ -27,8 +27,21 @@ export function useOnbT() {
   return { t, tx: t as unknown as Tx };
 }
 
+const STEP_NAMESPACES = ["onboarding", "settings"] as const;
+
+/**
+ * useOnbT for the wizard and its steps: their validation (lib/api/onboarding/logic.ts → tSetup) reads the `settings`
+ * catalogue, so they load it with `onboarding`, in parallel (#133). The home checklist uses plain useOnbT.
+ */
+export function useOnbStepT() {
+  usePreloadNamespaces(STEP_NAMESPACES);
+  const out = useOnbT();
+  useT("settings");
+  return out;
+}
+
 export function OnboardingScreen() {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const params = useSearchParams();
   const router = useRouter();
   const client = useQueryClient();

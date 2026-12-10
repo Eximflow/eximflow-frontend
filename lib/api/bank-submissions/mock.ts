@@ -6,7 +6,7 @@
  * open; discrepancies recorded only once the documents are with the bank; edits locked after submission.
  * Nothing here moves money or talks to a bank: people record what the bank did.
  *
- * Bank facilities (BNK-05) aren't in the contract yet; the mock keeps their limits and drawdowns.
+ * Bank facilities (BNK-05): the mock keeps their limits and drawdowns and answers the `/bank-facilities` operations.
  */
 import { mockPage } from "@/lib/api/core/mock";
 import { defineMockOp } from "@/lib/api/core/ops";
@@ -35,6 +35,7 @@ import {
 import type {
   BankDiscrepancy,
   BankFacility,
+  FacilityKind,
   BankSubmission,
   BankSubmissionCreateInput,
   BankSubmissionStatus,
@@ -166,11 +167,23 @@ export function readSubmission(rec: SubmissionRecord): BankSubmission {
   };
 }
 
+/** The demo workspace is an India one: its pack names the two pre-shipment kinds locally; the rest read generically. */
+const KIND_LABELS: Record<FacilityKind, string> = {
+  pre_shipment: "Packing credit",
+  pre_shipment_fc: "PCFC",
+  bill_discounting: "Bill discounting",
+  bill_negotiation: "Bill negotiation",
+  overdraft: "Overdraft",
+  import_loan: "Import loan",
+  trade_loan: "Trade loan",
+};
+
 function readFacility(f: FacilityRecord): BankFacility {
   const today = todayIso();
   const figures = facilityFigures(f, f.drawdowns);
   return {
     ...f,
+    kind_label: KIND_LABELS[f.kind],
     bank_name: partyById(f.bank_id)?.name ?? null,
     drawn_amount: figures.drawn,
     available_amount: figures.available,
@@ -394,7 +407,7 @@ function updateDiscrepancy(id: string, discrepancyId: string, body: DiscrepancyU
 }
 
 /* ------------------------------------------------------------------ */
-/* facilities (MOCK: not in openapi.json)                              */
+/* facilities                                                          */
 /* ------------------------------------------------------------------ */
 
 function requireFacility(id: string): FacilityRecord {
@@ -453,7 +466,7 @@ export const bankSubmissionsMock: BankSubmissionsApi = {
     run(() => {
       requirePermission("finance:write");
       checkParties(body.bank_id, null);
-      if (!gt(body.limit_amount, 0)) unprocessable("The limit must be more than zero.", "amount_positive");
+      if (!gt(String(body.limit_amount), 0)) unprocessable("The limit must be more than zero.", "amount_positive");
       const now = nowIso();
       const f: FacilityRecord = {
         id: newId("fac"),
@@ -461,9 +474,9 @@ export const bankSubmissionsMock: BankSubmissionsApi = {
         kind: body.kind,
         name: body.name,
         currency: body.currency,
-        limit_amount: money(body.limit_amount, body.currency),
+        limit_amount: money(String(body.limit_amount), body.currency),
         tenor_days: body.tenor_days ?? null,
-        interest_rate_pct: body.interest_rate_pct ?? null,
+        interest_rate_pct: body.interest_rate_pct == null ? null : String(body.interest_rate_pct),
         sanctioned_on: body.sanctioned_on ?? null,
         review_on: body.review_on ?? null,
         notes: body.notes ?? null,
@@ -484,11 +497,25 @@ export const bankSubmissionsMock: BankSubmissionsApi = {
       ensureVersion(version, f.version);
       if (f.archived_at) conflict("This record is archived. Restore it to change it.", "subject_archived");
       if (body.bank_id) checkParties(body.bank_id, null);
-      if (body.limit_amount !== undefined) {
+      const { limit_amount, interest_rate_pct, name, currency, ...rest } = body;
+      if (limit_amount != null) {
         const drawn = facilityFigures(f, f.drawdowns).drawn;
-        if (gt(drawn, body.limit_amount)) conflict(`The limit can't be below what is drawn (${drawn} ${f.currency}).`, "limit_below_drawn", { drawn });
+        if (gt(drawn, String(limit_amount))) conflict(`The limit can't be below what is drawn (${drawn} ${f.currency}).`, "limit_below_drawn", { drawn });
+        f.limit_amount = money(String(limit_amount), f.currency);
       }
-      Object.assign(f, body, { version: f.version + 1, updated_at: nowIso() });
+      if (interest_rate_pct !== undefined) f.interest_rate_pct = interest_rate_pct === null ? null : String(interest_rate_pct);
+      if (name != null) f.name = name;
+      if (currency != null && currency !== f.currency) {
+        if (f.drawdowns.length) unprocessable("The currency can't change once a drawdown exists.", "currency_locked");
+        f.currency = currency;
+      }
+      if (rest.bank_id) f.bank_id = rest.bank_id;
+      if (rest.tenor_days !== undefined) f.tenor_days = rest.tenor_days;
+      if (rest.notes !== undefined) f.notes = rest.notes;
+      if (rest.review_on !== undefined) f.review_on = rest.review_on;
+      if (rest.sanctioned_on !== undefined) f.sanctioned_on = rest.sanctioned_on;
+      f.version += 1;
+      f.updated_at = nowIso();
       emitFacility(f, "updated");
       return readFacility(f);
     }),
@@ -499,9 +526,7 @@ export const bankSubmissionsMock: BankSubmissionsApi = {
       ensureVersion(version, f.version);
       const open = f.drawdowns.filter((d) => !d.repaid_on);
       if (open.length) {
-        conflict("Drawdowns are still outstanding on this facility; repay them first.", "has_dependents", {
-          dependents: [{ subject_type: "bank_facility_drawdown", label: "Outstanding drawdowns", count: open.length, refs: open.map((d) => d.reference ?? d.id).slice(0, 5) }],
-        });
+        conflict("Drawdowns are still outstanding on this facility; repay them first.", "facility_has_outstanding", { outstanding: open.length });
       }
       f.archived_at = nowIso();
       f.version += 1;
@@ -511,15 +536,16 @@ export const bankSubmissionsMock: BankSubmissionsApi = {
     run(() => {
       requirePermission("finance:write");
       const f = requireFacility(facilityId);
-      const code = drawdownRefusal(f, f.drawdowns, body);
+      const code = drawdownRefusal(f, f.drawdowns, { ...body, amount: String(body.amount) });
       if (code === "facility_archived") conflict("This record is archived. Restore it to change it.", "subject_archived");
       if (code === "amount_positive") unprocessable("The amount must be more than zero.", code);
-      if (code === "limit_exceeded") conflict(`Only ${facilityFigures(f, f.drawdowns).available} ${f.currency} is available on this facility.`, code);
-      if (code === "due_before_drawn") unprocessable("The due date can't be before the drawdown.", code);
+      if (body.currency && body.currency !== f.currency) unprocessable(`This facility is in ${f.currency}.`, "drawdown_currency_mismatch");
+      if (code === "limit_exceeded" && !body.allow_excess) unprocessable(`Only ${facilityFigures(f, f.drawdowns).available} ${f.currency} is available on this facility.`, "facility_limit_exceeded");
+      if (body.due_on && body.due_on < body.drawn_on) unprocessable("The due date can't be before the drawdown.", "due_before_drawn");
       f.drawdowns.push({
         id: newId("dd"),
         facility_id: f.id,
-        amount: money(body.amount, f.currency),
+        amount: money(String(body.amount), f.currency),
         currency: f.currency,
         drawn_on: body.drawn_on,
         due_on: body.due_on ?? (f.tenor_days ? addDaysIso(body.drawn_on, f.tenor_days) : null),
@@ -561,5 +587,14 @@ export function registerBankSubmissionMockOps(): void {
   defineMockOp("accept_bank_submission", ({ path, body, ifMatch }) => bankSubmissionsMock.accept(path!.bank_submission_id, body!, requireIfMatch(ifMatch)));
   defineMockOp("add_bank_discrepancy", ({ path, body }) => bankSubmissionsMock.addDiscrepancy(path!.bank_submission_id, body!));
   defineMockOp("update_bank_discrepancy", ({ path, body, ifMatch }) => bankSubmissionsMock.updateDiscrepancy(path!.bank_submission_id, path!.discrepancy_id, body!, requireIfMatch(ifMatch)));
+  defineMockOp("list_bank_facilities", ({ query }) => bankSubmissionsMock.facilities(query ?? {}));
+  defineMockOp("get_bank_facility", ({ path }) => bankSubmissionsMock.facility(path!.facility_id));
+  defineMockOp("create_bank_facility", ({ body }) => bankSubmissionsMock.createFacility(body!));
+  defineMockOp("update_bank_facility", ({ path, body, ifMatch }) => bankSubmissionsMock.updateFacility(path!.facility_id, body!, requireIfMatch(ifMatch)));
+  defineMockOp("archive_bank_facility", async ({ path, ifMatch }) => {
+    await bankSubmissionsMock.archiveFacility(path!.facility_id, requireIfMatch(ifMatch));
+    return undefined;
+  });
+  defineMockOp("add_facility_drawdown", ({ path, body }) => bankSubmissionsMock.addDrawdown(path!.facility_id, body!));
+  defineMockOp("repay_facility_drawdown", ({ path, body }) => bankSubmissionsMock.repayDrawdown(path!.facility_id, path!.drawdown_id, body!));
 }
-
