@@ -21,7 +21,7 @@ import { apply as applyOverrides, carried, changes as overrideChanges, diff as d
 import { applyUpdate, isOverdue, refusedFields, settled, statusFromDocument, validateCreate, validateWaive } from "../logic/requirements";
 import { notFinal, renumber, validateItems } from "../logic/sets";
 import { composeSubject, FIELD_GROUP_ORDER } from "../logic/status";
-import { applyDefault, availableLanguages, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
+import { TemplateError, applyDefault, availableLanguages, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
 import { mimeOf, validateFile, validateUploadMeta, UPLOAD_MAX_BYTES, UPLOAD_MIME_TYPES } from "../logic/upload";
 import type {
   ApprovalRead,
@@ -1715,7 +1715,14 @@ export function previewTemplate(body: TemplatePreviewRequest): string {
   checkSource(body.document_type_code, body.source, body.letterhead_lines ?? []);
   const ctx = sampleContext(body.document_type_code, SHIPMENTS[0]);
   (ctx.master as Record<string, Json>).letterhead_lines = body.letterhead_lines ?? [];
-  return documentHtml(body.source, ctx, { draft: true });
+  try {
+    return documentHtml(body.source, ctx, { draft: true });
+  } catch (e) {
+    // Valid Jinja the mock's small renderer cannot run (extends, macros, filters…): the real preview renders it, so
+    // the mock shows a placeholder instead of an error the backend would not give.
+    if (!(e instanceof TemplateError)) throw e;
+    return `<!doctype html><html><body><p style="font:13px system-ui;color:#55554f;padding:32px">Preview of this template needs the live service.</p></body></html>`;
+  }
 }
 
 export const getBrand = () => structuredClone(state.brand);
