@@ -5,11 +5,10 @@
  * document), `PATCH/DELETE /file-links/{id}` (relabel, remove — the document itself stays).
  */
 import { useQuery } from "@tanstack/react-query";
-import { DAY, HOUR, apiUrl, defineMockOp, fromNow, getApiMode, hasMockOp, mockError, mockPage, mockResponse } from "@/lib/api/core";
+import { DAY, HOUR, defineMockOp, fromNow, getApiMode, hasMockOp, mockError, mockPage, mockResponse } from "@/lib/api/core";
 import { useInfiniteOp, useOpMutation } from "@/lib/api/core/hooks";
 import type { Subject } from "@/lib/api/core/keys";
-import type { Schema } from "@/lib/api/core/typed";
-import { getAccessToken } from "@/lib/auth/token";
+import { api, type Schema } from "@/lib/api/core/typed";
 import { demoPerson } from "@/lib/auth/demo-person";
 
 export type FileItem = Schema<"FileRead">;
@@ -159,16 +158,40 @@ export function uploadForm(subject: Subject, f: File, label?: string): FormData 
   return form;
 }
 
+export type FileSignedUrl = Schema<"SignedUrlRead">;
+
 /**
- * A URL the browser can show for a file (images, PDFs). In http mode the download needs the bearer token, so the
- * file is fetched and shown from an object URL.
+ * `GET /documents/{id}/download` answers a JSON `SignedUrlRead` (a short-lived, pre-signed link), not the bytes.
+ * The mock answers the same shape: the object URL of a file uploaded in this tab, or `about:blank` for seeded files.
+ */
+export async function fileSignedUrl(item: FileItem): Promise<FileSignedUrl> {
+  if (getApiMode() === "mock") {
+    return { url: blobs.get(item.document_id + ":" + item.version) ?? "about:blank", expires_at: new Date(Date.now() + 15 * 60_000).toISOString() };
+  }
+  return api.get("/documents/{document_id}/download", { path: { document_id: item.document_id } });
+}
+
+/**
+ * A URL the browser can show or save for a file (images, PDFs, downloads). The backend hands out a signed link, so
+ * the file is read from that link (no bearer token: the signature is the credential) and shown from an object URL.
+ * If the storage host refuses a cross-origin read, the signed link itself is returned.
  */
 export async function fileObjectUrl(item: FileItem): Promise<string | null> {
-  if (getApiMode() === "mock") return blobs.get(item.document_id + ":" + item.version) ?? null;
-  const token = await getAccessToken();
-  const res = await fetch(apiUrl(`/documents/${encodeURIComponent(item.document_id)}/download`), { headers: token ? { Authorization: `Bearer ${token}` } : {} });
-  if (!res.ok) return null;
-  return URL.createObjectURL(await res.blob());
+  let signed: FileSignedUrl;
+  try {
+    signed = await fileSignedUrl(item);
+  } catch {
+    return null;
+  }
+  if (!signed.url || signed.url === "about:blank") return null;
+  if (signed.url.startsWith("blob:")) return signed.url;
+  try {
+    const res = await fetch(signed.url);
+    if (!res.ok) return null;
+    return URL.createObjectURL(await res.blob());
+  } catch {
+    return signed.url;
+  }
 }
 
 export function useFilePreview(item: FileItem | null) {
