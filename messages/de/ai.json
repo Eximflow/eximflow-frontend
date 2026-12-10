@@ -490,6 +490,21 @@
       "rejected": "Abgelehnt",
       "done": "Erledigt",
       "dismiss": "Ausblenden"
+    },
+    "reportWrong": {
+      "action": "Das war falsch",
+      "title": "Als falsch melden",
+      "whatWasWrong": "Was war falsch?",
+      "required": "Wählen Sie aus, was falsch war.",
+      "noteLabel": "Möchten Sie uns noch etwas mitteilen? (optional)",
+      "noteHint": "Ihre Notiz geht an die Personen, die diese Automatisierung abstimmen.",
+      "noteTooLong": "Bitte höchstens 2.000 Zeichen.",
+      "confirm": "Als falsch melden",
+      "criticalTitle": "Die Automatisierung fragt dadurch künftig immer nach",
+      "criticalBody": "Ein falscher Empfänger, Datensatz, Sachverhalt oder eine falsche Sprache ist ein schwerer Fehler. Ähnliche Aktionen fragen daher zuerst eine Person, bis jemand die Stufe wieder erhöht.",
+      "demotedToast": "{automation}: „{action}“ fragt vor dem Senden jetzt immer nach",
+      "reported": "Danke, als falsch gemeldet.",
+      "demotedToastTo": "{automation}: „{action}“ an {recipient} fragt vor dem Senden jetzt immer nach"
     }
   },
   "runs": {
@@ -683,7 +698,13 @@
     "notCompared": "Noch nicht verglichen. Die KI beobachtet bis {when}.",
     "score": "Bewertung",
     "scoreSame": "Gleich",
-    "scoreDifferent": "Verschieden"
+    "scoreDifferent": "Verschieden",
+    "reviewNote": "Prüfnotiz",
+    "reviewNoteHint": "Warum es so ausgefallen ist, zum Beispiel weil die Person recht hatte.",
+    "reviewNoteRequired": "Schreiben Sie eine kurze Notiz.",
+    "reviewSave": "Prüfung speichern",
+    "reviewCancel": "Abbrechen",
+    "reviewedOnly": "Nur geprüfte"
   },
   "autonomy": {
     "title": "Selbstständigkeit",
@@ -700,7 +721,8 @@
       "lower_bound": "Untergrenze {value} (braucht {need})",
       "critical": "{value, plural, =0 {Keine kritischen Fehler} one {# kritischer Fehler} other {# kritische Fehler}}",
       "golden": "Goldener Satz {value} (braucht {need})",
-      "none": "Kann nicht selbstständig laufen: keine Schranke dafür"
+      "none": "Kann nicht selbstständig laufen: keine Schranke dafür",
+      "alwaysAsks": "Fragt immer nach: Diese Aktion läuft nie von selbst"
     },
     "refusals": {
       "never_automatic": "Dies braucht immer die Freigabe einer Person.",
@@ -746,7 +768,25 @@
       },
       "save": "Grenzen speichern",
       "saved": "Grenzen gespeichert.",
-      "conflict": "Jemand hat diese Grenzen geändert, nachdem Sie sie geöffnet hatten. Die neuesten Werte werden angezeigt; nehmen Sie Ihre Änderung erneut vor."
+      "conflict": "Jemand hat diese Grenzen geändert, nachdem Sie sie geöffnet hatten. Die neuesten Werte werden angezeigt; nehmen Sie Ihre Änderung erneut vor.",
+      "budgetError": "Ein Betrag von 0,50 bis 100,00.",
+      "reload": "Neu laden"
+    },
+    "demotedReasons": {
+      "critical_error": "Nach einem gemeldeten Fehler herabgestuft",
+      "scan_blocked": "Die Sicherheitsprüfung hat eine Nachricht gestoppt",
+      "gate_reset": "Zurückgesetzt, als die Sicherheitsprüfungen starteten"
+    },
+    "missing": {
+      "samples": "{count, plural, one {Noch # Stichprobe nötig} other {Noch # Stichproben nötig}}",
+      "lower_bound": "Untere Genauigkeitsgrenze {actual} % < {need} %",
+      "critical_errors": "{count, plural, one {# kritischer Fehler unter den letzten Einträgen} other {# kritische Fehler unter den letzten Einträgen}}",
+      "golden_not_run": "Goldener Satz noch nicht ausgeführt (braucht {need} %)",
+      "golden": "Goldener Satz {actual} % < {need} %",
+      "max_auto_per_day": "Tageslimit {actual} liegt über den erlaubten {need}",
+      "no_gate": "Für diese Aktion gibt es keinen Schwellenwert",
+      "level_after_ask_if_unsure": "Diese Stufe lässt sich erst setzen, wenn „Bei Unsicherheit fragen“ erreicht ist",
+      "level_above": "Diese Stufe liegt über dem, was der Schwellenwert erlaubt"
     }
   },
   "memory": {
