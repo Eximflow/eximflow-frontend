@@ -1,0 +1,139 @@
+{
+  "console": {
+    "title": "EximFlow platform",
+    "metaTitle": "Platform console",
+    "nav": {
+      "label": "Platform console",
+      "insights": "Insights",
+      "credits": "Credits",
+      "signups": "Sign-ups",
+      "workspaces": "Workspaces"
+    },
+    "role": {
+      "operator": "Operator",
+      "reviewer": "Reviewer"
+    },
+    "openApp": "Open the app"
+  },
+  "gate": {
+    "checking": "Checking your access…",
+    "stepUp": {
+      "title": "Confirm it's you",
+      "body": "The platform console needs a recent check of your second factor.",
+      "confirm": "Confirm with your second factor",
+      "fallback": "Sign out and sign in again with your second factor.",
+      "signOut": "Sign out and sign in again"
+    },
+    "error": {
+      "title": "Can't open the platform console",
+      "retry": "Try again"
+    }
+  },
+  "insights": {
+    "title": "Insights",
+    "intro": "Activity, adoption, AI usage and credits of every workspace. Counts and amounts only.",
+    "asOf": "As of {time}",
+    "notComputed": "Not computed yet",
+    "refresh": "Refresh now",
+    "refreshed": "Refreshing: figures update in a few minutes.",
+    "refreshFailed": "Couldn't start the refresh.",
+    "range": {
+      "label": "Date range",
+      "d7": "7 days",
+      "d30": "30 days",
+      "d90": "90 days",
+      "custom": "Custom",
+      "customLabel": "Custom range",
+      "days": "{from} – {to}, UTC days"
+    },
+    "totals": {
+      "label": "Totals",
+      "workspaces": "Workspaces",
+      "active7d": "Active in 7 days",
+      "signups": "Sign-ups in range",
+      "signupsByWeek": "Sign-ups by week",
+      "creditsUsed": "Credits used",
+      "aiCost": "AI cost (internal)"
+    },
+    "alerts": {
+      "label": "Filter by alert",
+      "all": "All",
+      "near_zero": "Near zero",
+      "exhausted": "Exhausted",
+      "inactive_7d": "Inactive 7 days",
+      "stalled_onboarding": "Stalled onboarding"
+    },
+    "table": {
+      "label": "Workspaces",
+      "workspace": "Workspace",
+      "created": "Created",
+      "members": "Members",
+      "membersValue": "{active}/{total} active",
+      "lastActive": "Last active",
+      "never": "Never",
+      "funnel": "Funnel",
+      "funnelValue": "{n} of 6",
+      "credits": "Credits",
+      "used": "Used in range",
+      "cost": "AI cost in range",
+      "alerts": "Alerts",
+      "noAlerts": "None",
+      "sortBy": "Sort by {column}",
+      "open": "Open insights for {name}"
+    },
+    "credit": {
+      "balance": "{amount} credits",
+      "state": {
+        "not_metered": "Not metered",
+        "ok": "In credit",
+        "low": "Running low",
+        "exhausted": "Used up"
+      }
+    },
+    "empty": "No insights yet: they are computed every night.",
+    "emptyFilter": "No workspaces have this alert.",
+    "error": "Couldn't load insights."
+  },
+  "workspace": {
+    "back": "All workspaces",
+    "plan": "Plan: {plan}",
+    "noPlan": "No plan",
+    "created": "Created {date}",
+    "funnel": "Adoption funnel",
+    "notYet": "Not yet",
+    "step": {
+      "created": "Workspace created",
+      "first_party": "First party added",
+      "first_shipment": "First shipment",
+      "first_document_issued": "First document issued",
+      "first_ai_use": "First AI use",
+      "first_approval": "First approval"
+    },
+    "daily": "Daily activity",
+    "activity": "Active members and AI events per day",
+    "creditsPerDay": "Credits used per day",
+    "activeMembers": "Active members",
+    "aiEvents": "AI events",
+    "creditsUsed": "Credits used",
+    "meters": "Meters this month",
+    "meter": "Meter",
+    "quantity": "Quantity",
+    "credits": "Credits",
+    "cost": "Cost",
+    "total": "Total this month",
+    "noMeters": "No AI usage this month.",
+    "notFound": "This workspace doesn't exist or was removed.",
+    "error": "Couldn't load this workspace's insights.",
+    "meterName": {
+      "document_pages_read": "Document pages read",
+      "messages_analysed": "Messages sorted",
+      "ai_drafts": "Drafts",
+      "autonomous_actions": "Actions done for you",
+      "assistant_questions": "Questions to Purser",
+      "voice_minutes": "Voice minutes",
+      "ai_managed_records": "Records AI looked after",
+      "external_agent_calls": "Calls from connected systems",
+      "tracked_containers": "Tracked containers"
+    }
+  }
+}

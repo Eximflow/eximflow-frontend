@@ -1,0 +1,139 @@
+{
+  "console": {
+    "title": "Plataforma EximFlow",
+    "metaTitle": "Consola de la plataforma",
+    "nav": {
+      "label": "Consola de la plataforma",
+      "insights": "Indicadores",
+      "credits": "Créditos",
+      "signups": "Altas",
+      "workspaces": "Espacios de trabajo"
+    },
+    "role": {
+      "operator": "Operador",
+      "reviewer": "Revisor"
+    },
+    "openApp": "Abrir la aplicación"
+  },
+  "gate": {
+    "checking": "Comprobando tu acceso…",
+    "stepUp": {
+      "title": "Confirma que eres tú",
+      "body": "La consola de la plataforma necesita una verificación reciente de tu segundo factor.",
+      "confirm": "Confirmar con tu segundo factor",
+      "fallback": "Cierra sesión y vuelve a iniciarla con tu segundo factor.",
+      "signOut": "Cerrar sesión y volver a entrar"
+    },
+    "error": {
+      "title": "No se puede abrir la consola de la plataforma",
+      "retry": "Reintentar"
+    }
+  },
+  "insights": {
+    "title": "Indicadores",
+    "intro": "Actividad, adopción, uso de IA y créditos de cada espacio de trabajo. Solo recuentos e importes.",
+    "asOf": "Datos de {time}",
+    "notComputed": "Aún sin calcular",
+    "refresh": "Actualizar ahora",
+    "refreshed": "Actualizando: las cifras cambiarán en unos minutos.",
+    "refreshFailed": "No se pudo iniciar la actualización.",
+    "range": {
+      "label": "Periodo",
+      "d7": "7 días",
+      "d30": "30 días",
+      "d90": "90 días",
+      "custom": "Personalizado",
+      "customLabel": "Periodo personalizado",
+      "days": "{from} – {to}, días UTC"
+    },
+    "totals": {
+      "label": "Totales",
+      "workspaces": "Espacios de trabajo",
+      "active7d": "Activos en 7 días",
+      "signups": "Altas en el periodo",
+      "signupsByWeek": "Altas por semana",
+      "creditsUsed": "Créditos usados",
+      "aiCost": "Coste de IA (interno)"
+    },
+    "alerts": {
+      "label": "Filtrar por alerta",
+      "all": "Todas",
+      "near_zero": "Casi a cero",
+      "exhausted": "Agotado",
+      "inactive_7d": "Inactivo 7 días",
+      "stalled_onboarding": "Puesta en marcha detenida"
+    },
+    "table": {
+      "label": "Espacios de trabajo",
+      "workspace": "Espacio de trabajo",
+      "created": "Creado",
+      "members": "Miembros",
+      "membersValue": "{active}/{total} activos",
+      "lastActive": "Última actividad",
+      "never": "Nunca",
+      "funnel": "Embudo",
+      "funnelValue": "{n} de 6",
+      "credits": "Créditos",
+      "used": "Usados en el periodo",
+      "cost": "Coste de IA en el periodo",
+      "alerts": "Alertas",
+      "noAlerts": "Ninguna",
+      "sortBy": "Ordenar por {column}",
+      "open": "Abrir indicadores de {name}"
+    },
+    "credit": {
+      "balance": "{amount} créditos",
+      "state": {
+        "not_metered": "Sin medición",
+        "ok": "Con saldo",
+        "low": "Saldo bajo",
+        "exhausted": "Agotado"
+      }
+    },
+    "empty": "Aún no hay indicadores: se calculan cada noche.",
+    "emptyFilter": "Ningún espacio de trabajo tiene esta alerta.",
+    "error": "No se pudieron cargar los indicadores."
+  },
+  "workspace": {
+    "back": "Todos los espacios de trabajo",
+    "plan": "Plan: {plan}",
+    "noPlan": "Sin plan",
+    "created": "Creado el {date}",
+    "funnel": "Embudo de adopción",
+    "notYet": "Aún no",
+    "step": {
+      "created": "Espacio de trabajo creado",
+      "first_party": "Primera contraparte añadida",
+      "first_shipment": "Primer envío",
+      "first_document_issued": "Primer documento emitido",
+      "first_ai_use": "Primer uso de IA",
+      "first_approval": "Primera aprobación"
+    },
+    "daily": "Actividad diaria",
+    "activity": "Miembros activos y eventos de IA por día",
+    "creditsPerDay": "Créditos usados por día",
+    "activeMembers": "Miembros activos",
+    "aiEvents": "Eventos de IA",
+    "creditsUsed": "Créditos usados",
+    "meters": "Medidores este mes",
+    "meter": "Medidor",
+    "quantity": "Cantidad",
+    "credits": "Créditos",
+    "cost": "Coste",
+    "total": "Total este mes",
+    "noMeters": "Sin uso de IA este mes.",
+    "notFound": "Este espacio de trabajo no existe o se eliminó.",
+    "error": "No se pudieron cargar los indicadores de este espacio de trabajo.",
+    "meterName": {
+      "document_pages_read": "Páginas de documentos leídas",
+      "messages_analysed": "Mensajes clasificados",
+      "ai_drafts": "Borradores",
+      "autonomous_actions": "Acciones hechas por ti",
+      "assistant_questions": "Preguntas a Purser",
+      "voice_minutes": "Minutos de voz",
+      "ai_managed_records": "Registros atendidos por la IA",
+      "external_agent_calls": "Llamadas de sistemas conectados",
+      "tracked_containers": "Contenedores con seguimiento"
+    }
+  }
+}
