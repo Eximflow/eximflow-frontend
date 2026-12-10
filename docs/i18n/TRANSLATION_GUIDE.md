@@ -137,3 +137,12 @@ A term the authority defines precisely (e.g. HK's "Trade Declaration", Japan's �
 | party | Any company or person EximFlow records (buyer, supplier, bank, broker…) | | | | | | | | | | | Geschäftspartner (unverified) |
 | task | A piece of work assigned to a person, with a due date | | | | | | | | | | | Aufgabe (unverified) |
 | AI | The software's assistance; never "agent" (§2) | | | | | | | | | | | KI (unverified) |
+| lot | A quantity of stock received or made together, with its own number; batch is the producer's own term | | | | | | | | | | | Los (unverified) |
+| quality control (QC) | The inspection that releases or holds a lot; code QC stays | | | | | | | | | | | Qualitätskontrolle (QK) (unverified) |
+| discrepancy | A difference the bank finds between documents and the letter of credit | | | | | | | | | | | Abweichung (unverified) |
+| bill of exchange (draft) | The payment order drawn under a letter of credit or collection; code DRAFT stays | | | | | | | | | | | Wechsel (Tratte) (unverified) |
+| forward contract | A bank deal fixing a currency rate for a future date | | | | | | | | | | | Devisentermingeschäft (unverified) |
+| bank facility | A credit limit a bank sanctions against exports (packing credit, PCFC, bill discounting) | | | | | | | | | | | Bankkreditlinie (unverified) |
+| realisation certificate | The issuer's certificate that export proceeds were realised | | | | | | | | | | | Realisierungsbescheinigung (unverified) |
+| incentive claim | A claim for an export incentive programme on a shipment | | | | | | | | | | | Förderungsantrag (unverified) |
+| time bar | The last date by which a claim may be lodged or notified | | | | | | | | | | | Ausschlussfrist (unverified) |
