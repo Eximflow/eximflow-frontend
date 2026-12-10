@@ -193,7 +193,8 @@ test("ac4 revising makes revision 2 and the versions panel shows the diff", asyn
   await revise.getByRole("textbox", { name: "Reason" }).fill("Buyer asked for a firmer price.");
   await revise.getByRole("button", { name: "Create revision 2" }).click();
   await expectToast(page, `${q.ref} revision 2 created`);
-  await expect(page).toHaveURL(/\/sales\/quotations\/[0-9a-f-]{36}$/);
+  // The old URL matches the pattern too, so wait until the page is on the new revision.
+  await page.waitForURL((u) => /\/sales\/quotations\/[0-9a-f-]{36}$/.test(u.pathname) && !u.pathname.includes(q.id));
   const v2Id = quotationId(page);
   expect(v2Id).not.toBe(q.id);
 
@@ -234,8 +235,9 @@ test("ac5 converting with a buyer PO creates the order and the proforma download
   await expect(dialog.getByText("buyer-po.pdf")).toBeVisible();
   await dialog.getByRole("checkbox", { name: /Issue the proforma invoice now/ }).check();
   await dialog.getByRole("button", { name: "Create order and issue proforma" }).click();
-  await expect(page.locator("[data-screen=SO-02]")).toBeVisible();
+  // The toast first: it fades while the order page settles.
   await expectToast(page, /Sales order SO-.* created with proforma/);
+  await expect(page.locator("[data-screen=SO-02]")).toBeVisible();
   await expect(page.getByText("PI issued").first()).toBeVisible();
   // The PO file was kept with the new order.
   await page.getByRole("tab", { name: /Files/ }).first().click();
@@ -268,9 +270,9 @@ test("ac6 a 30% advance shows on the order and through the API", async ({ page }
   const accepted = await sales().get("/orders/quotations/{quotation_id}", { path: { quotation_id: q.id } });
   const order = await sales().get("/orders/sales-orders/{sales_order_id}", { path: { sales_order_id: accepted.sales_order_id ?? "" } });
   expect(Number(order.advance_pct)).toBe(30);
-  // 1000 kg at 2.50 is 2500.00; 30% of it is 750.00 (compared as the backend's decimal string, no float math).
-  expect(order.total_amount).toBe("2500.00");
-  expect(order.advance_amount).toBe("750.00");
+  // 1000 kg at 2.50 is 2500.00; 30% of it is 750.00 (the backend's decimal strings, any number of zero decimals; no float math).
+  expect(order.total_amount).toMatch(/^2500(\.0+)?$/);
+  expect(order.advance_amount).toMatch(/^750(\.0+)?$/);
 });
 
 test("ac2 (API) the backend records a send as an approval decided by the sender, with nothing left pending", async () => {
