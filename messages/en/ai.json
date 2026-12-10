@@ -683,7 +683,13 @@
     "notCompared": "Not compared yet. AI watches until {when}.",
     "score": "Score",
     "scoreSame": "Same",
-    "scoreDifferent": "Different"
+    "scoreDifferent": "Different",
+    "reviewNote": "Review note",
+    "reviewNoteHint": "Why it came out this way, for example the person was right.",
+    "reviewNoteRequired": "Write a short note.",
+    "reviewSave": "Save review",
+    "reviewCancel": "Cancel",
+    "reviewedOnly": "Reviewed only"
   },
   "autonomy": {
     "title": "Autonomy",
@@ -700,7 +706,8 @@
       "lower_bound": "Lower bound {value} (needs {need})",
       "critical": "{value, plural, =0 {No critical errors} one {# critical error} other {# critical errors}}",
       "golden": "Golden set {value} (needs {need})",
-      "none": "Can't run on its own: no gate for this"
+      "none": "Can't run on its own: no gate for this",
+      "alwaysAsks": "Always asks — this action can't run on its own"
     },
     "refusals": {
       "never_automatic": "This always needs a person's approval.",
@@ -732,7 +739,7 @@
       "hint": "Safety limits on top of every level.",
       "cap": "Automatic actions per day",
       "capHint": "Across the whole workspace. After this, everything waits for a person until tomorrow.",
-      "capError": "A whole number from 0 to 500.",
+      "capError": "A whole number from 1 to 1,000.",
       "budget": "Monthly budget per desk plan",
       "budgetHint": "Over it, a plan keeps going in its default order without a model.",
       "hold": "Hold automatic actions on an unusual day",
@@ -746,7 +753,20 @@
       },
       "save": "Save limits",
       "saved": "Limits saved.",
-      "conflict": "Someone changed these limits after you opened them. The latest values are shown; make your change again."
+      "conflict": "Someone changed these limits after you opened them. Reload to see the latest values, then make your change again.",
+      "budgetError": "An amount from 0.50 to 100.00.",
+      "reload": "Reload"
+    },
+    "missing": {
+      "samples": "{count, plural, one {Needs # more sample} other {Needs # more samples}}",
+      "lower_bound": "Accuracy lower bound {actual}% < {need}%",
+      "critical_errors": "{count, plural, one {# critical error among the latest items} other {# critical errors among the latest items}}",
+      "golden_not_run": "Golden set not run yet (needs {need}%)",
+      "golden": "Golden set {actual}% < {need}%",
+      "max_auto_per_day": "Daily limit {actual} is above the {need} allowed",
+      "no_gate": "There is no threshold for this action",
+      "level_after_ask_if_unsure": "This level can only be set after \"Ask if unsure\" is earned",
+      "level_above": "This level is higher than the threshold allows"
     }
   },
   "memory": {

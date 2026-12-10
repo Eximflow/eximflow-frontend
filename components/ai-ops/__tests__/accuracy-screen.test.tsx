@@ -93,15 +93,39 @@ describe("ac2: the samples drawer", () => {
     expect(card.textContent).toContain("Not compared yet");
   });
 
-  it("shows a reviewed sample as reviewed from its status, and lets a manager review one", async () => {
+  it("lets a manager review a sample with a note, and filters to reviewed ones", async () => {
     nav.job = "document_reading";
     renderWithProviders(<AccuracyScreen />);
     const dialog = await screen.findByRole("dialog");
     const btn = await within(dialog).findAllByRole("button", { name: "Mark reviewed" });
     const card = btn[0].closest("[data-sample]") as HTMLElement;
     fireEvent.click(btn[0]);
-    await waitFor(() => expect(card.dataset.status).toBe("reviewed"));
+    fireEvent.click(within(card).getByRole("button", { name: "Save review" }));
+    expect(await within(card).findByText("Write a short note.")).toBeInTheDocument();
+    fireEvent.change(within(card).getByLabelText("Review note"), { target: { value: "The person was right." } });
+    fireEvent.click(within(card).getByRole("button", { name: "Save review" }));
+    await waitFor(() => expect(card.dataset.reviewed).toBe("true"));
     expect(within(card).getByText("Reviewed")).toBeInTheDocument();
+    expect(await within(card).findByText("The person was right.")).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByLabelText("Reviewed only"));
+    await waitFor(() => expect(dialog.querySelectorAll("[data-sample]").length).toBe(1));
+    expect(dialog.querySelector("[data-sample]")?.getAttribute("data-reviewed")).toBe("true");
+  });
+});
+
+describe("review permission (settings:manage or approvals:decide)", () => {
+  it("shows Mark reviewed to an operations member but not to a viewer", async () => {
+    nav.job = "document_reading";
+    setCurrentDemo("demo_viewer");
+    const { unmount } = renderWithProviders(<AccuracyScreen />);
+    const dialog = await screen.findByRole("dialog");
+    await within(dialog).findAllByText("Same");
+    expect(within(dialog).queryByRole("button", { name: "Mark reviewed" })).toBeNull();
+    unmount();
+    cleanup();
+    setCurrentDemo("demo_ops");
+    renderWithProviders(<AccuracyScreen />);
+    expect((await within(await screen.findByRole("dialog")).findAllByRole("button", { name: "Mark reviewed" })).length).toBeGreaterThan(0);
   });
 });
 

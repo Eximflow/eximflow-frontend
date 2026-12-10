@@ -8,7 +8,7 @@ import { isApiError } from "@/lib/api/core/errors";
 import { useAiEnabled } from "@/lib/api/me";
 import { automationsSummary, byDesk, isAutomationKey, useAutomationViews, usePauseAll, usePauseAutomation, type AutomationView } from "@/lib/api/automations";
 import { useAcceptSuggestion, useAutonomySuggestions, useReadiness, useSetPolicy, type AutomationKey, type Policy } from "@/lib/api/autonomy";
-import { evaluateGate } from "@/lib/api/autonomy/logic/gates";
+import { evaluateGate, missingFrom, type MissingItem } from "@/lib/api/autonomy/logic/gates";
 import { toPolicyWrite } from "@/lib/api/autonomy/logic/writes";
 import { gateFor, NEVER_AUTOMATIC, SENSITIVE_RECIPIENT_CLASSES, type AutonomyLevel } from "@/lib/api/autonomy/catalogue";
 import { ratioToPercent } from "@/lib/api/autonomy/logic/decimal";
@@ -25,7 +25,7 @@ import { AiOffState } from "../ai-off";
 import { MemoryPanel } from "../memory/memory-review";
 import { NeverList } from "../autonomy/never-list";
 import { Chip, Kpi, LevelChip, LevelControl, isOwnerOrAdmin, useActor, useAiT, useDeskName } from "../shared";
-import { GateChecks, ReadinessDrawer, levelRefusals } from "./readiness";
+import { GateChecks, MissingList, ReadinessDrawer, SERVER_DECIDES_GATE, levelRefusals } from "./readiness";
 
 function conditionsText(p: Policy, tx: (k: string, v?: Record<string, string | number>) => string): string | null {
   const c = p.conditions ?? {};
@@ -40,15 +40,15 @@ function conditionsText(p: Policy, tx: (k: string, v?: Record<string, string | n
 }
 
 /** Gate checks for a refused raise, loaded on demand. */
-function GateNote({ automation, policy }: { automation: AutomationKey; policy: Policy }) {
+function GateNote({ automation, policy, missing }: { automation: AutomationKey; policy: Policy; missing: MissingItem[] }) {
   const { t } = useAiT();
-  const readiness = useReadiness(automation);
+  const readiness = useReadiness(missing.length ? null : automation);
   const row = readiness.data?.rows.find((r) => r.action_type === policy.action_type && r.recipient_class === policy.recipient_class);
   const gate = gateFor(policy.action_type, policy.recipient_class);
   return (
     <div role="alert" className="mt-2 rounded-control border border-warn-line bg-warn-tint px-3 py-2 text-[12.5px]">
       <div className="mb-1 font-medium text-warn-ink">{t("autonomy.refusals.gate_not_met")}</div>
-      {row ? <GateChecks result={evaluateGate(gate, row.evidence)} compact /> : <span className="text-ink-4">{t("common.loading")}</span>}
+      {missing.length ? <MissingList items={missing} /> : row ? <GateChecks result={evaluateGate(gate, row.evidence)} compact /> : <span className="text-ink-4">{t("common.loading")}</span>}
     </div>
   );
 }
@@ -60,17 +60,17 @@ function PolicyRow({ v, p, canManage, onReadiness }: { v: AutomationView; p: Pol
   const toast = useToast();
   const errorText = useErrorText();
   const now = useNow(60_000);
-  const [refused, setRefused] = useState(false);
+  const [refused, setRefused] = useState<MissingItem[] | null>(null);
   const [dismissed, setDismissed] = useState(false);
   const locked = NEVER_AUTOMATIC.has(p.action_type) ? "never_automatic" : SENSITIVE_RECIPIENT_CLASSES.has(p.recipient_class) ? "sensitive_recipient" : null;
   const change = (level: AutonomyLevel) => {
-    setRefused(false);
+    setRefused(null);
     set.mutate(
       { key: v.automation.key, body: toPolicyWrite(p, { level }), policyId: p.id },
       {
         onSuccess: () => toast(t("autonomy.levelSetFor", { level: tx(`levels.${level}`), what: `${tx(`actions.${p.action_type}`)} · ${tx(`recipientClasses.${p.recipient_class}`)}` }), { tone: "ok" }),
         onError: (e) => {
-          if (isApiError(e) && e.code === "autonomy_gate_not_met") setRefused(true);
+          if (isApiError(e) && e.code === "autonomy_gate_not_met") setRefused(missingFrom(e.problem.details));
           else toast(errorText(e), { tone: "block" });
         },
       },
@@ -94,7 +94,7 @@ function PolicyRow({ v, p, canManage, onReadiness }: { v: AutomationView; p: Pol
             {tx(`autonomy.locks.${locked}`)}
           </span>
         ) : canManage ? (
-          <LevelControl label={t("automations.levelFor", { what: tx(`actions.${p.action_type}`) })} value={p.level} onChange={change} refusals={levelRefusals(tx, p.action_type, p.recipient_class, p.level, { samples: Infinity, lower_bound: "1", critical_errors: 0, last_critical_at: null, golden_pass5: "1" })} disabled={set.isPending || v.paused} />
+          <LevelControl label={t("automations.levelFor", { what: tx(`actions.${p.action_type}`) })} value={p.level} onChange={change} refusals={levelRefusals(tx, p.action_type, p.recipient_class, p.level, SERVER_DECIDES_GATE)} disabled={set.isPending || v.paused} />
         ) : (
           <LevelChip level={p.level} />
         )}
@@ -105,7 +105,7 @@ function PolicyRow({ v, p, canManage, onReadiness }: { v: AutomationView; p: Pol
           {t("autonomy.demoted")} · {formatRelative(p.demoted_at, now)}
         </p>
       )}
-      {refused && <GateNote automation={v.automation.key} policy={p} />}
+      {refused && <GateNote automation={v.automation.key} policy={p} missing={refused} />}
       {suggestion && canManage && (
         <div className="flex flex-wrap items-center gap-2 rounded-control border border-transparent px-3 py-2 ring-ai">
           <AiMark size={12} />
@@ -120,7 +120,7 @@ function PolicyRow({ v, p, canManage, onReadiness }: { v: AutomationView; p: Pol
                 {
                   onSuccess: () => toast(t("autonomy.levelSet", { level: tx(`levels.${suggestion.to_level}`) }), { tone: "ok" }),
                   onError: (e) => {
-                    if (isApiError(e) && e.code === "autonomy_gate_not_met") setRefused(true);
+                    if (isApiError(e) && e.code === "autonomy_gate_not_met") setRefused(missingFrom(e.problem.details));
                     else toast(errorText(e), { tone: "block" });
                   },
                 },

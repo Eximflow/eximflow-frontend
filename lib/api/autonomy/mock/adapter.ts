@@ -9,7 +9,7 @@ export const mockAutonomyApi: AutonomyApi = {
   readiness: (key) => runMock(() => s.readiness(key)),
   accuracy: () => runMock(() => s.accuracyOverview()),
   samples: (job, filters = {}, opts = {}) => runMock(() => s.listSamples(job, filters, opts.cursor, opts.limit)),
-  reviewSample: (id) => runMock(() => s.reviewSample(id)),
+  reviewSample: (id, body) => runMock(() => s.reviewSample(id, body)),
   settings: () => runMock(() => s.getSettings()),
   saveSettings: (body, opts) => runMock(() => s.putSettings(body, opts.ifMatch)),
 };

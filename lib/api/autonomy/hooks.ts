@@ -48,17 +48,17 @@ export function useShadowSamples(job: JobKey | null | undefined, filters: Sample
   });
 }
 
-/** Mark a compared sample reviewed (optimistic: its `status` reads `reviewed`). */
+/** Post a reviewer's note on a compared sample (optimistic: it reads `reviewed` at once). */
 export function useReviewSample() {
   const qc = useQueryClient();
   const prefix = ["ai", "accuracy", "samples"] as const;
   return useMutation({
-    mutationFn: ({ id }: { id: string }) => autonomyApi.reviewSample(id),
-    onMutate: async ({ id }) => {
+    mutationFn: ({ id, note }: { id: string; note: string }) => autonomyApi.reviewSample(id, { note }),
+    onMutate: async ({ id, note }) => {
       await qc.cancelQueries({ queryKey: prefix });
       const snap = qc.getQueriesData<InfiniteData<ShadowSamplePage>>({ queryKey: prefix });
       qc.setQueriesData<InfiniteData<ShadowSamplePage>>({ queryKey: prefix }, (d) =>
-        d?.pages ? { ...d, pages: d.pages.map((p) => ({ ...p, items: p.items.map((s) => (s.id === id ? { ...s, status: "reviewed" as const } : s)) })) } : d,
+        d?.pages ? { ...d, pages: d.pages.map((p) => ({ ...p, items: p.items.map((s) => (s.id === id ? { ...s, reviewed: true, review_note: note } : s)) })) } : d,
       );
       return { snap };
     },
