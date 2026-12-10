@@ -51,11 +51,11 @@ export function OriginCertificatesSection({ shipmentId, canWrite: shipmentWritab
             <div className="min-w-0 flex-1 basis-56">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-ink">
                 <span className="font-medium">{t(`origin.kind.${c.kind}`)}</span>
-                <span className="text-ink-4">·</span>
+                <span aria-hidden="true" className="text-ink-3">·</span>
                 <span className="min-w-0 truncate">{c.form_name}</span>
                 <Pill tone={STATUS_TONE[c.status]}>{t(`origin.status.${c.status}`)}</Pill>
               </div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px] text-ink-4">
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px] text-ink-3">
                 {c.certificate_no && <span className="mono">{t("origin.row.number", { number: c.certificate_no })}</span>}
                 {c.status === "issued" && c.issued_on && <span>{t("origin.row.issuedOn", { date: formatDate(c.issued_on) })}</span>}
                 {c.status === "applied" && c.applied_on && <span>{t("origin.row.appliedOn", { date: formatDate(c.applied_on) })}</span>}

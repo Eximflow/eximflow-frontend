@@ -6,6 +6,8 @@
 // (number, date, uploaded certificate) or rejected / cancelled (reason) are the steps. Issued is read-only.
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useMe } from "@/lib/api/me";
+import { todayIn } from "@/lib/api/payments/dates";
 import { Button, Callout, Checkbox, Combobox, DateInput, Drawer, FileDrop, Pill, Segmented, Select, Textarea, TextInput, formatBytes, type Option } from "@/components/ui";
 import { useToast } from "@/components/ui/toast";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -35,7 +37,6 @@ import {
 import { useDocT } from "./shared";
 
 const KINDS: OriginKind[] = ["non_preferential", "preferential"];
-const today = () => new Date().toISOString().slice(0, 10);
 
 interface Props {
   open: boolean;
@@ -66,6 +67,7 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
   const errorText = useErrorText();
   const cert = certificate;
   const editable = canWrite && (!cert || isDraft(cert));
+  const me = useMe();
 
   const forms = useOriginForms(shipmentId, open);
   const shipmentLines = useShipmentLines(shipmentId, { enabled: open });
@@ -85,7 +87,7 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
   const [error, setError] = useState<unknown>(null);
 
   const [step, setStep] = useState<OriginTransitionTarget | null>(initialStep);
-  const [on, setOn] = useState<string | null>(today());
+  const [on, setOn] = useState<string | null>(() => todayIn(me.data?.tenant?.timezone ?? "UTC"));
   const [ref, setRef] = useState("");
   const [number, setNumber] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -312,12 +314,12 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
                   <TextInput label={t("origin.fields.certificateNo")} value={number} onChange={setNumber} maxLength={60} mono required error={tried && stepProblem() === "number" ? t("origin.problems.number") : undefined} />
                   <DateInput label={t("origin.fields.issuedOn")} value={on} onChange={setOn} error={tried && stepProblem() === "date" ? t("origin.problems.date") : undefined} />
                 </div>
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-[13px] font-medium text-ink-2">{t("origin.fields.file")}</span>
+                <div className="flex flex-col gap-1.5" role="group" aria-labelledby="origin-file-label">
+                  <span id="origin-file-label" className="text-[13px] font-medium text-ink-2">{t("origin.fields.file")}</span>
                   {file ? (
                     <div className="flex items-center gap-3 rounded-control border border-line bg-subtle px-3 py-2 text-[13px]">
                       <span className="min-w-0 flex-1 truncate text-ink">{file.name}</span>
-                      <span className="text-ink-4 tabular">{formatBytes(file.size)}</span>
+                      <span className="text-ink-3 tabular">{formatBytes(file.size)}</span>
                       <Button size="sm" variant="ghost" onClick={() => (setFile(null), setUploadedId(null))}>
                         {t("origin.transition.back")}
                       </Button>
