@@ -50,10 +50,11 @@ test.describe("Platform console insights (OPS-01, OPS-02)", () => {
     await noSeriousA11y(page);
 
     // the alert filter
-    await page.getByRole("button", { name: "Exhausted" }).click();
+    const alerts = page.getByRole("group", { name: "Filter by alert" });
+    await alerts.getByRole("button", { name: "Exhausted", exact: true }).click();
     await expect(page.locator('a[aria-label^="Open insights for"]:visible')).toHaveCount(1);
     await expect(page.locator('a[aria-label="Open insights for Gulf Line Trading Synthetic"]:visible')).toBeVisible();
-    await page.getByRole("button", { name: "All" }).click();
+    await alerts.getByRole("button", { name: "All", exact: true }).click();
     await expect(page.locator('a[aria-label^="Open insights for"]:visible')).toHaveCount(3);
 
     // open a workspace
