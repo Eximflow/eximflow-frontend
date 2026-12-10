@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Schema } from "@/lib/api/core/typed";
-import { vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "../real-bills";
+import { listedCategory, tagListedCategory, vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "../real-bills";
 
 // Schema-typed fixtures: a contract change breaks these at compile time.
 const bill: Schema<"VendorBillRead"> = {
@@ -99,13 +99,20 @@ describe("real vendor bill rows", () => {
     expect(vendorBillFromApi({ ...bill, allocated_amount: null, unallocated_amount: null }).allocated_amount).toBe("0");
   });
 
-  it("ac3_sends_kind_service_shipment_and_cost_category_to_the_backend", () => {
+  it("ac3_sends_shipment_and_cost_category_with_kind_service_only_for_those_filters", () => {
     expect(vendorBillQueryToApi({ vendor_id: "v1", shipment_id: "s1", category: "bank", limit: 100 })).toMatchObject({ kind: "service", supplier_id: "v1", shipment_id: "s1", cost_category: "bank_charges", limit: 100 });
-    expect(vendorBillQueryToApi({ category: "freight" })).toMatchObject({ cost_category: "freight" });
+    expect(vendorBillQueryToApi({ category: "freight" })).toMatchObject({ cost_category: "freight", kind: "service" });
+    expect(vendorBillQueryToApi({ vendor_id: "v1" }).kind).toBeUndefined();
   });
 
   it("asks the backend with its own statuses and never lists cancelled bills", () => {
     expect(vendorBillQueryToApi({ status: ["unpaid", "partly_paid"] }).status).toEqual(["draft", "approved", "partially_paid"]);
     expect(vendorBillQueryToApi({}).status).toEqual(["draft", "approved", "partially_paid", "paid"]);
+  });
+
+  it("remembers the category a list was filtered by, since list rows carry no lines", () => {
+    const row = tagListedCategory(vendorBillFromApi(bill), "bank");
+    expect(listedCategory(row)).toBe("bank");
+    expect(listedCategory(vendorBillFromApi(bill))).toBeNull();
   });
 });

@@ -37,6 +37,17 @@ const LIVE: RealStatus[] = ["draft", "approved", "partially_paid", "paid"];
 const STATUS: Record<RealStatus, VendorBillStatus> = { draft: "unpaid", approved: "unpaid", partially_paid: "partly_paid", paid: "paid", cancelled: "unpaid" };
 const TO_REAL: Record<VendorBillStatus, RealStatus[]> = { unpaid: ["draft", "approved"], partly_paid: ["partially_paid"], paid: ["paid"], disputed: [] };
 
+/**
+ * A list row has no lines to read a category from. When the list was asked for one `cost_category`, the backend
+ * has already matched it, so the row remembers it here (the screen's category filter then agrees with the server).
+ */
+const listedCategories = new WeakMap<VendorBill, VendorBillCategory>();
+export const listedCategory = (b: VendorBill): VendorBillCategory | null => listedCategories.get(b) ?? null;
+export function tagListedCategory(b: VendorBill, category: VendorBillCategory | null | undefined): VendorBill {
+  if (category) listedCategories.set(b, category);
+  return b;
+}
+
 /** What is allocated to shipments: the backend's `allocated_amount`, else the total less `unallocated_amount` (both only on service bills). */
 function allocatedOf(r: RealVendorBill): string {
   if (r.allocated_amount != null) return plain(r.allocated_amount);
@@ -72,13 +83,14 @@ export function vendorBillFromApi(r: RealVendorBill): VendorBill {
 }
 
 /**
- * The backend's list filters: its own statuses, `supplier_id`, `shipment_id` and `cost_category`. The shipment-costs
- * segment lists service bills only (`kind: "service"`); goods bills belong to the supplier-bills segment.
+ * The backend's list filters: its own statuses, `supplier_id`, `shipment_id` and `cost_category`. The shipment or
+ * cost-category filters ask for service bills (`kind: "service"`).
  */
 export function vendorBillQueryToApi(q: VendorBillQuery = {}) {
   const status = q.status?.length ? [...new Set(q.status.flatMap((s) => TO_REAL[s]))] : LIVE;
   return {
-    kind: "service" as const,
+    // Service bills are what carry a shipment or a cost category; with neither filter the list shows every bill.
+    kind: q.shipment_id || q.category ? ("service" as const) : undefined,
     supplier_id: q.vendor_id,
     shipment_id: q.shipment_id,
     cost_category: q.category ? categoryToApi(q.category) : undefined,

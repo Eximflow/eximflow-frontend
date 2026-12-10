@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { ArchiveDialog, DataTable, DateText, ErrorPanel, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { Button, Callout, KeyValueList, MoneyInput, PartyChip, Segmented, Skeleton, useToast } from "@/components/ui";
 import { useArchiveVendorBill, useUpdateVendorBill, useVendorBill, useVendorBills, useVendors, type VendorBill, type VendorBillCategory, type VendorBillStatus } from "@/lib/api/payments";
+import { listedCategory } from "@/lib/api/payments/real-bills";
 import * as D from "@/lib/api/payments/decimal";
 import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -52,7 +53,7 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
     () => [
       { id: "status", label: t("costs.statusLabel"), type: "enum", options: STATUSES.map((s) => ({ value: s, label: t(`costs.status.${s}`) })), value: (r) => r.status },
       { id: "vendor", label: t("costs.vendor"), type: "ref", param: "vendor_id", options: (vendors.data ?? []).map((v) => ({ value: v.id, label: v.name })), value: (r) => r.vendor_id },
-      { id: "category", label: t("costs.category.label"), type: "enum", options: BILL_CATEGORIES.map((c) => ({ value: c, label: t(`costs.category.${c}`) })), value: (r) => r.lines.map((l) => l.category) },
+      { id: "category", label: t("costs.category.label"), type: "enum", options: BILL_CATEGORIES.map((c) => ({ value: c, label: t(`costs.category.${c}`) })), value: (r) => (r.lines.length ? r.lines.map((l) => l.category) : [listedCategory(r)]) },
       { id: "due_date", label: t("costs.dueDate"), type: "date", value: (r) => r.due_date },
     ],
     [t, vendors.data],
@@ -68,9 +69,7 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
   // The backend filters by one cost category at a time.
   const category = inValues(list.clauses, "category")?.[0] as VendorBillCategory | undefined;
   const bills = useVendorBills({ status: inValues(list.clauses, "status") as VendorBillStatus[] | undefined, vendor_id: inValues(list.clauses, "vendor")?.[0], category, include_archived: list.archived, limit: 100 });
-  // A list row carries no lines to read a category from: the backend already matched the chosen `cost_category`, so that category stands in.
-  const listed = useMemo(() => (category ? bills.items.map((b) => (b.lines.length ? b : { ...b, lines: [{ id: `${b.id}:${category}`, category, description: "", amount: "0", tax_amount: "0" }] })) : bills.items), [bills.items, category]);
-  const rows = useMemo(() => list.apply(listed, { search: (r) => [r.bill_no, r.vendor_name, ...r.allocations.map((a) => a.shipment_ref)].join(" ") }), [list, listed]);
+  const rows = useMemo(() => list.apply(bills.items, { search: (r) => [r.bill_no, r.vendor_name, ...r.allocations.map((a) => a.shipment_ref)].join(" ") }), [list, bills.items]);
 
   const columns = useMemo<TableColumn<VendorBill>[]>(
     () => [
