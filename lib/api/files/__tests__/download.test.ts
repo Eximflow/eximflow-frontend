@@ -3,7 +3,7 @@ import { setApiMode } from "@/lib/api/core";
 import { fileObjectUrl, fileSignedUrl, type FileItem } from "../index";
 
 const item = { document_id: "doc_1", version: 1, original_filename: "note.pdf" } as FileItem;
-const PDF = "%PDF-1.4 uploaded bytes";
+const PDF_BLOB = { marker: "the file bytes, %PDF-" } as unknown as Blob;
 
 function stubBackend() {
   const urls: string[] = [];
@@ -12,7 +12,7 @@ function stubBackend() {
     vi.fn(async (url: string) => {
       urls.push(url);
       if (url.includes("/documents/doc_1/download")) return new Response(JSON.stringify({ url: "https://files.example/signed/doc_1?sig=abc", expires_at: "2026-12-10T10:00:00Z" }), { status: 200, headers: { "Content-Type": "application/json" } });
-      return new Response(PDF, { status: 200, headers: { "Content-Type": "application/pdf" } });
+      return { ok: true, blob: async () => PDF_BLOB } as unknown as Response;
     }),
   );
   return urls;
@@ -30,13 +30,11 @@ afterEach(() => {
 describe("file download from the files panel", () => {
   it("reads the signed link, then the file from it (not the JSON body)", async () => {
     const urls = stubBackend();
-    const blobArg: Blob[] = [];
-    (URL.createObjectURL as ReturnType<typeof vi.fn>).mockImplementation((b: Blob) => (blobArg.push(b), "blob:made"));
     expect(await fileObjectUrl(item)).toBe("blob:made");
     expect(urls[0]).toContain("/documents/doc_1/download");
     expect(urls[1]).toBe("https://files.example/signed/doc_1?sig=abc");
-    const text = await new Response(blobArg[0]).text();
-    expect(text.startsWith("%PDF-")).toBe(true);
+    // The object URL is made from the file fetched from the signed link, not from the JSON answer.
+    expect(URL.createObjectURL).toHaveBeenCalledWith(PDF_BLOB);
   });
 
   it("returns the signed link when the storage host refuses a cross-origin read", async () => {
