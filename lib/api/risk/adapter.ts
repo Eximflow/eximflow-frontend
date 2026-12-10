@@ -6,9 +6,10 @@ import { getApiMode } from "@/lib/api/core/config";
 import type { RiskApi } from "./api";
 import { httpRiskApi } from "./http";
 import { registerRiskStream } from "./keys";
-import { mockRiskApi } from "./mock/adapter";
+import { mockRiskApi, registerScreeningMockOps } from "./mock/adapter";
 
 registerRiskStream();
+registerScreeningMockOps();
 
 type AnyMethod = (...args: unknown[]) => unknown;
 

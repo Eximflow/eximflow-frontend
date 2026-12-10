@@ -39,7 +39,6 @@ import type {
   PartyGroupBy,
   PartyMergeRequest,
   PartyPage,
-  PartyScreeningCreate,
   PartyUpdate,
 } from "./types";
 
@@ -446,7 +445,18 @@ export function useDecideFact(partyId: string) {
   });
 }
 
-/* ---------------- P1: merge, screening, credit (MOCK endpoints) ---------------- */
+/* ---------------- merge, credit ---------------- */
+
+/** PTY-09 what a merge moves and what conflicts, before anything changes. `partyId` is the duplicate. */
+export function useMergePreview(partyId: string | null | undefined, intoPartyId: string | null | undefined, takeFromDuplicate: readonly string[], enabled = true) {
+  const picks = [...takeFromDuplicate].sort();
+  return useQuery({
+    queryKey: partiesKeys.part(partyId ?? "", "merge-preview", { into: intoPartyId ?? "", take: picks }),
+    queryFn: ({ signal }) => partiesApi.mergePreview(partyId as string, { intoPartyId: intoPartyId as string, takeFromDuplicate: picks }, { signal }),
+    enabled: enabled && !!partyId && !!intoPartyId && partyId !== intoPartyId,
+    retry: false,
+  });
+}
 
 /** PTY-09. `partyId` is the duplicate; it ends archived and the survivor gets everything. */
 export function useMergeParties() {
@@ -459,22 +469,8 @@ export function useMergeParties() {
   });
 }
 
-export function usePartyScreenings(partyId: string | null | undefined) {
-  return useQuery({ queryKey: partiesKeys.part(partyId ?? "", "screenings"), queryFn: ({ signal }) => partiesApi.listScreenings(partyId as string, { signal }), enabled: !!partyId });
-}
-
-export function useRecordScreening(partyId: string) {
-  const qc = useQueryClient();
-  const idem = useIdempotencyKey();
-  return useMutation({
-    mutationFn: (body: PartyScreeningCreate) => partiesApi.recordScreening(partyId, body, { idempotencyKey: idem.key() }),
-    onSuccess: () => idem.reset(),
-    onSettled: () => invalidate(qc, partiesKeys.part(partyId, "screenings")),
-  });
-}
-
 export function useCreditLimits(partyId: string | null | undefined) {
-  return useQuery({ queryKey: partiesKeys.part(partyId ?? "", "credit-limits"), queryFn: ({ signal }) => partiesApi.listCreditLimits(partyId as string, { signal }), enabled: !!partyId });
+  return useQuery({ queryKey: partiesKeys.part(partyId ?? "", "credit-limits"), queryFn: ({ signal }) => partiesApi.listCreditLimits(partyId as string, { includeArchived: false, signal }), enabled: !!partyId });
 }
 
 const settleCredit = (qc: QueryClient, partyId: string) => invalidate(qc, partiesKeys.part(partyId, "credit-limits"), partiesKeys.part(partyId, "exposure"), partiesKeys.detail(partyId), partiesKeys.lists());
@@ -497,7 +493,15 @@ export function useUpdateCreditLimit(partyId: string) {
   });
 }
 
-/** PTY-03e and SO-08: open orders + receivables against the active limit. */
+export function useArchiveCreditLimit(partyId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (limit: { id: string; version: number }) => partiesApi.archiveCreditLimit(partyId, limit.id, { ifMatch: etagFor(limit.version) }),
+    onSettled: () => settleCredit(qc, partyId),
+  });
+}
+
+/** PTY-03e and SO-08: live exposure (open orders, unpaid invoices, shipped not invoiced) against the limits. */
 export function usePartyExposure(partyId: string | null | undefined) {
   return useQuery({ queryKey: partiesKeys.part(partyId ?? "", "exposure"), queryFn: ({ signal }) => partiesApi.exposure(partyId as string, { signal }), enabled: !!partyId });
 }

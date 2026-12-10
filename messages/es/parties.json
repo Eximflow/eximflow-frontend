@@ -437,43 +437,12 @@
     "taxClash": "Los dos registros tienen un {types} distinto. Comprueba cuál es el correcto antes de fusionar.",
     "submit": "Fusionar {from} en {into}",
     "submitEmpty": "Fusionar",
-    "done": "Fusionado. Se trasladaron {contacts, plural, one {# contacto} other {# contactos}} y {records, plural, one {# registro} other {# registros}}."
-  },
-  "screening": {
-    "results": {
-      "clear": "Sin coincidencias",
-      "potential_match": "Posible coincidencia",
-      "match": "Coincidencia"
-    },
-    "states": {
-      "never": "Sin verificar",
-      "clear": "Sin coincidencias",
-      "stale": "Volver a verificar",
-      "potential_match": "Posible coincidencia",
-      "match": "Coincidencia: operaciones bloqueadas"
-    },
-    "issues": {
-      "lists_required": "Elige las listas que revisaste.",
-      "date_required": "Indica cuándo lo revisaste.",
-      "date_in_future": "La revisión no puede ser futura.",
-      "note_required": "Indica qué se encontró y por qué es o no es esta contraparte."
-    },
-    "title": "Verificación",
-    "recordTitle": "Registrar verificación",
-    "description": "Una verificación de sanciones y partes denegadas que hiciste, con lo que encontraste.",
-    "submit": "Registrar verificación",
-    "saved": "Verificación registrada: {result}",
-    "last": "Revisado por {name}",
-    "never": "Todavía no se ha verificado contra listas de sanciones.",
-    "fields": {
-      "lists": "Listas revisadas",
-      "listsHelp": "Añade las listas que aplican a {country} y también a tu propio país.",
-      "date": "Revisado el",
-      "result": "Resultado",
-      "note": "Qué encontraste",
-      "noteHelp": "Necesario para una posible coincidencia o una coincidencia: qué se encontró y por qué es o no es esta contraparte.",
-      "reference": "Referencia"
-    }
+    "done": "Fusionado. Se trasladaron {contacts, plural, one {# contacto} other {# contactos}} y {records, plural, one {# registro} other {# registros}}.",
+    "movesTitle": "Se trasladan desde {name}",
+    "noMoves": "No se traslada nada más.",
+    "reverifyBank": "Verificar de nuevo {count, plural, one {la cuenta bancaria trasladada} other {las # cuentas bancarias trasladadas}}",
+    "doneMoved": "Fusionado. {records, plural, one {Se trasladó # registro} other {Se trasladaron # registros}} a {name}.",
+    "irreversible": "Una fusión no se puede deshacer. El duplicado se archiva y sus registros pasan a la parte que se conserva de forma definitiva."
   },
   "credit": {
     "sources": {
@@ -492,7 +461,10 @@
       "no_limit": "Sin límite de crédito",
       "ok": "Dentro del límite",
       "near": "Cerca del límite",
-      "over": "Por encima del límite"
+      "over": "Por encima del límite",
+      "within_limit": "Dentro del límite",
+      "over_limit": "Por encima del límite",
+      "unknown": "No se puede calcular"
     },
     "issues": {
       "amount_positive": "El límite debe ser mayor que cero.",
@@ -531,7 +503,17 @@
     },
     "editTitle": "Cambiar límite de crédito",
     "editDescription": "Corrige los datos del límite o termínalo con una fecha.",
-    "editLabel": "Cambiar el límite de {amount}"
+    "editLabel": "Cambiar el límite de {amount}",
+    "asOf": "A fecha de",
+    "shippedNotInvoiced": "Enviado, sin facturar",
+    "unconvertedTitle": "No incluido en el total",
+    "unconvertedBody": "No hay tipo de cambio para {amounts}, así que no se suma a la exposición.",
+    "archive": "Archivar",
+    "archived": "Límite de crédito archivado",
+    "archiveLabel": "Archivar el límite de {amount}",
+    "archiveTitle": "¿Archivar este límite de crédito?",
+    "archiveBody": "El límite de {amount} deja de contar para esta parte.",
+    "overlap": "Esta parte ya tiene un límite vigente de la misma fuente para esas fechas. Primero termina el límite actual poniéndole fecha de fin y luego define el nuevo."
   },
   "list": {
     "title": "Contrapartes",
@@ -691,7 +673,6 @@
     "history": "Historial",
     "historyOf": "Historial de {name}",
     "merge": "Fusionar con un duplicado…",
-    "recordScreening": "Registrar verificación",
     "inactiveBanner": "Inactiva: se conserva para registros anteriores y sigue siendo editable, pero no se ofrece en nuevas cotizaciones ni pedidos.",
     "comments": "Comentarios",
     "askPurser": "Preguntar a Purser sobre esta contraparte"

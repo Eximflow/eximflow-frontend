@@ -4,7 +4,10 @@ import { callOp, setApiMode } from "@/lib/api/core";
 import { etagFor } from "@/lib/api/core/etag";
 import { dgWrite, mockProductsApi as api, packingCreate, productCreate, registerPackingUsers, registerProductDependents, resetProductsMock, setMockPermissions } from "../index";
 import { packId, pid } from "../fixtures";
+import type { SpecParameterIn } from "../types";
 import { BUYERS, SUPPLIERS } from "../parties";
+
+const P = (name: string, o: Partial<SpecParameterIn> = {}): SpecParameterIn => ({ name, kind: "numeric", min_inclusive: true, max_inclusive: true, required: true, ...o });
 
 async function err(p: Promise<unknown>): Promise<ApiError> {
   try {
@@ -223,19 +226,20 @@ describe("products mock: price history, specs, suppliers", () => {
     expect((await api.priceHistory(pid(1), { kind: "sales_order" })).items.every((i) => i.kind === "sales_order")).toBe(true);
   });
 
-  it("keeps spec limits in order and needs a limit", async () => {
-    const s = await api.createSpec(pid(1), { parameter: "Acidity", unit: "%", max_value: "0.002" });
-    expect(s.max_value).toBe("0.002");
-    expect((await err(api.createSpec(pid(1), { parameter: "x", min_value: "5", max_value: "1" }))).fieldErrors).toEqual({ max_value: "limits_order" });
-    expect((await err(api.createSpec(pid(1), { parameter: "x" }))).fieldErrors).toEqual({ min_value: "limit_required" });
+  it("keeps spec limits in order and parameter names unique", async () => {
+    const s = await api.createSpec(pid(1), { grade: "Pharma", parameters: [P("Acidity", { unit: "%", max_value: "0.002" })] });
+    expect(s.parameters[0]).toMatchObject({ name: "Acidity", max_value: "0.002", kind: "numeric" });
+    expect((await err(api.createSpec(pid(1), { parameters: [P("x", { min_value: "5", max_value: "1" })] }))).fieldErrors).toEqual({ "parameters.0.max_value": "limits_order" });
+    expect((await err(api.createSpec(pid(1), { parameters: [P("x"), P(" X ")] }))).code).toBe("parameter_duplicate");
   });
 
   it("keeps one preferred supplier and hides prices from roles that can't see costs", async () => {
-    expect((await err(api.addSupplier(pid(4), { supplier_id: BUYERS[0].id }))).fieldErrors).toEqual({ supplier_id: "supplier_unknown" });
-    const link = await api.addSupplier(pid(4), { supplier_id: SUPPLIERS[6].id, last_price: "600", currency: "INR", preferred: true });
-    const after = await api.suppliers(pid(4));
+    expect((await err(api.addSupplier(pid(4), { supplier_id: BUYERS[0].id, approval_status: "pending", preferred: false }))).fieldErrors).toEqual({ supplier_id: "supplier_unknown" });
+    const link = await api.addSupplier(pid(4), { supplier_id: SUPPLIERS[6].id, last_price: "600", last_price_currency: "INR", approval_status: "approved", preferred: true });
+    const after = (await api.suppliers(pid(4))).items;
     expect(after.filter((s) => s.preferred).map((s) => s.id)).toEqual([link.id]);
     setMockPermissions(["master:read"]);
-    expect((await api.suppliers(pid(4))).every((s) => s.last_price === null)).toBe(true);
+    const hidden = (await api.suppliers(pid(4))).items;
+    expect(hidden.every((s) => s.last_price === null && s.costs_visible === false)).toBe(true);
   });
 });

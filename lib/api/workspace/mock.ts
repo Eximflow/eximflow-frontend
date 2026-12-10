@@ -2,6 +2,7 @@ import { defineMockOp } from "@/lib/api/core/ops";
 import { DAY } from "@/lib/api/core/mock";
 import { act, audit, diffOf, invalidField, mockActor, mockTable, mockUuid, nowIso, onMockReset, problem, requirePermission, respond, setMockHome } from "@/lib/api/setup/mock-kit";
 import type { WorkspaceApi } from "./api";
+import { mockRetentionSummary } from "./residency"; // retention-summary mock rows
 import { dataRequestFixtures, tenantFixture } from "./fixtures";
 import { BRAND_LIMITS, DELETE_GRACE_DAYS, isTimeZone, signatoryErrors, type Brand, type DataRequest, type Tenant } from "./logic";
 
@@ -45,7 +46,7 @@ function progressed(r: DataRequest): DataRequest {
 function readRequest(r: DataRequest): DataRequest {
   const p = progressed(r);
   if (p !== r) dataRequestsTable.put(p);
-  return p.kind === "delete" ? { ...p, retention_basis: RETENTION } : p;
+  return p.kind === "delete" ? { ...p, retention_basis: RETENTION, retention_summary: p.retention_summary ?? mockRetentionSummary() } : p;
 }
 
 function activeOf(kind: "export" | "delete"): DataRequest | undefined {
@@ -127,7 +128,7 @@ export const workspaceMock: WorkspaceApi = {
       if (confirmName !== tenant.name) throw invalidField("confirm_name", "Type the workspace name exactly as shown to confirm.", "confirmation_mismatch");
       if (activeOf("delete")) throw problem(409, "Deletion of this workspace is already scheduled.", { code: "delete_already_scheduled" });
       const due = new Date(Date.now() + DELETE_GRACE_DAYS * DAY).toISOString();
-      const row: DataRequest = { id: mockUuid(), kind: "delete", status: "scheduled", requested_by: mockActor().user_id, created_at: nowIso(), started_at: null, finished_at: null, expires_at: null, scheduled_for: due, download_url: null, error: null, sha256: null, size_bytes: null, summary: {}, retention_basis: RETENTION };
+      const row: DataRequest = { id: mockUuid(), kind: "delete", status: "scheduled", requested_by: mockActor().user_id, created_at: nowIso(), started_at: null, finished_at: null, expires_at: null, scheduled_for: due, download_url: null, error: null, sha256: null, size_bytes: null, summary: {}, retention_basis: RETENTION, retention_summary: mockRetentionSummary() };
       dataRequestsTable.insert(row);
       audit({ subject_type: "tenant_data_request", subject_id: row.id, action: "workspace.delete_scheduled", summary: `Workspace deletion scheduled for ${due.slice(0, 10)}` });
       return row;

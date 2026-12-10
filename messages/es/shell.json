@@ -123,7 +123,8 @@
     "yours": "Tus espacios de trabajo",
     "onHold": "En pausa",
     "create": "Crear un espacio de trabajo",
-    "switched": "Cambiaste a {name}"
+    "switched": "Cambiaste a {name}",
+    "switchFailed": "No se pudo cambiar a {name}. Inténtalo de nuevo."
   },
   "topbar": {
     "breadcrumb": "Ruta de navegación",

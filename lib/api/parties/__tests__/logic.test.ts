@@ -5,9 +5,8 @@ import { addressLines, defaultAddress, groupAddresses, validateAddress, withDefa
 import { findDuplicates, groupKeys, groupLabel, matchesQuery, nameKey, nameSimilarity, normalizeEmailDomain, normalizeWebsite, partyName, partyStatus, toOverview, toPartyRow, validateParty } from "../logic/party";
 import { availableTypes, conditionCount, conditionsText, documentTypeName, setsText, sortRules, validateRule } from "../logic/document-requirements";
 import { confidencePercent, decisionRefusal, decided, factEvidence, pendingCount, sortFacts, toFactView } from "../logic/memory";
-import { activeLimit, computeExposure, limitStatus, validateCreditLimit, wouldExceed } from "../logic/credit";
+import { activeLimit, bindingLimit, computeExposure, limitStatus, sumBase, utilisationPct, validateCreditLimit, wouldExceed } from "../logic/credit";
 import { compareForMerge, conflictingTaxIds, defaultTakeFromDuplicate, mergedParty, mergeRefusal } from "../logic/merge";
-import { blocksTrade, screeningState, validateScreening } from "../logic/screening";
 import { partiesSeed, PARTY_IDS } from "../mock/fixtures";
 import type { LearnedFact, Party, PartySummary } from "../types";
 
@@ -220,27 +219,39 @@ describe("credit and exposure", () => {
   it("the active limit is the latest that covers the day", () => {
     const on = new Date().toISOString().slice(0, 10);
     expect(activeLimit(limits, on)?.amount).toBe("750000.00");
-    expect(limitStatus({ valid_from: "2027-01-01", valid_to: null, status: "active" }, "2026-12-02")).toBe("scheduled");
-    expect(limitStatus({ valid_from: "2026-01-01", valid_to: "2026-06-30", status: "active" }, "2026-12-02")).toBe("expired");
+    expect(limitStatus({ valid_from: "2027-01-01", valid_to: null }, "2026-12-02")).toBe("upcoming");
+    expect(limitStatus({ valid_from: "2026-01-01", valid_to: "2026-06-30" }, "2026-12-02")).toBe("expired");
+    expect(activeLimit([{ valid_from: "2026-01-01", valid_to: null, archived_at: "2026-02-01T00:00:00Z" }], "2026-12-02")).toBeNull();
   });
 
-  it("exposure = open orders + receivables in the limit's currency, other currencies never mixed", () => {
+  const lim = (amount: string, currency: string, id = "l1") => ({ id, amount, currency, source: "internal" as const, valid_to: null });
+  const c = (amount: string, currency: string, count = 1) => ({ amount, currency, count });
+
+  it("exposure adds amounts in the base currency, lists the rest as unconverted, never mixes them", () => {
     const e = computeExposure({
       partyId: "p",
-      limit: { amount: "750000.00", currency: "EUR" },
+      limits: [lim("750000.00", "EUR")],
       baseCurrency: "EUR",
-      openOrders: [{ amount: "286400.00", currency: "EUR" }, { amount: "999.00", currency: "USD" }],
-      receivables: [{ amount: "198250.00", currency: "EUR" }],
-      overdue: [{ amount: "41200.00", currency: "EUR" }],
+      openOrders: [c("286400.00", "EUR"), c("999.00", "USD")],
+      unpaidInvoices: [c("198250.00", "EUR")],
+      asOf: "2026-12-09",
     });
-    expect(e).toMatchObject({ exposure: { amount: "484650.00", currency: "EUR" }, available: { amount: "265350.00" }, utilisation_pct: "64.62", status: "ok" });
+    expect(e).toMatchObject({ total: "484650.00", headroom: "265350.00", status: "within_limit", binding_limit_id: "l1", base_currency: "EUR" });
+    expect(e.unconverted).toEqual([{ amount: "999.00", currency: "USD", count: 1, base_amount: null }]);
+    expect(e.limits[0]).toMatchObject({ utilisation_pct: "64.62", headroom: "265350.00" });
     expect(wouldExceed(e, { amount: "265350.01", currency: "EUR" })).toBe(true);
     expect(wouldExceed(e, { amount: "265350.00", currency: "EUR" })).toBe(false);
-    const near = computeExposure({ partyId: "p", limit: { amount: "100", currency: "USD" }, baseCurrency: "USD", openOrders: [{ amount: "80", currency: "USD" }], receivables: [], overdue: [] });
-    expect(near.status).toBe("near");
-    const over = computeExposure({ partyId: "p", limit: { amount: "100", currency: "USD" }, baseCurrency: "USD", openOrders: [{ amount: "100.01", currency: "USD" }], receivables: [], overdue: [] });
-    expect(over.status).toBe("over");
-    expect(computeExposure({ partyId: "p", limit: null, baseCurrency: "JPY", openOrders: [{ amount: "8450000", currency: "JPY" }], receivables: [], overdue: [] })).toMatchObject({ status: "no_limit", exposure: { amount: "8450000" }, available: null });
+    const over = computeExposure({ partyId: "p", limits: [lim("100", "USD")], baseCurrency: "USD", openOrders: [c("100.01", "USD")], unpaidInvoices: [], asOf: "2026-12-09" });
+    expect(over.status).toBe("over_limit");
+    expect(computeExposure({ partyId: "p", limits: [], baseCurrency: "JPY", openOrders: [c("8450000", "JPY")], unpaidInvoices: [], asOf: "2026-12-09" })).toMatchObject({ status: "no_limit", total: "8450000", headroom: null });
+  });
+
+  it("the binding limit is the one with the least headroom", () => {
+    const e = computeExposure({ partyId: "p", limits: [lim("500", "USD", "a"), lim("300", "USD", "b")], baseCurrency: "USD", openOrders: [c("250", "USD")], unpaidInvoices: [], asOf: "2026-12-09" });
+    expect(e.binding_limit_id).toBe("b");
+    expect(bindingLimit(e)?.id).toBe("b");
+    expect(utilisationPct(e)).toBe("83.33");
+    expect(sumBase(e.open_orders, "USD")).toBe("250.00");
   });
 
   it("validates a limit form", () => {
@@ -267,18 +278,5 @@ describe("merge", () => {
     expect(mergeRefusal(survivor, survivor, { permissions: ["master:write"] })).toBe("same_party");
     expect(mergeRefusal(byKey("valencia"), survivor, { permissions: ["master:write"] })).toBe("archived");
     expect(conflictingTaxIds({ tax_ids: [{ type: "VAT", value: "A" }] }, { tax_ids: [{ type: "VAT", value: "B" }] })).toEqual(["VAT"]);
-  });
-});
-
-describe("screening", () => {
-  it("a match needs a note; the latest check decides; clear goes stale after 90 days", () => {
-    expect(validateScreening({ lists: [], result: "match" }).map((i) => i.code)).toEqual(["lists_required", "date_required", "note_required"]);
-    const now = Date.parse("2026-12-02T00:00:00Z");
-    expect(screeningState([], now)).toBe("never");
-    expect(screeningState([{ screened_at: "2026-11-01T00:00:00Z", result: "clear" }], now)).toBe("clear");
-    expect(screeningState([{ screened_at: "2026-06-01T00:00:00Z", result: "clear" }], now)).toBe("stale");
-    expect(screeningState([{ screened_at: "2026-06-01T00:00:00Z", result: "clear" }, { screened_at: "2026-11-20T00:00:00Z", result: "match" }], now)).toBe("match");
-    expect(blocksTrade("match")).toBe(true);
-    expect(blocksTrade("potential_match")).toBe(false);
   });
 });
