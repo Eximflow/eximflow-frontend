@@ -15342,7 +15342,7 @@ export interface components {
             /** Record Ref */
             record_ref: string | null;
             record_type: components["schemas"]["SyncRecordType"];
-            status: components["schemas"]["app__core__accounting_constants__SyncStatus"];
+            status: components["schemas"]["AccountingSyncStatus"];
             /**
              * Updated At
              * Format: date-time
@@ -15356,6 +15356,11 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /**
+         * AccountingSyncStatus
+         * @enum {string}
+         */
+        AccountingSyncStatus: "pending" | "waiting" | "sending" | "done" | "failed" | "cancelled";
         /** AccuracyJobRead */
         AccuracyJobRead: {
             /** Compared */
@@ -20845,7 +20850,7 @@ export interface components {
          *     `document_types.code`s; LC_COVER is added by migration 0024.
          * @enum {string}
          */
-        ComposeDocType: "PI" | "CI" | "PL" | "SI" | "VGM" | "COO" | "DGD" | "INS" | "LC_COVER" | "DRAFT" | "QUOTATION" | "SUPPLIER_PO" | "BC" | "SHIPPING_ADVICE" | "LC_TERMS" | "COA" | "CLP" | "LABELS" | "CUSTOMS_INV" | "SLI" | "NON_HAZ" | "NWPD" | "EVD" | "REALISATION_REQUEST";
+        ComposeDocType: "PI" | "CI" | "PL" | "SI" | "VGM" | "COO" | "DGD" | "INS" | "LC_COVER" | "DRAFT" | "QUOTATION" | "SUPPLIER_PO" | "BC" | "SHIPPING_ADVICE" | "LC_TERMS" | "COA" | "CLP" | "LABELS" | "CUSTOMS_INV" | "SLI" | "NON_HAZ" | "NWPD" | "EVD" | "REALISATION_REQUEST" | "CB_AUTH" | "AD_LETTER";
         /** ConfirmMapping */
         ConfirmMapping: {
             /** Columns */
@@ -22597,6 +22602,11 @@ export interface components {
             permissions?: components["schemas"]["Permission"][] | null;
         };
         /**
+         * CustomsDeclarationStatus
+         * @enum {string}
+         */
+        CustomsDeclarationStatus: "draft" | "filed" | "cleared" | "completed" | "cancelled";
+        /**
          * CustomsEffect
          * @description What a pack's event kind means to the core (the regulatory track reads `cleared`).
          * @enum {string}
@@ -22804,6 +22814,16 @@ export interface components {
          * @enum {string}
          */
         DashboardPeriod: "month" | "quarter" | "year";
+        /** DashboardPipelineStage */
+        DashboardPipelineStage: {
+            /** Count */
+            count: number;
+            /** Href */
+            href: string;
+            /** Label */
+            label: string;
+            stage: components["schemas"]["PipelineStageKey"];
+        };
         /** DashboardRead */
         DashboardRead: {
             /** Archived At */
@@ -23121,7 +23141,7 @@ export interface components {
             href: string;
             /** Number */
             number: string | null;
-            status: components["schemas"]["app__core__customs_constants__DeclarationStatus"];
+            status: components["schemas"]["CustomsDeclarationStatus"];
             /** Type Code */
             type_code: string;
         };
@@ -23182,7 +23202,7 @@ export interface components {
             shipment_id: string;
             /** Shipment Ref */
             shipment_ref?: string | null;
-            status: components["schemas"]["app__core__customs_constants__DeclarationStatus"];
+            status: components["schemas"]["CustomsDeclarationStatus"];
             /**
              * Status Since
              * Format: date-time
@@ -23234,7 +23254,7 @@ export interface components {
             id: string;
             /** Number */
             number: string | null;
-            status: components["schemas"]["app__core__customs_constants__DeclarationStatus"];
+            status: components["schemas"]["CustomsDeclarationStatus"];
             /** Type Code */
             type_code: string;
             /** Type Name */
@@ -28261,6 +28281,11 @@ export interface components {
             options?: components["schemas"]["LabelOptions"] | null;
             /** Purchase Order Id */
             purchase_order_id?: string | null;
+            /**
+             * Purpose
+             * @description What a pack letter is for: `AD_LETTER` takes `bill_submission`, `irm_realisation` or `edpms_closure`; every other type refuses it (`purpose_not_supported`).
+             */
+            purpose?: string | null;
             /** Quotation Id */
             quotation_id?: string | null;
             /** Realisation Request Id */
@@ -30219,7 +30244,7 @@ export interface components {
             shipment_id: string;
             /** Shipment Ref */
             shipment_ref: string;
-            status: components["schemas"]["app__models__insurance_declaration__DeclarationStatus"];
+            status: components["schemas"]["InsuranceDeclarationStatus"];
             /**
              * Updated At
              * Format: date-time
@@ -30229,6 +30254,21 @@ export interface components {
             uplift_pct: string;
             /** Version */
             version: number;
+        };
+        /**
+         * InsuranceDeclarationStatus
+         * @enum {string}
+         */
+        InsuranceDeclarationStatus: "draft" | "declared" | "certified" | "cancelled";
+        /** InsuranceDeclarationToCancelled */
+        InsuranceDeclarationToCancelled: {
+            /** Reason */
+            reason: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            to: "cancelled";
         };
         /**
          * InsuranceDeclarationUpdate
@@ -31136,7 +31176,7 @@ export interface components {
              * Format: uuid
              */
             id: string;
-            status: components["schemas"]["app__core__tally_constants__SyncStatus"];
+            status: components["schemas"]["TallySyncStatus"];
         };
         /** JobResult */
         JobResult: {
@@ -35968,6 +36008,19 @@ export interface components {
             /** Name */
             name?: string | null;
         };
+        /** OnboardingImportEvidenceRead */
+        OnboardingImportEvidenceRead: {
+            /** Field */
+            field: string;
+            /** File Id */
+            file_id: string | null;
+            /** Filename */
+            filename: string | null;
+            /** Page */
+            page: number | null;
+            /** Quote */
+            quote: string;
+        };
         /** OnboardingImportRead */
         OnboardingImportRead: {
             ai: components["schemas"]["AIReading"];
@@ -36052,7 +36105,7 @@ export interface components {
             /** Errors */
             errors: components["schemas"]["FieldIssue"][];
             /** Evidence */
-            evidence: components["schemas"]["app__schemas__onboarding_import__EvidenceRead"][];
+            evidence: components["schemas"]["OnboardingImportEvidenceRead"][];
             /** Field Confidence */
             field_confidence: {
                 [key: string]: number;
@@ -37174,6 +37227,16 @@ export interface components {
          * @enum {string}
          */
         OriginCertificateStatus: "draft" | "applied" | "issued" | "rejected" | "cancelled";
+        /** OriginCertificateToCancelled */
+        OriginCertificateToCancelled: {
+            /** Reason */
+            reason: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            to: "cancelled";
+        };
         /**
          * OriginCertificateUpdate
          * @description Form, agreement, countries, issuing body and lines change only in `draft`; the worksheet
@@ -37805,7 +37868,7 @@ export interface components {
             order_book: components["schemas"]["OrderBook"];
             overdue: components["schemas"]["OverdueBlock"];
             /** Pipeline */
-            pipeline: components["schemas"]["app__schemas__dashboard__PipelineStage"][];
+            pipeline: components["schemas"]["DashboardPipelineStage"][];
             proceeds: components["schemas"]["ProceedsBlock"];
             /** Rates */
             rates: components["schemas"]["FxRateUsed"][];
@@ -40029,7 +40092,7 @@ export interface components {
             /** Label */
             label: string;
             /** Stages */
-            stages: components["schemas"]["app__schemas__sales__PipelineStage"][];
+            stages: components["schemas"]["SalesPipelineStage"][];
             /** Unconverted */
             unconverted: string[];
             /** Value Base */
@@ -46730,6 +46793,22 @@ export interface components {
             /** Versions */
             versions: components["schemas"]["SalesOrderVersionRead"][];
         };
+        /** SalesPipelineStage */
+        SalesPipelineStage: {
+            /** Count */
+            count: number;
+            kind: components["schemas"]["PipelineKind"];
+            /** Label */
+            label: string;
+            /** Status */
+            status: string;
+            /** Totals */
+            totals: components["schemas"]["app__schemas__sales__CurrencyAmount"][];
+            /** Unconverted */
+            unconverted: string[];
+            /** Value Base */
+            value_base: string | null;
+        };
         /** SampleConversion */
         SampleConversion: {
             /**
@@ -51079,7 +51158,7 @@ export interface components {
             source_ref: string | null;
             /** Source Type */
             source_type: string;
-            status: components["schemas"]["app__core__tally_constants__SyncStatus"];
+            status: components["schemas"]["TallySyncStatus"];
             /** Status Label */
             status_label: string;
             /** Succeeded At */
@@ -51240,6 +51319,11 @@ export interface components {
             /** Missing Mappings */
             missing_mappings: string[];
         };
+        /**
+         * TallySyncStatus
+         * @enum {string}
+         */
+        TallySyncStatus: "pending" | "leased" | "succeeded" | "failed" | "needs_attention" | "cancelled" | "superseded";
         /** TariffCodeRead */
         TariffCodeRead: {
             /** Code */
@@ -54060,11 +54144,6 @@ export interface components {
             tenant_id: string;
         };
         /**
-         * SyncStatus
-         * @enum {string}
-         */
-        app__core__accounting_constants__SyncStatus: "pending" | "waiting" | "sending" | "done" | "failed" | "cancelled";
-        /**
          * MatchStatus
          * @enum {string}
          */
@@ -54079,11 +54158,6 @@ export interface components {
          * @enum {string}
          */
         app__core__compose_constants__ExportFormat: "docx" | "xlsx";
-        /**
-         * DeclarationStatus
-         * @enum {string}
-         */
-        app__core__customs_constants__DeclarationStatus: "draft" | "filed" | "cleared" | "completed" | "cancelled";
         /**
          * CandidateOutcome
          * @enum {string}
@@ -54198,16 +54272,6 @@ export interface components {
          * @enum {string}
          */
         app__core__shipment_constants__TransportMode: "sea" | "air" | "road" | "rail" | "multimodal";
-        /**
-         * SyncStatus
-         * @enum {string}
-         */
-        app__core__tally_constants__SyncStatus: "pending" | "leased" | "succeeded" | "failed" | "needs_attention" | "cancelled" | "superseded";
-        /**
-         * DeclarationStatus
-         * @enum {string}
-         */
-        app__models__insurance_declaration__DeclarationStatus: "draft" | "declared" | "certified" | "cancelled";
         /**
          * TransportMode
          * @enum {string}
@@ -54471,16 +54535,6 @@ export interface components {
             /** Tax Amount */
             tax_amount: string;
         };
-        /** PipelineStage */
-        app__schemas__dashboard__PipelineStage: {
-            /** Count */
-            count: number;
-            /** Href */
-            href: string;
-            /** Label */
-            label: string;
-            stage: components["schemas"]["PipelineStageKey"];
-        };
         /** EvidenceRead */
         app__schemas__document__EvidenceRead: {
             bbox: components["schemas"]["BoxRead"] | null;
@@ -54513,16 +54567,6 @@ export interface components {
             shipment_line_id?: string | null;
             /** Value */
             value?: (number | string) | null;
-        };
-        /** ToCancelled */
-        app__schemas__insurance_declaration__ToCancelled: {
-            /** Reason */
-            reason: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            to: "cancelled";
         };
         /** RequiredDocumentRead */
         app__schemas__intake__RequiredDocumentRead: {
@@ -54567,19 +54611,6 @@ export interface components {
             items: components["schemas"]["app__schemas__onboarding__ChecklistItemRead"][];
             /** Total */
             total: number;
-        };
-        /** EvidenceRead */
-        app__schemas__onboarding_import__EvidenceRead: {
-            /** Field */
-            field: string;
-            /** File Id */
-            file_id: string | null;
-            /** Filename */
-            filename: string | null;
-            /** Page */
-            page: number | null;
-            /** Quote */
-            quote: string;
         };
         /** DocumentsSummary */
         app__schemas__operations__DocumentsSummary: {
@@ -54669,16 +54700,6 @@ export interface components {
             received_at?: string | null;
             source_channel?: components["schemas"]["RequirementSource"] | null;
             trade_direction?: components["schemas"]["TradeDirection"] | null;
-        };
-        /** ToCancelled */
-        app__schemas__origin_certificate__ToCancelled: {
-            /** Reason */
-            reason: string;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            to: "cancelled";
         };
         /** MoneyTotal */
         app__schemas__party__MoneyTotal: {
@@ -54908,22 +54929,6 @@ export interface components {
             amount: string;
             /** Currency */
             currency: string;
-        };
-        /** PipelineStage */
-        app__schemas__sales__PipelineStage: {
-            /** Count */
-            count: number;
-            kind: components["schemas"]["PipelineKind"];
-            /** Label */
-            label: string;
-            /** Status */
-            status: string;
-            /** Totals */
-            totals: components["schemas"]["app__schemas__sales__CurrencyAmount"][];
-            /** Unconverted */
-            unconverted: string[];
-            /** Value Base */
-            value_base: string | null;
         };
         /** MoneyTotal */
         app__schemas__shipment__MoneyTotal: {
@@ -64996,7 +65001,7 @@ export interface operations {
         parameters: {
             query?: {
                 type?: string | null;
-                status?: components["schemas"]["app__core__customs_constants__DeclarationStatus"] | null;
+                status?: components["schemas"]["CustomsDeclarationStatus"] | null;
                 shipment_id?: string | null;
                 country?: string | null;
                 cursor?: string | null;
@@ -78510,7 +78515,7 @@ export interface operations {
                 q?: string | null;
                 policy_id?: string | null;
                 shipment_id?: string | null;
-                status?: components["schemas"]["app__models__insurance_declaration__DeclarationStatus"] | null;
+                status?: components["schemas"]["InsuranceDeclarationStatus"] | null;
                 cursor?: string | null;
                 limit?: number | null;
             };
@@ -78912,7 +78917,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ToDeclared"] | components["schemas"]["ToCertified"] | components["schemas"]["app__schemas__insurance_declaration__ToCancelled"];
+                "application/json": components["schemas"]["ToDeclared"] | components["schemas"]["ToCertified"] | components["schemas"]["InsuranceDeclarationToCancelled"];
             };
         };
         responses: {
@@ -80026,7 +80031,7 @@ export interface operations {
     list_accounting_sync_log: {
         parameters: {
             query?: {
-                status?: components["schemas"]["app__core__accounting_constants__SyncStatus"] | null;
+                status?: components["schemas"]["AccountingSyncStatus"] | null;
                 cursor?: string | null;
                 limit?: number | null;
             };
@@ -81263,7 +81268,7 @@ export interface operations {
     list_tally_sync_log: {
         parameters: {
             query?: {
-                status?: components["schemas"]["app__core__tally_constants__SyncStatus"] | null;
+                status?: components["schemas"]["TallySyncStatus"] | null;
                 kind?: components["schemas"]["SyncKind"] | null;
                 source_type?: components["schemas"]["SyncSource"] | null;
                 source_id?: string | null;
@@ -123738,7 +123743,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ToApplied"] | components["schemas"]["ToIssued"] | components["schemas"]["ToRejected"] | components["schemas"]["app__schemas__origin_certificate__ToCancelled"];
+                "application/json": components["schemas"]["ToApplied"] | components["schemas"]["ToIssued"] | components["schemas"]["ToRejected"] | components["schemas"]["OriginCertificateToCancelled"];
             };
         };
         responses: {

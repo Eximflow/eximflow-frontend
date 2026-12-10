@@ -2052,7 +2052,7 @@
             "$ref": "#/components/schemas/SyncRecordType"
           },
           "status": {
-            "$ref": "#/components/schemas/app__core__accounting_constants__SyncStatus"
+            "$ref": "#/components/schemas/AccountingSyncStatus"
           },
           "updated_at": {
             "format": "date-time",
@@ -2106,6 +2106,18 @@
         ],
         "title": "AccountingSyncLogPage",
         "type": "object"
+      },
+      "AccountingSyncStatus": {
+        "enum": [
+          "pending",
+          "waiting",
+          "sending",
+          "done",
+          "failed",
+          "cancelled"
+        ],
+        "title": "AccountingSyncStatus",
+        "type": "string"
       },
       "AccuracyJobRead": {
         "properties": {
@@ -20946,7 +20958,9 @@
           "NON_HAZ",
           "NWPD",
           "EVD",
-          "REALISATION_REQUEST"
+          "REALISATION_REQUEST",
+          "CB_AUTH",
+          "AD_LETTER"
         ],
         "title": "ComposeDocType",
         "type": "string"
@@ -27264,6 +27278,17 @@
         "title": "CustomRoleUpdate",
         "type": "object"
       },
+      "CustomsDeclarationStatus": {
+        "enum": [
+          "draft",
+          "filed",
+          "cleared",
+          "completed",
+          "cancelled"
+        ],
+        "title": "CustomsDeclarationStatus",
+        "type": "string"
+      },
       "CustomsEffect": {
         "description": "What a pack's event kind means to the core (the regulatory track reads `cleared`).",
         "enum": [
@@ -27945,6 +27970,33 @@
         ],
         "title": "DashboardPeriod",
         "type": "string"
+      },
+      "DashboardPipelineStage": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "href": {
+            "title": "Href",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/PipelineStageKey"
+          }
+        },
+        "required": [
+          "stage",
+          "label",
+          "count",
+          "href"
+        ],
+        "title": "DashboardPipelineStage",
+        "type": "object"
       },
       "DashboardRead": {
         "properties": {
@@ -29060,7 +29112,7 @@
             "title": "Number"
           },
           "status": {
-            "$ref": "#/components/schemas/app__core__customs_constants__DeclarationStatus"
+            "$ref": "#/components/schemas/CustomsDeclarationStatus"
           },
           "type_code": {
             "title": "Type Code",
@@ -29289,7 +29341,7 @@
             "title": "Shipment Ref"
           },
           "status": {
-            "$ref": "#/components/schemas/app__core__customs_constants__DeclarationStatus"
+            "$ref": "#/components/schemas/CustomsDeclarationStatus"
           },
           "status_since": {
             "format": "date-time",
@@ -29461,7 +29513,7 @@
             "title": "Number"
           },
           "status": {
-            "$ref": "#/components/schemas/app__core__customs_constants__DeclarationStatus"
+            "$ref": "#/components/schemas/CustomsDeclarationStatus"
           },
           "type_code": {
             "title": "Type Code",
@@ -45362,6 +45414,19 @@
             ],
             "title": "Purchase Order Id"
           },
+          "purpose": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What a pack letter is for: `AD_LETTER` takes `bill_submission`, `irm_realisation` or `edpms_closure`; every other type refuses it (`purpose_not_supported`).",
+            "title": "Purpose"
+          },
           "quotation_id": {
             "anyOf": [
               {
@@ -52062,7 +52127,7 @@
             "type": "string"
           },
           "status": {
-            "$ref": "#/components/schemas/app__models__insurance_declaration__DeclarationStatus"
+            "$ref": "#/components/schemas/InsuranceDeclarationStatus"
           },
           "updated_at": {
             "format": "date-time",
@@ -52113,6 +52178,38 @@
           "updated_at"
         ],
         "title": "InsuranceDeclarationRead",
+        "type": "object"
+      },
+      "InsuranceDeclarationStatus": {
+        "enum": [
+          "draft",
+          "declared",
+          "certified",
+          "cancelled"
+        ],
+        "title": "InsuranceDeclarationStatus",
+        "type": "string"
+      },
+      "InsuranceDeclarationToCancelled": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 5,
+            "title": "Reason",
+            "type": "string"
+          },
+          "to": {
+            "const": "cancelled",
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "reason"
+        ],
+        "title": "InsuranceDeclarationToCancelled",
         "type": "object"
       },
       "InsuranceDeclarationUpdate": {
@@ -55123,7 +55220,7 @@
             "type": "string"
           },
           "status": {
-            "$ref": "#/components/schemas/app__core__tally_constants__SyncStatus"
+            "$ref": "#/components/schemas/TallySyncStatus"
           }
         },
         "required": [
@@ -71741,6 +71838,61 @@
         "title": "OnboardingImportCreate",
         "type": "object"
       },
+      "OnboardingImportEvidenceRead": {
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "file_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Id"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_id",
+          "filename",
+          "page",
+          "field",
+          "quote"
+        ],
+        "title": "OnboardingImportEvidenceRead",
+        "type": "object"
+      },
       "OnboardingImportRead": {
         "properties": {
           "ai": {
@@ -71991,7 +72143,7 @@
           },
           "evidence": {
             "items": {
-              "$ref": "#/components/schemas/app__schemas__onboarding_import__EvidenceRead"
+              "$ref": "#/components/schemas/OnboardingImportEvidenceRead"
             },
             "title": "Evidence",
             "type": "array"
@@ -75441,6 +75593,28 @@
         "title": "OriginCertificateStatus",
         "type": "string"
       },
+      "OriginCertificateToCancelled": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "to": {
+            "const": "cancelled",
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "reason"
+        ],
+        "title": "OriginCertificateToCancelled",
+        "type": "object"
+      },
       "OriginCertificateUpdate": {
         "additionalProperties": false,
         "description": "Form, agreement, countries, issuing body and lines change only in `draft`; the worksheet\nreference until the certificate is cancelled. `lines` replaces the whole set.",
@@ -77678,7 +77852,7 @@
           },
           "pipeline": {
             "items": {
-              "$ref": "#/components/schemas/app__schemas__dashboard__PipelineStage"
+              "$ref": "#/components/schemas/DashboardPipelineStage"
             },
             "title": "Pipeline",
             "type": "array"
@@ -86657,7 +86831,7 @@
           },
           "stages": {
             "items": {
-              "$ref": "#/components/schemas/app__schemas__sales__PipelineStage"
+              "$ref": "#/components/schemas/SalesPipelineStage"
             },
             "title": "Stages",
             "type": "array"
@@ -110981,6 +111155,61 @@
         "title": "SalesOrderVersions",
         "type": "object"
       },
+      "SalesPipelineStage": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PipelineKind"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "totals": {
+            "items": {
+              "$ref": "#/components/schemas/app__schemas__sales__CurrencyAmount"
+            },
+            "title": "Totals",
+            "type": "array"
+          },
+          "unconverted": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unconverted",
+            "type": "array"
+          },
+          "value_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Base"
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "label",
+          "count",
+          "totals",
+          "value_base",
+          "unconverted"
+        ],
+        "title": "SalesPipelineStage",
+        "type": "object"
+      },
       "SampleConversion": {
         "properties": {
           "quotation_id": {
@@ -125729,7 +125958,7 @@
             "type": "string"
           },
           "status": {
-            "$ref": "#/components/schemas/app__core__tally_constants__SyncStatus"
+            "$ref": "#/components/schemas/TallySyncStatus"
           },
           "status_label": {
             "title": "Status Label",
@@ -126270,6 +126499,19 @@
         ],
         "title": "TallyStatusRead",
         "type": "object"
+      },
+      "TallySyncStatus": {
+        "enum": [
+          "pending",
+          "leased",
+          "succeeded",
+          "failed",
+          "needs_attention",
+          "cancelled",
+          "superseded"
+        ],
+        "title": "TallySyncStatus",
+        "type": "string"
       },
       "TariffCodeRead": {
         "properties": {
@@ -135378,18 +135620,6 @@
         "title": "WorkspaceSummary",
         "type": "object"
       },
-      "app__core__accounting_constants__SyncStatus": {
-        "enum": [
-          "pending",
-          "waiting",
-          "sending",
-          "done",
-          "failed",
-          "cancelled"
-        ],
-        "title": "SyncStatus",
-        "type": "string"
-      },
       "app__core__buying_constants__MatchStatus": {
         "enum": [
           "matched",
@@ -135415,17 +135645,6 @@
           "xlsx"
         ],
         "title": "ExportFormat",
-        "type": "string"
-      },
-      "app__core__customs_constants__DeclarationStatus": {
-        "enum": [
-          "draft",
-          "filed",
-          "cleared",
-          "completed",
-          "cancelled"
-        ],
-        "title": "DeclarationStatus",
         "type": "string"
       },
       "app__core__desk_constants__CandidateOutcome": {
@@ -135686,29 +135905,6 @@
           "multimodal"
         ],
         "title": "TransportMode",
-        "type": "string"
-      },
-      "app__core__tally_constants__SyncStatus": {
-        "enum": [
-          "pending",
-          "leased",
-          "succeeded",
-          "failed",
-          "needs_attention",
-          "cancelled",
-          "superseded"
-        ],
-        "title": "SyncStatus",
-        "type": "string"
-      },
-      "app__models__insurance_declaration__DeclarationStatus": {
-        "enum": [
-          "draft",
-          "declared",
-          "certified",
-          "cancelled"
-        ],
-        "title": "DeclarationStatus",
         "type": "string"
       },
       "app__packs__facts__TransportMode": {
@@ -136594,33 +136790,6 @@
         "title": "MoneyTotal",
         "type": "object"
       },
-      "app__schemas__dashboard__PipelineStage": {
-        "properties": {
-          "count": {
-            "title": "Count",
-            "type": "integer"
-          },
-          "href": {
-            "title": "Href",
-            "type": "string"
-          },
-          "label": {
-            "title": "Label",
-            "type": "string"
-          },
-          "stage": {
-            "$ref": "#/components/schemas/PipelineStageKey"
-          }
-        },
-        "required": [
-          "stage",
-          "label",
-          "count",
-          "href"
-        ],
-        "title": "PipelineStage",
-        "type": "object"
-      },
       "app__schemas__document__EvidenceRead": {
         "properties": {
           "bbox": {
@@ -136751,28 +136920,6 @@
         "title": "DrawdownCreate",
         "type": "object"
       },
-      "app__schemas__insurance_declaration__ToCancelled": {
-        "additionalProperties": false,
-        "properties": {
-          "reason": {
-            "maxLength": 500,
-            "minLength": 5,
-            "title": "Reason",
-            "type": "string"
-          },
-          "to": {
-            "const": "cancelled",
-            "title": "To",
-            "type": "string"
-          }
-        },
-        "required": [
-          "to",
-          "reason"
-        ],
-        "title": "ToCancelled",
-        "type": "object"
-      },
       "app__schemas__intake__RequiredDocumentRead": {
         "properties": {
           "code": {
@@ -136874,61 +137021,6 @@
           "items"
         ],
         "title": "ChecklistRead",
-        "type": "object"
-      },
-      "app__schemas__onboarding_import__EvidenceRead": {
-        "properties": {
-          "field": {
-            "title": "Field",
-            "type": "string"
-          },
-          "file_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "File Id"
-          },
-          "filename": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Filename"
-          },
-          "page": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Page"
-          },
-          "quote": {
-            "title": "Quote",
-            "type": "string"
-          }
-        },
-        "required": [
-          "file_id",
-          "filename",
-          "page",
-          "field",
-          "quote"
-        ],
-        "title": "EvidenceRead",
         "type": "object"
       },
       "app__schemas__operations__DocumentsSummary": {
@@ -137382,28 +137474,6 @@
           }
         },
         "title": "RequirementUpdate",
-        "type": "object"
-      },
-      "app__schemas__origin_certificate__ToCancelled": {
-        "additionalProperties": false,
-        "properties": {
-          "reason": {
-            "maxLength": 500,
-            "minLength": 1,
-            "title": "Reason",
-            "type": "string"
-          },
-          "to": {
-            "const": "cancelled",
-            "title": "To",
-            "type": "string"
-          }
-        },
-        "required": [
-          "to",
-          "reason"
-        ],
-        "title": "ToCancelled",
         "type": "object"
       },
       "app__schemas__party__MoneyTotal": {
@@ -138186,61 +138256,6 @@
           "amount"
         ],
         "title": "CurrencyAmount",
-        "type": "object"
-      },
-      "app__schemas__sales__PipelineStage": {
-        "properties": {
-          "count": {
-            "title": "Count",
-            "type": "integer"
-          },
-          "kind": {
-            "$ref": "#/components/schemas/PipelineKind"
-          },
-          "label": {
-            "title": "Label",
-            "type": "string"
-          },
-          "status": {
-            "title": "Status",
-            "type": "string"
-          },
-          "totals": {
-            "items": {
-              "$ref": "#/components/schemas/app__schemas__sales__CurrencyAmount"
-            },
-            "title": "Totals",
-            "type": "array"
-          },
-          "unconverted": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Unconverted",
-            "type": "array"
-          },
-          "value_base": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Value Base"
-          }
-        },
-        "required": [
-          "kind",
-          "status",
-          "label",
-          "count",
-          "totals",
-          "value_base",
-          "unconverted"
-        ],
-        "title": "PipelineStage",
         "type": "object"
       },
       "app__schemas__shipment__MoneyTotal": {
@@ -154821,7 +154836,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "$ref": "#/components/schemas/app__core__customs_constants__DeclarationStatus"
+                  "$ref": "#/components/schemas/CustomsDeclarationStatus"
                 },
                 {
                   "type": "null"
@@ -175898,7 +175913,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "$ref": "#/components/schemas/app__models__insurance_declaration__DeclarationStatus"
+                  "$ref": "#/components/schemas/InsuranceDeclarationStatus"
                 },
                 {
                   "type": "null"
@@ -176521,7 +176536,7 @@
               "schema": {
                 "discriminator": {
                   "mapping": {
-                    "cancelled": "#/components/schemas/app__schemas__insurance_declaration__ToCancelled",
+                    "cancelled": "#/components/schemas/InsuranceDeclarationToCancelled",
                     "certified": "#/components/schemas/ToCertified",
                     "declared": "#/components/schemas/ToDeclared"
                   },
@@ -176535,7 +176550,7 @@
                     "$ref": "#/components/schemas/ToCertified"
                   },
                   {
-                    "$ref": "#/components/schemas/app__schemas__insurance_declaration__ToCancelled"
+                    "$ref": "#/components/schemas/InsuranceDeclarationToCancelled"
                   }
                 ],
                 "title": "Body"
@@ -178200,7 +178215,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "$ref": "#/components/schemas/app__core__accounting_constants__SyncStatus"
+                  "$ref": "#/components/schemas/AccountingSyncStatus"
                 },
                 {
                   "type": "null"
@@ -180015,7 +180030,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "$ref": "#/components/schemas/app__core__tally_constants__SyncStatus"
+                  "$ref": "#/components/schemas/TallySyncStatus"
                 },
                 {
                   "type": "null"
@@ -246680,7 +246695,7 @@
                 "discriminator": {
                   "mapping": {
                     "applied": "#/components/schemas/ToApplied",
-                    "cancelled": "#/components/schemas/app__schemas__origin_certificate__ToCancelled",
+                    "cancelled": "#/components/schemas/OriginCertificateToCancelled",
                     "issued": "#/components/schemas/ToIssued",
                     "rejected": "#/components/schemas/ToRejected"
                   },
@@ -246697,7 +246712,7 @@
                     "$ref": "#/components/schemas/ToRejected"
                   },
                   {
-                    "$ref": "#/components/schemas/app__schemas__origin_certificate__ToCancelled"
+                    "$ref": "#/components/schemas/OriginCertificateToCancelled"
                   }
                 ],
                 "title": "Body"
