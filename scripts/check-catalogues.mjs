@@ -4,7 +4,8 @@
 //          ({name}, {n, number}, plural/select arguments, select cases, rich-text tags), a plural without `other`,
 //          a message that doesn't parse, an empty string where English has text, a missing or invalid _meta.json,
 //          and any missing key in a locale the picker offers (lib/i18n/available.gen.ts: a file per namespace)
-//   reports missing keys in a locale still being translated (English fills them at run time)
+//   fails  a missing key in a namespace a coverage test covers (COVERED below), with one block per namespace
+//   reports other missing keys in a locale still being translated (English fills them at run time)
 // Exits 1 on any failure.
 //
 //   pnpm check:catalogues                          # messages/ (after `gen-locales --check`)
@@ -13,6 +14,36 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SOURCE_LOCALE, completeLocales, localeFolders, namespacesIn, readMeta } from "./gen-locales.mjs";
+
+/**
+ * Namespaces each locale's coverage tests (lib/i18n/__tests__/) require to be complete, per test file. The test
+ * `check-catalogues.test.ts` fails when this list and the `@/messages/<locale>/<ns>.json` imports of those tests differ.
+ */
+export const COVERED = {
+  de: {
+    "de-ship.test.tsx": ["ai", "documents", "entities", "portals", "print", "purser", "reports", "shipment-ops", "shipments"],
+    "de-trade.test.tsx": ["customs", "lc", "money", "parties", "proceeds", "products", "purchasing", "risk", "sales"],
+    "de-platform.test.tsx": ["shell", "settings"],
+  },
+  it: {
+    "it-platform.test.tsx": ["auth", "common", "data", "entities", "home", "inbox", "onboarding", "patterns", "settings", "shell", "tasks", "ui"],
+  },
+};
+
+/** The coverage test file that covers `locale`/`ns`, or undefined. */
+export function coveringTest(locale, ns) {
+  return Object.entries(COVERED[locale] ?? {}).find(([, list]) => list.includes(ns))?.[0];
+}
+
+function missingBlock(locale, ns, test, keys) {
+  const what = keys ? `${keys.length} key(s) missing` : "namespace file missing";
+  const list = keys ? keys.map((k) => `\n    ${k}`).join("") : "";
+  return (
+    `${locale}/${ns}.json: ${what} (covered by lib/i18n/__tests__/${test})${list}\n` +
+    `  Fix: add the ${keys ? "keys to" : "file"} messages/${locale}/${ns}.json (same names as messages/en/${ns}.json),\n` +
+    `  keep ICU placeholders ({count}, plural/select cases) identical, see docs/i18n/TRANSLATION_GUIDE.md.`
+  );
+}
 
 const PLURALISH = new Set(["plural", "selectordinal"]);
 
@@ -216,17 +247,22 @@ export function checkCatalogues({ dir, available } = {}) {
           failures.push(`${where}: placeholders differ from English\n      en: ${theirs.join("; ") || "(none)"}\n      ${locale}: ${mine.join("; ") || "(none)"}`);
         }
       }
+      const gone = [];
       for (const key of Object.keys(english[ns])) {
         if (!(key in tree)) {
           missing++;
+          gone.push(key);
           if (offered.has(locale)) failures.push(`${locale}/${ns}.json ${key}: missing (${locale} is offered in the language picker)`);
         }
       }
+      const test = coveringTest(locale, ns);
+      if (gone.length && test && !offered.has(locale)) failures.push(missingBlock(locale, ns, test, gone));
     }
     for (const ns of Object.keys(english)) {
       if (have.has(ns)) continue;
       missing += Object.keys(english[ns]).length;
       if (offered.has(locale)) failures.push(`${locale}/${ns}.json: missing namespace`);
+      else if (coveringTest(locale, ns)) failures.push(missingBlock(locale, ns, coveringTest(locale, ns)));
     }
     if (missing && !offered.has(locale)) reports.push(`${locale}: ${missing} key(s) still in English (${have.size}/${Object.keys(english).length} namespaces)`);
   }

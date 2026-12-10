@@ -5,6 +5,7 @@
 import { DAY, apiErrorFrom, dayFromNow, defineMockOp, mockError, mockPage, mockResponse } from "@/lib/api/core";
 import { versionOf } from "@/lib/api/core/etag";
 import * as D from "@/lib/api/payments/decimal";
+import { resetDecisionsMock } from "./decisions-mock";
 import { codeMatchesHint, type Classification, type EndUserStatement, type ExportLicence, type ExportRegime } from "./logic";
 
 const CODE_PATTERN = "^[0-9][A-E][0-9]{3}[a-z]?$";
@@ -135,7 +136,7 @@ function seedLicences() {
   const c = nextId("xel");
   const d = nextId("xel");
   licences.push(
-    { ...base, id: a, regime: "ear", authority: "Bureau of Industry and Security", number: "D2026-014477", kind: "individual", valid_from: dayFromNow(-120), valid_to: dayFromNow(245), currency: "USD", value_cap: "250000", value_used: "182500", countries: ["AE", "SG", "KE"], end_users: [{ name: "Sahara Telecom FZ-LLC", country: "AE" }, { name: "Lion City Networks Pte", country: "SG" }], drawdowns: [dd(a, "120000", "SO-2026-0114 line 1", 60), dd(a, "62500", "SO-2026-0131 line 2", 21), dd(a, "40000", "SO-2026-0128 line 1", 30, true)] },
+    { ...base, id: a, regime: "ear", authority: "Bureau of Industry and Security", number: "D2026-014477", kind: "individual", items: [{ code: "5A002" }], valid_from: dayFromNow(-120), valid_to: dayFromNow(245), currency: "USD", value_cap: "250000", value_used: "182500", countries: ["AE", "SG", "KE"], end_users: [{ name: "Sahara Telecom FZ-LLC", country: "AE" }, { name: "Lion City Networks Pte", country: "SG" }], drawdowns: [dd(a, "120000", "SO-2026-0114 line 1", 60), dd(a, "62500", "SO-2026-0131 line 2", 21), dd(a, "40000", "SO-2026-0128 line 1", 30, true)] },
     { ...base, id: b, regime: "eu_dual_use", authority: "BAFA", number: "EU-GL-88213", kind: "global", valid_from: dayFromNow(-300), valid_to: dayFromNow(65), currency: "EUR", value_cap: "90000", value_used: "30000", quantity_cap: "400", quantity_used: "90", quantity_unit: "PCS", countries: ["TR", "MA", "EG"], drawdowns: [{ ...dd(b, "30000", "SO-2026-0090 line 1", 90), currency: "EUR", quantity: "90" }] },
     { ...base, id: c, regime: "scomet", authority: "DGFT", number: "0311009876", kind: "individual", valid_from: dayFromNow(-500), valid_to: dayFromNow(-40), currency: "USD", value_cap: "60000", value_used: "22000", countries: ["NP"], drawdowns: [dd(c, "22000", "SO-2025-0502 line 1", 200)] },
     { ...base, id: d, regime: "ear", authority: "Bureau of Industry and Security", number: "D2026-009120", kind: "individual", valid_from: dayFromNow(-200), valid_to: dayFromNow(160), currency: "USD", value_cap: "40000", value_used: "40000", countries: ["SG"], drawdowns: [dd(d, "40000", "SO-2026-0062 line 1", 110)] },
@@ -159,6 +160,13 @@ function findLicence(id: string): LicenceRow {
   const row = licences.find((l) => l.id === id && !l.archived_at);
   if (!row) throw mockError(404, "Licence was not found", undefined, "Not found");
   return row;
+}
+
+/** A licence as the register shows it (for the order decisions mock), or undefined. */
+export function mockLicenceById(id: string | null | undefined): ExportLicence | undefined {
+  seedLicences();
+  const row = licences.find((l) => l.id === id && !l.archived_at);
+  return row ? licenceView(row) : undefined;
 }
 
 let registered = false;
@@ -262,4 +270,5 @@ export function resetExportControlsMock(): void {
   statements.clear();
   licenceSeeded = false;
   seq = 0;
+  resetDecisionsMock();
 }

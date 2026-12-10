@@ -125,4 +125,8 @@ export function registerShipmentsMockOps(): void {
   defineMockOp("request_quotes", ({ body }) => m.requestQuotes(body!));
   defineMockOp("compare_quotes", ({ body }) => m.compareQuotes(body!));
   defineMockOp("parse_reply", ({ path, body }) => m.parseReply(path!.freight_quote_id, body!.message_id));
+
+  defineMockOp("list_trips", ({ path }) => m.listTrips(id(path!)));
+  defineMockOp("create_trip", ({ path, body }) => m.createTrip(id(path!), body!));
+  defineMockOp("update_trip", ({ path, body, ifMatch }) => m.updateTrip(path!.shipment_id, path!.trip_id, body!, { ifMatch }));
 }
