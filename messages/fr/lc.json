@@ -100,7 +100,6 @@
     "dropPdf": "Déposez le PDF du crédit ici",
     "dropPdfHint": "Le texte est placé dans le champ pour que vous le vérifiiez.",
     "reading": "Lecture…",
-    "readDone": "Lu avec une confiance de {pct} %. Vérifiez les champs surlignés avant d’enregistrer.",
     "savedHint": "Enregistré.",
     "pastePlaceholder": ":20:NUMERO-CREDOC\n:31D:261231LIEU\n:32B:USD100000,00\n:46A:+FACTURE COMMERCIALE SIGNEE…"
   },
@@ -257,6 +256,25 @@
       "extendWhy": "La date est passée, ou le sera avant que les marchandises puissent partir."
     }
   },
+  "read": {
+    "done": "Lu avec une confiance de {pct} %. Rien n’est enregistré tant que vous n’enregistrez pas la lettre de crédit ; vérifiez d’abord le texte.",
+    "doneAmendment": "Lu avec une confiance de {pct} %. Rien n’est enregistré tant que vous n’enregistrez pas l’amendement ; vérifiez d’abord le texte.",
+    "notParsed": "Le texte n’est pas encore interprétable. Corrigez-le dans la zone avant d’enregistrer.",
+    "checkHeading": "{count, plural, one {# ligne à vérifier} other {# lignes à vérifier}}",
+    "checkThis": "À vérifier",
+    "notFound": "Introuvable dans le texte. Ajoutez-le à la main si le document le contient.",
+    "evidence": "Où cela a été lu",
+    "evidencePage": "Page {page}",
+    "errors": {
+      "tooLarge": "Ce fichier dépasse 10 Mo. Découpez-le ou compressez-le, puis réessayez.",
+      "unsupported": "Téléversez un fichier PDF, PNG, JPEG ou TIFF, ou collez le texte SWIFT.",
+      "unreadable": "Nous n’avons pas pu lire de champs SWIFT dans ce fichier. Téléversez une copie plus nette ou collez le texte SWIFT.",
+      "off": "La lecture de documents est désactivée pour votre espace de travail. Collez le texte SWIFT.",
+      "blocked": "Ce fichier a été bloqué par l’analyse antivirus."
+    },
+    "wrongType": "Ceci ressemble à un {found}, pas au type de message choisi. Vérifiez le texte avant de l’utiliser.",
+    "wrongTypeUnknown": "Il peut s’agir d’un autre type de message que celui choisi. Vérifiez le texte avant de l’utiliser."
+  },
   "amendments": {
     "title": "Modifications",
     "record": "Enregistrer une modification",
@@ -286,7 +304,9 @@
     "accepted": "Modification {n} acceptée ; les conditions sont mises à jour",
     "rejected": "Modification {n} refusée",
     "rejectTitle": "Refuser la modification {n} ?",
-    "readPdf": "Lire le MT707 depuis un PDF"
+    "readPdf": "Lire le MT707 depuis un PDF",
+    "dropPdf": "Déposez ici le PDF de l’amendement",
+    "dropPdfHint": "Le texte MT707 est placé dans la zone pour que vous le vérifiiez."
   },
   "links": {
     "title": "Commandes et expéditions rattachées",
