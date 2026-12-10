@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ApiError, etagFor, setApiMode } from "@/lib/api/core";
+import { callOp } from "@/lib/api/core/ops";
+import { PARTY_IDS } from "@/lib/api/parties/mock/fixtures";
 import { subscribeMockStream, type StreamEvent } from "@/lib/api/stream";
 import { riskApi, resetRiskMock, setRiskMockActor } from "../index";
 import { POLICY_IDS } from "../mock/fixtures";
@@ -26,52 +28,78 @@ afterEach(() => {
 });
 
 describe("screening mock", () => {
-  it("lists the seven official lists with current versions", async () => {
-    const lists = await riskApi.listScreeningLists();
-    expect(lists.map((l) => l.code)).toEqual(["us_csl", "uk_sl", "un_sc", "eu_fsf", "ca_sema", "au_dfat", "ch_seco"]);
-    expect(lists.every((l) => l.current_version?.label)).toBe(true);
+  it("AC5: lists the seven official lists with versions, which are on, and the notice", async () => {
+    const res = await riskApi.listScreeningLists();
+    expect(res.lists.map((l) => l.list_code)).toEqual(["us_csl", "uk_sl", "un_sc", "eu_fsf", "ca_sema", "au_dfat", "ch_seco"]);
+    expect(res.lists.every((l) => l.current?.version_label)).toBe(true);
+    expect(res.lists.find((l) => l.list_code === "ch_seco")?.enabled).toBe(false);
+    expect(res.notice).toMatch(/official publication/);
   });
 
-  it("filters the log: needs a decision, by party, by trigger, by text; newest first; pages", async () => {
-    const pending = await riskApi.listScreenings({ has_pending: true });
-    expect(pending.items.length).toBeGreaterThanOrEqual(3);
-    expect(pending.items.every((s) => s.pending_count > 0)).toBe(true);
+  it("AC1: filters the log on the server's terms (unresolved, latest only, status, party); newest first; pages", async () => {
+    const unresolved = await riskApi.listScreenings({ unresolved: true });
+    expect(unresolved.items.length).toBeGreaterThanOrEqual(4);
+    expect(unresolved.items.every((s) => s.pending_count > 0 || s.confirmed_count > 0)).toBe(true);
+    expect(unresolved.items.some((s) => s.confirmed_count > 0 && s.pending_count === 0)).toBe(true);
     const party = await riskApi.listScreenings({ party_id: PARTIES.rhein.id });
     expect(party.items.every((s) => s.party_id === PARTIES.rhein.id)).toBe(true);
     const sorted = party.items.map((s) => s.screened_at);
     expect([...sorted].sort().reverse()).toEqual(sorted);
-    expect((await riskApi.listScreenings({ trigger: "order_confirmation" })).items[0].context?.ref).toBe("SO-2026-0336");
-    expect((await riskApi.listScreenings({ q: "petro logistics" })).items[0].party_id).toBe(PARTIES.baltic.id);
+    const latest = await riskApi.listScreenings({ latest_only: true });
+    expect(new Set(latest.items.map((s) => s.party_id)).size).toBe(latest.items.length);
+    expect((await riskApi.listScreenings({ status: "clear" })).items.every((s) => s.status === "clear")).toBe(true);
+    const order = (await riskApi.listScreenings({ party_id: PARTIES.caspian.id })).items[0];
+    expect(order).toMatchObject({ trigger: "order_confirmation", context_type: "sales_order", screened_names: [PARTIES.caspian.name] });
     const page1 = await riskApi.listScreenings({}, { limit: 5 });
     expect(page1.items).toHaveLength(5);
     expect(page1.next_cursor).toBe("5");
   });
 
-  it("screen now: runs the matcher against current lists and holds the party on a hit", async () => {
+  it("AC2: a run's matches carry the list name and version, listed name, programmes, countries, name kind and entry reference", async () => {
+    const [run] = (await riskApi.listScreenings({ party_id: PARTIES.baltic.id })).items;
+    const d = await riskApi.getScreening(run.id);
+    expect(d.matches[0]).toMatchObject({ list_code: "uk_sl", list_name: "UK Sanctions List", version_label: "2026-11-28", listed_name: "Baltic Petro Logistics", matched_name: "Petrotrade Baltic OU", matched_name_kind: "former", entry_ref: "SYN-RUS0981", countries: ["EE", "LV"] });
+    expect(d.matches[0].programmes.length).toBeGreaterThan(0);
+  });
+
+  it("AC4: screen now runs the matcher against the enabled lists, holds the party on a hit, and supersedes the old undecided matches", async () => {
     const events: StreamEvent[] = [];
     const off = subscribeMockStream((e) => events.push(e));
-    const res = await riskApi.runScreening(PARTIES.baltic.id, {}, { idempotencyKey: "k1" });
+    const before = (await riskApi.listScreenings({ party_id: PARTIES.baltic.id })).items[0];
+    const res = await riskApi.runScreening(PARTIES.baltic.id, { idempotencyKey: "k1" });
     off();
-    expect(res.trigger).toBe("manual");
-    expect(res.status).toBe("potential_match");
-    expect(res.matches.some((m) => m.match_type === "exact" && m.entry.name_kind === "former")).toBe(true);
-    expect(res.lists).toHaveLength(7);
+    expect(res).toMatchObject({ trigger: "manual", status: "potential_match", is_latest: true });
+    expect(res.matches.some((m) => m.match_type === "exact" && m.matched_name_kind === "former")).toBe(true);
+    expect(res.lists).toHaveLength(6);
     expect(events.map((e) => e.type)).toContain("screening.completed");
-    const again = await riskApi.runScreening(PARTIES.baltic.id, {}, { idempotencyKey: "k1" });
+    const again = await riskApi.runScreening(PARTIES.baltic.id, { idempotencyKey: "k1" });
     expect(again.id).toBe(res.id);
-    const clean = await riskApi.runScreening(PARTIES.lakeshore.id, {});
+    const old = await riskApi.getScreening(before.id);
+    expect(old.is_latest).toBe(false);
+    expect(old.matches.every((m) => m.status === "superseded")).toBe(true);
+    const party = await riskApi.listPartyScreenings(PARTIES.baltic.id);
+    expect(party.items[0].id).toBe(res.id);
+    const clean = await riskApi.runScreening(PARTIES.lakeshore.id);
     expect(clean.status).toBe("clear");
   });
 
-  it("a match cleared on the same list version stays cleared on a re-screen", async () => {
-    const res = await riskApi.runScreening(PARTIES.savanna.id, {});
+  it("a decision is carried to the next run and points at the original", async () => {
+    const res = await riskApi.runScreening(PARTIES.savanna.id);
     expect(res.matches.length).toBeGreaterThan(0);
-    expect(res.matches.every((m) => m.status === "cleared")).toBe(true);
+    expect(res.matches.every((m) => m.status === "cleared" && m.carried_from_id)).toBe(true);
     expect(res.pending_count).toBe(0);
   });
 
-  it("deciding: owner or finance only, needs If-Match, 412 on stale, 422 short reason, 409 once decided", async () => {
-    const [held] = (await riskApi.listScreenings({ has_pending: true, party_id: PARTIES.baltic.id })).items;
+  it("AC4: screens a party of the party record (parties mock ids) too", async () => {
+    const pid = PARTY_IDS["busan-textile"];
+    expect((await riskApi.listPartyScreenings(pid)).items).toEqual([]);
+    const res = await riskApi.runScreening(pid);
+    expect(res).toMatchObject({ party_id: pid, screened_names: ["Busan Textile Co., Ltd."], screened_country: "KR" });
+    expect((await riskApi.listPartyScreenings(pid)).items[0].id).toBe(res.id);
+  });
+
+  it("AC3: deciding needs screening:decide and If-Match; 412 on stale, 422 short reason; a decision can be changed", async () => {
+    const [held] = (await riskApi.listScreenings({ unresolved: true, party_id: PARTIES.baltic.id })).items;
     const detail = await riskApi.getScreening(held.id);
     const m = detail.matches.find((x) => x.status === "pending")!;
     const body = { decision: "cleared" as const, reason: "Different registry number and directors (checked 2 Dec)." };
@@ -86,16 +114,46 @@ describe("screening mock", () => {
     expect(short.fieldErrors.reason).toBeDefined();
 
     const decided = await riskApi.decideMatch(m.id, body, { ifMatch: etagFor(m.version) });
-    expect(decided).toMatchObject({ status: "cleared", decided_by_name: "Meera Iyer", version: m.version + 1 });
+    expect(decided).toMatchObject({ status: "cleared", decision_reason: body.reason, version: m.version + 1 });
     const after = await riskApi.getScreening(held.id);
     expect(after.pending_count).toBe(0);
-    expect((await fails(riskApi.decideMatch(m.id, body, { ifMatch: etagFor(decided.version) }))).code).toBe("already_decided");
+    // A decision can be changed on the latest run (as the backend allows).
+    const changed = await riskApi.decideMatch(m.id, { decision: "confirmed", reason: "Registry extract shows the same directors." }, { ifMatch: etagFor(decided.version) });
+    expect(changed.status).toBe("confirmed");
+    expect((await riskApi.getScreening(held.id)).confirmed_count).toBe(1);
+  });
+
+  it("AC3: authorising a confirmed match is for owners, with a reference; it releases the hold", async () => {
+    const [run] = (await riskApi.listScreenings({ party_id: PARTIES.anatolia.id })).items;
+    const m = (await riskApi.getScreening(run.id)).matches[0];
+    expect(m.status).toBe("confirmed");
+    const body = { decision: "authorised" as const, reason: "Goods are outside the measures (legal opinion attached)." };
+    setRiskMockActor("demo_finance");
+    const denied = await fails(riskApi.decideMatch(m.id, { ...body, authorisation_reference: "LGL-2026-14" }, { ifMatch: etagFor(m.version) }));
+    expect(denied).toMatchObject({ kind: "forbidden", code: "authorise_owner_only" });
+    setRiskMockActor("demo_owner");
+    const noRef = await fails(riskApi.decideMatch(m.id, body, { ifMatch: etagFor(m.version) }));
+    expect(noRef.fieldErrors.authorisation_reference).toBeDefined();
+    const ok = await riskApi.decideMatch(m.id, { ...body, authorisation_reference: "LGL-2026-14" }, { ifMatch: etagFor(m.version) });
+    expect(ok).toMatchObject({ status: "authorised", authorisation_reference: "LGL-2026-14" });
+    expect((await riskApi.getScreening(run.id)).confirmed_count).toBe(0);
+  });
+
+  it("AC6: mock mode serves the same operations by id", async () => {
+    const page = await callOp("list_screenings", { query: { unresolved: true } });
+    expect(page.items.length).toBeGreaterThan(0);
+    const lists = await callOp("list_screening_lists");
+    expect(lists.notice).toBeTruthy();
+    const d = await callOp("get_screening", { path: { screening_id: page.items[0].id } });
+    expect(d.matches.length).toBeGreaterThan(0);
+    const run = await callOp("screen_party", { path: { party_id: PARTIES.lakeshore.id } });
+    expect(run.status).toBe("clear");
   });
 
   it("viewers can read but not screen", async () => {
     setRiskMockActor("demo_viewer");
     await expect(riskApi.listScreenings({})).resolves.toBeDefined();
-    expect((await fails(riskApi.runScreening(PARTIES.rhein.id, {}))).kind).toBe("forbidden");
+    expect((await fails(riskApi.runScreening(PARTIES.rhein.id))).kind).toBe("forbidden");
   });
 });
 
