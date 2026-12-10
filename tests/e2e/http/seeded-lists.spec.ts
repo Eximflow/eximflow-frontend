@@ -43,9 +43,11 @@ for (const person of ["owner", "viewer"] as Person[]) {
       if (person === "viewer") {
         const denied = await api("meridian", person).raw("GET", "/vendor-bills", { query: { limit: 100 } });
         expect(denied.status).toBe(403);
+        const refused = page.waitForResponse((r) => new URL(r.url()).pathname.endsWith("/vendor-bills"));
         await page.goto("/payments/costs");
-        await expect(page.getByRole("heading", { level: 1, name: "Costs and vendor bills" })).toBeVisible();
+        expect((await refused).status()).toBe(403);
         await expect(page.getByText("This didn't load")).toHaveCount(0);
+        await expect(page.getByText("Application error")).toHaveCount(0);
         return;
       }
       const bills = rowsOf(await api("meridian", person).get("/vendor-bills", { query: { limit: 100 } }));
