@@ -2,14 +2,16 @@
  * #133: catalogues load per namespace. These tests run the browser path: NODE_ENV is not "test" while the i18n
  * modules load, so nothing is read synchronously and only the core namespaces ship (lib/i18n/catalogue.ts).
  */
-import { act, cleanup, render, screen } from "@testing-library/react";
-import { Component, Suspense, createElement, type ComponentType, type ReactElement, type ReactNode } from "react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { Component, Suspense, createElement, useState, type ComponentType, type ReactElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Every catalogue file the browser imported, as `locale/ns`. */
 const loaded = vi.hoisted(() => [] as string[]);
 /** useServerInsertedHTML callbacks registered during a server render (I18nSeedScripts). */
 const inserted = vi.hoisted(() => [] as (() => unknown)[]);
+/** The route usePathname reports. */
+const route = vi.hoisted(() => ({ path: "/" }));
 /** A Spanish lc catalogue with one key translated and the rest missing (English fills them). */
 const esLc = vi.hoisted(() => ({ register: { title: "Cartas de crédito" } }));
 
@@ -33,7 +35,7 @@ vi.mock("@/lib/i18n/loaders.gen", async (importOriginal) => {
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
   useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
-  usePathname: () => "/",
+  usePathname: () => route.path,
   useParams: () => ({}),
   useServerInsertedHTML: (callback: () => unknown) => {
     inserted.push(callback);
@@ -64,6 +66,7 @@ async function fresh(): Promise<Fresh> {
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
   loaded.length = 0;
+  route.path = "/";
   warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 afterEach(() => {
@@ -357,4 +360,67 @@ describe("server render, seed scripts, hydration (fix round)", () => {
       globalThis.__efI18n = undefined;
     });
   }
+});
+
+describe("once a screen is up, a namespace a later mount needs doesn't suspend (PR #329 e2e failures)", () => {
+  it("a dialog opened from a focused button keeps the screen and the focus, then fills in", async () => {
+    const f = await fresh();
+    function LcDialog() {
+      return createElement("div", { role: "dialog", "aria-label": "lc" }, createElement("h2", null, f.useT("lc")("register.title")));
+    }
+    function Screen() {
+      const [open, setOpen] = useState(false);
+      return createElement("div", null, createElement("button", { onClick: () => setOpen(true) }, f.useT("common")("actions.save")), open ? createElement(LcDialog) : null);
+    }
+    await renderAsync(inProvider(f, "en", createElement(Screen)));
+    const button = screen.getByRole("button", { name: "Save changes" });
+    button.focus();
+    act(() => {
+      fireEvent.click(button);
+    });
+    // Not suspended: the boundary's content stays visible and the trigger keeps focus.
+    expect(screen.queryByText("Loading…")).toBeNull();
+    expect(document.activeElement).toBe(button);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(loaded).toEqual(["en/lc"]);
+    expect(await screen.findByRole("heading", { name: "Letters of credit" })).toBeInTheDocument();
+    expect(document.activeElement).toBe(button);
+    expect(i18nWarnings()).toEqual([]);
+  });
+
+  it("rows that arrive after the screen is up don't hide it either", async () => {
+    const f = await fresh();
+    let arrive: (() => void) | undefined;
+    function Rows() {
+      return createElement("li", null, f.useT("lc")("register.title"));
+    }
+    function Screen() {
+      const [rows, setRows] = useState(false);
+      arrive = () => setRows(true);
+      return createElement("ul", { "aria-label": "list" }, createElement("li", null, f.useT("common")("actions.save")), rows ? createElement(Rows) : null);
+    }
+    await renderAsync(inProvider(f, "en", createElement(Screen)));
+    act(() => arrive!());
+    expect(screen.queryByText("Loading…")).toBeNull();
+    expect(screen.getByText("Save changes")).toBeVisible();
+    expect(await screen.findByText("Letters of credit")).toBeInTheDocument();
+  });
+
+  it("a client navigation to a new route still suspends for its namespaces", async () => {
+    const f = await fresh();
+    function Lc() {
+      return createElement("h1", null, f.useT("lc")("register.title"));
+    }
+    function Home() {
+      return createElement("p", null, f.useT("common")("actions.save"));
+    }
+    const view = render(inProvider(f, "en", createElement(Home)));
+    await act(async () => {});
+    route.path = "/letters-of-credit";
+    act(() => {
+      view.rerender(inProvider(f, "en", createElement(Lc)));
+    });
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Letters of credit" })).toBeInTheDocument();
+  });
 });

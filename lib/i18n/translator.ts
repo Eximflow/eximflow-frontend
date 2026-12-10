@@ -97,3 +97,25 @@ function build<N extends Namespace>(namespace: N, locale: Locale, tree: MessageT
     },
   }) as T<N>;
 }
+
+const placeholders = new Map<string, unknown>();
+
+/**
+ * What a component shows for a namespace still loading after the screen is up (a dialog that just opened, rows that
+ * just arrived): empty strings, no warnings, `has` false. It re-renders with the catalogue a moment later.
+ */
+export function loadingTranslator<N extends Namespace>(namespace: N, locale: Locale): T<N> {
+  const key = `${locale}/${namespace}`;
+  let t = placeholders.get(key) as T<N> | undefined;
+  if (!t) {
+    t = createTranslator({
+      locale: icuLocale(locale),
+      messages: { [namespace]: {} } as unknown as Messages,
+      namespace,
+      onError() {},
+      getMessageFallback: () => "",
+    }) as T<N>;
+    placeholders.set(key, t);
+  }
+  return t;
+}

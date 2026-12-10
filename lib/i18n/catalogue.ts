@@ -141,6 +141,16 @@ async function importFile(locale: string, ns: string): Promise<MessageTree | nul
   return mod.default;
 }
 
+const listeners = new Set<() => void>();
+/** Called after any namespace finishes loading (or fails): useT re-renders the components still waiting for it. */
+export function subscribeCatalogue(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+function notify(): void {
+  for (const listener of [...listeners]) listener();
+}
+
 /**
  * One namespace in one locale, merged over English: from the cache, or imported (English and the locale's file in
  * parallel). The same promise is returned until it settles, so `use()` can suspend on it. A missing locale file
@@ -160,10 +170,13 @@ export function loadNamespace(locale: Locale, ns: Namespace): Promise<MessageTre
       .then(([en, over]) => {
         english[ns] ??= en ?? {};
         if (folder && over !== undefined) overlays.set(`${folder}/${ns}`, over);
-        return namespaceSync(locale, ns) ?? english[ns] ?? {};
+        const tree = namespaceSync(locale, ns) ?? english[ns] ?? {};
+        notify();
+        return tree;
       })
       .catch((error: unknown) => {
         failures.set(key, error);
+        notify();
         throw error;
       })
       .finally(() => pending.delete(key));

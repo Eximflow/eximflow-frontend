@@ -1,17 +1,39 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { CORE_NAMESPACES, loadFailure, loadNamespace, namespaceSync, preloadNamespaces, type MessageTree } from "./catalogue";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { CORE_NAMESPACES, loadFailure, loadNamespace, namespaceSync, preloadNamespaces, subscribeCatalogue, type MessageTree } from "./catalogue";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, PSEUDO_LOCALES, htmlLang, localeDir, type Direction, type Locale, type Namespace } from "./config";
 import { activeMessages, enMessages, setActiveMessages, type Messages } from "./messages";
-import { makeTranslator, type T } from "./translator";
+import { loadingTranslator, makeTranslator, type T } from "./translator";
 import { DEFAULT_LOCALE_CONTEXT, setLocaleContext } from "@/lib/locale-context";
 
 /** Namespaces the server rendered with, so I18nSeedScripts can hand them to the browser before hydration. */
 export type ServerScope = { used: Set<Namespace>; sent: Set<Namespace> };
 
-type I18nValue = { locale: Locale; messages: Messages; dir: Direction; timeZone?: string; scope?: ServerScope };
+/**
+ * The route the provider is rendering and the one it last committed. They differ while a client navigation renders
+ * (a transition, which keeps the old screen up while the new one suspends); nothing is committed until the first
+ * screen is up (hydrated, or a test's first render with every namespace it suspended for).
+ */
+class NavState {
+  private rendering: string | null = null;
+  private committed: string | null | undefined = undefined;
+  /** The provider is rendering this route. */
+  render(path: string | null): void {
+    this.rendering = path;
+  }
+  /** A commit happened: once nothing waits for a namespace, the screen being rendered is up. */
+  commit(): void {
+    if (!suspending.size) this.committed = this.rendering;
+  }
+  /** The first screen or the next route is still coming up (suspending is right: nothing on screen to hide). */
+  arriving(): boolean {
+    return this.committed === undefined || this.rendering !== this.committed;
+  }
+}
+
+type I18nValue = { locale: Locale; messages: Messages; dir: Direction; timeZone?: string; scope?: ServerScope; nav?: NavState };
 
 /** No namespaces given: a translated locale then loads even its core namespaces. */
 const NONE = {} as Messages;
@@ -51,7 +73,11 @@ export function I18nProvider({
   const format = formatLocale ?? (locale === DEFAULT_LOCALE || PSEUDO_LOCALES.includes(locale) ? DEFAULT_LOCALE_CONTEXT.formatLocale : htmlLang(locale));
   setLocaleContext({ uiLocale: locale, formatLocale: format, ...(timeZone ? { timeZone } : {}) });
   const [scope] = useState<ServerScope>(() => ({ used: new Set(), sent: new Set() }));
-  const value = useMemo(() => ({ locale, messages: catalogue, dir: localeDir(locale), timeZone, scope }), [locale, catalogue, timeZone, scope]);
+  const [nav] = useState(() => new NavState());
+  const pathname = usePathname();
+  nav.render(pathname);
+  useEffect(() => nav.commit(), [nav, pathname]);
+  const value = useMemo(() => ({ locale, messages: catalogue, dir: localeDir(locale), timeZone, scope, nav }), [locale, catalogue, timeZone, scope, nav]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
@@ -64,18 +90,31 @@ export function I18nProvider({
  *   t.rich("help", { b: (c) => <b>{c}</b> });
  */
 export function useT<N extends Namespace>(namespace: N): T<N> {
-  const { locale, messages, timeZone, scope } = useContext(I18nContext);
-  // The provider's catalogue, else the shared cache (the core, server seeds, earlier loads), else load and suspend.
-  // Suspends by throwing the import's promise rather than `use()`: React then re-renders the component from scratch
-  // once it settles, where `use()` would replay it with a different hook sequence ("Update hook called on initial
-  // render"), and calling `use()` on every render changes how already-loaded screens commit.
-  const tree = (messages[namespace] as MessageTree | undefined) ?? namespaceSync(locale, namespace) ?? suspendOn(locale, namespace);
-  if (scope && typeof window === "undefined" && !(CORE_NAMESPACES as readonly string[]).includes(namespace)) scope.used.add(namespace);
+  const { locale, messages, timeZone, scope, nav } = useContext(I18nContext);
+  // The provider's catalogue, else the shared cache (the core, server seeds, earlier loads).
+  const read = () => (messages[namespace] as MessageTree | undefined) ?? namespaceSync(locale, namespace);
+  const tree = useSyncExternalStore(subscribeCatalogue, read, read);
+  // The first screen (or the next one) is up once every component that suspended for a namespace has rendered.
+  useEffect(() => nav?.commit());
+  if (tree) suspending.delete(namespace);
+  else {
+    // Not loaded. While the first screen renders, or a client navigation renders the next one (a transition: the
+    // old screen stays up), suspend until it loads. Throwing the import's promise rather than `use()` makes React
+    // re-render the component from scratch once it settles (`use()` would replay it with a different hook sequence).
+    // Once a screen is up, a component that mounts later (a dialog, rows that just arrived) must not suspend: that
+    // would hide the nearest Suspense boundary — the trigger, the focused field, the open palette — mid-interaction.
+    // It renders empty strings instead and re-renders when the catalogue arrives (useSyncExternalStore above).
+    if (!nav || nav.arriving()) suspendOn(locale, namespace);
+    const failure = loadFailure(locale, namespace);
+    if (failure) throw failure;
+    loadNamespace(locale, namespace).catch(() => {});
+  }
+  if (tree && scope && typeof window === "undefined" && !(CORE_NAMESPACES as readonly string[]).includes(namespace)) scope.used.add(namespace);
   // Non-React code (lib/api/setup/copy.ts…) reads the active catalogue: keep namespaces loaded since in it. Browser
   // only: on the server that catalogue is shared by every request, and non-React code reads the cache there anyway.
-  if (scope && typeof window !== "undefined" && activeMessages()[namespace] !== tree) setActiveMessages({ ...activeMessages(), [namespace]: tree } as Messages);
-  const own = useMemo(() => ({ [namespace]: tree }) as unknown as Messages, [namespace, tree]);
-  return useMemo(() => makeTranslator(namespace, locale, own, timeZone), [namespace, locale, own, timeZone]);
+  if (tree && scope && typeof window !== "undefined" && activeMessages()[namespace] !== tree) setActiveMessages({ ...activeMessages(), [namespace]: tree } as Messages);
+  const own = useMemo(() => (tree ? ({ [namespace]: tree } as unknown as Messages) : null), [namespace, tree]);
+  return useMemo(() => (own ? makeTranslator(namespace, locale, own, timeZone) : loadingTranslator(namespace, locale)), [namespace, locale, own, timeZone]);
 }
 
 /**
@@ -94,10 +133,17 @@ export function PreloadNamespaces({ namespaces }: { namespaces: readonly Namespa
   return null;
 }
 
+/** Namespaces a component suspended for and hasn't rendered with yet: while any is, the screen is still coming up. */
+const suspending = new Set<Namespace>();
+
 /** Suspends the calling component until the namespace loads (the nearest Suspense boundary shows meanwhile). */
 function suspendOn(locale: Locale, namespace: Namespace): never {
   const failure = loadFailure(locale, namespace);
-  if (failure) throw failure;
+  if (failure) {
+    suspending.delete(namespace);
+    throw failure;
+  }
+  suspending.add(namespace);
   // The promise is thrown as is: React retries when it settles (a rejection is recorded above, not unhandled).
   const promise = loadNamespace(locale, namespace);
   promise.catch(() => {});
