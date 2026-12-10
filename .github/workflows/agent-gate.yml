@@ -77,7 +77,7 @@ jobs:
       - uses: actions/checkout@v4
         if: ${{ !cancelled() && steps.args.outputs.http != '' }}
         with:
-          repository: kushalninjatech/eximflow-backend
+          repository: Eximflow/eximflow-backend
           ref: dev
           path: backend
       - uses: astral-sh/setup-uv@v5
