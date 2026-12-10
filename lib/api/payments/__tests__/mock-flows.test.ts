@@ -265,10 +265,17 @@ describe("ageing", () => {
     expect(r.base?.total).not.toBeNull();
   });
 
-  it("names missing rates when the base currency has none", async () => {
-    const r = await paymentsApi.ageing({ currency: "CHF" });
-    expect(r.base).toBeNull();
-    expect(r.missing_rates.sort()).toEqual(["EUR", "GBP", "JPY", "USD"]);
+  it("treats currency as an invoice-currency filter and keeps the workspace base", async () => {
+    const all = await paymentsApi.ageing();
+    expect(all.base_currency).toBe("INR");
+    expect(all.totals.map((t) => t.currency).sort()).toContain("USD");
+    const usd = await paymentsApi.ageing({ currency: "USD" });
+    expect(usd.base_currency).toBe("INR");
+    expect(usd.totals.map((t) => t.currency)).toEqual(["USD"]);
+    expect(usd.missing_rates).toEqual([]);
+    expect(usd.base?.total).not.toBeNull();
+    const none = await paymentsApi.ageing({ currency: "CHF" });
+    expect(none.totals).toEqual([]);
   });
 });
 
