@@ -39,6 +39,15 @@ for (const person of ["owner", "viewer"] as Person[]) {
     });
 
     test("/payments/costs lists the seeded vendor bills", async ({ page }) => {
+      // The backend hides what we pay suppliers from the viewer role (403 costs_hidden): the page shows no access, not a crash.
+      if (person === "viewer") {
+        const denied = await api("meridian", person).raw("GET", "/vendor-bills", { query: { limit: 100 } });
+        expect(denied.status).toBe(403);
+        await page.goto("/payments/costs");
+        await expect(page.getByRole("heading", { level: 1, name: "Costs and vendor bills" })).toBeVisible();
+        await expect(page.getByText("This didn't load")).toHaveCount(0);
+        return;
+      }
       const bills = rowsOf(await api("meridian", person).get("/vendor-bills", { query: { limit: 100 } }));
       expect(bills.length).toBeGreaterThan(0);
       await page.goto("/payments/costs");
