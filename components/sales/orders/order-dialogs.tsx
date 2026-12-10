@@ -3,7 +3,8 @@
 /** SO-03 Attach buyer PO · SO-05 Cancel or short-close · SO-07 Create purchase orders. */
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { AiMark, useFormDraft } from "@/components/ai";
+import { AiMark } from "@/components/ai";
+import { useBuyerPoDraft } from "./buyer-po-draft";
 import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { cn } from "@/lib/cn";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -12,7 +13,7 @@ import { uploadForm, useUploadFile } from "@/lib/api/files";
 import type { SalesOrder, Fulfilment } from "@/lib/api/sales";
 import { attachPoBody, openToCancel, poSplitPreview, useCancelSalesOrderLine, useCreatePurchaseOrders, useUpdateSalesOrder, validateCancel } from "@/lib/api/sales-orders";
 import { supplierName } from "@/lib/api/sales/directory";
-import { applyBuyerPoDraft, buyerPoCurrent, buyerPoSubject, onlyBuyerPo } from "./draft-adapters";
+import { applyBuyerPoDraft, buyerPoCurrent, buyerPoSubject } from "./draft-adapters";
 import { Amount, qty, useSalesT, useSalesTx, useToday } from "../shared";
 import { formatMoney } from "@/lib/format";
 
@@ -33,17 +34,17 @@ export function AttachPoDialog({ open, onClose, so }: { open: boolean; onClose: 
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const outcome = useDraftOutcome();
-  const [suggested, setSuggested] = useState(false);
+  const [drafted, setDrafted] = useState<{ number?: string; date?: string }>({});
+  // The note stays only while a drafted value is still what the inputs show.
+  const suggested = (drafted.number !== undefined && drafted.number === number.trim()) || (drafted.date !== undefined && drafted.date === date);
   // The draft's own dialogs sit beside this dialog, not inside it: a modal opened inside a modal is made inert with its parent.
-  const draft = useFormDraft({
-    kind: "sales_order",
+  const draft = useBuyerPoDraft({
     subject: buyerPoSubject(so),
     outcome,
     current: () => buyerPoCurrent(so, number, date),
     apply: (picked) => {
-      // Only the PO number and date belong in this dialog; the rest of what the draft found is out of scope here.
-      const applied = applyBuyerPoDraft({ number: setNumber, date: setDate }, onlyBuyerPo(picked));
-      if (applied.length) setSuggested(true);
+      const applied = applyBuyerPoDraft({ number: setNumber, date: setDate }, picked);
+      setDrafted((d) => ({ ...d, ...Object.fromEntries(applied.map((f) => [f.path === "customer_po_number" ? "number" : "date", f.path === "customer_po_date" ? f.value.slice(0, 10) : f.value.trim()])) }));
       return applied;
     },
   });

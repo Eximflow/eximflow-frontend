@@ -16,7 +16,8 @@ export interface PoDraftHeader {
 }
 
 const text = (v: string | null | undefined) => (v ?? "").trim() || null;
-export const isBlankPoRow = (r: PoRow) => !(r.product_id || r.description || r.quantity || r.unit_price || r.packing);
+/** Same test as the screen's `live` rows, so `lines.N` means the same row everywhere. */
+export const isBlankPoRow = (r: PoRow) => !(r.product_id || r.description || r.quantity || r.unit_price);
 
 /** Every filled value of the form. `lines` are the non-blank rows in grid order, so `lines.N` means the same row going out and coming back. */
 export function purchaseOrderCurrent(h: PoDraftHeader, rows: readonly PoRow[]): Record<string, unknown> {
@@ -81,4 +82,17 @@ export function applyPurchaseOrderDraft<H extends PoDraftHeader>(state: { h: H; 
     }
   }
   return { h, rows, applied };
+}
+
+/** The drafted values still showing in the form: the label of every applied field the person hasn't changed since. */
+export function stillSuggested(applied: readonly { path: string; label: string; value: string }[], h: PoDraftHeader, rows: readonly PoRow[]): string[] {
+  const live = rows.filter((r) => !isBlankPoRow(r));
+  const labels = applied
+    .filter((a) => {
+      const line = /^lines\.(\d+)\.(\w+)$/.exec(a.path);
+      const now = line ? (live[Number(line[1])] as unknown as Record<string, unknown> | undefined)?.[line[2]] : (h as unknown as Record<string, unknown>)[a.path];
+      return String(now ?? "") === (a.path === "currency" ? a.value.toUpperCase() : a.value);
+    })
+    .map((a) => a.label);
+  return [...new Set(labels)];
 }

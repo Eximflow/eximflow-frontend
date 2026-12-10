@@ -14,9 +14,10 @@ import { mockError, mockResponse } from "@/lib/api/core/mock";
 import { resetMockGates, setMockWorkspaceAi } from "@/lib/api/me/mock";
 import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
 import { SALES_ORDERS } from "@/lib/api/purchasing";
+import { productsApi } from "@/lib/api/products";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { NewPurchaseOrderScreen } from "../new-order";
-import { applyPurchaseOrderDraft, purchaseOrderCurrent, purchaseOrderSubject, type PoDraftHeader } from "../draft-adapters";
+import { applyPurchaseOrderDraft, purchaseOrderCurrent, purchaseOrderSubject, stillSuggested, type PoDraftHeader } from "../draft-adapters";
 import { blankPoRow } from "../po-lines";
 
 const CARGO_READY = "10 Jan 2027";
@@ -156,6 +157,48 @@ describe("purchase order draft", () => {
     fireEvent.click(within(source).getByRole("button", { name: /^Draft$/ }));
     await waitFor(() => expect(screen.queryByText(/^Choose what to draft from/)).toBeNull());
     expect(await screen.findByText("AI is off for drafts")).toBeInTheDocument();
+  });
+});
+
+describe("purchase order draft: products and edits", () => {
+  it("looks a drafted product's code up on demand and drops the note for a field the person edits", async () => {
+    const calls: string[] = [];
+    const real = productsApi().get.bind(productsApi());
+    const product = (await productsApi().list({ limit: 30 })).items[0];
+    vi.spyOn(productsApi(), "get").mockImplementation((id, signal) => {
+      calls.push(id);
+      return real(id, signal);
+    });
+    defineMockOp("create_ai_draft", () =>
+      mockResponse({
+        draft_id: "55555555-5555-4555-8555-555555555555",
+        kind: "purchase_order",
+        fields: [
+          { path: "lines.0.product_id", label: "Product", value: product.id, display: null, confidence: 0.95, reasoning: null, evidence: [{ kind: "text", quote: "x", source_label: "Pasted text", verified: true }] },
+          { path: "incoterm_place", label: "Named place", value: "Kandla", display: null, confidence: 0.95, reasoning: null, evidence: [{ kind: "text", quote: "Kandla", source_label: "Pasted text", verified: true }] },
+        ],
+        missing: [],
+        run: { id: "22222222-2222-4222-8222-222222222222", model: "m", prompt_version: "purchase_order@1" },
+      } as never),
+    );
+    render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+    await screen.findByLabelText(/Cargo ready/);
+    await draft();
+    fireEvent.click(await screen.findByRole("button", { name: /^Use \d+ fields?$/ }));
+    const grid = await screen.findByRole("grid");
+    await waitFor(() => expect(grid).toHaveTextContent(product.sku));
+    expect(calls).toEqual([product.id]);
+    expect(screen.getByTestId("po-draft-suggested")).toHaveTextContent("Named place");
+    fireEvent.change(screen.getByLabelText(/^Named place|Place/i), { target: { value: "Mundra" } });
+    await waitFor(() => expect(screen.getByTestId("po-draft-suggested")).not.toHaveTextContent("Named place"));
+    expect(screen.getByTestId("po-draft-suggested")).toHaveTextContent("Product");
+  });
+
+  it("stillSuggested keeps only values that are still showing", () => {
+    const h = { supplier_id: "", currency: "USD", incoterm: "FOB", incoterm_place: "", payment_terms: "", order_date: "2026-12-11", cargo_ready_date: "", sales_order_id: "" } as PoDraftHeader;
+    const rows = [{ ...blankPoRow(), quantity: "10" }];
+    const applied = [{ path: "incoterm", label: "Incoterm", value: "FOB" }, { path: "currency", label: "Currency", value: "usd" }, { path: "lines.0.quantity", label: "Quantity", value: "12" }, { path: "payment_terms", label: "Payment terms", value: "30 days" }];
+    expect(stillSuggested(applied, h, rows)).toEqual(["Incoterm", "Currency"]);
   });
 });
 

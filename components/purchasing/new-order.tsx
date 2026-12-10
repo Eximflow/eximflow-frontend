@@ -15,8 +15,8 @@ import { useCreatePurchaseOrder } from "@/lib/api/purchasing/hooks";
 import { Section, useApiErrorText, useApiFieldErrors, useIssueText, usePermSet, useToday } from "@/components/products/shared";
 import { NoAccess } from "@/components/shell/states";
 import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
-import { useProducts } from "@/lib/api/products/hooks";
-import { applyPurchaseOrderDraft, purchaseOrderCurrent, purchaseOrderSubject } from "./draft-adapters";
+import { productsApi } from "@/lib/api/products";
+import { applyPurchaseOrderDraft, purchaseOrderCurrent, purchaseOrderSubject, stillSuggested } from "./draft-adapters";
 import { blankPoRow, toGrid, usePoColumns, usePoTotals, type PoRow } from "./po-lines";
 
 const DRAFT_KEY = "eximflow:new-po-draft";
@@ -59,8 +59,7 @@ export function NewPurchaseOrderScreen() {
   const [error, setError] = useState<string | null>(null);
   // "Draft with AI": the labels of the fields the draft put in the form; they stay marked until the form is saved.
   const outcome = useDraftOutcome();
-  const catalogue = useProducts({}, { limit: 200 });
-  const [suggested, setSuggested] = useState<string[]>([]);
+  const [applied, setApplied] = useState<{ path: string; label: string; value: string }[]>([]);
 
   // Autosaved local draft, restored on the next visit.
   useEffect(() => {
@@ -99,6 +98,7 @@ export function NewPurchaseOrderScreen() {
     { currency: h.currency, incoterm: (h.incoterm || null) as never, freight_amount: h.freight_amount || null, insurance_amount: h.insurance_amount || null, insurance_rate_pct: h.insurance_rate_pct || null, insurance_cover_pct: h.insurance_cover_pct || "110", discount_pct: h.discount_pct || null, discount_amount: null },
     true,
   );
+  const suggested = stillSuggested(applied, h, rows);
   const set = <K extends keyof Header>(k: K, v: Header[K]) => setH((x) => ({ ...x, [k]: v }));
   const errs: Record<string, string> = { ...(submitted && !h.supplier_id ? { supplier_id: t("create.supplierRequired") } : {}), ...(submitted && !live.length ? { lines: t("create.linesRequired") } : {}), ...server };
 
@@ -129,7 +129,7 @@ export function NewPurchaseOrderScreen() {
     try {
       const po = await create.mutateAsync(body);
       outcome.saved(body);
-      setSuggested([]);
+      setApplied([]);
       try {
         window.localStorage.removeItem(DRAFT_KEY);
       } catch {
@@ -169,7 +169,7 @@ export function NewPurchaseOrderScreen() {
     setH(blankHeader());
     setRows([blankPoRow(), blankPoRow()]);
     setRestored(false);
-    setSuggested([]);
+    setApplied([]);
     outcome.discarded();
   };
 
@@ -204,11 +204,18 @@ export function NewPurchaseOrderScreen() {
               outcome={outcome}
               current={() => purchaseOrderCurrent(h, rows)}
               apply={(picked) => {
-                const r = applyPurchaseOrderDraft({ h, rows }, picked, (id) => catalogue.items.find((p) => p.id === id)?.sku ?? "");
+                const r = applyPurchaseOrderDraft({ h, rows }, picked);
                 if (r.applied.length) {
                   setH(r.h);
                   setRows(r.rows);
-                  setSuggested((x) => [...new Set([...x, ...r.applied.map((f) => f.label)])]);
+                  setApplied((x) => [...x.filter((a) => !r.applied.some((f) => f.path === a.path)), ...r.applied.map((f) => ({ path: f.path, label: f.label, value: f.value }))]);
+                  // The grid shows a product's code: look the drafted products up when they land (works beyond any catalogue page).
+                  for (const f of r.applied.filter((x) => /\.product_id$/.test(x.path))) {
+                    void productsApi()
+                      .get(f.value)
+                      .then((p) => setRows((rs) => rs.map((row) => (row.product_id === p.id && !row.sku ? { ...row, sku: p.sku } : row))))
+                      .catch(() => {});
+                  }
                 }
                 return r.applied;
               }}

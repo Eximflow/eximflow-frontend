@@ -211,7 +211,10 @@ function filled(obj: unknown, path: string): boolean {
   return isFilledValue(cur);
 }
 
-const SUBJECTS = new Set(["requirement", "document", "party", "quotation", "sales_order", "purchase_order"]);
+const SUBJECTS = new Set(["requirement", "document", "party", "quotation"]);
+// --- 259 per-kind subjects (the backend's _KIND_SUBJECTS): a sales_order draft starts from a quotation, a purchase_order draft from a sales order
+const KIND_SUBJECTS: Partial<Record<Kind, Set<string>>> = { sales_order: new Set(["quotation", "party", "document"]), purchase_order: new Set(["sales_order", "party", "document"]) };
+// --- end 259
 
 
 let registered = false;
@@ -231,7 +234,7 @@ function defineHandlers(): void {
     requirePermission("trade:write");
     requireAi("form_drafts");
     const b = body!;
-    if (b.subject && b.kind !== "message" && !SUBJECTS.has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
+    if (b.subject && b.kind !== "message" && !(KIND_SUBJECTS[b.kind as Kind] ?? SUBJECTS).has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
     const s = b.source;
     const given = s ? [s.message_id, s.document_id, s.text].filter((x) => x !== undefined && x !== null).length : 0;
     if (s && given !== 1) throw validationError({ source: "Give exactly one of message_id, document_id or text." });

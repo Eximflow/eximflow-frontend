@@ -55,8 +55,8 @@ function recordRequests(): Req[] {
     return mockResponse({
       draft_id: "33333333-3333-4333-8333-333333333333",
       kind: "sales_order",
-      fields: [text("customer_po_number", "Buyer PO number", "PO-4471-26"), text("customer_po_date", "Buyer PO date", "2026-12-01"), text("latest_ship_date", "Latest ship date", "2027-01-31")],
-      missing: [],
+      fields: [text("customer_po_number", "Buyer PO number", "PO-4471-26"), text("customer_po_date", "Buyer PO date", "2026-12-01"), text("latest_ship_date", "Latest ship date", "2027-01-31"), text("payment_terms", "Payment terms", "30 days"), text("lines.0.description", "Description", "Extra line")],
+      missing: [{ path: "lines.0.unit_price", label: "Unit price", reason: "no_cost_price" }],
       run: { id: "44444444-4444-4444-8444-444444444444", model: "m", prompt_version: "sales_order@1" },
     } as never);
   });
@@ -80,7 +80,13 @@ describe("Attach buyer PO draft", () => {
     const onClose = vi.fn();
     render(<AttachPoDialog open onClose={onClose} so={so} />, { wrapper: Providers });
     await draftFromText();
-    fireEvent.click(await screen.findByRole("button", { name: /^Use \d+ fields?$/ }));
+    // The review lists only the PO number and date: the other fields and the missing row are cut before it opens.
+    const use = await screen.findByRole("button", { name: "Use 2 fields" });
+    const review = use.closest("dialog") as HTMLElement;
+    expect(within(review).getByText("Buyer PO number")).toBeInTheDocument();
+    expect(within(review).getByText("Buyer PO date")).toBeInTheDocument();
+    for (const gone of ["Latest ship date", "Payment terms", "Description", "Unit price"]) expect(within(review).queryByText(gone)).toBeNull();
+    fireEvent.click(use);
     expect(seen).toHaveLength(1);
     expect(seen[0]).toMatchObject({ kind: "sales_order", subject: { type: "quotation", id: Q }, current: { customer_id: so.customer_id, currency: so.currency } });
     expect(seen[0].current?.lines).toHaveLength(so.lines.length);
@@ -88,6 +94,15 @@ describe("Attach buyer PO draft", () => {
     expect(screen.getByTestId("po-draft-suggested")).toHaveTextContent("Suggested by AI");
     // Only the number and date were applied (the extra field was dropped) and nothing was attached yet.
     expect(await screen.findByText("2 fields filled by AI")).toBeInTheDocument();
+    // Editing a drafted value removes the note once nothing drafted is left showing.
+    fireEvent.change(screen.getByRole("textbox", { name: /Buyer PO/ }), { target: { value: "PO-9" } });
+    expect(screen.getByTestId("po-draft-suggested")).toBeInTheDocument(); // the date is still the drafted one
+    fireEvent.change(screen.getByRole("textbox", { name: /PO date/ }), { target: { value: "2 Dec 2026" } });
+    fireEvent.blur(screen.getByRole("textbox", { name: /PO date/ }));
+    await waitFor(() => expect(screen.queryByTestId("po-draft-suggested")).toBeNull());
+    fireEvent.change(screen.getByRole("textbox", { name: /Buyer PO/ }), { target: { value: "PO-4471-26" } });
+    fireEvent.change(screen.getByRole("textbox", { name: /PO date/ }), { target: { value: "1 Dec 2026" } });
+    fireEvent.blur(screen.getByRole("textbox", { name: /PO date/ }));
     expect((await salesOrdersApi.get(so.id)).customer_po_number).toBe(stored);
     expect(onClose).not.toHaveBeenCalled();
     expect(outcomes).toHaveLength(0);
