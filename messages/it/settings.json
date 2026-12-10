@@ -245,9 +245,9 @@
       "trader": "Commerciante"
     },
     "roleHelp": {
-      "exporter": "Vendete merci all'estero.",
-      "importer": "Acquistate merci dall'estero.",
-      "trader": "Acquistate e vendete all'estero senza che le merci transitino dal Suo paese."
+      "exporter": "Vende merci all'estero.",
+      "importer": "Acquista merci dall'estero.",
+      "trader": "Acquista e vende all'estero senza che le merci transitino dal Suo paese."
     },
     "months": {
       "january": "Gennaio",
