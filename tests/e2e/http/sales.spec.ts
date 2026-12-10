@@ -236,7 +236,7 @@ test("ac5 converting with a buyer PO creates the order and the proforma download
   await dialog.getByRole("checkbox", { name: /Issue the proforma invoice now/ }).check();
   await dialog.getByRole("button", { name: "Create order and issue proforma" }).click();
   // The toast first: it fades while the order page settles.
-  await expectToast(page, /Sales order SO-.* created with proforma/);
+  await expectToast(page, /Sales order SO\/.* created with proforma PI\//);
   await expect(page.locator("[data-screen=SO-02]")).toBeVisible();
   await expect(page.getByText("PI issued").first()).toBeVisible();
   // The PO file was kept with the new order.
