@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import backendView from "./fixtures/backend-view.ci.json";
+import devLayout from "./fixtures/legacy-layout.dev.json";
 import {
   addBlock,
   availableKinds,
@@ -21,6 +22,7 @@ import {
   requiredItems,
   updateBlock,
   type BlockKind,
+  upgradeLegacyLayout,
   type Layout,
 } from "../logic/layout";
 import { LEGACY_SOURCE_NAMES } from "../logic/template-view";
@@ -293,3 +295,67 @@ function everythingOn(): Layout {
   out = { ...out, blocks: out.blocks.map((b) => (b.items ? { ...b, items: b.items.map((i) => ({ ...i, on: true })) } : b)) };
   return updateBlock(out, out.blocks.find((b) => b.kind === "title")!.id, { text: "" });
 }
+
+describe("totals discount", () => {
+  it("prints the discount, under its own data-field, only when there is one (PI and quotations must agree on it)", () => {
+    const src = layoutSource(defaultLayout("PI", "en"));
+    expect(src).toContain('{% if totals.discount %}');
+    expect(src).toContain('data-field="totals.discount"');
+    const pi = defaultLayout("PI", "en").blocks.find((b) => b.kind === "totals")!;
+    expect(pi.items!.find((i) => i.key === "discount")).toMatchObject({ on: true, label: "Discount" });
+    const view = { ...(sample("PI") as Record<string, unknown>) };
+    const totals = { ...(view.totals as object), discount: "50.00" };
+    expect(renderTemplate(src, { ...view, totals }).html).toContain('data-field="totals.discount">50.00<');
+    expect(renderTemplate(src, view).html).not.toContain('data-field="totals.discount"');
+  });
+});
+
+describe("titles follow the layout's language", () => {
+  it.each([["es", "Factura comercial"], ["fr", "Facture commerciale"], ["ar", "فاتورة تجارية"], ["en", "Commercial invoice"], ["pt-BR", "Fatura comercial"]])("%s", (lang, title) => {
+    expect(defaultLayout("CI", lang).blocks.find((b) => b.kind === "title")!.text).toBe(title);
+  });
+
+  it("re-words the title with the rest when the language changes", () => {
+    const l = relabel(defaultLayout("CI", "en"), "fr");
+    expect(l.blocks.find((b) => b.kind === "title")!.text).toBe("Facture commerciale");
+  });
+});
+
+describe("a layout saved by origin/dev before #28 (captured fixture)", () => {
+  const old = devLayout as unknown as { layout: Layout; source: string };
+
+  it("is still recognised as an unedited old save, so the generator can't drift away from what was stored", () => {
+    const layout = normalizeLayout(old.layout)!;
+    expect(old.source).toContain("{{ doc_number }}");
+    expect(legacyLayoutSource(layout).replace(/^<!--.*-->\n/, "")).toBe(old.source.replace(/^<!--.*-->\n/, ""));
+    expect(readLayout(old.source)).toMatchObject({ state: "layout", legacy: true });
+  });
+
+  it("opens ready for the backend: route block, discount, translated title; saving passes the backend's names", () => {
+    const read = readLayout(old.source, "CI");
+    if (read.state !== "layout") throw new Error("expected a layout");
+    expect(read.layout.blocks.map((b) => b.kind)).toContain("route");
+    expect(read.layout.blocks.findIndex((b) => b.kind === "route")).toBe(read.layout.blocks.findIndex((b) => b.kind === "references") + 1);
+    expect(read.layout.blocks.find((b) => b.kind === "title")!.text).toBe("Factura comercial");
+    const src = layoutSource(read.layout);
+    expect(src).toContain('data-field="transport.pol"');
+    expect(src).not.toContain("letterhead_lines");
+  });
+
+  it("turns on the packing list's HS code and quantity columns, and adds the route", () => {
+    const pl = defaultLayout("PL", "en");
+    const lines = pl.blocks.find((b) => b.kind === "lines")!;
+    let old = { ...pl, blocks: pl.blocks.filter((b) => b.kind !== "route").map((b) => (b.id === lines.id ? { ...b, items: b.items!.map((i) => (i.key === "hs_code" || i.key === "quantity" ? { ...i, on: false } : i)) } : b)) };
+    old = { ...old, blocks: old.blocks.map((b) => (b.kind === "title" ? { ...b, text: "" } : b)) };
+    const read = readLayout(legacyLayoutSource(old), "PL");
+    if (read.state !== "layout") throw new Error("expected a layout");
+    expect(read.layout.blocks.some((b) => b.kind === "route")).toBe(true);
+    expect(read.layout.blocks.find((b) => b.kind === "lines")!.items!.filter((i) => i.on).map((i) => i.key)).toEqual(expect.arrayContaining(["hs_code", "quantity"]));
+    expect(read.layout.blocks.find((b) => b.kind === "title")!.text).toBe("Packing list");
+  });
+
+  it("leaves a layout that already has what the backend needs alone", () => {
+    const l = defaultLayout("CI", "en");
+    expect(upgradeLegacyLayout(l, "CI")).toEqual(l);
+  });
+});

@@ -1289,6 +1289,7 @@
       "unit_price": "unit price",
       "amount": "amount",
       "goods": "goods value",
+      "discount": "discount",
       "freight": "freight",
       "insurance": "insurance",
       "total": "total and currency",

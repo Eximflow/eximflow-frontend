@@ -81,7 +81,7 @@ export const BLOCK_SPECS: Record<BlockKind, BlockSpec> = {
   route: { items: ["pol", "pod", "vessel"], unique: true, group: "parties" },
   goods: { heading: true, unique: true, group: "goods" },
   lines: { items: ["description", "hs_code", "marks", "sku", "origin_country", "quantity", "packages_count", "net_weight", "gross_weight", "volume", "unit_price", "amount"], unique: true, group: "goods" },
-  totals: { items: ["goods", "freight", "insurance", "total"], unique: true, group: "goods" },
+  totals: { items: ["goods", "discount", "freight", "insurance", "total"], unique: true, group: "goods" },
   packing: { items: ["packages", "net", "gross", "containers"], unique: true, group: "goods" },
   terms: { items: ["incoterm", "payment"], unique: true, group: "closing" },
   declaration: { heading: true, text: true, unique: true, group: "closing" },
@@ -107,6 +107,7 @@ const EN: Words = {
   description: "Description", hs_code: "HS code", marks: "Marks", sku: "Item code", origin_country: "Origin", quantity: "Quantity",
   packages_count: "Packages", net_weight: "Net (kg)", gross_weight: "Gross (kg)", volume: "Volume (m³)", unit_price: "Unit price", amount: "Amount",
   goods: "Goods", freight: "Freight", insurance: "Insurance", total: "Total",
+    discount: "Discount", title_CI: "Commercial invoice", title_PI: "Proforma invoice", title_PL: "Packing list", title_QUOTATION: "Quotation", title_SUPPLIER_PO: "Purchase order", title_COO: "Certificate of origin", title_SI: "Shipping instructions", title_VGM: "VGM declaration", title_DGD: "Dangerous goods declaration", title_INS: "Insurance", title_LC_COVER: "Covering letter", title_DRAFT: "Bill of exchange",
   packages: "Packages", net: "Net weight (kg)", gross: "Gross weight (kg)", containers: "Containers",
   incoterm: "Delivery terms", payment: "Payment",
   goodsHeading: "Description of goods", declarationHeading: "Declaration",
@@ -124,6 +125,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "Descripción", hs_code: "Código SA", marks: "Marcas", sku: "Código", origin_country: "Origen", quantity: "Cantidad",
     packages_count: "Bultos", net_weight: "Neto (kg)", gross_weight: "Bruto (kg)", volume: "Volumen (m³)", unit_price: "Precio unitario", amount: "Importe",
     goods: "Mercancía", freight: "Flete", insurance: "Seguro", total: "Total",
+    discount: "Descuento", title_CI: "Factura comercial", title_PI: "Factura proforma", title_PL: "Lista de empaque", title_QUOTATION: "Cotización", title_SUPPLIER_PO: "Orden de compra", title_COO: "Certificado de origen", title_SI: "Instrucciones de embarque", title_VGM: "Declaración VGM", title_DGD: "Declaración de mercancías peligrosas", title_INS: "Seguro", title_LC_COVER: "Carta de presentación", title_DRAFT: "Letra de cambio",
     packages: "Bultos", net: "Peso neto (kg)", gross: "Peso bruto (kg)", containers: "Contenedores",
     incoterm: "Condiciones de entrega", payment: "Pago",
     goodsHeading: "Descripción de la mercancía", declarationHeading: "Declaración",
@@ -138,6 +140,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "Descrição", hs_code: "Código SH", marks: "Marcas", sku: "Código", origin_country: "Origem", quantity: "Quantidade",
     packages_count: "Volumes", net_weight: "Líquido (kg)", gross_weight: "Bruto (kg)", volume: "Volume (m³)", unit_price: "Preço unitário", amount: "Valor",
     goods: "Mercadorias", freight: "Frete", insurance: "Seguro", total: "Total",
+    discount: "Desconto", title_CI: "Fatura comercial", title_PI: "Fatura proforma", title_PL: "Romaneio", title_QUOTATION: "Cotação", title_SUPPLIER_PO: "Pedido de compra", title_COO: "Certificado de origem", title_SI: "Instruções de embarque", title_VGM: "Declaração VGM", title_DGD: "Declaração de mercadorias perigosas", title_INS: "Seguro", title_LC_COVER: "Carta de apresentação", title_DRAFT: "Letra de câmbio",
     packages: "Volumes", net: "Peso líquido (kg)", gross: "Peso bruto (kg)", containers: "Contêineres",
     incoterm: "Condições de entrega", payment: "Pagamento",
     goodsHeading: "Descrição das mercadorias", declarationHeading: "Declaração",
@@ -152,6 +155,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "Désignation", hs_code: "Code SH", marks: "Marques", sku: "Référence", origin_country: "Origine", quantity: "Quantité",
     packages_count: "Colis", net_weight: "Net (kg)", gross_weight: "Brut (kg)", volume: "Volume (m³)", unit_price: "Prix unitaire", amount: "Montant",
     goods: "Marchandises", freight: "Fret", insurance: "Assurance", total: "Total",
+    discount: "Remise", title_CI: "Facture commerciale", title_PI: "Facture proforma", title_PL: "Liste de colisage", title_QUOTATION: "Devis", title_SUPPLIER_PO: "Bon de commande", title_COO: "Certificat d'origine", title_SI: "Instructions d'expédition", title_VGM: "Déclaration VGM", title_DGD: "Déclaration de marchandises dangereuses", title_INS: "Assurance", title_LC_COVER: "Lettre d'accompagnement", title_DRAFT: "Lettre de change",
     packages: "Colis", net: "Poids net (kg)", gross: "Poids brut (kg)", containers: "Conteneurs",
     incoterm: "Conditions de livraison", payment: "Paiement",
     goodsHeading: "Désignation des marchandises", declarationHeading: "Déclaration",
@@ -166,6 +170,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "Beschreibung", hs_code: "HS-Code", marks: "Markierung", sku: "Artikelnr.", origin_country: "Ursprung", quantity: "Menge",
     packages_count: "Packstücke", net_weight: "Netto (kg)", gross_weight: "Brutto (kg)", volume: "Volumen (m³)", unit_price: "Einzelpreis", amount: "Betrag",
     goods: "Waren", freight: "Fracht", insurance: "Versicherung", total: "Gesamt",
+    discount: "Rabatt", title_CI: "Handelsrechnung", title_PI: "Proformarechnung", title_PL: "Packliste", title_QUOTATION: "Angebot", title_SUPPLIER_PO: "Bestellung", title_COO: "Ursprungszeugnis", title_SI: "Verschiffungsanweisung", title_VGM: "VGM-Erklärung", title_DGD: "Gefahrgutdeklaration", title_INS: "Versicherung", title_LC_COVER: "Begleitschreiben", title_DRAFT: "Wechsel",
     packages: "Packstücke", net: "Nettogewicht (kg)", gross: "Bruttogewicht (kg)", containers: "Container",
     incoterm: "Lieferbedingungen", payment: "Zahlung",
     goodsHeading: "Warenbeschreibung", declarationHeading: "Erklärung",
@@ -180,6 +185,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "الوصف", hs_code: "رمز النظام المنسق", marks: "العلامات", sku: "رمز الصنف", origin_country: "المنشأ", quantity: "الكمية",
     packages_count: "الطرود", net_weight: "الصافي (كغ)", gross_weight: "الإجمالي (كغ)", volume: "الحجم (م³)", unit_price: "سعر الوحدة", amount: "المبلغ",
     goods: "البضائع", freight: "الشحن", insurance: "التأمين", total: "الإجمالي",
+    discount: "الخصم", title_CI: "فاتورة تجارية", title_PI: "فاتورة مبدئية", title_PL: "قائمة التعبئة", title_QUOTATION: "عرض سعر", title_SUPPLIER_PO: "أمر شراء", title_COO: "شهادة المنشأ", title_SI: "تعليمات الشحن", title_VGM: "إقرار الوزن الإجمالي المتحقق", title_DGD: "إقرار البضائع الخطرة", title_INS: "التأمين", title_LC_COVER: "خطاب مرافق", title_DRAFT: "كمبيالة",
     packages: "الطرود", net: "الوزن الصافي (كغ)", gross: "الوزن الإجمالي (كغ)", containers: "الحاويات",
     incoterm: "شروط التسليم", payment: "الدفع",
     goodsHeading: "وصف البضائع", declarationHeading: "إقرار",
@@ -194,6 +200,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "品名", hs_code: "HS编码", marks: "唛头", sku: "货号", origin_country: "原产地", quantity: "数量",
     packages_count: "件数", net_weight: "净重（千克）", gross_weight: "毛重（千克）", volume: "体积（立方米）", unit_price: "单价", amount: "金额",
     goods: "货值", freight: "运费", insurance: "保险费", total: "合计",
+    discount: "折扣", title_CI: "商业发票", title_PI: "形式发票", title_PL: "装箱单", title_QUOTATION: "报价单", title_SUPPLIER_PO: "采购订单", title_COO: "原产地证书", title_SI: "装运指示", title_VGM: "VGM声明", title_DGD: "危险货物申报单", title_INS: "保险", title_LC_COVER: "寄单函", title_DRAFT: "汇票",
     packages: "件数", net: "净重（千克）", gross: "毛重（千克）", containers: "集装箱",
     incoterm: "交货条件", payment: "付款方式",
     goodsHeading: "货物描述", declarationHeading: "声明",
@@ -209,22 +216,6 @@ export function layoutWords(lang: string): Words {
 }
 
 /* ---------------- defaults ---------------- */
-
-/** Document headings (the backend's view carries no title, only the type code). */
-const TITLES: Partial<Record<ComposeDocType, string>> = {
-  CI: "Commercial invoice",
-  PI: "Proforma invoice",
-  PL: "Packing list",
-  QUOTATION: "Quotation",
-  SUPPLIER_PO: "Purchase order",
-  COO: "Certificate of origin",
-  SI: "Shipping instructions",
-  VGM: "VGM declaration",
-  DGD: "Dangerous goods declaration",
-  INS: "Insurance",
-  LC_COVER: "Covering letter",
-  DRAFT: "Bill of exchange",
-};
 
 const PRICED = (type: ComposeDocType) => type !== "PL" && type !== "SI" && type !== "VGM" && type !== "COO" && type !== "DGD";
 
@@ -264,7 +255,7 @@ export function newBlock(kind: BlockKind, lang: string, id: string, type?: Compo
       b.items = items(kind, w, type && !PRICED(type) ? ["description", "hs_code", "marks", "quantity", "packages_count", "net_weight", "gross_weight"] : ["description", "hs_code", "quantity", "unit_price", "amount"]);
       break;
     case "totals":
-      b.items = items(kind, w, ["goods", "freight", "insurance", "total"]);
+      b.items = items(kind, w, ["goods", "discount", "freight", "insurance", "total"]);
       break;
     case "packing":
       b.items = items(kind, w, ["packages", "net", "gross", "containers"]);
@@ -301,7 +292,7 @@ export function defaultLayout(type: ComposeDocType, lang: string): Layout {
   kinds.push("signature");
   const blocks = kinds.map((k, i) => newBlock(k, lang, `b${i + 1}`, type));
   const title = blocks.find((b) => b.kind === "title");
-  if (title) title.text = TITLES[type] ?? "";
+  if (title) title.text = layoutWords(lang)[`title_${type}`] ?? "";
   return { v: 1, lang, blocks };
 }
 
@@ -431,7 +422,7 @@ const VALUE: Record<string, Record<string, string>> = {
     consignee: textLines("consignee.text", "consignee.lines"),
     notify: `{% if notify.text %}${textLines("notify.text", "notify.lines")}{% endif %}`,
   },
-  totals: { goods: "totals.subtotal", freight: "totals.freight", insurance: "totals.insurance", total: "totals.amount" },
+  totals: { goods: "totals.subtotal", discount: "totals.discount", freight: "totals.freight", insurance: "totals.insurance", total: "totals.amount" },
 };
 
 /** The cell of one table column: the line's own value, with the unit the backend prints beside it. */
@@ -691,7 +682,31 @@ export type LayoutRead =
   /** Written by hand (or the EximFlow standard): no layout in it. */
   | { state: "none" };
 
-export function readLayout(source: string): LayoutRead {
+/**
+ * An old save made ready for the backend: the route block (ports are agreed values on CI, PI and PL), the packing
+ * list's HS code and quantity columns, the totals' discount and the document's title. Saving it then passes the
+ * backend's agreement check. Only done for a layout that was written the old way and not edited since.
+ */
+export function upgradeLegacyLayout(layout: Layout, type: ComposeDocType): Layout {
+  let out = layout;
+  if ((type === "CI" || type === "PI" || type === "PL") && !out.blocks.some((b) => b.kind === "route")) {
+    const after = Math.max(out.blocks.findIndex((b) => b.kind === "references"), out.blocks.findIndex((b) => b.kind === "parties"));
+    out = addBlock(out, "route", after + 1, type).layout;
+  }
+  const on = (kind: BlockKind, keys: string[]) => {
+    const block = out.blocks.find((b) => b.kind === kind);
+    if (block?.items) out = updateBlock(out, block.id, { items: block.items.map((i) => (keys.includes(i.key) ? { ...i, on: true } : i)) });
+  };
+  if (!PRICED(type)) {
+    if (type === "PL") on("lines", ["hs_code", "quantity"]);
+  } else on("totals", ["discount"]);
+  const title = out.blocks.find((b) => b.kind === "title");
+  const named = layoutWords(out.lang)[`title_${type}`];
+  if (title && !title.text?.trim() && named) out = updateBlock(out, title.id, { text: named });
+  return out;
+}
+
+export function readLayout(source: string, type?: ComposeDocType): LayoutRead {
   const m = MARKER.exec(source);
   if (!m) return { state: "none" };
   let layout: Layout | null = null;
@@ -701,8 +716,10 @@ export function readLayout(source: string): LayoutRead {
     layout = null;
   }
   if (!layout) return { state: "none" };
-  if (layoutSource(layout) === source) return { state: "layout", layout };
-  if (legacyLayoutSource(layout) === source) return { state: "layout", layout, legacy: true };
+  // The page, not the stored layout line: a save from before an item existed lacks it in the JSON (it is read back switched off).
+  const page = (src: string) => src.replace(MARKER, "");
+  if (page(layoutSource(layout)) === page(source)) return { state: "layout", layout };
+  if (page(legacyLayoutSource(layout)) === page(source)) return { state: "layout", layout: type ? upgradeLegacyLayout(layout, type) : layout, legacy: true };
   return { state: "edited", layout };
 }
 
