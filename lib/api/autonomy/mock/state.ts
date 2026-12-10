@@ -29,6 +29,7 @@ import type {
   ShadowSample,
   ShadowSamplePage,
 } from "../types";
+import { ROLE_ORDER } from "@/lib/api/roles/logic";
 import { mockActor, newId, requirePermission } from "./actor";
 import { accuracyFixtures, evidenceFixtures, policyFixtures, sampleFixtures, settingsFixture, type PolicyRow } from "./fixtures";
 
@@ -323,8 +324,8 @@ export function getSettings(): AiWorkspaceSettings {
   return structuredClone(settings);
 }
 
-export function putSettings(body: AiWorkspaceSettingsUpdate, ifMatch?: string | null): AiWorkspaceSettings {
-  requirePermission("automations:manage");
+export function putSettings(body: AiWorkspaceSettingsUpdate, ifMatch?: string | null, liveCustomRoleIds?: ReadonlySet<string>): AiWorkspaceSettings {
+  requirePermission("settings:manage");
   if (ifMatch) {
     const v = versionOf(ifMatch);
     if (v !== settings.version) throw mockError(412, "Someone changed these settings after you loaded them.", { current_version: settings.version }, "The record changed since you loaded it");
@@ -337,11 +338,17 @@ export function putSettings(body: AiWorkspaceSettingsUpdate, ifMatch?: string | 
     err.problem.errors = errors;
     throw err;
   }
+  // Custom roles must exist and be live (backend 422 `custom_role_not_found`).
+  // (The adapter looks the live ids up; the roles mock is loaded on demand so this module doesn't register it early.)
+  const unknown = liveCustomRoleIds ? (body.purser_custom_role_ids ?? []).filter((id) => !liveCustomRoleIds.has(id)) : [];
+  if (unknown.length) throw mockError(422, "One or more custom roles don't exist or are archived.", { code: "custom_role_not_found", ids: unknown }, "Unprocessable");
+  // The owner is always in the list, sorted in role order; null means every member.
+  const roles = body.purser_roles === undefined ? settings.purser_roles : body.purser_roles === null ? null : ROLE_ORDER.filter((r) => r === "owner" || body.purser_roles!.includes(r));
   settings = {
     ...settings,
     ...body,
     desk_case_budget_usd: String(body.desk_case_budget_usd),
-    purser_roles: body.purser_roles === undefined ? settings.purser_roles : body.purser_roles,
+    purser_roles: roles,
     purser_custom_role_ids: body.purser_custom_role_ids ?? settings.purser_custom_role_ids,
     version: settings.version + 1,
     updated_at: new Date().toISOString(),

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { useAiFeature } from "@/lib/api/me";
-import { useArchiveConversation, useSuggestedPrompts, type DraftView, type MessageView } from "@/lib/api/purser";
+import { isNotForRoleError, useArchiveConversation, usePurserAllowed, useSuggestedPrompts, type DraftView, type MessageView } from "@/lib/api/purser";
 import { useSkills } from "@/lib/api/ai-admin";
 import { Button, ButtonLink, Drawer, DropdownMenu, IconButton, Skeleton, useToast } from "@/components/ui";
 import { IconArchive, IconChevronDown, IconMenu, IconMore, IconPlus, IconRestore, IconSearch, IconSpark } from "@/components/ui/icons";
@@ -14,6 +14,7 @@ import { usePhone } from "@/components/patterns";
 import { PageHeader } from "@/components/shell/panel";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useShortcut } from "@/components/shell/shortcuts";
+import { PurserNotForRole } from "@/components/ai-assist/ai-settings/purser-roles";
 import { CitationChip } from "./citation-chip";
 import { Composer, type ComposerHandle } from "./composer";
 import { HistoryPanel } from "./history";
@@ -150,6 +151,7 @@ export function PurserScreen() {
   const phone = usePhone();
   const toast = useToast();
   const ai = useAiFeature("purser");
+  const access = usePurserAllowed();
   const c = params.get("c");
   const q = params.get("q");
   const conversationId = c && c !== "new" ? c : null;
@@ -171,10 +173,10 @@ export function PurserScreen() {
   // ⌘K "Ask Purser" sends ?q=: ask it once, in a new conversation.
   const askedQ = useRef<string | null>(null);
   useEffect(() => {
-    if (!q || askedQ.current === q || !ai.enabled) return;
+    if (!q || askedQ.current === q || !ai.enabled || !access.allowed) return;
     askedQ.current = q;
     void chat.ask(q);
-  }, [q, ai.enabled, chat]);
+  }, [q, ai.enabled, access.allowed, chat]);
 
   const newConversation = useCallback(() => {
     setHistoryOpen(false);
@@ -196,6 +198,7 @@ export function PurserScreen() {
     );
   };
 
+  const notForRole = !access.allowed || isNotForRoleError(chat.error);
   const notFound = !!conversationId && chat.thread.isError;
   const pick = (text: string) => void chat.ask(text);
   const showHistoryOnly = phone && !c && !q;
@@ -299,6 +302,8 @@ export function PurserScreen() {
                         {t("page.restore")}
                       </Button>
                     </div>
+                  ) : notForRole ? (
+                    <PurserNotForRole />
                   ) : (
                     <Composer ref={composer} onAsk={(text) => chat.ask(text)} onStop={chat.stop} streaming={chat.streaming && !chat.stopping} autoFocus={!phone} />
                   )}

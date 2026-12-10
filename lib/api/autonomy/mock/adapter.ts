@@ -11,5 +11,9 @@ export const mockAutonomyApi: AutonomyApi = {
   samples: (job, filters = {}, opts = {}) => runMock(() => s.listSamples(job, filters, opts.cursor, opts.limit)),
   reviewSample: (id, body) => runMock(() => s.reviewSample(id, body)),
   settings: () => runMock(() => s.getSettings()),
-  saveSettings: (body, opts) => runMock(() => s.putSettings(body, opts.ifMatch)),
+  saveSettings: async (body, opts) => {
+    const { customRolesTable } = await import("@/lib/api/roles/mock");
+    const live = new Set(customRolesTable.all().filter((r) => !r.archived_at).map((r) => r.id));
+    return runMock(() => s.putSettings(body, opts.ifMatch, live));
+  },
 };

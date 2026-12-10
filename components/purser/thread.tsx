@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
 import { isApiError, type ApiError } from "@/lib/api/core/errors";
-import type { SuggestedPrompt } from "@/lib/api/purser";
+import { isNotForRoleError, type SuggestedPrompt } from "@/lib/api/purser";
 import { AiMark } from "@/components/ai";
 import { Button, Skeleton } from "@/components/ui";
 import { IconAlert, IconArrowRight, IconRefresh } from "@/components/ui/icons";
@@ -70,7 +70,8 @@ export function AskError({ chat, onRestore }: { chat: PurserChat; onRestore?: ()
   const t = useT("purser");
   const errorText = useErrorText();
   const err = chat.error;
-  if (!err) return null;
+  // A refusal for the person's role is shown by the gate that replaces the composer (no retry).
+  if (!err || isNotForRoleError(err)) return null;
   const code = isApiError(err) ? (err as ApiError).code : undefined;
   const archived = code === "conversation_archived";
   const skill = code === "skill_not_active";
