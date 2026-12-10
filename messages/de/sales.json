@@ -198,7 +198,7 @@
     "emptyTitle": "Noch nichts in der Pipeline",
     "emptyColumn": "Hier ist nichts",
     "otherKind": "Karten bleiben in ihrer eigenen Spur: Eine Anfrage wird zum Angebot, wenn Sie eines entwerfen; ein Angebot wird zum Auftrag, wenn Sie es umwandeln.",
-    "illegalMove": "Eine {kind} kann nicht von {from} nach {to} wechseln.",
+    "illegalMove": "{kind}: Wechsel von {from} nach {to} nicht möglich.",
     "moved": "{ref} auf {status} gesetzt",
     "noAmounts": "Anfragen enthalten keine Beträge",
     "shipmentsMove": "Sendungen setzen Aufträge auf versandt; legen Sie eine Sendung aus dem Auftrag an.",

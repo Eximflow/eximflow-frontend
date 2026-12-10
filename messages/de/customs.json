@@ -54,7 +54,7 @@
     "groups": {
       "dates": "Datum"
     },
-    "paletteKeywords": "Zollanmeldung Ausfuhrbescheinigung EEI MRN Export Import"
+    "paletteKeywords": "Zollanmeldung Ausfuhranmeldung Shipping Bill EEI MRN Export Import"
   },
   "status": {
     "draft": "Entwurf",

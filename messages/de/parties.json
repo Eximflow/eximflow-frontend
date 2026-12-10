@@ -807,7 +807,7 @@
     "OTHER": "Sonstiges Dokument"
   },
   "palette": {
-    "addKeywords": "neu Kunde Lieferant Käufer Spediteur Zollbeauftragter"
+    "addKeywords": "neu Kunde Lieferant Käufer Spediteur Zollbeauftragter Geschäftspartner Partner"
   },
   "files": {
     "description": "Registrierungsurkunden, Lizenzen und KYC-Dokumente für diesen Geschäftspartner."
