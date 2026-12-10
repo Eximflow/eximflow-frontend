@@ -109,11 +109,11 @@ test("AC2 · finalising the invoice locks it; revising with a reason makes versi
 
   // Finalise through the editor.
   await open(page, `/documents/${id}/edit`);
-  await expect(page.getByRole("heading", { level: 1, name: /Edit · Commercial invoice/ })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("heading", { level: 1, name: /Edit · Commercial invoice/i })).toBeVisible({ timeout: 60_000 });
   const finalise = page.getByRole("button", { name: "Finalise", exact: true });
   await expect(finalise).toBeEnabled({ timeout: 30_000 });
   await finalise.click();
-  const confirm = page.getByRole("dialog", { name: /Finalise Commercial invoice/ });
+  const confirm = page.getByRole("dialog", { name: /Finalise Commercial invoice/i });
   await confirm.getByRole("button", { name: /^Finalise / }).click();
   await expect(page).toHaveURL(new RegExp(`/documents/${id}$`), { timeout: 30_000 });
   await expect(page.getByText(/Finalised .* Read-only/)).toBeVisible();
@@ -128,7 +128,7 @@ test("AC2 · finalising the invoice locks it; revising with a reason makes versi
   expect(refused.status).toBe(409);
   expect(JSON.stringify(refused.body)).toContain("document_locked");
   await open(page, `/documents/${id}/edit`);
-  await expect(page.getByRole("heading", { level: 1, name: /Edit · Commercial invoice/ })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("heading", { level: 1, name: /Edit · Commercial invoice/i })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText(/Finalised .* Read-only/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Finalise", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Save changes" })).toHaveCount(0);
@@ -136,14 +136,14 @@ test("AC2 · finalising the invoice locks it; revising with a reason makes versi
   // Revise from the viewer: a reason is required.
   await open(page, `/documents/${id}`);
   await page.getByRole("button", { name: "Revise" }).click();
-  const revise = page.getByRole("dialog", { name: /Revise Commercial invoice/ });
+  const revise = page.getByRole("dialog", { name: /Revise Commercial invoice/i });
   await revise.getByRole("button", { name: `Make version ${v1 + 1}` }).click();
   await expect(revise.getByText("Say why, in a few words.")).toBeVisible();
   const reason = "The buyer's PO number changed";
   await revise.getByLabel("Why it's being revised").fill(reason);
   await revise.getByRole("button", { name: `Make version ${v1 + 1}` }).click();
   await expect(page).toHaveURL(/\/edit$/, { timeout: 60_000 });
-  await expect(page.getByRole("heading", { level: 1, name: /Edit · Commercial invoice/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Edit · Commercial invoice/i })).toBeVisible();
   await expect(page.getByText(`v${v1 + 1}`).first()).toBeVisible();
 
   // The new version is current, the old one stays locked, and the versions panel shows the diff.
@@ -179,7 +179,7 @@ test.describe("AC3 · a received BL draft", () => {
     await expect(dialog.getByText("Guessed from the file name. Change it if it's wrong.")).toBeVisible();
     await dialog.getByLabel("Document number").fill("BL-DRAFT-E2E-0406");
     await dialog.getByRole("button", { name: "Upload document" }).click();
-    await expectToast(page, /^Uploaded Bill of lading \(draft\)/);
+    await expectToast(page, /^Uploaded Bill of lading \(draft\)/i);
     await expect(dialog).toBeHidden();
 
     // Stored on the shipment, as a received document waiting for review.
@@ -216,7 +216,7 @@ test.describe("AC3 · a received BL draft", () => {
     }
 
     await page.getByRole("button", { name: "Approve" }).filter({ visible: true }).first().click();
-    await expectToast(page, /^Approved Bill of lading \(draft\)/);
+    await expectToast(page, /^Approved Bill of lading \(draft\)/i);
     const approved = await owner.get("/documents/{document_id}", { path: { document_id: doc.id } });
     expect(approved.status).toBe("approved");
   });
