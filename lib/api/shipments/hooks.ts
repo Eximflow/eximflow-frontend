@@ -10,6 +10,7 @@
  *   remembered layout): the cache changes at once and rolls back if the server refuses.
  * - Creates keep one Idempotency-Key per logical create until they succeed.
  */
+import { isShipmentId } from "./shipment-key";
 import { useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from "@tanstack/react-query";
 import { etagFor } from "@/lib/api/core/etag";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
@@ -104,10 +105,7 @@ export function useShipmentBoard(query: ShipmentListQuery, options: { enabled?: 
   });
 }
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** Whether a route param is a shipment id (UUID) rather than its reference. */
-export const isShipmentId = (key: string) => UUID.test(key);
+export { isShipmentId };
 
 /**
  * The shipment id for a route param: `/shipments/EXP-0418` (the reference, what people share) or
