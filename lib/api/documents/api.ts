@@ -219,7 +219,7 @@ export interface DocumentsApi {
   /** put_letterhead: PUT /workspace/letterhead (multipart) */
   uploadLetterhead(file: Blob, filename?: string): Promise<BrandImage>;
 
-  /* MOCK: buyer variants (TPL-03) */
+  /* buyer variants (TPL-03) */
   variants(type: ComposeDocType, opts?: ReadOpts): Promise<TemplateVariant[]>;
   createVariant(type: ComposeDocType, body: TemplateVariantCreate, opts?: WriteOpts): Promise<TemplateVariant>;
   updateVariant(type: ComposeDocType, id: string, body: TemplateVariantUpdate, opts: WriteOpts): Promise<TemplateVariant>;

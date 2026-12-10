@@ -1818,5 +1818,28 @@
   },
   "language": {
     "machineTranslated": "Maschinell übersetzt — Überprüfung läuft"
+  },
+  "retention": {
+    "title": "Nach dem Löschen aufbewahrt",
+    "meta": "Unterlagen, die wir gesetzlich aufbewahren müssen, und bis wann",
+    "empty": "Nichts wird aufbewahrt: keine gesetzlich vorgeschriebenen Unterlagen.",
+    "count": "{count, plural, one {# Unterlage} other {# Unterlagen}}",
+    "until": "aufbewahrt bis {date}",
+    "defaultBasis": "EximFlow-Standard: {years} Jahre",
+    "startAssumed": "Beginndatum angenommen"
+  },
+  "residency": {
+    "title": "Datenregion",
+    "meta": "Ihr Arbeitsbereich wird in {region} gehostet",
+    "metaNone": "Wo Ihre Daten gehostet werden",
+    "empty": "Noch keine Gesellschaften.",
+    "entity": "Gesellschaft in {country}",
+    "suggested": "Empfohlene Regionen: {regions}",
+    "noSuggestion": "Für dieses Land wird keine Region empfohlen.",
+    "mismatch": "Ihr Arbeitsbereich wird in {region} gehostet, nicht in einer empfohlenen Region ({regions}). Prüfen Sie, ob Ihre lokalen Vorschriften eine andere Region erfordern.",
+    "noRules": "Es gelten keine Vorschriften zum Datenstandort.",
+    "toVerify": "Regel noch zu prüfen",
+    "duty": "Ihre Pflicht als Verantwortlicher:",
+    "source": "Quelle {n}"
   }
 }
