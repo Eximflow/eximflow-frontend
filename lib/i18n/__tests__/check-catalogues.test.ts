@@ -91,7 +91,7 @@ describe("AC7 translation guide", () => {
 
   it("has a glossary row per core term and a column per new locale", () => {
     const header = guide.split("\n").find((l) => l.startsWith("| Term (en)"));
-    expect(header?.split("|").map((c) => c.trim()).filter(Boolean)).toEqual(["Term (en)", "Meaning in EximFlow", "zh-Hant", "zh-Hans", "ja", "ko", "th", "vi", "id", "ms", "pt-BR", "tr", "de"]);
+    expect(header?.split("|").map((c) => c.trim()).filter(Boolean)).toEqual(["Term (en)", "Meaning in EximFlow", "zh-Hant", "zh-Hans", "ja", "ko", "th", "vi", "id", "ms", "pt-BR", "tr", "de", "it"]);
     const terms = ["shipment", "consignee", "shipper", "notify party", "bill of lading", "commercial invoice", "packing list", "letter of credit", "customs declaration", "Trade Declaration (HK TDEC)", "proforma invoice", "purchase order", "sales order", "approval", "workspace", "realisation of export proceeds", "drawback", "duty", "VAT / GST", "HS code"];
     const rows = guide.split("\n").filter((l) => l.startsWith("| ") && !l.startsWith("| Term") && !l.startsWith("|---"));
     for (const term of terms) expect(rows.some((r) => r.startsWith(`| ${term}`))).toBe(true);
