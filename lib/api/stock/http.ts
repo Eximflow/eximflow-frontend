@@ -5,17 +5,24 @@
 import { etagFor } from "@/lib/api/core/etag";
 import { request } from "@/lib/api/core/http";
 import type { StockApi } from "./api";
-import type { GoodsReceipt, Inspection, Lot, LotDetail, Page, StockRow, Warehouse } from "./types";
+import { lotDetailFromApi, lotFromApi, receiptFromApi, warehouseFromApi, type RealLocation, type RealLot, type RealReceipt } from "./real";
+import type { GoodsReceipt, Inspection, LotDetail, Page, StockRow } from "./types";
 
 const enc = encodeURIComponent;
 
 export const httpStockApi: StockApi = {
-  // MOCK: GET /warehouses not in openapi.json
-  warehouses: (signal) => request<{ items: Warehouse[] }>("/warehouses", { signal }).then((p) => p.items),
-  // MOCK: GET /goods-receipts not in openapi.json
-  receipts: (query = {}, signal) => request<Page<GoodsReceipt>>("/goods-receipts", { query: { ...query }, signal }),
-  // MOCK: GET /goods-receipts/{id} not in openapi.json
-  receipt: (id, signal) => request<GoodsReceipt>(`/goods-receipts/${enc(id)}`, { signal }),
+  // Warehouses are locations of kind warehouse. A failed lookup only hides the warehouse filter: never the page.
+  warehouses: (signal) =>
+    request<{ items: RealLocation[] }>("/locations", { query: { kind: "warehouse", limit: 200 }, signal })
+      .then((p) => p.items.map(warehouseFromApi))
+      .catch((e) => {
+        if (signal?.aborted) throw e;
+        return [];
+      }),
+  // The list rows have no lines or warehouse filter; the backend filters by purchase order, status and cursor.
+  receipts: (query = {}, signal) =>
+    request<Page<RealReceipt>>("/goods-receipts", { query: { purchase_order_id: query.purchase_order_id, status: query.status, cursor: query.cursor, limit: query.limit }, signal }).then((p) => ({ ...p, items: p.items.map(receiptFromApi) })),
+  receipt: (id, signal) => request<RealReceipt>(`/goods-receipts/${enc(id)}`, { signal }).then(receiptFromApi),
   // MOCK: POST /goods-receipts not in openapi.json
   createReceipt: (body, opts) => request<GoodsReceipt>("/goods-receipts", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
   // MOCK: PATCH /goods-receipts/{id} not in openapi.json
@@ -24,10 +31,12 @@ export const httpStockApi: StockApi = {
   reverseReceipt: (id, reason, version) => request<GoodsReceipt>(`/goods-receipts/${enc(id)}/reverse`, { method: "POST", body: { reason }, ifMatch: etagFor(version), idempotencyKey: false }),
   // MOCK: GET /stock not in openapi.json
   stock: (query = {}, signal) => request<{ items: StockRow[] }>("/stock", { query: { ...query }, signal }).then((p) => p.items),
-  // MOCK: GET /lots not in openapi.json
-  lots: (query = {}, signal) => request<Page<Lot>>("/lots", { query: { ...query }, signal }),
-  // MOCK: GET /lots/{id} not in openapi.json
-  lot: (id, signal) => request<LotDetail>(`/lots/${enc(id)}`, { signal }),
+  lots: (query = {}, signal) =>
+    request<Page<RealLot>>("/lots", {
+      query: { q: query.q, product_id: query.product_id, location_id: query.warehouse_id, expiring_within_days: query.expiring_within_days, with_stock: query.include_empty ? undefined : true, cursor: query.cursor, limit: query.limit },
+      signal,
+    }).then((p) => ({ ...p, items: p.items.map(lotFromApi) })),
+  lot: (id, signal) => request<RealLot>(`/lots/${enc(id)}`, { signal }).then(lotDetailFromApi),
   // MOCK: POST /lots not in openapi.json
   createLot: (body, opts) => request<LotDetail>("/lots", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
   // MOCK: PATCH /lots/{id} not in openapi.json
