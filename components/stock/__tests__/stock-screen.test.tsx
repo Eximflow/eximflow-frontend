@@ -60,7 +60,7 @@ describe("STK-01 by product", () => {
     expect(within(row).getByText("Isopropyl alcohol 99.9%")).toBeTruthy();
     expect(within(row).getByText("9,600")).toBeTruthy();
     const table = row.closest<HTMLElement>('[role="table"]')!;
-    for (const h of ["On hand", "Allocated", "Available", "On hold or expired", "Earliest expiry"]) expect(within(table).getAllByText(h).length).toBeGreaterThan(0);
+    for (const h of ["On hand", "Allocated", "Available", "Blocked", "Earliest expiry"]) expect(within(table).getAllByText(h).length).toBeGreaterThan(0);
     expect(within(table).queryByText("Warehouses")).toBeNull();
     expect(within(table).queryByText("Not released")).toBeNull();
   });
@@ -76,6 +76,33 @@ describe("STK-01 by product", () => {
     const call = new URL(urls.find((u) => u.includes("/stock?"))!);
     expect(call.searchParams.get("group_by")).toBe("product");
     expect(urls.some((u) => u.includes("/lots?"))).toBe(false);
+  });
+
+  it("ac1_product_rows_and_states: loading shows the busy skeleton, not the empty state", async () => {
+    stubHttp((u) => (u.includes("/stock?") ? ((new Promise(() => {}) as unknown) as Response) : null));
+    renderWithProviders(<StockScreen />);
+    expect(await screen.findByRole("status", { name: /loading/i })).toBeTruthy();
+    expect(screen.queryByText("No stock yet")).toBeNull();
+    expect(screen.queryByText("BAS-1121")).toBeNull();
+  });
+
+  it("ac1_product_rows_and_states: blocked stock shows in the warn tone, none shows a dash", async () => {
+    const blockedRow = { ...schemaRow, product_id: "p2", product_sku: "BAS-2", product_name: "Rice 2", blocked: "500.0000" };
+    stubHttp((u) => (u.includes("/stock?") ? json({ items: [schemaRow, blockedRow], next_cursor: null }) : null));
+    renderWithProviders(<StockScreen />);
+    const warm = (await screen.findByText("BAS-2")).closest<HTMLElement>('[role="row"]')!;
+    expect(within(warm).getByText("500").closest(".text-warn-ink")).toBeTruthy();
+    const none = screen.getByText("BAS-1121").closest<HTMLElement>('[role="row"]')!;
+    expect(within(none).getByText("—").className).toContain("text-ink-5");
+    expect(within(none).getByText("—").closest(".text-warn-ink")).toBeNull();
+  });
+
+  it("ac1_product_rows_and_states: only the filters /stock supports are offered by product", async () => {
+    stubHttp((u) => (u.includes("/stock?") ? json({ items: [schemaRow], next_cursor: null }) : null));
+    renderWithProviders(<StockScreen />);
+    await screen.findByText("BAS-1121");
+    expect(screen.getByRole("button", { name: "Expiring in 90 days" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "On hold" })).toBeNull();
   });
 
   it("ac1_product_rows_and_states: empty, error and no-access states render", async () => {
@@ -108,6 +135,14 @@ describe("STK-01 by lot", () => {
     const call = new URL(urls.find((u) => u.includes("/lots?"))!);
     expect(call.searchParams.get("with_stock")).toBe("true");
     expect(urls.some((u) => u.includes("/stock?"))).toBe(false);
+  });
+
+  it("ac2_lot_rows_show_status_and_place: the lot view offers the status chips", async () => {
+    by = "lot";
+    stubHttp((u) => (u.includes("/lots?") ? json({ items: [schemaLot], next_cursor: null }) : null));
+    renderWithProviders(<StockScreen />);
+    await screen.findByText("LOT-2026-0001");
+    expect(screen.getByRole("button", { name: "On hold" })).toBeTruthy();
   });
 
   it("ac2_lot_rows_show_status_and_place: the on-hold filter goes to the server as status", async () => {

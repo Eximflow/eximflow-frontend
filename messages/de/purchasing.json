@@ -487,8 +487,9 @@
     "status": "Status",
     "allocated": "Zugeteilt",
     "available": "Verfügbar",
-    "blocked": "Gesperrt oder abgelaufen",
-    "metaHold": "{expiring, plural, =0 {Nichts läuft in 90 Tagen ab} one {# läuft in 90 Tagen ab} other {# laufen in 90 Tagen ab}} · {held, plural, =0 {nichts gesperrt} one {# gesperrt} other {# gesperrt}}"
+    "blocked": "Blockiert",
+    "metaHold": "{expiring, plural, =0 {Nichts läuft bald ab} one {# läuft bald ab} other {# laufen bald ab}} · {held, plural, =0 {nichts gesperrt} one {# gesperrt} other {# gesperrt}}",
+    "metaBlocked": "{expiring, plural, =0 {Nichts läuft bald ab} one {# läuft bald ab} other {# laufen bald ab}} · {blocked, plural, =0 {nichts blockiert} one {# Produkt mit blockiertem Bestand} other {# Produkte mit blockiertem Bestand}}"
   },
   "lot": {
     "noun": "Los",

@@ -169,7 +169,7 @@ describe("stock mock: lots, allocations, inspections", () => {
     expect(page.items[0].ref).toBe("RCE-2512-07");
     expect(page.items.some((l) => l.on_hand_qty === "0")).toBe(false);
     expect((await api.lots({ expiring_within_days: 30 })).items.map((l) => l.ref)).toEqual(["RCE-2512-07", "IPA-2609-01"]);
-    expect((await api.lots({ status: "on_hold" })).items.map((l) => l.ref)).toEqual(["AA-2611-IBC"]);
+    expect((await api.lots({ status: "on_hold" })).items.map((l) => l.ref)).toEqual(["AA-2611-IBC", "CPW-W-2612"]);
     const stock = (await api.stock({ product_id: (await api.lot(lotId(3))).product_id })).items;
     expect(stock).toEqual([expect.objectContaining({ on_hand: "1980", allocated: "1200", available: "780" })]);
   });

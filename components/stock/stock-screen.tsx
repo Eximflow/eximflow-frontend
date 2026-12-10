@@ -29,36 +29,43 @@ export function StockScreen() {
   const warehouses = useWarehouses();
   const names = useLocationNames();
 
-  const fields = useMemo<FilterField<Lot>[]>(
-    () => [
-      { id: "warehouse", label: t("stock.warehouse"), type: "enum", options: (warehouses.data ?? []).map((w) => ({ value: w.id, label: w.name })), value: (r) => r.location_id },
+  // By product, only what GET /stock can filter is offered: one warehouse (location_id) and "expiring within N days".
+  // By lot, the rest is applied to the loaded lots in the browser.
+  const fields = useMemo<FilterField<Lot>[]>(() => {
+    const warehouse = (operators?: FilterField<Lot>["operators"]): FilterField<Lot> => ({ id: "warehouse", label: t("stock.warehouse"), type: "enum", options: (warehouses.data ?? []).map((w) => ({ value: w.id, label: w.name })), value: (r) => r.location_id, operators });
+    if (by === "product") return [warehouse(["eq"]), { id: "expiry", label: t("stock.expiry"), type: "date", operators: ["next_days"] }];
+    return [
+      warehouse(),
       { id: "status", label: t("stock.status"), type: "enum", options: STATUSES.map((s) => ({ value: s, label: lt(`lotStatus.${s}`) })), value: (r) => r.status },
       { id: "expiry", label: t("stock.expiry"), type: "date", value: (r) => r.expires_on },
-    ],
-    [t, lt, warehouses.data],
-  );
+    ];
+  }, [t, lt, warehouses.data, by]);
   const list = useListState<Lot>({
     page: "stock",
     fields,
     quickFilters: [
       { id: "expiring", label: t("stock.quickExpiring"), clauses: [{ field: "expiry", op: "next_days", values: ["90"] }] },
-      { id: "on_hold", label: lt("lotStatus.on_hold"), clauses: [{ field: "status", op: "in", values: ["on_hold"] }] },
-      { id: "available", label: lt("lotStatus.available"), clauses: [{ field: "status", op: "in", values: ["available"] }] },
+      ...(by === "lot"
+        ? [
+            { id: "on_hold", label: lt("lotStatus.on_hold"), clauses: [{ field: "status", op: "in" as const, values: ["on_hold"] }] },
+            { id: "available", label: lt("lotStatus.available"), clauses: [{ field: "status", op: "in" as const, values: ["available"] }] },
+          ]
+        : []),
     ],
     defaults: { sort: [{ id: "product", desc: false }] },
     sortToQuery: () => ({}),
   });
   // One value of a filter goes to the server (the rest of the filtering runs on the loaded rows).
   const single = (id: string): string | undefined => {
-    const c = list.clauses.find((x) => x.field === id && x.op === "in");
+    const c = list.clauses.find((x) => x.field === id && (x.op === "in" || x.op === "eq"));
     return c && c.values.length === 1 ? c.values[0] : undefined;
   };
   const locationId = single("warehouse");
   const status = single("status") as LotStatus | undefined;
-  const expiring = list.clauses.some((c) => c.field === "expiry" && c.op === "next_days");
+  const expiryDays = Number(list.clauses.find((c) => c.field === "expiry" && c.op === "next_days")?.values[0]);
 
   const lots = useLots({ q: list.q || undefined, location_id: locationId, status, include_empty: list.archived, limit: 200 }, { enabled: by === "lot" });
-  const stock = useStock({ group_by: "product", location_id: locationId, expiring_within_days: expiring ? 90 : undefined, limit: 200 }, { enabled: by === "product" });
+  const stock = useStock({ group_by: "product", location_id: locationId, expiring_within_days: Number.isFinite(expiryDays) ? expiryDays : undefined, include_empty: list.archived, limit: 200 }, { enabled: by === "product" });
   const lotRows = useMemo(() => list.apply(lots.items, { search: (r) => `${r.ref} ${r.batch_number ?? ""} ${r.product_sku ?? ""} ${r.product_name ?? ""}` }), [list, lots.items]);
   // The backend has no search on /stock: the box filters the loaded rows by SKU and name.
   const productRows = useMemo(() => {
@@ -109,7 +116,7 @@ export function StockScreen() {
         title={t("stock.title")}
         noun={by === "lot" ? t("stock.nounLots") : t("stock.nounProducts")}
         count={by === "lot" ? lotRows.length : productRows.length}
-        meta={t("stock.metaHold", by === "lot" ? { expiring: lotRows.filter((l) => l.expiry_state === "expiring").length, held: lotRows.filter((l) => l.status === "on_hold").length } : { expiring: productRows.filter((r) => r.expiry_state === "expiring").length, held: productRows.filter((r) => cmp(r.blocked, 0) > 0).length })}
+        meta={t(by === "lot" ? "stock.metaHold" : "stock.metaBlocked", by === "lot" ? { expiring: lotRows.filter((l) => l.expiry_state === "expiring").length, held: lotRows.filter((l) => l.status === "on_hold").length } : { expiring: productRows.filter((r) => r.expiry_state === "expiring").length, blocked: productRows.filter((r) => cmp(r.blocked, 0) > 0).length })}
         primaryAction={canWrite ? { label: t("stock.receive"), onClick: () => setDialog("receive"), shortcut: "R" } : null}
         moreActions={canWrite ? [{ id: "opening", label: t("stock.opening"), onSelect: () => setDialog("opening") }, { id: "allocate", label: t("stock.allocate"), onSelect: () => setDialog({ allocate: null }) }] : []}
         archivable={false}

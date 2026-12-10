@@ -487,8 +487,9 @@
     "status": "Statut",
     "allocated": "Alloué",
     "available": "Disponible",
-    "blocked": "En suspens ou expiré",
-    "metaHold": "{expiring, plural, =0 {Rien n’expire sous 90 jours} one {# expire sous 90 jours} other {# expirent sous 90 jours}} · {held, plural, =0 {rien en suspens} one {# en suspens} other {# en suspens}}"
+    "blocked": "Bloqué",
+    "metaHold": "{expiring, plural, =0 {Rien n’expire bientôt} one {# expire bientôt} other {# expirent bientôt}} · {held, plural, =0 {rien en suspens} one {# en suspens} other {# en suspens}}",
+    "metaBlocked": "{expiring, plural, =0 {Rien n’expire bientôt} one {# expire bientôt} other {# expirent bientôt}} · {blocked, plural, =0 {rien de bloqué} one {# produit avec stock bloqué} other {# produits avec stock bloqué}}"
   },
   "lot": {
     "noun": "lot",

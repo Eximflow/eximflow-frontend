@@ -487,8 +487,9 @@
     "status": "Status",
     "allocated": "Allocated",
     "available": "Available",
-    "blocked": "On hold or expired",
-    "metaHold": "{expiring, plural, =0 {Nothing expiring in 90 days} one {# expiring in 90 days} other {# expiring in 90 days}} · {held, plural, =0 {nothing on hold} one {# on hold} other {# on hold}}"
+    "blocked": "Blocked",
+    "metaHold": "{expiring, plural, =0 {Nothing expiring soon} one {# expiring soon} other {# expiring soon}} · {held, plural, =0 {nothing on hold} one {# on hold} other {# on hold}}",
+    "metaBlocked": "{expiring, plural, =0 {Nothing expiring soon} one {# expiring soon} other {# expiring soon}} · {blocked, plural, =0 {nothing blocked} one {# product with blocked stock} other {# products with blocked stock}}"
   },
   "lot": {
     "noun": "lot",

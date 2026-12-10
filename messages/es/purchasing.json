@@ -487,8 +487,9 @@
     "status": "Estado",
     "allocated": "Asignado",
     "available": "Disponible",
-    "blocked": "En espera o caducado",
-    "metaHold": "{expiring, plural, =0 {Nada caduca en 90 días} one {# caduca en 90 días} other {# caducan en 90 días}} · {held, plural, =0 {nada en espera} one {# en espera} other {# en espera}}"
+    "blocked": "Bloqueado",
+    "metaHold": "{expiring, plural, =0 {Nada caduca pronto} one {# caduca pronto} other {# caducan pronto}} · {held, plural, =0 {nada en espera} one {# en espera} other {# en espera}}",
+    "metaBlocked": "{expiring, plural, =0 {Nada caduca pronto} one {# caduca pronto} other {# caducan pronto}} · {blocked, plural, =0 {nada bloqueado} one {# producto con stock bloqueado} other {# productos con stock bloqueado}}"
   },
   "lot": {
     "noun": "lote",
