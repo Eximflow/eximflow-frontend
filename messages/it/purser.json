@@ -874,7 +874,7 @@
     "aiSettings": "Impostazioni IA",
     "cancel": "Annulla",
     "close": "Chiudi",
-    "reload": "Carica la versione più recente",
+    "reload": "Ricarica",
     "staleTitle": "Qualcuno ha modificato questo",
     "staleBody": "Questo {noun} è stato modificato dopo che lo ha aperto. Carichi la versione più recente e decida di nuovo."
   }

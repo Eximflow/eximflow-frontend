@@ -187,8 +187,8 @@
       "seller": "Venditore",
       "docNumber": "Numero documento",
       "docDate": "Data documento",
-      "buyerPo": "Numero ordine di acquisto dell'acquirente",
-      "buyerPoDate": "Data ordine di acquisto dell'acquirente",
+      "buyerPo": "N. ordine acquirente",
+      "buyerPoDate": "Data ordine acquirente",
       "piNumber": "Numero fattura proforma",
       "incoterm": "Incoterm",
       "incotermPlace": "Luogo Incoterm",
@@ -499,7 +499,7 @@
       "purchase_order": "Ordine di acquisto"
     },
     "recordHint": {
-      "shipment": "Fatture, liste di imballaggio, SI, VGM e certificati provengono da una spedizione.",
+      "shipment": "Fatture, packing list, SI, VGM e certificati provengono da una spedizione.",
       "sales_order": "La fattura proforma proviene dall'ordine di vendita.",
       "quotation": "Il documento di preventivo proviene dal preventivo.",
       "purchase_order": "L'ordine di acquisto del fornitore proviene dall'ordine di acquisto."
@@ -525,7 +525,7 @@
     "aiOff": "La redazione dei documenti con l'IA è disattivata: la bozza deriva solo dai Suoi record.",
     "aiPreviewNote": "L'anteprima mostra la bozza dai Suoi record; i suggerimenti dell'IA compaiono nell'editor con la loro fonte.",
     "missingTitle": "Manca prima qualcosa",
-    "failedTitle": "Impossibile redigere questo documento",
+    "failedTitle": "Bozza non riuscita",
     "fixIn": {
       "shipment": "Apra la spedizione",
       "sales_order": "Apra l'ordine di vendita",
@@ -535,8 +535,8 @@
     "preview": "Anteprima",
     "previewLabel": "Anteprima della bozza",
     "previewEmpty": "Scelga il record per vedere la bozza.",
-    "submit": "Redigere {title}",
-    "submitNext": "Redigere {title} v{version}",
+    "submit": "Redigi {title}",
+    "submitNext": "Redigi {title} v{version}",
     "revise": "Revisiona {number}",
     "done": "Redatto {title} v{version}",
     "doneProposed": "Pronto da finalizzare appena qualcuno lo verifica.",
@@ -614,7 +614,7 @@
     "description": "Originali per {ref}",
     "courier": "Corriere",
     "courierName": "Nome del corriere",
-    "awb": "Numero di lettera di vettura (AWB)",
+    "awb": "N. lettera di vettura",
     "awbFixed": "Bloccato ora che i documenti sono in viaggio.",
     "awbValid": "La cifra di controllo è corretta.",
     "awbHint": {
@@ -911,11 +911,11 @@
     "open": "Soglie di lettura",
     "title": "Soglie di lettura",
     "description": "Sotto la sua soglia, un valore letto dall'IA attende una persona.",
-    "empty": "Nessuna soglia ancora: ogni campo usa 0.85.",
+    "empty": "Nessuna soglia ancora: ogni campo usa 0,85.",
     "calibrated": "Calibrata su {support} valori revisionati · {precision} precisa",
     "manual": "Impostata a mano",
     "value": "Soglia",
-    "range": "Da 0.50 a 1.00",
+    "range": "Da 0,50 a 1,00",
     "save": "Salva",
     "reset": "Ripristina {field} al valore predefinito",
     "saved": "Soglia salvata per {field}",
@@ -1091,7 +1091,7 @@
       "show_hs_codes": "Codici HS su ogni riga",
       "show_net_weight": "Peso netto",
       "show_origin_per_line": "Origine su ogni riga",
-      "show_unit_prices": "Prezzi (lista di imballaggio)",
+      "show_unit_prices": "Prezzi (packing list)",
       "show_buyer_po": "Numero dell'ordine di acquisto dell'acquirente",
       "amount_in_words": "Importo in lettere"
     },
@@ -1485,7 +1485,7 @@
     "errors": {
       "certificate_invalid": "Impossibile aprire questo certificato: verifichi il file e la password",
       "certificate_expired": "Il certificato di questo firmatario è scaduto.",
-      "not_signatory": "Solo questo firmatario o un proprietario può firmare per lui.",
+      "not_signatory": "Solo questo firmatario o un titolare può firmare per lui.",
       "sign_requires_final": "Si può firmare solo un documento finalizzato.",
       "no_certificate": "Questo firmatario non ha un certificato di firma."
     }

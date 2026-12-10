@@ -72,7 +72,7 @@
     "insurance-declaration": "Dichiarazione assicurativa",
     "certificate-of-analysis": "Certificato di analisi",
     "customs-invoice": "Fattura doganale",
-    "labels": "Etichette e marchi di spedizione",
+    "labels": "Etichette e marche di spedizione",
     "bank-letter": "Lettera alla banca"
   },
   "doc": {
@@ -117,7 +117,7 @@
       "packages": "Colli",
       "netWeight": "Peso netto",
       "grossWeight": "Peso lordo",
-      "marks": "Marchi e numeri",
+      "marks": "Marche e numeri",
       "containers": "Container",
       "amount": "Importo",
       "amountInWords": "Importo in lettere",
@@ -159,8 +159,8 @@
       "seal": "Sigillo"
     },
     "table": {
-      "carriedForward": "Riportato a nuova pagina",
-      "broughtForward": "Riportato da pagina precedente",
+      "carriedForward": "A riportare",
+      "broughtForward": "Riporto",
       "continued": "continua",
       "empty": "Nessuna riga in questo documento"
     },
@@ -185,7 +185,7 @@
       "account": "N. conto",
       "routing": "Codice di instradamento",
       "intermediary": "Banca intermediaria",
-      "advisingBank": "Banca notificante"
+      "advisingBank": "Banca avvisante"
     },
     "sign": {
       "for": "Per {company}",
@@ -218,7 +218,7 @@
       "originals": "Originali e copie",
       "originalsCopies": "{originals} originali, {copies} copie",
       "freight": "Nolo",
-      "freightPrepaid": "Pagato in anticipo",
+      "freightPrepaid": "Nolo prepagato",
       "freightCollect": "A destino",
       "payableAt": "Pagabile a",
       "goods": "Numero e tipo di colli; descrizione della merce",
@@ -264,7 +264,7 @@
       "firstOf": "Prima di cambio",
       "secondOf": "Seconda di cambio",
       "exchangeFor": "Cambio per",
-      "body": "{tenor} di questa {copy}, pagare all'ordine di {payee} la somma di {amount}, a fronte di",
+      "body": "{tenor} di questa {copy}, pagate all'ordine di {payee} la somma di {amount}, a fronte di",
       "value": "Valore ricevuto.",
       "drawnUnder": "Emessa a valere sulla lettera di credito {lc} del {date}, emessa da {bank}.",
       "invoice": "A fronte della fattura {invoice}.",
@@ -290,8 +290,8 @@
       "totalDocs": "{count, plural, one {# documento} other {# documenti}}",
       "instructions": "Istruzioni",
       "rules": "Norme",
-      "ucp": "Soggetto alle Norme e Usanze Uniformi relative ai Crediti Documentari, Pubblicazione ICC n. 600.",
-      "urc": "Soggetto alle Regole Uniformi per gli Incassi, Pubblicazione ICC n. 522."
+      "ucp": "Soggetto alle Norme ed Usi Uniformi relativi ai Crediti Documentari, Pubblicazione ICC n. 600",
+      "urc": "Soggetto alle Norme Uniformi relative agli Incassi, Pubblicazione ICC n. 522"
     },
     "docs": {
       "billOfExchange": "Tratta",
@@ -320,7 +320,7 @@
       "applicant": "Ordinante",
       "lcDate": "Data di emissione",
       "issuingBank": "Banca emittente",
-      "docs-sent": "Un originale dei documenti di spedizione non negoziabili è stato inviato a {applicant} per corriere entro {days} giorni dalla spedizione.",
+      "docs-sent": "Una serie completa di documenti di spedizione non negoziabili è stata inviata a {applicant} per corriere entro {days} giorni dalla spedizione.",
       "origin": "La merce è di origine {country}.",
       "packing": "La merce è imballata in imballaggi nuovi, idonei all'esportazione e al trasporto marittimo.",
       "advice-insurer": "L'avviso di spedizione è stato inviato all'assicuratore dell'ordinante entro {days} giorni dalla spedizione.",
@@ -335,20 +335,20 @@
       "enclosures": "Allegati",
       "closing": "Le chiediamo una pronta azione e La ringraziamo per il sostegno.",
       "realisation-extension": {
-        "title": "Richiesta di proroga del termine di realizzazione",
+        "title": "Richiesta di proroga del termine di incasso",
         "ref": "Dichiarazione di esportazione e fattura",
-        "subject": "Proroga del termine per la realizzazione dei proventi di esportazione: {sb}, fattura {invoice}",
-        "body": "I proventi di esportazione di {amount} ai sensi di {sb} del {sbDate} (fattura {invoice}, acquirente {buyer}) scadono per la realizzazione il {due}. Chiediamo una proroga fino al {newDate}.",
+        "subject": "Proroga del termine per la incasso dei proventi di esportazione: {sb}, fattura {invoice}",
+        "body": "I proventi di esportazione di {amount} ai sensi di {sb} del {sbDate} (fattura {invoice}, acquirente {buyer}) scadono per la incasso il {due}. Chiediamo una proroga fino al {newDate}.",
         "reason": "L'acquirente ha confermato il pagamento ma necessita di più tempo a causa di un ritardo nel porto di destinazione; la sua conferma è allegata.",
         "enclosures": "Copia della dichiarazione di esportazione e della fattura; lettera dell'acquirente che conferma il pagamento; estratto delle fatture non saldate."
       },
       "write-off": {
-        "title": "Richiesta di stralcio di un importo non realizzato",
+        "title": "Richiesta di stralcio di un importo non incassato",
         "ref": "Dichiarazione di esportazione e fattura",
-        "subject": "Stralcio di {amount} non realizzato ai sensi di {sb}, fattura {invoice}",
+        "subject": "Stralcio di {amount} non incassato ai sensi di {sb}, fattura {invoice}",
         "body": "A fronte della fattura {invoice} di {total} ai sensi di {sb} del {sbDate}, l'acquirente {buyer} ha pagato tutto tranne {amount} ({percent}% del valore della fattura). Chiediamo che tale importo sia stralciato.",
         "reason": "Il mancato incasso deriva da un reclamo di qualità definito con l'acquirente; l'accordo e i documenti di supporto sono allegati.",
-        "enclosures": "Copia della dichiarazione di esportazione e della fattura; reclamo di qualità e accordo; certificato di realizzazione bancaria per l'importo ricevuto."
+        "enclosures": "Copia della dichiarazione di esportazione e della fattura; reclamo di qualità e accordo; certificato di incasso bancaria per l'importo ricevuto."
       },
       "lc-amendment": {
         "title": "Richiesta di modifica di una lettera di credito",
@@ -362,7 +362,7 @@
     "coo": {
       "subtitle": "{scheme} · per la domanda a {body}",
       "exporter": "Esportatore",
-      "scheme": "Schema",
+      "scheme": "Regime",
       "issuingBody": "Ente emittente",
       "criterion": "Criterio di origine",
       "invoice": "Fattura",
@@ -400,7 +400,7 @@
     "dg": {
       "subtitle": "Modulo multimodale per le merci pericolose (Codice IMDG 5.4)",
       "un": "N. ONU",
-      "properName": "Nome di spedizione appropriato",
+      "properName": "Designazione ufficiale di trasporto",
       "class": "Classe",
       "pg": "GI",
       "flashPoint": "Punto di infiammabilità",
@@ -409,8 +409,8 @@
       "limitedQuantity": "Quantità limitata",
       "emergency": "Contatto di emergenza 24 ore",
       "shipperDeclaration": "Dichiarazione del Caricatore",
-      "shipperText": "Con la presente dichiaro che il contenuto di questa spedizione è descritto in modo completo e accurato sopra con il nome di spedizione appropriato, che è classificato, imballato, contrassegnato ed etichettato/segnalato, e che in ogni aspetto si trova in condizioni idonee al trasporto secondo le normative governative internazionali e nazionali applicabili.",
-      "packingCertificate": "Certificato di imballaggio del container",
+      "shipperText": "Con la presente dichiaro che il contenuto di questa spedizione è descritto in modo completo e accurato sopra con la designazione ufficiale di trasporto, che è classificato, imballato, contrassegnato ed etichettato/segnalato, e che in ogni aspetto si trova in condizioni idonee al trasporto secondo le normative governative internazionali e nazionali applicabili.",
+      "packingCertificate": "Certificato di riempimento del container",
       "packingText": "Con la presente dichiaro che le merci sopra descritte sono state imballate o caricate nel container in conformità alle disposizioni del Codice IMDG.",
       "handling": "Movimentazione",
       "handlingText": "Tenere lontano da fonti di calore e di accensione. Stivare secondo la tabella di segregazione IMDG."
@@ -431,7 +431,7 @@
     "coa": {
       "product": "Prodotto",
       "manufactured": "Fabbricato il",
-      "expiry": "Riesame / scadenza",
+      "expiry": "Rianalisi / scadenza",
       "parameter": "Parametro",
       "method": "Metodo",
       "unit": "Unità",
@@ -486,7 +486,7 @@
     },
     "eu": {
       "vat-export": "Fornitura all'esportazione esente da IVA ai sensi dell'articolo 146 della Direttiva 2006/112/CE.",
-      "origin-rex": "L'esportatore dei prodotti oggetto del presente documento (esportatore registrato n. {rex}) dichiara che, salvo diversa indicazione chiara, tali prodotti sono di origine preferenziale {origin}."
+      "origin-rex": "L'esportatore delle merci contemplate nel presente documento (numero dell'esportatore registrato {rex}) dichiara che, salvo indicazione contraria, le merci sono di origine preferenziale {origin}."
     },
     "us": {
       "ear": "Questi articoli sono controllati dal Governo degli Stati Uniti e sono autorizzati all'esportazione solo verso il paese di destinazione finale, per l'uso da parte del destinatario finale. Non possono essere rivenduti, trasferiti o altrimenti ceduti a qualsiasi altro paese o persona senza autorizzazione, come richiesto dalla legge statunitense."

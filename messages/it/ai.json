@@ -8,7 +8,7 @@
     "send_payment_reminder": "Invia un sollecito di pagamento",
     "submit_shipping_instructions": "Invia le istruzioni di spedizione",
     "finalize_document": "Finalizza un documento",
-    "select_freight_quote": "Scegli un preventivo di trasporto",
+    "select_freight_quote": "Scegli un preventivo di nolo",
     "move_money": "Sposta denaro",
     "change_bank_details": "Cambia coordinate bancarie",
     "government_filing": "Presenta a un sistema governativo",
@@ -19,7 +19,7 @@
     "adopt_rule": "Aggiungi una regola suggerita per i documenti",
     "apply_record_change": "Aggiorna un record con quanto letto dall'IA",
     "submit_lc_application": "Invia la domanda di L/C alla banca",
-    "save_to_drive": "Salva i documenti nel tuo drive",
+    "save_to_drive": "Salva i documenti nel Suo drive",
     "accept_lc_discrepancies": "Accetta documenti con discrepanze secondo la L/C",
     "submit_booking_request": "Invia una richiesta di prenotazione all'IA di un partner",
     "verify_agent_endpoint": "Verifica l'indirizzo di un'IA collegata",
@@ -33,7 +33,7 @@
     "government": "Sistemi governativi",
     "new_recipient": "Nuovi destinatari",
     "other": "Interni",
-    "own_storage": "Il tuo drive"
+    "own_storage": "Il Suo drive"
   },
   "levels": {
     "always_ask": "Chiedi sempre",
@@ -129,7 +129,7 @@
     "document_check": "Controllo documenti",
     "document_drafting": "Redazione documenti",
     "follow_ups": "Solleciti",
-    "freight_quotes": "Preventivi di trasporto",
+    "freight_quotes": "Preventivi di nolo",
     "live_tracking": "Tracciamento in tempo reale",
     "collections": "Incassi",
     "purser": "Purser",
@@ -315,7 +315,7 @@
     "on": "Pianifica e propone; ogni invio verso l'esterno attende approvazione, salvo che Lei l'abbia consentito."
   },
   "approvals": {
-    "title": "In attesa di Lei",
+    "title": "Da decidere",
     "empty": "Nulla attende Lei.",
     "emptyHint": "Le nuove proposte dell'IA compaiono qui man mano che arrivano.",
     "count": "{count, plural, one {# in attesa} other {# in attesa}}",
@@ -338,7 +338,7 @@
       "delete": "Approva eliminazione",
       "remember": "Ricorda questo",
       "addRule": "Aggiungi regola",
-      "submitSi": "Approva e invia le istruzioni",
+      "submitSi": "Approva e invia",
       "editedSend": "Approva modifiche e invia",
       "confirmShort": "Approva"
     },
@@ -456,7 +456,7 @@
     "openItem": "Apri {title}",
     "openToDecide": "Apri per decidere",
     "quotes": {
-      "caption": "Preventivi di trasporto a confronto",
+      "caption": "Preventivi di nolo a confronto",
       "provider": "Spedizioniere",
       "price": "Prezzo",
       "transit": "Transito",
@@ -840,7 +840,7 @@
     "body": "{feature} è disattivato per questo workspace. Tutto funziona a mano.",
     "manual": "Lo faccia a mano",
     "settings": "Impostazioni IA",
-    "turnOn": "Riattivi l'IA",
+    "turnOn": "Riattiva l'IA",
     "turnedOn": "L'IA è di nuovo attiva per questo workspace."
   },
   "common": {

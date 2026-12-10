@@ -48,7 +48,7 @@
       "description": "Quanto deve ciascun acquirente, per fasce di anzianità, nella valuta della fattura e nella Sua valuta di base."
     },
     "realisation": {
-      "title": "Realizzazione in sospeso",
+      "title": "Incasso valutario in sospeso",
       "description": "Dichiarazioni di esportazione i cui proventi non sono ancora stati incassati per intero, per data di scadenza."
     },
     "incentives": {
@@ -457,7 +457,7 @@
   },
   "schemes": {
     "rodtep": "RoDTEP",
-    "drawback": "Restituzione di dazi (drawback)",
+    "drawback": "Drawback dazi",
     "rosctl": "RoSCTL"
   },
   "licenceTypes": {
@@ -550,7 +550,7 @@
     "print": "Stampa",
     "rateItem": "1 {currency} = {rate} {base}",
     "rateSource": "Tassi",
-    "resetColumns": "Ripristina i valori predefiniti",
+    "resetColumns": "Ripristina predefiniti",
     "rowsOf": "{count} di {total} righe",
     "search": "Cerca in questo report",
     "searchPlaceholder": "Cerca",
@@ -755,7 +755,7 @@
     "namePlaceholder": "es. Libro ordini del lunedì",
     "noNextRun": "Scelga quando inviare per vedere il prossimo invio.",
     "none": "Non c'è ancora nulla di pianificato",
-    "noneMatch": "Nessuna pianificazione corrisponde",
+    "noneMatch": "Nessun risultato",
     "noneBody": "Invii per e-mail un report o un dashboard ogni giorno, settimana o mese. Gli indirizzi esterni richiedono prima un'approvazione.",
     "outsideCount": "{count, plural, one {# esterno} other {# esterni}}",
     "paused": "Pianificazione in pausa",
