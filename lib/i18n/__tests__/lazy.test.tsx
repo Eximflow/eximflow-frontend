@@ -3,7 +3,7 @@
  * modules load, so nothing is read synchronously and only the core namespaces ship (lib/i18n/catalogue.ts).
  */
 import { act, cleanup, render, screen } from "@testing-library/react";
-import { Suspense, createElement, type ComponentType, type ReactElement, type ReactNode } from "react";
+import { Component, Suspense, createElement, type ComponentType, type ReactElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Every catalogue file the browser imported, as `locale/ns`. */
@@ -20,6 +20,7 @@ vi.mock("@/lib/i18n/loaders.gen", async (importOriginal) => {
         ns,
         async () => {
           loaded.push(`${locale}/${ns}`);
+          if (locale === "en" && ns === "risk") throw new Error("chunk failed to load");
           return locale === "es" && ns === "lc" ? { default: esLc } : load!();
         },
       ]),
@@ -116,6 +117,29 @@ describe("AC2 a namespace loads on first use", () => {
     expect(screen.getByRole("heading", { name: "Letters of credit" })).toBeInTheDocument();
     expect(loaded).toEqual([]);
     globalThis.__efI18n = undefined;
+  });
+});
+
+describe("a catalogue that fails to download", () => {
+  it("reaches the error boundary instead of retrying forever", async () => {
+    const f = await fresh();
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    class Boundary extends Component<{ children: ReactNode }, { error?: Error }> {
+      state: { error?: Error } = {};
+      static getDerivedStateFromError(error: Error) {
+        return { error };
+      }
+      render() {
+        return this.state.error ? createElement("p", null, `Failed: ${this.state.error.message}`) : this.props.children;
+      }
+    }
+    function Risk() {
+      return createElement("h1", null, f.useT("risk")("title" as never));
+    }
+    await renderAsync(createElement(Boundary, null, inProvider(f, "en", createElement(Risk))));
+    expect(await screen.findByText("Failed: chunk failed to load")).toBeInTheDocument();
+    expect(loaded).toEqual(["en/risk"]);
+    errors.mockRestore();
   });
 });
 

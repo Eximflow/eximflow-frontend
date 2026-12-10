@@ -78,6 +78,13 @@ const overlays = new Map<string, MessageTree | null>();
 /** Merged namespaces, by `locale/ns`. */
 const merged = new Map<string, MessageTree>();
 const pending = new Map<string, Promise<MessageTree>>();
+/** Imports that failed (a chunk that didn't download), by `locale/ns`: useT throws them to the error boundary. */
+const failures = new Map<string, unknown>();
+
+/** Why loading `locale`/`ns` failed, if it did. */
+export function loadFailure(locale: Locale, ns: Namespace): unknown {
+  return failures.get(`${locale}/${ns}`);
+}
 
 type Seed = { locale: string; namespaces: Record<string, MessageTree> };
 declare global {
@@ -155,29 +162,21 @@ export function loadNamespace(locale: Locale, ns: Namespace): Promise<MessageTre
         if (folder && over !== undefined) overlays.set(`${folder}/${ns}`, over);
         return namespaceSync(locale, ns) ?? english[ns] ?? {};
       })
+      .catch((error: unknown) => {
+        failures.set(key, error);
+        throw error;
+      })
       .finally(() => pending.delete(key));
     pending.set(key, promise);
   }
   return promise;
 }
 
-type Settled<T> = Promise<T> & { status: "fulfilled"; value: T };
-
-/** A promise React's `use()` reads synchronously: already marked fulfilled, so it never suspends. */
-export function settled<T>(value: T): Settled<T> {
-  return Object.assign(Promise.resolve(value), { status: "fulfilled" as const, value });
-}
-
-/** For `use()`: the namespace as a settled thenable when it is at hand, else the pending import. */
-export function namespaceThenable(locale: Locale, ns: Namespace): Promise<MessageTree> {
-  const now = namespaceSync(locale, ns);
-  return now ? settled(now) : loadNamespace(locale, ns);
-}
-
 /** Test hook: forget every namespace loaded so far (English core stays). */
 export function resetCatalogues(): void {
   overlays.clear();
   merged.clear();
+  failures.clear();
   pending.clear();
   for (const ns of NAMESPACES) if (!(CORE_NAMESPACES as readonly string[]).includes(ns)) delete english[ns];
 }

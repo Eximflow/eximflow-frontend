@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { createContext, use, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { CORE_NAMESPACES, namespaceThenable, settled, type MessageTree } from "./catalogue";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { CORE_NAMESPACES, loadFailure, loadNamespace, namespaceSync, type MessageTree } from "./catalogue";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, PSEUDO_LOCALES, htmlLang, localeDir, type Direction, type Locale, type Namespace } from "./config";
 import { activeMessages, enMessages, setActiveMessages, type Messages } from "./messages";
 import { makeTranslator, type T } from "./translator";
@@ -66,15 +66,25 @@ export function I18nProvider({
 export function useT<N extends Namespace>(namespace: N): T<N> {
   const { locale, messages, timeZone, scope } = useContext(I18nContext);
   // The provider's catalogue, else the shared cache (the core, server seeds, earlier loads), else load and suspend.
-  // `use` runs on every render (with an already-settled thenable when the namespace is at hand), so a component
-  // that suspended replays with the same hooks.
-  const given = messages[namespace] as MessageTree | undefined;
-  const tree = use(given ? settled(given) : namespaceThenable(locale, namespace));
+  // Suspends by throwing the import's promise rather than `use()`: React then re-renders the component from scratch
+  // once it settles, where `use()` would replay it with a different hook sequence ("Update hook called on initial
+  // render"), and calling `use()` on every render changes how already-loaded screens commit.
+  const tree = (messages[namespace] as MessageTree | undefined) ?? namespaceSync(locale, namespace) ?? suspendOn(locale, namespace);
   if (scope && typeof window === "undefined" && !(CORE_NAMESPACES as readonly string[]).includes(namespace)) scope.used.add(namespace);
   // Non-React code (lib/api/setup/copy.ts…) reads the active catalogue: keep namespaces loaded since in it.
   if (scope && activeMessages()[namespace] !== tree) setActiveMessages({ ...activeMessages(), [namespace]: tree } as Messages);
   const own = useMemo(() => ({ [namespace]: tree }) as unknown as Messages, [namespace, tree]);
   return useMemo(() => makeTranslator(namespace, locale, own, timeZone), [namespace, locale, own, timeZone]);
+}
+
+/** Suspends the calling component until the namespace loads (the nearest Suspense boundary shows meanwhile). */
+function suspendOn(locale: Locale, namespace: Namespace): never {
+  const failure = loadFailure(locale, namespace);
+  if (failure) throw failure;
+  // The promise is thrown as is: React retries when it settles (a rejection is recorded above, not unhandled).
+  const promise = loadNamespace(locale, namespace);
+  promise.catch(() => {});
+  throw promise;
 }
 
 /** The provider's locale and server-render scope (for I18nSeedScripts). */
