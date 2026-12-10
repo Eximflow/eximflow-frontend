@@ -1,4 +1,4 @@
-import { test, type Browser, type Page } from "@playwright/test";
+import { test, type APIResponse, type Browser, type Page } from "@playwright/test";
 import { api, expect, headerAction, signIn, uniq, type E2eApi, type Person } from "./support";
 
 /**
@@ -198,13 +198,13 @@ test.describe("parties", () => {
       // The app refreshes an open record by itself when someone else saves it (realtime and refetching), which would
       // hand B the new version before it saves. B's copy is pinned to what it first loaded, as after a dropped link,
       // until B presses Save; the 412 and the reload after it then see the real record.
-      let pinned: { status: number; headers: Record<string, string>; body: Buffer } | null = null;
+      let pinned: { response: APIResponse; body: Buffer } | null = null;
       let pin = true;
       await other.page.route(new RegExp(`/parties/${base.id}(\\?.*)?$`), async (route) => {
         if (route.request().method() !== "GET" || !pin) return route.continue();
         if (!pinned) {
           const res = await route.fetch();
-          pinned = { status: res.status(), headers: res.headers(), body: await res.body() };
+          pinned = { response: res, body: await res.body() };
         }
         return route.fulfill(pinned);
       });
