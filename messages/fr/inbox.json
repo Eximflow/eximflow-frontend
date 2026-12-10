@@ -498,5 +498,139 @@
       "locale": "Utilisez un code comme en, de-DE ou pt-BR"
     }
   },
-  "searchShort": "Rechercher"
+  "searchShort": "Rechercher",
+  "cases": {
+    "title": "Dossiers",
+    "noun": "dossiers",
+    "search": "Rechercher par numéro ou objet",
+    "unassigned": "Non attribué",
+    "status": {
+      "open": "Ouvert",
+      "waiting_on_party": "En attente de la partie",
+      "waiting_on_us": "En attente de notre part",
+      "reopened": "Rouvert",
+      "resolved": "Résolu",
+      "closed": "Clos"
+    },
+    "priority": {
+      "urgent": "Urgente",
+      "high": "Haute",
+      "normal": "Normale",
+      "low": "Basse"
+    },
+    "category": {
+      "documents": "Documents",
+      "quality": "Qualité",
+      "delivery": "Livraison",
+      "payment": "Paiement",
+      "commercial": "Commercial",
+      "other": "Autre"
+    },
+    "col": {
+      "ref": "Dossier",
+      "subject": "Objet",
+      "party": "Partie",
+      "category": "Catégorie",
+      "priority": "Priorité",
+      "owner": "Responsable",
+      "due": "Échéance",
+      "status": "Statut",
+      "opened": "Ouvert"
+    },
+    "quick": {
+      "mine": "Les miens",
+      "overdue": "En retard",
+      "open": "Ouverts"
+    },
+    "list": {
+      "emptyTitle": "Aucun dossier pour l’instant",
+      "emptyBody": "Ouvrez un dossier depuis une conversation de la boîte de réception pour suivre une demande ou une réclamation jusqu’à sa résolution.",
+      "openInbox": "Aller à la boîte de réception"
+    },
+    "open": {
+      "action": "Ouvrir un dossier",
+      "title": "Ouvrir un dossier",
+      "description": "Suivez cette conversation comme un dossier avec un responsable, une priorité et une échéance.",
+      "category": "Catégorie",
+      "priority": "Priorité",
+      "subject": "Objet",
+      "subjectHint": "Gardez l’objet de la conversation ou indiquez de quoi traite le dossier.",
+      "submit": "Ouvrir le dossier",
+      "done": "Dossier {ref} ouvert",
+      "blocked": "Rattachez cette conversation à un client ou à un fournisseur avant d’ouvrir un dossier.",
+      "existsGeneric": "Cette conversation a déjà un dossier.",
+      "chip": "Dossier {ref}",
+      "chipLabel": "Ouvrir le dossier {ref}"
+    },
+    "record": {
+      "screen": "Dossier",
+      "noun": "dossier",
+      "overview": "Aperçu",
+      "tasks": "Tâches",
+      "files": "Fichiers",
+      "history": "Historique",
+      "description": "Description",
+      "descriptionEmpty": "Aucune description pour l’instant.",
+      "resolution": "Comment il a été résolu",
+      "priority": "Priorité",
+      "owner": "Responsable",
+      "due": "Échéance",
+      "category": "Catégorie",
+      "opened": "Ouvert",
+      "closedBanner": "Ce dossier est clos. Rouvrez-le pour le modifier.",
+      "readOnly": "Votre rôle peut lire les dossiers, pas les modifier.",
+      "moved": "{ref} est maintenant : {status}",
+      "back": "Dossiers"
+    },
+    "move": {
+      "waiting_on_party": "En attente de la partie",
+      "waiting_on_us": "En attente de notre part",
+      "open": "Revenir à ouvert",
+      "resolved": "Résoudre avec une note",
+      "closed": "Clore",
+      "reopened": "Rouvrir"
+    },
+    "resolve": {
+      "title": "Résoudre {ref}",
+      "description": "Dites ce qui a été fait. La note reste sur le dossier.",
+      "note": "Ce qui a été fait",
+      "placeholder": "Projet de BL v2 corrigé envoyé à la partie",
+      "required": "Dites ce qui a été fait avant de résoudre",
+      "submit": "Résoudre le dossier"
+    },
+    "links": {
+      "title": "Enregistrements liés",
+      "empty": "Rien n’est encore lié. Liez la commande, l’expédition ou la facture dont traite ce dossier.",
+      "add": "Lier un enregistrement",
+      "remove": "Dissocier {ref}",
+      "removed": "{ref} dissocié",
+      "added": "{ref} lié",
+      "pickTitle": "Lier un enregistrement",
+      "pickDescription": "Choisissez la commande, l’expédition ou la facture dont traite ce dossier.",
+      "search": "Rechercher par numéro ou partie",
+      "noResults": "Aucun enregistrement correspondant.",
+      "kind": {
+        "sales_order": "Commande client",
+        "purchase_order": "Commande d’achat",
+        "shipment": "Expédition",
+        "invoice": "Facture"
+      },
+      "conversation": "Conversation liée",
+      "openConversation": "Ouvrir la conversation",
+      "noConversation": "Ce dossier n’a pas été ouvert depuis une conversation."
+    },
+    "settings": {
+      "tab": "Dossiers",
+      "title": "Délais de réponse",
+      "description": "Nombre d’heures dont l’équipe dispose pour répondre à un dossier, selon sa priorité. L’échéance d’un nouveau dossier en découle.",
+      "hours": "Heures",
+      "hoursFor": "Délai de réponse des dossiers de priorité {priority}, en heures",
+      "save": "Enregistrer les délais",
+      "saved": "Délais de réponse enregistrés",
+      "readOnly": "Seules les personnes qui gèrent les paramètres peuvent modifier les délais de réponse.",
+      "range": "Saisissez des heures entières de 1 à 1 440",
+      "required": "Saisissez les heures",
+      "hint": "S’applique aux dossiers ouverts ou dont la priorité change à partir de maintenant."
+    }
+  }
 }
