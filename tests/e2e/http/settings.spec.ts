@@ -41,17 +41,40 @@ async function member(name: string): Promise<Member> {
 test.describe.configure({ timeout: 120_000 });
 
 /** What each test changed, undone in afterAll (each step on its own, so one failure doesn't strand the rest). */
-const undo: Array<() => Promise<unknown>> = [];
+const undo: Array<{ name: string; run: () => Promise<unknown> }> = [];
+
+/** Register an undo step before the UI action it covers, so a failing assertion still cleans up. */
+function onCleanup(name: string, run: () => Promise<unknown>) {
+  undo.push({ name, run });
+}
+
+/** A step passes when it answers 2xx (or 404: the record is already gone). */
+function failed(res: unknown): string | null {
+  const r = res as { status?: number; ok?: boolean } | null;
+  return r && typeof r.status === "number" && !r.ok && r.status !== 404 ? `status ${r.status}` : null;
+}
 
 test.afterAll(async () => {
-  for (const step of undo.reverse()) await step().catch(() => undefined);
+  const failures: string[] = [];
+  for (const step of undo.reverse()) {
+    try {
+      const bad = failed(await step.run());
+      if (bad) failures.push(`${step.name}: ${bad}`);
+    } catch (e) {
+      failures.push(`${step.name}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
   undo.length = 0;
+  if (failures.length) throw new Error(`Cleanup left shared state changed:\n${failures.join("\n")}`);
 });
 
 test("AC1: the owner edits the company's trade name", async ({ page }) => {
   // Company profile: the trade name, from the identity drawer.
   const before = (await owner().get("/workspace")) as { trade_name: string | null; legal_name: string | null };
-  undo.push(() => owner().raw("PATCH", "/workspace", { body: { trade_name: before.trade_name, legal_name: before.legal_name } }));
+  // The API can't clear these fields (TenantService.update drops nulls: exclude_none), and the demo seed has neither.
+  // So restore fixed canonical values (the ones the mock-mode setup spec uses) rather than the seeded nulls.
+  const CANONICAL = { trade_name: "Meridian Global", legal_name: "Meridian Exports Private Limited" };
+  onCleanup("company profile", () => owner().raw("PATCH", "/workspace", { body: { trade_name: before.trade_name ?? CANONICAL.trade_name, legal_name: before.legal_name ?? CANONICAL.legal_name } }));
   const trade = uniq("Meridian Global");
 
   await signIn(page, { workspace: WS, person: "owner" });
@@ -59,7 +82,7 @@ test("AC1: the owner edits the company's trade name", async ({ page }) => {
   await page.getByRole("button", { name: "Edit identity" }).click();
   const drawer = page.getByRole("dialog", { name: "Edit identity" });
   // The demo seed has no legal name and the form requires one.
-  if (!before.legal_name) await drawer.getByRole("textbox", { name: "Legal name" }).fill("Meridian Exports Private Limited");
+  if (!before.legal_name) await drawer.getByRole("textbox", { name: "Legal name" }).fill(CANONICAL.legal_name);
   await drawer.getByRole("textbox", { name: /Trade name/ }).fill(trade);
   await drawer.getByRole("button", { name: /Save/ }).click();
   await expect(page.getByText(trade).first()).toBeVisible();
@@ -72,6 +95,7 @@ test.fixme("AC1: the owner edits the letterhead lines and the document preview s
   // with 'Line 1: Unknown tag: "{% extends "_base.html" %}"', so on a template copied from the built-in source the
   // preview stays empty (no "Preview on sample data" document) and Save is refused. Gate run 48445204767: the page showed
   // that status line and an empty preview region. Component: components/documents/template-screen.tsx (TemplateEditor).
+  // Tracked in FE #324: remove the fixme once it lands.
   await signIn(page, { workspace: WS, person: "owner" });
   // Letterhead lines live on a document template: arrange one of our own (a variant nobody else uses) so the shared
   // templates stay as they are.
@@ -85,7 +109,7 @@ test.fixme("AC1: the owner edits the letterhead lines and the document preview s
   });
   expect(created.status).toBe(201);
   const templateId = created.body.id;
-  undo.push(async () => {
+  onCleanup("letterhead template", async () => {
     const now = await owner().raw<{ version: number }>("GET", `/document-templates/${templateId}`);
     return owner().raw("DELETE", `/document-templates/${templateId}`, { ifMatch: etag(now.body.version) });
   });
@@ -107,17 +131,17 @@ test.fixme("AC1: the owner edits the letterhead lines and the document preview s
   for (const line of lines) expect(String(rendered.body)).toContain(line);
 });
 
-test.fixme("AC2: finance adds a company bank account through Settings", async () => {
-  // App bug: finance holds finance:write (backend POST /bank-accounts allows it, and the screen's own canWrite uses it),
-  // but the shell gates /settings/bank-accounts on settings:manage (components/shell/nav.ts, bankAccounts), which only
-  // owner and admin hold. Finance lands on No access; gate run 48438872479 timed out waiting for the "Add bank account"
-  // button as finance. Fix: gate the route on finance:write (or either permission). Covered below as owner.
-});
-
-test("AC2: the owner adds a company bank account and it appears with its number masked on the card", async ({ page }) => {
+/** Add a company bank account through Settings as `person`; returns what the card shows. */
+async function addBankAccount(page: Page, person: "owner" | "finance") {
   const label = uniq("USD collections");
   const holder = uniq("Meridian Exports");
-  await signIn(page, { workspace: WS, person: "owner" });
+  // Registered before the UI action: found by its unique label at teardown, whatever the assertions do.
+  onCleanup(`bank account ${label}`, async () => {
+    const list = rowsOf((await owner().raw<Page_<{ id: string; label: string; version: number }>>("GET", "/bank-accounts", { query: { limit: 200 } })).body);
+    const found = list.find((a) => a.label === label);
+    return found ? owner().raw("DELETE", `/bank-accounts/${found.id}`, { ifMatch: etag(found.version) }) : null;
+  });
+  await signIn(page, { workspace: WS, person });
   await page.goto("/settings/bank-accounts");
   await page.getByRole("button", { name: "Add bank account" }).first().click();
   const d = page.getByRole("dialog", { name: "Add bank account" });
@@ -127,18 +151,28 @@ test("AC2: the owner adds a company bank account and it appears with its number 
   await d.getByRole("textbox", { name: "Account number" }).fill("123456789012");
   await d.getByRole("button", { name: "Add account" }).click();
   await expect(page.getByRole("heading", { name: label })).toBeVisible();
+  return { label, card: page.getByRole("article").filter({ has: page.getByRole("heading", { name: label }) }) };
+}
 
-  const accounts = rowsOf((await owner().raw<Page_<{ id: string; label: string; version: number; account_last4: string | null }>>("GET", "/bank-accounts", { query: { limit: 200 } })).body);
-  const added = accounts.find((a) => a.label === label);
-  expect(added, "the account is stored").toBeTruthy();
-  undo.push(() => owner().raw("DELETE", `/bank-accounts/${added!.id}`, { ifMatch: etag(added!.version) }));
-  expect(added!.account_last4).toBe("9012");
+test.fixme("AC2: finance adds a company bank account through Settings", async ({ page }) => {
+  // App bug, FE #323: finance holds finance:write (backend POST /bank-accounts allows it, and the screen's own canWrite
+  // uses it), but the shell gates /settings/bank-accounts on settings:manage (components/shell/nav.ts, bankAccounts),
+  // which only owner and admin hold. Finance lands on No access; gate run 48438872479 timed out waiting for the
+  // "Add bank account" button as finance. Un-fixme once #323 lands.
+  const { label } = await addBankAccount(page, "finance");
+  const stored = rowsOf((await api(WS, "finance").raw<Page_<{ label: string; account_last4: string | null }>>("GET", "/bank-accounts", { query: { limit: 200 } })).body).find((a) => a.label === label);
+  expect(stored?.account_last4).toBe("9012");
 });
 
-test.fixme("AC2: a company bank account stays unverified until a second person verifies it", async () => {
-  // Backend: only party bank accounts carry verification (POST /parties/{id}/bank-accounts/{id}/verify, BANK_VERIFY,
-  // app/api/v1/endpoints/party_banking.py). Company bank accounts (CompanyBankAccountRead) have no verified state and
-  // no verify operation, so there is nothing to assert in Settings > Bank accounts. Ticket #71 AC2 needs a decision.
+test("AC2: the owner adds a company bank account; the card shows only the last four digits and no verification", async ({ page }) => {
+  const { label, card } = await addBankAccount(page, "owner");
+  await expect(card).toContainText("9012");
+  await expect(card).not.toContainText("123456789012");
+  // Company accounts have no verify step (amended AC2): no control, no badge.
+  await expect(card.getByRole("button", { name: /Verify/i })).toHaveCount(0);
+  await expect(card.getByText(/Unverified/i)).toHaveCount(0);
+  const stored = rowsOf((await owner().raw<Page_<{ label: string; account_last4: string | null }>>("GET", "/bank-accounts", { query: { limit: 200 } })).body).find((a) => a.label === label);
+  expect(stored?.account_last4).toBe("9012");
 });
 
 test("AC3: a registration that expires in 15 days shows as expiring", async ({ page }) => {
@@ -149,6 +183,11 @@ test("AC3: a registration that expires in 15 days shows as expiring", async ({ p
   const type = types.find((t) => t.code === "RCMC" && t.expires && t.multiple);
   if (!type) throw new Error("The pack has no RCMC registration type");
 
+  onCleanup(`registration ${number}`, async () => {
+    const list = rowsOf((await owner().raw<Page_<{ id: string; number: string; version: number }>>("GET", "/registrations", { query: { type_code: "RCMC" } })).body);
+    const found = list.find((r) => r.number === number);
+    return found ? owner().raw("DELETE", `/registrations/${found.id}`, { ifMatch: etag(found.version) }) : null;
+  });
   await signIn(page, { workspace: WS, person: "owner" });
   await page.goto("/settings/registrations");
   await page.getByRole("button", { name: "Add registration" }).first().click();
@@ -167,7 +206,6 @@ test("AC3: a registration that expires in 15 days shows as expiring", async ({ p
   const held = rowsOf((await owner().raw<Page_<{ id: string; number: string; status: string; days_to_expiry: number; valid_to: string; version: number }>>("GET", "/registrations", { query: { type_code: "RCMC" } })).body);
   const stored = held.find((r) => r.number === number);
   expect(stored, "the registration is stored").toBeTruthy();
-  undo.push(() => owner().raw("DELETE", `/registrations/${stored!.id}`, { ifMatch: etag(stored!.version) }));
   expect(stored!.valid_to).toBe(expiry);
   expect(stored!.status).toBe("expiring");
   expect(stored!.days_to_expiry).toBeGreaterThanOrEqual(14);
@@ -177,8 +215,8 @@ test("AC3: a registration that expires in 15 days shows as expiring", async ({ p
 test("AC4: changing a member's role and approval limit persists, and an invited address shows as pending", async ({ page }) => {
   const rahul = await member("Rahul Desai");
   const kiran = await member("Kiran Shah");
-  undo.push(() => owner().raw("PATCH", `/workspace/members/${rahul.membership_id}`, { body: { role: rahul.role } }));
-  undo.push(() =>
+  onCleanup("Rahul's role", () => owner().raw("PATCH", `/workspace/members/${rahul.membership_id}`, { body: { role: rahul.role } }));
+  onCleanup("Kiran's approval limit", () =>
     owner().raw("PATCH", `/workspace/members/${kiran.membership_id}`, {
       body: { approval_limit_amount: kiran.approval_limit_amount, approval_limit_currency: kiran.approval_limit_currency },
     }),
@@ -206,6 +244,11 @@ test("AC4: changing a member's role and approval limit persists, and an invited 
 
   // Invitation: the fake auth provider takes it; it waits to be accepted (accepting is Clerk's, FE #10).
   const email = `${uniq("invitee").toLowerCase().replace(/[^a-z0-9]+/g, "-")}@meridian-exports.example`;
+  onCleanup(`invitation ${email}`, async () => {
+    const list = rowsOf((await owner().raw<Page_<{ id: string; email: string }>>("GET", "/workspace/invitations")).body);
+    const found = list.find((i) => i.email === email);
+    return found ? owner().raw("DELETE", `/workspace/invitations/${found.id}`) : null;
+  });
   await page.getByRole("button", { name: "Invite people" }).click();
   const invite = page.getByRole("dialog", { name: "Invite people" });
   await invite.getByRole("textbox", { name: "Email addresses" }).fill(email);
@@ -218,7 +261,6 @@ test("AC4: changing a member's role and approval limit persists, and an invited 
   const invitations = rowsOf((await owner().raw<Page_<{ id: string; email: string; status: string }>>("GET", "/workspace/invitations")).body);
   const invited = invitations.find((i) => i.email === email);
   expect(invited, "the invitation is stored").toBeTruthy();
-  undo.push(() => owner().raw("DELETE", `/workspace/invitations/${invited!.id}`));
   expect(["pending", "sent"]).toContain(invited!.status);
 });
 
@@ -226,7 +268,7 @@ test("AC5: changing a numbering series shows the next number, and it is restored
   const key = "price_list";
   const series = ((await owner().get("/numbering-series")) as unknown as { key: string; template: string; reset: string; next_value: number; version: number }[]).find((s) => s.key === key);
   if (!series) throw new Error(`No ${key} numbering series`);
-  undo.push(async () => {
+  onCleanup("numbering series", async () => {
     const now = ((await owner().get("/numbering-series")) as unknown as { key: string; version: number }[]).find((s) => s.key === key)!;
     return owner().raw("PUT", `/numbering-series/${key}`, { ifMatch: etag(now.version), body: { template: series.template, reset: series.reset, next_value: series.next_value } });
   });
@@ -236,15 +278,16 @@ test("AC5: changing a numbering series shows the next number, and it is restored
   await page.getByRole("row", { name: /Price lists/ }).click();
   const d = page.getByRole("dialog", { name: /Price lists numbering/ });
   await d.getByRole("textbox", { name: "Template" }).fill("PLX-{seq:5}");
-  await expect(d.getByText(/PLX-\d{5}/).first()).toBeVisible();
+  const expected = `PLX-${String(series.next_value).padStart(5, "0")}`;
+  await expect(d.getByText(expected).first()).toBeVisible();
   await d.getByRole("button", { name: "Save series" }).click();
   await expectToast(page, "Numbering saved");
 
   const stored = ((await owner().get("/numbering-series")) as unknown as { key: string; template: string }[]).find((s) => s.key === key);
   expect(stored?.template).toBe("PLX-{seq:5}");
   const next = (await owner().get("/numbering-series/{key}/preview", { path: { key } })) as unknown as { next_number: string };
-  expect(next.next_number).toMatch(/^PLX-\d{5}$/);
-  await expect(page.getByRole("row", { name: /Price lists/ })).toContainText(/PLX-\d{5}/);
+  expect(next.next_number).toBe(expected);
+  await expect(page.getByRole("row", { name: /Price lists/ })).toContainText(expected);
 });
 
 test("AC6: a viewer is stopped at the no-access state on settings pages, with no save button", async ({ page }) => {
