@@ -34,6 +34,7 @@ import webhooks from "./webhooks.json"; // SET-20 (#167)
 import purchasingSettings from "./purchasing-settings.json"; // SET-01 Purchasing (#168)
 import entities from "./entities.json";
 import realisedFx from "./realised-fx.json"; // #169
+import govFiles from "./gov-files.json"; // BM-180 (#162)
 
 const fr = {
   common,
@@ -69,6 +70,7 @@ const fr = {
   "purchasing-settings": purchasingSettings, // SET-01 Purchasing (#168)
   entities,
   "realised-fx": realisedFx,
+  "gov-files": govFiles, // BM-180 (#162)
 };
 
 export default fr;

@@ -39,6 +39,7 @@ export const NAMESPACES = [
   "purchasing-settings", // SET-01 Purchasing (#168)
   "entities",
   "realised-fx", // FX-01 realised gain/loss (#169)
+  "gov-files", // BM-180 government files (#162)
 ] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 

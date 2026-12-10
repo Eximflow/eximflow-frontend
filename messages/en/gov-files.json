@@ -1,0 +1,53 @@
+{
+  "menu": {
+    "label": "Government files",
+    "download": "Download {name}",
+    "upload": "Upload {name}",
+    "unverified": "Format not yet verified by an expert",
+    "help": "EximFlow prepares the file and reads the portal's response. You file on the portal yourself."
+  },
+  "bulk": {
+    "download": "Download {name}",
+    "limit": "A file holds up to {max, number} records. Select fewer."
+  },
+  "download": {
+    "ready": "{name} is ready: {count, plural, one {# record} other {# records}}."
+  },
+  "incomplete": {
+    "title": "Some records are missing data",
+    "description": "No file was prepared. Fix these records, then prepare the file again.",
+    "record": "Record",
+    "missing": "Missing",
+    "draft": "Draft (no number yet)",
+    "fix": "Fix {ref}",
+    "noDetail": "See the note",
+    "close": "Close"
+  },
+  "import": {
+    "title": "Upload the portal's response",
+    "description": "Choose the file the portal gave you after you filed. EximFlow reads it and records the references. It sends nothing to the portal.",
+    "kind": "Reading: {name}",
+    "drop": "Drop the response file here or choose it",
+    "hint": "A {format} file, up to 10 MB",
+    "read": "Read the response",
+    "another": "Upload another",
+    "done": "Done",
+    "cancel": "Cancel",
+    "chosen": "Chosen: {name}",
+    "results": "Results",
+    "summaryApplied": "{count, plural, one {# invoice updated with its reference.} other {# invoices updated with their references.}}",
+    "summaryNone": "No invoice was updated.",
+    "line": "Line",
+    "document": "Document",
+    "outcome": "Outcome",
+    "note": "Note",
+    "tooLarge": "This file is larger than 10 MB."
+  },
+  "outcome": {
+    "applied": "Recorded",
+    "already_recorded": "Already recorded",
+    "conflict": "Conflict",
+    "not_found": "Not found",
+    "invalid": "Invalid"
+  }
+}
