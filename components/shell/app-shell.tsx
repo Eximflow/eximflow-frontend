@@ -23,8 +23,9 @@ import { NoAccess, WorkspaceSuspended } from "./states";
 import { ConnectionBanner, UnsavedWorkKeeper } from "./system-banners";
 import { TopBar } from "./top-bar";
 import { useT } from "./i18n";
+import { isPlatformHold } from "@/lib/api/me/workspace-access";
 
-/** Routes a suspended workspace can still open (to fix billing or change your own settings). */
+/** Routes the demo billing/admin hold can still open (to fix billing or change your own settings). EximFlow's holds close every route. */
 const SUSPENDED_OK = ["/settings/billing", "/settings/profile"];
 
 function SkipLink() {
@@ -50,10 +51,11 @@ function useRecents() {
   }, [pathname, crumb]);
 }
 
-function Guard({ children }: { children: ReactNode }) {
+export function Guard({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const session = useSession();
   const needed = permissionForPath(pathname);
+  if (isPlatformHold(session.workspace.hold)) return <WorkspaceSuspended />;
   if (session.workspace.status === "suspended" && !SUSPENDED_OK.some((p) => pathname.startsWith(p))) return <WorkspaceSuspended />;
   if (needed && !session.ready) return null;
   if (needed && !session.can(needed)) return <NoAccess permission={needed} />;

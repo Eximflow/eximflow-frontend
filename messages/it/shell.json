@@ -410,6 +410,23 @@
       "billing": "Aggiorna la fatturazione",
       "switch": "Cambia spazio di lavoro"
     },
+    "hold": {
+      "eyebrow": "Area di lavoro sospesa",
+      "email": "Scrivi a {email}",
+      "signOut": "Esci",
+      "pending_approval": {
+        "title": "Stiamo esaminando la tua registrazione",
+        "body": "Grazie per esserti registrato. Ti scriveremo appena la tua area di lavoro sarà pronta, di solito entro un giorno lavorativo."
+      },
+      "suspended": {
+        "title": "Questa area di lavoro è in pausa",
+        "body": "EximFlow ha messo in pausa questa area di lavoro. Scrivici e ti aiuteremo a riaprirla."
+      },
+      "declined": {
+        "title": "Non abbiamo potuto approvare questa registrazione",
+        "body": "Non abbiamo potuto approvare questa area di lavoro. Se pensi che sia un errore, scrivici e la esamineremo di nuovo."
+      }
+    },
     "requestsLimited": "Ha inviato diverse richieste. Riprovi più tardi."
   },
   "access": {

@@ -410,6 +410,23 @@
       "billing": "Abrechnung aktualisieren",
       "switch": "Arbeitsbereich wechseln"
     },
+    "hold": {
+      "eyebrow": "Arbeitsbereich angehalten",
+      "email": "E-Mail an {email}",
+      "signOut": "Abmelden",
+      "pending_approval": {
+        "title": "Wir prüfen Ihre Registrierung",
+        "body": "Danke für Ihre Registrierung. Wir schreiben Ihnen, sobald Ihr Arbeitsbereich bereit ist, meist innerhalb eines Werktags."
+      },
+      "suspended": {
+        "title": "Dieser Arbeitsbereich ist pausiert",
+        "body": "EximFlow hat diesen Arbeitsbereich pausiert. Schreiben Sie uns, und wir helfen Ihnen, ihn wieder zu öffnen."
+      },
+      "declined": {
+        "title": "Wir konnten diese Registrierung nicht freigeben",
+        "body": "Wir konnten diesen Arbeitsbereich nicht freigeben. Wenn Sie das für einen Irrtum halten, schreiben Sie uns, und wir sehen es uns noch einmal an."
+      }
+    },
     "requestsLimited": "Sie haben mehrere Anfragen gesendet. Versuchen Sie es später erneut."
   },
   "access": {
