@@ -1260,7 +1260,10 @@
       "signOut": "Se déconnecter",
       "signedOut": "Déconnecté de {device}",
       "signOutOthers": "Se déconnecter partout ailleurs",
-      "allOut": "Déconnecté de vos autres appareils"
+      "allOut": "Déconnecté de vos autres appareils",
+      "unknownDevice": "Appareil inconnu",
+      "unknownLocation": "Emplacement inconnu",
+      "loadFailed": "Impossible de charger les appareils où vous êtes connecté. Réessayez."
     },
     "danger": {
       "title": "Supprimer l’espace de travail",

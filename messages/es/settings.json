@@ -1260,7 +1260,10 @@
       "signOut": "Cerrar sesión",
       "signedOut": "Se cerró la sesión en {device}",
       "signOutOthers": "Cerrar sesión en todos los demás",
-      "allOut": "Se cerró la sesión en tus otros dispositivos"
+      "allOut": "Se cerró la sesión en tus otros dispositivos",
+      "unknownDevice": "Dispositivo desconocido",
+      "unknownLocation": "Ubicación desconocida",
+      "loadFailed": "No se pudo cargar dónde tienes sesión iniciada. Inténtalo de nuevo."
     },
     "danger": {
       "title": "Eliminar espacio de trabajo",
