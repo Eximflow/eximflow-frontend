@@ -1,9 +1,2 @@
-/** Branches and locations (SET-05, P1; every endpoint is `// MOCK:` until the backend ships them). */
-import { byMode } from "@/lib/api/setup/adapter";
-import { locationsHttp } from "./http";
-import { locationsMock } from "./mock";
-
-export type * from "./api";
+/** Branches and locations (SET-05): types and checks in `./logic`, hooks in `./hooks`, mock operations in `./mock`. */
 export * from "./logic";
-export { locationsHttp, locationsMock };
-export const locationsApi = byMode({ mock: locationsMock, http: locationsHttp });

@@ -5,11 +5,8 @@
 import { api } from "@/lib/api/core/typed";
 import { etagFor } from "@/lib/api/core/etag";
 import { isApiError } from "@/lib/api/core/errors";
-import { request } from "@/lib/api/core/http";
 import type { ProductsApi } from "./api";
-import type { ProductBoard, ProductPage, ProductSpec, ProductSupplier } from "./types";
-
-const enc = encodeURIComponent;
+import type { ProductBoard, ProductPage } from "./types";
 
 export const httpProductsApi: ProductsApi = {
   list: (query = {}, signal) => api.get("/products", { query, signal }) as Promise<ProductPage>,
@@ -53,24 +50,19 @@ export const httpProductsApi: ProductsApi = {
 
   priceHistory: (product_id, query = {}, signal) => api.get("/products/{product_id}/price-history", { path: { product_id }, query, signal }),
 
-  // MOCK: GET /products/{product_id}/specs not in openapi.json
-  specs: (id, signal) => request<ProductSpec[]>(`/products/${enc(id)}/specs`, { signal }),
-  // MOCK: POST /products/{product_id}/specs not in openapi.json
-  createSpec: (id, body, opts) => request<ProductSpec>(`/products/${enc(id)}/specs`, { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /products/{product_id}/specs/{spec_id} not in openapi.json
-  updateSpec: (id, specId, body, version) => request<ProductSpec>(`/products/${enc(id)}/specs/${enc(specId)}`, { method: "PATCH", body, ifMatch: etagFor(version) }),
-  // MOCK: DELETE /products/{product_id}/specs/{spec_id} not in openapi.json
-  deleteSpec: async (id, specId, version) => {
-    await request<void>(`/products/${enc(id)}/specs/${enc(specId)}`, { method: "DELETE", ifMatch: etagFor(version) });
+  specs: (product_id, query = {}, signal) => api.get("/products/{product_id}/specs", { path: { product_id }, query, signal }),
+  spec: (product_id, spec_id, signal) => api.get("/products/{product_id}/specs/{spec_id}", { path: { product_id, spec_id }, signal }),
+  createSpec: (product_id, body, opts) => api.post("/products/{product_id}/specs", { path: { product_id }, body, idempotencyKey: opts?.idempotencyKey }),
+  updateSpec: (product_id, spec_id, body, version) => api.patch("/products/{product_id}/specs/{spec_id}", { path: { product_id, spec_id }, body, ifMatch: etagFor(version) }),
+  deleteSpec: async (product_id, spec_id, version) => {
+    await api.delete("/products/{product_id}/specs/{spec_id}", { path: { product_id, spec_id }, ifMatch: etagFor(version) });
   },
-  // MOCK: GET /products/{product_id}/suppliers not in openapi.json
-  suppliers: (id, signal) => request<ProductSupplier[]>(`/products/${enc(id)}/suppliers`, { signal }),
-  // MOCK: POST /products/{product_id}/suppliers not in openapi.json
-  addSupplier: (id, body, opts) => request<ProductSupplier>(`/products/${enc(id)}/suppliers`, { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /products/{product_id}/suppliers/{link_id} not in openapi.json
-  updateSupplier: (id, linkId, body, version) => request<ProductSupplier>(`/products/${enc(id)}/suppliers/${enc(linkId)}`, { method: "PATCH", body, ifMatch: etagFor(version) }),
-  // MOCK: DELETE /products/{product_id}/suppliers/{link_id} not in openapi.json
-  removeSupplier: async (id, linkId, version) => {
-    await request<void>(`/products/${enc(id)}/suppliers/${enc(linkId)}`, { method: "DELETE", ifMatch: etagFor(version) });
+
+  suppliers: (product_id, query = {}, signal) => api.get("/products/{product_id}/suppliers", { path: { product_id }, query, signal }),
+  addSupplier: (product_id, body, opts) => api.post("/products/{product_id}/suppliers", { path: { product_id }, body, idempotencyKey: opts?.idempotencyKey }),
+  updateSupplier: (product_id, product_supplier_id, body, version) =>
+    api.patch("/products/{product_id}/suppliers/{product_supplier_id}", { path: { product_id, product_supplier_id }, body, ifMatch: etagFor(version) }),
+  removeSupplier: async (product_id, product_supplier_id, version) => {
+    await api.delete("/products/{product_id}/suppliers/{product_supplier_id}", { path: { product_id, product_supplier_id }, ifMatch: etagFor(version) });
   },
 };

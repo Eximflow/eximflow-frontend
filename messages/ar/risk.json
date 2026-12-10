@@ -43,7 +43,9 @@
     "matchStatus": {
       "pending": "يحتاج إلى قرار",
       "cleared": "مُبرّأ",
-      "confirmed": "مؤكَّد"
+      "confirmed": "مؤكَّد",
+      "authorised": "مصرّح به",
+      "superseded": "استُبدل بفحص أحدث"
     },
     "entityType": {
       "individual": "فرد",
@@ -72,7 +74,8 @@
       "clear": "برّئ التطابق",
       "confirm": "أكّد التطابق",
       "viewEntry": "اعرض الإدراج",
-      "screenParty": "افحص جهة"
+      "screenParty": "افحص جهة",
+      "authorise": "صرّح بالتجارة"
     },
     "decide": {
       "title": "احسم هذا التطابق",
@@ -83,7 +86,12 @@
       "clearTitle": "برّئ هذا التطابق",
       "confirmTitle": "أكّد هذا التطابق",
       "clearedToast": "بُرّئ التطابق. لم تعد {party} معلّقة بسببه.",
-      "confirmedToast": "أُكّد التطابق لـ {party}. قرّر ما يحدث للصفقة."
+      "confirmedToast": "أُكّد التطابق لـ {party}. قرّر ما يحدث للصفقة.",
+      "authoriseTitle": "صرّح بهذه التجارة",
+      "authoriseHelp": "هذا هو الطرف المدرج، لكن هذه التجارة مسموح بها (ترخيص أو ترخيص عام أو بضائع خارج نطاق التدابير). يُرفع الإيقاف عن هذا الطرف.",
+      "authorisedToast": "تم التصريح بالتجارة مع {party}. رُفع الإيقاف.",
+      "referenceLabel": "الترخيص أو الأساس القانوني",
+      "referenceHelp": "رقم الترخيص أو الترخيص العام أو الرأي القانوني الذي يسمح بهذه التجارة."
     },
     "hold": {
       "title": "معلّقة بانتظار الفحص",
@@ -92,7 +100,9 @@
     },
     "filters": {
       "needsDecision": "يحتاج إلى قرار",
-      "all": "كل الفحوصات"
+      "all": "كل الفحوصات",
+      "unresolved": "غير محسوم",
+      "latestOnly": "الأحدث لكل طرف"
     },
     "summary": {
       "pending": "{count, plural, one {تطابق واحد يحتاج إلى قرار} two {تطابقان يحتاجان إلى قرار} few {# تطابقات تحتاج إلى قرار} many {# تطابقًا يحتاج إلى قرار} other {# تطابق يحتاج إلى قرار}}",
@@ -110,7 +120,8 @@
     "issues": {
       "decision_required": "اختر ما إذا كانت هذه الجهة المدرجة.",
       "reason_too_short": "اذكر السبب بـ 10 أحرف على الأقل، ليتمكن مراجعٌ من تتبعه لاحقًا.",
-      "already_decided": "حسم شخص ما هذا التطابق بالفعل."
+      "already_decided": "حسم شخص ما هذا التطابق بالفعل.",
+      "authorisation_reference_required": "أدخل الترخيص أو الأساس القانوني الذي يسمح بهذه التجارة."
     },
     "noun": "الفحوصات",
     "col": {
@@ -123,7 +134,8 @@
       "country": "الدولة",
       "when": "تاريخ الفحص",
       "matches": "التطابقات",
-      "by": "فحصه"
+      "by": "فحصه",
+      "confirmed": "مؤكدة"
     },
     "listsCount": "{count, plural, one {قائمة واحدة} two {قائمتان} few {# قوائم} many {# قائمة} other {# قائمة}}",
     "noMatches": "لا تطابقات",
@@ -164,7 +176,34 @@
     "matchesCount": "{count, plural, one {تطابق محتمل واحد} two {تطابقان محتملان} few {# تطابقات محتملة} many {# تطابقًا محتملًا} other {# تطابق محتمل}}",
     "drawerTitle": "الفحص",
     "drawerSubtitle": "فُحصت {when}",
-    "decidingFor": "الحسم: {name}"
+    "decidingFor": "الحسم: {name}",
+    "carried": "قرار منقول من فحص سابق",
+    "authorisation": "التصريح: {ref}",
+    "noAuthorise": "المالك وحده يمكنه التصريح بمطابقة مؤكدة.",
+    "confirmedHold": {
+      "title": "مطابقة مؤكدة",
+      "body": "{party} مطابقة مؤكدة. تبقى الطلبات والمستندات موقوفة حتى يصرّح المالك بالتجارة."
+    },
+    "confirmedOf": "{count, plural, zero {# مؤكدة} one {# مؤكدة} two {# مؤكدتان} few {# مؤكدة} many {# مؤكدة} other {# مؤكدة}}",
+    "entryRef": "مرجع القيد",
+    "subList": "القائمة الفرعية",
+    "listsPanel": {
+      "title": "القوائم التي يُفحص عليها",
+      "on": "مفعّلة",
+      "off": "متوقفة",
+      "licenceUnverified": "الترخيص غير متحقق منه",
+      "version": "الإصدار {version} · {count, plural, zero {# قيد} one {# قيد} two {# قيدان} few {# قيود} many {# قيدًا} other {# قيد}}",
+      "noVersion": "لم تُحمّل بعد",
+      "source": "ملف الناشر"
+    },
+    "tab": {
+      "title": "الفحوصات",
+      "empty": "لم يُفحص بعد. تُفحص الأطراف عند إضافتها وعند تغييرها وكلما حُدّثت قائمة.",
+      "latest": "الأحدث",
+      "open": "افتح الفحص",
+      "more": "عرض المزيد",
+      "state": "الفحص"
+    }
   },
   "insurance": {
     "title": "وثائق التأمين",
