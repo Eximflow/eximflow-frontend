@@ -40,7 +40,7 @@ test.describe("new purchase order (PO-01)", () => {
     const box = await button.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(page.viewportSize()!.width < 768 ? 44 : 38);
     const review = await draftFromText(page, () => button.click(), "Offer 11/26: Sorbitol 70% 18,000 KGM in 250 kg drums, ready in 30 days, FOB Kandla, 30 days.");
-    await expect(review.getByText("Supplier")).toBeVisible();
+    await expect(review.getByText("Supplier", { exact: true })).toBeVisible();
     await expect(review.getByText("No supplier chosen yet")).toBeVisible();
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(page.getByText(/fields? filled by AI/)).toBeVisible();

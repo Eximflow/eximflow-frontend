@@ -3,7 +3,7 @@
 /** SO-03 Attach buyer PO · SO-05 Cancel or short-close · SO-07 Create purchase orders. */
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { FormDraftButton } from "@/components/ai";
+import { AiMark, useFormDraft } from "@/components/ai";
 import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { cn } from "@/lib/cn";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -34,6 +34,19 @@ export function AttachPoDialog({ open, onClose, so }: { open: boolean; onClose: 
   const [busy, setBusy] = useState(false);
   const outcome = useDraftOutcome();
   const [suggested, setSuggested] = useState(false);
+  // The draft's own dialogs sit beside this dialog, not inside it: a modal opened inside a modal is made inert with its parent.
+  const draft = useFormDraft({
+    kind: "sales_order",
+    subject: buyerPoSubject(so),
+    outcome,
+    current: () => buyerPoCurrent(so, number, date),
+    apply: (picked) => {
+      // Only the PO number and date belong in this dialog; the rest of what the draft found is out of scope here.
+      const applied = applyBuyerPoDraft({ number: setNumber, date: setDate }, onlyBuyerPo(picked));
+      if (applied.length) setSuggested(true);
+      return applied;
+    },
+  });
 
   const submit = async () => {
     const { body, errors: e } = attachPoBody(number, date ?? "");
@@ -55,7 +68,8 @@ export function AttachPoDialog({ open, onClose, so }: { open: boolean; onClose: 
   };
 
   return (
-    <Dialog
+    <>
+      <Dialog
       open={open}
       onClose={onClose}
       size="md"
@@ -74,22 +88,17 @@ export function AttachPoDialog({ open, onClose, so }: { open: boolean; onClose: 
       <DialogBody className="flex flex-col gap-4">
         <FileDrop accept=".pdf,.png,.jpg,.jpeg" multiple={false} compact onFiles={(fs) => setFile(fs[0] ?? null)} title={file ? file.name : t("order.dropPo")} hint={t("order.dropPoHint")} />
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 max-md:flex-col max-md:items-stretch">
-          <FormDraftButton
-            kind="sales_order"
-            size="lg"
-            className="max-md:min-h-11 max-md:w-full"
-            label={t("poDraft.button")}
-            subject={buyerPoSubject(so)}
-            outcome={outcome}
-            current={() => buyerPoCurrent(so, number, date)}
-            apply={(picked) => {
-              // Only the PO number and date belong in this dialog; the rest of what the draft found is out of scope here.
-              const applied = applyBuyerPoDraft({ number: setNumber, date: setDate }, onlyBuyerPo(picked));
-              if (applied.length) setSuggested(true);
-              return applied;
-            }}
-          />
-          {suggested && <p data-testid="po-draft-suggested" className="m-0 text-[12.5px] text-ink-3">{t("poDraft.suggested")}</p>}
+          {draft.available && (
+            <Button variant="ai" size="lg" className="max-md:min-h-11 max-md:w-full" onClick={draft.open} loading={draft.pending}>
+              {t("poDraft.button")}
+            </Button>
+          )}
+          {suggested && (
+            <p data-testid="po-draft-suggested" className="m-0 inline-flex items-center gap-1.5 text-[12.5px] text-ink-3">
+              <AiMark size={12} />
+              {t("poDraft.suggested")}
+            </p>
+          )}
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <TextInput label={t("fields.buyerPo")} required value={number} onChange={setNumber} error={errors.customer_po_number} mono />
@@ -101,7 +110,9 @@ export function AttachPoDialog({ open, onClose, so }: { open: boolean; onClose: 
           </p>
         )}
       </DialogBody>
-    </Dialog>
+      </Dialog>
+      {draft.element}
+    </>
   );
 }
 
