@@ -31,7 +31,7 @@ beforeEach(() => {
 describe("AC1 locale set", () => {
   it("has the Deep-pack locales; zh and pt are gone", () => {
     expect([...LOCALES].sort()).toEqual(
-      ["en", "es", "fr", "ar", "de", "tr", "ja", "ko", "vi", "he", "hi", "en-XA", "ar-XB", "zh-Hans", "pt-BR", "zh-Hant", "th", "id", "ms"].sort(),
+      ["en", "es", "fr", "ar", "de", "tr", "ja", "ko", "vi", "he", "hi", "en-XA", "ar-XB", "zh-Hans", "pt-BR", "zh-Hant", "th", "id", "ms", "it"].sort(),
     );
     expect(LOCALES).not.toContain("zh");
     expect(LOCALES).not.toContain("pt");

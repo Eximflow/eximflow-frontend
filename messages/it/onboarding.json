@@ -1,0 +1,233 @@
+{
+  "title": "Configura {name}",
+  "subtitle": "Circa 15 minuti",
+  "finishLater": "Termina più tardi",
+  "stepsLabel": "Passaggi di configurazione",
+  "stepOf": "Passaggio {n} di {total}",
+  "percent": "{pct}% completato",
+  "optional": "Facoltativo",
+  "required": "Necessario per i documenti",
+  "lastStep": "Tutto pronto",
+  "help": "Tutto qui può essere modificato più avanti nelle Impostazioni.",
+  "loading": "Caricamento",
+  "back": "Indietro",
+  "skip": "Salta per ora",
+  "continue": "Continua",
+  "cancel": "Annulla",
+  "stepDone": "Fatto",
+  "status": {
+    "done": "Fatto",
+    "skipped": "Saltato",
+    "todo": "Da fare"
+  },
+  "finishStep": "Completa questo",
+  "checklistTitle": "Una volta dentro",
+  "requiredLeft": "Servono i dati dell'azienda e un conto bancario prima di poter emettere documenti.",
+  "open": "Apri il mio spazio di lavoro",
+  "steps": {
+    "company": {
+      "short": "Dati aziendali",
+      "title": "La Sua azienda",
+      "body": "I dati che ogni documento riporta: ragione sociale, indirizzo, i codici richiesti dal Suo paese, e come si contano denaro e tempo.",
+      "needed": "Salvi prima i dati dell'azienda."
+    },
+    "bank": {
+      "short": "Conto bancario",
+      "title": "Dove i clienti La pagano",
+      "body": "Il conto riportato su proforma e fatture. Ne aggiunga uno per ogni valuta in cui viene pagato.",
+      "needed": "Aggiunga prima un conto bancario."
+    },
+    "team": {
+      "short": "Squadra",
+      "title": "Inviti il Suo team",
+      "body": "Ogni persona riceve un ruolo che decide cosa può vedere e approvare. Può farlo più tardi.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Importa dati",
+      "title": "Importi i Suoi soggetti e prodotti",
+      "body": "Carichi i fogli che già tiene. Le colonne vengono abbinate per Lei; non si crea nulla finché non conferma.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "E-mail e WhatsApp",
+      "title": "Colleghi dove vivono le spedizioni",
+      "body": "Colleghi la Sua casella e WhatsApp perché i messaggi arrivino alla pratica giusta. Nulla viene inviato senza la Sua approvazione.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Rotte commerciali",
+      "title": "Cosa spedisce e dove",
+      "body": "I Suoi prodotti principali e le destinazioni decidono quali documenti servono a ogni spedizione e quali pacchetti paese si attivano.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Pronto",
+      "title": "È tutto pronto",
+      "body": "Ecco cosa è configurato. Ciò che è stato saltato si può completare dalle Impostazioni.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Iscrizioni"
+    }
+  },
+  "company": {
+    "title": "Dati aziendali",
+    "legalName": "Ragione sociale",
+    "legalNameHelp": "Esattamente come registrata; riportata sui documenti.",
+    "name": "Nome con cui vi conoscono",
+    "tradeName": "Nome commerciale",
+    "howYouTrade": "Come commerciate",
+    "roles": {
+      "exporter": "Esportatore",
+      "importer": "Importatore",
+      "trader": "Commerciante"
+    },
+    "address": "Sede legale",
+    "country": "Paese",
+    "line1": "Indirizzo",
+    "city": "Città",
+    "postalCode": "CAP",
+    "moneyTime": "Denaro e tempo",
+    "baseCurrency": "Valuta di base",
+    "fyStart": "L'esercizio finanziario inizia a",
+    "timezone": "Fuso orario",
+    "badZone": "Scelga un fuso orario dall'elenco.",
+    "save": "Salva dati aziendali",
+    "saved": "Dati aziendali salvati",
+    "noPermission": "I titolari e gli amministratori compilano i dati aziendali. Lei può consultarli e continuare quando saranno completati.",
+    "preview": "Come viene stampato",
+    "previewDoc": "Proforma",
+    "previewFy": "Esercizio {fy} · importi in {currency}",
+    "registrations": "Iscrizioni",
+    "registrationsMeta": "Ciò che richiede il pacchetto {country}. I numeri vengono verificati mentre digita.",
+    "saveRegistrations": "Salva iscrizioni"
+  },
+  "bank": {
+    "added": "{count, plural, one {# conto aggiunto} other {# conti aggiunti}}",
+    "default": "Predefinito",
+    "another": "Aggiungi un'altra valuta",
+    "formTitle": "Conto bancario",
+    "formMeta": "Il primo conto in una valuta diventa automaticamente quello predefinito.",
+    "save": "Aggiungi conto bancario",
+    "saved": "Conto bancario aggiunto",
+    "noPermission": "Finanza o il titolare aggiungono i conti bancari. Condivida questo passaggio con loro: possono aprire Configura spazio di lavoro dal menu."
+  },
+  "team": {
+    "invite": "Invita persone",
+    "inviteMeta": "Incolli gli indirizzi; scelga un ruolo per ciascuno.",
+    "already": "{count, plural, one {# persona} other {# persone}} finora",
+    "invited": "Invitato",
+    "noPermission": "I titolari e gli amministratori invitano le persone."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Soggetti",
+      "products": "Prodotti",
+      "contacts": "Contatti"
+    },
+    "kindHelp": {
+      "parties": "Clienti, fornitori, spedizionieri e banche.",
+      "products": "SKU con codici HS, unità e origine.",
+      "contacts": "Persone presso i Suoi soggetti, con e-mail e telefono."
+    },
+    "start": "Avvia importazione",
+    "planned": "Prossimamente: {list}.",
+    "help": "Serve aiuto? Il nostro team può importare i dati per Lei.",
+    "done": "Importato finora",
+    "plannedKinds": {
+      "price_lists": "listini prezzi",
+      "open_orders": "ordini aperti",
+      "open_shipments": "spedizioni aperte",
+      "open_invoices": "fatture aperte",
+      "open_realisation_entries": "registrazioni di realizzazione aperte",
+      "open_lcs": "lettere di credito aperte"
+    }
+  },
+  "connect": {
+    "note": "Ciascuno può collegare la propria casella più tardi dalle Impostazioni. Utilizza Tally?",
+    "tally": "Configura il ponte Tally",
+    "noPermission": "I titolari e gli amministratori collegano i servizi."
+  },
+  "lanes": {
+    "suggested": "Suggerito dall'IA",
+    "suggestedBody": "Dalle spedizioni importate. Modifichi ciò che non è corretto.",
+    "product": "Prodotto",
+    "hs": "Capitolo HS",
+    "destination": "Destinazione",
+    "incoterm": "Incoterm",
+    "mode": "Trasporto",
+    "remove": "Rimuovi rotta {n}",
+    "add": "Aggiungi rotta",
+    "save": "Salva rotte",
+    "saveWithPacks": "{count, plural, one {Salva rotte e attiva # pacchetto paese} other {Salva rotte e attiva # pacchetti paese}}",
+    "saved": "{count, plural, =0 {Rotte salvate} one {Rotte salvate; # pacchetto paese attivo} other {Rotte salvate; # pacchetti paese attivi}}",
+    "packs": "Pacchetti paese richiesti da queste rotte:",
+    "categories": {
+      "chemicals": "Chimica",
+      "pharma": "Farmaceutica",
+      "textiles": "Tessile",
+      "agri": "Agricoltura",
+      "food": "Alimentare",
+      "engineering": "Meccanica",
+      "ceramics": "Ceramica",
+      "electronics": "Elettronica",
+      "other": "Altro"
+    },
+    "modes": {
+      "sea": "Mare",
+      "air": "Aereo",
+      "road": "Strada",
+      "rail": "Ferrovia"
+    },
+    "stages": {
+      "planning": "Pianificazione",
+      "booking": "Prenotazione",
+      "docs": "Documenti",
+      "customs": "Dogana",
+      "at_sea": "In mare",
+      "arrived": "Arrivata",
+      "payment": "Pagamento"
+    },
+    "errors": {
+      "hs": "Da 2 a 8 cifre.",
+      "destination": "Scelga dove va."
+    },
+    "previewTitle": "Documenti richiesti da questa rotta",
+    "previewMeta": "Da {from} a {to}",
+    "previewEmpty": "Scelga una destinazione",
+    "pickDestination": "Scelga una destinazione per vedere i documenti.",
+    "previewFoot": "{count, plural, one {# documento} other {# documenti}} da {packs}",
+    "apply": "Attiva le regole per queste rotte",
+    "applyWithPacks": "{count, plural, one {Installa le regole e attiva # pacchetto paese} other {Installa le regole e attiva # pacchetti paese}}",
+    "applied": "{count, plural, =0 {Regole installate} one {Regole installate; # pacchetto paese attivo} other {Regole installate; # pacchetti paese attivi}}",
+    "guide": "Queste rotte sono una guida: mostrano i documenti richiesti da ciascuna. Non vengono ancora salvate. Le regole e i pacchetti paese che attivano sì."
+  },
+  "checklist": {
+    "title": "Per iniziare",
+    "progress": "{done} di {total} completati",
+    "dismiss": "Nascondi la lista di controllo",
+    "resume": "Termina la configurazione",
+    "first_quote": "Invii la prima offerta",
+    "first_shipment": "Apra la prima spedizione",
+    "first_document": "Generi il primo documento",
+    "invite_team": "Inviti il Suo team",
+    "showAgain": "Mostra la lista di controllo iniziale in Home",
+    "restored": "La lista di controllo è di nuovo in Home."
+  },
+  "requiredCompany": "Servono i dati della Sua azienda prima di poter emettere documenti.",
+  "missing": {
+    "company": {
+      "legal_name": "Aggiunga la ragione sociale dell'azienda.",
+      "address": "Aggiunga la sede legale.",
+      "country": "Scelga il paese dell'azienda.",
+      "currency": "Scelga la valuta di base."
+    },
+    "registrations": "Aggiunga almeno un'iscrizione (partita IVA, licenza di esportazione…).",
+    "bank": "Aggiunga il conto bancario su cui i clienti pagano.",
+    "team": "Inviti un collega.",
+    "data_import": "Importi o aggiunga i suoi soggetti e prodotti.",
+    "channels": "Colleghi un account e-mail o WhatsApp.",
+    "trade_lanes": "Installi le regole sui documenti per le Sue rotte commerciali."
+  }
+}

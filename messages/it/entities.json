@@ -1,0 +1,159 @@
+{
+  "title": "Entità giuridiche",
+  "intro": "Le società con cui il Suo gruppo commercia. Ciascuna ha il proprio profilo, la valuta di base, l'esercizio finanziario e la numerazione; una è quella predefinita per i nuovi record.",
+  "readOnly": "I titolari e gli amministratori modificano le entità giuridiche.",
+  "add": "Aggiungi entità giuridica",
+  "showArchived": "Mostra archiviate",
+  "tabs": {
+    "label": "Viste delle entità giuridiche",
+    "entities": "Entità",
+    "group": "Gruppo",
+    "intercompany": "Operazioni infragruppo"
+  },
+  "col": {
+    "code": "Codice",
+    "legalName": "Ragione sociale",
+    "country": "Paese",
+    "currency": "Valuta di base"
+  },
+  "badge": {
+    "default": "Predefinita",
+    "archived": "Archiviata il {date}"
+  },
+  "empty": {
+    "title": "Nessuna entità giuridica",
+    "body": "Aggiunga la società con cui commercia. Un gruppo con più società aggiunge qui ciascuna di esse."
+  },
+  "actions": {
+    "edit": "Modifica",
+    "makeDefault": "Imposta come predefinita",
+    "nowDefault": "{code} è ora l'entità predefinita",
+    "delete": "Rimuovi"
+  },
+  "delete": {
+    "title": "Rimuovere {code}?",
+    "body": "L'entità viene archiviata ed esce dagli elenchi. L'operazione è rifiutata finché ha ordini, fatture o altri record.",
+    "confirm": "Rimuovi entità",
+    "done": "{code} rimossa"
+  },
+  "form": {
+    "addTitle": "Aggiungi entità giuridica",
+    "editTitle": "Modifica {code}",
+    "create": "Aggiungi entità",
+    "save": "Salva modifiche",
+    "code": "Codice entità",
+    "codeHelp": "Un codice breve usato negli elenchi e nei riferimenti, ad esempio SYN-HK.",
+    "legalName": "Ragione sociale",
+    "tradeName": "Nome commerciale",
+    "country": "Paese",
+    "countryHelp": "Imposta il pacchetto paese: codici fiscali, dichiarazioni e testi.",
+    "baseCurrency": "Valuta di base",
+    "fyStart": "L'esercizio finanziario inizia",
+    "timezone": "Fuso orario",
+    "addressSection": "Sede legale",
+    "line1": "Indirizzo",
+    "city": "Città",
+    "region": "Stato o regione",
+    "postalCode": "CAP",
+    "notes": "Note",
+    "makeDefault": "Imposta questa come entità predefinita",
+    "makeDefaultHelp": "I nuovi record partono dall'entità predefinita, a meno che la persona lavori solo in un'altra."
+  },
+  "errors": {
+    "code": "Inserisca un codice breve per questa entità.",
+    "codeFormat": "Usi lettere, numeri, punti, trattini o caratteri di sottolineatura (fino a 20).",
+    "legalName": "Inserisca la ragione sociale.",
+    "country": "Scelga un paese.",
+    "currency": "Scelga la valuta di base.",
+    "month": "Scelga il mese in cui inizia l'esercizio finanziario.",
+    "timezone": "Scelga un fuso orario.",
+    "address": "Compili sia l'indirizzo sia la città, oppure lasci vuoto l'indirizzo."
+  },
+  "detail": {
+    "title": "{code}",
+    "edit": "Modifica entità",
+    "address": "Sede legale",
+    "registrations": "Iscrizioni",
+    "noRegistrations": "Nessuna iscrizione registrata per questa entità.",
+    "manageRegistrations": "Gestisci iscrizioni",
+    "linked": "Record collegati",
+    "bankAccounts": "{count, plural, one {conto bancario} other {conti bancari}}",
+    "locations": "{count, plural, one {sede} other {sedi}}",
+    "tabs": {
+      "label": "Sezioni dell'entità",
+      "profile": "Profilo",
+      "numbering": "Numerazione"
+    },
+    "status": {
+      "active": "Attiva",
+      "expiring": "In scadenza",
+      "expired": "Scaduta",
+      "not_yet_valid": "Non ancora valida"
+    }
+  },
+  "numbering": {
+    "intro": "Serie di riferimento per {code}. Sono separate dalle serie delle altre entità, così ogni società mantiene la propria sequenza.",
+    "list": "Serie di numerazione",
+    "edit": "Modifica",
+    "editSeries": "Modifica numerazione {name}",
+    "editTitle": "Numerazione {name}",
+    "workspaceSeries": "Usa la serie dello spazio di lavoro",
+    "setUp": "Configura",
+    "setUpSeries": "Configura la numerazione {name} per questa entità"
+  },
+  "group": {
+    "consolidated": "Consolidato",
+    "consolidatedMeta": "In {currency}, senza operazioni infragruppo, al {date}",
+    "perEntity": "Valori per entità",
+    "baseCurrency": "Valuta di base {currency}",
+    "none": "Nulla in sospeso",
+    "intercompany": "{amount} infragruppo",
+    "unconverted": "Non convertiti: {list}",
+    "footnote": "I valori consolidati escludono le operazioni tra le Sue entità, così nulla viene contato due volte.",
+    "measures": {
+      "open_sales_orders": "Ordini di vendita aperti",
+      "open_purchase_orders": "Ordini di acquisto aperti",
+      "receivables": "Crediti"
+    },
+    "empty": {
+      "title": "Nessun valore ancora",
+      "body": "I valori compaiono quando le Sue entità hanno ordini o fatture."
+    }
+  },
+  "intercompany": {
+    "filter": "Mostra operazioni per",
+    "allEntities": "Tutte le entità",
+    "hint": "Ogni coppia è un ordine di vendita in un'entità e il corrispondente ordine di acquisto in un'altra.",
+    "col": {
+      "trade": "Venditore verso acquirente",
+      "salesOrder": "Ordine di vendita",
+      "purchaseOrder": "Ordine di acquisto",
+      "total": "Totale",
+      "created": "Collegato il"
+    },
+    "openSalesOrder": "Apri ordine di vendita {ref}",
+    "openPurchaseOrder": "Apri ordine di acquisto {ref}",
+    "noTotal": "Non indicato",
+    "empty": {
+      "title": "Nessuna operazione infragruppo",
+      "body": "Quando una delle Sue entità vende a un'altra, l'ordine di vendita e il suo ordine di acquisto sono elencati qui."
+    }
+  },
+  "member": {
+    "col": "Entità",
+    "all": "Tutte le entità",
+    "set": "Imposta entità",
+    "title": "Entità per {name}",
+    "body": "Scelga in quali entità giuridiche lavora questa persona. Vedrà e creerà record solo in queste.",
+    "scope": "Entità in cui lavora questa persona",
+    "optAll": "Tutte le entità",
+    "optAllHelp": "Nessun limite: lavora in tutte le entità, comprese quelle aggiunte in seguito.",
+    "optSome": "Solo le entità che scelgo",
+    "optSomeHelp": "La prima scelta è la sua entità di riferimento per i nuovi record.",
+    "pick": "Scegliere entità",
+    "pickOne": "Scelga almeno un'entità, oppure passi a tutte le entità.",
+    "cancel": "Annulla",
+    "save": "Salva entità",
+    "saved": "Entità di {name} salvate"
+  }
+}

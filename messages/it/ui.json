@@ -1,0 +1,533 @@
+{
+  "field": {
+    "optional": "Facoltativo",
+    "hiddenForRole": "Nascosto per il Suo ruolo",
+    "notStated": "Non indicato"
+  },
+  "dialog": {
+    "close": "Chiudi",
+    "cancel": "Annulla"
+  },
+  "confirm": {
+    "typeToConfirm": "Digiti {text} per confermare"
+  },
+  "button": {
+    "moreOptions": "Altre opzioni"
+  },
+  "toast": {
+    "undo": "Annulla",
+    "dismiss": "Chiudi"
+  },
+  "input": {
+    "clear": "Cancella",
+    "emailInvalid": "Inserisca un indirizzo come nome@azienda.com",
+    "tooManyDecimals": "{scale, plural, =0 {Solo numeri interi} one {Usi al massimo # decimale} other {Usi al massimo # decimali}}",
+    "between": "Inserisca un valore da {min} a {max}",
+    "atLeast": "Inserisca {min} o più",
+    "atMost": "Inserisca {max} o meno",
+    "increase": "Aumenta",
+    "decrease": "Diminuisci"
+  },
+  "ai": {
+    "label": "IA",
+    "confident": "sicurezza {pct}%",
+    "checkThis": "Verifichi questo",
+    "page": "p. {page}",
+    "unverified": "Non verificato",
+    "openEvidence": "Apri la prova: {source}",
+    "why": "Perché?",
+    "whyTitle": "Perché questo valore",
+    "noReasoning": "Nessuna spiegazione registrata.",
+    "sources": "Fonti",
+    "details": "Dettagli",
+    "model": "Modello",
+    "prompt": "Prompt",
+    "run": "Esecuzione",
+    "suggested": "Suggerito dall'IA",
+    "suggestedValue": "Suggerito dall'IA: {value}",
+    "editedSuggestion": "Suggerito dall'IA, modificato",
+    "accept": "Accetta",
+    "reject": "Rifiuta",
+    "draft": {
+      "button": "Redigi con IA",
+      "drafting": "Redazione in corso…",
+      "nothing": "Nulla da aggiungere: il modulo corrisponde già a quanto trovato dall'IA",
+      "failed": "Impossibile redigere questo modulo",
+      "applied": "{count, plural, one {# campo compilato dall'IA} other {# campi compilati dall'IA}}",
+      "reviewThenSave": "Verifichi il modulo, poi salvi come di consueto.",
+      "reviewTitle": "Redigi con IA",
+      "reviewDescription": "{count, plural, one {L'IA suggerisce # campo.} other {L'IA suggerisce # campi.}} Scelga cosa usare; non si salva nulla finché non salva il modulo.",
+      "nothingSaved": "Non si salva nulla finché non salva il modulo",
+      "discard": "Scarta bozza",
+      "apply": "{count, plural, =0 {Scelga i campi da usare} one {Usa # campo} other {Usa # campi}}",
+      "selectAll": "Seleziona tutti",
+      "selected": "{n} di {total} selezionati",
+      "useField": "Usa il suggerimento: {label}",
+      "busy": "La redazione è occupata in questo momento. Riprovi tra qualche minuto.",
+      "unverifiedNote": "Letto da un'immagine scansionata e non trovato nel testo del documento. Lo verifichi con la fonte prima di usarlo.",
+      "missing": {
+        "unsupported_fact": "Escluso: menzionava una cifra o un link che non compare nella fonte",
+        "invalid_value": "Trovato, ma non è un valore valido",
+        "no_catalogue_match": "Nessun prodotto corrispondente nel Suo catalogo",
+        "no_list_price": "Nessun prezzo di listino applicabile",
+        "tax_id_invalid": "Trovato, ma non supera il controllo dell'iscrizione"
+      },
+      "source": {
+        "description": "Scelga da cosa redigere. Vengono compilati solo i campi vuoti, e non si salva nulla finché non salva il modulo.",
+        "label": "Redigi da",
+        "enquiry": "Richiesta {ref}",
+        "message": "L'e-mail a cui sta rispondendo",
+        "document": "Un documento",
+        "documentPlaceholder": "Cerca documenti",
+        "text": "Testo incollato",
+        "textLabel": "Testo da cui redigere",
+        "textHint": "Incolli un'e-mail, una firma o un ordine. Fino a 20.000 caratteri.",
+        "submit": "Redigi",
+        "cancel": "Annulla"
+      }
+    },
+    "autonomy": {
+      "always_ask": "Chiedi sempre",
+      "ask_if_unsure": "Chiedi se non sono sicuro",
+      "act_then_tell": "Agisci, poi mi informi",
+      "never": "Mai automatico",
+      "hint": {
+        "always_ask": "L'IA prepara questo; una persona approva ogni volta.",
+        "ask_if_unsure": "L'IA agisce quando è sicura e chiede quando non lo è.",
+        "act_then_tell": "L'IA lo fa e Le comunica dopo. Può annullare.",
+        "never": "Sempre eseguito da una persona: invio di denaro, modifica delle coordinate bancarie, primo contatto, pratiche governative."
+      }
+    },
+    "activity": {
+      "read": "letto",
+      "checked": "verificato",
+      "decided": "deciso",
+      "proposed": "proposto",
+      "drafted": "redatto",
+      "acted": "eseguito"
+    },
+    "outcome": {
+      "pending": "In attesa di Lei",
+      "approved": "Approvato",
+      "edited": "Modificato",
+      "rejected": "Rifiutato",
+      "sent": "Inviato per Suo conto",
+      "undone": "Annullato"
+    },
+    "outcomeBy": "{outcome} da {by}",
+    "approval": {
+      "to": "A",
+      "risks": "Segnalazioni di rischio",
+      "approve": "Approva e invia",
+      "edit": "Modifica",
+      "reject": "Rifiuta",
+      "rejectConfirm": "Rifiuta suggerimento",
+      "reasonLabel": "Perché rifiutare questo?",
+      "reasonPlaceholder": "ad es. Contatto del cliente sbagliato, usi l'ufficio di Amburgo",
+      "reasonHint": "L'IA impara dalla Sua motivazione.",
+      "sendingIn": "Invio tra {time}",
+      "sent": "Inviato per Suo conto",
+      "rejected": "Rifiutato. L'IA non lo invierà.",
+      "risk": {
+        "first_contact": "Primo contatto",
+        "bank_change": "Coordinate bancarie modificate",
+        "above_limit": "Oltre il Suo limite",
+        "new_recipient": "Nuovo destinatario"
+      }
+    }
+  },
+  "party": {
+    "outside": "Esterno alla Sua azienda"
+  },
+  "route": {
+    "label": "Da {pol} a {pod}, {pct}% della rotta"
+  },
+  "docs": {
+    "notStarted": "non iniziato",
+    "awaited": "in attesa",
+    "verified": "verificato",
+    "mismatch": "non corrispondente"
+  },
+  "error": {
+    "title": "Impossibile caricare questo",
+    "generic": "Si è verificato un problema. Riprovi tra un momento.",
+    "retry": "Riprovare"
+  },
+  "combobox": {
+    "choose": "Scegli",
+    "loading": "Caricamento…",
+    "noMatches": "Nessuna corrispondenza",
+    "nothingToChoose": "Nulla da scegliere",
+    "search": "Cerca"
+  },
+  "multiselect": {
+    "more": "+{count} altri",
+    "remove": "Rimuovi {label}"
+  },
+  "countdown": {
+    "dh": "{d} g {h} h",
+    "hm": "{h} h {m} min",
+    "m": "{m} min",
+    "missed": "Mancato · {ago}",
+    "yourTime": "Ora locale"
+  },
+  "date": {
+    "anyDate": "Qualsiasi data",
+    "invalid": "Inserisca una data come 2 dic 2026",
+    "invalidTime": "Inserisca un orario come 14:30",
+    "last7": "Ultimi 7 giorni",
+    "last30": "Ultimi 30 giorni",
+    "thisMonth": "Questo mese",
+    "lastMonth": "Mese scorso",
+    "next14": "Prossimi 14 giorni",
+    "prevMonth": "Mese precedente",
+    "nextMonth": "Mese successivo",
+    "openCalendar": "Apri calendario",
+    "outOfRange": "Questa data è fuori dall'intervallo consentito",
+    "placeholder": "Data",
+    "time": "Ora",
+    "timeZone": "Fuso orario",
+    "today": "Oggi",
+    "yourTime": "= {time} ora locale, {date}"
+  },
+  "diff": {
+    "caption": "Campi modificati",
+    "field": "Campo",
+    "before": "Prima",
+    "after": "Dopo"
+  },
+  "files": {
+    "drop": "Trascini qui i file oppure",
+    "browse": "sfogli",
+    "rejected": "{count, plural, one {Impossibile aggiungere {names}} other {Impossibile aggiungere # file: {names}}}. Controlli il tipo e le dimensioni del file.",
+    "maxSize": "Fino a {max} ciascuno."
+  },
+  "lanes": {
+    "ops": "Operazioni",
+    "documents": "Documenti",
+    "money": "Denaro",
+    "regulatory": "Normativa",
+    "summary": "{name}: {done} di {steps} passaggi completati. {status}"
+  },
+  "money": {
+    "baseEquivalent": "≈ {amount} {currency} a {rate} del {date}",
+    "currency": "Valuta",
+    "noNegative": "Inserisca un importo pari o superiore a zero",
+    "tooPrecise": "{currency} ha {scale, plural, =0 {nessuna cifra decimale} one {# cifra decimale} other {# cifre decimali}}. Elimini le cifre in più."
+  },
+  "phone": {
+    "country": "Prefisso internazionale",
+    "invalid": "Inserisca un numero completo con prefisso, come +39 06 555 0142",
+    "placeholder": "Numero di telefono"
+  },
+  "quantity": {
+    "converted": "Convertito da {from}",
+    "unit": "Unità"
+  },
+  "ref": {
+    "copied": "Copiato {value}",
+    "copy": "Copia",
+    "copyLabel": "Copia {value}",
+    "openLabel": "Apri {value}"
+  },
+  "slider": {
+    "min": "Minimo {label}",
+    "max": "Massimo {label}"
+  },
+  "phase": {
+    "planning": "Pianificazione",
+    "pre_shipment": "Pre-spedizione",
+    "in_transit": "In transito",
+    "post_shipment": "Post-spedizione",
+    "closed": "Chiusa",
+    "on_hold": "In sospeso"
+  },
+  "unit": {
+    "XBX": "{count, plural, one {scatola} other {scatole}}",
+    "XCT": "{count, plural, one {cartone} other {cartoni}}",
+    "XCS": "{count, plural, one {cassa} other {casse}}",
+    "XCR": "{count, plural, one {cassa a gabbia} other {casse a gabbia}}",
+    "XPK": "{count, plural, one {collo} other {colli}}",
+    "XPX": "{count, plural, one {pallet} other {pallet}}",
+    "XBG": "{count, plural, one {sacchetto} other {sacchetti}}",
+    "XSA": "{count, plural, one {sacco} other {sacchi}}",
+    "XBA": "{count, plural, one {barile} other {barili}}",
+    "XDR": "{count, plural, one {fusto} other {fusti}}",
+    "XBE": "{count, plural, one {fascio} other {fasci}}",
+    "XRO": "{count, plural, one {rotolo} other {rotoli}}",
+    "NAR": "{count, plural, one {articolo} other {articoli}}",
+    "PR": "{count, plural, one {paio} other {paia}}",
+    "CEN": "{count, plural, one {centinaio} other {centinaia}}",
+    "MIL": "{count, plural, one {migliaio} other {migliaia}}",
+    "SET": "{count, plural, one {set} other {set}}"
+  },
+  "kbd": {
+    "then": ", poi "
+  },
+  "pickers": {
+    "country": "Paese",
+    "currency": "Valuta",
+    "common": "Comuni",
+    "allCurrencies": "Tutte le valute",
+    "minorUnits": "{n, plural, =0 {Nessuna cifra decimale} one {# cifra decimale} other {# cifre decimali}}",
+    "port": "Porto, città o UN/LOCODE",
+    "noPorts": "Nessun porto corrisponde. Provi con la città o con il codice UN/LOCODE a 5 lettere.",
+    "portFn": {
+      "seaport": "Porto marittimo",
+      "rail": "Ferrovia",
+      "road": "Strada",
+      "airport": "Aeroporto",
+      "icd": "Interporto"
+    },
+    "incoterm": {
+      "placeholder": "Incoterm",
+      "risk": "Rischio:",
+      "cost": "Costo:",
+      "seaOnly": "Solo mare e vie navigabili interne. Per i container di solito sono più adatti FCA o CPT.",
+      "groupSea": "Mare e vie navigabili interne",
+      "groupAny": "Qualsiasi modalità di trasporto",
+      "place": {
+        "place_of_delivery": "Luogo di consegna convenuto",
+        "place_of_destination": "Luogo di destinazione convenuto",
+        "port_of_shipment": "Porto di spedizione convenuto",
+        "port_of_destination": "Porto di destinazione convenuto"
+      }
+    },
+    "hs": {
+      "placeholder": "Codice HS o descrizione",
+      "wco": "HS (WCO)",
+      "national": "{country} · {schedule}",
+      "unit": "Unità {unit}",
+      "level": {
+        "section": "Sezione",
+        "chapter": "Capitolo",
+        "heading": "Voce"
+      }
+    },
+    "unit": "Unità",
+    "unitKind": {
+      "weight": "Peso",
+      "volume": "Volume",
+      "length": "Lunghezza",
+      "area": "Superficie",
+      "count": "Quantità",
+      "packaging": "Imballaggio"
+    },
+    "package": "Tipo di imballaggio",
+    "container": "Tipo di container",
+    "teu": "{teu} TEU",
+    "containerGroup": {
+      "general": "Uso generale",
+      "reefer": "Frigorifero",
+      "open_top": "Tetto aperto",
+      "flat_rack": "Pianale",
+      "tank": "Cisterna",
+      "ventilated": "Ventilato",
+      "bulk": "Rinfuse"
+    },
+    "paymentTerm": "Termini di pagamento",
+    "party": "Cerca per nome o codice fiscale",
+    "createParty": "Aggiungi “{name}” come {role}",
+    "role": {
+      "party": "soggetto",
+      "customer": "Cliente",
+      "supplier": "Fornitore",
+      "shipping_line": "Compagnia di navigazione",
+      "freight_forwarder": "Spedizioniere",
+      "customs_broker": "Spedizioniere doganale",
+      "certifying_body": "Ente di certificazione",
+      "inspection_agency": "Ente ispettivo",
+      "bank": "Banca",
+      "insurer": "Assicuratore",
+      "notify_party": "Parte da notificare",
+      "consignee": "Destinatario",
+      "trucker": "Autotrasportatore",
+      "other": "Altro"
+    },
+    "newParty": {
+      "title": "Nuovo soggetto",
+      "description": "Aggiunga ora i dati essenziali; codici fiscali e contatti li completerà dopo.",
+      "create": "Crea {name}",
+      "legalName": "Ragione sociale",
+      "country": "Paese",
+      "role": "Ruolo",
+      "nameRequired": "Inserisca la ragione sociale",
+      "countryRequired": "Scelga il paese"
+    },
+    "primary": "Principale",
+    "contact": "Contatto",
+    "contactNeedsParty": "Scelga prima un soggetto",
+    "noContacts": "Nessun contatto ancora",
+    "product": "Prodotto, SKU o codice HS",
+    "dg": "Merci pericolose",
+    "user": "Persona",
+    "users": "Aggiungi persone",
+    "memberRole": {
+      "owner": "Titolare",
+      "admin": "Amministratore",
+      "sales": "Vendite",
+      "operations": "Operativo",
+      "purchasing": "Acquisti",
+      "finance": "Finanza",
+      "viewer": "Sola lettura"
+    },
+    "record": "Riferimento o nome",
+    "recordHint": "Digiti un riferimento come EXP-0418 o un nome"
+  },
+  "chart": {
+    "category": "Categoria",
+    "value": "Valore",
+    "total": "Totale",
+    "showTable": "Mostra tabella",
+    "showChart": "Mostra grafico"
+  },
+  "map": {
+    "keys": "I tasti freccia spostano la mappa, più e meno ingrandiscono, 0 ripristina.",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "reset": "Adatta ai segnaposto",
+    "port": "{name} ({code})",
+    "vessel": "{name}, da {from} a {to}, {pct}% della rotta. {label}"
+  },
+  "pdf": {
+    "prevPage": "Pagina precedente",
+    "nextPage": "Pagina successiva",
+    "pageOf": "Pagina {page} di {total}",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "fitWidth": "Adatta alla larghezza",
+    "fit": "Adatta",
+    "download": "Scarica PDF",
+    "failed": "Impossibile aprire questo PDF. Lo scarichi per visualizzarlo, oppure riprovi.",
+    "pageLabel": "Pagina {page} di {total}, {title}"
+  },
+  "paper": {
+    "draft": "Bozza",
+    "billTo": "Fatturare a",
+    "date": "Data",
+    "description": "Descrizione",
+    "hs": "Codice HS",
+    "qty": "Quantità",
+    "price": "Prezzo unitario",
+    "amount": "Importo ({currency})"
+  },
+  "fields": {
+    "title": "Letto dall'IA",
+    "needReview": "{count, plural, one {# da verificare} other {# da verificare}}",
+    "allGood": "Tutti i campi sono corretti",
+    "mismatch": "Non corrisponde",
+    "matches": "Corrisponde al record",
+    "save": "Salva",
+    "edit": "Modifica {label}",
+    "expected": "Il record riporta {value}"
+  },
+  "upload": {
+    "hint": "PDF, immagini, file Office o e-mail, fino a {max} ciascuno",
+    "listLabel": "Caricamenti",
+    "progress": "Caricamento di {name}",
+    "failed": "Caricamento non riuscito. Controlli la connessione e riprovi.",
+    "cancelled": "Caricamento annullato",
+    "type": "Tipo",
+    "typeFor": "Tipo di documento per {name}",
+    "cancel": "Annulla il caricamento di {name}",
+    "retry": "Riprovare {name}",
+    "remove": "Rimuovi {name}",
+    "done": "Caricato",
+    "kind": {
+      "commercial_invoice": "Fattura commerciale",
+      "packing_list": "Packing list",
+      "bill_of_lading": "Polizza di carico",
+      "certificate_of_origin": "Certificato di origine",
+      "purchase_order": "Ordine di acquisto",
+      "letter_of_credit": "Lettera di credito",
+      "insurance": "Certificato assicurativo",
+      "shipping_bill": "Dichiarazione doganale di esportazione",
+      "other": "Altro documento"
+    }
+  },
+  "catalogue": {
+    "title": "Catalogo dei componenti",
+    "subtitle": "Ogni elemento base con i suoi stati · cambi tema, densità, direzione e IA",
+    "theme": "Tema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Sistema",
+    "density": "Densità",
+    "comfortable": "Confortevole",
+    "compact": "Compatta",
+    "direction": "Direzione",
+    "ai": "IA attiva",
+    "jump": "Vai al gruppo",
+    "groupsNav": "Gruppi",
+    "groups": {
+      "actions": "Azioni",
+      "inputs": "Campi di input",
+      "pickers": "Selettori di dominio",
+      "display": "Visualizzazione",
+      "overlays": "Sovrapposizioni",
+      "charts": "Grafici",
+      "map": "Mappa",
+      "documents": "Documenti",
+      "ai": "IA"
+    },
+    "desc": {
+      "actions": "Etichette che iniziano con un verbo e indicano il risultato. Un solo primario per vista; la variante IA solo per il lavoro dell'IA.",
+      "inputs": "Valori esatti: importi e quantità sono stringhe decimali, le date indicano esplicitamente il loro fuso orario.",
+      "pickers": "Dati di riferimento dall'API (set di dati di prova nella demo): paesi e valute ISO, porti UN/LOCODE, Incoterms 2020, HS, unità, container ISO 6346.",
+      "display": "Il colore porta significato solo da sé. I valori mancanti sono «Non indicato»; quelli nascosti «Nascosto per il Suo ruolo».",
+      "overlays": "Esc chiude, il focus torna al pulsante di apertura, sui telefoni i pannelli occupano tutta la larghezza.",
+      "charts": "Segni sottili, un solo asse, una legenda per due o più serie e una vista a tabella per ogni grafico. Caricato in modo differito.",
+      "map": "Porti e navi su un mondo puntinato e sobrio. Caricato in modo differito.",
+      "documents": "Documenti letti con riquadri di prova, anteprime generate su carta bianca e caricamenti con avanzamento.",
+      "ai": "Il gradiente indica solo il lavoro dell'IA. Ogni valore dell'IA ha prova e sicurezza; nulla si salva o invia da solo."
+    },
+    "states": {
+      "variants": "Varianti",
+      "sizes": "Dimensioni",
+      "states": "Stati"
+    },
+    "notes": {
+      "iconButton": "con etichetta + suggerimento",
+      "split": "azione principale + alternative",
+      "buttonLink": "navigazione",
+      "kbd": "⌘ su Mac, Ctrl altrove",
+      "exact": "stringhe decimali, mai numeri in virgola mobile",
+      "money": "unità minori ISO 4217",
+      "quantity": "conversioni esatte",
+      "dates": "calendario da tastiera · fusi",
+      "combobox": "digiti per filtrare · crei nuovo",
+      "slider": "raro",
+      "fileDrop": "trascini, sfogli o incolli",
+      "party": "cerca per nome o codice fiscale · crea in linea",
+      "port": "circa 300 porti principali",
+      "incoterm": "suggerimento su rischio e costo",
+      "hs": "WCO + tariffa nazionale",
+      "tracks": "Operazioni · Documenti · Denaro · Normativa",
+      "moneyText": "esatto, codice in tono più scuro dopo",
+      "countdown": "> 48 h inchiostro · ≤ 48 h avviso · ≤ 6 h blocco",
+      "kv": "Non indicato · Nascosto per il Suo ruolo",
+      "diff": "campo vecchio → nuovo",
+      "dialog": "conferma digitata per azioni irreversibili",
+      "menus": "frecce, ricerca mentre digita, sottomenu",
+      "toast": "con conto alla rovescia per annullare",
+      "chartTable": "passaggio del mouse, tasti ← →, o Mostra tabella",
+      "map": "trascina, +/−, tasti freccia",
+      "pdf": "clicchi un campo o un riquadro",
+      "paper": "sempre bianco",
+      "uploader": "dia a un file il nome *fail* per vedere un errore",
+      "suggestion": "Tab accetta · Esc rifiuta",
+      "draft": "POST /ai/drafts · nulla si salva",
+      "approval": "metta il focus su una scheda: A · E · R"
+    }
+  },
+  "find": {
+    "search": "Cerca",
+    "clear": "Cancella ricerca",
+    "bar": "Trova in questa pagina",
+    "previous": "Risultato precedente",
+    "next": "Risultato successivo",
+    "close": "Chiudi ricerca",
+    "position": "{current} di {total}",
+    "none": "Nessuna corrispondenza"
+  }
+}
