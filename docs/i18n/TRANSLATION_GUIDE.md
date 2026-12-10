@@ -109,8 +109,8 @@ A term the authority defines precisely (e.g. HK's "Trade Declaration", Japan's Ë
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | shipment | One movement of goods from shipper to consignee (one booking, one or more containers) | | | | | | | | | | | Sendung (unverified) |
 | consignee | The party the goods are delivered to, named on the transport document | | | | | | | | | | | Empf√§nger (unverified) |
-| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | Versender (unverified) |
-| notify party | The party the carrier tells when goods arrive (often the buyer or its broker) | | | | | | | | | | | Benachrichtigungsadresse (unverified) |
+| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | Ablader (unverified) |
+| notify party | The party the carrier tells when goods arrive (often the buyer or its broker) | | | | | | | | | | | Meldeadresse (unverified) |
 | bill of lading (B/L) | The carrier's receipt and title document for sea freight; code BL stays | | | | | | | | | | | Konnossement (B/L) (unverified) |
 | commercial invoice | The seller's invoice for customs and payment; code CI stays | | | | | | | | | | | Handelsrechnung (unverified) |
 | packing list | Packages, contents, weights and dimensions; code PL stays | | | | | | | | | | | Packliste (unverified) |
@@ -146,3 +146,4 @@ A term the authority defines precisely (e.g. HK's "Trade Declaration", Japan's Ë
 | realisation certificate | The issuer's certificate that export proceeds were realised | | | | | | | | | | | Realisierungsbescheinigung (unverified) |
 | incentive claim | A claim for an export incentive programme on a shipment | | | | | | | | | | | F√∂rderungsantrag (unverified) |
 | time bar | The last date by which a claim may be lodged or notified | | | | | | | | | | | Ausschlussfrist (unverified) |
+| export declaration (shipping bill) | The customs filing that declares goods for export; code SB stays | | | | | | | | | | | Ausfuhranmeldung (unverified) |
