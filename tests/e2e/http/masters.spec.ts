@@ -195,9 +195,19 @@ test.describe("parties", () => {
     const b = uniq("Bravo");
     const other = await session(browser, "admin");
     try {
-      // The app refreshes an open record from the realtime stream (/stream) when someone else saves it, which would
-      // hand B the new version before it saves. B's connection is cut so its copy stays stale, as after a dropped link.
-      await other.page.route("**/stream**", (route) => route.abort());
+      // The app refreshes an open record by itself when someone else saves it (realtime and refetching), which would
+      // hand B the new version before it saves. B's copy is pinned to what it first loaded, as after a dropped link,
+      // until B presses Save; the 412 and the reload after it then see the real record.
+      let pinned: { status: number; headers: Record<string, string>; body: Buffer } | null = null;
+      let pin = true;
+      await other.page.route(new RegExp(`/parties/${base.id}(\\?.*)?$`), async (route) => {
+        if (route.request().method() !== "GET" || !pin) return route.continue();
+        if (!pinned) {
+          const res = await route.fetch();
+          pinned = { status: res.status(), headers: res.headers(), body: await res.body() };
+        }
+        return route.fulfill(pinned);
+      });
       await signIn(page, { workspace: "meridian", person: "owner" });
       await openRecord(page, base.id);
       await openRecord(other.page, base.id);
@@ -213,6 +223,7 @@ test.describe("parties", () => {
       await expect(editA).toBeHidden();
       expect((await party(base.id)).display_name).toBe(a);
 
+      pin = false;
       await editB.getByRole("button", { name: "Save changes", exact: true }).click();
       const conflict = other.page.getByRole("dialog", { name: /Someone else changed this party/ });
       await expect(conflict).toBeVisible();
