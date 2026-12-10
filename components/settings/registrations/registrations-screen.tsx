@@ -20,6 +20,7 @@ import { Button, Callout, ConfirmDialog, CountryPicker, Drawer, Select, Switch, 
 import { countryName } from "@/components/ui/display";
 import { IconPlus, IconEdit, IconArchive } from "@/components/ui/icons";
 import { formatDate } from "@/lib/format";
+import { EInvoicingSection } from "./e-invoicing-section";
 import { DATE_Y, DrawerBody, Panel, ReadOnlyNote, SettingsPage, str, throwIfErrors, useHas, useRun, useSettingsT, StatusLabel } from "../kit";
 
 export function RegistrationsScreen() {
@@ -253,6 +254,7 @@ export function RegistrationsScreen() {
       >
         {t("registrations.archiveBody")}
       </ConfirmDialog>
+      <EInvoicingSection />
     </SettingsPage>
   );
 }

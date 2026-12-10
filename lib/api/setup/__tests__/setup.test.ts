@@ -38,12 +38,9 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   update_master_entry: UNTRACKED,
   archive_master_entry: UNTRACKED,
   restore_master_entry: UNTRACKED,
-  // TODO(sync): new backend ops (onboarding import, accounting, credits, calendar, Tally reviews) without a screen or mock yet
+  // TODO(sync): new backend ops (onboarding import, accounting, credits, Tally reviews) without a screen or mock yet
   accept_onboarding_proposal: UNTRACKED,
   accounting_oauth_callback: UNTRACKED,
-  add_calendar_holiday_override: UNTRACKED,
-  archive_calendar_holiday_override: UNTRACKED,
-  calendar_business_days: UNTRACKED,
   close_onboarding_import: UNTRACKED,
   connect_accounting: UNTRACKED,
   create_onboarding_import: UNTRACKED,
@@ -60,7 +57,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   get_onboarding_proposal: UNTRACKED,
   list_accounting_options: UNTRACKED,
   list_accounting_sync_log: UNTRACKED,
-  list_calendar_holidays: UNTRACKED,
   list_credit_ledger: UNTRACKED,
   list_onboarding_files: UNTRACKED,
   list_onboarding_imports: UNTRACKED,

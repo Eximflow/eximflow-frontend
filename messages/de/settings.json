@@ -138,6 +138,10 @@
     "purchasing": {
       "label": "Einkauf",
       "description": "Abgleichstoleranzen, Mehrlieferungen und Ablaufwarnungen"
+    },
+    "holidays": {
+      "label": "Werktage und Feiertage",
+      "description": "Feiertage je Land, Ihre eigenen Ergänzungen und Streichungen und ein Werktagsrechner"
     }
   },
   "home": {
@@ -1916,5 +1920,99 @@
     },
     "summary": "Signaturzertifikat: {holder} · gültig bis {date}",
     "unavailable": "Signaturzertifikat nicht verfügbar"
+  },
+  "holidays": {
+    "intro": "Fristen, Fälligkeiten und Rechnungsprüfungen zählen Werktage. Ergänzen Sie einen angekündigten Feiertag oder markieren Sie einen, an dem Ihr Hafen arbeitet. Die Änderung gilt ab sofort und steht im Prüfprotokoll.",
+    "readOnly": "Inhaber und Administratoren ändern Feiertage.",
+    "country": "Land",
+    "year": "Jahr",
+    "noCountries": "Ihr Arbeitsbereich hat noch keine Länder. Wählen Sie zuerst unter Unternehmen ein Heimatland.",
+    "noCalendar": {
+      "title": "Noch kein Feiertagskalender für {country}",
+      "body": "Nur Samstage und Sonntage gelten als arbeitsfrei, bis Sie Feiertage ergänzen. Tragen Sie die Tage ein, an denen Ihr Hafen oder Büro schließt."
+    },
+    "listTitle": "Feiertage in {country}, {year}",
+    "count": "{count, plural, one {# Feiertag} other {# Feiertage}}",
+    "list": "Feiertage",
+    "empty": {
+      "title": "Keine Feiertage aufgeführt",
+      "body": "Für dieses Land und Jahr ist nichts aufgeführt. Ergänzen Sie einen Feiertag, wenn einer angekündigt wurde."
+    },
+    "add": "Feiertag ergänzen",
+    "remove": "Streichen",
+    "removeAria": "{name} am {day} streichen",
+    "undo": "Rückgängig",
+    "undoAria": "Änderung für {name} am {day} rückgängig machen",
+    "restore": "Wiederherstellen",
+    "restoreAria": "{name} am {day} wiederherstellen",
+    "source": {
+      "library": "Bibliothek",
+      "workspace": "Ihr Arbeitsbereich",
+      "removed": "Von Ihrem Arbeitsbereich gestrichen"
+    },
+    "added": "{day} als Feiertag ergänzt",
+    "removed": "{name} aus dem Kalender gestrichen",
+    "undone": "{day} gilt wieder wie in der Bibliothek",
+    "undoTitle": "Diese Änderung für {name} rückgängig machen?",
+    "undoBody": "Der Tag kehrt zum Bibliothekskalender zurück. Fristen, die ihn bereits nutzen, werden neu berechnet.",
+    "undoConfirm": "Änderung rückgängig machen",
+    "restoreTitle": "{name} wiederherstellen?",
+    "restoreBody": "Der Tag gilt wieder als Feiertag. Fristen, die ihn bereits nutzen, werden neu berechnet.",
+    "restoreConfirm": "Feiertag wiederherstellen",
+    "dialog": {
+      "addTitle": "Feiertag ergänzen",
+      "addBody": "Für {country}. Ergänzen Sie einen angekündigten Feiertag oder einen, den die Bibliothek nicht kennt.",
+      "addConfirm": "Feiertag ergänzen",
+      "removeTitle": "An {name} arbeiten",
+      "removeBody": "Der {day} gilt für Ihren Arbeitsbereich nicht mehr als Feiertag. Der Grund steht im Prüfprotokoll.",
+      "removeConfirm": "Aus dem Kalender streichen",
+      "day": "Datum",
+      "nameReason": "Name und Grund",
+      "nameReasonHint": "Zum Beispiel: Eid al-Fitr (angekündigt)",
+      "reason": "Grund",
+      "reasonHint": "Zum Beispiel: Der Hafen arbeitet an diesem Tag"
+    },
+    "errors": {
+      "dayRequired": "Wählen Sie ein Datum.",
+      "dayYear": "Wählen Sie ein Datum in {year}.",
+      "reasonRequired": "Geben Sie einen Grund an: Er steht im Prüfprotokoll."
+    },
+    "calc": {
+      "title": "Werktage ab einem Datum",
+      "intro": "Zählen Sie ab einem Datum in {country} und überspringen Sie Wochenenden und Feiertage.",
+      "from": "Ab",
+      "days": "Werktage",
+      "go": "Berechnen",
+      "result": "{days, plural, one {# Werktag} other {# Werktage}} nach dem {from} ist {date}",
+      "weekendsOnly": "Für dieses Land gibt es keinen Feiertagskalender, daher wurden nur Samstage und Sonntage übersprungen.",
+      "failed": "Das konnten wir nicht berechnen. Versuchen Sie es erneut."
+    }
+  },
+  "eInvoicing": {
+    "title": "E-Rechnung",
+    "intro": "Legen Sie fest, welche E-Rechnungs-Systeme des Landes jeder Einheit gelten und seit wann. Rechnungsprüfungen und Fristen nutzen Ihre Angabe.",
+    "readOnly": "Inhaber und Administratoren ändern die E-Rechnungs-Angaben.",
+    "noAccess": "Für die E-Rechnung brauchen Sie Zugriff auf die Einstellungen des Arbeitsbereichs.",
+    "noEntities": "Noch keine Rechtseinheiten.",
+    "noSchemes": "Noch keine E-Rechnungs-Systeme für {country}.",
+    "list": "E-Rechnungs-Systeme von {name}",
+    "issuedThrough": "Ausgestellt über {name}",
+    "phases": "Phasen von {name}",
+    "phase": "Ab {date}: {scope}",
+    "phaseWithThreshold": "Ab {date}: {scope} (Schwelle {amount})",
+    "unansweredHint": "Nicht beantwortet: Rechnungsprüfungen können nicht erkennen, ob dieses System gilt.",
+    "choice": "Fällt diese Einheit unter {name}?",
+    "state": {
+      "in": "Betroffen",
+      "inSince": "Betroffen seit {date}",
+      "out": "Nicht betroffen",
+      "unanswered": "Nicht beantwortet"
+    },
+    "since": "Betroffen seit",
+    "basis": "Begründung",
+    "basisHint": "Warum es gilt, zum Beispiel Umsatz über der Schwelle.",
+    "basisLine": "Begründung: {basis}",
+    "save": "Speichern",
+    "saved": "{name} gespeichert"
   }
 }

@@ -138,6 +138,10 @@
     "purchasing": {
       "label": "Achats",
       "description": "Tolérances de rapprochement, sur-réception et alertes d'expiration"
+    },
+    "holidays": {
+      "label": "Jours ouvrés et jours fériés",
+      "description": "Jours fériés par pays, vos ajouts et retraits, et un calculateur de jours ouvrés"
     }
   },
   "home": {
@@ -1916,5 +1920,99 @@
     },
     "summary": "Certificat de signature : {holder} · valide jusqu'au {date}",
     "unavailable": "Certificat de signature indisponible"
+  },
+  "holidays": {
+    "intro": "Les échéances, les dates d'exigibilité et les contrôles de facture comptent en jours ouvrés. Ajoutez un jour férié annoncé, ou indiquez un jour que votre port travaille. La modification s'applique dès maintenant et figure dans le journal d'audit.",
+    "readOnly": "Les propriétaires et les administrateurs modifient les jours fériés.",
+    "country": "Pays",
+    "year": "Année",
+    "noCountries": "Votre espace de travail n'a pas encore de pays. Choisissez d'abord un pays d'origine dans Société.",
+    "noCalendar": {
+      "title": "Pas encore de calendrier de jours fériés pour {country}",
+      "body": "Seuls les samedis et dimanches comptent comme jours non ouvrés tant que vous n'ajoutez pas de jours fériés. Ajoutez les jours où votre port ou votre bureau ferme."
+    },
+    "listTitle": "Jours fériés en {country}, {year}",
+    "count": "{count, plural, one {# jour férié} other {# jours fériés}}",
+    "list": "Jours fériés",
+    "empty": {
+      "title": "Aucun jour férié listé",
+      "body": "Rien n'est listé pour ce pays et cette année. Ajoutez un jour férié s'il a été annoncé."
+    },
+    "add": "Ajouter un jour férié",
+    "remove": "Retirer",
+    "removeAria": "Retirer {name} le {day}",
+    "undo": "Annuler",
+    "undoAria": "Annuler la modification de {name} le {day}",
+    "restore": "Rétablir",
+    "restoreAria": "Rétablir {name} le {day}",
+    "source": {
+      "library": "Bibliothèque",
+      "workspace": "Votre espace de travail",
+      "removed": "Retiré par votre espace de travail"
+    },
+    "added": "{day} ajouté comme jour férié",
+    "removed": "{name} retiré du calendrier",
+    "undone": "{day} est revenu au réglage de la bibliothèque",
+    "undoTitle": "Annuler cette modification pour {name} ?",
+    "undoBody": "Le jour revient au calendrier de la bibliothèque. Les échéances qui l'utilisent sont recalculées.",
+    "undoConfirm": "Annuler la modification",
+    "restoreTitle": "Rétablir {name} ?",
+    "restoreBody": "Le jour compte à nouveau comme jour férié. Les échéances qui l'utilisent sont recalculées.",
+    "restoreConfirm": "Rétablir le jour férié",
+    "dialog": {
+      "addTitle": "Ajouter un jour férié",
+      "addBody": "Pour {country}. Ajoutez un jour férié annoncé ou que la bibliothèque ne connaît pas.",
+      "addConfirm": "Ajouter le jour férié",
+      "removeTitle": "Travailler le jour de {name}",
+      "removeBody": "Le {day} ne compte plus comme jour férié pour votre espace de travail. Le motif est conservé dans le journal d'audit.",
+      "removeConfirm": "Retirer du calendrier",
+      "day": "Date",
+      "nameReason": "Nom et motif",
+      "nameReasonHint": "Par exemple : Aïd al-Fitr (annoncé)",
+      "reason": "Motif",
+      "reasonHint": "Par exemple : le port travaille ce jour-là"
+    },
+    "errors": {
+      "dayRequired": "Choisissez une date.",
+      "dayYear": "Choisissez une date en {year}.",
+      "reasonRequired": "Indiquez un motif : il est conservé dans le journal d'audit."
+    },
+    "calc": {
+      "title": "Jours ouvrés à partir d'une date",
+      "intro": "Comptez à partir d'une date en {country}, en sautant les week-ends et les jours fériés.",
+      "from": "À partir du",
+      "days": "Jours ouvrés",
+      "go": "Calculer",
+      "result": "{days, plural, one {# jour ouvré} other {# jours ouvrés}} après le {from} : {date}",
+      "weekendsOnly": "Pas de calendrier de jours fériés pour ce pays : seuls les samedis et dimanches ont été sautés.",
+      "failed": "Nous n'avons pas pu calculer. Réessayez."
+    }
+  },
+  "eInvoicing": {
+    "title": "Facturation électronique",
+    "intro": "Indiquez quels dispositifs de facturation électronique du pays de chaque entité s'appliquent, et depuis quand. Les contrôles de facture et les échéances utilisent votre réponse.",
+    "readOnly": "Les propriétaires et les administrateurs modifient les réponses de facturation électronique.",
+    "noAccess": "Vous avez besoin de l'accès aux paramètres de l'espace de travail pour voir la facturation électronique.",
+    "noEntities": "Aucune entité juridique pour l'instant.",
+    "noSchemes": "Aucun dispositif de facturation électronique pour {country} pour l'instant.",
+    "list": "Dispositifs de facturation électronique de {name}",
+    "issuedThrough": "Émise via {name}",
+    "phases": "Phases de {name}",
+    "phase": "À partir du {date} : {scope}",
+    "phaseWithThreshold": "À partir du {date} : {scope} (seuil {amount})",
+    "unansweredHint": "Sans réponse : les contrôles de facture ne peuvent pas savoir si ce dispositif s'applique.",
+    "choice": "Cette entité entre-t-elle dans le champ de {name} ?",
+    "state": {
+      "in": "Dans le champ",
+      "inSince": "Dans le champ depuis le {date}",
+      "out": "Hors champ",
+      "unanswered": "Sans réponse"
+    },
+    "since": "Dans le champ depuis",
+    "basis": "Fondement",
+    "basisHint": "Pourquoi il s'applique, par exemple un chiffre d'affaires supérieur au seuil.",
+    "basisLine": "Fondement : {basis}",
+    "save": "Enregistrer",
+    "saved": "{name} enregistré"
   }
 }
