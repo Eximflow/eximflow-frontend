@@ -490,6 +490,21 @@
       "rejected": "Rechazado",
       "done": "Hecho",
       "dismiss": "Descartar"
+    },
+    "reportWrong": {
+      "action": "Esto fue un error",
+      "title": "Informar de que fue un error",
+      "whatWasWrong": "¿Qué fue lo incorrecto?",
+      "required": "Elige qué fue lo incorrecto.",
+      "noteLabel": "¿Algo más que debamos saber? (opcional)",
+      "noteHint": "Tu nota llega a quienes ajustan esta automatización.",
+      "noteTooLong": "Máximo 2.000 caracteres.",
+      "confirm": "Informar del error",
+      "criticalTitle": "Esto hará que la automatización pregunte siempre",
+      "criticalBody": "Un destinatario, registro, dato o idioma incorrecto es un error grave, así que las acciones similares pedirán la aprobación de una persona hasta que alguien lo vuelva a permitir.",
+      "demotedToast": "{automation}: «{action}» ahora preguntará siempre antes de enviar",
+      "reported": "Gracias, queda informado como error.",
+      "demotedToastTo": "{automation}: «{action}» para {recipient} ahora preguntará siempre antes de enviar"
     }
   },
   "runs": {
@@ -510,7 +525,8 @@
       "no_action": "Sin acción",
       "needs_review": "Requiere revisión",
       "failed": "Falló",
-      "shadow": "Modo sombra"
+      "shadow": "Modo sombra",
+      "done_for_you": "Hecho por ti"
     },
     "statuses": {
       "running": "En ejecución",
@@ -606,7 +622,24 @@
       "title": "Vinculado",
       "document": "Documento {n}",
       "audit": "{count, plural, one {# registro de auditoría} other {# registros de auditoría}}"
-    }
+    },
+    "steps": "Pasos",
+    "tools": "Herramientas usadas",
+    "stepKinds": {
+      "read": "Leyó",
+      "check": "Revisó",
+      "decide": "Decidió",
+      "tool": "Consultó",
+      "propose": "Propuso",
+      "write": "Escribió",
+      "wait": "Esperó"
+    },
+    "confidence": "Confianza",
+    "output": "Lo que produjo",
+    "noTools": "No se usaron herramientas.",
+    "noEvidence": "No se registró evidencia.",
+    "workflow": "Flujo de trabajo",
+    "traceId": "Id de traza"
   },
   "accuracy": {
     "title": "Precisión",
@@ -755,6 +788,11 @@
       "no_gate": "Esta acción no tiene umbral",
       "level_after_ask_if_unsure": "Este nivel solo se puede fijar después de ganar «Preguntar si hay dudas»",
       "level_above": "Este nivel es superior al que permite el umbral"
+    },
+    "demotedReasons": {
+      "critical_error": "Bajado tras informar de un error",
+      "scan_blocked": "La comprobación de seguridad detuvo un mensaje",
+      "gate_reset": "Restablecido al iniciarse las comprobaciones de seguridad"
     }
   },
   "memory": {

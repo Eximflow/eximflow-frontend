@@ -490,6 +490,21 @@
       "rejected": "Rejected",
       "done": "Done",
       "dismiss": "Dismiss"
+    },
+    "reportWrong": {
+      "action": "This was wrong",
+      "title": "Report this as wrong",
+      "whatWasWrong": "What was wrong?",
+      "required": "Choose what was wrong.",
+      "noteLabel": "Anything else we should know? (optional)",
+      "noteHint": "Your note goes to the people who tune this automation.",
+      "noteTooLong": "Keep it under 2,000 characters.",
+      "confirm": "Report as wrong",
+      "criticalTitle": "This will set the automation to always ask",
+      "criticalBody": "A wrong recipient, record, fact or language is a serious mistake, so similar actions will ask a person first until someone raises it again.",
+      "demotedToast": "{automation}: \"{action}\" will now always ask before sending",
+      "reported": "Thanks, reported as wrong.",
+      "demotedToastTo": "{automation}: \"{action}\" to {recipient} will now always ask before sending"
     }
   },
   "runs": {
@@ -510,7 +525,8 @@
       "no_action": "No action",
       "needs_review": "Needs review",
       "failed": "Failed",
-      "shadow": "Shadow mode"
+      "shadow": "Shadow mode",
+      "done_for_you": "Done for you"
     },
     "statuses": {
       "running": "Running",
@@ -606,7 +622,24 @@
       "title": "Linked",
       "document": "Document {n}",
       "audit": "{count, plural, one {# audit entry} other {# audit entries}}"
-    }
+    },
+    "steps": "Steps",
+    "tools": "Tools used",
+    "stepKinds": {
+      "read": "Read",
+      "check": "Checked",
+      "decide": "Decided",
+      "tool": "Looked up",
+      "propose": "Proposed",
+      "write": "Wrote",
+      "wait": "Waited"
+    },
+    "confidence": "Confidence",
+    "output": "What it produced",
+    "noTools": "No tools used.",
+    "noEvidence": "No evidence recorded.",
+    "workflow": "Workflow",
+    "traceId": "Trace id"
   },
   "accuracy": {
     "title": "Accuracy",
@@ -755,6 +788,11 @@
       "no_gate": "There is no threshold for this action",
       "level_after_ask_if_unsure": "This level can only be set after \"Ask if unsure\" is earned",
       "level_above": "This level is higher than the threshold allows"
+    },
+    "demotedReasons": {
+      "critical_error": "Lowered after a mistake was reported",
+      "scan_blocked": "The safety check stopped a message",
+      "gate_reset": "Reset when safety checks started"
     }
   },
   "memory": {

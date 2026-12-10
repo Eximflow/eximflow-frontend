@@ -14,6 +14,9 @@ export type PolicyStats = Schema<"PolicyStats">;
 export type AutonomySuggestion = Schema<"AutonomySuggestionRead">;
 export type LevelSuggestion = Schema<"LevelSuggestionRead">;
 
+/** Why a policy was lowered without a person asking (backend `DemotionReason`). */
+export type DemotionReason = "critical_error" | "scan_blocked" | "gate_reset";
+
 /** Policy rows carry `demoted_at`, `demoted_reason` and `max_auto_per_day` from the API (backend #30). */
 export type Policy = PolicyRead;
 

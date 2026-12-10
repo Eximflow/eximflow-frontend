@@ -490,6 +490,21 @@
       "rejected": "Rejeté",
       "done": "Terminé",
       "dismiss": "Ignorer"
+    },
+    "reportWrong": {
+      "action": "C'était une erreur",
+      "title": "Signaler une erreur",
+      "whatWasWrong": "Qu'est-ce qui n'allait pas ?",
+      "required": "Choisissez ce qui n'allait pas.",
+      "noteLabel": "Autre chose à nous dire ? (facultatif)",
+      "noteHint": "Votre note est transmise aux personnes qui ajustent cette automatisation.",
+      "noteTooLong": "2 000 caractères maximum.",
+      "confirm": "Signaler l'erreur",
+      "criticalTitle": "L'automatisation passera en « Toujours demander »",
+      "criticalBody": "Un mauvais destinataire, dossier, fait ou une mauvaise langue est une erreur grave : les actions similaires demanderont l'accord d'une personne tant que quelqu'un ne le rétablit pas.",
+      "demotedToast": "{automation} : « {action} » demandera désormais toujours avant d'envoyer",
+      "reported": "Merci, signalé comme erreur.",
+      "demotedToastTo": "{automation} : « {action} » pour {recipient} demandera désormais toujours avant d'envoyer"
     }
   },
   "runs": {
@@ -510,7 +525,8 @@
       "no_action": "Aucune action",
       "needs_review": "À examiner",
       "failed": "Échec",
-      "shadow": "Mode fantôme"
+      "shadow": "Mode fantôme",
+      "done_for_you": "Fait pour vous"
     },
     "statuses": {
       "running": "En cours",
@@ -606,7 +622,24 @@
       "title": "Lié",
       "document": "Document {n}",
       "audit": "{count, plural, one {# entrée d’audit} other {# entrées d’audit}}"
-    }
+    },
+    "steps": "Étapes",
+    "tools": "Outils utilisés",
+    "stepKinds": {
+      "read": "A lu",
+      "check": "A vérifié",
+      "decide": "A décidé",
+      "tool": "A consulté",
+      "propose": "A proposé",
+      "write": "A écrit",
+      "wait": "A attendu"
+    },
+    "confidence": "Confiance",
+    "output": "Ce qui a été produit",
+    "noTools": "Aucun outil utilisé.",
+    "noEvidence": "Aucune preuve enregistrée.",
+    "workflow": "Workflow",
+    "traceId": "Identifiant de trace"
   },
   "accuracy": {
     "title": "Précision",
@@ -755,6 +788,11 @@
       "no_gate": "Cette action n'a pas de seuil",
       "level_after_ask_if_unsure": "Ce niveau ne peut être défini qu'après avoir gagné « Demander en cas de doute »",
       "level_above": "Ce niveau est supérieur à ce que le seuil permet"
+    },
+    "demotedReasons": {
+      "critical_error": "Abaissé après une erreur signalée",
+      "scan_blocked": "Le contrôle de sécurité a bloqué un message",
+      "gate_reset": "Réinitialisé au démarrage des contrôles de sécurité"
     }
   },
   "memory": {
