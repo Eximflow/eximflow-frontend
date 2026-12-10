@@ -256,6 +256,8 @@ export interface NewEnquiryForm {
   /** Required by (date the goods must arrive), YYYY-MM-DD. */
   required_by: string;
   notes: string;
+  /** undefined = left at the default (the person creating it, decided by the API); null = Unassigned; else a member's user id. */
+  owner_user_id?: string | null;
 }
 
 export function emptyEnquiryForm(): NewEnquiryForm {
@@ -311,6 +313,8 @@ export function toRequirementCreate(f: NewEnquiryForm): RequirementCreate {
     incoterm_place: f.incoterm_place || null,
     delivery_to: f.required_by || null,
     notes: notes || null,
+    // Default untouched → omitted (the API assigns the creating person); a choice sends the uuid or null.
+    ...(f.owner_user_id === undefined ? {} : { owner_user_id: f.owner_user_id }),
     lines: f.lines
       .filter((l) => l.product_id || l.description.trim())
       .map((l) => ({
@@ -321,4 +325,20 @@ export function toRequirementCreate(f: NewEnquiryForm): RequirementCreate {
         target_price: l.target_price.trim() || null,
       })),
   };
+}
+
+/* ------------------------------------------------------------------ owner (ENQ-01/02/03) */
+
+/**
+ * What a row shows for its owner: the member's name, "unassigned" when there is none, "former" when the
+ * id is set but the person has left the workspace (the API then sends `owner_name: null`).
+ */
+export function ownerState(r: { owner_user_id?: string | null; owner_name?: string | null }): { kind: "member" | "unassigned" | "former"; name: string | null } {
+  if (!r.owner_user_id) return { kind: "unassigned", name: null };
+  return r.owner_name ? { kind: "member", name: r.owner_name } : { kind: "former", name: null };
+}
+
+/** Whether the owner can be changed: not archived, and the person may write. Any other status (won, lost) is fine. */
+export function canChangeOwner(r: { archived_at?: string | null }, canWrite: boolean): boolean {
+  return canWrite && !r.archived_at;
 }
