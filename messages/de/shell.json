@@ -34,6 +34,7 @@
     "operations": "Betrieb",
     "tasks": "Meine Aufgaben",
     "inbox": "Posteingang",
+    "cases": "Vorgänge",
     "notifications": "Benachrichtigungen",
     "calendar": "Kalender",
     "activity": "Aktivität",
@@ -111,8 +112,7 @@
     "externalSystems": "Externe Systeme",
     "screening": "Prüfung",
     "shareLinks": "Freigabelinks",
-    "outsidePeople": "Externe Personen",
-    "cases": "Vorgänge"
+    "outsidePeople": "Externe Personen"
   },
   "mobile": {
     "tabs": "Mobile Hauptnavigation",

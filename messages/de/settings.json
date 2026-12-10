@@ -115,9 +115,9 @@
       "label": "API-Schlüssel",
       "description": "Schlüssel für Ihre eigenen Systeme: Berechtigungen, Rotation und Anfrageprotokoll"
     },
-    "purchasing": {
-      "label": "Einkauf",
-      "description": "Abgleichstoleranzen, Mehrlieferungen und Ablaufwarnungen"
+    "webhooks": {
+      "label": "Webhooks",
+      "description": "Ereignisse an Ihre eigenen Systeme senden: Abonnements, Signaturschlüssel, Zustellungen"
     },
     "data": {
       "label": "Import und Export",
@@ -135,9 +135,9 @@
       "label": "Abrechnung und Tarif",
       "description": "Tarif, Plätze, Nutzung und Rechnungen"
     },
-    "webhooks": {
-      "label": "Webhooks",
-      "description": "Ereignisse an Ihre eigenen Systeme senden: Abonnements, Signaturschlüssel, Zustellungen"
+    "purchasing": {
+      "label": "Einkauf",
+      "description": "Abgleichstoleranzen, Mehrlieferungen und Ablaufwarnungen"
     }
   },
   "home": {
