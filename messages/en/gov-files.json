@@ -16,11 +16,9 @@
   "incomplete": {
     "title": "Some records are missing data",
     "description": "No file was prepared. Fix these records, then prepare the file again.",
-    "record": "Record",
     "missing": "Missing",
     "draft": "Draft (no number yet)",
     "fix": "Fix {ref}",
-    "noDetail": "See the note",
     "close": "Close"
   },
   "import": {
@@ -28,7 +26,7 @@
     "description": "Choose the file the portal gave you after you filed. EximFlow reads it and records the references. It sends nothing to the portal.",
     "kind": "Reading: {name}",
     "drop": "Drop the response file here or choose it",
-    "hint": "A {format} file, up to 10 MB",
+    "hint": "A {format} file, up to 5 MB",
     "read": "Read the response",
     "another": "Upload another",
     "done": "Done",
@@ -41,7 +39,7 @@
     "document": "Document",
     "outcome": "Outcome",
     "note": "Note",
-    "tooLarge": "This file is larger than 10 MB."
+    "tooLarge": "This file is larger than 5 MB."
   },
   "outcome": {
     "applied": "Recorded",

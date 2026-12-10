@@ -4,12 +4,14 @@
 // sent as it is; what the dialog shows comes only from the server's answer (nothing in the file is rendered).
 import { useState } from "react";
 import { Button, Dialog, FileDrop, Pill } from "@/components/ui";
+import { ApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
 import { outcomeCounts, useImportGovFile, type GovFileKind, type GovFileOutcome, type GovFileRun } from "@/lib/api/gov-files";
 import type { Tone } from "@/lib/api/core/types";
 import { useGovT } from "./shared";
 
-const MAX_BYTES = 10 * 1024 * 1024;
+/** The backend refuses larger files with 422 `gov_file_too_large`. */
+const MAX_BYTES = 5 * 1024 * 1024;
 const OUTCOME_TONE: Record<GovFileOutcome, Tone> = { applied: "ok", already_recorded: "neutral", conflict: "warn", not_found: "warn", invalid: "block" };
 
 export function ImportResultsTable({ run }: { run: GovFileRun }) {
@@ -112,7 +114,11 @@ export function ImportDialog({ kind, onClose }: { kind: GovFileKind | null; onCl
             />
             {file && <p className="m-0 text-[13px] text-ink-2">{t("import.chosen", { name: file.name })}</p>}
             {tooLarge && <p className="m-0 text-[12.5px] text-block-ink" role="alert">{t("import.tooLarge")}</p>}
-            {read.error && <p className="m-0 text-[12.5px] text-block-ink" role="alert">{errorText(read.error)}</p>}
+            {read.error && (
+              <p className="m-0 text-[12.5px] text-block-ink" role="alert">
+                {read.error instanceof ApiError && read.error.problem.details?.code === "gov_file_too_large" ? t("import.tooLarge") : errorText(read.error)}
+              </p>
+            )}
           </>
         )}
       </div>

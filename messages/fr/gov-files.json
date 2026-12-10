@@ -16,11 +16,9 @@
   "incomplete": {
     "title": "Il manque des données sur certains documents",
     "description": "Aucun fichier n'a été préparé. Corrigez ces documents, puis préparez de nouveau le fichier.",
-    "record": "Document",
     "missing": "Manquant",
     "draft": "Brouillon (pas encore de numéro)",
     "fix": "Corriger {ref}",
-    "noDetail": "Voir la note",
     "close": "Fermer"
   },
   "import": {
@@ -28,7 +26,7 @@
     "description": "Choisissez le fichier que le portail vous a remis après le dépôt. EximFlow le lit et enregistre les références. Rien n'est envoyé au portail.",
     "kind": "Lecture : {name}",
     "drop": "Déposez le fichier de réponse ici ou choisissez-le",
-    "hint": "Un fichier {format}, 10 Mo maximum",
+    "hint": "Un fichier {format}, 5 Mo maximum",
     "read": "Lire la réponse",
     "another": "Importer un autre fichier",
     "done": "Terminé",
@@ -41,7 +39,7 @@
     "document": "Document",
     "outcome": "Résultat",
     "note": "Note",
-    "tooLarge": "Ce fichier dépasse 10 Mo."
+    "tooLarge": "Ce fichier dépasse 5 Mo."
   },
   "outcome": {
     "applied": "Enregistré",

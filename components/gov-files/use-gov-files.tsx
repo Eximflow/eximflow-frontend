@@ -25,7 +25,7 @@ export function useGovFiles(recordType: GovFileRecordType, opts: { enabled?: boo
   async function download(kind: GovFileKind, recordIds: string[]): Promise<boolean> {
     try {
       const run = await generate.mutateAsync({ kindCode: kind.code, recordIds });
-      if (!startDownload(run.download_url)) throw new Error(errorText(null));
+      if (!startDownload(run.download_url, `${kind.code.toLowerCase()}.${kind.format}`)) throw new Error(errorText(null));
       toast(t("download.ready", { name: kind.name, count: run.row_count }), { tone: "ok" });
       return true;
     } catch (e) {

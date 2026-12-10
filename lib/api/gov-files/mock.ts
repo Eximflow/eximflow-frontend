@@ -13,17 +13,23 @@ import { mockUuid, nowIso, onMockReset, problem, requirePermission } from "@/lib
 import { INCOMPLETE_CODE } from "./logic";
 import { GOV_FILE_MAX_RECORDS, type GovFileKind, type GovFileRecordType, type GovFileRow, type GovFileRun, type IncompleteRecord } from "./types";
 
+/** What the real India pack declares today (backend `app/packs/in_/gov_files.py`): the IRP response only. The demo shows no feature the backend lacks. */
 const IN_KINDS: GovFileKind[] = [
-  { code: "IN_EINVOICE_JSON", name: "e-invoice file (IRP)", direction: "export_file", record_type: "invoice", format: "json", schema_version: "1.1", status: "verified", pack: "IN", member_state: null, required_fields: ["ref", "buyer.tax_id", "lines[].hs_code"] },
-  { code: "IN_EINVOICE_RESPONSE", name: "IRP response", direction: "import_response", record_type: "invoice", format: "json", schema_version: "1.1", status: "to_verify", pack: "IN", member_state: null, required_fields: [] },
-  { code: "IN_EWAYBILL_JSON", name: "e-way bill file", direction: "export_file", record_type: "shipment", format: "json", schema_version: "1.0.0621", status: "to_verify", pack: "IN", member_state: null, required_fields: ["ref"] },
+  { code: "IN_EINVOICE_RESPONSE", name: "E-invoice response (IRP)", direction: "import_response", record_type: "invoice", format: "json", schema_version: "1.1", status: "to_verify", pack: "IN", member_state: null, required_fields: [] },
 ];
 
-const kindsForPack = (): GovFileKind[] => (mockHomePack() === "IN" ? IN_KINDS : []);
+/** Test seam: extra kinds an India workspace offers (the export kinds the backend doesn't declare yet), so the download paths stay tested. */
+let extraKinds: GovFileKind[] = [];
+export function setMockGovFileKinds(kinds: GovFileKind[]): void {
+  extraKinds = kinds;
+}
+
+const kindsForPack = (): GovFileKind[] => (mockHomePack() === "IN" ? [...IN_KINDS, ...extraKinds] : []);
 
 let runs: GovFileRun[] = [];
 export function resetGovFilesMock(): void {
   runs = [];
+  extraKinds = [];
 }
 onMockReset(resetGovFilesMock);
 
@@ -68,7 +74,7 @@ function invoiceProblems(ids: string[]): { found: IncompleteRecord[]; refs: stri
 
 function generate(kindCode: string, recordIds: string[]): GovFileRun {
   const kind = findKind(kindCode, "export_file");
-  if (kind.record_type === "invoice") requirePermission("finance:write");
+  requirePermission(kind.record_type === "invoice" ? "finance:write" : "trade:write");
   if (recordIds.length < 1 || recordIds.length > GOV_FILE_MAX_RECORDS) throw problem(422, `Pick between 1 and ${GOV_FILE_MAX_RECORDS} records.`, { code: "validation" });
   const { found, refs } = kind.record_type === "invoice" ? invoiceProblems(recordIds) : { found: [], refs: recordIds };
   if (found.length) throw problem(422, "Some records are missing data this file needs.", { details: { code: INCOMPLETE_CODE, records: found } });
@@ -99,6 +105,7 @@ async function importResponse(kindCode: string, file: Blob): Promise<GovFileRun>
     if (!id) rows.push(row("not_found", "No invoice with this number."));
     else if (!IRN.test(reference)) rows.push(row("invalid", "The reference isn't a 64-character IRN.", id));
     else if (overlayTax(money.getInvoice(id)).e_invoice_reference === reference) rows.push(row("already_recorded", null, id));
+    else if (overlayTax(money.getInvoice(id)).e_invoice_reference) rows.push(row("conflict", "This invoice already has a different reference.", id));
     else {
       try {
         mockPutEInvoice(money.getInvoice(id), { scheme: "IRN", reference, qr: typeof raw.SignedQRCode === "string" ? raw.SignedQRCode : null });

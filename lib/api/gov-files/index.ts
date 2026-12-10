@@ -10,4 +10,4 @@ export * from "./logic";
 export * from "./hooks";
 export { govFileKeys } from "./keys";
 export { govFilesApi } from "./http";
-export { resetGovFilesMock } from "./mock";
+export { resetGovFilesMock, setMockGovFileKinds } from "./mock";

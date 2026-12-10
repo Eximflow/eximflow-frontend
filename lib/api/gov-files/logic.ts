@@ -1,3 +1,4 @@
+import { getApiMode } from "@/lib/api/core/config";
 import { ApiError } from "@/lib/api/core/errors";
 import { GOV_FILE_OUTCOMES, type GovFileKind, type GovFileOutcome, type GovFileRecordType, type GovFileRow, type IncompleteRecord } from "./types";
 
@@ -40,15 +41,17 @@ export function outcomeCounts(rows: readonly Pick<GovFileRow, "outcome">[]): Rec
 }
 
 /**
- * A link the browser may open to save the file: the signed URL from the API (https, a same-origin path, or the
- * demo's data URL). Anything else is refused, so a file's content can never become a script link.
+ * A link the browser may open to save the file: the signed URL from the API (https, or http on localhost), and in
+ * mock mode the demo's data URL. Anything else is refused, so a file's content can never become a script link.
  */
 export function safeDownloadUrl(url: string | null | undefined): string | null {
   if (!url) return null;
-  if (url.startsWith("/") && !url.startsWith("//")) return url;
-  if (/^data:(application\/json|application\/xml|text\/xml|text\/csv|application\/octet-stream)[;,]/i.test(url)) return url;
+  if (getApiMode() === "mock" && /^data:(application\/json|application\/xml|text\/xml|text\/csv|application\/octet-stream)[;,]/i.test(url)) return url;
   try {
-    return new URL(url).protocol === "https:" || new URL(url).protocol === "http:" ? url : null;
+    const u = new URL(url);
+    if (u.protocol === "https:") return url;
+    if (u.protocol === "http:" && (u.hostname === "localhost" || u.hostname === "127.0.0.1")) return url;
+    return null;
   } catch {
     return null;
   }

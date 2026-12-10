@@ -5,7 +5,8 @@ import { setTokenSource } from "@/lib/auth/token";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { invoicesApi } from "@/lib/api/invoices";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
-import { GOV_FILE_MAX_RECORDS, govFilesApi, incompleteRecords, outcomeCounts, resetGovFilesMock, safeDownloadUrl, startDownload } from "..";
+import { EXPORT_KINDS } from "./export-kinds.fixture";
+import { GOV_FILE_MAX_RECORDS, govFilesApi, setMockGovFileKinds, incompleteRecords, outcomeCounts, resetGovFilesMock, safeDownloadUrl, startDownload } from "..";
 
 describe("gov-files mock", () => {
   beforeEach(() => {
@@ -20,7 +21,11 @@ describe("gov-files mock", () => {
   });
 
   it("kinds follow the workspace's pack and the record type", async () => {
-    expect((await govFilesApi.kinds("invoice")).map((k) => k.code)).toEqual(["IN_EINVOICE_JSON", "IN_EINVOICE_RESPONSE"]);
+    // Default = what the backend's India pack declares today.
+    expect(await govFilesApi.kinds("invoice")).toEqual([expect.objectContaining({ code: "IN_EINVOICE_RESPONSE", name: "E-invoice response (IRP)", direction: "import_response" })]);
+    expect(await govFilesApi.kinds("shipment")).toEqual([]);
+    setMockGovFileKinds(EXPORT_KINDS);
+    expect((await govFilesApi.kinds("invoice")).map((k) => k.code)).toEqual(["IN_EINVOICE_RESPONSE", "IN_EINVOICE_JSON"]);
     expect((await govFilesApi.kinds("shipment")).map((k) => k.code)).toEqual(["IN_EWAYBILL_JSON"]);
     setCurrentDemo("demo_owner", "org_demo_nordhafen");
     expect(await govFilesApi.kinds("invoice")).toEqual([]);
@@ -28,6 +33,7 @@ describe("gov-files mock", () => {
   });
 
   it("ac2_generate_and_incomplete: one bad record refuses the whole file and names every problem record", async () => {
+    setMockGovFileKinds(EXPORT_KINDS);
     const open = (await invoicesApi.list({ status: ["open"], limit: 50 })).items.find((i) => i.ref)!;
     const draft = (await invoicesApi.list({ status: ["draft"], limit: 50 })).items[0];
     const run = await govFilesApi.generate("IN_EINVOICE_JSON", [open.id]);
@@ -51,9 +57,13 @@ describe("gov-files mock", () => {
   it("outcomeCounts and download links: only links from the API are opened", () => {
     expect(outcomeCounts([{ outcome: "applied" }, { outcome: "applied" }, { outcome: "invalid" }])).toMatchObject({ applied: 2, invalid: 1, not_found: 0 });
     expect(safeDownloadUrl("https://files.example/x.json?sig=1")).toBe("https://files.example/x.json?sig=1");
-    expect(safeDownloadUrl("/api/v1/x")).toBe("/api/v1/x");
-    for (const bad of ["javascript:alert(1)", "data:text/html,<script>1</script>", "//evil.example/x", "", null, undefined]) expect(safeDownloadUrl(bad as never)).toBeNull();
+    expect(safeDownloadUrl("http://localhost:8000/x")).toBe("http://localhost:8000/x");
+    expect(safeDownloadUrl("data:application/json;charset=utf-8,%7B%7D")).toMatch(/^data:/);
+    for (const bad of ["/api/v1/x", "http://files.example/x", "javascript:alert(1)", "data:text/html,<script>1</script>", "//evil.example/x", "", null, undefined]) expect(safeDownloadUrl(bad as never)).toBeNull();
     expect(startDownload("javascript:alert(1)")).toBe(false);
+    setApiMode("http");
+    expect(safeDownloadUrl("data:application/json;charset=utf-8,%7B%7D")).toBeNull();
+    setApiMode("mock");
   });
 });
 
