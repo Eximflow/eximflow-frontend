@@ -704,5 +704,9 @@
       "quote_not_found": "Nous n'avons pas trouvé cette offre dans cette demande.",
       "reason_required": "Indiquez le motif de l'annulation de cette demande."
     }
+  },
+  "draftAi": {
+    "button": "Préremplir avec l’IA",
+    "suggested": "Suggéré par l’IA : {fields}. Vérifiez avant d’enregistrer."
   }
 }

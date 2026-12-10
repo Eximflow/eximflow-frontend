@@ -987,5 +987,9 @@
     "on_hold": "En pausa",
     "closed": "Cerrado",
     "cancelled": "Cancelado"
+  },
+  "poDraft": {
+    "button": "Redactar con IA",
+    "suggested": "Sugerido por IA: número y fecha del pedido del comprador. Revíselos y adjúntelos."
   }
 }

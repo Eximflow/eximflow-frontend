@@ -704,5 +704,9 @@
       "quote_not_found": "No encontramos esa cotización en esta solicitud.",
       "reason_required": "Indique el motivo para cancelar esta solicitud."
     }
+  },
+  "draftAi": {
+    "button": "Redactar con IA",
+    "suggested": "Sugerido por IA: {fields}. Revíselo antes de guardar."
   }
 }

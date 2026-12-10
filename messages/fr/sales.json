@@ -987,5 +987,9 @@
     "on_hold": "En suspens",
     "closed": "Clôturée",
     "cancelled": "Annulée"
+  },
+  "poDraft": {
+    "button": "Préremplir avec l’IA",
+    "suggested": "Suggéré par l’IA : numéro et date du bon de commande de l’acheteur. Vérifiez, puis joignez-le."
   }
 }
