@@ -28,7 +28,7 @@ test("a returned checklist: draft the note, open it in Approvals", async ({ page
   if (isPhone(page)) {
     const box = await draft.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
-    const list = await page.locator("ul", { hasText: "FOB value" }).first().boundingBox();
+    const list = await draft.locator("xpath=preceding-sibling::ul[1]").boundingBox();
     expect(Math.abs((box?.width ?? 0) - (list?.width ?? 0))).toBeLessThanOrEqual(24);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(over).toBeLessThanOrEqual(1);
