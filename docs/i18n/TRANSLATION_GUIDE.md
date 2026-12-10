@@ -105,45 +105,45 @@ A term the authority defines precisely (e.g. HK's "Trade Declaration", Japan's �
 
 **Glossary version 1.** One row per core term. A cell stays empty when the term is taken from the authority's own material (§7, cited in the PR); a translation ticket fills a cell only when the authority has no material for the term in that language. Change a row's meaning only with a new glossary version (bump `glossary_version` in the `_meta.json` of locales that adopt it).
 
-| Term (en) | Meaning in EximFlow | zh-Hant | zh-Hans | ja | ko | th | vi | id | ms | pt-BR | tr | de |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| shipment | One movement of goods from shipper to consignee (one booking, one or more containers) | | | | | | | | | | | Sendung (unverified) |
-| consignee | The party the goods are delivered to, named on the transport document | | | | | | | | | | | Empfänger (unverified) |
-| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | Ablader (unverified) |
-| notify party | The party the carrier tells when goods arrive (often the buyer or its broker) | | | | | | | | | | | Meldeadresse (unverified) |
-| bill of lading (B/L) | The carrier's receipt and title document for sea freight; code BL stays | | | | | | | | | | | Konnossement (B/L) (unverified) |
-| commercial invoice | The seller's invoice for customs and payment; code CI stays | | | | | | | | | | | Handelsrechnung (unverified) |
-| packing list | Packages, contents, weights and dimensions; code PL stays | | | | | | | | | | | Packliste (unverified) |
-| letter of credit (L/C) | A bank's undertaking to pay against complying documents; code LC stays | | | | | | | | | | | Akkreditiv (L/C) (unverified) |
-| customs declaration | The export or import declaration lodged with customs (shipping bill, bill of entry, export declaration) | | | | | | | | | | | Zollanmeldung (Ausfuhr- oder Einfuhranmeldung) (unverified) |
-| Trade Declaration (HK TDEC) | Hong Kong's import/export Trade Declaration lodged with the Trade and Industry Department; keep "TDEC" | | | | | | | | | | | Handelserklärung (HK-TDEC) (unverified) |
-| proforma invoice | A quotation in invoice form sent before the sale; code PI stays | | | | | | | | | | | Proforma-Rechnung (unverified) |
-| purchase order | The buyer's order to a supplier; code PO stays | | | | | | | | | | | Bestellung (unverified) |
-| sales order | The seller's confirmed order from a customer; code SO stays | | | | | | | | | | | Verkaufsauftrag (unverified) |
-| approval | A person's decision that lets an action leave the company (send, file, pay) | | | | | | | | | | | Freigabe (unverified) |
-| workspace | One company's EximFlow account: its people, data and settings | | | | | | | | | | | Arbeitsbereich (unverified) |
-| realisation of export proceeds | Receiving the export payment into the exporter's bank within the legal period | | | | | | | | | | | Realisierung des Exporterlöses (unverified) |
-| drawback | Refund of duties paid on inputs used in exported goods | | | | | | | | | | | Zollrückvergütung (unverified) |
-| duty | Customs duty charged on imported (or exported) goods | | | | | | | | | | | Zoll (unverified) |
-| VAT / GST | Value-added tax or goods and services tax; use the local tax's own name (消費税, 부가가치세, VAT/ภาษีมูลค่าเพิ่ม, PPN, SST, ICMS/IPI, KDV, Umsatzsteuer) | | | | | | | | | | | Umsatzsteuer (USt) (unverified) |
-| HS code | Harmonized System commodity code; "HS" and the digits stay | | | | | | | | | | | HS-Code (unverified) |
-| Incoterm | The ICC trade term on a sale (FOB, CIF…); codes stay | | | | | | | | | | | Incoterm (unverified) |
-| container | A shipping container (20′, 40′, 40′HC); container numbers stay | | | | | | | | | | | Container (unverified) |
-| port of loading / discharge | Where goods are loaded on / unloaded from the vessel (POL / POD) | | | | | | | | | | | Verladehafen / Löschhafen (POL / POD) (unverified) |
-| certificate of origin | The document proving where goods were made; code CoO stays | | | | | | | | | | | Ursprungszeugnis (unverified) |
-| customs broker | The licensed party that lodges declarations for the trader (never "agent" in the UI) | | | | | | | | | | | Zollbeauftragter (unverified) |
-| freight forwarder | The party that arranges carriage for the shipper | | | | | | | | | | | Spediteur (unverified) |
-| buyer / supplier | The other side of a sale / of a purchase | | | | | | | | | | | Käufer / Lieferant (unverified) |
-| party | Any company or person EximFlow records (buyer, supplier, bank, broker…) | | | | | | | | | | | Geschäftspartner (unverified) |
-| task | A piece of work assigned to a person, with a due date | | | | | | | | | | | Aufgabe (unverified) |
-| AI | The software's assistance; never "agent" (§2) | | | | | | | | | | | KI (unverified) |
-| lot | A quantity of stock received or made together, with its own number; batch is the producer's own term | | | | | | | | | | | Los (unverified) |
-| quality control (QC) | The inspection that releases or holds a lot; code QC stays | | | | | | | | | | | Qualitätskontrolle (QK) (unverified) |
-| discrepancy | A difference the bank finds between documents and the letter of credit | | | | | | | | | | | Abweichung (unverified) |
-| bill of exchange (draft) | The payment order drawn under a letter of credit or collection; code DRAFT stays | | | | | | | | | | | Wechsel (Tratte) (unverified) |
-| forward contract | A bank deal fixing a currency rate for a future date | | | | | | | | | | | Devisentermingeschäft (unverified) |
-| bank facility | A credit limit a bank sanctions against exports (packing credit, PCFC, bill discounting) | | | | | | | | | | | Bankkreditlinie (unverified) |
-| realisation certificate | The issuer's certificate that export proceeds were realised | | | | | | | | | | | Realisierungsbescheinigung (unverified) |
-| incentive claim | A claim for an export incentive programme on a shipment | | | | | | | | | | | Förderungsantrag (unverified) |
-| time bar | The last date by which a claim may be lodged or notified | | | | | | | | | | | Ausschlussfrist (unverified) |
-| export declaration (shipping bill) | The customs filing that declares goods for export; code SB stays | | | | | | | | | | | Ausfuhranmeldung (unverified) |
+| Term (en) | Meaning in EximFlow | zh-Hant | zh-Hans | ja | ko | th | vi | id | ms | pt-BR | tr | de | it |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| shipment | One movement of goods from shipper to consignee (one booking, one or more containers) | | | | | | | | | | | Sendung (unverified) | Spedizione (unverified) |
+| consignee | The party the goods are delivered to, named on the transport document | | | | | | | | | | | Empfänger (unverified) | Destinatario (unverified) |
+| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | Ablader (unverified) | Speditore (unverified) |
+| notify party | The party the carrier tells when goods arrive (often the buyer or its broker) | | | | | | | | | | | Meldeadresse (unverified) | Notify party (unverified) |
+| bill of lading (B/L) | The carrier's receipt and title document for sea freight; code BL stays | | | | | | | | | | | Konnossement (B/L) (unverified) | Polizza di carico (B/L) (unverified) |
+| commercial invoice | The seller's invoice for customs and payment; code CI stays | | | | | | | | | | | Handelsrechnung (unverified) | Fattura commerciale (unverified) |
+| packing list | Packages, contents, weights and dimensions; code PL stays | | | | | | | | | | | Packliste (unverified) | Packing list (unverified) |
+| letter of credit (L/C) | A bank's undertaking to pay against complying documents; code LC stays | | | | | | | | | | | Akkreditiv (L/C) (unverified) | Lettera di credito (L/C) (unverified) |
+| customs declaration | The export or import declaration lodged with customs (shipping bill, bill of entry, export declaration) | | | | | | | | | | | Zollanmeldung (Ausfuhr- oder Einfuhranmeldung) (unverified) | Dichiarazione doganale (unverified) |
+| Trade Declaration (HK TDEC) | Hong Kong's import/export Trade Declaration lodged with the Trade and Industry Department; keep "TDEC" | | | | | | | | | | | Handelserklärung (HK-TDEC) (unverified) | Dichiarazione commerciale (HK-TDEC) (unverified) |
+| proforma invoice | A quotation in invoice form sent before the sale; code PI stays | | | | | | | | | | | Proforma-Rechnung (unverified) | Fattura proforma (unverified) |
+| purchase order | The buyer's order to a supplier; code PO stays | | | | | | | | | | | Bestellung (unverified) | Ordine di acquisto (unverified) |
+| sales order | The seller's confirmed order from a customer; code SO stays | | | | | | | | | | | Verkaufsauftrag (unverified) | Ordine di vendita (unverified) |
+| approval | A person's decision that lets an action leave the company (send, file, pay) | | | | | | | | | | | Freigabe (unverified) | Approvazione (unverified) |
+| workspace | One company's EximFlow account: its people, data and settings | | | | | | | | | | | Arbeitsbereich (unverified) | Spazio di lavoro (unverified) |
+| realisation of export proceeds | Receiving the export payment into the exporter's bank within the legal period | | | | | | | | | | | Realisierung des Exporterlöses (unverified) | Realizzazione dei proventi d'esportazione (unverified) |
+| drawback | Refund of duties paid on inputs used in exported goods | | | | | | | | | | | Zollrückvergütung (unverified) | Restituzione di dazi (drawback) (unverified) |
+| duty | Customs duty charged on imported (or exported) goods | | | | | | | | | | | Zoll (unverified) | Dazio (unverified) |
+| VAT / GST | Value-added tax or goods and services tax; use the local tax's own name (消費税, 부가가치세, VAT/ภาษีมูลค่าเพิ่ม, PPN, SST, ICMS/IPI, KDV, Umsatzsteuer) | | | | | | | | | | | Umsatzsteuer (USt) (unverified) | IVA (unverified) |
+| HS code | Harmonized System commodity code; "HS" and the digits stay | | | | | | | | | | | HS-Code (unverified) | Codice HS (unverified) |
+| Incoterm | The ICC trade term on a sale (FOB, CIF…); codes stay | | | | | | | | | | | Incoterm (unverified) | Incoterm (unverified) |
+| container | A shipping container (20′, 40′, 40′HC); container numbers stay | | | | | | | | | | | Container (unverified) | Container (unverified) |
+| port of loading / discharge | Where goods are loaded on / unloaded from the vessel (POL / POD) | | | | | | | | | | | Verladehafen / Löschhafen (POL / POD) (unverified) | Porto di carico / scarico (POL / POD) (unverified) |
+| certificate of origin | The document proving where goods were made; code CoO stays | | | | | | | | | | | Ursprungszeugnis (unverified) | Certificato di origine (CoO) (unverified) |
+| customs broker | The licensed party that lodges declarations for the trader (never "agent" in the UI) | | | | | | | | | | | Zollbeauftragter (unverified) | Spedizioniere doganale (unverified) |
+| freight forwarder | The party that arranges carriage for the shipper | | | | | | | | | | | Spediteur (unverified) | Spedizioniere (unverified) |
+| buyer / supplier | The other side of a sale / of a purchase | | | | | | | | | | | Käufer / Lieferant (unverified) | Acquirente / Fornitore (unverified) |
+| party | Any company or person EximFlow records (buyer, supplier, bank, broker…) | | | | | | | | | | | Geschäftspartner (unverified) | Soggetto (unverified) |
+| task | A piece of work assigned to a person, with a due date | | | | | | | | | | | Aufgabe (unverified) | Attività (unverified) |
+| AI | The software's assistance; never "agent" (§2) | | | | | | | | | | | KI (unverified) | IA (unverified) |
+| lot | A quantity of stock received or made together, with its own number; batch is the producer's own term | | | | | | | | | | | Los (unverified) | Lotto (unverified) |
+| quality control (QC) | The inspection that releases or holds a lot; code QC stays | | | | | | | | | | | Qualitätskontrolle (QK) (unverified) | Controllo qualità (QC) (unverified) |
+| discrepancy | A difference the bank finds between documents and the letter of credit | | | | | | | | | | | Abweichung (unverified) | Discrepanza (unverified) |
+| bill of exchange (draft) | The payment order drawn under a letter of credit or collection; code DRAFT stays | | | | | | | | | | | Wechsel (Tratte) (unverified) | Cambiale (tratta) (unverified) |
+| forward contract | A bank deal fixing a currency rate for a future date | | | | | | | | | | | Devisentermingeschäft (unverified) | Contratto a termine (forward) (unverified) |
+| bank facility | A credit limit a bank sanctions against exports (packing credit, PCFC, bill discounting) | | | | | | | | | | | Bankkreditlinie (unverified) | Linea di credito bancaria (unverified) |
+| realisation certificate | The issuer's certificate that export proceeds were realised | | | | | | | | | | | Realisierungsbescheinigung (unverified) | Certificato di realizzazione (unverified) |
+| incentive claim | A claim for an export incentive programme on a shipment | | | | | | | | | | | Förderungsantrag (unverified) | Richiesta di incentivo (unverified) |
+| time bar | The last date by which a claim may be lodged or notified | | | | | | | | | | | Ausschlussfrist (unverified) | Termine di decadenza (unverified) |
+| export declaration (shipping bill) | The customs filing that declares goods for export; code SB stays | | | | | | | | | | | Ausfuhranmeldung (unverified) | Dichiarazione di esportazione (SB) (unverified) |
