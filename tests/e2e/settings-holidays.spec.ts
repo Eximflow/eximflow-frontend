@@ -67,7 +67,7 @@ test.describe("E-invoicing scope (SET-03)", () => {
     await page.goto("/settings/registrations");
     const card = page.locator('[data-scheme="IN-IRN"]');
     await expect(card).toContainText("Not answered");
-    await card.getByRole("radio", { name: "In scope" }).click();
+    await card.getByRole("radio", { name: "In scope", exact: true }).click();
     await card.getByRole("textbox", { name: /In scope since/ }).fill("1 Aug 2023");
     await card.getByRole("textbox", { name: /Basis/ }).click();
     await card.getByRole("button", { name: "Save" }).click();
