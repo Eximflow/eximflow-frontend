@@ -79,6 +79,9 @@
     "/products/[id]/dg": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
     ],
+    "/products/[id]/origin/[worksheetId]": [
+      "GET /api/v1/origin-worksheets/{id} 404"
+    ],
     "/products/[id]/packing": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
     ],
@@ -255,6 +258,9 @@
     "/products/[id]/dg": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
     ],
+    "/products/[id]/origin/[worksheetId]": [
+      "GET /api/v1/origin-worksheets/{id} 404"
+    ],
     "/products/[id]/packing": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
     ],
@@ -340,5 +346,6 @@
   },
   "_invite_preview": "/invite/[token] (demo_owner, demo_viewer): the http smoke opens /invite/inv-demo-token, a demo token with no invitation on the backend, so preview_invitation answers 404 invitation_not_found and the screen shows its not-found state; expected since FE #10.",
   "_api_keys_viewer": "/settings/api-keys (demo_viewer): the backend requires integrations:manage to read API keys (api_keys.py READ = manager), so a viewer opening the URL directly gets 403 and the screen shows its no-access state; expected since FE #165 (the section is hidden from viewers).",
-  "_seed_346": "/purchasing/orders/[id]/preview (demo_owner, demo_viewer) and /price-lists/[id] (demo_viewer): the backend seed modules (#776, #777) gave these routes samples for the first time and they fail; tracked in FE #346, remove these entries with its fix."
+  "_seed_346": "/purchasing/orders/[id]/preview (demo_owner, demo_viewer) and /price-lists/[id] (demo_viewer): the backend seed modules (#776, #777) gave these routes samples for the first time and they fail; tracked in FE #346, remove these entries with its fix.",
+  "_origin_worksheets": "/products/[id]/origin/[worksheetId] (demo_owner, demo_viewer): new in FE #43; the demo seed has no origin worksheets, so the smoke opens a sample id and get_origin_worksheet answers a handled 404."
 }
