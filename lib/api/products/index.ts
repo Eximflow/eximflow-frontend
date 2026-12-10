@@ -20,6 +20,7 @@ export type * from "./types";
 export type * from "./api";
 export * from "./logic";
 export * from "./specs";
+export * from "./bom";
 export { httpProductsApi } from "./http";
 export { mockProductsApi, resetProductsMock, registerProductDependents, registerPackingUsers, mockProduct, mockProducts, mockPacking, mockPackingsOf, mockConverter } from "./mock";
 export { setMockPermissions } from "./mock-kit";
@@ -49,6 +50,8 @@ export const productKeys = {
   specLines: (id: string) => ["products", "specs", id, "lines"] as const,
   specList: (id: string, includeArchived = false) => ["products", "specs", id, { includeArchived }] as const,
   suppliers: (id: string) => ["products", "suppliers", id] as const,
+  bom: (id: string) => opKey("get_bom", { path: { product_id: id } }),
+  bomRevisions: (id: string) => opKey("list_bom_revisions", { path: { product_id: id } }),
   supplierList: (id: string, includeArchived = false) => ["products", "suppliers", id, { includeArchived }] as const,
 };
 

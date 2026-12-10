@@ -9,6 +9,7 @@ import { registerReferenceStandins } from "./reference";
 import { registerProductFileSeeds } from "./file-seeds";
 import type { DGInfoRead, ProductBoard, ProductPage } from "./types";
 import { mockError } from "@/lib/api/core/mock";
+import { notFoundBom } from "./mock-bom";
 
 let done = false;
 
@@ -50,4 +51,9 @@ export function registerProductMockOps(): void {
   defineMockOp("update_product_supplier", ({ path, body, ifMatch }) => m.updateSupplier(path!.product_id, path!.product_supplier_id, body!, versionFrom(ifMatch)));
   defineMockOp("delete_product_supplier", async ({ path, ifMatch }) => void (await m.removeSupplier(path!.product_id, path!.product_supplier_id, versionFrom(ifMatch))));
   defineMockOp("get_product_price_history", ({ path, query }) => m.priceHistory(path!.product_id, query ?? {}));
+  // Bill of materials (backend #644): the ETag is the active revision.
+  defineMockOp("get_bom", async ({ path }) => (await m.bom(path!.product_id)) ?? notFoundBom());
+  defineMockOp("put_bom", ({ path, body, ifMatch }) => m.saveBom(path!.product_id, body!, ifMatch ? versionFrom(ifMatch) : null));
+  defineMockOp("delete_bom", async ({ path, ifMatch }) => void (await m.retireBom(path!.product_id, versionFrom(ifMatch))));
+  defineMockOp("list_bom_revisions", ({ path }) => m.bomRevisions(path!.product_id));
 }
