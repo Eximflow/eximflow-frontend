@@ -62,6 +62,13 @@ describe("navigation model", () => {
     expect(permissionForPath("/settings/profile")).toBeUndefined();
   });
 
+  it("gates Bank accounts on finance:write, like the backend", () => {
+    expect(permissionForPath("/settings/bank-accounts")).toBe("finance:write");
+    const ids = (perms: string[]) => visibleNav({ can: (p) => !p || perms.includes(p), aiEnabled: false }).flatMap((g) => g.items).map((i) => i.id);
+    expect(ids(["finance:write"])).toContain("bankAccounts");
+    expect(ids(["settings:manage", "finance:read"])).not.toContain("bankAccounts");
+  });
+
   it("phone tabs are Home, Tasks, Shipments, Inbox", () => {
     expect(MOBILE_TABS.map((t) => t.href)).toEqual(["/", "/tasks", "/shipments", "/inbox"]);
   });

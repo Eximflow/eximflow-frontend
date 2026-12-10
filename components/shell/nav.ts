@@ -141,7 +141,7 @@ export const NAV: NavGroup[] = [
       { id: "profile", href: "/settings/profile", icon: "user", screens: ["SH-07"] },
       { id: "company", href: "/settings/company", icon: "building", permission: "settings:manage", screens: ["SET-02"] },
       { id: "registrations", href: "/settings/registrations", icon: "licence", permission: "settings:manage", screens: ["SET-03"] },
-      { id: "bankAccounts", href: "/settings/bank-accounts", icon: "bank", permission: "settings:manage", screens: ["SET-04"] },
+      { id: "bankAccounts", href: "/settings/bank-accounts", icon: "bank", permission: "finance:write", screens: ["SET-04"] },
       { id: "locations", href: "/settings/locations", icon: "building", permission: "settings:manage", screens: ["SET-05"] },
       { id: "users", href: "/settings/users", icon: "parties", permission: "members:manage", screens: ["SET-06"] },
       { id: "outsidePeople", href: "/settings/outside-people", icon: "parties", permission: "members:manage", screens: ["SET-06b"] },
