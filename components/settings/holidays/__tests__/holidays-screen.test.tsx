@@ -116,8 +116,8 @@ describe("SET-21 business days and holidays (#35)", () => {
     await user.type(days, "3");
     await user.click(calc.getByRole("button", { name: "Calculate" }));
     const result = await screen.findByTestId("business-days-result");
-    // The weekday separator differs between ICU versions ("Wed, 25 Mar" / "Wed 25 Mar").
-    expect(result.textContent).toMatch(/^3 business days after 20 Mar 2026 is Wed,? 25 Mar 2026$/);
+    // The weekday separator differs between ICU versions ("Wed, 25 Mar, 2026" / "Wed 25 Mar 2026").
+    expect(result.textContent).toMatch(/^3 business days after 20 Mar 2026 is Wed,? 25 Mar,? 2026$/);
   });
 
   it("ac5_viewer_sees_holidays_read_only", async () => {
