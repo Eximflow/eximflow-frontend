@@ -1975,7 +1975,8 @@
     "errors": {
       "dayRequired": "Choisissez une date.",
       "dayYear": "Choisissez une date en {year}.",
-      "reasonRequired": "Indiquez un motif : il est conservé dans le journal d'audit."
+      "reasonRequired": "Indiquez un motif : il est conservé dans le journal d'audit.",
+      "exists": "Votre espace de travail a déjà une modification pour ce jour. Annulez-la d'abord."
     },
     "calc": {
       "title": "Jours ouvrés à partir d'une date",
@@ -1986,7 +1987,8 @@
       "result": "{days, plural, one {# jour ouvré} other {# jours ouvrés}} après le {from} : {date}",
       "weekendsOnly": "Pas de calendrier de jours fériés pour ce pays : seuls les samedis et dimanches ont été sautés.",
       "failed": "Nous n'avons pas pu calculer. Réessayez."
-    }
+    },
+    "reasonLine": "Motif : {reason}"
   },
   "eInvoicing": {
     "title": "Facturation électronique",
@@ -2013,6 +2015,7 @@
     "basisHint": "Pourquoi il s'applique, par exemple un chiffre d'affaires supérieur au seuil.",
     "basisLine": "Fondement : {basis}",
     "save": "Enregistrer",
-    "saved": "{name} enregistré"
+    "saved": "{name} enregistré",
+    "sinceRequired": "Indiquez la date à partir de laquelle cette entité entre dans le champ."
   }
 }

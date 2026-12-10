@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { callOp, setApiMode } from "@/lib/api/core";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { fails } from "@/lib/api/setup/__tests__/helpers";
+import { problemCode } from "@/lib/api/core/errors";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { ENTITY_HK, ENTITY_IN } from "@/lib/api/entities/fixtures";
 import { scopeBody, scopeState, scopeTone, sortedPhases } from "../logic";
@@ -52,12 +53,18 @@ describe("e-invoicing mock adapter", () => {
     expect(first).toMatchObject({ in_scope: true, since: "2023-08-01", basis: "Turnover", version: 1 });
     expect((await fails(callOp("put_entity_e_invoicing", { path: { entity_id: ENTITY_IN, scheme_code: "IN-IRN" }, body: { in_scope: false } }))).problem.status).toBe(428);
     expect((await fails(callOp("put_entity_e_invoicing", { path: { entity_id: ENTITY_IN, scheme_code: "IN-IRN" }, body: { in_scope: false }, ifMatch: 'W/"7"' }))).problem.status).toBe(412);
-    const next = await callOp("put_entity_e_invoicing", { path: { entity_id: ENTITY_IN, scheme_code: "IN-IRN" }, body: { in_scope: false, since: "2023-08-01" }, ifMatch: 'W/"1"' });
+    const next = await callOp("put_entity_e_invoicing", { path: { entity_id: ENTITY_IN, scheme_code: "IN-IRN" }, body: { in_scope: false }, ifMatch: 'W/"1"' });
     expect(next).toMatchObject({ in_scope: false, since: null, version: 2 });
   });
 
-  it("refuses writes without settings:manage and unknown schemes", async () => {
-    expect((await fails(callOp("put_entity_e_invoicing", { path: { entity_id: ENTITY_IN, scheme_code: "NOPE" }, body: { in_scope: true } }))).problem.status).toBe(404);
+  it("refuses in scope without a date (422 e_invoice_since_required)", async () => {
+    const err = await fails(callOp("put_entity_e_invoicing", { path: { entity_id: ENTITY_IN, scheme_code: "IN-IRN" }, body: { in_scope: true } }));
+    expect(err.problem.status).toBe(422);
+    expect(problemCode(err.problem) ?? JSON.stringify(err.problem)).toContain("e_invoice_since_required");
+  });
+
+  it("refuses writes without settings:manage and unknown schemes (422 e_invoice_scheme_unknown)", async () => {
+    expect((await fails(callOp("put_entity_e_invoicing", { path: { entity_id: ENTITY_IN, scheme_code: "NOPE" }, body: { in_scope: true } }))).problem.status).toBe(422);
     setCurrentDemo("demo_viewer");
     expect((await fails(callOp("put_entity_e_invoicing", { path: { entity_id: ENTITY_IN, scheme_code: "IN-IRN" }, body: { in_scope: true } }))).problem.status).toBe(403);
     expect((await callOp("list_entity_e_invoicing", { path: { entity_id: ENTITY_IN } })).items).toHaveLength(2);

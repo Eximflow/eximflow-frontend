@@ -60,6 +60,20 @@ describe("SET-03 e-invoicing scope (#35)", () => {
     expect(row).toMatchObject({ in_scope: true, since: "2023-08-01", basis: "Turnover above 5 crore", version: 1 });
   });
 
+  it("ac1_in_scope_without_a_date_is_blocked_with_a_required_message", async () => {
+    const user = userEvent.setup();
+    renderSection();
+    const card = within(await schemeCard("India GST e-invoice (IRN)"));
+    await user.click(card.getByRole("radio", { name: "In scope" }));
+    await user.click(card.getByRole("button", { name: "Save" }));
+    expect(await card.findByText("Enter the date this entity came into scope.")).toBeTruthy();
+    expect(eInvoiceTable.find(`${ENTITY_IN}:IN-IRN`).version).toBeNull();
+    await user.type(card.getByRole("textbox", { name: /In scope since/ }), "1 Aug 2023");
+    await user.tab();
+    await user.click(card.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(eInvoiceTable.find(`${ENTITY_IN}:IN-IRN`)).toMatchObject({ in_scope: true, since: "2023-08-01" }));
+  });
+
   it("ac1_not_in_scope_saves_with_if_match_after_an_earlier_answer", async () => {
     const user = userEvent.setup();
     renderSection();

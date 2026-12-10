@@ -1975,7 +1975,8 @@
     "errors": {
       "dayRequired": "Scelga una data.",
       "dayYear": "Scelga una data del {year}.",
-      "reasonRequired": "Indichi un motivo: resta nel registro di audit."
+      "reasonRequired": "Indichi un motivo: resta nel registro di audit.",
+      "exists": "Il Suo spazio di lavoro ha già una modifica per questo giorno. La annulli prima."
     },
     "calc": {
       "title": "Giorni lavorativi da una data",
@@ -1986,7 +1987,8 @@
       "result": "{days, plural, one {# giorno lavorativo} other {# giorni lavorativi}} dopo il {from}: {date}",
       "weekendsOnly": "Per questo paese non c'è un calendario dei festivi, quindi sono stati saltati solo sabati e domeniche.",
       "failed": "Non siamo riusciti a calcolarlo. Riprovi."
-    }
+    },
+    "reasonLine": "Motivo: {reason}"
   },
   "eInvoicing": {
     "title": "Fatturazione elettronica",
@@ -2013,6 +2015,7 @@
     "basisHint": "Perché si applica, ad esempio un fatturato oltre la soglia.",
     "basisLine": "Fondamento: {basis}",
     "save": "Salva",
-    "saved": "{name} salvato"
+    "saved": "{name} salvato",
+    "sinceRequired": "Indichi da quando questa entità rientra nell'ambito."
   }
 }

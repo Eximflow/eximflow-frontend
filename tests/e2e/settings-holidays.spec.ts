@@ -32,7 +32,8 @@ test.describe("Business days and holidays (SET-21)", () => {
     const dialog = page.getByRole("dialog", { name: "Add a holiday" });
     await dialog.getByRole("button", { name: "Add holiday" }).click();
     await expect(dialog.getByText("Enter a reason: it is kept in the audit log.")).toBeVisible();
-    const year = new Date().getFullYear();
+    // The year the page shows, not the runner's clock.
+    const year = (await page.getByRole("combobox", { name: "Year" }).innerText()).trim();
     await dialog.getByRole("textbox", { name: /Date/ }).fill(`10 Mar ${year}`);
     await dialog.getByRole("textbox", { name: /Name and reason/ }).fill("Eid al-Fitr (announced)");
     await dialog.getByRole("button", { name: "Add holiday" }).click();

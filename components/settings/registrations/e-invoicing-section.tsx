@@ -101,7 +101,10 @@ function Scheme({ entityId, scheme, canEdit }: { entityId: string; scheme: EInvo
   const [since, setSince] = useState<string | null>(scheme.since);
   const [basis, setBasis] = useState(scheme.basis ?? "");
   const dirty = state !== saved || (state === "in" && since !== scheme.since) || basis.trim() !== (scheme.basis ?? "");
+  const [tried, setTried] = useState(false);
   const canSave = canEdit && state !== "unanswered" && dirty;
+  // The API refuses "in scope" without a date (422 e_invoice_since_required).
+  const sinceMissing = state === "in" && !since;
   const phases = sortedPhases(scheme.phases);
 
   return (
@@ -131,6 +134,10 @@ function Scheme({ entityId, scheme, canEdit }: { entityId: string; scheme: EInvo
           onSubmit={(e) => {
             e.preventDefault();
             if (!canSave) return;
+            if (sinceMissing) {
+              setTried(true);
+              return;
+            }
             void run(
               () =>
                 save.mutateAsync({
@@ -153,7 +160,7 @@ function Scheme({ entityId, scheme, canEdit }: { entityId: string; scheme: EInvo
               { value: "unanswered", label: t("eInvoicing.state.unanswered"), disabled: true },
             ]}
           />
-          {state === "in" && <DateInput label={t("eInvoicing.since")} value={since} onChange={setSince} className="max-w-[260px]" />}
+          {state === "in" && <DateInput label={t("eInvoicing.since")} value={since} onChange={(v) => setSince(v)} required error={tried && sinceMissing ? t("eInvoicing.sinceRequired") : undefined} className="max-w-[260px]" />}
           {state !== "unanswered" && <Textarea label={t("eInvoicing.basis")} hint={t("eInvoicing.basisHint")} optional value={basis} onChange={setBasis} rows={2} maxLength={500} />}
           <div>
             <Button type="submit" variant="primary" size="sm" disabled={!canSave} loading={save.isPending}>

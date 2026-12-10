@@ -8,6 +8,9 @@ import { usePackList } from "@/lib/api/country-packs/hooks";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
 import { useAddHolidayOverride, useArchiveHolidayOverride, useBusinessDays, useHolidays } from "@/lib/api/holidays/hooks";
 import { holidayRows, reasonFor, validateOverride, yearOfDay, yearOptions, type HolidayRow } from "@/lib/api/holidays/logic";
+import { ApiError, problemCode } from "@/lib/api/core/errors";
+import { useErrorText } from "@/lib/i18n/errors";
+import { useToast } from "@/components/ui/toast";
 import { dayKey, formatDay } from "@/lib/dates";
 import { Button, Callout, ConfirmDialog, DateInput, Dialog, NumberInput, Select, TextInput } from "@/components/ui";
 import { countryName } from "@/components/ui/display";
@@ -55,7 +58,7 @@ export function HolidaysScreen() {
         ) : null
       }
     >
-      {!canEdit && <ReadOnlyNote>{t("holidays.readOnly")}</ReadOnlyNote>}
+      {!canEdit && has("trade:read") && <ReadOnlyNote>{t("holidays.readOnly")}</ReadOnlyNote>}
       <div className="flex flex-wrap items-end gap-3">
         <Select
           label={t("holidays.country")}
@@ -133,7 +136,10 @@ function HolidayLine({ row, reason, canEdit, onRemove, onUndo }: { row: HolidayR
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5 touch:min-h-11" data-day={row.day} data-source={row.source}>
       <span className="tabular w-[132px] shrink-0 text-[13px] text-ink-3">{day}</span>
-      <span className={removed ? "min-w-0 flex-1 truncate text-[13.5px] text-ink-4 line-through" : "min-w-0 flex-1 truncate text-[13.5px] font-medium text-ink"}>{removed ? reason ?? row.name : row.name}</span>
+      <span className="min-w-0 flex-1">
+        <span className={removed ? "block truncate text-[13.5px] text-ink-4 line-through" : "block truncate text-[13.5px] font-medium text-ink"}>{row.name}</span>
+        {removed && reason && <span className="block truncate text-[12.5px] text-ink-4">{t("holidays.reasonLine", { reason })}</span>}
+      </span>
       <StatusLabel tone={removed ? "warn" : row.source === "workspace" ? "info" : "neutral"}>{removed ? t("holidays.source.removed") : row.source === "workspace" ? t("holidays.source.workspace") : t("holidays.source.library")}</StatusLabel>
       {canEdit &&
         (row.source === "library" && !removed ? (
@@ -159,12 +165,16 @@ function OverrideDialog({ open, onClose, country, year, kind, holiday }: { open:
   const [day, setDay] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const [shown, setShown] = useState(false);
+  const [exists, setExists] = useState(false);
+  const toast = useToast();
+  const errorText = useErrorText();
   const fixedDay = kind === "remove" ? (holiday?.day ?? null) : day;
   const errors = validateOverride({ day: fixedDay, reason }, year);
   const reset = () => {
     setDay(null);
     setReason("");
     setShown(false);
+    setExists(false);
   };
   const close = () => {
     reset();
@@ -173,10 +183,17 @@ function OverrideDialog({ open, onClose, country, year, kind, holiday }: { open:
   const submit = async () => {
     setShown(true);
     if (Object.keys(errors).length) return;
-    const done = await run(() => add.mutateAsync({ body: { country, day: fixedDay!, kind, reason: reason.trim() } }), {
-      success: kind === "add" ? t("holidays.added", { day: formatDay(fixedDay!, DATE_Y) }) : t("holidays.removed", { name: holiday?.name ?? "" }),
-    });
-    if (done) close();
+    setExists(false);
+    try {
+      await run(() => add.mutateAsync({ body: { country, day: fixedDay!, kind, reason: reason.trim() } }), {
+        success: kind === "add" ? t("holidays.added", { day: formatDay(fixedDay!, DATE_Y) }) : t("holidays.removed", { name: holiday?.name ?? "" }),
+        rethrow: true,
+      });
+      close();
+    } catch (err) {
+      if (err instanceof ApiError && problemCode(err.problem) === "holiday_override_exists") setExists(true);
+      else toast(errorText(err), { tone: "block" });
+    }
   };
   return (
     <Dialog
@@ -203,7 +220,7 @@ function OverrideDialog({ open, onClose, country, year, kind, holiday }: { open:
           void submit();
         }}
       >
-        {kind === "add" && <DateInput label={t("holidays.dialog.day")} required value={day} onChange={setDay} error={shown && errors.day ? t(`holidays.errors.${errors.day}`, { year }) : undefined} />}
+        {kind === "add" && <DateInput label={t("holidays.dialog.day")} required value={day} onChange={setDay} error={shown && errors.day ? t(`holidays.errors.${errors.day}`, { year }) : exists ? t("holidays.errors.exists") : undefined} />}
         <TextInput
           label={kind === "add" ? t("holidays.dialog.nameReason") : t("holidays.dialog.reason")}
           hint={kind === "add" ? t("holidays.dialog.nameReasonHint") : t("holidays.dialog.reasonHint")}
@@ -211,7 +228,7 @@ function OverrideDialog({ open, onClose, country, year, kind, holiday }: { open:
           value={reason}
           onChange={setReason}
           maxLength={200}
-          error={shown && errors.reason ? t(`holidays.errors.${errors.reason}`) : undefined}
+          error={shown && errors.reason ? t(`holidays.errors.${errors.reason}`) : kind === "remove" && exists ? t("holidays.errors.exists") : undefined}
         />
       </form>
     </Dialog>
@@ -225,7 +242,7 @@ function Calculator({ country, today }: { country: string; today: string }) {
   const [days, setDays] = useState("5");
   const [asked, setAsked] = useState<{ country: string; from: string; days: number } | null>(null);
   const result = useBusinessDays(asked && asked.country === country ? asked : null);
-  const valid = !!from && /^\d+$/.test(days) && Number(days) <= 3650;
+  const valid = !!from && /^\d+$/.test(days) && Number(days) <= 3660;
   return (
     <Panel>
       <PanelHead title={t("holidays.calc.title")} meta={t("holidays.calc.intro", { country: countryName(country) })} />
@@ -238,7 +255,7 @@ function Calculator({ country, today }: { country: string; today: string }) {
       >
         <div className="flex flex-wrap items-end gap-3">
           <DateInput label={t("holidays.calc.from")} value={from} onChange={setFrom} className="min-w-[200px]" />
-          <NumberInput label={t("holidays.calc.days")} value={days} onChange={setDays} min="0" max="3650" scale={0} className="w-[120px]" />
+          <NumberInput label={t("holidays.calc.days")} value={days} onChange={setDays} min="0" max="3660" scale={0} className="w-[120px]" />
           <Button type="submit" variant="secondary" disabled={!valid} loading={result.isFetching}>
             {t("holidays.calc.go")}
           </Button>

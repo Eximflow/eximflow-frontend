@@ -1975,7 +1975,8 @@
     "errors": {
       "dayRequired": "Choose a date.",
       "dayYear": "Choose a date in {year}.",
-      "reasonRequired": "Enter a reason: it is kept in the audit log."
+      "reasonRequired": "Enter a reason: it is kept in the audit log.",
+      "exists": "Your workspace already has a change for this day. Undo it first."
     },
     "calc": {
       "title": "Business days from a date",
@@ -1986,7 +1987,8 @@
       "result": "{days, plural, one {# business day} other {# business days}} after {from} is {date}",
       "weekendsOnly": "No holiday calendar for this country, so only Saturdays and Sundays were skipped.",
       "failed": "We could not work that out. Try again."
-    }
+    },
+    "reasonLine": "Reason: {reason}"
   },
   "eInvoicing": {
     "title": "E-invoicing",
@@ -2013,6 +2015,7 @@
     "basisHint": "Why it applies, for example turnover above the threshold.",
     "basisLine": "Basis: {basis}",
     "save": "Save",
-    "saved": "{name} saved"
+    "saved": "{name} saved",
+    "sinceRequired": "Enter the date this entity came into scope."
   }
 }

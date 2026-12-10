@@ -1975,7 +1975,8 @@
     "errors": {
       "dayRequired": "Wählen Sie ein Datum.",
       "dayYear": "Wählen Sie ein Datum in {year}.",
-      "reasonRequired": "Geben Sie einen Grund an: Er steht im Prüfprotokoll."
+      "reasonRequired": "Geben Sie einen Grund an: Er steht im Prüfprotokoll.",
+      "exists": "Ihr Arbeitsbereich hat für diesen Tag bereits eine Änderung. Machen Sie sie zuerst rückgängig."
     },
     "calc": {
       "title": "Werktage ab einem Datum",
@@ -1986,7 +1987,8 @@
       "result": "{days, plural, one {# Werktag} other {# Werktage}} nach dem {from} ist {date}",
       "weekendsOnly": "Für dieses Land gibt es keinen Feiertagskalender, daher wurden nur Samstage und Sonntage übersprungen.",
       "failed": "Das konnten wir nicht berechnen. Versuchen Sie es erneut."
-    }
+    },
+    "reasonLine": "Grund: {reason}"
   },
   "eInvoicing": {
     "title": "E-Rechnung",
@@ -2013,6 +2015,7 @@
     "basisHint": "Warum es gilt, zum Beispiel Umsatz über der Schwelle.",
     "basisLine": "Begründung: {basis}",
     "save": "Speichern",
-    "saved": "{name} gespeichert"
+    "saved": "{name} gespeichert",
+    "sinceRequired": "Geben Sie an, seit wann diese Einheit betroffen ist."
   }
 }

@@ -80,14 +80,31 @@ describe("SET-21 business days and holidays (#35)", () => {
     expect(await dialog.findByText("Enter a reason: it is kept in the audit log.")).toBeTruthy();
     await user.type(dialog.getByRole("textbox", { name: /Reason/ }), "Port works this day");
     await user.click(dialog.getByRole("button", { name: "Remove from calendar" }));
-    const removedRow = (await screen.findByText("Port works this day")).closest("li") as HTMLElement;
+    // The removed holiday stays listed under its library name, with the reason.
+    const removedRow = (await screen.findByText("Reason: Port works this day")).closest("li") as HTMLElement;
+    expect(within(removedRow).getByText("Independence Day")).toBeTruthy();
     expect(within(removedRow).getByText("Removed by your workspace")).toBeTruthy();
-    expect(screen.queryByText("Independence Day")).toBeNull();
 
     await user.click(within(removedRow).getByRole("button", { name: /Restore/ }));
     await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Restore holiday" }));
-    expect(await screen.findByText("Independence Day")).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText("Removed by your workspace")).toBeNull());
+    expect(screen.getByText("Independence Day")).toBeTruthy();
     expect(holidayOverridesTable.all().every((o) => o.archived_at)).toBe(true);
+  });
+
+  it("ac3_a_second_change_for_the_same_day_says_so", async () => {
+    const user = userEvent.setup();
+    holidayOverridesTable.append({ id: "22222222-2222-4222-8222-222222222222", country: "IN", subdivision: null, day: `${YEAR}-03-10`, kind: "add", reason: "Eid", archived_at: null, created_at: new Date().toISOString() });
+    renderScreen();
+    await list();
+    await user.click(screen.getByRole("button", { name: "Add a holiday" }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await user.type(dialog.getByRole("textbox", { name: /Date/ }), `10 Mar ${YEAR}`);
+    await user.tab();
+    await user.type(dialog.getByRole("textbox", { name: /Name and reason/ }), "Again");
+    await user.click(dialog.getByRole("button", { name: "Add holiday" }));
+    expect(await dialog.findByText("Your workspace already has a change for this day. Undo it first.")).toBeTruthy();
+    expect(holidayOverridesTable.all()).toHaveLength(1);
   });
 
   it("ac3_undoing_an_added_holiday_archives_it", async () => {

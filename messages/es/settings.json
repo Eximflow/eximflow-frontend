@@ -1975,7 +1975,8 @@
     "errors": {
       "dayRequired": "Elija una fecha.",
       "dayYear": "Elija una fecha de {year}.",
-      "reasonRequired": "Indique un motivo: queda en el registro de auditoría."
+      "reasonRequired": "Indique un motivo: queda en el registro de auditoría.",
+      "exists": "Su espacio de trabajo ya tiene un cambio para este día. Deshágalo primero."
     },
     "calc": {
       "title": "Días hábiles desde una fecha",
@@ -1986,7 +1987,8 @@
       "result": "{days, plural, one {# día hábil} other {# días hábiles}} después del {from}: {date}",
       "weekendsOnly": "No hay calendario de festivos para este país, así que solo se saltaron sábados y domingos.",
       "failed": "No pudimos calcularlo. Inténtelo de nuevo."
-    }
+    },
+    "reasonLine": "Motivo: {reason}"
   },
   "eInvoicing": {
     "title": "Facturación electrónica",
@@ -2013,6 +2015,7 @@
     "basisHint": "Por qué se aplica, por ejemplo una facturación superior al umbral.",
     "basisLine": "Fundamento: {basis}",
     "save": "Guardar",
-    "saved": "{name} guardado"
+    "saved": "{name} guardado",
+    "sinceRequired": "Indique la fecha desde la que esta entidad entra en el ámbito."
   }
 }

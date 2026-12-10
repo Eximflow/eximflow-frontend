@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { callOp, setApiMode } from "@/lib/api/core";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { fails } from "@/lib/api/setup/__tests__/helpers";
+import { problemCode } from "@/lib/api/core/errors";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { holidayRows, reasonFor, validateOverride, yearOptions } from "../logic";
 import "../mock";
@@ -54,7 +55,9 @@ describe("holidays mock adapter", () => {
     const eid = await callOp("add_calendar_holiday_override", { body: { country: "ae", day: "2027-03-10", kind: "add", reason: "Eid al-Fitr (announced)" } });
     const gone = await callOp("add_calendar_holiday_override", { body: { country: "AE", day: "2027-12-03", kind: "remove", reason: "Port works" } });
     const after = await callOp("list_calendar_holidays", { query: { country: "AE", year: 2027 } });
-    expect(after.items.map((h) => `${h.day}:${h.source}`)).toEqual(["2027-01-01:library", "2027-03-10:workspace", "2027-12-02:library"]);
+    // A removed library holiday stays listed with its library name, source workspace, kind remove and the override id.
+    expect(after.items.map((h) => `${h.day}:${h.source}:${h.kind}`)).toEqual(["2027-01-01:library:null", "2027-03-10:workspace:add", "2027-12-02:library:null", "2027-12-03:workspace:remove"]);
+    expect(after.items.find((h) => h.kind === "remove")).toMatchObject({ name: "National Day holiday", override_id: gone.id });
     expect(after.overrides.map((o) => o.kind).sort()).toEqual(["add", "remove"]);
     // The addition belongs to its year only.
     expect((await callOp("list_calendar_holidays", { query: { country: "AE", year: 2028 } })).overrides).toEqual([]);
@@ -62,7 +65,16 @@ describe("holidays mock adapter", () => {
     await callOp("archive_calendar_holiday_override", { path: { override_id: eid.id } });
     await callOp("archive_calendar_holiday_override", { path: { override_id: gone.id } });
     expect((await callOp("list_calendar_holidays", { query: { country: "AE", year: 2027 } })).items).toHaveLength(3);
-    expect((await fails(callOp("archive_calendar_holiday_override", { path: { override_id: eid.id } }))).problem.status).toBe(409);
+    expect((await fails(callOp("archive_calendar_holiday_override", { path: { override_id: eid.id } }))).problem.status).toBe(404);
+  });
+
+  it("allows one live change per country, subdivision and day, whatever the kind", async () => {
+    await callOp("add_calendar_holiday_override", { body: { country: "AE", day: "2027-03-10", kind: "add", reason: "Eid" } });
+    const err = await fails(callOp("add_calendar_holiday_override", { body: { country: "AE", day: "2027-03-10", kind: "remove", reason: "Works" } }));
+    expect(err.problem.status).toBe(409);
+    expect(problemCode(err.problem)).toBe("holiday_override_exists");
+    // Another subdivision is another key.
+    await callOp("add_calendar_holiday_override", { body: { country: "AE", subdivision: "DU", day: "2027-03-10", kind: "add", reason: "Eid" } });
   });
 
   it("requires a reason and settings:manage for a write", async () => {
@@ -80,6 +92,8 @@ describe("holidays mock adapter", () => {
     expect((await callOp("calendar_business_days", { query: { country: "IN", from: "2026-12-24", days: 1 } })).date).toBe("2026-12-25");
     expect(await callOp("calendar_business_days", { query: { country: "BR", from: "2026-03-20", days: 3 } })).toEqual({ date: "2026-03-25", calendar_known: false });
     expect((await callOp("calendar_business_days", { query: { country: "IN", from: "2026-03-20", days: 0 } })).date).toBe("2026-03-20");
+    // 0 days from a weekend rolls forward to the next business day (Sat 21 Mar 2026 -> Mon 23 Mar).
+    expect((await callOp("calendar_business_days", { query: { country: "IN", from: "2026-03-21", days: 0 } })).date).toBe("2026-03-23");
   });
 });
 
