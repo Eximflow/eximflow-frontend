@@ -29,9 +29,9 @@ import {
   IconPlus,
 } from "@/components/ui/icons";
 import { DependentsList, ErrorPanel } from "@/components/patterns";
-import { ApiError } from "@/lib/api/core/errors";
-import { useErrorText } from "@/lib/i18n/errors";
-import type { Dashboard, DashboardWidget } from "@/lib/api/reports";
+import { ApiError, isConflictError } from "@/lib/api/core/errors";
+import { usePermission } from "@/lib/permissions";
+import { reportsApi, type Dashboard, type DashboardWidget } from "@/lib/api/reports";
 import {
   reportsKeys,
   useArchiveDashboard,
@@ -46,6 +46,8 @@ import {
   BoardSkeleton,
   DashboardBoard,
   DashboardNameDialog,
+  invalidWidgetIndex,
+  useDashboardErrorText,
 } from "./dashboard";
 import { ScheduleDialog } from "./schedule-dialog";
 
@@ -63,13 +65,17 @@ export function DashboardSkeleton() {
   );
 }
 
+function d_canRestore(d: Dashboard | undefined, manage: boolean): boolean {
+  return !!d && (d.scope !== "team" || manage);
+}
+
 export function canEditDashboard(
   d: Dashboard,
   ws: { userId: string | null; permissions: readonly string[] },
 ): boolean {
   if (d.archived_at) return false;
   return d.scope === "team"
-    ? ws.permissions.includes("tenant:manage")
+    ? ws.permissions.includes("settings:manage")
     : d.owner_user_id === ws.userId || !d.owner_user_id;
 }
 
@@ -79,7 +85,7 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
   const ws = useReportWorkspace();
   const router = useRouter();
   const toast = useToast();
-  const errorText = useErrorText();
+  const errorText = useDashboardErrorText();
   const update = useUpdateDashboard();
   const archive = useArchiveDashboard();
   const restore = useRestoreDashboard();
@@ -91,8 +97,10 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
   const [archiving, setArchiving] = useState(false);
   const [blocked, setBlocked] = useState<ApiError | null>(null);
   const [scheduling, setScheduling] = useState(false);
+  const [invalid, setInvalid] = useState<{ id: string | null; index: number; count: number } | null>(null);
+  const [stale, setStale] = useState(false);
   const canEdit = !!dashboard && canEditDashboard(dashboard, ws);
-  const manage = ws.permissions.includes("tenant:manage");
+  const manage = usePermission("settings:manage");
 
   // Edits in quick succession (two moves in a row) run one after another, each with the version the previous
   // one returned, so they never trip over their own If-Match.
@@ -105,9 +113,15 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
     queue.current = queue.current.then(() => {
       const latest =
         qc.getQueryData<Dashboard>(reportsKeys.dashboard(id)) ?? dashboard;
+      setInvalid(null);
       return update
         .mutateAsync({ dashboard: latest, body: { widgets } })
-        .catch((e) => toast(errorText(e), { tone: "block" }));
+        .catch((e) => {
+          if (isConflictError(e) || (e instanceof ApiError && e.kind === "precondition_failed")) return setStale(true);
+          const bad = invalidWidgetIndex(e);
+          if (bad !== null) setInvalid({ id: (widgets[bad] as { id?: string } | undefined)?.id ?? null, index: bad, count: widgets.length });
+          toast(errorText(e), { tone: "block" });
+        });
     });
   };
 
@@ -250,7 +264,11 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
               setArchiving(false);
               toast(tl("dashboard.archived"), {
                 tone: "ok",
-                undo: () => restore.mutate(dashboard.id),
+                undo: () =>
+                  void reportsApi
+                    .getDashboard(dashboard.id)
+                    .then((d) => restore.mutateAsync(d))
+                    .catch((e) => toast(errorText(e), { tone: "block" })),
               });
               router.push("/dashboards");
             },
@@ -286,6 +304,27 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
           </div>
         )}
       </Dialog>
+      <Dialog
+        open={stale}
+        onClose={() => setStale(false)}
+        size="sm"
+        title={tl("dashboard.staleTitle")}
+        footer={
+          <Button
+            variant="primary"
+            onClick={() => {
+              setStale(false);
+              void qc.invalidateQueries({ queryKey: ["dashboards"] });
+            }}
+          >
+            {tl("dashboard.reload")}
+          </Button>
+        }
+      >
+        <p className="m-0 px-5 py-4 text-[13.5px] text-ink-3">
+          {tl("dashboard.staleBody")}
+        </p>
+      </Dialog>
       <ScheduleDialog
         open={scheduling}
         onClose={() => setScheduling(false)}
@@ -301,6 +340,10 @@ export function useDashboardActions(dashboard: Dashboard | undefined) {
     setAdding,
     setScheduling,
     saveWidgets,
+    // Follows the widget by id; with no id (a widget just added) it holds only while the list keeps its length.
+    invalidIndex: !invalid || !dashboard ? null : invalid.id ? (dashboard.widgets.findIndex((w) => w.id === invalid.id) >= 0 ? dashboard.widgets.findIndex((w) => w.id === invalid.id) : null) : dashboard.widgets.length === invalid.count ? invalid.index : null,
+    canRestore: d_canRestore(dashboard, manage),
+    toastError: (e: unknown) => toast(errorText(e), { tone: "block" }),
     update,
     restore,
   };
@@ -433,13 +476,15 @@ export function DashboardScreen({ id }: { id: string }) {
             className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-warn-line bg-warn-tint px-4 py-2.5 text-[13px] text-warn-ink"
           >
             <span>{tl("dashboard.archivedBanner")}</span>
+            {actions.canRestore && (
             <Button
               size="sm"
-              onClick={() => actions.restore.mutate(d.id)}
+              onClick={() => actions.restore.mutate(d, { onError: (e) => actions.toastError(e) })}
               loading={actions.restore.isPending}
             >
               {tl("schedule.restore")}
             </Button>
+            )}
           </div>
         )}
         {editingNow && (
@@ -451,6 +496,7 @@ export function DashboardScreen({ id }: { id: string }) {
           dashboard={d}
           editing={editingNow}
           onChange={actions.saveWidgets}
+          invalidIndex={actions.invalidIndex}
         />
         {!d.widgets.length && actions.canEdit && !editingNow && (
           <div className="flex justify-center">
