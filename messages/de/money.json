@@ -775,5 +775,82 @@
       "approvedNote": "Genehmigungsnotiz",
       "statusReason": "Grund"
     }
+  },
+  "taxTreatment": {
+    "title": "Steuerbehandlung",
+    "label": "Steuerbehandlung",
+    "choose": "Steuerbehandlung wählen",
+    "loading": "Steuerbehandlungen werden geladen",
+    "loadError": "Die Steuerbehandlungen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "noPack": "Ihr Länderpaket legt noch keine Steuerbehandlungen fest.",
+    "locked": "Die Steuerbehandlung ist festgelegt, sobald die Rechnung ausgestellt ist.",
+    "readOnly": "Ihre Rolle kann die Steuerbehandlung einsehen, aber nicht ändern.",
+    "effect": {
+      "zero_rated": "Nullsatz",
+      "exempt": "Steuerbefreit",
+      "reverse_charge": "Reverse Charge",
+      "taxed": "Besteuert"
+    },
+    "whyNot": {
+      "destination": "Gilt für dieses Bestimmungsland nicht",
+      "buyer_registration": "Der Käufer hat keine Steuernummer"
+    },
+    "toVerify": "Regel zu prüfen",
+    "toVerifyHint": "Diese Regel wurde noch nicht mit der amtlichen Quelle abgeglichen.",
+    "legend": "Auf der Rechnung ausgewiesen:",
+    "needs": "Benötigt: {items}",
+    "proof": "Nachweis: {proof}",
+    "buyerId": "{id} des Käufers",
+    "eInvoice": {
+      "label": "E-Rechnungsreferenz",
+      "none": "Noch keine erfasst.",
+      "add": "E-Rechnungsreferenz hinzufügen",
+      "change": "Referenz ändern",
+      "title": "E-Rechnungsreferenz",
+      "description": "Kopieren Sie die Referenz genau so, wie das Portal oder Ihr Anbieter sie ausgestellt hat.",
+      "scheme": "Verfahren",
+      "reference": "Referenz",
+      "qr": "QR-Inhalt",
+      "save": "Referenz speichern",
+      "cancel": "Abbrechen",
+      "saved": "E-Rechnungsreferenz gespeichert."
+    },
+    "problems": {
+      "title": "Noch nicht ausstellbar:",
+      "treatment_missing": "Wählen Sie eine Steuerbehandlung",
+      "registration_missing": "{registration}-Registrierung fehlt",
+      "registration_expired": "{registration}-Registrierung ist am {date} abgelaufen",
+      "buyer_id_missing": "Die {id}-Nummer des Käufers fehlt",
+      "buyer_id_invalid": "Die {id}-Nummer des Käufers {value} ist ungültig",
+      "e_invoice_reference_missing": "Referenz für {scheme} fehlt",
+      "fixTreatment": "Behandlung wählen",
+      "fixRegistration": "Registrierungen aktualisieren",
+      "fixBuyer": "Kennungen des Käufers aktualisieren",
+      "fixEInvoice": "E-Rechnungsreferenz hinzufügen"
+    },
+    "doc": {
+      "CI": "Handelsrechnung",
+      "CUSTOMS_DEC": "Zollanmeldung",
+      "BL": "Konnossement",
+      "SWB": "Seefrachtbrief",
+      "AWB": "Luftfrachtbrief",
+      "CMR": "Frachtbrief Straße (CMR)",
+      "COO": "Ursprungszeugnis",
+      "COO_PREF": "Präferenz-Ursprungszeugnis",
+      "FREIGHT_INV": "Frachtrechnung",
+      "PAYMENT_ADVICE": "Zahlungsavis"
+    },
+    "period": {
+      "year": "{count, plural, one {# Jahr} other {# Jahre}}",
+      "month": "{count, plural, one {# Monat} other {# Monate}}",
+      "week": "{count, plural, one {# Woche} other {# Wochen}}",
+      "day": "{count, plural, one {# Tag} other {# Tage}}",
+      "workingDay": "{count, plural, one {# Arbeitstag} other {# Arbeitstage}}"
+    },
+    "within": "innerhalb von {period}",
+    "endOfMonth": "auf das Monatsende verschoben",
+    "dayOfMonth": "auf Tag {day} des Monats verschoben",
+    "anyOf": "eines von {sets}"
   }
 }

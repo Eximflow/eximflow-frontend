@@ -437,7 +437,12 @@
     "taxClash": "Beide Datensätze haben eine unterschiedliche {types}. Prüfen Sie vor dem Zusammenführen, welche richtig ist.",
     "submit": "{from} in {into} zusammenführen",
     "submitEmpty": "Zusammenführen",
-    "done": "Zusammengeführt. {contacts, plural, one {# Ansprechpartner} other {# Ansprechpartner}} und {records, plural, one {# Datensatz} other {# Datensätze}} übernommen."
+    "done": "Zusammengeführt. {contacts, plural, one {# Ansprechpartner} other {# Ansprechpartner}} und {records, plural, one {# Datensatz} other {# Datensätze}} übernommen.",
+    "movesTitle": "Wechselt von {name}",
+    "noMoves": "Nichts anderes wechselt.",
+    "reverifyBank": "{count, plural, one {Das übertragene Bankkonto} other {# übertragene Bankkonten}} erneut prüfen",
+    "doneMoved": "Zusammengeführt. {records, plural, one {# Datensatz} other {# Datensätze}} zu {name} übertragen.",
+    "irreversible": "Eine Zusammenführung kann nicht rückgängig gemacht werden. Die Dublette wird archiviert, und ihre Datensätze gehen endgültig an den verbleibenden Geschäftspartner."
   },
   "credit": {
     "sources": {
@@ -456,7 +461,10 @@
       "no_limit": "Kein Kreditlimit",
       "ok": "Innerhalb des Limits",
       "near": "Nahe am Limit",
-      "over": "Über dem Limit"
+      "over": "Über dem Limit",
+      "within_limit": "Innerhalb des Limits",
+      "over_limit": "Über dem Limit",
+      "unknown": "Nicht berechenbar"
     },
     "issues": {
       "amount_positive": "Das Limit muss größer als null sein.",
@@ -495,7 +503,17 @@
     },
     "editTitle": "Kreditlimit ändern",
     "editDescription": "Korrigieren Sie die Angaben des Limits oder beenden Sie es mit einem Datum.",
-    "editLabel": "Das Limit {amount} ändern"
+    "editLabel": "Das Limit {amount} ändern",
+    "asOf": "Stand",
+    "shippedNotInvoiced": "Versandt, nicht fakturiert",
+    "unconvertedTitle": "Nicht in der Summe enthalten",
+    "unconvertedBody": "Für {amounts} gibt es keinen Wechselkurs, daher wird es nicht zum Obligo addiert.",
+    "archive": "Archivieren",
+    "archived": "Kreditlimit archiviert",
+    "archiveLabel": "Das Limit {amount} archivieren",
+    "archiveTitle": "Dieses Kreditlimit archivieren?",
+    "archiveBody": "Das Limit {amount} zählt für diesen Geschäftspartner nicht mehr.",
+    "overlap": "Dieser Geschäftspartner hat für diese Zeiträume bereits ein aktives Limit aus derselben Quelle. Beenden Sie zuerst das aktuelle Limit, indem Sie sein Enddatum setzen, und legen Sie dann das neue fest."
   },
   "list": {
     "title": "Geschäftspartner",
