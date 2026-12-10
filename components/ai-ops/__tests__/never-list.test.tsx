@@ -14,6 +14,6 @@ describe("NeverList", () => {
     expect(screen.getByText("Submit an LC application to the bank")).toBeTruthy();
     expect(screen.getByText("Move money")).toBeTruthy();
     const list = container.querySelector("[data-never-list]") as HTMLElement;
-    expect(within(list).getAllByRole("listitem")).toHaveLength(10);
+    expect(within(list).getAllByRole("listitem")).toHaveLength(14);
   });
 });

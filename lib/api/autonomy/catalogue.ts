@@ -110,6 +110,10 @@ export const NEVER_AUTOMATIC: ReadonlySet<ActionType> = new Set<ActionType>([
   "confirm_memory",
   "adopt_rule",
   "submit_lc_application",
+  "accept_lc_discrepancies",
+  "submit_booking_request",
+  "verify_agent_endpoint",
+  "approve_report_schedule",
 ]);
 
 /** Recipient classes no policy may make automatic. */
@@ -153,8 +157,8 @@ export const ACTION_SPECS: Record<ActionType, ActionSpec> = {
   apply_record_change: spec(false, { isDecision: true, appliesInternally: true }),
   submit_lc_application: spec(false, { affectsMoney: true, isDecision: true, appliesInternally: true }),
   save_to_drive: spec(false),
-  accept_lc_discrepancies: spec(false, { affectsMoney: true, isDecision: true }),
-  submit_booking_request: spec(true),
+  accept_lc_discrepancies: spec(false, { affectsMoney: true, isDecision: true, appliesInternally: true }),
+  submit_booking_request: spec(false, { affectsMoney: true, isDecision: true }),
   verify_agent_endpoint: spec(false, { isDecision: true, appliesInternally: true }),
   approve_report_schedule: spec(false, { isDecision: true, appliesInternally: true }),
 };
@@ -177,7 +181,7 @@ export const AUTOMATION_ACTIONS: Record<AutomationKey, readonly ActionType[]> = 
   logistics_desk: ["send_reminder", "send_message", "submit_shipping_instructions", "send_buyer_update", "select_freight_quote", "apply_record_change"],
   collections_desk: ["send_payment_reminder", "request_amendment", "send_message"],
   sales_desk: ["send_message", "send_reminder", "send_document"],
-  external_agents: ["submit_booking_request", "verify_agent_endpoint"],
+  external_agents: ["send_message", "send_buyer_update", "send_document"],
 };
 
 export function mayPropose(automation: AutomationKey, action: ActionType): boolean {
