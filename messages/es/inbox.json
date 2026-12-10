@@ -613,7 +613,8 @@
         "sales_order": "Pedido de venta",
         "purchase_order": "Pedido de compra",
         "shipment": "Embarque",
-        "invoice": "Factura"
+        "invoice": "Factura",
+        "return": "Devolución"
       },
       "conversation": "Conversación vinculada",
       "openConversation": "Abrir la conversación",

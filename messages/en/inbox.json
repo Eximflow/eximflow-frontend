@@ -613,7 +613,8 @@
         "sales_order": "Sales order",
         "purchase_order": "Purchase order",
         "shipment": "Shipment",
-        "invoice": "Invoice"
+        "invoice": "Invoice",
+        "return": "Return"
       },
       "conversation": "Linked conversation",
       "openConversation": "Open the conversation",

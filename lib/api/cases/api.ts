@@ -40,6 +40,6 @@ export interface CasesApi {
   updateSettings(body: CaseSettingsUpdate, ifMatch: string): Promise<CaseSettings>;
   /** Parties for the list filter, searched by name. */
   partyOptions(q: string, signal?: AbortSignal): Promise<{ value: string; label: string; hint?: string }[]>;
-  /** Orders, shipments and invoices to link to: the list endpoints, searched by number. */
+  /** Orders, shipments, invoices and returns to link to: the list endpoints, searched by number. */
   linkTargets(q: string, signal?: AbortSignal): Promise<CaseLinkOption[]>;
 }

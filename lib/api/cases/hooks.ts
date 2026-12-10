@@ -61,7 +61,7 @@ export function useCaseSettings() {
   return useQuery({ queryKey: caseKeys.settings(), queryFn: ({ signal }) => casesApi.getSettings(signal) });
 }
 
-/** Orders, shipments and invoices the "Link a record" picker offers. */
+/** Orders, shipments, invoices and returns the "Link a record" picker offers. */
 export function useCaseLinkTargets(q: string, enabled = true) {
   return useQuery({ queryKey: caseKeys.linkTargets(q), queryFn: ({ signal }) => casesApi.linkTargets(q, signal), enabled, placeholderData: (prev) => prev });
 }

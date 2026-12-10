@@ -613,7 +613,8 @@
         "sales_order": "أمر بيع",
         "purchase_order": "أمر شراء",
         "shipment": "شحنة",
-        "invoice": "فاتورة"
+        "invoice": "فاتورة",
+        "return": "مرتجع"
       },
       "conversation": "المحادثة المرتبطة",
       "openConversation": "افتح المحادثة",

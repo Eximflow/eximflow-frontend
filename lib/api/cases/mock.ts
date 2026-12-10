@@ -56,9 +56,15 @@ function writable(c: CaseRead): void {
   if (c.archived_at) throw conflict("This record is archived.", { code: "subject_archived" });
 }
 
-/** Every record the picker can offer in the demo workspace: the inbox's shipments and orders. */
+/** Returns the picker offers in the demo workspace. */
+const RETURN_TARGETS: CaseLinkOption[] = [
+  { type: "return", id: "00000000-0000-4000-8000-0000000000a1", label: "RET-26-0007", line: "Rhein Chemie Handel GmbH" },
+  { type: "return", id: "00000000-0000-4000-8000-0000000000a2", label: "RET-26-0009", line: "Al Safa Foodstuff" },
+];
+
+/** Every record the picker can offer in the demo workspace: the inbox's shipments and orders, plus returns. */
 function targets(): CaseLinkOption[] {
-  return linkTargetsSeed().map((x): CaseLinkOption => ({ type: x.kind === "order" ? "sales_order" : "shipment", id: x.id, label: x.label, line: x.line }));
+  return [...linkTargetsSeed().map((x): CaseLinkOption => ({ type: x.kind === "order" ? "sales_order" : "shipment", id: x.id, label: x.label, line: x.line })), ...RETURN_TARGETS];
 }
 
 function checkLink(type: string, id: string): CaseLinkOption {

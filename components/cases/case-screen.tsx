@@ -72,7 +72,7 @@ export function CaseScreen({ id }: { id: string }) {
   const move = (m: CaseMove) => {
     if (!r) return;
     if (m.needsNote) return setDialog("resolve");
-    return runTransition(r.status === "closed" ? "reopened" : m.to);
+    return runTransition(m.to);
   };
   const runTransition = (to: CaseStatus, note?: string) =>
     transition.mutateAsync({ id, version: r?.version ?? 0, body: { to, resolution_note: note ?? null } }).then((next) => toast(c("record.moved", { ref: next.ref, status: c(`status.${next.status}`) }), { tone: "ok" }));

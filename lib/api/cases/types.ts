@@ -27,7 +27,7 @@ export interface CasePage {
 }
 
 /** A record a case can be linked to: the five kinds the backend accepts (`CASE_LINK_TYPES`). */
-export type CaseLinkType = "sales_order" | "purchase_order" | "shipment" | "invoice";
+export type CaseLinkType = "sales_order" | "purchase_order" | "shipment" | "invoice" | "return";
 
 export interface CaseLinkOption {
   type: CaseLinkType;
