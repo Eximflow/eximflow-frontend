@@ -984,7 +984,10 @@
       "insurance": "التأمين",
       "inspection": "الفحص",
       "bank_charges": "الرسوم البنكية",
-      "other": "أخرى"
+      "other": "أخرى",
+      "port": "رسوم الميناء",
+      "transport": "النقل",
+      "product_cost": "تكلفة المنتج"
     },
     "marginCosted": "الهامش كما حُسب",
     "marginActual": "الهامش حتى الآن",

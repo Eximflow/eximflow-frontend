@@ -34,7 +34,7 @@ export const paymentsHttp: PaymentsApi = {
     const params = vendorBillQueryToApi(query);
     // The backend has no "disputed" status: asking for only that matches nothing (an empty status list would match everything).
     if (query?.status?.length && params.status.length === 0) return Promise.resolve<Page<VendorBill>>({ items: [], next_cursor: null });
-    return request<Page<RealVendorBill>>("/vendor-bills", { query: q(params) }).then((p) => ({ ...p, items: p.items.map((r) => ({ ...vendorBillFromApi(r), listed_category: query?.category ?? null })) }));
+    return request<Page<RealVendorBill>>("/vendor-bills", { query: q(params) }).then((p) => ({ ...p, items: p.items.map((r) => ({ ...vendorBillFromApi(r), listed_category: query?.category ?? null, listed_shipment_id: query?.shipment_id ?? null })) }));
   },
   vendorBill: (bid) => request<RealVendorBill>(`/vendor-bills/${id(bid)}`).then(vendorBillFromApi),
   // --- #79: shipment-cost (service) bills on the generated operations.
@@ -57,11 +57,10 @@ export const paymentsHttp: PaymentsApi = {
   },
   transitionVendorBill: (bid, body, version) =>
     callOp("transition_vendor_bill", { path: { vendor_bill_id: bid }, body: { to: body.to, reason: body.reason ?? null }, ifMatch: etagFor(version) }).then(vendorBillFromApi),
-  // Archiving a draft answers 204: the bill as it was, marked archived.
+  // The 204 has no body and the hooks refetch: answer a minimal archived bill.
   archiveVendorBill: async (bid, version) => {
-    const bill = vendorBillFromApi(await callOp("get_vendor_bill", { path: { vendor_bill_id: bid } }));
     await callOp("delete_vendor_bill", { path: { vendor_bill_id: bid }, ifMatch: etagFor(version) });
-    return { ...bill, archived_at: new Date().toISOString(), version: version + 1 };
+    return { id: bid, archived_at: new Date().toISOString(), version: version + 1 } as VendorBill;
   },
   // --- end #79
 

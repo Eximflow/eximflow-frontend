@@ -176,6 +176,8 @@ export interface VendorBill {
   /** Set by the real list adapter: the one cost category the list was filtered by (list rows carry no lines). */
   listed_category?: VendorBillCategory | null;
   // --- #79
+  /** Set by the real list adapter: the shipment the list was filtered by (list rows carry no allocations). */
+  listed_shipment_id?: string | null;
   /** The backend's own status (draft, approved, partially_paid, paid, cancelled); absent in mock mode. */
   api_status?: "draft" | "approved" | "partially_paid" | "paid" | "cancelled";
   /** Total less what is allocated to shipments (tax is never allocated); absent in mock mode. */

@@ -878,6 +878,9 @@
   "costBills": {
     "unallocated": "Unallocated",
     "chargedTo": "Line {n}: charged to shipments",
-    "linesLocked": "A saved bill's charges can't be changed. You can change which shipments each charge is allocated to."
+    "linesLocked": "A saved bill's charges can't be changed. You can change which shipments each charge is allocated to.",
+    "exceedsLine": "These allocations add up to more than the line's amount.",
+    "headerLocked": "Only a draft bill's details can be changed. You can still change which shipments each charge is allocated to.",
+    "reload": "Reload"
   }
 }

@@ -217,7 +217,8 @@ describe("approve, cancel and archive", () => {
 describe("ac1 the shipment-costs list", () => {
   it("asks for service bills with the shipment, category and status filters", async () => {
     respond = () => json({ items: [detail()], next_cursor: null });
-    await paymentsApi.vendorBills({ kind: "service", shipment_id: "ship-418", category: "bank", status: ["unpaid"] });
+    const page = await paymentsApi.vendorBills({ kind: "service", shipment_id: "ship-418", category: "bank", status: ["unpaid"] });
+    expect(page.items[0].listed_shipment_id).toBe("ship-418");
     const q = requests[0].query;
     expect(q.get("kind")).toBe("service");
     expect(q.get("shipment_id")).toBe("ship-418");

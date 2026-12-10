@@ -878,6 +878,9 @@
   "costBills": {
     "unallocated": "Nicht zugeordnet",
     "chargedTo": "Position {n}: den Sendungen zugeordnet",
-    "linesLocked": "Die Positionen einer gespeicherten Rechnung lassen sich nicht ändern. Sie können ändern, welchen Sendungen jede Position zugeordnet ist."
+    "linesLocked": "Die Positionen einer gespeicherten Rechnung lassen sich nicht ändern. Sie können ändern, welchen Sendungen jede Position zugeordnet ist.",
+    "exceedsLine": "Die Zuordnungen ergeben mehr als den Betrag der Position.",
+    "headerLocked": "Nur die Angaben einer Entwurfsrechnung lassen sich ändern. Sie können weiterhin ändern, welchen Sendungen jede Position zugeordnet ist.",
+    "reload": "Neu laden"
   }
 }

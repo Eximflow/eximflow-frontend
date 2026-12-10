@@ -984,7 +984,10 @@
       "insurance": "Versicherung",
       "inspection": "Prüfung",
       "bank_charges": "Bankgebühren",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "port": "Hafengebühren",
+      "transport": "Transport",
+      "product_cost": "Produktkosten"
     },
     "marginCosted": "Marge wie kalkuliert",
     "marginActual": "Marge bisher",

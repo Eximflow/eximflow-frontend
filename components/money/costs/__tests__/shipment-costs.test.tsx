@@ -165,6 +165,8 @@ describe("ac1 the Shipment costs list", () => {
     expect(q.get("cost_category")).toBe("freight");
     expect(q.get("shipment_id")).toBe("ship-418");
     expect(q.getAll("status")).toEqual(["draft", "approved"]);
+    // List rows carry no allocations: the shipment filter still keeps the row the API returned for it.
+    expect(await screen.findByText("SW-26-1187")).toBeTruthy();
   });
 });
 
@@ -260,6 +262,9 @@ describe("ac2 the cost bill form (CST-02)", () => {
     // Line 2: terminal handling 280.00 + tax 50.40 to the first shipment.
     await user.click(within(dialog).getByRole("button", { name: "Add charge" }));
     const l2 = () => within(screen.getAllByTestId("bill-line")[1]);
+    await user.click(l2().getByRole("combobox", { name: /Category/ }));
+    await user.click(await screen.findByRole("option", { name: /Port and terminal/ }));
+    await user.type(l2().getByLabelText("Description"), "Terminal handling");
     await user.type(l2().getAllByLabelText("Amount")[0], "280");
     await user.type(l2().getByLabelText("Tax"), "50.40");
     await user.click(l2().getByRole("button", { name: "Add shipment" }));
@@ -281,7 +286,7 @@ describe("ac2 the cost bill form (CST-02)", () => {
       supplier_bill_number: "SW-26-1187",
       lines: [
         { cost_category: "freight", amount: "3400", tax_amount: "0", allocations: [{ shipment_id: "ship-418", amount: "1700" }, { shipment_id: "ship-419", amount: "1700" }] },
-        { cost_category: "other", amount: "280", tax_amount: "50.4", allocations: [{ shipment_id: "ship-418", amount: "280" }] },
+        { cost_category: "port", description: "Terminal handling", amount: "280", tax_amount: "50.4", allocations: [{ shipment_id: "ship-418", amount: "280" }] },
       ],
     });
   });
@@ -332,5 +337,110 @@ describe("ac3 editing allocations", () => {
     await user.type(amount, "200");
     await user.click(within(dialog).getByRole("button", { name: "Save bill" }));
     expect(await within(dialog).findByText(/Someone else changed this/)).toBeTruthy();
+  });
+});
+
+describe("fix round: partial saves, 412, blocked and locked edits", () => {
+  const saved = (b = bill()) => vendorBillFromApi(b);
+  const edit = async (b: Schema<"VendorBillDetail">, onSaved = vi.fn()) => {
+    const user = userEvent.setup();
+    renderWithProviders(<VendorBillDialog open onClose={() => {}} bill={saved(b)} onSaved={onSaved} />);
+    const dialog = await screen.findByRole("dialog", { name: "Edit bill SW-26-1187" });
+    return { user, dialog, onSaved };
+  };
+  const setAmount = async (user: ReturnType<typeof userEvent.setup>, line: number, nth: number, value: string) => {
+    const field = within(screen.getAllByTestId("bill-line")[line]).getAllByLabelText("Amount")[nth];
+    await user.clear(field);
+    await user.type(field, value);
+  };
+
+  const l1Saved = () =>
+    bill({ version: 4, lines: bill().lines.map((l) => (l.id === "l1" ? { ...l, allocations: [alloc("a1", "ship-418", "EXP-0418", "1500.0000"), alloc("a2", "ship-419", "EXP-0419", "1700.0000")] } : l)) });
+
+  it("PUT #1 succeeds, PUT #2 fails, the user corrects the line, and the retry sends only line 2 with the version the bill reached", async () => {
+    const message = "Line 2: the allocations add up to 300.00, more than the line's 280.00.";
+    let l2Puts = 0;
+    let current = bill();
+    serve([bill()], (r) => {
+      if (r.method === "GET" && r.path === "/vendor-bills/b1") return json(current);
+      if (r.method === "PUT" && r.path.endsWith("/l1/allocations")) {
+        current = l1Saved();
+        return json(current);
+      }
+      if (r.method === "PUT" && r.path.endsWith("/l2/allocations")) {
+        l2Puts += 1;
+        if (l2Puts === 1) return json({ title: "Unprocessable", status: 422, detail: message, details: { code: "allocation_exceeds_line", line: 2 } }, 422);
+        return json({ ...l1Saved(), version: 5 });
+      }
+      return undefined;
+    });
+    const { user, dialog, onSaved } = await edit(bill());
+    await setAmount(user, 0, 1, "1500");
+    await setAmount(user, 1, 1, "250");
+    await user.click(within(dialog).getByRole("button", { name: "Save bill" }));
+    // The server refused line 2 after line 1 was saved: its words appear on line 2 only.
+    expect(await within(screen.getAllByTestId("bill-line")[1]).findByText(message)).toBeTruthy();
+    expect(within(screen.getAllByTestId("bill-line")[0]).queryByText(message)).toBeNull();
+    await waitFor(() => expect(calls("GET", /^\/vendor-bills\/b1$/).length).toBeGreaterThan(1));
+    await setAmount(user, 1, 1, "200");
+    await user.click(within(dialog).getByRole("button", { name: "Save bill" }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalled());
+    expect(calls("PUT", /\/l1\/allocations$/)).toHaveLength(1);
+    expect(calls("PUT", /\/l2\/allocations$/).map((r) => r.headers.get("if-match"))).toEqual(['W/"4"', 'W/"4"']);
+  });
+
+  it("a line charged to more than its amount is stopped before anything is sent", async () => {
+    serve([bill()]);
+    const { user, dialog } = await edit(bill());
+    await setAmount(user, 1, 1, "300"); // line 2 is 280.00
+    await user.click(within(dialog).getByRole("button", { name: "Save bill" }));
+    expect(await within(screen.getAllByTestId("bill-line")[1]).findByText("These allocations add up to more than the line's amount.")).toBeTruthy();
+    expect(calls("PUT", /allocations$/)).toHaveLength(0);
+  });
+
+  it("a blank line is not sent, and the backend's line number still lands on the right draft line", async () => {
+    serve([bill()], (r) => (r.method === "POST" && r.path === "/vendor-bills" ? json({ title: "Unprocessable", status: 422, detail: "Line 2: nope", details: { code: "allocation_duplicate", line: 2 } }, 422) : undefined));
+    const user = userEvent.setup();
+    renderWithProviders(<VendorBillDialog open onClose={() => {}} />);
+    const dialog = await screen.findByRole("dialog", { name: "Add vendor bill" });
+    await user.click(within(dialog).getByRole("combobox", { name: /Vendor/ }));
+    await user.click(await screen.findByRole("option", { name: /Seaways Forwarding/ }));
+    fireEvent.change(within(dialog).getByLabelText(/Bill no\./), { target: { value: "X-1" } });
+    await user.type(within(screen.getAllByTestId("bill-line")[0]).getAllByLabelText("Amount")[0], "100");
+    await user.click(within(dialog).getByRole("button", { name: "Add charge" })); // left blank
+    await user.click(within(dialog).getByRole("button", { name: "Add charge" }));
+    await user.type(within(screen.getAllByTestId("bill-line")[2]).getAllByLabelText("Amount")[0], "50");
+    await user.click(within(dialog).getByRole("button", { name: "Add bill" }));
+    // The second sent line is the third draft line.
+    expect(await within(screen.getAllByTestId("bill-line")[2]).findByText("Line 2: nope")).toBeTruthy();
+    expect(within(screen.getAllByTestId("bill-line")[1]).queryByText("Line 2: nope")).toBeNull();
+  });
+
+  it("a 412 offers Reload, which loads their version and starts the drafts again from it", async () => {
+    let current = bill();
+    serve([bill()], (r) => {
+      if (r.method === "GET" && r.path === "/vendor-bills/b1") return json(current);
+      if (r.method === "PUT") return json({ title: "Precondition failed", status: 412 }, 412);
+      return undefined;
+    });
+    const { user, dialog } = await edit(bill());
+    await setAmount(user, 1, 1, "200");
+    await user.click(within(dialog).getByRole("button", { name: "Save bill" }));
+    expect(await within(dialog).findByText(/Someone else changed this/)).toBeTruthy();
+    current = bill({ version: 9, notes: "Theirs", lines: bill().lines.map((l) => (l.id === "l2" ? { ...l, allocations: [alloc("a9", "ship-419", "EXP-0419", "100.0000")] } : l)) });
+    await user.click(within(dialog).getByRole("button", { name: "Reload" }));
+    await waitFor(() => expect(within(dialog).queryByText(/Someone else changed this/)).toBeNull());
+    expect((within(dialog).getByLabelText(/Notes/) as HTMLTextAreaElement).value).toBe("Theirs");
+    expect((within(screen.getAllByTestId("bill-line")[1]).getAllByLabelText("Amount")[1] as HTMLInputElement).value).toBe("100.00");
+  });
+
+  it("an approved bill's header and currency are locked with a note, but its charges can still be re-allocated", async () => {
+    serve([bill({ status: "approved", status_label: "Approved" })]);
+    const { dialog } = await edit(bill({ status: "approved", status_label: "Approved" }));
+    expect((within(dialog).getByLabelText(/Bill no\./) as HTMLInputElement).disabled).toBe(true);
+    expect((within(dialog).getByLabelText(/Notes/) as HTMLTextAreaElement).disabled).toBe(true);
+    expect(within(dialog).getByText(/Only a draft bill's details can be changed/)).toBeTruthy();
+    expect(within(dialog).getByRole("combobox", { name: /Currency/ }).hasAttribute("disabled") || within(dialog).getByRole("combobox", { name: /Currency/ }).getAttribute("aria-disabled") === "true").toBe(true);
+    expect((within(screen.getAllByTestId("bill-line")[0]).getAllByLabelText("Amount")[1] as HTMLInputElement).disabled).toBe(false);
   });
 });

@@ -984,7 +984,10 @@
       "insurance": "Insurance",
       "inspection": "Inspection",
       "bank_charges": "Bank charges",
-      "other": "Other"
+      "other": "Other",
+      "port": "Port charges",
+      "transport": "Transport",
+      "product_cost": "Product cost"
     },
     "marginCosted": "Margin as costed",
     "marginActual": "Margin so far",

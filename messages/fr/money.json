@@ -878,6 +878,9 @@
   "costBills": {
     "unallocated": "Non affecté",
     "chargedTo": "Ligne {n} : imputée aux expéditions",
-    "linesLocked": "Les frais d'une facture enregistrée ne peuvent pas être modifiés. Vous pouvez modifier les expéditions auxquelles chacun est imputé."
+    "linesLocked": "Les frais d'une facture enregistrée ne peuvent pas être modifiés. Vous pouvez modifier les expéditions auxquelles chacun est imputé.",
+    "exceedsLine": "Ces imputations dépassent le montant de la ligne.",
+    "headerLocked": "Seuls les détails d'une facture en brouillon peuvent être modifiés. Vous pouvez toujours modifier les expéditions auxquelles chaque frais est imputé.",
+    "reload": "Recharger"
   }
 }

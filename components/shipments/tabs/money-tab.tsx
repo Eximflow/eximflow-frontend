@@ -164,7 +164,7 @@ export function MoneyTab() {
                         <td className="py-2.5 pe-3 ps-4 md:ps-5">
                           <div className="text-ink">{c.description}</div>
                           <div className="text-[11.5px] text-ink-4">
-                            {c.category_label ?? l(`money.category.${c.category}`, c.category)}
+                            {l(`money.category.${c.category}`, c.category_label ?? c.category)}
                             {c.source_ref && (
                               <>
                                 {" · "}

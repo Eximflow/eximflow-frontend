@@ -984,7 +984,10 @@
       "insurance": "Assurance",
       "inspection": "Inspection",
       "bank_charges": "Frais bancaires",
-      "other": "Autre"
+      "other": "Autre",
+      "port": "Frais portuaires",
+      "transport": "Transport",
+      "product_cost": "Coût du produit"
     },
     "marginCosted": "Marge prévisionnelle",
     "marginActual": "Marge à ce jour",

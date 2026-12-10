@@ -3,10 +3,11 @@
 // CST-02 Vendor bill — vendor, bill number, charge lines with tax, and the split across shipments (must add up exactly).
 import { useState } from "react";
 import { Button, Callout, Combobox, CurrencyPicker, DateInput, IconButton, IconClose, IconPlus, MoneyInput, Select, TextInput, Textarea } from "@/components/ui";
-import { splitByWeights, useCreateVendorBill, useShipmentRefs, useUpdateVendorBill, useVendors, vendorBillProblem, vendorBillTotals, type VendorBill, type VendorBillCategory } from "@/lib/api/payments";
+import { paymentsApi, splitByWeights, useCreateVendorBill, useShipmentRefs, useUpdateVendorBill, useVendors, vendorBillProblem, vendorBillTotals, type VendorBill, type VendorBillCategory } from "@/lib/api/payments";
 import * as D from "@/lib/api/payments/decimal";
 import { getApiMode } from "@/lib/api/core/config";
 import { isApiError } from "@/lib/api/core/errors";
+import { useQueryClient } from "@tanstack/react-query";
 import { cn } from "@/lib/cn";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Dialog, Amount, moneyLabel, useMoneyT, useRuleText, useWorkspaceDay } from "../shared";
@@ -71,26 +72,50 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [wasOpen, setWasOpen] = useState(false);
+  // The saved bill's version and status as this dialog last knew them (they move on with each partial save or reload).
+  const [version, setVersion] = useState(0);
+  const [apiStatus, setApiStatus] = useState<VendorBill["api_status"]>(undefined);
+  const [stale, setStale] = useState(false);
+  const qc = useQueryClient();
+
+  const seed = (b: VendorBill | null | undefined) => {
+    setVendor(b?.vendor_id ?? "");
+    setBillNo(b?.bill_no ?? "");
+    setBillDate(b?.bill_date ?? today);
+    setDueDate(b?.due_date ?? null);
+    setCurrency(b?.currency ?? baseCurrency);
+    setLines(b ? draftsOf(b) : [{ key: k(), category: "freight", description: "", amount: "", tax_amount: "", allocs: [] }]);
+    setBillAllocs(b && !perLine ? b.allocations.map((a) => ({ key: k(), shipment_id: a.shipment_id, amount: a.amount })) : []);
+    setNotes(b?.notes ?? "");
+    setVersion(b?.version ?? 0);
+    setApiStatus(b?.api_status);
+    setLineErrors({});
+    setAllocsTouched(false);
+    setTouched(false);
+    setError(null);
+    setStale(false);
+  };
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) {
-      setVendor(bill?.vendor_id ?? "");
-      setBillNo(bill?.bill_no ?? "");
-      setBillDate(bill?.bill_date ?? today);
-      setDueDate(bill?.due_date ?? null);
-      setCurrency(bill?.currency ?? baseCurrency);
-      setLines(bill ? draftsOf(bill) : [{ key: k(), category: "freight", description: "", amount: "", tax_amount: "", allocs: [] }]);
-      setBillAllocs(bill && !perLine ? bill.allocations.map((a) => ({ key: k(), shipment_id: a.shipment_id, amount: a.amount })) : []);
-      setNotes(bill?.notes ?? "");
-      setLineErrors({});
-      setAllocsTouched(false);
-      setTouched(false);
-      setError(null);
-    }
+    if (open) seed(bill);
   }
+
+  // Someone else changed the bill (412): load their version and start the drafts again from it.
+  const reload = async () => {
+    if (!bill) return;
+    try {
+      seed(await paymentsApi.vendorBill(bill.id));
+    } catch (e) {
+      setError(errorText(e));
+    }
+  };
 
   // A saved bill's charges can't change on the real API (its PATCH takes header fields); only what they are charged to.
   const locked = !!bill && perLine;
+  // Only a draft's header can change on the real API; its charges can always be re-allocated until it is cancelled.
+  const headerLocked = locked && !!apiStatus && apiStatus !== "draft";
+  // Draft lines that are sent (a blank line is dropped): the backend's `details.line` counts the sent ones.
+  const sent = lines.map((l, i) => (l.amount ? i : -1)).filter((i) => i >= 0);
   const lineInputs = lines
     .filter((l) => l.amount)
     .map((l) => ({
@@ -107,6 +132,8 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
   const allocatedAll = D.sum(billAllocInputs.map((a) => a.amount));
   const missing = !vendor || !billNo.trim() || !billDate;
   const busy = create.isPending || update.isPending;
+  // A line charged to more than its amount is refused by the backend: stop it here.
+  const overLine = perLine ? lines.findIndex((l) => l.amount && l.allocs.length > 0 && D.gt(allocatedOf(l, currency), D.roundMoney(l.amount, currency))) : -1;
 
   const setLine = (key: string, patch: Partial<LineDraft>) => setLines((ls) => ls.map((x) => (x.key === key ? { ...x, ...patch } : x)));
   const setAllocs = (line: LineDraft, fn: (as: AllocDraft[]) => AllocDraft[]) => {
@@ -129,18 +156,36 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
   async function submit() {
     setTouched(true);
     if (missing || p) return;
+    if (overLine >= 0) {
+      setLineErrors({ [overLine]: t("costBills.exceedsLine") });
+      return;
+    }
     setError(null);
     setLineErrors({});
+    setStale(false);
     try {
       const body = { bill_no: billNo.trim(), bill_date: billDate!, due_date: dueDate, currency, lines: lineInputs, ...(perLine ? {} : { allocations: billAllocInputs }), notes: notes.trim() || null };
-      const saved = bill ? await update.mutateAsync({ id: bill.id, version: bill.version, body }) : await create.mutateAsync({ vendor_id: vendor, ...body });
+      const saved = bill ? await update.mutateAsync({ id: bill.id, version, body }) : await create.mutateAsync({ vendor_id: vendor, ...body });
       onSaved?.(saved);
       onClose();
     } catch (e) {
       // The backend names the line it refused (`details.line`, from 1): show its words on that line.
-      const line = isApiError(e) ? Number(e.problem.details?.line) : NaN;
-      if (Number.isInteger(line) && line >= 1 && line <= lines.length) setLineErrors({ [line - 1]: e instanceof Error ? e.message : errorText(e) });
+      const n = isApiError(e) ? Number(e.problem.details?.line) : NaN;
+      const at = Number.isInteger(n) && n >= 1 ? sent[n - 1] : undefined;
+      if (at !== undefined) setLineErrors({ [at]: e instanceof Error ? e.message : errorText(e) });
       else setError(errorText(e));
+      if (bill && perLine) {
+        if (isApiError(e, "precondition_failed")) setStale(true);
+        else
+          // An earlier line may have saved before this one failed: the next save needs the version the bill reached.
+          void paymentsApi
+            .vendorBill(bill.id)
+            .then((fresh) => {
+              setVersion(fresh.version);
+              void qc.invalidateQueries({ queryKey: ["money", "vendor-bills"] });
+            })
+            .catch(() => undefined);
+      }
     }
   }
 
@@ -176,11 +221,12 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
             options={(vendors.data ?? []).map((v) => ({ value: v.id, label: v.name, hint: v.country ?? undefined }))}
             error={touched && !vendor ? t("common.required") : undefined}
           />
-          <TextInput label={t("costs.billNo")} required mono value={billNo} onChange={setBillNo} error={touched && !billNo.trim() ? t("common.required") : undefined} />
-          <DateInput label={t("costs.billDate")} required value={billDate} onChange={setBillDate} />
-          <DateInput label={t("costs.dueDate")} optional value={dueDate} onChange={setDueDate} min={billDate ?? undefined} />
-          <CurrencyPicker label={t("common.currency")} required value={currency} onChange={setCurrency} />
+          <TextInput label={t("costs.billNo")} required mono disabled={headerLocked} value={billNo} onChange={setBillNo} error={touched && !billNo.trim() ? t("common.required") : undefined} />
+          <DateInput label={t("costs.billDate")} required disabled={headerLocked} value={billDate} onChange={setBillDate} />
+          <DateInput label={t("costs.dueDate")} optional disabled={headerLocked} value={dueDate} onChange={setDueDate} min={billDate ?? undefined} />
+          <CurrencyPicker label={t("common.currency")} required disabled={locked} value={currency} onChange={setCurrency} />
         </div>
+        {headerLocked && <p className="m-0 text-[12.5px] text-ink-4">{t("costBills.headerLocked")}</p>}
 
         <section aria-labelledby="vb-lines" className="flex flex-col gap-3">
           <h3 id="vb-lines" className="eyebrow m-0">
@@ -207,8 +253,8 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
                   )}
                 </div>
                 {l.allocs.map((a, j) => (
-                  <div key={a.key} className="grid grid-cols-[minmax(0,1fr)_minmax(0,10rem)_auto] items-end gap-2">
-                    <Select label={t("costs.shipment")} labelHidden={j > 0} value={a.shipment_id} onChange={(v) => setAllocs(l, (as) => as.map((x) => (x.key === a.key ? { ...x, shipment_id: v } : x)))} options={shipmentOptions} placeholder={t("costs.chooseShipment")} />
+                  <div key={a.key} className="grid grid-cols-[minmax(0,1fr)_minmax(0,10rem)_auto] items-end gap-2 max-sm:grid-cols-[minmax(0,1fr)_auto]">
+                    <Select className="max-sm:col-span-2" label={t("costs.shipment")} labelHidden={j > 0} value={a.shipment_id} onChange={(v) => setAllocs(l, (as) => as.map((x) => (x.key === a.key ? { ...x, shipment_id: v } : x)))} options={shipmentOptions} placeholder={t("costs.chooseShipment")} />
                     <MoneyInput label={t("costs.amount")} labelHidden={j > 0} currencyLocked value={{ amount: a.amount, currency }} onChange={(m) => setAllocs(l, (as) => as.map((x) => (x.key === a.key ? { ...x, amount: m.amount } : x)))} />
                     <IconButton label={t("costs.removeLine")} icon={<IconClose size={14} />} onClick={() => setAllocs(l, (as) => as.filter((x) => x.key !== a.key))} />
                   </div>
@@ -245,6 +291,7 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
           </div>
         </section>
 
+        {/* --- #79 TODO: the demo (mock) keeps this bill-level split because tests/e2e/money-more.spec.ts pins it; follow-up: charge per line in mock mode too. */}
         {!perLine && (
           <section aria-labelledby="vb-allocs" className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
@@ -278,9 +325,13 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
           </section>
         )}
 
-        <Textarea label={t("costs.notes")} optional value={notes} onChange={setNotes} maxLength={500} />
+        <Textarea label={t("costs.notes")} optional disabled={headerLocked} value={notes} onChange={setNotes} maxLength={500} />
         {touched && p && <Callout tone="block">{ruleText(p)}</Callout>}
-        {error && <Callout tone="block">{error}</Callout>}
+        {error && (
+          <Callout tone="block" action={stale ? <Button size="sm" variant="secondary" onClick={() => void reload()}>{t("costBills.reload")}</Button> : undefined}>
+            {error}
+          </Callout>
+        )}
       </form>
     </Dialog>
   );

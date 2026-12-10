@@ -984,7 +984,10 @@
       "insurance": "Seguro",
       "inspection": "Inspección",
       "bank_charges": "Gastos bancarios",
-      "other": "Otros"
+      "other": "Otros",
+      "port": "Gastos portuarios",
+      "transport": "Transporte",
+      "product_cost": "Costo del producto"
     },
     "marginCosted": "Margen presupuestado",
     "marginActual": "Margen hasta ahora",

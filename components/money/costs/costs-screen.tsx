@@ -63,7 +63,7 @@ export function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
       { id: "status", label: t("costs.statusLabel"), type: "enum", options: STATUSES.filter((s) => !hasDisputed || s !== "disputed").map((s) => ({ value: s, label: t(`costs.status.${s}`) })), value: (r) => r.status },
       { id: "vendor", label: t("costs.vendor"), type: "ref", param: "vendor_id", options: (vendors.data ?? []).map((v) => ({ value: v.id, label: v.name })), value: (r) => r.vendor_id },
       { id: "category", label: t("costs.category.label"), type: "enum", options: BILL_CATEGORIES.map((c) => ({ value: c, label: t(`costs.category.${c}`) })), value: (r) => (r.lines.length ? r.lines.map((l) => l.category) : r.listed_category ? [r.listed_category] : []), operators: ["in"] },
-      { id: "shipment", label: t("costs.shipment"), type: "ref", param: "shipment_id", options: (shipmentRefs.data ?? []).map((s) => ({ value: s.id, label: s.ref })), value: (r) => r.allocations.map((a) => a.shipment_id) },
+      { id: "shipment", label: t("costs.shipment"), type: "ref", param: "shipment_id", options: (shipmentRefs.data ?? []).map((s) => ({ value: s.id, label: s.ref })), value: (r) => (r.allocations.length ? r.allocations.map((a) => a.shipment_id) : r.listed_shipment_id ? [r.listed_shipment_id] : []) },
       { id: "due_date", label: t("costs.dueDate"), type: "date", value: (r) => r.due_date },
     ],
     [t, vendors.data, shipmentRefs.data, hasDisputed],
