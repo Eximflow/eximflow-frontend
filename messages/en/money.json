@@ -269,7 +269,9 @@
     "undoTitle": "Undo the match to {invoice}?",
     "undoBody": "The invoice owes that amount again and the payment has it free to match. A realisation started by this match is cancelled.",
     "undoConfirm": "Undo match",
-    "undoneToast": "Match to {invoice} undone"
+    "undoneToast": "Match to {invoice} undone",
+    "forwardTitle": "Forward contract cover",
+    "forwardAtRate": "at {rate}"
   },
   "allocate": {
     "title": "Match payment",
@@ -444,6 +446,23 @@
       "utilise": "Utilise",
       "rollover": "Roll over",
       "cancel": "Cancel contract"
+    },
+    "bankRef": "Bank reference",
+    "receipt": "Receipt",
+    "receiptPlaceholder": "Search {currency} receipts",
+    "receiptNone": "No {currency} receipts found",
+    "gain": "Gain",
+    "loss": "Loss",
+    "undo": "Undo",
+    "undoTitle": "Undo the {amount} utilisation?",
+    "undoBody": "The amount goes back to the contract's balance and its gain or loss is taken off. The undo is recorded with your reason.",
+    "undoReason": "Why undo?",
+    "undoConfirm": "Undo utilisation",
+    "utilisedToast": "Utilised. {result}",
+    "errors": {
+      "exceeds_forward_balance": "That is more than is left on the contract.",
+      "payment_currency_mismatch": "That receipt is not in the currency this contract sells.",
+      "exceeds_payment": "That is more than the receipt has."
     }
   },
   "costs": {
@@ -633,6 +652,8 @@
     "forward_rollover_date": "Roll over to a date after the current maturity ({date}).",
     "forward_maturity_before_booking": "The maturity date can't be before the booking date.",
     "forward_payment_currency": "That payment is in {currency}; this contract sells {base}.",
+    "forward_utilisation_not_found": "We couldn't find that utilisation.",
+    "exceeds_payment": "That uses more than the receipt has ({amount}).",
     "vendor_bill_not_found": "We couldn't find that vendor bill.",
     "vendor_bill_duplicate": "Bill {bill_no} from this vendor is already recorded.",
     "vendor_bill_allocation_total": "Allocations add up to {allocated}; the bill is {total}.",

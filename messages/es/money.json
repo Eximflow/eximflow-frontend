@@ -269,7 +269,9 @@
     "undoTitle": "¿Deshacer la conciliación con {invoice}?",
     "undoBody": "La factura vuelve a adeudar ese importe y el cobro lo tiene libre para conciliar. Se cancela la realización iniciada por esta conciliación.",
     "undoConfirm": "Deshacer conciliación",
-    "undoneToast": "Se deshizo la conciliación con {invoice}"
+    "undoneToast": "Se deshizo la conciliación con {invoice}",
+    "forwardTitle": "Cobertura de contratos a plazo",
+    "forwardAtRate": "a {rate}"
   },
   "allocate": {
     "title": "Conciliar cobro",
@@ -444,6 +446,23 @@
       "utilise": "Utilizar",
       "rollover": "Prorrogar",
       "cancel": "Cancelar contrato"
+    },
+    "bankRef": "Referencia del banco",
+    "receipt": "Cobro",
+    "receiptPlaceholder": "Buscar cobros en {currency}",
+    "receiptNone": "No hay cobros en {currency}",
+    "gain": "Ganancia",
+    "loss": "Pérdida",
+    "undo": "Deshacer",
+    "undoTitle": "¿Deshacer la utilización de {amount}?",
+    "undoBody": "El importe vuelve al saldo del contrato y se descuenta su ganancia o pérdida. Se registra la anulación con su motivo.",
+    "undoReason": "¿Por qué deshacer?",
+    "undoConfirm": "Deshacer utilización",
+    "utilisedToast": "Utilizado. {result}",
+    "errors": {
+      "exceeds_forward_balance": "Es más de lo que queda en el contrato.",
+      "payment_currency_mismatch": "Ese cobro no está en la moneda que vende este contrato.",
+      "exceeds_payment": "Es más de lo que tiene el cobro."
     }
   },
   "costs": {
@@ -651,7 +670,9 @@
     "licence_not_found": "No encontramos esa licencia.",
     "licence_link_duplicate": "Esta línea ya está vinculada a la licencia.",
     "licence_link_exceeds": "Eso importa más de lo que permite la licencia (quedan {remaining}).",
-    "licence_expired": "La validez de importación de la licencia terminó el {date}."
+    "licence_expired": "La validez de importación de la licencia terminó el {date}.",
+    "forward_utilisation_not_found": "No encontramos esa utilización.",
+    "exceeds_payment": "Eso utiliza más de lo que tiene el cobro ({amount})."
   },
   "common": {
     "cancel": "Cancelar",

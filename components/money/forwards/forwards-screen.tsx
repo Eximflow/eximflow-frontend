@@ -3,26 +3,30 @@
 // FX-02 Forward contracts — register forward cover; utilise against receipts, roll over or cancel; gain or loss vs spot.
 import { useMemo, useState } from "react";
 import { DataTable, DateText, ErrorPanel, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
-import { Button, Callout, Countdown, CurrencyPicker, DateInput, KeyValueList, MoneyInput, Skeleton, TextInput, Textarea, Timeline } from "@/components/ui";
+import { Button, Callout, ConfirmDialog, Countdown, CurrencyPicker, DateInput, KeyValueList, MoneyInput, RefChip, Skeleton, TextInput, Textarea, Timeline, useToast } from "@/components/ui";
 import {
   forwardCancelProblem,
   forwardCreateProblem,
   forwardRolloverProblem,
+  forwardServerQuery,
   forwardUtiliseProblem,
   useBookForward,
   useCancelForward,
   useForwardContract,
   useForwardContracts,
   useRolloverForward,
+  useUndoForwardUtilisation,
   useUtiliseForward,
   type ForwardContract,
   type ForwardStatus,
+  type ForwardUtilisation,
 } from "@/lib/api/payments";
 import * as D from "@/lib/api/payments/decimal";
-import { cn } from "@/lib/cn";
-import { useErrorText } from "@/lib/i18n/errors";
 import { formatDate } from "@/lib/format";
-import { moneyLabel, Drawer, Dialog, Amount, Meter, MoneyTabs, TableMoney, StatusPill, inValues, useMoneyAccess, useMoneyT, useRuleText, useSetParams, useUrlFlag, useWorkspaceDay, useFittedColumns } from "../shared";
+import { moneyLabel, Drawer, Dialog, Amount, Meter, MoneyTabs, StatusPill, useMoneyAccess, useMoneyT, useRuleText, useSetParams, useUrlFlag, useWorkspaceDay, useFittedColumns } from "../shared";
+import { useForwardErrors } from "./forward-errors";
+import { GainLoss } from "./gain-loss";
+import { ReceiptPicker } from "./receipt-picker";
 
 const STATUSES: ForwardStatus[] = ["booked", "partly_utilised", "utilised", "rolled_over", "cancelled", "expired"];
 const tone = (s: ForwardStatus) => (s === "utilised" ? "ok" : s === "cancelled" ? "neutral" : s === "expired" ? "block" : s === "partly_utilised" ? "info" : "neutral");
@@ -50,7 +54,8 @@ export function ForwardsScreen() {
     [t],
   );
   const list = useListState<ForwardContract>({ page: "forwards", fields, quickFilters: quick, defaults: { sort: [{ id: "maturity_date", desc: false }] } });
-  const forwards = useForwardContracts({ status: inValues(list.clauses, "status") as ForwardStatus[] | undefined, limit: 100 });
+  const { today } = useWorkspaceDay();
+  const forwards = useForwardContracts({ ...forwardServerQuery(list.clauses, today), limit: 100 });
   const rows = useMemo(() => list.apply(forwards.items, { search: (r) => [r.ref, r.bank_name, r.base, r.quote].join(" ") }), [list, forwards.items]);
 
   const columns = useMemo<TableColumn<ForwardContract>[]>(
@@ -84,7 +89,7 @@ export function ForwardsScreen() {
         header: t("forward.gainLoss"),
         kind: "money",
         money: (r) => ({ amount: r.gain_loss, currency: r.quote }),
-        cell: (r) => <TableMoney amount={r.gain_loss} currency={r.quote} visible={r.amounts_visible} className={cn(D.isNegative(r.gain_loss) ? "[&>span:first-child]:text-block-ink" : D.isPositive(r.gain_loss) ? "[&>span:first-child]:text-ok-ink" : "")} />,
+        cell: (r) => <GainLoss amount={r.gain_loss} currency={r.quote} visible={r.amounts_visible} />,
         sum: true,
         card: "hidden",
       },
@@ -123,16 +128,19 @@ export function ForwardsScreen() {
   );
 }
 
+const BOOK_FIELDS = ["bank_name", "base", "quote", "amount", "rate", "booked_on", "maturity_date", "ref", "bank_ref", "notes"] as const;
+
 function BookDialog({ open, onClose, onBooked }: { open: boolean; onClose: () => void; onBooked: (c: ForwardContract) => void }) {
   const t = useMoneyT();
   const ruleText = useRuleText();
-  const errorText = useErrorText();
   const { today, baseCurrency } = useWorkspaceDay();
   const book = useBookForward();
-  const blank = { bank_name: "", base: "USD", quote: baseCurrency, amount: "", rate: "", booked_on: today as string | null, maturity_date: null as string | null, ref: "", notes: "" };
+  const forwardErrors = useForwardErrors();
+  const blank = { bank_name: "", base: "USD", quote: baseCurrency, amount: "", rate: "", booked_on: today as string | null, maturity_date: null as string | null, ref: "", bank_ref: "", notes: "" };
   const [f, setF] = useState(blank);
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
@@ -140,20 +148,26 @@ function BookDialog({ open, onClose, onBooked }: { open: boolean; onClose: () =>
       setF(blank);
       setTouched(false);
       setError(null);
+      setServerErrors({});
     }
   }
-  const body = { ...f, maturity_date: f.maturity_date ?? "", ref: f.ref || null, notes: f.notes || null };
+  const body = { ...f, maturity_date: f.maturity_date ?? "", ref: f.ref || null, bank_ref: f.bank_ref || null, notes: f.notes || null };
   const missing = !f.bank_name.trim() || !f.amount || !f.rate || !f.maturity_date;
   const p = missing ? null : forwardCreateProblem(body, today);
   async function submit() {
     setTouched(true);
     if (missing || p) return;
+    setError(null);
+    setServerErrors({});
     try {
       onBooked(await book.mutateAsync(body));
     } catch (e) {
-      setError(errorText(e));
+      const r = forwardErrors(e, BOOK_FIELDS);
+      setServerErrors(r.fields);
+      setError(r.general);
     }
   }
+  const fe = (id: string, local?: string) => local ?? serverErrors[id];
   return (
     <Dialog
       open={open}
@@ -173,13 +187,14 @@ function BookDialog({ open, onClose, onBooked }: { open: boolean; onClose: () =>
       }
     >
       <form noValidate className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => (e.preventDefault(), void submit())}>
-        <TextInput className="sm:col-span-2" label={t("forward.bank")} required value={f.bank_name} onChange={(v) => setF({ ...f, bank_name: v })} error={touched && !f.bank_name.trim() ? t("common.required") : undefined} />
-        <MoneyInput label={t("forward.booked")} required value={{ amount: f.amount, currency: f.base }} onChange={(m) => setF({ ...f, amount: m.amount, base: m.currency })} error={touched && !f.amount ? t("common.required") : undefined} />
-        <CurrencyPicker label={t("forward.buys")} required value={f.quote} onChange={(v) => setF({ ...f, quote: v })} />
-        <TextInput label={t("forward.rate")} required mono inputMode="decimal" value={f.rate} onChange={(v) => setF({ ...f, rate: v.replace(/[^\d.]/g, "") })} hint={t("forward.rateHint", { base: f.base, quote: f.quote })} error={touched && !f.rate ? t("common.required") : undefined} />
-        <TextInput label={t("forward.refLabel")} optional mono value={f.ref} onChange={(v) => setF({ ...f, ref: v })} />
-        <DateInput label={t("forward.bookedOn")} value={f.booked_on} onChange={(v) => setF({ ...f, booked_on: v })} />
-        <DateInput label={t("forward.maturity")} required value={f.maturity_date} onChange={(v) => setF({ ...f, maturity_date: v })} min={today} error={touched && !f.maturity_date ? t("common.required") : p?.field === "maturity_date" ? (ruleText(p) ?? undefined) : undefined} />
+        <TextInput className="sm:col-span-2" label={t("forward.bank")} required value={f.bank_name} onChange={(v) => setF({ ...f, bank_name: v })} error={fe("bank_name", touched && !f.bank_name.trim() ? t("common.required") : undefined)} />
+        <MoneyInput label={t("forward.booked")} required value={{ amount: f.amount, currency: f.base }} onChange={(m) => setF({ ...f, amount: m.amount, base: m.currency })} error={fe("amount", touched && !f.amount ? t("common.required") : undefined)} />
+        <CurrencyPicker label={t("forward.buys")} required value={f.quote} onChange={(v) => setF({ ...f, quote: v })} error={serverErrors.quote} />
+        <TextInput label={t("forward.rate")} required mono inputMode="decimal" value={f.rate} onChange={(v) => setF({ ...f, rate: v.replace(/[^\d.]/g, "") })} hint={t("forward.rateHint", { base: f.base, quote: f.quote })} error={fe("rate", touched && !f.rate ? t("common.required") : undefined)} />
+        <TextInput label={t("forward.refLabel")} optional mono value={f.ref} onChange={(v) => setF({ ...f, ref: v })} error={serverErrors.ref} />
+        <TextInput label={t("forward.bankRef")} optional mono value={f.bank_ref} onChange={(v) => setF({ ...f, bank_ref: v })} error={serverErrors.bank_ref} />
+        <DateInput label={t("forward.bookedOn")} value={f.booked_on} onChange={(v) => setF({ ...f, booked_on: v })} error={serverErrors.booked_on} />
+        <DateInput label={t("forward.maturity")} required value={f.maturity_date} onChange={(v) => setF({ ...f, maturity_date: v })} min={today} error={fe("maturity_date", touched && !f.maturity_date ? t("common.required") : p?.field === "maturity_date" ? (ruleText(p) ?? undefined) : undefined)} />
         {touched && p && p.field !== "maturity_date" && <Callout tone="block" className="sm:col-span-2">{ruleText(p)}</Callout>}
         {error && <Callout tone="block" className="sm:col-span-2">{error}</Callout>}
       </form>
@@ -194,6 +209,7 @@ function ForwardDrawer({ id, onClose, canWrite }: { id: string | null; onClose: 
   const q = useForwardContract(id);
   const c = q.data;
   const [action, setAction] = useState<Action | null>(null);
+  const [undoing, setUndoing] = useState<ForwardUtilisation | null>(null);
   const live = c && ["booked", "partly_utilised", "rolled_over"].includes(c.status);
   const used = c ? Number(D.share(c.utilised_amount, c.amount, 1)) : 0;
   return (
@@ -201,7 +217,7 @@ function ForwardDrawer({ id, onClose, canWrite }: { id: string | null; onClose: 
       <Drawer
         open={!!id}
         onClose={onClose}
-        modal={!action}
+        modal={!action && !undoing}
         size="md"
         title={c ? c.ref : t("forward.one")}
         description={c ? `${c.bank_name} · ${c.base} → ${c.quote}` : undefined}
@@ -250,7 +266,8 @@ function ForwardDrawer({ id, onClose, canWrite }: { id: string | null; onClose: 
                 { key: "rate", label: t("forward.rate"), value: `1 ${c.base} = ${c.rate} ${c.quote}`, mono: true },
                 { key: "booked", label: t("forward.bookedOn"), value: formatDate(c.booked_on, { day: "numeric", month: "short", year: "numeric" }) },
                 { key: "maturity", label: t("forward.maturity"), value: formatDate(c.maturity_date, { day: "numeric", month: "short", year: "numeric" }) },
-                { key: "gl", label: t("forward.gainLoss"), value: <Amount amount={c.gain_loss} currency={c.quote} signed visible={c.amounts_visible} /> },
+                ...(c.bank_ref ? [{ key: "bankref", label: t("forward.bankRef"), value: c.bank_ref, mono: true }] : []),
+                { key: "gl", label: t("forward.gainLoss"), value: <GainLoss amount={c.gain_loss} currency={c.quote} visible={c.amounts_visible} /> },
                 ...(c.cancel_reason ? [{ key: "cancel", label: t("forward.cancelReason"), value: c.cancel_reason, wide: true }] : []),
               ]}
             />
@@ -265,14 +282,24 @@ function ForwardDrawer({ id, onClose, canWrite }: { id: string | null; onClose: 
                   {c.utilisations.map((u) => (
                     <li key={u.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-[13px]">
                       <span className="flex flex-col gap-0.5">
-                        <span className="font-medium">{u.reference ?? t("forward.utilisation")}</span>
+                        <span className="flex items-center gap-2 font-medium">
+                          {u.reference ?? t("forward.utilisation")}
+                          {u.payment_id && <RefChip value={t("forward.receipt")} href={`/payments/receipts?id=${u.payment_id}`} />}
+                        </span>
                         <span className="text-[12px] text-ink-4">
                           {formatDate(u.utilised_on)} · {t("forward.spot", { rate: u.spot_rate })}
                         </span>
                       </span>
-                      <span className="flex flex-col items-end">
-                        <Amount amount={u.amount} currency={c.base} />
-                        <Amount amount={u.gain_loss} currency={c.quote} signed className={cn("text-[12px]", D.isNegative(u.gain_loss) ? "text-block-ink" : "text-ok-ink")} />
+                      <span className="flex items-center gap-2">
+                        <span className="flex flex-col items-end">
+                          <Amount amount={u.amount} currency={c.base} visible={c.amounts_visible} />
+                          <GainLoss amount={u.gain_loss} currency={c.quote} visible={c.amounts_visible} className="text-[12px]" />
+                        </span>
+                        {canWrite && c.status !== "cancelled" && (
+                          <Button size="sm" variant="ghost" onClick={() => setUndoing(u)}>
+                            {t("forward.undo")}
+                          </Button>
+                        )}
                       </span>
                     </li>
                   ))}
@@ -298,14 +325,18 @@ function ForwardDrawer({ id, onClose, canWrite }: { id: string | null; onClose: 
         ) : null}
       </Drawer>
       {c && action && <ForwardActionDialog contract={c} action={action} onClose={() => setAction(null)} />}
+      {c && undoing && <UndoUtilisationDialog contract={c} utilisation={undoing} onClose={() => setUndoing(null)} />}
     </>
   );
 }
 
+const ACTION_FIELDS = ["amount", "spot_rate", "payment_id", "reference", "to_maturity", "to_rate", "reason", "utilised_on"] as const;
+
 function ForwardActionDialog({ contract: c, action, onClose }: { contract: ForwardContract; action: Action; onClose: () => void }) {
   const t = useMoneyT();
   const ruleText = useRuleText();
-  const errorText = useErrorText();
+  const forwardErrors = useForwardErrors();
+  const toast = useToast();
   const { today } = useWorkspaceDay();
   const utilise = useUtiliseForward();
   const rollover = useRolloverForward();
@@ -313,16 +344,19 @@ function ForwardActionDialog({ contract: c, action, onClose }: { contract: Forwa
   const [amount, setAmount] = useState(c.balance_amount);
   const [spot, setSpot] = useState("");
   const [reference, setReference] = useState("");
+  const [paymentId, setPaymentId] = useState("");
   const [toDate, setToDate] = useState<string | null>(null);
   const [toRate, setToRate] = useState("");
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const busy = utilise.isPending || rollover.isPending || cancel.isPending;
+  const utiliseBody = { amount, spot_rate: spot, reference: reference || null, payment_id: paymentId || null };
 
   const p =
     action === "utilise"
       ? amount && spot
-        ? forwardUtiliseProblem(c, { amount, spot_rate: spot, reference: reference || null }, today)
+        ? forwardUtiliseProblem(c, utiliseBody, today)
         : null
       : action === "rollover"
         ? toDate && toRate
@@ -333,21 +367,32 @@ function ForwardActionDialog({ contract: c, action, onClose }: { contract: Forwa
           : null;
   const ready = action === "utilise" ? !!amount && !!spot : action === "rollover" ? !!toDate && !!toRate : !!spot && !!reason.trim();
   const preview = action === "utilise" && amount && spot && D.isDecimal(amount) && D.isDecimal(spot) ? D.roundMoney(D.mul(amount, D.sub(c.rate, spot)), c.quote) : null;
+  // A rule from the screen's own check lands on its field; the server's answer replaces it after a submit.
+  const fieldError = (id: string) => serverErrors[id] ?? (p?.field === id ? (ruleText(p) ?? undefined) : undefined);
+  const onlyField = !!p && !!p.field && (ACTION_FIELDS as readonly string[]).includes(p.field);
 
   async function submit() {
     if (!ready || p) return;
     setError(null);
+    setServerErrors({});
     try {
-      if (action === "utilise") await utilise.mutateAsync({ id: c.id, version: c.version, body: { amount, spot_rate: spot, reference: reference || null } });
-      else if (action === "rollover") await rollover.mutateAsync({ id: c.id, version: c.version, body: { to_maturity: toDate!, to_rate: toRate } });
+      if (action === "utilise") {
+        const done = await utilise.mutateAsync({ id: c.id, version: c.version, body: utiliseBody });
+        const used = done.utilisations.find((u) => !c.utilisations.some((o) => o.id === u.id));
+        if (used && done.amounts_visible) toast(t("forward.utilisedToast", { result: gainLossText(t, used.gain_loss, done.quote) }), { tone: "ok" });
+      } else if (action === "rollover") await rollover.mutateAsync({ id: c.id, version: c.version, body: { to_maturity: toDate!, to_rate: toRate } });
       else await cancel.mutateAsync({ id: c.id, version: c.version, body: { reason: reason.trim(), spot_rate: spot } });
       onClose();
     } catch (e) {
-      setError(errorText(e));
+      const r = forwardErrors(e, ACTION_FIELDS);
+      setServerErrors(r.fields);
+      setError(r.general);
     }
   }
 
-  const rateInput = (label: string, v: string, set: (v: string) => void, hint?: string) => <TextInput label={label} required mono inputMode="decimal" value={v} onChange={(x) => set(x.replace(/[^\d.]/g, ""))} hint={hint} />;
+  const rateInput = (id: string, label: string, v: string, set: (v: string) => void, hint?: string) => (
+    <TextInput label={label} required mono inputMode="decimal" value={v} onChange={(x) => set(x.replace(/[^\d.]/g, ""))} hint={hint} error={fieldError(id)} />
+  );
 
   return (
     <Dialog
@@ -370,31 +415,76 @@ function ForwardActionDialog({ contract: c, action, onClose }: { contract: Forwa
       <form noValidate className="flex flex-col gap-3" onSubmit={(e) => (e.preventDefault(), void submit())}>
         {action === "utilise" && (
           <>
-            <MoneyInput label={t("forward.utiliseAmount")} required currencyLocked value={{ amount, currency: c.base }} onChange={(m) => setAmount(m.amount)} hint={t("forward.left", { amount: moneyLabel(c.balance_amount, c.base) })} />
-            {rateInput(t("forward.spotRate"), spot, setSpot, t("forward.rateHint", { base: c.base, quote: c.quote }))}
-            <TextInput label={t("forward.utiliseRef")} optional value={reference} onChange={setReference} />
+            <MoneyInput label={t("forward.utiliseAmount")} required currencyLocked value={{ amount, currency: c.base }} onChange={(m) => setAmount(m.amount)} hint={t("forward.left", { amount: moneyLabel(c.balance_amount, c.base) })} error={fieldError("amount")} />
+            {rateInput("spot_rate", t("forward.spotRate"), spot, setSpot, t("forward.rateHint", { base: c.base, quote: c.quote }))}
+            <ReceiptPicker label={t("forward.receipt")} currency={c.base} value={paymentId} onChange={setPaymentId} error={fieldError("payment_id")} />
+            <TextInput label={t("forward.utiliseRef")} optional value={reference} onChange={setReference} error={fieldError("reference")} />
             {preview && (
               <p className="m-0 text-[13px] text-ink-3">
-                {t("forward.previewGainLoss")} <Amount amount={preview} currency={c.quote} signed className={cn("font-semibold", D.isNegative(preview) ? "text-block-ink" : "text-ok-ink")} />
+                {t("forward.previewGainLoss")} <GainLoss amount={preview} currency={c.quote} className="font-semibold" />
               </p>
             )}
           </>
         )}
         {action === "rollover" && (
           <>
-            <DateInput label={t("forward.newMaturity")} required value={toDate} onChange={setToDate} min={c.maturity_date} />
-            {rateInput(t("forward.newRate"), toRate, setToRate, t("forward.rateHint", { base: c.base, quote: c.quote }))}
+            <DateInput label={t("forward.newMaturity")} required value={toDate} onChange={setToDate} min={c.maturity_date} error={fieldError("to_maturity")} />
+            {rateInput("to_rate", t("forward.newRate"), toRate, setToRate, t("forward.rateHint", { base: c.base, quote: c.quote }))}
           </>
         )}
         {action === "cancel" && (
           <>
-            {rateInput(t("forward.spotRate"), spot, setSpot, t("forward.cancelSpotHint"))}
-            <Textarea label={t("forward.cancelReason")} required value={reason} onChange={setReason} maxLength={300} />
+            {rateInput("spot_rate", t("forward.spotRate"), spot, setSpot, t("forward.cancelSpotHint"))}
+            <Textarea label={t("forward.cancelReason")} required value={reason} onChange={setReason} maxLength={300} error={fieldError("reason")} />
           </>
         )}
-        {p && <Callout tone="block">{ruleText(p)}</Callout>}
+        {p && !onlyField && <Callout tone="block">{ruleText(p)}</Callout>}
         {error && <Callout tone="block">{error}</Callout>}
       </form>
     </Dialog>
+  );
+}
+
+function gainLossText(t: ReturnType<typeof useMoneyT>, amount: string, currency: string): string {
+  if (D.isZero(amount)) return moneyLabel(amount, currency);
+  return `${D.isPositive(amount) ? t("forward.gain") : t("forward.loss")} ${moneyLabel(D.abs(amount), currency)}`;
+}
+
+function UndoUtilisationDialog({ contract: c, utilisation: u, onClose }: { contract: ForwardContract; utilisation: ForwardUtilisation; onClose: () => void }) {
+  const t = useMoneyT();
+  const undo = useUndoForwardUtilisation();
+  const forwardErrors = useForwardErrors();
+  const [reason, setReason] = useState("");
+  const [tried, setTried] = useState(false);
+  const [errors, setErrors] = useState<{ fields: Record<string, string>; general: string | null }>({ fields: {}, general: null });
+  const missing = !reason.trim();
+  return (
+    <ConfirmDialog
+      open
+      onClose={onClose}
+      tone="danger"
+      title={t("forward.undoTitle", { amount: moneyLabel(u.amount, c.base) })}
+      confirmLabel={t("forward.undoConfirm")}
+      busy={undo.isPending}
+      onConfirm={async () => {
+        setTried(true);
+        setErrors({ fields: {}, general: null });
+        if (missing) return;
+        try {
+          await undo.mutateAsync({ id: c.id, version: c.version, body: { utilisationId: u.id, reason: reason.trim() } });
+          onClose();
+        } catch (e) {
+          setErrors(forwardErrors(e, ["reason"]));
+        }
+      }}
+    >
+      <p className="m-0 mb-3 text-[13px] text-ink-3">{t("forward.undoBody")}</p>
+      <Textarea label={t("forward.undoReason")} required value={reason} onChange={setReason} maxLength={300} error={tried && missing ? t("common.required") : errors.fields.reason} />
+      {errors.general && (
+        <p role="alert" className="m-0 mt-2 text-[12.5px] text-block-ink">
+          {errors.general}
+        </p>
+      )}
+    </ConfirmDialog>
   );
 }

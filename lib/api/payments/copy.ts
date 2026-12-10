@@ -96,6 +96,8 @@ export const MONEY_COPY = {
   forward_rollover_date: "Roll over to a date after the current maturity ({date}).",
   forward_maturity_before_booking: "The maturity date can't be before the booking date.",
   forward_payment_currency: "That payment is in {currency}; this contract sells {base}.",
+  forward_utilisation_not_found: "We couldn't find that utilisation.",
+  exceeds_payment: "That uses more than the receipt has ({amount}).",
   vendor_bill_not_found: "We couldn't find that vendor bill.",
   vendor_bill_duplicate: "Bill {bill_no} from this vendor is already recorded.",
   vendor_bill_allocation_total: "Allocations add up to {allocated}; the bill is {total}.",

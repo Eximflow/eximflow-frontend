@@ -269,7 +269,9 @@
     "undoTitle": "Annuler le rapprochement avec {invoice} ?",
     "undoBody": "La facture doit à nouveau ce montant et le paiement redevient disponible pour rapprochement. Un rapatriement lancé par ce rapprochement est annulé.",
     "undoConfirm": "Annuler le rapprochement",
-    "undoneToast": "Rapprochement avec {invoice} annulé"
+    "undoneToast": "Rapprochement avec {invoice} annulé",
+    "forwardTitle": "Couverture à terme",
+    "forwardAtRate": "à {rate}"
   },
   "allocate": {
     "title": "Rapprocher le paiement",
@@ -444,6 +446,23 @@
       "utilise": "Utiliser",
       "rollover": "Proroger",
       "cancel": "Annuler le contrat"
+    },
+    "bankRef": "Référence de la banque",
+    "receipt": "Encaissement",
+    "receiptPlaceholder": "Rechercher des encaissements en {currency}",
+    "receiptNone": "Aucun encaissement en {currency}",
+    "gain": "Gain",
+    "loss": "Perte",
+    "undo": "Annuler",
+    "undoTitle": "Annuler l'utilisation de {amount} ?",
+    "undoBody": "Le montant revient au solde du contrat et son gain ou sa perte est retiré. L'annulation est enregistrée avec votre motif.",
+    "undoReason": "Pourquoi annuler ?",
+    "undoConfirm": "Annuler l'utilisation",
+    "utilisedToast": "Utilisé. {result}",
+    "errors": {
+      "exceeds_forward_balance": "C'est plus que ce qui reste sur le contrat.",
+      "payment_currency_mismatch": "Cet encaissement n'est pas dans la devise vendue par ce contrat.",
+      "exceeds_payment": "C'est plus que ce que l'encaissement contient."
     }
   },
   "costs": {
@@ -651,7 +670,9 @@
     "licence_not_found": "Licence introuvable.",
     "licence_link_duplicate": "Cette ligne est déjà rattachée à la licence.",
     "licence_link_exceeds": "Cela importe plus que la licence ne l’autorise ({remaining} restant).",
-    "licence_expired": "La validité d’importation de la licence a pris fin le {date}."
+    "licence_expired": "La validité d’importation de la licence a pris fin le {date}.",
+    "forward_utilisation_not_found": "Nous n'avons pas trouvé cette utilisation.",
+    "exceeds_payment": "Cela utilise plus que ce que contient l'encaissement ({amount})."
   },
   "common": {
     "cancel": "Annuler",

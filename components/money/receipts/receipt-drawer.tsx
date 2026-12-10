@@ -10,7 +10,8 @@ import { useReceipt, useUndoAllocation, type Allocation, type PaymentDetail } fr
 import * as D from "@/lib/api/payments/decimal";
 import { useErrorText } from "@/lib/i18n/errors";
 import { formatDate, formatMoney } from "@/lib/format";
-import { Drawer, Amount, Meter, StatusPill, useMoneyAccess, useMoneyT } from "../shared";
+import { Drawer, Amount, Meter, StatusPill, useMoneyAccess, useMoneyT, useWorkspaceDay } from "../shared";
+import { GainLoss } from "../forwards/gain-loss"; // #87
 import { RealisedFxSummary } from "../realised-fx/line-summary"; // #169
 import { AllocateDialog } from "./allocate-dialog";
 
@@ -104,6 +105,10 @@ function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: bool
       <RealisedFxSummary by="payment" id={p.id} currency={p.currency} customerId={p.payer_party_id} from={p.value_date} to={p.value_date} />
       {/* --- end #169 */}
 
+      {/* --- #87 forward utilisations */}
+      <ForwardUtilisations p={p} />
+      {/* --- end #87 */}
+
       <section aria-labelledby="rcpt-allocs">
         <h3 id="rcpt-allocs" className="eyebrow m-0 mb-2">
           {t("receipt.allocations")}
@@ -160,6 +165,35 @@ function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: bool
         </p>
       </section>
     </div>
+  );
+}
+
+/** FX-02 cover used against this receipt (hidden when there is none). */
+function ForwardUtilisations({ p }: { p: PaymentDetail }) {
+  const t = useMoneyT();
+  const { baseCurrency } = useWorkspaceDay();
+  const rows = p.forward_utilisations ?? [];
+  if (rows.length === 0) return null;
+  return (
+    <section aria-labelledby="rcpt-forwards">
+      <h3 id="rcpt-forwards" className="eyebrow m-0 mb-2">
+        {t("receipt.forwardTitle")}
+      </h3>
+      <ul className="m-0 flex list-none flex-col divide-y divide-line-soft rounded-card border border-line-soft p-0">
+        {rows.map((u, i) => (
+          <li key={`${u.fx_contract_id}-${i}`} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <RefChip value={u.ref} href={`/payments/forwards?id=${u.fx_contract_id}`} />
+              <span className="text-[12px] text-ink-4">{t("receipt.forwardAtRate", { rate: u.rate })}</span>
+            </span>
+            <span className="flex flex-col items-end">
+              <Amount amount={u.amount} currency={p.currency} className="font-medium" />
+              <GainLoss amount={u.gain_loss} currency={baseCurrency} className="text-[12px]" />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
