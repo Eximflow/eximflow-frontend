@@ -164,11 +164,11 @@ test("AC2 · finalising the invoice locks it; revising with a reason makes versi
   expect(versions.find((v) => v.version === v1 + 1)?.revision_reason).toBe(reason);
   expect((await owner.get("/documents/{document_id}", { path: { document_id: id } })).locked_at).toBeTruthy();
 
-  // Change a field on version 2 and save it: the diff must show that field, old to new.
-  const PO_PATH = "master.customer_po_number";
-  const po = "PO-E2E-0406-B";
-  await page.getByLabel("Buyer's PO number").fill(po);
-  await page.getByLabel("Why (logged with the change)").fill("Buyer amended the PO");
+  // Change a field on version 2 (the seed's shipment has no buyer PO, so the incoterm place) and save it: the diff must show that field, old to new.
+  const PO_PATH = "master.incoterm_place";
+  const po = "Antwerp, E2E dock 7";
+  await page.getByLabel("Incoterm place", { exact: true }).fill(po);
+  await page.getByLabel("Why (logged with the change)").fill("Berth changed by the terminal");
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect
     .poll(async () => (await owner.get("/documents/{document_id}/data", { path: { document_id: revised.document_id } })).overrides.map((o) => o.path))
