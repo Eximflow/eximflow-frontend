@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { DAY, HOUR, defineMockOp, fromNow, getApiMode, hasMockOp, mockError, mockPage, mockResponse } from "@/lib/api/core";
 import { useInfiniteOp, useOpMutation } from "@/lib/api/core/hooks";
 import type { Subject } from "@/lib/api/core/keys";
-import { documentsApi } from "@/lib/api/documents";
+import { httpDocumentsApi } from "@/lib/api/documents/http";
 import type { Schema } from "@/lib/api/core/typed";
 import { demoPerson } from "@/lib/auth/demo-person";
 
@@ -162,7 +162,7 @@ export function uploadForm(subject: Subject, f: File, label?: string): FormData 
 export type FileSignedUrl = Schema<"SignedUrlRead">;
 
 /**
- * The short-lived signed link for a file: `GET /documents/{id}/download` (the documents adapter, not a copy of it).
+ * The short-lived signed link for a file: `GET /documents/{id}/download` (the documents http adapter, imported directly so the documents mock registry stays unloaded).
  * The mock answers the same `{ url, expires_at }` shape: the object URL of a file uploaded in this tab, or
  * `about:blank` for seeded demo files.
  */
@@ -170,7 +170,7 @@ export async function fileSignedUrl(item: FileItem): Promise<FileSignedUrl> {
   if (getApiMode() === "mock") {
     return { url: blobs.get(item.document_id + ":" + item.version) ?? "about:blank", expires_at: new Date(Date.now() + 5 * 60_000).toISOString() };
   }
-  return documentsApi.download(item.document_id);
+  return httpDocumentsApi.download(item.document_id);
 }
 
 /**
