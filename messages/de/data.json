@@ -1,0 +1,260 @@
+{
+  "tally": {
+    "title": "Tally",
+    "intro": "Rechnungen, Gutschriften und Quittungen gehen über die Tally-Bridge an Tally, ein kleines Programm auf dem Computer, auf dem Tally läuft. Ein Datensatz wird automatisch für Tally eingereiht, sobald er endgültig ist.",
+    "readOnly": "Sie können die Tally-Einrichtung sehen. Zum Ändern der Zuordnung brauchen Sie die Berechtigung, Geldeinstellungen zu ändern.",
+    "connection": {
+      "not_set_up": "Nicht eingerichtet",
+      "waiting_for_bridge": "Warte auf die Bridge",
+      "offline": "Offline",
+      "online": "Online"
+    },
+    "status": {
+      "title": "Verbindung",
+      "connection": "Verbindung",
+      "company": "Tally-Firma",
+      "notSet": "Nicht festgelegt",
+      "lastSeen": "Zuletzt gesehen {when}",
+      "lastSuccess": "Zuletzt gesendet {when}",
+      "neverSent": "Noch nichts gesendet",
+      "waiting": "Wartet auf Versand",
+      "attention": "Braucht Aufmerksamkeit",
+      "failed": "Fehlgeschlagen",
+      "succeeded": "In Tally",
+      "missingTitle": "Einige Datensätze können noch nicht gesendet werden"
+    },
+    "bridges": {
+      "title": "Bridges",
+      "version": "Bridge {version}",
+      "tallyUnknown": "Tally-Version nicht gemeldet",
+      "seen": "Gesehen {when}",
+      "companyClosed": "Die Firma ist auf diesem Computer in Tally nicht geöffnet. Öffnen Sie sie dort, damit Datensätze gesendet werden können.",
+      "none": "Noch keine Tally-Bridge verbunden."
+    },
+    "kinds": {
+      "sales_invoice": "Handelsrechnung",
+      "credit_note": "Gutschrift",
+      "debit_note": "Lastschriftanzeige",
+      "receipt": "Quittung",
+      "bank_charges": "Bankgebühren",
+      "forex_gain_loss": "Kursgewinn oder -verlust",
+      "ledger": "Konto",
+      "party": "Kontokorrent des Geschäftspartners"
+    },
+    "log": {
+      "title": "Sendeprotokoll",
+      "meta": "Jeder an Tally gesendete Datensatz, neueste zuerst",
+      "filter": "Anzeigen",
+      "kind": "Art",
+      "filters": {
+        "all": "Alle",
+        "needs_attention": "Braucht Aufmerksamkeit",
+        "failed": "Fehlgeschlagen",
+        "pending": "Wartend",
+        "succeeded": "In Tally"
+      },
+      "kinds": {
+        "all": "Alle Arten",
+        "ledger": "Kundenkonten",
+        "sales_voucher": "Verkaufsbelege",
+        "receipt_voucher": "Zahlungsbelege",
+        "credit_note_voucher": "Belege für Gutschriften",
+        "debit_note_voucher": "Belege für Lastschriftanzeigen",
+        "cancel_voucher": "Stornierungen",
+        "export_masters": "Namen aus Tally"
+      },
+      "empty": "Noch nichts an Tally gesendet",
+      "emptyFiltered": "Keine Treffer für diese Filter.",
+      "more": "Ältere Einträge laden",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, one {# Versuch} other {# Versuche}}",
+      "retry": "Erneut versuchen",
+      "retried": "Erneut eingereiht: {ref}",
+      "inTally": "Ist bereits in Tally",
+      "confirmTitle": "{ref} als bereits in Tally markieren?",
+      "confirmBody": "Tun Sie dies nur, wenn Sie den Eintrag im Tagebuch von Tally gefunden haben. EximFlow sendet ihn nicht erneut.",
+      "confirm": "Als in Tally markieren",
+      "confirmed": "Als in Tally markiert"
+    },
+    "map": {
+      "title": "Zuordnung",
+      "meta": "Namen genau so, wie sie in Tally stehen",
+      "groups": {
+        "company": "Firma und Startdatum",
+        "sales": "Verkauf und Notizen",
+        "receipts": "Zahlungseingänge und Bank",
+        "tax": "Steuer und Rundung",
+        "customers": "Kunden",
+        "rates": "Wechselkurse"
+      },
+      "enabled": "Datensätze an Tally senden",
+      "enabledHelp": "Endgültige Rechnungen, Anzeigen und Quittungen werden automatisch für Tally eingereiht.",
+      "company": "Tally-Firma",
+      "companyRequired": "Wählen Sie die Tally-Firma, bevor Sie das Senden einschalten.",
+      "syncFrom": "Datensätze senden ab Datum",
+      "syncFromHelp": "Leer lassen, um alle Datensätze zu senden.",
+      "salesLedger": "Verkaufskonto",
+      "creditNoteLedger": "Konto für Gutschriften",
+      "debitNoteLedger": "Konto für Lastschriftanzeigen",
+      "salesVoucher": "Belegart Verkauf",
+      "creditNoteVoucher": "Belegart Gutschrift",
+      "debitNoteVoucher": "Belegart Lastschriftanzeige",
+      "receiptVoucher": "Belegart Quittung",
+      "bankLedger": "Bankkonto",
+      "bankCharges": "Konto für Bankgebühren",
+      "forex": "Konto für Kursgewinn oder -verlust",
+      "roundOff": "Rundungskonto",
+      "customerGroup": "Kundengruppe",
+      "template": "Name des Kundenkontos",
+      "templateHelp": "Wird aus dem Kunden gebildet: legal_name, display_name, country oder currency, jeweils in geschweiften Klammern.",
+      "overrides": "{banks, plural, one {# Bankkonto} other {# Bankkonten}} und {parties, plural, one {# Kunde} other {# Kunden}} buchen auf ihr eigenes Konto.",
+      "currency": "Gebucht in {currency}",
+      "rateSource": "Zu verwendender Wechselkurs",
+      "rateSources": {
+        "any": "Jeder hinterlegte Kurs",
+        "reference": "Referenzkurs",
+        "bank": "Bankkurs",
+        "manual": "Von Hand eingegebener Kurs"
+      },
+      "rateMaxAge": "Ältester zu verwendender Kurs",
+      "days": "Tage",
+      "noNames": "Namen noch nicht aus Tally gelesen. Geben Sie bis dahin jeden Namen genau so ein, wie er in Tally steht.",
+      "namesRead": "Namen aus Tally gelesen {when}",
+      "refresh": "Namen aus Tally aktualisieren",
+      "refreshed": "Die Bridge wurde nach den Namen gefragt",
+      "typed": "„{name}“ verwenden",
+      "save": "Zuordnung speichern",
+      "saved": "Zuordnung gespeichert",
+      "discard": "Änderungen verwerfen",
+      "conflict": "Jemand anderes hat die Zuordnung geändert. Laden Sie neu, um sie zu sehen, und nehmen Sie Ihre Änderung dann erneut vor.",
+      "reload": "Neu laden"
+    },
+    "keys": {
+      "title": "Bridge-Schlüssel",
+      "meta": "Jede Tally-Bridge meldet sich mit einem eigenen Schlüssel an",
+      "new": "Neuer Schlüssel",
+      "createTitle": "Neuer Bridge-Schlüssel",
+      "label": "Name",
+      "labelHelp": "Wo der Schlüssel verwendet wird, zum Beispiel Buchhaltungs-PC.",
+      "create": "Schlüssel erstellen",
+      "empty": "Noch keine Schlüssel",
+      "more": "Weitere Schlüssel anzeigen",
+      "lastUsed": "Verwendet {when}",
+      "neverUsed": "Nie verwendet",
+      "expires": "Funktioniert nicht mehr ab {when}",
+      "states": {
+        "active": "Aktiv",
+        "expiring": "Läuft ab",
+        "expired": "Abgelaufen",
+        "revoked": "Widerrufen"
+      },
+      "replace": "Ersetzen",
+      "replaceTitle": "{label} ersetzen?",
+      "replaceBody": "Sie erhalten einen neuen Schlüssel. Der alte funktioniert noch 24 Stunden, damit Sie die Schlüsseldatei auf dem Tally-Computer aktualisieren und die Bridge neu starten können.",
+      "replaceConfirm": "Schlüssel ersetzen",
+      "revoke": "Widerrufen",
+      "revokeTitle": "{label} widerrufen?",
+      "revokeBody": "Die Bridge, die diesen Schlüssel verwendet, sendet sofort nicht mehr an Tally.",
+      "revokeConfirm": "Schlüssel widerrufen",
+      "revoked": "Schlüssel widerrufen",
+      "tokenTitle": "Ihr neuer Bridge-Schlüssel",
+      "tokenOnce": "Kopieren Sie ihn jetzt: Sie sehen ihn nicht noch einmal. Speichern Sie ihn in der Schlüsseldatei auf dem Tally-Computer.",
+      "copy": "Schlüssel kopieren",
+      "copied": "Kopiert",
+      "done": "Fertig"
+    },
+    "setup": {
+      "title": "Tally-Bridge einrichten",
+      "meta": "Einmal pro Tally-Computer",
+      "step1": "Aktivieren Sie in Tally den XML-Server auf Port 9000 und lassen Sie die Firma, an die Sie senden, geöffnet.",
+      "step2": "Erstellen Sie unter Bridge-Schlüssel einen Bridge-Schlüssel und speichern Sie ihn in einer Datei auf dem Tally-Computer.",
+      "step3": "Tragen Sie die EximFlow-Adresse in den Einstellungen der Bridge ein und starten Sie deren Prüfung. Die Bridge erscheint hier innerhalb einer Minute."
+    },
+    "tile": {
+      "attention": "{count, plural, one {# braucht einen Blick} other {# brauchen einen Blick}}"
+    }
+  },
+  "title": "Import und Export",
+  "intro": "Bringen Sie Daten aus den Tabellen herein, die Sie bereits verwenden, und holen Sie sie jederzeit heraus. Jede Liste hat außerdem ihren eigenen Export.",
+  "importButton": "Aus Excel importieren",
+  "show": "Anzeigen",
+  "more": "Ältere anzeigen",
+  "cancel": "Abbrechen",
+  "imports": {
+    "title": "Importe",
+    "meta": "Nichts wird angelegt, bis Sie die markierten Zeilen bestätigen",
+    "rows": "{count, plural, one {# Zeile} other {# Zeilen}}",
+    "kinds": {
+      "parties": "Geschäftspartner",
+      "products": "Produkte",
+      "contacts": "Kontakte"
+    },
+    "status": {
+      "mapping_proposed": "Spalten zuordnen",
+      "validated": "Zeilen geprüft",
+      "completed": "Importiert",
+      "failed": "Fehlgeschlagen"
+    },
+    "summaryDone": "{created} importiert, {invalid} zu korrigieren, {duplicate} existieren bereits",
+    "summaryOpen": "{valid} bereit, {invalid} zu korrigieren, {duplicate} existieren bereits",
+    "continue": "Weiter",
+    "otherKind": "Andere Datensätze",
+    "unavailable": "Hier noch nicht verfügbar",
+    "empty": {
+      "title": "Noch keine Importe",
+      "body": "Bringen Sie Geschäftspartner und Produkte aus den Tabellen ein, die Sie bereits verwenden. Laden Sie eine Vorlage herunter oder hochladen Sie Ihre eigene Datei."
+    },
+    "importFailedAgain": "{count, plural, one {Die # fehlgeschlagene Zeile erneut importieren} other {Die # fehlgeschlagenen Zeilen erneut importieren}}"
+  },
+  "exports": {
+    "title": "Exporte",
+    "meta": "Von Ihnen exportierte Listen; Links gelten einen Tag",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel"
+    },
+    "status": {
+      "queued": "Eingereiht",
+      "running": "Wird vorbereitet",
+      "ready": "Bereit",
+      "failed": "Fehlgeschlagen",
+      "expired": "Abgelaufen"
+    },
+    "size": "{rows} Zeilen · {size}",
+    "preparing": "Datei wird vorbereitet…",
+    "download": "Herunterladen",
+    "linkExpired": "Link abgelaufen; erneut exportieren",
+    "empty": {
+      "title": "Noch keine Exporte",
+      "body": "Verwenden Sie Exportieren auf einer beliebigen Liste (Geschäftspartner, Sendungen, Rechnungen), um sie herunterzuladen. Exporte erscheinen hier."
+    }
+  },
+  "workspace": {
+    "button": "Alles exportieren",
+    "title": "Vollständige Arbeitsbereich-Exporte",
+    "meta": "Jeder Datensatz, jede Datei und das Prüfprotokoll",
+    "requested": "Angefordert {when}",
+    "status": {
+      "queued": "Eingereiht",
+      "scheduled": "Geplant",
+      "running": "Wird vorbereitet",
+      "ready": "Bereit",
+      "retaining": "Für Unterlagen aufbewahrt",
+      "completed": "Fertig",
+      "cancelled": "Abgebrochen",
+      "failed": "Fehlgeschlagen",
+      "expired": "Abgelaufen"
+    },
+    "download": "Herunterladen ({size})",
+    "dialogTitle": "Den gesamten Arbeitsbereich exportieren",
+    "dialogBody": "Ein ZIP mit allem, per E-Mail an Sie gesendet, sobald es bereit ist.",
+    "point1": "Datensätze als CSV und JSON, Dateien im Originalformat und das vollständige Prüfprotokoll.",
+    "point2": "Der Download-Link wird Inhabern per E-Mail gesendet und ist 7 Tage gültig.",
+    "point3": "Große Arbeitsbereiche können bis zu einer Stunde dauern.",
+    "confirm": "Vollständigen Export starten",
+    "started": "Export gestartet. Wir senden Ihnen den Link per E-Mail, sobald er bereit ist.",
+    "running": "Ein Export wird bereits vorbereitet. Warten Sie, bis er fertig ist.",
+    "listsNote": "Brauchen Sie nur eine Liste?",
+    "listsLink": "Verwenden Sie Exportieren auf dieser Liste."
+  }
+}
