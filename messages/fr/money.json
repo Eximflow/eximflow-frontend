@@ -682,6 +682,27 @@
     "maxAmountHint": "Laissez vide pour aucune limite.",
     "save": "Enregistrer les paramètres"
   },
+  "scrip": {
+    "noProgrammes": "Aucun programme de votre pack pays ne paie en scrips.",
+    "claims": "Demandes créditées",
+    "noClaims": "Aucune demande créditée sans scrip pour ce programme.",
+    "creditedTotal": "Crédité : {amount}",
+    "expiryHint": "Renseignée à partir du pack pays",
+    "movements": "Historique",
+    "movementsTitle": "{number} : utilisations et cessions",
+    "noMovements": "Rien n'a encore été utilisé ni cédé.",
+    "reverse": "Annuler",
+    "reverseTitle": "Annuler cette écriture",
+    "reason": "Motif",
+    "reasonHint": "Conservé dans l'historique du scrip.",
+    "reversed": "Annulé",
+    "reversedBecause": "Annulé : {reason}",
+    "reversedToast": "Écriture annulée",
+    "discountHint": "remise {amount}",
+    "discountLine": "Cédé · remise {amount}",
+    "transferredDiscount": "Scrip cédé · remise {amount}",
+    "credited": "Crédité par les demandes"
+  },
   "supplierBills": {
     "segmentLabel": "Type de facture",
     "segmentSupplier": "Factures fournisseurs",
@@ -775,5 +796,82 @@
       "approvedNote": "Note d’approbation",
       "statusReason": "Motif"
     }
+  },
+  "taxTreatment": {
+    "title": "Traitement fiscal",
+    "label": "Traitement fiscal",
+    "choose": "Choisissez un traitement fiscal",
+    "loading": "Chargement des traitements fiscaux",
+    "loadError": "Impossible de charger les traitements fiscaux.",
+    "retry": "Réessayer",
+    "noPack": "Votre pack pays n'indique pas encore de traitements fiscaux.",
+    "locked": "Le traitement fiscal est figé une fois la facture émise.",
+    "readOnly": "Votre rôle peut consulter le traitement fiscal mais pas le modifier.",
+    "effect": {
+      "zero_rated": "Taux zéro",
+      "exempt": "Exonéré",
+      "reverse_charge": "Autoliquidation",
+      "taxed": "Taxé"
+    },
+    "whyNot": {
+      "destination": "Ne s'applique pas à cette destination",
+      "buyer_registration": "L'acheteur n'a pas de numéro d'immatriculation fiscale"
+    },
+    "toVerify": "Règle à vérifier",
+    "toVerifyHint": "Cette règle n'a pas encore été vérifiée auprès de la source officielle.",
+    "legend": "Imprimé sur la facture :",
+    "needs": "Requis : {items}",
+    "proof": "Justificatif : {proof}",
+    "buyerId": "{id} de l'acheteur",
+    "eInvoice": {
+      "label": "Référence de facture électronique",
+      "none": "Aucune référence enregistrée.",
+      "add": "Ajouter la référence de facture électronique",
+      "change": "Modifier la référence",
+      "title": "Référence de facture électronique",
+      "description": "Copiez la référence exactement comme le portail ou votre prestataire l'a émise.",
+      "scheme": "Schéma",
+      "reference": "Référence",
+      "qr": "Contenu du QR",
+      "save": "Enregistrer la référence",
+      "cancel": "Annuler",
+      "saved": "Référence de facture électronique enregistrée."
+    },
+    "problems": {
+      "title": "Émission impossible pour l'instant :",
+      "treatment_missing": "Choisissez un traitement fiscal",
+      "registration_missing": "L'immatriculation {registration} est manquante",
+      "registration_expired": "L'immatriculation {registration} a expiré le {date}",
+      "buyer_id_missing": "Le numéro {id} de l'acheteur est manquant",
+      "buyer_id_invalid": "Le numéro {id} de l'acheteur, {value}, n'est pas valide",
+      "e_invoice_reference_missing": "Référence {scheme} manquante",
+      "fixTreatment": "Choisir le traitement",
+      "fixRegistration": "Mettre à jour les immatriculations",
+      "fixBuyer": "Mettre à jour les identifiants de l'acheteur",
+      "fixEInvoice": "Ajouter la référence de facture électronique"
+    },
+    "doc": {
+      "CI": "Facture commerciale",
+      "CUSTOMS_DEC": "Déclaration en douane",
+      "BL": "Connaissement",
+      "SWB": "Lettre de transport maritime",
+      "AWB": "Lettre de transport aérien",
+      "CMR": "Lettre de voiture routière",
+      "COO": "Certificat d'origine",
+      "COO_PREF": "Certificat d'origine préférentielle",
+      "FREIGHT_INV": "Facture de fret",
+      "PAYMENT_ADVICE": "Avis de paiement"
+    },
+    "period": {
+      "year": "{count, plural, one {# an} other {# ans}}",
+      "month": "{count, plural, one {# mois} other {# mois}}",
+      "week": "{count, plural, one {# semaine} other {# semaines}}",
+      "day": "{count, plural, one {# jour} other {# jours}}",
+      "workingDay": "{count, plural, one {# jour ouvré} other {# jours ouvrés}}"
+    },
+    "within": "sous {period}",
+    "endOfMonth": "reporté à la fin de ce mois",
+    "dayOfMonth": "reporté au jour {day} de ce mois",
+    "anyOf": "l'un de {sets}"
   }
 }

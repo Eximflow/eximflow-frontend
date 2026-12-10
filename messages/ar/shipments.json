@@ -1005,7 +1005,38 @@
     "noIncentives": "لا مطالبات حوافز لهذه الشحنة.",
     "expected": "المتوقع",
     "receivedTotal": "المستلم",
-    "claimBy": "طالب بحلول {date}"
+    "claimBy": "طالب بحلول {date}",
+    "dest": {
+      "title": "متطلبات الوجهة",
+      "description": "ما تطلبه الوجهة بالإضافة إلى المستندات.",
+      "empty": "لا تطلب الوجهة شيئًا غير المستندات.",
+      "references": "المراجع",
+      "registrations": "التسجيلات",
+      "statements": "البيانات المطبوعة",
+      "source": "المصدر: {source}",
+      "blocks": "يعطّل: {stage}",
+      "stage": {
+        "planning": "التخطيط",
+        "booking": "الحجز",
+        "docs": "جاهز للشحن",
+        "customs": "الجمارك",
+        "at_sea": "في البحر",
+        "arrived": "عند الوصول",
+        "payment": "الدفع"
+      },
+      "verify": "قاعدة تحتاج إلى تحقق",
+      "statusRecorded": "مستلمة",
+      "statusNotRecorded": "غير مسجّلة",
+      "enter": "إدخال المرجع",
+      "recorded": "تم تسجيل {label}",
+      "held": "ساري",
+      "missing": "ناقص",
+      "openRegistrations": "فتح تسجيلاتنا",
+      "openKyc": "فتح ملف اعرف عميلك للطرف",
+      "willPrint": "ستُطبع",
+      "openToast": "لا يزال هناك متطلب للوجهة مفتوحًا. سجّله لمتابعة الشحنة.",
+      "openToastAction": "فتح الامتثال"
+    }
   },
   "tasks": {
     "title": "المهام",

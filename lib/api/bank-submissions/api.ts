@@ -1,10 +1,11 @@
 /** Bank submissions (BNK-01…BNK-05, LC-03f): the interface both adapters implement. Screens use the hooks. */
-import type { Page } from "@/lib/api/core/types";
 import type {
   AcceptanceIn,
   BankDiscrepancy,
   BankFacility,
   BankFacilityCreate,
+  BankFacilityPage,
+  BankFacilityQuery,
   BankFacilityUpdate,
   BankSubmission,
   BankSubmissionCreateInput,
@@ -39,8 +40,8 @@ export interface BankSubmissionsApi {
   /** BNK-03 waiver sought, then corrected / waived / refused. `version` is the discrepancy's. */
   updateDiscrepancy(id: string, discrepancyId: string, body: DiscrepancyUpdate, version: number): Promise<BankDiscrepancy>;
 
-  /* BNK-05 bank facilities. MOCK: none of these are in openapi.json yet (API_PLAN §9 "new"). */
-  facilities(query?: { include_archived?: boolean }): Promise<Page<BankFacility>>;
+  /* BNK-05 bank facilities: `/bank-facilities` and its drawdowns. */
+  facilities(query?: BankFacilityQuery): Promise<BankFacilityPage>;
   facility(id: string): Promise<BankFacility>;
   createFacility(body: BankFacilityCreate, opts?: WriteOptions): Promise<BankFacility>;
   updateFacility(id: string, body: BankFacilityUpdate, version: number): Promise<BankFacility>;

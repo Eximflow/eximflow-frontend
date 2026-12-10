@@ -46,9 +46,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   get_webhook_delivery: UNTRACKED,
   redeliver_webhook: UNTRACKED,
   list_webhook_events: UNTRACKED,
-  // SET-01 purchasing settings
-  get_purchasing_settings: UNTRACKED,
-  set_purchasing_settings: UNTRACKED,
   // TODO(sync): master entries are new backend ops without a screen or mock yet
   list_master_entries: UNTRACKED,
   create_master_entry: UNTRACKED,
@@ -62,10 +59,7 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   list_drives: DRIVES,
   update_drive: DRIVES,
   // data residency
-  get_workspace_residency: RESIDENCY,
   get_country_pack_residency: RESIDENCY,
-  // FX-01 realised FX
-  payments_realised_fx: UNTRACKED,
 };
 
 function screenTagged(): OperationId[] {

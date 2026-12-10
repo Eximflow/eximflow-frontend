@@ -115,6 +115,10 @@
       "label": "Claves de API",
       "description": "Claves para tus propios sistemas: alcances, rotación y registro de solicitudes"
     },
+    "purchasing": {
+      "label": "Compras",
+      "description": "Tolerancias de conciliación, recepción en exceso y alertas de caducidad"
+    },
     "data": {
       "label": "Importar y exportar",
       "description": "Trae datos desde Excel; importaciones y exportaciones anteriores"
@@ -1260,7 +1264,10 @@
       "signOut": "Cerrar sesión",
       "signedOut": "Se cerró la sesión en {device}",
       "signOutOthers": "Cerrar sesión en todos los demás",
-      "allOut": "Se cerró la sesión en tus otros dispositivos"
+      "allOut": "Se cerró la sesión en tus otros dispositivos",
+      "unknownDevice": "Dispositivo desconocido",
+      "unknownLocation": "Ubicación desconocida",
+      "loadFailed": "No se pudo cargar dónde tienes sesión iniciada. Inténtalo de nuevo."
     },
     "danger": {
       "title": "Eliminar espacio de trabajo",
@@ -1815,5 +1822,28 @@
   },
   "language": {
     "machineTranslated": "Traducción automática — revisión en curso"
+  },
+  "retention": {
+    "title": "Se conserva tras la eliminación",
+    "meta": "Los registros que la ley nos obliga a conservar y hasta cuándo",
+    "empty": "No se conserva nada: no hay registros legales.",
+    "count": "{count, plural, one {# registro} other {# registros}}",
+    "until": "se conserva hasta el {date}",
+    "defaultBasis": "Regla predeterminada de EximFlow: {years} años",
+    "startAssumed": "fecha de inicio supuesta"
+  },
+  "residency": {
+    "title": "Región de datos",
+    "meta": "Tu espacio de trabajo está alojado en {region}",
+    "metaNone": "Dónde se alojan tus datos",
+    "empty": "Aún no hay entidades legales.",
+    "entity": "Entidad legal en {country}",
+    "suggested": "Regiones sugeridas: {regions}",
+    "noSuggestion": "No se sugiere ninguna región para este país.",
+    "mismatch": "Tu espacio de trabajo está alojado en {region}, fuera de las regiones sugeridas ({regions}). Comprueba si tus normas locales exigen otra región.",
+    "noRules": "No se aplica ninguna regla de residencia.",
+    "toVerify": "Regla por verificar",
+    "duty": "Tu deber como responsable del tratamiento:",
+    "source": "Fuente {n}"
   }
 }

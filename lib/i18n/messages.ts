@@ -1,69 +1,25 @@
-import en from "@/messages/en";
-import { DEFAULT_LOCALE, type Locale } from "./config";
-import { pseudoMessages } from "./pseudo";
+import type en from "@/messages/en";
+import { english, loadNamespace, mergeMessages, type MessageTree } from "./catalogue";
+import { NAMESPACES, type Locale, type Namespace } from "./config";
 
 /** The shape of every catalogue: English is the source of truth for keys. */
 export type Messages = typeof en;
-export type MessageTree = { [key: string]: string | MessageTree };
-
-export const enMessages: Messages = en;
+export type { MessageTree };
+export { mergeMessages };
 
 /**
- * Catalogues per locale beyond English: each loads `messages/<locale>/index.ts` lazily, whatever namespaces it has
- * so far (the picker offers only complete ones, `available.gen.ts`). Missing keys fall back to English, key by key.
- * he and hi have no catalogue yet: they render English.
+ * English, by namespace. Complete on the server and in unit tests; in the browser it holds the core namespaces
+ * (lib/i18n/catalogue.ts) plus those loaded so far — client code reads strings through useT, which loads on demand.
  */
-const catalogues: Partial<Record<Locale, () => Promise<{ default: Partial<Record<keyof Messages, MessageTree>> }>>> = {
-  es: () => import("@/messages/es"),
-  fr: () => import("@/messages/fr"),
-  ar: () => import("@/messages/ar"),
-  de: () => import("@/messages/de"),
-  tr: () => import("@/messages/tr"),
-  "pt-BR": () => import("@/messages/pt-BR"),
-  "zh-Hans": () => import("@/messages/zh-Hans"),
-  "zh-Hant": () => import("@/messages/zh-Hant"),
-  ja: () => import("@/messages/ja"),
-  ko: () => import("@/messages/ko"),
-  vi: () => import("@/messages/vi"),
-  th: () => import("@/messages/th"),
-  id: () => import("@/messages/id"),
-  ms: () => import("@/messages/ms"),
-};
+export const enMessages: Messages = english as Messages;
 
-/** Deep-merges `over` onto `base` (strings in `over` win; missing keys keep English). */
-export function mergeMessages<T extends MessageTree>(base: T, over: MessageTree | undefined): T {
-  if (!over) return base;
-  const out: MessageTree = { ...base };
-  for (const [k, v] of Object.entries(over)) {
-    const b = base[k];
-    if (typeof v === "string") out[k] = v;
-    else if (b && typeof b === "object") out[k] = mergeMessages(b, v);
-    else out[k] = v;
-  }
-  return out as T;
-}
-
-let pseudoCache: Messages | null = null;
-
-/** All namespaces for a locale, with English fallback. */
-export async function loadMessages(locale: Locale): Promise<Messages> {
-  if (locale === DEFAULT_LOCALE || locale === "ar-XB") return enMessages;
-  if (locale === "en-XA") return (pseudoCache ??= pseudoMessages(enMessages as unknown as MessageTree) as unknown as Messages);
-  const load = catalogues[locale];
-  if (!load) return enMessages;
-  try {
-    const mod = await load();
-    return mergeMessages(enMessages as unknown as MessageTree, mod.default as MessageTree) as unknown as Messages;
-  } catch {
-    return enMessages;
-  }
-}
-
-/** Synchronous variant for locales that need no loading (English, pseudo-locales). */
-export function messagesSync(locale: Locale): Messages | null {
-  if (locale === DEFAULT_LOCALE || locale === "ar-XB") return enMessages;
-  if (locale === "en-XA") return (pseudoCache ??= pseudoMessages(enMessages as unknown as MessageTree) as unknown as Messages);
-  return catalogues[locale] ? null : enMessages;
+/**
+ * Namespaces for a locale (all of them by default), each merged over English key by key. The root layout loads
+ * the core namespaces; server code and tests load everything.
+ */
+export async function loadMessages(locale: Locale, namespaces: readonly Namespace[] = NAMESPACES): Promise<Messages> {
+  const trees = await Promise.all(namespaces.map((ns) => loadNamespace(locale, ns)));
+  return Object.fromEntries(namespaces.map((ns, i) => [ns, trees[i]])) as unknown as Messages;
 }
 
 let active: Messages = enMessages;
