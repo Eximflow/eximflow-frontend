@@ -5,11 +5,11 @@
  * document), `PATCH/DELETE /file-links/{id}` (relabel, remove — the document itself stays).
  */
 import { useQuery } from "@tanstack/react-query";
-import { DAY, HOUR, apiUrl, defineMockOp, fromNow, getApiMode, hasMockOp, mockError, mockPage, mockResponse } from "@/lib/api/core";
+import { DAY, HOUR, defineMockOp, fromNow, getApiMode, hasMockOp, mockError, mockPage, mockResponse } from "@/lib/api/core";
 import { useInfiniteOp, useOpMutation } from "@/lib/api/core/hooks";
 import type { Subject } from "@/lib/api/core/keys";
+import { httpDocumentsApi } from "@/lib/api/documents/http";
 import type { Schema } from "@/lib/api/core/typed";
-import { getAccessToken } from "@/lib/auth/token";
 import { demoPerson } from "@/lib/auth/demo-person";
 
 export type FileItem = Schema<"FileRead">;
@@ -159,23 +159,84 @@ export function uploadForm(subject: Subject, f: File, label?: string): FormData 
   return form;
 }
 
+export type FileSignedUrl = Schema<"SignedUrlRead">;
+
 /**
- * A URL the browser can show for a file (images, PDFs). In http mode the download needs the bearer token, so the
- * file is fetched and shown from an object URL.
+ * The short-lived signed link for a file: `GET /documents/{id}/download` (the documents http adapter, imported directly so the documents mock registry stays unloaded).
+ * The mock answers the same `{ url, expires_at }` shape: the object URL of a file uploaded in this tab, or
+ * `about:blank` for seeded demo files.
  */
-export async function fileObjectUrl(item: FileItem): Promise<string | null> {
-  if (getApiMode() === "mock") return blobs.get(item.document_id + ":" + item.version) ?? null;
-  const token = await getAccessToken();
-  const res = await fetch(apiUrl(`/documents/${encodeURIComponent(item.document_id)}/download`), { headers: token ? { Authorization: `Bearer ${token}` } : {} });
-  if (!res.ok) return null;
-  return URL.createObjectURL(await res.blob());
+export async function fileSignedUrl(item: FileItem): Promise<FileSignedUrl> {
+  if (getApiMode() === "mock") {
+    return { url: blobs.get(item.document_id + ":" + item.version) ?? "about:blank", expires_at: new Date(Date.now() + 5 * 60_000).toISOString() };
+  }
+  return httpDocumentsApi.download(item.document_id);
+}
+
+/**
+ * The link to save a file from: the browser navigates to the signed URL. The backend signs it as an attachment with
+ * the file's name, and storage needs no CORS for a navigation. Null when there is nothing to download.
+ */
+export async function fileDownloadUrl(item: FileItem): Promise<string | null> {
+  try {
+    const signed = await fileSignedUrl(item);
+    return !signed.url || signed.url === "about:blank" ? null : signed.url;
+  } catch {
+    return null;
+  }
+}
+
+export interface FilePreviewSource {
+  /** Shown inline (an object URL); null when the file can't be read here. */
+  src: string | null;
+  /** Revoke `src` when the preview closes (only object URLs made by the preview). */
+  revoke: boolean;
+  /** The signed link, for an "Open file" link when `src` is null. */
+  openUrl: string | null;
+  /** When the signed link stops working (epoch ms). */
+  expiresAt: number;
+}
+
+const PREVIEW_MAX_AGE = 10 * 60_000;
+const PREVIEW_MARGIN = 30_000;
+
+/**
+ * What the preview shows. The file is read from the signed link where storage allows a cross-origin read; where it
+ * doesn't, `src` is null and the caller offers `openUrl` as a link (an iframe on an attachment URL would start a
+ * download instead of showing the file).
+ */
+export async function fileObjectUrl(item: FileItem): Promise<FilePreviewSource | null> {
+  let signed: FileSignedUrl;
+  try {
+    signed = await fileSignedUrl(item);
+  } catch {
+    return null;
+  }
+  if (!signed.url || signed.url === "about:blank") return null;
+  const expiresAt = Date.parse(signed.expires_at) || Date.now() + PREVIEW_MAX_AGE;
+  if (signed.url.startsWith("blob:")) return { src: signed.url, revoke: false, openUrl: signed.url, expiresAt };
+  try {
+    const res = await fetch(signed.url);
+    if (res.ok) return { src: URL.createObjectURL(await res.blob()), revoke: true, openUrl: signed.url, expiresAt };
+  } catch {
+    /* storage refuses a cross-origin read: fall back to a link */
+  }
+  return { src: null, revoke: false, openUrl: signed.url, expiresAt };
+}
+
+/** Fresh for 10 minutes, but never past the signed link's expiry (minus a margin). */
+export function previewStaleTime(data: FilePreviewSource | null | undefined, now = Date.now()): number {
+  if (!data) return 0;
+  return Math.max(0, Math.min(PREVIEW_MAX_AGE, data.expiresAt - now - PREVIEW_MARGIN));
 }
 
 export function useFilePreview(item: FileItem | null) {
   return useQuery({
     queryKey: ["files", "preview", item?.document_id, item?.version],
     enabled: !!item,
-    staleTime: 10 * 60_000,
+    staleTime: (q) => previewStaleTime(q.state.data),
+    // Object URLs are revoked when the preview closes, so a reopened preview must read the file again.
+    gcTime: 0,
     queryFn: () => (item ? fileObjectUrl(item) : null),
   });
 }

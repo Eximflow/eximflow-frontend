@@ -2,14 +2,14 @@
 
 // W-07 Files — attach (drag and drop or choose), preview, download, label, versions; removing unlinks the file
 // from this record (the document itself stays in Documents).
-import { useRef, useState, type DragEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent } from "react";
 import { errorMessage } from "@/lib/api/core/errors";
 import type { Subject } from "@/lib/api/core/keys";
 import { cn } from "@/lib/cn";
 import { Dialog } from "@/components/ui/overlay";
 import { useToast } from "@/components/ui/toast";
 import { IconUpload } from "@/components/ui/icons";
-import { ACCEPTED_TYPES, MAX_FILE_BYTES, fileObjectUrl, formatBytes, uploadForm, useFilePreview, useFiles, useUnlinkFile, useUpdateFileLink, useUploadFile, type FileItem } from "@/lib/api/files";
+import { ACCEPTED_TYPES, MAX_FILE_BYTES, fileDownloadUrl, formatBytes, uploadForm, useFilePreview, useFiles, useUnlinkFile, useUpdateFileLink, useUploadFile, type FileItem } from "@/lib/api/files";
 import { useMembers, memberName } from "@/lib/api/comments";
 import { Menu } from "../_adapters/menu";
 import { usePatternsT } from "../i18n";
@@ -31,7 +31,10 @@ function TypeIcon({ mime }: { mime: string }) {
 function Preview({ item, onClose }: { item: FileItem; onClose: () => void }) {
   const t = usePatternsT();
   const preview = useFilePreview(item);
-  const url = preview.data;
+  const url = preview.data?.src;
+  const openUrl = preview.data?.openUrl;
+  const revoke = preview.data?.revoke ? url : null;
+  useEffect(() => () => void (revoke && URL.revokeObjectURL(revoke)), [revoke]);
   return (
     <Dialog open onClose={onClose} title={item.label ?? item.original_filename} className="w-[min(920px,calc(100vw-24px))]">
       <div className="flex h-[calc(var(--dvh)*0.7)] items-center justify-center bg-canvas p-3">
@@ -46,6 +49,11 @@ function Preview({ item, onClose }: { item: FileItem; onClose: () => void }) {
           <div className="flex flex-col items-center gap-2 text-center">
             <TypeIcon mime={item.mime_type} />
             <p className="m-0 text-[13px] text-ink-3">{t("files.noPreview")}</p>
+            {openUrl && (
+              <a href={openUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[13px] font-medium text-action hover:underline">
+                {t("files.openFile")}
+              </a>
+            )}
           </div>
         )}
       </div>
@@ -98,14 +106,16 @@ export function FilesPanel({ subject, readOnly, className }: { subject: Subject;
   };
 
   const download = async (item: FileItem) => {
-    const url = await fileObjectUrl(item);
+    const url = await fileDownloadUrl(item);
     if (!url) {
       toast(t("files.downloadUnavailable"), { tone: "info" });
       return;
     }
+    // Navigate to the signed link: the backend signs it as an attachment named for the file.
     const a = document.createElement("a");
     a.href = url;
     a.download = item.original_filename;
+    a.rel = "noopener";
     a.click();
   };
 

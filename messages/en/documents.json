@@ -1063,7 +1063,8 @@
       "edited": "The source was edited by hand after the designer saved it: change it below, or reopen the layout.",
       "standard": "This template is the EximFlow standard layout: change its wording in the source below, or lay it out with blocks.",
       "empty": "Write the template below, or lay the page out with blocks."
-    }
+    },
+    "checkedByPreview": "This template uses features the editor can’t check here. The preview below shows the result."
   },
   "variants": {
     "title": "Buyer variants",
@@ -1306,7 +1307,8 @@
       "gross": "gross weight",
       "containers": "container numbers",
       "incoterm": "delivery terms",
-      "payment": "payment terms"
+      "payment": "payment terms",
+      "discount": "discount"
     },
     "sketch": {
       "nothing": "Nothing ticked",
@@ -1446,5 +1448,162 @@
       "issued_before_applied": "The issue date can't be before the application date.",
       "exporting_country_required": "The shipment has no exporting country. Set it on the shipment first."
     }
+  },
+  "signatures": {
+    "title": "Digital signatures",
+    "loading": "Checking the signatures…",
+    "empty": "No digital signatures in this file.",
+    "noAccess": "You don't have access to this document's signatures.",
+    "unknownSigner": "Unknown signer",
+    "wholeDocument": "Whole document",
+    "partOfDocument": "Part of the document",
+    "state": {
+      "ok": "Valid",
+      "warn": "Check",
+      "block": "Not valid"
+    },
+    "revocationNotChecked": "Revocation not checked",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Changed after signing",
+      "signature_invalid": "The signature doesn't match the file",
+      "not_whole_document": "Doesn't cover the whole document",
+      "illegal_modifications": "Changed after signing in a way that isn't allowed",
+      "certificate_not_valid_at_signing_time": "The certificate wasn't valid when this was signed",
+      "chain_not_verified": "Certificate chain not verified",
+      "revocation_not_checked": "Revocation not checked",
+      "signature_unreadable": "The signature can't be read"
+    },
+    "sign": {
+      "option": "Sign digitally as {name}",
+      "signatory": "Sign as",
+      "reason": "Reason",
+      "reasonPlaceholder": "e.g. Commercial invoice",
+      "hint": "The finalised PDF is signed with {name}'s certificate and becomes the next version.",
+      "done": "{title} finalised and signed"
+    },
+    "errors": {
+      "certificate_invalid": "Couldn't open this certificate - check the file and password",
+      "certificate_expired": "This signatory's certificate has expired.",
+      "not_signatory": "Only this signatory or an owner can sign as them.",
+      "sign_requires_final": "Only a finalised document can be signed.",
+      "no_certificate": "This signatory has no signing certificate."
+    }
+  },
+  "legalisation": {
+    "title": "Legalisation",
+    "description": "Stamps and attestations a buyer's country asks for before it accepts the documents.",
+    "start": "Start legalisation",
+    "empty": "No legalisation yet",
+    "emptyBody": "Start a job when the buyer's country needs documents stamped by a chamber, ministry or embassy.",
+    "jobTitle": "Legalisation · {country}",
+    "jobTitleNone": "Legalisation",
+    "open": "Open {name}",
+    "documentsCount": "{count, plural, one {# document} other {# documents}}",
+    "stepsProgress": "{done} of {total} steps done",
+    "neededBy": "Needed by {date}",
+    "neededIn": "{days, plural, =0 {today} one {in # day} other {in # days}}",
+    "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+    "feesTotal": "Fees paid: {amount}",
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "done": "Done",
+      "blocked": "Blocked"
+    },
+    "stepStatus": {
+      "pending": "Pending",
+      "submitted": "Submitted",
+      "done": "Done",
+      "rejected": "Rejected"
+    },
+    "kind": {
+      "chamber_of_commerce": "Chamber of commerce",
+      "ministry_of_foreign_affairs": "Foreign ministry",
+      "embassy": "Embassy",
+      "consulate": "Consulate",
+      "apostille": "Apostille",
+      "notary": "Notary",
+      "other": "Other"
+    },
+    "drawer": {
+      "createTitle": "Start legalisation",
+      "createDescription": "Choose the documents. The steps are filled in from the buyer's rules; you can change them before the first one starts.",
+      "close": "Close",
+      "cancel": "Cancel",
+      "create": "Start",
+      "readOnly": "You can view this job but not change it."
+    },
+    "fields": {
+      "documents": "Documents to legalise",
+      "documentsEmpty": "This shipment has no documents yet. Add them in the list above first.",
+      "destination": "Destination country",
+      "destinationHint": "Leave empty to use the shipment's destination.",
+      "neededBy": "Needed by",
+      "note": "Note"
+    },
+    "details": {
+      "title": "Details",
+      "save": "Save details",
+      "saved": "Details saved."
+    },
+    "steps": {
+      "title": "Steps",
+      "hint": "Steps go in order. Only the next one can be recorded.",
+      "locked": "The list can't change once a step has started.",
+      "add": "Add a step",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "remove": "Remove {name}",
+      "kindLabel": "Step {number}",
+      "save": "Save steps",
+      "saved": "Steps saved.",
+      "reset": "Discard changes",
+      "saveFirst": "Save the step changes before recording progress.",
+      "none": "No steps yet.",
+      "required": "The buyer has no rule for these documents. Add the steps yourself."
+    },
+    "step": {
+      "submit": "Mark submitted",
+      "done": "Mark done",
+      "reject": "Reject",
+      "resubmit": "Submit again",
+      "doneOn": "Date done",
+      "reference": "Reference",
+      "fee": "Fee",
+      "feeHint": "Optional",
+      "reason": "Why was it rejected?",
+      "confirmDone": "Save as done",
+      "confirmReject": "Record rejection",
+      "cancel": "Cancel",
+      "submittedOn": "Submitted {date}",
+      "doneOnText": "Done {date}",
+      "rejectedBecause": "Rejected: {reason}",
+      "recorded": "Step recorded.",
+      "next": "Next"
+    },
+    "validation": {
+      "pickDocuments": "Choose at least one document.",
+      "doneOnRequired": "Enter the date it was done.",
+      "doneOnFuture": "The date can't be in the future.",
+      "feeNumber": "Enter the fee as a number.",
+      "reasonRequired": "Say why it was rejected."
+    },
+    "errors": {
+      "legalisation_document_foreign": "One of these documents isn't on this shipment.",
+      "step_transition_invalid": "That step can't move that way. Steps go in order: finish the one before first.",
+      "steps_locked": "The steps can't change once one has started.",
+      "reason_required": "Say why it was rejected.",
+      "conflict": "Someone changed this job after you opened it. Reload to see their changes.",
+      "reload": "Reload",
+      "legalisation_steps_required": "None of these documents has a legalisation rule on the buyer, so add the steps yourself.",
+      "step_dates_invalid": "The dates don't fit the step's status, or it finished before it was submitted.",
+      "legalisation_fee": "That fee has more decimals than the currency allows.",
+      "fee_precision": "That fee has more decimals than the currency allows.",
+      "step_out_of_order": "Finish the previous step before submitting this one.",
+      "step_reopen_blocked": "Reopen the later steps first: one of them has already started."
+    },
+    "started": "Legalisation started.",
+    "notFound": "This legalisation job is no longer on the shipment."
   }
 }

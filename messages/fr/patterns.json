@@ -472,7 +472,8 @@
     "removeBody": "Il est retiré de cet enregistrement uniquement. Le document reste dans Documents et sur les autres enregistrements.",
     "removeConfirm": "Retirer le fichier",
     "removed": "Fichier retiré de cet enregistrement",
-    "downloadUnavailable": "Ce fichier de démonstration n’a pas de contenu à télécharger."
+    "downloadUnavailable": "Ce fichier de démonstration n’a pas de contenu à télécharger.",
+    "openFile": "Ouvrir le fichier"
   },
   "comments": {
     "mention": "Personnes à mentionner",

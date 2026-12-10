@@ -81,8 +81,8 @@ export function useCreateRemittance() {
 
 /** RLS-03. */
 export function useAllocateRemittance() {
-  return useMoneyMutation<{ id: string; body: RemittanceAllocate }, RemittanceDetail>({
-    mutationFn: ({ id, body }, idempotencyKey) => proceedsApi.allocateRemittance(id, body, { idempotencyKey }),
+  return useMoneyMutation<{ id: string; version: number; body: RemittanceAllocate }, RemittanceDetail>({
+    mutationFn: ({ id, version, body }, idempotencyKey) => proceedsApi.allocateRemittance(id, body, version, { idempotencyKey }),
     affects: ["remittance"],
     idempotent: true,
     onSuccess: (qc, r) => qc.setQueryData(proceedsKeys.remittance(r.id), r),
@@ -90,8 +90,8 @@ export function useAllocateRemittance() {
 }
 
 export function useUndoRemittanceAllocation() {
-  return useMoneyMutation<{ id: string; allocationId: string; reason?: string | null }, RemittanceDetail>({
-    mutationFn: ({ id, allocationId, reason }) => proceedsApi.undoRemittanceAllocation(id, allocationId, reason),
+  return useMoneyMutation<{ id: string; allocationId: string; version: number; reason?: string | null }, RemittanceDetail>({
+    mutationFn: ({ id, allocationId, version, reason }) => proceedsApi.undoRemittanceAllocation(id, allocationId, version, reason),
     affects: ["remittance"],
     optimistic: (qc, { id, allocationId }) => patchQueries<RemittanceDetail>(qc, proceedsKeys.remittance(id), (r) => ({ ...r, allocations: r.allocations.filter((a) => a.id !== allocationId) })),
     onSuccess: (qc, r) => qc.setQueryData(proceedsKeys.remittance(r.id), r),

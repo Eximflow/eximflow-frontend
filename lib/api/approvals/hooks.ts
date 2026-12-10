@@ -5,6 +5,7 @@
  * Approve / reject / batch approve are optimistic: the item leaves every pending queue at once (tab counts too)
  * and comes back if the API refuses (the screen shows why: 409 decided or expired, 403 limit, 409 scanner block).
  */
+import { useRef } from "react";
 import { useMutation, useQuery, useQueryClient, type InfiniteData, type QueryClient, type QueryKey } from "@tanstack/react-query";
 import { etagFor } from "@/lib/api/core/etag";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
@@ -160,8 +161,20 @@ export function useUndoApproval() {
 /** "This was wrong" on something done automatically (AG1.3). */
 export function useReportWrong() {
   const qc = useQueryClient();
+  const idem = useIdempotencyKey();
+  // One key per logical report: a retry of the same reason and note reuses it; a changed reason or note gets a new one.
+  const last = useRef<string | null>(null);
   return useMutation({
-    mutationFn: ({ outboxItemId, reasonCode, note }: { outboxItemId: string; reasonCode: RejectReasonCode; note?: string | null }) => approvalsApi.reportWrong(outboxItemId, reasonCode, note),
+    mutationFn: ({ outboxItemId, reasonCode, note }: { outboxItemId: string; reasonCode: RejectReasonCode; note?: string | null }) => {
+      const sig = JSON.stringify([outboxItemId, reasonCode, note ?? null]);
+      if (last.current !== sig) idem.reset();
+      last.current = sig;
+      return approvalsApi.reportWrong(outboxItemId, reasonCode, note, { idempotencyKey: idem.key() });
+    },
+    onSuccess: () => {
+      idem.reset();
+      last.current = null;
+    },
     onSettled: () => settle(qc),
   });
 }

@@ -833,7 +833,9 @@
       "kindInvalid": "Elige un tipo de widget",
       "measureInvalid": "Elige un número para mostrar",
       "groupByInvalid": "Este informe no se puede agrupar así",
-      "groupByRequired": "Elige por qué graficar"
+      "groupByRequired": "Elige por qué graficar",
+      "teamNotAllowed": "Solo los administradores del espacio de trabajo pueden crear paneles para todos.",
+      "defaultNotAllowed": "Solo los administradores del espacio de trabajo pueden definir el panel predeterminado del equipo."
     },
     "add": "Añadir widget",
     "addHelp": "Elige un informe, qué mostrar y con qué tamaño.",
@@ -878,7 +880,11 @@
     "explain": "Explicar con Purser",
     "explainQuestion": "Explica el panel {name}: ¿qué cambió y qué requiere atención?",
     "byTitle": "{report} por {by}",
-    "moreRows": "{count, plural, one {# fila más} other {# filas más}} en el informe"
+    "moreRows": "{count, plural, one {# fila más} other {# filas más}} en el informe",
+    "widgetInvalid": "Este widget tiene un problema. Cámbialo o quítalo y vuelve a guardar.",
+    "staleTitle": "Este panel ha cambiado",
+    "staleBody": "Alguien guardó una versión más reciente. Recarga para verla y vuelve a hacer tu cambio.",
+    "reload": "Recargar"
   },
   "ai": {
     "ask": "Pregunta con tus palabras",

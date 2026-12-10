@@ -95,6 +95,17 @@ describe("tasks (mock adapter)", () => {
     expect((await rejects(tasksApi.removeItem(t.id, "nope", etagFor(removed.version)))).kind).toBe("not_found");
   });
 
+  it("refuses a stale If-Match on every checklist write (412) and bumps once per change", async () => {
+    const t = await tasksApi.create(newTask({ subject_type: "shipment", subject_id: SHIPMENT.exp0418, title: "Stale", checklist: ["One", "Two"] }));
+    const first = await tasksApi.updateItem(t.id, t.checklist[0].id, { done: true }, etagFor(t.version));
+    expect(first.version).toBe(t.version + 1);
+    expect(await rejects(tasksApi.updateItem(t.id, t.checklist[1].id, { done: true }, etagFor(t.version)))).toBeInstanceOf(ConflictError);
+    expect(await rejects(tasksApi.addItem(t.id, { label: "Three" }, etagFor(t.version)))).toBeInstanceOf(ConflictError);
+    expect(await rejects(tasksApi.removeItem(t.id, t.checklist[1].id, etagFor(t.version)))).toBeInstanceOf(ConflictError);
+    const second = await tasksApi.updateItem(t.id, t.checklist[1].id, { done: true }, etagFor(first.version));
+    expect(second.version).toBe(t.version + 2);
+  });
+
   it("needs trade:write to change tasks", async () => {
     const [t] = (await tasksApi.list({ assignee: "me", open: true })).items;
     mockSession.configure({ permissions: ["trade:read"] });

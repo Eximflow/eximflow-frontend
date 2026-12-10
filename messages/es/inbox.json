@@ -498,5 +498,140 @@
       "locale": "Usa un código como en, de-DE o pt-BR"
     }
   },
-  "searchShort": "Buscar"
+  "searchShort": "Buscar",
+  "cases": {
+    "title": "Casos",
+    "noun": "casos",
+    "search": "Buscar por número o asunto",
+    "unassigned": "Sin asignar",
+    "status": {
+      "open": "Abierto",
+      "waiting_on_party": "Esperando a la parte",
+      "waiting_on_us": "Esperando al equipo",
+      "reopened": "Reabierto",
+      "resolved": "Resuelto",
+      "closed": "Cerrado"
+    },
+    "priority": {
+      "urgent": "Urgente",
+      "high": "Alta",
+      "normal": "Normal",
+      "low": "Baja"
+    },
+    "category": {
+      "documents": "Documentos",
+      "quality": "Calidad",
+      "delivery": "Entrega",
+      "payment": "Pago",
+      "commercial": "Comercial",
+      "other": "Otro"
+    },
+    "col": {
+      "ref": "Caso",
+      "subject": "Asunto",
+      "party": "Parte",
+      "category": "Categoría",
+      "priority": "Prioridad",
+      "owner": "Responsable",
+      "due": "Vence",
+      "status": "Estado",
+      "opened": "Abierto"
+    },
+    "quick": {
+      "mine": "Míos",
+      "overdue": "Vencidos",
+      "open": "Abiertos"
+    },
+    "list": {
+      "emptyTitle": "Aún no hay casos",
+      "emptyBody": "Abre un caso desde una conversación de la bandeja de entrada para seguir una solicitud o una queja hasta resolverla.",
+      "openInbox": "Ir a la bandeja de entrada"
+    },
+    "open": {
+      "action": "Abrir un caso",
+      "title": "Abrir un caso",
+      "description": "Sigue esta conversación como un caso con responsable, prioridad y fecha límite.",
+      "category": "Categoría",
+      "priority": "Prioridad",
+      "subject": "Asunto",
+      "subjectHint": "Deja el asunto de la conversación o indica de qué trata el caso.",
+      "submit": "Abrir caso",
+      "done": "Caso {ref} abierto",
+      "blocked": "Vincula esta conversación a un cliente o proveedor antes de abrir un caso.",
+      "existsGeneric": "Esta conversación ya tiene un caso.",
+      "chip": "Caso {ref}",
+      "chipLabel": "Abrir el caso {ref}"
+    },
+    "record": {
+      "screen": "Caso",
+      "noun": "caso",
+      "overview": "Resumen",
+      "tasks": "Tareas",
+      "files": "Archivos",
+      "history": "Historial",
+      "description": "Descripción",
+      "descriptionEmpty": "Aún no hay descripción.",
+      "resolution": "Cómo se resolvió",
+      "priority": "Prioridad",
+      "owner": "Responsable",
+      "due": "Vence",
+      "category": "Categoría",
+      "opened": "Abierto",
+      "closedBanner": "Este caso está cerrado. Reabre el caso para cambiarlo.",
+      "readOnly": "Tu rol puede leer los casos, pero no cambiarlos.",
+      "moved": "{ref} ahora está: {status}",
+      "back": "Casos"
+    },
+    "move": {
+      "waiting_on_party": "Esperando a la parte",
+      "waiting_on_us": "Esperando al equipo",
+      "open": "Volver a abierto",
+      "resolved": "Resolver con nota",
+      "closed": "Cerrar",
+      "reopened": "Reabrir"
+    },
+    "resolve": {
+      "title": "Resolver {ref}",
+      "description": "Indica qué se hizo. La nota queda en el caso.",
+      "note": "Qué se hizo",
+      "placeholder": "Se envió a la parte el borrador del BL v2 corregido",
+      "required": "Indica qué se hizo antes de resolver",
+      "submit": "Resolver caso"
+    },
+    "links": {
+      "title": "Registros vinculados",
+      "empty": "Aún no hay nada vinculado. Vincula el pedido, el embarque o la factura de los que trata este caso.",
+      "add": "Vincular un registro",
+      "remove": "Desvincular {ref}",
+      "removed": "{ref} desvinculado",
+      "added": "{ref} vinculado",
+      "pickTitle": "Vincular un registro",
+      "pickDescription": "Elige el pedido, el embarque o la factura de los que trata este caso.",
+      "search": "Buscar por número o parte",
+      "noResults": "No hay registros que coincidan.",
+      "kind": {
+        "sales_order": "Pedido de venta",
+        "purchase_order": "Pedido de compra",
+        "shipment": "Embarque",
+        "invoice": "Factura",
+        "return": "Devolución"
+      },
+      "conversation": "Conversación vinculada",
+      "openConversation": "Abrir la conversación",
+      "noConversation": "Este caso no se abrió desde una conversación."
+    },
+    "settings": {
+      "tab": "Casos",
+      "title": "Plazos de respuesta",
+      "description": "Cuántas horas tiene el equipo para responder a un caso, según su prioridad. La fecha límite de un caso nuevo se calcula con estos plazos.",
+      "hours": "Horas",
+      "hoursFor": "Plazo de respuesta para casos con prioridad {priority}, en horas",
+      "save": "Guardar plazos",
+      "saved": "Plazos de respuesta guardados",
+      "readOnly": "Solo quienes gestionan los ajustes pueden cambiar los plazos de respuesta.",
+      "range": "Usa horas enteras de 1 a 1440",
+      "required": "Indica las horas",
+      "hint": "Se aplica a los casos que se abran o cambien de prioridad a partir de ahora."
+    }
+  }
 }

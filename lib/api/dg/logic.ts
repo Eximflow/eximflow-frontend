@@ -101,7 +101,7 @@ export function buildDgLines(s: Pick<OpsShipment, "lines" | "dg">, containers: r
         {
           line_id: line.id,
           line_no: line.line_no,
-          product_id: line.product_id,
+          product_id: line.product_id ?? "",
           un_number: dg.un_number,
           proper_shipping_name: dg.proper_shipping_name,
           technical_name: null,
@@ -131,6 +131,19 @@ export function mergeDgLines(fresh: readonly DgDeclarationLine[], saved: readonl
   });
 }
 
+/** Header fields a DGD can't be drafted without (same order as the backend's `missing`). */
+export const DG_REQUIRED_HEADER = ["emergency_contact_name", "emergency_contact_phone", "signatory_name", "place_of_signing"] as const;
+
+/** The backend rule: "N.O.S." (dots required) anywhere in the uppercased proper shipping name. */
+const isNos = (name: string) => name.toUpperCase().includes("N.O.S.");
+
+/** What the declaration still needs: empty required header fields, then `lines.<line_no>.technical_name` per n.o.s. line. */
+export function dgMissing(d: Pick<DgDeclaration, "lines" | "emergency_contact_name" | "emergency_contact_phone" | "signatory_name" | "place_of_signing">): string[] {
+  const out: string[] = DG_REQUIRED_HEADER.filter((k) => !d[k]?.trim());
+  for (const l of d.lines) if (isNos(l.proper_shipping_name) && !l.technical_name?.trim()) out.push(`lines.${l.line_no}.technical_name`);
+  return out;
+}
+
 export function applyDgWrite(d: DgDeclaration, w: DgDeclarationWrite): DgDeclaration {
   const next: DgDeclaration = { ...d };
   for (const k of ["emergency_contact_name", "emergency_contact_phone", "signatory_name", "signatory_position", "place_of_signing", "packing_certificate_name", "additional_information"] as const) {
@@ -139,9 +152,10 @@ export function applyDgWrite(d: DgDeclaration, w: DgDeclarationWrite): DgDeclara
   if (w.lines) {
     next.lines = d.lines.map((l) => {
       const p = w.lines!.find((x) => x.line_id === l.line_id);
-      return p ? { ...l, technical_name: p.technical_name ?? null, limited_quantity: p.limited_quantity, net_quantity: p.net_quantity ?? null, net_quantity_unit: p.net_quantity_unit ?? null } : l;
+      return p ? { ...l, technical_name: p.technical_name ?? null, limited_quantity: p.limited_quantity ?? l.limited_quantity, net_quantity: p.net_quantity == null ? null : String(p.net_quantity), net_quantity_unit: p.net_quantity_unit ?? null } : l;
     });
   }
+  next.missing = dgMissing(next);
   return next;
 }
 

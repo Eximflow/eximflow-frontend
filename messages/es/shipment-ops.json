@@ -127,6 +127,11 @@
     "send": "Enviar al transitario",
     "askOwner": "Pedir a un propietario que lo envíe",
     "changedSinceSent": "Cambió desde que se envió: redáctalo y envíalo de nuevo.",
+    "statusDraft": "Editado desde el último documento SI: redáctalo de nuevo antes de enviar.",
+    "statusDrafted": "El documento SI coincide con estas instrucciones y está listo para enviar.",
+    "reloadTitle": "Estas instrucciones cambiaron",
+    "reloadBody": "Otra persona cambió estas instrucciones de embarque después de que las abrieras. Recarga para ver lo último y vuelve a hacer tu cambio.",
+    "reload": "Recargar",
     "setForwarder": "Definir el transitario",
     "pane": "Vista",
     "paneForm": "Datos",
@@ -859,7 +864,20 @@
     "sdsMatch": "UN {un}, clase {cls}, GE {pg} coinciden con la sección 14 de la FDS.",
     "noDgBody": "Ninguno de los productos de las líneas de carga tiene datos de mercancías peligrosas. Si alguno debería tenerlos, añádelos en el producto.",
     "productsLink": "Abrir productos",
-    "sdsHelp": "Compara el número ONU, la clase y el grupo de embalaje con la ficha de datos de seguridad de cada producto."
+    "sdsHelp": "Compara el número ONU, la clase y el grupo de embalaje con la ficha de datos de seguridad de cada producto.",
+    "missingTitle": "Falta para finalizar",
+    "missing": {
+      "emergency_contact_name": "Nombre del contacto de emergencia",
+      "emergency_contact_phone": "Teléfono de emergencia 24 horas",
+      "signatory_name": "Nombre de quien firma",
+      "place_of_signing": "Lugar de la firma"
+    },
+    "missingTechnical": "Nombre técnico de la línea {line} (N.E.P.)",
+    "staleTitle": "Esta declaración cambió",
+    "staleBody": "Alguien la cambió después de que la cargaste. Recarga para ver la última versión; tus cambios sin guardar se reemplazarán.",
+    "reload": "Recargar",
+    "missingOther": "Falta otro dato",
+    "reasonTooShort": "Indica un motivo de al menos 5 caracteres."
   },
   "closed": {
     "title": {
@@ -867,5 +885,33 @@
       "cancelled": "Este embarque se canceló"
     },
     "body": "Las reservas, los contenedores y los documentos se quedan como estaban y no se pueden modificar aquí."
+  },
+  "labels": {
+    "action": "Imprimir etiquetas",
+    "saveFirst": "Guarda primero la lista de empaque",
+    "title": "Imprimir etiquetas de bultos",
+    "description": "Una etiqueta por bulto o por palé, preparada como documento que puedes revisar e imprimir.",
+    "per": "Una etiqueta por",
+    "perPackage": "Bulto",
+    "perPallet": "Palé",
+    "pageSize": "Tamaño de etiqueta",
+    "sizeA4": "Hoja A4",
+    "sizeThermal": "Térmica 100 x 150 mm",
+    "perPage": "Etiquetas por página A4",
+    "range": "Bultos (opcional)",
+    "rangeHint": "Por ejemplo 1-20 o 1-20,25. Déjalo vacío para todos.",
+    "preview": "Vista previa",
+    "previewLabel": "Vista previa de etiquetas",
+    "previewEmpty": "Elige las opciones y selecciona Vista previa.",
+    "submit": "Preparar etiquetas",
+    "cancel": "Cancelar",
+    "done": "Etiquetas preparadas ({number})",
+    "failedTitle": "No se pudieron crear las etiquetas",
+    "error": {
+      "no_packing_list": "Guarda primero la lista de empaque.",
+      "labels_too_many": "Más de 2.000 etiquetas: imprime un rango.",
+      "package_range_invalid": "El rango de bultos no es válido. Usa números de la lista de empaque, como 1-20 o 1-20,25."
+    },
+    "noDraftRole": "Tu rol no puede preparar documentos, así que las etiquetas solo se pueden previsualizar."
   }
 }

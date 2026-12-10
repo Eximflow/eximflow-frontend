@@ -7,6 +7,8 @@
  */
 import { etagFor, versionOf } from "@/lib/api/core/etag";
 import { mockError, mockNotFound } from "@/lib/api/core/mock";
+import { shipmentsDb } from "@/lib/api/shipments/mock/state";
+import { isShipmentId } from "@/lib/api/shipments/shipment-key";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { currentDemo } from "@/lib/auth/demo";
 import { mockAiFeatures } from "@/lib/api/me/mock";
@@ -19,7 +21,7 @@ import { apply as applyOverrides, carried, changes as overrideChanges, diff as d
 import { applyUpdate, isOverdue, refusedFields, settled, statusFromDocument, validateCreate, validateWaive } from "../logic/requirements";
 import { notFinal, renumber, validateItems } from "../logic/sets";
 import { composeSubject, FIELD_GROUP_ORDER } from "../logic/status";
-import { applyDefault, availableLanguages, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
+import { TemplateError, applyDefault, availableLanguages, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
 import { mimeOf, validateFile, validateUploadMeta, UPLOAD_MAX_BYTES, UPLOAD_MIME_TYPES } from "../logic/upload";
 import type {
   ApprovalRead,
@@ -83,6 +85,8 @@ import type {
 } from "../types";
 import { BUILTIN_TEMPLATES, builtinSource, composeContext, documentHtml, sampleContext, templateView as templateViewOf } from "./compose";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
+import { findShipmentContext, listShipmentContexts } from "@/lib/api/shipment-ops/context";
+import { opsOf } from "@/lib/api/shipment-ops/state";
 import { generatedPages, receivedPages, slotBox } from "./pages";
 import { buildSeed, DAY_MS, extractionFor, fullWording, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
 import { CANONICAL_FIELDS, CHECK_RULES, DOCUMENT_TYPES, EXPECTED_FIELDS, fieldMeta, lcValues, masterValues, PARTIES, printedValues, PURCHASE_ORDERS, QUOTATIONS, receivedBaseValues, SALES_ORDERS, SHIPMENTS, shipmentSpec, type ShipmentSpec, typeName } from "./world";
@@ -817,6 +821,43 @@ interface Subject {
   kind: "shipment" | "sales_order" | "quotation" | "purchase_order";
 }
 
+/** A shipment by its documents id, its ref, or the id shipment-ops uses for the same shipment. */
+function specFor(idOrRef: string): ShipmentSpec | undefined {
+  return shipmentSpec(idOrRef) ?? (findShipmentContext(idOrRef) ? shipmentSpec(findShipmentContext(idOrRef)!.ref) : undefined);
+}
+
+/** The package numbers on a packing list and its pallet count, for LABELS (`generate_document` options). */
+function labelsPlan(req: GenerateRequest, subj: Subject): { count: number; perPage: number } {
+  const o = req.options;
+  const ctx = listShipmentContexts().find((c) => c.ref === subj.spec.ref);
+  const rows = ctx ? (opsOf(ctx.id).packing?.rows ?? []) : [];
+  if (!rows.length) throw mockError(409, "Save the packing list first.", { code: "no_packing_list" });
+  const numbers = new Set<number>();
+  for (const r of rows) for (let n = r.package_from; n <= r.package_to; n++) numbers.add(n);
+  const spec = (o?.package_range ?? "").trim();
+  let picked = numbers;
+  if (spec) {
+    const bad = () => mockError(422, "The package range isn't valid.", { code: "package_range_invalid" });
+    if (spec.length > 200) throw bad();
+    picked = new Set();
+    for (const part of spec.split(",")) {
+      const m = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(part);
+      if (!m) throw bad();
+      const from = Number(m[1]);
+      const to = m[2] ? Number(m[2]) : from;
+      if (to < from) throw bad();
+      for (let n = from; n <= to; n++) {
+        if (!numbers.has(n)) throw bad();
+        picked.add(n);
+      }
+    }
+  }
+  const pallets = new Set(rows.filter((r) => r.pallet_no).map((r) => r.pallet_no));
+  const count = o?.per === "pallet" ? Math.max(pallets.size, 1) : picked.size;
+  if (count > 2000) throw mockError(422, "More than 2,000 labels.", { code: "labels_too_many" });
+  return { count, perPage: o?.page_size === "100x150mm" ? 1 : (o?.labels_per_page ?? 4) };
+}
+
 function resolveSubject(req: GenerateRequest): Subject {
   const given = (["shipment_id", "sales_order_id", "quotation_id", "purchase_order_id"] as const).filter((k) => req[k]);
   if (!given.length) throw mockError(422, "Choose the shipment or the sales order this document is for.", { code: "subject_required" });
@@ -825,7 +866,7 @@ function resolveSubject(req: GenerateRequest): Subject {
   const kind = given[0].replace("_id", "") as Subject["kind"];
   if (kind !== want) throw mockError(422, `A ${typeName(req.type).toLowerCase()} is drafted from its ${want.replace("_", " ")}.`, { code: "wrong_subject" });
   if (kind === "shipment") {
-    const spec = shipmentSpec(req.shipment_id!);
+    const spec = specFor(req.shipment_id!);
     if (!spec) throw mockError(404, "Shipment not found.", undefined, "Not found");
     return { spec, kind, shipment_id: spec.id, sales_order_id: spec.direction === "export" ? spec.sales_order_id : null, quotation_id: null, purchase_order_id: null };
   }
@@ -879,7 +920,7 @@ function nextNumber(type: ComposeDocType, subj: Subject): string {
   }
   if (type === "SUPPLIER_PO") return PURCHASE_ORDERS.find((o) => o.id === subj.purchase_order_id)!.ref;
   state.seq += 1;
-  const series: Partial<Record<ComposeDocType, string>> = { CI: "INV", PL: "PL", SI: "SI", VGM: "VGM", COO: "COO", DGD: "DGD", INS: "INS", LC_COVER: "CVR", DRAFT: "BOE" };
+  const series: Partial<Record<ComposeDocType, string>> = { LABELS: "LBL", CI: "INV", PL: "PL", SI: "SI", VGM: "VGM", COO: "COO", DGD: "DGD", INS: "INS", LC_COVER: "CVR", DRAFT: "BOE" };
   return `${series[type] ?? type}/${new Date().getFullYear()}/${String(state.seq).padStart(4, "0")}`;
 }
 
@@ -892,6 +933,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
   if (req.type === "SUPPLIER_PO" && !(permissions().includes("finance:read") || permissions().includes("trade:write"))) throw mockError(403, "Your role can't see what we pay suppliers.", { code: "costs_hidden" });
   return once(idempotencyKey, () => {
     const subj = resolveSubject(req);
+    const labels = req.type === "LABELS" ? labelsPlan(req, subj) : null;
     const tpl = chooseTemplate(req, subj);
     const existing = currentGenFor(req.type, subj);
     const existingDoc = existing ? docOf(existing.gen.document_id) : undefined;
@@ -936,7 +978,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
       issuer_name: subj.spec.seller.name,
       issuer_party_id: partyId(subj.spec.seller.key),
       has_text_layer: true,
-      page_count: 1 + Math.floor(subj.spec.lines.length / 3),
+      page_count: labels ? Math.max(1, Math.ceil(labels.count / labels.perPage)) : 1 + Math.floor(subj.spec.lines.length / 3),
       render_status: "ready",
       rendered_at: created,
       render_error: null,
@@ -999,6 +1041,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
 
 export function preview(req: GenerateRequest): string {
   const subj = resolveSubject(req);
+  if (req.type === "LABELS") labelsPlan(req, subj);
   const tpl = chooseTemplate(req, subj);
   const existing = currentGenFor(req.type, subj);
   const ctx = composeContext(subj.spec, req.type, existing?.gen.doc_number ?? "—", req.doc_date ?? now().slice(0, 10));
@@ -1151,6 +1194,27 @@ export function finalize(id: string): FinalizeResult {
   emit(row ? "document.issued" : "document.finalized", "document", id, { generated_document_id: row?.gen.id ?? null, document_type_code: doc.document_type_code, doc_number: doc.doc_number, shipment_id: doc.shipment_id });
   return { document: structuredClone(doc), generated_document: row ? structuredClone(row.gen) : null, closed_approval_ids: closed };
 }
+
+// --- #134 signing: signed version (begin) ---------------------------------------------------------------------
+/**
+ * The signed file of a finalised document is its next version (E08, `finalize_document` with `sign`): a new current
+ * document, locked and `signed: true`, that supersedes the finalised one. Called by the signing mock after
+ * `finalize`; a generated document's data goes with it so the new version opens like the old one.
+ */
+export function addSignedVersion(id: string): DocumentRead {
+  const doc = docOf(id);
+  const at = now();
+  const newDocId = newId("document");
+  const version = Math.max(...lineage(doc).map((v) => v.version)) + 1;
+  const next: DocumentRead = { ...structuredClone(doc), id: newDocId, version, supersedes_id: doc.id, is_current: true, signed: true, created_at: at, updated_at: at, row_version: 1, sha256: sha(newDocId) };
+  for (const v of lineage(doc)) if (v.is_current) touch(v, { is_current: false });
+  state.docs.push(next);
+  const row = genOfDoc(id);
+  if (row) state.gens.push({ ...structuredClone(row), gen: { ...structuredClone(row.gen), id: newId("generated"), document_id: newDocId, document_version: version } });
+  emit("document.signed", "document", newDocId, { supersedes_id: doc.id, document_type_code: doc.document_type_code, doc_number: doc.doc_number, shipment_id: doc.shipment_id });
+  return structuredClone(next);
+}
+// --- #134 signing: signed version (end) -----------------------------------------------------------------------
 
 export function revise(id: string, reason: string, idempotencyKey?: string): Revision {
   require("documents:write", "revise documents");
@@ -1362,8 +1426,18 @@ export function aiCheckShipment(shipmentId: string): CheckWorkflow {
   return structuredClone({ shipment_id: run.shipment_id, check_run: run, ai_reviews: reviews, corrections, ai_run_ids: [aiRun], cost_usd: (0.004 * Math.max(1, reviews.length)).toFixed(4) });
 }
 
+/** The shipment for a path id: an id, never a reference (the backend answers 422 for anything that isn't a UUID). The shipments demo's ids resolve through their reference. */
+function shipmentByPathId(id: string): ShipmentSpec | undefined {
+  const own = SHIPMENTS.find((s) => s.id === id);
+  if (own) return own;
+  const ref = shipmentsDb().shipments.get(id)?.row.ref;
+  if (ref) return shipmentSpec(ref);
+  if (!isShipmentId(id)) throw mockError(422, "The shipment id must be a UUID.", { field: "shipment_id" }, "Invalid request");
+  return undefined;
+}
+
 export function consistency(shipmentId: string): ConsistencyRead {
-  const spec = shipmentSpec(shipmentId);
+  const spec = shipmentByPathId(shipmentId);
   if (!spec) throw mockError(404, "Shipment not found.", undefined, "Not found");
   const last = [...state.checkRuns].reverse().find((r) => r.shipment_id === spec.id);
   return matrix({ id: spec.id, ref: spec.ref }, CHECK_RULES, sourcesFor(spec), state.discrepancies.filter((d) => d.shipment_id === spec.id), last ? { id: last.id, at: last.finished_at ?? last.started_at } : null);
@@ -1572,7 +1646,8 @@ function checkSource(type: ComposeDocType, source: string, letterhead: readonly 
   const lh = validateLetterhead(letterhead);
   if (lh) throw mockError(422, lh === "too_many" ? "Use at most 6 letterhead lines." : "Letterhead lines must be at most 120 characters, with no blank lines in between.", { field: "letterhead_lines" });
   const sample = sampleContext(type, SHIPMENTS[0]);
-  const res = validateTemplate(type, source, { ...templateViewOf(sample), letterhead_lines: letterhead });
+  const view = templateViewOf(sample);
+  const res = validateTemplate(type, source, { ...view, letterhead: { ...view.letterhead, lines: [...letterhead] } });
   if (!res.ok) {
     const e = res.error!;
     if (e.code === "template_disagrees") throw mockError(422, `The template doesn't print these values exactly as in your records: ${e.fields.join(", ")}.`, { kind: "agreement", fields: e.fields });
@@ -1661,7 +1736,14 @@ export function previewTemplate(body: TemplatePreviewRequest): string {
   checkSource(body.document_type_code, body.source, body.letterhead_lines ?? []);
   const ctx = sampleContext(body.document_type_code, SHIPMENTS[0]);
   (ctx.master as Record<string, Json>).letterhead_lines = body.letterhead_lines ?? [];
-  return documentHtml(body.source, ctx, { draft: true });
+  try {
+    return documentHtml(body.source, ctx, { draft: true });
+  } catch (e) {
+    // Valid Jinja the mock's small renderer cannot run (extends, macros, filters…): the real preview renders it, so
+    // the mock shows a placeholder instead of an error the backend would not give.
+    if (!(e instanceof TemplateError)) throw e;
+    return `<!doctype html><html><body><p style="font:13px system-ui;color:#55554f;padding:32px">Preview of this template needs the live service.</p></body></html>`;
+  }
 }
 
 export const getBrand = () => structuredClone(state.brand);

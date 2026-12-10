@@ -472,7 +472,8 @@
     "removeBody": "It is removed from this record only. The document stays in Documents and on other records.",
     "removeConfirm": "Remove file",
     "removed": "File removed from this record",
-    "downloadUnavailable": "This demo file has no content to download."
+    "downloadUnavailable": "This demo file has no content to download.",
+    "openFile": "Open file"
   },
   "comments": {
     "mention": "People to mention",

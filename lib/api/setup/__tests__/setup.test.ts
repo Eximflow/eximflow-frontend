@@ -32,20 +32,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   // SET-15 workspace sign-in policy
   get_workspace_security: SECURITY,
   update_workspace_security: SECURITY,
-  // SET-20 webhooks
-  list_webhook_subscriptions: UNTRACKED,
-  get_webhook_subscription: UNTRACKED,
-  create_webhook_subscription: UNTRACKED,
-  update_webhook_subscription: UNTRACKED,
-  archive_webhook_subscription: UNTRACKED,
-  enable_webhook_subscription: UNTRACKED,
-  disable_webhook_subscription: UNTRACKED,
-  rotate_webhook_secret: UNTRACKED,
-  test_webhook_subscription: UNTRACKED,
-  list_webhook_deliveries: UNTRACKED,
-  get_webhook_delivery: UNTRACKED,
-  redeliver_webhook: UNTRACKED,
-  list_webhook_events: UNTRACKED,
   // TODO(sync): master entries are new backend ops without a screen or mock yet
   list_master_entries: UNTRACKED,
   create_master_entry: UNTRACKED,

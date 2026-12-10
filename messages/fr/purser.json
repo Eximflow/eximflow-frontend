@@ -28,6 +28,8 @@
       "older": "Plus anciennes"
     },
     "untitled": "Nouvelle conversation",
+    "showArchived": "Afficher les archivées",
+    "archivedHint": "Les conversations archivées sont masquées. Activez « Afficher les archivées » pour les voir.",
     "messages": "{count, plural, one {# message} other {# messages}}",
     "skill": "Compétence · {name}",
     "label": "Conversations",
@@ -595,6 +597,7 @@
       "dismissed": "Écarté"
     },
     "aiOff": "L’IA est désactivée : le texte des messages provient de vos modèles. Les options, coûts et retards sont calculés de la même façon.",
+    "aiWorded": "Options rédigées par l’IA",
     "booking": "Réservation",
     "buyerLabel": "Acheteur",
     "chooseShipment": "Choisissez une expédition",

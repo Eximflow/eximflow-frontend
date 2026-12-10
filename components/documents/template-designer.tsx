@@ -186,7 +186,7 @@ function Designer({
   const locale = template?.locale ?? builtin?.locale ?? "en";
   const savedSource = template?.source ?? null;
 
-  const opened = useMemo(() => readLayout(template?.source ?? builtin?.source ?? ""), [template?.source, builtin?.source]);
+  const opened = useMemo(() => readLayout(template?.source ?? builtin?.source ?? "", type), [template?.source, builtin?.source, type]);
   // The EximFlow standard has no layout in it, but the default layout is the same page: start there.
   const onStandard = !template || standardSources.includes(template.source);
   const initial = opened.state === "layout" ? opened.layout : opened.state === "none" && onStandard ? defaultLayout(type, locale) : null;

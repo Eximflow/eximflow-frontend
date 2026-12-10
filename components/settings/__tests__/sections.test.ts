@@ -15,6 +15,13 @@ describe("settings sections", () => {
     expect(sales).not.toContain("fx-rates");
     expect(visibleSections(permissionsFor("owner"))).toHaveLength(SETTINGS_SECTIONS.length);
   });
+  it("shows bank accounts to finance:read (view); only finance:write adds", () => {
+    const bank = SETTINGS_SECTIONS.find((s) => s.key === "bank-accounts");
+    expect(bank?.anyOf).toEqual(["finance:read"]);
+    expect(visibleSections(permissionsFor("finance")).map((s) => s.key)).toContain("bank-accounts");
+    expect(visibleSections(permissionsFor("sales")).map((s) => s.key)).not.toContain("bank-accounts");
+    expect(visibleSections(permissionsFor("admin")).map((s) => s.key)).toContain("bank-accounts");
+  });
   it("searches and groups", () => {
     expect(searchSections(SETTINGS_SECTIONS, "gstin").map((s) => s.key)).toEqual(["registrations", "locations"]);
     expect(searchSections(SETTINGS_SECTIONS, "tally connect").map((s) => s.key)).toEqual(["integrations"]);

@@ -284,3 +284,6 @@ export const EXCEPTION_SUMMARY: Record<ExceptionKind, (p: { ref: string; vessel?
   transshipment_delay: ({ ref }) => `${ref}: held at transshipment`,
   eta_slip: ({ ref, hours }) => `${ref}: arrival ${hours ?? "?"} h later than planned`,
 };
+
+/** `wording` says how the option text was written: "ai" (AI-worded, shows the AI mark) or "template" (no mark). */
+export const isAiWorded = (e: Pick<ShipmentException, "wording">): boolean => e.wording === "ai";

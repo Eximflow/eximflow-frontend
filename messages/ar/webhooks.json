@@ -1,0 +1,160 @@
+{
+  "intro": "ترسل الـ Webhooks الأحداث إلى أنظمتك فور وقوعها. يعمل كل اشتراك بصفة دور، ولا تحمل بياناته إلا ما يُسمح لهذا الدور بقراءته.",
+  "create": "إضافة Webhook",
+  "showArchived": "عرض المؤرشفة",
+  "tableLabel": "خطافات الويب",
+  "col": {
+    "url": "نقطة الاستقبال",
+    "events": "الأحداث",
+    "actsAs": "يعمل بصفة",
+    "status": "الحالة",
+    "lastSuccess": "آخر نجاح",
+    "lastFailure": "آخر إخفاق"
+  },
+  "values": {
+    "never": "أبدًا",
+    "eventCount": "{count, plural, zero {لا أحداث} one {حدث واحد} two {حدثان} few {# أحداث} many {# حدثًا} other {# حدث}}",
+    "noDescription": "لا يوجد وصف",
+    "roleUnknown": "غير مذكور",
+    "failingSince": "منذ {date}"
+  },
+  "state": {
+    "active": "نشط",
+    "failing": "معطّل — يخفق",
+    "disabled": "معطّل",
+    "archived": "مؤرشف"
+  },
+  "empty": {
+    "title": "لا توجد Webhooks بعد",
+    "body": "أضف Webhook لإرسال أحداث الشحنات والمستندات والمدفوعات إلى نظام ERP أو أنظمة أخرى."
+  },
+  "actions": {
+    "details": "التفاصيل",
+    "edit": "تعديل",
+    "enable": "تفعيل",
+    "disable": "تعطيل",
+    "rotate": "تدوير السر",
+    "test": "إرسال حدث تجريبي",
+    "archive": "أرشفة"
+  },
+  "toast": {
+    "enabled": "تم تفعيل الـ Webhook",
+    "disabled": "تم تعطيل الـ Webhook",
+    "testQueued": "أُضيف الحدث التجريبي إلى قائمة الانتظار",
+    "redelivered": "أُضيفت إعادة الإرسال إلى قائمة الانتظار",
+    "archived": "تمت أرشفة الـ Webhook",
+    "saved": "تم تحديث الـ Webhook",
+    "copied": "تم نسخ السر"
+  },
+  "form": {
+    "createTitle": "إضافة Webhook",
+    "createBody": "يظهر سر التوقيع مرة واحدة فقط، بعد إضافة الـ Webhook مباشرة.",
+    "editTitle": "تعديل الـ Webhook",
+    "url": "عنوان URL لنقطة الاستقبال",
+    "urlPlaceholder": "https://hooks.example.com/eximflow",
+    "urlHelp": "عنوان https:// على الإنترنت العام.",
+    "urlRequired": "أدخل عنوان URL لنقطة الاستقبال.",
+    "urlHttps": "استخدم عنوانًا يبدأ بـ https://.",
+    "urlCredentials": "لا تضع اسم مستخدم أو كلمة مرور في العنوان.",
+    "urlTooLong": "استخدم {max} حرفًا على الأكثر.",
+    "description": "الوصف",
+    "descriptionPlaceholder": "مزامنة الشحنات مع ERP",
+    "role": "يعمل بصفة",
+    "roleHelp": "لا تحمل البيانات إلا ما يُسمح لهذا الدور بقراءته، ولا يمكنه رؤية أكثر مما تراه أنت.",
+    "customRoles": "أدوار مخصصة",
+    "fixedRoles": "الأدوار",
+    "events": "الأحداث",
+    "eventsHelp": "الأحداث التي لا يستطيع هذا الدور قراءتها غير متاحة.",
+    "eventsRequired": "اختر حدثًا واحدًا على الأقل.",
+    "eventNeeds": "يتطلب «{permission}»",
+    "sample": "نموذج بيانات لـ {event}",
+    "sampleShort": "نموذج البيانات",
+    "eventsLoading": "جارٍ تحميل الأحداث…",
+    "cancel": "إلغاء",
+    "submitCreate": "إضافة Webhook",
+    "save": "حفظ التغييرات",
+    "conflict": "غيّر شخص آخر هذا الـ Webhook؛ أعد التحميل.",
+    "reload": "إعادة التحميل"
+  },
+  "secret": {
+    "createdTitle": "انسخ سر التوقيع",
+    "rotatedTitle": "انسخ سر التوقيع الجديد",
+    "warning": "انسخه الآن، فلن يظهر مرة أخرى.",
+    "label": "سر التوقيع",
+    "copy": "نسخ",
+    "copyFailed": "تعذّر النسخ. حدّد السر وانسخه يدويًا.",
+    "oldValidUntil": "السر القديم صالح حتى {date}",
+    "done": "تم"
+  },
+  "rotate": {
+    "title": "تدوير سر التوقيع؟",
+    "body": "يوقّع سر جديد كل عملية تسليم. ويواصل السر القديم التوقيع خلال فترة التداخل حتى تنتقل نقطة الاستقبال دون رفض أي تسليم.",
+    "overlap": "التداخل بالساعات",
+    "overlapHelp": "من 0 إلى {max} ساعة. القيمة 0 توقف السر القديم فورًا.",
+    "confirm": "تدوير السر"
+  },
+  "archive": {
+    "title": "أرشفة هذا الـ Webhook؟",
+    "body": "يتوقف نهائيًا وتُلغى عمليات التسليم المنتظرة. يبقى سجل التسليم محفوظًا.",
+    "confirm": "أرشفة الـ Webhook"
+  },
+  "detail": {
+    "facts": "تفاصيل الـ Webhook",
+    "description": "الوصف",
+    "secret": "سر التوقيع",
+    "oldSecretUntil": "السر القديم صالح حتى {date}",
+    "failingSince": "معطّل — يخفق منذ {date}",
+    "failures": "إخفاقات متتالية",
+    "created": "أُضيف",
+    "eventsTitle": "الأحداث",
+    "deliveries": "عمليات التسليم",
+    "deliveriesLabel": "عمليات التسليم",
+    "statusFilter": "الحالة",
+    "allStatuses": "كل الحالات",
+    "deliveriesEmpty": "لا توجد عمليات تسليم بعد.",
+    "loadMore": "تحميل المزيد",
+    "col": {
+      "time": "الوقت",
+      "event": "الحدث",
+      "status": "الحالة",
+      "attempts": "المحاولات",
+      "response": "آخر استجابة"
+    },
+    "attemptsCount": "{count, plural, zero {لا محاولات} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}",
+    "nextRetry": "المحاولة التالية {date}",
+    "open": "فتح التسليم {event}"
+  },
+  "delivery": {
+    "back": "العودة إلى عمليات التسليم",
+    "title": "التسليم",
+    "payload": "البيانات",
+    "attempts": "المحاولات",
+    "attemptsEmpty": "لم تتم أي محاولة بعد.",
+    "redeliver": "إعادة الإرسال",
+    "redeliverHelp": "يرسل الحدث نفسه مرة أخرى كعملية تسليم جديدة.",
+    "redeliveryOf": "إعادة إرسال لتسليم سابق",
+    "deliveredAt": "سُلّم في {date}",
+    "col": {
+      "no": "#",
+      "time": "الوقت",
+      "result": "النتيجة",
+      "duration": "المدة",
+      "response": "الاستجابة"
+    },
+    "ok": "نجح",
+    "failed": "أخفق",
+    "durationMs": "{ms} مللي ثانية"
+  },
+  "status": {
+    "pending": "قيد الانتظار",
+    "retrying": "إعادة المحاولة",
+    "succeeded": "نجح",
+    "failed": "أخفق",
+    "cancelled": "أُلغي"
+  },
+  "source": {
+    "event": "حدث",
+    "test": "تجربة",
+    "redelivery": "إعادة إرسال"
+  }
+}

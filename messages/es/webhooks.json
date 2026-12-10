@@ -1,0 +1,160 @@
+{
+  "intro": "Los webhooks envían eventos a tus propios sistemas en cuanto ocurren. Cada suscripción actúa como un rol y sus cargas solo llevan lo que ese rol puede leer.",
+  "create": "Añadir webhook",
+  "showArchived": "Mostrar archivados",
+  "tableLabel": "Webhooks",
+  "col": {
+    "url": "Endpoint",
+    "events": "Eventos",
+    "actsAs": "Actúa como",
+    "status": "Estado",
+    "lastSuccess": "Último éxito",
+    "lastFailure": "Último fallo"
+  },
+  "values": {
+    "never": "Nunca",
+    "eventCount": "{count, plural, one {# evento} other {# eventos}}",
+    "noDescription": "Sin descripción",
+    "roleUnknown": "No indicado",
+    "failingSince": "desde {date}"
+  },
+  "state": {
+    "active": "Activo",
+    "failing": "Desactivado — con fallos",
+    "disabled": "Desactivado",
+    "archived": "Archivado"
+  },
+  "empty": {
+    "title": "Aún no hay webhooks",
+    "body": "Añade un webhook para enviar eventos de envíos, documentos y pagos a tu ERP u otros sistemas."
+  },
+  "actions": {
+    "details": "Detalles",
+    "edit": "Editar",
+    "enable": "Activar",
+    "disable": "Desactivar",
+    "rotate": "Rotar secreto",
+    "test": "Enviar evento de prueba",
+    "archive": "Archivar"
+  },
+  "toast": {
+    "enabled": "Webhook activado",
+    "disabled": "Webhook desactivado",
+    "testQueued": "Evento de prueba en cola",
+    "redelivered": "Reenvío en cola",
+    "archived": "Webhook archivado",
+    "saved": "Webhook actualizado",
+    "copied": "Secreto copiado"
+  },
+  "form": {
+    "createTitle": "Añadir webhook",
+    "createBody": "El secreto de firma se muestra una sola vez, justo después de añadir el webhook.",
+    "editTitle": "Editar webhook",
+    "url": "URL del endpoint",
+    "urlPlaceholder": "https://hooks.example.com/eximflow",
+    "urlHelp": "Una dirección https:// en internet público.",
+    "urlRequired": "Introduce la URL del endpoint.",
+    "urlHttps": "Usa una dirección https://.",
+    "urlCredentials": "No pongas usuario ni contraseña en la dirección.",
+    "urlTooLong": "Usa como máximo {max} caracteres.",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Sincronización de envíos con el ERP",
+    "role": "Actúa como",
+    "roleHelp": "Las cargas solo llevan lo que este rol puede leer. No puede ver más que tú.",
+    "customRoles": "Roles personalizados",
+    "fixedRoles": "Roles",
+    "events": "Eventos",
+    "eventsHelp": "Los eventos que este rol no puede leer no están disponibles.",
+    "eventsRequired": "Elige al menos un evento.",
+    "eventNeeds": "Necesita «{permission}»",
+    "sample": "Carga de ejemplo de {event}",
+    "sampleShort": "Carga de ejemplo",
+    "eventsLoading": "Cargando eventos…",
+    "cancel": "Cancelar",
+    "submitCreate": "Añadir webhook",
+    "save": "Guardar cambios",
+    "conflict": "Alguien cambió este webhook; recarga.",
+    "reload": "Recargar"
+  },
+  "secret": {
+    "createdTitle": "Copia tu secreto de firma",
+    "rotatedTitle": "Copia el nuevo secreto de firma",
+    "warning": "Cópialo ahora, no se volverá a mostrar.",
+    "label": "Secreto de firma",
+    "copy": "Copiar",
+    "copyFailed": "No se pudo copiar. Selecciona el secreto y cópialo a mano.",
+    "oldValidUntil": "El secreto anterior es válido hasta {date}",
+    "done": "Hecho"
+  },
+  "rotate": {
+    "title": "¿Rotar el secreto de firma?",
+    "body": "Un secreto nuevo firma cada entrega. El anterior también firma durante el solapamiento para que tu endpoint cambie sin rechazar entregas.",
+    "overlap": "Solapamiento en horas",
+    "overlapHelp": "De 0 a {max} horas. 0 detiene el secreto anterior al instante.",
+    "confirm": "Rotar secreto"
+  },
+  "archive": {
+    "title": "¿Archivar este webhook?",
+    "body": "Se detiene para siempre y las entregas en cola se cancelan. El registro de entregas se conserva.",
+    "confirm": "Archivar webhook"
+  },
+  "detail": {
+    "facts": "Detalles del webhook",
+    "description": "Descripción",
+    "secret": "Secreto de firma",
+    "oldSecretUntil": "Secreto anterior válido hasta {date}",
+    "failingSince": "Desactivado — con fallos desde {date}",
+    "failures": "Fallos seguidos",
+    "created": "Añadido",
+    "eventsTitle": "Eventos",
+    "deliveries": "Entregas",
+    "deliveriesLabel": "Entregas",
+    "statusFilter": "Estado",
+    "allStatuses": "Todos los estados",
+    "deliveriesEmpty": "Aún no hay entregas.",
+    "loadMore": "Cargar más",
+    "col": {
+      "time": "Hora",
+      "event": "Evento",
+      "status": "Estado",
+      "attempts": "Intentos",
+      "response": "Última respuesta"
+    },
+    "attemptsCount": "{count, plural, one {# intento} other {# intentos}}",
+    "nextRetry": "Próximo reintento {date}",
+    "open": "Abrir entrega {event}"
+  },
+  "delivery": {
+    "back": "Volver a las entregas",
+    "title": "Entrega",
+    "payload": "Carga",
+    "attempts": "Intentos",
+    "attemptsEmpty": "Aún no se ha intentado.",
+    "redeliver": "Reenviar",
+    "redeliverHelp": "Envía el mismo evento otra vez como una entrega nueva.",
+    "redeliveryOf": "Reenvío de una entrega anterior",
+    "deliveredAt": "Entregado {date}",
+    "col": {
+      "no": "#",
+      "time": "Hora",
+      "result": "Resultado",
+      "duration": "Duración",
+      "response": "Respuesta"
+    },
+    "ok": "Correcto",
+    "failed": "Fallido",
+    "durationMs": "{ms} ms"
+  },
+  "status": {
+    "pending": "Pendiente",
+    "retrying": "Reintentando",
+    "succeeded": "Correcto",
+    "failed": "Fallido",
+    "cancelled": "Cancelado"
+  },
+  "source": {
+    "event": "Evento",
+    "test": "Prueba",
+    "redelivery": "Reenvío"
+  }
+}

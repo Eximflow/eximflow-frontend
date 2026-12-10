@@ -63,6 +63,7 @@ const found = {
   "/price-lists/[id]": [await first("/price-lists?limit=1")],
   "/purchasing/orders/[id]": [await first("/orders/purchase-orders?limit=1")],
   "/settings/ai/skills/[id]": [await first("/skills?limit=1")],
+  "/cases/[id]": [await first("/cases?limit=1")],
 };
 const SAMPLES = {
   "/settings/templates/[type]": ["CI"],
