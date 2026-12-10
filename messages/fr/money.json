@@ -704,6 +704,82 @@
     "transferredDiscount": "Scrip cédé · remise {amount}",
     "credited": "Crédité par les demandes"
   },
+  "licences": {
+    "new": "Nouvelle licence",
+    "programme": "Programme",
+    "status": {
+      "active": "Active",
+      "obligation_fulfilled": "Obligation remplie",
+      "closure_applied": "Clôture demandée",
+      "closed": "Clôturée",
+      "expired": "Période d’obligation échue"
+    },
+    "obligationProgress": "{done} sur {required}",
+    "nextDue": {
+      "import_validity": "Prochaine échéance : fin de validité d’importation le {date}",
+      "obligation_due": "Prochaine échéance : obligation due le {date}",
+      "closing_due": "Prochaine échéance : clôture due le {date}"
+    },
+    "nextDueHeader": "Prochaine échéance",
+    "nothingDue": "Aucune échéance",
+    "overEntitlement": "Au-delà du droit",
+    "dutySaved": "Droits économisés",
+    "closingDue": "Échéance de clôture",
+    "source": {
+      "manual": "Ajouté à la main",
+      "claim": "D’une demande",
+      "declaration": "D’une déclaration"
+    },
+    "claimReadOnly": "Ce lien suit sa demande. Modifiez-le sur la demande.",
+    "removeLink": {
+      "action": "Retirer le lien",
+      "title": "Retirer ce lien ?",
+      "body": "La ligne {line} de {ref} ne compte plus pour {number}.",
+      "confirm": "Retirer le lien",
+      "removed": "Lien retiré"
+    },
+    "create": {
+      "description": "Enregistrez une autorisation d’exonération de droits que vous détenez. Les programmes viennent des pays que vous avez activés.",
+      "noProgrammes": "Aucun de vos pays n’a encore de régime d’exonération de droits.",
+      "closesWith": "Se clôt par : {closing}",
+      "number": "Numéro de {label}",
+      "items": "Articles couverts par la licence",
+      "itemDescription": "Description",
+      "itemHs": "Code SH",
+      "itemUnit": "Unité",
+      "addItem": "Ajouter un article",
+      "removeItem": "Retirer l’article",
+      "confirm": "Créer la licence",
+      "created": "Licence enregistrée"
+    },
+    "fromDeclaration": {
+      "title": "Lier depuis une déclaration en douane",
+      "description": "Les lignes d’une déclaration déposée sont liées à {number}, chacune avec sa propre valeur.",
+      "declaration": "Déclaration",
+      "none": "Aucune déclaration déposée à lier.",
+      "lines": "Lignes",
+      "allLines": "Toutes les lignes",
+      "someLines": "{count, plural, one {# ligne choisie} other {# lignes choisies}}",
+      "confirm": "Lier les lignes",
+      "linked": "Lignes de la déclaration liées"
+    },
+    "closure": {
+      "apply": "Enregistrer la demande de clôture",
+      "close": "Enregistrer la clôture",
+      "applyTitle": "Enregistrer la demande de clôture",
+      "closeTitle": "Enregistrer la clôture",
+      "description": "Déposez-la vous-même auprès de l’autorité, puis enregistrez ici la référence et la date. EximFlow n’envoie rien.",
+      "reference": "Référence",
+      "on": "Date",
+      "confirmApply": "Enregistrer la demande",
+      "confirmClose": "Enregistrer la clôture",
+      "appliedToast": "Demande de clôture enregistrée",
+      "closedToast": "Clôture enregistrée",
+      "closing": "Clôture : {closing}",
+      "recorded": "Référence {ref}",
+      "closedOn": "Clôturée le {date}"
+    }
+  },
   "supplierBills": {
     "segmentLabel": "Type de facture",
     "segmentSupplier": "Factures fournisseurs",

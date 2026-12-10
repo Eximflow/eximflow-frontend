@@ -704,6 +704,82 @@
     "transferredDiscount": "Scrip übertragen · Abschlag {amount}",
     "credited": "Aus Forderungen gutgeschrieben"
   },
+  "licences": {
+    "new": "Neue Lizenz",
+    "programme": "Programm",
+    "status": {
+      "active": "Aktiv",
+      "obligation_fulfilled": "Verpflichtung erfüllt",
+      "closure_applied": "Abschluss beantragt",
+      "closed": "Abgeschlossen",
+      "expired": "Verpflichtungszeitraum abgelaufen"
+    },
+    "obligationProgress": "{done} von {required}",
+    "nextDue": {
+      "import_validity": "Als Nächstes: Einfuhrgültigkeit endet am {date}",
+      "obligation_due": "Als Nächstes: Verpflichtung fällig am {date}",
+      "closing_due": "Als Nächstes: Abschluss fällig am {date}"
+    },
+    "nextDueHeader": "Nächste Frist",
+    "nothingDue": "Nichts fällig",
+    "overEntitlement": "Über dem Kontingent",
+    "dutySaved": "Ersparte Abgaben",
+    "closingDue": "Abschluss fällig",
+    "source": {
+      "manual": "Von Hand hinzugefügt",
+      "claim": "Aus Antrag",
+      "declaration": "Aus Anmeldung"
+    },
+    "claimReadOnly": "Diese Verknüpfung folgt ihrem Antrag. Ändern Sie sie am Antrag.",
+    "removeLink": {
+      "action": "Verknüpfung entfernen",
+      "title": "Diese Verknüpfung entfernen?",
+      "body": "Zeile {line} von {ref} zählt nicht mehr gegen {number}.",
+      "confirm": "Verknüpfung entfernen",
+      "removed": "Verknüpfung entfernt"
+    },
+    "create": {
+      "description": "Erfassen Sie eine Abgabenbefreiungs-Genehmigung, die Sie besitzen. Die Programme stammen aus den Ländern, die Sie aktiviert haben.",
+      "noProgrammes": "In keinem Ihrer Länder gibt es bisher ein Abgabenbefreiungsverfahren.",
+      "closesWith": "Abschluss mit: {closing}",
+      "number": "Nummer ({label})",
+      "items": "Positionen der Lizenz",
+      "itemDescription": "Beschreibung",
+      "itemHs": "HS-Code",
+      "itemUnit": "Einheit",
+      "addItem": "Position hinzufügen",
+      "removeItem": "Position entfernen",
+      "confirm": "Lizenz anlegen",
+      "created": "Lizenz erfasst"
+    },
+    "fromDeclaration": {
+      "title": "Aus einer Zollanmeldung verknüpfen",
+      "description": "Zeilen einer abgegebenen Anmeldung werden mit {number} verknüpft, jede mit ihrem eigenen Wert.",
+      "declaration": "Anmeldung",
+      "none": "Keine abgegebenen Anmeldungen zum Verknüpfen.",
+      "lines": "Zeilen",
+      "allLines": "Alle Zeilen",
+      "someLines": "{count, plural, one {# Zeile gewählt} other {# Zeilen gewählt}}",
+      "confirm": "Zeilen verknüpfen",
+      "linked": "Anmeldungszeilen verknüpft"
+    },
+    "closure": {
+      "apply": "Abschlussantrag erfassen",
+      "close": "Abschluss erfassen",
+      "applyTitle": "Abschlussantrag erfassen",
+      "closeTitle": "Abschluss erfassen",
+      "description": "Reichen Sie ihn selbst bei der Behörde ein und erfassen Sie hier Referenz und Datum. EximFlow sendet nichts.",
+      "reference": "Referenz",
+      "on": "Datum",
+      "confirmApply": "Antrag erfassen",
+      "confirmClose": "Abschluss erfassen",
+      "appliedToast": "Abschlussantrag erfasst",
+      "closedToast": "Abschluss erfasst",
+      "closing": "Abschluss: {closing}",
+      "recorded": "Referenz {ref}",
+      "closedOn": "Abgeschlossen am {date}"
+    }
+  },
   "supplierBills": {
     "segmentLabel": "Art der Rechnung",
     "segmentSupplier": "Lieferantenrechnungen",

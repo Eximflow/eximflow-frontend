@@ -1,115 +1,153 @@
 "use client";
 
-// LIC-01 Licences — duty-free import licences (pack schemes, e.g. Advance Authorisation, EPCG) with their export obligation.
+// LIC-01 Licences — duty-relief authorisations of the workspace's packs (India Advance Authorisation and EPCG, EU inward processing,
+// Mexico IMMEX…), each named by its pack, with the obligation to discharge and the next date that matters.
 import { useMemo } from "react";
 import { DataTable, DateText, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
-import { licenceProgress, useLicences, type Licence, type LicenceScheme, type LicenceStatus } from "@/lib/api/incentives";
+import { useBreadcrumb } from "@/components/shell/shell-context";
+import { Pill } from "@/components/ui";
+import { isOverEntitlement, licenceProgress, useLicences, type Licence, type LicenceStatus } from "@/lib/api/incentives";
 import { cn } from "@/lib/cn";
-import { IncentiveTabs, Meter, StatusPill, useProceedsT, useWorkspaceDay, useFittedColumns } from "../shared";
+import { formatDate } from "@/lib/format";
+import { IncentiveTabs, Meter, StatusPill, TableMoney, moneyLabel, useFittedColumns, useMoneyAccess, useMoneyT, useProceedsT, useSetParams, useUrlFlag, useWorkspaceDay } from "../shared";
+import { CreateLicenceDialog } from "./licence-dialogs";
 
-const STATUSES: LicenceStatus[] = ["active", "eo_fulfilled", "eodc_applied", "closed", "expired"];
-export const licenceTone = (s: LicenceStatus) => (s === "eo_fulfilled" || s === "closed" ? "ok" : s === "expired" ? "block" : s === "eodc_applied" ? "info" : "neutral");
+const STATUSES: LicenceStatus[] = ["active", "obligation_fulfilled", "closure_applied", "closed", "expired"];
+export const licenceTone = (s: LicenceStatus) => (s === "obligation_fulfilled" || s === "closed" ? "ok" : s === "expired" ? "block" : s === "closure_applied" ? "info" : "neutral");
+
+/** "Next: obligation due 31 Mar 2028": the nearest date still open, in words (null when nothing is open). */
+export function useNextDueText() {
+  const tm = useMoneyT();
+  return (l: Pick<Licence, "next_due">): string | null =>
+    l.next_due ? tm(`licences.nextDue.${l.next_due.kind}`, { date: formatDate(l.next_due.on, { day: "numeric", month: "short", year: "numeric" }) }) : null;
+}
 
 export function LicencesScreen() {
   const t = useProceedsT();
+  const tm = useMoneyT();
+  useBreadcrumb(t("licence.title"));
+  const nextDueText = useNextDueText();
+  const { canWrite } = useMoneyAccess();
   const { today } = useWorkspaceDay();
   const q = useLicences();
-  const fields = useMemo<FilterField<Licence>[]>(
-    () => [
-      { id: "status", label: t("licence.statusLabel"), type: "enum", options: STATUSES.map((s) => ({ value: s, label: t(`licence.status.${s}`) })), value: (r) => r.status },
-      { id: "scheme", label: t("licence.scheme"), type: "enum", options: (["advance_authorisation", "epcg", "other"] as LicenceScheme[]).map((s) => ({ value: s, label: t(`licence.schemes.${s}`) })), value: (r) => r.scheme },
+  const [creating] = useUrlFlag("new");
+  const setParams = useSetParams();
+  const fields = useMemo<FilterField<Licence>[]>(() => {
+    const programmes = [...new Map(q.items.map((l) => [l.programme_code, l.programme_name])).entries()];
+    return [
+      { id: "status", label: t("licence.statusLabel"), type: "enum", options: STATUSES.map((s) => ({ value: s, label: tm(`licences.status.${s}`) })), value: (r) => r.status },
+      { id: "programme", label: tm("licences.programme"), type: "enum", options: programmes.map(([value, label]) => ({ value, label })), value: (r) => r.programme_code },
       { id: "eo_due_on", label: t("licence.eoDue"), type: "date", value: (r) => r.eo_due_on },
-    ],
-    [t],
-  );
+    ];
+  }, [t, tm, q.items]);
   const quick = useMemo<QuickFilter[]>(
     () => [
-      { id: "active", label: t("licence.status.active"), clauses: [{ field: "status", op: "in", values: ["active"] }] },
+      { id: "active", label: tm("licences.status.active"), clauses: [{ field: "status", op: "in", values: ["active"] }] },
       { id: "eo_soon", label: t("licence.quick.eoSoon"), clauses: [{ field: "eo_due_on", op: "next_days", values: ["90"] }] },
     ],
-    [t],
+    [t, tm],
   );
   const list = useListState<Licence>({ page: "licences", fields, quickFilters: quick, defaults: { sort: [{ id: "eo_due_on", desc: false }] } });
-  const rows = useMemo(() => list.apply(q.data?.items ?? [], { search: (r) => [r.number, r.scheme_label].join(" ") }), [list, q.data]);
+  const rows = useMemo(() => list.apply(q.items, { search: (r) => [r.number, r.programme_name].join(" ") }), [list, q.items]);
 
   const columns = useMemo<TableColumn<Licence>[]>(
     () => [
       { id: "number", header: t("licence.number"), kind: "ref", width: 170, hideable: false, value: (r) => r.number, cell: (r) => <span className="mono text-[12.5px] font-medium">{r.number}</span>, card: "title" },
-      { id: "scheme", width: 170, header: t("licence.scheme"), value: (r) => r.scheme_label, card: "subtitle" },
+      { id: "programme", width: 190, header: tm("licences.programme"), value: (r) => r.programme_name, card: "subtitle" },
       { id: "issued_on", hidden: true, header: t("licence.issued"), kind: "date", value: (r) => r.issued_on, cell: (r) => <DateText value={r.issued_on} />, card: "hidden" },
       { id: "import_valid_until", header: t("licence.importValidity"), kind: "date", value: (r) => r.import_valid_until, cell: (r) => <DateText value={r.import_valid_until} />, card: "hidden" },
+      { id: "eo_due_on", hidden: true, header: t("licence.eoDue"), kind: "date", value: (r) => r.eo_due_on, cell: (r) => <DateText value={r.eo_due_on} />, card: "hidden" },
       {
-        id: "eo_due_on",
-        header: t("licence.eoDue"),
-        kind: "date",
-        value: (r) => r.eo_due_on,
-        cell: (r) => {
-          const p = licenceProgress(r, today);
-          return (
-            <span className="flex flex-col leading-tight">
-              <DateText value={r.eo_due_on} />
-              {r.status === "active" && <span className={cn("text-[11.5px] font-medium", p.tone === "block" ? "text-block-ink" : p.tone === "warn" ? "text-warn-ink" : "text-ink-4")}>{p.daysToEo < 0 ? t("licence.overdueBy", { count: -p.daysToEo }) : t("licence.daysLeft", { count: p.daysToEo })}</span>}
-            </span>
-          );
-        },
-        card: "subtitle",
-      },
-      {
-        id: "import_used",
-        header: t("licence.importUsed"),
-        width: 150,
-        value: (r) => Number(licenceProgress(r, today).importUsedPct),
-        cell: (r) => {
-          const pct = Number(licenceProgress(r, today).importUsedPct);
-          return (
-            <span className="flex w-28 flex-col gap-1">
-              <span className="text-[12.5px] tabular-nums">{pct}%</span>
-              <Meter pct={pct} label={t("licence.importUsed")} tone="info" />
-            </span>
-          );
-        },
-        card: "hidden",
-      },
-      {
-        id: "eo_fulfilled",
-        header: t("licence.eoFulfilled"),
-        width: 150,
+        id: "obligation",
+        header: t("licence.obligation"),
+        width: 230,
         value: (r) => Number(licenceProgress(r, today).eoFulfilledPct),
         cell: (r) => {
           const p = licenceProgress(r, today);
-          const pct = Number(p.eoFulfilledPct);
           return (
-            <span className="flex w-28 flex-col gap-1">
-              <span className="text-[12.5px] tabular-nums">{pct}%</span>
-              <Meter pct={pct} label={t("licence.eoFulfilled")} tone={p.tone === "ok" ? "ok" : p.tone === "block" ? "block" : p.tone === "warn" ? "warn" : "info"} />
+            <span className="flex w-48 flex-col gap-1">
+              {r.amounts_visible ? (
+                <span className="text-[12.5px] tabular-nums">{tm("licences.obligationProgress", { done: moneyLabel(r.eo_fulfilled_value, r.currency) || "—", required: moneyLabel(r.eo_required_value, r.currency) || "—" })}</span>
+              ) : (
+                <TableMoney amount={null} currency={r.currency} visible={false} />
+              )}
+              <Meter pct={Number(p.eoFulfilledPct)} label={t("licence.eoFulfilled")} tone={p.tone === "ok" ? "ok" : p.tone === "block" ? "block" : p.tone === "warn" ? "warn" : "info"} />
             </span>
           );
         },
         card: "meta",
       },
-      { id: "status", header: t("licence.statusLabel"), kind: "status", value: (r) => r.status, cell: (r) => <StatusPill tone={licenceTone(r.status)}>{t(`licence.status.${r.status}`)}</StatusPill>, card: "badge" },
+      {
+        id: "next_due",
+        header: tm("licences.nextDueHeader"),
+        width: 250,
+        kind: "date",
+        value: (r) => r.next_due?.on ?? "",
+        cell: (r) => {
+          const text = nextDueText(r);
+          const days = r.next_due ? licenceProgress({ ...r, eo_due_on: r.next_due.on }, today).daysToEo : null;
+          return text ? (
+            <span className="flex flex-col leading-tight">
+              <span className="text-[12.5px]">{text}</span>
+              {days !== null && days <= 90 && <span className={cn("text-[11.5px] font-medium", days < 30 ? "text-warn-ink" : "text-ink-4")}>{t("licence.daysLeft", { count: days })}</span>}
+            </span>
+          ) : (
+            <span className="text-ink-5">{tm("licences.nothingDue")}</span>
+          );
+        },
+        card: "subtitle",
+      },
+      {
+        id: "status",
+        header: t("licence.statusLabel"),
+        kind: "status",
+        value: (r) => r.status,
+        cell: (r) => (
+          <span className="flex flex-wrap items-center gap-1.5">
+            <StatusPill tone={licenceTone(r.status)}>{tm(`licences.status.${r.status}`)}</StatusPill>
+            {isOverEntitlement(r) && <Pill tone="warn">{tm("licences.overEntitlement")}</Pill>}
+          </span>
+        ),
+        card: "badge",
+      },
     ],
-    [t, today],
+    [t, tm, today, nextDueText],
   );
-  const fitted = useFittedColumns(columns, ["import_valid_until", "scheme", "status"]);
+  const fitted = useFittedColumns(columns, ["import_valid_until", "programme", "status"]);
 
   return (
-    <ListPage
-      list={list}
-      screen="LIC-01"
-      title={t("licence.title")}
-      noun={t("licence.noun")}
-      meta={<IncentiveTabs />}
-      count={rows.length}
-      archivable={false}
-      sortOptions={[{ id: "eo_due_on", label: t("licence.eoDue") }]}
-      loading={q.isLoading}
-      error={q.error}
-      onRetry={() => q.refetch()}
-      isEmpty={rows.length === 0}
-      empty={{ title: t("licence.emptyTitle"), body: t("licence.emptyBody") }}
-    >
-      <DataTable label={t("licence.title")} list={list} rows={rows} columns={fitted} getRowId={(r) => r.id} sorting="client" rowHref={(r) => `/licences/${r.id}`} persistKey="money-licences" />
-    </ListPage>
+    <>
+      <ListPage
+        list={list}
+        screen="LIC-01"
+        title={t("licence.title")}
+        noun={t("licence.noun")}
+        meta={<IncentiveTabs />}
+        count={rows.length}
+        archivable={false}
+        primaryAction={canWrite ? { label: tm("licences.new"), onClick: () => setParams({ new: "1" }), shortcut: "C" } : null}
+        sortOptions={[{ id: "eo_due_on", label: t("licence.eoDue") }]}
+        loading={q.query.isLoading}
+        error={q.query.error}
+        onRetry={() => q.query.refetch()}
+        isEmpty={rows.length === 0}
+        empty={{ title: t("licence.emptyTitle"), body: t("licence.emptyBody") }}
+      >
+        <DataTable
+          label={t("licence.title")}
+          list={list}
+          rows={rows}
+          columns={fitted}
+          getRowId={(r) => r.id}
+          sorting="client"
+          rowHref={(r) => `/licences/${r.id}`}
+          hasMore={q.hasMore}
+          loadingMore={q.isLoadingMore}
+          onLoadMore={q.loadMore}
+          persistKey="money-licences"
+        />
+      </ListPage>
+      <CreateLicenceDialog open={!!creating} onClose={() => setParams({ new: null })} />
+    </>
   );
 }

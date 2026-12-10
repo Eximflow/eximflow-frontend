@@ -704,6 +704,82 @@
     "transferredDiscount": "Scrip transferred · discount {amount}",
     "credited": "Credited from claims"
   },
+  "licences": {
+    "new": "New licence",
+    "programme": "Programme",
+    "status": {
+      "active": "Active",
+      "obligation_fulfilled": "Obligation met",
+      "closure_applied": "Closure applied",
+      "closed": "Closed",
+      "expired": "Obligation period over"
+    },
+    "obligationProgress": "{done} of {required}",
+    "nextDue": {
+      "import_validity": "Next: import validity ends {date}",
+      "obligation_due": "Next: obligation due {date}",
+      "closing_due": "Next: closing due {date}"
+    },
+    "nextDueHeader": "Next due",
+    "nothingDue": "Nothing due",
+    "overEntitlement": "Over entitlement",
+    "dutySaved": "Duty saved",
+    "closingDue": "Closing due",
+    "source": {
+      "manual": "Added by hand",
+      "claim": "From claim",
+      "declaration": "From declaration"
+    },
+    "claimReadOnly": "This link follows its claim. Change it on the claim.",
+    "removeLink": {
+      "action": "Remove link",
+      "title": "Remove this link?",
+      "body": "{ref} line {line} stops counting against {number}.",
+      "confirm": "Remove link",
+      "removed": "Link removed"
+    },
+    "create": {
+      "description": "Record a duty-relief authorisation you hold. Programmes come from the countries you have switched on.",
+      "noProgrammes": "None of your countries has a duty-relief scheme yet.",
+      "closesWith": "Closes with: {closing}",
+      "number": "{label} number",
+      "items": "Items the licence covers",
+      "itemDescription": "Description",
+      "itemHs": "HS code",
+      "itemUnit": "Unit",
+      "addItem": "Add item",
+      "removeItem": "Remove item",
+      "confirm": "Create licence",
+      "created": "Licence recorded"
+    },
+    "fromDeclaration": {
+      "title": "Link from a customs declaration",
+      "description": "Lines of a filed declaration become links to {number}, each with its own value.",
+      "declaration": "Declaration",
+      "none": "No filed declarations to link.",
+      "lines": "Lines",
+      "allLines": "All lines",
+      "someLines": "{count, plural, one {# line chosen} other {# lines chosen}}",
+      "confirm": "Link lines",
+      "linked": "Declaration lines linked"
+    },
+    "closure": {
+      "apply": "Record closure application",
+      "close": "Record closure",
+      "applyTitle": "Record the closure application",
+      "closeTitle": "Record closure",
+      "description": "File it with the authority yourself, then record the reference and date here. Nothing is sent from EximFlow.",
+      "reference": "Reference",
+      "on": "Date",
+      "confirmApply": "Record application",
+      "confirmClose": "Record closure",
+      "appliedToast": "Closure application recorded",
+      "closedToast": "Closure recorded",
+      "closing": "Closing: {closing}",
+      "recorded": "Reference {ref}",
+      "closedOn": "Closed on {date}"
+    }
+  },
   "supplierBills": {
     "segmentLabel": "Kind of bill",
     "segmentSupplier": "Supplier bills",
