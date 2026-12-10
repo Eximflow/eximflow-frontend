@@ -864,7 +864,20 @@
     "sdsMatch": "UN {un}, Klasse {cls}, VG {pg} stimmen mit Abschnitt 14 des SDB überein.",
     "noDgBody": "Keines der Produkte der Ladungspositionen enthält Gefahrgutdaten. Falls doch, ergänzen Sie sie am Produkt.",
     "productsLink": "Produkte öffnen",
-    "sdsHelp": "Vergleicht UN-Nummer, Klasse und Verpackungsgruppe mit dem Sicherheitsdatenblatt jedes Produkts."
+    "sdsHelp": "Vergleicht UN-Nummer, Klasse und Verpackungsgruppe mit dem Sicherheitsdatenblatt jedes Produkts.",
+    "missingTitle": "Noch erforderlich zum Abschließen",
+    "missing": {
+      "emergency_contact_name": "Name der Notfallkontaktperson",
+      "emergency_contact_phone": "24-Stunden-Notrufnummer",
+      "signatory_name": "Name der unterzeichnenden Person",
+      "place_of_signing": "Ort der Unterzeichnung"
+    },
+    "missingTechnical": "Technische Benennung für Position {line} (N.A.G.)",
+    "staleTitle": "Diese Deklaration wurde geändert",
+    "staleBody": "Jemand hat sie geändert, nachdem Sie sie geladen haben. Laden Sie neu, um die aktuelle Version zu sehen; Ihre ungespeicherten Änderungen werden ersetzt.",
+    "reload": "Neu laden",
+    "missingOther": "Eine weitere Angabe fehlt noch",
+    "reasonTooShort": "Geben Sie eine Begründung mit mindestens 5 Zeichen an."
   },
   "closed": {
     "title": {
