@@ -146,3 +146,4 @@ A term the authority defines precisely (e.g. HK's "Trade Declaration", Japan's è
 | realisation certificate | The issuer's certificate that export proceeds were realised | | | | | | | | | | | Realisierungsbescheinigung (unverified) |
 | incentive claim | A claim for an export incentive programme on a shipment | | | | | | | | | | | FÃ¶rderungsantrag (unverified) |
 | time bar | The last date by which a claim may be lodged or notified | | | | | | | | | | | Ausschlussfrist (unverified) |
+| export declaration (shipping bill) | The customs filing that declares goods for export; code SB stays | | | | | | | | | | | Ausfuhranmeldung (unverified) |
