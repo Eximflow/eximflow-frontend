@@ -23,6 +23,10 @@ test.describe("invoice tax treatment", () => {
   });
 
   test("AC3/AC4 issuing with an expired LUT explains why; the e-invoice reference is saved from the dialog", async ({ page }) => {
+    // The demo seller's LUT is live by default; expire it for this test (lib/api/invoices/tax.ts mockFinalizeCheck).
+    await page.addInitScript(() => {
+      (window as unknown as { __efMockLutValidTo: string }).__efMockLutValidTo = "2026-03-31";
+    });
     await openDraft(page);
     await page.getByRole("button", { name: /Finalise invoice/ }).first().click();
     await page.getByRole("dialog").getByRole("button", { name: "Finalise and lock" }).click();

@@ -234,7 +234,8 @@ export function mockFinalizeCheck(inv: InvoiceDetail): void {
   if (!opt) problems.push({ kind: "treatment_missing" });
   else {
     const fact = { fact_status: opt.status, verify: opt.verify };
-    const lutEnds = mockLutValidTo ?? financialYearEnd();
+    // e2e sets window.__efMockLutValidTo (addInitScript) to run the expired-LUT path in the browser.
+    const lutEnds = mockLutValidTo ?? (globalThis as { __efMockLutValidTo?: string }).__efMockLutValidTo ?? financialYearEnd();
     const today = new Date().toISOString().slice(0, 10);
     if (opt.required_registrations.includes("LUT") && lutEnds < today) problems.push({ kind: "registration_expired", registration: "LUT", valid_to: lutEnds, ...fact });
   }
