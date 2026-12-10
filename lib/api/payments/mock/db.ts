@@ -1392,9 +1392,10 @@ export function createIrm(body: RemittanceCreate, at?: string): RemittanceDetail
   return remittanceRead(rec);
 }
 
-export function allocateIrm(id: string, body: RemittanceAllocate, at?: string): RemittanceDetail {
+export function allocateIrm(id: string, body: RemittanceAllocate, ifMatch?: string | number | null, at?: string): RemittanceDetail {
   requireWrite();
   const r = findIrm(id);
+  checkVersion(r.version, ifMatch, true);
   const available = D.sub(r.amount, D.sum(irmLive(r.id).map((a) => a.amount)));
   const mappable = new Map<string, MappableInvoice>(
     db().invoices.map((i) => [
@@ -1444,9 +1445,10 @@ export function allocateIrm(id: string, body: RemittanceAllocate, at?: string): 
   return remittanceRead(r);
 }
 
-export function undoIrmAllocation(id: string, allocationId: string, reason?: string | null): RemittanceDetail {
+export function undoIrmAllocation(id: string, allocationId: string, reason?: string | null, ifMatch?: string | number | null): RemittanceDetail {
   requireWrite();
   const r = findIrm(id);
+  checkVersion(r.version, ifMatch, true);
   const a = db().remittanceAllocations.find((x) => x.id === allocationId && x.remittance_id === id);
   if (!a) throw notFound("remittance_allocation_not_found");
   if (a.reversed_at) throw conflict("remittance_allocation_reversed");
