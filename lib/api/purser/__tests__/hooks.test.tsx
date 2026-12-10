@@ -36,7 +36,10 @@ afterEach(() => {
 
 describe("purser hooks", () => {
   it("lists history in recency groups and keeps archived apart", async () => {
-    const { result } = renderHook(() => useConversations(), { wrapper: makeWrapper() });
+    const hidden = renderHook(() => useConversations(), { wrapper: makeWrapper() });
+    await waitFor(() => expect(hidden.result.current.items.length).toBeGreaterThan(0));
+    expect(hidden.result.current.archived).toHaveLength(0);
+    const { result } = renderHook(() => useConversations("", { includeArchived: true }), { wrapper: makeWrapper() });
     await waitFor(() => expect(result.current.items.length).toBeGreaterThan(0));
     expect(result.current.archived).toHaveLength(1);
     expect(result.current.groups[0].group).toBe("today");
