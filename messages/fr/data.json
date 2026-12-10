@@ -296,8 +296,12 @@
       "errorTitle": "{provider} n'a pas été connecté",
       "errors": {
         "oauth_state_invalid": "Le lien de connexion a expiré ou a déjà été utilisé. Reconnectez-vous.",
-        "access_denied": "L'accès n'a pas été autorisé sur la page de connexion. Reconnectez-vous et autorisez l'accès.",
-        "other": "Un problème est survenu lors de la connexion ({code}). Essayez de vous connecter à nouveau."
+        "oauth_denied": "L'accès n'a pas été autorisé sur la page de connexion. Reconnectez-vous et autorisez l'accès.",
+        "oauth_exchange_failed": "La page de connexion du fournisseur n'a pas accepté la connexion. Reconnectez-vous.",
+        "oauth_failed": "La connexion n'a pas pu être terminée. Essayez de vous connecter à nouveau.",
+        "accounting_already_connected": "Déconnectez d'abord l'autre comptabilité, puis connectez celle-ci.",
+        "unknown_provider": "Ce n'est pas un service de comptabilité auquel EximFlow se connecte.",
+        "other": "Un problème est survenu lors de la connexion. Réessayez."
       }
     },
     "map": {
@@ -329,7 +333,9 @@
       "saveWaiting": "Enregistrer et envoyer {count, plural, one {# écriture en attente} other {# écritures en attente}}",
       "saved": "Association enregistrée",
       "conflict": "Quelqu'un a modifié cette association après votre chargement. Rechargez pour voir sa version.",
-      "reload": "Recharger"
+      "reload": "Recharger",
+      "optionsFailed": "La liste des comptes {provider} n'a pas pu être chargée.",
+      "optionsRetry": "Réessayer"
     },
     "log": {
       "title": "Journal de synchronisation",

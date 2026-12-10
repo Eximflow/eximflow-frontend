@@ -51,6 +51,12 @@ describe("accounting adapters", () => {
     expect(new URL(calls[2].url, "http://x").searchParams.get("status")).toBe("failed");
   });
 
+  it("http rethrows a 404 that is not provider_not_connected", async () => {
+    setApiMode("http");
+    stubFetch(() => new Response(JSON.stringify({ title: "Not found", status: 404 }), { status: 404, headers: { "content-type": "application/problem+json" } }));
+    expect((await fails(accountingHttp.status("xero"))).status).toBe(404);
+  });
+
   it("http turns 404 provider_not_connected into the not_connected state", async () => {
     setApiMode("http");
     stubFetch(() => new Response(JSON.stringify({ title: "Not found", status: 404, details: { code: "provider_not_connected" } }), { status: 404, headers: { "content-type": "application/problem+json" } }));
@@ -86,10 +92,11 @@ describe("accounting mock rules", () => {
 
   it("mapping needs the current version and queues waiting entries once nothing is missing", async () => {
     const before = await m.mappings("xero");
-    expect(before.missing.length).toBeGreaterThan(0);
+    expect(before.missing).toEqual(["account:credit_notes", "account:debit_notes", "account:bank_charges", "bank_account:default"]);
     expect((await fails(m.saveMappings("xero", mappingsUpdateBody(before), before.version + 1))).status).toBe(412);
     let body = mappingsUpdateBody(before);
     for (const k of ["credit_notes", "debit_notes", "bank_charges"]) body = withMapped(body, "accounts", k, { external_id: `xero-${k}`, external_name: k });
+    body = withMapped(body, "bank_accounts", "default", { external_id: "xero-bank", external_name: "Bank" });
     const saved = await m.saveMappings("xero", body, before.version);
     expect(saved.version).toBe(before.version + 1);
     expect(saved.missing).toEqual([]);
@@ -98,9 +105,20 @@ describe("accounting mock rules", () => {
     expect(log.items.some((i) => i.status === "waiting")).toBe(false);
   });
 
-  it("mapping and retry need integrations:manage; reading needs finance:read", async () => {
+  it("every save queues waiting entries again, and QuickBooks also needs the sales item", async () => {
+    const before = await m.mappings("xero");
+    await m.saveMappings("xero", mappingsUpdateBody(before), before.version);
+    expect((await m.syncLog("xero", {})).items.some((i) => i.status === "waiting")).toBe(false);
+    await m.disconnect("xero");
+    await m.connect("quickbooks");
+    expect((await m.mappings("quickbooks")).missing).toContain("item:sales");
+    expect((await m.mappings("quickbooks")).missing).toContain("tax:default");
+  });
+
+  it("mapping and retry need integrations:manage; reading needs finance:read; options need manage", async () => {
     setMockActor({ role: "finance" });
     await m.status("xero");
+    expect((await fails(m.options("xero"))).status).toBe(403);
     expect((await fails(m.connect("xero"))).status).toBe(403);
     expect((await fails(m.saveMappings("xero", {}, 3))).status).toBe(403);
     setMockActor({ role: "viewer" });

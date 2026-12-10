@@ -11,7 +11,7 @@ export const accountingHttp: AccountingApi = {
       return await callOp("get_accounting_status", { path: { provider } });
     } catch (err) {
       // 404 `provider_not_connected`: the books were never connected.
-      if (isApiError(err) && err.status === 404) return notConnected(provider);
+      if (isApiError(err) && err.status === 404 && err.code === "provider_not_connected") return notConnected(provider);
       throw err;
     }
   },

@@ -104,6 +104,11 @@ test.describe("Accounting books (SET-13)", () => {
     await expect(page.getByRole("button", { name: /Retry/ })).toHaveCount(0);
   });
 
+  test("/integrations/accounting with no provider goes back to Integrations", async ({ page }) => {
+    await page.goto("/integrations/accounting");
+    await expect(page).toHaveURL(/\/integrations$/);
+  });
+
   test("a viewer has no access; an unknown provider is a 404", async ({ page }) => {
     await as(page, "demo_viewer");
     await page.goto("/integrations/accounting/xero");

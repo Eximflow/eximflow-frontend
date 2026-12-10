@@ -10,7 +10,7 @@ import { setCurrentDemo, type DemoSubject } from "@/lib/auth/demo";
 import type { AccountingMappings, AccountingProvider, AccountingStatus, AccountingSyncItem } from "@/lib/api/accounting";
 import { mappingsFixture, optionsFixture, syncLogFixtures } from "@/lib/api/accounting/fixtures";
 import { notConnected } from "@/lib/api/accounting";
-import { AccountingScreen } from "../accounting-screen";
+import { AccountingScreen, safeTarget } from "../accounting-screen";
 import { IntegrationsScreen } from "../integrations-screen";
 
 let search = "";
@@ -172,6 +172,38 @@ describe("connect and return (AC2)", () => {
     expect(screen.getByText("Xero wasn't connected")).toBeTruthy();
   });
 
+  it("ac2_return_codes_match_the_backend_callback", async () => {
+    const words: Record<string, string> = {
+      oauth_denied: "Access wasn't allowed on the sign-in page. Connect again and allow access.",
+      oauth_exchange_failed: "The provider's sign-in page didn't accept the connection. Connect again.",
+      oauth_failed: "The connection couldn't be completed. Try connecting again.",
+      accounting_already_connected: "Disconnect the other books first, then connect these.",
+      unknown_provider: "This isn't a book-keeping service EximFlow connects to.",
+    };
+    for (const [code, text] of Object.entries(words)) {
+      search = `error=${code}`;
+      await serve("demo_owner");
+      renderWithProviders(<AccountingScreen provider="xero" />);
+      await screen.findByText(text);
+      await waitFor(() => expect(replace).toHaveBeenCalledWith("/integrations/accounting/xero"));
+      cleanup();
+    }
+  });
+
+  it("ac2_unknown_return_code_is_never_echoed", async () => {
+    search = "error=%3Cb%3Eevil%3C%2Fb%3E";
+    await serve("demo_owner");
+    renderWithProviders(<AccountingScreen provider="xero" />);
+    await screen.findByText("Something went wrong while connecting. Try again.");
+    expect(screen.queryByText(/evil/)).toBeNull();
+  });
+
+  it("ac2_only_https_or_same_origin_paths_are_followed", () => {
+    expect(safeTarget("https://login.example/authorize?x=1")?.kind).toBe("external");
+    expect(safeTarget("/integrations/accounting/xero?connected=1")?.kind).toBe("internal");
+    for (const bad of ["//evil.example/x", "/\\evil.example", "http://login.example", "javascript:alert(1)", "data:text/html,x", "not a url"]) expect(safeTarget(bad)).toBeNull();
+  });
+
   it("ac2_needs_reconnect_banner_with_connect_button", async () => {
     await serve("demo_owner", { statuses: { xero: status("xero", { status: "needs_reconnect" }) } });
     renderWithProviders(<AccountingScreen provider="xero" />);
@@ -201,11 +233,21 @@ describe("mapping (AC3)", () => {
     await waitFor(() => expect(requests.some((r) => r.method === "PUT")).toBe(true));
     const put = requests.find((r) => r.method === "PUT")!;
     expect(put.path).toBe("/integrations/accounting/xero/mappings");
-    expect(Object.values(put.headers).some((h) => h === 'W/"3"')).toBe(true);
+    expect(put.headers["If-Match"]).toBe('W/"3"');
     const body = put.body as { accounts: Record<string, { external_id: string; external_name: string }> };
     expect(body.accounts.credit_notes).toEqual({ external_id: "xero-acc-220", external_name: "Sales returns" });
     expect(body.accounts.export_sales.external_id).toBe("xero-acc-200");
     await screen.findByText("Mapping saved");
+  });
+
+  it("ac3_missing_codes_are_shown_in_words", async () => {
+    await serve("demo_owner", { mappings: { ...mappingsFixture("xero"), missing: ["account:credit_notes", "tax:default", "bank_account:default", "item:sales", "mystery:thing"] } });
+    renderWithProviders(<AccountingScreen provider="xero" />);
+    const form = await screen.findByRole("form", { name: "Mapping" });
+    const note = await within(form).findByText("Still to map");
+    const list = note.closest("[role=note]")!;
+    for (const text of ["Credit notes", "Invoices without a tax treatment", "Any other bank account", "Goods sold on invoices", "mystery:thing"]) expect(within(list as HTMLElement).getByText(text)).toBeTruthy();
+    expect(within(list as HTMLElement).queryByText("account:credit_notes")).toBeNull();
   });
 
   it("ac3_stale_version_offers_reload", async () => {
@@ -281,6 +323,23 @@ describe("one ledger and permissions (AC5)", () => {
     expect(within(log).queryByRole("button", { name: /Retry/ })).toBeNull();
     expect(screen.queryByRole("button", { name: "Disconnect" })).toBeNull();
     expect(screen.queryByRole("button", { name: /Connect/ })).toBeNull();
+  });
+
+  it("ac5_options_forbidden_never_replaces_the_mapping", async () => {
+    await serve("demo_finance", { route: (r) => (r.path.endsWith("/options") ? problem(403, "Your role doesn't allow this.", "permission_denied") : undefined) });
+    renderWithProviders(<AccountingScreen provider="xero" />);
+    const form = await screen.findByRole("form", { name: "Mapping" });
+    expect((within(form).getByLabelText("Export sales") as HTMLInputElement).value).toBe("Export sales");
+    // Read-only members never ask for the provider's lists.
+    expect(requests.some((r) => r.path.endsWith("/options"))).toBe(false);
+  });
+
+  it("ac5_options_error_for_a_manager_keeps_the_form", async () => {
+    await serve("demo_owner", { route: (r) => (r.path.endsWith("/options") ? problem(409, "Sign in again.", "provider_needs_reconnect") : undefined) });
+    renderWithProviders(<AccountingScreen provider="xero" />);
+    const form = await screen.findByRole("form", { name: "Mapping" });
+    await screen.findByText("The list of Xero accounts couldn't be loaded.");
+    expect(within(form).getByLabelText("Export sales")).toBeTruthy();
   });
 
   it("ac5_viewer_sees_no_access_without_requests", async () => {

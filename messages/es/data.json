@@ -296,8 +296,12 @@
       "errorTitle": "No se conectó {provider}",
       "errors": {
         "oauth_state_invalid": "El enlace de inicio de sesión caducó o ya se usó. Vuelva a conectar.",
-        "access_denied": "No se permitió el acceso en la página de inicio de sesión. Vuelva a conectar y permita el acceso.",
-        "other": "Algo salió mal al iniciar sesión ({code}). Intente conectar de nuevo."
+        "oauth_denied": "No se permitió el acceso en la página de inicio de sesión. Vuelva a conectar y permita el acceso.",
+        "oauth_exchange_failed": "La página de inicio de sesión del proveedor no aceptó la conexión. Vuelva a conectar.",
+        "oauth_failed": "No se pudo completar la conexión. Intente conectar de nuevo.",
+        "accounting_already_connected": "Desconecte primero la otra contabilidad y luego conecte esta.",
+        "unknown_provider": "Este no es un servicio de contabilidad al que EximFlow se conecte.",
+        "other": "Algo salió mal al conectar. Inténtelo de nuevo."
       }
     },
     "map": {
@@ -329,7 +333,9 @@
       "saveWaiting": "Guardar y enviar {count, plural, one {# entrada en espera} other {# entradas en espera}}",
       "saved": "Asignación guardada",
       "conflict": "Alguien cambió esta asignación después de que usted la cargara. Recargue para ver su versión.",
-      "reload": "Recargar"
+      "reload": "Recargar",
+      "optionsFailed": "No se pudo cargar la lista de cuentas de {provider}.",
+      "optionsRetry": "Reintentar"
     },
     "log": {
       "title": "Registro de sincronización",

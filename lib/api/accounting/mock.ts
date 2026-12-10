@@ -35,10 +35,12 @@ function activeProvider(): AccountingProvider | null {
   return ACCOUNTING_PROVIDERS.find((p) => isActiveLedger(connections[p.key]))?.key ?? null;
 }
 
-/** What sending still needs, in words (the backend's `missing`): the accounts, and the item QuickBooks lines name. */
-function missingFor(p: AccountingProvider, m: Pick<AccountingMappings, "accounts" | "items">): string[] {
-  const out = ACCOUNT_KEYS.filter((k) => !m.accounts[k]).map((k) => `Map the '${k}' account to a ${providerLabel(p)} account.`);
-  if (p === "quickbooks" && !m.items.sales) out.push("Map the 'sales' item to a QuickBooks Online item.");
+/** What sending still needs, as the backend's codes: `account:<key>`, `tax:default`, `bank_account:default`, and `item:sales` for QuickBooks. */
+function missingFor(p: AccountingProvider, m: Pick<AccountingMappings, "accounts" | "taxes" | "items" | "bank_accounts">): string[] {
+  const out: string[] = ACCOUNT_KEYS.filter((k) => !m.accounts[k]).map((k) => `account:${k}`);
+  if (!m.taxes.default) out.push("tax:default");
+  if (!m.bank_accounts.default) out.push("bank_account:default");
+  if (p === "quickbooks" && !m.items.sales) out.push("item:sales");
   return out;
 }
 
@@ -90,11 +92,9 @@ function save(p: AccountingProvider, body: AccountingMappingsUpdate, ifMatch: st
     const next: AccountingMappings = { ...mappings[p], accounts: body.accounts ?? {}, taxes: body.taxes ?? {}, items: body.items ?? {}, bank_accounts: body.bank_accounts ?? {}, version: mappings[p].version + 1, updated_at: nowIso() };
     next.missing = missingFor(p, next);
     mappings[p] = next;
-    // Entries that waited for a mapping are queued again once nothing is missing.
-    if (!next.missing.length) {
-      const now = nowIso();
-      for (const r of accountingLogTable.all()) if (r.provider === p && r.status === "waiting" && r.error_code === "mapping_missing") accountingLogTable.put({ ...r, status: "pending", error_code: null, error_message: null, next_attempt_at: now, updated_at: now });
-    }
+    // Like the backend: every save queues the entries that waited for a mapping again (the sender re-checks each one).
+    const now = nowIso();
+    for (const r of accountingLogTable.all()) if (r.provider === p && r.status === "waiting" && r.error_code === "mapping_missing") accountingLogTable.put({ ...r, status: "pending", error_code: null, error_message: null, next_attempt_at: now, updated_at: now });
     audit({ subject_type: "integration", subject_id: null, action: "update", summary: `${providerLabel(p)} mapping updated` });
     return next;
   });
@@ -116,8 +116,9 @@ export const accountingMock: AccountingApi = {
     }),
   options: (p) =>
     act(() => {
-      requireRead();
-      connected(p);
+      requireManage();
+      const c = connected(p);
+      if (c.status === "needs_reconnect") throw problem(409, `${providerLabel(p)} needs you to sign in again.`, { code: "provider_needs_reconnect" });
       return optionsFixture(p);
     }),
   mappings: (p) =>

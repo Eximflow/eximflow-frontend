@@ -296,8 +296,12 @@
       "errorTitle": "{provider} wasn't connected",
       "errors": {
         "oauth_state_invalid": "The sign-in link expired or was already used. Connect again.",
-        "access_denied": "Access wasn't allowed on the sign-in page. Connect again and allow access.",
-        "other": "Something went wrong at sign-in ({code}). Try connecting again."
+        "oauth_denied": "Access wasn't allowed on the sign-in page. Connect again and allow access.",
+        "oauth_exchange_failed": "The provider's sign-in page didn't accept the connection. Connect again.",
+        "oauth_failed": "The connection couldn't be completed. Try connecting again.",
+        "accounting_already_connected": "Disconnect the other books first, then connect these.",
+        "unknown_provider": "This isn't a book-keeping service EximFlow connects to.",
+        "other": "Something went wrong while connecting. Try again."
       }
     },
     "map": {
@@ -329,7 +333,9 @@
       "saveWaiting": "Save and send {count, plural, one {# waiting entry} other {# waiting entries}}",
       "saved": "Mapping saved",
       "conflict": "Someone changed this mapping after you loaded it. Reload to see their version.",
-      "reload": "Reload"
+      "reload": "Reload",
+      "optionsFailed": "The list of {provider} accounts couldn't be loaded.",
+      "optionsRetry": "Try again"
     },
     "log": {
       "title": "Sync log",

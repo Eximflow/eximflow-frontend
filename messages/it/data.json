@@ -296,8 +296,12 @@
       "errorTitle": "{provider} non è stato collegato",
       "errors": {
         "oauth_state_invalid": "Il link di accesso è scaduto o è già stato usato. Collega di nuovo.",
-        "access_denied": "L'accesso non è stato consentito nella pagina di accesso. Collega di nuovo e consenti l'accesso.",
-        "other": "Qualcosa è andato storto durante l'accesso ({code}). Prova a collegare di nuovo."
+        "oauth_denied": "L'accesso non è stato consentito nella pagina di accesso. Collega di nuovo e consenti l'accesso.",
+        "oauth_exchange_failed": "La pagina di accesso del fornitore non ha accettato il collegamento. Collega di nuovo.",
+        "oauth_failed": "Non è stato possibile completare il collegamento. Prova a collegare di nuovo.",
+        "accounting_already_connected": "Scollega prima l'altra contabilità, poi collega questa.",
+        "unknown_provider": "Questo non è un servizio di contabilità a cui EximFlow si collega.",
+        "other": "Qualcosa è andato storto durante il collegamento. Riprova."
       }
     },
     "map": {
@@ -329,7 +333,9 @@
       "saveWaiting": "Salva e invia {count, plural, one {# registrazione in attesa} other {# registrazioni in attesa}}",
       "saved": "Abbinamento salvato",
       "conflict": "Qualcuno ha modificato questo abbinamento dopo che lo hai caricato. Ricarica per vedere la sua versione.",
-      "reload": "Ricarica"
+      "reload": "Ricarica",
+      "optionsFailed": "Non è stato possibile caricare l'elenco dei conti {provider}.",
+      "optionsRetry": "Riprova"
     },
     "log": {
       "title": "Registro di sincronizzazione",

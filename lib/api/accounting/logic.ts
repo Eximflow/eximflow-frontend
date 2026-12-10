@@ -60,7 +60,10 @@ export function itemTone(s: AccountingSyncState): "ok" | "warn" | "block" | "neu
   return "neutral";
 }
 
-/** Retry is for entries that failed or wait on a person; not for done, cancelled, queued or in-flight ones. */
+/**
+ * Retry is for entries that failed or wait on a person; not for done, cancelled, queued or in-flight ones.
+ * An entry stuck in `sending` is retried only by the backend's own reconcile, never from here.
+ */
 export function canRetry(i: Pick<AccountingSyncItem, "status">): boolean {
   return i.status === "failed" || i.status === "waiting";
 }

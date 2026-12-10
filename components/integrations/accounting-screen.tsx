@@ -47,10 +47,25 @@ function useAccT() {
   return { t, tx: t as unknown as Tx };
 }
 
-/** Where the provider's sign-in page is: an absolute address leaves the app; the demo's own return stays in it. */
-function goTo(url: string, router: { push: (href: string) => void }) {
-  if (/^https?:/i.test(url)) window.location.assign(url);
-  else router.push(url);
+/**
+ * Where the provider's sign-in page is: an absolute https address leaves the app; the demo's own return is a path
+ * inside it. Anything else (other schemes, protocol-relative `//host`) is refused.
+ */
+export function safeTarget(url: string): { kind: "external" | "internal"; url: string } | null {
+  if (url.startsWith("/") && !url.startsWith("//") && !url.startsWith("/\\")) return { kind: "internal", url };
+  try {
+    return new URL(url).protocol === "https:" ? { kind: "external", url } : null;
+  } catch {
+    return null;
+  }
+}
+
+function goTo(url: string, router: { push: (href: string) => void }): boolean {
+  const target = safeTarget(url);
+  if (!target) return false;
+  if (target.kind === "external") window.location.assign(target.url);
+  else router.push(target.url);
+  return true;
 }
 
 /* ---------------------------------------------------------------- the page */
@@ -91,7 +106,9 @@ function AccountingBody({ provider }: { provider: AccountingProvider }) {
 
 /* ---------------------------------------------------------------- OAuth return */
 
-/** `?connected=1` is a success toast; `?error=<code>` is a readable error. Either is dropped from the address once shown. */
+const RETURN_ERRORS = ["oauth_state_invalid", "oauth_denied", "oauth_exchange_failed", "oauth_failed", "accounting_already_connected", "unknown_provider"];
+
+/** `?connected=1` is a success toast; `?error=<code>` is a readable error. Both are read into state, then dropped from the address. */
 function ReturnNotice({ provider }: { provider: AccountingProvider }) {
   const { t, tx } = useAccT();
   const params = useSearchParams();
@@ -99,19 +116,22 @@ function ReturnNotice({ provider }: { provider: AccountingProvider }) {
   const toast = useRun();
   const name = providerLabel(provider);
   const connected = params.get("connected");
-  const error = params.get("error");
+  const errorParam = params.get("error");
+  // Read once into state: the address is cleaned right after, the message stays.
+  const [error] = useState<string | null>(errorParam);
   const shown = useRef(false);
   useEffect(() => {
-    if (shown.current || !connected) return;
+    if (shown.current || (!connected && !errorParam)) return;
     shown.current = true;
-    void toast(async () => undefined, { success: t("accounting.return.connected", { provider: name }) });
+    if (connected) void toast(async () => undefined, { success: t("accounting.return.connected", { provider: name }) });
     router.replace(`/integrations/accounting/${provider}`);
-  }, [connected, name, provider, router, t, toast]);
+  }, [connected, errorParam, name, provider, router, t, toast]);
   if (!error) return null;
-  const known = ["oauth_state_invalid", "access_denied"].includes(error);
+  // Only the backend's codes get their own words; anything else is the generic text (never echoed).
+  const known = RETURN_ERRORS.includes(error);
   return (
     <Callout tone="block" title={t("accounting.return.errorTitle", { provider: name })}>
-      <span role="alert">{known ? tx(`accounting.return.errors.${error}`) : t("accounting.return.errors.other", { code: error })}</span>
+      <span role="alert">{known ? tx(`accounting.return.errors.${error}`) : t("accounting.return.errors.other")}</span>
     </Callout>
   );
 }
@@ -134,7 +154,7 @@ function StatusPanel({ provider, s, canManage }: { provider: AccountingProvider;
     setBlocked(null);
     try {
       const r = await connect.mutateAsync(provider);
-      goTo(r.redirect_url, router);
+      if (!goTo(r.redirect_url, router)) setBlocked({ current: null, text: t("accounting.return.errors.other") });
     } catch (err) {
       if (isApiError(err) && err.status === 409 && isErrorCode(err, "accounting_already_connected")) setBlocked({ current: activeLedgerOf(err), text: errorText(err) });
       else await run(() => Promise.reject(err));
@@ -169,11 +189,11 @@ function StatusPanel({ provider, s, canManage }: { provider: AccountingProvider;
             title={blocked.current ? t("accounting.blocked.title", { current: providerLabel(blocked.current) }) : undefined}
             action={
               blocked.current && blocked.current !== "tally" ? (
-                <Link href={`/integrations/accounting/${blocked.current}`} className="inline-flex h-8 items-center gap-1 rounded-control bg-ink px-3 text-[13px] font-medium text-on-ink hover:bg-ink-2">
+                <Link href={`/integrations/accounting/${blocked.current}`} className="inline-flex h-8 items-center gap-1 rounded-control bg-ink px-3 text-[13px] font-medium text-on-ink hover:bg-ink-2 touch:h-11">
                   {t("accounting.blocked.open", { current: providerLabel(blocked.current) })}
                 </Link>
               ) : blocked.current === "tally" ? (
-                <Link href="/integrations/tally" className="inline-flex h-8 items-center gap-1 rounded-control bg-ink px-3 text-[13px] font-medium text-on-ink hover:bg-ink-2">
+                <Link href="/integrations/tally" className="inline-flex h-8 items-center gap-1 rounded-control bg-ink px-3 text-[13px] font-medium text-on-ink hover:bg-ink-2 touch:h-11">
                   {t("accounting.blocked.open", { current: "Tally" })}
                 </Link>
               ) : undefined
@@ -247,23 +267,36 @@ function optionsFor(kind: MappingKind, o: AccountingOptions): Option[] {
   return accounts.map((x) => ({ value: x.external_id, label: x.name, hint: x.code ?? undefined }));
 }
 
+/** The backend's `missing` entries are codes (`account:export_sales`, `tax:default`, `bank_account:default`, `item:sales`). */
+function missingLabel(code: string, tx: Tx): string {
+  const [kind, key] = code.split(":");
+  if (kind === "account" && (ACCOUNT_KEYS as readonly string[]).includes(key)) return tx(`accounting.map.accountKeys.${key}`);
+  if (kind === "tax" && key === DEFAULT_KEY) return tx("accounting.map.taxDefault");
+  if (kind === "bank_account" && key === DEFAULT_KEY) return tx("accounting.map.bankDefault");
+  if (kind === "item" && (ITEM_KEYS as readonly string[]).includes(key)) return tx(`accounting.map.itemKeys.${key}`);
+  return code;
+}
+
 function MappingPanel({ provider, status, canManage }: { provider: AccountingProvider; status: AccountingStatus; canManage: boolean }) {
   const { t } = useAccT();
   const name = providerLabel(provider);
   const mappings = useAccountingMappings(provider);
-  const options = useAccountingOptions(provider);
+  // The provider's lists need `integrations:manage` and a working sign-in (409 `provider_needs_reconnect`); a read-only member
+  // still sees the saved mapping, and a failing list never replaces the form.
+  const options = useAccountingOptions(provider, { enabled: canManage && status.status === "connected" });
   const waiting = status.counts.waiting;
   return (
     <Panel as="section" aria-labelledby="acc-map-h" className="min-w-0">
       <PanelHead title={<span id="acc-map-h">{t("accounting.map.title")}</span>} meta={t("accounting.map.meta", { provider: name })} />
       <div className="flex flex-col gap-4 p-4">
-        {options.error ? (
-          <ErrorPanel error={options.error} onRetry={() => options.refetch()} compact />
-        ) : (
-          <QueryGate query={mappings} fields={8}>
-            {() => <MappingForm key={mappings.data!.version} provider={provider} m={mappings.data!} options={options.data} waiting={waiting} canManage={canManage} onReload={() => void mappings.refetch()} />}
-          </QueryGate>
+        {options.error && canManage && (
+          <Callout tone="warn" action={<Button size="sm" variant="secondary" onClick={() => void options.refetch()}>{t("accounting.map.optionsRetry")}</Button>}>
+            {t("accounting.map.optionsFailed", { provider: name })}
+          </Callout>
         )}
+        <QueryGate query={mappings} fields={8}>
+          {() => <MappingForm key={mappings.data!.version} provider={provider} m={mappings.data!} options={options.data} waiting={waiting} canManage={canManage} onReload={() => void mappings.refetch()} />}
+        </QueryGate>
       </div>
     </Panel>
   );
@@ -331,7 +364,7 @@ function MappingForm({ provider, m, options, waiting, canManage, onReload }: { p
         <Callout tone="warn" title={t("accounting.map.missingTitle")}>
           <ul className="m-0 flex list-disc flex-col gap-1 ps-5">
             {m.missing.map((x) => (
-              <li key={x}>{x}</li>
+              <li key={x}>{missingLabel(x, tx)}</li>
             ))}
           </ul>
         </Callout>

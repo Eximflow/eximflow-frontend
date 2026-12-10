@@ -256,5 +256,133 @@
     "running": "Ein Export wird bereits vorbereitet. Warten Sie, bis er fertig ist.",
     "listsNote": "Brauchen Sie nur eine Liste?",
     "listsLink": "Verwenden Sie Exportieren auf dieser Liste."
+  },
+  "accounting": {
+    "intro": "Rechnungen, Gutschriften, Belastungsanzeigen, Kunden und Zahlungseingänge werden an {provider} gesendet, sobald sie endgültig sind. Alles Gesendete steht unten.",
+    "readOnly": "Sie können sehen, wie das eingerichtet ist. Verbinden, Zuordnen und erneut Senden erfordern die Berechtigung, Integrationen zu verwalten.",
+    "connect": "{provider} verbinden",
+    "disconnect": "Trennen",
+    "disconnectTitle": "{provider} trennen?",
+    "disconnectBody": "Die Synchronisierung stoppt und die Anmeldung wird vergessen. Das Synchronisierungsprotokoll bleibt, und was schon in Ihrer Buchhaltung ist, ändert sich nicht.",
+    "disconnected": "{provider} getrennt",
+    "state": {
+      "not_connected": "Nicht verbunden",
+      "connected": "Verbunden",
+      "needs_reconnect": "Erneut verbinden nötig"
+    },
+    "status": {
+      "title": "Verbindung",
+      "lastSuccess": "Zuletzt gesendet {when}",
+      "neverSent": "Noch nichts gesendet",
+      "organisation": "Organisation",
+      "notConnected": "Nicht verbunden",
+      "connectedSince": "Verbunden",
+      "queued": "In der Warteschlange",
+      "waiting": "Wartet auf eine Zuordnung",
+      "failed": "Fehlgeschlagen",
+      "doneToday": "Heute gesendet"
+    },
+    "reconnect": {
+      "title": "{provider} erneut verbinden, um weiter zu synchronisieren",
+      "body": "{provider} braucht Ihre erneute Anmeldung. Einträge warten und werden nach dem erneuten Verbinden gesendet.",
+      "action": "{provider} erneut verbinden"
+    },
+    "blocked": {
+      "title": "Zuerst {current} trennen",
+      "open": "{current} öffnen"
+    },
+    "return": {
+      "connected": "{provider} verbunden",
+      "errorTitle": "{provider} wurde nicht verbunden",
+      "errors": {
+        "oauth_state_invalid": "Der Anmeldelink ist abgelaufen oder wurde schon verwendet. Verbinden Sie erneut.",
+        "oauth_denied": "Der Zugriff wurde auf der Anmeldeseite nicht erlaubt. Verbinden Sie erneut und erlauben Sie den Zugriff.",
+        "oauth_exchange_failed": "Die Anmeldeseite des Anbieters hat die Verbindung nicht akzeptiert. Verbinden Sie erneut.",
+        "oauth_failed": "Die Verbindung konnte nicht abgeschlossen werden. Versuchen Sie es noch einmal.",
+        "accounting_already_connected": "Trennen Sie zuerst die andere Buchhaltung und verbinden Sie dann diese.",
+        "unknown_provider": "Das ist kein Buchhaltungsdienst, mit dem EximFlow sich verbindet.",
+        "other": "Beim Verbinden ist etwas schiefgelaufen. Versuchen Sie es noch einmal."
+      }
+    },
+    "map": {
+      "title": "Zuordnung",
+      "meta": "Wählen Sie, wie jedes EximFlow-Konto, jede Steuer und jeder Artikel in {provider} heißt.",
+      "groups": {
+        "accounts": "Konten",
+        "taxes": "Steuern",
+        "items": "Artikel",
+        "bank_accounts": "Bankkonten"
+      },
+      "accountKeys": {
+        "export_sales": "Exportumsatz",
+        "domestic_sales": "Inlandsumsatz",
+        "credit_notes": "Gutschriften",
+        "debit_notes": "Belastungsanzeigen",
+        "bank_charges": "Bankgebühren"
+      },
+      "itemKeys": {
+        "sales": "Auf Rechnungen verkaufte Waren"
+      },
+      "taxDefault": "Rechnungen ohne Steuerbehandlung",
+      "bankDefault": "Jedes andere Bankkonto",
+      "choose": "In {provider} wählen",
+      "noOptions": "In {provider} gibt es nichts zur Auswahl",
+      "missingTitle": "Noch zuzuordnen",
+      "waitingNote": "{count, plural, one {# Eintrag wartet auf eine Zuordnung und wird beim Speichern gesendet.} other {# Einträge warten auf eine Zuordnung und werden beim Speichern gesendet.}}",
+      "save": "Zuordnung speichern",
+      "saveWaiting": "Speichern und {count, plural, one {# wartenden Eintrag} other {# wartende Einträge}} senden",
+      "saved": "Zuordnung gespeichert",
+      "conflict": "Jemand hat diese Zuordnung geändert, nachdem Sie sie geladen haben. Laden Sie neu, um die Version zu sehen.",
+      "reload": "Neu laden",
+      "optionsFailed": "Die Liste der {provider}-Konten konnte nicht geladen werden.",
+      "optionsRetry": "Erneut versuchen"
+    },
+    "log": {
+      "title": "Synchronisierungsprotokoll",
+      "meta": "Alles Gesendete oder auf Senden Wartende, neueste zuerst.",
+      "filter": "Nach Status filtern",
+      "filters": {
+        "all": "Alle",
+        "waiting": "Wartend",
+        "failed": "Fehlgeschlagen",
+        "pending": "In der Warteschlange",
+        "done": "Gesendet"
+      },
+      "empty": "Es wurde noch nichts gesendet.",
+      "emptyFiltered": "Keine Einträge mit diesem Status.",
+      "more": "Mehr laden",
+      "retry": "Erneut versuchen",
+      "retried": "{ref} wird erneut gesendet",
+      "notRetryable": "Dieser Eintrag kann nicht erneut gesendet werden. Vielleicht wurde er schon gesendet oder storniert.",
+      "attempts": "{count} Versuche",
+      "recordTypes": {
+        "contact": "Kunde",
+        "invoice": "Rechnung",
+        "credit_note": "Gutschrift",
+        "debit_note": "Belastungsanzeige",
+        "payment": "Zahlungseingang"
+      },
+      "actions": {
+        "create": "Anlegen",
+        "update": "Aktualisieren",
+        "void": "Stornieren"
+      },
+      "statuses": {
+        "pending": "In der Warteschlange",
+        "waiting": "Wartend",
+        "sending": "Wird gesendet",
+        "done": "Gesendet",
+        "failed": "Fehlgeschlagen",
+        "cancelled": "Storniert"
+      }
+    },
+    "card": {
+      "about": "Rechnungen, Gutschriften und Zahlungseingänge an {provider} übergeben.",
+      "setUp": "{provider} einrichten",
+      "open": "Öffnen",
+      "doneToday": "{count, plural, one {# heute synchronisiert} other {# heute synchronisiert}}",
+      "waiting": "{count, plural, one {# wartet auf eine Zuordnung} other {# warten auf eine Zuordnung}}",
+      "failed": "{count} fehlgeschlagen"
+    }
   }
 }
