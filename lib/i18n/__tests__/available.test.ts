@@ -12,8 +12,12 @@ vi.mock("@/components/shell/session", () => ({
   }),
   useSignOut: () => () => {},
 }));
-// A locale still being translated: Japanese with two of the 28 namespaces.
-vi.mock("@/messages/ja", () => ({ default: { common: { actions: { save: "変更を保存" } }, shell: { userMenu: { language: "言語" } } } }));
+// A locale still being translated: Japanese with two of the 28 namespaces (one lazy catalogue file each, #133).
+vi.mock("@/lib/i18n/loaders.gen", async (importOriginal) => {
+  const { LOADERS } = await importOriginal<typeof import("@/lib/i18n/loaders.gen")>();
+  const ja = { common: { actions: { save: "変更を保存" } }, shell: { userMenu: { language: "言語" } } };
+  return { LOADERS: { ...LOADERS, ja: { common: async () => ({ default: ja.common }), shell: async () => ({ default: ja.shell }) } } };
+});
 
 import { AVAILABLE_LOCALES } from "@/lib/i18n/available.gen";
 import { LOCALES, LOCALE_NAMES, PICKER_LOCALES, cookieLocale, isInProgress, isMachineTranslated, isOffered } from "@/lib/i18n/config";

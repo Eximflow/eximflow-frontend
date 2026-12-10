@@ -1,0 +1,309 @@
+{
+  "title": "Meine Aufgaben",
+  "noun": "Aufgaben",
+  "search": "Aufgaben durchsuchen",
+  "loadMore": "Weitere Aufgaben laden",
+  "actions": {
+    "new": "Neue Aufgabe",
+    "newKw": "hinzufügen aufgabe todo erinnerung nachfassen follow up"
+  },
+  "scopes": {
+    "label": "Wessen Aufgaben",
+    "mine": "Meine",
+    "team": "Team",
+    "unassigned": "Nicht zugewiesen",
+    "overdue": "Überfällig",
+    "done": "Erledigt"
+  },
+  "groupBy": {
+    "due": "Fälligkeitsdatum",
+    "record": "Datensatz",
+    "status": "Status"
+  },
+  "groups": {
+    "noRecord": "Kein Datensatz"
+  },
+  "buckets": {
+    "overdue": "Überfällig",
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "this_week": "Diese Woche",
+    "later": "Später",
+    "no_date": "Kein Fälligkeitsdatum",
+    "closed": "Abgeschlossen"
+  },
+  "status": {
+    "open": "Offen",
+    "in_progress": "In Bearbeitung",
+    "waiting_external": "Wartet auf andere",
+    "blocked": "Blockiert",
+    "done": "Erledigt",
+    "cancelled": "Abgebrochen"
+  },
+  "priority": {
+    "urgent": "Dringend",
+    "high": "Hoch",
+    "normal": "Normal",
+    "low": "Niedrig"
+  },
+  "source": {
+    "ai": "Von KI vorgeschlagen",
+    "aiCreated": "Erstellt von Nachverfolgung",
+    "timer": "Erstellt durch einen Fristen-Timer",
+    "tracking": "Erstellt durch Live-Sendungsverfolgung"
+  },
+  "sources": {
+    "manual": "Personen",
+    "ai": "KI",
+    "timer": "Fristen-Timer",
+    "tracking": "Live-Sendungsverfolgung"
+  },
+  "recordTypes": {
+    "shipment": "Sendung",
+    "sales_order": "Verkaufsauftrag",
+    "purchase_order": "Bestellung",
+    "quotation": "Angebot",
+    "invoice": "Rechnung",
+    "party": "Geschäftspartner",
+    "letter_of_credit": "Akkreditiv",
+    "document": "Dokument"
+  },
+  "quick": {
+    "urgent": "Dringend und hoch",
+    "week": "Diese Woche fällig",
+    "blocked": "Blockiert oder wartend",
+    "ai": "Von KI"
+  },
+  "fields": {
+    "title": "Aufgabe",
+    "status": "Status",
+    "priority": "Priorität",
+    "assignee": "Zugewiesen an",
+    "due": "Fällig",
+    "remind": "Erinnern an mich",
+    "remindDone": "Erledigte Aufgaben senden keine Erinnerungen.",
+    "detail": "Details",
+    "detailPlaceholder": "Was zu tun ist, Links, wen man fragen kann",
+    "noDate": "Kein Datum",
+    "record": "Datensatz",
+    "recordType": "Datensatztyp",
+    "source": "Erstellt von"
+  },
+  "row": {
+    "complete": "„{title}“ erledigen",
+    "reopen": "„{title}“ wieder öffnen",
+    "select": "„{title}“ auswählen",
+    "overdue": "Überfällig · {when}",
+    "checklistLabel": "Checkliste {done} von {total} erledigt",
+    "archived": "Archiviert",
+    "aiOwner": "Von KI bearbeitet",
+    "unassigned": "Nicht zugewiesen",
+    "swipeHint": "Erledigen",
+    "noDue": "Kein Fälligkeitsdatum"
+  },
+  "keys": {
+    "next": "Nächste Aufgabe",
+    "prev": "Vorherige Aufgabe",
+    "complete": "Aufgabe erledigen oder wieder öffnen",
+    "open": "Aufgabe öffnen",
+    "assign": "Aufgabe zuweisen",
+    "due": "Fälligkeitsdatum ändern",
+    "select": "Aufgabe auswählen",
+    "short": {
+      "move": "bewegen",
+      "complete": "erledigen",
+      "open": "öffnen",
+      "assign": "zuweisen",
+      "due": "Fälligkeit",
+      "select": "auswählen",
+      "new": "neue Aufgabe"
+    },
+    "label": "Tastenkürzel"
+  },
+  "toast": {
+    "completed": "„{title}“ erledigt",
+    "reload": "Neu laden",
+    "bulkCompleted": "{count, plural, one {# Aufgabe erledigt} other {# Aufgaben erledigt}}",
+    "bulkAssigned": "{count, plural, one {# Aufgabe neu zugewiesen} other {# Aufgaben neu zugewiesen}}",
+    "bulkRescheduled": "{count, plural, one {# Aufgabe neu terminiert} other {# Aufgaben neu terminiert}}",
+    "bulkPriority": "{count, plural, one {Priorität für # Aufgabe gesetzt} other {Priorität für # Aufgaben gesetzt}}",
+    "bulkArchived": "{count, plural, one {# Aufgabe archiviert} other {# Aufgaben archiviert}}",
+    "bulkPartial": "{ok} erledigt · {failed, plural, one {# konnte nicht geändert werden (jemand anderes hat sie geändert). Sie bleibt ausgewählt.} other {# konnten nicht geändert werden (jemand anderes hat sie geändert). Sie bleiben ausgewählt.}}"
+  },
+  "bulk": {
+    "complete": "Erledigen",
+    "allDone": "Diese Aufgaben sind bereits erledigt",
+    "assign": "Neu zuweisen…",
+    "reschedule": "Neu terminieren…",
+    "priority": "Priorität setzen…",
+    "archive": "Archivieren",
+    "assignTitle": "{count, plural, one {# Aufgabe neu zuweisen} other {# Aufgaben neu zuweisen}}",
+    "rescheduleTitle": "{count, plural, one {# Aufgabe neu terminieren} other {# Aufgaben neu terminieren}}",
+    "priorityTitle": "{count, plural, one {Priorität für # Aufgabe setzen} other {Priorität für # Aufgaben setzen}}",
+    "assignApply": "{count, plural, one {Aufgabe neu zuweisen} other {# Aufgaben neu zuweisen}}",
+    "rescheduleApply": "{count, plural, one {Aufgabe neu terminieren} other {# Aufgaben neu terminieren}}",
+    "priorityApply": "{count, plural, one {Priorität setzen} other {Priorität für # Aufgaben setzen}}"
+  },
+  "board": {
+    "label": "Aufgaben nach Status",
+    "empty": "Keine Aufgaben",
+    "readOnly": "Ihre Rolle kann keine Aufgaben ändern."
+  },
+  "empty": {
+    "filtered": "Keine Aufgaben entsprechen diesen Filtern",
+    "mine": {
+      "title": "Nichts auf Ihrer Liste",
+      "body": "Aufgaben, die Sie anlegen oder zugewiesen bekommen, erscheinen hier, sortiert nach Fälligkeit."
+    },
+    "team": {
+      "title": "Das Team hat keine offenen Aufgaben",
+      "body": "Offene Aufgaben zu allen Sendungen, Aufträgen und Geschäftspartnern erscheinen hier."
+    },
+    "unassigned": {
+      "title": "Jede Aufgabe hat einen Verantwortlichen",
+      "body": "Aufgaben, die noch niemand übernommen hat, erscheinen hier."
+    },
+    "overdue": {
+      "title": "Nichts ist überfällig",
+      "body": "Offene Aufgaben nach ihrem Fälligkeitsdatum erscheinen hier."
+    },
+    "done": {
+      "title": "Noch keine erledigten Aufgaben",
+      "body": "Aufgaben, die Sie erledigen, wandern hierher."
+    }
+  },
+  "drawer": {
+    "title": "Aufgabe",
+    "noun": "Aufgabe",
+    "notFound": "Diese Aufgabe existiert nicht oder wurde entfernt.",
+    "loadFailed": "Diese Aufgabe konnte nicht geladen werden. Versuchen Sie es erneut.",
+    "more": "Weitere Aufgabenaktionen",
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link zur Aufgabe kopiert",
+    "archive": "Aufgabe archivieren",
+    "archived": "„{title}“ archiviert",
+    "restore": "Wiederherstellen",
+    "archivedBanner": "Archiviert am {when}. Stellen Sie sie wieder her, um sie zu ändern.",
+    "tabsLabel": "Kommentare und Verlauf",
+    "comments": "Kommentare",
+    "history": "Verlauf",
+    "created": "Erstellt {when}",
+    "completedAt": "erledigt {when}",
+    "overdue": "Überfällig",
+    "close": "Schließen",
+    "complete": "Aufgabe erledigen",
+    "reopen": "Aufgabe wieder öffnen"
+  },
+  "checklist": {
+    "title": "Checkliste",
+    "progress": "{done} von {total} erledigt",
+    "remove": "„{label}“ entfernen",
+    "add": "Neuer Checklistenpunkt",
+    "addPlaceholder": "Punkt eingeben und Enter drücken",
+    "addButton": "Punkt hinzufügen"
+  },
+  "create": {
+    "title": "Neue Aufgabe",
+    "titlePlaceholder": "Käufer wegen der Akkreditiv-Änderung anrufen",
+    "recordPlaceholder": "Sendung, Auftrag, Geschäftspartner…",
+    "checklistHint": "Ein Punkt pro Zeile",
+    "another": "Weitere anlegen",
+    "cancel": "Abbrechen",
+    "submit": "Aufgabe erstellen",
+    "created": "„{title}“ erstellt"
+  },
+  "errors": {
+    "titleRequired": "Benennen Sie die Aufgabe",
+    "recordRequired": "Wählen Sie den Datensatz, um den es in dieser Aufgabe geht",
+    "remindPast": "Wählen Sie einen Erinnerungszeitpunkt in der Zukunft",
+    "checklistFull": "Eine Checkliste kann bis zu {max} Punkte haben"
+  },
+  "anchors": {
+    "booking_confirmed": "Buchung bestätigt",
+    "si_cutoff": "SI-Annahmeschluss",
+    "vgm_cutoff": "VGM-Annahmeschluss",
+    "cy_cutoff": "CY-Annahmeschluss",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Zugestellt"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "Buchung",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Zustellung"
+  },
+  "playbooks": {
+    "title": "Playbooks",
+    "meta": "Aufgabenvorlagen für Sendungen",
+    "intro": "Ein Playbook fügt dieselben Aufgaben jeder passenden Sendung hinzu, fällig relativ zu den Terminen der Sendung, z. B. VGM einen Tag vor dem VGM-Annahmeschluss.",
+    "new": "Neues Playbook",
+    "showArchived": "Archivierte anzeigen",
+    "empty": "Noch keine Playbooks",
+    "emptyBody": "Legen Sie eins für die Schritte an, die Sie bei jeder Sendung wiederholen.",
+    "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
+    "updated": "Aktualisiert {when}",
+    "archived": "Archiviert",
+    "actions": "Aktionen für {name}",
+    "apply": "Auf eine Sendung anwenden…",
+    "archive": "Archivieren",
+    "archiveTitle": "„{name}“ archivieren?",
+    "archiveBody": "Bereits erstellte Aufgaben bleiben bei ihren Sendungen. Archivierte Playbooks können nicht angewendet werden.",
+    "archiveConfirm": "Playbook archivieren",
+    "archivedToast": "„{name}“ archiviert",
+    "timeline": "Schritte in Reihenfolge",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count} T",
+    "editorHint": "Fälligkeiten zählen ab den Terminen der Sendung, in der Zeitzone des Arbeitsbereichs.",
+    "name": "Name",
+    "appliesTo": "Gilt für",
+    "appliesToPlaceholder": "Export · FCL",
+    "description": "Beschreibung",
+    "stepsTitle": "Schritte",
+    "stepTitle": "Aufgabe",
+    "anchor": "Zählt ab",
+    "offset": "Tage",
+    "hour": "Stunde",
+    "shipmentOwner": "Verantwortlicher der Sendung",
+    "removeStep": "Schritt {n} entfernen",
+    "addStep": "Schritt hinzufügen",
+    "stepSummary": "{count, plural, =0 {Am Tag von} one {# Tag {direction, select, before {vor} other {nach}}} other {# Tage {direction, select, before {vor} other {nach}}}} {anchor}, um {hour}:00 Uhr",
+    "save": "Playbook speichern",
+    "create": "Playbook anlegen",
+    "saved": "„{name}“ gespeichert",
+    "created": "„{name}“ angelegt",
+    "errors": {
+      "name": "Benennen Sie das Playbook",
+      "nameTaken": "Ein anderes Playbook hat bereits diesen Namen",
+      "stepTitle": "Benennen Sie die Aufgabe",
+      "offset": "Zwischen −365 und 365 Tagen",
+      "hour": "Eine Stunde von 0 bis 23",
+      "noSteps": "Fügen Sie mindestens einen Schritt hinzu"
+    }
+  },
+  "apply": {
+    "title": "Playbook anwenden",
+    "description": "Wählen Sie eine Sendung und ein Playbook, um die Aufgaben vorab zu sehen, die es hinzufügt.",
+    "descriptionFor": "Vorschau der Aufgaben, die das Playbook zu {ref} hinzufügt.",
+    "shipment": "Sendung",
+    "shipmentPlaceholder": "Sendungen suchen",
+    "playbook": "Playbook",
+    "playbookPlaceholder": "Playbook wählen",
+    "previewCaption": "Aufgaben, die das Playbook anlegt",
+    "colTask": "Aufgabe",
+    "colDue": "Fällig",
+    "colOwner": "Zugewiesen an",
+    "checklist": "{count, plural, one {# Checklistenpunkt} other {# Checklistenpunkte}}",
+    "inPast": "Bereits vergangen",
+    "whenKnown": "Wenn {anchor} feststeht",
+    "summary": "{count, plural, =0 {Noch keine Aufgabe kann datiert werden.} one {# Aufgabe wird angelegt.} other {# Aufgaben werden angelegt.}}",
+    "waitingNote": "{count, plural, one {# wartet auf ihren Termin.} other {# warten auf ihre Termine.}}",
+    "alreadyNote": "{count, plural, one {# wurde bereits angewendet.} other {# wurden bereits angewendet.}}",
+    "pastNote": "Einige Fälligkeiten liegen bereits in der Vergangenheit; sie werden als überfällig angezeigt.",
+    "submit": "{count, plural, =0 {Aufgaben anlegen} one {# Aufgabe anlegen} other {# Aufgaben anlegen}}",
+    "done": "{count, plural, =0 {Keine neuen Aufgaben hinzugefügt} one {# Aufgabe hinzugefügt} other {# Aufgaben hinzugefügt}}",
+    "readOnly": "Ihre Rolle kann keine Aufgaben zu Sendungen hinzufügen."
+  }
+}

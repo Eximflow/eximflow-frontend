@@ -10,6 +10,7 @@ import { Countdown, EmptyState, IconCheck, MoneyText, Pill } from "@/components/
 import { formatDate } from "@/lib/format";
 import { packTerm } from "@/lib/packs";
 import { complianceTab, relatedHref, useShipmentIncentives, useShipmentRealisations } from "@/lib/api/shipments";
+import { DestinationRequirements } from "../compliance/destination-requirements";
 import { useShipT } from "../i18n";
 import { useShipmentRecord } from "../record/context";
 import { Section, SectionState, TabTitle } from "./section";
@@ -38,6 +39,8 @@ export function ComplianceTab() {
   return (
     <div className="grid gap-4 lg:grid-cols-2" data-screen="SHP-03j">
       <TabTitle screen="SHP-03j">{t("record.tabs.compliance")}</TabTitle>
+      {/* BM-117 */}
+      <DestinationRequirements />
       <Section
         title={t("compliance.realisation")}
         description={vm.realisation.nextDeadline ? undefined : reals.length ? t("compliance.realisationDone", { done: vm.realisation.complete, total: reals.length }) : undefined}

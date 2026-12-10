@@ -4,6 +4,7 @@ import { etagFor } from "@/lib/api/core/etag";
 import { request } from "@/lib/api/core/http";
 import type { Query } from "@/lib/api/core/config";
 import type { PaymentsApi } from "./api";
+import { vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "./real-bills";
 import type { ForwardContract, Page, ShipmentMargin, VendorBill } from "./types";
 
 const id = (v: string) => encodeURIComponent(v);
@@ -28,10 +29,9 @@ export const paymentsHttp: PaymentsApi = {
   // MOCK: POST /fx-contracts/{id}/cancel not in openapi.json.
   cancelForward: (fid, body, version) => request<ForwardContract>(`/fx-contracts/${id(fid)}/cancel`, { method: "POST", body, ifMatch: etagFor(version) }),
 
-  // MOCK: GET /vendor-bills not in openapi.json (API_PLAN §11 CST-01/02, status "new").
-  vendorBills: (query) => request<Page<VendorBill>>("/vendor-bills", { query: q(query) }),
-  // MOCK: GET /vendor-bills/{id} not in openapi.json.
-  vendorBill: (bid) => request<VendorBill>(`/vendor-bills/${id(bid)}`),
+  // The list maps the backend's real bill rows (no lines or allocations on a list row).
+  vendorBills: (query) => request<Page<RealVendorBill>>("/vendor-bills", { query: q(vendorBillQueryToApi(query)) }).then((p) => ({ ...p, items: p.items.map(vendorBillFromApi) })),
+  vendorBill: (bid) => request<RealVendorBill>(`/vendor-bills/${id(bid)}`).then(vendorBillFromApi),
   // MOCK: POST /vendor-bills not in openapi.json.
   createVendorBill: (body, opts) => request<VendorBill>("/vendor-bills", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
   // MOCK: PATCH /vendor-bills/{id} not in openapi.json.

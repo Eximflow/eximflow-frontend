@@ -43,7 +43,9 @@
     "matchStatus": {
       "pending": "Needs a decision",
       "cleared": "Cleared",
-      "confirmed": "Confirmed"
+      "confirmed": "Confirmed",
+      "authorised": "Authorised",
+      "superseded": "Replaced by a newer screening"
     },
     "entityType": {
       "individual": "Individual",
@@ -72,7 +74,8 @@
       "clear": "Clear match",
       "confirm": "Confirm match",
       "viewEntry": "View listing",
-      "screenParty": "Screen a party"
+      "screenParty": "Screen a party",
+      "authorise": "Authorise trade"
     },
     "decide": {
       "title": "Decide this match",
@@ -83,7 +86,12 @@
       "clearTitle": "Clear this match",
       "confirmTitle": "Confirm this match",
       "clearedToast": "Match cleared. {party} is no longer held for it.",
-      "confirmedToast": "Match confirmed for {party}. Decide what happens to the trade."
+      "confirmedToast": "Match confirmed for {party}. Decide what happens to the trade.",
+      "authoriseTitle": "Authorise this trade",
+      "authoriseHelp": "This is the listed party, but this trade is permitted (a licence, a general licence, or goods outside the measures). The hold on this party is released.",
+      "authorisedToast": "Trade authorised for {party}. The hold is released.",
+      "referenceLabel": "Licence or legal basis",
+      "referenceHelp": "The licence number, general licence or legal opinion that permits this trade."
     },
     "hold": {
       "title": "On hold for screening",
@@ -92,7 +100,9 @@
     },
     "filters": {
       "needsDecision": "Needs a decision",
-      "all": "All screenings"
+      "all": "All screenings",
+      "unresolved": "Unresolved",
+      "latestOnly": "Latest per party"
     },
     "summary": {
       "pending": "{count, plural, one {# match needs a decision} other {# matches need a decision}}",
@@ -110,7 +120,8 @@
     "issues": {
       "decision_required": "Choose whether this is the listed party.",
       "reason_too_short": "Say why in at least 10 characters, so a reviewer can follow it later.",
-      "already_decided": "Someone already decided this match."
+      "already_decided": "Someone already decided this match.",
+      "authorisation_reference_required": "Enter the licence or legal basis that permits this trade."
     },
     "noun": "screenings",
     "col": {
@@ -123,7 +134,8 @@
       "country": "Country",
       "when": "Screened",
       "matches": "Matches",
-      "by": "Screened by"
+      "by": "Screened by",
+      "confirmed": "Confirmed"
     },
     "listsCount": "{count, plural, one {# list} other {# lists}}",
     "noMatches": "No matches",
@@ -164,7 +176,34 @@
     "matchesCount": "{count, plural, one {# potential match} other {# potential matches}}",
     "drawerTitle": "Screening",
     "drawerSubtitle": "Screened {when}",
-    "decidingFor": "Deciding: {name}"
+    "decidingFor": "Deciding: {name}",
+    "carried": "Decision carried from an earlier screening",
+    "authorisation": "Authorisation: {ref}",
+    "noAuthorise": "Only an owner can authorise a confirmed match.",
+    "confirmedHold": {
+      "title": "Confirmed match",
+      "body": "{party} is a confirmed match. Orders and documents stay held until an owner authorises the trade."
+    },
+    "confirmedOf": "{count, plural, one {# confirmed} other {# confirmed}}",
+    "entryRef": "Entry reference",
+    "subList": "Sub-list",
+    "listsPanel": {
+      "title": "Lists screened against",
+      "on": "On",
+      "off": "Off",
+      "licenceUnverified": "Licence not verified",
+      "version": "Version {version} · {count, plural, one {# entry} other {# entries}}",
+      "noVersion": "Not loaded yet",
+      "source": "Publisher's file"
+    },
+    "tab": {
+      "title": "Screenings",
+      "empty": "Not screened yet. Parties are screened when they're added, when they change and whenever a list updates.",
+      "latest": "Latest",
+      "open": "Open the screening",
+      "state": "Screening",
+      "more": "Show more"
+    }
   },
   "insurance": {
     "title": "Insurance policies",

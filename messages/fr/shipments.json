@@ -1005,7 +1005,38 @@
     "noIncentives": "Aucune demande d’incitation pour cette expédition.",
     "expected": "Attendu",
     "receivedTotal": "Reçu",
-    "claimBy": "À demander avant le {date}"
+    "claimBy": "À demander avant le {date}",
+    "dest": {
+      "title": "Exigences de destination",
+      "description": "Ce que la destination demande en plus des documents.",
+      "empty": "La destination ne demande rien de plus que les documents.",
+      "references": "Références",
+      "registrations": "Enregistrements",
+      "statements": "Mentions imprimées",
+      "source": "Source : {source}",
+      "blocks": "Bloque : {stage}",
+      "stage": {
+        "planning": "Planification",
+        "booking": "Réservation",
+        "docs": "Prêt à expédier",
+        "customs": "Douane",
+        "at_sea": "En mer",
+        "arrived": "À l'arrivée",
+        "payment": "Paiement"
+      },
+      "verify": "Règle à vérifier",
+      "statusRecorded": "Reçue",
+      "statusNotRecorded": "Non enregistrée",
+      "enter": "Saisir la référence",
+      "recorded": "{label} enregistré",
+      "held": "Détenu",
+      "missing": "Manquant",
+      "openRegistrations": "Ouvrir nos enregistrements",
+      "openKyc": "Ouvrir le KYC de la partie",
+      "willPrint": "Sera imprimé",
+      "openToast": "Une exigence de destination est encore ouverte. Enregistrez-la pour faire avancer l'expédition.",
+      "openToastAction": "Ouvrir la conformité"
+    }
   },
   "tasks": {
     "title": "Tâches",
