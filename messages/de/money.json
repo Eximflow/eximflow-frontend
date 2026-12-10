@@ -852,5 +852,26 @@
     "endOfMonth": "auf das Monatsende verschoben",
     "dayOfMonth": "auf Tag {day} des Monats verschoben",
     "anyOf": "eines von {sets}"
+  },
+  "scrip": {
+    "noProgrammes": "Keines der Programme Ihres Länderpakets zahlt mit Scrips aus.",
+    "claims": "Gutgeschriebene Forderungen",
+    "noClaims": "Keine gutgeschriebenen Forderungen ohne Scrip für dieses Programm.",
+    "creditedTotal": "Gutgeschrieben: {amount}",
+    "expiryHint": "Aus dem Länderpaket übernommen",
+    "movements": "Verlauf",
+    "movementsTitle": "{number}: Verwendungen und Übertragungen",
+    "noMovements": "Noch nichts verwendet oder übertragen.",
+    "reverse": "Rückbuchen",
+    "reverseTitle": "Diesen Eintrag rückbuchen",
+    "reason": "Grund",
+    "reasonHint": "Wird im Verlauf des Scrips gespeichert.",
+    "reversed": "Rückgebucht",
+    "reversedBecause": "Rückgebucht: {reason}",
+    "reversedToast": "Eintrag rückgebucht",
+    "discountHint": "Abschlag {amount}",
+    "discountLine": "Übertragen · Abschlag {amount}",
+    "transferredDiscount": "Scrip übertragen · Abschlag {amount}",
+    "credited": "Aus Forderungen gutgeschrieben"
   }
 }
