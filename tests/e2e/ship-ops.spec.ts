@@ -333,9 +333,11 @@ test.describe("SHP-20 DG declaration", () => {
   test("EXP-0418: UN 1173 in two containers; finalize needs a signatory", async ({ page }) => {
     await ready(page, "/shipments/EXP-0418/dg-declaration", "UN 1173, ETHYL ACETATE, 3, PG II");
     await expect(page.getByTestId("dg-line")).toContainText("HLXU 234011 0");
-    await expect(page.getByTestId("dg-issues")).toContainText("Give the name of the person signing.");
+    await expect(page.getByTestId("dg-missing")).toContainText("Name of the person signing");
+    for (const b of await page.getByRole("button", { name: "Finalize & draft DGD" }).all()) await expect(b).toBeDisabled();
     await page.getByRole("textbox", { name: /^Signed by/ }).fill("Priya Kulkarni");
-    await expect(page.getByTestId("dg-issues")).toContainText("Complete");
+    await expect(page.getByTestId("dg-missing")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Finalize & draft DGD" }).last()).toBeEnabled();
     await page.getByRole("button", { name: "Finalize & draft DGD" }).last().click();
     await expect(page.getByText(/^DGD .* drafted$/)).toBeVisible();
     await noHorizontalScroll(page);

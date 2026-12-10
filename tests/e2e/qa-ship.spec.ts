@@ -283,6 +283,8 @@ test.describe("keyboard: each page's main action", () => {
       ["/shipments/EXP-0418/dg-declaration", /^Finali[sz]e/],
     ] as const) {
       await open(page, path);
+      // The DG declaration blocks Finalize until the signatory is named (#91 AC2).
+      if (path.endsWith("/dg-declaration")) await page.getByRole("textbox", { name: /^Signed by/ }).fill("Priya Kulkarni");
       await expect(page.getByRole("button", { name: primary }).first()).toBeEnabled();
       await page.waitForLoadState("networkidle").catch(() => {});
       await tabTo(page, primary);
