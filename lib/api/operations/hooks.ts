@@ -256,10 +256,21 @@ export function useRestoreTask() {
   return useMutation({ mutationFn: (id: string) => tasksApi.restore(id), onSettled: () => refetchTaskViews(qc) });
 }
 
+/**
+ * Checklist writes run one after another (one shared `scope`; a scope id is fixed per hook, so it is not per task),
+ * and each is sent with the newest version we know at send time: the backend bumps `version` on every checklist
+ * change, so a click-time version goes stale as soon as the previous answer lands (412 otherwise).
+ */
+const CHECKLIST_SCOPE = { id: "task-checklist" };
+function sendVersion(qc: QueryClient, id: string, clicked: number): string {
+  return etagFor(Math.max(clicked, qc.getQueryData<Task>(homeKeys.task(id))?.version ?? 0));
+}
+
 export function useAddChecklistItem() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, version, label }: { id: string; version: number; label: string }) => tasksApi.addItem(id, { label }, etagFor(version)),
+    scope: CHECKLIST_SCOPE,
+    mutationFn: ({ id, version, label }: { id: string; version: number; label: string }) => tasksApi.addItem(id, { label }, sendVersion(qc, id, version)),
     onSuccess: (t) => qc.setQueryData(homeKeys.task(t.id), t),
     onSettled: () => qc.invalidateQueries({ queryKey: ["tasks"] }),
   });
@@ -269,7 +280,8 @@ export function useAddChecklistItem() {
 export function useUpdateChecklistItem() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, version, itemId, patch }: { id: string; version: number; itemId: string; patch: ChecklistItemUpdate }) => tasksApi.updateItem(id, itemId, patch, etagFor(version)),
+    scope: CHECKLIST_SCOPE,
+    mutationFn: ({ id, version, itemId, patch }: { id: string; version: number; itemId: string; patch: ChecklistItemUpdate }) => tasksApi.updateItem(id, itemId, patch, sendVersion(qc, id, version)),
     onMutate: async ({ id, itemId, patch }) => {
       await qc.cancelQueries({ queryKey: ["tasks"] });
       return {
@@ -288,7 +300,8 @@ export function useUpdateChecklistItem() {
 export function useRemoveChecklistItem() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, version, itemId }: { id: string; version: number; itemId: string }) => tasksApi.removeItem(id, itemId, etagFor(version)),
+    scope: CHECKLIST_SCOPE,
+    mutationFn: ({ id, version, itemId }: { id: string; version: number; itemId: string }) => tasksApi.removeItem(id, itemId, sendVersion(qc, id, version)),
     onSuccess: (t) => qc.setQueryData(homeKeys.task(t.id), t),
     onSettled: () => qc.invalidateQueries({ queryKey: ["tasks"] }),
   });

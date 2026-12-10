@@ -9,7 +9,7 @@ import { useMessageTemplates, useSendMessage } from "@/lib/api/messages/hooks";
 import { resetMessagesMock } from "@/lib/api/messages";
 import { PARTY, SUBJECT, partiesSeed } from "@/lib/api/messages/seed";
 import { mockSession, resetOperationsMock, tasksApi } from "..";
-import { useBulkUpdateTasks, useMarkAllNotificationsRead, useNotificationsPage, useTasks, useUpdateTask } from "../hooks";
+import { useAddChecklistItem, useBulkUpdateTasks, useMarkAllNotificationsRead, useNotificationsPage, useRemoveChecklistItem, useTasks, useUpdateChecklistItem, useUpdateTask } from "../hooks";
 import { taskQuery } from "../logic";
 
 function setup() {
@@ -85,6 +85,47 @@ describe("inbox hooks", () => {
     await waitFor(() => expect(result.current.archived.items.some((x) => x.id === t.id)).toBe(true));
     expect((await inboxApi.getThread(t.id)).archived).toBe(true);
     expect((await inboxApi.getThread(t.id)).version).toBe((t.version ?? 1) + 1);
+  });
+});
+
+describe("checklist hooks (#321)", () => {
+  async function taskWithItems(n: number) {
+    return tasksApi.create({ title: "Checklist race", subject_type: "shipment", subject_id: SUBJECT.exp0418, checklist: Array.from({ length: n }, (_, i) => `Step ${i + 1}`) } as never);
+  }
+
+  it("two ticks fired back-to-back both succeed, with consecutive versions", async () => {
+    const t = await taskWithItems(3);
+    const { wrapper } = setup();
+    const { result } = renderHook(() => useUpdateChecklistItem(), { wrapper });
+    // Both clicks carry the same (old) version, as in the UI.
+    act(() => {
+      result.current.mutate({ id: t.id, version: t.version, itemId: t.checklist[0].id, patch: { done: true } });
+      result.current.mutate({ id: t.id, version: t.version, itemId: t.checklist[1].id, patch: { done: true } });
+    });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    const after = await tasksApi.get(t.id);
+    expect(after.version).toBe(t.version + 2);
+    expect(after.checklist_done).toBe(2);
+    expect(after.checklist.filter((c) => c.done).map((c) => c.id)).toEqual([t.checklist[0].id, t.checklist[1].id]);
+  });
+
+  it("three quick ticks, then add and remove, all land without a 412", async () => {
+    const t = await taskWithItems(3);
+    const { wrapper } = setup();
+    const { result } = renderHook(() => ({ upd: useUpdateChecklistItem(), add: useAddChecklistItem(), rm: useRemoveChecklistItem() }), { wrapper });
+    const errors: unknown[] = [];
+    const onError = (e: unknown) => errors.push(e);
+    act(() => {
+      for (const c of t.checklist) result.current.upd.mutate({ id: t.id, version: t.version, itemId: c.id, patch: { done: true } }, { onError });
+      result.current.add.mutate({ id: t.id, version: t.version, label: "Extra" }, { onError });
+      result.current.rm.mutate({ id: t.id, version: t.version, itemId: t.checklist[2].id }, { onError });
+    });
+    await waitFor(() => expect(result.current.rm.isSuccess).toBe(true));
+    expect(errors).toEqual([]);
+    const after = await tasksApi.get(t.id);
+    expect(after.version).toBe(t.version + 5);
+    expect(after.checklist_total).toBe(3);
+    expect(after.checklist_done).toBe(2);
   });
 });
 
