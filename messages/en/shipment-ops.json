@@ -867,5 +867,33 @@
       "cancelled": "This shipment was cancelled"
     },
     "body": "Bookings, containers and documents stay as they were and can't be changed here."
+  },
+  "labels": {
+    "action": "Print labels",
+    "saveFirst": "Save the packing list first",
+    "title": "Print package labels",
+    "description": "One label per package or pallet, drafted as a document you can review and print.",
+    "per": "One label per",
+    "perPackage": "Package",
+    "perPallet": "Pallet",
+    "pageSize": "Label size",
+    "sizeA4": "A4 sheet",
+    "sizeThermal": "100 x 150 mm thermal",
+    "perPage": "Labels per A4 page",
+    "range": "Packages (optional)",
+    "rangeHint": "For example 1-20 or 1-20,25. Leave empty for all.",
+    "preview": "Preview",
+    "previewLabel": "Label preview",
+    "previewEmpty": "Choose the options and select Preview.",
+    "submit": "Draft labels",
+    "cancel": "Cancel",
+    "done": "Labels drafted ({number})",
+    "failedTitle": "Labels could not be made",
+    "error": {
+      "no_packing_list": "Save the packing list first.",
+      "labels_too_many": "More than 2,000 labels - print a range.",
+      "package_range_invalid": "The package range isn't valid. Use numbers from the packing list, like 1-20 or 1-20,25."
+    },
+    "noDraftRole": "Your role can't draft documents, so labels can only be previewed."
   }
 }

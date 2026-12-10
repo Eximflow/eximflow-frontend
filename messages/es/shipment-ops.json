@@ -867,5 +867,33 @@
       "cancelled": "Este embarque se canceló"
     },
     "body": "Las reservas, los contenedores y los documentos se quedan como estaban y no se pueden modificar aquí."
+  },
+  "labels": {
+    "action": "Imprimir etiquetas",
+    "saveFirst": "Guarda primero la lista de empaque",
+    "title": "Imprimir etiquetas de bultos",
+    "description": "Una etiqueta por bulto o por palé, preparada como documento que puedes revisar e imprimir.",
+    "per": "Una etiqueta por",
+    "perPackage": "Bulto",
+    "perPallet": "Palé",
+    "pageSize": "Tamaño de etiqueta",
+    "sizeA4": "Hoja A4",
+    "sizeThermal": "Térmica 100 x 150 mm",
+    "perPage": "Etiquetas por página A4",
+    "range": "Bultos (opcional)",
+    "rangeHint": "Por ejemplo 1-20 o 1-20,25. Déjalo vacío para todos.",
+    "preview": "Vista previa",
+    "previewLabel": "Vista previa de etiquetas",
+    "previewEmpty": "Elige las opciones y selecciona Vista previa.",
+    "submit": "Preparar etiquetas",
+    "cancel": "Cancelar",
+    "done": "Etiquetas preparadas ({number})",
+    "failedTitle": "No se pudieron crear las etiquetas",
+    "error": {
+      "no_packing_list": "Guarda primero la lista de empaque.",
+      "labels_too_many": "Más de 2.000 etiquetas: imprime un rango.",
+      "package_range_invalid": "El rango de bultos no es válido. Usa números de la lista de empaque, como 1-20 o 1-20,25."
+    },
+    "noDraftRole": "Tu rol no puede preparar documentos, así que las etiquetas solo se pueden previsualizar."
   }
 }
