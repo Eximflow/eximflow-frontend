@@ -162,11 +162,10 @@ const refetchTaskViews = (qc: QueryClient) =>
   Promise.all([qc.invalidateQueries({ queryKey: ["tasks"] }), qc.invalidateQueries({ queryKey: ["operations"] }), qc.invalidateQueries({ queryKey: ["calendar"] }), qc.invalidateQueries({ queryKey: ["me", "nav-counts"] })]);
 
 /* Checklist writes and task updates on one task run one after another (`scope`; the id is fixed per hook, so it is
- * shared by all tasks). Every write is sent with the highest version this tab has seen, and while other writes on the
+ * shared by all tasks). Every write is sent with the highest version this tab's own writes produced (never a read: another user's change must still 412), and while other writes on the
  * task are still queued, a response only moves `version`: the optimistic ticks of the queued writes stay on screen. */
 const CHECKLIST_SCOPE = { id: "task-writes" };
 const CHECKLIST_KEY = ["task-writes"] as const;
-const noted = (t: Task): Task => (noteTaskVersion(t.id, t.version), t);
 const sendVersion = (id: string, clicked: number): string => etagFor(highestTaskVersion(id, clicked));
 /** Other writes on this task are queued or running (the current one still counts while its callbacks run). */
 function othersPending(qc: QueryClient, id: string): boolean {
@@ -189,7 +188,7 @@ export function useTasks(q: TaskListQuery = {}, limit = 100) {
 
 /** TSK-02 drawer. */
 export function useTask(id: string | null) {
-  return useQuery({ queryKey: homeKeys.task(id ?? ""), queryFn: async ({ signal }) => noted(await tasksApi.get(id!, signal)), enabled: !!id });
+  return useQuery({ queryKey: homeKeys.task(id ?? ""), queryFn: ({ signal }) => tasksApi.get(id!, signal), enabled: !!id });
 }
 
 export function useCreateTask() {

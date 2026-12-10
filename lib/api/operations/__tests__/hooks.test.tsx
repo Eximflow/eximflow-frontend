@@ -8,6 +8,7 @@ import { useInboxThreads, useUpdateThread } from "@/lib/api/inbox/hooks";
 import { useMessageTemplates, useSendMessage } from "@/lib/api/messages/hooks";
 import { resetMessagesMock } from "@/lib/api/messages";
 import { PARTY, SUBJECT, partiesSeed } from "@/lib/api/messages/seed";
+import { etagFor } from "@/lib/api/core";
 import { mockSession, resetOperationsMock, tasksApi } from "..";
 import { homeKeys, useAddChecklistItem, useBulkUpdateTasks, useMarkAllNotificationsRead, useNotificationsPage, useRemoveChecklistItem, useTask, useTasks, useUpdateChecklistItem, useUpdateTask } from "../hooks";
 import { taskQuery } from "../logic";
@@ -172,6 +173,20 @@ describe("checklist hooks (#321)", () => {
     const after = await tasksApi.get(t.id);
     expect(after.checklist.map((c) => c.done)).toEqual([true, false, true]);
     expect(after.version).toBe(t.version + 2);
+  });
+
+  it("another user's change seen on refetch still gives a 412 on an older If-Match (the conflict dialog stays reachable)", async () => {
+    const t = await taskWithItems(1);
+    const { wrapper, failures } = setupWithErrors();
+    const { result } = renderHook(() => ({ detail: useTask(t.id), task: useUpdateTask() }), { wrapper });
+    await waitFor(() => expect(result.current.detail.data?.version).toBe(t.version));
+    await tasksApi.update(t.id, { title: "Edited elsewhere" }, etagFor(t.version)); // someone else
+    await act(async () => { await result.current.detail.refetch(); });
+    await waitFor(() => expect(result.current.detail.data?.version).toBe(t.version + 1));
+    act(() => result.current.task.mutate({ id: t.id, version: t.version, patch: { status: "done" } }));
+    await waitFor(() => expect(result.current.task.isError).toBe(true));
+    expect(failures).toEqual([{ status: 412 }]);
+    expect((await tasksApi.get(t.id)).status).not.toBe("done");
   });
 
   it("Complete task sent while ticks are queued waits its turn and is not refused", async () => {

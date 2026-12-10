@@ -465,7 +465,7 @@ export function hoursUntil(at: string, now = Date.now()): number {
 }
 
 /**
- * The highest task version this tab has seen, per task id (every detail read and every successful write). Writes are
+ * The highest task version this tab's own successful writes produced, per task id (never reads: a version that only a refetch showed us may hold another user's change, and the write must still 412 on it). Writes are
  * sent with it so an older click-time version, or a rolled-back snapshot, can never lower the If-Match (#321).
  */
 const seenVersions = new Map<string, number>();
