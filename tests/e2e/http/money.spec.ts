@@ -7,9 +7,11 @@ import { aiOff, api, E2eApiError, expect, expectToast, headerAction, signIn, uni
  * inward remittance, record the proof of proceeds and an incentive credit, then close the shipment.
  *
  * One fresh buyer, sales order and shipment per run, built with `api()`; the actions under test go through the UI.
- * Money is asserted as the decimal strings the API returns ("1234.5000"), never by float arithmetic. The proceeds
- * steps are the IN pack's (Meridian): remittance mapping, bank advice + e-BRC, RoDTEP credit. The tests run in order
- * and share that one shipment. Finance does the money; closing a shipment needs trade:write, so the owner closes it.
+ * Money is asserted as the decimal strings the API returns ("1234.5000"), never by float arithmetic. The proceeds steps
+ * are the IN pack's (Meridian): remittance mapping, bank advice + e-BRC, RoDTEP credit. The tests run in order and share
+ * that one shipment on purpose (serial mode): each step leaves the state the next one needs, as in the acceptance flow.
+ * Only the "close is refused" test builds its own shipment. Finance does the money; closing a shipment needs
+ * trade:write, so the owner closes it.
  */
 test.describe.configure({ mode: "serial" });
 
@@ -131,9 +133,21 @@ async function getShipment(): Promise<Shipment> {
   return (await call<Shipment>(owner(), "GET", `/shipments/${shipment.id}`)).body;
 }
 
+/**
+ * The ageing screen for a base currency, once its table is there. The screen is grouped by buyer; the base currency picker
+ * is sent to the API as the invoices' currency filter, so `?base=USD` lists the USD buyers (the default base is INR).
+ */
+async function openAgeing(page: Page, query: string) {
+  await page.goto(`/payments/ageing${query}`);
+  const table = page.getByRole("region", { name: "Receivables ageing" });
+  const loaded = await table.waitFor({ state: "visible", timeout: 20_000 }).then(() => true, () => false);
+  if (!loaded) throw new Error(`The ageing screen shows no table. It says: ${(await page.locator("main").innerText()).replace(/\s+/g, " ").slice(0, 500)}`);
+  return table;
+}
+
 /** The change-status dialog of the shipment, on its Shipment tab. */
-async function openShipmentStatus(page: Page) {
-  await page.goto(`/shipments/${shipment.ref}`);
+async function openShipmentStatus(page: Page, ref: string) {
+  await page.goto(`/shipments/${ref}`);
   await headerAction(page, "Change status");
   const dialog = page.getByRole("dialog", { name: "Change status" });
   await expect(dialog).toBeVisible();
@@ -141,13 +155,12 @@ async function openShipmentStatus(page: Page) {
   return dialog;
 }
 
-test.beforeAll(async () => {
-  test.setTimeout(240_000);
-  restoreAi = await aiOff("meridian");
+/** A buyer, a confirmed USD sales order and a delivered shipment, driven as the demo seed does (facts recorded, the status tracks follow). */
+async function buildDeliveredShipment(buyer: string) {
   const o = owner();
 
   // A fresh buyer and a confirmed sales order for flanges (USD, FOB Mundra, open account).
-  customerId = (await call<{ id: string }>(o, "POST", "/parties", { body: { legal_name: buyerName, roles: ["customer"], country: "US", default_currency: "USD", payment_terms_days: 30 } })).body.id;
+  const customerId = (await call<{ id: string }>(o, "POST", "/parties", { body: { legal_name: buyer, roles: ["customer"], country: "US", default_currency: "USD", payment_terms_days: 30 } })).body.id;
   const product = (await call<{ items: { id: string; name: string }[] }>(o, "GET", "/products", { query: { q: "ENG-FLG-150" } })).body.items[0];
   expect(product, "the demo seed has the flange product ENG-FLG-150").toBeTruthy();
   const forwarder = (await call<{ items: { id: string }[] }>(o, "GET", "/parties", { query: { q: "BlueWave" } })).body.items[0];
@@ -169,10 +182,10 @@ test.beforeAll(async () => {
   await call(o, "POST", `/orders/sales-orders/${order.id}/transitions`, { body: { to: "confirmed" } });
 
   // The shipment, driven as the demo seed does: facts recorded, the status tracks follow.
-  etd = new Date(Date.now() - 30 * 86_400_000);
+  const etd = new Date(Date.now() - 30 * 86_400_000);
   const eta = new Date(etd.getTime() + 14 * 86_400_000);
   const at = (base: Date, hours: number) => new Date(base.getTime() + hours * 3_600_000).toISOString();
-  shipment = (await call<Shipment>(o, "POST", `/orders/sales-orders/${order.id}/shipments`, { body: { pol: "INMUN", pod: "USSAV", origin_country: "IN", etd: etd.toISOString(), eta: eta.toISOString() } })).body;
+  let shipment = (await call<Shipment>(o, "POST", `/orders/sales-orders/${order.id}/shipments`, { body: { pol: "INMUN", pod: "USSAV", origin_country: "IN", etd: etd.toISOString(), eta: eta.toISOString() } })).body;
   const sid = shipment.id;
   await call(o, "POST", `/shipments/${sid}/bookings`, {
     body: { forwarder_id: forwarder.id, booking_number: `E2E${Date.now().toString(36).toUpperCase()}`, vessel_name: "SYN E2E EXPRESS", voyage_no: "101E", etd: etd.toISOString(), eta: eta.toISOString(), status: "confirmed" },
@@ -193,7 +206,20 @@ test.beforeAll(async () => {
   await waive(true);
   await milestone("DOCS_TO_BANK", at(etd, 96));
   await milestone("DELIVERED", at(eta, 72));
-  shipment = await getShipment();
+  shipment = (await call<Shipment>(o, "GET", `/shipments/${sid}`)).body;
+  return { customerId, orderId: order.id, shipment, etd };
+
+}
+
+test.beforeAll(async () => {
+  test.setTimeout(240_000);
+  restoreAi = await aiOff("meridian");
+  const built = await buildDeliveredShipment(buyerName);
+  customerId = built.customerId;
+  shipment = built.shipment;
+  etd = built.etd;
+  const sid = shipment.id;
+  const order = { id: built.orderId };
 
   // Two invoices on the shipment: A stays a draft (AC1 finalises it through the UI), B is issued.
   const f = finance();
@@ -235,7 +261,7 @@ test("AC1 · finalising an invoice locks it and gives it its number", async ({ p
   invoiceB = await getInvoice(invoiceB.id);
 });
 
-// BUG (found by this test, gate run 48441520557): the invoice's Print opens /print/commercial-invoice/<id>, which asks the
+// BUG, BE #784 (found by this test, gate run 48441520557): the invoice's Print opens /print/commercial-invoice/<id>, which asks the
 // backend for GET /print-data/<kind>/<id>. That endpoint doesn't exist on backend dev (lib/print/api.ts marks it MOCK), so
 // the preview never renders a sheet ("print-stack" article.pr-sheet not found) and there is no PDF to save.
 // Lives in: components/print/print-preview-screen.tsx + lib/print/api.ts (needs a backend print-data endpoint).
@@ -318,6 +344,21 @@ test("AC2 · a receipt with bank charges and a short payment matches across two 
 
 // ---------------------------------------------------------------- AC3
 
+test("AC3 · the ageing screen lists the buyer's short 8.00 (USD)", async ({ page }) => {
+  await signIn(page, { workspace: "meridian", person: "finance" });
+  const table = await openAgeing(page, "?base=USD");
+  const row = table.getByRole("row", { name: new RegExp(escapeRe(buyerName)) });
+  await expect(row).toBeVisible();
+  await expect(row).toContainText("8.00");
+});
+
+// The screen's default base currency (INR) is sent to the API as the invoices' currency filter, so it hides this USD buyer.
+test("AC3 · the ageing screen at the default base currency lists the buyer", async ({ page }) => {
+  await signIn(page, { workspace: "meridian", person: "finance" });
+  const table = await openAgeing(page, "");
+  await expect(table.getByRole("row", { name: new RegExp(escapeRe(buyerName)) })).toBeVisible();
+});
+
 test("AC3 · a credit note reduces the balance and the buyer's ageing goes to zero", async ({ page }) => {
   // Before the note the buyer still owes the short 8.00.
   expect(await ageingTotal()).toBe("8.0000");
@@ -337,31 +378,38 @@ test("AC3 · a credit note reduces the balance and the buyer's ageing goes to ze
   expect(invoiceB.adjustments).toHaveLength(1);
   expect(invoiceB.adjustments[0]).toMatchObject({ kind: "credit", amount: "8.0000", status: "issued" });
 
-  // Ageing: the buyer owes nothing in the report; the screen opens (its body did not render the buckets in the gate, see PR).
+  // Ageing: the buyer owes nothing in the report.
   const owed = await ageingTotal();
   expect(owed === null || owed === "0.0000").toBe(true);
-  await page.goto("/payments/ageing");
-  await expect(page.getByRole("heading", { level: 1, name: "Receivables ageing" })).toBeAttached();
 
   // The shipment's money track follows: every invoice is paid.
   expect((await getShipment()).tracks.money.state).toBe("paid");
 });
 
+test("AC3 · the ageing screen no longer lists the buyer", async ({ page }) => {
+  await signIn(page, { workspace: "meridian", person: "finance" });
+  const table = await openAgeing(page, "?base=USD");
+  await expect(table.getByRole("row", { name: new RegExp(escapeRe(buyerName)) })).toHaveCount(0);
+});
+
 // ---------------------------------------------------------------- AC5 (before)
 
-test("AC5 · closing the shipment is refused while the proceeds and the incentive are open", async ({ page }) => {
-  // The server refuses, with what is still owed.
-  const refused = await owner().raw<{ details?: { code?: string; missing?: string[] } }>("POST", `/shipments/${shipment.id}/transitions`, { body: { track: "shipment", to: "closed" } });
+test("AC5 · closing a shipment is refused while its money and proceeds are open", async ({ page }) => {
+  test.setTimeout(120_000);
+  // Its own delivered shipment with nothing invoiced or paid, so this doesn't depend on the other tests' state.
+  const lone = (await buildDeliveredShipment(uniq("Buyer"))).shipment;
+  const refused = await owner().raw<{ details?: { code?: string; missing?: string[] } }>("POST", `/shipments/${lone.id}/transitions`, { body: { track: "shipment", to: "closed" } });
   expect(refused.status).toBe(409);
   const text = JSON.stringify(refused.body);
   expect(text).toContain("guard_failed");
   expect(text).toContain("track:money:complete");
-  expect(text).toContain("realisation_certificate");
-  expect((await getShipment()).status).toBe("open");
+  const missing = (refused.body as { details?: { missing?: string[] } }).details?.missing ?? [];
+  expect(missing.length).toBeGreaterThan(0);
+  expect((await call<Shipment>(owner(), "GET", `/shipments/${lone.id}`)).body.status).toBe("open");
 
   // The screen shows the same: "Closed" can't be picked and says what is open.
   await signIn(page, { workspace: "meridian", person: "owner" });
-  const dialog = await openShipmentStatus(page);
+  const dialog = await openShipmentStatus(page, lone.ref);
   await expect(dialog.getByRole("radio", { name: /^Closed/ })).toBeDisabled();
   await expect(dialog.getByText("Open before closing:")).toBeVisible();
 });
@@ -403,7 +451,7 @@ async function arrangeProceeds() {
   claimId = claim.id;
 }
 
-// BUG (found by this test, gate run 48451712869): "Map remittance" answers 428 "Send the If-Match header from your last
+// BUG, FE #334 (found by this test, gate run 48451712869): "Map remittance" answers 428 "Send the If-Match header from your last
 // read." The backend's POST /irms/{id}/allocations requires If-Match (parse_if_match), but paymentsHttp/proceedsHttp
 // allocateRemittance (lib/api/proceeds/http.ts) and useAllocateRemittance (lib/api/proceeds/hooks.ts) never send the
 // remittance's ETag. The same goes for undoRemittanceAllocation. The next test maps it through the API instead.
@@ -438,14 +486,12 @@ test.fixme("AC4 · the remittance maps to the two invoices", async ({ page }) =>
 test("AC4 · the proof of proceeds and the incentive credit update the money track", async ({ page }) => {
   await arrangeProceeds();
   const f = finance();
-  // The mapping has its own test above; if it didn't land, map it here (arranged) so the rest still proves itself.
+  // Arranged through the API, always: the screen's mapping is the fixme test above (FE #334, the app sends no If-Match).
   const current = (await call<Remittance & { version: number }>(f, "GET", `/irms/${irmId}`)).body;
-  if (current.status !== "allocated") {
-    await call(f, "POST", `/irms/${irmId}/allocations`, {
-      ifMatch: etagOf(current.version),
-      body: { lines: [{ invoice_id: invoiceA.id, amount: "995.50" }, { invoice_id: invoiceB.id, amount: "484.50" }] },
-    });
-  }
+  await call(f, "POST", `/irms/${irmId}/allocations`, {
+    ifMatch: etagOf(current.version),
+    body: { lines: [{ invoice_id: invoiceA.id, amount: "995.50" }, { invoice_id: invoiceB.id, amount: "484.50" }] },
+  });
   const claim = { id: claimId };
   await signIn(page, { workspace: "meridian", person: "finance" });
 
@@ -453,13 +499,14 @@ test("AC4 · the proof of proceeds and the incentive credit update the money tra
   const records = (await call<{ items: Realisation[] }>(f, "GET", "/realisations", { query: { shipment_id: shipment.id } })).body.items;
   expect(records).toHaveLength(2);
   await page.goto(`/payments/realisation?invoice=${invoiceA.id}`);
-  await page.getByRole("row", { name: /IRM|FIRA|Next/ }).first().click();
+  const adviceRef = `FIRA${Date.now().toString(36).toUpperCase()}`;
+  await page.getByRole("row").filter({ hasText: invoiceA.ref! }).click();
   const advice = page.getByRole("dialog", { name: /Record IRM/ });
   await expect(advice).toBeVisible();
-  await advice.getByLabel(/IRM, FIRA or advice number/).fill("IRM0026129977");
+  await advice.getByLabel(/IRM, FIRA or advice number/).fill(adviceRef);
   await advice.getByRole("button", { name: "Record step" }).click();
   await expect(page.getByRole("dialog", { name: /Prepare e-BRC data/ })).toBeVisible();
-  await expect(page.getByText("IRM0026129977").first()).toBeVisible();
+  await expect(page.getByRole("dialog", { name: /Prepare e-BRC data/ }).getByText(adviceRef, { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
 
   for (const record of (await call<{ items: Realisation[] }>(f, "GET", "/realisations", { query: { shipment_id: shipment.id } })).body.items) {
@@ -504,7 +551,7 @@ test("AC4 · the proof of proceeds and the incentive credit update the money tra
 
 test("AC5 · the shipment closes once the proceeds and the incentive are recorded", async ({ page }) => {
   await signIn(page, { workspace: "meridian", person: "owner" });
-  const dialog = await openShipmentStatus(page);
+  const dialog = await openShipmentStatus(page, shipment.ref);
   const closed = dialog.getByRole("radio", { name: /^Closed/ });
   await expect(closed).toBeEnabled();
   await closed.check();
