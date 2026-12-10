@@ -195,6 +195,9 @@ test.describe("parties", () => {
     const b = uniq("Bravo");
     const other = await session(browser, "admin");
     try {
+      // The app refreshes an open record from the realtime stream (/stream) when someone else saves it, which would
+      // hand B the new version before it saves. B's connection is cut so its copy stays stale, as after a dropped link.
+      await other.page.route("**/stream**", (route) => route.abort());
       await signIn(page, { workspace: "meridian", person: "owner" });
       await openRecord(page, base.id);
       await openRecord(other.page, base.id);
