@@ -198,7 +198,11 @@ test.describe("parties", () => {
       await signIn(page, { workspace: "meridian", person: "owner" });
       await openRecord(page, base.id);
       await openRecord(other.page, base.id);
-      // B has the party loaded at its first version; now A saves.
+      // B opens its edit form and types its value at the first version; then A saves; then B saves (stale If-Match).
+      await headerAction(other.page, "Edit details");
+      const editB = other.page.getByRole("dialog", { name: /^Edit / });
+      await editB.getByLabel("Short name").fill(b);
+
       await headerAction(page, "Edit details");
       const editA = page.getByRole("dialog", { name: /^Edit / });
       await editA.getByLabel("Short name").fill(a);
@@ -206,9 +210,6 @@ test.describe("parties", () => {
       await expect(editA).toBeHidden();
       expect((await party(base.id)).display_name).toBe(a);
 
-      await headerAction(other.page, "Edit details");
-      const editB = other.page.getByRole("dialog", { name: /^Edit / });
-      await editB.getByLabel("Short name").fill(b);
       await editB.getByRole("button", { name: "Save changes", exact: true }).click();
       const conflict = other.page.getByRole("dialog", { name: /Someone else changed this party/ });
       await expect(conflict).toBeVisible();
