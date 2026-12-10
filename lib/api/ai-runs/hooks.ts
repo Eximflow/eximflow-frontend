@@ -12,7 +12,7 @@ export function useAiRuns(filters: RunFilters = {}, options: { enabled?: boolean
   return useCursorList<AiRun, AiRunPage>({ queryKey: aiRunsKeys.list(filters), fetchPage: (cursor, signal) => aiRunsApi.list(filters, { cursor, signal }), enabled: options.enabled });
 }
 
-/** Run detail: steps, tools, evidence, timings and cost. */
+/** Run detail: provider calls, links, timings and cost. */
 export function useAiRun(id: string | null | undefined) {
   return useQuery({ queryKey: aiRunsKeys.detail(id ?? ""), queryFn: ({ signal }) => aiRunsApi.get(id!, { signal }), enabled: !!id });
 }

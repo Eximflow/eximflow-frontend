@@ -15,7 +15,7 @@ import { ErrorPanel, useMediaQuery } from "@/components/patterns";
 import { Button, Select } from "@/components/ui";
 import { IconClose, IconFilter } from "@/components/ui/icons";
 import { AiOffState } from "../ai-off";
-import { Chip, Kpi, isOwnerOrAdmin, useActor, useAiT, useMs, usd } from "../shared";
+import { Chip, Kpi, useAiT, useMs, usd } from "../shared";
 
 const STATUSES = ["running", "succeeded", "needs_review", "deferred", "failed"] as const;
 
@@ -32,13 +32,11 @@ export function jobLabel(tx: (k: string) => string, job: RunJob): string {
 export function RunsScreen() {
   const { t, tx } = useAiT();
   const ai = useAiEnabled();
-  const actor = useActor();
   const params = useSearchParams();
   const router = useRouter();
   const phone = useMediaQuery("(max-width: 899px)");
   const now = useNow(60_000);
   const ms = useMs();
-  const showCost = isOwnerOrAdmin(actor.role);
   const desk = (DESK_KEYS as readonly string[]).includes(params.get("desk") ?? "") ? (params.get("desk") as DeskKey) : null;
   const filters: RunFilters = {
     desk,
@@ -54,6 +52,8 @@ export function RunsScreen() {
   const items = useMemo(() => (attention ? runs.items.filter(needsAttention) : runs.items), [runs.items, attention]);
   const totals = useMemo(() => runTotals(items), [items]);
   const loading = runs.query.isLoading;
+  // The API sends `cost_usd: null` to roles that cannot see costs, so the column and the total follow the data.
+  const showCost = items.some((r) => r.cost_usd !== null);
   const set = (k: string, v: string | null) => {
     const url = new URLSearchParams(params.toString());
     if (v) url.set(k, v);
@@ -116,7 +116,7 @@ export function RunsScreen() {
         )}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <Kpi label={t("runs.totals.runs")} value={loading ? "–" : formatNumber(totals.count)} sub={!loading && totals.byOutcome.waiting ? t("runs.totals.waiting", { count: totals.byOutcome.waiting }) : undefined} />
-          <Kpi label={t("runs.totals.cost")} value={!showCost ? "—" : loading ? "–" : usd(totals.costUsd, 2)} sub={showCost ? t("runs.totals.costSub") : t("runs.totals.costHidden")} />
+          <Kpi label={t("runs.totals.cost")} value={loading || !items.length ? "–" : totals.costUsd === null ? "—" : usd(totals.costUsd, 2)} sub={!loading && items.length && totals.costUsd === null ? t("runs.totals.costHidden") : t("runs.totals.costSub")} />
           <Kpi label={t("runs.totals.tokens")} value={loading ? "–" : formatNumber(totals.inputTokens + totals.outputTokens)} sub={loading ? undefined : t("runs.totals.tokensSub", { input: formatNumber(totals.inputTokens), output: formatNumber(totals.outputTokens) })} />
           <Kpi label={t("runs.totals.cache")} value={loading ? "–" : formatPercent(totals.cacheShare)} sub={t("runs.totals.cacheSub")} />
         </div>
@@ -146,7 +146,7 @@ export function RunsScreen() {
                     <span className="text-[13.5px] leading-5 text-ink">{r.summary}</span>
                     <span className="flex flex-wrap items-center gap-2 text-[12px] text-ink-4">
                       <OutcomeChip outcome={r.outcome} />
-                      {r.subject && <span className="mono whitespace-nowrap">{r.subject.ref}</span>}
+                      {r.subject && <span className="mono whitespace-nowrap">{r.subject.ref ?? r.subject.id.slice(-6)}</span>}
                       <span className="ms-auto tabular-nums">{ms(r.latency_ms)}</span>
                     </span>
                   </Link>
@@ -206,7 +206,7 @@ function RunRow({ r, now, showCost, ms }: { r: AiRun; now: number; showCost: boo
           <Link href={href} className="hit text-ink hover:text-action" onClick={(e) => e.stopPropagation()}>
             {r.summary}
           </Link>
-          {r.subject && <span className="mono whitespace-nowrap text-[11.5px] text-ink-4">{r.subject.ref}</span>}
+          {r.subject && <span className="mono whitespace-nowrap text-[11.5px] text-ink-4">{r.subject.ref ?? r.subject.id.slice(-6)}</span>}
         </div>
       </td>
       <td className="px-3 py-2.5 align-top">
@@ -214,7 +214,7 @@ function RunRow({ r, now, showCost, ms }: { r: AiRun; now: number; showCost: boo
         {r.status !== "succeeded" && r.status !== "running" && <span className={cn("ms-1.5 text-[11.5px]", r.status === "failed" ? "text-block-ink" : "text-warn-ink")}>{tx(`runs.statuses.${r.status}`)}</span>}
         {r.status === "running" && <span className="ms-1.5 text-[11.5px] text-action">{tx("runs.statuses.running")}</span>}
       </td>
-      {showCost && <td className="px-3 py-2.5 text-end align-top tabular-nums text-ink-3">{usd(r.cost_usd, 4)}</td>}
+      {showCost && <td className="px-3 py-2.5 text-end align-top tabular-nums text-ink-3">{r.cost_usd === null ? "—" : usd(r.cost_usd, 4)}</td>}
       <td className="px-4 py-2.5 text-end align-top tabular-nums text-ink-3">{ms(r.latency_ms)}</td>
     </tr>
   );
