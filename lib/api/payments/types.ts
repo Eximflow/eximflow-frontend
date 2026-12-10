@@ -36,7 +36,10 @@ export interface Money {
 export type ForwardStatus = Schema<"FxContractStatus">;
 export type ForwardUtilisation = Schema<"FxContractUtilisationRead">;
 export type ForwardRollover = Schema<"FxContractRolloverRead">;
-/** The API always sends these four; they are optional here only so the mock and existing fixtures can omit them. */
+/**
+ * The API always sends these four; they are optional here only so the mock and existing fixtures can omit them.
+ * TODO(#87 follow-up): make them required once the logic.test.ts fixture carries them.
+ */
 type ForwardOptional = "bank_party_id" | "bank_ref" | "archived_at" | "cancel_spot_rate";
 export type ForwardContract = Omit<Schema<"FxContractRead">, ForwardOptional> & Partial<Pick<Schema<"FxContractRead">, ForwardOptional>>;
 /** Amounts and rates go out as decimal strings (the contract also accepts numbers; we never send them). */

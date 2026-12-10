@@ -8,7 +8,7 @@ import * as ops from "@/lib/api/core/ops";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import * as D from "../decimal";
 import { addDays } from "../dates";
-import { forwardServerQuery } from "../logic";
+import { formatRate, forwardServerQuery } from "../logic";
 import { db, resetAllMoneyMocks, today } from "../mock";
 import { paymentsApi, paymentsHttp } from "../index";
 import { receiptsApi } from "@/lib/api/receipts";
@@ -74,8 +74,8 @@ describe("AC2: booking sends an Idempotency-Key and refusals map to fields", () 
   });
 
   it("the mock refuses a same-currency or backdated booking on the field", async () => {
-    expect(await code(paymentsApi.bookForward({ bank_name: "x", base: "USD", quote: "USD", amount: "1", rate: "1", maturity_date: addDays(today(), 5) }))).toBe("422 fx_same_currency");
-    expect(await code(paymentsApi.bookForward({ bank_name: "x", base: "USD", quote: "INR", amount: "1", rate: "84", maturity_date: addDays(today(), -5) }))).toBe("422 forward_maturity_before_booking");
+    expect(await code(paymentsApi.bookForward({ bank_name: "x", base: "USD", quote: "USD", amount: "1", rate: "1", maturity_date: addDays(today(), 5) }))).toBe("422 fx_contract_currencies");
+    expect(await code(paymentsApi.bookForward({ bank_name: "x", base: "USD", quote: "INR", amount: "1", rate: "84", maturity_date: addDays(today(), -5) }))).toBe("422 fx_contract_dates");
     const booked = await paymentsApi.bookForward({ bank_name: "HDFC Bank", base: "USD", quote: "INR", amount: "1000", rate: "84.5", maturity_date: addDays(today(), 30), bank_ref: "H-9" });
     expect(booked).toMatchObject({ bank_ref: "H-9", status: "booked", balance_amount: "1000.00", version: 1 });
   });
@@ -112,7 +112,7 @@ describe("AC3: the backend's refusals for a utilisation land on the amount", () 
     const f = await book();
     expect(await code(paymentsApi.utiliseForward(f.id, { amount: "100000.01", spot_rate: "84" }, f.version))).toBe("422 forward_exceeds_balance");
     const eur = db().payments.find((p) => p.currency !== "USD")!;
-    expect(await code(paymentsApi.utiliseForward(f.id, { amount: "10", spot_rate: "84", payment_id: eur.id }, f.version))).toBe("422 forward_payment_currency");
+    expect(await code(paymentsApi.utiliseForward(f.id, { amount: "10", spot_rate: "84", payment_id: eur.id }, f.version))).toBe("422 payment_currency_mismatch");
     const usd = db().payments.find((p) => p.currency === "USD")!;
     const tooMuch = D.add(usd.amount, "1");
     expect(await code(paymentsApi.utiliseForward(f.id, { amount: tooMuch, spot_rate: "84", payment_id: usd.id }, f.version))).toBe("422 exceeds_payment");
@@ -135,6 +135,14 @@ describe("AC4: undo a utilisation with a reason", () => {
     const undone = await paymentsApi.undoForwardUtilisation(f.id, u.id, "Wrong receipt", used.version);
     expect(undone).toMatchObject({ utilised_amount: "0.00", balance_amount: "100000.00", gain_loss: "0.00", status: "booked", version: used.version + 1 });
     expect(undone.utilisations).toEqual([]);
+  });
+});
+
+describe("rates for people", () => {
+  it("drops trailing zeros down to two decimals", () => {
+    expect(formatRate("83.900000")).toBe("83.90");
+    expect(formatRate("84")).toBe("84.00");
+    expect(formatRate("90.1234")).toBe("90.1234");
   });
 });
 

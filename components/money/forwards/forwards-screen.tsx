@@ -128,7 +128,7 @@ export function ForwardsScreen() {
   );
 }
 
-const BOOK_FIELDS = ["bank_name", "base", "quote", "amount", "rate", "booked_on", "maturity_date", "ref", "bank_ref", "notes"] as const;
+const BOOK_FIELDS = ["bank_name", "base", "quote", "amount", "rate", "booked_on", "maturity_date", "bank_ref", "notes"] as const;
 
 function BookDialog({ open, onClose, onBooked }: { open: boolean; onClose: () => void; onBooked: (c: ForwardContract) => void }) {
   const t = useMoneyT();
@@ -136,7 +136,7 @@ function BookDialog({ open, onClose, onBooked }: { open: boolean; onClose: () =>
   const { today, baseCurrency } = useWorkspaceDay();
   const book = useBookForward();
   const forwardErrors = useForwardErrors();
-  const blank = { bank_name: "", base: "USD", quote: baseCurrency, amount: "", rate: "", booked_on: today as string | null, maturity_date: null as string | null, ref: "", bank_ref: "", notes: "" };
+  const blank = { bank_name: "", base: "USD", quote: baseCurrency, amount: "", rate: "", booked_on: today as string | null, maturity_date: null as string | null, bank_ref: "", notes: "" };
   const [f, setF] = useState(blank);
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -151,7 +151,7 @@ function BookDialog({ open, onClose, onBooked }: { open: boolean; onClose: () =>
       setServerErrors({});
     }
   }
-  const body = { ...f, maturity_date: f.maturity_date ?? "", ref: f.ref || null, bank_ref: f.bank_ref || null, notes: f.notes || null };
+  const body = { ...f, maturity_date: f.maturity_date ?? "", bank_ref: f.bank_ref || null, notes: f.notes || null };
   const missing = !f.bank_name.trim() || !f.amount || !f.rate || !f.maturity_date;
   const p = missing ? null : forwardCreateProblem(body, today);
   async function submit() {
@@ -191,7 +191,6 @@ function BookDialog({ open, onClose, onBooked }: { open: boolean; onClose: () =>
         <MoneyInput label={t("forward.booked")} required value={{ amount: f.amount, currency: f.base }} onChange={(m) => setF({ ...f, amount: m.amount, base: m.currency })} error={fe("amount", touched && !f.amount ? t("common.required") : undefined)} />
         <CurrencyPicker label={t("forward.buys")} required value={f.quote} onChange={(v) => setF({ ...f, quote: v })} error={serverErrors.quote} />
         <TextInput label={t("forward.rate")} required mono inputMode="decimal" value={f.rate} onChange={(v) => setF({ ...f, rate: v.replace(/[^\d.]/g, "") })} hint={t("forward.rateHint", { base: f.base, quote: f.quote })} error={fe("rate", touched && !f.rate ? t("common.required") : undefined)} />
-        <TextInput label={t("forward.refLabel")} optional mono value={f.ref} onChange={(v) => setF({ ...f, ref: v })} error={serverErrors.ref} />
         <TextInput label={t("forward.bankRef")} optional mono value={f.bank_ref} onChange={(v) => setF({ ...f, bank_ref: v })} error={serverErrors.bank_ref} />
         <DateInput label={t("forward.bookedOn")} value={f.booked_on} onChange={(v) => setF({ ...f, booked_on: v })} error={serverErrors.booked_on} />
         <DateInput label={t("forward.maturity")} required value={f.maturity_date} onChange={(v) => setF({ ...f, maturity_date: v })} min={today} error={fe("maturity_date", touched && !f.maturity_date ? t("common.required") : p?.field === "maturity_date" ? (ruleText(p) ?? undefined) : undefined)} />

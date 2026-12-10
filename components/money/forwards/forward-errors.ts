@@ -16,6 +16,13 @@ const FIELD_OF_CODE: Record<string, string> = {
   forward_rollover_date: "to_maturity",
   forward_maturity_before_booking: "maturity_date",
   cancel_reason_required: "reason",
+  rollover_date: "to_maturity",
+  fx_contract_dates: "maturity_date",
+  fx_contract_currencies: "quote",
+  fx_contract_utilise_date: "utilised_on",
+  fx_contract_cancel_date: "cancelled_on",
+  fx_same_currency: "quote",
+  amount_precision: "amount",
 };
 
 /** Codes with a catalogue sentence for when the server sends none. */
@@ -41,6 +48,7 @@ export function useForwardErrors(): (err: unknown, known: readonly string[]) => 
         const field = code ? FIELD_OF_CODE[code] : undefined;
         const text = err.problem.detail || (code && CATALOGUED.has(code) ? t(`forward.errors.${code as "exceeds_forward_balance"}`) : null);
         if (field && known.includes(field) && text) fields[field] = text;
+        else if (field && text) general = text;
         for (const [name, msg] of Object.entries(fieldErrorsOf(err.problem))) {
           if (known.includes(name)) fields[name] ??= msg;
           else general ??= msg;

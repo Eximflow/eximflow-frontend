@@ -10,8 +10,11 @@ import { useReceipt, useUndoAllocation, type Allocation, type PaymentDetail } fr
 import * as D from "@/lib/api/payments/decimal";
 import { useErrorText } from "@/lib/i18n/errors";
 import { formatDate, formatMoney } from "@/lib/format";
-import { Drawer, Amount, Meter, StatusPill, useMoneyAccess, useMoneyT, useWorkspaceDay } from "../shared";
-import { GainLoss } from "../forwards/gain-loss"; // #87
+import { Drawer, Amount, Meter, StatusPill, useMoneyAccess, useMoneyT } from "../shared";
+// --- #87 forward utilisations
+import { useForwardContract, formatRate, type ReceiptForwardUtilisation } from "@/lib/api/payments";
+import { GainLoss } from "../forwards/gain-loss";
+// --- end #87
 import { RealisedFxSummary } from "../realised-fx/line-summary"; // #169
 import { AllocateDialog } from "./allocate-dialog";
 
@@ -168,10 +171,10 @@ function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: bool
   );
 }
 
+// --- #87 forward utilisations
 /** FX-02 cover used against this receipt (hidden when there is none). */
 function ForwardUtilisations({ p }: { p: PaymentDetail }) {
   const t = useMoneyT();
-  const { baseCurrency } = useWorkspaceDay();
   const rows = p.forward_utilisations ?? [];
   if (rows.length === 0) return null;
   return (
@@ -181,21 +184,33 @@ function ForwardUtilisations({ p }: { p: PaymentDetail }) {
       </h3>
       <ul className="m-0 flex list-none flex-col divide-y divide-line-soft rounded-card border border-line-soft p-0">
         {rows.map((u, i) => (
-          <li key={`${u.fx_contract_id}-${i}`} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <RefChip value={u.ref} href={`/payments/forwards?id=${u.fx_contract_id}`} />
-              <span className="text-[12px] text-ink-4">{t("receipt.forwardAtRate", { rate: u.rate })}</span>
-            </span>
-            <span className="flex flex-col items-end">
-              <Amount amount={u.amount} currency={p.currency} className="font-medium" />
-              <GainLoss amount={u.gain_loss} currency={baseCurrency} className="text-[12px]" />
-            </span>
-          </li>
+          <ForwardUtilisationRow key={`${u.fx_contract_id}-${i}`} u={u} currency={p.currency} />
         ))}
       </ul>
     </section>
   );
 }
+
+/** The gain or loss is in the contract's quote currency; the utilisation does not say which, so read the contract (cached). */
+function ForwardUtilisationRow({ u, currency }: { u: ReceiptForwardUtilisation; currency: string }) {
+  const t = useMoneyT();
+  const contract = useForwardContract(u.fx_contract_id);
+  const quote = contract.data?.quote ?? null;
+  const rate = quote ? `${currency}/${quote} ${formatRate(u.rate)}` : formatRate(u.rate);
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <RefChip value={u.ref} href={`/payments/forwards?id=${u.fx_contract_id}`} />
+        <span className="text-[12px] text-ink-4">{t("receipt.forwardAtRate", { rate })}</span>
+      </span>
+      <span className="flex flex-col items-end">
+        <Amount amount={u.amount} currency={currency} className="font-medium" />
+        <GainLoss amount={u.gain_loss} currency={quote} className="text-[12px]" />
+      </span>
+    </li>
+  );
+}
+// --- end #87
 
 function UndoDialog({ payment, allocation, onClose }: { payment: PaymentDetail; allocation: Allocation; onClose: () => void }) {
   const t = useMoneyT();

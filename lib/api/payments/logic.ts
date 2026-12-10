@@ -449,6 +449,13 @@ export function forwardCancelProblem(c: ForwardContract, input: ForwardCancel, t
   return null;
 }
 
+/** A rate for people: trailing zeros dropped, at least two decimals ("83.900000" is "83.90"). Text only, no arithmetic. */
+export function formatRate(rate: string): string {
+  const [int, frac = ""] = rate.trim().split(".");
+  const trimmed = frac.replace(/0+$/, "");
+  return `${int}.${trimmed.padEnd(2, "0")}`;
+}
+
 /**
  * The list filters the API understands (`status`, `base`, `maturity_before`), from the filter clauses. Each is the
  * same or a wider set than the clause, so the screen's own filter still gives the exact rows.

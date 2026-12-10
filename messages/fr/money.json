@@ -672,7 +672,11 @@
     "licence_link_exceeds": "Cela importe plus que la licence ne l’autorise ({remaining} restant).",
     "licence_expired": "La validité d’importation de la licence a pris fin le {date}.",
     "forward_utilisation_not_found": "Nous n'avons pas trouvé cette utilisation.",
-    "exceeds_payment": "Cela utilise plus que ce que contient l'encaissement ({amount})."
+    "exceeds_payment": "Cela utilise plus que ce qui reste sur l'encaissement ({amount}).",
+    "fx_contract_dates": "La date d'échéance ne peut pas précéder la date de réservation.",
+    "fx_contract_currencies": "Choisissez deux devises ISO 4217 différentes : celle vendue à terme et celle achetée.",
+    "rollover_date": "Prorogez à une date postérieure à l'échéance actuelle, {date}.",
+    "payment_currency_mismatch": "Ce paiement est en {currency} ; ce contrat vend {base}."
   },
   "common": {
     "cancel": "Annuler",

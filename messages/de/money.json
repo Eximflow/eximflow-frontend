@@ -672,7 +672,11 @@
     "licence_link_exceeds": "Das importiert mehr, als die Lizenz erlaubt ({remaining} übrig).",
     "licence_expired": "Die Gültigkeit der Einfuhr der Lizenz endete am {date}.",
     "forward_utilisation_not_found": "Diese Verwendung haben wir nicht gefunden.",
-    "exceeds_payment": "Das verwendet mehr, als der Zahlungseingang hat ({amount})."
+    "exceeds_payment": "Das verwendet mehr, als auf dem Zahlungseingang übrig ist ({amount}).",
+    "fx_contract_dates": "Das Fälligkeitsdatum darf nicht vor dem Buchungsdatum liegen.",
+    "fx_contract_currencies": "Wählen Sie zwei verschiedene ISO-4217-Währungen: die termin verkaufte und die gekaufte.",
+    "rollover_date": "Verlängern Sie auf ein Datum nach der aktuellen Fälligkeit, {date}.",
+    "payment_currency_mismatch": "Diese Zahlung ist in {currency}; dieses Geschäft verkauft {base}."
   },
   "common": {
     "cancel": "Abbrechen",

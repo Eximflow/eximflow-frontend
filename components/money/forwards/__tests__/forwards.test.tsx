@@ -50,7 +50,7 @@ afterEach(() => {
 });
 
 async function bookOne() {
-  return paymentsApi.bookForward({ bank_name: "HDFC Bank", base: "USD", quote: "INR", amount: "100000", rate: "84.25", maturity_date: addDays(today(), 60), ref: "FWD-T87" });
+  return paymentsApi.bookForward({ bank_name: "HDFC Bank", base: "USD", quote: "INR", amount: "100000", rate: "84.25", maturity_date: addDays(today(), 60) });
 }
 
 describe("gain or loss reads as words (colour is the meaning token only)", () => {
@@ -70,11 +70,18 @@ describe("gain or loss reads as words (colour is the meaning token only)", () =>
   });
 });
 
+describe("gain or loss before its currency is known", () => {
+  it("shows the plain amount, never a guessed currency", () => {
+    render(<GainLoss amount="350.00" currency={null} />, { wrapper: Providers });
+    expect(screen.getByText("350.00").parentElement?.textContent).toBe("Gain350.00");
+  });
+});
+
 describe("list and drawer (AC1, AC6)", () => {
   it("lists the contracts with their state and opens one", async () => {
     await bookOne();
     render(<ForwardsScreen />, { wrapper: Providers });
-    expect(await screen.findByText("FWD-T87")).toBeTruthy();
+    expect(await screen.findByText("FWD-2026-005")).toBeTruthy();
     expect(screen.getByText("FWD-2026-001")).toBeTruthy();
   });
 
@@ -83,7 +90,7 @@ describe("list and drawer (AC1, AC6)", () => {
     await paymentsApi.utiliseForward(f.id, { amount: "40000", spot_rate: "83.90", reference: "RCP-26-0091" }, f.version);
     search = `id=${f.id}`;
     render(<ForwardsScreen />, { wrapper: Providers });
-    const drawer = await screen.findByRole("dialog", { name: "FWD-T87" });
+    const drawer = await screen.findByRole("dialog", { name: "FWD-2026-005" });
     expect(await within(drawer).findByText("RCP-26-0091")).toBeTruthy();
     expect(within(drawer).getAllByText("Gain").length).toBeGreaterThan(0);
     expect(within(drawer).getByRole("button", { name: "Undo" })).toBeTruthy();
@@ -95,9 +102,9 @@ describe("dialogs (AC3, AC4)", () => {
     const f = await bookOne();
     search = `id=${f.id}`;
     render(<ForwardsScreen />, { wrapper: Providers });
-    const drawer = await screen.findByRole("dialog", { name: "FWD-T87" });
+    const drawer = await screen.findByRole("dialog", { name: "FWD-2026-005" });
     fireEvent.click(await within(drawer).findByRole("button", { name: "Utilise" }));
-    const dialog = await screen.findByRole("dialog", { name: "Utilise FWD-T87" });
+    const dialog = await screen.findByRole("dialog", { name: "Utilise FWD-2026-005" });
     return { f, dialog };
   }
 
@@ -119,6 +126,22 @@ describe("dialogs (AC3, AC4)", () => {
     vi.spyOn(paymentsMock, "utiliseForward").mockRejectedValue(mockError(422, "", { code: "payment_currency_mismatch" }, "Unprocessable"));
     fireEvent.click(within(dialog).getByRole("button", { name: "Utilise" }));
     expect(await within(dialog).findByText("That receipt is not in the currency this contract sells.")).toBeTruthy();
+  });
+
+  it("the backend's rollover_date code lands on the new-maturity field", async () => {
+    const f = await bookOne();
+    search = `id=${f.id}`;
+    render(<ForwardsScreen />, { wrapper: Providers });
+    const drawer = await screen.findByRole("dialog", { name: "FWD-2026-005" });
+    fireEvent.click(await within(drawer).findByRole("button", { name: "Roll over" }));
+    const dialog = await screen.findByRole("dialog", { name: "Roll over FWD-2026-005" });
+    fireEvent.change(within(dialog).getByLabelText(/^New maturity/), { target: { value: "15 Jun 2027" } });
+    fireEvent.blur(within(dialog).getByLabelText(/^New maturity/));
+    fireEvent.change(within(dialog).getByLabelText(/^New forward rate/), { target: { value: "85" } });
+    vi.spyOn(paymentsMock, "rolloverForward").mockRejectedValue(mockError(422, "Roll over to a date after the current maturity, 08 Feb 2027.", { code: "rollover_date" }, "Unprocessable"));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Roll over" }));
+    const msg = await within(dialog).findByText("Roll over to a date after the current maturity, 08 Feb 2027.");
+    expect(msg.id).toMatch(/-err$/);
   });
 
   it("validation errors from the API (422 with a location) land on their field (AC2)", async () => {
@@ -149,7 +172,7 @@ describe("dialogs (AC3, AC4)", () => {
     const used = await paymentsApi.utiliseForward(f.id, { amount: "40000", spot_rate: "83.90" }, f.version);
     search = `id=${f.id}`;
     render(<ForwardsScreen />, { wrapper: Providers });
-    const drawer = await screen.findByRole("dialog", { name: "FWD-T87" });
+    const drawer = await screen.findByRole("dialog", { name: "FWD-2026-005" });
     fireEvent.click(await within(drawer).findByRole("button", { name: "Undo" }));
     const confirm = await screen.findByRole("dialog", { name: /Undo the .*40,000\.00.* utilisation/ });
     const spy = vi.spyOn(paymentsMock, "undoForwardUtilisation");
@@ -176,8 +199,10 @@ describe("receipt detail (AC5)", () => {
     await paymentsApi.utiliseForward(f.id, { amount: "1000", spot_rate: "83.90", payment_id: usd.id }, f.version);
     render(<ReceiptDrawer id={usd.id} onClose={() => {}} />, { wrapper: Providers });
     expect(await screen.findByText("Forward contract cover")).toBeTruthy();
-    const link = screen.getByRole("link", { name: /FWD-T87/ });
+    const link = screen.getByRole("link", { name: /FWD-2026-005/ });
     expect(link.getAttribute("href")).toBe(`/payments/forwards?id=${f.id}`);
-    expect(screen.getByText("at 83.9")).toBeTruthy();
+    // The rate carries its pair and two decimals; the gain is in the contract's quote currency (read from the contract).
+    expect(await screen.findByText("at USD/INR 83.90")).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("Gain").parentElement?.textContent).toContain("INR"));
   });
 });

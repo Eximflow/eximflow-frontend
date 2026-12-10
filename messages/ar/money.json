@@ -672,7 +672,11 @@
     "licence_link_exceeds": "هذا يستورد أكثر مما يسمح به الترخيص (المتبقي {remaining}).",
     "licence_expired": "انتهت صلاحية الاستيراد للترخيص في {date}.",
     "forward_utilisation_not_found": "لم نعثر على هذا الاستخدام.",
-    "exceeds_payment": "هذا يستخدم أكثر مما تحتويه المقبوضات ({amount})."
+    "exceeds_payment": "هذا يستخدم أكثر مما تبقى في المقبوضات ({amount}).",
+    "fx_contract_dates": "لا يمكن أن يسبق تاريخ الاستحقاق تاريخ الحجز.",
+    "fx_contract_currencies": "اختر عملتين مختلفتين وفق ISO 4217: المباعة آجلًا والمشتراة.",
+    "rollover_date": "مدّد إلى تاريخ بعد الاستحقاق الحالي، {date}.",
+    "payment_currency_mismatch": "هذه الدفعة بعملة {currency}؛ هذا العقد يبيع {base}."
   },
   "common": {
     "cancel": "إلغاء",

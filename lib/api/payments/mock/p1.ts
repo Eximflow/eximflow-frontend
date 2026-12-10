@@ -9,6 +9,7 @@ import type { ApiError } from "@/lib/api/core/errors";
 import * as D from "../decimal";
 import { addDays, compareDates } from "../dates";
 import { conflict, notFound, unprocessable } from "../adapter";
+import type { MoneyCopyKey } from "../copy";
 import {
   FORWARD_STATUS_LABELS,
   VENDOR_BILL_STATUS_LABELS,
@@ -82,9 +83,18 @@ function s(): P1State {
   return p1;
 }
 
+/** The rules' own keys to the backend's codes (ADR 0373); `forward_exceeds_balance` stays, an existing test asserts it. */
+const BACKEND_CODE: Partial<Record<RuleProblem["key"], MoneyCopyKey>> = {
+  fx_same_currency: "fx_contract_currencies",
+  forward_maturity_before_booking: "fx_contract_dates",
+  forward_rollover_date: "rollover_date",
+  forward_payment_currency: "payment_currency_mismatch",
+};
+
 function raise(p: RuleProblem): never {
-  if (p.status === 409) throw conflict(p.key, p.params);
-  throw unprocessable(p.key, p.params, p.field);
+  const key = BACKEND_CODE[p.key] ?? p.key;
+  if (p.status === 409) throw conflict(key, p.params);
+  throw unprocessable(key, p.params, p.field);
 }
 
 // ---------------------------------------------------------------- FX-02 forward contracts
@@ -128,7 +138,7 @@ export function bookForward(body: ForwardCreate): ForwardContract {
   if (p) raise(p);
   const c: ForwardContract = {
     id: newId(KIND.forward),
-    ref: body.ref ?? `FWD-2026-${String(s().forwards.length + 1).padStart(3, "0")}`,
+    ref: `FWD-2026-${String(s().forwards.length + 1).padStart(3, "0")}`,
     bank_name: body.bank_name,
     bank_party_id: body.bank_party_id ?? null,
     bank_ref: body.bank_ref ?? null,
@@ -169,7 +179,7 @@ export function utiliseForward(id: string, body: ForwardUtilise, ifMatch?: strin
   if (p) raise(p);
   if (payment) {
     const already = D.sum(allUtilisations().filter((u) => u.payment_id === payment.id).map((u) => u.amount));
-    if (D.gt(D.add(already, body.amount), payment.amount)) throw unprocessable("exceeds_payment", { amount: fmtMoney(payment.amount, payment.currency) }, "amount");
+    if (D.gt(D.add(already, body.amount), payment.amount)) throw unprocessable("exceeds_payment", { amount: fmtMoney(D.sub(payment.amount, already), payment.currency) }, "amount");
   }
   const gl = forwardGainLoss(body.amount, c.rate, body.spot_rate, c.quote);
   c.utilisations.push({
