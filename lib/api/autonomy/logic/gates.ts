@@ -4,7 +4,7 @@
  * recipient class with no gate can never be raised. Lowering is always allowed.
  */
 import { gateFor, type ActionType, type AutonomyLevel, type Gate, type RecipientClass } from "../catalogue";
-import { compareDecimal } from "./decimal";
+import { compareDecimal, isDecimal, ratioToPercent } from "./decimal";
 import { isMoreAutonomous, policyViolation } from "./policy";
 import type { GateEvidence } from "../types";
 
@@ -60,4 +60,71 @@ export function highestAllowed(action: ActionType, recipientClass: RecipientClas
     if (raiseRefusal(action, recipientClass, "always_ask", level, evidence) === null) return level;
   }
   return "always_ask";
+}
+
+/* ------------------------------------------------------------------ the 409's `details.missing` */
+
+/** One unmet check of a refused raise, ready for a sentence ("Needs 38 more samples"). `raw` when it isn't a known line. */
+export type MissingItem =
+  | { kind: "samples"; more: number }
+  | { kind: "lower_bound"; actual: number; need: number }
+  | { kind: "critical_errors"; count: number }
+  | { kind: "golden_not_run"; need: number }
+  | { kind: "golden"; actual: number; need: number }
+  | { kind: "max_auto_per_day"; actual: number; need: number }
+  | { kind: "no_gate" }
+  | { kind: "level_after_ask_if_unsure" }
+  | { kind: "level_above" }
+  | { kind: "raw"; text: string };
+
+/** A ratio as a percent, with only as many decimals as keep the two sides of a comparison apart (94.6% < 95%, not 95% < 95%). */
+const pcPair = (a: string, b: string): [number, number] => {
+  for (const d of [0, 1, 2]) {
+    const x = ratioToPercent(a, d) ?? Number.NaN;
+    const y = ratioToPercent(b, d) ?? Number.NaN;
+    if (x !== y || d === 2) return [x, y];
+  }
+  return [Number.NaN, Number.NaN];
+};
+const pc = (s: string) => ratioToPercent(s, 0) ?? Number.NaN;
+
+/** `missing` lines the backend sends, e.g. `samples: 12 of 50`, `lower_bound: 0.8100 < 0.95` (app/core/autonomy_gates.py). */
+export function parseMissing(line: string): MissingItem {
+  let m: RegExpExecArray | null;
+  if ((m = /^samples: (\d+) of (\d+)$/.exec(line))) return { kind: "samples", more: Math.max(0, Number(m[2]) - Number(m[1])) };
+  if ((m = /^lower_bound: (\S+) < (\S+)$/.exec(line)) && isDecimal(m[1]) && isDecimal(m[2])) {
+    const [actual, need] = pcPair(m[1], m[2]);
+    return { kind: "lower_bound", actual, need };
+  }
+  if ((m = /^critical_errors: (\d+) /.exec(line))) return { kind: "critical_errors", count: Number(m[1]) };
+  if ((m = /^golden_pass5: not run \(needs (\S+)\)$/.exec(line)) && isDecimal(m[1])) return { kind: "golden_not_run", need: pc(m[1]) };
+  if ((m = /^golden_pass5: (\S+) < (\S+)$/.exec(line)) && isDecimal(m[1]) && isDecimal(m[2])) {
+    const [actual, need] = pcPair(m[1], m[2]);
+    return { kind: "golden", actual, need };
+  }
+  if ((m = /^max_auto_per_day: (\d+) above (\d+)$/.exec(line))) return { kind: "max_auto_per_day", actual: Number(m[1]), need: Number(m[2]) };
+  if (line.startsWith("gate:")) return { kind: "no_gate" };
+  if (line.startsWith("level:") && line.includes(" only after ")) return { kind: "level_after_ask_if_unsure" };
+  if (line.startsWith("level:")) return { kind: "level_above" };
+  return { kind: "raw", text: line };
+}
+
+/** The 409 `autonomy_gate_not_met` body's `details.missing` as items; empty when the refusal carried none. */
+export function missingFrom(details: Record<string, unknown> | null | undefined): MissingItem[] {
+  const list = details?.missing;
+  return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string").map(parseMissing) : [];
+}
+
+/** What a gate still needs for this evidence, in the backend's `missing` wording (used by the mock). */
+export function missingLines(result: GateResult): string[] {
+  if (!result.gate) return ["gate: none for this action and recipient class"];
+  const out: string[] = [];
+  for (const c of result.checks) {
+    if (c.ok) continue;
+    if (c.key === "samples") out.push(`samples: ${c.value} of ${c.need}`);
+    else if (c.key === "lower_bound") out.push(`lower_bound: ${c.value ?? "0"} < ${c.need}`);
+    else if (c.key === "critical") out.push(`critical_errors: ${c.value} in the last 200`);
+    else out.push(c.value === null ? `golden_pass5: not run (needs ${c.need})` : `golden_pass5: ${c.value} < ${c.need}`);
+  }
+  return out;
 }

@@ -283,6 +283,9 @@ export function sampleFixtures(): ShadowSample[] {
       prompt_version: "2026-11",
       status: match ? "compared" : "pending",
       reviewed: false,
+      review_note: null,
+      reviewed_at: null,
+      reviewed_by: null,
       observe_until: fromNow(-x.hoursAgo * HOUR + 3 * DAY),
       match,
     };
@@ -290,5 +293,5 @@ export function sampleFixtures(): ShadowSample[] {
 }
 
 export function settingsFixture(): AiWorkspaceSettings {
-  return { daily_auto_cap: 100, anomaly_hold: true, digest: "daily", desk_case_budget_usd: "0.50", version: 2, updated_at: fromNow(-14 * DAY) };
+  return { daily_auto_cap: 100, anomaly_hold: true, digest: "daily", desk_case_budget_usd: "0.50", version: 2, updated_at: fromNow(-14 * DAY), updated_by: null };
 }
