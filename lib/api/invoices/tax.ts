@@ -101,7 +101,18 @@ export function finalizeProblems(err: unknown): FinalizeProblem[] | null {
 
 // ---------------------------------------------------------------- mock
 
-const MOCK_LUT_ENDED = "2026-03-31";
+/** The demo seller's LUT is live through the current Indian financial year (ends 31 March), like a real
+ * exporter's; `setMockLutValidTo` lets a test expire it (registration_expired when it ended before today). */
+function financialYearEnd(): string {
+  const now = new Date();
+  const y = now.getUTCMonth() < 3 ? now.getUTCFullYear() : now.getUTCFullYear() + 1;
+  return `${y}-03-31`;
+}
+let mockLutValidTo: string | null = null;
+/** Test hook: the date the mock seller's LUT ends (null = end of the current financial year). */
+export function setMockLutValidTo(validTo: string | null): void {
+  mockLutValidTo = validTo;
+}
 const MOCK_IRN = /^[0-9a-f]{64}$/i;
 
 const MOCK_OPTIONS: TaxTreatmentOption[] = [
@@ -172,6 +183,7 @@ const mockState = new Map<string, { code?: string | null; e?: { scheme: string; 
 /** Forget stored treatments and references (tests). */
 export function resetTaxMock(): void {
   mockState.clear();
+  mockLutValidTo = null;
 }
 
 /** Show the stored treatment and e-invoice reference on an invoice read (mock mode). */
@@ -222,7 +234,9 @@ export function mockFinalizeCheck(inv: InvoiceDetail): void {
   if (!opt) problems.push({ kind: "treatment_missing" });
   else {
     const fact = { fact_status: opt.status, verify: opt.verify };
-    if (opt.required_registrations.includes("LUT")) problems.push({ kind: "registration_expired", registration: "LUT", valid_to: MOCK_LUT_ENDED, ...fact });
+    const lutEnds = mockLutValidTo ?? financialYearEnd();
+    const today = new Date().toISOString().slice(0, 10);
+    if (opt.required_registrations.includes("LUT") && lutEnds < today) problems.push({ kind: "registration_expired", registration: "LUT", valid_to: lutEnds, ...fact });
   }
   if (!problems.length) return;
   throw mockError(422, "This invoice can't be issued under its tax treatment yet. Fix each problem listed (the treatment, a registration or the buyer's tax id) and issue it again.", { code: "invoice_tax_requirements_unmet", problems }, "Unprocessable");

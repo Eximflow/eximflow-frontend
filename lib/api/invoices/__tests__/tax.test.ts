@@ -5,7 +5,7 @@ import { ApiError } from "@/lib/api/core/errors";
 import { etagFor } from "@/lib/api/core/etag";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
-import { finalizeProblems, invoicesApi, resetTaxMock, type InvoiceDetail } from "@/lib/api/invoices";
+import { finalizeProblems, invoicesApi, resetTaxMock, setMockLutValidTo, type InvoiceDetail } from "@/lib/api/invoices";
 
 async function draft(): Promise<InvoiceDetail> {
   const page = await invoicesApi.list({ status: ["draft"] });
@@ -40,6 +40,7 @@ describe("invoice tax treatments (mock agrees with the contract shapes)", () => 
   });
 
   it("AC3 finalising with an expired LUT lists the problems and issues nothing", async () => {
+    setMockLutValidTo("2026-03-31");
     const inv = await draft();
     const err = await invoicesApi.finalize(inv.id, null, inv.version).then(
       () => null,
@@ -51,6 +52,12 @@ describe("invoice tax treatments (mock agrees with the contract shapes)", () => 
     expect(problems?.[0]).toMatchObject({ registration: "LUT", valid_to: "2026-03-31" });
     expect((await invoicesApi.get(inv.id)).status).toBe("draft");
     expect(finalizeProblems(new Error("x"))).toBeNull();
+  });
+
+  it("finalises under a live LUT (the demo seller's LUT runs to the end of the financial year)", async () => {
+    const inv = await draft();
+    const done = await invoicesApi.finalize(inv.id, null, inv.version);
+    expect(done.status).toBe("open");
   });
 
   it("AC4 saves a valid e-invoice reference and rejects an invalid one with the server's message", async () => {
