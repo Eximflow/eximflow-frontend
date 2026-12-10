@@ -70,7 +70,9 @@
         "invalid_value": "Found, but not a valid value",
         "no_catalogue_match": "No matching product in your catalogue",
         "no_list_price": "No list price applies",
-        "tax_id_invalid": "Found, but it fails the registration check"
+        "tax_id_invalid": "Found, but it fails the registration check",
+        "supplier_required": "No supplier chosen yet",
+        "no_cost_price": "No cost price on the sales order"
       },
       "source": {
         "description": "Choose what to draft from. Only empty fields are filled, and nothing is saved until you save the form.",

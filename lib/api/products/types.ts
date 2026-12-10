@@ -73,6 +73,16 @@ export type SupplierPage = Schema<"SupplierPage">;
 export type SupplierApproval = Schema<"SupplierApproval">;
 export type SupplierListQuery = NonNullable<OpInit<"list_product_suppliers">["query"]>;
 
+/* ---------------- bill of materials (PRD-03, backend #644) ---------------- */
+
+/** One revision of a product's bill of materials; saving always creates the next one. */
+export type Bom = Schema<"BomRead">;
+export type BomLineRead = Schema<"BomLineRead">;
+export type BomLineIn = Schema<"BomLineIn">;
+export type BomWrite = Schema<"BomWrite">;
+export type BomStatus = Schema<"BomStatus">;
+export type BomRevisionList = Schema<"BomRevisionList">;
+
 /**
  * One parameter of the specification in force, flattened for the certificate-of-analysis screens (stock lots,
  * CoA): `id` is the parameter's id (what a lot result points at), `text_limit` the accepted answers.

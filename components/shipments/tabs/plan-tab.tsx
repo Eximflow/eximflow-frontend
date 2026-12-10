@@ -7,7 +7,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Button, Countdown, IconArrowRight, IconCheck, IconPlus, Ring, Tooltip } from "@/components/ui";
 import { AiMark } from "@/components/ai";
-import { formatInZones } from "@/lib/format";
+import { formatDateTime, formatInZones } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
 import { useAiFeature } from "@/lib/api/me";
 import { useShipmentExceptions, useShipmentRequirements, useShipmentTrips, useShipmentTracking, useTransitionShipment, useUpdateTrip, type InlandTripStatus, type RiskReason, type TransitionOption } from "@/lib/api/shipments";
@@ -175,7 +175,7 @@ function NextSteps() {
   );
 }
 
-function InlandTrips() {
+export function InlandTrips() {
   const t = useShipT();
   const toast = useToast();
   const ctx = useShipmentRecord();
@@ -207,7 +207,7 @@ function InlandTrips() {
                   <div className="truncate text-[13.5px] text-ink">
                     {trip.from_place} <span className="text-ink-4">→</span> {trip.to_place}
                   </div>
-                  <div className="text-[12px] text-ink-4">{[t(`trip.legs.${trip.leg}`), trip.transporter_name, trip.vehicle_number, t(`trip.statuses.${trip.status}`)].filter(Boolean).join(" · ")}</div>
+                  <div className="text-[12px] text-ink-4">{[t(`trip.legs.${trip.leg}`), trip.transporter_name, trip.vehicle_number, t(`trip.statuses.${trip.status}`), trip.planned_departure_at ? formatDateTime(trip.planned_departure_at, { timeZone: portTimeZone(trip.leg === "pre_carriage" ? ctx.detail.pol : ctx.detail.pod) ?? undefined }) : null].filter(Boolean).join(" · ")}</div>
                 </div>
                 {ctx.canWrite && (
                   <div className="flex gap-1.5">
