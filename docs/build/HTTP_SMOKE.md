@@ -135,7 +135,7 @@ Write flows are covered by `--writes` (see CI below); this pass itself covered r
 
 ## CI: the `smoke` job
 
-The `smoke` job in `.github/workflows/ci.yml` runs on every push to `dev` and every PR into `dev`. It checks out `kushalninjatech/eximflow-backend@dev` next to this repo, starts it with fake providers and the demo seed, runs this app in `http` mode, runs the smoke three times (owner, viewer, owner `--writes`) and compares each result with `docs/build/smoke-baseline.json`. It needs no secrets and times out at 40 minutes. The three result files, `backend.log` and `web.log` are uploaded as the `http-smoke` artifact.
+The `smoke` job in `.github/workflows/ci.yml` runs on every push to `dev` and every PR into `dev`. It checks out `Eximflow/eximflow-backend@dev` next to this repo, starts it with fake providers and the demo seed, runs this app in `http` mode, runs the smoke three times (owner, viewer, owner `--writes`) and compares each result with `docs/build/smoke-baseline.json`. It needs no secrets and times out at 40 minutes. The three result files, `backend.log` and `web.log` are uploaded as the `http-smoke` artifact.
 
 **What fails the job** (`scripts/smoke-compare.mjs`): a route with a failing API call that its baseline entry doesn't list, or a route that shows its error state (error text, navigation error, 4xx/5xx page) without `@error` in its entry. Failing calls are compared as `METHOD path status` with ids replaced by `{id}` and the query dropped. A route the run **skipped** (no sample, or a write whose input write failed) and a route listed in the baseline that the run no longer has also fail, unless the baseline entry says `@skipped`: a skip must not hide a break. A route that got better passes and prints `baseline can shrink: …`.
 

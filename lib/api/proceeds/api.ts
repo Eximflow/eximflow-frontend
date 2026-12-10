@@ -85,8 +85,9 @@ export interface ProceedsApi {
   remittances(query?: RemittanceQuery): Promise<RemittancePage>;
   remittance(id: string): Promise<RemittanceDetail>;
   createRemittance(body: RemittanceCreate, opts?: WriteOptions): Promise<RemittanceDetail>;
-  allocateRemittance(id: string, body: RemittanceAllocate, opts?: WriteOptions): Promise<RemittanceDetail>;
-  undoRemittanceAllocation(id: string, allocationId: string, reason?: string | null): Promise<RemittanceDetail>;
+  /** `version` is the remittance's version from the last read; it goes out as If-Match (the backend refuses without it). */
+  allocateRemittance(id: string, body: RemittanceAllocate, version: number, opts?: WriteOptions): Promise<RemittanceDetail>;
+  undoRemittanceAllocation(id: string, allocationId: string, version: number, reason?: string | null): Promise<RemittanceDetail>;
   certificates(query?: CertificateQuery): Promise<CertificatePage>;
   /** Upload the issuer's certificate file (India: the DGFT e-BRC export). */
   importCertificates(file: File | Blob, opts?: WriteOptions): Promise<CertificateImportResult>;
