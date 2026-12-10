@@ -7,7 +7,7 @@ import { useState } from "react";
 import { ApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Checkbox, ConfirmDialog, Dialog, DialogBody, IconPaperclip, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
-import { useSendQuotation, useUndoSend } from "@/lib/api/quotations";
+import { MessageStillQueuedError, useSendQuotation, useUndoSend } from "@/lib/api/quotations";
 import { sendReadiness } from "@/lib/api/quotations/logic";
 import { useBuyerContacts } from "@/lib/api/sales/directory";
 import type { Quotation } from "@/lib/api/sales/types";
@@ -62,8 +62,14 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
       if (err instanceof ApiError && err.code === "first_contact_unconfirmed") {
         // Only the contacts the server says are new, as the shipping-instruction send does.
         const named = ((err.problem.details?.contacts as { id: string; name?: string | null }[] | undefined) ?? []).filter((c) => c?.id);
-        const ids = named.length ? named : recipients.map((id): { id: string; name?: string | null } => ({ id }));
-        setConfirming(ids.map((c) => ({ id: c.id, name: c.name ?? contacts.data?.find((x) => x.id === c.id)?.name ?? null })));
+        setConfirming(named.map((c) => ({ id: c.id, name: c.name ?? contacts.data?.find((x) => x.id === c.id)?.name ?? null })));
+        return;
+      }
+      if (err instanceof MessageStillQueuedError) {
+        // The quotation is not sent but its message is: say so, with the way to call it back.
+        const item = err.outboxItemId;
+        setError(`${errorText(err.refusal)} ${t("send.stillQueued")}`);
+        toast(t("send.stillQueued"), { tone: "block", duration: 30_000, undo: () => void undo.mutateAsync(item).then(() => toast(t("send.undone"), { tone: "info" })) });
         return;
       }
       setError(errorText(err));
@@ -158,7 +164,7 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
             const email = contacts.data?.find((x) => x.id === c.id)?.email;
             return (
               <li key={c.id}>
-                {c.name ?? t("send.theBuyer")} {email && <span className="mono text-ink-4">{email}</span>}
+                {c.name ?? t("send.unnamedContact")} {email && <span className="mono text-ink-4">{email}</span>}
               </li>
             );
           })}

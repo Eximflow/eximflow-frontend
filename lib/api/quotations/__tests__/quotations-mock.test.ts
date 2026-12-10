@@ -6,6 +6,7 @@ import { MOCK_WORKSPACE, sid } from "@/lib/api/sales/fixtures/directory";
 import { resetSalesMock, salesDb } from "@/lib/api/sales/mock/db";
 import { applyDraft, requestAiDraft } from "@/lib/api/sales/ai-drafts";
 import { forgetQueuedContacts, quotationsApi } from "../mock";
+import { MessageStillQueuedError } from "../http";
 import { takeSalesOutboxItem } from "@/lib/api/sales/outbox";
 
 const Q = (n: number) => sid("q", n);
@@ -103,11 +104,15 @@ describe("quotations mock: editing and sending", () => {
     expect((await quotationsApi.get(Q(5))).status).toBe("draft");
     const sent = await quotationsApi.send(Q(5), v, { ...input, confirm_first_contact: true });
     expect(sent.quotation.status).toBe("sent");
-    // Once queued the contact is known; an undone message makes them a first contact again.
-    expect(await quotationsApi.send(Q(5), sent.quotation.version, input).catch((e: unknown) => e)).not.toMatchObject({ code: "first_contact_unconfirmed" });
+  });
+
+  it("a contact is known once a message to them was queued, and a first contact again after the undo (no reset)", async () => {
+    const input = { channel: "email" as const, contact_ids: [sid("cc", 5)], subject: "Quotation" };
+    const sent = await quotationsApi.send(Q(5), await version(Q(5)), { ...input, confirm_first_contact: true });
+    // A second quotation to the same contact is not a first contact (it is refused for its own reasons).
+    expect((await fails(quotationsApi.send(Q(7), await version(Q(7)), input))).code).not.toBe("first_contact_unconfirmed");
     forgetQueuedContacts(sent.message!.outbox_item_id!);
-    resetSalesMock();
-    expect((await fails(quotationsApi.send(Q(5), await version(Q(5)), input))).code).toBe("first_contact_unconfirmed");
+    expect((await fails(quotationsApi.send(Q(7), await version(Q(7)), input))).code).toBe("first_contact_unconfirmed");
   });
 
   it("sends a complete draft: status, document, enquiry quoted, message scheduled with undo", async () => {
@@ -329,6 +334,23 @@ describe("quotations http adapter", () => {
     expect(err).toBeInstanceOf(ApiError);
     expect((err as ApiError).code).toBe("first_contact_unconfirmed");
     expect(calls.some((u) => u.includes("/transitions"))).toBe(false);
+  });
+
+  it("http: when the call-back fails the message is still queued: the key is kept and the error says so", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        if (url.includes("/messages")) return new Response(JSON.stringify({ id: "m1", outbox_item_id: "o1" }), { status: 200, headers: { "Content-Type": "application/json" } });
+        if (url.includes("/transitions")) return new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "Finish the pricing" }), { status: 409, headers: { "Content-Type": "application/problem+json" } });
+        if (url.includes("/undo")) return new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "Too late" }), { status: 409, headers: { "Content-Type": "application/problem+json" } });
+        return new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }),
+    );
+    const calledBack = vi.fn();
+    const err = await quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] }, { idempotencyKey: "idem-1", onMessageCalledBack: calledBack }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(MessageStillQueuedError);
+    expect((err as MessageStillQueuedError).outboxItemId).toBe("o1");
+    expect(calledBack).not.toHaveBeenCalled();
   });
 
   it("http: if the transition is refused after the message was queued, the message is called back", async () => {

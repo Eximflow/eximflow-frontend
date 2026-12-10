@@ -7,6 +7,17 @@ import type { QuotationsApi } from "./api";
 const ifMatch = (version?: number) => (version === undefined ? undefined : etagFor(version));
 const path = (quotation_id: string) => ({ quotation_id });
 
+/** The quotation was refused after its message was queued, and calling the message back failed: it is still queued. */
+export class MessageStillQueuedError extends Error {
+  constructor(
+    readonly outboxItemId: string,
+    readonly refusal: unknown,
+  ) {
+    super("The quotation could not be sent and its message is still queued.");
+    this.name = "MessageStillQueuedError";
+  }
+}
+
 export const quotationsHttp: QuotationsApi = {
   list: async (query) => (await callOp("list_quotations", { query })) as QuotationPage,
   board: async (query) => (await callOp("list_quotations", { query })) as QuotationBoard,
@@ -48,7 +59,14 @@ export const quotationsHttp: QuotationsApi = {
       const quotation = await callOp("transition_quotation", { path: path(id), body: { to: "sent" }, ifMatch: etagFor(version) });
       return { quotation, message: sent };
     } catch (err) {
-      if (sent.outbox_item_id) await callOp("undo", { path: { outbox_item_id: sent.outbox_item_id } }).catch(() => undefined);
+      if (sent.outbox_item_id) {
+        try {
+          await callOp("undo", { path: { outbox_item_id: sent.outbox_item_id } });
+        } catch {
+          // The message is still live: keep the key (a retry replays it rather than sending a second message) and say so.
+          throw new MessageStillQueuedError(sent.outbox_item_id, err);
+        }
+      }
       // The idempotency key now maps to a cancelled item: a retry must not replay it.
       opts?.onMessageCalledBack?.();
       throw err;
