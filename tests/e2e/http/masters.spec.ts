@@ -200,7 +200,7 @@ test.describe("parties", () => {
       // until B presses Save; the 412 and the reload after it then see the real record.
       let pinned: { response: APIResponse; body: Buffer } | null = null;
       let pin = true;
-      await other.page.route(new RegExp(`/parties/${base.id}(\\?.*)?$`), async (route) => {
+      await other.page.route(new RegExp(`/api/v1/parties/${base.id}(\\?.*)?$`), async (route) => {
         if (route.request().method() !== "GET" || !pin) return route.continue();
         if (!pinned) {
           const res = await route.fetch();
