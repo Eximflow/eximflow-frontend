@@ -1298,6 +1298,7 @@
       "unit_price": "Einzelpreis",
       "amount": "Betrag",
       "goods": "Warenwert",
+      "discount": "Rabatt",
       "freight": "Fracht",
       "insurance": "Versicherung",
       "total": "Gesamtsumme und Währung",
@@ -1335,5 +1336,121 @@
       "footnote": "Nichts ändert sich, bis Sie speichern. Die Vorlageneinstellungen behalten den Quelltext-Editor für Wortlaut, den der Designer nicht abbilden kann."
     },
     "saveShort": "Speichern"
+  },
+  "legalisation": {
+    "title": "Legalisierung",
+    "description": "Stempel und Beglaubigungen, die das Land des Käufers verlangt, bevor es die Dokumente akzeptiert.",
+    "start": "Legalisierung starten",
+    "empty": "Noch keine Legalisierung",
+    "emptyBody": "Starten Sie einen Vorgang, wenn das Land des Käufers Dokumente mit Stempel einer Kammer, eines Ministeriums oder einer Botschaft verlangt.",
+    "jobTitle": "Legalisierung · {country}",
+    "jobTitleNone": "Legalisierung",
+    "open": "{name} öffnen",
+    "documentsCount": "{count, plural, one {# Dokument} other {# Dokumente}}",
+    "stepsProgress": "{done} von {total} Schritten erledigt",
+    "neededBy": "Benötigt bis {date}",
+    "neededIn": "{days, plural, =0 {heute} one {in # Tag} other {in # Tagen}}",
+    "overdue": "{days, plural, one {# Tag überfällig} other {# Tage überfällig}}",
+    "feesTotal": "Bezahlte Gebühren: {amount}",
+    "status": {
+      "pending": "Ausstehend",
+      "in_progress": "In Bearbeitung",
+      "done": "Erledigt",
+      "blocked": "Blockiert"
+    },
+    "stepStatus": {
+      "pending": "Ausstehend",
+      "submitted": "Eingereicht",
+      "done": "Erledigt",
+      "rejected": "Abgelehnt"
+    },
+    "kind": {
+      "chamber_of_commerce": "Handelskammer",
+      "ministry_of_foreign_affairs": "Außenministerium",
+      "embassy": "Botschaft",
+      "consulate": "Konsulat",
+      "apostille": "Apostille",
+      "notary": "Notar",
+      "other": "Sonstige"
+    },
+    "drawer": {
+      "createTitle": "Legalisierung starten",
+      "createDescription": "Wählen Sie die Dokumente. Die Schritte werden aus den Regeln des Käufers befüllt; Sie können sie ändern, bevor der erste beginnt.",
+      "close": "Schließen",
+      "cancel": "Abbrechen",
+      "create": "Starten",
+      "readOnly": "Sie können diesen Vorgang ansehen, aber nicht ändern."
+    },
+    "fields": {
+      "documents": "Zu legalisierende Dokumente",
+      "documentsEmpty": "Diese Sendung hat noch keine Dokumente. Fügen Sie sie zuerst in der Liste oben hinzu.",
+      "destination": "Bestimmungsland",
+      "destinationHint": "Leer lassen, um das Bestimmungsland der Sendung zu verwenden.",
+      "neededBy": "Benötigt bis",
+      "note": "Notiz"
+    },
+    "details": {
+      "title": "Details",
+      "save": "Details speichern",
+      "saved": "Details gespeichert."
+    },
+    "steps": {
+      "title": "Schritte",
+      "hint": "Die Schritte laufen der Reihe nach. Nur der nächste kann erfasst werden.",
+      "locked": "Die Liste kann nicht mehr geändert werden, sobald ein Schritt begonnen hat.",
+      "add": "Schritt hinzufügen",
+      "moveUp": "{name} nach oben",
+      "moveDown": "{name} nach unten",
+      "remove": "{name} entfernen",
+      "kindLabel": "Schritt {number}",
+      "save": "Schritte speichern",
+      "saved": "Schritte gespeichert.",
+      "reset": "Änderungen verwerfen",
+      "saveFirst": "Speichern Sie die Änderungen an den Schritten, bevor Sie den Fortschritt erfassen.",
+      "none": "Noch keine Schritte.",
+      "required": "Für diese Dokumente gibt es keine Regel des Käufers. Fügen Sie die Schritte selbst hinzu."
+    },
+    "step": {
+      "submit": "Als eingereicht markieren",
+      "done": "Als erledigt markieren",
+      "reject": "Ablehnen",
+      "resubmit": "Erneut einreichen",
+      "doneOn": "Erledigt am",
+      "reference": "Referenz",
+      "fee": "Gebühr",
+      "feeHint": "Optional",
+      "reason": "Warum wurde abgelehnt?",
+      "confirmDone": "Als erledigt speichern",
+      "confirmReject": "Ablehnung erfassen",
+      "cancel": "Abbrechen",
+      "submittedOn": "Eingereicht am {date}",
+      "doneOnText": "Erledigt am {date}",
+      "rejectedBecause": "Abgelehnt: {reason}",
+      "recorded": "Schritt erfasst.",
+      "next": "Weiter"
+    },
+    "validation": {
+      "pickDocuments": "Wählen Sie mindestens ein Dokument.",
+      "doneOnRequired": "Geben Sie das Datum der Erledigung ein.",
+      "doneOnFuture": "Das Datum darf nicht in der Zukunft liegen.",
+      "feeNumber": "Geben Sie die Gebühr als Zahl ein.",
+      "reasonRequired": "Geben Sie an, warum abgelehnt wurde."
+    },
+    "errors": {
+      "legalisation_document_foreign": "Eines dieser Dokumente gehört nicht zu dieser Sendung.",
+      "step_transition_invalid": "Dieser Schritt kann so nicht wechseln. Die Schritte laufen der Reihe nach: Schließen Sie zuerst den vorherigen ab.",
+      "steps_locked": "Die Schritte können nicht mehr geändert werden, sobald einer begonnen hat.",
+      "reason_required": "Geben Sie an, warum abgelehnt wurde.",
+      "conflict": "Jemand hat diesen Vorgang geändert, nachdem Sie ihn geöffnet haben. Laden Sie neu, um die Änderungen zu sehen.",
+      "reload": "Neu laden",
+      "legalisation_steps_required": "Für keines dieser Dokumente hat der Käufer eine Legalisierungsregel hinterlegt. Fügen Sie die Schritte selbst hinzu.",
+      "step_dates_invalid": "Die Daten passen nicht zum Status des Schritts, oder er wurde vor dem Einreichen abgeschlossen.",
+      "legalisation_fee": "Diese Gebühr hat mehr Nachkommastellen, als die Währung erlaubt.",
+      "fee_precision": "Diese Gebühr hat mehr Nachkommastellen, als die Währung erlaubt.",
+      "step_out_of_order": "Schließen Sie den vorherigen Schritt ab, bevor Sie diesen einreichen.",
+      "step_reopen_blocked": "Öffnen Sie zuerst die späteren Schritte wieder: Einer davon hat bereits begonnen."
+    },
+    "started": "Legalisierung gestartet.",
+    "notFound": "Dieser Legalisierungsvorgang gehört nicht mehr zur Sendung."
   }
 }
