@@ -39,6 +39,8 @@ export type IncentiveLineRate = IncentiveRatesPreview["rates"][number];
 
 export interface WriteOptions {
   idempotencyKey?: string;
+  /** Quotation send: the queued message was called back after the quotation refused to be sent (the key's stored result is now stale). */
+  onMessageCalledBack?: () => void;
 }
 
 /** What QUO-01 "Send" sends: the buyer contacts, channel, wording and the quotation PDF. */

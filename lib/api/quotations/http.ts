@@ -21,7 +21,10 @@ export const quotationsHttp: QuotationsApi = {
   // The backend refuses a first message to a contact until it is confirmed (409 first_contact_unconfirmed), and
   // there is no single send operation (the transition only marks it sent, `_send`). So the message goes first: a
   // refused message leaves the quotation as it was. If the transition is then refused, the queued message is
-  // called back (outbox undo) so nothing leaves for a quotation that isn't sent.
+  // called back (outbox undo) so nothing leaves for a quotation that isn't sent. Why not transition first: that is
+  // what left a quotation "sent" with no message when the message was refused. The cost of this order: the checks
+  // in `_send` (pricing, validity, margin floor) run after the message exists, so a refusal leaves a queued then
+  // cancelled outbox item and its approval in the audit trail; the dialog's readiness check keeps that rare.
   send: async (id, version, message, opts) => {
     if (!message) return { quotation: await callOp("transition_quotation", { path: path(id), body: { to: "sent" }, ifMatch: etagFor(version) }), message: null };
     const current = await callOp("get_quotation", { path: path(id) });
@@ -46,6 +49,8 @@ export const quotationsHttp: QuotationsApi = {
       return { quotation, message: sent };
     } catch (err) {
       if (sent.outbox_item_id) await callOp("undo", { path: { outbox_item_id: sent.outbox_item_id } }).catch(() => undefined);
+      // The idempotency key now maps to a cancelled item: a retry must not replay it.
+      opts?.onMessageCalledBack?.();
       throw err;
     }
   },

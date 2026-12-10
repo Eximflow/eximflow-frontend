@@ -29,7 +29,7 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
   const [noMessage, setNoMessage] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // First message to a contact: the person confirms, then it is sent again with `confirm_first_contact`.
-  const [confirming, setConfirming] = useState<string[] | null>(null);
+  const [confirming, setConfirming] = useState<{ id: string; name: string | null }[] | null>(null);
   const readiness = sendReadiness(q, today);
   const recipients = picked ?? (contacts.data ?? []).map((c) => c.id);
 
@@ -60,7 +60,10 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
       }
     } catch (err) {
       if (err instanceof ApiError && err.code === "first_contact_unconfirmed") {
-        setConfirming(recipients);
+        // Only the contacts the server says are new, as the shipping-instruction send does.
+        const named = ((err.problem.details?.contacts as { id: string; name?: string | null }[] | undefined) ?? []).filter((c) => c?.id);
+        const ids = named.length ? named : recipients.map((id): { id: string; name?: string | null } => ({ id }));
+        setConfirming(ids.map((c) => ({ id: c.id, name: c.name ?? contacts.data?.find((x) => x.id === c.id)?.name ?? null })));
         return;
       }
       setError(errorText(err));
@@ -151,11 +154,11 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
       >
         <p className="m-0">{t("send.firstContactBody")}</p>
         <ul className="m-0 mt-2 list-disc ps-5">
-          {(confirming ?? []).map((id) => {
-            const c = contacts.data?.find((x) => x.id === id);
+          {(confirming ?? []).map((c) => {
+            const email = contacts.data?.find((x) => x.id === c.id)?.email;
             return (
-              <li key={id}>
-                {c?.name} {c?.email && <span className="mono text-ink-4">{c.email}</span>}
+              <li key={c.id}>
+                {c.name ?? t("send.theBuyer")} {email && <span className="mono text-ink-4">{email}</span>}
               </li>
             );
           })}
