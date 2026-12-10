@@ -419,7 +419,23 @@
     "openInInbox": "Open in Inbox",
     "quotationDrafted": "Quotation {ref} drafted",
     "sourceMessage": "This enquiry came in by {source}.",
-    "terms": "Terms"
+    "terms": "Terms",
+    "owner": {
+      "label": "Owner",
+      "mine": "My enquiries",
+      "unassigned": "Unassigned",
+      "me": "Me",
+      "former": "Former member",
+      "hint": "The person who handles this enquiry. It starts with you.",
+      "changed": "Owner changed to {name}",
+      "cleared": "Owner removed. The enquiry is unassigned.",
+      "notMember": "That person isn't an active member of this workspace.",
+      "stale": "This enquiry was changed by someone else. Reload to see the latest.",
+      "reload": "Reload",
+      "emptyTitle": "No enquiries assigned to you",
+      "emptyBody": "Enquiries you own will appear here.",
+      "showAll": "Show all"
+    }
   },
   "filters": {
     "dates": "Dates",

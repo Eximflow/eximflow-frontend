@@ -419,7 +419,23 @@
     "openInInbox": "Abrir en la bandeja de entrada",
     "quotationDrafted": "Se redactó la cotización {ref}",
     "sourceMessage": "Esta consulta llegó por {source}.",
-    "terms": "Condiciones"
+    "terms": "Condiciones",
+    "owner": {
+      "label": "Responsable",
+      "mine": "Mis consultas",
+      "unassigned": "Sin asignar",
+      "me": "Yo",
+      "former": "Antiguo miembro",
+      "hint": "La persona que gestiona esta consulta. Empieza siendo usted.",
+      "changed": "Responsable cambiado a {name}",
+      "cleared": "Se quitó el responsable. La consulta está sin asignar.",
+      "notMember": "Esa persona no es un miembro activo de este espacio de trabajo.",
+      "stale": "Otra persona modificó esta consulta. Recargue para ver lo último.",
+      "reload": "Recargar",
+      "emptyTitle": "No tiene consultas asignadas",
+      "emptyBody": "Las consultas de las que sea responsable aparecerán aquí.",
+      "showAll": "Mostrar todas"
+    }
   },
   "filters": {
     "dates": "Fechas",
