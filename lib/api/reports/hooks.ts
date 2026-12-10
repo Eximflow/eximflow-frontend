@@ -419,7 +419,7 @@ export function useArchiveDashboard() {
 
 export function useRestoreDashboard() {
   const qc = useQueryClient();
-  return useMutation({ mutationFn: (id: string) => reportsApi.restoreDashboard(id), onSettled: () => qc.invalidateQueries({ queryKey: ["dashboards"] }) });
+  return useMutation({ mutationFn: (d: Pick<Dashboard, "id" | "version">) => reportsApi.restoreDashboard(d.id, etagFor(d.version)), onSettled: () => qc.invalidateQueries({ queryKey: ["dashboards"] }) });
 }
 
 /**
