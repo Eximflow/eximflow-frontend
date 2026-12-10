@@ -100,7 +100,6 @@
     "dropPdf": "Akkreditiv-PDF hier ablegen",
     "dropPdfHint": "Der Text wird in das Feld gesetzt, damit Sie ihn prüfen können.",
     "reading": "Wird gelesen…",
-    "readDone": "Mit {pct} % Sicherheit gelesen. Prüfen Sie die markierten Felder vor dem Speichern.",
     "savedHint": "Gespeichert.",
     "pastePlaceholder": ":20:AKKREDITIV-NR.\n:31D:261231ORT\n:32B:USD100000,00\n:46A:+UNTERZEICHNETE HANDELSRECHNUNG…"
   },
