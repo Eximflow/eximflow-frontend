@@ -1,37 +1,34 @@
-import type { Schema } from "@/lib/api/core/typed";
-import type { Permission, Role } from "./logic";
-
-export type RoleInfo = Schema<"RoleRead">;
-
-/** Fields a custom role can hide (ADR 0025 cost visibility, extended in P1). */
-export type HiddenField = "costs" | "margins" | "supplier_identity" | "bank_details";
+import type { QueryOf, Schema } from "@/lib/api/core/typed";
 
 /**
- * A custom role (SET-07, P1). Not in openapi.json yet (API_PLAN §2: `POST /roles`, `PATCH/DELETE /roles/{id}`),
- * so this shape is ours until the backend publishes it.
+ * A role from `GET /roles` (`list_roles`): a fixed role (`kind` fixed, `role` set) or a custom role (`kind`
+ * custom, `id` and `version` set; ADR 0145). `label` is the name to show for either.
  */
-export interface CustomRole {
-  id: string;
-  label: string;
-  description: string;
-  /** The fixed role it starts from; members holding it act as this role on the server until P1 ships. */
-  based_on: Exclude<Role, "owner">;
-  permissions: Permission[];
-  hidden_fields: HiddenField[];
-  member_count: number;
-  archived_at: string | null;
-  created_at: string;
-  updated_at: string;
-  version: number;
-}
+export type RoleInfo = Schema<"RoleRead">;
 
-export type CustomRoleInput = Pick<CustomRole, "label" | "description" | "based_on" | "permissions" | "hidden_fields">;
+/** A custom role: editable, versioned (If-Match), archived instead of deleted. */
+export type CustomRole = RoleInfo & { kind: "custom"; id: string; version: number };
+
+/** A hidden-field rule: a field class everywhere (`resource` null) or on one resource. */
+export type HiddenField = Schema<"HiddenFieldRead">;
+export type FieldClass = Schema<"FieldClass">;
+export type SensitiveResource = Schema<"SensitiveResource">;
+
+export type CustomRoleCreate = Schema<"CustomRoleCreate">;
+export type CustomRoleUpdate = Schema<"CustomRoleUpdate">;
+
+/** What the role editor may offer (`GET /permissions`): permissions (owner-only ones not assignable), field classes and resources. */
+export type AccessCatalogue = Schema<"AccessCatalogueRead">;
+
+export type RoleListQuery = QueryOf<"/roles">;
 
 export interface RolesApi {
-  /** The fixed roles with their permissions and member counts (`GET /roles`). */
-  list(): Promise<RoleInfo[]>;
-  customRoles(): Promise<CustomRole[]>;
-  createCustomRole(body: CustomRoleInput): Promise<CustomRole>;
-  updateCustomRole(id: string, body: Partial<CustomRoleInput>, ifMatch: string): Promise<CustomRole>;
-  archiveCustomRole(id: string, ifMatch: string): Promise<void>;
+  /** Fixed and custom roles with permissions and member counts (`list_roles`). */
+  list(query?: RoleListQuery): Promise<RoleInfo[]>;
+  get(id: string): Promise<RoleInfo>;
+  catalogue(): Promise<AccessCatalogue>;
+  createCustomRole(body: CustomRoleCreate): Promise<RoleInfo>;
+  updateCustomRole(id: string, body: CustomRoleUpdate, ifMatch: string): Promise<RoleInfo>;
+  /** 409 `has_dependents` while members (or webhook subscriptions) still hold the role. */
+  archiveCustomRole(id: string): Promise<RoleInfo>;
 }

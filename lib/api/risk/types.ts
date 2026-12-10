@@ -2,11 +2,9 @@
  * Risk domain types (Group R): sanctions / denied-party screening (SCR-01) and insurance policies with
  * per-shipment declarations (INS-01).
  *
- * None of these endpoints is in openapi.json yet, so the types are written by hand from the backend's design:
- * - screening: branch `feat/screening`, `app/core/screening_constants.py`, plan G1-screening (ADRs 0234, 0235);
- * - insurance: API_PLAN §15 (`/insurance-policies` CRUD, `/insurance-declarations` CRUD).
- * Generated types are reused wherever one exists (MoneyRead, TransportMode, PartyRole). Replace the hand-written
- * ones with `Schema<"…">` after `pnpm api:types` once the backend publishes them.
+ * Screening uses the generated types (openapi.json; ADRs 0234, 0235). Insurance (API_PLAN §15) is not in
+ * openapi.json yet, so its types are written by hand from the backend's design; generated types are reused
+ * wherever one exists (MoneyRead, TransportMode, PartyRole).
  */
 import type { Schema } from "@/lib/api/core/typed";
 
@@ -33,127 +31,49 @@ export interface WriteOpts {
 /* ================================================================== */
 /* screening (ADR 0234 lists and matching, ADR 0235 screenings/holds)  */
 /* ================================================================== */
+/* The backend's own shapes (openapi.json): list_screening_lists, list_screenings, get_screening,              */
+/* list_party_screenings, screen_party, decide_screening_match.                                                */
 
 /** The official lists screened against (GLOBAL_PLAN §5.5). `fake` exists only outside production. */
-export type ScreeningListCode = "us_csl" | "uk_sl" | "un_sc" | "eu_fsf" | "ca_sema" | "au_dfat" | "ch_seco" | "fake";
-export type ListEntityType = "individual" | "entity" | "vessel" | "aircraft" | "unknown";
-export type ListNameKind = "primary" | "alias" | "former" | "original_script";
+export type ScreeningListCode = Schema<"ScreeningListCode">;
+export type ListEntityType = Schema<"ListEntityType">;
+export type ListNameKind = Schema<"ListNameKind">;
+export type ListVersionStatus = Schema<"ListVersionStatus">;
+/** How the matcher weighs an alias (the demo matcher's listed names; not part of the API). */
 export type AliasStrength = "strong" | "weak";
-export type ScreeningTrigger = "party_created" | "party_changed" | "party_restored" | "list_update" | "manual" | "order_confirmation" | "document_finalization";
-export type ScreeningStatus = "clear" | "potential_match";
-export type MatchType = "exact" | "strong" | "possible";
-export type MatchStatus = "pending" | "cleared" | "confirmed";
-export type MatchDecision = "cleared" | "confirmed";
+export type ScreeningTrigger = Schema<"ScreeningTrigger">;
+export type ScreeningStatus = Schema<"ScreeningStatus">;
+export type MatchType = Schema<"app__core__screening_constants__MatchType">;
+/** pending · cleared · confirmed · authorised · superseded (a newer screening replaced it). */
+export type MatchStatus = Schema<"app__core__screening_constants__MatchStatus">;
+/** cleared (screening:decide) · confirmed (screening:decide) · authorised (screening:authorise + reference). */
+export type MatchDecision = Schema<"MatchDecision">;
 
-/** MOCK: GET /screening-lists — a list and its current version. */
-export interface ScreeningList {
-  code: ScreeningListCode;
-  name: string;
-  publisher: string;
-  source_url: string;
-  licence: string;
-  licence_verified: boolean;
-  current_version: {
-    id: string;
-    /** Publisher's version or the content hash's short form. */
-    label: string;
-    published_at: string | null;
-    fetched_at: string;
-    entry_count: number;
-  } | null;
-}
+/** GET /screening-lists: one list, whether it is on, and the version screened against. */
+export type ScreeningList = Schema<"ScreeningListRead">;
+export type ListVersion = Schema<"ListVersionRead">;
+/** GET /screening-lists: the lists and a `notice` (e.g. lists off by default for licence reasons). */
+export type ScreeningLists = Schema<"ScreeningListsRead">;
+/** A list and the version one screening used. */
+export type ScreenedList = Schema<"ScreenedList">;
 
-/** The record a screening ran for, beyond the party itself (order confirmation, document finalisation). */
-export interface ScreeningContext {
-  subject_type: "sales_order" | "shipment" | "document";
-  subject_id: string;
-  ref: string;
-}
+/** GET /screenings: one run for one party. The party's name is `screened_names[0]` (the API returns no party name). */
+export type Screening = Schema<"ScreeningRead">;
+/** GET /screenings/{screening_id}, POST /parties/{party_id}/screenings: with its matches. */
+export type ScreeningDetail = Schema<"ScreeningDetail">;
+/** One potential hit inside a screening. Versioned: deciding sends If-Match. `carried_from_id`: decision carried from an earlier run. */
+export type ScreeningMatch = Schema<"ScreeningMatchRead">;
+/** Body of POST /screening-matches/{id}/decide. Reason ≥ 10 characters; `authorised` needs `authorisation_reference`. */
+export type MatchDecide = Schema<"MatchDecisionRequest">;
 
-/** MOCK: GET /screenings — one run for one party. */
-export interface Screening {
-  id: string;
-  party_id: string;
-  party_name: string;
-  party_country: string;
-  /** Names that were screened: legal name, display name, former names. */
-  names_screened: string[];
-  lists: { code: ScreeningListCode; version_label: string }[];
-  trigger: ScreeningTrigger;
-  context: ScreeningContext | null;
-  status: ScreeningStatus;
-  match_count: number;
-  /** Matches nobody has decided yet: while > 0 the party's orders and documents are held (409 screening_unresolved). */
-  pending_count: number;
-  screened_at: string;
-  /** Null when the system screened (create/change hook, list update). */
-  screened_by: string | null;
-  screened_by_name: string | null;
-}
-
-export interface ListEntry {
-  entry_id: string;
-  list_code: ScreeningListCode;
-  list_version_label: string;
-  primary_name: string;
-  /** The listed name that matched (may be an alias or the original script). */
-  matched_name: string;
-  name_kind: ListNameKind;
-  alias_strength: AliasStrength;
-  entity_type: ListEntityType;
-  programmes: string[];
-  countries: string[];
-  listed_on: string | null;
-  remarks: string | null;
-  source_url: string | null;
-}
-
-/** MOCK: one potential hit inside a screening. Versioned: deciding sends If-Match. */
-export interface ScreeningMatch {
-  id: string;
-  screening_id: string;
-  party_id: string;
-  /** The party name that was compared. */
-  name_screened: string;
-  entry: ListEntry;
-  /** 0..1 as a decimal string ("0.94"); exact = "1.00". */
-  score: string;
-  match_type: MatchType;
-  status: MatchStatus;
-  decided_by: string | null;
-  decided_by_name: string | null;
-  decided_at: string | null;
-  reason: string | null;
-  version: number;
-}
-
-/** MOCK: GET /screenings/{screening_id}. */
-export interface ScreeningDetail extends Screening {
-  matches: ScreeningMatch[];
-}
-
+/** list_screenings query. */
 export interface ScreeningFilters {
-  q?: string;
-  status?: ScreeningStatus;
   party_id?: string;
-  trigger?: ScreeningTrigger;
-  list?: ScreeningListCode;
-  /** Only screenings with undecided matches (the "Needs a decision" view). */
-  has_pending?: boolean;
-  /** ISO date bounds on screened_at. */
-  from?: string;
-  to?: string;
-}
-
-/** MOCK: body of POST /parties/{party_id}/screenings (screen now, by hand). */
-export interface ScreeningRun {
-  context?: ScreeningContext | null;
-}
-
-/** MOCK: body of POST /screening-matches/{match_id}/decide. Reason ≥ 10 characters (DECISION_REASON_MIN). */
-export interface MatchDecide {
-  decision: MatchDecision;
-  reason: string;
+  status?: ScreeningStatus;
+  /** Only runs with a match that holds (pending, or confirmed without an authorisation). */
+  unresolved?: boolean;
+  /** Only each party's newest run. */
+  latest_only?: boolean;
 }
 
 /* ================================================================== */
