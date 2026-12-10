@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Tone } from "@/lib/api/core/types";
 import { addDays, addMonths, dayKey, daysOf, formatDay, monthGrid, monthStart, weekStart } from "@/lib/dates";
 import { formatTime, weekdayNames } from "@/lib/format";
@@ -56,7 +56,7 @@ function EventChip({ e, compact }: { e: CalendarEvent; compact?: boolean }) {
 }
 
 /** Week / month calendar shared by every list page. Days are in the tenant's time zone. */
-export function Calendar({ label, events, now, caption, defaultMode = "week" }: { label: string; events: CalendarEvent[]; now: number; caption?: string; defaultMode?: "week" | "month" }) {
+export function Calendar({ label, events, now, caption, defaultMode = "week", onRangeChange }: { label: string; events: CalendarEvent[]; now: number; caption?: string; defaultMode?: "week" | "month"; onRangeChange?: (range: { from: string; to: string }) => void }) {
   const t = usePatternsT();
   const DOW = weekdayNames("short");
   const today = dayKey(now);
@@ -77,6 +77,10 @@ export function Calendar({ label, events, now, caption, defaultMode = "week" }: 
   const week = weekStart(anchor);
   const days = mode === "week" ? daysOf(week, 7) : monthGrid(anchor);
   const month = anchor.slice(0, 7);
+  // Tell the page which days are on screen (the month's first to last day, or the week's) so it can fetch just those.
+  const from = mode === "week" ? week : monthStart(anchor);
+  const to = mode === "week" ? addDays(week, 6) : addDays(addMonths(monthStart(anchor), 1), -1);
+  useEffect(() => onRangeChange?.({ from, to }), [onRangeChange, from, to]);
   const title =
     mode === "week" ? `${formatDay(week)} – ${formatDay(addDays(week, 6), { day: "numeric", month: "short", year: "numeric" })}` : formatDay(monthStart(anchor), { month: "long", year: "numeric" });
   const go = (d: number) => setAnchor((a) => (mode === "week" ? addDays(weekStart(a), d * 7) : addMonths(a, d)));
