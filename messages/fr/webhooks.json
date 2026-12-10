@@ -1,0 +1,160 @@
+{
+  "intro": "Les webhooks envoient des événements à vos propres systèmes dès qu'ils se produisent. Chaque abonnement agit sous un rôle et ses charges ne contiennent que ce que ce rôle peut lire.",
+  "create": "Ajouter un webhook",
+  "showArchived": "Afficher les archivés",
+  "tableLabel": "Webhooks",
+  "col": {
+    "url": "Endpoint",
+    "events": "Événements",
+    "actsAs": "Agit en tant que",
+    "status": "Statut",
+    "lastSuccess": "Dernier succès",
+    "lastFailure": "Dernier échec"
+  },
+  "values": {
+    "never": "Jamais",
+    "eventCount": "{count, plural, one {# événement} other {# événements}}",
+    "noDescription": "Aucune description",
+    "roleUnknown": "Non précisé",
+    "failingSince": "depuis le {date}"
+  },
+  "state": {
+    "active": "Actif",
+    "failing": "Désactivé — en échec",
+    "disabled": "Désactivé",
+    "archived": "Archivé"
+  },
+  "empty": {
+    "title": "Aucun webhook pour l'instant",
+    "body": "Ajoutez un webhook pour envoyer les événements d'expéditions, de documents et de paiements à votre ERP ou à d'autres systèmes."
+  },
+  "actions": {
+    "details": "Détails",
+    "edit": "Modifier",
+    "enable": "Activer",
+    "disable": "Désactiver",
+    "rotate": "Renouveler le secret",
+    "test": "Envoyer un événement de test",
+    "archive": "Archiver"
+  },
+  "toast": {
+    "enabled": "Webhook activé",
+    "disabled": "Webhook désactivé",
+    "testQueued": "Événement de test en file d'attente",
+    "redelivered": "Renvoi en file d'attente",
+    "archived": "Webhook archivé",
+    "saved": "Webhook mis à jour",
+    "copied": "Secret copié"
+  },
+  "form": {
+    "createTitle": "Ajouter un webhook",
+    "createBody": "Le secret de signature n'est affiché qu'une fois, juste après l'ajout du webhook.",
+    "editTitle": "Modifier le webhook",
+    "url": "URL de l'endpoint",
+    "urlPlaceholder": "https://hooks.example.com/eximflow",
+    "urlHelp": "Une adresse https:// sur l'internet public.",
+    "urlRequired": "Saisissez l'URL de l'endpoint.",
+    "urlHttps": "Utilisez une adresse https://.",
+    "urlCredentials": "Ne mettez ni nom d'utilisateur ni mot de passe dans l'adresse.",
+    "urlTooLong": "Utilisez au plus {max} caractères.",
+    "description": "Description",
+    "descriptionPlaceholder": "Synchronisation des expéditions avec l'ERP",
+    "role": "Agit en tant que",
+    "roleHelp": "Les charges ne contiennent que ce que ce rôle peut lire. Il ne peut pas voir plus que vous.",
+    "customRoles": "Rôles personnalisés",
+    "fixedRoles": "Rôles",
+    "events": "Événements",
+    "eventsHelp": "Les événements que ce rôle ne peut pas lire sont indisponibles.",
+    "eventsRequired": "Choisissez au moins un événement.",
+    "eventNeeds": "Nécessite « {permission} »",
+    "sample": "Exemple de charge pour {event}",
+    "sampleShort": "Exemple de charge",
+    "eventsLoading": "Chargement des événements…",
+    "cancel": "Annuler",
+    "submitCreate": "Ajouter un webhook",
+    "save": "Enregistrer",
+    "conflict": "Quelqu'un a modifié ce webhook ; rechargez.",
+    "reload": "Recharger"
+  },
+  "secret": {
+    "createdTitle": "Copiez votre secret de signature",
+    "rotatedTitle": "Copiez le nouveau secret de signature",
+    "warning": "Copiez-le maintenant, il ne sera plus affiché.",
+    "label": "Secret de signature",
+    "copy": "Copier",
+    "copyFailed": "Copie impossible. Sélectionnez le secret et copiez-le à la main.",
+    "oldValidUntil": "L'ancien secret est valable jusqu'au {date}",
+    "done": "Terminé"
+  },
+  "rotate": {
+    "title": "Renouveler le secret de signature ?",
+    "body": "Un nouveau secret signe chaque livraison. L'ancien signe aussi pendant le chevauchement pour que votre endpoint bascule sans rejeter de livraisons.",
+    "overlap": "Chevauchement en heures",
+    "overlapHelp": "De 0 à {max} heures. 0 arrête l'ancien secret immédiatement.",
+    "confirm": "Renouveler le secret"
+  },
+  "archive": {
+    "title": "Archiver ce webhook ?",
+    "body": "Il s'arrête définitivement et les livraisons en attente sont annulées. Le journal des livraisons est conservé.",
+    "confirm": "Archiver le webhook"
+  },
+  "detail": {
+    "facts": "Détails du webhook",
+    "description": "Description",
+    "secret": "Secret de signature",
+    "oldSecretUntil": "Ancien secret valable jusqu'au {date}",
+    "failingSince": "Désactivé — en échec depuis le {date}",
+    "failures": "Échecs consécutifs",
+    "created": "Ajouté",
+    "eventsTitle": "Événements",
+    "deliveries": "Livraisons",
+    "deliveriesLabel": "Livraisons",
+    "statusFilter": "Statut",
+    "allStatuses": "Tous les statuts",
+    "deliveriesEmpty": "Aucune livraison pour l'instant.",
+    "loadMore": "Charger plus",
+    "col": {
+      "time": "Heure",
+      "event": "Événement",
+      "status": "Statut",
+      "attempts": "Tentatives",
+      "response": "Dernière réponse"
+    },
+    "attemptsCount": "{count, plural, one {# tentative} other {# tentatives}}",
+    "nextRetry": "Prochaine tentative {date}",
+    "open": "Ouvrir la livraison {event}"
+  },
+  "delivery": {
+    "back": "Retour aux livraisons",
+    "title": "Livraison",
+    "payload": "Charge",
+    "attempts": "Tentatives",
+    "attemptsEmpty": "Pas encore tentée.",
+    "redeliver": "Renvoyer",
+    "redeliverHelp": "Renvoie le même événement comme une nouvelle livraison.",
+    "redeliveryOf": "Renvoi d'une livraison antérieure",
+    "deliveredAt": "Livrée le {date}",
+    "col": {
+      "no": "#",
+      "time": "Heure",
+      "result": "Résultat",
+      "duration": "Durée",
+      "response": "Réponse"
+    },
+    "ok": "Réussie",
+    "failed": "Échouée",
+    "durationMs": "{ms} ms"
+  },
+  "status": {
+    "pending": "En attente",
+    "retrying": "Nouvelle tentative",
+    "succeeded": "Réussie",
+    "failed": "Échouée",
+    "cancelled": "Annulée"
+  },
+  "source": {
+    "event": "Événement",
+    "test": "Test",
+    "redelivery": "Renvoi"
+  }
+}
