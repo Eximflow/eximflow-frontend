@@ -63,7 +63,8 @@ test("AC1: the owner edits the company's trade name and the letterhead lines, an
   await drawer.getByRole("textbox", { name: /Trade name/ }).fill(trade);
   await drawer.getByRole("button", { name: /Save/ }).click();
   await expect(page.getByText(trade).first()).toBeVisible();
-  expect(((await owner().get("/workspace")) as { trade_name: string | null }).trade_name).toBe(trade);
+  // The screen updates before the server answers: wait for what the backend stored.
+  await expect.poll(async () => ((await owner().get("/workspace")) as { trade_name: string | null }).trade_name).toBe(trade);
 
   // Letterhead lines live on a document template: arrange one of our own (a variant nobody else uses) so the shared
   // templates stay as they are.
