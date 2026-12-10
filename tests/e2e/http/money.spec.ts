@@ -247,9 +247,8 @@ test("AC1 · the invoice's PDF is ready to save", async ({ page }) => {
   await signIn(page, { workspace: "meridian", person: "finance" });
   await page.goto(`/payments/invoices/${invoiceA.id}`);
   await expect(page.getByText(invoiceA.ref!).first()).toBeVisible();
-  await page.getByRole("link", { name: "Print" }).first().click().catch(async () => {
-    await headerAction(page, "Print");
-  });
+  await page.getByRole("button", { name: "More actions" }).first().click();
+  await page.getByRole("menuitem", { name: "Print" }).click();
   await expect(page).toHaveURL(new RegExp(`/print/commercial-invoice/${invoiceA.id}`));
   await expect(page.locator('[data-testid="print-stack"] article.pr-sheet').first()).toBeVisible();
   await page.getByRole("button", { name: /Print or save PDF/ }).first().click();
