@@ -1070,5 +1070,9 @@
       "save": "Guardar decisión",
       "saved": "Decisión guardada para la línea {n}"
     }
+  },
+  "poDraft": {
+    "button": "Redactar con IA",
+    "suggested": "Sugerido por IA: número y fecha del pedido del comprador. Revíselos y adjúntelos."
   }
 }

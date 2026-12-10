@@ -719,5 +719,9 @@
     "available": "Disponible",
     "on_hold": "En suspens",
     "reversed": "Annulé"
+  },
+  "draftAi": {
+    "button": "Préremplir avec l’IA",
+    "suggested": "Suggéré par l’IA : {fields}. Vérifiez avant d’enregistrer."
   }
 }

@@ -1070,5 +1070,9 @@
       "save": "Save decision",
       "saved": "Decision saved for line {n}"
     }
+  },
+  "poDraft": {
+    "button": "Draft with AI",
+    "suggested": "Suggested by AI: buyer PO number and date. Review them, then attach."
   }
 }

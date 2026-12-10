@@ -1070,5 +1070,9 @@
       "save": "Entscheidung speichern",
       "saved": "Entscheidung für Position {n} gespeichert"
     }
+  },
+  "poDraft": {
+    "button": "Mit KI entwerfen",
+    "suggested": "Von KI vorgeschlagen: Bestellnummer und Datum des Käufers. Prüfen, dann anhängen."
   }
 }

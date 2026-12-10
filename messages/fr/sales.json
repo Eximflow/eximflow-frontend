@@ -1070,5 +1070,9 @@
       "save": "Enregistrer la décision",
       "saved": "Décision enregistrée pour la ligne {n}"
     }
+  },
+  "poDraft": {
+    "button": "Préremplir avec l’IA",
+    "suggested": "Suggéré par l’IA : numéro et date du bon de commande de l’acheteur. Vérifiez, puis joignez-le."
   }
 }
