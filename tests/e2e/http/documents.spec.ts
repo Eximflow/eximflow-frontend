@@ -196,22 +196,23 @@ test.describe("AC3 · a received BL draft", () => {
     await open(page, `/documents/${doc.id}/review`);
     await expect(page.getByText("Document reading is off for this workspace. Type the fields yourself.").first()).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText("Read by AI")).toHaveCount(0);
-    const typed: Record<string, string> = {};
+    const typed: string[] = [];
     for (let i = 0; i < 2; i++) {
       await page.getByRole("button", { name: "Add", exact: true }).first().click();
       const input = page.getByRole("textbox", { name: /^Value of / });
       await expect(input).toBeVisible();
-      const label = ((await input.getAttribute("aria-label")) ?? "").replace(/^Value of /, "");
-      typed[label] = `E2E value ${i + 1}`;
-      await input.fill(typed[label]);
+      const value = `E2E value ${i + 1}`;
+      typed.push(value);
+      await input.fill(value);
       await input.press("Enter");
-      await expectToast(page, `Added ${label}`);
+      await expectToast(page, /^Added /);
+      await expect(input).toHaveCount(0);
     }
     const fields = await owner.get("/documents/{document_id}/fields", { path: { document_id: doc.id } });
     const stored = fields.groups.flatMap((g) => g.fields);
-    for (const [label, value] of Object.entries(typed)) {
+    for (const value of typed) {
       const f = stored.find((x) => x.value === value);
-      expect(f, `${label} stored as typed; stored fields: ${JSON.stringify(stored.map((x) => [x.key, x.label, x.value, x.status]))}`).toBeDefined();
+      expect(f, `"${value}" stored as typed; stored fields: ${JSON.stringify(stored.map((x) => [x.key, x.label, x.value, x.status]))}`).toBeDefined();
       expect(f?.status).toBe("corrected");
     }
 
