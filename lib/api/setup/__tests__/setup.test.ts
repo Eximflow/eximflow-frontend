@@ -18,7 +18,6 @@ const OWNED_ELSEWHERE: readonly OperationId[] = [
   "report_tally_job",
 ];
 
-const LOCATIONS = "kushalninjatech/eximflow-frontend#17";
 const SECURITY = "kushalninjatech/eximflow-frontend#24";
 const DRIVES = "kushalninjatech/eximflow-frontend#151";
 const RESIDENCY = "kushalninjatech/eximflow-frontend#36";
@@ -30,12 +29,6 @@ const UNTRACKED = "UNTRACKED";
  * strict xfail: the test fails when one of these gets a mock, so the ticket that adds it removes its entries.
  */
 const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
-  // SET-05 branches and locations
-  list_locations: LOCATIONS,
-  get_location: LOCATIONS,
-  create_location: LOCATIONS,
-  update_location: LOCATIONS,
-  delete_location: LOCATIONS,
   // SET-15 workspace sign-in policy
   get_workspace_security: SECURITY,
   update_workspace_security: SECURITY,

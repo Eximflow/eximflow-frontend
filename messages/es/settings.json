@@ -1091,50 +1091,81 @@
     }
   },
   "locations": {
-    "intro": "Dónde trabajas y desde dónde envías. Cada sede puede tener su propio identificador fiscal (un GSTIN por estado en India, un número de IVA para un almacén en la UE); el domicilio social se imprime en los documentos.",
+    "intro": "Dónde trabajas y desde dónde envías: oficinas, sucursales, plantas y almacenes de cada entidad legal. Los registros fiscales se ven en cada sede y se gestionan en Registros.",
     "readOnly": "Los propietarios y administradores gestionan las sedes.",
     "add": "Añadir sede",
     "addConfirm": "Añadir sede",
     "editTitle": "Editar {name}",
     "actionsFor": "Acciones de {name}",
-    "registeredOffice": "Domicilio social",
-    "makeRegistered": "Hacer domicilio social",
-    "nowRegistered": "{name} es ahora el domicilio social",
-    "shipsFrom": "Envía desde",
     "kinds": {
-      "office": "Oficina",
-      "factory": "Fábrica",
+      "head_office": "Sede central",
+      "branch": "Sucursal",
+      "plant": "Planta",
       "warehouse": "Almacén",
-      "branch": "Sucursal"
+      "other": "Otra"
     },
     "sections": {
-      "tax": "Registro fiscal de esta sede"
+      "address": "Dirección",
+      "contact": "Contacto"
     },
     "fields": {
       "name": "Nombre de la sede",
       "kind": "Tipo",
       "country": "País",
-      "port": "Puerto habitual",
-      "taxIdType": "Tipo de identificador",
-      "taxId": "Número",
-      "registered": "Este es el domicilio social"
+      "code": "Código",
+      "entity": "Entidad legal",
+      "timezone": "Zona horaria",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "notes": "Notas"
     },
     "placeholders": {
       "name": "Fábrica de Ankleshwar"
     },
     "help": {
-      "port": "Los embarques desde esta sede usan por defecto este puerto o ICD.",
-      "taxId": "Se comprueba con el paquete de país; en India, el estado del GSTIN debe coincidir con la sede.",
-      "registered": "Solo una sede puede ser el domicilio social."
+      "code": "Un código corto, único dentro de la entidad legal."
     },
     "archiveTitle": "¿Archivar {name}?",
     "archiveConfirm": "Archivar sede",
     "archiveBody": "No se ofrecerá en embarques nuevos.",
-    "inUse": "Hay trabajo abierto que todavía usa esta sede:",
     "empty": {
       "title": "Aún no hay sedes",
       "body": "Añade tus oficinas, fábricas y almacenes para que los embarques y documentos tomen la dirección y el identificador fiscal correctos."
-    }
+    },
+    "filters": {
+      "label": "Filtrar sedes",
+      "search": "Buscar por nombre, código o ciudad",
+      "kind": "Tipo",
+      "allKinds": "Todos los tipos",
+      "country": "País",
+      "allCountries": "Todos los países",
+      "entity": "Entidad legal",
+      "allEntities": "Todas las entidades",
+      "showArchived": "Mostrar archivadas",
+      "clear": "Quitar filtros"
+    },
+    "view": "Ver detalles",
+    "archivedBadge": "Archivada",
+    "loadMore": "Mostrar más",
+    "noMatch": {
+      "title": "Ninguna sede coincide",
+      "body": "Prueba otra búsqueda o quita los filtros."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Editar sede",
+      "registrations": "Registros",
+      "noRegistrations": "Esta sede aún no tiene registros.",
+      "manageRegistrations": "Gestionar registros",
+      "validTo": "hasta {date}",
+      "status": {
+        "active": "Activo",
+        "expiring": "Vence pronto",
+        "expired": "Vencido",
+        "not_yet_valid": "Aún no válido"
+      }
+    },
+    "inUse": "Hay trabajo abierto o registros que todavía usan esta sede:"
   },
   "audit": {
     "subjects": {
@@ -1739,8 +1770,12 @@
       "lowers": "Los números del {from} al {to} pueden estar ya en uso. Bajar el contador puede crear referencias duplicadas."
     },
     "locations": {
-      "gstin_state": "Este GSTIN está registrado en {state}, pero la sede está en {region}.",
-      "name": "Ponle nombre a la sede."
+      "name": "Ponle nombre a la sede.",
+      "code": "Ponle un código corto a la sede.",
+      "kind": "Elige qué tipo de sede es.",
+      "phone": "Usa el formato internacional, como +912255500100.",
+      "email": "Introduce un correo electrónico válido.",
+      "timezone": "Elige una zona horaria."
     },
     "users": {
       "make_owner": "Solo un propietario puede nombrar propietario a alguien.",
