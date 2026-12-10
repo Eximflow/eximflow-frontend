@@ -987,5 +987,70 @@
     "on_hold": "En suspens",
     "closed": "Clôturée",
     "cancelled": "Annulée"
+  },
+  "exportControl": {
+    "title": "Contrôle des exportations",
+    "subtitle": "Les produits contrôlés ou pas encore classés de cette commande exigent une décision avant de pouvoir la confirmer.",
+    "line": "Ligne {n}",
+    "regimeUnknown": "Liste de contrôle",
+    "status": {
+      "ok": "Validé",
+      "needs_classification": "Classement requis",
+      "needs_decision": "Décision requise",
+      "licence_insufficient": "Licence insuffisante",
+      "catch_all_flagged": "Signalé pour examen",
+      "unknown": "À traiter"
+    },
+    "actions": {
+      "classify": "Classer",
+      "decide": "Décider",
+      "change": "Modifier"
+    },
+    "blockedTitle": "Le contrôle des exportations a bloqué la confirmation",
+    "blockedBody": "Ces lignes doivent encore être traitées :",
+    "blockedLine": "Ligne {n} · {regime} · {status}",
+    "blockedGeneric": "Certaines lignes attendent encore une décision de contrôle des exportations. Réglez chaque ligne ci-dessous, puis confirmez à nouveau.",
+    "noDecideAccess": "Votre rôle peut consulter le contrôle des exportations mais pas décider.",
+    "loadError": "Le contrôle des exportations n'a pas pu être chargé.",
+    "decision": {
+      "licence": "Licence {number}",
+      "noLicence": "Aucune licence nécessaire : {reason}",
+      "catchAll": "Clause attrape-tout renseignée",
+      "overridden": "Approuvé par un approbateur"
+    },
+    "dialog": {
+      "title": "Contrôle des exportations · ligne {n}",
+      "subtitle": "{regime} · {code}",
+      "notListed": "Hors liste",
+      "needLicence": "Faut-il une licence ?",
+      "licenceNo": "Aucune licence nécessaire",
+      "licenceYes": "Licence requise",
+      "reason": "Pourquoi aucune licence n'est nécessaire",
+      "reasonOptional": "Note (facultatif)",
+      "pickLicence": "Licence qui couvre cette ligne",
+      "noLicences": "Aucune licence n'est encore enregistrée pour {regime}. Ajoutez-en une dans Conformité, puis revenez.",
+      "balance": "Solde {amount}",
+      "balanceNone": "Sans plafond",
+      "validTo": "valide jusqu'au {date}",
+      "why": {
+        "expired": "Expirée",
+        "not_valid": "Pas encore valide",
+        "exhausted": "Plus de solde",
+        "country": "Ne couvre pas {country}",
+        "regime": "Autre liste de contrôle"
+      },
+      "catchAllIntro": "Ce produit ne figure pas sur la liste de contrôle. Répondez aux questions attrape-tout pour l'acheteur en {country}.",
+      "countryUnknown": "le pays de l'acheteur",
+      "questions": {
+        "military_end_use": "Est-ce pour un usage final militaire ?",
+        "wmd_concern": "Y a-t-il un risque lié aux armes de destruction massive ?",
+        "sanctioned_end_user": "L'utilisateur final est-il sous sanctions ?"
+      },
+      "overrideReason": "Pourquoi cela peut continuer",
+      "needsApprover": "Un « oui » nécessite quelqu'un qui peut approuver les décisions. Demandez à un approbateur de répondre pour cette ligne.",
+      "overrideNote": "Un « oui » est enregistré comme dérogation d'un approbateur.",
+      "save": "Enregistrer la décision",
+      "saved": "Décision enregistrée pour la ligne {n}"
+    }
   }
 }

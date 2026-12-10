@@ -987,5 +987,70 @@
     "on_hold": "Gesperrt",
     "closed": "Abgeschlossen",
     "cancelled": "Storniert"
+  },
+  "exportControl": {
+    "title": "Exportkontrolle",
+    "subtitle": "Kontrollierte oder noch nicht klassifizierte Produkte in diesem Auftrag brauchen eine Entscheidung, bevor er bestätigt werden kann.",
+    "line": "Position {n}",
+    "regimeUnknown": "Kontrollliste",
+    "status": {
+      "ok": "Freigegeben",
+      "needs_classification": "Klassifizierung nötig",
+      "needs_decision": "Entscheidung nötig",
+      "licence_insufficient": "Genehmigung reicht nicht",
+      "catch_all_flagged": "Zur Prüfung markiert",
+      "unknown": "Braucht Aufmerksamkeit"
+    },
+    "actions": {
+      "classify": "Klassifizieren",
+      "decide": "Entscheiden",
+      "change": "Ändern"
+    },
+    "blockedTitle": "Die Bestätigung wurde von der Exportkontrolle gestoppt",
+    "blockedBody": "Diese Positionen brauchen noch Aufmerksamkeit:",
+    "blockedLine": "Position {n} · {regime} · {status}",
+    "blockedGeneric": "Einige Positionen brauchen noch eine Exportkontroll-Entscheidung. Klären Sie jede Zeile unten und bestätigen Sie dann erneut.",
+    "noDecideAccess": "Ihre Rolle kann die Exportkontrolle ansehen, aber nicht entscheiden.",
+    "loadError": "Die Exportkontrolle konnte nicht geladen werden.",
+    "decision": {
+      "licence": "Genehmigung {number}",
+      "noLicence": "Keine Genehmigung nötig: {reason}",
+      "catchAll": "Catch-all beantwortet",
+      "overridden": "Von einer genehmigenden Person freigegeben"
+    },
+    "dialog": {
+      "title": "Exportkontrolle · Position {n}",
+      "subtitle": "{regime} · {code}",
+      "notListed": "Nicht auf der Liste",
+      "needLicence": "Braucht dies eine Genehmigung?",
+      "licenceNo": "Keine Genehmigung nötig",
+      "licenceYes": "Genehmigung erforderlich",
+      "reason": "Warum keine Genehmigung nötig ist",
+      "reasonOptional": "Notiz (optional)",
+      "pickLicence": "Genehmigung, die diese Position abdeckt",
+      "noLicences": "Für {regime} ist noch keine Genehmigung erfasst. Legen Sie eine unter Compliance an und kommen Sie zurück.",
+      "balance": "Restbetrag {amount}",
+      "balanceNone": "Ohne Obergrenze",
+      "validTo": "gültig bis {date}",
+      "why": {
+        "expired": "Abgelaufen",
+        "not_valid": "Noch nicht gültig",
+        "exhausted": "Kein Restbetrag mehr",
+        "country": "Deckt {country} nicht ab",
+        "regime": "Andere Kontrollliste"
+      },
+      "catchAllIntro": "Dieses Produkt steht nicht auf der Kontrollliste. Beantworten Sie die Catch-all-Fragen für den Käufer in {country}.",
+      "countryUnknown": "dem Land des Käufers",
+      "questions": {
+        "military_end_use": "Ist es für eine militärische Endverwendung?",
+        "wmd_concern": "Gibt es Bedenken wegen Massenvernichtungswaffen?",
+        "sanctioned_end_user": "Steht der Endverwender auf einer Sanktionsliste?"
+      },
+      "overrideReason": "Warum es weitergehen kann",
+      "needsApprover": "Ein „Ja“ braucht jemanden, der Entscheidungen genehmigen darf. Bitten Sie eine genehmigende Person, diese Position zu beantworten.",
+      "overrideNote": "Ein „Ja“ wird als Freigabe einer genehmigenden Person erfasst.",
+      "save": "Entscheidung speichern",
+      "saved": "Entscheidung für Position {n} gespeichert"
+    }
   }
 }

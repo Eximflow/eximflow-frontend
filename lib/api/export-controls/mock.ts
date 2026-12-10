@@ -5,6 +5,7 @@
 import { DAY, apiErrorFrom, dayFromNow, defineMockOp, mockError, mockPage, mockResponse } from "@/lib/api/core";
 import { versionOf } from "@/lib/api/core/etag";
 import * as D from "@/lib/api/payments/decimal";
+import { resetDecisionsMock } from "./decisions-mock";
 import { codeMatchesHint, type Classification, type EndUserStatement, type ExportLicence, type ExportRegime } from "./logic";
 
 const CODE_PATTERN = "^[0-9][A-E][0-9]{3}[a-z]?$";
@@ -161,6 +162,13 @@ function findLicence(id: string): LicenceRow {
   return row;
 }
 
+/** A licence as the register shows it (for the order decisions mock), or undefined. */
+export function mockLicenceById(id: string | null | undefined): ExportLicence | undefined {
+  seedLicences();
+  const row = licences.find((l) => l.id === id && !l.archived_at);
+  return row ? licenceView(row) : undefined;
+}
+
 let registered = false;
 
 export function registerExportControlMocks(): void {
@@ -262,4 +270,5 @@ export function resetExportControlsMock(): void {
   statements.clear();
   licenceSeeded = false;
   seq = 0;
+  resetDecisionsMock();
 }
