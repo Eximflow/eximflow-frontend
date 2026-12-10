@@ -130,6 +130,10 @@
     "billing": {
       "label": "Abrechnung und Tarif",
       "description": "Tarif, Plätze, Nutzung und Rechnungen"
+    },
+    "purchasing": {
+      "label": "Einkauf",
+      "description": "Abgleichstoleranzen, Mehrlieferungen und Ablaufwarnungen"
     }
   },
   "home": {
