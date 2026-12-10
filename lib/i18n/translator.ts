@@ -1,6 +1,7 @@
 import { createTranslator, type _Translator as Translator } from "next-intl";
 import { DEFAULT_LOCALE, type Locale, type Namespace } from "./config";
-import { enMessages, type Messages } from "./messages";
+import { englishSync } from "./catalogue";
+import type { Messages } from "./messages";
 import { getLocaleContext } from "@/lib/locale-context";
 
 /** A translator bound to one namespace: `t("actions.save")`, `t("count.items", { count })`, `t.rich(…)`. */
@@ -29,11 +30,17 @@ const warned = new Set<string>();
  * Builds a translator. A missing key falls back to English, then to a humanised key, and warns once in
  * development (it never throws, so a missing string can't take a screen down).
  */
-export function makeTranslator<N extends Namespace>(namespace: N, locale: Locale = DEFAULT_LOCALE, messages: Messages = enMessages, timeZone?: string): T<N> {
-  const english = locale === DEFAULT_LOCALE || messages === enMessages ? null : createTranslator({ locale: "en", messages: enMessages, namespace });
+export function makeTranslator<N extends Namespace>(namespace: N, locale: Locale = DEFAULT_LOCALE, messages?: Messages, timeZone?: string): T<N> {
+  // English for this namespace: the fallback for keys a locale lacks (or can't format), and the default catalogue.
+  const englishTree = englishSync(namespace);
+  const own = messages ?? ({ [namespace]: englishTree ?? {} } as unknown as Messages);
+  const english =
+    locale === DEFAULT_LOCALE || !messages || !englishTree
+      ? null
+      : createTranslator({ locale: "en", messages: { [namespace]: englishTree } as unknown as Messages, namespace });
   return createTranslator({
     locale: icuLocale(locale),
-    messages,
+    messages: own,
     namespace,
     timeZone: timeZone ?? getLocaleContext().timeZone,
     onError(error) {
