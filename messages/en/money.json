@@ -874,5 +874,10 @@
     "endOfMonth": "moved to the end of that month",
     "dayOfMonth": "moved to day {day} of that month",
     "anyOf": "one of {sets}"
+  },
+  "costBills": {
+    "unallocated": "Unallocated",
+    "chargedTo": "Line {n}: charged to shipments",
+    "linesLocked": "A saved bill's charges can't be changed. You can change which shipments each charge is allocated to."
   }
 }

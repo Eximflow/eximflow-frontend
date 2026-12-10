@@ -970,6 +970,8 @@
     "noCosts": "Aucun coût enregistré pour l’instant.",
     "notCosted": "Non chiffré",
     "notBilled": "Non facturé",
+    "totalsBase": "Total en {currency}",
+    "unconverted": "Certains montants n'ont pas de taux de change et ne figurent pas dans les totaux.",
     "over": "Au-dessus",
     "under": "En dessous",
     "same": "Comme prévu",

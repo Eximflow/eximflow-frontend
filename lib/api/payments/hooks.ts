@@ -1,7 +1,7 @@
 "use client";
 
 /** TanStack Query hooks for the payments overview, ageing, settings and the P1 money resources. */
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, type QueryClient } from "@tanstack/react-query";
 import { opKey } from "@/lib/api/core/ops";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { paymentsApi } from "./adapters";
@@ -20,6 +20,7 @@ import type {
   VendorBill,
   VendorBillCreate,
   VendorBillQuery,
+  VendorBillTransitionInput,
   VendorBillUpdate,
 } from "./types";
 
@@ -95,8 +96,15 @@ export function useVendorBill(id: string | null | undefined) {
   return useQuery({ queryKey: paymentKeys.vendorBill(id ?? ""), queryFn: () => paymentsApi.vendorBill(id as string), enabled: !!id });
 }
 
+// --- #79: a bill write also changes the supplier-bills list (`/vendor-bills`) and the shipments' costs.
+const refreshBillReaders = (qc: QueryClient) => {
+  void qc.invalidateQueries({ queryKey: ["vendor-bills"] });
+  void qc.invalidateQueries({ queryKey: ["shipments"] });
+};
+// --- end #79
+
 export function useCreateVendorBill() {
-  return useMoneyMutation<VendorBillCreate, VendorBill>({ mutationFn: (body, idempotencyKey) => paymentsApi.createVendorBill(body, { idempotencyKey }), affects: ["p1"], idempotent: true });
+  return useMoneyMutation<VendorBillCreate, VendorBill>({ mutationFn: (body, idempotencyKey) => paymentsApi.createVendorBill(body, { idempotencyKey }), affects: ["p1"], idempotent: true, onSuccess: (qc) => refreshBillReaders(qc) });
 }
 
 export function useUpdateVendorBill() {
@@ -104,13 +112,30 @@ export function useUpdateVendorBill() {
     mutationFn: ({ id, body, version }) => paymentsApi.updateVendorBill(id, body, version),
     affects: ["p1"],
     optimistic: (qc, { id, body }) => patchQueries<VendorBill>(qc, paymentKeys.vendorBill(id), (b) => ({ ...b, ...(body.notes !== undefined ? { notes: body.notes ?? null } : {}), ...(body.status ? { status: body.status } : {}) })),
-    onSuccess: (qc, b) => qc.setQueryData(paymentKeys.vendorBill(b.id), b),
+    onSuccess: (qc, b) => {
+      qc.setQueryData(paymentKeys.vendorBill(b.id), b);
+      refreshBillReaders(qc);
+    },
   });
 }
 
 export function useArchiveVendorBill() {
-  return useMoneyMutation<{ id: string; version: number }, VendorBill>({ mutationFn: ({ id, version }) => paymentsApi.archiveVendorBill(id, version), affects: ["p1"] });
+  return useMoneyMutation<{ id: string; version: number }, VendorBill>({ mutationFn: ({ id, version }) => paymentsApi.archiveVendorBill(id, version), affects: ["p1"], onSuccess: (qc) => refreshBillReaders(qc) });
 }
+
+// --- #79
+/** Approve, cancel or reopen a bill (needs the bill's version for `If-Match`). */
+export function useTransitionVendorBill() {
+  return useMoneyMutation<{ id: string; version: number; body: VendorBillTransitionInput }, VendorBill>({
+    mutationFn: ({ id, body, version }) => paymentsApi.transitionVendorBill(id, body, version),
+    affects: ["p1"],
+    onSuccess: (qc, b) => {
+      qc.setQueryData(paymentKeys.vendorBill(b.id), b);
+      refreshBillReaders(qc);
+    },
+  });
+}
+// --- end #79
 
 // ---------------------------------------------------------------- MRG-01 shipment margin (MOCK endpoint)
 

@@ -37,6 +37,7 @@ import type {
   VendorBill,
   VendorBillCreate,
   VendorBillQuery,
+  VendorBillTransitionInput,
   VendorBillUpdate,
 } from "../types";
 import type { RealisationRequest, RealisationRequestCreate, RealisationRequestUpdate } from "@/lib/api/proceeds/api";
@@ -215,7 +216,7 @@ function billRead(b: VendorBill): VendorBill {
   const r = structuredClone(b);
   if (amountsVisible()) return r;
   const z = "0";
-  return { ...r, amounts_visible: false, subtotal: z, tax_total: z, total: z, paid_amount: z, outstanding_amount: z, allocated_amount: z, lines: r.lines.map((l) => ({ ...l, amount: z, tax_amount: z })), allocations: r.allocations.map((a) => ({ ...a, amount: z })) };
+  return { ...r, amounts_visible: false, subtotal: z, tax_total: z, total: z, paid_amount: z, outstanding_amount: z, allocated_amount: z, unallocated_amount: z, lines: r.lines.map((l) => ({ ...l, amount: z, tax_amount: z })), allocations: r.allocations.map((a) => ({ ...a, amount: z })) };
 }
 
 function findBill(id: string): VendorBill {
@@ -232,6 +233,7 @@ function materialise(b: Omit<VendorBillCreate, "vendor_id"> & { currency: string
     ...totals,
     allocations: b.allocations ? allocations : (existing?.allocations ?? []),
     allocated_amount: D.roundMoney(D.sum((b.allocations ? allocations : (existing?.allocations ?? [])).map((a) => a.amount)), b.currency),
+    unallocated_amount: D.roundMoney(D.sub(totals.total, D.sum((b.allocations ? allocations : (existing?.allocations ?? [])).map((a) => a.amount))), b.currency),
   };
 }
 
@@ -339,6 +341,21 @@ export function archiveVendorBill(id: string, ifMatch?: string | number | null):
   emit("vendor_bill.archived", "vendor_bill", b.id);
   return billRead(b);
 }
+
+// --- #79
+/** Approve, cancel or reopen a bill (the real API's transitions; the demo's own statuses stay as they are). */
+export function transitionVendorBill(id: string, body: VendorBillTransitionInput, ifMatch?: string | number | null): VendorBill {
+  requireWrite();
+  const b = findBill(id);
+  checkVersion(b.version, ifMatch, true);
+  const labels = { approved: "Approved", draft: "Draft", cancelled: "Cancelled" } as const;
+  b.api_status = body.to;
+  b.status_label = labels[body.to];
+  b.version += 1;
+  emit("vendor_bill.updated", "vendor_bill", b.id);
+  return billRead(b);
+}
+// --- end #79
 
 /** Shipments whose books are closed (synthetic): a bill allocated to them can't be archived. */
 const CLOSED_SHIPMENTS = new Set([SHIPMENTS[10].id]);
@@ -878,6 +895,7 @@ function seedP1(): P1State {
       outstanding_amount: D.roundMoney(D.sub(totals.total, paid), currency),
       allocations: allocations.map((a, i) => ({ id: uid(KIND.vendorBill, n * 1000 + i), shipment_id: SHIPMENTS[a.ship - 1].id, shipment_ref: SHIPMENTS[a.ship - 1].ref, amount: D.roundMoney(a.amount, currency) })),
       allocated_amount: D.roundMoney(D.sum(allocations.map((a) => a.amount)), currency),
+      unallocated_amount: D.roundMoney(D.sub(totals.total, D.sum(allocations.map((a) => a.amount))), currency),
       status: vendorBillStatus(totals.total, paid, disputed),
       status_label: VENDOR_BILL_STATUS_LABELS[vendorBillStatus(totals.total, paid, disputed)],
       notes: null,

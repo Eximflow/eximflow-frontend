@@ -21,6 +21,7 @@ export const paymentsMock: PaymentsApi = {
   createVendorBill: (body) => mocked(() => m.createVendorBill(body)),
   updateVendorBill: (id, body, version) => mocked(() => m.updateVendorBill(id, body, version)),
   archiveVendorBill: (id, version) => mocked(() => m.archiveVendorBill(id, version)),
+  transitionVendorBill: (id, body, version) => mocked(() => m.transitionVendorBill(id, body, version)),
   shipmentMargin: (id) => mocked(() => m.shipmentMargin(id)),
 };
 

@@ -4,7 +4,6 @@
 // summed across currencies), overdue invoices first, the invoice list (links to Invoices), costs costed vs actual
 // and the margin in the base currency (needs a rate for every foreign amount). The whole tab reads "Hidden for your
 // role" without finance access. Imports: payables are recorded by hand until purchasing payables land (ADR 0071).
-// MOCK: GET /shipments/{id}/costs is not in openapi.json yet.
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Callout, EmptyState, HiddenForRole, IconLock, MoneyText } from "@/components/ui";
@@ -164,7 +163,21 @@ export function MoneyTab() {
                       <tr key={c.id} className="border-b border-hairline last:border-0">
                         <td className="py-2.5 pe-3 ps-4 md:ps-5">
                           <div className="text-ink">{c.description}</div>
-                          <div className="text-[11.5px] text-ink-4">{l(`money.category.${c.category}`, c.category)}</div>
+                          <div className="text-[11.5px] text-ink-4">
+                            {c.category_label ?? l(`money.category.${c.category}`, c.category)}
+                            {c.source_ref && (
+                              <>
+                                {" · "}
+                                {c.vendor_bill_id ? (
+                                  <Link href={`/payments/costs?id=${encodeURIComponent(c.vendor_bill_id)}`} className="mono text-action hover:underline">
+                                    {c.source_ref}
+                                  </Link>
+                                ) : (
+                                  <span className="mono">{c.source_ref}</span>
+                                )}
+                              </>
+                            )}
+                          </div>
                         </td>
                         <td className="py-2.5 pe-3 text-ink-3 max-sm:hidden">{c.party_name ?? "—"}</td>
                         <td className="py-2.5 pe-3 text-end">{c.costed ? <MoneyText amount={c.costed.amount} currency={c.costed.currency} size="sm" /> : <span className="text-ink-4">{t("money.notCosted")}</span>}</td>
@@ -174,8 +187,26 @@ export function MoneyTab() {
                     );
                   })}
                 </tbody>
+                {costs.data.totals && (
+                  <tfoot>
+                    <tr className="border-t border-line bg-subtle/50 font-medium" data-testid="cost-totals">
+                      <th scope="row" className="py-2.5 pe-3 ps-4 text-start font-semibold md:ps-5">
+                        {t("money.totalsBase", { currency: costs.data.base_currency })}
+                      </th>
+                      <td className="max-sm:hidden" />
+                      <td className="py-2.5 pe-3 text-end">{costs.data.totals.costed_base ? <MoneyText amount={costs.data.totals.costed_base} currency={costs.data.base_currency} size="sm" /> : "—"}</td>
+                      <td className="py-2.5 pe-3 text-end">{costs.data.totals.actual_base ? <MoneyText amount={costs.data.totals.actual_base} currency={costs.data.base_currency} size="sm" /> : "—"}</td>
+                      <td />
+                    </tr>
+                  </tfoot>
+                )}
               </table>
             </div>
+            {costs.data.unconverted && (
+              <div className="px-4 py-3 md:px-5">
+                <Callout tone="warn">{t("money.unconverted")}</Callout>
+              </div>
+            )}
             {!isImport && (
               <dl className="m-0 grid grid-cols-2 gap-x-6 border-t border-line bg-subtle/50 px-4 py-3 md:px-5">
                 {[

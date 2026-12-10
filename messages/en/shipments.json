@@ -970,6 +970,8 @@
     "noCosts": "No costs recorded yet.",
     "notCosted": "Not costed",
     "notBilled": "Not billed",
+    "totalsBase": "Total in {currency}",
+    "unconverted": "Some amounts have no exchange rate and aren't in the totals",
     "over": "Over",
     "under": "Under",
     "same": "As costed",

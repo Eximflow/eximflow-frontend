@@ -970,6 +970,8 @@
     "noCosts": "Aún no hay costos registrados.",
     "notCosted": "Sin presupuestar",
     "notBilled": "Sin facturar",
+    "totalsBase": "Total en {currency}",
+    "unconverted": "Algunos importes no tienen tipo de cambio y no están incluidos en los totales.",
     "over": "Por encima",
     "under": "Por debajo",
     "same": "Según lo presupuestado",

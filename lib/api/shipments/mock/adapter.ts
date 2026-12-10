@@ -1298,7 +1298,29 @@ export const mockShipmentsApi: ShipmentsApi = {
     const visible = actorCan("finance:read");
     const RATES: Record<string, string> = { INR: "1", USD: "83.33", EUR: "90.12", GBP: "105.40", JPY: "0.5600" };
     const vc = r.row.value_currency;
-    return ok({ shipment_id: id, visible, base_currency: "INR", value_fx_rate: visible && vc ? (RATES[vc] ?? null) : null, items: r.costs.map((c) => (visible ? c : { ...c, costed: null, actual: null, fx_rate: null })) });
+    const base = "INR";
+    // Totals in the base currency; an amount in another currency without a rate is left out and flagged.
+    let unconverted = false;
+    const inBase = (m: { amount: string; currency: string } | null, rate: string | null): string | null => {
+      if (!m) return null;
+      if (m.currency === base) return m.amount;
+      if (!rate) {
+        unconverted = true;
+        return null;
+      }
+      return dec.mul(m.amount, rate);
+    };
+    const sum = (pick: "costed" | "actual") => dec.roundMoney(dec.sum(r.costs.map((c) => inBase(c[pick], c.fx_rate)).filter((v): v is string => v !== null)), base);
+    const totals = visible ? { costed_base: sum("costed"), actual_base: sum("actual") } : { costed_base: null, actual_base: null };
+    return ok({
+      shipment_id: id,
+      visible,
+      base_currency: base,
+      value_fx_rate: visible && vc ? (RATES[vc] ?? null) : null,
+      totals,
+      unconverted: visible && unconverted,
+      items: r.costs.map((c) => (visible ? c : { ...c, costed: null, actual: null, fx_rate: null })),
+    });
   },
 
   /* related reads */

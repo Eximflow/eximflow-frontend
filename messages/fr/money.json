@@ -874,5 +874,10 @@
     "endOfMonth": "reporté à la fin de ce mois",
     "dayOfMonth": "reporté au jour {day} de ce mois",
     "anyOf": "l'un de {sets}"
+  },
+  "costBills": {
+    "unallocated": "Non affecté",
+    "chargedTo": "Ligne {n} : imputée aux expéditions",
+    "linesLocked": "Les frais d'une facture enregistrée ne peuvent pas être modifiés. Vous pouvez modifier les expéditions auxquelles chacun est imputé."
   }
 }

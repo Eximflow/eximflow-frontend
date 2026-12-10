@@ -129,7 +129,7 @@ export interface Page<T> {
   next_cursor?: string | null;
 }
 
-/** CST-01/02. `// MOCK: /vendor-bills` (API_PLAN §11, status "new"). */
+/** CST-01/02: shipment-cost (service) bills on `/vendor-bills`; the screens' view of the backend's `VendorBillRead` (see `real-bills.ts`). */
 export type VendorBillCategory = "freight" | "customs_broker" | "transport" | "inspection" | "bank" | "insurance" | "port" | "other";
 export type VendorBillStatus = "unpaid" | "partly_paid" | "paid" | "disputed";
 
@@ -139,6 +139,10 @@ export interface VendorBillLine {
   description: string;
   amount: string;
   tax_amount: string;
+  // --- #79
+  /** What this line charges to shipments (a detail carries them per line; the mock leaves them off). */
+  allocations?: VendorBillAllocation[];
+  // --- end #79
 }
 
 export interface VendorBillAllocation {
@@ -171,6 +175,12 @@ export interface VendorBill {
   amounts_visible: boolean;
   /** Set by the real list adapter: the one cost category the list was filtered by (list rows carry no lines). */
   listed_category?: VendorBillCategory | null;
+  // --- #79
+  /** The backend's own status (draft, approved, partially_paid, paid, cancelled); absent in mock mode. */
+  api_status?: "draft" | "approved" | "partially_paid" | "paid" | "cancelled";
+  /** Total less what is allocated to shipments (tax is never allocated); absent in mock mode. */
+  unallocated_amount?: string | null;
+  // --- end #79
   version: number;
   created_at: string;
 }
@@ -180,6 +190,12 @@ export interface VendorBillLineInput {
   description: string;
   amount: string;
   tax_amount?: string | null;
+  // --- #79
+  /** The saved line this is (edits); lines of a saved service bill can't change, only what they are charged to. */
+  id?: string;
+  /** Part of this line's amount charged to a shipment each; together never more than the line. */
+  allocations?: VendorBillAllocationInput[];
+  // --- end #79
 }
 
 export interface VendorBillAllocationInput {
@@ -201,6 +217,10 @@ export interface VendorBillCreate {
 export type VendorBillUpdate = Partial<Omit<VendorBillCreate, "vendor_id">> & { status?: VendorBillStatus; paid_amount?: string };
 
 export interface VendorBillQuery {
+  // --- #79
+  /** `service` for the shipment-costs list (the real API lists goods bills too). */
+  kind?: "service" | "goods" | null;
+  // --- end #79
   vendor_id?: string | null;
   shipment_id?: string | null;
   category?: VendorBillCategory | null;
@@ -210,6 +230,14 @@ export interface VendorBillQuery {
   cursor?: string | null;
   limit?: number | null;
 }
+
+// --- #79
+/** `POST /vendor-bills/{id}/transitions`. */
+export interface VendorBillTransitionInput {
+  to: "approved" | "draft" | "cancelled";
+  reason?: string | null;
+}
+// --- end #79
 
 /** MRG-01. `// MOCK: GET /shipments/{id}/margin` (API_PLAN §11, status "new"). */
 export type MarginLineKey =

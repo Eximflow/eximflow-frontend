@@ -874,5 +874,10 @@
     "endOfMonth": "trasladado al final de ese mes",
     "dayOfMonth": "trasladado al día {day} de ese mes",
     "anyOf": "uno de {sets}"
+  },
+  "costBills": {
+    "unallocated": "Sin asignar",
+    "chargedTo": "Línea {n}: cargada a envíos",
+    "linesLocked": "Los cargos de una factura guardada no se pueden cambiar. Puede cambiar a qué envíos se asigna cada cargo."
   }
 }
