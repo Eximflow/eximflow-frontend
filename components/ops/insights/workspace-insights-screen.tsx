@@ -103,7 +103,8 @@ function Detail({ data, range, onRange, refetching }: { data: OpsInsightsDetail;
         {data.meters_mtd.length === 0 ? (
           <EmptyState title={t("workspace.noMeters")} compact />
         ) : (
-          <div className="overflow-x-auto">
+          // A scroll box on narrow screens: focusable so keyboard users can scroll it.
+          <div className="overflow-x-auto rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action/40" tabIndex={0} role="region" aria-label={t("workspace.meters")}>
             <table className="w-full min-w-[420px] border-collapse text-[13px]" data-testid="ops-meters">
               <thead>
                 <tr className="border-b border-hairline text-ink-3">
