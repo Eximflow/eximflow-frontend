@@ -167,6 +167,28 @@ function mentions(src: string, key: string): boolean {
   return re.test(src);
 }
 
+/** Statement tags the backend's sandbox (Jinja2 `ImmutableSandboxedEnvironment`, no extensions) accepts. */
+const JINJA_TAGS = new Set(["for", "if", "elif", "else", "endif", "endfor", "extends", "block", "endblock", "include", "import", "from", "macro", "endmacro", "call", "endcall", "set", "endset", "filter", "endfilter", "with", "endwith", "raw", "endraw", "autoescape", "endautoescape"]);
+const MINI_TAGS = new Set(["for", "if", "else", "endfor", "endif"]);
+const ANY_TAG = /\{%[-+]?\s*([\s\S]*?)\s*[-+]?%\}/g;
+const ANY_VALUE = /\{\{[-+]?\s*([\s\S]*?)\s*[-+]?\}\}/g;
+
+/**
+ * A source that uses Jinja beyond this file's small renderer (`extends`, `block`, `include`, macros, filters, …,
+ * as the built-in sources do) cannot be rendered here. Returns "unknown" with the line of a tag the backend refuses,
+ * "full" when the backend must give the verdict (via preview), or null when the small renderer can handle it.
+ */
+function beyondMini(src: string): { kind: "full" } | { kind: "unknown"; line: number; tag: string } | null {
+  let full = false;
+  for (const m of src.matchAll(ANY_TAG)) {
+    const word = /^[A-Za-z_]+/.exec(m[1])?.[0] ?? "";
+    if (!JINJA_TAGS.has(word)) return { kind: "unknown", line: lineAt(src, m.index ?? 0), tag: m[1] };
+    if (!MINI_TAGS.has(word)) full = true;
+  }
+  for (const m of src.matchAll(ANY_VALUE)) if (!PATH.test(m[1])) full = true;
+  return full ? { kind: "full" } : null;
+}
+
 export interface TemplateCheck {
   ok: boolean;
   error?: { code: "template_invalid" | "template_disagrees"; kind: TemplateError["kind"]; line: number | null; message: string; fields: string[] };
@@ -176,6 +198,10 @@ export interface TemplateCheck {
 /** What `create_template`/`update_template`/`preview_template` do before saving: render against sample data. */
 export function validateTemplate(type: ComposeDocType, src: string, sample: Scope): TemplateCheck {
   if (!src.trim()) return { ok: false, error: { code: "template_invalid", kind: "syntax", line: 1, message: "The template is empty", fields: [] } };
+  const beyond = beyondMini(src);
+  if (beyond?.kind === "unknown") return { ok: false, error: { code: "template_invalid", kind: "syntax", line: beyond.line, message: `Unknown tag: "{% ${beyond.tag} %}"`, fields: [] } };
+  // Valid Jinja this screen cannot render: the backend's preview checks it (syntax, undefined values, agreement).
+  if (beyond) return { ok: true };
   let html: string;
   try {
     html = renderTemplate(src, sample).html;

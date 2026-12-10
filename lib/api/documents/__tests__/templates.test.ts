@@ -58,6 +58,16 @@ describe("validateTemplate", () => {
     expect(validateTemplate("CI", "{{ doc_number }}{{ doc_date }}{{ buyer.name }}{{ totals.total }}{{ currency }}", sample)).toMatchObject({ ok: true });
   });
 
+  it("accepts the tags the backend sandbox accepts (built-in sources) and leaves the verdict to the preview", () => {
+    const src = '{% extends "_base.html" %}{% import "_macros.html" as m %}\n{% block body %}{{ m.f("a", totals.x) | upper }}{% endblock %}';
+    expect(validateTemplate("CI", src, sample)).toEqual({ ok: true });
+  });
+
+  it("still reports a tag the backend refuses, with its line", () => {
+    expect(validateTemplate("SI", "a\n{% extends 'x' %}\n{%- frobnicate x -%}", sample).error).toMatchObject({ code: "template_invalid", kind: "syntax", line: 3 });
+    expect(validateTemplate("SI", "a\n{% if x %}", sample).error).toMatchObject({ kind: "unclosed", line: 2 });
+  });
+
   it("broken syntax is template_invalid with the line", () => {
     expect(validateTemplate("SI", "a\n{% if x %}", sample).error).toMatchObject({ code: "template_invalid", kind: "unclosed", line: 2 });
     expect(validateTemplate("SI", "   ", sample).error?.code).toBe("template_invalid");
