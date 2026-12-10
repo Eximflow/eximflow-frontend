@@ -1,4 +1,4 @@
-import { test, type Page } from "@playwright/test";
+import { test, type Download, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { aiOff, api, E2E_API_URL, expect, expectToast, signIn } from "./support";
@@ -14,7 +14,6 @@ import { aiOff, api, E2E_API_URL, expect, expectToast, signIn } from "./support"
  * Shipment EXP-0406 is the demo's letter-of-credit shipment (backend seed: the whole core document set drafts from
  * it), so the covering letter has an LC to present under. EXP-0409 carries the seeded BL-draft mismatches.
  */
-test.describe.configure({ mode: "serial" });
 test.setTimeout(180_000);
 
 const owner = api("meridian", "owner");
@@ -61,6 +60,18 @@ async function expectPdf(documentId: string) {
   expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
 }
 
+/** Clicks Download in the viewer and returns the file the browser saved (the app opens the signed link in a new tab). */
+async function downloadFromViewer(page: Page, documentId: string): Promise<Buffer> {
+  await open(page, `/documents/${documentId}`);
+  const saved = new Promise<Download>((resolve) => {
+    page.on("download", resolve);
+    page.context().on("page", (popup) => popup.on("download", resolve));
+  });
+  await page.getByRole("button", { name: "Download", exact: true }).first().click();
+  const file = await (await saved).path();
+  return readFileSync(file);
+}
+
 async function open(page: Page, url: string) {
   await page.goto(url, { timeout: 120_000 });
 }
@@ -90,30 +101,29 @@ test("AC1 · the invoice, packing list, bill of exchange and covering letter gen
       expect(page.url()).toContain(`/documents/${made!.document_id}/edit`);
       expect(made!.mime_type).toBe("application/pdf");
       await expectPdf(made!.document_id);
+
+      const bytes = await downloadFromViewer(page, made!.document_id);
+      expect(bytes.length, `${name} downloaded from the viewer`).toBeGreaterThan(0);
+      expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
     });
   }
 });
 
-test("AC2 · finalising the invoice locks it; revising with a reason makes version 2 and shows the diff", async ({ page }) => {
+test("AC2 · finalising the invoice locks it; revising with a reason makes version 2 and shows the diff of a changed field", async ({ page }) => {
   const shipment = await shipmentByRef(SHIPMENT_REF);
-  // Arrange: AC1 left a draft invoice; draft one here when that test didn't run.
-  let draft = await latestOf(shipment.id, "CI");
-  if (!draft) {
-    await owner.post("/documents/generate", { body: { type: "CI", shipment_id: shipment.id, ai_assist: false } });
-    draft = await latestOf(shipment.id, "CI");
-  }
-  expect(draft, "a draft commercial invoice").toBeDefined();
-  expect(draft!.status, "the invoice is still a draft").not.toBe("issued");
-  const id = draft!.document_id;
-  const v1 = draft!.document_version;
+  // Arrange its own draft invoice, so the test doesn't depend on AC1.
+  const draft = await owner.post("/documents/generate", { body: { type: "CI", shipment_id: shipment.id, ai_assist: false } });
+  const id = draft.document_id;
+  const v1 = draft.document_version;
+  const title = `Commercial Invoice ${draft.doc_number}`;
 
   // Finalise through the editor.
   await open(page, `/documents/${id}/edit`);
-  await expect(page.getByRole("heading", { level: 1, name: /Edit · Commercial invoice/i })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("heading", { level: 1, name: `Edit · ${title}`, exact: true })).toBeVisible({ timeout: 60_000 });
   const finalise = page.getByRole("button", { name: "Finalise", exact: true });
   await expect(finalise).toBeEnabled({ timeout: 30_000 });
   await finalise.click();
-  const confirm = page.getByRole("dialog", { name: /Finalise Commercial invoice/i });
+  const confirm = page.getByRole("dialog", { name: /^Finalise Commercial Invoice/ });
   await confirm.getByRole("button", { name: /^Finalise / }).click();
   await expect(page).toHaveURL(new RegExp(`/documents/${id}$`), { timeout: 30_000 });
   await expect(page.getByText(/Finalised .* Read-only/)).toBeVisible();
@@ -124,11 +134,11 @@ test("AC2 · finalising the invoice locks it; revising with a reason makes versi
   expect(locked.status).toBe("issued");
   const data = await owner.raw("GET", `/documents/${id}/data`);
   const etag = data.headers.get("etag") ?? undefined;
-  const refused = await owner.raw<{ code?: string; details?: { code?: string } }>("PUT", `/documents/${id}/data`, { body: { overrides: {} }, ifMatch: etag });
+  const refused = await owner.raw("PUT", `/documents/${id}/data`, { body: { overrides: {} }, ifMatch: etag });
   expect(refused.status).toBe(409);
   expect(JSON.stringify(refused.body)).toContain("document_locked");
   await open(page, `/documents/${id}/edit`);
-  await expect(page.getByRole("heading", { level: 1, name: /Edit · Commercial invoice/i })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("heading", { level: 1, name: `Edit · ${title}`, exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText(/Finalised .* Read-only/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Finalise", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Save changes" })).toHaveCount(0);
@@ -136,26 +146,47 @@ test("AC2 · finalising the invoice locks it; revising with a reason makes versi
   // Revise from the viewer: a reason is required.
   await open(page, `/documents/${id}`);
   await page.getByRole("button", { name: "Revise" }).click();
-  const revise = page.getByRole("dialog", { name: /Revise Commercial invoice/i });
+  const revise = page.getByRole("dialog", { name: /^Revise Commercial Invoice/ });
   await revise.getByRole("button", { name: `Make version ${v1 + 1}` }).click();
   await expect(revise.getByText("Say why, in a few words.")).toBeVisible();
   const reason = "The buyer's PO number changed";
   await revise.getByLabel("Why it's being revised").fill(reason);
   await revise.getByRole("button", { name: `Make version ${v1 + 1}` }).click();
   await expect(page).toHaveURL(/\/edit$/, { timeout: 60_000 });
-  await expect(page.getByRole("heading", { level: 1, name: /Edit · Commercial invoice/i })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: `Edit · ${title}`, exact: true })).toBeVisible();
   await expect(page.getByText(`v${v1 + 1}`).first()).toBeVisible();
 
-  // The new version is current, the old one stays locked, and the versions panel shows the diff.
-  const revised = await latestOf(shipment.id, "CI");
-  expect(revised!.document_version).toBe(v1 + 1);
-  expect(revised!.document_id).not.toBe(id);
-  expect(page.url()).toContain(`/documents/${revised!.document_id}/edit`);
-  const versions = await owner.get("/documents/{document_id}/versions", { path: { document_id: revised!.document_id } });
+  // The new version is current, the old one stays locked.
+  const revised = (await generatedOf(shipment.id, "CI")).find((g) => g.document_version === v1 + 1)!;
+  expect(revised.document_id).not.toBe(id);
+  expect(page.url()).toContain(`/documents/${revised.document_id}/edit`);
+  const versions = await owner.get("/documents/{document_id}/versions", { path: { document_id: revised.document_id } });
   expect(versions.find((v) => v.version === v1 + 1)?.revision_reason).toBe(reason);
   expect((await owner.get("/documents/{document_id}", { path: { document_id: id } })).locked_at).toBeTruthy();
+
+  // Change a field on version 2 and save it: the diff must show that field, old to new.
+  const PO_PATH = "master.customer_po_number";
+  const po = "PO-E2E-0406-B";
+  await page.getByLabel("Buyer's PO number").fill(po);
+  await page.getByLabel("Why (logged with the change)").fill("Buyer amended the PO");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect
+    .poll(async () => (await owner.get("/documents/{document_id}/data", { path: { document_id: revised.document_id } })).overrides.map((o) => o.path))
+    .toContain(PO_PATH);
+
+  const diff = await owner.get("/documents/{document_id}/diff", { path: { document_id: revised.document_id } });
+  expect(diff.against_id).toBe(id);
+  const change = diff.changes.find((c) => c.path === PO_PATH);
+  expect(change, `diff lists ${PO_PATH}; changes: ${JSON.stringify(diff.changes)}`).toBeDefined();
+  expect(change!.new).toBe(po);
+  expect(change!.old ?? null).not.toBe(po);
+
   await page.getByRole("tab", { name: "Compare" }).click();
-  await expect(page.getByRole("region", { name: `v${v1} → v${v1 + 1}` })).toBeVisible({ timeout: 30_000 });
+  const region = page.getByRole("region", { name: `v${v1} → v${v1 + 1}` });
+  await expect(region).toBeVisible({ timeout: 30_000 });
+  await expect(region).toContainText(po);
+  if (change!.label) await expect(region).toContainText(change!.label);
+  await expect(region).not.toContainText("No differences.");
 });
 
 test.describe("AC3 · a received BL draft", () => {
@@ -179,7 +210,7 @@ test.describe("AC3 · a received BL draft", () => {
     await expect(dialog.getByText("Guessed from the file name. Change it if it's wrong.")).toBeVisible();
     await dialog.getByLabel("Document number").fill("BL-DRAFT-E2E-0406");
     await dialog.getByRole("button", { name: "Upload document" }).click();
-    await expectToast(page, /^Uploaded Bill of Lading — draft/i);
+    await expectToast(page, /^Uploaded Bill of Lading — draft/);
     await expect(dialog).toBeHidden();
 
     // Stored on the shipment, as a received document waiting for review.
@@ -196,28 +227,30 @@ test.describe("AC3 · a received BL draft", () => {
     await open(page, `/documents/${doc.id}/review`);
     await expect(page.getByText("Document reading is off for this workspace. Type the fields yourself.").first()).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText("Read by AI")).toHaveCount(0);
-    const typed: string[] = [];
+    const typed: { key: string; label: string; value: string }[] = [];
     for (let i = 0; i < 2; i++) {
+      const missing = (await owner.get("/documents/{document_id}/fields", { path: { document_id: doc.id } })).missing[0];
+      expect(missing, "the BL draft has an expected field still to type").toBeDefined();
       await page.getByRole("button", { name: "Add", exact: true }).first().click();
       const input = page.getByRole("textbox", { name: /^Value of / });
       await expect(input).toBeVisible();
       const value = `E2E value ${i + 1}`;
-      typed.push(value);
+      typed.push({ key: missing!.key, label: missing!.label, value });
       await input.fill(value);
       await input.press("Enter");
-      await expectToast(page, /^Added /);
+      await expectToast(page, new RegExp(`^Added ${missing!.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
       await expect(input).toHaveCount(0);
     }
-    const fields = await owner.get("/documents/{document_id}/fields", { path: { document_id: doc.id } });
-    const stored = fields.groups.flatMap((g) => g.fields);
-    for (const value of typed) {
-      const f = stored.find((x) => x.value === value);
-      expect(f, `"${value}" stored as typed; stored fields: ${JSON.stringify(stored.map((x) => [x.key, x.label, x.value, x.status]))}`).toBeDefined();
-      expect(f?.status).toBe("corrected");
+    const stored = (await owner.get("/documents/{document_id}/fields", { path: { document_id: doc.id } })).groups.flatMap((g) => g.fields);
+    for (const { key, value } of typed) {
+      const f = stored.find((x) => x.key === key);
+      expect(f, `field ${key} stored; stored fields: ${JSON.stringify(stored.map((x) => [x.key, x.value, x.status]))}`).toBeDefined();
+      expect(f!.value).toBe(value);
+      expect(f!.status).toBe("corrected");
     }
 
     await page.getByRole("button", { name: "Approve" }).filter({ visible: true }).first().click();
-    await expectToast(page, /^Approved Bill of Lading — draft/i);
+    await expectToast(page, /^Approved Bill of Lading — draft/);
     const approved = await owner.get("/documents/{document_id}", { path: { document_id: doc.id } });
     expect(approved.status).toBe("approved");
   });
@@ -245,7 +278,7 @@ test("AC4 · the consistency view lists the mismatches the seed creates for EXP-
   await expect(page.getByRole("region", { name: `${hs.label} across the documents` })).toBeVisible();
 });
 
-// BUG (app, not the test): the consistency screen sends the route key as the path id. A reference route
+// BUG FE #328 (app, not the test): the consistency screen sends the route key as the path id. A reference route
 // (/shipments/EXP-0409/consistency) calls GET /shipments/EXP-0409/consistency, which the backend refuses with 422
 // ("This didn't load"; gate run 48445344922, backend.log). Screen: app/(focus)/shipments/[id]/consistency +
 // components/documents/consistency-screen.tsx. Links from other screens use the id, so AC4 above opens it by id.
@@ -254,7 +287,7 @@ test.fixme("AC4b · the consistency view opens from a shipment reference route",
   await expect(page.getByRole("heading", { level: 1, name: `Compare documents · ${MISMATCH_REF}` })).toBeVisible({ timeout: 60_000 });
 });
 
-// BUG (backend, GET /shipments/{id}/timeline): generating, finalising, revising, uploading and approving documents on
+// BUG backend #782 (GET /shipments/{id}/timeline): generating, finalising, revising, uploading and approving documents on
 // EXP-0406 leaves the shipment's timeline empty ("shipment timeline entries since the run started: []", gate run
 // 48449271098). Document events are written with subject_type "document" (compose_service, document_editor_service),
 // and ShipmentService.timeline reads only events whose subject is the shipment, so the History > Activity tab never
