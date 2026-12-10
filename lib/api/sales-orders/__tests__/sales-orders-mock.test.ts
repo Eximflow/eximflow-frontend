@@ -205,10 +205,11 @@ describe("SO-06 combined shipment and SO-02f payments", () => {
 });
 
 describe("credit check and proforma draft", () => {
-  it("computes exposure in the buyer's currency (MOCK GET /parties/{id}/exposure)", async () => {
+  it("serves get_exposure in the buyer's currency", async () => {
     const x = await salesOrdersApi.creditExposure(sid("c", 2));
-    expect(x).toMatchObject({ currency: "USD", limit: "180000.00", over_limit: false });
-    expect(x.orders.map((o) => o.ref)).toEqual(["SO-26-0042"]);
+    expect(x).toMatchObject({ base_currency: "USD", status: "within_limit", unconverted: [] });
+    expect(x.limits[0]).toMatchObject({ amount: "180000.00", base_amount: "180000.00" });
+    expect(x.open_orders[0].count).toBe(1);
     expect((await fails(salesOrdersApi.creditExposure("nobody"))).kind).toBe("not_found");
   });
 

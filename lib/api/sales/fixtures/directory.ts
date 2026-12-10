@@ -62,7 +62,7 @@ export const CUSTOMERS: readonly MockCustomer[] = [
   c(1, "Rheinland Haustechnik GmbH", "DE", "Cologne", "DEHAM", "EUR", "250000", "30% advance, balance against documents", "Jonas Becker"),
   c(2, "Al Noor Trading LLC", "AE", "Dubai", "AEJEA", "USD", "180000", "LC at sight", "Fatima Al Suwaidi"),
   c(3, "Casa Verde Distribuidora Ltda", "BR", "Santos", "BRSSZ", "USD", "120000", "CAD, documents through bank", "Mariana Souza"),
-  c(4, "Savanna Fresh Foods Ltd", "KE", "Nairobi", "KEMBA", "USD", "60000", "50% advance, 50% before shipment", "Peter Otieno"),
+  c(4, "Savanna Fresh Foods Ltd", "KE", "Nairobi", "KEMBA", "USD", "150000", "50% advance, 50% before shipment", "Peter Otieno"),
   c(5, "Saigon Pacific Import JSC", "VN", "Ho Chi Minh City", "VNSGN", "USD", "90000", "LC 60 days from BL", "Nguyen Thi Lan"),
   c(6, "Great Lakes Industrial Supply Inc", "US", "Chicago", "USNYC", "USD", "300000", "Net 45 from invoice", "Megan Walsh"),
   c(7, "Thames & Harbour Interiors Ltd", "GB", "London", "GBFXT", "GBP", "150000", "30 days from BL date", "Oliver Hughes"),

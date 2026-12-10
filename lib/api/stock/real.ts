@@ -3,107 +3,47 @@
  * `entity.py`), mapped onto the screens' types. List rows carry no lines; a receipt's lines come with its detail.
  */
 import { toPlain, tryDec } from "@/lib/api/products/decimal";
+import type { Schema } from "@/lib/api/core/typed";
 import type { GoodsReceipt, GoodsReceiptLine, Lot, LotAllocation, LotDetail, LotMovement, MovementKind, QcStatus, Warehouse } from "./types";
 
 /** Decimal4 text ("10.0000") without trailing zeros, as the screens compare ("0"). */
 const plain = (v: string | null | undefined): string => (v == null ? "0" : tryDec(v) ? toPlain(v) : v);
 
-export interface RealLot {
-  id: string;
-  ref: string;
-  product_id: string;
-  product_sku?: string | null;
-  product_name?: string | null;
-  unit: string;
-  status: "available" | "on_hold" | "reversed";
-  batch_number: string | null;
-  manufactured_on: string | null;
-  expires_on: string | null;
-  supplier_name?: string | null;
-  goods_receipt_id: string | null;
-  goods_receipt_ref?: string | null;
-  location_id: string | null;
-  location_label: string | null;
-  received_qty: string;
-  on_hand_qty: string;
-  allocated_qty: string;
-  available_qty?: string;
-  version: number;
-  created_at: string;
-  updated_at: string;
-  allocations?: RealAllocation[];
-  movements?: RealMovement[];
+export type RealLot = Schema<"LotRead">;
+export type RealLotDetail = Schema<"LotDetail">;
+export type RealReceiptLine = Schema<"GoodsReceiptLineRead">;
+/** A receipt row; the detail endpoint has `lines`. */
+export type RealReceipt = Schema<"GoodsReceiptRead"> | Schema<"GoodsReceiptDetail">;
+export type RealLocation = Schema<"LocationRead">;
+
+/** Location id to the warehouse's own name (from `/locations`), so rows show the warehouse and not the free-text bin. */
+export type LocationNames = ReadonlyMap<string, string>;
+
+export const locationNames = (warehouses: readonly Warehouse[]): LocationNames => new Map(warehouses.map((w) => [w.id, w.name]));
+
+/** The warehouse name from `location_id`, with the receipt's free-text bin or area (`location_label`) as a suffix. */
+function placeName(locationId: string | null, label: string | null, names?: LocationNames): string {
+  const warehouse = locationId ? names?.get(locationId) : undefined;
+  if (warehouse && label) return `${warehouse} · ${label}`;
+  return warehouse ?? label ?? "";
 }
 
-interface RealAllocation {
-  id: string;
-  target: string;
-  sales_order_id: string | null;
-  shipment_id: string | null;
-  target_ref: string;
-  quantity: string;
-  unit?: string;
-  created_at: string;
-}
+/**
+ * A lot's `status` is availability, not quality: QC lives in the inspection's `outcome` (InspectionSummary). So a
+ * reversed lot is not "Failed QC"; it has no QC verdict, which the screens show as the neutral "pending".
+ */
+const QC: Record<RealLot["status"], QcStatus> = { available: "passed", on_hold: "on_hold", reversed: "pending" };
+const MOVEMENT: Record<Schema<"MovementKind">, MovementKind> = {
+  receipt: "receipt",
+  receipt_reversal: "reversal",
+  issue: "dispatch",
+  issue_job_work: "dispatch",
+  opening: "adjustment",
+  adjustment: "adjustment",
+  write_off: "adjustment",
+};
 
-interface RealMovement {
-  id: string;
-  kind: string;
-  quantity: string;
-  reference: string | null;
-  reason: string | null;
-  occurred_on: string;
-  created_at: string;
-}
-
-export interface RealReceiptLine {
-  id: string;
-  purchase_order_line_id: string;
-  product_id: string;
-  product_sku?: string | null;
-  product_name?: string | null;
-  unit: string;
-  received_qty: string;
-  accepted_qty: string;
-  rejected_qty: string;
-  rejection_reason: string | null;
-  lot_id?: string | null;
-  lot_ref?: string | null;
-}
-
-export interface RealReceipt {
-  id: string;
-  ref: string;
-  status: "posted" | "reversed";
-  purchase_order_id: string;
-  purchase_order_ref?: string | null;
-  supplier_id: string | null;
-  supplier_name?: string | null;
-  received_on: string;
-  location_id: string | null;
-  location_label: string | null;
-  container_number?: string | null;
-  reversal_reason: string | null;
-  notes: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-  lines?: RealReceiptLine[];
-}
-
-export interface RealLocation {
-  id: string;
-  code: string;
-  name: string;
-  kind: string;
-  city: string;
-  country: string;
-}
-
-const QC: Record<RealLot["status"], QcStatus> = { available: "passed", on_hold: "on_hold", reversed: "failed" };
-const MOVEMENT: Record<string, MovementKind> = { receipt: "receipt", receipt_reversal: "reversal" };
-
-export function lotFromApi(r: RealLot): Lot {
+export function lotFromApi(r: RealLot, names?: LocationNames): Lot {
   return {
     id: r.id,
     lot_no: r.ref,
@@ -112,7 +52,7 @@ export function lotFromApi(r: RealLot): Lot {
     sku: r.product_sku ?? "",
     product_name: r.product_name ?? "",
     warehouse_id: r.location_id ?? "",
-    warehouse_name: r.location_label ?? "",
+    warehouse_name: placeName(r.location_id, r.location_label, names),
     unit: r.unit,
     quantity_received: plain(r.received_qty),
     quantity_on_hand: plain(r.on_hand_qty),
@@ -132,18 +72,21 @@ export function lotFromApi(r: RealLot): Lot {
   };
 }
 
-export function lotDetailFromApi(r: RealLot): LotDetail {
-  const allocations: LotAllocation[] = (r.allocations ?? []).map((a) => ({
-    id: a.id,
-    lot_id: r.id,
-    subject_type: a.target === "shipment" || a.shipment_id ? "shipment" : "sales_order",
-    subject_id: a.shipment_id ?? a.sales_order_id ?? "",
-    subject_ref: a.target_ref,
-    quantity: plain(a.quantity),
-    unit: a.unit || r.unit,
-    created_at: a.created_at,
-  }));
-  const movements: LotMovement[] = (r.movements ?? []).map((m) => ({
+export function lotDetailFromApi(r: RealLotDetail, names?: LocationNames): LotDetail {
+  // Released and consumed allocations no longer hold stock; what is still held is `remaining_qty` (quantity less issued).
+  const allocations: LotAllocation[] = r.allocations
+    .filter((a) => a.status === "active")
+    .map((a) => ({
+      id: a.id,
+      lot_id: r.id,
+      subject_type: a.target === "shipment_line" ? "shipment" : "sales_order",
+      subject_id: (a.target === "shipment_line" ? a.shipment_id : a.sales_order_id) ?? "",
+      subject_ref: a.target_ref,
+      quantity: plain(a.remaining_qty),
+      unit: a.unit || r.unit,
+      created_at: a.created_at,
+    }));
+  const movements: LotMovement[] = r.movements.map((m) => ({
     id: m.id,
     at: m.created_at,
     kind: MOVEMENT[m.kind] ?? "adjustment",
@@ -151,10 +94,10 @@ export function lotDetailFromApi(r: RealLot): LotDetail {
     ref: m.reference,
     note: m.reason,
   }));
-  return { ...lotFromApi(r), allocations, movements };
+  return { ...lotFromApi(r, names), allocations, movements };
 }
 
-export function receiptFromApi(r: RealReceipt): GoodsReceipt {
+export function receiptFromApi(r: RealReceipt, names?: LocationNames): GoodsReceipt {
   return {
     id: r.id,
     ref: r.ref,
@@ -163,12 +106,12 @@ export function receiptFromApi(r: RealReceipt): GoodsReceipt {
     supplier_id: r.supplier_id ?? "",
     supplier_name: r.supplier_name ?? "",
     warehouse_id: r.location_id ?? "",
-    warehouse_name: r.location_label ?? r.container_number ?? "",
+    warehouse_name: placeName(r.location_id, r.location_label, names) || (r.container_number ?? ""),
     received_on: r.received_on,
     status: r.status,
     reversal_reason: r.reversal_reason,
     notes: r.notes,
-    lines: (r.lines ?? []).map(receiptLineFromApi),
+    lines: ("lines" in r ? r.lines : []).map(receiptLineFromApi),
     version: r.version,
     created_at: r.created_at,
     updated_at: r.updated_at,
