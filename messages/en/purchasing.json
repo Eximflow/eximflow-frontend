@@ -134,7 +134,8 @@
     "supplier_not_invited": "That supplier wasn't asked to quote.",
     "exceeds_purchase_order": "That's more than what's left to pay ({left}).",
     "payee_not_supplier": "The payee must be this order's supplier.",
-    "outgoing_payment_locked": "A recorded payment takes notes and references only. Cancel it and record again."
+    "outgoing_payment_locked": "A recorded payment takes notes and references only. Cancel it and record again.",
+    "lot_on_hold": "This lot is on hold, so it can't be reserved."
   },
   "common": {
     "cancel": "Cancel",
@@ -482,7 +483,12 @@
     "showLots": "Show lots",
     "emptyTitle": "No stock yet",
     "emptyBody": "Stock appears when goods are received against purchase orders, or add opening stock.",
-    "cardOnHand": "{qty} {unit} on hand · {lots, plural, one {# lot} other {# lots}}"
+    "cardOnHand": "{qty} {unit} on hand · {lots, plural, one {# lot} other {# lots}}",
+    "status": "Status",
+    "allocated": "Allocated",
+    "available": "Available",
+    "blocked": "On hold or expired",
+    "metaHold": "{expiring, plural, =0 {Nothing expiring in 90 days} one {# expiring in 90 days} other {# expiring in 90 days}} · {held, plural, =0 {nothing on hold} one {# on hold} other {# on hold}}"
   },
   "lot": {
     "noun": "lot",
@@ -516,7 +522,9 @@
     "noInspections": "No inspections recorded.",
     "noSpecs": "The product has no specification yet.",
     "files": "Files",
-    "receipt": "Goods receipt"
+    "receipt": "Goods receipt",
+    "unitCost": "Unit cost",
+    "received": "Received"
   },
   "allocate": {
     "title": "Reserve stock",
@@ -587,7 +595,8 @@
     "limit": "Specification",
     "result": "Result",
     "conforms": "The lot conforms to the specification.",
-    "notConforms": "The lot does not yet meet the specification."
+    "notConforms": "The lot does not yet meet the specification.",
+    "movesToInspections": "Results are recorded on inspections. This screen moves there soon."
   },
   "preview": {
     "title": "Purchase order {ref}",
@@ -704,5 +713,10 @@
       "quote_not_found": "We couldn't find that quote on this request.",
       "reason_required": "Give a reason for cancelling this RFQ."
     }
+  },
+  "lotStatus": {
+    "available": "Available",
+    "on_hold": "On hold",
+    "reversed": "Reversed"
   }
 }

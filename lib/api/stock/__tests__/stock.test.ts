@@ -20,7 +20,7 @@ import {
   suggestFefo,
   type Lot,
 } from "../index";
-import { grnId, lotFixtures, lotId, whId } from "../fixtures";
+import { coaResultFixtures, grnId, lotFixtures, lotId, whId } from "../fixtures";
 
 async function err(p: Promise<unknown>): Promise<ApiError> {
   try {
@@ -78,13 +78,13 @@ describe("stock logic", () => {
 
   it("knows expiry and what can be reserved", () => {
     expect([expiryState(null, TODAY), expiryState("2026-12-01", TODAY), expiryState("2027-01-15", TODAY), expiryState("2027-12-01", TODAY)]).toEqual(["none", "expired", "expiring", "ok"]);
-    const lot = { qc_status: "passed" as const, expiry_date: "2027-06-01", quantity_on_hand: "100", quantity_reserved: "40" };
+    const lot = { status: "available" as const, expires_on: "2027-06-01", on_hand_qty: "100", allocated_qty: "40" };
     expect(allocationIssue(lot, "60", TODAY)).toBeNull();
     expect(allocationIssue(lot, "61", TODAY)).toMatchObject({ code: "insufficient_stock", params: { free: "60" } });
-    expect(allocationIssue({ ...lot, qc_status: "pending" }, "1", TODAY)).toMatchObject({ code: "lot_not_released" });
-    expect(allocationIssue({ ...lot, expiry_date: "2026-01-01" }, "1", TODAY)).toMatchObject({ code: "lot_expired" });
-    expect(qcChangeIssue({ qc_status: "passed", quantity_reserved: "1" }, "failed")).toMatchObject({ code: "lot_allocated" });
-    expect(qcChangeIssue({ qc_status: "pending", quantity_reserved: "0" }, "failed")).toBeNull();
+    expect(allocationIssue({ ...lot, status: "on_hold" }, "1", TODAY)).toMatchObject({ code: "lot_on_hold" });
+    expect(allocationIssue({ ...lot, expires_on: "2026-01-01" }, "1", TODAY)).toMatchObject({ code: "lot_expired" });
+    expect(qcChangeIssue({ allocated_qty: "1" }, "failed")).toMatchObject({ code: "lot_allocated" });
+    expect(qcChangeIssue({ allocated_qty: "0" }, "failed")).toBeNull();
   });
 
   it("suggests first-expiry-first-out picks with a shortfall", () => {
@@ -100,16 +100,16 @@ describe("stock logic", () => {
 
   it("summarises stock by product", () => {
     const rows = stockByProduct(lotFixtures(), new Date().toISOString().slice(0, 10));
-    const ipa = rows.find((r) => r.sku === "CHM-IPA-99")!;
-    expect(ipa).toMatchObject({ on_hand: "9600", reserved: "3200", free: "6400", lots: 2, warehouses: ["Bhiwandi warehouse"] });
-    expect(rows.find((r) => r.sku === "RCE-1121-SLA")).toMatchObject({ expired: "2500" });
-    expect(rows.find((r) => r.sku === "CHM-AA-GL")).toMatchObject({ not_released: "4000" });
-    expect(rows.some((r) => r.sku === "TEX-TWL-500")).toBe(false);
+    const ipa = rows.find((r) => r.product_sku === "CHM-IPA-99")!;
+    expect(ipa).toMatchObject({ on_hand: "9600", allocated: "3200", available: "6400", lots: 2 });
+    expect(rows.find((r) => r.product_sku === "RCE-1121-SLA")).toMatchObject({ blocked: "2500" });
+    expect(rows.find((r) => r.product_sku === "CHM-AA-GL")).toMatchObject({ blocked: "4000" });
+    expect(rows.some((r) => r.product_sku === "TEX-TWL-500")).toBe(false);
   });
 
   it("checks a certificate of analysis against the spec", () => {
     const specs = specFixtures().filter((s) => s.product_id === lotFixtures()[0].product_id);
-    const ok = coaRows(specs, lotFixtures()[0].results);
+    const ok = coaRows(specs, coaResultFixtures()[lotId(1)]);
     expect(ok.verdict).toBe("pass");
     expect(ok.rows.map((r) => r.verdict)).toEqual(["check", "pass", "pass", "pass", "pass"]);
     expect(ok.canGenerate).toBe(true);
@@ -131,8 +131,8 @@ describe("stock mock: receipts", () => {
     expect(r).toMatchObject({ status: "posted", purchase_order_ref: "PO-26-0032", supplier_name: "Kerala Spice Growers Co-op" });
     expect(r.lines[0]).toMatchObject({ accepted_qty: "6950", lot_no: `${r.ref}/1` });
     const lot = await api.lot(r.lines[0].lot_id!);
-    expect(lot).toMatchObject({ qc_status: "pending", quantity_on_hand: "6950", quantity_free: "6950", goods_receipt_ref: r.ref });
-    expect((await err(api.allocate(lot.id, { subject_type: "sales_order", subject_id: SALES_ORDERS[0].id, quantity: "1" }))).code).toBe("lot_not_released");
+    expect(lot).toMatchObject({ status: "on_hold", on_hand_qty: "6950", available_qty: "0", goods_receipt_ref: r.ref });
+    expect((await err(api.allocate(lot.id, { subject_type: "sales_order", subject_id: SALES_ORDERS[0].id, quantity: "1" }))).code).toBe("lot_on_hold");
   });
 
   it("refuses drafts, over-receipts and mismatched quantities", async () => {
@@ -151,7 +151,7 @@ describe("stock mock: receipts", () => {
     expect((await err(api.reverseReceipt(fresh.id, " ", fresh.version))).code).toBe("reason_required");
     const rev = await api.reverseReceipt(fresh.id, "Booked to the wrong warehouse", fresh.version);
     expect(rev.status).toBe("reversed");
-    expect((await api.lot(lotId(6))).quantity_on_hand).toBe("0");
+    expect((await api.lot(lotId(6))).on_hand_qty).toBe("0");
   });
 
   it("lists the receipts of a purchase order once it's issued", async () => {
@@ -166,22 +166,22 @@ describe("stock mock: receipts", () => {
 describe("stock mock: lots, allocations, inspections", () => {
   it("lists lots by expiry and summarises stock", async () => {
     const page = await api.lots();
-    expect(page.items[0].lot_no).toBe("RCE-2512-07");
-    expect(page.items.some((l) => l.quantity_on_hand === "0")).toBe(false);
-    expect((await api.lots({ expiring_within_days: 30 })).items.map((l) => l.lot_no)).toEqual(["RCE-2512-07", "IPA-2609-01"]);
-    expect((await api.lots({ qc_status: "on_hold" })).items.map((l) => l.lot_no)).toEqual(["AA-2611-IBC"]);
-    const stock = await api.stock({ q: "cardamom" });
-    expect(stock).toEqual([expect.objectContaining({ on_hand: "1980", reserved: "1200", free: "780" })]);
+    expect(page.items[0].ref).toBe("RCE-2512-07");
+    expect(page.items.some((l) => l.on_hand_qty === "0")).toBe(false);
+    expect((await api.lots({ expiring_within_days: 30 })).items.map((l) => l.ref)).toEqual(["RCE-2512-07", "IPA-2609-01"]);
+    expect((await api.lots({ status: "on_hold" })).items.map((l) => l.ref)).toEqual(["AA-2611-IBC"]);
+    const stock = (await api.stock({ product_id: (await api.lot(lotId(3))).product_id })).items;
+    expect(stock).toEqual([expect.objectContaining({ on_hand: "1980", allocated: "1200", available: "780" })]);
   });
 
   it("reserves free released stock and releases it", async () => {
     const after = await api.allocate(lotId(3), { subject_type: "shipment", subject_id: SHIPMENTS[2].id, quantity: "500" });
-    expect(after).toMatchObject({ quantity_reserved: "1700", quantity_free: "280" });
-    expect(after.movements.at(-1)).toMatchObject({ kind: "allocation", quantity: "500", ref: "EXP-0433" });
+    expect(after).toMatchObject({ allocated_qty: "1700", available_qty: "280" });
+    expect(after.allocations.at(-1)).toMatchObject({ quantity: "500", target: "shipment_line", target_ref: "EXP-0433", status: "active" });
     expect((await err(api.allocate(lotId(3), { subject_type: "shipment", subject_id: SHIPMENTS[2].id, quantity: "281" }))).fieldErrors).toEqual({ quantity: "insufficient_stock" });
     expect((await err(api.allocate(lotId(4), { subject_type: "sales_order", subject_id: SALES_ORDERS[1].id, quantity: "1" }))).code).toBe("lot_expired");
     const released = await api.deallocate(lotId(3), after.allocations.at(-1)!.id);
-    expect(released.quantity_reserved).toBe("1200");
+    expect(released.allocated_qty).toBe("1200");
   });
 
   it("won't fail a reserved lot; an inspection sets QC on its lots", async () => {
@@ -189,17 +189,18 @@ describe("stock mock: lots, allocations, inspections", () => {
     expect((await err(api.updateLot(crd.id, { qc_status: "failed" }, crd.version))).code).toBe("lot_allocated");
     const ins = await api.createInspection({ agency: "Bureau Tropical Inspections", inspected_on: "2026-11-30", lot_ids: [lotId(6)], result: "passed" });
     expect(ins.lot_nos).toEqual(["CPW-W-2612"]);
-    expect((await api.lot(lotId(6))).qc_status).toBe("passed");
+    expect((await api.lot(lotId(6))).status).toBe("available");
     expect((await err(api.createInspection({ agency: "X", inspected_on: "2026-11-30", lot_ids: [lotId(7)], result: "failed" }))).code).toBe("lot_allocated");
     expect((await api.inspections({ lot_id: lotId(6) })).map((i) => i.ref)).toEqual([ins.ref]);
   });
 
   it("creates opening stock and records CoA results with versions", async () => {
     const lot = await api.createLot({ product_id: fixtureId(0x11, 9), warehouse_id: whId(4), lot_no: "GVT-OPEN-1", quantity: "288" });
-    expect(lot).toMatchObject({ unit: "MTK", qc_status: "pending", quantity_free: "288" });
+    expect(lot).toMatchObject({ unit: "MTK", status: "on_hold", on_hand_qty: "288", available_qty: "0" });
     expect((await err(api.createLot({ product_id: fixtureId(0x11, 9), warehouse_id: whId(4), lot_no: "GVT-OPEN-1", quantity: "1" }))).code).toBe("lot_no_taken");
     const next = await api.updateLot(lot.id, { results: [{ spec_id: "s", value: "1", text_value: null }], qc_status: "passed" }, lot.version);
-    expect(next).toMatchObject({ version: 2, qc_status: "passed" });
+    expect(next).toMatchObject({ version: 2, status: "available" });
+    expect((await api.lotCoa(lot.id)).results).toHaveLength(1);
     expect((await err(api.updateLot(lot.id, { batch_no: "x" }, lot.version))).status).toBe(412);
   });
 

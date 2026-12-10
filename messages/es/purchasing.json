@@ -134,7 +134,8 @@
     "supplier_not_invited": "Ese proveedor no fue invitado a cotizar.",
     "exceeds_purchase_order": "Es más de lo que queda por pagar ({left}).",
     "payee_not_supplier": "El beneficiario debe ser el proveedor de este pedido.",
-    "outgoing_payment_locked": "Un pago registrado solo admite notas y referencias. Cancélalo y regístralo de nuevo."
+    "outgoing_payment_locked": "Un pago registrado solo admite notas y referencias. Cancélalo y regístralo de nuevo.",
+    "lot_on_hold": "Este lote está en espera, por lo que no se puede reservar."
   },
   "common": {
     "cancel": "Cancelar",
@@ -482,7 +483,12 @@
     "showLots": "Mostrar lotes",
     "emptyTitle": "Aún no hay inventario",
     "emptyBody": "El inventario aparece cuando se recibe mercancía contra órdenes de compra, o puedes añadir inventario inicial.",
-    "cardOnHand": "{qty} {unit} en existencias · {lots, plural, one {# lote} other {# lotes}}"
+    "cardOnHand": "{qty} {unit} en existencias · {lots, plural, one {# lote} other {# lotes}}",
+    "status": "Estado",
+    "allocated": "Asignado",
+    "available": "Disponible",
+    "blocked": "En espera o caducado",
+    "metaHold": "{expiring, plural, =0 {Nada caduca en 90 días} one {# caduca en 90 días} other {# caducan en 90 días}} · {held, plural, =0 {nada en espera} one {# en espera} other {# en espera}}"
   },
   "lot": {
     "noun": "lote",
@@ -516,7 +522,9 @@
     "noInspections": "No hay inspecciones registradas.",
     "noSpecs": "El producto aún no tiene especificación.",
     "files": "Archivos",
-    "receipt": "Recepción de mercancía"
+    "receipt": "Recepción de mercancía",
+    "unitCost": "Costo unitario",
+    "received": "Recibido"
   },
   "allocate": {
     "title": "Reservar inventario",
@@ -587,7 +595,8 @@
     "limit": "Especificación",
     "result": "Resultado",
     "conforms": "El lote cumple la especificación.",
-    "notConforms": "El lote todavía no cumple la especificación."
+    "notConforms": "El lote todavía no cumple la especificación.",
+    "movesToInspections": "Los resultados se registran en las inspecciones. Esta pantalla se mudará pronto allí."
   },
   "preview": {
     "title": "Orden de compra {ref}",
@@ -704,5 +713,10 @@
       "quote_not_found": "No encontramos esa cotización en esta solicitud.",
       "reason_required": "Indique el motivo para cancelar esta solicitud."
     }
+  },
+  "lotStatus": {
+    "available": "Disponible",
+    "on_hold": "En espera",
+    "reversed": "Revertido"
   }
 }
