@@ -65,18 +65,18 @@
     },
     "issues": {
       "iban_format": "Un IBAN inizia con un codice paese di 2 lettere e 2 cifre di controllo.",
-      "iban_country": "{country} non usa gli IBAN. Inserisci invece il numero di conto.",
+      "iban_country": "{country} non usa gli IBAN. Inserisca invece il numero di conto.",
       "iban_length": "Un IBAN di {country} ha {expected} caratteri; questo ne ha {actual}.",
       "iban_bban_format": "La parte banca e conto non corrisponde al formato IBAN di {country}.",
-      "iban_checksum": "Le cifre di controllo dell'IBAN non corrispondono. Controlla eventuali errori di battitura.",
+      "iban_checksum": "Le cifre di controllo dell'IBAN non corrispondono. Controlli eventuali errori di battitura.",
       "bic_format": "Un SWIFT/BIC ha 8 o 11 caratteri: banca, paese, località (e filiale).",
       "bic_country_mismatch": "Questo SWIFT/BIC è di {actual}, ma il conto è in {expected}.",
       "account_number_invalid": "Un numero di conto ha da 4 a 34 lettere e cifre.",
       "ifsc_invalid": "Un IFSC ha 11 caratteri: 4 lettere, uno zero, poi 6 lettere o cifre.",
-      "number_required": "Inserisci il numero di conto o l'IBAN.",
-      "routing_type_invalid": "Scegli un tipo di codice di instradamento."
+      "number_required": "Inserisca il numero di conto o l'IBAN.",
+      "routing_type_invalid": "Scelga un tipo di codice di instradamento."
     },
-    "description": "Dove paghi il soggetto e dove vanno i rimborsi. I dati modificati restano non pagabili finché una seconda persona non li verifica.",
+    "description": "Dove Lei paga il soggetto e dove vanno i rimborsi. I dati modificati restano non pagabili finché una seconda persona non li verifica.",
     "add": "Aggiungi conto bancario",
     "addTitle": "Aggiungi conto bancario",
     "editTitle": "Modifica {label}",
@@ -92,13 +92,13 @@
     "verifiedBy": "Verificato da {name} · {method}",
     "changedBy": "Inserito o modificato da {name}",
     "someone": "un collega",
-    "maskedLabel": "Numero completo nascosto per il tuo ruolo",
+    "maskedLabel": "Numero completo nascosto per il Suo ruolo",
     "emptyTitle": "Nessun conto bancario",
-    "emptyBody": "Aggiungi il conto su cui paghi. Una seconda persona lo verifica prima di qualsiasi pagamento.",
-    "newNeedsVerify": "I nuovi conti partono non verificati: qualcuno diverso da te deve verificarli prima che il denaro possa andarci.",
+    "emptyBody": "Aggiunga il conto su cui Lei paga. Una seconda persona lo verifica prima di qualsiasi pagamento.",
+    "newNeedsVerify": "I nuovi conti partono non verificati: qualcuno diverso da Lei deve verificarli prima che il denaro possa andarci.",
     "resetTitle": "Questa modifica va verificata di nuovo",
     "resetWarning": "Modificare uno di questi dati richiede che una seconda persona li verifichi di nuovo. Renderlo predefinito mantiene la verifica.",
-    "maskedEdit": "I numeri completi sono nascosti per il tuo ruolo. Lascia vuoto un campo per mantenerlo.",
+    "maskedEdit": "I numeri completi sono nascosti per il Suo ruolo. Lasci vuoto un campo per mantenerlo.",
     "added": "Conto bancario aggiunto",
     "saved": "Conto bancario salvato",
     "savedNeedsVerify": "Salvato. Una seconda persona deve verificare i nuovi dati prima del pagamento.",
@@ -128,17 +128,17 @@
       "intermediaryBank": "Banca intermediaria",
       "intermediarySwift": "SWIFT / BIC intermediario",
       "default": "Conto predefinito per questa valuta",
-      "keepMasked": "Lascia vuoto per mantenere {value}"
+      "keepMasked": "Lasci vuoto per mantenere {value}"
     }
   },
   "taxIds": {
     "untyped": "Altra registrazione",
     "warningChecksum": "La cifra di controllo di questo {name} non corrisponde. Salvato, ma controllalo per eventuali errori di battitura.",
     "issues": {
-      "tax_id_required": "Inserisci il {name}.",
+      "tax_id_required": "Inserisca il {name}.",
       "tax_id_format": "Questo {name} non ha il formato corretto ({hint}).",
       "tax_id_prefix": "Un {name} non può iniziare con {prefix}.",
-      "tax_id_checksum": "La cifra di controllo di questo {name} non corrisponde. Controlla eventuali errori di battitura.",
+      "tax_id_checksum": "La cifra di controllo di questo {name} non corrisponde. Controlli eventuali errori di battitura.",
       "tax_id_type_unknown": "{type} non è un identificativo usato da questo paese. Usane uno tra: {allowed}.",
       "tax_id_duplicate": "Questo {type} è già nell'elenco."
     },
@@ -148,26 +148,26 @@
     "onDocuments": "sui documenti"
   },
   "issues": {
-    "legal_name_required": "Inserisci la ragione sociale.",
+    "legal_name_required": "Inserisca la ragione sociale.",
     "legal_name_too_long": "La ragione sociale può avere fino a 300 caratteri.",
-    "roles_required": "Scegli almeno un ruolo.",
-    "country_required": "Scegli il paese.",
-    "currency_invalid": "Scegli una valuta.",
-    "credit_limit_pair": "Inserisci l'importo del limite di credito e la sua valuta insieme.",
+    "roles_required": "Scelga almeno un ruolo.",
+    "country_required": "Scelga il paese.",
+    "currency_invalid": "Scelga una valuta.",
+    "credit_limit_pair": "Inserisca l'importo del limite di credito e la sua valuta insieme.",
     "credit_limit_positive": "Il limite di credito deve essere maggiore di zero.",
     "payment_terms_range": "I termini di pagamento vanno da 0 a 365 giorni.",
     "email_domain_invalid": "Non è un dominio email.",
     "website_invalid": "Non è un indirizzo di sito web.",
-    "language_invalid": "Scegli una lingua.",
+    "language_invalid": "Scelga una lingua.",
     "too_many_tax_ids": "Un soggetto può avere fino a 10 registrazioni.",
     "too_many_email_domains": "Un soggetto può avere fino a 20 domini email."
   },
   "contacts": {
     "issues": {
-      "name_required": "Inserisci il nome del contatto.",
+      "name_required": "Inserisca il nome del contatto.",
       "email_invalid": "Questo indirizzo email non è valido.",
-      "phone_invalid": "Inserisci il numero di telefono con il prefisso internazionale, ad esempio +49 40 1234567.",
-      "whatsapp_invalid": "Inserisci il numero WhatsApp con il prefisso internazionale, ad esempio +971 50 1234567.",
+      "phone_invalid": "Inserisca il numero di telefono con il prefisso internazionale, ad esempio +49 40 1234567.",
+      "whatsapp_invalid": "Inserisca il numero WhatsApp con il prefisso internazionale, ad esempio +971 50 1234567.",
       "unreachable": "Aggiungi almeno un'email, un telefono o un numero WhatsApp.",
       "channel_without_value": "Aggiungi prima il numero o l'indirizzo del canale preferito."
     },
@@ -204,11 +204,11 @@
   },
   "addresses": {
     "issues": {
-      "line1_required": "Inserisci l'indirizzo.",
-      "city_required": "Inserisci la città.",
-      "country_required": "Scegli il paese.",
+      "line1_required": "Inserisca l'indirizzo.",
+      "city_required": "Inserisca la città.",
+      "country_required": "Scelga il paese.",
       "postal_invalid": "Questo CAP non sembra corretto per il paese (ad esempio {example}).",
-      "region_required": "Scegli lo stato, la provincia o la regione."
+      "region_required": "Scelga lo stato, la provincia o la regione."
     },
     "description": "Sede legale, fatturazione, spedizione e ritiro. Un predefinito per tipo.",
     "add": "Aggiungi indirizzo",
@@ -258,7 +258,7 @@
       "notary": "Notaio"
     },
     "providers": {
-      "seller": "Venditore (tu)",
+      "seller": "Venditore (Lei)",
       "buyer": "Acquirente",
       "supplier": "Fornitore",
       "forwarder": "Spedizioniere",
@@ -272,12 +272,12 @@
     },
     "refreshed": "{count, plural, =0 {Nessuna spedizione aperta da aggiornare} one {Aggiornata # spedizione aperta} other {Aggiornate # spedizioni aperte}}",
     "issues": {
-      "type_required": "Scegli il documento.",
+      "type_required": "Scelga il documento.",
       "type_taken": "Questo cliente ha già una regola per quel documento. Modificala.",
       "originals_range": "Gli originali vanno da 0 a 20.",
       "copies_range": "Le copie vanno da 0 a 50.",
       "lead_time_range": "Il tempo di anticipo va da 0 a 365 giorni.",
-      "conditional_needs_conditions": "Indica quando serve questo documento, oppure rendilo obbligatorio.",
+      "conditional_needs_conditions": "Indichi quando serve questo documento, oppure lo renda obbligatorio.",
       "not_customer": "Le regole sui documenti sono previste per i clienti (soggetti con il ruolo di cliente)."
     },
     "description": "Cosa serve a questo cliente su ogni spedizione, o solo al verificarsi di certe condizioni. Le modifiche aggiornano le sue spedizioni aperte.",
@@ -329,7 +329,7 @@
       "payments": "Termini di pagamento",
       "categories": "Categorie di prodotto",
       "hs": "Codici HS che iniziano con",
-      "hsInvalid": "Usa cifre HS separate da virgole, ad esempio 2933, 3204.",
+      "hsInvalid": "Usi cifre HS separate da virgole, ad esempio 2933, 3204.",
       "lc": "Lettera di credito",
       "lcYes": "Solo con L/C",
       "lcNo": "Solo senza L/C",
@@ -375,23 +375,23 @@
     }
   },
   "facts": {
-    "title": "Appreso dalla tua storia",
+    "title": "Appreso dalla Sua storia",
     "suggested": "Suggerito dall'IA",
     "confident": "{percent}% di affidabilità",
     "pending": "{count, plural, =0 {Nulla da verificare} one {# dato da verificare} other {# dati da verificare}}",
     "confirm": "Conferma dato",
     "reject": "Dimentica",
     "statuses": {
-      "proposed": "In attesa di te",
+      "proposed": "In attesa di Lei",
       "confirmed": "Confermato",
       "rejected": "Dimenticato",
       "expired": "Scaduto"
     },
     "refusals": {
       "not_proposed": "Solo un dato suggerito può essere confermato o rifiutato.",
-      "no_permission": "Il tuo ruolo non può confermare o rifiutare i dati appresi."
+      "no_permission": "Il Suo ruolo non può confermare o rifiutare i dati appresi."
     },
-    "pendingNote": "{count, plural, one {# in attesa di te} other {# in attesa di te}}. Si usano solo i dati confermati.",
+    "pendingNote": "{count, plural, one {# in attesa di Lei} other {# in attesa di Lei}}. Si usano solo i dati confermati.",
     "allDecided": "Nessun dato in attesa. Si usano solo i dati confermati.",
     "confirmLabel": "Conferma: {text}",
     "rejectLabel": "Dimentica: {text}",
@@ -408,9 +408,9 @@
   },
   "merge": {
     "refusals": {
-      "same_party": "Scegli due soggetti diversi da unire.",
+      "same_party": "Scelga due soggetti diversi da unire.",
       "archived": "Ripristina i soggetti archiviati prima di unirli.",
-      "no_permission": "Il tuo ruolo non può unire i soggetti."
+      "no_permission": "Il Suo ruolo non può unire i soggetti."
     },
     "duplicateReasons": {
       "same_tax_id": "Stesso numero di registrazione",
@@ -434,19 +434,19 @@
     "combinedRoles": "Ruoli: {roles}",
     "combinedIds": "Registrazioni: {ids}",
     "moves": "Contatti, indirizzi, conti bancari e attività aperte di {name} passano al nuovo record. I conti bancari mantengono la verifica.",
-    "taxClash": "Entrambi i record hanno un {types} diverso. Verifica quale sia giusto prima di unire.",
+    "taxClash": "Entrambi i record hanno un {types} diverso. Verifichi quale sia giusto prima di unire.",
     "submit": "Unisci {from} in {into}",
     "submitEmpty": "Unisci",
     "done": "Unito. {contacts, plural, one {# contatto} other {# contatti}} e {records, plural, one {# record} other {# record}} spostati.",
     "movesTitle": "Passa da {name}",
     "noMoves": "Nient'altro passa.",
-    "reverifyBank": "Verifica di nuovo {count, plural, one {il conto bancario spostato} other {# conti bancari spostati}}",
+    "reverifyBank": "Verifichi di nuovo {count, plural, one {il conto bancario spostato} other {# conti bancari spostati}}",
     "doneMoved": "Unito. {records, plural, one {# record} other {# record}} spostati in {name}.",
     "irreversible": "Un'unione non si può annullare. Il duplicato viene archiviato e i suoi record passano in modo definitivo al soggetto rimasto."
   },
   "credit": {
     "sources": {
-      "internal": "Impostato da te",
+      "internal": "Impostato da Lei",
       "credit_insurer": "Assicuratore del credito",
       "export_credit_agency": "Agenzia di credito all'esportazione",
       "bank": "Banca"
@@ -468,10 +468,10 @@
     },
     "issues": {
       "amount_positive": "Il limite deve essere maggiore di zero.",
-      "currency_required": "Scegli la valuta.",
-      "valid_from_required": "Scegli quando inizia il limite.",
+      "currency_required": "Scelga la valuta.",
+      "valid_from_required": "Scelga quando inizia il limite.",
       "valid_to_before_from": "La data di fine è precedente alla data di inizio.",
-      "provider_required": "Indica l'assicuratore, l'agenzia o la banca che ha fissato questo limite."
+      "provider_required": "Indichi l'assicuratore, l'agenzia o la banca che ha fissato questo limite."
     },
     "title": "Limite di credito",
     "description": "Quanto possono arrivare a sommare gli ordini aperti e le fatture non pagate prima che un ordine richieda approvazione.",
@@ -486,7 +486,7 @@
     "receivables": "Fatture non pagate",
     "exposureTotal": "Esposizione",
     "available": "Disponibile",
-    "history": "Storico",
+    "history": "Cronologia",
     "openEnded": "senza data di fine",
     "emptyTitle": "Nessun limite di credito",
     "emptyBody": "Gli ordini di questo soggetto non verificano un limite.",
@@ -578,18 +578,18 @@
     "archive": "Archivia",
     "alreadyArchived": "Alcuni sono già archiviati",
     "archived": "{count, plural, =0 {Nessuno archiviato} one {Archiviato # soggetto} other {Archiviati # soggetti}}",
-    "archiveBlocked": "Ancora in uso, quindi non archiviati: {names}. Apri ciascuno per vedere che cosa lo usa."
+    "archiveBlocked": "Ancora in uso, quindi non archiviati: {names}. Apra ciascuno per vedere che cosa lo usa."
   },
   "board": {
     "lockedRole": "Un soggetto può avere più ruoli: cambia i ruoli nella scheda.",
     "lockedCountry": "Cambiare il paese ricontrolla le registrazioni: cambialo nella scheda.",
-    "useArchive": "Usa Archivia nella scheda per archiviare un soggetto.",
+    "useArchive": "Usi Archivia nella scheda per archiviare un soggetto.",
     "addIn": "Aggiungi un soggetto come {group}",
     "empty": "Nessun soggetto qui"
   },
   "empty": {
-    "title": "Tutti i tuoi partner commerciali, in un unico posto",
-    "body": "Aggiungi una volta i tuoi acquirenti, fornitori, spedizionieri e banche; ogni offerta, ordine e documento li prende da qui.",
+    "title": "Tutti i Suoi partner commerciali, in un unico posto",
+    "body": "Aggiunga una volta i Suoi acquirenti, fornitori, spedizionieri e banche; ogni offerta, ordine e documento li prende da qui.",
     "filteredTitle": "Nessun soggetto corrisponde",
     "filteredBody": "Prova un'altra ricerca o cancella i filtri."
   },
@@ -619,10 +619,10 @@
     "legalName": "Ragione sociale",
     "legalNameHelp": "Come nel loro certificato di registrazione e nelle fatture.",
     "displayName": "Nome breve",
-    "displayNameHelp": "Come lo chiama il tuo team.",
+    "displayNameHelp": "Come lo chiama il Suo team.",
     "roles": "Ruoli",
-    "rolesHelp": "Un soggetto può avere più ruoli: uno spedizioniere che è anche il tuo spedizioniere doganale.",
-    "rolesPlaceholder": "Scegli i ruoli",
+    "rolesHelp": "Un soggetto può avere più ruoli: uno spedizioniere che è anche il Suo spedizioniere doganale.",
+    "rolesPlaceholder": "Scelga i ruoli",
     "country": "Paese",
     "website": "Sito web",
     "emailDomains": "Domini email",
@@ -655,7 +655,7 @@
     "duplicateList": "Possibili duplicati",
     "openExisting": "Apri {name}",
     "addAnyway": "Aggiungi comunque",
-    "duplicateBlocked": "Verifica prima il possibile duplicato"
+    "duplicateBlocked": "Verifichi prima il possibile duplicato"
   },
   "edit": {
     "title": "Modifica {name}",
@@ -670,8 +670,8 @@
     "newPurchaseOrder": "Nuovo ordine di acquisto",
     "message": "Messaggio",
     "edit": "Modifica dati",
-    "history": "Storico",
-    "historyOf": "Storico di {name}",
+    "history": "Cronologia",
+    "historyOf": "Cronologia di {name}",
     "merge": "Unisci con un duplicato…",
     "inactiveBanner": "Inattivo: conservato per i record passati e ancora modificabile, ma non proposto su nuove offerte e ordini.",
     "comments": "Commenti",
@@ -696,7 +696,7 @@
     "money": "Denaro",
     "files": "File",
     "messages": "Messaggi",
-    "history": "Storico"
+    "history": "Cronologia"
   },
   "overview": {
     "attention": "Richiede attenzione",
@@ -724,14 +724,14 @@
     "title": "Verifica {label}",
     "description": "{party} · una seconda persona conferma questi dati",
     "ruleTitle": "Chiamali su un numero che avevi già",
-    "rule": "Non quello dell'email o della lettera che ha modificato i dati. Verifica con loro l'intestatario, la banca e il numero di conto.",
+    "rule": "Non quello dell'email o della lettera che ha modificato i dati. Verifichi con loro l'intestatario, la banca e il numero di conto.",
     "changedBy": "Modificato da",
-    "maskedNote": "I numeri completi sono nascosti per il tuo ruolo; verificali con qualcuno che può vederli.",
-    "method": "Come hai verificato",
-    "note": "Cosa hai verificato e con chi",
+    "maskedNote": "I numeri completi sono nascosti per il Suo ruolo; li verifichi con qualcuno che può vederli.",
+    "method": "Come ha verificato",
+    "note": "Cosa ha verificato e con chi",
     "notePlaceholder": "Ho chiamato il loro ufficio contabilità sul numero del contratto 2024; hanno confermato intestatario e numero di conto.",
     "noteIssues": {
-      "too_short": "Scrivi almeno 3 caratteri.",
+      "too_short": "Scriva almeno 3 caratteri.",
       "too_long": "Resta sotto i 500 caratteri."
     },
     "submit": "Verifica conto",
@@ -772,7 +772,7 @@
   },
   "messages": {
     "write": "Scrivi a loro",
-    "writeHelp": "I messaggi seguono le tue regole di approvazione: nulla viene inviato senza di esse.",
+    "writeHelp": "I messaggi seguono le Sue regole di approvazione: nulla viene inviato senza di esse.",
     "compose": "Nuovo messaggio",
     "noRecipients": "Nessun contatto con email o telefono ancora.",
     "log": "Registro comunicazioni",

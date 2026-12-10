@@ -5,7 +5,7 @@
     "new": "Registra dichiarazione",
     "empty": {
       "title": "Nessuna dichiarazione ancora",
-      "body": "Registra ogni dichiarazione che il tuo spedizioniere doganale presenta, poi lo sdoganamento e l'uscita, così incentivi e tracciamento della spedizione seguono."
+      "body": "Registri ogni dichiarazione che il Suo spedizioniere doganale presenta, poi lo sdoganamento e l'uscita, così incentivi e tracciamento della spedizione seguono."
     },
     "filters": {
       "all": "Tutte",
@@ -34,7 +34,7 @@
       "baseCurrency": "Valuta doganale",
       "exitRef": "Riferimento di uscita"
     },
-    "stuck": "Depositata {days, plural, one {# giorno fa} other {# giorni fa}} e non ancora sdoganata",
+    "stuck": "Presentata {days, plural, one {# giorno fa} other {# giorni fa}} e non ancora sdoganata",
     "total": "Valore doganale delle dichiarazioni attive",
     "nounPlural": "dichiarazioni",
     "search": "Cerca numero, spedizione o tipo",
@@ -42,14 +42,14 @@
     "emptyFiltered": "Nessuna dichiarazione corrisponde a questi filtri",
     "exportCsv": "Esporta CSV",
     "boardLocked": "Le dichiarazioni si spostano quando si registrano gli eventi doganali, non trascinandole.",
-    "noNumber": "Non ancora depositata",
+    "noNumber": "Non ancora presentata",
     "noFlags": "Nessun regime richiesto",
     "notApplicable": "Non necessario",
     "warnings": "{count, plural, one {# elemento da verificare} other {# elementi da verificare}}",
     "stuckChip": "Bloccata",
-    "stuckHint": "Depositata da più di 3 giorni e non ancora sdoganata: sollecita lo spedizioniere doganale.",
+    "stuckHint": "Presentata da più di 3 giorni e non ancora sdoganata: solleciti lo spedizioniere doganale.",
     "open": "Apri dichiarazione",
-    "openJob": "Apri pratica dello spedizioniere",
+    "openJob": "Apri pratica",
     "openShipment": "Apri spedizione",
     "groups": {
       "dates": "Date"
@@ -58,14 +58,14 @@
   },
   "status": {
     "draft": "Bozza",
-    "filed": "Depositata",
+    "filed": "Presentata",
     "cleared": "Sdoganata",
     "completed": "Completata",
     "cancelled": "Annullata"
   },
   "step": {
     "draft": "Bozza",
-    "filed": "Depositata",
+    "filed": "Presentata",
     "cleared": "Sdoganata",
     "exited": "Merce uscita",
     "cancelled": "Annullata"
@@ -77,7 +77,7 @@
   },
   "flags": {
     "rodtep_claimed": "RoDTEP",
-    "drawback_claimed": "Restituzione di dazi (drawback)",
+    "drawback_claimed": "Drawback",
     "licence_claimed": "Licenza",
     "igst_status": "IGST: {value}",
     "igstValue": {
@@ -110,19 +110,19 @@
       "pack": "Richiesto da {country}",
       "notes": "Note"
     },
-    "draftHint": "Salva senza numero e data per tenerla come bozza; viene depositata quando sono noti entrambi.",
+    "draftHint": "Salva senza numero e data per tenerla come bozza; viene presentata quando sono noti entrambi.",
     "lockedHint": "Sdoganata: numero e data non si possono modificare. Registra invece una modifica.",
     "prefill": "Compilata dalla fattura commerciale",
     "issues": "{count, plural, one {# campo richiede} other {# campi richiedono}} attenzione",
-    "warnings": "{count, plural, one {# elemento da verificare} other {# elementi da verificare}} con la copia depositata",
+    "warnings": "{count, plural, one {# elemento da verificare} other {# elementi da verificare}} con la copia presentata",
     "save": "Salva dichiarazione",
     "saveDraft": "Salva come bozza",
     "declaration": "Dichiarazione",
     "type": "Tipo di dichiarazione",
     "forShipment": "Per {ref} · {country}",
     "noTypeTitle": "Nessun tipo di dichiarazione per questa spedizione",
-    "filedOn": "Depositata dal tuo spedizioniere doganale il {system}",
-    "willFile": "Numero e data inseriti: si salva come depositata.",
+    "filedOn": "Presentata dal Suo spedizioniere doganale il {system}",
+    "willFile": "Numero e data inseriti: si salva come presentata.",
     "baseValueHelp": "Calcolato come valore × cambio se lasciato vuoto.",
     "computedBase": "Valore × cambio = {value}",
     "linesHint": "Incolla da Excel; Tab aggiunge una riga.",
@@ -135,7 +135,7 @@
     "close": "Chiudi",
     "reload": "Carica l'ultima versione",
     "conflictTitle": "Qualcun altro ha modificato questa dichiarazione",
-    "conflictBody": "Le tue modifiche non sono state salvate. Carica l'ultima versione, poi ripeti la modifica.",
+    "conflictBody": "Le Sue modifiche non sono state salvate. Carichi l'ultima versione, poi ripeta la modifica.",
     "saved": "{name} salvata",
     "recorded": "{name} registrata come {status}"
   },
@@ -146,10 +146,10 @@
     "ref": "Riferimento",
     "note": "Nota",
     "save": "Registra evento",
-    "none": "Non c'è nulla da registrare finché la dichiarazione non è depositata.",
+    "none": "Non c'è nulla da registrare finché la dichiarazione non è presentata.",
     "allDone": "Sdoganamento e uscita sono registrati. Le modifiche si registrano dalla dichiarazione quando la dogana le approva.",
     "clearedHint": "Lo sdoganamento fa avanzare la fase doganale della spedizione; l'uscita (EGM o equivalente) segue quando la merce esce.",
-    "dateRequired": "Inserisci la data.",
+    "dateRequired": "Inserisca la data.",
     "progress": "Avanzamento",
     "recorded": "{name} registrato",
     "saveKind": "Registra {name}"
@@ -160,7 +160,7 @@
     "reason": "Motivo",
     "confirm": "Annulla dichiarazione",
     "reasons": {
-      "refiled": "Depositata di nuovo con un nuovo numero",
+      "refiled": "Presentata di nuovo con un nuovo numero",
       "shipmentCancelled": "La spedizione è stata annullata",
       "wrongShipment": "Registrata sulla spedizione sbagliata"
     }
@@ -173,7 +173,7 @@
     "not_cleared": "Registra lo sdoganamento prima dell'uscita.",
     "already_exited": "L'uscita è già registrata.",
     "event_kind_unknown": "Questo non è un evento di questa dichiarazione.",
-    "event_ref_required": "Inserisci {label}.",
+    "event_ref_required": "Inserisca {label}.",
     "event_before_declaration": "L'evento non può essere datato prima della dichiarazione.",
     "event_before_clearance": "La merce non può uscire prima che la dogana l'abbia sdoganata.",
     "event_in_future": "L'evento non può essere datato nel futuro.",
@@ -198,22 +198,22 @@
     "totals": "Totale spese",
     "notes": "Note",
     "save": "Salva pratica",
-    "empty": "Nessuna pratica ancora. Scegli lo spedizioniere doganale e registra i documenti che gli hai inviato.",
+    "empty": "Nessuna pratica ancora. Scelga lo spedizioniere doganale e registri i documenti che Gli ha inviato.",
     "declarations": "Dichiarazioni di questa spedizione",
     "stage": {
       "no_job": "Nessuna pratica ancora",
-      "no_broker": "Scegli lo spedizioniere doganale",
+      "no_broker": "Scelga lo spedizioniere doganale",
       "documents_pending": "Invia i documenti allo spedizioniere",
       "awaiting_checklist": "In attesa della checklist dello spedizioniere",
       "checklist_review": "Checklist da verificare",
       "checklist_returned": "Checklist restituita con correzioni",
       "approved": "Checklist approvata; in attesa di deposito",
-      "filed": "Depositata; in attesa di sdoganamento",
+      "filed": "Presentata; in attesa di sdoganamento",
       "cleared": "Sdoganata"
     },
     "chargeIssues": {
       "required": "Obbligatorio",
-      "not_a_number": "Inserisci un numero",
+      "not_a_number": "Inserisca un numero",
       "negative": "Non può essere negativo"
     },
     "brokerHint": "Soggetti con il ruolo di spedizioniere doganale.",
@@ -222,7 +222,7 @@
     "chargesHint": "Le spese dello spedizioniere in qualsiasi valuta; i totali sono esatti per valuta.",
     "checklistLabel": "Checklist",
     "conflictTitle": "Qualcun altro ha salvato questa pratica",
-    "conflictBody": "Le tue modifiche non sono state salvate. Carica l'ultima versione, poi ripeti la modifica.",
+    "conflictBody": "Le Sue modifiche non sono state salvate. Carichi l'ultima versione, poi ripeta la modifica.",
     "discard": "Scarta modifiche",
     "firstSave": "Non ancora salvata: salvando si avvia la pratica.",
     "noDeclarations": "Nessuna dichiarazione registrata per questa spedizione.",
@@ -333,9 +333,9 @@
   "record": {
     "buyer": "Acquirente",
     "seller": "Venditore",
-    "brokerJob": "Pratica dello spedizioniere",
+    "brokerJob": "Pratica doganale",
     "cancelled": "Annullata. {reason}",
-    "readOnly": "Il tuo ruolo può consultare i registri doganali ma non modificarli.",
+    "readOnly": "Il Suo ruolo può consultare i registri doganali ma non modificarli.",
     "completeFiling": "Aggiungi numero e data",
     "recordEvent": "Registra {name}",
     "edit": "Modifica dichiarazione",
@@ -350,7 +350,7 @@
       "lines": "Righe",
       "events": "Eventi doganali",
       "files": "File",
-      "history": "Storico"
+      "history": "Cronologia"
     }
   },
   "facts": {
@@ -358,7 +358,7 @@
     "drawback_claimed": "Restituzione di dazi richiesta",
     "licence_claimed": "Licenza utilizzata",
     "leo_granted": "Sdoganata (LEO)",
-    "egm_filed": "Uscita depositata (EGM)",
+    "egm_filed": "Uscita presentata (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Svincolo (OOC)"
   }

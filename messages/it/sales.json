@@ -142,7 +142,7 @@
     "buyerPoDate": "Data PO",
     "advance": "Anticipo",
     "balance": "Saldo",
-    "latestShipDate": "Ultima data di spedizione",
+    "latestShipDate": "Data ultima di spedizione",
     "partialShipments": "Spedizioni parziali",
     "transhipment": "Trasbordo",
     "piNumber": "Numero PI",
@@ -168,7 +168,7 @@
     "purchasing": "Acquisti",
     "shipments": "Spedizioni",
     "payments": "Pagamenti",
-    "history": "Storico",
+    "history": "Cronologia",
     "costing": "Costi",
     "versions": "Versioni",
     "responses": "Risposte",
@@ -182,7 +182,7 @@
     "pipeline": "Le richieste che riceve via e-mail, WhatsApp o portale compaiono qui, poi passano a offerte e ordini.",
     "enquiries": "Ogni richiesta dell'acquirente arriva qui, letta dall'IA o inserita a mano.",
     "quotations": "Le offerte che prepara dalle richieste compaiono qui.",
-    "orders": "Gli ordini compaiono qui quando un acquirente accetta un'offerta o inserisce il suo PO.",
+    "orders": "Gli ordini compaiono qui quando un acquirente accetta un'offerta o quando Lei ne registra l'ordine (PO).",
     "followUps": "Nessun seguito ancora. Registri una chiamata, un'e-mail o un incontro, e il passo successivo.",
     "responses": "Nessuna risposta dell'acquirente registrata.",
     "costSheet": "Costi non ancora calcolati. Aggiunga i costi dei fornitori e le voci di costo per vedere la scala dei prezzi."
@@ -198,7 +198,7 @@
     "emptyTitle": "Nessuna attività nella pipeline",
     "emptyColumn": "Niente qui",
     "otherKind": "Le schede restano nella propria corsia: una richiesta diventa offerta quando se ne prepara una, un'offerta diventa ordine quando viene convertita.",
-    "illegalMove": "Un {kind} non può passare da {from} a {to}.",
+    "illegalMove": "{kind}: impossibile passare da {from} a {to}.",
     "moved": "{ref} passa a {status}",
     "noAmounts": "Le richieste non hanno importi",
     "shipmentsMove": "Le spedizioni portano gli ordini a spedito; crei una spedizione dall'ordine.",
@@ -458,7 +458,7 @@
   },
   "lost": {
     "title": "Segna {ref} come persa",
-    "description": "Il motivo resta sulla richiesta e nello storico, così può vedere perché si perdono le trattative."
+    "description": "Il motivo resta sulla richiesta e nella cronologia, così può vedere perché si perdono le trattative."
   },
   "nouns": {
     "enquiries": "richieste",
@@ -675,7 +675,7 @@
   "conflict": {
     "keepMine": "Mantieni le mie modifiche",
     "takeTheirs": "Carica le loro",
-    "quotation": "Qualcun altro ha salvato questa offerta (versione {version}) mentre lei modificava. Mantenga le sue modifiche sopra le loro, oppure carichi le loro."
+    "quotation": "Qualcun altro ha salvato questa offerta (versione {version}) mentre Lei modificava. Mantenga le sue modifiche sopra le loro, oppure carichi le loro."
   },
   "convert": {
     "title": "Converti {ref} in ordine di vendita",
@@ -965,7 +965,7 @@
     "lcAmount": "Importo LC",
     "lcBalance": "Non utilizzato",
     "lcExpiry": "Scade",
-    "lcLatestShipment": "Ultima spedizione",
+    "lcLatestShipment": "Termine di spedizione",
     "lcStatus": {
       "draft_received": "Bozza ricevuta",
       "received": "Ricevuta",

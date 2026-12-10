@@ -76,8 +76,8 @@
     "reason_required": "Indichi un motivo per questa modifica.",
     "not_editable": "Un ordine di acquisto in questo stato non può modificare questi campi.",
     "ack_status": "La conferma del fornitore si può registrare solo su un ordine emesso e aperto.",
-    "subject_archived": "Questa scheda è archiviata. Lo ripristini per modificarla.",
-    "not_a_draft": "Solo una bozza può essere archiviata. Annullila indicando un motivo.",
+    "subject_archived": "Questa scheda è archiviata. La ripristini per modificarla.",
+    "not_a_draft": "Solo una bozza può essere archiviata. La annulli indicando un motivo.",
     "pricing_incomplete": "Mancano ancora: {missing}. L'ordine di acquisto sarà stampato senza totali.",
     "cargo_ready_missing": "Aggiunga la data di merce pronta così da pianificare la spedizione.",
     "unknown_currency": "Scelga una valuta.",
@@ -189,8 +189,8 @@
     "incomplete": "Prezzi mancanti",
     "receive": "Ricevi merce",
     "preview": "Anteprima e invio",
-    "history": "Storico",
-    "historyOf": "Storico di {ref}",
+    "history": "Cronologia",
+    "historyOf": "Cronologia di {ref}",
     "movedTo": "Spostato in {status}",
     "moveTitle": "Spostare {ref} in {status}?",
     "moveBody": {
@@ -218,7 +218,7 @@
     "advances": "Anticipi",
     "bills": "Fatture",
     "documents": "Documenti",
-    "history": "Storico"
+    "history": "Cronologia"
   },
   "lines": {
     "label": "Righe dell'ordine di acquisto",
@@ -251,7 +251,7 @@
     "discard": "Scarta",
     "save": "Salva righe",
     "saved": "Righe salvate",
-    "conflict": "Qualcun altro ha salvato questo ordine mentre lei lo modificava. Ricarichi per vedere la sua versione."
+    "conflict": "Qualcun altro ha salvato questo ordine mentre Lei lo modificava. Ricarichi per vedere la sua versione."
   },
   "terms": {
     "title": "Condizioni",
@@ -299,7 +299,7 @@
     "title": "Registra conferma per {ref}",
     "description": "Il fornitore ha confermato l'ordine. Le sue date aiutano a pianificare la spedizione.",
     "readWithAi": "Leggi la conferma del fornitore con IA",
-    "confirmedOn": "Fornitore ha confermato il",
+    "confirmedOn": "Confermato dal fornitore il",
     "notFuture": "Non può essere successiva a oggi",
     "cargoReady": "Merce pronta",
     "cargoHint": "Quando il fornitore dice che la merce sarà pronta.",
@@ -677,7 +677,7 @@
     "validUntilLabel": "Valida fino al",
     "saveQuote": "Salva offerta",
     "newTitle": "Nuova RdO",
-    "newHint": "I fornitori ricevono la richiesta; lei inserisce le offerte man mano che arrivano.",
+    "newHint": "I fornitori ricevono la richiesta; Lei inserisce le offerte man mano che arrivano.",
     "suppliers": "Fornitori",
     "productRequired": "Scelga il prodotto",
     "quantityRequired": "Inserisca la quantità",

@@ -5,7 +5,7 @@
     "new": "Aggiungi lettera di credito",
     "empty": {
       "title": "Nessuna lettera di credito ancora",
-      "body": "Incolli l'MT700 dell'acquirente per leggerne i termini, esaminare ogni clausola e seguire i prelievi rispetto al saldo."
+      "body": "Incolli l'MT700 dell'acquirente per leggerne i termini, esaminare ogni clausola e seguire i utilizzi rispetto al saldo."
     },
     "filters": {
       "active": "Attive",
@@ -21,7 +21,7 @@
       "amount": "Importo",
       "utilised": "Utilizzato",
       "balance": "Saldo",
-      "latestShipment": "Ultima spedizione",
+      "latestShipment": "Termine di spedizione",
       "expiry": "Scadenza",
       "status": "Stato",
       "currency": "Valuta",
@@ -30,7 +30,7 @@
     },
     "attention": {
       "expiring": "Scade a breve",
-      "shipment_date_passed": "La data dell'ultima spedizione è passata",
+      "shipment_date_passed": "La data ultima di spedizione è passata",
       "parse_warnings": "Alcuni campi dell'MT700 vanno controllati"
     },
     "total": "Totali per valuta",
@@ -67,7 +67,7 @@
     "issued": "Emessa"
   },
   "countdown": {
-    "latest_shipment": "Ultima spedizione",
+    "latest_shipment": "Termine di spedizione",
     "presentation": "Presentare i documenti entro",
     "expiry": "Scadenza",
     "days": "{days, plural, =0 {oggi} one {tra # giorno} other {tra # giorni}}",
@@ -123,7 +123,7 @@
       "conditions": "Condizioni aggiuntive",
       "charges": "Spese e istruzioni"
     },
-    "staleWarning": "Modificando documenti o condizioni le clausole vengono riletti; le decisioni sulle clausole modificate richiedono una nuova verifica.",
+    "staleWarning": "Modificando documenti o condizioni le clausole vengono rilette; le decisioni sulle clausole modificate richiedono una nuova verifica.",
     "issues": {
       "required": "Obbligatorio",
       "lc_dates": "Non può essere successiva alla data di scadenza",
@@ -168,7 +168,7 @@
       "port_of_loading": "Porto di carico (POL)",
       "port_of_discharge": "Porto di scarico (POD)",
       "final_destination": "Destinazione finale",
-      "latest_shipment_date": "Data ultima spedizione",
+      "latest_shipment_date": "Data ultima di spedizione",
       "shipment_period": "Periodo di spedizione",
       "goods_description": "Descrizione delle merci",
       "documents_required_text": "Documenti richiesti",
@@ -210,9 +210,9 @@
     "flags": {
       "soft_clause": "Controllata dall'acquirente (clausola soft): valuti una modifica",
       "presentation_period_short": "Periodo di presentazione inferiore a 21 giorni",
-      "presentation_window_short": "Tempo tra ultima spedizione e scadenza inferiore al periodo di presentazione",
+      "presentation_window_short": "Tempo tra termine di spedizione e scadenza inferiore al periodo di presentazione",
       "expiry_passed": "La data di scadenza è passata",
-      "latest_shipment_passed": "La data dell'ultima spedizione è passata",
+      "latest_shipment_passed": "La data ultima di spedizione è passata",
       "transhipment_prohibited": "Trasbordo non ammesso: verifichi l'instradamento con il vettore"
     },
     "issues": {
@@ -327,16 +327,16 @@
   },
   "utilisation": {
     "maximum": "Massimo con tolleranza",
-    "minimumFull": "Prelievo minimo pieno",
+    "minimumFull": "Utilizzo minimo integrale",
     "drawn": "Prelevato",
     "settled": "Liquidato",
     "balance": "Saldo",
     "utilised": "{pct}% utilizzato",
-    "drawings": "Prelievi",
+    "drawings": "Utilizzi",
     "amount": "Importo LC",
     "tolerance": "Tolleranza",
     "figures": "Come si calcola il saldo",
-    "minimumHint": "Le spedizioni parziali non sono ammesse: un prelievo fino al 5% inferiore vale comunque come pieno (UCP 600 art. 30(c)).",
+    "minimumHint": "Le spedizioni parziali non sono ammesse: un utilizzo fino al 5% inferiore vale comunque come pieno (UCP 600 art. 30(c)).",
     "noDrawings": "Nessuna distinta ancora emessa sotto questa LC.",
     "countsAsDrawn": "Conta come prelevato",
     "notCounted": "Non ancora conteggiato come prelevato",
@@ -373,8 +373,8 @@
       "lc_closed": "La LC è conclusa.",
       "lc_currency": "Le distinte sotto questa LC sono emesse in {currency}.",
       "lc_amount_exceeded": "Resta da prelevare solo {available} {currency}.",
-      "below_minimum_full_drawing": "Meno del prelievo minimo pieno ({minimum} {currency}); le spedizioni parziali non sono ammesse.",
-      "late_shipment": "Spedito dopo la data di ultima spedizione ({latest}).",
+      "below_minimum_full_drawing": "Meno del utilizzo minimo integrale ({minimum} {currency}); le spedizioni parziali non sono ammesse.",
+      "late_shipment": "Spedito dopo la data ultima di spedizione ({latest}).",
       "presented_after_expiry": "Presentato dopo la scadenza ({expiry}).",
       "late_presentation": "Presentato più di {days} giorni dopo la spedizione ({deadline}).",
       "document_missing": "Mancante: {document_type_code} (voce 46A {position}).",
@@ -559,14 +559,14 @@
       "open_discrepancies": "Risolva prima le discrepanze aperte."
     },
     "instructions": {
-      "negotiate_under_lc": "Negozi i documenti sotto la lettera di credito e accrediti a noi il ricavato.",
-      "send_by_courier": "Invii i documenti alla banca emittente o incaricata dell'incasso per corriere.",
+      "negotiate_under_lc": "Negoziate i documenti sotto la lettera di credito e accreditate a noi il ricavato.",
+      "send_by_courier": "Inviate i documenti alla banca emittente o incaricata dell'incasso per corriere.",
       "deliver_against_payment": "Consegni i documenti solo contro pagamento.",
       "deliver_against_acceptance": "Consegni i documenti contro accettazione della tratta.",
       "advise_acceptance_and_maturity": "Ci comunichi l'accettazione e la data di scadenza.",
-      "charges_for_drawee": "Le sue spese sono a carico del trassato.",
+      "charges_for_drawee": "Le Vostre spese sono a carico del trassato.",
       "protest_waived": "Non protesti in caso di mancato pagamento o mancata accettazione.",
-      "credit_account": "Accrediti il ricavato sul nostro conto presso di Lei."
+      "credit_account": "Accreditate il ricavato sul nostro conto presso di Voi."
     },
     "warnings": {
       "presented_after_expiry": "Presentata dopo la scadenza della LC.",
@@ -629,8 +629,8 @@
     "available": "Disponibile",
     "utilised": "{pct}% utilizzato",
     "review": "Revisione entro {date}",
-    "drawdowns": "Prelievi",
-    "draw": "Registra prelievo",
+    "drawdowns": "Utilizzi",
+    "draw": "Registra utilizzo",
     "repay": "Segna come rimborsato",
     "drawdownStatus": {
       "outstanding": "Da rimborsare",
@@ -640,9 +640,9 @@
     "issues": {
       "limit_exceeded": "Supera quanto disponibile su questa linea.",
       "amount_positive": "Inserisca un importo superiore a zero.",
-      "due_before_drawn": "La data di scadenza non può precedere il prelievo.",
+      "due_before_drawn": "La data di scadenza non può precedere il utilizzo.",
       "facility_archived": "Questa linea è archiviata.",
-      "repaid_before_drawn": "Un prelievo non può essere rimborsato prima di essere stato effettuato.",
+      "repaid_before_drawn": "Un utilizzo non può essere rimborsato prima di essere stato effettuato.",
       "already_repaid": "Già rimborsato.",
       "currency_mismatch": "Questa linea è in {currency}. Inserisca l'importo in {currency}."
     },
@@ -664,7 +664,7 @@
     "archive": "Archivia",
     "archived": "Archiviata",
     "archiveTitle": "Archiviare {name}?",
-    "archiveBody": "Scompare dall'elenco; i prelievi devono prima essere rimborsati.",
+    "archiveBody": "Scompare dall'elenco; i utilizzi devono prima essere rimborsati.",
     "archivedToast": "{name} archiviata",
     "cantArchive": "Questa linea non può ancora essere archiviata",
     "noDrawdowns": "Nulla prelevato.",
@@ -672,7 +672,7 @@
     "dueOn": "Scade il",
     "reference": "Finanziato",
     "referenceHint": "L'ordine, la spedizione o la distinta che questo denaro ha finanziato.",
-    "drawn_toast": "Prelievo registrato",
+    "drawn_toast": "Utilizzo registrato",
     "repaidOn": "Rimborsato il",
     "repaidToast": "Segnato come rimborsato",
     "saved": "Linea salvata",
@@ -753,7 +753,7 @@
     "readOnly": "Il Suo ruolo può consultare le lettere di credito ma non modificarle.",
     "ended": "{status}. {reason}",
     "reviewFirst": "Decida prima ogni clausola nella scheda Verifica.",
-    "decideAmendment": "Decida la modifica",
+    "decideAmendment": "Decidi la modifica",
     "cancelReasons": {
       "buyerCancelled": "L'acquirente ha annullato l'ordine",
       "replaced": "Sostituita da una nuova LC",

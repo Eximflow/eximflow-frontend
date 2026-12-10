@@ -78,16 +78,16 @@
       "authorise": "Autorizza operazione"
     },
     "decide": {
-      "title": "Decidere su questa corrispondenza",
+      "title": "Decidi su questa corrispondenza",
       "reasonLabel": "Motivo",
       "reasonHelp": "Un revisore leggerà questo in seguito. Indichi cosa ha verificato (numero di registro, indirizzo, amministratori).",
       "clearHelp": "Non è il soggetto in lista. Ordini e documenti per questo soggetto possono procedere.",
       "confirmHelp": "È il soggetto in lista. Non viene segnalato né respinto nulla in automatico: decide Lei come gestire l'operazione.",
-      "clearTitle": "Escludere questa corrispondenza",
-      "confirmTitle": "Confermare questa corrispondenza",
+      "clearTitle": "Escludi questa corrispondenza",
+      "confirmTitle": "Conferma questa corrispondenza",
       "clearedToast": "Corrispondenza esclusa. {party} non è più bloccato per questo motivo.",
       "confirmedToast": "Corrispondenza confermata per {party}. Decida come gestire l'operazione.",
-      "authoriseTitle": "Autorizzare questa operazione",
+      "authoriseTitle": "Autorizza questa operazione",
       "authoriseHelp": "È il soggetto in lista, ma questa operazione è consentita (una licenza, una licenza generale o merci fuori dalle misure). Il blocco su questo soggetto viene rimosso.",
       "authorisedToast": "Operazione autorizzata per {party}. Il blocco è rimosso.",
       "referenceLabel": "Licenza o base giuridica",
@@ -96,7 +96,7 @@
     "hold": {
       "title": "Bloccato per controllo sanzioni",
       "body": "{party} ha una possibile corrispondenza con le sanzioni. Ordini e documenti non possono essere confermati né finalizzati finché un titolare o un responsabile finanziario non decide.",
-      "cta": "Esamini la corrispondenza"
+      "cta": "Esamina la corrispondenza"
     },
     "filters": {
       "needsDecision": "Richiede una decisione",
@@ -194,7 +194,7 @@
       "licenceUnverified": "Licenza non verificata",
       "version": "Versione {version} · {count, plural, one {# voce} other {# voci}}",
       "noVersion": "Non ancora caricata",
-      "source": "File dell'editore"
+      "source": "File dell'ente emittente"
     },
     "tab": {
       "title": "Controlli",
@@ -269,7 +269,7 @@
       "policy": {
         "policy_no_required": "Inserisca il numero di polizza.",
         "insurer_required": "Inserisca l'assicuratore.",
-        "dates_reversed": "La polizza termina dopo il suo inizio.",
+        "dates_reversed": "La data di fine deve essere successiva alla data di inizio.",
         "terms_required": "Compili i termini di copertura.",
         "rate_out_of_range": "Il tasso di premio è una percentuale tra 0 e 10.",
         "limit_required": "Inserisca il massimale per spedizione.",
@@ -376,7 +376,7 @@
       "limit": "Massimale",
       "limitStatus": "Stato",
       "removeLimit": "Rimuovi massimale acquirente {n}",
-      "addLimit": "Aggiungi un massimale per acquirente",
+      "addLimit": "Aggiungi massimale",
       "notes": "Note",
       "save": "Salva modifiche",
       "shipmentRequired": "Scelga la spedizione."
@@ -385,7 +385,7 @@
       "title": "Dichiarazione",
       "ref": "Dichiarazione",
       "declareShipment": "Dichiara una spedizione",
-      "newTitle": "Dichiarare una spedizione",
+      "newTitle": "Dichiara una spedizione",
       "editTitle": "Modifica {ref}",
       "formHelp": "Salvata come bozza. Nulla va all'assicuratore finché non la dichiara.",
       "saveDraft": "Salva bozza",
@@ -622,7 +622,7 @@
     "emptyTitle": "Nessun reclamo ancora",
     "emptyFiltered": "Nessun reclamo corrisponde a questi filtri.",
     "paletteKeywords": "reclamo denuncia danno qualità quantità assicurazione",
-    "boardBy": "Raggruppa la bacheca per",
+    "boardBy": "Raggruppa per",
     "boardLocked": "I reclami si spostano nella loro scheda, dove ogni passaggio verifica ciò di cui ha bisogno.",
     "createHelp": "Registri un reclamo di un acquirente contro di noi, oppure uno che presentiamo a un assicuratore, a un vettore o a un fornitore.",
     "created": "{ref} creato come bozza",
@@ -672,7 +672,7 @@
       "incident": "Perdita avvenuta",
       "discovered": "Perdita rilevata",
       "notified": "Lo abbiamo segnalato",
-      "notifiedUs": "L'acquirente ce l'ha segnalato",
+      "notifiedUs": "Segnalato dall'acquirente",
       "dueDate": "Scadenza fattura",
       "description": "Descrizione",
       "buyer": "Acquirente",
@@ -869,7 +869,7 @@
     },
     "statement": {
       "add": "Aggiungi dichiarazione",
-      "title": "Aggiungere una dichiarazione dell'utilizzatore finale",
+      "title": "Aggiungi una dichiarazione dell'utilizzatore finale",
       "hint": "La dichiarazione firmata dell'utilizzatore finale. Il file viene conservato come documento nella sua scheda.",
       "party": "Utilizzatore finale",
       "signedOn": "Firmata il",

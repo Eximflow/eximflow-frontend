@@ -135,7 +135,7 @@
     "value_invalid": "Inserisca un numero.",
     "step_positive": "L'intervallo di arrotondamento deve essere maggiore di zero.",
     "nothing_matched": "Nessuna riga corrisponde a questo filtro.",
-    "price_negative": "La modifica renderebbe negativo/i {count} prezzo/i.",
+    "price_negative": "La modifica renderebbe negativi alcuni prezzi ({count}).",
     "rate_required": "Indichi il tasso di cambio da {source} a {target} per convertire i prezzi.",
     "rate_not_needed": "La valuta non cambia; ometta il tasso di cambio.",
     "rate_positive": "Il tasso deve essere maggiore di zero.",
@@ -147,7 +147,7 @@
     "buyer_unknown": "Alcuni acquirenti non sono soggetti di questo spazio di lavoro.",
     "classification_missing": "Non ci sono codici da aggiornare. Ricarichi e riprovi.",
     "not_archived": "Questa scheda non è archiviata.",
-    "subject_archived": "Questa scheda è archiviata. Lo ripristini per modificarla.",
+    "subject_archived": "Questa scheda è archiviata. La ripristini per modificarla.",
     "has_dependents": "Attività aperte usano ancora questa scheda.",
     "breaks_format": "Scriva gli scaglioni come quantità=prezzo, separati da punti e virgola (500=1.35; 1000=1.30).",
     "spec_frozen": "Una specifica in vigore non può cambiare. Crei invece una nuova revisione.",
@@ -186,7 +186,7 @@
     "add": "Aggiungi un'unità",
     "save": "Salva conversioni",
     "saved": "Conversioni salvate",
-    "conflict": "Qualcun altro ha modificato questo prodotto mentre lei lo modificava. Ricarichi e riprovi."
+    "conflict": "Qualcun altro ha modificato questo prodotto mentre Lei lo modificava. Ricarichi e riprovi."
   },
   "fields": {
     "sku": "SKU",
@@ -252,20 +252,20 @@
     "classification": "Classificazione",
     "packing": "Unità e imballaggi",
     "dg": "Merci pericolose",
-    "prices": "Storico prezzi",
+    "prices": "Cronologia prezzi",
     "specs": "Specifiche",
     "certificates": "Certificati",
     "suppliers": "Fornitori",
     "files": "File",
-    "history": "Storico",
+    "history": "Cronologia",
     "exportControl": "Controllo export"
   },
   "record": {
     "noun": "prodotto",
     "edit": "Modifica",
     "editTitle": "Modifica {sku}",
-    "history": "Storico",
-    "historyOf": "Storico di {sku}",
+    "history": "Cronologia",
+    "historyOf": "Cronologia di {sku}",
     "variantOf": "Variante di",
     "openPos": "Ordini di acquisto aperti",
     "archived": "{sku} archiviato",
@@ -276,7 +276,7 @@
   "duplicate": {
     "title": "Duplica {sku} come variante",
     "description": "Un nuovo prodotto collegato a questo, con un nuovo SKU.",
-    "copies": "Copia i dati delle merci pericolose, i codici nazionali, le unità e gli imballaggi attivi. Listini prezzi e storico restano con l'originale.",
+    "copies": "Copia i dati delle merci pericolose, i codici nazionali, le unità e gli imballaggi attivi. Listini prezzi e cronologia restano con l'originale.",
     "confirm": "Crea variante",
     "done": "{sku} creato come variante"
   },
@@ -345,7 +345,7 @@
     "saved": "Classificazione per {country} salvata",
     "created": "Classificazione per {country} aggiunta",
     "conflictTitle": "Questa classificazione è cambiata",
-    "conflictBody": "Qualcun altro ha salvato i codici di questo paese mentre lei li modificava. Ricarichi per vedere la sua versione, poi ripeta la modifica.",
+    "conflictBody": "Qualcun altro ha salvato i codici di questo paese mentre Lei li modificava. Ricarichi per vedere la sua versione, poi ripeta la modifica.",
     "conflictReload": "Ricarica"
   },
   "packing": {
@@ -693,7 +693,7 @@
     "noIncoterm": "Nessun Incoterm",
     "appliesHint": "I listini propri degli acquirenti prevalgono su quelli di paese, che prevalgono su quelli generali.",
     "noBuyers": "Nessun acquirente indicato.",
-    "historyOf": "Storico di {ref}",
+    "historyOf": "Cronologia di {ref}",
     "placePlaceholder": "Amburgo"
   },
   "grid": {
@@ -720,7 +720,7 @@
     "discard": "Scarta",
     "save": "Salva righe",
     "conflictTitle": "Qualcun altro ha salvato questo listino",
-    "conflictBody": "Le righe sono cambiate mentre lei le modificava.",
+    "conflictBody": "Le righe sono cambiate mentre Lei le modificava.",
     "conflictHint": "Mantenga le sue per sovrascrivere la griglia con le sue, oppure prenda quelle altrui e perda le sue modifiche.",
     "keepMine": "Mantieni le mie righe",
     "takeTheirs": "Prendi le loro righe"
