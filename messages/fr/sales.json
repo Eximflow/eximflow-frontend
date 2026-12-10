@@ -234,6 +234,8 @@
     "attachment": "Pièce jointe : {name}",
     "scheduled": "Envoi dans {time}",
     "sentForYou": "Envoyé",
+    "stillQueued": "Le devis n'a pas été envoyé, mais son message est toujours en file. Annulez-le pour le rappeler.",
+    "unnamedContact": "Un contact",
     "firstContactTitle": "Premier message à ce contact",
     "firstContactBody": "Vous n'avez encore jamais écrit à ces contacts. Vérifiez que l'adresse est correcte avant d'envoyer :",
     "firstContactConfirm": "Envoyer quand même",

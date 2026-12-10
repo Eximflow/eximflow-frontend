@@ -234,6 +234,8 @@
     "attachment": "مرفق: {name}",
     "scheduled": "الإرسال خلال {time}",
     "sentForYou": "أُرسل",
+    "stillQueued": "لم يُرسل عرض السعر، لكن رسالته ما زالت في قائمة الإرسال. تراجع عنها لاستدعائها.",
+    "unnamedContact": "جهة اتصال",
     "firstContactTitle": "أول رسالة إلى جهة الاتصال هذه",
     "firstContactBody": "لم تراسل جهات الاتصال هذه من قبل. تأكد من صحة العنوان قبل الإرسال:",
     "firstContactConfirm": "أرسل على أي حال",
