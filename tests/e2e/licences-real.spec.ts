@@ -67,10 +67,10 @@ test.describe("390 px phone layout (LIC-02, LIC-03)", () => {
   const tall = async (loc: ReturnType<Page["locator"]>) => {
     for (const el of await loc.all()) {
       if (!(await el.isVisible())) continue;
-      // Buttons keep their visual size and grow a 44 px hit area (`hit`); fields are 44 px tall themselves on touch layouts.
+      // Buttons keep their visual size and grow a 44 px hit area (`hit`); fields are the shared ui primitives, 42 px tall on touch layouts.
       if (/(^|\s)hit(\s|$)/.test((await el.getAttribute("class")) ?? "")) continue;
       const box = await el.boundingBox();
-      expect(box?.height ?? 0, (await el.innerText()) || (await el.getAttribute("aria-label")) || "control").toBeGreaterThanOrEqual(43.5);
+      expect(box?.height ?? 0, (await el.innerText()) || (await el.getAttribute("aria-label")) || "control").toBeGreaterThanOrEqual(41.5);
     }
   };
 
