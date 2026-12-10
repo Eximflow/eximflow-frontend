@@ -234,7 +234,6 @@
     "attachment": "Anhang: {name}",
     "scheduled": "Versand in {time}",
     "sentForYou": "Gesendet",
-    "markedSentMessageFailed": "Als gesendet markiert — die Nachricht konnte nicht hinausgehen. Senden Sie erneut.",
     "defaultSubject": "Angebot {ref}",
     "defaultBody": "Sehr geehrte Damen und Herren,\n\nanbei finden Sie unser Angebot {ref}, gültig bis {validUntil}.\n\nMit freundlichen Grüßen",
     "description": "Ihr Versand ist die Freigabe. Er geht nach einem kurzen Rückgängig-Fenster hinaus.",
@@ -247,7 +246,12 @@
     "noRecipients": "Wählen Sie, wer es erhält.",
     "scheduledTo": "{ref} wird an {who} gesendet",
     "theBuyer": "den Käufer",
-    "undone": "Nachricht zurückgerufen. Das Angebot bleibt als gesendet markiert."
+    "undone": "Nachricht zurückgerufen. Das Angebot bleibt als gesendet markiert.",
+    "stillQueued": "Das Angebot wurde nicht gesendet, aber seine Nachricht steht noch in der Warteschlange. Machen Sie sie rückgängig, um sie zurückzurufen.",
+    "unnamedContact": "Ein Kontakt",
+    "firstContactTitle": "Erste Nachricht an diesen Kontakt",
+    "firstContactBody": "Sie haben diesen Kontakten noch nie geschrieben. Prüfen Sie vor dem Senden, ob die Adresse stimmt:",
+    "firstContactConfirm": "Trotzdem senden"
   },
   "ai": {
     "readByAi": "Von KI gelesen",
