@@ -1335,5 +1335,116 @@
       "footnote": "No cambia nada hasta que guardes. La configuración de la plantilla mantiene el editor de código para la redacción que el diseñador no puede expresar."
     },
     "saveShort": "Guardar"
+  },
+  "origin": {
+    "title": "Certificados de origen",
+    "add": "Añadir certificado de origen",
+    "empty": "Aún no hay certificados de origen.",
+    "emptyHint": "Regístralo cuando el comprador o el banco pida una prueba del origen de la mercancía.",
+    "kind": {
+      "non_preferential": "No preferencial",
+      "preferential": "Preferencial"
+    },
+    "status": {
+      "draft": "Borrador",
+      "applied": "Solicitado",
+      "issued": "Emitido",
+      "rejected": "Rechazado",
+      "cancelled": "Cancelado"
+    },
+    "row": {
+      "appliedOn": "Solicitado el {date}",
+      "ref": "Ref. {ref}",
+      "number": "N.º {number}",
+      "issuedOn": "{date}",
+      "open": "Abrir {form}"
+    },
+    "actions": {
+      "view": "Ver",
+      "edit": "Editar",
+      "markApplied": "Marcar como solicitado",
+      "recordIssued": "Registrar emisión",
+      "reject": "Rechazar",
+      "cancel": "Cancelar certificado"
+    },
+    "drawer": {
+      "titleNew": "Nuevo certificado de origen",
+      "title": "Certificado de origen",
+      "descriptionNew": "Indica qué certifica, en qué formulario va y qué líneas cubre.",
+      "descriptionLocked": "Este certificado está emitido. No se puede cambiar.",
+      "descriptionReadOnly": "Este certificado ya no se puede editar.",
+      "close": "Cerrar",
+      "save": "Guardar certificado",
+      "create": "Crear certificado",
+      "saved": "Certificado guardado",
+      "created": "Certificado creado",
+      "transitioned": "Certificado pasado a {status}"
+    },
+    "fields": {
+      "kind": "Qué certifica",
+      "form": "Formulario",
+      "formPlaceholder": "Elige un formulario",
+      "formName": "Nombre del formulario",
+      "formNameHint": "Tu paquete de país no lista formularios para esta ruta. Escribe el formulario como lo nombra el organismo emisor.",
+      "toVerify": "Por verificar",
+      "agreement": "Acuerdo",
+      "agreementHint": "El acuerdo comercial bajo el que el comprador reclama la reducción arancelaria.",
+      "issuingBody": "Organismo emisor",
+      "issuingBodyPlaceholder": "Buscar organismos certificadores",
+      "issuingBodyEmpty": "No se encontró ningún organismo certificador. Añádelo en Terceros con el rol Organismo certificador.",
+      "lines": "Líneas cubiertas",
+      "linesEmpty": "Este envío aún no tiene líneas de carga.",
+      "lineOrigin": "Origen",
+      "lineCriterion": "Criterio",
+      "lineSelect": "Incluir la línea {no}",
+      "appliedOn": "Solicitado el",
+      "applicationRef": "Referencia de la solicitud",
+      "certificateNo": "Número de certificado",
+      "issuedOn": "Emitido el",
+      "file": "Certificado emitido (archivo)",
+      "fileHint": "PDF o imagen del certificado sellado.",
+      "reason": "Motivo"
+    },
+    "detail": {
+      "number": "Número",
+      "issuedOn": "Emitido el",
+      "appliedOn": "Solicitado el",
+      "reference": "Referencia de la solicitud",
+      "reason": "Motivo",
+      "file": "Certificado emitido",
+      "openFile": "Abrir el archivo del certificado",
+      "noFile": "Sin archivo subido"
+    },
+    "transition": {
+      "applied": "Marcar como solicitado",
+      "issued": "Registrar emisión",
+      "rejected": "Rechazar",
+      "cancelled": "Cancelar certificado",
+      "confirm": "Confirmar",
+      "back": "Volver"
+    },
+    "problems": {
+      "form": "Elige o escribe el formulario.",
+      "lines": "Incluye al menos una línea.",
+      "agreement": "Un certificado preferencial necesita su acuerdo.",
+      "date": "Introduce una fecha.",
+      "number": "Introduce el número del certificado.",
+      "reason": "Indica el motivo."
+    },
+    "errors": {
+      "agreement_required": "Un certificado preferencial necesita su acuerdo.",
+      "criterion_on_non_preferential": "El criterio solo se aplica a certificados preferenciales. Bórralo o cambia el tipo.",
+      "certificate_line_foreign": "Una de las líneas no pertenece a este envío. Recarga y vuelve a elegir las líneas.",
+      "issuing_body_invalid": "Ese tercero no puede emitir certificados. Elige un organismo certificador.",
+      "form_unknown": "Ese formulario no está en el paquete de país. Elige uno de la lista.",
+      "certificate_transition_invalid": "Ese paso no está disponible desde el estado actual del certificado. Recarga para ver en qué punto está.",
+      "certificate_issued_locked": "Un certificado emitido no se puede cambiar.",
+      "certificate_not_draft": "El formulario, el acuerdo, el organismo emisor y las líneas solo se pueden cambiar mientras el certificado es un borrador.",
+      "certificate_cancelled": "Un certificado cancelado no se puede cambiar.",
+      "agreement_on_non_preferential": "El acuerdo solo se aplica a certificados preferenciales. Bórralo o cambia el tipo.",
+      "origin_country_required": "Cada línea necesita su país de origen.",
+      "issued_before_applied": "La fecha de emisión no puede ser anterior a la fecha de solicitud.",
+      "exporting_country_required": "El envío no tiene país exportador. Indícalo primero en el envío."
+    }
   }
 }

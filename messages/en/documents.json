@@ -1335,5 +1335,116 @@
       "footnote": "Nothing changes until you save. Template settings keep the source editor for wording the designer can't express."
     },
     "saveShort": "Save"
+  },
+  "origin": {
+    "title": "Certificates of origin",
+    "add": "Add certificate of origin",
+    "empty": "No certificates of origin yet.",
+    "emptyHint": "Record one when the buyer or the bank asks for proof of where the goods come from.",
+    "kind": {
+      "non_preferential": "Non-preferential",
+      "preferential": "Preferential"
+    },
+    "status": {
+      "draft": "Draft",
+      "applied": "Applied",
+      "issued": "Issued",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "row": {
+      "appliedOn": "Applied {date}",
+      "ref": "Ref {ref}",
+      "number": "No. {number}",
+      "issuedOn": "{date}",
+      "open": "Open {form}"
+    },
+    "actions": {
+      "view": "View",
+      "edit": "Edit",
+      "markApplied": "Mark applied",
+      "recordIssued": "Record issued",
+      "reject": "Reject",
+      "cancel": "Cancel certificate"
+    },
+    "drawer": {
+      "titleNew": "New certificate of origin",
+      "title": "Certificate of origin",
+      "descriptionNew": "Say what it certifies, which form it is on and which lines it covers.",
+      "descriptionLocked": "This certificate is issued. It can't be changed.",
+      "descriptionReadOnly": "This certificate can't be edited any more.",
+      "close": "Close",
+      "save": "Save certificate",
+      "create": "Create certificate",
+      "saved": "Certificate saved",
+      "created": "Certificate created",
+      "transitioned": "Certificate moved to {status}"
+    },
+    "fields": {
+      "kind": "What it certifies",
+      "form": "Form",
+      "formPlaceholder": "Choose a form",
+      "formName": "Form name",
+      "formNameHint": "Your country pack lists no forms for this route. Type the form as the issuing body names it.",
+      "toVerify": "To verify",
+      "agreement": "Agreement",
+      "agreementHint": "The trade agreement the buyer claims duty relief under.",
+      "issuingBody": "Issuing body",
+      "issuingBodyPlaceholder": "Search certifying bodies",
+      "issuingBodyEmpty": "No certifying body found. Add one in Parties with the role Certifying body.",
+      "lines": "Lines covered",
+      "linesEmpty": "This shipment has no cargo lines yet.",
+      "lineOrigin": "Origin",
+      "lineCriterion": "Criterion",
+      "lineSelect": "Include line {no}",
+      "appliedOn": "Applied on",
+      "applicationRef": "Application reference",
+      "certificateNo": "Certificate number",
+      "issuedOn": "Issued on",
+      "file": "Issued certificate (file)",
+      "fileHint": "PDF or image of the stamped certificate.",
+      "reason": "Reason"
+    },
+    "detail": {
+      "number": "Number",
+      "issuedOn": "Issued on",
+      "appliedOn": "Applied on",
+      "reference": "Application reference",
+      "reason": "Reason",
+      "file": "Issued certificate",
+      "openFile": "Open the certificate file",
+      "noFile": "No file uploaded"
+    },
+    "transition": {
+      "applied": "Mark applied",
+      "issued": "Record issued",
+      "rejected": "Reject",
+      "cancelled": "Cancel certificate",
+      "confirm": "Confirm",
+      "back": "Back"
+    },
+    "problems": {
+      "form": "Choose or type the form.",
+      "lines": "Include at least one line.",
+      "agreement": "A preferential certificate needs its agreement.",
+      "date": "Enter a date.",
+      "number": "Enter the certificate number.",
+      "reason": "Say why."
+    },
+    "errors": {
+      "agreement_required": "A preferential certificate needs its agreement.",
+      "criterion_on_non_preferential": "Criterion applies to preferential certificates only. Clear it or switch the kind.",
+      "certificate_line_foreign": "One of the lines is not on this shipment. Reload and pick the lines again.",
+      "issuing_body_invalid": "That party can't issue certificates. Pick a certifying body.",
+      "form_unknown": "That form is not in the country pack. Pick one from the list.",
+      "certificate_transition_invalid": "That step is not available from the certificate's current status. Reload to see where it stands.",
+      "certificate_issued_locked": "An issued certificate can't be changed.",
+      "certificate_not_draft": "Form, agreement, issuing body and lines can only change while the certificate is a draft.",
+      "certificate_cancelled": "A cancelled certificate can't be changed.",
+      "agreement_on_non_preferential": "Agreement applies to preferential certificates only. Clear it or switch the kind.",
+      "origin_country_required": "Every line needs its country of origin.",
+      "issued_before_applied": "The issue date can't be before the application date.",
+      "exporting_country_required": "The shipment has no exporting country. Set it on the shipment first."
+    }
   }
 }
