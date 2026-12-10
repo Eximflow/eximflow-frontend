@@ -39,7 +39,7 @@ export function ListsPanel({ lists, now }: { lists: ScreeningLists | undefined; 
             <span className="flex flex-wrap items-center gap-x-2 text-ink-4">
               <span className="truncate">{l.licence}</span>
               {!l.licence_verified && <span className="text-warn-ink">{t("screening.listsPanel.licenceUnverified")}</span>}
-              <a href={l.source_url} target="_blank" rel="noreferrer" className="text-action hover:underline">
+              <a href={l.source_url} target="_blank" rel="noreferrer" className="inline-flex items-center text-action hover:underline touch:min-h-11">
                 {t("screening.listsPanel.source")}
               </a>
             </span>
