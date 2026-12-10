@@ -20,6 +20,9 @@
     "/claims/[id]": [
       "GET /api/v1/claims/{id} 404"
     ],
+    "/compliance/export-licences/[id]": [
+      "@skipped"
+    ],
     "/customs/[id]": [
       "GET /api/v1/customs-declarations/{id} 404"
     ],
@@ -196,6 +199,9 @@
     "/claims/[id]": [
       "GET /api/v1/claims/{id} 404"
     ],
+    "/compliance/export-licences/[id]": [
+      "@skipped"
+    ],
     "/customs/[id]": [
       "GET /api/v1/customs-declarations/{id} 404"
     ],
@@ -332,5 +338,6 @@
     ]
   },
   "_invite_preview": "/invite/[token] (demo_owner, demo_viewer): the http smoke opens /invite/inv-demo-token, a demo token with no invitation on the backend, so preview_invitation answers 404 invitation_not_found and the screen shows its not-found state; expected since FE #10.",
-  "_api_keys_viewer": "/settings/api-keys (demo_viewer): the backend requires integrations:manage to read API keys (api_keys.py READ = manager), so a viewer opening the URL directly gets 403 and the screen shows its no-access state; expected since FE #165 (the section is hidden from viewers)."
+  "_api_keys_viewer": "/settings/api-keys (demo_viewer): the backend requires integrations:manage to read API keys (api_keys.py READ = manager), so a viewer opening the URL directly gets 403 and the screen shows its no-access state; expected since FE #165 (the section is hidden from viewers).",
+  "_export_licences": "/compliance/export-licences/[id] (demo_owner, demo_viewer): new in FE #39; the demo seed has no export licences yet, so the smoke has no sample and skips the route."
 }
