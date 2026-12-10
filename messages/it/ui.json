@@ -151,7 +151,7 @@
   "error": {
     "title": "Impossibile caricare questo",
     "generic": "Si è verificato un problema. Riprovi tra un momento.",
-    "retry": "Riprova"
+    "retry": "Riprovare"
   },
   "combobox": {
     "choose": "Scegli",
@@ -430,7 +430,7 @@
     "type": "Tipo",
     "typeFor": "Tipo di documento per {name}",
     "cancel": "Annulla il caricamento di {name}",
-    "retry": "Riprova {name}",
+    "retry": "Riprovare {name}",
     "remove": "Rimuovi {name}",
     "done": "Caricato",
     "kind": {

@@ -9,7 +9,7 @@
     "close": "Chiudi",
     "saving": "Salvataggio…",
     "saved": "Salvato",
-    "tryAgain": "Riprova",
+    "tryAgain": "Riprovare",
     "undo": "Annulla",
     "currency": "{code}",
     "needsPermission": "Richiede il permesso {permission}",
@@ -75,7 +75,7 @@
       "money": "Importo",
       "date": "Data",
       "boolean": "Sì / no",
-      "ref": "Record",
+      "ref": "Scheda",
       "user": "Persona"
     },
     "op": {
@@ -108,7 +108,7 @@
     "timeline": "Cronologia",
     "calendar": "Calendario",
     "map": "Mappa",
-    "all": "Tutti {noun}",
+    "all": "Tutto: {noun}",
     "menu": "Viste salvate",
     "unsaved": "Vista non salvata",
     "modified": "Modificata dopo il salvataggio",
@@ -218,7 +218,7 @@
     "rateLimitWhy": "I limiti mantengono il servizio veloce per tutti. Il Suo lavoro è al sicuro.",
     "maintenanceTitle": "EximFlow è in aggiornamento",
     "maintenanceBody": "Stiamo applicando un aggiornamento. Di solito richiede pochi minuti.",
-    "maintenanceUntil": "Stiamo applicando un aggiornamento fino a circa le {when}.",
+    "maintenanceUntil": "Stiamo applicando un aggiornamento fino a circa {when}.",
     "maintenanceSafe": "Non si perde nulla: bozze e approvazioni restano come erano.",
     "statusPage": "Pagina di stato",
     "rolledBack": "Quella modifica non è stata salvata ed è stata annullata: {error}"
@@ -239,7 +239,7 @@
   "archive": {
     "title": "Archiviare {label}?",
     "cancelTitle": "Annullare {label}?",
-    "body": "Archiviazione: {noun} escono dalle liste e dalle ricerche ma conservano la loro cronologia. Titolari e amministratori possono ripristinarli.",
+    "body": "Archiviazione: liste e ricerche non mostrano più {noun}, che conservano la loro cronologia. Titolari e amministratori possono ripristinarli.",
     "cancelBody": "Annullare chiude {noun}. Resta visibile con la sua cronologia; non viene eliminato nulla.",
     "commonReasons": "Motivi comuni",
     "reason": "Motivo",
@@ -392,7 +392,7 @@
     "theirOtherKept": "Le altre loro modifiche restano.",
     "discardMine": "Scarta la mia modifica",
     "saveMerged": "Salva con le mie scelte",
-    "useTheirs": "Usa la loro versione",
+    "useTheirs": "Usare la loro versione",
     "mergedQuietly": "Qualcun altro ha modificato anche {noun}; la Sua modifica non era in conflitto, quindi sono state mantenute entrambe.",
     "keptTheirs": "Mantenuta la loro versione di {noun}.",
     "saved": "Salvato con le Sue scelte"
@@ -446,7 +446,7 @@
     "archived": "ha archiviato questo record",
     "restored": "ha ripristinato questo record",
     "changed": "ha modificato {count, plural, =0 {questo record} one {# campo} other {# campi}}",
-    "viewRun": "Vedi cosa ha fatto l'IA →",
+    "viewRun": "Veda cosa ha fatto l'IA →",
     "empty": "Nessuna modifica ancora.",
     "noneMatch": "Nessuna modifica corrisponde a questi filtri.",
     "older": "Mostra modifiche precedenti"
@@ -825,7 +825,7 @@
     "optimistic": "Aggiornamento ottimistico con ripristino",
     "follow": "Segui",
     "following": "Segui già",
-    "makeFail": "Fai fallire il prossimo salvataggio",
+    "makeFail": "Faccia fallire il prossimo salvataggio",
     "optimisticHint": "Modifica subito; un errore la riporta indietro e spiega perché.",
     "empty": "Elenco vuoto",
     "filteredEmpty": "Nulla corrisponde",

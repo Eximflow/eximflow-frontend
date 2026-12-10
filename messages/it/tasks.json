@@ -17,7 +17,7 @@
   },
   "groupBy": {
     "due": "Data di scadenza",
-    "record": "Record",
+    "record": "Scheda",
     "status": "Stato"
   },
   "groups": {
@@ -85,7 +85,7 @@
     "detail": "Dettagli",
     "detailPlaceholder": "Cosa va fatto, link, a chi chiedere",
     "noDate": "Nessuna data",
-    "record": "Record",
+    "record": "Scheda",
     "recordType": "Tipo di record",
     "source": "Creata da"
   },
@@ -245,7 +245,7 @@
     "empty": "Nessun playbook ancora",
     "emptyBody": "Ne crei uno per i passaggi che ripete su ogni spedizione.",
     "steps": "{count, plural, one {# passaggio} other {# passaggi}}",
-    "updated": "Aggiornato il {when}",
+    "updated": "Aggiornato {when}",
     "archived": "Archiviato",
     "actions": "Azioni per {name}",
     "apply": "Applica a una spedizione…",

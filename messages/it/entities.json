@@ -150,7 +150,7 @@
     "optAllHelp": "Nessun limite: lavora in tutte le entità, comprese quelle aggiunte in seguito.",
     "optSome": "Solo le entità che scelgo",
     "optSomeHelp": "La prima scelta è la sua entità di riferimento per i nuovi record.",
-    "pick": "Scegli entità",
+    "pick": "Scegliere entità",
     "pickOne": "Scelga almeno un'entità, oppure passi a tutte le entità.",
     "cancel": "Annulla",
     "save": "Salva entità",

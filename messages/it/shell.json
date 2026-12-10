@@ -9,7 +9,7 @@
   "common": {
     "close": "Chiudi",
     "cancel": "Annulla",
-    "retry": "Riprova",
+    "retry": "Riprovare",
     "back": "Indietro",
     "optional": "Facoltativo"
   },
@@ -158,7 +158,7 @@
     "hintAsk": "per chiedere a Purser",
     "section": {
       "recent": "Recenti",
-      "records": "Record",
+      "records": "Schede",
       "pages": "Pagine",
       "actions": "Azioni",
       "ask": "Purser"
@@ -379,7 +379,7 @@
       "eyebrow": "Si è verificato un problema",
       "title": "Questa pagina non si è caricata",
       "body": "I Suoi dati sono al sicuro. Riprovi e, se il problema persiste, lo segnali: lo verificheremo.",
-      "retry": "Riprova",
+      "retry": "Riprovare",
       "report": "Segnala il problema",
       "reported": "Segnalato. Il supporto La ricontatterà via e-mail.",
       "ref": "Riferimento {ref}",

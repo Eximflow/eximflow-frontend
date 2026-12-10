@@ -8,6 +8,7 @@ import { createElement, type ComponentType, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { MobileNav } from "@/components/shell/mobile-nav";
+import { SettingsHome } from "@/components/settings/home/settings-home";
 import { I18nProvider, useT } from "@/lib/i18n/provider";
 import type { Messages } from "@/lib/i18n/messages";
 import enAuth from "@/messages/en/auth.json";
@@ -171,7 +172,7 @@ describe("AC1/AC3 every it platform key renders Italian through useT", () => {
   }
 });
 
-describe("AC3 the shell navigation renders Italian", () => {
+describe("AC3 the shell navigation and a settings screen render Italian", () => {
   it("shows the Italian mobile tabs with no raw keys", () => {
     const { container } = render(
       <Providers>
@@ -183,5 +184,21 @@ describe("AC3 the shell navigation renders Italian", () => {
     expect(screen.getByText("Altro")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\bnav\.[a-zA-Z]+/);
     expect(container.textContent).not.toMatch(/\btabMore\b/);
+  });
+
+  it("renders the settings home in Italian: Impostazioni title, Italian intro and search, no raw keys", () => {
+    const { container } = render(
+      <Providers>
+        <Provide locale="it" messages={itMessages}>
+          <SettingsHome />
+        </Provide>
+      </Providers>,
+    );
+    expect(screen.getByRole("heading", { name: "Impostazioni" })).toBeInTheDocument();
+    // The section list waits for the permission check, so assert the rendered intro and search copy instead.
+    expect(container.textContent).toContain("Tutto ciò che definisce il funzionamento");
+    expect(screen.getByRole("textbox", { name: "Cerca nelle impostazioni" })).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/\b(home|sections|settings|common)\.[a-zA-Z]+\.[a-zA-Z]+/);
+    expect(container.textContent).not.toMatch(/\{[A-Za-z_]\w*\}/);
   });
 });

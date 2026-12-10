@@ -109,7 +109,7 @@ A term the authority defines precisely (e.g. HK's "Trade Declaration", Japan's Ë
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | shipment | One movement of goods from shipper to consignee (one booking, one or more containers) | | | | | | | | | | | Sendung (unverified) | Spedizione (unverified) |
 | consignee | The party the goods are delivered to, named on the transport document | | | | | | | | | | | Empf√§nger (unverified) | Destinatario (unverified) |
-| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | Ablader (unverified) | Speditore (unverified) |
+| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | Ablader (unverified) | Caricatore (mittente) (unverified) |
 | notify party | The party the carrier tells when goods arrive (often the buyer or its broker) | | | | | | | | | | | Meldeadresse (unverified) | Notify party (unverified) |
 | bill of lading (B/L) | The carrier's receipt and title document for sea freight; code BL stays | | | | | | | | | | | Konnossement (B/L) (unverified) | Polizza di carico (B/L) (unverified) |
 | commercial invoice | The seller's invoice for customs and payment; code CI stays | | | | | | | | | | | Handelsrechnung (unverified) | Fattura commerciale (unverified) |
