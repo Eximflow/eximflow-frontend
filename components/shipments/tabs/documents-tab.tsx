@@ -19,6 +19,9 @@ import { groupByStage, validateWaiveReason, waiveActions } from "@/lib/api/shipm
 import type { Tone } from "@/lib/api/core/types";
 import { looseT, useShipLabels, useShipT } from "../i18n";
 import { useShipmentRecord } from "../record/context";
+// #129 origin certificates start
+import { OriginCertificatesSection } from "@/components/documents/origin-certificates-section";
+// #129 end
 import { DialogActions, DialogError, useResetOnOpen } from "../dialogs/common";
 import { Section, SectionState, TabTitle } from "./section";
 // BEGIN DOC-15 legalisation (#132)
@@ -188,6 +191,10 @@ export function DocumentsTab() {
           </div>
         ))}
       </Section>
+
+      {/* #129 origin certificates start */}
+      <OriginCertificatesSection shipmentId={ctx.id} canWrite={ctx.canWrite} />
+      {/* #129 end */}
 
       <div className="grid gap-4 lg:grid-cols-2">
         {([["generated", generated], ["received", received]] as const).map(([kind, list]) => (
