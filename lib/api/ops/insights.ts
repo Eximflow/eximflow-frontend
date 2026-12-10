@@ -53,8 +53,8 @@ export function useInsights(query: InsightsQuery) {
   return useQuery({ queryKey: opsKeys.insights(query), queryFn: () => opsApi().listInsights(query), placeholderData: keepPreviousData });
 }
 
-export function useWorkspaceInsights(workspaceId: string, query: WorkspaceInsightsQuery) {
-  return useQuery({ queryKey: opsKeys.workspace(workspaceId, query), queryFn: () => opsApi().getInsights(workspaceId, query), placeholderData: keepPreviousData });
+export function useWorkspaceInsights(workspaceId: string, query: WorkspaceInsightsQuery, options: { enabled?: boolean } = {}) {
+  return useQuery({ queryKey: opsKeys.workspace(workspaceId, query), queryFn: () => opsApi().getInsights(workspaceId, query), placeholderData: keepPreviousData, enabled: options.enabled ?? true });
 }
 
 /** `POST /ops/v1/insights/refresh` (operators only): queues today's snapshots; figures update in a few minutes. */

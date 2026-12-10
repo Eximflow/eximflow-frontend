@@ -15,10 +15,14 @@ import { BarChart, LineChart } from "@/components/ui/chart";
 import { ShellIcon } from "@/components/shell/nav-icons";
 import { ALERT_TONE, CREDIT_TONE, ToneLabel, RangePicker, formatCredits, formatOpsDate, formatUsd, formatUtcDay, rangeFromParams, type RangeState } from "./shared";
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export function WorkspaceInsightsScreen({ workspaceId, from, to }: { workspaceId: string; from?: string | null; to?: string | null }) {
   const t = useT("ops");
   const [range, setRange] = useState<RangeState>(() => rangeFromParams(from, to));
-  const q = useWorkspaceInsights(workspaceId, { from: range.from, to: range.to });
+  // Workspace ids are UUIDs: anything else is not found (and never sent to the API).
+  const validId = UUID.test(workspaceId);
+  const q = useWorkspaceInsights(workspaceId, { from: range.from, to: range.to }, { enabled: validId });
 
   return (
     <div data-screen="OPS-02" className="flex flex-col gap-5">
@@ -26,7 +30,11 @@ export function WorkspaceInsightsScreen({ workspaceId, from, to }: { workspaceId
         <ShellIcon name="arrowLeft" size={14} aria-hidden="true" />
         {t("workspace.back")}
       </Link>
-      {q.isPending ? (
+      {!validId ? (
+        <Card>
+          <EmptyState title={t("workspace.notFound")} drawing="search" />
+        </Card>
+      ) : q.isPending ? (
         <div className="flex flex-col gap-4" aria-busy="true" data-testid="ops-workspace-loading">
           <Skeleton className="h-8 w-72" />
           <Skeleton className="h-[260px]" rounded="card" />

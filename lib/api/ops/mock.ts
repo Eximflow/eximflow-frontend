@@ -6,7 +6,7 @@ import { HOUR, fromNow, mockResponse } from "@/lib/api/core/mock";
 import { ApiError } from "@/lib/api/core/errors";
 import { currentDemo } from "@/lib/auth/demo";
 import { MOCK_OPERATORS, OPS_WORKSPACES, dayOf, daysBetween, funnelOf, utcDay, type WorkspaceFixture } from "./fixtures";
-import { OPERATOR_ONLY, STEP_UP_REQUIRED } from "./http";
+import { OPERATOR_ONLY, STEP_UP_REQUIRED, emitStepUpRequired } from "./http";
 import type { InsightsQuery, OperatorRole, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, WeekCount, WorkspaceInsightsQuery } from "./types";
 
 export type OpsMockMe = "auto" | OperatorRole | "operator_only" | "step_up";
@@ -42,8 +42,13 @@ function problem(status: number, title: string, code: string): ApiError {
   return new ApiError({ title, status, detail: title, details: { code } });
 }
 
-function currentRole(): OperatorRole {
-  if (state.me === "step_up") throw problem(401, "Confirm it's you with your second factor.", STEP_UP_REQUIRED);
+/** `gate`: the operator gate's own `/me` (like `quiet401` over http, it doesn't signal a step-up). */
+function currentRole(gate = false): OperatorRole {
+  if (state.me === "step_up") {
+    const err = new ApiError({ title: "Confirm it's you", status: 401, detail: "Confirm it's you with your second factor.", details: { code: STEP_UP_REQUIRED, max_age_minutes: 15 } });
+    if (!gate) emitStepUpRequired(err);
+    throw err;
+  }
   if (state.me === "operator_only") throw problem(403, "Your role doesn't allow this.", OPERATOR_ONLY);
   if (state.me !== "auto") return state.me;
   if (currentDemo()?.identity.subject === "demo_owner") return "operator";
@@ -180,7 +185,7 @@ export function workspaceInsightsMock(workspaceId: string, query: WorkspaceInsig
 
 export const opsMock = {
   async me(): Promise<OpsOperator> {
-    const role = currentRole();
+    const role = currentRole(true);
     return mockResponse({ ...MOCK_OPERATORS[role] });
   },
   async listInsights(query: InsightsQuery = {}): Promise<OpsInsightsList> {

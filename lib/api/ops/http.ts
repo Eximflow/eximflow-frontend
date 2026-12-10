@@ -5,6 +5,8 @@
  * - 401 `step_up_required` is not a session end (the console asks for the second factor), so it never fires the
  *   session-expired signal;
  * - the operator gate's own `/me` call passes `quiet401`, so a non-staff token's 401 shows "not found", not a sign-in prompt.
+ * Any other ops call answering 401 `step_up_required` (the second factor got too old mid-session) tells the operator
+ * gate (`onStepUpRequired`), which re-checks `/me` so "Confirm it's you" comes back.
  */
 import { apiUrl, type Query } from "@/lib/api/core/config";
 import { ApiError, apiErrorFrom, type Problem } from "@/lib/api/core/errors";
@@ -19,7 +21,10 @@ export interface OpsRequestOptions {
   signal?: AbortSignal;
   idempotencyKey?: string | false;
   ifMatch?: string;
-  /** Don't report a 401 as an ended session (the operator gate decides what a 401 means). */
+  /**
+   * The operator gate's own `/me` check: a 401 never ends the session (the gate decides what it means) and a
+   * `step_up_required` doesn't signal the gate (it is the gate's answer already).
+   */
   quiet401?: boolean;
 }
 
@@ -33,6 +38,30 @@ export function isStepUpRequired(err: unknown): boolean {
 
 export function isOperatorOnly(err: unknown): boolean {
   return err instanceof ApiError && err.status === 403 && err.code === OPERATOR_ONLY;
+}
+
+/** Fallback re-verification window when the API doesn't say (`details.max_age_minutes`). */
+export const DEFAULT_STEP_UP_MINUTES = 10;
+
+/** How recent the second factor must be, from a 401 `step_up_required` (`details.max_age_minutes`). */
+export function stepUpMaxAge(err: unknown): number {
+  const v = err instanceof ApiError ? err.problem.details?.max_age_minutes : undefined;
+  const n = typeof v === "number" ? v : typeof v === "string" && /^\d+$/.test(v) ? Number(v) : NaN;
+  return Number.isFinite(n) && n > 0 ? n : DEFAULT_STEP_UP_MINUTES;
+}
+
+const stepUpListeners = new Set<(err: ApiError) => void>();
+
+/** Subscribe to `step_up_required` answers from ops calls other than the gate's `/me`. Returns an unsubscribe. */
+export function onStepUpRequired(fn: (err: ApiError) => void): () => void {
+  stepUpListeners.add(fn);
+  return () => {
+    stepUpListeners.delete(fn);
+  };
+}
+
+export function emitStepUpRequired(err: ApiError): void {
+  for (const fn of stepUpListeners) fn(err);
 }
 
 async function problemFrom(res: Response): Promise<Problem> {
@@ -70,7 +99,10 @@ export async function opsRequest<T>(path: string, opts: OpsRequestOptions = {}):
   if (!res.ok) {
     const problem = await problemFrom(res);
     const error = apiErrorFrom(problem);
-    if (res.status === 401 && !opts.quiet401 && error.code !== STEP_UP_REQUIRED) emitUnauthenticated(problem);
+    if (res.status === 401 && !opts.quiet401) {
+      if (error.code === STEP_UP_REQUIRED) emitStepUpRequired(error);
+      else emitUnauthenticated(problem);
+    }
     throw error;
   }
   const text = res.status === 204 ? "" : await res.text();

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/lib/api/core/errors";
 import { onUnauthenticated, setTokenSource } from "@/lib/auth/token";
 import { opsBaseUrl } from "../config";
-import { isOperatorOnly, isStepUpRequired, opsRequest } from "../http";
+import { DEFAULT_STEP_UP_MINUTES, isOperatorOnly, isStepUpRequired, onStepUpRequired, opsRequest, stepUpMaxAge } from "../http";
 import { opsHttp, opsPath } from "../insights";
 
 const json = (status: number, body: unknown, type = "application/json") => new Response(JSON.stringify(body), { status, headers: { "Content-Type": type } });
@@ -79,5 +79,24 @@ describe("opsRequest (#263 AC6)", () => {
     fetchMock.mockRejectedValueOnce(new TypeError("offline"));
     const net = await opsRequest("/me").catch((e: unknown) => e);
     expect((net as ApiError).kind).toBe("network");
+  });
+
+  it("step up required mid-session signals the gate with the API's max age (review fix 2)", async () => {
+    const seen = vi.fn();
+    const off = onStepUpRequired(seen);
+    const stepUp = () => json(401, { title: "Step up", status: 401, details: { code: "step_up_required", max_age_minutes: 15 } }, "application/problem+json");
+    // any ops call other than the gate's /me signals it
+    fetchMock.mockResolvedValueOnce(stepUp());
+    const err = await opsRequest("/insights/workspaces").catch((e: unknown) => e);
+    expect(seen).toHaveBeenCalledTimes(1);
+    expect(stepUpMaxAge(err)).toBe(15);
+    // the gate's own /me (quiet401) doesn't: it is the gate's answer already
+    fetchMock.mockResolvedValueOnce(stepUp());
+    await opsRequest("/me", { quiet401: true }).catch(() => undefined);
+    expect(seen).toHaveBeenCalledTimes(1);
+    off();
+    expect(stepUpMaxAge(new Error("x"))).toBe(DEFAULT_STEP_UP_MINUTES);
+    fetchMock.mockResolvedValueOnce(json(401, { title: "Step up", status: 401, details: { code: "step_up_required" } }, "application/problem+json"));
+    expect(stepUpMaxAge(await opsRequest("/me", { quiet401: true }).catch((e: unknown) => e))).toBe(DEFAULT_STEP_UP_MINUTES);
   });
 });

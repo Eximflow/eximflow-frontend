@@ -44,7 +44,8 @@
       "d90": "90 días",
       "custom": "Personalizado",
       "customLabel": "Periodo personalizado",
-      "days": "{from} – {to}, días UTC"
+      "days": "{from} – {to}, días UTC",
+      "tooLong": "Elige como máximo {max} días."
     },
     "totals": {
       "label": "Totales",

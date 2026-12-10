@@ -10,7 +10,9 @@ import { setCurrentDemo } from "@/lib/auth/demo";
 import { OpsConsole } from "../../console-shell";
 import { InsightsScreen } from "../insights-screen";
 import { WorkspaceInsightsScreen } from "../workspace-insights-screen";
-import { formatCredits, formatOpsDate, formatUsd, presetRange } from "../shared";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ToastProvider } from "@/components/ui/toast";
+import { formatCredits, formatOpsDate, formatUsd, isRangeAllowed, presetRange, rangeFromParams } from "../shared";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({
@@ -27,6 +29,22 @@ vi.mock("@/components/ui/chart", () => {
     </div>
   );
   return { BarChart: Stub, LineChart: Stub, Sparkline: ({ label }: { label?: string }) => <span>{label}</span> };
+});
+
+// The custom range's calendar, reduced to two picks: one too long for the API, one that fits.
+vi.mock("@/components/ui", async (orig) => {
+  const ui = await orig<typeof import("@/components/ui")>();
+  const DateRange = ({ onChange }: { onChange: (r: { from: string | null; to: string | null }) => void }) => (
+    <>
+      <button type="button" onClick={() => onChange({ from: "2025-01-01", to: "2026-03-01" })}>
+        Pick 425 days
+      </button>
+      <button type="button" onClick={() => onChange({ from: "2026-01-01", to: "2026-03-01" })}>
+        Pick 60 days
+      </button>
+    </>
+  );
+  return { ...ui, DateRange };
 });
 
 const inConsole = (ui: React.ReactNode) =>
@@ -215,4 +233,66 @@ describe("platform console insights (#263)", () => {
     expect(within(cards).getAllByRole("listitem")).toHaveLength(3);
     expect(within(cards).getByRole("link", { name: "Open insights for Gulf Line Trading Synthetic" })).toBeTruthy();
   });
+
+  it("step up expiry brings back confirm it's you (review fix 2)", async () => {
+    const user = userEvent.setup();
+    inConsole(<InsightsScreen />);
+    await screen.findByRole("table", { name: "Workspaces" });
+    // the second factor gets too old: the next ops call answers 401 step_up_required
+    setOpsMock({ me: "step_up" });
+    await user.click(screen.getByRole("tab", { name: "7 days" }));
+    expect(await screen.findByTestId("ops-step-up")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Confirm it's you" })).toBeTruthy();
+    expect(screen.queryByRole("table", { name: "Workspaces" })).toBeNull();
+  });
+
+  it("leaving ops removes ops queries (review fix 1)", async () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    qc.setQueryData(["parties"], []);
+    const view = render(
+      <QueryClientProvider client={qc}>
+        <ToastProvider>
+          <OpsConsole>
+            <InsightsScreen />
+          </OpsConsole>
+        </ToastProvider>
+      </QueryClientProvider>,
+    );
+    await screen.findByRole("table", { name: "Workspaces" });
+    expect(qc.getQueryCache().findAll({ queryKey: ["ops"] }).length).toBeGreaterThan(1);
+    view.unmount();
+    expect(qc.getQueryCache().findAll({ queryKey: ["ops"] })).toHaveLength(0);
+    expect(qc.getQueryData(["parties"])).toEqual([]); // the customer app's cache is not the console's to drop
+  });
+
+  it("custom range is capped at 366 days (review nit)", async () => {
+    expect(isRangeAllowed("2026-01-01", "2027-01-01")).toBe(true); // 366 days
+    expect(isRangeAllowed("2026-01-01", "2027-01-02")).toBe(false); // 367
+    expect(isRangeAllowed("2026-02-01", "2026-01-01")).toBe(false);
+    expect(rangeFromParams("2025-01-01", "2026-03-01")).toEqual(presetRange("30"));
+    expect(rangeFromParams("2026-01-01", "2026-03-01")).toEqual({ preset: "custom", from: "2026-01-01", to: "2026-03-01" });
+
+    const user = userEvent.setup();
+    inConsole(<InsightsScreen />);
+    await screen.findByRole("table", { name: "Workspaces" });
+    await user.click(screen.getByRole("tab", { name: "Custom" }));
+    await user.click(screen.getByRole("button", { name: "Pick 425 days" }));
+    expect(screen.getByRole("alert").textContent).toBe("Pick at most 366 days.");
+    expect(screen.queryByText(/1 Jan 2025/)).toBeNull(); // the range didn't change
+    await user.click(screen.getByRole("button", { name: "Pick 60 days" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    await waitFor(() => expect(screen.getByText(/1 Jan 2026 – 1 Mar 2026/)).toBeTruthy());
+  });
+
+  it("a workspace id that isn't a UUID is not found without a request (review nit)", async () => {
+    const spy = vi.fn();
+    const ops = await import("@/lib/api/ops/mock");
+    const original = ops.opsMock.getInsights;
+    ops.opsMock.getInsights = (...args) => (spy(...args), original(...args));
+    inConsole(<WorkspaceInsightsScreen workspaceId="not-a-uuid" />);
+    expect(await screen.findByText("This workspace doesn't exist or was removed.")).toBeTruthy();
+    expect(spy).not.toHaveBeenCalled();
+    ops.opsMock.getInsights = original;
+  });
 });
+

@@ -8,7 +8,7 @@ import { useT } from "@/lib/i18n";
 import type { Tone } from "@/lib/api/core/types";
 import { toneDot, toneInk } from "@/lib/tone";
 import { cn } from "@/lib/cn";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 /** The operator's own time zone (dates in the console are the operator's, not a workspace's). */
 export function browserTimeZone(): string {
@@ -78,10 +78,23 @@ export function presetRange(preset: Exclude<RangePreset, "custom">): RangeState 
   return { preset, from: addUtcDays(to, -(Number(preset) - 1)), to };
 }
 
+/** The API serves at most 366 days per request. */
+export const MAX_RANGE_DAYS = 366;
+
+/** Days in a range, both ends included. */
+export function rangeDays(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS) + 1;
+}
+
+/** A custom range the API accepts (from ≤ to, at most 366 days). */
+export function isRangeAllowed(from: string, to: string): boolean {
+  return from <= to && rangeDays(from, to) <= MAX_RANGE_DAYS;
+}
+
 /** A range from a URL's `from`/`to` (a detail page opened from the list keeps its range), else 30 days. */
 export function rangeFromParams(from?: string | null, to?: string | null): RangeState {
   const valid = (d?: string | null): d is string => !!d && /^\d{4}-\d{2}-\d{2}$/.test(d);
-  if (!valid(from) || !valid(to) || from > to) return presetRange("30");
+  if (!valid(from) || !valid(to) || !isRangeAllowed(from, to)) return presetRange("30");
   for (const p of ["7", "30", "90"] as const) {
     const r = presetRange(p);
     if (r.from === from && r.to === to) return r;
@@ -91,12 +104,16 @@ export function rangeFromParams(from?: string | null, to?: string | null): Range
 
 export function RangePicker({ value, onChange }: { value: RangeState; onChange: (next: RangeState) => void }) {
   const t = useT("ops");
+  const [tooLong, setTooLong] = useState(false);
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Segmented<RangePreset>
         label={t("insights.range.label")}
         value={value.preset}
-        onChange={(k) => onChange(k === "custom" ? { ...value, preset: "custom" } : presetRange(k))}
+        onChange={(k) => {
+          setTooLong(false);
+          onChange(k === "custom" ? { ...value, preset: "custom" } : presetRange(k));
+        }}
         items={[
           { key: "7", label: t("insights.range.d7") },
           { key: "30", label: t("insights.range.d30") },
@@ -110,11 +127,19 @@ export function RangePicker({ value, onChange }: { value: RangeState; onChange: 
           labelHidden
           value={{ from: value.from, to: value.to }}
           onChange={(r) => {
-            if (r.from && r.to) onChange({ preset: "custom", from: r.from, to: r.to });
+            if (!r.from || !r.to) return;
+            const ok = isRangeAllowed(r.from, r.to);
+            setTooLong(!ok);
+            if (ok) onChange({ preset: "custom", from: r.from, to: r.to });
           }}
         />
       )}
       <span className="text-[12.5px] text-ink-3">{t("insights.range.days", { from: formatUtcDay(value.from, true), to: formatUtcDay(value.to, true) })}</span>
+      {tooLong && (
+        <span role="alert" className="w-full text-[12.5px] text-block-ink">
+          {t("insights.range.tooLong", { max: MAX_RANGE_DAYS })}
+        </span>
+      )}
     </div>
   );
 }

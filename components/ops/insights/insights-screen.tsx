@@ -251,7 +251,7 @@ function WorkspaceTable({
 
   return (
     <div className={cn("transition-opacity", refetching && "opacity-60")}>
-      <Card className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action/40 max-shell:hidden" tabIndex={0} aria-label={t("insights.table.label")}>
+      <Card className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action/40 max-shell:hidden" tabIndex={0}>
         <table className="w-full border-collapse text-[13px]" aria-label={t("insights.table.label")}>
           <thead>
             <tr className="border-b border-hairline bg-subtle">

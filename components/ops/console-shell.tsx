@@ -7,12 +7,14 @@
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { Pill } from "@/components/ui";
 import { LogoMark } from "@/components/shell/logo";
-import { OperatorGate, useOperator } from "./operator-gate";
+import { opsKeys } from "@/lib/api/ops/insights";
+import { OperatorGate, useLeaveConsole, useOperator } from "./operator-gate";
 
 type NavKey = "insights" | "credits" | "signups" | "workspaces";
 
@@ -20,6 +22,9 @@ type NavKey = "insights" | "credits" | "signups" | "workspaces";
 export const OPS_NAV: readonly { key: NavKey; href: string }[] = [{ key: "insights", href: "/ops/insights" }];
 
 export function OpsConsole({ children }: { children: ReactNode }) {
+  const qc = useQueryClient();
+  // Leaving /ops (the ops layout unmounts): no staff data stays in the cache.
+  useEffect(() => () => qc.removeQueries({ queryKey: opsKeys.all }), [qc]);
   return (
     <OperatorGate>
       <ConsoleFrame>{children}</ConsoleFrame>
@@ -60,13 +65,40 @@ function ConsoleFrame({ children }: { children: ReactNode }) {
           <div className="ms-auto flex min-w-0 items-center gap-3 text-[13px]">
             <span className="truncate text-ink-2 max-md:hidden">{me.full_name}</span>
             <Pill tone={me.role === "operator" ? "info" : "neutral"}>{t(`console.role.${me.role}`)}</Pill>
-            <Link href="/" className="inline-flex h-11 items-center whitespace-nowrap text-action-hover hover:underline shell:h-auto">
-              {t("console.openApp")}
-            </Link>
+            <OpenApp />
           </div>
         </div>
       </header>
       <main className="mx-auto w-full max-w-[1320px] px-4 py-6 shell:px-8">{children}</main>
     </div>
+  );
+}
+
+const openAppClass = "inline-flex h-11 items-center whitespace-nowrap text-action-hover hover:underline shell:h-auto";
+
+/** Back to the customer app. With Clerk this restores the organisation /ops switched away from (see staff-org.ts). */
+function OpenApp() {
+  const t = useT("ops");
+  const leave = useLeaveConsole();
+  const [busy, setBusy] = useState(false);
+  if (!leave)
+    return (
+      <Link href="/" className={openAppClass}>
+        {t("console.openApp")}
+      </Link>
+    );
+  return (
+    <button
+      type="button"
+      className={openAppClass}
+      aria-busy={busy || undefined}
+      disabled={busy}
+      onClick={() => {
+        setBusy(true);
+        void leave();
+      }}
+    >
+      {t("console.openApp")}
+    </button>
   );
 }

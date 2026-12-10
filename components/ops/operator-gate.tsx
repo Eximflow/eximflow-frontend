@@ -14,9 +14,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createContext, useContext, type ComponentType, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type ComponentType, type ReactNode } from "react";
 import { ApiError } from "@/lib/api/core/errors";
-import { isStepUpRequired } from "@/lib/api/ops/http";
+import { isStepUpRequired, onStepUpRequired } from "@/lib/api/ops/http";
 import { opsKeys, useOpsMe } from "@/lib/api/ops/insights";
 import type { OpsOperator } from "@/lib/api/ops/types";
 import { authKind, signInUrl } from "@/lib/auth/config";
@@ -28,6 +28,7 @@ import { useT as useShellT } from "@/components/shell/i18n";
 import { StateScreen, primaryBtn, secondaryBtn } from "@/components/shell/states";
 
 const OperatorContext = createContext<OpsOperator | null>(null);
+const LeaveContext = createContext<(() => Promise<void>) | null>(null);
 
 /** The signed-in operator (inside the gate only). */
 export function useOperator(): OpsOperator {
@@ -39,16 +40,39 @@ export function useOperator(): OpsOperator {
 /** The Clerk button that starts re-verification; absent without Clerk. */
 export type StepUpAction = ComponentType<{ onVerified: () => void }>;
 
+/** What the Clerk half adds: re-verification, and leaving the console back to the person's own workspace. */
+export interface ConsoleAuth {
+  stepUp: StepUpAction;
+  leave: () => Promise<void>;
+}
+
+/** "Open the app" with Clerk: restore the previous organisation and reload (null without Clerk: a plain link to /). */
+export function useLeaveConsole(): (() => Promise<void>) | null {
+  return useContext(LeaveContext);
+}
+
 const ClerkStaffOrg = dynamic(() => import("./clerk-ops").then((m) => m.ClerkStaffOrg), { ssr: false, loading: () => <GateLoading /> });
 
 export function OperatorGate({ children }: { children: ReactNode }) {
-  if (authKind === "clerk") return <ClerkStaffOrg>{(stepUp: StepUpAction) => <Gate stepUp={stepUp}>{children}</Gate>}</ClerkStaffOrg>;
+  if (authKind === "clerk")
+    return (
+      <ClerkStaffOrg>
+        {(auth: ConsoleAuth) => (
+          <LeaveContext.Provider value={auth.leave}>
+            <Gate stepUp={auth.stepUp}>{children}</Gate>
+          </LeaveContext.Provider>
+        )}
+      </ClerkStaffOrg>
+    );
   return <Gate>{children}</Gate>;
 }
 
 function Gate({ children, stepUp }: { children: ReactNode; stepUp?: StepUpAction }) {
   const me = useOpsMe();
   const qc = useQueryClient();
+  // The second factor got too old mid-session (any ops call says 401 step_up_required): re-check /me, so the
+  // gate shows "Confirm it's you" again instead of a broken screen.
+  useEffect(() => onStepUpRequired(() => void qc.invalidateQueries({ queryKey: opsKeys.me })), [qc]);
   if (me.isPending) return <GateLoading />;
   if (me.error) {
     if (isStepUpRequired(me.error)) return <StepUpScreen action={stepUp} onVerified={() => qc.invalidateQueries({ queryKey: opsKeys.me })} />;
