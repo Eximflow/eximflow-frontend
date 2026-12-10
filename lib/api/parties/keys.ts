@@ -6,7 +6,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import { registerStreamInvalidation } from "@/lib/api/stream/registry";
 import type { PartyFilters, PartyGroupBy } from "./types";
 
-export type PartyPart = "summary" | "contacts" | "addresses" | "bank-accounts" | "document-requirements" | "facts" | "screenings" | "credit-limits" | "exposure";
+export type PartyPart = "summary" | "contacts" | "addresses" | "bank-accounts" | "document-requirements" | "facts" | "credit-limits" | "exposure";
 
 export const partiesKeys = {
   all: ["parties"] as const,

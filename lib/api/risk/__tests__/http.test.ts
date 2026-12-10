@@ -28,26 +28,38 @@ afterEach(() => {
 });
 
 describe("risk http adapter", () => {
-  it("calls the planned screening paths with filters and pages", async () => {
+  it("AC1/AC5: list_screenings with the server's filters and pages; get_screening; list_screening_lists", async () => {
     const calls = stub({ items: [], next_cursor: null });
-    await riskApi.listScreenings({ has_pending: true, party_id: "p1", list: "uk_sl" }, { cursor: "50", limit: 25 });
+    await riskApi.listScreenings({ unresolved: true, latest_only: true, party_id: "p1", status: "potential_match" }, { cursor: "50", limit: 25 });
     expect(calls[0].url.pathname).toBe("/api/v1/screenings");
-    expect(Object.fromEntries(calls[0].url.searchParams)).toEqual({ has_pending: "true", party_id: "p1", list: "uk_sl", cursor: "50", limit: "25" });
+    expect(Object.fromEntries(calls[0].url.searchParams)).toEqual({ unresolved: "true", latest_only: "true", party_id: "p1", status: "potential_match", cursor: "50", limit: "25" });
     await riskApi.getScreening("s 1");
     expect(calls[1].url.pathname).toBe("/api/v1/screenings/s%201");
     await riskApi.listScreeningLists();
     expect(calls[2].url.pathname).toBe("/api/v1/screening-lists");
+    await riskApi.listPartyScreenings("p1", { limit: 10 });
+    expect(calls[3].url.pathname).toBe("/api/v1/parties/p1/screenings");
+    expect(calls[3].url.searchParams.get("limit")).toBe("10");
   });
 
-  it("screen now is a POST with an Idempotency-Key; decide sends If-Match", async () => {
+  it("AC3/AC4: screen_party is a POST with an Idempotency-Key; decide_screening_match sends If-Match and the reference", async () => {
     const calls = stub({});
-    await riskApi.runScreening("p1", {}, { idempotencyKey: "idem-1" });
-    expect(calls[0]).toMatchObject({ method: "POST", body: {} });
+    await riskApi.runScreening("p1", { idempotencyKey: "idem-1" });
+    expect(calls[0].method).toBe("POST");
     expect(calls[0].url.pathname).toBe("/api/v1/parties/p1/screenings");
     expect(calls[0].headers["Idempotency-Key"]).toBe("idem-1");
-    await riskApi.decideMatch("m1", { decision: "confirmed", reason: "Same registry number" }, { ifMatch: etagFor(2) });
+    await riskApi.decideMatch("m1", { decision: "authorised", reason: "Licence covers these goods.", authorisation_reference: "OFSI INT/2026/123" }, { ifMatch: etagFor(2) });
     expect(calls[1].url.pathname).toBe("/api/v1/screening-matches/m1/decide");
     expect(calls[1].headers["If-Match"]).toBe('W/"2"');
+    expect(calls[1].body).toEqual({ decision: "authorised", reason: "Licence covers these goods.", authorisation_reference: "OFSI INT/2026/123" });
+  });
+
+  it("AC3: the backend's 403 text reaches the caller", async () => {
+    stub({ title: "Forbidden", status: 403, detail: "Only owners can authorise a confirmed match.", code: "authorise_owner_only" }, 403);
+    await expect(riskApi.decideMatch("m1", { decision: "authorised", reason: "Licence covers it.", authorisation_reference: "x" }, { ifMatch: etagFor(1) })).rejects.toMatchObject({
+      kind: "forbidden",
+      message: expect.stringContaining("Only owners"),
+    });
   });
 
   it("insurance policies and declarations: CRUD paths, If-Match, transitions", async () => {

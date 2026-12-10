@@ -52,8 +52,6 @@ export const mockPartiesApi: PartiesApi = {
   rejectFact: (factId, note) => run(() => s.rejectFact(factId, note)),
 
   merge: (partyId, body, opts = {}) => run(() => s.mergeParties(partyId, body, opts.idempotencyKey)),
-  listScreenings: (partyId) => run(() => s.listScreenings(partyId)),
-  recordScreening: (partyId, body, opts = {}) => run(() => s.recordScreening(partyId, body, opts.idempotencyKey)),
   listCreditLimits: (partyId) => run(() => s.listCreditLimits(partyId)),
   createCreditLimit: (partyId, body, opts = {}) => run(() => s.createCreditLimit(partyId, body, opts.idempotencyKey)),
   updateCreditLimit: (partyId, limitId, body, opts) => run(() => s.updateCreditLimit(partyId, limitId, body, opts.ifMatch)),

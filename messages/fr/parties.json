@@ -439,42 +439,6 @@
     "submitEmpty": "Fusionner",
     "done": "Fusion effectuée. {contacts, plural, one {# contact transféré} other {# contacts transférés}} et {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}}."
   },
-  "screening": {
-    "results": {
-      "clear": "Aucune correspondance",
-      "potential_match": "Correspondance possible",
-      "match": "Correspondance"
-    },
-    "states": {
-      "never": "Non filtré",
-      "clear": "Aucune correspondance",
-      "stale": "À filtrer à nouveau",
-      "potential_match": "Correspondance possible",
-      "match": "Correspondance : opérations bloquées"
-    },
-    "issues": {
-      "lists_required": "Choisissez les listes que vous avez consultées.",
-      "date_required": "Indiquez quand vous avez vérifié.",
-      "date_in_future": "La vérification ne peut pas être dans le futur.",
-      "note_required": "Indiquez ce qui a été trouvé et pourquoi il s’agit ou non de ce tiers."
-    },
-    "title": "Filtrage",
-    "recordTitle": "Enregistrer un filtrage",
-    "description": "Un contrôle sanctions et parties refusées que vous avez effectué, avec ce que vous avez trouvé.",
-    "submit": "Enregistrer le filtrage",
-    "saved": "Filtrage enregistré : {result}",
-    "last": "Vérifié par {name}",
-    "never": "Pas encore filtré sur les listes de sanctions.",
-    "fields": {
-      "lists": "Listes consultées",
-      "listsHelp": "Ajoutez les listes applicables à {country} ainsi qu’à votre propre pays.",
-      "date": "Vérifié le",
-      "result": "Résultat",
-      "note": "Ce que vous avez trouvé",
-      "noteHelp": "Nécessaire pour une correspondance possible ou avérée : ce qui a été trouvé et pourquoi il s’agit ou non de ce tiers.",
-      "reference": "Référence"
-    }
-  },
   "credit": {
     "sources": {
       "internal": "Défini par vous",
@@ -691,7 +655,6 @@
     "history": "Historique",
     "historyOf": "Historique de {name}",
     "merge": "Fusionner avec un doublon…",
-    "recordScreening": "Enregistrer un filtrage",
     "inactiveBanner": "Inactif : conservé pour les enregistrements passés et toujours modifiable, mais non proposé sur les nouveaux devis et commandes.",
     "comments": "Commentaires",
     "askPurser": "Demander à Purser à propos de ce tiers"

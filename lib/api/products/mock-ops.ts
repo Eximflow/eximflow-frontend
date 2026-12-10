@@ -40,5 +40,14 @@ export function registerProductMockOps(): void {
   defineMockOp("create_product_packing", ({ path, body }) => m.createPacking(path!.product_id, body!));
   defineMockOp("update_product_packing", ({ path, body, ifMatch }) => m.updatePacking(path!.product_id, path!.packing_id, body!, versionFrom(ifMatch)));
   defineMockOp("delete_product_packing", async ({ path, ifMatch }) => void (await m.archivePacking(path!.product_id, path!.packing_id, versionFrom(ifMatch))));
+  defineMockOp("list_product_specs", ({ path, query }) => m.specs(path!.product_id, query ?? {}));
+  defineMockOp("get_product_spec", ({ path }) => m.spec(path!.product_id, path!.spec_id));
+  defineMockOp("create_product_spec", ({ path, body }) => m.createSpec(path!.product_id, body!));
+  defineMockOp("update_product_spec", ({ path, body, ifMatch }) => m.updateSpec(path!.product_id, path!.spec_id, body!, versionFrom(ifMatch)));
+  defineMockOp("delete_product_spec", async ({ path, ifMatch }) => void (await m.deleteSpec(path!.product_id, path!.spec_id, versionFrom(ifMatch))));
+  defineMockOp("list_product_suppliers", ({ path, query }) => m.suppliers(path!.product_id, query ?? {}));
+  defineMockOp("create_product_supplier", ({ path, body }) => m.addSupplier(path!.product_id, body!));
+  defineMockOp("update_product_supplier", ({ path, body, ifMatch }) => m.updateSupplier(path!.product_id, path!.product_supplier_id, body!, versionFrom(ifMatch)));
+  defineMockOp("delete_product_supplier", async ({ path, ifMatch }) => void (await m.removeSupplier(path!.product_id, path!.product_supplier_id, versionFrom(ifMatch))));
   defineMockOp("get_product_price_history", ({ path, query }) => m.priceHistory(path!.product_id, query ?? {}));
 }

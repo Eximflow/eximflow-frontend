@@ -439,42 +439,6 @@
     "submitEmpty": "Fusionar",
     "done": "Fusionado. Se trasladaron {contacts, plural, one {# contacto} other {# contactos}} y {records, plural, one {# registro} other {# registros}}."
   },
-  "screening": {
-    "results": {
-      "clear": "Sin coincidencias",
-      "potential_match": "Posible coincidencia",
-      "match": "Coincidencia"
-    },
-    "states": {
-      "never": "Sin verificar",
-      "clear": "Sin coincidencias",
-      "stale": "Volver a verificar",
-      "potential_match": "Posible coincidencia",
-      "match": "Coincidencia: operaciones bloqueadas"
-    },
-    "issues": {
-      "lists_required": "Elige las listas que revisaste.",
-      "date_required": "Indica cuándo lo revisaste.",
-      "date_in_future": "La revisión no puede ser futura.",
-      "note_required": "Indica qué se encontró y por qué es o no es esta contraparte."
-    },
-    "title": "Verificación",
-    "recordTitle": "Registrar verificación",
-    "description": "Una verificación de sanciones y partes denegadas que hiciste, con lo que encontraste.",
-    "submit": "Registrar verificación",
-    "saved": "Verificación registrada: {result}",
-    "last": "Revisado por {name}",
-    "never": "Todavía no se ha verificado contra listas de sanciones.",
-    "fields": {
-      "lists": "Listas revisadas",
-      "listsHelp": "Añade las listas que aplican a {country} y también a tu propio país.",
-      "date": "Revisado el",
-      "result": "Resultado",
-      "note": "Qué encontraste",
-      "noteHelp": "Necesario para una posible coincidencia o una coincidencia: qué se encontró y por qué es o no es esta contraparte.",
-      "reference": "Referencia"
-    }
-  },
   "credit": {
     "sources": {
       "internal": "Fijado por ti",
@@ -691,7 +655,6 @@
     "history": "Historial",
     "historyOf": "Historial de {name}",
     "merge": "Fusionar con un duplicado…",
-    "recordScreening": "Registrar verificación",
     "inactiveBanner": "Inactiva: se conserva para registros anteriores y sigue siendo editable, pero no se ofrece en nuevas cotizaciones ni pedidos.",
     "comments": "Comentarios",
     "askPurser": "Preguntar a Purser sobre esta contraparte"
