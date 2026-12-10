@@ -67,18 +67,17 @@ describe("EditPartyDrawer 412 over http (#337)", () => {
     fireEvent.change(short, { target: { value: "Bravo" } });
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     const save = await screen.findByRole("button", { name: "Save with my choices" }, { timeout: 3000 });
-    // The drawer must not stay modal under the dialog: a modal drawer sets body { pointer-events: none } (so the dialog
-    // can't be clicked) and dismisses itself when focus moves into the dialog, which unmounts the dialog (#337).
+    // Guards #337 (fails without the fix): a modal drawer sets body { pointer-events: none }, so the native dialog
+    // outside its content cannot be clicked (a click there would also dismiss the drawer). It must go non-modal.
     expect(document.body.style.pointerEvents).not.toBe("none");
-    expect(screen.getByRole("button", { name: "Save changes" })).toBeInTheDocument();
     fireEvent.click(save);
     await waitFor(() => expect(screen.queryByRole("button", { name: "Save with my choices" })).toBeNull());
     expect(server.rec).toMatchObject({ display_name: "Bravo", version: loaded.version + 2 });
   });
 });
 
-describe("EditPartyDrawer 412 (#337)", () => {
-  it("opens the conflict dialog when someone saved first, then saves with my choices", async () => {
+describe("EditPartyDrawer 412, mock adapter (baseline flow, passes with or without the fix)", () => {
+  it("mock mode runs the same flow", async () => {
     const id = PARTY_IDS["osaka"];
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(

@@ -109,9 +109,10 @@ export interface FormDrawerProps {
   blockedReason?: (form: FormState) => string | null;
   danger?: boolean;
   /**
-   * A dialog (the W-05 conflict compare) is open over the drawer: make the drawer non-modal meanwhile. A modal drawer
-   * sets body pointer-events none and dismisses itself when focus moves into the dialog, so the dialog could not be
-   * used (and was unmounted with the drawer).
+   * A dialog (the W-05 conflict compare) is open over the drawer: make the drawer non-modal meanwhile. A modal Radix
+   * drawer disables outside pointer events (body pointer-events none), and the native <dialog> from showModal() sits
+   * outside its content: it cannot be clicked, a click there counts as pointer-down-outside and dismisses the drawer
+   * (unmounting the dialog), and the drawer's focus trap fights the dialog. Same pattern as receipt-drawer and costs.
    */
   dialogOpen?: boolean;
 }
