@@ -115,9 +115,9 @@
       "label": "API keys",
       "description": "Keys for your own systems: scopes, rotation and request log"
     },
-    "purchasing": {
-      "label": "Purchasing",
-      "description": "Matching tolerances, over-receipt and expiry alerts"
+    "webhooks": {
+      "label": "Webhooks",
+      "description": "Send events to your own systems: subscriptions, signing secret, deliveries"
     },
     "data": {
       "label": "Import and export",
@@ -134,6 +134,10 @@
     "billing": {
       "label": "Billing and plan",
       "description": "Plan, seats, usage and invoices"
+    },
+    "purchasing": {
+      "label": "Purchasing",
+      "description": "Matching tolerances, over-receipt and expiry alerts"
     }
   },
   "home": {
@@ -596,13 +600,21 @@
       "cost": "supplier costs",
       "margin": "margins",
       "supplier": "supplier names",
-      "bank": "bank details"
+      "bank": "bank details",
+      "costs": "supplier costs",
+      "margins": "margins",
+      "supplier_identity": "supplier names",
+      "bank_details": "bank details"
     },
     "hiddenHelp": {
       "cost": "Purchase prices and landed cost show as hidden.",
       "margin": "Margin and profit figures show as hidden.",
       "supplier": "Supplier names show as hidden.",
-      "bank": "Full bank numbers stay masked."
+      "bank": "Full bank numbers stay masked.",
+      "costs": "Purchase prices and landed cost show as hidden.",
+      "margins": "Margin and profit figures show as hidden.",
+      "supplier_identity": "Supplier names are replaced with a code.",
+      "bank_details": "Bank numbers stay masked."
     },
     "errors": {
       "name": "Give the role a name.",
@@ -649,7 +661,8 @@
     },
     "archiveBlocked": "{count, plural, one {# person still holds} other {# people still hold}} this role.",
     "pickerFixed": "Fixed roles",
-    "pickerCustom": "Custom roles"
+    "pickerCustom": "Custom roles",
+    "basedOn": "Based on {role}"
   },
   "limits": {
     "intro": "How much each role may commit alone. Above the limit, the work goes to someone who can approve it. A person's own limit replaces their role's.",
@@ -1106,11 +1119,14 @@
       "branch": "Branch",
       "plant": "Plant",
       "warehouse": "Warehouse",
-      "other": "Other"
+      "other": "Other",
+      "office": "Office",
+      "factory": "Factory"
     },
     "sections": {
       "address": "Address",
-      "contact": "Contact"
+      "contact": "Contact",
+      "tax": "Tax registration for this site"
     },
     "fields": {
       "name": "Site name",
@@ -1121,13 +1137,20 @@
       "timezone": "Time zone",
       "email": "Email",
       "phone": "Phone",
-      "notes": "Notes"
+      "notes": "Notes",
+      "port": "Usual port",
+      "taxIdType": "Id type",
+      "taxId": "Number",
+      "registered": "This is the registered office"
     },
     "placeholders": {
       "name": "Ankleshwar factory"
     },
     "help": {
-      "code": "A short code that is unique within the legal entity."
+      "code": "A short code that is unique within the legal entity.",
+      "port": "Shipments from this site default to this port or ICD.",
+      "taxId": "Checked against the country pack; in India the GSTIN's state must match the site.",
+      "registered": "Only one site can be the registered office."
     },
     "archiveTitle": "Archive {name}?",
     "archiveConfirm": "Archive site",
@@ -1169,7 +1192,11 @@
         "not_yet_valid": "Not valid yet"
       }
     },
-    "inUse": "Open work or registrations still use this site:"
+    "inUse": "Open work or registrations still use this site:",
+    "registeredOffice": "Registered office",
+    "makeRegistered": "Make registered office",
+    "nowRegistered": "{name} is now the registered office",
+    "shipsFrom": "Ships from"
   },
   "audit": {
     "subjects": {
@@ -1782,7 +1809,8 @@
       "kind": "Choose what kind of site this is.",
       "phone": "Use the international format, like +912255500100.",
       "email": "Enter a valid email address.",
-      "timezone": "Choose a time zone."
+      "timezone": "Choose a time zone.",
+      "gstin_state": "This GSTIN is registered in {state}, but the site is in {region}."
     },
     "users": {
       "make_owner": "Only an owner can make someone an owner.",
@@ -1845,5 +1873,48 @@
     "toVerify": "Rule to verify",
     "duty": "Your duty as data controller:",
     "source": "Source {n}"
+  },
+  "signing": {
+    "title": "Signing certificate",
+    "help": "A PKCS#12 file (.p12 or .pfx) with this signatory's key and certificate. Documents finalised with \"Sign digitally\" are signed with it.",
+    "none": "No signing certificate",
+    "loading": "Loading the signing certificate…",
+    "subject": "Subject",
+    "issuer": "Issuer",
+    "validity": "Valid",
+    "validRange": "{from} to {to}",
+    "fingerprint": "SHA-256 fingerprint",
+    "serial": "Serial number",
+    "uploadedOn": "Uploaded {date}",
+    "valid": "Valid",
+    "expired": "Expired",
+    "file": "Certificate file",
+    "fileHint": "PKCS#12 (.p12 or .pfx)",
+    "chosen": "Chosen: {name}",
+    "password": "Certificate password",
+    "passwordHint": "Used once to open the file. EximFlow doesn't keep it.",
+    "upload": "Upload certificate",
+    "replace": "Replace certificate",
+    "remove": "Remove",
+    "removeLabel": "Remove {name}'s signing certificate",
+    "removeTitle": "Remove {name}'s signing certificate?",
+    "removeBody": "Documents are no longer signed with it. The certificate is archived, not deleted.",
+    "removeConfirm": "Remove certificate",
+    "removed": "Signing certificate removed",
+    "saved": "Signing certificate saved",
+    "readOnly": "Only people who manage settings can change signing certificates.",
+    "noAccess": "You don't have access to signing certificates.",
+    "saveFirst": "Save this signatory first, then add a signing certificate.",
+    "errors": {
+      "fileRequired": "Choose a .p12 or .pfx file.",
+      "fileType": "Choose a PKCS#12 file (.p12 or .pfx).",
+      "certificate_invalid": "Couldn't open this certificate - check the file and password",
+      "certificate_expired": "This certificate has expired. Upload one that is still valid.",
+      "not_signatory": "Only this signatory or an owner can sign as them.",
+      "sign_requires_final": "Only a finalised document can be signed.",
+      "no_certificate": "This signatory has no signing certificate."
+    },
+    "summary": "Signing certificate: {holder} · valid until {date}",
+    "unavailable": "Signing certificate unavailable"
   }
 }

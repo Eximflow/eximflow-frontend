@@ -19,8 +19,14 @@ import { groupByStage, validateWaiveReason, waiveActions } from "@/lib/api/shipm
 import type { Tone } from "@/lib/api/core/types";
 import { looseT, useShipLabels, useShipT } from "../i18n";
 import { useShipmentRecord } from "../record/context";
+// #129 origin certificates start
+import { OriginCertificatesSection } from "@/components/documents/origin-certificates-section";
+// #129 end
 import { DialogActions, DialogError, useResetOnOpen } from "../dialogs/common";
 import { Section, SectionState, TabTitle } from "./section";
+// BEGIN DOC-15 legalisation (#132)
+import { LegalisationsSection } from "@/components/documents/legalisations-section";
+// END DOC-15 legalisation (#132)
 
 const STATUS_TONE: Record<RequiredDocStatus, Tone> = { missing: "block", received: "info", in_review: "warn", approved: "ok", waived: "neutral" };
 
@@ -186,6 +192,10 @@ export function DocumentsTab() {
         ))}
       </Section>
 
+      {/* #129 origin certificates start */}
+      <OriginCertificatesSection shipmentId={ctx.id} canWrite={ctx.canWrite} />
+      {/* #129 end */}
+
       <div className="grid gap-4 lg:grid-cols-2">
         {([["generated", generated], ["received", received]] as const).map(([kind, list]) => (
           <Section key={kind} title={t(`documents.${kind}`)} count={list.length}>
@@ -206,6 +216,9 @@ export function DocumentsTab() {
           </Section>
         ))}
       </div>
+      {/* BEGIN DOC-15 legalisation (#132) */}
+      <LegalisationsSection shipmentId={ctx.id} canWrite={ctx.canWrite} />
+      {/* END DOC-15 legalisation (#132) */}
       <WaiveDialog doc={waiving} onClose={() => setWaiving(null)} />
     </div>
   );

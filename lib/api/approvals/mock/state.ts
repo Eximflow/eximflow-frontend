@@ -251,9 +251,14 @@ export function reportWrong(outboxItemId: string, reasonCode: RejectReasonCode, 
   requirePermission("approvals:decide");
   const item = outbox.find((o) => o.id === outboxItemId) ?? mockNotFound("Outbox item");
   const a = approvals.find((x) => x.outbox_item_id === item.id) ?? null;
-  if (!a || !a.decided_by_policy) throw mockError(409, "Only something done automatically can be reported here.", { code: "not_automatic" }, "Conflict");
+  // As the backend (report_outbox_item_wrong): only a decided-by-policy item (approved or undone), once.
+  if (!a || !a.decided_by_policy || !!a.decided_by || (a.status !== "approved" && a.status !== "cancelled")) {
+    throw mockError(409, "Only something that ran on its own can be reported here. Reject or edit it instead.", { code: "not_automatic" }, "Conflict");
+  }
+  if (a.reject_reason_code) throw mockError(409, "This was already reported as wrong.", { code: "already_reported" }, "Conflict");
+  const text = note?.trim() ? note.trim() : null;
+  if (text && text.length > 2000) throw mockError(422, "The note is too long (2,000 characters at most).", { errors: [{ loc: ["body", "note"], msg: "String should have at most 2000 characters", type: "string_too_long" }] }, "Validation error");
   a.reject_reason_code = reasonCode;
-  if (note) a.reject_reason = note;
   a.version += 1;
   const row = a.autonomy_policy_id ? getPolicyRow(a.autonomy_policy_id) : a.automation ? findPolicyRow(a.automation, a.action_type, a.recipient.effective_class ?? "other") : undefined;
   const demoted = row ? !!demotePolicy(row.id, reasonCode) : false;

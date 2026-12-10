@@ -127,6 +127,11 @@
     "send": "An Spediteur senden",
     "askOwner": "Einen Inhaber um Versand bitten",
     "changedSinceSent": "Seit dem Versand geändert: Entwerfen und senden Sie es erneut.",
+    "statusDraft": "Seit dem letzten SI-Dokument bearbeitet: Erstellen Sie es vor dem Versand neu.",
+    "statusDrafted": "Das SI-Dokument entspricht diesen Anweisungen und ist versandbereit.",
+    "reloadTitle": "Diese Anweisungen wurden geändert",
+    "reloadBody": "Jemand hat diese Versandanweisungen geändert, nachdem Sie sie geöffnet haben. Laden Sie neu, um den aktuellen Stand zu sehen, und nehmen Sie Ihre Änderung dann erneut vor.",
+    "reload": "Neu laden",
     "setForwarder": "Spediteur festlegen",
     "pane": "Ansicht",
     "paneForm": "Daten",
@@ -859,7 +864,20 @@
     "sdsMatch": "UN {un}, Klasse {cls}, VG {pg} stimmen mit Abschnitt 14 des SDB überein.",
     "noDgBody": "Keines der Produkte der Ladungspositionen enthält Gefahrgutdaten. Falls doch, ergänzen Sie sie am Produkt.",
     "productsLink": "Produkte öffnen",
-    "sdsHelp": "Vergleicht UN-Nummer, Klasse und Verpackungsgruppe mit dem Sicherheitsdatenblatt jedes Produkts."
+    "sdsHelp": "Vergleicht UN-Nummer, Klasse und Verpackungsgruppe mit dem Sicherheitsdatenblatt jedes Produkts.",
+    "missingTitle": "Noch erforderlich zum Abschließen",
+    "missing": {
+      "emergency_contact_name": "Name der Notfallkontaktperson",
+      "emergency_contact_phone": "24-Stunden-Notrufnummer",
+      "signatory_name": "Name der unterzeichnenden Person",
+      "place_of_signing": "Ort der Unterzeichnung"
+    },
+    "missingTechnical": "Technische Benennung für Position {line} (N.A.G.)",
+    "staleTitle": "Diese Deklaration wurde geändert",
+    "staleBody": "Jemand hat sie geändert, nachdem Sie sie geladen haben. Laden Sie neu, um die aktuelle Version zu sehen; Ihre ungespeicherten Änderungen werden ersetzt.",
+    "reload": "Neu laden",
+    "missingOther": "Eine weitere Angabe fehlt noch",
+    "reasonTooShort": "Geben Sie eine Begründung mit mindestens 5 Zeichen an."
   },
   "closed": {
     "title": {
@@ -867,5 +885,33 @@
       "cancelled": "Diese Sendung wurde storniert"
     },
     "body": "Buchungen, Container und Dokumente bleiben, wie sie sind, und können hier nicht geändert werden."
+  },
+  "labels": {
+    "action": "Etiketten drucken",
+    "saveFirst": "Speichern Sie zuerst die Packliste",
+    "title": "Packstück-Etiketten drucken",
+    "description": "Ein Etikett pro Packstück oder Palette, als Dokument entworfen, das Sie prüfen und drucken können.",
+    "per": "Ein Etikett pro",
+    "perPackage": "Packstück",
+    "perPallet": "Palette",
+    "pageSize": "Etikettengröße",
+    "sizeA4": "A4-Bogen",
+    "sizeThermal": "Thermo 100 x 150 mm",
+    "perPage": "Etiketten pro A4-Seite",
+    "range": "Packstücke (optional)",
+    "rangeHint": "Zum Beispiel 1-20 oder 1-20,25. Leer lassen für alle.",
+    "preview": "Vorschau",
+    "previewLabel": "Etikettenvorschau",
+    "previewEmpty": "Wählen Sie die Optionen und klicken Sie auf Vorschau.",
+    "submit": "Etiketten entwerfen",
+    "cancel": "Abbrechen",
+    "done": "Etiketten entworfen ({number})",
+    "failedTitle": "Etiketten konnten nicht erstellt werden",
+    "error": {
+      "no_packing_list": "Speichern Sie zuerst die Packliste.",
+      "labels_too_many": "Mehr als 2.000 Etiketten – drucken Sie einen Bereich.",
+      "package_range_invalid": "Der Packstückbereich ist ungültig. Verwenden Sie Nummern aus der Packliste, etwa 1-20 oder 1-20,25."
+    },
+    "noDraftRole": "Ihre Rolle darf keine Dokumente entwerfen, daher sind die Etiketten nur als Vorschau möglich."
   }
 }

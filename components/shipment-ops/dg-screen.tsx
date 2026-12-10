@@ -9,13 +9,14 @@ import { usePermission } from "@/lib/permissions";
 import { cn } from "@/lib/cn";
 import { useShipmentFacts, type ShipmentFacts } from "@/lib/api/shipment-ops/facts";
 import { formatContainerNumber, useContainers } from "@/lib/api/containers";
-import { dgDescription, grossByClass, useDgDeclaration, useFinalizeDgDeclaration, useSaveDgDeclaration, validateDgDeclaration, validateDgLine, type DgDeclaration, type DgDeclarationLine, type DgDeclarationWrite, type DgIssue } from "@/lib/api/dg";
+import { ApiError } from "@/lib/api/core/errors";
+import { dgDescription, dgMissing, grossByClass, useDgDeclaration, useFinalizeDgDeclaration, useSaveDgDeclaration, validateDgDeclaration, validateDgLine, type DgDeclaration, type DgDeclarationLine, type DgDeclarationWrite, type DgIssue } from "@/lib/api/dg";
 import { FocusBar, type SaveState } from "@/components/shell/focus-shell";
 import { useShortcut } from "@/components/shell/shortcuts";
 import { ErrorPanel, FormSkeleton } from "@/components/patterns";
 import { AiLabel } from "@/components/ai";
 import { Button, Callout, Countdown, EmptyState, NumberInput, Select, Switch, TextInput, Textarea, useToast } from "@/components/ui";
-import { errorCode, errorDetails, useOpsErrorText, useOpsT, type OpsT, qty, useOpsCanWrite, isShipmentClosed, ClosedNotice } from "./shared";
+import { errorCode, useOpsErrorText, useOpsT, type OpsT, qty, useOpsCanWrite, isShipmentClosed, ClosedNotice } from "./shared";
 import { ReviseDialog } from "./packing-list-screen";
 import { useCutoffs } from "./use-cutoffs";
 
@@ -26,6 +27,26 @@ const HEAD_KEYS = ["emergency_contact_name", "emergency_contact_phone", "signato
 function issueText(t: OpsT, i: DgIssue): string {
   if (i.code === "line") return t("dgForm.lineIssues", { line: i.line_no, issues: i.issues.map((x) => t(`dgForm.lineIssue.${x}`)).join(" ") });
   return t(`dgForm.issue.${i.code}`);
+}
+
+/** "emergency_contact_phone" → its label; "lines.1.technical_name" → "Technical name for line 1 (N.O.S.)". */
+function missingText(t: OpsT, key: string): string {
+  const line = /^lines\.(\d+)\.technical_name$/.exec(key);
+  if (line) return t("dgForm.missingTechnical", { line: line[1] });
+  const header = ["emergency_contact_name", "emergency_contact_phone", "signatory_name", "place_of_signing"] as const;
+  return (header as readonly string[]).includes(key) ? t(`dgForm.missing.${key as (typeof header)[number]}`) : t("dgForm.missingOther");
+}
+
+const isStaleError = (e: unknown): boolean => e instanceof ApiError && e.status === 412;
+
+function NoDg({ t }: { t: OpsT }) {
+  return (
+    <section className="rounded-card border border-hairline bg-panel shadow-raise">
+      <EmptyState title={t("dg.noDangerousGoods")} drawing="doc" action={<Link href="/products" className="text-[13.5px] font-medium text-action">{t("dgForm.productsLink")}</Link>}>
+        {t("dgForm.noDgBody")}
+      </EmptyState>
+    </section>
+  );
 }
 
 export function DgDeclarationScreen({ refId }: { refId: string }) {
@@ -56,9 +77,9 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
   const dgCutoff = views.find((v) => v.kind === "dg");
   const [headEdits, setHeadEdits] = useState<Partial<Head>>({});
   const [lineEdits, setLineEdits] = useState<Record<string, Partial<LineEdit>>>({});
-  const [savedAt, setSavedAt] = useState<number | null>(null);
+  const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [serverIssues, setServerIssues] = useState<DgIssue[] | null>(null);
+  const [stale, setStale] = useState(false);
   const [revising, setRevising] = useState(false);
   const [sds, setSds] = useState<string[] | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -71,7 +92,10 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
   const readOnly = !canWrite || final;
   const merged: DgDeclaration | null = d && head ? { ...d, ...head, lines: d.lines.map((l) => ({ ...l, ...(lineEdits[l.line_id] ?? {}) })) } : null;
   const fcl = facts.is_fcl && facts.mode === "sea";
-  const issues = merged ? validateDgDeclaration(merged, { fcl }) : [];
+  // Header issues (contact, signatory, place) are the `missing` checklist; the list below keeps the line checks.
+  const issues = merged ? validateDgDeclaration(merged, { fcl }).filter((i) => i.code === "line" || i.code === "no_dg_lines") : [];
+  // The server's `missing` for what is saved; recomputed from the same rule while there are unsaved edits.
+  const missing = (merged ? (dirty ? dgMissing(merged) : merged.missing) : []);
   const numbers = useMemo(() => Object.fromEntries((containers.data ?? []).map((c) => [c.id, c.container_number ? formatContainerNumber(c.container_number) : t("containers.unnumberedOne")])), [containers.data, t]);
 
   const persist = async (extra: Partial<DgDeclarationWrite> = {}) => {
@@ -84,14 +108,16 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
       ...extra,
     };
     setSaveError(null);
+    setStale(false);
     try {
       await save.mutateAsync({ body });
       setHeadEdits((e) => Object.fromEntries(Object.entries(e).filter(([k, x]) => x !== (sentHead as Record<string, unknown>)[k])) as Partial<Head>);
       setLineEdits((e) => (JSON.stringify(e) === sentLines ? {} : e));
-      setSavedAt(Date.now());
+      setSaved(true);
       return true;
     } catch (e) {
-      setSaveError(errorText(e));
+      if (isStaleError(e)) setStale(true);
+      else setSaveError(errorText(e));
       return false;
     }
   };
@@ -108,7 +134,6 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
   const setL = (id: string, patch: Partial<LineEdit>) => setLineEdits((p) => ({ ...p, [id]: { ...p[id], ...patch } }));
 
   const doFinalize = async () => {
-    setServerIssues(null);
     if (dirty && !(await persist())) return;
     try {
       const r = await finalize.mutateAsync();
@@ -118,15 +143,23 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
         action: r.declaration.approval_id ? { label: t("packingForm.openApprovals"), onClick: () => router.push(`/approvals?id=${r.declaration.approval_id}`) } : undefined,
       });
     } catch (e) {
-      if (errorCode(e) === "dg_declaration_incomplete") setServerIssues((errorDetails(e).issues as DgIssue[]) ?? []);
+      if (errorCode(e) === "dg_declaration_incomplete") void q.refetch();
       else toast(errorText(e), { tone: "block" });
     }
   };
 
   useShortcut(canWrite && !final ? { id: "dg-save", keys: "mod+s", group: "records", label: t("shortcuts.save"), allowInInput: true, run: (e) => (e.preventDefault(), void persist()) } : null);
 
-  const saveState: SaveState = save.isPending ? { status: "saving" } : saveError ? { status: "error", retry: () => void persist() } : dirty ? { status: "dirty" } : savedAt ? { status: "saved", at: savedAt } : { status: "idle" };
-  const shown = serverIssues ?? issues;
+  const saveState: SaveState = save.isPending ? { status: "saving" } : saveError ? { status: "error", retry: () => void persist() } : dirty ? { status: "dirty" } : saved && d ? { status: "saved", at: Date.parse(d.updated_at) } : { status: "idle" };
+  const shown = issues;
+  const reload = async () => {
+    setHeadEdits({});
+    setLineEdits({});
+    setStale(false);
+    await q.refetch();
+  };
+  const emptyState = q.error ? errorCode(q.error) === "no_dg_lines" : false;
+  const blocked = missing.length > 0;
 
   return (
     <>
@@ -142,7 +175,7 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
                 {t("dgForm.revise")}
               </Button>
             ) : canDraft ? (
-              <Button size="sm" variant="primary" onClick={doFinalize} loading={finalize.isPending} className="max-md:hidden">
+              <Button size="sm" variant="primary" onClick={doFinalize} loading={finalize.isPending} disabled={blocked} className="max-md:hidden">
                 {t("dgForm.finalize")}
               </Button>
             ) : null
@@ -152,7 +185,7 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
       <main data-screen="SHP-20" className="mx-auto flex w-full max-w-[1280px] flex-col gap-5 px-4 pb-32 pt-5 md:px-6 md:pb-10">
         <ClosedNotice facts={facts} />
         {!d || !merged ? (
-          q.error ? <ErrorPanel error={q.error} onRetry={() => q.refetch()} /> : <FormSkeleton />
+          q.error && !emptyState ? <ErrorPanel error={q.error} onRetry={() => q.refetch()} /> : emptyState ? <NoDg t={t} /> : <FormSkeleton />
         ) : d.lines.length === 0 ? (
           <section className="rounded-card border border-hairline bg-panel shadow-raise">
             <EmptyState title={t("dg.noDangerousGoods")} drawing="doc" action={<Link href="/products" className="text-[13.5px] font-medium text-action">{t("dgForm.productsLink")}</Link>}>
@@ -183,6 +216,11 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
 
             {final && <Callout tone="ok" title={t("dgForm.finalTitle")}>{t("dgForm.finalBody")}</Callout>}
             {saveError && <Callout tone="block">{saveError}</Callout>}
+            {stale && (
+              <Callout tone="warn" title={t("dgForm.staleTitle")} action={<Button size="sm" variant="secondary" onClick={() => void reload()}>{t("dgForm.reload")}</Button>}>
+                {t("dgForm.staleBody")}
+              </Callout>
+            )}
 
             <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
               <div className="flex min-w-0 flex-col gap-4">
@@ -260,6 +298,21 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
               </div>
 
               <aside className="flex min-w-0 flex-col gap-4 max-lg:order-first lg:sticky lg:top-16">
+                {!final && blocked && (
+                  <section aria-labelledby="dg-missing" className="rounded-card border border-hairline bg-panel p-4 shadow-raise" data-testid="dg-missing">
+                    <h2 id="dg-missing" className="m-0 mb-3 text-heading font-semibold">
+                      {t("dgForm.missingTitle")}
+                    </h2>
+                    <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+                      {missing.map((k) => (
+                        <li key={k} className="flex gap-2 text-[13px] text-block-ink">
+                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-block" aria-hidden="true" />
+                          {missingText(t, k)}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
                 <section aria-labelledby="dg-issues" className="rounded-card border border-hairline bg-panel p-4 shadow-raise" data-testid="dg-issues">
                   <h2 id="dg-issues" className="m-0 mb-3 text-heading font-semibold">
                     {t("dgForm.issuesTitle")}
@@ -303,7 +356,7 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
 
             {canWrite && canDraft && !final && (
               <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-panel/90 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl md:hidden">
-                <Button variant="primary" className="h-11 w-full" onClick={doFinalize} loading={finalize.isPending}>
+                <Button variant="primary" className="h-11 w-full" onClick={doFinalize} loading={finalize.isPending} disabled={blocked}>
                   {t("dgForm.finalize")}
                 </Button>
               </div>
@@ -318,6 +371,10 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
           busy={save.isPending}
           onClose={() => setRevising(false)}
           onRevise={async (reason) => {
+            if (reason.trim().length < 5) {
+              toast(t("dgForm.reasonTooShort"), { tone: "block" });
+              return;
+            }
             if (await persist({ revision_reason: reason })) {
               toast(t("dgForm.revised"), { tone: "ok" });
               setRevising(false);

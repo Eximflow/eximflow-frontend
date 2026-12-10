@@ -472,7 +472,8 @@
     "removeBody": "Sie wird nur aus diesem Datensatz entfernt. Das Dokument bleibt unter Dokumente und in anderen Datensätzen erhalten.",
     "removeConfirm": "Datei entfernen",
     "removed": "Datei aus diesem Datensatz entfernt",
-    "downloadUnavailable": "Diese Demo-Datei hat keinen Inhalt zum Herunterladen."
+    "downloadUnavailable": "Diese Demo-Datei hat keinen Inhalt zum Herunterladen.",
+    "openFile": "Datei öffnen"
   },
   "comments": {
     "mention": "Personen erwähnen",

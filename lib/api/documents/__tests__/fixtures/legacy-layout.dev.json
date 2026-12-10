@@ -1,0 +1,221 @@
+{
+ "about": "layoutSource of defaultLayout('CI','es') on origin/dev before #28 (the blocks wrote the mock's invented names)",
+ "layout": {
+  "v": 1,
+  "lang": "es",
+  "blocks": [
+   {
+    "id": "b1",
+    "kind": "letterhead",
+    "align": "start"
+   },
+   {
+    "id": "b2",
+    "kind": "title",
+    "align": "start",
+    "text": ""
+   },
+   {
+    "id": "b3",
+    "kind": "meta",
+    "items": [
+     {
+      "key": "number",
+      "label": "Número",
+      "on": true
+     },
+     {
+      "key": "date",
+      "label": "Fecha",
+      "on": true
+     }
+    ]
+   },
+   {
+    "id": "b4",
+    "kind": "parties",
+    "items": [
+     {
+      "key": "seller",
+      "label": "Vendedor",
+      "on": true
+     },
+     {
+      "key": "buyer",
+      "label": "Comprador",
+      "on": true
+     },
+     {
+      "key": "consignee",
+      "label": "Consignatario",
+      "on": true
+     },
+     {
+      "key": "notify",
+      "label": "Notificar a",
+      "on": true
+     }
+    ],
+    "columns": 2
+   },
+   {
+    "id": "b5",
+    "kind": "references",
+    "items": [
+     {
+      "key": "shipment",
+      "label": "Embarque",
+      "on": true
+     },
+     {
+      "key": "buyer_po",
+      "label": "Orden del comprador",
+      "on": true
+     },
+     {
+      "key": "lc",
+      "label": "Carta de crédito",
+      "on": true
+     },
+     {
+      "key": "order",
+      "label": "Pedido",
+      "on": false
+     },
+     {
+      "key": "pi",
+      "label": "Factura proforma",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "b6",
+    "kind": "goods",
+    "heading": "Descripción de la mercancía"
+   },
+   {
+    "id": "b7",
+    "kind": "lines",
+    "items": [
+     {
+      "key": "description",
+      "label": "Descripción",
+      "on": true
+     },
+     {
+      "key": "hs_code",
+      "label": "Código SA",
+      "on": true
+     },
+     {
+      "key": "quantity",
+      "label": "Cantidad",
+      "on": true
+     },
+     {
+      "key": "unit_price",
+      "label": "Precio unitario",
+      "on": true
+     },
+     {
+      "key": "amount",
+      "label": "Importe",
+      "on": true
+     },
+     {
+      "key": "marks",
+      "label": "Marcas",
+      "on": false
+     },
+     {
+      "key": "sku",
+      "label": "Código",
+      "on": false
+     },
+     {
+      "key": "origin_country",
+      "label": "Origen",
+      "on": false
+     },
+     {
+      "key": "packages_count",
+      "label": "Bultos",
+      "on": false
+     },
+     {
+      "key": "net_weight",
+      "label": "Neto (kg)",
+      "on": false
+     },
+     {
+      "key": "gross_weight",
+      "label": "Bruto (kg)",
+      "on": false
+     },
+     {
+      "key": "volume",
+      "label": "Volumen (m³)",
+      "on": false
+     }
+    ]
+   },
+   {
+    "id": "b8",
+    "kind": "totals",
+    "items": [
+     {
+      "key": "goods",
+      "label": "Mercancía",
+      "on": true
+     },
+     {
+      "key": "freight",
+      "label": "Flete",
+      "on": true
+     },
+     {
+      "key": "insurance",
+      "label": "Seguro",
+      "on": true
+     },
+     {
+      "key": "total",
+      "label": "Total",
+      "on": true
+     }
+    ]
+   },
+   {
+    "id": "b9",
+    "kind": "terms",
+    "items": [
+     {
+      "key": "incoterm",
+      "label": "Condiciones de entrega",
+      "on": true
+     },
+     {
+      "key": "payment",
+      "label": "Pago",
+      "on": true
+     }
+    ]
+   },
+   {
+    "id": "b10",
+    "kind": "declaration",
+    "heading": "Declaración",
+    "text": "Declaramos que esta factura muestra el precio real de la mercancía descrita y que todos los datos son verdaderos y correctos."
+   },
+   {
+    "id": "b11",
+    "kind": "signature",
+    "align": "end",
+    "heading": "Por y en nombre de",
+    "stamp": true
+   }
+  ]
+ },
+ "source": "<!-- eximflow-layout:v1 eyJ2IjoxLCJsYW5nIjoiZXMiLCJibG9ja3MiOlt7ImlkIjoiYjEiLCJraW5kIjoibGV0dGVyaGVhZCIsImFsaWduIjoic3RhcnQifSx7ImlkIjoiYjIiLCJraW5kIjoidGl0bGUiLCJhbGlnbiI6InN0YXJ0IiwidGV4dCI6IiJ9LHsiaWQiOiJiMyIsImtpbmQiOiJtZXRhIiwiaXRlbXMiOlt7ImtleSI6Im51bWJlciIsImxhYmVsIjoiTsO6bWVybyIsIm9uIjp0cnVlfSx7ImtleSI6ImRhdGUiLCJsYWJlbCI6IkZlY2hhIiwib24iOnRydWV9XX0seyJpZCI6ImI0Iiwia2luZCI6InBhcnRpZXMiLCJpdGVtcyI6W3sia2V5Ijoic2VsbGVyIiwibGFiZWwiOiJWZW5kZWRvciIsIm9uIjp0cnVlfSx7ImtleSI6ImJ1eWVyIiwibGFiZWwiOiJDb21wcmFkb3IiLCJvbiI6dHJ1ZX0seyJrZXkiOiJjb25zaWduZWUiLCJsYWJlbCI6IkNvbnNpZ25hdGFyaW8iLCJvbiI6dHJ1ZX0seyJrZXkiOiJub3RpZnkiLCJsYWJlbCI6Ik5vdGlmaWNhciBhIiwib24iOnRydWV9XSwiY29sdW1ucyI6Mn0seyJpZCI6ImI1Iiwia2luZCI6InJlZmVyZW5jZXMiLCJpdGVtcyI6W3sia2V5Ijoic2hpcG1lbnQiLCJsYWJlbCI6IkVtYmFycXVlIiwib24iOnRydWV9LHsia2V5IjoiYnV5ZXJfcG8iLCJsYWJlbCI6Ik9yZGVuIGRlbCBjb21wcmFkb3IiLCJvbiI6dHJ1ZX0seyJrZXkiOiJsYyIsImxhYmVsIjoiQ2FydGEgZGUgY3LDqWRpdG8iLCJvbiI6dHJ1ZX0seyJrZXkiOiJvcmRlciIsImxhYmVsIjoiUGVkaWRvIiwib24iOmZhbHNlfSx7ImtleSI6InBpIiwibGFiZWwiOiJGYWN0dXJhIHByb2Zvcm1hIiwib24iOmZhbHNlfV19LHsiaWQiOiJiNiIsImtpbmQiOiJnb29kcyIsImhlYWRpbmciOiJEZXNjcmlwY2nDs24gZGUgbGEgbWVyY2FuY8OtYSJ9LHsiaWQiOiJiNyIsImtpbmQiOiJsaW5lcyIsIml0ZW1zIjpbeyJrZXkiOiJkZXNjcmlwdGlvbiIsImxhYmVsIjoiRGVzY3JpcGNpw7NuIiwib24iOnRydWV9LHsia2V5IjoiaHNfY29kZSIsImxhYmVsIjoiQ8OzZGlnbyBTQSIsIm9uIjp0cnVlfSx7ImtleSI6InF1YW50aXR5IiwibGFiZWwiOiJDYW50aWRhZCIsIm9uIjp0cnVlfSx7ImtleSI6InVuaXRfcHJpY2UiLCJsYWJlbCI6IlByZWNpbyB1bml0YXJpbyIsIm9uIjp0cnVlfSx7ImtleSI6ImFtb3VudCIsImxhYmVsIjoiSW1wb3J0ZSIsIm9uIjp0cnVlfSx7ImtleSI6Im1hcmtzIiwibGFiZWwiOiJNYXJjYXMiLCJvbiI6ZmFsc2V9LHsia2V5Ijoic2t1IiwibGFiZWwiOiJDw7NkaWdvIiwib24iOmZhbHNlfSx7ImtleSI6Im9yaWdpbl9jb3VudHJ5IiwibGFiZWwiOiJPcmlnZW4iLCJvbiI6ZmFsc2V9LHsia2V5IjoicGFja2FnZXNfY291bnQiLCJsYWJlbCI6IkJ1bHRvcyIsIm9uIjpmYWxzZX0seyJrZXkiOiJuZXRfd2VpZ2h0IiwibGFiZWwiOiJOZXRvIChrZykiLCJvbiI6ZmFsc2V9LHsia2V5IjoiZ3Jvc3Nfd2VpZ2h0IiwibGFiZWwiOiJCcnV0byAoa2cpIiwib24iOmZhbHNlfSx7ImtleSI6InZvbHVtZSIsImxhYmVsIjoiVm9sdW1lbiAobcKzKSIsIm9uIjpmYWxzZX1dfSx7ImlkIjoiYjgiLCJraW5kIjoidG90YWxzIiwiaXRlbXMiOlt7ImtleSI6Imdvb2RzIiwibGFiZWwiOiJNZXJjYW5jw61hIiwib24iOnRydWV9LHsia2V5IjoiZnJlaWdodCIsImxhYmVsIjoiRmxldGUiLCJvbiI6dHJ1ZX0seyJrZXkiOiJpbnN1cmFuY2UiLCJsYWJlbCI6IlNlZ3VybyIsIm9uIjp0cnVlfSx7ImtleSI6InRvdGFsIiwibGFiZWwiOiJUb3RhbCIsIm9uIjp0cnVlfV19LHsiaWQiOiJiOSIsImtpbmQiOiJ0ZXJtcyIsIml0ZW1zIjpbeyJrZXkiOiJpbmNvdGVybSIsImxhYmVsIjoiQ29uZGljaW9uZXMgZGUgZW50cmVnYSIsIm9uIjp0cnVlfSx7ImtleSI6InBheW1lbnQiLCJsYWJlbCI6IlBhZ28iLCJvbiI6dHJ1ZX1dfSx7ImlkIjoiYjEwIiwia2luZCI6ImRlY2xhcmF0aW9uIiwiaGVhZGluZyI6IkRlY2xhcmFjacOzbiIsInRleHQiOiJEZWNsYXJhbW9zIHF1ZSBlc3RhIGZhY3R1cmEgbXVlc3RyYSBlbCBwcmVjaW8gcmVhbCBkZSBsYSBtZXJjYW5jw61hIGRlc2NyaXRhIHkgcXVlIHRvZG9zIGxvcyBkYXRvcyBzb24gdmVyZGFkZXJvcyB5IGNvcnJlY3Rvcy4ifSx7ImlkIjoiYjExIiwia2luZCI6InNpZ25hdHVyZSIsImFsaWduIjoiZW5kIiwiaGVhZGluZyI6IlBvciB5IGVuIG5vbWJyZSBkZSIsInN0YW1wIjp0cnVlfV19 -->\n<style>.efl .a-center{text-align:center}.efl .a-end{text-align:end}.efl .row{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0}.efl .kv b{font-weight:600;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#6b6b63;margin-inline-end:6px}.efl .parties.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.efl .goods{margin:12px 0}.efl .goods p{margin:0}.efl th.n,.efl td.n{text-align:end}.efl table.totals{width:auto;min-width:45%;margin:10px 0 0 auto}.efl table.totals th{font-weight:400;color:#55554f}.efl table.totals tr.grand th,.efl table.totals tr.grand td{font-weight:600;border-bottom:0}.efl .decl,.efl .note{margin:14px 0;font-size:11.5px}.efl .decl{border:1px solid #e4e4de;border-radius:3px;padding:8px 10px}.efl .decl p,.efl .note p{margin:4px 0 0}.efl .sign{margin-top:28px}.efl .stamp{width:132px;height:64px;margin:8px 0 6px;border:1px dashed #b8b8b0;border-radius:4px;display:inline-block}.efl .sign.a-end .stamp,.efl .sign.a-center .stamp{display:block;margin-inline-start:auto}.efl .sign.a-center .stamp{margin-inline-end:auto}.efl .foot{margin-top:24px;padding-top:8px;border-top:1px solid #e4e4de;font-size:10.5px;color:#6b6b63}</style>\n<article class=\"doc efl\" lang=\"es\">\n<header class=\"letterhead\" data-block=\"b1\">{% for l in letterhead_lines %}<div class=\"lh\">{{ l }}</div>{% endfor %}</header>\n<h1 class=\"title\" data-block=\"b2\">{{ title }}</h1>\n<p class=\"meta row\" data-block=\"b3\"><span class=\"kv\"><b>Número</b>{{ doc_number }}</span><span class=\"kv\"><b>Fecha</b>{{ doc_date }}</span></p>\n<section class=\"parties c2\" data-block=\"b4\"><div><h3>Vendedor</h3><p>{{ seller.name }}<br>{{ seller.address }}</p></div><div><h3>Comprador</h3><p>{{ buyer.name }}<br>{{ buyer.address }}</p></div><div><h3>Consignatario</h3><p>{{ consignee_lines }}</p></div><div><h3>Notificar a</h3><p>{{ notify_lines }}</p></div></section>\n<p class=\"references row\" data-block=\"b5\">{% if references.shipment %}<span class=\"kv\"><b>Embarque</b>{{ references.shipment }}</span>{% endif %}{% if references.buyer_po %}<span class=\"kv\"><b>Orden del comprador</b>{{ references.buyer_po }}</span>{% endif %}{% if references.lc %}<span class=\"kv\"><b>Carta de crédito</b>{{ references.lc }}</span>{% endif %}</p>\n{% if goods_description %}<section class=\"goods\" data-block=\"b6\"><h3>Descripción de la mercancía</h3><p>{{ goods_description }}</p></section>{% endif %}\n<table class=\"lines\" data-block=\"b7\"><thead><tr><th>Descripción</th><th>Código SA</th><th class=\"n\">Cantidad</th><th class=\"n\">Precio unitario</th><th class=\"n\">Importe</th></tr></thead><tbody>{% for line in lines %}<tr><td>{{ line.description }}</td><td>{{ line.hs_code }}</td><td class=\"n\">{{ line.quantity }} {{ line.unit }}</td><td class=\"n\">{{ line.unit_price }}</td><td class=\"n\">{{ line.amount }}</td></tr>{% endfor %}</tbody></table>\n<table class=\"totals\" data-block=\"b8\"><tbody>{% if totals.goods %}<tr><th>Mercancía</th><td class=\"n\">{{ currency }} {{ totals.goods }}</td></tr>{% endif %}{% if totals.freight %}<tr><th>Flete</th><td class=\"n\">{{ currency }} {{ totals.freight }}</td></tr>{% endif %}{% if totals.insurance %}<tr><th>Seguro</th><td class=\"n\">{{ currency }} {{ totals.insurance }}</td></tr>{% endif %}<tr class=\"grand\"><th>Total</th><td class=\"n\">{{ currency }} {{ totals.total }}</td></tr></tbody></table>\n<p class=\"terms row\" data-block=\"b9\">{% if terms.incoterm %}<span class=\"kv\"><b>Condiciones de entrega</b>{{ terms.incoterm }}</span>{% endif %}{% if terms.payment %}<span class=\"kv\"><b>Pago</b>{{ terms.payment }}</span>{% endif %}</p>\n<section class=\"decl\" data-block=\"b10\"><h3>Declaración</h3><p>Declaramos que esta factura muestra el precio real de la mercancía descrita y que todos los datos son verdaderos y correctos.</p></section>\n<footer class=\"sign a-end\" data-block=\"b11\">Por y en nombre de {{ seller.name }}<div class=\"stamp\"></div>{{ signatory.name }}{% if signatory.designation %}, {{ signatory.designation }}{% endif %}</footer>\n</article>"
+}

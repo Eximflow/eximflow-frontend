@@ -296,10 +296,10 @@ test.describe("TPL-01 / TPL-02 / TPL-03 templates", () => {
     await expect(source).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText("Renders on the sample shipment.")).toBeVisible({ timeout: 20_000 });
     const text = await source.inputValue();
-    await source.fill(text.replace("{{ doc_number }}", "{{ doc_numbr }}"));
+    await source.fill(text.replace("{{ doc.number }}", "{{ doc.numbr }}"));
     await expect(page.getByText(/^Line \d+:/)).toBeVisible({ timeout: 10_000 });
-    await source.fill(text.replace(/\{\{\s*totals\.total\s*\}\}/g, ""));
-    await expect(page.getByText(/must print totals\.total/)).toBeVisible({ timeout: 10_000 });
+    await source.fill(text.replace(/\{\{\s*totals\.amount\s*\}\}/g, ""));
+    await expect(page.getByText(/must print totals\.amount/)).toBeVisible({ timeout: 10_000 });
   });
 
   test("a buyer variant prints in the buyer's language", async ({ page }) => {
@@ -369,10 +369,10 @@ test.describe("TPL-04 template designer", () => {
     await open(page, "/settings/templates/PL/design");
     await expect(blocks(page).first()).toBeVisible({ timeout: 60_000 });
     const count = await blocks(page).count();
-    await page.getByRole("button", { name: "Add Route" }).dragTo(blocks(page).first(), { targetPosition: { x: 40, y: 4 } });
+    await page.getByRole("button", { name: "Add Totals" }).dragTo(blocks(page).first(), { targetPosition: { x: 40, y: 4 } });
     await expect(blocks(page)).toHaveCount(count + 1);
-    await expect(blocks(page).first()).toHaveAttribute("aria-label", `Route, 1 of ${count + 1}`);
-    await expect(page.getByRole("button", { name: "Route (already on the page)" })).toBeDisabled();
+    await expect(blocks(page).first()).toHaveAttribute("aria-label", `Totals, 1 of ${count + 1}`);
+    await expect(page.getByRole("button", { name: "Totals (already on the page)" })).toBeDisabled();
   });
 
   test("a source edited by hand after the designer saved it asks before reopening the layout", async ({ page }) => {

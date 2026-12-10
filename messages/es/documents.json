@@ -1063,7 +1063,8 @@
       "edited": "El código se editó a mano después de que el diseñador lo guardara: cámbialo abajo o vuelve a abrir el diseño.",
       "standard": "Esta plantilla es el diseño estándar de EximFlow: cambia su redacción en el código de abajo o diseña la página con bloques.",
       "empty": "Escribe la plantilla abajo o diseña la página con bloques."
-    }
+    },
+    "checkedByPreview": "Esta plantilla usa funciones que el editor no puede comprobar aquí. La vista previa de abajo muestra el resultado."
   },
   "variants": {
     "title": "Variantes por comprador",
@@ -1306,7 +1307,8 @@
       "gross": "peso bruto",
       "containers": "números de contenedor",
       "incoterm": "condiciones de entrega",
-      "payment": "condiciones de pago"
+      "payment": "condiciones de pago",
+      "discount": "descuento"
     },
     "sketch": {
       "nothing": "Nada marcado",
@@ -1335,5 +1337,273 @@
       "footnote": "No cambia nada hasta que guardes. La configuración de la plantilla mantiene el editor de código para la redacción que el diseñador no puede expresar."
     },
     "saveShort": "Guardar"
+  },
+  "origin": {
+    "title": "Certificados de origen",
+    "add": "Añadir certificado de origen",
+    "empty": "Aún no hay certificados de origen.",
+    "emptyHint": "Regístralo cuando el comprador o el banco pida una prueba del origen de la mercancía.",
+    "kind": {
+      "non_preferential": "No preferencial",
+      "preferential": "Preferencial"
+    },
+    "status": {
+      "draft": "Borrador",
+      "applied": "Solicitado",
+      "issued": "Emitido",
+      "rejected": "Rechazado",
+      "cancelled": "Cancelado"
+    },
+    "row": {
+      "appliedOn": "Solicitado el {date}",
+      "ref": "Ref. {ref}",
+      "number": "N.º {number}",
+      "issuedOn": "{date}",
+      "open": "Abrir {form}"
+    },
+    "actions": {
+      "view": "Ver",
+      "edit": "Editar",
+      "markApplied": "Marcar como solicitado",
+      "recordIssued": "Registrar emisión",
+      "reject": "Rechazar",
+      "cancel": "Cancelar certificado"
+    },
+    "drawer": {
+      "titleNew": "Nuevo certificado de origen",
+      "title": "Certificado de origen",
+      "descriptionNew": "Indica qué certifica, en qué formulario va y qué líneas cubre.",
+      "descriptionLocked": "Este certificado está emitido. No se puede cambiar.",
+      "descriptionReadOnly": "Este certificado ya no se puede editar.",
+      "close": "Cerrar",
+      "save": "Guardar certificado",
+      "create": "Crear certificado",
+      "saved": "Certificado guardado",
+      "created": "Certificado creado",
+      "transitioned": "Certificado pasado a {status}"
+    },
+    "fields": {
+      "kind": "Qué certifica",
+      "form": "Formulario",
+      "formPlaceholder": "Elige un formulario",
+      "formName": "Nombre del formulario",
+      "formNameHint": "Tu paquete de país no lista formularios para esta ruta. Escribe el formulario como lo nombra el organismo emisor.",
+      "toVerify": "Por verificar",
+      "agreement": "Acuerdo",
+      "agreementHint": "El acuerdo comercial bajo el que el comprador reclama la reducción arancelaria.",
+      "issuingBody": "Organismo emisor",
+      "issuingBodyPlaceholder": "Buscar organismos certificadores",
+      "issuingBodyEmpty": "No se encontró ningún organismo certificador. Añádelo en Terceros con el rol Organismo certificador.",
+      "lines": "Líneas cubiertas",
+      "linesEmpty": "Este envío aún no tiene líneas de carga.",
+      "lineOrigin": "Origen",
+      "lineCriterion": "Criterio",
+      "lineSelect": "Incluir la línea {no}",
+      "appliedOn": "Solicitado el",
+      "applicationRef": "Referencia de la solicitud",
+      "certificateNo": "Número de certificado",
+      "issuedOn": "Emitido el",
+      "file": "Certificado emitido (archivo)",
+      "fileHint": "PDF o imagen del certificado sellado.",
+      "reason": "Motivo"
+    },
+    "detail": {
+      "number": "Número",
+      "issuedOn": "Emitido el",
+      "appliedOn": "Solicitado el",
+      "reference": "Referencia de la solicitud",
+      "reason": "Motivo",
+      "file": "Certificado emitido",
+      "openFile": "Abrir el archivo del certificado",
+      "noFile": "Sin archivo subido"
+    },
+    "transition": {
+      "applied": "Marcar como solicitado",
+      "issued": "Registrar emisión",
+      "rejected": "Rechazar",
+      "cancelled": "Cancelar certificado",
+      "confirm": "Confirmar",
+      "back": "Volver"
+    },
+    "problems": {
+      "form": "Elige o escribe el formulario.",
+      "lines": "Incluye al menos una línea.",
+      "agreement": "Un certificado preferencial necesita su acuerdo.",
+      "date": "Introduce una fecha.",
+      "number": "Introduce el número del certificado.",
+      "reason": "Indica el motivo."
+    },
+    "errors": {
+      "agreement_required": "Un certificado preferencial necesita su acuerdo.",
+      "criterion_on_non_preferential": "El criterio solo se aplica a certificados preferenciales. Bórralo o cambia el tipo.",
+      "certificate_line_foreign": "Una de las líneas no pertenece a este envío. Recarga y vuelve a elegir las líneas.",
+      "issuing_body_invalid": "Ese tercero no puede emitir certificados. Elige un organismo certificador.",
+      "form_unknown": "Ese formulario no está en el paquete de país. Elige uno de la lista.",
+      "certificate_transition_invalid": "Ese paso no está disponible desde el estado actual del certificado. Recarga para ver en qué punto está.",
+      "certificate_issued_locked": "Un certificado emitido no se puede cambiar.",
+      "certificate_not_draft": "El formulario, el acuerdo, el organismo emisor y las líneas solo se pueden cambiar mientras el certificado es un borrador.",
+      "certificate_cancelled": "Un certificado cancelado no se puede cambiar.",
+      "agreement_on_non_preferential": "El acuerdo solo se aplica a certificados preferenciales. Bórralo o cambia el tipo.",
+      "origin_country_required": "Cada línea necesita su país de origen.",
+      "issued_before_applied": "La fecha de emisión no puede ser anterior a la fecha de solicitud.",
+      "exporting_country_required": "El envío no tiene país exportador. Indícalo primero en el envío."
+    }
+  },
+  "signatures": {
+    "title": "Firmas digitales",
+    "loading": "Comprobando las firmas…",
+    "empty": "Este archivo no tiene firmas digitales.",
+    "noAccess": "No tienes acceso a las firmas de este documento.",
+    "unknownSigner": "Firmante desconocido",
+    "wholeDocument": "Documento completo",
+    "partOfDocument": "Parte del documento",
+    "state": {
+      "ok": "Válida",
+      "warn": "Revisar",
+      "block": "No válida"
+    },
+    "revocationNotChecked": "Revocación no comprobada",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Modificado después de firmar",
+      "signature_invalid": "La firma no coincide con el archivo",
+      "not_whole_document": "No cubre todo el documento",
+      "illegal_modifications": "Modificado después de firmar de una forma no permitida",
+      "certificate_not_valid_at_signing_time": "El certificado no era válido cuando se firmó",
+      "chain_not_verified": "Cadena de certificados no verificada",
+      "revocation_not_checked": "Revocación no comprobada",
+      "signature_unreadable": "No se puede leer la firma"
+    },
+    "sign": {
+      "option": "Firmar digitalmente como {name}",
+      "signatory": "Firmar como",
+      "reason": "Motivo",
+      "reasonPlaceholder": "p. ej. Factura comercial",
+      "hint": "El PDF finalizado se firma con el certificado de {name} y pasa a ser la siguiente versión.",
+      "done": "{title} finalizado y firmado"
+    },
+    "errors": {
+      "certificate_invalid": "No se pudo abrir este certificado - revisa el archivo y la contraseña",
+      "certificate_expired": "El certificado de este firmante ha caducado.",
+      "not_signatory": "Solo este firmante o un propietario puede firmar en su nombre.",
+      "sign_requires_final": "Solo se puede firmar un documento finalizado.",
+      "no_certificate": "Este firmante no tiene certificado de firma."
+    }
+  },
+  "legalisation": {
+    "title": "Legalización",
+    "description": "Sellos y atestaciones que el país del comprador exige antes de aceptar los documentos.",
+    "start": "Iniciar legalización",
+    "empty": "Aún no hay legalizaciones",
+    "emptyBody": "Inicie un trámite cuando el país del comprador necesite documentos sellados por una cámara, un ministerio o una embajada.",
+    "jobTitle": "Legalización · {country}",
+    "jobTitleNone": "Legalización",
+    "open": "Abrir {name}",
+    "documentsCount": "{count, plural, one {# documento} other {# documentos}}",
+    "stepsProgress": "{done} de {total} pasos completados",
+    "neededBy": "Necesario antes del {date}",
+    "neededIn": "{days, plural, =0 {hoy} one {en # día} other {en # días}}",
+    "overdue": "{days, plural, one {# día de retraso} other {# días de retraso}}",
+    "feesTotal": "Tasas pagadas: {amount}",
+    "status": {
+      "pending": "Pendiente",
+      "in_progress": "En curso",
+      "done": "Completada",
+      "blocked": "Bloqueada"
+    },
+    "stepStatus": {
+      "pending": "Pendiente",
+      "submitted": "Presentado",
+      "done": "Hecho",
+      "rejected": "Rechazado"
+    },
+    "kind": {
+      "chamber_of_commerce": "Cámara de comercio",
+      "ministry_of_foreign_affairs": "Ministerio de Asuntos Exteriores",
+      "embassy": "Embajada",
+      "consulate": "Consulado",
+      "apostille": "Apostilla",
+      "notary": "Notaría",
+      "other": "Otro"
+    },
+    "drawer": {
+      "createTitle": "Iniciar legalización",
+      "createDescription": "Elija los documentos. Los pasos se rellenan con las reglas del comprador; puede cambiarlos antes de que empiece el primero.",
+      "close": "Cerrar",
+      "cancel": "Cancelar",
+      "create": "Iniciar",
+      "readOnly": "Puede ver este trámite, pero no modificarlo."
+    },
+    "fields": {
+      "documents": "Documentos a legalizar",
+      "documentsEmpty": "Este embarque aún no tiene documentos. Añádalos primero en la lista de arriba.",
+      "destination": "País de destino",
+      "destinationHint": "Déjelo vacío para usar el destino del embarque.",
+      "neededBy": "Necesario antes de",
+      "note": "Nota"
+    },
+    "details": {
+      "title": "Detalles",
+      "save": "Guardar detalles",
+      "saved": "Detalles guardados."
+    },
+    "steps": {
+      "title": "Pasos",
+      "hint": "Los pasos van en orden. Solo se puede registrar el siguiente.",
+      "locked": "La lista no puede cambiar cuando un paso ya ha empezado.",
+      "add": "Añadir un paso",
+      "moveUp": "Subir {name}",
+      "moveDown": "Bajar {name}",
+      "remove": "Quitar {name}",
+      "kindLabel": "Paso {number}",
+      "save": "Guardar pasos",
+      "saved": "Pasos guardados.",
+      "reset": "Descartar cambios",
+      "saveFirst": "Guarde los cambios de los pasos antes de registrar avances.",
+      "none": "Aún no hay pasos.",
+      "required": "El comprador no tiene reglas para estos documentos. Añada los pasos usted mismo."
+    },
+    "step": {
+      "submit": "Marcar como presentado",
+      "done": "Marcar como hecho",
+      "reject": "Rechazar",
+      "resubmit": "Presentar de nuevo",
+      "doneOn": "Fecha de finalización",
+      "reference": "Referencia",
+      "fee": "Tasa",
+      "feeHint": "Opcional",
+      "reason": "¿Por qué se rechazó?",
+      "confirmDone": "Guardar como hecho",
+      "confirmReject": "Registrar rechazo",
+      "cancel": "Cancelar",
+      "submittedOn": "Presentado el {date}",
+      "doneOnText": "Hecho el {date}",
+      "rejectedBecause": "Rechazado: {reason}",
+      "recorded": "Paso registrado.",
+      "next": "Siguiente"
+    },
+    "validation": {
+      "pickDocuments": "Elija al menos un documento.",
+      "doneOnRequired": "Indique la fecha en que se hizo.",
+      "doneOnFuture": "La fecha no puede ser futura.",
+      "feeNumber": "Indique la tasa como un número.",
+      "reasonRequired": "Indique por qué se rechazó."
+    },
+    "errors": {
+      "legalisation_document_foreign": "Uno de estos documentos no pertenece a este embarque.",
+      "step_transition_invalid": "Ese paso no puede avanzar así. Los pasos van en orden: termine primero el anterior.",
+      "steps_locked": "Los pasos no pueden cambiar cuando uno ya ha empezado.",
+      "reason_required": "Indique por qué se rechazó.",
+      "conflict": "Alguien modificó este trámite después de que lo abriera. Recargue para ver sus cambios.",
+      "reload": "Recargar",
+      "legalisation_steps_required": "Ninguno de estos documentos tiene una regla de legalización en el comprador: añada los pasos usted mismo.",
+      "step_dates_invalid": "Las fechas no concuerdan con el estado del paso, o terminó antes de presentarse.",
+      "legalisation_fee": "Esa tasa tiene más decimales de los que admite la moneda.",
+      "fee_precision": "Esa tasa tiene más decimales de los que admite la moneda.",
+      "step_out_of_order": "Termine el paso anterior antes de presentar este.",
+      "step_reopen_blocked": "Reabra primero los pasos posteriores: uno de ellos ya ha empezado."
+    },
+    "started": "Legalización iniciada.",
+    "notFound": "Este trámite de legalización ya no está en el embarque."
   }
 }
