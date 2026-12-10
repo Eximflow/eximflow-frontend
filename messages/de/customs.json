@@ -306,7 +306,33 @@
     "review": "Prüfen",
     "typeInstead": "Einen anderen Wert eingeben",
     "uploaded": "Checklisten-Fassung {n} hinzugefügt",
-    "versions": "Checklisten-Fassungen"
+    "versions": "Checklisten-Fassungen",
+    "correctionNote": {
+      "draft": "Hinweis an den Zollagenten entwerfen",
+      "title": "Hinweis an den Zollagenten entwerfen",
+      "description": "Wir übernehmen die Korrekturen aus dieser Checkliste und hängen sie an. Der Hinweis wartet in den Freigaben; nichts wird gesendet, bevor eine Person ihn freigibt.",
+      "closingLine": "Schlusszeile",
+      "closingHint": "Optional, zum Beispiel „Bitte senden Sie die korrigierte Checkliste heute.“",
+      "cancel": "Abbrechen",
+      "submit": "Hinweis entwerfen",
+      "drafted": "Korrekturhinweis zur Freigabe entworfen",
+      "alreadyDrafted": "Der Hinweis war bereits entworfen",
+      "open": "Hinweis in den Freigaben öffnen",
+      "status": "Hinweis {status}",
+      "to": {
+        "email": "Nach der Freigabe per E-Mail an den Zollagenten",
+        "whatsapp": "Nach der Freigabe per WhatsApp an den Zollagenten",
+        "phone": "Nach der Freigabe telefonisch an den Zollagenten",
+        "portal": "Nach der Freigabe über sein Portal an den Zollagenten"
+      },
+      "errors": {
+        "broker_missing": "Fügen Sie zuerst den Zollagenten im Tab Zollauftrag hinzu.",
+        "broker_contact_missing": "Der Zollagent hat keine E-Mail- oder WhatsApp-Adresse. Ergänzen Sie sie in seinem Partnerdatensatz.",
+        "checklist_not_returned": "Geben Sie die Checkliste zuerst zurück."
+      },
+      "goToJob": "Zum Tab Zollauftrag",
+      "openBroker": "Partnerdatensatz des Zollagenten öffnen"
+    }
   },
   "errors": {
     "declaration_invalid": "Einige Felder brauchen Aufmerksamkeit.",

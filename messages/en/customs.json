@@ -306,7 +306,33 @@
     "review": "Review",
     "typeInstead": "Type a different value",
     "uploaded": "Checklist version {n} added",
-    "versions": "Checklist versions"
+    "versions": "Checklist versions",
+    "correctionNote": {
+      "draft": "Draft note to broker",
+      "title": "Draft the note to the broker",
+      "description": "We fill in the corrections from this checklist and attach it. The note waits in Approvals; nothing is sent until a person approves it.",
+      "closingLine": "Closing line",
+      "closingHint": "Optional, for example \"Please send the revised checklist today.\"",
+      "cancel": "Cancel",
+      "submit": "Draft note",
+      "drafted": "Correction note drafted for approval",
+      "alreadyDrafted": "The note was already drafted",
+      "open": "Open note in Approvals",
+      "status": "Note {status}",
+      "to": {
+        "email": "To the broker by email, after approval",
+        "whatsapp": "To the broker by WhatsApp, after approval",
+        "phone": "To the broker by phone, after approval",
+        "portal": "To the broker through their portal, after approval"
+      },
+      "errors": {
+        "broker_missing": "Add the customs broker on the Job tab first.",
+        "broker_contact_missing": "The broker has no email or WhatsApp contact. Add one on the broker's party record.",
+        "checklist_not_returned": "Return the checklist first."
+      },
+      "goToJob": "Go to the Job tab",
+      "openBroker": "Open the broker's party record"
+    }
   },
   "errors": {
     "declaration_invalid": "Some fields need attention.",
