@@ -1,29 +1,26 @@
 /**
- * The risk http adapter. No risk endpoint is in openapi.json yet, so each call uses `request()` on the path the
- * backend design names (feat/screening plan G1, API_PLAN §15) with the hand-written types; swap to the typed
- * `api.*` client after `pnpm api:types` once they ship.
+ * The risk http adapter. Screening calls the generated operations (`callOp`); insurance is not in openapi.json
+ * yet, so each of its calls uses `request()` on the path API_PLAN §15 names with the hand-written types.
  */
+import { callOp } from "@/lib/api/core/ops";
 import { request } from "@/lib/api/core/http";
 import type { Query } from "@/lib/api/core/config";
 import type { RiskApi } from "./api";
-import type { DeclarationFilters, PolicyFilters, ScreeningFilters } from "./types";
+import type { DeclarationFilters, Page, PolicyFilters, Screening } from "./types";
 
 const enc = encodeURIComponent;
 const q = (filters: object, opts: { cursor?: string | null; limit?: number } = {}): Query => ({ ...(filters as Query), cursor: opts.cursor ?? undefined, limit: opts.limit });
 
 export const httpRiskApi: RiskApi = {
-  // MOCK: GET /screening-lists not in openapi.json
-  listScreeningLists: (opts = {}) => request(`/screening-lists`, { signal: opts.signal }),
-  // MOCK: GET /screenings not in openapi.json
-  listScreenings: (filters: ScreeningFilters, opts = {}) => request(`/screenings`, { query: q(filters, opts), signal: opts.signal }),
-  // MOCK: GET /screenings/{screening_id} not in openapi.json
-  getScreening: (id, opts = {}) => request(`/screenings/${enc(id)}`, { signal: opts.signal }),
-  // MOCK: GET /parties/{party_id}/screenings not in openapi.json
-  listPartyScreenings: (partyId, opts = {}) => request(`/parties/${enc(partyId)}/screenings`, { signal: opts.signal }),
-  // MOCK: POST /parties/{party_id}/screenings not in openapi.json
-  runScreening: (partyId, body, opts = {}) => request(`/parties/${enc(partyId)}/screenings`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: POST /screening-matches/{match_id}/decide not in openapi.json
-  decideMatch: (matchId, body, opts) => request(`/screening-matches/${enc(matchId)}/decide`, { method: "POST", body, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey }),
+  listScreeningLists: (opts = {}) => callOp("list_screening_lists", { signal: opts.signal }),
+  listScreenings: async (filters, opts = {}) =>
+    (await callOp("list_screenings", { query: { ...filters, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal })) as Page<Screening>,
+  getScreening: (id, opts = {}) => callOp("get_screening", { path: { screening_id: id }, signal: opts.signal }),
+  listPartyScreenings: async (partyId, opts = {}) =>
+    (await callOp("list_party_screenings", { path: { party_id: partyId }, query: { cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal })) as Page<Screening>,
+  runScreening: (partyId, opts = {}) => callOp("screen_party", { path: { party_id: partyId }, idempotencyKey: opts.idempotencyKey }),
+  decideMatch: (matchId, body, opts) =>
+    callOp("decide_screening_match", { path: { screening_match_id: matchId }, body, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey }),
 
   // MOCK: GET /insurance-policies not in openapi.json
   listPolicies: (filters: PolicyFilters, opts = {}) => request(`/insurance-policies`, { query: q(filters, opts), signal: opts.signal }),
