@@ -292,7 +292,7 @@ export function sentSeed(): OutboundMessage[] {
     msg(2, "shipment", SUBJECT.exp0402, PARTY.alSafa, "Al Safa Foodstuff", "whatsapp", null, "Hi Omar, BL MEDUJA412337 is released. Original documents go by courier today.", 6 * HOUR, first(PARTY.alSafa)),
     msg(3, "invoice", SUBJECT.inv0362, PARTY.savannah, "Savannah Auto Parts LLC", "email", "Reminder: invoice INV-26-0362 due 2026-11-28", "Dear Marcus,\n\nA friendly reminder that USD 21,400.00 on invoice INV-26-0362 was due on 2026-11-28.\n\nThank you,\nAsha Mehta", 1 * DAY, first(PARTY.savannah), { template_id: uid("mtp", 6) }),
     msg(4, "shipment", SUBJECT.exp0397, PARTY.porto, "Porto Santos Bombas Ltda", "email", "Shipment advice · EXP-0397", "Dear Beatriz,\n\nYour order has sailed on Maersk Kalmar 248S.\n\nBest regards,\nAsha Mehta", 12 * DAY, first(PARTY.porto), {
-      attachments: [{ document_id: uid("doc", 8), document_type_code: "certificate_of_origin", filename: "CoO-0397.pdf" }],
+      attachments: [{ document_id: uid("doc", 8), document_type_code: "certificate_of_origin", filename: "CoO-0397.pdf", out_of_date: false }],
     }),
     msg(5, "shipment", SUBJECT.exp0418, PARTY.rhein, "Rhein Chemie Handel GmbH", "email", "DG declaration v1", "Dear Jonas, draft DG declaration attached.", 5 * DAY, first(PARTY.rhein), { status: "failed", status_label: "Not sent", sent_at: null, error: "The mailbox refused the message (550 mailbox full)." }),
   ];

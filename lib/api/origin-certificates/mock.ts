@@ -14,8 +14,8 @@ const seeded = new Set<string>();
 /** Demo forms by exporting country (a pack with none returns []). */
 const FORMS: Record<string, OriginFormSpec[]> = {
   IN: [
-    { code: "COO-NP", name: "Certificate of Origin (chamber of commerce)", kind: "non_preferential", agreement_code: null, issuing_body_kind: "chamber_of_commerce", verified: true },
-    { code: "FTA-EFTA", name: "EUR.1 movement certificate", kind: "preferential", agreement_code: "TEPA", issuing_body_kind: "export_inspection_council", verified: false },
+    { code: "COO-NP", name: "Certificate of Origin (chamber of commerce)", kind: "non_preferential", agreement_code: null, issuing_body_kind: "chamber_of_commerce", criteria: [], self_certified: false, verified: true },
+    { code: "FTA-EFTA", name: "EUR.1 movement certificate", kind: "preferential", agreement_code: "TEPA", issuing_body_kind: "export_inspection_council", criteria: ["WO", "PE", "RVC"], self_certified: false, verified: false },
   ],
 };
 

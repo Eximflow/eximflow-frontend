@@ -26,6 +26,10 @@ export const ACTION_LABELS: Record<ActionType, string> = {
   apply_record_change: "Update a record with what AI read",
   submit_lc_application: "Submit an LC application to the bank",
   save_to_drive: "Save documents to your drive",
+  accept_lc_discrepancies: "Accept documents with discrepancies under an LC",
+  submit_booking_request: "Send a booking request to a partner's AI",
+  verify_agent_endpoint: "Verify a connected AI's address",
+  approve_report_schedule: "Approve a report schedule to an outside address",
 };
 
 export const RECIPIENT_CLASS_LABELS: Record<RecipientClass, string> = {
@@ -89,6 +93,7 @@ export const AUTOMATION_NAMES: Record<AutomationKey, string> = {
   logistics_desk: "Logistics desk",
   collections_desk: "Collections desk",
   sales_desk: "Sales desk",
+  external_agents: "Connected AI",
 };
 
 export const DESK_NAMES: Record<DeskKey, string> = {

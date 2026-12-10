@@ -671,7 +671,9 @@
       "access_request": "Solicitudes de acceso",
       "lead_received": "Nuevos clientes potenciales",
       "automation_demoted": "Automatizaciones devueltas a «preguntar siempre»",
-      "autonomy_digest": "Resumen de lo que se ejecutó solo"
+      "autonomy_digest": "Resumen de lo que se ejecutó solo",
+      "enquiry_assigned": "Consultas asignadas a mí",
+      "alert_assigned": "Alertas asignadas a mí"
     },
     "weekStart": "Primer día de la semana",
     "weekStartWorkspace": "Predeterminado del espacio de trabajo ({day})",

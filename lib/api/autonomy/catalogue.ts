@@ -41,6 +41,10 @@ export const ACTION_TYPES = [
   "apply_record_change",
   "submit_lc_application",
   "save_to_drive",
+  "accept_lc_discrepancies",
+  "submit_booking_request",
+  "verify_agent_endpoint",
+  "approve_report_schedule",
 ] as const satisfies readonly ActionType[];
 
 export const AUTOMATION_KEYS = [
@@ -57,6 +61,9 @@ export const AUTOMATION_KEYS = [
 
 /** The four desk switches the backend also lists as automation keys (ADR 0456). Not shown as automations. */
 export const DESK_AUTOMATION_KEYS = ["documentation_desk", "logistics_desk", "collections_desk", "sales_desk"] as const satisfies readonly AutomationKey[];
+
+/** Automation keys that are neither a desk nor a per-record automation: outside AI agents talking to us. Not shown as automations. */
+export const OTHER_AUTOMATION_KEYS = ["external_agents"] as const satisfies readonly AutomationKey[];
 
 /** Most permissive last in the matrix columns: people first, then partners, then the sensitive classes. */
 export const RECIPIENT_CLASSES = ["regular_forwarder", "supplier", "customer", "bank", "other", "government", "new_recipient", "own_storage"] as const satisfies readonly RecipientClass[];
@@ -146,6 +153,10 @@ export const ACTION_SPECS: Record<ActionType, ActionSpec> = {
   apply_record_change: spec(false, { isDecision: true, appliesInternally: true }),
   submit_lc_application: spec(false, { affectsMoney: true, isDecision: true, appliesInternally: true }),
   save_to_drive: spec(false),
+  accept_lc_discrepancies: spec(false, { affectsMoney: true, isDecision: true }),
+  submit_booking_request: spec(true),
+  verify_agent_endpoint: spec(false, { isDecision: true, appliesInternally: true }),
+  approve_report_schedule: spec(false, { isDecision: true, appliesInternally: true }),
 };
 
 /** Message fields a person may change while approving (backend MESSAGE_EDITABLE_FIELDS). Recipients never. */
@@ -166,6 +177,7 @@ export const AUTOMATION_ACTIONS: Record<AutomationKey, readonly ActionType[]> = 
   logistics_desk: ["send_reminder", "send_message", "submit_shipping_instructions", "send_buyer_update", "select_freight_quote", "apply_record_change"],
   collections_desk: ["send_payment_reminder", "request_amendment", "send_message"],
   sales_desk: ["send_message", "send_reminder", "send_document"],
+  external_agents: ["submit_booking_request", "verify_agent_endpoint"],
 };
 
 export function mayPropose(automation: AutomationKey, action: ActionType): boolean {
@@ -212,6 +224,7 @@ const DESK_OF_AUTOMATION: Record<AutomationKey, DeskKey | null> = {
   logistics_desk: "logistics",
   collections_desk: "collections",
   sales_desk: "sales",
+  external_agents: null,
 };
 
 const DESK_OF_SUBJECT: Record<string, DeskKey> = {
@@ -298,7 +311,7 @@ export type ContentProvenance = "template" | "ai_text" | "ai_text_untrusted_cont
 type Missing<All, Listed> = Exclude<All, Listed>;
 type AssertNever<T extends never> = T;
 export type _ActionTypesComplete = AssertNever<Missing<ActionType, (typeof ACTION_TYPES)[number]>>;
-export type _AutomationsComplete = AssertNever<Missing<AutomationKey, (typeof AUTOMATION_KEYS)[number] | (typeof DESK_AUTOMATION_KEYS)[number]>>;
+export type _AutomationsComplete = AssertNever<Missing<AutomationKey, (typeof AUTOMATION_KEYS)[number] | (typeof DESK_AUTOMATION_KEYS)[number] | (typeof OTHER_AUTOMATION_KEYS)[number]>>;
 export type _RecipientClassesComplete = AssertNever<Missing<RecipientClass, (typeof RECIPIENT_CLASSES)[number]>>;
 export type _StatusesComplete = AssertNever<Missing<ApprovalStatus, (typeof APPROVAL_STATUSES)[number]>>;
 export type _RouteReasonsComplete = AssertNever<Missing<RouteReason, (typeof ROUTE_REASONS)[number]>>;

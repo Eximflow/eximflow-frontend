@@ -19,7 +19,11 @@
     "adopt_rule": "Add a suggested document rule",
     "apply_record_change": "Update a record with what AI read",
     "submit_lc_application": "Submit an LC application to the bank",
-    "save_to_drive": "Save documents to your drive"
+    "save_to_drive": "Save documents to your drive",
+    "accept_lc_discrepancies": "Accept documents with discrepancies under an LC",
+    "submit_booking_request": "Send a booking request to a partner's AI",
+    "verify_agent_endpoint": "Verify a connected AI's address",
+    "approve_report_schedule": "Approve a report schedule to an outside address"
   },
   "recipientClasses": {
     "regular_forwarder": "Forwarders and logistics partners",
@@ -132,7 +136,8 @@
     "documentation_desk": "Documentation desk",
     "logistics_desk": "Logistics desk",
     "collections_desk": "Collections desk",
-    "sales_desk": "Sales desk"
+    "sales_desk": "Sales desk",
+    "external_agents": "Connected AI"
   },
   "deskNames": {
     "documentation": "Documentation desk",

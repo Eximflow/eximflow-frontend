@@ -1026,6 +1026,9 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
       ai_run_id: aiRun,
       ai_explanation: aiExplanation,
       issued_at: null,
+      changed_fields: [],
+      out_of_date: false,
+      version: 1,
       created_at: created,
     };
     const row: GenRow = { gen, base, overrides: {}, data: structuredClone(base), history: [], source: tpl.source };

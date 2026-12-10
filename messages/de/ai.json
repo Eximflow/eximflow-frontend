@@ -19,7 +19,11 @@
     "adopt_rule": "Eine vorgeschlagene Dokumentenregel hinzufügen",
     "apply_record_change": "Einen Datensatz mit den Angaben der KI aktualisieren",
     "submit_lc_application": "Akkreditivantrag bei der Bank einreichen",
-    "save_to_drive": "Dokumente in Ihrem Laufwerk speichern"
+    "save_to_drive": "Dokumente in Ihrem Laufwerk speichern",
+    "accept_lc_discrepancies": "Dokumente mit Abweichungen unter einem Akkreditiv akzeptieren",
+    "submit_booking_request": "Buchungsanfrage an die KI eines Partners senden",
+    "verify_agent_endpoint": "Adresse einer verbundenen KI verifizieren",
+    "approve_report_schedule": "Berichtsplan an eine externe Adresse genehmigen"
   },
   "recipientClasses": {
     "regular_forwarder": "Spediteure und Logistikpartner",
@@ -132,7 +136,8 @@
     "documentation_desk": "Dokumentations-Desk",
     "logistics_desk": "Logistik-Desk",
     "collections_desk": "Inkasso-Desk",
-    "sales_desk": "Vertriebs-Desk"
+    "sales_desk": "Vertriebs-Desk",
+    "external_agents": "Verbundene KI"
   },
   "deskNames": {
     "documentation": "Dokumentations-Desk",

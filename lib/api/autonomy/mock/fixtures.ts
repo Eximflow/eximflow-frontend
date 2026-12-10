@@ -293,5 +293,5 @@ export function sampleFixtures(): ShadowSample[] {
 }
 
 export function settingsFixture(): AiWorkspaceSettings {
-  return { daily_auto_cap: 100, anomaly_hold: true, digest: "daily", desk_case_budget_usd: "0.50", version: 2, updated_at: fromNow(-14 * DAY), updated_by: null };
+  return { daily_auto_cap: 100, anomaly_hold: true, digest: "daily", desk_case_budget_usd: "0.50", purser_roles: null, purser_custom_role_ids: [], version: 2, updated_at: fromNow(-14 * DAY), updated_by: null };
 }

@@ -11,6 +11,6 @@ export type OriginFormSpec = Schema<"OriginFormSpec">;
 export type ToApplied = Schema<"ToApplied">;
 export type ToIssued = Schema<"ToIssued">;
 export type ToRejected = Schema<"ToRejected">;
-export type ToCancelled = Schema<"ToCancelled">;
+export type ToCancelled = Schema<"OriginCertificateToCancelled">;
 export type OriginTransitionBody = ToApplied | ToIssued | ToRejected | ToCancelled;
 export type OriginTransitionTarget = OriginTransitionBody["to"];

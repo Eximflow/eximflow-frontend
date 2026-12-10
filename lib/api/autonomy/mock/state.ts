@@ -337,7 +337,15 @@ export function putSettings(body: AiWorkspaceSettingsUpdate, ifMatch?: string | 
     err.problem.errors = errors;
     throw err;
   }
-  settings = { ...settings, ...body, desk_case_budget_usd: String(body.desk_case_budget_usd), version: settings.version + 1, updated_at: new Date().toISOString() };
+  settings = {
+    ...settings,
+    ...body,
+    desk_case_budget_usd: String(body.desk_case_budget_usd),
+    purser_roles: body.purser_roles === undefined ? settings.purser_roles : body.purser_roles,
+    purser_custom_role_ids: body.purser_custom_role_ids ?? settings.purser_custom_role_ids,
+    version: settings.version + 1,
+    updated_at: new Date().toISOString(),
+  };
   return structuredClone(settings);
 }
 

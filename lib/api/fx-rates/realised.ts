@@ -143,7 +143,7 @@ export function realisedFxMock(query: RealisedFxQuery = {}): RealisedFxReport {
       cur.lines.push(l);
       seen.set(g.key, cur);
     }
-    for (const [key, g] of seen) groups.push({ key, label: g.label, totals: totalsOf(g.lines) });
+    for (const [key, g] of seen) groups.push({ key, label: g.label, forward_gain_loss: "0.0000", totals: totalsOf(g.lines) });
   }
   const missing = new Map<string, MissingRate>();
   const rates = new Map<string, FxRateUsed>();
@@ -157,6 +157,7 @@ export function realisedFxMock(query: RealisedFxQuery = {}): RealisedFxReport {
     date_to,
     time_zone: "Asia/Kolkata",
     group_by: by,
+    forward_gain_loss: "0.0000",
     totals: totalsOf(lines),
     groups,
     lines: query.lines ? lines : [],

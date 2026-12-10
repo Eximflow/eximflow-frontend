@@ -555,6 +555,9 @@ export function buildSeed(now = Date.now()): Seed {
       ai_run_id: null,
       ai_explanation: null,
       issued_at: locked,
+      changed_fields: [],
+      out_of_date: false,
+      version: 1,
       created_at: created,
     };
     gens.push({ gen, base, overrides, data, history, source: tpl?.source ?? builtinSource(g.type, (g.locale ?? "en").slice(0, 2)) });
