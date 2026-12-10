@@ -318,7 +318,7 @@
       "drafted": "Note de correction rédigée, en attente d'approbation",
       "alreadyDrafted": "La note était déjà rédigée",
       "open": "Ouvrir la note dans les approbations",
-      "status": "Note {status}",
+      "status": "Statut de la note : {status}",
       "to": {
         "email": "Au courtier par e-mail, après approbation",
         "whatsapp": "Au courtier par WhatsApp, après approbation",
@@ -328,10 +328,18 @@
       "errors": {
         "broker_missing": "Ajoutez d'abord le courtier en douane dans l'onglet Dossier.",
         "broker_contact_missing": "Le courtier n'a ni e-mail ni contact WhatsApp. Ajoutez-en un sur sa fiche partenaire.",
-        "checklist_not_returned": "Renvoyez d'abord la checklist."
+        "checklist_not_returned": "Renvoyez d'abord la checklist.",
+        "correction_note_too_long": "La phrase de fin est trop longue. Gardez-la sous 2 000 caractères."
       },
       "goToJob": "Aller à l'onglet Dossier",
-      "openBroker": "Ouvrir la fiche du courtier"
+      "openBroker": "Ouvrir la fiche du courtier",
+      "statusLine": {
+        "approved": "Note approuvée",
+        "edited_and_approved": "Note approuvée avec modifications",
+        "rejected": "Note refusée",
+        "expired": "Note expirée",
+        "cancelled": "Note annulée"
+      }
     }
   },
   "errors": {

@@ -9,7 +9,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { callOp, defineMockOp } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
-import { customsMock } from "./mock";
+import { customsMock, onCustomsReset } from "./mock";
 import { conflict, notFound, requirePermission, run, unprocessable } from "./mock-support";
 
 export type CorrectionNoteIn = Schema<"CorrectionNoteIn">;
@@ -34,12 +34,13 @@ export function useDraftCorrectionNote(shipmentId: string) {
 /* mock                                                                */
 /* ------------------------------------------------------------------ */
 
-const drafted = new Map<string, string>();
+const drafted = new Map<string, CorrectionNote>();
 
 /** Forget the notes drafted in this session (tests). */
 export function resetCorrectionNotes(): void {
   drafted.clear();
 }
+onCustomsReset(resetCorrectionNotes);
 
 async function mockDraft(shipmentId: string, versionNo: number): Promise<CorrectionNote> {
   requirePermission("trade:write");
@@ -48,12 +49,14 @@ async function mockDraft(shipmentId: string, versionNo: number): Promise<Correct
     const checklist = j.checklists.find((c) => c.version_no === versionNo);
     if (!j.id || !checklist) notFound("Checklist version not found.");
     if (checklist.status !== "returned") conflict("Return the checklist first.", "checklist_not_returned", { status: checklist.status });
-    if (!j.broker_id) unprocessable("Add the customs broker to the job first.", "broker_missing");
     const key = `${shipmentId}:${versionNo}`;
     const existing = drafted.get(key);
-    const approvalId = existing ?? crypto.randomUUID();
-    drafted.set(key, approvalId);
-    return { approval_id: approvalId, route: "require_approval", route_reason: "no_policy", status: "pending", recipient_party_id: j.broker_id, channel: "email", created: !existing } satisfies CorrectionNote;
+    // Like the backend: a note that already exists comes back as it was, before the broker checks.
+    if (existing) return { ...existing, created: false } satisfies CorrectionNote;
+    if (!j.broker_id) unprocessable("Add the customs broker to the job first.", "broker_missing");
+    const made = { approval_id: crypto.randomUUID(), route: "require_approval", route_reason: "no_policy", status: "pending", recipient_party_id: j.broker_id, channel: "email", created: true } satisfies CorrectionNote;
+    drafted.set(key, made);
+    return made;
   });
 }
 

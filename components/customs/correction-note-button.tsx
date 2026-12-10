@@ -15,7 +15,6 @@ import { PaddedDialog, errorCode } from "./shared";
 
 export function CorrectionNoteButton({ shipmentId, checklist, isLatest, readOnly, brokerId }: { shipmentId: string; checklist: Checklist; isLatest: boolean; readOnly: boolean; brokerId: string | null }) {
   const t = useT("customs");
-  const ta = useT("ai");
   const errorText = useErrorText();
   const toast = useToast();
   const canWrite = usePermission("trade:write");
@@ -36,7 +35,7 @@ export function CorrectionNoteButton({ shipmentId, checklist, isLatest, readOnly
       toast(t(r.created ? "checklist.correctionNote.drafted" : "checklist.correctionNote.alreadyDrafted"), { tone: "ok" });
     } catch (err) {
       const code = errorCode(err);
-      setError({ code, text: code === "broker_missing" || code === "broker_contact_missing" || code === "checklist_not_returned" ? t(`checklist.correctionNote.errors.${code}`) : errorText(err) });
+      setError({ code, text: code === "broker_missing" || code === "broker_contact_missing" || code === "checklist_not_returned" || code === "correction_note_too_long" ? t(`checklist.correctionNote.errors.${code}`) : errorText(err) });
     }
   };
 
@@ -46,14 +45,19 @@ export function CorrectionNoteButton({ shipmentId, checklist, isLatest, readOnly
   };
 
   if (result) {
-    const labels: Record<string, string> = { pending: ta("statuses.pending"), approved: ta("statuses.approved"), edited_and_approved: ta("statuses.edited_and_approved"), rejected: ta("statuses.rejected"), expired: ta("statuses.expired"), cancelled: ta("statuses.cancelled") };
-    const status = labels[result.status] ?? result.status;
+    const lines: Record<string, string> = {
+      approved: t("checklist.correctionNote.statusLine.approved"),
+      edited_and_approved: t("checklist.correctionNote.statusLine.edited_and_approved"),
+      rejected: t("checklist.correctionNote.statusLine.rejected"),
+      expired: t("checklist.correctionNote.statusLine.expired"),
+      cancelled: t("checklist.correctionNote.statusLine.cancelled"),
+    };
     return (
       <div className="flex flex-col gap-1.5">
         <ButtonLink href={`/approvals?id=${encodeURIComponent(result.approval_id)}`} variant="secondary" className="h-11 w-full justify-center md:h-8 md:w-auto md:self-start">
           {t("checklist.correctionNote.open")}
         </ButtonLink>
-        <p className="m-0 text-[12px] text-ink-4">{result.status === "pending" ? t(`checklist.correctionNote.to.${result.channel}`) : t("checklist.correctionNote.status", { status })}</p>
+        <p className="m-0 text-[12px] text-ink-4">{result.status === "pending" ? t(`checklist.correctionNote.to.${result.channel}`) : (lines[result.status] ?? t("checklist.correctionNote.status", { status: result.status }))}</p>
       </div>
     );
   }

@@ -70,4 +70,15 @@ describe("correction note (#252)", () => {
     setCurrentDemo("demo_viewer");
     expect((await fails(draftCorrectionNote(SHIPMENT, 1))).kind).toBe("forbidden");
   });
+
+  it("returns the existing draft even after the broker is removed, and a reset starts fresh", async () => {
+    await returnV1();
+    const first = await draftCorrectionNote(SHIPMENT, 1);
+    const job = await api.job(SHIPMENT);
+    await api.saveJob(SHIPMENT, { ...jobPutBody(job), broker_id: null }, job.version);
+    expect(await draftCorrectionNote(SHIPMENT, 1)).toMatchObject({ approval_id: first.approval_id, created: false });
+    resetCustomsDb();
+    await returnV1();
+    expect(await draftCorrectionNote(SHIPMENT, 1)).toMatchObject({ created: true });
+  });
 });

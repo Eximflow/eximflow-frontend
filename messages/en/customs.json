@@ -318,7 +318,7 @@
       "drafted": "Correction note drafted for approval",
       "alreadyDrafted": "The note was already drafted",
       "open": "Open note in Approvals",
-      "status": "Note {status}",
+      "status": "Note status: {status}",
       "to": {
         "email": "To the broker by email, after approval",
         "whatsapp": "To the broker by WhatsApp, after approval",
@@ -328,10 +328,18 @@
       "errors": {
         "broker_missing": "Add the customs broker on the Job tab first.",
         "broker_contact_missing": "The broker has no email or WhatsApp contact. Add one on the broker's party record.",
-        "checklist_not_returned": "Return the checklist first."
+        "checklist_not_returned": "Return the checklist first.",
+        "correction_note_too_long": "The closing line is too long. Keep it under 2,000 characters."
       },
       "goToJob": "Go to the Job tab",
-      "openBroker": "Open the broker's party record"
+      "openBroker": "Open the broker's party record",
+      "statusLine": {
+        "approved": "Note approved",
+        "edited_and_approved": "Note approved with edits",
+        "rejected": "Note declined",
+        "expired": "Note expired",
+        "cancelled": "Note undone"
+      }
     }
   },
   "errors": {

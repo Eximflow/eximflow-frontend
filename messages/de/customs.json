@@ -318,7 +318,7 @@
       "drafted": "Korrekturhinweis zur Freigabe entworfen",
       "alreadyDrafted": "Der Hinweis war bereits entworfen",
       "open": "Hinweis in den Freigaben öffnen",
-      "status": "Hinweis {status}",
+      "status": "Status des Hinweises: {status}",
       "to": {
         "email": "Nach der Freigabe per E-Mail an den Zollagenten",
         "whatsapp": "Nach der Freigabe per WhatsApp an den Zollagenten",
@@ -328,10 +328,18 @@
       "errors": {
         "broker_missing": "Fügen Sie zuerst den Zollagenten im Tab Zollauftrag hinzu.",
         "broker_contact_missing": "Der Zollagent hat keine E-Mail- oder WhatsApp-Adresse. Ergänzen Sie sie in seinem Partnerdatensatz.",
-        "checklist_not_returned": "Geben Sie die Checkliste zuerst zurück."
+        "checklist_not_returned": "Geben Sie die Checkliste zuerst zurück.",
+        "correction_note_too_long": "Die Schlusszeile ist zu lang. Bitte höchstens 2.000 Zeichen."
       },
       "goToJob": "Zum Tab Zollauftrag",
-      "openBroker": "Partnerdatensatz des Zollagenten öffnen"
+      "openBroker": "Partnerdatensatz des Zollagenten öffnen",
+      "statusLine": {
+        "approved": "Hinweis freigegeben",
+        "edited_and_approved": "Hinweis mit Änderungen freigegeben",
+        "rejected": "Hinweis abgelehnt",
+        "expired": "Hinweis abgelaufen",
+        "cancelled": "Hinweis zurückgenommen"
+      }
     }
   },
   "errors": {
