@@ -1,4 +1,4 @@
-import { expect as baseExpect, test } from "@playwright/test";
+import { expect as baseExpect, test, type Page } from "@playwright/test";
 
 const expect = baseExpect.configure({ timeout: 15_000 });
 test.describe.configure({ timeout: 90_000 });
@@ -9,9 +9,18 @@ test.describe.configure({ timeout: 90_000 });
  */
 const PO5 = "00000041-0000-7000-8000-000000000005";
 
-async function asRole(page: import("@playwright/test").Page, subject: string) {
+async function asRole(page: Page, subject: string) {
   const url = test.info().project.use.baseURL ?? "http://localhost:3210";
   await page.context().addCookies([{ name: "ef_demo_subject", value: subject, url }]);
+}
+
+/** A header action: a button when it fits, else in the record's "More actions" menu (phone). */
+async function headerAction(page: Page, name: string) {
+  await expect(page.locator("main h1").first()).toBeAttached();
+  const button = page.getByRole("button", { name, exact: true }).filter({ visible: true }).first();
+  if (await button.waitFor({ state: "visible", timeout: 3_000 }).then(() => true, () => false)) return button.click();
+  await page.getByRole("button", { name: "More actions" }).first().click();
+  await page.getByRole("menuitem", { name }).click();
 }
 
 test("the Import tab lists import LCs and the Export tab the export LCs", async ({ page }) => {
@@ -26,7 +35,7 @@ test("the Import tab lists import LCs and the Export tab the export LCs", async 
 test("apply from an import PO, submit for approval, record issued", async ({ page }) => {
   await asRole(page, "demo_owner");
   await page.goto(`/purchasing/orders/${PO5}`);
-  await page.getByRole("button", { name: "Apply for an LC" }).first().click();
+  await headerAction(page, "Apply for an LC");
   const dlg = page.getByRole("dialog", { name: "Apply for an LC" });
   await dlg.getByLabel(/Requested expiry date/).fill("+90");
   await dlg.getByLabel(/Requested expiry date/).blur();
