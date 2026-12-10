@@ -65,10 +65,13 @@ test.describe("Accounting books (SET-13)", () => {
     await page.goto("/integrations/accounting/xero");
     const rows = page.getByRole("region", { name: "Sync log" }).getByTestId("accounting-log-row");
     await expect(rows).toHaveCount(7);
-    await expect(rows.nth(0).getByRole("button", { name: /Retry/ })).toBeDisabled();
-    await rows.nth(3).getByRole("button", { name: /Retry/ }).click();
+    // Newest first: the queued receipt and the sent invoice come before the failed customer.
+    await expect(rows.filter({ hasText: "INV/26-27/0212" }).getByRole("button", { name: /Retry/ })).toBeDisabled();
+    const failed = rows.filter({ hasText: "Hanseatic Chemie GmbH" });
+    await expect(failed).toContainText("Failed");
+    await failed.getByRole("button", { name: /Retry/ }).click();
     await expect(page.getByText(/Sending Hanseatic Chemie GmbH again/)).toBeVisible();
-    await expect(rows.nth(3)).toContainText("Queued");
+    await expect(failed).toContainText("Queued");
   });
 
   test("one ledger at a time, then connect and return from the provider", async ({ page }) => {
