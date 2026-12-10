@@ -12,6 +12,8 @@ import {
   TemplateError,
   templateCandidates,
   validateLetterhead,
+  templateErrorLine,
+  type TemplateCheck,
   validateTemplate,
   variantFor,
 } from "../logic/templates";
@@ -177,5 +179,15 @@ describe("document language per buyer", () => {
     expect(variantFor(variants, "PL", "p1")).toBeUndefined();
     expect(defaultVariantOptions("PL").show_unit_prices).toBe(false);
     expect(defaultVariantOptions("CI").amount_in_words).toBe(true);
+  });
+});
+
+describe("templateErrorLine", () => {
+  it("a save error wins, then the preview's error line, then the screen's own check", () => {
+    const bad: TemplateCheck = { ok: false, error: { code: "template_invalid", kind: "syntax", line: 7, message: "x", fields: [] } };
+    expect(templateErrorLine(bad, 2, 5)).toBe(2);
+    expect(templateErrorLine({ ok: true, deferred: true }, null, 5)).toBe(5);
+    expect(templateErrorLine(bad, null, null)).toBe(7);
+    expect(templateErrorLine({ ok: true }, null, null)).toBeNull();
   });
 });

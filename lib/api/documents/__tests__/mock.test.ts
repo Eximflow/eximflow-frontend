@@ -609,3 +609,12 @@ describe("generic typed operations", () => {
     expect(req.counts.approved).toBe(req.documents.length);
   });
 });
+
+describe("template preview of Jinja the mock renderer cannot run", () => {
+  it("returns placeholder HTML (no raw TemplateError); a tag the backend refuses is a 422 with its line", async () => {
+    const html = await api.previewTemplate({ document_type_code: "SI", source: '{% extends "_base.html" %}{% block body %}{{ x | upper }}{% endblock %}', letterhead_lines: [] });
+    expect(html).toContain("<html");
+    const e = await fails(api.previewTemplate({ document_type_code: "SI", source: "a\n{% frobnicate %}", letterhead_lines: [] }));
+    expect(e.status).toBe(422);
+  });
+});

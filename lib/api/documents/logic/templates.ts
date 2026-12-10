@@ -224,6 +224,11 @@ export interface TemplateCheck {
   deferred?: boolean;
 }
 
+/** The line the editor gutter marks: a save error, else the backend preview's error, else this screen's own check. */
+export function templateErrorLine(check: TemplateCheck, serverLine: number | null, previewLine: number | null): number | null {
+  return serverLine ?? previewLine ?? (check.ok ? null : check.error?.line ?? null);
+}
+
 /** What `create_template`/`update_template`/`preview_template` do before saving: render against sample data. */
 export function validateTemplate(type: ComposeDocType, src: string, sample: Scope): TemplateCheck {
   if (!src.trim()) return { ok: false, error: { code: "template_invalid", kind: "syntax", line: 1, message: "The template is empty", fields: [] } };
