@@ -498,5 +498,140 @@
       "locale": "Usi un codice come en, de-DE o pt-BR"
     }
   },
-  "searchShort": "Cerca"
+  "searchShort": "Cerca",
+  "cases": {
+    "title": "Pratiche",
+    "noun": "pratiche",
+    "search": "Cerca per numero o oggetto",
+    "unassigned": "Non assegnata",
+    "status": {
+      "open": "Aperta",
+      "waiting_on_party": "In attesa del soggetto",
+      "waiting_on_us": "In attesa di noi",
+      "reopened": "Riaperta",
+      "resolved": "Risolta",
+      "closed": "Chiusa"
+    },
+    "priority": {
+      "urgent": "Urgente",
+      "high": "Alta",
+      "normal": "Normale",
+      "low": "Bassa"
+    },
+    "category": {
+      "documents": "Documenti",
+      "quality": "Qualità",
+      "delivery": "Consegna",
+      "payment": "Pagamento",
+      "commercial": "Commerciale",
+      "other": "Altro"
+    },
+    "col": {
+      "ref": "Pratica",
+      "subject": "Oggetto",
+      "party": "Soggetto",
+      "category": "Categoria",
+      "priority": "Priorità",
+      "owner": "Responsabile",
+      "due": "Scadenza",
+      "status": "Stato",
+      "opened": "Apertura"
+    },
+    "quick": {
+      "mine": "Mie",
+      "overdue": "Scadute",
+      "open": "Aperte"
+    },
+    "list": {
+      "emptyTitle": "Nessuna pratica per ora",
+      "emptyBody": "Apra una pratica da una conversazione della Posta in arrivo per seguire una richiesta o un reclamo fino alla risoluzione.",
+      "openInbox": "Vai alla Posta in arrivo"
+    },
+    "open": {
+      "action": "Apri una pratica",
+      "title": "Apri una pratica",
+      "description": "Segua questa conversazione come pratica, con un responsabile, una priorità e una scadenza.",
+      "category": "Categoria",
+      "priority": "Priorità",
+      "subject": "Oggetto",
+      "subjectHint": "Lasci l'oggetto della conversazione oppure indichi di cosa tratta la pratica.",
+      "submit": "Apri pratica",
+      "done": "Pratica {ref} aperta",
+      "blocked": "Colleghi questa conversazione a un cliente o a un fornitore prima di aprire una pratica.",
+      "existsGeneric": "Questa conversazione ha già una pratica.",
+      "chip": "Pratica {ref}",
+      "chipLabel": "Apri la pratica {ref}"
+    },
+    "record": {
+      "screen": "Pratica",
+      "noun": "pratica",
+      "overview": "Panoramica",
+      "tasks": "Attività",
+      "files": "File",
+      "history": "Cronologia",
+      "description": "Descrizione",
+      "descriptionEmpty": "Nessuna descrizione per ora.",
+      "resolution": "Come è stata risolta",
+      "priority": "Priorità",
+      "owner": "Responsabile",
+      "due": "Scadenza",
+      "category": "Categoria",
+      "opened": "Apertura",
+      "closedBanner": "Questa pratica è chiusa. La riapra per modificarla.",
+      "readOnly": "Il Suo ruolo può leggere le pratiche ma non modificarle.",
+      "moved": "{ref} è ora: {status}",
+      "back": "Pratiche"
+    },
+    "move": {
+      "waiting_on_party": "In attesa del soggetto",
+      "waiting_on_us": "In attesa di noi",
+      "open": "Torna ad aperta",
+      "resolved": "Risolvi con nota",
+      "closed": "Chiudi",
+      "reopened": "Riapri"
+    },
+    "resolve": {
+      "title": "Risolvi {ref}",
+      "description": "Indichi cosa è stato fatto. La nota resta nella pratica.",
+      "note": "Cosa è stato fatto",
+      "placeholder": "Bozza BL corretta v2 inviata all'acquirente",
+      "required": "Indichi cosa è stato fatto prima di risolvere",
+      "submit": "Risolvi pratica"
+    },
+    "links": {
+      "title": "Record collegati",
+      "empty": "Nessun collegamento per ora. Colleghi l'ordine, la spedizione o la fattura a cui si riferisce questa pratica.",
+      "add": "Collega un record",
+      "remove": "Scollega {ref}",
+      "removed": "{ref} scollegato",
+      "added": "{ref} collegato",
+      "pickTitle": "Collega un record",
+      "pickDescription": "Scelga l'ordine, la spedizione o la fattura a cui si riferisce questa pratica.",
+      "search": "Cerca per numero o soggetto",
+      "noResults": "Nessun record corrispondente.",
+      "kind": {
+        "sales_order": "Ordine di vendita",
+        "purchase_order": "Ordine di acquisto",
+        "shipment": "Spedizione",
+        "invoice": "Fattura",
+        "return": "Reso"
+      },
+      "conversation": "Conversazione collegata",
+      "openConversation": "Apri la conversazione",
+      "noConversation": "Questa pratica non è stata aperta da una conversazione."
+    },
+    "settings": {
+      "tab": "Pratiche",
+      "title": "Tempi di risposta",
+      "description": "Quante ore ha il team per rispondere a una pratica, per priorità. La scadenza di una nuova pratica si calcola da questi valori.",
+      "hours": "Ore",
+      "hoursFor": "Tempo di risposta per le pratiche con priorità {priority}, in ore",
+      "save": "Salva tempi",
+      "saved": "Tempi di risposta salvati",
+      "readOnly": "Solo chi gestisce le impostazioni può modificare i tempi di risposta.",
+      "range": "Usi ore intere da 1 a 1.440",
+      "required": "Indichi le ore",
+      "hint": "Vale per le pratiche aperte o con priorità modificata da ora in poi."
+    }
+  }
 }

@@ -115,6 +115,10 @@
       "label": "Chiavi API",
       "description": "Chiavi per i Suoi sistemi: ambiti, rotazione e registro delle richieste"
     },
+    "webhooks": {
+      "label": "Webhook",
+      "description": "Invii eventi ai Suoi sistemi: sottoscrizioni, segreto di firma, consegne"
+    },
     "data": {
       "label": "Importazione ed esportazione",
       "description": "Porti dati da Excel; importazioni ed esportazioni passate"
@@ -130,6 +134,10 @@
     "billing": {
       "label": "Fatturazione e piano",
       "description": "Piano, postazioni, utilizzo e fatture"
+    },
+    "purchasing": {
+      "label": "Acquisti",
+      "description": "Tolleranze di abbinamento, eccedenze di ricevimento e avvisi di scadenza"
     }
   },
   "home": {
@@ -592,13 +600,21 @@
       "cost": "costi dei fornitori",
       "margin": "margini",
       "supplier": "nomi dei fornitori",
-      "bank": "coordinate bancarie"
+      "bank": "coordinate bancarie",
+      "costs": "costi dei fornitori",
+      "margins": "margini",
+      "supplier_identity": "nomi dei fornitori",
+      "bank_details": "coordinate bancarie"
     },
     "hiddenHelp": {
       "cost": "I prezzi d'acquisto e il costo franco sbarco sono mostrati come nascosti.",
       "margin": "Margine e utile sono mostrati come nascosti.",
       "supplier": "I nomi dei fornitori sono mostrati come nascosti.",
-      "bank": "I numeri bancari completi restano mascherati."
+      "bank": "I numeri bancari completi restano mascherati.",
+      "costs": "Prezzi di acquisto e costo di sbarco risultano nascosti.",
+      "margins": "Margini e utili risultano nascosti.",
+      "supplier_identity": "I nomi dei fornitori sono sostituiti da un codice.",
+      "bank_details": "I numeri di conto restano mascherati."
     },
     "errors": {
       "name": "Dia un nome al ruolo.",
@@ -645,7 +661,8 @@
     },
     "archiveBlocked": "{count, plural, one {# persona ha ancora} other {# persone hanno ancora}} questo ruolo.",
     "pickerFixed": "Ruoli fissi",
-    "pickerCustom": "Ruoli personalizzati"
+    "pickerCustom": "Ruoli personalizzati",
+    "basedOn": "Basato su {role}"
   },
   "limits": {
     "intro": "Quanto può impegnare da solo ciascun ruolo. Oltre il limite, il lavoro passa a qualcuno che può approvarlo. Il limite personale di una persona sostituisce quello del suo ruolo.",
@@ -1102,11 +1119,14 @@
       "branch": "Filiale",
       "plant": "Stabilimento",
       "warehouse": "Magazzino",
-      "other": "Altro"
+      "other": "Altro",
+      "office": "Ufficio",
+      "factory": "Stabilimento"
     },
     "sections": {
       "address": "Indirizzo",
-      "contact": "Contatto"
+      "contact": "Contatto",
+      "tax": "Registrazione fiscale di questa sede"
     },
     "fields": {
       "name": "Nome della sede",
@@ -1117,13 +1137,20 @@
       "timezone": "Fuso orario",
       "email": "E-mail",
       "phone": "Telefono",
-      "notes": "Note"
+      "notes": "Note",
+      "port": "Porto abituale",
+      "taxIdType": "Tipo di ID",
+      "taxId": "Numero",
+      "registered": "È la sede legale"
     },
     "placeholders": {
       "name": "Stabilimento di Ankleshwar"
     },
     "help": {
-      "code": "Un codice breve, unico all'interno dell'entità giuridica."
+      "code": "Un codice breve, unico all'interno dell'entità giuridica.",
+      "port": "Le spedizioni da questa sede usano per impostazione predefinita questo porto o ICD.",
+      "taxId": "Verificato con il pacchetto paese; in India lo stato del GSTIN deve corrispondere alla sede.",
+      "registered": "Solo una sede può essere la sede legale."
     },
     "archiveTitle": "Archiviare {name}?",
     "archiveConfirm": "Archivia sede",
@@ -1165,7 +1192,11 @@
         "not_yet_valid": "Non ancora valida"
       }
     },
-    "inUse": "Lavori aperti o iscrizioni usano ancora questa sede:"
+    "inUse": "Lavori aperti o iscrizioni usano ancora questa sede:",
+    "registeredOffice": "Sede legale",
+    "makeRegistered": "Imposta come sede legale",
+    "nowRegistered": "{name} è ora la sede legale",
+    "shipsFrom": "Spedisce da"
   },
   "audit": {
     "subjects": {
@@ -1778,7 +1809,8 @@
       "kind": "Scelga di che tipo di sede si tratta.",
       "phone": "Usi il formato internazionale, come +912255500100.",
       "email": "Inserisca un indirizzo e-mail valido.",
-      "timezone": "Scelga un fuso orario."
+      "timezone": "Scelga un fuso orario.",
+      "gstin_state": "Questo GSTIN è registrato in {state}, ma la sede si trova in {region}."
     },
     "users": {
       "make_owner": "Solo un titolare può rendere titolare un'altra persona.",
@@ -1841,5 +1873,48 @@
     "toVerify": "Regola da verificare",
     "duty": "Il Suo obbligo come titolare del trattamento dei dati:",
     "source": "Fonte {n}"
+  },
+  "signing": {
+    "title": "Certificato di firma",
+    "help": "Un file PKCS#12 (.p12 o .pfx) con la chiave e il certificato di questo firmatario. I documenti finalizzati con «Firma digitalmente» vengono firmati con esso.",
+    "none": "Nessun certificato di firma",
+    "loading": "Caricamento del certificato di firma…",
+    "subject": "Soggetto",
+    "issuer": "Emittente",
+    "validity": "Validità",
+    "validRange": "dal {from} al {to}",
+    "fingerprint": "Impronta SHA-256",
+    "serial": "Numero di serie",
+    "uploadedOn": "Caricato il {date}",
+    "valid": "Valido",
+    "expired": "Scaduto",
+    "file": "File del certificato",
+    "fileHint": "PKCS#12 (.p12 o .pfx)",
+    "chosen": "Scelto: {name}",
+    "password": "Password del certificato",
+    "passwordHint": "Serve una sola volta per aprire il file. EximFlow non la conserva.",
+    "upload": "Carica certificato",
+    "replace": "Sostituisci certificato",
+    "remove": "Rimuovi",
+    "removeLabel": "Rimuovi il certificato di firma di {name}",
+    "removeTitle": "Rimuovere il certificato di firma di {name}?",
+    "removeBody": "I documenti non verranno più firmati con esso. Il certificato viene archiviato, non eliminato.",
+    "removeConfirm": "Rimuovi certificato",
+    "removed": "Certificato di firma rimosso",
+    "saved": "Certificato di firma salvato",
+    "readOnly": "Solo chi gestisce le impostazioni può modificare i certificati di firma.",
+    "noAccess": "Non ha accesso ai certificati di firma.",
+    "saveFirst": "Salvi prima questo firmatario, poi aggiunga un certificato di firma.",
+    "errors": {
+      "fileRequired": "Scelga un file .p12 o .pfx.",
+      "fileType": "Scelga un file PKCS#12 (.p12 o .pfx).",
+      "certificate_invalid": "Impossibile aprire questo certificato: controlli il file e la password",
+      "certificate_expired": "Questo certificato è scaduto. Ne carichi uno ancora valido.",
+      "not_signatory": "Solo questo firmatario o un titolare può firmare a suo nome.",
+      "sign_requires_final": "Si può firmare solo un documento finalizzato.",
+      "no_certificate": "Questo firmatario non ha un certificato di firma."
+    },
+    "summary": "Certificato di firma: {holder} · valido fino al {date}",
+    "unavailable": "Certificato di firma non disponibile"
   }
 }

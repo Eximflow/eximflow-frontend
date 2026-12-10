@@ -472,7 +472,8 @@
     "removeBody": "Viene rimosso solo da questo record. Il documento resta in Documenti e negli altri record.",
     "removeConfirm": "Rimuovi file",
     "removed": "File rimosso da questo record",
-    "downloadUnavailable": "Questo file demo non ha contenuto da scaricare."
+    "downloadUnavailable": "Questo file demo non ha contenuto da scaricare.",
+    "openFile": "Apri file"
   },
   "comments": {
     "mention": "Persone da menzionare",
