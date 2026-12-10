@@ -37,6 +37,7 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     shipments: () => import("@/messages/en/shipments.json"),
     tasks: () => import("@/messages/en/tasks.json"),
     ui: () => import("@/messages/en/ui.json"),
+    webhooks: () => import("@/messages/en/webhooks.json"),
   },
   ar: {
     ai: () => import("@/messages/ar/ai.json"),
@@ -71,6 +72,7 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     shipments: () => import("@/messages/ar/shipments.json"),
     tasks: () => import("@/messages/ar/tasks.json"),
     ui: () => import("@/messages/ar/ui.json"),
+    webhooks: () => import("@/messages/ar/webhooks.json"),
   },
   de: {
     ai: () => import("@/messages/de/ai.json"),
@@ -136,6 +138,7 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     shipments: () => import("@/messages/es/shipments.json"),
     tasks: () => import("@/messages/es/tasks.json"),
     ui: () => import("@/messages/es/ui.json"),
+    webhooks: () => import("@/messages/es/webhooks.json"),
   },
   fr: {
     ai: () => import("@/messages/fr/ai.json"),
@@ -170,6 +173,7 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     shipments: () => import("@/messages/fr/shipments.json"),
     tasks: () => import("@/messages/fr/tasks.json"),
     ui: () => import("@/messages/fr/ui.json"),
+    webhooks: () => import("@/messages/fr/webhooks.json"),
   },
   id: {
   },
