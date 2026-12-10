@@ -169,7 +169,8 @@
     "bom_component_not_found": "Ce composant n'existe plus.",
     "bom_component_archived": "Ce composant est archivé. Retirez-le ou choisissez-en un autre.",
     "bom_unit_incompatible": "{unit} ne se convertit pas dans l'unité de ce composant ({component_unit}).",
-    "bom_not_found": "Ce produit n'a pas de nomenclature."
+    "bom_not_found": "Ce produit n'a pas de nomenclature.",
+    "bom_scrap_places": "2 décimales au maximum pour le rebut."
   },
   "form": {
     "cancel": "Annuler",
@@ -1049,6 +1050,9 @@
     "noteLabel": "Note, ligne {line}",
     "conflictTitle": "Quelqu'un d'autre a modifié cette nomenclature",
     "conflictBody": "Rechargez pour voir sa révision. Votre brouillon n'est pas enregistré.",
-    "reload": "Recharger"
+    "reload": "Recharger",
+    "addOne": "Ajoutez au moins un composant.",
+    "saveBlocked": "Ligne {line} : {message}",
+    "nothingToSave": "Modifiez un composant, une quantité ou le rebut pour enregistrer une nouvelle révision."
   }
 }

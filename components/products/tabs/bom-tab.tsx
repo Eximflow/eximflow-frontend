@@ -10,7 +10,7 @@ import { useMembers } from "@/lib/api/reference";
 import { plainDecimal, withScrap, type Bom, type ProductDetail } from "@/lib/api/products";
 import { useProductBom, useProductBomRevisions, useRetireProductBom } from "@/lib/api/products/hooks";
 import { useT } from "@/lib/i18n";
-import { BomEditor } from "../bom-editor";
+import { BomEditor, useBomErrorText } from "../bom-editor";
 import { Section, useApiErrorText, useLooseT } from "../shared";
 
 const STATUS_TONE = { active: "ok", superseded: "neutral", retired: "neutral" } as const;
@@ -21,7 +21,8 @@ export function BomTab({ product: p, readOnly }: { product: ProductDetail; readO
   const revisions = useProductBomRevisions(p.id);
   const retire = useRetireProductBom(p.id);
   const toast = useToast();
-  const errorText = useApiErrorText("products");
+  const errorText = useBomErrorText();
+  const [conflict, setConflict] = useState(false);
   const [editing, setEditing] = useState(false);
   const [retiring, setRetiring] = useState(false);
   const [history, setHistory] = useState(false);
@@ -31,6 +32,7 @@ export function BomTab({ product: p, readOnly }: { product: ProductDetail; readO
   const nextRevision = Math.max(active?.revision ?? 0, ...(revisions.data?.items.map((r) => r.revision) ?? [])) + 1;
   const reload = () => {
     setEditing(false);
+    setConflict(false);
     void bom.refetch();
     void revisions.refetch();
   };
@@ -62,6 +64,17 @@ export function BomTab({ product: p, readOnly }: { product: ProductDetail; readO
     >
       {p.archived_at && <p className="m-0 border-b border-line-soft px-4 py-2.5 text-[12.5px] text-ink-3 md:px-5">{t("bom.archivedProduct")}</p>}
       {!canWrite && !p.archived_at && <p className="m-0 border-b border-line-soft px-4 py-2.5 text-[12.5px] text-ink-3 md:px-5">{t("bom.readOnlyNote")}</p>}
+      {conflict && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-2 border-b border-line-soft bg-warn-bg px-4 py-2.5 md:px-5">
+          <span className="flex flex-col">
+            <span className="text-[13.5px] font-medium text-ink">{t("bom.conflictTitle")}</span>
+            <span className="text-[12.5px] text-ink-3">{t("bom.conflictBody")}</span>
+          </span>
+          <Button size="sm" variant="secondary" onClick={reload}>
+            {t("bom.reload")}
+          </Button>
+        </div>
+      )}
       {editing ? (
         <BomEditor
           product={p}
@@ -113,8 +126,9 @@ export function BomTab({ product: p, readOnly }: { product: ProductDetail; readO
             toast(t("bom.retired"), { tone: "ok" });
           } catch (err) {
             setRetiring(false);
-            if (isApiError(err, "precondition_failed")) reload();
-            toast(errorText(err), { tone: "block" });
+            if (isApiError(err, "precondition_failed") || isApiError(err, "precondition_required")) setConflict(true);
+            else if (isApiError(err, "not_found") && err.code === "bom_not_found") reload();
+            else toast(errorText(err), { tone: "block" });
           }
         }}
       >

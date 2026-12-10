@@ -169,7 +169,8 @@
     "bom_component_not_found": "Este componente ya no existe.",
     "bom_component_archived": "Este componente está archivado. Quítelo o elija otro.",
     "bom_unit_incompatible": "{unit} no se convierte a la unidad de este componente ({component_unit}).",
-    "bom_not_found": "Este producto no tiene lista de materiales."
+    "bom_not_found": "Este producto no tiene lista de materiales.",
+    "bom_scrap_places": "Use como máximo 2 decimales para la merma."
   },
   "form": {
     "cancel": "Cancelar",
@@ -1049,6 +1050,9 @@
     "noteLabel": "Nota, línea {line}",
     "conflictTitle": "Otra persona cambió esta lista de materiales",
     "conflictBody": "Recargue para ver su revisión. Su borrador no se ha guardado.",
-    "reload": "Recargar"
+    "reload": "Recargar",
+    "addOne": "Añada al menos un componente.",
+    "saveBlocked": "Línea {line}: {message}",
+    "nothingToSave": "Cambie un componente, una cantidad o la merma para guardar una revisión nueva."
   }
 }

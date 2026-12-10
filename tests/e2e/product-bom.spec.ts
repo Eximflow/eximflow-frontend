@@ -48,6 +48,10 @@ test.describe("PRD-03 bill of materials", () => {
 
     await page.getByRole("button", { name: "Edit components" }).click();
     await expect(page.getByRole("button", { name: "Save as revision 2" })).toBeDisabled();
+    if (isPhone(page)) {
+      await expect(page.getByTestId("bom-editor")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    }
     await page.getByRole("textbox", { name: /^Quantity per 1 .*, line 1$/ }).fill("0.75");
     await page.getByRole("button", { name: "Save as revision 2" }).click();
     await expect(page.getByText("Bill of materials saved as revision 2")).toBeVisible();

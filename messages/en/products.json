@@ -169,7 +169,8 @@
     "bom_component_not_found": "This component doesn't exist any more.",
     "bom_component_archived": "This component is archived. Remove it or choose another.",
     "bom_unit_incompatible": "{unit} doesn't convert to this component's unit ({component_unit}).",
-    "bom_not_found": "This product has no bill of materials."
+    "bom_not_found": "This product has no bill of materials.",
+    "bom_scrap_places": "Use at most 2 decimals for scrap."
   },
   "form": {
     "cancel": "Cancel",
@@ -1049,6 +1050,9 @@
     "noteLabel": "Note, line {line}",
     "conflictTitle": "Someone else changed this bill of materials",
     "conflictBody": "Reload to see their revision. Your draft is not saved.",
-    "reload": "Reload"
+    "reload": "Reload",
+    "addOne": "Add at least one component.",
+    "saveBlocked": "Line {line}: {message}",
+    "nothingToSave": "Change a component, quantity or scrap to save a new revision."
   }
 }

@@ -169,7 +169,8 @@
     "bom_component_not_found": "Diese Komponente gibt es nicht mehr.",
     "bom_component_archived": "Diese Komponente ist archiviert. Entfernen Sie sie oder wählen Sie eine andere.",
     "bom_unit_incompatible": "{unit} lässt sich nicht in die Einheit dieser Komponente ({component_unit}) umrechnen.",
-    "bom_not_found": "Dieses Produkt hat keine Stückliste."
+    "bom_not_found": "Dieses Produkt hat keine Stückliste.",
+    "bom_scrap_places": "Höchstens 2 Dezimalstellen für den Ausschuss."
   },
   "form": {
     "cancel": "Abbrechen",
@@ -1049,6 +1050,9 @@
     "noteLabel": "Notiz, Zeile {line}",
     "conflictTitle": "Jemand anderes hat diese Stückliste geändert",
     "conflictBody": "Laden Sie neu, um die Revision zu sehen. Ihr Entwurf ist nicht gespeichert.",
-    "reload": "Neu laden"
+    "reload": "Neu laden",
+    "addOne": "Fügen Sie mindestens eine Komponente hinzu.",
+    "saveBlocked": "Zeile {line}: {message}",
+    "nothingToSave": "Ändern Sie eine Komponente, Menge oder den Ausschuss, um eine neue Revision zu speichern."
   }
 }

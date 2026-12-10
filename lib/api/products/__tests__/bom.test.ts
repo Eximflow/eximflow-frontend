@@ -117,6 +117,23 @@ describe("bom: mock adapter", () => {
     expect((loop.problem.details as { path: string[] }).path).toEqual(["ENG-CP-50", "ENG-FLG-WN4"]);
   });
 
+  it("mock_same_shape_and_rules: 412 for a revision with no active BOM, scrap over 2 decimals, the backend's rule order", async () => {
+    expect((await err(api.saveBom(pid(1), { lines: [line(2, "1", "KGM")] }, 3))).status).toBe(412);
+    const scrap = await err(api.saveBom(pid(1), { lines: [line(2, "1", "KGM", "1.234")] }, null));
+    expect(scrap.status).toBe(422);
+    expect(scrap.fieldErrors).toHaveProperty("lines.0.scrap_pct");
+    // duplicates are found before "itself": the pump twice is a duplicate on line 2, not a self-component on line 1
+    const dup = await err(api.saveBom(pid(10), { lines: [line(11), line(11), line(10)] }, 1));
+    expect([dup.code, (dup.problem.details as { line_no: number }).line_no]).toEqual(["bom_duplicate_component", 2]);
+    // loops come last: an unknown component on line 2 wins over a loop on line 1
+    const order = await err(api.saveBom(pid(11), { lines: [line(10), { ...line(2), component_product_id: "00000000-0000-0000-0000-000000000000" }] }, null));
+    expect(order.code).toBe("bom_component_not_found");
+  });
+
+  it("scrap with more than 2 decimals is a client issue", () => {
+    expect(Object.values(bomClientIssues({ note: "", lines: [{ ...emptyDraftLine(), component_product_id: pid(7), quantity: "1", unit: "MTR", scrap_pct: "1.234" }] }, pid(8)))[0]).toBe("bom_scrap_places");
+  });
+
   it("retire needs If-Match, keeps the revision in the history, and the product has no BOM after", async () => {
     expect((await err(api.retireBom(pid(10), 9))).status).toBe(412);
     await api.retireBom(pid(10), 1);

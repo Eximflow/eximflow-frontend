@@ -19,6 +19,7 @@ let all: Bom[] = [];
 let slow = false;
 let getError: false | 500 = false;
 let putError: null | { status: number; details?: Record<string, unknown> } = null;
+let deleteError: null | { status: number; details?: Record<string, unknown> } = null;
 let release: (() => void) | null = null;
 
 const product = () => mockProduct(pid(8))! as ProductDetail;
@@ -55,6 +56,7 @@ function stub() {
           return json(next, 200, { ETag: `W/"${next.revision}"` });
         }
         if (method === "DELETE") {
+          if (deleteError) return json({ title: "Problem", status: deleteError.status, detail: "x", details: deleteError.details ?? null }, deleteError.status);
           const prev = active(id);
           all = all.map((b) => (b === prev ? { ...b, status: "retired" as const } : b));
           return new Response(null, { status: 204 });
@@ -75,6 +77,7 @@ beforeEach(() => {
   slow = false;
   getError = false;
   putError = null;
+  deleteError = null;
   setApiMode("http");
   setCurrentDemo("demo_owner");
   stub();
@@ -253,5 +256,84 @@ describe("Bill of materials tab (#226)", () => {
     expect(within(dialog).getByText("Revision 1")).toBeTruthy();
     expect(dialog.textContent).toContain("0.6");
     expect(within(dialog).queryByRole("button", { name: "Edit components" })).toBeNull();
+  });
+
+  it("ac4_server_line_no_counts_only_the_lines_sent (a blank row in the middle)", async () => {
+    view(false, mockProduct(pid(1))! as ProductDetail);
+    fireEvent.click(await screen.findByRole("button", { name: "Add components" }));
+    await screen.findByTestId("bom-line-1");
+    fireEvent.click(screen.getByRole("button", { name: "Add component" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add component" }));
+    fireEvent.click(screen.getAllByRole("combobox", { name: "Component" })[0]);
+    fireEvent.click(await screen.findByRole("option", { name: /Glacial acetic acid/ }));
+    await screen.findByText("CHM-AA-GL");
+    fireEvent.click(screen.getAllByRole("combobox", { name: "Component" })[1]); // row 3; row 2 stays blank
+    fireEvent.click(await screen.findByRole("option", { name: /Reactive Red 195/ }));
+    await screen.findByText("DYE-RR-195");
+    fireEvent.change(screen.getAllByRole("textbox", { name: /Quantity per 1 .*, line 1/ })[0], { target: { value: "1" } });
+    fireEvent.change(screen.getAllByRole("textbox", { name: /Quantity per 1 .*, line 3/ })[0], { target: { value: "2" } });
+    const save = screen.getByRole("button", { name: "Save as revision 1" });
+    await waitFor(() => expect((save as HTMLButtonElement).disabled).toBe(false));
+    putError = { status: 422, details: { code: "bom_component_archived", line_no: 2 } };
+    fireEvent.click(save);
+    await waitFor(() => expect(writes()).toHaveLength(1));
+    expect((writes()[0].body as { lines: unknown[] }).lines).toHaveLength(2);
+    expect(await within(screen.getByTestId("bom-line-3")).findByText(/This component is archived/)).toBeTruthy();
+    expect(within(screen.getByTestId("bom-line-2")).queryByRole("alert")).toBeNull();
+    expect(within(screen.getByTestId("bom-line-1")).queryByRole("alert")).toBeNull();
+  });
+
+  it("ac3_client_messages_show_on_the_line_and_save_says_why_it_is_off", async () => {
+    view();
+    await screen.findByTestId("bom-row-1");
+    fireEvent.click(screen.getByRole("button", { name: "Edit components" }));
+    const save = await screen.findByRole("button", { name: "Save as revision 3" });
+    expect((await screen.findByTestId("bom-save-reason")).textContent).toBe("Change a component, quantity or scrap to save a new revision.");
+    const line1 = screen.getByTestId("bom-line-1");
+    fireEvent.change(within(line1).getByRole("textbox", { name: /Quantity per 1 .*, line 1/ }), { target: { value: "0" } });
+    expect(within(line1).getByRole("alert").textContent).toBe("Enter a quantity above zero.");
+    expect(screen.getByTestId("bom-save-reason").textContent).toBe("Line 1: Enter a quantity above zero.");
+    expect((save as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(within(line1).getByRole("textbox", { name: /Quantity per 1 .*, line 1/ }), { target: { value: "0.5" } });
+    fireEvent.change(within(line1).getByRole("textbox", { name: "Scrap %, line 1" }), { target: { value: "100" } });
+    expect(within(line1).getByRole("alert").textContent).toBe("Scrap must be at least 0 and below 100.");
+    fireEvent.change(within(line1).getByRole("textbox", { name: "Scrap %, line 1" }), { target: { value: "1.234" } });
+    expect(within(line1).getByRole("alert").textContent).toBe("Use at most 2 decimals for scrap.");
+    fireEvent.click(screen.getByRole("button", { name: "Remove line 1" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove line 1" }));
+    expect(screen.getByTestId("bom-save-reason").textContent).toBe("Add at least one component.");
+  });
+
+  it("ac4_product_archived_has_the_bom_wording", async () => {
+    view();
+    await screen.findByTestId("bom-row-1");
+    fireEvent.click(screen.getByRole("button", { name: "Edit components" }));
+    fireEvent.change((await screen.findAllByRole("textbox", { name: /Quantity per 1 .*, line 1/ }))[0], { target: { value: "0.6" } });
+    putError = { status: 409, details: { code: "product_archived" } };
+    fireEvent.click(screen.getByRole("button", { name: "Save as revision 3" }));
+    expect(await screen.findByText("This product is archived, so its bill of materials is read-only.")).toBeTruthy();
+  });
+
+  it("ac5_retire_412_shows_changed_by_someone_else_and_reload_recovers", async () => {
+    view();
+    await screen.findByTestId("bom-row-1");
+    deleteError = { status: 412 };
+    fireEvent.click(screen.getByRole("button", { name: "Retire bill of materials" }));
+    fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Retire bill of materials" }));
+    expect(await screen.findByText("Someone else changed this bill of materials")).toBeTruthy();
+    deleteError = null;
+    fireEvent.click(screen.getByRole("button", { name: "Reload" }));
+    await waitFor(() => expect(screen.queryByText("Someone else changed this bill of materials")).toBeNull());
+    expect(screen.getByTestId("bom-row-1")).toBeTruthy();
+  });
+
+  it("ac5_retire_404_bom_not_found_reloads_into_the_empty_state", async () => {
+    view();
+    await screen.findByTestId("bom-row-1");
+    deleteError = { status: 404, details: { code: "bom_not_found" } };
+    all = all.filter((b) => b.product_id !== pid(8)); // retired elsewhere meanwhile
+    fireEvent.click(screen.getByRole("button", { name: "Retire bill of materials" }));
+    fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Retire bill of materials" }));
+    expect(await screen.findByText("No bill of materials yet")).toBeTruthy();
   });
 });

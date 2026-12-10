@@ -14,6 +14,7 @@ import type { Bom, BomLineRead, BomWrite } from "./types";
 
 export const BOM_MAX_LINES = 200;
 export const BOM_QUANTITY_PLACES = 6;
+export const BOM_SCRAP_PLACES = 2;
 export const BOM_NOTE_MAX = 500;
 
 /* ================================================================ the draft the editor works on */
@@ -106,7 +107,7 @@ export function bomDraftEquals(draft: BomDraft, bom: Bom | null | undefined): bo
 
 /* ================================================================ client-side rules */
 
-export type BomClientIssue = "bom_component_required" | "bom_quantity_invalid" | "bom_quantity_places" | "bom_unit_required" | "bom_scrap_invalid" | "bom_duplicate_component" | "bom_self_component";
+export type BomClientIssue = "bom_component_required" | "bom_quantity_invalid" | "bom_quantity_places" | "bom_unit_required" | "bom_scrap_invalid" | "bom_scrap_places" | "bom_duplicate_component" | "bom_self_component";
 
 /**
  * What stops a draft from being saved, one issue per line (`{ [line key]: code }`; the first rule that fails):
@@ -127,6 +128,7 @@ export function bomClientIssues(draft: BomDraft, productId: string): Record<stri
     else if (placesOf(q) > BOM_QUANTITY_PLACES) issue = "bom_quantity_places";
     else if (!l.unit) issue = "bom_unit_required";
     else if (!scrap || cmp(scrap, 0) < 0 || cmp(scrap, 100) >= 0) issue = "bom_scrap_invalid";
+    else if (placesOf(scrap) > BOM_SCRAP_PLACES) issue = "bom_scrap_places";
     if (l.component_product_id) seen.add(l.component_product_id);
     if (issue) out[l.key] = issue;
   }
