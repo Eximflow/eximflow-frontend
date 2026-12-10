@@ -2,19 +2,23 @@
 
 // AI-03 Approval detail — what will happen, to whom, why, evidence, risk flags and the policy that routed it here.
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { Approval, ApprovalLimits } from "@/lib/api/approvals";
 import { allowSimilarPossible, approveBlock, approveLabelKey, limitRefusal, messageOf, reasoningOf, risksOf, routedLevel, scanMessage, undoSecondsFor, undoState } from "@/lib/api/approvals/logic";
 import { ratioToPercent } from "@/lib/api/autonomy/logic/decimal";
-import { deskOf } from "@/lib/api/autonomy/catalogue";
+import { deskOf, type RejectReasonCode } from "@/lib/api/autonomy/catalogue";
 import { useAiRun } from "@/lib/api/ai-runs";
+import { useReportWrong } from "@/lib/api/approvals/hooks";
+import { isApiError } from "@/lib/api/core/errors";
+import { useErrorText } from "@/lib/i18n/errors";
 import { canSeeCosts, type Permission } from "@/lib/permissions";
 import { formatDateTime, formatTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { subjectHref } from "@/components/shell/subject-links";
 import { AiMark, Confidence, EvidenceLink } from "@/components/ai";
-import { Button, Callout, Checkbox, Countdown, Flag, Kbd, MoneyText, RefChip, Tooltip } from "@/components/ui";
-import { IconAlert, IconCheck, IconChevronRight, IconClose, IconEdit, IconLock, IconUndo } from "@/components/ui/icons";
+import { Button, Callout, Checkbox, Countdown, Flag, Kbd, MoneyText, RefChip, Tooltip, useToast } from "@/components/ui";
+import { IconAlert, IconCheck, IconChevronRight, IconClose, IconEdit, IconFlag, IconLock, IconUndo } from "@/components/ui/icons";
+import { ReportWrongDialog } from "./dialogs";
 import { Chip, LevelChip, clock, isOwnerOrAdmin, useAiT, useDeskName } from "../shared";
 import { DecisionFields, EditDiff, MessagePreview, QuotesTable, type MessageDraft } from "./preview";
 
@@ -147,6 +151,7 @@ export function ApprovalDetail(p: ApprovalDetailProps) {
         </header>
 
         {!pending && <DecidedBanner a={a} decidedBy={decidedBy} undoOpen={undo.open} remaining={undo.remainingMs} onUndo={p.onUndo} canUndo={canDecide} />}
+        {!pending && canDecide && isAutomatic(a) && <ReportWrong a={a} />}
         {pending && block && block !== "permission" && (
           <Callout tone={block === "scan_findings" ? "block" : "warn"} title={tx(`approvals.blocks.${block}`)}>
             {tx(`approvals.blockHints.${block}`)}
@@ -262,6 +267,55 @@ export function ApprovalDetail(p: ApprovalDetailProps) {
         </footer>
       )}
     </article>
+  );
+}
+
+/** Sent by a policy with no person involved, and not yet reported (the API refuses anything else with 409 `not_automatic`). */
+export function isAutomatic(a: Approval): boolean {
+  return a.decided_by_policy && !a.decided_by && !!a.outbox_item_id && !a.reject_reason_code && (a.status === "approved" || a.status === "cancelled");
+}
+
+/** "This was wrong" on an automatic item: reason + note; a critical reason lowers the policy to Always ask. */
+function ReportWrong({ a }: { a: Approval }) {
+  const { t } = useAiT();
+  const toast = useToast();
+  const errorText = useErrorText();
+  const report = useReportWrong();
+  const [open, setOpen] = useState(false);
+  // 409 not_automatic (or already reported): the action goes away; nothing is shown as an error.
+  const [gone, setGone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (gone) return null;
+  const submit = async (code: RejectReasonCode, note: string | null) => {
+    setError(null);
+    try {
+      const who = a.recipient.class_label ?? a.recipient.party_name;
+      const res = await report.mutateAsync({ outboxItemId: a.outbox_item_id!, reasonCode: code, note });
+      setOpen(false);
+      setGone(true);
+      toast(res.demoted ? (who ? t("approvals.reportWrong.demotedToastTo", { automation: a.automation_name, action: a.action_label, recipient: who }) : t("approvals.reportWrong.demotedToast", { automation: a.automation_name, action: a.action_label })) : t("approvals.reportWrong.reported"), { tone: res.demoted ? "warn" : "ok" });
+    } catch (err) {
+      if (isApiError(err, "conflict") && err.code === "not_automatic") {
+        setOpen(false);
+        setGone(true);
+      } else if (isApiError(err, "conflict") && err.code === "already_reported") {
+        setOpen(false);
+        setGone(true);
+        toast(errorText(err), { tone: "info" });
+      } else if (isApiError(err, "validation")) {
+        setError(errorText(err));
+      } else {
+        toast(errorText(err), { tone: "block" });
+      }
+    }
+  };
+  return (
+    <div className="flex">
+      <Button size="sm" variant="secondary" onClick={() => setOpen(true)} icon={<IconFlag size={12} />} className="max-md:min-h-11">
+        {t("approvals.reportWrong.action")}
+      </Button>
+      <ReportWrongDialog approval={a} open={open} onClose={() => setOpen(false)} onReport={(c, n) => void submit(c, n)} busy={report.isPending} error={error} />
+    </div>
   );
 }
 

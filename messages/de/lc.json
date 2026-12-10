@@ -100,7 +100,6 @@
     "dropPdf": "Akkreditiv-PDF hier ablegen",
     "dropPdfHint": "Der Text wird in das Feld gesetzt, damit Sie ihn prüfen können.",
     "reading": "Wird gelesen…",
-    "readDone": "Mit {pct} % Sicherheit gelesen. Prüfen Sie die markierten Felder vor dem Speichern.",
     "savedHint": "Gespeichert.",
     "pastePlaceholder": ":20:AKKREDITIV-NR.\n:31D:261231ORT\n:32B:USD100000,00\n:46A:+UNTERZEICHNETE HANDELSRECHNUNG…"
   },
@@ -257,6 +256,25 @@
       "extendWhy": "Das Datum ist verstrichen oder wird verstreichen, bevor die Ware versandt werden kann."
     }
   },
+  "read": {
+    "done": "Mit {pct} % Sicherheit gelesen. Nichts wird gespeichert, bis Sie das Akkreditiv speichern; prüfen Sie zuerst den Text.",
+    "doneAmendment": "Mit {pct} % Sicherheit gelesen. Nichts wird gespeichert, bis Sie die Änderung erfassen; prüfen Sie zuerst den Text.",
+    "notParsed": "Der Text lässt sich noch nicht auswerten. Korrigieren Sie ihn im Feld, bevor Sie speichern.",
+    "checkHeading": "{count, plural, one {# Zeile zu prüfen} other {# Zeilen zu prüfen}}",
+    "checkThis": "Bitte prüfen",
+    "notFound": "Im Text nicht gefunden. Ergänzen Sie es von Hand, falls das Dokument es enthält.",
+    "evidence": "Fundstelle",
+    "evidencePage": "Seite {page}",
+    "errors": {
+      "tooLarge": "Diese Datei ist größer als 10 MB. Teilen oder komprimieren Sie sie und versuchen Sie es erneut.",
+      "unsupported": "Laden Sie eine PDF-, PNG-, JPEG- oder TIFF-Datei hoch oder fügen Sie stattdessen den SWIFT-Text ein.",
+      "unreadable": "Aus dieser Datei konnten wir keine SWIFT-Felder lesen. Laden Sie eine deutlichere Kopie hoch oder fügen Sie den SWIFT-Text ein.",
+      "off": "Das Lesen aus einem Dokument ist für Ihren Arbeitsbereich ausgeschaltet. Fügen Sie stattdessen den SWIFT-Text ein.",
+      "blocked": "Diese Datei wurde vom Virenscan blockiert."
+    },
+    "wrongType": "Das sieht nach einer {found} aus, nicht nach dem gewählten Nachrichtentyp. Prüfen Sie den Text, bevor Sie ihn verwenden.",
+    "wrongTypeUnknown": "Das ist möglicherweise ein anderer Nachrichtentyp als der gewählte. Prüfen Sie den Text, bevor Sie ihn verwenden."
+  },
   "amendments": {
     "title": "Änderungen",
     "record": "Änderung erfassen",
@@ -286,7 +304,9 @@
     "accepted": "Änderung {n} angenommen; die Bedingungen sind aktualisiert",
     "rejected": "Änderung {n} abgelehnt",
     "rejectTitle": "Änderung {n} ablehnen?",
-    "readPdf": "MT707 aus einer PDF-Datei lesen"
+    "readPdf": "MT707 aus einer PDF-Datei lesen",
+    "dropPdf": "Änderungs-PDF hier ablegen",
+    "dropPdfHint": "Der MT707-Text erscheint zur Prüfung im Textfeld."
   },
   "links": {
     "title": "Verknüpfte Bestellungen und Sendungen",

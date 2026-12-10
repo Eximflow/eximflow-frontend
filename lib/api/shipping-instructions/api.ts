@@ -1,11 +1,11 @@
 /**
  * Shipping instructions (SHP-13). The SI document is drafted through compose (`generate_document` with
  * type SI) and sent to the shipment's forwarder with `send_shipping_instructions` (the person's send is the
- * approval; the outbox keeps an undo window). The editable draft has no route in openapi.json yet.
+ * approval; the outbox keeps an undo window). The editable draft is `get_shipping_instructions` /
+ * `put_shipping_instructions` (If-Match = the SI's own version).
  */
 import { callOp } from "@/lib/api/core/ops";
-import { request, send as sendRequest } from "@/lib/api/core/http";
-import { extra, type Versioned, type WriteOpts } from "@/lib/api/shipment-ops/adapter";
+import { extra, withEtag, type Versioned, type WriteOpts } from "@/lib/api/shipment-ops/adapter";
 import type { GeneratedDocument, OutboundMessage, ShippingInstructions, ShippingInstructionsSendInput, ShippingInstructionsWrite } from "./types";
 
 export interface ShippingInstructionsApi {
@@ -22,16 +22,9 @@ export interface ShippingInstructionsApi {
   send(shipmentId: string, body: ShippingInstructionsSendInput, opts?: WriteOpts): Promise<OutboundMessage>;
 }
 
-const enc = encodeURIComponent;
-
 export const httpShippingInstructionsApi: ShippingInstructionsApi = {
-  // MOCK: GET /shipments/{shipment_id}/shipping-instructions not in openapi.json
-  get: (shipmentId, signal) => request<ShippingInstructions>(`/shipments/${enc(shipmentId)}/shipping-instructions`, { signal }),
-  // MOCK: PUT /shipments/{shipment_id}/shipping-instructions not in openapi.json
-  save: async (shipmentId, body, opts) => {
-    const r = await sendRequest<ShippingInstructions>(`/shipments/${enc(shipmentId)}/shipping-instructions`, { method: "PUT", body, ...extra(opts) });
-    return { data: r.data, etag: r.etag };
-  },
+  get: (shipment_id, signal) => callOp("get_shipping_instructions", { path: { shipment_id }, signal }),
+  save: (shipment_id, body, opts) => withEtag("put_shipping_instructions", { path: { shipment_id }, body, ...extra(opts) }),
   draft: (shipment_id, opts) => callOp("generate_document", { body: { type: "SI", shipment_id, ai_assist: opts?.aiAssist ?? false }, ...extra(opts) }),
   send: (shipment_id, body, opts) => callOp("send_shipping_instructions", { path: { shipment_id }, body: { channel: "email", confirm_first_contact: false, ...body }, ...extra(opts) }),
 };

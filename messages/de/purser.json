@@ -28,6 +28,8 @@
       "older": "Älter"
     },
     "untitled": "Neues Gespräch",
+    "showArchived": "Archivierte anzeigen",
+    "archivedHint": "Archivierte Gespräche sind ausgeblendet. Schalten Sie „Archivierte anzeigen“ ein, um sie zu sehen.",
     "messages": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
     "skill": "Skill · {name}",
     "label": "Gespräche",
@@ -595,6 +597,7 @@
       "dismissed": "Verworfen"
     },
     "aiOff": "Die KI ist aus: Die Formulierung der Nachrichten kommt aus Ihren Vorlagen. Optionen, Kosten und Verzögerungen werden auf dieselbe Weise ermittelt.",
+    "aiWorded": "Von der KI formulierte Optionen",
     "booking": "Buchung",
     "buyerLabel": "Käufer",
     "chooseShipment": "Sendung wählen",

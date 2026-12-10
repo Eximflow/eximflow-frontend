@@ -28,6 +28,7 @@ import "@/lib/api/security/mock";
 import "@/lib/api/billing/mock";
 import "@/lib/api/onboarding/mock";
 import "@/lib/api/api-keys/mock"; // SET-19 API keys (#165)
+import "@/lib/api/webhooks/mock"; // SET-20 webhooks (#167)
 import "@/lib/api/purchasing-settings/mock"; // SET-01 purchasing settings (#168)
 import { registerSetupStreamRules } from "./stream";
 

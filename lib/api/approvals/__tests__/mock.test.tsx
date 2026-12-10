@@ -155,7 +155,7 @@ describe("approvals mock: reject, undo, report wrong", () => {
     expect(a).toMatchObject({ status: "rejected", reject_reason: "Wrong container number", reject_reason_code: "wrong_fact" });
     const p = getPolicyRow(POLICY_IDS.remindersForwarders);
     expect(p.level).toBe("always_ask");
-    expect(p.demoted_reason).toBe("wrong_fact");
+    expect(p.demoted_reason).toBe("critical_error");
     await approvalsApi.reject(A.cargoReady, { reason: "Not needed", reason_code: "not_needed" });
     expect(getPolicyRow(POLICY_IDS.remindersSuppliers).level).toBe("ask_if_unsure");
   });

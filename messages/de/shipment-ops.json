@@ -127,6 +127,11 @@
     "send": "An Spediteur senden",
     "askOwner": "Einen Inhaber um Versand bitten",
     "changedSinceSent": "Seit dem Versand geändert: Entwerfen und senden Sie es erneut.",
+    "statusDraft": "Seit dem letzten SI-Dokument bearbeitet: Erstellen Sie es vor dem Versand neu.",
+    "statusDrafted": "Das SI-Dokument entspricht diesen Anweisungen und ist versandbereit.",
+    "reloadTitle": "Diese Anweisungen wurden geändert",
+    "reloadBody": "Jemand hat diese Versandanweisungen geändert, nachdem Sie sie geöffnet haben. Laden Sie neu, um den aktuellen Stand zu sehen, und nehmen Sie Ihre Änderung dann erneut vor.",
+    "reload": "Neu laden",
     "setForwarder": "Spediteur festlegen",
     "pane": "Ansicht",
     "paneForm": "Daten",
@@ -867,5 +872,33 @@
       "cancelled": "Diese Sendung wurde storniert"
     },
     "body": "Buchungen, Container und Dokumente bleiben, wie sie sind, und können hier nicht geändert werden."
+  },
+  "labels": {
+    "action": "Etiketten drucken",
+    "saveFirst": "Speichern Sie zuerst die Packliste",
+    "title": "Packstück-Etiketten drucken",
+    "description": "Ein Etikett pro Packstück oder Palette, als Dokument entworfen, das Sie prüfen und drucken können.",
+    "per": "Ein Etikett pro",
+    "perPackage": "Packstück",
+    "perPallet": "Palette",
+    "pageSize": "Etikettengröße",
+    "sizeA4": "A4-Bogen",
+    "sizeThermal": "Thermo 100 x 150 mm",
+    "perPage": "Etiketten pro A4-Seite",
+    "range": "Packstücke (optional)",
+    "rangeHint": "Zum Beispiel 1-20 oder 1-20,25. Leer lassen für alle.",
+    "preview": "Vorschau",
+    "previewLabel": "Etikettenvorschau",
+    "previewEmpty": "Wählen Sie die Optionen und klicken Sie auf Vorschau.",
+    "submit": "Etiketten entwerfen",
+    "cancel": "Abbrechen",
+    "done": "Etiketten entworfen ({number})",
+    "failedTitle": "Etiketten konnten nicht erstellt werden",
+    "error": {
+      "no_packing_list": "Speichern Sie zuerst die Packliste.",
+      "labels_too_many": "Mehr als 2.000 Etiketten – drucken Sie einen Bereich.",
+      "package_range_invalid": "Der Packstückbereich ist ungültig. Verwenden Sie Nummern aus der Packliste, etwa 1-20 oder 1-20,25."
+    },
+    "noDraftRole": "Ihre Rolle darf keine Dokumente entwerfen, daher sind die Etiketten nur als Vorschau möglich."
   }
 }

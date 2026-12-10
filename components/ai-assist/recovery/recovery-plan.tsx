@@ -10,9 +10,11 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { isApiError, type ApiError } from "@/lib/api/core/errors";
 import { usePermission } from "@/lib/permissions";
 import { useAiEnabled } from "@/lib/api/me";
+import { AiMark } from "@/components/ai";
 import {
   chooseBlocker,
   factsOf,
+  isAiWorded,
   outcomeOf,
   slip,
   useChooseOption,
@@ -298,6 +300,12 @@ export function RecoveryPlan({ shipmentId, exceptionId, compact }: { shipmentId:
           </div>
         )}
         {!ai.loading && !ai.enabled && <p className="m-0 text-[12px] text-ink-4">{t("exceptions.aiOff")}</p>}
+        {isAiWorded(e) && (
+          <p className="m-0 flex items-center gap-1.5 text-[12px] text-ink-4">
+            <AiMark size={12} />
+            {t("exceptions.aiWorded")}
+          </p>
+        )}
         <ul role="radiogroup" aria-label={t("exceptions.options")} className={cn("m-0 grid list-none grid-cols-1 gap-3 p-0", !compact && "md:grid-cols-2")}>
           {options.map((o) => (
             <OptionCard key={o.key} o={o} selected={e.status === "open" && selected === o.key} chosen={e.chosen_option === o.key} disabled={e.status !== "open" || !canWrite} onSelect={() => setPicked(o.key)} />

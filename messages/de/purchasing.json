@@ -131,10 +131,10 @@
     "date_future": "Das Datum darf nicht in der Zukunft liegen.",
     "lots_required": "Wählen Sie mindestens ein Los.",
     "has_dependents": "Andere Datensätze verwenden diesen noch.",
+    "supplier_not_invited": "Dieser Lieferant wurde nicht zur Angebotsabgabe aufgefordert.",
     "exceeds_purchase_order": "Das ist mehr, als noch zu zahlen ist ({left}).",
     "payee_not_supplier": "Der Zahlungsempfänger muss der Lieferant dieser Bestellung sein.",
-    "outgoing_payment_locked": "Eine erfasste Zahlung nimmt nur Notizen und Referenzen an. Stornieren Sie sie und erfassen Sie sie erneut.",
-    "supplier_not_invited": "Dieser Lieferant wurde nicht zur Angebotsabgabe aufgefordert."
+    "outgoing_payment_locked": "Eine erfasste Zahlung nimmt nur Notizen und Referenzen an. Stornieren Sie sie und erfassen Sie sie erneut."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -319,27 +319,27 @@
   },
   "advance": {
     "title": "Anzahlung für {ref}",
-    "editTitle": "{ref} bearbeiten",
     "description": "Bisher erfasst: {paid} von {total} {currency}.",
+    "amount": "Betrag ({currency})",
+    "paidOn": "Zahlungsdatum",
+    "reference": "Bankreferenz",
+    "notes": "Notizen",
+    "record": "Zahlung erfassen",
+    "recorded": "{ref} erfasst",
+    "referencePlaceholder": "UTR / SWIFT-Referenz",
+    "editTitle": "{ref} bearbeiten",
     "hint": "Erfassen Sie eine Zahlung, die Sie von Ihrem eigenen Konto aus geleistet haben oder leisten werden. EximFlow sendet nie Geld.",
     "kind": "Art",
     "kindAdvance": "Anzahlung",
     "kindPayment": "Zahlung",
-    "amount": "Betrag ({currency})",
-    "paidOn": "Zahlungsdatum",
     "method": "Zahlungsart",
     "methodBankTransfer": "Überweisung",
     "methodCheque": "Scheck",
     "methodCard": "Karte",
     "methodCash": "Bar",
     "methodOther": "Sonstige",
-    "reference": "Bankreferenz",
-    "referencePlaceholder": "UTR / SWIFT-Referenz",
-    "notes": "Notizen",
     "saveDraft": "Entwurf speichern",
-    "record": "Zahlung erfassen",
     "saved": "{ref} als Entwurf gespeichert",
-    "recorded": "{ref} erfasst",
     "updated": "{ref} aktualisiert"
   },
   "advances": {
@@ -348,10 +348,10 @@
     "add": "Anzahlung hinzufügen",
     "none": "Keine Anzahlungen oder Zahlungen zu dieser Bestellung.",
     "noun": "Zahlung",
-    "edit": "Bearbeiten",
-    "record": "Erfassen",
     "cancel": "Abbrechen",
-    "cancelReason": "Grund: {reason}"
+    "cancelReason": "Grund: {reason}",
+    "edit": "Bearbeiten",
+    "record": "Erfassen"
   },
   "bills": {
     "title": "Lieferantenrechnungen",

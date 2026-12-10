@@ -12,6 +12,7 @@ import {
   compareOptions,
   exceptionPlannerApi,
   exceptionTone,
+  isAiWorded,
   outcomeOf,
   planOptions,
   recommendedOption,
@@ -105,14 +106,36 @@ describe("planner logic", () => {
 });
 
 describe("planner mock", () => {
-  it("lists open exceptions first across shipments with the shipment and buyer", async () => {
+  it("lists exceptions newest first across shipments with the shipment ref", async () => {
     const page = await exceptionPlannerApi.all();
-    expect(page.items.slice(0, 3).every((x) => x.status === "open")).toBe(true);
-    expect(page.items[0]).toMatchObject({ shipment_ref: "EXP-0421", buyer_country: "AE" });
+    const times = page.items.map((x) => Date.parse(x.created_at));
+    expect(times).toEqual([...times].sort((a, b) => b - a));
+    expect(page.items[0]).toMatchObject({ shipment_ref: "EXP-0421", wording: "ai" });
+    expect((await exceptionPlannerApi.all({ status: "open" })).items.every((x) => x.status === "open")).toBe(true);
     expect((await exceptionPlannerApi.all({ status: "resolved" })).items).toHaveLength(1);
     const first = page.items[0];
     expect(exceptionTone(first)).toBe("block");
     expect(slip(first)).toEqual({ etdDays: 0, etaDays: 0 });
+  });
+
+  it("pages the list and filters by shipment; only wording \"ai\" counts as AI-worded", async () => {
+    const p1 = await exceptionPlannerApi.all({ limit: 2 });
+    expect(p1.items).toHaveLength(2);
+    expect(p1.next_cursor).not.toBeNull();
+    const p2 = await exceptionPlannerApi.all({ limit: 2, cursor: p1.next_cursor });
+    expect(p2.items[0].id).not.toBe(p1.items[0].id);
+    const one = await exceptionPlannerApi.all({ shipmentId: p1.items[0].shipment_id });
+    expect(one.items.every((x) => x.shipment_id === p1.items[0].shipment_id)).toBe(true);
+    const all = (await exceptionPlannerApi.all()).items;
+    expect(all.filter(isAiWorded).length).toBeGreaterThan(0);
+    expect(all.some((x) => x.wording === "template" && !isAiWorded(x))).toBe(true);
+  });
+
+  it("words new and re-planned rows by AI when AI is on", async () => {
+    const s = ship("EXP-0425");
+    const e = await exceptionPlannerApi.plan(s.id, { kind: "eta_slip" });
+    expect(e.wording).toBe("ai");
+    expect((await exceptionPlannerApi.plan(s.id, { kind: "eta_slip" })).wording).toBe("ai");
   });
 
   it("re-planning an open exception of the same kind refreshes it", async () => {
@@ -166,9 +189,13 @@ describe("planner mock", () => {
     const calls: { url: string; init: RequestInit }[] = [];
     vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => (calls.push({ url, init }), new Response("{}", { status: 200 }))));
     await exceptionPlannerApi.choose("s1", "e1", "monitor", etagFor(3));
-    await exceptionPlannerApi.all({ status: "open" });
+    await exceptionPlannerApi.all({ status: "open", shipmentId: "s1", limit: 5 });
     expect(calls[0].url).toMatch(/\/shipments\/s1\/exceptions\/e1\/choose$/);
     expect((calls[0].init.headers as Record<string, string>)["If-Match"]).toBe('W/"3"');
-    expect(calls[1].url).toMatch(/\/api\/v1\/exceptions\?status=open$/);
+    expect(calls[1].url).toMatch(/\/api\/v1\/exceptions\?/);
+    const q = new URL(calls[1].url, "http://x").searchParams;
+    expect(q.get("status")).toBe("open");
+    expect(q.get("shipment_id")).toBe("s1");
+    expect(q.get("limit")).toBe("5");
   });
 });

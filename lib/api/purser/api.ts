@@ -1,17 +1,16 @@
 /**
- * Purser data access. Everything except archive/restore is in the contract and goes through `callOp`
- * (mock mode runs `registerPurserMocks`). Answers stream on `/stream`; `ask` resolves with the stored answer.
+ * Purser data access. Everything is in the contract and goes through `callOp` (mock mode runs
+ * `registerPurserMocks`). Archive and restore work with Purser switched off (tidying is not an AI action). Answers stream on `/stream`; `ask` resolves with the stored answer.
  */
-import { request } from "@/lib/api/core/http";
 import { callOp } from "@/lib/api/core/ops";
 import { byMode } from "@/lib/api/ai-admin/adapter";
-import { conversationArchiveMock, registerPurserMocks } from "./mock";
+import { registerPurserMocks } from "./mock";
 import type { ConversationCreate, ConversationDetail, ConversationPage, ConversationRead, PurserMessagePage, PurserMessageRead } from "./types";
 
 registerPurserMocks();
 
 export interface PurserApi {
-  conversations(query?: { cursor?: string | null; limit?: number }): Promise<ConversationPage>;
+  conversations(query?: { cursor?: string | null; limit?: number; include_archived?: boolean }): Promise<ConversationPage>;
   conversation(conversationId: string): Promise<ConversationDetail>;
   messages(conversationId: string, query?: { cursor?: string | null; limit?: number }): Promise<PurserMessagePage>;
   create(body: ConversationCreate, idempotencyKey?: string): Promise<ConversationRead>;
@@ -22,7 +21,8 @@ export interface PurserApi {
 }
 
 const contract = {
-  conversations: (query: { cursor?: string | null; limit?: number } = {}) => callOp("list_conversations", { query: { cursor: query.cursor ?? undefined, limit: query.limit } }),
+  conversations: (query: { cursor?: string | null; limit?: number; include_archived?: boolean } = {}) =>
+    callOp("list_conversations", { query: { cursor: query.cursor ?? undefined, limit: query.limit, include_archived: query.include_archived } }),
   conversation: (conversation_id: string) => callOp("get_conversation", { path: { conversation_id } }),
   messages: (conversation_id: string, query: { cursor?: string | null; limit?: number } = {}) =>
     callOp("list_messages", { path: { conversation_id }, query: { cursor: query.cursor ?? undefined, limit: query.limit } }),
@@ -31,18 +31,14 @@ const contract = {
     callOp("ask", { path: { conversation_id }, body: { content }, signal: opts.signal, idempotencyKey: opts.idempotencyKey }),
 };
 
-export const httpPurser: PurserApi = {
-  ...contract,
-  // MOCK: POST /purser/conversations/{conversation_id}/archive not in openapi.json
-  archive: (id) => request<ConversationRead>(`/purser/conversations/${encodeURIComponent(id)}/archive`, { method: "POST" }),
-  // MOCK: POST /purser/conversations/{conversation_id}/restore not in openapi.json
-  restore: (id) => request<ConversationRead>(`/purser/conversations/${encodeURIComponent(id)}/restore`, { method: "POST" }),
+/** Archive and restore are idempotent on the backend: repeating either returns the conversation unchanged. */
+const archiveOps = {
+  archive: (conversation_id: string) => callOp("archive_conversation", { path: { conversation_id } }),
+  restore: (conversation_id: string) => callOp("restore_conversation", { path: { conversation_id } }),
 };
 
-export const mockPurser: PurserApi = {
-  ...contract,
-  archive: (id) => conversationArchiveMock.archive(id),
-  restore: (id) => conversationArchiveMock.restore(id),
-};
+export const httpPurser: PurserApi = { ...contract, ...archiveOps };
+
+export const mockPurser: PurserApi = { ...contract, ...archiveOps };
 
 export const purserApi: PurserApi = byMode({ http: httpPurser, mock: mockPurser });

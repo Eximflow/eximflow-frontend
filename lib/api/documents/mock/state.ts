@@ -85,6 +85,8 @@ import type {
 } from "../types";
 import { BUILTIN_TEMPLATES, builtinSource, composeContext, documentHtml, sampleContext, templateView as templateViewOf } from "./compose";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
+import { findShipmentContext, listShipmentContexts } from "@/lib/api/shipment-ops/context";
+import { opsOf } from "@/lib/api/shipment-ops/state";
 import { generatedPages, receivedPages, slotBox } from "./pages";
 import { buildSeed, DAY_MS, extractionFor, fullWording, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
 import { CANONICAL_FIELDS, CHECK_RULES, DOCUMENT_TYPES, EXPECTED_FIELDS, fieldMeta, lcValues, masterValues, PARTIES, printedValues, PURCHASE_ORDERS, QUOTATIONS, receivedBaseValues, SALES_ORDERS, SHIPMENTS, shipmentSpec, type ShipmentSpec, typeName } from "./world";
@@ -819,6 +821,43 @@ interface Subject {
   kind: "shipment" | "sales_order" | "quotation" | "purchase_order";
 }
 
+/** A shipment by its documents id, its ref, or the id shipment-ops uses for the same shipment. */
+function specFor(idOrRef: string): ShipmentSpec | undefined {
+  return shipmentSpec(idOrRef) ?? (findShipmentContext(idOrRef) ? shipmentSpec(findShipmentContext(idOrRef)!.ref) : undefined);
+}
+
+/** The package numbers on a packing list and its pallet count, for LABELS (`generate_document` options). */
+function labelsPlan(req: GenerateRequest, subj: Subject): { count: number; perPage: number } {
+  const o = req.options;
+  const ctx = listShipmentContexts().find((c) => c.ref === subj.spec.ref);
+  const rows = ctx ? (opsOf(ctx.id).packing?.rows ?? []) : [];
+  if (!rows.length) throw mockError(409, "Save the packing list first.", { code: "no_packing_list" });
+  const numbers = new Set<number>();
+  for (const r of rows) for (let n = r.package_from; n <= r.package_to; n++) numbers.add(n);
+  const spec = (o?.package_range ?? "").trim();
+  let picked = numbers;
+  if (spec) {
+    const bad = () => mockError(422, "The package range isn't valid.", { code: "package_range_invalid" });
+    if (spec.length > 200) throw bad();
+    picked = new Set();
+    for (const part of spec.split(",")) {
+      const m = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(part);
+      if (!m) throw bad();
+      const from = Number(m[1]);
+      const to = m[2] ? Number(m[2]) : from;
+      if (to < from) throw bad();
+      for (let n = from; n <= to; n++) {
+        if (!numbers.has(n)) throw bad();
+        picked.add(n);
+      }
+    }
+  }
+  const pallets = new Set(rows.filter((r) => r.pallet_no).map((r) => r.pallet_no));
+  const count = o?.per === "pallet" ? Math.max(pallets.size, 1) : picked.size;
+  if (count > 2000) throw mockError(422, "More than 2,000 labels.", { code: "labels_too_many" });
+  return { count, perPage: o?.page_size === "100x150mm" ? 1 : (o?.labels_per_page ?? 4) };
+}
+
 function resolveSubject(req: GenerateRequest): Subject {
   const given = (["shipment_id", "sales_order_id", "quotation_id", "purchase_order_id"] as const).filter((k) => req[k]);
   if (!given.length) throw mockError(422, "Choose the shipment or the sales order this document is for.", { code: "subject_required" });
@@ -827,7 +866,7 @@ function resolveSubject(req: GenerateRequest): Subject {
   const kind = given[0].replace("_id", "") as Subject["kind"];
   if (kind !== want) throw mockError(422, `A ${typeName(req.type).toLowerCase()} is drafted from its ${want.replace("_", " ")}.`, { code: "wrong_subject" });
   if (kind === "shipment") {
-    const spec = shipmentSpec(req.shipment_id!);
+    const spec = specFor(req.shipment_id!);
     if (!spec) throw mockError(404, "Shipment not found.", undefined, "Not found");
     return { spec, kind, shipment_id: spec.id, sales_order_id: spec.direction === "export" ? spec.sales_order_id : null, quotation_id: null, purchase_order_id: null };
   }
@@ -881,7 +920,7 @@ function nextNumber(type: ComposeDocType, subj: Subject): string {
   }
   if (type === "SUPPLIER_PO") return PURCHASE_ORDERS.find((o) => o.id === subj.purchase_order_id)!.ref;
   state.seq += 1;
-  const series: Partial<Record<ComposeDocType, string>> = { CI: "INV", PL: "PL", SI: "SI", VGM: "VGM", COO: "COO", DGD: "DGD", INS: "INS", LC_COVER: "CVR", DRAFT: "BOE" };
+  const series: Partial<Record<ComposeDocType, string>> = { LABELS: "LBL", CI: "INV", PL: "PL", SI: "SI", VGM: "VGM", COO: "COO", DGD: "DGD", INS: "INS", LC_COVER: "CVR", DRAFT: "BOE" };
   return `${series[type] ?? type}/${new Date().getFullYear()}/${String(state.seq).padStart(4, "0")}`;
 }
 
@@ -894,6 +933,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
   if (req.type === "SUPPLIER_PO" && !(permissions().includes("finance:read") || permissions().includes("trade:write"))) throw mockError(403, "Your role can't see what we pay suppliers.", { code: "costs_hidden" });
   return once(idempotencyKey, () => {
     const subj = resolveSubject(req);
+    const labels = req.type === "LABELS" ? labelsPlan(req, subj) : null;
     const tpl = chooseTemplate(req, subj);
     const existing = currentGenFor(req.type, subj);
     const existingDoc = existing ? docOf(existing.gen.document_id) : undefined;
@@ -938,7 +978,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
       issuer_name: subj.spec.seller.name,
       issuer_party_id: partyId(subj.spec.seller.key),
       has_text_layer: true,
-      page_count: 1 + Math.floor(subj.spec.lines.length / 3),
+      page_count: labels ? Math.max(1, Math.ceil(labels.count / labels.perPage)) : 1 + Math.floor(subj.spec.lines.length / 3),
       render_status: "ready",
       rendered_at: created,
       render_error: null,
@@ -1001,6 +1041,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
 
 export function preview(req: GenerateRequest): string {
   const subj = resolveSubject(req);
+  if (req.type === "LABELS") labelsPlan(req, subj);
   const tpl = chooseTemplate(req, subj);
   const existing = currentGenFor(req.type, subj);
   const ctx = composeContext(subj.spec, req.type, existing?.gen.doc_number ?? "—", req.doc_date ?? now().slice(0, 10));
@@ -1584,7 +1625,8 @@ function checkSource(type: ComposeDocType, source: string, letterhead: readonly 
   const lh = validateLetterhead(letterhead);
   if (lh) throw mockError(422, lh === "too_many" ? "Use at most 6 letterhead lines." : "Letterhead lines must be at most 120 characters, with no blank lines in between.", { field: "letterhead_lines" });
   const sample = sampleContext(type, SHIPMENTS[0]);
-  const res = validateTemplate(type, source, { ...templateViewOf(sample), letterhead_lines: letterhead });
+  const view = templateViewOf(sample);
+  const res = validateTemplate(type, source, { ...view, letterhead: { ...view.letterhead, lines: [...letterhead] } });
   if (!res.ok) {
     const e = res.error!;
     if (e.code === "template_disagrees") throw mockError(422, `The template doesn't print these values exactly as in your records: ${e.fields.join(", ")}.`, { kind: "agreement", fields: e.fields });
