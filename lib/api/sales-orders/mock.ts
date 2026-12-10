@@ -180,7 +180,10 @@ function creditHold(so: SalesOrder): SalesOrder["credit_hold"] {
   const x = creditExposure(so.customer_id);
   const limit = x.limits.find((l) => l.id === x.binding_limit_id)?.base_amount;
   if (!limit || !so.total_amount || so.currency !== x.base_currency) return null;
-  const after = dec(x.total).add(so.total_amount);
+  // The exposure already counts this order once it is open (proforma issued), so don't add it a second time.
+  const own = SALES_ORDER_OPEN.has(so.status) && so.status !== "draft" ? dec(so.total_amount) : Dec.ZERO;
+  const exposure = dec(x.total).sub(own);
+  const after = exposure.add(so.total_amount);
   if (!after.gt(limit)) return null;
   return {
     amounts_visible: true,
@@ -188,7 +191,7 @@ function creditHold(so: SalesOrder): SalesOrder["credit_hold"] {
     decided_at: null,
     decided_by: null,
     decision_note: null,
-    exposure_amount: x.total,
+    exposure_amount: exposure.toFixed(digitsOf(x.base_currency)),
     id: `hold-${so.id}`,
     limit_amount: limit,
     limit_id: x.binding_limit_id,
