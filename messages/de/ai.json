@@ -510,8 +510,6 @@
   "runs": {
     "title": "KI-Läufe",
     "detail": "Lauf",
-    "steps": "Schritte",
-    "tools": "Verwendete Werkzeuge",
     "calls": "Modellaufrufe",
     "cost": "Kosten",
     "timing": "Dauer",
@@ -520,7 +518,6 @@
       "waiting": "Wartet auf Sie",
       "approved": "Freigegeben",
       "edited": "Bearbeitet und freigegeben",
-      "done_for_you": "Für Sie erledigt",
       "rejected": "Abgelehnt",
       "undone": "Rückgängig gemacht",
       "expired": "Abgelaufen",
@@ -536,15 +533,6 @@
       "needs_review": "Prüfung nötig",
       "deferred": "Zurückgestellt",
       "failed": "Fehlgeschlagen"
-    },
-    "stepKinds": {
-      "read": "Gelesen",
-      "check": "Geprüft",
-      "decide": "Entschieden",
-      "tool": "Nachgeschlagen",
-      "propose": "Vorgeschlagen",
-      "write": "Geschrieben",
-      "wait": "Gewartet"
     },
     "activity": "KI-Aktivität",
     "activityEmpty": "Zu diesem Datensatz gibt es noch keine KI-Aktivität.",
@@ -604,16 +592,12 @@
     "attempts": "{count, plural, one {# Versuch} other {# Versuche}}",
     "tokens": "Token",
     "cached": "{pct} % aus dem Cache",
-    "confidence": "Sicherheit",
     "tiers": {
       "decide": "Kleines Modell",
       "fast": "Schnelles Modell",
       "frontier": "Großes Modell"
     },
-    "output": "Was erzeugt wurde",
     "stepTiming": "Dauerte {time}",
-    "noTools": "Keine Werkzeuge verwendet.",
-    "noEvidence": "Keine Belege erfasst.",
     "noCalls": "Keine Modellaufrufe: Regeln haben entschieden.",
     "purpose": "Zweck",
     "purposes": {
@@ -631,9 +615,13 @@
       "invalid": "Ungültige Ausgabe"
     },
     "latency": "Dauer",
-    "workflow": "Ablauf",
-    "traceId": "Trace-ID",
-    "noPrompts": "Prompts und rohe Modellausgaben werden nie angezeigt."
+    "noPrompts": "Prompts und rohe Modellausgaben werden nie angezeigt.",
+    "task": "Aufgabe",
+    "links": {
+      "title": "Verknüpft",
+      "document": "Dokument {n}",
+      "audit": "{count, plural, one {# Protokolleintrag} other {# Protokolleinträge}}"
+    }
   },
   "accuracy": {
     "title": "Genauigkeit",

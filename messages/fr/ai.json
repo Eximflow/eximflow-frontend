@@ -510,8 +510,6 @@
   "runs": {
     "title": "Exécutions de l’IA",
     "detail": "Exécution",
-    "steps": "Étapes",
-    "tools": "Outils utilisés",
     "calls": "Appels au modèle",
     "cost": "Coût",
     "timing": "Durée",
@@ -520,7 +518,6 @@
       "waiting": "En attente de vous",
       "approved": "Approuvé",
       "edited": "Modifié et approuvé",
-      "done_for_you": "Fait pour vous",
       "rejected": "Rejeté",
       "undone": "Annulé",
       "expired": "Expiré",
@@ -536,15 +533,6 @@
       "needs_review": "À examiner",
       "deferred": "Reportée",
       "failed": "Échec"
-    },
-    "stepKinds": {
-      "read": "A lu",
-      "check": "A vérifié",
-      "decide": "A décidé",
-      "tool": "A consulté",
-      "propose": "A proposé",
-      "write": "A écrit",
-      "wait": "A attendu"
     },
     "activity": "Activité de l’IA",
     "activityEmpty": "Aucune activité de l’IA sur cet enregistrement pour l’instant.",
@@ -604,16 +592,12 @@
     "attempts": "{count, plural, one {# tentative} other {# tentatives}}",
     "tokens": "Jetons",
     "cached": "{pct} % depuis le cache",
-    "confidence": "Confiance",
     "tiers": {
       "decide": "Petit modèle",
       "fast": "Modèle rapide",
       "frontier": "Grand modèle"
     },
-    "output": "Ce qui a été produit",
     "stepTiming": "A pris {time}",
-    "noTools": "Aucun outil utilisé.",
-    "noEvidence": "Aucune preuve enregistrée.",
     "noCalls": "Aucun appel au modèle : les règles ont décidé.",
     "purpose": "Objet",
     "purposes": {
@@ -631,9 +615,13 @@
       "invalid": "Sortie invalide"
     },
     "latency": "Durée",
-    "workflow": "Workflow",
-    "traceId": "Identifiant de trace",
-    "noPrompts": "Les prompts et les sorties brutes du modèle ne sont jamais affichés."
+    "noPrompts": "Les prompts et les sorties brutes du modèle ne sont jamais affichés.",
+    "task": "Tâche",
+    "links": {
+      "title": "Lié",
+      "document": "Document {n}",
+      "audit": "{count, plural, one {# entrée d’audit} other {# entrées d’audit}}"
+    }
   },
   "accuracy": {
     "title": "Précision",
