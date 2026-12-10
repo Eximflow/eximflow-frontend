@@ -89,7 +89,7 @@ test.describe("DOC-11 courier dispatch", () => {
     await dialog.getByLabel("Waybill number").fill("1234567891");
     await expect(dialog.getByText("The check digit is right.")).toBeVisible();
     await dialog.getByRole("combobox", { name: "Recipient" }).fill("Nordbank");
-    await dialog.getByRole("button", { name: "Use “Nordbank”" }).click();
+    await page.getByRole("option", { name: /Nordbank/ }).first().click();
     await dialog.getByRole("button", { name: "Record dispatch" }).click();
     await expect(dialog.getByText("Add at least one document or line to the dispatch.")).toBeVisible();
   });
