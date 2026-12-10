@@ -234,13 +234,14 @@ test("AC4 · the consistency view lists the mismatches the seed creates for EXP-
   await expect(page.getByRole("heading", { level: 1, name: `Compare documents · ${MISMATCH_REF}` })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText("differ").first()).toBeVisible();
   const matrix = page.getByRole("table", { name: "Fields across the shipment's documents" });
+  const rowOf = (label: string) => matrix.locator('th[scope="row"]').filter({ has: page.getByText(label, { exact: true }) });
   for (const row of mismatches.filter((r) => ["goods.hs_code", "consignee.text"].includes(r.field_key))) {
-    const header = matrix.getByRole("rowheader", { name: new RegExp(`^${row.label}`) });
+    const header = rowOf(row.label);
     await expect(header).toBeVisible();
     await expect(header).toContainText("Differs");
   }
   const hs = mismatches.find((r) => r.field_key === "goods.hs_code")!;
-  await matrix.getByRole("rowheader", { name: new RegExp(`^${hs.label}`) }).getByRole("button").click();
+  await rowOf(hs.label).getByRole("button").click();
   await expect(page.getByRole("region", { name: `${hs.label} across the documents` })).toBeVisible();
 });
 
