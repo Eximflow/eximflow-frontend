@@ -723,7 +723,7 @@
   "customs": {
     "openJob": "Zollauftrag öffnen",
     "newDeclaration": "Neue Anmeldung",
-    "none": "Noch keine {declaration}",
+    "none": "{declaration}: noch nicht vorhanden",
     "noneBody": "Der Zollbeauftragte reicht sie ein, sobald die Dokumente für den Zoll bereit sind.",
     "notFiled": "Noch nicht eingereicht",
     "regulatory": "Regulierung: {state}",

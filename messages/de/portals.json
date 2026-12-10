@@ -305,7 +305,7 @@
     },
     "milestone": {
       "title": "Meilenstein für {ref} aktualisieren",
-      "body": "Teilen Sie dem Absender mit, was wann passiert ist. Die Sendungsverfolgung des Käufers wird ebenfalls aktualisiert.",
+      "body": "Teilen Sie dem Ablader mit, was wann passiert ist. Die Sendungsverfolgung des Käufers wird ebenfalls aktualisiert.",
       "which": "Meilenstein",
       "next": "Nächster",
       "corrections": "Bereits erfasst (korrigieren)",

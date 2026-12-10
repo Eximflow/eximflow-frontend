@@ -179,7 +179,7 @@
     "lc": {
       "lc": "Akkreditiv",
       "buyer": "Antragsteller",
-      "bank": "Akkreditierende Bank",
+      "bank": "Eröffnende Bank",
       "amount": "Betrag",
       "utilised": "Ausgenutzt",
       "balance": "Restbetrag",
@@ -375,7 +375,7 @@
     },
     "lc": {
       "buyer": "Antragsteller",
-      "bank": "Akkreditierende Bank",
+      "bank": "Eröffnende Bank",
       "currency": "Währung",
       "status": "Status",
       "expiry_month": "Ablaufmonat"

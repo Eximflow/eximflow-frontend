@@ -5,6 +5,11 @@
  * heading render in German.
  */
 import { cleanup, render, screen } from "@testing-library/react";
+import { Providers } from "@/components/ui/__tests__/helpers";
+import { PrintPreviewScreen } from "@/components/print/print-preview-screen";
+import { ShipmentRecord } from "@/components/shipments/record/shipment-record";
+import { mockShipmentsApi } from "@/lib/api/shipments";
+import { shipmentId } from "@/lib/api/shipments/mock/ids";
 import { createElement, type ComponentType, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import deAi from "@/messages/de/ai.json";
@@ -140,26 +145,23 @@ describe("AC1 every de part C key renders German through useT", () => {
   }
 });
 
-function Heading({ ns, k }: { ns: ShipNs; k: string }) {
-  const t = useT(ns) as unknown as (key: string) => string;
-  return createElement("h1", null, t(k));
-}
-
-describe("AC3 the shipment header and the commercial invoice print kind render in German", () => {
-  it("shipment record noun, commercial invoice print kind, and the invoice's document heading", () => {
-    render(
-      createElement(
-        Provide,
-        { locale: "de", messages: deMessages },
-        createElement(
-          "div",
-          null,
-          createElement(Heading, { ns: "shipments", k: "record.noun" }),
-          createElement(Heading, { ns: "print", k: "kinds.commercial-invoice" }),
-        ),
-      ),
+describe("AC3 the shipment header and the commercial invoice preview render German", () => {
+  it("renders the real shipment record header and the commercial invoice preview with de messages", async () => {
+    const detail = await mockShipmentsApi.get(shipmentId(2));
+    const { container } = render(
+      <Providers>
+        <Provide locale="de" messages={deMessages}>
+          <ShipmentRecord routeKey={detail.ref}>
+            <div />
+          </ShipmentRecord>
+          <PrintPreviewScreen kind="commercial-invoice" id="ci-in-sa-0047" lang="de" />
+        </Provide>
+      </Providers>,
     );
-    expect(screen.getByRole("heading", { level: 1, name: "Sendung" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 1, name: "Handelsrechnung" })).toBeTruthy();
+    expect(await screen.findByTestId("print-stack")).toHaveAttribute("data-lang", "de");
+    expect(screen.getByTestId("print-stack").querySelector("article h1")).toHaveTextContent("Handelsrechnung");
+    expect(container.textContent).toContain("Meldeadresse");
+    expect(container.textContent).toContain("Sendung");
+    expect(container.textContent).not.toMatch(/\b(record|kinds|print|ui|shipments)\.[a-zA-Z]+\.[a-zA-Z]+/);
   });
 });

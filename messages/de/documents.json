@@ -211,7 +211,7 @@
       "linePrice": "Position {n} · Einzelpreis",
       "lineAmount": "Position {n} · Betrag",
       "lcNumber": "Akkreditivnummer",
-      "lcBank": "Akkreditierende Bank",
+      "lcBank": "Eröffnende Bank",
       "lcGoods": "Warenbeschreibung im Akkreditiv (45A)",
       "lcLatest": "Spätestes Verschiffungsdatum",
       "bankName": "Bank",

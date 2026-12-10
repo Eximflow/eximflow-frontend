@@ -319,7 +319,7 @@
       "intro": "Wir, {company}, Begünstigte des Akkreditivs {lc}, bescheinigen Folgendes:",
       "applicant": "Antragsteller",
       "lcDate": "Ausstellungsdatum",
-      "issuingBank": "Akkreditierende Bank",
+      "issuingBank": "Eröffnende Bank",
       "docs-sent": "Ein Satz nicht übertragbarer Versanddokumente wurde innerhalb von {days} Tagen nach Verschiffung per Kurier an {applicant} gesandt.",
       "origin": "Die Waren haben Ursprung in {country}.",
       "packing": "Die Waren sind in neuer, exporttauglicher Verpackung für den Seetransport verpackt.",
