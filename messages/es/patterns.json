@@ -472,7 +472,8 @@
     "removeBody": "Solo se quita de este registro. El documento sigue en Documentos y en otros registros.",
     "removeConfirm": "Quitar archivo",
     "removed": "Archivo quitado de este registro",
-    "downloadUnavailable": "Este archivo de demostración no tiene contenido para descargar."
+    "downloadUnavailable": "Este archivo de demostración no tiene contenido para descargar.",
+    "openFile": "Abrir archivo"
   },
   "comments": {
     "mention": "Personas que mencionar",
