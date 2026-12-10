@@ -133,7 +133,8 @@
     "has_dependents": "Andere Datensätze verwenden diesen noch.",
     "exceeds_purchase_order": "Das ist mehr, als noch zu zahlen ist ({left}).",
     "payee_not_supplier": "Der Zahlungsempfänger muss der Lieferant dieser Bestellung sein.",
-    "outgoing_payment_locked": "Eine erfasste Zahlung nimmt nur Notizen und Referenzen an. Stornieren Sie sie und erfassen Sie sie erneut."
+    "outgoing_payment_locked": "Eine erfasste Zahlung nimmt nur Notizen und Referenzen an. Stornieren Sie sie und erfassen Sie sie erneut.",
+    "supplier_not_invited": "Dieser Lieferant wurde nicht zur Angebotsabgabe aufgefordert."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -643,7 +644,8 @@
       "sent": "Gesendet",
       "quoted": "Angebote eingegangen",
       "awarded": "Vergeben",
-      "closed": "Abgeschlossen"
+      "closed": "Abgeschlossen",
+      "cancelled": "Storniert"
     },
     "emptyTitle": "Noch keine Anfragen",
     "emptyBody": "Bitten Sie mehrere Lieferanten um einen Preis, vergleichen Sie ihre Angebote und vergeben Sie einen Auftrag.",
@@ -670,6 +672,37 @@
     "productRequired": "Wählen Sie das Produkt",
     "quantityRequired": "Geben Sie die Menge ein",
     "suppliersRequired": "Wählen Sie mindestens einen Lieferanten",
-    "send": "{count, plural, =0 {Anfrage senden} one {An # Lieferanten senden} other {An # Lieferanten senden}}"
+    "send": "{count, plural, =0 {Anfrage senden} one {An # Lieferanten senden} other {An # Lieferanten senden}}",
+    "createdDraft": "{ref} als Entwurf gespeichert",
+    "saveDraft": "Entwurf speichern",
+    "sendNow": "Jetzt senden",
+    "sendNowHint": "Die Nachricht an jeden Lieferanten geht zuerst zur Freigabe; nichts wird versendet, bevor sie freigegeben ist.",
+    "sendAction": "Zur Freigabe senden",
+    "sentForApproval": "Zur Freigabe gesendet: {count, plural, one {# Nachricht} other {# Nachrichten}}",
+    "openApprovals": "Offene Freigaben",
+    "readOnly": "Sie können Anfragen einsehen, aber nicht ändern.",
+    "close": "Anfrage schließen",
+    "cancel": "Anfrage stornieren",
+    "closeTitle": "{ref} schließen",
+    "cancelTitle": "{ref} stornieren",
+    "reason": "Grund",
+    "reasonRequired": "Geben Sie einen Grund an",
+    "statusReason": "Grund: {reason}",
+    "awardTitle": "Vergeben an {supplier}",
+    "alsoCreatePo": "Außerdem eine Bestellung als Entwurf anlegen",
+    "alsoCreatePoHint": "Aus dem besten Angebot vorausgefüllt; Sie prüfen sie, bevor sie an den Lieferanten geht.",
+    "poCreated": "Bestellung {ref} als Entwurf angelegt",
+    "poCreatedNoRef": "Bestellung als Entwurf angelegt",
+    "openPo": "Bestellung öffnen",
+    "conflict": "Diese Anfrage wurde inzwischen geändert. Sie wurde aktualisiert; versuchen Sie es erneut.",
+    "errors": {
+      "not_editable": "Diese Anfrage kann in ihrem aktuellen Status nicht geändert werden. Sie wurde aktualisiert.",
+      "rfq_not_draft": "Nur eine Entwurfsanfrage kann bearbeitet oder gesendet werden. Sie wurde aktualisiert.",
+      "supplier_no_contact": "Bei {name} fehlt ein Kontakt mit E-Mail-Adresse, daher können wir kein Angebot anfragen.",
+      "rfq_not_sent": "Senden Sie die Anfrage, bevor Sie Angebote erfassen.",
+      "invalid_transition": "Eine Anfrage mit dem Status {status} kann nicht auf {to} gesetzt werden.",
+      "quote_not_found": "Dieses Angebot finden wir zu dieser Anfrage nicht.",
+      "reason_required": "Geben Sie einen Grund für die Stornierung dieser Anfrage an."
+    }
   }
 }
