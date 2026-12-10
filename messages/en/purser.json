@@ -595,6 +595,7 @@
       "dismissed": "Dismissed"
     },
     "aiOff": "AI is off: message wording comes from your templates. The options, costs and delays are worked out the same way.",
+    "aiWorded": "Options worded by AI",
     "booking": "Booking",
     "buyerLabel": "Buyer",
     "chooseShipment": "Choose a shipment",
