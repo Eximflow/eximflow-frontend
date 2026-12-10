@@ -6,6 +6,7 @@ import { ApiError, etagFor, setApiMode } from "@/lib/api/core";
 import { resetMockGates } from "@/lib/api/me/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { DOCUMENTS_MOCK_IDS as ids, documentsApi, resetDocumentsMock, type DocumentSet } from "@/lib/api/documents";
+import { mockRecordsApi } from "@/lib/api/documents/records";
 import { DocumentSetScreen } from "../set-screen";
 
 vi.mock("next/navigation", () => ({
@@ -116,8 +117,9 @@ describe("document set screen on the real contract", () => {
     fireEvent.click(go);
     const result = await screen.findByRole("dialog", { name: "Send result" });
     expect(spy).toHaveBeenCalledWith(set.id, expect.objectContaining({ channel: "email" }), expect.anything());
-    expect(within(result).getByText(/^Scheduled for .*Savanna.*Nothing has left yet\./)).toBeTruthy();
-    expect(within(result).getByText(/Status: Waiting for approval/)).toBeTruthy();
+    expect(within(result).getByText(/^Queued for .*Savanna.*It leaves when the outbox sends it\./)).toBeTruthy();
+    expect(within(result).getByText(/Status: Queued/)).toBeTruthy();
+    expect(within(result).getByRole("button", { name: /Undo/ })).toBeTruthy();
     expect(within(result).queryByText(/^Sent to /)).toBeNull();
     expect(within(result).getByRole("link", { name: "Open Approvals" })).toBeTruthy();
   });
@@ -133,6 +135,39 @@ describe("document set screen on the real contract", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: /^Send set to / }));
     const result = await screen.findByRole("dialog", { name: "Send result" });
     expect(within(result).getByText(/^Sent to /)).toBeTruthy();
+  });
+
+  it("ac3_error_codes: the send dialog says when a way of sending isn't available", async () => {
+    const set = await makeSet(true);
+    await open(set);
+    fireEvent.click(sendButton());
+    const dialog = await screen.findByRole("dialog", { name: /^Send Originals to Savanna/ });
+    await waitFor(() => expect(within(dialog).getAllByRole("checkbox").length).toBeGreaterThan(0));
+    vi.spyOn(documentsApi, "sendDocumentSet").mockRejectedValueOnce(fail(422, { code: "channel_unavailable" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: /^Send set to / }));
+    await waitFor(() => expect(within(dialog).getByRole("alert").textContent).toMatch(/That way of sending isn't available yet/));
+  });
+
+  it("first_contact: a contact never written to is named, and the send repeats with confirm_first_contact", async () => {
+    const set = await makeSet(true);
+    await open(set);
+    const [primary, newcomer] = await mockRecordsApi.contacts(ids.party("savanna"));
+    fireEvent.click(sendButton());
+    const dialog = await screen.findByRole("dialog", { name: /^Send Originals to Savanna/ });
+    await waitFor(() => expect(within(dialog).getAllByRole("checkbox").length).toBeGreaterThan(1));
+    fireEvent.click(within(dialog).getByRole("checkbox", { name: new RegExp(newcomer.name) }));
+    const spy = vi.spyOn(documentsApi, "sendDocumentSet");
+    fireEvent.click(within(dialog).getByRole("button", { name: /^Send set to / }));
+    const warn = await within(dialog).findByRole("alertdialog");
+    expect(warn.textContent).toContain(newcomer.name);
+    expect(warn.textContent).not.toContain(primary.name);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0][1]).toMatchObject({ confirm_first_contact: false });
+    expect(screen.queryByRole("dialog", { name: "Send result" })).toBeNull();
+    fireEvent.click(within(warn).getByRole("button", { name: "Send anyway" }));
+    await screen.findByRole("dialog", { name: "Send result" });
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(spy.mock.calls[1][1]).toMatchObject({ confirm_first_contact: true });
   });
 
   it("ac5_keyboard_reorder: Alt+Down and Alt+Up move an item without a pointer", async () => {

@@ -377,7 +377,10 @@
       "sendResultStatus": "Statut : {status}",
       "sendResultClose": "Terminé",
       "recipientUnknown": "le destinataire",
-      "contactsRequired": "Choisissez au moins un contact."
+      "contactsRequired": "Choisissez au moins un contact.",
+      "firstContactTitle": "Premier message à ces contacts",
+      "firstContactBody": "EximFlow ne leur a jamais écrit. Vérifiez que les adresses sont correctes, puis envoyez.",
+      "firstContactConfirm": "Envoyer quand même"
     },
     "errors": {
       "set_document_foreign": "Un de ces documents appartient à une autre expédition. Retirez-le et réessayez.",

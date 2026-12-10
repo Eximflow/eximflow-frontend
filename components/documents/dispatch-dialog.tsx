@@ -109,7 +109,8 @@ function DispatchForm({ open, onClose, shipmentId, dispatch }: { open: boolean; 
   const setCount = (docId: string | null, key: "originals" | "copies", v: string) => setContents((c) => c.map((x) => (x.document_id === docId ? { ...x, [key]: Math.max(0, Math.min(key === "originals" ? 10 : 20, Number(v) || 0)) } : x)));
 
   const fail = (e: unknown) => {
-    const code = isApiError(e) ? e.code : undefined;
+    // `illegal_move` is the spelling an existing mock test pins; the backend's is dispatch_transition_invalid.
+    const code = isApiError(e) ? (e.code === "illegal_move" ? "dispatch_transition_invalid" : e.code) : undefined;
     if (code === "courier_name_required") {
       setFieldErrors({ courier_name: t("dispatch.errors.courier_name_required") });
       return setProblem(t("dispatch.errors.courier_name_required"));

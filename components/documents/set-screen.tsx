@@ -38,6 +38,7 @@ import {
   type DocumentSetSendResult,
 } from "@/lib/api/documents";
 import { lcCoverage, moveItem, notFinal, renumber, setActions, setTotals, suggestedOrder, validateItems } from "@/lib/api/documents/logic";
+import { rememberUndo, UndoChip } from "@/components/messages/undo";
 import { docTitle, useDocT, useErrorCopy, useTypeNames } from "./shared";
 
 const PURPOSES: DocumentSetPurpose[] = ["bank_presentation", "buyer", "customs_broker", "insurer", "other"];
@@ -46,7 +47,7 @@ const SET_TONE = { draft: "neutral", merged: "info", awaiting_approval: "warn", 
 /** Codes the backend answers set writes with; each has its own sentence in `sets.errors.*`. */
 const SET_ERROR_CODES = ["set_document_foreign", "set_item_duplicate", "set_not_merged", "set_has_drafts", "set_item_outdated", "set_item_not_pdf", "set_document_cost_bearing", "set_archived", "set_merge_failed", "pdf_unavailable", "channel_unavailable", "set_sent"] as const;
 type SetErrorCode = (typeof SET_ERROR_CODES)[number];
-/** The mock's older spellings of the same refusals. */
+/** Older mock spellings that existing mock tests still pin (follow-up: move the mock to the backend codes). */
 const SET_CODE_ALIAS: Record<string, SetErrorCode> = { not_merged: "set_not_merged", documents_not_final: "set_has_drafts" };
 
 /**
@@ -57,7 +58,11 @@ function useSetErrorText(label: (documentId: string) => string = () => ""): (e: 
   const t = useDocT();
   const errorText = useErrorCopy();
   return (e) => {
-    const raw = isApiError(e) ? e.code : undefined;
+    let raw = isApiError(e) ? e.code : undefined;
+    if (raw === "invalid_items") {
+      const problems = isApiError(e) && Array.isArray(e.problem.details?.items) ? (e.problem.details.items as { problem?: string }[]) : [];
+      raw = problems.some((p) => p.problem === "duplicate") ? "set_item_duplicate" : "set_document_foreign";
+    }
     const code = raw ? (SET_CODE_ALIAS[raw] ?? raw) : undefined;
     if (!code || !(SET_ERROR_CODES as readonly string[]).includes(code)) return errorText(e);
     const ids = isApiError(e) && Array.isArray(e.problem.details?.document_ids) ? (e.problem.details.document_ids as string[]) : [];
@@ -144,7 +149,9 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const docById = useMemo(() => new Map(docs.items.map((d) => [d.id, d])), [docs.items]);
   const labelOf = (id: string) => {
     const d = docById.get(id);
-    return d ? docTitle(typeName(d.document_type_code), d) : (set?.items.find((i) => i.document_id === id)?.document_type_code ?? "");
+    if (d) return docTitle(typeName(d.document_type_code), d);
+    const it = set?.items.find((i) => i.document_id === id);
+    return it ? docTitle(typeName(it.document_type_code), { doc_number: it.doc_number, original_filename: "" }) : "";
   };
   const errorText = useSetErrorText(labelOf);
   const stale = changedAfterMerge || (!!set && set.status === "draft" && !!set.merged_at) || items.some((i) => i.out_of_date);
@@ -242,8 +249,16 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
             </Button>
           )}
           {set && canWrite && canEdit && (
-            <Button variant="primary" icon={<IconSend size={14} />} onClick={() => setSending(true)} disabled={set.status !== "merged" || dirty || stale} title={set.status !== "merged" || dirty || stale ? t("sets.screen.sendNeedsMerge") : undefined}>
-              {t("sets.screen.sendTo", { recipient: set.recipient_name ?? t("sets.screen.recipientUnknown") })}
+            <Button
+              variant="primary"
+              icon={<IconSend size={14} />}
+              onClick={() => setSending(true)}
+              disabled={(set.status !== "merged" && set.status !== "sent") || dirty || stale}
+              title={(set.status !== "merged" && set.status !== "sent") || dirty || stale ? t("sets.screen.sendNeedsMerge") : undefined}
+              aria-label={t("sets.screen.sendTo", { recipient: set.recipient_name ?? t("sets.screen.recipientUnknown") })}
+              className="max-w-full"
+            >
+              <span className="block max-w-[16rem] truncate max-sm:max-w-[10rem]">{t("sets.screen.sendTo", { recipient: set.recipient_name ?? t("sets.screen.recipientUnknown") })}</span>
             </Button>
           )}
           {set?.status === "awaiting_approval" && (
@@ -511,18 +526,24 @@ function SendSetDialog({ set, defaultParty, onClose }: { set: DocumentSet; defau
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<DocumentSetSendResult | null>(null);
+  const [firstContact, setFirstContact] = useState<{ id: string; name: string }[] | null>(null);
   const chosen = picked ?? (contacts.data ?? []).filter((c) => c.is_primary).map((c) => c.id);
   const options = useMemo<Option[]>(() => (parties.data ?? []).map((p) => ({ value: p.id, label: p.name, hint: p.country ?? undefined })), [parties.data]);
   const partyName = options.find((o) => o.value === party)?.label ?? (party === set.recipient_party_id ? set.recipient_name : null);
-  const run = async () => {
+  const run = async (confirm = false) => {
     setError(null);
     if (!party) return setError(t("findings.recipientRequired"));
     if (chosen.length === 0) return setError(t("sets.screen.contactsRequired"));
     try {
       // Email only: the customer-portal channel isn't available yet.
-      setResult(await send.mutateAsync({ recipient_party_id: party, recipient_contact_ids: chosen, channel: "email", note: note.trim() || null }));
+      const sent = await send.mutateAsync({ recipient_party_id: party, recipient_contact_ids: chosen, channel: "email", note: note.trim() || null, confirm_first_contact: confirm });
+      rememberUndo(sent.outbox_item_id, sent.undo_until);
+      setFirstContact(null);
+      setResult(sent);
     } catch (e) {
-      setError(errorText(e));
+      // The backend has never written to these contacts: show who, and send again once the person confirms.
+      if (isApiError(e) && e.code === "first_contact_unconfirmed") setFirstContact(((e.problem.details?.contacts as { id: string; name: string }[] | undefined) ?? []).map((c) => ({ id: c.id, name: c.name })));
+      else setError(errorText(e));
     }
   };
   if (result) {
@@ -543,6 +564,7 @@ function SendSetDialog({ set, defaultParty, onClose }: { set: DocumentSet; defau
           <p className="m-0 font-medium text-ink">{t(`sets.sendState.${result.status}`, { recipient, error: result.error ?? t("sets.sendState.failedNoReason") })}</p>
           <p className="m-0 text-ink-3">{t("sets.screen.sendResultRecipient", { recipient })}</p>
           <p className="m-0 text-ink-3">{t("sets.screen.sendResultStatus", { status: result.status_label })}</p>
+          <UndoChip outboxItemId={result.outbox_item_id} status={result.status} />
           {result.approval_id && (
             <Link href="/approvals" className="self-start font-medium text-action hover:underline">
               {t("findings.openApprovals")}
@@ -564,7 +586,7 @@ function SendSetDialog({ set, defaultParty, onClose }: { set: DocumentSet; defau
           <Button variant="secondary" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" onClick={run} loading={send.isPending}>
+          <Button variant="primary" onClick={() => void run()} loading={send.isPending}>
             {t("sets.screen.sendTo", { recipient: partyName ?? t("sets.screen.recipientUnknown") })}
           </Button>
         </>
@@ -590,6 +612,31 @@ function SendSetDialog({ set, defaultParty, onClose }: { set: DocumentSet; defau
         )}
         <Select label={t("sets.screen.channel")} value="email" onChange={() => {}} options={[{ value: "email", label: t("sets.screen.channels.email") }]} />
         <Textarea label={t("findings.message")} value={note} onChange={setNote} rows={3} />
+        {firstContact && (
+          <section role="alertdialog" aria-labelledby="set-first-contact" className="flex flex-col gap-3 rounded-card border border-warn-line bg-warn-tint p-4">
+            <div>
+              <h3 id="set-first-contact" className="m-0 text-[14px] font-semibold">
+                {t("sets.screen.firstContactTitle")}
+              </h3>
+              <p className="m-0 mt-0.5 text-[13px] text-ink-2">{t("sets.screen.firstContactBody")}</p>
+            </div>
+            <ul className="m-0 flex list-none flex-col gap-1 p-0">
+              {firstContact.map((c) => (
+                <li key={c.id} className="text-[13.5px] font-medium">
+                  {c.name}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button size="sm" variant="secondary" onClick={() => setFirstContact(null)}>
+                {t("common.cancel")}
+              </Button>
+              <Button size="sm" variant="primary" loading={send.isPending} onClick={() => void run(true)}>
+                {t("sets.screen.firstContactConfirm")}
+              </Button>
+            </div>
+          </section>
+        )}
         {error && (
           <p role="alert" className="m-0 text-[13px] text-block-ink">
             {error}

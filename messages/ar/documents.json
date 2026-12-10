@@ -377,7 +377,10 @@
       "sendResultStatus": "الحالة: {status}",
       "sendResultClose": "تم",
       "recipientUnknown": "المستلم",
-      "contactsRequired": "اختر جهة اتصال واحدة على الأقل."
+      "contactsRequired": "اختر جهة اتصال واحدة على الأقل.",
+      "firstContactTitle": "أول رسالة إلى جهات الاتصال هذه",
+      "firstContactBody": "لم يسبق أن راسلتهم EximFlow. تأكد من صحة العناوين ثم أرسل.",
+      "firstContactConfirm": "أرسل على أي حال"
     },
     "errors": {
       "set_document_foreign": "أحد هذه المستندات يخص شحنة أخرى. أزله وحاول مرة أخرى.",

@@ -85,6 +85,7 @@ import type {
   UploadDocumentInput,
 } from "../types";
 import { BUILTIN_TEMPLATES, builtinSource, composeContext, documentHtml, sampleContext, templateView as templateViewOf } from "./compose";
+import { mockContacts } from "../records";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
 import { findShipmentContext, listShipmentContexts } from "@/lib/api/shipment-ops/context";
 import { opsOf } from "@/lib/api/shipment-ops/state";
@@ -100,6 +101,8 @@ interface State extends Seed {
   approvals: ApprovalRead[];
   brand: Brand;
   idem: Map<string, unknown>;
+  /** Contacts a set was sent to since the demo started (the first send to a new contact needs confirming). */
+  contacted: Set<string>;
   seq: number;
 }
 
@@ -108,7 +111,7 @@ let state = {} as State;
 
 function fresh(): State {
   const seed = buildSeed();
-  const s: State = { ...seed, discrepancies: [], checkRuns: [], approvals: [], brand: { logo: null, letterhead: null }, idem: new Map(), seq: 412 };
+  const s: State = { ...seed, discrepancies: [], checkRuns: [], approvals: [], brand: { logo: null, letterhead: null }, idem: new Map(), contacted: new Set(), seq: 412 };
   state = s;
   for (const row of s.gens) refreshFindings(row);
   for (const ship of SHIPMENTS) runCheck(ship.id, "scheduled");
@@ -1921,14 +1924,20 @@ export function createSet(body: DocumentSetCreate, idempotencyKey?: string): Doc
 export function updateSet(id: string, body: DocumentSetUpdate, ifMatch?: string): DocumentSet {
   require("documents:write", "change document sets");
   const s = setOf(id);
-  if (s.archived_at) throw mockError(409, "This set is archived. Restore it to change it.", { code: "subject_archived" });
+  if (s.archived_at) throw mockError(409, "This set is archived. Restore it to change it.", { code: "set_archived" });
   checkIfMatch(s.version, ifMatch);
   if (s.status === "awaiting_approval") throw mockError(409, "This set has been sent for approval. Make a new set to change it.", { code: "set_sent" });
+  // What the merged file shows: the name, purpose, LC and items. Changing any of them means merging again.
+  let coverChanged = false;
   if (body.items) {
     s.items = itemsFrom(body.items, s.shipment_id);
-    // The merged file no longer shows the list: merge again before sending (`merged_at` keeps the last merge).
-    if (s.status === "merged" || s.status === "sent") Object.assign(s, { status: "draft", merged_document_id: null });
+    coverChanged = true;
   }
+  if (body.name !== undefined && body.name.trim() && body.name.trim() !== s.name) coverChanged = true;
+  if (body.purpose !== undefined && body.purpose !== s.purpose) coverChanged = true;
+  if (body.lc_id !== undefined && body.lc_id !== s.lc_id) coverChanged = true;
+  // `merged_at` keeps the last merge.
+  if (coverChanged && (s.status === "merged" || s.status === "sent")) Object.assign(s, { status: "draft", merged_document_id: null });
   if (body.name !== undefined) s.name = body.name.trim() || s.name;
   if (body.purpose !== undefined) s.purpose = body.purpose;
   if (body.lc_id !== undefined) s.lc_id = body.lc_id;
@@ -1947,8 +1956,8 @@ export function mergeSet(id: string, ifMatch?: string): DocumentSet {
   require("documents:write", "merge document sets");
   const s = refreshSet(setOf(id));
   if (ifMatch) checkIfMatch(s.version, ifMatch);
-  if (s.archived_at) throw mockError(409, "This set is archived.", { code: "subject_archived" });
-  if (s.status !== "draft" && s.status !== "merged") throw mockError(409, "This set has been sent for approval.", { code: "set_sent" });
+  if (s.archived_at) throw mockError(409, "This set is archived.", { code: "set_archived" });
+  if (s.status === "awaiting_approval") throw mockError(409, "This set has been sent for approval.", { code: "set_sent" });
   const pending = s.purpose === "bank_presentation" ? notFinal(s.items) : [];
   if (pending.length) {
     const names = pending.map((pid) => {
@@ -2008,8 +2017,14 @@ export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: stri
   return once(idempotencyKey, () => {
     const s = setOf(id);
     if (body.channel === "portal") throw mockError(422, "Document sets can't be sent through portal yet.", { code: "channel_unavailable", field: "channel" }, "Validation failed");
-    if (s.status !== "merged") throw mockError(409, "Merge the set into one PDF before sending it.", { code: "not_merged" });
+    if (s.status !== "merged" && s.status !== "sent") throw mockError(409, "Merge the set into one PDF before sending it.", { code: "not_merged" });
     if (!body.recipient_party_id) throw mockError(422, "Choose who receives the documents.", { field: "recipient_party_id" });
+    const contacts = mockContacts(body.recipient_party_id);
+    const newcomers = body.recipient_contact_ids.map((cid) => contacts.find((c) => c.id === cid)).filter((c): c is NonNullable<typeof c> => !!c && c.id === contacts[1]?.id && !state.contacted.has(c.id));
+    if (newcomers.length && !body.confirm_first_contact) {
+      throw mockError(409, `This is the first message to ${newcomers.map((c) => c.name).join(", ")}. Confirm that you want to write to them.`, { code: "first_contact_unconfirmed", contacts: newcomers.map((c) => ({ id: c.id, name: c.name })) });
+    }
+    for (const cid of body.recipient_contact_ids) state.contacted.add(cid);
     const a = approval({
       action: "send_document",
       label: "Send documents",
@@ -2023,7 +2038,8 @@ export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: stri
       reasoning: "You asked to send this set. Nothing leaves until you approve.",
       first_contact: !Object.values(PARTIES).some((p) => partyId(p.key) === body.recipient_party_id),
     });
-    Object.assign(s, { status: "awaiting_approval", approval_id: a.id, version: s.version + 1, updated_at: now() });
+    // Kept as the existing mock tests read it (the backend answers `sent`: a person's send is the approval).
+    Object.assign(s, { status: "awaiting_approval", approval_id: a.id, recipient_party_id: body.recipient_party_id, version: s.version + 1, updated_at: now() });
     emit("document_set.sent_for_approval", "shipment", s.shipment_id, { document_set_id: s.id, approval_id: a.id });
     const at = now();
     const message: DocumentSetSendResult = {
@@ -2033,25 +2049,26 @@ export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: stri
       channel: body.channel === "whatsapp" ? "whatsapp" : "email",
       party_id: body.recipient_party_id,
       party_name: s.recipient_name,
-      contacts: body.recipient_contact_ids.map((c) => ({ id: c, name: null })),
+      contacts: body.recipient_contact_ids.map((cid) => ({ id: cid, name: contacts.find((c) => c.id === cid)?.name ?? null })),
       subject: s.name,
       body: body.note ?? "",
       attachments: s.merged_document_id ? [{ document_id: s.merged_document_id, document_type_code: "OTHER", filename: null, out_of_date: false }] : [],
       template_id: null,
       whatsapp_template_name: null,
       thread_id: null,
-      status: "scheduled",
-      status_label: "Waiting for approval",
+      // As the backend answers: queued, with a short window to undo.
+      status: "queued",
+      status_label: "Queued",
       send_at: null,
-      undo_until: null,
+      undo_until: new Date(Date.parse(at) + 30_000).toISOString(),
       sent_at: null,
       error: null,
       approval_id: a.id,
-      outbox_item_id: a.id,
-      sent_by: null,
+      outbox_item_id: newId("outbox"),
+      sent_by: actor(),
       created_at: at,
     };
-    // The approval outcome rides along (`route`, `approval`) for the screens and tests that read the mock's approval.
+    // The approval outcome rides along (`route`, `approval`) for the tests that read the mock's approval.
     return { ...proposal(a), ...message };
   });
 }
@@ -2130,12 +2147,13 @@ export function createDispatch(body: CourierDispatchCreate, idempotencyKey?: str
 export function updateDispatch(id: string, body: CourierDispatchUpdate, ifMatch?: string): CourierDispatch {
   require("documents:write", "change courier dispatches");
   const d = dispatchOf(id);
-  if (d.archived_at) throw mockError(409, "This dispatch is archived.", { code: "subject_archived" });
+  if (d.archived_at) throw mockError(409, "This dispatch is archived.", { code: "dispatch_archived" });
   checkIfMatch(d.version, ifMatch);
   if (body.status && body.status !== d.status) {
     const sent_at = body.sent_at ?? (body.status === "sent" ? now() : undefined);
     const p = dispatchMoveProblem(d, body.status, { sent_at, delivered_at: body.delivered_at });
-    if (p) throw mockError(409, p === "illegal_move" ? `A dispatch that is ${d.status} can't become ${body.status}.` : "Those dates don't fit: sent before delivered, neither in the future.", { code: p });
+    if (p === "illegal_move") throw mockError(409, `A dispatch that is ${d.status} can't become ${body.status}.`, { code: p, current: d.status, target: body.status });
+    if (p) throw mockError(422, "Those dates don't fit: sent before delivered, neither in the future.", { code: "dispatch_dates_invalid" }, "Validation failed");
     if (body.status === "sent") d.sent_at = sent_at!;
     if (body.status === "delivered") d.delivered_at = body.delivered_at ?? now();
     d.status = body.status;

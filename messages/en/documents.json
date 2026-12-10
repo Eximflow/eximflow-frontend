@@ -377,7 +377,10 @@
       "sendResultStatus": "Status: {status}",
       "sendResultClose": "Done",
       "recipientUnknown": "the recipient",
-      "contactsRequired": "Pick at least one contact to send to."
+      "contactsRequired": "Pick at least one contact to send to.",
+      "firstContactTitle": "First message to these contacts",
+      "firstContactBody": "EximFlow hasn't written to them before. Check the addresses are right, then send.",
+      "firstContactConfirm": "Send anyway"
     },
     "errors": {
       "set_document_foreign": "One of these documents belongs to a different shipment. Remove it and try again.",

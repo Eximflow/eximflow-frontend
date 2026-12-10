@@ -377,7 +377,10 @@
       "sendResultStatus": "Estado: {status}",
       "sendResultClose": "Listo",
       "recipientUnknown": "el destinatario",
-      "contactsRequired": "Elige al menos un contacto al que enviar."
+      "contactsRequired": "Elige al menos un contacto al que enviar.",
+      "firstContactTitle": "Primer mensaje a estos contactos",
+      "firstContactBody": "EximFlow no les ha escrito antes. Comprueba que las direcciones son correctas y envía.",
+      "firstContactConfirm": "Enviar de todos modos"
     },
     "errors": {
       "set_document_foreign": "Uno de estos documentos pertenece a otro embarque. Quítalo e inténtalo de nuevo.",

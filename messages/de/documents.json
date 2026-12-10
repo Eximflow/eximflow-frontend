@@ -377,7 +377,10 @@
       "sendResultStatus": "Status: {status}",
       "sendResultClose": "Fertig",
       "recipientUnknown": "den Empfänger",
-      "contactsRequired": "Wählen Sie mindestens einen Kontakt."
+      "contactsRequired": "Wählen Sie mindestens einen Kontakt.",
+      "firstContactTitle": "Erste Nachricht an diese Kontakte",
+      "firstContactBody": "EximFlow hat ihnen noch nie geschrieben. Prüfen Sie die Adressen und senden Sie dann.",
+      "firstContactConfirm": "Trotzdem senden"
     },
     "errors": {
       "set_document_foreign": "Eines dieser Dokumente gehört zu einer anderen Sendung. Entfernen Sie es und versuchen Sie es erneut.",
