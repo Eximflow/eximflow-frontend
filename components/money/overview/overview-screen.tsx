@@ -15,6 +15,7 @@ import { useReceiptList, type Payment } from "@/lib/api/receipts";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 import { Amount, CurrencyStack, MoneyTabs, StatusPill, useHomePack, useMoneyAccess, useMoneyT, useSetParams, useUrlFlag } from "../shared";
+import { RealisedFxCard } from "../realised-fx/overview-card"; // #169
 import { receiptTone } from "../receipts/receipt-drawer";
 import { RecordReceiptDrawer } from "../receipts/record-receipt";
 import { StatementDialog } from "../receipts/statement-dialog";
@@ -104,6 +105,10 @@ export function OverviewScreen() {
                 {s && s.incentives_blocked > 0 && <span className="mt-1 text-[12px] font-medium text-warn-ink">{t("overview.incentivesBlocked", { count: s.incentives_blocked })}</span>}
               </Tile>
             </section>
+
+            {/* --- #169 realised fx */}
+            <RealisedFxCard />
+            {/* --- end #169 */}
 
             {/* Ageing strip */}
             <Card className="p-4 md:p-5">

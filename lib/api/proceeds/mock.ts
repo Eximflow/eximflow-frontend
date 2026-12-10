@@ -11,8 +11,8 @@ export const proceedsMock: ProceedsApi = {
   remittances: (q) => mocked(() => m.listIrms(q)),
   remittance: (id) => mocked(() => m.getIrm(id)),
   createRemittance: (body) => mocked(() => m.createIrm(body)),
-  allocateRemittance: (id, body) => mocked(() => m.allocateIrm(id, body)),
-  undoRemittanceAllocation: (id, allocationId, reason) => mocked(() => m.undoIrmAllocation(id, allocationId, reason)),
+  allocateRemittance: (id, body, version) => mocked(() => m.allocateIrm(id, body, version)),
+  undoRemittanceAllocation: (id, allocationId, version, reason) => mocked(() => m.undoIrmAllocation(id, allocationId, reason, version)),
   certificates: (q) => mocked(() => m.listCertificates(q)),
   importCertificates: async (file) => {
     const text = await fileText(file);
@@ -35,8 +35,8 @@ export function registerProceedsMockOps(): void {
   defineMockOp("list_irms", ({ query }) => mocked(() => m.listIrms(query)));
   defineMockOp("get_irm", ({ path }) => mocked(() => m.getIrm(path!.irm_id)));
   defineMockOp("create_irm", ({ body }) => mocked(() => m.createIrm(body!)));
-  defineMockOp("allocate_irm", ({ path, body }) => mocked(() => m.allocateIrm(path!.irm_id, body!)));
-  defineMockOp("undo_irm_allocation", ({ path, query }) => mocked(() => m.undoIrmAllocation(path!.irm_id, path!.allocation_id, query?.reason)));
+  defineMockOp("allocate_irm", ({ path, body, ifMatch }) => mocked(() => m.allocateIrm(path!.irm_id, body!, ifMatch)));
+  defineMockOp("undo_irm_allocation", ({ path, query, ifMatch }) => mocked(() => m.undoIrmAllocation(path!.irm_id, path!.allocation_id, query?.reason, ifMatch)));
   defineMockOp("list_ebrcs", ({ query }) => mocked(() => m.listCertificates(query)));
   defineMockOp("import_ebrcs", async ({ form }) => {
     const file = form?.get("file");

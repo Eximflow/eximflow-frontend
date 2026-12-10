@@ -20,9 +20,6 @@
     "/claims/[id]": [
       "GET /api/v1/claims/{id} 404"
     ],
-    "/compliance/export-licences/[id]": [
-      "@skipped"
-    ],
     "/customs/[id]": [
       "GET /api/v1/customs-declarations/{id} 404"
     ],
@@ -57,14 +54,14 @@
       "GET /api/v1/shipments/{id}/margin 404"
     ],
     "/portal": [
-      "GET /api/v1/portal/me 404"
+      "GET /api/v1/portal/me 403"
     ],
     "/portal/purchase-orders/[id]": [
-      "GET /api/v1/portal/me 404",
+      "GET /api/v1/portal/me 403",
       "GET /api/v1/portal/purchase-orders/{id} 404"
     ],
     "/portal/shipments/[id]": [
-      "GET /api/v1/portal/me 404",
+      "GET /api/v1/portal/me 403",
       "GET /api/v1/portal/shipments/{id} 404"
     ],
     "/price-lists/[id]": [
@@ -81,6 +78,9 @@
     ],
     "/products/[id]/dg": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/origin/[worksheetId]": [
+      "GET /api/v1/origin-worksheets/{id} 404"
     ],
     "/products/[id]/packing": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
@@ -170,6 +170,9 @@
     ],
     "/stock/lots/[id]/coa": [
       "GET /api/v1/lots/{id} 404"
+    ],
+    "/compliance/export-licences/[id]": [
+      "@skipped"
     ]
   },
   "demo_viewer": {
@@ -201,9 +204,6 @@
     "/claims/[id]": [
       "GET /api/v1/claims/{id} 404"
     ],
-    "/compliance/export-licences/[id]": [
-      "@skipped"
-    ],
     "/customs/[id]": [
       "GET /api/v1/customs-declarations/{id} 404"
     ],
@@ -234,14 +234,14 @@
       "@error"
     ],
     "/portal": [
-      "GET /api/v1/portal/me 404"
+      "GET /api/v1/portal/me 403"
     ],
     "/portal/purchase-orders/[id]": [
-      "GET /api/v1/portal/me 404",
+      "GET /api/v1/portal/me 403",
       "GET /api/v1/portal/purchase-orders/{id} 404"
     ],
     "/portal/shipments/[id]": [
-      "GET /api/v1/portal/me 404",
+      "GET /api/v1/portal/me 403",
       "GET /api/v1/portal/shipments/{id} 404"
     ],
     "/price-lists/[id]": [
@@ -260,6 +260,9 @@
     ],
     "/products/[id]/dg": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/origin/[worksheetId]": [
+      "GET /api/v1/origin-worksheets/{id} 404"
     ],
     "/products/[id]/packing": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
@@ -342,10 +345,15 @@
     ],
     "/stock/lots/[id]/coa": [
       "GET /api/v1/lots/{id} 404"
+    ],
+    "/compliance/export-licences/[id]": [
+      "@skipped"
     ]
   },
   "_invite_preview": "/invite/[token] (demo_owner, demo_viewer): the http smoke opens /invite/inv-demo-token, a demo token with no invitation on the backend, so preview_invitation answers 404 invitation_not_found and the screen shows its not-found state; expected since FE #10.",
   "_api_keys_viewer": "/settings/api-keys (demo_viewer): the backend requires integrations:manage to read API keys (api_keys.py READ = manager), so a viewer opening the URL directly gets 403 and the screen shows its no-access state; expected since FE #165 (the section is hidden from viewers).",
+  "_seed_346": "/purchasing/orders/[id]/preview (demo_owner, demo_viewer) and /price-lists/[id] (demo_viewer): the backend seed modules (#776, #777) gave these routes samples for the first time and they fail; tracked in FE #346, remove these entries with its fix.",
+  "_origin_worksheets": "/products/[id]/origin/[worksheetId] (demo_owner, demo_viewer): new in FE #43; the demo seed has no origin worksheets, so the smoke opens a sample id and get_origin_worksheet answers a handled 404.",
   "_export_licences": "/compliance/export-licences/[id] (demo_owner, demo_viewer): new in FE #39; the demo seed has no export licences yet, so the smoke has no sample and skips the route.",
-  "_seed_346": "/purchasing/orders/[id]/preview (demo_owner, demo_viewer) and /price-lists/[id] (demo_viewer): the backend seed modules (#776, #777) gave these routes samples for the first time and they fail; tracked in FE #346, remove these entries with its fix."
+  "_portal_me": "/portal, /portal/purchase-orders/[id], /portal/shipments/[id] (demo_owner, demo_viewer): backend #834 (BE #182) added GET /portal/me for outside people; the smoke signs in as staff, so it answers 403 instead of the old 404. Expected until the smoke signs in as a portal person."
 }

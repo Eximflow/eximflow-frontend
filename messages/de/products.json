@@ -844,5 +844,143 @@
     "removeBody": "Das Produkt gilt für diese Liste wieder als nicht eingestuft.",
     "removeConfirm": "Einstufung entfernen",
     "reviewSummary": "{count, plural, one {# Einstufung ist zur Prüfung fällig} other {# Einstufungen sind zur Prüfung fällig}}"
+  },
+  "origin": {
+    "tab": "Ursprung",
+    "title": "Ursprungsregeln",
+    "subtitle": "Prüfen Sie, woraus das Produkt besteht, gegen ein Handelsabkommen. Ein bestätigtes Arbeitsblatt belegt den Ursprung für ein Präferenz-Ursprungszeugnis.",
+    "new": "Neues Arbeitsblatt",
+    "noteNoWrite": "Ihre Rolle kann Arbeitsblätter lesen, aber nicht ändern.",
+    "emptyTitle": "Noch keine Ursprungsarbeitsblätter",
+    "emptyBody": "Erfassen Sie Preis und Stückliste für ein Handelsabkommen, um zu sehen, ob das Produkt die Voraussetzungen erfüllt.",
+    "open": "Arbeitsblatt öffnen",
+    "validUntil": "Gültig bis {date}",
+    "noEnd": "Kein Enddatum",
+    "confirmedOn": "Bestätigt am {date}",
+    "notConfirmed": "Nicht bestätigt",
+    "version": "Version {n}",
+    "replaced": "Durch eine neuere Version ersetzt",
+    "status": {
+      "pass": "Erfüllt die Voraussetzungen",
+      "fail": "Erfüllt die Voraussetzungen nicht",
+      "archived": "Archiviert",
+      "confirmed": "Bestätigt"
+    },
+    "rules": {
+      "CTH": "CTH",
+      "CTSH": "CTSH",
+      "CC": "CC",
+      "RVC": "RVC",
+      "WO": "WO",
+      "CTH_OR_RVC": "CTH oder RVC"
+    },
+    "basis": {
+      "EXW": "Ab Werk (EXW)",
+      "FOB": "Frei an Bord (FOB)"
+    },
+    "dialog": {
+      "title": "Neues Ursprungsarbeitsblatt",
+      "hint": "Wählen Sie das Abkommen und den Preis, an dem der Wertanteil gemessen wird. Die Stückliste fügen Sie als Nächstes hinzu.",
+      "create": "Arbeitsblatt anlegen",
+      "cancel": "Abbrechen",
+      "agreementPlaceholder": "Abkommen wählen",
+      "toVerify": "{name} (Regeln noch nicht geprüft)",
+      "agreementRequired": "Wählen Sie ein Abkommen.",
+      "priceRequired": "Geben Sie einen Preis über null ein."
+    },
+    "screen": {
+      "title": "Ursprungsarbeitsblatt",
+      "titleLoading": "Ursprungsarbeitsblatt",
+      "subtitle": "{sku} · {name}",
+      "done": "Zurück zum Produkt"
+    },
+    "fields": {
+      "agreement": "Handelsabkommen",
+      "basis": "Preisbasis",
+      "price": "Preis",
+      "currency": "Preiswährung"
+    },
+    "grid": {
+      "label": "Stückliste",
+      "title": "Stückliste",
+      "hint": "Jede Eingangsware mit HS-Code, Ursprungsland und Wert in der Preiswährung.",
+      "description": "Eingangsware",
+      "hs": "HS-Code",
+      "origin": "Ursprung",
+      "value": "Wert ({currency})",
+      "pickHs": "HS-Code suchen",
+      "pickCountry": "Land",
+      "rowNoun": "Eingangswaren"
+    },
+    "save": {
+      "saving": "Ergebnis wird aktualisiert…",
+      "saved": "Ergebnis ist aktuell",
+      "invalid": "Korrigieren Sie die markierten Felder, um das Ergebnis zu aktualisieren."
+    },
+    "result": {
+      "title": "Ergebnis",
+      "qualifies": "Erfüllt · {rule}",
+      "fails": "Nicht erfüllt · {rule}",
+      "rvc": "Regionaler Wertanteil",
+      "rvcLabel": "Regionaler Wertanteil {pct} %",
+      "rvcAgainst": "{pct} % gegenüber benötigten {threshold} %",
+      "rvcOnly": "{pct} %",
+      "shift": "Zolltarifsprung",
+      "shiftOk": "Jede nicht ursprungsberechtigte Eingangsware wechselt die Position",
+      "shiftBad": "Eine Eingangsware behält die Position des Produkts",
+      "shiftNone": "Nicht Teil dieser Regel",
+      "deMinimis": "De minimis",
+      "deMinimisUsed": "Genutzt ({pct} % zulässig)",
+      "deMinimisUnused": "Nicht nötig ({pct} % zulässig)",
+      "inputs": "Eingangswaren",
+      "noInputs": "Fügen Sie oben Eingangswaren hinzu, um zu sehen, wie jede zählt.",
+      "inputLine": "{n}. {description}",
+      "values": "Ursprungsberechtigt {originating} · nicht ursprungsberechtigt {non}",
+      "stale": "Ergebnis für die zuletzt gespeicherte Version"
+    },
+    "findings": {
+      "originating": "Ursprungsberechtigt",
+      "shift_ok": "Zolltarifsprung erfüllt",
+      "fails": "Nicht erfüllt",
+      "de_minimis": "De minimis"
+    },
+    "confirm": {
+      "button": "Arbeitsblatt bestätigen",
+      "title": "Dieses Arbeitsblatt bestätigen?",
+      "body": "Es wird als Nachweis für ein Ursprungszeugnis gesperrt. Eine spätere Änderung erzeugt eine neue Version und archiviert diese.",
+      "yes": "Bestätigen",
+      "cancel": "Abbrechen",
+      "done": "Arbeitsblatt bestätigt",
+      "needsPass": "Nur ein Arbeitsblatt, das die Voraussetzungen erfüllt, kann bestätigt werden.",
+      "unsaved": "Warten Sie, bis das Ergebnis aktualisiert ist, bevor Sie bestätigen."
+    },
+    "locked": {
+      "title": "Bestätigt am {date}",
+      "body": "Dieses Arbeitsblatt ist ein schreibgeschützter Nachweis. Bearbeiten Sie es, um eine neue Version zu beginnen; diese wird archiviert.",
+      "edit": "Bearbeiten (neue Version)",
+      "editing": "Sie bearbeiten eine neue Version. Ihre erste Änderung legt sie an und archiviert die bestätigte.",
+      "created": "Version {n} angelegt; die bestätigte Version ist archiviert."
+    },
+    "errors": {
+      "origin_agreement_unknown": "Dieses Handelsabkommen ist nicht bekannt. Wählen Sie eines aus der Liste.",
+      "origin_input_currency_mismatch": "Eine Eingangsware ist in einer anderen Währung als der Preis. Eingangswaren müssen die Preiswährung verwenden.",
+      "origin_worksheet_not_passing": "Nur ein Arbeitsblatt, das die Voraussetzungen erfüllt, kann bestätigt werden.",
+      "origin_worksheet_confirmed": "Dieses Arbeitsblatt ist bereits bestätigt.",
+      "price_amount_positive": "Geben Sie einen Preis über null ein.",
+      "description_required": "Beschreiben Sie die Eingangsware.",
+      "hs_format": "Ein HS-Code hat 4 bis 12 Ziffern.",
+      "origin_required": "Wählen Sie das Ursprungsland.",
+      "value_required": "Geben Sie den Wert ein.",
+      "value_format": "Verwenden Sie Ziffern mit bis zu 4 Nachkommastellen.",
+      "subject_archived": "Eine neuere Version hat diese ersetzt. Öffnen Sie die aktuelle.",
+      "origin_amount_precision": "Dieser Preis hat mehr Nachkommastellen, als die Währung erlaubt.",
+      "origin_rule_not_found": "Dieses Abkommen hat noch keine Regel für den HS-Code des Produkts.",
+      "origin_hs_code_required": "Das Arbeitsblatt braucht den HS-Code des Produkts. Erfassen Sie ihn zuerst am Produkt.",
+      "origin_agreement_not_in_force": "Dieses Abkommen ist am Gültigkeitsbeginn nicht in Kraft.",
+      "origin_validity_order": "Das Gültig-bis-Datum darf nicht vor dem Gültig-ab-Datum liegen.",
+      "origin_currency_invalid": "Das ist kein Währungscode."
+    },
+    "confirmedBy": "Bestätigt am {date} von {name}",
+    "useCurrency": "{currency} für alle Eingangswaren verwenden"
   }
 }

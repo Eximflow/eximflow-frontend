@@ -114,6 +114,8 @@ export function TermsDialog({ ctx, open, onClose }: { ctx: ShipmentRecordCtx; op
       <Drawer
         open={open}
         onClose={onClose}
+        // A modal drawer blocks and dismisses on clicks in the conflict dialog (#337): go non-modal while it is open.
+        modal={!write.conflictOpen}
         size="md"
         title={t("parties.editTitle")}
         description={t("parties.editDescription", { ref: d.ref })}

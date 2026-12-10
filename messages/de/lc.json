@@ -596,11 +596,13 @@
     "title": "Bankkreditlinien",
     "new": "Linie hinzufügen",
     "kind": {
-      "packing_credit": "Packing Credit",
-      "pcfc": "Packing Credit in Fremdwährung (PCFC)",
+      "pre_shipment": "Vorfinanzierungskredit vor Versand",
+      "pre_shipment_fc": "Vorfinanzierungskredit vor Versand in Fremdwährung",
       "bill_discounting": "Wechseldiskont",
       "bill_negotiation": "Wechselankauf",
-      "overdraft": "Kontokorrentkredit"
+      "overdraft": "Kontokorrentkredit",
+      "import_loan": "Importkredit",
+      "trade_loan": "Handelskredit"
     },
     "limit": "Limit",
     "drawn": "Abgerufen",
@@ -621,7 +623,8 @@
       "due_before_drawn": "Das Fälligkeitsdatum darf nicht vor der Inanspruchnahme liegen.",
       "facility_archived": "Diese Linie ist archiviert.",
       "repaid_before_drawn": "Eine Inanspruchnahme kann nicht zurückgezahlt werden, bevor sie abgerufen wurde.",
-      "already_repaid": "Bereits zurückgezahlt."
+      "already_repaid": "Bereits zurückgezahlt.",
+      "currency_mismatch": "Diese Linie ist in {currency}. Geben Sie den Betrag in {currency} ein."
     },
     "intro": "Limits, die Ihre Banken für Exporte genehmigt haben. Erfassen Sie, was Sie abrufen und zurückzahlen; der Kontoauszug der Bank gilt als maßgeblich.",
     "showArchived": "Archivierte anzeigen",
@@ -652,7 +655,12 @@
     "drawn_toast": "Inanspruchnahme erfasst",
     "repaidOn": "Zurückgezahlt am",
     "repaidToast": "Als zurückgezahlt markiert",
-    "saved": "Linie gespeichert"
+    "saved": "Linie gespeichert",
+    "excess": {
+      "body": "Das ist mehr als die verfügbaren {available}.",
+      "record": "Trotzdem erfassen (die Bank hat eine Überschreitung erlaubt)",
+      "noted": "Dies wird als Überschreitung erfasst, die die Bank erlaubt hat."
+    }
   },
   "shared": {
     "reasonRequired": "Geben Sie einen Grund an.",

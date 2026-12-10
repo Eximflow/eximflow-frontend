@@ -315,7 +315,8 @@
     "groupBy": "Group by",
     "buyer": "Buyer",
     "none": "Currency",
-    "base": "Base currency",
+    "onlyIn": "Only invoices in",
+    "allCurrencies": "All currencies",
     "rateSource": "Rate source",
     "secured": "Secured",
     "unsecured": "Unsecured",
@@ -682,82 +683,26 @@
     "maxAmountHint": "Leave empty for no limit.",
     "save": "Save settings"
   },
-  "taxTreatment": {
-    "title": "Tax treatment",
-    "label": "Tax treatment",
-    "choose": "Choose a tax treatment",
-    "loading": "Loading tax treatments",
-    "loadError": "Couldn't load the tax treatments.",
-    "retry": "Try again",
-    "noPack": "Your country pack doesn't state tax treatments yet.",
-    "locked": "The tax treatment is fixed once the invoice is issued.",
-    "readOnly": "Your role can view the tax treatment but not change it.",
-    "effect": {
-      "zero_rated": "Zero-rated",
-      "exempt": "Exempt",
-      "reverse_charge": "Reverse charge",
-      "taxed": "Taxed"
-    },
-    "whyNot": {
-      "destination": "Doesn't apply to this destination",
-      "buyer_registration": "Buyer has no tax registration number"
-    },
-    "toVerify": "Rule to verify",
-    "toVerifyHint": "This rule hasn't been checked against the official source yet.",
-    "legend": "Printed on the invoice:",
-    "needs": "Needs: {items}",
-    "proof": "Proof: {proof}",
-    "buyerId": "buyer's {id}",
-    "eInvoice": {
-      "label": "E-invoice reference",
-      "none": "None recorded yet.",
-      "add": "Add e-invoice reference",
-      "change": "Change reference",
-      "title": "E-invoice reference",
-      "description": "Copy the reference exactly as the portal or your provider issued it.",
-      "scheme": "Scheme",
-      "reference": "Reference",
-      "qr": "QR payload",
-      "save": "Save reference",
-      "cancel": "Cancel",
-      "saved": "E-invoice reference saved."
-    },
-    "problems": {
-      "title": "Can't issue yet:",
-      "treatment_missing": "Pick a tax treatment",
-      "registration_missing": "{registration} registration is missing",
-      "registration_expired": "{registration} registration expired on {date}",
-      "buyer_id_missing": "The buyer's {id} number is missing",
-      "buyer_id_invalid": "The buyer's {id} number {value} isn't valid",
-      "e_invoice_reference_missing": "{scheme} reference missing",
-      "fixTreatment": "Choose treatment",
-      "fixRegistration": "Update registrations",
-      "fixBuyer": "Update the buyer's ids",
-      "fixEInvoice": "Add e-invoice reference"
-    },
-    "doc": {
-      "CI": "Commercial invoice",
-      "CUSTOMS_DEC": "Customs declaration",
-      "BL": "Bill of lading",
-      "SWB": "Sea waybill",
-      "AWB": "Air waybill",
-      "CMR": "Road consignment note",
-      "COO": "Certificate of origin",
-      "COO_PREF": "Preferential certificate of origin",
-      "FREIGHT_INV": "Freight invoice",
-      "PAYMENT_ADVICE": "Payment advice"
-    },
-    "period": {
-      "year": "{count, plural, one {# year} other {# years}}",
-      "month": "{count, plural, one {# month} other {# months}}",
-      "week": "{count, plural, one {# week} other {# weeks}}",
-      "day": "{count, plural, one {# day} other {# days}}",
-      "workingDay": "{count, plural, one {# working day} other {# working days}}"
-    },
-    "within": "within {period}",
-    "endOfMonth": "moved to the end of that month",
-    "dayOfMonth": "moved to day {day} of that month",
-    "anyOf": "one of {sets}"
+  "scrip": {
+    "noProgrammes": "None of your country pack's programmes pays in scrips.",
+    "claims": "Credited claims",
+    "noClaims": "No credited claims without a scrip for this programme.",
+    "creditedTotal": "Credited: {amount}",
+    "expiryHint": "Filled from the country pack",
+    "movements": "History",
+    "movementsTitle": "{number}: uses and transfers",
+    "noMovements": "Nothing used or transferred yet.",
+    "reverse": "Reverse",
+    "reverseTitle": "Reverse this entry",
+    "reason": "Reason",
+    "reasonHint": "Kept in the scrip's history.",
+    "reversed": "Reversed",
+    "reversedBecause": "Reversed: {reason}",
+    "reversedToast": "Entry reversed",
+    "discountHint": "discount {amount}",
+    "discountLine": "Transferred · discount {amount}",
+    "transferredDiscount": "Scrip transferred · discount {amount}",
+    "credited": "Credited from claims"
   },
   "supplierBills": {
     "segmentLabel": "Kind of bill",
@@ -852,5 +797,82 @@
       "approvedNote": "Approval note",
       "statusReason": "Reason"
     }
+  },
+  "taxTreatment": {
+    "title": "Tax treatment",
+    "label": "Tax treatment",
+    "choose": "Choose a tax treatment",
+    "loading": "Loading tax treatments",
+    "loadError": "Couldn't load the tax treatments.",
+    "retry": "Try again",
+    "noPack": "Your country pack doesn't state tax treatments yet.",
+    "locked": "The tax treatment is fixed once the invoice is issued.",
+    "readOnly": "Your role can view the tax treatment but not change it.",
+    "effect": {
+      "zero_rated": "Zero-rated",
+      "exempt": "Exempt",
+      "reverse_charge": "Reverse charge",
+      "taxed": "Taxed"
+    },
+    "whyNot": {
+      "destination": "Doesn't apply to this destination",
+      "buyer_registration": "Buyer has no tax registration number"
+    },
+    "toVerify": "Rule to verify",
+    "toVerifyHint": "This rule hasn't been checked against the official source yet.",
+    "legend": "Printed on the invoice:",
+    "needs": "Needs: {items}",
+    "proof": "Proof: {proof}",
+    "buyerId": "buyer's {id}",
+    "eInvoice": {
+      "label": "E-invoice reference",
+      "none": "None recorded yet.",
+      "add": "Add e-invoice reference",
+      "change": "Change reference",
+      "title": "E-invoice reference",
+      "description": "Copy the reference exactly as the portal or your provider issued it.",
+      "scheme": "Scheme",
+      "reference": "Reference",
+      "qr": "QR payload",
+      "save": "Save reference",
+      "cancel": "Cancel",
+      "saved": "E-invoice reference saved."
+    },
+    "problems": {
+      "title": "Can't issue yet:",
+      "treatment_missing": "Pick a tax treatment",
+      "registration_missing": "{registration} registration is missing",
+      "registration_expired": "{registration} registration expired on {date}",
+      "buyer_id_missing": "The buyer's {id} number is missing",
+      "buyer_id_invalid": "The buyer's {id} number {value} isn't valid",
+      "e_invoice_reference_missing": "{scheme} reference missing",
+      "fixTreatment": "Choose treatment",
+      "fixRegistration": "Update registrations",
+      "fixBuyer": "Update the buyer's ids",
+      "fixEInvoice": "Add e-invoice reference"
+    },
+    "doc": {
+      "CI": "Commercial invoice",
+      "CUSTOMS_DEC": "Customs declaration",
+      "BL": "Bill of lading",
+      "SWB": "Sea waybill",
+      "AWB": "Air waybill",
+      "CMR": "Road consignment note",
+      "COO": "Certificate of origin",
+      "COO_PREF": "Preferential certificate of origin",
+      "FREIGHT_INV": "Freight invoice",
+      "PAYMENT_ADVICE": "Payment advice"
+    },
+    "period": {
+      "year": "{count, plural, one {# year} other {# years}}",
+      "month": "{count, plural, one {# month} other {# months}}",
+      "week": "{count, plural, one {# week} other {# weeks}}",
+      "day": "{count, plural, one {# day} other {# days}}",
+      "workingDay": "{count, plural, one {# working day} other {# working days}}"
+    },
+    "within": "within {period}",
+    "endOfMonth": "moved to the end of that month",
+    "dayOfMonth": "moved to day {day} of that month",
+    "anyOf": "one of {sets}"
   }
 }

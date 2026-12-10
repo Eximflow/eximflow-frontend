@@ -9,7 +9,7 @@ import { callOp, mockResponse, type SubjectType } from "@/lib/api/core";
 import { pushNotificationMock, resetNotificationsMock } from "@/lib/api/notifications";
 import { badRequest, checkIfMatch, conflict, emitMock, invalid, memberById, mockSession, newUid, notFound, pageOf, requirePermission } from "./mock-kit";
 import type { NotificationsApi, OperationsApi, TasksApi } from "./api";
-import { applyTaskUpdate, isClosed, isOverdue, matchesTaskQuery, planPlaybook, stepIssues } from "./logic";
+import { applyTaskUpdate, isClosed, isOverdue, matchesTaskQuery, planPlaybook, resetTaskVersions, stepIssues } from "./logic";
 import { activitySeed, calendarSeed, hideAmounts, playbooksSeed, shipmentDatesSeed, subjectLabel, summarySeed, tasksSeed } from "./seed";
 import type { ActivityEvent, Notification, Playbook, PlaybookStep, Task } from "./types";
 
@@ -32,6 +32,7 @@ let state: State = seed();
 
 export function resetOperationsMock(): void {
   state = seed();
+  resetTaskVersions();
   resetNotificationsMock();
 }
 
