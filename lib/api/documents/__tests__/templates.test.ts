@@ -60,7 +60,19 @@ describe("validateTemplate", () => {
 
   it("accepts the tags the backend sandbox accepts (built-in sources) and leaves the verdict to the preview", () => {
     const src = '{% extends "_base.html" %}{% import "_macros.html" as m %}\n{% block body %}{{ m.f("a", totals.x) | upper }}{% endblock %}';
-    expect(validateTemplate("CI", src, sample)).toEqual({ ok: true });
+    expect(validateTemplate("CI", src, sample)).toEqual({ ok: true, deferred: true });
+  });
+
+  it("leaves what the small renderer cannot read to the backend preview", () => {
+    for (const src of ["{% if a and b %}x{% endif %}", "{%- if x -%}x{% endif %}", "{{- x -}}", "{% for r in rows %}{{ r }}{% else %}none{% endfor %}", "{% if x == 1 %}y{% endif %}", "{% print x %}"]) {
+      expect(validateTemplate("SI", src, sample), src).toEqual({ ok: true, deferred: true });
+    }
+    expect(validateTemplate("SI", "{% if x %}{{ x }}{% else %}-{% endif %}", sample).deferred).toBeUndefined();
+  });
+
+  it("does not read comments or raw bodies as tags, and keeps line numbers", () => {
+    expect(validateTemplate("SI", "{# {% frobnicate %} #}{% raw %}{% nope %}{{ 1+1 }}{% endraw %}", sample)).toEqual({ ok: true, deferred: true });
+    expect(validateTemplate("SI", "{# a\nb #}\n{% nope %}", sample).error).toMatchObject({ line: 3 });
   });
 
   it("still reports a tag the backend refuses, with its line", () => {

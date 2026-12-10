@@ -168,24 +168,51 @@ function mentions(src: string, key: string): boolean {
 }
 
 /** Statement tags the backend's sandbox (Jinja2 `ImmutableSandboxedEnvironment`, no extensions) accepts. */
-const JINJA_TAGS = new Set(["for", "if", "elif", "else", "endif", "endfor", "extends", "block", "endblock", "include", "import", "from", "macro", "endmacro", "call", "endcall", "set", "endset", "filter", "endfilter", "with", "endwith", "raw", "endraw", "autoescape", "endautoescape"]);
-const MINI_TAGS = new Set(["for", "if", "else", "endfor", "endif"]);
-const ANY_TAG = /\{%[-+]?\s*([\s\S]*?)\s*[-+]?%\}/g;
-const ANY_VALUE = /\{\{[-+]?\s*([\s\S]*?)\s*[-+]?\}\}/g;
+const JINJA_TAGS = new Set(["for", "if", "elif", "else", "endif", "endfor", "extends", "block", "endblock", "include", "import", "from", "macro", "endmacro", "call", "endcall", "set", "endset", "filter", "endfilter", "with", "endwith", "raw", "endraw", "autoescape", "endautoescape", "print"]);
+const ANY_TAG = /\{%([-+]?)\s*([\s\S]*?)\s*([-+]?)%\}/g;
+const ANY_VALUE = /\{\{([-+]?)\s*([\s\S]*?)\s*([-+]?)\}\}/g;
+const COMMENT = /\{#[\s\S]*?#\}/g;
+const RAW = /(\{%[-+]?\s*raw\s*[-+]?%\})([\s\S]*?)(\{%[-+]?\s*endraw\s*[-+]?%\})/g;
+const MINI_FOR = /^for\s+[A-Za-z_][A-Za-z0-9_]*\s+in\s+(\S+)$/;
+const MINI_IF = /^if\s+(?:not\s+)?(\S+)$/;
+
+/** Blank out text the scanner must not read (comments, raw bodies), keeping every newline so line numbers hold. */
+function blank(src: string): string {
+  const keep = (m: string) => m.replace(/[^\n]/g, " ");
+  return src.replace(COMMENT, keep).replace(RAW, (_m, open: string, body: string, close: string) => open + keep(body) + close);
+}
 
 /**
- * A source that uses Jinja beyond this file's small renderer (`extends`, `block`, `include`, macros, filters, …,
- * as the built-in sources do) cannot be rendered here. Returns "unknown" with the line of a tag the backend refuses,
- * "full" when the backend must give the verdict (via preview), or null when the small renderer can handle it.
+ * A source that uses Jinja beyond this file's small renderer (`extends`, `block`, `include`, macros, filters,
+ * `-`/`+` whitespace markers, `for … else`, richer `if` conditions, as the built-in sources do) cannot be rendered
+ * here. Returns "unknown" with the line of a tag the backend refuses, "full" when the backend must give the verdict
+ * (via preview), or null when the small renderer can handle it.
  */
-function beyondMini(src: string): { kind: "full" } | { kind: "unknown"; line: number; tag: string } | null {
-  let full = false;
+function beyondMini(raw: string): { kind: "full" } | { kind: "unknown"; line: number; tag: string } | null {
+  const src = blank(raw);
+  let full = /\{#/.test(raw);
+  const open: ("for" | "if")[] = [];
   for (const m of src.matchAll(ANY_TAG)) {
-    const word = /^[A-Za-z_]+/.exec(m[1])?.[0] ?? "";
-    if (!JINJA_TAGS.has(word)) return { kind: "unknown", line: lineAt(src, m.index ?? 0), tag: m[1] };
-    if (!MINI_TAGS.has(word)) full = true;
+    const body = m[2];
+    const word = /^[A-Za-z_]+/.exec(body)?.[0] ?? "";
+    if (!JINJA_TAGS.has(word)) return { kind: "unknown", line: lineAt(src, m.index ?? 0), tag: body };
+    if (m[1] || m[3]) full = true;
+    if (word === "for") {
+      const g = MINI_FOR.exec(body);
+      if (!g || !PATH.test(g[1])) full = true;
+      open.push("for");
+    } else if (word === "if") {
+      const g = MINI_IF.exec(body);
+      if (!g || !PATH.test(g[1])) full = true;
+      open.push("if");
+    } else if (word === "else") {
+      if (body !== "else" || open[open.length - 1] !== "if") full = true;
+    } else if (word === "endfor" || word === "endif") {
+      if (body !== word) full = true;
+      open.pop();
+    } else full = true;
   }
-  for (const m of src.matchAll(ANY_VALUE)) if (!PATH.test(m[1])) full = true;
+  for (const m of src.matchAll(ANY_VALUE)) if (m[1] || m[3] || !PATH.test(m[2])) full = true;
   return full ? { kind: "full" } : null;
 }
 
@@ -193,6 +220,8 @@ export interface TemplateCheck {
   ok: boolean;
   error?: { code: "template_invalid" | "template_disagrees"; kind: TemplateError["kind"]; line: number | null; message: string; fields: string[] };
   html?: string;
+  /** Valid as far as this screen can tell, but uses Jinja it cannot render: only the backend preview gives the verdict. */
+  deferred?: boolean;
 }
 
 /** What `create_template`/`update_template`/`preview_template` do before saving: render against sample data. */
@@ -201,7 +230,7 @@ export function validateTemplate(type: ComposeDocType, src: string, sample: Scop
   const beyond = beyondMini(src);
   if (beyond?.kind === "unknown") return { ok: false, error: { code: "template_invalid", kind: "syntax", line: beyond.line, message: `Unknown tag: "{% ${beyond.tag} %}"`, fields: [] } };
   // Valid Jinja this screen cannot render: the backend's preview checks it (syntax, undefined values, agreement).
-  if (beyond) return { ok: true };
+  if (beyond) return { ok: true, deferred: true };
   let html: string;
   try {
     html = renderTemplate(src, sample).html;
