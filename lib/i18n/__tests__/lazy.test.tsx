@@ -8,6 +8,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Every catalogue file the browser imported, as `locale/ns`. */
 const loaded = vi.hoisted(() => [] as string[]);
+/** useServerInsertedHTML callbacks registered during a server render (I18nSeedScripts). */
+const inserted = vi.hoisted(() => [] as (() => unknown)[]);
 /** A Spanish lc catalogue with one key translated and the rest missing (English fills them). */
 const esLc = vi.hoisted(() => ({ register: { title: "Cartas de crédito" } }));
 
@@ -33,10 +35,13 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
   usePathname: () => "/",
   useParams: () => ({}),
+  useServerInsertedHTML: (callback: () => unknown) => {
+    inserted.push(callback);
+  },
 }));
 vi.mock("@/lib/permissions", async (orig) => {
   const real = await orig<typeof import("@/lib/permissions")>();
-  return { ...real, usePermission: () => true };
+  return { ...real, usePermission: () => true, usePermissions: () => ({ permissions: ["settings:manage", "tenant:read"], role: "owner", ready: true }) };
 });
 vi.setConfig({ testTimeout: 30_000 });
 
@@ -68,7 +73,7 @@ afterEach(() => {
 });
 
 /** i18n warnings (missing or unformattable keys) logged so far. */
-const i18nWarnings = () => warn.mock.calls.map((c: unknown[]) => String(c[0])).filter((m: string) => m.startsWith("[i18n]"));
+const i18nWarnings = (): string[] => warn.mock.calls.map((c: unknown[]) => String(c[0])).filter((m: string) => m.startsWith("[i18n]"));
 
 /** Renders inside an awaited act(), which lets React retry a component that suspended on a catalogue import. */
 async function renderAsync(ui: ReactElement) {
@@ -203,6 +208,153 @@ describe("AC4 no raw keys on first render of representative routes", () => {
       // Only the namespaces the screen uses, never the whole catalogue.
       expect(loaded.length).toBeGreaterThan(0);
       expect(loaded.length).toBeLessThan(12);
+    });
+  }
+});
+
+describe("non-React readers of a namespace no screen has loaded (fix round)", () => {
+  it("tSetup loads settings in the background, warns once, then answers with the real copy", async () => {
+    const f = await fresh();
+    const { tSetup } = await import("@/lib/api/setup/copy");
+    expect(f.catalogue.englishSync("settings")).toBeUndefined();
+    expect(tSetup("logic.onboarding.product")).toBe("Product");
+    expect(loaded).toEqual(["en/settings"]);
+    expect(i18nWarnings().some((m) => m.includes('"settings" was read outside React'))).toBe(true);
+    await f.catalogue.loadNamespace("en", "settings"); // the load already in flight
+    expect(tSetup("logic.onboarding.product")).toBe("Choose what you ship.");
+    expect(loaded).toEqual(["en/settings"]);
+  });
+
+  it("the setup mocks wait for the settings catalogue before answering", async () => {
+    const f = await fresh();
+    const { act: mockAct } = await import("@/lib/api/setup/mock-kit");
+    const { tSetup } = await import("@/lib/api/setup/copy");
+    expect(f.catalogue.englishSync("settings")).toBeUndefined();
+    await expect(mockAct(() => tSetup("logic.onboarding.destination"))).resolves.toBe("Choose where it goes.");
+  });
+
+  it("a stream toast's makeTranslator('documents') loads documents and uses it on later calls", async () => {
+    const f = await fresh();
+    const { makeTranslator } = await import("@/lib/i18n/translator");
+    const t = makeTranslator("documents", "en");
+    t("stream.readyForReview");
+    expect(loaded).toEqual(["en/documents"]);
+    await f.catalogue.loadNamespace("en", "documents"); // the load already in flight
+    expect(t("stream.readyForReview")).toBe("A document was read and needs your review");
+    expect(f.catalogue.englishSync("documents")).toBeDefined();
+  });
+
+  for (const [locale, copy] of [
+    ["en", "Choose what you ship."],
+    ["es", "Elige qué envías."],
+  ] as const) {
+    it(`the onboarding lanes step loads settings with the screen, so its validation reads real copy (${locale})`, async () => {
+      const f = await fresh();
+      const { LanesStep } = await import("@/components/onboarding/steps");
+      const { laneErrors } = await import("@/lib/api/onboarding");
+      const { renderWithProviders } = await import("@/components/patterns/__tests__/utils");
+      expect(f.catalogue.englishSync("settings")).toBeUndefined();
+      await act(async () => {
+        renderWithProviders(inProvider(f, locale, createElement(LanesStep)));
+      });
+      expect((await screen.findAllByText(locale === "en" ? "Product" : /Producto|Product/, { selector: "label, label *" }, { timeout: 10_000 })).length).toBeGreaterThan(0);
+      // onboarding and settings were requested together, before either finished (usePreloadNamespaces).
+      expect(loaded.filter((x) => x.endsWith("/onboarding") || x.endsWith("/settings")).length).toBeGreaterThanOrEqual(2);
+      expect(laneErrors({ product_category: undefined, destination_country: "" })).toEqual({ product_category: copy, destination_country: locale === "en" ? "Choose where it goes." : "Elige adónde va." });
+      expect(i18nWarnings().filter((m) => m.includes("outside React"))).toEqual([]);
+    });
+  }
+});
+
+describe("preloadNamespaces (fix round)", () => {
+  it("starts sibling namespaces together instead of one suspension after another", async () => {
+    const f = await fresh();
+    const provider = await import("@/lib/i18n/provider");
+    function Ai() {
+      return createElement("p", null, f.useT("ai")("title" as never));
+    }
+    function Record() {
+      provider.usePreloadNamespaces(["lc", "ai"]);
+      const t = f.useT("lc");
+      return createElement("div", null, createElement("h1", null, t("register.title")), createElement(Ai));
+    }
+    act(() => {
+      render(inProvider(f, "en", createElement(Record)));
+    });
+    // Both imports started on the first render pass, before lc settled.
+    expect(loaded.sort()).toEqual(["en/ai", "en/lc"]);
+    await act(async () => {});
+    expect(await screen.findByRole("heading", { name: "Letters of credit" })).toBeInTheDocument();
+    expect(loaded.sort()).toEqual(["en/ai", "en/lc"]);
+  });
+
+  it("does nothing for namespaces already loaded", async () => {
+    const f = await fresh();
+    await f.catalogue.preloadNamespaces("en", ["common", "shell"]);
+    expect(loaded).toEqual([]);
+  });
+});
+
+describe("server render, seed scripts, hydration (fix round)", () => {
+  for (const [locale, title] of [
+    ["en", "Letters of credit"],
+    ["es", "Cartas de crédito"],
+  ] as const) {
+    it(`hydrates ${locale} from the server's seed without loading, suspending or mismatching`, async () => {
+      // --- the server: Node runtime, no window, catalogues read synchronously.
+      inserted.length = 0;
+      vi.resetModules();
+      vi.stubEnv("NEXT_RUNTIME", "nodejs");
+      vi.stubGlobal("window", undefined);
+      const server = {
+        provider: await import("@/lib/i18n/provider"),
+        seeds: await import("@/lib/i18n/seed-scripts"),
+        messages: await import("@/lib/i18n/messages"),
+        catalogue: await import("@/lib/i18n/catalogue"),
+      };
+      const { renderToString, renderToStaticMarkup } = await import("react-dom/server");
+      const core = await server.messages.loadMessages(locale, server.catalogue.CORE_NAMESPACES);
+      const page = (p: { I18nProvider: Fresh["I18nProvider"]; useT: Fresh["useT"] }, Seeds: ComponentType | null, messages: unknown) => {
+        function Title() {
+          const t = p.useT("lc");
+          return createElement("div", null, createElement("h1", null, t("register.title")), createElement("button", null, p.useT("common")("actions.save")));
+        }
+        const Provide = p.I18nProvider as unknown as ComponentType<{ locale: string; messages: unknown; children?: ReactNode }>;
+        return createElement(Provide, { locale, messages }, Seeds ? createElement(Seeds) : null, createElement(Suspense, { fallback: createElement("p", null, "Loading…") }, createElement(Title)));
+      };
+      const html = renderToString(page(server.provider, server.seeds.I18nSeedScripts, core));
+      const scripts = inserted.map((cb) => cb()).filter(Boolean) as ReactElement[];
+      const head = renderToStaticMarkup(createElement("div", null, ...scripts));
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+      expect(html).toContain(title);
+      expect(head).toContain("__efI18n");
+
+      // --- the browser: a fresh module graph (core only), the seed scripts run ahead of hydration.
+      const f = await fresh();
+      const { hydrateRoot } = await import("react-dom/client");
+      const holder = document.createElement("div");
+      holder.innerHTML = head;
+      for (const script of holder.querySelectorAll("script")) new Function(script.textContent ?? "")();
+      const container = document.createElement("div");
+      container.innerHTML = html;
+      document.body.appendChild(container);
+      const recoverable: unknown[] = [];
+      const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+      let root: ReturnType<typeof hydrateRoot> | undefined;
+      await act(async () => {
+        root = hydrateRoot(container, page(f, null, structuredClone(core)), { onRecoverableError: (e) => void recoverable.push(e) });
+      });
+      expect(recoverable).toEqual([]);
+      expect(errors).not.toHaveBeenCalled();
+      expect(loaded).toEqual([]);
+      expect(container.textContent).not.toContain("Loading…");
+      expect(container.querySelector("h1")?.textContent).toBe(title);
+      expect(container.innerHTML).toBe(html);
+      errors.mockRestore();
+      act(() => root?.unmount());
+      container.remove();
+      globalThis.__efI18n = undefined;
     });
   }
 });
