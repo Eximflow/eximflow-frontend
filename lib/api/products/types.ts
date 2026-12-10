@@ -1,7 +1,7 @@
 /**
  * Products, HS classification, units, packing and dangerous goods (screen group E, PRD-*).
- * Every type that exists in the contract is the generated one; only P1 resources that are not in
- * openapi.json yet (specifications, approved suppliers) are written by hand and marked MOCK.
+ * Every type that exists in the contract is the generated one; the only hand-written types are the
+ * flattened spec line the CoA screens read and the mock's party reference.
  */
 import type { OpInit } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
@@ -53,64 +53,43 @@ export type TariffLineRead = Schema<"TariffLineRead">;
 export type ProductListQuery = NonNullable<OpInit<"list_products">["query"]>;
 export type PriceHistoryQuery = NonNullable<OpInit<"get_product_price_history">["query"]>;
 
-/* ---------------- P1 resources not in openapi.json yet (hand-written, MOCK) ---------------- */
+/* ---------------- specifications (PRD-03e, PRD-06) and approved suppliers (PRD-03g) ---------------- */
 
-/** One specification parameter (PRD-03e, PRD-06); used to generate a certificate of analysis. */
+/** One version of a grade's specification: draft, active (in force) or superseded. */
+export type SpecRevision = Schema<"SpecRead">;
+export type SpecParameter = Schema<"SpecParameterRead">;
+export type SpecParameterIn = Schema<"SpecParameterIn">;
+export type SpecCreate = Schema<"SpecCreate">;
+export type SpecUpdate = Schema<"SpecUpdate">;
+export type SpecPage = Schema<"SpecPage">;
+export type SpecStatus = Schema<"SpecStatus">;
+export type SpecListQuery = NonNullable<OpInit<"list_product_specs">["query"]>;
+
+/** An approved supplier link of a product. */
+export type ProductSupplier = Schema<"SupplierRead">;
+export type SupplierCreate = Schema<"SupplierCreate">;
+export type SupplierUpdate = Schema<"SupplierUpdate">;
+export type SupplierPage = Schema<"SupplierPage">;
+export type SupplierApproval = Schema<"SupplierApproval">;
+export type SupplierListQuery = NonNullable<OpInit<"list_product_suppliers">["query"]>;
+
+/**
+ * One parameter of the specification in force, flattened for the certificate-of-analysis screens (stock lots,
+ * CoA): `id` is the parameter's id (what a lot result points at), `text_limit` the accepted answers.
+ * Derived from the active revisions (`activeSpecLines`); not an API shape.
+ */
 export interface ProductSpec {
   id: string;
   product_id: string;
   parameter: string;
-  /** Test method, e.g. "ASTM D1209", "USP <921>". */
   method: string | null;
   unit: string | null;
-  /** Numeric limits as decimal strings; either may be open. */
   min_value: string | null;
   max_value: string | null;
-  /** A textual requirement when the limit isn't numeric ("Clear, colourless liquid"). */
   text_limit: string | null;
   position: number;
   version: number;
   updated_at: string;
-}
-
-export interface ProductSpecWrite {
-  parameter: string;
-  method?: string | null;
-  unit?: string | null;
-  min_value?: string | null;
-  max_value?: string | null;
-  text_limit?: string | null;
-}
-
-/** An approved supplier of a product (PRD-03g). */
-export interface ProductSupplier {
-  id: string;
-  product_id: string;
-  supplier_id: string;
-  supplier_name: string;
-  supplier_country: string | null;
-  /** Last purchase price per the product's unit. */
-  last_price: string | null;
-  currency: string | null;
-  lead_time_days: number | null;
-  moq: string | null;
-  unit: string;
-  preferred: boolean;
-  approved_on: string | null;
-  notes: string | null;
-  version: number;
-  updated_at: string;
-}
-
-export interface ProductSupplierWrite {
-  supplier_id: string;
-  last_price?: string | null;
-  currency?: string | null;
-  lead_time_days?: number | null;
-  moq?: string | null;
-  preferred?: boolean;
-  approved_on?: string | null;
-  notes?: string | null;
 }
 
 /** A party reference the mock fixtures use for buyers and suppliers (owned by the parties module). */

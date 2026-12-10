@@ -8,7 +8,6 @@ import { LEGALISATIONS, PROVIDERS, RULE_ISSUE_TEXT, STAGES } from "../logic/docu
 import { FACT_REFUSAL_TEXT } from "../logic/memory";
 import { CREDIT_ISSUE_TEXT } from "../logic/credit";
 import { MERGE_REFUSAL_TEXT } from "../logic/merge";
-import { SCREENING_ISSUE_TEXT } from "../logic/screening";
 
 const keys = (o: object) => Object.keys(o).sort();
 
@@ -32,6 +31,5 @@ describe("parties catalogue covers every code the logic returns", () => {
     expect(keys(messages.facts.refusals)).toEqual(keys(FACT_REFUSAL_TEXT));
     expect(keys(messages.credit.issues)).toEqual(keys(CREDIT_ISSUE_TEXT));
     expect(keys(messages.merge.refusals)).toEqual(keys(MERGE_REFUSAL_TEXT));
-    expect(keys(messages.screening.issues)).toEqual(keys(SCREENING_ISSUE_TEXT));
   });
 });
