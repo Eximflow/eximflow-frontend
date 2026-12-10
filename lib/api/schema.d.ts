@@ -419,6 +419,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/ai/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List AI suggestions, for one record or by status
+         * @description Newest first, each with the evidence it was read from and its confidence.
+         */
+        get: operations["list_ai_suggestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ai/suggestions/{ai_suggestion_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept an AI suggestion: write it to its record
+         * @description `If-Match` is the record's ETag where the record is versioned (412 when stale, 428 when
+         *     missing). 403 without the subject type's decide permission; 404 `ai_suggestion_not_found`; 409 `ai_suggestion_already_decided` /
+         *     `ai_suggestion_no_applier`.
+         */
+        post: operations["accept_ai_suggestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ai/suggestions/{ai_suggestion_id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Dismiss an AI suggestion, optionally saying why
+         * @description The record is not changed. 403 without the subject type's decide permission; 404
+         *     `ai_suggestion_not_found`; 409
+         *     `ai_suggestion_already_decided`.
+         */
+        post: operations["dismiss_ai_suggestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/ai/usage": {
         parameters: {
             query?: never;
@@ -477,6 +541,91 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Alerts
+         * @description Everything that needs attention, per record: most severe first, then by due date.
+         */
+        get: operations["list_alerts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Count Alerts
+         * @description How many alerts are open by severity, how many are assigned to the caller and how many
+         *     are snoozed. No filters; snoozed alerts are left out of `total`.
+         */
+        get: operations["count_alerts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/{alert_key}/assignee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Assign Alert
+         * @description Hand the alert to an active member (`null` clears it); they are told in the app.
+         */
+        put: operations["assign_alert"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/{alert_key}/snooze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Snooze Alert
+         * @description Hide the alert until a date (at least an hour, at most 90 days ahead).
+         */
+        post: operations["snooze_alert"];
+        /**
+         * Unsnooze Alert
+         * @description Bring a snoozed alert back at once.
+         */
+        delete: operations["unsnooze_alert"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1121,6 +1270,105 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/billing/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * AI credits: usage this cycle and the rate card
+         * @description Credits used this cycle by feature and by meter, and the current rate per meter.
+         */
+        get: operations["get_credits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/credits/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * AI credits ledger
+         * @description Grants, top-ups, usage, adjustments and expiry, newest first.
+         */
+        get: operations["list_credit_ledger"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/credits/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask the EximFlow team for more AI credits
+         * @description One request open at a time (409 `credit_request_open`, with the open request's reference).
+         *     The EximFlow team is emailed.
+         */
+        post: operations["request_credits"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/credits/requests/{request_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A credit request */
+        get: operations["get_credit_request"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/credits/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * AI credit balance and state
+         * @description The balance, its state (`not_metered`, `ok`, `low`, `exhausted`) and the open request,
+         *     for every member.
+         */
+        get: operations["get_credit_status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/bridge/tally/jobs": {
         parameters: {
             query?: never;
@@ -1199,6 +1447,70 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/business-days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The day N business days after a date
+         * @description Uses the same calendar as every server-side deadline: weekend and public holidays of the country plus this workspace's holiday changes. `days` 0 rolls forward to a business day.
+         */
+        get: operations["calendar_business_days"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/holidays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Holidays of a country and year
+         * @description The public holidays of the country's calendar for the year plus the workspace's own changes, each with its `source`. A library holiday the workspace made a working day is listed with `kind` remove.
+         */
+        get: operations["list_calendar_holidays"];
+        put?: never;
+        /**
+         * Add or remove a holiday for this workspace
+         * @description `add` makes a day a non-business day (a moon-sighted holiday, a port closure); `remove` makes a library holiday a business day. Every deadline of the workspace uses it. Duplicate live change for the same country, subdivision and day: 409 `holiday_override_exists`.
+         */
+        post: operations["add_calendar_holiday_override"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/holidays/{override_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Undo a holiday change
+         * @description Archives the change (the row is kept) and the day reverts to the library.
+         */
+        delete: operations["archive_calendar_holiday_override"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1428,6 +1740,44 @@ export interface paths {
         head?: never;
         /** Edit a claim's details, amounts, dates, survey or root cause */
         patch: operations["update_claim"];
+        trace?: never;
+    };
+    "/api/v1/claims/{claim_id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Attach a file or an existing document to a claim as evidence
+         * @description Either `file` (stored like every document) or `document_id` (an existing document, not
+         *     copied): 422 `evidence_file_or_document` otherwise; 415 for a type documents don't take.
+         */
+        post: operations["add_claim_evidence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/claims/{claim_id}/evidence/{evidence_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove evidence from a claim (the document is kept) */
+        delete: operations["remove_claim_evidence"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/claims/{claim_id}/transitions": {
@@ -1679,6 +2029,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courier-dispatches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List courier dispatches
+         * @description Live dispatches, newest first; `shipment_id` narrows to one shipment.
+         */
+        get: operations["list_courier_dispatches"];
+        put?: never;
+        /**
+         * Record a courier dispatch
+         * @description Original documents sent by courier: courier, AWB, recipient and what was inside. Starts `prepared`. 422 `dispatch_document_foreign` / `dispatch_set_foreign` for a document or set of another shipment, 422 `courier_name_required` for courier `other` without a name.
+         */
+        post: operations["create_courier_dispatch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courier-dispatches/{dispatch_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a courier dispatch */
+        get: operations["get_courier_dispatch"];
+        put?: never;
+        post?: never;
+        /** Archive a courier dispatch */
+        delete: operations["archive_courier_dispatch"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a courier dispatch
+         * @description Fields left out stay as they are; `contents`, when sent, replaces the whole list. `status` moves prepared -> sent -> delivered | returned and stamps `sent_at` / `delivered_at` (now unless given). 409 `dispatch_transition_invalid` for a move that goes back; 422 `dispatch_dates_invalid` for dates the status doesn't have.
+         */
+        patch: operations["update_courier_dispatch"];
+        trace?: never;
+    };
     "/api/v1/customs-declaration-types": {
         parameters: {
             query?: never;
@@ -1825,6 +2221,28 @@ export interface paths {
          *     waiting and alerts: per currency and in the base currency at the listed rates.
          */
         get: operations["owner_dashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboards/owner/profit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Profit of the shipments invoiced in the period
+         * @description Total actual margin in the base currency, margin %, shipments still provisional and the
+         *     five best and worst, from the per-shipment margins (members without margin visibility get no
+         *     amounts).
+         */
+        get: operations["owner_profit"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2193,6 +2611,26 @@ export interface paths {
          * @description A cover page listing the items with originals and copies, then every item's file in order, stored as a `DOCUMENT_SET` document (`merged_document_id`). 409 `set_has_drafts` when a bank presentation holds a document that isn't finalised.
          */
         post: operations["merge_document_set"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/document-sets/{set_id}/reissue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reissue every out-of-date document of a set
+         * @description Each issued, current, out-of-date generated document is drafted again from today's master data and its item is swapped to the new version (position, originals and copies stay); the set goes back to `draft`. One transaction: a failing item changes nothing (its `document_id` is in the error details). 409 `nothing_out_of_date`.
+         */
+        post: operations["reissue_document_set"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3489,6 +3927,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/fx-contracts/{fx_contract_id}/rollover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Roll a forward contract's balance over to a later date and rate */
+        post: operations["rollover_fx_contract"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fx-contracts/{fx_contract_id}/utilisations/{utilisation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Undo a utilisation: balance and status return to what they were */
+        delete: operations["undo_fx_contract_utilisation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fx-contracts/{fx_contract_id}/utilise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a receipt converted under a forward contract
+         * @description The gain or loss is (contract rate - spot rate) x amount in the quote currency. With a
+         *     receipt, it must be in the contract's base currency and not over-used (ADR 0373).
+         */
+        post: operations["utilise_fx_contract"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/fx-rates": {
         parameters: {
             query?: never;
@@ -3605,6 +4098,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/generated-documents/{generated_document_id}/reissue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reissue an out-of-date document from today's master data
+         * @description Drafts the document again in the same lineage (a `proposed` new version that goes through the normal check and finalise). Overrides are not carried over; `dropped_overrides` lists their paths. Needs `If-Match` with the document's `version`. 409 `document_not_issued` or `document_superseded`; 422 `reissue_not_supported`.
+         */
+        post: operations["reissue_generated_document"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/goods-receipts": {
         parameters: {
             query?: never;
@@ -3667,6 +4180,89 @@ export interface paths {
          *     three-way bill depends on it.
          */
         post: operations["reverse_goods_receipt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gov-files/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Generate Gov File
+         * @description Draft the file from the records (one file for all of them), store it as a document linked
+         *     to each record, and return a download link. Nothing is sent to the portal.
+         */
+        post: operations["generate_gov_file"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gov-files/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Gov File
+         * @description Read the portal's response file and record each reference on its invoice. A different
+         *     reference already on an invoice is never overwritten.
+         */
+        post: operations["import_gov_file"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gov-files/kinds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Gov File Kinds
+         * @description The government files the country packs of the workspace's legal entities declare, for
+         *     the record types you can read. `status: to_verify` means the format isn't verified yet.
+         */
+        get: operations["list_gov_file_kinds"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gov-files/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Gov File Runs
+         * @description Files drafted and response files read, newest first.
+         */
+        get: operations["list_gov_file_runs"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4114,6 +4710,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/insurance-declarations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List insurance declarations */
+        get: operations["list_insurance_declarations"];
+        put?: never;
+        /**
+         * Add an insurance declaration for a shipment
+         * @description Values are computed from the policy: CIF basis (freight added for EXW, FCA, FAS, FOB), insured value with the uplift, premium with the rate and the minimum.
+         */
+        post: operations["create_insurance_declaration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/insurance-declarations/{declaration_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get an insurance declaration */
+        get: operations["get_insurance_declaration"];
+        put?: never;
+        post?: never;
+        /** Archive a draft or cancelled insurance declaration */
+        delete: operations["archive_insurance_declaration"];
+        options?: never;
+        head?: never;
+        /** Change a draft insurance declaration */
+        patch: operations["update_insurance_declaration"];
+        trace?: never;
+    };
+    "/api/v1/insurance-declarations/{declaration_id}/transitions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a declaration as declared, certified or cancelled
+         * @description `declared` records that you declared to the insurer (EximFlow sends nothing) and stamps the time and person; `certified` needs the certificate number the insurer issued; `cancelled` needs a reason. A certified or cancelled declaration is final.
+         */
+        post: operations["transition_insurance_declaration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/insurance-policies": {
         parameters: {
             query?: never;
@@ -4179,6 +4835,156 @@ export interface paths {
         get: operations["list_integrations"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/accounting/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Accounting Status
+         * @description Connection status, entries waiting, failed and sent today, and the last success.
+         */
+        get: operations["get_accounting_status"];
+        put?: never;
+        post?: never;
+        /**
+         * Disconnect Accounting
+         * @description Stop syncing and forget the sign-in; the sync log stays. The tokens are revoked at the
+         *     provider after the change is saved (best effort).
+         */
+        delete: operations["disconnect_accounting"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/accounting/{provider}/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Accounting Oauth Callback
+         * @description Where the provider sends the browser back (no sign-in: the state names the workspace).
+         *     Redirects to the accounting page with `?connected=1` or `?error=<code>`.
+         */
+        get: operations["accounting_oauth_callback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/accounting/{provider}/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connect Accounting
+         * @description The provider's sign-in page to send the browser to (valid for 10 minutes, once).
+         */
+        post: operations["connect_accounting"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/accounting/{provider}/mappings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Accounting Mappings
+         * @description The mapping and what sending still needs. `ETag` for PUT.
+         */
+        get: operations["get_accounting_mappings"];
+        /**
+         * Set Accounting Mappings
+         * @description Replace the mapping. Entries that waited for a mapping are queued again.
+         */
+        put: operations["set_accounting_mappings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/accounting/{provider}/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Accounting Options
+         * @description Accounts, tax rates and items in the connected books, to map to.
+         */
+        get: operations["list_accounting_options"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/accounting/{provider}/sync-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Accounting Sync Log
+         * @description Everything sent (or waiting to be sent) to the books, newest first.
+         */
+        get: operations["list_accounting_sync_log"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/accounting/{provider}/sync-log/{accounting_sync_item_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Retry Accounting Sync Item
+         * @description Send a failed or waiting entry again (after fixing what its message says).
+         */
+        post: operations["retry_accounting_sync_item"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4358,6 +5164,70 @@ export interface paths {
          * @description Ask the bridge to read ledger, group, voucher type and stock item names from Tally.
          */
         post: operations["refresh_tally_masters"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/tally/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Tally Reviews
+         * @description Names read back from Tally that a person decides on: several matches, or a linked name
+         *     that is gone from Tally. Newest first.
+         */
+        get: operations["list_tally_reviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/tally/reviews/{tally_review_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve Tally Review
+         * @description `link` a party or product (`party_id`/`product_id`), or point a missing link at a name that
+         *     is in Tally (`tally_name`); or `ignore` the name.
+         */
+        post: operations["resolve_tally_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/tally/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Queue everything not yet in Tally
+         * @description Queue every finalised invoice, credit/debit note and payment from the mapping's start date
+         *     that is not in the sync log yet. Up to 500 records are queued in the request (200); more are
+         *     left to a worker (202), and a second click while that run waits queues nothing new.
+         */
+        post: operations["sync_tally_now"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4954,6 +5824,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/lc-presentations-received/{presentation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a presentation received */
+        get: operations["get_lc_presentation_received"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update a presentation received
+         * @description Only while `received` (409 `presentation_locked`); a new deadline moves the reminder.
+         */
+        patch: operations["update_lc_presentation_received"];
+        trace?: never;
+    };
+    "/api/v1/lc-presentations-received/{presentation_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel a wrongly recorded presentation
+         * @description From `received` or `refused`, with a reason (409 `presentation_not_cancellable`).
+         */
+        post: operations["cancel_lc_presentation_received"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lc-presentations-received/{presentation_id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept or refuse the documents of a presentation
+         * @description `accept` of clean documents: 200 `accepted`. `accept` of discrepant documents: 202 with the
+         *     `accept_lc_discrepancies` approval (never automatic; it commits payment). `refuse` needs a
+         *     reason (422 `reason_required`). Only from `received` (409 `presentation_not_decidable`).
+         */
+        post: operations["decide_lc_presentation_received"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lc-presentations-received/{presentation_id}/payable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make accepted documents payable
+         * @description Drafts a payment out to the LC's supplier for the amount on `due_date` and links it. 422
+         *     `due_date_required`, `supplier_required`; 409 `presentation_not_payable`; the payment's own
+         *     errors propagate unchanged.
+         */
+        post: operations["set_lc_presentation_payable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/lead-intake/{source_token}": {
         parameters: {
             query?: never;
@@ -5205,6 +6160,33 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/letters-of-credit/{letter_of_credit_id}/presentations-received": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the presentations received under an LC
+         * @description Newest notice first.
+         */
+        get: operations["list_lc_presentations_received"];
+        put?: never;
+        /**
+         * Record a presentation received under an import LC
+         * @description Our bank's notice that the supplier presented documents: reference, amount (in the LC's
+         *     currency), documents, the discrepancies it lists and its decision deadline. 409
+         *     `lc_not_applicant_or_not_open`, `presentation_reference_taken`; 422
+         *     `presentation_currency_mismatch`.
+         */
+        post: operations["create_lc_presentation_received"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/letters-of-credit/{letter_of_credit_id}/scrutiny": {
         parameters: {
             query?: never;
@@ -5359,6 +6341,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/licences/{licence_id}/links/from-declaration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Link lines of a filed customs declaration to a licence
+         * @description Each line becomes a `declaration` link with the line's own value: an export declaration's
+         *     lines discharge the obligation, an import declaration's debit `item_id`. Another currency is
+         *     422 `link_currency_mismatch` (never converted); a declaration not yet filed is 422
+         *     `declaration_not_final`.
+         */
+        post: operations["link_licence_declaration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/licences/{licence_id}/links/{link_id}": {
         parameters: {
             query?: never;
@@ -5370,10 +6375,31 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Remove a manually linked line from a licence
+         * Remove a manually or declaration-linked line from a licence
          * @description Lines that follow a relief claim change with the claim (409 `link_from_claim`).
          */
         delete: operations["delete_licence_link"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/licences/{licence_id}/transitions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record the closing application, then the authority's closing
+         * @description `closure_applied` from an open licence, `closed` only after it; the reference is the
+         *     authority's. Anything else is 409 `invalid_transition`. Nothing is filed with the authority.
+         */
+        post: operations["transition_licence"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -6034,6 +7060,243 @@ export interface paths {
          *     `skipped`, or `pending`; `next_step` is where the wizard resumes.
          */
         get: operations["get_onboarding"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List imports from old documents
+         * @description Newest first.
+         */
+        get: operations["list_onboarding_imports"];
+        put?: never;
+        /**
+         * Start an import from old documents
+         * @description A new batch: open, the workspace's country, the AI budget from settings.
+         */
+        post: operations["create_onboarding_import"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get an import from old documents
+         * @description The batch with its file and proposal counts and whether AI reading is on.
+         */
+        get: operations["get_onboarding_import"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Close an import from old documents
+         * @description The end state; refused (409 `onboarding_import_reading`) while files are being read.
+         */
+        post: operations["close_onboarding_import"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the files of an import from old documents
+         * @description In upload order, with each file's progress.
+         */
+        get: operations["list_onboarding_files"];
+        put?: never;
+        /**
+         * Upload files to an import from old documents
+         * @description PDFs, images, Excel/CSV and Tally XML exports. Each file is scanned and classified on its
+         *     own: a bad file gets a `failed` row with its reason (and isn't kept) while the others are
+         *     queued for reading. Empty files are skipped (`skipped`, reason `empty`).
+         */
+        post: operations["upload_onboarding_files"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}/files/{file_id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download a file of an import from old documents
+         * @description The uploaded bytes as an attachment (never rendered inline); 404 `file_not_stored` for a
+         *     file that wasn't kept.
+         */
+        get: operations["get_onboarding_file_content"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Proposed records of an import
+         * @description By kind, then the most often seen first, with evidence and duplicate warnings. Bank
+         *     numbers are masked without `bank:reveal`.
+         */
+        get: operations["list_onboarding_proposals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}/proposals/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept or reject many proposed records
+         * @description Up to 200 ids; each is decided on its own (one refused proposal doesn't undo the others)
+         *     and reported in request order.
+         */
+        post: operations["decide_onboarding_proposals"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}/proposals/{proposal_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One proposed record */
+        get: operations["get_onboarding_proposal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change a proposed record's values
+         * @description `null` or `""` clears a value. The proposal is checked again; `If-Match` required.
+         */
+        patch: operations["edit_onboarding_proposal"];
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}/proposals/{proposal_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept a proposed record
+         * @description Creates the record as manual entry does, or links the proposal to the existing record it
+         *     duplicates (`as_new` creates a new one anyway). `If-Match` required.
+         */
+        post: operations["accept_onboarding_proposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}/proposals/{proposal_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject a proposed record
+         * @description Nothing is created. `If-Match` required.
+         */
+        post: operations["reject_onboarding_proposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/onboarding-imports/{onboarding_import_id}/template-candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Documents of an import that look like templates
+         * @description For each kind of document the customer issues (invoice, proforma, packing list, quotation,
+         *     certificate of origin) found at least twice among the read PDFs, the file to hand to
+         *     template from a sample. Empty while nothing qualifies (or AI reading was off).
+         */
+        get: operations["list_template_candidates"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7004,6 +8267,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/orders/sales-orders/{sales_order_id}/margin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Profit of a sales order, costed against actual
+         * @description Revenue, each cost category, bank charges, realised exchange gain or loss and export incentives, costed (at quotation) against actual (invoices, bills, receipts, incentive claims), with the margin and margin % in the workspace's base currency. `provisional` is true while bills, receipts or incentives are still to come. Callers who may not see margins get `amounts_visible: false` and no amounts. The order's margin is the sum of its shipments' plus what no shipment carries yet.
+         */
+        get: operations["get_sales_order_margin"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/orders/sales-orders/{sales_order_id}/money": {
         parameters: {
             query?: never;
@@ -7016,6 +8299,23 @@ export interface paths {
          * @description The order's money: invoiced, advances received, applied and remaining, what is owed.
          */
         get: operations["get_sales_order_money"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orders/sales-orders/{sales_order_id}/procurement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A sales order's component demand and its procurement coverage */
+        get: operations["sales_order_procurement"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8094,6 +9394,23 @@ export interface paths {
         patch: operations["update_playbook"];
         trace?: never;
     };
+    "/api/v1/portal/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The signed-in outside person, their company, the workspace and what the portal lets them do (401 `portal_sign_in_required`, 403 `portal_not_invited` / `portal_access_suspended`, 409 `portal_workspace_required`) */
+        get: operations["get_portal_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/price-lists": {
         parameters: {
             query?: never;
@@ -8258,6 +9575,42 @@ export interface paths {
         head?: never;
         /** Update Product */
         patch: operations["update_product"];
+        trace?: never;
+    };
+    "/api/v1/products/{product_id}/bom": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The product's active bill of materials (404 `bom_not_found` when it has none) */
+        get: operations["get_bom"];
+        /** Save the whole bill of materials as a new revision (the previous one is kept) */
+        put: operations["put_bom"];
+        post?: never;
+        /** Retire the active bill of materials (its revisions stay readable) */
+        delete: operations["delete_bom"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/products/{product_id}/bom/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every revision of the product's bill of materials, newest first */
+        get: operations["list_bom_revisions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/products/{product_id}/certificates": {
@@ -8597,6 +9950,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/purchasing/demand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Open component demand per component, net of stock and open purchase orders */
+        get: operations["list_demand"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchasing/demand/purchase-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Raise a draft purchase order whose lines serve component demand of several orders */
+        post: operations["create_demand_purchase_order"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchasing/demand/{component_demand_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Clear a demand row's review flag (its BOM or order changed after confirmation) */
+        post: operations["clear_demand_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/purchasing/rfqs": {
         parameters: {
             query?: never;
@@ -8827,7 +10231,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/realisation-requests/{request_id}": {
+    "/api/v1/realisation-requests/{realisation_request_id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -8847,6 +10251,49 @@ export interface paths {
          *     or books internal credit notes on the invoices for a write-off or reduction.
          */
         patch: operations["update_realisation_request"];
+        trace?: never;
+    };
+    "/api/v1/realisation-requests/{realisation_request_id}/letter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft the letter to the bank from the request (a new draft version if one exists)
+         * @description Generated through the document engine as a `REALISATION_REQUEST` document (finalise it
+         *     like any generated document); `letter_document_id` is set. 409 `request_not_draft`.
+         */
+        post: operations["draft_realisation_request_letter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/realisation-requests/{realisation_request_id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Propose sending the finalised letter to the bank by email, for approval
+         * @description Creates one pending `send_document` approval (`approval_id`); nothing is sent until it
+         *     is approved. The request becomes `sent` when the email is delivered. 409 `letter_missing`,
+         *     `letter_not_final`, `request_not_draft`; 422 `bank_party_role`.
+         */
+        post: operations["send_realisation_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/realisations": {
@@ -9184,6 +10631,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/report-schedules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Report schedules of the workspace, by name
+         * @description Filter by the report or dashboard they send, or by status.
+         */
+        get: operations["list_report_schedules"];
+        put?: never;
+        /**
+         * Schedule a report or dashboard by email
+         * @description Members only: `active` at once. Any outside address: `pending_approval` until a person
+         *     approves it in Approvals (`approve_report_schedule`).
+         */
+        post: operations["create_report_schedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/report-schedules/{report_schedule_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A report schedule */
+        get: operations["get_report_schedule"];
+        put?: never;
+        post?: never;
+        /** Archive a report schedule */
+        delete: operations["archive_report_schedule"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a report schedule
+         * @description A change to the target, format, outside recipients, subject or message of a schedule
+         *     with outside recipients asks for a new approval; the cadence and name don't.
+         */
+        patch: operations["update_report_schedule"];
+        trace?: never;
+    };
+    "/api/v1/report-schedules/{report_schedule_id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pause a report schedule */
+        post: operations["pause_report_schedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/report-schedules/{report_schedule_id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore an archived report schedule
+         * @description It returns to the status it had (`active`, `paused`, `pending_approval`...).
+         */
+        post: operations["restore_report_schedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/report-schedules/{report_schedule_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resume a paused report schedule */
+        post: operations["resume_report_schedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/reports": {
         parameters: {
             query?: never;
@@ -9243,6 +10792,31 @@ export interface paths {
         get: operations["get_report"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/{key}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Three to five highlight lines on a report result
+         * @description Runs the report with the posted query as the caller sees it, works out the facts in code
+         *     (totals, top rows, group shares) and has the model word a selection of them. Each line names
+         *     the rows and the figure it is built from; a line with a number that is not in its fact is
+         *     dropped (`dropped` counts them). Known limits: a fact over 50 rows carries no `row_ids`, and
+         *     numbers spelled out in words are not checked. A model failure is a 200 with no highlights.
+         *     Nothing is stored except the AI run.
+         */
+        post: operations["summarise_report"];
         delete?: never;
         options?: never;
         head?: never;
@@ -10433,6 +12007,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shipments/{shipment_id}/costs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Costed against actual costs of a shipment
+         * @description Per cost category: what the quotation's cost sheet costed the shipment at (scaled to the quantity shipped) and what service and goods bills charged it, each converted to the workspace's base currency with the newest recorded rate within 30 days. An item without a rate is listed with `fx_rate: null` and left out of the totals. Callers who may not see costs get `visible: false` and no amounts.
+         */
+        get: operations["get_shipment_costs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/shipments/{shipment_id}/customs-job": {
         parameters: {
             query?: never;
@@ -10479,6 +12073,53 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shipments/{shipment_id}/customs-job/checklists/{version_no}/comparison": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a customs checklist's comparison with our records
+         * @description The stored comparison (`compared_at` null and no findings while never compared).
+         */
+        get: operations["get_customs_checklist_comparison"];
+        put?: never;
+        /**
+         * Compare a customs checklist with our records
+         * @description Field by field (and item by item) against the shipment, invoice, packing list and company
+         *     records. Only the latest pending version, once its reading has finished; can be run again (an
+         *     unchanged difference keeps its decision). Deterministic: no AI is used.
+         */
+        post: operations["compare_customs_checklist"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shipments/{shipment_id}/customs-job/checklists/{version_no}/correction-note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft the correction note to the customs broker
+         * @description Puts the note to the broker, listing the returned checklist's corrections, in Approvals.
+         *     Nothing is sent until a person approves it. Calling again returns the same approval.
+         */
+        post: operations["draft_checklist_correction_note"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/shipments/{shipment_id}/customs-job/checklists/{version_no}/decision": {
         parameters: {
             query?: never;
@@ -10493,6 +12134,27 @@ export interface paths {
          * @description Only the latest version, once. A return lists the corrections for the broker.
          */
         post: operations["decide_customs_checklist"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shipments/{shipment_id}/customs-job/checklists/{version_no}/findings/{finding_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decide a difference found on a customs checklist
+         * @description Ask the broker to correct it, the broker is right, or not important. Only blocking and
+         *     worth-a-check differences of a pending version; send `If-Match` from the finding's version.
+         */
+        post: operations["decide_customs_checklist_finding"];
         delete?: never;
         options?: never;
         head?: never;
@@ -10736,6 +12398,26 @@ export interface paths {
          * @description Per container the packages, gross weight and volume of the packing list against the container type's typical payload and volume, with warnings (over or near payload, over volume, unassigned packages, missing dimensions, mixed dangerous-goods classes). Computed on read; capacities are typical, never exact.
          */
         get: operations["get_load_plan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shipments/{shipment_id}/margin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Profit of a shipment, costed against actual
+         * @description Revenue, each cost category, bank charges, realised exchange gain or loss and export incentives, costed (at quotation) against actual (invoices, bills, receipts, incentive claims), with the margin and margin % in the workspace's base currency. `provisional` is true while bills, receipts or incentives are still to come. Callers who may not see margins get `amounts_visible: false` and no amounts.
+         */
+        get: operations["get_shipment_margin"];
         put?: never;
         post?: never;
         delete?: never;
@@ -12052,6 +13734,28 @@ export interface paths {
         patch: operations["update_workspace"];
         trace?: never;
     };
+    "/api/v1/workspace/access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Whether EximFlow has put this workspace on hold, and what happens next
+         * @description Any member, the hold on or not. `hold` null means the workspace works as usual; otherwise
+         *     `pending_approval` (sign-up under review), `suspended` (paused) or `declined` (sign-up not
+         *     approved), with `since`, the copy to show and whom to contact.
+         */
+        get: operations["get_workspace_access"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspace/brand": {
         parameters: {
             query?: never;
@@ -12451,6 +14155,491 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ops/v1/credits/policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the platform AI credit policy defaults
+         * @description Monthly grant, roll-over, at-zero mode, runaway multiple and low line every workspace
+         *     inherits; `is_default` is true while the code defaults apply.
+         */
+        get: operations["get_credit_policy_defaults"];
+        /**
+         * Change the platform AI credit policy defaults
+         * @description All five fields. Grant and roll-over apply from each workspace's next monthly cycle (a
+         *     raised grant tops up the current month); the rest on the next read.
+         */
+        put: operations["put_credit_policy_defaults"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/credits/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the AI credit rate card
+         * @description The rate in force per meter, and every rate row newest first.
+         */
+        get: operations["get_credit_rates"];
+        put?: never;
+        /**
+         * Add a platform-wide AI credit rate
+         * @description Effective now (no `effective_from`) or later, never in the past: usage before it is
+         *     still charged at the old rate. Existing rows are never edited.
+         */
+        post: operations["add_credit_rate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/credits/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List AI credit top-up requests across workspaces
+         * @description Open requests oldest first (the queue), answered ones newest first.
+         */
+        get: operations["list_credit_requests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/insights/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Recompute today's insights
+         * @description Queue today's snapshot for every active workspace (answers with how many). Operators only;
+         *     reviewers read.
+         */
+        post: operations["refresh_insights"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/insights/workspaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List insights per workspace
+         * @description Activity, adoption funnel, AI usage, credits and internal cost of every workspace over a
+         *     date range (at most 366 days), from the nightly snapshots, with alerts and totals (sign-ups by
+         *     ISO week). Counts and amounts only, never customer content. EximFlow staff only.
+         */
+        get: operations["list_insights"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/insights/workspaces/{workspace_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get one workspace's insights
+         * @description One workspace: its adoption funnel (6 steps), one point per day in the range (days without
+         *     a snapshot are zeros) and AI meters month to date. 404 `workspace_not_found` for an unknown,
+         *     deleted or platform workspace. EximFlow staff only.
+         */
+        get: operations["get_insights"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/limits/defaults": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the platform usage limit defaults
+         * @description All ten keys (nine AI meters, monthly, and seats). A null limit is unlimited, the default.
+         */
+        get: operations["get_limit_defaults"];
+        /**
+         * Change the platform usage limit defaults
+         * @description Replaces the defaults; a key not listed is unlimited. `mode` is `alert_only` (default) or
+         *     `pause`.
+         */
+        put: operations["put_limit_defaults"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the signed-in platform operator
+         * @description Who you are on the operator console, your operator role and how recent your second
+         *     factor is. EximFlow staff only.
+         */
+        get: operations["get_ops_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/settings/signup-approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read whether new sign-ups need approval
+         * @description Off until an operator turns it on.
+         */
+        get: operations["get_signup_approval"];
+        /**
+         * Require approval for new sign-ups, or stop requiring it
+         * @description Affects workspaces created afterwards only; existing workspaces keep their state.
+         */
+        put: operations["put_signup_approval"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/signups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List self-service sign-ups
+         * @description Newest first. Workspaces EximFlow staff provisioned and the platform workspace are never
+         *     listed.
+         */
+        get: operations["list_signups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/signups/{tenant_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve a pending sign-up
+         * @description Lifts the hold, posts the first credit grant and emails the creator.
+         */
+        post: operations["approve_signup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/signups/{tenant_id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decline a pending sign-up
+         * @description Holds the workspace as declined, schedules its deletion and emails the creator.
+         */
+        post: operations["decline_signup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List workspaces with plan, hold, members and credits
+         * @description Newest first; held and pending workspaces included, deleted ones only on request.
+         */
+        get: operations["ops_list_workspaces"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces/{tenant_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read one workspace: members, credits and this month's AI usage */
+        get: operations["ops_get_workspace"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces/{tenant_id}/ai-override": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a workspace's platform AI override
+         * @description `none`, `all_off` or `features_off` (with the features), the reason, when and by whom.
+         */
+        get: operations["ops_get_ai_override"];
+        /**
+         * Turn all AI or chosen AI features off for a workspace, or clear the override
+         * @description Above the workspace's own AI settings: its members see the feature off with reason
+         *     `platform_override`; manual work carries on. `mode: none` restores the workspace's own
+         *     settings. A reason is required to set an override.
+         */
+        put: operations["ops_put_ai_override"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces/{tenant_id}/credit-requests/{request_id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decline an AI credit top-up request
+         * @description Marks the request declined with a note; no credits move.
+         */
+        post: operations["decline_credit_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces/{tenant_id}/credit-requests/{request_id}/grant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Grant an AI credit top-up request
+         * @description Tops the workspace up by `amount` and marks the request granted.
+         */
+        post: operations["grant_credit_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces/{tenant_id}/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a workspace's AI credit account and recent ledger */
+        get: operations["get_workspace_credits"];
+        put?: never;
+        /**
+         * Add or deduct AI credits for a workspace
+         * @description A top-up adds credits; an adjustment corrects the balance (a deduction is negative and
+         *     can't take it below 0). Needs an `Idempotency-Key`; the same key again returns the first
+         *     entry, whatever the body says (nothing is written).
+         */
+        post: operations["change_credits"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces/{tenant_id}/credits/policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a workspace's AI credit policy override and effective policy
+         * @description `ETag` is the override's version (`W/"0"` without one).
+         */
+        get: operations["get_workspace_credit_policy"];
+        /**
+         * Set a workspace's AI credit policy override
+         * @description A full replace: every field present, null inherits the platform default. `If-Match` is
+         *     required (`W/"0"` creates the override).
+         */
+        put: operations["put_workspace_credit_policy"];
+        post?: never;
+        /**
+         * Remove a workspace's AI credit policy override
+         * @description The workspace goes back to the platform defaults; returns the now inherited policy.
+         */
+        delete: operations["delete_workspace_credit_policy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces/{tenant_id}/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a workspace's effective usage limits
+         * @description Per key: the effective limit and mode, whether it comes from this workspace's override or
+         *     the platform default, and this month's usage (seats: active members).
+         */
+        get: operations["get_workspace_limits"];
+        /**
+         * Set or remove a workspace's usage limit overrides
+         * @description Each listed key: a limit and mode, null limit for unlimited, or `inherit` to remove the
+         *     override. Keys not listed are unchanged.
+         */
+        put: operations["put_workspace_limits"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces/{tenant_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resume a suspended workspace */
+        post: operations["ops_resume_workspace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/workspaces/{tenant_id}/suspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Suspend a workspace
+         * @description Members are locked out at once; their data is kept. The reason stays internal.
+         */
+        post: operations["ops_suspend_workspace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -12506,7 +14695,7 @@ export interface components {
          * @description One switch per AI feature. Keys match `AutomationKey` where the feature is an automation.
          * @enum {string}
          */
-        AIFeature: "smart_inbox" | "document_reading" | "document_check" | "document_drafting" | "follow_ups" | "freight_quotes" | "live_tracking" | "collections" | "purser" | "memory" | "skills" | "import_mapping" | "documentation_desk" | "logistics_desk" | "collections_desk" | "sales_desk" | "form_drafts" | "report_questions" | "voice_notes" | "translation";
+        AIFeature: "smart_inbox" | "document_reading" | "document_check" | "document_drafting" | "follow_ups" | "freight_quotes" | "live_tracking" | "collections" | "purser" | "memory" | "skills" | "import_mapping" | "documentation_desk" | "logistics_desk" | "collections_desk" | "sales_desk" | "form_drafts" | "report_questions" | "voice_notes" | "translation" | "external_agents" | "onboarding_import" | "compliance_assist";
         /** AIFeatureRead */
         AIFeatureRead: {
             /** Can Enable */
@@ -12576,6 +14765,13 @@ export interface components {
          * @enum {string}
          */
         AIMode: "off" | "shadow" | "on";
+        /** AIReading */
+        AIReading: {
+            /** Enabled */
+            enabled: boolean;
+            /** Reason */
+            reason: string;
+        };
         /** AIRunDetailRead */
         AIRunDetailRead: {
             /** Approval Id */
@@ -12764,6 +14960,59 @@ export interface components {
             /** Tier */
             tier: string;
         };
+        /** AISuggestionDismiss */
+        AISuggestionDismiss: {
+            /** Reason */
+            reason?: string | null;
+        };
+        /** AISuggestionRead */
+        AISuggestionRead: {
+            /** Ai Run Id */
+            ai_run_id: string | null;
+            /** Confidence */
+            confidence: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Decided At */
+            decided_at: string | null;
+            /** Decided By */
+            decided_by: string | null;
+            /** Decision Reason */
+            decision_reason: string | null;
+            /** Evidence */
+            evidence: {
+                [key: string]: components["schemas"]["JsonValue"];
+            }[];
+            /** Field */
+            field: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Job */
+            job: string;
+            status: components["schemas"]["AISuggestionStatus"];
+            /** Status Label */
+            status_label: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /** Subject Type */
+            subject_type: string;
+            suggested_value: components["schemas"]["JsonValue"];
+        };
+        /**
+         * AISuggestionStatus
+         * @description Where a suggestion stands. None of these means "clear", "final" or "approved".
+         * @enum {string}
+         */
+        AISuggestionStatus: "open" | "accepted" | "dismissed" | "superseded";
         /**
          * AIUsageAllowanceUpdate
          * @description `PUT /ai/usage/allowances/{meter}`: what happens at 100% of the allowance.
@@ -12782,6 +15031,11 @@ export interface components {
             events: number;
             /** Included */
             included: string | null;
+            /**
+             * Locked
+             * @default false
+             */
+            locked: boolean;
             meter: components["schemas"]["Meter"];
             /** Name */
             name: string;
@@ -12846,6 +15100,10 @@ export interface components {
              * @enum {string}
              */
             digest: "off" | "daily" | "twice_daily" | "weekly";
+            /** Purser Custom Role Ids */
+            purser_custom_role_ids: string[];
+            /** Purser Roles */
+            purser_roles: components["schemas"]["Role"][] | null;
             /**
              * Updated At
              * Format: date-time
@@ -12872,6 +15130,10 @@ export interface components {
              * @enum {string}
              */
             digest: "off" | "daily" | "twice_daily" | "weekly";
+            /** Purser Custom Role Ids */
+            purser_custom_role_ids?: string[] | null;
+            /** Purser Roles */
+            purser_roles?: components["schemas"]["Role"][] | null;
         };
         /** AcceptResult */
         AcceptResult: {
@@ -12943,6 +15205,156 @@ export interface components {
              * @description When the request was first made (UTC).
              */
             requested_at: string;
+        };
+        /**
+         * AccountKey
+         * @description The accounts a workspace maps (`accounting_mappings.local_key` for kind `account`).
+         * @enum {string}
+         */
+        AccountKey: "export_sales" | "domestic_sales" | "credit_notes" | "debit_notes" | "bank_charges";
+        /** AccountingConnectRead */
+        AccountingConnectRead: {
+            /** Redirect Url */
+            redirect_url: string;
+        };
+        /**
+         * AccountingConnectionState
+         * @description `not_connected` (never connected), then the stored connection status.
+         * @enum {string}
+         */
+        AccountingConnectionState: "not_connected" | "connected" | "needs_reconnect" | "disconnected";
+        /** AccountingCounts */
+        AccountingCounts: {
+            /** Done Today */
+            done_today: number;
+            /** Failed */
+            failed: number;
+            /** Pending */
+            pending: number;
+            /** Waiting */
+            waiting: number;
+        };
+        /** AccountingMappingsRead */
+        AccountingMappingsRead: {
+            /** Accounts */
+            accounts: {
+                [key: string]: components["schemas"]["MappedRef"];
+            };
+            /** Bank Accounts */
+            bank_accounts: {
+                [key: string]: components["schemas"]["MappedRef"];
+            };
+            /** Items */
+            items: {
+                [key: string]: components["schemas"]["MappedRef"];
+            };
+            /** Missing */
+            missing: string[];
+            provider: components["schemas"]["AccountingProviderKey"];
+            /** Taxes */
+            taxes: {
+                [key: string]: components["schemas"]["MappedRef"];
+            };
+            /** Updated At */
+            updated_at: string | null;
+            /** Version */
+            version: number;
+        };
+        /**
+         * AccountingMappingsUpdate
+         * @description The whole mapping for the provider (replaces what was there).
+         */
+        AccountingMappingsUpdate: {
+            /** Accounts */
+            accounts?: {
+                [key: string]: components["schemas"]["MappedRef"];
+            };
+            /** Bank Accounts */
+            bank_accounts?: {
+                [key: string]: components["schemas"]["MappedRef"];
+            };
+            /** Items */
+            items?: {
+                [key: string]: components["schemas"]["MappedRef"];
+            };
+            /** Taxes */
+            taxes?: {
+                [key: string]: components["schemas"]["MappedRef"];
+            };
+        };
+        /** AccountingOptionsRead */
+        AccountingOptionsRead: {
+            /** Accounts */
+            accounts: components["schemas"]["ExternalAccountRead"][];
+            /** Items */
+            items: components["schemas"]["ExternalItemRead"][];
+            /** Tax Rates */
+            tax_rates: components["schemas"]["ExternalTaxRateRead"][];
+        };
+        /**
+         * AccountingProviderKey
+         * @enum {string}
+         */
+        AccountingProviderKey: "zoho_books" | "xero" | "quickbooks";
+        /** AccountingStatusRead */
+        AccountingStatusRead: {
+            /** Connected At */
+            connected_at: string | null;
+            counts: components["schemas"]["AccountingCounts"];
+            /** External Org Name */
+            external_org_name: string | null;
+            /** Last Success At */
+            last_success_at: string | null;
+            provider: components["schemas"]["AccountingProviderKey"];
+            status: components["schemas"]["AccountingConnectionState"];
+        };
+        /** AccountingSyncItemRead */
+        AccountingSyncItemRead: {
+            action: components["schemas"]["SyncAction"];
+            /** Attempts */
+            attempts: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Done At */
+            done_at: string | null;
+            /** Error Code */
+            error_code: string | null;
+            /** Error Message */
+            error_message: string | null;
+            /** External Id */
+            external_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Next Attempt At */
+            next_attempt_at: string | null;
+            provider: components["schemas"]["AccountingProviderKey"];
+            /**
+             * Record Id
+             * Format: uuid
+             */
+            record_id: string;
+            /** Record Ref */
+            record_ref: string | null;
+            record_type: components["schemas"]["SyncRecordType"];
+            status: components["schemas"]["app__core__accounting_constants__SyncStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** AccountingSyncLogPage */
+        AccountingSyncLogPage: {
+            /** Items */
+            items: components["schemas"]["AccountingSyncItemRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
         };
         /** AccuracyJobRead */
         AccuracyJobRead: {
@@ -13017,12 +15429,12 @@ export interface components {
          * ActionType
          * @enum {string}
          */
-        ActionType: "send_message" | "send_reminder" | "send_document" | "send_buyer_update" | "request_amendment" | "send_payment_reminder" | "submit_shipping_instructions" | "finalize_document" | "select_freight_quote" | "move_money" | "change_bank_details" | "government_filing" | "accept_lc_amendment" | "change_buyer_commitment" | "delete_data" | "confirm_memory" | "adopt_rule" | "apply_record_change" | "submit_lc_application" | "save_to_drive";
+        ActionType: "send_message" | "send_reminder" | "send_document" | "send_buyer_update" | "request_amendment" | "send_payment_reminder" | "submit_shipping_instructions" | "finalize_document" | "select_freight_quote" | "move_money" | "change_bank_details" | "government_filing" | "accept_lc_amendment" | "change_buyer_commitment" | "delete_data" | "confirm_memory" | "adopt_rule" | "apply_record_change" | "submit_lc_application" | "save_to_drive" | "accept_lc_discrepancies" | "submit_booking_request" | "verify_agent_endpoint" | "approve_report_schedule";
         /**
          * ActorType
          * @enum {string}
          */
-        ActorType: "human" | "ai" | "system";
+        ActorType: "human" | "ai" | "system" | "external";
         /** Address */
         "Address-Input": {
             /** City */
@@ -13528,11 +15940,84 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** AlertAction */
+        AlertAction: {
+            /**
+             * Code
+             * @enum {string}
+             */
+            code: "open" | "snooze" | "assign";
+            /** Href */
+            href?: string | null;
+            /** Label */
+            label: string;
+        };
+        /** AlertAmount */
+        AlertAmount: {
+            /** Amount */
+            amount: string | null;
+            /** Currency */
+            currency: string;
+        };
+        /** AlertAssignRequest */
+        AlertAssignRequest: {
+            /** Assignee User Id */
+            assignee_user_id: string | null;
+        };
         /**
          * AlertCode
          * @enum {string}
          */
         AlertCode: "overdue_90_plus" | "overdue" | "shipment_blocking" | "proceeds_deadline_passed" | "proceeds_deadline_near" | "approvals_waiting" | "fx_rates_missing" | "receipts_unmatched" | "advance_on_closed_order";
+        /** AlertCounts */
+        AlertCounts: {
+            /** Assigned To Me */
+            assigned_to_me: number;
+            /** Critical */
+            critical: number;
+            /** Info */
+            info: number;
+            /** Snoozed */
+            snoozed: number;
+            /** Total */
+            total: number;
+            /** Warning */
+            warning: number;
+        };
+        /** AlertItem */
+        AlertItem: {
+            /** Actions */
+            actions: components["schemas"]["AlertAction"][];
+            amount: components["schemas"]["AlertAmount"] | null;
+            /** Assignee Name */
+            assignee_name: string | null;
+            /** Assignee User Id */
+            assignee_user_id: string | null;
+            /** Days Left */
+            days_left: number | null;
+            /** Due On */
+            due_on: string | null;
+            /** Key */
+            key: string;
+            kind: components["schemas"]["AlertKind"];
+            /** Kind Label */
+            kind_label: string;
+            /** Message */
+            message: string | null;
+            severity: components["schemas"]["AlertSeverity"];
+            /** Severity Label */
+            severity_label: string;
+            /** Snoozed Until */
+            snoozed_until: string | null;
+            subject: components["schemas"]["AlertSubject"];
+            /** Title */
+            title: string;
+        };
+        /**
+         * AlertKind
+         * @enum {string}
+         */
+        AlertKind: "proceeds_deadline_passed" | "proceeds_deadline_near" | "lot_expiring_unallocated" | "registration_expiring" | "ebrc_missing" | "lc_shipment_date_near" | "lc_presentation_closing" | "lc_amendment_pending" | "forward_cover_maturing" | "incentive_not_credited" | "quotation_below_margin_floor" | "documents_incomplete" | "scrip_expiring" | "incentive_unclaimed";
         /** AlertLink */
         AlertLink: {
             /** Href */
@@ -13542,11 +16027,43 @@ export interface components {
             /** Subject Type */
             subject_type?: string | null;
         };
+        /** AlertPage */
+        AlertPage: {
+            counts: components["schemas"]["AlertCounts"];
+            /** Items */
+            items: components["schemas"]["AlertItem"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
         /**
          * AlertSeverity
          * @enum {string}
          */
         AlertSeverity: "critical" | "warning" | "info";
+        /** AlertSnoozeRequest */
+        AlertSnoozeRequest: {
+            /** Days */
+            days?: number | null;
+            /** Until */
+            until?: string | null;
+        };
+        /**
+         * AlertSubject
+         * @description The record the alert is about, with its frontend path.
+         */
+        AlertSubject: {
+            /** Href */
+            href: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Ref */
+            ref: string | null;
+            /** Type */
+            type: string;
+        };
         /** AllocateLine */
         AllocateLine: {
             /** Amount */
@@ -13716,7 +16233,7 @@ export interface components {
          * @description One row of a key's request log.
          * @enum {string}
          */
-        ApiKeyOutcome: "allowed" | "route_not_public" | "scope_missing" | "ip_denied" | "rate_limited";
+        ApiKeyOutcome: "allowed" | "route_not_public" | "scope_missing" | "ip_denied" | "rate_limited" | "entity_forbidden";
         /** ApiKeyRead */
         ApiKeyRead: {
             /**
@@ -14033,6 +16550,8 @@ export interface components {
         };
         /** AskRequest */
         AskRequest: {
+            /** Answer Language */
+            answer_language?: string | null;
             /** Content */
             content: string;
         };
@@ -14062,6 +16581,11 @@ export interface components {
             risk_level: components["schemas"]["RiskLevel"];
             tracks: components["schemas"]["ShipmentTracks"];
         };
+        /**
+         * AtZeroMode
+         * @enum {string}
+         */
+        AtZeroMode: "continue_and_alert" | "pause";
         /** AttachmentRead */
         AttachmentRead: {
             /** Document Id */
@@ -14100,6 +16624,11 @@ export interface components {
             document_type_code?: string | null;
             /** Filename */
             filename?: string | null;
+            /**
+             * Out Of Date
+             * @default false
+             */
+            out_of_date: boolean;
         };
         /** AttachmentRouteRead */
         AttachmentRouteRead: {
@@ -14128,6 +16657,23 @@ export interface components {
              */
             subject_id: string;
             subject_type: components["schemas"]["SubjectType"];
+        };
+        /** AttentionBlock */
+        AttentionBlock: {
+            /** Assigned To Me */
+            assigned_to_me: number;
+            /** Critical */
+            critical: number;
+            /** Href */
+            href: string;
+            /** Info */
+            info: number;
+            /** Snoozed */
+            snoozed: number;
+            /** Total */
+            total: number;
+            /** Warning */
+            warning: number;
         };
         /** AuditEntryRead */
         AuditEntryRead: {
@@ -14176,7 +16722,7 @@ export interface components {
          * AutomationKey
          * @enum {string}
          */
-        AutomationKey: "smart_inbox" | "document_reading" | "document_check" | "document_drafting" | "follow_ups" | "freight_quotes" | "live_tracking" | "collections" | "purser" | "documentation_desk" | "logistics_desk" | "collections_desk" | "sales_desk";
+        AutomationKey: "smart_inbox" | "document_reading" | "document_check" | "document_drafting" | "follow_ups" | "freight_quotes" | "live_tracking" | "collections" | "purser" | "documentation_desk" | "logistics_desk" | "collections_desk" | "sales_desk" | "external_agents";
         /** AutomationRead */
         AutomationRead: {
             /** Action Types */
@@ -14814,6 +17360,19 @@ export interface components {
             /** Groups */
             groups: components["schemas"]["Group_SalesOrderRead_"][];
         };
+        /** Body_add_claim_evidence */
+        Body_add_claim_evidence: {
+            /** Document Id */
+            document_id?: string | null;
+            /**
+             * File
+             * @description PDF, PNG, JPEG or TIFF
+             */
+            file?: string | null;
+            kind: components["schemas"]["ClaimEvidenceKind"];
+            /** Note */
+            note?: string | null;
+        };
         /** Body_add_customs_checklist */
         Body_add_customs_checklist: {
             /** Document Id */
@@ -14830,6 +17389,13 @@ export interface components {
         Body_import_ebrcs: {
             /** File */
             file: string;
+        };
+        /** Body_import_gov_file */
+        Body_import_gov_file: {
+            /** File */
+            file: string;
+            /** Kind Code */
+            kind_code: string;
         };
         /** Body_import_statement */
         Body_import_statement: {
@@ -14929,6 +17495,11 @@ export interface components {
             subject_id: string;
             subject_type: components["schemas"]["SubjectType"];
         };
+        /** Body_upload_onboarding_files */
+        Body_upload_onboarding_files: {
+            /** Files */
+            files?: string[] | null;
+        };
         /** Body_upload_signing_certificate */
         Body_upload_signing_certificate: {
             /**
@@ -14942,6 +17513,116 @@ export interface components {
              * @default
              */
             password: string;
+        };
+        /** BomLineIn */
+        BomLineIn: {
+            /**
+             * Component Product Id
+             * Format: uuid
+             */
+            component_product_id: string;
+            /** Note */
+            note?: string | null;
+            /**
+             * Quantity
+             * @description Per one unit of the parent product's own unit, in `unit`.
+             */
+            quantity: number | string;
+            /**
+             * Scrap Pct
+             * @default 0
+             */
+            scrap_pct: number | string;
+            /**
+             * Unit
+             * @description UN/ECE Rec 20; must convert to the component's unit.
+             */
+            unit: string;
+        };
+        /** BomLineRead */
+        BomLineRead: {
+            /** Component Archived */
+            component_archived: boolean;
+            /** Component Name */
+            component_name: string;
+            /**
+             * Component Product Id
+             * Format: uuid
+             */
+            component_product_id: string;
+            /** Component Sku */
+            component_sku: string;
+            /** Component Unit */
+            component_unit: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Line No */
+            line_no: number;
+            /** Note */
+            note: string | null;
+            /** Quantity */
+            quantity: string;
+            /** Scrap Pct */
+            scrap_pct: string;
+            /** Unit */
+            unit: string;
+        };
+        /** BomRead */
+        BomRead: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string | null;
+            /** Ended At */
+            ended_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lines */
+            lines: components["schemas"]["BomLineRead"][];
+            /** Note */
+            note: string | null;
+            /**
+             * Product Id
+             * Format: uuid
+             */
+            product_id: string;
+            /** Revision */
+            revision: number;
+            status: components["schemas"]["BomStatus"];
+        };
+        /**
+         * BomRevisionList
+         * @description Every revision, newest first.
+         */
+        BomRevisionList: {
+            /** Items */
+            items: components["schemas"]["BomRead"][];
+        };
+        /**
+         * BomStatus
+         * @description A revision's state: one `active` per product; replaced ones are `superseded`, a removed
+         *     BOM's last revision is `retired`. Revisions are never edited in place.
+         * @enum {string}
+         */
+        BomStatus: "active" | "superseded" | "retired";
+        /**
+         * BomWrite
+         * @description The whole BOM: saving it creates a new revision (line numbers follow the list order).
+         */
+        BomWrite: {
+            /** Lines */
+            lines: components["schemas"]["BomLineIn"][];
+            /** Note */
+            note?: string | null;
         };
         /**
          * BookingCancel
@@ -15458,6 +18139,8 @@ export interface components {
          * @description A default template shipped with EximFlow; copy it to make your own.
          */
         BuiltinTemplateRead: {
+            /** Countries */
+            countries?: string[] | null;
             document_type_code: components["schemas"]["ComposeDocType"];
             /** Languages */
             languages?: string[];
@@ -15510,6 +18193,20 @@ export interface components {
             /** Changes */
             changes: components["schemas"]["PriceChangeRead"][];
             price_list: components["schemas"]["PriceListRead"];
+        };
+        /** BusinessDay */
+        BusinessDay: {
+            /**
+             * Calendar Known
+             * @description False when the country's pack has no calendar: Saturday-Sunday, no holidays.
+             */
+            calendar_known: boolean;
+            /**
+             * Date
+             * Format: date
+             * @description The day `days` business days after `from`.
+             */
+            date: string;
         };
         /**
          * BuyerImpact
@@ -16564,6 +19261,11 @@ export interface components {
          * @enum {string}
          */
         CheckOperator: "exact" | "normalized_text" | "fuzzy_text" | "numeric_tolerance" | "as_set" | "date_order" | "presence" | "lc_term" | "consistency";
+        /**
+         * CheckResult
+         * @enum {string}
+         */
+        CheckResult: "match" | "blocking" | "check" | "not_read" | "no_reference";
         /** CheckRuleRead */
         CheckRuleRead: {
             /** Field Key */
@@ -16698,6 +19400,79 @@ export interface components {
              */
             shipment_id: string;
         };
+        /** ChecklistComparisonRead */
+        ChecklistComparisonRead: {
+            /**
+             * Checklist Id
+             * Format: uuid
+             */
+            checklist_id: string;
+            /** Compared At */
+            compared_at: string | null;
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Findings */
+            findings: components["schemas"]["ChecklistFindingRead"][];
+            /** Previous Version No */
+            previous_version_no: number | null;
+            status: components["schemas"]["ChecklistStatus"];
+            /** Suggested Corrections */
+            suggested_corrections: components["schemas"]["CorrectionRead"][];
+            summary: components["schemas"]["ChecklistComparisonSummary"];
+            /** Version No */
+            version_no: number;
+        };
+        /** ChecklistComparisonSummary */
+        ChecklistComparisonSummary: {
+            /**
+             * Blocking
+             * @default 0
+             */
+            blocking: number;
+            /**
+             * Changed Unasked
+             * @default 0
+             */
+            changed_unasked: number;
+            /**
+             * Check
+             * @default 0
+             */
+            check: number;
+            /**
+             * Fixed
+             * @default 0
+             */
+            fixed: number;
+            /**
+             * Match
+             * @default 0
+             */
+            match: number;
+            /**
+             * No Reference
+             * @default 0
+             */
+            no_reference: number;
+            /**
+             * Not Read
+             * @default 0
+             */
+            not_read: number;
+            /**
+             * Open Blocking
+             * @default 0
+             */
+            open_blocking: number;
+            /**
+             * Still Open
+             * @default 0
+             */
+            still_open: number;
+        };
         /**
          * ChecklistDecision
          * @enum {string}
@@ -16710,6 +19485,46 @@ export interface components {
             decision: components["schemas"]["ChecklistDecision"];
             /** Note */
             note?: string | null;
+        };
+        /**
+         * ChecklistFindingRead
+         * @description One field or item line. `checklist_value` is the broker's text as read: data, shown as is.
+         */
+        ChecklistFindingRead: {
+            /** Checklist Confirmed */
+            checklist_confirmed: boolean;
+            /** Checklist Value */
+            checklist_value: string | null;
+            /** Decided At */
+            decided_at: string | null;
+            /** Decided By */
+            decided_by: string | null;
+            decision: components["schemas"]["FindingDecision"] | null;
+            /** Decision Note */
+            decision_note: string | null;
+            /** Document Field Id */
+            document_field_id: string | null;
+            /** Field Key */
+            field_key: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string;
+            /** Our Source */
+            our_source: string | null;
+            /** Our Value */
+            our_value: string | null;
+            result: components["schemas"]["CheckResult"];
+            round_status: components["schemas"]["RoundStatus"] | null;
+            /** Row Ref */
+            row_ref: string | null;
+            /** Rule */
+            rule: string;
+            /** Version */
+            version: number;
         };
         /** ChecklistItemCreate */
         ChecklistItemCreate: {
@@ -16947,10 +19762,21 @@ export interface components {
             text: string | null;
             to: components["schemas"]["ClaimStatus"] | null;
         };
+        /**
+         * ClaimEvidenceKind
+         * @description What a file attached to a claim is (frontend `ClaimEvidence.kind`).
+         * @enum {string}
+         */
+        ClaimEvidenceKind: "photo" | "survey_report" | "lab_report" | "invoice" | "packing_list" | "bill_of_lading" | "delivery_receipt" | "correspondence" | "credit_note" | "other";
         /** ClaimEvidenceRead */
         ClaimEvidenceRead: {
             /** Content Type */
             content_type: string;
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
             /** File Name */
             file_name: string;
             /**
@@ -18019,7 +20845,7 @@ export interface components {
          *     `document_types.code`s; LC_COVER is added by migration 0024.
          * @enum {string}
          */
-        ComposeDocType: "PI" | "CI" | "PL" | "SI" | "VGM" | "COO" | "DGD" | "INS" | "LC_COVER" | "DRAFT" | "QUOTATION" | "SUPPLIER_PO" | "BC" | "SHIPPING_ADVICE" | "LC_TERMS" | "COA" | "CLP" | "LABELS";
+        ComposeDocType: "PI" | "CI" | "PL" | "SI" | "VGM" | "COO" | "DGD" | "INS" | "LC_COVER" | "DRAFT" | "QUOTATION" | "SUPPLIER_PO" | "BC" | "SHIPPING_ADVICE" | "LC_TERMS" | "COA" | "CLP" | "LABELS" | "CUSTOMS_INV" | "SLI" | "NON_HAZ" | "NWPD" | "EVD" | "REALISATION_REQUEST";
         /** ConfirmMapping */
         ConfirmMapping: {
             /** Columns */
@@ -18697,6 +21523,31 @@ export interface components {
             /** Note */
             note?: string | null;
         };
+        /** CorrectionNoteIn */
+        CorrectionNoteIn: {
+            /** Note */
+            note?: string | null;
+        };
+        /** CorrectionNoteRead */
+        CorrectionNoteRead: {
+            /**
+             * Approval Id
+             * Format: uuid
+             */
+            approval_id: string;
+            channel: components["schemas"]["Channel"];
+            /** Created */
+            created: boolean;
+            /**
+             * Recipient Party Id
+             * Format: uuid
+             */
+            recipient_party_id: string;
+            route: components["schemas"]["ApprovalRoute"];
+            route_reason: components["schemas"]["RouteReason"];
+            /** Status */
+            status: string;
+        };
         /** CorrectionRead */
         CorrectionRead: {
             /** Expected */
@@ -19144,6 +21995,119 @@ export interface components {
             /** Suggested Cells */
             suggested_cells: string[];
         };
+        /**
+         * Courier
+         * @enum {string}
+         */
+        Courier: "dhl" | "fedex" | "ups" | "aramex" | "tnt" | "bluedart" | "other";
+        /** CourierDispatchCreate */
+        CourierDispatchCreate: {
+            /** Awb */
+            awb: string;
+            /** Contents */
+            contents: components["schemas"]["DispatchContent"][];
+            courier: components["schemas"]["Courier"];
+            /** Courier Name */
+            courier_name?: string | null;
+            /** Document Set Id */
+            document_set_id?: string | null;
+            /** Note */
+            note?: string | null;
+            /** Recipient Country */
+            recipient_country: string;
+            /** Recipient Name */
+            recipient_name?: string | null;
+            /** Recipient Party Id */
+            recipient_party_id?: string | null;
+            /**
+             * Shipment Id
+             * Format: uuid
+             */
+            shipment_id: string;
+        };
+        /** CourierDispatchRead */
+        CourierDispatchRead: {
+            /** Archived At */
+            archived_at: string | null;
+            /** Awb */
+            awb: string;
+            /** Contents */
+            contents: components["schemas"]["DispatchContentRead"][];
+            courier: components["schemas"]["Courier"];
+            /** Courier Name */
+            courier_name: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Delivered At */
+            delivered_at: string | null;
+            /** Document Set Id */
+            document_set_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string | null;
+            /** Recipient Country */
+            recipient_country: string;
+            /** Recipient Name */
+            recipient_name: string;
+            /** Recipient Party Id */
+            recipient_party_id: string | null;
+            /** Sent At */
+            sent_at: string | null;
+            /**
+             * Shipment Id
+             * Format: uuid
+             */
+            shipment_id: string;
+            /** Shipment Ref */
+            shipment_ref: string;
+            status: components["schemas"]["DispatchStatus"];
+            /** Tracking Url */
+            tracking_url: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Version */
+            version: number;
+        };
+        /**
+         * CourierDispatchUpdate
+         * @description Fields left out stay as they are; `contents`, when sent, replaces the whole list.
+         *     `status` moves forward only; `sent_at` / `delivered_at` default to now when the status
+         *     stamps them and can be given to record the real time.
+         */
+        CourierDispatchUpdate: {
+            /** Awb */
+            awb?: string | null;
+            /** Contents */
+            contents?: components["schemas"]["DispatchContent"][] | null;
+            courier?: components["schemas"]["Courier"] | null;
+            /** Courier Name */
+            courier_name?: string | null;
+            /** Delivered At */
+            delivered_at?: string | null;
+            /** Document Set Id */
+            document_set_id?: string | null;
+            /** Note */
+            note?: string | null;
+            /** Recipient Country */
+            recipient_country?: string | null;
+            /** Recipient Name */
+            recipient_name?: string | null;
+            /** Recipient Party Id */
+            recipient_party_id?: string | null;
+            /** Sent At */
+            sent_at?: string | null;
+            status?: components["schemas"]["DispatchStatus"] | null;
+        };
         /** CreditApprovalRequest */
         CreditApprovalRequest: {
             decision: components["schemas"]["CreditDecision"];
@@ -19155,6 +22119,58 @@ export interface components {
          * @enum {string}
          */
         CreditDecision: "approve" | "reject";
+        /**
+         * CreditEntryKind
+         * @description Ledger entry kinds. Mirrored by a CHECK constraint (migration 0704).
+         * @enum {string}
+         */
+        CreditEntryKind: "grant" | "top_up" | "usage" | "adjustment" | "expiry";
+        /** CreditEntryRead */
+        CreditEntryRead: {
+            /** Amount */
+            amount: string;
+            /** Balance After */
+            balance_after: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Credit Request Reference */
+            credit_request_reference: string | null;
+            /** Feature */
+            feature: string | null;
+            /** Feature Name */
+            feature_name: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["CreditEntryKind"];
+            /** Kind Label */
+            kind_label: string;
+            meter: components["schemas"]["Meter"] | null;
+            /** Meter Name */
+            meter_name: string | null;
+            /** Quantity */
+            quantity: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Unfunded */
+            unfunded: string;
+            /** Unit Label */
+            unit_label: string | null;
+        };
+        /** CreditFeatureUsage */
+        CreditFeatureUsage: {
+            /** Credits */
+            credits: string;
+            /** Feature */
+            feature: string;
+            /** Name */
+            name: string;
+        };
         /**
          * CreditHoldRead
          * @description The credit approval a sales order waits for (or got). Amounts are in the workspace base
@@ -19309,6 +22325,63 @@ export interface components {
             /** Valid To */
             valid_to?: string | null;
         };
+        /** CreditMeterUsage */
+        CreditMeterUsage: {
+            /** Credits */
+            credits: string;
+            meter: components["schemas"]["Meter"];
+            /** Name */
+            name: string;
+            /** Quantity */
+            quantity: string;
+            unit: components["schemas"]["MeterUnit"];
+            /** Unit Label */
+            unit_label: string;
+        };
+        /** CreditPolicyOverrideRead */
+        CreditPolicyOverrideRead: {
+            at_zero: components["schemas"]["AtZeroMode"] | null;
+            /** Low Ratio */
+            low_ratio: string | null;
+            /** Monthly Grant */
+            monthly_grant: string | null;
+            /** Note */
+            note: string | null;
+            /** Rollover */
+            rollover: boolean | null;
+            /** Runaway Multiple */
+            runaway_multiple: string | null;
+        };
+        /** CreditPolicyRead */
+        CreditPolicyRead: {
+            at_zero: components["schemas"]["AtZeroMode"];
+            /** Low Ratio */
+            low_ratio: string;
+            /** Monthly Grant */
+            monthly_grant: string;
+            /** Pauses At Zero */
+            pauses_at_zero: boolean;
+            /** Rollover */
+            rollover: boolean;
+            /** Runaway Multiple */
+            runaway_multiple: string;
+        };
+        /** CreditRateRead */
+        CreditRateRead: {
+            /** Credits Per Unit */
+            credits_per_unit: string;
+            /**
+             * Effective From
+             * Format: date-time
+             */
+            effective_from: string;
+            meter: components["schemas"]["Meter"];
+            /** Name */
+            name: string;
+            unit: components["schemas"]["MeterUnit"];
+            /** Unit Label */
+            unit_label: string;
+        };
         /** CreditRead */
         CreditRead: {
             /** Available */
@@ -19323,6 +22396,79 @@ export interface components {
             open_orders: number;
             /** Over Limit */
             over_limit: boolean;
+        };
+        /** CreditRequestCreate */
+        CreditRequestCreate: {
+            /** Reason */
+            reason: string;
+        };
+        /** CreditRequestRead */
+        CreditRequestRead: {
+            /** Balance At Request */
+            balance_at_request: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Granted Amount */
+            granted_amount: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Reason */
+            reason: string;
+            /** Reference */
+            reference: string;
+            /** Resolution Note */
+            resolution_note: string | null;
+            /** Resolved At */
+            resolved_at: string | null;
+            status: components["schemas"]["CreditRequestStatus"];
+        };
+        /**
+         * CreditRequestStatus
+         * @enum {string}
+         */
+        CreditRequestStatus: "open" | "granted" | "declined";
+        /** CreditRequestSummary */
+        CreditRequestSummary: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Reference */
+            reference: string;
+            status: components["schemas"]["CreditRequestStatus"];
+        };
+        /**
+         * CreditState
+         * @enum {string}
+         */
+        CreditState: "not_metered" | "ok" | "low" | "exhausted";
+        /** CreditStatusRead */
+        CreditStatusRead: {
+            /** Balance */
+            balance: string | null;
+            /** Cycle Credited */
+            cycle_credited: string | null;
+            /** Cycle Started At */
+            cycle_started_at: string | null;
+            open_request: components["schemas"]["CreditRequestSummary"] | null;
+            /**
+             * Pauses At Zero
+             * @default false
+             */
+            pauses_at_zero: boolean;
+            state: components["schemas"]["CreditState"];
         };
         /** CreditTermsIn */
         CreditTermsIn: {
@@ -19351,6 +22497,32 @@ export interface components {
             notification_days: number;
             /** Waiting Days */
             waiting_days: number;
+        };
+        /** CreditsOverviewRead */
+        CreditsOverviewRead: {
+            /** Balance */
+            balance: string | null;
+            /** By Feature */
+            by_feature: components["schemas"]["CreditFeatureUsage"][];
+            /** By Meter */
+            by_meter: components["schemas"]["CreditMeterUsage"][];
+            /** Cycle Credited */
+            cycle_credited: string | null;
+            /** Cycle Started At */
+            cycle_started_at: string | null;
+            open_request: components["schemas"]["CreditRequestSummary"] | null;
+            /**
+             * Pauses At Zero
+             * @default false
+             */
+            pauses_at_zero: boolean;
+            /** Rates */
+            rates: components["schemas"]["CreditRateRead"][];
+            state: components["schemas"]["CreditState"];
+            /** Unfunded This Cycle */
+            unfunded_this_cycle: string;
+            /** Used This Cycle */
+            used_this_cycle: string;
         };
         /** CurrencyFigure */
         CurrencyFigure: {
@@ -19665,6 +22837,19 @@ export interface components {
             /** Widgets */
             widgets: components["schemas"]["WidgetRead"][];
         };
+        /** DashboardTarget */
+        DashboardTarget: {
+            /**
+             * Dashboard Id
+             * Format: uuid
+             */
+            dashboard_id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "dashboard";
+        };
         /** DashboardUpdate */
         DashboardUpdate: {
             /** Description */
@@ -19733,6 +22918,24 @@ export interface components {
          * @enum {string}
          */
         DayCount: "calendar" | "working";
+        /** DayPoint */
+        DayPoint: {
+            /** Active Members */
+            active_members: number;
+            /** Ai Events */
+            ai_events: number;
+            /** Credits Used */
+            credits_used: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Events By Family */
+            events_by_family: {
+                [key: string]: number;
+            };
+        };
         /**
          * DcsaEventType
          * @description DCSA Track & Trace event types (stored lower case).
@@ -19751,6 +22954,28 @@ export interface components {
          * @enum {string}
          */
         DeadlineKind: "cutoff" | "document_due" | "sailing" | "arrival" | "invoice_due" | "realisation_due" | "task_due";
+        /** DecideError */
+        DecideError: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+        };
+        /** DecideResult */
+        DecideResult: {
+            error?: components["schemas"]["DecideError"] | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            status: components["schemas"]["ProposalStatus"] | null;
+        };
+        /** DecideResults */
+        DecideResults: {
+            /** Results */
+            results: components["schemas"]["DecideResult"][];
+        };
         /** DecisionsWaiting */
         DecisionsWaiting: {
             /** Count */
@@ -19882,6 +23107,24 @@ export interface components {
             /** Value */
             value: string | null;
         };
+        /**
+         * DeclarationLockRead
+         * @description The filed export declaration that locks this invoice (#650, ADR 0102).
+         */
+        DeclarationLockRead: {
+            /**
+             * Declaration Id
+             * Format: uuid
+             */
+            declaration_id: string;
+            /** Href */
+            href: string;
+            /** Number */
+            number: string | null;
+            status: components["schemas"]["app__core__customs_constants__DeclarationStatus"];
+            /** Type Code */
+            type_code: string;
+        };
         /** DeclarationRead */
         DeclarationRead: {
             /** Base Currency */
@@ -19939,7 +23182,7 @@ export interface components {
             shipment_id: string;
             /** Shipment Ref */
             shipment_ref?: string | null;
-            status: components["schemas"]["DeclarationStatus"];
+            status: components["schemas"]["app__core__customs_constants__DeclarationStatus"];
             /**
              * Status Since
              * Format: date-time
@@ -19976,11 +23219,6 @@ export interface components {
             /** System */
             system?: string | null;
         };
-        /**
-         * DeclarationStatus
-         * @enum {string}
-         */
-        DeclarationStatus: "draft" | "filed" | "cleared" | "completed" | "cancelled";
         /** DeclarationSummary */
         DeclarationSummary: {
             /** Cleared On */
@@ -19996,7 +23234,7 @@ export interface components {
             id: string;
             /** Number */
             number: string | null;
-            status: components["schemas"]["DeclarationStatus"];
+            status: components["schemas"]["app__core__customs_constants__DeclarationStatus"];
             /** Type Code */
             type_code: string;
             /** Type Name */
@@ -20098,6 +23336,192 @@ export interface components {
          * @enum {string}
          */
         DeductibleKind: "amount" | "percent";
+        /**
+         * DemandComponentRead
+         * @description One component's open demand and supply; `suggested_qty` is what to buy net of both.
+         */
+        DemandComponentRead: {
+            /** Available */
+            available: string;
+            /** Component Name */
+            component_name: string;
+            /**
+             * Component Product Id
+             * Format: uuid
+             */
+            component_product_id: string;
+            /** Component Sku */
+            component_sku: string;
+            /** On Order */
+            on_order: string;
+            /** Open Qty */
+            open_qty: string;
+            /** Preferred Supplier Id */
+            preferred_supplier_id: string | null;
+            /** Rows */
+            rows: components["schemas"]["DemandRowRead"][];
+            /** Suggested Qty */
+            suggested_qty: string;
+            /** Unit */
+            unit: string;
+        };
+        /** DemandPOLineIn */
+        DemandPOLineIn: {
+            /** Description */
+            description?: string | null;
+            /**
+             * Product Id
+             * Format: uuid
+             */
+            product_id: string;
+            /** Quantity */
+            quantity: number | string;
+            /** Shares */
+            shares?: components["schemas"]["DemandShareIn"][];
+            /** Unit */
+            unit: string;
+            /** Unit Price */
+            unit_price?: (number | string) | null;
+        };
+        /** DemandPage */
+        DemandPage: {
+            /** Items */
+            items: components["schemas"]["DemandComponentRead"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /**
+         * DemandPurchaseOrderCreate
+         * @description A draft purchase order to one supplier whose lines serve demand rows (each share stored).
+         */
+        DemandPurchaseOrderCreate: {
+            /** Cargo Ready Date */
+            cargo_ready_date?: string | null;
+            /** Currency */
+            currency: string;
+            incoterm?: components["schemas"]["app__core__order_constants__IncotermCode"] | null;
+            /** Lines */
+            lines: components["schemas"]["DemandPOLineIn"][];
+            /** Notes */
+            notes?: string | null;
+            /** Order Date */
+            order_date?: string | null;
+            /** Payment Terms */
+            payment_terms?: string | null;
+            /** Ship To Location Id */
+            ship_to_location_id?: string | null;
+            /**
+             * Supplier Id
+             * Format: uuid
+             */
+            supplier_id: string;
+        };
+        /** DemandPurchaseOrderResult */
+        DemandPurchaseOrderResult: {
+            purchase_order: components["schemas"]["PurchaseOrderDetail"];
+            /** Shares */
+            shares: components["schemas"]["DemandShareRead"][];
+        };
+        /** DemandReviewClear */
+        DemandReviewClear: {
+            /** Note */
+            note?: string | null;
+        };
+        /**
+         * DemandReviewReason
+         * @description Why a component demand row needs a person's review (ADR 0731 §9): its BOM was revised or
+         *     retired, or its sales order changed, after the demand was computed.
+         * @enum {string}
+         */
+        DemandReviewReason: "bom_revised" | "bom_retired" | "order_changed";
+        /**
+         * DemandRowRead
+         * @description One sales line's need of one component, in the component's unit.
+         */
+        DemandRowRead: {
+            /**
+             * Bom Id
+             * Format: uuid
+             */
+            bom_id: string;
+            /** Bom Revision */
+            bom_revision: number;
+            /** Covered Qty */
+            covered_qty: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Line No */
+            line_no: number | null;
+            /** Need By */
+            need_by: string | null;
+            /** Needs Review */
+            needs_review: boolean;
+            /** Open Qty */
+            open_qty: string;
+            /**
+             * Product Id
+             * Format: uuid
+             */
+            product_id: string;
+            /** Product Sku */
+            product_sku: string;
+            /** Required Qty */
+            required_qty: string;
+            review_reason: components["schemas"]["DemandReviewReason"] | null;
+            /** Reviewed At */
+            reviewed_at: string | null;
+            /**
+             * Sales Order Id
+             * Format: uuid
+             */
+            sales_order_id: string;
+            /** Sales Order Line Id */
+            sales_order_line_id: string | null;
+            /** Sales Order Ref */
+            sales_order_ref: string;
+            /** Suggested Qty */
+            suggested_qty: string;
+            /** Unit */
+            unit: string;
+        };
+        /** DemandShareIn */
+        DemandShareIn: {
+            /**
+             * Component Demand Id
+             * Format: uuid
+             */
+            component_demand_id: string;
+            /** Quantity */
+            quantity: number | string;
+        };
+        /** DemandShareRead */
+        DemandShareRead: {
+            /**
+             * Component Demand Id
+             * Format: uuid
+             */
+            component_demand_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Purchase Order Line Id
+             * Format: uuid
+             */
+            purchase_order_line_id: string;
+            /** Quantity */
+            quantity: string;
+            /**
+             * Sales Order Id
+             * Format: uuid
+             */
+            sales_order_id: string;
+        };
         /**
          * DependencyKind
          * @enum {string}
@@ -20842,6 +24266,43 @@ export interface components {
             status?: components["schemas"]["DiscrepancyResolution"] | null;
         };
         /**
+         * DispatchContent
+         * @description One line of what was inside: a document of the shipment, or free text (a covering letter).
+         */
+        DispatchContent: {
+            /**
+             * Copies
+             * @default 0
+             */
+            copies: number;
+            /** Document Id */
+            document_id?: string | null;
+            /** Label */
+            label: string;
+            /**
+             * Originals
+             * @default 1
+             */
+            originals: number;
+        };
+        /** DispatchContentRead */
+        DispatchContentRead: {
+            /** Copies */
+            copies: number;
+            /** Document Id */
+            document_id: string | null;
+            /** Label */
+            label: string;
+            /** Originals */
+            originals: number;
+        };
+        /**
+         * DispatchStatus
+         * @description prepared -> sent -> delivered | returned. Nothing goes back.
+         * @enum {string}
+         */
+        DispatchStatus: "prepared" | "sent" | "delivered" | "returned";
+        /**
          * Disposition
          * @description A person's decision on the goods once the outcome is known.
          * @enum {string}
@@ -21262,6 +24723,11 @@ export interface components {
         };
         /** DocumentSetItemRead */
         DocumentSetItemRead: {
+            /**
+             * Changed Fields
+             * @default []
+             */
+            changed_fields: string[];
             /** Copies */
             copies: number;
             /** Doc Number */
@@ -21277,6 +24743,11 @@ export interface components {
             final: boolean;
             /** Originals */
             originals: number;
+            /**
+             * Out Of Date
+             * @default false
+             */
+            out_of_date: boolean;
             /** Page Count */
             page_count: number | null;
             /** Position */
@@ -21335,6 +24806,35 @@ export interface components {
             updated_at: string;
             /** Version */
             version: number;
+        };
+        /** DocumentSetReissueRead */
+        DocumentSetReissueRead: {
+            document_set: components["schemas"]["DocumentSetRead"];
+            /** Reissued */
+            reissued: components["schemas"]["DocumentSetReissued"][];
+            /**
+             * Unchanged
+             * @default []
+             */
+            unchanged: string[];
+        };
+        /** DocumentSetReissued */
+        DocumentSetReissued: {
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /**
+             * Generated Document Id
+             * Format: uuid
+             */
+            generated_document_id: string;
+            /**
+             * Previous Document Id
+             * Format: uuid
+             */
+            previous_document_id: string;
         };
         /** DocumentSetSend */
         DocumentSetSend: {
@@ -21684,7 +25184,7 @@ export interface components {
          * DraftKind
          * @enum {string}
          */
-        DraftKind: "quotation" | "party" | "contact" | "message";
+        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order";
         /** DraftKindFieldRead */
         DraftKindFieldRead: {
             /** Label */
@@ -21702,7 +25202,7 @@ export interface components {
              * Reason
              * @enum {string}
              */
-            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact";
+            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price";
         };
         /** DraftRunRead */
         DraftRunRead: {
@@ -23125,6 +26625,35 @@ export interface components {
             /** Shipment Ids */
             shipment_ids: string[];
         };
+        /** ExternalAccountRead */
+        ExternalAccountRead: {
+            /** Code */
+            code?: string | null;
+            /** External Id */
+            external_id: string;
+            /** Name */
+            name: string;
+            /** Type */
+            type?: string | null;
+        };
+        /** ExternalItemRead */
+        ExternalItemRead: {
+            /** Code */
+            code?: string | null;
+            /** External Id */
+            external_id: string;
+            /** Name */
+            name: string;
+        };
+        /** ExternalTaxRateRead */
+        ExternalTaxRateRead: {
+            /** External Id */
+            external_id: string;
+            /** Name */
+            name: string;
+            /** Rate */
+            rate?: string | null;
+        };
         /**
          * ExternalUserCreate
          * @description Inviting sends the portal invitation: the member's click is the approval.
@@ -23354,7 +26883,7 @@ export interface components {
          * @description Why a feature is in its effective state; the first switch that is off wins.
          * @enum {string}
          */
-        FeatureReason: "on" | "ai_off_for_deployment" | "feature_off_for_deployment" | "ai_off_for_workspace" | "feature_off_for_workspace" | "shadow_for_deployment" | "shadow_for_workspace" | "shadow_unsupported" | "allowance_exhausted";
+        FeatureReason: "on" | "ai_off_for_deployment" | "feature_off_for_deployment" | "ai_off_for_workspace" | "feature_off_for_workspace" | "shadow_for_deployment" | "shadow_for_workspace" | "shadow_unsupported" | "allowance_exhausted" | "credits_exhausted" | "credits_cap_reached" | "platform_override";
         /** FeeIn */
         FeeIn: {
             /** Amount */
@@ -23498,6 +27027,15 @@ export interface components {
             label: string;
             /** Lowest Confidence */
             lowest_confidence: number | null;
+        };
+        /** FieldIssue */
+        FieldIssue: {
+            /** Code */
+            code: string;
+            /** Field */
+            field: string | null;
+            /** Message */
+            message: string;
         };
         /**
          * FieldKind
@@ -23648,6 +27186,21 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** FileCounts */
+        FileCounts: {
+            /** Failed */
+            failed: number;
+            /** Needs Manual */
+            needs_manual: number;
+            /** Queued */
+            queued: number;
+            /** Read */
+            read: number;
+            /** Reading */
+            reading: number;
+            /** Total */
+            total: number;
+        };
         /** FileLinkCreate */
         FileLinkCreate: {
             /**
@@ -23720,6 +27273,17 @@ export interface components {
              */
             via: "link" | "document";
         };
+        /**
+         * FileReason
+         * @description Why a file needs a person or failed (one message each in `copy.ONBOARDING_IMPORT`).
+         * @enum {string}
+         */
+        FileReason: "ai_off" | "budget_reached" | "no_text" | "render_failed" | "too_large" | "too_many_pages" | "unsupported_type" | "virus_found" | "empty" | "spreadsheet_kind_unclear" | "spreadsheet_unreadable" | "tally_unreadable" | "read_failed" | "not_supported_yet";
+        /**
+         * FileStatus
+         * @enum {string}
+         */
+        FileStatus: "queued" | "reading" | "read" | "needs_manual" | "failed";
         /** FilingDeadlineRead */
         FilingDeadlineRead: {
             /** Condition */
@@ -23760,6 +27324,17 @@ export interface components {
             closed_approval_ids?: string[];
             document: components["schemas"]["DocumentRead"];
             generated_document?: components["schemas"]["GeneratedDocumentRead"] | null;
+        };
+        /**
+         * FindingDecision
+         * @enum {string}
+         */
+        FindingDecision: "ask_broker" | "broker_right" | "dismissed";
+        /** FindingDecisionIn */
+        FindingDecisionIn: {
+            decision: components["schemas"]["FindingDecision"];
+            /** Note */
+            note?: string | null;
         };
         /** FindingRead */
         FindingRead: {
@@ -23887,6 +27462,25 @@ export interface components {
             /** Step No */
             step_no: number;
             tone: components["schemas"]["Tone"] | null;
+        };
+        /**
+         * ForwardUtilisationRead
+         * @description Part of a forward contract used by this receipt (ADR 0373).
+         */
+        ForwardUtilisationRead: {
+            /** Amount */
+            amount: string;
+            /**
+             * Fx Contract Id
+             * Format: uuid
+             */
+            fx_contract_id: string;
+            /** Gain Loss */
+            gain_loss: string;
+            /** Rate */
+            rate: string;
+            /** Ref */
+            ref: string;
         };
         /**
          * FreeTimeKind
@@ -24237,6 +27831,16 @@ export interface components {
             /** Unit */
             unit: string;
         };
+        /** FunnelStep */
+        FunnelStep: {
+            /** At */
+            at: string | null;
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "created" | "first_party" | "first_shipment" | "first_document_issued" | "first_ai_use" | "first_approval";
+        };
         /** FxContractCancel */
         FxContractCancel: {
             /** Cancelled On */
@@ -24343,6 +27947,21 @@ export interface components {
             /** Version */
             version: number;
         };
+        /**
+         * FxContractRollover
+         * @description Move the balance to a later maturity at a new rate (#240).
+         */
+        FxContractRollover: {
+            /** Rolled On */
+            rolled_on?: string | null;
+            /**
+             * To Maturity
+             * Format: date
+             */
+            to_maturity: string;
+            /** To Rate */
+            to_rate: number | string;
+        };
         /** FxContractRolloverRead */
         FxContractRolloverRead: {
             /** Amount */
@@ -24414,6 +28033,22 @@ export interface components {
              * Format: date
              */
             utilised_on: string;
+        };
+        /**
+         * FxContractUtilise
+         * @description A receipt converted under the contract (#240).
+         */
+        FxContractUtilise: {
+            /** Amount */
+            amount: number | string;
+            /** Payment Id */
+            payment_id?: string | null;
+            /** Reference */
+            reference?: string | null;
+            /** Spot Rate */
+            spot_rate: number | string;
+            /** Utilised On */
+            utilised_on?: string | null;
         };
         /**
          * FxRateBasis
@@ -24628,6 +28263,8 @@ export interface components {
             purchase_order_id?: string | null;
             /** Quotation Id */
             quotation_id?: string | null;
+            /** Realisation Request Id */
+            realisation_request_id?: string | null;
             /** Sales Order Id */
             sales_order_id?: string | null;
             /** Shipment Id */
@@ -24635,6 +28272,18 @@ export interface components {
             /** Template Id */
             template_id?: string | null;
             type: components["schemas"]["ComposeDocType"];
+        };
+        /**
+         * GeneratedDocumentMeta
+         * @description --- #311 Which buyer variant a document applied (ADR 0358); empty when none.
+         */
+        GeneratedDocumentMeta: {
+            /** Buyer Variant Id */
+            buyer_variant_id?: string | null;
+            /** Buyer Variant Version */
+            buyer_variant_version?: number | null;
+            /** Notes */
+            notes?: string[];
         };
         /** GeneratedDocumentPage */
         GeneratedDocumentPage: {
@@ -24654,6 +28303,11 @@ export interface components {
             approval_status: components["schemas"]["ApprovalStatus"] | null;
             /** Blocking Count */
             blocking_count: number;
+            /**
+             * Changed Fields
+             * @default []
+             */
+            changed_fields: string[];
             /** Check Run Id */
             check_run_id: string | null;
             /** Context Sha256 */
@@ -24700,16 +28354,26 @@ export interface components {
             lineage_id: string;
             /** Locale */
             locale: string;
+            meta?: components["schemas"]["GeneratedDocumentMeta"];
             /** Mime Type */
             mime_type: string;
+            /**
+             * Out Of Date
+             * @default false
+             */
+            out_of_date: boolean;
             /** Purchase Order Id */
             purchase_order_id?: string | null;
             /** Quotation Id */
             quotation_id?: string | null;
+            /** Realisation Request Id */
+            realisation_request_id?: string | null;
             /** Sales Order Id */
             sales_order_id: string | null;
             /** Shipment Id */
             shipment_id: string | null;
+            /** Staleness Checked At */
+            staleness_checked_at?: string | null;
             status: components["schemas"]["GeneratedStatus"];
             /** Template Id */
             template_id: string | null;
@@ -24717,6 +28381,11 @@ export interface components {
             template_ref: string;
             /** Variant */
             variant: string;
+            /**
+             * Version
+             * @default 1
+             */
+            version: number;
         };
         /**
          * GeneratedDocumentRef
@@ -24980,6 +28649,108 @@ export interface components {
             /** Notes */
             notes?: string | null;
         };
+        /**
+         * GovFileDirection
+         * @enum {string}
+         */
+        GovFileDirection: "export_file" | "import_response";
+        /**
+         * GovFileFormat
+         * @enum {string}
+         */
+        GovFileFormat: "json" | "xml" | "xlsx" | "csv";
+        /** GovFileGenerate */
+        GovFileGenerate: {
+            /** Kind Code */
+            kind_code: string;
+            /** Record Ids */
+            record_ids: string[];
+        };
+        /** GovFileKindRead */
+        GovFileKindRead: {
+            /** Code */
+            code: string;
+            direction: components["schemas"]["GovFileDirection"];
+            format: components["schemas"]["GovFileFormat"];
+            /** Member State */
+            member_state: string | null;
+            /** Name */
+            name: string;
+            /** Pack */
+            pack: string;
+            record_type: components["schemas"]["GovFileRecordType"];
+            /** Required Fields */
+            required_fields: string[];
+            /** Schema Version */
+            schema_version: string;
+            status: components["schemas"]["FactStatus"];
+        };
+        /**
+         * GovFileOutcome
+         * @description What happened to one row of an imported response file.
+         * @enum {string}
+         */
+        GovFileOutcome: "applied" | "already_recorded" | "conflict" | "not_found" | "invalid";
+        /**
+         * GovFileRecordType
+         * @enum {string}
+         */
+        GovFileRecordType: "invoice" | "shipment";
+        /**
+         * GovFileRowRead
+         * @description One row of a response file: `line` as the pack numbered it, `identifier` our invoice
+         *     number, `record_id` the invoice it matched.
+         */
+        GovFileRowRead: {
+            /** Identifier */
+            identifier: string | null;
+            /** Line */
+            line: number;
+            /** Message */
+            message: string | null;
+            outcome: components["schemas"]["GovFileOutcome"];
+            /** Record Id */
+            record_id: string | null;
+        };
+        /** GovFileRunRead */
+        GovFileRunRead: {
+            /** Applied Count */
+            applied_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string | null;
+            direction: components["schemas"]["GovFileDirection"];
+            /** Document Id */
+            document_id: string | null;
+            /** Download Url */
+            download_url?: string | null;
+            /** Expires At */
+            expires_at?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind Code */
+            kind_code: string;
+            /** Pack */
+            pack: string;
+            /** Problem Count */
+            problem_count: number;
+            /** Problems */
+            problems: components["schemas"]["GovFileRowRead"][];
+            /** Record Ids */
+            record_ids: string[];
+            record_type: components["schemas"]["GovFileRecordType"];
+            /** Row Count */
+            row_count: number;
+            /** Rows */
+            rows?: components["schemas"]["GovFileRowRead"][] | null;
+        };
         /** GroupSummary */
         GroupSummary: {
             /**
@@ -25154,6 +28925,117 @@ export interface components {
         HiddenFieldRead: {
             field_class: components["schemas"]["FieldClass"];
             resource?: components["schemas"]["SensitiveResource"] | null;
+        };
+        /**
+         * HighlightTone
+         * @enum {string}
+         */
+        HighlightTone: "ok" | "warn" | "block" | "neutral";
+        /** HolidayItem */
+        HolidayItem: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            kind: components["schemas"]["HolidayOverrideKind"] | null;
+            /** Name */
+            name: string;
+            /** Override Id */
+            override_id: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "library" | "workspace";
+        };
+        /** HolidayList */
+        HolidayList: {
+            /** Calendar Known */
+            calendar_known: boolean;
+            /** Country */
+            country: string;
+            /** Items */
+            items: components["schemas"]["HolidayItem"][];
+            /** Overrides */
+            overrides: components["schemas"]["HolidayOverrideItem"][];
+            /** Year */
+            year: number;
+        };
+        /** HolidayOverrideCreate */
+        HolidayOverrideCreate: {
+            /** Country */
+            country: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            kind: components["schemas"]["HolidayOverrideKind"];
+            /** Reason */
+            reason: string;
+            /** Subdivision */
+            subdivision?: string | null;
+        };
+        /**
+         * HolidayOverrideItem
+         * @description Every live override of the year, so a person can always find and undo one.
+         */
+        HolidayOverrideItem: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Effective */
+            effective: boolean;
+            kind: components["schemas"]["HolidayOverrideKind"];
+            /**
+             * Override Id
+             * Format: uuid
+             */
+            override_id: string;
+            /** Reason */
+            reason: string;
+            /** Subdivision */
+            subdivision: string | null;
+        };
+        /**
+         * HolidayOverrideKind
+         * @enum {string}
+         */
+        HolidayOverrideKind: "add" | "remove";
+        /** HolidayOverrideRead */
+        HolidayOverrideRead: {
+            /** Archived At */
+            archived_at: string | null;
+            /** Country */
+            country: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["HolidayOverrideKind"];
+            /** Reason */
+            reason: string;
+            /** Subdivision */
+            subdivision: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /**
          * HolidaySource
@@ -25543,6 +29425,16 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** IncentiveProgrammeRow */
+        IncentiveProgrammeRow: {
+            /** Count */
+            count: number;
+            pending: components["schemas"]["MoneyFigure"];
+            /** Programme Code */
+            programme_code: string;
+            /** Programme Name */
+            programme_name: string;
+        };
         /**
          * IncentiveRateIn
          * @description An export incentive programme of the workspace's country pack: a typed rate (% of FOB), or
@@ -25640,6 +29532,8 @@ export interface components {
             claim_type_name?: string | null;
             /** Claimed Amount */
             claimed_amount: string | null;
+            /** Claimed Amount Source */
+            claimed_amount_source?: ("person" | "declaration") | null;
             /**
              * Created At
              * Format: date-time
@@ -25745,6 +29639,16 @@ export interface components {
             /** Scrip Ref */
             scrip_ref?: string | null;
             status?: components["schemas"]["IncentiveStatus"] | null;
+        };
+        /** IncentivesPendingBlock */
+        IncentivesPendingBlock: {
+            /** Applies */
+            applies: boolean;
+            /** Href */
+            href: string;
+            /** Programmes */
+            programmes: components["schemas"]["IncentiveProgrammeRow"][];
+            total: components["schemas"]["MoneyFigure"];
         };
         /**
          * IncotermPlaceType
@@ -26209,6 +30113,145 @@ export interface components {
             status?: ("completed" | "cancelled") | null;
             /** Supplier Coa Document Id */
             supplier_coa_document_id?: string | null;
+        };
+        /** InsuranceDeclarationCreate */
+        InsuranceDeclarationCreate: {
+            /** Buyer Name */
+            buyer_name?: string | null;
+            /**
+             * Departure Date
+             * Format: date
+             */
+            departure_date: string;
+            /** Destination */
+            destination?: string | null;
+            freight?: components["schemas"]["Money-Input"] | null;
+            /** Goods Description */
+            goods_description?: string | null;
+            incoterm: components["schemas"]["app__core__shipment_constants__IncotermCode"];
+            invoice_value: components["schemas"]["Money-Input"];
+            mode: components["schemas"]["TransportMode-Input"];
+            /** Origin */
+            origin?: string | null;
+            /**
+             * Policy Id
+             * Format: uuid
+             */
+            policy_id: string;
+            /**
+             * Shipment Id
+             * Format: uuid
+             */
+            shipment_id: string;
+            /**
+             * Shipment Ref
+             * @description Read-only; ignored.
+             */
+            shipment_ref?: string | null;
+            /** Uplift Pct */
+            uplift_pct?: (number | string) | null;
+        };
+        /** InsuranceDeclarationRead */
+        InsuranceDeclarationRead: {
+            /** Archived At */
+            archived_at: string | null;
+            /** Buyer Name */
+            buyer_name: string;
+            /** Cancel Reason */
+            cancel_reason: string | null;
+            /** Certificate No */
+            certificate_no: string | null;
+            cif_value: components["schemas"]["Money-Output"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Declared At */
+            declared_at: string | null;
+            /** Declared By Name */
+            declared_by_name: string | null;
+            /**
+             * Departure Date
+             * Format: date
+             */
+            departure_date: string;
+            /** Destination */
+            destination: string;
+            freight: components["schemas"]["Money-Output"] | null;
+            /** Goods Description */
+            goods_description: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Incoterm */
+            incoterm: string;
+            insured_value: components["schemas"]["Money-Output"];
+            invoice_value: components["schemas"]["Money-Output"];
+            /** Late */
+            late: boolean;
+            /** Mode */
+            mode: string;
+            /** Origin */
+            origin: string;
+            /** Over Limit */
+            over_limit: boolean;
+            /** Over Limit Kind */
+            over_limit_kind: ("per_shipment" | "annual") | null;
+            /**
+             * Policy Id
+             * Format: uuid
+             */
+            policy_id: string;
+            /** Policy No */
+            policy_no: string;
+            premium: components["schemas"]["Money-Output"];
+            /** Rate Pct */
+            rate_pct: string;
+            /** Ref */
+            ref: string;
+            /**
+             * Shipment Id
+             * Format: uuid
+             */
+            shipment_id: string;
+            /** Shipment Ref */
+            shipment_ref: string;
+            status: components["schemas"]["app__models__insurance_declaration__DeclarationStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Uplift Pct */
+            uplift_pct: string;
+            /** Version */
+            version: number;
+        };
+        /**
+         * InsuranceDeclarationUpdate
+         * @description PATCH, draft only: only the fields sent change. The figures are recomputed from the policy's
+         *     current terms. The policy and the shipment can't change (cancel and declare again).
+         */
+        InsuranceDeclarationUpdate: {
+            /** Buyer Name */
+            buyer_name?: string | null;
+            /** Departure Date */
+            departure_date?: string | null;
+            /** Destination */
+            destination?: string | null;
+            freight?: components["schemas"]["Money-Input"] | null;
+            /** Goods Description */
+            goods_description?: string | null;
+            incoterm?: components["schemas"]["app__core__shipment_constants__IncotermCode"] | null;
+            invoice_value?: components["schemas"]["Money-Input"] | null;
+            mode?: components["schemas"]["TransportMode-Input"] | null;
+            /** Origin */
+            origin?: string | null;
+            /** Uplift Pct */
+            uplift_pct?: (number | string) | null;
         };
         /** InsurancePolicyCreate */
         InsurancePolicyCreate: {
@@ -26681,6 +30724,7 @@ export interface components {
             days_overdue: number;
             /** Debited Amount */
             debited_amount?: string | null;
+            declaration_lock?: components["schemas"]["DeclarationLockRead"] | null;
             /**
              * Due Date
              * Format: date
@@ -26750,6 +30794,8 @@ export interface components {
          *     when it was computed from payment terms).
          */
         InvoiceFinalize: {
+            /** Declaration Amendment Event Id */
+            declaration_amendment_event_id?: string | null;
             /** Issue Date */
             issue_date?: string | null;
         };
@@ -26997,6 +31043,8 @@ export interface components {
             amount?: (number | string) | null;
             /** Buyer Reference */
             buyer_reference?: string | null;
+            /** Declaration Amendment Event Id */
+            declaration_amendment_event_id?: string | null;
             /** Due Date */
             due_date?: string | null;
             /** Issue Date */
@@ -27054,6 +31102,11 @@ export interface components {
             ignored: number;
         };
         /**
+         * ItemKey
+         * @enum {string}
+         */
+        ItemKey: "sales";
+        /**
          * ItemOutcome
          * @description What the bridge reports per item.
          * @enum {string}
@@ -27083,7 +31136,7 @@ export interface components {
              * Format: uuid
              */
             id: string;
-            status: components["schemas"]["SyncStatus"];
+            status: components["schemas"]["app__core__tally_constants__SyncStatus"];
         };
         /** JobResult */
         JobResult: {
@@ -27099,6 +31152,11 @@ export interface components {
              * Format: uuid
              */
             job_id: string;
+            /**
+             * Parked
+             * @default false
+             */
+            parked: boolean;
             /** Released */
             released: string[];
         };
@@ -27969,6 +32027,139 @@ export interface components {
          * @enum {string}
          */
         LCLinkType: "sales_order" | "shipment";
+        /** LCPresentationCancelIn */
+        LCPresentationCancelIn: {
+            /** Reason */
+            reason?: string | null;
+        };
+        /** LCPresentationDecideIn */
+        LCPresentationDecideIn: {
+            decision: components["schemas"]["PresentationDecision"];
+            /** Reason */
+            reason?: string | null;
+        };
+        /** LCPresentationPayableIn */
+        LCPresentationPayableIn: {
+            /** Due Date */
+            due_date?: string | null;
+        };
+        /** LCPresentationReceivedCreate */
+        LCPresentationReceivedCreate: {
+            /** Amount */
+            amount: number | string;
+            /** Currency */
+            currency: string;
+            /** Decision Due On */
+            decision_due_on?: string | null;
+            /** Discrepancies */
+            discrepancies?: components["schemas"]["PresentationDiscrepancy"][];
+            /** Documents */
+            documents?: components["schemas"]["PresentedDocument"][];
+            /**
+             * Notified On
+             * Format: date
+             */
+            notified_on: string;
+            /** Reference */
+            reference: string;
+        };
+        /** LCPresentationReceivedRead */
+        LCPresentationReceivedRead: {
+            /** Amount */
+            amount: string;
+            /** Approval Id */
+            approval_id: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /** Decided At */
+            decided_at: string | null;
+            /** Decision Due On */
+            decision_due_on: string | null;
+            /** Decision Reason */
+            decision_reason: string | null;
+            /** Discrepancies */
+            discrepancies: components["schemas"]["PresentationDiscrepancy"][];
+            /** Discrepant */
+            discrepant: boolean;
+            /** Documents */
+            documents: components["schemas"]["PresentedDocument"][];
+            /** Due Date */
+            due_date: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lc Number */
+            lc_number: string | null;
+            /**
+             * Letter Of Credit Id
+             * Format: uuid
+             */
+            letter_of_credit_id: string;
+            /**
+             * Notified On
+             * Format: date
+             */
+            notified_on: string;
+            /** Outgoing Payment Id */
+            outgoing_payment_id: string | null;
+            /** Outgoing Payment Ref */
+            outgoing_payment_ref: string | null;
+            /** Reference */
+            reference: string;
+            status: components["schemas"]["LCPresentationReceivedStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Version */
+            version: number;
+        };
+        /**
+         * LCPresentationReceivedStatus
+         * @description A supplier's presentation our bank notified us of under an import (applicant) LC.
+         * @enum {string}
+         */
+        LCPresentationReceivedStatus: "received" | "under_review" | "accepted" | "refused" | "payable" | "paid" | "cancelled";
+        /**
+         * LCPresentationReceivedUpdate
+         * @description PATCH: only the fields sent change (only while `received`).
+         */
+        LCPresentationReceivedUpdate: {
+            /** Amount */
+            amount?: (number | string) | null;
+            /** Currency */
+            currency?: string | null;
+            /** Decision Due On */
+            decision_due_on?: string | null;
+            /** Discrepancies */
+            discrepancies?: components["schemas"]["PresentationDiscrepancy"][] | null;
+            /** Documents */
+            documents?: components["schemas"]["PresentedDocument"][] | null;
+            /** Notified On */
+            notified_on?: string | null;
+            /** Reference */
+            reference?: string | null;
+        };
+        /**
+         * LCPresentationUnderReview
+         * @description 202 to `accept` with discrepancies: the approval that will accept the documents.
+         */
+        LCPresentationUnderReview: {
+            /**
+             * Approval Id
+             * Format: uuid
+             */
+            approval_id: string;
+            status: components["schemas"]["LCPresentationReceivedStatus"];
+        };
         /** LCRead */
         LCRead: {
             /** Additional Amounts */
@@ -29036,6 +33227,40 @@ export interface components {
             programme_code: string;
         };
         /**
+         * LicenceDeclarationLink
+         * @description Link lines of a final customs declaration recorded in EximFlow. An export declaration's
+         *     lines discharge the obligation; an import declaration's lines debit `item_id` (required then).
+         *     `line_nos` null links every line.
+         */
+        LicenceDeclarationLink: {
+            /**
+             * Customs Declaration Id
+             * Format: uuid
+             */
+            customs_declaration_id: string;
+            /** Item Id */
+            item_id?: string | null;
+            /** Line Nos */
+            line_nos?: number[] | null;
+        };
+        /**
+         * LicenceDue
+         * @description The nearest date still open, for the compliance calendar.
+         */
+        LicenceDue: {
+            kind: components["schemas"]["LicenceDueKind"];
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+        };
+        /**
+         * LicenceDueKind
+         * @enum {string}
+         */
+        LicenceDueKind: "import_validity" | "obligation_due" | "closing_due";
+        /**
          * LicenceEndUser
          * @description An end user the licence names: a party of the workspace, or a name and country.
          */
@@ -29175,6 +33400,8 @@ export interface components {
             authorisation_label: string | null;
             /** Closed On */
             closed_on: string | null;
+            /** Closing Due On */
+            closing_due_on: string | null;
             /**
              * Created At
              * Format: date-time
@@ -29214,6 +33441,7 @@ export interface components {
             items: components["schemas"]["LicenceItemRead"][];
             /** Links */
             links: components["schemas"]["LicenceLinkRead"][];
+            next_due: components["schemas"]["LicenceDue"] | null;
             /** Notes */
             notes: string | null;
             /** Number */
@@ -29238,6 +33466,26 @@ export interface components {
             warnings: string[];
         };
         /**
+         * LicenceTransition
+         * @description Record the closing application, then the authority's closing (a person files; we record).
+         *     `reference` is the authority's (India: the EODC application / EODC number).
+         */
+        LicenceTransition: {
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+            /** Reference */
+            reference: string;
+            to: components["schemas"]["LicenceTransitionTo"];
+        };
+        /**
+         * LicenceTransitionTo
+         * @enum {string}
+         */
+        LicenceTransitionTo: "closure_applied" | "closed";
+        /**
          * LicenceUpdate
          * @description PATCH: only the fields sent change. `items` replaces the list, only while no link names an
          *     item (409 `licence_items_in_use`).
@@ -29258,6 +33506,11 @@ export interface components {
             /** Notes */
             notes?: string | null;
         };
+        /**
+         * LimitMode
+         * @enum {string}
+         */
+        LimitMode: "alert_only" | "pause";
         /**
          * LineCancelRequest
          * @description Cancel `qty` of a line, or (without `qty`) short-close its whole open balance.
@@ -30067,6 +34320,13 @@ export interface components {
             tracks: components["schemas"]["ShipmentTracks"];
             vessel_position?: components["schemas"]["TrackingMapPosition"] | null;
         };
+        /** MappedRef */
+        MappedRef: {
+            /** External Id */
+            external_id: string;
+            /** External Name */
+            external_name?: string | null;
+        };
         /** MappingsRead */
         MappingsRead: {
             /** Bank Charges Ledger */
@@ -30265,6 +34525,60 @@ export interface components {
          * @enum {string}
          */
         MarginDecision: "requested" | "approved" | "rejected";
+        /** MarginLineRead */
+        MarginLineRead: {
+            /** Actual */
+            actual: string | null;
+            /** Costed */
+            costed: string | null;
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "revenue" | "product_cost" | "freight" | "customs_broker" | "inland" | "insurance" | "inspection" | "bank_charges" | "fx" | "incentives" | "other";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "income" | "cost";
+            /** Label */
+            label: string;
+        };
+        /** MarginRead */
+        MarginRead: {
+            /** Actual Margin */
+            actual_margin: string | null;
+            /** Actual Margin Pct */
+            actual_margin_pct: string | null;
+            /** Amounts Visible */
+            amounts_visible: boolean;
+            /** Costed Margin */
+            costed_margin: string | null;
+            /** Costed Margin Pct */
+            costed_margin_pct: string | null;
+            /** Currency */
+            currency: string;
+            /** Lines */
+            lines: components["schemas"]["MarginLineRead"][];
+            /** Provisional */
+            provisional: boolean;
+            /** Provisional Reasons */
+            provisional_reasons: string[];
+            /** Shipment Id */
+            shipment_id: string | null;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Subject Type
+             * @enum {string}
+             */
+            subject_type: "shipment" | "sales_order";
+            /** Unconverted */
+            unconverted: boolean;
+        };
         /**
          * MarineClause
          * @enum {string}
@@ -30440,6 +34754,8 @@ export interface components {
         MasterListKind: "units" | "package_types" | "ports";
         /** MasterName */
         MasterName: {
+            /** Guid */
+            guid?: string | null;
             /** Name */
             name: string;
             /** Parent */
@@ -30521,6 +34837,11 @@ export interface components {
         /** MeRead */
         MeRead: {
             custom_role?: components["schemas"]["CustomRoleRef"] | null;
+            /**
+             * Early Access
+             * @default false
+             */
+            early_access: boolean;
             /** Email */
             email: string;
             /** Full Name */
@@ -30538,6 +34859,8 @@ export interface components {
             permissions: components["schemas"]["Permission"][];
             /** Phone */
             phone?: string | null;
+            /** Plan Code */
+            plan_code?: string | null;
             role: components["schemas"]["Role"];
             tenant: components["schemas"]["TenantRead"];
             /** Timezone */
@@ -30547,6 +34870,7 @@ export interface components {
              * Format: uuid
              */
             user_id: string;
+            workspace_hold?: components["schemas"]["PlatformHold"] | null;
         };
         /** MeUpdate */
         MeUpdate: {
@@ -31124,6 +35448,16 @@ export interface components {
          * @enum {string}
          */
         Meter: "document_pages_read" | "messages_analysed" | "ai_drafts" | "autonomous_actions" | "assistant_questions" | "voice_minutes" | "ai_managed_records" | "external_agent_calls" | "tracked_containers";
+        /** MeterLine */
+        MeterLine: {
+            /** Cost Usd */
+            cost_usd: string;
+            /** Credits */
+            credits: string;
+            meter: components["schemas"]["Meter"];
+            /** Quantity */
+            quantity: string;
+        };
         /**
          * MeterUnit
          * @enum {string}
@@ -31447,7 +35781,7 @@ export interface components {
          * @description What a notification is about; preferences are kept per kind.
          * @enum {string}
          */
-        NotificationKind: "task_assigned" | "task_reminder" | "mention" | "approval_waiting" | "cutoff_near" | "payment_overdue" | "shipment_alert" | "export_ready" | "ai_allowance" | "expiry_reminder" | "integration_failed" | "access_request" | "lead_received" | "automation_demoted" | "autonomy_digest";
+        NotificationKind: "task_assigned" | "task_reminder" | "mention" | "approval_waiting" | "cutoff_near" | "payment_overdue" | "shipment_alert" | "export_ready" | "ai_allowance" | "expiry_reminder" | "integration_failed" | "access_request" | "lead_received" | "automation_demoted" | "autonomy_digest" | "enquiry_assigned" | "alert_assigned";
         /** NotificationPage */
         NotificationPage: {
             /** Items */
@@ -31584,6 +35918,104 @@ export interface components {
             /** Template */
             template: string;
         };
+        /** OnboardingFileRead */
+        OnboardingFileRead: {
+            /** Cost Usd */
+            cost_usd: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Doc Type */
+            doc_type: string | null;
+            /** Facts */
+            facts: {
+                [key: string]: string;
+            };
+            /** Filename */
+            filename: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Import Id */
+            import_id: string | null;
+            /** Message */
+            message: string | null;
+            /** Mime Type */
+            mime_type: string;
+            /**
+             * Onboarding Import Id
+             * Format: uuid
+             */
+            onboarding_import_id: string;
+            /** Page Count */
+            page_count: number | null;
+            /** Proposals Count */
+            proposals_count: number;
+            /** Read At */
+            read_at: string | null;
+            reason: components["schemas"]["FileReason"] | null;
+            /** Size Bytes */
+            size_bytes: number;
+            source_kind: components["schemas"]["SourceKind"];
+            status: components["schemas"]["FileStatus"];
+        };
+        /** OnboardingImportCreate */
+        OnboardingImportCreate: {
+            /** Name */
+            name?: string | null;
+        };
+        /** OnboardingImportRead */
+        OnboardingImportRead: {
+            ai: components["schemas"]["AIReading"];
+            /** Budget Usd */
+            budget_usd: string;
+            /** Closed At */
+            closed_at: string | null;
+            /** Cost Usd */
+            cost_usd: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string | null;
+            files: components["schemas"]["FileCounts"];
+            /** Home Country */
+            home_country: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Last Consolidated At */
+            last_consolidated_at: string | null;
+            /** Name */
+            name: string | null;
+            proposals: components["schemas"]["ProposalCounts"];
+            /** Proposals By Kind */
+            proposals_by_kind: {
+                [key: string]: components["schemas"]["ProposalCounts"];
+            };
+            /** Reading */
+            reading: boolean;
+            status: components["schemas"]["OnboardingImportStatus"];
+            /** Summary */
+            summary: {
+                [key: string]: unknown;
+            };
+            /** Version */
+            version: number;
+        };
+        /**
+         * OnboardingImportStatus
+         * @enum {string}
+         */
+        OnboardingImportStatus: "open" | "closed";
         /**
          * OnboardingMark
          * @description What a person recorded for a step (stored).
@@ -31602,6 +36034,57 @@ export interface components {
             code: string;
             /** Message */
             message: string;
+        };
+        /** OnboardingProposalRead */
+        OnboardingProposalRead: {
+            /** Confidence */
+            confidence: number | null;
+            created_record: components["schemas"]["RecordRef"] | null;
+            /** Decided At */
+            decided_at: string | null;
+            /** Decided By */
+            decided_by: string | null;
+            duplicate_of: components["schemas"]["RecordRef"] | null;
+            /** Duplicate Reason */
+            duplicate_reason: string | null;
+            /** Edited Fields */
+            edited_fields: string[];
+            /** Errors */
+            errors: components["schemas"]["FieldIssue"][];
+            /** Evidence */
+            evidence: components["schemas"]["app__schemas__onboarding_import__EvidenceRead"][];
+            /** Field Confidence */
+            field_confidence: {
+                [key: string]: number;
+            };
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["ProposalKind"];
+            /** Occurrences */
+            occurrences: number;
+            /**
+             * Onboarding Import Id
+             * Format: uuid
+             */
+            onboarding_import_id: string;
+            source: components["schemas"]["ProposalSource"];
+            status: components["schemas"]["ProposalStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Values */
+            values: {
+                [key: string]: string;
+            };
+            /** Version */
+            version: number;
+            /** Warnings */
+            warnings: components["schemas"]["FieldIssue"][];
         };
         /** OnboardingRead */
         OnboardingRead: {
@@ -31673,6 +36156,16 @@ export interface components {
             /** @description `done` when the step's data exists, `skipped` when a person skipped it and it has no data yet, else `pending`. */
             state: components["schemas"]["OnboardingState"];
         };
+        /** OnboardingUploadResult */
+        OnboardingUploadResult: {
+            /** Items */
+            items: components["schemas"]["OnboardingFileRead"][];
+            /**
+             * Skipped
+             * @default []
+             */
+            skipped: components["schemas"]["SkippedFile"][];
+        };
         /**
          * OpenItemRead
          * @description One line of the plan: the "Next steps" a person works from, AI on or off.
@@ -31720,6 +36213,523 @@ export interface components {
             receivables: components["schemas"]["ReceivablesSummary"];
         };
         /**
+         * OperatorRole
+         * @enum {string}
+         */
+        OperatorRole: "operator" | "reviewer";
+        /** OpsAIOverrideRead */
+        OpsAIOverrideRead: {
+            /** Features */
+            features: components["schemas"]["AIFeature"][];
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "none" | "all_off" | "features_off";
+            /** Reason */
+            reason: string | null;
+            /** Set At */
+            set_at: string | null;
+            /** Set By Email */
+            set_by_email: string | null;
+        };
+        /**
+         * OpsAIOverrideWrite
+         * @description `none` clears the override; `all_off` turns every AI feature off; `features_off` the ones
+         *     listed. `features` is required (non-empty) for `features_off` and empty otherwise; `reason`
+         *     (1..500, trimmed) is required unless the mode is `none`.
+         */
+        OpsAIOverrideWrite: {
+            /** Features */
+            features?: components["schemas"]["AIFeature"][];
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "none" | "all_off" | "features_off";
+            /** Reason */
+            reason?: string | null;
+        };
+        /** OpsCreditAccountRead */
+        OpsCreditAccountRead: {
+            /** Balance */
+            balance: string | null;
+            /** Cycle Credited */
+            cycle_credited: string | null;
+            /** Cycle Started At */
+            cycle_started_at: string | null;
+            /** Entries */
+            entries: components["schemas"]["OpsCreditEntryRead"][];
+            state: components["schemas"]["CreditState"];
+            /** Used This Cycle */
+            used_this_cycle: string;
+            workspace: components["schemas"]["OpsWorkspaceRef"];
+        };
+        /**
+         * OpsCreditChange
+         * @description Add credits (`top_up`: more than 0) or correct the balance (`adjustment`: not 0, a
+         *     deduction is negative). At most 4 decimal places.
+         */
+        OpsCreditChange: {
+            /** Amount */
+            amount: number | string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "top_up" | "adjustment";
+            /** Reason */
+            reason: string;
+        };
+        /** OpsCreditEntryRead */
+        OpsCreditEntryRead: {
+            /** Actor Label */
+            actor_label: string | null;
+            /** Amount */
+            amount: string;
+            /** Balance After */
+            balance_after: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Feature */
+            feature: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["CreditEntryKind"];
+            meter: components["schemas"]["Meter"] | null;
+            /** Quantity */
+            quantity: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Unfunded */
+            unfunded: string;
+        };
+        /** OpsCreditPolicyDefaultsRead */
+        OpsCreditPolicyDefaultsRead: {
+            /** Is Default */
+            is_default: boolean;
+            policy: components["schemas"]["CreditPolicyRead"];
+            /** Updated At */
+            updated_at: string | null;
+            /** Updated By Email */
+            updated_by_email: string | null;
+        };
+        /**
+         * OpsCreditPolicyDefaultsUpdate
+         * @description Every field required: the whole platform default.
+         */
+        OpsCreditPolicyDefaultsUpdate: {
+            at_zero: components["schemas"]["AtZeroMode"];
+            /** Low Ratio */
+            low_ratio: number | string;
+            /** Monthly Grant */
+            monthly_grant: number | string;
+            /** Rollover */
+            rollover: boolean;
+            /** Runaway Multiple */
+            runaway_multiple: number | string;
+        };
+        /**
+         * OpsCreditPolicyOverrideUpdate
+         * @description A full replace: every policy field must be present; null inherits the platform default.
+         */
+        OpsCreditPolicyOverrideUpdate: {
+            at_zero: components["schemas"]["AtZeroMode"] | null;
+            /** Low Ratio */
+            low_ratio: number | string | null;
+            /** Monthly Grant */
+            monthly_grant: number | string | null;
+            /** Note */
+            note?: string | null;
+            /** Rollover */
+            rollover: boolean | null;
+            /** Runaway Multiple */
+            runaway_multiple: number | string | null;
+        };
+        /**
+         * OpsCreditRateCreate
+         * @description A new platform-wide rate for one meter, effective now (no `effective_from`) or later,
+         *     never in the past (at most 60 s back for clock skew, at most 366 days ahead).
+         */
+        OpsCreditRateCreate: {
+            /** Credits Per Unit */
+            credits_per_unit: number | string;
+            /** Effective From */
+            effective_from?: string | null;
+            meter: components["schemas"]["Meter"];
+            /** Note */
+            note: string;
+        };
+        /** OpsCreditRateRead */
+        OpsCreditRateRead: {
+            /** Credits Per Unit */
+            credits_per_unit: string;
+            /**
+             * Effective From
+             * Format: date-time
+             */
+            effective_from: string;
+            meter: components["schemas"]["Meter"];
+            /** Note */
+            note: string | null;
+        };
+        /** OpsCreditRatesRead */
+        OpsCreditRatesRead: {
+            /** Current */
+            current: components["schemas"]["OpsCreditRateRead"][];
+            /** History */
+            history: components["schemas"]["OpsCreditRateRead"][];
+        };
+        /** OpsCreditRequestDecline */
+        OpsCreditRequestDecline: {
+            /** Note */
+            note: string;
+        };
+        /** OpsCreditRequestGrant */
+        OpsCreditRequestGrant: {
+            /** Amount */
+            amount: number | string;
+            /** Note */
+            note?: string | null;
+        };
+        /** OpsCreditRequestRead */
+        OpsCreditRequestRead: {
+            /** Balance At Request */
+            balance_at_request: string;
+            /** Balance Now */
+            balance_now: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Granted Amount */
+            granted_amount: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Reason */
+            reason: string;
+            /** Reference */
+            reference: string;
+            /** Requested By Email */
+            requested_by_email: string | null;
+            /** Resolution Note */
+            resolution_note: string | null;
+            /** Resolved At */
+            resolved_at: string | null;
+            /** Resolved By Label */
+            resolved_by_label: string | null;
+            status: components["schemas"]["CreditRequestStatus"];
+            /** Version */
+            version: number;
+            workspace: components["schemas"]["OpsWorkspaceRef"];
+        };
+        /** OpsInsightsDetail */
+        OpsInsightsDetail: {
+            /** Cost Usd Mtd */
+            cost_usd_mtd: string;
+            /** Days */
+            days: components["schemas"]["DayPoint"][];
+            /** Funnel */
+            funnel: components["schemas"]["FunnelStep"][];
+            /** Meters Mtd */
+            meters_mtd: components["schemas"]["MeterLine"][];
+            workspace: components["schemas"]["OpsInsightsRow"];
+        };
+        /** OpsInsightsList */
+        OpsInsightsList: {
+            /** As Of */
+            as_of: string | null;
+            /** Items */
+            items: components["schemas"]["OpsInsightsRow"][];
+            /**
+             * Range From
+             * Format: date
+             */
+            range_from: string;
+            /**
+             * Range To
+             * Format: date
+             */
+            range_to: string;
+            totals: components["schemas"]["OpsInsightsTotals"];
+        };
+        /** OpsInsightsRefreshed */
+        OpsInsightsRefreshed: {
+            /** Enqueued */
+            enqueued: number;
+        };
+        /** OpsInsightsRow */
+        OpsInsightsRow: {
+            /** Active Members 7D */
+            active_members_7d: number;
+            /** Ai Events Range */
+            ai_events_range: number;
+            /** Alerts */
+            alerts: ("near_zero" | "exhausted" | "inactive_7d" | "stalled_onboarding")[];
+            /** Cost Usd Range */
+            cost_usd_range: string;
+            /** Country */
+            country: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            credit_state: components["schemas"]["CreditState"];
+            /** Credits Balance */
+            credits_balance: string | null;
+            /** Credits Unfunded Range */
+            credits_unfunded_range: string;
+            /** Credits Used Range */
+            credits_used_range: string;
+            /** Funnel Reached */
+            funnel_reached: number;
+            /** Last Active At */
+            last_active_at: string | null;
+            /** Members */
+            members: number;
+            /** Name */
+            name: string;
+            /** Open Credit Requests */
+            open_credit_requests: number;
+            /** Plan Code */
+            plan_code: string | null;
+            /** Slug */
+            slug: string;
+            /**
+             * Workspace Id
+             * Format: uuid
+             */
+            workspace_id: string;
+        };
+        /** OpsInsightsTotals */
+        OpsInsightsTotals: {
+            /** Active 7D */
+            active_7d: number;
+            /** Cost Usd Range */
+            cost_usd_range: string;
+            /** Credits Used Range */
+            credits_used_range: string;
+            /** Signups By Week */
+            signups_by_week: components["schemas"]["WeekCount"][];
+            /** Workspaces */
+            workspaces: number;
+        };
+        /**
+         * OpsLimitDefault
+         * @description One platform default; keys not listed are unlimited.
+         */
+        OpsLimitDefault: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "document_pages_read" | "messages_analysed" | "ai_drafts" | "autonomous_actions" | "assistant_questions" | "voice_minutes" | "ai_managed_records" | "external_agent_calls" | "tracked_containers" | "seats";
+            /** Limit */
+            limit?: number | string | null;
+            /** @default alert_only */
+            mode: components["schemas"]["LimitMode"];
+        };
+        /** OpsLimitDefaultRead */
+        OpsLimitDefaultRead: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "document_pages_read" | "messages_analysed" | "ai_drafts" | "autonomous_actions" | "assistant_questions" | "voice_minutes" | "ai_managed_records" | "external_agent_calls" | "tracked_containers" | "seats";
+            /** Limit */
+            limit: string | null;
+            mode: components["schemas"]["LimitMode"];
+            /** Unit */
+            unit: string;
+        };
+        /** OpsLimitDefaultsRead */
+        OpsLimitDefaultsRead: {
+            /**
+             * Is Default
+             * @description True while no platform default has been saved.
+             */
+            is_default: boolean;
+            /**
+             * Limits
+             * @description All ten keys; null limit = unlimited.
+             */
+            limits: components["schemas"]["OpsLimitDefaultRead"][];
+        };
+        /** OpsLimitDefaultsUpdate */
+        OpsLimitDefaultsUpdate: {
+            /** Limits */
+            limits: components["schemas"]["OpsLimitDefault"][];
+            /** Reason */
+            reason: string;
+        };
+        /** OpsLimitRead */
+        OpsLimitRead: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "document_pages_read" | "messages_analysed" | "ai_drafts" | "autonomous_actions" | "assistant_questions" | "voice_minutes" | "ai_managed_records" | "external_agent_calls" | "tracked_containers" | "seats";
+            /** Limit */
+            limit: string | null;
+            mode: components["schemas"]["LimitMode"];
+            /** Overridden */
+            overridden: boolean;
+            /** Paused */
+            paused: boolean;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "workspace" | "plan" | "platform";
+            /** Unit */
+            unit: string;
+            /** Used */
+            used: string;
+        };
+        /**
+         * OpsLimitWrite
+         * @description One workspace override. `inherit` removes the override (the platform default applies
+         *     again); otherwise `limit` null = unlimited for this workspace.
+         */
+        OpsLimitWrite: {
+            /**
+             * Inherit
+             * @default false
+             */
+            inherit: boolean;
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "document_pages_read" | "messages_analysed" | "ai_drafts" | "autonomous_actions" | "assistant_questions" | "voice_minutes" | "ai_managed_records" | "external_agent_calls" | "tracked_containers" | "seats";
+            /** Limit */
+            limit?: number | string | null;
+            /** @default alert_only */
+            mode: components["schemas"]["LimitMode"];
+        };
+        /** OpsLimitsRead */
+        OpsLimitsRead: {
+            /**
+             * Limits
+             * @description All ten keys.
+             */
+            limits: components["schemas"]["OpsLimitRead"][];
+            /** Period */
+            period: string;
+        };
+        /** OpsLimitsWrite */
+        OpsLimitsWrite: {
+            /** Limits */
+            limits: components["schemas"]["OpsLimitWrite"][];
+            /** Reason */
+            reason: string;
+        };
+        /** OpsMemberRead */
+        OpsMemberRead: {
+            /** Email */
+            email: string;
+            /** Full Name */
+            full_name: string;
+            /**
+             * Joined At
+             * Format: date-time
+             */
+            joined_at: string;
+            /** Last Active At */
+            last_active_at: string | null;
+            role: components["schemas"]["Role"];
+            /** Status */
+            status: string;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
+        /**
+         * OpsOperatorRead
+         * @description The signed-in platform operator.
+         */
+        OpsOperatorRead: {
+            /**
+             * Added At
+             * Format: date-time
+             */
+            added_at: string;
+            /**
+             * Email
+             * @example ops@example.test
+             */
+            email: string;
+            /**
+             * Full Name
+             * @example Synthetic Operator
+             */
+            full_name: string;
+            role: components["schemas"]["OperatorRole"];
+            /**
+             * Step Up Age Minutes
+             * @description Minutes since the second factor was verified in this session.
+             */
+            step_up_age_minutes: number;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
+        /** OpsSignupRead */
+        OpsSignupRead: {
+            /** Base Currency */
+            base_currency: string;
+            /** Country */
+            country: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Creator Email
+             * @example founder@quicktrade.example
+             */
+            creator_email: string | null;
+            /** Decided At */
+            decided_at?: string | null;
+            /** Decision Note */
+            decision_note?: string | null;
+            /**
+             * Deletion Scheduled For
+             * @description Declined sign-ups only: when the workspace is deleted.
+             */
+            deletion_scheduled_for?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "active" | "declined";
+            /**
+             * Tenant Id
+             * Format: uuid
+             */
+            tenant_id: string;
+            /** Trade Roles */
+            trade_roles: string[];
+        };
+        /**
          * OpsState
          * @description Where the cargo is. Imports use the same line (sailed = left the origin port).
          * @enum {string}
@@ -31737,6 +36747,149 @@ export interface components {
              */
             since: string;
             state: components["schemas"]["OpsState"];
+        };
+        /** OpsUsageLine */
+        OpsUsageLine: {
+            /** Credits */
+            credits: string;
+            meter: components["schemas"]["Meter"];
+            /** Quantity */
+            quantity: string;
+        };
+        /** OpsWorkspaceCreditPolicyRead */
+        OpsWorkspaceCreditPolicyRead: {
+            effective: components["schemas"]["CreditPolicyRead"];
+            override: components["schemas"]["CreditPolicyOverrideRead"] | null;
+            /** Sources */
+            sources: {
+                [key: string]: "workspace" | "platform";
+            };
+            /** Updated At */
+            updated_at: string | null;
+            /** Updated By Email */
+            updated_by_email: string | null;
+            /** Version */
+            version: number;
+            workspace: components["schemas"]["OpsWorkspaceRef"];
+        };
+        /** OpsWorkspaceDetail */
+        OpsWorkspaceDetail: {
+            ai_override: components["schemas"]["OpsAIOverrideRead"];
+            /** Base Currency */
+            base_currency: string;
+            /** Cost Usd Mtd */
+            cost_usd_mtd: string;
+            /** Country */
+            country: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            credit_state: components["schemas"]["CreditState"];
+            /** Credits Balance */
+            credits_balance: string | null;
+            /** Credits Cycle Credited */
+            credits_cycle_credited: string | null;
+            /** Credits Cycle Started At */
+            credits_cycle_started_at: string | null;
+            /** Credits Used Cycle */
+            credits_used_cycle: string;
+            hold: components["schemas"]["PlatformHold"] | null;
+            /**
+             * Hold Reason
+             * @description Internal: operators only, never shown to members.
+             */
+            hold_reason: string | null;
+            /** Hold Since */
+            hold_since: string | null;
+            /** Members */
+            members: number;
+            /** Members List */
+            members_list: components["schemas"]["OpsMemberRead"][];
+            /** Name */
+            name: string;
+            /** Open Credit Request Reference */
+            open_credit_request_reference: string | null;
+            /** Plan Code */
+            plan_code: string | null;
+            /** Slug */
+            slug: string;
+            /** Status */
+            status: string;
+            /**
+             * Tenant Id
+             * Format: uuid
+             */
+            tenant_id: string;
+            /** Timezone */
+            timezone: string;
+            /** Trade Roles */
+            trade_roles: string[];
+            /** Usage */
+            usage: components["schemas"]["OpsUsageLine"][];
+            /** Usage Period */
+            usage_period: string;
+        };
+        /** OpsWorkspaceRef */
+        OpsWorkspaceRef: {
+            /** Country */
+            country: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /**
+             * Tenant Id
+             * Format: uuid
+             */
+            tenant_id: string;
+        };
+        /** OpsWorkspaceResume */
+        OpsWorkspaceResume: {
+            /** Note */
+            note?: string | null;
+        };
+        /** OpsWorkspaceRow */
+        OpsWorkspaceRow: {
+            /** Base Currency */
+            base_currency: string;
+            /** Country */
+            country: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            credit_state: components["schemas"]["CreditState"];
+            /** Credits Balance */
+            credits_balance: string | null;
+            hold: components["schemas"]["PlatformHold"] | null;
+            /** Hold Since */
+            hold_since: string | null;
+            /** Members */
+            members: number;
+            /** Name */
+            name: string;
+            /** Plan Code */
+            plan_code: string | null;
+            /** Slug */
+            slug: string;
+            /** Status */
+            status: string;
+            /**
+             * Tenant Id
+             * Format: uuid
+             */
+            tenant_id: string;
+        };
+        /**
+         * OpsWorkspaceSuspend
+         * @description The reason is trimmed; a blank one is refused.
+         */
+        OpsWorkspaceSuspend: {
+            /** Reason */
+            reason: string;
         };
         /** OrderBook */
         OrderBook: {
@@ -32054,11 +37207,21 @@ export interface components {
             agreement_code: string | null;
             /** Code */
             code: string;
+            /**
+             * Criteria
+             * @default []
+             */
+            criteria: string[];
             /** Issuing Body Kind */
             issuing_body_kind: string;
             kind: components["schemas"]["OriginKind"];
             /** Name */
             name: string;
+            /**
+             * Self Certified
+             * @default false
+             */
+            self_certified: boolean;
             /** Verified */
             verified: boolean;
         };
@@ -32627,6 +37790,7 @@ export interface components {
              * Format: date
              */
             as_of: string;
+            attention: components["schemas"]["AttentionBlock"];
             /** Base Currency */
             base_currency: string;
             cash: components["schemas"]["CashBlock"];
@@ -32635,16 +37799,60 @@ export interface components {
              * Format: date-time
              */
             generated_at: string;
+            incentives_pending: components["schemas"]["IncentivesPendingBlock"];
             /** Missing Rates */
             missing_rates: string[];
             order_book: components["schemas"]["OrderBook"];
             overdue: components["schemas"]["OverdueBlock"];
+            /** Pipeline */
+            pipeline: components["schemas"]["app__schemas__dashboard__PipelineStage"][];
             proceeds: components["schemas"]["ProceedsBlock"];
             /** Rates */
             rates: components["schemas"]["FxRateUsed"][];
             shipments_at_risk: components["schemas"]["ShipmentsAtRisk"];
             /** Time Zone */
             time_zone: string;
+            /** Top Buyers */
+            top_buyers: components["schemas"]["TopBuyer"][];
+            turnover: components["schemas"]["TurnoverBlock"];
+        };
+        /** OwnerProfit */
+        OwnerProfit: {
+            /** Actual Margin */
+            actual_margin: string | null;
+            /** Amounts Visible */
+            amounts_visible: boolean;
+            /** Best */
+            best: components["schemas"]["ShipmentProfitRow"][];
+            /** Currency */
+            currency: string;
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /** Excluded */
+            excluded: number | null;
+            /** Margin Pct */
+            margin_pct: string | null;
+            period: components["schemas"]["DashboardPeriod"];
+            /** Period Label */
+            period_label: string;
+            /** Provisional */
+            provisional: number | null;
+            /** Revenue */
+            revenue: string | null;
+            /** Shipments */
+            shipments: number;
+            /** Truncated */
+            truncated: boolean;
+            /** Worst */
+            worst: components["schemas"]["ShipmentProfitRow"][];
         };
         /** PackUsed */
         PackUsed: {
@@ -33100,6 +38308,13 @@ export interface components {
             /** Width */
             width?: (number | string) | null;
         };
+        /** Page[AISuggestionRead] */
+        Page_AISuggestionRead_: {
+            /** Items */
+            items: components["schemas"]["AISuggestionRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** Page[AdvanceRead] */
         Page_AdvanceRead_: {
             /** Items */
@@ -33188,6 +38403,20 @@ export interface components {
         Page_CompanyBankAccountRead_: {
             /** Items */
             items: components["schemas"]["CompanyBankAccountRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[CourierDispatchRead] */
+        Page_CourierDispatchRead_: {
+            /** Items */
+            items: components["schemas"]["CourierDispatchRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[CreditEntryRead] */
+        Page_CreditEntryRead_: {
+            /** Items */
+            items: components["schemas"]["CreditEntryRead"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -33289,6 +38518,13 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /** Page[GovFileRunRead] */
+        Page_GovFileRunRead_: {
+            /** Items */
+            items: components["schemas"]["GovFileRunRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** Page[HsEntryRead] */
         Page_HsEntryRead_: {
             /** Items */
@@ -33314,6 +38550,13 @@ export interface components {
         Page_IncentiveRead_: {
             /** Items */
             items: components["schemas"]["IncentiveRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[InsuranceDeclarationRead] */
+        Page_InsuranceDeclarationRead_: {
+            /** Items */
+            items: components["schemas"]["InsuranceDeclarationRead"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -33419,6 +38662,27 @@ export interface components {
         Page_MasterEntryRead_: {
             /** Items */
             items: components["schemas"]["MasterEntryRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[OnboardingFileRead] */
+        Page_OnboardingFileRead_: {
+            /** Items */
+            items: components["schemas"]["OnboardingFileRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[OnboardingImportRead] */
+        Page_OnboardingImportRead_: {
+            /** Items */
+            items: components["schemas"]["OnboardingImportRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[OnboardingProposalRead] */
+        Page_OnboardingProposalRead_: {
+            /** Items */
+            items: components["schemas"]["OnboardingProposalRead"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -33534,6 +38798,13 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /** Page[ReportScheduleRead] */
+        Page_ReportScheduleRead_: {
+            /** Items */
+            items: components["schemas"]["ReportScheduleRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** Page[RequirementRead] */
         Page_RequirementRead_: {
             /** Items */
@@ -33608,6 +38879,13 @@ export interface components {
         Page_SupplierRfqRead_: {
             /** Items */
             items: components["schemas"]["SupplierRfqRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[TallyReviewRead] */
+        Page_TallyReviewRead_: {
+            /** Items */
+            items: components["schemas"]["TallyReviewRead"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -34402,6 +39680,8 @@ export interface components {
             created_at: string;
             /** Currency */
             currency: string;
+            /** Forward Utilisations */
+            forward_utilisations?: components["schemas"]["ForwardUtilisationRead"][];
             /** Fx Rate */
             fx_rate: string | null;
             /** Fx Rate Date */
@@ -34749,7 +40029,7 @@ export interface components {
             /** Label */
             label: string;
             /** Stages */
-            stages: components["schemas"]["PipelineStage"][];
+            stages: components["schemas"]["app__schemas__sales__PipelineStage"][];
             /** Unconverted */
             unconverted: string[];
             /** Value Base */
@@ -34760,27 +40040,23 @@ export interface components {
          * @enum {string}
          */
         PipelineKind: "requirement" | "quotation" | "sales_order";
-        /** PipelineStage */
-        PipelineStage: {
-            /** Count */
-            count: number;
-            kind: components["schemas"]["PipelineKind"];
-            /** Label */
-            label: string;
-            /** Status */
-            status: string;
-            /** Totals */
-            totals: components["schemas"]["app__schemas__sales__CurrencyAmount"][];
-            /** Unconverted */
-            unconverted: string[];
-            /** Value Base */
-            value_base: string | null;
-        };
+        /**
+         * PipelineStageKey
+         * @description The owner dashboard's pipeline, in order (HOM-04).
+         * @enum {string}
+         */
+        PipelineStageKey: "quoted" | "ordered" | "in_production" | "ready_to_ship" | "on_the_water";
         /**
          * PlaceKind
          * @enum {string}
          */
         PlaceKind: "icd" | "cfs" | "terminal" | "warehouse" | "border";
+        /**
+         * PlatformHold
+         * @description EximFlow has put the workspace on hold (`tenants.platform_hold`; null = no hold).
+         * @enum {string}
+         */
+        PlatformHold: "pending_approval" | "suspended" | "declined";
         /**
          * PlaybookAnchor
          * @description The shipment date a playbook step counts from (ADR 0390).
@@ -35065,6 +40341,92 @@ export interface components {
              * @example INNSA
              */
             unlocode: string;
+        };
+        /** PortalCapabilitiesRead */
+        PortalCapabilitiesRead: {
+            /** Invoices */
+            invoices: boolean;
+            /** Milestone Codes */
+            milestone_codes: components["schemas"]["MilestoneCode"][];
+            /** Orders */
+            orders: boolean;
+            /** Purchase Orders */
+            purchase_orders: boolean;
+            /** Shipments */
+            shipments: boolean;
+            /** Upload Kinds */
+            upload_kinds: components["schemas"]["UploadKind"][];
+        };
+        /**
+         * PortalMeRead
+         * @description `GET /portal/me`: the outside person, their company, the workspace and what they can do.
+         */
+        PortalMeRead: {
+            capabilities: components["schemas"]["PortalCapabilitiesRead"];
+            party: components["schemas"]["PortalPartyRead"];
+            user: components["schemas"]["PortalUserRead"];
+            workspace: components["schemas"]["PortalWorkspaceRead"];
+        };
+        /** PortalPartyRead */
+        PortalPartyRead: {
+            /** Country */
+            country: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** PortalUserRead */
+        PortalUserRead: {
+            /** Email */
+            email: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["ExternalUserKind"];
+            /** Language */
+            language: string;
+            /** Name */
+            name: string;
+        };
+        /** PortalWorkspaceRead */
+        PortalWorkspaceRead: {
+            /** Country */
+            country: string;
+            /** Logo Url */
+            logo_url: string | null;
+            /** Name */
+            name: string;
+        };
+        /**
+         * PresentationDecision
+         * @enum {string}
+         */
+        PresentationDecision: "accept" | "refuse";
+        /**
+         * PresentationDiscrepancy
+         * @description A discrepancy the bank lists (its code when it gives one).
+         */
+        PresentationDiscrepancy: {
+            /** Code */
+            code?: string | null;
+            /** Description */
+            description: string;
+        };
+        /**
+         * PresentedDocument
+         * @description A document type in the presentation and how many originals/copies came.
+         */
+        PresentedDocument: {
+            /** Count */
+            count: number;
+            /** Type */
+            type: string;
         };
         /**
          * PriceBasis
@@ -36007,6 +41369,42 @@ export interface components {
             /** Windows */
             windows: components["schemas"]["ClaimWindowInfo"][];
         };
+        /** ProposalAccept */
+        ProposalAccept: {
+            /**
+             * As New
+             * @default false
+             */
+            as_new: boolean;
+        };
+        /** ProposalCounts */
+        ProposalCounts: {
+            /** Created */
+            created: number;
+            /** Linked */
+            linked: number;
+            /** Proposed */
+            proposed: number;
+            /** Rejected */
+            rejected: number;
+        };
+        /**
+         * ProposalDecision
+         * @enum {string}
+         */
+        ProposalDecision: "accept" | "reject";
+        /** ProposalEdit */
+        ProposalEdit: {
+            /** Values */
+            values: {
+                [key: string]: string | null;
+            };
+        };
+        /**
+         * ProposalKind
+         * @enum {string}
+         */
+        ProposalKind: "party" | "product" | "company_registration" | "company_bank_account" | "numbering_series";
         /** ProposalOutcome */
         ProposalOutcome: {
             approval: components["schemas"]["ApprovalRead"];
@@ -36018,6 +41416,29 @@ export interface components {
             shadow_run_id?: string | null;
             /** Undo Until */
             undo_until?: string | null;
+        };
+        /**
+         * ProposalSource
+         * @enum {string}
+         */
+        ProposalSource: "ai" | "rules" | "tally";
+        /**
+         * ProposalStatus
+         * @description `raw` (one per file and record) → consolidation → `proposed` (raw rows it folded in become
+         *     `merged`) → a person: `created`, `linked` (an existing record is the same) or `rejected`.
+         * @enum {string}
+         */
+        ProposalStatus: "raw" | "proposed" | "merged" | "created" | "linked" | "rejected";
+        /** ProposalsDecide */
+        ProposalsDecide: {
+            /**
+             * As New
+             * @default false
+             */
+            as_new: boolean;
+            decision: components["schemas"]["ProposalDecision"];
+            /** Ids */
+            ids: string[];
         };
         /**
          * Provenance
@@ -36852,6 +42273,8 @@ export interface components {
             sales_order_id?: string | null;
             /** Sent At */
             sent_at: string | null;
+            /** Source Approval Id */
+            source_approval_id?: string | null;
             status: components["schemas"]["QuotationStatus"];
             /** Subtotal Amount */
             subtotal_amount: string | null;
@@ -37042,6 +42465,8 @@ export interface components {
             revision_reason?: string | null;
             /** Sent At */
             sent_at: string | null;
+            /** Source Approval Id */
+            source_approval_id?: string | null;
             status: components["schemas"]["QuotationStatus"];
             /** Subtotal Amount */
             subtotal_amount: string | null;
@@ -37568,6 +42993,22 @@ export interface components {
             verify: string | null;
         };
         /**
+         * RealisationRequestSend
+         * @description `POST /realisation-requests/{request_id}/send`: the bank and its contacts come from master
+         *     data; the message is the optional covering note of the email.
+         */
+        RealisationRequestSend: {
+            /**
+             * Bank Party Id
+             * Format: uuid
+             */
+            bank_party_id: string;
+            /** Contact Ids */
+            contact_ids: string[];
+            /** Message */
+            message?: string | null;
+        };
+        /**
          * RealisationRequestStatus
          * @description draft -> sent -> approved | rejected; draft | sent -> withdrawn.
          * @enum {string}
@@ -37611,6 +43052,11 @@ export interface components {
         };
         /** RealisedFxGroup */
         RealisedFxGroup: {
+            /**
+             * Forward Gain Loss
+             * @default 0.0000
+             */
+            forward_gain_loss: string;
             /** Key */
             key: string;
             /** Label */
@@ -37704,6 +43150,11 @@ export interface components {
              * Format: date
              */
             date_to: string;
+            /**
+             * Forward Gain Loss
+             * @default 0.0000
+             */
+            forward_gain_loss: string;
             group_by: components["schemas"]["RealisedFxGroupBy"] | null;
             /** Groups */
             groups: components["schemas"]["RealisedFxGroup"][];
@@ -37838,6 +43289,18 @@ export interface components {
          * @enum {string}
          */
         RecommendationTag: "cheapest" | "fastest" | "most_free_days" | "best_value";
+        /** RecordRef */
+        RecordRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label?: string | null;
+            /** Type */
+            type: string;
+        };
         /** RecoveryMessageRead */
         RecoveryMessageRead: {
             action_type: components["schemas"]["ActionType"];
@@ -38137,6 +43600,26 @@ export interface components {
              * Format: uuid
              */
             shipment_id: string;
+        };
+        /**
+         * ReissueRead
+         * @description The new version and the old version's override paths, which master data replaced.
+         */
+        ReissueRead: {
+            /**
+             * Dropped Overrides
+             * @default []
+             */
+            dropped_overrides: string[];
+            generated_document: components["schemas"]["GeneratedDocumentRead"];
+        };
+        /**
+         * ReissueRequest
+         * @description Optional body of a reissue: the date to print (today when left out).
+         */
+        ReissueRequest: {
+            /** Doc Date */
+            doc_date?: string | null;
         };
         /**
          * RejectReasonCode
@@ -38742,6 +44225,22 @@ export interface components {
             /** Label */
             label: string;
         };
+        /** ReportHighlight */
+        ReportHighlight: {
+            figure: components["schemas"]["ReportHighlightFigure"] | null;
+            /** Row Ids */
+            row_ids: string[];
+            /** Text */
+            text: string;
+            tone: components["schemas"]["HighlightTone"];
+        };
+        /** ReportHighlightFigure */
+        ReportHighlightFigure: {
+            /** Column */
+            column: string;
+            /** Value */
+            value: string;
+        };
         /**
          * ReportKey
          * @description The P0 reports (C7). P1 adds lc, sales, margin, freight and licences.
@@ -38796,6 +44295,155 @@ export interface components {
             values: {
                 [key: string]: boolean | number | string | null;
             };
+        };
+        /** ReportScheduleCreate */
+        ReportScheduleCreate: {
+            cadence: components["schemas"]["ScheduleCadenceIn"];
+            format: components["schemas"]["app__core__record_constants__ExportFormat"];
+            /** Message */
+            message?: string | null;
+            /** Name */
+            name: string;
+            /** Recipients */
+            recipients: components["schemas"]["ScheduleRecipientIn"][];
+            /**
+             * Skip If Empty
+             * @default false
+             */
+            skip_if_empty: boolean;
+            /** Subject */
+            subject?: string | null;
+            /** Target */
+            target: components["schemas"]["ReportTarget"] | components["schemas"]["DashboardTarget"];
+        };
+        /** ReportScheduleRead */
+        ReportScheduleRead: {
+            /** Approval Id */
+            approval_id: string | null;
+            /** Archived At */
+            archived_at: string | null;
+            cadence: components["schemas"]["ScheduleCadenceRead"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Created By
+             * Format: uuid
+             */
+            created_by: string;
+            format: components["schemas"]["ExportFormat-Output"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Last Run At */
+            last_run_at: string | null;
+            last_run_status: components["schemas"]["ScheduleRunStatus"] | null;
+            /** Message */
+            message: string | null;
+            /** Name */
+            name: string;
+            /** Next Run At */
+            next_run_at: string | null;
+            /** Recipients */
+            recipients: components["schemas"]["ScheduleRecipientRead"][];
+            /** Rejection Reason */
+            rejection_reason: string | null;
+            /** Skip If Empty */
+            skip_if_empty: boolean;
+            status: components["schemas"]["ScheduleStatus"];
+            /** Subject */
+            subject: string | null;
+            /** Target */
+            target: components["schemas"]["ReportTarget"] | components["schemas"]["DashboardTarget"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Version */
+            version: number;
+        };
+        /**
+         * ReportScheduleUpdate
+         * @description Only the fields sent change. A change to the target, format, outside recipients, subject
+         *     or message of a schedule with outside recipients asks for a new approval.
+         */
+        ReportScheduleUpdate: {
+            cadence?: components["schemas"]["ScheduleCadenceIn"] | null;
+            format?: components["schemas"]["app__core__record_constants__ExportFormat"] | null;
+            /** Message */
+            message?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Recipients */
+            recipients?: components["schemas"]["ScheduleRecipientIn"][] | null;
+            /** Skip If Empty */
+            skip_if_empty?: boolean | null;
+            /** Subject */
+            subject?: string | null;
+            /** Target */
+            target?: (components["schemas"]["ReportTarget"] | components["schemas"]["DashboardTarget"]) | null;
+        };
+        /** ReportSummaryCreate */
+        ReportSummaryCreate: {
+            /**
+             * @default {
+             *       "filters": {}
+             *     }
+             */
+            query: components["schemas"]["ReportSummaryQuery"];
+        };
+        /**
+         * ReportSummaryQuery
+         * @description The same query as `GET /reports/{key}`: filters as a JSON object, grouping, sort.
+         */
+        ReportSummaryQuery: {
+            /**
+             * Filters
+             * @default {}
+             */
+            filters: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
+            /** Group By */
+            group_by?: string | null;
+            /** Sort */
+            sort?: string | null;
+        };
+        /** ReportSummaryRead */
+        ReportSummaryRead: {
+            /** Confidence */
+            confidence: number;
+            /**
+             * Dropped
+             * @default 0
+             */
+            dropped: number;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /** Highlights */
+            highlights: components["schemas"]["ReportHighlight"][];
+            /** Key */
+            key: string;
+        };
+        /** ReportTarget */
+        ReportTarget: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "report";
+            /** Report Key */
+            report_key: string;
+            /** Saved View Id */
+            saved_view_id?: string | null;
         };
         /** ReportTotalsRead */
         ReportTotalsRead: {
@@ -39078,6 +44726,10 @@ export interface components {
             lines: components["schemas"]["RequirementLineRead"][];
             /** Notes */
             notes: string | null;
+            /** Owner Name */
+            owner_name?: string | null;
+            /** Owner User Id */
+            owner_user_id?: string | null;
             /** Payment Terms */
             payment_terms: string | null;
             /** Quotations */
@@ -39224,6 +44876,10 @@ export interface components {
             lead_source_name?: string | null;
             /** Notes */
             notes: string | null;
+            /** Owner Name */
+            owner_name?: string | null;
+            /** Owner User Id */
+            owner_user_id?: string | null;
             /** Payment Terms */
             payment_terms: string | null;
             /**
@@ -39698,6 +45354,8 @@ export interface components {
         ReviewReason: "not_calibrated" | "below_threshold" | "validator_failed" | "no_evidence_box" | "evidence_not_aligned" | "second_opinion_disagrees" | "second_opinion_unavailable" | "instructions_in_document" | "type_conflict";
         /** ReviseRequest */
         ReviseRequest: {
+            /** Declaration Amendment Event Id */
+            declaration_amendment_event_id?: string | null;
             /** Reason */
             reason: string;
         };
@@ -39819,6 +45477,12 @@ export interface components {
          * @enum {string}
          */
         RootCause: "packing" | "production" | "raw_material" | "handling_in_transit" | "carrier" | "documentation" | "buyer_side" | "weather" | "insolvency" | "protracted_default" | "unknown";
+        /**
+         * RoundStatus
+         * @description A finding against the previous checklist version's finding on the same field.
+         * @enum {string}
+         */
+        RoundStatus: "fixed" | "still_open" | "changed_unasked";
         /** Rounding */
         Rounding: {
             /** @default half_up */
@@ -40817,6 +46481,21 @@ export interface components {
             /** Unit Price */
             unit_price: string | null;
         };
+        /**
+         * SalesOrderProcurement
+         * @description An order's component demand and how much of it purchase orders cover (SO-07).
+         */
+        SalesOrderProcurement: {
+            /** Coverage Pct */
+            coverage_pct: string | null;
+            /** Rows */
+            rows: components["schemas"]["DemandRowRead"][];
+            /**
+             * Sales Order Id
+             * Format: uuid
+             */
+            sales_order_id: string;
+        };
         /** SalesOrderRead */
         SalesOrderRead: {
             /** Advance Amount */
@@ -41416,6 +47095,76 @@ export interface components {
              */
             sort?: string | null;
         };
+        /**
+         * ScheduleCadenceIn
+         * @description Checked by the service. `timezone` defaults to the creator's own (their profile's, else
+         *     the workspace's).
+         */
+        ScheduleCadenceIn: {
+            /** Day Of Month */
+            day_of_month?: number | null;
+            /** Frequency */
+            frequency: string;
+            /** Time */
+            time: string;
+            /** Timezone */
+            timezone?: string | null;
+            /** Weekdays */
+            weekdays?: number[] | null;
+        };
+        /** ScheduleCadenceRead */
+        ScheduleCadenceRead: {
+            /** Day Of Month */
+            day_of_month?: number | null;
+            frequency: components["schemas"]["ScheduleFrequency"];
+            /** Time */
+            time: string;
+            /** Timezone */
+            timezone: string;
+            /** Weekdays */
+            weekdays?: number[] | null;
+        };
+        /**
+         * ScheduleFrequency
+         * @enum {string}
+         */
+        ScheduleFrequency: "daily" | "weekly" | "monthly";
+        /**
+         * ScheduleRecipientIn
+         * @description A member by `user_id` (their address comes from the member record, never from here), or
+         *     an email address. An address that is an active member's counts as that member.
+         */
+        ScheduleRecipientIn: {
+            /** Email */
+            email?: string | null;
+            /** External */
+            external?: boolean | null;
+            /** Name */
+            name?: string | null;
+            /** User Id */
+            user_id?: string | null;
+        };
+        /** ScheduleRecipientRead */
+        ScheduleRecipientRead: {
+            /** Email */
+            email: string;
+            /** External */
+            external: boolean;
+            /** Name */
+            name: string | null;
+            /** User Id */
+            user_id: string | null;
+        };
+        /**
+         * ScheduleRunStatus
+         * @enum {string}
+         */
+        ScheduleRunStatus: "sent" | "skipped_empty" | "failed";
+        /**
+         * ScheduleStatus
+         * @enum {string}
+         */
+        ScheduleStatus: "pending_approval" | "active" | "paused" | "rejected";
         /**
          * ScreenedList
          * @description A list and the version a screening used.
@@ -42356,6 +48105,56 @@ export interface components {
             /** Week */
             week: string;
         };
+        /** ShipmentCostItemRead */
+        ShipmentCostItemRead: {
+            actual: components["schemas"]["MoneyAmount"] | null;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "product_cost" | "freight" | "customs_broker" | "transport" | "inspection" | "bank_charges" | "insurance" | "port" | "other";
+            /** Category Label */
+            category_label: string;
+            costed: components["schemas"]["MoneyAmount"] | null;
+            /** Description */
+            description: string;
+            /** Fx Rate */
+            fx_rate: string | null;
+            /** Id */
+            id: string;
+            /** Party Name */
+            party_name: string | null;
+            /** Source Ref */
+            source_ref: string | null;
+            /** Vendor Bill Id */
+            vendor_bill_id: string | null;
+        };
+        /** ShipmentCostTotals */
+        ShipmentCostTotals: {
+            /** Actual Base */
+            actual_base: string | null;
+            /** Costed Base */
+            costed_base: string | null;
+        };
+        /** ShipmentCostsRead */
+        ShipmentCostsRead: {
+            /** Base Currency */
+            base_currency: string;
+            /** Items */
+            items: components["schemas"]["ShipmentCostItemRead"][];
+            /**
+             * Shipment Id
+             * Format: uuid
+             */
+            shipment_id: string;
+            totals: components["schemas"]["ShipmentCostTotals"];
+            /** Unconverted */
+            unconverted: boolean;
+            /** Value Fx Rate */
+            value_fx_rate: string | null;
+            /** Visible */
+            visible: boolean;
+        };
         /** ShipmentCreate */
         ShipmentCreate: {
             /** Cha Id */
@@ -43001,6 +48800,24 @@ export interface components {
          * @enum {string}
          */
         ShipmentPhase: "planning" | "pre_shipment" | "in_transit" | "post_shipment" | "ready_to_close" | "on_hold" | "closed" | "cancelled";
+        /** ShipmentProfitRow */
+        ShipmentProfitRow: {
+            /** Actual Margin */
+            actual_margin: string | null;
+            /** Actual Margin Pct */
+            actual_margin_pct: string | null;
+            /** Href */
+            href: string;
+            /** Provisional */
+            provisional: boolean;
+            /** Ref */
+            ref: string;
+            /**
+             * Shipment Id
+             * Format: uuid
+             */
+            shipment_id: string;
+        };
         /** ShipmentRead */
         ShipmentRead: {
             /** Cancel Reason */
@@ -43882,6 +49699,41 @@ export interface components {
              */
             uploaded_at: string;
         };
+        /** SignupApprovalSettingRead */
+        SignupApprovalSettingRead: {
+            /**
+             * Required
+             * @description New self-service sign-ups wait for an operator's approval.
+             */
+            required: boolean;
+            /**
+             * Updated At
+             * @description Null until first changed.
+             */
+            updated_at?: string | null;
+            /** Updated By Email */
+            updated_by_email?: string | null;
+        };
+        /** SignupApprovalSettingWrite */
+        SignupApprovalSettingWrite: {
+            /** Required */
+            required: boolean;
+        };
+        /** SignupApprove */
+        SignupApprove: {
+            /** Note */
+            note?: string | null;
+        };
+        /** SignupDecline */
+        SignupDecline: {
+            /** Reason */
+            reason: string;
+        };
+        /**
+         * SignupFilter
+         * @enum {string}
+         */
+        SignupFilter: "pending" | "active" | "declined" | "all";
         /** SkillCreate */
         SkillCreate: {
             /** Description */
@@ -44014,6 +49866,17 @@ export interface components {
             /** Version No */
             version_no: number;
         };
+        /**
+         * SkippedFile
+         * @description An uploaded file that got no row (an empty one: `reason` `empty`).
+         */
+        SkippedFile: {
+            /** Filename */
+            filename: string;
+            /** Message */
+            message: string;
+            reason: components["schemas"]["FileReason"];
+        };
         /** SkippedLine */
         SkippedLine: {
             /**
@@ -44067,6 +49930,12 @@ export interface components {
             /** Until */
             until?: string | null;
         };
+        /**
+         * SourceKind
+         * @description What a file is, decided from its type and content when it is uploaded.
+         * @enum {string}
+         */
+        SourceKind: "pdf" | "image" | "spreadsheet" | "tally_xml" | "unsupported";
         /** SourceValue */
         SourceValue: {
             /** Document Id */
@@ -45121,6 +50990,11 @@ export interface components {
              */
             unsure: string[];
         };
+        /**
+         * SyncAction
+         * @enum {string}
+         */
+        SyncAction: "create" | "update" | "void";
         /** SyncCounts */
         SyncCounts: {
             /**
@@ -45205,7 +51079,7 @@ export interface components {
             source_ref: string | null;
             /** Source Type */
             source_type: string;
-            status: components["schemas"]["SyncStatus"];
+            status: components["schemas"]["app__core__tally_constants__SyncStatus"];
             /** Status Label */
             status_label: string;
             /** Succeeded At */
@@ -45240,16 +51114,17 @@ export interface components {
             next_cursor?: string | null;
         };
         /**
+         * SyncRecordType
+         * @description The EximFlow record a sync item comes from.
+         * @enum {string}
+         */
+        SyncRecordType: "contact" | "invoice" | "credit_note" | "debit_note" | "payment";
+        /**
          * SyncSource
          * @description The EximFlow record a sync item comes from (`source_type`).
          * @enum {string}
          */
         SyncSource: "party" | "invoice" | "invoice_note" | "payment_allocation" | "workspace";
-        /**
-         * SyncStatus
-         * @enum {string}
-         */
-        SyncStatus: "pending" | "leased" | "succeeded" | "failed" | "needs_attention" | "cancelled" | "superseded";
         /** TabCounts */
         TabCounts: {
             /** All */
@@ -45272,6 +51147,74 @@ export interface components {
             /** Voucher Types */
             voucher_types: components["schemas"]["MasterName"][];
         };
+        /** TallyReviewCandidate */
+        TallyReviewCandidate: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** TallyReviewRead */
+        TallyReviewRead: {
+            /** Candidates */
+            candidates: components["schemas"]["TallyReviewCandidate"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "ledger" | "stock_item";
+            /** Party Id */
+            party_id: string | null;
+            /** Product Id */
+            product_id: string | null;
+            reason: components["schemas"]["TallyReviewReason"];
+            /** Resolved At */
+            resolved_at: string | null;
+            /** Resolved By */
+            resolved_by: string | null;
+            status: components["schemas"]["TallyReviewStatus"];
+            /** Tally Name */
+            tally_name: string;
+            /** Tally Parent */
+            tally_parent: string | null;
+        };
+        /**
+         * TallyReviewReason
+         * @enum {string}
+         */
+        TallyReviewReason: "ambiguous" | "missing";
+        /** TallyReviewResolve */
+        TallyReviewResolve: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "link" | "ignore";
+            /** Party Id */
+            party_id?: string | null;
+            /** Product Id */
+            product_id?: string | null;
+            /** Tally Name */
+            tally_name?: string | null;
+        };
+        /**
+         * TallyReviewStatus
+         * @enum {string}
+         */
+        TallyReviewStatus: "open" | "linked" | "ignored";
         /** TallyStatusRead */
         TallyStatusRead: {
             /** Active Keys */
@@ -45554,6 +51497,31 @@ export interface components {
              */
             sources: string[];
             status?: components["schemas"]["FactStatus"] | null;
+        };
+        /**
+         * TemplateCandidateRead
+         * @description One kind of document the customer issues again and again, with the file to hand to
+         *     template from a sample.
+         */
+        TemplateCandidateRead: {
+            /** Doc Type */
+            doc_type: string;
+            /** Filename */
+            filename: string;
+            /** Files */
+            files: number;
+            /** Page Count */
+            page_count: number;
+            /**
+             * Sample File Id
+             * Format: uuid
+             */
+            sample_file_id: string;
+        };
+        /** TemplateCandidates */
+        TemplateCandidates: {
+            /** Items */
+            items: components["schemas"]["TemplateCandidateRead"][];
         };
         /**
          * TemplatePreviewRequest
@@ -45851,7 +51819,7 @@ export interface components {
          * ThreadChannel
          * @enum {string}
          */
-        ThreadChannel: "email" | "whatsapp";
+        ThreadChannel: "email" | "whatsapp" | "a2a";
         /** ThreadDetail */
         ThreadDetail: {
             /**
@@ -46112,15 +52080,23 @@ export interface components {
              */
             to: "applied";
         };
-        /** ToCancelled */
-        ToCancelled: {
-            /** Reason */
-            reason: string;
+        /** ToCertified */
+        ToCertified: {
+            /** Certificate No */
+            certificate_no?: string | null;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            to: "cancelled";
+            to: "certified";
+        };
+        /** ToDeclared */
+        ToDeclared: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            to: "declared";
         };
         /** ToIssued */
         ToIssued: {
@@ -46154,6 +52130,21 @@ export interface components {
          * @enum {string}
          */
         Tone: "warm" | "neutral" | "firm" | "urgent";
+        /** TopBuyer */
+        TopBuyer: {
+            /** Href */
+            href: string;
+            /** Name */
+            name: string;
+            /**
+             * Party Id
+             * Format: uuid
+             */
+            party_id: string;
+            /** Share Pct */
+            share_pct: string | null;
+            turnover: components["schemas"]["MoneyFigure"];
+        };
         /**
          * Track
          * @description The parallel status tracks of a shipment (ADR 0071), plus `shipment` for the shipment as a
@@ -46695,6 +52686,16 @@ export interface components {
          * @enum {string}
          */
         TurnTrigger: "opened" | "event" | "timer" | "person" | "replan" | "handoff";
+        /** TurnoverBlock */
+        TurnoverBlock: {
+            fiscal_year: components["schemas"]["MoneyFigure"];
+            /**
+             * Fiscal Year From
+             * Format: date
+             */
+            fiscal_year_from: string;
+            period: components["schemas"]["MoneyFigure"];
+        };
         /**
          * TypeMethod
          * @enum {string}
@@ -46762,6 +52763,12 @@ export interface components {
              */
             shipment_id: string;
         };
+        /**
+         * UploadKind
+         * @description What an outside person may upload to a record in scope (the portal uploads tickets).
+         * @enum {string}
+         */
+        UploadKind: "checklist" | "shipping_bill" | "bl_draft" | "booking_confirmation" | "coa" | "packing_list" | "other";
         /** UtilisationRead */
         UtilisationRead: {
             /** Amount */
@@ -47849,6 +53856,16 @@ export interface components {
          * @enum {string}
          */
         WebhookTrigger: "event" | "test" | "redelivery";
+        /** WeekCount */
+        WeekCount: {
+            /** Count */
+            count: number;
+            /**
+             * Week
+             * Format: date
+             */
+            week: string;
+        };
         /**
          * Weekday
          * @enum {string}
@@ -47933,6 +53950,21 @@ export interface components {
             size: components["schemas"]["WidgetSize"];
             /** Title */
             title?: string | null;
+        };
+        /**
+         * WorkspaceAccessRead
+         * @description What a member of a held workspace sees. The operator's reason is internal and never here.
+         */
+        WorkspaceAccessRead: {
+            /** Contact Email */
+            contact_email: string;
+            hold: components["schemas"]["PlatformHold"] | null;
+            /** Message */
+            message: string;
+            /** Since */
+            since: string | null;
+            /** Title */
+            title: string;
         };
         /** WorkspaceCreate */
         WorkspaceCreate: {
@@ -48028,6 +54060,11 @@ export interface components {
             tenant_id: string;
         };
         /**
+         * SyncStatus
+         * @enum {string}
+         */
+        app__core__accounting_constants__SyncStatus: "pending" | "waiting" | "sending" | "done" | "failed" | "cancelled";
+        /**
          * MatchStatus
          * @enum {string}
          */
@@ -48042,6 +54079,11 @@ export interface components {
          * @enum {string}
          */
         app__core__compose_constants__ExportFormat: "docx" | "xlsx";
+        /**
+         * DeclarationStatus
+         * @enum {string}
+         */
+        app__core__customs_constants__DeclarationStatus: "draft" | "filed" | "cleared" | "completed" | "cancelled";
         /**
          * CandidateOutcome
          * @enum {string}
@@ -48156,6 +54198,16 @@ export interface components {
          * @enum {string}
          */
         app__core__shipment_constants__TransportMode: "sea" | "air" | "road" | "rail" | "multimodal";
+        /**
+         * SyncStatus
+         * @enum {string}
+         */
+        app__core__tally_constants__SyncStatus: "pending" | "leased" | "succeeded" | "failed" | "needs_attention" | "cancelled" | "superseded";
+        /**
+         * DeclarationStatus
+         * @enum {string}
+         */
+        app__models__insurance_declaration__DeclarationStatus: "draft" | "declared" | "certified" | "cancelled";
         /**
          * TransportMode
          * @enum {string}
@@ -48419,6 +54471,16 @@ export interface components {
             /** Tax Amount */
             tax_amount: string;
         };
+        /** PipelineStage */
+        app__schemas__dashboard__PipelineStage: {
+            /** Count */
+            count: number;
+            /** Href */
+            href: string;
+            /** Label */
+            label: string;
+            stage: components["schemas"]["PipelineStageKey"];
+        };
         /** EvidenceRead */
         app__schemas__document__EvidenceRead: {
             bbox: components["schemas"]["BoxRead"] | null;
@@ -48451,6 +54513,16 @@ export interface components {
             shipment_line_id?: string | null;
             /** Value */
             value?: (number | string) | null;
+        };
+        /** ToCancelled */
+        app__schemas__insurance_declaration__ToCancelled: {
+            /** Reason */
+            reason: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            to: "cancelled";
         };
         /** RequiredDocumentRead */
         app__schemas__intake__RequiredDocumentRead: {
@@ -48496,6 +54568,19 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** EvidenceRead */
+        app__schemas__onboarding_import__EvidenceRead: {
+            /** Field */
+            field: string;
+            /** File Id */
+            file_id: string | null;
+            /** Filename */
+            filename: string | null;
+            /** Page */
+            page: number | null;
+            /** Quote */
+            quote: string;
+        };
         /** DocumentsSummary */
         app__schemas__operations__DocumentsSummary: {
             /** Awaited */
@@ -48536,6 +54621,8 @@ export interface components {
             lines?: components["schemas"]["RequirementLineIn"][];
             /** Notes */
             notes?: string | null;
+            /** Owner User Id */
+            owner_user_id?: string | null;
             /** Payment Terms */
             payment_terms?: string | null;
             /** Received At */
@@ -48574,12 +54661,24 @@ export interface components {
             lines?: components["schemas"]["RequirementLineIn"][] | null;
             /** Notes */
             notes?: string | null;
+            /** Owner User Id */
+            owner_user_id?: string | null;
             /** Payment Terms */
             payment_terms?: string | null;
             /** Received At */
             received_at?: string | null;
             source_channel?: components["schemas"]["RequirementSource"] | null;
             trade_direction?: components["schemas"]["TradeDirection"] | null;
+        };
+        /** ToCancelled */
+        app__schemas__origin_certificate__ToCancelled: {
+            /** Reason */
+            reason: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            to: "cancelled";
         };
         /** MoneyTotal */
         app__schemas__party__MoneyTotal: {
@@ -48809,6 +54908,22 @@ export interface components {
             amount: string;
             /** Currency */
             currency: string;
+        };
+        /** PipelineStage */
+        app__schemas__sales__PipelineStage: {
+            /** Count */
+            count: number;
+            kind: components["schemas"]["PipelineKind"];
+            /** Label */
+            label: string;
+            /** Status */
+            status: string;
+            /** Totals */
+            totals: components["schemas"]["app__schemas__sales__CurrencyAmount"][];
+            /** Unconverted */
+            unconverted: string[];
+            /** Value Base */
+            value_base: string | null;
         };
         /** MoneyTotal */
         app__schemas__shipment__MoneyTotal: {
@@ -50553,6 +56668,245 @@ export interface operations {
             };
         };
     };
+    list_ai_suggestions: {
+        parameters: {
+            query?: {
+                /** @description Record kind. */
+                subject_type?: string | null;
+                subject_id?: string | null;
+                status?: components["schemas"]["AISuggestionStatus"] | null;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_AISuggestionRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    accept_ai_suggestion: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                ai_suggestion_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AISuggestionRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    dismiss_ai_suggestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ai_suggestion_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AISuggestionDismiss"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AISuggestionRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     get_ai_usage: {
         parameters: {
             query?: {
@@ -50726,6 +57080,357 @@ export interface operations {
             };
             /** @description Your role doesn't allow this. */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_alerts: {
+        parameters: {
+            query?: {
+                kind?: components["schemas"]["AlertKind"][] | null;
+                severity?: components["schemas"]["AlertSeverity"][] | null;
+                /** @description me, none or a member's id */
+                assignee?: string | null;
+                due_before?: string | null;
+                include_snoozed?: boolean;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertPage"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    count_alerts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertCounts"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    assign_alert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description kind:subject_type:subject_id */
+                alert_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlertAssignRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertItem"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    snooze_alert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description kind:subject_type:subject_id */
+                alert_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlertSnoozeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertItem"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    unsnooze_alert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description kind:subject_type:subject_id */
+                alert_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertItem"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -54096,6 +60801,296 @@ export interface operations {
             };
         };
     };
+    get_credits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditsOverviewRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_credit_ledger: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+                kind?: components["schemas"]["CreditEntryKind"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_CreditEntryRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    request_credits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreditRequestCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditRequestRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_credit_request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditRequestRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_credit_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditStatusRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     lease_tally_jobs: {
         parameters: {
             query?: {
@@ -54285,6 +61280,272 @@ export interface operations {
             };
             /** @description Your role doesn't allow this. */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    calendar_business_days: {
+        parameters: {
+            query: {
+                /** @description ISO 3166-1 alpha-2. */
+                country: string;
+                from: string;
+                days: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessDay"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_calendar_holidays: {
+        parameters: {
+            query: {
+                /** @description ISO 3166-1 alpha-2. */
+                country: string;
+                year: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayList"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    add_calendar_holiday_override: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HolidayOverrideCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayOverrideRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    archive_calendar_holiday_override: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                override_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -55652,6 +62913,179 @@ export interface operations {
             };
             /** @description Send `If-Match` with the version you loaded. */
             428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    add_claim_evidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_add_claim_evidence"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimEvidenceRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The file is too large. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description This kind of file isn't supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    remove_claim_evidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+                evidence_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -57107,6 +64541,398 @@ export interface operations {
             };
         };
     };
+    list_courier_dispatches: {
+        parameters: {
+            query?: {
+                shipment_id?: string | null;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_CourierDispatchRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_courier_dispatch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourierDispatchCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourierDispatchRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_courier_dispatch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dispatch_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourierDispatchRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    archive_courier_dispatch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                dispatch_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    update_courier_dispatch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                dispatch_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourierDispatchUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourierDispatchRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_customs_declaration_types: {
         parameters: {
             query?: {
@@ -57170,7 +64996,7 @@ export interface operations {
         parameters: {
             query?: {
                 type?: string | null;
-                status?: components["schemas"]["DeclarationStatus"] | null;
+                status?: components["schemas"]["app__core__customs_constants__DeclarationStatus"] | null;
                 shipment_id?: string | null;
                 country?: string | null;
                 cursor?: string | null;
@@ -57798,6 +65624,64 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OwnerDashboard"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    owner_profit: {
+        parameters: {
+            query?: {
+                period?: components["schemas"]["DashboardPeriod"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnerProfit"];
                 };
             };
             /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
@@ -59616,6 +67500,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DocumentSetRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reissue_document_set: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentSetReissueRead"];
                 };
             };
             /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
@@ -66669,6 +74650,306 @@ export interface operations {
             };
         };
     };
+    rollover_fx_contract: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                fx_contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FxContractRollover"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FxContractRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    undo_fx_contract_utilisation: {
+        parameters: {
+            query: {
+                /** @description Why the utilisation is taken back */
+                reason: string;
+            };
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                fx_contract_id: string;
+                utilisation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FxContractRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    utilise_fx_contract: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                fx_contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FxContractUtilise"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FxContractRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_fx_rates: {
         parameters: {
             query?: {
@@ -67006,6 +75287,8 @@ export interface operations {
                 /** @description Certificates of analysis of one quality check. */
                 inspection_id?: string | null;
                 type?: components["schemas"]["ComposeDocType"] | null;
+                /** @description Only documents whose source data changed since (true) or not (false). */
+                out_of_date?: boolean | null;
                 cursor?: string | null;
                 limit?: number | null;
             };
@@ -67249,6 +75532,107 @@ export interface operations {
             };
             /** @description Some fields need attention. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reissue_generated_document: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                generated_document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReissueRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReissueRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -67650,6 +76034,280 @@ export interface operations {
             };
             /** @description Send `If-Match` with the version you loaded. */
             428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    generate_gov_file: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GovFileGenerate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GovFileRunRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    import_gov_file: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_gov_file"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GovFileRunRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The file is too large. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description This kind of file isn't supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_gov_file_kinds: {
+        parameters: {
+            query?: {
+                record_type?: components["schemas"]["GovFileRecordType"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GovFileKindRead"][];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_gov_file_runs: {
+        parameters: {
+            query?: {
+                kind_code?: string | null;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_GovFileRunRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -69845,6 +78503,502 @@ export interface operations {
             };
         };
     };
+    list_insurance_declarations: {
+        parameters: {
+            query?: {
+                /** @description Reference, buyer or certificate number. */
+                q?: string | null;
+                policy_id?: string | null;
+                shipment_id?: string | null;
+                status?: components["schemas"]["app__models__insurance_declaration__DeclarationStatus"] | null;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_InsuranceDeclarationRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_insurance_declaration: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InsuranceDeclarationCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsuranceDeclarationRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_insurance_declaration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                declaration_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsuranceDeclarationRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    archive_insurance_declaration: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                declaration_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    update_insurance_declaration: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                declaration_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InsuranceDeclarationUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsuranceDeclarationRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    transition_insurance_declaration: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                declaration_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ToDeclared"] | components["schemas"]["ToCertified"] | components["schemas"]["app__schemas__insurance_declaration__ToCancelled"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsuranceDeclarationRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_insurance_policies: {
         parameters: {
             query?: {
@@ -70347,6 +79501,658 @@ export interface operations {
             };
             /** @description Your role doesn't allow this. */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_accounting_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingStatusRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    disconnect_accounting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    accounting_oauth_callback: {
+        parameters: {
+            query?: {
+                code?: string | null;
+                state?: string | null;
+                error?: string | null;
+            };
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            302: {
+                headers: {
+                    /** @description Where to go next. */
+                    Location?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    connect_accounting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingConnectRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_accounting_mappings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingMappingsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    set_accounting_mappings: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountingMappingsUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingMappingsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_accounting_options: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingOptionsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_accounting_sync_log: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["app__core__accounting_constants__SyncStatus"] | null;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingSyncLogPage"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    retry_accounting_sync_item: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+                accounting_sync_item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingSyncItemRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -71248,10 +81054,216 @@ export interface operations {
             };
         };
     };
+    list_tally_reviews: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["TallyReviewStatus"];
+                kind?: ("ledger" | "stock_item") | null;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_TallyReviewRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resolve_tally_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tally_review_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TallyReviewResolve"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TallyReviewRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sync_tally_now: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TallyStatusRead"];
+                };
+            };
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TallyStatusRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_tally_sync_log: {
         parameters: {
             query?: {
-                status?: components["schemas"]["SyncStatus"] | null;
+                status?: components["schemas"]["app__core__tally_constants__SyncStatus"] | null;
                 kind?: components["schemas"]["SyncKind"] | null;
                 source_type?: components["schemas"]["SyncSource"] | null;
                 source_id?: string | null;
@@ -74459,6 +84471,482 @@ export interface operations {
             };
         };
     };
+    get_lc_presentation_received: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                presentation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LCPresentationReceivedRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    update_lc_presentation_received: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                presentation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LCPresentationReceivedUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LCPresentationReceivedRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancel_lc_presentation_received: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                presentation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LCPresentationCancelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LCPresentationReceivedRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decide_lc_presentation_received: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                presentation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LCPresentationDecideIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LCPresentationReceivedRead"];
+                };
+            };
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LCPresentationUnderReview"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    set_lc_presentation_payable: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                presentation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LCPresentationPayableIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LCPresentationReceivedRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     receive_lead: {
         parameters: {
             query?: never;
@@ -75822,6 +86310,155 @@ export interface operations {
             };
         };
     };
+    list_lc_presentations_received: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                letter_of_credit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LCPresentationReceivedRead"][];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_lc_presentation_received: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                letter_of_credit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LCPresentationReceivedCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LCPresentationReceivedRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     get_lc_scrutiny: {
         parameters: {
             query?: never;
@@ -76798,6 +87435,106 @@ export interface operations {
             };
         };
     };
+    link_licence_declaration: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                licence_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LicenceDeclarationLink"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LicenceRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     delete_licence_link: {
         parameters: {
             query?: never;
@@ -76811,6 +87548,106 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LicenceRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    transition_licence: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                licence_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LicenceTransition"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -80625,6 +91462,1128 @@ export interface operations {
             };
         };
     };
+    list_onboarding_imports: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_OnboardingImportRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_onboarding_import: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OnboardingImportCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingImportRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_onboarding_import: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                onboarding_import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingImportRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    close_onboarding_import: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                onboarding_import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingImportRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_onboarding_files: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["FileStatus"] | null;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                onboarding_import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_OnboardingFileRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    upload_onboarding_files: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                onboarding_import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_onboarding_files"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingUploadResult"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The file is too large. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description This kind of file isn't supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_onboarding_file_content: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                onboarding_import_id: string;
+                file_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": string;
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_onboarding_proposals: {
+        parameters: {
+            query?: {
+                kind?: components["schemas"]["ProposalKind"] | null;
+                /** @description proposed, created, linked or rejected (default: all four). */
+                status?: components["schemas"]["ProposalStatus"] | null;
+                has_errors?: boolean | null;
+                /** @description Only proposals that duplicate an existing record. */
+                duplicates?: boolean | null;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                onboarding_import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_OnboardingProposalRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decide_onboarding_proposals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                onboarding_import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposalsDecide"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DecideResults"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_onboarding_proposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                onboarding_import_id: string;
+                proposal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingProposalRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    edit_onboarding_proposal: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                onboarding_import_id: string;
+                proposal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposalEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingProposalRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    accept_onboarding_proposal: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                onboarding_import_id: string;
+                proposal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ProposalAccept"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingProposalRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reject_onboarding_proposal: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                onboarding_import_id: string;
+                proposal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnboardingProposalRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_template_candidates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                onboarding_import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateCandidates"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     dismiss_getting_started: {
         parameters: {
             query?: never;
@@ -83020,6 +94979,7 @@ export interface operations {
                 show_empty?: boolean;
                 cursor?: string | null;
                 limit?: number | null;
+                owner?: string | null;
             };
             header?: never;
             path?: never;
@@ -86009,6 +97969,73 @@ export interface operations {
             };
         };
     };
+    get_sales_order_margin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sales_order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarginRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     get_sales_order_money: {
         parameters: {
             query?: never;
@@ -86027,6 +98054,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OrderMoney"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sales_order_procurement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sales_order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesOrderProcurement"];
                 };
             };
             /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
@@ -92766,6 +104860,35 @@ export interface operations {
             };
         };
     };
+    get_portal_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalMeRead"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_price_lists: {
         parameters: {
             query?: {
@@ -93979,6 +106102,335 @@ export interface operations {
             };
             /** @description Send `If-Match` with the version you loaded. */
             428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_bom: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BomRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    put_bom: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The ETag of the active revision; not needed for the first save. */
+                "if-match"?: string | null;
+            };
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BomWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BomRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    delete_bom: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_bom_revisions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BomRevisionList"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -96982,6 +109434,221 @@ export interface operations {
             };
         };
     };
+    list_demand: {
+        parameters: {
+            query?: {
+                component_product_id?: string | null;
+                sales_order_id?: string | null;
+                needs_review?: boolean | null;
+                include_covered?: boolean;
+                cursor?: string | null;
+                /** @description Components per page. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemandPage"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_demand_purchase_order: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemandPurchaseOrderCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemandPurchaseOrderResult"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    clear_demand_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                component_demand_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DemandReviewClear"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemandRowRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_supplier_rfqs: {
         parameters: {
             query?: {
@@ -98338,7 +111005,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                request_id: string;
+                realisation_request_id: string;
             };
             cookie?: never;
         };
@@ -98407,7 +111074,7 @@ export interface operations {
                 "if-match"?: string | null;
             };
             path: {
-                request_id: string;
+                realisation_request_id: string;
             };
             cookie?: never;
         };
@@ -98419,6 +111086,182 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealisationRequestRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    draft_realisation_request_letter: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realisation_request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealisationRequestRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    send_realisation_request: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                realisation_request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealisationRequestSend"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -99620,6 +112463,690 @@ export interface operations {
             };
         };
     };
+    list_report_schedules: {
+        parameters: {
+            query?: {
+                report_key?: string | null;
+                dashboard_id?: string | null;
+                status?: components["schemas"]["ScheduleStatus"] | null;
+                /** @description Also list archived schedules (workspace admins). */
+                include_archived?: boolean;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_ReportScheduleRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_report_schedule: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportScheduleCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportScheduleRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_report_schedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_schedule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportScheduleRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    archive_report_schedule: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                report_schedule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    update_report_schedule: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                report_schedule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportScheduleUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportScheduleRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pause_report_schedule: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                report_schedule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportScheduleRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restore_report_schedule: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                report_schedule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportScheduleRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resume_report_schedule: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                report_schedule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportScheduleRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_reports: {
         parameters: {
             query?: never;
@@ -99786,6 +113313,86 @@ export interface operations {
             };
             /** @description Not found in your workspace. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    summarise_report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportSummaryCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportSummaryRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -106970,6 +120577,73 @@ export interface operations {
             };
         };
     };
+    get_shipment_costs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                shipment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShipmentCostsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     get_customs_job: {
         parameters: {
             query?: never;
@@ -107235,6 +120909,232 @@ export interface operations {
             };
         };
     };
+    get_customs_checklist_comparison: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                shipment_id: string;
+                version_no: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChecklistComparisonRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    compare_customs_checklist: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                shipment_id: string;
+                version_no: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChecklistComparisonRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    draft_checklist_correction_note: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                shipment_id: string;
+                version_no: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CorrectionNoteIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CorrectionNoteRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     decide_customs_checklist: {
         parameters: {
             query?: never;
@@ -107298,6 +121198,108 @@ export interface operations {
             };
             /** @description Some fields need attention. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decide_customs_checklist_finding: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                shipment_id: string;
+                version_no: number;
+                finding_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FindingDecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChecklistFindingRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -108973,6 +122975,73 @@ export interface operations {
             };
         };
     };
+    get_shipment_margin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                shipment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarginRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_milestones: {
         parameters: {
             query?: never;
@@ -109669,7 +123738,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ToApplied"] | components["schemas"]["ToIssued"] | components["schemas"]["ToRejected"] | components["schemas"]["ToCancelled"];
+                "application/json": components["schemas"]["ToApplied"] | components["schemas"]["ToIssued"] | components["schemas"]["ToRejected"] | components["schemas"]["app__schemas__origin_certificate__ToCancelled"];
             };
         };
         responses: {
@@ -116520,6 +130589,53 @@ export interface operations {
             };
         };
     };
+    get_workspace_access: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceAccessRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     get_brand: {
         parameters: {
             query?: never;
@@ -118386,6 +132502,2206 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorkspaceCreated"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_credit_policy_defaults: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditPolicyDefaultsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    put_credit_policy_defaults: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsCreditPolicyDefaultsUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditPolicyDefaultsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_credit_rates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditRatesRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    add_credit_rate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsCreditRateCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditRateRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_credit_requests: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["CreditRequestStatus"];
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditRequestRead"][];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    refresh_insights: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsInsightsRefreshed"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_insights: {
+        parameters: {
+            query?: {
+                /** @description First UTC day (default: 29 days before `to`). */
+                from?: string | null;
+                /** @description Last UTC day (default: today). */
+                to?: string | null;
+                sort?: "last_active" | "created" | "credits_used" | "cost" | "name";
+                order?: "desc" | "asc";
+                /** @description Only workspaces with this alert. */
+                alert?: ("near_zero" | "exhausted" | "inactive_7d" | "stalled_onboarding") | null;
+                limit?: number;
+                /** @description Days without activity for inactive_7d. */
+                inactive_days?: number;
+                /** @description Workspace age for stalled_onboarding. */
+                stalled_days?: number;
+                /** @description Funnel steps (created counts) below which onboarding stalls. */
+                stalled_min_steps?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsInsightsList"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_insights: {
+        parameters: {
+            query?: {
+                from?: string | null;
+                to?: string | null;
+                /** @description Days without activity for inactive_7d. */
+                inactive_days?: number;
+                /** @description Workspace age for stalled_onboarding. */
+                stalled_days?: number;
+                /** @description Funnel steps (created counts) below which onboarding stalls. */
+                stalled_min_steps?: number;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsInsightsDetail"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_limit_defaults: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsLimitDefaultsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    put_limit_defaults: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsLimitDefaultsUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsLimitDefaultsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_ops_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsOperatorRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_signup_approval: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignupApprovalSettingRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    put_signup_approval: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignupApprovalSettingWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignupApprovalSettingRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_signups: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["SignupFilter"];
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsSignupRead"][];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    approve_signup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignupApprove"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsSignupRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decline_signup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SignupDecline"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsSignupRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    ops_list_workspaces: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                hold?: "none" | "pending_approval" | "suspended" | "declined" | "any";
+                include_deleted?: boolean;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsWorkspaceRow"][];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    ops_get_workspace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsWorkspaceDetail"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    ops_get_ai_override: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsAIOverrideRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    ops_put_ai_override: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsAIOverrideWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsAIOverrideRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decline_credit_request: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                tenant_id: string;
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsCreditRequestDecline"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditRequestRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    grant_credit_request: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                tenant_id: string;
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsCreditRequestGrant"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditRequestRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_workspace_credits: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditAccountRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    change_credits: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsCreditChange"];
+            };
+        };
+        responses: {
+            /** @description The same key again: the first entry. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditEntryRead"];
+                };
+            };
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsCreditEntryRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_workspace_credit_policy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsWorkspaceCreditPolicyRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    put_workspace_credit_policy: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsCreditPolicyOverrideUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsWorkspaceCreditPolicyRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    delete_workspace_credit_policy: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsWorkspaceCreditPolicyRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_workspace_limits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsLimitsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    put_workspace_limits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsLimitsWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsLimitsRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    ops_resume_workspace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsWorkspaceResume"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsWorkspaceDetail"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    ops_suspend_workspace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpsWorkspaceSuspend"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsWorkspaceDetail"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             /** @description Conflicts with the record's current state. */
