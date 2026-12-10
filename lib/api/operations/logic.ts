@@ -463,3 +463,18 @@ export function stepIssues(s: Omit<PlaybookStep, "id">): ("title_required" | "of
 export function hoursUntil(at: string, now = Date.now()): number {
   return (Date.parse(at) - now) / HOUR;
 }
+
+/**
+ * The highest task version this tab has seen, per task id (every detail read and every successful write). Writes are
+ * sent with it so an older click-time version, or a rolled-back snapshot, can never lower the If-Match (#321).
+ */
+const seenVersions = new Map<string, number>();
+export function noteTaskVersion(id: string, version: number): void {
+  if (version > (seenVersions.get(id) ?? 0)) seenVersions.set(id, version);
+}
+export function highestTaskVersion(id: string, clicked = 0): number {
+  return Math.max(clicked, seenVersions.get(id) ?? 0);
+}
+export function resetTaskVersions(): void {
+  seenVersions.clear();
+}

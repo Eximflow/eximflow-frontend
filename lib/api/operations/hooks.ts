@@ -13,7 +13,7 @@ import { useCursorList } from "@/lib/api/core/pagination";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { MOCK_MEMBERS, mockSession } from "./mock-kit";
 import { notificationsApi, operationsApi, tasksApi } from "./index";
-import { applyTaskUpdate, bulkOutcome, markAllReadLocally, markReadLocally, matchesTaskQuery, toggleDone } from "./logic";
+import { applyTaskUpdate, bulkOutcome, highestTaskVersion, markAllReadLocally, markReadLocally, matchesTaskQuery, noteTaskVersion, toggleDone } from "./logic";
 import type {
   ActivityEvent,
   ActivityPage,
@@ -161,6 +161,24 @@ function restore(qc: QueryClient, snapshot: Snapshot | undefined) {
 const refetchTaskViews = (qc: QueryClient) =>
   Promise.all([qc.invalidateQueries({ queryKey: ["tasks"] }), qc.invalidateQueries({ queryKey: ["operations"] }), qc.invalidateQueries({ queryKey: ["calendar"] }), qc.invalidateQueries({ queryKey: ["me", "nav-counts"] })]);
 
+/* Checklist writes and task updates on one task run one after another (`scope`; the id is fixed per hook, so it is
+ * shared by all tasks). Every write is sent with the highest version this tab has seen, and while other writes on the
+ * task are still queued, a response only moves `version`: the optimistic ticks of the queued writes stay on screen. */
+const CHECKLIST_SCOPE = { id: "task-writes" };
+const CHECKLIST_KEY = ["task-writes"] as const;
+const noted = (t: Task): Task => (noteTaskVersion(t.id, t.version), t);
+const sendVersion = (id: string, clicked: number): string => etagFor(highestTaskVersion(id, clicked));
+/** Other writes on this task are queued or running (the current one still counts while its callbacks run). */
+function othersPending(qc: QueryClient, id: string): boolean {
+  return qc.isMutating({ mutationKey: CHECKLIST_KEY, predicate: (m) => (m.state.variables as { id?: string } | undefined)?.id === id }) > 1;
+}
+function settleDetail(qc: QueryClient, t: Task): void {
+  noteTaskVersion(t.id, t.version);
+  const cached = qc.getQueryData<Task>(homeKeys.task(t.id));
+  if (cached && othersPending(qc, t.id)) qc.setQueryData(homeKeys.task(t.id), { ...t, checklist: cached.checklist, checklist_done: cached.checklist_done, checklist_total: cached.checklist_total });
+  else qc.setQueryData(homeKeys.task(t.id), t);
+}
+
 /** TSK-01 lists: `useTasks(taskQuery("mine"))`. */
 export function useTasks(q: TaskListQuery = {}, limit = 100) {
   return useCursorList<Task, TaskPage>({
@@ -171,7 +189,7 @@ export function useTasks(q: TaskListQuery = {}, limit = 100) {
 
 /** TSK-02 drawer. */
 export function useTask(id: string | null) {
-  return useQuery({ queryKey: homeKeys.task(id ?? ""), queryFn: ({ signal }) => tasksApi.get(id!, signal), enabled: !!id });
+  return useQuery({ queryKey: homeKeys.task(id ?? ""), queryFn: async ({ signal }) => noted(await tasksApi.get(id!, signal)), enabled: !!id });
 }
 
 export function useCreateTask() {
@@ -197,14 +215,17 @@ export interface TaskPatchVars {
 export function useUpdateTask() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, version, patch }: TaskPatchVars) => tasksApi.update(id, patch, etagFor(version)),
+    // Same scope as the checklist writes: "Complete task" waits for queued ticks and goes out with the newest version (#321).
+    scope: CHECKLIST_SCOPE,
+    mutationKey: CHECKLIST_KEY,
+    mutationFn: ({ id, version, patch }: TaskPatchVars) => tasksApi.update(id, patch, sendVersion(id, version)),
     onMutate: async ({ id, patch }) => {
       await qc.cancelQueries({ queryKey: ["tasks"] });
       return { snapshot: patchTaskEverywhere(qc, id, (t) => applyTaskUpdate(t, patch)) };
     },
     onError: (_e, _v, ctx) => restore(qc, ctx?.snapshot),
-    onSuccess: (t) => qc.setQueryData(homeKeys.task(t.id), t),
-    onSettled: () => refetchTaskViews(qc),
+    onSuccess: (t) => settleDetail(qc, t),
+    onSettled: (_t, _e, v) => (othersPending(qc, v.id) ? undefined : refetchTaskViews(qc)),
   });
 }
 
@@ -256,24 +277,20 @@ export function useRestoreTask() {
   return useMutation({ mutationFn: (id: string) => tasksApi.restore(id), onSettled: () => refetchTaskViews(qc) });
 }
 
-/**
- * Checklist writes run one after another (one shared `scope`; a scope id is fixed per hook, so it is not per task),
- * and each is sent with the newest version we know at send time: the backend bumps `version` on every checklist
- * change, so a click-time version goes stale as soon as the previous answer lands (412 otherwise).
- */
-const CHECKLIST_SCOPE = { id: "task-checklist" };
-function sendVersion(qc: QueryClient, id: string, clicked: number): string {
-  return etagFor(Math.max(clicked, qc.getQueryData<Task>(homeKeys.task(id))?.version ?? 0));
-}
-
 export function useAddChecklistItem() {
   const qc = useQueryClient();
   return useMutation({
     scope: CHECKLIST_SCOPE,
-    mutationFn: ({ id, version, label }: { id: string; version: number; label: string }) => tasksApi.addItem(id, { label }, sendVersion(qc, id, version)),
-    onSuccess: (t) => qc.setQueryData(homeKeys.task(t.id), t),
-    onSettled: () => qc.invalidateQueries({ queryKey: ["tasks"] }),
+    mutationKey: CHECKLIST_KEY,
+    mutationFn: ({ id, version, label }: { id: string; version: number; label: string }) => tasksApi.addItem(id, { label }, sendVersion(id, version)),
+    onSuccess: (t) => settleDetail(qc, t),
+    onSettled: (_t, _e, v) => (othersPending(qc, v.id) ? undefined : qc.invalidateQueries({ queryKey: ["tasks"] })),
   });
+}
+
+function withItem(t: Task, itemId: string, change: Partial<Pick<Task["checklist"][number], "label" | "done">>): Task {
+  const checklist = t.checklist.map((c) => (c.id === itemId ? { ...c, ...change } : c));
+  return { ...t, checklist, checklist_done: checklist.filter((c) => c.done).length };
 }
 
 /** Tick a checklist item (optimistic: the box and the "2/3" counter change at once). */
@@ -281,19 +298,23 @@ export function useUpdateChecklistItem() {
   const qc = useQueryClient();
   return useMutation({
     scope: CHECKLIST_SCOPE,
-    mutationFn: ({ id, version, itemId, patch }: { id: string; version: number; itemId: string; patch: ChecklistItemUpdate }) => tasksApi.updateItem(id, itemId, patch, sendVersion(qc, id, version)),
+    mutationKey: CHECKLIST_KEY,
+    mutationFn: ({ id, version, itemId, patch }: { id: string; version: number; itemId: string; patch: ChecklistItemUpdate }) => tasksApi.updateItem(id, itemId, patch, sendVersion(id, version)),
     onMutate: async ({ id, itemId, patch }) => {
       await qc.cancelQueries({ queryKey: ["tasks"] });
-      return {
-        snapshot: patchTaskEverywhere(qc, id, (t) => {
-          const checklist = t.checklist.map((c) => (c.id === itemId ? { ...c, ...(patch.label != null ? { label: patch.label } : {}), ...(patch.done != null ? { done: patch.done } : {}) } : c));
-          return { ...t, checklist, checklist_done: checklist.filter((c) => c.done).length };
-        }),
-      };
+      let before: Task["checklist"][number] | undefined;
+      patchTaskEverywhere(qc, id, (t) => {
+        before ??= t.checklist.find((c) => c.id === itemId);
+        return withItem(t, itemId, { ...(patch.label != null ? { label: patch.label } : {}), ...(patch.done != null ? { done: patch.done } : {}) });
+      });
+      return { before };
     },
-    onError: (_e, _v, ctx) => restore(qc, ctx?.snapshot),
-    onSuccess: (t) => qc.setQueryData(homeKeys.task(t.id), t),
-    onSettled: () => qc.invalidateQueries({ queryKey: ["tasks"] }),
+    // Undo only this tick (never a whole snapshot: that would also undo queued ticks and could lower `version`).
+    onError: (_e, { id, itemId }, ctx) => {
+      if (ctx?.before) patchTaskEverywhere(qc, id, (t) => withItem(t, itemId, { label: ctx.before!.label, done: ctx.before!.done }));
+    },
+    onSuccess: (t) => settleDetail(qc, t),
+    onSettled: (_t, _e, v) => (othersPending(qc, v.id) ? undefined : qc.invalidateQueries({ queryKey: ["tasks"] })),
   });
 }
 
@@ -301,9 +322,10 @@ export function useRemoveChecklistItem() {
   const qc = useQueryClient();
   return useMutation({
     scope: CHECKLIST_SCOPE,
-    mutationFn: ({ id, version, itemId }: { id: string; version: number; itemId: string }) => tasksApi.removeItem(id, itemId, sendVersion(qc, id, version)),
-    onSuccess: (t) => qc.setQueryData(homeKeys.task(t.id), t),
-    onSettled: () => qc.invalidateQueries({ queryKey: ["tasks"] }),
+    mutationKey: CHECKLIST_KEY,
+    mutationFn: ({ id, version, itemId }: { id: string; version: number; itemId: string }) => tasksApi.removeItem(id, itemId, sendVersion(id, version)),
+    onSuccess: (t) => settleDetail(qc, t),
+    onSettled: (_t, _e, v) => (othersPending(qc, v.id) ? undefined : qc.invalidateQueries({ queryKey: ["tasks"] })),
   });
 }
 
