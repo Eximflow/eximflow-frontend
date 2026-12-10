@@ -289,12 +289,11 @@ function transition(id: string, body: { to: LetterOfCredit["status"]; reason?: s
     unprocessable("Enter the bank's LC number and the issue date first.", "issue_details_required", { missing: [!rec.lc.lc_number && "lc_number", !rec.lc.issue_date && "issue_date"].filter(Boolean) });
   }
   if (body.to === "applied") {
-    // The backend sends the application to Approvals (202) and the LC moves when it is approved. The demo has no
-    // approver in the loop, so the LC moves at once and the approval id is real enough to link to.
+    // submit_lc_application is never automatic: the backend sends the application to Approvals (202) and the LC
+    // stays application_draft until a person approves it (`approveLcApplication` plays that in tests).
     const approvalId = newId("apr");
-    rec.lc = { ...rec.lc, status: "applied", status_reason: null, status_changed_at: nowIso(), updated_at: nowIso(), version: rec.lc.version + 1 };
     emit("letter_of_credit.application_submitted", id, { lc_number: rec.lc.lc_number, approval_id: approvalId });
-    return { approval_id: approvalId, status: "applied" };
+    return { approval_id: approvalId, status: rec.lc.status };
   }
   rec.lc = { ...rec.lc, status: body.to, status_reason: body.reason ?? null, status_changed_at: nowIso(), updated_at: nowIso(), version: rec.lc.version + 1 };
   emit("letter_of_credit.status_changed", id, { lc_number: rec.lc.lc_number, from: current, to: body.to, ...(body.reason ? { reason: body.reason } : {}) });
@@ -583,7 +582,7 @@ export const lcMock: LettersOfCreditApi = {
     }),
   presentationsReceived: (id) =>
     run(() => {
-      requirePermission("finance:read", "trade:read");
+      requirePermission("finance:read");
       requireLc(id);
       return db.presentationsReceived.filter((p) => p.letter_of_credit_id === id).sort((a, b) => (a.notified_on < b.notified_on ? 1 : -1));
     }),
@@ -591,6 +590,13 @@ export const lcMock: LettersOfCreditApi = {
   decidePresentationReceived: (presentationId, body, version) => run(() => decidePresentation(presentationId, body, version)),
   makePresentationPayable: (presentationId, dueDate, version) => run(() => makePayable(presentationId, dueDate, version)),
 };
+
+/** What a person's approval of the application does (tests and the demo): the LC moves to `applied`. */
+export function approveLcApplication(id: string): void {
+  const rec = requireLc(id);
+  if (rec.lc.status !== "application_draft") conflict("The application isn't waiting for approval.", "illegal_transition", { status: rec.lc.status });
+  rec.lc = { ...rec.lc, status: "applied", status_changed_at: nowIso(), updated_at: nowIso(), version: rec.lc.version + 1 };
+}
 
 let registered = false;
 

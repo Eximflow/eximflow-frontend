@@ -7,7 +7,7 @@ export { LC_APPLICANT_STATUSES, LC_ENDED_STATUSES, LC_STATUSES } from "./types";
 export type { LettersOfCreditApi } from "./api";
 export { lettersOfCreditApi } from "./adapter";
 export { lcHttp } from "./http";
-export { lcMock, registerLcMockOps, readLc } from "./mock";
+export { lcMock, registerLcMockOps, readLc, approveLcApplication } from "./mock";
 export { resetTradeFinanceDb } from "./mock-db";
 export * from "./hooks";
 export * from "./logic";

@@ -54,7 +54,8 @@
       "utilized": "Utilised",
       "ended": "Ended",
       "application": "Application",
-      "issued": "Issued"
+      "issued": "Issued",
+      "amendment_requested": "Amendment requested"
     },
     "roles": {
       "label": "Letter of credit side",

@@ -33,10 +33,11 @@ const BOARD: { key: string; statuses: LCStatus[] }[] = [
 const IMPORT_BOARD: { key: string; statuses: LCStatus[] }[] = [
   { key: "application", statuses: APPLICATION },
   { key: "issued", statuses: ["issued"] },
+  { key: "amendment_requested", statuses: ["amendment_requested"] },
   { key: "utilized", statuses: ["utilized"] },
   { key: "ended", statuses: ["expired", "closed", "cancelled"] },
 ];
-const IMPORT_STATUSES: LCStatus[] = [...LC_APPLICANT_STATUSES, "utilized", "expired", "closed", "cancelled"];
+const IMPORT_STATUSES: LCStatus[] = [...LC_APPLICANT_STATUSES, "amendment_requested", "utilized", "expired", "closed", "cancelled"];
 
 function phaseOf(r: LCRow): Filter[] {
   const out: Filter[] = [];
@@ -98,7 +99,7 @@ function RegisterBody({ role, switcher }: { role: LCRole; switcher: React.ReactN
       { id: "number", label: t("register.columns.number"), type: "text", value: (r) => numberOf(r) },
       { id: "balance", label: t("register.columns.balance"), type: "number", value: (r) => r.balance?.amount ?? null },
     ],
-    [t, filters, statuses, partyLabel, imp], // eslint-disable-line react-hooks/exhaustive-deps
+    [t, filters, statuses, partyLabel, partyOf, numberOf],
   );
   const quick = useMemo<QuickFilter[]>(() => filters.map((f) => ({ id: f, label: t(`register.filters.${f}`), clauses: [{ field: "phase", op: "in", values: [f] }] })), [t, filters]);
   const groups = useMemo<GroupDef<LCRow>[]>(
@@ -107,7 +108,7 @@ function RegisterBody({ role, switcher }: { role: LCRole; switcher: React.ReactN
       { id: "currency", label: t("register.columns.currency"), value: (r) => r.amount.currency },
       { id: "applicant", label: partyLabel, value: (r) => partyOf(r) ?? "" },
     ],
-    [t, statuses, partyLabel, imp], // eslint-disable-line react-hooks/exhaustive-deps
+    [t, statuses, partyLabel, partyOf],
   );
   const list = useListState<LCRow>({ page: imp ? "letters-of-credit-import" : "letters-of-credit", fields, quickFilters: quick, defaults: { quick: ["active"], sort: [{ id: "expiry", desc: false }] } });
   const lcs = useLettersOfCredit({ limit: 200, role });
@@ -199,11 +200,11 @@ function RegisterBody({ role, switcher }: { role: LCRole; switcher: React.ReactN
       { id: "issuingBank", header: t("register.columns.issuingBank"), width: 220, value: (r) => r.issuingBank, cell: (r) => (r.issuingBank ? <span className="truncate text-ink-2">{r.issuingBank}</span> : <NotStated />), card: "hidden" },
       { id: "links", header: t("register.columns.links"), width: 160, value: (r) => r.links.map((l) => l.ref).join(" "), cell: (r) => (r.links.length ? <span className="mono truncate text-[12px] text-ink-3">{r.links.map((l) => l.ref).filter(Boolean).join(", ")}</span> : <NotStated />), card: "hidden", hidden: true },
     ],
-    [t, imp, partyLabel], // eslint-disable-line react-hooks/exhaustive-deps
+    [t, imp, partyLabel, partyOf, numberOf],
   );
 
   const board = useMemo<BoardColumn<LCRow>[]>(
-    () => (imp ? IMPORT_BOARD : BOARD).map((b) => ({ key: b.key, label: t(`register.board.${b.key as "review" | "accepted" | "utilized" | "ended" | "application" | "issued"}`), items: rows.filter((r) => b.statuses.includes(r.status)), meta: String(rows.filter((r) => b.statuses.includes(r.status)).length) })),
+    () => (imp ? IMPORT_BOARD : BOARD).map((b) => ({ key: b.key, label: t(`register.board.${b.key as "review" | "accepted" | "utilized" | "ended" | "application" | "issued" | "amendment_requested"}`), items: rows.filter((r) => b.statuses.includes(r.status)), meta: String(rows.filter((r) => b.statuses.includes(r.status)).length) })),
     [rows, t, imp],
   );
 

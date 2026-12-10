@@ -54,7 +54,8 @@
       "utilized": "Ausgenutzt",
       "ended": "Beendet",
       "application": "Antrag",
-      "issued": "Eröffnet"
+      "issued": "Eröffnet",
+      "amendment_requested": "Änderung angefordert"
     },
     "roles": {
       "label": "Seite des Akkreditivs",

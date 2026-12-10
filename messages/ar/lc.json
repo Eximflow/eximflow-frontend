@@ -54,7 +54,8 @@
       "utilized": "مستخدمة",
       "ended": "منتهية",
       "application": "الطلب",
-      "issued": "صادر"
+      "issued": "صادر",
+      "amendment_requested": "تعديل مطلوب"
     },
     "roles": {
       "label": "طرف الاعتماد المستندي",

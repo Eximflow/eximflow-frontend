@@ -84,13 +84,20 @@ export function LcRecord({ id }: { id: string }) {
   const pendingAmendments = (amendments.data ?? []).filter((a) => a.status === "pending").length;
   const primary = ((): RecordAction | null => {
     if (!lc || ro || ended) return null;
+    // An import LC has its own next actions (never the export ones: a bill, an amendment); a move back to issued sits with the other moves.
+    if (applicant) {
+      switch (lc.status) {
+        case "application_draft":
+          return { label: t("application.submit"), onClick: () => void submitApplication(), disabledReason: submit.isPending ? t("application.submitting") : approvalId ? t("application.sentForApproval") : null };
+        case "applied":
+          return { label: t("application.recordIssued"), onClick: () => setDialog("issued") };
+        case "issued":
+          return { label: t("received.record"), href: `/letters-of-credit/${lc.id}?tab=presentations` };
+        default:
+          return null;
+      }
+    }
     switch (lc.status) {
-      case "application_draft":
-        return { label: t("application.submit"), onClick: () => void submitApplication(), disabledReason: submit.isPending ? t("application.submitting") : null };
-      case "applied":
-        return { label: t("application.recordIssued"), onClick: () => setDialog("issued") };
-      case "issued":
-        return { label: t("received.record"), href: `/letters-of-credit/${lc.id}?tab=presentations` };
       case "draft_received":
       case "received":
         return { label: t("transitions.to.under_review"), onClick: () => void go("under_review").catch(() => undefined) };
@@ -108,7 +115,7 @@ export function LcRecord({ id }: { id: string }) {
   })();
 
   const primaryTarget = lc?.status === "received" || lc?.status === "draft_received" ? "under_review" : lc?.status === "under_review" && savedAmend === 0 ? "accepted" : null;
-  const allMoves = (lc?.transitions ?? []).filter((s): s is Exclude<LCStatus, "draft_received" | "cancelled"> => s !== "cancelled" && s !== "draft_received" && s !== primaryTarget && s !== "applied" && s !== "issued");
+  const allMoves = (lc?.transitions ?? []).filter((s): s is Exclude<LCStatus, "draft_received" | "cancelled"> => s !== "cancelled" && s !== "draft_received" && s !== primaryTarget && !(lc?.status === "application_draft" && s === "applied") && !(lc?.status === "applied" && s === "issued"));
   // Forward moves are buttons; going back into review (rare) sits in the more menu.
   const backwards = lc && (lc.status === "accepted" || lc.status === "utilized") ? new Set<LCStatus>(["received", "under_review", "amendment_requested"]) : new Set<LCStatus>();
   const moves = allMoves.filter((s) => !backwards.has(s));

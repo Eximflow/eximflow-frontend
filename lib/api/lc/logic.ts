@@ -94,11 +94,17 @@ export function transitionRefusal(
   }
 }
 
-/** An import LC (we are the applicant) moves application → applied → issued, then ends like any other LC. */
+/**
+ * An import LC (we are the applicant), as the backend allows it: application_draft → applied (submitting sends the
+ * application to Approvals; the LC moves when it is approved) → issued, which can go to amendment_requested or
+ * utilized and back to issued; the bank can return an applied LC to application_draft. It ends like any other LC.
+ */
 const APPLICANT_MOVES: Partial<Record<LCStatus, readonly LCStatus[]>> = {
   application_draft: ["applied", "cancelled"],
-  applied: ["issued", "cancelled"],
-  issued: ["closed", "expired", "cancelled"],
+  applied: ["issued", "application_draft", "cancelled"],
+  issued: ["amendment_requested", "utilized", "closed", "expired", "cancelled"],
+  amendment_requested: ["issued", "cancelled"],
+  utilized: ["issued", "closed", "expired", "cancelled"],
   expired: ["closed"],
 };
 

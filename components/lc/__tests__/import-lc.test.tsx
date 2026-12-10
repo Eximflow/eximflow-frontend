@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
 import { ApiError } from "@/lib/api/core/errors";
-import { lettersOfCreditApi, resetTradeFinanceDb, type LetterOfCredit } from "@/lib/api/lc";
+import { approveLcApplication, lettersOfCreditApi, resetTradeFinanceDb, type LetterOfCredit } from "@/lib/api/lc";
 import { IMPORT_LC_IDS } from "@/lib/api/lc/mock-db";
 import { poId } from "@/lib/api/purchasing/fixtures";
 import { setCurrentDemo } from "@/lib/auth/demo";
@@ -59,6 +59,10 @@ describe("ac1_import_tab", () => {
     expect(replace).toHaveBeenCalledWith("/letters-of-credit");
   });
 
+  it("the import register has an Amendment requested column on the board", async () => {
+    expect(Object.keys((await import("../../../messages/en/lc.json")).default.register.board)).toContain("amendment_requested");
+  });
+
   it("the Export tab still shows the export LCs", async () => {
     search = "";
     renderWithProviders(<LcRegister />);
@@ -99,17 +103,26 @@ describe("ac2_apply_from_po", () => {
 });
 
 describe("ac3_application_and_issue", () => {
-  it("submit returns the approval; issued needs the LC number and issue date", async () => {
+  it("submit returns the approval and leaves the LC application_draft; issued needs an applied LC with number and date", async () => {
     const draft = await lettersOfCreditApi.applyFromPurchaseOrder(poId(5), { expiry_date: day(90) });
     expect(draft.transitions).toContain("applied");
     const sent = await lettersOfCreditApi.submitApplication(draft.id, draft.version);
     expect(sent.approval_id).toBeTruthy();
+    expect(sent.status).toBe("application_draft");
+    const still = await lettersOfCreditApi.get(draft.id);
+    expect(still.status).toBe("application_draft");
+    expect(await code(lettersOfCreditApi.transition(draft.id, { to: "issued" }, still.version))).toBe("illegal_transition");
+    approveLcApplication(draft.id);
     const applied = await lettersOfCreditApi.get(draft.id);
     expect(applied.status).toBe("applied");
+    expect(applied.transitions).toEqual(expect.arrayContaining(["issued", "application_draft"]));
     expect(await code(lettersOfCreditApi.transition(draft.id, { to: "issued" }, applied.version))).toBe("issue_details_required");
     const saved = await lettersOfCreditApi.update(draft.id, { lc_number: "HTB/ILC/26/01000", issue_date: day(0) }, applied.version);
     const issued = (await lettersOfCreditApi.transition(draft.id, { to: "issued" }, saved.version)) as LetterOfCredit;
     expect(issued.status).toBe("issued");
+    expect(issued.transitions).toEqual(expect.arrayContaining(["amendment_requested", "utilized"]));
+    const back = (await lettersOfCreditApi.transition(draft.id, { to: "utilized" }, issued.version)) as LetterOfCredit;
+    expect(back.transitions).toContain("issued");
   });
 
   it("an export LC can't be moved into the application flow", async () => {
@@ -169,9 +182,10 @@ describe("ac6_permissions", () => {
   });
 
   it("the API refuses applicant writes without finance:write", async () => {
+    const [p] = await lettersOfCreditApi.presentationsReceived(IMPORT_LC_IDS.ningbo);
     setCurrentDemo("demo_sales");
     expect(await code(lettersOfCreditApi.applyFromPurchaseOrder(poId(5), { expiry_date: day(90) }))).toBe("forbidden");
-    const [p] = await lettersOfCreditApi.presentationsReceived(IMPORT_LC_IDS.ningbo);
+    expect(await code(lettersOfCreditApi.presentationsReceived(IMPORT_LC_IDS.ningbo))).toBe("forbidden");
     expect(await code(lettersOfCreditApi.decidePresentationReceived(p.id, { decision: "accept" }, p.version))).toBe("forbidden");
   });
 

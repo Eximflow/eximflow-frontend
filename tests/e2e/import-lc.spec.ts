@@ -32,7 +32,7 @@ test("the Import tab lists import LCs and the Export tab the export LCs", async 
   await expect(page.getByText("GPB/ILC/26/04417").first()).toBeVisible();
 });
 
-test("apply from an import PO, submit for approval, record issued", async ({ page }) => {
+test("apply from an import PO and submit for approval", async ({ page }) => {
   await asRole(page, "demo_owner");
   await page.goto(`/purchasing/orders/${PO5}`);
   await headerAction(page, "Apply for an LC");
@@ -45,18 +45,9 @@ test("apply from an import PO, submit for approval, record issued", async ({ pag
   await page.getByRole("button", { name: "Submit application" }).click();
   await expect(page.getByText("Sent for approval").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Open approval" })).toBeVisible();
-  // On a phone the toast sits over the header's buttons: clear it, as a person would.
-  const dismiss = page.locator("[aria-live=polite]").getByRole("button", { name: "Dismiss" });
-  for (let i = await dismiss.count(); i > 0; i--) await dismiss.first().click().catch(() => {});
-  await headerAction(page, "Record issued");
-  const issued = page.getByRole("dialog", { name: "Record issued" });
-  await issued.getByRole("button", { name: "Record issued" }).click();
-  await expect(issued.getByText("Required").first()).toBeVisible();
-  await issued.getByLabel(/LC number/).fill("HTB/ILC/26/01000");
-  await issued.getByLabel(/Issue date/).fill("today");
-  await issued.getByLabel(/Issue date/).blur();
-  await issued.getByRole("button", { name: "Record issued" }).click();
-  await expect(page.getByText("Issued").first()).toBeVisible();
+  // Submitting never moves the LC: it stays a draft until a person approves the application.
+  await expect(page.getByText("Application draft").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Record issued" })).toHaveCount(0);
 });
 
 test("presentations received: accept discrepancies goes to approval, refuse needs a reason", async ({ page }) => {

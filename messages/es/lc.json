@@ -54,7 +54,8 @@
       "utilized": "Utilizadas",
       "ended": "Terminadas",
       "application": "Solicitud",
-      "issued": "Emitida"
+      "issued": "Emitida",
+      "amendment_requested": "Modificación solicitada"
     },
     "roles": {
       "label": "Lado de la carta de crédito",

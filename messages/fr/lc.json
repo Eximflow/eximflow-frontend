@@ -54,7 +54,8 @@
       "utilized": "Utilisés",
       "ended": "Terminés",
       "application": "Demande",
-      "issued": "Émis"
+      "issued": "Émis",
+      "amendment_requested": "Modification demandée"
     },
     "roles": {
       "label": "Côté du crédit documentaire",
