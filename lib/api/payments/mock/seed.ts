@@ -149,7 +149,7 @@ export function buildMoneySeed(): MoneyState {
         { reference: "IRM0026118871", amount: "48600.00", currency: "EUR", remittance_date: day(-27), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Rhein Chemie Handel GmbH", remitter_country: "DE", payment_id: p1.id },
         at(-27),
       );
-      allocateIrm(irm1.id, { lines: [{ invoice_id: i141.id, amount: "48600.00" }] }, at(-26));
+      allocateIrm(irm1.id, { lines: [{ invoice_id: i141.id, amount: "48600.00" }] }, undefined, at(-26));
       createIrm(
         { reference: "IRM0026133104", amount: "63955.00", currency: "USD", remittance_date: day(-2), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Great Lakes Industrial Supply Inc.", remitter_country: "US", payment_id: p3.id },
         at(-2),
@@ -158,12 +158,12 @@ export function buildMoneySeed(): MoneyState {
         { reference: "IRM0026051220", amount: "15000.00", currency: "GBP", remittance_date: day(-168), bank_code: "ICIC0000104", branch_code: "6390007", purpose_code: "P0102", remitter_name: "Thames Valley Foods Ltd", remitter_country: "GB", payment_id: p8.id },
         at(-168),
       );
-      allocateIrm(irm3.id, { lines: [{ invoice_id: i152.id, amount: "15000.00" }] }, at(-166));
+      allocateIrm(irm3.id, { lines: [{ invoice_id: i152.id, amount: "15000.00" }] }, undefined, at(-166));
       const irm4 = createIrm(
         { reference: "IRM0026129977", amount: "20000.00", currency: "USD", remittance_date: day(-11), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Al Noor Trading LLC", remitter_country: "AE", payment_id: p2.id },
         at(-11),
       );
-      allocateIrm(irm4.id, { lines: [{ invoice_id: i142.id, amount: "12000.00" }] }, at(-10));
+      allocateIrm(irm4.id, { lines: [{ invoice_id: i142.id, amount: "12000.00" }] }, undefined, at(-10));
 
       // ---------------------------------------------------------------- certificates
       db().certificates.push(
