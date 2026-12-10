@@ -833,7 +833,9 @@
       "kindInvalid": "Wählen Sie einen Widget-Typ",
       "measureInvalid": "Wählen Sie eine Zahl zum Anzeigen",
       "groupByInvalid": "Dieser Bericht kann nicht so gruppiert werden",
-      "groupByRequired": "Wählen Sie, wonach das Diagramm gruppiert wird"
+      "groupByRequired": "Wählen Sie, wonach das Diagramm gruppiert wird",
+      "teamNotAllowed": "Nur Administratoren des Arbeitsbereichs können Dashboards für alle erstellen.",
+      "defaultNotAllowed": "Nur Administratoren des Arbeitsbereichs können das Standard-Dashboard des Teams festlegen."
     },
     "add": "Widget hinzufügen",
     "addHelp": "Wählen Sie einen Bericht, was angezeigt werden soll und wie groß es sein soll.",
@@ -878,7 +880,11 @@
     "explain": "Mit Purser erklären",
     "explainQuestion": "Erklären Sie das Dashboard {name}: Was hat sich geändert und was braucht Aufmerksamkeit?",
     "byTitle": "{report} nach {by}",
-    "moreRows": "{count, plural, one {# weitere Zeile} other {# weitere Zeilen}} im Bericht"
+    "moreRows": "{count, plural, one {# weitere Zeile} other {# weitere Zeilen}} im Bericht",
+    "widgetInvalid": "Dieses Widget hat ein Problem. Ändern Sie es oder entfernen Sie es und speichern Sie dann erneut.",
+    "staleTitle": "Dieses Dashboard wurde geändert",
+    "staleBody": "Jemand hat eine neuere Version gespeichert. Laden Sie neu, um sie zu sehen, und nehmen Sie Ihre Änderung dann erneut vor.",
+    "reload": "Neu laden"
   },
   "ai": {
     "ask": "In Worten fragen",
