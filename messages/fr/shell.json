@@ -414,6 +414,7 @@
       "eyebrow": "Espace de travail suspendu",
       "email": "Écrire à {email}",
       "signOut": "Se déconnecter",
+      "checkAgain": "Vérifier à nouveau",
       "pending_approval": {
         "title": "Nous examinons votre inscription",
         "body": "Merci de votre inscription. Nous vous écrirons dès que votre espace de travail sera prêt, en général sous un jour ouvré."

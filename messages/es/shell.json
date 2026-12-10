@@ -414,6 +414,7 @@
       "eyebrow": "Espacio de trabajo en pausa",
       "email": "Escribir a {email}",
       "signOut": "Cerrar sesión",
+      "checkAgain": "Comprobar de nuevo",
       "pending_approval": {
         "title": "Estamos revisando tu registro",
         "body": "Gracias por registrarte. Te escribiremos en cuanto tu espacio de trabajo esté listo, normalmente en un día laborable."

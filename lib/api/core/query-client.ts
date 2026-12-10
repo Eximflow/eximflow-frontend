@@ -1,9 +1,12 @@
 import { MutationCache, QueryCache, QueryClient, type Query } from "@tanstack/react-query";
 import { ApiError, isRetryable } from "./errors";
 
-/** True for the 403 a held workspace answers (`workspace_pending_approval`, `workspace_suspended`, `workspace_declined`). */
+/** The 403 codes a held workspace answers (backend #714); other `workspace_*` codes mean something else. */
+export const WORKSPACE_HOLD_CODES: ReadonlySet<string> = new Set(["workspace_pending_approval", "workspace_suspended", "workspace_declined"]);
+
+/** True for the 403 a held workspace answers. */
 export function isWorkspaceHoldError(err: unknown): boolean {
-  return err instanceof ApiError && err.status === 403 && (err.code ?? "").startsWith("workspace_");
+  return err instanceof ApiError && err.status === 403 && WORKSPACE_HOLD_CODES.has(err.code ?? "");
 }
 
 /**
@@ -13,7 +16,7 @@ export function isWorkspaceHoldError(err: unknown): boolean {
  * - Mutations never retry on their own: creates carry an Idempotency-Key so the person can retry safely.
  */
 export function makeQueryClient(): QueryClient {
-  // --- #268 workspace on hold: any call answering 403 `workspace_*` refetches /me (and the hold's copy), so the
+  // --- #268 workspace on hold: any call answering 403 with a hold code refetches /me (and the hold's copy), so the
   // shell's ST-04 screen replaces the page at once. /me and /workspace/access themselves never trigger it (no loop).
   const onHold = (err: unknown, query?: Query<unknown, unknown, unknown, readonly unknown[]>) => {
     if (!isWorkspaceHoldError(err)) return;
@@ -22,8 +25,9 @@ export function makeQueryClient(): QueryClient {
     // Already showing the hold: the shell's other reads (nav counts…) 403 too; don't refetch /me for each.
     const me = client.getQueryData<{ workspace_hold?: string | null }>(["me", "me"]);
     if (me?.workspace_hold) return;
-    void client.invalidateQueries({ queryKey: ["me", "me"] });
-    void client.invalidateQueries({ queryKey: ["workspace", "get_workspace_access"] });
+    // cancelRefetch false: a /me read already in flight answers for this one too.
+    void client.invalidateQueries({ queryKey: ["me", "me"] }, { cancelRefetch: false });
+    void client.invalidateQueries({ queryKey: ["workspace", "get_workspace_access"] }, { cancelRefetch: false });
   };
   // --- end #268
   const client: QueryClient = new QueryClient({

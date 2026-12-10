@@ -44,7 +44,8 @@ export interface ShellWorkspace {
  * Why the workspace is on hold: EximFlow's platform holds from `/me.workspace_hold` (sign-up under review, paused,
  * declined; #268) or the demo-only billing/admin holds. A platform hold closes every route.
  */
-export type WorkspaceHold = PlatformHold | "billing" | "admin";
+// `string & {}`: a newer backend may add a hold; it is shown as a platform hold (isAppHold), never as the demo's.
+export type WorkspaceHold = PlatformHold | "billing" | "admin" | (string & {});
 
 export interface ShellSession {
   signedIn: boolean;
@@ -83,7 +84,7 @@ setMockWorkspaceHoldSource(() => {
 });
 
 /** The hold in force: the API's (`/me.workspace_hold`) wins; the demo store only applies in mock mode. */
-export function holdOf(apiHold: PlatformHold | null | undefined, demo: WorkspaceHold | null, mode: "mock" | "http"): WorkspaceHold | undefined {
+export function holdOf(apiHold: string | null | undefined, demo: WorkspaceHold | null, mode: "mock" | "http"): WorkspaceHold | undefined {
   if (apiHold) return apiHold;
   return demo && mode === "mock" ? demo : undefined;
 }

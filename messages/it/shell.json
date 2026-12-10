@@ -414,6 +414,7 @@
       "eyebrow": "Area di lavoro sospesa",
       "email": "Scrivi a {email}",
       "signOut": "Esci",
+      "checkAgain": "Controlla di nuovo",
       "pending_approval": {
         "title": "Stiamo esaminando la tua registrazione",
         "body": "Grazie per esserti registrato. Ti scriveremo appena la tua area di lavoro sarà pronta, di solito entro un giorno lavorativo."

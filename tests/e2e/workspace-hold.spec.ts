@@ -6,7 +6,8 @@ import { expect, test, type Page } from "@playwright/test";
  * clears it; `?workspace=suspended` is still the demo billing hold.
  */
 
-const TITLE = "We're reviewing your sign-up";
+/** Straight or curly apostrophe: the API's copy and the catalogue's fallback may differ. */
+const TITLE = /We[’']re reviewing your sign-up/;
 
 async function noHorizontalScroll(page: Page) {
   await expect
@@ -15,11 +16,14 @@ async function noHorizontalScroll(page: Page) {
 }
 
 test.describe("workspace on hold", () => {
-  test("pending hold closes every route and clears again", async ({ page }) => {
+  test("pending hold closes every route, onboarding included, and clears again", async ({ page }) => {
     await page.goto("/shipments?workspace=pending");
     await expect(page.getByRole("heading", { level: 1, name: TITLE })).toBeVisible();
     await expect(page.getByRole("link", { name: /hello@eximflow\.online/ })).toHaveAttribute("href", "mailto:hello@eximflow.online");
     await page.goto("/settings/billing");
+    await expect(page.getByRole("heading", { level: 1, name: TITLE })).toBeVisible();
+    // Onboarding (focus layout), where a new sign-up lands, is held too.
+    await page.goto("/onboarding");
     await expect(page.getByRole("heading", { level: 1, name: TITLE })).toBeVisible();
     await page.goto("/?workspace=active");
     await expect(page.getByRole("heading", { level: 1, name: TITLE })).toHaveCount(0);
@@ -47,7 +51,7 @@ test.describe("workspace on hold at 390 px", () => {
     await page.goto("/shipments?workspace=pending");
     const main = page.getByRole("main");
     await expect(main.getByRole("heading", { level: 1, name: TITLE })).toBeVisible();
-    const actions = [main.getByRole("link", { name: /hello@eximflow\.online/ }), main.getByRole("button", { name: "Sign out" })];
+    const actions = [main.getByRole("link", { name: /hello@eximflow\.online/ }), main.getByRole("button", { name: "Check again" }), main.getByRole("button", { name: "Sign out" })];
     for (const a of actions) {
       await expect(a).toBeVisible();
       const box = await a.boundingBox();

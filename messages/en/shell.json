@@ -414,6 +414,7 @@
       "eyebrow": "Workspace on hold",
       "email": "Email {email}",
       "signOut": "Sign out",
+      "checkAgain": "Check again",
       "pending_approval": {
         "title": "We’re reviewing your sign-up",
         "body": "Thanks for signing up. We’ll email you as soon as your workspace is ready, usually within one working day."
