@@ -15,6 +15,7 @@ export function OwnerField({
   onChange,
   readOnly,
   disabled,
+  loading,
   error,
   hint,
   className,
@@ -26,6 +27,8 @@ export function OwnerField({
   onChange: (userId: string | null) => void;
   readOnly?: boolean;
   disabled?: boolean;
+  /** Still finding out who "me" is: show the common loading text and disable the field instead of claiming Unassigned. */
+  loading?: boolean;
   error?: string | null;
   hint?: string;
   className?: string;
@@ -50,5 +53,5 @@ export function OwnerField({
       </div>
     );
   }
-  return <Select className={className} label={t("enquiry.owner.label")} value={value ?? ""} onChange={(v) => onChange(v || null)} options={options} disabled={disabled} error={error} hint={hint} />;
+  return <Select className={className} label={t("enquiry.owner.label")} value={loading ? "" : (value ?? "")} onChange={(v) => onChange(v || null)} options={loading ? [] : options} placeholder={loading ? t("common.loading") : undefined} disabled={disabled || loading} error={error} hint={hint} />;
 }

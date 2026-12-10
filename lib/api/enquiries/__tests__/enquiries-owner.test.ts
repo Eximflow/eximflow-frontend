@@ -5,6 +5,9 @@ import { setTokenSource } from "@/lib/auth/token";
 import { DEMO_IDENTITIES, setCurrentDemo } from "@/lib/auth/demo";
 import { sid } from "@/lib/api/sales/fixtures/directory";
 import { resetSalesMock } from "@/lib/api/sales/mock/db";
+import { defineMockOp } from "@/lib/api/core/ops";
+import { memberFixtures } from "@/lib/api/members/fixtures";
+import { PICKER_MEMBERS } from "@/lib/api/reference/fixtures";
 import { canChangeOwner, ownerState } from "../logic";
 import { enquiriesApi } from "../mock";
 
@@ -103,6 +106,26 @@ describe("enquiries mock: owner", () => {
   });
 });
 
+describe("enquiries mock: owner roster", () => {
+  it("filters by any member id the pickers use, and refuses ids that are no member", async () => {
+    const picker = PICKER_MEMBERS[1].user_id; // a picker id (not a uuid)
+    const r = (await enquiriesApi.list({})).items[0];
+    await enquiriesApi.update(r.id, { owner_user_id: picker }, r.version);
+    const mine = await enquiriesApi.list({ owner: picker });
+    expect(mine.items.map((x) => x.id)).toEqual([r.id]);
+    expect((await enquiriesApi.board({ group_by: "stage", owner: picker })).groups.reduce((n, g) => n + g.count, 0)).toBe(1);
+    const err = await fails(enquiriesApi.list({ owner: "usr_nobody" }));
+    expect(err.status).toBe(422);
+  });
+
+  it("refuses a disabled member as owner", async () => {
+    const disabled = memberFixtures().find((m) => m.status === "disabled")!;
+    const r = (await enquiriesApi.list({})).items[0];
+    const err = await fails(enquiriesApi.update(r.id, { owner_user_id: disabled.user_id }, r.version));
+    expect([err.status, err.code]).toEqual([422, "owner_not_member"]);
+  });
+});
+
 describe("enquiries owner logic", () => {
   it("reads a row's owner as member, unassigned or former", () => {
     expect(ownerState({ owner_user_id: ME, owner_name: "Asha Mehta" })).toEqual({ kind: "member", name: "Asha Mehta" });
@@ -153,5 +176,23 @@ describe("enquiries http adapter: owner", () => {
     expect(patch.init.method).toBe("PATCH");
     expect(new Headers(patch.init.headers).get("If-Match")).toBe('W/"4"');
     expect(JSON.parse(patch.init.body as string)).toEqual({ owner_user_id: null });
+  });
+});
+
+describe("enquiries mock: the live members list wins", () => {
+  it("uses list_members when a mock is loaded: a member it lists as disabled, or doesn't list, is refused", async () => {
+    const live = [
+      { user_id: KIRAN, full_name: "Kiran Shah", status: "active" },
+      { user_id: DEMO_IDENTITIES.demo_ops.userId, full_name: "Priya Nair", status: "disabled" },
+    ];
+    defineMockOp("list_members", () => Promise.resolve(live as never));
+    const r = (await enquiriesApi.list({})).items[0];
+    const ok = await enquiriesApi.update(r.id, { owner_user_id: KIRAN }, r.version);
+    expect(ok.owner_name).toBe("Kiran Shah");
+    const disabled = await fails(enquiriesApi.update(r.id, { owner_user_id: DEMO_IDENTITIES.demo_ops.userId }, ok.version));
+    expect(disabled.code).toBe("owner_not_member");
+    // In the static lists, but not in the live one.
+    const notListed = await fails(enquiriesApi.update(r.id, { owner_user_id: PICKER_MEMBERS[0].user_id }, ok.version));
+    expect(notListed.code).toBe("owner_not_member");
   });
 });

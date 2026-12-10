@@ -134,7 +134,7 @@ export function NewEnquiryDialog({ open, onClose }: { open: boolean; onClose: ()
               />
             )}
             <Select label={t("fields.source")} value={form.source_channel} onChange={(v) => set("source_channel", v as NewEnquiryForm["source_channel"])} options={SOURCES.map((s) => ({ value: s, label: tx(`source.${s}`) }))} />
-            <OwnerField value={form.owner_user_id === undefined ? meId : form.owner_user_id} onChange={(id) => set("owner_user_id", id)} hint={t("enquiry.owner.hint")} error={errors.owner_user_id} />
+            <OwnerField loading={form.owner_user_id === undefined && !meId} value={form.owner_user_id === undefined ? meId : form.owner_user_id} onChange={(id) => set("owner_user_id", id)} hint={t("enquiry.owner.hint")} error={errors.owner_user_id} />
             <TextInput label={t("fields.introducedBy")} optional value={form.introduced_by} onChange={(v) => set("introduced_by", v)} hint={t("enquiry.introducedByHint")} />
             <CurrencyPicker label={t("fields.currency")} optional value={form.currency} onChange={(v) => set("currency", v)} error={errors.currency} />
           </div>

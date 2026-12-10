@@ -91,6 +91,9 @@ export function EnquiriesScreen() {
   const board = useEnquiryBoard({ q: sq.q ?? null, customer_id: sq.customer_id ?? null, ...(owner ? { owner } : {}), group_by: "stage", show_empty: true }, { enabled: isBoard });
   const shown = useMemo(() => list.apply(rows.items.filter((r) => !r.archived_at), { search: (r) => `${r.ref} ${r.customer_name ?? ""} ${r.notes ?? ""}` }), [rows.items, list]);
 
+  // Several owners can't go to the server (it takes one): the filter then only trims the rows already loaded.
+  const manyOwners = list.clauses.some((c) => c.field === "owner" && c.op !== "empty" && c.values.length > 1);
+
   const newEnquiry = () => setCreating(true);
   useShortcut(access.canWrite ? { id: "sales-new-enquiry", keys: "c", group: "lists", label: t("actions.newEnquiry"), run: newEnquiry } : null);
   usePaletteAction(access.canWrite ? { id: "sales-new-enquiry", label: t("actions.newEnquiry"), keywords: t("palette.newEnquiryKw"), icon: "plus", run: newEnquiry } : null);
@@ -250,6 +253,8 @@ export function EnquiriesScreen() {
               {t("enquiry.owner.emptyBody")}
             </EmptyState>
           ) : (
+            <>
+              {manyOwners && <p className="m-0 px-4 pb-2 text-[12.5px] text-ink-4 md:px-6">{t("enquiry.owner.loadedOnly")}</p>}
             <DataTable
               label={t("titles.enquiries")}
               list={list}
@@ -270,6 +275,7 @@ export function EnquiriesScreen() {
               onLoadMore={() => void rows.loadMore()}
               persistKey="sales-enquiries"
             />
+            </>
           )
         }
       </ListPage>

@@ -76,21 +76,29 @@ function checkWindow(from: string | null | undefined, to: string | null | undefi
   if (from && to && from > to) throw conflict("The delivery window must end on or after it starts.");
 }
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 type Person = { user_id: string; full_name: string; status: string };
 
-/** Who the mock treats as members: what the member pickers offer (whichever members mock is loaded), plus Settings' team and the pickers' list. */
+/**
+ * Who the mock treats as members: the live `list_members` mock when one is loaded (so a member disabled in Settings is
+ * refused), else the static lists the pickers and Settings fall back to.
+ */
 let roster: Person[] = [...memberFixtures(), ...PICKER_MEMBERS];
 
 async function refreshRoster(): Promise<void> {
-  let offered: Person[] = [];
   try {
-    if (hasMockOp("list_members")) offered = (await callOp("list_members")) as Person[];
+    if (hasMockOp("list_members")) {
+      roster = (await callOp("list_members")) as Person[];
+      return;
+    }
   } catch {
-    /* the pickers fall back to their own list */
+    /* fall through to the static lists */
   }
-  roster = [...offered, ...memberFixtures(), ...PICKER_MEMBERS];
+  roster = [...memberFixtures(), ...PICKER_MEMBERS];
+}
+
+/** Refresh the roster before an operation that names a member. */
+async function knowMembers(owner: string | null | undefined): Promise<void> {
+  if (owner && owner !== "me" && owner !== "none") await refreshRoster();
 }
 
 /** The workspace's active members by user id (the people an enquiry can be owned by). */
@@ -106,13 +114,13 @@ function ownerFields(userId: string | null | undefined): { owner_user_id: string
   return { owner_user_id: m.user_id, owner_name: m.full_name };
 }
 
-/** `owner=me|none|<uuid>` as the API reads it (malformed → 422). */
+/** `owner=me|none|<member id>` as the API reads it (an id that isn't a member of the workspace → 422). */
 function ownerMatcher(owner: string | null | undefined): ((r: Requirement) => boolean) | null {
   if (!owner) return null;
   const me = salesDb().settings.me;
   if (owner === "me") return (r) => r.owner_user_id === me;
   if (owner === "none") return (r) => !r.owner_user_id;
-  if (!UUID.test(owner)) throw unprocessable("Use me, none or a member id.", undefined, { field: "owner" });
+  if (!roster.some((m) => m.user_id === owner)) throw unprocessable("Use me, none or a member of this workspace.", undefined, { field: "owner" });
   return (r) => r.owner_user_id === owner;
 }
 
@@ -408,18 +416,24 @@ function logFollowUp(body: OpInit<"log_interaction">["body"]): Interaction {
 }
 
 const enquiriesBase: EnquiriesApi = {
-  list: (q) => mocked(() => {
-    const p = page(filtered(q), q);
-    return { items: p.items.map(requirementRow), next_cursor: p.next_cursor };
-  }),
-  board: (q) => mocked(() => board(filtered(q).map(requirementRow), q.group_by, q.status?.length ? q.status : ALL_STATUSES, { showEmpty: q.show_empty, totalsVisible: false })),
+  list: async (q) => {
+    await knowMembers(q.owner);
+    return mocked(() => {
+      const p = page(filtered(q), q);
+      return { items: p.items.map(requirementRow), next_cursor: p.next_cursor };
+    });
+  },
+  board: async (q) => {
+    await knowMembers(q.owner);
+    return mocked(() => board(filtered(q).map(requirementRow), q.group_by, q.status?.length ? q.status : ALL_STATUSES, { showEmpty: q.show_empty, totalsVisible: false }));
+  },
   get: (id) => mocked(() => requirementDetail(requireRequirement(id))),
   create: async (body) => {
-    if (body.owner_user_id) await refreshRoster();
+    await knowMembers(body.owner_user_id);
     return mocked(() => requirementDetail(create(body)));
   },
   update: async (id, body, version) => {
-    if (body.owner_user_id) await refreshRoster();
+    await knowMembers(body.owner_user_id);
     return mocked(() => requirementDetail(update(id, body, `W/"${version}"`)));
   },
   archive: (id, version) => mocked(() => archive(id, `W/"${version}"`)),
@@ -465,11 +479,11 @@ export function registerEnquiryMockOps(): void {
   });
   defineMockOp("get_requirement", (init) => enquiriesMock.get(id(init)));
   defineMockOp("create_requirement", async (init) => {
-    if (init.body?.owner_user_id) await refreshRoster();
+    await knowMembers(init.body?.owner_user_id);
     return mocked(() => requirementDetail(create(init.body!)));
   });
   defineMockOp("update_requirement", async (init) => {
-    if (init.body?.owner_user_id) await refreshRoster();
+    await knowMembers(init.body?.owner_user_id);
     return mocked(() => requirementDetail(update(id(init), init.body ?? {}, init.ifMatch ?? "")));
   });
   defineMockOp("delete_requirement", (init) =>

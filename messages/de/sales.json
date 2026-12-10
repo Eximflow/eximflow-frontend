@@ -424,7 +424,6 @@
       "label": "Verantwortlich",
       "mine": "Meine Anfragen",
       "unassigned": "Nicht zugewiesen",
-      "me": "Ich",
       "former": "Ehemaliges Mitglied",
       "hint": "Die Person, die diese Anfrage bearbeitet. Standardmäßig sind Sie das.",
       "changed": "Verantwortlich geändert auf {name}",
@@ -434,7 +433,8 @@
       "reload": "Neu laden",
       "emptyTitle": "Keine Anfragen Ihnen zugewiesen",
       "emptyBody": "Anfragen, für die Sie verantwortlich sind, erscheinen hier.",
-      "showAll": "Alle anzeigen"
+      "showAll": "Alle anzeigen",
+      "loadedOnly": "Bei mehreren ausgewählten Personen gilt der Filter nur für die bereits geladenen Zeilen."
     }
   },
   "filters": {

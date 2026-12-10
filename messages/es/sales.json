@@ -424,7 +424,6 @@
       "label": "Responsable",
       "mine": "Mis consultas",
       "unassigned": "Sin asignar",
-      "me": "Yo",
       "former": "Antiguo miembro",
       "hint": "La persona que gestiona esta consulta. Empieza siendo usted.",
       "changed": "Responsable cambiado a {name}",
@@ -434,7 +433,8 @@
       "reload": "Recargar",
       "emptyTitle": "No tiene consultas asignadas",
       "emptyBody": "Las consultas de las que sea responsable aparecerán aquí.",
-      "showAll": "Mostrar todas"
+      "showAll": "Mostrar todas",
+      "loadedOnly": "Con varias personas elegidas, el filtro se aplica solo a las filas ya cargadas."
     }
   },
   "filters": {

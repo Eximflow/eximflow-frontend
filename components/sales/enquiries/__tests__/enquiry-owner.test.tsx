@@ -1,4 +1,5 @@
 import "@/components/ui/__tests__/helpers";
+import "@/lib/api/members/mock"; // the Settings team is the workspace's member list, as the backend would have it
 import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -25,9 +26,9 @@ vi.mock("next/navigation", () => ({
 
 const ME = DEMO_IDENTITIES.demo_owner.userId;
 const KIRAN = DEMO_IDENTITIES.demo_sales.userId;
-/** People the owner picker offers in mock mode (the members mock the record screen loads). */
-const ARJUN = { user_id: "usr_demo_arjun", full_name: "Arjun Mehta" };
-const SOFIA = { user_id: "usr_demo_sofia", full_name: "Sofia Lindqvist" };
+/** Real members of the demo workspace (the Settings team the pickers list). */
+const ARJUN = { user_id: KIRAN, full_name: "Kiran Shah" };
+const SOFIA = { user_id: DEMO_IDENTITIES.demo_ops.userId, full_name: "Priya Nair" };
 const LOST = sid("r", 10); // lost, unassigned
 const NEW = sid("r", 4); // new, owned by me
 

@@ -424,7 +424,6 @@
       "label": "Owner",
       "mine": "My enquiries",
       "unassigned": "Unassigned",
-      "me": "Me",
       "former": "Former member",
       "hint": "The person who handles this enquiry. It starts with you.",
       "changed": "Owner changed to {name}",
@@ -434,7 +433,8 @@
       "reload": "Reload",
       "emptyTitle": "No enquiries assigned to you",
       "emptyBody": "Enquiries you own will appear here.",
-      "showAll": "Show all"
+      "showAll": "Show all",
+      "loadedOnly": "With several people chosen, the filter applies to the rows already loaded."
     }
   },
   "filters": {
