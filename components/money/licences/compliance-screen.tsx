@@ -13,6 +13,7 @@ import { calendarBuckets, useComplianceCalendar, type CalendarBucket, type Compl
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
+import { ExportLicencesLinkCard } from "@/components/compliance/export-licences/link-card"; // ECL-01 link
 import { IncentiveTabs, useProceedsT, useSetParams, useUrlFlag, useWorkspaceDay } from "../shared";
 
 const KINDS: ComplianceKind[] = ["registration_renewal", "licence_expiry", "eo_due", "realisation_deadline", "claim_deadline", "scrip_expiry", "certificate_expiry"];
@@ -59,6 +60,7 @@ export function ComplianceScreen() {
         <IncentiveTabs />
       </div>
       <PageBody>
+        <ExportLicencesLinkCard />
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div role="group" aria-label={t("compliance.filter")} className="flex max-w-full flex-wrap gap-1.5">
             <Chip on={!kind} onClick={() => setParams({ kind: null })}>

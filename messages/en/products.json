@@ -257,7 +257,8 @@
     "certificates": "Certificates",
     "suppliers": "Suppliers",
     "files": "Files",
-    "history": "History"
+    "history": "History",
+    "exportControl": "Export control"
   },
   "record": {
     "noun": "product",
@@ -927,5 +928,59 @@
     },
     "confirmedBy": "Confirmed {date} by {name}",
     "useCurrency": "Use {currency} for all inputs"
+  },
+  "exportControl": {
+    "title": "Export control",
+    "subtitle": "How this product is classified under each control list of the countries you trade with.",
+    "classify": "Classify",
+    "edit": "Edit",
+    "remove": "Remove",
+    "notClassified": "Not classified",
+    "notClassifiedBody": "No classification under {regime} yet.",
+    "notListed": "Not listed",
+    "listLine": "{list} ({version})",
+    "reviewBy": "review by {date}",
+    "reviewDue": "Review due",
+    "reviewOverdue": "Review overdue since {date}",
+    "evidence": "Evidence attached",
+    "emptyTitle": "No control lists to classify against",
+    "emptyBody": "Turn on a country pack that has export controls in Settings, Countries.",
+    "methods": {
+      "self": "classified by us",
+      "supplier": "classified by the supplier",
+      "authority": "confirmed by the authority",
+      "advisor": "classified by an adviser"
+    },
+    "methodLabel": "Classified by",
+    "methodOptions": {
+      "self": "Our team",
+      "supplier": "The supplier",
+      "authority": "The authority",
+      "advisor": "An adviser"
+    },
+    "dialog": {
+      "classifyTitle": "Classify under {regime}",
+      "editTitle": "Edit {regime} classification",
+      "code": "Control code",
+      "codeHint": "Looks like {example}. We check it when you save.",
+      "codeLooksOff": "This does not look like a {list} code. You can still save; the check happens on save.",
+      "notListedLabel": "Not listed on this control list",
+      "notListedHint": "Shows as {code}.",
+      "reviewOn": "Review by",
+      "evidence": "Evidence document",
+      "evidenceDrop": "Drop the classification letter here or choose a file",
+      "evidenceHint": "PDF or image, up to 25 MB",
+      "notes": "Notes",
+      "save": "Save classification",
+      "cancel": "Cancel",
+      "codeRequired": "Enter the control code, or tick Not listed.",
+      "evidenceLabel": "{regime} classification"
+    },
+    "saved": "Classification saved",
+    "removed": "Classification removed",
+    "removeTitle": "Remove the {regime} classification?",
+    "removeBody": "The product goes back to Not classified under this list.",
+    "removeConfirm": "Remove classification",
+    "reviewSummary": "{count, plural, one {# classification is due for review} other {# classifications are due for review}}"
   }
 }

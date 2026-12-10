@@ -257,7 +257,8 @@
     "certificates": "الشهادات",
     "suppliers": "الموردون",
     "files": "الملفات",
-    "history": "السجل"
+    "history": "السجل",
+    "exportControl": "ضوابط التصدير"
   },
   "record": {
     "noun": "منتج",
@@ -927,5 +928,59 @@
     },
     "confirmedBy": "أكّدها {name} في {date}",
     "useCurrency": "استخدم {currency} لكل المدخلات"
+  },
+  "exportControl": {
+    "title": "ضوابط التصدير",
+    "subtitle": "كيف يُصنَّف هذا المنتج وفق كل قائمة رقابة في الدول التي تتعامل معها.",
+    "classify": "صنّف",
+    "edit": "تعديل",
+    "remove": "إزالة",
+    "notClassified": "غير مصنَّف",
+    "notClassifiedBody": "لا يوجد تصنيف ضمن {regime} بعد.",
+    "notListed": "غير مدرج",
+    "listLine": "{list} ({version})",
+    "reviewBy": "المراجعة بحلول {date}",
+    "reviewDue": "المراجعة مستحقة",
+    "reviewOverdue": "المراجعة متأخرة منذ {date}",
+    "evidence": "الدليل مرفق",
+    "emptyTitle": "لا توجد قوائم رقابة للتصنيف وفقها",
+    "emptyBody": "فعّل حزمة دولة تتضمن ضوابط تصدير من الإعدادات، الدول.",
+    "methods": {
+      "self": "صنّفناه بأنفسنا",
+      "supplier": "صنّفه المورّد",
+      "authority": "أكدته الجهة المختصة",
+      "advisor": "صنّفه مستشار"
+    },
+    "methodLabel": "جهة التصنيف",
+    "methodOptions": {
+      "self": "فريقنا",
+      "supplier": "المورّد",
+      "authority": "الجهة المختصة",
+      "advisor": "مستشار"
+    },
+    "dialog": {
+      "classifyTitle": "التصنيف ضمن {regime}",
+      "editTitle": "تعديل تصنيف {regime}",
+      "code": "رمز الرقابة",
+      "codeHint": "يشبه {example}. نتحقق منه عند الحفظ.",
+      "codeLooksOff": "لا يبدو هذا رمزًا من {list}. يمكنك الحفظ، ويتم التحقق عند الحفظ.",
+      "notListedLabel": "غير مدرج في قائمة الرقابة هذه",
+      "notListedHint": "يظهر بصيغة {code}.",
+      "reviewOn": "المراجعة بحلول",
+      "evidence": "مستند الدليل",
+      "evidenceDrop": "أفلت خطاب التصنيف هنا أو اختر ملفًا",
+      "evidenceHint": "PDF أو صورة حتى 25 ميغابايت",
+      "notes": "ملاحظات",
+      "save": "حفظ التصنيف",
+      "cancel": "إلغاء",
+      "codeRequired": "أدخل رمز الرقابة أو حدد غير مدرج.",
+      "evidenceLabel": "تصنيف {regime}"
+    },
+    "saved": "تم حفظ التصنيف",
+    "removed": "تمت إزالة التصنيف",
+    "removeTitle": "إزالة تصنيف {regime}؟",
+    "removeBody": "يعود المنتج إلى غير مصنَّف ضمن هذه القائمة.",
+    "removeConfirm": "إزالة التصنيف",
+    "reviewSummary": "{count, plural, one {# تصنيف مستحق المراجعة} other {# تصنيفات مستحقة المراجعة}}"
   }
 }

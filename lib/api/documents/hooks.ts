@@ -657,7 +657,7 @@ export function useUpdateVariant(type: ComposeDocType) {
     onMutate: async ({ id, body }) => {
       const snap = await snapshot(qc, key);
       qc.setQueryData<TemplateVariant[]>(key, (list) =>
-        list?.map((v) => (v.id === id ? { ...v, ...(body.locale !== undefined ? { locale: body.locale } : {}), options: { ...v.options, ...(body.options ?? {}) }, wording: { ...v.wording, ...(body.wording ?? {}) } } : v)),
+        list?.map((v) => (v.id === id ? { ...v, ...(body.locale ? { locale: body.locale } : {}), options: { ...v.options, ...(body.options ?? {}) }, wording: { ...v.wording, ...Object.fromEntries(Object.entries(body.wording ?? {}).filter(([, x]) => x !== undefined)) } } : v)),
       );
       return { snap };
     },

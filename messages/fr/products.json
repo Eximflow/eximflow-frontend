@@ -257,7 +257,8 @@
     "certificates": "Certificats",
     "suppliers": "Fournisseurs",
     "files": "Fichiers",
-    "history": "Historique"
+    "history": "Historique",
+    "exportControl": "Contrôle à l'exportation"
   },
   "record": {
     "noun": "produit",
@@ -927,5 +928,59 @@
     },
     "confirmedBy": "Confirmée le {date} par {name}",
     "useCurrency": "Utiliser {currency} pour tous les intrants"
+  },
+  "exportControl": {
+    "title": "Contrôle à l'exportation",
+    "subtitle": "Comment ce produit est classé dans chaque liste de contrôle des pays avec lesquels vous commercez.",
+    "classify": "Classer",
+    "edit": "Modifier",
+    "remove": "Retirer",
+    "notClassified": "Non classé",
+    "notClassifiedBody": "Aucun classement dans {regime} pour l'instant.",
+    "notListed": "Non listé",
+    "listLine": "{list} ({version})",
+    "reviewBy": "à revoir avant le {date}",
+    "reviewDue": "Revue à faire",
+    "reviewOverdue": "Revue en retard depuis le {date}",
+    "evidence": "Preuve jointe",
+    "emptyTitle": "Aucune liste de contrôle pour classer",
+    "emptyBody": "Activez un pack pays avec contrôles à l'exportation dans Paramètres, Pays.",
+    "methods": {
+      "self": "classé par nous",
+      "supplier": "classé par le fournisseur",
+      "authority": "confirmé par l'autorité",
+      "advisor": "classé par un conseiller"
+    },
+    "methodLabel": "Classé par",
+    "methodOptions": {
+      "self": "Notre équipe",
+      "supplier": "Le fournisseur",
+      "authority": "L'autorité",
+      "advisor": "Un conseiller"
+    },
+    "dialog": {
+      "classifyTitle": "Classer dans {regime}",
+      "editTitle": "Modifier le classement {regime}",
+      "code": "Code de contrôle",
+      "codeHint": "Du type {example}. Nous le vérifions à l'enregistrement.",
+      "codeLooksOff": "Ceci ne ressemble pas à un code {list}. Vous pouvez enregistrer ; la vérification se fait à l'enregistrement.",
+      "notListedLabel": "Ne figure pas sur cette liste de contrôle",
+      "notListedHint": "S'affiche comme {code}.",
+      "reviewOn": "À revoir avant le",
+      "evidence": "Document de preuve",
+      "evidenceDrop": "Déposez ici la lettre de classement ou choisissez un fichier",
+      "evidenceHint": "PDF ou image, jusqu'à 25 Mo",
+      "notes": "Notes",
+      "save": "Enregistrer le classement",
+      "cancel": "Annuler",
+      "codeRequired": "Saisissez le code de contrôle ou cochez Non listé.",
+      "evidenceLabel": "Classement {regime}"
+    },
+    "saved": "Classement enregistré",
+    "removed": "Classement retiré",
+    "removeTitle": "Retirer le classement {regime} ?",
+    "removeBody": "Le produit repasse à Non classé dans cette liste.",
+    "removeConfirm": "Retirer le classement",
+    "reviewSummary": "{count, plural, one {# classement à revoir} other {# classements à revoir}}"
   }
 }

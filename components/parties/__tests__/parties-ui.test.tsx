@@ -2,17 +2,19 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const nav = vi.hoisted(() => ({ push: vi.fn() }));
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
-  useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
+  useRouter: () => ({ replace: vi.fn(), push: nav.push, refresh: vi.fn() }),
   usePathname: () => "/parties",
 }));
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { ApiError, setApiMode } from "@/lib/api/core";
 import { createTranslator } from "next-intl";
 import en from "@/messages/en/parties.json";
-import { resetPartiesMock } from "@/lib/api/parties";
+import { setCurrentDemo } from "@/lib/auth/demo";
+import { partiesApi, resetPartiesMock } from "@/lib/api/parties";
 import { PARTY_IDS } from "@/lib/api/parties/mock/fixtures";
 import { communicationLog } from "@/lib/api/parties/mock/communication";
 import { partyBodyFrom, partyCheck, remapServerErrors } from "../new-party-drawer";
@@ -29,6 +31,7 @@ beforeEach(() => {
   resetPartiesMock();
 });
 afterEach(() => {
+  setCurrentDemo("demo_owner");
   setApiMode(null);
 });
 
@@ -218,5 +221,64 @@ describe("audit pass additions", () => {
     const pick = await screen.findByRole("button", { name: /Rhein-Chemie Handels GmbH.*Same registration number/ }, { timeout: 4000 });
     fireEvent.click(pick);
     await waitFor(() => expect(screen.getByRole("button", { name: /^Merge Rhein-Chemie Handels GmbH into Rhein Chemie$/ })).toBeTruthy(), { timeout: 4000 });
+  });
+
+  it("PTY-09 previews what moves, then merges and opens the surviving party", async () => {
+    const { MergeDialog } = await import("../merge-dialog");
+    nav.push.mockClear();
+    render(
+      <Providers>
+        <MergeDialog open onClose={() => undefined} survivorId={PARTY_IDS["rhein-chemie"]} duplicateId={PARTY_IDS["dup-rhein"]} />
+      </Providers>,
+    );
+    const moves = await screen.findByTestId("merge-moves", undefined, { timeout: 4000 });
+    expect(moves.textContent).toMatch(/Contacts/);
+    const go = await screen.findByRole("button", { name: /^Merge .* into Rhein Chemie$/ });
+    await waitFor(() => expect((go as HTMLButtonElement).disabled).toBe(false), { timeout: 4000 });
+    fireEvent.click(go);
+    await waitFor(() => expect(nav.push).toHaveBeenCalledWith(`/parties/${PARTY_IDS["rhein-chemie"]}`), { timeout: 4000 });
+  });
+
+  it("PTY-11 the credit section shows the backend's exposure, the limits, and archives a limit", async () => {
+    const { PartyTerms } = await import("../party-terms");
+    setCurrentDemo("demo_finance");
+    const party = await partiesApi.get(PARTY_IDS.savannah);
+    render(
+      <Providers>
+        <PartyTerms party={party} readOnly={false} />
+      </Providers>,
+    );
+    expect(await screen.findByText("Over the limit", undefined, { timeout: 4000 })).toBeTruthy();
+    expect(screen.getByText("Shipped, not invoiced")).toBeTruthy();
+    expect(await screen.findByText(/National export credit agency/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /^Archive the \$250,000\.00 limit$/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Archive$/ }, { timeout: 4000 }));
+    await waitFor(() => expect(screen.queryByText(/National export credit agency/)).toBeNull(), { timeout: 4000 });
+  });
+
+  it("PTY-11 editing a limit PATCHes without `source` (CreditLimitUpdate has none) and an overlap says what to do", async () => {
+    const { PartyTerms } = await import("../party-terms");
+    setCurrentDemo("demo_finance");
+    const spy = vi.spyOn(partiesApi, "updateCreditLimit");
+    const party = await partiesApi.get(PARTY_IDS.savannah);
+    render(
+      <Providers>
+        <PartyTerms party={party} readOnly={false} />
+      </Providers>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /^Change the \$250,000\.00 limit$/ }, { timeout: 4000 }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Save changes$/ }));
+    await waitFor(() => expect(spy).toHaveBeenCalled(), { timeout: 4000 });
+    expect(spy.mock.calls[0][2]).not.toHaveProperty("source");
+    expect(spy.mock.calls[0][2]).toMatchObject({ amount: "250000.00", currency: "USD" });
+    spy.mockRestore();
+    // A new limit from the same source for dates the live one covers: refused with a plain next step.
+    fireEvent.click(screen.getByRole("button", { name: /^Set credit limit$/ }));
+    const dialog = await screen.findByRole("dialog", { name: "Set credit limit" });
+    fireEvent.change(within(dialog).getByRole("textbox", { name: /^Amount/ }), { target: { value: "400000" } });
+    fireEvent.change(within(dialog).getByLabelText(/^Set by/), { target: { value: "credit_insurer" } });
+    fireEvent.change(await within(dialog).findByLabelText(/^Insurer/), { target: { value: "Some insurer" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Set credit limit" }));
+    expect(await within(dialog).findByText(/End the current limit first/, undefined, { timeout: 4000 })).toBeTruthy();
   });
 });

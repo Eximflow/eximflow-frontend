@@ -2,9 +2,8 @@
 import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
 import { isApiError } from "@/lib/api/core/errors";
-import { request } from "@/lib/api/core/http";
 import type { SalesOrderBoard, SalesOrderPage } from "@/lib/api/sales/types";
-import type { CreditExposure, SalesOrdersApi } from "./api";
+import type { SalesOrdersApi } from "./api";
 import { pickValue } from "./logic";
 
 const ifMatch = (version?: number) => (version === undefined ? undefined : etagFor(version));
@@ -67,6 +66,5 @@ export const salesOrdersHttp: SalesOrdersApi = {
     }
     return callOp("get_shipment", { path: { shipment_id: shipment.id } }) as unknown as typeof shipment;
   },
-  // MOCK: GET /parties/{party_id}/exposure not in openapi.json (API_PLAN P1, status "new").
-  creditExposure: (partyId) => request<CreditExposure>(`/parties/${encodeURIComponent(partyId)}/exposure`),
+  creditExposure: (partyId) => callOp("get_exposure", { path: { party_id: partyId } }),
 };
