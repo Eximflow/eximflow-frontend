@@ -368,17 +368,21 @@ test("AC5 · closing the shipment is refused while the proceeds and the incentiv
 
 // ---------------------------------------------------------------- AC4
 
-test("AC4 · mapping the remittance, the proof of proceeds and the incentive credit update the money track", async ({ page }) => {
+let irmId = "";
+let claimId = "";
+
+/** The bank's inward remittance for the payment and the shipping bill's RoDTEP claim (arranged once). */
+async function arrangeProceeds() {
+  if (irmId) return;
   const f = finance();
-  const today = isoDay(new Date());
-  // The bank's inward remittance for the payment (arranged), and the shipping bill's RoDTEP claim (arranged).
   remittanceRef = `IRME2E${Date.now().toString(36).toUpperCase()}`;
   const irm = (
     await call<Remittance>(f, "POST", "/irms", {
-      body: { reference: remittanceRef, remittance_date: today, currency: "USD", amount: "1480.00", purpose_code: "P0102", remitter_name: buyerName, remitter_country: "US", customer_id: customerId, payment_id: payment.id },
+      body: { reference: remittanceRef, remittance_date: isoDay(new Date()), currency: "USD", amount: "1480.00", purpose_code: "P0102", remitter_name: buyerName, remitter_country: "US", customer_id: customerId, payment_id: payment.id },
     })
   ).body;
   expect(irm.status).toBe("unallocated");
+  irmId = irm.id;
   sbRef = `SB${Date.now().toString(36).toUpperCase()}`;
   const claim = (
     await call<Incentive>(f, "POST", "/incentives", {
@@ -396,10 +400,13 @@ test("AC4 · mapping the remittance, the proof of proceeds and the incentive cre
   ).body;
   expect(claim.status).toBe("eligible");
   expect(claim.blockers).toEqual([]);
+  claimId = claim.id;
+}
 
+test("AC4 · the remittance maps to the two invoices", async ({ page }) => {
+  await arrangeProceeds();
   await signIn(page, { workspace: "meridian", person: "finance" });
-
-  // 1. Map the remittance: 995.50 to invoice A, the rest (484.50) to invoice B.
+  // Map the remittance: 995.50 to invoice A, the rest (484.50) to invoice B.
   await page.goto("/payments/realisation/irm");
   await page.getByText(remittanceRef, { exact: true }).first().click();
   await page.getByRole("button", { name: "Map to invoices" }).click();
@@ -413,15 +420,32 @@ test("AC4 · mapping the remittance, the proof of proceeds and the incentive cre
   await page.getByRole("option", { name: new RegExp(escapeRe(invoiceB.ref!)) }).first().click();
   await expect(map.getByLabel("Amount", { exact: true }).nth(1)).toHaveValue("484.50");
   await map.getByRole("button", { name: "Map remittance" }).click();
-  await expect(map).toBeHidden();
+  // Say what the dialog shows when it stays open (the server's refusal), instead of a bare "visible".
+  const closed = await map.waitFor({ state: "hidden", timeout: 15_000 }).then(() => true, () => false);
+  if (!closed) throw new Error(`The mapping dialog stayed open. It says: ${(await map.innerText()).replace(/\s+/g, " ").slice(0, 600)}`);
 
-  const mapped = (await call<Remittance>(f, "GET", `/irms/${irm.id}`)).body;
+  const mapped = (await call<Remittance>(finance(), "GET", `/irms/${irmId}`)).body;
   expect(mapped).toMatchObject({ status: "allocated", allocated_amount: "1480.0000", available_amount: "0.0000" });
   const share = new Map(mapped.allocations.map((a) => [a.invoice_id, a.amount]));
   expect(share.get(invoiceA.id)).toBe("995.5000");
   expect(share.get(invoiceB.id)).toBe("484.5000");
+});
 
-  // 2. Proof of proceeds: the bank advice for invoice A through the UI, the rest of the steps arranged.
+test("AC4 · the proof of proceeds and the incentive credit update the money track", async ({ page }) => {
+  await arrangeProceeds();
+  const f = finance();
+  // The mapping has its own test above; if it didn't land, map it here (arranged) so the rest still proves itself.
+  const current = (await call<Remittance & { version: number }>(f, "GET", `/irms/${irmId}`)).body;
+  if (current.status !== "allocated") {
+    await call(f, "POST", `/irms/${irmId}/allocations`, {
+      ifMatch: etagOf(current.version),
+      body: { lines: [{ invoice_id: invoiceA.id, amount: "995.50" }, { invoice_id: invoiceB.id, amount: "484.50" }] },
+    });
+  }
+  const claim = { id: claimId };
+  await signIn(page, { workspace: "meridian", person: "finance" });
+
+  // 1. Proof of proceeds: the bank advice for invoice A through the UI, the rest of the steps arranged.
   const records = (await call<{ items: Realisation[] }>(f, "GET", "/realisations", { query: { shipment_id: shipment.id } })).body.items;
   expect(records).toHaveLength(2);
   await page.goto(`/payments/realisation?invoice=${invoiceA.id}`);
@@ -444,7 +468,7 @@ test("AC4 · mapping the remittance, the proof of proceeds and the incentive cre
   expect(money.tracks.money.state).toBe("realised");
   expect(money.tracks.regulatory.state).not.toBe("complete"); // the incentive claim is still open
 
-  // 3. The incentive credit: claimed, then received with the amount credited.
+  // 2. The incentive credit: claimed, then received with the amount credited.
   await page.goto("/payments/incentives");
   const row = () => page.getByRole("row", { name: new RegExp(sbRef) });
   await row().click();
