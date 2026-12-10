@@ -5,10 +5,12 @@
 // list, BL, certificates and the export declaration. Mismatches first. Click a cell to open the document; select
 // a row for its findings with accept / dismiss / request correction. Run the check by hand, or with AI.
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { formatDate, formatRelative } from "@/lib/format";
 import { useAiFeature } from "@/lib/api/me";
+import { useShipmentKey } from "@/lib/api/shipments";
 import { usePermission } from "@/lib/permissions";
 import { FocusBar } from "@/components/shell/focus-shell";
 import { useBreadcrumb } from "@/components/shell/shell-context";
@@ -42,9 +44,12 @@ const isProblem = (r: ConsistencyRow) => r.status !== "ok" || hasMissing(r);
 
 export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
   const t = useDocT();
-  const brief = useRecordBrief("shipment", shipmentId);
-  const id = brief.data?.id ?? (brief.isFetched ? shipmentId : null);
-  const matrix = useConsistency(id);
+  // The route key is a reference (EXP-0409) or an id; the same lookup the shipment record route uses turns it into the id.
+  const key = useShipmentKey(shipmentId);
+  const matrix = useConsistency(key.id);
+  const id = matrix.data?.shipment_id ?? key.id;
+  const brief = useRecordBrief("shipment", matrix.data?.shipment_id ?? null);
+  if (key.notFound) notFound();
   useBreadcrumb(brief.data ? t("consistency.crumb", { ref: brief.data.ref }) : null);
 
   return (
@@ -53,6 +58,10 @@ export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
       {matrix.error ? (
         <div className="mx-auto w-full max-w-xl p-6">
           <ErrorPanel error={matrix.error} onRetry={() => matrix.refetch()} />
+        </div>
+      ) : key.error ? (
+        <div className="mx-auto w-full max-w-xl p-6">
+          <ErrorPanel error={key.error} />
         </div>
       ) : !matrix.data || !id ? (
         <div className="flex flex-col gap-3 p-4" aria-busy="true">

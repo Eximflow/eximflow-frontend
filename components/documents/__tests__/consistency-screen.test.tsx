@@ -8,7 +8,9 @@ import { mockError } from "@/lib/api/core/mock";
 import { DOCUMENTS_MOCK_IDS as ids, documentsApi, resetDocumentsMock, type ConsistencyRead } from "@/lib/api/documents";
 import { ConsistencyScreen } from "../consistency-screen";
 
+const notFound = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({
+  notFound,
   usePathname: () => "/shipments/x/consistency",
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
@@ -26,10 +28,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const renderScreen = () =>
+const renderScreen = (key: string = SHIPMENT) =>
   render(
     <Providers>
-      <ConsistencyScreen shipmentId={SHIPMENT} />
+      <ConsistencyScreen shipmentId={key} />
     </Providers>,
   );
 
@@ -158,6 +160,28 @@ describe("DOC-09 consistency screen", () => {
     await waitFor(() => expect(within(list).getAllByRole("listitem")).toHaveLength(2));
     expect(within(list).getAllByText("Rhein Chemie GmbH").length).toBeGreaterThan(0);
     expect(within(list).queryByText("Export declaration")).toBeNull();
+  });
+});
+
+describe("DOC-09 by shipment reference (#328)", () => {
+  it("opens by reference: the reference resolves to the id before the view is asked for", async () => {
+    const spy = vi.spyOn(documentsApi, "consistency");
+    renderScreen("EXP-0409");
+    expect(await screen.findByRole("table", { name: "Fields across the shipment's documents" })).toBeInTheDocument();
+    expect(spy).toHaveBeenCalled();
+    for (const [id] of spy.mock.calls) expect(id).not.toBe("EXP-0409");
+  });
+
+  it("opens by id", async () => {
+    renderScreen(SHIPMENT);
+    expect(await screen.findByRole("table", { name: "Fields across the shipment's documents" })).toBeInTheDocument();
+  });
+
+  it("shows not-found for a reference that matches no shipment", async () => {
+    const spy = vi.spyOn(documentsApi, "consistency");
+    renderScreen("EXP-9999");
+    await waitFor(() => expect(notFound).toHaveBeenCalled());
+    expect(spy).not.toHaveBeenCalled();
   });
 });
 
