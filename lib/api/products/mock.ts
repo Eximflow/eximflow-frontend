@@ -44,6 +44,7 @@ import {
 } from "./mock-kit";
 import { classificationFixtures, dgFixtures, K, packingFixtures, priceHistoryFixtures, productFixtures, specRevisionFixtures, supplierFixtures, unitFixtures, type StoredClassification } from "./fixtures";
 import { partyById, partyHasRole } from "./parties";
+import { mockBomApi, resetBomMock } from "./mock-bom";
 import { CONTAINER_TYPES, PACKAGE_TYPES, TARIFF_LINES, UNITS } from "./reference";
 import type { PackingUsersProvider, ProductBoardParams, ProductDependentsProvider, ProductListParams, ProductsApi } from "./api";
 import type {
@@ -102,6 +103,7 @@ const listeners = new Set<() => void>();
 /** Restore the fixtures (tests). */
 export function resetProductsMock(): void {
   state = seed();
+  resetBomMock();
   listeners.forEach((fn) => fn());
 }
 
@@ -1010,6 +1012,12 @@ export const mockProductsApi: ProductsApi = {
     changed();
     await mockResponse(null);
   },
+
+  // Bill of materials (mock-bom.ts); thin wrappers keep the import cycle with mock-bom call-time only.
+  bom: (id, signal) => mockBomApi.bom(id, signal),
+  saveBom: (id, body, revision) => mockBomApi.saveBom(id, body, revision),
+  retireBom: (id, revision) => mockBomApi.retireBom(id, revision),
+  bomRevisions: (id, signal) => mockBomApi.bomRevisions(id, signal),
 };
 
 function pickPacking(p: PackingRead): Record<string, unknown> {
