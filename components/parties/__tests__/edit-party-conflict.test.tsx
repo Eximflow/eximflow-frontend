@@ -7,7 +7,7 @@ vi.mock("next/navigation", () => ({
 }));
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ToastProvider } from "@/components/ui/toast";
 import "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core";
@@ -25,7 +25,6 @@ afterEach(() => setApiMode(null));
 function Screen({ id }: { id: string }) {
   const party = useParty(id);
   const [open, setOpen] = useState(true);
-  useEffect(() => void 0, []);
   return party.data && open ? <EditPartyDrawer party={party.data} open onClose={() => setOpen(false)} /> : null;
 }
 
