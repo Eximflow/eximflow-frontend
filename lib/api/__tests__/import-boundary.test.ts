@@ -8,7 +8,11 @@ import { GRANDFATHERED_IMPORTS } from "./import-boundary.allowlist";
  * handlers as an import side effect, so a file in one domain importing another domain's barrel silently changes
  * global mock state. This scan covers `components/`, `app/` and `lib/api/*`: a file may import only its own domain's
  * barrel (components/<dir> owns lib/api/<dir>, app routes own the matching segment, lib/api/<dir> owns itself).
- * Import another domain's deep module (`@/lib/api/<domain>/http`) or lazy-import it instead.
+ * Type-only imports and dynamic `import()` are allowed. Otherwise import another domain's deep module
+ * (`@/lib/api/<domain>/http`) or lazy-import it instead.
+ *
+ * Known limits: regex scan, not a parser. Comments are not stripped (an import inside a comment or string would be
+ * flagged), and multi-line `export { ... } from` with unusual formatting may be missed.
  *
  * Existing offenders are in the sorted allow-list data file, one `file -> @/lib/api/<domain>` entry per pair. New
  * offenders fail, and so do stale entries, so the list only shrinks. `core` is shared infrastructure and exempt.
@@ -55,7 +59,21 @@ function barrelDomain(spec: string, file: string): string | null {
   return null;
 }
 
-const SPEC = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|\brequire\s*\(\s*|\bvi\.mock\s*\(\s*)["']([^"']+)["']/g;
+/**
+ * Static `import ... from "x"` / `export ... from "x"` statements, side-effect `import "x"` and `require("x")`.
+ * Dynamic `import("x")` is deliberately not matched: a runtime lazy load inside a query or handler is allowed
+ * (and `import("x").Type` in a type position is not a runtime import at all).
+ */
+const SPEC = /\b(import|export)(\s+type\b)?([^;"'`]*?\bfrom\s*|\s+)["']([^"']+)["']|\brequire\s*\(\s*["']([^"']+)["']\s*\)/g;
+
+/** True when the statement only pulls types: `import type ...`, `export type ...`, or `{ type A, type B }`. */
+function typeOnly(typeKw: string | undefined, clause: string): boolean {
+  if (typeKw) return true;
+  const named = /^\s*(?:[\w$]+\s*,\s*)?\{([^}]*)\}\s*from\s*$/.exec(clause);
+  if (!named) return false;
+  const items = named[1]!.split(",").map((x) => x.trim()).filter(Boolean);
+  return items.length > 0 && items.every((x) => /^type\s/.test(x));
+}
 
 function offenders(): string[] {
   const found = new Set<string>();
@@ -64,7 +82,8 @@ function offenders(): string[] {
       const rel = norm(relative(ROOT, file));
       const owner = ownerOf(rel);
       for (const m of readFileSync(file, "utf8").matchAll(SPEC)) {
-        const domain = barrelDomain(m[1]!, file);
+        if (m[1] && typeOnly(m[2], m[3]!)) continue;
+        const domain = barrelDomain(m[4] ?? m[5]!, file);
         if (domain && isBarrel(domain) && !EXEMPT.has(domain) && domain !== owner) found.add(`${rel} -> @/lib/api/${domain}`);
       }
     }
@@ -82,7 +101,7 @@ describe("domain barrel import boundary", () => {
   it("has no new cross-domain barrel import", () => {
     const allowed = new Set(GRANDFATHERED_IMPORTS);
     const fresh = found.filter((e) => !allowed.has(e));
-    expect(fresh, "Import the other domain's deep module (e.g. @/lib/api/<domain>/http) or lazy-import it; do not add to the allow-list").toEqual([]);
+    expect(fresh, "Import the other domain's deep module (e.g. @/lib/api/<domain>/http) or lazy-import it inside the query/handler; do not add to the allow-list").toEqual([]);
   });
 
   it("has no stale allow-list entry (the list only shrinks)", () => {

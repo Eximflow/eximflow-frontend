@@ -10,7 +10,9 @@ import { KNOWN_DUPLICATES } from "./mock-registry.allowlist";
  * calls (one-line and multi-line, plus local aliases such as `def("<op>"` / `own("<op>"` declared with
  * `typeof defineMockOp` or a wrapper that calls it) and fails on any op defined in two files that is not in
  * the allow-list (mock-registry.allowlist.ts). A stale allow-list entry fails too, so the list only shrinks. Tests may override ops freely and
- * are not scanned. Follow-up that removes the duplicates: Eximflow/eximflow-frontend#383.
+ * are not scanned. Known limits: regex scan, not a parser. Only double-quoted literal ids are seen (template or
+ * single-quoted ids and ops registered in loops or from arrays are missed), wrapper detection does not handle nested
+ * braces in the wrapper body, and comments are not stripped (a commented-out call still counts). Follow-up that removes the duplicates: Eximflow/eximflow-frontend#383.
  */
 
 const ROOT = process.cwd();
@@ -65,9 +67,12 @@ describe("mock registry duplicate guard", () => {
   });
 
   it("has no operation defined in two source files beyond the allow-list", () => {
-    const fresh = [...duplicates]
-      .filter(([op, files]) => JSON.stringify(KNOWN.get(op)) !== JSON.stringify(files))
-      .map(([op, files]) => `${op} is defined in ${files.join(" and ")}`);
+    const fresh: string[] = [];
+    for (const [op, files] of duplicates) {
+      const known = KNOWN.get(op);
+      if (!known) fresh.push(`new duplicate: ${op} is defined in ${files.join(" and ")}`);
+      else if (JSON.stringify(known) !== JSON.stringify(files)) fresh.push(`allow-list entry for ${op} needs updating: expected [${known.join(", ")}] found [${files.join(", ")}]`);
+    }
     expect(fresh, "Register each operation in exactly one file, or (temporarily) allow-list it with a reason").toEqual([]);
   });
 
