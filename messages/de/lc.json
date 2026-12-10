@@ -596,11 +596,13 @@
     "title": "Bankkreditlinien",
     "new": "Linie hinzufügen",
     "kind": {
-      "packing_credit": "Packing Credit",
-      "pcfc": "Packing Credit in Fremdwährung (PCFC)",
+      "pre_shipment": "Vorfinanzierungskredit vor Versand",
+      "pre_shipment_fc": "Vorfinanzierungskredit vor Versand in Fremdwährung",
       "bill_discounting": "Wechseldiskont",
       "bill_negotiation": "Wechselankauf",
-      "overdraft": "Kontokorrentkredit"
+      "overdraft": "Kontokorrentkredit",
+      "import_loan": "Importkredit",
+      "trade_loan": "Handelskredit"
     },
     "limit": "Limit",
     "drawn": "Abgerufen",

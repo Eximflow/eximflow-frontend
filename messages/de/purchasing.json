@@ -670,7 +670,6 @@
     "productRequired": "Wählen Sie das Produkt",
     "quantityRequired": "Geben Sie die Menge ein",
     "suppliersRequired": "Wählen Sie mindestens einen Lieferanten",
-    "send": "{count, plural, =0 {Anfrage senden} one {An # Lieferanten senden} other {An # Lieferanten senden}}",
-    "created": "{ref} an {count, plural, one {# Lieferanten} other {# Lieferanten}} gesendet"
+    "send": "{count, plural, =0 {Anfrage senden} one {An # Lieferanten senden} other {An # Lieferanten senden}}"
   }
 }
