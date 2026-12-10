@@ -8864,7 +8864,7 @@
                 "type": "null"
               }
             ],
-            "description": "PDF, PNG, JPEG or TIFF",
+            "description": "PDF, PNG, JPEG, TIFF, HEIC, DOCX, XLSX, MSG or EML",
             "title": "File"
           },
           "kind": {
@@ -9103,7 +9103,7 @@
           },
           "file": {
             "contentMediaType": "application/octet-stream",
-            "description": "PDF, PNG, JPEG or TIFF",
+            "description": "PDF, PNG, JPEG, TIFF, HEIC, DOCX, XLSX, MSG or EML",
             "title": "File",
             "type": "string"
           },
@@ -9241,7 +9241,7 @@
           },
           "file": {
             "contentMediaType": "application/octet-stream",
-            "description": "PDF, PNG, JPEG or TIFF",
+            "description": "PDF, PNG, JPEG, TIFF, HEIC, DOCX, XLSX, MSG or EML",
             "title": "File",
             "type": "string"
           },
@@ -35679,7 +35679,8 @@
           "contact",
           "message",
           "sales_order",
-          "purchase_order"
+          "purchase_order",
+          "product"
         ],
         "title": "DraftKind",
         "type": "string"
@@ -35722,7 +35723,9 @@
               "tax_id_invalid",
               "unsupported_fact",
               "supplier_required",
-              "no_cost_price"
+              "no_cost_price",
+              "no_valid_hs_code",
+              "hs_suggest_unavailable"
             ],
             "title": "Reason",
             "type": "string"

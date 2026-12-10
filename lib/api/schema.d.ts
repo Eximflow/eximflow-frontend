@@ -17483,7 +17483,7 @@ export interface components {
             document_id?: string | null;
             /**
              * File
-             * @description PDF, PNG, JPEG or TIFF
+             * @description PDF, PNG, JPEG, TIFF, HEIC, DOCX, XLSX, MSG or EML
              */
             file?: string | null;
             kind: components["schemas"]["ClaimEvidenceKind"];
@@ -17570,7 +17570,7 @@ export interface components {
             document_type_code?: string | null;
             /**
              * File
-             * @description PDF, PNG, JPEG or TIFF
+             * @description PDF, PNG, JPEG, TIFF, HEIC, DOCX, XLSX, MSG or EML
              */
             file: string;
             /** Issued On */
@@ -17600,7 +17600,7 @@ export interface components {
             document_type_code?: string | null;
             /**
              * File
-             * @description PDF, PNG, JPEG or TIFF
+             * @description PDF, PNG, JPEG, TIFF, HEIC, DOCX, XLSX, MSG or EML
              */
             file: string;
             /** Label */
@@ -25323,7 +25323,7 @@ export interface components {
          * DraftKind
          * @enum {string}
          */
-        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order";
+        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product";
         /** DraftKindFieldRead */
         DraftKindFieldRead: {
             /** Label */
@@ -25341,7 +25341,7 @@ export interface components {
              * Reason
              * @enum {string}
              */
-            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price";
+            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price" | "no_valid_hs_code" | "hs_suggest_unavailable";
         };
         /** DraftRunRead */
         DraftRunRead: {
