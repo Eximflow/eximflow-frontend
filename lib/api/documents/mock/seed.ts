@@ -405,6 +405,9 @@ export interface Seed {
   waitingMessages: Map<string, string>;
 }
 
+/** The backend returns all four wording slots, null for the ones that aren't set. */
+export const fullWording = (w: Partial<Record<"declaration" | "payment_note" | "marks_note" | "footer", string | null>> = {}): TemplateVariant["wording"] => ({ declaration: w.declaration ?? null, payment_note: w.payment_note ?? null, marks_note: w.marks_note ?? null, footer: w.footer ?? null });
+
 export function buildSeed(now = Date.now()): Seed {
   const docs: DocumentRead[] = [];
   const gens: GenRow[] = [];
@@ -558,7 +561,7 @@ export function buildSeed(now = Date.now()): Seed {
   }
 
   /* buyer variants (TPL-03) */
-  const variant = (key: string, type: ComposeDocType, party: keyof typeof PARTIES, locale: string, options: Partial<TemplateVariant["options"]>, wording: TemplateVariant["wording"], notes: string | null, tpl: string | null): TemplateVariant => ({
+  const variant = (key: string, type: ComposeDocType, party: keyof typeof PARTIES, locale: string, options: Partial<TemplateVariant["options"]>, wording: Partial<Record<"declaration" | "payment_note" | "marks_note" | "footer", string>>, notes: string | null, tpl: string | null): TemplateVariant => ({
     id: uid(`variant:${key}`),
     document_type_code: type,
     party_id: partyId(PARTIES[party].key),
@@ -567,7 +570,7 @@ export function buildSeed(now = Date.now()): Seed {
     locale,
     template_id: tpl ? templateId(tpl) : null,
     options: { show_hs_codes: true, show_net_weight: true, show_origin_per_line: false, show_unit_prices: type !== "PL", show_buyer_po: true, amount_in_words: type === "CI", ...options },
-    wording,
+    wording: fullWording(wording),
     notes,
     version: 1,
     created_at: iso(now, -90),

@@ -115,6 +115,10 @@
       "label": "Clés d’API",
       "description": "Clés pour vos propres systèmes : portées, rotation et journal des requêtes"
     },
+    "purchasing": {
+      "label": "Achats",
+      "description": "Tolérances de rapprochement, sur-réception et alertes d'expiration"
+    },
     "data": {
       "label": "Import et export",
       "description": "Importer des données depuis Excel ; imports et exports passés"
@@ -568,12 +572,11 @@
     "yes": "Autorisé",
     "no": "Non autorisé",
     "customTitle": "Rôles personnalisés",
-    "customMeta": "Partez d’un rôle, ajustez les autorisations et masquez les champs sensibles",
+    "customMeta": "Choisissez les autorisations et masquez les champs sensibles. Personne ne peut donner à un rôle plus qu’il n’a.",
     "customEmpty": "Aucun rôle personnalisé pour l’instant. Les sept rôles ci-dessus conviennent à la plupart des équipes.",
-    "basedOn": "Basé sur {role}",
     "hides": "Masque {what}",
     "permCount": "{count} autorisations",
-    "drawerBody": "Un rôle personnalisé part d’un rôle fixe. Les personnes qui le détiennent agissent avec exactement les autorisations que vous cochez.",
+    "drawerBody": "Les personnes qui détiennent un rôle personnalisé agissent avec exactement les autorisations que vous cochez. Leur rôle fixe détermine toujours leur limite d’approbation.",
     "fields": {
       "name": "Nom du rôle",
       "description": "À quoi il sert",
@@ -586,27 +589,67 @@
     },
     "help": {
       "basedOn": "Choisit les autorisations de départ ; modifiez-les ci-dessous.",
-      "ownerOnly": "L’export ou la suppression de l’espace de travail restent réservés aux propriétaires."
+      "ownerOnly": "L’export ou la suppression de l’espace de travail restent réservés aux propriétaires.",
+      "notYours": "Vous ne pouvez donner que des autorisations que vous détenez vous-même."
     },
     "hidden": {
-      "costs": "coûts fournisseurs",
-      "margins": "marges",
-      "supplier_identity": "noms des fournisseurs",
-      "bank_details": "coordonnées bancaires"
+      "cost": "coûts fournisseurs",
+      "margin": "marges",
+      "supplier": "noms des fournisseurs",
+      "bank": "coordonnées bancaires"
     },
     "hiddenHelp": {
-      "costs": "Les prix d’achat et le coût rendu apparaissent masqués.",
-      "margins": "Les marges et chiffres de bénéfice apparaissent masqués.",
-      "supplier_identity": "Les noms des fournisseurs sont remplacés par un code.",
-      "bank_details": "Les numéros bancaires restent masqués."
+      "cost": "Les prix d’achat et le coût rendu apparaissent masqués.",
+      "margin": "Les marges et chiffres de bénéfice apparaissent masqués.",
+      "supplier": "Les noms des fournisseurs apparaissent masqués.",
+      "bank": "Les numéros bancaires complets restent masqués."
     },
     "errors": {
-      "name": "Donnez un nom au rôle."
+      "name": "Donnez un nom au rôle.",
+      "nameLong": "Le nom ne peut pas dépasser {max} caractères.",
+      "descriptionLong": "La description ne peut pas dépasser {max} caractères."
     },
     "archiveTitle": "Archiver {name} ?",
     "archiveConfirm": "Archiver le rôle",
     "archiveBody": "Personne ne détient ce rôle. Il pourra être restauré plus tard.",
-    "archiveInUse": "{count, plural, one {# personne détient} other {# personnes détiennent}} ce rôle. Attribuez-leur d’abord un autre rôle."
+    "archiveInUse": "{count, plural, one {# personne détient} other {# personnes détiennent}} ce rôle. Attribuez-leur d’abord un autre rôle.",
+    "fixedTitle": "Rôles fixes",
+    "fixedReadOnly": "Les rôles fixes sont fournis par EximFlow et ne peuvent pas être modifiés. Créez un rôle personnalisé pour en ajuster un.",
+    "kind": {
+      "fixed": "Fixe",
+      "custom": "Personnalisé"
+    },
+    "hidesSome": "Masque {what} à certains endroits",
+    "wider": "Ce rôle a des accès que vous n’avez pas : seule une personne disposant de ces accès peut le modifier.",
+    "permGroupOther": "Filtrage des sanctions et autres",
+    "fieldClass": {
+      "cost": "Masquer les coûts fournisseurs",
+      "margin": "Masquer les marges",
+      "supplier": "Masquer les noms des fournisseurs",
+      "bank": "Masquer les coordonnées bancaires complètes"
+    },
+    "hiddenYours": "Également masqué pour vous, donc il reste masqué sur les rôles que vous créez.",
+    "hiddenOnly": "Masquer seulement sur certains enregistrements",
+    "hiddenSome": "{count, plural, one {Masqué sur # type d’enregistrement} other {Masqué sur # types d’enregistrement}}",
+    "resource": {
+      "quotation": "Devis",
+      "sales_order": "Commandes clients",
+      "purchase_order": "Bons de commande",
+      "cost_sheet": "Fiches de coûts",
+      "freight": "Devis de fret et coût rendu",
+      "customs_job": "Dossiers du commissionnaire en douane",
+      "document": "Documents",
+      "approval": "Approbations",
+      "bank_account": "Comptes bancaires",
+      "vendor_bill": "Factures fournisseurs",
+      "outgoing_payment": "Paiements aux fournisseurs",
+      "stock": "Lots et réceptions de marchandises",
+      "sample": "Demandes d’échantillons",
+      "product_supplier": "Fournisseurs agréés des produits"
+    },
+    "archiveBlocked": "{count, plural, one {# personne détient encore} other {# personnes détiennent encore}} ce rôle.",
+    "pickerFixed": "Rôles fixes",
+    "pickerCustom": "Rôles personnalisés"
   },
   "limits": {
     "intro": "Ce que chaque rôle peut engager seul. Au-delà du plafond, le travail part chez quelqu’un qui peut l’approuver. Le plafond personnel d’une personne remplace celui de son rôle.",
@@ -1052,50 +1095,81 @@
     }
   },
   "locations": {
-    "intro": "Là où vous travaillez et d’où vous expédiez. Chaque site peut avoir son propre identifiant fiscal (un GSTIN par État en Inde, un numéro de TVA pour un entrepôt dans l’UE) ; le siège social s’imprime sur les documents.",
+    "intro": "Là où vous travaillez et d’où vous expédiez : bureaux, succursales, usines et entrepôts de chaque entité juridique. Les immatriculations fiscales apparaissent sur chaque site et se gèrent dans Immatriculations.",
     "readOnly": "Les propriétaires et administrateurs gèrent les sites.",
     "add": "Ajouter un site",
     "addConfirm": "Ajouter le site",
     "editTitle": "Modifier {name}",
     "actionsFor": "Actions pour {name}",
-    "registeredOffice": "Siège social",
-    "makeRegistered": "Définir comme siège social",
-    "nowRegistered": "{name} est désormais le siège social",
-    "shipsFrom": "Expédie depuis",
     "kinds": {
-      "office": "Bureau",
-      "factory": "Usine",
+      "head_office": "Siège",
+      "branch": "Établissement",
+      "plant": "Usine",
       "warehouse": "Entrepôt",
-      "branch": "Établissement"
+      "other": "Autre"
     },
     "sections": {
-      "tax": "Immatriculation fiscale de ce site"
+      "address": "Adresse",
+      "contact": "Contact"
     },
     "fields": {
       "name": "Nom du site",
       "kind": "Type",
       "country": "Pays",
-      "port": "Port habituel",
-      "taxIdType": "Type d’identifiant",
-      "taxId": "Numéro",
-      "registered": "C’est le siège social"
+      "code": "Code",
+      "entity": "Entité juridique",
+      "timezone": "Fuseau horaire",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "notes": "Notes"
     },
     "placeholders": {
       "name": "Usine d’Ankleshwar"
     },
     "help": {
-      "port": "Les expéditions de ce site utilisent par défaut ce port ou ce port sec.",
-      "taxId": "Vérifié par rapport au pack pays ; en Inde, l’État du GSTIN doit correspondre au site.",
-      "registered": "Un seul site peut être le siège social."
+      "code": "Un code court, unique au sein de l’entité juridique."
     },
     "archiveTitle": "Archiver {name} ?",
     "archiveConfirm": "Archiver le site",
     "archiveBody": "Il ne sera plus proposé sur les nouvelles expéditions.",
-    "inUse": "Des travaux en cours utilisent encore ce site :",
     "empty": {
       "title": "Aucun site pour l’instant",
       "body": "Ajoutez vos bureaux, usines et entrepôts pour que les expéditions et documents reprennent la bonne adresse et le bon identifiant fiscal."
-    }
+    },
+    "filters": {
+      "label": "Filtrer les sites",
+      "search": "Rechercher par nom, code ou ville",
+      "kind": "Type",
+      "allKinds": "Tous les types",
+      "country": "Pays",
+      "allCountries": "Tous les pays",
+      "entity": "Entité juridique",
+      "allEntities": "Toutes les entités",
+      "showArchived": "Afficher les archivés",
+      "clear": "Effacer les filtres"
+    },
+    "view": "Voir les détails",
+    "archivedBadge": "Archivé",
+    "loadMore": "Afficher plus",
+    "noMatch": {
+      "title": "Aucun site ne correspond",
+      "body": "Essayez une autre recherche ou effacez les filtres."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Modifier le site",
+      "registrations": "Immatriculations",
+      "noRegistrations": "Aucune immatriculation sur ce site pour l’instant.",
+      "manageRegistrations": "Gérer les immatriculations",
+      "validTo": "jusqu’au {date}",
+      "status": {
+        "active": "Actif",
+        "expiring": "Expire bientôt",
+        "expired": "Expiré",
+        "not_yet_valid": "Pas encore valide"
+      }
+    },
+    "inUse": "Des travaux en cours ou des immatriculations utilisent encore ce site :"
   },
   "audit": {
     "subjects": {
@@ -1190,7 +1264,10 @@
       "signOut": "Se déconnecter",
       "signedOut": "Déconnecté de {device}",
       "signOutOthers": "Se déconnecter partout ailleurs",
-      "allOut": "Déconnecté de vos autres appareils"
+      "allOut": "Déconnecté de vos autres appareils",
+      "unknownDevice": "Appareil inconnu",
+      "unknownLocation": "Emplacement inconnu",
+      "loadFailed": "Impossible de charger les appareils où vous êtes connecté. Réessayez."
     },
     "danger": {
       "title": "Supprimer l’espace de travail",
@@ -1700,8 +1777,12 @@
       "lowers": "Les numéros {from} à {to} sont peut-être déjà utilisés. Abaisser le compteur peut créer des références en double."
     },
     "locations": {
-      "gstin_state": "Ce GSTIN est enregistré dans l’État {state}, mais le site se trouve dans {region}.",
-      "name": "Donnez un nom au site."
+      "name": "Donnez un nom au site.",
+      "code": "Donnez un code court au site.",
+      "kind": "Choisissez le type de site.",
+      "phone": "Utilisez le format international, par exemple +912255500100.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "timezone": "Choisissez un fuseau horaire."
     },
     "users": {
       "make_owner": "Seul un propriétaire peut désigner un propriétaire.",
@@ -1741,5 +1822,28 @@
   },
   "language": {
     "machineTranslated": "Traduction automatique — relecture en cours"
+  },
+  "retention": {
+    "title": "Conservé après la suppression",
+    "meta": "Les enregistrements que la loi nous impose de conserver, et jusqu’à quand",
+    "empty": "Rien n’est conservé : aucun enregistrement légal.",
+    "count": "{count, plural, one {# enregistrement} other {# enregistrements}}",
+    "until": "conservé jusqu’au {date}",
+    "defaultBasis": "Règle par défaut d’EximFlow : {years} ans",
+    "startAssumed": "date de départ supposée"
+  },
+  "residency": {
+    "title": "Région des données",
+    "meta": "Votre espace de travail est hébergé en {region}",
+    "metaNone": "Où vos données sont hébergées",
+    "empty": "Aucune entité juridique pour l’instant.",
+    "entity": "Entité juridique en {country}",
+    "suggested": "Régions suggérées : {regions}",
+    "noSuggestion": "Aucune région n’est suggérée pour ce pays.",
+    "mismatch": "Votre espace de travail est hébergé en {region}, hors des régions suggérées ({regions}). Vérifiez si vos règles locales exigent une autre région.",
+    "noRules": "Aucune règle de résidence ne s’applique.",
+    "toVerify": "Règle à vérifier",
+    "duty": "Votre devoir de responsable du traitement :",
+    "source": "Source {n}"
   }
 }

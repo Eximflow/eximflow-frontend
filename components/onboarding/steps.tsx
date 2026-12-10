@@ -36,7 +36,7 @@ import { bankBody, bankInitial, useBankFields } from "@/components/settings/bank
 import { InviteForm, useRoleText } from "@/components/settings/users/users-screen";
 import { ProviderCard } from "@/components/integrations/integrations-screen";
 import { PackForm } from "@/components/patterns";
-import { StepCard, useOnbT } from "./onboarding-screen";
+import { StepCard, useOnbStepT } from "./onboarding-screen";
 import paper from "@/components/ui/documents/paper.module.css";
 
 function useRefreshProgress() {
@@ -53,7 +53,7 @@ function NoPermission({ text }: { text: string }) {
 const ROLES: TradeRole[] = ["exporter", "importer", "trader"];
 
 export function CompanyStep() {
-  const { t } = useOnbT();
+  const { t } = useOnbStepT();
   const ws = useWorkspace();
   const { permissions } = usePermissions();
   if (!ws.data) return <div className="skeleton h-[420px] rounded-card" aria-label={t("loading")} />;
@@ -61,7 +61,7 @@ export function CompanyStep() {
 }
 
 function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const update = useUpdateWorkspace();
   const regs = useRegistrations();
   const refresh = useRefreshProgress();
@@ -177,7 +177,7 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
 /* ---------------------------------------------------------------- ONB-02 */
 
 export function BankStep() {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const { permissions } = usePermissions();
   const canWrite = permissions.includes("finance:write");
   const accounts = useBankAccounts();
@@ -257,7 +257,7 @@ export function BankStep() {
 /* ---------------------------------------------------------------- ONB-03 */
 
 export function TeamStep() {
-  const { t } = useOnbT();
+  const { t } = useOnbStepT();
   const role = useRoleText();
   const { permissions } = usePermissions();
   const members = useMembers();
@@ -299,7 +299,7 @@ export function TeamStep() {
 /* ---------------------------------------------------------------- ONB-04 */
 
 export function ImportStep() {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const imports = useImports();
   const summary = useImportSummary();
   const back = encodeURIComponent("/onboarding?step=import");
@@ -342,7 +342,7 @@ export function ImportStep() {
 /* ---------------------------------------------------------------- ONB-05 */
 
 export function ConnectStep() {
-  const { t } = useOnbT();
+  const { t } = useOnbStepT();
   const { permissions } = usePermissions();
   const q = useIntegrations();
   const entries = CATALOGUE.filter((c) => c.via === "integrations");
@@ -369,7 +369,7 @@ const INCOTERMS = ["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DDP"
 const MODES = ["sea", "air", "road", "rail"] as const;
 
 export function LanesStep() {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const ws = useWorkspace();
   const home = ws.data?.country ?? "IN";
   const ai = useAiEnabled();
@@ -463,7 +463,7 @@ export function LanesStep() {
 }
 
 function LanePreview({ lane, home }: { lane: TradeLane | undefined; home: string }) {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const ok = lane && !Object.keys(laneErrors(lane)).length;
   const q = useRequiredDocumentsPreview(ok ? laneFacts(lane!, home) : null);
   const docs = q.data?.documents ?? [];

@@ -437,43 +437,12 @@
     "taxClash": "Both records have a different {types}. Check which is right before merging.",
     "submit": "Merge {from} into {into}",
     "submitEmpty": "Merge",
-    "done": "Merged. {contacts, plural, one {# contact} other {# contacts}} and {records, plural, one {# record} other {# records}} moved."
-  },
-  "screening": {
-    "results": {
-      "clear": "Clear",
-      "potential_match": "Possible match",
-      "match": "Match"
-    },
-    "states": {
-      "never": "Not screened",
-      "clear": "Clear",
-      "stale": "Screen again",
-      "potential_match": "Possible match",
-      "match": "Match: trade blocked"
-    },
-    "issues": {
-      "lists_required": "Choose the lists you checked.",
-      "date_required": "Enter when you checked.",
-      "date_in_future": "The check can't be in the future.",
-      "note_required": "Say what was found and why it is or isn't this party."
-    },
-    "title": "Screening",
-    "recordTitle": "Record screening",
-    "description": "A sanctions and denied-party check you ran, with what you found.",
-    "submit": "Record screening",
-    "saved": "Screening recorded: {result}",
-    "last": "Checked by {name}",
-    "never": "Not screened against sanctions lists yet.",
-    "fields": {
-      "lists": "Lists checked",
-      "listsHelp": "Add the lists that apply to {country} and your own country too.",
-      "date": "Checked on",
-      "result": "Result",
-      "note": "What you found",
-      "noteHelp": "Needed for a possible match or a match: what was found and why it is or isn't this party.",
-      "reference": "Reference"
-    }
+    "done": "Merged. {contacts, plural, one {# contact} other {# contacts}} and {records, plural, one {# record} other {# records}} moved.",
+    "movesTitle": "Moves from {name}",
+    "noMoves": "Nothing else moves.",
+    "reverifyBank": "Verify {count, plural, one {the moved bank account} other {# moved bank accounts}} again",
+    "doneMoved": "Merged. {records, plural, one {# record} other {# records}} moved to {name}.",
+    "irreversible": "A merge can't be undone. The duplicate is archived and its records move to the surviving party for good."
   },
   "credit": {
     "sources": {
@@ -492,7 +461,10 @@
       "no_limit": "No credit limit",
       "ok": "Within limit",
       "near": "Near the limit",
-      "over": "Over the limit"
+      "over": "Over the limit",
+      "within_limit": "Within limit",
+      "over_limit": "Over the limit",
+      "unknown": "Can't be worked out"
     },
     "issues": {
       "amount_positive": "The limit must be more than zero.",
@@ -531,7 +503,17 @@
     },
     "editTitle": "Change credit limit",
     "editDescription": "Correct the limit's details, or end it with a date.",
-    "editLabel": "Change the {amount} limit"
+    "editLabel": "Change the {amount} limit",
+    "asOf": "As of",
+    "shippedNotInvoiced": "Shipped, not invoiced",
+    "unconvertedTitle": "Not counted in the total",
+    "unconvertedBody": "There is no exchange rate for {amounts}, so it isn't added to the exposure.",
+    "archive": "Archive",
+    "archived": "Credit limit archived",
+    "archiveLabel": "Archive the {amount} limit",
+    "archiveTitle": "Archive this credit limit?",
+    "archiveBody": "The {amount} limit stops counting for this party.",
+    "overlap": "This party already has a live limit from the same source for those dates. End the current limit first by setting its end date, then set the new one."
   },
   "list": {
     "title": "Parties",
@@ -691,7 +673,6 @@
     "history": "History",
     "historyOf": "History of {name}",
     "merge": "Merge with a duplicate…",
-    "recordScreening": "Record screening",
     "inactiveBanner": "Inactive: kept for past records and still editable, but not offered on new quotations and orders.",
     "comments": "Comments",
     "askPurser": "Ask Purser about this party"

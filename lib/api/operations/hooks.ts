@@ -59,7 +59,7 @@ export function useActivity(q: Omit<ActivityQuery, "cursor"> = {}, limit = 50) {
   });
 }
 
-/** CAL-01: deadlines in a range (MOCK endpoint until the backend adds `GET /calendar`). */
+/** CAL-01: deadlines in a range (`GET /calendar`). */
 export function useCalendar(q: CalendarQuery | null) {
   return useQuery({ queryKey: homeKeys.calendar(q ?? { from: "", to: "" }), queryFn: ({ signal }) => operationsApi.calendar(q!, signal), enabled: !!q, placeholderData: (prev) => prev });
 }

@@ -14,6 +14,7 @@ import {
   balanceOf,
   draftProblem,
   invoiceActions,
+  finalizeProblems,
   invoiceKeys,
   invoiceTone,
   invoicesApi,
@@ -22,6 +23,7 @@ import {
   useFinalizeInvoice,
   useInvoice,
   useInvoiceNotes,
+  type FinalizeProblem,
   type InvoiceDetail,
   type InvoiceNote,
 } from "@/lib/api/invoices";
@@ -35,7 +37,10 @@ import { formatDate } from "@/lib/format";
 import { AllocateDialog } from "../receipts/allocate-dialog";
 import { RecordReceiptDrawer } from "../receipts/record-receipt";
 import { moneyLabel, Amount, StatusPill, useHomePack, useMoneyAccess, useMoneyT, useRuleText, useSetParams, useUrlFlag, useWorkspaceDay } from "../shared";
+import { earliestAllocation, RealisedFxSummary } from "../realised-fx/line-summary"; // #169
 import { CancelNoteDialog, NoteDialog } from "./note-dialog";
+import { FinalizeProblems } from "./finalize-problems";
+import { TaxTreatmentField } from "./tax-treatment-field";
 import { NextStepsPanel } from "@/components/ai-ops/next-steps";
 
 export function InvoiceScreen({ id }: { id: string }) {
@@ -62,6 +67,8 @@ export function InvoiceScreen({ id }: { id: string }) {
   const [editingNote, setEditingNote] = useState<InvoiceNote | null>(null);
   const [cancellingNote, setCancellingNote] = useState<InvoiceNote | null>(null);
   const [finalizing, setFinalizing] = useState(false);
+  const [taxProblems, setTaxProblems] = useState<FinalizeProblem[] | null>(null);
+  const [eInvoiceOpen, setEInvoiceOpen] = useState(false);
   const [issueDate, setIssueDate] = useState<string | null>(null);
   const [matchPaymentId, setMatchPaymentId] = useState<string | null>(null);
   const matchPayment = useReceipt(matchPaymentId);
@@ -110,8 +117,15 @@ export function InvoiceScreen({ id }: { id: string }) {
     try {
       await finalize.mutateAsync({ id, version: inv.version, body: issueDate ? { issue_date: issueDate } : null });
       toast(t("invoice.finalized"), { tone: "ok" });
+      setTaxProblems(null);
       setFinalizing(false);
     } catch (e) {
+      const found = finalizeProblems(e);
+      if (found) {
+        setTaxProblems(found);
+        setFinalizing(false);
+        return;
+      }
       toast(errorText(e), { tone: "block" });
     }
   }
@@ -141,7 +155,11 @@ export function InvoiceScreen({ id }: { id: string }) {
         onRetry={() => q.refetch()}
         back={{ label: t("invoice.title"), href: "/payments/invoices" }}
         banners={
-          inv?.status === "draft" ? (
+          taxProblems && inv?.status === "draft" ? (
+            <div className="px-4 py-2 md:px-6">
+              <FinalizeProblems problems={taxProblems} customerId={inv.customer_id} onAddEInvoice={() => setEInvoiceOpen(true)} onPickTreatment={() => document.getElementById("tax-treatment")?.focus()} />
+            </div>
+          ) : inv?.status === "draft" ? (
             <Banner tone="info">{t("invoice.draftBanner")}</Banner>
           ) : inv?.status === "cancelled" ? (
             <Banner tone="warn">{t("invoice.cancelledBanner", { reason: inv.cancel_reason ?? t("common.notStated") })}</Banner>
@@ -212,7 +230,7 @@ export function InvoiceScreen({ id }: { id: string }) {
         tabs={
           inv
             ? [
-                { id: "overview", label: t("invoice.tabs.overview"), content: <Overview inv={inv} write={write} canWrite={canWrite} /> },
+                { id: "overview", label: t("invoice.tabs.overview"), content: <Overview inv={inv} write={write} canWrite={canWrite} eInvoiceOpen={eInvoiceOpen} setEInvoiceOpen={setEInvoiceOpen} /> },
                 { id: "payments", label: t("invoice.tabs.payments"), count: inv.allocations.length, content: <PaymentsTab inv={inv} /> },
                 {
                   id: "notes",
@@ -287,7 +305,7 @@ export function InvoiceScreen({ id }: { id: string }) {
   );
 }
 
-function Overview({ inv, write, canWrite }: { inv: InvoiceDetail; write: ReturnType<typeof useRecordWrite<InvoiceDetail>>; canWrite: boolean }) {
+function Overview({ inv, write, canWrite, eInvoiceOpen, setEInvoiceOpen }: { inv: InvoiceDetail; write: ReturnType<typeof useRecordWrite<InvoiceDetail>>; canWrite: boolean; eInvoiceOpen: boolean; setEInvoiceOpen: (v: boolean) => void }) {
   const t = useMoneyT();
   const draft = inv.status === "draft";
   const ro = !canWrite || !draft;
@@ -338,6 +356,13 @@ function Overview({ inv, write, canWrite }: { inv: InvoiceDetail; write: ReturnT
           <Amount amount={null} currency={inv.currency} visible={visible} />
         )}
         {!draft && inv.status !== "cancelled" && <p className="m-0 mt-3 text-[12px] text-ink-4">{t("invoice.lockedNote")}</p>}
+        {/* --- #169 realised fx */}
+        {!draft && inv.status !== "cancelled" && (
+          <div className="mt-3">
+            <RealisedFxSummary by="invoice" id={inv.id} currency={inv.currency} customerId={inv.customer_id} from={earliestAllocation(inv)} />
+          </div>
+        )}
+        {/* --- end #169 */}
       </section>
       <section aria-labelledby="inv-facts" className="rounded-card border border-line-soft bg-panel p-4">
         <h3 id="inv-facts" className="eyebrow m-0 mb-2">
@@ -369,6 +394,11 @@ function Overview({ inv, write, canWrite }: { inv: InvoiceDetail; write: ReturnT
           {inv.finalized_at && <InlineField label={t("invoice.finalizedAt")} value={inv.finalized_at} display={<DateText value={inv.finalized_at} />} readOnly />}
         </FieldList>
       </section>
+      {inv.status !== "cancelled" && (
+        <div className="lg:col-span-2">
+          <TaxTreatmentField invoice={inv} canWrite={canWrite} eInvoiceOpen={eInvoiceOpen} onEditEInvoice={() => setEInvoiceOpen(true)} onEInvoiceClose={() => setEInvoiceOpen(false)} />
+        </div>
+      )}
     </div>
   );
 }

@@ -1,17 +1,13 @@
-import { request } from "@/lib/api/core/http";
 import { api } from "@/lib/api/core/typed";
-import type { CustomRole, RolesApi } from "./api";
+import type { RolesApi } from "./api";
+
+const P = (id: string) => ({ role_id: id });
 
 export const rolesHttp: RolesApi = {
-  list: () => api.get("/roles"),
-  // MOCK: GET /roles/custom not in openapi.json (custom roles are P1, API_PLAN §2)
-  customRoles: () => request<CustomRole[]>("/roles/custom"),
-  // MOCK: POST /roles not in openapi.json
-  createCustomRole: (body) => request<CustomRole>("/roles", { method: "POST", body }),
-  // MOCK: PATCH /roles/{id} not in openapi.json
-  updateCustomRole: (id, body, ifMatch) => request<CustomRole>(`/roles/${encodeURIComponent(id)}`, { method: "PATCH", body, ifMatch }),
-  // MOCK: DELETE /roles/{id} not in openapi.json
-  archiveCustomRole: async (id, ifMatch) => {
-    await request<void>(`/roles/${encodeURIComponent(id)}`, { method: "DELETE", ifMatch });
-  },
+  list: (query) => api.get("/roles", { query }),
+  get: (id) => api.get("/roles/{role_id}", { path: P(id) }),
+  catalogue: () => api.get("/permissions"),
+  createCustomRole: (body) => api.post("/roles", { body }),
+  updateCustomRole: (id, body, ifMatch) => api.patch("/roles/{role_id}", { path: P(id), body, ifMatch }),
+  archiveCustomRole: (id) => api.delete("/roles/{role_id}", { path: P(id) }),
 };

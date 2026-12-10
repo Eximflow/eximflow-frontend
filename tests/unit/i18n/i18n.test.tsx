@@ -6,7 +6,7 @@ import { pseudoMessage } from "@/lib/i18n/pseudo";
 import { makeTranslator } from "@/lib/i18n/translator";
 import { I18nProvider, useT, useDir } from "@/lib/i18n/provider";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }), usePathname: () => "/" }));
 
 describe("locale matching", () => {
   it("matches exact, case-insensitive and by language", () => {

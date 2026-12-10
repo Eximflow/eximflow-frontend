@@ -257,7 +257,8 @@
     "certificates": "Certificates",
     "suppliers": "Suppliers",
     "files": "Files",
-    "history": "History"
+    "history": "History",
+    "exportControl": "Export control"
   },
   "record": {
     "noun": "product",
@@ -789,5 +790,197 @@
     "skipped": "{count, plural, one {# line with an archived product is skipped.} other {# lines with archived products are skipped.}}",
     "confirm": "Create draft copy",
     "done": "{ref} created as a draft"
+  },
+  "origin": {
+    "tab": "Origin",
+    "title": "Rules of origin",
+    "subtitle": "Check what the product is made of against a trade agreement. A confirmed worksheet is the evidence for a preferential certificate of origin.",
+    "new": "New worksheet",
+    "noteNoWrite": "Your role can read worksheets but not change them.",
+    "emptyTitle": "No origin worksheets yet",
+    "emptyBody": "Enter the price and the bill of materials for a trade agreement to see whether the product qualifies.",
+    "open": "Open worksheet",
+    "validUntil": "Valid until {date}",
+    "noEnd": "No end date",
+    "confirmedOn": "Confirmed {date}",
+    "notConfirmed": "Not confirmed",
+    "version": "Version {n}",
+    "replaced": "Replaced by a newer version",
+    "status": {
+      "pass": "Qualifies",
+      "fail": "Doesn't qualify",
+      "archived": "Archived",
+      "confirmed": "Confirmed"
+    },
+    "rules": {
+      "CTH": "CTH",
+      "CTSH": "CTSH",
+      "CC": "CC",
+      "RVC": "RVC",
+      "WO": "WO",
+      "CTH_OR_RVC": "CTH or RVC"
+    },
+    "basis": {
+      "EXW": "Ex works (EXW)",
+      "FOB": "Free on board (FOB)"
+    },
+    "dialog": {
+      "title": "New origin worksheet",
+      "hint": "Pick the agreement and the price the value content is measured against. You add the bill of materials next.",
+      "create": "Create worksheet",
+      "cancel": "Cancel",
+      "agreementPlaceholder": "Choose an agreement",
+      "toVerify": "{name} (rules not yet verified)",
+      "agreementRequired": "Choose an agreement.",
+      "priceRequired": "Enter a price above zero."
+    },
+    "screen": {
+      "title": "Origin worksheet",
+      "titleLoading": "Origin worksheet",
+      "subtitle": "{sku} · {name}",
+      "done": "Back to product"
+    },
+    "fields": {
+      "agreement": "Trade agreement",
+      "basis": "Price basis",
+      "price": "Price",
+      "currency": "Price currency"
+    },
+    "grid": {
+      "label": "Bill of materials",
+      "title": "Bill of materials",
+      "hint": "Each input with its HS code, country of origin and value in the price currency.",
+      "description": "Input",
+      "hs": "HS code",
+      "origin": "Origin",
+      "value": "Value ({currency})",
+      "pickHs": "Search HS code",
+      "pickCountry": "Country",
+      "rowNoun": "inputs"
+    },
+    "save": {
+      "saving": "Updating result…",
+      "saved": "Result is up to date",
+      "invalid": "Fix the marked cells to update the result."
+    },
+    "result": {
+      "title": "Result",
+      "qualifies": "Qualifies · {rule}",
+      "fails": "Doesn't qualify · {rule}",
+      "rvc": "Regional value content",
+      "rvcLabel": "Regional value content {pct} %",
+      "rvcAgainst": "{pct} % against {threshold} % needed",
+      "rvcOnly": "{pct} %",
+      "shift": "Tariff shift",
+      "shiftOk": "Every non-originating input changes heading",
+      "shiftBad": "An input keeps the product's heading",
+      "shiftNone": "Not part of this rule",
+      "deMinimis": "De minimis",
+      "deMinimisUsed": "Used ({pct} % allowed)",
+      "deMinimisUnused": "Not needed ({pct} % allowed)",
+      "inputs": "Inputs",
+      "noInputs": "Add the inputs above to see how each one counts.",
+      "inputLine": "{n}. {description}",
+      "values": "Originating {originating} · non-originating {non}",
+      "stale": "Result for the last saved version"
+    },
+    "findings": {
+      "originating": "Originating",
+      "shift_ok": "Tariff shift ok",
+      "fails": "Fails",
+      "de_minimis": "De minimis"
+    },
+    "confirm": {
+      "button": "Confirm worksheet",
+      "title": "Confirm this worksheet?",
+      "body": "It locks as evidence for a certificate of origin. Changing it later creates a new version and archives this one.",
+      "yes": "Confirm",
+      "cancel": "Cancel",
+      "done": "Worksheet confirmed",
+      "needsPass": "Only a worksheet that qualifies can be confirmed.",
+      "unsaved": "Wait for the result to update before confirming."
+    },
+    "locked": {
+      "title": "Confirmed {date}",
+      "body": "This worksheet is read-only evidence. Edit it to start a new version; this one is archived.",
+      "edit": "Edit (new version)",
+      "editing": "You are editing a new version. Your first change creates it and archives the confirmed one.",
+      "created": "Version {n} created; the confirmed one is archived."
+    },
+    "errors": {
+      "origin_agreement_unknown": "That trade agreement isn't known. Choose one from the list.",
+      "origin_input_currency_mismatch": "An input is in another currency than the price. Inputs must use the price currency.",
+      "origin_worksheet_not_passing": "Only a worksheet that qualifies can be confirmed.",
+      "origin_worksheet_confirmed": "This worksheet is already confirmed.",
+      "price_amount_positive": "Enter a price above zero.",
+      "description_required": "Describe the input.",
+      "hs_format": "An HS code has 4 to 12 digits.",
+      "origin_required": "Choose the country of origin.",
+      "value_required": "Enter the value.",
+      "value_format": "Use digits with up to 4 decimals.",
+      "subject_archived": "A newer version replaced this one. Open the latest.",
+      "origin_amount_precision": "That price has more decimals than the currency allows.",
+      "origin_rule_not_found": "This agreement has no rule for the product's HS code yet.",
+      "origin_hs_code_required": "The worksheet needs the product's HS code. Add it to the product first.",
+      "origin_agreement_not_in_force": "That agreement isn't in force on the valid-from date.",
+      "origin_validity_order": "Valid until can't be before valid from.",
+      "origin_currency_invalid": "That isn't a currency code."
+    },
+    "confirmedBy": "Confirmed {date} by {name}",
+    "useCurrency": "Use {currency} for all inputs"
+  },
+  "exportControl": {
+    "title": "Export control",
+    "subtitle": "How this product is classified under each control list of the countries you trade with.",
+    "classify": "Classify",
+    "edit": "Edit",
+    "remove": "Remove",
+    "notClassified": "Not classified",
+    "notClassifiedBody": "No classification under {regime} yet.",
+    "notListed": "Not listed",
+    "listLine": "{list} ({version})",
+    "reviewBy": "review by {date}",
+    "reviewDue": "Review due",
+    "reviewOverdue": "Review overdue since {date}",
+    "evidence": "Evidence attached",
+    "emptyTitle": "No control lists to classify against",
+    "emptyBody": "Turn on a country pack that has export controls in Settings, Countries.",
+    "methods": {
+      "self": "classified by us",
+      "supplier": "classified by the supplier",
+      "authority": "confirmed by the authority",
+      "advisor": "classified by an adviser"
+    },
+    "methodLabel": "Classified by",
+    "methodOptions": {
+      "self": "Our team",
+      "supplier": "The supplier",
+      "authority": "The authority",
+      "advisor": "An adviser"
+    },
+    "dialog": {
+      "classifyTitle": "Classify under {regime}",
+      "editTitle": "Edit {regime} classification",
+      "code": "Control code",
+      "codeHint": "Looks like {example}. We check it when you save.",
+      "codeLooksOff": "This does not look like a {list} code. You can still save; the check happens on save.",
+      "notListedLabel": "Not listed on this control list",
+      "notListedHint": "Shows as {code}.",
+      "reviewOn": "Review by",
+      "evidence": "Evidence document",
+      "evidenceDrop": "Drop the classification letter here or choose a file",
+      "evidenceHint": "PDF or image, up to 25 MB",
+      "notes": "Notes",
+      "save": "Save classification",
+      "cancel": "Cancel",
+      "codeRequired": "Enter the control code, or tick Not listed.",
+      "evidenceLabel": "{regime} classification"
+    },
+    "saved": "Classification saved",
+    "removed": "Classification removed",
+    "removeTitle": "Remove the {regime} classification?",
+    "removeBody": "The product goes back to Not classified under this list.",
+    "removeConfirm": "Remove classification",
+    "reviewSummary": "{count, plural, one {# classification is due for review} other {# classifications are due for review}}"
   }
 }
