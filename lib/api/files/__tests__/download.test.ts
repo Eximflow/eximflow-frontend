@@ -35,11 +35,7 @@ describe("file download from the files panel", () => {
     expect(await fileObjectUrl(item)).toBe("blob:made");
     expect(urls[0]).toContain("/documents/doc_1/download");
     expect(urls[1]).toBe("https://files.example/signed/doc_1?sig=abc");
-    const text = await new Promise<string>((res) => {
-      const r = new FileReader();
-      r.onload = () => res(String(r.result));
-      r.readAsText(blobArg[0]);
-    });
+    const text = await new Response(blobArg[0]).text();
     expect(text.startsWith("%PDF-")).toBe(true);
   });
 
