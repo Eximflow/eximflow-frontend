@@ -10,10 +10,9 @@ const plain = (v: string | null | undefined): string => (v == null ? "0" : tryDe
 
 type RealStatus = Schema<"VendorBillStatus">;
 type RealCategory = Schema<"CostCategory">;
-type RealBillLine = Schema<"VendorBillLineRead">;
 
-/** A bill row (list rows carry no lines; the detail adds `lines`, each with its shipment allocations). */
-export type RealVendorBill = Schema<"VendorBillRead"> & { lines?: RealBillLine[] };
+/** A bill row (list rows carry no lines; the detail has `lines`, each with its shipment allocations). */
+export type RealVendorBill = Schema<"VendorBillRead"> | Schema<"VendorBillDetail">;
 
 const CATEGORY: Record<RealCategory, VendorBillCategory> = {
   freight: "freight",
@@ -37,23 +36,8 @@ const LIVE: RealStatus[] = ["draft", "approved", "partially_paid", "paid"];
 const STATUS: Record<RealStatus, VendorBillStatus> = { draft: "unpaid", approved: "unpaid", partially_paid: "partly_paid", paid: "paid", cancelled: "unpaid" };
 const TO_REAL: Record<VendorBillStatus, RealStatus[]> = { unpaid: ["draft", "approved"], partly_paid: ["partially_paid"], paid: ["paid"], disputed: [] };
 
-/**
- * A list row has no lines to read a category from. When the list was asked for one `cost_category`, the backend
- * has already matched it, so the row remembers it here (the screen's category filter then agrees with the server).
- */
-const listedCategories = new WeakMap<VendorBill, VendorBillCategory>();
-export const listedCategory = (b: VendorBill): VendorBillCategory | null => listedCategories.get(b) ?? null;
-export function tagListedCategory(b: VendorBill, category: VendorBillCategory | null | undefined): VendorBill {
-  if (category) listedCategories.set(b, category);
-  return b;
-}
-
-/** What is allocated to shipments: the backend's `allocated_amount`, else the total less `unallocated_amount` (both only on service bills). */
-function allocatedOf(r: RealVendorBill): string {
-  if (r.allocated_amount != null) return plain(r.allocated_amount);
-  if (r.unallocated_amount != null) return plain(String(Number(r.total_amount) - Number(r.unallocated_amount)));
-  return "0";
-}
+/** What is allocated to shipments: the backend's `allocated_amount` (null together with `unallocated_amount`, on goods bills). */
+const allocatedOf = (r: RealVendorBill): string => plain(r.allocated_amount ?? "0");
 
 export function vendorBillFromApi(r: RealVendorBill): VendorBill {
   return {
@@ -64,13 +48,13 @@ export function vendorBillFromApi(r: RealVendorBill): VendorBill {
     bill_date: r.bill_date,
     due_date: r.due_date,
     currency: r.currency,
-    lines: (r.lines ?? []).map((l): VendorBillLine => ({ id: l.id, category: category(l.cost_category), description: l.description, amount: plain(l.line_amount), tax_amount: plain(l.tax_amount) })),
+    lines: ("lines" in r ? r.lines : []).map((l): VendorBillLine => ({ id: l.id, category: category(l.cost_category), description: l.description, amount: plain(l.line_amount), tax_amount: plain(l.tax_amount) })),
     subtotal: plain(r.subtotal_amount),
     tax_total: plain(r.tax_amount),
     total: plain(r.total_amount),
     paid_amount: plain(r.settled_amount),
     outstanding_amount: plain(r.outstanding_amount),
-    allocations: (r.lines ?? []).flatMap((l) => l.allocations ?? []).filter((a) => a.shipment_id).map((a): VendorBillAllocation => ({ id: a.id, shipment_id: a.shipment_id as string, shipment_ref: a.shipment_ref ?? null, amount: plain(a.amount) })),
+    allocations: ("lines" in r ? r.lines : []).flatMap((l) => l.allocations ?? []).filter((a) => a.shipment_id).map((a): VendorBillAllocation => ({ id: a.id, shipment_id: a.shipment_id as string, shipment_ref: a.shipment_ref ?? null, amount: plain(a.amount) })),
     allocated_amount: allocatedOf(r),
     status: STATUS[r.status] ?? "unpaid",
     status_label: r.status_label ?? r.status,

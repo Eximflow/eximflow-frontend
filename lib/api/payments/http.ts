@@ -4,7 +4,7 @@ import { etagFor } from "@/lib/api/core/etag";
 import { request } from "@/lib/api/core/http";
 import type { Query } from "@/lib/api/core/config";
 import type { PaymentsApi } from "./api";
-import { tagListedCategory, vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "./real-bills";
+import { vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "./real-bills";
 import type { ForwardContract, Page, ShipmentMargin, VendorBill } from "./types";
 
 const id = (v: string) => encodeURIComponent(v);
@@ -34,7 +34,7 @@ export const paymentsHttp: PaymentsApi = {
     const params = vendorBillQueryToApi(query);
     // The backend has no "disputed" status: asking for only that matches nothing (an empty status list would match everything).
     if (query?.status?.length && params.status.length === 0) return Promise.resolve<Page<VendorBill>>({ items: [], next_cursor: null });
-    return request<Page<RealVendorBill>>("/vendor-bills", { query: q(params) }).then((p) => ({ ...p, items: p.items.map((r) => tagListedCategory(vendorBillFromApi(r), query?.category)) }));
+    return request<Page<RealVendorBill>>("/vendor-bills", { query: q(params) }).then((p) => ({ ...p, items: p.items.map((r) => ({ ...vendorBillFromApi(r), listed_category: query?.category ?? null })) }));
   },
   vendorBill: (bid) => request<RealVendorBill>(`/vendor-bills/${id(bid)}`).then(vendorBillFromApi),
   // MOCK: POST /vendor-bills not in openapi.json.

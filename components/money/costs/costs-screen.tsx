@@ -6,14 +6,15 @@ import { useMemo, useState } from "react";
 import { ArchiveDialog, DataTable, DateText, ErrorPanel, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { Button, Callout, KeyValueList, MoneyInput, PartyChip, Segmented, Skeleton, useToast } from "@/components/ui";
 import { useArchiveVendorBill, useUpdateVendorBill, useVendorBill, useVendorBills, useVendors, type VendorBill, type VendorBillCategory, type VendorBillStatus } from "@/lib/api/payments";
-import { listedCategory } from "@/lib/api/payments/real-bills";
 import * as D from "@/lib/api/payments/decimal";
+import { getApiMode } from "@/lib/api/core/config";
 import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Drawer, Amount, MoneyTabs, StatusPill, inValues, useMoneyAccess, useMoneyT, useSetParams, useUrlFlag, useFittedColumns } from "../shared";
 import { SupplierBillsScreen } from "./supplier-bills-screen";
 import { BILL_CATEGORIES, VendorBillDialog } from "./vendor-bill-dialog";
 
+// The real backend has no "disputed" bill status: the status and its quick filter exist in mock mode only.
 const STATUSES: VendorBillStatus[] = ["unpaid", "partly_paid", "paid", "disputed"];
 const tone = (s: VendorBillStatus) => (s === "paid" ? "ok" : s === "disputed" ? "block" : s === "partly_paid" ? "warn" : "neutral");
 
@@ -49,21 +50,22 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
   const setParams = useSetParams();
   const [editing, setEditing] = useState<VendorBill | null>(null);
 
+  const hasDisputed = getApiMode() !== "http";
   const fields = useMemo<FilterField<VendorBill>[]>(
     () => [
-      { id: "status", label: t("costs.statusLabel"), type: "enum", options: STATUSES.map((s) => ({ value: s, label: t(`costs.status.${s}`) })), value: (r) => r.status },
+      { id: "status", label: t("costs.statusLabel"), type: "enum", options: STATUSES.filter((s) => !hasDisputed || s !== "disputed").map((s) => ({ value: s, label: t(`costs.status.${s}`) })), value: (r) => r.status },
       { id: "vendor", label: t("costs.vendor"), type: "ref", param: "vendor_id", options: (vendors.data ?? []).map((v) => ({ value: v.id, label: v.name })), value: (r) => r.vendor_id },
-      { id: "category", label: t("costs.category.label"), type: "enum", options: BILL_CATEGORIES.map((c) => ({ value: c, label: t(`costs.category.${c}`) })), value: (r) => (r.lines.length ? r.lines.map((l) => l.category) : [listedCategory(r)]) },
+      { id: "category", label: t("costs.category.label"), type: "enum", options: BILL_CATEGORIES.map((c) => ({ value: c, label: t(`costs.category.${c}`) })), value: (r) => (r.lines.length ? r.lines.map((l) => l.category) : r.listed_category ? [r.listed_category] : []), operators: ["in"] },
       { id: "due_date", label: t("costs.dueDate"), type: "date", value: (r) => r.due_date },
     ],
-    [t, vendors.data],
+    [t, vendors.data, hasDisputed],
   );
   const quick = useMemo<QuickFilter[]>(
     () => [
       { id: "unpaid", label: t("costs.quick.unpaid"), clauses: [{ field: "status", op: "in", values: ["unpaid", "partly_paid"] }] },
-      { id: "disputed", label: t("costs.status.disputed"), clauses: [{ field: "status", op: "in", values: ["disputed"] }] },
+      ...(hasDisputed ? [{ id: "disputed", label: t("costs.status.disputed"), clauses: [{ field: "status" as const, op: "in" as const, values: ["disputed"] }] }] : []),
     ],
-    [t],
+    [t, hasDisputed],
   );
   const list = useListState<VendorBill>({ page: "vendor-bills", fields, quickFilters: quick, defaults: { sort: [{ id: "bill_date", desc: true }] } });
   // The backend filters by one cost category at a time.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Schema } from "@/lib/api/core/typed";
-import { listedCategory, tagListedCategory, vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "../real-bills";
+import { vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "../real-bills";
 
 // Schema-typed fixtures: a contract change breaks these at compile time.
 const bill: Schema<"VendorBillRead"> = {
@@ -93,9 +93,8 @@ describe("real vendor bill rows", () => {
     expect(m.lines.map((l) => l.category)).toEqual(["bank", "other", "other"]);
   });
 
-  it("ac3_judges_allocation_from_allocated_amount_or_unallocated_amount", () => {
+  it("ac3_judges_allocation_from_allocated_amount_null_on_goods_bills", () => {
     expect(vendorBillFromApi({ ...bill, allocated_amount: "5000.0000", unallocated_amount: "7500.0000" }).allocated_amount).toBe("5000");
-    expect(vendorBillFromApi({ ...bill, allocated_amount: null, unallocated_amount: "2500.0000" }).allocated_amount).toBe("10000");
     expect(vendorBillFromApi({ ...bill, allocated_amount: null, unallocated_amount: null }).allocated_amount).toBe("0");
   });
 
@@ -108,11 +107,5 @@ describe("real vendor bill rows", () => {
   it("asks the backend with its own statuses and never lists cancelled bills", () => {
     expect(vendorBillQueryToApi({ status: ["unpaid", "partly_paid"] }).status).toEqual(["draft", "approved", "partially_paid"]);
     expect(vendorBillQueryToApi({}).status).toEqual(["draft", "approved", "partially_paid", "paid"]);
-  });
-
-  it("remembers the category a list was filtered by, since list rows carry no lines", () => {
-    const row = tagListedCategory(vendorBillFromApi(bill), "bank");
-    expect(listedCategory(row)).toBe("bank");
-    expect(listedCategory(vendorBillFromApi(bill))).toBeNull();
   });
 });

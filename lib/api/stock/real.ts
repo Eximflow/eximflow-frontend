@@ -12,8 +12,8 @@ const plain = (v: string | null | undefined): string => (v == null ? "0" : tryDe
 export type RealLot = Schema<"LotRead">;
 export type RealLotDetail = Schema<"LotDetail">;
 export type RealReceiptLine = Schema<"GoodsReceiptLineRead">;
-/** A receipt row; the detail endpoint adds `lines`. */
-export type RealReceipt = Schema<"GoodsReceiptRead"> & { lines?: RealReceiptLine[] };
+/** A receipt row; the detail endpoint has `lines`. */
+export type RealReceipt = Schema<"GoodsReceiptRead"> | Schema<"GoodsReceiptDetail">;
 export type RealLocation = Schema<"LocationRead">;
 
 /** Location id to the warehouse's own name (from `/locations`), so rows show the warehouse and not the free-text bin. */
@@ -111,7 +111,7 @@ export function receiptFromApi(r: RealReceipt, names?: LocationNames): GoodsRece
     status: r.status,
     reversal_reason: r.reversal_reason,
     notes: r.notes,
-    lines: (r.lines ?? []).map(receiptLineFromApi),
+    lines: ("lines" in r ? r.lines : []).map(receiptLineFromApi),
     version: r.version,
     created_at: r.created_at,
     updated_at: r.updated_at,
