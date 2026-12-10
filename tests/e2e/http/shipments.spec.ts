@@ -165,7 +165,7 @@ test("AC2 · the booking saves with carrier, vessel and cut-offs; the deadlines 
   await expect(page.getByTestId("vessel-voyage")).toHaveText("Hapag Express · 249W");
   const cutoffs = page.getByTestId("cutoffs");
   for (const k of ["si", "vgm", "cy", "doc"]) await expect(cutoffs.getByTestId(`cutoff-${k}`)).toBeVisible();
-  await expect(cutoffs.getByTestId("cutoff-si")).not.toContainText("Not set");
+  for (const k of ["si", "vgm", "cy", "doc"]) await expect(cutoffs.getByTestId(`cutoff-${k}`)).not.toContainText("Not set");
 
   const d = await detail();
   const booking = d.current_booking;
@@ -191,7 +191,7 @@ test("AC3 · two containers and a packing list with packages per container; the 
     await add.getByRole("textbox", { name: /Container number/ }).fill(number);
     await expect(add.getByText("Check digit is right.")).toBeVisible();
     await add.getByRole("combobox", { name: "Size/type" }).fill("20GP");
-    await page.getByRole("option").first().click();
+    await page.getByRole("option", { name: /20GP/ }).first().click();
     await add.getByRole("button", { name: "Add container" }).click();
     await expect(add).toBeHidden();
   }
@@ -215,10 +215,15 @@ test("AC3 · two containers and a packing list with packages per container; the 
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText(/Saved/).first()).toBeVisible();
 
+  // The grid's own totals line, then the API.
+  await expect(page.locator("main")).toContainText(/Packages\s*20/);
+  await expect(page.locator("main")).toContainText(/500(\.0+)?\s*kg/);
+  await expect(page.locator("main")).toContainText(/510(\.0+)?\s*kg/);
   const pl = await ops().get("/shipments/{shipment_id}/packing-list", { path: { shipment_id: ship.id } });
   expect(pl.exists).toBe(true);
   expect(pl.packages).toHaveLength(2);
   expect(pl.packages.map((p) => p.container_id).sort()).toEqual(Object.values(byNumber).sort());
+  for (const p of pl.packages) expect(p.package_to - p.package_from + 1, `packages of ${p.container_id}`).toBe(10);
   expect(pl.computed.packages).toBe(20);
   expect(Number(pl.computed.net_weight_kg)).toBe(500);
   expect(Number(pl.computed.gross_weight_kg)).toBe(510);
@@ -234,6 +239,8 @@ test("AC4 · a VGM is declared per container with its method and weight, and sho
     await page.getByRole("button", { name: "Declare VGM", exact: true }).first().click();
     const vgm = page.getByRole("dialog", { name: /VGM for/ });
     await expect(vgm).toBeVisible();
+    await vgm.getByRole("tab", { name: /^Method 2/ }).click();
+    await expect(vgm.getByRole("tab", { name: /^Method 2/ })).toHaveAttribute("aria-selected", "true");
     await typeNumber(vgm.getByRole("textbox", { name: /^Cargo/ }), mass);
     await typeNumber(vgm.getByRole("textbox", { name: /^Container tare/ }), "2200");
     await vgm.getByRole("textbox", { name: /^Signed by/ }).fill("Priya Kulkarni");
@@ -243,8 +250,12 @@ test("AC4 · a VGM is declared per container with its method and weight, and sho
     await expectToast(page, "VGM declared");
     await expect(vgm).toBeHidden();
   }
-  await expect(page.getByTestId("container-card").first()).toContainText("VGM declared, not sent");
-  await expect(page.getByTestId("container-card").nth(1)).toContainText("VGM declared, not sent");
+  const weights = [/14,200/, /13,200/];
+  for (const [i, w] of weights.entries()) {
+    const card = page.getByTestId("container-card").nth(i);
+    await expect(card).toContainText("VGM declared, not sent");
+    await expect(card).toContainText(w);
+  }
 
   const boxes = await ops().get("/shipments/{shipment_id}/containers", { path: { shipment_id: ship.id } });
   const masses = boxes.map((c) => {
@@ -257,16 +268,28 @@ test("AC4 · a VGM is declared per container with its method and weight, and sho
   expect(masses.sort()).toEqual([13200, 14200]);
 });
 
-test.fixme("AC5 · shipping instructions are generated as a document and sent to the forwarder through an approval the owner approves", async ({ page }) => {
+test("AC5 · the shipping instructions are drafted as a document from the Documents screen", async ({ page }) => {
+  await asOps(page, `/documents?generate=1&type=SI&shipment=${ship.ref}`);
+  const dialog = page.getByRole("dialog", { name: "Generate document" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: /^Draft / }).click();
+  await expect(page).toHaveURL(/\/documents\/[0-9a-f-]+\/edit/);
+  // The draft exists on the backend for this shipment; drafting never sends it.
+  const generated = await ops().get("/generated-documents", { query: { shipment_id: ship.id, type: "SI" } });
+  const rows = "items" in generated ? generated.items : generated;
+  expect(rows.length).toBeGreaterThan(0);
+  expect(rows[0].shipment_id).toBe(ship.id);
+  expect(rows[0].document_type_code).toBe("SI");
+});
+
+test.fixme("AC5 · the SI is sent to the forwarder (the person's send is the approval)", async ({ page }) => {
   // FE #92 (Shipping instructions on the real API, PR #308) is not on dev: the SI screen reads and writes the structured
-  // SI through a route the app still treats as a mock, so there is nothing to drive in http mode yet. Written from the
-  // mock-mode flow in tests/e2e/ship-ops.spec.ts (SHP-13); turn it on when #308 is merged and check each step.
+  // SI through a route the app still treats as a mock. Written from the mock-mode flow in tests/e2e/ship-ops.spec.ts
+  // (SHP-13); turn it on when #308 is merged and check each step.
   await asOps(page, `/shipments/${ship.ref}/si`);
   await expect(page.getByText("Ready to send?").first()).toBeVisible();
   await page.getByRole("button", { name: "Send to forwarder" }).last().click();
   const drawer = page.getByRole("dialog", { name: "Send shipping instructions" });
-  await drawer.getByRole("button", { name: "Draft SI document" }).click();
-  await expect(page.getByText(/SI document .* drafted/).first()).toBeVisible();
   await drawer.getByRole("button", { name: "Approve & send" }).click();
   await expect(page.getByText(/Sending in \d+ s/).first()).toBeVisible();
 });
@@ -313,6 +336,7 @@ test("AC6 · recording gate-in, loaded and departed moves the ops track; the API
   expect(d.milestones.find((m) => m.code === "SAILED")?.actual_at).toBeTruthy();
   expect(d.tracks.regulatory.state).not.toBe("cleared");
   expect(d.tracks.ops.state).toBe("gated_in");
+  await expect(lanes).toContainText(d.tracks.ops.label);
   const changes = await ops().get("/shipments/{shipment_id}/track-changes", { path: { shipment_id: ship.id }, query: { track: ["ops"] } });
   expect(changes.items.map((c) => c.to_state)).toEqual(expect.arrayContaining(["booked", "gated_in"]));
 });
