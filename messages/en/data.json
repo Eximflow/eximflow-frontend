@@ -256,5 +256,127 @@
     "running": "An export is already being prepared. Wait for it to finish.",
     "listsNote": "Need just one list?",
     "listsLink": "Use Export on that list."
+  },
+  "accounting": {
+    "intro": "Invoices, credit notes, debit notes, customers and receipts are sent to {provider} when they're final. Everything sent is listed below.",
+    "readOnly": "You can see how this is set up. Connecting, mapping and sending again need permission to manage integrations.",
+    "connect": "Connect {provider}",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect {provider}?",
+    "disconnectBody": "Syncing stops and the sign-in is forgotten. The sync log stays, and what is already in your books is not changed.",
+    "disconnected": "{provider} disconnected",
+    "state": {
+      "not_connected": "Not connected",
+      "connected": "Connected",
+      "needs_reconnect": "Needs reconnecting"
+    },
+    "status": {
+      "title": "Connection",
+      "lastSuccess": "Last sent {when}",
+      "neverSent": "Nothing sent yet",
+      "organisation": "Organisation",
+      "notConnected": "Not connected",
+      "connectedSince": "Connected",
+      "queued": "Queued",
+      "waiting": "Waiting for a mapping",
+      "failed": "Failed",
+      "doneToday": "Sent today"
+    },
+    "reconnect": {
+      "title": "Reconnect {provider} to keep syncing",
+      "body": "{provider} needs you to sign in again. Entries wait and are sent after you reconnect.",
+      "action": "Reconnect {provider}"
+    },
+    "blocked": {
+      "title": "Disconnect {current} first",
+      "open": "Open {current}"
+    },
+    "return": {
+      "connected": "{provider} connected",
+      "errorTitle": "{provider} wasn't connected",
+      "errors": {
+        "oauth_state_invalid": "The sign-in link expired or was already used. Connect again.",
+        "access_denied": "Access wasn't allowed on the sign-in page. Connect again and allow access.",
+        "other": "Something went wrong at sign-in ({code}). Try connecting again."
+      }
+    },
+    "map": {
+      "title": "Mapping",
+      "meta": "Choose what each EximFlow account, tax and item is called in {provider}.",
+      "groups": {
+        "accounts": "Accounts",
+        "taxes": "Taxes",
+        "items": "Items",
+        "bank_accounts": "Bank accounts"
+      },
+      "accountKeys": {
+        "export_sales": "Export sales",
+        "domestic_sales": "Domestic sales",
+        "credit_notes": "Credit notes",
+        "debit_notes": "Debit notes",
+        "bank_charges": "Bank charges"
+      },
+      "itemKeys": {
+        "sales": "Goods sold on invoices"
+      },
+      "taxDefault": "Invoices without a tax treatment",
+      "bankDefault": "Any other bank account",
+      "choose": "Choose in {provider}",
+      "noOptions": "Nothing to choose from in {provider}",
+      "missingTitle": "Still to map",
+      "waitingNote": "{count, plural, one {# entry is waiting for a mapping and starts sending when you save.} other {# entries are waiting for a mapping and start sending when you save.}}",
+      "save": "Save mapping",
+      "saveWaiting": "Save and send {count, plural, one {# waiting entry} other {# waiting entries}}",
+      "saved": "Mapping saved",
+      "conflict": "Someone changed this mapping after you loaded it. Reload to see their version.",
+      "reload": "Reload"
+    },
+    "log": {
+      "title": "Sync log",
+      "meta": "Everything sent, or waiting to be sent, newest first.",
+      "filter": "Filter by status",
+      "filters": {
+        "all": "All",
+        "waiting": "Waiting",
+        "failed": "Failed",
+        "pending": "Queued",
+        "done": "Sent"
+      },
+      "empty": "Nothing has been sent yet.",
+      "emptyFiltered": "No entries with this status.",
+      "more": "Load more",
+      "retry": "Retry",
+      "retried": "Sending {ref} again",
+      "notRetryable": "This entry can't be sent again. It may already be sent or cancelled.",
+      "attempts": "{count} attempts",
+      "recordTypes": {
+        "contact": "Customer",
+        "invoice": "Invoice",
+        "credit_note": "Credit note",
+        "debit_note": "Debit note",
+        "payment": "Receipt"
+      },
+      "actions": {
+        "create": "Create",
+        "update": "Update",
+        "void": "Void"
+      },
+      "statuses": {
+        "pending": "Queued",
+        "waiting": "Waiting",
+        "sending": "Sending",
+        "done": "Sent",
+        "failed": "Failed",
+        "cancelled": "Cancelled"
+      }
+    },
+    "card": {
+      "about": "Post invoices, credit notes and receipts to {provider}.",
+      "setUp": "Set up {provider}",
+      "open": "Open",
+      "doneToday": "{count, plural, one {# synced today} other {# synced today}}",
+      "waiting": "{count, plural, one {# waiting for a mapping} other {# waiting for a mapping}}",
+      "failed": "{count} failed"
+    }
   }
 }

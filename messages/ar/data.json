@@ -256,5 +256,127 @@
     "running": "يجري تجهيز تصدير بالفعل. انتظر حتى ينتهي.",
     "listsNote": "تحتاج إلى قائمة واحدة فقط؟",
     "listsLink": "استخدم «تصدير» في تلك القائمة."
+  },
+  "accounting": {
+    "intro": "تُرسل الفواتير وإشعارات الدائن وإشعارات المدين والعملاء والإيصالات إلى {provider} عندما تصبح نهائية. كل ما أُرسل مدرج أدناه.",
+    "readOnly": "يمكنك الاطلاع على كيفية الإعداد. الربط والمطابقة وإعادة الإرسال تتطلب صلاحية إدارة التكاملات.",
+    "connect": "ربط {provider}",
+    "disconnect": "فصل الاتصال",
+    "disconnectTitle": "هل تريد فصل {provider}؟",
+    "disconnectBody": "تتوقف المزامنة وتُنسى بيانات تسجيل الدخول. يبقى سجل المزامنة، ولا يتغير ما هو موجود بالفعل في دفاترك.",
+    "disconnected": "تم فصل {provider}",
+    "state": {
+      "not_connected": "غير متصل",
+      "connected": "متصل",
+      "needs_reconnect": "يحتاج إلى إعادة الربط"
+    },
+    "status": {
+      "title": "الاتصال",
+      "lastSuccess": "آخر إرسال {when}",
+      "neverSent": "لم يُرسل شيء بعد",
+      "organisation": "المنشأة",
+      "notConnected": "غير متصل",
+      "connectedSince": "تاريخ الربط",
+      "queued": "في الانتظار",
+      "waiting": "بانتظار مطابقة",
+      "failed": "فشل",
+      "doneToday": "أُرسل اليوم"
+    },
+    "reconnect": {
+      "title": "أعد ربط {provider} لمواصلة المزامنة",
+      "body": "يحتاج {provider} إلى تسجيل دخولك مرة أخرى. تنتظر القيود وتُرسل بعد إعادة الربط.",
+      "action": "إعادة ربط {provider}"
+    },
+    "blocked": {
+      "title": "افصل {current} أولاً",
+      "open": "فتح {current}"
+    },
+    "return": {
+      "connected": "تم ربط {provider}",
+      "errorTitle": "لم يتم ربط {provider}",
+      "errors": {
+        "oauth_state_invalid": "انتهت صلاحية رابط تسجيل الدخول أو سبق استخدامه. اربط من جديد.",
+        "access_denied": "لم يُسمح بالوصول في صفحة تسجيل الدخول. اربط من جديد واسمح بالوصول.",
+        "other": "حدث خطأ أثناء تسجيل الدخول ({code}). حاول الربط مرة أخرى."
+      }
+    },
+    "map": {
+      "title": "المطابقة",
+      "meta": "اختر الاسم الذي يحمله كل حساب وضريبة وصنف من EximFlow في {provider}.",
+      "groups": {
+        "accounts": "الحسابات",
+        "taxes": "الضرائب",
+        "items": "الأصناف",
+        "bank_accounts": "الحسابات المصرفية"
+      },
+      "accountKeys": {
+        "export_sales": "مبيعات التصدير",
+        "domestic_sales": "المبيعات المحلية",
+        "credit_notes": "إشعارات الدائن",
+        "debit_notes": "إشعارات المدين",
+        "bank_charges": "الرسوم المصرفية"
+      },
+      "itemKeys": {
+        "sales": "البضائع المباعة في الفواتير"
+      },
+      "taxDefault": "فواتير بلا معاملة ضريبية",
+      "bankDefault": "أي حساب مصرفي آخر",
+      "choose": "اختر في {provider}",
+      "noOptions": "لا يوجد ما يمكن اختياره في {provider}",
+      "missingTitle": "لم تتم مطابقته بعد",
+      "waitingNote": "{count, plural, one {# قيد بانتظار المطابقة وسيبدأ إرساله عند الحفظ.} other {# قيود بانتظار المطابقة وسيبدأ إرسالها عند الحفظ.}}",
+      "save": "حفظ المطابقة",
+      "saveWaiting": "حفظ وإرسال {count, plural, one {# قيد منتظر} other {# قيود منتظرة}}",
+      "saved": "تم حفظ المطابقة",
+      "conflict": "غيّر شخص ما هذه المطابقة بعد تحميلك لها. أعد التحميل لرؤية نسخته.",
+      "reload": "إعادة التحميل"
+    },
+    "log": {
+      "title": "سجل المزامنة",
+      "meta": "كل ما أُرسل أو ينتظر الإرسال، الأحدث أولاً.",
+      "filter": "تصفية حسب الحالة",
+      "filters": {
+        "all": "الكل",
+        "waiting": "بانتظار",
+        "failed": "فشل",
+        "pending": "في الانتظار",
+        "done": "أُرسل"
+      },
+      "empty": "لم يُرسل شيء بعد.",
+      "emptyFiltered": "لا توجد قيود بهذه الحالة.",
+      "more": "تحميل المزيد",
+      "retry": "إعادة المحاولة",
+      "retried": "جارٍ إرسال {ref} مرة أخرى",
+      "notRetryable": "لا يمكن إعادة إرسال هذا القيد. ربما أُرسل بالفعل أو أُلغي.",
+      "attempts": "{count} محاولات",
+      "recordTypes": {
+        "contact": "عميل",
+        "invoice": "فاتورة",
+        "credit_note": "إشعار دائن",
+        "debit_note": "إشعار مدين",
+        "payment": "إيصال"
+      },
+      "actions": {
+        "create": "إنشاء",
+        "update": "تحديث",
+        "void": "إلغاء"
+      },
+      "statuses": {
+        "pending": "في الانتظار",
+        "waiting": "بانتظار",
+        "sending": "جارٍ الإرسال",
+        "done": "أُرسل",
+        "failed": "فشل",
+        "cancelled": "ملغى"
+      }
+    },
+    "card": {
+      "about": "أرسل الفواتير وإشعارات الدائن والإيصالات إلى {provider}.",
+      "setUp": "إعداد {provider}",
+      "open": "فتح",
+      "doneToday": "{count, plural, one {# تمت مزامنته اليوم} other {# تمت مزامنتها اليوم}}",
+      "waiting": "{count, plural, one {# بانتظار مطابقة} other {# بانتظار مطابقة}}",
+      "failed": "فشل {count}"
+    }
   }
 }
