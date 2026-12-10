@@ -285,7 +285,7 @@ test("AC2 · a receipt with bank charges and a short payment matches across two 
   // Match it: 1000.00 owed on A is 995.50 received + 4.50 of bank charges; B owes 500.00, 484.50 + 7.50 charges
   // settle 492.00 of it, so 8.00 stays open.
   await page.goto(`/payments/receipts?id=${payment.id}`);
-  await page.getByRole("button", { name: /^Match USD/ }).click();
+  await page.getByRole("button", { name: /^Match .*USD/ }).click();
   const dialog = page.getByRole("dialog", { name: "Match payment" });
   await expect(dialog).toBeVisible();
   const lines: [Invoice, string, string][] = [
