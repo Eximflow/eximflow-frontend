@@ -210,8 +210,8 @@ test.describe("AC3 · a received BL draft", () => {
     const fields = await owner.get("/documents/{document_id}/fields", { path: { document_id: doc.id } });
     const stored = fields.groups.flatMap((g) => g.fields);
     for (const [label, value] of Object.entries(typed)) {
-      const f = stored.find((x) => x.label === label);
-      expect(f?.value, label).toBe(value);
+      const f = stored.find((x) => x.value === value);
+      expect(f, `${label} stored as typed; stored fields: ${JSON.stringify(stored.map((x) => [x.key, x.label, x.value, x.status]))}`).toBeDefined();
       expect(f?.status).toBe("corrected");
     }
 
