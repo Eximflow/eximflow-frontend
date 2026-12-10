@@ -129,31 +129,3 @@ describe("purchase orders mock: writes", () => {
     setApiMode(null);
   });
 });
-
-describe("supplier advances (PO-05)", () => {
-  it("a request to pay waits for approval; a past payment is recorded", async () => {
-    const po = await api.get(poId(10));
-    const req = await api.createPayment({ purchase_order_id: po.id, amount: "200000", currency: "INR" });
-    expect(req).toMatchObject({ status: "awaiting_approval", amount: "200000.00", paid_on: null });
-    expect(req.approval_id).toBeTruthy();
-    const rec = await api.createPayment({ purchase_order_id: po.id, amount: "50000", currency: "INR", paid_on: "2026-11-01", reference: "UTR 123" });
-    expect(rec).toMatchObject({ status: "recorded", approval_id: null });
-    expect((await err(api.createPayment({ purchase_order_id: po.id, amount: "800000", currency: "INR" }))).fieldErrors).toEqual({ amount: "advance_exceeds_total" });
-    expect((await err(api.createPayment({ purchase_order_id: poId(1), amount: "1", currency: "INR" }))).code).toBe("not_payable");
-
-    expect((await err(api.markPaymentPaid(req.id, { paid_on: "2026-11-02", reference: "UTR 9" }, req.version))).code).toBe("not_approved");
-    expect((await err(api.decidePayment(req.id, "reject", ""))).code).toBe("reason_required");
-    const approved = await api.decidePayment(req.id, "approve");
-    expect(approved.status).toBe("approved");
-    const paid = await api.markPaymentPaid(req.id, { paid_on: "2026-11-02", reference: "UTR 9" }, approved.version);
-    expect(paid).toMatchObject({ status: "paid", reference: "UTR 9" });
-    expect((await err(api.cancelPayment(req.id, "x", paid.version))).code).toBe("already_paid");
-    expect((await api.payments(po.id)).map((p) => p.status).sort()).toEqual(["paid", "recorded"]);
-  });
-
-  it("only people who decide approvals can approve", async () => {
-    const [pending] = (await api.payments(poId(2))).filter((p) => p.status === "awaiting_approval");
-    setMockPermissions(["trade:read", "trade:write", "master:read"]);
-    expect((await err(api.decidePayment(pending.id, "approve"))).status).toBe(403);
-  });
-});

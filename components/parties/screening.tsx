@@ -1,98 +1,171 @@
 "use client";
 
-// PTY-10 Screening result — record a sanctions / denied-party check (lists, date, result, note); the rail card
-// shows the party's screening state (Not screened · Clear · Screen again after 90 days · Possible match · Match).
-import { useMemo } from "react";
-import { MultiSelect, useToast } from "@/components/ui";
-import { IconShield } from "@/components/ui/icons";
-import { DateText, StatusText, type FieldSpec, type FormValues } from "@/components/patterns";
-import { usePartyScreenings, usePersonName, useRecordScreening, type ScreeningResult } from "@/lib/api/parties";
-import { SCREENING_LISTS, latestScreening, screeningState, today, validateScreening, type ScreeningState } from "@/lib/api/parties/logic";
-import { FormDrawer, issuesToErrors, orNull, usePartiesT } from "./shared";
+// PTY-03 Screenings: the party's sanctions / denied-party screenings from the backend (list_party_screenings),
+// "Screen now" (screen_party, master:write), and the rail card with where the party stands (Not screened · Clear ·
+// On hold · Confirmed match · Re-screen due). Matches are decided on the screening log (SCR-01), linked by URL.
+import Link from "next/link";
+import { Button, ButtonLink, SkeletonText, useToast } from "@/components/ui";
+import { IconRefresh, IconShield } from "@/components/ui/icons";
+import { ErrorPanel, StatusText } from "@/components/patterns";
+import { useT } from "@/lib/i18n";
+import { useErrorText } from "@/lib/i18n/errors";
+import { formatDateTime } from "@/lib/format";
+import { usePermission } from "@/lib/permissions";
+import { usePersonName } from "@/lib/api/parties";
+import { usePartyScreenings, useRunScreening, useScreeningLists, type Screening, type ScreeningDetail } from "@/lib/api/risk";
+import { partyScreeningState, screeningTone, type PartyScreeningState } from "@/lib/api/risk/logic";
+import { Section } from "./shared";
 
-const RESULTS: ScreeningResult[] = ["clear", "potential_match", "match"];
-const STATE_TONE: Record<ScreeningState, "ok" | "warn" | "block" | "neutral"> = { never: "neutral", clear: "ok", stale: "warn", potential_match: "warn", match: "block" };
+const STATE_TONE: Record<PartyScreeningState, "ok" | "warn" | "block" | "neutral"> = { never: "neutral", clear: "ok", outdated: "warn", held: "warn", confirmed: "block" };
 
-export function ScreeningCard({ partyId, onRecord }: { partyId: string; onRecord?: () => void }) {
-  const t = usePartiesT();
+/** Where one screening opens: the log's drawer, where its matches are decided. */
+export const screeningHref = (id: string) => `/compliance/screening?screening=${encodeURIComponent(id)}`;
+
+/** The party's screening state from its newest run and the current list versions. */
+export function usePartyScreeningState(partyId: string): PartyScreeningState {
   const list = usePartyScreenings(partyId);
-  const name = usePersonName();
-  const last = latestScreening(list.data ?? []);
-  const state = screeningState(list.data ?? []);
+  const lists = useScreeningLists();
+  return partyScreeningState(list.items, lists.data?.lists);
+}
+
+/** "Screen now" with the result's toast; returns the run so the caller can show it. */
+export function useScreenNow(partyId: string) {
+  const rt = useT("risk");
+  const toast = useToast();
+  const errorText = useErrorText();
+  const run = useRunScreening();
+  const screen = async (name: string): Promise<ScreeningDetail | null> => {
+    try {
+      const s = await run.mutateAsync({ partyId });
+      toast(s.status === "clear" ? rt("screening.screenDialog.clearToast", { party: name }) : rt("screening.screenDialog.matchToast", { party: name, count: s.pending_count }), {
+        tone: s.status === "clear" ? "ok" : "warn",
+      });
+      return s;
+    } catch (err) {
+      toast(errorText(err), { tone: "block" });
+      return null;
+    }
+  };
+  return { screen, pending: run.isPending };
+}
+
+function RunCounts({ s }: { s: Screening }) {
+  const rt = useT("risk");
+  if (s.match_count === 0) return <span className="text-ink-4">{rt("screening.noMatches")}</span>;
   return (
-    <section aria-label={t("screening.title")} className="flex flex-col gap-2.5 border-b border-line-soft px-4 py-4 last:border-b-0">
+    <span className="flex flex-wrap gap-x-2">
+      {s.pending_count > 0 ? (
+        <span className="font-medium text-warn-ink">{rt("screening.pendingOf", { pending: s.pending_count, count: s.match_count })}</span>
+      ) : s.confirmed_count === 0 ? (
+        <span className="text-ink-3">{rt("screening.allDecided", { count: s.match_count })}</span>
+      ) : null}
+      {s.confirmed_count > 0 && <span className="font-medium text-block-ink">{rt("screening.confirmedOf", { count: s.confirmed_count })}</span>}
+    </span>
+  );
+}
+
+/** Rail card: where the party stands, the newest run, and "Screen now". */
+export function ScreeningCard({ partyId, partyName, readOnly }: { partyId: string; partyName: string; readOnly?: boolean }) {
+  const rt = useT("risk");
+  const list = usePartyScreenings(partyId);
+  const state = usePartyScreeningState(partyId);
+  const person = usePersonName();
+  const canScreen = usePermission("master:write") && !readOnly;
+  const now = useScreenNow(partyId);
+  const last = list.items[0];
+  return (
+    <section aria-label={rt("screening.tab.state")} className="flex flex-col gap-2.5 border-b border-line-soft px-4 py-4 last:border-b-0">
       <h2 className="m-0 flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-ink-4">
         <IconShield size={12} aria-hidden="true" />
-        {t("screening.title")}
+        {rt("screening.tab.state")}
       </h2>
-      <StatusText tone={STATE_TONE[state]}>{t(`screening.states.${state}`)}</StatusText>
+      <StatusText tone={STATE_TONE[state]}>{rt(`screening.partyState.${state}`)}</StatusText>
       {last ? (
         <p className="m-0 text-[12.5px] text-ink-3">
-          {t("screening.last", { name: name(last.reviewer_id) ?? last.reviewer_name })} · <DateText value={last.screened_at} />
-          <span className="mt-0.5 block text-ink-4">{last.lists.join(", ")}</span>
-          {last.note && <span className="mt-0.5 block text-ink-3">“{last.note}”</span>}
+          {rt(`screening.trigger.${last.trigger}`)} · {person(last.screened_by) ?? rt("screening.system")} · {formatDateTime(last.screened_at)}
+          <span className="mt-0.5 block">
+            <RunCounts s={last} />
+          </span>
+          <Link href={screeningHref(last.id)} className="mt-0.5 block text-action hover:underline">
+            {rt("screening.tab.open")}
+          </Link>
         </p>
       ) : (
-        <p className="m-0 text-[12.5px] text-ink-4">{t("screening.never")}</p>
+        !list.query.isLoading && <p className="m-0 text-[12.5px] text-ink-4">{rt("screening.partyState.never")}</p>
       )}
-      {onRecord && (
-        <button type="button" onClick={onRecord} className="self-start rounded-control text-[12.5px] font-medium text-action hover:underline max-md:min-h-11">
-          {t("record.recordScreening")}
+      {canScreen && (
+        <button
+          type="button"
+          disabled={now.pending}
+          onClick={() => void now.screen(partyName)}
+          className="self-start rounded-control text-[12.5px] font-medium text-action hover:underline disabled:opacity-60 max-md:min-h-11"
+        >
+          {rt("screening.actions.screenNow")}
         </button>
       )}
     </section>
   );
 }
 
-export function ScreeningDialog({ open, partyId, country, onClose }: { open: boolean; partyId: string; country: string; onClose: () => void }) {
-  const t = usePartiesT();
-  const toast = useToast();
-  const record = useRecordScreening(partyId);
-  const options = useMemo(() => [...SCREENING_LISTS].map((l) => ({ value: l, label: l })), []);
-  const fields = useMemo<FieldSpec[]>(
-    () => [
-      {
-        name: "lists",
-        label: t("screening.fields.lists"),
-        type: "custom",
-        required: true,
-        span: 2,
-        help: t("screening.fields.listsHelp", { country }),
-        render: (p) => <MultiSelect id={p.id} value={p.value ? p.value.split("|") : []} options={options} invalid={p.invalid} disabled={p.disabled} onChange={(v) => p.onChange(v.join("|"))} />,
-      },
-      { name: "screened_at", label: t("screening.fields.date"), type: "date", required: true },
-      { name: "result", label: t("screening.fields.result"), type: "select", required: true, options: RESULTS.map((r) => ({ value: r, label: t(`screening.results.${r}`) })) },
-      { name: "note", label: t("screening.fields.note"), type: "textarea", span: 2, maxLength: 1000, help: t("screening.fields.noteHelp") },
-      { name: "reference", label: t("screening.fields.reference"), type: "text", span: 2, maxLength: 120 },
-    ],
-    [t, options, country],
-  );
-  const initial = useMemo<FormValues>(() => ({ lists: SCREENING_LISTS.slice(0, 4).join("|"), screened_at: today(), result: "clear" }), []);
-  const body = (v: FormValues) => ({
-    lists: String(v.lists ?? "").split("|").filter(Boolean),
-    screened_at: String(v.screened_at ?? ""),
-    result: String(v.result ?? "clear") as ScreeningResult,
-    note: orNull(v.note),
-    reference: orNull(v.reference),
-  });
+/** PTY-03 Screenings tab: the party's runs, newest first, each opening on the log. */
+export function PartyScreenings({ partyId, partyName, readOnly }: { partyId: string; partyName: string; readOnly?: boolean }) {
+  const rt = useT("risk");
+  const list = usePartyScreenings(partyId);
+  const person = usePersonName();
+  const canScreen = usePermission("master:write") && !readOnly;
+  const now = useScreenNow(partyId);
   return (
-    <FormDrawer
-      open={open}
-      onClose={onClose}
-      screen="PTY-10"
-      title={t("screening.recordTitle")}
-      description={t("screening.description")}
-      fields={fields}
-      initial={initial}
-      submitLabel={t("screening.submit")}
-      check={(v) => issuesToErrors(validateScreening(body(v)), (i) => t(`screening.issues.${i.code}`))}
-      onSubmit={async (v) => {
-        const b = body(v);
-        // Midday UTC for a past date; for today, never later than now (midday UTC is still ahead before 12:00 UTC).
-        const at = Math.min(Date.parse(`${b.screened_at}T12:00:00Z`), Date.now());
-        await record.mutateAsync({ ...b, screened_at: new Date(at).toISOString() });
-        toast(t("screening.saved", { result: t(`screening.results.${b.result}`) }), { tone: b.result === "clear" ? "ok" : "warn" });
-      }}
-    />
+    <Section
+      title={rt("screening.tab.title")}
+      count={list.items.length || null}
+      actions={
+        canScreen && (
+          <Button size="sm" variant="ghost" icon={<IconRefresh size={13} />} loading={now.pending} onClick={() => void now.screen(partyName)}>
+            {rt("screening.actions.screenNow")}
+          </Button>
+        )
+      }
+    >
+      {list.query.isLoading ? (
+        <div className="px-4 py-4 md:px-5">
+          <SkeletonText lines={3} />
+        </div>
+      ) : list.query.error ? (
+        <div className="px-4 py-4 md:px-5">
+          <ErrorPanel error={list.query.error} onRetry={() => void list.query.refetch()} />
+        </div>
+      ) : list.items.length === 0 ? (
+        <p className="m-0 px-4 py-6 text-[13px] text-ink-4 md:px-5">{rt("screening.tab.empty")}</p>
+      ) : (
+        <ul className="m-0 list-none divide-y divide-line-soft p-0" aria-label={rt("screening.tab.title")}>
+          {list.items.map((s) => (
+            <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-[13px] md:px-5">
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="flex flex-wrap items-center gap-2">
+                  <StatusText tone={screeningTone(s)}>{rt(`screening.status.${s.status}`)}</StatusText>
+                  {s.is_latest && <span className="text-[11.5px] font-medium text-ink-4">{rt("screening.tab.latest")}</span>}
+                </span>
+                <span className="text-[12.5px] text-ink-3">
+                  {rt(`screening.trigger.${s.trigger}`)} · {person(s.screened_by) ?? rt("screening.system")} · {formatDateTime(s.screened_at, { year: true })}
+                </span>
+              </span>
+              <span className="text-[12.5px]">
+                <RunCounts s={s} />
+              </span>
+              <ButtonLink size="sm" variant="ghost" href={screeningHref(s.id)}>
+                {rt("screening.tab.open")}
+              </ButtonLink>
+            </li>
+          ))}
+        </ul>
+      )}
+      {list.hasMore && (
+        <div className="border-t border-line-soft px-4 py-2 md:px-5">
+          <Button size="sm" variant="ghost" loading={list.isLoadingMore} onClick={() => void list.loadMore()}>
+            {rt("screening.tab.more")}
+          </Button>
+        </div>
+      )}
+    </Section>
   );
 }

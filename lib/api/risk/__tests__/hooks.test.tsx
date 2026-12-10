@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { ApiError, setApiMode } from "@/lib/api/core";
 import { keysForEvent } from "@/lib/api/stream";
 import { PARTIES } from "../mock/world";
-import { resetRiskMock, riskEventKeys, riskKeys, setRiskMockActor, useDecideMatch, useDeclaration, usePolicies, useRunScreening, useScreening, useScreenings, useTransitionDeclaration } from "../index";
+import { resetRiskMock, riskEventKeys, riskKeys, setRiskMockActor, useDecideMatch, usePartyScreenings, useDeclaration, usePolicies, useRunScreening, useScreening, useScreenings, useTransitionDeclaration } from "../index";
 import { declarationsSeed, policiesSeed } from "../mock/fixtures";
 import type { InsuranceDeclaration, ScreeningDetail } from "../types";
 
@@ -28,7 +28,7 @@ afterEach(() => {
 describe("risk hooks", () => {
   it("deciding a match updates the open screening and the log's counts", async () => {
     const { wrapper } = setup();
-    const { result } = renderHook(() => useScreenings({ has_pending: true, party_id: PARTIES.noor.id }), { wrapper });
+    const { result } = renderHook(() => useScreenings({ unresolved: true, party_id: PARTIES.noor.id }), { wrapper });
     await waitFor(() => expect(result.current.items).toHaveLength(1));
     const sid = result.current.items[0].id;
     const view = renderHook(() => ({ s: useScreening(sid), decide: useDecideMatch(sid) }), { wrapper });
@@ -44,7 +44,7 @@ describe("risk hooks", () => {
   it("a refused decision rolls back", async () => {
     setRiskMockActor("demo_ops");
     const { wrapper, client } = setup();
-    const list = renderHook(() => useScreenings({ has_pending: true, party_id: PARTIES.baltic.id }), { wrapper });
+    const list = renderHook(() => useScreenings({ unresolved: true, party_id: PARTIES.baltic.id }), { wrapper });
     await waitFor(() => expect(list.result.current.items).toHaveLength(1));
     const sid = list.result.current.items[0].id;
     const view = renderHook(() => ({ s: useScreening(sid), decide: useDecideMatch(sid) }), { wrapper });
@@ -58,14 +58,17 @@ describe("risk hooks", () => {
     expect(client.getQueryData<ScreeningDetail>(riskKeys.screening(sid))?.matches[0].status).toBe("pending");
   });
 
-  it("screen now caches the result; declarations move optimistically", async () => {
+  it("AC4: screen now caches the result and the party's tab lists it first; declarations move optimistically", async () => {
     const { wrapper, client } = setup();
+    const tab = renderHook(() => usePartyScreenings(PARTIES.caspian.id), { wrapper });
+    await waitFor(() => expect(tab.result.current.items.length).toBeGreaterThan(0));
     const run = renderHook(() => useRunScreening(), { wrapper });
     let id = "";
     await act(async () => {
       id = (await run.result.current.mutateAsync({ partyId: PARTIES.caspian.id })).id;
     });
     expect(client.getQueryData<ScreeningDetail>(riskKeys.screening(id))?.party_id).toBe(PARTIES.caspian.id);
+    await waitFor(() => expect(tab.result.current.items[0]?.id).toBe(id));
 
     const draft = declarationsSeed(policiesSeed()).find((d) => d.status === "draft")!;
     const d = renderHook(() => ({ d: useDeclaration(draft.id), move: useTransitionDeclaration(draft.id), p: usePolicies() }), { wrapper });
