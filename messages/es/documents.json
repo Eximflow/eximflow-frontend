@@ -1035,6 +1035,7 @@
     "source": "Plantilla",
     "sourceHint": "'{{ value }}', '{% for %}', '{% if %}'",
     "valid": "Se genera correctamente con el embarque de ejemplo.",
+    "checkedByPreview": "Esta plantilla usa funciones que el editor no puede comprobar aquí. La vista previa de abajo muestra el resultado.",
     "mustPrint": "Los documentos de este tipo deben imprimir {fields} para que coincidan con los demás.",
     "errorAtLine": "Línea {line}: {message}",
     "save": "Guardar plantilla",

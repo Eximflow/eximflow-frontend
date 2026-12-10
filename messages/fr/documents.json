@@ -1035,6 +1035,7 @@
     "source": "Modèle",
     "sourceHint": "'{{ value }}', '{% for %}', '{% if %}'",
     "valid": "S’affiche correctement sur l’expédition d’exemple.",
+    "checkedByPreview": "Ce modèle utilise des fonctions que l’éditeur ne peut pas vérifier ici. L’aperçu ci-dessous montre le résultat.",
     "mustPrint": "Les documents de ce type doivent imprimer {fields}, pour concorder avec les autres.",
     "errorAtLine": "Ligne {line} : {message}",
     "save": "Enregistrer le modèle",

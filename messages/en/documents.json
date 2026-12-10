@@ -1035,6 +1035,7 @@
     "source": "Template",
     "sourceHint": "'{{ value }}', '{% for %}', '{% if %}'",
     "valid": "Renders on the sample shipment.",
+    "checkedByPreview": "This template uses features the editor can’t check here. The preview below shows the result.",
     "mustPrint": "Documents of this type must print {fields}, so they agree with the others.",
     "errorAtLine": "Line {line}: {message}",
     "save": "Save template",
