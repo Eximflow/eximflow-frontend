@@ -95,10 +95,11 @@ export function registerPurserMocks(): void {
   if (registered) return;
   registered = true;
 
+  // Reading and tidying the list works with Purser off (backend: only create and ask carry `require_ai`).
   defineMockOp("list_conversations", ({ query }) => {
     requirePermission("tenant:read");
-    requireAi("purser");
-    return mockResponse(mockPage([...conversations].sort(byRecent).map(summary), { cursor: query?.cursor, limit: query?.limit ?? undefined }));
+    const shown = conversations.filter((c) => query?.include_archived || c.status !== "archived");
+    return mockResponse(mockPage([...shown].sort(byRecent).map(summary), { cursor: query?.cursor, limit: query?.limit ?? undefined }));
   });
 
   defineMockOp("create_conversation", ({ body }) => {
@@ -121,16 +122,25 @@ export function registerPurserMocks(): void {
 
   defineMockOp("get_conversation", ({ path }) => {
     requirePermission("tenant:read");
-    requireAi("purser");
     return mockResponse(find(path!.conversation_id));
   });
 
   defineMockOp("list_messages", ({ path, query }) => {
     requirePermission("tenant:read");
-    requireAi("purser");
     const c = find(path!.conversation_id);
     return mockResponse(mockPage([...c.messages].sort((a, b) => a.seq - b.seq), { cursor: query?.cursor, limit: query?.limit ?? undefined }));
   });
+
+  // Idempotent like the backend: already there returns the conversation unchanged.
+  const setStatus = (id: string, status: "active" | "archived") => {
+    requirePermission("tenant:read");
+    const c = find(id);
+    const next = c.status === status ? c : { ...c, status };
+    save(next);
+    return mockResponse(summary(next));
+  };
+  defineMockOp("archive_conversation", ({ path }) => setStatus(path!.conversation_id, "archived"));
+  defineMockOp("restore_conversation", ({ path }) => setStatus(path!.conversation_id, "active"));
 
   defineMockOp("ask", async ({ path, body }) => {
     requirePermission("tenant:read");
@@ -140,7 +150,7 @@ export function registerPurserMocks(): void {
     if (problem === "empty") throw validationError({ content: "Ask a question." });
     if (problem === "tooLong" || content.length > 4000) throw validationError({ content: "Keep questions under 4,000 characters." });
     let c = find(path!.conversation_id);
-    if (c.status === "archived") throw conflict("conversation_archived", "This conversation is archived. Start a new one to ask again.");
+    if (c.status === "archived") throw conflict("conversation_archived", "This conversation is archived. Restore it to keep asking.");
     const allowlist = activeAllowlist(c.skill_id);
     const actor = mockActor();
     const now = new Date().toISOString();
@@ -190,24 +200,3 @@ export function registerPurserMocks(): void {
     return mockResponse(answer, 0);
   });
 }
-
-/* ---------------------------------------------------------------- not in the contract */
-
-/** MOCK: archive and restore a conversation (ConversationStatus has `archived`, but no endpoint sets it). */
-export const conversationArchiveMock = {
-  async archive(id: string): Promise<ConversationRead> {
-    requireAi("purser");
-    const c = find(id);
-    if (c.status === "archived") throw conflict("already_archived", "This conversation is already archived.");
-    const next = { ...c, status: "archived" as const };
-    save(next);
-    return mockResponse(summary(next));
-  },
-  async restore(id: string): Promise<ConversationRead> {
-    requireAi("purser");
-    const c = find(id);
-    const next = { ...c, status: "active" as const };
-    save(next);
-    return mockResponse(summary(next));
-  },
-};

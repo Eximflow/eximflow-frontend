@@ -9,11 +9,14 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { formatDate, formatRelative } from "@/lib/format";
 import { useAiFeature } from "@/lib/api/me";
+import { isApiError } from "@/lib/api/core/errors";
+import { useShipmentKey } from "@/lib/api/shipments";
+import { useShipT } from "@/components/shipments/i18n";
 import { usePermission } from "@/lib/permissions";
 import { FocusBar } from "@/components/shell/focus-shell";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { ErrorPanel, StatusText, usePhone } from "@/components/patterns";
-import { Button, Segmented } from "@/components/ui";
+import { Button, EmptyState, Segmented } from "@/components/ui";
 import { IconCheckCircle, IconRefresh, IconSpark } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import { useAiCheckShipment, useConsistency, useDiscrepancies, useRecordBrief, useRunShipmentCheck, type ConsistencyCell, type ConsistencyColumn, type ConsistencyRead, type ConsistencyRow } from "@/lib/api/documents";
@@ -42,10 +45,13 @@ const isProblem = (r: ConsistencyRow) => r.status !== "ok" || hasMissing(r);
 
 export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
   const t = useDocT();
-  const brief = useRecordBrief("shipment", shipmentId);
-  const id = brief.data?.id ?? (brief.isFetched ? shipmentId : null);
-  const matrix = useConsistency(id);
+  // The route key is a reference (EXP-0409) or an id; the same lookup the shipment record route uses turns it into the id.
+  const key = useShipmentKey(shipmentId);
+  const matrix = useConsistency(key.id);
+  const id = matrix.data?.shipment_id ?? key.id;
+  const brief = useRecordBrief("shipment", matrix.data?.shipment_id ?? key.id);
   useBreadcrumb(brief.data ? t("consistency.crumb", { ref: brief.data.ref }) : null);
+  if (key.notFound || (matrix.error && isApiError(matrix.error, "not_found"))) return <ShipmentNotFound />;
 
   return (
     <div data-screen="DOC-09" className="flex min-h-dvh flex-col">
@@ -53,6 +59,10 @@ export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
       {matrix.error ? (
         <div className="mx-auto w-full max-w-xl p-6">
           <ErrorPanel error={matrix.error} onRetry={() => matrix.refetch()} />
+        </div>
+      ) : key.error ? (
+        <div className="mx-auto w-full max-w-xl p-6">
+          <ErrorPanel error={key.error} />
         </div>
       ) : !matrix.data || !id ? (
         <div className="flex flex-col gap-3 p-4" aria-busy="true">
@@ -62,6 +72,19 @@ export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
       ) : (
         <Matrix shipmentId={id} m={matrix.data} />
       )}
+    </div>
+  );
+}
+
+/** The same in-page not-found the shipment record route shows. */
+function ShipmentNotFound() {
+  const t = useShipT();
+  return (
+    <div className="px-4 py-10 md:px-6">
+      <EmptyState drawing="ship" title={t("record.notFound.title")} action={<Link href="/shipments" className="press inline-flex h-9 items-center rounded-control bg-ink px-4 text-[13px] font-medium text-on-ink hover:bg-ink-2 hover:text-on-ink touch:h-11">{t("record.notFound.action")}</Link>}>
+        {t("record.notFound.body")}
+      </EmptyState>
+      <h1 className="sr-only">{t("record.notFound.title")}</h1>
     </div>
   );
 }

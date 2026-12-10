@@ -222,8 +222,8 @@ interface TplSpec {
 /** Meridian's English invoice, made in the designer: the standard blocks plus the route and a registered-office footer. */
 function meridianInvoiceLayout(): Layout {
   let l = defaultLayout("CI", "en");
-  const refs = l.blocks.findIndex((b) => b.kind === "references");
-  l = addBlock(l, "route", refs + 1, "CI").layout;
+  // The default invoice layout already carries the route (the ports are agreed values).
+  if (!l.blocks.some((b) => b.kind === "route")) l = addBlock(l, "route", l.blocks.findIndex((b) => b.kind === "references") + 1, "CI").layout;
   const r = addBlock(l, "footer", l.blocks.length, "CI");
   l = updateBlock(r.layout, r.id, { text: "Meridian Exports Private Limited · Registered office: Lotus Corporate Park, Goregaon (E), Mumbai 400063\nThis invoice is issued electronically and is valid without a signature when sent through EximFlow." });
   return l;
@@ -405,6 +405,9 @@ export interface Seed {
   waitingMessages: Map<string, string>;
 }
 
+/** The backend returns all four wording slots, null for the ones that aren't set. */
+export const fullWording = (w: Partial<Record<"declaration" | "payment_note" | "marks_note" | "footer", string | null>> = {}): TemplateVariant["wording"] => ({ declaration: w.declaration ?? null, payment_note: w.payment_note ?? null, marks_note: w.marks_note ?? null, footer: w.footer ?? null });
+
 export function buildSeed(now = Date.now()): Seed {
   const docs: DocumentRead[] = [];
   const gens: GenRow[] = [];
@@ -558,7 +561,7 @@ export function buildSeed(now = Date.now()): Seed {
   }
 
   /* buyer variants (TPL-03) */
-  const variant = (key: string, type: ComposeDocType, party: keyof typeof PARTIES, locale: string, options: Partial<TemplateVariant["options"]>, wording: TemplateVariant["wording"], notes: string | null, tpl: string | null): TemplateVariant => ({
+  const variant = (key: string, type: ComposeDocType, party: keyof typeof PARTIES, locale: string, options: Partial<TemplateVariant["options"]>, wording: Partial<Record<"declaration" | "payment_note" | "marks_note" | "footer", string>>, notes: string | null, tpl: string | null): TemplateVariant => ({
     id: uid(`variant:${key}`),
     document_type_code: type,
     party_id: partyId(PARTIES[party].key),
@@ -567,7 +570,7 @@ export function buildSeed(now = Date.now()): Seed {
     locale,
     template_id: tpl ? templateId(tpl) : null,
     options: { show_hs_codes: true, show_net_weight: true, show_origin_per_line: false, show_unit_prices: type !== "PL", show_buyer_po: true, amount_in_words: type === "CI", ...options },
-    wording,
+    wording: fullWording(wording),
     notes,
     version: 1,
     created_at: iso(now, -90),

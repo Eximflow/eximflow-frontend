@@ -698,7 +698,13 @@
     "notCompared": "Pas encore comparé. L’IA observe jusqu’au {when}.",
     "score": "Score",
     "scoreSame": "Identique",
-    "scoreDifferent": "Différent"
+    "scoreDifferent": "Différent",
+    "reviewNote": "Note de revue",
+    "reviewNoteHint": "Pourquoi le résultat est ainsi, par exemple la personne avait raison.",
+    "reviewNoteRequired": "Écrivez une courte note.",
+    "reviewSave": "Enregistrer la revue",
+    "reviewCancel": "Annuler",
+    "reviewedOnly": "Revues uniquement"
   },
   "autonomy": {
     "title": "Autonomie",
@@ -715,7 +721,8 @@
       "lower_bound": "Borne inférieure {value} (requis : {need})",
       "critical": "{value, plural, =0 {Aucune erreur critique} one {# erreur critique} other {# erreurs critiques}}",
       "golden": "Jeu de référence {value} (requis : {need})",
-      "none": "Ne peut pas s’exécuter seul : aucun seuil défini"
+      "none": "Ne peut pas s’exécuter seul : aucun seuil défini",
+      "alwaysAsks": "Demande toujours : cette action ne peut pas s'exécuter seule"
     },
     "refusals": {
       "never_automatic": "Cette action nécessite toujours la validation d’une personne.",
@@ -747,7 +754,7 @@
       "hint": "Des limites de sécurité au-dessus de chaque niveau.",
       "cap": "Actions automatiques par jour",
       "capHint": "Sur l’ensemble de l’espace de travail. Au-delà, tout attend une personne jusqu’au lendemain.",
-      "capError": "Un nombre entier de 0 à 500.",
+      "capError": "Un nombre entier de 1 à 1 000.",
       "budget": "Budget mensuel par plan de poste",
       "budgetHint": "Au-delà, un plan continue dans son ordre par défaut sans modèle.",
       "hold": "Suspendre les actions automatiques lors d’une journée inhabituelle",
@@ -761,12 +768,25 @@
       },
       "save": "Enregistrer les limites",
       "saved": "Limites enregistrées.",
-      "conflict": "Quelqu’un a modifié ces limites après leur ouverture. Les dernières valeurs sont affichées ; refaites votre modification."
+      "conflict": "Quelqu'un a modifié ces limites après votre ouverture. Rechargez pour voir les dernières valeurs, puis refaites votre modification.",
+      "budgetError": "Un montant de 0,50 à 100,00.",
+      "reload": "Recharger"
     },
     "demotedReasons": {
       "critical_error": "Abaissé après une erreur signalée",
       "scan_blocked": "Le contrôle de sécurité a bloqué un message",
       "gate_reset": "Réinitialisé au démarrage des contrôles de sécurité"
+    },
+    "missing": {
+      "samples": "{count, plural, one {Il manque # échantillon} other {Il manque # échantillons}}",
+      "lower_bound": "Borne inférieure de précision {actual} % < {need} %",
+      "critical_errors": "{count, plural, one {# erreur critique parmi les derniers éléments} other {# erreurs critiques parmi les derniers éléments}}",
+      "golden_not_run": "Jeu de référence pas encore exécuté (il faut {need} %)",
+      "golden": "Jeu de référence {actual} % < {need} %",
+      "max_auto_per_day": "La limite quotidienne {actual} dépasse les {need} autorisés",
+      "no_gate": "Cette action n'a pas de seuil",
+      "level_after_ask_if_unsure": "Ce niveau ne peut être défini qu'après avoir gagné « Demander en cas de doute »",
+      "level_above": "Ce niveau est supérieur à ce que le seuil permet"
     }
   },
   "memory": {

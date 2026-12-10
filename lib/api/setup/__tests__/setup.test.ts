@@ -18,8 +18,6 @@ const OWNED_ELSEWHERE: readonly OperationId[] = [
   "report_tally_job",
 ];
 
-const ROLES = "kushalninjatech/eximflow-frontend#18";
-const LOCATIONS = "kushalninjatech/eximflow-frontend#17";
 const SECURITY = "kushalninjatech/eximflow-frontend#24";
 const DRIVES = "kushalninjatech/eximflow-frontend#151";
 const RESIDENCY = "kushalninjatech/eximflow-frontend#36";
@@ -31,38 +29,9 @@ const UNTRACKED = "UNTRACKED";
  * strict xfail: the test fails when one of these gets a mock, so the ticket that adds it removes its entries.
  */
 const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
-  // SET-07 custom roles and the permission catalogue they pick from
-  get_custom_role: ROLES,
-  create_custom_role: ROLES,
-  update_custom_role: ROLES,
-  archive_custom_role: ROLES,
-  get_access_catalogue: ROLES,
-  // SET-05 branches and locations
-  list_locations: LOCATIONS,
-  get_location: LOCATIONS,
-  create_location: LOCATIONS,
-  update_location: LOCATIONS,
-  delete_location: LOCATIONS,
   // SET-15 workspace sign-in policy
   get_workspace_security: SECURITY,
   update_workspace_security: SECURITY,
-  // SET-20 webhooks
-  list_webhook_subscriptions: UNTRACKED,
-  get_webhook_subscription: UNTRACKED,
-  create_webhook_subscription: UNTRACKED,
-  update_webhook_subscription: UNTRACKED,
-  archive_webhook_subscription: UNTRACKED,
-  enable_webhook_subscription: UNTRACKED,
-  disable_webhook_subscription: UNTRACKED,
-  rotate_webhook_secret: UNTRACKED,
-  test_webhook_subscription: UNTRACKED,
-  list_webhook_deliveries: UNTRACKED,
-  get_webhook_delivery: UNTRACKED,
-  redeliver_webhook: UNTRACKED,
-  list_webhook_events: UNTRACKED,
-  // SET-01 purchasing settings
-  get_purchasing_settings: UNTRACKED,
-  set_purchasing_settings: UNTRACKED,
   // TODO(sync): master entries are new backend ops without a screen or mock yet
   list_master_entries: UNTRACKED,
   create_master_entry: UNTRACKED,
@@ -76,10 +45,7 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   list_drives: DRIVES,
   update_drive: DRIVES,
   // data residency
-  get_workspace_residency: RESIDENCY,
   get_country_pack_residency: RESIDENCY,
-  // FX-01 realised FX
-  payments_realised_fx: UNTRACKED,
 };
 
 function screenTagged(): OperationId[] {

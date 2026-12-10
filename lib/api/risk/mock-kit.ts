@@ -13,13 +13,14 @@ import { ROLE_PERMISSIONS, type Role } from "@/lib/permissions-map";
 /* ---------------- the acting person ---------------- */
 
 /**
- * P1 permissions the backend adds with these modules (not in the generated `Permission` enum yet):
- * `screening:decide` (owner, finance; ADR 0235) and `claims:settle` (owner, finance).
+ * Permissions the backend adds with these modules that `lib/permissions-map.ts` (mock roles) doesn't carry yet:
+ * `screening:decide` (owner, finance; ADR 0235), `screening:authorise` (owners; ADR 0234 §5) and `claims:settle`
+ * (owner, finance).
  */
-export type RiskPermission = "screening:decide" | "claims:settle";
+export type RiskPermission = "screening:decide" | "screening:authorise" | "claims:settle";
 
 const EXTRA: Partial<Record<Role, readonly RiskPermission[]>> = {
-  owner: ["screening:decide", "claims:settle"],
+  owner: ["screening:decide", "screening:authorise", "claims:settle"],
   finance: ["screening:decide", "claims:settle"],
 };
 

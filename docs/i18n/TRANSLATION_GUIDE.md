@@ -107,33 +107,43 @@ A term the authority defines precisely (e.g. HK's "Trade Declaration", Japan's �
 
 | Term (en) | Meaning in EximFlow | zh-Hant | zh-Hans | ja | ko | th | vi | id | ms | pt-BR | tr | de |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| shipment | One movement of goods from shipper to consignee (one booking, one or more containers) | | | | | | | | | | | |
-| consignee | The party the goods are delivered to, named on the transport document | | | | | | | | | | | |
-| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | |
-| notify party | The party the carrier tells when goods arrive (often the buyer or its broker) | | | | | | | | | | | |
-| bill of lading (B/L) | The carrier's receipt and title document for sea freight; code BL stays | | | | | | | | | | | |
-| commercial invoice | The seller's invoice for customs and payment; code CI stays | | | | | | | | | | | |
-| packing list | Packages, contents, weights and dimensions; code PL stays | | | | | | | | | | | |
-| letter of credit (L/C) | A bank's undertaking to pay against complying documents; code LC stays | | | | | | | | | | | |
-| customs declaration | The export or import declaration lodged with customs (shipping bill, bill of entry, export declaration) | | | | | | | | | | | |
-| Trade Declaration (HK TDEC) | Hong Kong's import/export Trade Declaration lodged with the Trade and Industry Department; keep "TDEC" | | | | | | | | | | | |
-| proforma invoice | A quotation in invoice form sent before the sale; code PI stays | | | | | | | | | | | |
-| purchase order | The buyer's order to a supplier; code PO stays | | | | | | | | | | | |
-| sales order | The seller's confirmed order from a customer; code SO stays | | | | | | | | | | | |
-| approval | A person's decision that lets an action leave the company (send, file, pay) | | | | | | | | | | | |
-| workspace | One company's EximFlow account: its people, data and settings | | | | | | | | | | | |
-| realisation of export proceeds | Receiving the export payment into the exporter's bank within the legal period | | | | | | | | | | | |
-| drawback | Refund of duties paid on inputs used in exported goods | | | | | | | | | | | |
-| duty | Customs duty charged on imported (or exported) goods | | | | | | | | | | | |
-| VAT / GST | Value-added tax or goods and services tax; use the local tax's own name (消費税, 부가가치세, VAT/ภาษีมูลค่าเพิ่ม, PPN, SST, ICMS/IPI, KDV, Umsatzsteuer) | | | | | | | | | | | |
-| HS code | Harmonized System commodity code; "HS" and the digits stay | | | | | | | | | | | |
-| Incoterm | The ICC trade term on a sale (FOB, CIF…); codes stay | | | | | | | | | | | |
-| container | A shipping container (20′, 40′, 40′HC); container numbers stay | | | | | | | | | | | |
-| port of loading / discharge | Where goods are loaded on / unloaded from the vessel (POL / POD) | | | | | | | | | | | |
-| certificate of origin | The document proving where goods were made; code CoO stays | | | | | | | | | | | |
-| customs broker | The licensed party that lodges declarations for the trader (never "agent" in the UI) | | | | | | | | | | | |
-| freight forwarder | The party that arranges carriage for the shipper | | | | | | | | | | | |
-| buyer / supplier | The other side of a sale / of a purchase | | | | | | | | | | | |
-| party | Any company or person EximFlow records (buyer, supplier, bank, broker…) | | | | | | | | | | | |
-| task | A piece of work assigned to a person, with a due date | | | | | | | | | | | |
-| AI | The software's assistance; never "agent" (§2) | | | | | | | | | | | |
+| shipment | One movement of goods from shipper to consignee (one booking, one or more containers) | | | | | | | | | | | Sendung (unverified) |
+| consignee | The party the goods are delivered to, named on the transport document | | | | | | | | | | | Empfänger (unverified) |
+| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | Ablader (unverified) |
+| notify party | The party the carrier tells when goods arrive (often the buyer or its broker) | | | | | | | | | | | Meldeadresse (unverified) |
+| bill of lading (B/L) | The carrier's receipt and title document for sea freight; code BL stays | | | | | | | | | | | Konnossement (B/L) (unverified) |
+| commercial invoice | The seller's invoice for customs and payment; code CI stays | | | | | | | | | | | Handelsrechnung (unverified) |
+| packing list | Packages, contents, weights and dimensions; code PL stays | | | | | | | | | | | Packliste (unverified) |
+| letter of credit (L/C) | A bank's undertaking to pay against complying documents; code LC stays | | | | | | | | | | | Akkreditiv (L/C) (unverified) |
+| customs declaration | The export or import declaration lodged with customs (shipping bill, bill of entry, export declaration) | | | | | | | | | | | Zollanmeldung (Ausfuhr- oder Einfuhranmeldung) (unverified) |
+| Trade Declaration (HK TDEC) | Hong Kong's import/export Trade Declaration lodged with the Trade and Industry Department; keep "TDEC" | | | | | | | | | | | Handelserklärung (HK-TDEC) (unverified) |
+| proforma invoice | A quotation in invoice form sent before the sale; code PI stays | | | | | | | | | | | Proforma-Rechnung (unverified) |
+| purchase order | The buyer's order to a supplier; code PO stays | | | | | | | | | | | Bestellung (unverified) |
+| sales order | The seller's confirmed order from a customer; code SO stays | | | | | | | | | | | Verkaufsauftrag (unverified) |
+| approval | A person's decision that lets an action leave the company (send, file, pay) | | | | | | | | | | | Freigabe (unverified) |
+| workspace | One company's EximFlow account: its people, data and settings | | | | | | | | | | | Arbeitsbereich (unverified) |
+| realisation of export proceeds | Receiving the export payment into the exporter's bank within the legal period | | | | | | | | | | | Realisierung des Exporterlöses (unverified) |
+| drawback | Refund of duties paid on inputs used in exported goods | | | | | | | | | | | Zollrückvergütung (unverified) |
+| duty | Customs duty charged on imported (or exported) goods | | | | | | | | | | | Zoll (unverified) |
+| VAT / GST | Value-added tax or goods and services tax; use the local tax's own name (消費税, 부가가치세, VAT/ภาษีมูลค่าเพิ่ม, PPN, SST, ICMS/IPI, KDV, Umsatzsteuer) | | | | | | | | | | | Umsatzsteuer (USt) (unverified) |
+| HS code | Harmonized System commodity code; "HS" and the digits stay | | | | | | | | | | | HS-Code (unverified) |
+| Incoterm | The ICC trade term on a sale (FOB, CIF…); codes stay | | | | | | | | | | | Incoterm (unverified) |
+| container | A shipping container (20′, 40′, 40′HC); container numbers stay | | | | | | | | | | | Container (unverified) |
+| port of loading / discharge | Where goods are loaded on / unloaded from the vessel (POL / POD) | | | | | | | | | | | Verladehafen / Löschhafen (POL / POD) (unverified) |
+| certificate of origin | The document proving where goods were made; code CoO stays | | | | | | | | | | | Ursprungszeugnis (unverified) |
+| customs broker | The licensed party that lodges declarations for the trader (never "agent" in the UI) | | | | | | | | | | | Zollbeauftragter (unverified) |
+| freight forwarder | The party that arranges carriage for the shipper | | | | | | | | | | | Spediteur (unverified) |
+| buyer / supplier | The other side of a sale / of a purchase | | | | | | | | | | | Käufer / Lieferant (unverified) |
+| party | Any company or person EximFlow records (buyer, supplier, bank, broker…) | | | | | | | | | | | Geschäftspartner (unverified) |
+| task | A piece of work assigned to a person, with a due date | | | | | | | | | | | Aufgabe (unverified) |
+| AI | The software's assistance; never "agent" (§2) | | | | | | | | | | | KI (unverified) |
+| lot | A quantity of stock received or made together, with its own number; batch is the producer's own term | | | | | | | | | | | Los (unverified) |
+| quality control (QC) | The inspection that releases or holds a lot; code QC stays | | | | | | | | | | | Qualitätskontrolle (QK) (unverified) |
+| discrepancy | A difference the bank finds between documents and the letter of credit | | | | | | | | | | | Abweichung (unverified) |
+| bill of exchange (draft) | The payment order drawn under a letter of credit or collection; code DRAFT stays | | | | | | | | | | | Wechsel (Tratte) (unverified) |
+| forward contract | A bank deal fixing a currency rate for a future date | | | | | | | | | | | Devisentermingeschäft (unverified) |
+| bank facility | A credit limit a bank sanctions against exports (packing credit, PCFC, bill discounting) | | | | | | | | | | | Bankkreditlinie (unverified) |
+| realisation certificate | The issuer's certificate that export proceeds were realised | | | | | | | | | | | Realisierungsbescheinigung (unverified) |
+| incentive claim | A claim for an export incentive programme on a shipment | | | | | | | | | | | Förderungsantrag (unverified) |
+| time bar | The last date by which a claim may be lodged or notified | | | | | | | | | | | Ausschlussfrist (unverified) |
+| export declaration (shipping bill) | The customs filing that declares goods for export; code SB stays | | | | | | | | | | | Ausfuhranmeldung (unverified) |

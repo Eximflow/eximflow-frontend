@@ -49,6 +49,7 @@ export function EditPartyDrawer({ party, open, onClose }: { party: PartyDetail; 
         screen="PTY-03"
         title={t("edit.title", { name: partyName(party) })}
         size="md"
+        dialogOpen={write.conflictOpen}
         fields={fields}
         initial={initial}
         submitLabel={t("edit.submit")}

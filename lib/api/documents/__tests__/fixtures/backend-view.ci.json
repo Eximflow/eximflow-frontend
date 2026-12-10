@@ -1,0 +1,267 @@
+{
+ "doc": {
+  "type": "CI",
+  "number": "CI-SAMPLE-0001",
+  "date": "2026-12-01",
+  "lang": "en",
+  "dir": "ltr",
+  "font_faces": [],
+  "statements": [],
+  "tax": null,
+  "export_control": null
+ },
+ "letterhead": {
+  "lines": [
+   "Plot 12, GIDC Estate, Vapi 396195, India",
+   "exports@example.test"
+  ],
+  "logo": null,
+  "image": null
+ },
+ "bank": null,
+ "signatory": {
+  "name": "Asha Verma",
+  "designation": "Director",
+  "signature": null
+ },
+ "seller": {
+  "name": "Synthetic Exports & Co. Pvt Ltd",
+  "address": [
+   "Plot 12, GIDC Estate",
+   "396195 Vapi",
+   "INDIA"
+  ],
+  "block": [
+   "Synthetic Exports & Co. Pvt Ltd",
+   "Plot 12, GIDC Estate",
+   "396195 Vapi",
+   "INDIA"
+  ],
+  "country": "IN",
+  "country_name": "India",
+  "tax_ids": [
+   {
+    "type": "REG",
+    "value": "SYN-000-111"
+   }
+  ]
+ },
+ "buyer": {
+  "name": "Rhein <Synthetic> Chemie GmbH",
+  "address": [
+   "Industriestraße 7",
+   "Halle 3",
+   "20457 Hamburg",
+   "GERMANY"
+  ],
+  "block": [
+   "Rhein <Synthetic> Chemie GmbH",
+   "Industriestraße 7",
+   "Halle 3",
+   "20457 Hamburg",
+   "GERMANY"
+  ],
+  "country": "DE",
+  "country_name": "Germany",
+  "tax_ids": []
+ },
+ "consignee": {
+  "lines": [
+   "TO THE ORDER OF SYNTHETIC BANK AG",
+   "HAMBURG"
+  ],
+  "text": "TO THE ORDER OF SYNTHETIC BANK AG\nHAMBURG"
+ },
+ "notify": {
+  "lines": [
+   "Rhein <Synthetic> Chemie GmbH",
+   "Industriestraße 7",
+   "Halle 3",
+   "20457 Hamburg",
+   "GERMANY"
+  ],
+  "text": "Rhein <Synthetic> Chemie GmbH\nIndustriestraße 7\nHalle 3\n20457 Hamburg\nGERMANY"
+ },
+ "refs": {
+  "shipment": "EXP-0001",
+  "sales_order": "SO/26-27/0001",
+  "pi_number": "PI/26-27/001",
+  "pi_date": "2026-11-02",
+  "customer_po": "PO-778",
+  "customer_po_date": "2026-10-30",
+  "quotation": "",
+  "revision": "",
+  "valid_until": "",
+  "purchase_order": "",
+  "cargo_ready_date": "",
+  "invoice_number": "",
+  "invoice_date": ""
+ },
+ "terms": {
+  "incoterm": "CIF",
+  "incoterm_place": "Hamburg",
+  "payment_terms": "LC at sight",
+  "payment_method": "lc_sight",
+  "currency": "USD",
+  "latest_ship_date": "",
+  "partial_shipment": "",
+  "transhipment": ""
+ },
+ "transport": {
+  "mode": "sea",
+  "pol": "INNSA",
+  "pod": "DEHAM",
+  "pol_name": "Nhava Sheva",
+  "pod_name": "Hamburg",
+  "place_of_receipt": "",
+  "place_of_delivery": "",
+  "origin_country": "India",
+  "destination_country": "Germany",
+  "vessel": "SYNTHETIC STAR",
+  "voyage": "026W",
+  "booking_number": "BKG-SYN-1",
+  "etd": "2026-12-10",
+  "eta": "2027-01-05",
+  "si_cutoff": "2026-12-07 12:00 UTC",
+  "vgm_cutoff": "2026-12-08 12:00 UTC",
+  "doc_cutoff": "",
+  "carrier": null,
+  "forwarder": {
+   "name": "BlueWave Synthetic Logistics",
+   "address": [],
+   "block": [
+    "BlueWave Synthetic Logistics"
+   ],
+   "country": "IN",
+   "country_name": "India",
+   "tax_ids": []
+  }
+ },
+ "goods": {
+  "description": "ACETONE AND TOLUENE AS PER PROFORMA INVOICE PI/26-27/001 CIF HAMBURG"
+ },
+ "lines": [
+  {
+   "no": 1,
+   "sku": "",
+   "description": "Acetone 99.5% min, 160 kg drums",
+   "hs_code": "291411",
+   "quantity": "16000",
+   "unit": "KGM",
+   "packages": "100",
+   "package_type": "DR",
+   "net_weight": "16000",
+   "gross_weight": "17250.5",
+   "weight_unit": "KGM",
+   "volume": "",
+   "volume_unit": "",
+   "unit_price": "1.25",
+   "amount": "20,000.00",
+   "origin": "India",
+   "marks": "RSC/HAM/1-100",
+   "dg": {
+    "un_number": "1090",
+    "proper_shipping_name": "ACETONE",
+    "imdg_class": "3",
+    "packing_group": "II",
+    "subsidiary_risks": [],
+    "marine_pollutant": false,
+    "flash_point_c": "-20",
+    "ems": "F-E, S-D"
+   }
+  },
+  {
+   "no": 2,
+   "sku": "",
+   "description": "Toluene, ISO tank",
+   "hs_code": "290230",
+   "quantity": "2.5",
+   "unit": "TNE",
+   "packages": "1",
+   "package_type": "TK",
+   "net_weight": "2.5",
+   "gross_weight": "2.62",
+   "weight_unit": "TNE",
+   "volume": "",
+   "volume_unit": "",
+   "unit_price": "980.00",
+   "amount": "2,450.00",
+   "origin": "India",
+   "marks": "",
+   "dg": null
+  }
+ ],
+ "containers": [
+  {
+   "number": "MSKU1234565",
+   "size_type": "22G1",
+   "seals": "SL-001, SL-002",
+   "tare_weight": "2200",
+   "cargo_weight": "17250.5",
+   "vgm_weight": "19450.5",
+   "weight_unit": "KGM",
+   "vgm_method": "method_2",
+   "packages": "100",
+   "net_weight": "16000",
+   "gross_weight": "17250.5",
+   "content_weight_unit": "KGM"
+  }
+ ],
+ "totals": {
+  "subtotal": "",
+  "discount": "",
+  "freight": "",
+  "insurance": "",
+  "advance": "",
+  "amount": "22,450.00",
+  "advance_received": "",
+  "amount_due": "",
+  "amount_drawn": "22,450.00",
+  "net_weight_kg": "18500",
+  "gross_weight_kg": "19870.5",
+  "packages": "101",
+  "container_count": "1",
+  "volume_m3": ""
+ },
+ "packages": [],
+ "packing": null,
+ "vgm": null,
+ "declarations": [
+  {
+   "code": "global.ci.true_and_correct",
+   "text": "We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct."
+  }
+ ],
+ "certificate": null,
+ "advice": null,
+ "analysis": null,
+ "load_plan": null,
+ "bill": null,
+ "enclosures": [],
+ "lc_terms": null,
+ "lc": {
+  "number": "SYNLC0001",
+  "issue_date": "2026-11-05",
+  "issuing_bank": "SYNTHETIC BANK AG, HAMBURG",
+  "applicant": "RHEIN SYNTHETIC CHEMIE GMBH",
+  "beneficiary": "",
+  "amount": "23,000.00",
+  "currency": "USD",
+  "expiry_date": "2027-01-21",
+  "expiry_place": "HAMBURG",
+  "latest_shipment_date": "2026-12-31",
+  "goods_description": "ACETONE AND TOLUENE AS PER PROFORMA INVOICE PI/26-27/001 CIF HAMBURG",
+  "presentation_days": "21",
+  "required_documents": [
+   "CI",
+   "PL",
+   "BL",
+   "COO",
+   "INS"
+  ]
+ },
+ "si": null,
+ "dg_declaration": null,
+ "labels": null,
+ "origin_certificate": null
+}

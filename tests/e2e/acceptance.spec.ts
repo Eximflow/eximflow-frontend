@@ -185,6 +185,8 @@ test.describe("acceptance: one export from sign-in to reports, AI off", () => {
     const send = page.getByRole("dialog", { name: /Send quotation QT-26-/ });
     await expect(send).toBeVisible();
     await send.getByRole("button", { name: "Approve & send" }).click();
+    // The buyer's contact has never been written to: confirm the first message.
+    await page.getByRole("button", { name: "Send anyway" }).click();
     await expect(page.getByText(/Sending QT-26-\d+ to/).first()).toBeVisible();
     await expect(page.getByText("Sent").first()).toBeVisible();
 

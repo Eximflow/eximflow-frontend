@@ -26,6 +26,7 @@ function backend(start: Partial<Policy> = {}, opts: { readStatus?: number; put40
       calls.push({ url: path, method, body: init.body ? JSON.parse(String(init.body)) : undefined, headers: new Headers(init.headers) });
       if (path === "/me") return json(me);
       if (path === "/workspace") return json(tenantFixture());
+      if (path === "/workspace/residency") return json({ home_cell: "in-west-1", entities: [] });
       if (path === "/workspace/security" && method === "GET") return opts.readStatus ? json({ title: "Forbidden", status: opts.readStatus, detail: "You can't see this.", details: { code: "permission_denied" } }, opts.readStatus) : json(policy);
       if (path === "/workspace/security" && method === "PUT") {
         if (opts.put409) return json({ title: "Conflict", status: 409, detail: "Enable it for yourself first.", details: { code: "two_factor_enable_first" } }, 409);

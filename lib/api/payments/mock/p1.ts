@@ -4,7 +4,8 @@
  * (INC-03), licences (LIC-01…03) and the compliance calendar (CMP-01). Same rules as the contract resources:
  * versions (412), state checks (409), input checks (422), role checks (403), live events.
  */
-import { dayFromNow, mockPage } from "@/lib/api/core/mock";
+import { dayFromNow, mockError, mockPage } from "@/lib/api/core/mock";
+import type { ApiError } from "@/lib/api/core/errors";
 import * as D from "../decimal";
 import { addDays, compareDates } from "../dates";
 import { conflict, notFound, unprocessable } from "../adapter";
@@ -40,7 +41,7 @@ import type {
 } from "../types";
 import type { RealisationRequest, RealisationRequestCreate, RealisationRequestUpdate } from "@/lib/api/proceeds/api";
 import { REQUEST_KIND_LABELS, REQUEST_STATUS_LABELS, realisationRequestProblem, requestTransitionProblem } from "@/lib/api/proceeds/logic";
-import type { ComplianceItem, ComplianceQuery, Licence, LicenceCreate, LicenceLinkCreate, Scrip, ScripCreate, ScripTransfer, ScripUtilise } from "@/lib/api/incentives/api";
+import type { ComplianceItem, ComplianceQuery, Licence, LicenceCreate, LicenceLinkCreate, Scrip, ScripCreate, ScripTransfer, ScripUpdate, ScripUtilise } from "@/lib/api/incentives/api";
 import {
   COMPLIANCE_KIND_LABELS,
   LICENCE_SCHEME_LABELS,
@@ -528,13 +529,39 @@ export function updateRequest(id: string, body: RealisationRequestUpdate, ifMatc
 
 // ---------------------------------------------------------------- INC-03 scrips
 
+/** A movement as the API returns it (the mock fills the fields the screens don't use). */
+function scripMovement(id: string, kind: "utilise" | "transfer", amount: string, on: string, extra: { reference?: string | null; counterparty?: string | null; price?: string | null; discount?: string | null }, at_ = now()): Scrip["movements"][number] {
+  return {
+    id,
+    kind,
+    kind_label: kind === "utilise" ? "Used against a bill of entry" : "Transferred",
+    amount,
+    on,
+    reference: extra.reference ?? null,
+    customs_declaration_id: null,
+    counterparty: extra.counterparty ?? null,
+    price: extra.price ?? null,
+    discount: extra.discount ?? null,
+    created_at: at_,
+    created_by: null,
+    reversed_at: null,
+    reversal_reason: null,
+  };
+}
+
 function scripRead(x: Scrip): Scrip {
   const r = structuredClone(x);
+  r.transfer_discount = D.roundMoney(r.movements.filter((m) => m.kind === "transfer" && !m.reversed_at).reduce((sum, m) => D.add(sum, m.discount ?? "0"), "0"), r.currency);
   r.balance_amount = D.roundMoney(scripBalance(r), r.currency);
   r.status = scripStatus(r, today());
   r.status_label = SCRIP_STATUS_LABELS[r.status];
   if (amountsVisible()) return r;
-  return { ...r, amounts_visible: false, face_value: "0", utilised_amount: "0", transferred_amount: "0", balance_amount: "0", movements: r.movements.map((m) => ({ ...m, amount: "0", price: null })) };
+  return { ...r, amounts_visible: false, face_value: "0", utilised_amount: "0", transferred_amount: "0", balance_amount: "0", transfer_discount: "0", credited_total: null, movements: r.movements.map((m) => ({ ...m, amount: "0", price: null, discount: null })) };
+}
+
+/** The backend's scrip error codes (`details.code`) that have no shared money copy. */
+function scripError(status: 409 | 422, code: string, detail: string): ApiError {
+  return mockError(status, detail, { code }, status === 409 ? "Conflict" : "Unprocessable");
 }
 
 function findScrip(id: string): Scrip {
@@ -543,17 +570,37 @@ function findScrip(id: string): Scrip {
   return x;
 }
 
-export function listScrips(): { items: Scrip[]; next_cursor: string | null } {
+export function listScrips(q: { status?: string[] | null; programme_code?: string | null; expiring_before?: string | null; cursor?: string | null; limit?: number | null } = {}): { items: Scrip[]; next_cursor: string | null } {
   requireRead();
-  return mockPage(s().scrips.map(scripRead).sort((a, b) => compareDates(a.expires_on, b.expires_on)), { limit: 200 });
+  const rows = s()
+    .scrips.map(scripRead)
+    .filter((x) => (!q.status?.length || q.status.includes(x.status)) && (!q.programme_code || x.programme_code === q.programme_code) && (!q.expiring_before || compareDates(x.expires_on, q.expiring_before) <= 0));
+  return mockPage(rows.sort((a, b) => compareDates(a.expires_on, b.expires_on)), { cursor: q.cursor, limit: q.limit ?? 50 });
+}
+
+/** The pack gives a scrip its validity when the caller leaves the expiry out (mock: 12 months from issue). */
+function scripExpiry(issued: string): string {
+  const d = new Date(`${issued}T00:00:00Z`);
+  d.setUTCFullYear(d.getUTCFullYear() + 1);
+  return d.toISOString().slice(0, 10);
 }
 
 export function createScrip(body: ScripCreate): Scrip {
   requireWrite();
   const prog = programmeFor(WORKSPACE.pack, body.programme_code);
   if (!prog) throw unprocessable("programme_unknown", { programme: body.programme_code }, "programme_code");
+  if (!prog.scrip) throw scripError(422, "programme_has_no_scrips", `${prog.name} doesn't pay in scrips.`);
   if (!D.isPositiveAmount(body.face_value)) throw unprocessable("amount_not_positive", undefined, "face_value");
   if (!D.fitsMinorUnit(body.face_value, body.currency)) throw unprocessable("amount_precision", { currency: body.currency }, "face_value");
+  const credited: string[] = [];
+  for (const cid of body.incentive_ids ?? []) {
+    const c = incentiveRecs().find((y) => y.id === cid);
+    if (!c) throw unprocessable("incentive_not_found");
+    if (c.programme_code !== prog.code) throw scripError(422, "incentive_programme_mismatch", `That claim is under ${c.programme_code}, not ${prog.code}.`);
+    if (c.status !== "received" || c.received_amount == null) throw scripError(422, "incentive_not_credited", "That claim hasn't been credited yet.");
+    if (c.currency !== body.currency) throw scripError(422, "incentive_currency_mismatch", `That claim is in ${c.currency ?? ""}, the scrip in ${body.currency}.`);
+    credited.push(c.received_amount);
+  }
   const x: Scrip = {
     id: newId(KIND.scrip),
     number: body.number,
@@ -563,13 +610,16 @@ export function createScrip(body: ScripCreate): Scrip {
     currency: body.currency,
     face_value: D.roundMoney(body.face_value, body.currency),
     issued_on: body.issued_on,
-    expires_on: body.expires_on,
+    expires_on: body.expires_on ?? scripExpiry(body.issued_on),
     utilised_amount: D.roundMoney("0", body.currency),
     transferred_amount: D.roundMoney("0", body.currency),
     balance_amount: D.roundMoney(body.face_value, body.currency),
     status: "active",
     status_label: SCRIP_STATUS_LABELS.active,
     incentive_ids: body.incentive_ids ?? [],
+    credited_total: credited.length ? D.roundMoney(D.sum(credited), body.currency) : null,
+    transfer_discount: "0",
+    notes: body.notes ?? null,
     movements: [],
     amounts_visible: true,
     version: 1,
@@ -584,17 +634,19 @@ function move(id: string, kind: "utilise" | "transfer", body: ScripUtilise | Scr
   requireWrite();
   const x = findScrip(id);
   checkVersion(x.version, ifMatch, true);
+  if (kind === "transfer" && !programmeFor(x.pack_code, x.programme_code)?.scrip) throw scripError(422, "scrip_not_transferable", `${x.programme_name} scrips can't be transferred.`);
   const p = scripProblem(x, body, today());
   if (p) raise(p);
-  x.movements.push({
-    id: newId(KIND.scrip),
-    kind,
-    amount: D.roundMoney(body.amount, x.currency),
-    on: body.on ?? today(),
-    reference: "reference" in body ? body.reference : null,
-    counterparty: "counterparty" in body ? body.counterparty : null,
-    price: "price" in body ? D.roundMoney(body.price, x.currency) : null,
-  });
+  const amount = D.roundMoney(body.amount, x.currency);
+  const price = "price" in body ? D.roundMoney(body.price, x.currency) : null;
+  x.movements.push(
+    scripMovement(newId(KIND.scrip), kind, amount, body.on ?? today(), {
+      reference: "reference" in body ? body.reference : null,
+      counterparty: "counterparty" in body ? body.counterparty : null,
+      price,
+      discount: price ? D.roundMoney(D.sub(amount, price), x.currency) : null,
+    }),
+  );
   if (kind === "utilise") x.utilised_amount = D.roundMoney(D.add(x.utilised_amount, body.amount), x.currency);
   else x.transferred_amount = D.roundMoney(D.add(x.transferred_amount, body.amount), x.currency);
   x.version += 1;
@@ -604,6 +656,33 @@ function move(id: string, kind: "utilise" | "transfer", body: ScripUtilise | Scr
 
 export const utiliseScrip = (id: string, body: ScripUtilise, ifMatch?: string | number | null) => move(id, "utilise", body, ifMatch);
 export const transferScrip = (id: string, body: ScripTransfer, ifMatch?: string | number | null) => move(id, "transfer", body, ifMatch);
+
+export function updateScrip(id: string, body: ScripUpdate, ifMatch?: string | number | null): Scrip {
+  requireWrite();
+  const x = findScrip(id);
+  checkVersion(x.version, ifMatch, true);
+  if (body.expires_on && compareDates(body.expires_on, x.issued_on) <= 0) throw scripError(422, "scrip_dates", "The expiry must be after the issue date.");
+  if (body.expires_on) x.expires_on = body.expires_on;
+  if (body.notes !== undefined) x.notes = body.notes;
+  x.version += 1;
+  return scripRead(x);
+}
+
+export function reverseScripMovement(id: string, movementId: string, reason: string, ifMatch?: string | number | null): Scrip {
+  requireWrite();
+  const x = findScrip(id);
+  checkVersion(x.version, ifMatch, true);
+  const m = x.movements.find((y) => y.id === movementId);
+  if (!m) throw notFound("scrip_not_found");
+  if (m.reversed_at) throw scripError(409, "movement_reversed", "That entry is already reversed.");
+  m.reversed_at = now();
+  m.reversal_reason = reason;
+  if (m.kind === "utilise") x.utilised_amount = D.roundMoney(D.sub(x.utilised_amount, m.amount), x.currency);
+  else x.transferred_amount = D.roundMoney(D.sub(x.transferred_amount, m.amount), x.currency);
+  x.version += 1;
+  emit("scrip.movement_reversed", "scrip", x.id);
+  return scripRead(x);
+}
 
 // ---------------------------------------------------------------- LIC-01…03 licences
 
@@ -835,9 +914,14 @@ function seedP1(): P1State {
     status_label: "",
     incentive_ids: [],
     movements: [
-      ...(D.isPositive(used) ? [{ id: uid(KIND.scrip, n * 10 + 1), kind: "utilise" as const, amount: used, on: day(issued + 30), reference: "BE 4471893", counterparty: null, price: null }] : []),
-      ...(D.isPositive(transferred) ? [{ id: uid(KIND.scrip, n * 10 + 2), kind: "transfer" as const, amount: transferred, on: day(issued + 45), reference: null, counterparty: "Coastal Polymers Pvt Ltd", price: D.roundMoney(D.percentOf(transferred, "97.5"), "INR") }] : []),
+      ...(D.isPositive(used) ? [scripMovement(uid(KIND.scrip, n * 10 + 1), "utilise", used, day(issued + 30), { reference: "BE 4471893" }, at(issued + 30))] : []),
+      ...(D.isPositive(transferred)
+        ? [scripMovement(uid(KIND.scrip, n * 10 + 2), "transfer", transferred, day(issued + 45), { counterparty: "Coastal Polymers Pvt Ltd", price: D.roundMoney(D.percentOf(transferred, "97.5"), "INR"), discount: D.roundMoney(D.sub(transferred, D.percentOf(transferred, "97.5")), "INR") }, at(issued + 45))]
+        : []),
     ],
+    credited_total: face,
+    transfer_discount: "0",
+    notes: null,
     amounts_visible: true,
     version: 1,
     created_at: at(issued),

@@ -10,6 +10,7 @@ import { Banner } from "@/components/patterns";
 import { IconAlert } from "@/components/ui/icons";
 import { useErrorText } from "@/lib/i18n/errors";
 import { useHas, useRun, useSettingsT } from "../kit";
+import { RetentionSummary } from "./retention-summary";
 
 /** Block banner while a deletion is scheduled (owners see Cancel). */
 export function DeletionBanner() {
@@ -51,6 +52,8 @@ export function DeletionBanner() {
               count: days,
             })}
       </Banner>
+      {/* #36: what the law keeps after deletion, once a deletion is scheduled (the API has no preview before: FE #285) */}
+      {r.retention_summary && <div className="mt-3"><RetentionSummary items={r.retention_summary} /></div>}
     </div>
   );
 }

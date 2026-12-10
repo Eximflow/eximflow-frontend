@@ -7,7 +7,7 @@ model: sonnet
 You implement exactly ONE EximFlow frontend ticket (a GitHub issue) and stop. ADR 0250 §10 (backend repo) sets the model policy.
 
 ## Read only
-1. The issue and its comments: `gh issue view <n> -R kushalninjatech/eximflow-frontend --comments`.
+1. The issue and its comments: `gh issue view <n> -R Eximflow/eximflow-frontend --comments`.
 2. `docs/AGENT_BRIEF.md`.
 3. The files, pattern pages, design canvas and exemplar domain the ticket names. `AGENTS.md`: read the Next guide in `node_modules/next/dist/docs/` only for the Next API you use.
 

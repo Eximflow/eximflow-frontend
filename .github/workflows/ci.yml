@@ -232,7 +232,7 @@ jobs:
           [ "${{ needs.changes.outputs.e2e }}" = true ] || { echo "no e2e spec reaches this change"; exit 0; }
           [ "${{ needs.e2e-build.result }}" = success ] && [ "${{ needs.e2e-shard.result }}" = success ]
 
-  # HTTP smoke against the real backend (kushalninjatech/eximflow-backend@dev, fake providers, demo seed):
+  # HTTP smoke against the real backend (Eximflow/eximflow-backend@dev, fake providers, demo seed):
   # every route as owner and viewer plus the key writes; fails on a regression against docs/build/smoke-baseline.json.
   # Full runs only (push to dev/main, merge queue, nightly, ci:full). No secrets: fake auth, fake LLM/embeddings.
   smoke:
@@ -255,7 +255,7 @@ jobs:
           restore-keys: nextjs-http-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - uses: actions/checkout@v4
         with:
-          repository: kushalninjatech/eximflow-backend
+          repository: Eximflow/eximflow-backend
           ref: dev
           path: backend
       - uses: ./.github/actions/setup

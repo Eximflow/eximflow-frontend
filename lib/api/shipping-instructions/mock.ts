@@ -79,6 +79,7 @@ export function siRead(shipmentId: string): ShippingInstructions {
       version: 1,
       status: sent ? "sent" : doc ? "drafted" : "draft",
       edited_fields: [],
+      master_values: {},
       document_id: doc?.document_id ?? null,
       generated_document_id: doc?.generated_document_id ?? null,
       doc_number: doc?.doc_number ?? null,
@@ -88,27 +89,25 @@ export function siRead(shipmentId: string): ShippingInstructions {
       updated_at: doc?.created_at ?? new Date().toISOString(),
     };
   }
-  const { master_values: _stale, ...stored } = d.si;
-  void _stale;
-  d.si = refreshSi(stored, prefill);
+  d.si = refreshSi(d.si, prefill);
   const master = Object.fromEntries(d.si.edited_fields.map((k) => [k, ((prefill as unknown as Record<string, string | number | null>)[k] ?? null)]));
   return structuredClone({ ...d.si, master_values: master });
 }
 
+/** The backend's content rules (si_draft_service): a bad field answers 422 `si_field_invalid {field}`. */
 function checkWrite(w: ShippingInstructionsWrite) {
-  const issues: { field: string; msg: string }[] = [];
-  if (w.transport_document_type && !["BL", "AWB", "CMR", "CIM"].includes(w.transport_document_type)) issues.push({ field: "transport_document_type", msg: "Input should be 'BL', 'AWB', 'CMR' or 'CIM'" });
-  if (w.bl_form && !["order", "straight", "sea_waybill"].includes(w.bl_form)) issues.push({ field: "bl_form", msg: "Input should be 'order', 'straight' or 'sea_waybill'" });
+  const bad = (field: string, msg: string) => unprocessable("si_field_invalid", msg, { field });
+  if (w.transport_document_type && !["BL", "AWB", "CMR", "CIM"].includes(w.transport_document_type)) throw bad("transport_document_type", "Input should be 'BL', 'AWB', 'CMR' or 'CIM'");
+  if (w.bl_form && !["order", "straight", "sea_waybill"].includes(w.bl_form)) throw bad("bl_form", "Input should be 'order', 'straight' or 'sea_waybill'");
   for (const k of ["originals_count", "copies_count"] as const) {
     const n = w[k];
-    if (n !== null && n !== undefined && (!Number.isInteger(n) || n < 0 || n > 99)) issues.push({ field: k, msg: "Input should be between 0 and 99" });
+    if (n !== null && n !== undefined && (!Number.isInteger(n) || n < 0 || n > 9)) throw bad(k, "Use a whole number from 0 to 9.");
   }
-  for (const k of ["shipper", "consignee"] as const) if (k in w && !w[k]?.trim()) issues.push({ field: k, msg: "String should have at least 1 character" });
-  for (const [k, max] of [["shipper", 2000], ["consignee", 2000], ["notify", 2000], ["also_notify", 2000], ["shipping_marks", 2000], ["lc_clauses", 5000], ["special_instructions", 5000]] as const) {
+  for (const k of ["shipper", "consignee"] as const) if (k in w && !w[k]?.trim()) throw invalid([{ field: k, msg: "String should have at least 1 character" }]);
+  for (const [k, max] of [["shipper", 1000], ["consignee", 1000], ["notify", 1000], ["also_notify", 1000], ["shipping_marks", 1000], ["lc_clauses", 4000], ["special_instructions", 2000], ["freight_payable_at", 200], ["place_of_receipt", 200], ["place_of_delivery", 200]] as const) {
     const v = w[k];
-    if (typeof v === "string" && v.length > max) issues.push({ field: k, msg: `String should have at most ${max} characters` });
+    if (typeof v === "string" && v.length > max) throw bad(k, `Keep this to ${max} characters or fewer.`);
   }
-  if (issues.length) throw invalid(issues);
 }
 
 function message(s: OpsShipment, si: ShippingInstructions, forwarder: NonNullable<OpsShipment["forwarder"]>, contacts: { id: string; name: string }[], body: { channel?: "email" | "whatsapp"; subject?: string | null; body?: string | null; send_at?: string | null; template_id?: string | null }): OutboundMessage {
@@ -225,6 +224,8 @@ let registered = false;
 export function registerShippingInstructionsMocks(): void {
   if (registered) return;
   registered = true;
+  defineMockOp("get_shipping_instructions", ({ path }) => mockShippingInstructionsApi.get(path!.shipment_id));
+  defineMockOp("put_shipping_instructions", async ({ path, body, ifMatch }) => (await mockShippingInstructionsApi.save(path!.shipment_id, body!, { ifMatch })).data);
   defineMockOp("send_shipping_instructions", ({ path, body }) => mockShippingInstructionsApi.send(path!.shipment_id, body!));
   // Undo belongs to the messages domain (outbox); serve it here only when nothing else does.
   if (!hasMockOp("undo")) defineMockOp("undo", ({ path }) => undoSiSend(path!.outbox_item_id) as never);

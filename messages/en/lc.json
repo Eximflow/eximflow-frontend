@@ -100,7 +100,6 @@
     "dropPdf": "Drop the LC PDF here",
     "dropPdfHint": "The text goes into the box for you to check.",
     "reading": "Reading…",
-    "readDone": "Read with {pct}% confidence. Check the highlighted fields before saving.",
     "savedHint": "Saved.",
     "pastePlaceholder": ":20:LC-NUMBER\n:31D:261231PLACE\n:32B:USD100000,00\n:46A:+SIGNED COMMERCIAL INVOICE…"
   },
@@ -257,6 +256,25 @@
       "extendWhy": "The date has passed or will before the goods can ship."
     }
   },
+  "read": {
+    "done": "Read with {pct}% confidence. Nothing is saved until you save the LC; check the text first.",
+    "doneAmendment": "Read with {pct}% confidence. Nothing is saved until you record the amendment; check the text first.",
+    "notParsed": "The text doesn't parse yet. Fix it in the box before saving.",
+    "checkHeading": "{count, plural, one {# line to check} other {# lines to check}}",
+    "checkThis": "Check this",
+    "notFound": "Not found in the text. Add it by hand if the document has it.",
+    "evidence": "Where it was read",
+    "evidencePage": "Page {page}",
+    "errors": {
+      "tooLarge": "This file is larger than 10 MB. Split it or compress it, then try again.",
+      "unsupported": "Upload a PDF, PNG, JPEG or TIFF file, or paste the SWIFT text instead.",
+      "unreadable": "We couldn't read SWIFT fields from this file. Upload a clearer copy, or paste the SWIFT text.",
+      "off": "Reading from a document is switched off for your workspace. Paste the SWIFT text instead.",
+      "blocked": "This file was blocked by the virus scan."
+    },
+    "wrongType": "This looks like an {found}, not the message type you chose. Check the text before using it.",
+    "wrongTypeUnknown": "This may be a different message type from the one you chose. Check the text before using it."
+  },
   "amendments": {
     "title": "Amendments",
     "record": "Record amendment",
@@ -286,7 +304,9 @@
     "accepted": "Amendment {n} accepted; the terms are updated",
     "rejected": "Amendment {n} rejected",
     "rejectTitle": "Reject amendment {n}?",
-    "readPdf": "Read the MT707 from a PDF"
+    "readPdf": "Read the MT707 from a PDF",
+    "dropPdf": "Drop the amendment PDF here",
+    "dropPdfHint": "The MT707 text goes into the box for you to check."
   },
   "links": {
     "title": "Linked orders and shipments",
@@ -596,11 +616,13 @@
     "title": "Bank facilities",
     "new": "Add facility",
     "kind": {
-      "packing_credit": "Packing credit",
-      "pcfc": "Packing credit in foreign currency (PCFC)",
+      "pre_shipment": "Pre-shipment credit",
+      "pre_shipment_fc": "Pre-shipment credit in foreign currency",
       "bill_discounting": "Bill discounting",
       "bill_negotiation": "Bill negotiation",
-      "overdraft": "Overdraft"
+      "overdraft": "Overdraft",
+      "import_loan": "Import loan",
+      "trade_loan": "Trade loan"
     },
     "limit": "Limit",
     "drawn": "Drawn",
@@ -621,7 +643,8 @@
       "due_before_drawn": "The due date can't be before the drawdown.",
       "facility_archived": "This facility is archived.",
       "repaid_before_drawn": "A drawdown can't be repaid before it was drawn.",
-      "already_repaid": "Already repaid."
+      "already_repaid": "Already repaid.",
+      "currency_mismatch": "This facility is in {currency}. Enter the amount in {currency}."
     },
     "intro": "Limits your banks have sanctioned against exports. Record what you draw and repay; the bank's statement is the source of truth.",
     "showArchived": "Show archived",
@@ -652,7 +675,12 @@
     "drawn_toast": "Drawdown recorded",
     "repaidOn": "Repaid on",
     "repaidToast": "Marked repaid",
-    "saved": "Facility saved"
+    "saved": "Facility saved",
+    "excess": {
+      "body": "This is more than the available {available}.",
+      "record": "Record anyway (bank allowed an excess)",
+      "noted": "This will be recorded as an excess the bank allowed."
+    }
   },
   "shared": {
     "reasonRequired": "Give a reason.",

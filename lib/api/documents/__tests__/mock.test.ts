@@ -437,7 +437,9 @@ describe("the document check (DOC-09, DOC-13)", () => {
     expect(consignee.cells.some((c) => c.flags!.some((f) => f.role === "reference"))).toBe(true);
     expect(m.summary.mismatched_fields).toBeGreaterThanOrEqual(2);
     expect(m.summary.open_discrepancies).toBeGreaterThan(0);
-    expect((await fails(api.consistency("nope"))).status).toBe(404);
+    expect((await fails(api.consistency("nope"))).status).toBe(422);
+    expect((await fails(api.consistency("EXP-0409"))).status).toBe(422);
+    expect((await fails(api.consistency("00000000-0000-4000-8000-000000000000"))).status).toBe(404);
   });
 });
 
@@ -489,9 +491,9 @@ describe("templates (TPL-01, TPL-02)", () => {
   });
 
   it("refuses a template that doesn't render or doesn't print what the records say", async () => {
-    const broken = await fails(api.createTemplate({ document_type_code: "CI", name: "Broken", source: "<h1>{{ doc_number }}</h1>\n{% for l in lines %}", locale: "it" }));
+    const broken = await fails(api.createTemplate({ document_type_code: "CI", name: "Broken", source: "<h1>{{ doc.number }}</h1>\n{% for l in lines %}", locale: "it" }));
     expect(broken.problem.details).toMatchObject({ kind: "unclosed", line: 2 });
-    const short = await fails(api.createTemplate({ document_type_code: "CI", name: "Short", source: "{{ doc_number }}", locale: "it" }));
+    const short = await fails(api.createTemplate({ document_type_code: "CI", name: "Short", source: "{{ doc.number }}", locale: "it" }));
     expect(short.problem.details).toMatchObject({ kind: "agreement" });
   });
 

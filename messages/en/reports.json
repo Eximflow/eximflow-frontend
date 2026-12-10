@@ -833,7 +833,9 @@
       "kindInvalid": "Choose a widget type",
       "measureInvalid": "Choose a number to show",
       "groupByInvalid": "This report can't be grouped that way",
-      "groupByRequired": "Choose what to chart by"
+      "groupByRequired": "Choose what to chart by",
+      "teamNotAllowed": "Only workspace admins can make dashboards for everyone.",
+      "defaultNotAllowed": "Only workspace admins can set the team's default dashboard."
     },
     "add": "Add widget",
     "addHelp": "Pick a report, what to show and how big.",
@@ -878,7 +880,11 @@
     "explain": "Explain with Purser",
     "explainQuestion": "Explain the {name} dashboard: what changed and what needs attention?",
     "byTitle": "{report} by {by}",
-    "moreRows": "{count, plural, one {# more row} other {# more rows}} in the report"
+    "moreRows": "{count, plural, one {# more row} other {# more rows}} in the report",
+    "widgetInvalid": "This widget has a problem. Change it or remove it, then save again.",
+    "staleTitle": "This dashboard changed",
+    "staleBody": "Someone saved a newer version. Reload to see it, then make your change again.",
+    "reload": "Reload"
   },
   "ai": {
     "ask": "Ask in words",

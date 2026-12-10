@@ -34,6 +34,7 @@ import { DraftWithAiButton } from "@/components/ai";
 import { ErrorPanel, GridEditor, GridSkeleton, type GridColumn, type GridRow, StatusText } from "@/components/patterns";
 import { Button, Callout, Dialog, DropdownMenu, IconButton, NumberInput, TextInput, Textarea, useToast } from "@/components/ui";
 import { IconMore, IconPlus, IconSpark } from "@/components/ui/icons";
+import { LabelsDialog } from "./labels-dialog";
 import { errorCode, errorDetails, useOpsErrorText, useOpsT, useOpsWrite, type OpsT, qty, trimZeros, useOpsCanWrite, ClosedNotice } from "./shared";
 
 /* ------------------------------------------------------------------ grid rows */
@@ -196,6 +197,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const write = useOpsWrite(facts);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [dirty, setDirty] = useState(false);
+  const [labelsOpen, setLabelsOpen] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [serverRows, setServerRows] = useState<Record<string, Record<string, string>>>({});
   const [listError, setListError] = useState<string | null>(null);
@@ -363,6 +365,9 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
         actions={
           <div className="flex items-center gap-1.5">
             {pl.data && <StatusText tone={final ? "ok" : "info"} className="max-md:hidden">{final ? t("packingList.finalRev", { revision: pl.data.revision }) : t("packingList.state.draft")}</StatusText>}
+            <Button size="sm" variant="secondary" onClick={() => setLabelsOpen(true)} disabled={!pl.data?.exists} title={pl.data?.exists ? undefined : t("labels.saveFirst")}>
+              {t("labels.action")}
+            </Button>
             {canWrite && !final && (
               <Button size="sm" variant="secondary" onClick={() => void doSave()} disabled={!dirty} loading={save.isPending} className="max-md:hidden" aria-keyshortcuts="Meta+S">
                 {t("packingForm.save")}
@@ -398,6 +403,11 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
       />
       <main data-screen="SHP-11" className="mx-auto flex w-full max-w-[1880px] flex-col gap-5 px-4 pb-32 pt-5 md:px-6 md:pb-10">
         <ClosedNotice facts={facts} />
+        {pl.data && !pl.data.exists && (
+          <p data-testid="labels-hint" className="m-0 text-[12.5px] text-ink-4">
+            {t("labels.action")}: {t("labels.saveFirst")}
+          </p>
+        )}
         {!pl.data || !draft ? (
           pl.error ? <ErrorPanel error={pl.error} onRetry={() => pl.refetch()} /> : <GridSkeleton />
         ) : (
@@ -561,6 +571,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
           }}
         />
       )}
+      <LabelsDialog open={labelsOpen} onClose={() => setLabelsOpen(false)} shipmentId={facts.id} />
       {write.dialog}
     </>
   );
