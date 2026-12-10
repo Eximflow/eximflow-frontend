@@ -60,8 +60,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   update_drive: DRIVES,
   // data residency
   get_country_pack_residency: RESIDENCY,
-  // FX-01 realised FX
-  payments_realised_fx: UNTRACKED,
 };
 
 function screenTagged(): OperationId[] {

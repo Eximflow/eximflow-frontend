@@ -37,6 +37,7 @@ export const NAMESPACES = [
   "api-keys", // SET-19 (#165)
   "purchasing-settings", // SET-01 Purchasing (#168)
   "entities",
+  "realised-fx", // FX-01 realised gain/loss (#169)
 ] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 
