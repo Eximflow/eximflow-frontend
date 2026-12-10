@@ -490,6 +490,21 @@
       "rejected": "Rejeté",
       "done": "Terminé",
       "dismiss": "Ignorer"
+    },
+    "reportWrong": {
+      "action": "C'était une erreur",
+      "title": "Signaler une erreur",
+      "whatWasWrong": "Qu'est-ce qui n'allait pas ?",
+      "required": "Choisissez ce qui n'allait pas.",
+      "noteLabel": "Autre chose à nous dire ? (facultatif)",
+      "noteHint": "Votre note est transmise aux personnes qui ajustent cette automatisation.",
+      "noteTooLong": "2 000 caractères maximum.",
+      "confirm": "Signaler l'erreur",
+      "criticalTitle": "L'automatisation passera en « Toujours demander »",
+      "criticalBody": "Un mauvais destinataire, dossier, fait ou une mauvaise langue est une erreur grave : les actions similaires demanderont l'accord d'une personne tant que quelqu'un ne le rétablit pas.",
+      "demotedToast": "{automation} : « {action} » demandera désormais toujours avant d'envoyer",
+      "reported": "Merci, signalé comme erreur.",
+      "demotedToastTo": "{automation} : « {action} » pour {recipient} demandera désormais toujours avant d'envoyer"
     }
   },
   "runs": {
@@ -756,6 +771,11 @@
       "conflict": "Quelqu'un a modifié ces limites après votre ouverture. Rechargez pour voir les dernières valeurs, puis refaites votre modification.",
       "budgetError": "Un montant de 0,50 à 100,00.",
       "reload": "Recharger"
+    },
+    "demotedReasons": {
+      "critical_error": "Abaissé après une erreur signalée",
+      "scan_blocked": "Le contrôle de sécurité a bloqué un message",
+      "gate_reset": "Réinitialisé au démarrage des contrôles de sécurité"
     },
     "missing": {
       "samples": "{count, plural, one {Il manque # échantillon} other {Il manque # échantillons}}",

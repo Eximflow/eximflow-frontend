@@ -103,6 +103,7 @@ function PolicyRow({ v, p, canManage, onReadiness }: { v: AutomationView; p: Pol
         <p className="m-0 inline-flex items-center gap-1.5 text-[12px] text-warn-ink">
           <IconAlert size={11} />
           {t("autonomy.demoted")} · {formatRelative(p.demoted_at, now)}
+          {p.demoted_reason && <> · {tx(`autonomy.demotedReasons.${p.demoted_reason}`)}</>}
         </p>
       )}
       {refused && <GateNote automation={v.automation.key} policy={p} missing={refused} />}

@@ -490,6 +490,21 @@
       "rejected": "Rejected",
       "done": "Done",
       "dismiss": "Dismiss"
+    },
+    "reportWrong": {
+      "action": "This was wrong",
+      "title": "Report this as wrong",
+      "whatWasWrong": "What was wrong?",
+      "required": "Choose what was wrong.",
+      "noteLabel": "Anything else we should know? (optional)",
+      "noteHint": "Your note goes to the people who tune this automation.",
+      "noteTooLong": "Keep it under 2,000 characters.",
+      "confirm": "Report as wrong",
+      "criticalTitle": "This will set the automation to always ask",
+      "criticalBody": "A wrong recipient, record, fact or language is a serious mistake, so similar actions will ask a person first until someone raises it again.",
+      "demotedToast": "{automation}: \"{action}\" will now always ask before sending",
+      "reported": "Thanks, reported as wrong.",
+      "demotedToastTo": "{automation}: \"{action}\" to {recipient} will now always ask before sending"
     }
   },
   "runs": {
@@ -756,6 +771,11 @@
       "conflict": "Someone changed these limits after you opened them. Reload to see the latest values, then make your change again.",
       "budgetError": "An amount from 0.50 to 100.00.",
       "reload": "Reload"
+    },
+    "demotedReasons": {
+      "critical_error": "Lowered after a mistake was reported",
+      "scan_blocked": "The safety check stopped a message",
+      "gate_reset": "Reset when safety checks started"
     },
     "missing": {
       "samples": "{count, plural, one {Needs # more sample} other {Needs # more samples}}",
