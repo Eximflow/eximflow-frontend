@@ -36,8 +36,6 @@ import type {
   PartyMergeRequest,
   PartyMergeResult,
   PartyPage,
-  PartyScreening,
-  PartyScreeningCreate,
   PartySummary,
   PartyUpdate,
 } from "./types";
@@ -119,11 +117,6 @@ export interface PartiesApi {
   /** merge_party: POST /parties/{party_id}/merge. */
   merge(partyId: string, body: PartyMergeRequest, opts?: WriteOpts): Promise<PartyMergeResult>;
 
-  /* screenings (PTY-10) — MOCK: not in openapi.json yet */
-  /** MOCK: GET /parties/{party_id}/screenings (PTY-10). */
-  listScreenings(partyId: string, opts?: { signal?: AbortSignal }): Promise<PartyScreening[]>;
-  /** MOCK: POST /parties/{party_id}/screenings. */
-  recordScreening(partyId: string, body: PartyScreeningCreate, opts?: WriteOpts): Promise<PartyScreening>;
 
   /* credit limits and exposure (PTY-11, PTY-03e, SO-08) */
   /** list_credit_limits: GET /parties/{party_id}/credit-limits. */

@@ -39,7 +39,6 @@ import type {
   PartyGroupBy,
   PartyMergeRequest,
   PartyPage,
-  PartyScreeningCreate,
   PartyUpdate,
 } from "./types";
 
@@ -446,7 +445,7 @@ export function useDecideFact(partyId: string) {
   });
 }
 
-/* ---------------- merge, screening, credit ---------------- */
+/* ---------------- merge, credit ---------------- */
 
 /** PTY-09 what a merge moves and what conflicts, before anything changes. `partyId` is the duplicate. */
 export function useMergePreview(partyId: string | null | undefined, intoPartyId: string | null | undefined, takeFromDuplicate: readonly string[], enabled = true) {
@@ -467,20 +466,6 @@ export function useMergeParties() {
     mutationFn: ({ partyId, body }: { partyId: string; body: PartyMergeRequest }) => partiesApi.merge(partyId, body, { idempotencyKey: idem.key() }),
     onSuccess: () => idem.reset(),
     onSettled: () => invalidate(qc, partiesKeys.all),
-  });
-}
-
-export function usePartyScreenings(partyId: string | null | undefined) {
-  return useQuery({ queryKey: partiesKeys.part(partyId ?? "", "screenings"), queryFn: ({ signal }) => partiesApi.listScreenings(partyId as string, { signal }), enabled: !!partyId });
-}
-
-export function useRecordScreening(partyId: string) {
-  const qc = useQueryClient();
-  const idem = useIdempotencyKey();
-  return useMutation({
-    mutationFn: (body: PartyScreeningCreate) => partiesApi.recordScreening(partyId, body, { idempotencyKey: idem.key() }),
-    onSuccess: () => idem.reset(),
-    onSettled: () => invalidate(qc, partiesKeys.part(partyId, "screenings")),
   });
 }
 

@@ -7,7 +7,6 @@ import { availableTypes, conditionCount, conditionsText, documentTypeName, setsT
 import { confidencePercent, decisionRefusal, decided, factEvidence, pendingCount, sortFacts, toFactView } from "../logic/memory";
 import { activeLimit, bindingLimit, computeExposure, limitStatus, sumBase, utilisationPct, validateCreditLimit, wouldExceed } from "../logic/credit";
 import { compareForMerge, conflictingTaxIds, defaultTakeFromDuplicate, mergedParty, mergeRefusal } from "../logic/merge";
-import { blocksTrade, screeningState, validateScreening } from "../logic/screening";
 import { partiesSeed, PARTY_IDS } from "../mock/fixtures";
 import type { LearnedFact, Party, PartySummary } from "../types";
 
@@ -279,18 +278,5 @@ describe("merge", () => {
     expect(mergeRefusal(survivor, survivor, { permissions: ["master:write"] })).toBe("same_party");
     expect(mergeRefusal(byKey("valencia"), survivor, { permissions: ["master:write"] })).toBe("archived");
     expect(conflictingTaxIds({ tax_ids: [{ type: "VAT", value: "A" }] }, { tax_ids: [{ type: "VAT", value: "B" }] })).toEqual(["VAT"]);
-  });
-});
-
-describe("screening", () => {
-  it("a match needs a note; the latest check decides; clear goes stale after 90 days", () => {
-    expect(validateScreening({ lists: [], result: "match" }).map((i) => i.code)).toEqual(["lists_required", "date_required", "note_required"]);
-    const now = Date.parse("2026-12-02T00:00:00Z");
-    expect(screeningState([], now)).toBe("never");
-    expect(screeningState([{ screened_at: "2026-11-01T00:00:00Z", result: "clear" }], now)).toBe("clear");
-    expect(screeningState([{ screened_at: "2026-06-01T00:00:00Z", result: "clear" }], now)).toBe("stale");
-    expect(screeningState([{ screened_at: "2026-06-01T00:00:00Z", result: "clear" }, { screened_at: "2026-11-20T00:00:00Z", result: "match" }], now)).toBe("match");
-    expect(blocksTrade("match")).toBe(true);
-    expect(blocksTrade("potential_match")).toBe(false);
   });
 });

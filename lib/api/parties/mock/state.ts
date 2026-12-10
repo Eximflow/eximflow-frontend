@@ -20,7 +20,6 @@ import { RULE_ISSUE_TEXT, validateRule } from "../logic/document-requirements";
 import { decided, sortFacts } from "../logic/memory";
 import { activeLimit, computeExposure, CREDIT_ISSUE_TEXT, dayBefore, limitStatus, today, validateCreditLimit } from "../logic/credit";
 import { compareForMerge, conflictingTaxIds, mergedParty, mergeRefusal, MERGE_REFUSAL_TEXT } from "../logic/merge";
-import { SCREENING_ISSUE_TEXT, validateScreening } from "../logic/screening";
 import { sortContacts } from "../logic/contacts";
 import { EMPTY_FIGURES, partiesSeed, type AddressRecord, type BankRecord, type ContactRecord, type Figures, type PartiesSeed, type StoredParty } from "./fixtures";
 import { currentDemo, DEMO_IDENTITIES, type DemoIdentity, type DemoSubject } from "@/lib/auth/demo";
@@ -59,8 +58,6 @@ import type {
   PartyMergeRequest,
   PartyMergeResult,
   PartyPage,
-  PartyScreening,
-  PartyScreeningCreate,
   PartySummary,
   PartyUpdate,
 } from "../types";
@@ -103,7 +100,6 @@ function build(seed: PartiesSeed) {
     credit: createMockStore<PartyCreditLimit>(seed.creditLimits, { label: "Credit limit" }),
     contacts: seed.contacts,
     addresses: seed.addresses,
-    screenings: seed.screenings,
     figures: seed.figures,
     dependents: seed.dependents,
     idempotency: new Map<string, unknown>(),
@@ -792,7 +788,6 @@ function mergeMoves(partyId: string): MergeMove[] {
     { table: "party_bank_accounts", column: "party_id", label: "Bank accounts", count: db.bank.list({ filter: (x) => x.party_id === partyId }).length },
     { table: "party_document_requirements", column: "party_id", label: "Document rules", count: db.rules.list({ filter: (x) => x.party_id === partyId }).length },
     { table: "party_credit_limits", column: "party_id", label: "Credit limits", count: db.credit.list({ filter: (x) => x.party_id === partyId }).length },
-    { table: "party_screenings", column: "party_id", label: "Screenings", count: db.screenings.filter((x) => x.party_id === partyId).length },
     ...(db.dependents[partyId] ?? []).map((d) => ({ table: d.subject_type, column: "party_id", label: d.label, count: d.count })),
   ];
   return moves.filter((m) => m.count > 0);
@@ -862,7 +857,6 @@ export function mergeParties(partyId: string, body: PartyMergeRequest, idempoten
       else db.rules.update(r.id, { party_id: survivor.id });
     }
     for (const f of db.facts.list({ filter: (x) => x.scope_id === duplicate.id })) db.facts.update(f.id, { scope_id: survivor.id });
-    db.screenings = db.screenings.map((s) => (s.party_id === duplicate.id ? { ...s, party_id: survivor.id } : s));
     for (const l of db.credit.list({ filter: (x) => x.party_id === duplicate.id })) db.credit.update(l.id, { party_id: survivor.id, valid_to: l.valid_to && l.valid_to < today() ? l.valid_to : dayBefore(today()) });
 
     db.dependents[survivor.id] = [...(db.dependents[survivor.id] ?? []), ...(db.dependents[duplicate.id] ?? [])];
@@ -886,25 +880,6 @@ export function mergeParties(partyId: string, body: PartyMergeRequest, idempoten
     db.parties.update(duplicate.id, { notes: [duplicate.notes, `Merged into ${survivor.legal_name}.`].filter(Boolean).join("\n") });
     db.parties.archive(duplicate.id);
     return { merge_id: newId(), merged_at: now(), source_party_id: duplicate.id, target: readParty(saved), moves, conflicts };
-  });
-}
-
-/* ---------------- P1: screenings ---------------- */
-
-export function listScreenings(partyId: string): PartyScreening[] {
-  party(partyId);
-  return structuredClone(db.screenings.filter((s) => s.party_id === partyId).sort((a, b) => b.screened_at.localeCompare(a.screened_at)));
-}
-
-export function recordScreening(partyId: string, body: PartyScreeningCreate, idempotencyKey?: string): PartyScreening {
-  need("master:write", "Your role can't record screenings.");
-  writableParty(partyId);
-  return idempotent(idempotencyKey, () => {
-    const issues = validateScreening(body);
-    if (issues.length) invalid(issues.map((i) => ({ field: i.field, msg: SCREENING_ISSUE_TEXT[i.code], type: i.code })));
-    const rec: PartyScreening = { id: newId(), party_id: partyId, lists: body.lists, screened_at: body.screened_at, result: body.result, note: body.note?.trim() || null, reference: body.reference?.trim() || null, reviewer_id: actingAs().id, reviewer_name: actingAs().name, created_at: now() };
-    db.screenings = [rec, ...db.screenings];
-    return structuredClone(rec);
   });
 }
 

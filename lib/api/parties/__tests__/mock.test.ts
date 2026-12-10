@@ -276,7 +276,7 @@ describe("learned facts", () => {
   });
 });
 
-describe("P1: merge, screening, credit", () => {
+describe("P1: merge, credit", () => {
   it("previews a merge (moves, conflicts, blockers) and then merges, moving contacts, addresses and open work", async () => {
     const dup = id("dup-rhein");
     const into = id("rhein-chemie");
@@ -295,15 +295,6 @@ describe("P1: merge, screening, credit", () => {
     expect(after.filter((c) => c.is_primary)).toHaveLength(1);
     expect((await api.get(dup)).archived_at).not.toBeNull();
     expect((await rejects(api.merge(into, { into_party_id: into, reverify_bank_accounts: false }))).kind).toBe("conflict");
-  });
-
-  it("records screenings with the reviewer; a match needs a note", async () => {
-    const pid = id("busan-textile");
-    expect((await rejects(api.recordScreening(pid, { lists: ["OFAC SDN"], screened_at: new Date().toISOString(), result: "match" }))).kind).toBe("validation");
-    setPartiesMockActor("demo_sales");
-    const s = await api.recordScreening(pid, { lists: ["OFAC SDN"], screened_at: new Date(Date.now() - 60_000).toISOString(), result: "clear" });
-    expect(s).toMatchObject({ reviewer_name: MEMBERS.sales.name, result: "clear" });
-    expect((await api.listScreenings(pid))[0].id).toBe(s.id);
   });
 
   it("overlapping live limits of one source are refused (409 credit_limit_overlap); ending the old one first works", async () => {

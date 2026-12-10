@@ -114,11 +114,9 @@ describe("parties http adapter", () => {
     expect(calls[0].body).toEqual({ amount: "2.00", currency: "USD", insurer_name: "Ins", policy_reference: null, valid_from: "2026-12-01", valid_to: null, conditions: null });
   });
 
-  it("calls the screenings paths that aren't in openapi.json yet", async () => {
-    const calls = stub(200, {});
-    await partiesApi.listScreenings("p1");
-    await partiesApi.recordScreening("p1", { lists: ["OFAC SDN"], screened_at: "2026-12-01T00:00:00Z", result: "clear" });
-    expect(calls.map((c) => `${c.method} ${c.url.pathname}`)).toEqual(["GET /api/v1/parties/p1/screenings", "POST /api/v1/parties/p1/screenings"]);
+  it("AC6: screenings are no longer a parties endpoint (they use the generated risk operations)", () => {
+    expect("listScreenings" in partiesApi).toBe(false);
+    expect("recordScreening" in partiesApi).toBe(false);
   });
 
   it("turns problem+json into ApiError kinds (dependents on 409)", async () => {

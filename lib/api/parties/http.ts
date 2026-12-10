@@ -1,13 +1,10 @@
 /**
  * The parties http adapter: the typed client (`api`, paths and types from openapi.json) for everything the
- * backend publishes; `request()` only for the screenings still marked `// MOCK:`.
+ * backend publishes, with no hand-written endpoints left.
  */
 import { api } from "@/lib/api/core/typed";
-import { request } from "@/lib/api/core/http";
 import type { PartiesApi } from "./api";
 import type { PartyBoard, PartyPage } from "./types";
-
-const enc = encodeURIComponent;
 
 export const httpPartiesApi: PartiesApi = {
   list: async (filters, opts = {}) =>
@@ -69,10 +66,6 @@ export const httpPartiesApi: PartiesApi = {
   mergePreview: (partyId, params, opts = {}) =>
     api.get("/parties/{party_id}/merge-preview", { path: { party_id: partyId }, query: { into_party_id: params.intoPartyId, take_from_duplicate: params.takeFromDuplicate?.length ? params.takeFromDuplicate : undefined }, signal: opts.signal }),
   merge: (partyId, body, opts = {}) => api.post("/parties/{party_id}/merge", { path: { party_id: partyId }, body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: GET /parties/{party_id}/screenings not in openapi.json
-  listScreenings: (partyId, opts = {}) => request(`/parties/${enc(partyId)}/screenings`, { signal: opts.signal }),
-  // MOCK: POST /parties/{party_id}/screenings not in openapi.json
-  recordScreening: (partyId, body, opts = {}) => request(`/parties/${enc(partyId)}/screenings`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
 
   listCreditLimits: (partyId, opts = {}) => api.get("/parties/{party_id}/credit-limits", { path: { party_id: partyId }, query: { include_archived: opts.includeArchived }, signal: opts.signal }),
   createCreditLimit: (partyId, body, opts = {}) => api.post("/parties/{party_id}/credit-limits", { path: { party_id: partyId }, body, idempotencyKey: opts.idempotencyKey }),

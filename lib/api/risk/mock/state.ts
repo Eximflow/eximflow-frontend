@@ -1,6 +1,7 @@
 /**
  * The risk mock backend: in-memory screenings, matches, policies and declarations seeded from fixtures, enforcing
- * the backend's rules — permissions per role (screening:decide for owner/finance; settings:manage for policies;
+ * the backend's rules — permissions per role (screening:decide for owner/finance, screening:authorise for owners;
+ * settings:manage for policies;
  * trade:write for declarations), 422 validation, 409 state guards and has_dependents, 412/428 versions,
  * idempotent creates, and stream events so open screens refresh.
  *
@@ -20,7 +21,7 @@ import {
   validatePolicy,
 } from "../logic/insurance";
 import { scoreNames, scoreString } from "../logic/matcher";
-import { DECIDE_ISSUE_TEXT, rollup, sortMatches, validateDecision } from "../logic/screening";
+import { DECIDE_ISSUE_TEXT, permissionFor, rollup, sortMatches, validateDecision } from "../logic/screening";
 import {
   actingAs,
   archivedRefusal,
@@ -54,20 +55,20 @@ import type {
   Screening,
   ScreeningDetail,
   ScreeningFilters,
-  ScreeningList,
+  ScreeningLists,
   ScreeningMatch,
-  ScreeningRun,
 } from "../types";
-import { declarationsSeed, ENTRIES, entryFor, listsSeed, policiesSeed, screeningsSeed } from "./fixtures";
+import { declarationsSeed, ENTRIES, entryFields, listsSeed, LISTS_NOTICE, policiesSeed, screenedLists, screeningsSeed } from "./fixtures";
 import { partyById } from "./world";
 
 /* ---------------- state ---------------- */
 
 function build() {
-  const { screenings, matches } = screeningsSeed();
+  const lists = listsSeed();
+  const { screenings, matches } = screeningsSeed(lists);
   const policies = policiesSeed();
   return {
-    lists: listsSeed(),
+    lists,
     screenings,
     matches,
     policies,
@@ -92,21 +93,17 @@ export function resetRiskMock(): void {
 
 /* ---------------- screening ---------------- */
 
-export function listScreeningLists(): ScreeningList[] {
+export function listScreeningLists(): ScreeningLists {
   need("master:read");
-  return db.lists;
+  return { lists: db.lists, notice: LISTS_NOTICE };
 }
 
 function filterScreenings(f: ScreeningFilters): Screening[] {
   return db.screenings
     .filter((s) => !f.status || s.status === f.status)
     .filter((s) => !f.party_id || s.party_id === f.party_id)
-    .filter((s) => !f.trigger || s.trigger === f.trigger)
-    .filter((s) => !f.list || s.lists.some((l) => l.code === f.list))
-    .filter((s) => !f.has_pending || s.pending_count > 0)
-    .filter((s) => !f.from || s.screened_at.slice(0, 10) >= f.from)
-    .filter((s) => !f.to || s.screened_at.slice(0, 10) <= f.to)
-    .filter((s) => textMatches(f.q, s.party_name, s.context?.ref, ...db.matches.filter((m) => m.screening_id === s.id).map((m) => m.entry.primary_name)))
+    .filter((s) => !f.unresolved || s.pending_count > 0 || s.confirmed_count > 0)
+    .filter((s) => !f.latest_only || s.is_latest)
     .sort((a, b) => b.screened_at.localeCompare(a.screened_at));
 }
 
@@ -121,23 +118,39 @@ export function getScreening(id: string): ScreeningDetail {
   return { ...s, matches: sortMatches(db.matches.filter((m) => m.screening_id === id)) };
 }
 
-export function listPartyScreenings(partyId: string): Screening[] {
-  need("master:read");
-  if (!partyById(partyId)) notFound("Party");
-  return filterScreenings({ party_id: partyId });
+/**
+ * Who the mock screens: a party of the risk world, else one the parties mock knows (the party record's ids), so the
+ * PTY-03 Screenings tab works on every demo party.
+ */
+type PartyLookup = (partyId: string) => { name: string; country: string; former_names?: string[] } | null | undefined;
+let otherParties: PartyLookup = () => null;
+export function registerScreeningPartyLookup(fn: PartyLookup): void {
+  otherParties = fn;
+}
+function screenable(partyId: string) {
+  return partyById(partyId) ?? otherParties(partyId) ?? null;
 }
 
-/** Screen a party's names against every current list with the deterministic matcher (as the API does). */
-export function runScreening(partyId: string, body: ScreeningRun = {}, key?: string): ScreeningDetail {
+export function listPartyScreenings(partyId: string, opts: { cursor?: string | null; limit?: number } = {}): Page<Screening> {
+  need("master:read");
+  if (!screenable(partyId)) notFound("Party");
+  return pageOf(filterScreenings({ party_id: partyId }), opts.cursor, opts.limit);
+}
+
+/** Screen a party's names against every enabled list with the deterministic matcher (as the API does). */
+export function runScreening(partyId: string, key?: string): ScreeningDetail {
   need("master:write", "Your role can't screen parties.");
-  const party = partyById(partyId) ?? notFound("Party");
+  const party = screenable(partyId) ?? notFound("Party");
   return db.idem.run(key, () => {
     const actor = actingAs();
     const id = newId();
     const names = [party.name, ...(party.former_names ?? [])];
-    const lists = db.lists.map((l) => ({ code: l.code, version_label: l.current_version?.label ?? "" }));
+    const lists = screenedLists(db.lists);
+    if (!lists.length) refuse("no_lists", "No list is loaded yet, so nothing can be screened.");
     const found: ScreeningMatch[] = [];
     for (const seed of ENTRIES) {
+      const list = lists.find((l) => l.list_code === seed.list_code);
+      if (!list) continue;
       let best: { score: number; type: ScreeningMatch["match_type"]; nameIndex: number; screened: string } | null = null;
       seed.names.forEach((n, nameIndex) => {
         for (const screened of names) {
@@ -147,41 +160,42 @@ export function runScreening(partyId: string, body: ScreeningRun = {}, key?: str
       });
       if (!best) continue;
       const b = best as { score: number; type: ScreeningMatch["match_type"]; nameIndex: number; screened: string };
-      // A match the person already cleared on the same entry and list version stays cleared (no re-asking).
-      const version = lists.find((l) => l.code === seed.list_code)?.version_label;
-      const prior = db.matches.find((m) => m.party_id === partyId && m.entry.entry_id === seed.entry_id && m.status !== "pending" && m.entry.list_version_label === version);
+      // A decision on the same entry is carried to the new run while the party's names are unchanged (ADR 0235 §4).
+      const prior = db.matches.find((m) => m.party_id === partyId && m.entry_ref === seed.entry_ref && m.list_code === seed.list_code && m.status !== "pending" && m.status !== "superseded");
       found.push({
         id: newId(),
         screening_id: id,
         party_id: partyId,
-        name_screened: b.screened,
-        entry: entryFor(seed, b.nameIndex, version),
+        screened_name: b.screened,
+        ...entryFields(seed, b.nameIndex, list),
         score: scoreString(b.score),
         match_type: b.type,
         status: prior?.status ?? "pending",
         decided_by: prior?.decided_by ?? null,
-        decided_by_name: prior?.decided_by_name ?? null,
         decided_at: prior?.decided_at ?? null,
-        reason: prior?.reason ?? null,
+        decision_reason: prior?.decision_reason ?? null,
+        authorisation_reference: prior?.authorisation_reference ?? null,
+        carried_from_id: prior?.id ?? null,
         version: 1,
       });
     }
-    const trigger: Screening["trigger"] = body.context?.subject_type === "sales_order" ? "order_confirmation" : body.context ? "document_finalization" : "manual";
     const screening: Screening = {
       id,
       party_id: partyId,
-      party_name: party.name,
-      party_country: party.country,
-      names_screened: names,
+      trigger: "manual",
+      context_type: null,
+      context_id: null,
+      screened_names: names,
+      screened_country: party.country,
       lists,
-      trigger,
-      context: body.context ?? null,
       ...rollup(found),
+      is_latest: true,
       screened_at: nowIso(),
       screened_by: actor.id,
-      screened_by_name: actor.name,
     };
-    db.screenings = [screening, ...db.screenings];
+    // The previous latest run's undecided matches are superseded: only the latest run's matches can be decided.
+    db.matches = db.matches.map((m) => (m.party_id === partyId && m.status === "pending" ? { ...m, status: "superseded" as const, version: m.version + 1 } : m));
+    db.screenings = [screening, ...db.screenings.map((s) => (s.party_id === partyId ? { ...s, is_latest: false, ...rollup(db.matches.filter((m) => m.screening_id === s.id)) } : s))];
     db.matches = [...found, ...db.matches];
     emit("screening.completed", "screening", id, { party_id: partyId, status: screening.status, pending_count: screening.pending_count });
     return { ...screening, matches: sortMatches(found) };
@@ -189,23 +203,36 @@ export function runScreening(partyId: string, body: ScreeningRun = {}, key?: str
 }
 
 export function decideMatch(matchId: string, body: MatchDecide, ifMatch?: string): ScreeningMatch {
-  need("screening:decide", "Only an owner or a finance person can decide a screening match.");
   const match = db.matches.find((m) => m.id === matchId) ?? notFound("Screening match");
+  if (body.decision === "authorised") {
+    if (!actingAs().permissions.includes("screening:authorise")) fail(403, "Forbidden", "Only an owner can authorise a confirmed match.", { code: "authorise_owner_only", permission: "screening:authorise" });
+  } else need(permissionFor(body.decision), "Only an owner or a finance person can decide a screening match.");
+  const run = db.screenings.find((s) => s.id === match.screening_id);
+  if (match.status === "superseded" || (run && !run.is_latest)) refuse("match_superseded", "A newer screening replaced this one. Decide the match on the party's latest screening.");
   checkVersion(match, ifMatch);
   const issues = validateDecision(match, body);
   if (issues.some((i) => i.code === "already_decided")) refuse("already_decided", DECIDE_ISSUE_TEXT.already_decided);
   if (issues.length) invalid(issues.map((i) => ({ field: i.field, code: i.code, msg: DECIDE_ISSUE_TEXT[i.code] })));
   const actor = actingAs();
-  const next: ScreeningMatch = { ...match, status: body.decision, reason: body.reason.trim(), decided_by: actor.id, decided_by_name: actor.name, decided_at: nowIso(), version: match.version + 1 };
+  const next: ScreeningMatch = {
+    ...match,
+    status: body.decision,
+    decision_reason: body.reason.trim(),
+    authorisation_reference: body.decision === "authorised" ? (body.authorisation_reference ?? "").trim() : null,
+    carried_from_id: null,
+    decided_by: actor.id,
+    decided_at: nowIso(),
+    version: match.version + 1,
+  };
   db.matches = db.matches.map((m) => (m.id === matchId ? next : m));
   db.screenings = db.screenings.map((s) => (s.id === match.screening_id ? { ...s, ...rollup(db.matches.filter((m) => m.screening_id === s.id)) } : s));
   emit("screening_match.decided", "screening_match", matchId, { screening_id: match.screening_id, party_id: match.party_id, decision: body.decision });
   return next;
 }
 
-/** Whether a party's records are held now (an undecided match). Other mocks call this for 409 screening_unresolved. */
+/** Whether a party's records are held now (an undecided match, or a confirmed one without an authorisation). Other mocks call this for 409 screening_unresolved. */
 export function isPartyHeld(partyId: string): boolean {
-  return db.matches.some((m) => m.party_id === partyId && m.status === "pending");
+  return db.matches.some((m) => m.party_id === partyId && (m.status === "pending" || m.status === "confirmed"));
 }
 
 /* ---------------- policies ---------------- */

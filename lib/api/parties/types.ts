@@ -1,6 +1,6 @@
 /**
  * Parties domain types (Group D). Everything the backend publishes comes from the generated contract
- * (`lib/api/schema.d.ts`); only the screenings (not in openapi.json yet) are written by hand below, marked `// MOCK:`.
+ * (`lib/api/schema.d.ts`); everything is generated from it.
  */
 import type { QueryOf, Schema } from "@/lib/api/core/typed";
 
@@ -93,33 +93,6 @@ export type MergeableField =
   | "preferred_channel"
   | "language"
   | "notes";
-
-export type ScreeningResult = "clear" | "potential_match" | "match";
-
-/** MOCK: GET/POST /parties/{party_id}/screenings not in openapi.json. One sanctions / denied-party check (PTY-10). */
-export interface PartyScreening {
-  id: string;
-  party_id: string;
-  /** Lists checked, e.g. "UN consolidated", "OFAC SDN", "EU consolidated", "UK OFSI". */
-  lists: string[];
-  screened_at: string;
-  result: ScreeningResult;
-  /** Required for a potential match or a match: what was found and why it is (not) the party. */
-  note: string | null;
-  /** Provider or tool reference for the check, when there is one. */
-  reference: string | null;
-  reviewer_id: string;
-  reviewer_name: string;
-  created_at: string;
-}
-
-export interface PartyScreeningCreate {
-  lists: string[];
-  screened_at: string;
-  result: ScreeningResult;
-  note?: string | null;
-  reference?: string | null;
-}
 
 /* ---------------- credit limits and exposure (PTY-11, PTY-03e) ---------------- */
 

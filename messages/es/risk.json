@@ -43,7 +43,9 @@
     "matchStatus": {
       "pending": "Requiere decisión",
       "cleared": "Descartada",
-      "confirmed": "Confirmada"
+      "confirmed": "Confirmada",
+      "authorised": "Autorizada",
+      "superseded": "Sustituida por una verificación más reciente"
     },
     "entityType": {
       "individual": "Persona física",
@@ -72,7 +74,8 @@
       "clear": "Descartar coincidencia",
       "confirm": "Confirmar coincidencia",
       "viewEntry": "Ver entrada de la lista",
-      "screenParty": "Verificar una contraparte"
+      "screenParty": "Verificar una contraparte",
+      "authorise": "Autorizar la operación"
     },
     "decide": {
       "title": "Decidir esta coincidencia",
@@ -83,7 +86,12 @@
       "clearTitle": "Descartar esta coincidencia",
       "confirmTitle": "Confirmar esta coincidencia",
       "clearedToast": "Coincidencia descartada. {party} ya no está retenida por ella.",
-      "confirmedToast": "Coincidencia confirmada para {party}. Decide qué pasa con la operación."
+      "confirmedToast": "Coincidencia confirmada para {party}. Decide qué pasa con la operación.",
+      "authoriseTitle": "Autorizar esta operación",
+      "authoriseHelp": "Es la parte de la lista, pero esta operación está permitida (una licencia, una licencia general o mercancías fuera de las medidas). Se levanta la retención de esta parte.",
+      "authorisedToast": "Operación autorizada para {party}. Se levanta la retención.",
+      "referenceLabel": "Licencia o base legal",
+      "referenceHelp": "El número de licencia, la licencia general o el dictamen jurídico que permite esta operación."
     },
     "hold": {
       "title": "Retenida por verificación",
@@ -92,7 +100,9 @@
     },
     "filters": {
       "needsDecision": "Requieren decisión",
-      "all": "Todas las verificaciones"
+      "all": "Todas las verificaciones",
+      "unresolved": "Sin resolver",
+      "latestOnly": "La más reciente por parte"
     },
     "summary": {
       "pending": "{count, plural, one {# coincidencia requiere decisión} other {# coincidencias requieren decisión}}",
@@ -110,7 +120,8 @@
     "issues": {
       "decision_required": "Elige si es la parte de la lista.",
       "reason_too_short": "Indica el motivo en al menos 10 caracteres, para que alguien pueda seguirlo más adelante.",
-      "already_decided": "Otra persona ya decidió esta coincidencia."
+      "already_decided": "Otra persona ya decidió esta coincidencia.",
+      "authorisation_reference_required": "Indique la licencia o la base legal que permite esta operación."
     },
     "noun": "verificaciones",
     "col": {
@@ -123,7 +134,8 @@
       "country": "País",
       "when": "Verificada",
       "matches": "Coincidencias",
-      "by": "Verificada por"
+      "by": "Verificada por",
+      "confirmed": "Confirmadas"
     },
     "listsCount": "{count, plural, one {# lista} other {# listas}}",
     "noMatches": "Sin coincidencias",
@@ -164,7 +176,34 @@
     "matchesCount": "{count, plural, one {# posible coincidencia} other {# posibles coincidencias}}",
     "drawerTitle": "Verificación",
     "drawerSubtitle": "Verificada {when}",
-    "decidingFor": "Decidiendo: {name}"
+    "decidingFor": "Decidiendo: {name}",
+    "carried": "Decisión trasladada de una verificación anterior",
+    "authorisation": "Autorización: {ref}",
+    "noAuthorise": "Solo un propietario puede autorizar una coincidencia confirmada.",
+    "confirmedHold": {
+      "title": "Coincidencia confirmada",
+      "body": "{party} es una coincidencia confirmada. Los pedidos y documentos siguen retenidos hasta que un propietario autorice la operación."
+    },
+    "confirmedOf": "{count, plural, one {# confirmada} other {# confirmadas}}",
+    "entryRef": "Referencia de la entrada",
+    "subList": "Sublista",
+    "listsPanel": {
+      "title": "Listas verificadas",
+      "on": "Activa",
+      "off": "Desactivada",
+      "licenceUnverified": "Licencia sin verificar",
+      "version": "Versión {version} · {count, plural, one {# entrada} other {# entradas}}",
+      "noVersion": "Aún no cargada",
+      "source": "Archivo del editor"
+    },
+    "tab": {
+      "title": "Verificaciones",
+      "empty": "Aún sin verificar. Las partes se verifican al añadirse, al cambiar y cada vez que se actualiza una lista.",
+      "latest": "Más reciente",
+      "open": "Abrir la verificación",
+      "more": "Mostrar más",
+      "state": "Verificación"
+    }
   },
   "insurance": {
     "title": "Pólizas de seguro",
