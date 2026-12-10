@@ -83,8 +83,26 @@ describe("trips in mock mode", () => {
 
   it("answers with the contract's error codes", async () => {
     const trip = await shipmentsApi.createTrip(S8, { leg: "pre_carriage", from_place: "A", to_place: "B", transporter_name: "T" });
-    await expect(shipmentsApi.updateTrip(S8, trip.id, { status: "delivered" }, { ifMatch: etagFor(1) })).rejects.toMatchObject({ status: 409, problem: { details: { code: "trip_transition_invalid" } } });
+    const cancelled = await shipmentsApi.updateTrip(S8, trip.id, { status: "cancelled", notes: "No truck" }, { ifMatch: etagFor(1) });
+    await expect(shipmentsApi.updateTrip(S8, trip.id, { status: "delivered" }, { ifMatch: etagFor(cancelled.version) })).rejects.toMatchObject({ status: 409, problem: { details: { code: "trip_transition_invalid" } } });
     await expect(shipmentsApi.createTrip(S8, { leg: "pre_carriage", from_place: "A", to_place: "B", transporter_name: "T", container_ids: ["not-mine"] })).rejects.toMatchObject({ status: 422, problem: { details: { code: "trip_container_foreign" } } });
     await expect(shipmentsApi.updateTrip(S8, trip.id, { notes: "x" }, { ifMatch: etagFor(9) })).rejects.toMatchObject({ status: 412 });
+  });
+
+  it("checks the status before the version, treats the same status as no move, and asks why a trip is cancelled", async () => {
+    const mk = () => shipmentsApi.createTrip(S8, { leg: "pre_carriage", from_place: "A", to_place: "B", transporter_name: "T" });
+    const trip = await mk();
+    // A same-status request on a trip that can still move is a no-op, not a 409.
+    const same = await shipmentsApi.updateTrip(S8, trip.id, { status: "planned", notes: "x" }, { ifMatch: etagFor(1) });
+    expect(same).toMatchObject({ status: "planned", version: 2 });
+    // Stale ETag plus an invalid move: the meaningful 409 wins over the 412.
+    const gone = await shipmentsApi.updateTrip(S8, trip.id, { status: "cancelled", notes: "No truck" }, { ifMatch: etagFor(2) });
+    await expect(shipmentsApi.updateTrip(S8, trip.id, { status: "planned" }, { ifMatch: etagFor(1) })).rejects.toMatchObject({ status: 409, problem: { details: { code: "trip_transition_invalid" } } });
+    // Any status on a final trip is a move; other edits go through.
+    await expect(shipmentsApi.updateTrip(S8, trip.id, { status: "cancelled" }, { ifMatch: etagFor(gone.version) })).rejects.toMatchObject({ status: 409 });
+    await expect(shipmentsApi.updateTrip(S8, trip.id, { driver_name: "Suresh" }, { ifMatch: etagFor(gone.version) })).resolves.toMatchObject({ driver_name: "Suresh", status: "cancelled" });
+    const other = await mk();
+    await expect(shipmentsApi.updateTrip(S8, other.id, { status: "cancelled" }, { ifMatch: etagFor(1) })).rejects.toMatchObject({ status: 422, problem: { details: { code: "trip_cancel_reason_missing" } } });
+    await expect(shipmentsApi.updateTrip(S8, other.id, { status: "cancelled", notes: "No truck" }, { ifMatch: etagFor(1) })).resolves.toMatchObject({ status: "cancelled" });
   });
 });

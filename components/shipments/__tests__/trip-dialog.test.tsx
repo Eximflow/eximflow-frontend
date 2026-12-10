@@ -73,7 +73,40 @@ describe("TripDialog status", () => {
   });
 });
 
+describe("TripDialog update body", () => {
+  it("sends no status when it did not change: a delivered trip can still be edited", async () => {
+    const t = await dispatchedTrip();
+    const delivered = await shipmentsApi.updateTrip(S8, t.id, { status: "delivered" }, { ifMatch: etagFor(t.version) });
+    const spy = vi.spyOn(shipmentsApi, "updateTrip");
+    const onClose = renderEdit(delivered);
+    fireEvent.change(await screen.findByLabelText(/^Driver$/), { target: { value: "Suresh" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save trip" }));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    const body = spy.mock.calls[0][2];
+    expect(body).toEqual({ driver_name: "Suresh" });
+    expect(body).not.toHaveProperty("status");
+  });
+
+  it("an in-transit trip offers delivered and cancelled", async () => {
+    const t = await dispatchedTrip();
+    const moving = await shipmentsApi.updateTrip(S8, t.id, { status: "in_transit" }, { ifMatch: etagFor(t.version) });
+    renderEdit(moving);
+    fireEvent.keyDown(await screen.findByRole("combobox", { name: /Status/ }), { key: "ArrowDown" });
+    expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["In transit", "Delivered", "Cancelled"]);
+  });
+});
+
 describe("TripDialog errors", () => {
+  it("falls back to the form-level message for a field error the dialog does not show", async () => {
+    const trip = await dispatchedTrip();
+    renderEdit(trip);
+    await screen.findByRole("combobox", { name: /Status/ });
+    vi.spyOn(shipmentsApi, "updateTrip").mockRejectedValueOnce(apiErrorFrom({ title: "Validation failed", status: 422, detail: "Some fields need attention.", errors: [{ loc: ["body", "driver_phone"], msg: "That phone number is not valid.", type: "value_error" }] }));
+    fireEvent.click(screen.getByRole("button", { name: "Save trip" }));
+    expect(await screen.findByText("That phone number is not valid.")).toBeTruthy();
+    expect(screen.getByRole("alert")).toBeTruthy();
+  });
+
   it("ac4_error_messages: field-level 422, form-level 409, and 412 with reload", async () => {
     const trip = await dispatchedTrip();
     const onClose = renderEdit(trip);
@@ -92,7 +125,10 @@ describe("TripDialog errors", () => {
     save();
     expect(await screen.findByText("Someone else changed this trip")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Reload" }));
-    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    // The dialog stays open with the edits; the notice goes.
+    await waitFor(() => expect(screen.queryByText("Someone else changed this trip")).toBeNull());
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Save trip" })).toBeTruthy();
   });
 });
 

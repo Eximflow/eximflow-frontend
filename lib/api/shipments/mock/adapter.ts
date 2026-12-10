@@ -1287,9 +1287,17 @@ export const mockShipmentsApi: ShipmentsApi = {
   updateTrip: (id, tripId, body, opts) => {
     const r = recordOf(id);
     const trip = r.trips.find((t) => t.id === tripId) ?? mockNotFound("Inland trip");
+    // Status before version, as the backend does; only a status in the request is a move, and the same status on a
+    // trip that can still move is a no-op (a final trip refuses any status).
+    const final = trip.status === "delivered" || trip.status === "cancelled";
+    if (body.status && (body.status !== trip.status || final) && !(body.status !== trip.status && canMoveTrip(trip.status, body.status))) {
+      conflict(`A ${trip.status.replace("_", " ")} trip can't move to ${body.status.replace("_", " ")}.`, { code: "trip_transition_invalid" });
+    }
     if (opts.ifMatch && versionOf(opts.ifMatch) !== trip.version) throw mockError(412, "Someone changed this trip after you loaded it.", { current_version: trip.version }, "The record changed since you loaded it");
-    if (body.status && !canMoveTrip(trip.status, body.status)) conflict(`A ${trip.status.replace("_", " ")} trip can't move to ${body.status.replace("_", " ")}.`, { code: "trip_transition_invalid" });
     const next = { ...trip, ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)) } as InlandTrip;
+    if (body.status === "cancelled" && trip.status !== "cancelled" && !next.notes?.trim()) {
+      throw mockError(422, "Say why this trip is cancelled.", { code: "trip_cancel_reason_missing" }, "Unprocessable");
+    }
     if (body.status === "dispatched" && !next.departed_at) next.departed_at = nowIso();
     if (body.status === "delivered" && !next.arrived_at) next.arrived_at = nowIso();
     const issues = validateTrip(next, { permitRequired: r.row.origin_country === "IN", permitLabel: "The e-way bill" });

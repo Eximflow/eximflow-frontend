@@ -35,7 +35,7 @@ test.describe("SHP-18 Inland trips", () => {
     await row.getByRole("button", { name: "Edit" }).click();
     const edit = page.getByRole("dialog", { name: "Edit inland trip" });
     await edit.getByRole("combobox", { name: /Status/ }).click();
-    await expect(page.getByRole("option")).toHaveText(["Planned", "Dispatched", "Cancelled"]);
+    await expect(page.getByRole("option")).toHaveText(["Planned", "Dispatched", "In transit", "Delivered", "Cancelled"]);
     await page.getByRole("option", { name: "Dispatched" }).click();
     await edit.getByRole("button", { name: "Save trip" }).click();
     await expect(edit.getByText(/E-way bill is needed before the truck leaves/).first()).toBeVisible();

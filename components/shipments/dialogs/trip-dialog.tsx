@@ -32,6 +32,33 @@ interface Form {
   notes: string;
 }
 
+function initForm(trip: InlandTrip): Form {
+  return { leg: trip.leg, transporter_party_id: trip.transporter_party_id ?? "", transporter_name: trip.transporter_name ?? "", vehicle_number: trip.vehicle_number ?? "", driver_name: trip.driver_name ?? "", driver_phone: trip.driver_phone ?? "", consignment_note_no: trip.consignment_note_no ?? "", transport_permit_no: trip.transport_permit_no ?? "", transport_permit_valid_until: trip.transport_permit_valid_until, container_ids: trip.container_ids, from_place: trip.from_place, to_place: trip.to_place, planned_departure_at: trip.planned_departure_at, status: trip.status, notes: trip.notes ?? "" };
+}
+
+/** The request fields of a form (what create sends, and what an update is compared on). */
+function toBody(f: Form) {
+  return {
+    leg: f.leg,
+    transporter_party_id: f.transporter_party_id || null,
+    transporter_name: f.transporter_name || null,
+    vehicle_number: f.vehicle_number.trim().toUpperCase() || null,
+    driver_name: f.driver_name || null,
+    driver_phone: f.driver_phone || null,
+    consignment_note_no: f.consignment_note_no || null,
+    transport_permit_no: f.transport_permit_no || null,
+    transport_permit_valid_until: f.transport_permit_valid_until,
+    container_ids: f.container_ids,
+    from_place: f.from_place,
+    to_place: f.to_place,
+    planned_departure_at: f.planned_departure_at,
+    notes: f.notes || null,
+  };
+}
+
+/** Fields the dialog shows an error under; a server error on any other field goes in the form-level message. */
+const INLINE_FIELDS = new Set(["transporter_name", "vehicle_number", "transport_permit_no", "transport_permit_valid_until", "from_place", "to_place", "notes"]);
+
 export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCtx; open: boolean; onClose: () => void; trip?: InlandTrip }) {
   const t = useShipT();
   const l = looseT(t);
@@ -41,11 +68,12 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
   const exportSide = d.trade_direction === "export";
   const init = (): Form =>
     trip
-      ? { leg: trip.leg, transporter_party_id: trip.transporter_party_id ?? "", transporter_name: trip.transporter_name ?? "", vehicle_number: trip.vehicle_number ?? "", driver_name: trip.driver_name ?? "", driver_phone: trip.driver_phone ?? "", consignment_note_no: trip.consignment_note_no ?? "", transport_permit_no: trip.transport_permit_no ?? "", transport_permit_valid_until: trip.transport_permit_valid_until, container_ids: trip.container_ids, from_place: trip.from_place, to_place: trip.to_place, planned_departure_at: trip.planned_departure_at, status: trip.status, notes: trip.notes ?? "" }
+      ? initForm(trip)
       : { leg: exportSide ? "pre_carriage" : "on_carriage", transporter_party_id: "", transporter_name: "", vehicle_number: "", driver_name: "", driver_phone: "", consignment_note_no: "", transport_permit_no: "", transport_permit_valid_until: null, container_ids: d.containers.map((c) => c.id), from_place: exportSide ? (d.place_of_receipt ?? "") : (d.pod ?? ""), to_place: exportSide ? (d.pol ?? "") : (d.place_of_delivery ?? ""), planned_departure_at: null, status: "planned", notes: "" };
   const [f, setF] = useState<Form>(init);
   const [tried, setTried] = useState(false);
   const trips = useShipmentTrips(ctx.id, { enabled: open });
+  const fresh = trip ? trips.data?.find((x) => x.id === trip.id) : undefined;
   const create = useCreateTrip(ctx.id);
   const update = useUpdateTrip(ctx.id);
   const busy = create.isPending || update.isPending;
@@ -73,6 +101,7 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
   const reasonMissing = cancelling && !f.notes.trim();
   const apiError = create.error ?? update.error;
   const serverFields = fieldErrorsOf(apiError);
+  const hiddenFields = Object.keys(serverFields).filter((k) => !INLINE_FIELDS.has(k));
   const err = (field: string) => {
     if (serverFields[field]) return serverFields[field];
     if (!tried) return undefined;
@@ -85,35 +114,28 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
     e.preventDefault();
     setTried(true);
     if (issues.length || reasonMissing) return;
-    const body = {
-      leg: f.leg,
-      transporter_party_id: f.transporter_party_id || null,
-      transporter_name: f.transporter_name || null,
-      vehicle_number: f.vehicle_number.trim().toUpperCase() || null,
-      driver_name: f.driver_name || null,
-      driver_phone: f.driver_phone || null,
-      consignment_note_no: f.consignment_note_no || null,
-      transport_permit_no: f.transport_permit_no || null,
-      transport_permit_valid_until: f.transport_permit_valid_until,
-      container_ids: f.container_ids,
-      from_place: f.from_place,
-      to_place: f.to_place,
-      planned_departure_at: f.planned_departure_at,
-      notes: f.notes || null,
-    };
+    const body = toBody(f);
     const done = () => {
       toast(trip ? t("trip.saved") : t("trip.created"), { tone: "ok" });
       onClose();
     };
-    if (trip) update.mutate({ trip, body: { ...body, status: f.status } }, { onSuccess: done });
+    if (trip) {
+      // Only what changed (so a reload keeps someone else's edits to the other fields); the status only when it
+      // moves: the backend treats any status on a delivered or cancelled trip as a move.
+      const before = toBody(initForm(trip));
+      const changed = Object.fromEntries(Object.entries(body).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(before[k as keyof typeof before])));
+      const sent = f.status !== trip.status ? { ...changed, status: f.status } : changed;
+      update.mutate({ trip: fresh ?? trip, body: sent }, { onSuccess: done });
+    }
     else create.mutate(body, { onSuccess: done });
   };
 
   // A new trip is always planned; an existing one can stay as it is or move to a later status.
   const statuses: InlandTripStatus[] = trip ? [trip.status, ...TRIP_FLOW[trip.status]] : ["planned"];
+  // The list refetches when a save settles; Reload clears the notice and keeps the edits, and the next save uses the fresh version.
   const reload = () => {
     void trips.refetch();
-    onClose();
+    update.reset();
   };
   const conflict = isApiError(apiError, "precondition_failed");
   return (
@@ -164,7 +186,11 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
             {t("trip.conflictBody")}
           </Callout>
         ) : (
-          <DialogError error={Object.keys(serverFields).length ? null : apiError} />
+          <DialogError error={hiddenFields.length || !Object.keys(serverFields).length ? apiError : null}>
+            {hiddenFields.map((k) => (
+              <div key={k}>{serverFields[k]}</div>
+            ))}
+          </DialogError>
         )}
       </form>
     </Dialog>
