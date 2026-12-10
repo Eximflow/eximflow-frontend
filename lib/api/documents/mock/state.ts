@@ -7,6 +7,8 @@
  */
 import { etagFor, versionOf } from "@/lib/api/core/etag";
 import { mockError, mockNotFound } from "@/lib/api/core/mock";
+import { shipmentsDb } from "@/lib/api/shipments/mock/state";
+import { isShipmentId } from "@/lib/api/shipments/shipment-key";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { currentDemo } from "@/lib/auth/demo";
 import { mockAiFeatures } from "@/lib/api/me/mock";
@@ -19,7 +21,7 @@ import { apply as applyOverrides, carried, changes as overrideChanges, diff as d
 import { applyUpdate, isOverdue, refusedFields, settled, statusFromDocument, validateCreate, validateWaive } from "../logic/requirements";
 import { notFinal, renumber, validateItems } from "../logic/sets";
 import { composeSubject, FIELD_GROUP_ORDER } from "../logic/status";
-import { applyDefault, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
+import { applyDefault, availableLanguages, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
 import { mimeOf, validateFile, validateUploadMeta, UPLOAD_MAX_BYTES, UPLOAD_MIME_TYPES } from "../logic/upload";
 import type {
   ApprovalRead,
@@ -84,7 +86,7 @@ import type {
 import { BUILTIN_TEMPLATES, builtinSource, composeContext, documentHtml, sampleContext, templateView as templateViewOf } from "./compose";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
 import { generatedPages, receivedPages, slotBox } from "./pages";
-import { buildSeed, DAY_MS, extractionFor, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
+import { buildSeed, DAY_MS, extractionFor, fullWording, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
 import { CANONICAL_FIELDS, CHECK_RULES, DOCUMENT_TYPES, EXPECTED_FIELDS, fieldMeta, lcValues, masterValues, PARTIES, printedValues, PURCHASE_ORDERS, QUOTATIONS, receivedBaseValues, SALES_ORDERS, SHIPMENTS, shipmentSpec, type ShipmentSpec, typeName } from "./world";
 
 /* ---------------- state ---------------- */
@@ -1362,8 +1364,18 @@ export function aiCheckShipment(shipmentId: string): CheckWorkflow {
   return structuredClone({ shipment_id: run.shipment_id, check_run: run, ai_reviews: reviews, corrections, ai_run_ids: [aiRun], cost_usd: (0.004 * Math.max(1, reviews.length)).toFixed(4) });
 }
 
+/** The shipment for a path id: an id, never a reference (the backend answers 422 for anything that isn't a UUID). The shipments demo's ids resolve through their reference. */
+function shipmentByPathId(id: string): ShipmentSpec | undefined {
+  const own = SHIPMENTS.find((s) => s.id === id);
+  if (own) return own;
+  const ref = shipmentsDb().shipments.get(id)?.row.ref;
+  if (ref) return shipmentSpec(ref);
+  if (!isShipmentId(id)) throw mockError(422, "The shipment id must be a UUID.", { field: "shipment_id" }, "Invalid request");
+  return undefined;
+}
+
 export function consistency(shipmentId: string): ConsistencyRead {
-  const spec = shipmentSpec(shipmentId);
+  const spec = shipmentByPathId(shipmentId);
   if (!spec) throw mockError(404, "Shipment not found.", undefined, "Not found");
   const last = [...state.checkRuns].reverse().find((r) => r.shipment_id === spec.id);
   return matrix({ id: spec.id, ref: spec.ref }, CHECK_RULES, sourcesFor(spec), state.discrepancies.filter((d) => d.shipment_id === spec.id), last ? { id: last.id, at: last.finished_at ?? last.started_at } : null);
@@ -1691,15 +1703,27 @@ function variantOf(type: ComposeDocType, id: string): TemplateVariant {
 
 export const listVariants = (type: ComposeDocType) => structuredClone(state.variants.filter((v) => v.document_type_code === type && !v.archived_at).sort((a, b) => a.party_name.localeCompare(b.party_name)));
 
+/** Same checks as the backend: wording can't carry template syntax; the language must be one compose can print. */
+function checkVariantInput(type: ComposeDocType, body: { locale?: string | null; wording?: TemplateVariantUpdate["wording"] }) {
+  for (const text of Object.values(body.wording ?? {})) {
+    if (typeof text === "string" && (text.includes("{{") || text.includes("{%"))) throw mockError(422, "Remove {{ or {% from the wording.", { code: "variant_wording_invalid" });
+  }
+  if (body.locale) {
+    const available = availableLanguages(state.templates, BUILTIN_TEMPLATES, type);
+    if (!available.includes(body.locale.split("-")[0])) throw mockError(422, `Documents can't print in ${body.locale} yet.`, { code: "language_unavailable", available });
+  }
+}
+
 export function createVariant(type: ComposeDocType, body: TemplateVariantCreate, idempotencyKey?: string): TemplateVariant {
   require("settings:manage", "change templates");
   return once(idempotencyKey, () => {
     const party = Object.values(PARTIES).find((p) => partyId(p.key) === body.party_id);
-    if (!party) throw mockError(422, "Choose a buyer from your parties.", { field: "party_id" });
+    if (!party) throw mockError(422, "Choose a customer or consignee.", { code: "variant_party_invalid", field: "party_id" });
+    checkVariantInput(type, body);
     if (variantFor(state.variants, type, body.party_id)) throw mockError(409, `${party.name} already has a variant for this document.`, { code: "variant_exists" });
     if (body.template_id) {
       const t = templateOf(body.template_id);
-      if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { field: "template_id" });
+      if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { code: "variant_template_mismatch", field: "template_id" });
     }
     const v: TemplateVariant = {
       id: newId("variant"),
@@ -1710,7 +1734,7 @@ export function createVariant(type: ComposeDocType, body: TemplateVariantCreate,
       locale: body.locale ?? party.language,
       template_id: body.template_id ?? null,
       options: { show_hs_codes: true, show_net_weight: true, show_origin_per_line: false, show_unit_prices: type !== "PL", show_buyer_po: true, amount_in_words: type === "CI" || type === "PI", ...(body.options ?? {}) },
-      wording: body.wording ?? {},
+      wording: fullWording(body.wording ?? {}),
       notes: body.notes ?? null,
       version: 1,
       created_at: now(),
@@ -1727,14 +1751,17 @@ export function updateVariant(type: ComposeDocType, id: string, body: TemplateVa
   require("settings:manage", "change templates");
   const v = variantOf(type, id);
   checkIfMatch(v.version, ifMatch);
+  checkVariantInput(type, body);
   if (body.template_id) {
     const t = templateOf(body.template_id);
-    if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { field: "template_id" });
+    if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { code: "variant_template_mismatch", field: "template_id" });
   }
-  if (body.locale !== undefined) v.locale = body.locale;
+  // null puts the language back to the buyer's own.
+  if (body.locale !== undefined) v.locale = body.locale ?? Object.values(PARTIES).find((p) => partyId(p.key) === v.party_id)?.language ?? "en";
   if (body.template_id !== undefined) v.template_id = body.template_id;
   if (body.options) v.options = { ...v.options, ...body.options };
-  if (body.wording) v.wording = { ...v.wording, ...body.wording };
+  // Only slots that are sent change; null clears one.
+  if (body.wording) v.wording = fullWording({ ...v.wording, ...Object.fromEntries(Object.entries(body.wording).filter(([, x]) => x !== undefined)) });
   if (body.notes !== undefined) v.notes = body.notes;
   v.version += 1;
   v.updated_at = now();

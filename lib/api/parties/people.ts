@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Names for the people ids the parties API returns (`details_changed_by`, `verified_by`, screening reviewers).
+ * Names for the people ids the parties API returns (`details_changed_by`, `verified_by`).
  * The workspace's members list answers in both modes; in mock mode the demo identities (whose ids the parties
  * fixtures use) fill any gap. Unknown ids read as null so the screen can say "a colleague".
  */

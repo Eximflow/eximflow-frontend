@@ -1116,7 +1116,16 @@
     "archived": "Paramètres de {party} retirés",
     "printsIn": "Imprimé en {language}",
     "preview": "Aperçu dans la langue de l’acheteur",
-    "previewNote": "Données d’exemple ; les documents de l’acheteur utilisent ses propres enregistrements."
+    "previewNote": "Données d’exemple ; les documents de l’acheteur utilisent ses propres enregistrements.",
+    "helper": "Les documents générés pour cet acheteur suivent ces choix, sauf si vous choisissez un modèle ou une langue à la génération.",
+    "errors": {
+      "language_unavailable": "Les documents ne peuvent pas encore être imprimés en {language}. Disponibles : {available}.",
+      "language_unavailableNone": "Les documents ne peuvent pas encore être imprimés en {language}.",
+      "variant_party_invalid": "Choisissez un client ou un destinataire",
+      "variant_exists": "Cet acheteur a déjà une variante pour ce document",
+      "variant_wording_invalid": "Retirez '{{' ou '{%' du texte",
+      "variant_template_mismatch": "Choisissez un modèle du même type de document"
+    }
   },
   "designer": {
     "title": "{type} · concepteur",

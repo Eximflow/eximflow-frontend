@@ -1,24 +1,78 @@
 {
+  "ui": {
+    "gallery": {
+      "title": "Druckvorlagen",
+      "subtitle": "Zwanzig Handelsdokumente, jedes auf A4 oder Letter in sieben Sprachen druckbar.",
+      "search": "Vorlagen oder PRN-IDs suchen",
+      "searchLabel": "Vorlagen suchen",
+      "previewIn": "Vorschau in",
+      "all": "Alle",
+      "count": "{count, plural, one {# Vorlage} other {# Vorlagen}}",
+      "samples": "{count, plural, one {# Muster} other {# Muster}}",
+      "open": "{title} öffnen",
+      "emptyTitle": "Keine Vorlage passt zu „{query}“",
+      "emptyBody": "Versuchen Sie einen Dokumentnamen wie „Rechnung“, eine Bildschirm-ID wie PRN-04 oder ein Land.",
+      "clear": "Suche leeren",
+      "pages": "Seitenköpfe wiederholen sich, Summen werden übertragen",
+      "back": "Dokumente",
+      "groupLabel": "Dokumentgruppe"
+    },
+    "group": {
+      "sales": "Verkauf",
+      "shipping": "Versand",
+      "bank": "Bank",
+      "compliance": "Compliance"
+    },
+    "preview": {
+      "back": "Alle Vorlagen",
+      "language": "Dokumentsprache",
+      "paper": "Papier",
+      "zoom": "Zoom",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "fit": "An Breite anpassen",
+      "print": "Drucken oder PDF speichern",
+      "printShort": "Drucken",
+      "sample": "Muster",
+      "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+      "buyerLanguage": "Sprache des Käufers",
+      "loading": "Dokument wird vorbereitet…",
+      "notFoundTitle": "Dieses Dokument existiert nicht",
+      "notFoundBody": "Es wurde möglicherweise durch eine neuere Version ersetzt. Öffnen Sie die Vorlagen, um ein anderes Dokument zu wählen.",
+      "forbiddenTitle": "Für Ihre Rolle ausgeblendet",
+      "forbiddenBody": "Ihre Rolle kann dieses Dokument nicht öffnen. Bitten Sie einen Workspace-Admin um Zugriff auf Dokumente.",
+      "errorTitle": "Das Dokument konnte nicht geladen werden",
+      "errorBody": "Der Dokumentdienst antwortet nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "retry": "Erneut versuchen",
+      "unknownKindTitle": "Es gibt keine Druckvorlage namens „{kind}“",
+      "shortcuts": "Tastenkürzel: + und − zoomen, 0 passt an die Breite an, P druckt",
+      "rtl": "Rechts nach links"
+    },
+    "paperSize": {
+      "A4": "A4",
+      "Letter": "Letter"
+    }
+  },
   "kinds": {
     "quotation": "Angebot",
-    "proforma-invoice": "Proformarechnung",
+    "proforma-invoice": "Proforma-Rechnung",
     "purchase-order": "Bestellung",
     "commercial-invoice": "Handelsrechnung",
     "packing-list": "Packliste",
     "shipping-instructions": "Verschiffungsanweisung",
     "vgm": "VGM-Erklärung",
     "bill-of-exchange": "Wechsel",
-    "bank-covering-letter": "Einreichungsschreiben an die Bank",
+    "bank-covering-letter": "Begleitschreiben an die Bank",
     "beneficiary-certificate": "Begünstigtenbescheinigung",
     "shipment-advice": "Versandanzeige",
-    "certificate-of-origin": "Daten zum Ursprungszeugnis",
-    "non-hazardous-declaration": "Erklärung über Nicht-Gefahrgut",
-    "cha-authority": "Vollmacht für den Zollagenten",
-    "dg-declaration": "Gefahrguterklärung",
+    "certificate-of-origin": "Daten für das Ursprungszeugnis",
+    "non-hazardous-declaration": "Erklärung zur Nichtgefährlichkeit",
+    "cha-authority": "Vollmacht für den Zollbeauftragten",
+    "dg-declaration": "Gefahrgutdeklaration",
     "insurance-declaration": "Versicherungsdeklaration",
     "certificate-of-analysis": "Analysenzertifikat",
-    "customs-invoice": "Zollfaktura",
-    "labels": "Etiketten und Markierungen",
+    "customs-invoice": "Zollrechnung",
+    "labels": "Etiketten und Versandmarkierungen",
     "bank-letter": "Schreiben an die Bank"
   },
   "doc": {
@@ -38,7 +92,7 @@
       "sameAsConsignee": "Wie Empfänger",
       "shipper": "Ablader",
       "preparedFor": "Erstellt für",
-      "deliverTo": "Lieferanschrift",
+      "deliverTo": "Lieferung an",
       "deliveryDate": "Liefertermin",
       "vendor": "Verkäufer (Ausführer)",
       "purchaser": "Käufer",
@@ -47,8 +101,8 @@
       "payment": "Zahlungsbedingungen",
       "validUntil": "Gültig bis",
       "leadTime": "Lieferzeit",
-      "mode": "Verkehrsträger",
-      "pol": "Ladehafen",
+      "mode": "Transportart",
+      "pol": "Verladehafen",
       "pod": "Löschhafen",
       "finalDestination": "Endbestimmung",
       "vessel": "Schiff / Reise",
@@ -69,7 +123,7 @@
       "amountInWords": "Betrag in Worten",
       "bankDetails": "Bankverbindung für die Zahlung",
       "lcBeneficiary": "Für die Eröffnung eines Akkreditivs",
-      "termsConditions": "Bedingungen",
+      "termsConditions": "Allgemeine Bedingungen",
       "declarations": "Erklärungen"
     },
     "ref": {
@@ -89,7 +143,7 @@
       "rail": "Schiene"
     },
     "col": {
-      "description": "Warenbezeichnung",
+      "description": "Warenbeschreibung",
       "hs": "HS-Code",
       "origin": "Ursprung",
       "quantity": "Menge",
@@ -99,14 +153,14 @@
       "batch": "Charge",
       "netKg": "Netto kg",
       "grossKg": "Brutto kg",
-      "cbm": "m³",
+      "cbm": "CBM",
       "container": "Container",
       "type": "Typ",
       "seal": "Plombe"
     },
     "table": {
-      "carriedForward": "Übertrag",
-      "broughtForward": "Übertrag von Vorseite",
+      "carriedForward": "Übertrag auf die nächste Seite",
+      "broughtForward": "Übertrag von der Vorseite",
       "continued": "Fortsetzung",
       "empty": "Dieses Dokument enthält keine Positionen"
     },
@@ -115,21 +169,21 @@
       "insurance": "Versicherung",
       "packing": "Verpackung",
       "discount": "Rabatt",
-      "handling": "Umschlag",
+      "handling": "Handling",
       "tax": "Steuer",
-      "advance": "Fällige Anzahlung"
+      "advance": "Vorauszahlung fällig"
     },
     "total": {
       "subtotal": "Zwischensumme",
       "total": "Gesamt{incoterm}",
-      "balance": "Restbetrag bei Verschiffung",
+      "balance": "Restbetrag bei Versand",
       "quantity": "Gesamtmenge"
     },
     "bank": {
       "beneficiary": "Begünstigter",
       "bank": "Bank",
       "account": "Kontonr.",
-      "routing": "Bankleitzahl",
+      "routing": "Bankleitzahl / Routing-Code",
       "intermediary": "Zwischenbank",
       "advisingBank": "Avisierende Bank"
     },
@@ -140,13 +194,13 @@
       "placeDateLabel": "Ort und Datum"
     },
     "note": {
-      "quotation": "Dieses Angebot gilt bis {date}. Die Preise unterliegen den oben genannten Bedingungen.",
-      "proforma": "Proformarechnung für die Anzahlung und die Einfuhrformalitäten; gültig bis {date}. Keine Zahlungsaufforderung für Abgaben.",
-      "purchaseOrder": "Bitte geben Sie {number} auf Rechnung, Lieferschein und jedem Packstück an."
+      "quotation": "Dieses Angebot ist gültig bis {date}. Die Preise unterliegen den oben genannten Bedingungen.",
+      "proforma": "Proforma-Rechnung für Vorauszahlung und Einfuhrformalitäten; gültig bis {date}. Keine Zahlungsaufforderung für Zoll.",
+      "purchaseOrder": "Bitte geben Sie {number} auf Ihrer Rechnung, dem Lieferschein und jedem Packstück an."
     },
     "letter": {
       "to": "An",
-      "attn": "z. Hd. {name}",
+      "attn": "Zu Händen: {name}",
       "salutation": "Sehr geehrte Damen und Herren,"
     },
     "pl": {
@@ -154,70 +208,70 @@
     },
     "si": {
       "subtitle": "An {carrier}",
-      "blInstructions": "Anweisungen für das Konnossement",
+      "blInstructions": "Konnossementsanweisungen",
       "blType": "Dokument",
       "bl": {
         "original": "Original-Konnossement",
         "seaway": "Seefrachtbrief",
-        "telex": "Telex-Release"
+        "telex": "Telex-Freigabe"
       },
       "originals": "Originale und Kopien",
       "originalsCopies": "{originals} Originale, {copies} Kopien",
       "freight": "Fracht",
       "freightPrepaid": "Vorausbezahlt",
-      "freightCollect": "Zahlbar am Bestimmungsort",
+      "freightCollect": "Zahlbar bei Empfang",
       "payableAt": "Zahlbar in",
-      "goods": "Anzahl und Art der Packstücke; Warenbezeichnung",
+      "goods": "Anzahl und Art der Packstücke; Warenbeschreibung",
       "special": "Besondere Anweisungen",
-      "note": "Bitte drucken Sie die Felder genau wie angegeben. Senden Sie den Konnossemententwurf vor Ausstellung der Originale zur Freigabe."
+      "note": "Bitte drucken Sie die Felder genau wie dargestellt. Senden Sie den Konnossementsentwurf zur Freigabe, bevor Originale ausgestellt werden."
     },
     "vgm": {
-      "subtitle": "Verifizierte Bruttomasse nach SOLAS Kapitel VI, Regel 2",
-      "method": "Wiegemethode",
+      "subtitle": "Verifizierte Bruttomasse gemäß SOLAS Kapitel VI, Regel 2",
+      "method": "Wiegeverfahren",
       "method1": "Methode 1",
       "method2": "Methode 2",
-      "method1Detail": "Der gepackte Container wurde auf einer geeichten Waage gewogen.",
-      "method2Detail": "Alle Packstücke und die Ladung wurden gewogen und zur Tara des Containers addiert.",
+      "method1Detail": "Der gepackte Container wurde auf kalibrierter Waage gewogen.",
+      "method2Detail": "Alle Packstücke und die Ladung wurden gewogen und zur Leermasse des Containers addiert.",
       "cargo": "Ladung kg",
-      "tare": "Tara kg",
+      "tare": "Leergewicht kg",
       "vgm": "VGM kg",
-      "maxGross": "Max. brutto kg",
-      "weighbridge": "Verwiegung",
+      "maxGross": "Max. Bruttogewicht kg",
+      "weighbridge": "Wiegung",
       "station": "Wiegestation",
-      "certificate": "Wiegeschein",
+      "certificate": "Wiegebescheinigung",
       "weighed": "Gewogen am",
       "statement": "{company} erklärt, dass die oben angegebene verifizierte Bruttomasse gemäß SOLAS Kapitel VI, Regel 2, ermittelt wurde und korrekt ist.",
       "signatory": "Bevollmächtigter Unterzeichner des Abladers"
     },
     "advice": {
-      "subject": "Versandanzeige zu Rechnung {invoice}",
-      "subjectInsurer": "Deklaration unter Generalpolice {policy}, Rechnung {invoice}",
-      "body": "Wir freuen uns, Ihnen mitzuteilen, dass die Ware unserer Rechnung {invoice} wie unten angegeben verschifft wurde. Die Versanddokumente folgen auf dem vereinbarten Weg.",
-      "bodyInsurer": "Wir deklarieren die folgende Sendung unter der Generalpolice {policy} mit Deckung ab Verladedatum. Rechnung {invoice} liegt bei.",
-      "goods": "Ware",
+      "subject": "Versandanzeige zur Rechnung {invoice}",
+      "subjectInsurer": "Versanderklärung unter Generalpolice {policy}, Rechnung {invoice}",
+      "body": "Wir teilen Ihnen mit, dass die Waren zu unserer Rechnung {invoice} wie unten angegeben versandt wurden. Die Versanddokumente folgen auf dem vereinbarten Weg.",
+      "bodyInsurer": "Wir erklären die folgende Sendung unter Generalpolice {policy} zur Deckung ab dem Ladedatum. Rechnung {invoice} liegt bei.",
+      "goods": "Waren",
       "invoiceValue": "Rechnungswert",
-      "closing": "Bitte veranlassen Sie die Verzollung und melden Sie uns Abweichungen bei Ankunft. Vielen Dank für Ihren Auftrag."
+      "closing": "Bitte veranlassen Sie die Zollabfertigung und informieren Sie uns bei Ankunft über Abweichungen. Vielen Dank für Ihr Vertrauen."
     },
     "tenor": {
       "sight": "Bei Sicht",
       "days-after-sight": "{days} Tage nach Sicht",
-      "days-after-bl": "{days} Tage nach Konnossementsdatum",
+      "days-after-bl": "{days} Tage nach Datum des Konnossements",
       "days-after-invoice": "{days} Tage nach Rechnungsdatum"
     },
     "boe": {
-      "first": "Prima-Wechsel (Sekunda nicht bezahlt)",
-      "second": "Sekunda-Wechsel (Prima nicht bezahlt)",
-      "firstOf": "Prima-Wechsel",
-      "secondOf": "Sekunda-Wechsel",
+      "first": "Erste Ausfertigung (zweite unbezahlt)",
+      "second": "Zweite Ausfertigung (erste unbezahlt)",
+      "firstOf": "Erste Ausfertigung",
+      "secondOf": "Zweite Ausfertigung",
       "exchangeFor": "Wechsel über",
-      "body": "{tenor} zahlen Sie gegen diesen {copy} an die Order von {payee} den Betrag von {amount}, in Worten",
+      "body": "{tenor} gegen diesen {copy} zahlen Sie an die Order von {payee} den Betrag von {amount}, als Gegenwert",
       "value": "Wert erhalten.",
-      "drawnUnder": "Gezogen unter Akkreditiv {lc} vom {date}, eröffnet durch {bank}.",
+      "drawnUnder": "Gezogen unter Akkreditiv {lc} vom {date}, ausgestellt von {bank}.",
       "invoice": "Gegen Rechnung {invoice}.",
       "drawee": "An (Bezogener)",
       "tenor": "Laufzeit",
       "drawer": "Für und im Namen von {company} (Aussteller)",
-      "footnote": "Ausgestellt in zwei Ausfertigungen; nur eine ist zu bezahlen."
+      "footnote": "Zwei Ausfertigungen ausstellen; nur eine zahlen."
     },
     "collection": {
       "lc": "Negoziierung unter Akkreditiv",
@@ -226,18 +280,18 @@
     },
     "cover": {
       "subject": "{route}: Rechnung {invoice} über {amount}",
-      "bodyLc": "Wir überreichen Ihnen die folgenden Dokumente unter Akkreditiv {lc} und bitten Sie, diese zu negoziieren und den Erlös wie angegeben gutzuschreiben.",
-      "bodyCollection": "Wir überreichen Ihnen die folgenden Dokumente zum Inkasso ({route}) und bitten Sie, sie mit den nachstehenden Weisungen an die Inkassobank weiterzuleiten.",
+      "bodyLc": "Wir übersenden die unten aufgeführten Dokumente, gezogen unter Akkreditiv {lc}, und bitten Sie, sie zu negoziieren und den Erlös wie angewiesen gutzuschreiben.",
+      "bodyCollection": "Wir übersenden die unten aufgeführten Dokumente zum Inkasso auf {route}-Basis und bitten Sie, sie mit den folgenden Anweisungen an die Inkassobank weiterzuleiten.",
       "collectingBank": "Inkassobank",
       "creditAccount": "Gutschrift auf Konto",
       "document": "Dokument",
       "originals": "Originale",
       "copies": "Kopien",
       "totalDocs": "{count, plural, one {# Dokument} other {# Dokumente}}",
-      "instructions": "Weisungen",
+      "instructions": "Anweisungen",
       "rules": "Regeln",
-      "ucp": "Es gelten die Einheitlichen Richtlinien und Gebräuche für Dokumenten-Akkreditive, ICC-Publikation Nr. 600.",
-      "urc": "Es gelten die Einheitlichen Richtlinien für Inkassi, ICC-Publikation Nr. 522."
+      "ucp": "Es gelten die Einheitlichen Richtlinien und Gebräuche für Dokumentenakkreditive der ICC, Publikation Nr. 600.",
+      "urc": "Es gelten die Einheitlichen Richtlinien für Inkassi der ICC, Publikation Nr. 522."
     },
     "docs": {
       "billOfExchange": "Wechsel",
@@ -250,160 +304,160 @@
       "certificateOfAnalysis": "Analysenzertifikat"
     },
     "instr": {
-      "negotiate": "Negoziieren Sie die Dokumente unter dem Akkreditiv und fordern Sie die Deckung gemäß dessen Bedingungen an.",
-      "discrepancies": "Bei Unstimmigkeiten kontaktieren Sie uns vor Versand der Dokumente; negoziieren Sie nicht unter Vorbehalt ohne unsere Zustimmung.",
-      "release-dp": "Händigen Sie die Dokumente dem Bezogenen nur gegen Zahlung aus.",
-      "protest-no": "Bei Nichtzahlung keinen Protest erheben; benachrichtigen Sie uns per SWIFT mit Angabe des Grundes.",
-      "advise-swift": "Melden Sie Zahlung oder Nichtzahlung per SWIFT.",
-      "storage": "Ware bei Ankunft nicht ohne unsere Weisung einlagern oder versichern.",
-      "charges-drawee": "Spesen außerhalb unseres Landes gehen zulasten des Bezogenen.",
-      "charges-drawer": "Alle Spesen gehen zu unseren Lasten.",
+      "negotiate": "Negoziieren Sie die Dokumente unter dem Akkreditiv und fordern Sie die Erstattung gemäß dessen Bedingungen an.",
+      "discrepancies": "Falls Sie Abweichungen feststellen, kontaktieren Sie uns vor dem Versand der Dokumente; negoziieren Sie nicht unter Vorbehalt ohne unsere Zustimmung.",
+      "release-dp": "Geben Sie die Dokumente dem Bezogenen nur gegen Zahlung heraus.",
+      "protest-no": "Erheben Sie bei Nichtzahlung keinen Protest; teilen Sie uns den Grund per SWIFT mit.",
+      "advise-swift": "Teilen Sie uns die Zahlung oder Nichtzahlung per SWIFT mit.",
+      "storage": "Lagern oder versichern Sie die Ware bei Ankunft nicht ohne unsere Anweisung.",
+      "charges-drawee": "Gebühren außerhalb unseres Landes gehen zu Lasten des Bezogenen.",
+      "charges-drawer": "Alle Gebühren gehen zu unseren Lasten.",
       "credit": "Schreiben Sie den Erlös unserem Konto {account} gut."
     },
     "cert": {
-      "heading": "Begünstigtenbescheinigung",
-      "intro": "Wir, {company}, Begünstigte des Akkreditivs {lc}, bescheinigen hiermit:",
-      "applicant": "Auftraggeber",
-      "lcDate": "Eröffnungsdatum",
+      "heading": "Bescheinigung des Begünstigten",
+      "intro": "Wir, {company}, Begünstigte des Akkreditivs {lc}, bescheinigen Folgendes:",
+      "applicant": "Antragsteller",
+      "lcDate": "Ausstellungsdatum",
       "issuingBank": "Eröffnende Bank",
-      "docs-sent": "Ein Satz nicht begebbarer Versanddokumente wurde innerhalb von {days} Tagen nach Verschiffung per Kurier an {applicant} gesandt.",
-      "origin": "Die Ware ist {country} Ursprungs.",
-      "packing": "Die Ware ist in neuer, exportgerechter und seemäßiger Verpackung verpackt.",
-      "advice-insurer": "Die Versandanzeige wurde innerhalb von {days} Tagen nach Verschiffung an den Versicherer des Auftraggebers gesandt.",
-      "vessel-age": "Das befördernde Schiff ist nicht älter als {years} Jahre.",
-      "labels": "Jedes Packstück ist mit Bestellnummer sowie Netto- und Bruttogewicht gekennzeichnet."
+      "docs-sent": "Ein Satz nicht übertragbarer Versanddokumente wurde innerhalb von {days} Tagen nach Verschiffung per Kurier an {applicant} gesandt.",
+      "origin": "Die Waren haben Ursprung in {country}.",
+      "packing": "Die Waren sind in neuer, exporttauglicher Verpackung für den Seetransport verpackt.",
+      "advice-insurer": "Die Versandanzeige wurde innerhalb von {days} Tagen nach Verschiffung an den Versicherer des Antragstellers gesandt.",
+      "vessel-age": "Das Beförderungsschiff ist nicht älter als {years} Jahre.",
+      "labels": "Jedes Packstück ist mit der Bestellnummer sowie Netto- und Bruttogewicht gekennzeichnet."
     },
     "bankLetter": {
       "account": "Unser Konto",
       "field": "Feld",
-      "from": "Derzeit",
+      "from": "Bisher",
       "to": "Bitte ändern in",
       "enclosures": "Anlagen",
-      "closing": "Wir bitten um baldige Bearbeitung und danken für Ihre Unterstützung.",
+      "closing": "Wir bitten um zügiges Handeln und danken Ihnen für Ihre Unterstützung.",
       "realisation-extension": {
-        "title": "Antrag auf Verlängerung der Erlösfrist",
+        "title": "Antrag auf Verlängerung der Realisierungsfrist",
         "ref": "Ausfuhranmeldung und Rechnung",
-        "subject": "Verlängerung der Frist für den Ausfuhrerlös: {sb}, Rechnung {invoice}",
-        "body": "Der Ausfuhrerlös von {amount} aus {sb} vom {sbDate} (Rechnung {invoice}, Käufer {buyer}) ist am {due} fällig. Wir beantragen eine Verlängerung bis {newDate}.",
-        "reason": "Der Käufer hat die Zahlung bestätigt, benötigt aber wegen einer Verzögerung im Bestimmungshafen mehr Zeit; seine Bestätigung liegt bei.",
-        "enclosures": "Kopie der Ausfuhranmeldung und der Rechnung; Zahlungsbestätigung des Käufers; Aufstellung offener Wechsel."
+        "subject": "Verlängerung der Frist zur Realisierung des Exporterlöses: {sb}, Rechnung {invoice}",
+        "body": "Der Exporterlös von {amount} aus {sb} vom {sbDate} (Rechnung {invoice}, Käufer {buyer}) ist bis {due} zu realisieren. Wir bitten um Verlängerung bis {newDate}.",
+        "reason": "Der Käufer hat die Zahlung bestätigt, benötigt aber mehr Zeit wegen einer Verzögerung am Bestimmungshafen; seine Bestätigung liegt bei.",
+        "enclosures": "Kopie der Ausfuhranmeldung und der Rechnung; Schreiben des Käufers zur Zahlungsbestätigung; Aufstellung der offenen Forderungen."
       },
       "write-off": {
-        "title": "Antrag auf Ausbuchung eines nicht erlösten Betrags",
+        "title": "Antrag auf Abschreibung eines nicht realisierten Betrags",
         "ref": "Ausfuhranmeldung und Rechnung",
-        "subject": "Ausbuchung von {amount} aus {sb}, Rechnung {invoice}",
-        "body": "Auf Rechnung {invoice} über {total} aus {sb} vom {sbDate} hat der Käufer {buyer} alles bis auf {amount} ({percent} % des Rechnungswerts) bezahlt. Wir beantragen die Ausbuchung dieses Betrags.",
-        "reason": "Die Differenz beruht auf einer mit dem Käufer geregelten Qualitätsreklamation; Vereinbarung und Belege liegen bei.",
-        "enclosures": "Kopie der Ausfuhranmeldung und der Rechnung; Qualitätsreklamation und Vereinbarung; Bankbestätigung über den erhaltenen Betrag."
+        "subject": "Abschreibung von {amount} nicht realisiert aus {sb}, Rechnung {invoice}",
+        "body": "Zur Rechnung {invoice} über {total} aus {sb} vom {sbDate} hat der Käufer {buyer} alles bis auf {amount} ({percent} % des Rechnungswerts) bezahlt. Wir bitten, diesen Betrag abzuschreiben.",
+        "reason": "Die Differenz beruht auf einer mit dem Käufer geregelten Qualitätsreklamation; die Einigung und die Belege liegen bei.",
+        "enclosures": "Kopie der Ausfuhranmeldung und der Rechnung; Qualitätsreklamation und Einigung; Bankbescheinigung über die Realisierung des erhaltenen Betrags."
       },
       "lc-amendment": {
-        "title": "Antrag auf Akkreditivänderung",
+        "title": "Antrag auf Änderung eines Akkreditivs",
         "ref": "Akkreditiv",
-        "subject": "Änderung des Akkreditivs {lc}, Auftraggeber {applicant}",
-        "body": "Bitte veranlassen Sie bei der eröffnenden Bank die Änderung des Akkreditivs {lc} gemäß der Tabelle. Alle übrigen Bedingungen bleiben unverändert.",
-        "reason": "Der Schiffsfahrplan hat sich geändert; der Auftraggeber hat den neuen Terminen zugestimmt.",
-        "enclosures": "Zustimmung des Auftraggebers zur Änderung; geänderter Schiffsfahrplan."
+        "subject": "Änderung des Akkreditivs {lc}, Antragsteller {applicant}",
+        "body": "Bitte bewirken Sie bei der akkreditierenden Bank die Änderung des Akkreditivs {lc} wie in der Tabelle angegeben. Alle übrigen Bedingungen bleiben unverändert.",
+        "reason": "Der Fahrplan des Schiffs hat sich geändert; der Antragsteller hat den neuen Terminen zugestimmt.",
+        "enclosures": "Zustimmung des Antragstellers zur Änderung; aktualisierter Schiffsfahrplan."
       }
     },
     "coo": {
-      "subtitle": "{scheme} · für den Antrag bei {body}",
+      "subtitle": "{scheme} · zur Vorlage bei {body}",
       "exporter": "Ausführer",
-      "scheme": "Regelung",
+      "scheme": "Schema",
       "issuingBody": "Ausstellende Stelle",
       "criterion": "Ursprungskriterium",
       "invoice": "Rechnung",
-      "declaration": "Der Unterzeichnende erklärt, dass die oben beschriebenen Waren Ursprungswaren aus {origin} sind und die Ursprungsregeln für die Ausfuhr nach {destination} erfüllen.",
+      "declaration": "Der Unterzeichner erklärt, dass die oben beschriebenen Waren ihren Ursprung in {origin} haben und die Ursprungsanforderungen für die Ausfuhr nach {destination} erfüllen.",
       "note": "Datenblatt für den Antrag bei {body}. Kein Ursprungszeugnis."
     },
     "nonhaz": {
-      "intro": "{company} erklärt für die nachstehenden Waren:",
+      "intro": "{company} erklärt für die folgenden Waren:",
       "product": "Produkt",
       "cas": "CAS-Nummer",
       "packing": "Verpackung",
-      "statement1": "Die Waren sind nach IMDG-Code, IATA-Gefahrgutvorschriften und ADR nicht als Gefahrgut eingestuft und unterliegen nicht deren Vorschriften.",
-      "statement2": "Die Waren sind weder entzündbar, giftig, ätzend, radioaktiv, explosiv noch oxidierend und können normal umgeschlagen und befördert werden.",
-      "statement3": "Sicherheitsdatenblätter sind auf Anfrage erhältlich. Wir übernehmen die volle Verantwortung für diese Erklärung."
+      "statement1": "Die Waren sind nach dem IMDG-Code, den IATA-Gefahrgutvorschriften oder dem ADR nicht als Gefahrgut eingestuft und unterliegen deren Vorschriften nicht.",
+      "statement2": "Die Waren sind nicht entzündlich, giftig, ätzend, radioaktiv, explosiv oder oxidierend und bei üblicher Handhabung und Beförderung unbedenklich.",
+      "statement3": "Sicherheitsdatenblätter sind auf Anfrage erhältlich. Für diese Erklärung übernehmen wir die volle Verantwortung."
     },
     "cha": {
-      "licence": "Zulassung des Zollagenten",
+      "licence": "Zulassung des Zollbeauftragten",
       "station": "Zollstelle",
-      "subject": "Vollmacht zur Zollabfertigung der Sendung {shipment} in unserem Namen",
-      "body": "Wir, {company}, bevollmächtigen {broker}, uns gegenüber den Zollbehörden in {station} für die oben genannte Sendung zu vertreten und Folgendes zu erledigen:",
-      "scope": "Vollmachtsumfang",
+      "subject": "Vollmacht zur Vertretung in der Zollabfertigung der Sendung {shipment}",
+      "body": "Wir, {company}, bevollmächtigen {broker}, in unserem Namen vor den Zollbehörden in {station} für die oben genannte Sendung aufzutreten und Folgendes zu tun:",
+      "scope": "Bevollmächtigte Handlungen",
       "validity": "Diese Vollmacht gilt bis {date}, sofern sie nicht vorher schriftlich widerrufen wird.",
-      "responsibility": "Wir bestätigen, dass die übermittelten Dokumente und Angaben wahr und vollständig sind und wir dafür verantwortlich bleiben.",
+      "responsibility": "Wir bestätigen, dass die Unterlagen und Informationen, die wir Ihnen übergeben, wahr und vollständig sind, und dass wir dafür verantwortlich bleiben.",
       "accepted": "Angenommen von {broker}",
-      "brokerSign": "Unterschrift und Stempel des Zollagenten"
+      "brokerSign": "Unterschrift und Stempel des Zollbeauftragten"
     },
     "scope": {
-      "file": "Die Ausfuhranmeldung und Unterlagen in unserem Namen abgeben.",
-      "examine": "Bei der Zollbeschau anwesend sein und Beschauprotokolle unterzeichnen.",
-      "duty": "Zölle, Abgaben und Gebühren entrichten; wir erstatten diese gegen Beleg.",
-      "drawback": "Anträge auf Zollrückvergütung und Ausfuhrförderung stellen.",
-      "liaise": "Mit Reederei, Terminal und Hafenbehörden abstimmen.",
-      "collect": "Kopien der Ausfuhranmeldung und den Ausgangsvermerk abholen."
+      "file": "Wir beauftragen Sie, die Ausfuhranmeldung und die Belege in unserem Namen einzureichen.",
+      "examine": "Teilnahme an der Warenbeschau und Unterzeichnung der Beschaubefunde.",
+      "duty": "Zahlung von Zöllen, Abgaben und Gebühren, die wir gegen Quittung erstatten.",
+      "drawback": "Antrag auf Zollrückvergütung und Ausfuhrförderungen stellen.",
+      "liaise": "Abstimmung mit Frachtführer, Terminal und Hafenbehörden.",
+      "collect": "Einholung von Kopien der Ausfuhranmeldung und der Ausfuhrfreigabe."
     },
     "dg": {
       "subtitle": "Multimodales Gefahrgutformular (IMDG-Code 5.4)",
       "un": "UN-Nr.",
-      "properName": "Ordnungsgemäße Versandbezeichnung",
+      "properName": "Offizielle Versandbezeichnung",
       "class": "Klasse",
       "pg": "VG",
       "flashPoint": "Flammpunkt",
-      "weights": "Netto / brutto kg",
+      "weights": "Netto / Brutto kg",
       "marinePollutant": "Meeresschadstoff",
       "limitedQuantity": "Begrenzte Menge",
       "emergency": "24-Stunden-Notfallkontakt",
-      "shipperDeclaration": "Erklärung des Versenders",
-      "shipperText": "Ich erkläre hiermit, dass der Inhalt dieser Sendung oben vollständig und genau mit der ordnungsgemäßen Versandbezeichnung beschrieben ist und klassifiziert, verpackt, markiert und bezettelt/plakatiert ist und sich in jeder Hinsicht in einem für die Beförderung gemäß den geltenden internationalen und nationalen Vorschriften geeigneten Zustand befindet.",
-      "packingCertificate": "Container-Packzertifikat",
-      "packingText": "Ich erkläre hiermit, dass die oben beschriebenen Güter gemäß den Vorschriften des IMDG-Codes in den Container gepackt oder verladen wurden.",
+      "shipperDeclaration": "Erklärung des Abladers",
+      "shipperText": "Hiermit erkläre ich, dass der Inhalt dieser Sendung oben mit der offiziellen Versandbezeichnung vollständig und zutreffend beschrieben ist, dass er nach den anwendbaren internationalen und nationalen Vorschriften klassifiziert, verpackt, gekennzeichnet und etikettiert bzw. plakatiert ist und sich in jeder Hinsicht in einem für die Beförderung geeigneten Zustand befindet.",
+      "packingCertificate": "Packbescheinigung für Container",
+      "packingText": "Hiermit erkläre ich, dass die oben beschriebenen Waren gemäß den Bestimmungen des IMDG-Codes in den Container verpackt oder geladen wurden.",
       "handling": "Handhabung",
-      "handlingText": "Von Hitze und Zündquellen fernhalten. Stauung gemäß der Trenntabelle des IMDG-Codes."
+      "handlingText": "Von Hitze und Zündquellen fernhalten. Gemäß der IMDG-Trenntabelle verstauen."
     },
     "ins": {
       "subtitle": "Deklaration unter Generalpolice {policy}",
       "insurer": "Versicherer",
       "policy": "Generalpolice",
-      "declaration": "Deklarations-Nr.",
-      "insured": "Versicherter",
-      "subject": "Versicherte Güter",
+      "declaration": "Deklarationsnr.",
+      "insured": "Versicherungsnehmer",
+      "subject": "Versicherte Sache",
       "invoiceValue": "Rechnungswert",
       "sumInsured": "Versicherungssumme (Rechnung + {uplift} %)",
       "clauses": "Bedingungen",
-      "claimsPayable": "Schäden zahlbar in",
+      "claimsPayable": "Schadenszahlung in",
       "statement": "Diese Deklaration erfolgt unter der Generalpolice {policy} und unterliegt deren Bedingungen."
     },
     "coa": {
       "product": "Produkt",
-      "manufactured": "Herstellung",
-      "expiry": "Nachtest / Verfall",
+      "manufactured": "Hergestellt",
+      "expiry": "Nachprüfung / Ablauf",
       "parameter": "Parameter",
       "method": "Methode",
       "unit": "Einheit",
       "spec": "Spezifikation",
       "result": "Ergebnis",
-      "verdict": "Bewertung",
-      "pass": "Erfüllt",
-      "fail": "Außer Spezifikation",
-      "conforms": "Konform",
-      "deviates": "Nicht konform",
-      "statement": "Charge {batch} wurde gegen die obige Spezifikation geprüft und ist in allen Punkten konform.",
-      "statementFail": "Charge {batch} entspricht bei den als außer Spezifikation markierten Parametern nicht der Spezifikation. Die Freigabe erfordert die schriftliche Annahme durch den Käufer.",
+      "verdict": "Urteil",
+      "pass": "Bestanden",
+      "fail": "Außerhalb der Spezifikation",
+      "conforms": "Entspricht",
+      "deviates": "Entspricht nicht",
+      "statement": "Charge {batch} wurde gegen die oben genannte Spezifikation geprüft und entspricht in allen Punkten.",
+      "statementFail": "Charge {batch} entspricht nicht der Spezifikation für die als außerhalb der Spezifikation markierten Parameter. Für die Freigabe ist die schriftliche Zustimmung des Käufers erforderlich.",
       "analyst": "Analysiert von",
       "qc": "Qualitätskontrolle",
       "approved": "Zur Freigabe genehmigt"
     },
     "customs": {
-      "titleCA": "Kanadische Zollfaktura",
-      "subtitle": "Zollwertanmeldung für die Einfuhr nach {country}",
-      "valuation": "Zollwert",
-      "relatedParties": "Sind Verkäufer und Käufer verbunden?",
+      "titleCA": "Kanadische Zollrechnung",
+      "subtitle": "Wertdeklaration für die Einfuhr nach {country}",
+      "valuation": "Bewertung",
+      "relatedParties": "Sind Verkäufer und Käufer miteinander verbunden?",
       "includedInPrice": "Im gezahlten Preis enthalten",
-      "transport": "Beförderung bis zum Einfuhrort",
+      "transport": "Transport bis zum Einfuhrort",
       "insurance": "Versicherung",
       "commissions": "Provisionen außer Einkaufsprovisionen",
-      "royalties": "Lizenzgebühren",
+      "royalties": "Lizenzgebühren und Lizenzentgelte",
       "certify": "Wir bestätigen, dass diese Rechnung den tatsächlich gezahlten oder zu zahlenden Preis ausweist und alle Angaben wahr und richtig sind."
     },
     "labels": {
@@ -415,9 +469,9 @@
       "dims": "Abmessungen",
       "handling": {
         "fragile": "Zerbrechlich",
-        "this-way-up": "Oben",
-        "keep-dry": "Vor Nässe schützen",
-        "no-hooks": "Keine Haken verwenden"
+        "this-way-up": "Diese Seite oben",
+        "keep-dry": "Trocken lagern",
+        "no-hooks": "Nicht mit Haken greifen"
       }
     }
   },
@@ -426,28 +480,28 @@
       "true-correct": "Wir bestätigen, dass diese Rechnung den tatsächlichen Preis der beschriebenen Waren ausweist und alle Angaben wahr und richtig sind."
     },
     "in": {
-      "lut": "Lieferung zur Ausfuhr gemäß Verpflichtungserklärung (LUT, ARN {arn} vom {lutDate}) ohne Zahlung der integrierten Steuer (IGST).",
-      "igst": "Lieferung zur Ausfuhr unter Zahlung der integrierten Steuer (IGST); die Erstattung der IGST wird beantragt.",
-      "rodtep": "Wir beabsichtigen, Vergünstigungen nach dem RoDTEP-Programm (Erlass von Abgaben und Steuern auf Ausfuhrwaren) zu beantragen."
+      "lut": "Lieferung zur Ausfuhr unter einer Verpflichtungserklärung (ARN {arn}, vom {lutDate}) ohne Zahlung der integrierten Steuer (IGST).",
+      "igst": "Lieferung zur Ausfuhr gegen Zahlung der integrierten Steuer (IGST); die Erstattung der IGST wird beantragt.",
+      "rodtep": "Wir beabsichtigen, Vergünstigungen nach dem Programm zur Erstattung von Abgaben und Steuern auf exportierte Waren (RoDTEP) zu beantragen."
     },
     "eu": {
-      "vat-export": "Steuerfreie Ausfuhrlieferung gemäß Artikel 146 der Richtlinie 2006/112/EG.",
-      "origin-rex": "Der Ausführer (Registrierter Ausführer Nr. {rex}) der Waren, auf die sich dieses Handelspapier bezieht, erklärt, dass diese Waren, soweit nicht anders angegeben, präferenzbegünstigte {origin} Ursprungswaren sind."
+      "vat-export": "Ausfuhrlieferung von der Umsatzsteuer befreit gemäß Artikel 146 der Richtlinie 2006/112/EG.",
+      "origin-rex": "Der Ausführer der in diesem Dokument erfassten Waren (registrierter Ausführer Nr. {rex}) erklärt, dass diese Waren, soweit nicht anders eindeutig angegeben, präferenziellen Ursprung in {origin} haben."
     },
     "us": {
-      "ear": "Diese Güter unterliegen der Kontrolle der US-Regierung und sind nur zur Ausfuhr in das Endbestimmungsland zur Verwendung durch den Endempfänger zugelassen. Sie dürfen ohne Genehmigung nicht an ein anderes Land oder eine andere Person weiterverkauft, übertragen oder anderweitig abgegeben werden, wie es das US-Recht verlangt."
+      "ear": "Diese Güter unterliegen der Kontrolle der US-Regierung und sind nur für die Ausfuhr in das endgültige Bestimmungsland zur Verwendung durch den endgültigen Empfänger zugelassen. Sie dürfen ohne Genehmigung gemäß US-Recht nicht an ein anderes Land oder eine andere Person weiterverkauft, übertragen oder anderweitig veräußert werden."
     },
     "ae": {
-      "zero-rated": "Nullsatz-Ausfuhr von Waren nach dem Umsatzsteuergesetz der VAE. TRN des Lieferanten {trn}."
+      "zero-rated": "Steuerfreie Ausfuhr von Waren nach dem UAE-Mehrwertsteuergesetz. TRN des Lieferanten {trn}."
     },
     "vn": {
-      "vat-zero": "Exportware mit 0 % Mehrwertsteuer. Steuernummer (MST) {mst}."
+      "vat-zero": "Ausgeführte Waren mit 0 % Mehrwertsteuer. Steuercode (MST) {mst}."
     },
     "br": {
-      "export-exempt": "Ausfuhrgeschäft befreit von IPI, PIS und COFINS und außerhalb des Anwendungsbereichs der ICMS."
+      "export-exempt": "Ausfuhrgeschäft befreit von IPI, PIS und COFINS und außerhalb des Anwendungsbereichs von ICMS."
     },
     "ke": {
-      "zero-rated": "Nullsatz-Ausfuhrlieferung nach dem Umsatzsteuergesetz. KRA PIN {pin}."
+      "zero-rated": "Steuerfreie Ausfuhrlieferung nach dem VAT Act. KRA-PIN {pin}."
     }
   }
 }

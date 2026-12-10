@@ -234,7 +234,11 @@
     "attachment": "Attached: {name}",
     "scheduled": "Sending in {time}",
     "sentForYou": "Sent",
-    "markedSentMessageFailed": "Marked sent — the message couldn't go. Send again.",
+    "stillQueued": "The quotation was not sent, but its message is still queued. Undo it to call it back.",
+    "unnamedContact": "A contact",
+    "firstContactTitle": "First message to this contact",
+    "firstContactBody": "You haven't written to these contacts before. Check the address is right before sending:",
+    "firstContactConfirm": "Send anyway",
     "defaultSubject": "Quotation {ref}",
     "defaultBody": "Dear buyer,\n\nPlease find our quotation {ref} attached, valid until {validUntil}.\n\nKind regards",
     "description": "Your send is the approval. It goes out after a short undo window.",
@@ -277,9 +281,12 @@
     "overLimit": "Over the buyer's credit limit",
     "noLimit": "No credit limit set for this buyer",
     "decide": "Confirming is your call; owners approve orders over the limit.",
-    "otherCurrency": "The buyer's limit is in {currency}; this order isn't added to it.",
+    "otherCurrency": "Exposure is shown in {currency}, the workspace's base currency. This order is in another currency, so it isn't added.",
     "overdue": "{amount} overdue",
-    "used": "{pct}% of the limit used"
+    "used": "{pct}% of the limit used",
+    "unconverted": "{amounts} not counted: no exchange rate.",
+    "heldTitle": "Held for credit approval",
+    "heldBody": "This order is over the buyer's credit limit, so it wasn't confirmed. The figures below are the buyer's live exposure; a credit approval confirms it."
   },
   "lostReasons": {
     "price": "Price too high",

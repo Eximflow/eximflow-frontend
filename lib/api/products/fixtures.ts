@@ -6,7 +6,7 @@
 import { DAY, dayFromNow, fromNow } from "@/lib/api/core/mock";
 import { fixtureId } from "./mock-kit";
 import { BUYERS, SUPPLIERS } from "./parties";
-import type { DGInfoRead, PackingRead, PriceHistoryEntry, ProductDetail, ProductSpec, ProductSupplier } from "./types";
+import type { DGInfoRead, PackingRead, PriceHistoryEntry, ProductDetail, ProductSpec, ProductSupplier, SpecParameter, SpecRevision } from "./types";
 
 export const K = { product: 0x11, packing: 0x12, spec: 0x13, supplier: 0x14, history: 0x15, image: 0x16 } as const;
 
@@ -201,7 +201,7 @@ export function packingFixtures(): PackingRead[] {
   ];
 }
 
-/* ---------------- specifications and approved suppliers (P1, MOCK) ---------------- */
+/* ---------------- specifications and approved suppliers ---------------- */
 
 export function specFixtures(): ProductSpec[] {
   let n = 0;
@@ -235,30 +235,114 @@ export function specFixtures(): ProductSpec[] {
   ];
 }
 
+/**
+ * The revisions: every product with lines has one active revision (grade Standard) whose parameters keep the
+ * ids of `specFixtures` (lots point at them). Product 1 also has a superseded revision 1 and a draft revision 3
+ * based on the active one; product 2 has an archived draft.
+ */
+export function specRevisionFixtures(): SpecRevision[] {
+  const lines = specFixtures();
+  const productNs = [...new Set(lines.map((l) => Number(BigInt("0x" + l.product_id.slice(-12)))))];
+  let rev = 0;
+  let extra = 0;
+  const param = (l: ProductSpec, specification: string, position: number, id = l.id): SpecParameter => ({
+    id,
+    position,
+    name: l.parameter,
+    method: l.method,
+    kind: l.min_value || l.max_value ? "numeric" : "text",
+    unit: l.unit,
+    min_value: l.min_value,
+    max_value: l.max_value,
+    min_inclusive: true,
+    max_inclusive: true,
+    target_value: null,
+    typical_value: null,
+    round_to: null,
+    accepted_values: l.text_limit ? [l.text_limit] : [],
+    required: true,
+    notes: null,
+    specification,
+  });
+  const revision = (productN: number, r: number, status: SpecRevision["status"], over: Partial<SpecRevision>, params: SpecParameter[]): SpecRevision => {
+    const id = fixtureId(0x17, ++rev);
+    return {
+      id,
+      product_id: pid(productN),
+      grade: "Standard",
+      revision: r,
+      title: null,
+      status,
+      status_label: status === "active" ? "Active" : status === "draft" ? "Draft" : "Superseded",
+      effective_from: null,
+      effective_to: null,
+      based_on_id: null,
+      notes: null,
+      parameters: params.map((p) => ({ ...p, specification: id })),
+      activated_at: status === "draft" ? null : fromNow(-90 * DAY),
+      activated_by: null,
+      version: 1,
+      archived_at: null,
+      created_at: fromNow(-100 * DAY),
+      updated_at: fromNow(-30 * DAY),
+      ...over,
+    };
+  };
+  const out: SpecRevision[] = [];
+  for (const n of productNs) {
+    const mine = lines.filter((l) => l.product_id === pid(n));
+    const active = revision(n, n === 1 ? 2 : 1, "active", { effective_from: dayFromNow(-60), title: n === 1 ? "Sorbitol-grade spec" : null }, mine.map((l, i) => param(l, "", i + 1)));
+    if (n === 1) {
+      const widened = mine.map((l, i) => param({ ...l, max_value: l.parameter === "Water" ? "0.2" : l.max_value }, "", i + 1, fixtureId(0x18, ++extra)));
+      out.push(revision(n, 1, "superseded", { effective_from: dayFromNow(-400), effective_to: dayFromNow(-61), based_on_id: null }, widened));
+      out.push(active);
+      out.push(revision(n, 3, "draft", { based_on_id: active.id, notes: "Tighter water limit proposed" }, mine.map((l, i) => param({ ...l, max_value: l.parameter === "Water" ? "0.05" : l.max_value }, "", i + 1, fixtureId(0x18, ++extra)))));
+    } else {
+      out.push(active);
+    }
+    if (n === 2) out.push(revision(n, 2, "draft", { archived_at: fromNow(-10 * DAY), notes: "Abandoned draft" }, mine.map((l, i) => param(l, "", i + 1, fixtureId(0x18, ++extra)))));
+  }
+  return out;
+}
+
 export function supplierFixtures(): ProductSupplier[] {
   let n = 0;
-  const s = (productN: number, supplierIdx: number, price: string | null, currency: string, lead: number, moq: string | null, unit: string, preferred = false): ProductSupplier => {
+  const s = (productN: number, supplierIdx: number, price: string | null, currency: string, lead: number, moq: string | null, unit: string, preferred = false, extra: Partial<ProductSupplier> = {}): ProductSupplier => {
     const sup = SUPPLIERS[supplierIdx];
     return {
       id: fixtureId(K.supplier, ++n),
       product_id: pid(productN),
       supplier_id: sup.id,
       supplier_name: sup.name,
-      supplier_country: sup.country,
-      last_price: price,
-      currency,
+      supplier_archived: false,
+      supplier_product_code: null,
+      supplier_product_name: null,
+      approval_status: "approved",
+      approval_label: "Approved",
+      approved_on: dayFromNow(-200 + n * 7),
+      approved_by: null,
+      preferred,
       lead_time_days: lead,
       moq,
-      unit,
-      preferred,
-      approved_on: dayFromNow(-200 + n * 7),
+      moq_unit: moq ? unit : null,
+      last_price: price,
+      last_price_currency: price ? currency : null,
+      last_price_unit: price ? unit : null,
+      last_price_on: price ? dayFromNow(-20 - n) : null,
+      last_price_source: price ? "manual" : null,
+      last_purchase_order_id: null,
+      last_purchase_order_ref: null,
+      costs_visible: true,
       notes: null,
       version: 1,
+      archived_at: null,
+      created_at: fromNow(-n * 2 * DAY),
       updated_at: fromNow(-n * 2 * DAY),
+      ...extra,
     };
   };
   return [
-    s(1, 0, "92.50", "INR", 7, "3200", "KGM", true),
+    s(1, 0, "92.50", "INR", 7, "3200", "KGM", true, { supplier_product_code: "NS-IPA-99", supplier_product_name: "IPA 99.9% drum grade", last_price_source: "purchase_order", last_purchase_order_id: fixtureId(0x41, 1), last_purchase_order_ref: "PO-26-0042" }),
     s(2, 0, "48.75", "INR", 10, "5000", "KGM", true),
     s(3, 5, "6.85", "USD", 35, "1000", "KGM", true),
     s(4, 1, "612.00", "INR", 5, "1000", "KGM", true),
@@ -268,6 +352,7 @@ export function supplierFixtures(): ProductSupplier[] {
     s(9, 3, "410.00", "INR", 14, "1440", "MTK", true),
     s(10, 4, "212.00", "EUR", 45, "10", "C62", true),
     s(11, 6, "540.00", "INR", 30, "200", "C62", true),
+    s(1, 1, null, "INR", 12, null, "KGM", false, { approval_status: "pending", approval_label: "Pending approval", approved_on: null, approved_by: null }),
   ];
 }
 

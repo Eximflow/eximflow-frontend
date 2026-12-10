@@ -303,7 +303,7 @@ export function facilitySeeds(): FacilitySeed[] {
     {
       id: uid("fac:harbour:pcfc"),
       bank: PARTY["harbour-bank"],
-      kind: "pcfc",
+      kind: "pre_shipment_fc",
       name: "PCFC – USD",
       currency: "USD",
       limit: "500000.00",
@@ -321,7 +321,7 @@ export function facilitySeeds(): FacilitySeed[] {
     {
       id: uid("fac:harbour:pc"),
       bank: PARTY["harbour-bank"],
-      kind: "packing_credit",
+      kind: "pre_shipment",
       name: "Export packing credit – INR",
       currency: "INR",
       limit: "30000000.00",

@@ -5,6 +5,8 @@ name: agent-gate
 # commit to a throwaway `gate/...` branch. Its message holds the arguments:
 #   line 1  "gate: <vitest args>"        (empty: no unit tests beyond the checks)
 #   line 2  "e2e: <playwright args>"     (optional: named specs, mock mode, desktop + phone)
+#   line 3  "http: <playwright args>"    (optional: tests/e2e/http specs against backend dev, booted here exactly
+#                                         like CI's `smoke` job: migrated, reference + demo seed, fake providers)
 # The script deletes the branch afterwards. One job per gate, so it stays cheap next to the PR CI.
 
 on:
@@ -40,8 +42,10 @@ jobs:
           vitest="${first#gate: }"
           e2e=""
           if [[ "$GATE_MESSAGE" == *$'\n'"e2e: "* ]]; then e2e="${GATE_MESSAGE#*$'\n'e2e: }"; e2e="${e2e%%$'\n'*}"; fi
-          echo "vitest args: ${vitest:-none}"; echo "e2e args: ${e2e:-none}"
-          { echo "vitest<<EOF"; echo "$vitest"; echo "EOF"; echo "e2e<<EOF"; echo "$e2e"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+          http=""
+          if [[ "$GATE_MESSAGE" == *$'\n'"http: "* ]]; then http="${GATE_MESSAGE#*$'\n'http: }"; http="${http%%$'\n'*}"; fi
+          echo "vitest args: ${vitest:-none}"; echo "e2e args: ${e2e:-none}"; echo "http args: ${http:-none}"
+          { echo "vitest<<EOF"; echo "$vitest"; echo "EOF"; echo "e2e<<EOF"; echo "$e2e"; echo "EOF"; echo "http<<EOF"; echo "$http"; echo "EOF"; } >> "$GITHUB_OUTPUT"
       # Every check runs even when an earlier one failed, so one gate run reports every problem.
       - name: Types
         run: pnpm typecheck
@@ -57,7 +61,7 @@ jobs:
           ARGS: ${{ steps.args.outputs.vitest }}
         run: printf '%s' "$ARGS" | xargs pnpm vitest run
       - name: Chromium (cached per Playwright version)
-        if: ${{ !cancelled() && steps.args.outputs.e2e != '' }}
+        if: ${{ !cancelled() && (steps.args.outputs.e2e != '' || steps.args.outputs.http != '') }}
         uses: ./.github/actions/playwright
       - name: e2e (mock mode; Playwright builds and starts the app itself)
         if: ${{ !cancelled() && steps.args.outputs.e2e != '' }}
@@ -69,10 +73,47 @@ jobs:
           NEXT_PUBLIC_MOCK_LATENCY_MS: "250"
           NEXT_PUBLIC_DEV_CATALOGUE: "1"
         run: printf '%s' "$ARGS" | xargs pnpm e2e --reporter=line,github
+      # http e2e (s15b): the real backend from `dev`, set up exactly like CI's `smoke` job (ci.yml).
+      - uses: actions/checkout@v4
+        if: ${{ !cancelled() && steps.args.outputs.http != '' }}
+        with:
+          repository: Eximflow/eximflow-backend
+          ref: dev
+          path: backend
+      - uses: astral-sh/setup-uv@v5
+        if: ${{ !cancelled() && steps.args.outputs.http != '' }}
+        with:
+          enable-cache: false
+      - name: Backend stack, migrate, seed, start
+        if: ${{ !cancelled() && steps.args.outputs.http != '' }}
+        working-directory: backend
+        env:
+          APP_ENV: development
+          AUTH_PROVIDER: fake
+          LLM_PROVIDER_MODE: fake
+          EMBEDDING_PROVIDER: fake
+          CORS_ORIGINS: '["http://localhost:3101"]'
+        run: |
+          docker compose up -d --wait postgres redis qdrant rustfs
+          uv sync --frozen
+          docker compose exec -T postgres psql -U postgres -d eximflow -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'eximflow_screening_lists') THEN CREATE ROLE eximflow_screening_lists NOLOGIN NOBYPASSRLS; END IF; END \$\$;"
+          make migrate
+          uv run python -m app.seed reference
+          uv run python -m app.seed demo
+          nohup uv run uvicorn app.main:app --port 8000 > ../backend.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://localhost:8000/api/v1/readyz && exit 0; sleep 2; done
+          cat ../backend.log; exit 1
+      - name: e2e http (real backend; Playwright builds the http-mode app itself)
+        if: ${{ !cancelled() && steps.args.outputs.http != '' }}
+        env:
+          ARGS: ${{ steps.args.outputs.http }}
+        run: printf '%s' "$ARGS" | xargs pnpm e2e:http --reporter=line,github
       - uses: actions/upload-artifact@v4
-        if: failure() && steps.args.outputs.e2e != ''
+        if: failure() && (steps.args.outputs.e2e != '' || steps.args.outputs.http != '')
         with:
           name: playwright-results
-          path: test-results/
+          path: |
+            test-results/
+            backend.log
           retention-days: 7
           if-no-files-found: ignore

@@ -234,7 +234,11 @@
     "attachment": "Pièce jointe : {name}",
     "scheduled": "Envoi dans {time}",
     "sentForYou": "Envoyé",
-    "markedSentMessageFailed": "Marqué comme envoyé — le message n’a pas pu partir. Renvoyez-le.",
+    "stillQueued": "Le devis n'a pas été envoyé, mais son message est toujours en file. Annulez-le pour le rappeler.",
+    "unnamedContact": "Un contact",
+    "firstContactTitle": "Premier message à ce contact",
+    "firstContactBody": "Vous n'avez encore jamais écrit à ces contacts. Vérifiez que l'adresse est correcte avant d'envoyer :",
+    "firstContactConfirm": "Envoyer quand même",
     "defaultSubject": "Devis {ref}",
     "defaultBody": "Madame, Monsieur,\n\nVeuillez trouver ci-joint notre devis {ref}, valable jusqu’au {validUntil}.\n\nCordialement",
     "description": "Votre envoi vaut validation. Il part après un court délai d’annulation.",
@@ -277,9 +281,12 @@
     "overLimit": "Au-delà du plafond de crédit de l’acheteur",
     "noLimit": "Aucun plafond de crédit défini pour cet acheteur",
     "decide": "La confirmation vous revient ; les propriétaires approuvent les commandes au-delà du plafond.",
-    "otherCurrency": "Le plafond de l’acheteur est en {currency} ; cette commande n’y est pas ajoutée.",
+    "otherCurrency": "L'exposition est affichée en {currency}, la devise de base de l'espace de travail. Cette commande est dans une autre devise : elle n'est pas ajoutée.",
     "overdue": "{amount} en retard",
-    "used": "{pct} % du plafond utilisé"
+    "used": "{pct} % du plafond utilisé",
+    "unconverted": "{amounts} non compté : pas de taux de change.",
+    "heldTitle": "Retenue pour approbation de crédit",
+    "heldBody": "Cette commande dépasse le plafond de crédit de l'acheteur ; elle n'a donc pas été confirmée. Les chiffres ci-dessous sont l'exposition actuelle de l'acheteur ; une approbation de crédit la confirme."
   },
   "lostReasons": {
     "price": "Prix trop élevé",

@@ -185,7 +185,7 @@ describe("AC3 the smoke CI job", () => {
   });
 
   it("checks out the backend at dev, runs the three smokes and uploads the results", () => {
-    expect(job).toMatch(/repository: kushalninjatech\/eximflow-backend\n\s+ref: dev/);
+    expect(job).toMatch(/repository: Eximflow\/eximflow-backend\n\s+ref: dev/);
     expect(job).toContain("scripts/http-smoke.mjs demo_owner smoke-out/smoke-owner.json");
     expect(job).toContain("scripts/http-smoke.mjs demo_viewer smoke-out/smoke-viewer.json");
     expect(job).toContain("--writes");
@@ -223,7 +223,7 @@ describe("AC3 the smoke CI job", () => {
     expect(smoke["timeout-minutes"]).toBe(40);
     expect(smoke.if).toBe("needs.changes.outputs.full_run == 'true'");
     expect(wf.on.push.branches).toEqual(["main", "dev"]);
-    const backend = smoke.steps.find((s: { with?: Record<string, string> }) => s.with?.repository === "kushalninjatech/eximflow-backend");
+    const backend = smoke.steps.find((s: { with?: Record<string, string> }) => s.with?.repository === "Eximflow/eximflow-backend");
     expect(backend.with.ref).toBe("dev");
     const upload = smoke.steps.find((s: { uses?: string }) => String(s.uses).startsWith("actions/upload-artifact"));
     expect(upload.if).toBe("always()");

@@ -108,6 +108,13 @@ export interface FormDrawerProps {
   /** Disable the submit with this reason. */
   blockedReason?: (form: FormState) => string | null;
   danger?: boolean;
+  /**
+   * A dialog (the W-05 conflict compare) is open over the drawer: make the drawer non-modal meanwhile. A modal Radix
+   * drawer disables outside pointer events (body pointer-events none), and the native <dialog> from showModal() sits
+   * outside its content: it cannot be clicked, a click there counts as pointer-down-outside and dismisses the drawer
+   * (unmounting the dialog), and the drawer's focus trap fights the dialog. Same pattern as receipt-drawer and costs.
+   */
+  dialogOpen?: boolean;
 }
 
 /** The PTY dialogs: Drawer (full screen on phones) + RecordForm, ⌘Enter saves, unsaved changes are guarded. */
@@ -116,7 +123,7 @@ export function FormDrawer(p: FormDrawerProps) {
   return <FormDrawerInner {...p} />;
 }
 
-function FormDrawerInner({ open, onClose, title, description, fields, initial, check, onSubmit, submitLabel, anotherLabel, intro, outro, size = "sm", screen, blockedReason, danger }: FormDrawerProps) {
+function FormDrawerInner({ open, onClose, title, description, fields, initial, check, onSubmit, submitLabel, anotherLabel, intro, outro, size = "sm", screen, blockedReason, danger, dialogOpen }: FormDrawerProps) {
   const t = usePartiesT();
   const form = useForm(fields, initial);
   const [busy, setBusy] = useState(false);
@@ -168,6 +175,7 @@ function FormDrawerInner({ open, onClose, title, description, fields, initial, c
       title={title}
       description={description}
       size={size}
+      modal={!dialogOpen}
       footer={
         <div className="flex flex-col gap-2">
           {confirmClose && (
