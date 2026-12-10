@@ -809,5 +809,94 @@
     "clearFilters": "Filter löschen",
     "downloadCsv": "Als CSV herunterladen",
     "fixFields": "{count, plural, one {# Feld braucht Aufmerksamkeit} other {# Felder brauchen Aufmerksamkeit}}"
+  },
+  "exportLicences": {
+    "title": "Ausfuhrgenehmigungen",
+    "subtitle": "Genehmigungen für kontrollierte Waren: Salden, Gültigkeit, zulässige Länder und Endverwender.",
+    "noun": "Ausfuhrgenehmigungen",
+    "one": "Ausfuhrgenehmigung",
+    "emptyTitle": "Noch keine Ausfuhrgenehmigungen",
+    "emptyBody": "Für kontrollierte Waren erfasste Genehmigungen erscheinen hier mit dem Restbetrag jeder Genehmigung.",
+    "number": "Genehmigung",
+    "regime": "Kontrollliste",
+    "authority": "Behörde",
+    "kindLabel": "Art",
+    "kind": {
+      "individual": "Einzelgenehmigung",
+      "global": "Globalgenehmigung",
+      "general": "Allgemeingenehmigung"
+    },
+    "statusLabel": "Status",
+    "status": {
+      "valid": "Gültig",
+      "not_yet_valid": "Noch nicht gültig",
+      "expired": "Abgelaufen",
+      "exhausted": "Ausgeschöpft"
+    },
+    "quick": {
+      "valid": "Gültig",
+      "expiring": "Läuft in 60 Tagen ab"
+    },
+    "validity": "Gültigkeit",
+    "validFrom": "Gültig ab",
+    "validTo": "Gültig bis",
+    "openEnded": "Ohne Enddatum",
+    "valueLeft": "Verbleibender Wert",
+    "quantityLeft": "Verbleibende Menge",
+    "ofCap": "von {cap}",
+    "noCap": "Ohne Obergrenze",
+    "balances": "Salden",
+    "balanceLabel": "{what}: {pct} % übrig",
+    "countries": "Zulässige Länder",
+    "endUsers": "Zulässige Endverwender",
+    "anyCountry": "Nicht auf Länder beschränkt",
+    "anyEndUser": "Nicht auf benannte Endverwender beschränkt",
+    "tabs": {
+      "overview": "Übersicht",
+      "drawdowns": "Inanspruchnahmen",
+      "statements": "Endverwendererklärungen"
+    },
+    "drawdown": {
+      "date": "Datum",
+      "note": "Verwendet für",
+      "value": "Wert",
+      "quantity": "Menge",
+      "source": "Quelle",
+      "reversed": "Storniert: {reason}",
+      "emptyTitle": "Noch nichts in Anspruch genommen",
+      "emptyBody": "Sendungen, die diese Genehmigung nutzen, werden hier aufgelistet.",
+      "caption": "Inanspruchnahmen dieser Genehmigung"
+    },
+    "statement": {
+      "add": "Erklärung hinzufügen",
+      "title": "Endverwendererklärung hinzufügen",
+      "hint": "Die unterzeichnete Erklärung des Endverwenders. Die Datei wird als Dokument bei seinem Datensatz gespeichert.",
+      "party": "Endverwender",
+      "signedOn": "Unterzeichnet am",
+      "validTo": "Gültig bis",
+      "drop": "Die unterzeichnete Erklärung hier ablegen oder hierher ziehen",
+      "dropHint": "PDF oder Bild, bis 25 MB",
+      "save": "Hochladen und hinzufügen",
+      "cancel": "Abbrechen",
+      "fileRequired": "Wählen Sie die unterzeichnete Erklärung.",
+      "partyRequired": "Wählen Sie den Endverwender.",
+      "added": "Erklärung hinzugefügt",
+      "remove": "Entfernen",
+      "removed": "Erklärung entfernt",
+      "signed": "Unterzeichnet {date}",
+      "until": "gültig bis {date}",
+      "document": "Unterzeichnete Erklärung",
+      "emptyTitle": "Keine Endverwendererklärungen",
+      "emptyBody": "Laden Sie die unterzeichnete Erklärung für jeden Endverwender hoch, den diese Genehmigung abdeckt.",
+      "expired": "Abgelaufen",
+      "uploadLabel": "Endverwendererklärung {number}",
+      "removeTitle": "Diese Erklärung entfernen?",
+      "removeBody": "Die Erklärung wird von der Genehmigung gelöst. Das Dokument bleibt im Datensatz des Endverwenders.",
+      "removeConfirm": "Erklärung entfernen"
+    },
+    "linkCard": {
+      "title": "Ausfuhrgenehmigungen",
+      "body": "Salden, Gültigkeit und Endverwendererklärungen für kontrollierte Waren."
+    }
   }
 }

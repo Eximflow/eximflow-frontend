@@ -62,7 +62,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   list_drives: DRIVES,
   update_drive: DRIVES,
   // data residency
-  get_workspace_residency: RESIDENCY,
   get_country_pack_residency: RESIDENCY,
   // FX-01 realised FX
   payments_realised_fx: UNTRACKED,

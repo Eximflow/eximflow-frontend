@@ -10,3 +10,4 @@ export { invoicesApi, invoicesMock, registerInvoiceMockOps } from "./mock";
 export { invoicesHttp } from "./http";
 export * from "./hooks";
 export * from "./logic";
+export * from "./tax";
