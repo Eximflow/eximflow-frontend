@@ -21,8 +21,8 @@ describe("parties the mocks accept", () => {
 
   it("approves a picker supplier on a product; refuses a buyer", async () => {
     const ipa = fixtureId(0x11, 1);
-    const link = await mockProductsApi.addSupplier(ipa, { supplier_id: "pty_andes", last_price: "90", currency: "USD", lead_time_days: null, moq: null, preferred: false, approved_on: null, notes: null });
-    expect(link).toMatchObject({ supplier_name: "Andes Minerales", supplier_country: "CL" });
-    await expect(mockProductsApi.addSupplier(ipa, { supplier_id: "pty_rheinfeld", last_price: null, currency: null, lead_time_days: null, moq: null, preferred: false, approved_on: null, notes: null })).rejects.toBeTruthy();
+    const link = await mockProductsApi.addSupplier(ipa, { supplier_id: "pty_andes", last_price: "90", last_price_currency: "USD", approval_status: "approved", preferred: false });
+    expect(link).toMatchObject({ supplier_name: "Andes Minerales", approval_status: "approved" });
+    await expect(mockProductsApi.addSupplier(ipa, { supplier_id: "pty_rheinfeld", approval_status: "pending", preferred: false })).rejects.toBeTruthy();
   });
 });

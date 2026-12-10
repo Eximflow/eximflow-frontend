@@ -8,6 +8,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { productKeys, productsApi } from "./index";
 import { useOptimisticMutation } from "./optimistic";
+import { activeSpecLines } from "./specs";
 import type { ProductBoardParams, ProductListParams } from "./api";
 import type {
   ClassificationWrite,
@@ -24,10 +25,12 @@ import type {
   ProductDuplicate,
   ProductPage,
   ProductRead,
-  ProductSpec,
-  ProductSpecWrite,
   ProductSupplier,
-  ProductSupplierWrite,
+  SpecCreate,
+  SpecRevision,
+  SpecUpdate,
+  SupplierCreate,
+  SupplierUpdate,
   ProductUnitsWrite,
   ProductUpdate,
 } from "./types";
@@ -241,23 +244,42 @@ export function usePriceHistory(id: string | null | undefined, query: PriceHisto
   });
 }
 
-/* ---------------- specifications and approved suppliers (P1, MOCK endpoints) ---------------- */
+/* ---------------- specifications and approved suppliers ---------------- */
 
+/** Every revision of the product's specs, newest first per grade; archived ones only when asked. */
+export function useSpecRevisions(id: string | null | undefined, includeArchived = false) {
+  return useQuery({
+    queryKey: productKeys.specList(id ?? "", includeArchived),
+    queryFn: async ({ signal }) => (await productsApi().specs(id!, { include_archived: includeArchived || undefined, limit: 200 }, signal)).items,
+    enabled: !!id,
+  });
+}
+
+/** The parameters of the specification in force for the product's grade, flat: what the certificate-of-analysis screens check results against. */
 export function useProductSpecs(id: string | null | undefined) {
-  return useQuery({ queryKey: productKeys.specs(id ?? ""), queryFn: ({ signal }) => productsApi().specs(id!, signal), enabled: !!id });
+  return useQuery({
+    queryKey: productKeys.specLines(id ?? ""),
+    // The product's grade picks the revision, so both load before the lines are shown.
+    queryFn: async ({ signal }) => {
+      const [page, product] = await Promise.all([productsApi().specs(id!, { limit: 200 }, signal), productsApi().get(id!, signal)]);
+      return { items: page.items, grade: product.grade ?? null };
+    },
+    select: (d) => activeSpecLines(d.items, d.grade),
+    enabled: !!id,
+  });
 }
 
 export function useCreateSpec(id: string) {
-  return useOptimisticMutation<ProductSpec, ProductSpecWrite>({
+  return useOptimisticMutation<SpecRevision, SpecCreate>({
     mutationFn: (body, idempotencyKey) => productsApi().createSpec(id, body, { idempotencyKey }),
     invalidate: () => [productKeys.specs(id)],
   });
 }
 
+/** Edit a draft's parameters and dates, or put it in force; the answer carries the new version. */
 export function useUpdateSpec(id: string) {
-  return useOptimisticMutation<ProductSpec, { specId: string; body: Partial<ProductSpecWrite>; version: number }>({
+  return useOptimisticMutation<SpecRevision, { specId: string; body: SpecUpdate; version: number }>({
     mutationFn: ({ specId, body, version }) => productsApi().updateSpec(id, specId, body, version),
-    optimistic: ({ specId, body }) => [{ key: productKeys.specs(id), apply: (old) => (old as ProductSpec[]).map((s) => (s.id === specId ? { ...s, ...body } : s)) }],
     invalidate: () => [productKeys.specs(id)],
   });
 }
@@ -265,31 +287,28 @@ export function useUpdateSpec(id: string) {
 export function useDeleteSpec(id: string) {
   return useOptimisticMutation<void, { specId: string; version: number }>({
     mutationFn: ({ specId, version }) => productsApi().deleteSpec(id, specId, version),
-    optimistic: ({ specId }) => [{ key: productKeys.specs(id), apply: (old) => (old as ProductSpec[]).filter((s) => s.id !== specId) }],
     invalidate: () => [productKeys.specs(id)],
   });
 }
 
-export function useProductSuppliers(id: string | null | undefined) {
-  return useQuery({ queryKey: productKeys.suppliers(id ?? ""), queryFn: ({ signal }) => productsApi().suppliers(id!, signal), enabled: !!id });
+export function useProductSuppliers(id: string | null | undefined, includeArchived = false) {
+  return useQuery({
+    queryKey: productKeys.supplierList(id ?? "", includeArchived),
+    queryFn: async ({ signal }) => (await productsApi().suppliers(id!, { include_archived: includeArchived || undefined, limit: 200 }, signal)).items,
+    enabled: !!id,
+  });
 }
 
 export function useAddProductSupplier(id: string) {
-  return useOptimisticMutation<ProductSupplier, ProductSupplierWrite>({
+  return useOptimisticMutation<ProductSupplier, SupplierCreate>({
     mutationFn: (body, idempotencyKey) => productsApi().addSupplier(id, body, { idempotencyKey }),
     invalidate: () => [productKeys.suppliers(id)],
   });
 }
 
 export function useUpdateProductSupplier(id: string) {
-  return useOptimisticMutation<ProductSupplier, { linkId: string; body: Partial<ProductSupplierWrite>; version: number }>({
+  return useOptimisticMutation<ProductSupplier, { linkId: string; body: SupplierUpdate; version: number }>({
     mutationFn: ({ linkId, body, version }) => productsApi().updateSupplier(id, linkId, body, version),
-    optimistic: ({ linkId, body }) => [
-      {
-        key: productKeys.suppliers(id),
-        apply: (old) => (old as ProductSupplier[]).map((s) => (s.id === linkId ? { ...s, ...body } : body.preferred ? { ...s, preferred: false } : s)),
-      },
-    ],
     invalidate: () => [productKeys.suppliers(id)],
   });
 }
@@ -297,7 +316,7 @@ export function useUpdateProductSupplier(id: string) {
 export function useRemoveProductSupplier(id: string) {
   return useOptimisticMutation<void, { linkId: string; version: number }>({
     mutationFn: ({ linkId, version }) => productsApi().removeSupplier(id, linkId, version),
-    optimistic: ({ linkId }) => [{ key: productKeys.suppliers(id), apply: (old) => (old as ProductSupplier[]).filter((s) => s.id !== linkId) }],
+    optimistic: ({ linkId }) => [{ key: productKeys.supplierList(id, false), apply: (old) => (old as ProductSupplier[]).filter((s) => s.id !== linkId) }],
     invalidate: () => [productKeys.suppliers(id)],
   });
 }
