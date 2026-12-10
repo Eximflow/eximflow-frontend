@@ -147,13 +147,13 @@ export function CreateLicenceDialog({ open, onClose }: { open: boolean; onClose:
                 <MoneyInput label={t("licence.value")} required currencyLocked value={{ amount: it.value, currency: cur }} onChange={(m) => set(n, { value: m.amount })} />
               </div>
               {items.length > 1 && (
-                <Button variant="ghost" size="sm" onClick={() => setItems((xs) => xs.filter((_, i) => i !== n))}>
+                <Button variant="ghost" onClick={() => setItems((xs) => xs.filter((_, i) => i !== n))}>
                   {tm("licences.create.removeItem")}
                 </Button>
               )}
             </div>
           ))}
-          <Button variant="secondary" size="sm" onClick={() => setItems((xs) => [...xs, blankItem()])}>
+          <Button variant="secondary" onClick={() => setItems((xs) => [...xs, blankItem()])}>
             {tm("licences.create.addItem")}
           </Button>
         </fieldset>
