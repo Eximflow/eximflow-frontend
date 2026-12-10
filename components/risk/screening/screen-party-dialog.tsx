@@ -1,20 +1,14 @@
 "use client";
 
-// SCR-01 Screen a party (by hand): pick a party, screen it against every list now, open the result.
+// SCR-01 Screen a party (by hand, screen_party): pick a party, screen it against every list now, open the result.
 import { useState } from "react";
 import { Button, Combobox, Dialog, DialogBody, Flag, useToast, type Option } from "@/components/ui";
 import { useResetOnOpen } from "../kit";
 import { useT } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
-import { useRunScreening, type ScreeningContext } from "@/lib/api/risk";
+import { useRunScreening } from "@/lib/api/risk";
+import { screenedName } from "@/lib/api/risk/logic";
 import { usePartySearch } from "@/lib/api/risk/lookups";
-
-/** Where a screening's context record opens (cross-module links go by URL). */
-export function contextHref(c: ScreeningContext): string {
-  if (c.subject_type === "shipment") return `/shipments/${encodeURIComponent(c.ref)}`;
-  if (c.subject_type === "sales_order") return `/sales/orders?q=${encodeURIComponent(c.ref)}`;
-  return `/documents?q=${encodeURIComponent(c.ref)}`;
-}
 
 export function ScreenPartyDialog({ open, onClose, onScreened, partyId }: { open: boolean; onClose: () => void; onScreened: (screeningId: string) => void; partyId?: string }) {
   const t = useT("risk");
@@ -42,7 +36,8 @@ export function ScreenPartyDialog({ open, onClose, onScreened, partyId }: { open
     setError(null);
     try {
       const s = await run.mutateAsync({ partyId: value });
-      toast(s.status === "clear" ? t("screening.screenDialog.clearToast", { party: s.party_name }) : t("screening.screenDialog.matchToast", { party: s.party_name, count: s.pending_count }), { tone: s.status === "clear" ? "ok" : "warn" });
+      const party = screenedName(s);
+      toast(s.status === "clear" ? t("screening.screenDialog.clearToast", { party }) : t("screening.screenDialog.matchToast", { party, count: s.pending_count }), { tone: s.status === "clear" ? "ok" : "warn" });
       onClose();
       onScreened(s.id);
     } catch (err) {

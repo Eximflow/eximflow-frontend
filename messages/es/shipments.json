@@ -1005,7 +1005,38 @@
     "noIncentives": "No hay solicitudes de incentivos para este embarque.",
     "expected": "Esperado",
     "receivedTotal": "Recibido",
-    "claimBy": "Solicitar antes del {date}"
+    "claimBy": "Solicitar antes del {date}",
+    "dest": {
+      "title": "Requisitos del destino",
+      "description": "Lo que el destino exige además de los documentos.",
+      "empty": "El destino no exige nada más que los documentos.",
+      "references": "Referencias",
+      "registrations": "Registros",
+      "statements": "Declaraciones impresas",
+      "source": "Fuente: {source}",
+      "blocks": "Bloquea: {stage}",
+      "stage": {
+        "planning": "Planificación",
+        "booking": "Reserva",
+        "docs": "Listo para embarcar",
+        "customs": "Aduana",
+        "at_sea": "En el mar",
+        "arrived": "A la llegada",
+        "payment": "Pago"
+      },
+      "verify": "Regla por verificar",
+      "statusRecorded": "Recibida",
+      "statusNotRecorded": "Sin registrar",
+      "enter": "Introducir referencia",
+      "recorded": "{label} registrado",
+      "held": "Vigente",
+      "missing": "Falta",
+      "openRegistrations": "Abrir nuestros registros",
+      "openKyc": "Abrir el KYC de la parte",
+      "willPrint": "Se imprimirá",
+      "openToast": "Aún hay un requisito del destino abierto. Regístralo para que el envío avance.",
+      "openToastAction": "Abrir cumplimiento"
+    }
   },
   "tasks": {
     "title": "Tareas",

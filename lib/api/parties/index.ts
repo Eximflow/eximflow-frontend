@@ -1,6 +1,6 @@
 /**
  * Parties (Group D): parties, contacts, addresses, bank accounts, registrations (tax ids by country pack),
- * per-buyer document rules, learned facts, and the P1 merge / screening / credit endpoints.
+ * per-buyer document rules, learned facts, and the P1 merge / credit endpoints.
  *
  *   import { useParty, useUpdateParty, partiesApi, type Party } from "@/lib/api/parties";
  *   import { validateTaxIds, bankAccountState } from "@/lib/api/parties/logic";

@@ -158,7 +158,7 @@ export function TemplateTypeScreen({ type }: { type: ComposeDocType }) {
                         <button type="button" onClick={() => setVariantDialog(v.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-start hover:bg-hover max-md:min-h-14">
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-[13px] font-medium text-ink">{v.party_name}</span>
-                            <span className="block truncate text-[12px] text-ink-4">{[v.party_country, languageName(v.locale), Object.keys(v.wording).length ? t("variants.wordingCount", { count: Object.keys(v.wording).length }) : null].filter(Boolean).join(" · ")}</span>
+                            <span className="block truncate text-[12px] text-ink-4">{[v.party_country, languageName(v.locale), Object.values(v.wording).some(Boolean) ? t("variants.wordingCount", { count: Object.values(v.wording).filter(Boolean).length }) : null].filter(Boolean).join(" · ")}</span>
                           </span>
                           <span className="mono rounded-[5px] bg-subtle px-1.5 text-[11px] font-medium uppercase text-ink-3 ring-1 ring-inset ring-hairline">{v.locale}</span>
                         </button>

@@ -1117,7 +1117,16 @@
     "archived": "Se quitó la configuración de {party}",
     "printsIn": "Se imprime en {language}",
     "preview": "Vista previa en el idioma del comprador",
-    "previewNote": "Datos de ejemplo; los documentos del comprador usan sus propios registros."
+    "previewNote": "Datos de ejemplo; los documentos del comprador usan sus propios registros.",
+    "helper": "Los documentos generados para este comprador siguen estas opciones, salvo que elija una plantilla o un idioma al generar.",
+    "errors": {
+      "language_unavailable": "Los documentos aún no se pueden imprimir en {language}. Disponibles: {available}.",
+      "language_unavailableNone": "Los documentos aún no se pueden imprimir en {language}.",
+      "variant_party_invalid": "Elija un cliente o consignatario",
+      "variant_exists": "Este comprador ya tiene una variante para este documento",
+      "variant_wording_invalid": "Quite '{{' o '{%' del texto",
+      "variant_template_mismatch": "Elija una plantilla del mismo tipo de documento"
+    }
   },
   "designer": {
     "title": "{type} · diseñador",

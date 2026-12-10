@@ -1,0 +1,533 @@
+{
+  "field": {
+    "optional": "Optional",
+    "hiddenForRole": "Für Ihre Rolle ausgeblendet",
+    "notStated": "Nicht angegeben"
+  },
+  "dialog": {
+    "close": "Schließen",
+    "cancel": "Abbrechen"
+  },
+  "confirm": {
+    "typeToConfirm": "Zur Bestätigung {text} eingeben"
+  },
+  "button": {
+    "moreOptions": "Weitere Optionen"
+  },
+  "toast": {
+    "undo": "Rückgängig",
+    "dismiss": "Ausblenden"
+  },
+  "input": {
+    "clear": "Leeren",
+    "emailInvalid": "Geben Sie eine E-Mail-Adresse wie name@firma.de ein",
+    "tooManyDecimals": "{scale, plural, =0 {Nur ganze Zahlen} one {Höchstens # Dezimalstelle verwenden} other {Höchstens # Dezimalstellen verwenden}}",
+    "between": "Geben Sie einen Wert von {min} bis {max} ein",
+    "atLeast": "Geben Sie {min} oder mehr ein",
+    "atMost": "Geben Sie {max} oder weniger ein",
+    "increase": "Erhöhen",
+    "decrease": "Verringern"
+  },
+  "ai": {
+    "label": "KI",
+    "confident": "{pct} % sicher",
+    "checkThis": "Bitte prüfen",
+    "page": "S. {page}",
+    "unverified": "Ungeprüft",
+    "openEvidence": "Beleg öffnen: {source}",
+    "why": "Warum?",
+    "whyTitle": "Warum dieser Wert",
+    "noReasoning": "Keine Begründung hinterlegt.",
+    "sources": "Quellen",
+    "details": "Details",
+    "model": "Modell",
+    "prompt": "Anweisung",
+    "run": "Lauf",
+    "suggested": "Von KI vorgeschlagen",
+    "suggestedValue": "Von KI vorgeschlagen: {value}",
+    "editedSuggestion": "Von KI vorgeschlagen, bearbeitet",
+    "accept": "Übernehmen",
+    "reject": "Ablehnen",
+    "draft": {
+      "button": "Mit KI entwerfen",
+      "drafting": "Wird entworfen…",
+      "nothing": "Nichts zu ergänzen: Das Formular entspricht bereits dem, was die KI gefunden hat",
+      "failed": "Dieses Formular konnte nicht entworfen werden",
+      "applied": "{count, plural, one {# Feld von KI ausgefüllt} other {# Felder von KI ausgefüllt}}",
+      "reviewThenSave": "Prüfen Sie das Formular und speichern Sie wie gewohnt.",
+      "reviewTitle": "Mit KI entwerfen",
+      "reviewDescription": "{count, plural, one {Die KI schlägt # Feld vor.} other {Die KI schlägt # Felder vor.}} Wählen Sie aus, was verwendet werden soll; nichts wird gespeichert, bevor Sie das Formular speichern.",
+      "nothingSaved": "Nichts wird gespeichert, bevor Sie das Formular speichern",
+      "discard": "Entwurf verwerfen",
+      "apply": "{count, plural, =0 {Felder zur Übernahme auswählen} one {# Feld übernehmen} other {# Felder übernehmen}}",
+      "selectAll": "Alle auswählen",
+      "selected": "{n} von {total} ausgewählt",
+      "useField": "Den vorgeschlagenen Wert {label} übernehmen",
+      "busy": "Das Entwerfen ist gerade ausgelastet. Versuchen Sie es in einigen Minuten erneut.",
+      "unverifiedNote": "Aus einem gescannten Bild gelesen und im Dokumenttext nicht gefunden. Prüfen Sie den Wert anhand der Quelle, bevor Sie ihn verwenden.",
+      "missing": {
+        "unsupported_fact": "Weggelassen: Es nannte eine Zahl oder einen Link, der in der Quelle nicht vorkommt",
+        "invalid_value": "Gefunden, aber kein gültiger Wert",
+        "no_catalogue_match": "Kein passendes Produkt in Ihrem Katalog",
+        "no_list_price": "Kein Listenpreis anwendbar",
+        "tax_id_invalid": "Gefunden, besteht aber nicht die Registrierungsprüfung"
+      },
+      "source": {
+        "description": "Wählen Sie, woraus entworfen werden soll. Nur leere Felder werden ausgefüllt; nichts wird gespeichert, bevor Sie das Formular speichern.",
+        "label": "Entwurf aus",
+        "enquiry": "Anfrage {ref}",
+        "message": "Die E-Mail, auf die Sie antworten",
+        "document": "Ein Dokument",
+        "documentPlaceholder": "Dokumente suchen",
+        "text": "Eingefügter Text",
+        "textLabel": "Text, aus dem entworfen werden soll",
+        "textHint": "Fügen Sie eine E-Mail, eine Signatur oder einen Auftrag ein. Bis zu 20.000 Zeichen.",
+        "submit": "Entwerfen",
+        "cancel": "Abbrechen"
+      }
+    },
+    "autonomy": {
+      "always_ask": "Immer nachfragen",
+      "ask_if_unsure": "Bei Unsicherheit nachfragen",
+      "act_then_tell": "Handeln, dann Bescheid geben",
+      "never": "Nie automatisch",
+      "hint": {
+        "always_ask": "Die KI bereitet das vor; eine Person gibt jedes Mal frei.",
+        "ask_if_unsure": "Die KI handelt, wenn sie sicher ist, und fragt nach, wenn nicht.",
+        "act_then_tell": "Die KI erledigt das und informiert Sie danach. Sie können es rückgängig machen.",
+        "never": "Wird immer von einer Person erledigt: Geld senden, Bankdaten ändern, Erstkontakt, Behördenmeldungen."
+      }
+    },
+    "activity": {
+      "read": "gelesen",
+      "checked": "geprüft",
+      "decided": "entschieden",
+      "proposed": "vorgeschlagen",
+      "drafted": "entworfen",
+      "acted": "ausgeführt"
+    },
+    "outcome": {
+      "pending": "Wartet auf Sie",
+      "approved": "Freigegeben",
+      "edited": "Bearbeitet",
+      "rejected": "Abgelehnt",
+      "sent": "Für Sie gesendet",
+      "undone": "Rückgängig gemacht"
+    },
+    "outcomeBy": "{outcome} durch {by}",
+    "approval": {
+      "to": "An",
+      "risks": "Risikohinweise",
+      "approve": "Freigeben und senden",
+      "edit": "Bearbeiten",
+      "reject": "Ablehnen",
+      "rejectConfirm": "Vorschlag ablehnen",
+      "reasonLabel": "Warum ablehnen?",
+      "reasonPlaceholder": "z. B. Falscher Käuferkontakt, bitte das Büro Hamburg verwenden",
+      "reasonHint": "Die KI lernt aus Ihrer Begründung.",
+      "sendingIn": "Versand in {time}",
+      "sent": "Für Sie gesendet",
+      "rejected": "Abgelehnt. Die KI wird dies nicht senden.",
+      "risk": {
+        "first_contact": "Erstkontakt",
+        "bank_change": "Bankdaten geändert",
+        "above_limit": "Über Ihrem Limit",
+        "new_recipient": "Neuer Empfänger"
+      }
+    }
+  },
+  "party": {
+    "outside": "Außerhalb Ihres Unternehmens"
+  },
+  "route": {
+    "label": "{pol} nach {pod}, {pct} % der Reise"
+  },
+  "docs": {
+    "notStarted": "nicht begonnen",
+    "awaited": "ausstehend",
+    "verified": "geprüft",
+    "mismatch": "Abweichung"
+  },
+  "error": {
+    "title": "Dies konnte nicht geladen werden",
+    "generic": "Etwas ist schiefgelaufen. Versuchen Sie es gleich noch einmal.",
+    "retry": "Erneut versuchen"
+  },
+  "combobox": {
+    "choose": "Auswählen",
+    "loading": "Wird geladen…",
+    "noMatches": "Keine Treffer",
+    "nothingToChoose": "Nichts zur Auswahl",
+    "search": "Suchen"
+  },
+  "multiselect": {
+    "more": "+{count} weitere",
+    "remove": "{label} entfernen"
+  },
+  "countdown": {
+    "dh": "{d} T {h} Std.",
+    "hm": "{h} Std. {m} Min.",
+    "m": "{m} Min.",
+    "missed": "Verpasst · {ago}",
+    "yourTime": "Ihre Zeit"
+  },
+  "date": {
+    "anyDate": "Beliebiges Datum",
+    "invalid": "Geben Sie ein Datum wie 2. Dez. 2026 ein",
+    "invalidTime": "Geben Sie eine Uhrzeit wie 14:30 ein",
+    "last7": "Letzte 7 Tage",
+    "last30": "Letzte 30 Tage",
+    "thisMonth": "Dieser Monat",
+    "lastMonth": "Letzter Monat",
+    "next14": "Nächste 14 Tage",
+    "prevMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "openCalendar": "Kalender öffnen",
+    "outOfRange": "Dieses Datum liegt außerhalb des zulässigen Bereichs",
+    "placeholder": "Datum",
+    "time": "Uhrzeit",
+    "timeZone": "Zeitzone",
+    "today": "Heute",
+    "yourTime": "= {time} Ihrer Ortszeit, {date}"
+  },
+  "diff": {
+    "caption": "Geänderte Felder",
+    "field": "Feld",
+    "before": "Vorher",
+    "after": "Nachher"
+  },
+  "files": {
+    "drop": "Dateien hier ablegen oder",
+    "browse": "auswählen",
+    "rejected": "{count, plural, one {{names} konnte nicht hinzugefügt werden} other {# Dateien konnten nicht hinzugefügt werden: {names}}}. Prüfen Sie Dateityp und Größe.",
+    "maxSize": "Bis zu {max} pro Datei."
+  },
+  "lanes": {
+    "ops": "Betrieb",
+    "documents": "Dokumente",
+    "money": "Geld",
+    "regulatory": "Regulierung",
+    "summary": "{name}: {done} von {steps} Schritten erledigt. {status}"
+  },
+  "money": {
+    "baseEquivalent": "≈ {amount} {currency} zu {rate} am {date}",
+    "currency": "Währung",
+    "noNegative": "Geben Sie einen Betrag von null oder mehr ein",
+    "tooPrecise": "{currency} hat {scale, plural, =0 {keine Dezimalstellen} one {# Dezimalstelle} other {# Dezimalstellen}}. Entfernen Sie die überzähligen Stellen."
+  },
+  "phone": {
+    "country": "Ländervorwahl",
+    "invalid": "Geben Sie eine vollständige Nummer mit Ländervorwahl ein, z. B. +49 621 555 0142",
+    "placeholder": "Telefonnummer"
+  },
+  "quantity": {
+    "converted": "Umgerechnet aus {from}",
+    "unit": "Einheit"
+  },
+  "ref": {
+    "copied": "{value} kopiert",
+    "copy": "Kopieren",
+    "copyLabel": "{value} kopieren",
+    "openLabel": "{value} öffnen"
+  },
+  "slider": {
+    "min": "Minimum {label}",
+    "max": "Maximum {label}"
+  },
+  "phase": {
+    "planning": "Planung",
+    "pre_shipment": "Vor Versand",
+    "in_transit": "Unterwegs",
+    "post_shipment": "Nach Versand",
+    "closed": "Abgeschlossen",
+    "on_hold": "Angehalten"
+  },
+  "unit": {
+    "XBX": "{count, plural, one {Kiste} other {Kisten}}",
+    "XCT": "{count, plural, one {Karton} other {Kartons}}",
+    "XCS": "{count, plural, one {Kiste} other {Kisten}}",
+    "XCR": "{count, plural, one {Kiste} other {Kisten}}",
+    "XPK": "{count, plural, one {Packung} other {Packungen}}",
+    "XPX": "{count, plural, one {Palette} other {Paletten}}",
+    "XBG": "{count, plural, one {Beutel} other {Beutel}}",
+    "XSA": "{count, plural, one {Sack} other {Säcke}}",
+    "XBA": "{count, plural, one {Fass} other {Fässer}}",
+    "XDR": "{count, plural, one {Trommel} other {Trommeln}}",
+    "XBE": "{count, plural, one {Bündel} other {Bündel}}",
+    "XRO": "{count, plural, one {Rolle} other {Rollen}}",
+    "NAR": "{count, plural, one {Artikel} other {Artikel}}",
+    "PR": "{count, plural, one {Paar} other {Paar}}",
+    "CEN": "{count, plural, one {Hundert} other {Hundert}}",
+    "MIL": "{count, plural, one {Tausend} other {Tausend}}",
+    "SET": "{count, plural, one {Satz} other {Sätze}}"
+  },
+  "kbd": {
+    "then": ", dann "
+  },
+  "pickers": {
+    "country": "Land",
+    "currency": "Währung",
+    "common": "Häufig verwendet",
+    "allCurrencies": "Alle Währungen",
+    "minorUnits": "{n, plural, =0 {Keine Dezimalstellen} one {# Dezimalstelle} other {# Dezimalstellen}}",
+    "port": "Hafen, Ort oder UN/LOCODE",
+    "noPorts": "Keine Häfen gefunden. Versuchen Sie den Ortsnamen oder den fünfstelligen UN/LOCODE.",
+    "portFn": {
+      "seaport": "Seehafen",
+      "rail": "Schiene",
+      "road": "Straße",
+      "airport": "Flughafen",
+      "icd": "Binnenterminal"
+    },
+    "incoterm": {
+      "placeholder": "Incoterm",
+      "risk": "Gefahr:",
+      "cost": "Kosten:",
+      "seaOnly": "Nur See- und Binnenschifffahrt. Für Container passen meist FCA oder CPT besser.",
+      "groupSea": "See- und Binnenschifffahrt",
+      "groupAny": "Jede Transportart",
+      "place": {
+        "place_of_delivery": "Benannter Lieferort",
+        "place_of_destination": "Benannter Bestimmungsort",
+        "port_of_shipment": "Benannter Verschiffungshafen",
+        "port_of_destination": "Benannter Bestimmungshafen"
+      }
+    },
+    "hs": {
+      "placeholder": "HS-Code oder Beschreibung",
+      "wco": "HS (WZO)",
+      "national": "{country} · {schedule}",
+      "unit": "Einheit {unit}",
+      "level": {
+        "section": "Abschnitt",
+        "chapter": "Kapitel",
+        "heading": "Position"
+      }
+    },
+    "unit": "Einheit",
+    "unitKind": {
+      "weight": "Gewicht",
+      "volume": "Volumen",
+      "length": "Länge",
+      "area": "Fläche",
+      "count": "Stück",
+      "packaging": "Verpackung"
+    },
+    "package": "Verpackungsart",
+    "container": "Containertyp",
+    "teu": "{teu} TEU",
+    "containerGroup": {
+      "general": "Allzweck",
+      "reefer": "Kühlcontainer",
+      "open_top": "Open Top",
+      "flat_rack": "Flat Rack",
+      "tank": "Tank",
+      "ventilated": "Belüftet",
+      "bulk": "Schüttgut"
+    },
+    "paymentTerm": "Zahlungsbedingungen",
+    "party": "Nach Name oder Steuer-ID suchen",
+    "createParty": "„{name}“ als {role} anlegen",
+    "role": {
+      "party": "Geschäftspartner",
+      "customer": "Kunde",
+      "supplier": "Lieferant",
+      "shipping_line": "Reederei",
+      "freight_forwarder": "Spediteur",
+      "customs_broker": "Zollbeauftragter",
+      "certifying_body": "Zertifizierungsstelle",
+      "inspection_agency": "Prüfgesellschaft",
+      "bank": "Bank",
+      "insurer": "Versicherer",
+      "notify_party": "Benachrichtigungsadresse",
+      "consignee": "Empfänger",
+      "trucker": "Frachtführer",
+      "other": "Sonstige"
+    },
+    "newParty": {
+      "title": "Neuer Geschäftspartner",
+      "description": "Erfassen Sie jetzt die Grunddaten; Steuer-IDs und Kontakte können Sie später ergänzen.",
+      "create": "{name} anlegen",
+      "legalName": "Firmenname laut Handelsregister",
+      "country": "Land",
+      "role": "Rolle",
+      "nameRequired": "Geben Sie den Firmennamen laut Handelsregister ein",
+      "countryRequired": "Wählen Sie das Land"
+    },
+    "primary": "Hauptkontakt",
+    "contact": "Kontakt",
+    "contactNeedsParty": "Wählen Sie zuerst einen Geschäftspartner",
+    "noContacts": "Noch keine Kontakte",
+    "product": "Produkt, Artikelnummer oder HS-Code",
+    "dg": "Gefahrgut",
+    "user": "Person",
+    "users": "Personen hinzufügen",
+    "memberRole": {
+      "owner": "Inhaber",
+      "admin": "Administrator",
+      "sales": "Vertrieb",
+      "operations": "Betrieb",
+      "purchasing": "Einkauf",
+      "finance": "Finanzen",
+      "viewer": "Betrachter"
+    },
+    "record": "Referenz oder Name",
+    "recordHint": "Geben Sie eine Referenz wie EXP-0418 oder einen Namen ein"
+  },
+  "chart": {
+    "category": "Kategorie",
+    "value": "Wert",
+    "total": "Summe",
+    "showTable": "Tabelle anzeigen",
+    "showChart": "Diagramm anzeigen"
+  },
+  "map": {
+    "keys": "Pfeiltasten verschieben, Plus und Minus zoomen, 0 setzt zurück.",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "reset": "An Markierungen anpassen",
+    "port": "{name} ({code})",
+    "vessel": "{name}, {from} nach {to}, {pct} % der Reise. {label}"
+  },
+  "pdf": {
+    "prevPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "pageOf": "Seite {page} von {total}",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "fitWidth": "An Breite anpassen",
+    "fit": "Anpassen",
+    "download": "PDF herunterladen",
+    "failed": "Dieses PDF konnte nicht geöffnet werden. Laden Sie es herunter, um es anzusehen, oder versuchen Sie es erneut.",
+    "pageLabel": "Seite {page} von {total}, {title}"
+  },
+  "paper": {
+    "draft": "Entwurf",
+    "billTo": "Rechnungsempfänger",
+    "date": "Datum",
+    "description": "Beschreibung",
+    "hs": "HS-Code",
+    "qty": "Menge",
+    "price": "Stückpreis",
+    "amount": "Betrag ({currency})"
+  },
+  "fields": {
+    "title": "Von KI gelesen",
+    "needReview": "{count, plural, one {# zu prüfen} other {# zu prüfen}}",
+    "allGood": "Alle Felder sind in Ordnung",
+    "mismatch": "Stimmt nicht überein",
+    "matches": "Stimmt mit dem Datensatz überein",
+    "save": "Speichern",
+    "edit": "{label} bearbeiten",
+    "expected": "Datensatz sagt {value}"
+  },
+  "upload": {
+    "hint": "PDF, Bilder, Office-Dateien oder E-Mails, jeweils bis {max}",
+    "listLabel": "Uploads",
+    "progress": "{name} wird hochgeladen",
+    "failed": "Hochladen fehlgeschlagen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "cancelled": "Upload abgebrochen",
+    "type": "Typ",
+    "typeFor": "Dokumenttyp für {name}",
+    "cancel": "Upload von {name} abbrechen",
+    "retry": "{name} erneut versuchen",
+    "remove": "{name} entfernen",
+    "done": "Hochgeladen",
+    "kind": {
+      "commercial_invoice": "Handelsrechnung",
+      "packing_list": "Packliste",
+      "bill_of_lading": "Konnossement",
+      "certificate_of_origin": "Ursprungszeugnis",
+      "purchase_order": "Bestellung",
+      "letter_of_credit": "Akkreditiv",
+      "insurance": "Versicherungszertifikat",
+      "shipping_bill": "Ausfuhranmeldung",
+      "other": "Sonstiges Dokument"
+    }
+  },
+  "catalogue": {
+    "title": "Komponentenkatalog",
+    "subtitle": "Jedes Grundelement mit seinen Zuständen · Design, Dichte, Schreibrichtung und KI umschalten",
+    "theme": "Design",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System",
+    "density": "Dichte",
+    "comfortable": "Komfortabel",
+    "compact": "Kompakt",
+    "direction": "Richtung",
+    "ai": "KI an",
+    "jump": "Zu Gruppe springen",
+    "groupsNav": "Gruppen",
+    "groups": {
+      "actions": "Aktionen",
+      "inputs": "Eingaben",
+      "pickers": "Fachliche Auswahl",
+      "display": "Anzeige",
+      "overlays": "Überlagerungen",
+      "charts": "Diagramme",
+      "map": "Karte",
+      "documents": "Dokumente",
+      "ai": "KI"
+    },
+    "desc": {
+      "actions": "Verblabels, die das Ergebnis benennen. Eine Hauptaktion pro Ansicht; die KI-Variante nur für KI-Arbeit.",
+      "inputs": "Exakte Werte: Beträge und Mengen sind Dezimalzeichenketten, Datumsangaben nennen ihre Zeitzone ausdrücklich.",
+      "pickers": "Referenzdaten aus der API (Demo-Datensätze): ISO-Länder und -Währungen, UN/LOCODE-Häfen, Incoterms 2020, HS, Einheiten, ISO-6346-Container.",
+      "display": "Farbe trägt nur Bedeutung. Fehlende Werte zeigen „Nicht angegeben“, zurückgehaltene „Für Ihre Rolle ausgeblendet“.",
+      "overlays": "Esc schließt, der Fokus kehrt zum Auslöser zurück, auf dem Smartphone erscheinen Blätter in voller Breite.",
+      "charts": "Dünne Markierungen, eine Achse, eine Legende bei zwei oder mehr Reihen und eine Tabellenansicht für jedes Diagramm. Wird verzögert geladen.",
+      "map": "Häfen und Schiffe auf einer ruhigen punktierten Weltkarte. Wird verzögert geladen.",
+      "documents": "Dokumente mit Belegfeldern, erzeugte Vorschauen auf weißem Papier und Uploads mit Fortschritt.",
+      "ai": "Der Verlauf markiert nur KI-Arbeit. Jeder KI-Wert hat Beleg und Sicherheit; nichts speichert oder sendet sich selbst."
+    },
+    "states": {
+      "variants": "Varianten",
+      "sizes": "Größen",
+      "states": "Zustände"
+    },
+    "notes": {
+      "iconButton": "beschriftet + Tooltip",
+      "split": "Hauptaktion + Alternativen",
+      "buttonLink": "Navigation",
+      "kbd": "⌘ auf dem Mac, sonst Strg",
+      "exact": "Dezimalzeichenketten, nie Gleitkommazahlen",
+      "money": "ISO-4217-Untereinheiten",
+      "quantity": "exakte Umrechnungen",
+      "dates": "Tastatur-Kalender · Zonen",
+      "combobox": "tippen zum Filtern · neu anlegen",
+      "slider": "selten",
+      "fileDrop": "ablegen, auswählen oder einfügen",
+      "party": "nach Name oder Steuer-ID suchen · direkt anlegen",
+      "port": "rund 300 große Häfen",
+      "incoterm": "Hinweis zu Gefahr und Kosten",
+      "hs": "WZO + nationaler Zolltarif",
+      "tracks": "Betrieb · Dokumente · Geld · Regulierung",
+      "moneyText": "exakt, Code danach gedämpft",
+      "countdown": "> 48 h normal · ≤ 48 h Warnung · ≤ 6 h blockiert",
+      "kv": "Nicht angegeben · Für Ihre Rolle ausgeblendet",
+      "diff": "Feld alt → neu",
+      "dialog": "bestätigen durch Eingabe bei unumkehrbaren Aktionen",
+      "menus": "Pfeile, Tippen zum Suchen, Untermenüs",
+      "toast": "mit Rückgängig-Countdown",
+      "chartTable": "Maus, Pfeiltasten ← →, oder Tabelle anzeigen",
+      "map": "ziehen, +/−, Pfeiltasten",
+      "pdf": "auf ein Feld oder einen Kasten klicken",
+      "paper": "immer weiß",
+      "uploader": "eine Datei *fail* nennen, um einen Fehler zu sehen",
+      "suggestion": "Tab übernimmt · Esc lehnt ab",
+      "draft": "POST /ai/drafts · nichts wird gespeichert",
+      "approval": "Karte fokussieren: A · E · R"
+    }
+  },
+  "find": {
+    "search": "Suchen",
+    "clear": "Suche leeren",
+    "bar": "Auf dieser Seite suchen",
+    "previous": "Vorheriger Treffer",
+    "next": "Nächster Treffer",
+    "close": "Suche schließen",
+    "position": "{current} von {total}",
+    "none": "Keine Treffer"
+  }
+}

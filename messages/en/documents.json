@@ -1117,7 +1117,16 @@
     "archived": "Removed {party}'s settings",
     "printsIn": "Prints in {language}",
     "preview": "Preview in the buyer's language",
-    "previewNote": "Sample data; the buyer's own documents use their records."
+    "previewNote": "Sample data; the buyer's own documents use their records.",
+    "helper": "Documents generated for this buyer follow these choices unless you pick a template or language when generating.",
+    "errors": {
+      "language_unavailable": "Documents can't print in {language} yet. Available: {available}.",
+      "language_unavailableNone": "Documents can't print in {language} yet.",
+      "variant_party_invalid": "Choose a customer or consignee",
+      "variant_exists": "This buyer already has a variant for this document",
+      "variant_wording_invalid": "Remove '{{' or '{%' from the wording",
+      "variant_template_mismatch": "Choose a template for the same document type"
+    }
   },
   "designer": {
     "title": "{type} · designer",

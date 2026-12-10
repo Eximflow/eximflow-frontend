@@ -344,28 +344,32 @@ test.describe("PTY-09/10/11 and linked tabs", () => {
     await expect(page).toHaveURL(new RegExp(`/parties/${ID.rhein}`));
   });
 
-  test("screening: a possible match needs a note, then shows on the record", async ({ page }) => {
-    await openRecord(page, ID.elbe);
-    await more(page, /screening/i);
-    const dialog = page.getByRole("dialog", { name: "Record screening" });
-    await dialog.getByLabel(/^Result/).selectOption({ label: "Possible match" });
-    await dialog.getByRole("button", { name: "Record screening" }).click();
-    await expect(dialog.getByText("Say what was found and why it is or isn't this party.").first()).toBeVisible();
-    await dialog.getByLabel(/^What you found/).fill("Similar name on the OFAC SDN list; different address and registration. Asked them for the ownership chart.");
-    await dialog.getByRole("button", { name: "Record screening" }).click();
-    await expect(page.getByText("Screening recorded: Possible match")).toBeVisible();
-    await expect(page.getByText("Possible match").first()).toBeVisible();
+  test("screening: screen now runs screen_party and the Screenings tab lists the run", async ({ page }) => {
+    await openRecord(page, ID.elbe, "screenings");
+    const tab = page.getByRole("tabpanel");
+    await expect(tab.getByText(/Not screened yet/)).toBeVisible();
+    await more(page, /Screen now/);
+    await expect(page.getByText(/is clear on every list/).first()).toBeVisible();
+    const runs = tab.getByRole("list", { name: "Screenings" });
+    await expect(runs.getByRole("listitem")).toHaveCount(1);
+    await expect(runs.getByText(/Screened by hand/)).toBeVisible();
+    await expect(runs.getByRole("link", { name: "Open the screening" })).toHaveAttribute("href", /\/compliance\/screening\?screening=/);
   });
 
-  test("credit limit: a new limit replaces the active one", async ({ page }) => {
+  test("credit limit: an own limit is added next to the insurer's; a second overlapping one is refused", async ({ page }) => {
     await openRecord(page, ID.rhein, "terms");
-    await page.getByRole("button", { name: "Set credit limit" }).click();
-    const dialog = page.getByRole("dialog", { name: "Set credit limit" });
-    await dialog.getByRole("textbox", { name: /^Amount/ }).fill("900000");
-    await dialog.getByRole("button", { name: "Set credit limit" }).click();
+    const set = async () => {
+      await page.getByRole("button", { name: "Set credit limit" }).click();
+      const dialog = page.getByRole("dialog", { name: "Set credit limit" });
+      await dialog.getByRole("textbox", { name: /^Amount/ }).fill("900000");
+      await dialog.getByRole("button", { name: "Set credit limit" }).click();
+      return dialog;
+    };
+    await set();
     await expect(page.getByText("Credit limit set")).toBeVisible();
-    await expect(page.getByText("Replaced").first()).toBeVisible();
     await expect(page.getByText(/9,00,000\.00|900,000\.00/).first()).toBeVisible();
+    const dialog = await set();
+    await expect(dialog.getByText(/End the current limit first/).first()).toBeVisible();
   });
 
   test("files, history, messages and activity show this party's own records", async ({ page }) => {
