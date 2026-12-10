@@ -9,7 +9,7 @@ import { getApiMode } from "@/lib/api/core/config";
 import { request } from "@/lib/api/core/http";
 import { mockResponse } from "@/lib/api/core/mock";
 import { listArchivedTemplates } from "./mock/state";
-import { recordsApi, type RecordKind } from "./records";
+import { recordsApi, type PartyRole, type RecordKind } from "./records";
 import type { DocumentTemplate } from "./types";
 
 const DOMAIN: Record<RecordKind, string> = { shipment: "shipments", sales_order: "orders", purchase_order: "orders", quotation: "orders" };
@@ -44,10 +44,11 @@ export function useShipmentBriefs() {
   });
 }
 
-export function useParties(q = "", options: { enabled?: boolean } = {}) {
+export function useParties(q = "", options: { enabled?: boolean; roles?: PartyRole[] } = {}) {
+  const roles = options.roles;
   return useQuery({
-    queryKey: ["parties", "documents-picker", q],
-    queryFn: ({ signal }) => recordsApi().parties({ q, signal }),
+    queryKey: ["parties", "documents-picker", q, roles ?? null],
+    queryFn: ({ signal }) => recordsApi().parties({ q, roles, signal }),
     enabled: options.enabled !== false,
     staleTime: 60_000,
     placeholderData: (prev) => prev,

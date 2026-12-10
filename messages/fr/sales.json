@@ -277,9 +277,12 @@
     "overLimit": "Au-delà du plafond de crédit de l’acheteur",
     "noLimit": "Aucun plafond de crédit défini pour cet acheteur",
     "decide": "La confirmation vous revient ; les propriétaires approuvent les commandes au-delà du plafond.",
-    "otherCurrency": "Le plafond de l’acheteur est en {currency} ; cette commande n’y est pas ajoutée.",
+    "otherCurrency": "L'exposition est affichée en {currency}, la devise de base de l'espace de travail. Cette commande est dans une autre devise : elle n'est pas ajoutée.",
     "overdue": "{amount} en retard",
-    "used": "{pct} % du plafond utilisé"
+    "used": "{pct} % du plafond utilisé",
+    "unconverted": "{amounts} non compté : pas de taux de change.",
+    "heldTitle": "Retenue pour approbation de crédit",
+    "heldBody": "Cette commande dépasse le plafond de crédit de l'acheteur ; elle n'a donc pas été confirmée. Les chiffres ci-dessous sont l'exposition actuelle de l'acheteur ; une approbation de crédit la confirme."
   },
   "lostReasons": {
     "price": "Prix trop élevé",

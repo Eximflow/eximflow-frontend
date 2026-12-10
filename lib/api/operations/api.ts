@@ -33,7 +33,7 @@ export interface OperationsApi {
   summary(q?: OperationsSummaryQuery, signal?: AbortSignal): Promise<OperationsSummary>;
   /** `GET /activity` (activity_feed): HOM-01 recent activity, HOM-03 activity page. */
   activity(q?: ActivityQuery, signal?: AbortSignal): Promise<ActivityPage>;
-  /** CAL-01. MOCK: `GET /calendar?from=&to=` is not in openapi.json. */
+  /** CAL-01: `list_calendar_events` (`GET /calendar`). */
   calendar(q: CalendarQuery, signal?: AbortSignal): Promise<CalendarRange>;
   /** TSK-03. MOCK: `GET /playbooks`. */
   listPlaybooks(q?: { include_archived?: boolean }, signal?: AbortSignal): Promise<{ items: Playbook[] }>;

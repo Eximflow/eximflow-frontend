@@ -124,7 +124,8 @@
     "yours": "Your workspaces",
     "onHold": "On hold",
     "create": "Create a workspace",
-    "switched": "Switched to {name}"
+    "switched": "Switched to {name}",
+    "switchFailed": "Couldn't switch to {name}. Try again."
   },
   "topbar": {
     "breadcrumb": "Breadcrumb",

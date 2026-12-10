@@ -7,11 +7,13 @@
 import { DAY, dayFromNow, fromNow } from "@/lib/api/core/mock";
 import { DEMO_IDENTITIES } from "@/lib/auth/demo";
 import { declarationFigures, policyStatus } from "../logic/insurance";
-import { omit } from "../mock-kit";
 import type {
+  AliasStrength,
   InsuranceDeclaration,
   InsurancePolicy,
-  ListEntry,
+  ListEntityType,
+  ListNameKind,
+  ScreenedList,
   ScreeningList,
   ScreeningListCode,
   ScreeningMatch,
@@ -26,59 +28,106 @@ const ops = DEMO_IDENTITIES.demo_ops;
 
 /* ---------------- lists ---------------- */
 
-const LIST_META: Record<Exclude<ScreeningListCode, "fake">, Omit<ScreeningList, "code" | "current_version"> & { entries: number; label: string; ageDays: number }> = {
-  us_csl: { name: "US Consolidated Screening List", publisher: "US International Trade Administration", source_url: "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json", licence: "US public domain (ITA data catalogue)", licence_verified: true, entries: 13_412, label: "2026-12-01", ageDays: 1 },
-  uk_sl: { name: "UK Sanctions List", publisher: "Foreign, Commonwealth & Development Office", source_url: "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml", licence: "Open Government Licence v3.0", licence_verified: true, entries: 4_871, label: "2026-11-28", ageDays: 4 },
-  un_sc: { name: "UN Security Council Consolidated List", publisher: "United Nations Security Council", source_url: "https://scsanctions.un.org/resources/xml/en/consolidated.xml", licence: "UN terms of use (permission needed)", licence_verified: false, entries: 1_006, label: "2026-11-21", ageDays: 11 },
-  eu_fsf: { name: "EU Financial Sanctions Files", publisher: "European Commission (DG FISMA)", source_url: "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content", licence: "Commission reuse decision 2011/833/EU (CC BY 4.0)", licence_verified: true, entries: 5_633, label: "2026-12-02", ageDays: 0 },
-  ca_sema: { name: "Consolidated Canadian Autonomous Sanctions List", publisher: "Global Affairs Canada", source_url: "https://www.international.gc.ca/world-monde/assets/office_docs/international_relations-relations_internationales/sanctions/sema-lmes.xml", licence: "Open Government Licence - Canada 2.0", licence_verified: true, entries: 3_920, label: "2026-11-26", ageDays: 6 },
-  au_dfat: { name: "Australian Sanctions Consolidated List", publisher: "Department of Foreign Affairs and Trade", source_url: "https://www.dfat.gov.au/sites/default/files/Australian_Sanctions_Consolidated_List.xlsx", licence: "Creative Commons Attribution 4.0", licence_verified: true, entries: 2_417, label: "2026-11-30", ageDays: 2 },
-  ch_seco: { name: "Swiss sanctions list", publisher: "State Secretariat for Economic Affairs (SECO)", source_url: "https://www.sesam.search.admin.ch/sesam-search-web/pages/downloadXmlGesamtliste.xhtml", licence: "admin.ch terms (reproduction needs written consent)", licence_verified: false, entries: 4_102, label: "2026-11-29", ageDays: 3 },
+type Code = Exclude<ScreeningListCode, "fake">;
+
+const LIST_META: Record<Code, Omit<ScreeningList, "list_code" | "current"> & { entries: number; label: string; ageDays: number }> = {
+  us_csl: { name: "US Consolidated Screening List", publisher: "US International Trade Administration", source_url: "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json", licence: "US public domain (ITA data catalogue)", licence_verified: true, enabled: true, entries: 13_412, label: "2026-12-01", ageDays: 1 },
+  uk_sl: { name: "UK Sanctions List", publisher: "Foreign, Commonwealth & Development Office", source_url: "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml", licence: "Open Government Licence v3.0", licence_verified: true, enabled: true, entries: 4_871, label: "2026-11-28", ageDays: 4 },
+  un_sc: { name: "UN Security Council Consolidated List", publisher: "United Nations Security Council", source_url: "https://scsanctions.un.org/resources/xml/en/consolidated.xml", licence: "UN terms of use (permission needed)", licence_verified: false, enabled: true, entries: 1_006, label: "2026-11-21", ageDays: 11 },
+  eu_fsf: { name: "EU Financial Sanctions Files", publisher: "European Commission (DG FISMA)", source_url: "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content", licence: "Commission reuse decision 2011/833/EU (CC BY 4.0)", licence_verified: true, enabled: true, entries: 5_633, label: "2026-12-02", ageDays: 0 },
+  ca_sema: { name: "Consolidated Canadian Autonomous Sanctions List", publisher: "Global Affairs Canada", source_url: "https://www.international.gc.ca/world-monde/assets/office_docs/international_relations-relations_internationales/sanctions/sema-lmes.xml", licence: "Open Government Licence - Canada 2.0", licence_verified: true, enabled: true, entries: 3_920, label: "2026-11-26", ageDays: 6 },
+  au_dfat: { name: "Australian Sanctions Consolidated List", publisher: "Department of Foreign Affairs and Trade", source_url: "https://www.dfat.gov.au/sites/default/files/Australian_Sanctions_Consolidated_List.xlsx", licence: "Creative Commons Attribution 4.0", licence_verified: true, enabled: true, entries: 2_417, label: "2026-11-30", ageDays: 2 },
+  // Off by default: the licence needs the publisher's written consent (the notice says so).
+  ch_seco: { name: "Swiss sanctions list", publisher: "State Secretariat for Economic Affairs (SECO)", source_url: "https://www.sesam.search.admin.ch/sesam-search-web/pages/downloadXmlGesamtliste.xhtml", licence: "admin.ch terms (reproduction needs written consent)", licence_verified: false, enabled: false, entries: 4_102, label: "2026-11-29", ageDays: 3 },
 };
 
+const CODES = Object.keys(LIST_META) as Code[];
+
+/** The backend's `copy.SCREENING["check_official"]`. */
+export const LISTS_NOTICE = "Lists are copies of the publishers' files. Check the official publication before acting on a match.";
+
+/** The version label each list had before its latest update (older screenings used it). */
+export const PREVIOUS_LABEL: Record<Code, string> = { us_csl: "2026-11-24", uk_sl: "2026-11-14", un_sc: "2026-10-30", eu_fsf: "2026-11-25", ca_sema: "2026-11-12", au_dfat: "2026-11-16", ch_seco: "2026-11-15" };
+
+export const versionId = (code: string, label: string) => `lv_${code}_${label}`;
+
 export function listsSeed(): ScreeningList[] {
-  return (Object.keys(LIST_META) as Exclude<ScreeningListCode, "fake">[]).map((code) => {
-    const m = LIST_META[code];
+  return CODES.map((code) => {
+    const { entries, label, ageDays, ...m } = LIST_META[code];
     return {
-      code,
-      name: m.name,
-      publisher: m.publisher,
-      source_url: m.source_url,
-      licence: m.licence,
-      licence_verified: m.licence_verified,
-      current_version: { id: `lv_${code}_${m.label}`, label: m.label, published_at: fromNow(-m.ageDays * DAY - 6 * 3_600_000), fetched_at: fromNow(-m.ageDays * DAY), entry_count: m.entries },
+      list_code: code,
+      ...m,
+      current: {
+        id: versionId(code, label),
+        list_code: code,
+        version_label: label,
+        published_at: fromNow(-ageDays * DAY - 6 * 3_600_000),
+        fetched_at: fromNow(-ageDays * DAY),
+        last_checked_at: fromNow(-3_600_000),
+        entry_count: entries,
+        name_count: Math.round(entries * 2.4),
+        status: "current",
+      },
     };
   });
 }
 
-/** The version label each list had before its latest update (older screenings used it). */
-export const PREVIOUS_LABEL: Record<string, string> = { us_csl: "2026-11-24", uk_sl: "2026-11-14", un_sc: "2026-10-30", eu_fsf: "2026-11-25", ca_sema: "2026-11-12", au_dfat: "2026-11-16", ch_seco: "2026-11-15" };
+/** The lists a screening uses: the enabled ones, at their current (or previous) version. */
+export function screenedLists(lists: readonly ScreeningList[], labels: "current" | "previous" = "current"): ScreenedList[] {
+  return lists
+    .filter((l) => l.enabled && l.current)
+    .map((l) => {
+      const label = labels === "current" ? l.current!.version_label : PREVIOUS_LABEL[l.list_code as Code];
+      return { list_code: l.list_code, list_name: l.name, version_id: versionId(l.list_code, label), version_label: label, published_at: labels === "current" ? l.current!.published_at : null };
+    });
+}
 
 /* ---------------- listed entries (synthetic) ---------------- */
 
-type EntrySeed = Omit<ListEntry, "list_version_label" | "matched_name" | "name_kind" | "alias_strength"> & { names: { name: string; kind: ListEntry["name_kind"]; strength?: ListEntry["alias_strength"] }[] };
+export interface EntrySeed {
+  entry_ref: string;
+  list_code: Code;
+  primary_name: string;
+  names: { name: string; kind: ListNameKind; strength?: AliasStrength }[];
+  entity_type: ListEntityType;
+  sub_list: string | null;
+  programmes: string[];
+  countries: string[];
+  listed_on: string | null;
+}
 
 /** Invented listed parties for the demo matcher. None is a real listing. */
 export const ENTRIES: EntrySeed[] = [
-  { entry_id: "us_csl:SYN-40117", list_code: "us_csl", primary_name: "Kaspian Petroleum Shipping Holding", names: [{ name: "Kaspian Petroleum Shipping Holding", kind: "primary" }, { name: "KPS Holding", kind: "alias", strength: "weak" }], entity_type: "entity", programmes: ["Synthetic programme A (demo)"], countries: ["AZ", "AE"], listed_on: dayFromNow(-420), remarks: "Synthetic demo entry. Vessel operator.", source_url: null },
-  { entry_id: "uk_sl:SYN-RUS0981", list_code: "uk_sl", primary_name: "Baltic Petro Logistics", names: [{ name: "Baltic Petro Logistics", kind: "primary" }, { name: "Petrotrade Baltic OU", kind: "former" }], entity_type: "entity", programmes: ["Synthetic regime B (demo)"], countries: ["EE", "LV"], listed_on: dayFromNow(-160), remarks: "Synthetic demo entry.", source_url: null },
-  { entry_id: "eu_fsf:SYN-EU-22841", list_code: "eu_fsf", primary_name: "Al-Noor Polymer Trading Company", names: [{ name: "Al-Noor Polymer Trading Company", kind: "primary" }], entity_type: "entity", programmes: ["Synthetic regime C (demo)"], countries: ["SY"], listed_on: dayFromNow(-900), remarks: "Synthetic demo entry. Registered in a different country than the party.", source_url: null },
-  { entry_id: "un_sc:SYN-QDe.311", list_code: "un_sc", primary_name: "Savanna Agro Supplies Network", names: [{ name: "Savanna Agro Supplies Network", kind: "primary" }], entity_type: "entity", programmes: ["Synthetic committee D (demo)"], countries: ["SO"], listed_on: dayFromNow(-2100), remarks: "Synthetic demo entry.", source_url: null },
-  { entry_id: "ca_sema:SYN-7731", list_code: "ca_sema", primary_name: "Anadolu Kimya Sanayi Holding", names: [{ name: "Anadolu Kimya Sanayi Holding", kind: "primary" }], entity_type: "entity", programmes: ["Synthetic measure E (demo)"], countries: ["TR"], listed_on: dayFromNow(-75), remarks: "Synthetic demo entry.", source_url: null },
-  { entry_id: "au_dfat:SYN-1290", list_code: "au_dfat", primary_name: "Mekong Strategic Materials Corporation", names: [{ name: "Mekong Strategic Materials Corporation", kind: "primary" }], entity_type: "entity", programmes: ["Synthetic regime F (demo)"], countries: ["KP"], listed_on: dayFromNow(-1300), remarks: "Synthetic demo entry.", source_url: null },
-  { entry_id: "ch_seco:SYN-55102", list_code: "ch_seco", primary_name: "Viktor Andrejevich Stolnik", names: [{ name: "Viktor Andrejevich Stolnik", kind: "primary" }, { name: "Виктор Андреевич Стольник", kind: "original_script" }], entity_type: "individual", programmes: ["Synthetic ordinance G (demo)"], countries: ["BY"], listed_on: dayFromNow(-500), remarks: "Synthetic demo entry.", source_url: null },
+  { entry_ref: "SYN-40117", list_code: "us_csl", primary_name: "Kaspian Petroleum Shipping Holding", names: [{ name: "Kaspian Petroleum Shipping Holding", kind: "primary" }, { name: "KPS Holding", kind: "alias", strength: "weak" }], entity_type: "entity", sub_list: "Entity List (synthetic)", programmes: ["Synthetic programme A (demo)"], countries: ["AZ", "AE"], listed_on: dayFromNow(-420) },
+  { entry_ref: "SYN-RUS0981", list_code: "uk_sl", primary_name: "Baltic Petro Logistics", names: [{ name: "Baltic Petro Logistics", kind: "primary" }, { name: "Petrotrade Baltic OU", kind: "former" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic regime B (demo)"], countries: ["EE", "LV"], listed_on: dayFromNow(-160) },
+  { entry_ref: "SYN-EU-22841", list_code: "eu_fsf", primary_name: "Al-Noor Polymer Trading Company", names: [{ name: "Al-Noor Polymer Trading Company", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic regime C (demo)"], countries: ["SY"], listed_on: dayFromNow(-900) },
+  { entry_ref: "SYN-QDe.311", list_code: "un_sc", primary_name: "Savanna Agro Supplies Network", names: [{ name: "Savanna Agro Supplies Network", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic committee D (demo)"], countries: ["SO"], listed_on: dayFromNow(-2100) },
+  { entry_ref: "SYN-7731", list_code: "ca_sema", primary_name: "Anadolu Kimya Sanayi Holding", names: [{ name: "Anadolu Kimya Sanayi Holding", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic measure E (demo)"], countries: ["TR"], listed_on: dayFromNow(-75) },
+  { entry_ref: "SYN-1290", list_code: "au_dfat", primary_name: "Mekong Strategic Materials Corporation", names: [{ name: "Mekong Strategic Materials Corporation", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic regime F (demo)"], countries: ["KP"], listed_on: dayFromNow(-1300) },
+  { entry_ref: "SYN-55102", list_code: "ch_seco", primary_name: "Viktor Andrejevich Stolnik", names: [{ name: "Viktor Andrejevich Stolnik", kind: "primary" }, { name: "Виктор Андреевич Стольник", kind: "original_script" }], entity_type: "individual", sub_list: null, programmes: ["Synthetic ordinance G (demo)"], countries: ["BY"], listed_on: dayFromNow(-500) },
 ];
 
-export function entryFor(seed: EntrySeed, nameIndex = 0, versionLabel?: string): ListEntry {
+/** The listed entry's part of a match, as the API copies it onto the match. */
+export function entryFields(seed: EntrySeed, nameIndex: number, list: Pick<ScreenedList, "list_name" | "version_id" | "version_label">) {
   const n = seed.names[nameIndex] ?? seed.names[0];
-  const rest = omit(seed, ["names"]);
-  return { ...rest, list_version_label: versionLabel ?? LIST_META[seed.list_code as Exclude<ScreeningListCode, "fake">].label, matched_name: n.name, name_kind: n.kind, alias_strength: n.strength ?? "strong" };
+  return {
+    list_code: seed.list_code,
+    list_name: list.list_name,
+    list_version_id: list.version_id,
+    version_label: list.version_label,
+    entry_ref: seed.entry_ref,
+    entity_type: seed.entity_type,
+    listed_name: seed.primary_name,
+    matched_name: n.name,
+    matched_name_kind: n.kind,
+    sub_list: seed.sub_list,
+    programmes: seed.programmes,
+    countries: seed.countries,
+    listed_on: seed.listed_on,
+  } satisfies Partial<ScreeningMatch>;
 }
 
 /* ---------------- screenings ---------------- */
-
-const ALL_LISTS = (labels: "current" | "previous") =>
-  (Object.keys(LIST_META) as Exclude<ScreeningListCode, "fake">[]).map((code) => ({ code, version_label: labels === "current" ? LIST_META[code].label : PREVIOUS_LABEL[code] }));
 
 const scrId = (n: number) => `0190f0d4-3000-7000-9000-${String(n).padStart(12, "0")}`;
 const matchId = (n: number) => `0190f0d4-3100-7000-9000-${String(n).padStart(12, "0")}`;
@@ -88,53 +137,61 @@ export interface ScreeningsSeed {
   matches: ScreeningMatch[];
 }
 
-export function screeningsSeed(): ScreeningsSeed {
+type Hit = { entry: number; nameIndex?: number; score: string; type: ScreeningMatch["match_type"]; status: ScreeningMatch["status"]; reason?: string; reference?: string; by?: typeof owner; decidedAgo?: number; carried?: boolean };
+
+export function screeningsSeed(lists: readonly ScreeningList[] = listsSeed()): ScreeningsSeed {
   const screenings: Screening[] = [];
   const matches: ScreeningMatch[] = [];
   let n = 0;
   let m = 0;
 
-  function add(key: PartyKey, trigger: ScreeningTrigger, agoDays: number, opts: { previous?: boolean; by?: typeof owner | null; context?: Screening["context"]; hits?: { entry: number; nameIndex?: number; score: string; type: ScreeningMatch["match_type"]; status: ScreeningMatch["status"]; reason?: string; by?: typeof owner; decidedAgo?: number }[] } = {}) {
+  function add(key: PartyKey, trigger: ScreeningTrigger, agoDays: number, opts: { previous?: boolean; by?: typeof owner | null; context?: { type: string; id: string }; hits?: Hit[] } = {}) {
     n += 1;
     const p = PARTIES[key];
     const id = scrId(n);
     const hits = opts.hits ?? [];
-    const lists = ALL_LISTS(opts.previous ? "previous" : "current");
+    const used = screenedLists(lists, opts.previous ? "previous" : "current");
     for (const h of hits) {
       m += 1;
       const seed = ENTRIES[h.entry];
+      const list = used.find((l) => l.list_code === seed.list_code) ?? screenedLists(lists.map((l) => ({ ...l, enabled: true })), opts.previous ? "previous" : "current").find((l) => l.list_code === seed.list_code)!;
+      const pending = h.status === "pending";
+      // An earlier decision on the same entry carried to this run points at the match it came from.
+      const carriedFrom = h.carried ? matches.find((x) => x.party_id === p.id && x.entry_ref === seed.entry_ref && x.status === h.status) : undefined;
       matches.push({
         id: matchId(m),
         screening_id: id,
         party_id: p.id,
-        name_screened: h.nameIndex === 1 && "former_names" in p ? (p.former_names?.[0] ?? p.name) : p.name,
-        entry: entryFor(seed, h.nameIndex ?? 0, lists.find((l) => l.code === seed.list_code)?.version_label),
+        screened_name: h.nameIndex === 1 && "former_names" in p ? (p.former_names?.[0] ?? p.name) : p.name,
+        ...entryFields(seed, h.nameIndex ?? 0, list),
         score: h.score,
         match_type: h.type,
         status: h.status,
-        decided_by: h.status === "pending" ? null : (h.by ?? owner).userId,
-        decided_by_name: h.status === "pending" ? null : (h.by ?? owner).name,
-        decided_at: h.status === "pending" ? null : fromNow(-(h.decidedAgo ?? agoDays - 0.2) * DAY),
-        reason: h.status === "pending" ? null : (h.reason ?? null),
-        version: h.status === "pending" ? 1 : 2,
+        decided_by: pending ? null : (h.by ?? owner).userId,
+        decided_at: pending ? null : fromNow(-(h.decidedAgo ?? agoDays - 0.2) * DAY),
+        decision_reason: pending ? null : (h.reason ?? null),
+        authorisation_reference: h.status === "authorised" ? (h.reference ?? null) : null,
+        carried_from_id: carriedFrom?.id ?? null,
+        version: pending ? 1 : 2,
       });
     }
     const by = opts.by === undefined ? null : opts.by;
     screenings.push({
       id,
       party_id: p.id,
-      party_name: p.name,
-      party_country: p.country,
-      names_screened: [p.name, ...("former_names" in p ? (p.former_names ?? []) : [])],
-      lists,
       trigger,
-      context: opts.context ?? null,
+      context_type: opts.context?.type ?? null,
+      context_id: opts.context?.id ?? null,
+      screened_names: [p.name, ...("former_names" in p ? (p.former_names ?? []) : [])],
+      screened_country: p.country,
+      lists: used,
       status: hits.length ? "potential_match" : "clear",
       match_count: hits.length,
       pending_count: hits.filter((h) => h.status === "pending").length,
+      confirmed_count: hits.filter((h) => h.status === "confirmed").length,
+      is_latest: false,
       screened_at: fromNow(-agoDays * DAY),
       screened_by: by?.userId ?? null,
-      screened_by_name: by?.name ?? null,
     });
   }
 
@@ -167,7 +224,7 @@ export function screeningsSeed(): ScreeningsSeed {
   add("rhein", "list_update", 1);
   add("verde", "list_update", 1);
   add("savanna", "list_update", 1, {
-    hits: [{ entry: 3, score: "0.90", type: "possible", status: "cleared", by: finance, decidedAgo: 0.8, reason: "Same entry cleared before (16 Jun): Somalia-registered entity, unrelated to our Nairobi buyer." }],
+    hits: [{ entry: 3, score: "0.90", type: "possible", status: "cleared", by: finance, decidedAgo: 0.8, carried: true, reason: "Different company: listed entity is in Somalia, ours is registered in Nairobi (KE company no. PVT-2019-88412) with a different address and directors." }],
   });
   add("mekong", "list_update", 2, {
     hits: [{ entry: 5, score: "0.87", type: "possible", status: "pending" }],
@@ -186,12 +243,16 @@ export function screeningsSeed(): ScreeningsSeed {
   });
   add("caspian", "order_confirmation", 0.2, {
     by: owner,
-    context: { subject_type: "sales_order", subject_id: "0190f0d4-5000-7000-9000-000000000331", ref: "SO-2026-0336" },
+    context: { type: "sales_order", id: "0190f0d4-5000-7000-9000-000000000331" },
     hits: [{ entry: 0, score: "0.89", type: "possible", status: "pending" }],
   });
-  add("rhein", "document_finalization", 11, { context: { subject_type: "shipment", subject_id: s1.id, ref: s1.ref } });
+  add("rhein", "document_finalization", 11, { context: { type: "document", id: s1.id } });
   add("blueharbour", "list_update", 1);
   add("gujarat", "list_update", 1);
+  // The newest run of each party is its latest (only its matches can be decided).
+  const latest = new Map<string, Screening>();
+  for (const s of screenings) if ((latest.get(s.party_id)?.screened_at ?? "") < s.screened_at) latest.set(s.party_id, s);
+  for (const s of latest.values()) s.is_latest = true;
   return { screenings, matches };
 }
 

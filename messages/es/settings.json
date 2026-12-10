@@ -568,12 +568,11 @@
     "yes": "Permitido",
     "no": "No permitido",
     "customTitle": "Roles personalizados",
-    "customMeta": "Parte de un rol, ajusta los permisos y oculta campos sensibles",
+    "customMeta": "Elige permisos y oculta campos sensibles. Nadie puede dar a un rol más de lo que tiene.",
     "customEmpty": "Aún no hay roles personalizados. Los siete roles de arriba cubren a la mayoría de los equipos.",
-    "basedOn": "Basado en {role}",
     "hides": "Oculta {what}",
     "permCount": "{count} permisos",
-    "drawerBody": "Un rol personalizado parte de un rol fijo. Quienes lo tienen actúan exactamente con los permisos que marques.",
+    "drawerBody": "Quienes tienen un rol personalizado actúan exactamente con los permisos que marques. Su rol fijo sigue definiendo su límite de aprobación.",
     "fields": {
       "name": "Nombre del rol",
       "description": "Para qué sirve",
@@ -586,27 +585,67 @@
     },
     "help": {
       "basedOn": "Define los permisos iniciales; cámbialos abajo.",
-      "ownerOnly": "Exportar o eliminar el espacio de trabajo queda reservado a los propietarios."
+      "ownerOnly": "Exportar o eliminar el espacio de trabajo queda reservado a los propietarios.",
+      "notYours": "Solo puedes dar permisos que tú mismo tienes."
     },
     "hidden": {
-      "costs": "costos de proveedores",
-      "margins": "márgenes",
-      "supplier_identity": "nombres de proveedores",
-      "bank_details": "datos bancarios"
+      "cost": "costos de proveedores",
+      "margin": "márgenes",
+      "supplier": "nombres de proveedores",
+      "bank": "datos bancarios"
     },
     "hiddenHelp": {
-      "costs": "Los precios de compra y el costo puesto en destino se muestran ocultos.",
-      "margins": "Las cifras de margen y beneficio se muestran ocultas.",
-      "supplier_identity": "Los nombres de los proveedores se sustituyen por un código.",
-      "bank_details": "Los números bancarios siguen enmascarados."
+      "cost": "Los precios de compra y el costo puesto en destino se muestran ocultos.",
+      "margin": "Las cifras de margen y beneficio se muestran ocultas.",
+      "supplier": "Los nombres de los proveedores se muestran ocultos.",
+      "bank": "Los números bancarios completos siguen enmascarados."
     },
     "errors": {
-      "name": "Ponle nombre al rol."
+      "name": "Ponle nombre al rol.",
+      "nameLong": "El nombre puede tener como máximo {max} caracteres.",
+      "descriptionLong": "La descripción puede tener como máximo {max} caracteres."
     },
     "archiveTitle": "¿Archivar {name}?",
     "archiveConfirm": "Archivar rol",
     "archiveBody": "Nadie tiene este rol. Se puede restaurar más tarde.",
-    "archiveInUse": "{count, plural, one {# persona tiene} other {# personas tienen}} este rol. Pásalas primero a otro rol."
+    "archiveInUse": "{count, plural, one {# persona tiene} other {# personas tienen}} este rol. Pásalas primero a otro rol.",
+    "fixedTitle": "Roles fijos",
+    "fixedReadOnly": "Los roles fijos vienen con EximFlow y no se pueden cambiar. Crea un rol personalizado para ajustar uno.",
+    "kind": {
+      "fixed": "Fijo",
+      "custom": "Personalizado"
+    },
+    "hidesSome": "Oculta {what} en algunos lugares",
+    "wider": "Tiene accesos que tú no tienes, así que solo alguien con esos accesos puede cambiarlo.",
+    "permGroupOther": "Control de sanciones y otros",
+    "fieldClass": {
+      "cost": "Ocultar costos de proveedores",
+      "margin": "Ocultar márgenes",
+      "supplier": "Ocultar nombres de proveedores",
+      "bank": "Ocultar datos bancarios completos"
+    },
+    "hiddenYours": "También está oculto para ti, así que sigue oculto en los roles que crees.",
+    "hiddenOnly": "Ocultar solo en algunos registros",
+    "hiddenSome": "{count, plural, one {Oculto en # tipo de registro} other {Oculto en # tipos de registro}}",
+    "resource": {
+      "quotation": "Cotizaciones",
+      "sales_order": "Pedidos de venta",
+      "purchase_order": "Órdenes de compra",
+      "cost_sheet": "Hojas de costos",
+      "freight": "Cotizaciones de flete y costo puesto en destino",
+      "customs_job": "Trámites del despachante de aduanas",
+      "document": "Documentos",
+      "approval": "Aprobaciones",
+      "bank_account": "Cuentas bancarias",
+      "vendor_bill": "Facturas de proveedores",
+      "outgoing_payment": "Pagos a proveedores",
+      "stock": "Lotes y recepciones de mercancía",
+      "sample": "Solicitudes de muestras",
+      "product_supplier": "Proveedores aprobados de productos"
+    },
+    "archiveBlocked": "{count, plural, one {# persona todavía tiene} other {# personas todavía tienen}} este rol.",
+    "pickerFixed": "Roles fijos",
+    "pickerCustom": "Roles personalizados"
   },
   "limits": {
     "intro": "Cuánto puede comprometer cada rol por sí solo. Por encima del límite, el trabajo pasa a alguien que pueda aprobarlo. El límite propio de una persona reemplaza al de su rol.",
@@ -1052,50 +1091,81 @@
     }
   },
   "locations": {
-    "intro": "Dónde trabajas y desde dónde envías. Cada sede puede tener su propio identificador fiscal (un GSTIN por estado en India, un número de IVA para un almacén en la UE); el domicilio social se imprime en los documentos.",
+    "intro": "Dónde trabajas y desde dónde envías: oficinas, sucursales, plantas y almacenes de cada entidad legal. Los registros fiscales se ven en cada sede y se gestionan en Registros.",
     "readOnly": "Los propietarios y administradores gestionan las sedes.",
     "add": "Añadir sede",
     "addConfirm": "Añadir sede",
     "editTitle": "Editar {name}",
     "actionsFor": "Acciones de {name}",
-    "registeredOffice": "Domicilio social",
-    "makeRegistered": "Hacer domicilio social",
-    "nowRegistered": "{name} es ahora el domicilio social",
-    "shipsFrom": "Envía desde",
     "kinds": {
-      "office": "Oficina",
-      "factory": "Fábrica",
+      "head_office": "Sede central",
+      "branch": "Sucursal",
+      "plant": "Planta",
       "warehouse": "Almacén",
-      "branch": "Sucursal"
+      "other": "Otra"
     },
     "sections": {
-      "tax": "Registro fiscal de esta sede"
+      "address": "Dirección",
+      "contact": "Contacto"
     },
     "fields": {
       "name": "Nombre de la sede",
       "kind": "Tipo",
       "country": "País",
-      "port": "Puerto habitual",
-      "taxIdType": "Tipo de identificador",
-      "taxId": "Número",
-      "registered": "Este es el domicilio social"
+      "code": "Código",
+      "entity": "Entidad legal",
+      "timezone": "Zona horaria",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "notes": "Notas"
     },
     "placeholders": {
       "name": "Fábrica de Ankleshwar"
     },
     "help": {
-      "port": "Los embarques desde esta sede usan por defecto este puerto o ICD.",
-      "taxId": "Se comprueba con el paquete de país; en India, el estado del GSTIN debe coincidir con la sede.",
-      "registered": "Solo una sede puede ser el domicilio social."
+      "code": "Un código corto, único dentro de la entidad legal."
     },
     "archiveTitle": "¿Archivar {name}?",
     "archiveConfirm": "Archivar sede",
     "archiveBody": "No se ofrecerá en embarques nuevos.",
-    "inUse": "Hay trabajo abierto que todavía usa esta sede:",
     "empty": {
       "title": "Aún no hay sedes",
       "body": "Añade tus oficinas, fábricas y almacenes para que los embarques y documentos tomen la dirección y el identificador fiscal correctos."
-    }
+    },
+    "filters": {
+      "label": "Filtrar sedes",
+      "search": "Buscar por nombre, código o ciudad",
+      "kind": "Tipo",
+      "allKinds": "Todos los tipos",
+      "country": "País",
+      "allCountries": "Todos los países",
+      "entity": "Entidad legal",
+      "allEntities": "Todas las entidades",
+      "showArchived": "Mostrar archivadas",
+      "clear": "Quitar filtros"
+    },
+    "view": "Ver detalles",
+    "archivedBadge": "Archivada",
+    "loadMore": "Mostrar más",
+    "noMatch": {
+      "title": "Ninguna sede coincide",
+      "body": "Prueba otra búsqueda o quita los filtros."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Editar sede",
+      "registrations": "Registros",
+      "noRegistrations": "Esta sede aún no tiene registros.",
+      "manageRegistrations": "Gestionar registros",
+      "validTo": "hasta {date}",
+      "status": {
+        "active": "Activo",
+        "expiring": "Vence pronto",
+        "expired": "Vencido",
+        "not_yet_valid": "Aún no válido"
+      }
+    },
+    "inUse": "Hay trabajo abierto o registros que todavía usan esta sede:"
   },
   "audit": {
     "subjects": {
@@ -1190,7 +1260,10 @@
       "signOut": "Cerrar sesión",
       "signedOut": "Se cerró la sesión en {device}",
       "signOutOthers": "Cerrar sesión en todos los demás",
-      "allOut": "Se cerró la sesión en tus otros dispositivos"
+      "allOut": "Se cerró la sesión en tus otros dispositivos",
+      "unknownDevice": "Dispositivo desconocido",
+      "unknownLocation": "Ubicación desconocida",
+      "loadFailed": "No se pudo cargar dónde tienes sesión iniciada. Inténtalo de nuevo."
     },
     "danger": {
       "title": "Eliminar espacio de trabajo",
@@ -1700,8 +1773,12 @@
       "lowers": "Los números del {from} al {to} pueden estar ya en uso. Bajar el contador puede crear referencias duplicadas."
     },
     "locations": {
-      "gstin_state": "Este GSTIN está registrado en {state}, pero la sede está en {region}.",
-      "name": "Ponle nombre a la sede."
+      "name": "Ponle nombre a la sede.",
+      "code": "Ponle un código corto a la sede.",
+      "kind": "Elige qué tipo de sede es.",
+      "phone": "Usa el formato internacional, como +912255500100.",
+      "email": "Introduce un correo electrónico válido.",
+      "timezone": "Elige una zona horaria."
     },
     "users": {
       "make_owner": "Solo un propietario puede nombrar propietario a alguien.",
@@ -1741,5 +1818,28 @@
   },
   "language": {
     "machineTranslated": "Traducción automática — revisión en curso"
+  },
+  "retention": {
+    "title": "Se conserva tras la eliminación",
+    "meta": "Los registros que la ley nos obliga a conservar y hasta cuándo",
+    "empty": "No se conserva nada: no hay registros legales.",
+    "count": "{count, plural, one {# registro} other {# registros}}",
+    "until": "se conserva hasta el {date}",
+    "defaultBasis": "Regla predeterminada de EximFlow: {years} años",
+    "startAssumed": "fecha de inicio supuesta"
+  },
+  "residency": {
+    "title": "Región de datos",
+    "meta": "Tu espacio de trabajo está alojado en {region}",
+    "metaNone": "Dónde se alojan tus datos",
+    "empty": "Aún no hay entidades legales.",
+    "entity": "Entidad legal en {country}",
+    "suggested": "Regiones sugeridas: {regions}",
+    "noSuggestion": "No se sugiere ninguna región para este país.",
+    "mismatch": "Tu espacio de trabajo está alojado en {region}, fuera de las regiones sugeridas ({regions}). Comprueba si tus normas locales exigen otra región.",
+    "noRules": "No se aplica ninguna regla de residencia.",
+    "toVerify": "Regla por verificar",
+    "duty": "Tu deber como responsable del tratamiento:",
+    "source": "Fuente {n}"
   }
 }

@@ -124,7 +124,8 @@
     "yours": "مساحات عملك",
     "onHold": "معلّقة",
     "create": "أنشئ مساحة عمل",
-    "switched": "تم التبديل إلى {name}"
+    "switched": "تم التبديل إلى {name}",
+    "switchFailed": "تعذّر التبديل إلى {name}. حاول مرة أخرى."
   },
   "topbar": {
     "breadcrumb": "مسار التنقل",

@@ -276,7 +276,7 @@ export function notificationsSeed(): Notification[] {
 
 export function calendarSeed(): CalendarEvent[] {
   let n = 0;
-  const c = (kind: CalendarEvent["kind"], label: string, ms: number, subject_type: SubjectType, subject_id: string, detail: string | null, opts: { allDay?: boolean; tz?: string | null; done?: boolean; ref?: string } = {}): CalendarEvent => ({
+  const c = (kind: CalendarEvent["kind"], label: string, ms: number, subject_type: CalendarEvent["subject_type"], subject_id: string, detail: string | null, opts: { allDay?: boolean; tz?: string | null; done?: boolean; ref?: string } = {}): CalendarEvent => ({
     id: uid("cal", ++n),
     kind,
     label,
