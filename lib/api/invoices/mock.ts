@@ -9,14 +9,34 @@ import { mocked, switchable } from "@/lib/api/payments/adapter";
 import * as m from "@/lib/api/payments/mock";
 import type { InvoicesApi } from "./api";
 import { invoicesHttp } from "./http";
+import { mockFinalizeCheck, mockPutEInvoice, mockSetTaxCode, mockTaxTreatments, overlayTax } from "./tax";
+import type { InvoiceCreate, InvoiceFinalize, InvoiceUpdate } from "./api";
+
+// Tax treatment + e-invoice reference (BM-132): the stored choice rides on top of the shared money mock.
+const taxGet = (id: string) => overlayTax(m.getInvoice(id));
+const taxCreate = (body: InvoiceCreate) => {
+  const inv = m.createInvoice(body);
+  mockSetTaxCode(inv.id, body.tax_treatment_code);
+  return overlayTax(inv);
+};
+const taxUpdate = (id: string, body: InvoiceUpdate, version?: string | number | null) => {
+  const { tax_treatment_code, ...rest } = body;
+  const out = m.updateInvoice(id, rest, version);
+  mockSetTaxCode(id, tax_treatment_code);
+  return overlayTax(out);
+};
+const taxFinalize = (id: string, body: InvoiceFinalize | null, version?: string | number | null) => {
+  mockFinalizeCheck(m.getInvoice(id));
+  return overlayTax(m.finalizeInvoice(id, body, version));
+};
 
 export const invoicesMock: InvoicesApi = {
   list: (q) => mocked(() => m.listInvoices(q)),
   board: (q) => mocked(() => m.boardInvoices(q)),
-  get: (id) => mocked(() => m.getInvoice(id)),
-  create: (body) => mocked(() => m.createInvoice(body)),
-  update: (id, body, version) => mocked(() => m.updateInvoice(id, body, version)),
-  finalize: (id, body, version) => mocked(() => m.finalizeInvoice(id, body, version)),
+  get: (id) => mocked(() => taxGet(id)),
+  create: (body) => mocked(() => taxCreate(body)),
+  update: (id, body, version) => mocked(() => taxUpdate(id, body, version)),
+  finalize: (id, body, version) => mocked(() => taxFinalize(id, body, version)),
   cancel: (id, reason, version) => mocked(() => m.transitionInvoice(id, { to: "cancelled", reason }, version)),
   notes: (id, q) => mocked(() => m.listNotes(id, q)),
   createNote: (id, body) => mocked(() => m.createNote(id, body)),
@@ -34,10 +54,12 @@ export function registerInvoiceMockOps(): void {
   if (registered) return;
   registered = true;
   defineMockOp("list_invoices", ({ query }) => mocked(() => (query?.group_by ? m.boardInvoices({ ...query, group_by: query.group_by }) : m.listInvoices(query ?? {}))));
-  defineMockOp("get_invoice", ({ path }) => mocked(() => m.getInvoice(path!.invoice_id)));
-  defineMockOp("create_invoice", ({ body }) => mocked(() => m.createInvoice(body!)));
-  defineMockOp("update_invoice", ({ path, body, ifMatch }) => mocked(() => m.updateInvoice(path!.invoice_id, body!, ifMatch)));
-  defineMockOp("finalize_invoice", ({ path, body, ifMatch }) => mocked(() => m.finalizeInvoice(path!.invoice_id, body ?? null, ifMatch)));
+  defineMockOp("get_invoice", ({ path }) => mocked(() => taxGet(path!.invoice_id)));
+  defineMockOp("create_invoice", ({ body }) => mocked(() => taxCreate(body!)));
+  defineMockOp("update_invoice", ({ path, body, ifMatch }) => mocked(() => taxUpdate(path!.invoice_id, body!, ifMatch)));
+  defineMockOp("finalize_invoice", ({ path, body, ifMatch }) => mocked(() => taxFinalize(path!.invoice_id, body ?? null, ifMatch)));
+  defineMockOp("list_invoice_tax_treatments", () => mocked(() => mockTaxTreatments()));
+  defineMockOp("put_invoice_e_invoice", ({ path, body }) => mocked(() => mockPutEInvoice(taxGet(path!.invoice_id), body!)));
   defineMockOp("transition_invoice", ({ path, body, ifMatch }) => mocked(() => m.transitionInvoice(path!.invoice_id, body!, ifMatch)));
   defineMockOp("list_invoice_notes", ({ path, query }) => mocked(() => m.listNotes(path!.invoice_id, query)));
   defineMockOp("create_invoice_note", ({ path, body }) => mocked(() => m.createNote(path!.invoice_id, body!)));

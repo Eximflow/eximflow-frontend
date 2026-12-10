@@ -1116,7 +1116,16 @@
     "archived": "Einstellungen von {party} entfernt",
     "printsIn": "Druckt in {language}",
     "preview": "Vorschau in der Sprache des Käufers",
-    "previewNote": "Beispieldaten; die eigenen Dokumente des Käufers verwenden dessen Datensätze."
+    "previewNote": "Beispieldaten; die eigenen Dokumente des Käufers verwenden dessen Datensätze.",
+    "helper": "Für diesen Käufer erzeugte Dokumente folgen diesen Einstellungen, sofern Sie beim Erzeugen keine Vorlage oder Sprache wählen.",
+    "errors": {
+      "language_unavailable": "Dokumente können noch nicht in {language} gedruckt werden. Verfügbar: {available}.",
+      "language_unavailableNone": "Dokumente können noch nicht in {language} gedruckt werden.",
+      "variant_party_invalid": "Wählen Sie einen Kunden oder Empfänger.",
+      "variant_exists": "Für diesen Käufer gibt es bereits eine Variante für dieses Dokument.",
+      "variant_wording_invalid": "Entfernen Sie '{{' oder '{%' aus dem Wortlaut.",
+      "variant_template_mismatch": "Wählen Sie eine Vorlage für denselben Dokumenttyp."
+    }
   },
   "designer": {
     "title": "{type} · Designer",

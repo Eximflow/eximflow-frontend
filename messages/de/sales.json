@@ -279,7 +279,10 @@
     "decide": "Die Bestätigung liegt bei Ihnen; Inhaber genehmigen Aufträge über dem Limit.",
     "otherCurrency": "Das Limit des Käufers ist in {currency}; dieser Auftrag wird nicht hinzugerechnet.",
     "overdue": "{amount} überfällig",
-    "used": "{pct} % des Limits genutzt"
+    "used": "{pct} % des Limits genutzt",
+    "unconverted": "{amounts} nicht gezählt: kein Wechselkurs.",
+    "heldTitle": "Zur Bonitätsfreigabe zurückgehalten",
+    "heldBody": "Dieser Auftrag liegt über dem Kreditlimit des Käufers und wurde daher nicht bestätigt. Die unten stehenden Zahlen sind das aktuelle Obligo des Käufers; eine Bonitätsfreigabe bestätigt ihn."
   },
   "lostReasons": {
     "price": "Preis zu hoch",

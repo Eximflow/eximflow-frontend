@@ -16,6 +16,7 @@ import { IconShield, IconLock } from "@/components/ui/icons";
 import { formatRelative } from "@/lib/format";
 import { Panel, PanelHead, QueryGate, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT } from "../kit";
 import { DeleteWorkspaceDialog, DeletionBanner } from "./deletion";
+import { ResidencyCard } from "./residency-card";
 import { useClerkSessionsApi, type ClerkSessionsApi } from "./clerk-sessions-api";
 import { ClerkSessionsBridge } from "./clerk-sessions-loader";
 
@@ -29,6 +30,7 @@ export function SecurityScreen() {
       <QueryGate query={q} fields={6}>
         {() => <Policy policy={q.data!} canEdit={has("settings:manage")} />}
       </QueryGate>
+      <ResidencyCard />
       <Sessions />
       {has("workspace:data") && (
         <Panel as="section" aria-labelledby="danger-h" className="border-block-line">

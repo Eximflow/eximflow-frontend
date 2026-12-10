@@ -1818,5 +1818,28 @@
   },
   "language": {
     "machineTranslated": "Traducción automática — revisión en curso"
+  },
+  "retention": {
+    "title": "Se conserva tras la eliminación",
+    "meta": "Los registros que la ley nos obliga a conservar y hasta cuándo",
+    "empty": "No se conserva nada: no hay registros legales.",
+    "count": "{count, plural, one {# registro} other {# registros}}",
+    "until": "se conserva hasta el {date}",
+    "defaultBasis": "Regla predeterminada de EximFlow: {years} años",
+    "startAssumed": "fecha de inicio supuesta"
+  },
+  "residency": {
+    "title": "Región de datos",
+    "meta": "Tu espacio de trabajo está alojado en {region}",
+    "metaNone": "Dónde se alojan tus datos",
+    "empty": "Aún no hay entidades legales.",
+    "entity": "Entidad legal en {country}",
+    "suggested": "Regiones sugeridas: {regions}",
+    "noSuggestion": "No se sugiere ninguna región para este país.",
+    "mismatch": "Tu espacio de trabajo está alojado en {region}, fuera de las regiones sugeridas ({regions}). Comprueba si tus normas locales exigen otra región.",
+    "noRules": "No se aplica ninguna regla de residencia.",
+    "toVerify": "Regla por verificar",
+    "duty": "Tu deber como responsable del tratamiento:",
+    "source": "Fuente {n}"
   }
 }
