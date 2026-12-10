@@ -867,5 +867,33 @@
       "cancelled": "Cette expédition a été annulée"
     },
     "body": "Les réservations, conteneurs et documents restent tels quels et ne peuvent pas être modifiés ici."
+  },
+  "labels": {
+    "action": "Imprimer les étiquettes",
+    "saveFirst": "Enregistrez d'abord la liste de colisage",
+    "title": "Imprimer les étiquettes de colis",
+    "description": "Une étiquette par colis ou par palette, préparée comme un document à vérifier et imprimer.",
+    "per": "Une étiquette par",
+    "perPackage": "Colis",
+    "perPallet": "Palette",
+    "pageSize": "Taille d'étiquette",
+    "sizeA4": "Feuille A4",
+    "sizeThermal": "Thermique 100 x 150 mm",
+    "perPage": "Étiquettes par page A4",
+    "range": "Colis (facultatif)",
+    "rangeHint": "Par exemple 1-20 ou 1-20,25. Laissez vide pour tous.",
+    "preview": "Aperçu",
+    "previewLabel": "Aperçu des étiquettes",
+    "previewEmpty": "Choisissez les options puis sélectionnez Aperçu.",
+    "submit": "Préparer les étiquettes",
+    "cancel": "Annuler",
+    "done": "Étiquettes préparées ({number})",
+    "failedTitle": "Les étiquettes n'ont pas pu être créées",
+    "error": {
+      "no_packing_list": "Enregistrez d'abord la liste de colisage.",
+      "labels_too_many": "Plus de 2 000 étiquettes : imprimez une plage.",
+      "package_range_invalid": "La plage de colis n'est pas valide. Utilisez des numéros de la liste de colisage, comme 1-20 ou 1-20,25."
+    },
+    "noDraftRole": "Votre rôle ne permet pas de préparer des documents : les étiquettes ne peuvent qu'être prévisualisées."
   }
 }
