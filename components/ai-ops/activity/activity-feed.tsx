@@ -11,12 +11,34 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAiEnabled } from "@/lib/api/me";
 import { isUuid, toActivityItem, useAiActivity } from "@/lib/api/ai-runs";
-import { useShipmentKey } from "@/lib/api/shipments";
+import { useQuery } from "@tanstack/react-query";
+import { shipmentsKeys } from "@/lib/api/shipments/keys";
+import { isShipmentId } from "@/lib/api/shipments/shipment-key";
 import { AiActivityItem } from "@/components/ai";
 import { useAssistTab } from "@/components/shell/assist-panel";
 import { Button } from "@/components/ui";
 import { IconChevronRight } from "@/components/ui/icons";
 import { useAiT } from "../shared";
+
+/**
+ * A shipment route's key (UUID or reference) as its UUID. Same cache entry as the shipments module's
+ * `useShipmentKey`, but the shipments client loads only when a reference needs resolving: this feed is mounted in
+ * the shell on every page, and importing `@/lib/api/shipments` registers the shipments and parties mocks, which
+ * would take over `list_parties` from the reference pickers' demo parties everywhere.
+ */
+function useShipmentUuid(key: string): { id: string | null; isLoading: boolean } {
+  const direct = isShipmentId(key);
+  const ref = decodeURIComponent(key).trim().toUpperCase();
+  const q = useQuery({
+    queryKey: [...shipmentsKeys.all, "resolve", ref],
+    queryFn: async ({ signal }) => (await import("@/lib/api/shipments/client")).shipmentsApi.resolveRef(ref, { signal }),
+    enabled: !direct && !!ref,
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
+  if (direct) return { id: key, isLoading: false };
+  return { id: q.data ?? null, isLoading: q.isLoading };
+}
 
 export interface ActivitySubject {
   type: string;
@@ -28,7 +50,7 @@ export function AiActivityFeed({ subject, limit, compact }: { subject: ActivityS
   const ai = useAiEnabled();
   // The API takes a record's UUID. A shipment route may carry its reference (EXP-0418): resolve it once. Other
   // records without a UUID have no feed to ask for.
-  const shipment = useShipmentKey(subject.type === "shipment" ? subject.id : "");
+  const shipment = useShipmentUuid(subject.type === "shipment" ? subject.id : "");
   const subjectId = subject.type === "shipment" ? shipment.id : isUuid(subject.id) ? subject.id : null;
   const feed = useAiActivity(ai.enabled ? subject.type : null, subjectId);
   if (!ai.loading && !ai.enabled) return null;
