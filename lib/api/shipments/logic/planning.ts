@@ -146,7 +146,7 @@ export function duplicateBody(s: Shipment, opts: { copy_parties?: boolean; copy_
 
 export const TRIP_FLOW: Record<InlandTripStatus, readonly InlandTripStatus[]> = {
   planned: ["dispatched", "cancelled"],
-  dispatched: ["in_transit", "cancelled"],
+  dispatched: ["in_transit", "delivered", "cancelled"],
   in_transit: ["delivered"],
   delivered: [],
   cancelled: [],

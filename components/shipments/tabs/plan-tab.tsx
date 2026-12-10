@@ -175,7 +175,7 @@ function NextSteps() {
   );
 }
 
-function InlandTrips() {
+export function InlandTrips() {
   const t = useShipT();
   const toast = useToast();
   const ctx = useShipmentRecord();
