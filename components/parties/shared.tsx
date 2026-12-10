@@ -108,6 +108,12 @@ export interface FormDrawerProps {
   /** Disable the submit with this reason. */
   blockedReason?: (form: FormState) => string | null;
   danger?: boolean;
+  /**
+   * A dialog (the W-05 conflict compare) is open over the drawer: make the drawer non-modal meanwhile. A modal drawer
+   * sets body pointer-events none and dismisses itself when focus moves into the dialog, so the dialog could not be
+   * used (and was unmounted with the drawer).
+   */
+  dialogOpen?: boolean;
 }
 
 /** The PTY dialogs: Drawer (full screen on phones) + RecordForm, ⌘Enter saves, unsaved changes are guarded. */
@@ -116,7 +122,7 @@ export function FormDrawer(p: FormDrawerProps) {
   return <FormDrawerInner {...p} />;
 }
 
-function FormDrawerInner({ open, onClose, title, description, fields, initial, check, onSubmit, submitLabel, anotherLabel, intro, outro, size = "sm", screen, blockedReason, danger }: FormDrawerProps) {
+function FormDrawerInner({ open, onClose, title, description, fields, initial, check, onSubmit, submitLabel, anotherLabel, intro, outro, size = "sm", screen, blockedReason, danger, dialogOpen }: FormDrawerProps) {
   const t = usePartiesT();
   const form = useForm(fields, initial);
   const [busy, setBusy] = useState(false);
@@ -168,6 +174,7 @@ function FormDrawerInner({ open, onClose, title, description, fields, initial, c
       title={title}
       description={description}
       size={size}
+      modal={!dialogOpen}
       footer={
         <div className="flex flex-col gap-2">
           {confirmClose && (
