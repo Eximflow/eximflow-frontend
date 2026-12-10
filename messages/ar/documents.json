@@ -1453,5 +1453,46 @@
     },
     "started": "بدأ التصديق.",
     "notFound": "لم تعد معاملة التصديق هذه ضمن الشحنة."
+  },
+  "signatures": {
+    "title": "التوقيعات الرقمية",
+    "loading": "جارٍ التحقق من التوقيعات…",
+    "empty": "لا توجد توقيعات رقمية في هذا الملف.",
+    "noAccess": "ليس لديك صلاحية الوصول إلى توقيعات هذا المستند.",
+    "unknownSigner": "موقّع غير معروف",
+    "wholeDocument": "المستند كاملًا",
+    "partOfDocument": "جزء من المستند",
+    "state": {
+      "ok": "صالح",
+      "warn": "يحتاج إلى مراجعة",
+      "block": "غير صالح"
+    },
+    "revocationNotChecked": "لم يُتحقق من الإبطال",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "تغيّر بعد التوقيع",
+      "signature_invalid": "التوقيع لا يطابق الملف",
+      "not_whole_document": "لا يغطي المستند كاملًا",
+      "illegal_modifications": "تغيّر بعد التوقيع بطريقة غير مسموح بها",
+      "certificate_not_valid_at_signing_time": "لم تكن الشهادة صالحة وقت التوقيع",
+      "chain_not_verified": "لم يُتحقق من سلسلة الشهادات",
+      "revocation_not_checked": "لم يُتحقق من الإبطال",
+      "signature_unreadable": "تعذّرت قراءة التوقيع"
+    },
+    "sign": {
+      "option": "التوقيع رقميًا باسم {name}",
+      "signatory": "التوقيع باسم",
+      "reason": "السبب",
+      "reasonPlaceholder": "مثال: فاتورة تجارية",
+      "hint": "يُوقَّع ملف PDF المعتمد بشهادة {name} ويصبح الإصدار التالي.",
+      "done": "اعتُمد {title} ووُقِّع"
+    },
+    "errors": {
+      "certificate_invalid": "تعذّر فتح هذه الشهادة - تحقّق من الملف وكلمة المرور",
+      "certificate_expired": "انتهت صلاحية شهادة هذا المفوّض بالتوقيع.",
+      "not_signatory": "لا يوقّع باسم هذا المفوّض إلا هو نفسه أو المالك.",
+      "sign_requires_final": "لا يمكن توقيع إلا المستند المعتمد نهائيًا.",
+      "no_certificate": "لا توجد شهادة توقيع لهذا المفوّض."
+    }
   }
 }

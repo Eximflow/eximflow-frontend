@@ -1453,5 +1453,46 @@
     },
     "started": "Légalisation lancée.",
     "notFound": "Ce dossier de légalisation n'est plus sur l'expédition."
+  },
+  "signatures": {
+    "title": "Signatures numériques",
+    "loading": "Vérification des signatures…",
+    "empty": "Aucune signature numérique dans ce fichier.",
+    "noAccess": "Vous n'avez pas accès aux signatures de ce document.",
+    "unknownSigner": "Signataire inconnu",
+    "wholeDocument": "Document entier",
+    "partOfDocument": "Partie du document",
+    "state": {
+      "ok": "Valide",
+      "warn": "À vérifier",
+      "block": "Non valide"
+    },
+    "revocationNotChecked": "Révocation non vérifiée",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Modifié après la signature",
+      "signature_invalid": "La signature ne correspond pas au fichier",
+      "not_whole_document": "Ne couvre pas tout le document",
+      "illegal_modifications": "Modifié après la signature d'une façon non autorisée",
+      "certificate_not_valid_at_signing_time": "Le certificat n'était pas valide au moment de la signature",
+      "chain_not_verified": "Chaîne de certificats non vérifiée",
+      "revocation_not_checked": "Révocation non vérifiée",
+      "signature_unreadable": "La signature est illisible"
+    },
+    "sign": {
+      "option": "Signer numériquement en tant que {name}",
+      "signatory": "Signer en tant que",
+      "reason": "Motif",
+      "reasonPlaceholder": "ex. Facture commerciale",
+      "hint": "Le PDF finalisé est signé avec le certificat de {name} et devient la version suivante.",
+      "done": "{title} finalisé et signé"
+    },
+    "errors": {
+      "certificate_invalid": "Impossible d'ouvrir ce certificat - vérifiez le fichier et le mot de passe",
+      "certificate_expired": "Le certificat de ce signataire a expiré.",
+      "not_signatory": "Seul ce signataire ou un propriétaire peut signer en son nom.",
+      "sign_requires_final": "Seul un document finalisé peut être signé.",
+      "no_certificate": "Ce signataire n'a pas de certificat de signature."
+    }
   }
 }

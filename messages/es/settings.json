@@ -600,13 +600,21 @@
       "cost": "costos de proveedores",
       "margin": "márgenes",
       "supplier": "nombres de proveedores",
-      "bank": "datos bancarios"
+      "bank": "datos bancarios",
+      "costs": "costos de proveedores",
+      "margins": "márgenes",
+      "supplier_identity": "nombres de proveedores",
+      "bank_details": "datos bancarios"
     },
     "hiddenHelp": {
       "cost": "Los precios de compra y el costo puesto en destino se muestran ocultos.",
       "margin": "Las cifras de margen y beneficio se muestran ocultas.",
       "supplier": "Los nombres de los proveedores se muestran ocultos.",
-      "bank": "Los números bancarios completos siguen enmascarados."
+      "bank": "Los números bancarios completos siguen enmascarados.",
+      "costs": "Los precios de compra y el costo puesto en destino se muestran ocultos.",
+      "margins": "Las cifras de margen y beneficio se muestran ocultas.",
+      "supplier_identity": "Los nombres de los proveedores se sustituyen por un código.",
+      "bank_details": "Los números bancarios siguen enmascarados."
     },
     "errors": {
       "name": "Ponle nombre al rol.",
@@ -653,7 +661,8 @@
     },
     "archiveBlocked": "{count, plural, one {# persona todavía tiene} other {# personas todavía tienen}} este rol.",
     "pickerFixed": "Roles fijos",
-    "pickerCustom": "Roles personalizados"
+    "pickerCustom": "Roles personalizados",
+    "basedOn": "Basado en {role}"
   },
   "limits": {
     "intro": "Cuánto puede comprometer cada rol por sí solo. Por encima del límite, el trabajo pasa a alguien que pueda aprobarlo. El límite propio de una persona reemplaza al de su rol.",
@@ -1110,11 +1119,14 @@
       "branch": "Sucursal",
       "plant": "Planta",
       "warehouse": "Almacén",
-      "other": "Otra"
+      "other": "Otra",
+      "office": "Oficina",
+      "factory": "Fábrica"
     },
     "sections": {
       "address": "Dirección",
-      "contact": "Contacto"
+      "contact": "Contacto",
+      "tax": "Registro fiscal de esta sede"
     },
     "fields": {
       "name": "Nombre de la sede",
@@ -1125,13 +1137,20 @@
       "timezone": "Zona horaria",
       "email": "Correo electrónico",
       "phone": "Teléfono",
-      "notes": "Notas"
+      "notes": "Notas",
+      "port": "Puerto habitual",
+      "taxIdType": "Tipo de identificador",
+      "taxId": "Número",
+      "registered": "Este es el domicilio social"
     },
     "placeholders": {
       "name": "Fábrica de Ankleshwar"
     },
     "help": {
-      "code": "Un código corto, único dentro de la entidad legal."
+      "code": "Un código corto, único dentro de la entidad legal.",
+      "port": "Los embarques desde esta sede usan por defecto este puerto o ICD.",
+      "taxId": "Se comprueba con el paquete de país; en India, el estado del GSTIN debe coincidir con la sede.",
+      "registered": "Solo una sede puede ser el domicilio social."
     },
     "archiveTitle": "¿Archivar {name}?",
     "archiveConfirm": "Archivar sede",
@@ -1173,7 +1192,11 @@
         "not_yet_valid": "Aún no válido"
       }
     },
-    "inUse": "Hay trabajo abierto o registros que todavía usan esta sede:"
+    "inUse": "Hay trabajo abierto o registros que todavía usan esta sede:",
+    "registeredOffice": "Domicilio social",
+    "makeRegistered": "Hacer domicilio social",
+    "nowRegistered": "{name} es ahora el domicilio social",
+    "shipsFrom": "Envía desde"
   },
   "audit": {
     "subjects": {
@@ -1786,7 +1809,8 @@
       "kind": "Elige qué tipo de sede es.",
       "phone": "Usa el formato internacional, como +912255500100.",
       "email": "Introduce un correo electrónico válido.",
-      "timezone": "Elige una zona horaria."
+      "timezone": "Elige una zona horaria.",
+      "gstin_state": "Este GSTIN está registrado en {state}, pero la sede está en {region}."
     },
     "users": {
       "make_owner": "Solo un propietario puede nombrar propietario a alguien.",
@@ -1849,5 +1873,48 @@
     "toVerify": "Regla por verificar",
     "duty": "Tu deber como responsable del tratamiento:",
     "source": "Fuente {n}"
+  },
+  "signing": {
+    "title": "Certificado de firma",
+    "help": "Un archivo PKCS#12 (.p12 o .pfx) con la clave y el certificado de este firmante. Los documentos finalizados con \"Firmar digitalmente\" se firman con él.",
+    "none": "Sin certificado de firma",
+    "loading": "Cargando el certificado de firma…",
+    "subject": "Titular",
+    "issuer": "Emisor",
+    "validity": "Válido",
+    "validRange": "Del {from} al {to}",
+    "fingerprint": "Huella SHA-256",
+    "serial": "Número de serie",
+    "uploadedOn": "Subido el {date}",
+    "valid": "Válido",
+    "expired": "Caducado",
+    "file": "Archivo del certificado",
+    "fileHint": "PKCS#12 (.p12 o .pfx)",
+    "chosen": "Elegido: {name}",
+    "password": "Contraseña del certificado",
+    "passwordHint": "Se usa una sola vez para abrir el archivo. EximFlow no la guarda.",
+    "upload": "Subir certificado",
+    "replace": "Reemplazar certificado",
+    "remove": "Quitar",
+    "removeLabel": "Quitar el certificado de firma de {name}",
+    "removeTitle": "¿Quitar el certificado de firma de {name}?",
+    "removeBody": "Los documentos dejan de firmarse con él. El certificado se archiva, no se elimina.",
+    "removeConfirm": "Quitar certificado",
+    "removed": "Certificado de firma quitado",
+    "saved": "Certificado de firma guardado",
+    "readOnly": "Solo quienes gestionan la configuración pueden cambiar los certificados de firma.",
+    "noAccess": "No tienes acceso a los certificados de firma.",
+    "saveFirst": "Guarda primero este firmante y luego añade un certificado de firma.",
+    "errors": {
+      "fileRequired": "Elige un archivo .p12 o .pfx.",
+      "fileType": "Elige un archivo PKCS#12 (.p12 o .pfx).",
+      "certificate_invalid": "No se pudo abrir este certificado - revisa el archivo y la contraseña",
+      "certificate_expired": "Este certificado ha caducado. Sube uno que siga siendo válido.",
+      "not_signatory": "Solo este firmante o un propietario puede firmar en su nombre.",
+      "sign_requires_final": "Solo se puede firmar un documento finalizado.",
+      "no_certificate": "Este firmante no tiene certificado de firma."
+    },
+    "summary": "Certificado de firma: {holder} · válido hasta el {date}",
+    "unavailable": "Certificado de firma no disponible"
   }
 }

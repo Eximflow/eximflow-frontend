@@ -1453,5 +1453,46 @@
     },
     "started": "Legalización iniciada.",
     "notFound": "Este trámite de legalización ya no está en el embarque."
+  },
+  "signatures": {
+    "title": "Firmas digitales",
+    "loading": "Comprobando las firmas…",
+    "empty": "Este archivo no tiene firmas digitales.",
+    "noAccess": "No tienes acceso a las firmas de este documento.",
+    "unknownSigner": "Firmante desconocido",
+    "wholeDocument": "Documento completo",
+    "partOfDocument": "Parte del documento",
+    "state": {
+      "ok": "Válida",
+      "warn": "Revisar",
+      "block": "No válida"
+    },
+    "revocationNotChecked": "Revocación no comprobada",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Modificado después de firmar",
+      "signature_invalid": "La firma no coincide con el archivo",
+      "not_whole_document": "No cubre todo el documento",
+      "illegal_modifications": "Modificado después de firmar de una forma no permitida",
+      "certificate_not_valid_at_signing_time": "El certificado no era válido cuando se firmó",
+      "chain_not_verified": "Cadena de certificados no verificada",
+      "revocation_not_checked": "Revocación no comprobada",
+      "signature_unreadable": "No se puede leer la firma"
+    },
+    "sign": {
+      "option": "Firmar digitalmente como {name}",
+      "signatory": "Firmar como",
+      "reason": "Motivo",
+      "reasonPlaceholder": "p. ej. Factura comercial",
+      "hint": "El PDF finalizado se firma con el certificado de {name} y pasa a ser la siguiente versión.",
+      "done": "{title} finalizado y firmado"
+    },
+    "errors": {
+      "certificate_invalid": "No se pudo abrir este certificado - revisa el archivo y la contraseña",
+      "certificate_expired": "El certificado de este firmante ha caducado.",
+      "not_signatory": "Solo este firmante o un propietario puede firmar en su nombre.",
+      "sign_requires_final": "Solo se puede firmar un documento finalizado.",
+      "no_certificate": "Este firmante no tiene certificado de firma."
+    }
   }
 }

@@ -600,13 +600,21 @@
       "cost": "Lieferantenkosten",
       "margin": "Margen",
       "supplier": "Lieferantennamen",
-      "bank": "Bankdaten"
+      "bank": "Bankdaten",
+      "costs": "Lieferantenkosten",
+      "margins": "Margen",
+      "supplier_identity": "Lieferantennamen",
+      "bank_details": "Bankverbindungen"
     },
     "hiddenHelp": {
       "cost": "Einkaufspreise und Einstandskosten werden als ausgeblendet angezeigt.",
       "margin": "Margen- und Gewinnzahlen werden als ausgeblendet angezeigt.",
       "supplier": "Lieferantennamen werden als ausgeblendet angezeigt.",
-      "bank": "Vollständige Kontonummern bleiben maskiert."
+      "bank": "Vollständige Kontonummern bleiben maskiert.",
+      "costs": "Einkaufspreise und Einstandskosten werden ausgeblendet angezeigt.",
+      "margins": "Margen- und Gewinnzahlen werden ausgeblendet angezeigt.",
+      "supplier_identity": "Lieferantennamen werden durch einen Code ersetzt.",
+      "bank_details": "Bankkontonummern bleiben maskiert."
     },
     "errors": {
       "name": "Geben Sie der Rolle einen Namen.",
@@ -653,7 +661,8 @@
     },
     "archiveBlocked": "{count, plural, one {# Person hat} other {# Personen haben}} diese Rolle noch.",
     "pickerFixed": "Feste Rollen",
-    "pickerCustom": "Eigene Rollen"
+    "pickerCustom": "Eigene Rollen",
+    "basedOn": "Basierend auf {role}"
   },
   "limits": {
     "intro": "Wie viel jede Rolle allein zusagen darf. Oberhalb des Limits geht die Arbeit an jemanden, der sie freigeben kann. Das eigene Limit einer Person ersetzt das ihrer Rolle.",
@@ -1110,11 +1119,14 @@
       "branch": "Niederlassung",
       "plant": "Werk",
       "warehouse": "Lager",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "office": "Büro",
+      "factory": "Werk"
     },
     "sections": {
       "address": "Anschrift",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "tax": "Steuerliche Registrierung für diesen Standort"
     },
     "fields": {
       "name": "Standortname",
@@ -1125,13 +1137,20 @@
       "timezone": "Zeitzone",
       "email": "E-Mail",
       "phone": "Telefon",
-      "notes": "Notizen"
+      "notes": "Notizen",
+      "port": "Üblicher Hafen",
+      "taxIdType": "Kennungsart",
+      "taxId": "Nummer",
+      "registered": "Dies ist der eingetragene Sitz"
     },
     "placeholders": {
       "name": "Werk Ankleshwar"
     },
     "help": {
-      "code": "Ein kurzer Code, der innerhalb der Gesellschaft eindeutig ist."
+      "code": "Ein kurzer Code, der innerhalb der Gesellschaft eindeutig ist.",
+      "port": "Sendungen von diesem Standort verwenden standardmäßig diesen Hafen oder ICD.",
+      "taxId": "Wird anhand des Länderpakets geprüft; in Indien muss der Bundesstaat der GSTIN zum Standort passen.",
+      "registered": "Nur ein Standort kann der eingetragene Sitz sein."
     },
     "archiveTitle": "{name} archivieren?",
     "archiveConfirm": "Standort archivieren",
@@ -1173,7 +1192,11 @@
         "not_yet_valid": "Noch nicht gültig"
       }
     },
-    "inUse": "Offene Vorgänge oder Registrierungen verwenden diesen Standort noch:"
+    "inUse": "Offene Vorgänge oder Registrierungen verwenden diesen Standort noch:",
+    "registeredOffice": "Eingetragener Sitz",
+    "makeRegistered": "Zum eingetragenen Sitz machen",
+    "nowRegistered": "{name} ist jetzt der eingetragene Sitz",
+    "shipsFrom": "Versand ab"
   },
   "audit": {
     "subjects": {
@@ -1786,7 +1809,8 @@
       "kind": "Wählen Sie, um welche Art Standort es sich handelt.",
       "phone": "Verwenden Sie das internationale Format, z. B. +912255500100.",
       "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
-      "timezone": "Wählen Sie eine Zeitzone."
+      "timezone": "Wählen Sie eine Zeitzone.",
+      "gstin_state": "Diese GSTIN ist in {state} registriert, der Standort liegt jedoch in {region}."
     },
     "users": {
       "make_owner": "Nur ein Inhaber kann jemanden zum Inhaber machen.",
@@ -1849,5 +1873,48 @@
     "toVerify": "Regel noch zu prüfen",
     "duty": "Ihre Pflicht als Verantwortlicher:",
     "source": "Quelle {n}"
+  },
+  "signing": {
+    "title": "Signaturzertifikat",
+    "help": "Eine PKCS#12-Datei (.p12 oder .pfx) mit dem Schlüssel und Zertifikat dieses Unterzeichners. Dokumente, die mit „Digital signieren“ abgeschlossen werden, werden damit signiert.",
+    "none": "Kein Signaturzertifikat",
+    "loading": "Signaturzertifikat wird geladen…",
+    "subject": "Inhaber",
+    "issuer": "Aussteller",
+    "validity": "Gültigkeit",
+    "validRange": "{from} bis {to}",
+    "fingerprint": "SHA-256-Fingerabdruck",
+    "serial": "Seriennummer",
+    "uploadedOn": "Hochgeladen am {date}",
+    "valid": "Gültig",
+    "expired": "Abgelaufen",
+    "file": "Zertifikatsdatei",
+    "fileHint": "PKCS#12 (.p12 oder .pfx)",
+    "chosen": "Ausgewählt: {name}",
+    "password": "Zertifikatspasswort",
+    "passwordHint": "Wird einmalig zum Öffnen der Datei verwendet. EximFlow speichert es nicht.",
+    "upload": "Zertifikat hochladen",
+    "replace": "Zertifikat ersetzen",
+    "remove": "Entfernen",
+    "removeLabel": "Signaturzertifikat von {name} entfernen",
+    "removeTitle": "Signaturzertifikat von {name} entfernen?",
+    "removeBody": "Dokumente werden damit nicht mehr signiert. Das Zertifikat wird archiviert, nicht gelöscht.",
+    "removeConfirm": "Zertifikat entfernen",
+    "removed": "Signaturzertifikat entfernt",
+    "saved": "Signaturzertifikat gespeichert",
+    "readOnly": "Nur Personen, die die Einstellungen verwalten, können Signaturzertifikate ändern.",
+    "noAccess": "Sie haben keinen Zugriff auf Signaturzertifikate.",
+    "saveFirst": "Speichern Sie zuerst diesen Unterzeichner und fügen Sie dann ein Signaturzertifikat hinzu.",
+    "errors": {
+      "fileRequired": "Wählen Sie eine .p12- oder .pfx-Datei.",
+      "fileType": "Wählen Sie eine PKCS#12-Datei (.p12 oder .pfx).",
+      "certificate_invalid": "Dieses Zertifikat konnte nicht geöffnet werden - prüfen Sie Datei und Passwort",
+      "certificate_expired": "Dieses Zertifikat ist abgelaufen. Laden Sie ein noch gültiges hoch.",
+      "not_signatory": "Nur dieser Unterzeichner oder ein Inhaber kann in seinem Namen signieren.",
+      "sign_requires_final": "Nur ein abgeschlossenes Dokument kann signiert werden.",
+      "no_certificate": "Dieser Unterzeichner hat kein Signaturzertifikat."
+    },
+    "summary": "Signaturzertifikat: {holder} · gültig bis {date}",
+    "unavailable": "Signaturzertifikat nicht verfügbar"
   }
 }
