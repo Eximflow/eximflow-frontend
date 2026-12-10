@@ -69,6 +69,7 @@ import type {
   Task,
   ViewPreference,
 } from "../types";
+import { openDestinationRequirements } from "../requirements-reference";
 import { DOCUMENT_TYPES, PORTS, defaultEquipment, partyName, requirementsForRecord, SHIPMENT_PARTY_CHOICES } from "./fixtures";
 import { newId, partyId } from "./ids";
 import {
@@ -646,6 +647,8 @@ export const mockShipmentsApi: ShipmentsApi = {
       }
       throw e;
     }
+    const open = openDestinationRequirements(r.requirements, move);
+    if (open.length) throw mockError(409, `Record ${open.map((d) => d.reference_label ?? d.name).join(", ")} before moving on.`, { code: "destination_requirement_open", requirements: open.map((d) => d.document_type_code) }, "Transition blocked");
     return ok(
       mutateShipment(id, { event: body.track === "shipment" ? "shipment.status_changed" : "shipment.track_changed", label: `${body.track === "shipment" ? "Shipment" : body.track} → ${body.to}`, payload: { track: body.track, to: body.to }, allowClosed: true }, (rec) => {
         applyTrackMoves(rec, [move]);

@@ -29,6 +29,9 @@ export interface RecordBrief {
   shipment_id: string | null;
 }
 
+/** Roles a party can hold (the contract's `PartyRole`). */
+export type PartyRole = Schema<"PartyRole">;
+
 export interface PartyBrief {
   id: string;
   name: string;
@@ -98,8 +101,9 @@ export const mockRecordsApi = {
     }
     return mockResponse(mockRecords(kind).find((r) => r.id === id || r.ref === id) ?? null);
   },
-  async parties(opts: { q?: string } = {}): Promise<PartyBrief[]> {
-    return mockResponse([...Object.values(PARTIES).map(partyBrief), ...MOCK_BANKS].filter((p) => matches(opts.q, p.name, p.country)));
+  async parties(opts: { q?: string; roles?: PartyRole[] } = {}): Promise<PartyBrief[]> {
+    // The demo's world parties are all customers or consignees; the banks are not.
+    return mockResponse([...Object.values(PARTIES).map(partyBrief), ...(opts.roles ? [] : MOCK_BANKS)].filter((p) => matches(opts.q, p.name, p.country)));
   },
   async contacts(partyIdValue: string): Promise<ContactBrief[]> {
     return mockResponse(mockContacts(partyIdValue));
@@ -159,12 +163,16 @@ export const httpRecordsApi = {
     if (kind === "quotation") return orderFrom(kind, (await api.get("/orders/quotations/{quotation_id}", { path: { quotation_id: id }, signal: opts.signal })) as unknown as Loose);
     return orderFrom(kind, (await api.get("/orders/purchase-orders/{purchase_order_id}", { path: { purchase_order_id: id }, signal: opts.signal })) as unknown as Loose);
   },
-  async parties(opts: { q?: string; signal?: AbortSignal } = {}): Promise<PartyBrief[]> {
-    const page = await api.get("/parties", { query: { q: opts.q || undefined, limit: 50 }, signal: opts.signal });
-    return itemsOf(page).map((p) => {
-      const party = p as unknown as Schema<"PartyRead">;
-      return { id: party.id, name: party.display_name ?? party.legal_name, country: party.country ?? null, language: party.language ?? null };
-    });
+  async parties(opts: { q?: string; roles?: PartyRole[]; signal?: AbortSignal } = {}): Promise<PartyBrief[]> {
+    // /parties filters by one role: ask once per role and merge (a party holding both appears once).
+    const pages = await Promise.all((opts.roles ?? [undefined]).map((role) => api.get("/parties", { query: { q: opts.q || undefined, role, limit: 50 }, signal: opts.signal })));
+    const seen = new Map<string, PartyBrief>();
+    for (const page of pages)
+      for (const p of itemsOf(page)) {
+        const party = p as unknown as Schema<"PartyRead">;
+        if (!seen.has(party.id)) seen.set(party.id, { id: party.id, name: party.display_name ?? party.legal_name, country: party.country ?? null, language: party.language ?? null });
+      }
+    return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
   },
   async contacts(partyIdValue: string, opts: { signal?: AbortSignal } = {}): Promise<ContactBrief[]> {
     const rows = await api.get("/parties/{party_id}/contacts", { path: { party_id: partyIdValue }, signal: opts.signal });
