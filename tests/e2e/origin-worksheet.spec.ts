@@ -92,9 +92,21 @@ test.describe("ORG-01 origin worksheet", () => {
 
   test("ac4_a_mixed_currency_shows_the_server_error_inline", async ({ page }) => {
     await openSeeded(page);
-    await page.getByRole("combobox", { name: /^Price currency/ }).click();
-    await page.keyboard.type("EUR");
-    await page.getByRole("option", { name: /EUR/ }).first().click();
+    const currency = page.getByRole("combobox", { name: /^Price currency/ });
+    await expect(currency).toBeEnabled();
+    await currency.click();
+    await expect(currency).toHaveAttribute("aria-expanded", "true");
+    await expect(currency).toBeFocused();
+    await currency.fill("EUR");
+    const eur = page.getByRole("option", { name: /EUR/ }).first();
+    await eur.waitFor({ state: "visible", timeout: 5_000 }).catch(async (e) => {
+      const state = await page.evaluate(() => {
+        const l = document.querySelector('[role="listbox"]');
+        return { listbox: l ? l.outerHTML.slice(0, 600) : null, expanded: document.activeElement?.getAttribute("aria-expanded"), value: (document.activeElement as HTMLInputElement | null)?.value };
+      });
+      throw new Error(`EUR option missing: ${JSON.stringify(state)} / ${String(e)}`);
+    });
+    await eur.click();
     await expect(page.getByTestId("origin-error")).toContainText("another currency", { timeout: 10_000 });
   });
 
