@@ -45,7 +45,10 @@ test("apply from an import PO, submit for approval, record issued", async ({ pag
   await page.getByRole("button", { name: "Submit application" }).click();
   await expect(page.getByText("Sent for approval").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Open approval" })).toBeVisible();
-  await page.getByRole("button", { name: "Record issued" }).first().click();
+  // On a phone the toast sits over the header's buttons: clear it, as a person would.
+  const dismiss = page.locator("[aria-live=polite]").getByRole("button", { name: "Dismiss" });
+  for (let i = await dismiss.count(); i > 0; i--) await dismiss.first().click().catch(() => {});
+  await headerAction(page, "Record issued");
   const issued = page.getByRole("dialog", { name: "Record issued" });
   await issued.getByRole("button", { name: "Record issued" }).click();
   await expect(issued.getByText("Required").first()).toBeVisible();
