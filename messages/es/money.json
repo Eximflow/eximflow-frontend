@@ -750,7 +750,8 @@
       "addItem": "Añadir artículo",
       "removeItem": "Quitar artículo",
       "confirm": "Crear licencia",
-      "created": "Licencia registrada"
+      "created": "Licencia registrada",
+      "eoRequired": "Obligación de exportación (valor)"
     },
     "fromDeclaration": {
       "title": "Vincular desde una declaración aduanera",

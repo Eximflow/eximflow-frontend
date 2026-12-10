@@ -750,7 +750,8 @@
       "addItem": "Add item",
       "removeItem": "Remove item",
       "confirm": "Create licence",
-      "created": "Licence recorded"
+      "created": "Licence recorded",
+      "eoRequired": "Export obligation (value)"
     },
     "fromDeclaration": {
       "title": "Link from a customs declaration",

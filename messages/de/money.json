@@ -750,7 +750,8 @@
       "addItem": "Position hinzufügen",
       "removeItem": "Position entfernen",
       "confirm": "Lizenz anlegen",
-      "created": "Lizenz erfasst"
+      "created": "Lizenz erfasst",
+      "eoRequired": "Exportverpflichtung (Wert)"
     },
     "fromDeclaration": {
       "title": "Aus einer Zollanmeldung verknüpfen",

@@ -29,7 +29,7 @@ test.describe("licences on the real-API screens (LIC-01 to LIC-03)", () => {
     await dialog.getByLabel("Import valid until").fill("2027-12-31");
     await dialog.getByLabel("Obligation due").fill("2029-12-31");
     await dialog.getByLabel("Duty saved").fill("100000");
-    await dialog.getByLabel("Export obligation").first().fill("600000");
+    await dialog.getByLabel(/^Export obligation \(value\)/).fill("600000");
     await dialog.getByLabel("Description").fill("Packing line");
     await dialog.getByLabel("Unit").fill("set");
     await dialog.getByLabel("Value").fill("500000");

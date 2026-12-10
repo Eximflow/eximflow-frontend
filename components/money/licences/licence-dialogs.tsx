@@ -133,7 +133,7 @@ export function CreateLicenceDialog({ open, onClose }: { open: boolean; onClose:
         <div className="grid gap-3 sm:grid-cols-[8rem_minmax(0,1fr)_minmax(0,1fr)]">
           <CurrencyPicker label={tm("common.currency")} value={cur} onChange={setCurrency} />
           <MoneyInput label={tm("licences.dutySaved")} required currencyLocked value={{ amount: dutySaved, currency: cur }} onChange={(m) => setDutySaved(m.amount)} />
-          <MoneyInput label={t("licence.eoRequired")} required currencyLocked value={{ amount: eoRequired, currency: cur }} onChange={(m) => setEoRequired(m.amount)} />
+          <MoneyInput label={tm("licences.create.eoRequired")} required currencyLocked value={{ amount: eoRequired, currency: cur }} onChange={(m) => setEoRequired(m.amount)} />
         </div>
         <fieldset className="m-0 flex flex-col gap-3 border-0 p-0" aria-label={tm("licences.create.items")}>
           <legend className="mb-1 p-0 text-[12.5px] font-medium text-ink-2">{tm("licences.create.items")}</legend>

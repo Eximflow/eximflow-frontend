@@ -750,7 +750,8 @@
       "addItem": "Ajouter un article",
       "removeItem": "Retirer l’article",
       "confirm": "Créer la licence",
-      "created": "Licence enregistrée"
+      "created": "Licence enregistrée",
+      "eoRequired": "Obligation d’exportation (valeur)"
     },
     "fromDeclaration": {
       "title": "Lier depuis une déclaration en douane",
