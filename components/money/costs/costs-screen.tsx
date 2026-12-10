@@ -4,17 +4,41 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArchiveDialog, DataTable, DateText, ErrorPanel, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
-import { Button, Callout, KeyValueList, MoneyInput, PartyChip, Skeleton, useToast } from "@/components/ui";
+import { Button, Callout, KeyValueList, MoneyInput, PartyChip, Segmented, Skeleton, useToast } from "@/components/ui";
 import { useArchiveVendorBill, useUpdateVendorBill, useVendorBill, useVendorBills, useVendors, type VendorBill, type VendorBillStatus } from "@/lib/api/payments";
 import * as D from "@/lib/api/payments/decimal";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Drawer, Amount, MoneyTabs, StatusPill, inValues, useMoneyAccess, useMoneyT, useSetParams, useUrlFlag, useFittedColumns } from "../shared";
+import { SupplierBillsScreen } from "./supplier-bills-screen";
 import { BILL_CATEGORIES, VendorBillDialog } from "./vendor-bill-dialog";
 
 const STATUSES: VendorBillStatus[] = ["unpaid", "partly_paid", "paid", "disputed"];
 const tone = (s: VendorBillStatus) => (s === "paid" ? "ok" : s === "disputed" ? "block" : s === "partly_paid" ? "warn" : "neutral");
 
+/** CST-01 hosts two segments: supplier bills against purchase orders (real API) and shipment costs (mock, E09). */
 export function CostsScreen() {
+  const t = useMoneyT();
+  const [segment] = useUrlFlag("segment");
+  const setParams = useSetParams();
+  const active = segment === "supplier" ? "supplier" : "shipment";
+  const meta = (
+    <div className="flex flex-col items-start gap-3">
+      <MoneyTabs />
+      <Segmented
+        label={t("supplierBills.segmentLabel")}
+        value={active}
+        onChange={(k) => setParams({ segment: k === "supplier" ? "supplier" : null, id: null, new: null, po: null })}
+        items={[
+          { key: "supplier", label: t("supplierBills.segmentSupplier") },
+          { key: "shipment", label: t("supplierBills.segmentShipment") },
+        ]}
+      />
+    </div>
+  );
+  return active === "supplier" ? <SupplierBillsScreen meta={meta} /> : <ShipmentCosts meta={meta} />;
+}
+
+function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
   const t = useMoneyT();
   const { canWrite } = useMoneyAccess();
   const vendors = useVendors();
@@ -73,7 +97,7 @@ export function CostsScreen() {
         screen="CST-01"
         title={t("costs.title")}
         noun={t("costs.noun")}
-        meta={<MoneyTabs />}
+        meta={meta}
         count={rows.length}
         primaryAction={canWrite ? { label: t("costs.new"), onClick: () => setParams({ new: "1" }), shortcut: "C" } : null}
         sortOptions={[

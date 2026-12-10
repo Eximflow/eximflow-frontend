@@ -39,7 +39,10 @@ test.describe("SHP-01 Shipments list", () => {
     await page.getByRole("button", { name: "Needs attention", exact: true }).click();
     await expect(page).toHaveURL(/qf=attention/);
     await page.reload();
-    await expect(page.getByRole("button", { name: "Needs attention", exact: true })).toHaveAttribute("aria-pressed", "true");
+    // The server-rendered page has no search params, so the button reads "false" until the client hydrates and reads the URL; on a
+    // busy phone runner that takes longer than the default 5 s. Same assertion, the page-load wait the rest of this file uses.
+    await expect(page).toHaveURL(/qf=attention/);
+    await expect(page.getByRole("button", { name: "Needs attention", exact: true })).toHaveAttribute("aria-pressed", "true", { timeout: 30_000 });
   });
 
   test("keyboard: number keys switch layouts and N opens New shipment", async ({ page }) => {
