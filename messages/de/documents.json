@@ -1035,6 +1035,7 @@
     "source": "Vorlage",
     "sourceHint": "'{{ value }}', '{% for %}', '{% if %}'",
     "valid": "Wird mit der Beispielsendung gerendert.",
+    "checkedByPreview": "Diese Vorlage nutzt Funktionen, die der Editor hier nicht prüfen kann. Die Vorschau unten zeigt das Ergebnis.",
     "mustPrint": "Dokumente dieses Typs müssen {fields} drucken, damit sie mit den anderen übereinstimmen.",
     "errorAtLine": "Zeile {line}: {message}",
     "save": "Vorlage speichern",
@@ -1452,5 +1453,157 @@
     },
     "started": "Legalisierung gestartet.",
     "notFound": "Dieser Legalisierungsvorgang gehört nicht mehr zur Sendung."
+  },
+  "signatures": {
+    "title": "Digitale Signaturen",
+    "loading": "Signaturen werden geprüft…",
+    "empty": "Keine digitalen Signaturen in dieser Datei.",
+    "noAccess": "Sie haben keinen Zugriff auf die Signaturen dieses Dokuments.",
+    "unknownSigner": "Unbekannter Unterzeichner",
+    "wholeDocument": "Gesamtes Dokument",
+    "partOfDocument": "Teil des Dokuments",
+    "state": {
+      "ok": "Gültig",
+      "warn": "Prüfen",
+      "block": "Ungültig"
+    },
+    "revocationNotChecked": "Sperrstatus nicht geprüft",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Nach der Unterzeichnung geändert",
+      "signature_invalid": "Die Signatur passt nicht zur Datei",
+      "not_whole_document": "Deckt nicht das gesamte Dokument ab",
+      "illegal_modifications": "Nach der Unterzeichnung unzulässig geändert",
+      "certificate_not_valid_at_signing_time": "Das Zertifikat war bei der Unterzeichnung nicht gültig",
+      "chain_not_verified": "Zertifikatskette nicht verifiziert",
+      "revocation_not_checked": "Sperrstatus nicht geprüft",
+      "signature_unreadable": "Die Signatur kann nicht gelesen werden"
+    },
+    "sign": {
+      "option": "Digital signieren als {name}",
+      "signatory": "Signieren als",
+      "reason": "Grund",
+      "reasonPlaceholder": "z. B. Handelsrechnung",
+      "hint": "Das finalisierte PDF wird mit dem Zertifikat von {name} signiert und wird zur nächsten Version.",
+      "done": "{title} finalisiert und signiert"
+    },
+    "errors": {
+      "certificate_invalid": "Dieses Zertifikat konnte nicht geöffnet werden – prüfen Sie Datei und Passwort",
+      "certificate_expired": "Das Zertifikat dieses Unterzeichners ist abgelaufen.",
+      "not_signatory": "Nur dieser Unterzeichner oder ein Inhaber kann in dessen Namen signieren.",
+      "sign_requires_final": "Nur ein finalisiertes Dokument kann signiert werden.",
+      "no_certificate": "Dieser Unterzeichner hat kein Signaturzertifikat."
+    }
+  },
+  "origin": {
+    "title": "Ursprungszeugnisse",
+    "add": "Ursprungszeugnis hinzufügen",
+    "empty": "Noch keine Ursprungszeugnisse.",
+    "emptyHint": "Erfassen Sie eines, wenn der Käufer oder die Bank einen Nachweis über die Herkunft der Waren verlangt.",
+    "kind": {
+      "non_preferential": "Nichtpräferenziell",
+      "preferential": "Präferenziell"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "applied": "Beantragt",
+      "issued": "Ausgestellt",
+      "rejected": "Abgelehnt",
+      "cancelled": "Storniert"
+    },
+    "row": {
+      "appliedOn": "Beantragt am {date}",
+      "ref": "Ref. {ref}",
+      "number": "Nr. {number}",
+      "issuedOn": "{date}",
+      "open": "{form} öffnen"
+    },
+    "actions": {
+      "view": "Ansehen",
+      "edit": "Bearbeiten",
+      "markApplied": "Als beantragt markieren",
+      "recordIssued": "Ausstellung erfassen",
+      "reject": "Ablehnen",
+      "cancel": "Zeugnis stornieren"
+    },
+    "drawer": {
+      "titleNew": "Neues Ursprungszeugnis",
+      "title": "Ursprungszeugnis",
+      "descriptionNew": "Geben Sie an, was es bescheinigt, auf welchem Formular es steht und welche Positionen es abdeckt.",
+      "descriptionLocked": "Dieses Zeugnis ist ausgestellt. Es kann nicht geändert werden.",
+      "descriptionReadOnly": "Dieses Zeugnis kann nicht mehr bearbeitet werden.",
+      "close": "Schließen",
+      "save": "Zeugnis speichern",
+      "create": "Zeugnis anlegen",
+      "saved": "Zeugnis gespeichert",
+      "created": "Zeugnis angelegt",
+      "transitioned": "Zeugnis auf „{status}“ gesetzt"
+    },
+    "fields": {
+      "kind": "Was es bescheinigt",
+      "form": "Formular",
+      "formPlaceholder": "Formular wählen",
+      "formName": "Formularname",
+      "formNameHint": "Ihr Länderpaket führt für diese Strecke keine Formulare auf. Geben Sie das Formular so ein, wie die ausstellende Stelle es benennt.",
+      "toVerify": "Zu prüfen",
+      "agreement": "Abkommen",
+      "agreementHint": "Das Handelsabkommen, nach dem der Käufer Zollerleichterung beansprucht.",
+      "issuingBody": "Ausstellende Stelle",
+      "issuingBodyPlaceholder": "Zertifizierungsstellen suchen",
+      "issuingBodyEmpty": "Keine Zertifizierungsstelle gefunden. Legen Sie unter Geschäftspartner einen mit der Rolle Zertifizierungsstelle an.",
+      "lines": "Abgedeckte Positionen",
+      "linesEmpty": "Diese Sendung hat noch keine Frachtpositionen.",
+      "lineOrigin": "Ursprung",
+      "lineCriterion": "Kriterium",
+      "lineSelect": "Position {no} einbeziehen",
+      "appliedOn": "Beantragt am",
+      "applicationRef": "Antragsreferenz",
+      "certificateNo": "Zeugnisnummer",
+      "issuedOn": "Ausgestellt am",
+      "file": "Ausgestelltes Zeugnis (Datei)",
+      "fileHint": "PDF oder Bild des gestempelten Zeugnisses.",
+      "reason": "Grund"
+    },
+    "detail": {
+      "number": "Nummer",
+      "issuedOn": "Ausgestellt am",
+      "appliedOn": "Beantragt am",
+      "reference": "Antragsreferenz",
+      "reason": "Grund",
+      "file": "Ausgestelltes Zeugnis",
+      "openFile": "Zeugnisdatei öffnen",
+      "noFile": "Keine Datei hochgeladen"
+    },
+    "transition": {
+      "applied": "Als beantragt markieren",
+      "issued": "Ausstellung erfassen",
+      "rejected": "Ablehnen",
+      "cancelled": "Zeugnis stornieren",
+      "confirm": "Bestätigen",
+      "back": "Zurück"
+    },
+    "problems": {
+      "form": "Wählen Sie das Formular oder geben Sie es ein.",
+      "lines": "Beziehen Sie mindestens eine Position ein.",
+      "agreement": "Ein präferenzielles Zeugnis braucht sein Abkommen.",
+      "date": "Geben Sie ein Datum ein.",
+      "number": "Geben Sie die Zeugnisnummer ein.",
+      "reason": "Geben Sie den Grund an."
+    },
+    "errors": {
+      "agreement_required": "Ein präferenzielles Zeugnis braucht sein Abkommen.",
+      "criterion_on_non_preferential": "Das Kriterium gilt nur für präferenzielle Zeugnisse. Leeren Sie es oder ändern Sie die Art.",
+      "certificate_line_foreign": "Eine der Positionen gehört nicht zu dieser Sendung. Laden Sie neu und wählen Sie die Positionen erneut.",
+      "issuing_body_invalid": "Dieser Geschäftspartner kann keine Zeugnisse ausstellen. Wählen Sie eine Zertifizierungsstelle.",
+      "form_unknown": "Dieses Formular ist nicht im Länderpaket. Wählen Sie eines aus der Liste.",
+      "certificate_transition_invalid": "Dieser Schritt ist im aktuellen Status des Zeugnisses nicht möglich. Laden Sie neu, um den Stand zu sehen.",
+      "certificate_issued_locked": "Ein ausgestelltes Zeugnis kann nicht geändert werden.",
+      "certificate_not_draft": "Formular, Abkommen, ausstellende Stelle und Positionen lassen sich nur ändern, solange das Zeugnis ein Entwurf ist.",
+      "certificate_cancelled": "Ein storniertes Zeugnis kann nicht geändert werden.",
+      "agreement_on_non_preferential": "Das Abkommen gilt nur für präferenzielle Zeugnisse. Leeren Sie es oder ändern Sie die Art.",
+      "origin_country_required": "Jede Position braucht ihr Ursprungsland.",
+      "issued_before_applied": "Das Ausstellungsdatum darf nicht vor dem Antragsdatum liegen.",
+      "exporting_country_required": "Die Sendung hat kein Ausfuhrland. Legen Sie es zuerst an der Sendung fest."
+    }
   }
 }
