@@ -62,11 +62,11 @@ describe("navigation model", () => {
     expect(permissionForPath("/settings/profile")).toBeUndefined();
   });
 
-  it("gates Bank accounts on finance:write, like the backend", () => {
-    expect(permissionForPath("/settings/bank-accounts")).toBe("finance:write");
+  it("gates Bank accounts on finance:read (view); add/edit needs finance:write on the screen", () => {
+    expect(permissionForPath("/settings/bank-accounts")).toBe("finance:read");
     const ids = (perms: string[]) => visibleNav({ can: (p) => !p || perms.includes(p), aiEnabled: false }).flatMap((g) => g.items).map((i) => i.id);
-    expect(ids(["finance:write"])).toContain("bankAccounts");
-    expect(ids(["settings:manage", "finance:read"])).not.toContain("bankAccounts");
+    expect(ids(["finance:read"])).toContain("bankAccounts");
+    expect(ids(["settings:manage", "trade:read"])).not.toContain("bankAccounts");
   });
 
   it("phone tabs are Home, Tasks, Shipments, Inbox", () => {
