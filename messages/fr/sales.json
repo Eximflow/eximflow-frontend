@@ -1037,7 +1037,9 @@
         "not_valid": "Pas encore valide",
         "exhausted": "Plus de solde",
         "country": "Ne couvre pas {country}",
-        "regime": "Autre liste de contrôle"
+        "regime": "Autre liste de contrôle",
+        "end_users": "Ne nomme aucun utilisateur final pour cette commande",
+        "items": "Ne nomme pas cet article"
       },
       "catchAllIntro": "Ce produit ne figure pas sur la liste de contrôle. Répondez aux questions attrape-tout pour l'acheteur en {country}.",
       "countryUnknown": "le pays de l'acheteur",

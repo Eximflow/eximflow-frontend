@@ -11,21 +11,28 @@ import { cn } from "@/lib/cn";
 import { Button, Callout, Pill, Skeleton } from "@/components/ui";
 import { ErrorPanel } from "@/components/patterns";
 import type { Tone } from "@/lib/api/core/types";
-import { useExportRegimes, isOrderStatus, panelVisible, problemKey, useOrderExportControl, type ExportControlLine, type UnresolvedProblem } from "@/lib/api/export-controls";
+import { useExportLicences, useExportRegimes, isOrderStatus, panelVisible, problemKey, useOrderExportControl, type ExportControlLine, type UnresolvedProblem } from "@/lib/api/export-controls";
 import type { SalesOrder } from "@/lib/api/sales";
 import { Section, useSalesAccess, useSalesT, useSalesTx } from "../shared";
 import { ExportControlDialog } from "./export-control-dialog";
 
 const TONE: Record<string, Tone> = { ok: "ok", needs_classification: "warn", needs_decision: "warn", licence_insufficient: "block", catch_all_flagged: "block" };
 
-export function ExportControlPanel({ so, problems, attention }: { so: SalesOrder; problems: UnresolvedProblem[] | null; attention: number }) {
+export function ExportControlPanel({ so, problems, attention, onClear }: { so: SalesOrder; problems: UnresolvedProblem[] | null; attention: number; /** The order is clear, or a decision was saved: forget the 409 from the last confirm. */ onClear?: () => void }) {
   const t = useSalesT();
   const tx = useSalesTx();
   const access = useSalesAccess();
   const status = useOrderExportControl(so.id, so.status !== "cancelled");
   const regimes = useExportRegimes();
+  const licences = useExportLicences({});
+  const licenceNo = (id: string | null) => licences.items.find((l) => l.id === id)?.number ?? "";
   const [deciding, setDeciding] = useState<ExportControlLine | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+
+  const ok = status.data?.ok === true;
+  useEffect(() => {
+    if (ok && problems) onClear?.();
+  }, [ok, problems, onClear]);
 
   useEffect(() => {
     if (!attention) return;
@@ -42,6 +49,7 @@ export function ExportControlPanel({ so, problems, attention }: { so: SalesOrder
   const regimeName = (code: string) => regimes.data?.find((r) => r.code === code)?.name ?? code.toUpperCase();
   const statusText = (s: string) => tx(`exportControl.status.${isOrderStatus(s) ? s : "unknown"}`);
   const canWrite = access.canWrite && !so.archived_at;
+  const canOverride = access.canDecide && !so.archived_at;
 
   return (
     <div ref={ref} tabIndex={-1} id="export-control-panel" data-testid="export-control-panel" data-attention={attention ? "true" : undefined} className={cn("rounded-card outline-none", attention ? "ring-2 ring-block" : undefined)}>
@@ -62,7 +70,7 @@ export function ExportControlPanel({ so, problems, attention }: { so: SalesOrder
             )}
           </Callout>
         )}
-        {!canWrite && <p className="m-0 mb-2 text-[12.5px] text-ink-4">{t("exportControl.noDecideAccess")}</p>}
+        {!canWrite && !canOverride && <p className="m-0 mb-2 text-[12.5px] text-ink-4">{t("exportControl.noDecideAccess")}</p>}
         <ul className="m-0 flex list-none flex-col divide-y divide-line-soft p-0">
           {data.lines.map((l) => {
             const bad = flagged.has(problemKey(l));
@@ -79,7 +87,7 @@ export function ExportControlPanel({ so, problems, attention }: { so: SalesOrder
                   </span>
                   {l.decision && (
                     <span className="text-[12.5px] text-ink-4">
-                      {l.decision.licence_required ? t("exportControl.decision.licence", { number: l.decision.licence_id ?? "" }) : l.not_listed ? t("exportControl.decision.catchAll") : t("exportControl.decision.noLicence", { reason: l.decision.reason ?? "" })}
+                      {l.decision.licence_required ? t("exportControl.decision.licence", { number: licenceNo(l.decision.licence_id) }) : l.not_listed ? t("exportControl.decision.catchAll") : t("exportControl.decision.noLicence", { reason: l.decision.reason ?? "" })}
                     </span>
                   )}
                 </div>
@@ -92,7 +100,7 @@ export function ExportControlPanel({ so, problems, attention }: { so: SalesOrder
                       </Link>
                     )
                   ) : (
-                    <Button size="sm" variant={l.status === "ok" ? "ghost" : "secondary"} disabled={!canWrite} onClick={() => setDeciding(l)}>
+                    <Button size="sm" variant={l.status === "ok" ? "ghost" : "secondary"} disabled={!canWrite && !(canOverride && l.status === "catch_all_flagged")} onClick={() => setDeciding(l)}>
                       {l.status === "ok" ? t("exportControl.actions.change") : t("exportControl.actions.decide")}
                     </Button>
                   )}
@@ -102,7 +110,7 @@ export function ExportControlPanel({ so, problems, attention }: { so: SalesOrder
           })}
         </ul>
       </Section>
-      {deciding && <ExportControlDialog orderId={so.id} line={deciding} regimeName={regimeName(deciding.regime)} country={data.destination_country} canDecide={access.canDecide} onClose={() => setDeciding(null)} />}
+      {deciding && <ExportControlDialog orderId={so.id} line={deciding} regimeName={regimeName(deciding.regime)} country={data.destination_country} endUserId={data.end_user_id} canDecide={access.canDecide} canWrite={canWrite} onSaved={onClear} onClose={() => setDeciding(null)} />}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { anyCatchAllYes, balanceOf, isOrderStatus, licenceVerdict, panelVisible,
 beforeEach(() => resetExportControlsMock());
 
 const conflict = (details: Record<string, unknown>, status = 409) => apiErrorFrom({ title: "Conflict", status, detail: null, details });
-const licence = (o: Partial<ExportLicence>): ExportLicence => ({ regime: "ear", status: "valid", countries: ["AE"], value_balance: "100", quantity_balance: null, currency: "USD", quantity_unit: null, ...o }) as ExportLicence;
+const licence = (o: Partial<ExportLicence>): ExportLicence => ({ regime: "ear", status: "valid", kind: "individual", end_users: [{ name: "Sahara Telecom", country: "AE" }], items: [{ code: "5A002" }], countries: ["AE"], value_balance: "100", quantity_balance: null, currency: "USD", quantity_unit: null, ...o }) as ExportLicence;
 
 describe("the order-confirm 409", () => {
   it("reads the lines the server listed", () => {
@@ -34,13 +34,36 @@ describe("the order-confirm 409", () => {
 
 describe("licence choice", () => {
   it("ac2_only_valid_licences_covering_the_country_with_balance_can_be_picked", () => {
-    expect(licenceVerdict(licence({}), "ear", "AE")).toEqual({ ok: true });
-    expect(licenceVerdict(licence({ status: "expired" }), "ear", "AE")).toEqual({ ok: false, why: "expired" });
-    expect(licenceVerdict(licence({ status: "not_yet_valid" }), "ear", "AE")).toEqual({ ok: false, why: "not_valid" });
-    expect(licenceVerdict(licence({ status: "exhausted" }), "ear", "AE")).toEqual({ ok: false, why: "exhausted" });
-    expect(licenceVerdict(licence({ countries: ["SG"] }), "ear", "AE")).toEqual({ ok: false, why: "country" });
-    expect(licenceVerdict(licence({ countries: [] }), "ear", "AE")).toEqual({ ok: true });
-    expect(licenceVerdict(licence({}), "scomet", "AE")).toEqual({ ok: false, why: "regime" });
+    const ctx = { regime: "ear", country: "AE", code: "5A002", productId: "p1" };
+    expect(licenceVerdict(licence({}), ctx)).toEqual({ ok: true });
+    expect(licenceVerdict(licence({ status: "expired" }), ctx)).toEqual({ ok: false, why: "expired" });
+    expect(licenceVerdict(licence({ status: "not_yet_valid" }), ctx)).toEqual({ ok: false, why: "not_valid" });
+    expect(licenceVerdict(licence({ status: "exhausted" }), ctx)).toEqual({ ok: false, why: "exhausted" });
+    expect(licenceVerdict(licence({ countries: ["SG"] }), ctx)).toEqual({ ok: false, why: "country" });
+    expect(licenceVerdict(licence({}), { ...ctx, regime: "scomet" })).toEqual({ ok: false, why: "regime" });
+  });
+
+  it("mirrors the backend covers(): no countries or no destination is not covered", () => {
+    const ctx = { regime: "ear", country: "AE", code: "5A002" };
+    expect(licenceVerdict(licence({ countries: [] }), ctx)).toEqual({ ok: false, why: "country" });
+    expect(licenceVerdict(licence({}), { ...ctx, country: null })).toEqual({ ok: false, why: "country" });
+  });
+
+  it("an individual licence must name its end users; the order's end user must be one of them", () => {
+    const ctx = { regime: "ear", country: "AE", code: "5A002" };
+    expect(licenceVerdict(licence({ end_users: [] }), ctx)).toEqual({ ok: false, why: "end_users" });
+    expect(licenceVerdict(licence({ kind: "general", end_users: [], items: [] }), ctx)).toEqual({ ok: true });
+    const named = licence({ end_users: [{ name: "X", party_id: "u1" }] });
+    expect(licenceVerdict(named, { ...ctx, endUserId: "u1" })).toEqual({ ok: true });
+    expect(licenceVerdict(named, { ...ctx, endUserId: "u2" })).toEqual({ ok: false, why: "end_users" });
+    expect(licenceVerdict(named, ctx)).toEqual({ ok: false, why: "end_users" });
+  });
+
+  it("the item must be named by the licence (code or product), unless it is a general licence", () => {
+    const ctx = { regime: "ear", country: "AE", code: "5A002", productId: "p1" };
+    expect(licenceVerdict(licence({ items: [{ code: "9A001" }] }), ctx)).toEqual({ ok: false, why: "items" });
+    expect(licenceVerdict(licence({ items: [{ product_id: "p1" }] }), ctx)).toEqual({ ok: true });
+    expect(licenceVerdict(licence({ items: [], kind: "global" }), ctx)).toEqual({ ok: false, why: "items" });
   });
 
   it("shows the value balance, else the quantity balance", () => {
@@ -77,5 +100,10 @@ describe("mock mode", () => {
     const ok = await put({ licence_required: false, reason: "Mass-market exception", override: false });
     expect(ok.version).toBe(1);
     expect((await callOp("get_sales_order_export_control", { path: { order_id: so.id } })).ok).toBe(true);
+
+    // Replacing the decision needs If-Match with its version: a stale one is a 412.
+    const replace = (ifMatch: string, reason: string) => callOp("put_sales_order_line_export_control", { path: { order_id: so.id, line_id: line.id, regime: "ear" }, body: { licence_required: false, reason, override: false }, ifMatch });
+    await expect(replace('W/"7"', "Again")).rejects.toMatchObject({ status: 412 });
+    expect((await replace('W/"1"', "Again")).version).toBe(2);
   });
 });

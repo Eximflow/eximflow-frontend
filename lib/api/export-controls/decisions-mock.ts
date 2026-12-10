@@ -45,7 +45,7 @@ function statusOf(line: SoLine, country: string | null): ExportControlLine | nul
   } else if (!decision.licence_required) status = "ok";
   else {
     const l = mockLicenceById(decision.licence_id);
-    status = l && licenceVerdict(l, REGIME, country).ok ? "ok" : "licence_insufficient";
+    status = l && licenceVerdict(l, { regime: REGIME, country, code: kind.code, productId: line.product_id }).ok ? "ok" : "licence_insufficient";
   }
   return { line_id: line.id, line_no: line.line_no, product_id: line.product_id, regime: REGIME, code: kind.code, not_listed: !kind.listed, status, decision };
 }
@@ -95,6 +95,8 @@ export function registerDecisionMocks(): void {
       if (!b.licence_required && !b.reason?.trim()) throw mockError(422, "Say why no licence is needed.", { code: "export_control_reason_required" }, "Validation failed");
     } else {
       if (!b.catch_all || !CATCH_ALL_QUESTIONS.every((k) => typeof b.catch_all![k] === "boolean")) throw mockError(422, "Answer the three questions.", { code: "export_control_catch_all_required" }, "Validation failed");
+      // Like the backend: an override only on a line a "yes" already flagged, and with a reason.
+      if (b.override && row.status !== "catch_all_flagged") throw mockError(422, "Nothing to override.", { code: "export_control_override_unneeded" }, "Validation failed");
       if (anyCatchAllYes(b.catch_all) && b.override && !b.reason?.trim()) throw mockError(422, "Give the reason.", { code: "export_control_reason_required" }, "Validation failed");
     }
     const now = new Date().toISOString();

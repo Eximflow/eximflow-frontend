@@ -1037,7 +1037,9 @@
         "not_valid": "Aún no es válida",
         "exhausted": "Sin saldo",
         "country": "No cubre {country}",
-        "regime": "Otra lista de control"
+        "regime": "Otra lista de control",
+        "end_users": "No nombra a ningún usuario final de este pedido",
+        "items": "No nombra este artículo"
       },
       "catchAllIntro": "Este producto no está en la lista de control. Responda las preguntas catch-all para el comprador en {country}.",
       "countryUnknown": "el país del comprador",

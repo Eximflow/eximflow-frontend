@@ -75,16 +75,38 @@ export function panelVisible(s: OrderExportControl | undefined): boolean {
 
 export const anyCatchAllYes = (a: Partial<Record<CatchAllKey, boolean>>) => CATCH_ALL_QUESTIONS.some((k) => a[k] === true);
 
-export type LicenceVerdict = { ok: true } | { ok: false; why: "not_valid" | "expired" | "exhausted" | "country" | "regime" };
+export type LicenceVerdict = { ok: true } | { ok: false; why: "not_valid" | "expired" | "exhausted" | "country" | "regime" | "end_users" | "items" };
 
-/** Whether a licence can be picked for a line: right regime, valid today, covers the buyer's country, has balance. */
-export function licenceVerdict(l: ExportLicence, regime: string, country: string | null | undefined): LicenceVerdict {
-  if (l.regime !== regime) return { ok: false, why: "regime" };
+/** What a licence is checked against: the line's regime and code, its product, the buyer's country and the order's end user. */
+export interface LicenceContext {
+  regime: string;
+  country: string | null | undefined;
+  endUserId?: string | null;
+  code?: string | null;
+  productId?: string | null;
+}
+
+/**
+ * Whether a licence can be picked for a line. Mirrors the backend `covers()` (evaluation.py): right regime, valid today,
+ * the destination is one of its countries (none named, or no destination: not covered), an individual licence names its
+ * end users, and the item is named, or the licence is a general one. This is only a pre-filter: the server decides.
+ * The balance against this line's own amount is not checked here, only that some balance is left.
+ */
+export function licenceVerdict(l: ExportLicence, ctx: LicenceContext): LicenceVerdict {
+  if (l.regime !== ctx.regime) return { ok: false, why: "regime" };
   if (l.status === "expired") return { ok: false, why: "expired" };
   if (l.status === "not_yet_valid") return { ok: false, why: "not_valid" };
   if (l.status === "exhausted") return { ok: false, why: "exhausted" };
-  // A licence that names no countries is not limited by country.
-  if (country && l.countries.length > 0 && !l.countries.includes(country.toUpperCase())) return { ok: false, why: "country" };
+  if (!ctx.country || !l.countries.includes(ctx.country.toUpperCase())) return { ok: false, why: "country" };
+  if (l.end_users.length > 0) {
+    const ids = l.end_users.map((u) => u.party_id).filter((x): x is string => typeof x === "string");
+    // Named end users: the order's end user has to be one of the parties (names without a party are left to the server).
+    if (ids.length > 0 && (!ctx.endUserId || !ids.includes(ctx.endUserId))) return { ok: false, why: "end_users" };
+  } else if (l.kind === "individual") return { ok: false, why: "end_users" };
+  if (l.items.length > 0) {
+    const named = l.items.some((i) => (ctx.code != null && i.code === ctx.code) || (ctx.productId != null && i.product_id === ctx.productId));
+    if (!named) return { ok: false, why: "items" };
+  } else if (l.kind !== "general") return { ok: false, why: "items" };
   return { ok: true };
 }
 
@@ -109,12 +131,12 @@ export function useDecideOrderLine(orderId: string) {
   const mutation = useOpMutation("put_sales_order_line_export_control", { invalidate: [orderExportControlKey(orderId)] });
   return {
     ...mutation,
-    decide: (line: Pick<ExportControlLine, "line_id" | "regime" | "decision">, body: ExportControlDecisionBody) =>
+    decide: (line: Pick<ExportControlLine, "line_id" | "regime" | "decision">, body: ExportControlDecisionBody, previous: Pick<ExportControlDecision, "version"> | null = line.decision) =>
       mutation.mutateAsync({
         path: { order_id: orderId, line_id: line.line_id, regime: line.regime },
         body,
         // Replacing a decision needs If-Match; the first one does not.
-        ifMatch: line.decision ? etagOf(line.decision) : undefined,
+        ifMatch: previous ? etagOf(previous) : undefined,
       }),
     refresh: () => qc.invalidateQueries({ queryKey: orderExportControlKey(orderId) }),
   };

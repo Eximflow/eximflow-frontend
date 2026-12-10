@@ -113,12 +113,17 @@ export function SalesOrderScreen({ id }: { id: string }) {
     setHeld(true);
     void qc.invalidateQueries({ queryKey: salesOrderKeys.credit(so?.customer_id ?? "") });
   };
+  const clearExportControl = () => {
+    setEcProblems(null);
+    setEcAttention(0);
+  };
   const confirmOrder = () =>
     transition
       .mutateAsync({ id, body: { to: "confirmed", reason: null }, version: so?.version })
       .then((res) => {
         if (creditHeld(res)) return showHold();
         toast(t("pipeline.moved", { ref: so?.ref ?? "", status: tx("status.confirmed") }), { tone: "ok" });
+        clearExportControl();
         setDialog(null);
       })
       .catch((err) => {
@@ -224,7 +229,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
           so ? (
             <div className="flex flex-col gap-2">
               <ChainStrip links={chain} />
-              <ExportControlPanel so={so} problems={ecProblems} attention={ecAttention} />
+              <ExportControlPanel so={so} problems={ecProblems} attention={ecAttention} onClear={clearExportControl} />
               {(so.status === "closed" || so.status === "cancelled") && <Banner tone="neutral">{so.status_reason ? t("order.closedWithReason", { status: tx(`status.${so.status}`), reason: so.status_reason }) : t("order.closedBanner", { status: tx(`status.${so.status}`) })}</Banner>}
               {so.status !== "draft" && actions?.amend.allowed && <Banner tone="neutral">{t("order.amendHint")}</Banner>}
             </div>

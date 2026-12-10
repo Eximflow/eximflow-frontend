@@ -1037,7 +1037,9 @@
         "not_valid": "Not valid yet",
         "exhausted": "No balance left",
         "country": "Does not cover {country}",
-        "regime": "Another control list"
+        "regime": "Another control list",
+        "end_users": "Names no end user for this order",
+        "items": "Does not name this item"
       },
       "catchAllIntro": "This product is not on the control list. Answer the catch-all questions for the buyer in {country}.",
       "countryUnknown": "the buyer's country",

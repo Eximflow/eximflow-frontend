@@ -1037,7 +1037,9 @@
         "not_valid": "Noch nicht gültig",
         "exhausted": "Kein Restbetrag mehr",
         "country": "Deckt {country} nicht ab",
-        "regime": "Andere Kontrollliste"
+        "regime": "Andere Kontrollliste",
+        "end_users": "Nennt keinen Endverwender für diesen Auftrag",
+        "items": "Nennt diesen Artikel nicht"
       },
       "catchAllIntro": "Dieses Produkt steht nicht auf der Kontrollliste. Beantworten Sie die Catch-all-Fragen für den Käufer in {country}.",
       "countryUnknown": "dem Land des Käufers",

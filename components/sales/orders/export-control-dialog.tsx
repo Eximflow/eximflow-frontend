@@ -13,7 +13,6 @@ import {
   useDecideOrderLine,
   useExportLicences,
   type CatchAllKey,
-  type ExportControlDecisionBody,
   type ExportControlLine,
 } from "@/lib/api/export-controls";
 import { countryName } from "@/components/ui";
@@ -21,7 +20,7 @@ import { useSalesT, useSalesTx } from "../shared";
 
 type YesNo = "yes" | "no";
 
-export function ExportControlDialog({ orderId, line, regimeName, country, canDecide, onClose }: { orderId: string; line: ExportControlLine; regimeName: string; country: string | null; canDecide: boolean; onClose: () => void }) {
+export function ExportControlDialog({ orderId, line, regimeName, country, endUserId = null, canDecide, canWrite = true, onSaved, onClose }: { orderId: string; line: ExportControlLine; regimeName: string; country: string | null; endUserId?: string | null; canDecide: boolean; /** Without trade:write only an override of a flagged line is possible (backend require_any). */ canWrite?: boolean; onSaved?: () => void; onClose: () => void }) {
   const t = useSalesT();
   const tx = useSalesTx();
   const toast = useToast();
@@ -40,29 +39,42 @@ export function ExportControlDialog({ orderId, line, regimeName, country, canDec
   const options = useMemo(
     () =>
       licences.items.map((l) => {
-        const verdict = licenceVerdict(l, line.regime, country);
+        const verdict = licenceVerdict(l, { regime: line.regime, country, endUserId, code: line.code, productId: line.product_id });
         const bal = balanceOf(l);
         const why = verdict.ok ? null : verdict.why === "country" ? tx("exportControl.dialog.why.country", { country: country ? countryName(country) : t("exportControl.dialog.countryUnknown") }) : tx(`exportControl.dialog.why.${verdict.why}`);
         const bits = [bal ? t("exportControl.dialog.balance", { amount: bal.unit.length === 3 ? formatMoney({ amount: bal.amount, currency: bal.unit }) : `${bal.amount} ${bal.unit}`.trim() }) : t("exportControl.dialog.balanceNone"), l.valid_to ? t("exportControl.dialog.validTo", { date: formatDate(`${l.valid_to}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") }) : null, why].filter(Boolean);
         return { value: l.id, label: l.number, description: bits.join(" · "), disabled: !verdict.ok };
       }),
-    [licences.items, line.regime, country, t, tx],
+    [licences.items, line.regime, line.code, line.product_id, country, endUserId, t, tx],
   );
 
   const yes = anyCatchAllYes(Object.fromEntries(CATCH_ALL_QUESTIONS.map((k) => [k, answers[k] === "yes"])));
   const allAnswered = CATCH_ALL_QUESTIONS.every((k) => answers[k]);
   const blockedByRole = notListed && yes && !canDecide;
+  // Only an approver can answer "yes"; someone without trade:write can only override what is already flagged.
+  const flagged = line.status === "catch_all_flagged";
+  const overrideOnly = !canWrite;
+  const locked = overrideOnly; // the answers on file stay as they are
 
-  const ready = notListed ? allAnswered && !blockedByRole && (!yes || reason.trim().length > 0) : needLicence === "yes" ? !!licenceId : needLicence === "no" && reason.trim().length > 0;
+  const ready = notListed ? allAnswered && !blockedByRole && (!yes || reason.trim().length > 0) && (!overrideOnly || (flagged && yes)) : needLicence === "yes" ? !!licenceId : needLicence === "no" && reason.trim().length > 0;
 
   const submit = async () => {
     setError(null);
-    const body: ExportControlDecisionBody = notListed
-      ? { licence_required: false, catch_all: Object.fromEntries(CATCH_ALL_QUESTIONS.map((k) => [k, answers[k] === "yes"])) as never, override: yes, reason: reason.trim() || null }
-      : { licence_required: needLicence === "yes", licence_id: needLicence === "yes" ? licenceId : null, override: false, reason: reason.trim() || null };
     try {
-      await decide(line, body);
+      if (notListed) {
+        const catch_all = Object.fromEntries(CATCH_ALL_QUESTIONS.map((k) => [k, answers[k] === "yes"])) as never;
+        const body = { licence_required: false, catch_all, reason: reason.trim() || null };
+        if (!yes) await decide(line, { ...body, override: false });
+        else {
+          // The backend only takes an override on a line a "yes" already flagged: record the answers, then override.
+          const recorded = flagged || overrideOnly ? line.decision : await decide(line, { ...body, override: false });
+          await decide(line, { ...body, override: true }, recorded);
+        }
+      } else {
+        await decide(line, { licence_required: needLicence === "yes", licence_id: needLicence === "yes" ? licenceId : null, override: false, reason: reason.trim() || null });
+      }
       toast(t("exportControl.dialog.saved", { n: line.line_no }), { tone: "ok" });
+      onSaved?.();
       onClose();
     } catch (err) {
       setError(errorText(err));
@@ -98,6 +110,7 @@ export function ExportControlDialog({ orderId, line, regimeName, country, canDec
                 orientation="horizontal"
                 value={answers[k] ?? null}
                 onChange={(v) => setAnswers((a) => ({ ...a, [k]: v }))}
+                disabled={locked}
                 options={[
                   { value: "no", label: t("common.no") },
                   { value: "yes", label: t("common.yes") },

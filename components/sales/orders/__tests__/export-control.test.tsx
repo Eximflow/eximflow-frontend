@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { resetSalesMock, salesDb } from "@/lib/api/sales";
 import { CUSTOMERS } from "@/lib/api/sales/fixtures/directory";
+import { callOp } from "@/lib/api/core";
 import { resetExportControlsMock } from "@/lib/api/export-controls";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { SalesOrderScreen } from "../order-screen";
@@ -74,11 +75,63 @@ describe("export control panel on a sales order", () => {
     await userEvent.click(good);
     await userEvent.click(save);
     await waitFor(() => expect(screen.getByTestId("export-control-row")).toHaveAttribute("data-status", "ok"), WAIT);
+    // The row names the licence by its number, not its id.
+    await waitFor(() => expect(screen.getByTestId("export-control-row")).toHaveTextContent("Licence D2026-014477"), WAIT);
 
     await userEvent.click(await screen.findByRole("button", { name: /^Confirm order$/ }));
     const again = await screen.findByRole("dialog");
     await userEvent.click(within(again).getByRole("button", { name: /^Confirm order$/ }));
     await waitFor(() => expect(salesDb().salesOrders.get(id).status).toBe("confirmed"), WAIT);
+  });
+
+  it("a stopped confirmation is forgotten once the line is decided", async () => {
+    const id = orderWith("Synthetic encryption module");
+    renderWithProviders(<SalesOrderScreen id={id} />);
+    await screen.findByTestId("export-control-panel", undefined, WAIT);
+    await userEvent.click(await screen.findByRole("button", { name: /^Confirm order$/ }));
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: /^Confirm order$/ }));
+    await waitFor(() => expect(screen.getByTestId("export-control-panel")).toHaveAttribute("data-attention", "true"), WAIT);
+    await userEvent.click(within(screen.getByTestId("export-control-row")).getByRole("button", { name: "Decide" }));
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.click(within(dialog).getByRole("radio", { name: "No licence needed" }));
+    await userEvent.type(within(dialog).getByRole("textbox"), "Mass-market exception");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Save decision" }));
+    await waitFor(() => expect(screen.getByTestId("export-control-row")).toHaveAttribute("data-status", "ok"), WAIT);
+    expect(screen.queryByText("Confirming was stopped by export control")).toBeNull();
+    expect(screen.getByTestId("export-control-row")).not.toHaveAttribute("data-flagged");
+    expect(screen.getByTestId("export-control-panel")).not.toHaveAttribute("data-attention");
+  });
+
+  it("replacing a decision sends If-Match; a stale one shows the reload message", async () => {
+    const id = orderWith("Synthetic encryption module");
+    const so = salesDb().salesOrders.get(id);
+    const lineId = so.lines[0].id;
+    const put = (reason: string, ifMatch?: string) => callOp("put_sales_order_line_export_control", { path: { order_id: id, line_id: lineId, regime: "ear" }, body: { licence_required: false, reason, override: false }, ifMatch });
+    await put("First");
+    const stale = await callOp("get_sales_order_export_control", { path: { order_id: id } });
+    await put("Second", 'W/"1"'); // someone else replaced it: version 2
+    renderWithProviders(<ExportControlDialog orderId={id} line={stale.lines[0]} regimeName="US EAR" country="AE" canDecide onClose={() => {}} />);
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByRole("radio", { name: "No licence needed" })).toBeChecked();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Save decision" }));
+    expect(await within(dialog).findByRole("alert", undefined, WAIT)).toHaveTextContent(/changed|reload/i);
+  });
+
+  it("an approver without trade:write can only override a flagged line, with a reason", async () => {
+    const id = orderWith("Catch-all item for review");
+    const lineId = salesDb().salesOrders.get(id).lines[0].id;
+    const answers = { military_end_use: true, wmd_concern: false, sanctioned_end_user: false };
+    await callOp("put_sales_order_line_export_control", { path: { order_id: id, line_id: lineId, regime: "ear" }, body: { licence_required: false, catch_all: answers, override: false } });
+    const flagged = (await callOp("get_sales_order_export_control", { path: { order_id: id } })).lines[0];
+    expect(flagged.status).toBe("catch_all_flagged");
+    renderWithProviders(<ExportControlDialog orderId={id} line={flagged} regimeName="US EAR" country="AE" canDecide canWrite={false} onClose={() => {}} />);
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getAllByRole("radio").every((r) => r.hasAttribute("disabled") || r.getAttribute("aria-disabled") === "true")).toBe(true);
+    const save = within(dialog).getByRole("button", { name: "Save decision" });
+    expect(save).toBeDisabled();
+    await userEvent.type(within(dialog).getByRole("textbox"), "Civil end use confirmed");
+    await userEvent.click(save);
+    await waitFor(async () => expect((await callOp("get_sales_order_export_control", { path: { order_id: id } })).lines[0].status).toBe("ok"), WAIT);
   });
 
   it("a decision of no licence needs a reason", async () => {
