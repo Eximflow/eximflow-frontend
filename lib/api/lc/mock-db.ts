@@ -58,7 +58,7 @@ export interface SubmissionRecord {
   discrepancies: BankDiscrepancy[];
 }
 
-export type FacilityRecord = Omit<BankFacility, "drawn_amount" | "available_amount" | "utilised_pct" | "drawdowns" | "bank_name"> & {
+export type FacilityRecord = Omit<BankFacility, "drawn_amount" | "available_amount" | "utilised_pct" | "drawdowns" | "bank_name" | "kind_label"> & {
   drawdowns: Omit<FacilityDrawdown, "status" | "days_to_due">[];
 };
 

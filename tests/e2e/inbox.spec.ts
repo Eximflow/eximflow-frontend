@@ -123,6 +123,11 @@ test.describe("templates and work", () => {
   });
 
   test("home: the tasks tile groups by day and offers a new task", async ({ page }) => {
+    // The mock tasks are due hours from "now" and the tile groups by the workspace's calendar day (Asia/Kolkata), so late in
+    // that day the due-today tasks are already tomorrow's. Pin the clock to mid-morning there (05:00 UTC = 10:30).
+    const morning = new Date();
+    morning.setUTCHours(5, 0, 0, 0);
+    await page.clock.setFixedTime(morning);
     await page.goto("/");
     const tile = page.locator("section", { has: page.getByRole("heading", { name: "My tasks due" }) });
     await expect(tile.getByRole("heading", { name: /^Today/ })).toBeVisible();

@@ -1,6 +1,6 @@
 /**
- * Purchase orders to suppliers (PO-01…PO-05). Generated contract types, plus the supplier advance
- * (PO-05, `/outgoing-payments`, not in openapi.json yet: hand-written, MOCK).
+ * Purchase orders to suppliers (PO-01…PO-05). Generated contract types, plus the supplier advances and
+ * payments recorded against them (PO-05, `/outgoing-payments`).
  */
 import type { OpInit } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
@@ -24,49 +24,13 @@ export type IncotermCode = Schema<"app__core__order_constants__IncotermCode">;
 
 export type PurchaseOrderQuery = NonNullable<OpInit<"list_purchase_orders">["query"]>;
 
-/* ---------------- PO-05 supplier advances (MOCK: /outgoing-payments not in openapi.json) ---------------- */
+/* ---------------- PO-05 supplier advances and payments (/outgoing-payments, ADR 0122) ---------------- */
 
-/**
- * Money we pay a supplier. Paying is never automatic (CLAUDE.md rule 4): a request to pay waits for an approval
- * (`awaiting_approval` → `approved` → `paid`, or `rejected`); recording a payment already made elsewhere (with
- * its bank reference) is `recorded` straight away.
- */
-export type OutgoingPaymentStatus = "awaiting_approval" | "approved" | "rejected" | "paid" | "recorded" | "cancelled";
-
-export interface OutgoingPayment {
-  id: string;
-  ref: string;
-  kind: "advance" | "balance";
-  purchase_order_id: string;
-  purchase_order_ref: string;
-  supplier_id: string;
-  supplier_name: string;
-  amount: string;
-  currency: string;
-  /** Date paid (recorded or marked paid); null while waiting. */
-  paid_on: string | null;
-  /** Bank or UTR reference. */
-  reference: string | null;
-  status: OutgoingPaymentStatus;
-  /** The approval that must be decided before money leaves (null for a recorded past payment). */
-  approval_id: string | null;
-  requested_by: string | null;
-  decided_by: string | null;
-  decided_at: string | null;
-  reason: string | null;
-  notes: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface OutgoingPaymentCreate {
-  purchase_order_id: string;
-  kind?: "advance" | "balance";
-  amount: string;
-  currency: string;
-  /** Give both to record a payment already made; omit both to request one (needs approval). */
-  paid_on?: string | null;
-  reference?: string | null;
-  notes?: string | null;
-}
+/** A payment the person made in their own bank and records here: `drafted` → `recorded`, or `cancelled`. EximFlow never moves money. */
+export type OutgoingPayment = Schema<"OutgoingPaymentRead">;
+export type OutgoingPaymentCreate = Schema<"OutgoingPaymentCreate">;
+export type OutgoingPaymentUpdate = Schema<"OutgoingPaymentUpdate">;
+export type OutgoingPaymentStatus = Schema<"OutgoingPaymentStatus">;
+export type OutgoingPaymentKind = Schema<"OutgoingPaymentKind">;
+export type OutgoingPaymentMethod = Schema<"OutgoingPaymentMethod">;
+export type OutgoingPaymentTransition = Schema<"OutgoingPaymentTransitionRequest">;

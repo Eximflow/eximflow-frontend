@@ -163,7 +163,7 @@ describe("bank submissions: permissions", () => {
 describe("bank facilities (MOCK endpoints)", () => {
   it("lists facilities with drawn, available and drawdown status", async () => {
     const { items } = await api.facilities();
-    const pcfc = items.find((f) => f.kind === "pcfc")!;
+    const pcfc = items.find((f) => f.kind === "pre_shipment_fc")!;
     expect(pcfc).toMatchObject({ limit_amount: "500000.00", drawn_amount: "255000.00", available_amount: "245000.00", utilised_pct: "51.00" });
     expect(pcfc.drawdowns.map((d) => d.status).sort()).toEqual(["outstanding", "outstanding", "overdue", "repaid"]);
   });
@@ -172,11 +172,11 @@ describe("bank facilities (MOCK endpoints)", () => {
     setCurrentDemo("demo_finance");
     const { items } = await api.facilities();
     const fbd = items.find((f) => f.kind === "bill_discounting")!;
-    expect((await fails(api.addDrawdown(fbd.id, { amount: "152000.01", drawn_on: TODAY }))).code).toBe("limit_exceeded");
+    expect((await fails(api.addDrawdown(fbd.id, { amount: "152000.01", drawn_on: TODAY }))).code).toBe("facility_limit_exceeded");
     const after = await api.addDrawdown(fbd.id, { amount: "52000.00", drawn_on: TODAY, reference: "BS-26-0012" });
     expect(after.available_amount).toBe("100000.00");
     expect(after.drawdowns[0].due_on).not.toBeNull();
-    expect((await fails(api.archiveFacility(fbd.id, after.version))).kind).toBe("has_dependents");
+    expect((await fails(api.archiveFacility(fbd.id, after.version))).code).toBe("facility_has_outstanding");
     let f = after;
     for (const d of after.drawdowns.filter((x) => !x.repaid_on)) f = await api.repayDrawdown(fbd.id, d.id, { repaid_on: TODAY });
     await api.archiveFacility(fbd.id, f.version);
@@ -185,3 +185,14 @@ describe("bank facilities (MOCK endpoints)", () => {
     expect((await fails(api.createFacility({ bank_id: PARTY["harbour-bank"], kind: "overdraft", name: "OD", currency: "INR", limit_amount: "100" }))).kind).toBe("forbidden");
   });
 });
+
+describe("bank facilities: mock keeps the server's other rules", () => {
+  it("refuses a due date before the draw date even with allow_excess, and locks the currency once drawn", async () => {
+    setCurrentDemo("demo_finance");
+    const { items } = await api.facilities();
+    const f = items.find((x) => x.kind === "pre_shipment_fc")!;
+    expect((await fails(api.addDrawdown(f.id, { amount: "900000", drawn_on: TODAY, due_on: "2000-01-01", allow_excess: true }))).code).toBe("due_before_drawn");
+    expect((await fails(api.updateFacility(f.id, { currency: "EUR" }, f.version))).code).toBe("currency_locked");
+  });
+});
+

@@ -10,7 +10,8 @@ import { StreamProvider } from "@/lib/api/stream/provider";
 import { AuthProvider } from "@/lib/auth/provider";
 import { SessionGuard } from "@/lib/auth/guard";
 import { I18nProvider } from "@/lib/i18n/provider";
-import { enMessages, type Messages } from "@/lib/i18n/messages";
+import { I18nSeedScripts } from "@/lib/i18n/seed-scripts";
+import type { Messages } from "@/lib/i18n/messages";
 import type { Locale } from "@/lib/i18n/config";
 import type { DemoSubject } from "@/lib/auth/demo-subjects";
 import type { Density, ThemePreference } from "@/lib/theme/config";
@@ -31,6 +32,7 @@ export function Providers({
 }: {
   children: ReactNode;
   locale?: Locale;
+  /** Core namespaces merged for a translated locale (English ships its core in the bundle); the rest load on demand. */
   messages?: Messages;
   /** From the request's cookies, so server and client render the same first frame. */
   theme?: ThemePreference;
@@ -40,7 +42,8 @@ export function Providers({
   const [client] = useState(makeQueryClient);
   return (
     <ThemeProvider initialTheme={theme} initialDensity={density}>
-      <I18nProvider locale={locale} messages={messages ?? enMessages}>
+      <I18nProvider locale={locale} messages={messages}>
+        <I18nSeedScripts />
         <QueryClientProvider client={client}>
           <AuthProvider demo={demo}>
             <MeSync />
