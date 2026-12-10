@@ -1,10 +1,7 @@
-/** Approvals over HTTP: the typed client; `request()` only for the AG1.3 endpoint not in openapi.json yet. */
+/** Approvals over HTTP: the typed client. */
 import { api } from "@/lib/api/core/typed";
-import { request } from "@/lib/api/core/http";
 import type { ApprovalsApi } from "./api";
 import type { Approval, ApprovalPage, ReportWrongResult } from "./types";
-
-const enc = encodeURIComponent;
 
 export const httpApprovalsApi: ApprovalsApi = {
   list: async (filters = {}, opts = {}) =>
@@ -24,7 +21,11 @@ export const httpApprovalsApi: ApprovalsApi = {
       ifMatch: opts.ifMatch,
     })) as Approval,
   undo: (outboxItemId) => api.post("/outbox/{outbox_item_id}/undo", { path: { outbox_item_id: outboxItemId } }),
-  // MOCK: POST /outbox/{outbox_item_id}/report-wrong not in openapi.json
-  reportWrong: (outboxItemId, reasonCode, note) => request<ReportWrongResult>(`/outbox/${enc(outboxItemId)}/report-wrong`, { method: "POST", body: { reason_code: reasonCode, note: note ?? null } }),
+  reportWrong: async (outboxItemId, reasonCode, note, opts = {}) =>
+    (await api.post("/outbox/{outbox_item_id}/report-wrong", {
+      path: { outbox_item_id: outboxItemId },
+      body: { reason_code: reasonCode, note: note?.trim() || null },
+      idempotencyKey: opts.idempotencyKey,
+    })) as ReportWrongResult,
   limits: (opts = {}) => api.get("/settings/approval-limits", { signal: opts.signal }),
 };

@@ -33,7 +33,7 @@ import {
   type ComposeDocType,
   type DocumentTemplate,
 } from "@/lib/api/documents";
-import { LETTERHEAD_MAX_LINES, addBlock, baseLanguage, layoutSource, readLayout, updateBlock, validateLetterhead, validateTemplate, type BlockKind, type Layout } from "@/lib/api/documents/logic";
+import { LETTERHEAD_MAX_LINES, addBlock, baseLanguage, layoutSource, readLayout, updateBlock, templateErrorLine, validateLetterhead, validateTemplate, type BlockKind, type Layout } from "@/lib/api/documents/logic";
 import { sampleContext, templateView } from "@/lib/api/documents/mock/compose";
 import { SHIPMENTS } from "@/lib/api/documents/mock/world";
 import { useLanguageName } from "./generate-dialog";
@@ -223,7 +223,9 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
   const previewReq = { document_type_code: type, source: debouncedSource, letterhead_lines: lhKey ? lhKey.split("\n") : [] };
   const preview = useTemplatePreview(check.ok || check.error?.kind === "agreement" ? previewReq : null);
 
-  const errorLine = serverError?.line ?? (check.ok ? null : check.error?.line ?? null);
+  // A source this screen cannot render is checked by the backend preview: its error (with the line) is shown before Save.
+  const previewProblem = check.ok && preview.error && isApiError(preview.error) ? { text: errorText(preview.error), line: (preview.error.problem.details?.line as number | null | undefined) ?? null } : null;
+  const errorLine = templateErrorLine(check, serverError?.line ?? null, previewProblem?.line ?? null);
   const dirty =
     !template ||
     name !== template.name ||
@@ -296,7 +298,7 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
           <BrandImages brand={brand.data ?? null} readOnly={readOnly} onLogo={(f) => logo.mutate(f, { onSuccess: () => toast(t("templates.logoSaved")), onError: (e) => toast(errorText(e), { tone: "block" }) })} onLetterhead={(f) => letterhead.mutate(f, { onSuccess: () => toast(t("templates.letterheadSaved")), onError: (e) => toast(errorText(e), { tone: "block" }) })} busy={logo.isPending || letterhead.isPending} />
           <LayoutWording source={source} type={type} standard={!!builtinSources?.includes(source)} readOnly={readOnly} designHref={`/settings/templates/${type.toLowerCase()}/design${template ? `?template=${template.id}` : ""}`} onChange={(v) => (setSource(v), setServerError(null))} />
           <SourceEditor value={source} onChange={(v) => (setSource(v), setServerError(null))} readOnly={readOnly} errorLine={errorLine} />
-          <TemplateStatus check={check} serverError={serverError} />
+          <TemplateStatus check={check} serverError={serverError} previewProblem={previewProblem} />
           {!readOnly && (
             <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line-soft pt-3">
               <Button variant="primary" onClick={save} loading={create.isPending || update.isPending} disabled={!dirty}>
@@ -326,13 +328,20 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
   );
 }
 
-function TemplateStatus({ check, serverError }: { check: ReturnType<typeof validateTemplate>; serverError: { text: string; line: number | null } | null }) {
+function TemplateStatus({ check, serverError, previewProblem }: { check: ReturnType<typeof validateTemplate>; serverError: { text: string; line: number | null } | null; previewProblem: { text: string; line: number | null } | null }) {
   const t = useDocT();
-  if (serverError)
+  const problem = serverError ?? previewProblem;
+  if (problem)
     return (
       <p role="alert" className="m-0 flex items-start gap-2 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[13px] text-block-ink">
         <IconAlert size={14} className="mt-0.5 shrink-0" />
-        {serverError.line ? t("templates.errorAtLine", { line: serverError.line, message: serverError.text }) : serverError.text}
+        {problem.line ? t("templates.errorAtLine", { line: problem.line, message: problem.text }) : problem.text}
+      </p>
+    );
+  if (check.deferred)
+    return (
+      <p role="status" className="m-0 text-[12.5px] text-ink-3">
+        {t("templates.checkedByPreview")}
       </p>
     );
   if (check.ok)

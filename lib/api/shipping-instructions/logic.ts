@@ -93,6 +93,7 @@ export function buildSiPrefill({ shipment: s, booking, containers }: SiSources):
     lc_number: s.lc?.number ?? null,
     lc_clauses: s.lc?.bl_wording ?? null,
     special_instructions: null,
+    master_values: {},
   };
 }
 

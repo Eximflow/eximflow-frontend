@@ -1,18 +1,15 @@
-/**
- * Exception planner data access: per-shipment operations from the contract (`callOp`), plus the cross-shipment
- * list for the planner page, which isn't in openapi.json yet.
- */
-import { request } from "@/lib/api/core/http";
+/** Exception planner data access: every operation from the contract (`callOp`), including the cross-shipment list. */
 import { callOp } from "@/lib/api/core/ops";
 import { byMode } from "@/lib/api/ai-admin/adapter";
 import { SHIPMENTS, partyById } from "@/lib/api/ai-admin/world";
-import { listAllExceptionsMock, registerExceptionPlannerMocks } from "./mock";
+import { registerExceptionPlannerMocks } from "./mock";
 import type { ExceptionPage, ExceptionPlanRequest, RecoveryOptionKey, ShipmentException } from "./types";
 
 registerExceptionPlannerMocks();
 
 export interface ExceptionListQuery {
   status?: ShipmentException["status"] | null;
+  shipmentId?: string | null;
   cursor?: string | null;
   limit?: number;
 }
@@ -29,6 +26,8 @@ export interface ExceptionPlannerApi {
 }
 
 const contract = {
+  all: (q: ExceptionListQuery = {}): Promise<ExceptionPage> =>
+    callOp("list_all_exceptions", { query: { status: q.status ?? undefined, shipment_id: q.shipmentId ?? undefined, cursor: q.cursor ?? undefined, limit: q.limit } }),
   forShipment: (shipment_id: string) => callOp("list_exceptions", { path: { shipment_id } }),
   get: (shipment_id: string, exception_id: string) => callOp("get_exception", { path: { shipment_id, exception_id } }),
   plan: (shipment_id: string, body: ExceptionPlanRequest, idempotencyKey?: string) => callOp("plan_exception", { path: { shipment_id }, body, idempotencyKey }),
@@ -38,8 +37,6 @@ const contract = {
 
 export const httpExceptionPlanner: ExceptionPlannerApi = {
   ...contract,
-  // MOCK: GET /exceptions not in openapi.json (open recovery plans across shipments)
-  all: (q = {}) => request<ExceptionPage>("/exceptions", { query: { status: q.status ?? undefined, cursor: q.cursor ?? undefined, limit: q.limit } }),
   plannable: async () => {
     const list = await callOp("list_shipments", { query: { limit: 100 } });
     return list.items.filter((r) => r.phase !== "closed").map((r) => ({ id: r.id, ref: r.ref, buyer: r.customer_name ?? "" }));
@@ -48,7 +45,6 @@ export const httpExceptionPlanner: ExceptionPlannerApi = {
 
 export const mockExceptionPlanner: ExceptionPlannerApi = {
   ...contract,
-  all: (q) => listAllExceptionsMock(q),
   plannable: async () => SHIPMENTS.filter((s) => s.status !== "closed").map((s) => ({ id: s.id, ref: s.ref, buyer: partyById(s.buyerId)?.name ?? "" })),
 };
 

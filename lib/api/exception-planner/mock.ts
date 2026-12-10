@@ -1,6 +1,5 @@
 /**
- * Mock adapter for the exception planner (contract: list/get/plan/choose per shipment) plus the cross-shipment
- * list the planner page needs (not in the contract). Rules from backend exception_planner_service:
+ * Mock adapter for the exception planner (contract: list-all/list/get/plan/choose). Rules from backend exception_planner_service:
  * - every route needs trade:read and cost access (options carry costs); plan/choose need trade:write;
  * - planning a closed shipment → 409 `shipment_closed`; planning again for an open exception of the same kind
  *   refreshes it (version + 1) instead of opening a second one;
@@ -14,8 +13,9 @@ import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { badRequest, conflict, requireCostAccess, requirePermission, mockActor } from "@/lib/api/ai-admin/mock-gates";
 import { fixtureUuid, newUuid } from "@/lib/api/ai-admin/ids";
 import { PARTIES, SHIPMENTS, partyById, shipmentById, type WorldShipment } from "@/lib/api/ai-admin/world";
+import { mockAiFeatures } from "@/lib/api/me/mock";
 import { EXCEPTION_SUMMARY, planOptions, type PlanInput } from "./logic";
-import type { ExceptionKind, ExceptionListItem, ExceptionPage, ShipmentException } from "./types";
+import type { ExceptionKind, ExceptionListItem, ShipmentException } from "./types";
 
 function inputFor(s: WorldShipment, kind: ExceptionKind): PlanInput {
   const plannedEtd = fromNow(s.etdDays * DAY);
@@ -37,7 +37,7 @@ function inputFor(s: WorldShipment, kind: ExceptionKind): PlanInput {
   };
 }
 
-function build(id: string, s: WorldShipment, kind: ExceptionKind, o: { status?: ShipmentException["status"]; ageHours: number; note?: string | null; chosen?: ShipmentException["chosen_option"] }): ShipmentException {
+function build(id: string, s: WorldShipment, kind: ExceptionKind, o: { status?: ShipmentException["status"]; ageHours: number; note?: string | null; chosen?: ShipmentException["chosen_option"]; wording?: string }): ShipmentException {
   const p = inputFor(s, kind);
   const options = planOptions(p);
   const created = fromNow(-o.ageHours * HOUR);
@@ -62,7 +62,7 @@ function build(id: string, s: WorldShipment, kind: ExceptionKind, o: { status?: 
       ...(kind === "rolled_container" ? { alert: { booked_vessel: s.vessel, new_vessel: `${s.vessel.split(" ")[0]} Horizon` } } : {}),
     },
     options,
-    wording: "purser_recovery_wording/v1",
+    wording: o.wording ?? "template",
     chosen_option: resolved ? (o.chosen ?? options[0].key) : null,
     chosen_by: resolved ? fixtureUuid("e0", 1) : null,
     chosen_at: resolved ? fromNow(-(o.ageHours - 2) * HOUR) : null,
@@ -77,8 +77,8 @@ const ship = (ref: string) => SHIPMENTS.find((s) => s.ref === ref)!;
 
 export function exceptionsFixture(): ShipmentException[] {
   return [
-    build(fixtureUuid("ec", 1), ship("EXP-0421"), "rolled_container", { ageHours: 3, note: "Carrier email at 09:10: container 2 of 3 rolled." }),
-    build(fixtureUuid("ec", 2), ship("EXP-0418"), "missed_cutoff", { ageHours: 6 }),
+    build(fixtureUuid("ec", 1), ship("EXP-0421"), "rolled_container", { ageHours: 3, wording: "ai", note: "Carrier email at 09:10: container 2 of 3 rolled." }),
+    build(fixtureUuid("ec", 2), ship("EXP-0418"), "missed_cutoff", { ageHours: 6, wording: "ai" }),
     build(fixtureUuid("ec", 3), ship("EXP-0409"), "eta_slip", { ageHours: 20 }),
     build(fixtureUuid("ec", 4), ship("EXP-0397"), "transshipment_delay", { ageHours: 60, status: "resolved", chosen: "inform_buyer" }),
     build(fixtureUuid("ec", 5), ship("EXP-0430"), "eta_slip", { ageHours: 100, status: "dismissed" }),
@@ -114,6 +114,16 @@ export function registerExceptionPlannerMocks(): void {
   if (registered) return;
   registered = true;
 
+  defineMockOp("list_all_exceptions", ({ query }) => {
+    guardRead();
+    const items: ExceptionListItem[] = rows
+      .filter((r) => (!query?.status || r.status === query.status) && (!query?.shipment_id || r.shipment_id === query.shipment_id))
+      // Backend page_all: created_at, id descending (no open-first), live shipments only.
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0))
+      .map((r) => ({ ...r, shipment_ref: shipmentById(r.shipment_id)!.ref }));
+    return mockResponse(mockPage(items, { cursor: query?.cursor, limit: query?.limit ?? undefined }));
+  });
+
   defineMockOp("list_exceptions", ({ path }) => {
     guardRead();
     shipmentOr404(path!.shipment_id);
@@ -133,11 +143,12 @@ export function registerExceptionPlannerMocks(): void {
     if (s.status === "closed") throw conflict("shipment_closed", "This shipment is closed.");
     const kind = body!.kind;
     if (body?.note && body.note.length > 1000) throw badRequest("note_too_long", "Keep the note under 1,000 characters.", { field: "note" });
-    const fresh = build(newUuid(), s, kind, { ageHours: 0, note: body?.note ?? null });
+    const wording = mockAiFeatures().enabled ? "ai" : "template";
+    const fresh = build(newUuid(), s, kind, { ageHours: 0, note: body?.note ?? null, wording });
     const existing = rows.find((r) => r.shipment_id === s.id && r.kind === kind && r.status === "open");
     let row: ShipmentException;
     if (existing) {
-      row = { ...existing, facts: fresh.facts, options: fresh.options, summary: fresh.summary, note: body?.note ?? existing.note, version: existing.version + 1 };
+      row = { ...existing, facts: fresh.facts, options: fresh.options, summary: fresh.summary, wording, note: body?.note ?? existing.note, version: existing.version + 1 };
       rows = rows.map((r) => (r.id === row.id ? row : r));
     } else {
       row = fresh;
@@ -180,20 +191,4 @@ export function registerExceptionPlannerMocks(): void {
     }
     return mockResponse(next);
   });
-}
-
-/* ---------------------------------------------------------------- not in the contract */
-
-/** MOCK: GET /exceptions?status=&cursor=&limit= (open exceptions across shipments, for the planner page). */
-export async function listAllExceptionsMock(query: { status?: ShipmentException["status"] | null; cursor?: string | null; limit?: number } = {}): Promise<ExceptionPage> {
-  guardRead();
-  const items: ExceptionListItem[] = rows
-    .filter((r) => !query.status || r.status === query.status)
-    .sort((a, b) => Number(b.status === "open") - Number(a.status === "open") || Date.parse(b.created_at) - Date.parse(a.created_at))
-    .map((r) => {
-      const s = shipmentById(r.shipment_id)!;
-      const buyer = partyById(s.buyerId);
-      return { ...r, shipment_ref: s.ref, buyer_name: buyer?.name ?? "", buyer_country: buyer?.country ?? "" };
-    });
-  return mockResponse(mockPage(items, { cursor: query.cursor, limit: query.limit }));
 }

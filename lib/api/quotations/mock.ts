@@ -202,18 +202,51 @@ function reject(id: string, reason: string, ifMatch?: string): Quotation {
   return salesDb().quotations.update(id, { status: "rejected", decided_at: nowIso(), decision_reason: reason });
 }
 
+/**
+ * Contacts the workspace has written to, per mock database (a reset starts a fresh one). As the messages mock
+ * (`written_before`), a contact is known once a message to them was queued; the backend counts only items that were
+ * SENT (`contacts_already_sent_to`), which the mock approximates by forgetting contacts when the message is undone.
+ */
+const writtenTo = new WeakMap<object, Map<string, string[]>>();
+const writtenMap = (): Map<string, string[]> => {
+  const d = salesDb();
+  let m = writtenTo.get(d);
+  if (!m) writtenTo.set(d, (m = new Map()));
+  return m;
+};
+const isKnown = (cid: string): boolean => [...writtenMap().values()].some((ids) => ids.includes(cid));
+
+/** Undo of a quotation message: its contacts are first contacts again (an undone message was never sent). */
+export function forgetQueuedContacts(outboxItemId: string): void {
+  writtenMap().delete(outboxItemId);
+}
+
 function send(id: string, version: number, message: SendMessageInput | null): { quotation: Quotation; message: OutboundMessage | null } {
   const d = salesDb();
-  requireQuotation(id);
+  const current = requireQuotation(id);
   if (message && !message.contact_ids.length) throw unprocessable("Choose who receives it.", "no_recipients");
+  if (message && !message.confirm_first_contact) {
+    // As the backend (`record_person_send`): a first message to a contact needs confirming, and a refusal leaves the quotation as it was.
+    const buyer = customerById(current.customer_id);
+    const name = (cid: string) => (buyer?.contact.id === cid ? buyer.contact.name : null);
+    const newcomers = message.contact_ids.filter((cid) => !isKnown(cid));
+    if (newcomers.length) {
+      throw conflict(`This is the first message to ${newcomers.map((cid) => name(cid) ?? "this contact").join(", ")}. Confirm that you want to write to them.`, {
+        code: "first_contact_unconfirmed",
+        contacts: newcomers.map((cid) => ({ id: cid, name: name(cid) })),
+      });
+    }
+  }
   const q = transition(id, "sent", null, W(version));
   if (!message) return { quotation: q, message: null };
   const customer = customerById(q.customer_id);
   const now = new Date();
+  const outboxId = rememberSalesOutboxItem(newId());
+  writtenMap().set(outboxId, [...message.contact_ids]);
   const out: OutboundMessage = {
     id: newId(),
     approval_id: newId(),
-    outbox_item_id: rememberSalesOutboxItem(newId()),
+    outbox_item_id: outboxId,
     status: "scheduled",
     status_label: "Sending",
     channel: message.channel,
@@ -783,7 +816,7 @@ const quotationsBase: QuotationsApi = {
   send: (id, version, message) =>
     mocked(() => {
       const r = send(id, version, message);
-      return { quotation: quotationDetail(r.quotation), message: r.message, messageError: null };
+      return { quotation: quotationDetail(r.quotation), message: r.message };
     }),
   reject: (id, body, version) => mocked(() => quotationDetail(reject(id, body.reason, W(version)))),
   revise: (id, body, version) => mocked(() => quotationDetail(revise(id, body, W(version)))),

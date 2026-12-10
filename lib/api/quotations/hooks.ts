@@ -25,7 +25,7 @@ import type {
   QuotationUpdate,
 } from "@/lib/api/sales/types";
 import type { PriceLookupQuery, QuotationBoardQuery, QuotationListQuery, SendMessageInput } from "./api";
-import { quotationsApi } from "./mock";
+import { forgetQueuedContacts, quotationsApi } from "./mock";
 
 export const quotationKeys = {
   list: (q: QuotationListQuery) => [...opKey("list_quotations", { query: q }), "infinite"] as const,
@@ -153,7 +153,7 @@ export function useSendQuotation() {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();
   return useMutation({
-    mutationFn: ({ id, version, message }: { id: string; version: number; message: SendMessageInput | null }) => quotationsApi.send(id, version, message, { idempotencyKey: idem.key() }),
+    mutationFn: ({ id, version, message }: { id: string; version: number; message: SendMessageInput | null }) => quotationsApi.send(id, version, message, { idempotencyKey: idem.key(), onMessageCalledBack: idem.reset }),
     onSuccess: (r) => {
       idem.reset();
       qc.setQueryData(quotationKeys.detail(r.quotation.id), r.quotation);
@@ -245,7 +245,10 @@ export function useUndoSend() {
   return useMutation({
     mutationFn: async (outboxItemId: string) => {
       // Mock: sales answers undo for the items its own send mocks created (see lib/api/sales/outbox.ts).
-      if (getApiMode() === "mock" && takeSalesOutboxItem(outboxItemId)) return mockResponse({ approval_status: "cancelled", outbox_item: { id: outboxItemId, status: "cancelled" } } as unknown as OpResult<"undo">);
+      if (getApiMode() === "mock" && takeSalesOutboxItem(outboxItemId)) {
+        forgetQueuedContacts(outboxItemId);
+        return mockResponse({ approval_status: "cancelled", outbox_item: { id: outboxItemId, status: "cancelled" } } as unknown as OpResult<"undo">);
+      }
       return callOp("undo", { path: { outbox_item_id: outboxItemId } });
     },
     onSettled: () => invalidateSales(qc, [["interactions"], ["outbox"], ["messages"]]),

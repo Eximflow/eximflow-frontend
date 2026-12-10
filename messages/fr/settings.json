@@ -115,9 +115,9 @@
       "label": "Clés d’API",
       "description": "Clés pour vos propres systèmes : portées, rotation et journal des requêtes"
     },
-    "purchasing": {
-      "label": "Achats",
-      "description": "Tolérances de rapprochement, sur-réception et alertes d'expiration"
+    "webhooks": {
+      "label": "Webhooks",
+      "description": "Envoyez des événements à vos propres systèmes : abonnements, secret de signature, livraisons"
     },
     "data": {
       "label": "Import et export",
@@ -134,6 +134,10 @@
     "billing": {
       "label": "Facturation et abonnement",
       "description": "Abonnement, licences, consommation et factures"
+    },
+    "purchasing": {
+      "label": "Achats",
+      "description": "Tolérances de rapprochement, sur-réception et alertes d'expiration"
     }
   },
   "home": {

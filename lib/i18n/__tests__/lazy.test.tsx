@@ -169,7 +169,8 @@ describe("AC3 locale fallback is unchanged", () => {
     function Lc() {
       return createElement("h1", null, f.useT("lc")("register.title"));
     }
-    await renderAsync(inProvider(f, "de", createElement(Lc)));
+    // ja: no messages/ja/lc.json (de now ships one, #127).
+    await renderAsync(inProvider(f, "ja", createElement(Lc)));
     expect(await screen.findByRole("heading", { name: "Letters of credit" })).toBeInTheDocument();
     expect(loaded).toEqual(["en/lc"]);
   });
