@@ -1,17 +1,18 @@
 "use client";
 
-/** Stock display bits: QC pill, expiry text, quantities. */
+/** Stock display bits: lot status pill, expiry text, quantities. */
 import { Pill, StatusLabel, unitLabel } from "@/components/ui";
 import { formatDate, formatDecimal } from "@/lib/format";
 import { useLooseT } from "@/components/products/shared";
-import { expiryState, type QcStatus } from "@/lib/api/stock";
+import type { LotStatus } from "@/lib/api/stock";
 import type { Tone } from "@/lib/api/core/types";
 
-export const QC_TONE: Record<QcStatus, Tone> = { pending: "warn", passed: "ok", failed: "block", on_hold: "warn" };
+/** A lot's status is availability (ADR 0140), not a QC verdict: available is ok, on hold warns, reversed is neutral. */
+export const LOT_STATUS_TONE: Record<LotStatus, Tone> = { available: "ok", on_hold: "warn", reversed: "neutral" };
 
-export function QcPill({ status }: { status: QcStatus }) {
+export function LotStatusPill({ status, label }: { status: LotStatus; label?: string }) {
   const lt = useLooseT("purchasing");
-  return <Pill tone={QC_TONE[status]}>{lt(`qc.${status}`)}</Pill>;
+  return <Pill tone={LOT_STATUS_TONE[status]}>{label ?? lt(`lotStatus.${status}`)}</Pill>;
 }
 
 /** A quantity with grouping, keeping up to 3 places of its own precision. */
@@ -29,13 +30,13 @@ export function Qty({ value, unit, strong, muted }: { value: string; unit?: stri
   );
 }
 
-export function ExpiryText({ date, today }: { date: string | null; today: string }) {
+/** The expiry date and the server's state (`expiry_state`, its own alert window). */
+export function ExpiryText({ date, state }: { date: string | null | undefined; state: "no_expiry" | "ok" | "expiring" | "expired" }) {
   const lt = useLooseT("purchasing");
-  const s = expiryState(date, today);
-  if (s === "none" || !date) return <span className="text-ink-4">{lt("expiry.none")}</span>;
+  if (state === "no_expiry" || !date) return <span className="text-ink-4">{lt("expiry.none")}</span>;
   const d = formatDate(`${date}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC");
-  const cls = s === "expired" ? "text-block-ink" : s === "expiring" ? "text-warn-ink" : "text-ink-2";
-  return <span className={`whitespace-nowrap ${cls}`}>{lt(`expiry.${s}`, { date: d })}</span>;
+  const cls = state === "expired" ? "text-block-ink" : state === "expiring" ? "text-warn-ink" : "text-ink-2";
+  return <span className={`whitespace-nowrap ${cls}`}>{lt(`expiry.${state}`, { date: d })}</span>;
 }
 
 export { StatusLabel };

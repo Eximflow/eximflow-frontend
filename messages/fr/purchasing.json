@@ -134,7 +134,8 @@
     "supplier_not_invited": "Ce fournisseur n'a pas été invité à chiffrer.",
     "exceeds_purchase_order": "C'est plus que le reste à payer ({left}).",
     "payee_not_supplier": "Le bénéficiaire doit être le fournisseur de cette commande.",
-    "outgoing_payment_locked": "Un paiement enregistré n'accepte que les notes et les références. Annulez-le et enregistrez-le à nouveau."
+    "outgoing_payment_locked": "Un paiement enregistré n'accepte que les notes et les références. Annulez-le et enregistrez-le à nouveau.",
+    "lot_on_hold": "Ce lot est en suspens : il ne peut pas être réservé."
   },
   "common": {
     "cancel": "Annuler",
@@ -482,7 +483,13 @@
     "showLots": "Afficher les lots",
     "emptyTitle": "Aucun stock pour l’instant",
     "emptyBody": "Le stock apparaît lorsque des marchandises sont réceptionnées sur des bons de commande, ou ajoutez un stock d’ouverture.",
-    "cardOnHand": "{qty} {unit} en stock · {lots, plural, one {# lot} other {# lots}}"
+    "cardOnHand": "{qty} {unit} en stock · {lots, plural, one {# lot} other {# lots}}",
+    "status": "Statut",
+    "allocated": "Alloué",
+    "available": "Disponible",
+    "blocked": "Bloqué",
+    "metaHold": "{expiring, plural, =0 {Rien n’expire bientôt} one {# expire bientôt} other {# expirent bientôt}} · {held, plural, =0 {rien en suspens} one {# en suspens} other {# en suspens}}",
+    "metaBlocked": "{expiring, plural, =0 {Rien n’expire bientôt} one {# expire bientôt} other {# expirent bientôt}} · {blocked, plural, =0 {rien de bloqué} one {# produit avec stock bloqué} other {# produits avec stock bloqué}}"
   },
   "lot": {
     "noun": "lot",
@@ -516,7 +523,9 @@
     "noInspections": "Aucune inspection enregistrée.",
     "noSpecs": "Le produit n’a pas encore de spécification.",
     "files": "Fichiers",
-    "receipt": "Réception de marchandises"
+    "receipt": "Réception de marchandises",
+    "unitCost": "Coût unitaire",
+    "received": "Reçu"
   },
   "allocate": {
     "title": "Réserver du stock",
@@ -587,7 +596,8 @@
     "limit": "Spécification",
     "result": "Résultat",
     "conforms": "Le lot est conforme à la spécification.",
-    "notConforms": "Le lot ne répond pas encore à la spécification."
+    "notConforms": "Le lot ne répond pas encore à la spécification.",
+    "movesToInspections": "Les résultats sont saisis sur les inspections. Cet écran s’y déplacera bientôt."
   },
   "preview": {
     "title": "Bon de commande {ref}",
@@ -704,6 +714,11 @@
       "quote_not_found": "Nous n'avons pas trouvé cette offre dans cette demande.",
       "reason_required": "Indiquez le motif de l'annulation de cette demande."
     }
+  },
+  "lotStatus": {
+    "available": "Disponible",
+    "on_hold": "En suspens",
+    "reversed": "Annulé"
   },
   "draftAi": {
     "button": "Préremplir avec l’IA",

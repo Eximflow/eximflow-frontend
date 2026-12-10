@@ -988,6 +988,73 @@
     "closed": "Cerrado",
     "cancelled": "Cancelado"
   },
+  "exportControl": {
+    "title": "Control de exportaciones",
+    "subtitle": "Los productos controlados o aún sin clasificar de este pedido necesitan una decisión antes de poder confirmarlo.",
+    "line": "Línea {n}",
+    "regimeUnknown": "Lista de control",
+    "status": {
+      "ok": "Despejado",
+      "needs_classification": "Falta clasificar",
+      "needs_decision": "Falta decidir",
+      "licence_insufficient": "Licencia insuficiente",
+      "catch_all_flagged": "Marcado para revisión",
+      "unknown": "Requiere atención"
+    },
+    "actions": {
+      "classify": "Clasificar",
+      "decide": "Decidir",
+      "change": "Cambiar"
+    },
+    "blockedTitle": "El control de exportaciones detuvo la confirmación",
+    "blockedBody": "Estas líneas aún necesitan atención:",
+    "blockedLine": "Línea {n} · {regime} · {status}",
+    "blockedGeneric": "Algunas líneas aún necesitan una decisión de control de exportaciones. Resuelva cada fila de abajo y vuelva a confirmar.",
+    "noDecideAccess": "Su rol puede ver el control de exportaciones pero no decidirlo.",
+    "loadError": "No se pudo cargar el control de exportaciones.",
+    "decision": {
+      "licence": "Licencia {number}",
+      "noLicence": "No necesita licencia: {reason}",
+      "catchAll": "Catch-all respondido",
+      "overridden": "Aprobado por un aprobador"
+    },
+    "dialog": {
+      "title": "Control de exportaciones · línea {n}",
+      "subtitle": "{regime} · {code}",
+      "notListed": "No está en la lista",
+      "needLicence": "¿Necesita una licencia?",
+      "licenceNo": "No necesita licencia",
+      "licenceYes": "Requiere licencia",
+      "reason": "Por qué no necesita licencia",
+      "reasonOptional": "Nota (opcional)",
+      "pickLicence": "Licencia que cubre esta línea",
+      "noLicences": "Aún no hay ninguna licencia registrada para {regime}. Añada una en Cumplimiento y vuelva.",
+      "balance": "Saldo {amount}",
+      "balanceNone": "Sin límite",
+      "validTo": "válida hasta {date}",
+      "why": {
+        "expired": "Caducada",
+        "not_valid": "Aún no es válida",
+        "exhausted": "Sin saldo",
+        "country": "No cubre {country}",
+        "regime": "Otra lista de control",
+        "end_users": "No nombra a ningún usuario final de este pedido",
+        "items": "No nombra este artículo"
+      },
+      "catchAllIntro": "Este producto no está en la lista de control. Responda las preguntas catch-all para el comprador en {country}.",
+      "countryUnknown": "el país del comprador",
+      "questions": {
+        "military_end_use": "¿Es para un uso final militar?",
+        "wmd_concern": "¿Hay preocupación por armas de destrucción masiva?",
+        "sanctioned_end_user": "¿El usuario final está sancionado?"
+      },
+      "overrideReason": "Por qué puede continuar",
+      "needsApprover": "Un «sí» necesita a alguien que pueda aprobar decisiones. Pida a un aprobador que responda por esta línea.",
+      "overrideNote": "Un «sí» se registra como excepción de un aprobador.",
+      "save": "Guardar decisión",
+      "saved": "Decisión guardada para la línea {n}"
+    }
+  },
   "poDraft": {
     "button": "Redactar con IA",
     "suggested": "Sugerido por IA: número y fecha del pedido del comprador. Revíselos y adjúntelos."

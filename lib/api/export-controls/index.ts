@@ -11,10 +11,13 @@ import { useInfiniteOp, useOp, useOpMutation } from "@/lib/api/core/hooks";
 import type { QueryOf } from "@/lib/api/core/typed";
 import { mockRegimesFor, registerExportControlMocks } from "./mock";
 import type { ExportRegime } from "./logic";
+import { registerDecisionMocks } from "./decisions-mock";
 
 registerExportControlMocks();
+registerDecisionMocks();
 
 export * from "./logic";
+export * from "./decisions";
 export { resetExportControlsMock } from "./mock";
 
 const PRODUCTS = ["products"] as const;

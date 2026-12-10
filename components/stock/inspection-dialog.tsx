@@ -75,7 +75,7 @@ export function InspectionDialog({ lotIds, onClose }: { lotIds?: string[]; onClo
       <div className="grid gap-4 px-5 py-4 sm:grid-cols-2">
         <TextInput label={t("inspect.agency")} required value={agency} onChange={setAgency} placeholder={t("inspect.agencyPlaceholder")} error={submitted ? errs.agency : undefined} />
         <DateInput label={t("inspect.date")} required value={on} onChange={(v) => setOn(v ?? today)} error={errs.inspected_on} />
-        <MultiSelect label={t("inspect.lots")} value={lots.query.isLoading ? [] : selected} disabled={lots.query.isLoading} onChange={setSelected} options={lots.items.filter((l) => Number(l.quantity_on_hand) > 0).map((l) => ({ value: l.id, label: `${l.lot_no} · ${l.sku}` }))} error={submitted ? errs.lots : undefined} className="sm:col-span-2" />
+        <MultiSelect label={t("inspect.lots")} value={lots.query.isLoading ? [] : selected} disabled={lots.query.isLoading} onChange={setSelected} options={lots.items.filter((l) => Number(l.on_hand_qty) > 0).map((l) => ({ value: l.id, label: `${l.ref} · ${l.product_sku}` }))} error={submitted ? errs.lots : undefined} className="sm:col-span-2" />
         <div className="flex flex-col gap-1.5 sm:col-span-2">
           <span className="text-[13px] font-medium text-ink-2">{t("inspect.result")}</span>
           <Segmented label={t("inspect.result")} value={result} onChange={setResult} items={(["passed", "failed", "conditional"] as const).map((r) => ({ key: r, label: lt(`inspection.${r}`) }))} />
@@ -83,7 +83,7 @@ export function InspectionDialog({ lotIds, onClose }: { lotIds?: string[]; onClo
         </div>
         {blocked.length > 0 && (
           <p role="alert" className="col-span-full m-0 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[13px] text-block-ink">
-            {blocked.map((b) => `${b.l.lot_no}: ${issueText(b.issue!)}`).join(" · ")}
+            {blocked.map((b) => `${b.l.ref}: ${issueText(b.issue!)}`).join(" · ")}
           </p>
         )}
         <div className="sm:col-span-2">
