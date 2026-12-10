@@ -4,13 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { resetMockGates } from "@/lib/api/me/mock";
+import { setApiMode } from "@/lib/api/core/config";
 import { mockError } from "@/lib/api/core/mock";
 import { DOCUMENTS_MOCK_IDS as ids, documentsApi, resetDocumentsMock, type ConsistencyRead } from "@/lib/api/documents";
 import { ConsistencyScreen } from "../consistency-screen";
 
-const notFound = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({
-  notFound,
   usePathname: () => "/shipments/x/consistency",
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
@@ -180,8 +179,43 @@ describe("DOC-09 by shipment reference (#328)", () => {
   it("shows not-found for a reference that matches no shipment", async () => {
     const spy = vi.spyOn(documentsApi, "consistency");
     renderScreen("EXP-9999");
-    await waitFor(() => expect(notFound).toHaveBeenCalled());
+    expect((await screen.findAllByText("This shipment doesn't exist or was removed")).length).toBeGreaterThan(0);
     expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+describe("DOC-09 by reference over http (#328)", () => {
+  const UUID = "3f2b8c1e-5d4a-4b7e-9a10-6c2d8e4f1a77";
+  afterEach(() => setApiMode(null));
+
+  it("looks the reference up first and never sends it as the API path id", async () => {
+    setApiMode("http");
+    const paths: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init: RequestInit) => {
+        const u = new URL(url);
+        paths.push(`${init.method ?? "GET"} ${u.pathname}${u.search}`);
+        const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { "Content-Type": "application/json" } });
+        if (u.pathname.endsWith("/lookup")) return json({ matches: [{ subject_type: "shipment", subject_id: UUID }] });
+        if (u.pathname === `/api/v1/shipments/${UUID}/consistency`) return json({ ...VIEW, shipment_id: UUID });
+        if (u.pathname.includes("EXP-0409")) return json({ detail: "not a uuid" }, 422);
+        return json({ items: [], next_cursor: null });
+      }),
+    );
+    renderScreen("EXP-0409");
+    expect(await screen.findByRole("table", { name: "Fields across the shipment's documents" })).toBeInTheDocument();
+    expect(paths[0]).toMatch(/^GET \/api\/v1\/lookup\?ref=EXP-0409$/);
+    const consistency = paths.findIndex((p) => p.endsWith(`/shipments/${UUID}/consistency`));
+    expect(consistency).toBeGreaterThan(0);
+    expect(paths.filter((p) => p.includes("/shipments/EXP-0409"))).toEqual([]);
+  });
+});
+
+describe("DOC-09 every documents demo reference opens (#328)", () => {
+  it.each(["EXP-0409", "EXP-0415", "EXP-0430", "IMP-0107"])("%s resolves to a view", async (ref) => {
+    renderScreen(ref);
+    expect(await screen.findByRole("table", { name: "Fields across the shipment's documents" })).toBeInTheDocument();
   });
 });
 

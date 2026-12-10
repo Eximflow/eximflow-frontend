@@ -70,6 +70,7 @@ import type {
   ViewPreference,
 } from "../types";
 import { DOCUMENT_TYPES, PORTS, defaultEquipment, partyName, requirementsForRecord, SHIPMENT_PARTY_CHOICES } from "./fixtures";
+import { shipmentSpec } from "@/lib/api/documents/mock/world";
 import { newId, partyId } from "./ids";
 import {
   actorCan,
@@ -595,7 +596,8 @@ export const mockShipmentsApi: ShipmentsApi = {
     return ok({ items: page.items, next_cursor: page.next_cursor, group_by: by, groups: by === "none" ? null : groupsOf(rows, by, !!query.show_empty) });
   },
   get: (id) => ok(detailOf(recordOf(id))),
-  resolveRef: (ref) => ok(recordByRef(ref)?.row.id ?? null),
+  // The documents demo has shipments the shipments demo lacks (EXP-0430, IMP-0107): resolve those to their documents id.
+  resolveRef: (ref) => ok(recordByRef(ref)?.row.id ?? shipmentSpec(ref.toUpperCase())?.id ?? null),
   summary: (id) => ok(summaryOf(recordOf(id))),
   create: (body) => {
     requirePermission("trade:write");

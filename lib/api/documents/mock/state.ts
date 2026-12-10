@@ -8,6 +8,7 @@
 import { etagFor, versionOf } from "@/lib/api/core/etag";
 import { mockError, mockNotFound } from "@/lib/api/core/mock";
 import { shipmentsDb } from "@/lib/api/shipments/mock/state";
+import { isShipmentId } from "@/lib/api/shipments/shipment-key";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { currentDemo } from "@/lib/auth/demo";
 import { mockAiFeatures } from "@/lib/api/me/mock";
@@ -1363,15 +1364,13 @@ export function aiCheckShipment(shipmentId: string): CheckWorkflow {
   return structuredClone({ shipment_id: run.shipment_id, check_run: run, ai_reviews: reviews, corrections, ai_run_ids: [aiRun], cost_usd: (0.004 * Math.max(1, reviews.length)).toFixed(4) });
 }
 
-const UUID_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 /** The shipment for a path id: an id, never a reference (the backend answers 422 for anything that isn't a UUID). The shipments demo's ids resolve through their reference. */
 function shipmentByPathId(id: string): ShipmentSpec | undefined {
   const own = SHIPMENTS.find((s) => s.id === id);
   if (own) return own;
   const ref = shipmentsDb().shipments.get(id)?.row.ref;
   if (ref) return shipmentSpec(ref);
-  if (!UUID_SHAPE.test(id)) throw mockError(422, "The shipment id must be a UUID.", { field: "shipment_id" }, "Invalid request");
+  if (!isShipmentId(id)) throw mockError(422, "The shipment id must be a UUID.", { field: "shipment_id" }, "Invalid request");
   return undefined;
 }
 

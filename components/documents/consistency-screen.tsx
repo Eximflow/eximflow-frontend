@@ -5,17 +5,18 @@
 // list, BL, certificates and the export declaration. Mismatches first. Click a cell to open the document; select
 // a row for its findings with accept / dismiss / request correction. Run the check by hand, or with AI.
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { formatDate, formatRelative } from "@/lib/format";
 import { useAiFeature } from "@/lib/api/me";
+import { isApiError } from "@/lib/api/core/errors";
 import { useShipmentKey } from "@/lib/api/shipments";
+import { useShipT } from "@/components/shipments/i18n";
 import { usePermission } from "@/lib/permissions";
 import { FocusBar } from "@/components/shell/focus-shell";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { ErrorPanel, StatusText, usePhone } from "@/components/patterns";
-import { Button, Segmented } from "@/components/ui";
+import { Button, EmptyState, Segmented } from "@/components/ui";
 import { IconCheckCircle, IconRefresh, IconSpark } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import { useAiCheckShipment, useConsistency, useDiscrepancies, useRecordBrief, useRunShipmentCheck, type ConsistencyCell, type ConsistencyColumn, type ConsistencyRead, type ConsistencyRow } from "@/lib/api/documents";
@@ -48,9 +49,9 @@ export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
   const key = useShipmentKey(shipmentId);
   const matrix = useConsistency(key.id);
   const id = matrix.data?.shipment_id ?? key.id;
-  const brief = useRecordBrief("shipment", matrix.data?.shipment_id ?? null);
-  if (key.notFound) notFound();
+  const brief = useRecordBrief("shipment", matrix.data?.shipment_id ?? key.id);
   useBreadcrumb(brief.data ? t("consistency.crumb", { ref: brief.data.ref }) : null);
+  if (key.notFound || (matrix.error && isApiError(matrix.error, "not_found"))) return <ShipmentNotFound />;
 
   return (
     <div data-screen="DOC-09" className="flex min-h-dvh flex-col">
@@ -71,6 +72,19 @@ export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
       ) : (
         <Matrix shipmentId={id} m={matrix.data} />
       )}
+    </div>
+  );
+}
+
+/** The same in-page not-found the shipment record route shows. */
+function ShipmentNotFound() {
+  const t = useShipT();
+  return (
+    <div className="px-4 py-10 md:px-6">
+      <EmptyState drawing="ship" title={t("record.notFound.title")} action={<Link href="/shipments" className="press inline-flex h-9 items-center rounded-control bg-ink px-4 text-[13px] font-medium text-on-ink hover:bg-ink-2 hover:text-on-ink touch:h-11">{t("record.notFound.action")}</Link>}>
+        {t("record.notFound.body")}
+      </EmptyState>
+      <h1 className="sr-only">{t("record.notFound.title")}</h1>
     </div>
   );
 }
