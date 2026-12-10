@@ -179,7 +179,7 @@ test.describe("AC3 · a received BL draft", () => {
     await expect(dialog.getByText("Guessed from the file name. Change it if it's wrong.")).toBeVisible();
     await dialog.getByLabel("Document number").fill("BL-DRAFT-E2E-0406");
     await dialog.getByRole("button", { name: "Upload document" }).click();
-    await expectToast(page, /^Uploaded Bill of lading \(draft\)/i);
+    await expectToast(page, /^Uploaded Bill of Lading — draft/i);
     await expect(dialog).toBeHidden();
 
     // Stored on the shipment, as a received document waiting for review.
@@ -216,7 +216,7 @@ test.describe("AC3 · a received BL draft", () => {
     }
 
     await page.getByRole("button", { name: "Approve" }).filter({ visible: true }).first().click();
-    await expectToast(page, /^Approved Bill of lading \(draft\)/i);
+    await expectToast(page, /^Approved Bill of Lading — draft/i);
     const approved = await owner.get("/documents/{document_id}", { path: { document_id: doc.id } });
     expect(approved.status).toBe("approved");
   });
