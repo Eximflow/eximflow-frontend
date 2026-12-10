@@ -342,7 +342,7 @@ test("AC3 · a credit note reduces the balance and the buyer's ageing goes to ze
   expect(owed === null || owed === "0.0000").toBe(true);
   await page.goto("/payments/ageing");
   await expect(page.getByRole("heading", { level: 1, name: "Receivables ageing" })).toBeAttached();
-  await page.waitForLoadState("networkidle");
+  await expect(page.getByText(/Not due yet/).first()).toBeAttached();
   await expect(page.getByText(buyerName)).toHaveCount(0);
 
   // The shipment's money track follows: every invoice is paid.
