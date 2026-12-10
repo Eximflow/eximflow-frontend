@@ -1,0 +1,60 @@
+{
+  "title": "Realised gain/loss",
+  "intro": "Exchange gain or loss on money received in foreign currency, valued in {currency}. Gains are positive, losses negative.",
+  "tabs": {
+    "label": "Exchange rates views",
+    "rates": "Rates",
+    "realised": "Realised gain/loss"
+  },
+  "filters": {
+    "from": "From",
+    "to": "To",
+    "groupBy": "Group by",
+    "groups": {
+      "month": "Month",
+      "customer": "Customer",
+      "shipment": "Shipment",
+      "invoice": "Invoice",
+      "payment": "Payment"
+    }
+  },
+  "totals": {
+    "label": "Totals for the period",
+    "net": "Net gain or loss",
+    "gains": "Gains",
+    "losses": "Losses",
+    "count": "Receipts valued",
+    "countValue": "{count, plural, one {# receipt} other {# receipts}}"
+  },
+  "table": {
+    "label": "Realised gain or loss by group",
+    "group": "Group",
+    "count": "Receipts",
+    "gains": "Gains",
+    "losses": "Losses",
+    "net": "Net"
+  },
+  "empty": "No foreign-currency receipts in this period",
+  "missing": {
+    "title": "{count, plural, one {# receipt can't} other {# receipts can't}} be valued yet",
+    "line": "Rate missing for {currency} on {date}",
+    "add": "Add rate"
+  },
+  "card": {
+    "title": "Realised gain/loss this month",
+    "empty": "No foreign-currency receipts this month",
+    "open": "See the breakdown",
+    "net": "Net",
+    "gains": "Gains",
+    "losses": "Losses",
+    "missing": "{count, plural, one {# receipt can't} other {# receipts can't}} be valued yet"
+  },
+  "summary": {
+    "invoice": "Realised gain/loss on this invoice",
+    "payment": "Realised gain/loss on this payment",
+    "missing": "Rate missing for {currency} on {date}",
+    "addRate": "Add rate",
+    "error": "Couldn't load the realised gain/loss.",
+    "retry": "Retry"
+  }
+}

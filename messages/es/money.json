@@ -682,82 +682,26 @@
     "maxAmountHint": "Déjalo vacío para no poner límite.",
     "save": "Guardar configuración"
   },
-  "taxTreatment": {
-    "title": "Tratamiento fiscal",
-    "label": "Tratamiento fiscal",
-    "choose": "Elija un tratamiento fiscal",
-    "loading": "Cargando tratamientos fiscales",
-    "loadError": "No se pudieron cargar los tratamientos fiscales.",
-    "retry": "Reintentar",
-    "noPack": "Su paquete de país aún no indica tratamientos fiscales.",
-    "locked": "El tratamiento fiscal queda fijado al emitir la factura.",
-    "readOnly": "Su rol puede ver el tratamiento fiscal pero no cambiarlo.",
-    "effect": {
-      "zero_rated": "Tipo cero",
-      "exempt": "Exento",
-      "reverse_charge": "Inversión del sujeto pasivo",
-      "taxed": "Gravado"
-    },
-    "whyNot": {
-      "destination": "No se aplica a este destino",
-      "buyer_registration": "El comprador no tiene número de registro fiscal"
-    },
-    "toVerify": "Norma por verificar",
-    "toVerifyHint": "Esta norma aún no se ha comprobado con la fuente oficial.",
-    "legend": "Se imprime en la factura:",
-    "needs": "Requiere: {items}",
-    "proof": "Prueba: {proof}",
-    "buyerId": "{id} del comprador",
-    "eInvoice": {
-      "label": "Referencia de factura electrónica",
-      "none": "Aún no hay ninguna registrada.",
-      "add": "Añadir referencia de factura electrónica",
-      "change": "Cambiar referencia",
-      "title": "Referencia de factura electrónica",
-      "description": "Copie la referencia exactamente como la emitió el portal o su proveedor.",
-      "scheme": "Esquema",
-      "reference": "Referencia",
-      "qr": "Contenido del QR",
-      "save": "Guardar referencia",
-      "cancel": "Cancelar",
-      "saved": "Referencia de factura electrónica guardada."
-    },
-    "problems": {
-      "title": "Aún no se puede emitir:",
-      "treatment_missing": "Elija un tratamiento fiscal",
-      "registration_missing": "Falta el registro {registration}",
-      "registration_expired": "El registro {registration} venció el {date}",
-      "buyer_id_missing": "Falta el número {id} del comprador",
-      "buyer_id_invalid": "El número {id} del comprador, {value}, no es válido",
-      "e_invoice_reference_missing": "Falta la referencia {scheme}",
-      "fixTreatment": "Elegir tratamiento",
-      "fixRegistration": "Actualizar registros",
-      "fixBuyer": "Actualizar los identificadores del comprador",
-      "fixEInvoice": "Añadir referencia de factura electrónica"
-    },
-    "doc": {
-      "CI": "Factura comercial",
-      "CUSTOMS_DEC": "Declaración de aduana",
-      "BL": "Conocimiento de embarque",
-      "SWB": "Guía marítima",
-      "AWB": "Guía aérea",
-      "CMR": "Carta de porte por carretera",
-      "COO": "Certificado de origen",
-      "COO_PREF": "Certificado de origen preferencial",
-      "FREIGHT_INV": "Factura de flete",
-      "PAYMENT_ADVICE": "Aviso de pago"
-    },
-    "period": {
-      "year": "{count, plural, one {# año} other {# años}}",
-      "month": "{count, plural, one {# mes} other {# meses}}",
-      "week": "{count, plural, one {# semana} other {# semanas}}",
-      "day": "{count, plural, one {# día} other {# días}}",
-      "workingDay": "{count, plural, one {# día hábil} other {# días hábiles}}"
-    },
-    "within": "en un plazo de {period}",
-    "endOfMonth": "trasladado al final de ese mes",
-    "dayOfMonth": "trasladado al día {day} de ese mes",
-    "anyOf": "uno de {sets}"
+  "scrip": {
+    "noProgrammes": "Ningún programa de tu paquete de país paga en scrips.",
+    "claims": "Reclamaciones acreditadas",
+    "noClaims": "No hay reclamaciones acreditadas sin scrip para este programa.",
+    "creditedTotal": "Acreditado: {amount}",
+    "expiryHint": "Se completa desde el paquete de país",
+    "movements": "Historial",
+    "movementsTitle": "{number}: usos y transferencias",
+    "noMovements": "Aún no se ha usado ni transferido nada.",
+    "reverse": "Revertir",
+    "reverseTitle": "Revertir este movimiento",
+    "reason": "Motivo",
+    "reasonHint": "Se guarda en el historial del scrip.",
+    "reversed": "Revertido",
+    "reversedBecause": "Revertido: {reason}",
+    "reversedToast": "Movimiento revertido",
+    "discountHint": "descuento {amount}",
+    "discountLine": "Transferido · descuento {amount}",
+    "transferredDiscount": "Scrip transferido · descuento {amount}",
+    "credited": "Acreditado por reclamaciones"
   },
   "supplierBills": {
     "segmentLabel": "Tipo de factura",
@@ -852,5 +796,82 @@
       "approvedNote": "Nota de aprobación",
       "statusReason": "Motivo"
     }
+  },
+  "taxTreatment": {
+    "title": "Tratamiento fiscal",
+    "label": "Tratamiento fiscal",
+    "choose": "Elija un tratamiento fiscal",
+    "loading": "Cargando tratamientos fiscales",
+    "loadError": "No se pudieron cargar los tratamientos fiscales.",
+    "retry": "Reintentar",
+    "noPack": "Su paquete de país aún no indica tratamientos fiscales.",
+    "locked": "El tratamiento fiscal queda fijado al emitir la factura.",
+    "readOnly": "Su rol puede ver el tratamiento fiscal pero no cambiarlo.",
+    "effect": {
+      "zero_rated": "Tipo cero",
+      "exempt": "Exento",
+      "reverse_charge": "Inversión del sujeto pasivo",
+      "taxed": "Gravado"
+    },
+    "whyNot": {
+      "destination": "No se aplica a este destino",
+      "buyer_registration": "El comprador no tiene número de registro fiscal"
+    },
+    "toVerify": "Norma por verificar",
+    "toVerifyHint": "Esta norma aún no se ha comprobado con la fuente oficial.",
+    "legend": "Se imprime en la factura:",
+    "needs": "Requiere: {items}",
+    "proof": "Prueba: {proof}",
+    "buyerId": "{id} del comprador",
+    "eInvoice": {
+      "label": "Referencia de factura electrónica",
+      "none": "Aún no hay ninguna registrada.",
+      "add": "Añadir referencia de factura electrónica",
+      "change": "Cambiar referencia",
+      "title": "Referencia de factura electrónica",
+      "description": "Copie la referencia exactamente como la emitió el portal o su proveedor.",
+      "scheme": "Esquema",
+      "reference": "Referencia",
+      "qr": "Contenido del QR",
+      "save": "Guardar referencia",
+      "cancel": "Cancelar",
+      "saved": "Referencia de factura electrónica guardada."
+    },
+    "problems": {
+      "title": "Aún no se puede emitir:",
+      "treatment_missing": "Elija un tratamiento fiscal",
+      "registration_missing": "Falta el registro {registration}",
+      "registration_expired": "El registro {registration} venció el {date}",
+      "buyer_id_missing": "Falta el número {id} del comprador",
+      "buyer_id_invalid": "El número {id} del comprador, {value}, no es válido",
+      "e_invoice_reference_missing": "Falta la referencia {scheme}",
+      "fixTreatment": "Elegir tratamiento",
+      "fixRegistration": "Actualizar registros",
+      "fixBuyer": "Actualizar los identificadores del comprador",
+      "fixEInvoice": "Añadir referencia de factura electrónica"
+    },
+    "doc": {
+      "CI": "Factura comercial",
+      "CUSTOMS_DEC": "Declaración de aduana",
+      "BL": "Conocimiento de embarque",
+      "SWB": "Guía marítima",
+      "AWB": "Guía aérea",
+      "CMR": "Carta de porte por carretera",
+      "COO": "Certificado de origen",
+      "COO_PREF": "Certificado de origen preferencial",
+      "FREIGHT_INV": "Factura de flete",
+      "PAYMENT_ADVICE": "Aviso de pago"
+    },
+    "period": {
+      "year": "{count, plural, one {# año} other {# años}}",
+      "month": "{count, plural, one {# mes} other {# meses}}",
+      "week": "{count, plural, one {# semana} other {# semanas}}",
+      "day": "{count, plural, one {# día} other {# días}}",
+      "workingDay": "{count, plural, one {# día hábil} other {# días hábiles}}"
+    },
+    "within": "en un plazo de {period}",
+    "endOfMonth": "trasladado al final de ese mes",
+    "dayOfMonth": "trasladado al día {day} de ese mes",
+    "anyOf": "uno de {sets}"
   }
 }

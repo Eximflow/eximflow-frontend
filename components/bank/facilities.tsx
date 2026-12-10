@@ -2,7 +2,7 @@
 
 // BNK-05 Bank facilities: packing credit, PCFC, bill discounting, negotiation and overdraft limits per bank, what
 // is drawn and available, review dates, drawdowns with due dates; record a drawdown, mark one repaid, archive.
-// MOCK: the /bank-facilities endpoints are not in openapi.json yet (lib/api/bank-submissions/http.ts).
+// Runs on the generated /bank-facilities operations; a saved facility shows the server's `kind_label` (the pack's local name).
 import { useMemo, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "@/lib/api/core/errors";
@@ -18,14 +18,13 @@ import {
   bankSubmissionsApi,
   drawdownDue,
   drawdownRefusal,
-  drawdownStatus,
-  facilityFigures,
   useAddDrawdown,
   useArchiveBankFacility,
   useBankFacilities,
   useRepayDrawdown,
   useUpdateBankFacility,
   type BankFacility,
+  type DrawdownStatus,
   type FacilityDrawdown,
   type FacilityKind,
 } from "@/lib/api/bank-submissions";
@@ -34,7 +33,7 @@ import { formatMoney } from "@/lib/format";
 import { DayCount, PaddedDialog, UsageBar, currencyChoices, errorCode, useAnyPermission, useBaseCurrency, useToday } from "@/components/customs/shared";
 import type { Tone } from "@/lib/api/core/types";
 
-const DD_TONE: Record<ReturnType<typeof drawdownStatus>, Tone> = { outstanding: "info", repaid: "ok", overdue: "block" };
+const DD_TONE: Record<DrawdownStatus, Tone> = { outstanding: "info", repaid: "ok", overdue: "block" };
 
 export function BankFacilitiesScreen() {
   const t = useT("lc");
@@ -49,9 +48,8 @@ export function BankFacilitiesScreen() {
   const byCurrency = useMemo(() => {
     const m = new Map<string, { limit: string; available: string }>();
     for (const f of items.filter((x) => !x.archived_at)) {
-      const fig = facilityFigures(f, f.drawdowns);
       const cur = m.get(f.currency) ?? { limit: "0", available: "0" };
-      m.set(f.currency, { limit: sumDecimals([cur.limit, f.limit_amount]), available: sumDecimals([cur.available, fig.available]) });
+      m.set(f.currency, { limit: sumDecimals([cur.limit, f.limit_amount]), available: sumDecimals([cur.available, f.available_amount]) });
     }
     return [...m.entries()];
   }, [items]);
@@ -126,10 +124,11 @@ export function BankFacilitiesScreen() {
           noun={t("facilities.noun")}
           title={t("facilities.new")}
           fields={fields}
-          initial={{ currency: base, kind: "packing_credit" }}
+          initial={{ currency: base, kind: "pre_shipment" }}
           addAnother={false}
           create={async (v, idempotencyKey) => {
-            const f = await bankSubmissionsApi.createFacility(
+            try {
+              const f = await bankSubmissionsApi.createFacility(
               {
                 bank_id: String(v.bank_id),
                 kind: v.kind as FacilityKind,
@@ -143,9 +142,12 @@ export function BankFacilitiesScreen() {
                 notes: v.notes ? String(v.notes) : null,
               },
               { idempotencyKey },
-            );
-            await client.invalidateQueries({ queryKey: FACILITY_DOMAIN });
-            return { id: f.id, ref: f.name };
+              );
+              await client.invalidateQueries({ queryKey: FACILITY_DOMAIN });
+              return { id: f.id, ref: f.name };
+            } catch (err) {
+              throw onField(err, "party_role_mismatch", "bank_id");
+            }
           }}
         />
       )}
@@ -153,12 +155,17 @@ export function BankFacilitiesScreen() {
   );
 }
 
+/** An API error with a stable code shown on one field: re-thrown as the field's validation issue. */
+function onField(err: unknown, code: string, field: string): unknown {
+  if (!(err instanceof ApiError) || err.code !== code) return err;
+  return new ApiError({ ...err.problem, status: 422, errors: [{ loc: ["body", field], msg: err.message }] });
+}
+
 function FacilityCard({ f, canWrite }: { f: BankFacility; canWrite: boolean }) {
   const t = useT("lc");
   const errorText = useErrorText();
   const toast = useToast();
   const today = useToday();
-  const fig = facilityFigures(f, f.drawdowns);
   const update = useUpdateBankFacility(f.id);
   const archive = useArchiveBankFacility();
   const [drawing, setDrawing] = useState(false);
@@ -174,7 +181,7 @@ function FacilityCard({ f, canWrite }: { f: BankFacility; canWrite: boolean }) {
     <section aria-labelledby={`fac-${f.id}`} className="flex min-w-0 flex-col rounded-card border border-hairline bg-panel shadow-raise">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-hairline px-5 py-4">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="eyebrow text-ink-4">{t(`facilities.kind.${f.kind}`)}</span>
+          <span className="eyebrow text-ink-4">{f.kind_label}</span>
           <h2 id={`fac-${f.id}`} className="m-0 truncate text-[16px] font-semibold text-ink">
             {f.name}
           </h2>
@@ -197,13 +204,13 @@ function FacilityCard({ f, canWrite }: { f: BankFacility; canWrite: boolean }) {
       </header>
       <div className="grid grid-cols-3 gap-4 px-5 pt-4 max-sm:grid-cols-1 max-sm:gap-2">
         <Figure label={t("facilities.limit")} value={<MoneyText value={m(f.limit_amount)} />} />
-        <Figure label={t("facilities.drawn")} value={<MoneyText value={m(fig.drawn)} />} />
-        <Figure label={t("facilities.available")} value={<MoneyText value={m(fig.available)} />} />
+        <Figure label={t("facilities.drawn")} value={<MoneyText value={m(f.drawn_amount)} />} />
+        <Figure label={t("facilities.available")} value={<MoneyText value={m(f.available_amount)} />} />
       </div>
       <div className="flex flex-col gap-1.5 px-5 pb-4 pt-3">
-        <UsageBar pct={Number(fig.utilisedPct)} label={t("facilities.utilised", { pct: fig.utilisedPct })} />
+        <UsageBar pct={Number(f.utilised_pct)} label={t("facilities.utilised", { pct: f.utilised_pct })} />
         <div className="flex flex-wrap justify-between gap-2 text-[12px] text-ink-4">
-          <span>{t("facilities.utilised", { pct: fig.utilisedPct })}</span>
+          <span>{t("facilities.utilised", { pct: f.utilised_pct })}</span>
           {f.review_on && (
             <span className="flex items-center gap-1.5">
               {t("facilities.review", { date: "" })}
@@ -220,7 +227,7 @@ function FacilityCard({ f, canWrite }: { f: BankFacility; canWrite: boolean }) {
         ) : (
           <ul className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
             {f.drawdowns.map((d) => {
-              const st = drawdownStatus(d, today);
+              const st = d.status;
               const due = drawdownDue(d, today);
               return (
                 <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-2.5">
@@ -287,7 +294,7 @@ function FacilityCard({ f, canWrite }: { f: BankFacility; canWrite: boolean }) {
             setArchiving(false);
           } catch (err) {
             setArchiving(false);
-            if (err instanceof ApiError && (err.kind === "has_dependents" || errorCode(err) === "has_dependents")) setBlocked(err);
+            if (err instanceof ApiError && (err.kind === "has_dependents" || errorCode(err) === "has_dependents" || errorCode(err) === "facility_has_outstanding")) setBlocked(err);
             else toast(errorText(err), { tone: "block" });
           }
         }}
@@ -317,23 +324,37 @@ function DrawdownDialog({ f, onClose }: { f: BankFacility; onClose: () => void }
   const errorText = useErrorText();
   const toast = useToast();
   const today = useToday();
+  const canExcess = useAnyPermission("finance:write");
   const add = useAddDrawdown(f.id);
   const [amount, setAmount] = useState({ amount: "", currency: f.currency });
   const [drawn, setDrawn] = useState<string | null>(today);
   const [due, setDue] = useState<string | null>(f.tenor_days ? new Date(Date.parse(today) + f.tenor_days * 86_400_000).toISOString().slice(0, 10) : null);
   const [ref, setRef] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [amountError, setAmountError] = useState<string | null>(null);
+  // The bank allowed more than the limit: the person confirmed it, and the server said so (or the screen saw it first).
+  const [excess, setExcess] = useState(false);
+  const [serverLimit, setServerLimit] = useState(false);
   const refusal = drawn ? drawdownRefusal(f, f.drawdowns, { amount: amount.amount, drawn_on: drawn, due_on: due }) : null;
+  const overLimit = refusal === "limit_exceeded" || serverLimit;
+  const blocking = refusal && refusal !== "limit_exceeded" ? refusal : drawn && due && due < drawn ? ("due_before_drawn" as const) : null;
   const save = async () => {
     setError(null);
+    setAmountError(null);
     if (!drawn) return setError(t("bank.record.dateRequired"));
-    if (refusal) return setError(t(`facilities.issues.${refusal as "limit_exceeded"}`));
+    if (blocking) return setError(t(`facilities.issues.${blocking}`));
+    if (overLimit && !excess) return setError(t("facilities.issues.limit_exceeded"));
     try {
-      await add.mutateAsync({ amount: amount.amount, drawn_on: drawn, due_on: due, reference: ref || null });
+      await add.mutateAsync({ amount: amount.amount, currency: amount.currency, drawn_on: drawn, due_on: due, reference: ref || null, allow_excess: overLimit && excess });
       toast(t("facilities.drawn_toast"), { tone: "ok" });
       onClose();
     } catch (err) {
-      setError(errorText(err));
+      const code = errorCode(err);
+      if (code === "facility_limit_exceeded") {
+        setServerLimit(true);
+        setExcess(false);
+      } else if (code === "drawdown_currency_mismatch") setAmountError(t("facilities.issues.currency_mismatch", { currency: f.currency }));
+      else setError(errorText(err));
     }
   };
   return (
@@ -342,7 +363,7 @@ function DrawdownDialog({ f, onClose }: { f: BankFacility; onClose: () => void }
       onClose={onClose}
       size="sm"
       title={t("facilities.draw")}
-      description={`${f.name} · ${t("facilities.available")} ${formatMoney({ amount: facilityFigures(f, f.drawdowns).available, currency: f.currency }, { display: "code" })}`}
+      description={`${f.name} · ${t("facilities.available")} ${formatMoney({ amount: f.available_amount, currency: f.currency }, { display: "code" })}`}
       dismissible={!add.isPending}
       footer={
         <>
@@ -356,13 +377,40 @@ function DrawdownDialog({ f, onClose }: { f: BankFacility; onClose: () => void }
       }
     >
       <div className="flex flex-col gap-4">
-        <MoneyInput label={t("bank.create.amount")} value={amount} onChange={setAmount} currencyLocked required />
+        <MoneyInput
+          label={t("bank.create.amount")}
+          value={amount}
+          onChange={(v) => {
+            setAmount(v);
+            setAmountError(null);
+            setServerLimit(false);
+            setExcess(false);
+          }}
+          currencyLocked
+          required
+          error={amountError ?? undefined}
+        />
         <div className="grid gap-4 md:grid-cols-2">
           <DateInput label={t("facilities.drawnOn")} value={drawn} onChange={setDrawn} required max={today} />
           <DateInput label={t("facilities.dueOn")} value={due} onChange={setDue} optional />
         </div>
         <TextInput label={t("facilities.reference")} value={ref} onChange={setRef} optional hint={t("facilities.referenceHint")} />
-        {amount.amount && refusal && refusal !== "amount_positive" && <Callout tone="block">{t(`facilities.issues.${refusal as "limit_exceeded"}`)}</Callout>}
+        {blocking && blocking !== "amount_positive" && amount.amount && <Callout tone="block">{t(`facilities.issues.${blocking}`)}</Callout>}
+        {overLimit && !excess && (
+          <Callout tone="block">
+            <div className="flex flex-col items-start gap-2">
+              <span>
+                {t("facilities.issues.limit_exceeded")} {t("facilities.excess.body", { available: formatMoney({ amount: f.available_amount, currency: f.currency }, { display: "code" }) })}
+              </span>
+              {canExcess && (
+                <Button size="sm" variant="secondary" onClick={() => setExcess(true)}>
+                  {t("facilities.excess.record")}
+                </Button>
+              )}
+            </div>
+          </Callout>
+        )}
+        {overLimit && excess && <Callout tone="warn">{t("facilities.excess.noted")}</Callout>}
         {error && <Callout tone="block">{error}</Callout>}
       </div>
     </PaddedDialog>
