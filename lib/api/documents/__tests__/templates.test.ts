@@ -12,6 +12,8 @@ import {
   TemplateError,
   templateCandidates,
   validateLetterhead,
+  templateErrorLine,
+  type TemplateCheck,
   validateTemplate,
   variantFor,
 } from "../logic/templates";
@@ -56,6 +58,28 @@ describe("validateTemplate", () => {
     expect(res.ok).toBe(false);
     expect(res.error).toMatchObject({ code: "template_disagrees", fields: ["doc.date", "totals.amount", "terms.currency"] });
     expect(validateTemplate("CI", "{{ doc.number }}{{ doc.date }}{{ buyer.name }}{{ totals.amount }}{{ terms.currency }}", sample)).toMatchObject({ ok: true });
+  });
+
+  it("accepts the tags the backend sandbox accepts (built-in sources) and leaves the verdict to the preview", () => {
+    const src = '{% extends "_base.html" %}{% import "_macros.html" as m %}\n{% block body %}{{ m.f("a", totals.x) | upper }}{% endblock %}';
+    expect(validateTemplate("CI", src, sample)).toEqual({ ok: true, deferred: true });
+  });
+
+  it("leaves what the small renderer cannot read to the backend preview", () => {
+    for (const src of ["{% if a and b %}x{% endif %}", "{%- if x -%}x{% endif %}", "{{- x -}}", "{% for r in rows %}{{ r }}{% else %}none{% endfor %}", "{% if x == 1 %}y{% endif %}", "{% print x %}"]) {
+      expect(validateTemplate("SI", src, sample), src).toEqual({ ok: true, deferred: true });
+    }
+    expect(validateTemplate("SI", "{% if x %}{{ x }}{% else %}-{% endif %}", sample).deferred).toBeUndefined();
+  });
+
+  it("does not read comments or raw bodies as tags, and keeps line numbers", () => {
+    expect(validateTemplate("SI", "{# {% frobnicate %} #}{% raw %}{% nope %}{{ 1+1 }}{% endraw %}", sample)).toEqual({ ok: true, deferred: true });
+    expect(validateTemplate("SI", "{# a\nb #}\n{% nope %}", sample).error).toMatchObject({ line: 3 });
+  });
+
+  it("still reports a tag the backend refuses, with its line", () => {
+    expect(validateTemplate("SI", "a\n{% extends 'x' %}\n{%- frobnicate x -%}", sample).error).toMatchObject({ code: "template_invalid", kind: "syntax", line: 3 });
+    expect(validateTemplate("SI", "a\n{% if x %}", sample).error).toMatchObject({ kind: "unclosed", line: 2 });
   });
 
   it("broken syntax is template_invalid with the line", () => {
@@ -155,5 +179,15 @@ describe("document language per buyer", () => {
     expect(variantFor(variants, "PL", "p1")).toBeUndefined();
     expect(defaultVariantOptions("PL").show_unit_prices).toBe(false);
     expect(defaultVariantOptions("CI").amount_in_words).toBe(true);
+  });
+});
+
+describe("templateErrorLine", () => {
+  it("a save error wins, then the preview's error line, then the screen's own check", () => {
+    const bad: TemplateCheck = { ok: false, error: { code: "template_invalid", kind: "syntax", line: 7, message: "x", fields: [] } };
+    expect(templateErrorLine(bad, 2, 5)).toBe(2);
+    expect(templateErrorLine({ ok: true, deferred: true }, null, 5)).toBe(5);
+    expect(templateErrorLine(bad, null, null)).toBe(7);
+    expect(templateErrorLine({ ok: true }, null, null)).toBeNull();
   });
 });
