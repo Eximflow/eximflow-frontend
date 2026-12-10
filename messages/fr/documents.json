@@ -1494,5 +1494,116 @@
       "sign_requires_final": "Seul un document finalisé peut être signé.",
       "no_certificate": "Ce signataire n'a pas de certificat de signature."
     }
+  },
+  "origin": {
+    "title": "Certificats d'origine",
+    "add": "Ajouter un certificat d'origine",
+    "empty": "Aucun certificat d'origine pour l'instant.",
+    "emptyHint": "Enregistrez-en un quand l'acheteur ou la banque demande une preuve de l'origine des marchandises.",
+    "kind": {
+      "non_preferential": "Non préférentiel",
+      "preferential": "Préférentiel"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "applied": "Demandé",
+      "issued": "Émis",
+      "rejected": "Rejeté",
+      "cancelled": "Annulé"
+    },
+    "row": {
+      "appliedOn": "Demandé le {date}",
+      "ref": "Réf. {ref}",
+      "number": "N° {number}",
+      "issuedOn": "{date}",
+      "open": "Ouvrir {form}"
+    },
+    "actions": {
+      "view": "Voir",
+      "edit": "Modifier",
+      "markApplied": "Marquer comme demandé",
+      "recordIssued": "Enregistrer l'émission",
+      "reject": "Rejeter",
+      "cancel": "Annuler le certificat"
+    },
+    "drawer": {
+      "titleNew": "Nouveau certificat d'origine",
+      "title": "Certificat d'origine",
+      "descriptionNew": "Indiquez ce qu'il certifie, sur quel formulaire il figure et quelles lignes il couvre.",
+      "descriptionLocked": "Ce certificat est émis. Il ne peut pas être modifié.",
+      "descriptionReadOnly": "Ce certificat ne peut plus être modifié.",
+      "close": "Fermer",
+      "save": "Enregistrer le certificat",
+      "create": "Créer le certificat",
+      "saved": "Certificat enregistré",
+      "created": "Certificat créé",
+      "transitioned": "Certificat passé à {status}"
+    },
+    "fields": {
+      "kind": "Ce qu'il certifie",
+      "form": "Formulaire",
+      "formPlaceholder": "Choisir un formulaire",
+      "formName": "Nom du formulaire",
+      "formNameHint": "Votre pack pays ne liste aucun formulaire pour cet itinéraire. Saisissez le formulaire tel que l'organisme émetteur le nomme.",
+      "toVerify": "À vérifier",
+      "agreement": "Accord",
+      "agreementHint": "L'accord commercial au titre duquel l'acheteur demande l'allègement des droits.",
+      "issuingBody": "Organisme émetteur",
+      "issuingBodyPlaceholder": "Rechercher des organismes certificateurs",
+      "issuingBodyEmpty": "Aucun organisme certificateur trouvé. Ajoutez-en un dans Tiers avec le rôle Organisme certificateur.",
+      "lines": "Lignes couvertes",
+      "linesEmpty": "Cet envoi n'a pas encore de lignes de cargaison.",
+      "lineOrigin": "Origine",
+      "lineCriterion": "Critère",
+      "lineSelect": "Inclure la ligne {no}",
+      "appliedOn": "Demandé le",
+      "applicationRef": "Référence de la demande",
+      "certificateNo": "Numéro du certificat",
+      "issuedOn": "Émis le",
+      "file": "Certificat émis (fichier)",
+      "fileHint": "PDF ou image du certificat tamponné.",
+      "reason": "Motif"
+    },
+    "detail": {
+      "number": "Numéro",
+      "issuedOn": "Émis le",
+      "appliedOn": "Demandé le",
+      "reference": "Référence de la demande",
+      "reason": "Motif",
+      "file": "Certificat émis",
+      "openFile": "Ouvrir le fichier du certificat",
+      "noFile": "Aucun fichier téléversé"
+    },
+    "transition": {
+      "applied": "Marquer comme demandé",
+      "issued": "Enregistrer l'émission",
+      "rejected": "Rejeter",
+      "cancelled": "Annuler le certificat",
+      "confirm": "Confirmer",
+      "back": "Retour"
+    },
+    "problems": {
+      "form": "Choisissez ou saisissez le formulaire.",
+      "lines": "Incluez au moins une ligne.",
+      "agreement": "Un certificat préférentiel nécessite son accord.",
+      "date": "Saisissez une date.",
+      "number": "Saisissez le numéro du certificat.",
+      "reason": "Indiquez le motif."
+    },
+    "errors": {
+      "agreement_required": "Un certificat préférentiel nécessite son accord.",
+      "criterion_on_non_preferential": "Le critère ne s'applique qu'aux certificats préférentiels. Effacez-le ou changez le type.",
+      "certificate_line_foreign": "Une des lignes n'est pas sur cet envoi. Rechargez et choisissez de nouveau les lignes.",
+      "issuing_body_invalid": "Ce tiers ne peut pas émettre de certificats. Choisissez un organisme certificateur.",
+      "form_unknown": "Ce formulaire ne figure pas dans le pack pays. Choisissez-en un dans la liste.",
+      "certificate_transition_invalid": "Cette étape n'est pas disponible depuis le statut actuel du certificat. Rechargez pour voir où il en est.",
+      "certificate_issued_locked": "Un certificat émis ne peut pas être modifié.",
+      "certificate_not_draft": "Le formulaire, l'accord, l'organisme émetteur et les lignes ne peuvent changer que tant que le certificat est un brouillon.",
+      "certificate_cancelled": "Un certificat annulé ne peut pas être modifié.",
+      "agreement_on_non_preferential": "L'accord ne s'applique qu'aux certificats préférentiels. Effacez-le ou changez le type.",
+      "origin_country_required": "Chaque ligne doit avoir son pays d'origine.",
+      "issued_before_applied": "La date d'émission ne peut pas précéder la date de la demande.",
+      "exporting_country_required": "L'envoi n'a pas de pays exportateur. Renseignez-le d'abord sur l'envoi."
+    }
   }
 }
