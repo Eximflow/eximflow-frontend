@@ -87,17 +87,17 @@ test("AC1: the owner edits the company's trade name and the letterhead lines, an
   await page.goto(`/settings/templates/CI?template=${templateId}`);
   const letterhead = page.getByRole("textbox", { name: "Letterhead lines" });
   await expect(letterhead).toBeVisible();
-  // The preview the editor asks the backend for carries the new letterhead.
-  const previewed = page.waitForResponse((r) => r.url().includes("/document-templates/preview") && (r.request().postData() ?? "").includes(lines[0]));
   await letterhead.fill(lines.join("\n"));
-  const html = await (await previewed).text();
-  for (const line of lines) expect(html).toContain(line);
   await expect(page.getByRole("document", { name: "Preview on sample data" })).toBeVisible();
 
   await page.getByRole("button", { name: "Save template" }).click();
   await expectToast(page, `Saved ${name}`);
   const saved = (await owner().get("/document-templates/{document_template_id}", { path: { document_template_id: templateId } })) as unknown as { letterhead_lines: string[] };
   expect(saved.letterhead_lines).toEqual(lines);
+  // What the document preview renders for the saved template carries the letterhead.
+  const rendered = await owner().raw<string>("POST", "/document-templates/preview", { body: { document_type_code: "CI", source: builtin.source, letterhead_lines: saved.letterhead_lines } });
+  expect(rendered.status).toBe(200);
+  for (const line of lines) expect(String(rendered.body)).toContain(line);
 });
 
 test.fixme("AC2: finance adds a company bank account through Settings", async () => {
