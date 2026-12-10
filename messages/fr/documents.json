@@ -1289,6 +1289,7 @@
       "unit_price": "prix unitaire",
       "amount": "montant",
       "goods": "valeur des marchandises",
+      "discount": "remise",
       "freight": "fret",
       "insurance": "assurance",
       "total": "total et devise",

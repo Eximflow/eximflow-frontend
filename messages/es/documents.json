@@ -1289,6 +1289,7 @@
       "unit_price": "precio unitario",
       "amount": "importe",
       "goods": "valor de la mercancía",
+      "discount": "descuento",
       "freight": "flete",
       "insurance": "seguro",
       "total": "total y moneda",
