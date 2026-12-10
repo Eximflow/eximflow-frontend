@@ -99,6 +99,40 @@ export function EnquiriesScreen() {
     { id: "ref", header: t("cols.ref"), kind: "ref", value: (r) => r.ref, cell: (r) => <span className="mono text-[12.5px] font-medium text-ink">{r.ref}</span>, card: "title", hideable: false },
     { id: "buyer", header: t("fields.buyer"), kind: "party", value: (r) => r.customer_name, cell: (r) => <BuyerChip id={r.customer_id} name={r.customer_name} size="sm" />, card: "subtitle" },
     { id: "status", header: t("cols.status"), kind: "status", value: (r) => r.status, cell: (r) => <SalesStatus status={r.status} />, card: "badge" },
+    { id: "source", header: t("fields.source"), value: (r) => r.source_channel, cell: (r) => <span className="text-[12.5px] text-ink-3">{tx(`source.${r.source_channel}`)}</span>, card: "hidden" },
+    { id: "received", label: t("cols.received"), type: "date", value: (r) => r.received_at.slice(0, 10), group: t("filters.dates") },
+      { id: "required_by", label: t("fields.requiredBy"), type: "date", value: (r) => r.delivery_to, group: t("filters.dates") },
+      { id: "incoterm", label: t("fields.incoterm"), type: "text", value: (r) => r.incoterm },
+      { id: "destination", label: t("fields.destinationCountry"), type: "text", value: (r) => r.destination_country },
+    ],
+    [t, tx, members.data],
+  );
+  const quick = useMemo<QuickFilter[]>(
+    () => [
+      { id: "new_today", label: t("quick.newToday"), clauses: [{ field: "received", op: "on", values: [today] }] },
+      ...(aiOn ? [{ id: "needs_review", label: t("quick.needsReview"), clauses: [{ field: "ai", op: "in" as const, values: ["review"] }] }] : []),
+      { id: "open", label: t("quick.open"), clauses: [{ field: "status", op: "in", values: ["new", "analysing", "quoted"] }] },
+      { id: "mine", label: t("enquiry.owner.mine"), clauses: [{ field: "owner", op: "in", values: ["me"] }] },
+      { id: "unassigned", label: t("enquiry.owner.unassigned"), clauses: [{ field: "owner", op: "empty", values: [] }] },
+    ],
+    [t, today, aiOn],
+  );
+  const list = useListState<RequirementRow>({ page: "sales-enquiries", fields, quickFilters: quick, defaults: { sort: [{ id: "received", desc: true }] }, sortToQuery: () => ({}) });
+  const sq = serverQuery(list);
+  const isBoard = list.view === "board";
+  const owner = ownerQuery(list);
+  const rows = useEnquiries({ ...sq, status: sq.status as RequirementRow["status"][] | undefined, customer_id: sq.customer_id ?? null, ...(owner ? { owner } : {}), limit: 50 }, { enabled: !isBoard });
+  const board = useEnquiryBoard({ q: sq.q ?? null, customer_id: sq.customer_id ?? null, ...(owner ? { owner } : {}), group_by: "stage", show_empty: true }, { enabled: isBoard });
+  const shown = useMemo(() => list.apply(rows.items.filter((r) => !r.archived_at), { search: (r) => `${r.ref} ${r.customer_name ?? ""} ${r.notes ?? ""}` }), [rows.items, list]);
+
+  const newEnquiry = () => setCreating(true);
+  useShortcut(access.canWrite ? { id: "sales-new-enquiry", keys: "c", group: "lists", label: t("actions.newEnquiry"), run: newEnquiry } : null);
+  usePaletteAction(access.canWrite ? { id: "sales-new-enquiry", label: t("actions.newEnquiry"), keywords: t("palette.newEnquiryKw"), icon: "plus", run: newEnquiry } : null);
+
+  const columns: TableColumn<RequirementRow>[] = [
+    { id: "ref", header: t("cols.ref"), kind: "ref", value: (r) => r.ref, cell: (r) => <span className="mono text-[12.5px] font-medium text-ink">{r.ref}</span>, card: "title", hideable: false },
+    { id: "buyer", header: t("fields.buyer"), kind: "party", value: (r) => r.customer_name, cell: (r) => <BuyerChip id={r.customer_id} name={r.customer_name} size="sm" />, card: "subtitle" },
+    { id: "status", header: t("cols.status"), kind: "status", value: (r) => r.status, cell: (r) => <SalesStatus status={r.status} />, card: "badge" },
     { id: "source", header: t("fields.source"), value: (r) => r.source_channel, cell: (r) => <span className="text-[12.5px] text-ink-3">{tx(`source.${r.source_channel}`)}</span>, card: "meta" },
     {
       id: "owner",
