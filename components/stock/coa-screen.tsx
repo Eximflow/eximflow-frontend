@@ -8,8 +8,9 @@ import { FocusBar } from "@/components/shell/focus-shell";
 import { useMediaQuery } from "@/components/patterns";
 import { formatDate } from "@/lib/format";
 import { useT } from "@/lib/i18n";
-import { coaRows, type CoaResult, type LotDetail } from "@/lib/api/stock";
-import { useLot, useUpdateLot } from "@/lib/api/stock/hooks";
+import { getApiMode } from "@/lib/api/core/config";
+import { coaRows, type CoaResult, type LotCoa, type LotDetail } from "@/lib/api/stock";
+import { useLot, useLotCoa, useUpdateLot } from "@/lib/api/stock/hooks";
 import { useMe } from "@/lib/api/me";
 import { useProductSpecs } from "@/lib/api/products/hooks";
 import { useApiErrorText, useLooseT, usePermSet, useToday } from "@/components/products/shared";
@@ -22,18 +23,21 @@ const VERDICT_TONE = { pass: "ok", fail: "block", missing: "warn", check: "info"
 export function CoaScreen({ id }: { id: string }) {
   const t = useT("purchasing");
   const lot = useLot(id);
+  const coa = useLotCoa(id);
   const l = lot.data;
+  const c = coa.data;
+  const error = lot.error ?? coa.error;
   return (
     <div data-screen="QC-02" className="flex min-h-dvh flex-col bg-canvas">
-      <FocusBar title={l ? t("coaScreen.title", { lot: l.lot_no }) : t("coaScreen.titleLoading")} subtitle={l ? `${l.sku} · ${l.product_name}` : undefined} doneHref={`/stock/lots/${id}`} />
+      <FocusBar title={l ? t("coaScreen.title", { lot: l.ref }) : t("coaScreen.titleLoading")} subtitle={l ? `${l.product_sku} · ${l.product_name}` : undefined} doneHref={`/stock/lots/${id}`} />
       <main className="flex min-w-0 flex-1 flex-col">
-        {lot.error ? <ErrorPanel error={lot.error} onRetry={() => void lot.refetch()} /> : !l ? <div className="p-6"><FormSkeleton /></div> : <CoaBody lot={l} />}
+        {error ? <ErrorPanel error={error} onRetry={() => void (lot.error ? lot.refetch() : coa.refetch())} /> : !l || !c ? <div className="p-6"><FormSkeleton /></div> : <CoaBody lot={l} stored={c} />}
       </main>
     </div>
   );
 }
 
-function CoaBody({ lot: l }: { lot: LotDetail }) {
+function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
   const t = useT("purchasing");
   const lt = useLooseT("purchasing");
   const pt = useT("products");
@@ -44,13 +48,15 @@ function CoaBody({ lot: l }: { lot: LotDetail }) {
   const errorText = useApiErrorText("purchasing");
   const { perms } = usePermSet();
   const me = useMe();
-  const canWrite = perms.has("trade:write");
+  // The backend keeps results on inspections, so with the real API this screen only shows them until QC-02 moves there.
+  const readOnly = getApiMode() === "http";
+  const canWrite = perms.has("trade:write") && !readOnly;
   const specs = useProductSpecs(l.product_id);
   const update = useUpdateLot(l.id);
-  const [results, setResults] = useState<CoaResult[]>(l.results);
+  const [results, setResults] = useState<CoaResult[]>(stored.results);
   const [pane, setPane] = useState<"data" | "preview">("data");
   const coa = useMemo(() => coaRows(specs.data ?? [], results), [specs.data, results]);
-  const dirty = JSON.stringify(results) !== JSON.stringify(l.results);
+  const dirty = JSON.stringify(results) !== JSON.stringify(stored.results);
   const setResult = (spec: ProductSpec, raw: string) => {
     const numeric = !!(spec.min_value || spec.max_value);
     const clean = raw.trim();
@@ -68,7 +74,7 @@ function CoaBody({ lot: l }: { lot: LotDetail }) {
     try {
       // MOCK: the CoA template is the print module's; the lot keeps a reference to the generated document.
       await update.mutateAsync({ body: { results, coa_document_id: `coa_${l.id}_${Date.now().toString(36)}` }, version: l.version });
-      toast(t("coaScreen.generated", { lot: l.lot_no }), { tone: "ok" });
+      toast(t("coaScreen.generated", { lot: l.ref }), { tone: "ok" });
     } catch (err) {
       toast(errorText(err), { tone: "block" });
     }
@@ -79,7 +85,7 @@ function CoaBody({ lot: l }: { lot: LotDetail }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col">
           <h2 className="m-0 text-[15px] font-semibold text-ink">{t("coaScreen.results")}</h2>
-          <p className="m-0 text-[12.5px] text-ink-3">{t("coaScreen.resultsHint")}</p>
+          <p className="m-0 text-[12.5px] text-ink-3">{readOnly ? t("coaScreen.movesToInspections") : t("coaScreen.resultsHint")}</p>
         </div>
         <StatusText tone={coa.verdict === "pass" ? "ok" : coa.verdict === "fail" ? "block" : "warn"}>{lt(`coa.verdict${coa.verdict === "pass" ? "Pass" : coa.verdict === "fail" ? "Fail" : "Incomplete"}`)}</StatusText>
       </div>
@@ -117,7 +123,7 @@ function CoaBody({ lot: l }: { lot: LotDetail }) {
       )}
       {canWrite && (
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line-soft pt-3">
-          {l.coa_document_id && <span className="me-auto text-[12.5px] text-ok-ink">{t("coaScreen.hasCoa")}</span>}
+          {stored.coa_document_id && <span className="me-auto text-[12.5px] text-ok-ink">{t("coaScreen.hasCoa")}</span>}
           <Button variant="secondary" disabled={!dirty} loading={update.isPending && dirty} onClick={() => void save()}>
             {t("coaScreen.save")}
           </Button>
@@ -135,7 +141,7 @@ function CoaBody({ lot: l }: { lot: LotDetail }) {
         <header className="flex items-start justify-between gap-4 border-b border-(--paper-line) pb-4">
           <div>
             <div className="text-[20px] font-semibold tracking-[-0.01em]">{t("coaScreen.paperTitle")}</div>
-            <div className="mono mt-1 text-[12px] text-(--paper-ink-3)">{l.lot_no}</div>
+            <div className="mono mt-1 text-[12px] text-(--paper-ink-3)">{l.ref}</div>
           </div>
           <div className="text-end text-[12px] leading-5 text-(--paper-ink-3)">
             <div className="text-[14px] font-semibold text-(--paper-ink)">{me.data?.tenant.legal_name ?? me.data?.tenant.name ?? ""}</div>
@@ -144,10 +150,10 @@ function CoaBody({ lot: l }: { lot: LotDetail }) {
         </header>
         <dl className="m-0 grid grid-cols-2 gap-3 py-4 text-[12px]">
           {[
-            [t("coaScreen.product"), `${l.product_name} (${l.sku})`],
-            [t("coaScreen.batch"), l.batch_no ?? "—"],
-            [t("coaScreen.mfg"), l.mfg_date ? formatDate(`${l.mfg_date}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "—"],
-            [t("coaScreen.expiry"), l.expiry_date ? formatDate(`${l.expiry_date}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "—"],
+            [t("coaScreen.product"), `${l.product_name} (${l.product_sku})`],
+            [t("coaScreen.batch"), l.batch_number ?? "—"],
+            [t("coaScreen.mfg"), l.manufactured_on ? formatDate(`${l.manufactured_on}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "—"],
+            [t("coaScreen.expiry"), l.expires_on ? formatDate(`${l.expires_on}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "—"],
           ].map(([k, v]) => (
             <div key={k}>
               <dt className="text-[10.5px] uppercase tracking-[0.06em] text-(--paper-ink-3)">{k}</dt>

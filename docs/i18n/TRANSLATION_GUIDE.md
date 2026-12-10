@@ -34,6 +34,10 @@ Contents: [1. Workflow](#1-workflow) · [2. Tone](#2-tone) · [3. Never translat
 
    `source` is `"machine"` for anything written by a model (every locale today, including es/fr/ar) and `"human"` only when a fluent person has translated or reviewed **every** namespace. `reviewed` lists the namespaces a fluent person has checked. `glossary_version` is the version of §8 the translation followed. While `source` is `"machine"`, the language picker and Settings › Profile show "Machine-translated — review in progress" (`shell.language.machineTranslated`, `settings.language.machineTranslated`), translated into the locale like any other string.
 
+### Adding English keys
+
+A ticket that adds keys to an English namespace that German or Italian already covers must add the German (`messages/de/`) and Italian (`messages/it/`) keys in the same PR. The covered namespaces are listed in `COVERED` in `scripts/check-catalogues.mjs` (one list per coverage test in `lib/i18n/__tests__/`). `pnpm check:catalogues` fails first, per namespace, with the missing key names and the test that covers them; a translator subagent may write the text. Namespaces no coverage test covers still only get a count until the locale is complete.
+
 ## 2. Tone
 
 - **Plain and direct.** Short sentences, everyday words, the polite-neutral register a good business app uses in that language (Japanese です/ます, Korean 합니다/해요 as the platform does, German *Sie*, Thai without particles like ครับ/ค่ะ, Indonesian/Malay formal *Anda*).
