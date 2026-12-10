@@ -68,10 +68,6 @@ export const httpPartiesApi: PartiesApi = {
 
   // MOCK: POST /parties/{party_id}/merge not in openapi.json
   merge: (partyId, body, opts = {}) => request(`/parties/${enc(partyId)}/merge`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: GET /parties/{party_id}/screenings not in openapi.json
-  listScreenings: (partyId, opts = {}) => request(`/parties/${enc(partyId)}/screenings`, { signal: opts.signal }),
-  // MOCK: POST /parties/{party_id}/screenings not in openapi.json
-  recordScreening: (partyId, body, opts = {}) => request(`/parties/${enc(partyId)}/screenings`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
   // MOCK: GET /parties/{party_id}/credit-limits not in openapi.json
   listCreditLimits: (partyId, opts = {}) => request(`/parties/${enc(partyId)}/credit-limits`, { signal: opts.signal }),
   // MOCK: POST /parties/{party_id}/credit-limits not in openapi.json

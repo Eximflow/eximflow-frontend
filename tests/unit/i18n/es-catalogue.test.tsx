@@ -15,7 +15,7 @@ import { getLocaleContext, resetLocaleContext } from "@/lib/locale-context";
 import es from "@/messages/es";
 import { flatten, icuShape, parity, type Tree } from "./icu";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }), usePathname: () => "/" }));
 
 const root = join(process.cwd(), "messages");
 const read = (lang: string, ns: string): Tree => JSON.parse(readFileSync(join(root, lang, `${ns}.json`), "utf8"));

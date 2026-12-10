@@ -174,6 +174,8 @@ for (const [label, viewport] of [["desktop width", DESKTOP], ["phone width (390 
       await actions("Asha Mehta").click();
       await expect(menuItem(page, "Set entities")).toHaveCount(0);
       await page.keyboard.press("Escape");
+      // Let the first menu finish closing before opening the next, or the new one is dismissed by the old one's focus return.
+      await expect(page.getByRole("menu")).toHaveCount(0);
       await actions("Priya Nair").click();
       await menuItem(page, "Set entities").click();
       const d = page.getByRole("dialog", { name: "Entities for Priya Nair" });
