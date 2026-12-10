@@ -46,4 +46,5 @@ export function registerIncentiveMockOps(): void {
   defineMockOp("transfer_scrip", ({ path, body, ifMatch }) => mocked(() => m.transferScrip(path!.scrip_id, body!, ifMatch)));
   defineMockOp("reverse_scrip_movement", ({ path, query, ifMatch }) => mocked(() => m.reverseScripMovement(path!.scrip_id, path!.movement_id, query!.reason, ifMatch)));
   defineMockOp("update_incentive", ({ path, body, ifMatch }) => mocked(() => m.updateIncentive(path!.incentive_id, body!, ifMatch)));
+  defineMockOp("list_compliance_calendar", ({ query }) => mocked(() => m.complianceCalendar(query)));
 }
