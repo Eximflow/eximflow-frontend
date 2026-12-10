@@ -368,7 +368,40 @@
       "channels": {
         "email": "E-mail",
         "portal": "Lien du portail client"
-      }
+      },
+      "staleMerge": "Modifié depuis la dernière fusion - fusionnez à nouveau",
+      "sendTo": "Envoyer le jeu à {recipient}",
+      "sendNeedsMerge": "Fusionnez d'abord le jeu. L'envoi devient possible une fois fusionné.",
+      "sendResultTitle": "Résultat de l'envoi",
+      "sendResultRecipient": "Destinataire : {recipient}",
+      "sendResultStatus": "Statut : {status}",
+      "sendResultClose": "Terminé",
+      "recipientUnknown": "le destinataire",
+      "contactsRequired": "Choisissez au moins un contact."
+    },
+    "errors": {
+      "set_document_foreign": "Un de ces documents appartient à une autre expédition. Retirez-le et réessayez.",
+      "set_item_duplicate": "Un document figure deux fois dans le jeu. Gardez-le une seule fois.",
+      "set_not_merged": "Fusionnez le jeu en un seul PDF avant de l'envoyer.",
+      "set_has_drafts": "Les présentations à la banque exigent des documents finaux. Finalisez : {list}.",
+      "set_item_outdated": "Une version plus récente existe pour : {list}. Mettez le jeu à jour, puis fusionnez à nouveau.",
+      "set_item_not_pdf": "Ces documents ne sont pas des PDF et ne peuvent pas être fusionnés : {list}.",
+      "set_document_cost_bearing": "Les documents qui montrent les coûts fournisseurs ne peuvent pas entrer dans un jeu.",
+      "set_archived": "Ce jeu est archivé. Restaurez-le avant de le modifier, le fusionner ou l'envoyer.",
+      "set_merge_failed": "Le PDF n'a pas pu être assemblé. Réessayez.",
+      "pdf_unavailable": "Le service PDF n'est pas disponible pour le moment. Réessayez dans un instant.",
+      "channel_unavailable": "Ce mode d'envoi n'est pas encore disponible. Envoyez par e-mail.",
+      "set_sent": "Ce jeu a été envoyé pour validation. Créez-en un nouveau pour le modifier.",
+      "someDocuments": "certains documents"
+    },
+    "sendState": {
+      "scheduled": "Planifié pour {recipient}. Rien n'est encore parti.",
+      "queued": "En file pour {recipient}. Il part quand la boîte d'envoi l'expédie.",
+      "sending": "Envoi à {recipient} en cours.",
+      "sent": "Envoyé à {recipient}.",
+      "failed": "Envoi à {recipient} impossible : {error}",
+      "cancelled": "Annulé. Rien n'a été envoyé à {recipient}.",
+      "failedNoReason": "la boîte d'envoi a signalé une erreur"
     }
   },
   "courier": {
@@ -661,6 +694,15 @@
       "delivered": "Marqué comme livré",
       "returned": "Marqué comme retourné",
       "prepared": "Marqué comme préparé"
+    },
+    "contentsRequired": "Ajoutez au moins un document ou une ligne à l'envoi.",
+    "errors": {
+      "dispatch_document_foreign": "Un de ces documents appartient à une autre expédition.",
+      "dispatch_set_foreign": "Ce jeu de documents appartient à une autre expédition.",
+      "courier_name_required": "Indiquez le nom du coursier.",
+      "dispatch_transition_invalid": "Un envoi {current} ne peut pas passer à {target}. Il avance d'une étape à la fois.",
+      "dispatch_archived": "Cet envoi est archivé.",
+      "dispatch_dates_invalid": "Ces dates ne conviennent pas : envoi avant livraison, aucune dans le futur."
     }
   },
   "strip": {

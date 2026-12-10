@@ -718,13 +718,16 @@ export function useUpdateDocumentSet(id: string) {
   });
 }
 
-/** Merge into one PDF (every document must be finalised; 409 lists the ones that aren't). */
+/** Merge into one PDF (If-Match). Run again after items change; 409 `set_has_drafts` lists the documents that aren't final. */
 export function useMergeDocumentSet(id: string) {
   const qc = useQueryClient();
-  return useMutation({ mutationFn: () => documentsApi.mergeDocumentSet(id), onSuccess: (s) => (qc.setQueryData(documentsKeys.sets.detail(id), s), invalidate(qc, documentsKeys.sets.all, documentsKeys.lists())) });
+  return useMutation({
+    mutationFn: (version: number) => documentsApi.mergeDocumentSet(id, { ifMatch: etagFor(version) }),
+    onSuccess: (s) => (qc.setQueryData(documentsKeys.sets.detail(id), s), invalidate(qc, documentsKeys.sets.all, documentsKeys.lists())),
+  });
 }
 
-/** Send through Approvals (never directly). */
+/** Send the merged file; the backend answers with the outbound message (its status says what happened to it). */
 export function useSendDocumentSet(id: string) {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();

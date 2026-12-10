@@ -368,7 +368,40 @@
       "channels": {
         "email": "Correo electrónico",
         "portal": "Enlace al portal del cliente"
-      }
+      },
+      "staleMerge": "Cambió desde la última unión - une de nuevo",
+      "sendTo": "Enviar el juego a {recipient}",
+      "sendNeedsMerge": "Une el juego primero. Enviar se activa cuando está unido.",
+      "sendResultTitle": "Resultado del envío",
+      "sendResultRecipient": "Destinatario: {recipient}",
+      "sendResultStatus": "Estado: {status}",
+      "sendResultClose": "Listo",
+      "recipientUnknown": "el destinatario",
+      "contactsRequired": "Elige al menos un contacto al que enviar."
+    },
+    "errors": {
+      "set_document_foreign": "Uno de estos documentos pertenece a otro embarque. Quítalo e inténtalo de nuevo.",
+      "set_item_duplicate": "Un documento está dos veces en el juego. Déjalo una sola vez.",
+      "set_not_merged": "Une el juego en un PDF antes de enviarlo.",
+      "set_has_drafts": "Las presentaciones al banco necesitan documentos finales. Finaliza: {list}.",
+      "set_item_outdated": "Existe una versión más reciente de: {list}. Actualiza el juego y únelo de nuevo.",
+      "set_item_not_pdf": "Estos documentos no son PDF y no se pueden unir: {list}.",
+      "set_document_cost_bearing": "Los documentos que muestran costes de proveedores no pueden ir en un juego.",
+      "set_archived": "Este juego está archivado. Restáuralo antes de cambiarlo, unirlo o enviarlo.",
+      "set_merge_failed": "No se pudo armar el PDF. Inténtalo de nuevo.",
+      "pdf_unavailable": "El servicio de PDF no está disponible ahora. Inténtalo en un momento.",
+      "channel_unavailable": "Esa forma de envío aún no está disponible. Envíalo por correo.",
+      "set_sent": "Este juego se envió a aprobación. Crea uno nuevo para cambiarlo.",
+      "someDocuments": "algunos documentos"
+    },
+    "sendState": {
+      "scheduled": "Programado para {recipient}. Aún no ha salido nada.",
+      "queued": "En cola para {recipient}. Sale cuando la bandeja de salida lo envíe.",
+      "sending": "Enviando a {recipient} ahora.",
+      "sent": "Enviado a {recipient}.",
+      "failed": "No se pudo enviar a {recipient}: {error}",
+      "cancelled": "Cancelado. No se envió nada a {recipient}.",
+      "failedNoReason": "la bandeja de salida informó de un error"
     }
   },
   "courier": {
@@ -661,6 +694,15 @@
       "delivered": "Marcado como entregado",
       "returned": "Marcado como devuelto",
       "prepared": "Marcado como preparado"
+    },
+    "contentsRequired": "Añade al menos un documento o línea al envío.",
+    "errors": {
+      "dispatch_document_foreign": "Uno de estos documentos pertenece a otro embarque.",
+      "dispatch_set_foreign": "Ese juego de documentos pertenece a otro embarque.",
+      "courier_name_required": "Indica el nombre de la mensajería.",
+      "dispatch_transition_invalid": "Un envío que está {current} no puede pasar a {target}. Avanza de un paso en un paso.",
+      "dispatch_archived": "Este envío está archivado.",
+      "dispatch_dates_invalid": "Esas fechas no encajan: enviado antes de entregado, ninguna en el futuro."
     }
   },
   "strip": {

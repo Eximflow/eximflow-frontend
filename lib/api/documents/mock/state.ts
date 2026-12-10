@@ -53,6 +53,7 @@ import type {
   DocumentSetCreate,
   DocumentSetItem,
   DocumentSetSend,
+  DocumentSetSendResult,
   DocumentSetUpdate,
   DocumentTemplate,
   DocumentTemplateCreate,
@@ -1867,7 +1868,7 @@ function itemsFrom(inputs: DocumentSetCreate["items"], shipmentId: string): Docu
   return renumber(
     inputs.map((it, i) => {
       const d = state.docs.find((x) => x.id === it.document_id)!;
-      return { document_id: d.id, document_type_code: d.document_type_code, doc_number: d.doc_number, position: i + 1, originals: it.originals ?? 1, copies: it.copies ?? 0, page_count: d.page_count, final: !!d.locked_at };
+      return { document_id: d.id, document_type_code: d.document_type_code, doc_number: d.doc_number, position: i + 1, originals: it.originals ?? 1, copies: it.copies ?? 0, page_count: d.page_count, final: !!d.locked_at, changed_fields: [], out_of_date: false };
     }),
   );
 }
@@ -1879,7 +1880,7 @@ export function listSets(shipmentId: string | null, cursor?: string | null, limi
 
 /** Item finality follows the documents (a document finalised after the set was saved counts as final). */
 function refreshSet(s: DocumentSet): DocumentSet {
-  s.items = s.items.map((i) => ({ ...i, final: !!state.docs.find((d) => d.id === i.document_id)?.locked_at }));
+  s.items = s.items.map((i) => ({ ...i, final: !!state.docs.find((d) => d.id === i.document_id)?.locked_at, changed_fields: i.changed_fields ?? [], out_of_date: i.out_of_date ?? false }));
   return s;
 }
 
@@ -1922,10 +1923,11 @@ export function updateSet(id: string, body: DocumentSetUpdate, ifMatch?: string)
   const s = setOf(id);
   if (s.archived_at) throw mockError(409, "This set is archived. Restore it to change it.", { code: "subject_archived" });
   checkIfMatch(s.version, ifMatch);
-  if (s.status === "awaiting_approval" || s.status === "sent") throw mockError(409, "This set has been sent for approval. Make a new set to change it.", { code: "set_sent" });
+  if (s.status === "awaiting_approval") throw mockError(409, "This set has been sent for approval. Make a new set to change it.", { code: "set_sent" });
   if (body.items) {
     s.items = itemsFrom(body.items, s.shipment_id);
-    if (s.status === "merged") Object.assign(s, { status: "draft", merged_document_id: null, merged_at: null });
+    // The merged file no longer shows the list: merge again before sending (`merged_at` keeps the last merge).
+    if (s.status === "merged" || s.status === "sent") Object.assign(s, { status: "draft", merged_document_id: null });
   }
   if (body.name !== undefined) s.name = body.name.trim() || s.name;
   if (body.purpose !== undefined) s.purpose = body.purpose;
@@ -1941,12 +1943,13 @@ export function updateSet(id: string, body: DocumentSetUpdate, ifMatch?: string)
   return structuredClone(s);
 }
 
-export function mergeSet(id: string): DocumentSet {
+export function mergeSet(id: string, ifMatch?: string): DocumentSet {
   require("documents:write", "merge document sets");
   const s = refreshSet(setOf(id));
+  if (ifMatch) checkIfMatch(s.version, ifMatch);
   if (s.archived_at) throw mockError(409, "This set is archived.", { code: "subject_archived" });
   if (s.status !== "draft" && s.status !== "merged") throw mockError(409, "This set has been sent for approval.", { code: "set_sent" });
-  const pending = notFinal(s.items);
+  const pending = s.purpose === "bank_presentation" ? notFinal(s.items) : [];
   if (pending.length) {
     const names = pending.map((pid) => {
       const d = state.docs.find((x) => x.id === pid)!;
@@ -2000,10 +2003,11 @@ export function mergeSet(id: string): DocumentSet {
   return structuredClone(s);
 }
 
-export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: string): ProposalOutcome {
+export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: string): DocumentSetSendResult {
   require("documents:write", "send document sets");
   return once(idempotencyKey, () => {
     const s = setOf(id);
+    if (body.channel === "portal") throw mockError(422, "Document sets can't be sent through portal yet.", { code: "channel_unavailable", field: "channel" }, "Validation failed");
     if (s.status !== "merged") throw mockError(409, "Merge the set into one PDF before sending it.", { code: "not_merged" });
     if (!body.recipient_party_id) throw mockError(422, "Choose who receives the documents.", { field: "recipient_party_id" });
     const a = approval({
@@ -2021,7 +2025,34 @@ export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: stri
     });
     Object.assign(s, { status: "awaiting_approval", approval_id: a.id, version: s.version + 1, updated_at: now() });
     emit("document_set.sent_for_approval", "shipment", s.shipment_id, { document_set_id: s.id, approval_id: a.id });
-    return proposal(a);
+    const at = now();
+    const message: DocumentSetSendResult = {
+      id: newId("message"),
+      subject_type: "shipment",
+      subject_id: s.shipment_id,
+      channel: body.channel === "whatsapp" ? "whatsapp" : "email",
+      party_id: body.recipient_party_id,
+      party_name: s.recipient_name,
+      contacts: body.recipient_contact_ids.map((c) => ({ id: c, name: null })),
+      subject: s.name,
+      body: body.note ?? "",
+      attachments: s.merged_document_id ? [{ document_id: s.merged_document_id, document_type_code: "OTHER", filename: null, out_of_date: false }] : [],
+      template_id: null,
+      whatsapp_template_name: null,
+      thread_id: null,
+      status: "scheduled",
+      status_label: "Waiting for approval",
+      send_at: null,
+      undo_until: null,
+      sent_at: null,
+      error: null,
+      approval_id: a.id,
+      outbox_item_id: a.id,
+      sent_by: null,
+      created_at: at,
+    };
+    // The approval outcome rides along (`route`, `approval`) for the screens and tests that read the mock's approval.
+    return { ...proposal(a), ...message };
   });
 }
 
@@ -2064,6 +2095,7 @@ export function createDispatch(body: CourierDispatchCreate, idempotencyKey?: str
     const spec = shipmentSpec(body.shipment_id);
     if (!spec) throw mockError(422, "Choose the shipment.", { field: "shipment_id" });
     awbError(body.courier, body.awb);
+    if (body.courier === "other" && !body.courier_name?.trim()) throw mockError(422, "Give the courier's name.", { code: "courier_name_required", field: "courier_name" }, "Validation failed");
     if (!body.recipient_name?.trim()) throw mockError(422, "Who receives the documents?", { field: "recipient_name" });
     if (body.document_set_id) setOf(body.document_set_id);
     const awb = body.awb.replace(/[\s-]/g, "").toUpperCase();
@@ -2078,7 +2110,7 @@ export function createDispatch(body: CourierDispatchCreate, idempotencyKey?: str
       recipient_party_id: body.recipient_party_id ?? null,
       recipient_name: body.recipient_name.trim(),
       recipient_country: body.recipient_country,
-      contents: body.contents,
+      contents: body.contents.map((c) => ({ document_id: c.document_id ?? null, label: c.label, originals: c.originals ?? 1, copies: c.copies ?? 0 })),
       status: "prepared",
       sent_at: null,
       delivered_at: null,

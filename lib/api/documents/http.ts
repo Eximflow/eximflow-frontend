@@ -1,16 +1,15 @@
 /**
  * The documents http adapter: the typed client (`api`, paths and types from openapi.json) for everything the backend
- * publishes; `request()` with hand-written types for the P1 endpoints marked `// MOCK:`; and a small raw fetch for
+ * publishes; and a small raw fetch for
  * the three endpoints that answer HTML or a file instead of JSON.
  */
 import { emitUnauthenticated, getAccessToken, tenantHeaders } from "@/lib/auth/token";
 import { apiBaseUrl, apiUrl, type Query } from "@/lib/api/core/config";
 import { apiErrorFrom, ApiError, type Problem } from "@/lib/api/core/errors";
-import { request } from "@/lib/api/core/http";
 import { api } from "@/lib/api/core/typed";
 import { getLocaleContext } from "@/lib/locale-context";
 import type { DocumentsApi } from "./api";
-import type { CourierDispatch, DocumentSet, ProposalOutcome, TemplateVariant } from "./types";
+import type { CourierDispatch, DocumentSet, TemplateVariant } from "./types";
 
 const enc = encodeURIComponent;
 // `body: body as never` below: our inputs leave server-defaulted fields optional (`WithDefaults` in types.ts);
@@ -144,25 +143,21 @@ export const httpDocumentsApi: DocumentsApi = {
     await api.delete("/templates/{doc_type}/variants/{variant_id}", { path: { doc_type: type, variant_id: id }, ifMatch: opts.ifMatch });
   },
 
-  // MOCK: /document-sets (CRUD, POST …/{id}/merge, POST …/{id}/send) not in openapi.json
-  documentSets: (shipmentId, opts = {}) =>
-    request<{ items: DocumentSet[]; next_cursor: string | null }>("/document-sets", { query: { shipment_id: shipmentId, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }),
-  documentSet: (id, opts = {}) => request<DocumentSet>(`/document-sets/${enc(id)}`, { signal: opts.signal }),
-  createDocumentSet: (body, opts = {}) => request<DocumentSet>("/document-sets", { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  updateDocumentSet: (id, body, opts) => request<DocumentSet>(`/document-sets/${enc(id)}`, { method: "PATCH", body, ifMatch: opts.ifMatch }),
-  mergeDocumentSet: (id) => request<DocumentSet>(`/document-sets/${enc(id)}/merge`, { method: "POST" }),
-  sendDocumentSet: (id, body, opts = {}) => request<ProposalOutcome>(`/document-sets/${enc(id)}/send`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
+  documentSets: (shipmentId, opts = {}) => api.get("/document-sets", { query: { shipment_id: shipmentId ?? undefined, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }) as Promise<{ items: DocumentSet[]; next_cursor: string | null }>,
+  documentSet: async (id, opts = {}) => (await api.get("/document-sets/{set_id}", { path: { set_id: id }, signal: opts.signal })) as DocumentSet,
+  createDocumentSet: async (body, opts = {}) => (await api.post("/document-sets", { body: body as never, idempotencyKey: opts.idempotencyKey })) as DocumentSet,
+  updateDocumentSet: async (id, body, opts) => (await api.patch("/document-sets/{set_id}", { path: { set_id: id }, body: body as never, ifMatch: opts.ifMatch })) as DocumentSet,
+  mergeDocumentSet: async (id, opts = {}) => (await api.post("/document-sets/{set_id}/merge", { path: { set_id: id }, ifMatch: opts.ifMatch })) as DocumentSet,
+  sendDocumentSet: (id, body, opts = {}) => api.post("/document-sets/{set_id}/send", { path: { set_id: id }, body: body as never, idempotencyKey: opts.idempotencyKey }),
   archiveDocumentSet: async (id, opts) => {
-    await request<void>(`/document-sets/${enc(id)}`, { method: "DELETE", ifMatch: opts.ifMatch });
+    await api.delete("/document-sets/{set_id}", { path: { set_id: id }, ifMatch: opts.ifMatch });
   },
 
-  // MOCK: /courier-dispatches (CRUD) not in openapi.json
-  dispatches: (shipmentId, opts = {}) =>
-    request<{ items: CourierDispatch[]; next_cursor: string | null }>("/courier-dispatches", { query: { shipment_id: shipmentId, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }),
-  dispatch: (id, opts = {}) => request<CourierDispatch>(`/courier-dispatches/${enc(id)}`, { signal: opts.signal }),
-  createDispatch: (body, opts = {}) => request<CourierDispatch>("/courier-dispatches", { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  updateDispatch: (id, body, opts) => request<CourierDispatch>(`/courier-dispatches/${enc(id)}`, { method: "PATCH", body, ifMatch: opts.ifMatch }),
+  dispatches: (shipmentId, opts = {}) => api.get("/courier-dispatches", { query: { shipment_id: shipmentId ?? undefined, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }) as Promise<{ items: CourierDispatch[]; next_cursor: string | null }>,
+  dispatch: (id, opts = {}) => api.get("/courier-dispatches/{dispatch_id}", { path: { dispatch_id: id }, signal: opts.signal }),
+  createDispatch: (body, opts = {}) => api.post("/courier-dispatches", { body: body as never, idempotencyKey: opts.idempotencyKey }),
+  updateDispatch: (id, body, opts) => api.patch("/courier-dispatches/{dispatch_id}", { path: { dispatch_id: id }, body: body as never, ifMatch: opts.ifMatch }),
   archiveDispatch: async (id, opts) => {
-    await request<void>(`/courier-dispatches/${enc(id)}`, { method: "DELETE", ifMatch: opts.ifMatch });
+    await api.delete("/courier-dispatches/{dispatch_id}", { path: { dispatch_id: id }, ifMatch: opts.ifMatch });
   },
 };

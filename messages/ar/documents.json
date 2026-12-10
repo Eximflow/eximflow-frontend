@@ -368,7 +368,40 @@
       "channels": {
         "email": "البريد الإلكتروني",
         "portal": "رابط بوابة العميل"
-      }
+      },
+      "staleMerge": "تغيّرت منذ آخر دمج - ادمجها مجددًا",
+      "sendTo": "أرسل المجموعة إلى {recipient}",
+      "sendNeedsMerge": "ادمج المجموعة أولًا. يتاح الإرسال بعد الدمج.",
+      "sendResultTitle": "نتيجة الإرسال",
+      "sendResultRecipient": "المستلم: {recipient}",
+      "sendResultStatus": "الحالة: {status}",
+      "sendResultClose": "تم",
+      "recipientUnknown": "المستلم",
+      "contactsRequired": "اختر جهة اتصال واحدة على الأقل."
+    },
+    "errors": {
+      "set_document_foreign": "أحد هذه المستندات يخص شحنة أخرى. أزله وحاول مرة أخرى.",
+      "set_item_duplicate": "هناك مستند مكرر في المجموعة. أبقِه مرة واحدة.",
+      "set_not_merged": "ادمج المجموعة في ملف PDF واحد قبل إرسالها.",
+      "set_has_drafts": "عروض البنك تحتاج إلى مستندات نهائية. أنهِ إعداد: {list}.",
+      "set_item_outdated": "توجد نسخة أحدث من: {list}. حدّث المجموعة ثم ادمجها مجددًا.",
+      "set_item_not_pdf": "هذه المستندات ليست بصيغة PDF فلا يمكن دمجها: {list}.",
+      "set_document_cost_bearing": "المستندات التي تُظهر تكاليف الموردين لا يمكن وضعها في مجموعة.",
+      "set_archived": "هذه المجموعة مؤرشفة. استعدها قبل تغييرها أو دمجها أو إرسالها.",
+      "set_merge_failed": "تعذّر تكوين ملف PDF. حاول مرة أخرى.",
+      "pdf_unavailable": "خدمة PDF غير متاحة الآن. حاول بعد قليل.",
+      "channel_unavailable": "طريقة الإرسال هذه غير متاحة بعد. أرسل بالبريد الإلكتروني.",
+      "set_sent": "أُرسلت هذه المجموعة للموافقة. أنشئ مجموعة جديدة لتغييرها.",
+      "someDocuments": "بعض المستندات"
+    },
+    "sendState": {
+      "scheduled": "مجدولة إلى {recipient}. لم يغادر شيء بعد.",
+      "queued": "في الانتظار إلى {recipient}. تغادر عندما يرسلها صندوق الصادر.",
+      "sending": "جارٍ الإرسال إلى {recipient} الآن.",
+      "sent": "أُرسلت إلى {recipient}.",
+      "failed": "تعذّر الإرسال إلى {recipient}: {error}",
+      "cancelled": "أُلغيت. لم يُرسل شيء إلى {recipient}.",
+      "failedNoReason": "أبلغ صندوق الصادر عن خطأ"
     }
   },
   "courier": {
@@ -661,6 +694,15 @@
       "delivered": "عُلّمت مسلّمة",
       "returned": "عُلّمت معادة",
       "prepared": "عُلّمت مُجهّزة"
+    },
+    "contentsRequired": "أضف مستندًا أو بندًا واحدًا على الأقل إلى الشحنة.",
+    "errors": {
+      "dispatch_document_foreign": "أحد هذه المستندات يخص شحنة أخرى.",
+      "dispatch_set_foreign": "مجموعة المستندات هذه تخص شحنة أخرى.",
+      "courier_name_required": "اكتب اسم شركة الشحن.",
+      "dispatch_transition_invalid": "لا يمكن لإرسالية حالتها {current} أن تصبح {target}. تتقدم خطوة واحدة في كل مرة.",
+      "dispatch_archived": "هذه الإرسالية مؤرشفة.",
+      "dispatch_dates_invalid": "هذه التواريخ لا تتوافق: الإرسال قبل التسليم، ولا تاريخ في المستقبل."
     }
   },
   "strip": {
