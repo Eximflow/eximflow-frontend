@@ -987,5 +987,9 @@
     "on_hold": "Gesperrt",
     "closed": "Abgeschlossen",
     "cancelled": "Storniert"
+  },
+  "poDraft": {
+    "button": "Mit KI entwerfen",
+    "suggested": "Von KI vorgeschlagen: Bestellnummer und Datum des Käufers. Prüfen, dann anhängen."
   }
 }

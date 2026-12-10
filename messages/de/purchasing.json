@@ -704,5 +704,9 @@
       "quote_not_found": "Dieses Angebot finden wir zu dieser Anfrage nicht.",
       "reason_required": "Geben Sie einen Grund für die Stornierung dieser Anfrage an."
     }
+  },
+  "draftAi": {
+    "button": "Mit KI entwerfen",
+    "suggested": "Von KI vorgeschlagen: {fields}. Vor dem Speichern prüfen."
   }
 }
