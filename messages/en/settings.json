@@ -1052,50 +1052,81 @@
     }
   },
   "locations": {
-    "intro": "Where you work and ship from. Each site can carry its own tax id (a GSTIN per state in India, a VAT number for an EU warehouse); the registered office prints on documents.",
+    "intro": "Where you work and ship from: offices, branches, plants and warehouses of each legal entity. Tax registrations show on each site and are managed under Registrations.",
     "readOnly": "Owners and admins manage sites.",
     "add": "Add site",
     "addConfirm": "Add site",
     "editTitle": "Edit {name}",
     "actionsFor": "Actions for {name}",
-    "registeredOffice": "Registered office",
-    "makeRegistered": "Make registered office",
-    "nowRegistered": "{name} is now the registered office",
-    "shipsFrom": "Ships from",
     "kinds": {
-      "office": "Office",
-      "factory": "Factory",
+      "head_office": "Head office",
+      "branch": "Branch",
+      "plant": "Plant",
       "warehouse": "Warehouse",
-      "branch": "Branch"
+      "other": "Other"
     },
     "sections": {
-      "tax": "Tax registration for this site"
+      "address": "Address",
+      "contact": "Contact"
     },
     "fields": {
       "name": "Site name",
       "kind": "Kind",
       "country": "Country",
-      "port": "Usual port",
-      "taxIdType": "Id type",
-      "taxId": "Number",
-      "registered": "This is the registered office"
+      "code": "Code",
+      "entity": "Legal entity",
+      "timezone": "Time zone",
+      "email": "Email",
+      "phone": "Phone",
+      "notes": "Notes"
     },
     "placeholders": {
       "name": "Ankleshwar factory"
     },
     "help": {
-      "port": "Shipments from this site default to this port or ICD.",
-      "taxId": "Checked against the country pack; in India the GSTIN's state must match the site.",
-      "registered": "Only one site can be the registered office."
+      "code": "A short code that is unique within the legal entity."
     },
     "archiveTitle": "Archive {name}?",
     "archiveConfirm": "Archive site",
     "archiveBody": "It won't be offered on new shipments.",
-    "inUse": "Open work still uses this site:",
     "empty": {
       "title": "No sites yet",
       "body": "Add your offices, factories and warehouses so shipments and documents pick the right address and tax id."
-    }
+    },
+    "filters": {
+      "label": "Filter sites",
+      "search": "Search by name, code or city",
+      "kind": "Kind",
+      "allKinds": "All kinds",
+      "country": "Country",
+      "allCountries": "All countries",
+      "entity": "Legal entity",
+      "allEntities": "All entities",
+      "showArchived": "Show archived",
+      "clear": "Clear filters"
+    },
+    "view": "View details",
+    "archivedBadge": "Archived",
+    "loadMore": "Show more",
+    "noMatch": {
+      "title": "No sites match",
+      "body": "Try a different search or clear the filters."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Edit site",
+      "registrations": "Registrations",
+      "noRegistrations": "No registrations on this site yet.",
+      "manageRegistrations": "Manage registrations",
+      "validTo": "until {date}",
+      "status": {
+        "active": "Active",
+        "expiring": "Expiring soon",
+        "expired": "Expired",
+        "not_yet_valid": "Not valid yet"
+      }
+    },
+    "inUse": "Open work or registrations still use this site:"
   },
   "audit": {
     "subjects": {
@@ -1700,8 +1731,12 @@
       "lowers": "Numbers {from} to {to} may already be in use. Lowering the counter can create duplicate references."
     },
     "locations": {
-      "gstin_state": "This GSTIN is registered in {state}, but the site is in {region}.",
-      "name": "Give the site a name."
+      "name": "Give the site a name.",
+      "code": "Give the site a short code.",
+      "kind": "Choose what kind of site this is.",
+      "phone": "Use the international format, like +912255500100.",
+      "email": "Enter a valid email address.",
+      "timezone": "Choose a time zone."
     },
     "users": {
       "make_owner": "Only an owner can make someone an owner.",
