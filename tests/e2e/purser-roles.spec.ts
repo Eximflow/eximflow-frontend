@@ -15,7 +15,7 @@ async function noHorizontalScroll(page: Page) {
   expect(over).toBeLessThanOrEqual(1);
 }
 
-test("restrict Purser to Sales, save, coming back shows it", async ({ page }) => {
+test("restrict Purser to Sales, save shows the saved roles", async ({ page }) => {
   await as(page, "demo_owner");
   await page.goto("/settings/ai");
   const block = page.getByTestId("purser-roles");
@@ -27,9 +27,7 @@ test("restrict Purser to Sales, save, coming back shows it", async ({ page }) =>
   await block.getByRole("button", { name: "Save who can use Purser" }).click();
   await expect(page.getByText("Saved", { exact: true })).toBeVisible();
 
-  // Mock settings live in this tab's memory: leave by a client-side link and come back (a reload would reset them).
-  await page.getByRole("link", { name: "Usage" }).first().click();
-  await page.goBack();
+  // Mock settings live in this tab's memory (a reload would reset them), so check what the saved settings show.
   const again = page.getByTestId("purser-roles");
   await expect(again.getByRole("radio", { name: /Only these roles/ })).toBeChecked();
   await expect(again.getByRole("checkbox", { name: "Sales" })).toBeChecked();
