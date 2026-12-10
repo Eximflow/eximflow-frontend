@@ -1,0 +1,159 @@
+{
+  "title": "Rechtsträger",
+  "intro": "Die Unternehmen, über die Ihre Gruppe handelt. Jedes hat eigene Stammdaten, Basiswährung, Geschäftsjahr und Nummernkreise; eines ist der Standard für neue Datensätze.",
+  "readOnly": "Inhaber und Admins ändern Rechtsträger.",
+  "add": "Rechtsträger hinzufügen",
+  "showArchived": "Archivierte anzeigen",
+  "tabs": {
+    "label": "Ansichten der Rechtsträger",
+    "entities": "Rechtsträger",
+    "group": "Gruppe",
+    "intercompany": "Konzerninterne Geschäfte"
+  },
+  "col": {
+    "code": "Code",
+    "legalName": "Firmenname",
+    "country": "Land",
+    "currency": "Basiswährung"
+  },
+  "badge": {
+    "default": "Standard",
+    "archived": "Archiviert am {date}"
+  },
+  "empty": {
+    "title": "Noch keine Rechtsträger",
+    "body": "Fügen Sie das Unternehmen hinzu, über das Sie handeln. Eine Gruppe mit mehreren Unternehmen fügt jedes hier hinzu."
+  },
+  "actions": {
+    "edit": "Bearbeiten",
+    "makeDefault": "Als Standard setzen",
+    "nowDefault": "{code} ist jetzt der Standard-Rechtsträger",
+    "delete": "Entfernen"
+  },
+  "delete": {
+    "title": "{code} entfernen?",
+    "body": "Der Rechtsträger wird archiviert und verschwindet aus den Listen. Das wird abgelehnt, solange Aufträge, Rechnungen oder andere Datensätze bestehen.",
+    "confirm": "Rechtsträger entfernen",
+    "done": "{code} entfernt"
+  },
+  "form": {
+    "addTitle": "Rechtsträger hinzufügen",
+    "editTitle": "{code} bearbeiten",
+    "create": "Rechtsträger hinzufügen",
+    "save": "Änderungen speichern",
+    "code": "Rechtsträger-Code",
+    "codeHelp": "Ein kurzer Code für Listen und Referenzen, etwa SYN-HK.",
+    "legalName": "Firmenname",
+    "tradeName": "Handelsname",
+    "country": "Land",
+    "countryHelp": "Legt das Länderpaket fest: Steuernummern, Erklärungen und Formulierungen.",
+    "baseCurrency": "Basiswährung",
+    "fyStart": "Geschäftsjahr beginnt",
+    "timezone": "Zeitzone",
+    "addressSection": "Eingetragene Anschrift",
+    "line1": "Straße und Hausnummer",
+    "city": "Ort",
+    "region": "Bundesland oder Region",
+    "postalCode": "Postleitzahl",
+    "notes": "Notizen",
+    "makeDefault": "Als Standard-Rechtsträger festlegen",
+    "makeDefaultHelp": "Neue Datensätze beginnen im Standard-Rechtsträger, außer die Person arbeitet nur in einem anderen."
+  },
+  "errors": {
+    "code": "Geben Sie einen kurzen Code für diesen Rechtsträger ein.",
+    "codeFormat": "Verwenden Sie Buchstaben, Ziffern, Punkte, Bindestriche oder Unterstriche (bis zu 20 Zeichen).",
+    "legalName": "Geben Sie den Firmennamen ein.",
+    "country": "Wählen Sie ein Land.",
+    "currency": "Wählen Sie die Basiswährung.",
+    "month": "Wählen Sie den Monat, in dem das Geschäftsjahr beginnt.",
+    "timezone": "Wählen Sie eine Zeitzone.",
+    "address": "Füllen Sie Straße und Ort aus oder lassen Sie die Anschrift leer."
+  },
+  "detail": {
+    "title": "{code}",
+    "edit": "Rechtsträger bearbeiten",
+    "address": "Eingetragene Anschrift",
+    "registrations": "Registrierungen",
+    "noRegistrations": "Für diesen Rechtsträger sind keine Registrierungen erfasst.",
+    "manageRegistrations": "Registrierungen verwalten",
+    "linked": "Verknüpfte Datensätze",
+    "bankAccounts": "{count, plural, one {Bankkonto} other {Bankkonten}}",
+    "locations": "{count, plural, one {Standort} other {Standorte}}",
+    "tabs": {
+      "label": "Abschnitte des Rechtsträgers",
+      "profile": "Stammdaten",
+      "numbering": "Nummernkreise"
+    },
+    "status": {
+      "active": "Aktiv",
+      "expiring": "Läuft bald ab",
+      "expired": "Abgelaufen",
+      "not_yet_valid": "Noch nicht gültig"
+    }
+  },
+  "numbering": {
+    "intro": "Referenzreihen für {code}. Sie sind von den Reihen der anderen Rechtsträger getrennt, sodass jedes Unternehmen seine eigene Abfolge behält.",
+    "list": "Nummernkreise",
+    "edit": "Bearbeiten",
+    "editSeries": "Nummernkreis {name} bearbeiten",
+    "editTitle": "Nummernkreis {name}",
+    "workspaceSeries": "Verwendet den Workspace-Nummernkreis",
+    "setUp": "Einrichten",
+    "setUpSeries": "Nummernkreis {name} für diesen Rechtsträger einrichten"
+  },
+  "group": {
+    "consolidated": "Konsolidiert",
+    "consolidatedMeta": "In {currency}, ohne konzerninterne Geschäfte, Stand {date}",
+    "perEntity": "Zahlen nach Rechtsträger",
+    "baseCurrency": "Basiswährung {currency}",
+    "none": "Nichts offen",
+    "intercompany": "{amount} konzerninterne Geschäfte",
+    "unconverted": "Nicht umgerechnet: {list}",
+    "footnote": "Konsolidierte Zahlen lassen Geschäfte zwischen Ihren eigenen Rechtsträgern aus, damit nichts doppelt gezählt wird.",
+    "measures": {
+      "open_sales_orders": "Offene Verkaufsaufträge",
+      "open_purchase_orders": "Offene Bestellungen",
+      "receivables": "Forderungen"
+    },
+    "empty": {
+      "title": "Noch keine Zahlen",
+      "body": "Zahlen erscheinen, sobald Ihre Rechtsträger Aufträge oder Rechnungen haben."
+    }
+  },
+  "intercompany": {
+    "filter": "Geschäfte anzeigen für",
+    "allEntities": "Alle Rechtsträger",
+    "hint": "Jedes Paar besteht aus einem Verkaufsauftrag bei einem Rechtsträger und der passenden Bestellung bei einem anderen.",
+    "col": {
+      "trade": "Verkäufer an Käufer",
+      "salesOrder": "Verkaufsauftrag",
+      "purchaseOrder": "Bestellung",
+      "total": "Gesamt",
+      "created": "Verknüpft am"
+    },
+    "openSalesOrder": "Offener Verkaufsauftrag {ref}",
+    "openPurchaseOrder": "Offene Bestellung {ref}",
+    "noTotal": "Nicht angegeben",
+    "empty": {
+      "title": "Keine konzerninternen Geschäfte",
+      "body": "Verkauft einer Ihrer Rechtsträger an einen anderen, erscheinen hier der Verkaufsauftrag und die zugehörige Bestellung."
+    }
+  },
+  "member": {
+    "col": "Rechtsträger",
+    "all": "Alle Rechtsträger",
+    "set": "Rechtsträger festlegen",
+    "title": "Rechtsträger für {name}",
+    "body": "Wählen Sie, in welchen Rechtsträgern diese Person arbeitet. Sie sieht und erstellt Datensätze nur in diesen.",
+    "scope": "Rechtsträger, in denen diese Person arbeitet",
+    "optAll": "Alle Rechtsträger",
+    "optAllHelp": "Keine Einschränkung: Die Person arbeitet in allen Rechtsträgern, auch in später hinzugefügten.",
+    "optSome": "Nur ausgewählte Rechtsträger",
+    "optSomeHelp": "Der zuerst gewählte ist der Heimat-Rechtsträger für neue Datensätze.",
+    "pick": "Rechtsträger wählen",
+    "pickOne": "Wählen Sie mindestens einen Rechtsträger oder wechseln Sie zu allen Rechtsträgern.",
+    "cancel": "Abbrechen",
+    "save": "Rechtsträger speichern",
+    "saved": "Rechtsträger für {name} gespeichert"
+  }
+}
