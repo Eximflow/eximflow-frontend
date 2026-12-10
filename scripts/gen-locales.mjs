@@ -117,8 +117,31 @@ export function generate(root = process.cwd()) {
     }
   }
   out.set(join(root, "lib/i18n/available.gen.ts"), renderAvailable(completeLocales(messagesDir), metas));
+  out.set(join(root, "lib/i18n/loaders.gen.ts"), renderLoaders(messagesDir)); // #133 lazy catalogues
   return out;
 }
+
+// --- #133: per-namespace lazy loaders (lib/i18n/loaders.gen.ts) ---
+/**
+ * Source of `lib/i18n/loaders.gen.ts`: one `() => import(...)` per catalogue file, English first, so every
+ * namespace of every locale is its own chunk and the client downloads only what a screen uses.
+ */
+export function renderLoaders(messagesDir) {
+  const block = (locale) => {
+    const entries = namespacesIn(join(messagesDir, locale)).map((ns) => `    ${key(ns)}: () => import("@/messages/${locale}/${ns}.json"),`);
+    return [`  ${key(locale)}: {`, ...entries, "  },"].join("\n");
+  };
+  return `${GENERATED_MARKER} from messages/*: do not edit. Run \`pnpm gen:locales\` after adding a catalogue file.
+// One lazy import per messages/<locale>/<namespace>.json (lib/i18n/catalogue.ts loads them on demand).
+
+export type CatalogueLoader = () => Promise<{ default: unknown }>;
+
+export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> = {
+${[SOURCE_LOCALE, ...localeFolders(messagesDir)].map(block).join("\n")}
+};
+`;
+}
+// --- end #133 ---
 
 function main() {
   const check = process.argv.includes("--check");

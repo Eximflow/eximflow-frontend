@@ -20,8 +20,12 @@ export type ViewLayout = Schema<"ViewLayout">;
 export type ViewPreference = Schema<"ViewPreferenceRead">;
 export type SavedViewScope = Schema<"SavedViewScope">;
 
-/** Pages the contract knows. Others (reports, module lists added later) use the same endpoints with their key. */
-export const VIEW_PAGES: readonly ViewPage[] = ["shipments", "orders", "payments", "parties", "inbox", "approvals"];
+/**
+ * List pages the contract's `ViewPage` enum knows (every key except `report:*`, which reports pass themselves).
+ * `satisfies` checks each entry against the generated enum; a test checks every `useListState({ page })` key is here.
+ */
+export const VIEW_PAGES = ["shipments", "orders", "payments", "parties", "inbox", "approvals",
+  "activity", "bank-submissions", "certificates", "claims", "customs-declarations", "documents", "forwards", "goods-receipts", "incentives", "invoices", "letters-of-credit", "licences", "price-lists", "products", "purchase-orders", "realisation-requests", "realisations", "receipts", "reminders", "remittances", "rfqs", "sales-enquiries", "sales-orders", "sales-pipeline", "sales-quotations", "screening", "scrips", "share-links", "stock", "tasks", "vendor-bills", "voice-notes"] as const satisfies readonly ViewPage[];
 
 /** The list state a view carries inside `filters` (the rest is `layout` and `group_by`). */
 export interface ViewFilters {
@@ -153,17 +157,13 @@ export function resetSavedViewsMock() {
 
 const asPage = (page: string) => page as ViewPage;
 
-/**
- * Whether saved views work on this page. The API's `ViewPage` enum is closed (422 for any other key), so in http mode
- * pages outside it have no saved views yet; the mock serves any key.
- */
+/** Whether saved views work on this page (reports pass their own `report:<key>`; the dev catalogue page `patterns-demo` has them in mock mode only). */
 export function savedViewsSupported(page: string): boolean {
-  return getApiMode() === "mock" || VIEW_PAGES.includes(page as ViewPage);
+  if (page === "patterns-demo") return getApiMode() === "mock";
+  return page.startsWith("report:") || (VIEW_PAGES as readonly string[]).includes(page);
 }
 
 export function useSavedViews(page: string) {
-  // MOCK: GET /saved-views?page=<page> for pages outside the ViewPage enum (reports, new modules) — the backend
-  // reuses the endpoint with any page key (API_PLAN §RPT-02); the enum will widen. Until then http skips them.
   return useOp("list_saved_views", { query: { page: asPage(page) } }, { staleTime: 60_000, enabled: savedViewsSupported(page) });
 }
 

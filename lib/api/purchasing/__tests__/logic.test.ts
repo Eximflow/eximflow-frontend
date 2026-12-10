@@ -47,7 +47,7 @@ describe("status machine (order_states.py)", () => {
   it("guards what the record page offers by role", () => {
     const trade = ["trade:read", "trade:write"];
     expect(purchaseOrderGuards({ status: "draft", archived_at: null, costs_visible: true }, trade)).toMatchObject({ canEditLines: true, canArchive: true, canRecordAdvance: false });
-    expect(purchaseOrderGuards({ status: "issued", archived_at: null, costs_visible: true }, trade)).toMatchObject({ canEditLines: false, canEditDates: true, canAcknowledge: true, canArchive: false, canCancel: true, canRecordAdvance: true });
+    expect(purchaseOrderGuards({ status: "issued", archived_at: null, costs_visible: true }, trade)).toMatchObject({ canEditLines: false, canEditDates: true, canAcknowledge: true, canArchive: false, canCancel: true, canRecordAdvance: false });
     expect(purchaseOrderGuards({ status: "closed", archived_at: null, costs_visible: true }, trade)).toMatchObject({ readOnlyReason: "closed", canEditDates: false });
     expect(purchaseOrderGuards({ status: "issued", archived_at: null, costs_visible: false }, ["trade:read"])).toMatchObject({ costsVisible: false, readOnlyReason: "no_permission" });
   });
@@ -142,12 +142,18 @@ describe("boards, rows and advances", () => {
 
   it("checks an advance against what's left", () => {
     const order = { currency: "INR", total_amount: "1000.00" };
-    expect(advancesTotal([{ amount: "300", currency: "INR", status: "paid" }, { amount: "100", currency: "INR", status: "rejected" }, { amount: "50", currency: "INR", status: "awaiting_approval" }], "INR")).toBe("350.00");
+    expect(advancesTotal([{ amount: "300", currency: "INR", status: "recorded" }, { amount: "100", currency: "INR", status: "cancelled" }, { amount: "50", currency: "INR", status: "drafted" }], "INR")).toBe("350.00");
     expect(advanceIssue({ amount: "0", currency: "INR" }, order, "0")).toMatchObject({ code: "amount_positive" });
     expect(advanceIssue({ amount: "1.005", currency: "INR" }, order, "0")).toMatchObject({ code: "too_precise" });
     expect(advanceIssue({ amount: "10", currency: "USD" }, order, "0")).toMatchObject({ code: "currency_mismatch" });
-    expect(advanceIssue({ amount: "10", currency: "INR", paid_on: "2026-01-01" }, order, "0")).toMatchObject({ code: "reference_required" });
     expect(advanceIssue({ amount: "700", currency: "INR" }, order, "350.00")).toMatchObject({ code: "advance_exceeds_total", params: { left: "650.00" } });
     expect(advanceIssue({ amount: "650", currency: "INR" }, order, "350.00")).toBeNull();
+  });
+
+  it("payment actions need finance:write alone", () => {
+    const po = { status: "issued", archived_at: null, costs_visible: true } as const;
+    expect(purchaseOrderGuards(po, new Set(["trade:write"])).canRecordAdvance).toBe(false);
+    expect(purchaseOrderGuards(po, new Set(["trade:write"])).canEditLines).toBe(false);
+    expect(purchaseOrderGuards(po, new Set(["finance:write"])).canRecordAdvance).toBe(true);
   });
 });

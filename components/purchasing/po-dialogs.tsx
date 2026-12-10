@@ -1,13 +1,13 @@
 "use client";
 
 // PO-04 Record acknowledgement · PO-05 Record advance to supplier · issue confirmation
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { DraftWithAiButton } from "@/components/ai";
-import { Button, Callout, DateInput, Dialog, NumberInput, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
+import { Button, Callout, DateInput, Dialog, NumberInput, Segmented, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { advanceIssue, advancesTotal, issueWarnings, minorUnits, type OutgoingPayment, type PurchaseOrderDetail } from "@/lib/api/purchasing";
-import { useAcknowledgePurchaseOrder, useCreateSupplierPayment } from "@/lib/api/purchasing/hooks";
-import { useApiErrorText, useApiFieldErrors, useIssueText, useToday } from "@/components/products/shared";
+import { useAcknowledgePurchaseOrder, useCreateSupplierPayment, useRecordSupplierPayment, useUpdateSupplierPayment } from "@/lib/api/purchasing/hooks";
+import { useApiErrorText, useApiFieldErrors, useIssueText, useLooseT, useToday } from "@/components/products/shared";
 import { useMissingText } from "./po-lines";
 import "@/components/products/ai-fixtures";
 
@@ -119,84 +119,106 @@ export function IssueDialog({ po, busy, onConfirm, onClose }: { po: PurchaseOrde
   );
 }
 
-export function AdvanceDialog({ po, payments, onClose }: { po: PurchaseOrderDetail; payments: OutgoingPayment[]; onClose: () => void }) {
+const METHODS = [
+  ["bank_transfer", "methodBankTransfer"],
+  ["cheque", "methodCheque"],
+  ["card", "methodCard"],
+  ["cash", "methodCash"],
+  ["other", "methodOther"],
+] as const;
+
+/** PO-05: record an advance or payment made from the person's own bank. "Save draft" or "Record payment"; a draft opens again to edit. */
+export function AdvanceDialog({ po, payments, payment, onClose }: { po: PurchaseOrderDetail; payments: OutgoingPayment[]; payment?: OutgoingPayment | null; onClose: () => void }) {
   const t = useT("purchasing");
+  const lt = useLooseT("purchasing");
   const issueText = useIssueText("purchasing");
   const errorText = useApiErrorText("purchasing");
   const fieldErrorsOf = useApiFieldErrors("purchasing");
   const toast = useToast();
   const today = useToday();
   const create = useCreateSupplierPayment(po.id);
-  const [mode, setMode] = useState<"request" | "record">("request");
-  const [amount, setAmount] = useState("");
-  const [paidOn, setPaidOn] = useState(today);
-  const [reference, setReference] = useState("");
-  const [wanted, setWanted] = useState("");
-  const [notes, setNotes] = useState("");
+  const update = useUpdateSupplierPayment(po.id);
+  const record = useRecordSupplierPayment(po.id);
+  // The latest saved version: a draft saved and then failing to record must retry with the new If-Match, not the stale one.
+  const version = useRef(payment?.version ?? 0);
+  const [kind, setKind] = useState<OutgoingPayment["kind"]>(payment?.kind ?? "advance");
+  const [amount, setAmount] = useState(payment?.amount ?? "");
+  const [paidOn, setPaidOn] = useState(payment?.payment_date ?? today);
+  const [method, setMethod] = useState<OutgoingPayment["method"]>(payment?.method ?? "bank_transfer");
+  const [reference, setReference] = useState(payment?.bank_reference ?? "");
+  const [notes, setNotes] = useState(payment?.notes ?? "");
   const [submitted, setSubmitted] = useState(false);
   const [server, setServer] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
-  const counted = advancesTotal(payments, po.currency);
-  const draft = { amount, currency: po.currency, paid_on: mode === "record" ? paidOn || null : null, reference: mode === "record" ? reference || null : null };
-  const issue = advanceIssue(draft, po, counted);
-  const future = mode === "record" && paidOn > today;
-  const errs: Record<string, string> = { ...(issue ? { [issue.field ?? "amount"]: issueText(issue) } : {}), ...(future ? { paid_on: issueText({ code: "paid_on_future" }) } : {}), ...server };
+  const counted = advancesTotal(payments.filter((p) => p.id !== payment?.id), po.currency);
+  const issue = advanceIssue({ amount, currency: po.currency }, po, counted);
+  const future = paidOn > today;
+  const errs: Record<string, string> = { ...(issue ? { [issue.field ?? "amount"]: issueText(issue) } : {}), ...server };
   const show = (k: string) => (submitted || (k === "amount" && amount) ? errs[k] : undefined);
+  const busy = create.isPending || update.isPending || record.isPending;
+
+  const submit = async (recordNow: boolean) => {
+    setSubmitted(true);
+    setError(null);
+    setServer({});
+    if (issue || !paidOn || (recordNow && future)) return;
+    if (!po.supplier_id) return setError(t("errors.supplier_not_found"));
+    const fields = { kind, amount, currency: po.currency, payment_date: paidOn, method, bank_reference: reference.trim() || null, notes: notes.trim() || null };
+    try {
+      let saved: OutgoingPayment;
+      if (payment) {
+        saved = await update.mutateAsync({ id: payment.id, body: fields, version: version.current });
+        version.current = saved.version;
+        if (recordNow) saved = await record.mutateAsync({ id: payment.id, version: version.current });
+      } else {
+        saved = await create.mutateAsync({ ...fields, payee_party_id: po.supplier_id, record: recordNow });
+      }
+      toast(recordNow ? t("advance.recorded", { ref: saved.ref }) : payment ? t("advance.updated", { ref: saved.ref }) : t("advance.saved", { ref: saved.ref }), { tone: "ok" });
+      onClose();
+    } catch (err) {
+      const f = fieldErrorsOf(err);
+      setServer(f);
+      if (!Object.keys(f).length) setError(errorText(err));
+    }
+  };
 
   return (
     <Dialog
       open
       onClose={onClose}
-      title={t("advance.title", { ref: po.ref })}
+      title={payment ? t("advance.editTitle", { ref: payment.ref }) : t("advance.title", { ref: po.ref })}
       description={t("advance.description", { paid: counted, total: po.total_amount ?? "—", currency: po.currency })}
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button
-            variant="primary"
-            loading={create.isPending}
-            onClick={async () => {
-              setSubmitted(true);
-              setError(null);
-              if (issue || future) return;
-              try {
-                const p = await create.mutateAsync({ kind: "advance", amount, currency: po.currency, paid_on: draft.paid_on, reference: draft.reference, notes: [wanted && mode === "request" ? t("advance.wantedNote", { date: wanted }) : null, notes || null].filter(Boolean).join(" · ") || null });
-                toast(mode === "request" ? t("advance.requested", { ref: p.ref }) : t("advance.recorded", { ref: p.ref }), { tone: "ok", description: mode === "request" ? t("advance.requestedHint") : undefined });
-                onClose();
-              } catch (err) {
-                const f = fieldErrorsOf(err);
-                setServer(f);
-                if (!Object.keys(f).length) setError(errorText(err));
-              }
-            }}
-          >
-            {mode === "request" ? t("advance.sendForApproval") : t("advance.record")}
+          <Button variant="secondary" disabled={busy} onClick={() => submit(false)}>
+            {t("advance.saveDraft")}
+          </Button>
+          <Button variant="primary" loading={busy} onClick={() => submit(true)}>
+            {t("advance.record")}
           </Button>
         </>
       }
     >
       <div className="flex flex-col gap-4 px-5 py-4">
+        <p className="m-0 text-[12.5px] text-ink-3">{t("advance.hint")}</p>
         <Segmented
-          label={t("advance.mode")}
-          value={mode}
-          onChange={setMode}
+          label={t("advance.kind")}
+          value={kind}
+          onChange={setKind}
           items={[
-            { key: "request", label: t("advance.modeRequest") },
-            { key: "record", label: t("advance.modeRecord") },
+            { key: "advance", label: t("advance.kindAdvance") },
+            { key: "payment", label: t("advance.kindPayment") },
           ]}
         />
-        <p className="m-0 text-[12.5px] text-ink-3">{mode === "request" ? t("advance.requestHint") : t("advance.recordHint")}</p>
         <NumberInput label={t("advance.amount", { currency: po.currency })} required value={amount} onChange={setAmount} scale={minorUnits(po.currency) ?? 2} min="0" error={show("amount")} suffix={<span className="text-[12px] text-ink-4">{po.currency}</span>} autoFocus />
-        {mode === "request" ? (
-          <DateInput label={t("advance.wanted")} value={wanted} onChange={(v) => setWanted(v ?? "")} optional />
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <DateInput label={t("advance.paidOn")} required value={paidOn} onChange={(v) => setPaidOn(v ?? "")} error={show("paid_on")} />
-            <TextInput label={t("advance.reference")} required mono value={reference} onChange={setReference} error={show("reference")} placeholder={t("advance.referencePlaceholder")} />
-          </div>
-        )}
+        <div className="grid gap-3 sm:grid-cols-2">
+          <DateInput label={t("advance.paidOn")} required value={paidOn} onChange={(v) => setPaidOn(v ?? "")} error={submitted && future ? issueText({ code: "paid_on_future" }) : show("payment_date")} />
+          <Select label={t("advance.method")} value={method} onChange={(v) => setMethod(v as OutgoingPayment["method"])} options={METHODS.map(([value, key]) => ({ value, label: lt(`advance.${key}`) }))} />
+        </div>
+        <TextInput label={t("advance.reference")} mono value={reference} onChange={setReference} error={show("bank_reference")} placeholder={t("advance.referencePlaceholder")} optional />
         <Textarea label={t("advance.notes")} value={notes} onChange={setNotes} maxLength={500} optional />
         {error && (
           <p role="alert" className="m-0 text-[13px] text-block-ink">
