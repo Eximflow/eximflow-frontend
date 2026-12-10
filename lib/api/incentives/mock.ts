@@ -32,4 +32,5 @@ export function registerIncentiveMockOps(): void {
   defineMockOp("get_incentive", ({ path }) => mocked(() => m.getIncentive(path!.incentive_id)));
   defineMockOp("create_incentive", ({ body }) => mocked(() => m.createIncentive(body!)));
   defineMockOp("update_incentive", ({ path, body, ifMatch }) => mocked(() => m.updateIncentive(path!.incentive_id, body!, ifMatch)));
+  defineMockOp("list_compliance_calendar", ({ query }) => mocked(() => m.complianceCalendar(query)));
 }
