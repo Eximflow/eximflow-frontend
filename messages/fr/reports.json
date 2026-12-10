@@ -833,7 +833,9 @@
       "kindInvalid": "Choisissez un type de widget",
       "measureInvalid": "Choisissez un chiffre à afficher",
       "groupByInvalid": "Ce rapport ne peut pas être regroupé ainsi",
-      "groupByRequired": "Choisissez l’axe du graphique"
+      "groupByRequired": "Choisissez l’axe du graphique",
+      "teamNotAllowed": "Seuls les administrateurs de l'espace de travail peuvent créer des tableaux de bord pour tous.",
+      "defaultNotAllowed": "Seuls les administrateurs de l'espace de travail peuvent définir le tableau de bord par défaut de l'équipe."
     },
     "add": "Ajouter le widget",
     "addHelp": "Choisissez un rapport, ce qu’il faut afficher et la taille.",
@@ -878,7 +880,11 @@
     "explain": "Expliquer avec Purser",
     "explainQuestion": "Explique le tableau de bord {name} : qu’est-ce qui a changé et qu’est-ce qui demande de l’attention ?",
     "byTitle": "{report} par {by}",
-    "moreRows": "{count, plural, one {# ligne de plus} other {# lignes de plus}} dans le rapport"
+    "moreRows": "{count, plural, one {# ligne de plus} other {# lignes de plus}} dans le rapport",
+    "widgetInvalid": "Ce widget pose problème. Modifiez-le ou retirez-le, puis enregistrez à nouveau.",
+    "staleTitle": "Ce tableau de bord a changé",
+    "staleBody": "Quelqu'un a enregistré une version plus récente. Rechargez pour la voir, puis refaites votre modification.",
+    "reload": "Recharger"
   },
   "ai": {
     "ask": "Poser une question",
