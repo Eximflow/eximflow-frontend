@@ -439,42 +439,6 @@
     "submitEmpty": "Merge",
     "done": "Merged. {contacts, plural, one {# contact} other {# contacts}} and {records, plural, one {# record} other {# records}} moved."
   },
-  "screening": {
-    "results": {
-      "clear": "Clear",
-      "potential_match": "Possible match",
-      "match": "Match"
-    },
-    "states": {
-      "never": "Not screened",
-      "clear": "Clear",
-      "stale": "Screen again",
-      "potential_match": "Possible match",
-      "match": "Match: trade blocked"
-    },
-    "issues": {
-      "lists_required": "Choose the lists you checked.",
-      "date_required": "Enter when you checked.",
-      "date_in_future": "The check can't be in the future.",
-      "note_required": "Say what was found and why it is or isn't this party."
-    },
-    "title": "Screening",
-    "recordTitle": "Record screening",
-    "description": "A sanctions and denied-party check you ran, with what you found.",
-    "submit": "Record screening",
-    "saved": "Screening recorded: {result}",
-    "last": "Checked by {name}",
-    "never": "Not screened against sanctions lists yet.",
-    "fields": {
-      "lists": "Lists checked",
-      "listsHelp": "Add the lists that apply to {country} and your own country too.",
-      "date": "Checked on",
-      "result": "Result",
-      "note": "What you found",
-      "noteHelp": "Needed for a possible match or a match: what was found and why it is or isn't this party.",
-      "reference": "Reference"
-    }
-  },
   "credit": {
     "sources": {
       "internal": "Set by you",
@@ -691,7 +655,6 @@
     "history": "History",
     "historyOf": "History of {name}",
     "merge": "Merge with a duplicate…",
-    "recordScreening": "Record screening",
     "inactiveBanner": "Inactive: kept for past records and still editable, but not offered on new quotations and orders.",
     "comments": "Comments",
     "askPurser": "Ask Purser about this party"

@@ -23,7 +23,6 @@ import type {
   PartyBankAccount,
   PartyCreditLimit,
   PartyRole,
-  PartyScreening,
   RequirementLevel,
   RequirementStage,
   RuleConditions,
@@ -647,30 +646,7 @@ function buildFact(f: FactSpec, i: number): LearnedFact {
   };
 }
 
-/* ---------------- P1: screenings and credit limits ---------------- */
-
-function buildScreenings(): PartyScreening[] {
-  const s = (party: string, i: number, daysAgo: number, result: PartyScreening["result"], lists: string[], note: string | null, by: MockMember): PartyScreening => ({
-    id: uid(`screening:${party}:${i}`),
-    party_id: partyId(party),
-    lists,
-    screened_at: fromNow(-daysAgo * DAY),
-    result,
-    note,
-    reference: `SCR-${String(1000 + i)}`,
-    reviewer_id: by.userId,
-    reviewer_name: by.name,
-    created_at: fromNow(-daysAgo * DAY),
-  });
-  const all = ["UN Security Council consolidated", "OFAC SDN", "EU consolidated financial sanctions", "UK OFSI consolidated"];
-  return [
-    s("rhein-chemie", 1, 30, "clear", all, null, MEMBERS.finance),
-    s("al-noor", 2, 200, "clear", all, null, MEMBERS.finance),
-    s("al-noor", 3, 10, "potential_match", all, "Name similar to a listed entity in another emirate; different trade licence number. Asked for the licence copy.", MEMBERS.finance),
-    s("ningbo", 4, 50, "clear", [...all, "US BIS Entity List"], null, MEMBERS.owner),
-    s("gulf-cargo", 5, 120, "clear", all, null, MEMBERS.finance),
-  ];
-}
+/* ---------------- P1: credit limits ---------------- */
 
 function buildCreditLimits(): PartyCreditLimit[] {
   const day = (d: number) => fromNow(d * DAY).slice(0, 10);
@@ -710,7 +686,6 @@ export interface PartiesSeed {
   bankAccounts: BankRecord[];
   rules: DocumentRequirement[];
   facts: LearnedFact[];
-  screenings: PartyScreening[];
   creditLimits: PartyCreditLimit[];
   figures: Record<string, Figures>;
   dependents: Record<string, Dependent[]>;
@@ -743,7 +718,6 @@ export function partiesSeed(): PartiesSeed {
     bankAccounts: BANKS.map(buildBank),
     rules: RULES.map(buildRule),
     facts,
-    screenings: buildScreenings(),
     creditLimits: buildCreditLimits(),
     figures: Object.fromEntries(SPECS.map((s) => [partyId(s.key), { ...EMPTY_FIGURES, ...s.figures }])),
     dependents: Object.fromEntries(SPECS.map((s) => [partyId(s.key), s.dependents ?? []])),
