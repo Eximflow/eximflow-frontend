@@ -72,6 +72,7 @@ export const PORTS: Record<string, MockPort> = Object.fromEntries(
     port("INMAA", "Chennai", 13.1, 80.3, "Asia/Kolkata"),
     port("INBOM", "Mumbai Airport", 19.09, 72.87, "Asia/Kolkata"),
     port("DEHAM", "Hamburg", 53.55, 10.0, "Europe/Berlin"),
+    port("EGALY", "Alexandria", 31.2, 29.92, "Africa/Cairo"),
     port("NLRTM", "Rotterdam", 51.9, 4.1, "Europe/Amsterdam"),
     port("KRPUS", "Busan", 35.1, 129.0, "Asia/Seoul"),
     port("AEJEA", "Jebel Ali", 25.0, 55.06, "Asia/Dubai"),
@@ -255,7 +256,7 @@ const SPECS: Spec[] = [
   { n: 18, ref: "IMP-0052", party: "ningbo", dir: "import", pol: "CNNGB", pod: "INNSA", incoterm: "FOB", place: "Ningbo", pay: "lc_usance", days: 90, currency: "USD", etd: -10, transit: 18, progress: "sailed", lines: [["bottles", 220, "0.048"]], owner: "demo_purchasing", forwarder: "gulf-cargo", cha: "mundra-cha", vessel: ["East China Pearl", "1102S", "9792233"] },
   { n: 19, ref: "IMP-0049", party: "krakow", dir: "import", pol: "PLGDN", pod: "INNSA", incoterm: "CFR", place: "Nhava Sheva", pay: "advance", currency: "EUR", etd: -30, transit: 27, progress: "arrived", lines: [["solvent", 20, "1.38"]], owner: "demo_purchasing", cha: "mundra-cha", vessel: ["Vistula Bay", "0904E", "9677045"] },
   { n: 20, ref: "EXP-0436", party: "valencia", fcl: false, pol: "INMUN", pod: "ESVLC", incoterm: "DAP", place: "Castellón", pay: "dp", currency: "EUR", etd: 24, transit: 23, progress: "planning", lines: [["sensors", 30, "42.00"]], owner: "demo_ops", cha: "mundra-cha" },
-  { n: 21, ref: "EXP-0429", party: "osaka", pol: "INMAA", pod: "JPUKB", incoterm: "FOB", place: "Chennai", pay: "lc_sight", currency: "JPY", etd: 9, transit: 16, progress: "booked", lines: [["castings", 12, "13200"]], owner: "demo_ops2", cha: "mundra-cha", vessel: ["Seto Harmony", "044E", "9730018"] },
+  { n: 21, ref: "EXP-0429", party: "osaka", pol: "INMAA", pod: "EGALY", incoterm: "FOB", place: "Chennai", pay: "lc_sight", currency: "JPY", etd: 9, transit: 16, progress: "booked", lines: [["castings", 12, "13200"]], owner: "demo_ops2", cha: "mundra-cha", vessel: ["Seto Harmony", "044E", "9730018"] },
 ];
 
 /* ---------------- builders ---------------- */
@@ -468,6 +469,55 @@ function docSpecs(spec: Spec, dg: boolean, food: boolean): DocSpec[] {
   return out;
 }
 
+// BEGIN BM-117 destination requirements (references, registrations, statements)
+/** Demo destination rows for a shipment going to `country` (the rule packs would compute these on the server). */
+export function destinationRequirementsFor(country: string | null | undefined, dueAt: string): RequiredDocument[] {
+  const base = (over: Partial<RequiredDocument> & Pick<RequiredDocument, "document_type_code" | "name" | "requirement_kind" | "provider">): RequiredDocument => ({
+    level: "mandatory",
+    needed_by_stage: "docs",
+    blocks_customs: false,
+    status: "missing",
+    status_label: "Missing",
+    current_document_id: null,
+    lead_time_days: null,
+    due_at: dueAt,
+    overdue: false,
+    owner_user_id: null,
+    sources: [],
+    reasons: [],
+    notes: [],
+    note: null,
+    depends_on: [],
+    buyer_instructions: null,
+    added_manually: false,
+    waived_at: null,
+    waived_by: null,
+    waived_reason: null,
+    statement_documents: [],
+    holds_shipment: false,
+    ...over,
+  });
+  switch (country) {
+    case "EG":
+      return [
+        base({ document_type_code: "REF_ACID", name: "Advance Cargo Information (ACID) number", requirement_kind: "reference", provider: "buyer", reference_label: "ACID number", reference_pattern: "^\\d{19}$", blocks_stage: "docs", holds_shipment: true, sources: ["Egypt import rules (ACI)"], fact_status: "to_verify", fact_verify: "Egypt's ACI scheme applies to this goods category." }),
+      ];
+    case "US":
+      return [
+        base({ document_type_code: "REF_ISF", name: "ISF filing number", requirement_kind: "reference", provider: "broker", reference_label: "ISF number", reference_pattern: "^[A-Z0-9]{8,14}$", blocks_stage: "docs", holds_shipment: true, sources: ["US CBP (10+2)"] }),
+        base({ document_type_code: "STMT_ISPM15", name: "ISPM 15 wood packaging mark", requirement_kind: "statement", provider: "us", statement_text: "All wood packaging used in this shipment is treated and marked according to ISPM 15.", sources: ["ISPM 15"], fact_status: "verified" }),
+      ];
+    case "AE":
+      return [base({ document_type_code: "REG_IMPORT_LICENCE", name: "Importer licence", requirement_kind: "registration", provider: "buyer", registration_type: "importer_licence", sources: ["UAE import rules"], fact_status: "to_verify", fact_verify: "Confirm the buyer's licence category covers this commodity." })];
+    case "DE":
+    case "NL":
+      return [base({ document_type_code: "REG_CBAM", name: "CBAM authorised declarant", requirement_kind: "registration", provider: "buyer", registration_type: "cbam_declarant", status: "approved", status_label: "Approved", sources: ["EU CBAM"], fact_status: "to_verify", fact_verify: "CBAM covers iron and steel, aluminium, cement, fertilisers, hydrogen and electricity. Confirm these goods are in scope." })];
+    default:
+      return [];
+  }
+}
+// END BM-117
+
 function requirementsOf(spec: Spec, id: string, dg: boolean, food: boolean): { reqs: RequiredDocument[]; docs: ShipmentDocument[] } {
   if (spec.progress === "draft") return { reqs: [], docs: [] };
   const reqs: RequiredDocument[] = [];
@@ -548,6 +598,8 @@ function requirementsOf(spec: Spec, id: string, dg: boolean, food: boolean): { r
       });
     }
   }
+  // BM-117: the destination's references, registrations and statements sit beside the documents.
+  if (spec.dir !== "import") reqs.push(...destinationRequirementsFor(PORTS[spec.pod]?.country ?? spec.pod.slice(0, 2), at(spec.etd, -72)));
   return { reqs, docs };
 }
 
