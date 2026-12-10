@@ -1,7 +1,8 @@
 /**
  * In-memory autonomy state for mock mode: the policy table with earned-autonomy stats (the approvals mock
  * records every decision here, as the backend's `ApprovalService._learn` does), gate evidence, accuracy, shadow
- * samples and workspace AI settings. Enforces the API's rules: automations:manage to change a policy, the action
+ * samples and workspace AI settings. Enforces the API's rules: automations:manage to change a policy (settings:manage to change
+ * the workspace settings; the adapter's saveSettings checks custom role ids, a direct putSettings call skips that check), the action
  * must belong to the automation, never-automatic and sensitive classes stay "Always ask", and raising needs the
  * gate (409 `autonomy_gate_not_met`, AG1.3).
  */
@@ -349,7 +350,7 @@ export function putSettings(body: AiWorkspaceSettingsUpdate, ifMatch?: string | 
     ...body,
     desk_case_budget_usd: String(body.desk_case_budget_usd),
     purser_roles: roles,
-    purser_custom_role_ids: body.purser_custom_role_ids ?? settings.purser_custom_role_ids,
+    purser_custom_role_ids: body.purser_custom_role_ids === undefined ? settings.purser_custom_role_ids : (body.purser_custom_role_ids ?? []),
     version: settings.version + 1,
     updated_at: new Date().toISOString(),
   };

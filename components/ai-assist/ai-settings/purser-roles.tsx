@@ -30,7 +30,7 @@ export function PurserRoles() {
   const roles = useRoles();
   if (settings.isLoading || roles.isLoading) {
     return (
-      <div className="border-t border-line-soft px-5 py-4" aria-hidden="true">
+      <div data-testid="purser-roles-loading" className="border-t border-line-soft px-5 py-4" aria-hidden="true">
         <Skeleton className="h-4 w-40" />
         <Skeleton className="mt-3 h-24" />
       </div>
@@ -78,6 +78,8 @@ function PurserRolesForm({ data, roles, onReload }: { data: AiWorkspaceSettings;
 
   const split = useMemo(() => splitRoles(roles), [roles]);
 
+  // Ids the server refused: shown with Remove whatever the mode (in "Only these roles" the live ones show on their own row).
+  const orphans = [...gone].filter((id) => mode !== "chosen" || !split.custom.some((r) => r.id === id));
   const readOnly = !canManage;
   const toggleFixed = (r: Role, on: boolean) => setFixed((s) => new Set(on ? [...s, r] : [...s].filter((x) => x !== r)));
   const toggleCustom = (id: string, on: boolean) => {
@@ -95,7 +97,8 @@ function PurserRolesForm({ data, roles, onReload }: { data: AiWorkspaceSettings;
           digest: data.digest,
           desk_case_budget_usd: data.desk_case_budget_usd,
           purser_roles: mode === "everyone" ? null : [...fixed],
-          purser_custom_role_ids: [...custom],
+          // "Everyone" leaves the custom roles as they are (omitted = unchanged), so a stored dead id cannot block it.
+          ...(mode === "everyone" ? {} : { purser_custom_role_ids: [...custom] }),
         },
       },
       {
@@ -109,7 +112,8 @@ function PurserRolesForm({ data, roles, onReload }: { data: AiWorkspaceSettings;
       },
     );
 
-  const rowClass = "flex min-h-11 items-center rounded-control px-1 touch:min-h-11";
+  const rowClass = "flex items-center rounded-control px-1";
+  const checkClass = "min-h-11 flex-1 items-center";
   return (
     <div data-testid="purser-roles" className="flex flex-col gap-4 border-t border-line-soft px-5 py-4">
       <div>
@@ -136,6 +140,7 @@ function PurserRolesForm({ data, roles, onReload }: { data: AiWorkspaceSettings;
               return (
                 <li key={role} className={rowClass}>
                   <Checkbox
+                    className={checkClass}
                     checked={owner || fixed.has(role)}
                     onChange={(on) => toggleFixed(role, on)}
                     disabled={owner || readOnly}
@@ -150,7 +155,7 @@ function PurserRolesForm({ data, roles, onReload }: { data: AiWorkspaceSettings;
             <ul aria-label={t("switches.purserRoles.customLabel")} className="m-0 grid list-none grid-cols-1 gap-0.5 p-0">
               {split.custom.map((r) => (
                 <li key={r.id} className={cn(rowClass, "flex-wrap gap-x-3")}>
-                  <Checkbox checked={custom.has(r.id)} onChange={(on) => toggleCustom(r.id, on)} disabled={readOnly} label={r.label} invalid={gone.has(r.id)} />
+                  <Checkbox className={checkClass} checked={custom.has(r.id)} onChange={(on) => toggleCustom(r.id, on)} disabled={readOnly} label={r.label} invalid={gone.has(r.id)} />
                   {gone.has(r.id) && (
                     <span role="alert" className="text-[12px] text-block-ink">
                       {t("switches.purserRoles.roleGone")}
@@ -158,10 +163,14 @@ function PurserRolesForm({ data, roles, onReload }: { data: AiWorkspaceSettings;
                   )}
                 </li>
               ))}
-              {[...gone]
-                .filter((id) => !split.custom.some((r) => r.id === id))
-                .map((id) => (
-                  <li key={id} className={cn(rowClass, "gap-3")}>
+            </ul>
+          )}
+        </div>
+      )}
+      {orphans.length > 0 && (
+        <ul aria-label={t("switches.purserRoles.customLabel")} className="m-0 grid list-none grid-cols-1 gap-0.5 p-0">
+              {orphans.map((id) => (
+                  <li key={id} className={cn(rowClass, "min-h-11 gap-3")}>
                     <span role="alert" className="text-[12px] text-block-ink">
                       {t("switches.purserRoles.roleGone")}
                     </span>
@@ -172,9 +181,7 @@ function PurserRolesForm({ data, roles, onReload }: { data: AiWorkspaceSettings;
                     )}
                   </li>
                 ))}
-            </ul>
-          )}
-        </div>
+        </ul>
       )}
       {!readOnly && (
         <div>

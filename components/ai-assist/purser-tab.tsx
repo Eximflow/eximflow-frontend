@@ -78,6 +78,7 @@ export function PurserTab() {
   const chat = usePurserChat(conversationId, { onCreated: setPanelConversation });
   const missing = !!conversationId && chat.thread.isError;
   const archived = chat.conversation?.status === "archived";
+  const notForRole = !access.allowed || isNotForRoleError(chat.error);
 
   // A conversation that no longer exists (another device archived and cleared it, a new workspace) starts over.
   useEffect(() => {
@@ -120,15 +121,15 @@ export function PurserTab() {
       </div>
       <div data-purser-scroll className="shell-scroll min-h-0 flex-1 overflow-y-auto px-4 py-5">
         {missing ? (
-          <PurserIntro prompts={prompts} onPick={(text) => void chat.ask(text)} compact />
+          <PurserIntro prompts={prompts} onPick={notForRole ? undefined : (text) => void chat.ask(text)} compact />
         ) : (
-          <Thread chat={chat} compact showSources empty={<PurserIntro prompts={prompts} onPick={(text) => void chat.ask(text)} compact />} />
+          <Thread chat={chat} compact showSources empty={<PurserIntro prompts={prompts} onPick={notForRole ? undefined : (text) => void chat.ask(text)} compact />} />
         )}
       </div>
       <div className="shrink-0 border-t border-line-soft bg-panel px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-3">
         {archived ? (
           <p className="m-0 px-1 pb-2 text-[12.5px] text-ink-4">{t("page.archivedNote")}</p>
-        ) : !access.allowed || isNotForRoleError(chat.error) ? (
+        ) : notForRole ? (
           <PurserNotForRole compact />
         ) : (
           <Composer ref={composer} id="assist-purser-composer" compact onAsk={(text) => chat.ask(text)} onStop={chat.stop} streaming={chat.streaming && !chat.stopping} />

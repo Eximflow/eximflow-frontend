@@ -284,7 +284,7 @@ export function PurserScreen() {
                     onRestore={() => setArchived(false)}
                     empty={
                       <div className="flex flex-col items-center gap-5">
-                        <PurserIntro prompts={prompts} onPick={pick} />
+                        <PurserIntro prompts={prompts} onPick={notForRole ? undefined : pick} />
                         {!conversationId && <SkillPicker value={skill} onChange={setSkill} />}
                       </div>
                     }
