@@ -198,6 +198,7 @@ test.describe("parties", () => {
       // The app refreshes an open record by itself when someone else saves it (realtime and refetching), which would
       // hand B the new version before it saves. B's copy is pinned to what it first loaded, as after a dropped link,
       // until B presses Save; the 412 and the reload after it then see the real record.
+      await other.page.route("**/stream**", (route) => route.abort());
       let pinned: { response: APIResponse; body: Buffer } | null = null;
       let pin = true;
       await other.page.route(new RegExp(`/api/v1/parties/${base.id}(\\?.*)?$`), async (route) => {
