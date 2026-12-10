@@ -59,3 +59,40 @@ test.describe("licences on the real-API screens (LIC-01 to LIC-03)", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
   });
 });
+
+test.describe("390 px phone layout (LIC-02, LIC-03)", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  const noOverflow = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  const tall = async (loc: ReturnType<Page["locator"]>) => {
+    for (const el of await loc.all()) {
+      if (!(await el.isVisible())) continue;
+      const box = await el.boundingBox();
+      expect(box?.height ?? 0, await el.innerText()).toBeGreaterThanOrEqual(43.5);
+    }
+  };
+
+  test("the licence record: tabs fit and reach every tab", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/licences");
+    await page.getByText("0310876543").first().click();
+    await expect(page.getByRole("tab", { name: /Import entitlement/ })).toBeVisible();
+    await noOverflow(page);
+    await tall(page.getByRole("tab"));
+    await page.getByRole("tab", { name: /Links/ }).click();
+    await expect(page.getByText("SB 7338701")).toBeVisible();
+    await expect(page.getByText(/follows its claim/)).toBeVisible();
+    await noOverflow(page);
+  });
+
+  test("the new-licence dialog fits and its controls are touch sized", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/licences?new=1");
+    const dialog = page.getByRole("dialog", { name: "New licence" });
+    await expect(dialog).toBeVisible();
+    await noOverflow(page);
+    await tall(dialog.getByRole("button"));
+    await tall(dialog.getByRole("combobox"));
+    await tall(dialog.getByRole("textbox"));
+  });
+});

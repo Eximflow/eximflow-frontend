@@ -315,8 +315,11 @@ export function licenceStatus(l: Pick<Licence, "status" | "eo_required_value" | 
   return "active";
 }
 
-/** A licence on which links may be added or removed and closure recorded: not closed and, for closure, not already applied. */
-export const licenceIsOpen = (l: Pick<Licence, "status">): boolean => l.status === "active" || l.status === "obligation_fulfilled";
+/** Links can be added or removed on any licence that is not closed (backend `_writable`): expired and closure-applied ones still take them. */
+export const licenceIsOpen = (l: Pick<Licence, "status">): boolean => l.status !== "closed";
+
+/** The obligation is discharged: met, or the licence is already being closed or closed. An expired period is not discharge. */
+export const licenceObligationDone = (l: Pick<Licence, "status">): boolean => l.status === "obligation_fulfilled" || l.status === "closure_applied" || l.status === "closed";
 
 /** An item or licence flagged by the backend as imported past its entitlement. */
 export const isOverEntitlement = (x: { warnings: readonly string[] }): boolean => x.warnings.includes("over_entitlement");

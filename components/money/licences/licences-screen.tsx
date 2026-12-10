@@ -61,7 +61,7 @@ export function LicencesScreen() {
         id: "obligation",
         header: t("licence.obligation"),
         width: 230,
-        value: (r) => Number(licenceProgress(r, today).eoFulfilledPct),
+        value: (r) => (r.amounts_visible ? Number(licenceProgress(r, today).eoFulfilledPct) : -1),
         cell: (r) => {
           const p = licenceProgress(r, today);
           return (
@@ -71,7 +71,7 @@ export function LicencesScreen() {
               ) : (
                 <TableMoney amount={null} currency={r.currency} visible={false} />
               )}
-              <Meter pct={Number(p.eoFulfilledPct)} label={t("licence.eoFulfilled")} tone={p.tone === "ok" ? "ok" : p.tone === "block" ? "block" : p.tone === "warn" ? "warn" : "info"} />
+              {r.amounts_visible && <Meter pct={Number(p.eoFulfilledPct)} label={t("licence.eoFulfilled")} tone={p.tone === "ok" ? "ok" : p.tone === "block" ? "block" : p.tone === "warn" ? "warn" : "info"} />}
             </span>
           );
         },

@@ -12,7 +12,7 @@ import * as ops from "@/lib/api/core/ops";
 import { incentivesApi, incentivesHttp, incentivesMock, type Licence } from "@/lib/api/incentives";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
-import { CreateLicenceDialog, TransitionDialog } from "../licence-dialogs";
+import { CreateLicenceDialog, DeclarationLinkDialog, TransitionDialog } from "../licence-dialogs";
 import { LicenceScreen } from "../licence-screen";
 import { LicencesScreen } from "../licences-screen";
 
@@ -21,6 +21,23 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/licences",
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
   useSearchParams: () => new URLSearchParams(url.query),
+}));
+
+const decls = vi.hoisted(() => ({
+  list: [
+    { id: "d-exp", number: "SB 100", type_name: "Shipping bill", status: "filed", trade_direction: "export", currency: "INR" },
+    { id: "d-imp", number: "BE 200", type_name: "Bill of entry", status: "cleared", trade_direction: "import", currency: "INR" },
+    { id: "d-draft", number: "SB 101", type_name: "Shipping bill", status: "draft", trade_direction: "export", currency: "INR" },
+  ],
+  lines: [
+    { line_no: 1, description: "Pigment A", value: "1000.00" },
+    { line_no: 2, description: "Pigment B", value: "2000.00" },
+  ],
+}));
+vi.mock("@/lib/api/customs", async (orig) => ({
+  ...(await orig<typeof import("@/lib/api/customs")>()),
+  useCustomsDeclarations: () => ({ items: decls.list, query: { isLoading: false } }),
+  useCustomsDeclaration: (id: string | null) => ({ data: id ? { ...decls.list.find((d) => d.id === id), lines: decls.lines } : null }),
 }));
 
 let client: QueryClient;
@@ -173,5 +190,77 @@ describe("AC5 nothing India-only left in the adapter", () => {
       expect(text, f).not.toMatch(/advance_authorisation/);
       expect(text, f).not.toMatch(/MOCK:.*\/licences/);
     }
+  });
+});
+
+describe("hidden amounts (a role without finance:read)", () => {
+  it("shows no percentage or meter, only Hidden for your role", async () => {
+    setCurrentDemo("demo_sales");
+    const aa = await byNumber("0310876543");
+    expect(aa.amounts_visible).toBe(false);
+    expect(aa.eo_required_value).toBeNull();
+
+    const list = renderIt(<LicencesScreen />);
+    const table = await screen.findByRole("table", { name: "Licences" });
+    const row = (await within(table).findByText("0310876543")).closest('[role="row"]') as HTMLElement;
+    expect(within(row).queryByRole("meter")).toBeNull();
+    expect(row).toHaveTextContent("Hidden for your role");
+    expect(row.textContent).not.toMatch(/\d+%/);
+    list.unmount();
+
+    renderIt(<LicenceScreen id={aa.id} />);
+    expect(await screen.findByText("0310876543")).toBeInTheDocument();
+    expect(screen.queryAllByRole("meter")).toHaveLength(0);
+    expect(document.body.textContent).not.toMatch(/\b0%/);
+    expect(screen.getAllByText("Hidden for your role").length).toBeGreaterThan(0);
+  });
+});
+
+describe("writes follow the backend: only a closed licence refuses links", () => {
+  it("an expired and a closure-applied licence still take and drop links; a closed one refuses", async () => {
+    const aa = await byNumber("0310876543");
+    const applied = await incentivesApi.transitionLicence(aa.id, { to: "closure_applied", reference: "A-1", on: "2026-12-01" }, aa.version);
+    const link = { kind: "export" as const, document_ref: "SB 55", document_date: "2026-12-01", line_no: 5, value: "100.00" };
+    const linked = await incentivesApi.linkLicence(aa.id, link, applied.version);
+    expect(linked.status).toBe("closure_applied");
+    const manual = linked.links.find((k) => k.document_ref === "SB 55")!;
+    const dropped = await incentivesApi.deleteLicenceLink(aa.id, manual.id, linked.version);
+    const closed = await incentivesApi.transitionLicence(aa.id, { to: "closed", reference: "A-1", on: "2026-12-02" }, dropped.version);
+    expect(closed.closed_on).toBe("2026-12-02");
+    expect(await code(incentivesApi.linkLicence(aa.id, link, closed.version))).toBe("licence_closed");
+    expect(await code(incentivesApi.deleteLicenceLink(aa.id, manual.id, closed.version))).toBe("licence_closed");
+  });
+
+  it("the transition is checked before the version", async () => {
+    const aa = await byNumber("0310876543");
+    expect(await code(incentivesApi.transitionLicence(aa.id, { to: "closed", reference: "R", on: "2026-12-02" }, 99))).toBe("invalid_transition");
+  });
+});
+
+describe("DeclarationLinkDialog", () => {
+  it("lists only filed declarations, sends the picked lines, and asks for the item on an import", async () => {
+    const aa = await byNumber("0310876543");
+    const spy = vi.spyOn(incentivesMock, "linkLicenceDeclaration").mockResolvedValue(aa);
+    const onClose = vi.fn();
+    renderIt(<DeclarationLinkDialog licence={aa} onClose={onClose} />);
+    const pick = screen.getByRole("combobox", { name: /Declaration/ });
+    fireEvent.click(pick);
+    const names = screen.getAllByRole("option").map((o) => o.textContent ?? "");
+    expect(names.some((n) => n.includes("SB 101"))).toBe(false);
+    fireEvent.click(screen.getByRole("option", { name: /SB 100/ }));
+    expect(screen.queryByRole("combobox", { name: /Licence item/ })).toBeNull();
+    fireEvent.click(await screen.findByRole("checkbox", { name: /Pigment B/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Link lines" }));
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(spy).toHaveBeenLastCalledWith(aa.id, { customs_declaration_id: "d-exp", line_nos: [2], item_id: null }, aa.version);
+
+    onClose.mockClear();
+    renderIt(<DeclarationLinkDialog licence={aa} onClose={onClose} />);
+    fireEvent.click(screen.getAllByRole("combobox", { name: /Declaration/ }).at(-1)!);
+    fireEvent.click(screen.getByRole("option", { name: /BE 200/ }));
+    expect(await screen.findByRole("combobox", { name: /Licence item/ })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: "Link lines" }).at(-1)!);
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(spy).toHaveBeenLastCalledWith(aa.id, { customs_declaration_id: "d-imp", line_nos: null, item_id: aa.items[0]!.id }, aa.version);
   });
 });

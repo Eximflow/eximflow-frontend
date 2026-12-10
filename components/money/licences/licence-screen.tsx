@@ -5,7 +5,7 @@ import { useState } from "react";
 import { RecordPage } from "@/components/patterns";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { Button, Callout, ConfirmDialog, Pill, useToast } from "@/components/ui";
-import { isOverEntitlement, licenceIsOpen, licenceProgress, useDeleteLicenceLink, useLicence, useLicenceRelief, type Licence, type LicenceLink } from "@/lib/api/incentives";
+import { isOverEntitlement, licenceIsOpen, licenceObligationDone, licenceProgress, useDeleteLicenceLink, useLicence, useLicenceRelief, type Licence, type LicenceLink } from "@/lib/api/incentives";
 import * as D from "@/lib/api/payments/decimal";
 import { cn } from "@/lib/cn";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -31,7 +31,8 @@ export function LicenceScreen({ id }: { id: string }) {
   const allowed = l ? D.sum(l.items.map((i) => i.allowed_value)) : "0";
   const used = l ? D.sum(l.items.map((i) => i.used_value)) : "0";
   const open = !!l && licenceIsOpen(l);
-  const canApply = !!l && (open || l.status === "expired");
+  const canApply = !!l && open && l.status !== "closure_applied";
+  const shown = !!l?.amounts_visible;
 
   return (
     <>
@@ -54,8 +55,8 @@ export function LicenceScreen({ id }: { id: string }) {
           facts:
             l && p
               ? [
-                  { label: t("licence.importUsed"), value: `${p.importUsedPct}%` },
-                  { label: t("licence.eoFulfilled"), value: `${p.eoFulfilledPct}%` },
+                  { label: t("licence.importUsed"), value: shown ? `${p.importUsedPct}%` : <Amount amount={null} currency={l.currency} visible={false} /> },
+                  { label: t("licence.eoFulfilled"), value: shown ? `${p.eoFulfilledPct}%` : <Amount amount={null} currency={l.currency} visible={false} /> },
                   { label: t("licence.eoRemaining"), value: <Amount amount={p.eoRemaining} currency={l.currency} visible={l.amounts_visible} /> },
                   {
                     label: t("licence.eoDue"),
@@ -103,7 +104,7 @@ export function LicenceScreen({ id }: { id: string }) {
             ? {
                 deadlines: [
                   { id: "import", label: t("licence.importValidity"), at: `${l.import_valid_until}T23:59:00Z`, done: l.import_valid_until < today },
-                  { id: "eo", label: t("licence.eoDue"), at: `${l.eo_due_on}T23:59:00Z`, done: l.status !== "active" },
+                  { id: "eo", label: t("licence.eoDue"), at: `${l.eo_due_on}T23:59:00Z`, done: licenceObligationDone(l) },
                   ...(l.closing_due_on ? [{ id: "closing", label: tm("licences.closingDue"), at: `${l.closing_due_on}T23:59:00Z`, done: l.status === "closed" }] : []),
                 ],
               }
@@ -128,7 +129,7 @@ function Entitlement({ l, allowed, used }: { l: Licence; allowed: string; used: 
       </p>
       <ul className="m-0 flex list-none flex-col divide-y divide-line-soft rounded-card border border-line-soft bg-panel p-0">
         {l.items.map((i) => {
-          const pct = i.allowed_value != null && D.isPositive(i.allowed_value) ? Number(D.share(i.used_value ?? "0", i.allowed_value, 1)) : 0;
+          const pct = i.allowed_value != null && D.isPositive(i.allowed_value) ? Number(D.share(i.used_value ?? "0", i.allowed_value, 1)) : null;
           return (
             <li key={i.id} className="grid gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_minmax(17rem,22rem)] sm:items-center sm:gap-6">
               <span className="flex min-w-0 flex-col gap-0.5">
@@ -152,7 +153,7 @@ function Entitlement({ l, allowed, used }: { l: Licence; allowed: string; used: 
                     {t("licence.of")} <Amount amount={i.allowed_value} currency={l.currency} visible={l.amounts_visible} className="text-[12.5px]" />
                   </span>
                 </span>
-                <Meter pct={pct} label={i.description} tone={pct > 100 || isOverEntitlement(i) ? "warn" : "info"} />
+                {pct !== null && l.amounts_visible && <Meter pct={pct} label={i.description} tone={pct > 100 || isOverEntitlement(i) ? "warn" : "info"} />}
               </span>
             </li>
           );
@@ -179,14 +180,14 @@ function Obligation({ l, closing }: { l: Licence; closing: string | null }) {
             {t("licence.eoRequired")} <Amount amount={l.eo_required_value} currency={l.currency} visible={l.amounts_visible} className="text-[12.5px]" />
           </div>
         </div>
-        <Meter className="mt-3" pct={pct} label={t("licence.eoFulfilled")} tone={pct >= 100 ? "ok" : "info"} />
+        {l.amounts_visible && <Meter className="mt-3" pct={pct} label={t("licence.eoFulfilled")} tone={pct >= 100 ? "ok" : "info"} />}
         {l.duty_saved != null && D.isPositive(l.duty_saved) && (
           <p className="m-0 mt-3 text-[12.5px] text-ink-4">
             {tm("licences.dutySaved")}: <Amount amount={l.duty_saved} currency={l.currency} visible={l.amounts_visible} className="text-[12.5px]" />
           </p>
         )}
         {closing && <p className="m-0 mt-2 text-[12.5px] text-ink-3">{tm("licences.closure.closing", { closing })}</p>}
-        {l.eodc_ref && <p className="m-0 mt-2 text-[12.5px] text-ink-3">{tm("licences.closure.recorded", { ref: l.eodc_ref })}{l.closed_on ? ` · ${tm("licences.closure.closedOn", { date: formatDate(l.closed_on) })}` : ""}</p>}
+        {l.eodc_ref && <p className="m-0 mt-2 text-[12.5px] text-ink-3">{tm("licences.closure.recorded", { ref: l.eodc_ref })}{l.closed_on && l.status === "closed" ? ` · ${tm("licences.closure.closedOn", { date: formatDate(l.closed_on) })}` : ""}</p>}
       </div>
       {exports.length === 0 ? <p className="m-0 text-[13px] text-ink-4">{t("licence.noExports")}</p> : <LinkList l={l} links={exports} canWrite={false} />}
     </div>

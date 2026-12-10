@@ -888,7 +888,7 @@ function applyLink(l: Licence, link: Licence["links"][number]): void {
 }
 
 function openForLinks(l: Licence): void {
-  if (licenceStatus(l, today()) === "closed" || l.status === "closure_applied" || l.status === "closed") throw licenceError("licence_closed");
+  if (l.status === "closed") throw licenceError("licence_closed");
 }
 
 export function linkLicence(id: string, body: LicenceLinkCreate, ifMatch?: string | number | null): Licence {
@@ -966,6 +966,7 @@ export function deleteLicenceLink(id: string, linkId: string, ifMatch?: string |
   requireWrite();
   const l = findLicence(id);
   checkVersion(l.version, ifMatch, true);
+  openForLinks(l);
   const link = l.links.find((k) => k.id === linkId);
   if (!link) throw notFound("licence_not_found");
   if (link.source === "claim") throw licenceError("link_from_claim");
@@ -985,17 +986,13 @@ export function deleteLicenceLink(id: string, linkId: string, ifMatch?: string |
 export function transitionLicence(id: string, body: LicenceTransition, ifMatch?: string | number | null): Licence {
   requireWrite();
   const l = findLicence(id);
-  checkVersion(l.version, ifMatch, true);
   const current = licenceRead(l).status;
   const ok = body.to === "closure_applied" ? current === "active" || current === "obligation_fulfilled" || current === "expired" : current === "closure_applied";
   if (!ok) throw licenceError("invalid_transition");
-  if (body.to === "closure_applied") {
-    l.status = "closure_applied";
-    l.closing_due_on = null;
-  } else {
-    l.status = "closed";
-    l.closed_on = body.on;
-  }
+  checkVersion(l.version, ifMatch, true);
+  l.status = body.to;
+  l.closed_on = body.on;
+  if (body.to === "closure_applied") l.closing_due_on = null;
   l.eodc_ref = body.reference;
   l.version += 1;
   l.updated_at = now();
