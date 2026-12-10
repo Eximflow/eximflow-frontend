@@ -3,49 +3,46 @@
  * `VendorBill`. List rows carry no lines or allocations (those come with the detail).
  */
 import { toPlain, tryDec } from "@/lib/api/products/decimal";
+import type { Schema } from "@/lib/api/core/typed";
 import type { VendorBill, VendorBillAllocation, VendorBillCategory, VendorBillLine, VendorBillQuery, VendorBillStatus } from "./types";
 
 const plain = (v: string | null | undefined): string => (v == null ? "0" : tryDec(v) ? toPlain(v) : v);
 
-type RealStatus = "draft" | "approved" | "partially_paid" | "paid" | "cancelled";
+type RealStatus = Schema<"VendorBillStatus">;
+type RealCategory = Schema<"CostCategory">;
+type RealBillLine = Schema<"VendorBillLineRead">;
 
-export interface RealVendorBill {
-  id: string;
-  supplier_id: string;
-  supplier_name?: string | null;
-  supplier_bill_number: string;
-  bill_date: string;
-  due_date: string | null;
-  currency: string;
-  status: RealStatus;
-  status_label?: string;
-  subtotal_amount: string;
-  tax_amount: string;
-  total_amount: string;
-  settled_amount: string;
-  outstanding_amount: string;
-  allocated_amount?: string | null;
-  notes: string | null;
-  archived_at: string | null;
-  version: number;
-  created_at: string;
-  lines?: RealBillLine[];
+/** A bill row (list rows carry no lines; the detail adds `lines`, each with its shipment allocations). */
+export type RealVendorBill = Schema<"VendorBillRead"> & { lines?: RealBillLine[] };
+
+const CATEGORY: Record<RealCategory, VendorBillCategory> = {
+  freight: "freight",
+  customs_broker: "customs_broker",
+  transport: "transport",
+  inspection: "inspection",
+  bank_charges: "bank",
+  insurance: "insurance",
+  port: "port",
+  processing: "other",
+  other: "other",
+};
+const category = (c: RealCategory | null | undefined): VendorBillCategory => (c ? (CATEGORY[c] ?? "other") : "other");
+const categoryToApi = (c: VendorBillCategory): RealCategory => (c === "bank" ? "bank_charges" : c);
+
+/**
+ * A cancelled bill has no place among what we owe, and the screen has no "cancelled" status: those bills are left
+ * out (the list asks only for the live statuses; `vendorBillFromApi` never sees one from it).
+ */
+const LIVE: RealStatus[] = ["draft", "approved", "partially_paid", "paid"];
+const STATUS: Record<RealStatus, VendorBillStatus> = { draft: "unpaid", approved: "unpaid", partially_paid: "partly_paid", paid: "paid", cancelled: "unpaid" };
+const TO_REAL: Record<VendorBillStatus, RealStatus[]> = { unpaid: ["draft", "approved"], partly_paid: ["partially_paid"], paid: ["paid"], disputed: [] };
+
+/** What is allocated to shipments: the backend's `allocated_amount`, else the total less `unallocated_amount` (both only on service bills). */
+function allocatedOf(r: RealVendorBill): string {
+  if (r.allocated_amount != null) return plain(r.allocated_amount);
+  if (r.unallocated_amount != null) return plain(String(Number(r.total_amount) - Number(r.unallocated_amount)));
+  return "0";
 }
-
-interface RealBillLine {
-  id: string;
-  cost_category?: string | null;
-  description: string;
-  line_amount: string;
-  tax_amount?: string;
-  allocations?: { id: string; shipment_id: string | null; shipment_ref?: string | null; amount: string }[];
-}
-
-const CATEGORIES = ["freight", "customs_broker", "transport", "inspection", "bank", "insurance", "port", "other"];
-const category = (c: string | null | undefined): VendorBillCategory => (c && CATEGORIES.includes(c) ? (c as VendorBillCategory) : "other");
-
-const STATUS: Record<RealStatus, VendorBillStatus> = { draft: "unpaid", approved: "unpaid", partially_paid: "partly_paid", paid: "paid", cancelled: "disputed" };
-const TO_REAL: Record<VendorBillStatus, RealStatus[]> = { unpaid: ["draft", "approved"], partly_paid: ["partially_paid"], paid: ["paid"], disputed: ["cancelled"] };
 
 export function vendorBillFromApi(r: RealVendorBill): VendorBill {
   return {
@@ -63,7 +60,7 @@ export function vendorBillFromApi(r: RealVendorBill): VendorBill {
     paid_amount: plain(r.settled_amount),
     outstanding_amount: plain(r.outstanding_amount),
     allocations: (r.lines ?? []).flatMap((l) => l.allocations ?? []).filter((a) => a.shipment_id).map((a): VendorBillAllocation => ({ id: a.id, shipment_id: a.shipment_id as string, shipment_ref: a.shipment_ref ?? null, amount: plain(a.amount) })),
-    allocated_amount: plain(r.allocated_amount),
+    allocated_amount: allocatedOf(r),
     status: STATUS[r.status] ?? "unpaid",
     status_label: r.status_label ?? r.status,
     notes: r.notes,
@@ -74,11 +71,18 @@ export function vendorBillFromApi(r: RealVendorBill): VendorBill {
   };
 }
 
-/** The backend's list filters: its own statuses and `supplier_id`; shipment and category filters are not on the list. */
+/**
+ * The backend's list filters: its own statuses, `supplier_id`, `shipment_id` and `cost_category`. The shipment-costs
+ * segment lists service bills only (`kind: "service"`); goods bills belong to the supplier-bills segment.
+ */
 export function vendorBillQueryToApi(q: VendorBillQuery = {}) {
+  const status = q.status?.length ? [...new Set(q.status.flatMap((s) => TO_REAL[s]))] : LIVE;
   return {
+    kind: "service" as const,
     supplier_id: q.vendor_id,
-    status: q.status?.flatMap((s) => TO_REAL[s]),
+    shipment_id: q.shipment_id,
+    cost_category: q.category ? categoryToApi(q.category) : undefined,
+    status,
     q: q.q,
     include_archived: q.include_archived,
     cursor: q.cursor,

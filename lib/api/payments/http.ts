@@ -30,7 +30,12 @@ export const paymentsHttp: PaymentsApi = {
   cancelForward: (fid, body, version) => request<ForwardContract>(`/fx-contracts/${id(fid)}/cancel`, { method: "POST", body, ifMatch: etagFor(version) }),
 
   // The list maps the backend's real bill rows (no lines or allocations on a list row).
-  vendorBills: (query) => request<Page<RealVendorBill>>("/vendor-bills", { query: q(vendorBillQueryToApi(query)) }).then((p) => ({ ...p, items: p.items.map(vendorBillFromApi) })),
+  vendorBills: (query) => {
+    const params = vendorBillQueryToApi(query);
+    // The backend has no "disputed" status: asking for only that matches nothing (an empty status list would match everything).
+    if (query?.status?.length && params.status.length === 0) return Promise.resolve<Page<VendorBill>>({ items: [], next_cursor: null });
+    return request<Page<RealVendorBill>>("/vendor-bills", { query: q(params) }).then((p) => ({ ...p, items: p.items.map(vendorBillFromApi) }));
+  },
   vendorBill: (bid) => request<RealVendorBill>(`/vendor-bills/${id(bid)}`).then(vendorBillFromApi),
   // MOCK: POST /vendor-bills not in openapi.json.
   createVendorBill: (body, opts) => request<VendorBill>("/vendor-bills", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),

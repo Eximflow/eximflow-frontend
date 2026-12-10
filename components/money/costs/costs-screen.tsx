@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArchiveDialog, DataTable, DateText, ErrorPanel, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { Button, Callout, KeyValueList, MoneyInput, PartyChip, Segmented, Skeleton, useToast } from "@/components/ui";
-import { useArchiveVendorBill, useUpdateVendorBill, useVendorBill, useVendorBills, useVendors, type VendorBill, type VendorBillStatus } from "@/lib/api/payments";
+import { useArchiveVendorBill, useUpdateVendorBill, useVendorBill, useVendorBills, useVendors, type VendorBill, type VendorBillCategory, type VendorBillStatus } from "@/lib/api/payments";
 import * as D from "@/lib/api/payments/decimal";
+import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Drawer, Amount, MoneyTabs, StatusPill, inValues, useMoneyAccess, useMoneyT, useSetParams, useUrlFlag, useFittedColumns } from "../shared";
 import { SupplierBillsScreen } from "./supplier-bills-screen";
@@ -64,8 +65,12 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
     [t],
   );
   const list = useListState<VendorBill>({ page: "vendor-bills", fields, quickFilters: quick, defaults: { sort: [{ id: "bill_date", desc: true }] } });
-  const bills = useVendorBills({ status: inValues(list.clauses, "status") as VendorBillStatus[] | undefined, vendor_id: inValues(list.clauses, "vendor")?.[0], include_archived: list.archived, limit: 100 });
-  const rows = useMemo(() => list.apply(bills.items, { search: (r) => [r.bill_no, r.vendor_name, ...r.allocations.map((a) => a.shipment_ref)].join(" ") }), [list, bills.items]);
+  // The backend filters by one cost category at a time.
+  const category = inValues(list.clauses, "category")?.[0] as VendorBillCategory | undefined;
+  const bills = useVendorBills({ status: inValues(list.clauses, "status") as VendorBillStatus[] | undefined, vendor_id: inValues(list.clauses, "vendor")?.[0], category, include_archived: list.archived, limit: 100 });
+  // A list row carries no lines to read a category from: the backend already matched the chosen `cost_category`, so that category stands in.
+  const listed = useMemo(() => (category ? bills.items.map((b) => (b.lines.length ? b : { ...b, lines: [{ id: `${b.id}:${category}`, category, description: "", amount: "0", tax_amount: "0" }] })) : bills.items), [bills.items, category]);
+  const rows = useMemo(() => list.apply(listed, { search: (r) => [r.bill_no, r.vendor_name, ...r.allocations.map((a) => a.shipment_ref)].join(" ") }), [list, listed]);
 
   const columns = useMemo<TableColumn<VendorBill>[]>(
     () => [
@@ -81,7 +86,12 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
         width: 150,
         header: t("costs.shipments"),
         value: (r) => r.allocations.map((a) => a.shipment_ref).join(", "),
-        cell: (r) => (r.allocations.length ? <span className="mono block truncate text-[12px] text-ink-3">{r.allocations.map((a) => a.shipment_ref).join(", ")}</span> : <span className="text-warn-ink text-[12.5px]">{t("costs.notAllocated")}</span>),
+        cell: (r) => {
+          // A list row has no allocation lines: judge from the amount allocated to shipments.
+          if (r.allocations.length) return <span className="mono block truncate text-[12px] text-ink-3">{r.allocations.map((a) => a.shipment_ref).join(", ")}</span>;
+          if (D.isPositive(r.allocated_amount)) return <span className="text-[12.5px] text-ink-3">{t("costs.allocatedOf", { allocated: formatMoney({ amount: r.allocated_amount, currency: r.currency }, { display: "code" }), total: formatMoney({ amount: r.total, currency: r.currency }, { display: "code" }) })}</span>;
+          return <span className="text-warn-ink text-[12.5px]">{t("costs.notAllocated")}</span>;
+        },
         card: "hidden",
       },
       { id: "status", width: 130, header: t("costs.statusLabel"), kind: "status", value: (r) => r.status, cell: (r) => <StatusPill tone={tone(r.status)}>{t(`costs.status.${r.status}`)}</StatusPill>, card: "badge" },
