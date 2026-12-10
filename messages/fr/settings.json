@@ -134,6 +134,10 @@
     "billing": {
       "label": "Facturation et abonnement",
       "description": "Abonnement, licences, consommation et factures"
+    },
+    "purchasing": {
+      "label": "Achats",
+      "description": "Tolérances de rapprochement, sur-réception et alertes d'expiration"
     }
   },
   "home": {

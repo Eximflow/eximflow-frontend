@@ -134,6 +134,10 @@
     "billing": {
       "label": "Billing and plan",
       "description": "Plan, seats, usage and invoices"
+    },
+    "purchasing": {
+      "label": "Purchasing",
+      "description": "Matching tolerances, over-receipt and expiry alerts"
     }
   },
   "home": {

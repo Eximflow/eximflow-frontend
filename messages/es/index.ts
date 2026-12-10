@@ -31,7 +31,9 @@ import ai from "./ai.json";
 import purser from "./purser.json";
 import apiKeys from "./api-keys.json"; // SET-19 (#165)
 import webhooks from "./webhooks.json"; // SET-20 (#167)
+import purchasingSettings from "./purchasing-settings.json"; // SET-01 Purchasing (#168)
 import entities from "./entities.json";
+import realisedFx from "./realised-fx.json"; // #169
 
 const es = {
   common,
@@ -64,7 +66,9 @@ const es = {
   purser,
   "api-keys": apiKeys, // SET-19 (#165)
   webhooks, // SET-20 (#167)
+  "purchasing-settings": purchasingSettings, // SET-01 Purchasing (#168)
   entities,
+  "realised-fx": realisedFx,
 };
 
 export default es;

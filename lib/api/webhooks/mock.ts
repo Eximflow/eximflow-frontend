@@ -58,7 +58,7 @@ function fixedRef(role: Role): RoleRef {
 }
 function customRef(id: string): RoleRef {
   const r = customRolesTable.maybe(id);
-  return { role: null, custom_role_id: id, label: r?.label ?? "" };
+  return { role: null, custom_role_id: id, label: r?.name ?? "" };
 }
 
 function row(n: number, url: string, events: string[], actsAs: RoleRef, extra: Partial<Row> = {}): Row {

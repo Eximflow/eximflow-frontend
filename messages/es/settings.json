@@ -134,6 +134,10 @@
     "billing": {
       "label": "Facturación y plan",
       "description": "Plan, puestos, uso y facturas"
+    },
+    "purchasing": {
+      "label": "Compras",
+      "description": "Tolerancias de conciliación, recepción en exceso y alertas de caducidad"
     }
   },
   "home": {
