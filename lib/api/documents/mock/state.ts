@@ -1195,6 +1195,27 @@ export function finalize(id: string): FinalizeResult {
   return { document: structuredClone(doc), generated_document: row ? structuredClone(row.gen) : null, closed_approval_ids: closed };
 }
 
+// --- #134 signing: signed version (begin) ---------------------------------------------------------------------
+/**
+ * The signed file of a finalised document is its next version (E08, `finalize_document` with `sign`): a new current
+ * document, locked and `signed: true`, that supersedes the finalised one. Called by the signing mock after
+ * `finalize`; a generated document's data goes with it so the new version opens like the old one.
+ */
+export function addSignedVersion(id: string): DocumentRead {
+  const doc = docOf(id);
+  const at = now();
+  const newDocId = newId("document");
+  const version = Math.max(...lineage(doc).map((v) => v.version)) + 1;
+  const next: DocumentRead = { ...structuredClone(doc), id: newDocId, version, supersedes_id: doc.id, is_current: true, signed: true, created_at: at, updated_at: at, row_version: 1, sha256: sha(newDocId) };
+  for (const v of lineage(doc)) if (v.is_current) touch(v, { is_current: false });
+  state.docs.push(next);
+  const row = genOfDoc(id);
+  if (row) state.gens.push({ ...structuredClone(row), gen: { ...structuredClone(row.gen), id: newId("generated"), document_id: newDocId, document_version: version } });
+  emit("document.signed", "document", newDocId, { supersedes_id: doc.id, document_type_code: doc.document_type_code, doc_number: doc.doc_number, shipment_id: doc.shipment_id });
+  return structuredClone(next);
+}
+// --- #134 signing: signed version (end) -----------------------------------------------------------------------
+
 export function revise(id: string, reason: string, idempotencyKey?: string): Revision {
   require("documents:write", "revise documents");
   return once(idempotencyKey, () => {

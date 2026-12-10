@@ -1035,7 +1035,6 @@
     "source": "Modèle",
     "sourceHint": "'{{ value }}', '{% for %}', '{% if %}'",
     "valid": "S’affiche correctement sur l’expédition d’exemple.",
-    "checkedByPreview": "Ce modèle utilise des fonctions que l’éditeur ne peut pas vérifier ici. L’aperçu ci-dessous montre le résultat.",
     "mustPrint": "Les documents de ce type doivent imprimer {fields}, pour concorder avec les autres.",
     "errorAtLine": "Ligne {line} : {message}",
     "save": "Enregistrer le modèle",
@@ -1064,7 +1063,8 @@
       "edited": "La source a été modifiée à la main après l’enregistrement par le concepteur : modifiez-la ci-dessous, ou rouvrez la mise en page.",
       "standard": "Ce modèle est la mise en page standard EximFlow : modifiez ses formulations dans la source ci-dessous, ou mettez-le en page avec des blocs.",
       "empty": "Écrivez le modèle ci-dessous, ou mettez la page en forme avec des blocs."
-    }
+    },
+    "checkedByPreview": "Ce modèle utilise des fonctions que l’éditeur ne peut pas vérifier ici. L’aperçu ci-dessous montre le résultat."
   },
   "variants": {
     "title": "Variantes acheteurs",
@@ -1299,7 +1299,6 @@
       "unit_price": "prix unitaire",
       "amount": "montant",
       "goods": "valeur des marchandises",
-      "discount": "remise",
       "freight": "fret",
       "insurance": "assurance",
       "total": "total et devise",
@@ -1308,7 +1307,8 @@
       "gross": "poids brut",
       "containers": "numéros de conteneurs",
       "incoterm": "conditions de livraison",
-      "payment": "conditions de paiement"
+      "payment": "conditions de paiement",
+      "discount": "remise"
     },
     "sketch": {
       "nothing": "Rien de coché",
@@ -1337,6 +1337,47 @@
       "footnote": "Rien ne change tant que vous n’enregistrez pas. Les paramètres du modèle conservent l’éditeur de source pour les formulations que le concepteur ne peut pas exprimer."
     },
     "saveShort": "Enregistrer"
+  },
+  "signatures": {
+    "title": "Signatures numériques",
+    "loading": "Vérification des signatures…",
+    "empty": "Aucune signature numérique dans ce fichier.",
+    "noAccess": "Vous n'avez pas accès aux signatures de ce document.",
+    "unknownSigner": "Signataire inconnu",
+    "wholeDocument": "Document entier",
+    "partOfDocument": "Partie du document",
+    "state": {
+      "ok": "Valide",
+      "warn": "À vérifier",
+      "block": "Non valide"
+    },
+    "revocationNotChecked": "Révocation non vérifiée",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Modifié après la signature",
+      "signature_invalid": "La signature ne correspond pas au fichier",
+      "not_whole_document": "Ne couvre pas tout le document",
+      "illegal_modifications": "Modifié après la signature d'une façon non autorisée",
+      "certificate_not_valid_at_signing_time": "Le certificat n'était pas valide au moment de la signature",
+      "chain_not_verified": "Chaîne de certificats non vérifiée",
+      "revocation_not_checked": "Révocation non vérifiée",
+      "signature_unreadable": "La signature est illisible"
+    },
+    "sign": {
+      "option": "Signer numériquement en tant que {name}",
+      "signatory": "Signer en tant que",
+      "reason": "Motif",
+      "reasonPlaceholder": "ex. Facture commerciale",
+      "hint": "Le PDF finalisé est signé avec le certificat de {name} et devient la version suivante.",
+      "done": "{title} finalisé et signé"
+    },
+    "errors": {
+      "certificate_invalid": "Impossible d'ouvrir ce certificat - vérifiez le fichier et le mot de passe",
+      "certificate_expired": "Le certificat de ce signataire a expiré.",
+      "not_signatory": "Seul ce signataire ou un propriétaire peut signer en son nom.",
+      "sign_requires_final": "Seul un document finalisé peut être signé.",
+      "no_certificate": "Ce signataire n'a pas de certificat de signature."
+    }
   },
   "legalisation": {
     "title": "Légalisation",

@@ -1035,7 +1035,6 @@
     "source": "Plantilla",
     "sourceHint": "'{{ value }}', '{% for %}', '{% if %}'",
     "valid": "Se genera correctamente con el embarque de ejemplo.",
-    "checkedByPreview": "Esta plantilla usa funciones que el editor no puede comprobar aquí. La vista previa de abajo muestra el resultado.",
     "mustPrint": "Los documentos de este tipo deben imprimir {fields} para que coincidan con los demás.",
     "errorAtLine": "Línea {line}: {message}",
     "save": "Guardar plantilla",
@@ -1064,7 +1063,8 @@
       "edited": "El código se editó a mano después de que el diseñador lo guardara: cámbialo abajo o vuelve a abrir el diseño.",
       "standard": "Esta plantilla es el diseño estándar de EximFlow: cambia su redacción en el código de abajo o diseña la página con bloques.",
       "empty": "Escribe la plantilla abajo o diseña la página con bloques."
-    }
+    },
+    "checkedByPreview": "Esta plantilla usa funciones que el editor no puede comprobar aquí. La vista previa de abajo muestra el resultado."
   },
   "variants": {
     "title": "Variantes por comprador",
@@ -1299,7 +1299,6 @@
       "unit_price": "precio unitario",
       "amount": "importe",
       "goods": "valor de la mercancía",
-      "discount": "descuento",
       "freight": "flete",
       "insurance": "seguro",
       "total": "total y moneda",
@@ -1308,7 +1307,8 @@
       "gross": "peso bruto",
       "containers": "números de contenedor",
       "incoterm": "condiciones de entrega",
-      "payment": "condiciones de pago"
+      "payment": "condiciones de pago",
+      "discount": "descuento"
     },
     "sketch": {
       "nothing": "Nada marcado",
@@ -1337,6 +1337,47 @@
       "footnote": "No cambia nada hasta que guardes. La configuración de la plantilla mantiene el editor de código para la redacción que el diseñador no puede expresar."
     },
     "saveShort": "Guardar"
+  },
+  "signatures": {
+    "title": "Firmas digitales",
+    "loading": "Comprobando las firmas…",
+    "empty": "Este archivo no tiene firmas digitales.",
+    "noAccess": "No tienes acceso a las firmas de este documento.",
+    "unknownSigner": "Firmante desconocido",
+    "wholeDocument": "Documento completo",
+    "partOfDocument": "Parte del documento",
+    "state": {
+      "ok": "Válida",
+      "warn": "Revisar",
+      "block": "No válida"
+    },
+    "revocationNotChecked": "Revocación no comprobada",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Modificado después de firmar",
+      "signature_invalid": "La firma no coincide con el archivo",
+      "not_whole_document": "No cubre todo el documento",
+      "illegal_modifications": "Modificado después de firmar de una forma no permitida",
+      "certificate_not_valid_at_signing_time": "El certificado no era válido cuando se firmó",
+      "chain_not_verified": "Cadena de certificados no verificada",
+      "revocation_not_checked": "Revocación no comprobada",
+      "signature_unreadable": "No se puede leer la firma"
+    },
+    "sign": {
+      "option": "Firmar digitalmente como {name}",
+      "signatory": "Firmar como",
+      "reason": "Motivo",
+      "reasonPlaceholder": "p. ej. Factura comercial",
+      "hint": "El PDF finalizado se firma con el certificado de {name} y pasa a ser la siguiente versión.",
+      "done": "{title} finalizado y firmado"
+    },
+    "errors": {
+      "certificate_invalid": "No se pudo abrir este certificado - revisa el archivo y la contraseña",
+      "certificate_expired": "El certificado de este firmante ha caducado.",
+      "not_signatory": "Solo este firmante o un propietario puede firmar en su nombre.",
+      "sign_requires_final": "Solo se puede firmar un documento finalizado.",
+      "no_certificate": "Este firmante no tiene certificado de firma."
+    }
   },
   "legalisation": {
     "title": "Legalización",
