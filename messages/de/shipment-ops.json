@@ -234,7 +234,7 @@
   },
   "conflict": {
     "title": "Jemand anderes hat diese Sendung geändert",
-    "body": "Seine Änderung wurde gespeichert, während Sie gearbeitet haben. Laden Sie die Änderungen neu und wenden Sie Ihre danach an.",
+    "body": "Die Änderung der anderen Person wurde gespeichert, während Sie gearbeitet haben. Laden Sie die Änderungen neu und wenden Sie Ihre danach an.",
     "version": "Version {version} ist die neueste.",
     "discard": "Ohne meine Änderung neu laden",
     "apply": "Neu laden und meine Änderung anwenden"

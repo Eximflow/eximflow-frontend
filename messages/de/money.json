@@ -315,7 +315,6 @@
     "groupBy": "Gruppieren nach",
     "buyer": "Käufer",
     "none": "Währung",
-    "base": "Basiswährung",
     "rateSource": "Kursquelle",
     "secured": "Gesichert",
     "unsecured": "Ungesichert",
@@ -337,7 +336,9 @@
     "empty": "Offene Rechnungen werden hier nach ihrem Verzug angezeigt.",
     "columns": "Anzeigen",
     "byAge": "Verzugstage",
-    "bySecurity": "Gesichert oder nicht"
+    "bySecurity": "Gesichert oder nicht",
+    "onlyIn": "Nur Rechnungen in",
+    "allCurrencies": "Alle Währungen"
   },
   "reminder": {
     "title": "Erinnerungen",
