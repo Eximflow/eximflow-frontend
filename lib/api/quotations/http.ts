@@ -18,29 +18,35 @@ export const quotationsHttp: QuotationsApi = {
   },
   restore: (id) => callOp("restore_quotation", { path: path(id) }),
   transition: (id, body, version) => callOp("transition_quotation", { path: path(id), body, ifMatch: ifMatch(version) }),
+  // The backend refuses a first message to a contact until it is confirmed (409 first_contact_unconfirmed), and
+  // there is no single send operation (the transition only marks it sent, `_send`). So the message goes first: a
+  // refused message leaves the quotation as it was. If the transition is then refused, the queued message is
+  // called back (outbox undo) so nothing leaves for a quotation that isn't sent.
   send: async (id, version, message, opts) => {
-    const quotation = await callOp("transition_quotation", { path: path(id), body: { to: "sent" }, ifMatch: etagFor(version) });
-    if (!message) return { quotation, message: null, messageError: null };
+    if (!message) return { quotation: await callOp("transition_quotation", { path: path(id), body: { to: "sent" }, ifMatch: etagFor(version) }), message: null };
+    const current = await callOp("get_quotation", { path: path(id) });
+    const sent = await callOp("send_message", {
+      body: {
+        channel: message.channel,
+        contact_ids: message.contact_ids,
+        party_id: current.customer_id,
+        subject_type: "quotation",
+        subject_id: current.id,
+        subject: message.subject ?? null,
+        body: message.body ?? null,
+        document_ids: message.document_ids ?? (current.document ? [current.document.document_id] : []),
+        template_id: message.template_id ?? null,
+        send_at: message.send_at ?? null,
+        confirm_first_contact: message.confirm_first_contact ?? false,
+      },
+      idempotencyKey: opts?.idempotencyKey,
+    });
     try {
-      const sent = await callOp("send_message", {
-        body: {
-          channel: message.channel,
-          contact_ids: message.contact_ids,
-          party_id: quotation.customer_id,
-          subject_type: "quotation",
-          subject_id: quotation.id,
-          subject: message.subject ?? null,
-          body: message.body ?? null,
-          document_ids: message.document_ids ?? (quotation.document ? [quotation.document.document_id] : []),
-          template_id: message.template_id ?? null,
-          send_at: message.send_at ?? null,
-          confirm_first_contact: message.confirm_first_contact ?? false,
-        },
-        idempotencyKey: opts?.idempotencyKey,
-      });
-      return { quotation, message: sent, messageError: null };
+      const quotation = await callOp("transition_quotation", { path: path(id), body: { to: "sent" }, ifMatch: etagFor(version) });
+      return { quotation, message: sent };
     } catch (err) {
-      return { quotation, message: null, messageError: err };
+      if (sent.outbox_item_id) await callOp("undo", { path: { outbox_item_id: sent.outbox_item_id } }).catch(() => undefined);
+      throw err;
     }
   },
   reject: (id, body, version) => callOp("reject_quotation", { path: path(id), body, ifMatch: ifMatch(version) }),

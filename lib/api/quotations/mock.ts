@@ -202,12 +202,29 @@ function reject(id: string, reason: string, ifMatch?: string): Quotation {
   return salesDb().quotations.update(id, { status: "rejected", decided_at: nowIso(), decision_reason: reason });
 }
 
+/** Contacts this workspace has written to in this session (on top of the seeded outbound interactions). */
+const reached = new Set<string>();
+
 function send(id: string, version: number, message: SendMessageInput | null): { quotation: Quotation; message: OutboundMessage | null } {
   const d = salesDb();
-  requireQuotation(id);
+  const current = requireQuotation(id);
   if (message && !message.contact_ids.length) throw unprocessable("Choose who receives it.", "no_recipients");
+  if (message && !message.confirm_first_contact) {
+    // As the backend (`record_person_send`): a first message to a contact needs confirming, and a refusal leaves the quotation as it was.
+    const buyer = customerById(current.customer_id);
+    const name = (cid: string) => (buyer?.contact.id === cid ? buyer.contact.name : null);
+    // Known: the buyer's own contact on file (the quotation exists because of them), written to this session, or an outbound interaction with them.
+    const newcomers = message.contact_ids.filter((cid) => buyer?.contact.id !== cid && !reached.has(cid) && !d.interactions.some((i) => i.direction === "outbound" && i.contact_id === cid));
+    if (newcomers.length) {
+      throw conflict(`This is the first message to ${newcomers.map((cid) => name(cid) ?? "this contact").join(", ")}. Confirm that you want to write to them.`, {
+        code: "first_contact_unconfirmed",
+        contacts: newcomers.map((cid) => ({ id: cid, name: name(cid) })),
+      });
+    }
+  }
   const q = transition(id, "sent", null, W(version));
   if (!message) return { quotation: q, message: null };
+  for (const cid of message.contact_ids) reached.add(cid);
   const customer = customerById(q.customer_id);
   const now = new Date();
   const out: OutboundMessage = {
@@ -783,7 +800,7 @@ const quotationsBase: QuotationsApi = {
   send: (id, version, message) =>
     mocked(() => {
       const r = send(id, version, message);
-      return { quotation: quotationDetail(r.quotation), message: r.message, messageError: null };
+      return { quotation: quotationDetail(r.quotation), message: r.message };
     }),
   reject: (id, body, version) => mocked(() => quotationDetail(reject(id, body.reason, W(version)))),
   revise: (id, body, version) => mocked(() => quotationDetail(revise(id, body, W(version)))),

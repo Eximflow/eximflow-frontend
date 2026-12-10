@@ -1,10 +1,12 @@
 "use client";
 
-// QUO-02 "Approve & send": the person's send is the approval. The quotation is marked sent, the message is queued
-// with the PDF attached and an undo window ("Sending in 0:58 · Undo"); nothing goes out on its own.
+// QUO-02 "Approve & send": the person's send is the approval. The message is queued with the PDF attached and
+// an undo window ("Sending in 0:58 · Undo"), then the quotation is marked sent, so a refused message (e.g. a first
+// contact not yet confirmed) never leaves the quotation sent. Nothing goes out on its own.
 import { useState } from "react";
+import { ApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
-import { Button, Checkbox, Dialog, DialogBody, IconPaperclip, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
+import { Button, Checkbox, ConfirmDialog, Dialog, DialogBody, IconPaperclip, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
 import { useSendQuotation, useUndoSend } from "@/lib/api/quotations";
 import { sendReadiness } from "@/lib/api/quotations/logic";
 import { useBuyerContacts } from "@/lib/api/sales/directory";
@@ -26,10 +28,12 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
   const [body, setBody] = useState(t("send.defaultBody", { ref: label, validUntil: q.valid_until ?? "—" }));
   const [noMessage, setNoMessage] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // First message to a contact: the person confirms, then it is sent again with `confirm_first_contact`.
+  const [confirming, setConfirming] = useState<string[] | null>(null);
   const readiness = sendReadiness(q, today);
   const recipients = picked ?? (contacts.data ?? []).map((c) => c.id);
 
-  const submit = async () => {
+  const submit = async (confirm = false) => {
     setError(null);
     if (!noMessage && !recipients.length) {
       setError(t("send.noRecipients"));
@@ -39,13 +43,11 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
       const r = await send.mutateAsync({
         id: q.id,
         version: q.version,
-        message: noMessage ? null : { channel, contact_ids: recipients, subject: channel === "email" ? subject : null, body, document_ids: q.document ? [q.document.document_id] : undefined },
+        message: noMessage ? null : { channel, contact_ids: recipients, subject: channel === "email" ? subject : null, body, document_ids: q.document ? [q.document.document_id] : undefined, confirm_first_contact: confirm },
       });
       onClose();
       onSent?.();
-      if (r.messageError) {
-        toast(t("send.markedSentMessageFailed"), { tone: "block", description: errorText(r.messageError) });
-      } else if (r.message) {
+      if (r.message) {
         const outbox = r.message.outbox_item_id;
         const ms = r.message.undo_until ? Math.max(5_000, Date.parse(r.message.undo_until) - Date.now()) : 8_000;
         toast(t("send.scheduledTo", { ref: label, who: r.message.contacts.map((c) => c.name).filter(Boolean).join(", ") || t("send.theBuyer") }), {
@@ -57,12 +59,17 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
         toast(t("send.markedSent", { ref: label }), { tone: "ok" });
       }
     } catch (err) {
+      if (err instanceof ApiError && err.code === "first_contact_unconfirmed") {
+        setConfirming(recipients);
+        return;
+      }
       setError(errorText(err));
     }
   };
 
   return (
-    <Dialog
+    <>
+      <Dialog
       open={open}
       onClose={onClose}
       size="lg"
@@ -131,5 +138,29 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
         )}
       </DialogBody>
     </Dialog>
+      <ConfirmDialog
+        open={!!confirming}
+        onClose={() => setConfirming(null)}
+        title={t("send.firstContactTitle")}
+        confirmLabel={t("send.firstContactConfirm")}
+        busy={send.isPending}
+        onConfirm={() => {
+          setConfirming(null);
+          void submit(true);
+        }}
+      >
+        <p className="m-0">{t("send.firstContactBody")}</p>
+        <ul className="m-0 mt-2 list-disc ps-5">
+          {(confirming ?? []).map((id) => {
+            const c = contacts.data?.find((x) => x.id === id);
+            return (
+              <li key={id}>
+                {c?.name} {c?.email && <span className="mono text-ink-4">{c.email}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </ConfirmDialog>
+    </>
   );
 }

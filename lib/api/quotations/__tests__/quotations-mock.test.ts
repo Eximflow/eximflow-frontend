@@ -94,6 +94,16 @@ describe("quotations mock: editing and sending", () => {
     expect((await fails(quotationsApi.update(Q(5), { freight_amount: "-1" }, saved.version))).code).toBe("negative_amount");
   });
 
+  it("refuses a first message to a never-contacted buyer contact until confirmed, leaving the quotation a draft", async () => {
+    const v = await version(Q(5));
+    const input = { channel: "email" as const, contact_ids: [sid("cc", 90)], subject: "Quotation" };
+    const err = await fails(quotationsApi.send(Q(5), v, input));
+    expect(err.status).toBe(409);
+    expect(err.code).toBe("first_contact_unconfirmed");
+    expect((await quotationsApi.get(Q(5))).status).toBe("draft");
+    expect((await quotationsApi.send(Q(5), v, { ...input, confirm_first_contact: true })).quotation.status).toBe("sent");
+  });
+
   it("sends a complete draft: status, document, enquiry quoted, message scheduled with undo", async () => {
     const res = await quotationsApi.send(Q(5), await version(Q(5)), { channel: "email", contact_ids: [sid("cc", 5)], subject: "Quotation" });
     expect(res.quotation.status).toBe("sent");
@@ -287,28 +297,48 @@ describe("quotations http adapter", () => {
       }),
     );
     const res = await quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] }, { idempotencyKey: "idem-1" });
-    expect(calls[0].url).toMatch(/\/orders\/quotations\/q1\/transitions$/);
-    expect(new Headers(calls[0].init.headers).get("If-Match")).toBe('W/"4"');
-    expect(JSON.parse(String(calls[0].init.body))).toEqual({ to: "sent" });
+    // The message first (so a refusal leaves the quotation alone), then the transition.
+    expect(calls[0].url).toMatch(/\/orders\/quotations\/q1$/);
     expect(calls[1].url).toMatch(/\/api\/v1\/messages$/);
-    expect(JSON.parse(String(calls[1].init.body))).toMatchObject({ party_id: "c1", subject_type: "quotation", subject_id: "q1", document_ids: ["d1"], contact_ids: ["k1"] });
+    expect(JSON.parse(String(calls[1].init.body))).toMatchObject({ party_id: "c1", subject_type: "quotation", subject_id: "q1", document_ids: ["d1"], contact_ids: ["k1"], confirm_first_contact: false });
     expect(new Headers(calls[1].init.headers).get("Idempotency-Key")).toBe("idem-1");
+    expect(calls[2].url).toMatch(/\/orders\/quotations\/q1\/transitions$/);
+    expect(new Headers(calls[2].init.headers).get("If-Match")).toBe('W/"4"');
+    expect(JSON.parse(String(calls[2].init.body))).toEqual({ to: "sent" });
     expect(res.message).toMatchObject({ id: "m1" });
   });
 
-  it("keeps the quotation sent and reports the message error when queuing fails", async () => {
+  it("http: a refused message (409 first_contact_unconfirmed) never marks the quotation sent", async () => {
+    const calls: string[] = [];
     vi.stubGlobal(
       "fetch",
-      vi.fn(async (url: string) =>
-        url.includes("/messages")
-          ? new Response(JSON.stringify({ title: "Bad", status: 422, detail: "No email on that contact" }), { status: 422, headers: { "Content-Type": "application/json" } })
-          : new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } }),
-      ),
+      vi.fn(async (url: string) => {
+        calls.push(url);
+        return url.includes("/messages")
+          ? new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "First message", details: { code: "first_contact_unconfirmed" } }), { status: 409, headers: { "Content-Type": "application/problem+json" } })
+          : new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }),
     );
-    const res = await quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] });
-    expect(res.quotation.id).toBe("q1");
-    expect(res.message).toBeNull();
-    expect(res.messageError).toBeInstanceOf(ApiError);
+    const err = await quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect((err as ApiError).code).toBe("first_contact_unconfirmed");
+    expect(calls.some((u) => u.includes("/transitions"))).toBe(false);
+  });
+
+  it("http: if the transition is refused after the message was queued, the message is called back", async () => {
+    const calls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        calls.push(url);
+        if (url.includes("/messages")) return new Response(JSON.stringify({ id: "m1", outbox_item_id: "o1" }), { status: 200, headers: { "Content-Type": "application/json" } });
+        if (url.includes("/transitions")) return new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "Finish the pricing" }), { status: 409, headers: { "Content-Type": "application/problem+json" } });
+        if (url.includes("/undo")) return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+        return new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }),
+    );
+    await expect(quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] })).rejects.toBeInstanceOf(ApiError);
+    expect(calls.some((u) => u.includes("/outbox/o1/undo"))).toBe(true);
   });
 
   it("uses the cost sheet's own version for If-Match", async () => {
