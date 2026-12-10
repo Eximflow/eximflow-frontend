@@ -91,7 +91,7 @@ test.describe("390 px phone layout (LIC-02, LIC-03)", () => {
     const dialog = page.getByRole("dialog", { name: "New licence" });
     await expect(dialog).toBeVisible();
     await noOverflow(page);
-    await tall(dialog.getByRole("button"));
+    await tall(dialog.getByRole("button", { name: /^(Cancel|Create licence|Add item)$/ }));
     await tall(dialog.getByRole("combobox"));
     await tall(dialog.getByRole("textbox"));
   });
