@@ -891,7 +891,8 @@ export function summary(): PaymentsSummary {
 
 export function ageing(q: AgeingQuery = {}): AgeingReport {
   requireRead(true);
-  const items = openInvoices().map((inv) => ({
+  // Like the backend: `currency` filters the invoices by their own currency (ADR 0103); the base is always the workspace's.
+  const items = openInvoices().filter((inv) => !q.currency || inv.currency === q.currency).map((inv) => ({
     customer_id: inv.customer_id,
     customer_name: customer(inv.customer_id)?.name ?? null,
     currency: inv.currency,
@@ -901,7 +902,7 @@ export function ageing(q: AgeingQuery = {}): AgeingReport {
   }));
   return buildAgeingReport(items, {
     today: today(),
-    baseCurrency: q.currency ?? WORKSPACE.baseCurrency,
+    baseCurrency: WORKSPACE.baseCurrency,
     rates: db().rates,
     groupBy: q.group_by ?? null,
     rateSource: q.rate_source ?? null,
