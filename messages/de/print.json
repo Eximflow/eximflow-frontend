@@ -241,7 +241,7 @@
       "certificate": "Wiegebescheinigung",
       "weighed": "Gewogen am",
       "statement": "{company} erklärt, dass die oben angegebene verifizierte Bruttomasse gemäß SOLAS Kapitel VI, Regel 2, ermittelt wurde und korrekt ist.",
-      "signatory": "Bevollmächtigter Unterzeichner des Ablader"
+      "signatory": "Bevollmächtigter Unterzeichner des Abladers"
     },
     "advice": {
       "subject": "Versandanzeige zur Rechnung {invoice}",

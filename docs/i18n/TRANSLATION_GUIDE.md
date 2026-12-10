@@ -109,8 +109,8 @@ A term the authority defines precisely (e.g. HK's "Trade Declaration", Japan's Ë
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | shipment | One movement of goods from shipper to consignee (one booking, one or more containers) | | | | | | | | | | | Sendung (unverified) |
 | consignee | The party the goods are delivered to, named on the transport document | | | | | | | | | | | Empf√§nger (unverified) |
-| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | Versender (unverified) |
-| notify party | The party the carrier tells when goods arrive (often the buyer or its broker) | | | | | | | | | | | Benachrichtigungsadresse (unverified) |
+| shipper | The party that hands the goods to the carrier (usually the exporter) | | | | | | | | | | | Ablader (unverified) |
+| notify party | The party the carrier tells when goods arrive (often the buyer or its broker) | | | | | | | | | | | Meldeadresse (unverified) |
 | bill of lading (B/L) | The carrier's receipt and title document for sea freight; code BL stays | | | | | | | | | | | Konnossement (B/L) (unverified) |
 | commercial invoice | The seller's invoice for customs and payment; code CI stays | | | | | | | | | | | Handelsrechnung (unverified) |
 | packing list | Packages, contents, weights and dimensions; code PL stays | | | | | | | | | | | Packliste (unverified) |
