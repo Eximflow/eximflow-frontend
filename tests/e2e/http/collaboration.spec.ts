@@ -18,6 +18,9 @@ import { aiOff, api, expect, expectToast, signIn, uniq, type E2eApi } from "./su
  * Fresh approvals: the seed leaves pending items in every tab, but deciding one would use it up for the next run, so
  * each test drafts its own payment reminder (`POST /invoices/{id}/reminders`, which lands in Approvals like every
  * message) and decides that.
+ *
+ * Reruns: a second run against a backend that already ran this file uses up the invoices that can still take a reminder
+ * (ac1 uses 3, ac6 one) and the needs-linking thread ac5 links, so CI reseeds the backend for every gate.
  */
 
 const owner = api("meridian", "owner");
@@ -89,11 +92,12 @@ async function openApproval(page: Page, id: string): Promise<void> {
   await expect(page.locator(`[data-approval="${id}"]`)).toBeVisible({ timeout: 30_000 });
 }
 
-/** The first shipment of the demo seed (ref and id). */
+/** The first open shipment of the demo seed (closed and cancelled ones take no new work). */
 async function aShipment(): Promise<{ id: string; ref: string }> {
-  const page = await read<{ items: { id: string; ref: string }[] }>(owner, "/shipments", { limit: 5 });
-  expect(page.items.length, "seeded shipments").toBeGreaterThan(0);
-  return page.items[0];
+  const page = await read<{ items: { id: string; ref: string; status: string }[] }>(owner, "/shipments", { limit: 50 });
+  const open = page.items.find((s) => s.status === "open");
+  expect(open, "an open seeded shipment").toBeTruthy();
+  return open!;
 }
 
 let restoreAi: () => Promise<void>;
@@ -114,6 +118,7 @@ test.describe("approvals", () => {
       await openApproval(page, asIs.id);
       await page.getByTestId("approve").click();
       await expect.poll(async () => (await approvalOf(asIs.id)).status).toBe("approved");
+      await expect(page.locator(`[data-approval-row="${asIs.id}"]`)).toHaveCount(0);
       const saved = await approvalOf(asIs.id);
       expect(saved.decided_by).toBe(me.user_id);
       expect(saved.decided_at).not.toBeNull();
@@ -130,6 +135,7 @@ test.describe("approvals", () => {
       await page.locator("#approval-edit-body").fill(edited);
       await page.getByTestId("approve").click();
       await expect.poll(async () => (await approvalOf(toEdit.id)).status).toBe("edited_and_approved");
+      await expect(page.locator(`[data-approval-row="${toEdit.id}"]`)).toHaveCount(0);
       const saved = await approvalOf(toEdit.id);
       expect(saved.final_payload?.body).toBe(edited);
       expect(saved.payload.body, "the proposal keeps the original words").toBe(original);
@@ -145,15 +151,13 @@ test.describe("approvals", () => {
       await dialog.getByLabel(/Why are you rejecting it/).fill(reason);
       await dialog.getByRole("button", { name: /^Reject suggestion/ }).click();
       await expect.poll(async () => (await approvalOf(toReject.id)).status).toBe("rejected");
+      await expect(page.locator(`[data-approval-row="${toReject.id}"]`)).toHaveCount(0);
       const saved = await approvalOf(toReject.id);
       expect(saved.reject_reason).toBe(reason);
       expect(saved.decided_by).toBe(me.user_id);
     });
 
-    // None of the three is still waiting, and a decided approval cannot be decided again.
-    const pending = await read<{ items: { id: string }[] }>(owner, "/approvals", { status: "pending", limit: 200 });
-    const waiting = new Set(pending.items.map((a) => a.id));
-    for (const a of [asIs, toEdit, toReject]) expect(waiting.has(a.id), `${a.id} left the pending queue`).toBe(false);
+    // A decided approval cannot be decided again.
     const again = await owner.raw("POST", `/approvals/${asIs.id}/approve`, { body: { allow_similar: false } });
     expect(again.status, "a decided approval answers 409").toBe(409);
   });
@@ -211,7 +215,9 @@ test.describe("tasks, comments, files and the inbox", () => {
     const opened = page.getByRole("dialog", { name: "Task", exact: true });
     for (const label of items) {
       const box = opened.getByRole("checkbox", { name: label });
+      const saved = page.waitForResponse((r) => r.url().includes("/checklist-items/") && r.request().method() !== "GET" && r.ok());
       await box.click();
+      await saved;
       await expect(box).toBeChecked();
     }
     await opened.getByRole("button", { name: "Complete task" }).click();
@@ -242,11 +248,12 @@ test.describe("tasks, comments, files and the inbox", () => {
     await page.keyboard.type("please review the invoice figures.");
     await page.getByRole("button", { name: "Post", exact: true }).click();
 
-    const comments = await expect
-      .poll(async () => (await read<{ items: { body: string; mentioned_user_ids: string[] }[] }>(ops, "/comments", { subject_type: "shipment", subject_id: shipment.id, limit: 200 })).items.find((c) => c.body.startsWith(marker)))
-      .toBeTruthy()
-      .then(() => read<{ items: { body: string; mentioned_user_ids: string[] }[] }>(ops, "/comments", { subject_type: "shipment", subject_id: shipment.id, limit: 200 }));
-    const saved = comments.items.find((c) => c.body.startsWith(marker))!;
+    type CommentRow = { body: string; mentioned_user_ids: string[] };
+    const listed = () => read<{ items: CommentRow[] }>(ops, "/comments", { subject_type: "shipment", subject_id: shipment.id, limit: 200 });
+    await expect.poll(async () => (await listed()).items.some((c) => c.body.startsWith(marker))).toBe(true);
+    const saved = (await listed()).items.find((c) => c.body.startsWith(marker))!;
+    // The posted comment renders with the mention highlighted.
+    await expect(page.locator("span.bg-action-tint", { hasText: `@${financeMe.full_name}` })).toBeVisible();
     expect(saved.body).toContain(`@${financeMe.full_name}`);
     expect(saved.mentioned_user_ids).toEqual([financeMe.user_id]);
 
@@ -258,14 +265,7 @@ test.describe("tasks, comments, files and the inbox", () => {
     expect(opsInbox.items.some((n) => n.kind === "mention" && `${n.title} ${n.body ?? ""}`.includes(marker))).toBe(false);
   });
 
-  /**
-   * BUG (app, not this test): the party record page ends in the error screen "This page didn't load" on the real backend
-   * (trace: "TypeError: e is not iterable"). `GET /parties/{id}/screenings` answers a Page ({items, next_cursor}) but
-   * lib/api/parties/http.ts `listScreenings` hands it to components/parties/party-record.tsx as a list, so the Files tab
-   * never renders its upload box. Evidence: gate run 48443117708, trace of ac4 (the page shows "Drop files here" only in
-   * the error shell; no file input). Same bug as masters.spec.ts (#62). Un-fixme when it is fixed.
-   */
-  test.fixme("ac4 a file uploaded to a party shows in its files panel and downloads", async ({ page }) => {
+  test("ac4 a file uploaded to a party shows in its files panel and downloads", async ({ page }) => {
     test.setTimeout(180_000);
     const created = await owner.raw<{ id: string }>("POST", "/parties", { body: { legal_name: uniq("Files Party"), roles: ["customer"], country: "IN" } });
     expect(created.status, JSON.stringify(created.body)).toBe(201);
@@ -276,7 +276,7 @@ test.describe("tasks, comments, files and the inbox", () => {
     await expect(page.getByRole("tablist", { name: "Record sections" })).toBeVisible({ timeout: 30_000 });
     await page.locator('input[type="file"]').setInputFiles(path.join(process.cwd(), "tests/e2e/http/fixtures/note.pdf"));
     await expectToast(page, "Attached note.pdf");
-    await expect(page.getByRole("button", { name: "note.pdf" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "note.pdf", exact: true })).toBeVisible();
 
     const files = await read<{ items: { original_filename: string; mime_type: string; size_bytes: number }[] }>(owner, "/files", { subject_type: "party", subject_id: partyId });
     expect(files.items.map((f) => f.original_filename)).toEqual(["note.pdf"]);
@@ -322,7 +322,7 @@ test.describe("tasks, comments, files and the inbox", () => {
 
     // The shipment's communication log shows it.
     await page.goto(`/shipments/${shipment.id}/messages`);
-    await expect(page.getByRole("link", { name: "Open in Inbox" }).first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(`a[href="/inbox?thread=${thread!.id}"]`)).toBeVisible({ timeout: 30_000 });
     const log = await read<{ items: { thread_id: string | null }[] }>(ops, "/messages", { subject_type: "shipment", subject_id: shipment.id, limit: 100 });
     expect(log.items.some((m) => m.thread_id === thread!.id)).toBe(true);
   });
