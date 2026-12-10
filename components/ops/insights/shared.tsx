@@ -6,6 +6,9 @@ import { formatDate, formatMoney, formatNumber } from "@/lib/format";
 import type { CreditState, InsightAlert } from "@/lib/api/ops/types";
 import { useT } from "@/lib/i18n";
 import type { Tone } from "@/lib/api/core/types";
+import { toneDot, toneInk } from "@/lib/tone";
+import { cn } from "@/lib/cn";
+import type { ReactNode } from "react";
 
 /** The operator's own time zone (dates in the console are the operator's, not a workspace's). */
 export function browserTimeZone(): string {
@@ -42,6 +45,16 @@ export function formatUtcDay(day: string, year = false): string {
 
 export const CREDIT_TONE: Record<CreditState, Tone> = { not_metered: "neutral", ok: "ok", low: "warn", exhausted: "block" };
 export const ALERT_TONE: Record<InsightAlert, Tone> = { near_zero: "warn", exhausted: "block", inactive_7d: "neutral", stalled_onboarding: "warn" };
+
+/** Dot + label in the tone's ink (the darker text step: small status text keeps 4.5:1 contrast on panels and canvas). */
+export function ToneLabel({ tone, children }: { tone: Tone; children: ReactNode }) {
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 text-[12.5px] font-medium", toneInk[tone])}>
+      <span aria-hidden="true" className={cn("size-[7px] shrink-0 rounded-full", toneDot[tone])} />
+      {children}
+    </span>
+  );
+}
 
 /* ------------------------------------------------------------------ range */
 
@@ -101,7 +114,7 @@ export function RangePicker({ value, onChange }: { value: RangeState; onChange: 
           }}
         />
       )}
-      <span className="text-[12.5px] text-ink-4">{t("insights.range.days", { from: formatUtcDay(value.from, true), to: formatUtcDay(value.to, true) })}</span>
+      <span className="text-[12.5px] text-ink-3">{t("insights.range.days", { from: formatUtcDay(value.from, true), to: formatUtcDay(value.to, true) })}</span>
     </div>
   );
 }

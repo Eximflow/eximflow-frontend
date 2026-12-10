@@ -14,10 +14,10 @@ import { formatDateTime, formatNumber } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { useInsights, useRefreshInsights } from "@/lib/api/ops/insights";
 import { INSIGHT_ALERTS, type InsightAlert, type InsightsOrder, type InsightsSort, type OpsInsightsList, type OpsInsightsRow } from "@/lib/api/ops/types";
-import { Button, Card, EmptyState, ErrorState, Pill, Skeleton, StatusLabel, useToast } from "@/components/ui";
+import { Button, Card, EmptyState, ErrorState, Pill, Skeleton, useToast } from "@/components/ui";
 import { Sparkline } from "@/components/ui/chart";
 import { useOperator } from "../operator-gate";
-import { ALERT_TONE, CREDIT_TONE, RangePicker, browserTimeZone, formatCredits, formatOpsDate, formatUsd, formatUtcDay, presetRange, type RangeState } from "./shared";
+import { ALERT_TONE, CREDIT_TONE, ToneLabel, RangePicker, browserTimeZone, formatCredits, formatOpsDate, formatUsd, formatUtcDay, presetRange, type RangeState } from "./shared";
 
 export function detailHref(row: Pick<OpsInsightsRow, "workspace_id">, range: { from: string; to: string }): string {
   return `/ops/insights/${row.workspace_id}?from=${range.from}&to=${range.to}`;
@@ -44,7 +44,7 @@ export function InsightsScreen() {
           <p className="m-0 mt-1 text-[13.5px] text-ink-3">{t("insights.intro")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[12.5px] text-ink-4" data-testid="ops-as-of">
+          <span className="text-[12.5px] text-ink-3" data-testid="ops-as-of">
             {list.data?.as_of ? t("insights.asOf", { time: formatDateTime(list.data.as_of, { timeZone: browserTimeZone(), zone: true }) }) : list.data ? t("insights.notComputed") : null}
           </span>
           {me.role === "operator" && (
@@ -129,7 +129,7 @@ function Totals({ data }: { data: OpsInsightsList }) {
     <section aria-label={t("insights.totals.label")} className="grid grid-cols-2 gap-3 sm:grid-cols-3 wide:grid-cols-5" data-testid="ops-totals">
       {tiles.map((x) => (
         <Card key={x.key} className="flex min-w-0 flex-col gap-1 px-4 py-3" data-total={x.key}>
-          <span className="truncate text-[12.5px] text-ink-4">{x.label}</span>
+          <span className="truncate text-[12.5px] text-ink-3">{x.label}</span>
           <div className="flex items-end justify-between gap-2">
             <span className="text-[20px] font-semibold tabular-nums text-ink">{x.value}</span>
             {x.extra}
@@ -187,14 +187,14 @@ function Credits({ row }: { row: OpsInsightsRow }) {
   return (
     <span className="flex flex-col items-end gap-0.5">
       {row.credits_balance !== null && <span className="tabular-nums text-ink">{t("insights.credit.balance", { amount: formatCredits(row.credits_balance) })}</span>}
-      <StatusLabel tone={CREDIT_TONE[row.credit_state]}>{t(`insights.credit.state.${row.credit_state}`)}</StatusLabel>
+      <ToneLabel tone={CREDIT_TONE[row.credit_state]}>{t(`insights.credit.state.${row.credit_state}`)}</ToneLabel>
     </span>
   );
 }
 
 function Alerts({ row }: { row: OpsInsightsRow }) {
   const t = useT("ops");
-  if (!row.alerts.length) return <span className="text-ink-4">{t("insights.table.noAlerts")}</span>;
+  if (!row.alerts.length) return <span className="text-ink-3">{t("insights.table.noAlerts")}</span>;
   return (
     <span className="flex flex-wrap gap-1">
       {row.alerts.map((a) => (
@@ -235,7 +235,7 @@ function WorkspaceTable({
           <Link href={detailHref(r, range)} className="truncate font-medium text-ink hover:text-action" aria-label={t("insights.table.open", { name: r.name })}>
             {r.name}
           </Link>
-          <span className="text-[12px] text-ink-4">{r.country}</span>
+          <span className="text-[12px] text-ink-3">{r.country}</span>
         </span>
       ),
     },
@@ -262,7 +262,7 @@ function WorkspaceTable({
                     key={c.id}
                     scope="col"
                     aria-sort={active ? (sort.order === "asc" ? "ascending" : "descending") : undefined}
-                    className={cn("whitespace-nowrap px-3 py-2 font-medium text-ink-4", c.align === "end" ? "text-end" : "text-start")}
+                    className={cn("whitespace-nowrap px-3 py-2 font-medium text-ink-3", c.align === "end" ? "text-end" : "text-start")}
                   >
                     {c.sort ? (
                       <button type="button" onClick={() => onSort(c.sort!)} className={cn("inline-flex items-center gap-1 hover:text-ink", active && "text-ink")} aria-label={t("insights.table.sortBy", { column: c.header })}>
@@ -305,7 +305,7 @@ function WorkspaceTable({
               <span className="flex items-start justify-between gap-3">
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{r.name}</span>
-                  <span className="block text-[12px] text-ink-4">
+                  <span className="block text-[12px] text-ink-3">
                     {r.country} · {formatOpsDate(r.created_at)}
                   </span>
                 </span>
@@ -334,7 +334,7 @@ function WorkspaceTable({
 function CardField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-ink-4">{label}</dt>
+      <dt className="text-ink-3">{label}</dt>
       <dd className="m-0 tabular-nums text-ink-2">{children}</dd>
     </div>
   );

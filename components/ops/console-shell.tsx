@@ -60,7 +60,7 @@ function ConsoleFrame({ children }: { children: ReactNode }) {
           <div className="ms-auto flex min-w-0 items-center gap-3 text-[13px]">
             <span className="truncate text-ink-2 max-md:hidden">{me.full_name}</span>
             <Pill tone={me.role === "operator" ? "info" : "neutral"}>{t(`console.role.${me.role}`)}</Pill>
-            <Link href="/" className="inline-flex h-11 items-center whitespace-nowrap text-action hover:underline shell:h-auto">
+            <Link href="/" className="inline-flex h-11 items-center whitespace-nowrap text-action-hover hover:underline shell:h-auto">
               {t("console.openApp")}
             </Link>
           </div>

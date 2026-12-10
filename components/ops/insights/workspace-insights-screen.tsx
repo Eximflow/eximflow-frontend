@@ -10,10 +10,10 @@ import { useT } from "@/lib/i18n";
 import { isApiError } from "@/lib/api/core/errors";
 import { useWorkspaceInsights } from "@/lib/api/ops/insights";
 import type { OpsInsightsDetail } from "@/lib/api/ops/types";
-import { Card, EmptyState, ErrorState, Pill, Skeleton, StatusLabel } from "@/components/ui";
+import { Card, EmptyState, ErrorState, Pill, Skeleton } from "@/components/ui";
 import { BarChart, LineChart } from "@/components/ui/chart";
 import { ShellIcon } from "@/components/shell/nav-icons";
-import { ALERT_TONE, CREDIT_TONE, RangePicker, formatCredits, formatOpsDate, formatUsd, formatUtcDay, rangeFromParams, type RangeState } from "./shared";
+import { ALERT_TONE, CREDIT_TONE, ToneLabel, RangePicker, formatCredits, formatOpsDate, formatUsd, formatUtcDay, rangeFromParams, type RangeState } from "./shared";
 
 export function WorkspaceInsightsScreen({ workspaceId, from, to }: { workspaceId: string; from?: string | null; to?: string | null }) {
   const t = useT("ops");
@@ -22,7 +22,7 @@ export function WorkspaceInsightsScreen({ workspaceId, from, to }: { workspaceId
 
   return (
     <div data-screen="OPS-02" className="flex flex-col gap-5">
-      <Link href="/ops/insights" className="inline-flex h-11 w-fit items-center gap-1 text-[13px] text-action hover:underline shell:h-auto">
+      <Link href="/ops/insights" className="inline-flex h-11 w-fit items-center gap-1 text-[13px] text-action-hover hover:underline shell:h-auto">
         <ShellIcon name="arrowLeft" size={14} aria-hidden="true" />
         {t("workspace.back")}
       </Link>
@@ -54,15 +54,15 @@ function Detail({ data, range, onRange, refetching }: { data: OpsInsightsDetail;
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="m-0 text-[22px] font-semibold tracking-[-0.015em] text-ink">{w.name}</h1>
-          <span className="text-[13px] text-ink-4">{w.country}</span>
+          <span className="text-[13px] text-ink-3">{w.country}</span>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink-3">
           <span>{w.plan_code ? t("workspace.plan", { plan: w.plan_code }) : t("workspace.noPlan")}</span>
           <span>{t("workspace.created", { date: formatOpsDate(w.created_at) })}</span>
-          <StatusLabel tone={CREDIT_TONE[w.credit_state]}>
+          <ToneLabel tone={CREDIT_TONE[w.credit_state]}>
             {w.credits_balance !== null ? `${t("insights.credit.balance", { amount: formatCredits(w.credits_balance) })} · ` : ""}
             {t(`insights.credit.state.${w.credit_state}`)}
-          </StatusLabel>
+          </ToneLabel>
           {w.alerts.map((a) => (
             <Pill key={a} tone={ALERT_TONE[a]}>
               {t(`insights.alerts.${a}`)}
@@ -81,12 +81,12 @@ function Detail({ data, range, onRange, refetching }: { data: OpsInsightsDetail;
               <li key={s.key} className="flex items-center gap-3 text-[13px]" data-step={s.key}>
                 <span
                   aria-hidden="true"
-                  className={cn("flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold", s.at ? "bg-ok-tint text-ok-ink" : "bg-subtle text-ink-4")}
+                  className={cn("flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold", s.at ? "bg-ok-tint text-ok-ink" : "bg-subtle text-ink-3")}
                 >
                   {i + 1}
                 </span>
                 <span className="min-w-0 flex-1 text-ink-2">{t(`workspace.step.${s.key}`)}</span>
-                <span className={cn("tabular-nums", s.at ? "text-ink" : "text-ink-4")}>{s.at ? formatOpsDate(s.at) : t("workspace.notYet")}</span>
+                <span className={cn("tabular-nums", s.at ? "text-ink" : "text-ink-3")}>{s.at ? formatOpsDate(s.at) : t("workspace.notYet")}</span>
               </li>
             ))}
           </ol>
@@ -106,7 +106,7 @@ function Detail({ data, range, onRange, refetching }: { data: OpsInsightsDetail;
           <div className="overflow-x-auto">
             <table className="w-full min-w-[420px] border-collapse text-[13px]" data-testid="ops-meters">
               <thead>
-                <tr className="border-b border-hairline text-ink-4">
+                <tr className="border-b border-hairline text-ink-3">
                   <th scope="col" className="px-2 py-2 text-start font-medium">
                     {t("workspace.meter")}
                   </th>
