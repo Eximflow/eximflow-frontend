@@ -4,11 +4,14 @@
  */
 import { registerStreamInvalidation } from "@/lib/api/stream/registry";
 import type { CustomsApi } from "./api";
+import { registerCorrectionNoteMockOps } from "./correction-note";
 import { customsHttp } from "./http";
 import { customsMock, registerCustomsMockOps } from "./mock";
 import { switchable } from "./mock-support";
 
 registerCustomsMockOps();
+// --- #252 correction note to the broker
+registerCorrectionNoteMockOps();
 
 // DOMAIN_OF maps the `customs_declaration` subject to ["customs"], but the operations' query keys live under
 // ["customs-declarations"]; a declaration also moves its shipment's regulatory track and the broker job panel.
