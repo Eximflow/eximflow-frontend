@@ -170,7 +170,7 @@ describe("AI switches", () => {
 });
 
 describe("usage meter", () => {
-  const read = (o: Partial<UsageMeterRead>): UsageMeterRead => ({ meter: "ai_drafts", name: "Drafts", description: "", unit: "draft", unit_label: "drafts", used: "10", included: "500", remaining: "490", overage: "0", percent_used: 2, status: "within", status_label: "", behaviour: "pause", behaviour_label: "", paused: false, pauses: [], events: 10, ...o });
+  const read = (o: Partial<UsageMeterRead>): UsageMeterRead => ({ meter: "ai_drafts", name: "Drafts", description: "", unit: "draft", unit_label: "drafts", used: "10", included: "500", remaining: "490", overage: "0", percent_used: 2, status: "within", status_label: "", behaviour: "pause", behaviour_label: "", locked: false, paused: false, pauses: [], events: 10, ...o });
 
   it("shows used, included, percent, tone and overage from the contract's meter", () => {
     const warn = meterView(read({ meter: "voice_minutes", unit: "minute", used: "96.04", included: "120", percent_used: 80, status: "warning" }));

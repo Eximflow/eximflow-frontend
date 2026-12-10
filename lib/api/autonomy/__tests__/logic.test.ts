@@ -74,7 +74,7 @@ describe("Wilson intervals", () => {
 
 describe("catalogue", () => {
   it("mirrors the backend's never-automatic set and automation actions", () => {
-    expect([...NEVER_AUTOMATIC].sort()).toEqual(["accept_lc_amendment", "adopt_rule", "change_bank_details", "change_buyer_commitment", "confirm_memory", "delete_data", "government_filing", "move_money", "submit_lc_application"]);
+    expect([...NEVER_AUTOMATIC].sort()).toEqual(["accept_lc_amendment", "accept_lc_discrepancies", "adopt_rule", "approve_report_schedule", "change_bank_details", "change_buyer_commitment", "confirm_memory", "delete_data", "government_filing", "move_money", "submit_booking_request", "submit_lc_application", "verify_agent_endpoint"]);
     expect(mayPropose("follow_ups", "send_reminder")).toBe(true);
     expect(mayPropose("follow_ups", "move_money")).toBe(false);
     expect(AUTOMATION_ACTIONS.purser).toHaveLength(ACTION_TYPES.length);
@@ -243,7 +243,7 @@ describe("matrix and writes", () => {
     expect(m.rows.find((r) => r.action_type === "move_money")!.never).toBe(true);
     expect(cellLock("send_reminder", "government")).toBe("sensitive_recipient");
     expect(cellLock("send_document", "customer")).toBe("no_gate");
-    expect(neverAutomaticList()).toHaveLength(9);
+    expect(neverAutomaticList()).toHaveLength(13);
   });
 
   it("keeps threshold and known conditions when changing a level", () => {

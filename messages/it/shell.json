@@ -671,7 +671,9 @@
       "access_request": "Richieste di accesso",
       "lead_received": "Nuovi contatti",
       "automation_demoted": "Automazioni riportate a «chiedi sempre»",
-      "autonomy_digest": "Riepilogo di ciò che è stato eseguito da solo"
+      "autonomy_digest": "Riepilogo di ciò che è stato eseguito da solo",
+      "enquiry_assigned": "Richieste assegnate a me",
+      "alert_assigned": "Avvisi assegnati a me"
     },
     "weekStart": "Primo giorno della settimana",
     "weekStartWorkspace": "Predefinito dello spazio di lavoro ({day})",

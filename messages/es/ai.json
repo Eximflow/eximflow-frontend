@@ -19,7 +19,11 @@
     "adopt_rule": "Añadir una regla de documentos sugerida",
     "apply_record_change": "Actualizar un registro con lo que leyó la IA",
     "submit_lc_application": "Presentar una solicitud de carta de crédito al banco",
-    "save_to_drive": "Guardar documentos en tu unidad"
+    "save_to_drive": "Guardar documentos en tu unidad",
+    "accept_lc_discrepancies": "Aceptar documentos con discrepancias bajo una carta de crédito",
+    "submit_booking_request": "Enviar una solicitud de reserva a la IA de un socio",
+    "verify_agent_endpoint": "Verificar la dirección de una IA conectada",
+    "approve_report_schedule": "Aprobar una programación de informes a una dirección externa"
   },
   "recipientClasses": {
     "regular_forwarder": "Transitarios y socios logísticos",
@@ -132,7 +136,8 @@
     "documentation_desk": "Puesto de documentación",
     "logistics_desk": "Puesto de logística",
     "collections_desk": "Puesto de cobranza",
-    "sales_desk": "Puesto de ventas"
+    "sales_desk": "Puesto de ventas",
+    "external_agents": "IA conectada"
   },
   "deskNames": {
     "documentation": "Puesto de documentación",

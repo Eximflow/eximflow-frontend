@@ -174,7 +174,7 @@ export interface NextSteps {
 export type DeskVerdict = "match" | "partial" | "miss" | "false_positive" | "no_human_action";
 export type DeskAccuracyMetric = "approve_as_is" | "shadow_match" | "precision_blocking" | "field_accuracy" | "coverage";
 /** A desk's job is an automation or the desk planner. */
-export type DeskJobKey = AutomationKey | `${DeskKey}_desk`;
+export type DeskJobKey = Exclude<AutomationKey, "external_agents"> | `${DeskKey}_desk`;
 
 export interface JobAccuracy {
   job: DeskJobKey;

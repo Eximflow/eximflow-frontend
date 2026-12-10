@@ -19,7 +19,11 @@
     "adopt_rule": "Ajouter une règle documentaire suggérée",
     "apply_record_change": "Mettre à jour un enregistrement avec ce que l’IA a lu",
     "submit_lc_application": "Soumettre une demande de crédit documentaire à la banque",
-    "save_to_drive": "Enregistrer les documents dans votre espace de stockage"
+    "save_to_drive": "Enregistrer les documents dans votre espace de stockage",
+    "accept_lc_discrepancies": "Accepter des documents avec réserves sous un crédit documentaire",
+    "submit_booking_request": "Envoyer une demande de réservation à l'IA d'un partenaire",
+    "verify_agent_endpoint": "Vérifier l'adresse d'une IA connectée",
+    "approve_report_schedule": "Approuver un envoi de rapports planifié vers une adresse externe"
   },
   "recipientClasses": {
     "regular_forwarder": "Transitaires et partenaires logistiques",
@@ -132,7 +136,8 @@
     "documentation_desk": "Poste documentation",
     "logistics_desk": "Poste logistique",
     "collections_desk": "Poste recouvrement",
-    "sales_desk": "Poste ventes"
+    "sales_desk": "Poste ventes",
+    "external_agents": "IA connectée"
   },
   "deskNames": {
     "documentation": "Poste documentation",

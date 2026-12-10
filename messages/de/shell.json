@@ -671,7 +671,9 @@
       "access_request": "Zugriffsanfragen",
       "lead_received": "Neue Interessenten",
       "automation_demoted": "Automatisierungen, die auf „immer nachfragen“ zurückgesetzt wurden",
-      "autonomy_digest": "Zusammenfassung dessen, was selbstständig lief"
+      "autonomy_digest": "Zusammenfassung dessen, was selbstständig lief",
+      "enquiry_assigned": "Mir zugewiesene Anfragen",
+      "alert_assigned": "Mir zugewiesene Warnungen"
     },
     "weekStart": "Erster Tag der Woche",
     "weekStartWorkspace": "Standard des Arbeitsbereichs ({day})",

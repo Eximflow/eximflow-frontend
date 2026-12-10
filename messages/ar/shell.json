@@ -671,7 +671,9 @@
       "access_request": "طلبات الوصول",
       "lead_received": "عملاء محتملون جدد",
       "automation_demoted": "أتمتة أُعيدت إلى «اسأل دائمًا»",
-      "autonomy_digest": "ملخص ما نُفّذ تلقائيًا"
+      "autonomy_digest": "ملخص ما نُفّذ تلقائيًا",
+      "enquiry_assigned": "الاستفسارات المسندة إليّ",
+      "alert_assigned": "التنبيهات المسندة إليّ"
     },
     "weekStart": "أول يوم في الأسبوع",
     "weekStartWorkspace": "الافتراضي لمساحة العمل ({day})",

@@ -98,6 +98,7 @@ export function mockMe(): OpResult<"me"> {
     timezone: p.timezone ?? null,
     language: p.language ?? null,
     has_signature: false,
+    early_access: false,
     role: identity.role,
     permissions: [...ROLE_PERMISSIONS[identity.role]],
     tenant: tenant(ws),

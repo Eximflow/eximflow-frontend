@@ -52,7 +52,10 @@ describe("ai message catalogue", () => {
     for (const k of Object.keys(RISK_FLAG_LABELS)) expect((ai.risks as Record<string, string>)[k]).toBe(RISK_FLAG_LABELS[k]);
   });
   it("never says agent", () => {
-    expect(JSON.stringify(ai).toLowerCase()).not.toContain("agent");
+    // Values only: contract-named keys (`verify_agent_endpoint`, `external_agents`) legitimately contain the word.
+    const values: string[] = [];
+    JSON.stringify(ai, (_k, v) => (typeof v === "string" ? (values.push(v), v) : v));
+    expect(values.join("\n").toLowerCase()).not.toContain("agent");
   });
 });
 

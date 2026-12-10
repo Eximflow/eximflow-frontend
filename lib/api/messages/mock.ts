@@ -75,9 +75,11 @@ export function mockParty(id: string): SeedParty | undefined {
 }
 
 /** A party's contact who wrote from `address` (email or WhatsApp number), else the first one reachable on the channel. */
-export function mockReplyContact(partyId: string, address: string | null | undefined, channel: "email" | "whatsapp"): SeedContact | undefined {
+export function mockReplyContact(partyId: string, address: string | null | undefined, channel: "email" | "whatsapp" | "a2a"): SeedContact | undefined {
   const p = mockParty(partyId);
   if (!p) return undefined;
+  // An outside AI agent (a2a) is not a person: no contact to reply to.
+  if (channel === "a2a") return undefined;
   const on = (c: SeedContact) => (channel === "email" ? c.email : c.whatsapp);
   const a = address?.toLowerCase();
   return p.contacts.find((c) => a && on(c)?.toLowerCase() === a) ?? p.contacts.find((c) => !!on(c));
@@ -277,7 +279,7 @@ export function mockSend(body: MessageCreate, opts: WriteOpts = {}, thread?: { i
     contacts: contacts.map((c) => ({ id: c.id, name: c.name })),
     subject: body.channel === "email" ? subjectLine : null,
     body: text,
-    attachments: docs.map((d) => ({ document_id: d.id, document_type_code: d.document_type_code, filename: d.filename })),
+    attachments: docs.map((d) => ({ document_id: d.id, document_type_code: d.document_type_code, filename: d.filename, out_of_date: false })),
     template_id: template?.id ?? null,
     whatsapp_template_name: whatsappTemplateName,
     thread_id: thread?.id ?? null,

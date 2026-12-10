@@ -178,7 +178,9 @@ function defineHandlers(): void {
         : s
           ? { label: "Pasted text", make: (quote) => ({ kind: "text", quote, source_label: "Pasted text" }) }
           : { label: "Enquiry", make: (quote) => ({ kind: "record", record_type: "requirement", record_id: b.subject!.id, quote, source_label: "Enquiry" }) };
-    const fx = FIXTURES[b.kind];
+    // The mock drafts the four kinds it lists; sales_order and purchase_order are in the contract but not listed here.
+    if (!(b.kind in FIXTURES)) throw mockError(422, "This kind of record can't be drafted yet.", { code: "draft_kind_unsupported" }, "Unprocessable");
+    const fx = FIXTURES[b.kind as Kind];
     // A message is email only (no subject on WhatsApp). When the source asks for a price the backend drops the whole
     // text (`unsupported_fact`): the mock does the same when the pasted text says "price".
     const whatsapp = b.kind === "message" && current.channel === "whatsapp";
