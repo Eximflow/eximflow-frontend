@@ -28,6 +28,8 @@
       "older": "أقدم"
     },
     "untitled": "محادثة جديدة",
+    "showArchived": "عرض المؤرشفة",
+    "archivedHint": "المحادثات المؤرشفة مخفية. فعّل «عرض المؤرشفة» لرؤيتها.",
     "messages": "{count, plural, one {رسالة واحدة} two {رسالتان} few {# رسائل} many {# رسالة} other {# رسالة}}",
     "skill": "مهارة · {name}",
     "label": "المحادثات",

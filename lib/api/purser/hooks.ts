@@ -25,7 +25,8 @@ import type { ConversationCreate, ConversationDetail, ConversationPage, Conversa
 
 export const purserKeys = {
   all: ["purser"] as const,
-  conversations: () => [...opKey("list_conversations"), "infinite"] as const,
+  /** No argument: the prefix that covers both lists (for invalidation). */
+  conversations: (includeArchived?: boolean) => (includeArchived === undefined ? ([...opKey("list_conversations"), "infinite"] as const) : ([...opKey("list_conversations"), "infinite", { include_archived: includeArchived }] as const)),
   conversation: (conversation_id: string) => opKey("get_conversation", { path: { conversation_id } }),
   messages: (conversation_id: string) => [...opKey("list_messages", { path: { conversation_id } }), "infinite"] as const,
 };
@@ -35,11 +36,14 @@ registerStreamInvalidation("purser.message.completed", (e) => [purserKeys.conver
 
 /* ---------------------------------------------------------------- history */
 
-/** The person's conversations, newest first; `q` filters loaded titles; `groups` for the sidebar. */
-export function useConversations(q = "") {
+/**
+ * The person's conversations, newest first; `q` filters loaded titles; `groups` for the sidebar. Archived ones
+ * are left out until `includeArchived` is on ("Show archived": the backend's `include_archived`).
+ */
+export function useConversations(q = "", { includeArchived = false }: { includeArchived?: boolean } = {}) {
   const list = useCursorList<ConversationRead, ConversationPage>({
-    queryKey: purserKeys.conversations(),
-    fetchPage: (cursor) => purserApi.conversations({ cursor, limit: 30 }),
+    queryKey: purserKeys.conversations(includeArchived),
+    fetchPage: (cursor) => purserApi.conversations({ cursor, limit: 30, include_archived: includeArchived }),
   });
   const active = useMemo(() => filterConversations(list.items.filter((c) => c.status === "active"), q), [list.items, q]);
   const archived = useMemo(() => filterConversations(list.items.filter((c) => c.status === "archived"), q), [list.items, q]);
