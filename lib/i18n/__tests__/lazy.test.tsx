@@ -424,3 +424,86 @@ describe("once a screen is up, a namespace a later mount needs doesn't suspend (
     expect(await screen.findByRole("heading", { name: "Letters of credit" })).toBeInTheDocument();
   });
 });
+
+describe("re-review: arriving state, locale switch, late failure", () => {
+  it("a screen that suspended and unmounted before its load finished doesn't make later mounts suspend", async () => {
+    const f = await fresh();
+    function Lc() {
+      return createElement("h1", null, f.useT("lc")("register.title"));
+    }
+    function Home() {
+      const [open, setOpen] = useState(false);
+      return createElement("div", null, createElement("button", { onClick: () => setOpen(true) }, f.useT("common")("actions.save")), open ? createElement(Ai) : null);
+    }
+    function Ai() {
+      return createElement("div", { role: "dialog" }, f.useT("ai")("title" as never));
+    }
+    const view = render(inProvider(f, "en", createElement(Lc)));
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    // Switch away before lc arrives: the component that suspended is gone.
+    act(() => {
+      view.rerender(inProvider(f, "en", createElement(Home)));
+    });
+    await f.catalogue.loadNamespace("en", "lc");
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 5));
+    });
+    const button = screen.getByRole("button", { name: "Save changes" });
+    button.focus();
+    act(() => {
+      fireEvent.click(button);
+    });
+    expect(screen.queryByText("Loading…")).toBeNull();
+    expect(document.activeElement).toBe(button);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("a locale switch on the same route suspends (the old screen stays up in the transition), then shows the new language", async () => {
+    const f = await fresh();
+    function Lc() {
+      return createElement("h1", null, f.useT("lc")("register.title"));
+    }
+    const view = render(inProvider(f, "en", createElement(Lc)));
+    expect(await screen.findByRole("heading", { name: "Letters of credit" })).toBeInTheDocument();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 5));
+    });
+    vi.stubEnv("NODE_ENV", "development"); // the browser: es/lc can't be read synchronously
+    act(() => {
+      view.rerender(inProvider(f, "es", createElement(Lc)));
+    });
+    // Suspended rather than rendering empty strings (a sync rerender here shows the fallback; the app's refresh is a transition).
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "" })).toBeNull();
+    expect(await screen.findByRole("heading", { name: "Cartas de crédito" })).toBeInTheDocument();
+    expect(loaded).toContain("es/lc");
+  });
+
+  it("a namespace that fails to load after the screen is up reaches the error boundary", async () => {
+    const f = await fresh();
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    class Boundary extends Component<{ children: ReactNode }, { error?: Error }> {
+      state: { error?: Error } = {};
+      static getDerivedStateFromError(error: Error) {
+        return { error };
+      }
+      render() {
+        return this.state.error ? createElement("p", null, `Failed: ${this.state.error.message}`) : this.props.children;
+      }
+    }
+    function Risk() {
+      return createElement("div", { role: "dialog" }, f.useT("risk")("title" as never));
+    }
+    function Screen() {
+      const [open, setOpen] = useState(false);
+      return createElement("div", null, createElement("button", { onClick: () => setOpen(true) }, f.useT("common")("actions.save")), open ? createElement(Boundary, null, createElement(Risk)) : null);
+    }
+    await renderAsync(inProvider(f, "en", createElement(Screen)));
+    act(() => {
+      fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+    });
+    expect(screen.queryByText("Loading…")).toBeNull();
+    expect(await screen.findByText("Failed: chunk failed to load")).toBeInTheDocument();
+    errors.mockRestore();
+  });
+});

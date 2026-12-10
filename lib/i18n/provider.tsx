@@ -12,26 +12,37 @@ import { DEFAULT_LOCALE_CONTEXT, setLocaleContext } from "@/lib/locale-context";
 export type ServerScope = { used: Set<Namespace>; sent: Set<Namespace> };
 
 /**
- * The route the provider is rendering and the one it last committed. They differ while a client navigation renders
- * (a transition, which keeps the old screen up while the new one suspends); nothing is committed until the first
- * screen is up (hydrated, or a test's first render with every namespace it suspended for).
+ * The screen the provider is rendering — `locale|pathname` — and the one it last committed. They differ while a client
+ * navigation or a locale switch renders (a transition, which keeps the old screen up while the new one suspends);
+ * nothing is committed until the first screen is up (hydrated, or a test's first render with every namespace it
+ * suspended for). A screen counts as up once no suspended load is pending.
  */
 class NavState {
   private rendering: string | null = null;
+  /** The screen at the last commit, up or not. */
+  private seen: string | null | undefined = undefined;
   private committed: string | null | undefined = undefined;
-  /** The provider is rendering this route. */
-  render(path: string | null): void {
-    this.rendering = path;
+  /** The provider is rendering this screen. */
+  render(screen: string): void {
+    this.rendering = screen;
   }
-  /** A commit happened: once nothing waits for a namespace, the screen being rendered is up. */
+  /** A commit happened. */
   commit(): void {
-    if (!suspending.size) this.committed = this.rendering;
+    this.seen = this.rendering;
+    this.settle();
   }
-  /** The first screen or the next route is still coming up (suspending is right: nothing on screen to hide). */
+  /** A suspended load settled (or a commit happened): once nothing waits, the last committed screen is up. */
+  settle(): void {
+    if (!suspending.size && this.seen !== undefined) this.committed = this.seen;
+  }
+  /** The first screen or the next one is still coming up (suspending is right: nothing on screen to hide). */
   arriving(): boolean {
     return this.committed === undefined || this.rendering !== this.committed;
   }
 }
+
+/** Every mounted provider's NavState, told when a suspended load settles. */
+const navs = new Set<NavState>();
 
 type I18nValue = { locale: Locale; messages: Messages; dir: Direction; timeZone?: string; scope?: ServerScope; nav?: NavState };
 
@@ -75,8 +86,12 @@ export function I18nProvider({
   const [scope] = useState<ServerScope>(() => ({ used: new Set(), sent: new Set() }));
   const [nav] = useState(() => new NavState());
   const pathname = usePathname();
-  nav.render(pathname);
-  useEffect(() => nav.commit(), [nav, pathname]);
+  nav.render(`${locale}|${pathname}`);
+  useEffect(() => nav.commit(), [nav, pathname, locale]);
+  useEffect(() => {
+    navs.add(nav);
+    return () => void navs.delete(nav);
+  }, [nav]);
   const value = useMemo(() => ({ locale, messages: catalogue, dir: localeDir(locale), timeZone, scope, nav }), [locale, catalogue, timeZone, scope, nav]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
@@ -94,9 +109,12 @@ export function useT<N extends Namespace>(namespace: N): T<N> {
   // The provider's catalogue, else the shared cache (the core, server seeds, earlier loads).
   const read = () => (messages[namespace] as MessageTree | undefined) ?? namespaceSync(locale, namespace);
   const tree = useSyncExternalStore(subscribeCatalogue, read, read);
+  // A load that fails after this component mounted re-renders it (the catalogue notifies) so the throw below fires.
+  const readFailure = () => loadFailure(locale, namespace);
+  const failure = useSyncExternalStore(subscribeCatalogue, readFailure, readFailure);
   // The first screen (or the next one) is up once every component that suspended for a namespace has rendered.
   useEffect(() => nav?.commit());
-  if (tree) suspending.delete(namespace);
+  if (tree) suspending.delete(`${locale}/${namespace}`);
   else {
     // Not loaded. While the first screen renders, or a client navigation renders the next one (a transition: the
     // old screen stays up), suspend until it loads. Throwing the import's promise rather than `use()` makes React
@@ -105,7 +123,6 @@ export function useT<N extends Namespace>(namespace: N): T<N> {
     // would hide the nearest Suspense boundary — the trigger, the focused field, the open palette — mid-interaction.
     // It renders empty strings instead and re-renders when the catalogue arrives (useSyncExternalStore above).
     if (!nav || nav.arriving()) suspendOn(locale, namespace);
-    const failure = loadFailure(locale, namespace);
     if (failure) throw failure;
     loadNamespace(locale, namespace).catch(() => {});
   }
@@ -133,20 +150,33 @@ export function PreloadNamespaces({ namespaces }: { namespaces: readonly Namespa
   return null;
 }
 
-/** Namespaces a component suspended for and hasn't rendered with yet: while any is, the screen is still coming up. */
-const suspending = new Set<Namespace>();
+/**
+ * Loads (`locale/ns`) a component suspended on that haven't settled: while any is pending, the screen is still coming
+ * up. Cleared when the load settles — even if the component that suspended unmounted meanwhile — and when a
+ * component renders with the namespace.
+ */
+const suspending = new Set<string>();
 
 /** Suspends the calling component until the namespace loads (the nearest Suspense boundary shows meanwhile). */
 function suspendOn(locale: Locale, namespace: Namespace): never {
   const failure = loadFailure(locale, namespace);
+  const key = `${locale}/${namespace}`;
   if (failure) {
-    suspending.delete(namespace);
+    suspending.delete(key);
     throw failure;
   }
-  suspending.add(namespace);
   // The promise is thrown as is: React retries when it settles (a rejection is recorded above, not unhandled).
   const promise = loadNamespace(locale, namespace);
-  promise.catch(() => {});
+  if (!suspending.has(key)) {
+    suspending.add(key);
+    // A task later, so React's retry renders first (and suspends again for the next namespace the screen needs).
+    const settled = () =>
+      setTimeout(() => {
+        suspending.delete(key);
+        for (const nav of navs) nav.settle();
+      }, 0);
+    promise.then(settled, settled);
+  }
   throw promise;
 }
 

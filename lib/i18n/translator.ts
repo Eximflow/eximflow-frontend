@@ -102,7 +102,9 @@ const placeholders = new Map<string, unknown>();
 
 /**
  * What a component shows for a namespace still loading after the screen is up (a dialog that just opened, rows that
- * just arrived): empty strings, no warnings, `has` false. It re-renders with the catalogue a moment later.
+ * just arrived): empty strings, no warnings. It re-renders with the catalogue a moment later. Meanwhile `has` is false
+ * (callers with an English fallback use it), and text taken from it outside render — a toast fired in that window —
+ * stays empty, since nothing re-renders it.
  */
 export function loadingTranslator<N extends Namespace>(namespace: N, locale: Locale): T<N> {
   const key = `${locale}/${namespace}`;
