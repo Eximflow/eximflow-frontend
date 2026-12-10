@@ -11,6 +11,12 @@ import { DataTable, type TableColumn } from "@/components/patterns";
 import { Button, Callout, ConfirmDialog, CurrencyPicker, DateInput, Dialog, DialogFooter, Drawer, NumberInput, Select, Textarea } from "@/components/ui";
 import { IconPlus, IconUpload, IconArrowRight } from "@/components/ui/icons";
 import { formatDate, formatDecimal } from "@/lib/format";
+// --- #169 realised fx
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Segmented } from "@/components/ui";
+import { useT } from "@/lib/i18n";
+import { RealisedFxTab } from "./realised-fx-tab";
+// --- end #169
 import { DATE_Y, DrawerBody, Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT } from "../kit";
 
 const SOURCES: FxRateSource[] = ["manual", "bank", "reference"];
@@ -33,6 +39,41 @@ export function FxRatesScreen() {
   const [archiveError, setArchiveError] = useState<unknown>(null);
   const latest = useMemo(() => latestByPair(recent.data ?? []), [recent.data]);
   const currencies = useMemo(() => [...new Set((recent.data ?? []).flatMap((r) => [r.base, r.quote]))].sort(), [recent.data]);
+
+  // --- #169 realised fx
+  const realisedT = useT("realised-fx");
+  const canRealised = has("finance:read");
+  const params = useSearchParams();
+  const router = useRouter();
+  const path = usePathname();
+  const tab: "rates" | "realised" = params.get("tab") === "realised" && canRealised ? "realised" : "rates";
+  const setTab = (next: "rates" | "realised") => {
+    const sp = new URLSearchParams(params.toString());
+    if (next === "rates") sp.delete("tab");
+    else sp.set("tab", next);
+    router.replace(`${path}${sp.size ? `?${sp}` : ""}`, { scroll: false });
+  };
+  const tabBar = canRealised ? (
+    <Segmented
+      label={realisedT("tabs.label")}
+      value={tab}
+      onChange={setTab}
+      className="self-start"
+      items={[
+        { key: "rates", label: realisedT("tabs.rates") },
+        { key: "realised", label: realisedT("tabs.realised") },
+      ]}
+    />
+  ) : null;
+  if (tab === "realised") {
+    return (
+      <SettingsPage screen="FX-01" title={t("sections.fx-rates.label")} description={t("fx.intro")}>
+        {tabBar}
+        <RealisedFxTab />
+      </SettingsPage>
+    );
+  }
+  // --- end #169
 
   const columns: TableColumn<FxRate>[] = [
     { id: "date", header: t("fx.col.date"), value: (r) => r.rate_date, width: 150, card: "meta", cell: (r) => <span className="tabular text-ink-2">{formatDate(r.rate_date, DATE_Y)}</span> },
@@ -61,6 +102,9 @@ export function FxRatesScreen() {
       }
     >
       {!canWrite && <ReadOnlyNote>{t("fx.readOnly")}</ReadOnlyNote>}
+      {/* --- #169 realised fx */}
+      {tabBar}
+      {/* --- end #169 */}
       {latest.length > 0 && (
         <ul aria-label={t("fx.latest")} className="m-0 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3 xl:grid-cols-5">
           {latest.map((r, i) => (

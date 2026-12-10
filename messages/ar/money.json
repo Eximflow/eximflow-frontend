@@ -682,82 +682,26 @@
     "maxAmountHint": "اتركه فارغًا لعدم وجود حد.",
     "save": "احفظ الإعدادات"
   },
-  "taxTreatment": {
-    "title": "المعاملة الضريبية",
-    "label": "المعاملة الضريبية",
-    "choose": "اختر معاملة ضريبية",
-    "loading": "جارٍ تحميل المعاملات الضريبية",
-    "loadError": "تعذّر تحميل المعاملات الضريبية.",
-    "retry": "حاول مرة أخرى",
-    "noPack": "حزمة بلدك لا تحدد المعاملات الضريبية بعد.",
-    "locked": "تُثبَّت المعاملة الضريبية بعد إصدار الفاتورة.",
-    "readOnly": "يمكن لدورك عرض المعاملة الضريبية لكن لا يمكنه تغييرها.",
-    "effect": {
-      "zero_rated": "بنسبة صفر",
-      "exempt": "معفاة",
-      "reverse_charge": "احتساب عكسي",
-      "taxed": "خاضعة للضريبة"
-    },
-    "whyNot": {
-      "destination": "لا تنطبق على هذه الوجهة",
-      "buyer_registration": "المشتري ليس لديه رقم تسجيل ضريبي"
-    },
-    "toVerify": "قاعدة تحتاج إلى تحقق",
-    "toVerifyHint": "لم يُتحقَّق من هذه القاعدة مع المصدر الرسمي بعد.",
-    "legend": "يُطبع على الفاتورة:",
-    "needs": "المطلوب: {items}",
-    "proof": "الإثبات: {proof}",
-    "buyerId": "{id} للمشتري",
-    "eInvoice": {
-      "label": "مرجع الفاتورة الإلكترونية",
-      "none": "لم يُسجَّل أي مرجع بعد.",
-      "add": "إضافة مرجع الفاتورة الإلكترونية",
-      "change": "تغيير المرجع",
-      "title": "مرجع الفاتورة الإلكترونية",
-      "description": "انسخ المرجع تمامًا كما أصدرته البوابة أو مزوّدك.",
-      "scheme": "النظام",
-      "reference": "المرجع",
-      "qr": "محتوى رمز QR",
-      "save": "حفظ المرجع",
-      "cancel": "إلغاء",
-      "saved": "تم حفظ مرجع الفاتورة الإلكترونية."
-    },
-    "problems": {
-      "title": "لا يمكن الإصدار بعد:",
-      "treatment_missing": "اختر معاملة ضريبية",
-      "registration_missing": "تسجيل {registration} غير موجود",
-      "registration_expired": "انتهى تسجيل {registration} في {date}",
-      "buyer_id_missing": "رقم {id} للمشتري غير موجود",
-      "buyer_id_invalid": "رقم {id} للمشتري، {value}، غير صالح",
-      "e_invoice_reference_missing": "مرجع {scheme} غير موجود",
-      "fixTreatment": "اختيار المعاملة",
-      "fixRegistration": "تحديث التسجيلات",
-      "fixBuyer": "تحديث معرّفات المشتري",
-      "fixEInvoice": "إضافة مرجع الفاتورة الإلكترونية"
-    },
-    "doc": {
-      "CI": "الفاتورة التجارية",
-      "CUSTOMS_DEC": "البيان الجمركي",
-      "BL": "بوليصة الشحن البحري",
-      "SWB": "بوليصة الشحن البحري غير القابلة للتداول",
-      "AWB": "بوليصة الشحن الجوي",
-      "CMR": "وثيقة النقل البري",
-      "COO": "شهادة المنشأ",
-      "COO_PREF": "شهادة المنشأ التفضيلية",
-      "FREIGHT_INV": "فاتورة الشحن",
-      "PAYMENT_ADVICE": "إشعار الدفع"
-    },
-    "period": {
-      "year": "{count, plural, one {# سنة} two {# سنتان} few {# سنوات} many {# سنة} other {# سنة}}",
-      "month": "{count, plural, one {# شهر} two {# شهران} few {# أشهر} many {# شهرًا} other {# شهر}}",
-      "week": "{count, plural, one {# أسبوع} two {# أسبوعان} few {# أسابيع} many {# أسبوعًا} other {# أسبوع}}",
-      "day": "{count, plural, one {# يوم} two {# يومان} few {# أيام} many {# يومًا} other {# يوم}}",
-      "workingDay": "{count, plural, one {# يوم عمل} two {# يوما عمل} few {# أيام عمل} many {# يوم عمل} other {# يوم عمل}}"
-    },
-    "within": "خلال {period}",
-    "endOfMonth": "يُنقل إلى نهاية ذلك الشهر",
-    "dayOfMonth": "يُنقل إلى اليوم {day} من ذلك الشهر",
-    "anyOf": "أحد {sets}"
+  "scrip": {
+    "noProgrammes": "لا يدفع أي برنامج في حزمة بلدك بالسكريب.",
+    "claims": "المطالبات المقيدة",
+    "noClaims": "لا توجد مطالبات مقيدة بلا سكريب لهذا البرنامج.",
+    "creditedTotal": "المقيد: {amount}",
+    "expiryHint": "يُملأ من حزمة البلد",
+    "movements": "السجل",
+    "movementsTitle": "{number}: الاستخدامات والتحويلات",
+    "noMovements": "لم يُستخدم شيء ولم يُحوَّل بعد.",
+    "reverse": "عكس",
+    "reverseTitle": "عكس هذا القيد",
+    "reason": "السبب",
+    "reasonHint": "يُحفظ في سجل السكريب.",
+    "reversed": "معكوس",
+    "reversedBecause": "عُكس: {reason}",
+    "reversedToast": "تم عكس القيد",
+    "discountHint": "خصم {amount}",
+    "discountLine": "تم التحويل · خصم {amount}",
+    "transferredDiscount": "تم تحويل السكريب · خصم {amount}",
+    "credited": "المقيد من المطالبات"
   },
   "supplierBills": {
     "segmentLabel": "نوع الفاتورة",
@@ -852,5 +796,82 @@
       "approvedNote": "ملاحظة الاعتماد",
       "statusReason": "السبب"
     }
+  },
+  "taxTreatment": {
+    "title": "المعاملة الضريبية",
+    "label": "المعاملة الضريبية",
+    "choose": "اختر معاملة ضريبية",
+    "loading": "جارٍ تحميل المعاملات الضريبية",
+    "loadError": "تعذّر تحميل المعاملات الضريبية.",
+    "retry": "حاول مرة أخرى",
+    "noPack": "حزمة بلدك لا تحدد المعاملات الضريبية بعد.",
+    "locked": "تُثبَّت المعاملة الضريبية بعد إصدار الفاتورة.",
+    "readOnly": "يمكن لدورك عرض المعاملة الضريبية لكن لا يمكنه تغييرها.",
+    "effect": {
+      "zero_rated": "بنسبة صفر",
+      "exempt": "معفاة",
+      "reverse_charge": "احتساب عكسي",
+      "taxed": "خاضعة للضريبة"
+    },
+    "whyNot": {
+      "destination": "لا تنطبق على هذه الوجهة",
+      "buyer_registration": "المشتري ليس لديه رقم تسجيل ضريبي"
+    },
+    "toVerify": "قاعدة تحتاج إلى تحقق",
+    "toVerifyHint": "لم يُتحقَّق من هذه القاعدة مع المصدر الرسمي بعد.",
+    "legend": "يُطبع على الفاتورة:",
+    "needs": "المطلوب: {items}",
+    "proof": "الإثبات: {proof}",
+    "buyerId": "{id} للمشتري",
+    "eInvoice": {
+      "label": "مرجع الفاتورة الإلكترونية",
+      "none": "لم يُسجَّل أي مرجع بعد.",
+      "add": "إضافة مرجع الفاتورة الإلكترونية",
+      "change": "تغيير المرجع",
+      "title": "مرجع الفاتورة الإلكترونية",
+      "description": "انسخ المرجع تمامًا كما أصدرته البوابة أو مزوّدك.",
+      "scheme": "النظام",
+      "reference": "المرجع",
+      "qr": "محتوى رمز QR",
+      "save": "حفظ المرجع",
+      "cancel": "إلغاء",
+      "saved": "تم حفظ مرجع الفاتورة الإلكترونية."
+    },
+    "problems": {
+      "title": "لا يمكن الإصدار بعد:",
+      "treatment_missing": "اختر معاملة ضريبية",
+      "registration_missing": "تسجيل {registration} غير موجود",
+      "registration_expired": "انتهى تسجيل {registration} في {date}",
+      "buyer_id_missing": "رقم {id} للمشتري غير موجود",
+      "buyer_id_invalid": "رقم {id} للمشتري، {value}، غير صالح",
+      "e_invoice_reference_missing": "مرجع {scheme} غير موجود",
+      "fixTreatment": "اختيار المعاملة",
+      "fixRegistration": "تحديث التسجيلات",
+      "fixBuyer": "تحديث معرّفات المشتري",
+      "fixEInvoice": "إضافة مرجع الفاتورة الإلكترونية"
+    },
+    "doc": {
+      "CI": "الفاتورة التجارية",
+      "CUSTOMS_DEC": "البيان الجمركي",
+      "BL": "بوليصة الشحن البحري",
+      "SWB": "بوليصة الشحن البحري غير القابلة للتداول",
+      "AWB": "بوليصة الشحن الجوي",
+      "CMR": "وثيقة النقل البري",
+      "COO": "شهادة المنشأ",
+      "COO_PREF": "شهادة المنشأ التفضيلية",
+      "FREIGHT_INV": "فاتورة الشحن",
+      "PAYMENT_ADVICE": "إشعار الدفع"
+    },
+    "period": {
+      "year": "{count, plural, one {# سنة} two {# سنتان} few {# سنوات} many {# سنة} other {# سنة}}",
+      "month": "{count, plural, one {# شهر} two {# شهران} few {# أشهر} many {# شهرًا} other {# شهر}}",
+      "week": "{count, plural, one {# أسبوع} two {# أسبوعان} few {# أسابيع} many {# أسبوعًا} other {# أسبوع}}",
+      "day": "{count, plural, one {# يوم} two {# يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "workingDay": "{count, plural, one {# يوم عمل} two {# يوما عمل} few {# أيام عمل} many {# يوم عمل} other {# يوم عمل}}"
+    },
+    "within": "خلال {period}",
+    "endOfMonth": "يُنقل إلى نهاية ذلك الشهر",
+    "dayOfMonth": "يُنقل إلى اليوم {day} من ذلك الشهر",
+    "anyOf": "أحد {sets}"
   }
 }
