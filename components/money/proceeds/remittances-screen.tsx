@@ -381,7 +381,7 @@ function MapDialog({ remittance: r, onClose }: { remittance: RemittanceDetail; o
     if (p) return;
     setError(null);
     try {
-      await allocate.mutateAsync({ id: r.id, body: { lines: body } });
+      await allocate.mutateAsync({ id: r.id, version: r.version, body: { lines: body } });
       toast(t("remittance.mappedToast"), { tone: "ok" });
       onClose();
     } catch (e) {
@@ -472,7 +472,7 @@ function UndoMapping({ remittance, allocation, onClose }: { remittance: Remittan
       busy={undo.isPending}
       onConfirm={async () => {
         try {
-          await undo.mutateAsync({ id: remittance.id, allocationId: allocation.id, reason: reason.trim() || null });
+          await undo.mutateAsync({ id: remittance.id, allocationId: allocation.id, version: remittance.version, reason: reason.trim() || null });
           onClose();
         } catch (e) {
           setError(errorText(e));
