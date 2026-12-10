@@ -12,7 +12,8 @@
       "expiring": "Expirant bientôt",
       "under_review": "En examen",
       "ended": "Terminés",
-      "all": "Tous"
+      "all": "Tous",
+      "application": "Demande"
     },
     "columns": {
       "number": "N° de crédit",
@@ -26,7 +27,9 @@
       "status": "Statut",
       "currency": "Devise",
       "links": "Lié à",
-      "phase": "Phase"
+      "phase": "Phase",
+      "beneficiary": "Bénéficiaire (fournisseur)",
+      "purchaseOrder": "Commande d'achat"
     },
     "attention": {
       "expiring": "Expire bientôt",
@@ -49,7 +52,19 @@
       "review": "Reçus et en examen",
       "accepted": "Acceptés",
       "utilized": "Utilisés",
-      "ended": "Terminés"
+      "ended": "Terminés",
+      "application": "Demande",
+      "issued": "Émis"
+    },
+    "roles": {
+      "label": "Côté du crédit documentaire",
+      "export": "Crédits export (nous les recevons)",
+      "import": "Crédits import (nous les ouvrons)"
+    },
+    "metaImport": "{expiring} expirent bientôt · {review} en demande",
+    "emptyImport": {
+      "title": "Aucun crédit import pour l'instant",
+      "body": "Ouvrez une commande d'achat import et choisissez Demander un crédit documentaire, ou faites la demande ici."
     }
   },
   "status": {
@@ -758,6 +773,96 @@
       "buyerCancelled": "L’acheteur a annulé la commande",
       "replaced": "Remplacé par un nouveau crédit",
       "notUsed": "Ne sera pas utilisé"
+    }
+  },
+  "apply": {
+    "action": "Demander un crédit documentaire",
+    "title": "Demander un crédit documentaire",
+    "description": "Choisissez la commande d'achat import et l'échéance souhaitée. Le montant, le fournisseur, les marchandises et les ports viennent de la commande.",
+    "descriptionFor": "Préparez la demande de crédit documentaire pour {ref}. Rien n'est encore envoyé à la banque.",
+    "save": "Créer la demande",
+    "created": "Demande de crédit documentaire en brouillon",
+    "purchaseOrder": "Commande d'achat import",
+    "noImportOrders": "Aucune commande d'achat import",
+    "required": "Obligatoire",
+    "expiryDate": "Date d'expiration demandée",
+    "expiryPlace": "Lieu d'expiration",
+    "latestShipment": "Date limite d'expédition",
+    "latestShipmentHint": "Facultatif. À la date d'expiration ou avant.",
+    "fromPo": "Le montant, le fournisseur, les marchandises et les ports sont repris de la commande d'achat.",
+    "latestAfterExpiry": "La date limite d'expédition doit être à la date d'expiration ou avant.",
+    "refusals": {
+      "purchase_order_not_import": "Une demande de crédit documentaire ne concerne qu'une commande d'achat import.",
+      "purchase_order_not_priced": "Chiffrez d'abord chaque ligne de la commande d'achat.",
+      "beneficiary_not_supplier": "Le fournisseur de la commande ne peut pas encore être bénéficiaire. Vérifiez son rôle dans sa fiche tiers."
+    }
+  },
+  "application": {
+    "submit": "Soumettre la demande",
+    "submitting": "Envoi de la demande",
+    "sentForApproval": "Envoyée pour approbation",
+    "sentForApprovalBody": "Une personne l'approuve avant qu'elle parte à la banque.",
+    "openApproval": "Ouvrir l'approbation",
+    "recordIssued": "Enregistrer comme émis",
+    "recordIssuedBody": "Saisissez le numéro et la date d'émission donnés par la banque.",
+    "recordIssuedSave": "Enregistrer comme émis",
+    "issueDetailsRequired": "Le numéro du crédit de la banque et la date d'émission sont requis d'abord.",
+    "required": "Obligatoire"
+  },
+  "received": {
+    "title": "Présentations reçues du fournisseur",
+    "record": "Enregistrer la présentation",
+    "recordBody": "Enregistrez les documents dont votre banque vous a informé.",
+    "recordSave": "Enregistrer la présentation",
+    "none": "Aucune présentation reçue sous ce crédit pour l'instant.",
+    "retry": "Réessayer",
+    "notified": "Notifiée le",
+    "discrepancies": "{count, plural, one {# réserve} other {# réserves}}",
+    "decideBy": "décision avant le",
+    "payableOn": "payable le",
+    "reason": "Motif : {reason}",
+    "waitingApproval": "En attente d'approbation",
+    "payment": "Paiement {ref}",
+    "accept": "Accepter les documents",
+    "acceptDiscrepancies": "Accepter les réserves",
+    "refuse": "Refuser les documents",
+    "refuseTitle": "Refuser les documents",
+    "refuseBody": "Refusez les documents de {reference}. Le motif est transmis à votre banque.",
+    "refuseReason": "Motif du refus",
+    "makePayable": "Définir comme payable",
+    "payableBody": "Indiquez l'échéance de {reference}. Un paiement au fournisseur est préparé pour que vous l'enregistriez.",
+    "dueDate": "Date d'échéance",
+    "reference": "Référence de la banque",
+    "amount": "Montant",
+    "notifiedOn": "Notifiée le",
+    "decisionDue": "Décision avant le",
+    "documents": "Documents",
+    "documentsHint": "Type et nombre, p. ex. CI 3, BL 3, PL 2.",
+    "discrepanciesLabel": "Réserves",
+    "discrepanciesHint": "Une par ligne, comme votre banque les indique.",
+    "required": "Obligatoire",
+    "recorded": "Présentation enregistrée",
+    "accepted": "Documents acceptés",
+    "refused": "Documents refusés",
+    "madePayable": "Défini comme payable ; paiement préparé",
+    "sentForApproval": "Envoyée pour approbation",
+    "sentForApprovalBody": "Accepter des documents avec réserves nécessite toujours l'approbation d'une personne.",
+    "openApproval": "Ouvrir l'approbation",
+    "status": {
+      "received": "Reçue",
+      "under_review": "En attente d'approbation",
+      "accepted": "Acceptée",
+      "refused": "Refusée",
+      "payable": "Payable",
+      "paid": "Payée",
+      "cancelled": "Annulée"
+    },
+    "refusals": {
+      "presentation_not_decidable": "Cette présentation a déjà fait l'objet d'une décision.",
+      "reason_required": "Indiquez un motif de refus des documents.",
+      "supplier_required": "Le crédit n'a pas de fournisseur à payer. Vérifiez le bénéficiaire.",
+      "presentation_not_payable": "Seuls des documents acceptés peuvent être définis comme payables.",
+      "due_date_required": "Choisissez la date d'échéance du paiement."
     }
   }
 }

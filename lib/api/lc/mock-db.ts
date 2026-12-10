@@ -5,12 +5,14 @@
  */
 import { DAY } from "@/lib/api/core/mock";
 import { SALES_ORDERS, SHIPMENT_BY_REF, SYSTEM_USER, docId, sid, uid } from "@/lib/api/customs/directory";
+import { SUPPLIERS } from "@/lib/api/products/parties";
+import { poId, purchaseOrderFixtures } from "@/lib/api/purchasing/fixtures";
 import { facilitySeeds, submissionSeeds } from "@/lib/api/bank-submissions/fixtures";
 import type { BankDiscrepancy, BankFacility, BankSubmission, FacilityDrawdown, SubmissionDocumentIn } from "@/lib/api/bank-submissions/types";
 import { amendmentChanges, applyAmendment, isStale, scrutinyClauses } from "./logic";
 import { amendmentSeeds, isoDay, lcSeeds } from "./fixtures";
 import { parseConditionClause, parseDocumentClause, parseMt700, parseMt707, splitClauses } from "./mt700";
-import type { LCAmendment, LCLinkType, LetterOfCredit, ScrutinyDecision } from "./types";
+import type { LCAmendment, LCLinkType, LetterOfCredit, PresentationReceived, ScrutinyDecision } from "./types";
 
 const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
 
@@ -64,6 +66,8 @@ export type FacilityRecord = Omit<BankFacility, "drawn_amount" | "available_amou
 
 export interface TradeFinanceDb {
   lcs: LcRecord[];
+  /** Presentations our bank notified us of under import (applicant) LCs. */
+  presentationsReceived: PresentationReceived[];
   links: LinkRecord[];
   amendments: AmendmentRecord[];
   submissions: SubmissionRecord[];
@@ -132,6 +136,8 @@ export function buildLc(o: {
   salesOrderId?: string | null;
   shipmentId?: string | null;
   statusReason?: string | null;
+  /** Import LC (applicant) fields: role, the purchase order and the supplier. */
+  importFields?: Partial<LetterOfCredit>;
 }): { lc: LetterOfCredit; raw_text: string | null } {
   let fields: Record<string, unknown>;
   let tags: Record<string, string> = {};
@@ -150,6 +156,12 @@ export function buildLc(o: {
   const lc = {
     ...EMPTY_TERMS,
     ...fields,
+    role: "beneficiary",
+    purchase_order_id: null,
+    purchase_order_ref: null,
+    beneficiary_party_id: null,
+    beneficiary_party_name: null,
+    ...o.importFields,
     id: o.id,
     status: o.status,
     status_reason: o.statusReason ?? null,
@@ -246,6 +258,61 @@ function seedLcs(): Pick<TradeFinanceDb, "lcs" | "links" | "amendments"> {
   return { lcs, links, amendments };
 }
 
+/** Import LC ids and the presentations under the issued one (the demo's applicant side). */
+export const IMPORT_LC_IDS = { ningbo: uid("lc:import:ningbo:1") } as const;
+const IMPORT_PO = 6;
+
+function seedImportLcs(lcs: LcRecord[]): PresentationReceived[] {
+  const po = purchaseOrderFixtures().find((p) => p.id === poId(IMPORT_PO));
+  const supplier = SUPPLIERS.find((x) => x.id === po?.supplier_id);
+  if (!po || !supplier) return [];
+  const created = ago(40);
+  const { lc } = buildLc({
+    id: IMPORT_LC_IDS.ningbo,
+    status: "issued",
+    mt700: null,
+    createdAt: created,
+    importFields: { role: "applicant", purchase_order_id: po.id, purchase_order_ref: po.ref, beneficiary_party_id: po.supplier_id, beneficiary_party_name: supplier.name },
+    manual: {
+      lc_number: "HTB/ILC/26/00873",
+      issue_date: isoDay(-30),
+      expiry_date: isoDay(60),
+      expiry_place: "NINGBO, CHINA",
+      latest_shipment_date: isoDay(30),
+      currency: "USD",
+      amount: "48000.0000",
+      presentation_days: 21,
+      issuing_bank: "HARBOUR TRUST BANK\nMUMBAI, INDIA",
+      applicant: "MERIDIAN EXPORTS PRIVATE LIMITED\nNAVI MUMBAI, INDIA",
+      beneficiary: `${supplier.name}\nNINGBO, CHINA`,
+      goods_description: "REACTIVE RED 195, 150 PCT, 25 KG CARTONS",
+    },
+  });
+  lcs.push({ lc: { ...lc, status_changed_at: created }, raw_text: null, scrutiny_version: 0, scrutiny: {} });
+  const base = { currency: "USD", letter_of_credit_id: IMPORT_LC_IDS.ningbo, lc_number: "HTB/ILC/26/00873", approval_id: null, decided_at: null, decision_reason: null, due_date: null, outgoing_payment_id: null, outgoing_payment_ref: null, version: 1 };
+  const row = (key: string, r: Partial<PresentationReceived> & Pick<PresentationReceived, "reference" | "amount" | "discrepancies" | "documents" | "notified_on">): PresentationReceived => ({
+    ...base,
+    id: uid(`lcpr:${key}`),
+    decision_due_on: null,
+    discrepant: r.discrepancies.length > 0,
+    status: "received",
+    created_at: ago(3),
+    updated_at: ago(3),
+    ...r,
+  });
+  return [
+    row("7781", {
+      reference: "IMPBILL-7781",
+      amount: "48000.0000",
+      notified_on: isoDay(-3),
+      decision_due_on: isoDay(12),
+      documents: [{ type: "CI", count: 3 }, { type: "BL", count: 3 }, { type: "PL", count: 2 }],
+      discrepancies: [{ code: "ISBP-A14", description: "Bill of lading shows a different notify party" }, { code: null, description: "Invoice total differs from the draft by USD 40" }],
+    }),
+    row("7790", { reference: "IMPBILL-7790", amount: "12500.0000", notified_on: isoDay(-1), decision_due_on: isoDay(14), documents: [{ type: "CI", count: 3 }, { type: "PL", count: 2 }], discrepancies: [] }),
+  ];
+}
+
 function seedSubmissions(): SubmissionRecord[] {
   return submissionSeeds().map((s) => {
     const created = ago(s.createdDaysAgo);
@@ -337,7 +404,9 @@ function seedFacilities(): FacilityRecord[] {
 }
 
 function seed(): TradeFinanceDb {
-  return { ...seedLcs(), submissions: seedSubmissions(), facilities: seedFacilities(), series: { bank_submission: 17 } };
+  const lcPart = seedLcs();
+  const presentationsReceived = seedImportLcs(lcPart.lcs);
+  return { ...lcPart, presentationsReceived, submissions: seedSubmissions(), facilities: seedFacilities(), series: { bank_submission: 17 } };
 }
 
 /** The live state (mutable; mocks change it in place). */

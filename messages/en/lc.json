@@ -12,7 +12,8 @@
       "expiring": "Expiring soon",
       "under_review": "Under review",
       "ended": "Ended",
-      "all": "All"
+      "all": "All",
+      "application": "Application"
     },
     "columns": {
       "number": "LC number",
@@ -26,7 +27,9 @@
       "status": "Status",
       "currency": "Currency",
       "links": "Linked to",
-      "phase": "Phase"
+      "phase": "Phase",
+      "beneficiary": "Beneficiary (supplier)",
+      "purchaseOrder": "Purchase order"
     },
     "attention": {
       "expiring": "Expires soon",
@@ -49,7 +52,19 @@
       "review": "Received and in review",
       "accepted": "Accepted",
       "utilized": "Utilised",
-      "ended": "Ended"
+      "ended": "Ended",
+      "application": "Application",
+      "issued": "Issued"
+    },
+    "roles": {
+      "label": "Letter of credit side",
+      "export": "Export LCs (we receive)",
+      "import": "Import LCs (we open)"
+    },
+    "metaImport": "{expiring} expiring soon · {review} in application",
+    "emptyImport": {
+      "title": "No import LCs yet",
+      "body": "Open an import purchase order and choose Apply for an LC, or apply from here."
     }
   },
   "status": {
@@ -758,6 +773,96 @@
       "buyerCancelled": "The buyer cancelled the order",
       "replaced": "Replaced by a new LC",
       "notUsed": "Not going to be used"
+    }
+  },
+  "apply": {
+    "action": "Apply for an LC",
+    "title": "Apply for an LC",
+    "description": "Choose the import purchase order and the expiry you want. The amount, supplier, goods and ports come from the order.",
+    "descriptionFor": "Draft the LC application for {ref}. Nothing goes to the bank yet.",
+    "save": "Create application",
+    "created": "LC application drafted",
+    "purchaseOrder": "Import purchase order",
+    "noImportOrders": "No import purchase orders",
+    "required": "Required",
+    "expiryDate": "Requested expiry date",
+    "expiryPlace": "Expiry place",
+    "latestShipment": "Latest shipment date",
+    "latestShipmentHint": "Optional. On or before the expiry date.",
+    "fromPo": "Amount, supplier, goods and ports are taken from the purchase order.",
+    "latestAfterExpiry": "The latest shipment date must be on or before the expiry date.",
+    "refusals": {
+      "purchase_order_not_import": "An LC application is only for an import purchase order.",
+      "purchase_order_not_priced": "Price every line of the purchase order first.",
+      "beneficiary_not_supplier": "The order's supplier can't be the beneficiary yet. Check the supplier's role on its party record."
+    }
+  },
+  "application": {
+    "submit": "Submit application",
+    "submitting": "Sending the application",
+    "sentForApproval": "Sent for approval",
+    "sentForApprovalBody": "A person approves it before it goes to the bank.",
+    "openApproval": "Open approval",
+    "recordIssued": "Record issued",
+    "recordIssuedBody": "Enter the LC number and issue date the bank gave you.",
+    "recordIssuedSave": "Record issued",
+    "issueDetailsRequired": "The bank's LC number and the issue date are needed first.",
+    "required": "Required"
+  },
+  "received": {
+    "title": "Presentations received from the supplier",
+    "record": "Record presentation",
+    "recordBody": "Record the documents your bank notified you of.",
+    "recordSave": "Record presentation",
+    "none": "No presentations received under this LC yet.",
+    "retry": "Try again",
+    "notified": "Notified",
+    "discrepancies": "{count, plural, one {# discrepancy} other {# discrepancies}}",
+    "decideBy": "decide by",
+    "payableOn": "payable on",
+    "reason": "Reason: {reason}",
+    "waitingApproval": "Waiting for approval",
+    "payment": "Payment {ref}",
+    "accept": "Accept documents",
+    "acceptDiscrepancies": "Accept discrepancies",
+    "refuse": "Refuse documents",
+    "refuseTitle": "Refuse documents",
+    "refuseBody": "Refuse the documents of {reference}. The reason goes to your bank.",
+    "refuseReason": "Reason for refusing",
+    "makePayable": "Set payable",
+    "payableBody": "Set the date {reference} is due. A payment to the supplier is drafted for you to record.",
+    "dueDate": "Due date",
+    "reference": "Bank's reference",
+    "amount": "Amount",
+    "notifiedOn": "Notified on",
+    "decisionDue": "Decide by",
+    "documents": "Documents",
+    "documentsHint": "Type and count, e.g. CI 3, BL 3, PL 2.",
+    "discrepanciesLabel": "Discrepancies",
+    "discrepanciesHint": "One per line, as your bank lists them.",
+    "required": "Required",
+    "recorded": "Presentation recorded",
+    "accepted": "Documents accepted",
+    "refused": "Documents refused",
+    "madePayable": "Set payable; payment drafted",
+    "sentForApproval": "Sent for approval",
+    "sentForApprovalBody": "Accepting documents with discrepancies always needs a person's approval.",
+    "openApproval": "Open approval",
+    "status": {
+      "received": "Received",
+      "under_review": "Waiting for approval",
+      "accepted": "Accepted",
+      "refused": "Refused",
+      "payable": "Payable",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    },
+    "refusals": {
+      "presentation_not_decidable": "This presentation has already been decided.",
+      "reason_required": "Give a reason for refusing the documents.",
+      "supplier_required": "The LC has no supplier to pay. Check the beneficiary.",
+      "presentation_not_payable": "Only accepted documents can be set payable.",
+      "due_date_required": "Choose the date the payment is due."
     }
   }
 }

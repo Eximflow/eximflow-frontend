@@ -12,7 +12,8 @@
       "expiring": "Läuft bald ab",
       "under_review": "In Prüfung",
       "ended": "Beendet",
-      "all": "Alle"
+      "all": "Alle",
+      "application": "Antrag"
     },
     "columns": {
       "number": "Akkreditiv-Nr.",
@@ -26,7 +27,9 @@
       "status": "Status",
       "currency": "Währung",
       "links": "Verknüpft mit",
-      "phase": "Phase"
+      "phase": "Phase",
+      "beneficiary": "Begünstigter (Lieferant)",
+      "purchaseOrder": "Bestellung"
     },
     "attention": {
       "expiring": "Läuft bald ab",
@@ -49,7 +52,19 @@
       "review": "Eingegangen und in Prüfung",
       "accepted": "Angenommen",
       "utilized": "Ausgenutzt",
-      "ended": "Beendet"
+      "ended": "Beendet",
+      "application": "Antrag",
+      "issued": "Eröffnet"
+    },
+    "roles": {
+      "label": "Seite des Akkreditivs",
+      "export": "Export-Akkreditive (wir erhalten)",
+      "import": "Import-Akkreditive (wir eröffnen)"
+    },
+    "metaImport": "{expiring} laufen bald ab · {review} im Antrag",
+    "emptyImport": {
+      "title": "Noch keine Import-Akkreditive",
+      "body": "Öffnen Sie eine Import-Bestellung und wählen Sie Akkreditiv beantragen, oder beantragen Sie es hier."
     }
   },
   "status": {
@@ -758,6 +773,96 @@
       "buyerCancelled": "Der Käufer hat die Bestellung storniert",
       "replaced": "Durch ein neues Akkreditiv ersetzt",
       "notUsed": "Wird nicht benutzt"
+    }
+  },
+  "apply": {
+    "action": "Akkreditiv beantragen",
+    "title": "Akkreditiv beantragen",
+    "description": "Wählen Sie die Import-Bestellung und den gewünschten Ablauf. Betrag, Lieferant, Ware und Häfen kommen aus der Bestellung.",
+    "descriptionFor": "Entwurf des Akkreditivantrags für {ref}. Noch geht nichts an die Bank.",
+    "save": "Antrag anlegen",
+    "created": "Akkreditivantrag als Entwurf angelegt",
+    "purchaseOrder": "Import-Bestellung",
+    "noImportOrders": "Keine Import-Bestellungen",
+    "required": "Pflichtfeld",
+    "expiryDate": "Gewünschtes Ablaufdatum",
+    "expiryPlace": "Ablaufort",
+    "latestShipment": "Letztes Verladedatum",
+    "latestShipmentHint": "Optional. Am oder vor dem Ablaufdatum.",
+    "fromPo": "Betrag, Lieferant, Ware und Häfen werden aus der Bestellung übernommen.",
+    "latestAfterExpiry": "Das letzte Verladedatum muss am oder vor dem Ablaufdatum liegen.",
+    "refusals": {
+      "purchase_order_not_import": "Ein Akkreditivantrag ist nur für eine Import-Bestellung möglich.",
+      "purchase_order_not_priced": "Bewerten Sie zuerst jede Position der Bestellung.",
+      "beneficiary_not_supplier": "Der Lieferant der Bestellung kann noch nicht Begünstigter sein. Prüfen Sie die Rolle des Lieferanten im Partnerdatensatz."
+    }
+  },
+  "application": {
+    "submit": "Antrag einreichen",
+    "submitting": "Antrag wird gesendet",
+    "sentForApproval": "Zur Genehmigung gesendet",
+    "sentForApprovalBody": "Eine Person genehmigt ihn, bevor er an die Bank geht.",
+    "openApproval": "Genehmigung öffnen",
+    "recordIssued": "Als eröffnet erfassen",
+    "recordIssuedBody": "Geben Sie die Akkreditivnummer und das Eröffnungsdatum der Bank ein.",
+    "recordIssuedSave": "Als eröffnet erfassen",
+    "issueDetailsRequired": "Zuerst werden die Akkreditivnummer der Bank und das Eröffnungsdatum benötigt.",
+    "required": "Pflichtfeld"
+  },
+  "received": {
+    "title": "Vom Lieferanten eingereichte Dokumente",
+    "record": "Einreichung erfassen",
+    "recordBody": "Erfassen Sie die Dokumente, über die Ihre Bank Sie informiert hat.",
+    "recordSave": "Einreichung erfassen",
+    "none": "Unter diesem Akkreditiv sind noch keine Einreichungen eingegangen.",
+    "retry": "Erneut versuchen",
+    "notified": "Mitgeteilt am",
+    "discrepancies": "{count, plural, one {# Abweichung} other {# Abweichungen}}",
+    "decideBy": "Entscheidung bis",
+    "payableOn": "zahlbar am",
+    "reason": "Grund: {reason}",
+    "waitingApproval": "Wartet auf Genehmigung",
+    "payment": "Zahlung {ref}",
+    "accept": "Dokumente akzeptieren",
+    "acceptDiscrepancies": "Abweichungen akzeptieren",
+    "refuse": "Dokumente zurückweisen",
+    "refuseTitle": "Dokumente zurückweisen",
+    "refuseBody": "Weisen Sie die Dokumente von {reference} zurück. Der Grund geht an Ihre Bank.",
+    "refuseReason": "Grund der Zurückweisung",
+    "makePayable": "Als zahlbar festlegen",
+    "payableBody": "Legen Sie das Fälligkeitsdatum von {reference} fest. Eine Zahlung an den Lieferanten wird als Entwurf angelegt.",
+    "dueDate": "Fälligkeitsdatum",
+    "reference": "Referenz der Bank",
+    "amount": "Betrag",
+    "notifiedOn": "Mitgeteilt am",
+    "decisionDue": "Entscheidung bis",
+    "documents": "Dokumente",
+    "documentsHint": "Typ und Anzahl, z. B. CI 3, BL 3, PL 2.",
+    "discrepanciesLabel": "Abweichungen",
+    "discrepanciesHint": "Eine pro Zeile, wie Ihre Bank sie auflistet.",
+    "required": "Pflichtfeld",
+    "recorded": "Einreichung erfasst",
+    "accepted": "Dokumente akzeptiert",
+    "refused": "Dokumente zurückgewiesen",
+    "madePayable": "Als zahlbar festgelegt; Zahlung angelegt",
+    "sentForApproval": "Zur Genehmigung gesendet",
+    "sentForApprovalBody": "Das Akzeptieren von Dokumenten mit Abweichungen braucht immer die Genehmigung einer Person.",
+    "openApproval": "Genehmigung öffnen",
+    "status": {
+      "received": "Eingegangen",
+      "under_review": "Wartet auf Genehmigung",
+      "accepted": "Akzeptiert",
+      "refused": "Zurückgewiesen",
+      "payable": "Zahlbar",
+      "paid": "Bezahlt",
+      "cancelled": "Storniert"
+    },
+    "refusals": {
+      "presentation_not_decidable": "Über diese Einreichung wurde bereits entschieden.",
+      "reason_required": "Geben Sie einen Grund für die Zurückweisung an.",
+      "supplier_required": "Das Akkreditiv hat keinen Lieferanten zum Bezahlen. Prüfen Sie den Begünstigten.",
+      "presentation_not_payable": "Nur akzeptierte Dokumente können als zahlbar festgelegt werden.",
+      "due_date_required": "Wählen Sie das Fälligkeitsdatum der Zahlung."
     }
   }
 }

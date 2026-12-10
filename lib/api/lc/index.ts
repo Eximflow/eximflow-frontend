@@ -3,7 +3,7 @@
  * Screens import the hooks and the logic; nothing calls the adapters directly.
  */
 export type * from "./types";
-export { LC_ENDED_STATUSES, LC_STATUSES } from "./types";
+export { LC_APPLICANT_STATUSES, LC_ENDED_STATUSES, LC_STATUSES } from "./types";
 export type { LettersOfCreditApi } from "./api";
 export { lettersOfCreditApi } from "./adapter";
 export { lcHttp } from "./http";
