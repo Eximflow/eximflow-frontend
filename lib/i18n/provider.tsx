@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { CORE_NAMESPACES, loadFailure, loadNamespace, namespaceSync, type MessageTree } from "./catalogue";
+import { CORE_NAMESPACES, loadFailure, loadNamespace, namespaceSync, preloadNamespaces, type MessageTree } from "./catalogue";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, PSEUDO_LOCALES, htmlLang, localeDir, type Direction, type Locale, type Namespace } from "./config";
 import { activeMessages, enMessages, setActiveMessages, type Messages } from "./messages";
 import { makeTranslator, type T } from "./translator";
@@ -71,10 +71,27 @@ export function useT<N extends Namespace>(namespace: N): T<N> {
   // render"), and calling `use()` on every render changes how already-loaded screens commit.
   const tree = (messages[namespace] as MessageTree | undefined) ?? namespaceSync(locale, namespace) ?? suspendOn(locale, namespace);
   if (scope && typeof window === "undefined" && !(CORE_NAMESPACES as readonly string[]).includes(namespace)) scope.used.add(namespace);
-  // Non-React code (lib/api/setup/copy.ts…) reads the active catalogue: keep namespaces loaded since in it.
-  if (scope && activeMessages()[namespace] !== tree) setActiveMessages({ ...activeMessages(), [namespace]: tree } as Messages);
+  // Non-React code (lib/api/setup/copy.ts…) reads the active catalogue: keep namespaces loaded since in it. Browser
+  // only: on the server that catalogue is shared by every request, and non-React code reads the cache there anyway.
+  if (scope && typeof window !== "undefined" && activeMessages()[namespace] !== tree) setActiveMessages({ ...activeMessages(), [namespace]: tree } as Messages);
   const own = useMemo(() => ({ [namespace]: tree }) as unknown as Messages, [namespace, tree]);
   return useMemo(() => makeTranslator(namespace, locale, own, timeZone), [namespace, locale, own, timeZone]);
+}
+
+/**
+ * Starts loading `namespaces` together, without suspending, so the components below that use them don't load them
+ * one suspension after another on a client navigation. Call it at the top of a screen (before its own useT) with
+ * the namespaces it and its children use. Does nothing on the server, which reads catalogues synchronously.
+ */
+export function usePreloadNamespaces(namespaces: readonly Namespace[]): void {
+  const { locale } = useContext(I18nContext);
+  if (typeof window !== "undefined") void preloadNamespaces(locale, namespaces);
+}
+
+/** usePreloadNamespaces for server layouts and pages: render it ahead of the components that use the namespaces. */
+export function PreloadNamespaces({ namespaces }: { namespaces: readonly Namespace[] }) {
+  usePreloadNamespaces(namespaces);
+  return null;
 }
 
 /** Suspends the calling component until the namespace loads (the nearest Suspense boundary shows meanwhile). */

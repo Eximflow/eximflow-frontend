@@ -172,6 +172,17 @@ export function loadNamespace(locale: Locale, ns: Namespace): Promise<MessageTre
   return promise;
 }
 
+/**
+ * Starts loading every namespace in `namespaces` that isn't available yet, all at once, without suspending; resolves
+ * when they have all settled (a failed download is recorded for useT to report, not thrown here). Screens with a
+ * known namespace set call it (through <PreloadNamespaces>) ahead of the components that use them, so a client
+ * navigation loads sibling namespaces in parallel rather than one suspension after another.
+ */
+export function preloadNamespaces(locale: Locale, namespaces: readonly Namespace[]): Promise<void> {
+  const loads = namespaces.filter((ns) => !namespaceSync(locale, ns)).map((ns) => loadNamespace(locale, ns).catch(() => undefined));
+  return Promise.all(loads).then(() => undefined);
+}
+
 /** Test hook: forget every namespace loaded so far (English core stays). */
 export function resetCatalogues(): void {
   overlays.clear();
