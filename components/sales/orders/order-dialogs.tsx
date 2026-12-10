@@ -3,6 +3,8 @@
 /** SO-03 Attach buyer PO · SO-05 Cancel or short-close · SO-07 Create purchase orders. */
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { FormDraftButton } from "@/components/ai";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { cn } from "@/lib/cn";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Checkbox, DateInput, Dialog, DialogBody, FileDrop, IncotermPicker, NumberInput, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
@@ -10,6 +12,7 @@ import { uploadForm, useUploadFile } from "@/lib/api/files";
 import type { SalesOrder, Fulfilment } from "@/lib/api/sales";
 import { attachPoBody, openToCancel, poSplitPreview, useCancelSalesOrderLine, useCreatePurchaseOrders, useUpdateSalesOrder, validateCancel } from "@/lib/api/sales-orders";
 import { supplierName } from "@/lib/api/sales/directory";
+import { applyBuyerPoDraft, buyerPoCurrent, buyerPoSubject, onlyBuyerPo } from "./draft-adapters";
 import { Amount, qty, useSalesT, useSalesTx, useToday } from "../shared";
 import { formatMoney } from "@/lib/format";
 
@@ -29,6 +32,8 @@ export function AttachPoDialog({ open, onClose, so }: { open: boolean; onClose: 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const outcome = useDraftOutcome();
+  const [suggested, setSuggested] = useState(false);
 
   const submit = async () => {
     const { body, errors: e } = attachPoBody(number, date ?? "");
@@ -39,6 +44,7 @@ export function AttachPoDialog({ open, onClose, so }: { open: boolean; onClose: 
     try {
       if (file) await upload.mutateAsync({ form: uploadForm({ type: "sales_order", id: so.id }, file, t("order.buyerPoFile")) } as never);
       await update.mutateAsync({ body, version: so.version });
+      outcome.saved({ customer_po_number: body.customer_po_number, customer_po_date: body.customer_po_date });
       toast(t("order.poAttached", { po: number.trim() }), { tone: "ok" });
       onClose();
     } catch (err) {
@@ -67,6 +73,24 @@ export function AttachPoDialog({ open, onClose, so }: { open: boolean; onClose: 
     >
       <DialogBody className="flex flex-col gap-4">
         <FileDrop accept=".pdf,.png,.jpg,.jpeg" multiple={false} compact onFiles={(fs) => setFile(fs[0] ?? null)} title={file ? file.name : t("order.dropPo")} hint={t("order.dropPoHint")} />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 max-md:flex-col max-md:items-stretch">
+          <FormDraftButton
+            kind="sales_order"
+            size="lg"
+            className="max-md:min-h-11 max-md:w-full"
+            label={t("poDraft.button")}
+            subject={buyerPoSubject(so)}
+            outcome={outcome}
+            current={() => buyerPoCurrent(so, number, date)}
+            apply={(picked) => {
+              // Only the PO number and date belong in this dialog; the rest of what the draft found is out of scope here.
+              const applied = applyBuyerPoDraft({ number: setNumber, date: setDate }, onlyBuyerPo(picked));
+              if (applied.length) setSuggested(true);
+              return applied;
+            }}
+          />
+          {suggested && <p data-testid="po-draft-suggested" className="m-0 text-[12.5px] text-ink-3">{t("poDraft.suggested")}</p>}
+        </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <TextInput label={t("fields.buyerPo")} required value={number} onChange={setNumber} error={errors.customer_po_number} mono />
           <DateInput label={t("fields.buyerPoDate")} optional value={date} onChange={setDate} max={today} error={errors.customer_po_date} />

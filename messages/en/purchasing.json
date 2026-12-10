@@ -704,5 +704,9 @@
       "quote_not_found": "We couldn't find that quote on this request.",
       "reason_required": "Give a reason for cancelling this RFQ."
     }
+  },
+  "draftAi": {
+    "button": "Draft with AI",
+    "suggested": "Suggested by AI: {fields}. Review before you save."
   }
 }

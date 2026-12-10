@@ -987,5 +987,9 @@
     "on_hold": "On hold",
     "closed": "Closed",
     "cancelled": "Cancelled"
+  },
+  "poDraft": {
+    "button": "Draft with AI",
+    "suggested": "Suggested by AI: buyer PO number and date. Review them, then attach."
   }
 }
