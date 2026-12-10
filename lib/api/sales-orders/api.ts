@@ -44,22 +44,10 @@ export interface ShipmentPick {
 }
 
 /**
- * SO-08 credit check: the buyer's exposure against their limit.
- * MOCK: GET /parties/{party_id}/exposure not in openapi.json (API_PLAN: P1, "new").
+ * SO-08 credit check: the buyer's live exposure (get_exposure, ADR 0132) in the workspace base currency.
+ * `total` is what counts against the binding limit; `unconverted` lists amounts without an FX rate (never added).
  */
-export interface CreditExposure {
-  party_id: string;
-  currency: string;
-  limit: string | null;
-  open_orders_amount: string;
-  open_invoices_amount: string;
-  overdue_amount: string;
-  exposure: string;
-  available: string | null;
-  over_limit: boolean;
-  orders: { id: string; ref: string; status: string; amount: string; currency: string }[];
-  as_of: string;
-}
+export type CreditExposure = Schema<"ExposureRead">;
 
 /** SO-02f an invoice raised against the order (advance proforma or commercial, per shipment). */
 export type OrderInvoice = Pick<

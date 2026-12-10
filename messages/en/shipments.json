@@ -1005,7 +1005,38 @@
     "noIncentives": "No incentive claims for this shipment.",
     "expected": "Expected",
     "receivedTotal": "Received",
-    "claimBy": "Claim by {date}"
+    "claimBy": "Claim by {date}",
+    "dest": {
+      "title": "Destination requirements",
+      "description": "What the destination asks for beyond documents.",
+      "empty": "The destination asks for nothing beyond documents.",
+      "references": "References",
+      "registrations": "Registrations",
+      "statements": "Printed statements",
+      "source": "Source: {source}",
+      "blocks": "Blocks: {stage}",
+      "stage": {
+        "planning": "Planning",
+        "booking": "Booking",
+        "docs": "Ready to ship",
+        "customs": "Customs",
+        "at_sea": "At sea",
+        "arrived": "On arrival",
+        "payment": "Payment"
+      },
+      "verify": "Rule to verify",
+      "statusRecorded": "Received",
+      "statusNotRecorded": "Not recorded",
+      "enter": "Enter reference",
+      "recorded": "{label} recorded",
+      "held": "Held",
+      "missing": "Missing",
+      "openRegistrations": "Open our registrations",
+      "openKyc": "Open the party's KYC",
+      "willPrint": "Will print",
+      "openToast": "A destination requirement is still open. Record it to move the shipment on.",
+      "openToastAction": "Open compliance"
+    }
   },
   "tasks": {
     "title": "Tasks",

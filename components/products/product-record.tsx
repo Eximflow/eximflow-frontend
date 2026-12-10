@@ -21,6 +21,7 @@ import { PriceHistoryTab } from "./tabs/price-history-tab";
 import { SpecsTab } from "./tabs/specs-tab";
 import { CertificatesTab } from "./tabs/certificates-tab";
 import { SuppliersTab } from "./tabs/suppliers-tab";
+import { ExportControlTab } from "./tabs/export-control-tab"; // PRD-14
 
 export type ProductTab = "details" | "classification" | "packing" | "dg" | "prices" | "specs" | "certificates" | "suppliers" | "files" | "history";
 
@@ -91,6 +92,7 @@ export function ProductRecordScreen({ id, tab }: { id: string; tab?: ProductTab 
     { id: "specs", label: t("tabs.specs"), content: <SpecsTab product={p} readOnly={readOnly} /> },
     { id: "certificates", label: t("tabs.certificates"), content: <CertificatesTab product={p} readOnly={readOnly} /> },
     { id: "suppliers", label: t("tabs.suppliers"), content: <SuppliersTab product={p} readOnly={readOnly} /> },
+    { id: "exportControl", label: t("tabs.exportControl"), content: <ExportControlTab product={p} readOnly={readOnly} /> }, // PRD-14
     { id: "files", label: t("tabs.files"), content: <FilesPanel subject={subject} readOnly={readOnly} /> },
     { id: "history", label: t("tabs.history"), content: <HistoryList subject={subject} /> },
   ];

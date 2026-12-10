@@ -91,7 +91,7 @@ export function useRequiredDocuments(id: string | null | undefined, mode?: Trans
   return useQuery({ queryKey: salesOrderKeys.documents(id ?? "", mode), queryFn: () => salesOrdersApi.requiredDocuments(id as string, mode), enabled: !!id });
 }
 
-/** SO-08 the buyer's exposure vs credit limit (MOCK endpoint until the backend ships it). */
+/** SO-08 the buyer's exposure vs credit limit (get_exposure). */
 export function useCreditExposure(partyId: string | null | undefined) {
   return useQuery({ queryKey: salesOrderKeys.credit(partyId ?? ""), queryFn: () => salesOrdersApi.creditExposure(partyId as string), enabled: !!partyId, staleTime: 60_000 });
 }

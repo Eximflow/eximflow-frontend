@@ -33,6 +33,8 @@ import {
   type ProformaDraftPayload,
   type ProformaForm,
 } from "@/lib/api/sales-orders";
+import { ProformaTaxTreatment } from "../../money/invoices/tax-treatment-field";
+import { useMoneyAccess } from "../../money/shared";
 import { ProformaSendDialog } from "./proforma-send-dialog";
 import { BankDetailsPicker } from "./bank-details";
 import { proformaPaper } from "./proforma-paper";
@@ -52,6 +54,7 @@ export function ProformaScreen({ id }: { id: string }) {
   const params = useSearchParams();
   const today = useToday();
   const access = useSalesAccess();
+  const money = useMoneyAccess();
   const me = useMe();
   const order = useSalesOrder(id);
   const so = order.data;
@@ -201,6 +204,7 @@ export function ProformaScreen({ id }: { id: string }) {
         {!so.pi_number && !readiness.ready && <ProblemList problems={readiness.problems} />}
         {view.saveRoute === "amend" && <Banner tone="neutral">{t("proforma.amendNote", { pi: so.pi_number ?? "" })}</Banner>}
         {view.saveRoute === "locked" && <Banner tone="neutral">{t("proforma.locked", { status: tx(`status.${so.status}`) })}</Banner>}
+        <ProformaTaxTreatment customerId={so.customer_id} salesOrderId={so.id} canWrite={money.canWrite} />
         <Segmented
           className="shell:hidden"
           label={t("proforma.view")}
