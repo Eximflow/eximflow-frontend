@@ -3,6 +3,8 @@ import type { WriteOptions } from "@/lib/api/products/api";
 import type {
   OutgoingPayment,
   OutgoingPaymentCreate,
+  OutgoingPaymentTransition,
+  OutgoingPaymentUpdate,
   PurchaseOrderBoard,
   PurchaseOrderCreate,
   PurchaseOrderDetail,
@@ -29,13 +31,12 @@ export interface PurchasingApi {
   archive(id: string, version: number): Promise<void>;
   restore(id: string): Promise<PurchaseOrderDetail>;
 
-  /* PO-05 supplier advances. MOCK: /outgoing-payments is not in openapi.json yet. */
+  /* PO-05 supplier advances and payments (recorded, never sent: ADR 0122). */
   payments(purchaseOrderId: string, signal?: AbortSignal): Promise<OutgoingPayment[]>;
-  /** Record a payment already made (paid_on + reference) or request one, which waits for an approval. */
+  /** `record: false` saves a draft; `record: true` records it straight away. */
   createPayment(body: OutgoingPaymentCreate, opts?: WriteOptions): Promise<OutgoingPayment>;
-  /** Decide the payment's approval (the Approvals queue does this; exposed for the record page's inline approve). */
-  decidePayment(id: string, decision: "approve" | "reject", reason?: string | null): Promise<OutgoingPayment>;
-  /** After approval, mark it paid with the bank reference. */
-  markPaymentPaid(id: string, body: { paid_on: string; reference: string }, version: number): Promise<OutgoingPayment>;
-  cancelPayment(id: string, reason: string, version: number): Promise<OutgoingPayment>;
+  /** Edit a draft (a recorded one takes notes and references only). */
+  updatePayment(id: string, body: OutgoingPaymentUpdate, version: number): Promise<OutgoingPayment>;
+  /** Record a draft (`recorded`) or cancel it with a reason (`cancelled`). */
+  transitionPayment(id: string, body: OutgoingPaymentTransition, version: number): Promise<OutgoingPayment>;
 }

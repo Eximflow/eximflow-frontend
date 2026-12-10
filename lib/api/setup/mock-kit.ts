@@ -9,6 +9,7 @@ import type { Schema } from "@/lib/api/core/typed";
 import { recordAuditMock, resetAuditMock } from "@/lib/api/audit";
 import type { Subject } from "@/lib/api/core/keys";
 import { currentDemo, DEMO_IDENTITIES } from "@/lib/auth/demo";
+import { setupCopyReady } from "./copy";
 import { missingPermissionText, permissionsFor, type Permission, type Role } from "@/lib/api/roles/logic";
 
 /* ---------------------------------------------------------------- ids and time */
@@ -137,6 +138,9 @@ export function checkIfMatch(current: number, ifMatch: string | number | null | 
 
 /** Simulated latency (0 in tests) and a deep copy so callers can't mutate the store. */
 export async function respond<T>(value: T): Promise<T> {
+  // Validation and refusal copy comes from the lazily loaded `settings` catalogue (#133): have it before answering.
+  const copy = setupCopyReady();
+  if (copy) await copy;
   const ms = Number(process.env.NEXT_PUBLIC_MOCK_LATENCY_MS ?? 250);
   if (ms > 0) await new Promise((r) => setTimeout(r, ms));
   return value === undefined ? value : structuredClone(value);

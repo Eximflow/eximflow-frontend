@@ -86,22 +86,37 @@ describe("parties http adapter", () => {
     expect(calls[7].body).toBeNull();
   });
 
-  it("calls the expected paths for the P1 endpoints that aren't in openapi.json yet", async () => {
+  it("calls the real merge, credit-limit and exposure operations (no MOCK paths left)", async () => {
     const calls = stub(200, {});
-    await partiesApi.merge("dup", { into_party_id: "p1" });
-    await partiesApi.listScreenings("p1");
-    await partiesApi.recordScreening("p1", { lists: ["OFAC SDN"], screened_at: "2026-12-01T00:00:00Z", result: "clear" });
-    await partiesApi.listCreditLimits("p1");
+    await partiesApi.mergePreview("dup", { intoPartyId: "p1", takeFromDuplicate: ["notes", "website"] });
+    await partiesApi.merge("dup", { into_party_id: "p1", fields: { notes: "source" }, reverify_bank_accounts: false });
+    await partiesApi.listCreditLimits("p1", { includeArchived: true });
+    await partiesApi.createCreditLimit("p1", { amount: "5.00", currency: "USD", source: "internal" });
     await partiesApi.updateCreditLimit("p1", "l1", { amount: "1.00" }, { ifMatch: etagFor(1) });
+    await partiesApi.archiveCreditLimit("p1", "l1", { ifMatch: etagFor(2) });
     await partiesApi.exposure("p1");
-    expect(calls.map((c) => `${c.method} ${c.url.pathname}`)).toEqual([
+    expect(calls.map((c) => `${c.method} ${c.url.pathname}${c.url.search}`)).toEqual([
+      "GET /api/v1/parties/dup/merge-preview?into_party_id=p1&take_from_duplicate=notes&take_from_duplicate=website",
       "POST /api/v1/parties/dup/merge",
-      "GET /api/v1/parties/p1/screenings",
-      "POST /api/v1/parties/p1/screenings",
-      "GET /api/v1/parties/p1/credit-limits",
+      "GET /api/v1/parties/p1/credit-limits?include_archived=true",
+      "POST /api/v1/parties/p1/credit-limits",
       "PATCH /api/v1/parties/p1/credit-limits/l1",
+      "DELETE /api/v1/parties/p1/credit-limits/l1",
       "GET /api/v1/parties/p1/exposure",
     ]);
+    expect(calls[4].headers["If-Match"]).toBe('W/"1"');
+    expect(calls[5].headers["If-Match"]).toBe('W/"2"');
+  });
+
+  it("PATCHes a credit limit with exactly the fields CreditLimitUpdate allows (no source)", async () => {
+    const calls = stub(200, {});
+    await partiesApi.updateCreditLimit("p1", "l1", { amount: "2.00", currency: "USD", insurer_name: "Ins", policy_reference: null, valid_from: "2026-12-01", valid_to: null, conditions: null }, { ifMatch: etagFor(3) });
+    expect(calls[0].body).toEqual({ amount: "2.00", currency: "USD", insurer_name: "Ins", policy_reference: null, valid_from: "2026-12-01", valid_to: null, conditions: null });
+  });
+
+  it("AC6: screenings are no longer a parties endpoint (they use the generated risk operations)", () => {
+    expect("listScreenings" in partiesApi).toBe(false);
+    expect("recordScreening" in partiesApi).toBe(false);
   });
 
   it("turns problem+json into ApiError kinds (dependents on 409)", async () => {

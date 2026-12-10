@@ -483,24 +483,36 @@ export interface CreditCheck {
   tone: Tone;
 }
 
-/** SO-08: would confirming this order take the buyer over their limit? Same-currency figures only. */
+/**
+ * SO-08: would confirming this order take the buyer over their binding limit? Figures are in the workspace base
+ * currency; an order in another currency isn't added (the panel says so), and `unconverted` amounts never are.
+ */
 export function creditCheck(x: CreditExposure, order: Pick<SalesOrder, "id" | "total_amount" | "currency">): CreditCheck {
-  const d = digits(x.currency);
-  const counted = x.orders.some((o) => o.id === order.id);
-  const add = !counted && order.total_amount && order.currency === x.currency ? dec(order.total_amount) : Dec.ZERO;
-  const after = dec(x.exposure).add(add);
-  const limit = x.limit ? dec(x.limit) : null;
+  const cur = x.base_currency;
+  const d = digits(cur);
+  const binding = x.limits.find((l) => l.id === x.binding_limit_id) ?? x.limits[0] ?? null;
+  const limitAmount = binding ? (binding.base_amount ?? (binding.currency === cur ? binding.amount : null)) : null;
+  const counted = x.order_id === order.id;
+  const add = !counted && order.total_amount && order.currency === cur ? dec(order.total_amount) : Dec.ZERO;
+  const exposure = dec(x.total);
+  const after = exposure.add(add);
+  const limit = limitAmount ? dec(limitAmount) : null;
   const over = limit ? after.gt(limit) : false;
   const util = limit && limit.isPositive() ? Number(after.div(limit).round(4).toString()) : null;
   return {
-    limit: limit ? { amount: limit.toFixed(d), currency: x.currency } : null,
-    exposure: { amount: dec(x.exposure).toFixed(d), currency: x.currency },
-    after: { amount: after.toFixed(d), currency: x.currency },
-    available: limit ? { amount: limit.sub(after).toFixed(d), currency: x.currency } : null,
+    limit: limit ? { amount: limit.toFixed(d), currency: cur } : null,
+    exposure: { amount: exposure.toFixed(d), currency: cur },
+    after: { amount: after.toFixed(d), currency: cur },
+    available: limit ? { amount: limit.sub(after).toFixed(d), currency: cur } : null,
     overLimit: over,
     utilisation: util,
     tone: over ? "block" : util !== null && util >= 0.85 ? "warn" : "ok",
   };
+}
+
+/** Confirming an order over the limit answers 202 with the order unchanged and a pending `credit_hold` (ADR 0132). */
+export function creditHeld(order: { credit_hold?: { status: string } | null }): boolean {
+  return order.credit_hold?.status === "pending";
 }
 
 /* ------------------------------------------------------------------ payments (SO-02f) */

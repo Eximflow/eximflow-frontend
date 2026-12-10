@@ -158,6 +158,10 @@ function transition(id: string, to: SalesOrderStatus, reason: string | null | un
   ensureLive(so);
   checkVersion(so.version, ifMatch);
   if (to === "pi_issued") return issueProforma(so, null);
+  if (to === "confirmed" && so.status !== "confirmed") {
+    const held = creditHold(so);
+    if (held) return d.salesOrders.update(id, { credit_hold: held } as Partial<SalesOrder>);
+  }
   const refusal = transitionRefusal("sales order", SALES_ORDER_TRANSITIONS, so.status, to, reason);
   if (refusal) throw conflict(refusal.message, refusal.code === "bad_transition" ? { from: so.status, to } : { to });
   return d.salesOrders.update(id, {
@@ -165,6 +169,40 @@ function transition(id: string, to: SalesOrderStatus, reason: string | null | un
     confirmed_at: to === "confirmed" ? nowIso() : so.confirmed_at,
     status_reason: reason ?? so.status_reason,
   });
+}
+
+/**
+ * Confirming over the buyer's limit doesn't confirm: the order stays as it is with a pending `credit_hold`, and the
+ * backend answers 202 (ADR 0132). Only orders in the buyer's base currency count here.
+ */
+function creditHold(so: SalesOrder): SalesOrder["credit_hold"] {
+  if (so.credit_hold?.status === "pending") return so.credit_hold;
+  const x = creditExposure(so.customer_id);
+  const limit = x.limits.find((l) => l.id === x.binding_limit_id)?.base_amount;
+  if (!limit || !so.total_amount || so.currency !== x.base_currency) return null;
+  // The exposure already counts this order once it is open (proforma issued), so don't add it a second time.
+  const own = SALES_ORDER_OPEN.has(so.status) && so.status !== "draft" ? dec(so.total_amount) : Dec.ZERO;
+  const exposure = dec(x.total).sub(own);
+  const after = exposure.add(so.total_amount);
+  if (!after.gt(limit)) return null;
+  return {
+    amounts_visible: true,
+    currency: x.base_currency,
+    decided_at: null,
+    decided_by: null,
+    decision_note: null,
+    exposure_amount: exposure.toFixed(digitsOf(x.base_currency)),
+    id: `hold-${so.id}`,
+    limit_amount: limit,
+    limit_id: x.binding_limit_id,
+    order_amount: so.total_amount,
+    over_by: after.sub(limit).toFixed(digitsOf(x.base_currency)),
+    reason: "over_limit",
+    requested_at: nowIso(),
+    requested_by: null,
+    status: "pending",
+    status_label: "Waiting for credit approval",
+  };
 }
 
 function issuePi(id: string, piDate: string | null | undefined, ifMatch?: string): SalesOrder {
@@ -696,20 +734,26 @@ function creditExposure(partyId: string): CreditExposure {
   const digits = digitsOf(c.currency);
   const inCur = (amount: string, cur: string) => (cur === c.currency ? dec(amount) : dec(amount).mul(USD_PER[cur] ?? "1").div(USD_PER[c.currency] ?? "1")).round(digits);
   const ordersAmount = sum(open.map((s) => inCur(s.total_amount as string, s.currency)));
-  const exposure = ordersAmount;
   const limit = c.credit_limit ? dec(c.credit_limit) : null;
+  const headroom = limit ? limit.sub(ordersAmount) : null;
+  const status = !limit ? "no_limit" : ordersAmount.gt(limit) ? "over_limit" : "within_limit";
   return {
     party_id: partyId,
-    currency: c.currency,
-    limit: limit ? limit.toFixed(digits) : null,
-    open_orders_amount: ordersAmount.toFixed(digits),
-    open_invoices_amount: Dec.ZERO.toFixed(digits),
-    overdue_amount: Dec.ZERO.toFixed(digits),
-    exposure: exposure.toFixed(digits),
-    available: limit ? limit.sub(exposure).toFixed(digits) : null,
-    over_limit: limit ? exposure.gt(limit) : false,
-    orders: open.map((s) => ({ id: s.id, ref: s.ref, status: s.status, amount: s.total_amount as string, currency: s.currency })),
-    as_of: nowIso(),
+    as_of: nowIso().slice(0, 10),
+    base_currency: c.currency,
+    binding_limit_id: limit ? `limit-${partyId}` : null,
+    headroom: headroom ? headroom.toFixed(digits) : null,
+    limits: limit
+      ? [{ id: `limit-${partyId}`, amount: limit.toFixed(digits), currency: c.currency, base_amount: limit.toFixed(digits), headroom: (headroom as Dec).toFixed(digits), utilisation_pct: limit.isPositive() ? ordersAmount.div(limit).mul(100).round(2).toString() : null, source: "internal", valid_to: null }]
+      : [],
+    open_orders: open.length ? [{ amount: ordersAmount.toFixed(digits), currency: c.currency, count: open.length, base_amount: ordersAmount.toFixed(digits) }] : [],
+    shipped_not_invoiced: [],
+    unpaid_invoices: [],
+    unconverted: [],
+    unvalued_shipments: [],
+    total: ordersAmount.toFixed(digits),
+    status,
+    status_label: status === "no_limit" ? "No credit limit set" : status === "over_limit" ? "Over the limit" : "Within the limit",
   };
 }
 

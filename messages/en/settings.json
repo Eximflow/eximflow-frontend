@@ -568,12 +568,11 @@
     "yes": "Allowed",
     "no": "Not allowed",
     "customTitle": "Custom roles",
-    "customMeta": "Start from a role, adjust permissions and hide sensitive fields",
+    "customMeta": "Pick permissions and hide sensitive fields. Nobody can give a role more than they have.",
     "customEmpty": "No custom roles yet. The seven roles above cover most teams.",
-    "basedOn": "Based on {role}",
     "hides": "Hides {what}",
     "permCount": "{count} permissions",
-    "drawerBody": "A custom role starts from a fixed role. People holding it act with exactly the permissions you tick.",
+    "drawerBody": "People holding a custom role act with exactly the permissions you tick. Their fixed role still sets their approval limit.",
     "fields": {
       "name": "Role name",
       "description": "What it's for",
@@ -586,27 +585,67 @@
     },
     "help": {
       "basedOn": "Picks the starting permissions; change them below.",
-      "ownerOnly": "Exporting or deleting the workspace stays with owners."
+      "ownerOnly": "Exporting or deleting the workspace stays with owners.",
+      "notYours": "You can only give permissions you hold yourself."
     },
     "hidden": {
-      "costs": "supplier costs",
-      "margins": "margins",
-      "supplier_identity": "supplier names",
-      "bank_details": "bank details"
+      "cost": "supplier costs",
+      "margin": "margins",
+      "supplier": "supplier names",
+      "bank": "bank details"
     },
     "hiddenHelp": {
-      "costs": "Purchase prices and landed cost show as hidden.",
-      "margins": "Margin and profit figures show as hidden.",
-      "supplier_identity": "Supplier names are replaced with a code.",
-      "bank_details": "Bank numbers stay masked."
+      "cost": "Purchase prices and landed cost show as hidden.",
+      "margin": "Margin and profit figures show as hidden.",
+      "supplier": "Supplier names show as hidden.",
+      "bank": "Full bank numbers stay masked."
     },
     "errors": {
-      "name": "Give the role a name."
+      "name": "Give the role a name.",
+      "nameLong": "Keep the name to {max} characters or fewer.",
+      "descriptionLong": "Keep the description to {max} characters or fewer."
     },
     "archiveTitle": "Archive {name}?",
     "archiveConfirm": "Archive role",
     "archiveBody": "No one holds this role. It can be restored later.",
-    "archiveInUse": "{count, plural, one {# person holds} other {# people hold}} this role. Move them to another role first."
+    "archiveInUse": "{count, plural, one {# person holds} other {# people hold}} this role. Move them to another role first.",
+    "fixedTitle": "Fixed roles",
+    "fixedReadOnly": "Fixed roles come with EximFlow and can't be changed. Make a custom role to adjust one.",
+    "kind": {
+      "fixed": "Fixed",
+      "custom": "Custom"
+    },
+    "hidesSome": "Hides {what} in some places",
+    "wider": "Has access you don't have, so only someone with that access can change it.",
+    "permGroupOther": "Screening and other",
+    "fieldClass": {
+      "cost": "Hide supplier costs",
+      "margin": "Hide margins",
+      "supplier": "Hide supplier names",
+      "bank": "Hide full bank details"
+    },
+    "hiddenYours": "Hidden from you too, so it stays hidden on roles you make.",
+    "hiddenOnly": "Hide only on some records",
+    "hiddenSome": "{count, plural, one {Hidden on # kind of record} other {Hidden on # kinds of record}}",
+    "resource": {
+      "quotation": "Quotations",
+      "sales_order": "Sales orders",
+      "purchase_order": "Purchase orders",
+      "cost_sheet": "Cost sheets",
+      "freight": "Freight quotes and landed cost",
+      "customs_job": "Customs broker jobs",
+      "document": "Documents",
+      "approval": "Approvals",
+      "bank_account": "Bank accounts",
+      "vendor_bill": "Supplier bills",
+      "outgoing_payment": "Payments to suppliers",
+      "stock": "Lots and goods receipts",
+      "sample": "Sample requests",
+      "product_supplier": "Approved suppliers of products"
+    },
+    "archiveBlocked": "{count, plural, one {# person still holds} other {# people still hold}} this role.",
+    "pickerFixed": "Fixed roles",
+    "pickerCustom": "Custom roles"
   },
   "limits": {
     "intro": "How much each role may commit alone. Above the limit, the work goes to someone who can approve it. A person's own limit replaces their role's.",
@@ -1052,50 +1091,81 @@
     }
   },
   "locations": {
-    "intro": "Where you work and ship from. Each site can carry its own tax id (a GSTIN per state in India, a VAT number for an EU warehouse); the registered office prints on documents.",
+    "intro": "Where you work and ship from: offices, branches, plants and warehouses of each legal entity. Tax registrations show on each site and are managed under Registrations.",
     "readOnly": "Owners and admins manage sites.",
     "add": "Add site",
     "addConfirm": "Add site",
     "editTitle": "Edit {name}",
     "actionsFor": "Actions for {name}",
-    "registeredOffice": "Registered office",
-    "makeRegistered": "Make registered office",
-    "nowRegistered": "{name} is now the registered office",
-    "shipsFrom": "Ships from",
     "kinds": {
-      "office": "Office",
-      "factory": "Factory",
+      "head_office": "Head office",
+      "branch": "Branch",
+      "plant": "Plant",
       "warehouse": "Warehouse",
-      "branch": "Branch"
+      "other": "Other"
     },
     "sections": {
-      "tax": "Tax registration for this site"
+      "address": "Address",
+      "contact": "Contact"
     },
     "fields": {
       "name": "Site name",
       "kind": "Kind",
       "country": "Country",
-      "port": "Usual port",
-      "taxIdType": "Id type",
-      "taxId": "Number",
-      "registered": "This is the registered office"
+      "code": "Code",
+      "entity": "Legal entity",
+      "timezone": "Time zone",
+      "email": "Email",
+      "phone": "Phone",
+      "notes": "Notes"
     },
     "placeholders": {
       "name": "Ankleshwar factory"
     },
     "help": {
-      "port": "Shipments from this site default to this port or ICD.",
-      "taxId": "Checked against the country pack; in India the GSTIN's state must match the site.",
-      "registered": "Only one site can be the registered office."
+      "code": "A short code that is unique within the legal entity."
     },
     "archiveTitle": "Archive {name}?",
     "archiveConfirm": "Archive site",
     "archiveBody": "It won't be offered on new shipments.",
-    "inUse": "Open work still uses this site:",
     "empty": {
       "title": "No sites yet",
       "body": "Add your offices, factories and warehouses so shipments and documents pick the right address and tax id."
-    }
+    },
+    "filters": {
+      "label": "Filter sites",
+      "search": "Search by name, code or city",
+      "kind": "Kind",
+      "allKinds": "All kinds",
+      "country": "Country",
+      "allCountries": "All countries",
+      "entity": "Legal entity",
+      "allEntities": "All entities",
+      "showArchived": "Show archived",
+      "clear": "Clear filters"
+    },
+    "view": "View details",
+    "archivedBadge": "Archived",
+    "loadMore": "Show more",
+    "noMatch": {
+      "title": "No sites match",
+      "body": "Try a different search or clear the filters."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Edit site",
+      "registrations": "Registrations",
+      "noRegistrations": "No registrations on this site yet.",
+      "manageRegistrations": "Manage registrations",
+      "validTo": "until {date}",
+      "status": {
+        "active": "Active",
+        "expiring": "Expiring soon",
+        "expired": "Expired",
+        "not_yet_valid": "Not valid yet"
+      }
+    },
+    "inUse": "Open work or registrations still use this site:"
   },
   "audit": {
     "subjects": {
@@ -1190,7 +1260,10 @@
       "signOut": "Sign out",
       "signedOut": "Signed out of {device}",
       "signOutOthers": "Sign out everywhere else",
-      "allOut": "Signed out of your other devices"
+      "allOut": "Signed out of your other devices",
+      "unknownDevice": "Unknown device",
+      "unknownLocation": "Unknown location",
+      "loadFailed": "Couldn't load where you're signed in. Try again."
     },
     "danger": {
       "title": "Delete workspace",
@@ -1700,8 +1773,12 @@
       "lowers": "Numbers {from} to {to} may already be in use. Lowering the counter can create duplicate references."
     },
     "locations": {
-      "gstin_state": "This GSTIN is registered in {state}, but the site is in {region}.",
-      "name": "Give the site a name."
+      "name": "Give the site a name.",
+      "code": "Give the site a short code.",
+      "kind": "Choose what kind of site this is.",
+      "phone": "Use the international format, like +912255500100.",
+      "email": "Enter a valid email address.",
+      "timezone": "Choose a time zone."
     },
     "users": {
       "make_owner": "Only an owner can make someone an owner.",
@@ -1741,5 +1818,28 @@
   },
   "language": {
     "machineTranslated": "Machine-translated — review in progress"
+  },
+  "retention": {
+    "title": "Kept after deletion",
+    "meta": "Records the law makes us keep, and until when",
+    "empty": "Nothing is kept: no statutory records.",
+    "count": "{count, plural, one {# record} other {# records}}",
+    "until": "kept until {date}",
+    "defaultBasis": "EximFlow default: {years} years",
+    "startAssumed": "start date assumed"
+  },
+  "residency": {
+    "title": "Data region",
+    "meta": "Your workspace is hosted in {region}",
+    "metaNone": "Where your data is hosted",
+    "empty": "No legal entities yet.",
+    "entity": "Legal entity in {country}",
+    "suggested": "Suggested regions: {regions}",
+    "noSuggestion": "No region is suggested for this country.",
+    "mismatch": "Your workspace is hosted in {region}, not in a suggested region ({regions}). Check whether your local rules need a different region.",
+    "noRules": "No residency rules apply.",
+    "toVerify": "Rule to verify",
+    "duty": "Your duty as data controller:",
+    "source": "Source {n}"
   }
 }

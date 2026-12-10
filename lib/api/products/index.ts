@@ -19,6 +19,7 @@ import type { PriceHistoryQuery } from "./types";
 export type * from "./types";
 export type * from "./api";
 export * from "./logic";
+export * from "./specs";
 export { httpProductsApi } from "./http";
 export { mockProductsApi, resetProductsMock, registerProductDependents, registerPackingUsers, mockProduct, mockProducts, mockPacking, mockPackingsOf, mockConverter } from "./mock";
 export { setMockPermissions } from "./mock-kit";
@@ -42,8 +43,13 @@ export const productKeys = {
   packings: (id: string, includeArchived = false) => opKey("list_product_packings", { path: { product_id: id }, query: { include_archived: includeArchived || undefined } }),
   packing: (id: string, packingId: string) => opKey("get_product_packing", { path: { product_id: id, packing_id: packingId } }),
   priceHistory: (id: string, q: PriceHistoryQuery = {}) => [...opKey("get_product_price_history", { path: { product_id: id }, query: q }), "infinite"] as const,
+  /** Prefix of every specs query of the product (lists with and without archived). */
   specs: (id: string) => ["products", "specs", id] as const,
+  /** The flat lines of the revision in force (CoA screens); under the `specs` prefix so writes refresh it. */
+  specLines: (id: string) => ["products", "specs", id, "lines"] as const,
+  specList: (id: string, includeArchived = false) => ["products", "specs", id, { includeArchived }] as const,
   suppliers: (id: string) => ["products", "suppliers", id] as const,
+  supplierList: (id: string, includeArchived = false) => ["products", "suppliers", id, { includeArchived }] as const,
 };
 
 /** Live updates (`GET /stream`): product events refetch products (the default) and price lists, whose lines carry

@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "Änderungen speichern",
+    "saving": "Wird gespeichert…",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "back": "Zurück",
+    "edit": "Bearbeiten",
+    "create": "Erstellen",
+    "archive": "Archivieren",
+    "restore": "Wiederherstellen",
+    "delete": "Löschen",
+    "retry": "Erneut versuchen",
+    "reload": "Neu laden",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "open": "Öffnen",
+    "more": "Mehr",
+    "showMore": "Mehr anzeigen",
+    "showLess": "Weniger anzeigen",
+    "loadMore": "Mehr laden",
+    "clearFilters": "Filter zurücksetzen",
+    "discard": "Änderungen verwerfen",
+    "keepEditing": "Weiter bearbeiten",
+    "signOut": "Abmelden"
+  },
+  "values": {
+    "notStated": "Nicht angegeben",
+    "hiddenForRole": "Für Ihre Rolle ausgeblendet",
+    "none": "Keine",
+    "yes": "Ja",
+    "no": "Nein",
+    "unknown": "Unbekannt"
+  },
+  "states": {
+    "loading": "Wird geladen…",
+    "empty": "Hier ist noch nichts",
+    "noResults": "Keine Treffer für diese Filter",
+    "offline": "Sie sind offline. Änderungen werden synchronisiert, sobald Sie wieder verbunden sind.",
+    "reconnecting": "Verbindung wird wiederhergestellt…",
+    "live": "Live",
+    "archived": "Archiviert",
+    "aiOff": "KI ist für diesen Arbeitsbereich deaktiviert"
+  },
+  "errors": {
+    "title": "Etwas ist schiefgelaufen",
+    "network": "EximFlow ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "unauthenticated": "Ihre Sitzung ist beendet. Melden Sie sich erneut an, um fortzufahren.",
+    "forbidden": "Ihre Rolle erlaubt das nicht. Bitten Sie einen Administrator um Zugriff.",
+    "costs_hidden": "Ihre Rolle kann die Lieferantenkosten nicht sehen.",
+    "not_found": "Dieser Datensatz existiert nicht oder wurde entfernt.",
+    "has_dependents": "Dies wird noch von offenen Vorgängen verwendet. Schließen oder verschieben Sie diese zuerst.",
+    "archived": "Dieser Datensatz ist archiviert. Stellen Sie ihn wieder her, um ihn zu ändern.",
+    "ai_disabled": "Diese KI-Funktion ist für Ihren Arbeitsbereich deaktiviert.",
+    "conflict": "Dies widerspricht dem aktuellen Stand des Datensatzes. Laden Sie neu und versuchen Sie es erneut.",
+    "precondition_failed": "Während Sie bearbeitet haben, hat jemand anderes dies geändert. Prüfen Sie dessen Fassung und speichern Sie dann erneut.",
+    "precondition_required": "Laden Sie den Datensatz neu, bevor Sie ihn ändern.",
+    "validation": "Einige Felder benötigen Ihre Aufmerksamkeit.",
+    "too_large": "Diese Datei ist zu groß.",
+    "rate_limited": "Zu viele Anfragen. Warten Sie einen Moment und versuchen Sie es erneut.",
+    "unavailable": "Ein angebundener Dienst antwortet nicht. Versuchen Sie es in einer Minute erneut.",
+    "server": "EximFlow hat auf seiner Seite ein Problem. Versuchen Sie es in einer Minute erneut.",
+    "unknown": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+    "reference": "Referenz {traceId}",
+    "conflictVersion": "Version {version} ist die aktuelle."
+  },
+  "time": {
+    "now": "jetzt",
+    "overdue": "Überfällig",
+    "missed": "Verpasst um {duration}",
+    "inDuration": "in {duration}",
+    "agoDuration": "vor {duration}"
+  },
+  "count": {
+    "items": "{count, plural, =0 {Keine Einträge} one {# Eintrag} other {# Einträge}}",
+    "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}"
+  },
+  "theme": {
+    "label": "Design",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "density": {
+    "label": "Zeilendichte",
+    "comfortable": "Komfortabel",
+    "compact": "Kompakt"
+  },
+  "language": {
+    "label": "Sprache"
+  },
+  "permission": {
+    "hidden": "Für Ihre Rolle ausgeblendet",
+    "noAccess": "Sie haben keinen Zugriff darauf",
+    "askAdmin": "Bitten Sie einen Administrator des Arbeitsbereichs, Ihre Rolle zu ändern."
+  },
+  "stream": {
+    "connected": "Live-Aktualisierungen an",
+    "connecting": "Verbindung wird hergestellt…",
+    "reconnecting": "Verbindung wird wiederhergestellt…",
+    "offline": "Live-Aktualisierungen pausiert",
+    "attention": {
+      "approval": "Neue Freigabe wartet: {title}",
+      "approvalGeneric": "Neue Freigabe wartet",
+      "reset": "Live-Aktualisierungen sind auf dem neuesten Stand. Die Seite wurde aktualisiert."
+    },
+    "view": "Anzeigen"
+  },
+  "format": {
+    "confident": "{percent} % sicher",
+    "baseEquivalent": "{amount} zu {rate} am {date}",
+    "overdue": "überfällig seit {duration}",
+    "duration": {
+      "dh": "{d} T {h} Std.",
+      "d": "{d} T",
+      "hm": "{h} Std. {m} Min.",
+      "m": "{m} Min."
+    },
+    "greeting": {
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "{time} Ihrer Ortszeit",
+    "fiscalYear": "GJ {year}",
+    "fiscalYearSpan": "GJ {start}–{end}"
+  }
+}

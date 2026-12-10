@@ -93,7 +93,7 @@ if (!hasMockOp("upload_file"))
     const item = file(subject, name, f.type || "application/octet-stream", f.size, 0, {
       label: (form?.get("label") as string) || prev?.label || null,
       version: prev ? prev.version + 1 : 1,
-      document_id: prev?.document_id ?? undefined,
+      ...(prev ? { document_id: prev.document_id } : {}),
     });
     if (prev) prev.is_current = false;
     try {

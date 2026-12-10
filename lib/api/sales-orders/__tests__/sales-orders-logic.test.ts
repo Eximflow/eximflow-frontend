@@ -9,6 +9,7 @@ import {
   amendLinesFrom,
   attachPoBody,
   creditCheck,
+  creditHeld,
   defaultPicks,
   bankDetailsText,
   withBankDetails,
@@ -147,15 +148,24 @@ describe("proforma, buyer PO and credit", () => {
     expect(attachPoBody(" GL-1 ", "2026-12-01").body).toEqual({ customer_po_number: "GL-1", customer_po_date: "2026-12-01" });
   });
 
-  it("checks this order against the buyer's limit", async () => {
+  it("checks this order against the buyer's limit (backend exposure)", async () => {
     const x = await salesOrdersApi.creditExposure(sid("c", 2));
     const big = { ...so(1), id: "new", total_amount: "100000.00" };
     const c = creditCheck(x, big);
-    expect(c.after.amount).toBe((Number(x.exposure) + 100000).toFixed(2));
-    expect(c.overLimit).toBe(Number(x.exposure) + 100000 > 180000);
-    const counted = creditCheck(x, so(1));
+    expect(c.after.amount).toBe((Number(x.total) + 100000).toFixed(2));
+    expect(c.overLimit).toBe(Number(x.total) + 100000 > 180000);
+    // The backend echoes the order it already counted: it isn't added twice.
+    const counted = creditCheck({ ...x, order_id: so(1).id }, so(1));
     expect(counted.after).toEqual(counted.exposure);
     expect(counted.tone).toBe("ok");
+    // An order in another currency than the base isn't added.
+    expect(creditCheck(x, { ...big, currency: "JPY" }).after).toEqual(creditCheck(x, { ...big, total_amount: "0.00" }).after);
+  });
+
+  it("a pending credit hold means the order wasn't confirmed", () => {
+    expect(creditHeld({ credit_hold: { status: "pending" } })).toBe(true);
+    expect(creditHeld({ credit_hold: { status: "approved" } })).toBe(false);
+    expect(creditHeld({ credit_hold: null })).toBe(false);
   });
 });
 

@@ -437,43 +437,12 @@
     "taxClash": "Les deux enregistrements ont un {types} différent. Vérifiez lequel est correct avant de fusionner.",
     "submit": "Fusionner {from} dans {into}",
     "submitEmpty": "Fusionner",
-    "done": "Fusion effectuée. {contacts, plural, one {# contact transféré} other {# contacts transférés}} et {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}}."
-  },
-  "screening": {
-    "results": {
-      "clear": "Aucune correspondance",
-      "potential_match": "Correspondance possible",
-      "match": "Correspondance"
-    },
-    "states": {
-      "never": "Non filtré",
-      "clear": "Aucune correspondance",
-      "stale": "À filtrer à nouveau",
-      "potential_match": "Correspondance possible",
-      "match": "Correspondance : opérations bloquées"
-    },
-    "issues": {
-      "lists_required": "Choisissez les listes que vous avez consultées.",
-      "date_required": "Indiquez quand vous avez vérifié.",
-      "date_in_future": "La vérification ne peut pas être dans le futur.",
-      "note_required": "Indiquez ce qui a été trouvé et pourquoi il s’agit ou non de ce tiers."
-    },
-    "title": "Filtrage",
-    "recordTitle": "Enregistrer un filtrage",
-    "description": "Un contrôle sanctions et parties refusées que vous avez effectué, avec ce que vous avez trouvé.",
-    "submit": "Enregistrer le filtrage",
-    "saved": "Filtrage enregistré : {result}",
-    "last": "Vérifié par {name}",
-    "never": "Pas encore filtré sur les listes de sanctions.",
-    "fields": {
-      "lists": "Listes consultées",
-      "listsHelp": "Ajoutez les listes applicables à {country} ainsi qu’à votre propre pays.",
-      "date": "Vérifié le",
-      "result": "Résultat",
-      "note": "Ce que vous avez trouvé",
-      "noteHelp": "Nécessaire pour une correspondance possible ou avérée : ce qui a été trouvé et pourquoi il s’agit ou non de ce tiers.",
-      "reference": "Référence"
-    }
+    "done": "Fusion effectuée. {contacts, plural, one {# contact transféré} other {# contacts transférés}} et {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}}.",
+    "movesTitle": "Transféré depuis {name}",
+    "noMoves": "Rien d'autre n'est transféré.",
+    "reverifyBank": "Vérifier à nouveau {count, plural, one {le compte bancaire transféré} other {les # comptes bancaires transférés}}",
+    "doneMoved": "Fusion effectuée. {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}} vers {name}.",
+    "irreversible": "Une fusion est irréversible. Le doublon est archivé et ses enregistrements passent définitivement au tiers conservé."
   },
   "credit": {
     "sources": {
@@ -492,7 +461,10 @@
       "no_limit": "Aucun plafond de crédit",
       "ok": "Dans la limite",
       "near": "Proche du plafond",
-      "over": "Au-delà du plafond"
+      "over": "Au-delà du plafond",
+      "within_limit": "Dans la limite",
+      "over_limit": "Au-delà du plafond",
+      "unknown": "Impossible à calculer"
     },
     "issues": {
       "amount_positive": "Le plafond doit être supérieur à zéro.",
@@ -531,7 +503,17 @@
     },
     "editTitle": "Modifier le plafond de crédit",
     "editDescription": "Corrigez les informations du plafond, ou mettez-y fin avec une date.",
-    "editLabel": "Modifier le plafond de {amount}"
+    "editLabel": "Modifier le plafond de {amount}",
+    "asOf": "Au",
+    "shippedNotInvoiced": "Expédié, non facturé",
+    "unconvertedTitle": "Non compté dans le total",
+    "unconvertedBody": "Il n'y a pas de taux de change pour {amounts} : ce montant n'est pas ajouté à l'exposition.",
+    "archive": "Archiver",
+    "archived": "Plafond de crédit archivé",
+    "archiveLabel": "Archiver le plafond de {amount}",
+    "archiveTitle": "Archiver ce plafond de crédit ?",
+    "archiveBody": "Le plafond de {amount} ne compte plus pour ce tiers.",
+    "overlap": "Ce tiers a déjà un plafond en vigueur de la même source pour ces dates. Terminez d'abord le plafond actuel en lui donnant une date de fin, puis définissez le nouveau."
   },
   "list": {
     "title": "Tiers",
@@ -691,7 +673,6 @@
     "history": "Historique",
     "historyOf": "Historique de {name}",
     "merge": "Fusionner avec un doublon…",
-    "recordScreening": "Enregistrer un filtrage",
     "inactiveBanner": "Inactif : conservé pour les enregistrements passés et toujours modifiable, mais non proposé sur les nouveaux devis et commandes.",
     "comments": "Commentaires",
     "askPurser": "Demander à Purser à propos de ce tiers"

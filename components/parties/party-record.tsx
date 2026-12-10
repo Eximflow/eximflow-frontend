@@ -1,7 +1,7 @@
 "use client";
 
 // PTY-03 Party record — one party with its contacts, addresses, bank accounts, terms, document rules, open work,
-// money, files, messages and history; learned facts in the rail (PTY-12).
+// money, files, messages, sanctions screenings and history; learned facts and the screening state in the rail.
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Flag, countryName, IconEdit, IconHistory, IconShield, IconSpark, useToast } from "@/components/ui";
@@ -16,11 +16,10 @@ import {
   useBankAccounts,
   useDocumentRequirements,
   useParty,
-  usePartyScreenings,
   usePartySummary,
   useRestoreParty,
 } from "@/lib/api/parties";
-import { canHaveDocumentRules, isCustomer, partyName, partyStatus, screeningState, tradeDocumentIds } from "@/lib/api/parties/logic";
+import { canHaveDocumentRules, isCustomer, partyName, partyStatus, tradeDocumentIds } from "@/lib/api/parties/logic";
 import type { Subject } from "@/lib/api/core/keys";
 import { PartyOverview } from "./party-overview";
 import { PartyContacts } from "./party-contacts";
@@ -34,7 +33,8 @@ import { PartyMessages } from "./party-messages";
 import { PartyFiles } from "./party-files";
 import { PartyHistory } from "./party-history";
 import { LearnedFacts } from "./learned-facts";
-import { ScreeningCard, ScreeningDialog } from "./screening";
+import { PartyScreenings, ScreeningCard, usePartyScreeningState, useScreenNow } from "./screening";
+import { useT } from "@/lib/i18n";
 import { EditPartyDrawer } from "./edit-party-drawer";
 import { MergeDialog } from "./merge-dialog";
 import { PartyStatusText, RoleChips, usePartiesT } from "./shared";
@@ -52,7 +52,9 @@ export function PartyRecordScreen({ id }: { id: string }) {
   const summary = usePartySummary(id);
   const bank = useBankAccounts(id);
   const memory = useAiFeature("memory");
-  const screenings = usePartyScreenings(id);
+  const screenState = usePartyScreeningState(id);
+  const screenNow = useScreenNow(id);
+  const rt = useT("risk");
   const p = party.data;
   const rules = useDocumentRequirements(p && canHaveDocumentRules(p) ? id : null);
   const archive = useArchiveParty();
@@ -61,7 +63,6 @@ export function PartyRecordScreen({ id }: { id: string }) {
   const canRestore = usePermission("records:archived");
   const [history, setHistory] = useState(false);
   const [merging, setMerging] = useState(false);
-  const [screening, setScreening] = useState(false);
   const editing = params.get("edit") === "1";
   useBreadcrumb(p ? partyName(p) : null);
 
@@ -80,7 +81,6 @@ export function PartyRecordScreen({ id }: { id: string }) {
   const archived = !!p?.archived_at;
   const readOnly = !canWrite || archived;
   const unverified = (bank.data ?? []).filter((a) => !a.archived_at && a.verification_status !== "verified").length;
-  const screenState = screeningState(screenings.data ?? []);
 
   const tabs = useMemo<RecordTab[]>(() => {
     if (!p) return [];
@@ -95,9 +95,10 @@ export function PartyRecordScreen({ id }: { id: string }) {
       { id: "money", label: t("tabs.money"), content: <PartyMoney party={p} /> },
       { id: "files", label: t("tabs.files"), content: <PartyFiles party={p} readOnly={readOnly} /> },
       { id: "messages", label: t("tabs.messages"), content: <PartyMessages party={p} /> },
+      { id: "screenings", label: rt("screening.tab.title"), content: <PartyScreenings partyId={p.id} partyName={partyName(p)} readOnly={readOnly} /> },
       { id: "history", label: t("tabs.history"), content: <PartyHistory party={p} /> },
     ];
-  }, [p, t, readOnly, unverified, bank.data, rules.data]);
+  }, [p, t, rt, readOnly, unverified, bank.data, rules.data]);
 
   const canTrade = usePermission("trade:write");
   const primary = useMemo(() => {
@@ -132,10 +133,10 @@ export function PartyRecordScreen({ id }: { id: string }) {
                 status: (
                   <span className="flex items-center gap-3">
                     <PartyStatusText status={partyStatus(p)} />
-                    {screenState === "match" || screenState === "potential_match" ? (
-                      <span className="inline-flex items-center gap-1 text-[12.5px] font-medium text-block-ink">
+                    {screenState === "held" || screenState === "confirmed" ? (
+                      <span className={screenState === "confirmed" ? "inline-flex items-center gap-1 text-[12.5px] font-medium text-block-ink" : "inline-flex items-center gap-1 text-[12.5px] font-medium text-warn-ink"}>
                         <IconShield size={13} aria-hidden="true" />
-                        {t(`screening.states.${screenState}`)}
+                        {rt(`screening.partyState.${screenState}`)}
                       </span>
                     ) : null}
                   </span>
@@ -172,7 +173,7 @@ export function PartyRecordScreen({ id }: { id: string }) {
                 more: [
                   ...(purser.enabled ? [{ id: "ask", label: t("record.askPurser"), icon: <IconSpark size={14} />, onSelect: () => shell.openAssist("purser") }] : []),
                   { id: "merge", label: t("record.merge"), onSelect: () => setMerging(true), disabled: readOnly },
-                  { id: "screening", label: t("record.recordScreening"), icon: <IconShield size={14} />, onSelect: () => setScreening(true), disabled: readOnly },
+                  { id: "screening", label: rt("screening.actions.screenNow"), icon: <IconShield size={14} />, onSelect: () => void screenNow.screen(partyName(p)), disabled: readOnly || screenNow.pending },
                 ],
               }
             : { ref: "", title: "" }
@@ -203,7 +204,7 @@ export function PartyRecordScreen({ id }: { id: string }) {
                 extra: (
                   <>
                     {memory.enabled && <LearnedFacts partyId={p.id} canDecide={canWrite && !archived} />}
-                    <ScreeningCard partyId={p.id} onRecord={readOnly ? undefined : () => setScreening(true)} />
+                    <ScreeningCard partyId={p.id} partyName={partyName(p)} readOnly={readOnly} />
                     <section aria-label={t("record.comments")} className="flex flex-col gap-2.5 px-4 py-4">
                       <h2 className="m-0 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-ink-4">{t("record.comments")}</h2>
                       <CommentsPanel subject={subject} compact readOnly={archived} />
@@ -217,7 +218,6 @@ export function PartyRecordScreen({ id }: { id: string }) {
       {p && <HistoryDrawer open={history} onClose={() => setHistory(false)} subject={subject} title={t("record.historyOf", { name: partyName(p) })} />}
       {p && editing && !readOnly && <EditPartyDrawer party={p} open onClose={() => setEditing(false)} />}
       {p && merging && <MergeDialog open onClose={() => setMerging(false)} survivorId={p.id} />}
-      {p && screening && <ScreeningDialog open partyId={p.id} country={p.country} onClose={() => setScreening(false)} />}
     </>
   );
 }
