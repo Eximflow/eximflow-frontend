@@ -37,14 +37,6 @@ interface Page_<T> {
 
 const owner = api("meridian", "owner");
 
-/**
- * BUG (app, not this test): on the real backend every party record page ends in the error screen "This page didn't
- * load" (console: "TypeError: e is not iterable"). `GET /parties/{id}/screenings` answers a Page ({items, next_cursor},
- * backend app/api/v1/endpoints/screening.py) but lib/api/parties/http.ts `listScreenings` hands it to the record as a
- * list (components/parties/party-record.tsx `screeningState(screenings.data ?? [])`). Evidence: gate run 48434595435,
- * trace of ac3 (all party endpoints answered 200, then the page threw). Un-fixme these when it is fixed.
- */
-const FIXME_RECORD = "[party record page crashes on the real backend: screenings is a Page, not a list]";
 
 async function read<T>(who: E2eApi, path: string, query?: Record<string, unknown>): Promise<T> {
   const res = await who.raw<T>("GET", path, { query });
@@ -112,7 +104,7 @@ async function pickCountry(page: Page, within: ReturnType<Page["getByRole"]>, na
 }
 
 test.describe("parties", () => {
-  test("ac1 the owner creates a customer and supplier with a valid tax id", async ({ page }) => {
+  test("ac1 the owner creates a customer and supplier with a valid tax id, an address and a contact", async ({ page }) => {
     test.setTimeout(180_000);
     const legal = uniq("Harbour Textiles");
     const tax = gstin();
@@ -132,23 +124,17 @@ test.describe("parties", () => {
 
     await expect(page).toHaveURL(/\/parties\/[0-9a-f-]{36}/, { timeout: 30_000 });
     const id = /\/parties\/([0-9a-f-]{36})/.exec(page.url())![1];
-
-    // The backend holds what the UI showed.
-    const saved = await party(id);
-    expect(saved.legal_name).toBe(legal);
-    expect(saved.country).toBe("IN");
-    expect([...saved.roles].sort()).toEqual(["customer", "supplier"]);
-    expect(saved.tax_ids).toEqual(expect.arrayContaining([expect.objectContaining({ type: "GSTIN", value: tax })]));
-  });
-
-  test.fixme(FIXME_RECORD + " ac1 address and contact on the party record", async ({ page }) => {
-    test.setTimeout(180_000);
-    const created = await arrangeParty({ legal_name: uniq("Harbour Textiles"), roles: ["customer", "supplier"], tax_ids: [{ type: "GSTIN", value: gstin() }] });
-    const id = created.id;
     const line1 = `${uniq("Plot")} GIDC Estate`;
     const contactName = uniq("Meena Contact");
     const email = `meena.${Date.now().toString(36)}@harbour-textiles.example`;
-    await signIn(page, { workspace: "meridian", person: "owner" });
+
+    // The record shows the roles and the registration.
+    await openRecord(page, id);
+    await expect(page.getByRole("heading", { level: 1, name: legal })).toBeVisible();
+    await expect(page.getByText("Customer", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Supplier", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText(tax).first()).toBeVisible();
+
     // The address, through its tab.
     await openRecord(page, id, "addresses");
     await page.getByRole("button", { name: "Add address" }).first().click();
@@ -171,7 +157,12 @@ test.describe("parties", () => {
     await expect(contact).toBeHidden();
     await expect(page.getByRole("listitem", { name: contactName })).toBeVisible();
 
+    // The backend holds what the UI showed.
     const saved = await party(id);
+    expect(saved.legal_name).toBe(legal);
+    expect(saved.country).toBe("IN");
+    expect([...saved.roles].sort()).toEqual(["customer", "supplier"]);
+    expect(saved.tax_ids).toEqual(expect.arrayContaining([expect.objectContaining({ type: "GSTIN", value: tax })]));
     expect(saved.addresses).toEqual(expect.arrayContaining([expect.objectContaining({ line1, city: "Vadodara", region: "Gujarat", postal_code: "390001", country: "IN" })]));
     expect(saved.contacts).toEqual(expect.arrayContaining([expect.objectContaining({ name: contactName, email })]));
   });
@@ -187,9 +178,9 @@ test.describe("parties", () => {
     const field = drawer.getByLabel(/GSTIN/).first();
     await field.fill(badGstin());
     await field.blur();
-    await expect(drawer.getByText(/check digit of this GSTIN doesn't match/)).toBeVisible();
+    await expect(drawer.getByText(/check digit of this GSTIN doesn't match\. Check for a typo/)).toBeVisible();
     await drawer.getByRole("button", { name: "Add party", exact: true }).click();
-    await expect(drawer.getByText(/check digit of this GSTIN doesn't match/)).toBeVisible();
+    await expect(drawer.getByText(/check digit of this GSTIN doesn't match\. Check for a typo/)).toBeVisible();
     await expect(drawer).toBeVisible();
     await expect(page).not.toHaveURL(/\/parties\/[0-9a-f-]{36}/);
 
@@ -197,7 +188,7 @@ test.describe("parties", () => {
     expect(found.items).toEqual([]);
   });
 
-  test.fixme(FIXME_RECORD + " ac3 two sessions editing the same field: the second save opens the conflict dialog and keeps mine at version + 2", async ({ page, browser }) => {
+  test("ac3 two sessions editing the same field: the second save opens the conflict dialog and keeps mine at version + 2", async ({ page, browser }) => {
     test.setTimeout(180_000);
     const base = await arrangeParty({ legal_name: uniq("Conflict Exports"), display_name: "Base name" });
     const a = uniq("Alpha");
@@ -236,7 +227,7 @@ test.describe("parties", () => {
 });
 
 test.describe("bank accounts", () => {
-  test.fixme(FIXME_RECORD + " ac4 finance adds an account (unverified); the creator can't verify it; an owner verifies it", async ({ page, browser }) => {
+  test("ac4 finance adds an account (unverified); the creator can't verify it; an owner verifies it", async ({ page, browser }) => {
     test.setTimeout(180_000);
     const holder = await arrangeParty({ legal_name: uniq("Payee Industries"), roles: ["supplier"], default_currency: "INR" });
     const label = uniq("INR collections");
@@ -352,7 +343,7 @@ test.describe("archive and restore", () => {
     await page.getByRole("dialog").getByRole("button", { name: /^Archive / }).click();
   }
 
-  test.fixme(FIXME_RECORD + " ac6 archiving a party without open work hides it from the list; it shows under archived; restore brings it back", async ({ page }) => {
+  test("ac6 archiving a party without open work hides it from the list; it shows under archived; restore brings it back", async ({ page }) => {
     test.setTimeout(180_000);
     const created = await arrangeParty({ legal_name: uniq("Dormant Trading") });
     await signIn(page, { workspace: "meridian", person: "owner" });
@@ -368,7 +359,8 @@ test.describe("archive and restore", () => {
     await page.goto(`/parties?q=${encodeURIComponent(created.legal_name)}`);
     await expect(page.getByRole("heading", { level: 1, name: "Parties" })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole("searchbox").first()).toHaveValue(created.legal_name);
-    await page.waitForLoadState("networkidle");
+    // Positive signal that the list answered for this search (not just still loading).
+    await expect(page.getByText(/Nothing matches/).first()).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(created.legal_name, { exact: true })).toHaveCount(0);
     await page.goto(`/parties?arch=1&q=${encodeURIComponent(created.legal_name)}`);
     await expect(page.getByText(created.legal_name, { exact: true }).first()).toBeVisible({ timeout: 30_000 });
@@ -381,7 +373,7 @@ test.describe("archive and restore", () => {
     await expect(page.getByText(created.legal_name, { exact: true }).first()).toBeVisible({ timeout: 30_000 });
   });
 
-  test.fixme(FIXME_RECORD + " ac6 archiving a party with open work explains the 409 and leaves it active", async ({ page }) => {
+  test("ac6 archiving a party with open work explains the 409 and leaves it active", async ({ page }) => {
     test.setTimeout(180_000);
     const busy = await arrangeParty({ legal_name: uniq("Busy Importers") });
     const req = await owner.raw<{ ref: string }>("POST", "/orders/requirements", { body: { customer_id: busy.id, source_channel: "manual", trade_direction: "export" } });
