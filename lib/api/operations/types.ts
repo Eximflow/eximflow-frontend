@@ -3,7 +3,7 @@
  * notifications page, deadlines calendar (CAL-01) and playbooks (TSK-03/04).
  * From the generated contract where the endpoint exists; hand-written only for `// MOCK:` endpoints.
  */
-import type { QueryOf, Schema, SubjectType, Tone } from "@/lib/api/core";
+import type { QueryOf, Schema, Tone } from "@/lib/api/core";
 
 /* ------------------------------------------------------------------ operations home (operations_summary) */
 export type OperationsSummary = Schema<"OperationsSummary">;
@@ -49,37 +49,9 @@ export type ReadAllResult = Schema<"ReadAllResult">;
 export type NotificationListQuery = QueryOf<"/notifications">;
 
 /* ------------------------------------------------------------------ deadlines calendar (CAL-01) */
-// MOCK: GET /calendar?from=&to= is not in openapi.json (API_PLAN: "new"; /shipments/calendar covers shipments only).
-export type CalendarEventKind =
-  | "cutoff"
-  | "etd"
-  | "eta"
-  | "lc_expiry"
-  | "lc_presentation"
-  | "realisation_due"
-  | "payment_due"
-  | "licence_expiry"
-  | "certificate_expiry"
-  | "task_due";
-
-export interface CalendarEvent {
-  id: string;
-  kind: CalendarEventKind;
-  /** "SI cut-off", "LC expiry", "Realisation due" (server copy). */
-  label: string;
-  at: string;
-  /** Date-only deadlines (expiries) have no time of day. */
-  all_day: boolean;
-  /** Where the deadline applies, e.g. the port's time zone for a cut-off. */
-  time_zone: string | null;
-  subject_type: SubjectType;
-  subject_id: string;
-  /** "EXP-0418", "LC-BR-77120" */
-  ref: string;
-  /** Party or line shown under the label. */
-  detail: string | null;
-  done: boolean;
-}
+export type CalendarEventKind = Schema<"CalendarEventKind">;
+export type CalendarEvent = Schema<"CalendarEvent">;
+export type CalendarRange = Schema<"CalendarRange">;
 
 export interface CalendarQuery {
   /** Inclusive, ISO date-time. */
@@ -87,10 +59,6 @@ export interface CalendarQuery {
   /** Exclusive, ISO date-time. */
   to: string;
   kinds?: CalendarEventKind[];
-}
-
-export interface CalendarRange {
-  items: CalendarEvent[];
 }
 
 /* ------------------------------------------------------------------ playbooks (TSK-03/04) */
