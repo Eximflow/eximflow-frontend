@@ -13,6 +13,7 @@ export const TRANSLATION_META: Partial<Record<Locale, TranslationMeta>> = {
   es: { source: "machine", reviewed: [], glossaryVersion: 1 },
   fr: { source: "machine", reviewed: [], glossaryVersion: 1 },
   id: { source: "machine", reviewed: [], glossaryVersion: 1 },
+  it: { source: "machine", reviewed: [], glossaryVersion: 1 },
   ja: { source: "machine", reviewed: [], glossaryVersion: 1 },
   ko: { source: "machine", reviewed: [], glossaryVersion: 1 },
   ms: { source: "machine", reviewed: [], glossaryVersion: 1 },

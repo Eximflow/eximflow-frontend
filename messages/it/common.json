@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "Salva modifiche",
+    "saving": "Salvataggio…",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "back": "Indietro",
+    "edit": "Modifica",
+    "create": "Crea",
+    "archive": "Archivia",
+    "restore": "Ripristina",
+    "delete": "Elimina",
+    "retry": "Riprova",
+    "reload": "Ricarica",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "open": "Apri",
+    "more": "Altro",
+    "showMore": "Mostra di più",
+    "showLess": "Mostra di meno",
+    "loadMore": "Carica altro",
+    "clearFilters": "Rimuovi filtri",
+    "discard": "Scarta modifiche",
+    "keepEditing": "Continua a modificare",
+    "signOut": "Esci"
+  },
+  "values": {
+    "notStated": "Non indicato",
+    "hiddenForRole": "Nascosto per il Suo ruolo",
+    "none": "Nessuno",
+    "yes": "Sì",
+    "no": "No",
+    "unknown": "Sconosciuto"
+  },
+  "states": {
+    "loading": "Caricamento…",
+    "empty": "Non c'è ancora nulla",
+    "noResults": "Nessun risultato corrisponde a questi filtri",
+    "offline": "Sei offline. Le modifiche si sincronizzeranno quando si riconnette.",
+    "reconnecting": "Riconnessione…",
+    "live": "In diretta",
+    "archived": "Archiviato",
+    "aiOff": "L'IA è disattivata per questo spazio di lavoro"
+  },
+  "errors": {
+    "title": "Si è verificato un problema",
+    "network": "Impossibile raggiungere EximFlow. Controlli la connessione e riprovi.",
+    "unauthenticated": "La sessione è terminata. Acceda di nuovo per continuare.",
+    "forbidden": "Il Suo ruolo non consente questa operazione. Chieda a un amministratore l'accesso.",
+    "costs_hidden": "Il Suo ruolo non può vedere i costi dei fornitori.",
+    "not_found": "Questo record non esiste o è stato rimosso.",
+    "has_dependents": "Questo è ancora usato da attività aperte. Chiuda o sposti prima tali attività.",
+    "archived": "Questo record è archiviato. Lo ripristini per modificarlo.",
+    "ai_disabled": "Questa funzione IA è disattivata per il Suo spazio di lavoro.",
+    "conflict": "Questo è in conflitto con lo stato attuale del record. Ricarichi e riprovi.",
+    "precondition_failed": "Qualcun altro ha modificato questo mentre Lei lo stava modificando. Verifichi la sua versione, poi salvi di nuovo.",
+    "precondition_required": "Ricarichi il record prima di modificarlo.",
+    "validation": "Alcuni campi richiedono attenzione.",
+    "too_large": "Questo file è troppo grande.",
+    "rate_limited": "Troppe richieste. Attenda un momento e riprovi.",
+    "unavailable": "Un servizio collegato non risponde. Riprovi tra un minuto.",
+    "server": "EximFlow ha riscontrato un problema dal suo lato. Riprovi tra un minuto.",
+    "unknown": "Si è verificato un problema. Riprovi.",
+    "reference": "Riferimento {traceId}",
+    "conflictVersion": "La versione {version} è la più recente."
+  },
+  "time": {
+    "now": "adesso",
+    "overdue": "In ritardo",
+    "missed": "Mancato di {duration}",
+    "inDuration": "tra {duration}",
+    "agoDuration": "{duration} fa"
+  },
+  "count": {
+    "items": "{count, plural, =0 {Nessun elemento} one {# elemento} other {# elementi}}",
+    "selected": "{count, plural, one {# selezionato} other {# selezionati}}"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Chiaro",
+    "dark": "Scuro"
+  },
+  "density": {
+    "label": "Densità righe",
+    "comfortable": "Confortevole",
+    "compact": "Compatta"
+  },
+  "language": {
+    "label": "Lingua"
+  },
+  "permission": {
+    "hidden": "Nascosto per il Suo ruolo",
+    "noAccess": "Non ha accesso a questo",
+    "askAdmin": "Chieda a un amministratore dello spazio di lavoro di cambiare il Suo ruolo."
+  },
+  "stream": {
+    "connected": "Aggiornamenti in diretta attivi",
+    "connecting": "Connessione…",
+    "reconnecting": "Riconnessione…",
+    "offline": "Aggiornamenti in diretta in pausa",
+    "attention": {
+      "approval": "Nuova approvazione in attesa: {title}",
+      "approvalGeneric": "Nuova approvazione in attesa",
+      "reset": "Aggiornamenti in diretta allineati. La pagina è stata aggiornata."
+    },
+    "view": "Visualizza"
+  },
+  "format": {
+    "confident": "sicurezza {percent}%",
+    "baseEquivalent": "{amount} a {rate} del {date}",
+    "overdue": "in ritardo di {duration}",
+    "duration": {
+      "dh": "{d} g {h} h",
+      "d": "{d} g",
+      "hm": "{h} h {m} min",
+      "m": "{m} min"
+    },
+    "greeting": {
+      "morning": "Buongiorno",
+      "afternoon": "Buon pomeriggio",
+      "evening": "Buonasera"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "{time} ora locale",
+    "fiscalYear": "Es. {year}",
+    "fiscalYearSpan": "Es. {start}–{end}"
+  }
+}

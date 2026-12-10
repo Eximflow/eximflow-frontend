@@ -1,0 +1,207 @@
+{
+  "title": "Operazioni",
+  "greeting": "{greeting}, {name}",
+  "actions": {
+    "import": "Importa da Excel",
+    "newShipment": "Nuova spedizione",
+    "newShipmentKw": "crea spedizione prenotazione esportazione importazione"
+  },
+  "shortcuts": {
+    "refresh": "Aggiorna la home delle operazioni",
+    "next": "Elemento successivo",
+    "prev": "Elemento precedente"
+  },
+  "errors": {
+    "summary": "Impossibile caricare il riepilogo delle operazioni"
+  },
+  "decisions": {
+    "cta": "{count, plural, one {# decisione attende la Sua} other {# decisioni attendono la Sua}}",
+    "line": "{count, plural, one {# decisione attende la Sua.} other {# decisioni attendono la Sua.}}",
+    "none": "Nulla è in attesa della Sua decisione.",
+    "review": "Verifica",
+    "oldest": "più vecchia"
+  },
+  "overnight": {
+    "done": "{count, plural, one {# attività completata durante la notte.} other {# attività completate durante la notte.}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "Prossimo termine ultimo",
+    "left": "{label}: mancano {time}",
+    "calendar": "Tutte le scadenze",
+    "none": "Nessun termine in arrivo",
+    "noneBody": "I termini delle Sue prenotazioni compaiono qui con un conto alla rovescia in tempo reale."
+  },
+  "documents": {
+    "title": "Documenti pronti per la spedizione",
+    "all": "Documenti",
+    "ringLabel": "{pct} percento dei documenti pronti",
+    "mismatches": "discrepanze bloccanti",
+    "awaited": "in attesa da altri",
+    "inReview": "in verifica",
+    "ready": "verificati e pronti",
+    "reviewMismatches": "{count, plural, one {Verifichi la discrepanza} other {Verifichi # discrepanze}}"
+  },
+  "money": {
+    "title": "Movimenti di denaro",
+    "all": "Pagamenti",
+    "unavailable": "I crediti non sono disponibili al momento.",
+    "outstanding": "Crediti in sospeso",
+    "nothingOutstanding": "Nulla in sospeso.",
+    "hidden": "Nascosto per il Suo ruolo",
+    "invoices": "{count, plural, one {# fattura} other {# fatture}}",
+    "overdue": "{count, plural, =0 {Nessuna fattura scaduta} one {# fattura scaduta} other {# fatture scadute}}",
+    "reminders": "{count, plural, =0 {Nessun sollecito in attesa} one {# sollecito in attesa} other {# solleciti in attesa}}",
+    "remindersHint": "Bozza in attesa di approvazione",
+    "realisation": "{count, plural, one {# esportazione in attesa di realizzazione del ricavo} other {# esportazioni in attesa di realizzazione del ricavo}}"
+  },
+  "atRisk": {
+    "title": "A rischio",
+    "all": "Tutte le spedizioni",
+    "none": "Nulla a rischio",
+    "noneBody": "Qui compaiono le spedizioni che potrebbero mancare un termine, un documento o un pagamento.",
+    "noReason": "Richiede una verifica",
+    "etd": "ETD {date}",
+    "noEtd": "Nessun ETD"
+  },
+  "tasks": {
+    "title": "Le mie attività in scadenza",
+    "all": "Tutte le attività",
+    "completed": "Completata “{title}”",
+    "failed": "Impossibile aggiornare l'attività. Riprovi.",
+    "none": "Nulla in scadenza oggi o domani",
+    "noneBody": "Le attività assegnate a Lei con una scadenza compaiono qui.",
+    "more": "{count, plural, one {# altra in scadenza a breve} other {# altre in scadenza a breve}}",
+    "new": "Nuova attività",
+    "group": {
+      "overdue": "In ritardo",
+      "today": "Oggi",
+      "tomorrow": "Domani"
+    }
+  },
+  "phases": {
+    "title": "Spedizioni per fase",
+    "all": "{count, plural, one {# spedizione} other {# spedizioni}}"
+  },
+  "ai": {
+    "title": "IA al lavoro",
+    "all": "Attività IA",
+    "none": "Nessun lavoro IA da ieri.",
+    "byAutomation": "Lavoro per automazione"
+  },
+  "activity": {
+    "title": "Attività recente",
+    "all": "Tutta l'attività",
+    "none": "Oggi non è ancora successo nulla.",
+    "someone": "Qualcuno",
+    "ai": "IA",
+    "system": "EximFlow",
+    "viewRun": "Visualizza esecuzione IA",
+    "subject": {
+      "shipment": "Spedizione",
+      "sales_order": "Ordine di vendita",
+      "purchase_order": "Ordine di acquisto",
+      "quotation": "Offerta",
+      "invoice": "Fattura",
+      "party": "Soggetto",
+      "document": "Documento",
+      "message_thread": "Conversazione",
+      "task": "Attività",
+      "letter_of_credit": "Lettera di credito",
+      "payment": "Pagamento",
+      "approval": "Approvazione",
+      "other": "Record"
+    }
+  },
+  "firstRun": {
+    "title": "La home delle operazioni si riempie man mano che lavora",
+    "body": "Aggiunga una spedizione oppure importi le spedizioni aperte da Excel. Termini, documenti, denaro e attività compaiono qui ogni mattina.",
+    "hint": "Nulla viene inviato da nessuna parte finché non lo approva."
+  },
+  "days": {
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "tomorrow": "Domani"
+  },
+  "activityPage": {
+    "title": "Attività",
+    "noun": "eventi",
+    "meta": "Tutto ciò che hanno fatto persone, IA ed EximFlow, dal più recente.",
+    "search": "Cerca nell'attività",
+    "empty": "Nulla è successo in questo intervallo",
+    "emptyBody": "Le modifiche a spedizioni, ordini, documenti, denaro e attività compaiono qui man mano che avvengono.",
+    "loadMore": "Carica attività precedenti",
+    "filteredNote": "I filtri si applicano all'attività caricata finora. Carichi l'attività precedente per guardare più indietro.",
+    "fields": {
+      "person": "Persona",
+      "record": "Tipo di record",
+      "when": "Data"
+    },
+    "quick": {
+      "ai": "IA",
+      "people": "Persone",
+      "shipments": "Spedizioni",
+      "week": "Ultimi 7 giorni"
+    }
+  },
+  "notifications": {
+    "title": "Notifiche",
+    "unreadMeta": "{count, plural, one {# da leggere} other {# da leggere}}",
+    "caughtUp": "Non c'è nulla di nuovo",
+    "preferences": "Impostazioni notifiche",
+    "markAll": "Segna tutte come lette",
+    "allRead": "Tutte le notifiche segnate come lette",
+    "failed": "Impossibile aggiornare le notifiche. Riprovi.",
+    "tabsLabel": "Mostra notifiche",
+    "tabs": {
+      "all": "Tutte",
+      "unread": "Da leggere"
+    },
+    "empty": "Nessuna notifica ancora",
+    "emptyUnread": "Non c'è nulla di nuovo",
+    "emptyBody": "Qui compaiono le assegnazioni, le menzioni, le approvazioni e le scadenze che La riguardano.",
+    "unread": "Da leggere",
+    "open": "Apri",
+    "markRead": "Segna “{title}” come letta",
+    "loadMore": "Carica notifiche precedenti"
+  },
+  "calendar": {
+    "title": "Scadenze",
+    "meta": "Termini, partenze delle navi, date delle lettere di credito, pagamenti e scadenze in un unico calendario.",
+    "viewLabel": "Vista calendario",
+    "month": "Mese",
+    "agenda": "Agenda",
+    "prev": "Mese precedente",
+    "next": "Mese successivo",
+    "today": "Oggi",
+    "count": "{count, plural, =0 {Nessuna scadenza} one {# scadenza} other {# scadenze}}",
+    "kindsLabel": "Mostra tipi di scadenza",
+    "clearKinds": "Mostra tutti i tipi",
+    "more": "+{count} altre",
+    "dayPanel": "Scadenze del giorno selezionato",
+    "closeDay": "Chiudi",
+    "allDay": "Tutto il giorno",
+    "zones": "{place} · {viewer} ora locale",
+    "nextWeek": "Prossimi 7 giorni",
+    "nothingNextWeek": "Nessuna scadenza nei prossimi 7 giorni.",
+    "empty": "Nessuna scadenza questo mese",
+    "emptyBody": "Cambi il mese o mostri altri tipi di scadenza.",
+    "kinds": {
+      "cutoff": "Termini",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "Presentazione LC",
+      "lc_expiry": "Scadenza LC",
+      "payment_due": "Pagamenti in scadenza",
+      "realisation_due": "Realizzazione in scadenza",
+      "licence_expiry": "Scadenza licenza",
+      "certificate_expiry": "Scadenza certificato",
+      "task_due": "Attività"
+    }
+  },
+  "attention": {
+    "held": "Un messaggio sospetto è stato trattenuto per la Sua verifica",
+    "reminder": "Promemoria: {title}",
+    "promiseLate": "Un impegno in una conversazione è in ritardo; un sollecito è in bozza"
+  }
+}
