@@ -913,5 +913,42 @@
       "package_range_invalid": "The package range isn't valid. Use numbers from the packing list, like 1-20 or 1-20,25."
     },
     "noDraftRole": "Your role can't draft documents, so labels can only be previewed."
+  },
+  "loadPlan": {
+    "title": "Load plan",
+    "loading": "Loading the load plan",
+    "loadFailed": "The load plan didn't load.",
+    "noAccess": "You don't have access to the load plan.",
+    "emptyTitle": "Nothing to plan yet",
+    "emptyBody": "Add containers and packages to see how the load fits.",
+    "print": "Print load plan",
+    "printSaveFirst": "Save a packing list first",
+    "printed": "Load plan drafted ({number})",
+    "printFailed": "The load plan couldn't be drafted.",
+    "packages": "{count, plural, one {# package} other {# packages}}",
+    "numberNeeded": "No container number",
+    "typeUnknown": "Type not set",
+    "payload": "Payload",
+    "volume": "Volume",
+    "of": "{used} of {capacity} ({pct} %)",
+    "capacityUnknown": "Capacity unknown",
+    "typicalHint": "Typical capacity for this container type - check with the carrier",
+    "lines": "Lines in this container",
+    "noLines": "Nothing packed in this container.",
+    "linePackages": "{count, plural, one {# package} other {# packages}}",
+    "dgClass": "Class {imdg}",
+    "warnings": "Warnings",
+    "shipmentWarnings": "Shipment warnings",
+    "generatedAt": "Worked out {time}",
+    "warning": {
+      "over_payload": "Over the payload",
+      "near_payload": "Above 95 % of payload",
+      "over_volume": "More than fits by volume",
+      "missing_dimensions": "Some packages have no dimensions",
+      "missing_weight": "Some packages have no weight",
+      "dg_mixed_classes": "Different dangerous-goods classes in one container - check segregation",
+      "unassigned_packages": "{count, plural, one {# package not in a container} other {# packages not in a container}}"
+    },
+    "volumeUnknown": "Volume unknown"
   }
 }

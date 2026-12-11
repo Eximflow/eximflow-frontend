@@ -1,0 +1,30 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "pnpm start -p 3100",
+      "startServerReadyPattern": "Ready|ready|started server|Local:",
+      "startServerReadyTimeout": 60000,
+      "url": [
+        "http://localhost:3100/",
+        "http://localhost:3100/shipments",
+        "http://localhost:3100/sales/quotations",
+        "http://localhost:3100/approvals",
+        "http://localhost:3100/letters-of-credit"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "preset": "desktop",
+        "throttlingMethod": "simulate",
+        "onlyCategories": ["performance"],
+        "chromeFlags": "--no-sandbox --headless=new"
+      }
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2500, "aggregationMethod": "median-run" }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1, "aggregationMethod": "median-run" }],
+        "total-blocking-time": ["error", { "maxNumericValue": 300, "aggregationMethod": "median-run" }]
+      }
+    }
+  }
+}

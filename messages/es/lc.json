@@ -865,5 +865,170 @@
       "presentation_not_payable": "Solo los documentos aceptados pueden marcarse como pagaderos.",
       "due_date_required": "Elija la fecha de vencimiento del pago."
     }
+  },
+  "guarantees": {
+    "register": {
+      "title": "Garantías",
+      "nounPlural": "garantías",
+      "new": "Nueva garantía",
+      "open": "Abrir",
+      "search": "Buscar garantías",
+      "expiring": "Vencen en 30 días",
+      "emptyFiltered": "Ninguna garantía coincide con estos filtros.",
+      "empty": {
+        "title": "Aún no hay garantías",
+        "body": "Registre una garantía bancaria o una carta de crédito stand-by, dada o recibida, para ver aquí las cuentas atrás de vencimiento y de plazo de reclamación."
+      }
+    },
+    "columns": {
+      "ref": "Referencia",
+      "direction": "Sentido",
+      "instrument": "Instrumento",
+      "purpose": "Finalidad",
+      "counterparty": "Contraparte",
+      "amount": "Importe actual",
+      "expiry": "Vencimiento",
+      "status": "Estado"
+    },
+    "direction": {
+      "issued": "Dada",
+      "received": "Recibida"
+    },
+    "instrument": {
+      "guarantee": "Garantía",
+      "standby_lc": "Carta de crédito stand-by"
+    },
+    "purpose": {
+      "advance_payment": "Anticipo",
+      "performance": "Cumplimiento",
+      "bid": "Licitación",
+      "customs": "Aduana",
+      "payment": "Pago",
+      "warranty": "Garantía de calidad",
+      "other": "Otra"
+    },
+    "rules": {
+      "urdg_758": "URDG 758",
+      "isp98": "ISP98",
+      "ucp600": "UCP 600",
+      "local_law": "Ley local",
+      "none": "No indicadas"
+    },
+    "status": {
+      "draft": "Borrador",
+      "active": "Activa",
+      "reduced": "Reducida",
+      "claimed": "Reclamada",
+      "released": "Liberada",
+      "expired": "Vencida",
+      "cancelled": "Cancelada"
+    },
+    "linkKind": {
+      "sales_order_id": "Pedido de venta",
+      "purchase_order_id": "Pedido de compra",
+      "lc_id": "Carta de crédito",
+      "customs_declaration_id": "Declaración de aduana"
+    },
+    "linkType": {
+      "sales_order": "Pedido de venta",
+      "purchase_order": "Pedido de compra",
+      "lc": "Carta de crédito",
+      "customs_declaration": "Declaración de aduana"
+    },
+    "create": {
+      "title": "Nueva garantía",
+      "description": "Registre una garantía bancaria o una carta de crédito stand-by. Empieza como borrador; actívela cuando el banco la haya emitido.",
+      "direction": "Sentido",
+      "directionHint": {
+        "issued": "Nuestro banco la emitió por nosotros a favor de un beneficiario.",
+        "received": "El banco de una contraparte la emitió a nuestro favor."
+      },
+      "rules": "Reglas aplicables",
+      "issueDate": "Fecha de emisión",
+      "expiryDate": "Fecha de vencimiento",
+      "claimEnd": "Fin del plazo de reclamación",
+      "claimEndHint": "El último día en que se puede reclamar.",
+      "weApplicant": "Ordenante (nosotros)",
+      "theirBeneficiary": "Beneficiario",
+      "theirApplicant": "Ordenante",
+      "weBeneficiary": "Beneficiario (nosotros)",
+      "bank": "Banco emisor",
+      "ourRef": "Nuestra referencia",
+      "bankRef": "Referencia del banco",
+      "linkKind": "Garantiza",
+      "linkNone": "Sin vínculo",
+      "linkHint": "Como máximo un registro. Elija uno que exista.",
+      "link": "Registro vinculado",
+      "notes": "Notas",
+      "draftHint": "Activarla es un paso aparte en la garantía, una vez que el banco la haya emitido.",
+      "save": "Guardar como borrador",
+      "created": "Garantía {ref} registrada",
+      "createdNoRef": "Garantía registrada",
+      "amount": "Importe"
+    },
+    "issues": {
+      "required": "Obligatorio",
+      "positive": "Introduzca un importe mayor que cero.",
+      "expiry_before_issue": "La fecha de vencimiento no puede ser anterior a la de emisión.",
+      "claim_period_before_issue": "El plazo de reclamación no puede terminar antes de la fecha de emisión.",
+      "linked_record_invalid": "Elija un registro para vincular, o ninguno.",
+      "reasonRequired": "Indique el motivo."
+    },
+    "record": {
+      "noun": "garantía",
+      "notStated": "No indicado",
+      "current": "Importe actual",
+      "original": "Importe original",
+      "terms": "Condiciones",
+      "applicant": "Ordenante",
+      "beneficiary": "Beneficiario",
+      "linked": "Registro vinculado",
+      "linkedNone": "No hay nada vinculado a esta garantía.",
+      "secures": "Garantiza",
+      "events": "Eventos",
+      "eventsNone": "Aún no hay reducciones, reclamaciones, prórrogas ni liberación.",
+      "addEvent": "Añadir evento",
+      "tabs": {
+        "overview": "Resumen",
+        "files": "Archivos"
+      },
+      "activeLocked": "Una vez activa, el importe, la moneda y la fecha de emisión quedan fijos. Registre una reducción o una prórroga.",
+      "notSaved": "No se guardó.",
+      "changed": "Esta garantía cambió. La actualizamos; revísela e inténtelo de nuevo.",
+      "expiresSoon": "{days, plural, =0 {Vence hoy} one {Vence en # día} other {Vence en # días}}",
+      "pastExpiry": "Esta garantía ha superado su fecha de vencimiento."
+    },
+    "event": {
+      "kind": "Evento",
+      "date": "Fecha",
+      "newExpiry": "Nueva fecha de vencimiento",
+      "newAmount": "Nuevo importe",
+      "claimed": "Importe reclamado",
+      "result": "Resultado",
+      "chooseResult": "Elija un resultado",
+      "note": "Nota",
+      "save": "Registrar evento",
+      "saved": "{kind} registrada",
+      "kinds": {
+        "reduction": "Reducción",
+        "claim": "Reclamación",
+        "extension": "Prórroga",
+        "release": "Liberación"
+      },
+      "results": {
+        "paid": "Pagada",
+        "refused": "Rechazada",
+        "pending": "Pendiente"
+      }
+    },
+    "moves": {
+      "active": "Activar",
+      "released": "Liberar",
+      "cancelled": "Cancelar garantía",
+      "activeNote": "Al activarla, la garantía pasa a estar en vigor. Empiezan los avisos de vencimiento.",
+      "reason": "Motivo",
+      "note": "Nota",
+      "moved": "La garantía ahora está {status}"
+    }
   }
 }
