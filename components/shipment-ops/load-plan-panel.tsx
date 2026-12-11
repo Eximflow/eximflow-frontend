@@ -12,7 +12,7 @@ import type { ContainerLoad, LoadPlan, LoadWarningCode } from "@/lib/api/load-pl
 import { formatContainerNumber } from "@/lib/api/containers/iso6346";
 import { formatDateTime, formatNumber } from "@/lib/format";
 import { usePermission } from "@/lib/permissions";
-import { StatusText } from "@/components/patterns";
+import { toneDot, toneInk } from "@/lib/tone";
 import { Button, EmptyState, Skeleton, useToast } from "@/components/ui";
 import { IconRefresh } from "@/components/ui/icons";
 import { OpsCard, errorCode, qty, useOpsErrorText, useOpsT } from "./shared";
@@ -41,9 +41,11 @@ function WarningList({ codes, unassigned, label }: { codes: LoadWarningCode[]; u
     <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={label}>
       {codes.map((c) => (
         <li key={c} data-code={c} data-tone={warningTone(c)}>
-          <StatusText tone={warningTone(c)} className="whitespace-normal">
-            {t(`loadPlan.warning.${c}`, { count: unassigned })}
-          </StatusText>
+          {/* Not StatusText: it never wraps (nowrap), and these sentences are long enough to widen the whole page on a phone. */}
+          <span className={cn("flex items-start gap-1.5 text-[12.5px] font-medium", toneInk[warningTone(c)])}>
+            <span aria-hidden="true" className={cn("mt-[6px] size-[7px] shrink-0 rounded-full", toneDot[warningTone(c)])} />
+            <span className="min-w-0">{t(`loadPlan.warning.${c}`, { count: unassigned })}</span>
+          </span>
         </li>
       ))}
     </ul>

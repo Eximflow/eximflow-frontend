@@ -200,6 +200,12 @@ test.describe("SHP-03e Containers and packing", () => {
       const panel = page.getByTestId("load-plan-panel");
       await expect(panel.getByTestId("load-plan-container").first()).toBeVisible();
       await expect(panel.getByRole("button", { name: "Print load plan" })).toBeVisible();
+      // noHorizontalScroll is blind on a phone (an overflowing page widens innerWidth too), so measure the panel itself.
+      const spill = await panel.evaluate((el) => {
+        const right = el.getBoundingClientRect().right;
+        return Math.max(...[...el.querySelectorAll("*")].map((n) => n.getBoundingClientRect().right)) - right;
+      });
+      expect(spill).toBeLessThanOrEqual(1);
       await noHorizontalScroll(page);
     });
   });
