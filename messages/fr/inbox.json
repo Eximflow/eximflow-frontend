@@ -131,6 +131,7 @@
     "more": "Autres actions sur la conversation"
   },
   "thread": {
+    "outOfDateWhenSent": "Obsolète à l'envoi",
     "back": "Retour à la boîte de réception",
     "notFound": "Cette conversation n’existe pas ou a été supprimée.",
     "loadFailed": "Impossible de charger cette conversation. Réessayez.",
@@ -291,6 +292,7 @@
     "done": "Message repris. Rien n’a été envoyé."
   },
   "composer": {
+    "outOfDate": "{name} est obsolète. Réémettez-le d'abord, ou envoyez-le tel quel.",
     "title": "Nouveau message",
     "replyTitle": "Répondre",
     "channel": "Canal",

@@ -131,6 +131,7 @@
     "more": "Altre azioni sulla conversazione"
   },
   "thread": {
+    "outOfDateWhenSent": "Non aggiornato all'invio",
     "back": "Torna alla posta in arrivo",
     "notFound": "Questa conversazione non esiste o è stata rimossa.",
     "loadFailed": "Impossibile caricare questa conversazione. Riprovi.",
@@ -291,6 +292,7 @@
     "done": "Messaggio ritirato. Non è stato inviato nulla."
   },
   "composer": {
+    "outOfDate": "{name} non è aggiornato. Lo riemetta prima, oppure lo invii così com'è.",
     "title": "Nuovo messaggio",
     "replyTitle": "Rispondi",
     "channel": "Canale",

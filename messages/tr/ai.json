@@ -315,6 +315,7 @@
     "on": "Planlar ve önerir; izin vermediğiniz sürece dışa giden her şey onay bekler."
   },
   "approvals": {
+    "outOfDate": "Güncel değil",
     "title": "Sizi bekliyor",
     "empty": "Sizi bekleyen bir şey yok.",
     "emptyHint": "YZ’den gelen yeni öneriler geldikçe burada görünür.",

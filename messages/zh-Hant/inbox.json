@@ -131,6 +131,7 @@
     "more": "更多對話操作"
   },
   "thread": {
+    "outOfDateWhenSent": "傳送時已過時",
     "back": "返回收件箱",
     "notFound": "此對話不存在，或已被移除。",
     "loadFailed": "無法載入此對話。請再試一次。",
@@ -291,6 +292,7 @@
     "done": "已收回訊息。未有發送任何內容。"
   },
   "composer": {
+    "outOfDate": "{name} 已過時。請先重新簽發，或照原樣傳送。",
     "title": "新訊息",
     "replyTitle": "回覆",
     "channel": "渠道",

@@ -315,6 +315,7 @@
     "on": "Plant und schlägt vor; alles, was nach außen geht, wartet auf Freigabe, sofern Sie es nicht erlaubt haben."
   },
   "approvals": {
+    "outOfDate": "Veraltet",
     "title": "Wartet auf Sie",
     "empty": "Nichts wartet auf Sie.",
     "emptyHint": "Neue Vorschläge der KI erscheinen hier, sobald sie eingehen.",

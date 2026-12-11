@@ -315,6 +315,7 @@
     "on": "Lập kế hoạch và đề xuất; việc gửi ra ngoài chờ phê duyệt trừ khi bạn đã cho phép."
   },
   "approvals": {
+    "outOfDate": "Đã lỗi thời",
     "title": "Đang chờ bạn",
     "empty": "Không có gì đang chờ bạn.",
     "emptyHint": "Đề xuất mới từ AI sẽ hiện ở đây khi có.",

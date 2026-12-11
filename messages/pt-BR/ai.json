@@ -315,6 +315,7 @@
     "on": "Planeja e propõe; qualquer coisa que saia aguarda aprovação, a menos que você tenha permitido."
   },
   "approvals": {
+    "outOfDate": "Desatualizado",
     "title": "Aguardando você",
     "empty": "Nada aguarda você.",
     "emptyHint": "Novas sugestões da IA aparecem aqui conforme chegam.",

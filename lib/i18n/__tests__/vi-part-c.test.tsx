@@ -422,6 +422,7 @@ const SHARED_PER_KEY = new Map<string, { terms: [string, string][]; reason: stri
   ["documents.required.waivePlaceholder", { terms: [["Email", "Email"]], reason: "shared trade word, same spelling in Vietnamese (English: Email)" }],
   ["documents.designer.blocks.packing.hint", { terms: [["Container", "Container"]], reason: "shared trade word, same spelling in Vietnamese (English: Container)" }],
   ["documents.designer.items.containers", { terms: [["Container", "Container"]], reason: "shared trade word, same spelling in Vietnamese (English: Container)" }],
+  ["documents.outOfDate.fields.containers", { terms: [["Container", "Container"]], reason: "shared trade word, same spelling in Vietnamese (English: Container)" }],
   ["reports.reports.freight.description", { terms: [["Container", "Container"]], reason: "shared trade word, same spelling in Vietnamese (English: Container)" }],
   ["reports.columns.shipment-register.containers", { terms: [["Container", "Container"]], reason: "shared trade word, same spelling in Vietnamese (English: Container)" }],
   ["reports.status.sea_fcl", { terms: [["Container", "Container"]], reason: "shared trade word, same spelling in Vietnamese (English: Container)" }],

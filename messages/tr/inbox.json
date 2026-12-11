@@ -131,6 +131,7 @@
     "more": "Diğer yazışma işlemleri"
   },
   "thread": {
+    "outOfDateWhenSent": "Gönderildiğinde güncel değildi",
     "back": "Gelen kutusuna dön",
     "notFound": "Bu yazışma mevcut değil ya da kaldırıldı.",
     "loadFailed": "Bu yazışma yüklenemedi. Yeniden deneyin.",
@@ -291,6 +292,7 @@
     "done": "Mesaj geri alındı. Hiçbir şey gönderilmedi."
   },
   "composer": {
+    "outOfDate": "{name} güncel değil. Önce yeniden düzenleyin ya da olduğu gibi gönderin.",
     "title": "Yeni mesaj",
     "replyTitle": "Yanıtla",
     "channel": "Kanal",

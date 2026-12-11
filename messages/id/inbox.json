@@ -131,6 +131,7 @@
     "more": "Tindakan percakapan lainnya"
   },
   "thread": {
+    "outOfDateWhenSent": "Tidak mutakhir saat dikirim",
     "back": "Kembali ke kotak masuk",
     "notFound": "Percakapan ini tidak ada atau sudah dihapus.",
     "loadFailed": "Percakapan ini tidak dapat dimuat. Coba lagi.",
@@ -291,6 +292,7 @@
     "done": "Pesan ditarik kembali. Tidak ada yang dikirim."
   },
   "composer": {
+    "outOfDate": "{name} tidak mutakhir. Terbitkan ulang dulu, atau kirim apa adanya.",
     "title": "Pesan baru",
     "replyTitle": "Balas",
     "channel": "Saluran",

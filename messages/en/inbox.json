@@ -131,6 +131,7 @@
     "more": "More conversation actions"
   },
   "thread": {
+    "outOfDateWhenSent": "Out of date when sent",
     "back": "Back to the inbox",
     "notFound": "This conversation doesn't exist or was removed.",
     "loadFailed": "Couldn't load this conversation. Try again.",
@@ -291,6 +292,7 @@
     "done": "Message taken back. Nothing was sent."
   },
   "composer": {
+    "outOfDate": "{name} is out of date. Reissue it first, or send as is.",
     "title": "New message",
     "replyTitle": "Reply",
     "channel": "Channel",

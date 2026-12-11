@@ -131,6 +131,7 @@
     "more": "Weitere Unterhaltungsaktionen"
   },
   "thread": {
+    "outOfDateWhenSent": "Beim Versand veraltet",
     "back": "Zurück zum Posteingang",
     "notFound": "Diese Unterhaltung existiert nicht oder wurde entfernt.",
     "loadFailed": "Diese Unterhaltung konnte nicht geladen werden. Versuchen Sie es erneut.",
@@ -291,6 +292,7 @@
     "done": "Nachricht zurückgenommen. Nichts wurde gesendet."
   },
   "composer": {
+    "outOfDate": "{name} ist veraltet. Stellen Sie es zuerst neu aus oder senden Sie es unverändert.",
     "title": "Neue Nachricht",
     "replyTitle": "Antworten",
     "channel": "Kanal",

@@ -131,6 +131,7 @@
     "more": "Más acciones de la conversación"
   },
   "thread": {
+    "outOfDateWhenSent": "Desactualizado al enviarse",
     "back": "Volver a la bandeja",
     "notFound": "Esta conversación no existe o se eliminó.",
     "loadFailed": "No se pudo cargar esta conversación. Inténtalo de nuevo.",
@@ -291,6 +292,7 @@
     "done": "Mensaje recuperado. No se envió nada."
   },
   "composer": {
+    "outOfDate": "{name} está desactualizado. Reemítelo primero o envíalo tal cual.",
     "title": "Nuevo mensaje",
     "replyTitle": "Responder",
     "channel": "Canal",

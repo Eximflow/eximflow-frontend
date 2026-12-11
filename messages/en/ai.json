@@ -315,6 +315,7 @@
     "on": "Plans and proposes; anything outward waits for approval unless you allowed it."
   },
   "approvals": {
+    "outOfDate": "Out of date",
     "title": "Waiting for you",
     "empty": "Nothing is waiting for you.",
     "emptyHint": "New suggestions from AI appear here as they come in.",

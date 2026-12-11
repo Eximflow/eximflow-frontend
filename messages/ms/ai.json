@@ -315,6 +315,7 @@
     "on": "Merancang dan mencadangkan; apa-apa yang keluar menunggu kelulusan melainkan anda membenarkannya."
   },
   "approvals": {
+    "outOfDate": "Tidak terkini",
     "title": "Menunggu anda",
     "empty": "Tiada apa-apa yang menunggu anda.",
     "emptyHint": "Cadangan baharu daripada AI muncul di sini apabila ia masuk.",

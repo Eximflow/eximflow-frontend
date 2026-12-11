@@ -131,6 +131,7 @@
     "more": "Lagi tindakan perbualan"
   },
   "thread": {
+    "outOfDateWhenSent": "Tidak terkini semasa dihantar",
     "back": "Kembali ke peti masuk",
     "notFound": "Perbualan ini tidak wujud atau telah dibuang.",
     "loadFailed": "Perbualan ini tidak dapat dimuatkan. Cuba lagi.",
@@ -291,6 +292,7 @@
     "done": "Mesej ditarik balik. Tiada apa dihantar."
   },
   "composer": {
+    "outOfDate": "{name} tidak terkini. Keluarkan semula dahulu, atau hantar seadanya.",
     "title": "Mesej baharu",
     "replyTitle": "Balas",
     "channel": "Saluran",

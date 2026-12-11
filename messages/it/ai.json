@@ -315,6 +315,7 @@
     "on": "Pianifica e propone; ogni invio verso l'esterno attende approvazione, salvo che Lei l'abbia consentito."
   },
   "approvals": {
+    "outOfDate": "Non aggiornato",
     "title": "Da decidere",
     "empty": "Nulla attende Lei.",
     "emptyHint": "Le nuove proposte dell'IA compaiono qui man mano che arrivano.",

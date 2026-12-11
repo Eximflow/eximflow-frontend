@@ -315,6 +315,7 @@
     "on": "Merencanakan dan mengusulkan; apa pun yang keluar menunggu persetujuan kecuali Anda mengizinkannya."
   },
   "approvals": {
+    "outOfDate": "Tidak mutakhir",
     "title": "Menunggu Anda",
     "empty": "Tidak ada yang menunggu Anda.",
     "emptyHint": "Saran baru dari AI muncul di sini saat masuk.",

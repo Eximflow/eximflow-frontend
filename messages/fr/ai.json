@@ -315,6 +315,7 @@
     "on": "Planifie et propose ; tout ce qui sort attend une validation, sauf si vous l’avez autorisé."
   },
   "approvals": {
+    "outOfDate": "Obsolète",
     "title": "En attente de vous",
     "empty": "Rien ne vous attend.",
     "emptyHint": "Les nouvelles suggestions de l’IA apparaissent ici à mesure qu’elles arrivent.",
