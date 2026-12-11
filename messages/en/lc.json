@@ -865,5 +865,170 @@
       "presentation_not_payable": "Only accepted documents can be set payable.",
       "due_date_required": "Choose the date the payment is due."
     }
+  },
+  "guarantees": {
+    "register": {
+      "title": "Guarantees",
+      "nounPlural": "guarantees",
+      "new": "New guarantee",
+      "open": "Open",
+      "search": "Search guarantees",
+      "expiring": "Expiring within 30 days",
+      "emptyFiltered": "No guarantees match these filters.",
+      "empty": {
+        "title": "No guarantees yet",
+        "body": "Record a bank guarantee or standby LC, given or received, to see expiry and claim-period countdowns here."
+      }
+    },
+    "columns": {
+      "ref": "Reference",
+      "direction": "Direction",
+      "instrument": "Instrument",
+      "purpose": "Purpose",
+      "counterparty": "Counterparty",
+      "amount": "Current amount",
+      "expiry": "Expiry",
+      "status": "Status"
+    },
+    "direction": {
+      "issued": "Given",
+      "received": "Received"
+    },
+    "instrument": {
+      "guarantee": "Guarantee",
+      "standby_lc": "Standby LC"
+    },
+    "purpose": {
+      "advance_payment": "Advance payment",
+      "performance": "Performance",
+      "bid": "Bid",
+      "customs": "Customs",
+      "payment": "Payment",
+      "warranty": "Warranty",
+      "other": "Other"
+    },
+    "rules": {
+      "urdg_758": "URDG 758",
+      "isp98": "ISP98",
+      "ucp600": "UCP 600",
+      "local_law": "Local law",
+      "none": "None stated"
+    },
+    "status": {
+      "draft": "Draft",
+      "active": "Active",
+      "reduced": "Reduced",
+      "claimed": "Claimed",
+      "released": "Released",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    },
+    "linkKind": {
+      "sales_order_id": "Sales order",
+      "purchase_order_id": "Purchase order",
+      "lc_id": "Letter of credit",
+      "customs_declaration_id": "Customs declaration"
+    },
+    "linkType": {
+      "sales_order": "Sales order",
+      "purchase_order": "Purchase order",
+      "lc": "Letter of credit",
+      "customs_declaration": "Customs declaration"
+    },
+    "create": {
+      "title": "New guarantee",
+      "description": "Record a bank guarantee or standby LC. It starts as a draft; activate it once the bank has issued it.",
+      "direction": "Direction",
+      "directionHint": {
+        "issued": "Our bank issued it for us, to a beneficiary.",
+        "received": "A counterparty's bank issued it to us."
+      },
+      "rules": "Governing rules",
+      "issueDate": "Issue date",
+      "expiryDate": "Expiry date",
+      "claimEnd": "Claim period ends",
+      "claimEndHint": "The last day a claim can be made.",
+      "weApplicant": "Applicant (us)",
+      "theirBeneficiary": "Beneficiary",
+      "theirApplicant": "Applicant",
+      "weBeneficiary": "Beneficiary (us)",
+      "bank": "Issuing bank",
+      "ourRef": "Our reference",
+      "bankRef": "Bank reference",
+      "linkKind": "Secures",
+      "linkNone": "Nothing linked",
+      "linkHint": "At most one record. Pick one that exists.",
+      "link": "Linked record",
+      "notes": "Notes",
+      "draftHint": "Activating it is a separate step on the guarantee, once the bank has issued it.",
+      "save": "Save as draft",
+      "created": "Guarantee {ref} recorded",
+      "createdNoRef": "Guarantee recorded",
+      "amount": "Amount"
+    },
+    "issues": {
+      "required": "Required",
+      "positive": "Enter an amount above zero.",
+      "expiry_before_issue": "The expiry date can't be before the issue date.",
+      "claim_period_before_issue": "The claim period can't end before the issue date.",
+      "linked_record_invalid": "Pick a record to link, or choose nothing.",
+      "reasonRequired": "Say why."
+    },
+    "record": {
+      "noun": "guarantee",
+      "notStated": "Not stated",
+      "current": "Current amount",
+      "original": "Original amount",
+      "terms": "Terms",
+      "applicant": "Applicant",
+      "beneficiary": "Beneficiary",
+      "linked": "Linked record",
+      "linkedNone": "Nothing is linked to this guarantee.",
+      "secures": "Secures",
+      "events": "Events",
+      "eventsNone": "No reductions, claims, extensions or release yet.",
+      "addEvent": "Add event",
+      "tabs": {
+        "overview": "Overview",
+        "files": "Files"
+      },
+      "activeLocked": "Once active, the amount, currency and issue date are fixed. Record a reduction or an extension instead.",
+      "notSaved": "Not saved.",
+      "changed": "This guarantee changed. We refreshed it; check it and try again.",
+      "expiresSoon": "{days, plural, =0 {Expires today} one {Expires in # day} other {Expires in # days}}",
+      "pastExpiry": "This guarantee is past its expiry date."
+    },
+    "event": {
+      "kind": "Event",
+      "date": "Date",
+      "newExpiry": "New expiry date",
+      "newAmount": "New amount",
+      "claimed": "Amount claimed",
+      "result": "Result",
+      "chooseResult": "Choose a result",
+      "note": "Note",
+      "save": "Record event",
+      "saved": "{kind} recorded",
+      "kinds": {
+        "reduction": "Reduction",
+        "claim": "Claim",
+        "extension": "Extension",
+        "release": "Release"
+      },
+      "results": {
+        "paid": "Paid",
+        "refused": "Refused",
+        "pending": "Pending"
+      }
+    },
+    "moves": {
+      "active": "Activate",
+      "released": "Release",
+      "cancelled": "Cancel guarantee",
+      "activeNote": "Activating marks the guarantee as in force. Expiry alerts start.",
+      "reason": "Reason",
+      "note": "Note",
+      "moved": "Guarantee is now {status}"
+    }
   }
 }
