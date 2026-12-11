@@ -1,7 +1,7 @@
 /**
  * Shipments (Group H) types. Everything the backend publishes comes from the generated contract
- * (`lib/api/schema.d.ts`); only the P1 endpoints that aren't in openapi.json yet (split, merge, duplicate, inland
- * trips, share links) have hand-written shapes, each marked `MOCK:` with the endpoint it stands for.
+ * (`lib/api/schema.d.ts`); only the share-link endpoints, which aren't in openapi.json yet, have hand-written shapes, each marked
+ * `MOCK:` with the endpoint it stands for.
  */
 import type { OpInit, OpResult } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
@@ -151,7 +151,7 @@ export type Incentive = Schema<"IncentiveRead">;
 export type ShipmentDocument = Schema<"DocumentRead">;
 export type CheckRun = Schema<"CheckRunRead">;
 
-/* ---------------- P1 endpoints not in openapi.json (MOCK) ---------------- */
+/* ---------------- split, merge, duplicate ---------------- */
 
 /** Body of POST /shipments/{id}/split: the lines (or part quantities, decimal strings) that move to a new shipment. */
 export type ShipmentSplitRequest = Omit<Schema<"ShipmentSplitRequest">, "lines"> & {
@@ -159,10 +159,7 @@ export type ShipmentSplitRequest = Omit<Schema<"ShipmentSplitRequest">, "lines">
 };
 export type ShipmentSplitResult = Schema<"ShipmentSplitResult">;
 /** Body of POST /shipments/merge: `from` shipments are folded into `into` (at `into_version`) and cancelled. */
-export type ShipmentMergeRequest = Omit<Schema<"ShipmentMergeRequest">, "into_version"> & {
-  /** The target's version the person last saw; the server answers 412 when it moved. The dialog always sends it. */
-  into_version?: number;
-};
+export type ShipmentMergeRequest = Schema<"ShipmentMergeRequest">;
 export type ShipmentMergeResult = Schema<"ShipmentMergeResult">;
 /** Body of POST /shipments/{id}/duplicate (SHP-22). */
 export type ShipmentDuplicateRequest = Partial<Schema<"ShipmentDuplicateRequest">>;

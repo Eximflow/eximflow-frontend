@@ -78,4 +78,23 @@ describe("mock mode", () => {
     const dup = (await shipmentsApi.duplicate(S2, { copy_lines: true })).shipment;
     await expect(shipmentsApi.merge({ into_shipment_id: S2, from_shipment_ids: [dup.id], reason: "Stale", into_version: 999 })).rejects.toMatchObject({ status: 412 });
   });
+
+  it("raises the backend's guard codes with their extras, and checks the version last", async () => {
+    const S1 = shipmentId(1);
+    const d = await shipmentsApi.get(S2);
+    const fails = async (p: Promise<unknown>) => (await p.then(() => null, (e: { problem: { details: Record<string, unknown> } }) => e)) as { problem: { details: Record<string, unknown> } };
+    expect((await fails(shipmentsApi.split(S2, { lines: [{ line_id: d.lines[0].id, quantity: "99999999" }] }, {}))).problem.details).toMatchObject({ code: "split_quantity_invalid", problem: "above_line", line_id: d.lines[0].id, line_no: 1 });
+    expect((await fails(shipmentsApi.split(S2, { lines: [{ line_id: d.lines[0].id, quantity: "0" }] }, {}))).problem.details).toMatchObject({ code: "split_quantity_invalid", problem: "not_positive" });
+    expect((await fails(shipmentsApi.split(S1, { lines: [{ line_id: "x", quantity: "1" }] }, {}))).problem.details).toMatchObject({ code: "shipment_not_splittable", shipment_id: S1 });
+    expect((await fails(shipmentsApi.merge({ into_shipment_id: S2, from_shipment_ids: [S1], reason: "x", into_version: 999 }))).problem.details).toMatchObject({ code: "merge_source_not_planning", shipment_id: S1 });
+    expect((await fails(shipmentsApi.merge({ into_shipment_id: S1, from_shipment_ids: [S2], reason: "x", into_version: 1 }))).problem.details).toMatchObject({ code: "shipment_not_splittable", shipment_id: S1 });
+  });
+
+  it("a copy can be merged into a copy of itself (the e2e flow); a shipment already booked cannot be a source", async () => {
+    const first = (await shipmentsApi.duplicate(S2, {})).shipment;
+    const second = (await shipmentsApi.duplicate(first.id, {})).shipment;
+    const res = await shipmentsApi.merge({ into_shipment_id: second.id, from_shipment_ids: [first.id], reason: "Same sailing", into_version: second.version });
+    expect(res.merged).toEqual([{ id: first.id, ref: first.ref }]);
+    await expect(shipmentsApi.merge({ into_shipment_id: second.id, from_shipment_ids: [S2], reason: "x", into_version: second.version + 1 })).rejects.toMatchObject({ problem: { details: { code: "merge_source_not_planning" } } });
+  });
 });

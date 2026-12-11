@@ -1,6 +1,6 @@
 /**
  * The shipments http adapter: the typed client (`api`, paths and types from openapi.json) for everything the
- * backend publishes; `request()` with hand-written types for the P1 endpoints marked `// MOCK:`.
+ * backend publishes; `request()` with hand-written types for the share-link endpoints still marked `// MOCK:`.
  */
 import { request } from "@/lib/api/core/http";
 import { api, type Schema } from "@/lib/api/core/typed";
@@ -91,7 +91,7 @@ export const httpShipmentsApi: ShipmentsApi = {
   parseReply: (quoteId, messageId) => api.post("/freight-quotes/{freight_quote_id}/parse-reply", { path: { freight_quote_id: quoteId }, body: { message_id: messageId } }),
 
   split: (id, body, opts) => api.post("/shipments/{shipment_id}/split", { path: S(id), body, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey }),
-  merge: (body, opts = {}) => api.post("/shipments/merge", { body: body as Schema<"ShipmentMergeRequest">, idempotencyKey: opts.idempotencyKey }),
+  merge: (body, opts = {}) => api.post("/shipments/merge", { body, idempotencyKey: opts.idempotencyKey }),
   duplicate: (id, body, opts = {}) => api.post("/shipments/{shipment_id}/duplicate", { path: S(id), body: body as Schema<"ShipmentDuplicateRequest">, idempotencyKey: opts.idempotencyKey }),
   listTrips: (id, opts = {}) => api.get("/shipments/{shipment_id}/trips", { path: S(id), signal: opts.signal }),
   createTrip: (id, body, opts = {}) => api.post("/shipments/{shipment_id}/trips", { path: S(id), body, idempotencyKey: opts.idempotencyKey }),

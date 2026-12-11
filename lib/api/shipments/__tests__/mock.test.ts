@@ -426,18 +426,18 @@ describe("P1: split, merge, duplicate, trips, share links, costs (MOCK endpoints
 
   it("refuses to split gated-in cargo", async () => {
     const d = await api.get(S1);
-    expect((await rejects(api.split(S1, { lines: [{ line_id: d.lines[0].id, quantity: "1" }] }, {}))).problem.details).toMatchObject({ code: "too_late" });
+    expect((await rejects(api.split(S1, { lines: [{ line_id: d.lines[0].id, quantity: "1" }] }, {}))).problem.details).toMatchObject({ code: "shipment_not_splittable", reason: "sailed", shipment_id: S1 });
   });
 
   it("merges a matching shipment and cancels it with the reason", async () => {
     const a = await api.create({ trade_flow: "direct", customer_id: partyId("rhein-chemie"), destination_country: "DE", incoterm: "CIF", payment_method: "lc_sight", pol: "INNSA", pod: "DEHAM" });
     await api.addLine(a.id, { description: "Reactive dye", quantity: "500", quantity_unit: "KGM", value_amount: "4475.00", value_currency: "EUR" }, {});
-    const res = await api.merge({ into_shipment_id: S2, from_shipment_ids: [a.id], reason: "Same sailing" });
+    const res = await api.merge({ into_shipment_id: S2, from_shipment_ids: [a.id], reason: "Same sailing", into_version: (await api.get(S2)).version });
     expect(res.merged).toEqual([{ id: a.id, ref: a.ref }]);
     expect((await api.listLines(S2)).length).toBe(2);
     expect((await api.get(a.id))).toMatchObject({ status: "cancelled", cancel_reason: `Merged into EXP-0431: Same sailing` });
     const other = await api.create({ trade_flow: "direct", customer_id: partyId("veldhuis"), destination_country: "NL", incoterm: "FCA", payment_method: "dp", pol: "INNSA", pod: "NLRTM" });
-    expect((await rejects(api.merge({ into_shipment_id: S2, from_shipment_ids: [other.id], reason: "x" }))).problem.details).toMatchObject({ code: "different" });
+    expect((await rejects(api.merge({ into_shipment_id: S2, from_shipment_ids: [other.id], reason: "x", into_version: (await api.get(S2)).version }))).problem.details).toMatchObject({ code: "merge_incompatible", fields: expect.arrayContaining(["customer"]) });
   });
 
   it("duplicates parties, route and lines into a new planning shipment", async () => {

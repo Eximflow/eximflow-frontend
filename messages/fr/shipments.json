@@ -611,8 +611,10 @@
     "linesHint": "{count, plural, =0 {Aucune ligne à copier.} one {# ligne, avec quantités et valeurs.} other {# lignes, avec quantités et valeurs.}}",
     "etd": "Nouvelle ETD",
     "never": "Les dates, le crédit documentaire, la commande client, les réservations et les statuts ne sont jamais copiés.",
-    "skipped": "Omis car archivés : {parties, plural, one {# partie} other {# parties}}, {products, plural, one {# produit} other {# produits}}.",
-    "skippedHint": "Ajoutez-les de nouveau sur la nouvelle expédition si vous en avez encore besoin."
+    "skipped": "Omis car archivés : {items}.",
+    "skippedHint": "Ajoutez-les de nouveau sur la nouvelle expédition si vous en avez encore besoin.",
+    "skippedParties": "{count, plural, one {# partie} other {# parties}}",
+    "skippedProducts": "{count, plural, one {# produit} other {# produits}}"
   },
   "plan": {
     "edit": "Modifier",
@@ -1251,15 +1253,26 @@
   },
   "splitMerge": {
     "error": {
-      "shipment_not_splittable": "Cette expédition a déjà appareillé ou a des documents définitifs : elle ne peut être ni scindée ni fusionnée.",
-      "line_packed": "La ligne {line} est empotée dans {containers}. Dépotez-la d'abord des conteneurs, puis scindez.",
-      "line_reserved": "La ligne {line} est réservée pour {kinds}. Libérez-la d'abord, puis scindez.",
-      "split_quantity_invalid": "Vérifiez les quantités. Chacune doit être supérieure à zéro et inférieure à la quantité de la ligne.",
-      "split_quantity_invalid_line": "Vérifiez la quantité de la ligne {line}. Elle doit être supérieure à zéro et inférieure à la quantité de la ligne.",
-      "split_takes_everything": "Laissez quelque chose sur cette expédition, ou dupliquez-la plutôt.",
-      "merge_source_not_planning": "{ref} n'est plus en planification (maintenant {status}) : elle ne peut pas être fusionnée.",
-      "merge_incompatible": "Ces expéditions diffèrent par {fields}.",
-      "merge_has_children": "{ref} ne peut pas être fusionnée car elle a encore {kinds}."
+      "shipment_not_splittable": "Cette expédition ne peut pas être scindée ni fusionnée.",
+      "not_splittable_closed": "{ref} est clôturée ou annulée : elle ne peut être ni scindée ni fusionnée.",
+      "not_splittable_sailed": "{ref} a dépassé « cargaison prête » : elle ne peut plus être scindée ni fusionnée.",
+      "not_splittable_final_document": "{ref} a un document finalisé : elle ne peut plus être scindée ni fusionnée.",
+      "line_packed": "La ligne {line} est empotée dans {containers}. Dépotez-la d'abord.",
+      "line_packed_listed": "La ligne {line} figure sur la liste de colisage. Dépotez-la d'abord.",
+      "line_reserved": "La ligne {line} a encore {kinds}. Libérez-le d'abord.",
+      "line_reserved_on": "La ligne {line} de {ref} a encore {kinds}. Libérez-le d'abord.",
+      "onLine": "Ligne {line} : {message}",
+      "quantity_not_positive": "Déplacez une quantité supérieure à zéro.",
+      "quantity_above_line": "Vous ne pouvez pas déplacer plus que ce que contient la ligne.",
+      "quantity_precision": "La quantité a plus de décimales que son unité ne le permet.",
+      "quantity_packages": "Le nombre de colis doit être un nombre entier de 0 aux colis de la ligne.",
+      "quantity_unknown_line": "L'une des lignes n'est pas sur cette expédition.",
+      "quantity_duplicate_line": "Indiquez chaque ligne une seule fois.",
+      "split_quantity_invalid": "Vérifiez les quantités à déplacer.",
+      "split_takes_everything": "Cela déplacerait toutes les lignes. Laissez au moins une partie d'une ligne sur cette expédition.",
+      "merge_source_not_planning": "{ref} a dépassé la planification ou n'est plus ouverte : elle ne peut pas être fusionnée dans une autre.",
+      "merge_incompatible": "Ces expéditions ne peuvent pas être fusionnées : {fields} diffèrent.",
+      "merge_has_children": "{ref} a encore {kinds}, qui resteraient en arrière. Retirez-les d'abord."
     },
     "field": {
       "customer": "le client",
@@ -1267,17 +1280,17 @@
       "trade_direction": "le sens des échanges",
       "currency": "la devise",
       "incoterm": "l'Incoterm",
-      "legal_entity": "l'entité juridique"
+      "entity": "l'entité juridique"
     },
     "child": {
       "booking": "une réservation",
-      "container": "un conteneur",
-      "document": "un document",
-      "task": "une tâche ouverte",
-      "licence_drawdown": "une imputation de licence d'exportation"
+      "container": "des conteneurs",
+      "document": "des documents",
+      "task": "des tâches ouvertes",
+      "licence_drawdown": "des imputations de licence d'exportation"
     },
     "kind": {
-      "lot_allocation": "une affectation de lot",
+      "lot_allocation": "du stock réservé sur un lot",
       "licence_drawdown": "une imputation de licence d'exportation"
     }
   }

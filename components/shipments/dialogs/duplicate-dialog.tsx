@@ -20,13 +20,13 @@ export function DuplicateDialog({ ctx, open, onClose }: { ctx: ShipmentRecordCtx
   const dup = useDuplicateShipment(ctx.id);
   const [parties, setParties] = useState(true);
   const [route, setRoute] = useState(true);
-  const [lines, setLines] = useState(true);
+  const [lines, setLines] = useState(false);
   const [etd, setEtd] = useState<string | null>(null);
 
   useResetOnOpen(open ? "open" : null, () => {
     setParties(true);
     setRoute(true);
-    setLines(true);
+    setLines(false);
     setEtd(null);
   });
   useEffect(() => {
@@ -46,7 +46,8 @@ export function DuplicateDialog({ ctx, open, onClose }: { ctx: ShipmentRecordCtx
           if (skipped.length) {
             const parties = skipped.filter((x) => x.kind === "party").length;
             const products = skipped.length - parties;
-            toast(t("duplicate.skipped", { parties, products }), { tone: "warn", description: t("duplicate.skippedHint"), duration: 15000 });
+            const items = [parties ? t("duplicate.skippedParties", { count: parties }) : "", products ? t("duplicate.skippedProducts", { count: products }) : ""].filter(Boolean).join(", ");
+            toast(t("duplicate.skipped", { items }), { tone: "warn", description: t("duplicate.skippedHint"), duration: 15000 });
           }
           onClose();
           router.push(`/shipments/${s.ref}`);

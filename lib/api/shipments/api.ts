@@ -198,7 +198,7 @@ export interface ShipmentsApi {
   /** parse_reply: AI reads the forwarder's reply into the quote (needs_review until confirmed). */
   parseReply(quoteId: string, messageId: string): Promise<FreightQuote>;
 
-  /* ---- P1, not in openapi.json yet (MOCK) ---- */
+  /* ---- split, merge, duplicate, trips (SHP-17, 18, 22); share links below are not in openapi.json yet (MOCK) ---- */
   /** split_shipment: POST /shipments/{id}/split (SHP-17); If-Match + Idempotency-Key. */
   split(id: string, body: ShipmentSplitRequest, opts: WriteOpts): Promise<ShipmentSplitResult>;
   /** merge_shipments: POST /shipments/merge (SHP-17); `into_version` is the target's version you last saw. */

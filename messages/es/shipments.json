@@ -611,8 +611,10 @@
     "linesHint": "{count, plural, =0 {No hay líneas que copiar.} one {# línea, con cantidades y valores.} other {# líneas, con cantidades y valores.}}",
     "etd": "Nueva ETD",
     "never": "Nunca se copian las fechas, la carta de crédito, el pedido de venta, las reservas ni los estados.",
-    "skipped": "Omitidos por estar archivados: {parties, plural, one {# parte} other {# partes}}, {products, plural, one {# producto} other {# productos}}.",
-    "skippedHint": "Vuelva a añadirlos en el nuevo envío si aún los necesita."
+    "skipped": "Omitidos por estar archivados: {items}.",
+    "skippedHint": "Vuelva a añadirlos en el nuevo envío si aún los necesita.",
+    "skippedParties": "{count, plural, one {# parte} other {# partes}}",
+    "skippedProducts": "{count, plural, one {# producto} other {# productos}}"
   },
   "plan": {
     "edit": "Editar",
@@ -1251,15 +1253,26 @@
   },
   "splitMerge": {
     "error": {
-      "shipment_not_splittable": "Este envío ya zarpó o tiene documentos finales, así que no se puede dividir ni fusionar.",
-      "line_packed": "La línea {line} está empacada en {containers}. Desempáquela de los contenedores primero y luego divida.",
-      "line_reserved": "La línea {line} está reservada para {kinds}. Libere eso primero y luego divida.",
-      "split_quantity_invalid": "Revise las cantidades. Cada una debe ser mayor que cero y menor que la cantidad de la línea.",
-      "split_quantity_invalid_line": "Revise la cantidad de la línea {line}. Debe ser mayor que cero y menor que la cantidad de la línea.",
-      "split_takes_everything": "Deje algo en este envío, o duplíquelo en su lugar.",
-      "merge_source_not_planning": "{ref} ya no está en planificación (ahora {status}), así que no se puede fusionar.",
-      "merge_incompatible": "Estos envíos difieren en {fields}.",
-      "merge_has_children": "{ref} no se puede fusionar porque aún tiene {kinds}."
+      "shipment_not_splittable": "Este envío no se puede dividir ni fusionar.",
+      "not_splittable_closed": "{ref} está cerrado o cancelado, así que no se puede dividir ni fusionar.",
+      "not_splittable_sailed": "{ref} ya pasó de carga lista, así que no se puede dividir ni fusionar.",
+      "not_splittable_final_document": "{ref} tiene un documento finalizado, así que ya no se puede dividir ni fusionar.",
+      "line_packed": "La línea {line} está empacada en {containers}. Desempáquela primero.",
+      "line_packed_listed": "La línea {line} está en la lista de empaque. Desempáquela primero.",
+      "line_reserved": "La línea {line} aún tiene {kinds}. Libere eso primero.",
+      "line_reserved_on": "La línea {line} de {ref} aún tiene {kinds}. Libere eso primero.",
+      "onLine": "Línea {line}: {message}",
+      "quantity_not_positive": "Mueva una cantidad mayor que cero.",
+      "quantity_above_line": "No puede mover más de lo que contiene la línea.",
+      "quantity_precision": "La cantidad tiene más decimales de los que permite su unidad.",
+      "quantity_packages": "El número de bultos debe ser un número entero de 0 a los bultos de la línea.",
+      "quantity_unknown_line": "Una de las líneas no está en este envío.",
+      "quantity_duplicate_line": "Indique cada línea una sola vez.",
+      "split_quantity_invalid": "Revise las cantidades a mover.",
+      "split_takes_everything": "Eso movería todas las líneas. Deje al menos parte de una línea en este envío.",
+      "merge_source_not_planning": "{ref} ya pasó de planificación o no está abierto, así que no se puede fusionar en otro.",
+      "merge_incompatible": "No se pueden fusionar estos envíos: difieren en {fields}.",
+      "merge_has_children": "{ref} aún tiene {kinds}, que se quedarían atrás. Quítelos primero."
     },
     "field": {
       "customer": "cliente",
@@ -1267,17 +1280,17 @@
       "trade_direction": "dirección comercial",
       "currency": "moneda",
       "incoterm": "Incoterm",
-      "legal_entity": "entidad legal"
+      "entity": "entidad legal"
     },
     "child": {
       "booking": "una reserva",
-      "container": "un contenedor",
-      "document": "un documento",
-      "task": "una tarea abierta",
-      "licence_drawdown": "un descargo de licencia de exportación"
+      "container": "contenedores",
+      "document": "documentos",
+      "task": "tareas abiertas",
+      "licence_drawdown": "descargos de licencia de exportación"
     },
     "kind": {
-      "lot_allocation": "una asignación de lote",
+      "lot_allocation": "stock reservado de un lote",
       "licence_drawdown": "un descargo de licencia de exportación"
     }
   }
