@@ -8,8 +8,8 @@ import { DEMO_ORG, demoToken } from "./token";
 
 export type Role = Schema<"Role">;
 
-import { isDemoSubject, type DemoSubject } from "./demo-subjects";
-export { DEMO_SUBJECTS, DEMO_SUBJECT_COOKIE, DEMO_ORG_COOKIE, isDemoSubject, type DemoSubject } from "./demo-subjects";
+import { DEMO_WORKSPACE_ACCESS, isDemoSubject, type DemoSubject } from "./demo-subjects";
+export { DEMO_SUBJECTS, DEMO_SUBJECT_COOKIE, DEMO_ORG_COOKIE, isDemoSubject, resolveDemoSubject, type DemoSubject } from "./demo-subjects";
 
 export interface DemoIdentity {
   subject: DemoSubject;
@@ -33,8 +33,11 @@ export const DEMO_IDENTITIES: Record<DemoSubject, DemoIdentity> = {
 };
 
 export const DEMO_WORKSPACES = [
-  { tenantId: "0190f0d4-7c1a-7000-9000-000000000001", org: DEMO_ORG, name: "Meridian Exports", slug: "meridian-exports-demo", country: "IN", timezone: "Asia/Kolkata", currency: "INR", locale: "en-IN" },
-  { tenantId: "0190f0d4-7c1a-7000-9000-000000000002", org: "org_demo_nordhafen", name: "Nordhafen Handel", slug: "nordhafen-handel-demo", country: "DE", timezone: "Europe/Berlin", currency: "EUR", locale: "de-DE" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000001", org: DEMO_ORG, ...DEMO_WORKSPACE_ACCESS.org_demo_meridian, name: "Meridian Exports", slug: "meridian-exports-demo", country: "IN", timezone: "Asia/Kolkata", currency: "INR", locale: "en-IN" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000002", org: "org_demo_nordhafen", ...DEMO_WORKSPACE_ACCESS.org_demo_nordhafen, name: "Nordhafen Handel", slug: "nordhafen-handel-demo", country: "DE", timezone: "Europe/Berlin", currency: "EUR", locale: "de-DE" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000003", org: "org_demo_harbourline", ...DEMO_WORKSPACE_ACCESS.org_demo_harbourline, name: "Harbourline Trading", slug: "harbourline-trading-demo", country: "HK", timezone: "Asia/Hong_Kong", currency: "HKD", locale: "en-HK" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000004", org: "org_demo_lakeshore", ...DEMO_WORKSPACE_ACCESS.org_demo_lakeshore, name: "Lakeshore Industrial Supply", slug: "lakeshore-industrial-supply-demo", country: "US", timezone: "America/Chicago", currency: "USD", locale: "en-US" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000005", org: "org_demo_gulfgate", ...DEMO_WORKSPACE_ACCESS.org_demo_gulfgate, name: "Gulfgate General Trading", slug: "gulfgate-general-trading-demo", country: "AE", timezone: "Asia/Dubai", currency: "AED", locale: "en-AE" },
 ] as const;
 
 

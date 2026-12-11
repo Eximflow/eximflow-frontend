@@ -129,7 +129,8 @@
     "onHold": "暫停中",
     "create": "建立工作區",
     "switched": "已切換至 {name}",
-    "switchFailed": "無法切換至 {name}。請再試一次。"
+    "switchFailed": "無法切換至 {name}。請再試一次。",
+    "demoFallback": "已以擁有人身分登入：此示範工作區中沒有{role}角色"
   },
   "topbar": {
     "breadcrumb": "路徑",

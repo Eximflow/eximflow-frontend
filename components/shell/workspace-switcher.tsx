@@ -15,6 +15,8 @@ import { useShellSession as useSession, useSwitchWorkspace, type ShellWorkspace 
 import { useT } from "./i18n";
 import { uiLanguage } from "@/lib/format";
 import { useSession as useAuthSession } from "@/lib/auth/session-context";
+import { resolveDemoSubject } from "@/lib/auth/demo-subjects";
+import { DEMO_IDENTITIES } from "@/lib/auth/demo";
 import { ClerkOrgBridge } from "./access/clerk";
 import { useClerkOrgApi } from "./access/clerk-org-api";
 
@@ -44,7 +46,8 @@ export function WorkspaceList({ onDone }: { onDone?: () => void }) {
   const t = useT("shell");
   const session = useSession();
   // The backend picks the workspace from the Clerk token's organisation, so Clerk mode activates that organisation.
-  const clerkMode = useAuthSession().kind === "clerk";
+  const auth = useAuthSession();
+  const clerkMode = auth.kind === "clerk";
   const { org, onReady } = useClerkOrgApi();
   const client = useQueryClient();
   const router = useRouter();
@@ -74,9 +77,13 @@ export function WorkspaceList({ onDone }: { onDone?: () => void }) {
     onDone?.();
     // Everything cached belongs to the old workspace.
     client.removeQueries();
+    // Demo: a person who is not in the other workspace signs in as its owner; say so.
+    const wanted = auth.kind === "demo" && auth.subject && ws.org ? auth.subject : null;
+    const fell = wanted && ws.org ? resolveDemoSubject(wanted, ws.org).fellBack : false;
     switchWorkspace(ws);
     router.push("/");
     toast(t("workspace.switched", { name: ws.name }));
+    if (fell && wanted) toast(t("workspace.demoFallback", { role: t(`roles.${DEMO_IDENTITIES[wanted].role}`) }), { tone: "warn" });
   };
   return (
     <div role="menu" aria-label={t("workspace.switch")} onKeyDown={menuKeyDown}>

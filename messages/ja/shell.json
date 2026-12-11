@@ -129,7 +129,8 @@
     "onHold": "一時停止中",
     "create": "ワークスペースを作成",
     "switched": "{name}に切り替えました",
-    "switchFailed": "{name}に切り替えられませんでした。もう一度お試しください。"
+    "switchFailed": "{name}に切り替えられませんでした。もう一度お試しください。",
+    "demoFallback": "オーナーとしてサインインしました。このデモのワークスペースに{role}はありません"
   },
   "topbar": {
     "breadcrumb": "現在の場所",

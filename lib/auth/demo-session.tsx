@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { getApiMode } from "@/lib/api/core/config";
 import { readCookie, writeCookie } from "@/lib/theme/config";
 import { DEMO_ORG, demoToken, onUnauthenticated, setTenantId, setTokenSource } from "./token";
-import { DEMO_ORG_COOKIE, DEMO_SUBJECT_COOKIE, isDemoSubject, type DemoSubject } from "./demo-subjects";
+import { DEMO_ORG_COOKIE, DEMO_SUBJECT_COOKIE, isDemoSubject, resolveDemoSubject, type DemoSubject } from "./demo-subjects";
 import { setCurrentDemo } from "./demo";
 import { SessionContext, type SessionStatus, type SessionValue } from "./session-context";
 
@@ -55,7 +55,9 @@ export function DemoSession({ children, initial: server }: { children: ReactNode
       kind: "demo",
       status,
       subject,
-      signInDemo: (next, nextOrg = org) => {
+      signInDemo: (wanted, nextOrg = org) => {
+        // A person who is not in that workspace signs in as its owner (the switcher says so).
+        const next = resolveDemoSubject(wanted, nextOrg).subject;
         writeCookie(DEMO_SUBJECT_COOKIE, next);
         writeCookie(DEMO_ORG_COOKIE, nextOrg);
         apply(next, nextOrg);
