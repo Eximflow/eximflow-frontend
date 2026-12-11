@@ -125,7 +125,7 @@ test.describe("customs declarations (CUS-01)", () => {
     await expect(dlg.getByText("45200.00").first()).toBeVisible();
     await expect(dlg.getByText("Blocking", { exact: true }).first()).toBeVisible();
     await dlg.getByRole("button", { name: "Decide Invoice value" }).click();
-    await page.getByRole("menuitem", { name: "Ask the broker to correct" }).click();
+    await dlg.getByRole("button", { name: "Ask the broker to correct" }).click();
     await page.getByRole("dialog", { name: "Ask the broker to correct" }).getByRole("button", { name: "Save decision" }).click();
     await dlg.getByRole("button", { name: "Return with 1 correction" }).click();
     await expect(dlg).toBeHidden();

@@ -1,14 +1,14 @@
 "use client";
 
 // CUS-03 the findings of the backend's field-by-field check: filter chips, a table (cards on a phone), the
-// decision menu with its note dialog, the round chips and the typed value for a field the reading missed.
+// decision choices (inline, not a portal menu: a menu in the body sits under a modal dialog) with their note dialog, the round chips and the typed value for a field the reading missed.
 // `checklist_value` comes from an outside file: it is only ever rendered as plain text.
 import { useRef, useState, type KeyboardEvent } from "react";
 import { useT } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
 import { cn } from "@/lib/cn";
 import type { Tone } from "@/lib/api/core/types";
-import { Button, DropdownMenu, EmptyState, Pill, Textarea } from "@/components/ui";
+import { Button, EmptyState, Pill, Textarea } from "@/components/ui";
 import { AiLabel } from "@/components/ai";
 import { useCorrectField } from "@/lib/api/documents/hooks";
 import { useDecideFinding, type ChecklistComparison, type ChecklistFinding, type CheckResult, type FindingDecision, type RoundStatus } from "@/lib/api/customs";
@@ -65,6 +65,7 @@ export function ChecklistFindings({
   const errorText = useErrorText();
   const decide = useDecideFinding(shipmentId, comparison.version_no);
   const correct = useCorrectField(comparison.document_id);
+  const [choosing, setChoosing] = useState<string | null>(null);
   const [pick, setPick] = useState<{ finding: ChecklistFinding; decision: FindingDecision } | null>(null);
   const [note, setNote] = useState("");
   const [rowError, setRowError] = useState<{ id: string; text: string } | null>(null);
@@ -103,8 +104,7 @@ export function ChecklistFindings({
       const trigger = el.querySelector<HTMLElement>("[data-decide]");
       if (trigger) {
         e.preventDefault();
-        trigger.focus();
-        trigger.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+        trigger.click();
       }
     }
   };
@@ -256,24 +256,39 @@ export function ChecklistFindings({
                   </div>
                   <div className="flex min-w-0 flex-col items-start gap-1 md:items-end">
                     {decidable && !readOnly && (
-                      <DropdownMenu
-                        label={t("checklist.check.decideFor", { field: f.label })}
-                        trigger={
-                          <Button size="sm" variant="secondary" data-decide className="max-md:h-11 max-md:w-full max-md:justify-center touch:h-11" aria-label={t("checklist.check.decideFor", { field: f.label })} loading={decide.isPending && pick?.finding.id === f.id}>
-                            {t("checklist.check.decide")}
-                          </Button>
-                        }
-                        items={DECISIONS.map((d) => ({
-                          key: d,
-                          label: t(`checklist.check.actions.${d}`),
-                          onSelect: () => {
-                            setNote(f.decision_note ?? "");
-                            setPick({ finding: f, decision: d });
-                          },
-                        }))}
-                      />
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        data-decide
+                        aria-expanded={choosing === f.id}
+                        aria-label={t("checklist.check.decideFor", { field: f.label })}
+                        className="max-md:h-11 max-md:w-full max-md:justify-center touch:h-11"
+                        loading={decide.isPending && pick?.finding.id === f.id}
+                        onClick={() => setChoosing((c) => (c === f.id ? null : f.id))}
+                      >
+                        {t("checklist.check.decide")}
+                      </Button>
                     )}
                   </div>
+                  {choosing === f.id && (
+                    <div role="group" aria-label={t("checklist.check.decideFor", { field: f.label })} className="flex flex-wrap gap-2 md:col-span-4 md:justify-end">
+                      {DECISIONS.map((d) => (
+                        <Button
+                          key={d}
+                          size="sm"
+                          variant={f.decision === d ? "primary" : "secondary"}
+                          className="max-md:h-11 max-md:w-full max-md:justify-center touch:h-11"
+                          onClick={() => {
+                            setChoosing(null);
+                            setNote(f.decision_note ?? "");
+                            setPick({ finding: f, decision: d });
+                          }}
+                        >
+                          {t(`checklist.check.actions.${d}`)}
+                        </Button>
+                      ))}
+                    </div>
+                  )}
                   {rowError?.id === f.id && (
                     <p role="alert" className="m-0 text-[12.5px] text-block-ink md:col-span-4">
                       {rowError.text}

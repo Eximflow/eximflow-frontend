@@ -45,7 +45,7 @@ test("decide a blocking difference, approve waits, then return with the correcti
     expect(over).toBeLessThanOrEqual(1);
   }
   await decide.click();
-  await page.getByRole("menuitem", { name: "Ask the broker to correct" }).click();
+  await dlg.getByRole("button", { name: "Ask the broker to correct" }).click();
   const note = page.getByRole("dialog", { name: "Ask the broker to correct" });
   await note.getByRole("textbox").fill("The invoice says 47,000.00");
   await note.getByRole("button", { name: "Save decision" }).click();
@@ -62,7 +62,7 @@ test("the broker is right: Approve opens up", async ({ page }) => {
   const dlg = await openReview(page, JOB_0412, 1);
   await dlg.getByRole("button", { name: /^Blocking/ }).click();
   await dlg.getByRole("button", { name: "Decide Invoice value" }).click();
-  await page.getByRole("menuitem", { name: "Broker is right" }).click();
+  await dlg.getByRole("button", { name: "Broker is right" }).click();
   await page.getByRole("dialog", { name: "Broker is right" }).getByRole("button", { name: "Save decision" }).click();
   await expect(dlg.getByText("Broker is right").first()).toBeVisible();
   await expect(dlg.getByRole("button", { name: "Approve checklist" })).toBeEnabled();

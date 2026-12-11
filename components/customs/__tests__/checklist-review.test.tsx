@@ -245,7 +245,7 @@ describe("checklist review (#228)", () => {
     const f = finding(1, { result: "blocking", label: "Item 1: Quantity", version: 3 });
     show(comparison([f]));
     await user.click(await screen.findByRole("button", { name: "Decide Item 1: Quantity" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Ask the broker to correct" }));
+    await user.click(await screen.findByRole("button", { name: "Ask the broker to correct" }));
     await user.type(within(screen.getByRole("dialog", { name: "Ask the broker to correct" })).getByRole("textbox"), "1,000 KGS per packing list");
     routes.push((c) => {
       if (c.path.endsWith("/findings/f1/decision")) {
@@ -275,7 +275,7 @@ describe("checklist review (#228)", () => {
     show(comparison([finding(1, { result: "check", label: "Consignee" })]));
     routes.push((c) => (c.path.endsWith("/findings/f1/decision") ? problem(412, "precondition_failed", "stale", { current_version: 2 }) : undefined));
     await user.click(await screen.findByRole("button", { name: "Decide Consignee" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Not important" }));
+    await user.click(await screen.findByRole("button", { name: "Not important" }));
     const before = getCalls();
     await user.click(screen.getByRole("button", { name: "Save decision" }));
     expect((await screen.findByRole("alert")).textContent).toContain("Changed by someone else; review again");
@@ -287,7 +287,7 @@ describe("checklist review (#228)", () => {
     show(comparison([finding(1, { result: "check", label: "Consignee" })]));
     routes.push((c) => (c.path.endsWith("/findings/f1/decision") ? problem(409, "finding_not_decidable", "no") : undefined));
     await user.click(await screen.findByRole("button", { name: "Decide Consignee" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Broker is right" }));
+    await user.click(await screen.findByRole("button", { name: "Broker is right" }));
     await user.click(screen.getByRole("button", { name: "Save decision" }));
     expect((await screen.findByRole("alert")).textContent).toContain("Only a blocking difference or a value worth a check can be decided.");
   });
