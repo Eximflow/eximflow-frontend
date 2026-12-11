@@ -217,6 +217,17 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     ui: () => import("@/messages/it/ui.json"),
   },
   ja: {
+    auth: () => import("@/messages/ja/auth.json"),
+    common: () => import("@/messages/ja/common.json"),
+    data: () => import("@/messages/ja/data.json"),
+    home: () => import("@/messages/ja/home.json"),
+    inbox: () => import("@/messages/ja/inbox.json"),
+    onboarding: () => import("@/messages/ja/onboarding.json"),
+    patterns: () => import("@/messages/ja/patterns.json"),
+    settings: () => import("@/messages/ja/settings.json"),
+    shell: () => import("@/messages/ja/shell.json"),
+    tasks: () => import("@/messages/ja/tasks.json"),
+    ui: () => import("@/messages/ja/ui.json"),
   },
   ko: {
   },

@@ -32,6 +32,9 @@ import { completeLocales, generate } from "@/scripts/gen-locales.mjs";
 
 const NOTE = "Machine-translated — review in progress";
 const IN_PROGRESS = "Translation in progress — some text in English";
+// ja translates its own note (shell.language.inProgress); the English one shows only in en.
+const JA_IN_PROGRESS = "翻訳中です。一部の文言は英語で表示されます";
+const JA_NOTE = "機械翻訳です。確認作業を進めています";
 
 // createElement takes children as arguments; these views of the wrappers make `children` optional in props.
 const Wrap = Providers as unknown as FunctionComponent<{ children?: ReactNode }>;
@@ -76,11 +79,11 @@ describe("AC3 the picker offers English and complete locales only", () => {
     expect(cookieLocale("ja")).toBe("ja");
     const ja = await loadMessages("ja");
     expect(ja.common.actions.save).toBe("変更を保存");
-    expect(ja.common.actions.cancel).toBe(enMessages.common.actions.cancel);
+    expect(ja.common.actions.cancel).toBe("キャンセル");
     expect(ja.shipments).toEqual(enMessages.shipments);
     const t = makeTranslator("common", "ja", ja);
     expect(t("actions.save")).toBe("変更を保存");
-    expect(t("actions.cancel")).toBe("Cancel");
+    expect(t("actions.cancel")).toBe("キャンセル");
 
     render(inLocale("ja", ja, createElement(UserMenuBody, { onDone: () => {} })));
     const picker = screen.getByRole("combobox", { name: /言語/ });
@@ -149,7 +152,7 @@ describe("AC3 a locale the picker doesn't offer still shows as the current one",
     expect(picker.value).toBe("ja");
     expect(shownName(picker)).toBe(LOCALE_NAMES.ja);
     expect(optionNames(picker)).toEqual(["English", "Español", "Français", "العربية"]);
-    expect(screen.getByText(IN_PROGRESS)).toBeInTheDocument();
+    expect(screen.getByText(JA_IN_PROGRESS)).toBeInTheDocument();
 
     fireEvent.change(picker, { target: { value: "en" } });
     expect(localeCookie()).toBe("en");
@@ -206,7 +209,8 @@ describe("AC3 and AC4 in the portal language switch", () => {
     const ja = await loadMessages("ja");
     const { button, options } = openSwitch("ja", ja);
     expect(button).toHaveTextContent(LOCALE_NAMES.ja);
-    expect(options.map((o) => o.textContent)).toEqual(["English", `Español${NOTE}`, `Français${NOTE}`, `العربية${NOTE}`]);
+    // The note is written in the current locale (ja translates it, #83).
+    expect(options.map((o) => o.textContent)).toEqual(["English", `Español${JA_NOTE}`, `Français${JA_NOTE}`, `العربية${JA_NOTE}`]);
 
     fireEvent.click(options[0]);
     expect(localeCookie()).toBe("en");
