@@ -18,6 +18,7 @@ import type {
   CustomsDeclaration,
   CustomsJob,
   ExceptionKind,
+  FreeTime,
   FreightQuote,
   Incentive,
   InlandTrip,
@@ -918,6 +919,49 @@ function trackingOf(spec: Spec, id: string, containers: Container[]): { subs: Tr
   return { subs: [sub], events: events.filter((e) => e.classifier !== "ACT" || Date.parse(e.event_at) <= Date.now()), positions };
 }
 
+type Containers = Container[];
+/** Free-time clocks: origin detention while the box is at the origin terminal, destination clocks after arrival (an expired one with a per-diem cost; some without a known rate). */
+function freeTimeOf(spec: Spec, containers: Containers): FreeTime[] {
+  if (!containers.length || !reached(spec.progress, "gated_in")) return [];
+  const usd = (amount: string) => ({ amount, currency: "USD" });
+  if (!reached(spec.progress, "arrived")) {
+    const gone = reached(spec.progress, "sailed");
+    return containers.map((c, i) => ({
+      kind: "origin_detention" as const,
+      container_number: c.container_number,
+      starts_at: at(spec.etd, -72),
+      expires_at: at(spec.etd, i === 0 ? 24 : 96),
+      last_free_day: day((spec.etd + (i === 0 ? 1 : 4)) * DAY),
+      free_days: 4,
+      days_left: gone ? 0 : i === 0 ? 1 : 4,
+      days_over: 0,
+      per_diem: usd("40.00"),
+      cost_so_far: null,
+      running: !gone,
+      stopped_at: gone ? at(spec.etd, -6) : null,
+    }));
+  }
+  const delivered = reached(spec.progress, "delivered");
+  return containers.map((c, i) => {
+    const expired = i === 0 && !delivered;
+    const known = spec.n % 2 === 1;
+    return {
+      kind: (i === 0 ? "demurrage" : "combined") as FreeTime["kind"],
+      container_number: c.container_number,
+      starts_at: at(spec.etd, spec.transit * 24 + 10),
+      expires_at: at(spec.etd, spec.transit * 24 + 10 + 7 * 24),
+      last_free_day: day((spec.etd + spec.transit + 7) * DAY),
+      free_days: 7,
+      days_left: expired ? 0 : Math.max(0, Math.ceil(spec.etd + spec.transit + 7)),
+      days_over: expired ? 3 : 0,
+      per_diem: known ? usd("75.00") : null,
+      cost_so_far: expired ? usd("225.00") : known && !delivered ? usd("0.00") : null,
+      running: !delivered,
+      stopped_at: delivered ? at(spec.etd, spec.transit * 24 + 72) : null,
+    };
+  });
+}
+
 function exceptionOf(spec: Spec, id: string, value: string): ShipmentException[] {
   if (!spec.exception) return [];
   return [
@@ -1191,9 +1235,7 @@ function build(spec: Spec): Built {
     subscriptions: tracking.subs,
     tracking_events: tracking.events,
     positions: tracking.positions,
-    free_time: reached(spec.progress, "arrived") && containers.length
-      ? containers.map((c) => ({ kind: "demurrage" as const, container_number: c.container_number, starts_at: at(spec.etd, spec.transit * 24 + 10), expires_at: at(spec.etd, spec.transit * 24 + 10 + 7 * 24), last_free_day: day((spec.etd + spec.transit + 7) * DAY), days_left: Math.max(0, Math.ceil(spec.etd + spec.transit + 7)), days_over: 0, running: !reached(spec.progress, "delivered"), stopped_at: reached(spec.progress, "delivered") ? at(spec.etd, spec.transit * 24 + 72) : null }))
-      : [],
+    free_time: freeTimeOf(spec, containers),
     trips: tripsOf(spec, id, containers),
     costs: costsOf(spec, lines),
     flags: {

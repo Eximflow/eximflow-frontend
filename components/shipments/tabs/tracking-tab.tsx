@@ -33,6 +33,7 @@ import {
 } from "@/lib/api/shipments";
 import { etaHistory, milestoneState, portTimeZone, sortMilestones, type MilestoneState } from "@/lib/api/shipments/logic";
 import { looseT, useShipLabels, useShipT } from "../i18n";
+import { FreeTimeClocks } from "../parts/free-time-clocks";
 import { useShipmentRecord } from "../record/context";
 import { Section, SectionState, TabTitle } from "./section";
 
@@ -333,7 +334,6 @@ function Subscriptions() {
 
 export function TrackingTab() {
   const t = useShipT();
-  const l = looseT(t);
   const ctx = useShipmentRecord();
   const d = ctx.detail;
   const milestones = useShipmentMilestones(ctx.id);
@@ -412,19 +412,7 @@ export function TrackingTab() {
                   </li>
                 ))}
             </ul>
-            {tr && tr.free_time.length > 0 && (
-              <div className="mt-3 border-t border-hairline pt-3">
-                <h3 className="m-0 mb-1.5 text-[12px] font-semibold text-ink-3">{t("tracking.freeTimeTitle")}</h3>
-                <ul className="m-0 flex list-none flex-col gap-1 p-0">
-                  {tr.free_time.map((f, i) => (
-                    <li key={`${f.container_number}-${i}`} className="flex items-center justify-between gap-3 text-[12.5px]">
-                      <span className="mono text-ink-3">{f.container_number ?? l(`tracking.freeKind.${f.kind}`, f.kind)}</span>
-                      <span className={cn("tabular-nums", f.days_left <= 1 ? "font-semibold text-block-ink" : f.days_left <= 3 ? "text-warn-ink" : "text-ink-3")}>{t("tracking.daysLeft", { count: f.days_left })}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            {tr && <FreeTimeClocks clocks={tr.free_time} total={tr.free_time_cost_total} />}
           </Section>
           <Subscriptions />
         </div>

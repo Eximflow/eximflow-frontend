@@ -850,6 +850,27 @@
       }
     }
   },
+  "freeTime": {
+    "title": "Tiempo libre",
+    "kind": {
+      "origin_detention": "Detención en origen",
+      "demurrage": "Demora en destino",
+      "combined": "Tiempo libre en destino"
+    },
+    "daysLeft": "{count, plural, =0 {Termina hoy} one {Queda # día} other {Quedan # días}}",
+    "daysOver": "{count, plural, one {# día de exceso} other {# días de exceso}}",
+    "stopped": "Detenido",
+    "perDay": "{money}/día",
+    "soFar": "{money} hasta ahora",
+    "rateUnknown": "Tarifa desconocida",
+    "total": "Coste hasta ahora, todos los contenedores: {money}",
+    "tone": {
+      "neutral": "en curso",
+      "warn": "termina pronto",
+      "block": "tiempo libre superado",
+      "stopped": "detenido"
+    }
+  },
   "freight": {
     "title": "Cotizaciones de flete",
     "lane": "{lane} · {count} × {equipment}",
