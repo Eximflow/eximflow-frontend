@@ -40,3 +40,13 @@ describe("returns logic", () => {
     expect(returnTone("cancelled")).toBe("neutral");
   });
 });
+
+describe("nextMoves: cancelling", () => {
+  it("is left out once the return has its credit note or its re-import shipment (cancel_has_records)", () => {
+    expect(nextMoves({ status: "agreed", physical_return: true })).toEqual(["in_transit", "cancelled"]);
+    expect(nextMoves({ status: "agreed", physical_return: true, invoice_note_id: "n1" })).toEqual(["in_transit"]);
+    expect(nextMoves({ status: "agreed", physical_return: false, reimport_shipment_id: "s1" })).toEqual(["closed"]);
+    expect(nextMoves({ status: "open", physical_return: false, invoice_note_id: "n1" })).toEqual([]);
+    expect(nextMoves({ status: "open", physical_return: false, invoice_note_id: null, reimport_shipment_id: null })).toEqual(["cancelled"]);
+  });
+});

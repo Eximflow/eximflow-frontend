@@ -1197,6 +1197,7 @@
       "cancel": "Abbrechen",
       "submit": "Retoure eröffnen",
       "loading": "Prüfe, was noch zurückgegeben werden kann…",
+      "retry": "Erneut versuchen",
       "nothing": "Von dieser Sendung kann nichts mehr zurückgegeben werden.",
       "lines": "Sendungspositionen",
       "lineFact": "Geliefert {shipped} {unit} · retournierbar {returnable}",

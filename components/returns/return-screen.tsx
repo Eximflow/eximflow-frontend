@@ -145,7 +145,7 @@ export function ReturnScreen({ id }: { id: string }) {
             >
               {t("returns.record.conflictBody")}
             </Callout>
-          ) : notice ? (
+          ) : notice && !cancelling ? (
             <Callout tone="block">{notice}</Callout>
           ) : null
         }
@@ -158,9 +158,11 @@ export function ReturnScreen({ id }: { id: string }) {
             : []
         }
       />
-      {r && <CancelDialog open={cancelling} busy={move.isPending} onClose={() => setCancelling(false)} onConfirm={async (reason) => {
-          await doMove("cancelled", reason);
-          setCancelling(false);
+      {r && <CancelDialog open={cancelling} busy={move.isPending} error={notice ?? (conflict ? t("returns.record.conflictBody") : null)} onClose={() => setCancelling(false)} onConfirm={async (reason) => {
+          // Only a move that went through closes the dialog; a refusal shows in the banner and the reason stays to retry.
+          const done = await doMove("cancelled", reason);
+          if (done) setCancelling(false);
+          return !!done;
         }} />}
     </>
   );
@@ -284,7 +286,7 @@ function LinesTable({ r }: { r: TradeReturn }) {
   );
 }
 
-function CancelDialog({ open, busy, onClose, onConfirm }: { open: boolean; busy: boolean; onClose: () => void; onConfirm: (reason: string) => void | Promise<void> }) {
+function CancelDialog({ open, busy, onClose, onConfirm, error: serverError }: { open: boolean; busy: boolean; onClose: () => void; onConfirm: (reason: string) => Promise<boolean>; error?: string | null }) {
   const t = useReturnsT();
   const formId = useId();
   const [reason, setReason] = useState("");
@@ -308,6 +310,7 @@ function CancelDialog({ open, busy, onClose, onConfirm }: { open: boolean; busy:
       }
     >
       <DialogBody>
+        {serverError && <Callout tone="block">{serverError}</Callout>}
         <form
           id={formId}
           noValidate
@@ -318,8 +321,7 @@ function CancelDialog({ open, busy, onClose, onConfirm }: { open: boolean; busy:
               return;
             }
             setError(null);
-            await onConfirm(reason.trim());
-            setReason("");
+            if (await onConfirm(reason.trim())) setReason("");
           }}
         >
           <Textarea label={t("returns.cancel.reason")} required value={reason} onChange={setReason} error={error ?? undefined} maxLength={500} />

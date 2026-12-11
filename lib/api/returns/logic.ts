@@ -25,13 +25,17 @@ export function returnTone(s: ReturnStatus): ReturnTone {
 
 export type MoveTo = "in_transit" | "received" | "closed" | "cancelled";
 
-/** The moves the server allows from a status (mirrors RETURN_TRANSITIONS; the server stays the judge). */
-export function nextMoves(r: Pick<TradeReturn, "status" | "physical_return">): MoveTo[] {
+/**
+ * The moves the server allows from a status (mirrors RETURN_TRANSITIONS; the server stays the judge). A return that has
+ * its credit note or its re-import shipment can't be cancelled (`cancel_has_records`): pass those fields to leave it out.
+ */
+export function nextMoves(r: Pick<TradeReturn, "status" | "physical_return"> & Partial<Pick<TradeReturn, "invoice_note_id" | "reimport_shipment_id">>): MoveTo[] {
+  const cancel: MoveTo[] = r.invoice_note_id || r.reimport_shipment_id ? [] : ["cancelled"];
   switch (r.status) {
     case "open":
-      return ["cancelled"];
+      return cancel;
     case "agreed":
-      return r.physical_return ? ["in_transit", "cancelled"] : ["closed", "cancelled"];
+      return r.physical_return ? ["in_transit", ...cancel] : ["closed", ...cancel];
     case "in_transit":
       return ["received"];
     case "received":

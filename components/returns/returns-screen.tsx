@@ -2,29 +2,42 @@
 
 // RET-01 Returns — goods a buyer sent back or rejected, with where each one stands. Returns are opened from a shipment.
 import { useMemo } from "react";
-import { DataTable, DateText, ListPage, StatusText, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
+import { clausesToQuery, DataTable, DateText, ListPage, StatusText, useListState, type FilterField, type FilterOption, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { MoneyText } from "@/components/ui";
-import { RETURN_STATUSES, returnTone, useReturns, type TradeReturn } from "@/lib/api/returns";
+import { callOp } from "@/lib/api/core/ops";
+import { RETURN_STATUSES, returnTone, useReturns, type ReturnQuery, type TradeReturn } from "@/lib/api/returns";
+import { searchCustomers } from "@/lib/api/sales/directory";
 import { useReturnsT } from "./i18n";
 
 /** The backend's saved-view pages (`ViewPage`) don't list returns yet: no saved views or remembered layout until it does. */
 const LIST_PAGE = "returns";
 
+const loadBuyers = async (q: string): Promise<FilterOption[]> => (await searchCustomers(q)).map((c) => ({ value: c.id, label: c.name, hint: c.country }));
+/** Shipments goods can come back from: the exports. */
+const loadShipments = async (q: string): Promise<FilterOption[]> => {
+  const page = await callOp("list_shipments", { query: { q: q.trim() || null, trade_direction: "export", limit: 20 } });
+  return page.items.map((s) => ({ value: s.id, label: s.ref, hint: s.customer_name ?? undefined }));
+};
+
+/** `list_returns` takes one status, one buyer and one shipment: those go to the server, the rest (several statuses) is applied to the loaded rows. */
+function serverQuery(params: Record<string, unknown>): ReturnQuery {
+  const one = (v: unknown): string | undefined => (Array.isArray(v) ? (v.length === 1 ? String(v[0]) : undefined) : typeof v === "string" ? v : undefined);
+  return { status: one(params.status) as ReturnQuery["status"], buyer_id: one(params.buyer_id), shipment_id: one(params.shipment_id) };
+}
+
 export function ReturnsScreen() {
   const t = useReturnsT();
   useBreadcrumb(t("returns.title"));
-  const q = useReturns();
 
-  const fields = useMemo<FilterField<TradeReturn>[]>(() => {
-    const buyers = [...new Map(q.items.map((r) => [r.buyer_id, r.buyer_name ?? r.buyer_id])).entries()];
-    const shipments = [...new Map(q.items.map((r) => [r.shipment_id, r.shipment_ref ?? r.shipment_id])).entries()];
-    return [
-      { id: "status", label: t("returns.cols.status"), type: "enum", options: RETURN_STATUSES.map((s) => ({ value: s, label: t(`returns.status.${s}`), tone: returnTone(s) })), value: (r) => r.status },
-      { id: "buyer", label: t("returns.cols.buyer"), type: "enum", options: buyers.map(([value, label]) => ({ value, label })), value: (r) => r.buyer_id },
-      { id: "shipment", label: t("returns.cols.shipment"), type: "enum", options: shipments.map(([value, label]) => ({ value, label })), value: (r) => r.shipment_id },
-    ];
-  }, [t, q.items]);
+  const fields = useMemo<FilterField<TradeReturn>[]>(
+    () => [
+      { id: "status", label: t("returns.cols.status"), type: "enum", param: "status", options: RETURN_STATUSES.map((s) => ({ value: s, label: t(`returns.status.${s}`), tone: returnTone(s) })), value: (r) => r.status },
+      { id: "buyer", label: t("returns.cols.buyer"), type: "ref", param: "buyer_id", loadOptions: loadBuyers, value: (r) => r.buyer_id },
+      { id: "shipment", label: t("returns.cols.shipment"), type: "ref", param: "shipment_id", loadOptions: loadShipments, value: (r) => r.shipment_id },
+    ],
+    [t],
+  );
   const quick = useMemo<QuickFilter[]>(
     () => [
       { id: "open", label: t("returns.quick.open"), clauses: [{ field: "status", op: "in", values: ["open", "agreed", "in_transit", "received"] }] },
@@ -33,6 +46,8 @@ export function ReturnsScreen() {
     [t],
   );
   const list = useListState<TradeReturn>({ page: LIST_PAGE, fields, quickFilters: quick, defaults: { sort: [{ id: "created_at", desc: true }] } });
+  const sq = serverQuery(clausesToQuery(list.clauses, fields));
+  const q = useReturns(sq);
   const rows = useMemo(() => list.apply(q.items, { search: (r) => [r.ref, r.buyer_name, r.shipment_ref, r.credit_note_number].filter(Boolean).join(" ") }), [list, q.items]);
 
   const columns = useMemo<TableColumn<TradeReturn>[]>(

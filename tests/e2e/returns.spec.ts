@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * RET-01 Returns, RET-02 Return record, RET-03 "Return goods" from the shipment (mock mode, the same screens the real API
+ * RET-01 Returns, RET-02 Return record and its "Return goods" drawer on the shipment (mock mode, the same screens the real API
  * serves): open a return from a shipment, agree it, create the re-import shipment; the list and its filters; 390 px layout.
  */
 
@@ -11,7 +11,7 @@ async function noHorizontalScroll(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 }
 
-test.describe("Returns (RET-01, RET-02, RET-03)", () => {
+test.describe("Returns (RET-01, RET-02)", () => {
   test("a return is opened from the shipment, agreed, and its re-import shipment created", async ({ page }) => {
     test.skip(cardTables(page), "desktop flow");
     await page.goto("/shipments/EXP-0412");
@@ -53,6 +53,16 @@ test.describe("Returns (RET-01, RET-02, RET-03)", () => {
     await dialog.getByLabel(/Why is it cancelled/).fill("Buyer accepted a discount");
     await dialog.getByRole("button", { name: "Cancel return" }).click();
     await expect(page.getByText("Cancelled", { exact: true }).first()).toBeVisible();
+  });
+
+  test("the re-import shipment link on an in-transit return opens that shipment", async ({ page }) => {
+    test.skip(cardTables(page), "desktop flow");
+    await page.goto("/returns");
+    await page.getByText("RET-26-0001").first().click();
+    await page.getByRole("link", { name: "IMP-0052", exact: true }).click();
+    await expect(page).toHaveURL(/\/shipments\/IMP-0052$/);
+    await expect(page.getByText("IMP-0052", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("This record doesn't exist")).toHaveCount(0);
   });
 
   test("the list shows the returns and filters by status", async ({ page }) => {

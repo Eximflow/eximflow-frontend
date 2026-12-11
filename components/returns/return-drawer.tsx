@@ -1,6 +1,6 @@
 "use client";
 
-// RET-03 Return goods: open a return from a shipment. Lines prefilled with what is still returnable, a reason per
+// RET-02 (create): "Return goods": open a return from a shipment. Lines prefilled with what is still returnable, a reason per
 // line, the resolution and "Goods come back". The shipment record's More menu opens it.
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState } from "react";
@@ -124,10 +124,22 @@ export function ReturnGoodsDrawer({ shipment, open, onClose }: { shipment: Shipm
         </>
       }
     >
-      <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4 px-5 py-4" data-screen="RET-03">
+      <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4 px-5 py-4" data-screen="RET-02">
         {formError && <Callout tone="block">{formError}</Callout>}
         {earlier.isLoading ? (
           <p className="m-0 text-[13px] text-ink-4">{t("returns.drawer.loading")}</p>
+        ) : earlier.error ? (
+          // Without the earlier returns the returnable quantities are unknown: don't offer lines to pick.
+          <Callout
+            tone="block"
+            action={
+              <Button size="sm" variant="secondary" onClick={() => void earlier.refetch()}>
+                {t("returns.drawer.retry")}
+              </Button>
+            }
+          >
+            {errorText(earlier.error)}
+          </Callout>
         ) : returnable.length === 0 ? (
           <Callout tone="info">{t("returns.drawer.nothing")}</Callout>
         ) : (

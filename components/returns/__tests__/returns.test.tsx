@@ -39,7 +39,8 @@ function renderIt(node: ReactNode) {
 const SHIPPED_ID = sid("sh", 13); // EXP-0412: 40 drums of dye, 1000 KGM; seeded return RET-26-0003 already took 400 KGM
 const OPEN_CREDIT = uid("return:3"); // open, credit note, goods come back
 const AGREED_REPLACEMENT = uid("return:2"); // agreed, replacement, nothing comes back
-const IN_TRANSIT = uid("return:1"); // in transit, with re-import IMP-0031
+const IN_TRANSIT = uid("return:1"); // in transit, with its credit note and re-import shipment IMP-0052 (both fixture records)
+const INVOICE_OF_SHIPPED = uid("inv:13"); // the shipments fixtures' invoice of EXP-0412 (INV-26-0313)
 
 beforeEach(() => {
   setApiMode("mock");
@@ -125,7 +126,7 @@ describe("AC1 return goods from a shipment", () => {
   });
 });
 
-const withInvoice = (id: string, version: number) => callOp("update_return", { path: { return_id: id }, body: { invoice_id: uid("invoice:1") }, ifMatch: `W/"${version}"` });
+const withInvoice = (id: string, version: number) => callOp("update_return", { path: { return_id: id }, body: { invoice_id: INVOICE_OF_SHIPPED }, ifMatch: `W/"${version}"` });
 
 describe("AC2 agree a credit-note return", () => {
   it("books the credit note and shows its number as a link to the invoice", async () => {
@@ -135,7 +136,7 @@ describe("AC2 agree a credit-note return", () => {
     fireEvent.click(screen.getByRole("button", { name: "Agree" }));
     expect(await screen.findByText("Credit note CN-26-0008 created")).toBeInTheDocument();
     const link = await screen.findByRole("link", { name: "CN-26-0008" });
-    expect(link).toHaveAttribute("href", `/payments/invoices/${uid("invoice:1")}`);
+    expect(link).toHaveAttribute("href", `/payments/invoices/${INVOICE_OF_SHIPPED}`);
     expect(screen.getByText("Agreed")).toBeInTheDocument();
   });
 
@@ -176,8 +177,15 @@ describe("AC3 re-import shipment", () => {
     renderIt(<ReturnScreen id={made.id} />);
     await screen.findByText(made.ref);
     fireEvent.click(await screen.findByRole("button", { name: "Create re-import shipment" }));
-    expect(await screen.findByText(/Re-import shipment IMP-0032 created/)).toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: "IMP-0032" })).toHaveAttribute("href", "/shipments/IMP-0032");
+    expect(await screen.findByText(/Re-import shipment IMP-\d+ created/)).toBeInTheDocument();
+    const after = await callOp("get_return", { path: { return_id: made.id } });
+    expect(after.reimport_shipment_ref).toMatch(/^IMP-\d{4}$/);
+    expect(await screen.findByRole("link", { name: after.reimport_shipment_ref! })).toHaveAttribute("href", `/shipments/${after.reimport_shipment_ref}`);
+    // a real import shipment, to the buyer, carrying the returned goods
+    const imp = await callOp("get_shipment", { path: { shipment_id: after.reimport_shipment_id! } });
+    expect(imp).toMatchObject({ ref: after.reimport_shipment_ref, trade_direction: "import", customer_id: made.buyer_id });
+    expect(imp.lines).toHaveLength(1);
+    expect(imp.lines[0]).toMatchObject({ quantity: "10", quantity_unit: "KGM", description: made.lines[0].description });
     expect(screen.queryByRole("button", { name: "Create re-import shipment" })).not.toBeInTheDocument();
   });
 
@@ -190,7 +198,10 @@ describe("AC3 re-import shipment", () => {
 
   it("an in-transit return already shows its re-import shipment", async () => {
     renderIt(<ReturnScreen id={IN_TRANSIT} />);
-    expect(await screen.findByRole("link", { name: "IMP-0031" })).toHaveAttribute("href", "/shipments/IMP-0031");
+    expect(await screen.findByRole("link", { name: "IMP-0052" })).toHaveAttribute("href", "/shipments/IMP-0052");
+    // the link lands: the seeded re-import shipment is a real import shipment
+    const seeded = await callOp("get_return", { path: { return_id: IN_TRANSIT } });
+    expect(await callOp("get_shipment", { path: { shipment_id: seeded.reimport_shipment_id! } })).toMatchObject({ ref: "IMP-0052", trade_direction: "import" });
     expect(screen.queryByRole("button", { name: "Create re-import shipment" })).not.toBeInTheDocument();
   });
 });
@@ -299,5 +310,137 @@ describe("AC5 list, filters and states", () => {
     renderIt(<ReturnScreen id="no-such-return" />);
     expect(await screen.findByText("This record doesn't exist")).toBeInTheDocument();
     expect(screen.getByText("We couldn't find that return.")).toBeInTheDocument();
+  });
+});
+
+describe("fix round: the seed and the mock behave like the backend", () => {
+  it("seeds lines from the fixture shipment's lines, and a credit note always has its invoice and note", async () => {
+    for (const id of [OPEN_CREDIT, AGREED_REPLACEMENT, IN_TRANSIT]) {
+      const r = await callOp("get_return", { path: { return_id: id } });
+      const ship = await callOp("get_shipment", { path: { shipment_id: r.shipment_id } });
+      const src = ship.lines.find((l) => l.id === r.lines[0].shipment_line_id)!;
+      expect(r.lines[0]).toMatchObject({ product_id: src.product_id, product_name: src.description, unit: src.quantity_unit, currency: src.value_currency });
+      expect(r.buyer_name).toBe(ship.customer_name);
+      if (r.credit_note_number) expect(r).toMatchObject({ invoice_id: expect.any(String), invoice_note_id: expect.any(String), invoice_number: expect.any(String) });
+    }
+    const first = await callOp("get_return", { path: { return_id: IN_TRANSIT } });
+    expect(first).toMatchObject({ credit_note_number: "CN-26-0007", invoice_number: "INV-26-0301" });
+    expect(first.invoice_note_id).toBeTruthy();
+  });
+
+  it("create_return raises buyer_not_found and invoice_not_for_shipment, and fills invoice_number", async () => {
+    const s = await shipment();
+    const line = { shipment_line_id: s.lines[0].id, quantity: "1", unit: s.lines[0].quantity_unit, reason: "quality" as const };
+    const body = { shipment_id: s.id, buyer_id: s.customer_id, resolution: "credit_note" as const, physical_return: false, lines: [line] };
+    expect(await code(callOp("create_return", { body: { ...body, buyer_id: uid("party:nobody") } }))).toBe("buyer_not_found");
+    expect(await code(callOp("create_return", { body: { ...body, invoice_id: uid("inv:1") } }))).toBe("invoice_not_for_shipment");
+    expect(await code(callOp("create_return", { body: { ...body, invoice_id: uid("inv:nope") } }))).toBe("invoice_not_found");
+    const made = await callOp("create_return", { body: { ...body, invoice_id: INVOICE_OF_SHIPPED } });
+    expect(made).toMatchObject({ invoice_id: INVOICE_OF_SHIPPED, invoice_number: "INV-26-0313" });
+    const open = await callOp("get_return", { path: { return_id: OPEN_CREDIT } });
+    expect(open.invoice_number).toBeNull();
+    expect(await code(callOp("update_return", { path: { return_id: OPEN_CREDIT }, body: { invoice_id: uid("inv:1") }, ifMatch: etag(open) }))).toBe("invoice_not_for_shipment");
+    expect((await callOp("update_return", { path: { return_id: OPEN_CREDIT }, body: { invoice_id: INVOICE_OF_SHIPPED }, ifMatch: etag(open) })).invoice_number).toBe("INV-26-0313");
+  });
+
+  it("create_return honours the Idempotency-Key: the same key makes one return", async () => {
+    const s = await shipment();
+    const body = { shipment_id: s.id, buyer_id: s.customer_id, resolution: "repair" as const, physical_return: false, lines: [{ shipment_line_id: s.lines[0].id, quantity: "5", unit: s.lines[0].quantity_unit, reason: "quality" as const }] };
+    const a = await callOp("create_return", { body, idempotencyKey: "key-1" });
+    const b = await callOp("create_return", { body, idempotencyKey: "key-1" });
+    const c = await callOp("create_return", { body, idempotencyKey: "key-2" });
+    expect(b.id).toBe(a.id);
+    expect(c.id).not.toBe(a.id);
+    expect((await callOp("list_returns", { query: { shipment_id: s.id } })).items).toHaveLength(3);
+  });
+});
+
+const etag = (r: { version: number }) => `W/"${r.version}"`;
+
+describe("fix round: the list filters on the server", () => {
+  it("sends one status, buyer and shipment as list_returns parameters", async () => {
+    const buyer = (await callOp("get_return", { path: { return_id: AGREED_REPLACEMENT } })).buyer_id;
+    nav.query = `f=status:in:agreed&f=buyer:in:${encodeURIComponent(buyer)}&f=shipment:in:${encodeURIComponent(sid("sh", 3))}`;
+    const real = ops.callOpLoose;
+    const seen: unknown[] = [];
+    vi.spyOn(ops, "callOpLoose").mockImplementation(((id: never, init: never) => {
+      if (id === ("list_returns" as never)) seen.push((init as { query?: unknown }).query);
+      return real(id, init);
+    }) as typeof ops.callOpLoose);
+    renderIt(<ReturnsScreen />);
+    const table = await screen.findByRole("table", { name: "Returns" });
+    await within(table).findByText("RET-26-0002");
+    expect(seen.at(-1)).toMatchObject({ status: "agreed", buyer_id: buyer, shipment_id: sid("sh", 3) });
+  });
+
+  it("leaves several statuses (a quick filter) to the loaded rows", async () => {
+    nav.query = "f=status:in:open,agreed";
+    const real = ops.callOpLoose;
+    const seen: { status?: unknown }[] = [];
+    vi.spyOn(ops, "callOpLoose").mockImplementation(((id: never, init: never) => {
+      if (id === ("list_returns" as never)) seen.push(((init as { query?: { status?: unknown } }).query ?? {}) as { status?: unknown });
+      return real(id, init);
+    }) as typeof ops.callOpLoose);
+    renderIt(<ReturnsScreen />);
+    const table = await screen.findByRole("table", { name: "Returns" });
+    await within(table).findByText("RET-26-0002");
+    expect(within(table).getByText("RET-26-0003")).toBeInTheDocument();
+    expect(within(table).queryByText("RET-26-0001")).not.toBeInTheDocument();
+    expect(seen.every((q) => q.status == null)).toBe(true);
+  });
+});
+
+describe("fix round: cancelling", () => {
+  it("is not offered once the return has its credit note or its re-import shipment", async () => {
+    await withInvoice(OPEN_CREDIT, 1);
+    const first = renderIt(<ReturnScreen id={OPEN_CREDIT} />);
+    await screen.findByRole("button", { name: "Cancel return" }); // open: nothing booked yet
+    fireEvent.click(screen.getByRole("button", { name: "Agree" }));
+    expect(await screen.findByText("Agreed")).toBeInTheDocument();
+    await screen.findByRole("button", { name: "Record in transit" });
+    expect(screen.queryByRole("button", { name: "Cancel return" })).not.toBeInTheDocument();
+    first.unmount();
+
+    const made = await physicalReturn();
+    await callOp("agree_return", { path: { return_id: made.id }, ifMatch: 'W/"1"' });
+    renderIt(<ReturnScreen id={made.id} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Create re-import shipment" }));
+    await screen.findByText(/Re-import shipment IMP-\d+ created/);
+    expect(screen.queryByRole("button", { name: "Cancel return" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the dialog open, with the reason and the error, when the server refuses", async () => {
+    renderIt(<ReturnScreen id={AGREED_REPLACEMENT} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Cancel return" }));
+    const dialog = await screen.findByRole("dialog", { name: "Cancel this return?" });
+    fireEvent.change(within(dialog).getByLabelText(/Why is it cancelled/), { target: { value: "Buyer accepted a discount" } });
+    const real = ops.callOpLoose;
+    const spy = vi.spyOn(ops, "callOpLoose").mockImplementation(((id: never, init: never) =>
+      id === ("transition_return" as never) ? Promise.reject(mockError(409, "This return already has a credit note or a re-import shipment: cancel those first.", { code: "cancel_has_records" })) : real(id, init)) as typeof ops.callOpLoose);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel return" }));
+    expect(await within(dialog).findByText(/already has a credit note or a re-import shipment/)).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Cancel this return?" })).toBeInTheDocument();
+    expect(within(dialog).getByLabelText(/Why is it cancelled/)).toHaveValue("Buyer accepted a discount");
+
+    spy.mockRestore(); // the retry goes through: now it closes
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel return" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Cancel this return?" })).not.toBeInTheDocument());
+    expect(await screen.findByText("Cancelled")).toBeInTheDocument();
+  });
+});
+
+describe("fix round: the drawer when the earlier returns fail to load", () => {
+  it("shows the error with a retry and offers no lines until it loads", async () => {
+    const s = await shipment();
+    const real = ops.callOpLoose;
+    const spy = vi.spyOn(ops, "callOpLoose").mockImplementation(((id: never, init: never) =>
+      id === ("list_returns" as never) ? Promise.reject(mockError(500, "The returns couldn't be read.", { code: "internal_error" })) : real(id, init)) as typeof ops.callOpLoose);
+    renderIt(<ReturnGoodsDrawer shipment={s} open onClose={vi.fn()} />);
+    expect(await screen.findByText(/hit a problem on its side/)).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(screen.queryByText("Nothing on this shipment can still be returned.")).not.toBeInTheDocument();
+    spy.mockRestore();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByRole("checkbox", { name: /Reactive Red 195/ })).toBeInTheDocument();
   });
 });

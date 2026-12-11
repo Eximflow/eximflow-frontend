@@ -1177,6 +1177,7 @@
       "cancel": "Annulla",
       "submit": "Apri il reso",
       "loading": "Verifica di ciò che si può ancora rendere…",
+      "retry": "Riprova",
       "nothing": "Di questa spedizione non si può più rendere nulla.",
       "lines": "Righe della spedizione",
       "lineFact": "Spedito {shipped} {unit} · restituibile {returnable}",

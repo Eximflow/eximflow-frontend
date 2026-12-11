@@ -1197,6 +1197,7 @@
       "cancel": "Cancelar",
       "submit": "Abrir devolución",
       "loading": "Comprobando qué se puede devolver…",
+      "retry": "Reintentar",
       "nothing": "Ya no se puede devolver nada de este envío.",
       "lines": "Líneas del envío",
       "lineFact": "Enviado {shipped} {unit} · devolvible {returnable}",

@@ -1197,6 +1197,7 @@
       "cancel": "Annuler",
       "submit": "Ouvrir le retour",
       "loading": "Vérification de ce qui peut encore être retourné…",
+      "retry": "Réessayer",
       "nothing": "Plus rien ne peut être retourné sur cette expédition.",
       "lines": "Lignes de l’expédition",
       "lineFact": "Expédié {shipped} {unit} · retournable {returnable}",

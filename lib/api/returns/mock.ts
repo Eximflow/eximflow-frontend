@@ -2,14 +2,19 @@
  * Mock operations for returns (RET-01, RET-02), raising the backend's problems and codes (`details.code`):
  * `quantity_exceeds_shipped` (with `shipment_line_id`, `available`, `unit`), `line_not_on_shipment`, `shipment_not_export`,
  * `duplicate_line`, `unit_not_on_line`, `not_editable`, `transition_not_allowed`, `reason_required`,
- * `credit_note_not_possible`, `reimport_not_agreed`, `reimport_exists`, `reimport_not_applicable`, `permission_denied`.
- * Shipments come from the shipments mock through `get_shipment`.
+ * `credit_note_not_possible`, `reimport_not_agreed`, `reimport_exists`, `reimport_not_applicable`, `permission_denied`,
+ * `buyer_not_found`, `buyer_not_on_shipment`, `invoice_not_found`, `invoice_not_for_shipment`.
+ * Shipments come from the shipments mock through `get_shipment`; the re-import shipment is a real import shipment made
+ * through `create_shipment`; invoices are checked through `get_invoice`.
  */
+import { etagOf } from "@/lib/api/core/etag";
 import { callOp, defineMockOp } from "@/lib/api/core/ops";
 import { createMockStore, fromNow, mockError, mockResponse, DAY } from "@/lib/api/core/mock";
 import * as D from "@/lib/api/payments/decimal";
 import { conflict, requirePermission, unprocessable } from "@/lib/api/shipment-ops/errors";
 import { partyId, sid, uid } from "@/lib/api/shipments/mock/ids";
+import { partyName } from "@/lib/api/shipments/mock/fixtures";
+import { shipmentsDb } from "@/lib/api/shipments/mock/state";
 import { agreePermission, nextMoves } from "./logic";
 import type { ReturnLine, ReturnLineIn, ReturnReason, ReturnResolution, TradeReturn } from "./types";
 
@@ -35,31 +40,42 @@ const totalsOf = (lines: ReturnLine[]): TradeReturn["totals"] => {
   return { value: D.sum(valued.map((l) => l.value)), currency: valued[0].currency };
 };
 
+/** The shipments fixtures' record of a shipment, read synchronously (the seed is built before any operation runs). */
+function fixtureShipment(n: number) {
+  const rec = shipmentsDb().shipments.get(sid("sh", n));
+  if (!rec) throw new Error(`The shipments fixtures have no shipment ${n}`);
+  return rec;
+}
+
 function seed(): TradeReturn[] {
-  const mk = (n: number, shipmentN: number, shipmentRef: string, buyer: string, buyerName: string, over: Partial<TradeReturn>, qty: string, reason: ReturnReason): TradeReturn => {
+  const mk = (n: number, shipmentN: number, buyer: string, over: Partial<TradeReturn>, qty: string, reason: ReturnReason): TradeReturn => {
+    const rec = fixtureShipment(shipmentN);
+    const src = rec.lines[0];
+    const currency = src.value_currency ?? null;
+    const value = src.value_amount && currency ? D.roundMoney(D.mul(D.div(src.value_amount, src.quantity), qty), currency) : null;
     const line: ReturnLine = {
       id: uid(`return-line:${n}`),
-      shipment_line_id: uid(`line:${shipmentN}:0`),
+      shipment_line_id: src.id,
       invoice_line_id: null,
       line_no: 1,
-      product_id: uid("product:dye"),
-      product_name: "Reactive Red 195 dye, 150% strength",
-      description: "Reactive Red 195 dye, 150% strength",
+      product_id: src.product_id ?? uid("product:dye"),
+      product_name: src.description,
+      description: src.description,
       quantity: qty,
-      unit: "KGM",
+      unit: src.quantity_unit,
       reason,
       reason_label: REASON_LABELS[reason],
       note: reason === "damage" ? "Drums dented" : null,
-      value: D.roundMoney(D.mul(qty, "11.2"), "EUR"),
-      currency: "EUR",
+      value,
+      currency: value ? currency : null,
     };
     const base: TradeReturn = {
       id: uid(`return:${n}`),
       ref: `RET-26-${String(n).padStart(4, "0")}`,
       buyer_id: buyer,
-      buyer_name: buyerName,
-      shipment_id: sid("sh", shipmentN),
-      shipment_ref: shipmentRef,
+      buyer_name: partyName(buyer),
+      shipment_id: rec.row.id,
+      shipment_ref: rec.row.ref,
       invoice_id: null,
       invoice_number: null,
       lines: [line],
@@ -72,7 +88,7 @@ function seed(): TradeReturn[] {
       credit_note_number: null,
       reimport_shipment_id: null,
       reimport_shipment_ref: null,
-      totals: { value: line.value, currency: "EUR" },
+      totals: { value: line.value, currency: line.currency },
       next_step: null,
       entity_id: uid("entity:main"),
       created_at: fromNow(-n * DAY),
@@ -82,10 +98,30 @@ function seed(): TradeReturn[] {
     out.resolution_label = RESOLUTION_LABELS[out.resolution];
     return out;
   };
+  // RET-26-0001 is in transit: its credit note is booked against the shipment's fixture invoice and its re-import
+  // shipment is a fixture import shipment, so every link on the record lands.
+  const invoice = shipmentsDb().related.invoices.find((i) => i.shipment_id === sid("sh", 1));
+  const reimport = fixtureShipment(18);
   return [
-    mk(3, 13, "EXP-0412", partyId("lyon"), "Maison Lyonnaise Textiles SAS", {}, "400", "damage"),
-    mk(2, 3, "EXP-0402", partyId("al-noor"), "Al Noor Foodstuff Trading LLC", { resolution: "replacement", physical_return: false, status: "agreed", version: 2 }, "50", "quality"),
-    mk(1, 1, "EXP-0418", partyId("rhein-chemie"), "Rhein Chemie Handel GmbH", { status: "in_transit", invoice_number: "INV-26-0102", credit_note_number: "CN-26-0007", reimport_shipment_id: uid("shipment:imp-0031"), reimport_shipment_ref: "IMP-0031", version: 4 }, "120", "wrong_item"),
+    mk(3, 13, partyId("lyon"), {}, "400", "damage"),
+    mk(2, 3, partyId("al-noor"), { resolution: "replacement", physical_return: false, status: "agreed", version: 2 }, "50", "quality"),
+    mk(
+      1,
+      1,
+      partyId("rhein-chemie"),
+      {
+        status: "in_transit",
+        invoice_id: invoice?.id ?? null,
+        invoice_number: invoice?.ref ?? null,
+        invoice_note_id: invoice ? uid("note:return:1") : null,
+        credit_note_number: invoice ? "CN-26-0007" : null,
+        reimport_shipment_id: reimport.row.id,
+        reimport_shipment_ref: reimport.row.ref,
+        version: 4,
+      },
+      "120",
+      "wrong_item",
+    ),
   ];
 }
 
@@ -108,6 +144,33 @@ async function getShipment(id: string) {
     return await callOp("get_shipment", { path: { shipment_id: id } });
   } catch {
     throw mockError(404, "We couldn't find that shipment in this workspace.", { code: "shipment_not_found" }, "Not found");
+  }
+}
+
+/** The backend's `_check_invoice`: the invoice exists and belongs to the shipment and its buyer. Returns its number. */
+async function checkInvoice(invoiceId: string, shipment: Shipment): Promise<string | null> {
+  let invoice: Awaited<ReturnType<typeof getInvoice>>;
+  try {
+    invoice = await getInvoice(invoiceId);
+  } catch {
+    throw mockError(404, "We couldn't find that invoice in this workspace.", { code: "invoice_not_found" }, "Not found");
+  }
+  if (invoice.shipment_id !== shipment.id || invoice.customer_id !== shipment.customer_id) {
+    throw unprocessable("invoice_not_for_shipment", `Invoice ${invoice.ref ?? "(draft)"} isn't an invoice of shipment ${shipment.ref}.`);
+  }
+  return invoice.ref ?? null;
+}
+/**
+ * `get_invoice`, then the shipments fixtures' own invoices: the payments demo keeps its own shipment and buyer ids, so the
+ * invoices the shipments demo shows (and the seeded credit note's) are only known there.
+ */
+async function getInvoice(id: string): Promise<{ ref: string | null; shipment_id: string | null; customer_id: string }> {
+  try {
+    return await callOp("get_invoice", { path: { invoice_id: id } });
+  } catch (e) {
+    const fixture = shipmentsDb().related.invoices.find((i) => i.id === id);
+    if (!fixture) throw e;
+    return fixture;
   }
 }
 
@@ -183,12 +246,18 @@ export function registerReturnMocks(): void {
 
   defineMockOp("get_return", ({ path }) => mockResponse(find(path!.return_id)));
 
-  defineMockOp("create_return", async ({ body }) => {
+  const created = new Map<string, string>(); // Idempotency-Key → the return it made
+
+  defineMockOp("create_return", async ({ body, idempotencyKey }) => {
     requirePermission("trade:write");
+    const again = idempotencyKey ? created.get(idempotencyKey) : undefined;
+    if (again && store.has(again)) return mockResponse(store.get(again));
     const b = body!;
     const shipment = await getShipment(b.shipment_id);
     if (shipment.trade_direction === "import") throw unprocessable("shipment_not_export", `Only goods we exported can be returned: ${shipment.ref} is an import.`);
+    if (!partyName(b.buyer_id)) throw mockError(404, "We couldn't find that buyer in this workspace.", { code: "buyer_not_found" }, "Not found");
     if (shipment.customer_id !== b.buyer_id) throw unprocessable("buyer_not_on_shipment", `That buyer isn't the customer on shipment ${shipment.ref}.`);
+    const invoiceNumber = b.invoice_id ? await checkInvoice(b.invoice_id, shipment) : null;
     const lines = buildLines(shipment, b.lines);
     counter += 1;
     const row = store.create(
@@ -200,7 +269,7 @@ export function registerReturnMocks(): void {
         shipment_id: shipment.id,
         shipment_ref: shipment.ref,
         invoice_id: b.invoice_id ?? null,
-        invoice_number: null,
+        invoice_number: invoiceNumber,
         lines,
         resolution: b.resolution,
         resolution_label: RESOLUTION_LABELS[b.resolution],
@@ -218,6 +287,7 @@ export function registerReturnMocks(): void {
         version: 1,
       }),
     );
+    if (idempotencyKey) created.set(idempotencyKey, row.id);
     return mockResponse(row);
   });
 
@@ -230,7 +300,10 @@ export function registerReturnMocks(): void {
     if (b.lines) patch.lines = buildLines(await getShipment(cur.shipment_id), b.lines, cur.id);
     if (b.resolution) patch.resolution = b.resolution;
     if (b.physical_return != null) patch.physical_return = b.physical_return;
-    if ("invoice_id" in b) patch.invoice_id = b.invoice_id ?? null;
+    if ("invoice_id" in b) {
+      patch.invoice_id = b.invoice_id ?? null;
+      patch.invoice_number = b.invoice_id ? await checkInvoice(b.invoice_id, await getShipment(cur.shipment_id)) : null;
+    }
     return mockResponse(store.update(cur.id, withDerived({ ...cur, ...patch }), ifMatch));
   });
 
@@ -252,16 +325,51 @@ export function registerReturnMocks(): void {
     return mockResponse(store.update(cur.id, patch, ifMatch));
   });
 
-  defineMockOp("create_reimport_shipment", ({ path, ifMatch }) => {
+  defineMockOp("create_reimport_shipment", async ({ path, ifMatch }) => {
     requirePermission("trade:write");
     const cur = find(path!.return_id);
     if (!cur.physical_return) throw conflict("reimport_not_applicable", "Nothing comes back on this return, so there is nothing to re-import.");
     if (cur.reimport_shipment_id) throw conflict("reimport_exists", `This return already has its re-import shipment (${cur.reimport_shipment_ref}).`, { ref: cur.reimport_shipment_ref ?? "" });
     if (cur.status === "open") throw conflict("reimport_not_agreed", "Agree the return before creating its re-import shipment.");
     if (!["agreed", "in_transit", "received"].includes(cur.status)) throw conflict("not_editable", `This return is ${cur.status} and can't be changed any more.`, { status: cur.status });
-    const ref = `IMP-${String(31 + store.all().filter((r) => r.reimport_shipment_id).length).padStart(4, "0")}`;
-    store.update(cur.id, { reimport_shipment_id: uid(`shipment:${ref}`), reimport_shipment_ref: ref }, ifMatch);
-    return mockResponse({ shipment_id: uid(`shipment:${ref}`), ref });
+    // The goods come back on a real import shipment (the shipments mock registers it), the way the backend's coordinator makes it.
+    const original = await getShipment(cur.shipment_id);
+    const made = await callOp("create_shipment", {
+      body: {
+        trade_direction: "import",
+        trade_flow: "direct",
+        customer_id: cur.buyer_id,
+        mode: original.mode,
+        is_fcl: original.is_fcl,
+        origin_country: original.destination_country,
+        destination_country: original.origin_country ?? "IN",
+        pol: original.pod,
+        pod: original.pol,
+        incoterm: original.incoterm,
+        incoterm_place: original.incoterm_place,
+        payment_method: original.payment_method,
+        notes: `Re-import of ${original.ref} (${cur.ref}).`,
+      },
+    });
+    for (const l of cur.lines) {
+      const source = original.lines.find((x) => x.id === l.shipment_line_id);
+      await callOp("add_line", {
+        path: { shipment_id: made.id },
+        body: {
+          product_id: l.product_id,
+          description: l.description ?? l.product_name ?? source?.description ?? "Returned goods",
+          hs_code: source?.hs_code ?? null,
+          quantity: l.quantity,
+          quantity_unit: l.unit,
+          value_amount: l.value,
+          value_currency: l.currency,
+          origin_country: source?.origin_country ?? null,
+        },
+        ifMatch: etagOf(made),
+      });
+    }
+    store.update(cur.id, { reimport_shipment_id: made.id, reimport_shipment_ref: made.ref }, ifMatch);
+    return mockResponse({ shipment_id: made.id, ref: made.ref });
   });
 
   defineMockOp("transition_return", ({ path, body, ifMatch }) => {

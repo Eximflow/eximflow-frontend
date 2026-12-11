@@ -1197,6 +1197,7 @@
       "cancel": "Cancel",
       "submit": "Open return",
       "loading": "Checking what is still returnable…",
+      "retry": "Try again",
       "nothing": "Nothing on this shipment can still be returned.",
       "lines": "Shipment lines",
       "lineFact": "Shipped {shipped} {unit} · returnable {returnable}",
