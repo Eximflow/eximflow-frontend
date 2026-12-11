@@ -6440,6 +6440,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/letters-of-credit/{letter_of_credit_id}/clause-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Review an LC's 46A/47A clauses with AI against the order and shipment
+         * @description Findings whose quote is not verbatim in their clause are dropped. A re-run supersedes the
+         *     previous run's open findings. 403 without the LC role's write permission; 404 not found; 422
+         *     `lc_clause_review_no_clauses` / `lc_clause_review_failed`; 503 `lc_clause_review_deferred`.
+         */
+        post: operations["review_lc_clauses"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/letters-of-credit/{letter_of_credit_id}/links": {
         parameters: {
             query?: never;
@@ -7276,7 +7298,7 @@ export interface paths {
          * Money about to be lost or left unclaimed
          * @description One line per record with the amount, due date, a plain sentence and the next step, largest
          *     first in the base currency; totals per kind and overall, and what was recovered this fiscal
-         *     year.
+         *     year. With AI on, the latest snapshot's rank and sentence per line (`order=ai` sorts by it).
          */
         get: operations["money_at_risk"];
         put?: never;
@@ -7321,9 +7343,31 @@ export interface paths {
         /**
          * Refresh the money-at-risk snapshot now
          * @description Runs the nightly snapshot for this workspace now (what was recovered or lost since the
-         *     last one), then returns the list.
+         *     last one; with AI on, a new ranking), then returns the list.
          */
         post: operations["refresh_money_at_risk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/money-at-risk/{item_key}/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft the next step of an item; it waits in Approvals
+         * @description A message to the chosen party (a claim follow-up, a letter to the bank, a reminder):
+         *     written by AI from the item's facts, or from the template with AI off. Nothing is sent until
+         *     a person approves it in Approvals.
+         */
+        post: operations["draft_money_at_risk"];
         delete?: never;
         options?: never;
         head?: never;
@@ -26516,7 +26560,7 @@ export interface components {
          * DraftKind
          * @enum {string}
          */
-        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product";
+        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "lc_application" | "registration" | "company_profile";
         /** DraftKindFieldRead */
         DraftKindFieldRead: {
             /** Label */
@@ -26534,7 +26578,7 @@ export interface components {
              * Reason
              * @enum {string}
              */
-            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price" | "no_valid_hs_code" | "hs_suggest_unavailable";
+            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price" | "no_valid_hs_code" | "hs_suggest_unavailable" | "purchase_order_required" | "purchase_order_not_priced" | "registration_type_unknown" | "registration_invalid";
         };
         /** DraftRunRead */
         DraftRunRead: {
@@ -33460,6 +33504,32 @@ export interface components {
             status: components["schemas"]["LCStatus"];
         };
         /**
+         * LCClauseReviewRead
+         * @description The findings kept, each an open AI suggestion on the LC with its verbatim quote. Findings
+         *     whose quote was not in their clause were dropped (`dropped`). Earlier open findings of the
+         *     review on this LC were superseded (`superseded`). The scrutiny checklist is not changed.
+         */
+        LCClauseReviewRead: {
+            /**
+             * Ai Run Id
+             * Format: uuid
+             */
+            ai_run_id: string;
+            /** Clauses Reviewed */
+            clauses_reviewed: number;
+            /** Dropped */
+            dropped: number;
+            /** Findings */
+            findings: components["schemas"]["AISuggestionRead"][];
+            /**
+             * Letter Of Credit Id
+             * Format: uuid
+             */
+            letter_of_credit_id: string;
+            /** Superseded */
+            superseded: number;
+        };
+        /**
          * LCConditionKind
          * @enum {string}
          */
@@ -37382,6 +37452,7 @@ export interface components {
         };
         /** MoneyAtRisk */
         MoneyAtRisk: {
+            ai?: components["schemas"]["MoneyAtRiskAI"] | null;
             /**
              * As Of
              * Format: date
@@ -37413,6 +37484,24 @@ export interface components {
             truncated: boolean;
         };
         /**
+         * MoneyAtRiskAI
+         * @description The latest AI ranking (#671).
+         */
+        MoneyAtRiskAI: {
+            /** Items Ranked */
+            items_ranked: number;
+            /**
+             * Ranked At
+             * Format: date-time
+             */
+            ranked_at: string;
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+        };
+        /**
          * MoneyAtRiskAction
          * @description The next step, as a code and a label (nothing is drafted or sent here).
          */
@@ -37434,6 +37523,37 @@ export interface components {
             total: components["schemas"]["MoneyFigure"];
         };
         /**
+         * MoneyAtRiskDraftRequest
+         * @description Draft the next step of one item as a message that waits in Approvals.
+         */
+        MoneyAtRiskDraftRequest: {
+            /** Channel */
+            channel?: ("email" | "whatsapp") | null;
+            /** Contact Id */
+            contact_id?: string | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Party Id
+             * Format: uuid
+             */
+            party_id: string;
+        };
+        /** MoneyAtRiskDraftResult */
+        MoneyAtRiskDraftResult: {
+            /** Ai Drafted */
+            ai_drafted: boolean;
+            /**
+             * Approval Id
+             * Format: uuid
+             */
+            approval_id: string;
+            /** Status */
+            status: string;
+            /** Summary */
+            summary: string;
+        };
+        /**
          * MoneyAtRiskKind
          * @description In this order everywhere (the `kinds` totals of the response).
          * @enum {string}
@@ -37450,6 +37570,10 @@ export interface components {
         };
         /** MoneyAtRiskLine */
         MoneyAtRiskLine: {
+            /** Ai Explanation */
+            ai_explanation?: string | null;
+            /** Ai Rank */
+            ai_rank?: number | null;
             /** Amount */
             amount: string;
             /** Base Amount */
@@ -37474,7 +37598,11 @@ export interface components {
             kind_label: string;
             subject: components["schemas"]["AlertSubject"];
             suggested_action: components["schemas"]["MoneyAtRiskAction"];
+            /** Suggested Party Id */
+            suggested_party_id?: string | null;
         };
+        /** @enum {string} */
+        MoneyAtRiskOrder: "default" | "ai";
         /**
          * MoneyFigure
          * @description A figure per currency (never summed across currencies) and in the base currency at the
@@ -90230,6 +90358,82 @@ export interface operations {
             };
         };
     };
+    review_lc_clauses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                letter_of_credit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LCClauseReviewRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     link_letter_of_credit: {
         parameters: {
             query?: never;
@@ -95089,6 +95293,8 @@ export interface operations {
             query?: {
                 /** @description Only these kinds */
                 kind?: components["schemas"]["MoneyAtRiskKind"][] | null;
+                /** @description `ai`: the latest AI ranking first, then the rest in the default order */
+                order?: components["schemas"]["MoneyAtRiskOrder"];
             };
             header?: never;
             path?: never;
@@ -95234,6 +95440,87 @@ export interface operations {
             };
             /** @description Your role doesn't allow this. */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    draft_money_at_risk: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The item's `key` */
+                item_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoneyAtRiskDraftRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoneyAtRiskDraftResult"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

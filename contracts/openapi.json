@@ -37912,7 +37912,10 @@
           "message",
           "sales_order",
           "purchase_order",
-          "product"
+          "product",
+          "lc_application",
+          "registration",
+          "company_profile"
         ],
         "title": "DraftKind",
         "type": "string"
@@ -37957,7 +37960,11 @@
               "supplier_required",
               "no_cost_price",
               "no_valid_hs_code",
-              "hs_suggest_unavailable"
+              "hs_suggest_unavailable",
+              "purchase_order_required",
+              "purchase_order_not_priced",
+              "registration_type_unknown",
+              "registration_invalid"
             ],
             "title": "Reason",
             "type": "string"
@@ -60641,6 +60648,53 @@
         "title": "LCApplicationSubmitted",
         "type": "object"
       },
+      "LCClauseReviewRead": {
+        "description": "The findings kept, each an open AI suggestion on the LC with its verbatim quote. Findings\nwhose quote was not in their clause were dropped (`dropped`). Earlier open findings of the\nreview on this LC were superseded (`superseded`). The scrutiny checklist is not changed.",
+        "properties": {
+          "ai_run_id": {
+            "format": "uuid",
+            "title": "Ai Run Id",
+            "type": "string"
+          },
+          "clauses_reviewed": {
+            "minimum": 0.0,
+            "title": "Clauses Reviewed",
+            "type": "integer"
+          },
+          "dropped": {
+            "minimum": 0.0,
+            "title": "Dropped",
+            "type": "integer"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/AISuggestionRead"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "letter_of_credit_id": {
+            "format": "uuid",
+            "title": "Letter Of Credit Id",
+            "type": "string"
+          },
+          "superseded": {
+            "minimum": 0.0,
+            "title": "Superseded",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "letter_of_credit_id",
+          "ai_run_id",
+          "clauses_reviewed",
+          "findings",
+          "dropped",
+          "superseded"
+        ],
+        "title": "LCClauseReviewRead",
+        "type": "object"
+      },
       "LCConditionKind": {
         "enum": [
           "must_show_field",
@@ -74320,6 +74374,16 @@
       },
       "MoneyAtRisk": {
         "properties": {
+          "ai": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MoneyAtRiskAI"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "as_of": {
             "format": "date",
             "title": "As Of",
@@ -74401,6 +74465,32 @@
         "title": "MoneyAtRisk",
         "type": "object"
       },
+      "MoneyAtRiskAI": {
+        "description": "The latest AI ranking (#671).",
+        "properties": {
+          "items_ranked": {
+            "title": "Items Ranked",
+            "type": "integer"
+          },
+          "ranked_at": {
+            "format": "date-time",
+            "title": "Ranked At",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ranked_at",
+          "run_id",
+          "items_ranked"
+        ],
+        "title": "MoneyAtRiskAI",
+        "type": "object"
+      },
       "MoneyAtRiskAction": {
         "description": "The next step, as a code and a label (nothing is drafted or sent here).",
         "properties": {
@@ -74453,6 +74543,90 @@
         "title": "MoneyAtRiskBlock",
         "type": "object"
       },
+      "MoneyAtRiskDraftRequest": {
+        "additionalProperties": false,
+        "description": "Draft the next step of one item as a message that waits in Approvals.",
+        "properties": {
+          "channel": {
+            "anyOf": [
+              {
+                "enum": [
+                  "email",
+                  "whatsapp"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "contact_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Id"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "party_id": {
+            "format": "uuid",
+            "title": "Party Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "party_id"
+        ],
+        "title": "MoneyAtRiskDraftRequest",
+        "type": "object"
+      },
+      "MoneyAtRiskDraftResult": {
+        "properties": {
+          "ai_drafted": {
+            "title": "Ai Drafted",
+            "type": "boolean"
+          },
+          "approval_id": {
+            "format": "uuid",
+            "title": "Approval Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "approval_id",
+          "summary",
+          "status",
+          "ai_drafted"
+        ],
+        "title": "MoneyAtRiskDraftResult",
+        "type": "object"
+      },
       "MoneyAtRiskKind": {
         "description": "In this order everywhere (the `kinds` totals of the response).",
         "enum": [
@@ -74497,6 +74671,28 @@
       },
       "MoneyAtRiskLine": {
         "properties": {
+          "ai_explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Explanation"
+          },
+          "ai_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Rank"
+          },
           "amount": {
             "title": "Amount",
             "type": "string"
@@ -74564,6 +74760,18 @@
           },
           "suggested_action": {
             "$ref": "#/components/schemas/MoneyAtRiskAction"
+          },
+          "suggested_party_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Party Id"
           }
         },
         "required": [
@@ -74582,6 +74790,13 @@
         ],
         "title": "MoneyAtRiskLine",
         "type": "object"
+      },
+      "MoneyAtRiskOrder": {
+        "enum": [
+          "default",
+          "ai"
+        ],
+        "type": "string"
       },
       "MoneyFigure": {
         "description": "A figure per currency (never summed across currencies) and in the base currency at the\nrates the response lists; `base` is null while a currency in it has no rate.",
@@ -196896,6 +197111,108 @@
         ]
       }
     },
+    "/api/v1/letters-of-credit/{letter_of_credit_id}/clause-review": {
+      "post": {
+        "description": "Findings whose quote is not verbatim in their clause are dropped. A re-run supersedes the\nprevious run's open findings. 403 without the LC role's write permission; 404 not found; 422\n`lc_clause_review_no_clauses` / `lc_clause_review_failed`; 503 `lc_clause_review_deferred`.",
+        "operationId": "review_lc_clauses",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "letter_of_credit_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Letter Of Credit Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LCClauseReviewRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Review an LC's 46A/47A clauses with AI against the order and shipment",
+        "tags": [
+          "letters of credit"
+        ],
+        "x-screens": [
+          "LC-03b"
+        ]
+      }
+    },
     "/api/v1/letters-of-credit/{letter_of_credit_id}/links": {
       "post": {
         "description": "Link a sales order or a shipment (a shipment without an LC gets this one as its own).",
@@ -204373,7 +204690,7 @@
     },
     "/api/v1/money-at-risk": {
       "get": {
-        "description": "One line per record with the amount, due date, a plain sentence and the next step, largest\nfirst in the base currency; totals per kind and overall, and what was recovered this fiscal\nyear.",
+        "description": "One line per record with the amount, due date, a plain sentence and the next step, largest\nfirst in the base currency; totals per kind and overall, and what was recovered this fiscal\nyear. With AI on, the latest snapshot's rank and sentence per line (`order=ai` sorts by it).",
         "operationId": "money_at_risk",
         "parameters": [
           {
@@ -204395,6 +204712,17 @@
               ],
               "description": "Only these kinds",
               "title": "Kind"
+            }
+          },
+          {
+            "description": "`ai`: the latest AI ranking first, then the rest in the default order",
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/MoneyAtRiskOrder",
+              "default": "default",
+              "description": "`ai`: the latest AI ranking first, then the rest in the default order"
             }
           }
         ],
@@ -204559,7 +204887,7 @@
     },
     "/api/v1/money-at-risk/refresh": {
       "post": {
-        "description": "Runs the nightly snapshot for this workspace now (what was recovered or lost since the\nlast one), then returns the list.",
+        "description": "Runs the nightly snapshot for this workspace now (what was recovered or lost since the\nlast one; with AI on, a new ranking), then returns the list.",
         "operationId": "refresh_money_at_risk",
         "parameters": [
           {
@@ -204652,6 +204980,120 @@
           }
         ],
         "summary": "Refresh the money-at-risk snapshot now",
+        "tags": [
+          "money at risk"
+        ],
+        "x-screens": [
+          "HOM-04"
+        ]
+      }
+    },
+    "/api/v1/money-at-risk/{item_key}/draft": {
+      "post": {
+        "description": "A message to the chosen party (a claim follow-up, a letter to the bank, a reminder):\nwritten by AI from the item's facts, or from the template with AI off. Nothing is sent until\na person approves it in Approvals.",
+        "operationId": "draft_money_at_risk",
+        "parameters": [
+          {
+            "description": "The item's `key`",
+            "in": "path",
+            "name": "item_key",
+            "required": true,
+            "schema": {
+              "description": "The item's `key`",
+              "maxLength": 130,
+              "title": "Item Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoneyAtRiskDraftRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoneyAtRiskDraftResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Draft the next step of an item; it waits in Approvals",
         "tags": [
           "money at risk"
         ],
