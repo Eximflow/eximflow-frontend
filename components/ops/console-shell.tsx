@@ -23,6 +23,7 @@ type NavKey = "insights" | "credits" | "signups" | "workspaces";
 export const OPS_NAV: readonly { key: NavKey; href: string }[] = [
   { key: "insights", href: "/ops/insights" },
   { key: "signups", href: "/ops/signups" },
+  { key: "workspaces", href: "/ops/workspaces" }, // #267
 ];
 
 export function OpsConsole({ children }: { children: ReactNode }) {

@@ -208,5 +208,204 @@
     "reason": "Motif : {reason}",
     "alreadyDecided": "Cette inscription a déjà fait l'objet d'une décision.",
     "decisionFailed": "Impossible d'enregistrer la décision."
+  },
+  "workspaces": {
+    "title": "Espaces de travail",
+    "intro": "Tous les espaces de travail d'EximFlow : formule, statut et personnes. Suspendez-le ou reprenez-le, coupez l'IA et fixez des limites d'usage. Aucune donnée métier n'est affichée.",
+    "search": "Rechercher par nom",
+    "filter": {
+      "label": "Statut",
+      "any": "Tous",
+      "none": "Actifs",
+      "pending_approval": "En attente d'approbation",
+      "suspended": "En pause",
+      "declined": "Refusés"
+    },
+    "hold": {
+      "none": "Actif",
+      "pending_approval": "En attente d'approbation",
+      "suspended": "En pause chez EximFlow",
+      "declined": "Refusé",
+      "suspend": {
+        "button": "Suspendre",
+        "title": "Suspendre {name} ?",
+        "body": "Ses membres peuvent se connecter mais ne peuvent pas utiliser EximFlow tant que vous ne le reprenez pas. Leurs données sont conservées.",
+        "reason": "Motif (interne)",
+        "reasonHint": "Les membres ne le voient pas.",
+        "reasonRequired": "Saisissez un motif.",
+        "confirm": "Suspendre",
+        "done": "{name} suspendu."
+      },
+      "resume": {
+        "button": "Reprendre",
+        "title": "Reprendre {name} ?",
+        "body": "Ses membres pourront de nouveau utiliser EximFlow tout de suite.",
+        "note": "Note (facultative)",
+        "confirm": "Reprendre",
+        "done": "{name} repris."
+      },
+      "cancel": "Annuler",
+      "conflict": "Le statut de cet espace de travail a changé. Rechargez.",
+      "failed": "Impossible de changer le statut."
+    },
+    "holdSince": {
+      "pending_approval": "En attente d'approbation depuis le {date}",
+      "suspended": "En pause chez EximFlow depuis le {date}",
+      "declined": "Refusé depuis le {date}"
+    },
+    "holdReason": "Motif (interne) : {reason}",
+    "table": {
+      "label": "Espaces de travail",
+      "workspace": "Espace de travail",
+      "country": "Pays",
+      "created": "Créé",
+      "plan": "Formule",
+      "status": "Statut",
+      "members": "Membres",
+      "credits": "Crédits",
+      "open": "Ouvrir {name}"
+    },
+    "noPlan": "Sans formule",
+    "empty": "Aucun espace de travail pour l'instant.",
+    "emptyFilter": "Aucun espace de travail ne correspond.",
+    "error": "Impossible de charger les espaces de travail.",
+    "back": "Tous les espaces de travail",
+    "notFound": "Cet espace de travail n'existe pas ou a été supprimé.",
+    "detailError": "Impossible de charger cet espace de travail.",
+    "created": "Créé le {date}",
+    "section": {
+      "status": "Formule et statut",
+      "members": "Membres",
+      "credits": "Crédits",
+      "usage": "Usage de l'IA ce mois-ci",
+      "controls": "Contrôles"
+    },
+    "status": {
+      "plan": "Formule",
+      "state": "Statut",
+      "country": "Pays",
+      "created": "Créé"
+    },
+    "members": {
+      "label": "Membres de cet espace de travail",
+      "name": "Nom",
+      "email": "E-mail",
+      "role": "Rôle",
+      "lastActive": "Dernière activité",
+      "never": "Jamais",
+      "none": "Aucun membre."
+    },
+    "role": {
+      "owner": "Propriétaire",
+      "admin": "Administrateur",
+      "sales": "Ventes",
+      "operations": "Opérations",
+      "purchasing": "Achats",
+      "finance": "Finance",
+      "viewer": "Lecteur"
+    },
+    "credits": {
+      "balance": "Solde",
+      "amount": "{amount} crédits",
+      "usedCycle": "Utilisé sur ce cycle",
+      "request": "Demande de crédits ouverte",
+      "manage": "Gérer les crédits"
+    },
+    "usage": {
+      "period": "Mois : {period}",
+      "meter": "Compteur",
+      "quantity": "Quantité",
+      "credits": "Crédits",
+      "cost": "Coût de l'IA ce mois-ci (interne)",
+      "none": "Aucun usage de l'IA ce mois-ci."
+    },
+    "ai": {
+      "title": "Dérogation IA",
+      "hint": "Coupez l'IA pour cet espace de travail, au-dessus de ses propres réglages d'IA. Le travail manuel continue.",
+      "mode": {
+        "label": "Mode de dérogation IA",
+        "none": "Aucune dérogation",
+        "all_off": "Toute l'IA coupée",
+        "features_off": "Fonctions choisies coupées"
+      },
+      "features": "Fonctions à couper",
+      "featuresRequired": "Choisissez au moins une fonction.",
+      "reason": "Motif (interne)",
+      "reasonRequired": "Saisissez un motif.",
+      "save": "Enregistrer la dérogation",
+      "saved": "Dérogation IA enregistrée.",
+      "cleared": "Dérogation IA supprimée.",
+      "failed": "Impossible d'enregistrer la dérogation IA.",
+      "setBy": "Définie par {who} le {time}"
+    },
+    "limits": {
+      "title": "Limites mensuelles",
+      "hint": "Laissez une limite vide pour ne pas en avoir. Une limite ne fait qu'alerter, sauf si vous cochez « Mettre en pause à l'atteinte ».",
+      "label": "Limites d'usage",
+      "meter": "Compteur",
+      "used": "Utilisé ce mois-ci",
+      "limit": "Limite",
+      "limitFor": "Limite pour {name}",
+      "pause": "Mettre en pause à l'atteinte",
+      "paused": "En pause",
+      "unlimited": "Sans limite",
+      "source": {
+        "workspace": "Défini pour cet espace de travail",
+        "plan": "Selon sa formule",
+        "platform": "Valeur par défaut de la plateforme"
+      },
+      "useDefault": "Utiliser la valeur par défaut",
+      "useDefaultFor": "Utiliser la valeur par défaut de {name}",
+      "willUseDefault": "Utilisera la valeur par défaut",
+      "undo": "Annuler",
+      "reason": "Motif (interne)",
+      "reasonRequired": "Saisissez un motif.",
+      "invalid": "Corrigez d'abord les limites marquées en rouge.",
+      "save": "Enregistrer les limites",
+      "saved": "Limites enregistrées.",
+      "nothingChanged": "Rien à enregistrer : aucune limite n'a changé.",
+      "failed": "Impossible d'enregistrer les limites.",
+      "error": "Impossible de charger les limites.",
+      "name": {
+        "seats": "Postes"
+      },
+      "unit": {
+        "page": "pages",
+        "message": "messages",
+        "draft": "brouillons",
+        "action": "actions",
+        "question": "questions",
+        "minute": "minutes",
+        "record_month": "fiches par mois",
+        "call": "appels",
+        "container_month": "conteneurs par mois",
+        "member": "personnes"
+      }
+    },
+    "feature": {
+      "smart_inbox": "Boîte de réception intelligente",
+      "document_reading": "Lecture de documents",
+      "document_check": "Vérification de documents",
+      "document_drafting": "Rédaction de documents",
+      "follow_ups": "Relances",
+      "freight_quotes": "Offres de fret",
+      "live_tracking": "Suivi en direct",
+      "collections": "Recouvrement",
+      "purser": "Purser",
+      "memory": "Mémoire",
+      "skills": "Compétences",
+      "import_mapping": "Correspondance des colonnes à l'import",
+      "documentation_desk": "Poste documentation",
+      "logistics_desk": "Poste logistique",
+      "collections_desk": "Poste recouvrement",
+      "sales_desk": "Poste ventes",
+      "form_drafts": "Brouillons de formulaires",
+      "report_questions": "Questions sur les rapports",
+      "voice_notes": "Notes vocales",
+      "translation": "Traduction",
+      "external_agents": "IA connectée",
+      "onboarding_import": "Import à l'inscription",
+      "compliance_assist": "Aide à la conformité"
+    }
   }
 }
