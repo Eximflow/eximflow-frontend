@@ -280,7 +280,11 @@
       "stepTitle": "Namakan tugasan",
       "offset": "Antara −365 dan 365 hari",
       "hour": "Jam dari 0 hingga 23",
-      "noSteps": "Tambah sekurang-kurangnya satu langkah"
+      "noSteps": "Tambah sekurang-kurangnya satu langkah",
+      "stale": "Seseorang telah mengubah pelan tindakan ini. Muat semula untuk melihat perubahannya.",
+      "reload": "Muat semula",
+      "assigneeNotMember": "Orang ini bukan ahli ruang kerja ini",
+      "gone": "Pelan tindakan ini telah diarkibkan atau dipadam oleh orang lain."
     }
   },
   "apply": {
@@ -304,6 +308,13 @@
     "pastNote": "Sesetengah tarikh akhir sudah berlalu; ia akan dipaparkan sebagai lewat.",
     "submit": "{count, plural, =0 {Cipta tugasan} one {Cipta # tugasan} other {Cipta # tugasan}}",
     "done": "{count, plural, =0 {Tiada tugasan baharu ditambah} one {# tugasan ditambah} other {# tugasan ditambah}}",
-    "readOnly": "Peranan anda tidak boleh menambah tugasan pada penghantaran."
+    "readOnly": "Peranan anda tidak boleh menambah tugasan pada penghantaran.",
+    "skippedTitle": "Langkah yang dilangkau",
+    "skipped": {
+      "anchor_unknown": "{step} menunggu tarikhnya ({anchor} belum diketahui)",
+      "already_applied": "{step}: sudah digunakan pada penghantaran ini"
+    },
+    "archived": "Pelan tindakan ini diarkibkan, jadi tidak boleh digunakan.",
+    "close": "Selesai"
   }
 }
