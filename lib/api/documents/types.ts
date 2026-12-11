@@ -204,6 +204,10 @@ export type DocumentSetCreate = Omit<Schema<"DocumentSetCreate">, "items" | "lc_
 };
 export type DocumentSetUpdate = Partial<Omit<DocumentSetCreate, "shipment_id">>;
 export type DocumentSetSend = WithDefaults<Schema<"DocumentSetSend">, "channel" | "confirm_first_contact" | "note">;
+// set reissue start
+/** What `reissue_document_set` answers (200): the set (back to draft, items swapped) and which documents were redrafted. */
+export type DocumentSetReissue = Omit<Schema<"DocumentSetReissueRead">, "document_set" | "unchanged"> & { document_set: DocumentSet; unchanged?: string[] };
+// set reissue end
 
 /* ---------------- courier dispatches (DOC-11) ---------------- */
 

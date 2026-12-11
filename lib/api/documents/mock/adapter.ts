@@ -94,6 +94,9 @@ export const mockDocumentsApi: DocumentsApi = {
   updateDocumentSet: (id, body, opts) => run(() => s.updateSet(id, body, opts.ifMatch)),
   mergeDocumentSet: (id, opts = {}) => run(() => s.mergeSet(id, opts.ifMatch)),
   sendDocumentSet: (id, body, opts = {}) => run(() => s.sendSet(id, body, opts.idempotencyKey)),
+  // set reissue start
+  reissueDocumentSet: (id, opts) => run(() => s.reissueSet(id, opts.ifMatch, opts.idempotencyKey)),
+  // set reissue end
   archiveDocumentSet: (id, opts) => run(() => s.archiveSet(id, opts.ifMatch)),
 
   dispatches: (shipmentId, opts = {}) => run(() => s.listDispatches(shipmentId, opts.cursor, opts.limit)),

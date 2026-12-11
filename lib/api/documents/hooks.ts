@@ -769,6 +769,25 @@ export function useMergeDocumentSet(id: string) {
   });
 }
 
+// set reissue start
+/**
+ * Redraft every out-of-date document of the set from today's data (If-Match = the set's version; one key per attempt).
+ * All or nothing: on success the set comes back in draft with the new versions in the same positions.
+ */
+export function useReissueDocumentSet(id: string) {
+  const qc = useQueryClient();
+  const idem = useIdempotencyKey();
+  return useMutation({
+    mutationFn: (version: number) => documentsApi.reissueDocumentSet(id, { ifMatch: etagFor(version), idempotencyKey: idem.key() }),
+    onSuccess: (res) => {
+      idem.reset();
+      qc.setQueryData(documentsKeys.sets.detail(id), res.document_set);
+      return invalidate(qc, documentsKeys.sets.all, documentsKeys.lists(), documentsKeys.generated.all, documentsKeys.approvals);
+    },
+  });
+}
+// set reissue end
+
 /** Send the merged file; the backend answers with the outbound message (its status says what happened to it). */
 export function useSendDocumentSet(id: string) {
   const qc = useQueryClient();
