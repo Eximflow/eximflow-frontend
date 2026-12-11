@@ -913,5 +913,41 @@
       "package_range_invalid": "Der Packstückbereich ist ungültig. Verwenden Sie Nummern aus der Packliste, etwa 1-20 oder 1-20,25."
     },
     "noDraftRole": "Ihre Rolle darf keine Dokumente entwerfen, daher sind die Etiketten nur als Vorschau möglich."
+  },
+  "loadPlan": {
+    "title": "Ladeplan",
+    "loading": "Ladeplan wird geladen",
+    "loadFailed": "Der Ladeplan konnte nicht geladen werden.",
+    "noAccess": "Sie haben keinen Zugriff auf den Ladeplan.",
+    "emptyTitle": "Noch nichts zu planen",
+    "emptyBody": "Fügen Sie Container und Packstücke hinzu, um zu sehen, wie die Ladung passt.",
+    "print": "Ladeplan drucken",
+    "printSaveFirst": "Speichern Sie zuerst eine Packliste",
+    "printed": "Ladeplan entworfen ({number})",
+    "printFailed": "Der Ladeplan konnte nicht erstellt werden.",
+    "packages": "{count, plural, one {# Packstück} other {# Packstücke}}",
+    "numberNeeded": "Keine Containernummer",
+    "typeUnknown": "Typ nicht angegeben",
+    "payload": "Nutzlast",
+    "volume": "Volumen",
+    "of": "{used} von {capacity} ({pct} %)",
+    "capacityUnknown": "Kapazität unbekannt",
+    "typicalHint": "Typische Kapazität für diesen Containertyp - mit der Reederei abstimmen",
+    "lines": "Positionen in diesem Container",
+    "noLines": "In diesem Container ist nichts verpackt.",
+    "linePackages": "{count, plural, one {# Packstück} other {# Packstücke}}",
+    "dgClass": "Klasse {imdg}",
+    "warnings": "Warnungen",
+    "shipmentWarnings": "Warnungen zur Sendung",
+    "generatedAt": "Berechnet {time}",
+    "warning": {
+      "over_payload": "Über der Nutzlast",
+      "near_payload": "Über 95 % der Nutzlast",
+      "over_volume": "Mehr, als das Volumen fasst",
+      "missing_dimensions": "Bei einigen Packstücken fehlen die Maße",
+      "missing_weight": "Bei einigen Packstücken fehlt das Gewicht",
+      "dg_mixed_classes": "Verschiedene Gefahrgutklassen in einem Container - Trennung prüfen",
+      "unassigned_packages": "{count, plural, one {# Packstück nicht in einem Container} other {# Packstücke nicht in einem Container}}"
+    }
   }
 }

@@ -17,6 +17,7 @@ import { IconAlert, IconBox, IconContainer, IconEdit, IconMore, IconPlus, IconRe
 import { AllocateDialog } from "./allocate-dialog";
 import { ContainerDrawer } from "./container-drawer";
 import { VgmDialog } from "./vgm-dialog";
+import { LoadPlanPanel } from "./load-plan-panel";
 import { FactsGate, LoadBar, OpsCard, OpsTabHeader, TabSkeleton, useOpsErrorText, useOpsT, useOpsWrite, qty, useOpsCanWrite, useOpsBarBottom, ClosedNotice } from "./shared";
 import { useCutoffs } from "./use-cutoffs";
 
@@ -107,6 +108,8 @@ export function ContainersTab({ facts }: { facts: ShipmentFacts }) {
             extra={pl.state !== "none" && (pl.blocking || pl.warnings) ? <span className="text-[12px] text-ink-4">{t("packingList.checksCount", { blocking: pl.blocking, warnings: pl.warnings })}</span> : null}
           />
         </section>
+
+        {fcl && <LoadPlanPanel shipmentId={facts.id} hasPackingList={!!packing.data?.exists} />}
 
         <div className="grid items-start gap-5 wide:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]">
           <div className="flex min-w-0 flex-col gap-5">

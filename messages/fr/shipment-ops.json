@@ -913,5 +913,41 @@
       "package_range_invalid": "La plage de colis n'est pas valide. Utilisez des numéros de la liste de colisage, comme 1-20 ou 1-20,25."
     },
     "noDraftRole": "Votre rôle ne permet pas de préparer des documents : les étiquettes ne peuvent qu'être prévisualisées."
+  },
+  "loadPlan": {
+    "title": "Plan de chargement",
+    "loading": "Chargement du plan de chargement",
+    "loadFailed": "Le plan de chargement n'a pas pu être chargé.",
+    "noAccess": "Vous n'avez pas accès au plan de chargement.",
+    "emptyTitle": "Rien à planifier pour l'instant",
+    "emptyBody": "Ajoutez des conteneurs et des colis pour voir comment la charge se répartit.",
+    "print": "Imprimer le plan de chargement",
+    "printSaveFirst": "Enregistrez d'abord une liste de colisage",
+    "printed": "Plan de chargement rédigé ({number})",
+    "printFailed": "Le plan de chargement n'a pas pu être rédigé.",
+    "packages": "{count, plural, one {# colis} other {# colis}}",
+    "numberNeeded": "Pas de numéro de conteneur",
+    "typeUnknown": "Type non renseigné",
+    "payload": "Charge utile",
+    "volume": "Volume",
+    "of": "{used} sur {capacity} ({pct} %)",
+    "capacityUnknown": "Capacité inconnue",
+    "typicalHint": "Capacité typique de ce type de conteneur - à vérifier auprès du transporteur",
+    "lines": "Lignes dans ce conteneur",
+    "noLines": "Rien n'est chargé dans ce conteneur.",
+    "linePackages": "{count, plural, one {# colis} other {# colis}}",
+    "dgClass": "Classe {imdg}",
+    "warnings": "Alertes",
+    "shipmentWarnings": "Alertes de l'expédition",
+    "generatedAt": "Calculé {time}",
+    "warning": {
+      "over_payload": "Au-dessus de la charge utile",
+      "near_payload": "Plus de 95 % de la charge utile",
+      "over_volume": "Plus que ce que le volume permet",
+      "missing_dimensions": "Certains colis n'ont pas de dimensions",
+      "missing_weight": "Certains colis n'ont pas de poids",
+      "dg_mixed_classes": "Classes de marchandises dangereuses différentes dans un conteneur - vérifiez la séparation",
+      "unassigned_packages": "{count, plural, one {# colis n'est pas dans un conteneur} other {# colis ne sont pas dans un conteneur}}"
+    }
   }
 }

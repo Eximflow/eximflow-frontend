@@ -913,5 +913,41 @@
       "package_range_invalid": "نطاق الطرود غير صالح. استخدم أرقاماً من قائمة التعبئة، مثل 1-20 أو 1-20,25."
     },
     "noDraftRole": "دورك لا يتيح إعداد المستندات، لذا يمكن معاينة الملصقات فقط."
+  },
+  "loadPlan": {
+    "title": "خطة التحميل",
+    "loading": "جارٍ تحميل خطة التحميل",
+    "loadFailed": "تعذّر تحميل خطة التحميل.",
+    "noAccess": "ليس لديك صلاحية الوصول إلى خطة التحميل.",
+    "emptyTitle": "لا شيء للتخطيط بعد",
+    "emptyBody": "أضف حاويات وطرودًا لترى كيف تتوزع الحمولة.",
+    "print": "طباعة خطة التحميل",
+    "printSaveFirst": "احفظ قائمة التعبئة أولًا",
+    "printed": "تمت صياغة خطة التحميل ({number})",
+    "printFailed": "تعذّرت صياغة خطة التحميل.",
+    "packages": "{count, plural, one {# طرد} other {# طرود}}",
+    "numberNeeded": "لا يوجد رقم للحاوية",
+    "typeUnknown": "النوع غير محدد",
+    "payload": "الحمولة القصوى",
+    "volume": "الحجم",
+    "of": "{used} من {capacity} ({pct} %)",
+    "capacityUnknown": "السعة غير معروفة",
+    "typicalHint": "السعة المعتادة لهذا النوع من الحاويات - تحقق منها مع الناقل",
+    "lines": "البنود في هذه الحاوية",
+    "noLines": "لا شيء معبأ في هذه الحاوية.",
+    "linePackages": "{count, plural, one {# طرد} other {# طرود}}",
+    "dgClass": "الفئة {imdg}",
+    "warnings": "تنبيهات",
+    "shipmentWarnings": "تنبيهات الشحنة",
+    "generatedAt": "حُسبت {time}",
+    "warning": {
+      "over_payload": "تجاوز الحمولة القصوى",
+      "near_payload": "أكثر من 95 % من الحمولة القصوى",
+      "over_volume": "أكثر مما يتسع له الحجم",
+      "missing_dimensions": "بعض الطرود بلا أبعاد",
+      "missing_weight": "بعض الطرود بلا وزن",
+      "dg_mixed_classes": "فئات بضائع خطرة مختلفة في حاوية واحدة - تحقق من الفصل",
+      "unassigned_packages": "{count, plural, one {# طرد ليس في حاوية} other {# طرود ليست في حاوية}}"
+    }
   }
 }
