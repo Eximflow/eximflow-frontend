@@ -8,14 +8,16 @@ import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { CLOSED_BATCH_ID, OPEN_BATCH_ID } from "../fixtures";
 import { FILE_REASONS, PROPOSAL_KINDS, chunk, mapColumnsHref, onboardingFileContent, onboardingImportMock, registerOnboardingImportMockOps, uploadInChunks } from "..";
 
-/** jsdom's Blob has no `text()`. */
-const textOf = (b: Blob) =>
-  new Promise<string>((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(String(r.result));
-    r.onerror = () => reject(r.error);
-    r.readAsText(b);
-  });
+/** The text of a Blob from either realm: Node's has `text()`, jsdom's only a FileReader. */
+const textOf = (b: Blob): Promise<string> =>
+  typeof b.text === "function"
+    ? b.text()
+    : new Promise<string>((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result));
+        r.onerror = () => reject(r.error);
+        r.readAsText(b);
+      });
 const file = (name: string, body = "x".repeat(64)) => new File([body], name, { type: "application/pdf" });
 
 beforeEach(() => {
