@@ -1213,7 +1213,7 @@ export function importStatement(text: string, currency?: string | null): Stateme
       issues.push({ line_no: row.line_no, code: "rejected", detail: err instanceof Error ? err.message : "Rejected" });
     }
   }
-  return { account: null, created, format: parsed.format, issues, skipped_debits: parsed.skipped_debits, skipped_duplicates: duplicates };
+  return { account: null, already_imported: false, created, format: parsed.format, issues, skipped_debits: parsed.skipped_debits, skipped_duplicates: duplicates };
 }
 
 /** AI twin of RCP-02: a bank advice email read into a payment for a person to check. Synthetic but consistent. */
