@@ -61,7 +61,9 @@
         "credit_note_voucher": "قيود إشعارات الدائن",
         "debit_note_voucher": "قيود إشعارات المدين",
         "cancel_voucher": "الإلغاءات",
-        "export_masters": "الأسماء من Tally"
+        "export_masters": "الأسماء من Tally",
+        "purchase_voucher": "قيود المشتريات",
+        "payment_voucher": "قيود الدفع"
       },
       "empty": "لم يُرسل شيء إلى Tally بعد",
       "emptyFiltered": "لا شيء يطابق هذه المرشحات.",
@@ -127,7 +129,19 @@
       "saved": "حُفظ الربط",
       "discard": "تجاهل التغييرات",
       "conflict": "غيّر شخص آخر الربط. أعد التحميل لرؤيته، ثم أجرِ تغييرك مرة أخرى.",
-      "reload": "أعد التحميل"
+      "reload": "أعد التحميل",
+      "purchases": {
+        "title": "المشتريات والمدفوعات",
+        "purchaseLedger": "حساب المشتريات",
+        "expenseLedger": "حساب المصروفات (فواتير الخدمات)",
+        "inputIgst": "حساب IGST المدخلات",
+        "inputCgst": "حساب CGST المدخلات",
+        "inputSgst": "حساب SGST المدخلات",
+        "inputTax": "حساب ضريبة المدخلات",
+        "supplierGroup": "مجموعة الموردين",
+        "purchaseVoucher": "نوع قيد المشتريات",
+        "paymentVoucher": "نوع قيد الدفع"
+      }
     },
     "keys": {
       "title": "مفاتيح الجسر",
@@ -172,6 +186,47 @@
     },
     "tile": {
       "attention": "{count, plural, zero {لا شيء يحتاج إلى مراجعة} one {واحد يحتاج إلى مراجعة} two {اثنان يحتاجان إلى مراجعة} few {# تحتاج إلى مراجعة} many {# تحتاج إلى مراجعة} other {# تحتاج إلى مراجعة}}"
+    },
+    "reviews": {
+      "title": "مطابقات للمراجعة ({count})",
+      "heading": "مطابقات للمراجعة",
+      "meta": "أسماء Tally التي لم يستطع EximFlow مطابقتها بنفسه",
+      "showResolved": "عرض ما تمت معالجته",
+      "empty": "لا شيء للمراجعة. أسماء Tally تطابق سجلاتك.",
+      "more": "تحميل المزيد",
+      "kind": {
+        "ledger": "دفتر الأستاذ",
+        "stock_item": "صنف مخزون"
+      },
+      "reason": {
+        "ambiguous": "عدة مطابقات محتملة",
+        "missing": "لم يعد موجودًا في Tally"
+      },
+      "status": {
+        "linked": "مربوط",
+        "ignored": "متجاهَل"
+      },
+      "parent": "في {group}",
+      "candidateCount": "{count, plural, zero {لا مرشحين} one {مرشح واحد} two {مرشحان} few {# مرشحين} many {# مرشحًا} other {# مرشح}}",
+      "ignoreOnly": "لا يستطيع EximFlow عرض أصناف المخزون في Tally بعد، لذا يمكن تجاهل هذا الصنف فقط.",
+      "link": "ربط",
+      "ignore": "تجاهل",
+      "cancel": "إلغاء",
+      "linkTitle": "ربط «{name}»",
+      "candidates": "مطابقات محتملة",
+      "searchParty": "أو ابحث عن عميل أو مورد آخر",
+      "searchProduct": "أو ابحث عن منتج آخر",
+      "missingHelp": "هذا الاسم لم يعد موجودًا في Tally. اختر الاسم الذي أصبح عليه هناك.",
+      "refreshFirst": "حدّث الأسماء من Tally أولًا",
+      "tallyName": "الاسم في Tally",
+      "linkedTo": "رُبط بـ {name}",
+      "ignoredToast": "تم التجاهل",
+      "errors": {
+        "noPermission": "ليس لديك صلاحية ربط أسماء Tally أو تجاهلها.",
+        "closed": "قام شخص آخر بمعالجة هذا بالفعل",
+        "alreadyLinked": "هذا السجل مربوط بالفعل باسم آخر في Tally",
+        "nameUnknown": "هذا الاسم غير موجود في أحدث أسماء Tally: حدّث الأسماء أولًا"
+      }
     }
   },
   "title": "الاستيراد والتصدير",

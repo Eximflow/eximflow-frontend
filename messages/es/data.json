@@ -61,7 +61,9 @@
         "credit_note_voucher": "Comprobantes de nota de crédito",
         "debit_note_voucher": "Comprobantes de nota de débito",
         "cancel_voucher": "Anulaciones",
-        "export_masters": "Nombres desde Tally"
+        "export_masters": "Nombres desde Tally",
+        "purchase_voucher": "Comprobantes de compra",
+        "payment_voucher": "Comprobantes de pago"
       },
       "empty": "Aún no se ha enviado nada a Tally",
       "emptyFiltered": "Nada coincide con estos filtros.",
@@ -127,7 +129,19 @@
       "saved": "Asignación guardada",
       "discard": "Descartar cambios",
       "conflict": "Otra persona cambió la asignación. Recarga para verla y vuelve a hacer tu cambio.",
-      "reload": "Recargar"
+      "reload": "Recargar",
+      "purchases": {
+        "title": "Compras y pagos",
+        "purchaseLedger": "Cuenta de compras",
+        "expenseLedger": "Cuenta de gastos (facturas de servicios)",
+        "inputIgst": "Cuenta de IGST soportado",
+        "inputCgst": "Cuenta de CGST soportado",
+        "inputSgst": "Cuenta de SGST soportado",
+        "inputTax": "Cuenta de impuesto soportado",
+        "supplierGroup": "Grupo de proveedores",
+        "purchaseVoucher": "Tipo de comprobante de compra",
+        "paymentVoucher": "Tipo de comprobante de pago"
+      }
     },
     "keys": {
       "title": "Claves del puente",
@@ -172,6 +186,47 @@
     },
     "tile": {
       "attention": "{count, plural, one {# requiere revisión} other {# requieren revisión}}"
+    },
+    "reviews": {
+      "title": "Coincidencias por revisar ({count})",
+      "heading": "Coincidencias por revisar",
+      "meta": "Nombres de Tally que EximFlow no pudo emparejar por su cuenta",
+      "showResolved": "Mostrar resueltas",
+      "empty": "Nada que revisar. Los nombres de Tally coinciden con sus registros.",
+      "more": "Cargar más",
+      "kind": {
+        "ledger": "Cuenta contable",
+        "stock_item": "Artículo de inventario"
+      },
+      "reason": {
+        "ambiguous": "Varias coincidencias posibles",
+        "missing": "Ya no está en Tally"
+      },
+      "status": {
+        "linked": "Vinculada",
+        "ignored": "Ignorada"
+      },
+      "parent": "En {group}",
+      "candidateCount": "{count, plural, one {# candidato} other {# candidatos}}",
+      "ignoreOnly": "EximFlow aún no puede listar sus artículos de inventario de Tally, así que este solo se puede ignorar.",
+      "link": "Vincular",
+      "ignore": "Ignorar",
+      "cancel": "Cancelar",
+      "linkTitle": "Vincular «{name}»",
+      "candidates": "Coincidencias posibles",
+      "searchParty": "O busque otro cliente o proveedor",
+      "searchProduct": "O busque otro producto",
+      "missingHelp": "Este nombre ya no está en Tally. Elija el nombre que tiene ahora allí.",
+      "refreshFirst": "Primero actualice los nombres desde Tally",
+      "tallyName": "Nombre en Tally",
+      "linkedTo": "Vinculado a {name}",
+      "ignoredToast": "Ignorada",
+      "errors": {
+        "noPermission": "No tiene permiso para vincular ni ignorar nombres de Tally.",
+        "closed": "Alguien ya resolvió esto",
+        "alreadyLinked": "Ese registro ya está vinculado a otro nombre de Tally",
+        "nameUnknown": "Ese nombre no está en los últimos nombres de Tally: actualice los nombres primero"
+      }
     }
   },
   "title": "Importar y exportar",

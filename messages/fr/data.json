@@ -61,7 +61,9 @@
         "credit_note_voucher": "Pièces d’avoir",
         "debit_note_voucher": "Pièces de note de débit",
         "cancel_voucher": "Annulations",
-        "export_masters": "Noms depuis Tally"
+        "export_masters": "Noms depuis Tally",
+        "purchase_voucher": "Pièces d'achat",
+        "payment_voucher": "Pièces de paiement"
       },
       "empty": "Rien n’a encore été envoyé à Tally",
       "emptyFiltered": "Rien ne correspond à ces filtres.",
@@ -127,7 +129,19 @@
       "saved": "Paramétrage enregistré",
       "discard": "Annuler les modifications",
       "conflict": "Quelqu’un d’autre a modifié le paramétrage. Rechargez pour le voir, puis refaites votre modification.",
-      "reload": "Recharger"
+      "reload": "Recharger",
+      "purchases": {
+        "title": "Achats et paiements",
+        "purchaseLedger": "Compte d'achats",
+        "expenseLedger": "Compte de charges (factures de services)",
+        "inputIgst": "Compte de TVA déductible IGST",
+        "inputCgst": "Compte de TVA déductible CGST",
+        "inputSgst": "Compte de TVA déductible SGST",
+        "inputTax": "Compte de taxe déductible",
+        "supplierGroup": "Groupe de fournisseurs",
+        "purchaseVoucher": "Type de pièce d'achat",
+        "paymentVoucher": "Type de pièce de paiement"
+      }
     },
     "keys": {
       "title": "Clés du connecteur",
@@ -172,6 +186,47 @@
     },
     "tile": {
       "attention": "{count, plural, one {# à vérifier} other {# à vérifier}}"
+    },
+    "reviews": {
+      "title": "Correspondances à vérifier ({count})",
+      "heading": "Correspondances à vérifier",
+      "meta": "Noms Tally qu'EximFlow n'a pas pu rapprocher seul",
+      "showResolved": "Afficher les éléments traités",
+      "empty": "Rien à vérifier. Les noms Tally correspondent à vos fiches.",
+      "more": "Charger plus",
+      "kind": {
+        "ledger": "Compte",
+        "stock_item": "Article de stock"
+      },
+      "reason": {
+        "ambiguous": "Plusieurs correspondances possibles",
+        "missing": "N'existe plus dans Tally"
+      },
+      "status": {
+        "linked": "Lié",
+        "ignored": "Ignoré"
+      },
+      "parent": "Dans {group}",
+      "candidateCount": "{count, plural, one {# candidat} other {# candidats}}",
+      "ignoreOnly": "EximFlow ne peut pas encore lister vos articles de stock Tally : celui-ci peut seulement être ignoré.",
+      "link": "Lier",
+      "ignore": "Ignorer",
+      "cancel": "Annuler",
+      "linkTitle": "Lier « {name} »",
+      "candidates": "Correspondances possibles",
+      "searchParty": "Ou recherchez un autre client ou fournisseur",
+      "searchProduct": "Ou recherchez un autre produit",
+      "missingHelp": "Ce nom n'existe plus dans Tally. Choisissez le nom qu'il porte maintenant.",
+      "refreshFirst": "Actualisez d'abord les noms depuis Tally",
+      "tallyName": "Nom dans Tally",
+      "linkedTo": "Lié à {name}",
+      "ignoredToast": "Ignoré",
+      "errors": {
+        "noPermission": "Vous n'avez pas l'autorisation de lier ou d'ignorer des noms Tally.",
+        "closed": "Quelqu'un l'a déjà traité",
+        "alreadyLinked": "Cette fiche est déjà liée à un autre nom Tally",
+        "nameUnknown": "Ce nom n'est pas dans les derniers noms de Tally : actualisez d'abord les noms"
+      }
     }
   },
   "title": "Import et export",

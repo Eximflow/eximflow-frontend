@@ -61,7 +61,9 @@
         "credit_note_voucher": "Alacak dekontu fişleri",
         "debit_note_voucher": "Borç dekontu fişleri",
         "cancel_voucher": "İptaller",
-        "export_masters": "Tally'den adlar"
+        "export_masters": "Tally'den adlar",
+        "purchase_voucher": "Alış fişleri",
+        "payment_voucher": "Ödeme fişleri"
       },
       "empty": "Henüz Tally'ye bir şey gönderilmedi",
       "emptyFiltered": "Bu filtrelerle eşleşen kayıt yok.",
@@ -127,7 +129,19 @@
       "saved": "Eşleme kaydedildi",
       "discard": "Değişiklikleri at",
       "conflict": "Eşlemeyi başka biri değiştirdi. Görmek için yeniden yükleyin, sonra değişikliğinizi yeniden yapın.",
-      "reload": "Yeniden yükle"
+      "reload": "Yeniden yükle",
+      "purchases": {
+        "title": "Alışlar ve ödemeler",
+        "purchaseLedger": "Alış defteri",
+        "expenseLedger": "Gider defteri (hizmet faturaları)",
+        "inputIgst": "Girdi IGST defteri",
+        "inputCgst": "Girdi CGST defteri",
+        "inputSgst": "Girdi SGST defteri",
+        "inputTax": "Girdi vergisi defteri",
+        "supplierGroup": "Tedarikçi grubu",
+        "purchaseVoucher": "Alış fişi türü",
+        "paymentVoucher": "Ödeme fişi türü"
+      }
     },
     "keys": {
       "title": "Köprü anahtarları",
@@ -172,6 +186,47 @@
     },
     "tile": {
       "attention": "{count, plural, one {# kayıt incelenmeli} other {# kayıt incelenmeli}}"
+    },
+    "reviews": {
+      "title": "İncelenecek eşleşmeler ({count})",
+      "heading": "İncelenecek eşleşmeler",
+      "meta": "EximFlow'un kendi başına eşleştiremediği Tally adları",
+      "showResolved": "Çözülenleri göster",
+      "empty": "İncelenecek bir şey yok. Tally adları kayıtlarınızla eşleşiyor.",
+      "more": "Daha fazla yükle",
+      "kind": {
+        "ledger": "Defter",
+        "stock_item": "Stok kalemi"
+      },
+      "reason": {
+        "ambiguous": "Birden çok olası eşleşme",
+        "missing": "Artık Tally'de yok"
+      },
+      "status": {
+        "linked": "Bağlandı",
+        "ignored": "Yok sayıldı"
+      },
+      "parent": "{group} içinde",
+      "candidateCount": "{count, plural, one {# aday} other {# aday}}",
+      "ignoreOnly": "EximFlow Tally stok kalemlerinizi henüz listeleyemiyor, bu yüzden bu kalem yalnızca yok sayılabilir.",
+      "link": "Bağla",
+      "ignore": "Yok say",
+      "cancel": "İptal",
+      "linkTitle": "“{name}” öğesini bağla",
+      "candidates": "Olası eşleşmeler",
+      "searchParty": "Ya da başka bir müşteri veya tedarikçi arayın",
+      "searchProduct": "Ya da başka bir ürün arayın",
+      "missingHelp": "Bu ad artık Tally'de yok. Şu an orada kullanılan adı seçin.",
+      "refreshFirst": "Önce adları Tally'den yenileyin",
+      "tallyName": "Tally'deki ad",
+      "linkedTo": "{name} ile bağlandı",
+      "ignoredToast": "Yok sayıldı",
+      "errors": {
+        "noPermission": "Tally adlarını bağlama veya yok sayma yetkiniz yok.",
+        "closed": "Bunu başka biri zaten çözdü",
+        "alreadyLinked": "Bu kayıt zaten başka bir Tally adına bağlı",
+        "nameUnknown": "Bu ad Tally'den gelen son adlar arasında yok: önce adları yenileyin"
+      }
     }
   },
   "title": "İçe ve dışa aktarma",

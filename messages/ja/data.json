@@ -61,7 +61,9 @@
         "credit_note_voucher": "貸方票の伝票",
         "debit_note_voucher": "借方票の伝票",
         "cancel_voucher": "取消",
-        "export_masters": "Tallyからの名称"
+        "export_masters": "Tallyからの名称",
+        "purchase_voucher": "仕入伝票",
+        "payment_voucher": "支払伝票"
       },
       "empty": "Tallyへの送信はまだありません",
       "emptyFiltered": "条件に一致する項目はありません。",
@@ -127,7 +129,19 @@
       "saved": "マッピングを保存しました",
       "discard": "変更を破棄",
       "conflict": "他の方がマッピングを変更しました。再読み込みして内容を確認してから、もう一度変更してください。",
-      "reload": "再読み込み"
+      "reload": "再読み込み",
+      "purchases": {
+        "title": "仕入と支払",
+        "purchaseLedger": "仕入元帳",
+        "expenseLedger": "経費元帳（サービス請求書）",
+        "inputIgst": "仕入IGST元帳",
+        "inputCgst": "仕入CGST元帳",
+        "inputSgst": "仕入SGST元帳",
+        "inputTax": "仕入税元帳",
+        "supplierGroup": "仕入先グループ",
+        "purchaseVoucher": "仕入伝票の種類",
+        "paymentVoucher": "支払伝票の種類"
+      }
     },
     "keys": {
       "title": "ブリッジキー",
@@ -172,6 +186,47 @@
     },
     "tile": {
       "attention": "{count, plural, other {# 件を確認してください}}"
+    },
+    "reviews": {
+      "title": "確認が必要な一致候補（{count}）",
+      "heading": "確認が必要な一致候補",
+      "meta": "EximFlowが自動で照合できなかったTallyの名称",
+      "showResolved": "処理済みを表示",
+      "empty": "確認するものはありません。Tallyの名称は登録内容と一致しています。",
+      "more": "さらに読み込む",
+      "kind": {
+        "ledger": "元帳",
+        "stock_item": "在庫品目"
+      },
+      "reason": {
+        "ambiguous": "一致候補が複数あります",
+        "missing": "Tallyに存在しなくなりました"
+      },
+      "status": {
+        "linked": "リンク済み",
+        "ignored": "無視済み"
+      },
+      "parent": "{group}内",
+      "candidateCount": "{count, plural, other {候補 # 件}}",
+      "ignoreOnly": "EximFlowはまだTallyの在庫品目を一覧できないため、この項目は無視のみ可能です。",
+      "link": "リンク",
+      "ignore": "無視",
+      "cancel": "キャンセル",
+      "linkTitle": "「{name}」をリンク",
+      "candidates": "一致候補",
+      "searchParty": "または別の得意先・仕入先を検索",
+      "searchProduct": "または別の商品を検索",
+      "missingHelp": "この名称はTallyに存在しません。現在Tallyで使われている名称を選んでください。",
+      "refreshFirst": "先にTallyから名称を再読み込みしてください",
+      "tallyName": "Tallyでの名称",
+      "linkedTo": "{name}にリンクしました",
+      "ignoredToast": "無視しました",
+      "errors": {
+        "noPermission": "Tallyの名称をリンクまたは無視する権限がありません。",
+        "closed": "他の人がすでに処理しました",
+        "alreadyLinked": "そのレコードはすでに別のTally名称にリンクされています",
+        "nameUnknown": "その名称はTallyから読み込んだ最新の名称にありません。先に名称を再読み込みしてください"
+      }
     }
   },
   "title": "取り込みと書き出し",
