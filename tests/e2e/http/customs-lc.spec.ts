@@ -252,17 +252,8 @@ test.afterAll(async () => {
 test("AC1 · ops records the export declaration on the shipment and adds its two pack events; the declaration and the API agree", async ({ page }) => {
   sbNumber = String(7_000_000 + (Date.now() % 1_000_000));
   await signIn(page, { workspace: "meridian", person: "ops" });
-  // Through the register's picker: the `?new=1&shipment=` shortcut closes itself back to /customs after saving, which would
-  // undo the move to the new record (found by this test, gate run 48859390120; app code is out of this ticket's scope).
-  await page.goto("/customs");
-  await expect(page.getByRole("heading", { name: "Customs declarations" })).toBeVisible();
-  await page.getByRole("button", { name: "Record declaration", exact: true }).first().click();
-  const pick = page.getByRole("dialog", { name: "Record declaration" });
-  await expect(pick).toBeVisible();
-  await pick.getByRole("combobox", { name: /Shipment/ }).fill(shipment.ref);
-  await page.getByRole("option", { name: new RegExp(escapeRe(shipment.ref)) }).first().click();
-  await pick.getByRole("button", { name: "Continue" }).click();
-
+  // The shortcut link: the register's picker lists shipments without their origin country, so it cannot find the pack.
+  await page.goto(`/customs?new=1&shipment=${shipment.id}`);
   const form = page.getByRole("form", { name: declarationType.name });
   await expect(form).toBeVisible();
   // Three days back, in ISO form: always in the past in any zone the workspace uses.
@@ -276,8 +267,12 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
   // With a number and a date the form files it ("Save declaration"); without them it would only save a draft.
   await expect(form.getByRole("button", { name: "Save declaration" })).toBeVisible();
   await form.getByRole("button", { name: "Save declaration" }).click();
-  await expect(page).toHaveURL(/\/customs\/[0-9a-f-]{36}/);
-  declarationId = /\/customs\/([0-9a-f-]{36})/.exec(page.url())?.[1] ?? "";
+  await expectToast(page, `${declarationType.name} recorded as Filed`);
+  // This shortcut sends the page back to /customs after saving (app code, out of this ticket's scope), so open the record by id.
+  const filed = (await call<{ items: Declaration[] }>(ops(), "GET", "/customs-declarations", { query: { shipment_id: shipment.id } })).body.items;
+  expect(filed).toHaveLength(1);
+  declarationId = filed[0].id;
+  await page.goto(`/customs/${declarationId}`);
 
   let saved = await getDeclaration();
   expect(saved.type_code).toBe(declarationType.code);
