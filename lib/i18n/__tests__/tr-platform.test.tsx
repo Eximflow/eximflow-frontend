@@ -213,6 +213,7 @@ const LOANWORD_GLOBAL = new Map<string, string>([
   ["gstin", "GSTIN, the Indian tax registration number, as an example search term"],
   ["eefc", "EEFC, the Indian export earnings account name"],
   ["ıncoterms", "trade term Incoterms"],
+  ["ıncoterm", "trade term Incoterm (singular, the review field label)"],
   ["proforma", "proforma invoice, a Turkish trade term"],
   ["pkcs", "PKCS#12, the standard name of the certificate file"],
   ["saml", "SAML, the standard name of single sign-on"],
