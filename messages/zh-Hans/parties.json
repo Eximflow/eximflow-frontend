@@ -145,7 +145,7 @@
     "otherHelp": "对方使用的其他编号，按原样填写（类型和号码）。",
     "anyHelp": "对方使用的任何登记号，按原样填写（类型和号码），例如 CNPJ 12.345.678/0001-95。",
     "otherShort": "其他",
-    "onDocuments": "用于单据"
+    "onDocuments": "用于单证"
   },
   "issues": {
     "legal_name_required": "请填写法定名称。",
@@ -223,7 +223,7 @@
     "added": "地址已添加",
     "saved": "地址已保存",
     "emptyTitle": "暂无地址",
-    "emptyBody": "请先添加注册地址；单据会以往来单位名称打印此地址。",
+    "emptyBody": "请先添加注册地址；单证会以往来单位名称打印此地址。",
     "fields": {
       "kind": "类型",
       "country": "国家",
@@ -243,7 +243,7 @@
     "stages": {
       "planning": "计划",
       "booking": "订舱",
-      "docs": "单据",
+      "docs": "单证",
       "customs": "报关",
       "at_sea": "在途",
       "arrived": "到港",
@@ -272,17 +272,17 @@
     },
     "refreshed": "{count, plural, =0 {没有需要更新的未完成货运} other {已更新 # 票未完成货运}}",
     "issues": {
-      "type_required": "请选择单据。",
-      "type_taken": "此客户已有该单据的规则。请改为修改现有规则。",
+      "type_required": "请选择单证。",
+      "type_taken": "此客户已有该单证的规则。请改为修改现有规则。",
       "originals_range": "正本为 0 至 20 份。",
       "copies_range": "副本为 0 至 50 份。",
       "lead_time_range": "提前期为 0 至 365 天。",
-      "conditional_needs_conditions": "请说明何时需要此单据，或将其设为始终需要。",
-      "not_customer": "单据规则仅适用于客户（具有客户角色的往来单位）。"
+      "conditional_needs_conditions": "请说明何时需要此单证，或将其设为始终需要。",
+      "not_customer": "单证规则仅适用于客户（具有客户角色的往来单位）。"
     },
     "description": "此客户在每票货运中需要什么，或仅在满足条件时需要什么。修改后将更新其未完成货运。",
     "add": "添加规则",
-    "addTitle": "添加单据规则",
+    "addTitle": "添加单证规则",
     "editTitle": "编辑规则 · {name}",
     "drawerDescription": "属于 {party}",
     "added": "规则已添加",
@@ -293,7 +293,7 @@
     "showArchived": "显示已归档",
     "fromFact": "来自已学习的事实",
     "hasRule": "已有规则",
-    "emptyTitle": "暂无单据规则",
+    "emptyTitle": "暂无单证规则",
     "emptyBody": "添加此客户需要的内容，例如经认证的原产地证书，或发票上的指定措辞。",
     "originals": "{count, plural, other {# 份正本}}",
     "copies": "{count, plural, other {# 份副本}}",
@@ -314,12 +314,12 @@
       "packing": "包装方式为 {list}"
     },
     "sections": {
-      "document": "单据",
+      "document": "单证",
       "when": "适用条件",
       "how": "阶段、提供方及份数"
     },
     "fields": {
-      "document": "单据",
+      "document": "单证",
       "customName": "客户的称呼",
       "customNameHelp": "可选，例如 “每批次分析证书”。",
       "level": "需要程度",
@@ -342,7 +342,7 @@
       "originals": "正本",
       "copies": "副本",
       "wording": "措辞",
-      "wordingHint": "单据上必须出现的文字",
+      "wordingHint": "单证上必须出现的文字",
       "labelling": "标签",
       "notes": "备注"
     },
@@ -589,7 +589,7 @@
   },
   "empty": {
     "title": "所有交易对象，集中一处",
-    "body": "一次性添加您的买家、供应商、货代和银行；每份报价、订单和单据都会从这里获取信息。",
+    "body": "一次性添加您的买家、供应商、货代和银行；每份报价单、订单和单证都会从这里获取信息。",
     "filteredTitle": "没有匹配的往来单位",
     "filteredBody": "请尝试其他搜索词或清除筛选条件。"
   },
@@ -635,7 +635,7 @@
     "incotermPlaceHint": "港口或地点，例如汉堡",
     "channel": "首选渠道",
     "language": "语言",
-    "languageHelp": "发给其的单据和消息使用此语言。",
+    "languageHelp": "发给其的单证和消息使用此语言。",
     "notes": "备注",
     "creditLimit": "信用额度",
     "creditLimitCurrency": "信用额度币种",
@@ -645,7 +645,7 @@
     "title": "添加往来单位",
     "description": "买家、供应商、货代、报关行、船公司、银行：您与之交易或通过其开展工作的任何对象。",
     "intro": "登记号按往来单位所在国家的规则设置。",
-    "fillFromDocument": "从单据或邮件填写",
+    "fillFromDocument": "从单证或邮件填写",
     "submit": "添加往来单位",
     "another": "添加并继续添加",
     "created": "已添加 {name}",
@@ -666,14 +666,14 @@
   "record": {
     "noun": "往来单位",
     "metaTitle": "往来单位",
-    "newQuotation": "新建报价",
+    "newQuotation": "新建报价单",
     "newPurchaseOrder": "新建采购订单",
     "message": "消息",
     "edit": "编辑详情",
     "history": "历史记录",
     "historyOf": "{name} 的历史记录",
     "merge": "与重复记录合并…",
-    "inactiveBanner": "已停用：保留以供过往记录使用，仍可编辑，但不会出现在新报价和订单中。",
+    "inactiveBanner": "已停用：保留以供过往记录使用，仍可编辑，但不会出现在新报价单和订单中。",
     "comments": "评论",
     "askPurser": "向 Purser 咨询此往来单位"
   },
@@ -691,7 +691,7 @@
     "bank": "银行",
     "bankUnverified": "银行 · 待核验",
     "terms": "条款",
-    "documents": "单据",
+    "documents": "单证",
     "activity": "订单与货运",
     "money": "款项",
     "files": "文件",
@@ -703,7 +703,7 @@
     "attention": "需要关注",
     "unverifiedBank": "{count, plural, other {# 个银行账户}}须由第二人核验后，款项才能汇入{count, plural, other {该账户}}",
     "overdueInvoices": "{count, plural, other {# 张发票}}已逾期",
-    "openQuotations": "未完成报价",
+    "openQuotations": "未完成报价单",
     "openSalesOrders": "未完成销售订单",
     "openPurchaseOrders": "未完成采购订单",
     "activeShipments": "有效货运",
@@ -741,11 +741,11 @@
   },
   "terms": {
     "defaults": "默认值",
-    "defaultsHelp": "此往来单位的新报价、订单和单据将以此为起点。"
+    "defaultsHelp": "此往来单位的新报价单、订单和单证将以此为起点。"
   },
   "activity": {
     "enquiries": "询盘",
-    "quotations": "报价",
+    "quotations": "报价单",
     "salesOrders": "销售订单",
     "purchaseOrders": "采购订单",
     "shipments": "货运",
@@ -753,7 +753,7 @@
     "openList": "{count, plural, other {# 项未完成：请查看列表}}",
     "seeList": "在列表中查看",
     "noEnquiries": "暂无来自其的询盘。",
-    "noQuotations": "暂无给其的报价。",
+    "noQuotations": "暂无给其的报价单。",
     "noSalesOrders": "暂无来自其的销售订单。",
     "noPurchaseOrders": "暂无给其的采购订单。",
     "noShipments": "暂无与其相关的货运。"
@@ -795,12 +795,12 @@
     "BKG": "订舱确认",
     "BL_DRAFT": "提单（草稿）",
     "BL": "提单",
-    "AWB": "空运单",
+    "AWB": "航空运单",
     "CMR": "公路运输单（CMR）",
     "CIM": "铁路运输单（CIM）",
     "COO": "原产地证书（非优惠）",
     "COO_PREF": "原产地证书或声明（优惠）",
-    "HEALTH": "健康证明",
+    "HEALTH": "健康证书",
     "PHYTO": "植物检疫证书",
     "FUMIG": "熏蒸 / ISPM 15 处理证书",
     "NWPD": "非木质包装声明",
@@ -823,7 +823,7 @@
     "KC_CERT": "KC 安全确认书",
     "MILL_CERT": "质量证明书（熔炼与浇注）",
     "SHIPPING_ADVICE": "装运通知",
-    "OTHER": "其他单据"
+    "OTHER": "其他单证"
   },
   "palette": {
     "addKeywords": "新建 往来单位 客户 供应商 买家 货代 报关行"
@@ -832,7 +832,7 @@
     "description": "此往来单位的登记证书、许可证和 KYC 文件。"
   },
   "history": {
-    "description": "往来单位及其联系人、地址、银行账户和单据规则的每一项变更，以及变更人。"
+    "description": "往来单位及其联系人、地址、银行账户和单证规则的每一项变更，以及变更人。"
   },
   "commission": {
     "title": "佣金协议",

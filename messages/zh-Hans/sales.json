@@ -3,10 +3,10 @@
     "pipeline": "销售管道",
     "enquiries": "询盘",
     "enquiry": "询盘 {ref}",
-    "quotations": "报价",
-    "quotation": "报价 {ref}",
+    "quotations": "报价单",
+    "quotation": "报价单 {ref}",
     "costing": "成本表",
-    "quotationPreview": "报价预览",
+    "quotationPreview": "报价单预览",
     "orders": "销售订单",
     "order": "销售订单 {ref}",
     "proforma": "形式发票",
@@ -14,13 +14,13 @@
   },
   "kinds": {
     "requirement": "询盘",
-    "quotation": "报价",
+    "quotation": "报价单",
     "sales_order": "销售订单"
   },
   "status": {
     "new": "新建",
     "analysing": "分析中",
-    "quoted": "已报价",
+    "quoted": "已出报价单",
     "won": "已成交",
     "lost": "已丢单",
     "cancelled": "已取消",
@@ -57,11 +57,11 @@
   },
   "actions": {
     "newEnquiry": "新建询盘",
-    "newQuotation": "新建报价",
+    "newQuotation": "新建报价单",
     "newOrder": "新建销售订单",
     "analyse": "由 AI 分析",
     "analyseAgain": "重新分析",
-    "draftQuotation": "起草报价",
+    "draftQuotation": "起草报价单",
     "markLost": "标记为丢单",
     "cancelEnquiry": "取消询盘",
     "reopen": "重新打开",
@@ -70,7 +70,7 @@
     "markSent": "标记为已发送",
     "finishPricing": "完成定价",
     "preview": "预览",
-    "revise": "修订报价",
+    "revise": "修订报价单",
     "reviseFromCounter": "根据还价修订",
     "compareVersions": "比较版本",
     "requestMarginApproval": "申请利润率审批",
@@ -81,7 +81,7 @@
     "markExpired": "标记为已过期",
     "convert": "转为销售订单",
     "saveCostSheet": "保存成本表",
-    "applyCostSheet": "保存并应用至报价",
+    "applyCostSheet": "保存并应用至报价单",
     "issueProforma": "开具形式发票",
     "confirmOrder": "确认订单",
     "amend": "修改订单",
@@ -100,7 +100,7 @@
     "undoSend": "撤销",
     "archive": "归档",
     "createEnquiry": "创建询盘",
-    "openQuotation": "打开报价",
+    "openQuotation": "打开报价单",
     "saveFollowUp": "保存跟进记录",
     "openOrder": "打开销售订单"
   },
@@ -164,7 +164,7 @@
   "tabs": {
     "overview": "概览",
     "lines": "明细行与排期",
-    "documents": "所需单据",
+    "documents": "所需单证",
     "purchasing": "采购",
     "shipments": "货运",
     "payments": "款项",
@@ -173,16 +173,16 @@
     "versions": "版本",
     "responses": "回复",
     "followUps": "跟进",
-    "quotations": "报价",
+    "quotations": "报价单",
     "messages": "消息",
     "files": "文件",
     "quoteLines": "明细行"
   },
   "empty": {
-    "pipeline": "通过邮箱、WhatsApp 或门户收到的询盘会显示在这里，然后转入报价和订单。",
+    "pipeline": "通过邮箱、WhatsApp 或门户收到的询盘会显示在这里，然后转入报价单和订单。",
     "enquiries": "每一份买家需求都会汇集到这里，由 AI 读取或手动录入。",
-    "quotations": "您根据询盘起草的报价会显示在这里。",
-    "orders": "买家接受报价或您录入其采购订单后，订单会显示在这里。",
+    "quotations": "您根据询盘起草的报价单会显示在这里。",
+    "orders": "买家接受报价单或您录入其采购订单后，订单会显示在这里。",
     "followUps": "暂无跟进记录。记录一次通话、邮件或会议及下一步安排。",
     "responses": "尚未记录买家回复。",
     "costSheet": "尚未核算成本。添加供应商成本和成本项，即可查看价格阶梯。"
@@ -191,21 +191,21 @@
     "openValue": "未完成金额",
     "showClosed": "显示已关闭",
     "enquiryToWon": "已成交询盘",
-    "quotationAccepted": "已接受报价",
+    "quotationAccepted": "已接受报价单",
     "fxNote": "未计入 {base} 合计：{currencies}（未记录汇率）。",
     "kind": "类型",
     "updated": "更新时间",
     "emptyTitle": "销售管道暂无内容",
     "emptyColumn": "此处暂无内容",
-    "otherKind": "卡片保留在各自的泳道中：询盘通过起草报价转为报价，报价通过转为订单转为订单。",
+    "otherKind": "卡片保留在各自的泳道中：询盘起草报价单后即转为报价单，报价单转换后即成为订单。",
     "illegalMove": "{kind}不能从{from}移至{to}。",
     "moved": "{ref} 已移至{status}",
     "noAmounts": "询盘不含金额",
     "shipmentsMove": "货运会将订单推进至已发运；请从订单创建货运。",
     "unconverted": "未计入合计：{currencies}（无汇率）。",
-    "useConvert": "请将报价转为销售订单，以接受该报价。",
-    "useRevise": "请修订报价以取代旧版本。",
-    "wonByConvert": "询盘在其报价转为销售订单时即视为成交。",
+    "useConvert": "请将报价单转为销售订单，以接受该报价单。",
+    "useRevise": "请修订报价单以取代旧版本。",
+    "wonByConvert": "询盘在其报价单转为销售订单时即视为成交。",
     "boardLabel": "按阶段划分的销售管道"
   },
   "validity": {
@@ -226,7 +226,7 @@
     "rejected": "已拒绝"
   },
   "send": {
-    "title": "发送报价 {ref}",
+    "title": "发送报价单 {ref}",
     "recipients": "收件人",
     "channel": "渠道",
     "subject": "主题",
@@ -234,13 +234,13 @@
     "attachment": "附件：{name}",
     "scheduled": "将于 {time} 发送",
     "sentForYou": "已发送",
-    "stillQueued": "报价未发送，但其消息仍在队列中。撤销即可将其收回。",
+    "stillQueued": "报价单未发送，但其消息仍在队列中。撤销即可将其收回。",
     "unnamedContact": "一位联系人",
     "firstContactTitle": "首次联系此联系人",
     "firstContactBody": "您此前从未与这些联系人通信。发送前请确认地址无误：",
     "firstContactConfirm": "仍然发送",
-    "defaultSubject": "报价 {ref}",
-    "defaultBody": "尊敬的买家：\n\n请查收我方报价 {ref}（附件），有效期至 {validUntil}。\n\n顺颂商祺",
+    "defaultSubject": "报价单 {ref}",
+    "defaultBody": "尊敬的买家：\n\n请查收我方报价单 {ref}（附件），有效期至 {validUntil}。\n\n顺颂商祺",
     "description": "您的发送即为审批。发送前有短暂的撤销时间窗口。",
     "email": "邮箱",
     "whatsapp": "WhatsApp",
@@ -251,7 +251,7 @@
     "noRecipients": "请选择收件人。",
     "scheduledTo": "正在将 {ref} 发送给 {who}",
     "theBuyer": "买家",
-    "undone": "消息已收回。报价仍保持已发送状态。"
+    "undone": "消息已收回。报价单仍保持已发送状态。"
   },
   "ai": {
     "readByAi": "由 AI 读取",
@@ -308,9 +308,9 @@
     "openMessage": "打开消息",
     "matches": "产品匹配",
     "line": "第 {n} 行：{requested}",
-    "unmatched": "未匹配到产品 — 请在报价中选择",
+    "unmatched": "未匹配到产品 — 请在报价单中选择",
     "deviations": "与常规条款不同",
-    "documents": "买家将需要的单据",
+    "documents": "买家将需要的单证",
     "compliance": "合规说明",
     "question": "向买家提出的问题",
     "questionWaiting": "正在审批中等待批准",
@@ -333,7 +333,7 @@
       "destination": "目的地",
       "delivery_window": "交货窗口",
       "payment_terms": "付款条件",
-      "documents_requested": "所需单据"
+      "documents_requested": "所需单证"
     },
     "method": {
       "exact": "完全匹配",
@@ -355,7 +355,7 @@
   "chain": {
     "label": "销售链",
     "requirement": "询盘",
-    "quotation": "报价",
+    "quotation": "报价单",
     "sales_order": "订单",
     "proforma": "PI",
     "purchase_order": "PO",
@@ -409,15 +409,15 @@
     "emptyTitle": "暂无询盘",
     "closedBanner": "此询盘已{status}。将作为记录保留在此处。",
     "currencyFormat": "请使用三位币种代码，例如 USD。",
-    "documentsRequested": "所需单据",
+    "documentsRequested": "所需单证",
     "indicative": "参考金额",
     "indicativeHint": "根据买家的目标价计算",
-    "linesHint": "按买家要求填写。价格在报价中设定。",
+    "linesHint": "按买家要求填写。价格在报价单中设定。",
     "nextFollowUp": "下次跟进",
     "noLines": "暂无明细行",
-    "noQuotations": "尚无报价",
+    "noQuotations": "尚无报价单",
     "openInInbox": "在收件箱中打开",
-    "quotationDrafted": "已起草报价 {ref}",
+    "quotationDrafted": "已起草报价单 {ref}",
     "sourceMessage": "此询盘通过{source}收到。",
     "terms": "条款",
     "owner": {
@@ -480,8 +480,8 @@
     "enquiries": "询盘",
     "enquiry": "询盘",
     "records": "记录",
-    "quotation": "报价",
-    "quotations": "报价",
+    "quotation": "报价单",
+    "quotations": "报价单",
     "order": "销售订单",
     "orders": "销售订单"
   },
@@ -567,7 +567,7 @@
     "invoicesLink": "此订单的发票和收款",
     "lcLink": "信用证",
     "packsUsed": "依据规则包：{packs}",
-    "noDocuments": "规则包未为此订单要求任何单据。",
+    "noDocuments": "规则包未为此订单要求任何单证。",
     "conditional": "如适用",
     "neededBy": "需要于{stage}",
     "leadTime": "{days, plural, other {# 天交货期}}",
@@ -586,7 +586,7 @@
     "stages": {
       "planning": "计划阶段",
       "booking": "订舱",
-      "docs": "单据",
+      "docs": "单证",
       "customs": "报关",
       "at_sea": "启运",
       "arrived": "到港",
@@ -599,7 +599,7 @@
   },
   "palette": {
     "newEnquiryKw": "询价 需求 询盘 询问 新建",
-    "newQuotationKw": "报价 报盘 价格 新建"
+    "newQuotationKw": "报价单 报盘 价格 新建"
   },
   "pickers": {
     "buyer": "搜索买家",
@@ -613,7 +613,7 @@
   },
   "kindOne": {
     "requirement": "询盘",
-    "quotation": "报价",
+    "quotation": "报价单",
     "sales_order": "销售订单"
   },
   "quick": {
@@ -628,12 +628,12 @@
   },
   "quotation": {
     "revision": "修订 {n}",
-    "addLines": "添加明细行以便为报价定价。",
+    "addLines": "添加明细行以便为报价单定价。",
     "byAmount": "金额",
     "byRate": "费率",
     "coverSuffix": "保额",
     "document": "报价单 PDF",
-    "emptyTitle": "暂无报价",
+    "emptyTitle": "暂无报价单",
     "floor": "利润率下限",
     "freightNotPart": "运费不包含在 {incoterm} 之内。",
     "insuranceNotPart": "保险不包含在 {incoterm} 之内。",
@@ -646,7 +646,7 @@
     "pickProduct": "选择产品",
     "priceFound": "价格来自 {ref}",
     "pricingIncomplete": "定价未完成",
-    "readOnly": "此报价为{status}，无法修改。请修订以创建新版本。",
+    "readOnly": "此报价单为{status}，无法修改。请修订以创建新版本。",
     "saveNow": "立即保存",
     "stillMissing": "仍缺少",
     "superseded": "较新的修订版已取代此版本：",
@@ -655,11 +655,11 @@
     "totals": "合计",
     "unitCostIn": "单位成本 {currency}",
     "unitPriceIn": "单价 {currency}",
-    "untitled": "新建报价",
+    "untitled": "新建报价单",
     "new": {
-      "title": "新建报价",
-      "description": "不通过询盘直接开始报价。接下来添加明细行。",
-      "create": "创建报价",
+      "title": "新建报价单",
+      "description": "不通过询盘直接开始报价单。接下来添加明细行。",
+      "create": "创建报价单",
       "buyerRequired": "请选择买家。",
       "currencyRequired": "请选择币种。",
       "incotermRequired": "请选择 Incoterm。",
@@ -691,7 +691,7 @@
   "conflict": {
     "keepMine": "保留我的更改",
     "takeTheirs": "加载对方版本",
-    "quotation": "您编辑期间，他人已保存了此报价（版本 {version}）。您可以将您的更改叠加在对方版本之上，或加载对方版本。"
+    "quotation": "您编辑期间，他人已保存了此报价单（版本 {version}）。您可以将您的更改叠加在对方版本之上，或加载对方版本。"
   },
   "convert": {
     "title": "将 {ref} 转为销售订单",
@@ -702,7 +702,7 @@
     "done": "已创建销售订单 {ref}",
     "doneWithPi": "已创建销售订单 {ref}，形式发票 {pi}",
     "issuePi": "立即开具形式发票",
-    "issuePiHint": "为形式发票编号，并为买家起草单据。",
+    "issuePiHint": "为形式发票编号，并为买家起草单证。",
     "noAdvance": "无",
     "noProduct": "无产品 — 请先匹配",
     "poPlaceholder": "例如 PO-5521",
@@ -730,7 +730,7 @@
     "targetMargin": "目标利润率",
     "targetMarginHint": "价格根据此利润率或各明细行的目标价计算得出。",
     "targetIncoterm": "目标价适用于",
-    "sameAsQuote": "报价的条款（{incoterm}）",
+    "sameAsQuote": "报价单的条款（{incoterm}）",
     "fx": "汇率",
     "addRate": "添加汇率",
     "noFx": "{currency} 的成本无需汇率。",
@@ -744,7 +744,7 @@
     "price": "价格",
     "cost": "成本",
     "withIncentives": "含出口奖励",
-    "quoteTerm": "本报价",
+    "quoteTerm": "本报价单",
     "target": "目标",
     "unitPricesAt": "{incoterm} 下的单价",
     "breakdown": "成本明细",
@@ -753,7 +753,7 @@
     "conflict": "他人已保存此成本表。请重新加载以查看其版本。",
     "applyNeedsDraft": "价格只能应用于草稿。",
     "noLines": "没有可核算成本的明细行",
-    "noLinesBody": "请先在报价中添加明细行。",
+    "noLinesBody": "请先在报价单中添加明细行。",
     "codes": {
       "goods": "货物",
       "packing": "包装及唛头",
@@ -828,7 +828,7 @@
     "download": "下载 PDF",
     "print": "打印或另存为 PDF",
     "language": "语言",
-    "languageHint": "如果存在对应模板，单据将以买家的语言打印。",
+    "languageHint": "如果存在对应模板，单证将以买家的语言打印。",
     "quotationTitle": "报价单",
     "proformaTitle": "形式发票",
     "yourCompany": "贵公司",
@@ -1065,7 +1065,7 @@
         "sanctioned_end_user": "最终用户是否受制裁？"
       },
       "overrideReason": "为何可以继续",
-      "needsApprover": "回答“是”需要有权审批决定的人员。请请审批人为此明细行作答。",
+      "needsApprover": "回答“是”需要有权审批决定的人员。请审批人为此明细行作答。",
       "overrideNote": "回答“是”将记录为审批人的覆盖决定。",
       "save": "保存决定",
       "saved": "第 {n} 行的决定已保存"
@@ -1142,13 +1142,13 @@
       "noReimport": "尚未创建",
       "replacementTitle": "补发",
       "replacementAction": "创建补发订单",
-      "replacementBody": "订单从报价开始。请为 {buyer} 以相同产品发起报价；系统不会为您预先填写内容。",
+      "replacementBody": "订单从报价单开始。请为 {buyer} 以相同产品发起报价单；系统不会为您预先填写内容。",
       "repair": "维修货物并寄回买家。",
       "stock": "返回的货物尚未计入库存。请在检验合格前以暂扣状态，手动将其记录为批次。"
     },
     "agree": {
       "action": "达成一致",
-      "needsFinance": "达成贷项通知单的一致需要财务权限。请请财务人员确认此退货。",
+      "needsFinance": "同意贷项通知单需要财务权限。请财务人员确认此退货。",
       "needsTrade": "达成退货的一致需要贸易权限。"
     },
     "reimport": {

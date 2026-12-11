@@ -16,7 +16,7 @@
   },
   "realisation": {
     "title": "收汇",
-    "noScheme": "您所在国家的包管理未跟踪出口收汇。",
+    "noScheme": "您所在国家规则包管理未跟踪出口收汇。",
     "deadline": "收汇截止日期",
     "deadlinePassed": "已过截止日期",
     "recordStep": "记录{stage}",
@@ -66,7 +66,7 @@
     "mapped": "已匹配",
     "purpose": "用途",
     "eligible": "可作为证明依据",
-    "notInPack": "您所在国家的包中没有汇入款报文。",
+    "notInPack": "您所在国家规则包中没有汇入款报文。",
     "status": {
       "unallocated": "尚未匹配",
       "partially_allocated": "部分匹配",
@@ -93,7 +93,7 @@
     },
     "emptyTitle": "暂无{short}记录",
     "emptyBody": "在此记录银行的汇入款报文，并将其匹配至发票。",
-    "recordDescription": "按银行报告的内容填写。格式遵循您所在国家的包。",
+    "recordDescription": "按银行报告的内容填写。格式遵循您所在国家规则包。",
     "forPayment": "针对您刚刚记录的付款。",
     "recordConfirm": "记录汇入款",
     "notEligibleHint": "此用途代码不能作为收汇证明的依据。",
@@ -134,7 +134,7 @@
     "titleNamed": "{name}证明",
     "number": "{name}编号",
     "issued": "签发日期",
-    "bill": "单据",
+    "bill": "票据",
     "realised": "已收汇",
     "realisedOn": "收汇日期",
     "matchLabel": "匹配",
@@ -220,7 +220,7 @@
     },
     "waiting": "等待审批",
     "warningsLabel": "备注",
-    "noRules": "您所在国家的包尚无申请规则",
+    "noRules": "您所在国家规则包尚无申请规则",
     "askBank": "向银行申请：{kind}",
     "letterDrafted": "已起草 {ref} 的函件",
     "draftLetterAction": "起草函件",
@@ -247,7 +247,7 @@
   },
   "incentive": {
     "title": "出口奖励",
-    "noProgrammes": "您所在国家的包中没有出口奖励计划。",
+    "noProgrammes": "您所在国家规则包中没有出口奖励计划。",
     "update": "更新申请",
     "expected": "预计",
     "claimed": "已申请",
@@ -290,7 +290,7 @@
     },
     "blockedCount": "{count} 项受阻",
     "emptyTitle": "暂无申请",
-    "emptyBody": "报关单备案后，申请即会出现。",
+    "emptyBody": "货运的报关单申报后，申请即会出现。",
     "updateTitle": "{programme} · {ref}",
     "save": "保存申请",
     "saved": "申请已保存：{status}",
@@ -447,7 +447,7 @@
     "daysAgo": "{count, plural, other {# 天前}}",
     "inDays": "{count, plural, other {# 天后}}",
     "emptyTitle": "暂无到期事项",
-    "empty": "您所在国家包中的续期、许可证日期和截止日期将在此显示。"
+    "empty": "您所在国家规则包中的续期、许可证日期和截止日期将在此显示。"
   },
   "common": {
     "cancel": "取消",

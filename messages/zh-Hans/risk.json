@@ -29,7 +29,7 @@
       "list_update": "名单更新",
       "manual": "人工筛查",
       "order_confirmation": "订单确认",
-      "document_finalization": "单据定稿"
+      "document_finalization": "单证定稿"
     },
     "status": {
       "clear": "无匹配",
@@ -81,7 +81,7 @@
       "title": "对此匹配作出决定",
       "reasonLabel": "理由",
       "reasonHelp": "复核人员稍后会阅读此内容。请说明您核对了什么（注册编号、地址、董事）。",
-      "clearHelp": "并非名单所列的往来单位。此往来单位的订单和单据可以继续办理。",
+      "clearHelp": "并非名单所列的往来单位。此往来单位的订单和单证可以继续办理。",
       "confirmHelp": "这正是名单所列的往来单位。系统不会自动上报或拒绝；由您决定如何处理此笔交易。",
       "clearTitle": "排除此匹配",
       "confirmTitle": "确认此匹配",
@@ -95,7 +95,7 @@
     },
     "hold": {
       "title": "因筛查而暂扣",
-      "body": "{party} 存在可能的制裁匹配。在所有者或财务人员作出决定之前，订单无法确认，单据也无法定稿。",
+      "body": "{party} 存在可能的制裁匹配。在所有者或财务人员作出决定之前，订单无法确认，单证也无法定稿。",
       "cta": "复核匹配"
     },
     "filters": {
@@ -108,7 +108,7 @@
       "pending": "{count, plural, other {# 项匹配待决定}}",
       "held": "{count, plural, other {# 个往来单位被暂扣}}",
       "pendingLabel": "待决定的匹配",
-      "pendingHint": "这些往来单位的订单和单据已被暂扣",
+      "pendingHint": "这些往来单位的订单和单证已被暂扣",
       "noneHint": "无暂扣事项",
       "heldLabel": "被暂扣的往来单位",
       "heldHint": "直至每项匹配被排除或确认",
@@ -182,7 +182,7 @@
     "noAuthorise": "只有所有者可以授权已确认的匹配。",
     "confirmedHold": {
       "title": "已确认的匹配",
-      "body": "{party} 为已确认的匹配。在所有者授权此笔交易之前，订单和单据将保持暂扣。"
+      "body": "{party} 为已确认的匹配。在所有者授权此笔交易之前，订单和单证将保持暂扣。"
     },
     "confirmedOf": "{count, plural, other {# 项已确认}}",
     "entryRef": "条目参考编号",
@@ -474,7 +474,7 @@
       "raw_material": "原材料",
       "handling_in_transit": "运输途中的装卸",
       "carrier": "承运人",
-      "documentation": "单据",
+      "documentation": "单证",
       "buyer_side": "买家方面",
       "weather": "天气",
       "insolvency": "破产",
@@ -870,7 +870,7 @@
     "statement": {
       "add": "添加声明",
       "title": "添加最终用户声明",
-      "hint": "最终用户签署的声明。该文件将作为单据存入其记录。",
+      "hint": "最终用户签署的声明。该文件将作为单证存入其记录。",
       "party": "最终用户",
       "signedOn": "签署日期",
       "validTo": "有效期至",

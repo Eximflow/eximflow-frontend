@@ -472,7 +472,7 @@
     "unPrefix": "UN"
   },
   "prices": {
-    "title": "报价与订单",
+    "title": "报价单与订单",
     "summary": "各买家最近的价格",
     "range": "{min} 至 {max}",
     "entries": "{count, plural, other {# 条记录}}",
@@ -481,14 +481,14 @@
     "allCurrencies": "全部",
     "allKinds": "全部",
     "kinds": {
-      "quotation": "报价",
+      "quotation": "报价单",
       "sales_order": "销售订单"
     },
     "buyer": "买家",
     "currency": "币种",
     "kind": "类型",
     "period": "期间",
-    "includeDrafts": "包括草稿报价",
+    "includeDrafts": "包括草稿报价单",
     "date": "日期",
     "ref": "编号",
     "incoterm": "Incoterm",
@@ -496,7 +496,7 @@
     "unitPrice": "单价",
     "discount": "折扣",
     "status": "状态",
-    "empty": "没有符合这些筛选条件的该产品报价或订单。",
+    "empty": "没有符合这些筛选条件的该产品报价单或订单。",
     "from": "从",
     "to": "到"
   },
@@ -583,7 +583,7 @@
     "subtitle": "清真、GMP、REACH 和 SDS 及其有效期。60 天内到期的将以琥珀色显示。",
     "add": "添加证书",
     "emptyTitle": "暂无证书",
-    "emptyBody": "上传证书和安全数据表，以便单据和买家获取现行版本。",
+    "emptyBody": "上传证书和安全数据表，以便单证和买家获取现行版本。",
     "kinds": {
       "sds": "安全数据表",
       "halal": "清真证书",
@@ -673,7 +673,7 @@
     "open": "打开",
     "clone": "复制",
     "emptyTitle": "暂无价目表",
-    "emptyBody": "价目表记录各买家或国家的付款价格。报价将从中选取正确的价格。",
+    "emptyBody": "价目表记录各买家或国家的付款价格。报价单将从中选取正确的价格。",
     "newTitle": "新建价目表",
     "newHint": "先填写条款；接下来在编辑器中添加明细行。",
     "namePlaceholder": "溶剂 — 欧洲 2027",
@@ -741,7 +741,7 @@
   },
   "lookup": {
     "title": "买家应付什么价格？",
-    "subtitle": "按报价的方式检查每份清单，以便您看到哪一价格生效。",
+    "subtitle": "按报价单的方式检查每份清单，以便您看到哪一价格生效。",
     "product": "产品",
     "buyer": "买家",
     "quantity": "数量（{unit}）",
