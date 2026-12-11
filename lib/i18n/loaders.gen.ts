@@ -235,5 +235,14 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     print: () => import("@/messages/zh-Hans/print.json"),
   },
   "zh-Hant": {
+    customs: () => import("@/messages/zh-Hant/customs.json"),
+    lc: () => import("@/messages/zh-Hant/lc.json"),
+    money: () => import("@/messages/zh-Hant/money.json"),
+    parties: () => import("@/messages/zh-Hant/parties.json"),
+    proceeds: () => import("@/messages/zh-Hant/proceeds.json"),
+    products: () => import("@/messages/zh-Hant/products.json"),
+    purchasing: () => import("@/messages/zh-Hant/purchasing.json"),
+    risk: () => import("@/messages/zh-Hant/risk.json"),
+    sales: () => import("@/messages/zh-Hant/sales.json"),
   },
 };
