@@ -208,5 +208,138 @@
     "reason": "Reason: {reason}",
     "alreadyDecided": "This sign-up was already decided.",
     "decisionFailed": "Couldn't save the decision."
+  },
+  "credits": {
+    "title": "Credits",
+    "intro": "Top-up requests from workspaces, and each workspace's AI credit balance.",
+    "ratesLink": "How credits are counted",
+    "cancel": "Cancel",
+    "tabs": {
+      "label": "Request status",
+      "open": "Open",
+      "granted": "Granted",
+      "declined": "Declined"
+    },
+    "empty": {
+      "open": "No requests waiting.",
+      "granted": "No granted requests.",
+      "declined": "No declined requests."
+    },
+    "error": "Couldn't load the credit requests.",
+    "table": {
+      "label": "Credit requests",
+      "reference": "Reference",
+      "workspace": "Workspace",
+      "reason": "Reason",
+      "balances": "Balance then / now",
+      "requestedBy": "Requested by",
+      "when": "Requested",
+      "actions": "Actions",
+      "resolution": "Outcome"
+    },
+    "balances": "{then} then / {now} now",
+    "outcome": {
+      "granted": "Granted {amount} on {date}",
+      "declined": "Declined on {date}",
+      "note": "Note: {note}"
+    },
+    "grant": {
+      "button": "Grant",
+      "open": "Grant credits to {name}",
+      "title": "Grant credits to {name}?",
+      "body": "The credits are added to the balance straight away.",
+      "amount": "Amount",
+      "amountHint": "Up to {max}, with up to 4 decimal places.",
+      "amountInvalid": "Enter an amount above 0, up to {max}, with up to 4 decimal places.",
+      "note": "Note",
+      "confirm": "Grant",
+      "done": "{count, plural, one {{amount} credit} other {{amount} credits}} added to {name}."
+    },
+    "decline": {
+      "button": "Decline",
+      "open": "Decline the request from {name}",
+      "title": "Decline the request from {name}?",
+      "body": "Your note is saved with the request.",
+      "note": "Note",
+      "noteRequired": "Enter a note.",
+      "confirm": "Decline",
+      "done": "Request {reference} from {name} declined."
+    },
+    "conflict": {
+      "closed": "Someone already resolved this request.",
+      "stale": "This request changed. Reload and try again.",
+      "failed": "Couldn't save the decision."
+    },
+    "workspace": {
+      "back": "All credit requests",
+      "title": "Credits",
+      "balance": "Balance",
+      "state": "State",
+      "cycle": "This cycle",
+      "cycleStarted": "Started {date}",
+      "credited": "Credited",
+      "used": "Used",
+      "add": "Add credits",
+      "deduct": "Deduct credits",
+      "ledger": "Latest ledger",
+      "ledgerEmpty": "No credit activity yet.",
+      "notMetered": "This workspace isn't metered yet, so it has no balance.",
+      "notFound": "This workspace doesn't exist or was removed.",
+      "error": "Couldn't load this workspace's credits.",
+      "table": {
+        "label": "Credit ledger",
+        "when": "When",
+        "kind": "Entry",
+        "amount": "Credits",
+        "balanceAfter": "Balance after",
+        "detail": "Detail",
+        "by": "By"
+      },
+      "kind": {
+        "grant": "Free credits",
+        "top_up": "Top-up",
+        "usage": "Usage",
+        "adjustment": "Adjustment",
+        "expiry": "Expiry"
+      },
+      "unfunded": "{amount} not covered",
+      "system": "System",
+      "byOperator": "EximFlow team"
+    },
+    "state": {
+      "not_metered": "Not metered",
+      "ok": "Credits available",
+      "low": "Running low",
+      "exhausted": "Used up"
+    },
+    "change": {
+      "addTitle": "Add credits to {name}",
+      "deductTitle": "Deduct credits from {name}",
+      "addBody": "The credits are added to the balance straight away.",
+      "deductBody": "The credits are taken off the balance straight away. The balance can't go below 0.",
+      "amount": "Amount",
+      "amountInvalid": "Enter an amount above 0, up to {max}, with up to 4 decimal places.",
+      "reason": "Reason",
+      "reasonRequired": "Enter a reason.",
+      "addConfirm": "Add credits",
+      "deductConfirm": "Deduct credits",
+      "negative": "That would take the balance below 0.",
+      "failed": "Couldn't change the credits.",
+      "added": "{count, plural, one {{amount} credit} other {{amount} credits}} added to {name}.",
+      "deducted": "{count, plural, one {{amount} credit} other {{amount} credits}} deducted from {name}.",
+      "amountHint": "Up to {max}, with up to 4 decimal places."
+    },
+    "rates": {
+      "title": "How credits are counted",
+      "back": "Credits",
+      "intro": "Each AI action uses credits by its meter. These rates are read-only here.",
+      "label": "Credit rates",
+      "meter": "Meter",
+      "perUnit": "Credits per unit",
+      "effective": "In effect since",
+      "error": "Couldn't load the credit rates.",
+      "empty": "No rates yet."
+    },
+    "showingLatest": "Showing the latest {count}."
   }
 }
