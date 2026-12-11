@@ -142,7 +142,9 @@
       "people": "Persone",
       "shipments": "Spedizioni",
       "week": "Ultimi 7 giorni"
-    }
+    },
+    "tabsLabel": "Viste attività",
+    "tabFeed": "Tutto"
   },
   "notifications": {
     "title": "Notifiche",
@@ -203,5 +205,17 @@
     "held": "Un messaggio sospetto è stato trattenuto per la Sua verifica",
     "reminder": "Promemoria: {title}",
     "promiseLate": "Un impegno in una conversazione è in ritardo; un sollecito è in bozza"
+  },
+  "myCalls": {
+    "tab": "Le mie chiamate e riunioni",
+    "meta": "Chiamate e riunioni che hai registrato, su tutti i record.",
+    "kind": "Tipo",
+    "allKinds": "Tutti i tipi",
+    "from": "Da",
+    "to": "A",
+    "clear": "Cancella filtri",
+    "empty": "Nessuna chiamata o riunione registrata",
+    "emptyBody": "Le chiamate e le riunioni che registri su un record compaiono qui.",
+    "utcHint": "Giorno UTC"
   }
 }
