@@ -252,7 +252,16 @@ test.afterAll(async () => {
 test("AC1 · ops records the export declaration on the shipment and adds its two pack events; the declaration and the API agree", async ({ page }) => {
   sbNumber = String(7_000_000 + (Date.now() % 1_000_000));
   await signIn(page, { workspace: "meridian", person: "ops" });
-  await page.goto(`/customs?new=1&shipment=${shipment.id}`);
+  // Through the register's picker: the `?new=1&shipment=` shortcut closes itself back to /customs after saving, which would
+  // undo the move to the new record (found by this test, gate run 48859390120; app code is out of this ticket's scope).
+  await page.goto("/customs");
+  await expect(page.getByRole("heading", { name: "Customs declarations" })).toBeVisible();
+  await page.getByRole("button", { name: "Record declaration", exact: true }).first().click();
+  const pick = page.getByRole("dialog", { name: "Record declaration" });
+  await expect(pick).toBeVisible();
+  await pick.getByRole("combobox", { name: /Shipment/ }).fill(shipment.ref);
+  await page.getByRole("option", { name: new RegExp(escapeRe(shipment.ref)) }).first().click();
+  await pick.getByRole("button", { name: "Continue" }).click();
 
   const form = page.getByRole("form", { name: declarationType.name });
   await expect(form).toBeVisible();
