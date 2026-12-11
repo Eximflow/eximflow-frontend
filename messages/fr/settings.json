@@ -2090,5 +2090,142 @@
       "hint": "Choisissez un fichier. Seul le fichier est copié dans EximFlow ; le lecteur n'est pas modifié."
     },
     "continue": "Continuer vers {name}"
+  },
+  "leadSources": {
+    "title": "Sources de leads",
+    "intro": "Connectez le formulaire de votre site ou une place de marché comme IndiaMART. Chaque lead arrive comme une demande marquée de sa source. Les informations d'un lead ne sont pas vérifiées tant qu'un membre n'a pas choisi l'acheteur.",
+    "create": "Ajouter une source de leads",
+    "showArchived": "Afficher les archivées",
+    "tableLabel": "Sources de leads",
+    "col": {
+      "name": "Nom",
+      "kind": "Source",
+      "status": "Statut",
+      "lastLead": "Dernier lead"
+    },
+    "kind": {
+      "website": "Site web",
+      "marketplace": "Place de marché",
+      "other": "Autre"
+    },
+    "marketplaceName": "Place de marché · {name}",
+    "state": {
+      "active": "Active",
+      "disabled": "Désactivée",
+      "archived": "Archivée"
+    },
+    "values": {
+      "never": "Aucun lead pour l'instant",
+      "unassigned": "Non attribuée"
+    },
+    "empty": {
+      "title": "Aucune source de leads pour l'instant",
+      "body": "Ajoutez le formulaire de votre site ou une place de marché, et ses leads apparaîtront comme des demandes."
+    },
+    "actions": {
+      "details": "Détails",
+      "edit": "Modifier",
+      "enable": "Activer",
+      "disable": "Désactiver",
+      "rotate": "Renouveler le secret",
+      "archive": "Archiver"
+    },
+    "form": {
+      "createTitle": "Ajouter une source de leads",
+      "editTitle": "Modifier la source de leads",
+      "createBody": "Nommez la source, choisissez comment elle prouve qu'un lead est authentique et indiquez quels champs nous devons lire.",
+      "name": "Nom",
+      "namePlaceholder": "Formulaire de contact du site",
+      "kind": "Type",
+      "marketplace": "Nom de la place de marché",
+      "marketplaceHelp": "Un code court en minuscules, par exemple indiamart ou alibaba.",
+      "authMode": "Comment les leads sont vérifiés",
+      "auth": {
+        "hmac": "Signé (recommandé)",
+        "token": "Jeton dans l'URL (moins sûr)"
+      },
+      "authHelp": "Une source signée envoie une signature produite avec un secret que seuls vous et la source connaissez.",
+      "tokenWarning": "Sécurité réduite : toute personne qui connaît l'URL de réception peut envoyer des leads. Ne l'utilisez que si la source ne peut pas signer ses requêtes, et archivez la source si l'URL fuite.",
+      "preset": "Partir de",
+      "presets": {
+        "generic": "Formulaire générique",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Remplit la correspondance des champs ci-dessous. Vous pouvez toujours modifier chaque clé.",
+      "mapTitle": "Correspondance des champs",
+      "mapHelp": "Pour chacun de nos champs, saisissez la clé sous laquelle la source l'envoie. Laissez un champ vide pour l'ignorer.",
+      "theirKey": "Leur clé",
+      "keyPlaceholder": "Non associé",
+      "ownerHelp": "Les nouvelles demandes de cette source sont attribuées à cette personne.",
+      "enabled": "Accepter les leads de cette source",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "submitCreate": "Ajouter la source",
+      "conflict": "Quelqu'un a modifié cette source pendant que vous la modifiiez. Rechargez-la pour voir ses changements.",
+      "reload": "Recharger"
+    },
+    "field": {
+      "contact_name": "Nom du contact",
+      "company": "Société",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "country": "Pays",
+      "message": "Message",
+      "product": "Produit",
+      "quantity": "Quantité",
+      "source_ref": "Référence"
+    },
+    "issues": {
+      "name_required": "Saisissez un nom pour cette source.",
+      "name_long": "Utilisez au plus {max} caractères.",
+      "marketplace_format": "Utilisez des minuscules, des chiffres, des tirets et des tirets bas, jusqu'à {max} caractères.",
+      "map_empty": "Associez au moins un champ.",
+      "key_long": "Les clés ne peuvent pas dépasser {max} caractères."
+    },
+    "detail": {
+      "facts": "Informations sur cette source de leads",
+      "intakeUrl": "URL de réception",
+      "intakeHelp": "Votre formulaire ou place de marché envoie chaque lead à cette adresse.",
+      "copy": "Copier l'URL",
+      "authMode": "Vérifiée par",
+      "owner": "Responsable par défaut",
+      "lastLead": "Dernier lead",
+      "created": "Ajoutée",
+      "mapping": "Correspondance des champs",
+      "ours": "Notre champ",
+      "theirs": "Leur clé",
+      "secretNote": "Le secret de signature n'est plus affiché. Renouvelez-le pour en obtenir un nouveau.",
+      "tokenNote": "Cette source est vérifiée par le jeton de son URL ; elle n'a donc pas de secret de signature."
+    },
+    "secret": {
+      "createdTitle": "Source de leads ajoutée",
+      "rotatedTitle": "Nouveau secret de signature",
+      "warning": "Copiez le secret maintenant. Il n'est affiché qu'une seule fois et ne peut pas être récupéré ; si vous le perdez, renouvelez-le.",
+      "label": "Secret de signature",
+      "urlLabel": "URL de réception",
+      "copy": "Copier",
+      "copyUrl": "Copier l'URL",
+      "copyFailed": "Copie impossible. Sélectionnez le texte et copiez-le à la main.",
+      "done": "Je l'ai enregistré",
+      "howTo": "Signez chaque requête : envoyez l'en-tête X-EximFlow-Signature avec la valeur sha256= suivie du HMAC-SHA256 du corps brut de la requête, avec ce secret comme clé.",
+      "tokenOnly": "Cette source est vérifiée par le jeton de son URL ; il n'y a donc pas de secret de signature à conserver. Gardez l'URL privée."
+    },
+    "rotate": {
+      "title": "Renouveler le secret de signature ?",
+      "body": "Un nouveau secret est créé et l'ancien cesse de fonctionner immédiatement. Mettez-le à jour partout où la source signe ses requêtes.",
+      "confirm": "Renouveler le secret"
+    },
+    "archive": {
+      "title": "Archiver cette source de leads ?",
+      "body": "Son URL de réception cesse de répondre. Les demandes qu'elle a déjà créées restent telles quelles.",
+      "confirm": "Archiver"
+    },
+    "toast": {
+      "copied": "Copié",
+      "saved": "Enregistré",
+      "enabled": "Source de leads activée",
+      "disabled": "Source de leads désactivée",
+      "archived": "Source de leads archivée"
+    }
   }
 }

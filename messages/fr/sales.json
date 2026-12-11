@@ -1215,6 +1215,41 @@
       }
     }
   },
+  "lead": {
+    "title": "Issu du lead (non vérifié)",
+    "note": "Voici ce que l'expéditeur a saisi. Rien n'a été vérifié et rien ne lui est renvoyé automatiquement. Choisissez l'acheteur avant d'aller plus loin.",
+    "via": "Reçu via {source}",
+    "duplicates": "Doublons : {count}",
+    "duplicatesHint": "{count} envois répétés de ce lead ont été ignorés.",
+    "marketplaceName": "Place de marché · {name}",
+    "field": {
+      "contact_name": "Nom du contact",
+      "company": "Société",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "country": "Pays",
+      "message": "Message",
+      "product": "Produit",
+      "quantity": "Quantité",
+      "source_ref": "Référence"
+    },
+    "setBuyer": "Définir l'acheteur",
+    "createParty": "Créer un tiers à partir de ce lead",
+    "pickTitle": "Définir l'acheteur",
+    "pickBody": "Choisissez le tiers dont provient ce lead. La demande affichera ensuite ce tiers comme acheteur.",
+    "pickLabel": "Acheteur",
+    "pickConfirm": "Définir l'acheteur",
+    "pickCancel": "Annuler",
+    "linked": "Acheteur défini : {name}",
+    "stale": "Quelqu'un a modifié cette demande. Rechargez-la et réessayez.",
+    "reload": "Recharger",
+    "confirmTitle": "Vérifiez les informations du lead",
+    "confirmBody": "Rien n'est copié pour vous dans le nouveau tiers, sauf le nom de la société comme point de départ. Vérifiez vous-même chaque information ci-dessous et saisissez celles auxquelles vous vous fiez.",
+    "confirmCheck": "J'ai vérifié ces informations moi-même",
+    "confirmOpen": "Ouvrir le formulaire de nouveau tiers",
+    "confirmCancel": "Annuler",
+    "linkedPlain": "Acheteur défini"
+  },
   "rep": {
     "label": "Représentant commercial",
     "choose": "Choisir un représentant",
