@@ -59,8 +59,9 @@ test.describe("out-of-date documents", () => {
     const dialog = page.getByRole("dialog");
     await expect(dialog).toContainText("Your manual changes to this version are not carried over.");
     await dialog.getByRole("button", { name: "Reissue" }).click();
-    await expect(page).toHaveURL(/\/documents\/[0-9a-f-]{36}\/edit/, { timeout: 30_000 });
-    expect(page.url()).not.toContain(oldId);
+    // the old document's own editor URL also matches the pattern: wait for the new draft's
+    await expect(page).not.toHaveURL(new RegExp(oldId), { timeout: 30_000 });
+    await expect(page).toHaveURL(/\/documents\/[0-9a-f-]{36}\/edit/);
     await expect(page.getByTestId("out-of-date-banner")).toHaveCount(0);
   });
 
