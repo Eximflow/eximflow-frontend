@@ -21,6 +21,9 @@ import { apply as applyOverrides, carried, changes as overrideChanges, diff as d
 import { applyUpdate, isOverdue, refusedFields, settled, statusFromDocument, validateCreate, validateWaive } from "../logic/requirements";
 import { notFinal, renumber, validateItems } from "../logic/sets";
 import { composeSubject, FIELD_GROUP_ORDER } from "../logic/status";
+import { isPackDocType } from "../logic/offered"; // new document types
+import { PACK_REFUSAL_TEXT, packRefusal } from "./pack"; // new document types
+import { mockHome } from "@/lib/api/setup/mock-kit"; // new document types
 import { TemplateError, applyDefault, availableLanguages, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
 import { mimeOf, validateFile, validateUploadMeta, UPLOAD_MAX_BYTES, UPLOAD_MIME_TYPES } from "../logic/upload";
 import type {
@@ -889,6 +892,27 @@ function resolveSubject(req: GenerateRequest): Subject {
   return { spec: { ...po.shipment, buyer: po.supplier, consignee: [po.shipment.seller.name, ...po.shipment.seller.address], notify: [] }, kind, shipment_id: null, sales_order_id: null, quotation_id: null, purchase_order_id: po.id };
 }
 
+// new document types
+const PACK_PURPOSES = ["bill_submission", "irm_realisation", "edpms_closure"];
+
+/** What the API refuses for the pack documents, in its order: country, purpose, then what the shipment lacks. */
+function checkPack(req: GenerateRequest, subj: Subject): void {
+  const type = req.type;
+  const purposes = type === "AD_LETTER" ? PACK_PURPOSES : [];
+  const home = mockHome().country;
+  const rows = BUILTIN_TEMPLATES.filter((b) => b.document_type_code === type);
+  if (rows.length && rows.every((b) => b.countries && !b.countries.includes(home))) throw mockError(422, "This document isn't offered for your country.", { code: "doc_type_not_offered", type, country: home });
+  if (req.purpose && type !== "AD_LETTER") throw mockError(422, `A ${typeName(type).toLowerCase()} takes no purpose.`, { code: "purpose_not_supported", type, purpose: req.purpose, purposes });
+  if (type === "AD_LETTER") {
+    if (!req.purpose) throw mockError(422, "Say what the letter is for.", { code: "purpose_required", type, purposes });
+    if (!PACK_PURPOSES.includes(req.purpose)) throw mockError(422, "This letter has no such purpose.", { code: "purpose_unknown", type, purpose: req.purpose, purposes });
+  }
+  if (!isPackDocType(type) || subj.kind !== "shipment") return;
+  const code = packRefusal(subj.spec, type, req.purpose);
+  if (code) throw mockError(409, PACK_REFUSAL_TEXT[code], { code });
+}
+// end new document types
+
 function currentGenFor(type: ComposeDocType, subj: Subject): GenRow | undefined {
   return state.gens.find((g) => {
     const d = state.docs.find((x) => x.id === g.gen.document_id);
@@ -937,6 +961,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
   if (req.type === "SUPPLIER_PO" && !(permissions().includes("finance:read") || permissions().includes("trade:write"))) throw mockError(403, "Your role can't see what we pay suppliers.", { code: "costs_hidden" });
   return once(idempotencyKey, () => {
     const subj = resolveSubject(req);
+    checkPack(req, subj); // new document types
     const labels = req.type === "LABELS" ? labelsPlan(req, subj) : null;
     const tpl = chooseTemplate(req, subj);
     const existing = currentGenFor(req.type, subj);
@@ -944,7 +969,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
     if (existingDoc?.locked_at) enforce({ ok: false, reason: "locked" });
     const number = existing?.gen.doc_number ?? nextNumber(req.type, subj);
     const date = req.doc_date ?? now().slice(0, 10);
-    const base = composeContext(subj.spec, req.type, number, date);
+    const base = composeContext(subj.spec, req.type, number, date, undefined, req.purpose ?? undefined); // new document types: purpose
     let aiExplanation: string | null = null;
     let aiRun: string | null = null;
     if (req.ai_assist) {
@@ -1049,9 +1074,10 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
 export function preview(req: GenerateRequest): string {
   const subj = resolveSubject(req);
   if (req.type === "LABELS") labelsPlan(req, subj);
+  checkPack(req, subj); // new document types
   const tpl = chooseTemplate(req, subj);
   const existing = currentGenFor(req.type, subj);
-  const ctx = composeContext(subj.spec, req.type, existing?.gen.doc_number ?? "—", req.doc_date ?? now().slice(0, 10));
+  const ctx = composeContext(subj.spec, req.type, existing?.gen.doc_number ?? "—", req.doc_date ?? now().slice(0, 10), undefined, req.purpose ?? undefined); // new document types: purpose
   return documentHtml(tpl.source, ctx, { draft: true });
 }
 

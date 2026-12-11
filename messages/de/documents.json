@@ -573,6 +573,23 @@
       "quotation": "Angebot öffnen",
       "purchase_order": "Bestellung öffnen"
     },
+    "purpose": {
+      "label": "Zweck",
+      "placeholder": "Wählen Sie, wofür das Schreiben ist",
+      "hint": "Jeder Zweck wird als eigenes Schreiben geführt.",
+      "options": {
+        "bill_submission": "Einreichung der Exportpapiere",
+        "irm_realisation": "Verbuchung des IRM-Zahlungseingangs",
+        "edpms_closure": "EDPMS-Abschluss"
+      }
+    },
+    "fix": {
+      "parties": "Geschäftspartner der Sendung öffnen",
+      "cargo": "Fracht der Sendung öffnen",
+      "customs": "Zoll der Sendung öffnen",
+      "irm": "Zahlungseingänge öffnen",
+      "dg": "Gefahrgutdeklaration öffnen"
+    },
     "preview": "Vorschau",
     "previewLabel": "Vorschau des Entwurfs",
     "previewEmpty": "Wählen Sie den Datensatz, um den Entwurf zu sehen.",
@@ -1655,5 +1672,18 @@
     },
     "started": "Legalisierung gestartet.",
     "notFound": "Dieser Legalisierungsvorgang gehört nicht mehr zur Sendung."
+  },
+  "errors": {
+    "forwarder_required": "Diese Sendung hat weder einen Spediteur noch einen gebuchten Frachtführer. Ergänzen Sie einen bei den Geschäftspartnern der Sendung und entwerfen Sie das Schreiben erneut.",
+    "unvalued_lines": "Eine Position hat keinen Betrag, daher lässt sich dieses Dokument nicht entwerfen. Tragen Sie bei jeder Position einen Betrag ein und entwerfen Sie es erneut.",
+    "packing_material_required": "Das Verpackungsmaterial der Sendung ist nicht festgelegt. Legen Sie es bei den Geschäftspartnern der Sendung fest (Holz nach ISPM 15 behandelt oder ohne Holz) und entwerfen Sie die Erklärung erneut.",
+    "dangerous_goods_present": "Eine Position dieser Sendung enthält Gefahrgutangaben, daher lässt sich keine Erklärung über nicht gefährliche Ladung entwerfen. Entwerfen Sie stattdessen die Gefahrgutdeklaration.",
+    "customs_broker_required": "Diese Sendung hat keinen Zollbeauftragten. Ergänzen Sie einen bei den Geschäftspartnern der Sendung und entwerfen Sie die Vollmacht erneut.",
+    "shipping_bill_required": "Für diese Sendung fehlt noch die Nummer der Ausfuhranmeldung (Shipping Bill). Tragen Sie sie im Reiter Zoll ein und entwerfen Sie das Schreiben erneut.",
+    "no_remittance_allocated": "Dieser Sendung ist noch kein Zahlungseingang zugeordnet. Ordnen Sie ihr einen Zahlungseingang zu und entwerfen Sie das Schreiben erneut.",
+    "doc_type_not_offered": "Dieses Dokument wird nur für Unternehmen in bestimmten Ländern angeboten, und Ihres gehört nicht dazu.",
+    "purpose_required": "Wählen Sie, wofür das Schreiben ist.",
+    "purpose_unknown": "Dieser Zweck ist nicht verfügbar. Wählen Sie einen aus der Liste.",
+    "purpose_not_supported": "Dieses Dokument hat keinen Zweck. Wählen Sie eine andere Dokumentart oder laden Sie die Seite neu."
   }
 }

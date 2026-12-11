@@ -573,6 +573,23 @@
       "quotation": "Mở báo giá",
       "purchase_order": "Mở đơn đặt hàng"
     },
+    "purpose": {
+      "label": "Mục đích",
+      "placeholder": "Chọn thư này dùng để làm gì",
+      "hint": "Mỗi mục đích được lưu thành một thư riêng.",
+      "options": {
+        "bill_submission": "Nộp chứng từ",
+        "irm_realisation": "Thực hiện khoản chuyển tiền IRM",
+        "edpms_closure": "Đóng hồ sơ trên EDPMS"
+      }
+    },
+    "fix": {
+      "parties": "Mở bên liên quan của lô hàng",
+      "cargo": "Mở hàng hóa của lô hàng",
+      "customs": "Mở hải quan của lô hàng",
+      "irm": "Mở khoản chuyển tiền đến",
+      "dg": "Mở bản khai hàng nguy hiểm"
+    },
     "preview": "Xem trước",
     "previewLabel": "Xem trước bản nháp",
     "previewEmpty": "Chọn bản ghi để xem bản nháp.",
@@ -1655,5 +1672,18 @@
     },
     "started": "Đã bắt đầu hợp pháp hóa.",
     "notFound": "Công việc hợp pháp hóa này không còn thuộc lô hàng."
+  },
+  "errors": {
+    "forwarder_required": "Lô hàng này chưa có công ty giao nhận hay hãng vận chuyển đã đặt chỗ. Thêm một bên ở phần bên liên quan của lô hàng, rồi lập lại thư.",
+    "unvalued_lines": "Có một dòng chưa có số tiền nên không thể lập chứng từ này. Nhập số tiền cho mọi dòng, rồi lập lại.",
+    "packing_material_required": "Chưa đặt vật liệu đóng gói của lô hàng. Đặt ở phần bên liên quan của lô hàng (gỗ đã xử lý theo ISPM 15, hoặc không có gỗ), rồi lập lại bản khai.",
+    "dangerous_goods_present": "Một dòng của lô hàng này có dữ liệu hàng nguy hiểm nên không thể lập bản khai hàng không nguy hiểm. Hãy lập bản khai hàng nguy hiểm thay thế.",
+    "customs_broker_required": "Lô hàng này chưa có đại lý hải quan. Thêm một đại lý ở phần bên liên quan của lô hàng, rồi lập lại thư ủy quyền.",
+    "shipping_bill_required": "Lô hàng này chưa có số tờ khai hải quan xuất khẩu (Shipping Bill). Nhập ở tab hải quan, rồi lập lại thư.",
+    "no_remittance_allocated": "Chưa có khoản chuyển tiền đến nào được phân bổ cho lô hàng này. Phân bổ một khoản chuyển tiền đến cho lô hàng, rồi lập lại thư.",
+    "doc_type_not_offered": "Chứng từ này chỉ được cung cấp cho công ty ở một số quốc gia, và quốc gia của công ty bạn không nằm trong số đó.",
+    "purpose_required": "Chọn thư này dùng để làm gì.",
+    "purpose_unknown": "Mục đích đó không có sẵn. Chọn một mục đích trong danh sách.",
+    "purpose_not_supported": "Chứng từ này không có mục đích. Chọn loại chứng từ khác hoặc tải lại trang."
   }
 }
