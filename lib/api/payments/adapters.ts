@@ -24,6 +24,7 @@ export const paymentsMock: PaymentsApi = {
   archiveVendorBill: (id, version) => mocked(() => m.archiveVendorBill(id, version)),
   transitionVendorBill: (id, body, version) => mocked(() => m.transitionVendorBill(id, body, version)),
   shipmentMargin: (id) => mocked(() => m.shipmentMargin(id)),
+  salesOrderMargin: (id) => mocked(() => m.salesOrderMargin(id)),
 };
 
 export const paymentsApi: PaymentsApi = switchable({ mock: paymentsMock, http: paymentsHttp });

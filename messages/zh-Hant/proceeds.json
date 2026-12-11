@@ -312,6 +312,11 @@
       "invoice_value": "已申報發票價值",
       "invoice_currency": "已申報發票貨幣",
       "drawback_sr_no": "退還關稅序號"
+    },
+    "source": {
+      "declaration": "來自出口報關單 {ref}",
+      "person": "手動輸入",
+      "replaceHint": "輸入金額將取代報關單上的金額（{amount}）；報關單日後的變更不會更新此金額。"
     }
   },
   "scrip": {

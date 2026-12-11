@@ -314,6 +314,8 @@ const SHARED_WORD_BY_KEY: Record<string, string[]> = {
   "money.rules.request_needs_declarations": ["shipping", "bill"],
   "proceeds.filing.shipping_bill_date": ["shipping", "bill"],
   "proceeds.filing.shipping_bill_number": ["shipping", "bill"],
+  "proceeds.incentive.source.declaration": ["shipping", "bill"], // India-specific document name kept (TRANSLATION_GUIDE §7)
+  "proceeds.incentive.source.replaceHint": ["shipping", "bill"], // India-specific document name kept (TRANSLATION_GUIDE §7)
   "proceeds.certificate.bill": ["shipping", "bill"],
   "lc.scrutiny.keys.spoken": ["command", "control"],
   "money.taxTreatment.doc.SWB": ["waybill"],
