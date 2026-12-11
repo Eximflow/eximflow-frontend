@@ -315,6 +315,7 @@
     "on": "계획을 세우고 제안합니다. 허용하신 경우를 제외하고, 외부로 나가는 것은 승인을 기다립니다."
   },
   "approvals": {
+    "outOfDate": "최신 아님",
     "title": "나를 기다리는 항목",
     "empty": "나를 기다리는 항목이 없습니다.",
     "emptyHint": "AI의 새 제안이 들어오면 여기에 표시됩니다.",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation}: “{action}”은(는) 이제 발송 전에 항상 묻습니다",
       "reported": "감사합니다. 잘못된 것으로 신고되었습니다.",
       "demotedToastTo": "{automation}: {recipient}에게 보내는 “{action}”은(는) 이제 발송 전에 항상 묻습니다"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {첨부된 세트 안의 문서 #개가 최신이 아닙니다} other {첨부된 세트 안의 문서 #개가 최신이 아닙니다}}"
   },
   "runs": {
     "title": "AI 실행 내역",

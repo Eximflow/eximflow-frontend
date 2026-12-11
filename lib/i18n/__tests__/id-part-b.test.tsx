@@ -124,6 +124,7 @@ const SHARED_WORD_BY_KEY: Record<string, string[]> = {
   "customs.facts.rodtep_claimed": ["rodtep"],
   "customs.flags.drawback_claimed": ["drawback"],
   "customs.flags.igst_status": ["igst"],
+  "customs.sbImport.holdsIgst": ["igst"],
   "customs.flags.rodtep_claimed": ["rodtep"],
   "customs.register.paletteKeywords": ["shipping", "bill"],
   "customs.via.portal": ["portal"],

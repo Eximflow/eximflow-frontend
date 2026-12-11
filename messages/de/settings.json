@@ -324,7 +324,8 @@
       "scope": "Gilt für",
       "valid": "Gültig",
       "status": "Status",
-      "print": "Auf Dokumenten"
+      "print": "Auf Dokumenten",
+      "entity": "Gesellschaft"
     },
     "status": {
       "active": "Aktiv",
@@ -341,13 +342,15 @@
       "issuer": "Ausgestellt von",
       "scope": "Gilt für",
       "print": "Auf Proforma-Rechnungen und Rechnungen drucken",
-      "notes": "Notizen"
+      "notes": "Notizen",
+      "entity": "Gesellschaft"
     },
     "help": {
       "country": "In der Regel Ihr Heimatland; fügen Sie weitere für Niederlassungen und Lager im Ausland hinzu.",
       "number": "So wie sie auf der Bescheinigung steht. Leerzeichen werden entfernt.",
       "scope": "Ein Hafen, eine Niederlassung oder eine Warengruppe, falls sie nicht das gesamte Unternehmen betrifft.",
-      "print": "Wird im Verkäuferblock von Handelsdokumenten angezeigt, solange sie gültig ist."
+      "print": "Wird im Verkäuferblock von Handelsdokumenten angezeigt, solange sie gültig ist.",
+      "entity": "Das Unternehmen, zu dem diese Registrierung gehört."
     },
     "placeholders": {
       "issuer": "DGFT, IRS, FTA…",
@@ -368,7 +371,8 @@
       "title": "Noch keine Registrierungen",
       "body": "Ihr Länderpaket verlangt Kennungen wie {names}. Fügen Sie sie hinzu, damit Dokumente sie drucken.",
       "yourIds": "Ihre Steuer- und Handelskennungen"
-    }
+    },
+    "addRex": "REX-Nummer hinzufügen"
   },
   "bank": {
     "intro": "Konten, auf die Ihre Käufer zahlen. Jede Währung hat ein Standardkonto, das auf Proforma-Rechnungen und Rechnungen in dieser Währung gedruckt wird.",

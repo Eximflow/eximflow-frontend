@@ -32,6 +32,7 @@ import {
   creditHeld,
   salesOrderKeys,
   useUpdateSalesOrder,
+  taxRateText,
 } from "@/lib/api/sales-orders";
 import { supplierName } from "@/lib/api/sales/directory";
 import { orderExportControlKey, unresolvedProblems, type UnresolvedProblem } from "@/lib/api/export-controls";
@@ -427,6 +428,12 @@ export function SalesOrderScreen({ id }: { id: string }) {
   );
 }
 
+function TaxRate({ value }: { value: string | null | undefined }) {
+  const t = useSalesT();
+  const text = taxRateText(value);
+  return text ? <span className="tabular-nums">{text}</span> : <span className="text-ink-4">{t("fields.taxRateNotStated")}</span>;
+}
+
 function OrderLinesTable({ so, costs }: { so: SalesOrder; costs: boolean }) {
   const t = useSalesT();
   return (
@@ -439,6 +446,7 @@ function OrderLinesTable({ so, costs }: { so: SalesOrder; costs: boolean }) {
             <th className="px-2 py-2 text-end font-medium">{t("fields.quantity")}</th>
             <th className="px-2 py-2 text-end font-medium">{t("fields.unitPrice")}</th>
             {costs && <th className="px-2 py-2 text-end font-medium">{t("fields.unitCost")}</th>}
+            <th className="px-2 py-2 text-end font-medium">{t("fields.taxRate")}</th>
             <th className="px-4 py-2 text-end font-medium md:pe-5">{t("fields.lineTotal")}</th>
           </tr>
         </thead>
@@ -455,13 +463,16 @@ function OrderLinesTable({ so, costs }: { so: SalesOrder; costs: boolean }) {
               </td>
               <td data-label={t("fields.unitPrice")} className="mono px-2 py-2.5 text-end">{l.unit_price ?? "—"}</td>
               {costs && <td data-label={t("fields.unitCost")} className="mono px-2 py-2.5 text-end text-ink-3">{l.unit_cost ?? "—"}</td>}
+              <td data-label={t("fields.taxRate")} className="px-2 py-2.5 text-end">
+                <TaxRate value={l.tax_rate_pct} />
+              </td>
               <td data-label={t("fields.lineTotal")} className="px-4 py-2.5 text-end md:pe-5">
                 <Amount amount={l.line_total} currency={so.currency} size="sm" />
               </td>
             </tr>
           ))}
           <tr className="border-t border-line">
-            <td data-stack="hide" colSpan={costs ? 5 : 4} className="px-4 py-2.5 text-end font-medium md:ps-5">
+            <td data-stack="hide" colSpan={costs ? 6 : 5} className="px-4 py-2.5 text-end font-medium md:ps-5">
               {t("quotation.totalTerm", { incoterm: so.incoterm ?? "" })}
             </td>
             <td data-label={t("quotation.totalTerm", { incoterm: so.incoterm ?? "" })} className="px-4 py-2.5 text-end font-semibold md:pe-5">

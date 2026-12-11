@@ -380,6 +380,22 @@
       "declined": "Auftrag abgelehnt",
       "readyReported": "Bereitstellung der Ware gemeldet",
       "changed": "Dieser Auftrag hat sich geändert. Laden Sie neu, um die neueste Fassung zu sehen."
+    },
+    "notInvitedTitle": "Dieses Konto hat keinen Portalzugang",
+    "notInvited": "Melden Sie sich mit der E-Mail-Adresse an, an die Ihre Einladung ging, oder bitten Sie das einladende Unternehmen um eine neue Einladung.",
+    "signInAgainTitle": "Erneut anmelden",
+    "signInAgain": "Ihre Anmeldung konnte nicht bestätigt werden. Melden Sie sich ab und mit der E-Mail-Adresse Ihrer Einladung erneut an.",
+    "chooser": {
+      "title": "Welches Unternehmensportal?",
+      "body": "Mehrere Unternehmen haben Sie eingeladen. Wählen Sie, wessen Sendungen und Aufträge Sie öffnen möchten; wechseln können Sie später über Ihr Kontomenü.",
+      "listLabel": "Unternehmen, die Sie eingeladen haben",
+      "switch": "Unternehmen wechseln"
+    },
+    "signIn": {
+      "title": "Im Portal anmelden",
+      "body": "Verwenden Sie die E-Mail-Adresse, an die Ihre Einladung ging. Neu hier? Sie können Ihr Konto im selben Schritt anlegen.",
+      "unavailableTitle": "Anmeldung hier nicht verfügbar",
+      "unavailable": "Diese EximFlow-Instanz bietet keine Anmeldung für externe Personen. Öffnen Sie stattdessen den Link in Ihrer Einladungs-E-Mail."
     }
   },
   "common": {

@@ -412,7 +412,8 @@
       "gross": "Peso bruto",
       "volume": "Volumen",
       "value": "Valor",
-      "marks": "Marcas y números"
+      "marks": "Marcas y números",
+      "taxRate": "Tipo impositivo"
     },
     "totals": {
       "title": "Totales",
@@ -440,8 +441,12 @@
       "net_over_gross": "El peso neto es mayor que el bruto.",
       "negative": "No puede ser negativo.",
       "not_a_number": "Introduce un número.",
-      "hs_code_format": "Un código HS tiene de 6 a 10 dígitos, como 3204.17 o 32041700."
-    }
+      "hs_code_format": "Un código HS tiene de 6 a 10 dígitos, como 3204.17 o 32041700.",
+      "tax_rate_range": "Introduce un tipo de 0 a 100 con hasta 4 decimales"
+    },
+    "taxRateLabel": "Tipo impositivo %",
+    "taxRateHint": "Tipo de GST, IVA o impuesto sobre las ventas aplicable a estas mercancías en tu país",
+    "taxRateNotStated": "No indicado"
   },
   "milestones": {
     "addTitle": "Añadir hito",

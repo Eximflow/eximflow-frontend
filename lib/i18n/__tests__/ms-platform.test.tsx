@@ -186,6 +186,8 @@ const RENDER_LATIN_ALLOWED = new Set([
  * is an untranslated English word and fails the test.
  */
 const SHARED_WORD_ALLOWED = new Set([
+  // GST tax-code acronyms, as the Indian tax law and Tally name them
+  "igst", "cgst", "sgst",
   // Standard Malay loanwords and terms
   "agenda", "audit", "bank", "book", "data", "debit", "demo", "digit", "dialog", "domain", "excel", "fail", "folder",
   "format", "global", "grid", "import", "incoterm", "incoterms", "item", "label", "logo", "manual", "margin", "menu",

@@ -380,6 +380,22 @@
       "declined": "Commande refusée",
       "readyReported": "Marchandise prête signalée",
       "changed": "Cette commande a changé. Rechargez pour voir la dernière version."
+    },
+    "notInvitedTitle": "Ce compte n'a pas accès au portail",
+    "notInvited": "Connectez-vous avec l'adresse e-mail qui a reçu votre invitation, ou demandez une nouvelle invitation à l'entreprise qui vous a invité.",
+    "signInAgainTitle": "Reconnectez-vous",
+    "signInAgain": "Votre connexion n'a pas pu être confirmée. Déconnectez-vous, puis reconnectez-vous avec l'adresse e-mail de votre invitation.",
+    "chooser": {
+      "title": "Le portail de quelle entreprise ?",
+      "body": "Plusieurs entreprises vous ont invité. Choisissez celle dont vous voulez ouvrir les expéditions et commandes ; vous pourrez changer plus tard depuis le menu de votre compte.",
+      "listLabel": "Entreprises qui vous ont invité",
+      "switch": "Changer d'entreprise"
+    },
+    "signIn": {
+      "title": "Connexion au portail",
+      "body": "Utilisez l'adresse e-mail qui a reçu votre invitation. Nouveau ? Vous pouvez créer votre compte dans la même étape.",
+      "unavailableTitle": "Connexion indisponible ici",
+      "unavailable": "Cette copie d'EximFlow ne propose pas de connexion aux personnes externes. Ouvrez plutôt le lien de votre e-mail d'invitation."
     }
   },
   "common": {

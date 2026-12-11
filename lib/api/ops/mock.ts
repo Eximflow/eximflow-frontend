@@ -7,7 +7,8 @@ import { ApiError } from "@/lib/api/core/errors";
 import { currentDemo } from "@/lib/auth/demo";
 import { MOCK_OPERATORS, OPS_WORKSPACES, dayOf, daysBetween, funnelOf, utcDay, type WorkspaceFixture } from "./fixtures";
 import { OPERATOR_ONLY, STEP_UP_REQUIRED, emitStepUpRequired } from "./http";
-import type { InsightsQuery, OperatorRole, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, WeekCount, WorkspaceInsightsQuery } from "./types";
+import { signupFixtures } from "./signups-fixtures";
+import type { InsightsQuery, OperatorRole, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, OpsSignup, SignupApprovalSetting, SignupFilter, WeekCount, WorkspaceInsightsQuery } from "./types";
 
 export type OpsMockMe = "auto" | OperatorRole | "operator_only" | "step_up";
 export interface OpsMockState {
@@ -202,5 +203,82 @@ export const opsMock = {
     if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_role_required");
     refreshes += 1;
     return mockResponse({ enqueued: OPS_WORKSPACES.length });
+  },
+};
+
+/* ------------------------------------------------------------------ sign-ups (OPS-05, #266) */
+
+export interface SignupsMockState {
+  /** "empty": nobody has signed up; "error": the sign-ups calls fail with a 503. */
+  list: "data" | "empty" | "error";
+}
+const SIGNUPS_DEFAULT: SignupsMockState = { list: "data" };
+let signupsState: SignupsMockState = { ...SIGNUPS_DEFAULT };
+let signupRows: OpsSignup[] = signupFixtures();
+let approval: SignupApprovalSetting = { required: false, updated_at: null, updated_by_email: null };
+/** Every sign-ups call the mock got, in order (tests assert what was sent). */
+export const signupsMockCalls: { op: "put_approval" | "approve" | "decline"; tenantId?: string; body: unknown }[] = [];
+
+export function setSignupsMock(next: Partial<SignupsMockState> & { required?: boolean }): void {
+  const { required, ...rest } = next;
+  signupsState = { ...signupsState, ...rest };
+  if (required !== undefined) approval = { ...approval, required };
+}
+
+export function resetSignupsMock(): void {
+  signupsState = { ...SIGNUPS_DEFAULT };
+  signupRows = signupFixtures();
+  approval = { required: false, updated_at: null, updated_by_email: null };
+  signupsMockCalls.length = 0;
+}
+
+/** Someone else decides this sign-up first (tests of the 409 `signup_not_pending` path). */
+export function decideSignupBehindBack(tenantId: string): void {
+  signupRows = signupRows.map((r) => (r.tenant_id === tenantId ? { ...r, status: "active", decided_at: fromNow(0) } : r));
+}
+
+function signupsUnavailable(): void {
+  if (signupsState.list === "error") throw new ApiError({ title: "Service unavailable", status: 503, detail: null });
+}
+
+function decide(tenantId: string, patch: (row: OpsSignup) => OpsSignup): OpsSignup {
+  const row = signupRows.find((r) => r.tenant_id === tenantId);
+  if (!row) throw problem(404, "This sign-up doesn't exist.", "signup_not_found");
+  if (row.status !== "pending") throw problem(409, "This sign-up was already decided.", "signup_not_pending");
+  const next = patch(row);
+  signupRows = signupRows.map((r) => (r.tenant_id === tenantId ? next : r));
+  return next;
+}
+
+export const signupsMock = {
+  async getApproval(): Promise<SignupApprovalSetting> {
+    currentRole();
+    signupsUnavailable();
+    return mockResponse({ ...approval });
+  },
+  async putApproval(required: boolean): Promise<SignupApprovalSetting> {
+    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_only");
+    signupsUnavailable();
+    signupsMockCalls.push({ op: "put_approval", body: { required } });
+    approval = { required, updated_at: fromNow(0), updated_by_email: MOCK_OPERATORS.operator.email ?? null };
+    return mockResponse({ ...approval });
+  },
+  async list(status: SignupFilter = "pending"): Promise<OpsSignup[]> {
+    currentRole();
+    signupsUnavailable();
+    const rows = signupsState.list === "empty" ? [] : signupRows.filter((r) => status === "all" || r.status === status);
+    return mockResponse([...rows].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)));
+  },
+  async approve(tenantId: string, note?: string | null): Promise<OpsSignup> {
+    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_only");
+    signupsUnavailable();
+    signupsMockCalls.push({ op: "approve", tenantId, body: note ? { note } : {} });
+    return mockResponse(decide(tenantId, (r) => ({ ...r, status: "active", decided_at: fromNow(0), decision_note: note || null })));
+  },
+  async decline(tenantId: string, reason: string): Promise<OpsSignup> {
+    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_only");
+    signupsUnavailable();
+    signupsMockCalls.push({ op: "decline", tenantId, body: { reason } });
+    return mockResponse(decide(tenantId, (r) => ({ ...r, status: "declined", decided_at: fromNow(0), decision_note: reason, deletion_scheduled_for: fromNow(14 * 24 * HOUR) })));
   },
 };

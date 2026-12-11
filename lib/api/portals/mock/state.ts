@@ -49,7 +49,8 @@ import type {
   UploadReviewFilters,
   UploadReviewInput,
 } from "../types";
-import { externalUsersSeed, invoicesSeed, ordersSeed, PORTAL_DEMO_VIEWERS, purchaseOrdersSeed, uploadsSeed } from "./fixtures";
+import { readPortalWorkspace } from "../portal-workspace";
+import { EXTERNAL_USER_IDS, externalUsersSeed, invoicesSeed, ordersSeed, PORTAL_DEMO_VIEWERS, purchaseOrdersSeed, uploadsSeed } from "./fixtures";
 
 function build() {
   return {
@@ -95,12 +96,46 @@ function withCounts(u: ExternalUser): ExternalUser {
   return { ...u, pending_uploads: pendingFor(u.name, u.party_name) };
 }
 
+/**
+ * Demo scenarios for the session refusals the API answers (`ef_portal_viewer=<scenario>` or `setPortalMockViewer`):
+ * - `several_workspaces`: invited by two companies → `409 portal_workspace_required` until one is chosen (the
+ *   `ef_portal_ws` cookie, as the http adapter sends it); each answers as an existing forwarder account;
+ * - `not_invited`: a signed-in account with no portal access → `403 portal_not_invited`.
+ */
+export const PORTAL_MOCK_SCENARIOS = { severalWorkspaces: "several_workspaces", notInvited: "not_invited" } as const;
+
+/** The two demo workspaces of `several_workspaces`, and the existing account each one answers as. */
+export const PORTAL_MOCK_WORKSPACES = [
+  { id: "0190f0d4-9300-7000-9000-000000000001", name: "Meridian Exports (demo)", as: PORTAL_DEMO_VIEWERS.forwarder },
+  { id: "0190f0d4-9300-7000-9000-000000000002", name: "Nordhafen Handel (demo)", as: EXTERNAL_USER_IDS.forwarderDe },
+] as const;
+
+function notInvited(): never {
+  return fail(403, "No portal access", "This account has no portal access.", { code: "portal_not_invited" });
+}
+
+/** The account a scenario answers as, and the workspace it is in (`null` = the demo workspace). */
+function resolveViewer(): { id: string; workspace: string | null } {
+  const id = viewerOverride ?? viewerFromCookie() ?? PORTAL_DEMO_VIEWERS.forwarder;
+  if (id === PORTAL_MOCK_SCENARIOS.notInvited) return notInvited();
+  if (id !== PORTAL_MOCK_SCENARIOS.severalWorkspaces) return { id, workspace: null };
+  const chosen = readPortalWorkspace();
+  if (!chosen)
+    return fail(409, "Choose a company", "You are invited by more than one company. Choose one.", {
+      code: "portal_workspace_required",
+      workspaces: PORTAL_MOCK_WORKSPACES.map((w) => ({ id: w.id, name: w.name })),
+    });
+  const ws = PORTAL_MOCK_WORKSPACES.find((w) => w.id === chosen);
+  return ws ? { id: ws.as, workspace: ws.name } : notInvited();
+}
+
 /** The outside person behind the current portal session, with the session checks the API makes. */
 function viewer(): ExternalUser {
-  const id = viewerOverride ?? viewerFromCookie() ?? PORTAL_DEMO_VIEWERS.forwarder;
+  const { id } = resolveViewer();
   const u = db.users.find((x) => x.id === id);
-  if (!u || u.archived_at) return fail(401, "Signed out", "Your access to this portal has ended.", { code: "portal_access_ended" });
-  if (u.status === "suspended") return fail(403, "Access paused", "Your access is paused. Contact the company that invited you.", { code: "portal_suspended" });
+  if (!u) return notInvited();
+  // Removed or paused: the API answers the same for both (backend PortalSessionService).
+  if (u.archived_at || u.status === "suspended") return fail(403, "Access paused", "Your access is paused. Contact the company that invited you.", { code: "portal_access_suspended" });
   return u;
 }
 
@@ -309,7 +344,7 @@ export function portalMe(): PortalSession {
   return {
     user: { id: u.id, name: u.name, email: u.email, kind: u.kind, language: u.language },
     party: { id: u.party_id, name: u.party_name, country: u.party_country },
-    workspace: { name: WORKSPACE.name, country: WORKSPACE.country, logo_url: WORKSPACE.logo_url },
+    workspace: { name: resolveViewer().workspace ?? WORKSPACE.name, country: WORKSPACE.country, logo_url: WORKSPACE.logo_url },
     capabilities: CAPABILITIES[u.kind],
   };
 }

@@ -159,7 +159,11 @@
     "destinationCountry": "ประเทศปลายทาง",
     "destinationPort": "ท่าปลายทาง",
     "notes": "หมายเหตุ",
-    "source": "ที่มา"
+    "source": "ที่มา",
+    "taxRate": "อัตราภาษี",
+    "taxRatePct": "อัตราภาษี %",
+    "taxRateNotStated": "ไม่ได้ระบุ",
+    "taxRateRange": "กรอกอัตราตั้งแต่ 0 ถึง 100 ทศนิยมไม่เกิน 4 ตำแหน่ง"
   },
   "tabs": {
     "overview": "ภาพรวม",

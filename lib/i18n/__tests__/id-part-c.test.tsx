@@ -340,6 +340,8 @@ const SHARED_WORDS: Record<string, string> = {
   "IATA": "air transport code",
   "SOLAS": "safety convention code",
   "ISPM": "wood packing standard",
+  "IRM": "inward remittance code used by Indian banks",
+  "EDPMS": "the Reserve Bank of India export data system, a code",
   "EmS": "dangerous goods code",
   "PG": "packing group code",
   "ABCU": "container number prefix",
@@ -372,6 +374,7 @@ const SHARED_WORDS: Record<string, string> = {
   "CMR": "road consignment note code",
   "CIM": "rail consignment code",
   "LR": "lorry receipt code",
+  "REX": "registered exporter number code",
   "CY": "container yard code",
   "HC": "high cube code",
   "ft": "unit of length",
@@ -546,6 +549,12 @@ const DEFECT_WORDS: string[] = [
   "surel",
   "rekaman",
 ];
+
+/** Words allowed in one key only. */
+const KEYED_OK: Record<string, string[]> = {
+  // India-only document name kept, TRANSLATION_GUIDE §7
+  "documents.errors.shipping_bill_required": ["shipping", "bill"],
+};
 
 const ALLOWED = new Set([...Object.keys(SHARED_WORDS), ...Object.keys(LOANWORDS)].map((w) => w.toLowerCase()));
 const PHRASE_RE = new RegExp(PHRASES.map((p) => `\\b${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).join("|"), "g");
@@ -731,7 +740,7 @@ describe("(e) no English word is carried over from the English source", () => {
         if (source === value) continue;
         const englishWords = new Set(latinTokens(source));
         for (const word of latinTokens(value)) {
-          if (englishWords.has(word) && !ALLOWED.has(word.toLowerCase())) hits.push(`${ns}.${key}: ${word}`);
+          if (englishWords.has(word) && !ALLOWED.has(word.toLowerCase()) && !KEYED_OK[`${ns}.${key}`]?.includes(word.toLowerCase())) hits.push(`${ns}.${key}: ${word}`);
         }
       }
     }

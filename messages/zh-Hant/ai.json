@@ -315,6 +315,7 @@
     "on": "作出規劃及建議；對外的任何行動均須經批准，除非你已另行允許。"
   },
   "approvals": {
+    "outOfDate": "已過時",
     "title": "等待你處理",
     "empty": "沒有等待你處理的項目。",
     "emptyHint": "人工智能的新建議會在到達時顯示於此。",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation}：「{action}」現在發送前一律先詢問",
       "reported": "多謝你，已回報為有誤。",
       "demotedToastTo": "{automation}：發送予 {recipient} 的「{action}」現在發送前一律先詢問"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {所附套組中有 # 份文件已過時} other {所附套組中有 # 份文件已過時}}"
   },
   "runs": {
     "title": "人工智能執行記錄",

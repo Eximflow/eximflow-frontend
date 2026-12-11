@@ -380,6 +380,22 @@
       "declined": "Order declined",
       "readyReported": "Cargo ready reported",
       "changed": "This order changed. Reload to see the latest."
+    },
+    "notInvitedTitle": "This account has no portal access",
+    "notInvited": "Sign in with the email address your invitation was sent to, or ask the company that invited you to send a new invitation.",
+    "signInAgainTitle": "Sign in again",
+    "signInAgain": "Your sign-in could not be confirmed. Sign out, then sign in again with the email address your invitation was sent to.",
+    "chooser": {
+      "title": "Which company's portal?",
+      "body": "More than one company has invited you. Choose whose shipments and orders to open; you can switch later from your account menu.",
+      "listLabel": "Companies that invited you",
+      "switch": "Switch company"
+    },
+    "signIn": {
+      "title": "Sign in to the portal",
+      "body": "Use the email address your invitation was sent to. New here? You can create your account in the same step.",
+      "unavailableTitle": "Sign-in isn't available here",
+      "unavailable": "This copy of EximFlow has no sign-in for outside people. Open the link in your invitation email instead."
     }
   },
   "common": {
