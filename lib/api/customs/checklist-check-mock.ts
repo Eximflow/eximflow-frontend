@@ -48,12 +48,12 @@ function seedFindings(shipmentId: string, versionNo: number): ChecklistFinding[]
   const id = (n: number) => `0193a000-0000-7000-8000-${String(versionNo * 100 + n).padStart(6, "0")}${shipmentId.slice(-6)}`;
   const base: ChecklistFinding[] = [
     finding(id(1), { field_key: "invoice.currency", label: "Invoice currency", result: "match", rule: "equal", checklist_value: s.currency, our_value: s.currency, our_source: "CI" }),
-    finding(id(2), { field_key: "port_of_loading", label: "Port of loading", result: "match", rule: "port_code", checklist_value: s.port_of_loading, our_value: s.port_of_loading, our_source: "Shipment" }),
-    finding(id(3), { field_key: "consignee.name", label: "Consignee", result: "match", rule: "name_close", checklist_value: s.counterparty, our_value: s.counterparty, our_source: "CI" }),
+    finding(id(2), { field_key: "transport.pol", label: "Port of loading", result: "match", rule: "port_code", checklist_value: s.port_of_loading, our_value: s.port_of_loading, our_source: "MASTER" }),
+    finding(id(3), { field_key: "buyer.name", label: "Consignee", result: "match", rule: "name_close", checklist_value: s.counterparty, our_value: s.counterparty, our_source: "CI" }),
   ];
   if (s.ref === "EXP-0412") {
     return [
-      finding(id(4), { field_key: "invoice.value", label: "Invoice value", result: "blocking", rule: "amount_exact", checklist_value: "45200.00", our_value: s.value, our_source: "CI", checklist_confirmed: false }),
+      finding(id(4), { field_key: "invoice.amount", label: "Invoice value", result: "blocking", rule: "amount_exact", checklist_value: "45200.00", our_value: s.value, our_source: "CI", checklist_confirmed: false }),
       finding(id(5), { field_key: "line.description", label: "Item 1: Description", result: "check", rule: "text_close", row_ref: "line:1", checklist_value: "Basmati rice 1121", our_value: s.cargo, our_source: "PL" }),
       finding(id(6), { field_key: "shipper.bank_code", label: "AD code", result: "not_read", rule: "one_of_digits", our_value: "05100051234560", our_source: "registration:AD_CODE" }),
       finding(id(7), { field_key: "item.rodtep_rate", label: "Item 1: RoDTEP rate", result: "no_reference", rule: "none", row_ref: "line:1", checklist_value: "0.5%" }),
@@ -63,9 +63,9 @@ function seedFindings(shipmentId: string, versionNo: number): ChecklistFinding[]
   if (s.ref === "EXP-0418" && versionNo >= 2) {
     return [
       finding(id(4), { field_key: "line.quantity", label: "Item 1: Quantity", result: "blocking", rule: "line_quantity", row_ref: "line:1", checklist_value: "950 KGS", our_value: "1000 KGS", our_source: "MASTER", round_status: "still_open", decision: null }),
-      finding(id(5), { field_key: "invoice.value", label: "Invoice value", result: "match", rule: "amount_exact", checklist_value: s.value, our_value: s.value, our_source: "CI", round_status: "fixed" }),
-      finding(id(6), { field_key: "port_of_loading", label: "Port of loading", result: "blocking", rule: "port_code", checklist_value: "INMAA1", our_value: s.port_of_loading, our_source: "Shipment", round_status: "changed_unasked" }),
-      ...base.filter((f) => f.field_key !== "port_of_loading"),
+      finding(id(5), { field_key: "invoice.amount", label: "Invoice value", result: "match", rule: "amount_exact", checklist_value: s.value, our_value: s.value, our_source: "CI", round_status: "fixed" }),
+      finding(id(6), { field_key: "transport.pol", label: "Port of loading", result: "blocking", rule: "port_code", checklist_value: "INMAA1", our_value: s.port_of_loading, our_source: "MASTER", round_status: "changed_unasked" }),
+      ...base.filter((f) => f.field_key !== "transport.pol"),
     ];
   }
   return base;
@@ -89,11 +89,10 @@ async function checklistOf(shipmentId: string, versionNo: number) {
   return { checklist, latest: Math.max(...job.checklists.map((c) => c.version_no)) };
 }
 
-const ORDER = ["blocking", "check", "not_read", "no_reference", "match"] as const;
-
 function read(shipmentId: string, versionNo: number, checklist: { id: string; document_id: string; status: ChecklistComparison["status"] }): ChecklistComparison {
   const e = entry(shipmentId, versionNo);
-  const findings = [...e.findings].sort((a, b) => ORDER.indexOf(a.result) - ORDER.indexOf(b.result));
+  // The backend answers in rule order, then row_ref: the order the findings were seeded in.
+  const findings = [...e.findings];
   const count = (f: (x: ChecklistFinding) => boolean) => findings.filter(f).length;
   return {
     checklist_id: checklist.id,
@@ -146,8 +145,8 @@ async function mockDecide(shipmentId: string, versionNo: number, findingId: stri
     if (checklist.status === "approved" || checklist.status === "returned") conflict("This checklist version has already been decided.", "checklist_decided", { status: checklist.status });
     const f = entry(shipmentId, versionNo).findings.find((x) => x.id === findingId);
     if (!f) notFound("Finding not found.");
+    if (checklist.status === "superseded" || (f.result !== "blocking" && f.result !== "check")) conflict("Only a blocking difference or a value worth a check can be decided.", "finding_not_decidable", { result: f.result });
     ensureVersion(expected, f.version);
-    if (f.result !== "blocking" && f.result !== "check") conflict("Only a blocking difference or a value worth a check can be decided.", "finding_not_decidable", { result: f.result });
     Object.assign(f, { decision: body.decision, decision_note: body.note?.trim() || null, decided_by: actorId(), decided_at: nowIso(), version: f.version + 1 });
     return f;
   });

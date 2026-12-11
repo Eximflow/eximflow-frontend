@@ -381,7 +381,9 @@
         "PL": "Romaneio",
         "MASTER": "Embarque",
         "declaration": "Declaração",
-        "registration": "Registro: {name}"
+        "registration": "Registro: {name}",
+        "incentive": "Incentivo: {name}",
+        "rule": "Regra"
       },
       "aiUnchecked": "Lido pela IA, ainda não conferido",
       "save": "Salvar",

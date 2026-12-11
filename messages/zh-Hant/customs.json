@@ -381,7 +381,9 @@
         "PL": "裝箱單",
         "MASTER": "貨運",
         "declaration": "申報",
-        "registration": "登記：{name}"
+        "registration": "登記：{name}",
+        "incentive": "獎勵措施：{name}",
+        "rule": "規則"
       },
       "aiUnchecked": "AI 已讀取，尚未查核",
       "save": "儲存",

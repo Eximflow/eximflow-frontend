@@ -89,7 +89,7 @@ describe("checklist check (#228)", () => {
     expect(c.previous_version_no).toBe(v3.version_no - 1);
     expect(c.summary).toMatchObject({ fixed: 1, still_open: 1, changed_unasked: 1 });
     expect(c.findings.find((f) => f.round_status === "still_open")).toMatchObject({ checklist_value: "950 KGS", our_value: "1000 KGS" });
-    expect(c.findings.find((f) => f.round_status === "changed_unasked")?.field_key).toBe("port_of_loading");
+    expect(c.findings.find((f) => f.round_status === "changed_unasked")?.field_key).toBe("transport.pol");
 
     // the API's errors
     const f = (await runChecklistComparison(S0412, 1)).findings;

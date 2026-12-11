@@ -347,7 +347,9 @@
         "PL": "Packing list",
         "MASTER": "Spedizione",
         "declaration": "Dichiarazione",
-        "registration": "Registrazione: {name}"
+        "registration": "Registrazione: {name}",
+        "incentive": "Incentivo: {name}",
+        "rule": "Regola"
       },
       "aiUnchecked": "Letto dall’IA, non ancora verificato",
       "save": "Salva",

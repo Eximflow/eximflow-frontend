@@ -381,7 +381,9 @@
         "PL": "Daftar kemasan",
         "MASTER": "Pengiriman",
         "declaration": "Deklarasi",
-        "registration": "Registrasi: {name}"
+        "registration": "Registrasi: {name}",
+        "incentive": "Insentif: {name}",
+        "rule": "Aturan"
       },
       "aiUnchecked": "Dibaca AI, belum diperiksa",
       "save": "Simpan",

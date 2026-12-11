@@ -381,7 +381,9 @@
         "PL": "포장명세서",
         "MASTER": "선적",
         "declaration": "신고",
-        "registration": "등록: {name}"
+        "registration": "등록: {name}",
+        "incentive": "인센티브: {name}",
+        "rule": "규칙"
       },
       "aiUnchecked": "AI가 읽음, 아직 확인 전",
       "save": "저장",

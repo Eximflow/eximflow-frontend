@@ -1,7 +1,7 @@
 "use client";
 
 // CUS-03 the findings of the backend's field-by-field check: filter chips, a table (cards on a phone), the
-// decision choices (inline, not a portal menu: a menu in the body sits under a modal dialog) with their note dialog, the round chips and the typed value for a field the reading missed.
+// decision choices with their note (both inline: a portal menu sits under a modal dialog, and a nested modal unmounts it), the round chips and the typed value for a field the reading missed.
 // `checklist_value` comes from an outside file: it is only ever rendered as plain text.
 import { useRef, useState, type KeyboardEvent } from "react";
 import { useT } from "@/lib/i18n";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import type { Tone } from "@/lib/api/core/types";
 import { Button, EmptyState, Pill, Textarea } from "@/components/ui";
 import { AiLabel } from "@/components/ai";
-import { useCorrectField } from "@/lib/api/documents/hooks";
+import { useCorrectField, useDocumentFields } from "@/lib/api/documents/hooks";
 import { useDecideFinding, type ChecklistComparison, type ChecklistFinding, type CheckResult, type FindingDecision, type RoundStatus } from "@/lib/api/customs";
 import { errorCode } from "./shared";
 
@@ -33,7 +33,7 @@ export function visibleFindings(findings: readonly ChecklistFinding[], filter: F
 
 const chipClass = (on: boolean) =>
   cn(
-    "inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium touch:min-h-11",
+    "inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium touch:min-h-11 max-md:min-h-11",
     on ? "border-action bg-action-tint text-action" : "border-control bg-panel text-ink-3 hover:bg-subtle",
   );
 
@@ -65,6 +65,7 @@ export function ChecklistFindings({
   const errorText = useErrorText();
   const decide = useDecideFinding(shipmentId, comparison.version_no);
   const correct = useCorrectField(comparison.document_id);
+  const fields = useDocumentFields(comparison.document_id);
   const [choosing, setChoosing] = useState<string | null>(null);
   const [pick, setPick] = useState<{ finding: ChecklistFinding; decision: FindingDecision } | null>(null);
   const [note, setNote] = useState("");
@@ -77,6 +78,7 @@ export function ChecklistFindings({
 
   const { summary, findings } = comparison;
   const rows = visibleFindings(findings, filter);
+  const activeIdx = Math.min(active, Math.max(0, rows.length - 1));
   const count: Record<FindingFilter, number> = {
     needs: findings.filter(needsDecision).length,
     all: findings.length,
@@ -96,10 +98,10 @@ export function ChecklistFindings({
     };
     if (e.key === "j" || e.key === "ArrowDown") {
       e.preventDefault();
-      move(active + 1);
+      move(activeIdx + 1);
     } else if (e.key === "k" || e.key === "ArrowUp") {
       e.preventDefault();
-      move(active - 1);
+      move(activeIdx - 1);
     } else if (e.key === " " && el.hasAttribute("data-finding-row")) {
       const trigger = el.querySelector<HTMLElement>("[data-decide]");
       if (trigger) {
@@ -132,7 +134,9 @@ export function ChecklistFindings({
     setRowError(null);
     setSaving(f.id);
     try {
-      await correct.mutateAsync({ field: { key: f.field_key, row_index: null }, value });
+      // A field row that already exists (value null) is versioned: send its version so the API does not answer 428.
+      const existing = fields.data?.groups.flatMap((g) => g.fields).find((x) => x.key === f.field_key && (x.row_index ?? null) === null);
+      await correct.mutateAsync({ field: { key: f.field_key, row_index: null, ...(existing?.version ? { version: existing.version } : {}) }, value });
       setSaved((s) => ({ ...s, [f.id]: true }));
       onTyped();
     } catch (err) {
@@ -148,6 +152,8 @@ export function ChecklistFindings({
     if (src === "PL") return t("checklist.check.sources.PL");
     if (src === "MASTER") return t("checklist.check.sources.MASTER");
     if (src === "declaration") return t("checklist.check.sources.declaration");
+    if (src === "rule") return t("checklist.check.sources.rule");
+    if (src.startsWith("incentive:")) return t("checklist.check.sources.incentive", { name: src.slice("incentive:".length).replace(/_/g, " ") });
     if (src.startsWith("registration:")) return t("checklist.check.sources.registration", { name: src.slice("registration:".length).replace(/_/g, " ") });
     return src;
   };
@@ -200,7 +206,7 @@ export function ChecklistFindings({
                 <li
                   key={f.id}
                   data-finding-row
-                  tabIndex={active === i ? 0 : -1}
+                  tabIndex={activeIdx === i ? 0 : -1}
                   onFocus={() => setActive(i)}
                   className={cn(
                     "grid gap-2 border-hairline p-3 outline-none focus-visible:bg-action-tint max-md:rounded-card max-md:border md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)_7.5rem] md:items-start md:gap-3 md:border-t md:first:border-t-0",
@@ -226,6 +232,9 @@ export function ChecklistFindings({
                             type="text"
                             aria-label={t("checklist.foundField", { field: f.label })}
                             value={typed[f.id] ?? ""}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) e.stopPropagation();
+                            }}
                             onChange={(e) => {
                               setTyped((x) => ({ ...x, [f.id]: e.target.value }));
                               setSaved((x) => ({ ...x, [f.id]: false }));
@@ -290,7 +299,18 @@ export function ChecklistFindings({
                     </div>
                   )}
                   {pick?.finding.id === f.id && (
-                    <div role="group" aria-label={t(`checklist.check.actions.${pick.decision}`)} className="flex flex-col gap-2 rounded-card border border-hairline bg-subtle p-3 md:col-span-4">
+                    <div
+                      role="group"
+                      aria-label={t(`checklist.check.actions.${pick.decision}`)}
+                      className="flex flex-col gap-2 rounded-card border border-hairline bg-subtle p-3 md:col-span-4"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          if (!decide.isPending) void submitDecision();
+                        }
+                      }}
+                    >
                       <Textarea label={t("checklist.check.decisionNote")} value={note} onChange={setNote} rows={2} maxLength={2000} optional autoFocus />
                       <div className="flex flex-wrap justify-end gap-2 max-md:flex-col-reverse max-md:[&>*]:h-11">
                         <Button variant="ghost" onClick={() => setPick(null)} disabled={decide.isPending}>

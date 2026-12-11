@@ -381,7 +381,9 @@
         "PL": "Packing list",
         "MASTER": "Shipment",
         "declaration": "Declaration",
-        "registration": "Registration: {name}"
+        "registration": "Registration: {name}",
+        "incentive": "Incentive: {name}",
+        "rule": "Rule"
       },
       "aiUnchecked": "Read by AI, not checked yet",
       "save": "Save",

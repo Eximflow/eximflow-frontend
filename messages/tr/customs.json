@@ -381,7 +381,9 @@
         "PL": "Çeki listesi",
         "MASTER": "Sevkiyat",
         "declaration": "Beyanname",
-        "registration": "Kayıt: {name}"
+        "registration": "Kayıt: {name}",
+        "incentive": "Teşvik: {name}",
+        "rule": "Kural"
       },
       "aiUnchecked": "Yapay zekâ okudu, henüz kontrol edilmedi",
       "save": "Kaydet",

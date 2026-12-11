@@ -381,7 +381,9 @@
         "PL": "Phiếu đóng gói",
         "MASTER": "Lô hàng",
         "declaration": "Tờ khai",
-        "registration": "Đăng ký: {name}"
+        "registration": "Đăng ký: {name}",
+        "incentive": "Ưu đãi: {name}",
+        "rule": "Quy tắc"
       },
       "aiUnchecked": "AI đã đọc, chưa kiểm tra",
       "save": "Lưu",

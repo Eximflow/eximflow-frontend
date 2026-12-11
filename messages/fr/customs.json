@@ -381,7 +381,9 @@
         "PL": "Liste de colisage",
         "MASTER": "Expédition",
         "declaration": "Déclaration",
-        "registration": "Enregistrement : {name}"
+        "registration": "Enregistrement : {name}",
+        "incentive": "Incitation : {name}",
+        "rule": "Règle"
       },
       "aiUnchecked": "Lu par l’IA, pas encore vérifié",
       "save": "Enregistrer",

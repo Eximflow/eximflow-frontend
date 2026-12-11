@@ -381,7 +381,9 @@
         "PL": "Senarai pembungkusan",
         "MASTER": "Penghantaran",
         "declaration": "Perisytiharan",
-        "registration": "Pendaftaran: {name}"
+        "registration": "Pendaftaran: {name}",
+        "incentive": "Insentif: {name}",
+        "rule": "Peraturan"
       },
       "aiUnchecked": "Dibaca oleh AI, belum disemak",
       "save": "Simpan",

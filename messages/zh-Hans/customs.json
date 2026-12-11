@@ -381,7 +381,9 @@
         "PL": "装箱单",
         "MASTER": "货运",
         "declaration": "申报",
-        "registration": "登记：{name}"
+        "registration": "登记：{name}",
+        "incentive": "激励措施：{name}",
+        "rule": "规则"
       },
       "aiUnchecked": "AI 已读取，尚未核查",
       "save": "保存",

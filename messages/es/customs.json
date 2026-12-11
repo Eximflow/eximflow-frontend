@@ -381,7 +381,9 @@
         "PL": "Lista de empaque",
         "MASTER": "Embarque",
         "declaration": "Declaración",
-        "registration": "Registro: {name}"
+        "registration": "Registro: {name}",
+        "incentive": "Incentivo: {name}",
+        "rule": "Regla"
       },
       "aiUnchecked": "Leído por IA, aún sin comprobar",
       "save": "Guardar",

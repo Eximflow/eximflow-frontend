@@ -381,7 +381,9 @@
         "PL": "Packliste",
         "MASTER": "Sendung",
         "declaration": "Anmeldung",
-        "registration": "Registrierung: {name}"
+        "registration": "Registrierung: {name}",
+        "incentive": "Anreiz: {name}",
+        "rule": "Regel"
       },
       "aiUnchecked": "Von KI gelesen, noch nicht geprüft",
       "save": "Speichern",

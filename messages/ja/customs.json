@@ -381,7 +381,9 @@
         "PL": "梱包明細書",
         "MASTER": "出荷",
         "declaration": "申告",
-        "registration": "登録: {name}"
+        "registration": "登録: {name}",
+        "incentive": "インセンティブ: {name}",
+        "rule": "ルール"
       },
       "aiUnchecked": "AIが読み取り済み、未確認",
       "save": "保存",

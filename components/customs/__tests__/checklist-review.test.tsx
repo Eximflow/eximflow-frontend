@@ -13,8 +13,9 @@ vi.mock("@/lib/permissions", async (orig) => ({ ...(await orig<typeof import("@/
 vi.mock("@/lib/api/me", async (orig) => ({ ...(await orig<typeof import("@/lib/api/me")>()), useAiFeature: () => ({ enabled: gate.ai, loading: false, reason: null, manual: null, feature: null }) }));
 vi.mock("@/components/patterns", () => ({ useDocumentFileUrl: () => ({ data: null }) }));
 vi.mock("@/components/ui/documents", () => ({ PdfViewer: () => <div data-testid="pdf" /> }));
-const corrected = vi.hoisted(() => ({ calls: [] as unknown[], release: null as null | (() => void) }));
+const corrected = vi.hoisted(() => ({ calls: [] as unknown[], release: null as null | (() => void), fields: undefined as unknown }));
 vi.mock("@/lib/api/documents/hooks", () => ({
+  useDocumentFields: () => ({ data: corrected.fields }),
   useCorrectField: (documentId: string) => ({
     mutateAsync: (arg: unknown) => {
       corrected.calls.push({ documentId, ...(arg as object) });
@@ -78,7 +79,7 @@ interface Call {
   ifMatch: string | null;
 }
 const calls: Call[] = [];
-type Route = (call: Call) => Response | undefined;
+type Route = (call: Call) => Response | Promise<Response> | undefined;
 let routes: Route[] = [];
 let current: ChecklistComparison;
 
@@ -123,6 +124,7 @@ beforeEach(() => {
   routes = [];
   corrected.calls = [];
   corrected.release = null;
+  corrected.fields = undefined;
   gate.perms = ["trade:write"];
   gate.ai = true;
   setApiMode("http");
@@ -226,18 +228,36 @@ describe("checklist review (#228)", () => {
   });
 
   it("ac3_typed_value_resolves_not_read", async () => {
+    corrected.fields = { groups: [{ fields: [{ key: "shipper.bank_code", row_index: null, version: 3 }] }] };
+    let open!: () => void;
+    const gateCompare = new Promise<void>((r) => (open = r));
+    routes.push((c) => {
+      if (c.method === "POST" && c.path.endsWith("/comparison")) {
+        return gateCompare.then(() => {
+          current = comparison([finding(1, { result: "match", field_key: "shipper.bank_code", label: "AD code", checklist_value: "0510005", our_value: "0510005" })]);
+          return ok(current);
+        });
+      }
+      return undefined;
+    });
     show(comparison([finding(1, { result: "not_read", field_key: "shipper.bank_code", label: "AD code", checklist_value: null, our_value: "0510005" })]));
     const input = await screen.findByLabelText("What the checklist says for AD code");
     fireEvent.change(input, { target: { value: "0510005" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(corrected.calls).toHaveLength(1));
-    expect(corrected.calls[0]).toMatchObject({ documentId: "doc1", field: { key: "shipper.bank_code", row_index: null }, value: "0510005" });
+    // the existing field row is versioned: its version goes with the correction (no 428)
+    expect(corrected.calls[0]).toMatchObject({ documentId: "doc1", field: { key: "shipper.bank_code", row_index: null, version: 3 }, value: "0510005" });
     // nothing says "Saved" before the API answers 200, and the check has not run again
     expect(screen.queryByText("Saved")).toBeNull();
     expect(compareCalls()).toBe(0);
     corrected.release?.();
     expect(await screen.findByText("Saved")).toBeTruthy();
     await waitFor(() => expect(compareCalls()).toBe(1));
+    // the check runs again and the row updates: the value now reads as the checklist's own, with no input
+    open();
+    await waitFor(() => expect(screen.queryByLabelText("What the checklist says for AD code")).toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: /^All/ }));
+    expect(await screen.findByText("Match", { selector: "span" })).toBeTruthy();
   });
 
   it("ac4_decide_with_if_match", async () => {
@@ -302,15 +322,16 @@ describe("checklist review (#228)", () => {
   });
 
   it("ac5_approve_disabled_while_blocking_open: the API still refuses", async () => {
-    const f = finding(1, { result: "blocking", decision: "broker_right", version: 2 });
-    show(comparison([f, finding(2)]));
+    show(comparison([finding(1, { result: "blocking", decision: "broker_right", version: 2 }), finding(2, { result: "blocking", decision: "dismissed", version: 2 }), finding(3)]));
     await screen.findByText("Field 1");
     expect(approveBtn().disabled).toBe(false);
     routes.push((c) => (c.method === "POST" && c.path.endsWith("/checklists/1/decision") ? problem(409, "checklist_blocking_differences", "blocked", { count: 1, finding_ids: ["f2"] }) : undefined));
     fireEvent.click(approveBtn());
     expect((await screen.findAllByText("1 blocking difference still open: decide each one first")).length).toBeGreaterThan(0);
-    // the named row is the one shown and highlighted (the filter moves to the blocking ones)
+    // the named row is the one highlighted (the filter moves to the blocking ones)
     await waitFor(() => expect(screen.getByRole("button", { name: /^Blocking/ }).getAttribute("aria-pressed")).toBe("true"));
+    expect(screen.getByText("Field 2").closest("li")!.className).toContain("ring-block");
+    expect(screen.getByText("Field 1").closest("li")!.className).not.toContain("ring-block");
   });
 
   it("ac5_return_sends_suggested_corrections", async () => {
@@ -397,5 +418,55 @@ describe("checklist review (#228)", () => {
     expect(screen.queryByText(/Read by AI/)).toBeNull();
     expect(screen.queryByText(/AI/)).toBeNull();
     expect(screen.getByLabelText("What the checklist says for AD code")).toBeTruthy();
+  });
+
+  it("ac4_conflict_reloads: the version was decided meanwhile", async () => {
+    const user = userEvent.setup();
+    show(comparison([finding(1, { result: "check", label: "Consignee" })]));
+    routes.push((c) => (c.path.endsWith("/findings/f1/decision") ? problem(409, "checklist_decided", "decided") : undefined));
+    await user.click(await screen.findByRole("button", { name: "Decide Consignee" }));
+    await user.click(await screen.findByRole("button", { name: "Not important" }));
+    await user.click(screen.getByRole("button", { name: "Save decision" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("This version is already decided.");
+  });
+
+  it("ac4: Cmd+Enter in the decision note saves the decision, not the whole checklist", async () => {
+    const user = userEvent.setup();
+    show(comparison([finding(1, { result: "blocking", label: "Consignee", decision: "ask_broker", version: 2 })], { suggested_corrections: [{ field: "Consignee", found: "C1", expected: "O1", note: null }] }));
+    await user.click(await screen.findByRole("button", { name: "Decide Consignee" }));
+    await user.click(await screen.findByRole("button", { name: "Broker is right" }));
+    const note = within(screen.getByRole("group", { name: "Broker is right" })).getByRole("textbox");
+    fireEvent.keyDown(note, { key: "Enter", metaKey: true });
+    await waitFor(() => expect(calls.some((c) => c.path.endsWith("/findings/f1/decision"))).toBe(true));
+    expect(calls.some((c) => c.method === "POST" && c.path.endsWith("/checklists/1/decision"))).toBe(false);
+  });
+
+  it("ac1_reading_in_progress_state: other errors show an error state with retry", async () => {
+    let first = true;
+    routes.push((c) => {
+      if (c.method === "GET" && c.path.endsWith("/comparison") && first) {
+        first = false;
+        return problem(404, "not_found", "Checklist version not found.");
+      }
+      return undefined;
+    });
+    show(comparison([finding(1)]));
+    const retry = await screen.findByRole("button", { name: /retry|try again/i });
+    fireEvent.click(retry);
+    expect(await screen.findByText("Field 1")).toBeTruthy();
+  });
+
+  it("ac1: Compare again that fails says why", async () => {
+    show(comparison([finding(1)]));
+    await screen.findByText("Field 1");
+    routes.push((c) => (c.method === "POST" && c.path.endsWith("/comparison") ? problem(409, "checklist_not_latest", "newer") : undefined));
+    fireEvent.click(screen.getByRole("button", { name: "Compare again" }));
+    expect(await screen.findByText("A newer version exists; review that one.")).toBeTruthy();
+  });
+
+  it("ac5: the Return reason is visible text", async () => {
+    show(comparison([finding(1, { result: "blocking", decision: "broker_right" })]));
+    await screen.findByText("Field 1");
+    expect(document.getElementById("checklist-return-reason")?.textContent).toBe("Ask the broker to correct at least one difference first");
   });
 });

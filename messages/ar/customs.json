@@ -381,7 +381,9 @@
         "PL": "قائمة التعبئة",
         "MASTER": "الشحنة",
         "declaration": "الإقرار",
-        "registration": "التسجيل: {name}"
+        "registration": "التسجيل: {name}",
+        "incentive": "الحافز: {name}",
+        "rule": "قاعدة"
       },
       "aiUnchecked": "قرأه الذكاء الاصطناعي ولم يُفحص بعد",
       "save": "احفظ",

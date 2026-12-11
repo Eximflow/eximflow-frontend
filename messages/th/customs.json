@@ -381,7 +381,9 @@
         "PL": "ใบรายการบรรจุหีบห่อ",
         "MASTER": "การจัดส่ง",
         "declaration": "ใบขนสินค้า",
-        "registration": "การลงทะเบียน: {name}"
+        "registration": "การลงทะเบียน: {name}",
+        "incentive": "สิทธิประโยชน์: {name}",
+        "rule": "กฎ"
       },
       "aiUnchecked": "AI อ่านแล้ว ยังไม่ได้ตรวจสอบ",
       "save": "บันทึก",

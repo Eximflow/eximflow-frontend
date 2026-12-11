@@ -132,7 +132,7 @@ export function ChecklistReview({ open, onClose, checklist, job, shipment }: { o
             <Button variant="ghost" onClick={onClose} disabled={decide.isPending}>
               {t("form.cancel")}
             </Button>
-            <Button variant="danger" onClick={() => void send("return")} disabled={!canReturn} title={corrections.length === 0 ? t("checklist.check.returnNone") : undefined}>
+            <Button variant="danger" onClick={() => void send("return")} disabled={!canReturn} aria-describedby={corrections.length === 0 ? "checklist-return-reason" : undefined} title={corrections.length === 0 ? t("checklist.check.returnNone") : undefined}>
               {t("checklist.return", { count: corrections.length })}
             </Button>
             <Button variant="primary" onClick={() => void send("approve")} loading={decide.isPending} disabled={!canApprove} aria-describedby={blockedReason ? "checklist-approve-reason" : undefined} title={blockedReason ?? "⌘↵"}>
@@ -158,11 +158,19 @@ export function ChecklistReview({ open, onClose, checklist, job, shipment }: { o
             )}
           </div>
           {body}
+          {compare.isError && comparison?.compared_at && !reading && (
+            <Callout tone="block">{errorCode(compare.error) === "checklist_not_latest" ? t("checklist.notLatest") : errorCode(compare.error) === "checklist_decided" ? t("checklist.alreadyDecided") : errorText(compare.error)}</Callout>
+          )}
           {!readOnly && (
             <>
               {blockedReason && (
                 <p id="checklist-approve-reason" role="status" className="m-0 text-[12.5px] text-block-ink">
                   {blockedReason}
+                </p>
+              )}
+              {corrections.length === 0 && comparison?.compared_at && (
+                <p id="checklist-return-reason" className="m-0 text-[12.5px] text-ink-4">
+                  {t("checklist.check.returnNone")}
                 </p>
               )}
               <Textarea label={t("checklist.note")} value={note} onChange={setNote} rows={2} optional />
