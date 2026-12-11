@@ -127,7 +127,7 @@ function Scheme({ entityId, scheme, canEdit }: { entityId: string; scheme: EInvo
           ))}
         </ol>
       )}
-      {saved === "unanswered" && <p className="m-0 text-[12.5px] text-warn">{t("eInvoicing.unansweredHint")}</p>}
+      {saved === "unanswered" && <p className="m-0 text-[12.5px] text-warn-ink">{t("eInvoicing.unansweredHint")}</p>}
       {canEdit ? (
         <form
           className="flex flex-col gap-3"
