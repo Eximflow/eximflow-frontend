@@ -46,7 +46,7 @@ export function BalancePanel({ status, onRequest }: { status: CreditStatus | Cre
             {status.open_request ? (
               <p className="m-0 text-[13px] text-ink-2">{t("credits.request.waiting", { reference: status.open_request.reference })}</p>
             ) : (
-              <Button variant="primary" onClick={onRequest}>
+              <Button variant="primary" className="max-md:min-h-11" onClick={onRequest}>
                 {t("credits.request.button")}
               </Button>
             )}
@@ -192,7 +192,7 @@ export function LedgerPanel({ enabled }: { enabled: boolean }) {
       </QueryGate>
       {q.hasMore && (
         <div className="border-t border-line-soft p-3 text-center">
-          <Button size="sm" variant="ghost" loading={q.isLoadingMore} onClick={() => void q.loadMore()}>
+          <Button size="sm" variant="ghost" className="max-md:min-h-11" loading={q.isLoadingMore} onClick={() => void q.loadMore()}>
             {t("credits.history.loadMore")}
           </Button>
         </div>
