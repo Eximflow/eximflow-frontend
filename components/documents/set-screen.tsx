@@ -8,7 +8,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/format";
 import { ApiError, isApiError } from "@/lib/api/core/errors";
@@ -86,25 +86,27 @@ function ItemOutOfDate({ fields }: { fields: readonly string[] }) {
   const t = useDocT();
   const words = useChangedFieldWords();
   const [all, setAll] = useState(false);
+  const listId = useId();
   const labels = useMemo(() => changedFieldLabels(fields, words), [fields, words]);
   const shown = all ? labels : labels.slice(0, OUT_OF_DATE_VISIBLE);
   const hidden = labels.length - shown.length;
   return (
-    <div data-testid="set-item-out-of-date" className="flex basis-full flex-wrap items-center gap-x-1.5 gap-y-1 text-[12.5px] leading-5 text-ink-2 md:ps-8">
+    <div id={listId} data-testid="set-item-out-of-date" className="flex basis-full flex-wrap items-center gap-x-1.5 gap-y-1 text-[12.5px] leading-5 text-ink-2 md:ps-8">
       <OutOfDateBadge />
       {labels.length > 0 && <span className="text-ink-3">{t("outOfDate.changed")}</span>}
-      {shown.map((l) => (
+      {shown.map((l, i) => (
         <span key={l} className="inline-flex items-center rounded-full bg-panel px-2 ring-1 ring-inset ring-warn-line">
           {l}
+          <span className="sr-only">{i < shown.length - 1 ? "," : ""}</span>
         </span>
       ))}
       {hidden > 0 && (
-        <button type="button" aria-expanded={false} onClick={() => setAll(true)} className="inline-flex min-h-6 items-center font-medium text-action hover:underline touch:min-h-11">
+        <button type="button" aria-expanded={false} aria-controls={listId} onClick={() => setAll(true)} className="inline-flex min-h-6 items-center font-medium text-action hover:underline touch:min-h-11">
           {t("outOfDate.more", { count: hidden })}
         </button>
       )}
       {all && labels.length > OUT_OF_DATE_VISIBLE && (
-        <button type="button" aria-expanded onClick={() => setAll(false)} className="inline-flex min-h-6 items-center font-medium text-action hover:underline touch:min-h-11">
+        <button type="button" aria-expanded aria-controls={listId} onClick={() => setAll(false)} className="inline-flex min-h-6 items-center font-medium text-action hover:underline touch:min-h-11">
           {t("outOfDate.fewer")}
         </button>
       )}
@@ -115,6 +117,11 @@ function ItemOutOfDate({ fields }: { fields: readonly string[] }) {
 /** Confirm: which documents are redrafted, what is lost, that nothing is sent; the refusal of a failed attempt stays here. */
 function ReissueSetDialog({ labels, busy, error, onConfirm, onReload, onClose }: { labels: string[]; busy: boolean; error: { text: string; stale: boolean } | null; onConfirm: () => void; onReload: () => void; onClose: () => void }) {
   const t = useDocT();
+  const stale = !!error?.stale;
+  // Confirm is replaced by Reload on a stale version: keep focus inside the dialog, on the button that is there now.
+  useEffect(() => {
+    if (stale) document.querySelector<HTMLElement>("[data-reissue-reload]")?.focus();
+  }, [stale]);
   return (
     <Dialog
       open
@@ -129,7 +136,7 @@ function ReissueSetDialog({ labels, busy, error, onConfirm, onReload, onClose }:
             {t("common.cancel")}
           </Button>
           {error?.stale ? (
-            <Button variant="primary" onClick={onReload}>
+            <Button variant="primary" onClick={onReload} data-reissue-reload="">
               {t("outOfDate.reload")}
             </Button>
           ) : (
@@ -214,6 +221,8 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const qc = useQueryClient();
   const reissue = useReissueDocumentSet(set?.id ?? "");
   const [reissuing, setReissuing] = useState(false);
+  const [focusProblem, setFocusProblem] = useState(false);
+  const problemRef = useRef<HTMLParagraphElement>(null);
   const [reissueError, setReissueError] = useState<{ text: string; stale: boolean } | null>(null);
   // The new drafts of the last reissue (by document id), flagged until they are final.
   const [redrafted, setRedrafted] = useState<ReadonlySet<string>>(new Set());
@@ -261,7 +270,8 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
 
   // set reissue start
   // The same rule as item changes (`editable`), and a set that was already sent is made anew, not redrafted.
-  const dueItems = items.filter((i) => i.out_of_date);
+  // What the backend will redraft: issued (final) and current. The item flag alone can also be true for an older version.
+  const dueItems = items.filter((i) => i.out_of_date && i.final && docById.get(i.document_id)?.is_current !== false);
   const canReissue = !!set && editable && set.status !== "sent" && dueItems.length > 0;
   const labelOfItem = (it: Item) => docTitle(typeName(it.document_type_code), { doc_number: it.doc_number, original_filename: docById.get(it.document_id)?.original_filename ?? "" });
   // set reissue end
@@ -363,9 +373,11 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
       const code = e instanceof ApiError ? e.code : undefined;
       if (isApiError(e, "precondition_failed")) {
         setReissueError({ text: t("sets.reissue.stale"), stale: true });
-      } else if (code === "nothing_out_of_date") {
+      } else if (code === "nothing_out_of_date" || (code === "reissue_unchanged" && !(isApiError(e) && e.problem.details?.document_id))) {
+        // set level: nothing to redraft, or every redraft would be identical. Show it on the page, read the set again.
         setReissuing(false);
-        setProblem(t("sets.reissue.nothing"));
+        setProblem(code === "nothing_out_of_date" ? t("sets.reissue.nothing") : t("sets.reissue.unchanged"));
+        setFocusProblem(true);
         await reloadSet();
       } else {
         // a failing item: nothing changed, so the screen stays as it is and the sentence names the document
@@ -377,6 +389,14 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
     }
   };
   // set reissue end
+
+  // set reissue: the dialog closed and its trigger is gone, so focus goes to the page alert that says why
+  useEffect(() => {
+    if (focusProblem && problem) {
+      problemRef.current?.focus();
+      setFocusProblem(false);
+    }
+  }, [focusProblem, problem]);
 
   const saveState: SaveState = create.isPending || update.isPending ? { status: "saving" } : dirty ? { status: "dirty" } : savedAt ? { status: "saved", at: savedAt } : { status: "idle" };
   const partyOptions = useMemo<Option[]>(() => (parties.data ?? []).map((p) => ({ value: p.id, label: p.name, hint: p.country ?? undefined })), [parties.data]);
@@ -465,7 +485,7 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
       )}
       {/* set reissue end */}
       {problem && (
-        <p role="alert" className="m-0 flex items-center gap-2 border-b border-block-line bg-block-tint px-4 py-2 text-[13px] text-block-ink md:px-5">
+        <p ref={problemRef} tabIndex={-1} role="alert" className="m-0 flex items-center gap-2 border-b border-block-line bg-block-tint px-4 py-2 text-[13px] text-block-ink md:px-5">
           <IconAlert size={13} />
           {problem}
         </p>

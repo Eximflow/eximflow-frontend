@@ -142,6 +142,42 @@ describe("set reissue (DOC-10, #247)", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("ac3_errors: 409 reissue_unchanged without a document is a set-level answer: the dialog closes, the page says so, focus lands there", async () => {
+    const read = vi.spyOn(documentsApi, "documentSet");
+    vi.spyOn(documentsApi, "reissueDocumentSet").mockRejectedValue(mockError(409, "server words", { code: "reissue_unchanged" }));
+    await open();
+    const reads = read.mock.calls.length;
+    const dialog = await openDialog();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Reissue documents" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toBe("Nothing changed in these documents since they were issued, so there is nothing to redraft");
+    await waitFor(() => expect(document.activeElement).toBe(alert));
+    await waitFor(() => expect(read.mock.calls.length).toBeGreaterThan(reads));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("ac3_errors: a 412 moves focus to Reload", async () => {
+    vi.spyOn(documentsApi, "reissueDocumentSet").mockRejectedValue(mockError(412, "stale", { current_version: 9 }));
+    await open();
+    const dialog = await openDialog();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Reissue documents" }));
+    const reload = await within(dialog).findByRole("button", { name: "Reload" });
+    await waitFor(() => expect(document.activeElement).toBe(reload));
+  });
+
+  it("ac1_items_show_out_of_date: the dialog counts only items the backend will redraft (final and current)", async () => {
+    const real = documentsApi.documentSet.bind(documentsApi);
+    vi.spyOn(documentsApi, "documentSet").mockImplementation(async (...a) => {
+      const s = await real(...a);
+      s.items[1].final = false; // flagged but not issued: skipped by the backend
+      return s;
+    });
+    await open();
+    expect(screen.getByText("1 document in this set is out of date.")).toBeTruthy();
+    const dialog = await openDialog();
+    expect(within(within(dialog).getByRole("list", { name: "Documents to redraft" })).getAllByRole("listitem")).toHaveLength(1);
+  });
+
   it("ac3_errors: a failing item's refusal names that item, nothing changes and the dialog stays for another try", async () => {
     const set = await documentsApi.documentSet(SET());
     const ci = set.items[0].document_id;

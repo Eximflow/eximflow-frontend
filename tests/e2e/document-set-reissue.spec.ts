@@ -29,6 +29,8 @@ test.beforeEach(async ({ page }) => {
 
 test.describe("DOC-10 set: out-of-date items and reissue", () => {
   test("two items show Out of date in words; the action redrafts them and the set shows new drafts", async ({ page }) => {
+    // AC5 asks for 390 px; the phone project is a Pixel 7 (412 px)
+    if (test.info().project.name === "phone") await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/document-sets/${SET_0415}`, { timeout: 120_000 });
     await expect(page.getByRole("heading", { level: 1, name: "Documents for Al Noor Trading", exact: true })).toBeVisible({ timeout: 60_000 });
     const order = page.getByRole("list", { name: "Order in the merged PDF", exact: true });
@@ -55,7 +57,7 @@ test.describe("DOC-10 set: out-of-date items and reissue", () => {
     await action.click();
     const dialog = page.getByRole("dialog", { name: ACTION, exact: true });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText("2 documents will be redrafted from today's data.", { exact: false })).toBeVisible();
+    await expect(dialog.getByText("2 documents will be redrafted from today's data. Your manual changes to them are not carried over. The set goes back to draft.", { exact: true })).toBeVisible();
     await expect(dialog.getByRole("list", { name: "Documents to redraft", exact: true }).getByRole("listitem")).toHaveCount(2);
     await noHorizontalScroll(page);
     await dialog.getByRole("button", { name: "Reissue documents", exact: true }).click();

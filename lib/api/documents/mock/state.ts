@@ -1957,12 +1957,21 @@ export function listSets(shipmentId: string | null, cursor?: string | null, limi
 
 /** Item finality follows the documents (a document finalised after the set was saved counts as final). */
 function refreshSet(s: DocumentSet): DocumentSet {
+  // set reissue start: the flags come from itemFlags (it was `out_of_date: i.out_of_date ?? false`)
   s.items = s.items.map((i) => ({ ...i, final: !!state.docs.find((d) => d.id === i.document_id)?.locked_at, ...itemFlags(i) }));
+  // set reissue end
   return s;
 }
 
 // set reissue start
 /**
+ * MOCK divergence (declared): the backend derives `out_of_date` / `changed_fields` from the generated document on every
+ * read (repositories/document_set.py). The mock stores the flag on the item when a seeded set is built and only
+ * confirms it against the document, because deriving it for every set would flag the already-stale 0409-pl (draft set
+ * 0409-lc) and 0402-ci (sent set 0402-lc) and change existing set tests. So those two stale documents are NOT badged
+ * inside their sets here, and a stale document added to a new set is not badged either. Follow-up: derive, and update
+ * the 0409/0402 expectations.
+ *
  * An item is out of date only while it was saved that way (flags are set when a seeded set is built) and its issued,
  * current document still is: a reissued or edited-away document drops the flag. Uploaded documents never carry it.
  */
@@ -1974,9 +1983,11 @@ function itemFlags(i: DocumentSetItem): { out_of_date: boolean; changed_fields: 
 }
 
 /**
- * `reissue_document_set`, in the backend's check order: set not found (404), stale If-Match (412), a set that can't
- * change (409), nothing out of date (409 `nothing_out_of_date`), then each out-of-date item (its error names
- * `document_id`). All or nothing: every item is checked before any is redrafted.
+ * `reissue_document_set`. Order here: set not found (404), If-Match missing (428) or stale (412), a set that can't change
+ * (409), nothing out of date (409 `nothing_out_of_date`), then each out-of-date item (its error names `document_id`).
+ * (The backend parses If-Match before the lookup, and has no awaiting_approval guard; the mock follows its own
+ * `updateSet` here.) All or nothing: every item is checked before any is redrafted. `unchanged` is [] (the backend
+ * lists out-of-date items whose redraft came out identical; the mock always produces a new version).
  */
 export function reissueSet(id: string, ifMatch: string | undefined, idempotencyKey?: string): DocumentSetReissue {
   require("documents:write", "reissue document sets");
@@ -1999,11 +2010,10 @@ export function reissueSet(id: string, ifMatch: string | undefined, idempotencyK
       reissued.push({ previous_document_id: it.document_id, document_id: doc.id, generated_document_id: res.generated_document.id });
       next.set(it.document_id, { ...it, document_id: doc.id, doc_number: doc.doc_number, page_count: doc.page_count, final: false, out_of_date: false, changed_fields: [] });
     }
-    const unchanged = s.items.filter((i) => !next.has(i.document_id)).map((i) => i.document_id);
     s.items = s.items.map((i) => next.get(i.document_id) ?? i);
     Object.assign(s, { status: "draft", merged_document_id: null, version: s.version + 1, updated_at: now() });
     emit("document_set.reissued", "shipment", s.shipment_id, { document_set_id: s.id });
-    return { document_set: structuredClone(refreshSet(s)), reissued, unchanged };
+    return { document_set: structuredClone(refreshSet(s)), reissued, unchanged: [] };
   });
 }
 // set reissue end
@@ -2051,12 +2061,13 @@ export function updateSet(id: string, body: DocumentSetUpdate, ifMatch?: string)
   // What the merged file shows: the name, purpose, LC and items. Changing any of them means merging again.
   let coverChanged = false;
   if (body.items) {
+    // set reissue start: an edit that keeps an item keeps its stored flag (see itemFlags)
     const before = s.items;
-    // set reissue: the flags follow the documents, so an edit that keeps an item keeps its flag
     s.items = itemsFrom(body.items, s.shipment_id).map((i) => {
       const was = before.find((b) => b.document_id === i.document_id);
       return was?.out_of_date ? { ...i, out_of_date: true } : i;
     });
+    // set reissue end
     coverChanged = true;
   }
   if (body.name !== undefined && body.name.trim() && body.name.trim() !== s.name) coverChanged = true;

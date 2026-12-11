@@ -76,7 +76,8 @@ describe("reissue the out-of-date documents of a set (DOC-10)", () => {
     expect(after.items.map((i) => [i.position, i.document_type_code, i.originals, i.copies])).toEqual(before.items.map((i) => [i.position, i.document_type_code, i.originals, i.copies]));
     expect(after.items.map((i) => i.document_id)).toEqual([res.reissued[0].document_id, res.reissued[1].document_id, before.items[2].document_id]);
     expect(after.items.slice(0, 2).every((i) => !i.final && !i.out_of_date && i.changed_fields?.length === 0)).toBe(true);
-    expect(res.unchanged).toEqual([before.items[2].document_id]);
+    // `unchanged` is the backend's "redraft came out identical" list: the mock always makes a new version
+    expect(res.unchanged).toEqual([]);
     for (const i of after.items) expect(Object.keys(i).sort()).toEqual(ITEM_KEYS);
     // the stored set is the one the call answered with
     expect(await documentsApi.documentSet(SET_ID())).toEqual(after);
