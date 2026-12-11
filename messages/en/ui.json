@@ -344,7 +344,8 @@
       "notify_party": "Notify party",
       "consignee": "Consignee",
       "trucker": "Trucker",
-      "other": "Other"
+      "other": "Other",
+      "agent": "Sales representative"
     },
     "newParty": {
       "title": "New party",

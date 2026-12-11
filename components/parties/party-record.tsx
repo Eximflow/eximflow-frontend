@@ -26,6 +26,8 @@ import { PartyContacts } from "./party-contacts";
 import { PartyAddresses } from "./party-addresses";
 import { PartyBank } from "./party-bank";
 import { PartyTerms } from "./party-terms";
+import { PartyCommission } from "./party-commission"; // #143
+import { REPRESENTATIVE_ROLE } from "@/lib/api/parties/logic/party"; // #143
 import { PartyDocuments } from "./party-documents";
 import { PartyActivity } from "./party-activity";
 import { PartyMoney } from "./party-money";
@@ -90,6 +92,7 @@ export function PartyRecordScreen({ id }: { id: string }) {
       { id: "addresses", label: t("tabs.addresses"), count: p.addresses.length || null, content: <PartyAddresses party={p} readOnly={readOnly} /> },
       { id: "bank", label: unverified ? t("tabs.bankUnverified") : t("tabs.bank"), count: bank.data ? bank.data.filter((a) => !a.archived_at).length || null : null, content: <PartyBank party={p} /> },
       { id: "terms", label: t("tabs.terms"), content: <PartyTerms party={p} readOnly={readOnly} /> },
+      { id: "commission", label: t("tabs.commission"), hidden: !p.roles.includes(REPRESENTATIVE_ROLE), content: <PartyCommission party={p} readOnly={readOnly} /> }, // #143
       { id: "documents", label: t("tabs.documents"), count: rules.data?.filter((r) => !r.archived_at).length || null, hidden: !canHaveDocumentRules(p), content: <PartyDocuments party={p} readOnly={readOnly} /> },
       { id: "activity", label: t("tabs.activity"), content: <PartyActivity party={p} /> },
       { id: "money", label: t("tabs.money"), content: <PartyMoney party={p} /> },

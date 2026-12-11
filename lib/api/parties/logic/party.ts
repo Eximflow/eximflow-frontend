@@ -22,7 +22,11 @@ export const PARTY_ROLES: readonly PartyRole[] = [
   "consignee",
   "trucker",
   "other",
+  "agent",
 ];
+
+/** The role of a sales representative: the party commission agreements belong to (the contract's `agent`). */
+export const REPRESENTATIVE_ROLE: PartyRole = "agent";
 
 /** Roles you trade with (orders, invoices, receivables); the others provide services on shipments. */
 export const TRADE_ROLES: ReadonlySet<PartyRole> = new Set(["customer", "supplier", "consignee", "notify_party"]);
