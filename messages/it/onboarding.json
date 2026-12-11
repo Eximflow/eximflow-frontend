@@ -229,5 +229,127 @@
     "data_import": "Importi o aggiunga i suoi soggetti e prodotti.",
     "channels": "Colleghi un account e-mail o WhatsApp.",
     "trade_lanes": "Installi le regole sui documenti per le Sue rotte commerciali."
+  },
+  "onboardingImport": {
+    "title": "Porta i tuoi dati",
+    "entry": {
+      "title": "Porta i tuoi vecchi documenti",
+      "body": "Carica vecchie fatture, packing list, elenchi Excel o un’esportazione di Tally. Ti proponiamo clienti, fornitori e prodotti da controllare.",
+      "open": "Inizia"
+    },
+    "list": {
+      "intro": "Carica i tuoi vecchi documenti e controlla ciò che abbiamo trovato prima che venga aggiunto qualsiasi cosa.",
+      "start": "Avvia un’importazione",
+      "heading": "Le tue importazioni",
+      "emptyTitle": "Nessuna importazione",
+      "emptyBody": "Carica le tue vecchie fatture, i tuoi elenchi o un’esportazione di Tally e ti proponiamo clienti, fornitori e prodotti",
+      "untitled": "Importazione del {date}",
+      "filesRead": "{read} file letti su {total}",
+      "toReview": "{count} da controllare",
+      "created": "Avviata {when}",
+      "more": "Mostra altro"
+    },
+    "status": {
+      "reading": "Lettura dei file",
+      "open": "Aperta",
+      "closed": "Conclusa"
+    },
+    "noAccess": {
+      "title": "Nessun accesso alle importazioni",
+      "body": "Chiedi a chi può modificare i dati master"
+    },
+    "tabs": {
+      "label": "Sezioni dell’importazione",
+      "files": "File",
+      "review": "Controllo"
+    },
+    "batch": {
+      "done": "Tutte le importazioni",
+      "finish": "Concludi questa importazione",
+      "finished": "Conclusa",
+      "finishedNote": "Questa importazione è conclusa. Avviane una nuova per aggiungere altri file.",
+      "finishWait": "Potrai concluderla quando la lettura sarà terminata.",
+      "closeReading": "Alcuni file sono ancora in lettura. Concludi questa importazione quando la lettura sarà terminata.",
+      "closeChanged": "Questa importazione è cambiata dopo che l’hai aperta. Abbiamo caricato l’ultima versione; prova a concluderla di nuovo.",
+      "notFoundTitle": "Questa importazione non esiste",
+      "notFoundBody": "Potrebbe essere stata rimossa, oppure il link non è corretto."
+    },
+    "ai": {
+      "off": "La lettura di PDF e scansioni è disattivata per ora. I fogli di calcolo e le esportazioni di Tally funzionano ancora; i PDF verranno elencati per essere aggiunti a mano.",
+      "reason": {
+        "ai_off_for_deployment": "La lettura con IA non è ancora attiva per EximFlow.",
+        "feature_off_for_deployment": "La lettura dei vecchi documenti non è ancora attiva per EximFlow.",
+        "ai_off_for_workspace": "L’IA è disattivata per il tuo spazio di lavoro.",
+        "feature_off_for_workspace": "La lettura dei vecchi documenti è disattivata per il tuo spazio di lavoro.",
+        "allowance_exhausted": "La quota di lettura con IA è esaurita."
+      }
+    },
+    "upload": {
+      "title": "Trascina qui i tuoi vecchi file o scegli i file",
+      "hint": "PDF, immagini, Excel, CSV o un’esportazione XML di Tally. Fino a 200 file per importazione.",
+      "progress": "Caricamento di {sent} file su {total}",
+      "added": "{count, plural, one {# file aggiunto} other {# file aggiunti}}",
+      "skipped": "{name} non è stato aggiunto: {reason}",
+      "notSent": "{count, plural, one {# file non è stato caricato.} other {# file non sono stati caricati.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Un’importazione accetta al massimo {limit} file.",
+        "onboarding_import_closed": "Questa importazione è conclusa. Avviane una nuova per aggiungere altri file.",
+        "no_files": "Scegli almeno un file da caricare.",
+        "onboarding_import_too_many_files_in_request": "Carica al massimo {limit} file alla volta."
+      }
+    },
+    "files": {
+      "heading": "File",
+      "emptyTitle": "Ancora nessun file",
+      "emptyBody": "Trascina qui sopra i tuoi vecchi documenti e inizieremo a leggerli.",
+      "pages": "{count, plural, one {# pagina} other {# pagine}}"
+    },
+    "file": {
+      "status": {
+        "queued": "In coda",
+        "reading": "In lettura…",
+        "read": "Letto",
+        "readCount": "Letto · {count, plural, one {# record} other {# record}}",
+        "needs_manual": "Da aggiungere a mano",
+        "failed": "Non riuscito"
+      },
+      "needsManualHint": "Aggiungili a mano oppure carica un foglio di calcolo.",
+      "mapColumns": "Associa le colonne",
+      "openWizard": "Apri la procedura guidata di importazione",
+      "open": "Apri file",
+      "notKept": "Questo file non è stato conservato",
+      "openNamed": "Apri il file {name}",
+      "mapColumnsNamed": "Associa le colonne di {name}",
+      "openWizardNamed": "Apri la procedura guidata di importazione per {name}"
+    },
+    "reason": {
+      "ai_off": "La lettura dei PDF è disattivata: aggiungili a mano",
+      "budget_reached": "La quota di lettura di questa importazione è esaurita; aggiungi il resto a mano o avvia una nuova importazione",
+      "no_text": "In questo file non è stato trovato alcun testo",
+      "render_failed": "Questo file non si è potuto aprire per la lettura",
+      "too_large": "Questo file è troppo grande per essere letto",
+      "too_many_pages": "Questo file ha troppe pagine per essere letto",
+      "unsupported_type": "Questo tipo di file non può essere letto. Carica PDF, immagini, Excel, CSV o un’esportazione XML di Tally.",
+      "virus_found": "Questo file è stato bloccato dal controllo antivirus e non è stato conservato",
+      "empty": "Questo file è vuoto",
+      "spreadsheet_kind_unclear": "Non siamo riusciti a capire cosa elenca questo foglio di calcolo. Apri la procedura guidata di importazione e scegli.",
+      "spreadsheet_unreadable": "Questo foglio di calcolo non si è potuto leggere",
+      "tally_unreadable": "Questa esportazione di Tally non si è potuta leggere",
+      "read_failed": "La lettura di questo file non è riuscita. Prova a caricarlo di nuovo.",
+      "not_supported_yet": "La lettura di questo tipo di file non è ancora disponibile",
+      "unknown": "Questo file non si è potuto leggere"
+    },
+    "review": {
+      "empty": "Ancora niente da controllare.",
+      "reading": "Il controllo si apre quando la lettura è terminata.",
+      "line": "{kind}: {count} da controllare",
+      "kind": {
+        "party": "Soggetti",
+        "product": "Prodotti",
+        "company_registration": "Iscrizioni",
+        "company_bank_account": "Conti bancari",
+        "numbering_series": "Serie di numerazione"
+      }
+    }
   }
 }

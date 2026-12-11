@@ -61,7 +61,9 @@
         "credit_note_voucher": "Baucar nota kredit",
         "debit_note_voucher": "Baucar nota debit",
         "cancel_voucher": "Pembatalan",
-        "export_masters": "Nama daripada Tally"
+        "export_masters": "Nama daripada Tally",
+        "purchase_voucher": "Baucar pembelian",
+        "payment_voucher": "Baucar pembayaran"
       },
       "empty": "Belum ada yang dihantar ke Tally",
       "emptyFiltered": "Tiada yang sepadan dengan penapis ini.",
@@ -127,7 +129,19 @@
       "saved": "Pemetaan disimpan",
       "discard": "Buang perubahan",
       "conflict": "Orang lain telah menukar pemetaan. Muat semula untuk melihatnya, kemudian buat perubahan anda semula.",
-      "reload": "Muat semula"
+      "reload": "Muat semula",
+      "purchases": {
+        "title": "Pembelian dan pembayaran",
+        "purchaseLedger": "Lejar pembelian",
+        "expenseLedger": "Lejar perbelanjaan (bil perkhidmatan)",
+        "inputIgst": "Lejar IGST masukan",
+        "inputCgst": "Lejar CGST masukan",
+        "inputSgst": "Lejar SGST masukan",
+        "inputTax": "Lejar cukai masukan",
+        "supplierGroup": "Kumpulan pembekal",
+        "purchaseVoucher": "Jenis baucar pembelian",
+        "paymentVoucher": "Jenis baucar pembayaran"
+      }
     },
     "keys": {
       "title": "Kunci jambatan",
@@ -172,6 +186,48 @@
     },
     "tile": {
       "attention": "{count, plural, one {# perlu semakan} other {# perlu semakan}}"
+    },
+    "reviews": {
+      "title": "Padanan untuk disemak ({count})",
+      "heading": "Padanan untuk disemak",
+      "meta": "Nama Tally yang EximFlow tidak dapat padankan sendiri",
+      "showResolved": "Tunjukkan yang telah diselesaikan",
+      "empty": "Tiada apa-apa untuk disemak. Nama Tally sepadan dengan rekod anda.",
+      "more": "Muat lagi",
+      "kind": {
+        "ledger": "Lejar",
+        "stock_item": "Item stok"
+      },
+      "reason": {
+        "ambiguous": "Beberapa padanan mungkin",
+        "missing": "Tiada lagi dalam Tally"
+      },
+      "status": {
+        "linked": "Dipautkan",
+        "ignored": "Diabaikan"
+      },
+      "parent": "Dalam {group}",
+      "candidateCount": "{count, plural, one {# calon} other {# calon}}",
+      "ignoreOnly": "EximFlow belum dapat menyenaraikan item stok Tally anda, jadi yang ini hanya boleh diabaikan.",
+      "link": "Pautkan",
+      "ignore": "Abaikan",
+      "cancel": "Batal",
+      "linkTitle": "Pautkan “{name}”",
+      "candidates": "Padanan mungkin",
+      "searchParty": "Atau cari pelanggan atau pembekal lain",
+      "searchProduct": "Atau cari produk lain",
+      "missingHelp": "Nama ini tiada lagi dalam Tally. Pilih nama yang digunakan di sana sekarang.",
+      "refreshFirst": "Muat semula nama daripada Tally dahulu",
+      "tallyName": "Nama dalam Tally",
+      "linkedTo": "Dipautkan kepada {name}",
+      "ignoredToast": "Diabaikan",
+      "errors": {
+        "noPermission": "Anda tidak mempunyai kebenaran untuk memautkan atau mengabaikan nama Tally.",
+        "closed": "Seseorang sudah menyelesaikannya",
+        "alreadyLinked": "Rekod itu sudah dipautkan kepada nama Tally lain",
+        "nameTaken": "Nama Tally itu sudah dipautkan kepada rekod lain",
+        "nameUnknown": "Nama itu tiada dalam nama terkini daripada Tally: muat semula nama dahulu"
+      }
     }
   },
   "title": "Import dan eksport",

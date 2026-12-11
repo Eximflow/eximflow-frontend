@@ -280,7 +280,11 @@
       "stepTitle": "Donnez un nom à la tâche",
       "offset": "Entre −365 et 365 jours",
       "hour": "Une heure de 0 à 23",
-      "noSteps": "Ajoutez au moins une étape"
+      "noSteps": "Ajoutez au moins une étape",
+      "stale": "Quelqu’un a modifié cette procédure type. Rechargez pour voir ses modifications.",
+      "reload": "Recharger",
+      "assigneeNotMember": "Cette personne n’est pas membre de cet espace de travail",
+      "gone": "Cette procédure type a été archivée ou supprimée par quelqu’un d’autre."
     }
   },
   "apply": {
@@ -304,6 +308,13 @@
     "pastNote": "Certaines échéances sont déjà passées ; elles s’afficheront en retard.",
     "submit": "{count, plural, =0 {Créer les tâches} one {Créer # tâche} other {Créer # tâches}}",
     "done": "{count, plural, =0 {Aucune nouvelle tâche ajoutée} one {# tâche ajoutée} other {# tâches ajoutées}}",
-    "readOnly": "Votre rôle ne permet pas d’ajouter des tâches aux expéditions."
+    "readOnly": "Votre rôle ne permet pas d’ajouter des tâches aux expéditions.",
+    "skippedTitle": "Étapes ignorées",
+    "skipped": {
+      "anchor_unknown": "{step} attend sa date ({anchor} n’est pas encore connue)",
+      "already_applied": "{step} : déjà appliquée à cette expédition"
+    },
+    "archived": "Cette procédure type est archivée, elle ne peut pas être appliquée.",
+    "close": "Terminé"
   }
 }

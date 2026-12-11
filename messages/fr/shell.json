@@ -32,6 +32,7 @@
       "settings": "Paramètres"
     },
     "operations": "Opérations",
+    "ownerDashboard": "Tableau de bord du dirigeant",
     "tasks": "Mes tâches",
     "inbox": "Boîte de réception",
     "cases": "Dossiers",
@@ -44,6 +45,7 @@
     "salesOrders": "Commandes clients",
     "returns": "Retours",
     "purchaseOrders": "Bons de commande",
+    "openDemand": "Besoins ouverts",
     "goodsReceipts": "Réceptions de marchandises",
     "jobWork": "Sous-traitance",
     "rfqs": "Demandes de prix fournisseurs",

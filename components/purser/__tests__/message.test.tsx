@@ -1,4 +1,4 @@
-import "@/components/ui/__tests__/helpers";
+import { Providers } from "@/components/ui/__tests__/helpers";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { toMessageView, type PurserMessageRead } from "@/lib/api/purser";
@@ -71,7 +71,7 @@ describe("AnswerMessage", () => {
 describe("Composer", () => {
   it("Enter asks, Shift+Enter keeps writing, empty questions are refused", () => {
     const onAsk = vi.fn(() => true);
-    render(<Composer onAsk={onAsk} />);
+    render(<Composer onAsk={onAsk} />, { wrapper: Providers });
     const box = screen.getByRole("textbox", { name: "Your question for Purser" });
     fireEvent.keyDown(box, { key: "Enter" });
     expect(onAsk).not.toHaveBeenCalled();
@@ -85,7 +85,7 @@ describe("Composer", () => {
 
   it("shows Stop while an answer streams", () => {
     const onStop = vi.fn();
-    render(<Composer onAsk={() => true} streaming onStop={onStop} />);
+    render(<Composer onAsk={() => true} streaming onStop={onStop} />, { wrapper: Providers });
     fireEvent.click(screen.getByRole("button", { name: "Stop" }));
     expect(onStop).toHaveBeenCalled();
   });

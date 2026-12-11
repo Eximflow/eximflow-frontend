@@ -306,7 +306,6 @@
       "declarations": "Declarations"
     },
     "showArchived": "Show archived",
-    "readOnly": "Only an owner or an admin can add or change policies.",
     "emptyTitle": "No policies yet",
     "added": "Policy {no} added",
     "saved": "Policy {no} saved",
@@ -435,7 +434,32 @@
       "emptyTitle": "No declarations",
       "empty": "Declare shipments under your open cover before they leave.",
       "emptyFiltered": "No declarations match these filters."
-    }
+    },
+    "readOnlyFinance": "Only people with finance access can add or change policies and declarations.",
+    "estimate": "Estimate",
+    "estimateNote": "This is an estimate. EximFlow's figures replace it when you save.",
+    "restorePolicy": "Restore policy",
+    "restoredToast": "Policy {no} restored",
+    "reload": "Reload",
+    "staleNote": "Someone else changed this declaration. Reload to see their version.",
+    "errors": {
+      "policy_terms_mismatch": "The cover terms don't match the policy kind: marine policies need marine terms and credit policies need credit terms.",
+      "policy_currency_mismatch": "Use the policy currency.",
+      "policy_no_taken": "Another policy already uses this policy number.",
+      "policy_in_use": "Open declarations or claims still use this policy, so it can't be archived.",
+      "declaration_exists": "This shipment is already declared under this policy.",
+      "policy_not_marine": "Declarations are made under an open marine cover.",
+      "policy_not_valid_on_date": "The departure date is outside the policy period.",
+      "freight_required": "Enter the freight: the Incoterm doesn't include it.",
+      "declaration_currency_mismatch": "Declare in the policy currency.",
+      "certificate_no_required": "Enter the certificate number the insurer issued.",
+      "declaration_transition_invalid": "The declaration can't move to that state from here."
+    },
+    "overLimit": {
+      "per_shipment": "Over the shipment limit",
+      "annual": "Over the annual limit"
+    },
+    "stalePolicyNote": "Someone else changed this policy. Reload to see their version."
   },
   "claims": {
     "title": "Claims",

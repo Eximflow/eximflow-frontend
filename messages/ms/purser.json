@@ -49,7 +49,19 @@
     "counter": "{count} / 4,000",
     "hint": "Enter untuk bertanya · Shift+Enter untuk baris baharu",
     "label": "Soalan anda untuk Purser",
-    "offline": "Anda luar talian. Tanya semula apabila anda kembali dalam talian."
+    "offline": "Anda luar talian. Tanya semula apabila anda kembali dalam talian.",
+    "voice": {
+      "start": "Sebut soalan anda",
+      "listening": "Sedang mendengar",
+      "stopped": "Dihentikan",
+      "blocked": "Akses mikrofon disekat. Benarkannya dalam pelayar anda untuk menyebut soalan anda.",
+      "failed": "Tidak dapat mendengar dengan jelas. Cuba lagi atau taip soalan anda."
+    },
+    "language": {
+      "label": "Jawab dalam",
+      "automatic": "Automatik",
+      "unsupported": "Purser belum boleh menjawab dalam bahasa itu."
+    }
   },
   "answer": {
     "thinking": "Sedang diusahakan…",

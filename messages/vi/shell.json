@@ -32,6 +32,7 @@
    "settings": "Cài đặt"
   },
   "operations": "Vận hành",
+  "ownerDashboard": "Bảng điều khiển chủ doanh nghiệp",
   "tasks": "Công việc của tôi",
   "inbox": "Hộp thư đến",
   "cases": "Vụ việc",
@@ -44,6 +45,7 @@
   "salesOrders": "Đơn bán hàng",
   "returns": "Hàng trả lại",
   "purchaseOrders": "Đơn mua hàng",
+  "openDemand": "Nhu cầu còn mở",
   "goodsReceipts": "Phiếu nhập kho",
   "jobWork": "Gia công",
   "rfqs": "Yêu cầu báo giá nhà cung cấp",

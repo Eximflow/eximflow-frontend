@@ -306,7 +306,6 @@
       "declarations": "Khai báo"
     },
     "showArchived": "Hiện đã lưu trữ",
-    "readOnly": "Chỉ chủ sở hữu hoặc quản trị viên mới thêm hoặc thay đổi được hợp đồng.",
     "emptyTitle": "Chưa có hợp đồng nào",
     "added": "Đã thêm hợp đồng {no}",
     "saved": "Đã lưu hợp đồng {no}",
@@ -435,7 +434,32 @@
       "emptyTitle": "Chưa có khai báo nào",
       "empty": "Khai báo lô hàng theo hợp đồng mở của bạn trước khi hàng rời đi.",
       "emptyFiltered": "Không có khai báo nào khớp với các bộ lọc này."
-    }
+    },
+    "readOnlyFinance": "Chỉ người có quyền truy cập tài chính mới thêm hoặc thay đổi được hợp đồng và khai báo.",
+    "estimate": "Ước tính",
+    "estimateNote": "Đây là số ước tính. Số liệu của EximFlow sẽ thay thế khi bạn lưu.",
+    "restorePolicy": "Khôi phục hợp đồng",
+    "restoredToast": "Đã khôi phục hợp đồng {no}",
+    "reload": "Tải lại",
+    "staleNote": "Có người khác đã thay đổi khai báo này. Hãy tải lại để xem phiên bản của họ.",
+    "errors": {
+      "policy_terms_mismatch": "Điều khoản bảo hiểm không khớp với loại hợp đồng: hợp đồng hàng hải cần điều khoản hàng hải, hợp đồng tín dụng cần điều khoản tín dụng.",
+      "policy_currency_mismatch": "Dùng tiền tệ của hợp đồng.",
+      "policy_no_taken": "Một hợp đồng khác đã dùng số hợp đồng này.",
+      "policy_in_use": "Vẫn còn khai báo hoặc yêu cầu bồi thường đang mở dùng hợp đồng này, nên không thể lưu trữ.",
+      "declaration_exists": "Lô hàng này đã được khai báo theo hợp đồng này.",
+      "policy_not_marine": "Khai báo được thực hiện theo bảo hiểm hàng hải mở.",
+      "policy_not_valid_on_date": "Ngày khởi hành nằm ngoài thời hạn hợp đồng.",
+      "freight_required": "Nhập cước vận chuyển: Incoterm không bao gồm khoản này.",
+      "declaration_currency_mismatch": "Khai báo bằng tiền tệ của hợp đồng.",
+      "certificate_no_required": "Nhập số chứng nhận do công ty bảo hiểm cấp.",
+      "declaration_transition_invalid": "Khai báo không thể chuyển sang trạng thái đó từ đây."
+    },
+    "overLimit": {
+      "per_shipment": "Vượt hạn mức mỗi lô hàng",
+      "annual": "Vượt hạn mức năm"
+    },
+    "stalePolicyNote": "Có người khác đã thay đổi hợp đồng này. Hãy tải lại để xem phiên bản của họ."
   },
   "claims": {
     "title": "Yêu cầu bồi thường",

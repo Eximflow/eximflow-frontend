@@ -1513,7 +1513,26 @@
       "agreement_on_non_preferential": "O acordo vale somente para certificados preferenciais. Limpe-o ou troque o tipo.",
       "origin_country_required": "Cada linha precisa do seu país de origem.",
       "issued_before_applied": "A data de emissão não pode ser anterior à data do pedido.",
-      "exporting_country_required": "O embarque não tem país exportador. Defina-o primeiro no embarque."
+      "exporting_country_required": "O embarque não tem país exportador. Defina-o primeiro no embarque.",
+      "origin_criterion_unknown": "Esse critério não está neste formulário. Escolha um da lista.",
+      "origin_criterion_required": "Cada linha de uma declaração de origem precisa do seu critério de origem.",
+      "rex_number_required": "Adicione o número REX da empresa antes de fazer uma declaração de origem."
+    },
+    "preferential": {
+      "statementGroup": "Declaração de origem (REX)",
+      "printsOnInvoice": "Impresso na fatura comercial",
+      "draftInvoice": "Preparar fatura comercial",
+      "draftCertificate": "Preparar certificado",
+      "leaveForWorksheet": "Deixar para a planilha de origem",
+      "chooseCriterion": "Escolha um critério",
+      "worksheetLink": "Planilha de origem",
+      "criterionAllowed": "Use um destes: {allowed}",
+      "criterionRequired": "Escolha o critério de origem desta linha.",
+      "addRex": "Adicionar o número REX",
+      "changed": "Outra pessoa alterou este certificado. Recarregue para ver a versão mais recente.",
+      "reload": "Recarregar certificado",
+      "hsHeading": "Posição do SH",
+      "criterionLine": "Critério (linha {no})"
     }
   },
   "signatures": {

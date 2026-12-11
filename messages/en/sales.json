@@ -1273,5 +1273,21 @@
     "conflict": "Someone changed this order while you were editing. Reload it and try again.",
     "reload": "Reload order",
     "editLabel": "Sales representative of {ref}"
+  },
+  "procurement": {
+    "coverage": "Procurement coverage {pct}%",
+    "coverageLabel": "Procurement coverage",
+    "none": "No components to buy for this order",
+    "openDemand": "Open demand",
+    "component": "Component",
+    "required": "Required",
+    "covered": "Covered",
+    "open": "Open",
+    "needBy": "Need by",
+    "noShipDate": "No ship date",
+    "line": "Order line {n}",
+    "rows": "Component rows",
+    "markReviewed": "Mark reviewed",
+    "componentFor": "Component for {sku}"
   }
 }

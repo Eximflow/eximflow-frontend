@@ -1273,5 +1273,21 @@
     "conflict": "Siz düzenlerken birisi bu siparişi değiştirdi. Yeniden yükleyip tekrar deneyin.",
     "reload": "Siparişi yeniden yükle",
     "editLabel": "{ref} satış temsilcisi"
+  },
+  "procurement": {
+    "coverage": "Tedarik karşılama oranı %{pct}",
+    "coverageLabel": "Tedarik karşılama oranı",
+    "none": "Bu sipariş için satın alınacak bileşen yok",
+    "openDemand": "Açık talep",
+    "component": "Bileşen",
+    "required": "Gereken",
+    "covered": "Karşılanan",
+    "open": "Açık",
+    "needBy": "İstenen tarih",
+    "noShipDate": "Sevk tarihi yok",
+    "line": "Sipariş satırı {n}",
+    "rows": "Bileşen satırları",
+    "markReviewed": "İncelendi olarak işaretle",
+    "componentFor": "{sku} için bileşen"
   }
 }

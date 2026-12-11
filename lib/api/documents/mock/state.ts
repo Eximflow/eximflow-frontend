@@ -1751,7 +1751,7 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
   require("settings:manage", "change templates");
   return once(idempotencyKey, () => {
     if (!body.name?.trim()) throw mockError(422, "Give the template a name.", { field: "name" });
-    checkSource(body.document_type_code, body.source, body.letterhead_lines ?? []);
+    checkSource(body.document_type_code, body.source ?? "", body.letterhead_lines ?? []);
     const t: DocumentTemplate = {
       id: newId("template"),
       document_type_code: body.document_type_code,
@@ -1763,7 +1763,8 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
       is_active: body.is_active ?? true,
       letterhead_lines: body.letterhead_lines ?? [],
       logo_document_id: body.logo_document_id ?? null,
-      source: body.source,
+      source: body.source ?? "",
+      source_generated: false,
       version: 1,
       created_at: now(),
       updated_at: now(),
@@ -1812,11 +1813,11 @@ export function restoreTemplate(id: string): DocumentTemplate {
 }
 
 export function previewTemplate(body: TemplatePreviewRequest): string {
-  checkSource(body.document_type_code, body.source, body.letterhead_lines ?? []);
+  checkSource(body.document_type_code, body.source ?? "", body.letterhead_lines ?? []);
   const ctx = sampleContext(body.document_type_code, SHIPMENTS[0]);
   (ctx.master as Record<string, Json>).letterhead_lines = body.letterhead_lines ?? [];
   try {
-    return documentHtml(body.source, ctx, { draft: true });
+    return documentHtml(body.source ?? "", ctx, { draft: true });
   } catch (e) {
     // Valid Jinja the mock's small renderer cannot run (extends, macros, filters…): the real preview renders it, so
     // the mock shows a placeholder instead of an error the backend would not give.

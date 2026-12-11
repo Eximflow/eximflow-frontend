@@ -32,6 +32,7 @@
       "settings": "Tetapan"
     },
     "operations": "Operasi",
+    "ownerDashboard": "Papan pemuka pemilik",
     "tasks": "Tugasan saya",
     "inbox": "Peti masuk",
     "cases": "Kes",
@@ -44,6 +45,7 @@
     "salesOrders": "Pesanan jualan",
     "returns": "Pulangan",
     "purchaseOrders": "Pesanan belian",
+    "openDemand": "Permintaan terbuka",
     "goodsReceipts": "Penerimaan barang",
     "jobWork": "Kerja upah",
     "rfqs": "RFQ pembekal",
