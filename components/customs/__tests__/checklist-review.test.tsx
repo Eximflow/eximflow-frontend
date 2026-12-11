@@ -246,7 +246,7 @@ describe("checklist review (#228)", () => {
     show(comparison([f]));
     await user.click(await screen.findByRole("button", { name: "Decide Item 1: Quantity" }));
     await user.click(await screen.findByRole("button", { name: "Ask the broker to correct" }));
-    await user.type(within(screen.getByRole("dialog", { name: "Ask the broker to correct" })).getByRole("textbox"), "1,000 KGS per packing list");
+    await user.type(within(screen.getByRole("group", { name: "Ask the broker to correct" })).getByRole("textbox"), "1,000 KGS per packing list");
     routes.push((c) => {
       if (c.path.endsWith("/findings/f1/decision")) {
         current = comparison([{ ...f, decision: "ask_broker", decision_note: "1,000 KGS per packing list", version: 4 }], { suggested_corrections: [{ field: "Item 1: Quantity", found: "C1", expected: "O1", note: "1,000 KGS per packing list" }] });

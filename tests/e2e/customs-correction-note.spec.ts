@@ -19,7 +19,7 @@ async function returnTheChecklist(page: Page) {
   // the comparison is the backend's: the blocking FOB difference is asked of the broker, then the checklist goes back
   await dlg.getByRole("button", { name: "Decide Invoice value" }).click();
   await dlg.getByRole("button", { name: "Ask the broker to correct" }).click();
-  await page.getByRole("dialog", { name: "Ask the broker to correct" }).getByRole("button", { name: "Save decision" }).click();
+  await dlg.getByRole("group", { name: "Ask the broker to correct" }).getByRole("button", { name: "Save decision" }).click();
   await dlg.getByRole("button", { name: "Return with 1 correction" }).click();
   await expect(dlg).toBeHidden();
   await page.getByRole("tab", { name: /Checklist/ }).click();

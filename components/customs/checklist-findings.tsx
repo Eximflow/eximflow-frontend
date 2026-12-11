@@ -12,7 +12,7 @@ import { Button, EmptyState, Pill, Textarea } from "@/components/ui";
 import { AiLabel } from "@/components/ai";
 import { useCorrectField } from "@/lib/api/documents/hooks";
 import { useDecideFinding, type ChecklistComparison, type ChecklistFinding, type CheckResult, type FindingDecision, type RoundStatus } from "@/lib/api/customs";
-import { PaddedDialog, errorCode } from "./shared";
+import { errorCode } from "./shared";
 
 export type FindingFilter = "needs" | "all" | "changes" | CheckResult;
 
@@ -289,6 +289,19 @@ export function ChecklistFindings({
                       ))}
                     </div>
                   )}
+                  {pick?.finding.id === f.id && (
+                    <div role="group" aria-label={t(`checklist.check.actions.${pick.decision}`)} className="flex flex-col gap-2 rounded-card border border-hairline bg-subtle p-3 md:col-span-4">
+                      <Textarea label={t("checklist.check.decisionNote")} value={note} onChange={setNote} rows={2} maxLength={2000} optional autoFocus />
+                      <div className="flex flex-wrap justify-end gap-2 max-md:flex-col-reverse max-md:[&>*]:h-11">
+                        <Button variant="ghost" onClick={() => setPick(null)} disabled={decide.isPending}>
+                          {t("form.cancel")}
+                        </Button>
+                        <Button variant="primary" onClick={() => void submitDecision()} loading={decide.isPending}>
+                          {t("checklist.check.saveDecision")}
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                   {rowError?.id === f.id && (
                     <p role="alert" className="m-0 text-[12.5px] text-block-ink md:col-span-4">
                       {rowError.text}
@@ -300,25 +313,6 @@ export function ChecklistFindings({
           </ul>
         </div>
       )}
-      <PaddedDialog
-        open={!!pick}
-        onClose={() => setPick(null)}
-        title={pick ? t(`checklist.check.actions.${pick.decision}`) : ""}
-        description={pick?.finding.label}
-        dismissible={!decide.isPending}
-        footer={
-          <>
-            <Button variant="ghost" onClick={() => setPick(null)} disabled={decide.isPending}>
-              {t("form.cancel")}
-            </Button>
-            <Button variant="primary" onClick={() => void submitDecision()} loading={decide.isPending}>
-              {t("checklist.check.saveDecision")}
-            </Button>
-          </>
-        }
-      >
-        <Textarea label={t("checklist.check.decisionNote")} value={note} onChange={setNote} rows={3} maxLength={2000} optional />
-      </PaddedDialog>
     </div>
   );
 }
