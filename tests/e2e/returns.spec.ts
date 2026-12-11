@@ -89,7 +89,7 @@ test.describe("Returns (RET-01, RET-02)", () => {
     await noHorizontalScroll(page);
     await page.getByText("RET-26-0003").first().click();
     await expect(page.getByText("RET-26-0003", { exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Maison Lyonnaise Textiles SAS");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Teintures de Lyon SAS");
     await noHorizontalScroll(page);
   });
 });

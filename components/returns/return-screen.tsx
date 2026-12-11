@@ -237,7 +237,7 @@ function ResolutionPanel({ r, canWrite, guard, agreeReason }: { r: TradeReturn; 
       )}
       {r.status === "open" && agreeReason && <Callout tone="warn">{agreeReason}</Callout>}
       {r.resolution === "replacement" && agreed && r.status !== "closed" && (
-        <Callout tone="info" title={t("returns.panel.replacementTitle")} action={<Link href={REPLACEMENT_HREF} className="text-[13px] font-medium">{t("returns.panel.replacementAction")}</Link>}>
+        <Callout tone="info" title={t("returns.panel.replacementTitle")} action={<Link href={REPLACEMENT_HREF} className="text-[13px] font-medium text-ink underline">{t("returns.panel.replacementAction")}</Link>}>
           {t("returns.panel.replacementBody", { buyer: r.buyer_name ?? "" })}
         </Callout>
       )}
