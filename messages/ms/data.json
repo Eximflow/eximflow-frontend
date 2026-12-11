@@ -1,0 +1,388 @@
+{
+  "tally": {
+    "title": "Tally",
+    "intro": "Invois, nota kredit dan resit dihantar ke Tally melalui jambatan Tally, satu program kecil di komputer yang menjalankan Tally. Rekod akan beratur untuk Tally secara automatik apabila ia muktamad.",
+    "readOnly": "Anda boleh melihat persediaan Tally. Menukar pemetaan memerlukan kebenaran untuk menukar tetapan wang.",
+    "connection": {
+      "not_set_up": "Belum disediakan",
+      "waiting_for_bridge": "Menunggu jambatan",
+      "offline": "Luar talian",
+      "online": "Dalam talian"
+    },
+    "status": {
+      "title": "Sambungan",
+      "connection": "Sambungan",
+      "company": "Syarikat Tally",
+      "notSet": "Belum ditetapkan",
+      "lastSeen": "Dilihat kali terakhir {when}",
+      "lastSuccess": "Kali terakhir dihantar {when}",
+      "neverSent": "Belum ada yang dihantar",
+      "waiting": "Menunggu untuk dihantar",
+      "attention": "Perlu perhatian",
+      "failed": "Gagal",
+      "succeeded": "Dalam Tally",
+      "missingTitle": "Sesetengah rekod belum boleh dihantar"
+    },
+    "bridges": {
+      "title": "Jambatan",
+      "version": "Jambatan {version}",
+      "tallyUnknown": "Versi Tally tidak dilaporkan",
+      "seen": "Dilihat {when}",
+      "companyClosed": "Syarikat ini tidak dibuka dalam Tally di komputer ini. Buka syarikat itu di sana supaya rekod boleh dihantar.",
+      "none": "Belum ada jambatan Tally yang bersambung."
+    },
+    "kinds": {
+      "sales_invoice": "Invois komersial",
+      "credit_note": "Nota kredit",
+      "debit_note": "Nota debit",
+      "receipt": "Resit",
+      "bank_charges": "Caj bank",
+      "forex_gain_loss": "Untung atau rugi pertukaran",
+      "ledger": "Lejar",
+      "party": "Lejar rakan niaga"
+    },
+    "log": {
+      "title": "Log penyegerakan",
+      "meta": "Setiap rekod yang dihantar ke Tally, yang terbaharu dahulu",
+      "filter": "Tunjuk",
+      "kind": "Jenis",
+      "filters": {
+        "all": "Semua",
+        "needs_attention": "Perlu perhatian",
+        "failed": "Gagal",
+        "pending": "Menunggu",
+        "succeeded": "Dalam Tally"
+      },
+      "kinds": {
+        "all": "Semua jenis",
+        "ledger": "Lejar pelanggan",
+        "sales_voucher": "Baucar jualan",
+        "receipt_voucher": "Baucar resit",
+        "credit_note_voucher": "Baucar nota kredit",
+        "debit_note_voucher": "Baucar nota debit",
+        "cancel_voucher": "Pembatalan",
+        "export_masters": "Nama daripada Tally"
+      },
+      "empty": "Belum ada yang dihantar ke Tally",
+      "emptyFiltered": "Tiada yang sepadan dengan penapis ini.",
+      "more": "Muat entri yang lebih lama",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, one {# cubaan} other {# cubaan}}",
+      "retry": "Cuba semula",
+      "retried": "Beratur semula: {ref}",
+      "inTally": "Ia sudah ada dalam Tally",
+      "confirmTitle": "Tandakan {ref} sebagai sudah ada dalam Tally?",
+      "confirmBody": "Lakukan ini hanya jika anda telah menjumpainya dalam Day Book Tally. EximFlow tidak akan menghantarnya semula.",
+      "confirm": "Tandakan sebagai dalam Tally",
+      "confirmed": "Ditandakan sebagai dalam Tally"
+    },
+    "map": {
+      "title": "Pemetaan",
+      "meta": "Nama tepat seperti dalam Tally",
+      "groups": {
+        "company": "Syarikat dan tarikh mula",
+        "sales": "Jualan dan nota",
+        "receipts": "Resit dan bank",
+        "tax": "Cukai dan pembundaran",
+        "customers": "Pelanggan",
+        "rates": "Kadar pertukaran"
+      },
+      "enabled": "Hantar rekod ke Tally",
+      "enabledHelp": "Invois, nota dan resit muktamad akan beratur untuk Tally secara automatik.",
+      "company": "Syarikat Tally",
+      "companyRequired": "Pilih syarikat Tally sebelum menghidupkan penghantaran.",
+      "syncFrom": "Hantar rekod bertarikh dari",
+      "syncFromHelp": "Biarkan kosong untuk menghantar setiap rekod.",
+      "salesLedger": "Lejar jualan",
+      "creditNoteLedger": "Lejar nota kredit",
+      "debitNoteLedger": "Lejar nota debit",
+      "salesVoucher": "Jenis baucar jualan",
+      "creditNoteVoucher": "Jenis baucar nota kredit",
+      "debitNoteVoucher": "Jenis baucar nota debit",
+      "receiptVoucher": "Jenis baucar resit",
+      "bankLedger": "Lejar bank",
+      "bankCharges": "Lejar caj bank",
+      "forex": "Lejar untung atau rugi pertukaran",
+      "roundOff": "Lejar pembundaran",
+      "customerGroup": "Kumpulan pelanggan",
+      "template": "Nama lejar pelanggan",
+      "templateHelp": "Dibina daripada pelanggan: legal_name, display_name, country atau currency, setiap satu dalam kurungan kerinting.",
+      "overrides": "{banks, plural, one {# akaun bank} other {# akaun bank}} dan {parties, plural, one {# pelanggan} other {# pelanggan}} dihantar ke lejar mereka sendiri.",
+      "currency": "Dihantar dalam {currency}",
+      "rateSource": "Kadar pertukaran untuk digunakan",
+      "rateSources": {
+        "any": "Mana-mana kadar yang ada",
+        "reference": "Kadar rujukan",
+        "bank": "Kadar bank",
+        "manual": "Kadar dimasukkan secara manual"
+      },
+      "rateMaxAge": "Kadar tertua untuk digunakan",
+      "days": "hari",
+      "noNames": "Nama belum dibaca daripada Tally. Sehingga itu, taip setiap nama tepat seperti dalam Tally.",
+      "namesRead": "Nama dibaca daripada Tally {when}",
+      "refresh": "Muat semula nama daripada Tally",
+      "refreshed": "Meminta jambatan untuk nama-nama itu",
+      "typed": "Guna “{name}”",
+      "save": "Simpan pemetaan",
+      "saved": "Pemetaan disimpan",
+      "discard": "Buang perubahan",
+      "conflict": "Orang lain telah menukar pemetaan. Muat semula untuk melihatnya, kemudian buat perubahan anda semula.",
+      "reload": "Muat semula"
+    },
+    "keys": {
+      "title": "Kunci jambatan",
+      "meta": "Setiap jambatan Tally log masuk dengan kuncinya sendiri",
+      "new": "Kunci baharu",
+      "createTitle": "Kunci jambatan baharu",
+      "label": "Nama",
+      "labelHelp": "Tempat kunci ini digunakan, contohnya PC Akaun.",
+      "create": "Cipta kunci",
+      "empty": "Belum ada kunci",
+      "more": "Tunjuk lebih banyak kunci",
+      "lastUsed": "Digunakan {when}",
+      "neverUsed": "Belum pernah digunakan",
+      "expires": "Berhenti berfungsi {when}",
+      "states": {
+        "active": "Aktif",
+        "expiring": "Hampir tamat",
+        "expired": "Tamat tempoh",
+        "revoked": "Dibatalkan"
+      },
+      "replace": "Ganti",
+      "replaceTitle": "Ganti {label}?",
+      "replaceBody": "Anda akan mendapat kunci baharu. Kunci lama masih berfungsi selama 24 jam, supaya anda boleh mengemas kini fail kunci di komputer Tally dan memulakan semula jambatan.",
+      "replaceConfirm": "Ganti kunci",
+      "revoke": "Batalkan",
+      "revokeTitle": "Batalkan {label}?",
+      "revokeBody": "Jambatan yang menggunakan kunci ini berhenti menghantar ke Tally serta-merta.",
+      "revokeConfirm": "Batalkan kunci",
+      "revoked": "Kunci dibatalkan",
+      "tokenTitle": "Kunci jambatan baharu anda",
+      "tokenOnce": "Salin sekarang: anda tidak akan melihatnya lagi. Simpan dalam fail kunci di komputer Tally.",
+      "copy": "Salin kunci",
+      "copied": "Disalin",
+      "done": "Selesai"
+    },
+    "setup": {
+      "title": "Sediakan jambatan Tally",
+      "meta": "Sekali bagi setiap komputer Tally",
+      "step1": "Dalam Tally, hidupkan pelayan XML pada port 9000 dan pastikan syarikat yang anda hantar kekal dibuka.",
+      "step2": "Cipta kunci jambatan di bawah Kunci jambatan dan simpan dalam fail di komputer Tally.",
+      "step3": "Masukkan alamat EximFlow dalam tetapan jambatan dan jalankan semakannya. Jambatan akan dipaparkan di sini dalam masa seminit."
+    },
+    "tile": {
+      "attention": "{count, plural, one {# perlu semakan} other {# perlu semakan}}"
+    }
+  },
+  "title": "Import dan eksport",
+  "intro": "Bawa data masuk daripada hamparan yang anda sedia guna, dan keluarkannya bila-bila masa. Setiap senarai juga mempunyai Eksport sendiri.",
+  "importButton": "Import daripada Excel",
+  "show": "Tunjuk",
+  "more": "Tunjuk yang lebih lama",
+  "cancel": "Batal",
+  "imports": {
+    "title": "Import",
+    "meta": "Tiada yang dicipta sehingga anda mengesahkan baris yang ditanda",
+    "rows": "{count, plural, one {# baris} other {# baris}}",
+    "kinds": {
+      "parties": "Rakan niaga",
+      "products": "Produk",
+      "contacts": "Kenalan"
+    },
+    "status": {
+      "mapping_proposed": "Lajur untuk dipadankan",
+      "validated": "Baris disemak",
+      "completed": "Diimport",
+      "failed": "Gagal"
+    },
+    "summaryDone": "{created} diimport, {invalid} perlu dibetulkan, {duplicate} sudah wujud",
+    "summaryOpen": "{valid} sedia, {invalid} perlu dibetulkan, {duplicate} sudah wujud",
+    "continue": "Teruskan",
+    "otherKind": "Rekod lain",
+    "unavailable": "Belum tersedia di sini",
+    "empty": {
+      "title": "Belum ada import",
+      "body": "Bawa masuk rakan niaga dan produk daripada hamparan yang anda sedia guna. Muat turun templat atau muat naik fail anda sendiri."
+    },
+    "importFailedAgain": "{count, plural, one {Import semula baris # yang gagal} other {Import semula # baris yang gagal}}"
+  },
+  "exports": {
+    "title": "Eksport",
+    "meta": "Senarai yang anda eksport; pautan sah selama sehari",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel"
+    },
+    "status": {
+      "queued": "Beratur",
+      "running": "Disediakan",
+      "ready": "Sedia",
+      "failed": "Gagal",
+      "expired": "Tamat tempoh"
+    },
+    "size": "{rows} baris · {size}",
+    "preparing": "Sedang menyediakan fail…",
+    "download": "Muat turun",
+    "linkExpired": "Pautan tamat tempoh; eksport semula",
+    "empty": {
+      "title": "Belum ada eksport",
+      "body": "Gunakan Eksport pada mana-mana senarai (rakan niaga, penghantaran, invois) untuk memuat turunnya. Eksport akan dipaparkan di sini."
+    }
+  },
+  "workspace": {
+    "button": "Eksport semua",
+    "title": "Eksport ruang kerja penuh",
+    "meta": "Setiap rekod, fail dan jejak audit",
+    "requested": "Diminta {when}",
+    "status": {
+      "queued": "Beratur",
+      "scheduled": "Dijadualkan",
+      "running": "Disediakan",
+      "ready": "Sedia",
+      "retaining": "Disimpan untuk rekod",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan",
+      "failed": "Gagal",
+      "expired": "Tamat tempoh"
+    },
+    "download": "Muat turun ({size})",
+    "dialogTitle": "Eksport keseluruhan ruang kerja",
+    "dialogBody": "Satu zip mengandungi semuanya, dihantar kepada anda melalui e-mel apabila siap.",
+    "point1": "Rekod dalam CSV dan JSON, fail dalam format asal, dan log audit penuh.",
+    "point2": "Pautan muat turun dihantar melalui e-mel kepada pemilik dan sah selama 7 hari.",
+    "point3": "Ruang kerja yang besar boleh mengambil masa sehingga satu jam.",
+    "confirm": "Mula eksport penuh",
+    "started": "Eksport telah dimulakan. Kami akan menghantar pautan melalui e-mel apabila siap.",
+    "running": "Satu eksport sedang disediakan. Tunggu sehingga ia selesai.",
+    "listsNote": "Perlukan satu senarai sahaja?",
+    "listsLink": "Gunakan Eksport pada senarai itu."
+  },
+  "accounting": {
+    "intro": "Invois, nota kredit, nota debit, pelanggan dan resit dihantar ke {provider} apabila muktamad. Semua yang dihantar disenaraikan di bawah.",
+    "readOnly": "Anda boleh melihat cara ini disediakan. Menyambung, memetakan dan menghantar semula memerlukan kebenaran untuk mengurus integrasi.",
+    "connect": "Sambungkan {provider}",
+    "disconnect": "Putuskan sambungan",
+    "disconnectTitle": "Putuskan sambungan {provider}?",
+    "disconnectBody": "Penyegerakan dihentikan dan log masuk dilupakan. Log penyegerakan kekal, dan apa yang sudah ada dalam buku anda tidak berubah.",
+    "disconnected": "{provider} diputuskan sambungannya",
+    "state": {
+      "not_connected": "Tidak bersambung",
+      "connected": "Bersambung",
+      "needs_reconnect": "Perlu disambung semula"
+    },
+    "status": {
+      "title": "Sambungan",
+      "lastSuccess": "Kali terakhir dihantar {when}",
+      "neverSent": "Belum ada yang dihantar",
+      "organisation": "Organisasi",
+      "notConnected": "Tidak bersambung",
+      "connectedSince": "Bersambung",
+      "queued": "Beratur",
+      "waiting": "Menunggu pemetaan",
+      "failed": "Gagal",
+      "doneToday": "Dihantar hari ini"
+    },
+    "reconnect": {
+      "title": "Sambung semula {provider} untuk terus menyegerakkan",
+      "body": "{provider} memerlukan anda log masuk semula. Entri menunggu dan dihantar selepas anda menyambung semula.",
+      "action": "Sambung semula {provider}"
+    },
+    "blocked": {
+      "title": "Putuskan sambungan {current} dahulu",
+      "open": "Buka {current}"
+    },
+    "return": {
+      "connected": "{provider} disambungkan",
+      "errorTitle": "{provider} tidak dapat disambungkan",
+      "errors": {
+        "oauth_state_invalid": "Pautan log masuk telah tamat tempoh atau sudah digunakan. Sambung semula.",
+        "oauth_denied": "Akses tidak dibenarkan pada halaman log masuk. Sambung semula dan benarkan akses.",
+        "oauth_exchange_failed": "Halaman log masuk pembekal tidak menerima sambungan itu. Sambung semula.",
+        "oauth_failed": "Sambungan tidak dapat diselesaikan. Cuba sambung semula.",
+        "accounting_already_connected": "Putuskan sambungan buku lain dahulu, kemudian sambungkan yang ini.",
+        "unknown_provider": "Ini bukan perkhidmatan perakaunan yang EximFlow sambungkan.",
+        "other": "Ada yang tidak kena semasa menyambung. Cuba lagi."
+      }
+    },
+    "map": {
+      "title": "Pemetaan",
+      "meta": "Pilih nama setiap akaun, cukai dan item EximFlow dalam {provider}.",
+      "groups": {
+        "accounts": "Akaun",
+        "taxes": "Cukai",
+        "items": "Item",
+        "bank_accounts": "Akaun bank"
+      },
+      "accountKeys": {
+        "export_sales": "Jualan eksport",
+        "domestic_sales": "Jualan domestik",
+        "credit_notes": "Nota kredit",
+        "debit_notes": "Nota debit",
+        "bank_charges": "Caj bank"
+      },
+      "itemKeys": {
+        "sales": "Barangan dijual pada invois"
+      },
+      "taxDefault": "Invois tanpa perlakuan cukai",
+      "bankDefault": "Mana-mana akaun bank lain",
+      "choose": "Pilih dalam {provider}",
+      "noOptions": "Tiada pilihan dalam {provider}",
+      "missingTitle": "Belum dipetakan",
+      "waitingNote": "{count, plural, one {# entri menunggu pemetaan dan mula dihantar apabila anda menyimpan.} other {# entri menunggu pemetaan dan mula dihantar apabila anda menyimpan.}}",
+      "save": "Simpan pemetaan",
+      "saveWaiting": "Simpan dan hantar {count, plural, one {# entri yang menunggu} other {# entri yang menunggu}}",
+      "saved": "Pemetaan disimpan",
+      "conflict": "Seseorang telah menukar pemetaan ini selepas anda memuatkannya. Muat semula untuk melihat versi mereka.",
+      "reload": "Muat semula",
+      "optionsFailed": "Senarai akaun {provider} tidak dapat dimuatkan.",
+      "optionsRetry": "Cuba lagi"
+    },
+    "log": {
+      "title": "Log penyegerakan",
+      "meta": "Semua yang dihantar, atau menunggu untuk dihantar, yang terbaharu dahulu.",
+      "filter": "Tapis mengikut status",
+      "filters": {
+        "all": "Semua",
+        "waiting": "Menunggu",
+        "failed": "Gagal",
+        "pending": "Beratur",
+        "done": "Dihantar"
+      },
+      "empty": "Belum ada yang dihantar.",
+      "emptyFiltered": "Tiada entri dengan status ini.",
+      "more": "Muat lagi",
+      "retry": "Cuba semula",
+      "retried": "Menghantar {ref} semula",
+      "notRetryable": "Entri ini tidak boleh dihantar semula. Ia mungkin sudah dihantar atau dibatalkan.",
+      "attempts": "{count} cubaan",
+      "recordTypes": {
+        "contact": "Pelanggan",
+        "invoice": "Invois",
+        "credit_note": "Nota kredit",
+        "debit_note": "Nota debit",
+        "payment": "Resit"
+      },
+      "actions": {
+        "create": "Cipta",
+        "update": "Kemas kini",
+        "void": "Batalkan"
+      },
+      "statuses": {
+        "pending": "Beratur",
+        "waiting": "Menunggu",
+        "sending": "Sedang dihantar",
+        "done": "Dihantar",
+        "failed": "Gagal",
+        "cancelled": "Dibatalkan"
+      }
+    },
+    "card": {
+      "about": "Pos invois, nota kredit dan resit ke {provider}.",
+      "setUp": "Sediakan {provider}",
+      "open": "Buka",
+      "doneToday": "{count, plural, one {# disegerakkan hari ini} other {# disegerakkan hari ini}}",
+      "waiting": "{count, plural, one {# menunggu pemetaan} other {# menunggu pemetaan}}",
+      "failed": "{count} gagal"
+    }
+  }
+}

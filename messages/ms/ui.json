@@ -1,0 +1,536 @@
+{
+  "field": {
+    "optional": "Pilihan",
+    "hiddenForRole": "Disembunyikan untuk peranan anda",
+    "notStated": "Tidak dinyatakan"
+  },
+  "dialog": {
+    "close": "Tutup",
+    "cancel": "Batal"
+  },
+  "confirm": {
+    "typeToConfirm": "Taip {text} untuk mengesahkan"
+  },
+  "button": {
+    "moreOptions": "Lagi pilihan"
+  },
+  "toast": {
+    "undo": "Buat asal",
+    "dismiss": "Tutup"
+  },
+  "input": {
+    "clear": "Kosongkan",
+    "emailInvalid": "Masukkan e-mel seperti nama@syarikat.com",
+    "tooManyDecimals": "{scale, plural, =0 {Nombor bulat sahaja} one {Gunakan paling banyak # perpuluhan} other {Gunakan paling banyak # perpuluhan}}",
+    "between": "Masukkan nilai dari {min} hingga {max}",
+    "atLeast": "Masukkan {min} atau lebih",
+    "atMost": "Masukkan {max} atau kurang",
+    "increase": "Tambah",
+    "decrease": "Kurangkan"
+  },
+  "ai": {
+    "label": "AI",
+    "confident": "{pct}% yakin",
+    "checkThis": "Semak ini",
+    "page": "m. {page}",
+    "unverified": "Belum disahkan",
+    "openEvidence": "Buka bukti: {source}",
+    "why": "Kenapa?",
+    "whyTitle": "Kenapa nilai ini",
+    "noReasoning": "Tiada penjelasan direkodkan.",
+    "sources": "Sumber",
+    "details": "Butiran",
+    "model": "Model",
+    "prompt": "Arahan",
+    "run": "Larian",
+    "suggested": "Dicadangkan oleh AI",
+    "suggestedValue": "Dicadangkan oleh AI: {value}",
+    "editedSuggestion": "Dicadangkan oleh AI, telah disunting",
+    "accept": "Terima",
+    "reject": "Tolak",
+    "draft": {
+      "button": "Draf dengan AI",
+      "drafting": "Sedang membuat draf…",
+      "nothing": "Tiada yang perlu ditambah: borang sudah sepadan dengan apa yang AI jumpa",
+      "failed": "Borang ini tidak dapat didraf",
+      "applied": "{count, plural, one {# medan diisi oleh AI} other {# medan diisi oleh AI}}",
+      "reviewThenSave": "Semak borang, kemudian simpan seperti biasa.",
+      "reviewTitle": "Draf dengan AI",
+      "reviewDescription": "{count, plural, one {AI mencadangkan # medan.} other {AI mencadangkan # medan.}} Pilih apa yang hendak digunakan; tiada apa disimpan sehingga anda menyimpan borang.",
+      "nothingSaved": "Tiada apa disimpan sehingga anda menyimpan borang",
+      "discard": "Buang draf",
+      "apply": "{count, plural, =0 {Pilih medan untuk digunakan} one {Guna # medan} other {Guna # medan}}",
+      "selectAll": "Pilih semua",
+      "selected": "{n} daripada {total} dipilih",
+      "useField": "Guna {label} yang dicadangkan",
+      "busy": "Penyediaan draf sibuk buat masa ini. Cuba lagi dalam beberapa minit.",
+      "unverifiedNote": "Dibaca daripada imej yang diimbas dan tidak dijumpai dalam teks dokumen. Semak dengan sumber sebelum anda menggunakannya.",
+      "missing": {
+        "unsupported_fact": "Ditinggalkan: ia menyebut angka atau pautan yang tiada dalam sumber",
+        "invalid_value": "Dijumpai, tetapi bukan nilai yang sah",
+        "no_catalogue_match": "Tiada produk yang sepadan dalam katalog anda",
+        "no_list_price": "Tiada harga senarai yang terpakai",
+        "tax_id_invalid": "Dijumpai, tetapi gagal semakan pendaftaran",
+        "supplier_required": "Belum ada pembekal dipilih",
+        "no_cost_price": "Tiada harga kos pada pesanan jualan"
+      },
+      "source": {
+        "description": "Pilih apa yang hendak dijadikan draf. Hanya medan kosong diisi, dan tiada apa disimpan sehingga anda menyimpan borang.",
+        "label": "Buat draf daripada",
+        "enquiry": "Pertanyaan {ref}",
+        "message": "E-mel yang anda balas",
+        "document": "Satu dokumen",
+        "documentPlaceholder": "Cari dokumen",
+        "text": "Teks yang ditampal",
+        "textLabel": "Teks untuk dijadikan draf",
+        "textHint": "Tampal e-mel, tandatangan atau pesanan. Sehingga 20,000 aksara.",
+        "submit": "Buat draf",
+        "cancel": "Batal"
+      }
+    },
+    "autonomy": {
+      "always_ask": "Sentiasa tanya",
+      "ask_if_unsure": "Tanya jika tidak pasti",
+      "act_then_tell": "Bertindak, kemudian beritahu saya",
+      "never": "Tidak pernah automatik",
+      "hint": {
+        "always_ask": "AI menyediakan ini; seseorang meluluskannya setiap kali.",
+        "ask_if_unsure": "AI bertindak apabila yakin dan bertanya apabila tidak yakin.",
+        "act_then_tell": "AI melakukan ini dan memberitahu anda selepas itu. Anda boleh membatalkannya.",
+        "never": "Sentiasa dilakukan oleh seseorang: menghantar wang, menukar maklumat bank, hubungan pertama, pendaftaran kerajaan."
+      }
+    },
+    "activity": {
+      "read": "dibaca",
+      "checked": "disemak",
+      "decided": "diputuskan",
+      "proposed": "dicadangkan",
+      "drafted": "dibuat draf",
+      "acted": "dilakukan"
+    },
+    "outcome": {
+      "pending": "Menunggu anda",
+      "approved": "Diluluskan",
+      "edited": "Disunting",
+      "rejected": "Ditolak",
+      "sent": "Dihantar untuk anda",
+      "undone": "Dibatalkan"
+    },
+    "outcomeBy": "{outcome} oleh {by}",
+    "approval": {
+      "to": "Kepada",
+      "risks": "Bendera risiko",
+      "approve": "Luluskan & hantar",
+      "edit": "Sunting",
+      "reject": "Tolak",
+      "rejectConfirm": "Tolak cadangan",
+      "reasonLabel": "Kenapa tolak ini?",
+      "reasonPlaceholder": "contoh: Hubungan pembeli yang salah, guna pejabat Hamburg",
+      "reasonHint": "AI belajar daripada sebab anda.",
+      "sendingIn": "Dihantar dalam {time}",
+      "sent": "Dihantar untuk anda",
+      "rejected": "Ditolak. AI tidak akan menghantar ini.",
+      "risk": {
+        "first_contact": "Hubungan pertama",
+        "bank_change": "Maklumat bank ditukar",
+        "above_limit": "Melebihi had anda",
+        "new_recipient": "Penerima baharu"
+      }
+    }
+  },
+  "party": {
+    "outside": "Di luar syarikat anda"
+  },
+  "route": {
+    "label": "{pol} ke {pod}, {pct}% daripada pelayaran"
+  },
+  "docs": {
+    "notStarted": "belum dimulakan",
+    "awaited": "menunggu",
+    "verified": "disahkan",
+    "mismatch": "tidak padan"
+  },
+  "error": {
+    "title": "Tidak dapat memuatkan ini",
+    "generic": "Ada yang tidak kena. Cuba lagi sebentar.",
+    "retry": "Cuba lagi"
+  },
+  "combobox": {
+    "choose": "Pilih",
+    "loading": "Sedang dimuatkan…",
+    "noMatches": "Tiada padanan",
+    "nothingToChoose": "Tiada pilihan",
+    "search": "Cari"
+  },
+  "multiselect": {
+    "more": "+{count} lagi",
+    "remove": "Buang {label}"
+  },
+  "countdown": {
+    "dh": "{d} h {h} j",
+    "hm": "{h} j {m} min",
+    "m": "{m} min",
+    "missed": "Terlepas · {ago}",
+    "yourTime": "Waktu anda"
+  },
+  "date": {
+    "anyDate": "Mana-mana tarikh",
+    "invalid": "Masukkan tarikh seperti 2 Dis 2026",
+    "invalidTime": "Masukkan masa seperti 14:30",
+    "last7": "7 hari lepas",
+    "last30": "30 hari lepas",
+    "thisMonth": "Bulan ini",
+    "lastMonth": "Bulan lepas",
+    "next14": "14 hari seterusnya",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan seterusnya",
+    "openCalendar": "Buka kalendar",
+    "outOfRange": "Tarikh ini berada di luar julat yang dibenarkan",
+    "placeholder": "Tarikh",
+    "time": "Masa",
+    "timeZone": "Zon masa",
+    "today": "Hari ini",
+    "yourTime": "= {time} waktu anda, {date}"
+  },
+  "diff": {
+    "caption": "Medan yang berubah",
+    "field": "Medan",
+    "before": "Sebelum",
+    "after": "Selepas"
+  },
+  "files": {
+    "drop": "Lepaskan fail di sini atau",
+    "browse": "semak imbas",
+    "rejected": "{count, plural, one {Tidak dapat menambah {names}} other {Tidak dapat menambah # fail: {names}}}. Semak jenis dan saiz fail.",
+    "maxSize": "Sehingga {max} setiap satu."
+  },
+  "lanes": {
+    "ops": "Operasi",
+    "documents": "Dokumen",
+    "money": "Wang",
+    "regulatory": "Peraturan",
+    "summary": "{name}: {done} daripada {steps} langkah selesai. {status}"
+  },
+  "money": {
+    "baseEquivalent": "≈ {amount} {currency} pada {rate} pada {date}",
+    "currency": "Mata wang",
+    "noNegative": "Masukkan amaun sifar atau lebih",
+    "tooPrecise": "{currency} mempunyai {scale, plural, =0 {tiada perpuluhan} one {# perpuluhan} other {# perpuluhan}}. Buang digit tambahan."
+  },
+  "phone": {
+    "country": "Kod negara",
+    "invalid": "Masukkan nombor penuh dengan kod negara, seperti +49 621 555 0142",
+    "placeholder": "Nombor telefon"
+  },
+  "quantity": {
+    "converted": "Ditukar daripada {from}",
+    "unit": "Unit"
+  },
+  "ref": {
+    "copied": "Disalin {value}",
+    "copy": "Salin",
+    "copyLabel": "Salin {value}",
+    "openLabel": "Buka {value}"
+  },
+  "slider": {
+    "min": "Nilai minimum {label}",
+    "max": "Maksimum {label}"
+  },
+  "phase": {
+    "planning": "Perancangan",
+    "pre_shipment": "Sebelum penghantaran",
+    "in_transit": "Dalam perjalanan",
+    "post_shipment": "Selepas penghantaran",
+    "closed": "Ditutup",
+    "on_hold": "Ditangguhkan"
+  },
+  "unit": {
+    "XBX": "{count, plural, one {kotak} other {kotak}}",
+    "XCT": "{count, plural, one {karton} other {karton}}",
+    "XCS": "{count, plural, one {kes} other {kes}}",
+    "XCR": "{count, plural, one {peti} other {peti}}",
+    "XPK": "{count, plural, one {bungkusan} other {bungkusan}}",
+    "XPX": "{count, plural, one {palet} other {palet}}",
+    "XBG": "{count, plural, one {beg} other {beg}}",
+    "XSA": "{count, plural, one {guni} other {guni}}",
+    "XBA": "{count, plural, one {tong} other {tong}}",
+    "XDR": "{count, plural, one {drum} other {drum}}",
+    "XBE": "{count, plural, one {berkas} other {berkas}}",
+    "XRO": "{count, plural, one {gulungan} other {gulungan}}",
+    "NAR": "{count, plural, one {artikel} other {artikel}}",
+    "PR": "{count, plural, one {pasang} other {pasang}}",
+    "CEN": "{count, plural, one {ratus} other {ratus}}",
+    "MIL": "{count, plural, one {ribu} other {ribu}}",
+    "SET": "{count, plural, one {set} other {set}}"
+  },
+  "kbd": {
+    "then": ", kemudian "
+  },
+  "pickers": {
+    "country": "Negara",
+    "currency": "Mata wang",
+    "common": "Lazim",
+    "allCurrencies": "Semua mata wang",
+    "minorUnits": "{n, plural, =0 {Tiada perpuluhan} one {# perpuluhan} other {# perpuluhan}}",
+    "port": "Pelabuhan, bandar atau UN/LOCODE",
+    "noPorts": "Tiada pelabuhan yang sepadan. Cuba nama bandar atau UN/LOCODE 5 huruf.",
+    "portFn": {
+      "seaport": "Pelabuhan laut",
+      "rail": "Kereta api",
+      "road": "Jalan raya",
+      "airport": "Lapangan terbang",
+      "icd": "Depoh pedalaman"
+    },
+    "incoterm": {
+      "placeholder": "Incoterm",
+      "risk": "Risiko:",
+      "cost": "Kos:",
+      "seaOnly": "Laut dan jalur air pedalaman sahaja. Untuk kontena, FCA atau CPT biasanya lebih sesuai.",
+      "groupSea": "Laut dan jalur air pedalaman",
+      "groupAny": "Sebarang mod pengangkutan",
+      "place": {
+        "place_of_delivery": "Tempat penghantaran yang dinamakan",
+        "place_of_destination": "Tempat destinasi yang dinamakan",
+        "port_of_shipment": "Pelabuhan penghantaran yang dinamakan",
+        "port_of_destination": "Pelabuhan destinasi yang dinamakan"
+      }
+    },
+    "hs": {
+      "placeholder": "Kod HS atau penerangan",
+      "wco": "HS (WCO)",
+      "national": "{country} · {schedule}",
+      "unit": "Unit {unit}",
+      "level": {
+        "section": "Seksyen",
+        "chapter": "Bab",
+        "heading": "Pengepala"
+      }
+    },
+    "unit": "Unit",
+    "unitKind": {
+      "weight": "Berat",
+      "volume": "Isi padu",
+      "length": "Panjang",
+      "area": "Luas",
+      "count": "Bilangan",
+      "packaging": "Pembungkusan"
+    },
+    "package": "Jenis bungkusan",
+    "container": "Jenis kontena",
+    "teu": "{teu} TEU",
+    "containerGroup": {
+      "general": "Tujuan am",
+      "reefer": "Penyejuk",
+      "open_top": "Bahagian atas terbuka",
+      "flat_rack": "Rak rata",
+      "tank": "Tangki",
+      "ventilated": "Berventilasi",
+      "bulk": "Pukal"
+    },
+    "paymentTerm": "Terma pembayaran",
+    "party": "Cari mengikut nama atau nombor cukai",
+    "createParty": "Tambah “{name}” sebagai {role}",
+    "role": {
+      "party": "rakan niaga",
+      "customer": "Pelanggan",
+      "supplier": "Pembekal",
+      "shipping_line": "Syarikat perkapalan",
+      "freight_forwarder": "Pengurus penghantaran",
+      "customs_broker": "Ejen kastam",
+      "certifying_body": "Badan pensijilan",
+      "inspection_agency": "Agensi pemeriksaan",
+      "bank": "Bank",
+      "insurer": "Syarikat insurans",
+      "notify_party": "Pihak untuk dimaklumkan",
+      "consignee": "Penerima barang",
+      "trucker": "Pemandu lori",
+      "other": "Lain-lain",
+      "agent": "Wakil jualan"
+    },
+    "newParty": {
+      "title": "Rakan niaga baharu",
+      "description": "Tambah maklumat asas sekarang; isi nombor cukai dan hubungan kemudian.",
+      "create": "Cipta {name}",
+      "legalName": "Nama sah",
+      "country": "Negara",
+      "role": "Peranan",
+      "nameRequired": "Masukkan nama sah",
+      "countryRequired": "Pilih negara"
+    },
+    "primary": "Utama",
+    "contact": "Hubungan",
+    "contactNeedsParty": "Pilih rakan niaga dahulu",
+    "noContacts": "Belum ada hubungan",
+    "product": "Produk, SKU atau kod HS",
+    "dg": "Barang berbahaya",
+    "user": "Orang",
+    "users": "Tambah orang",
+    "memberRole": {
+      "owner": "Pemilik",
+      "admin": "Pentadbir",
+      "sales": "Jualan",
+      "operations": "Operasi",
+      "purchasing": "Perolehan",
+      "finance": "Kewangan",
+      "viewer": "Pemerhati"
+    },
+    "record": "Rujukan atau nama",
+    "recordHint": "Taip rujukan seperti EXP-0418 atau nama"
+  },
+  "chart": {
+    "category": "Kategori",
+    "value": "Nilai",
+    "total": "Jumlah",
+    "showTable": "Tunjuk jadual",
+    "showChart": "Tunjuk carta"
+  },
+  "map": {
+    "keys": "Kekunci anak panah menggerakkan peta, tambah dan tolak untuk zum, 0 untuk menetapkan semula.",
+    "zoomIn": "Zum masuk",
+    "zoomOut": "Zum keluar",
+    "reset": "Muat mengikut penanda",
+    "port": "{name} ({code})",
+    "vessel": "{name}, {from} ke {to}, {pct}% daripada pelayaran. {label}"
+  },
+  "pdf": {
+    "prevPage": "Halaman sebelumnya",
+    "nextPage": "Halaman seterusnya",
+    "pageOf": "Halaman {page} daripada {total}",
+    "zoomIn": "Zum masuk",
+    "zoomOut": "Zum keluar",
+    "fitWidth": "Muat mengikut lebar",
+    "fit": "Muat",
+    "download": "Muat turun PDF",
+    "failed": "PDF ini tidak dapat dibuka. Muat turunnya untuk melihat, atau cuba lagi.",
+    "pageLabel": "Halaman {page} daripada {total}, {title}"
+  },
+  "paper": {
+    "draft": "Draf",
+    "billTo": "Bil kepada",
+    "date": "Tarikh",
+    "description": "Penerangan",
+    "hs": "Kod HS",
+    "qty": "Kuantiti",
+    "price": "Harga seunit",
+    "amount": "Amaun ({currency})"
+  },
+  "fields": {
+    "title": "Dibaca oleh AI",
+    "needReview": "{count, plural, one {# untuk disemak} other {# untuk disemak}}",
+    "allGood": "Semua medan telah disemak",
+    "mismatch": "Tidak sepadan",
+    "matches": "Sepadan dengan rekod",
+    "save": "Simpan",
+    "edit": "Sunting {label}",
+    "expected": "Rekod menyatakan {value}"
+  },
+  "upload": {
+    "hint": "PDF, imej, fail Pejabat atau e-mel, sehingga {max} setiap satu",
+    "listLabel": "Muat naik",
+    "progress": "Sedang memuat naik {name}",
+    "failed": "Muat naik gagal. Semak sambungan anda dan cuba semula.",
+    "cancelled": "Muat naik dibatalkan",
+    "type": "Jenis",
+    "typeFor": "Jenis dokumen untuk {name}",
+    "cancel": "Batalkan muat naik {name}",
+    "retry": "Cuba semula {name}",
+    "remove": "Buang {name}",
+    "done": "Dimuat naik",
+    "kind": {
+      "commercial_invoice": "Invois komersial",
+      "packing_list": "Senarai pembungkusan",
+      "bill_of_lading": "Bil muatan (B/L)",
+      "certificate_of_origin": "Sijil Asal",
+      "purchase_order": "Pesanan belian",
+      "letter_of_credit": "Surat kredit (L/C)",
+      "insurance": "Sijil insurans",
+      "shipping_bill": "Borang kastam K2",
+      "other": "Dokumen lain"
+    }
+  },
+  "catalogue": {
+    "title": "Katalog komponen",
+    "subtitle": "Setiap primitif dengan keadaannya · tukar tema, ketumpatan, arah dan AI",
+    "theme": "Tema",
+    "light": "Cerah",
+    "dark": "Gelap",
+    "system": "Sistem",
+    "density": "Ketumpatan",
+    "comfortable": "Selesa",
+    "compact": "Padat",
+    "direction": "Arah",
+    "ai": "AI hidup",
+    "jump": "Pergi ke kumpulan",
+    "groupsNav": "Kumpulan",
+    "groups": {
+      "actions": "Tindakan",
+      "inputs": "Input",
+      "pickers": "Pemilih domain",
+      "display": "Paparan",
+      "overlays": "Lapisan",
+      "charts": "Carta",
+      "map": "Peta",
+      "documents": "Dokumen",
+      "ai": "AI"
+    },
+    "desc": {
+      "actions": "Label bermula dengan kata kerja yang menamakan hasil. Satu utama bagi setiap paparan; varian AI hanya untuk kerja AI.",
+      "inputs": "Nilai yang tepat: wang dan kuantiti ialah rentetan perpuluhan, tarikh jelas tentang zon masanya.",
+      "pickers": "Data rujukan daripada API (set data tiruan dalam demo): negara dan mata wang ISO, pelabuhan UN/LOCODE, Incoterms 2020, HS, unit, kontena ISO 6346.",
+      "display": "Warna hanya membawa makna. Nilai yang tiada dibaca “Tidak dinyatakan”; yang disorokkan dibaca “Disembunyikan untuk peranan anda”.",
+      "overlays": "Esc menutup, fokus kembali ke pencetus, telefon mendapat helaian lebar penuh.",
+      "charts": "Tanda nipis, satu paksi, legenda untuk dua siri atau lebih, dan paparan jadual untuk setiap carta. Dimuatkan secara malas.",
+      "map": "Pelabuhan dan kapal di atas dunia bertitik yang tenang. Dimuatkan secara malas.",
+      "documents": "Baca dokumen dengan kotak bukti, pratonton yang dijana pada kertas putih, dan muat naik dengan kemajuan.",
+      "ai": "Kecerunan hanya menandakan kerja AI. Setiap nilai AI ada bukti dan keyakinan; tiada apa yang disimpan atau dihantar sendiri."
+    },
+    "states": {
+      "variants": "Varian",
+      "sizes": "Saiz",
+      "states": "Keadaan"
+    },
+    "notes": {
+      "iconButton": "berlabel + tooltip",
+      "split": "tindakan utama + alternatif",
+      "buttonLink": "navigasi",
+      "kbd": "⌘ pada Mac, Ctrl di tempat lain",
+      "exact": "rentetan perpuluhan, bukan nombor titik apungan",
+      "money": "unit kecil ISO 4217",
+      "quantity": "penukaran tepat",
+      "dates": "kalendar papan kekunci · zon",
+      "combobox": "taip untuk menapis · cipta baharu",
+      "slider": "jarang",
+      "fileDrop": "lepas, semak imbas atau tampal",
+      "party": "cari mengikut nama atau nombor cukai · cipta sebaris",
+      "port": "kira-kira 300 pelabuhan utama",
+      "incoterm": "petunjuk risiko dan kos",
+      "hs": "WCO + tarif negara",
+      "tracks": "Operasi · Dokumen · Wang · Peraturan",
+      "moneyText": "tepat, kod dimalapkan selepas",
+      "countdown": "> 48 j dakwat · ≤ 48 j amaran · ≤ 6 j sekat",
+      "kv": "Tidak dinyatakan · Disembunyikan untuk peranan anda",
+      "diff": "medan lama → baharu",
+      "dialog": "pengesahan dengan menaip untuk tindakan yang tidak boleh dibatalkan",
+      "menus": "anak panah, taip untuk cari, submenu",
+      "toast": "dengan kiraan detik buat asal",
+      "chartTable": "tuding, kekunci ← →, atau Tunjuk jadual",
+      "map": "seret, +/−, kekunci anak panah",
+      "pdf": "klik medan atau kotak",
+      "paper": "sentiasa putih",
+      "uploader": "namakan fail gagal untuk melihat ralat",
+      "suggestion": "Tab menerima · Esc menolak",
+      "draft": "POST /ai/drafts · tiada apa disimpan",
+      "approval": "fokus pada kad: A · E · R"
+    }
+  },
+  "find": {
+    "search": "Cari",
+    "clear": "Kosongkan carian",
+    "bar": "Cari pada halaman ini",
+    "previous": "Padanan sebelumnya",
+    "next": "Padanan seterusnya",
+    "close": "Tutup carian",
+    "position": "{current} daripada {total}",
+    "none": "Tiada padanan"
+  }
+}

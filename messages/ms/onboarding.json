@@ -1,0 +1,233 @@
+{
+  "title": "Sediakan {name}",
+  "subtitle": "Lebih kurang 15 minit",
+  "finishLater": "Selesaikan kemudian",
+  "stepsLabel": "Langkah persediaan",
+  "stepOf": "Langkah {n} daripada {total}",
+  "percent": "{pct}% siap",
+  "optional": "Pilihan",
+  "required": "Diperlukan untuk dokumen",
+  "lastStep": "Semua sudah sedia",
+  "help": "Apa-apa di sini boleh ditukar kemudian dalam Tetapan.",
+  "loading": "Sedang dimuatkan",
+  "back": "Kembali",
+  "skip": "Langkau buat masa ini",
+  "continue": "Teruskan",
+  "cancel": "Batal",
+  "stepDone": "Selesai",
+  "status": {
+    "done": "Selesai",
+    "skipped": "Dilangkau",
+    "todo": "Belum dibuat"
+  },
+  "finishStep": "Selesaikan ini",
+  "checklistTitle": "Setelah anda masuk",
+  "requiredLeft": "Butiran syarikat dan akaun bank diperlukan sebelum anda boleh mengeluarkan dokumen.",
+  "open": "Buka ruang kerja saya",
+  "steps": {
+    "company": {
+      "short": "Butiran syarikat",
+      "title": "Syarikat anda",
+      "body": "Fakta yang dicetak pada setiap dokumen: nama sah, alamat, nombor pengenalan yang diminta oleh negara anda, serta cara wang dan masa dikira.",
+      "needed": "Simpan butiran syarikat anda dahulu."
+    },
+    "bank": {
+      "short": "Akaun bank",
+      "title": "Tempat pembeli membayar anda",
+      "body": "Akaun yang dicetak pada sebut harga dan invois. Tambah satu bagi setiap mata wang yang anda terima bayaran.",
+      "needed": "Tambah akaun bank dahulu."
+    },
+    "team": {
+      "short": "Pasukan",
+      "title": "Jemput pasukan anda",
+      "body": "Setiap orang diberi peranan yang menentukan apa yang boleh mereka lihat dan luluskan. Anda boleh melakukannya kemudian.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Bawa masuk data",
+      "title": "Bawa rakan niaga dan produk anda",
+      "body": "Muat naik hamparan yang sudah anda simpan. Lajur dipadankan untuk anda; tiada apa-apa dicipta sehingga anda mengesahkan.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "E-mel dan WhatsApp",
+      "title": "Sambungkan tempat penghantaran anda berada",
+      "body": "Sambungkan peti mel dan WhatsApp anda supaya mesej sampai pada perdagangan yang betul. Tiada apa-apa dihantar tanpa kelulusan anda.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Laluan perdagangan",
+      "title": "Apa yang anda hantar, dan ke mana",
+      "body": "Produk dan destinasi utama anda menentukan dokumen yang diperlukan oleh setiap penghantaran dan pek negara mana yang diaktifkan.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Sedia",
+      "title": "Anda sudah sedia",
+      "body": "Inilah yang telah disediakan. Apa-apa yang dilangkau boleh diselesaikan daripada Tetapan.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Pendaftaran"
+    }
+  },
+  "company": {
+    "title": "Butiran syarikat",
+    "legalName": "Nama sah",
+    "legalNameHelp": "Tepat seperti yang didaftarkan; dicetak pada dokumen.",
+    "name": "Nama yang orang kenali anda dengannya",
+    "tradeName": "Nama perdagangan",
+    "howYouTrade": "Cara anda berdagang",
+    "roles": {
+      "exporter": "Pengeksport",
+      "importer": "Pengimport",
+      "trader": "Pedagang"
+    },
+    "address": "Alamat berdaftar",
+    "country": "Negara",
+    "line1": "Alamat jalan",
+    "city": "Bandar",
+    "postalCode": "Poskod",
+    "moneyTime": "Wang dan masa",
+    "baseCurrency": "Mata wang asas",
+    "fyStart": "Tahun kewangan bermula pada",
+    "timezone": "Zon masa",
+    "badZone": "Pilih zon masa daripada senarai.",
+    "save": "Simpan butiran syarikat",
+    "saved": "Butiran syarikat disimpan",
+    "noPermission": "Pemilik dan pentadbir mengisi butiran syarikat. Anda boleh melihatnya, dan meneruskan apabila mereka selesai.",
+    "preview": "Cara ia dicetak",
+    "previewDoc": "Invois proforma",
+    "previewFy": "Tahun kewangan {fy} · amaun dalam {currency}",
+    "registrations": "Pendaftaran",
+    "registrationsMeta": "Apa yang diminta oleh pek {country}. Nombor disemak semasa anda menaip.",
+    "saveRegistrations": "Simpan pendaftaran"
+  },
+  "bank": {
+    "added": "{count, plural, one {# akaun ditambah} other {# akaun ditambah}}",
+    "default": "Lalai",
+    "another": "Tambah mata wang lain",
+    "formTitle": "Akaun bank",
+    "formMeta": "Akaun pertama dalam sesuatu mata wang menjadi lalai secara automatik.",
+    "save": "Tambah akaun bank",
+    "saved": "Akaun bank ditambah",
+    "noPermission": "Kewangan atau pemilik menambah akaun bank. Kongsi langkah ini dengan mereka: mereka boleh membuka Sediakan ruang kerja daripada menu mereka."
+  },
+  "team": {
+    "invite": "Jemput orang",
+    "inviteMeta": "Tampal alamat; pilih peranan untuk mereka.",
+    "already": "{count, plural, one {# orang setakat ini} other {# orang setakat ini}}",
+    "invited": "Dijemput",
+    "noPermission": "Pemilik dan pentadbir menjemput orang."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Rakan niaga",
+      "products": "Produk",
+      "contacts": "Kenalan"
+    },
+    "kindHelp": {
+      "parties": "Pembeli, pembekal, pengurus hantaran dan bank.",
+      "products": "SKU dengan kod HS, unit dan asal.",
+      "contacts": "Individu di kalangan rakan niaga anda, dengan e-mel dan telefon."
+    },
+    "start": "Mula import",
+    "planned": "Akan datang: {list}.",
+    "help": "Perlukan bantuan? Pasukan kami boleh mengimport data anda untuk anda.",
+    "done": "Diimport setakat ini",
+    "plannedKinds": {
+      "price_lists": "senarai harga",
+      "open_orders": "pesanan terbuka",
+      "open_shipments": "penghantaran terbuka",
+      "open_invoices": "invois terbuka",
+      "open_realisation_entries": "entri realisasi terbuka",
+      "open_lcs": "surat kredit terbuka"
+    }
+  },
+  "connect": {
+    "note": "Setiap orang boleh menyambungkan peti mel sendiri kemudian daripada Tetapan. Menggunakan Tally?",
+    "tally": "Sediakan jambatan Tally",
+    "noPermission": "Pemilik dan pentadbir menyambungkan perkhidmatan."
+  },
+  "lanes": {
+    "suggested": "Dicadangkan oleh AI",
+    "suggestedBody": "Daripada penghantaran yang anda import. Tukar apa-apa yang salah.",
+    "product": "Produk",
+    "hs": "Bab HS",
+    "destination": "Destinasi",
+    "incoterm": "Incoterm",
+    "mode": "Pengangkutan",
+    "remove": "Buang laluan {n}",
+    "add": "Tambah laluan",
+    "save": "Simpan laluan",
+    "saveWithPacks": "{count, plural, one {Simpan laluan dan aktifkan # pek negara} other {Simpan laluan dan aktifkan # pek negara}}",
+    "saved": "{count, plural, =0 {Laluan disimpan} one {Laluan disimpan; # pek negara aktif} other {Laluan disimpan; # pek negara aktif}}",
+    "packs": "Pek negara yang diperlukan oleh laluan ini:",
+    "categories": {
+      "chemicals": "Bahan kimia",
+      "pharma": "Farmaseutikal",
+      "textiles": "Tekstil",
+      "agri": "Pertanian",
+      "food": "Makanan",
+      "engineering": "Kejuruteraan",
+      "ceramics": "Seramik",
+      "electronics": "Elektronik",
+      "other": "Lain-lain"
+    },
+    "modes": {
+      "sea": "Laut",
+      "air": "Udara",
+      "road": "Jalan raya",
+      "rail": "Kereta api"
+    },
+    "stages": {
+      "planning": "Perancangan",
+      "booking": "Tempahan",
+      "docs": "Dokumen",
+      "customs": "Kastam",
+      "at_sea": "Di laut",
+      "arrived": "Tiba",
+      "payment": "Pembayaran"
+    },
+    "errors": {
+      "hs": "2 hingga 8 digit.",
+      "destination": "Pilih ke mana ia pergi."
+    },
+    "previewTitle": "Dokumen yang diperlukan oleh laluan ini",
+    "previewMeta": "{from} ke {to}",
+    "previewEmpty": "Pilih destinasi",
+    "pickDestination": "Pilih destinasi untuk melihat dokumen.",
+    "previewFoot": "{count, plural, one {# dokumen} other {# dokumen}} daripada {packs}",
+    "apply": "Aktifkan peraturan untuk laluan ini",
+    "applyWithPacks": "{count, plural, one {Pasang peraturan dan aktifkan # pek negara} other {Pasang peraturan dan aktifkan # pek negara}}",
+    "applied": "{count, plural, =0 {Peraturan dipasang} one {Peraturan dipasang; # pek negara aktif} other {Peraturan dipasang; # pek negara aktif}}",
+    "guide": "Laluan ini hanya panduan: ia menunjukkan dokumen yang diperlukan oleh setiap satu. Ia belum disimpan. Peraturan dan pek negara yang diaktifkannya sudah disimpan."
+  },
+  "checklist": {
+    "title": "Bermula",
+    "progress": "{done} daripada {total} selesai",
+    "dismiss": "Sembunyikan senarai semak",
+    "resume": "Teruskan persediaan",
+    "first_quote": "Hantar sebut harga pertama anda",
+    "first_shipment": "Buka penghantaran pertama anda",
+    "first_document": "Jana dokumen pertama anda",
+    "invite_team": "Jemput pasukan anda",
+    "showAgain": "Tunjuk senarai semak bermula di Laman utama",
+    "restored": "Senarai semak sudah kembali di Laman utama."
+  },
+  "requiredCompany": "Butiran syarikat anda diperlukan sebelum anda boleh mengeluarkan dokumen.",
+  "missing": {
+    "company": {
+      "legal_name": "Tambah nama sah syarikat.",
+      "address": "Tambah alamat berdaftar.",
+      "country": "Pilih negara syarikat.",
+      "currency": "Pilih mata wang asas."
+    },
+    "registrations": "Tambah sekurang-kurangnya satu pendaftaran (nombor cukai, lesen eksport…).",
+    "bank": "Tambah akaun bank tempat pembeli membayar.",
+    "team": "Jemput seorang rakan sekerja.",
+    "data_import": "Import atau tambah rakan niaga dan produk anda.",
+    "channels": "Sambungkan akaun e-mel atau WhatsApp.",
+    "trade_lanes": "Pasang peraturan dokumen untuk laluan perdagangan anda."
+  }
+}
