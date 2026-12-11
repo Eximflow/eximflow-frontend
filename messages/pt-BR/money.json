@@ -1005,5 +1005,45 @@
     "exceedsLine": "Estes rateios somam mais do que o valor da linha.",
     "headerLocked": "Só os dados de uma fatura em rascunho podem ser alterados. Você ainda pode alterar quais embarques recebem cada cobrança.",
     "reload": "Recarregar"
+  },
+  "commissions": {
+    "title": "Comissões a pagar",
+    "noun": "itens de comissão",
+    "summaryTitle": "Comissão por representante de vendas",
+    "accrued": "Apurada",
+    "inSettlement": "Em liquidação",
+    "settled": "Liquidada",
+    "order": "Pedido",
+    "invoice": "Fatura",
+    "representative": "Representante de vendas",
+    "basis": "Valor-base",
+    "commission": "Comissão",
+    "statusLabel": "Situação",
+    "created": "Criada",
+    "status": {
+      "accrued": "Apurada",
+      "in_settlement": "Em liquidação",
+      "settled": "Liquidada",
+      "reversed": "Estornada"
+    },
+    "reversal": {
+      "credit_note": "Estornada por nota de crédito na fatura {invoice}",
+      "credit_note_changed": "Nota de crédito da fatura {invoice} alterada",
+      "invoice_cancelled": "Estornada: a fatura {invoice} foi cancelada",
+      "allocation_reversed": "Estornada: um recebimento da fatura {invoice} foi desfeito",
+      "other": "Estornada"
+    },
+    "settle": "Liquidar",
+    "settleDisabled": {
+      "notOwed": "Só é possível liquidar itens apurados. Desmarque os demais.",
+      "representative": "Selecione itens de um único representante de vendas por vez.",
+      "currency": "Selecione itens de uma única moeda por vez.",
+      "total": "Esses itens somam zero e não há nada a pagar. Selecione mais itens.",
+      "hidden": "Os valores estão ocultos para o seu perfil."
+    },
+    "drafted": "Pagamento em rascunho para {name}: {amount}",
+    "viewPayments": "Ver pagamentos",
+    "emptyTitle": "Ainda não há comissões",
+    "emptyBody": "As comissões aparecem aqui quando uma fatura de um pedido com representante de vendas é paga ou finalizada."
   }
 }
