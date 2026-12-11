@@ -20,7 +20,7 @@ export function entityFixtures(): Entity[] {
 
 type Registration = NonNullable<EntityDetail["registrations"]>[number];
 const reg = (n: number, entity_id: string, type_code: string, type_name: string, number: string, country: string): Registration => ({
-  id: fixtureId(62, n), entity_id, type_code, type_name, number, country, issuer: null, notes: null, scope: null, document_id: null, print_on_documents: true, status: "active", valid_from: null, valid_to: null, archived_at: null, created_at: at, updated_at: at, version: 1,
+  id: fixtureId(62, n), entity_id, type_code, type_name, number, country, issuer: null, notes: null, scope: null, document_id: null, print_on_documents: true, is_primary: false, status: "active", valid_from: null, valid_to: null, archived_at: null, created_at: at, updated_at: at, version: 1,
 });
 
 export const REGISTRATIONS: Record<string, Registration[]> = {

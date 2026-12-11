@@ -6804,6 +6804,49 @@
         "title": "AutonomySuggestionRead",
         "type": "object"
       },
+      "BandOutstanding": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "currency",
+          "amount"
+        ],
+        "title": "BandOutstanding",
+        "type": "object"
+      },
+      "BandTotal": {
+        "properties": {
+          "band": {
+            "$ref": "#/components/schemas/ProceedsBand"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "outstanding": {
+            "items": {
+              "$ref": "#/components/schemas/BandOutstanding"
+            },
+            "title": "Outstanding",
+            "type": "array"
+          }
+        },
+        "required": [
+          "band",
+          "count",
+          "outstanding"
+        ],
+        "title": "BandTotal",
+        "type": "object"
+      },
       "BankAccountKind": {
         "enum": [
           "current",
@@ -14490,6 +14533,69 @@
         "title": "CatchAllAnswers",
         "type": "object"
       },
+      "CautionRuleRead": {
+        "properties": {
+          "accessed_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accessed On"
+          },
+          "after_days_overdue": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After Days Overdue"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "verify": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verify"
+          }
+        },
+        "required": [
+          "label",
+          "after_days_overdue",
+          "sources",
+          "accessed_on",
+          "verified",
+          "verify"
+        ],
+        "title": "CautionRuleRead",
+        "type": "object"
+      },
       "CertificateCreate": {
         "additionalProperties": false,
         "properties": {
@@ -15071,6 +15177,28 @@
           }
         },
         "title": "CertificateUpdate",
+        "type": "object"
+      },
+      "ChainStep": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProceedsStepStatus"
+          },
+          "step": {
+            "title": "Step",
+            "type": "string"
+          }
+        },
+        "required": [
+          "step",
+          "label",
+          "status"
+        ],
+        "title": "ChainStep",
         "type": "object"
       },
       "Channel": {
@@ -36689,6 +36817,15 @@
         "title": "DrivesRead",
         "type": "object"
       },
+      "DueDateBasis": {
+        "enum": [
+          "extension",
+          "realisation_record",
+          "invoice_date"
+        ],
+        "title": "DueDateBasis",
+        "type": "string"
+      },
       "DutySource": {
         "description": "Where a PO's expected duty came from: typed by a person, or an import declaration\n(import-core).",
         "enum": [
@@ -39721,6 +39858,503 @@
           "source"
         ],
         "title": "ExportPolicyRead",
+        "type": "object"
+      },
+      "ExportProceedsDetail": {
+        "properties": {
+          "amounts": {
+            "items": {
+              "$ref": "#/components/schemas/ProceedsAmount"
+            },
+            "title": "Amounts",
+            "type": "array"
+          },
+          "band": {
+            "$ref": "#/components/schemas/ProceedsBand"
+          },
+          "bank_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Code"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "days_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Left"
+          },
+          "declaration_id": {
+            "format": "uuid",
+            "title": "Declaration Id",
+            "type": "string"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "due_date_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DueDateBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "invoices": {
+            "items": {
+              "$ref": "#/components/schemas/ProceedsInvoice"
+            },
+            "title": "Invoices",
+            "type": "array"
+          },
+          "missing_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Missing Step"
+          },
+          "next_action": {
+            "$ref": "#/components/schemas/NextAction"
+          },
+          "next_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Stage"
+          },
+          "open": {
+            "title": "Open",
+            "type": "boolean"
+          },
+          "open_requests": {
+            "items": {
+              "$ref": "#/components/schemas/OpenRequestRef"
+            },
+            "title": "Open Requests",
+            "type": "array"
+          },
+          "port_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Port Code"
+          },
+          "realisations": {
+            "items": {
+              "$ref": "#/components/schemas/ProceedsRealisation"
+            },
+            "title": "Realisations",
+            "type": "array"
+          },
+          "remittance_allocations": {
+            "items": {
+              "$ref": "#/components/schemas/ProceedsRemittanceAllocation"
+            },
+            "title": "Remittance Allocations",
+            "type": "array"
+          },
+          "request_drafts": {
+            "items": {
+              "$ref": "#/components/schemas/RequestDraft"
+            },
+            "title": "Request Drafts",
+            "type": "array"
+          },
+          "requests": {
+            "items": {
+              "$ref": "#/components/schemas/OpenRequestRef"
+            },
+            "title": "Requests",
+            "type": "array"
+          },
+          "shared_shipment": {
+            "title": "Shared Shipment",
+            "type": "boolean"
+          },
+          "shipment_id": {
+            "format": "uuid",
+            "title": "Shipment Id",
+            "type": "string"
+          },
+          "shipping_bill_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shipping Bill Date"
+          },
+          "shipping_bill_number": {
+            "title": "Shipping Bill Number",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/ChainStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "declaration_id",
+          "shipping_bill_number",
+          "shipping_bill_date",
+          "port_code",
+          "shipment_id",
+          "customer_id",
+          "customer_name",
+          "bank_code",
+          "shared_shipment",
+          "open",
+          "amounts",
+          "due_date",
+          "due_date_basis",
+          "days_left",
+          "band",
+          "steps",
+          "missing_step",
+          "next_action",
+          "next_stage",
+          "open_requests",
+          "request_drafts",
+          "invoices",
+          "realisations",
+          "remittance_allocations",
+          "requests"
+        ],
+        "title": "ExportProceedsDetail",
+        "type": "object"
+      },
+      "ExportProceedsPage": {
+        "properties": {
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "caution_rule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CautionRuleRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ExportProceedsRow"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "step_labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Step Labels",
+            "type": "object"
+          },
+          "totals": {
+            "items": {
+              "$ref": "#/components/schemas/BandTotal"
+            },
+            "title": "Totals",
+            "type": "array"
+          },
+          "tracked": {
+            "title": "Tracked",
+            "type": "boolean"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "as_of",
+          "tracked",
+          "truncated",
+          "totals",
+          "caution_rule",
+          "step_labels"
+        ],
+        "title": "ExportProceedsPage",
+        "type": "object"
+      },
+      "ExportProceedsRow": {
+        "properties": {
+          "amounts": {
+            "items": {
+              "$ref": "#/components/schemas/ProceedsAmount"
+            },
+            "title": "Amounts",
+            "type": "array"
+          },
+          "band": {
+            "$ref": "#/components/schemas/ProceedsBand"
+          },
+          "bank_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Code"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "days_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Left"
+          },
+          "declaration_id": {
+            "format": "uuid",
+            "title": "Declaration Id",
+            "type": "string"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "due_date_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DueDateBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "missing_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Missing Step"
+          },
+          "next_action": {
+            "$ref": "#/components/schemas/NextAction"
+          },
+          "next_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Stage"
+          },
+          "open": {
+            "title": "Open",
+            "type": "boolean"
+          },
+          "open_requests": {
+            "items": {
+              "$ref": "#/components/schemas/OpenRequestRef"
+            },
+            "title": "Open Requests",
+            "type": "array"
+          },
+          "port_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Port Code"
+          },
+          "request_drafts": {
+            "items": {
+              "$ref": "#/components/schemas/RequestDraft"
+            },
+            "title": "Request Drafts",
+            "type": "array"
+          },
+          "shared_shipment": {
+            "title": "Shared Shipment",
+            "type": "boolean"
+          },
+          "shipment_id": {
+            "format": "uuid",
+            "title": "Shipment Id",
+            "type": "string"
+          },
+          "shipping_bill_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shipping Bill Date"
+          },
+          "shipping_bill_number": {
+            "title": "Shipping Bill Number",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/ChainStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "declaration_id",
+          "shipping_bill_number",
+          "shipping_bill_date",
+          "port_code",
+          "shipment_id",
+          "customer_id",
+          "customer_name",
+          "bank_code",
+          "shared_shipment",
+          "open",
+          "amounts",
+          "due_date",
+          "due_date_basis",
+          "days_left",
+          "band",
+          "steps",
+          "missing_step",
+          "next_action",
+          "next_stage",
+          "open_requests",
+          "request_drafts"
+        ],
+        "title": "ExportProceedsRow",
         "type": "object"
       },
       "ExportRead": {
@@ -47303,6 +47937,17 @@
         ],
         "title": "Group[SalesOrderRead]",
         "type": "object"
+      },
+      "GstinSource": {
+        "description": "Where a claim's exporter GSTIN came from (#919), in order of preference.",
+        "enum": [
+          "shipping_bill",
+          "invoice_location",
+          "only_registration",
+          "pooled"
+        ],
+        "title": "GstinSource",
+        "type": "string"
       },
       "GuaranteeDirection": {
         "description": "`issued`: our bank issued it for us in favour of someone; `received`: in our favour.",
@@ -71519,6 +72164,18 @@
         "title": "NavCountsRead",
         "type": "object"
       },
+      "NextAction": {
+        "enum": [
+          "add_invoice",
+          "collect_payment",
+          "get_bank_advice",
+          "complete_stage",
+          "request_extension",
+          "none"
+        ],
+        "title": "NextAction",
+        "type": "string"
+      },
       "NextStepItemRead": {
         "properties": {
           "approval_id": {
@@ -72987,6 +73644,46 @@
         ],
         "title": "OpenItemState",
         "type": "string"
+      },
+      "OpenRequestRef": {
+        "properties": {
+          "extended_deadline": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extended Deadline"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RealisationRequestKind"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RealisationRequestStatus"
+          }
+        },
+        "required": [
+          "id",
+          "ref",
+          "kind",
+          "status",
+          "extended_deadline"
+        ],
+        "title": "OpenRequestRef",
+        "type": "object"
       },
       "OperationsSummary": {
         "properties": {
@@ -75652,6 +76349,10 @@
             "title": "Effective From",
             "type": "string"
           },
+          "fob_rvc_uplift_pct": {
+            "title": "Fob Rvc Uplift Pct",
+            "type": "string"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -75661,6 +76362,28 @@
               "type": "string"
             },
             "title": "Parties",
+            "type": "array"
+          },
+          "party_entry_into_force": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Party Entry Into Force",
+            "type": "object"
+          },
+          "price_bases": {
+            "items": {
+              "$ref": "#/components/schemas/PriceBasis"
+            },
+            "title": "Price Bases",
             "type": "array"
           },
           "rvc_method": {
@@ -75678,7 +76401,10 @@
           "effective_from",
           "de_minimis_pct",
           "rvc_method",
-          "status"
+          "status",
+          "price_bases",
+          "fob_rvc_uplift_pct",
+          "party_entry_into_force"
         ],
         "title": "OriginAgreementRead",
         "type": "object"
@@ -76580,6 +77306,17 @@
             "title": "Agreement Code",
             "type": "string"
           },
+          "exporting_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exporting Country"
+          },
           "hs_code": {
             "anyOf": [
               {
@@ -76590,6 +77327,17 @@
               }
             ],
             "title": "Hs Code"
+          },
+          "importing_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importing Country"
           },
           "inputs": {
             "items": {
@@ -76724,6 +77472,17 @@
             ],
             "title": "Decided By"
           },
+          "exporting_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exporting Country"
+          },
           "hs_code": {
             "title": "Hs Code",
             "type": "string"
@@ -76732,6 +77491,17 @@
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "importing_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importing Country"
           },
           "inputs": {
             "items": {
@@ -76835,6 +77605,8 @@
           "result_status",
           "valid_from",
           "valid_to",
+          "exporting_country",
+          "importing_country",
           "locked",
           "confirmed_at",
           "decided_by",
@@ -76852,7 +77624,7 @@
       },
       "OriginWorksheetUpdate": {
         "additionalProperties": false,
-        "description": "PATCH: only the fields sent change (`inputs` replaces the whole list); the result is\nrecomputed. Only `valid_to` can be cleared with null.",
+        "description": "PATCH: only the fields sent change (`inputs` replaces the whole list); the result is\nrecomputed. Only `valid_to`, `exporting_country` and `importing_country` can be cleared with\nnull.",
         "properties": {
           "agreement_code": {
             "anyOf": [
@@ -76867,6 +77639,17 @@
             ],
             "title": "Agreement Code"
           },
+          "exporting_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exporting Country"
+          },
           "hs_code": {
             "anyOf": [
               {
@@ -76877,6 +77660,17 @@
               }
             ],
             "title": "Hs Code"
+          },
+          "importing_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importing Country"
           },
           "inputs": {
             "anyOf": [
@@ -90221,6 +91015,50 @@
         "title": "Problem",
         "type": "object"
       },
+      "ProceedsAmount": {
+        "properties": {
+          "awaiting_proof": {
+            "title": "Awaiting Proof",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "invoiced": {
+            "title": "Invoiced",
+            "type": "string"
+          },
+          "outstanding": {
+            "title": "Outstanding",
+            "type": "string"
+          },
+          "received": {
+            "title": "Received",
+            "type": "string"
+          }
+        },
+        "required": [
+          "currency",
+          "invoiced",
+          "received",
+          "outstanding",
+          "awaiting_proof"
+        ],
+        "title": "ProceedsAmount",
+        "type": "object"
+      },
+      "ProceedsBand": {
+        "enum": [
+          "ok",
+          "due_soon",
+          "overdue",
+          "caution",
+          "no_due_date"
+        ],
+        "title": "ProceedsBand",
+        "type": "string"
+      },
       "ProceedsBlock": {
         "properties": {
           "applies": {
@@ -90255,6 +91093,82 @@
           "items"
         ],
         "title": "ProceedsBlock",
+        "type": "object"
+      },
+      "ProceedsInvoice": {
+        "properties": {
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "due_date_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DueDateBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issue_date": {
+            "format": "date",
+            "title": "Issue Date",
+            "type": "string"
+          },
+          "outstanding_amount": {
+            "title": "Outstanding Amount",
+            "type": "string"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "total_amount": {
+            "title": "Total Amount",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ref",
+          "issue_date",
+          "currency",
+          "total_amount",
+          "outstanding_amount",
+          "status",
+          "due_date",
+          "due_date_basis"
+        ],
+        "title": "ProceedsInvoice",
         "type": "object"
       },
       "ProceedsItem": {
@@ -90363,6 +91277,139 @@
         "title": "ProceedsItem",
         "type": "object"
       },
+      "ProceedsRealisation": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "certificate_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Certificate Id"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "current_stage": {
+            "title": "Current Stage",
+            "type": "string"
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "invoice_id": {
+            "format": "uuid",
+            "title": "Invoice Id",
+            "type": "string"
+          },
+          "payment_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Id"
+          },
+          "realised_on": {
+            "format": "date",
+            "title": "Realised On",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "invoice_id",
+          "payment_id",
+          "currency",
+          "amount",
+          "realised_on",
+          "current_stage",
+          "status",
+          "deadline",
+          "certificate_id"
+        ],
+        "title": "ProceedsRealisation",
+        "type": "object"
+      },
+      "ProceedsRemittanceAllocation": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "invoice_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invoice Id"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "remittance_date": {
+            "format": "date",
+            "title": "Remittance Date",
+            "type": "string"
+          },
+          "remittance_id": {
+            "format": "uuid",
+            "title": "Remittance Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "remittance_id",
+          "reference",
+          "invoice_id",
+          "currency",
+          "amount",
+          "remittance_date"
+        ],
+        "title": "ProceedsRemittanceAllocation",
+        "type": "object"
+      },
       "ProceedsSource": {
         "description": "Why an export's proceeds deadline is at risk.",
         "enum": [
@@ -90370,6 +91417,16 @@
           "realisation"
         ],
         "title": "ProceedsSource",
+        "type": "string"
+      },
+      "ProceedsStepStatus": {
+        "enum": [
+          "done",
+          "partial",
+          "missing",
+          "not_yet"
+        ],
+        "title": "ProceedsStepStatus",
         "type": "string"
       },
       "ProductBoard": {
@@ -97852,7 +98909,7 @@
         "title": "RealisationRead",
         "type": "object"
       },
-      "RealisationRequestCreate": {
+      "RealisationRequestCreate-Input": {
         "additionalProperties": false,
         "properties": {
           "amount": {
@@ -97869,6 +98926,72 @@
                 "decimal_places": 4,
                 "gt": 0,
                 "max_digits": 18
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "invoice_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Invoice Ids",
+            "type": "array"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RealisationRequestKind"
+          },
+          "realisation_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Realisation Ids",
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "requested_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Date"
+          }
+        },
+        "required": [
+          "kind",
+          "invoice_ids",
+          "reason"
+        ],
+        "title": "RealisationRequestCreate",
+        "type": "object"
+      },
+      "RealisationRequestCreate-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "decimal_places": 4,
+                "gt": 0,
+                "max_digits": 18,
+                "type": "string"
               },
               {
                 "type": "null"
@@ -99413,6 +100536,11 @@
             ],
             "title": "Entity Id"
           },
+          "is_primary": {
+            "default": false,
+            "title": "Is Primary",
+            "type": "boolean"
+          },
           "issuer": {
             "anyOf": [
               {
@@ -99580,6 +100708,11 @@
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "is_primary": {
+            "default": false,
+            "title": "Is Primary",
+            "type": "boolean"
           },
           "issuer": {
             "anyOf": [
@@ -99801,6 +100934,17 @@
               }
             ],
             "title": "Document Id"
+          },
+          "is_primary": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Primary"
           },
           "issuer": {
             "anyOf": [
@@ -102972,6 +104116,28 @@
           "policy_id"
         ],
         "title": "ReportWrongRead",
+        "type": "object"
+      },
+      "RequestDraft": {
+        "description": "A ready-to-POST body for `POST /realisation-requests` (the person reviews it first).",
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/RealisationRequestCreate-Output"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RealisationRequestKind"
+          }
+        },
+        "required": [
+          "kind",
+          "currency",
+          "body"
+        ],
+        "title": "RequestDraft",
         "type": "object"
       },
       "RequestInvoiceRead": {
@@ -127619,6 +128785,27 @@
             "title": "Entity Id",
             "type": "string"
           },
+          "gstin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gstin"
+          },
+          "gstin_source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GstinSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "kind_code": {
             "title": "Kind Code",
             "type": "string"
@@ -127654,6 +128841,14 @@
                 "type": "null"
               }
             ]
+          },
+          "uploads": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TaxReturnUploadRead"
+            },
+            "title": "Uploads",
+            "type": "array"
           }
         },
         "required": [
@@ -127723,6 +128918,27 @@
             },
             "title": "Diffs",
             "type": "array"
+          },
+          "gstin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gstin"
+          },
+          "gstin_source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GstinSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "invoice_id": {
             "anyOf": [
@@ -127991,7 +129207,8 @@
           "matched",
           "mismatch",
           "missing_from_return",
-          "not_in_records"
+          "not_in_records",
+          "no_return_uploaded"
         ],
         "title": "TaxReturnMatchStatus",
         "type": "string"
@@ -135036,7 +136253,8 @@
           "report:lc",
           "report:sales",
           "report:margin",
-          "report:freight"
+          "report:freight",
+          "cases"
         ],
         "title": "ViewPage",
         "type": "string"
@@ -166884,6 +168102,268 @@
         ],
         "x-screens": [
           "ECL-02"
+        ]
+      }
+    },
+    "/api/v1/export-proceeds": {
+      "get": {
+        "operationId": "list_export_proceeds",
+        "parameters": [
+          {
+            "description": "Repeatable",
+            "in": "query",
+            "name": "band",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/ProceedsBand"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeatable",
+              "title": "Band"
+            }
+          },
+          {
+            "in": "query",
+            "name": "customer_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Customer Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "bank_code",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Bank Code"
+            }
+          },
+          {
+            "in": "query",
+            "name": "shipment_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Shipment Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportProceedsPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Open shipping bills: realisation chain, due date and risk band",
+        "tags": [
+          "export-proceeds"
+        ],
+        "x-screens": [
+          "RLS-01"
+        ]
+      }
+    },
+    "/api/v1/export-proceeds/{declaration_id}": {
+      "get": {
+        "operationId": "get_export_proceeds",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "declaration_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Declaration Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportProceedsDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "One shipping bill's realisation chain with the records behind each step",
+        "tags": [
+          "export-proceeds"
+        ],
+        "x-screens": [
+          "RLS-01"
         ]
       }
     },
@@ -228099,7 +229579,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RealisationRequestCreate"
+                "$ref": "#/components/schemas/RealisationRequestCreate-Input"
               }
             }
           },
@@ -254859,7 +256339,7 @@
     },
     "/api/v1/tax-returns/checks": {
       "get": {
-        "description": "Each open refund claim of the entity (default: your current entity) and period matched to\nthe current upload's line: matched, mismatch (both values, the likely refund error, the fix)\nor missing from the return; and return lines with tax paid that match no claim. Nothing\nuploaded for the period: no rows.",
+        "description": "Each open refund claim of the entity (default: your current entity) and period matched to\nthe current upload's line: matched, mismatch (both values, the likely refund error, the fix)\nor missing from the return; and return lines with tax paid that match no claim. Nothing\nuploaded for the period: no rows.\n\nAn entity with several tax ids (a GSTIN per state): each claim is checked against the upload\nof its own exporter tax id (`gstin`, `gstin_source` on each row); a claim whose tax id has no\nupload is `no_return_uploaded`; `tax_id` limits the check to one and leaves out pooled claims\n(claims whose GSTIN is unknown).",
         "operationId": "get_tax_return_check",
         "parameters": [
           {
@@ -254898,6 +256378,24 @@
                 }
               ],
               "title": "Entity Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tax_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 32,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tax Id"
             }
           }
         ],
@@ -254969,7 +256467,7 @@
     },
     "/api/v1/tax-returns/uploads": {
       "get": {
-        "description": "Uploads, newest first; only current versions unless `include_superseded`.",
+        "description": "Uploads, newest first; only current versions unless `include_superseded`; `tax_id` limits\nthem to one GSTIN.",
         "operationId": "list_tax_return_uploads",
         "parameters": [
           {
@@ -255021,6 +256519,24 @@
                 }
               ],
               "title": "Entity Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tax_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 32,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tax Id"
             }
           },
           {
