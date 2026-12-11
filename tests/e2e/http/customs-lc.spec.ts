@@ -323,8 +323,7 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
   expect(listed.map((d) => d.id)).toEqual([declarationId]);
 
   // The declaration shows both events.
-  await page.reload();
-  await page.getByRole("tab", { name: /^Events/ }).click();
+  await page.goto(`/customs/${declarationId}?tab=events`);
   await expect(page.getByText(leo.name).first()).toBeVisible();
   await expect(page.getByText(egm.name).first()).toBeVisible();
   await expect(page.getByText(egmRef).first()).toBeVisible();
@@ -506,7 +505,7 @@ test("AC4 · the scrutiny checklist is saved, the documents are presented to the
 
   // The bank finds a discrepancy; it is recorded, then resolved with a note.
   const finding = "Packing list quantity differs from the commercial invoice.";
-  await page.getByRole("tab", { name: /^Discrepancies/ }).click();
+  await page.goto(`/bank-submissions/${bill.id}?tab=discrepancies`);
   await page.getByRole("button", { name: "Record discrepancy", exact: true }).first().click();
   const add = page.getByRole("dialog", { name: "Record discrepancy" });
   await expect(add).toBeVisible();
