@@ -304,7 +304,7 @@ const SAME_RENDERING = new Set(["products.specs.parameterCount"]);
 const LOANWORDS = new Set([
   "advance", "agenda", "apostille", "authorisation", "bank", "batch", "broker", "catch", "charge", "cnpj", "command",
   "control", "data", "debit", "default", "digit", "discharge", "domain", "editor", "email", "enquiry", "enter",
-  "eodc", "excel", "eximflow", "fira", "format", "global", "halal", "hamburg", "hdpe", "iban", "ifsc", "imdg",
+  "eodc", "excel", "eximflow", "fira", "format", "global", "halal", "hamburg", "hdpe", "iban", "ifsc", "igst", "imdg",
   "import", "incoterm", "incoterms", "input", "inquiry", "invoice", "ispm", "item", "jpeg", "label", "limit",
   "margin", "menu", "mesh", "minimum", "multimodal", "online", "option", "parameter", "pcfc", "phone", "portal",
   "premium", "proforma", "purser", "quantity", "quote", "reach", "receipt", "record", "report", "rodtep", "schedule",

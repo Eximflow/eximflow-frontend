@@ -13,3 +13,22 @@ export * from "./logic";
 export { SCHEME_CODES, customsCurrency, declarationTypes as packDeclarationTypes, gstinCheckChar, luhnMod36Valid, packOf, validateAdCode, validateGstin, validateIec, validateLutArn, validationSchema } from "./packs";
 // --- #252 correction note to the broker
 export { draftCorrectionNote, resetCorrectionNotes, useDraftCorrectionNote, type CorrectionNote, type CorrectionNoteIn } from "./correction-note";
+// --- #253 import the filed shipping bill
+export {
+  EXPORT_DECLARATION_DOCUMENT_TYPE,
+  applyDeclarationPrefill,
+  lineSourceOf,
+  mismatchItemNo,
+  proposalChangeCount,
+  proposeDeclaration,
+  rememberUpload,
+  uploadShipmentId,
+  sourceChecked,
+  sourceOf,
+  useProposeDeclaration,
+  type DeclarationPrefill,
+  type DeclarationProposal,
+  type DeclarationProposalIssue,
+  type DeclarationProposalMismatch,
+  type DeclarationProposalSource,
+} from "./declaration-proposal";

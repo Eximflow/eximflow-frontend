@@ -29,12 +29,14 @@ import {
   useCreateDeclaration,
   useDeclarationTypes,
   useUpdateDeclaration,
+  applyDeclarationPrefill,
   validateDeclaration,
   validationSchema,
   warningsOf,
   withFormValues,
   type Declaration,
   type DeclarationForm,
+  type DeclarationPrefill,
   type DeclarationType,
   type FieldValue,
   type TradeDirection,
@@ -56,6 +58,10 @@ export interface DeclarationEditorProps {
   /** Preselect a declaration type (e.g. from the shipment page). */
   typeCode?: string | null;
   onSaved?: (d: Declaration) => void;
+  /** Values to seed the form with (the shipping bill import, #253): over the invoice prefill, or over `declaration`. */
+  prefill?: DeclarationPrefill | null;
+  /** Shows where the prefill came from; `onStale` runs on a 412 instead of the reload callout (the import re-proposes). */
+  proposal?: { action: "create" | "update"; changes: number; onStale?: () => void } | null;
 }
 
 /** The country whose customs the declaration goes to: origin for exports, destination for imports. */
@@ -63,7 +69,7 @@ export function declarationCountry(s: Pick<ShipmentOption, "direction" | "origin
   return s.direction === "export" ? s.originCountry : s.destinationCountry;
 }
 
-export function DeclarationEditor({ open, onClose, declaration, shipment, typeCode, onSaved }: DeclarationEditorProps) {
+export function DeclarationEditor({ open, onClose, declaration, shipment, typeCode, onSaved, prefill, proposal }: DeclarationEditorProps) {
   const t = useT("customs");
   const country = declaration?.country ?? (shipment ? declarationCountry(shipment) : null);
   const direction: TradeDirection = declaration?.trade_direction ?? shipment?.direction ?? "export";
@@ -103,7 +109,7 @@ export function DeclarationEditor({ open, onClose, declaration, shipment, typeCo
               <Segmented label={t("form.type")} value={type.code} onChange={setPicked} items={list.map((x) => ({ key: x.code, label: x.name }))} />
             </div>
           )}
-          <DeclarationFormBody key={type.code} type={type} declaration={declaration ?? null} shipment={shipment ?? null} direction={direction} onClose={onClose} onSaved={onSaved} />
+          <DeclarationFormBody key={type.code} type={type} declaration={declaration ?? null} shipment={shipment ?? null} direction={direction} onClose={onClose} onSaved={onSaved} prefill={prefill ?? null} proposal={proposal ?? null} />
         </>
       )}
       </div>
@@ -138,7 +144,7 @@ function rowsToLines(rows: LineRow[], type: DeclarationType, columns: GridColumn
     });
 }
 
-function DeclarationFormBody({ type, declaration, shipment, direction, onClose, onSaved }: { type: DeclarationType; declaration: Declaration | null; shipment: ShipmentOption | null; direction: TradeDirection; onClose: () => void; onSaved?: (d: Declaration) => void }) {
+function DeclarationFormBody({ type, declaration, shipment, direction, onClose, onSaved, prefill, proposal }: { type: DeclarationType; declaration: Declaration | null; shipment: ShipmentOption | null; direction: TradeDirection; onClose: () => void; onSaved?: (d: Declaration) => void; prefill: DeclarationPrefill | null; proposal: DeclarationEditorProps["proposal"] }) {
   const t = useT("customs");
   const errorText = useErrorText();
   const toast = useToast();
@@ -147,13 +153,12 @@ function DeclarationFormBody({ type, declaration, shipment, direction, onClose, 
   const update = useUpdateDeclaration(declaration?.id ?? "");
   const schema = useMemo(() => validationSchema(type.country, type.code) ?? type, [type]);
 
-  const initial = useMemo<DeclarationForm>(
-    () =>
-      declaration
-        ? formFrom(declaration, { type_code: declaration.type_code })
-        : formFrom(null, prefillFromInvoice(type, { currency: shipment?.currency ?? type.base_currency, value: shipment?.value ?? "", lines: [] })),
-    [declaration, shipment, type],
-  );
+  const initial = useMemo<DeclarationForm>(() => {
+    const base = declaration
+      ? formFrom(declaration, { type_code: declaration.type_code })
+      : formFrom(null, prefillFromInvoice(type, { currency: shipment?.currency ?? type.base_currency, value: shipment?.value ?? "", lines: [] }));
+    return prefill ? applyDeclarationPrefill(base, prefill) : base;
+  }, [declaration, shipment, type, prefill]);
 
   const sectionLabel: Record<string, string> = {
     identity: t("form.sections.identity"),
@@ -241,6 +246,11 @@ function DeclarationFormBody({ type, declaration, shipment, direction, onClose, 
       onClose();
     } catch (err) {
       if (isConflictError(err)) {
+        if (proposal?.onStale) {
+          proposal.onStale();
+          onClose();
+          return;
+        }
         setConflict(true);
         return;
       }
@@ -286,6 +296,11 @@ function DeclarationFormBody({ type, declaration, shipment, direction, onClose, 
                 <li key={n}>{n}</li>
               ))}
             </ul>
+          </Callout>
+        )}
+        {proposal && (
+          <Callout tone="info" title={proposal.action === "update" ? t("sbImport.bannerUpdate", { n: proposal.changes }) : t("sbImport.bannerCreate")}>
+            {t("sbImport.bannerHint")}
           </Callout>
         )}
         {conflict && (
