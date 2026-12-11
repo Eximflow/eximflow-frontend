@@ -380,6 +380,22 @@
       "declined": "已拒絕訂單",
       "readyReported": "已通報貨物已備妥",
       "changed": "此訂單已更改，請重新載入以查看最新資料。"
+    },
+    "notInvitedTitle": "此賬戶沒有入口網站存取權限",
+    "notInvited": "請使用收到邀請的電郵地址登入，或請邀請你的公司重新發送邀請。",
+    "signInAgainTitle": "請重新登入",
+    "signInAgain": "無法確認你的登入。請先登出，然後使用收到邀請的電郵地址重新登入。",
+    "chooser": {
+      "title": "哪一家公司的入口網站?",
+      "body": "有多家公司邀請了你。請選擇要開啟哪家公司的貨運和訂單；之後可在賬戶選單中切換。",
+      "listLabel": "邀請你的公司",
+      "switch": "切換公司"
+    },
+    "signIn": {
+      "title": "登入入口網站",
+      "body": "請使用收到邀請的電郵地址。初次使用？你可在同一步驟中建立賬戶。",
+      "unavailableTitle": "此處無法登入",
+      "unavailable": "此 EximFlow 副本未提供予外部人士的登入。請改為開啟邀請電郵中的連結。"
     }
   },
   "common": {
