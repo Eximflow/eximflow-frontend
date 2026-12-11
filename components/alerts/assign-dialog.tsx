@@ -1,21 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useMembers } from "@/lib/api/reference";
+import { useOp } from "@/lib/api/core/hooks";
+import "@/lib/api/alerts/hooks"; // registers the mock operations
 import type { AlertItem } from "@/lib/api/alerts";
 import { Button, Dialog, DialogBody, Select } from "@/components/ui";
 import type { AlertsT } from "./use-alerts-t";
 import { useAlertActions } from "./use-alert-actions";
 
-type Member = { user_id: string; full_name: string; email?: string; status?: string };
-
 /** The active members, by name: the people an alert can be assigned to. */
 export function useAssignableMembers(): { options: { value: string; label: string; hint?: string }[]; loading: boolean } {
-  const members = useMembers();
+  // The workspace member list: the same query (and cache entry) as the shared people pickers.
+  const members = useOp("list_members", undefined, { staleTime: 5 * 60_000 });
   const options = useMemo(
     () =>
-      ((members.data ?? []) as Member[])
-        .filter((m) => (m.status ?? "active") === "active")
+      (members.data ?? [])
+        .filter((m) => m.status === "active")
         .map((m) => ({ value: m.user_id, label: m.full_name, hint: m.email }))
         .sort((a, b) => a.label.localeCompare(b.label)),
     [members.data],

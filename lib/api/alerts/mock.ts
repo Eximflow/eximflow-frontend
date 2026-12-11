@@ -3,9 +3,9 @@
  * snooze and assign also need `trade:write` (the source's write permission), and people without it get `open` only.
  * Snoozes and assignees live in module state, so a snoozed alert leaves the list and comes back on undo.
  */
-import { callOp, defineMockOp, hasMockOp } from "@/lib/api/core/ops";
+import { callOp, defineMockOp } from "@/lib/api/core/ops";
 import { DAY } from "@/lib/api/core/mock";
-import { PICKER_MEMBERS } from "@/lib/api/reference/fixtures";
+import "@/lib/api/members/mock"; // the workspace members the assignee must belong to (registers list_members)
 import { act, actorCan, mockActor, pageOf, problem, requirePermission } from "@/lib/api/setup/mock-kit";
 import type { AlertsApi } from "./api";
 import { alertFixtures } from "./fixtures";
@@ -75,9 +75,8 @@ function requireWrite(): void {
 const rangeError = (detail: string) => problem(422, detail, { code: "snooze_range" });
 
 /** Active members by user id, from whatever the members list answers in this mode. */
-async function members(): Promise<{ user_id: string; full_name: string; status?: string }[]> {
-  if (hasMockOp("list_members")) return (await callOp("list_members")) as unknown as { user_id: string; full_name: string; status?: string }[];
-  return PICKER_MEMBERS;
+async function members() {
+  return await callOp("list_members");
 }
 
 export const alertsMock: AlertsApi = {

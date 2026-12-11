@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
-import { setMockActor } from "@/lib/api/setup/mock-kit";
+import { memberUserId, setMockActor } from "@/lib/api/setup/mock-kit";
+import { DEMO_IDENTITIES } from "@/lib/auth/demo";
 import { addDays, dayKey } from "@/lib/dates";
 import { setTokenSource } from "@/lib/auth/token";
 import { ALERT_KINDS, alertsApi, checkSnoozeDay, dueState, filtersFromParams, instantAt, NO_FILTERS, paramsWithFilters, type AlertKind } from "..";
@@ -150,9 +151,10 @@ describe("alerts: mock", () => {
     await alertsApi.unsnooze(before.items[0].key);
     expect((await alertsApi.list()).items.map((i) => i.key)).toEqual(before.items.map((i) => i.key));
 
-    const mine = await alertsApi.assign(before.items[1].key, "usr_2");
-    expect(mine.assignee_name).toBe("Arjun Mehta");
-    expect((await alertsApi.list({ assignee: "usr_2" })).items.map((i) => i.key)).toEqual([before.items[1].key]);
+    const sales = DEMO_IDENTITIES.demo_sales;
+    const mine = await alertsApi.assign(before.items[1].key, sales.userId);
+    expect(mine).toMatchObject({ assignee_user_id: sales.userId, assignee_name: sales.name });
+    expect((await alertsApi.list({ assignee: sales.userId })).items.map((i) => i.key)).toEqual([before.items[1].key]);
     expect((await alertsApi.list({ assignee: "none" })).items).toHaveLength(13);
     expect((await alertsApi.assign(before.items[1].key, null)).assignee_user_id).toBeNull();
   });
@@ -162,7 +164,7 @@ describe("alerts: mock", () => {
     await expect(alertsApi.snooze(a.key, { days: 120 })).rejects.toMatchObject({ status: 422, code: "snooze_range" });
     await expect(alertsApi.snooze(a.key, { until: new Date(Date.now() + 10 * 60_000).toISOString() })).rejects.toMatchObject({ code: "snooze_range" });
     await expect(alertsApi.snooze(a.key, { until: new Date(Date.now() + 91 * 86_400_000).toISOString() })).rejects.toMatchObject({ code: "snooze_range" });
-    await expect(alertsApi.assign(a.key, "usr_8")).rejects.toMatchObject({ status: 422, code: "assignee_not_member" });
+    await expect(alertsApi.assign(a.key, memberUserId(12))).rejects.toMatchObject({ status: 422, code: "assignee_not_member" });
     await expect(alertsApi.assign(a.key, "nobody")).rejects.toMatchObject({ status: 422, code: "assignee_not_member" });
     await expect(alertsApi.snooze("ebrc_missing:shipping_bill:00000000-0000-4000-8000-000000000000", { days: 1 })).rejects.toMatchObject({ status: 404, code: "alert_not_found" });
     setMockActor({ role: "viewer" });
