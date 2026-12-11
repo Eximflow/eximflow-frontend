@@ -1,0 +1,973 @@
+{
+  "catalogue": {
+    "title": "보고서",
+    "subtitle": "이미 기록하고 있는 데이터의 모든 수치입니다. 필터링, 그룹화, 차트, 내보내기, 저장 및 예약이 가능합니다.",
+    "search": "보고서 찾기",
+    "categories": {
+      "sales": "판매",
+      "shipments": "선적",
+      "money": "금융",
+      "compliance": "규정 준수"
+    },
+    "savedViews": "{count, plural, =0 {저장된 보기 없음} other {저장된 보기 #개}}",
+    "schedules": "{count, plural, =0 {예약 없음} other {예약 #건으로 발송}}",
+    "unavailable": {
+      "forbidden": "현재 역할로는 이 보고서를 열 수 없습니다",
+      "pack_not_enabled": "국가 팩에서 사용하지 않습니다"
+    },
+    "hiddenColumns": "{count, plural, other {현재 역할에서 숨겨진 열 #개}}",
+    "dashboards": "대시보드",
+    "schedulesLink": "예약 보고서",
+    "ask": "말로 질문하기",
+    "allReports": "전체 보고서",
+    "allSchedules": "전체 예약 보고서",
+    "noMatch": "“{q}”에 맞는 보고서가 없습니다.",
+    "noSchedules": "아직 예약된 보고서가 없습니다. 보고서를 열고 “이 보고서 예약”을 선택하세요.",
+    "noViews": "어떤 보고서에서든 보기를 저장하면 여기에서 찾을 수 있습니다.",
+    "openReport": "보고서 열기: {name}",
+    "pausedCount": "{count, plural, other {일시 중지된 예약 #건}}",
+    "scheduled": "예정",
+    "subtitleShort": "이미 기록하고 있는 데이터의 수치",
+    "waitingApproval": "{count, plural, other {승인 대기 중인 예약 #건}}"
+  },
+  "reports": {
+    "order-book": {
+      "title": "수주 장부",
+      "description": "미완료 수주를 품목별로 보여줍니다. 주문 수량, 선적 수량, 잔량과 약속한 선적일 대비 지연을 확인할 수 있습니다."
+    },
+    "shipment-register": {
+      "title": "선적 대장",
+      "description": "모든 선적의 일정, 네 가지 진행 트랙과 미해결 예외 사항을 보여줍니다."
+    },
+    "pending-documents": {
+      "title": "미준비 문서",
+      "description": "아직 준비되지 않은 필수 문서를 선적, 담당자, 기한별로 보여줍니다."
+    },
+    "ageing": {
+      "title": "미수금 연령 분석",
+      "description": "각 바이어가 얼마를 빚지고 있는지 경과 구간별로 보여줍니다. 송장 통화와 기준 통화로 표시됩니다."
+    },
+    "realisation": {
+      "title": "수출대금 수취 대기",
+      "description": "수출대금을 전액 수취하지 못한 수출신고를 만기일별로 보여줍니다."
+    },
+    "incentives": {
+      "title": "인센티브 대기",
+      "description": "제도와 상태별 수출 인센티브 청구 내역과 아직 입금되지 않은 금액을 보여줍니다."
+    },
+    "export-register": {
+      "title": "수출 대장",
+      "description": "모든 수출 송장과 수출신고, 항구, 바이어, HS 코드, FOB 금액, B/L 및 수취 대금을 보여줍니다."
+    },
+    "lc": {
+      "title": "신용장 대장",
+      "description": "신용장별 미사용 잔액과 중요한 기한(만기, 최종 선적일, 제시 기한)을 보여줍니다."
+    },
+    "sales": {
+      "title": "판매 분석",
+      "description": "제품, 국가, 바이어, 영업 담당자 또는 기간별 수주를 직전 기간과 비교해 보여줍니다."
+    },
+    "margin": {
+      "title": "선적별 마진",
+      "description": "선적별 원가 기준 마진과 실제 마진을 비교하고 차이의 원인을 보여줍니다."
+    },
+    "freight": {
+      "title": "운임 및 물류 비용",
+      "description": "구간, 선사, 포워더별 화물 운송 비용을 보여줍니다. 컨테이너당 비용, 운송 기간과 정시 도착률을 포함합니다."
+    },
+    "licences": {
+      "title": "면허 의무",
+      "description": "무관세 수입 면허에 따른 수출 의무를 필요량, 이행량, 잔여량 및 기한별로 보여줍니다."
+    }
+  },
+  "columns": {
+    "order-book": {
+      "order": "수주",
+      "buyer": "바이어",
+      "product": "제품",
+      "ordered": "주문 수량",
+      "shipped": "선적 수량",
+      "balance": "잔량",
+      "fulfilment": "선적률",
+      "balance_value": "잔액 금액",
+      "balance_value_base": "잔액 금액 (기준 통화)",
+      "promised": "약속 선적일",
+      "delay_days": "지연",
+      "salesperson": "영업 담당자",
+      "status": "상태",
+      "order_date": "수주일"
+    },
+    "shipment-register": {
+      "shipment": "선적",
+      "buyer": "바이어",
+      "phase": "단계",
+      "tracks": "진행 트랙",
+      "pol": "선적항",
+      "pod": "양하항",
+      "mode": "운송 방식",
+      "carrier": "선사",
+      "etd": "ETD",
+      "eta": "ETA",
+      "atd": "출항",
+      "containers": "컨테이너",
+      "exceptions": "예외 사항",
+      "value": "금액",
+      "value_base": "금액 (기준 통화)",
+      "owner": "담당자"
+    },
+    "pending-documents": {
+      "shipment": "선적",
+      "document": "문서",
+      "status": "상태",
+      "owner": "담당자",
+      "due": "기한",
+      "blocking": "선적 차단",
+      "buyer": "바이어",
+      "etd": "ETD"
+    },
+    "ageing": {
+      "buyer": "바이어",
+      "currency": "통화",
+      "invoices": "송장",
+      "current": "기한 전",
+      "1_30": "1–30일",
+      "31_60": "31–60일",
+      "61_90": "61–90일",
+      "90_plus": "90일 초과",
+      "total": "합계",
+      "total_base": "합계 (기준 통화)",
+      "secured": "신용장 보증"
+    },
+    "realisation": {
+      "declaration": "수출신고",
+      "declaration_date": "수출신고일",
+      "shipment": "선적",
+      "buyer": "바이어",
+      "invoice_value": "송장 금액",
+      "realised": "수취액",
+      "outstanding": "미수취액",
+      "outstanding_base": "미수취액 (기준 통화)",
+      "due": "수취 기한",
+      "status": "상태",
+      "certificate": "증명서"
+    },
+    "incentives": {
+      "declaration": "수출신고",
+      "shipment": "선적",
+      "scheme": "제도",
+      "amount": "금액",
+      "status": "상태",
+      "claimed_on": "청구일",
+      "credited_on": "입금일",
+      "age_days": "선적 후 경과일"
+    },
+    "export-register": {
+      "invoice": "송장",
+      "invoice_date": "송장일",
+      "declaration": "수출신고",
+      "declaration_date": "수출신고일",
+      "port": "항구",
+      "buyer": "바이어",
+      "country": "목적지",
+      "hs_code": "HS 코드",
+      "fob": "FOB",
+      "fob_base": "FOB (기준 통화)",
+      "bl": "선하증권",
+      "realisation": "수취 대금",
+      "certificate": "증명서"
+    },
+    "lc": {
+      "lc": "신용장",
+      "buyer": "개설의뢰인",
+      "bank": "개설은행",
+      "amount": "금액",
+      "utilised": "사용액",
+      "balance": "잔액",
+      "balance_base": "잔액 (기준 통화)",
+      "latest_shipment": "최종 선적일",
+      "expiry": "만기",
+      "presentation_days": "제시 기간(일)",
+      "status": "상태"
+    },
+    "sales": {
+      "dimension": "이름",
+      "orders": "수주",
+      "quantity": "수량",
+      "value_base": "금액 (기준 통화)",
+      "previous_base": "직전 기간",
+      "change": "변동",
+      "share": "비중"
+    },
+    "margin": {
+      "shipment": "선적",
+      "buyer": "바이어",
+      "revenue_base": "매출",
+      "costed_cost_base": "원가 기준 비용",
+      "costed_margin": "원가 기준 마진",
+      "actual_cost_base": "실제 비용",
+      "actual_margin": "실제 마진",
+      "variance_base": "차이",
+      "variance_driver": "주요 원인",
+      "etd": "ETD"
+    },
+    "freight": {
+      "shipment": "선적",
+      "lane": "구간",
+      "carrier": "선사",
+      "forwarder": "포워더",
+      "teu": "TEU",
+      "freight_base": "운임",
+      "local_base": "현지 부대비용",
+      "per_teu_base": "TEU당",
+      "transit_days": "운송 기간(일)",
+      "on_time": "정시 도착",
+      "etd": "ETD"
+    },
+    "licences": {
+      "licence": "면허",
+      "type": "유형",
+      "issued": "발급일",
+      "eo_required_base": "의무량",
+      "eo_fulfilled_base": "이행량",
+      "eo_balance_base": "잔여 수출량",
+      "fulfilled": "이행률",
+      "eo_deadline": "의무 종료일",
+      "status": "상태"
+    }
+  },
+  "filters": {
+    "order-book": {
+      "buyer": "바이어",
+      "country": "바이어 국가",
+      "salesperson": "영업 담당자",
+      "status": "상태",
+      "promised": "약속 선적일",
+      "delayed": "지연된 건만",
+      "currency": "통화"
+    },
+    "shipment-register": {
+      "phase": "단계",
+      "etd": "ETD",
+      "buyer": "바이어",
+      "country": "목적지 국가",
+      "carrier": "선사",
+      "mode": "운송 방식",
+      "has_exceptions": "예외 사항 있음"
+    },
+    "pending-documents": {
+      "owner": "담당자",
+      "document": "문서",
+      "status": "상태",
+      "due": "기한",
+      "overdue": "기한 초과만",
+      "blocking": "선적 차단만"
+    },
+    "ageing": {
+      "currency": "통화",
+      "overdue_only": "연체만"
+    },
+    "realisation": {
+      "due": "수취 기한",
+      "status": "상태",
+      "buyer": "바이어",
+      "currency": "통화",
+      "overdue": "기한 초과만"
+    },
+    "incentives": {
+      "scheme": "제도",
+      "status": "상태",
+      "shipped": "선적일"
+    },
+    "export-register": {
+      "invoice_date": "송장일",
+      "buyer": "바이어",
+      "country": "목적지",
+      "port": "항구",
+      "currency": "통화",
+      "hs_code": "HS 코드 시작",
+      "realisation": "수취 대금"
+    },
+    "lc": {
+      "status": "상태",
+      "expiry": "만기",
+      "buyer": "개설의뢰인",
+      "currency": "통화"
+    },
+    "sales": {
+      "period": "기간",
+      "compare": "비교 대상",
+      "country": "바이어 국가",
+      "category": "제품 카테고리",
+      "salesperson": "영업 담당자"
+    },
+    "margin": {
+      "etd": "ETD",
+      "buyer": "바이어",
+      "below_costed": "원가 기준 마진 미달만"
+    },
+    "freight": {
+      "etd": "ETD",
+      "carrier": "선사",
+      "forwarder": "포워더",
+      "mode": "운송 방식"
+    },
+    "licences": {
+      "type": "유형",
+      "status": "상태",
+      "eo_deadline": "의무 종료일"
+    },
+    "ui": {
+      "any": "전체",
+      "clearOne": "{name} 지우기",
+      "contains": "포함…",
+      "filters": "필터",
+      "filtersCount": "필터 ({count})",
+      "find": "찾기",
+      "from": "{date}부터",
+      "noChoices": "선택 항목 없음",
+      "openSheet": "{count, plural, =0 {필터 열기} other {필터 열기, 설정 #개}}",
+      "showResults": "결과 보기",
+      "startsWith": "시작 문자…",
+      "until": "{date}까지"
+    }
+  },
+  "groupBy": {
+    "order-book": {
+      "buyer": "바이어",
+      "product": "제품",
+      "salesperson": "영업 담당자",
+      "country": "바이어 국가",
+      "promised_month": "약속 월"
+    },
+    "shipment-register": {
+      "phase": "단계",
+      "buyer": "바이어",
+      "carrier": "선사",
+      "country": "목적지 국가",
+      "etd_month": "ETD 월"
+    },
+    "pending-documents": {
+      "shipment": "선적",
+      "owner": "담당자",
+      "document": "문서",
+      "status": "상태"
+    },
+    "ageing": {
+      "currency": "통화"
+    },
+    "realisation": {
+      "due_month": "수취 기한 월",
+      "buyer": "바이어",
+      "currency": "통화",
+      "status": "상태"
+    },
+    "incentives": {
+      "scheme": "제도",
+      "status": "상태",
+      "shipped_month": "선적 월"
+    },
+    "export-register": {
+      "invoice_month": "송장 월",
+      "buyer": "바이어",
+      "country": "목적지",
+      "port": "항구",
+      "hs_chapter": "HS 류"
+    },
+    "lc": {
+      "buyer": "개설의뢰인",
+      "bank": "개설은행",
+      "currency": "통화",
+      "status": "상태",
+      "expiry_month": "만기 월"
+    },
+    "sales": {
+      "product": "제품",
+      "category": "카테고리",
+      "country": "국가",
+      "buyer": "바이어",
+      "salesperson": "영업 담당자",
+      "month": "월",
+      "quarter": "분기"
+    },
+    "margin": {
+      "buyer": "바이어",
+      "etd_month": "ETD 월",
+      "variance_driver": "주요 원인"
+    },
+    "freight": {
+      "lane": "구간",
+      "carrier": "선사",
+      "forwarder": "포워더",
+      "etd_month": "ETD 월"
+    },
+    "licences": {
+      "type": "유형",
+      "status": "상태"
+    }
+  },
+  "status": {
+    "planning": "계획",
+    "pre_shipment": "선적 전",
+    "in_transit": "운송 중",
+    "post_shipment": "선적 후",
+    "closed": "종료",
+    "on_hold": "보류",
+    "confirmed": "확정",
+    "part_shipped": "일부 선적",
+    "missing": "누락",
+    "draft": "초안",
+    "in_review": "검토 중",
+    "rejected": "반려됨",
+    "open": "미결",
+    "part_realised": "일부 수취",
+    "overdue": "기한 초과",
+    "extension_requested": "기간 연장 요청됨",
+    "realised": "수취 완료",
+    "not_claimed": "미청구",
+    "claimed": "청구됨",
+    "sanctioned": "승인됨",
+    "credited": "입금됨",
+    "advised": "통지됨",
+    "partly_utilised": "일부 사용",
+    "fully_utilised": "전액 사용",
+    "expired": "만료됨",
+    "eo_fulfilled": "의무 이행",
+    "redeemed": "상환됨",
+    "lapsed": "실효됨",
+    "sea_fcl": "해상, 완적(FCL)",
+    "sea_lcl": "해상, 혼적(LCL)",
+    "air": "항공",
+    "freight": "운임",
+    "purchase": "구매 원가",
+    "fx": "환율",
+    "duties": "관세",
+    "other": "기타",
+    "none": "변경 없음"
+  },
+  "documents": {
+    "commercial_invoice": "상업송장",
+    "packing_list": "포장명세서",
+    "certificate_of_origin": "원산지증명서",
+    "bill_of_lading": "선하증권",
+    "insurance_certificate": "보험증명서",
+    "phytosanitary": "식물검역증명서",
+    "inspection_certificate": "검사증명서",
+    "shipping_instructions": "선적지시서",
+    "vgm": "검증 총중량(VGM)"
+  },
+  "schemes": {
+    "rodtep": "RoDTEP",
+    "drawback": "관세 환급",
+    "rosctl": "RoSCTL"
+  },
+  "licenceTypes": {
+    "advance_authorisation": "사전 수입 허가",
+    "epcg": "EPCG"
+  },
+  "buckets": {
+    "current": "기한 전",
+    "1_30": "1–30일",
+    "31_60": "31–60일",
+    "61_90": "61–90일",
+    "90_plus": "90일 초과"
+  },
+  "compare": {
+    "previous_period": "직전 기간",
+    "previous_year": "작년 같은 기간",
+    "none": "비교 없음"
+  },
+  "presets": {
+    "today": "오늘",
+    "last_7": "최근 7일",
+    "last_30": "최근 30일",
+    "last_90": "최근 90일",
+    "next_30": "향후 30일",
+    "this_month": "이번 달",
+    "last_month": "지난달",
+    "this_quarter": "이번 분기",
+    "last_quarter": "지난 분기",
+    "this_fy": "이번 회계연도",
+    "last_fy": "지난 회계연도",
+    "ytd": "연초부터 현재까지",
+    "custom": "직접 지정"
+  },
+  "viewer": {
+    "asOf": "{date} 기준 · {zone}",
+    "rows": "{count, plural, =0 {행 없음} other {행 #개}}",
+    "groupBy": "그룹화",
+    "noGrouping": "그룹화 안 함",
+    "sort": "정렬",
+    "columns": "열",
+    "show": {
+      "table": "표",
+      "chart": "차트",
+      "both": "차트와 표",
+      "bothShort": "모두"
+    },
+    "total": "합계",
+    "subtotal": "소계",
+    "other": "기타",
+    "baseNote": "{date} 기준 {source} 환율로 환산한 기준 통화 금액",
+    "notes": "이 수치에 대한 참고 사항",
+    "chartPartial": "차트는 처음 {count}행만 포함합니다. 모두 보려면 필터를 좁히세요.",
+    "missingRates": "{currencies}의 환율이 없습니다. 해당 금액은 기준 통화 합계에서 제외됩니다.",
+    "hiddenForRole": "현재 역할에서 숨겨짐",
+    "loadMore": "행 더 보기",
+    "empty": {
+      "title": "이 필터에 맞는 항목이 없습니다",
+      "body": "필터를 지우거나 날짜 범위를 넓혀 보세요.",
+      "clear": "필터 지우기",
+      "nothing": "이 보고서에는 아직 내용이 없습니다."
+    },
+    "notAvailable": {
+      "forbidden": "이 보고서는 현재 역할에 없는 권한이 필요합니다.",
+      "pack": "이 보고서는 {packs}에서만 적용됩니다.",
+      "packTitle": "이 워크스페이스에서는 사용하지 않습니다"
+    },
+    "openRecord": "{ref} 열기",
+    "days": "{count, plural, other {#일}}",
+    "late": "{count, plural, other {#일 지연}}",
+    "left": "{count, plural, other {#일 남음}}",
+    "rate": "{date} 기준 {rate}",
+    "addRate": "환율 추가",
+    "agg": {
+      "avg": "평균",
+      "max": "최장"
+    },
+    "analyseBy": "분석 기준",
+    "backToReports": "보고서 목록으로",
+    "chartLabel": "차트",
+    "copyLink": "링크 복사",
+    "inTime": "{when} 내",
+    "linkCopied": "링크를 복사했습니다",
+    "linkFailed": "링크를 복사하지 못했습니다",
+    "matching": "행",
+    "missed": "{when} 지연",
+    "more": "추가 작업",
+    "no": "아니요",
+    "yes": "예",
+    "notStated": "기재되지 않음",
+    "print": "인쇄",
+    "rateItem": "1 {currency} = {rate} {base}",
+    "rateSource": "환율",
+    "resetColumns": "기본값으로 재설정",
+    "rowsOf": "전체 {total}행 중 {count}행",
+    "search": "이 보고서 검색",
+    "searchPlaceholder": "검색",
+    "showLabel": "표시",
+    "tableLabel": "행",
+    "today": "오늘 기한",
+    "tryAgain": "다시 시도",
+    "updated": "방금 업데이트됨",
+    "lanes": {
+      "ops": "운영",
+      "documents": "문서",
+      "money": "금융",
+      "regulatory": "규제"
+    },
+    "trackState": {
+      "done": "완료",
+      "active": "진행 중",
+      "waiting": "대기",
+      "blocked": "차단됨",
+      "not_started": "시작 전"
+    },
+    "salesPeriodHint": "기간을 고르면 각 수치를 직전 기간과 비교합니다.",
+    "salesCompareFy": "이번 회계연도 대 지난해"
+  },
+  "views": {
+    "title": "저장된 보기",
+    "save": "보기 저장",
+    "saveChanges": "변경 사항 저장",
+    "saveAs": "새 보기로 저장",
+    "rename": "이름 바꾸기",
+    "delete": "보기 삭제",
+    "name": "보기 이름",
+    "scope": {
+      "user": "나만",
+      "team": "워크스페이스 전체"
+    },
+    "deleteConfirm": "“{name}”을(를) 삭제할까요?",
+    "inUse": "예약 보고서나 대시보드가 아직 이 보기를 사용합니다. 먼저 변경하세요.",
+    "saved": "보기를 저장했습니다",
+    "deleted": "보기를 삭제했습니다",
+    "unsaved": "저장되지 않은 변경 사항",
+    "cancel": "취소",
+    "default": "기본 보기",
+    "deleteHelp": "공유된 모든 사용자가 이 보기를 잃습니다. 보고서와 데이터는 변경되지 않습니다.",
+    "gotIt": "확인",
+    "inUseTitle": "이 보기는 아직 사용 중입니다",
+    "menuLabel": "저장된 보기: {name}",
+    "nameRequired": "보기 이름을 입력하세요",
+    "teamRestricted": "팀 보기에는 금액 또는 원가 열을 포함할 수 없습니다",
+    "saveHelp": "필터, 그룹화, 정렬, 열과 차트를 저장합니다.",
+    "saveTitle": "이 보기 저장",
+    "teamShort": "팀",
+    "updatedAgo": "{when} 업데이트됨",
+    "who": "보는 사람"
+  },
+  "export": {
+    "action": "내보내기",
+    "format": {
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "pdf": "PDF"
+    },
+    "preparing": "{name} 준비 중…",
+    "ready": "{name}이(가) 준비되었습니다",
+    "download": "다운로드",
+    "failed": "내보내기가 완료되지 않았습니다. 다시 시도하세요.",
+    "scope": "표시된 열, 적용된 필터 기준",
+    "errors": {
+      "formatNotAllowed": "이 보고서는 해당 형식으로 내보낼 수 없습니다.",
+      "tooManyRowsForPdf": "PDF에는 최대 2,000행까지 담을 수 있습니다. 대신 Excel로 내보내세요.",
+      "tooManyColumnsForPdf": "PDF에는 최대 14개 열까지 담을 수 있습니다. 일부 열을 숨기거나 Excel로 내보내세요.",
+      "nothingToExport": "내보낼 행이 없습니다."
+    },
+    "short": {
+      "formatNotAllowed": "이 보고서에는 사용할 수 없음",
+      "tooManyRowsForPdf": "행이 너무 많음",
+      "tooManyColumnsForPdf": "열이 너무 많음",
+      "nothingToExport": "행 없음"
+    }
+  },
+  "schedule": {
+    "title": "보고서 예약",
+    "list": "예약 보고서",
+    "new": "이 보고서 예약",
+    "edit": "예약 수정",
+    "name": "이름",
+    "report": "보고서",
+    "view": "저장된 보기",
+    "dashboard": "대시보드",
+    "frequency": {
+      "daily": "매일",
+      "weekly": "매주",
+      "monthly": "매월"
+    },
+    "weekdays": "요일",
+    "dayOfMonth": "날짜",
+    "lastDay": "월말",
+    "time": "시각",
+    "timezone": "시간대",
+    "format": "발송 형식",
+    "recipients": "받는 사람",
+    "addRecipient": "사람 또는 이메일 추가",
+    "subject": "제목",
+    "message": "메시지",
+    "skipIfEmpty": "보고서가 비어 있으면 발송하지 않기",
+    "external": "회사 외부",
+    "needsApproval": "회사 외부 이메일은 처음 발송하기 전에 승인이 필요합니다.",
+    "create": "보고서 예약",
+    "createForApproval": "예약하고 승인 요청",
+    "saveChanges": "변경 사항 저장",
+    "pause": "일시 중지",
+    "resume": "재개",
+    "sendNow": "지금 발송",
+    "archive": "보관",
+    "restore": "복원",
+    "approve": "예약 승인",
+    "reject": "반려",
+    "rejectReason": "반려 사유",
+    "nextRun": "다음 발송: {when}",
+    "lastRun": "마지막 발송 {when}",
+    "never": "아직 발송되지 않음",
+    "status": {
+      "pending_approval": "승인 대기",
+      "active": "사용 중",
+      "paused": "일시 중지",
+      "rejected": "반려됨",
+      "archived": "보관됨"
+    },
+    "runStatus": {
+      "sent": "발송됨",
+      "skipped_empty": "건너뜀 (행 없음)",
+      "failed": "실패"
+    },
+    "runs": "최근 발송",
+    "trigger": {
+      "schedule": "예약에 따라",
+      "manual": "직접 발송"
+    },
+    "sent": "{count, plural, other {#명에게 발송}}",
+    "errors": {
+      "nameRequired": "이름을 입력하세요",
+      "nameTooLong": "이름을 더 짧게 입력하세요",
+      "targetRequired": "보고서 또는 대시보드를 선택하세요",
+      "cadenceRequired": "발송 주기를 선택하세요",
+      "timeInvalid": "08:30과 같은 형식으로 입력하세요",
+      "timezoneInvalid": "시간대를 선택하세요",
+      "weekdaysRequired": "요일을 한 개 이상 선택하세요",
+      "weekdaysInvalid": "요일을 선택하세요",
+      "dayOfMonthInvalid": "1일부터 28일까지 또는 월말을 선택하세요",
+      "frequencyInvalid": "매일, 매주 또는 매월 중에서 선택하세요",
+      "formatNotAllowed": "이 보고서는 해당 형식으로 발송할 수 없습니다",
+      "recipientsRequired": "받는 사람을 한 명 이상 추가하세요",
+      "tooManyRecipients": "받는 사람은 최대 20명입니다",
+      "emailInvalid": "이메일 주소를 입력하세요",
+      "emailDuplicate": "이 주소는 이미 목록에 있습니다",
+      "subjectTooLong": "제목을 더 짧게 입력하세요",
+      "messageTooLong": "메시지를 더 짧게 입력하세요"
+    },
+    "actionsFor": "{name} 작업",
+    "approved": "승인되었습니다. 이제 예약대로 발송됩니다.",
+    "archived": "예약을 보관했습니다",
+    "cadence": {
+      "daily": "매일 {time}",
+      "weekly": "{days} {time}",
+      "monthly": "매월 {day}일 {time}",
+      "monthlyLast": "매월 말일 {time}"
+    },
+    "chooseReport": "보고서 선택",
+    "cols": {
+      "name": "이름",
+      "what": "발송 내용",
+      "when": "시기",
+      "to": "받는 사람",
+      "status": "상태",
+      "next": "다음 발송",
+      "last": "마지막 발송",
+      "actions": "작업"
+    },
+    "days": {
+      "1": "월요일",
+      "2": "화요일",
+      "3": "수요일",
+      "4": "목요일",
+      "5": "금요일",
+      "6": "토요일",
+      "7": "일요일"
+    },
+    "daysShort": {
+      "1": "월",
+      "2": "화",
+      "3": "수",
+      "4": "목",
+      "5": "금",
+      "6": "토",
+      "7": "일"
+    },
+    "defaultView": "열 때 보이는 보고서",
+    "editAndAsk": "수정하고 다시 요청",
+    "help": "선택한 보기의 필터가 적용된 파일로 보고서가 발송됩니다.",
+    "insideOnly": "워크스페이스 구성원만 받습니다.",
+    "listMeta": "예약에 따라 이메일로 발송되는 보고서와 대시보드",
+    "namePlaceholder": "예: 월요일 수주 장부",
+    "noNextRun": "발송 시기를 정하면 다음 발송 일정이 표시됩니다.",
+    "none": "아직 예약된 항목이 없습니다",
+    "noneMatch": "조건에 맞는 예약이 없습니다",
+    "noneBody": "보고서나 대시보드를 매일, 매주 또는 매월 이메일로 보내세요. 외부 주소는 먼저 승인이 필요합니다.",
+    "outsideCount": "{count, plural, other {외부 #명}}",
+    "paused": "예약을 일시 중지했습니다",
+    "pendingBanner": "승인자를 기다리는 중입니다. 승인 전에는 발송되지 않습니다.",
+    "quick": {
+      "all": "전체",
+      "mine": "내 예약",
+      "archived": "보관됨",
+      "label": "표시"
+    },
+    "recipientsHint": "워크스페이스 구성원 또는 이메일 주소를 입력하세요. 입력 후 Enter를 누르세요.",
+    "rejectTitle": "“{name}”을(를) 반려할까요?",
+    "rejected": "예약을 반려했습니다",
+    "rejectedBanner": "반려됨: {reason}",
+    "removeRecipient": "{name} 제거",
+    "reopens": "회사 외부 주소를 추가했습니다. 발송 전에 예약을 다시 승인받아야 합니다.",
+    "restored": "예약을 복원했습니다. 재개하기 전까지 일시 중지 상태입니다.",
+    "resumed": "예약을 재개했습니다",
+    "saveForApproval": "저장하고 승인 요청",
+    "saved": "보고서를 예약했습니다",
+    "savedPending": "예약되었습니다. 처음 발송하기 전에 승인을 받아야 합니다.",
+    "search": "예약 찾기",
+    "sendBlocked": "승인 대기 중",
+    "short": "예약",
+    "unsavedView": "이 보기의 저장되지 않은 변경 사항은 예약에 포함되지 않습니다. 보이는 그대로 발송하려면 먼저 보기를 저장하세요.",
+    "what": "발송 내용",
+    "when": "시기",
+    "whenEmpty": "행이 없을 때",
+    "yourTime": "귀하의 시간 기준 {when}",
+    "noneMatchBody": "다른 필터를 선택하거나 검색어를 지우세요.",
+    "showAll": "전체 예약 보기"
+  },
+  "dashboard": {
+    "title": "대시보드",
+    "new": "새 대시보드",
+    "edit": "대시보드 수정",
+    "done": "완료",
+    "addWidget": "위젯 추가",
+    "removeWidget": "위젯 제거",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "makeDefault": "팀 기본값으로 설정",
+    "default": "팀 기본값",
+    "scope": {
+      "user": "나만",
+      "team": "워크스페이스 전체"
+    },
+    "kinds": {
+      "kpi": "숫자",
+      "chart": "차트",
+      "table": "표"
+    },
+    "sizes": {
+      "s": "작게",
+      "m": "보통",
+      "l": "넓게"
+    },
+    "measure": "표시",
+    "groupBy": "기준",
+    "compare": "직전 기간과 비교",
+    "vsPrevious": "직전 기간 대비 {change}",
+    "archive": "대시보드 보관",
+    "archived": "대시보드를 보관했습니다",
+    "inUse": "예약 보고서가 아직 이 대시보드를 이메일로 보냅니다. 먼저 변경하세요.",
+    "empty": {
+      "title": "아직 위젯이 없습니다",
+      "body": "어떤 보고서에서든 숫자, 차트와 표를 추가하세요."
+    },
+    "errors": {
+      "nameRequired": "이름을 입력하세요",
+      "nameTooLong": "이름을 더 짧게 입력하세요",
+      "nameTaken": "이 이름의 대시보드가 이미 있습니다",
+      "tooManyWidgets": "대시보드에는 위젯을 최대 12개까지 둘 수 있습니다",
+      "unknownReport": "보고서를 선택하세요",
+      "kindInvalid": "위젯 유형을 선택하세요",
+      "measureInvalid": "표시할 숫자를 선택하세요",
+      "groupByInvalid": "이 보고서는 해당 방식으로 그룹화할 수 없습니다",
+      "groupByRequired": "차트의 기준을 선택하세요",
+      "teamNotAllowed": "워크스페이스 관리자만 모든 사용자를 위한 대시보드를 만들 수 있습니다.",
+      "defaultNotAllowed": "워크스페이스 관리자만 팀 기본 대시보드를 설정할 수 있습니다."
+    },
+    "add": "위젯 추가",
+    "addHelp": "보고서, 표시할 내용과 크기를 선택하세요.",
+    "all": "전체 대시보드",
+    "anyTime": "전체 기간",
+    "archiveConfirm": "“{name}”을(를) 보관할까요?",
+    "archiveHelp": "모든 사용자의 목록에서 사라집니다. 나중에 복원할 수 있습니다.",
+    "archivedBanner": "이 대시보드는 보관되었습니다. 다시 사용하려면 복원하세요.",
+    "compareNeedsPeriod": "먼저 기간을 선택하세요.",
+    "copyOf": "{name} 사본",
+    "count": "행 수",
+    "create": "대시보드 만들기",
+    "defaultSet": "이제 팀 기본 대시보드입니다",
+    "duplicate": "복제",
+    "editHelp": "{count, plural, other {위젯 #개}} · 변경 사항은 자동으로 저장됩니다. Alt + 방향키로 위젯을 옮길 수 있습니다.",
+    "inUseTitle": "아직 예약 이메일로 발송 중",
+    "kind": "표시 방식",
+    "moveDownNamed": "{name} 아래로 이동",
+    "moveUpNamed": "{name} 위로 이동",
+    "name": "이름",
+    "noPrevious": "직전 기간 수치가 없습니다",
+    "none": "아직 대시보드가 없습니다",
+    "notAvailable": "이 워크스페이스에서는 이 보고서를 사용할 수 없습니다.",
+    "openFull": "대시보드 열기",
+    "openReport": "보고서 열기",
+    "openReportFor": "{name}의 원본 보고서 열기",
+    "period": "기간",
+    "removeNamed": "{name} 제거",
+    "rename": "이름 바꾸기",
+    "restored": "대시보드를 복원했습니다",
+    "schedule": "예약",
+    "showArchived": "보관된 항목 보기",
+    "size": "크기",
+    "subtitle": "모든 보고서의 숫자, 차트와 표를 한눈에",
+    "switch": "대시보드",
+    "teamNeedsManage": "워크스페이스 관리자만 대시보드를 모든 사용자와 공유할 수 있습니다.",
+    "updated": "{when} 업데이트됨",
+    "widgetActions": "{name} 배치",
+    "widgetCount": "{count, plural, =0 {위젯 없음} other {위젯 #개}}",
+    "widgetFailed": "이 위젯을 불러오지 못했습니다.",
+    "widgetTitle": "제목",
+    "explain": "Purser로 설명 듣기",
+    "explainQuestion": "{name} 대시보드를 설명해 주세요. 무엇이 바뀌었고 무엇을 확인해야 하나요?",
+    "byTitle": "{by} 기준 {report}",
+    "moreRows": "보고서의 나머지 {count, plural, other {행 #개}}",
+    "widgetInvalid": "이 위젯에 문제가 있습니다. 수정하거나 제거한 뒤 다시 저장하세요.",
+    "staleTitle": "이 대시보드가 변경되었습니다",
+    "staleBody": "다른 사용자가 더 새로운 버전을 저장했습니다. 새로고침해서 확인한 뒤 변경 사항을 다시 적용하세요.",
+    "reload": "새로고침"
+  },
+  "ai": {
+    "ask": "말로 질문하기",
+    "askPlaceholder": "예: 독일에서 연체 중인 바이어는 누구인가요?",
+    "askAction": "보고서 찾기",
+    "readAs": "이렇게 해석함: {explanation}",
+    "open": "이 보고서 열기",
+    "notWhatIMeant": "다른 해석",
+    "summary": "주요 결과",
+    "summarise": "AI로 요약",
+    "suggested": "AI 제안",
+    "evidence": "{count, plural, one {해당 행 보기} other {행 #개 보기}}",
+    "off": "이 워크스페이스에서는 AI가 꺼져 있습니다. 대신 목록에서 보고서를 선택하세요.",
+    "askHelp": "수치에 대해 질문하세요. 알맞은 보고서가 필터가 채워진 상태로 열리며, 그 밖의 작업은 실행되지 않습니다.",
+    "hide": "숨기기",
+    "hideEvidence": "행 숨기기",
+    "nothing": "이 행들에서 눈에 띄는 내용이 없습니다.",
+    "question": "질문",
+    "unsupported": "이 질문에 답할 수 있는 보고서가 아직 없습니다.",
+    "closest": "가장 가까운 보고서: {title}",
+    "tryInstead": "다른 보고서 보기",
+    "dropped": "적용되지 않음: {items}"
+  },
+  "chart": {
+    "abovePlan": "원가 기준보다 좋음",
+    "belowPlan": "원가 기준보다 나쁨",
+    "category": "카테고리",
+    "empty": "이 필터에는 차트로 표시할 내용이 없습니다",
+    "failed": "차트를 불러오지 못했습니다. 아래 표에는 모든 행이 있습니다.",
+    "filterTo": "{name}(으)로 필터링",
+    "of": "/",
+    "open": "{name} 열기",
+    "previousPeriod": "직전 기간",
+    "showChart": "차트 보기",
+    "showTable": "표 보기",
+    "thisPeriod": "이번 기간",
+    "value": "금액"
+  },
+  "charts": {
+    "order-book": "바이어별 잔액 금액",
+    "shipment-register": "ETD 월 및 단계별 선적",
+    "pending-documents": "담당자 및 상태별 문서",
+    "ageing": "바이어 및 경과 기간별 미수금",
+    "realisation": "수취 기한 월별 미수취액",
+    "incentives": "제도 및 상태별 인센티브",
+    "export-register": "송장 월별 FOB 금액",
+    "lc": "만기 월별 미사용 잔액",
+    "sales": "판매 금액",
+    "margin": "원가 기준 마진 대비 차이",
+    "freight": "구간별 TEU당 비용",
+    "licences": "의무 이행 현황"
+  },
+  "facts": {
+    "balance_value_base": "잔액 금액"
+  },
+  "packs": {
+    "IN": "인도",
+    "BD": "방글라데시",
+    "LK": "스리랑카",
+    "PK": "파키스탄",
+    "NG": "나이지리아",
+    "EG": "이집트",
+    "EU": "유럽연합",
+    "US": "미국"
+  },
+  "rates": {
+    "reference": "기준 환율",
+    "bank": "은행",
+    "manual": "수동"
+  },
+  "shortcuts": {
+    "export": "보고서 내보내기",
+    "filters": "필터 열기",
+    "group": "그룹화 변경",
+    "rows": "행 사이 이동 (J / K)",
+    "save": "보기 저장",
+    "search": "보고서 검색"
+  },
+  "productCategories": {
+    "spices": "향신료",
+    "food": "식품",
+    "textiles": "섬유",
+    "chemicals": "화학 제품",
+    "engineering": "기계 부품"
+  }
+}
