@@ -10,8 +10,10 @@ import { OPERATOR_ONLY, STEP_UP_REQUIRED, emitStepUpRequired } from "./http";
 import { add, compare, isZero, mul } from "@/lib/print/decimal";
 import { creditAccountFixtures, creditRateFixtures, creditRequestFixtures } from "./credits-fixtures";
 import { signupFixtures } from "./signups-fixtures";
+import { limitsFixture, workspaceFixtures } from "./workspaces-fixtures"; // #267
 import type { CreditRequestStatus, OpsCreditAccount, OpsCreditChange, OpsCreditEntry, OpsCreditRates, OpsCreditRequest } from "./types";
 import type { InsightsQuery, OperatorRole, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, OpsSignup, SignupApprovalSetting, SignupFilter, WeekCount, WorkspaceInsightsQuery } from "./types";
+import type { LimitKey, OpsAIOverride, OpsAIOverrideWrite, OpsLimit, OpsLimits, OpsLimitsWrite, OpsWorkspaceDetail, OpsWorkspaceRow, PlatformHold, WorkspacesQuery } from "./types"; // #267
 
 export type OpsMockMe = "auto" | OperatorRole | "operator_only" | "step_up";
 export interface OpsMockState {
@@ -450,5 +452,154 @@ export const creditsMock = {
     currentRole();
     creditsUnavailable();
     return mockResponse(creditRateFixtures());
+  },
+};
+
+/* ------------------------------------------------------------------ workspaces (OPS-06, OPS-07, #267) */
+
+export interface WorkspacesMockState {
+  /** "empty": no workspaces; "error": the workspaces calls fail with a 503. */
+  list: "data" | "empty" | "error";
+}
+const WORKSPACES_DEFAULT: WorkspacesMockState = { list: "data" };
+let workspacesState: WorkspacesMockState = { ...WORKSPACES_DEFAULT };
+let workspaceRows: OpsWorkspaceDetail[] = workspaceFixtures();
+let workspaceLimits = new Map<string, OpsLimits>();
+/** Every workspaces write the mock got, in order (tests assert what was sent). */
+export const workspacesMockCalls: { op: "suspend" | "resume" | "ai_override" | "limits"; tenantId: string; body: unknown }[] = [];
+
+export function setWorkspacesMock(next: Partial<WorkspacesMockState>): void {
+  workspacesState = { ...workspacesState, ...next };
+}
+
+export function resetWorkspacesMock(): void {
+  workspacesState = { ...WORKSPACES_DEFAULT };
+  workspaceRows = workspaceFixtures();
+  workspaceLimits = new Map();
+  workspacesMockCalls.length = 0;
+}
+
+/** Someone else changes the workspace's hold first (tests of the 409 `workspace_already_held` / `workspace_not_held` paths). */
+export function holdWorkspaceBehindBack(tenantId: string, hold: PlatformHold | null): void {
+  workspaceRows = workspaceRows.map((w) => (w.tenant_id === tenantId ? { ...w, hold, hold_since: hold ? fromNow(0) : null, hold_reason: hold ? "Someone else" : null } : w));
+}
+
+function workspacesUnavailable(): void {
+  if (workspacesState.list === "error") throw new ApiError({ title: "Service unavailable", status: 503, detail: null });
+}
+
+function workspaceOf(tenantId: string): OpsWorkspaceDetail {
+  const w = workspaceRows.find((r) => r.tenant_id === tenantId);
+  if (!w) throw problem(404, "This workspace doesn't exist.", "workspace_not_found");
+  return w;
+}
+
+function replaceWorkspace(next: OpsWorkspaceDetail): OpsWorkspaceDetail {
+  workspaceRows = workspaceRows.map((r) => (r.tenant_id === next.tenant_id ? next : r));
+  return next;
+}
+
+function workspaceRowOf(w: OpsWorkspaceDetail): OpsWorkspaceRow {
+  const { tenant_id, name, slug, country, base_currency, created_at, status, hold, hold_since, plan_code, members, credit_state, credits_balance } = w;
+  return { tenant_id, name, slug, country, base_currency, created_at, status, hold, hold_since, plan_code, members, credit_state, credits_balance };
+}
+
+function limitsOf(tenantId: string): OpsLimits {
+  workspaceOf(tenantId);
+  let l = workspaceLimits.get(tenantId);
+  if (!l) {
+    l = limitsFixture(workspaceOf(tenantId));
+    workspaceLimits.set(tenantId, l);
+  }
+  return l;
+}
+
+/** A limit as the API reads it back: four decimals ("300" → "300.0000"), as a string (no float). */
+const scaled = (v: string | number): string => {
+  const [whole = "0", frac = ""] = String(v).split(".");
+  return `${whole}.${frac.padEnd(4, "0").slice(0, 4)}`;
+};
+
+/** What the API refuses in a limit: not a plain decimal, not on the key's step (0.1 for voice minutes, whole otherwise), or over its maximum. */
+function limitRefused(key: LimitKey, raw: string | number): boolean {
+  const v = String(raw);
+  const stepOk = key === "voice_minutes" ? /^\d+(\.\d0*)?$/.test(v) : /^\d+(\.0*)?$/.test(v);
+  return !stepOk || compare(v, key === "seats" ? "100000" : "1000000") > 0;
+}
+
+export const workspacesMock = {
+  async list(query: WorkspacesQuery = {}): Promise<OpsWorkspaceRow[]> {
+    currentRole();
+    workspacesUnavailable();
+    const q = query.q?.trim().toLowerCase();
+    const hold = query.hold ?? "any";
+    const rows = workspacesState.list === "empty" ? [] : workspaceRows.filter((w) => (!q || w.name.toLowerCase().includes(q)) && (hold === "any" || (hold === "none" ? w.hold === null : w.hold === hold)));
+    return mockResponse([...rows].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).map(workspaceRowOf));
+  },
+  async get(tenantId: string): Promise<OpsWorkspaceDetail> {
+    currentRole();
+    workspacesUnavailable();
+    return mockResponse(workspaceOf(tenantId));
+  },
+  async suspend(tenantId: string, reason: string): Promise<OpsWorkspaceDetail> {
+    requireOperator();
+    workspacesUnavailable();
+    if (reason.trim() === "") throw problem(422, "Enter a reason.", "validation_error");
+    workspacesMockCalls.push({ op: "suspend", tenantId, body: { reason } });
+    const w = workspaceOf(tenantId);
+    if (w.hold !== null) throw problem(409, "This workspace is already on hold.", "workspace_already_held");
+    return mockResponse(replaceWorkspace({ ...w, hold: "suspended", hold_since: fromNow(0), hold_reason: reason.trim() }));
+  },
+  async resume(tenantId: string, note?: string | null): Promise<OpsWorkspaceDetail> {
+    requireOperator();
+    workspacesUnavailable();
+    workspacesMockCalls.push({ op: "resume", tenantId, body: note ? { note } : {} });
+    const w = workspaceOf(tenantId);
+    if (w.hold !== "suspended") throw problem(409, "This workspace is not suspended.", "workspace_not_held");
+    return mockResponse(replaceWorkspace({ ...w, hold: null, hold_since: null, hold_reason: null }));
+  },
+  async putAiOverride(tenantId: string, body: OpsAIOverrideWrite): Promise<OpsAIOverride> {
+    requireOperator();
+    workspacesUnavailable();
+    const reason = (body.reason ?? "").trim();
+    const features = [...new Set(body.features ?? [])];
+    if (body.mode === "features_off" && features.length === 0) throw problem(422, "List at least one feature to turn off.", "validation_error");
+    if (body.mode !== "features_off" && features.length > 0) throw problem(422, "Features are only for features_off.", "validation_error");
+    if (body.mode !== "none" && reason === "") throw problem(422, "A reason is required to set an override.", "validation_error");
+    const w = workspaceOf(tenantId); // the body is checked first, as the API's schema does, then the workspace
+    workspacesMockCalls.push({ op: "ai_override", tenantId, body });
+    const next: OpsAIOverride = body.mode === "none" ? { mode: "none", features: [], reason: null, set_at: null, set_by_email: null } : { mode: body.mode, features, reason, set_at: fromNow(0), set_by_email: MOCK_OPERATORS.operator.email ?? null };
+    replaceWorkspace({ ...w, ai_override: next });
+    return mockResponse(next);
+  },
+  async getLimits(tenantId: string): Promise<OpsLimits> {
+    currentRole();
+    workspacesUnavailable();
+    return mockResponse(limitsOf(tenantId));
+  },
+  async putLimits(tenantId: string, body: OpsLimitsWrite): Promise<OpsLimits> {
+    requireOperator();
+    workspacesUnavailable();
+    if (body.reason.trim() === "") throw problem(422, "Enter a reason.", "validation_error");
+    const keys = body.limits.map((l) => l.key);
+    if (body.limits.length === 0 || new Set(keys).size !== keys.length) throw problem(422, "List each limit once.", "validation_error");
+    for (const item of body.limits) {
+      const mode = item.mode ?? "alert_only";
+      if (item.inherit && (item.limit != null || mode !== "alert_only")) throw problem(422, "inherit cannot be combined with a limit or a mode.", "validation_error");
+      if (item.limit != null && limitRefused(item.key, item.limit)) throw problem(422, `${item.key}: limit is out of range or off its step.`, "validation_error");
+    }
+    const current = limitsOf(tenantId);
+    workspacesMockCalls.push({ op: "limits", tenantId, body });
+    const limits = current.limits.map((l): OpsLimit => {
+      const item = body.limits.find((x) => x.key === l.key);
+      if (!item) return l;
+      if (item.inherit) return { ...l, limit: null, mode: "alert_only", source: "platform", overridden: false, paused: false };
+      const limit = item.limit == null ? null : scaled(item.limit);
+      const mode = item.mode ?? "alert_only";
+      return { ...l, limit, mode, source: "workspace", overridden: true, paused: limit !== null && mode === "pause" && compare(l.used, limit) >= 0 };
+    });
+    const next = { ...current, limits };
+    workspaceLimits.set(tenantId, next);
+    return mockResponse(next);
   },
 };

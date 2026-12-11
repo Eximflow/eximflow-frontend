@@ -341,5 +341,202 @@
       "empty": "No rates yet."
     },
     "showingLatest": "Showing the latest {count}."
+  },
+  "workspaces": {
+    "title": "Workspaces",
+    "intro": "Every workspace on EximFlow: its plan, status and people. Suspend or resume it, switch AI off, and set usage limits. No business records are shown.",
+    "search": "Search by name",
+    "filter": {
+      "label": "Status",
+      "any": "All",
+      "none": "Active",
+      "pending_approval": "Waiting for approval",
+      "suspended": "Paused",
+      "declined": "Declined"
+    },
+    "hold": {
+      "none": "Active",
+      "pending_approval": "Waiting for approval",
+      "suspended": "Paused by EximFlow",
+      "declined": "Declined",
+      "suspend": {
+        "button": "Suspend",
+        "title": "Suspend {name}?",
+        "body": "Its people can sign in but can't use EximFlow until you resume it. Their data is kept.",
+        "reason": "Reason (internal)",
+        "reasonHint": "Members don't see this.",
+        "reasonRequired": "Enter a reason.",
+        "confirm": "Suspend",
+        "done": "{name} suspended."
+      },
+      "resume": {
+        "button": "Resume",
+        "title": "Resume {name}?",
+        "body": "Its people can use EximFlow again straight away.",
+        "note": "Note (optional)",
+        "confirm": "Resume",
+        "done": "{name} resumed."
+      },
+      "decideOnSignups": "Decide on Sign-ups",
+      "cancel": "Cancel",
+      "conflict": "This workspace's status changed. Reload."
+    },
+    "holdSince": {
+      "pending_approval": "Waiting for approval since {date}",
+      "suspended": "Paused by EximFlow since {date}",
+      "declined": "Declined since {date}"
+    },
+    "holdReason": "Reason (internal): {reason}",
+    "table": {
+      "label": "Workspaces",
+      "workspace": "Workspace",
+      "country": "Country",
+      "created": "Created",
+      "plan": "Plan",
+      "status": "Status",
+      "members": "Members",
+      "credits": "Credits",
+      "open": "Open {name}"
+    },
+    "noPlan": "No plan",
+    "empty": "No workspaces yet.",
+    "emptyFilter": "No workspaces match.",
+    "error": "Couldn't load the workspaces.",
+    "back": "All workspaces",
+    "notFound": "This workspace doesn't exist or was removed.",
+    "detailError": "Couldn't load this workspace.",
+    "created": "Created {date}",
+    "section": {
+      "status": "Plan and status",
+      "members": "Members",
+      "credits": "Credits",
+      "usage": "AI usage this month",
+      "controls": "Controls"
+    },
+    "status": {
+      "plan": "Plan",
+      "state": "Status",
+      "country": "Country",
+      "created": "Created"
+    },
+    "members": {
+      "label": "Members of this workspace",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "lastActive": "Last active",
+      "never": "Never",
+      "none": "No members."
+    },
+    "role": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "sales": "Sales",
+      "operations": "Operations",
+      "purchasing": "Purchasing",
+      "finance": "Finance",
+      "viewer": "Viewer"
+    },
+    "credits": {
+      "balance": "Balance",
+      "amount": "{amount} credits",
+      "usedCycle": "Used this cycle",
+      "request": "Open credit request",
+      "manage": "Manage credits"
+    },
+    "usage": {
+      "period": "Month: {period}",
+      "meter": "Meter",
+      "quantity": "Quantity",
+      "credits": "Credits",
+      "cost": "AI cost this month (internal)",
+      "none": "No AI usage this month."
+    },
+    "ai": {
+      "title": "AI override",
+      "hint": "Turn AI off for this workspace, above its own AI settings. Manual work carries on.",
+      "mode": {
+        "label": "AI override mode",
+        "none": "No override",
+        "all_off": "All AI off",
+        "features_off": "Chosen features off"
+      },
+      "features": "Features to turn off",
+      "featuresRequired": "Choose at least one feature.",
+      "reason": "Reason (internal)",
+      "reasonRequired": "Enter a reason.",
+      "save": "Save override",
+      "saved": "AI override saved.",
+      "cleared": "AI override removed.",
+      "setBy": "Set by {who} at {time}"
+    },
+    "limits": {
+      "title": "Monthly limits",
+      "hint": "Leave a limit empty for no limit. A limit only alerts you unless you tick \"Pause when reached\".",
+      "label": "Usage limits",
+      "meter": "Meter",
+      "used": "Used this month",
+      "limit": "Limit",
+      "limitFor": "Limit for {name}",
+      "pause": "Pause when reached",
+      "paused": "Paused",
+      "unlimited": "No limit",
+      "source": {
+        "workspace": "Set for this workspace",
+        "plan": "From its plan",
+        "platform": "Platform default"
+      },
+      "useDefault": "Use the default",
+      "useDefaultFor": "Use the default for {name}",
+      "willUseDefault": "Will use the default",
+      "undo": "Undo",
+      "reason": "Reason (internal)",
+      "reasonRequired": "Enter a reason.",
+      "invalid": "Fix the limits marked in red first.",
+      "save": "Save limits",
+      "saved": "Limits saved.",
+      "nothingChanged": "Nothing to save: no limit changed.",
+      "error": "Couldn't load the limits.",
+      "name": {
+        "seats": "Seats"
+      },
+      "unit": {
+        "page": "pages",
+        "message": "messages",
+        "draft": "drafts",
+        "action": "actions",
+        "question": "questions",
+        "minute": "minutes",
+        "record_month": "records a month",
+        "call": "calls",
+        "container_month": "containers a month",
+        "member": "people"
+      }
+    },
+    "feature": {
+      "smart_inbox": "Smart inbox",
+      "document_reading": "Document reading",
+      "document_check": "Document check",
+      "document_drafting": "Document drafting",
+      "follow_ups": "Follow-ups",
+      "freight_quotes": "Freight quotes",
+      "live_tracking": "Live tracking",
+      "collections": "Collections",
+      "purser": "Purser",
+      "memory": "Memory",
+      "skills": "Skills",
+      "import_mapping": "Import mapping",
+      "documentation_desk": "Documentation desk",
+      "logistics_desk": "Logistics desk",
+      "collections_desk": "Collections desk",
+      "sales_desk": "Sales desk",
+      "form_drafts": "Form drafts",
+      "report_questions": "Questions about reports",
+      "voice_notes": "Voice notes",
+      "translation": "Translation",
+      "external_agents": "Connected AI",
+      "onboarding_import": "Onboarding import",
+      "compliance_assist": "Compliance help"
+    }
   }
 }
