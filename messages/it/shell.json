@@ -44,6 +44,7 @@
     "salesOrders": "Ordini di vendita",
     "returns": "Resi",
     "purchaseOrders": "Ordini di acquisto",
+    "openDemand": "Fabbisogno aperto",
     "goodsReceipts": "Ricevimenti merci",
     "jobWork": "Lavorazione conto terzi",
     "rfqs": "Richieste d'offerta ai fornitori",

@@ -1273,5 +1273,20 @@
     "conflict": "편집하는 동안 다른 사용자가 이 주문을 변경했습니다. 다시 불러온 뒤 다시 시도하세요.",
     "reload": "주문 다시 불러오기",
     "editLabel": "{ref}의 영업 담당자"
+  },
+  "procurement": {
+    "coverage": "조달 충족률 {pct}%",
+    "coverageLabel": "조달 충족률",
+    "none": "이 수주에는 구매할 구성 부품이 없습니다",
+    "openDemand": "미충족 소요량",
+    "component": "구성 부품",
+    "required": "필요",
+    "covered": "충족",
+    "open": "미충족",
+    "needBy": "필요일",
+    "noShipDate": "출하일 없음",
+    "line": "수주 품목 {n}",
+    "rows": "구성 부품 행",
+    "markReviewed": "확인 완료로 표시"
   }
 }

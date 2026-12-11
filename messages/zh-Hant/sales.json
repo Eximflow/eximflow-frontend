@@ -1273,5 +1273,20 @@
     "conflict": "你編輯時有人更改了此訂單。請重新載入後再試。",
     "reload": "重新載入訂單",
     "editLabel": "{ref} 的銷售代表"
+  },
+  "procurement": {
+    "coverage": "採購覆蓋率 {pct}%",
+    "coverageLabel": "採購覆蓋率",
+    "none": "此訂單沒有需要採購的組件",
+    "openDemand": "未滿足需求",
+    "component": "組件",
+    "required": "需求量",
+    "covered": "已滿足",
+    "open": "未滿足",
+    "needBy": "需要日期",
+    "noShipDate": "無出貨日期",
+    "line": "訂單行 {n}",
+    "rows": "組件列",
+    "markReviewed": "標記為已複核"
   }
 }

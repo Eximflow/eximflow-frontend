@@ -44,6 +44,7 @@
     "salesOrders": "Pedidos de venda",
     "returns": "Devoluções",
     "purchaseOrders": "Pedidos de compra",
+    "openDemand": "Demanda em aberto",
     "goodsReceipts": "Recebimentos de mercadoria",
     "jobWork": "Industrialização por encomenda",
     "rfqs": "Cotações a fornecedores",

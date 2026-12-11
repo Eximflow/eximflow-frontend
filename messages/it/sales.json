@@ -1253,5 +1253,20 @@
     "conflict": "Qualcuno ha modificato questo ordine mentre lo modificavi. Ricaricalo e riprova.",
     "reload": "Ricarica ordine",
     "editLabel": "Rappresentante commerciale di {ref}"
+  },
+  "procurement": {
+    "coverage": "Copertura degli acquisti {pct}%",
+    "coverageLabel": "Copertura degli acquisti",
+    "none": "Nessun componente da acquistare per questo ordine",
+    "openDemand": "Fabbisogno aperto",
+    "component": "Componente",
+    "required": "Richiesto",
+    "covered": "Coperto",
+    "open": "Aperto",
+    "needBy": "Necessaria entro",
+    "noShipDate": "Nessuna data di spedizione",
+    "line": "Riga d'ordine {n}",
+    "rows": "Righe dei componenti",
+    "markReviewed": "Segna come rivisto"
   }
 }
