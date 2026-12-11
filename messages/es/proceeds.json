@@ -241,6 +241,7 @@
       "above_pack_limit": "Por encima del límite que el banco suele permitir",
       "limit_not_checked": "No pudimos comprobarlo con el límite del banco",
       "source": "fuente",
+      "newTab": "(se abre en una pestaña nueva)",
       "detail": "Solicitado {actual} {unit}; límite {limit} {unit}"
     }
   },

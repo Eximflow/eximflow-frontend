@@ -44,6 +44,8 @@ import type {
   VendorBillUpdate,
 } from "../types";
 import type { RealisationRequest, RealisationRequestCreate, RealisationRequestPage, RealisationRequestSend, RealisationRequestUpdate } from "@/lib/api/proceeds/api";
+import { mockPackDetails } from "@/lib/api/me/packs-fixtures";
+import { proposeMock } from "@/lib/api/approvals/mock/state";
 import { REQUEST_KIND_LABELS, REQUEST_STATUS_LABELS, realisationRequestProblem, requestTransitionProblem } from "@/lib/api/proceeds/logic";
 import type { ComplianceItem, ComplianceQuery, Licence, LicenceCreate, LicenceLinkCreate, Scrip, ScripCreate, ScripTransfer, ScripUpdate, ScripUtilise } from "@/lib/api/incentives/api";
 import {
@@ -77,10 +79,15 @@ let p1: P1State | null = null;
 
 export function resetMoneyP1Mock(): void {
   p1 = null;
+  finalLetters.clear();
+  lettersAutoFinal = true;
 }
 
 function s(): P1State {
-  if (!p1) p1 = seedP1();
+  if (!p1) {
+    p1 = seedP1();
+    seedSentRequest(p1);
+  }
   return p1;
 }
 
@@ -556,21 +563,16 @@ function requestWarnings(kind: string, asked: string | null, deadline: string | 
   ];
 }
 
-export function createRequest(body: RealisationRequestCreate): RealisationRequest {
-  requireWrite();
-  const invoiceIds = body.invoice_ids ?? [];
-  const wanted = body.realisation_ids ?? [];
-  const targets = realisationRecs().filter((r) => wanted.includes(r.id) || (!wanted.length && invoiceIds.includes(r.invoice_id)));
-  if (!targets.length || (wanted.length && targets.length !== wanted.length)) throw notFound("realisation_not_found");
-  const form = { kind: body.kind, realisation_ids: targets.map((t) => t.id), reason: body.reason, requested_date: body.requested_date, amount: body.amount == null ? null : String(body.amount) };
-  const p = realisationRequestProblem(form, targets);
-  if (p) raise(p);
+type RealisationTarget = ReturnType<typeof realisationRecs>[number];
+
+/** The request row for the chosen records (no permission or pack checks: `createRequest` and the seed do those). */
+function buildRequest(body: RealisationRequestCreate, targets: readonly RealisationTarget[], count = s().requests.length): RealisationRequest {
   const outstanding = D.sum(targets.filter((r) => r.status === "open").map((r) => r.amount ?? "0"));
   const latest = targets.reduce<string | null>((acc, r) => (r.deadline && (!acc || r.deadline > acc) ? r.deadline : acc), null);
   const stamp = now();
   const req: RealisationRequest = {
     id: newId(KIND.request),
-    ref: `RRQ-2026-${String(s().requests.length + 1).padStart(3, "0")}`,
+    ref: `RRQ-2026-${String(count + 1).padStart(3, "0")}`,
     kind: body.kind,
     kind_label: REQUEST_KIND_LABELS[body.kind],
     status: "draft",
@@ -599,35 +601,137 @@ export function createRequest(body: RealisationRequestCreate): RealisationReques
     created_at: stamp,
     updated_at: stamp,
   };
+  return req;
+}
+
+export function createRequest(body: RealisationRequestCreate): RealisationRequest {
+  requireWrite();
+  const invoiceIds = body.invoice_ids ?? [];
+  const wanted = body.realisation_ids ?? [];
+  // The API names invoices; the mock falls back to the open records of those invoices when no record is named.
+  const targets = realisationRecs().filter((r) => (wanted.length ? wanted.includes(r.id) : invoiceIds.includes(r.invoice_id)));
+  if (!targets.length || (wanted.length && targets.length !== wanted.length)) throw notFound("realisation_not_found");
+  const packCode = targets[0].pack_code;
+  const rules = mockPackDetails([packCode], packCode).find((d) => d.code === packCode)?.realisation?.requests ?? [];
+  if (!rules.some((r) => r.kind === body.kind)) throw conflict("request_not_in_pack", {});
+  const form = { kind: body.kind, realisation_ids: targets.map((t) => t.id), reason: body.reason, requested_date: body.requested_date, amount: body.amount == null ? null : String(body.amount) };
+  const p = realisationRequestProblem(form, targets);
+  if (p) raise(p);
+  const req = buildRequest(body, targets);
   s().requests.unshift(req);
   emit("realisation_request.drafted", "realisation_request", req.id, {});
   return structuredClone(req);
+}
+
+/**
+ * One request already sent to the bank and waiting for its answer, so "Record approval / rejection" can be tried in demo
+ * mode (the mock has no bank party to send a new one to: the parties fixtures deliberately have none).
+ */
+function seedSentRequest(st: P1State): void {
+  const rec = realisationRecs().find((r) => r.status === "open" && r.deadline);
+  if (!rec) return;
+  const req = buildRequest({ kind: "extension", invoice_ids: [rec.invoice_id], realisation_ids: [rec.id], reason: "Buyer's bank is reconciling the payment.", requested_date: addDays(rec.deadline!, 45) }, [rec], 0);
+  Object.assign(req, { status: "sent", status_label: REQUEST_STATUS_LABELS.sent, letter_document_id: uid(KIND.document, 100), approval_id: uid(KIND.approval, 100), version: 4 });
+  st.requests.push(req);
+  finalLetters.add(req.id);
+}
+
+/**
+ * The mock's document engine has no editor for these letters, so a drafted letter counts as final (otherwise Send could
+ * never be reached in demo mode). `setMockRequestLettersFinal(false)` leaves them as drafts, for the `letter_not_final` refusal.
+ */
+let lettersAutoFinal = true;
+const finalLetters = new Set<string>();
+export function setMockRequestLettersFinal(auto: boolean): void {
+  lettersAutoFinal = auto;
+}
+export function finaliseRequestLetter(id: string): void {
+  finalLetters.add(findRequest(id).id);
 }
 
 /** Draft the letter to the bank: the request gets its document (a redraft keeps the same one). */
 export function draftRequestLetter(id: string): RealisationRequest {
   requireWrite();
   const r = findRequest(id);
-  if (r.status !== "draft") throw conflict("request_closed", { status: r.status_label.toLowerCase() });
+  if (r.status !== "draft") throw conflict("request_not_draft", {});
   if (!r.letter_document_id) r.letter_document_id = uid(KIND.document, 100 + s().requests.indexOf(r));
+  if (lettersAutoFinal) finalLetters.add(r.id);
+  else finalLetters.delete(r.id);
   r.version += 1;
   r.updated_at = now();
   emit("realisation_request.letter_drafted", "realisation_request", r.id, { document_id: r.letter_document_id });
   return structuredClone(r);
 }
 
-/** Propose sending the letter: one pending approval; the request stays a draft until the email is delivered. */
+/**
+ * Propose sending the letter: one pending `send_document` approval in the Approvals mock; the request stays a draft
+ * until that approval is approved (`settleRequestApproval`, wired by the proceeds mock), as the backend does when
+ * the email is delivered. `bank_party_role` (the party must be a bank) is checked by the proceeds adapter, which can read parties.
+ */
 export function sendRequest(id: string, body: RealisationRequestSend, ifMatch?: string | number | null): RealisationRequest {
   requireWrite();
   const r = findRequest(id);
   checkVersion(r.version, ifMatch, true);
-  if (r.status !== "draft") throw conflict("request_closed", { status: r.status_label.toLowerCase() });
-  if (!r.letter_document_id || !body.bank_party_id) throw notFound("request_not_found");
-  r.approval_id = newId(KIND.approval);
+  if (r.status !== "draft") throw conflict("request_not_draft", {});
+  if (!r.letter_document_id) throw conflict("letter_missing", {});
+  if (!finalLetters.has(r.id)) throw conflict("letter_not_final", {});
+  if (!body.contact_ids.length) throw unprocessable("request_contacts_required", undefined, "contact_ids");
+  const approval = proposeMock({
+    action_type: "send_document",
+    action_label: "Send a document",
+    automation: "document_drafting",
+    automation_name: "Document drafting",
+    channel: "email",
+    confidence: "1.0000",
+    decided_at: null,
+    decided_by: null,
+    decided_by_policy: false,
+    edit_diff: null,
+    expires_at: null,
+    final_payload: null,
+    money: null,
+    never_automatic: false,
+    outbox_item_id: null,
+    ai_run_id: null,
+    payload: { subject: `${r.kind_label}: ${r.ref}`, body: body.message ?? "", attachments: [] },
+    reasoning: { summary: "You asked to send the letter to the bank.", signals: [] } as never,
+    recipient: { class_label: null, contacts: [], effective_class: "other", first_contact: false, party_id: body.bank_party_id, party_name: null, recipient_class: "other" },
+    reject_reason: null,
+    risk_flags: [],
+    risk_labels: [],
+    route: "sent_by_person",
+    route_reason: "sent_by_person",
+    route_reason_label: "You sent it for approval",
+    scan_findings: [],
+    sent_by_person: true,
+    subject_id: r.letter_document_id,
+    subject_type: "document",
+    summary: `Letter to the bank: ${r.ref}`,
+    target_system: null,
+    desk: "documentation",
+    subject_ref: r.ref,
+  });
+  r.approval_id = approval.id;
   r.version += 1;
   r.updated_at = now();
   emit("approval.created", "realisation_request", r.id, { approval_id: r.approval_id, action_type: "send_document" });
   return structuredClone(r);
+}
+
+/** Approvals decided the letter's approval: an approved one sends the email (the request becomes `sent`); a refused one frees the request to be sent again. */
+export function settleRequestApproval(approvalId: string, decision: "approved" | "rejected"): boolean {
+  const r = s().requests.find((x) => x.approval_id === approvalId);
+  if (!r || r.status !== "draft") return false;
+  if (decision === "approved") {
+    r.status = "sent";
+    r.status_label = REQUEST_STATUS_LABELS.sent;
+  } else {
+    r.approval_id = null;
+  }
+  r.version += 1;
+  r.updated_at = now();
+  emit("realisation_request.updated", "realisation_request", r.id, { status: r.status });
+  return true;
 }
 
 export function updateRequest(id: string, body: RealisationRequestUpdate, ifMatch?: string | number | null): RealisationRequest {

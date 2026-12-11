@@ -39,7 +39,7 @@ export type RealisationRequestRule = Schema<"RealisationRequestRuleInfo">;
 export type RealisationRequestUpdate = Schema<"RealisationRequestUpdate">;
 export type RealisationRequestSend = Schema<"RealisationRequestSend">;
 export type RealisationRequestQuery = QueryOf<"/realisation-requests">;
-/** What the form asks (the records chosen); the request names their invoices too (`invoice_ids`, the API's key). */
+/** What the form asks (the records chosen); the create body also names their invoices (`invoice_ids`, the API's key). */
 export interface RealisationRequestForm {
   kind: RealisationRequestKind;
   realisation_ids: string[];
@@ -47,7 +47,7 @@ export interface RealisationRequestForm {
   requested_date?: string | null;
   amount?: string | null;
 }
-export type RealisationRequestCreate = Omit<Schema<"RealisationRequestCreate-Input">, "invoice_ids"> & { invoice_ids?: string[] };
+export type RealisationRequestCreate = Schema<"RealisationRequestCreate-Input">;
 
 export interface WriteOptions {
   idempotencyKey?: string;

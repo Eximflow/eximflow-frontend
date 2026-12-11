@@ -2,6 +2,7 @@
 
 // RLS-05 dialogs: raise a request, send its letter for approval, record the bank's decision; plus the pack's allowed
 // kinds and the backend's warnings. A small module of its own so the register can offer "Ask the bank" without the screen.
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, Callout, DateInput, MoneyInput, MultiSelect, PartyPicker, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
@@ -18,11 +19,27 @@ import {
   type RealisationRequestStatus,
   type RealisationRequestWarning,
 } from "@/lib/api/proceeds";
+import { ApiError } from "@/lib/api/core/errors";
 import { packTerm } from "@/lib/packs";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Dialog, useHomePack, useMoneyT, useProceedsT, useWorkspaceDay } from "../shared";
 
 const KINDS: readonly RealisationRequestKind[] = ["extension", "write_off", "reduction"];
+
+/** The backend's refusals (contract error codes) that have their own words in `money.rules.*`. */
+const KNOWN_CODES = ["letter_missing", "letter_not_final", "request_not_draft", "request_not_in_pack", "bank_party_role"] as const;
+type KnownCode = (typeof KNOWN_CODES)[number];
+
+/** One sentence for a failed request action: our translated words for the known codes, else the generic error copy. */
+export function useRequestError(): (err: unknown) => { text: string; code: string | undefined } {
+  const tm = useMoneyT();
+  const errorText = useErrorText();
+  return (err) => {
+    const code = err instanceof ApiError ? err.code : undefined;
+    const known = KNOWN_CODES.find((c) => c === code) as KnownCode | undefined;
+    return { text: known ? tm(`rules.${known}`) : errorText(err), code };
+  };
+}
 
 /** The request kinds the home pack has rules for (empty: "Your country pack has no request rules yet"). */
 export function useAllowedRequestKinds(): { kinds: RealisationRequestKind[]; loading: boolean } {
@@ -50,6 +67,7 @@ export function RequestWarnings({ warnings }: { warnings: readonly RealisationRe
                 {" ("}
                 <a href={source} target="_blank" rel="noreferrer" className="text-action hover:underline">
                   {t("request.warn.source")}
+                  <span className="sr-only"> {t("request.warn.newTab")}</span>
                 </a>
                 {")"}
               </>
@@ -65,7 +83,7 @@ export function RequestWarnings({ warnings }: { warnings: readonly RealisationRe
 export function NewRequestDialog({ open, preselect, initialKind, onClose }: { open: boolean; preselect?: string | null; initialKind?: string | null; onClose: () => void }) {
   const t = useProceedsT();
   const tm = useMoneyT();
-  const errorText = useErrorText();
+  const requestError = useRequestError();
   const toast = useToast();
   const pack = useHomePack();
   const { kinds } = useAllowedRequestKinds();
@@ -93,7 +111,7 @@ export function NewRequestDialog({ open, preselect, initialKind, onClose }: { op
   }
   const declaration = packTerm(pack.code, "exportDeclaration", pack.pack);
   const targets = realisations.items.filter((r) => ids.includes(r.id));
-  const currency = targets[0]?.currency ?? "USD";
+  const currency = targets[0]?.currency ?? realisations.items[0]?.currency ?? pack.pack?.default_currency ?? "";
   const form = { kind, realisation_ids: ids, reason, requested_date: kind === "extension" ? date : null, amount: kind === "extension" ? null : amount || null };
   const p = realisationRequestProblem(form, targets);
   const err = (f: string) => (touched && p?.field === f ? tm(`rules.${p.key}`, p.params ?? {}) : undefined);
@@ -107,7 +125,7 @@ export function NewRequestDialog({ open, preselect, initialKind, onClose }: { op
       toast(t("request.createdToast", { ref: r.ref }), { tone: r.warnings.length ? "warn" : "ok", description: t("request.letterNote") });
       onClose();
     } catch (e) {
-      setError(errorText(e));
+      setError(requestError(e).text);
     }
   }
   return (
@@ -153,7 +171,7 @@ export function NewRequestDialog({ open, preselect, initialKind, onClose }: { op
 /** Pick the bank (a party with the bank role) and its contacts, then propose sending the finalised letter for approval. */
 export function SendRequestDialog({ request: r, onClose }: { request: RealisationRequest; onClose: () => void }) {
   const t = useProceedsT();
-  const errorText = useErrorText();
+  const requestError = useRequestError();
   const toast = useToast();
   const router = useRouter();
   const send = useSendRealisationRequest();
@@ -161,7 +179,7 @@ export function SendRequestDialog({ request: r, onClose }: { request: Realisatio
   const [contacts, setContacts] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const [touched, setTouched] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ text: string; code: string | undefined } | null>(null);
   const list = useContacts(bank || null);
   async function submit() {
     setTouched(true);
@@ -173,9 +191,10 @@ export function SendRequestDialog({ request: r, onClose }: { request: Realisatio
       toast(t("request.sentToast"), { tone: "ok", description: t("request.sentToastBody"), action: approval ? { label: t("request.openApproval"), onClick: () => router.push(subjectHref("approval", approval) ?? "/approvals") } : undefined });
       onClose();
     } catch (e) {
-      setError(errorText(e));
+      setError(requestError(e));
     }
   }
+  const letterHref = subjectHref("document", r.letter_document_id);
   return (
     <Dialog
       open
@@ -215,7 +234,19 @@ export function SendRequestDialog({ request: r, onClose }: { request: Realisatio
           error={touched && bank && !contacts.length ? t("request.contactsRequired") : undefined}
         />
         <Textarea label={t("request.message")} optional value={message} onChange={setMessage} maxLength={1000} />
-        {error && <Callout tone="block">{error}</Callout>}
+        {error && (
+          <Callout tone="block">
+            {error.text}
+            {error.code === "letter_not_final" && letterHref && (
+              <>
+                {" "}
+                <Link href={letterHref} className="text-action hover:underline">
+                  {t("request.openLetter")}
+                </Link>
+              </>
+            )}
+          </Callout>
+        )}
       </form>
     </Dialog>
   );
@@ -224,7 +255,7 @@ export function SendRequestDialog({ request: r, onClose }: { request: Realisatio
 /** Record the bank's answer (approved or rejected), or withdraw the request. */
 export function DecideRequestDialog({ request: r, to, onClose }: { request: RealisationRequest; to: RealisationRequestStatus; onClose: () => void }) {
   const t = useProceedsT();
-  const errorText = useErrorText();
+  const requestError = useRequestError();
   const { today } = useWorkspaceDay();
   const update = useUpdateRealisationRequest();
   const [bankRef, setBankRef] = useState(r.bank_reference ?? "");
@@ -246,7 +277,7 @@ export function DecideRequestDialog({ request: r, to, onClose }: { request: Real
       });
       onClose();
     } catch (e) {
-      setError(errorText(e));
+      setError(requestError(e).text);
     }
   }
   return (

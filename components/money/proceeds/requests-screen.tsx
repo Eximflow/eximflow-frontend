@@ -9,10 +9,9 @@ import { subjectHref } from "@/components/shell/subject-links";
 import { Banner, useToast } from "@/components/ui";
 import { REQUEST_TRANSITIONS, useDraftRealisationRequestLetter, useRealisationRequests, type RealisationRequest, type RealisationRequestStatus } from "@/lib/api/proceeds";
 import { packTerm } from "@/lib/packs";
-import { useErrorText } from "@/lib/i18n/errors";
 import { Amount, ProceedsTabs, StatusPill, useHomePack, useMoneyAccess, useProceedsT, useSetParams, useUrlFlag, useFittedColumns } from "../shared";
 import { NoScheme } from "./realisation-screen";
-import { DecideRequestDialog, NewRequestDialog, RequestWarnings, SendRequestDialog, isWaitingForApproval, useAllowedRequestKinds } from "./request-dialogs";
+import { DecideRequestDialog, NewRequestDialog, RequestWarnings, SendRequestDialog, isWaitingForApproval, useAllowedRequestKinds, useRequestError } from "./request-dialogs";
 
 const STATUSES: RealisationRequestStatus[] = ["draft", "sent", "approved", "rejected", "withdrawn"];
 const tone = (r: RealisationRequest) => (r.status === "approved" ? "ok" : r.status === "rejected" ? "block" : r.status === "sent" || isWaitingForApproval(r) ? "info" : r.status === "draft" ? "warn" : "neutral");
@@ -35,7 +34,7 @@ function Requests() {
   const setParams = useSetParams();
   const router = useRouter();
   const toast = useToast();
-  const errorText = useErrorText();
+  const requestError = useRequestError();
   const { kinds, loading: rulesLoading } = useAllowedRequestKinds();
   const draftLetter = useDraftRealisationRequestLetter();
   const [deciding, setDeciding] = useState<{ r: RealisationRequest; to: RealisationRequestStatus } | null>(null);
@@ -50,7 +49,7 @@ function Requests() {
       const href = subjectHref("document", done.letter_document_id);
       if (href) router.push(href);
     } catch (e) {
-      toast(errorText(e), { tone: "block" });
+      toast(requestError(e).text, { tone: "block" });
     }
   }
   const q = useRealisationRequests();

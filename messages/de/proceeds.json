@@ -241,6 +241,7 @@
       "above_pack_limit": "Über der Grenze, die die Bank üblicherweise erlaubt",
       "limit_not_checked": "Dies konnte nicht mit der Grenze der Bank abgeglichen werden",
       "source": "Quelle",
+      "newTab": "(öffnet in einem neuen Tab)",
       "detail": "Beantragt {actual} {unit}; Grenze {limit} {unit}"
     }
   },

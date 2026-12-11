@@ -179,7 +179,7 @@ function Register() {
                 ...(canWrite && next && next.recorded_by !== "payment" ? [{ id: "record", label: t("realisation.recordStep", { stage: next.name }), onSelect: () => setRecording(r) }] : []),
                 ...(r.filing_draft ? [{ id: "filing", label: t("realisation.filingDraft", { name: r.filing_name ?? "" }), onSelect: () => setFiling(r) }] : []),
                 { id: "invoice", label: t("realisation.openInvoice"), href: `/payments/invoices/${r.invoice_id}` },
-                ...(canWrite && r.status === "open"
+                ...(canWrite && r.status === "open" && !!r.deadline && r.deadline < today
                   ? requestKinds.length
                     ? requestKinds.map((k, i) => ({ id: `ask-${k}`, label: t("request.askBank", { kind: t(`request.kind.${k}`) }), separator: i === 0, href: `/payments/realisation/requests?new=1&realisation=${r.id}&kind=${k}` }))
                     : [{ id: "ask-none", label: t("request.noRules"), disabled: true, separator: true }]

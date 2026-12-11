@@ -7,6 +7,7 @@ import { callOp } from "@/lib/api/core/ops";
 import { setApiMode } from "@/lib/api/core/config";
 import type { Schema } from "@/lib/api/core/typed";
 import { mockMe } from "@/lib/api/me/mock";
+import { useRealisations } from "@/lib/api/proceeds";
 import { proceedsMock } from "@/lib/api/proceeds/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { RealisationScreen } from "../realisation-screen";
@@ -132,6 +133,18 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+/** A mounted reader of the register: the records whose deadlines a decision moves. */
+function RecordDeadlines() {
+  const q = useRealisations({ status: ["open"], limit: 50 });
+  return (
+    <ul aria-label="records">
+      {q.items.slice(0, 1).map((r) => (
+        <li key={r.id}>{`deadline ${r.deadline}`}</li>
+      ))}
+    </ul>
+  );
+}
+
 const openMenu = async (ref: string) => {
   await userEvent.click(await screen.findByRole("button", { name: new RegExp(`Actions for ${ref.replace(/\//g, "\\/")}`) }));
 };
@@ -155,16 +168,33 @@ describe("ac1 raise a request from an overdue record", () => {
     expect(post.body).toMatchObject({ kind: "extension", realisation_ids: [first.id], invoice_ids: [first.invoice_id], requested_date: "2031-12-30" });
     expect(post.headers.get("idempotency-key")).toBeTruthy();
     expect(await screen.findByText("RRQ/26-27/0002 drafted")).toBeTruthy();
-    expect((await screen.findAllByText("Draft")).length).toBeGreaterThan(0);
+    const row = (await screen.findByText("RRQ/26-27/0002", { selector: "span" })).closest<HTMLElement>("[role=row]")!;
+    expect(within(row).getByText("Draft")).toBeTruthy();
   });
 
-  it("the register offers one Ask the bank action per kind the pack allows", async () => {
+  const setDeadlines = (deadline: string) => {
+    const page = realisations as { items: { deadline: string | null }[] };
+    page.items = page.items.map((r) => ({ ...r, deadline }));
+  };
+
+  it("an overdue record offers one Ask the bank action per kind the pack allows", async () => {
     await serve([], { rules: ["extension"] });
+    setDeadlines("2020-01-31");
     renderWithProviders(<RealisationScreen />);
     const actions = await screen.findAllByRole("button", { name: /^Actions for/ });
     await userEvent.click(actions[0]);
     expect(await screen.findByRole("menuitem", { name: "Ask the bank: Extension of time" })).toBeTruthy();
     expect(screen.queryByRole("menuitem", { name: /Ask the bank: Write-off/ })).toBeNull();
+  });
+
+  it("a record that is not overdue has no Ask the bank action", async () => {
+    await serve([]);
+    setDeadlines("2099-01-31");
+    renderWithProviders(<RealisationScreen />);
+    const actions = await screen.findAllByRole("button", { name: /^Actions for/ });
+    await userEvent.click(actions[0]);
+    await screen.findByRole("menuitem", { name: /Open invoice|invoice/i });
+    expect(screen.queryByRole("menuitem", { name: /Ask the bank/ })).toBeNull();
   });
 });
 
@@ -237,15 +267,31 @@ describe("ac3 warnings", () => {
     await serve([request({ warnings: [warning] })]);
     renderWithProviders(<RequestsScreen />);
     expect((await screen.findAllByText(/Above the limit the bank usually allows/)).length).toBeGreaterThan(0);
-    const link = screen.getAllByRole("link", { name: "source" })[0];
+    const link = screen.getAllByRole("link", { name: /^source/ })[0];
     expect(link.getAttribute("href")).toBe("https://rbi.example/master-direction");
   });
 });
 
 describe("ac4 the bank's decision", () => {
-  it("Record approval PATCHes status, date and reference with If-Match and refetches the records", async () => {
-    await serve([request({ status: "sent", status_label: "Sent to the bank", letter_document_id: "doc-1", approval_id: "apr-1", version: 4 })]);
-    renderWithProviders(<RequestsScreen />);
+  it("Record approval PATCHes status, date and reference with If-Match; the records refetch and show the new deadline", async () => {
+    await serve([request({ status: "sent", status_label: "Sent to the bank", letter_document_id: "doc-1", approval_id: "apr-1", version: 4 })], {
+      // The backend moves the record's deadline when an extension is approved.
+      route: (r) => {
+        if (r.method === "PATCH" && r.path === "/realisation-requests/rq1" && r.body?.status === "approved") {
+          const page = realisations as { items: { deadline: string }[] };
+          page.items[0] = { ...page.items[0], deadline: "2027-06-30" };
+        }
+        return undefined;
+      },
+    });
+    const first = (realisations as { items: { deadline: string }[] }).items[0];
+    renderWithProviders(
+      <>
+        <RequestsScreen />
+        <RecordDeadlines />
+      </>,
+    );
+    expect(await screen.findByText(`deadline ${first.deadline}`)).toBeTruthy();
     await openMenu("RRQ/26-27/0001");
     await userEvent.click(await screen.findByRole("menuitem", { name: "Record approval" }));
     const dialog = await screen.findByRole("dialog", { name: "Record approval" });
@@ -261,8 +307,29 @@ describe("ac4 the bank's decision", () => {
     expect(patch.body).toMatchObject({ status: "approved", bank_reference: "SYN-AD-7781" });
     expect(patch.body?.decided_on).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(patch.headers.get("if-match")).toBe('W/"4"');
-    await waitFor(() => expect(calls("GET", /^\/realisation-requests$/).length).toBeGreaterThan(1));
-    expect(calls("GET", /^\/realisations$/).length).toBeGreaterThanOrEqual(before);
+    // The mounted register refetched and shows the moved deadline.
+    expect(await screen.findByText("deadline 2027-06-30")).toBeTruthy();
+    expect(calls("GET", /^\/realisations$/).length).toBeGreaterThan(before);
+  });
+});
+
+describe("refused sends read in our words", () => {
+  it("letter_not_final says to finalise the letter first and links to the document", async () => {
+    await serve([request({ letter_document_id: "doc-1", version: 2 })], {
+      route: (r) => (r.method === "POST" && r.path === "/realisation-requests/rq1/send" ? json({ title: "Conflict", status: 409, code: "letter_not_final", detail: "The letter is still a draft." }, 409) : undefined),
+    });
+    renderWithProviders(<RequestsScreen />);
+    await openMenu("RRQ/26-27/0001");
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Send for approval" }));
+    const dialog = await screen.findByRole("dialog", { name: /Send RRQ\/26-27\/0001 to the bank/ });
+    await userEvent.click(within(dialog).getByRole("combobox", { name: /Bank/ }));
+    await userEvent.click(await screen.findByRole("option", { name: /Harbour Bank/ }));
+    await userEvent.click(within(dialog).getByRole("combobox", { name: /Send to/ }));
+    await userEvent.click(await screen.findByRole("option", { name: /Asha Rao/ }));
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Send for approval" }));
+    expect(await within(dialog).findByText(/Finalise the letter first/)).toBeTruthy();
+    expect(within(dialog).getByRole("link", { name: "Open the letter" }).getAttribute("href")).toBe("/documents/doc-1");
   });
 });
 

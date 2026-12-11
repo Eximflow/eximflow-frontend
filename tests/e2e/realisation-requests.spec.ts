@@ -26,10 +26,23 @@ test.describe("Realisation requests (RLS-05)", () => {
     await expect(page.getByText(/drafted/).first()).toBeVisible();
     const row = page.getByRole("row", { name: /Draft/ }).first();
     await expect(row).toBeVisible();
-    await page.getByRole("button", { name: /^Actions for RRQ/ }).first().click();
+    await row.getByRole("button", { name: /^Actions for RRQ/ }).click();
     await expect(page.getByRole("menuitem", { name: "Draft letter" })).toBeVisible();
     // The letter must exist before it can be sent.
     await expect(page.getByRole("menuitem", { name: "Send for approval" })).toHaveCount(0);
+  });
+
+  test("the request already sent to the bank can have the bank's answer recorded", async ({ page }) => {
+    test.skip(cardTables(page), "desktop flow");
+    await page.goto("/payments/realisation/requests");
+    const row = page.getByRole("row", { name: /Sent to the bank/ }).first();
+    await row.getByRole("button", { name: /^Actions for RRQ/ }).click();
+    await page.getByRole("menuitem", { name: "Record approval" }).click();
+    const dialog = page.getByRole("dialog", { name: "Record approval" });
+    await dialog.getByLabel(/Bank's reference/).fill("SYN-AD-7781");
+    await dialog.getByRole("button", { name: "Record approval" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole("row", { name: /Approved by the bank/ }).first()).toBeVisible();
   });
 
   test("the list fits a phone with no sideways scroll", async ({ page }) => {

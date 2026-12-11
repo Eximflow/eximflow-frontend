@@ -1,7 +1,6 @@
 /** Proceeds over the typed operations (realisation, remittances, certificates, extension / write-off requests). */
 import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
-import type { Schema } from "@/lib/api/core/typed";
 import type { ProceedsApi } from "./api";
 
 export const proceedsHttp: ProceedsApi = {
@@ -19,7 +18,7 @@ export const proceedsHttp: ProceedsApi = {
     return callOp("import_ebrcs", { form, idempotencyKey: opts?.idempotencyKey });
   },
   requests: (query) => callOp("list_realisation_requests", { query }),
-  createRequest: (body, opts) => callOp("create_realisation_request", { body: body as Schema<"RealisationRequestCreate-Input">, idempotencyKey: opts?.idempotencyKey }),
+  createRequest: (body, opts) => callOp("create_realisation_request", { body, idempotencyKey: opts?.idempotencyKey }),
   updateRequest: (id, body, version) => callOp("update_realisation_request", { path: { realisation_request_id: id }, body, ifMatch: etagFor(version) }),
   draftRequestLetter: (id) => callOp("draft_realisation_request_letter", { path: { realisation_request_id: id } }),
   sendRequest: (id, body, version) => callOp("send_realisation_request", { path: { realisation_request_id: id }, body, ifMatch: etagFor(version) }),
