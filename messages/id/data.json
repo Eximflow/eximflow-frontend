@@ -1,0 +1,388 @@
+{
+  "tally": {
+    "title": "Tally",
+    "intro": "Faktur, nota kredit, dan kwitansi dikirim ke Tally melalui jembatan Tally, sebuah program kecil di komputer yang menjalankan Tally. Data akan masuk antrean untuk Tally secara otomatis setelah final.",
+    "readOnly": "Anda dapat melihat pengaturan Tally. Mengubah pemetaan memerlukan izin untuk mengubah pengaturan uang.",
+    "connection": {
+      "not_set_up": "Belum disiapkan",
+      "waiting_for_bridge": "Menunggu jembatan",
+      "offline": "Luring",
+      "online": "Daring"
+    },
+    "status": {
+      "title": "Koneksi",
+      "connection": "Koneksi",
+      "company": "Perusahaan Tally",
+      "notSet": "Belum diatur",
+      "lastSeen": "Terakhir terlihat {when}",
+      "lastSuccess": "Terakhir dikirim {when}",
+      "neverSent": "Belum ada yang dikirim",
+      "waiting": "Menunggu untuk dikirim",
+      "attention": "Perlu perhatian",
+      "failed": "Gagal",
+      "succeeded": "Sudah di Tally",
+      "missingTitle": "Beberapa data belum dapat dikirim"
+    },
+    "bridges": {
+      "title": "Jembatan",
+      "version": "Jembatan {version}",
+      "tallyUnknown": "Versi Tally tidak dilaporkan",
+      "seen": "Terlihat {when}",
+      "companyClosed": "Perusahaan tidak dibuka di Tally pada komputer ini. Bukalah di sana agar data dapat dikirim.",
+      "none": "Belum ada jembatan Tally yang terhubung."
+    },
+    "kinds": {
+      "sales_invoice": "Faktur komersial",
+      "credit_note": "Nota kredit",
+      "debit_note": "Nota debit",
+      "receipt": "Kwitansi",
+      "bank_charges": "Biaya bank",
+      "forex_gain_loss": "Laba atau rugi selisih kurs",
+      "ledger": "Buku besar",
+      "party": "Buku besar mitra"
+    },
+    "log": {
+      "title": "Log sinkronisasi",
+      "meta": "Setiap data yang dikirim ke Tally, terbaru lebih dulu",
+      "filter": "Tampilkan",
+      "kind": "Jenis",
+      "filters": {
+        "all": "Semua",
+        "needs_attention": "Perlu perhatian",
+        "failed": "Gagal",
+        "pending": "Menunggu",
+        "succeeded": "Sudah di Tally"
+      },
+      "kinds": {
+        "all": "Semua jenis",
+        "ledger": "Buku besar pelanggan",
+        "sales_voucher": "Voucher penjualan",
+        "receipt_voucher": "Voucher kwitansi",
+        "credit_note_voucher": "Voucher nota kredit",
+        "debit_note_voucher": "Voucher nota debit",
+        "cancel_voucher": "Pembatalan",
+        "export_masters": "Nama dari Tally"
+      },
+      "empty": "Belum ada yang dikirim ke Tally",
+      "emptyFiltered": "Tidak ada yang cocok dengan filter ini.",
+      "more": "Muat entri yang lebih lama",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, other {# percobaan}}",
+      "retry": "Coba lagi",
+      "retried": "Dimasukkan ke antrean lagi: {ref}",
+      "inTally": "Sudah ada di Tally",
+      "confirmTitle": "Tandai {ref} sebagai sudah ada di Tally?",
+      "confirmBody": "Lakukan ini hanya jika Anda menemukannya di Day Book Tally. EximFlow tidak akan mengirimnya lagi.",
+      "confirm": "Tandai sebagai sudah di Tally",
+      "confirmed": "Ditandai sebagai sudah di Tally"
+    },
+    "map": {
+      "title": "Pemetaan",
+      "meta": "Nama persis seperti di Tally",
+      "groups": {
+        "company": "Perusahaan dan tanggal mulai",
+        "sales": "Penjualan dan catatan",
+        "receipts": "Kwitansi dan bank",
+        "tax": "Pajak dan pembulatan",
+        "customers": "Pelanggan",
+        "rates": "Kurs"
+      },
+      "enabled": "Kirim data ke Tally",
+      "enabledHelp": "Faktur final, nota, dan kwitansi masuk antrean untuk Tally secara otomatis.",
+      "company": "Perusahaan Tally",
+      "companyRequired": "Pilih perusahaan Tally sebelum mengaktifkan pengiriman.",
+      "syncFrom": "Kirim data bertanggal mulai dari",
+      "syncFromHelp": "Kosongkan untuk mengirim semua data.",
+      "salesLedger": "Buku besar penjualan",
+      "creditNoteLedger": "Buku besar nota kredit",
+      "debitNoteLedger": "Buku besar nota debit",
+      "salesVoucher": "Jenis voucher penjualan",
+      "creditNoteVoucher": "Jenis voucher nota kredit",
+      "debitNoteVoucher": "Jenis voucher nota debit",
+      "receiptVoucher": "Jenis voucher kwitansi",
+      "bankLedger": "Buku besar bank",
+      "bankCharges": "Buku besar biaya bank",
+      "forex": "Buku besar laba atau rugi selisih kurs",
+      "roundOff": "Buku besar pembulatan",
+      "customerGroup": "Grup pelanggan",
+      "template": "Nama buku besar pelanggan",
+      "templateHelp": "Disusun dari pelanggan: legal_name, display_name, country atau currency, masing-masing dalam kurung kurawal.",
+      "overrides": "{banks, plural, other {# rekening bank}} dan {parties, plural, other {# pelanggan}} dicatat ke buku besar mereka sendiri.",
+      "currency": "Dicatat dalam {currency}",
+      "rateSource": "Kurs yang digunakan",
+      "rateSources": {
+        "any": "Kurs apa pun yang tersimpan",
+        "reference": "Kurs referensi",
+        "bank": "Kurs bank",
+        "manual": "Kurs yang dimasukkan manual"
+      },
+      "rateMaxAge": "Kurs tertua yang digunakan",
+      "days": "hari",
+      "noNames": "Nama belum dibaca dari Tally. Sampai saat itu, ketik setiap nama persis seperti di Tally.",
+      "namesRead": "Nama dibaca dari Tally {when}",
+      "refresh": "Segarkan nama dari Tally",
+      "refreshed": "Jembatan diminta mengambil nama",
+      "typed": "Gunakan “{name}”",
+      "save": "Simpan pemetaan",
+      "saved": "Pemetaan disimpan",
+      "discard": "Buang perubahan",
+      "conflict": "Orang lain mengubah pemetaan. Muat ulang untuk melihatnya, lalu buat perubahan Anda lagi.",
+      "reload": "Muat ulang"
+    },
+    "keys": {
+      "title": "Kunci jembatan",
+      "meta": "Setiap jembatan Tally masuk dengan kuncinya sendiri",
+      "new": "Kunci baru",
+      "createTitle": "Kunci jembatan baru",
+      "label": "Nama",
+      "labelHelp": "Tempat kunci digunakan, misalnya PC Akuntansi.",
+      "create": "Buat kunci",
+      "empty": "Belum ada kunci",
+      "more": "Tampilkan kunci lainnya",
+      "lastUsed": "Digunakan {when}",
+      "neverUsed": "Belum pernah digunakan",
+      "expires": "Berhenti berfungsi {when}",
+      "states": {
+        "active": "Aktif",
+        "expiring": "Akan kedaluwarsa",
+        "expired": "Kedaluwarsa",
+        "revoked": "Dicabut"
+      },
+      "replace": "Ganti",
+      "replaceTitle": "Ganti {label}?",
+      "replaceBody": "Anda mendapat kunci baru. Kunci lama tetap berfungsi selama 24 jam, sehingga Anda dapat memperbarui berkas kunci di komputer Tally lalu memulai ulang jembatan.",
+      "replaceConfirm": "Ganti kunci",
+      "revoke": "Cabut",
+      "revokeTitle": "Cabut {label}?",
+      "revokeBody": "Jembatan yang memakai kunci ini segera berhenti mengirim ke Tally.",
+      "revokeConfirm": "Cabut kunci",
+      "revoked": "Kunci dicabut",
+      "tokenTitle": "Kunci jembatan baru Anda",
+      "tokenOnce": "Salin sekarang: Anda tidak akan melihatnya lagi. Simpan di berkas kunci pada komputer Tally.",
+      "copy": "Salin kunci",
+      "copied": "Disalin",
+      "done": "Selesai"
+    },
+    "setup": {
+      "title": "Siapkan jembatan Tally",
+      "meta": "Sekali per komputer Tally",
+      "step1": "Di Tally, aktifkan server XML pada port 9000 dan biarkan perusahaan yang dikirimi tetap terbuka.",
+      "step2": "Buat kunci jembatan di bawah Kunci jembatan lalu simpan di berkas pada komputer Tally.",
+      "step3": "Masukkan alamat EximFlow di pengaturan jembatan lalu jalankan pemeriksaannya. Jembatan akan muncul di sini dalam satu menit."
+    },
+    "tile": {
+      "attention": "{count, plural, other {# perlu diperiksa}}"
+    }
+  },
+  "title": "Impor dan ekspor",
+  "intro": "Masukkan data dari lembar yang sudah Anda gunakan, dan keluarkan kapan pun Anda mau. Setiap daftar juga punya Ekspor sendiri.",
+  "importButton": "Impor dari Excel",
+  "show": "Tampilkan",
+  "more": "Tampilkan yang lebih lama",
+  "cancel": "Batal",
+  "imports": {
+    "title": "Impor",
+    "meta": "Tidak ada yang dibuat sebelum Anda mengonfirmasi baris yang dicentang",
+    "rows": "{count, plural, other {# baris}}",
+    "kinds": {
+      "parties": "Mitra",
+      "products": "Produk",
+      "contacts": "Kontak"
+    },
+    "status": {
+      "mapping_proposed": "Kolom yang perlu dicocokkan",
+      "validated": "Baris sudah diperiksa",
+      "completed": "Sudah diimpor",
+      "failed": "Gagal"
+    },
+    "summaryDone": "{created} diimpor, {invalid} perlu diperbaiki, {duplicate} sudah ada",
+    "summaryOpen": "{valid} siap, {invalid} perlu diperbaiki, {duplicate} sudah ada",
+    "continue": "Lanjutkan",
+    "otherKind": "Data lainnya",
+    "unavailable": "Belum tersedia di sini",
+    "empty": {
+      "title": "Belum ada impor",
+      "body": "Masukkan mitra dan produk dari lembar yang sudah Anda gunakan. Unduh templat atau unggah berkas Anda sendiri."
+    },
+    "importFailedAgain": "{count, plural, other {Impor # baris yang gagal lagi}}"
+  },
+  "exports": {
+    "title": "Ekspor",
+    "meta": "Daftar yang Anda ekspor; tautan berlaku selama sehari",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel"
+    },
+    "status": {
+      "queued": "Dalam antrean",
+      "running": "Menyiapkan",
+      "ready": "Siap",
+      "failed": "Gagal",
+      "expired": "Kedaluwarsa"
+    },
+    "size": "{rows} baris · {size}",
+    "preparing": "Menyiapkan berkas…",
+    "download": "Unduh",
+    "linkExpired": "Tautan kedaluwarsa; ekspor lagi",
+    "empty": {
+      "title": "Belum ada ekspor",
+      "body": "Gunakan Ekspor pada daftar mana pun (mitra, pengiriman, faktur) untuk mengunduhnya. Ekspor akan muncul di sini."
+    }
+  },
+  "workspace": {
+    "button": "Ekspor semuanya",
+    "title": "Ekspor ruang kerja lengkap",
+    "meta": "Setiap data, berkas, dan jejak audit",
+    "requested": "Diminta {when}",
+    "status": {
+      "queued": "Dalam antrean",
+      "scheduled": "Dijadwalkan",
+      "running": "Menyiapkan",
+      "ready": "Siap",
+      "retaining": "Disimpan untuk catatan",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan",
+      "failed": "Gagal",
+      "expired": "Kedaluwarsa"
+    },
+    "download": "Unduh ({size})",
+    "dialogTitle": "Ekspor seluruh ruang kerja",
+    "dialogBody": "Satu zip berisi semuanya, dikirim lewat email kepada Anda saat sudah siap.",
+    "point1": "Data dalam CSV dan JSON, berkas dalam format aslinya, dan seluruh log audit.",
+    "point2": "Tautan unduhan dikirim lewat email kepada pemilik dan berlaku selama 7 hari.",
+    "point3": "Ruang kerja yang besar dapat memerlukan waktu hingga satu jam.",
+    "confirm": "Mulai ekspor lengkap",
+    "started": "Ekspor dimulai. Tautannya akan dikirim lewat email saat siap.",
+    "running": "Sebuah ekspor sedang disiapkan. Tunggu hingga selesai.",
+    "listsNote": "Hanya butuh satu daftar?",
+    "listsLink": "Gunakan Ekspor pada daftar tersebut."
+  },
+  "accounting": {
+    "intro": "Faktur, nota kredit, nota debit, pelanggan, dan kwitansi dikirim ke {provider} saat sudah final. Semua yang terkirim tercantum di bawah.",
+    "readOnly": "Anda dapat melihat cara pengaturannya. Menghubungkan, memetakan, dan mengirim ulang memerlukan izin untuk mengelola integrasi.",
+    "connect": "Hubungkan {provider}",
+    "disconnect": "Putuskan",
+    "disconnectTitle": "Putuskan {provider}?",
+    "disconnectBody": "Sinkronisasi berhenti dan masuknya dilupakan. Log sinkronisasi tetap ada, dan yang sudah ada di pembukuan Anda tidak diubah.",
+    "disconnected": "{provider} diputuskan",
+    "state": {
+      "not_connected": "Belum terhubung",
+      "connected": "Terhubung",
+      "needs_reconnect": "Perlu dihubungkan ulang"
+    },
+    "status": {
+      "title": "Koneksi",
+      "lastSuccess": "Terakhir dikirim {when}",
+      "neverSent": "Belum ada yang dikirim",
+      "organisation": "Organisasi",
+      "notConnected": "Belum terhubung",
+      "connectedSince": "Terhubung",
+      "queued": "Dalam antrean",
+      "waiting": "Menunggu pemetaan",
+      "failed": "Gagal",
+      "doneToday": "Dikirim hari ini"
+    },
+    "reconnect": {
+      "title": "Hubungkan ulang {provider} agar sinkronisasi tetap berjalan",
+      "body": "{provider} meminta Anda masuk lagi. Entri menunggu dan akan dikirim setelah Anda menghubungkan ulang.",
+      "action": "Hubungkan ulang {provider}"
+    },
+    "blocked": {
+      "title": "Putuskan {current} terlebih dahulu",
+      "open": "Buka {current}"
+    },
+    "return": {
+      "connected": "{provider} terhubung",
+      "errorTitle": "{provider} belum terhubung",
+      "errors": {
+        "oauth_state_invalid": "Tautan masuk sudah kedaluwarsa atau sudah dipakai. Hubungkan lagi.",
+        "oauth_denied": "Akses tidak diizinkan di halaman masuk. Hubungkan lagi dan izinkan akses.",
+        "oauth_exchange_failed": "Halaman masuk penyedia tidak menerima koneksi. Hubungkan lagi.",
+        "oauth_failed": "Koneksi tidak dapat diselesaikan. Coba hubungkan lagi.",
+        "accounting_already_connected": "Putuskan pembukuan lain terlebih dahulu, lalu hubungkan yang ini.",
+        "unknown_provider": "Ini bukan layanan pembukuan yang dihubungkan EximFlow.",
+        "other": "Terjadi kesalahan saat menghubungkan. Coba lagi."
+      }
+    },
+    "map": {
+      "title": "Pemetaan",
+      "meta": "Pilih nama setiap akun, pajak, dan item EximFlow di {provider}.",
+      "groups": {
+        "accounts": "Akun",
+        "taxes": "Pajak",
+        "items": "Item",
+        "bank_accounts": "Rekening bank"
+      },
+      "accountKeys": {
+        "export_sales": "Penjualan ekspor",
+        "domestic_sales": "Penjualan dalam negeri",
+        "credit_notes": "Nota kredit",
+        "debit_notes": "Nota debit",
+        "bank_charges": "Biaya bank"
+      },
+      "itemKeys": {
+        "sales": "Barang yang dijual pada faktur"
+      },
+      "taxDefault": "Faktur tanpa perlakuan pajak",
+      "bankDefault": "Rekening bank lainnya",
+      "choose": "Pilih di {provider}",
+      "noOptions": "Tidak ada yang dapat dipilih di {provider}",
+      "missingTitle": "Belum dipetakan",
+      "waitingNote": "{count, plural, other {# entri menunggu pemetaan dan mulai dikirim saat Anda menyimpan.}}",
+      "save": "Simpan pemetaan",
+      "saveWaiting": "Simpan dan kirim {count, plural, other {# entri yang menunggu}}",
+      "saved": "Pemetaan disimpan",
+      "conflict": "Seseorang mengubah pemetaan ini setelah Anda memuatnya. Muat ulang untuk melihat versi mereka.",
+      "reload": "Muat ulang",
+      "optionsFailed": "Daftar akun {provider} tidak dapat dimuat.",
+      "optionsRetry": "Coba lagi"
+    },
+    "log": {
+      "title": "Log sinkronisasi",
+      "meta": "Semua yang sudah dikirim, atau menunggu untuk dikirim, terbaru lebih dulu.",
+      "filter": "Filter menurut status",
+      "filters": {
+        "all": "Semua",
+        "waiting": "Menunggu",
+        "failed": "Gagal",
+        "pending": "Dalam antrean",
+        "done": "Terkirim"
+      },
+      "empty": "Belum ada yang dikirim.",
+      "emptyFiltered": "Tidak ada entri dengan status ini.",
+      "more": "Muat lainnya",
+      "retry": "Coba lagi",
+      "retried": "Mengirim {ref} lagi",
+      "notRetryable": "Entri ini tidak dapat dikirim ulang. Mungkin sudah terkirim atau dibatalkan.",
+      "attempts": "{count} percobaan",
+      "recordTypes": {
+        "contact": "Pelanggan",
+        "invoice": "Faktur",
+        "credit_note": "Nota kredit",
+        "debit_note": "Nota debit",
+        "payment": "Kwitansi"
+      },
+      "actions": {
+        "create": "Buat",
+        "update": "Perbarui",
+        "void": "Batalkan"
+      },
+      "statuses": {
+        "pending": "Dalam antrean",
+        "waiting": "Menunggu",
+        "sending": "Mengirim",
+        "done": "Terkirim",
+        "failed": "Gagal",
+        "cancelled": "Dibatalkan"
+      }
+    },
+    "card": {
+      "about": "Posting faktur, nota kredit, dan kwitansi ke {provider}.",
+      "setUp": "Siapkan {provider}",
+      "open": "Buka",
+      "doneToday": "{count, plural, other {# disinkronkan hari ini}}",
+      "waiting": "{count, plural, other {# menunggu pemetaan}}",
+      "failed": "{count} gagal"
+    }
+  }
+}
