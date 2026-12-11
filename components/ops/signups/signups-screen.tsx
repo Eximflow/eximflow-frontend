@@ -195,12 +195,12 @@ function SignupsList({ rows, status, canDecide, onDecide }: { rows: OpsSignup[];
                 {r.country}
               </span>
             </div>
-            <dl className="m-0 mt-2 grid grid-cols-1 gap-y-1 text-[12.5px] text-ink-2">
+            <div className="mt-2 grid grid-cols-1 gap-y-1 text-[12.5px] text-ink-2">
               <div>{rolesOf(r, t)}</div>
               <div className="break-all">{r.creator_email ?? "—"}</div>
               <div className="tabular-nums text-ink-3">{when(r.created_at)}</div>
               {extra(r) && <div className="text-ink-3">{extra(r)}</div>}
-            </dl>
+            </div>
             {showActions && <div className="mt-3">{actions(r)}</div>}
           </li>
         ))}
