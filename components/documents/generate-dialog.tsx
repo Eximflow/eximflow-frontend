@@ -28,9 +28,25 @@ import {
   type GenerateRequest,
   type RecordKind,
 } from "@/lib/api/documents";
-import { COMPOSE_TYPES, composeSubject, documentLocale, pickTemplate, variantFor } from "@/lib/api/documents/logic";
+import { AD_LETTER_PURPOSES, COMPOSE_TYPES, PACK_REFUSALS, composeSubject, documentLocale, fixHref, offeredTypes, pickTemplate, purposeFor, typePurposes, variantFor } from "@/lib/api/documents/logic";
+import { useWorkspace } from "@/lib/api/workspace/hooks"; // new document types
 import { subjectHref } from "@/components/shell/subject-links";
 import { HtmlSheet, useDocT, useErrorCopy, useTypeNames } from "./shared";
+
+/** What the dialog shows when drafting or the preview is refused: the sentence, whether something is missing, and the API's code. */
+interface Problem {
+  text: string;
+  missing: boolean;
+  code?: string;
+  purposes?: string[];
+}
+
+function problemOf(e: unknown, errorText: (e: unknown) => string): Problem {
+  const code = isApiError(e) ? e.code : undefined;
+  const list = isApiError(e) ? e.problem.details?.purposes : undefined;
+  const purposes = Array.isArray(list) ? list.filter((p): p is string => typeof p === "string") : undefined;
+  return { text: errorText(e), missing: isApiError(e, "validation") || isApiError(e, "conflict"), code, ...(purposes?.length ? { purposes } : {}) };
+}
 
 const SUBJECT_PARAM: Record<RecordKind, keyof Pick<GenerateRequest, "shipment_id" | "sales_order_id" | "quotation_id" | "purchase_order_id">> = {
   shipment: "shipment_id",
@@ -76,7 +92,16 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
   const [templateId, setTemplateId] = useState("");
   const [docDate, setDocDate] = useState<string | null>(null);
   const [aiAssist, setAiAssist] = useState(false);
-  const [problem, setProblem] = useState<{ text: string; missing: boolean } | null>(null);
+  const [problem, setProblem] = useState<Problem | null>(null);
+  // new document types: what an AD bank letter is for, and the purposes the API named when it refused ours
+  const [purpose, setPurpose] = useState("");
+  const [apiPurposes, setApiPurposes] = useState<string[] | null>(null);
+  const changeType = (next: ComposeDocType) => {
+    setType(next);
+    setPurpose("");
+    setApiPurposes(null);
+    setProblem(null);
+  };
 
   // A different kind of record when the type changes (CI → shipment, PI → sales order).
   const [lastKind, setLastKind] = useState(kind);
@@ -92,29 +117,41 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
   const templates = useTemplates(type, { enabled: open });
   const builtins = useBuiltinTemplates();
   const variants = useTemplateVariants(type);
-  const existing = useGeneratedDocuments({ type, [SUBJECT_PARAM[kind]]: recordId || undefined }, { enabled: open && !!recordId, limit: 20 });
+  // The generated row does not say which purpose a letter to the AD bank was for, so none is offered as the latest.
+  const existing = useGeneratedDocuments({ type, [SUBJECT_PARAM[kind]]: recordId || undefined }, { enabled: open && !!recordId && type !== "AD_LETTER", limit: 20 });
+  const country = useWorkspace().data?.country; // new document types: the pack documents follow the home country
+  const purposes = typePurposes(type, apiPurposes ? { purposes: apiPurposes } : null);
 
   const variant = variantFor(variants.data ?? [], type, brief.data?.party_id);
   const locale = documentLocale({ variant, buyerLanguage: brief.data?.party_language });
   const picked = pickTemplate(templates.items, builtins.data ?? [], type, { locale, variant: variant ? null : undefined, templateId: templateId || null });
   const printedLocale = picked.kind === "workspace" ? picked.template.locale : (picked.template?.locale ?? "en");
 
-  const latest = existing.items.find((g) => g.status !== "superseded");
+  const latest = type === "AD_LETTER" ? undefined : existing.items.find((g) => g.status !== "superseded");
   const finalised = latest && latest.status === "issued";
 
   const request = useMemo<GenerateRequest | null>(
-    () => (recordId ? { type, [SUBJECT_PARAM[kind]]: recordId, template_id: templateId || null, doc_date: docDate, ai_assist: false } : null),
-    [type, kind, recordId, templateId, docDate],
+    () => {
+      if (!recordId || (type === "AD_LETTER" && !purpose)) return null;
+      const chosen = purposeFor(type, purpose);
+      return { type, [SUBJECT_PARAM[kind]]: recordId, template_id: templateId || null, doc_date: docDate, ai_assist: false, ...(chosen ? { purpose: chosen } : {}) };
+    },
+    [type, kind, recordId, templateId, docDate, purpose],
   );
   const debounced = useDebounced(request, 350);
   const preview = useDocumentPreview(debounced, { enabled: open && !!debounced });
   // What the preview says is missing shows until the person changes the request; a failed draft says why.
-  const previewProblem = preview.error ? { text: errorText(preview.error), missing: isApiError(preview.error, "validation") || isApiError(preview.error, "conflict") } : null;
+  const previewProblem = preview.error ? problemOf(preview.error, errorText) : null;
+  // A refused purpose in the preview also brings the API's own list.
+  if (previewProblem?.purposes && previewProblem.purposes.join() !== apiPurposes?.join()) setApiPurposes(previewProblem.purposes);
   const shown = problem ?? previewProblem;
+  // The API's own list of purposes replaces ours, and the field says what is wrong.
+  const purposeProblem = shown && (shown.code === "purpose_required" || shown.code === "purpose_unknown") ? shown : null;
+  const purposeList = purposeProblem?.purposes ?? apiPurposes ?? purposes;
 
   const typeOptions = useMemo<Option[]>(
-    () => COMPOSE_TYPES.map((c) => ({ value: c.type, label: typeName(c.type), hint: c.type, group: t(`generate.groups.${c.subject}`) })),
-    [typeName, t],
+    () => offeredTypes(COMPOSE_TYPES, builtins.data, country).map((c) => ({ value: c.type, label: typeName(c.type), hint: c.type, group: t(`generate.groups.${c.subject}`) })),
+    [typeName, t, builtins.data, country],
   );
   const recordOptions = useMemo<Option[]>(() => {
     const list = (records.data ?? []).map((r) => ({ value: r.id, label: r.ref, hint: r.party_name ?? undefined }));
@@ -138,11 +175,16 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
       onClose();
       router.push(`/documents/${gen.document_id}/edit`);
     } catch (e) {
-      setProblem({ text: errorText(e), missing: isApiError(e, "validation") || isApiError(e, "conflict") });
+      const next = problemOf(e, errorText);
+      if (next.purposes) setApiPurposes(next.purposes);
+      setProblem(next);
     }
   };
 
   const recordHref = recordId ? subjectHref(kind, recordId) : null;
+  const purposeLabel = (p: string) => (AD_LETTER_PURPOSES.includes(p) ? t(`generate.purpose.options.${p}` as "generate.purpose.options.bill_submission") : p.replace(/_/g, " "));
+  // new document types: the screen that fixes what the refusal names
+  const fix = shown?.code ? PACK_REFUSALS[shown.code] : null;
 
   return (
     <Dialog
@@ -178,7 +220,22 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
             void draft();
           }}
         >
-          <Select label={t("generate.type")} value={type} onChange={(v) => setType(v as ComposeDocType)} options={typeOptions} />
+          <Select label={t("generate.type")} value={type} onChange={(v) => changeType(v as ComposeDocType)} options={typeOptions} />
+          {type === "AD_LETTER" && (
+            <Select
+              label={t("generate.purpose.label")}
+              required
+              value={purpose}
+              onChange={(v) => {
+                setPurpose(v);
+                setProblem(null);
+              }}
+              options={purposeList.map((p) => ({ value: p, label: purposeLabel(p) }))}
+              placeholder={t("generate.purpose.placeholder")}
+              hint={t("generate.purpose.hint")}
+              error={purposeProblem?.text}
+            />
+          )}
           <Combobox
             label={t(`generate.record.${kind}`)}
             value={recordId}
@@ -232,14 +289,20 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
             )}
           </div>
 
-          {shown && (
+          {shown && !purposeProblem && (
             <div role="alert" className={cn("flex flex-col gap-2 rounded-card border px-3.5 py-3 text-[13px]", shown.missing ? "border-warn-line bg-warn-tint text-warn-ink" : "border-block-line bg-block-tint text-block-ink")}>
               <span className="flex items-center gap-2 font-medium">
                 <IconAlert size={14} />
                 {shown.missing ? t("generate.missingTitle") : t("generate.failedTitle")}
               </span>
               <span className="leading-[18px]">{shown.text}</span>
-              {shown.missing && recordHref && (
+              {shown.missing && fix && recordId && (
+                <Link href={fixHref(fix, recordId)} className="inline-flex items-center gap-1 self-start font-medium text-action hover:underline">
+                  {t(`generate.fix.${fix}`)}
+                  <IconArrowRight size={13} className="rtl:-scale-x-100" />
+                </Link>
+              )}
+              {shown.missing && !fix && recordHref && (
                 <Link href={recordHref} className="inline-flex items-center gap-1 self-start font-medium text-action hover:underline">
                   {t(`generate.fixIn.${kind}`)}
                   <IconArrowRight size={13} className="rtl:-scale-x-100" />

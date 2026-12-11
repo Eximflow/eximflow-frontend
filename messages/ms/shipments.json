@@ -412,7 +412,8 @@
       "gross": "Berat kasar",
       "volume": "Isipadu",
       "value": "Nilai",
-      "marks": "Tanda dan nombor"
+      "marks": "Tanda dan nombor",
+      "taxRate": "Kadar cukai"
     },
     "totals": {
       "title": "Jumlah",
@@ -440,8 +441,12 @@
       "net_over_gross": "Berat bersih lebih daripada berat kasar.",
       "negative": "Ini tidak boleh negatif.",
       "not_a_number": "Masukkan nombor.",
-      "hs_code_format": "Kod HS mempunyai 6 hingga 10 digit, seperti 3204.17 atau 32041700."
-    }
+      "hs_code_format": "Kod HS mempunyai 6 hingga 10 digit, seperti 3204.17 atau 32041700.",
+      "tax_rate_range": "Masukkan kadar dari 0 hingga 100 dengan sehingga 4 tempat perpuluhan"
+    },
+    "taxRateLabel": "Kadar cukai %",
+    "taxRateHint": "Kadar GST, VAT atau cukai jualan ke atas barang ini di negara anda",
+    "taxRateNotStated": "Tidak dinyatakan"
   },
   "milestones": {
     "addTitle": "Tambah mercu tanda",

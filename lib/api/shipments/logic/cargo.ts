@@ -5,6 +5,9 @@
  */
 import type { ShipmentLine, ShipmentLineCreate, ShipmentLineUpdate } from "../types";
 import * as dec from "./decimal";
+import { isTaxRate } from "@/lib/api/core/tax-rate";
+
+export { isTaxRate, taxRateText } from "@/lib/api/core/tax-rate";
 
 /* ---------------- units ---------------- */
 
@@ -129,7 +132,8 @@ export type LineIssueCode =
   | "net_over_gross"
   | "negative"
   | "not_a_number"
-  | "hs_code_format";
+  | "hs_code_format"
+  | "tax_rate_range";
 
 export interface LineIssue {
   field: string;
@@ -177,6 +181,8 @@ export function validateLine(input: LineInput, others: readonly ShipmentLine[], 
   }
   const hs = str(merged.hs_code);
   if (hs && !/^\d{4}(\.?\d{2}){0,3}$/.test(hs.replace(/\s/g, ""))) issues.push({ field: "hs_code", code: "hs_code_format", message: "An HS code has 6 to 10 digits, like 3204.17 or 32041700." });
+  const rate = str(merged.tax_rate_pct);
+  if (rate !== null && !isTaxRate(rate)) issues.push({ field: "tax_rate_pct", code: "tax_rate_range", message: "Enter a rate from 0 to 100 with up to 4 decimals." });
   return issues;
 }
 

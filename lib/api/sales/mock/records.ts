@@ -198,6 +198,7 @@ export function buildSalesOrderLines(input: readonly SalesOrderLineIn[]): SalesO
     cost_source: ln.unit_cost === null || ln.unit_cost === undefined ? null : "manual",
     cost_source_ref: null,
     supplier_id: ln.supplier_id ?? null,
+    tax_rate_pct: ln.tax_rate_pct === null || ln.tax_rate_pct === undefined ? null : dec(String(ln.tax_rate_pct)).toFixed(4),
     quotation_line_id: null,
     cancelled_qty: "0",
     opening_shipped_qty: "0",

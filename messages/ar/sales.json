@@ -159,7 +159,11 @@
     "destinationCountry": "دولة الوجهة",
     "destinationPort": "ميناء التفريغ",
     "notes": "ملاحظات",
-    "source": "المصدر"
+    "source": "المصدر",
+    "taxRate": "نسبة الضريبة",
+    "taxRatePct": "نسبة الضريبة ٪",
+    "taxRateNotStated": "غير مذكور",
+    "taxRateRange": "أدخل نسبة من 0 إلى 100 بحد أقصى 4 منازل عشرية"
   },
   "tabs": {
     "overview": "نظرة عامة",
