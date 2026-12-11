@@ -1,0 +1,221 @@
+{
+  "title": "Operasyon",
+  "greeting": "{greeting}, {name}",
+  "actions": {
+    "import": "Excel'den içe aktar",
+    "newShipment": "Yeni sevkiyat",
+    "newShipmentKw": "sevkiyat oluştur rezervasyon ihracat ithalat yeni"
+  },
+  "shortcuts": {
+    "refresh": "Operasyon ana sayfasını yenile",
+    "next": "Sonraki öğe",
+    "prev": "Önceki öğe"
+  },
+  "errors": {
+    "summary": "Operasyon özeti yüklenemedi"
+  },
+  "decisions": {
+    "cta": "{count, plural, one {# karar sizi bekliyor} other {# karar sizi bekliyor}}",
+    "line": "{count, plural, one {# karar sizi bekliyor.} other {# karar sizi bekliyor.}}",
+    "none": "Kararınızı bekleyen bir şey yok.",
+    "review": "İncele",
+    "oldest": "en eski"
+  },
+  "overnight": {
+    "done": "{count, plural, one {Gece boyunca # görev tamamlandı.} other {Gece boyunca # görev tamamlandı.}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "Sıradaki kesin kesim zamanı",
+    "left": "{label}: {time} kaldı",
+    "calendar": "Tüm son tarihler",
+    "none": "Yaklaşan kesim zamanı yok",
+    "noneBody": "Rezervasyonlarınızdan gelen kesim zamanları burada canlı geri sayımla görünür."
+  },
+  "documents": {
+    "title": "Sevke hazır belgeler",
+    "all": "Belgeler",
+    "ringLabel": "Belgelerin %{pct} hazır",
+    "mismatches": "engelleyen uyuşmazlık",
+    "awaited": "diğerlerinden beklenen",
+    "inReview": "incelemede",
+    "ready": "doğrulandı ve hazır",
+    "reviewMismatches": "{count, plural, one {Uyuşmazlığı inceleyin} other {# uyuşmazlığı inceleyin}}"
+  },
+  "money": {
+    "title": "Hareketteki para",
+    "all": "Ödemeler",
+    "unavailable": "Alacaklar şu anda kullanılamıyor.",
+    "outstanding": "Açık alacaklar",
+    "nothingOutstanding": "Açık alacak yok.",
+    "hidden": "Rolünüz için gizli",
+    "invoices": "{count, plural, one {# fatura} other {# fatura}}",
+    "overdue": "{count, plural, =0 {Gecikmiş fatura yok} one {# gecikmiş fatura} other {# gecikmiş fatura}}",
+    "reminders": "{count, plural, =0 {Bekleyen hatırlatma yok} one {# hatırlatma bekliyor} other {# hatırlatma bekliyor}}",
+    "remindersHint": "Taslak hazır, onay bekliyor",
+    "realisation": "{count, plural, one {İhracat bedeli tahsili bekleyen # ihracat} other {İhracat bedeli tahsili bekleyen # ihracat}}"
+  },
+  "atRisk": {
+    "title": "Riskli",
+    "all": "Tüm sevkiyatlar",
+    "none": "Riskte bir şey yok",
+    "noneBody": "Kesim zamanını, belgeyi ya da ödemeyi kaçırabilecek sevkiyatlar burada görünür.",
+    "noReason": "İncelenmeli",
+    "etd": "ETD {date}",
+    "noEtd": "ETD yok"
+  },
+  "tasks": {
+    "title": "Vadesi gelen görevlerim",
+    "all": "Tüm görevler",
+    "completed": "“{title}” tamamlandı",
+    "failed": "Görev güncellenemedi. Yeniden deneyin.",
+    "none": "Bugün ya da yarın vadesi dolan bir şey yok",
+    "noneBody": "Size atanmış, vade tarihi olan görevler burada görünür.",
+    "more": "{count, plural, one {Yakında vadesi dolacak # görev daha} other {Yakında vadesi dolacak # görev daha}}",
+    "new": "Yeni görev",
+    "group": {
+      "overdue": "Gecikmiş",
+      "today": "Bugün",
+      "tomorrow": "Yarın"
+    }
+  },
+  "phases": {
+    "title": "Aşamaya göre sevkiyatlar",
+    "all": "{count, plural, one {# sevkiyat} other {# sevkiyat}}"
+  },
+  "ai": {
+    "title": "Yapay zekâ çalışıyor",
+    "all": "Yapay zekâ etkinliği",
+    "none": "Dünden beri yapay zekâ çalışması yok.",
+    "byAutomation": "Otomasyona göre işler"
+  },
+  "activity": {
+    "title": "Son etkinlik",
+    "all": "Tüm etkinlik",
+    "none": "Bugün henüz bir şey olmadı.",
+    "someone": "Biri",
+    "ai": "Yapay zekâ",
+    "system": "EximFlow",
+    "viewRun": "Yapay zekâ çalışmasını görüntüle",
+    "subject": {
+      "shipment": "Sevkiyat",
+      "sales_order": "Satış siparişi",
+      "purchase_order": "Satın alma siparişi",
+      "quotation": "Teklif",
+      "invoice": "Fatura",
+      "party": "Cari",
+      "document": "Belge",
+      "message_thread": "Yazışma",
+      "task": "Görev",
+      "letter_of_credit": "Akreditif",
+      "payment": "Ödeme",
+      "approval": "Onay",
+      "other": "Kayıt"
+    }
+  },
+  "firstRun": {
+    "title": "Operasyon ana sayfanız çalıştıkça dolar",
+    "body": "Bir sevkiyat ekleyin ya da açık sevkiyatlarınızı Excel'den içe aktarın. Kesim zamanları, belgeler, para ve görevler o zaman her sabah burada görünür.",
+    "hint": "Siz onaylamadan hiçbir şey bir yere gönderilmez."
+  },
+  "days": {
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "tomorrow": "Yarın"
+  },
+  "activityPage": {
+    "title": "Etkinlik",
+    "noun": "olay",
+    "meta": "İnsanların, yapay zekânın ve EximFlow'un yaptığı her şey, en yeniden eskiye.",
+    "search": "Etkinlikte ara",
+    "empty": "Bu aralıkta bir şey olmadı",
+    "emptyBody": "Sevkiyatlardaki, siparişlerdeki, belgelerdeki, paradaki ve görevlerdeki değişiklikler gerçekleştikçe burada görünür.",
+    "loadMore": "Daha önceki etkinliği yükle",
+    "filteredNote": "Filtreler yalnızca şu ana kadar yüklenen etkinliğe uygulanır. Daha geriye bakmak için daha önceki etkinliği yükleyin.",
+    "fields": {
+      "person": "Kişi",
+      "record": "Kayıt türü",
+      "when": "Tarih"
+    },
+    "quick": {
+      "ai": "Yapay zekâ",
+      "people": "Kişiler",
+      "shipments": "Sevkiyatlar",
+      "week": "Son 7 gün"
+    },
+    "tabsLabel": "Etkinlik görünümleri",
+    "tabFeed": "Hepsi"
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "unreadMeta": "{count, plural, one {# okunmamış} other {# okunmamış}}",
+    "caughtUp": "Hepsini gördünüz",
+    "preferences": "Bildirim ayarları",
+    "markAll": "Tümünü okundu olarak işaretle",
+    "allRead": "Tüm bildirimler okundu olarak işaretlendi",
+    "failed": "Bildirimler güncellenemedi. Yeniden deneyin.",
+    "tabsLabel": "Bildirimleri göster",
+    "tabs": {
+      "all": "Tümü",
+      "unread": "Okunmamış"
+    },
+    "empty": "Henüz bildirim yok",
+    "emptyUnread": "Hepsini gördünüz",
+    "emptyBody": "Sizden bir şey bekleyen atamalar, anılmalar, onaylar ve son tarihler burada görünür.",
+    "unread": "Okunmamış",
+    "open": "Aç",
+    "markRead": "Okundu olarak işaretle: “{title}”",
+    "loadMore": "Daha eski bildirimleri yükle"
+  },
+  "calendar": {
+    "title": "Son tarihler",
+    "meta": "Kesim zamanları, sefer günleri, akreditif tarihleri, ödemeler ve süresi dolan belgeler tek takvimde.",
+    "viewLabel": "Takvim görünümü",
+    "month": "Ay",
+    "agenda": "Ajanda",
+    "prev": "Önceki ay",
+    "next": "Sonraki ay",
+    "today": "Bugün",
+    "count": "{count, plural, =0 {Son tarih yok} one {# son tarih} other {# son tarih}}",
+    "kindsLabel": "Son tarih türlerini göster",
+    "clearKinds": "Tüm türleri göster",
+    "more": "+{count} daha",
+    "dayPanel": "Seçili gündeki son tarihler",
+    "closeDay": "Kapat",
+    "allDay": "Tüm gün",
+    "zones": "{place} · {viewer} (sizin saatiniz)",
+    "nextWeek": "Sonraki 7 gün",
+    "nothingNextWeek": "Sonraki 7 günde son tarih yok.",
+    "empty": "Bu ay son tarih yok",
+    "emptyBody": "Ayı değiştirin ya da daha fazla son tarih türü gösterin.",
+    "kinds": {
+      "cutoff": "Kesim zamanları",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "Akreditif ibrazı",
+      "lc_expiry": "Akreditif son geçerlilik tarihi",
+      "payment_due": "Vadesi gelen ödemeler",
+      "realisation_due": "İhracat bedeli tahsili vadesi",
+      "licence_expiry": "Lisans bitişi",
+      "certificate_expiry": "Sertifika bitişi",
+      "task_due": "Görevler"
+    }
+  },
+  "attention": {
+    "held": "Kontrol etmeniz için şüpheli bir mesaj tutuldu",
+    "reminder": "Hatırlatma: {title}",
+    "promiseLate": "Bir yazışmadaki bir söz geç kaldı; takip taslağı hazırlandı"
+  },
+  "myCalls": {
+    "tab": "Aramalarım ve toplantılarım",
+    "meta": "Her kayıt genelinde kaydettiğiniz aramalar ve toplantılar.",
+    "kind": "Tür",
+    "allKinds": "Tüm türler",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "clear": "Filtreleri temizle",
+    "empty": "Kaydedilmiş arama ya da toplantı yok",
+    "emptyBody": "Bir kayıtta kaydettiğiniz aramalar ve toplantılar burada görünür.",
+    "utcHint": "UTC günü"
+  }
+}
