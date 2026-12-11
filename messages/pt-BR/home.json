@@ -1,0 +1,221 @@
+{
+  "title": "Operações",
+  "greeting": "{greeting}, {name}",
+  "actions": {
+    "import": "Importar do Excel",
+    "newShipment": "Novo embarque",
+    "newShipmentKw": "criar embarque reserva exportação importação"
+  },
+  "shortcuts": {
+    "refresh": "Atualizar a página inicial de operações",
+    "next": "Próximo item",
+    "prev": "Item anterior"
+  },
+  "errors": {
+    "summary": "Não foi possível carregar o resumo de operações"
+  },
+  "decisions": {
+    "cta": "{count, plural, one {# decisão aguarda você} other {# decisões aguardam você}}",
+    "line": "{count, plural, one {# decisão aguarda você.} other {# decisões aguardam você.}}",
+    "none": "Nada aguarda sua decisão.",
+    "review": "Revisar",
+    "oldest": "mais antiga"
+  },
+  "overnight": {
+    "done": "{count, plural, one {# tarefa concluída durante a noite.} other {# tarefas concluídas durante a noite.}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "Próximo prazo final",
+    "left": "{label}: faltam {time}",
+    "calendar": "Todos os prazos",
+    "none": "Nenhum prazo final se aproximando",
+    "noneBody": "Os prazos finais de seus embarques aparecem aqui com contagem regressiva ao vivo."
+  },
+  "documents": {
+    "title": "Documentos prontos para embarque",
+    "all": "Documentos",
+    "ringLabel": "{pct} por cento dos documentos prontos",
+    "mismatches": "divergências que bloqueiam",
+    "awaited": "aguardando de terceiros",
+    "inReview": "em revisão",
+    "ready": "verificados e prontos",
+    "reviewMismatches": "{count, plural, one {Revisar a divergência} other {Revisar # divergências}}"
+  },
+  "money": {
+    "title": "Dinheiro em movimento",
+    "all": "Pagamentos",
+    "unavailable": "Os recebíveis não estão disponíveis no momento.",
+    "outstanding": "Recebíveis em aberto",
+    "nothingOutstanding": "Nada em aberto.",
+    "hidden": "Oculto para seu perfil",
+    "invoices": "{count, plural, one {# fatura} other {# faturas}}",
+    "overdue": "{count, plural, =0 {Nenhuma fatura atrasada} one {# fatura atrasada} other {# faturas atrasadas}}",
+    "reminders": "{count, plural, =0 {Nenhum lembrete aguardando} one {# lembrete aguardando} other {# lembretes aguardando}}",
+    "remindersHint": "Rascunhados, aguardando aprovação",
+    "realisation": "{count, plural, one {# exportação aguardando o ingresso das divisas} other {# exportações aguardando o ingresso das divisas}}"
+  },
+  "atRisk": {
+    "title": "Em risco",
+    "all": "Todos os embarques",
+    "none": "Nada em risco",
+    "noneBody": "Embarques que possam perder um prazo final, um documento ou um pagamento aparecem aqui.",
+    "noReason": "Precisa de atenção",
+    "etd": "ETD {date}",
+    "noEtd": "Sem ETD"
+  },
+  "tasks": {
+    "title": "Minhas tarefas com prazo",
+    "all": "Todas as tarefas",
+    "completed": "“{title}” concluída",
+    "failed": "Não foi possível atualizar a tarefa. Tente novamente.",
+    "none": "Nada com prazo para hoje ou amanhã",
+    "noneBody": "Tarefas atribuídas a você com prazo aparecem aqui.",
+    "more": "{count, plural, one {# com vencimento em breve} other {# com vencimento em breve}} a mais",
+    "new": "Nova tarefa",
+    "group": {
+      "overdue": "Atrasadas",
+      "today": "Hoje",
+      "tomorrow": "Amanhã"
+    }
+  },
+  "phases": {
+    "title": "Embarques por fase",
+    "all": "{count, plural, one {# embarque} other {# embarques}}"
+  },
+  "ai": {
+    "title": "IA em ação",
+    "all": "Atividade da IA",
+    "none": "Nenhum trabalho da IA desde ontem.",
+    "byAutomation": "Trabalho por automação"
+  },
+  "activity": {
+    "title": "Atividade recente",
+    "all": "Toda a atividade",
+    "none": "Nada aconteceu ainda hoje.",
+    "someone": "Alguém",
+    "ai": "IA",
+    "system": "EximFlow",
+    "viewRun": "Ver execução da IA",
+    "subject": {
+      "shipment": "Embarque",
+      "sales_order": "Pedido de venda",
+      "purchase_order": "Pedido de compra",
+      "quotation": "Cotação",
+      "invoice": "Fatura",
+      "party": "Parceiro",
+      "document": "Documento",
+      "message_thread": "Conversa",
+      "task": "Tarefa",
+      "letter_of_credit": "Carta de crédito",
+      "payment": "Pagamento",
+      "approval": "Aprovação",
+      "other": "Registro"
+    }
+  },
+  "firstRun": {
+    "title": "Sua página de operações se preenche conforme você trabalha",
+    "body": "Adicione um embarque ou importe seus embarques em aberto do Excel. Prazos finais, documentos, dinheiro e tarefas aparecerão aqui todas as manhãs.",
+    "hint": "Nada aqui é enviado a lugar nenhum até que você aprove."
+  },
+  "days": {
+    "today": "Hoje",
+    "yesterday": "Ontem",
+    "tomorrow": "Amanhã"
+  },
+  "activityPage": {
+    "title": "Atividade",
+    "noun": "eventos",
+    "meta": "Tudo o que pessoas, a IA e o EximFlow fizeram, do mais recente para o mais antigo.",
+    "search": "Pesquisar atividade",
+    "empty": "Nada aconteceu neste período",
+    "emptyBody": "Alterações em embarques, pedidos, documentos, dinheiro e tarefas aparecem aqui conforme acontecem.",
+    "loadMore": "Carregar atividades anteriores",
+    "filteredNote": "Os filtros se aplicam às atividades carregadas até agora. Carregue atividades anteriores para ver mais para trás.",
+    "fields": {
+      "person": "Pessoa",
+      "record": "Tipo de registro",
+      "when": "Data"
+    },
+    "quick": {
+      "ai": "IA",
+      "people": "Pessoas",
+      "shipments": "Embarques",
+      "week": "Últimos 7 dias"
+    },
+    "tabsLabel": "Visualizações de atividade",
+    "tabFeed": "Tudo"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "unreadMeta": "{count, plural, one {# não lida} other {# não lidas}}",
+    "caughtUp": "Você está em dia",
+    "preferences": "Configurações de notificação",
+    "markAll": "Marcar todas como lidas",
+    "allRead": "Todas as notificações foram marcadas como lidas",
+    "failed": "Não foi possível atualizar as notificações. Tente novamente.",
+    "tabsLabel": "Mostrar notificações",
+    "tabs": {
+      "all": "Todas",
+      "unread": "Não lidas"
+    },
+    "empty": "Nenhuma notificação ainda",
+    "emptyUnread": "Você está em dia",
+    "emptyBody": "Atribuições, menções, aprovações e prazos que precisam de você aparecem aqui.",
+    "unread": "Não lida",
+    "open": "Abrir",
+    "markRead": "Marcar “{title}” como lida",
+    "loadMore": "Carregar notificações anteriores"
+  },
+  "calendar": {
+    "title": "Prazos",
+    "meta": "Prazos finais, saídas de navios, datas da L/C, pagamentos e vencimentos em um só calendário.",
+    "viewLabel": "Visualização do calendário",
+    "month": "Mês",
+    "agenda": "Agenda",
+    "prev": "Mês anterior",
+    "next": "Próximo mês",
+    "today": "Hoje",
+    "count": "{count, plural, =0 {Nenhum prazo} one {# prazo} other {# prazos}}",
+    "kindsLabel": "Mostrar tipos de prazo",
+    "clearKinds": "Mostrar todos os tipos",
+    "more": "+{count} mais",
+    "dayPanel": "Prazos do dia selecionado",
+    "closeDay": "Fechar",
+    "allDay": "Dia inteiro",
+    "zones": "{place} · {viewer} em seu horário",
+    "nextWeek": "Próximos 7 dias",
+    "nothingNextWeek": "Nenhum prazo nos próximos 7 dias.",
+    "empty": "Nenhum prazo neste mês",
+    "emptyBody": "Mude o mês ou mostre mais tipos de prazo.",
+    "kinds": {
+      "cutoff": "Prazos finais",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "Apresentação da L/C",
+      "lc_expiry": "Vencimento da L/C",
+      "payment_due": "Pagamentos a vencer",
+      "realisation_due": "Ingresso das divisas a vencer",
+      "licence_expiry": "Vencimento da licença",
+      "certificate_expiry": "Vencimento do certificado",
+      "task_due": "Tarefas"
+    }
+  },
+  "attention": {
+    "held": "Uma mensagem suspeita foi retida para você verificar",
+    "reminder": "Lembrete: {title}",
+    "promiseLate": "Uma promessa em uma conversa está atrasada; um acompanhamento foi preparado"
+  },
+  "myCalls": {
+    "tab": "Minhas ligações e reuniões",
+    "meta": "Ligações e reuniões que você registrou, em todos os registros.",
+    "kind": "Tipo",
+    "allKinds": "Todos os tipos",
+    "from": "De",
+    "to": "Até",
+    "clear": "Limpar filtros",
+    "empty": "Nenhuma ligação ou reunião registrada",
+    "emptyBody": "Ligações e reuniões que você registrar em um registro aparecem aqui.",
+    "utcHint": "Dia UTC"
+  }
+}
