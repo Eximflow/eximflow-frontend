@@ -392,7 +392,7 @@ describe("IMX-05 review: finished import (AC7)", () => {
   it("ac7_closed_is_read_only: no edit, accept, reject or bulk control; decided states still show; a 409 closed says so", async () => {
     renderWithProviders(<Harness id={CLOSED_BATCH_ID} />);
     await waitFor(() => expect(rows().length).toBeGreaterThan(0));
-    expect(screen.getByText(en.onboardingImport.batch.finishedNote)).toBeInTheDocument();
+    expect(screen.getByText(rv.errors.onboarding_import_closed)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^(Accept|Reject|Link|Add) / })).toBeNull();
     expect(screen.queryAllByRole("checkbox").filter((c) => c.getAttribute("aria-label")?.startsWith("Select "))).toHaveLength(0);
     expect(screen.queryByText(rv.bulk.selectAll)).toBeNull();
@@ -411,7 +411,7 @@ describe("IMX-05 review: finished import (AC7)", () => {
     const batch = await callOp("get_onboarding_import", { path: { onboarding_import_id: OPEN_BATCH_ID } });
     await callOp("close_onboarding_import", { path: { onboarding_import_id: OPEN_BATCH_ID }, ifMatch: `W/"${batch.version}"` });
     renderWithProviders(<Harness />);
-    await screen.findByText(en.onboardingImport.batch.finishedNote);
+    await screen.findByText(rv.errors.onboarding_import_closed);
     fireEvent.change(await screen.findByLabelText(rv.filter.status), { target: { value: "created" } });
     await waitFor(() => expect(rows()).toHaveLength(1));
     expect(rows()[0]).toHaveTextContent("Created");

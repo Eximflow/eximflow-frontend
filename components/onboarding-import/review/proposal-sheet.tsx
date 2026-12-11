@@ -108,7 +108,7 @@ export function ProposalSheet({ proposal, closed, onClose }: { proposal: Onboard
             </Link>
           )}
         </div>
-        {closed && <Callout tone="info">{tx("batch.finishedNote")}</Callout>}
+        {closed && <Callout tone="info">{tx("review.errors.onboarding_import_closed")}</Callout>}
         {error && (
           <p role="alert" className="m-0 text-[13px] text-block-ink">
             {error}

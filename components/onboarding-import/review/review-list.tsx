@@ -84,7 +84,7 @@ export function ReviewList({ batch }: { batch: OnboardingImport }) {
   if (kinds.length === 0)
     return (
       <div className="flex flex-col gap-3">
-        {closed && <Callout tone="info">{tx("batch.finishedNote")}</Callout>}
+        {closed && <Callout tone="info">{tx("review.errors.onboarding_import_closed")}</Callout>}
         <EmptyState title={tx(batch.reading ? "review.emptyReading" : "review.emptyDone")} drawing="doc" compact>
           {batch.reading ? tx("review.reading") : undefined}
         </EmptyState>
@@ -93,7 +93,7 @@ export function ReviewList({ batch }: { batch: OnboardingImport }) {
 
   return (
     <div className="flex flex-col gap-3.5">
-      {closed && <Callout tone="info">{tx("batch.finishedNote")}</Callout>}
+      {closed && <Callout tone="info">{tx("review.errors.onboarding_import_closed")}</Callout>}
       <Segmented
         label={tx("review.kindsLabel")}
         value={kind ?? kinds[0]!.kind}
