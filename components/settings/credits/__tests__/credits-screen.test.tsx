@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui/toast";
 import { defineMockOp } from "@/lib/api/core/ops";
 import { makeQueryClient } from "@/lib/api/core/query-client";
-import { registerCreditMockOps, setCreditsScenario, type CreditsScenario } from "@/lib/api/credits";
+import { registerCreditMockOps, setCreditsScenario, type CreditsScenario } from "@/lib/api/credits/mock";
 import { mockMe } from "@/lib/api/me/mock";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { setCurrentDemo } from "@/lib/auth/demo";

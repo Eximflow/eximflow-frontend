@@ -1,6 +1,10 @@
 "use client";
 
 import { useInfiniteOp, useOp, useOpMutation } from "@/lib/api/core/hooks";
+import { registerCreditMockOps } from "./mock";
+
+// Screens import the hooks, not the barrel: the mock handlers must be there either way.
+registerCreditMockOps();
 
 const MINUTE = 60_000;
 
