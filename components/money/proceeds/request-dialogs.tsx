@@ -7,18 +7,10 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, Callout, DateInput, MoneyInput, MultiSelect, PartyPicker, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
 import { subjectHref } from "@/components/shell/subject-links";
-import { useContacts } from "@/lib/api/parties";
-import {
-  realisationRequestProblem,
-  useCreateRealisationRequest,
-  useRealisations,
-  useSendRealisationRequest,
-  useUpdateRealisationRequest,
-  type RealisationRequest,
-  type RealisationRequestKind,
-  type RealisationRequestStatus,
-  type RealisationRequestWarning,
-} from "@/lib/api/proceeds";
+import { useContacts } from "@/lib/api/parties/hooks";
+import type { RealisationRequest, RealisationRequestKind, RealisationRequestStatus, RealisationRequestWarning } from "@/lib/api/proceeds/api";
+import { useCreateRealisationRequest, useRealisations, useSendRealisationRequest, useUpdateRealisationRequest } from "@/lib/api/proceeds/hooks";
+import { realisationRequestProblem } from "@/lib/api/proceeds/logic";
 import { ApiError } from "@/lib/api/core/errors";
 import { packTerm } from "@/lib/packs";
 import { useErrorText } from "@/lib/i18n/errors";
