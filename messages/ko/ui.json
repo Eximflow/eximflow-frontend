@@ -344,7 +344,8 @@
       "notify_party": "통지처",
       "consignee": "수하인",
       "trucker": "운송업체",
-      "other": "기타"
+      "other": "기타",
+      "agent": "영업 담당자"
     },
     "newParty": {
       "title": "새 거래처",

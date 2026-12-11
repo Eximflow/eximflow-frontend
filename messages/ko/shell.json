@@ -45,6 +45,7 @@
     "returns": "반품",
     "purchaseOrders": "발주서",
     "goodsReceipts": "입고",
+    "jobWork": "외주 가공",
     "rfqs": "공급업체 견적 요청",
     "stock": "재고",
     "shipments": "선적",
@@ -677,6 +678,10 @@
     "pushOn": "이 기기의 푸시 알림이 켜져 있습니다",
     "pushOff": "이 기기의 푸시 알림이 꺼져 있습니다",
     "pushDenied": "이 사이트의 알림이 차단되어 있습니다",
+    "pushUnavailable": "이 워크스페이스에서는 아직 푸시 알림을 사용할 수 없습니다.",
+    "pushColumn": "푸시",
+    "pushFor": "푸시: {what}",
+    "pushStateError": "브라우저에 이전 푸시 구독이 남아 있습니다. 다시 시도하거나 사이트 설정에서 알림을 재설정하세요.",
     "kinds": {
       "task_assigned": "나에게 배정된 업무",
       "task_reminder": "업무 알림",
