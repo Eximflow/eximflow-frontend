@@ -306,7 +306,41 @@
     "review": "Examiner",
     "typeInstead": "Saisir une autre valeur",
     "uploaded": "Version {n} de la check-list ajoutée",
-    "versions": "Versions de la check-list"
+    "versions": "Versions de la check-list",
+    "correctionNote": {
+      "draft": "Rédiger la note au courtier",
+      "title": "Rédiger la note au courtier",
+      "description": "Nous reprenons les corrections de cette checklist et la joignons. La note attend dans les approbations ; rien n'est envoyé tant qu'une personne ne l'a pas approuvée.",
+      "closingLine": "Phrase de fin",
+      "closingHint": "Facultatif, par exemple « Merci d'envoyer la checklist corrigée aujourd'hui. »",
+      "cancel": "Annuler",
+      "submit": "Rédiger la note",
+      "drafted": "Note de correction rédigée, en attente d'approbation",
+      "alreadyDrafted": "La note était déjà rédigée",
+      "open": "Ouvrir la note dans les approbations",
+      "status": "Statut de la note : {status}",
+      "to": {
+        "email": "Au courtier par e-mail, après approbation",
+        "whatsapp": "Au courtier par WhatsApp, après approbation",
+        "phone": "Au courtier par téléphone, après approbation",
+        "portal": "Au courtier via son portail, après approbation"
+      },
+      "errors": {
+        "broker_missing": "Ajoutez d'abord le courtier en douane dans l'onglet Dossier.",
+        "broker_contact_missing": "Le courtier n'a ni e-mail ni contact WhatsApp. Ajoutez-en un sur sa fiche partenaire.",
+        "checklist_not_returned": "Renvoyez d'abord la checklist.",
+        "correction_note_too_long": "La phrase de fin est trop longue. Gardez-la sous 2 000 caractères."
+      },
+      "goToJob": "Aller à l'onglet Dossier",
+      "openBroker": "Ouvrir la fiche du courtier",
+      "statusLine": {
+        "approved": "Note approuvée",
+        "edited_and_approved": "Note approuvée avec modifications",
+        "rejected": "Note refusée",
+        "expired": "Note expirée",
+        "cancelled": "Note annulée"
+      }
+    }
   },
   "errors": {
     "declaration_invalid": "Certains champs sont à vérifier.",

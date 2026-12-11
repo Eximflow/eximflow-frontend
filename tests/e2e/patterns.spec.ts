@@ -205,6 +205,7 @@ test.describe("create flows (W-03)", () => {
     await expect(page.getByText("Created contact Lena Vogel")).toBeVisible();
     await expect(drawer.getByLabel("Name")).toHaveValue("");
     await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
     await page.getByLabel("Notes for the buyer").fill("Prices hold for 30 days");
     await expect(page.getByText(/Draft saved/)).toBeVisible();
     await page.reload();

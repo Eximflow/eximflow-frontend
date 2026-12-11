@@ -10,6 +10,7 @@ import { dec } from "../decimal";
 import { calculateCosting } from "../costing";
 import type { IncotermCode } from "../incoterms";
 import { applyPricing } from "../mock/priced";
+import { DEMO_IDENTITIES, type DemoSubject } from "@/lib/auth/demo";
 import { CUSTOMERS, MOCK_WORKSPACE, PRODUCTS, USD_PER, sid, type MockProduct } from "./directory";
 import type {
   CostSheet,
@@ -57,6 +58,8 @@ const ev = (quote: string, confidence: string | null = "0.96", status: FieldAnal
 
 interface ReqSpec {
   n: number;
+  /** The member who handles it (a demo sign-in person); none = unassigned. */
+  owner?: DemoSubject;
   customer: number | null;
   status: RequirementStatus;
   source: RequirementSource;
@@ -120,12 +123,15 @@ function requirement(s: ReqSpec): Requirement {
     lines,
     quotations: [],
     archived_at: s.archived ? fromNow(-DAY) : null,
+    owner_user_id: s.owner ? DEMO_IDENTITIES[s.owner].userId : null,
+    owner_name: s.owner ? DEMO_IDENTITIES[s.owner].name : null,
     version: 3,
   };
 }
 
 const REQUIREMENTS: ReqSpec[] = [
   {
+    owner: "demo_owner",
     n: 1, customer: 1, status: "quoted", source: "email", receivedAgo: 12 * DAY,
     lines: [{ product: 1, qty: "19000", unit: "pcs", target: "2.70" }, { product: 8, qty: "4000", unit: "pcs" }],
     incoterm: "CIF", place: "Hamburg", currency: "EUR", destination: ["DE", "DEHAM"], delivery: [30, 45],
@@ -133,16 +139,19 @@ const REQUIREMENTS: ReqSpec[] = [
     analysis: { quantity: ev("19,000 pcs of the 24 cm bowl"), incoterm: ev("CIF Hamburg please"), currency: ev("prices in EUR") },
   },
   {
+    owner: "demo_sales",
     n: 2, customer: 2, status: "won", source: "whatsapp", receivedAgo: 30 * DAY,
     lines: [{ product: 2, qty: "50000", unit: "pcs", target: "2.30" }],
     incoterm: "CFR", place: "Jebel Ali", currency: "USD", destination: ["AE", "AEJEA"], payment: "LC at sight",
   },
   {
+    owner: "demo_owner",
     n: 3, customer: 3, status: "quoted", source: "email", receivedAgo: 9 * DAY,
     lines: [{ product: 3, qty: "12000", unit: "pcs", target: "3.60", grade: "Combed cotton, white" }],
     incoterm: "FOB", place: "Nhava Sheva", currency: "USD", destination: ["BR", "BRSSZ"], delivery: [35, 50], payment: "CAD",
   },
   {
+    owner: "demo_owner",
     n: 4, customer: 4, status: "new", source: "email", receivedAgo: 2 * HOUR,
     lines: [
       { product: 4, qty: "18000", unit: "kg", target: "2.45", grade: "Curcumin 3% min" },
@@ -162,27 +171,32 @@ const REQUIREMENTS: ReqSpec[] = [
     },
   },
   {
+    owner: "demo_ops",
     n: 5, customer: 5, status: "analysing", source: "portal", receivedAgo: 2 * DAY,
     lines: [{ product: 6, qty: "3000", unit: "pcs", target: "8.60" }],
     incoterm: "DAP", place: "Ho Chi Minh City", currency: "USD", destination: ["VN", "VNSGN"], delivery: [40, 55], payment: "LC 60 days from BL",
     analysis: { quantity: ev("3,000 skillets"), incoterm: ev("DAP our warehouse HCMC", "0.81", "inferred") },
   },
   {
+    owner: "demo_sales",
     n: 6, customer: 6, status: "won", source: "email", receivedAgo: 45 * DAY,
     lines: [{ product: 2, qty: "75000", unit: "pcs" }],
     incoterm: "FCA", place: "Nhava Sheva", currency: "USD", destination: ["US", "USNYC"], payment: "Net 45 from invoice",
   },
   {
+    owner: "demo_owner",
     n: 7, customer: 7, status: "quoted", source: "email", receivedAgo: 5 * DAY,
     lines: [{ product: 3, qty: "8000", unit: "pcs", target: "2.95" }],
     incoterm: "CFR", place: "Felixstowe", currency: "GBP", destination: ["GB", "GBFXT"], payment: "30 days from BL date",
   },
   {
+    owner: "demo_sales",
     n: 8, customer: 8, status: "won", source: "email", receivedAgo: 60 * DAY,
     lines: [{ product: 8, qty: "6000", unit: "pcs" }, { product: 1, qty: "6000", unit: "pcs" }],
     incoterm: "CIF", place: "Kobe", currency: "JPY", destination: ["JP", "JPUKB"], payment: "TT 30 days after arrival",
   },
   {
+    owner: "demo_owner",
     n: 9, customer: 9, status: "quoted", source: "whatsapp", receivedAgo: 20 * DAY,
     lines: [{ product: 6, qty: "2000", unit: "pcs" }],
     incoterm: "CFR", place: "Shuwaikh", currency: "KWD", destination: ["KW", "KWSWK"], payment: "LC at sight",
@@ -199,6 +213,7 @@ const REQUIREMENTS: ReqSpec[] = [
     incoterm: null, place: null, currency: "USD", destination: ["MX", "MXZLO"],
   },
   {
+    owner: "demo_owner",
     n: 12, customer: 12, status: "quoted", source: "email", receivedAgo: 4 * DAY,
     lines: [{ product: 8, qty: "2500", unit: "pcs" }, { product: 6, qty: "1200", unit: "pcs" }],
     incoterm: "CIF", place: "Melbourne", currency: "AUD", destination: ["AU", "AUMEL"], payment: "Net 30 from BL",
@@ -210,6 +225,7 @@ const REQUIREMENTS: ReqSpec[] = [
     notes: "Prospect: Lagos Prime Merchants (called in, not yet set up as a customer).",
   },
   {
+    owner: "demo_sales",
     n: 14, customer: 2, status: "cancelled", source: "email", receivedAgo: 15 * DAY,
     lines: [{ product: 5, qty: "10000", unit: "kg" }],
     incoterm: "CFR", place: "Jebel Ali", currency: "USD", destination: ["AE", "AEJEA"],

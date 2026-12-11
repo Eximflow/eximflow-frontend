@@ -11,6 +11,8 @@ import { useOptimisticMutation } from "./optimistic";
 import { activeSpecLines } from "./specs";
 import type { ProductBoardParams, ProductListParams } from "./api";
 import type {
+  Bom,
+  BomWrite,
   ClassificationWrite,
   DGInfoRead,
   DGInfoWrite,
@@ -318,5 +320,42 @@ export function useRemoveProductSupplier(id: string) {
     mutationFn: ({ linkId, version }) => productsApi().removeSupplier(id, linkId, version),
     optimistic: ({ linkId }) => [{ key: productKeys.supplierList(id, false), apply: (old) => (old as ProductSupplier[]).filter((s) => s.id !== linkId) }],
     invalidate: () => [productKeys.suppliers(id)],
+  });
+}
+
+/* ---------------- bill of materials (PRD-03, #644) ---------------- */
+
+/** The active bill of materials; `data` is null when the product has none. */
+export function useProductBom(id: string | null | undefined) {
+  return useQuery({
+    queryKey: productKeys.bom(id ?? ""),
+    queryFn: ({ signal }) => productsApi().bom(id!, signal),
+    enabled: !!id,
+  });
+}
+
+/** Every revision, newest first. */
+export function useProductBomRevisions(id: string | null | undefined) {
+  return useQuery({
+    queryKey: productKeys.bomRevisions(id ?? ""),
+    queryFn: ({ signal }) => productsApi().bomRevisions(id!, signal),
+    enabled: !!id,
+  });
+}
+
+/** Saves the whole list as the next revision; `revision` is the active one (If-Match), null on the first save. */
+export function useSaveProductBom(id: string) {
+  return useOptimisticMutation<Bom, { body: BomWrite; revision: number | null }>({
+    mutationFn: ({ body, revision }) => productsApi().saveBom(id, body, revision),
+    onData: (data, _v, set) => set(productKeys.bom(id), data),
+    invalidate: () => [productKeys.bom(id), productKeys.bomRevisions(id)],
+  });
+}
+
+export function useRetireProductBom(id: string) {
+  return useOptimisticMutation<void, { revision: number }>({
+    mutationFn: ({ revision }) => productsApi().retireBom(id, revision),
+    onData: (_d, _v, set) => set(productKeys.bom(id), null),
+    invalidate: () => [productKeys.bom(id), productKeys.bomRevisions(id)],
   });
 }
