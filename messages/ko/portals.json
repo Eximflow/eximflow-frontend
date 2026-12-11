@@ -270,7 +270,7 @@
       "allPhases": "전체 단계",
       "noMatch": "조건에 맞는 선적이 없습니다.",
       "ref": "선적",
-      "route": "구간",
+      "route": "경로",
       "dates": "ETD → ETA",
       "latest": "최근",
       "etd": "ETD {date}",
