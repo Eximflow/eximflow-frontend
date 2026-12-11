@@ -30,7 +30,7 @@ test.describe("Returns (RET-01, RET-02, RET-03)", () => {
     await drawer.getByRole("button", { name: "Open return" }).click();
 
     await expect(page).toHaveURL(/\/returns\/[^/]+$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("RET-26-0004");
+    await expect(page.getByText("RET-26-0004", { exact: true }).first()).toBeVisible();
     await expect(page.getByText("Open", { exact: true }).first()).toBeVisible();
     await page.getByRole("button", { name: "Agree", exact: true }).click();
     await expect(page.getByText("Agreed", { exact: true }).first()).toBeVisible();
@@ -78,7 +78,8 @@ test.describe("Returns (RET-01, RET-02, RET-03)", () => {
     await expect(page.getByText("RET-26-0003").first()).toBeVisible();
     await noHorizontalScroll(page);
     await page.getByText("RET-26-0003").first().click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("RET-26-0003");
+    await expect(page.getByText("RET-26-0003", { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Maison Lyonnaise Textiles SAS");
     await noHorizontalScroll(page);
   });
 });
