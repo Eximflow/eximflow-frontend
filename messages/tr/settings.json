@@ -132,8 +132,8 @@
       "description": "İki adımlı oturum açma, oturumlar, oturum açma yöntemleri, veri bölgesi"
     },
     "billing": {
-      "label": "Faturalandırma ve plan",
-      "description": "Plan, koltuklar, kullanım ve faturalar"
+      "label": "Kullanım ve krediler",
+      "description": "Yapay zekâ kredileri, bu ayki kullanım ve talepler"
     },
     "purchasing": {
       "label": "Satın alma",
@@ -2230,6 +2230,75 @@
       "enabled": "Potansiyel müşteri kaynağı açıldı",
       "disabled": "Potansiyel müşteri kaynağı kapatıldı",
       "archived": "Potansiyel müşteri kaynağı arşivlendi"
+    }
+  },
+  "credits": {
+    "intro": "Bu çalışma alanının yapay zekâ kredileri: ne kadarı kaldı, nasıl kullanıldı ve nasıl daha fazlası istenir.",
+    "earlyAccess": "Erken erişim sırasında ücretsiz",
+    "amount": "{count, plural, one {{value} kredi} other {{value} kredi}}",
+    "balance": {
+      "title": "Bakiye",
+      "left": "{amount} kaldı",
+      "cycle": "bu ay {amount} içinden · {date} tarihinde sıfırlanır"
+    },
+    "state": {
+      "ok": "Bolca kaldı",
+      "low": "Azalıyor",
+      "exhausted": "Tükendi: Daha fazla kredi eklenene kadar yapay zekâ duraklatıldı. Elle çalışmaya devam edebilirsiniz.",
+      "exhaustedContinues": "Tükendi: Yapay zekâ çalışmaya devam ediyor ancak ek kullanım karşılanmıyor. Karşılamak için daha fazla kredi isteyin.",
+      "notMetered": "Krediler bu çalışma alanı için henüz açık değil."
+    },
+    "request": {
+      "button": "Daha fazla kredi iste",
+      "waiting": "{reference} talebi incelenmeyi bekliyor"
+    },
+    "usage": {
+      "title": "Bu ayki kullanım",
+      "used": "{amount} kullanıldı",
+      "byFeature": "Özelliğe göre",
+      "byMeter": "Sayaca göre",
+      "share": "kullanımın {percent} kadarı",
+      "colMeter": "Sayaç",
+      "colUsed": "Kullanılan",
+      "colCredits": "Kredi",
+      "empty": "Bu ay henüz yapay zekâ kullanımı yok.",
+      "unfunded": "{amount} karşılanmadı"
+    },
+    "rates": {
+      "title": "Kredilerin nasıl sayıldığı",
+      "body": "Yapay zekânın her işi bu oranlarla kredi harcar.",
+      "perUnit": {
+        "page": "sayfa başına {amount}",
+        "message": "mesaj başına {amount}",
+        "draft": "taslak başına {amount}",
+        "action": "eylem başına {amount}",
+        "question": "soru başına {amount}",
+        "minute": "dakika başına {amount}",
+        "record_month": "kayıt başına aylık {amount}",
+        "call": "çağrı başına {amount}",
+        "container_month": "konteyner başına aylık {amount}"
+      }
+    },
+    "history": {
+      "title": "Geçmiş",
+      "label": "Kredi geçmişi",
+      "colDate": "Tarih",
+      "colWhat": "Ne",
+      "colChange": "Değişim",
+      "colBalance": "Sonraki bakiye",
+      "empty": "Henüz kredi değişikliği yok.",
+      "loadMore": "Daha fazla yükle"
+    },
+    "dialog": {
+      "title": "Daha fazla kredi iste",
+      "body": "EximFlow ekibine kredilere ne için ihtiyaç duyduğunuzu yazın. Ekip her talebi inceler ve size e-posta gönderir.",
+      "reason": "Kredilere ne için ihtiyacınız var?",
+      "send": "Talebi gönder",
+      "cancel": "Vazgeç",
+      "sent": "Talep gönderildi. EximFlow ekibi inceleyecek ve size e-posta gönderecek.",
+      "open": "İnceleme bekleyen bir talebiniz zaten var.",
+      "notEnabled": "Krediler bu çalışma alanı için henüz açık değil.",
+      "required": "Kredilere ne için ihtiyacınız olduğunu yazın."
     }
   }
 }
