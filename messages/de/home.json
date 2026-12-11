@@ -360,6 +360,35 @@
     "notConverted": "Nicht umgerechnet",
     "record": "Datensatz öffnen",
     "truncated": "Die {shown} größten von {count} Posten werden angezeigt",
-    "listLabel": "Gefährdete Posten"
+    "listLabel": "Gefährdete Posten",
+    "ai": {
+      "orderLabel": "Reihenfolge",
+      "orderDefault": "Größter Betrag zuerst",
+      "orderAi": "Wichtigstes zuerst",
+      "rankedBy": "Von der KI sortiert {when}",
+      "suggestedBy": "Von der KI vorgeschlagen",
+      "fromTemplate": "Aus einer Vorlage erstellt",
+      "draftNext": "Nächsten Schritt entwerfen",
+      "draftTitle": "Nächsten Schritt entwerfen",
+      "draftDescription": "EximFlow schreibt die Nachricht. Sie wartet in den Freigaben, und nichts wird gesendet, bevor jemand sie freigibt.",
+      "recipient": "Senden an",
+      "recipientPlaceholder": "Empfänger auswählen",
+      "channel": "Kanal",
+      "channelEmail": "E-Mail",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Kontakt",
+      "contactAny": "Erster Kontakt mit diesem Kanal",
+      "note": "Hinweis für die Nachricht",
+      "noteCount": "{count} von {max} Zeichen",
+      "submit": "Zur Freigabe entwerfen",
+      "cancel": "Abbrechen",
+      "drafted": "Entwurf wartet in den Freigaben",
+      "openApprovals": "Öffnen",
+      "noContact": "Diese Partei hat keinen Kontakt für {channel}",
+      "partyUnavailable": "Diese Partei kann für einen Entwurf nicht verwendet werden. Wählen Sie eine andere.",
+      "noLongerAtRisk": "Dieser Posten ist nicht mehr gefährdet",
+      "noPermission": "Sie brauchen die Berechtigung, Finanzdaten zu bearbeiten, um den nächsten Schritt zu entwerfen.",
+      "failed": "Der Entwurf konnte nicht erstellt werden. Versuchen Sie es erneut."
+    }
   }
 }

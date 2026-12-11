@@ -360,6 +360,35 @@
     "notConverted": "未換算",
     "record": "開啟記錄",
     "truncated": "共 {count} 項，顯示金額最大的 {shown} 項",
-    "listLabel": "風險項目"
+    "listLabel": "風險項目",
+    "ai": {
+      "orderLabel": "排序",
+      "orderDefault": "金額最大的優先",
+      "orderAi": "最重要的優先",
+      "rankedBy": "人工智能排序於 {when}",
+      "suggestedBy": "人工智能建議",
+      "fromTemplate": "根據範本起草",
+      "draftNext": "起草下一步",
+      "draftTitle": "起草下一步",
+      "draftDescription": "EximFlow 會撰寫訊息。訊息會在審批中等待，在有人批准之前不會發送任何內容。",
+      "recipient": "發送予",
+      "recipientPlaceholder": "選擇發送給誰",
+      "channel": "渠道",
+      "channelEmail": "電郵",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "聯絡方式",
+      "contactAny": "此渠道的第一位聯絡人",
+      "note": "給訊息的備註",
+      "noteCount": "{max} 個字元中已用 {count} 個",
+      "submit": "起草並提交審批",
+      "cancel": "取消",
+      "drafted": "草稿正在審批中等待",
+      "openApprovals": "開啟",
+      "noContact": "此往來方沒有 {channel} 聯絡人",
+      "partyUnavailable": "此往來方無法用於起草。請選擇其他往來方。",
+      "noLongerAtRisk": "此項目已不再有風險",
+      "noPermission": "起草下一步需要編輯財務記錄的權限。",
+      "failed": "無法建立草稿。請重試。"
+    }
   }
 }

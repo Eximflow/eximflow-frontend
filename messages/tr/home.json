@@ -360,6 +360,35 @@
     "notConverted": "Çevrilmedi",
     "record": "Kaydı aç",
     "truncated": "{count} kalemden en büyük {shown} tanesi gösteriliyor",
-    "listLabel": "Risk altındaki kalemler"
+    "listLabel": "Risk altındaki kalemler",
+    "ai": {
+      "orderLabel": "Sıralama",
+      "orderDefault": "Önce en büyük tutar",
+      "orderAi": "Önce en önemli",
+      "rankedBy": "YZ tarafından sıralandı {when}",
+      "suggestedBy": "YZ önerisi",
+      "fromTemplate": "Bir şablondan hazırlandı",
+      "draftNext": "Sonraki adımı taslak olarak hazırla",
+      "draftTitle": "Sonraki adımı taslak olarak hazırla",
+      "draftDescription": "EximFlow mesajı yazar. Mesaj Onaylar'da bekler ve biri onaylayana kadar hiçbir şey gönderilmez.",
+      "recipient": "Gönderilecek kişi",
+      "recipientPlaceholder": "Mesajın kime gideceğini seçin",
+      "channel": "Kanal",
+      "channelEmail": "E-posta",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Kişi",
+      "contactAny": "Bu kanaldaki ilk kişi",
+      "note": "Mesaj için not",
+      "noteCount": "{max} karakterden {count} kullanıldı",
+      "submit": "Onay için taslak hazırla",
+      "cancel": "İptal",
+      "drafted": "Taslak Onaylar'da bekliyor",
+      "openApprovals": "Aç",
+      "noContact": "Bu tarafın {channel} kişisi yok",
+      "partyUnavailable": "Bu taraf taslak için kullanılamaz. Başka bir taraf seçin.",
+      "noLongerAtRisk": "Bu kalem artık risk altında değil",
+      "noPermission": "Sonraki adımı taslak olarak hazırlamak için mali kayıtları düzenleme izniniz olmalı.",
+      "failed": "Taslak oluşturulamadı. Yeniden deneyin."
+    }
   }
 }

@@ -360,6 +360,35 @@
     "notConverted": "Non converti",
     "record": "Ouvrir la fiche",
     "truncated": "Affichage des {shown} plus gros éléments sur {count}",
-    "listLabel": "Éléments à risque"
+    "listLabel": "Éléments à risque",
+    "ai": {
+      "orderLabel": "Ordre",
+      "orderDefault": "Montant le plus élevé d’abord",
+      "orderAi": "Le plus important d’abord",
+      "rankedBy": "Classé par l’IA {when}",
+      "suggestedBy": "Suggéré par l’IA",
+      "fromTemplate": "Rédigé à partir d’un modèle",
+      "draftNext": "Rédiger la prochaine étape",
+      "draftTitle": "Rédiger la prochaine étape",
+      "draftDescription": "EximFlow rédige le message. Il attend dans les Approbations et rien n’est envoyé tant que quelqu’un ne l’a pas approuvé.",
+      "recipient": "Envoyer à",
+      "recipientPlaceholder": "Choisissez le destinataire",
+      "channel": "Canal",
+      "channelEmail": "E-mail",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Contact",
+      "contactAny": "Premier contact avec ce canal",
+      "note": "Note pour le message",
+      "noteCount": "{count} sur {max} caractères",
+      "submit": "Rédiger pour approbation",
+      "cancel": "Annuler",
+      "drafted": "Brouillon en attente dans les Approbations",
+      "openApprovals": "Ouvrir",
+      "noContact": "Ce tiers n’a pas de contact {channel}",
+      "partyUnavailable": "Ce tiers ne peut pas être utilisé pour un brouillon. Choisissez-en un autre.",
+      "noLongerAtRisk": "Cet élément n’est plus à risque",
+      "noPermission": "Vous avez besoin de l’autorisation de modifier les données financières pour rédiger la prochaine étape.",
+      "failed": "Le brouillon n’a pas pu être créé. Réessayez."
+    }
   }
 }
