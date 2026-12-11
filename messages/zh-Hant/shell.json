@@ -677,6 +677,10 @@
     "pushOn": "此裝置已開啟推播通知",
     "pushOff": "此裝置已關閉推播通知",
     "pushDenied": "此網站的通知已被封鎖",
+    "pushUnavailable": "此工作區暫未提供推送通知。",
+    "pushColumn": "推送",
+    "pushFor": "推送：{what}",
+    "pushStateError": "你的瀏覽器保留了較舊的推送訂閱。請再試一次，或於網站設定中重設通知。",
     "kinds": {
       "task_assigned": "指派給我的任務",
       "task_reminder": "任務提醒",
