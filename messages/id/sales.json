@@ -159,7 +159,11 @@
     "destinationCountry": "Negara tujuan",
     "destinationPort": "Pelabuhan bongkar",
     "notes": "Catatan",
-    "source": "Sumber"
+    "source": "Sumber",
+    "taxRate": "Tarif pajak",
+    "taxRatePct": "Tarif pajak %",
+    "taxRateNotStated": "Belum dicantumkan",
+    "taxRateRange": "Masukkan tarif dari 0 sampai 100 dengan maksimal 4 desimal"
   },
   "tabs": {
     "overview": "Ringkasan",
@@ -627,6 +631,9 @@
     "toConfirm": "Perlu dikonfirmasi"
   },
   "quotation": {
+    "fromApproval": "Disusun dengan Purser dan disetujui di Persetujuan",
+    "fromPurserMark": "Disusun dengan Purser",
+    "openApproval": "Buka persetujuan",
     "revision": "Revisi {n}",
     "addLines": "Tambahkan baris untuk menetapkan harga penawaran.",
     "byAmount": "Jumlah",

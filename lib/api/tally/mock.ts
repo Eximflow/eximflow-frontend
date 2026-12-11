@@ -4,10 +4,10 @@
  * body, retry and key-state conflicts. The bridge-facing operations are never mocked (the web app never calls them).
  */
 import { defineMockOp } from "@/lib/api/core/ops";
-import { act, actorCan, audit, checkIfMatch, invalidField, mockTable, mockUuid, nowIso, onMockReset, pageOf, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
+import { act, actorCan, mockActor, audit, checkIfMatch, invalidField, mockTable, mockUuid, nowIso, onMockReset, pageOf, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import { missingPermissionText, type Permission } from "@/lib/api/roles/logic";
 import type { BridgeKey, BridgeKeyCreated, MappingsRead, MappingsUpdate, SyncItem, TallyApi, TallyStatus } from "./api";
-import { bridgeKeyFixtures, mappingsFixture, statusBaseFixture, syncLogFixtures } from "./fixtures";
+import { bridgeKeyFixtures, mappingsFixture, reviewFixtures, statusBaseFixture, syncLogFixtures } from "./fixtures";
 import { MAPPING_UPDATE_KEYS } from "./logic";
 
 /** A bridge seen within this many minutes counts as online (the backend's own rule; the screen never recomputes it). */
@@ -21,6 +21,7 @@ onMockReset(() => {
   mappings = mappingsFixture();
 });
 export const syncLogTable = mockTable(syncLogFixtures, "Sync item");
+export const reviewsTable = mockTable(reviewFixtures, "Tally review");
 export const bridgeKeysTable = mockTable(bridgeKeyFixtures, "Bridge key");
 
 function requireAny(...perms: Permission[]): void {
@@ -142,6 +143,36 @@ export const tallyMock: TallyApi = {
       if (!row.can_retry) throw problem(409, "This entry can't be retried.", { code: "not_retryable" });
       return syncLogTable.put({ ...row, status: "pending", status_label: "Waiting", error_code: null, error_message: null, tally_errors: [], can_retry: false, next_attempt_at: now, updated_at: now });
     }),
+  reviews: (q = {}) =>
+    act(() => {
+      requirePermission("finance:read");
+      const rows = reviewsTable
+        .all()
+        .filter((r) => r.status === (q.status ?? "open") && (!q.kind || r.kind === q.kind))
+        .sort((a, b) => b.created_at.localeCompare(a.created_at));
+      return pageOf(rows, q.cursor, q.limit);
+    }),
+  resolveReview: (id, body) =>
+    act(() => {
+      requirePermission("finance:write");
+      const row = reviewsTable.find(id);
+      if (row.status !== "open") throw problem(409, "Someone already resolved this.", { code: "review_closed" });
+      const now = nowIso();
+      const closed = { ...row, resolved_by: mockActor().user_id, resolved_at: now };
+      if (body.action === "ignore") return reviewsTable.put({ ...closed, status: "ignored" });
+      if (row.reason === "missing") {
+        const name = body.tally_name?.trim();
+        if (!name) throw invalidField("tally_name", "Choose the name it has in Tally now.", "resolve_target_required");
+        // Only ledger names are exposed to the web app; a stock item's name can't be checked here.
+        if (row.kind === "ledger" && !mappings.tally.ledgers.some((l) => l.name === name)) throw invalidField("tally_name", "That name isn't in the latest names from Tally: refresh names first.", "tally_name_unknown");
+        return reviewsTable.put({ ...closed, status: "linked" });
+      }
+      const target = row.kind === "ledger" ? body.party_id : body.product_id;
+      if (!target) throw invalidField(row.kind === "ledger" ? "party_id" : "product_id", "Choose what to link it to.", "resolve_target_required");
+      const taken = (row.kind === "ledger" && Object.keys(mappings.party_ledgers ?? {}).includes(target)) || reviewsTable.all().some((r) => r.id !== row.id && r.status === "linked" && r.kind === row.kind && (row.kind === "ledger" ? r.party_id : r.product_id) === target);
+      if (taken) throw problem(409, "That record is already linked to another Tally name.", { code: row.kind === "ledger" ? "party_already_linked" : "product_already_linked" });
+      return reviewsTable.put({ ...closed, status: "linked", ...(row.kind === "ledger" ? { party_id: target } : { product_id: target }) });
+    }),
   bridgeKeys: (q = {}) =>
     act(() => {
       requirePermission("integrations:manage");
@@ -199,6 +230,8 @@ export function registerTallyMockOps(): void {
   defineMockOp("list_tally_sync_log", ({ query }) => tallyMock.syncLog(query ?? {}));
   defineMockOp("get_tally_sync_item", ({ path }) => tallyMock.syncItem(path!.tally_sync_item_id));
   defineMockOp("retry_tally_sync_item", ({ path, body }) => tallyMock.retry(path!.tally_sync_item_id, { confirmInTally: !!body?.confirm_in_tally }));
+  defineMockOp("list_tally_reviews", ({ query }) => tallyMock.reviews(query ?? {}));
+  defineMockOp("resolve_tally_review", ({ path, body }) => tallyMock.resolveReview(path!.tally_review_id, body!));
   defineMockOp("list_tally_bridge_keys", ({ query }) => tallyMock.bridgeKeys(query ?? {}));
   defineMockOp("create_tally_bridge_key", ({ body }) => tallyMock.createBridgeKey(body!.label));
   defineMockOp("rotate_tally_bridge_key", ({ path, body }) => tallyMock.rotateBridgeKey(path!.bridge_key_id, body ?? undefined));

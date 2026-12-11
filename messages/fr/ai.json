@@ -315,6 +315,7 @@
     "on": "Planifie et propose ; tout ce qui sort attend une validation, sauf si vous l’avez autorisé."
   },
   "approvals": {
+    "outOfDate": "Obsolète",
     "title": "En attente de vous",
     "empty": "Rien ne vous attend.",
     "emptyHint": "Les nouvelles suggestions de l’IA apparaissent ici à mesure qu’elles arrivent.",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation} : « {action} » demandera désormais toujours avant d'envoyer",
       "reported": "Merci, signalé comme erreur.",
       "demotedToastTo": "{automation} : « {action} » pour {recipient} demandera désormais toujours avant d'envoyer"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {# document d'un lot joint est obsolète} other {# documents d'un lot joint sont obsolètes}}"
   },
   "runs": {
     "title": "Exécutions de l’IA",

@@ -412,7 +412,8 @@
       "gross": "Peso bruto",
       "volume": "Volume",
       "value": "Valor",
-      "marks": "Marcas e números"
+      "marks": "Marcas e números",
+      "taxRate": "Alíquota"
     },
     "totals": {
       "title": "Totais",
@@ -440,8 +441,12 @@
       "net_over_gross": "O peso líquido é maior que o peso bruto.",
       "negative": "Isto não pode ser negativo.",
       "not_a_number": "Informe um número.",
-      "hs_code_format": "Um código HS tem de 6 a 10 dígitos, como 3204.17 ou 32041700."
-    }
+      "hs_code_format": "Um código HS tem de 6 a 10 dígitos, como 3204.17 ou 32041700.",
+      "tax_rate_range": "Informe uma alíquota de 0 a 100 com até 4 casas decimais"
+    },
+    "taxRateLabel": "Alíquota %",
+    "taxRateHint": "Alíquota de GST, IVA ou imposto sobre vendas destas mercadorias no seu país",
+    "taxRateNotStated": "Não informado"
   },
   "milestones": {
     "addTitle": "Adicionar marco",
@@ -1021,7 +1026,6 @@
     },
     "marginCosted": "Margem orçada",
     "marginActual": "Margem até agora",
-    "needsRate": "Precisa de uma taxa de câmbio",
     "importNote": "As contas a pagar de importações são registradas manualmente até chegarem as contas a pagar de compras. O dinheiro está em {state}; altere-o em Alterar situação.",
     "scroll": "Tabela, rola para os lados"
   },

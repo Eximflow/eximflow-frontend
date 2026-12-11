@@ -129,7 +129,8 @@
     "onHold": "Suspenso",
     "create": "Criar um espaço de trabalho",
     "switched": "Trocado para {name}",
-    "switchFailed": "Não foi possível trocar para {name}. Tente novamente."
+    "switchFailed": "Não foi possível trocar para {name}. Tente novamente.",
+    "demoFallback": "Você entrou como proprietário: o papel {role} não existe neste espaço de trabalho de demonstração"
   },
   "topbar": {
     "breadcrumb": "Caminho de navegação",

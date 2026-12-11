@@ -412,7 +412,8 @@
       "gross": "Bruttogewicht",
       "volume": "Volumen",
       "value": "Wert",
-      "marks": "Markierungen und Nummern"
+      "marks": "Markierungen und Nummern",
+      "taxRate": "Steuersatz"
     },
     "totals": {
       "title": "Summen",
@@ -440,8 +441,12 @@
       "net_over_gross": "Das Nettogewicht ist größer als das Bruttogewicht.",
       "negative": "Dies darf nicht negativ sein.",
       "not_a_number": "Geben Sie eine Zahl ein.",
-      "hs_code_format": "Ein HS-Code hat 6 bis 10 Ziffern, etwa 3204.17 oder 32041700."
-    }
+      "hs_code_format": "Ein HS-Code hat 6 bis 10 Ziffern, etwa 3204.17 oder 32041700.",
+      "tax_rate_range": "Geben Sie einen Satz von 0 bis 100 mit höchstens 4 Dezimalstellen ein"
+    },
+    "taxRateLabel": "Steuersatz %",
+    "taxRateHint": "Satz für GST, MwSt. oder Umsatzsteuer auf diese Waren in Ihrem Land",
+    "taxRateNotStated": "Nicht angegeben"
   },
   "milestones": {
     "addTitle": "Meilenstein hinzufügen",
@@ -1021,7 +1026,6 @@
     },
     "marginCosted": "Marge wie kalkuliert",
     "marginActual": "Marge bisher",
-    "needsRate": "Braucht einen Wechselkurs",
     "importNote": "Verbindlichkeiten aus Importen werden von Hand erfasst, bis die Einkaufsverbindlichkeiten eintreffen. Das Geld steht auf {state}; ändern Sie es über Status ändern.",
     "scroll": "Tabelle, seitlich scrollbar"
   },

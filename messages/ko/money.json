@@ -560,6 +560,21 @@
       "fx": "환차익 또는 환차손",
       "incentives": "수출 인센티브",
       "other": "기타"
+    },
+    "reasons": {
+      "money_track_open": "수금이 아직 완료되지 않았습니다",
+      "invoice_unpaid": "아직 결제되지 않은 청구서",
+      "incentive_not_credited": "청구했지만 아직 입금되지 않은 인센티브",
+      "actual_missing": "아직 청구되지 않은 비용",
+      "other": "아직 열려 있는 다른 항목"
+    },
+    "fxGain": "환차익",
+    "fxLoss": "환차손",
+    "unconverted": "일부 금액은 아직 환율이 없어 이 수치에서 제외되었습니다.",
+    "summary": {
+      "title": "마진",
+      "openFull": "마진 전체 보기",
+      "empty": "선적에 대해 청구서를 발행하면 마진이 표시됩니다."
     }
   },
   "rules": {

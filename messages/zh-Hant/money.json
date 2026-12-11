@@ -560,6 +560,21 @@
       "fx": "匯兌盈虧",
       "incentives": "出口獎勵",
       "other": "其他"
+    },
+    "reasons": {
+      "money_track_open": "款項尚未收齊",
+      "invoice_unpaid": "仍有未付款的發票",
+      "incentive_not_credited": "已申請但尚未入賬的獎勵",
+      "actual_missing": "尚未開票的費用",
+      "other": "其他仍未完成的事項"
+    },
+    "fxGain": "匯兌收益",
+    "fxLoss": "匯兌損失",
+    "unconverted": "部分金額暫無匯率，未計入這些數字。",
+    "summary": {
+      "title": "毛利",
+      "openFull": "開啟完整毛利",
+      "empty": "貨件開票後會顯示毛利。"
     }
   },
   "rules": {

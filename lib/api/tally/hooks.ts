@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { useSetupMutation } from "@/lib/api/setup/query";
-import type { BridgeKey, BridgeKeyCreated, BridgeKeyPage, MappingsUpdate, SyncItem, SyncKind, SyncLogPage, SyncStatus } from "./api";
+import type { BridgeKey, BridgeKeyCreated, BridgeKeyPage, MappingsUpdate, SyncItem, SyncKind, SyncLogPage, SyncStatus, TallyReview, TallyReviewPage, TallyReviewResolve, TallyReviewStatus } from "./api";
 import { tallyApi } from "./index";
 
 /** Every key starts with `["integrations", "tally"]`: the live-update rule for `tally.*` events invalidates it. */
@@ -14,6 +14,8 @@ export const tallyKeys = {
   logAll: () => ["integrations", "tally", "sync-log"] as const,
   log: (f: SyncLogFilters) => ["integrations", "tally", "sync-log", { status: f.status ?? "all", kind: f.kind ?? "all" }] as const,
   keys: () => ["integrations", "tally", "bridge-keys"] as const,
+  reviewsAll: () => ["integrations", "tally", "reviews"] as const,
+  reviews: (status: TallyReviewStatus) => ["integrations", "tally", "reviews", status] as const,
 };
 
 export interface SyncLogFilters {
@@ -34,6 +36,23 @@ export function useTallySyncLog(filters: SyncLogFilters = {}) {
   return useCursorList<SyncItem, SyncLogPage>({
     queryKey: tallyKeys.log(filters),
     fetchPage: (cursor) => tallyApi().syncLog({ status: filters.status ?? undefined, kind: filters.kind ?? undefined, cursor }),
+  });
+}
+
+/** Open reviews always; the resolved ones (`linked` and `ignored`, two lists) only when `showResolved`. */
+export function useTallyReviews(showResolved: boolean, { enabled = true }: { enabled?: boolean } = {}) {
+  const fetchOne = (s: TallyReviewStatus) => (cursor: string | null | undefined) => tallyApi().reviews({ status: s, cursor });
+  const open = useCursorList<TallyReview, TallyReviewPage>({ queryKey: tallyKeys.reviews("open"), enabled, fetchPage: fetchOne("open") });
+  const linked = useCursorList<TallyReview, TallyReviewPage>({ queryKey: tallyKeys.reviews("linked"), enabled: enabled && showResolved, fetchPage: fetchOne("linked") });
+  const ignored = useCursorList<TallyReview, TallyReviewPage>({ queryKey: tallyKeys.reviews("ignored"), enabled: enabled && showResolved, fetchPage: fetchOne("ignored") });
+  return { open, linked, ignored };
+}
+
+/** Link or ignore one review; the lists and the status (missing mappings, counts) refresh. */
+export function useResolveTallyReview() {
+  return useSetupMutation({
+    mutationFn: ({ id, body }: { id: string; body: TallyReviewResolve }) => tallyApi().resolveReview(id, body),
+    invalidate: () => [tallyKeys.reviewsAll(), tallyKeys.status(), tallyKeys.mappings()],
   });
 }
 

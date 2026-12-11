@@ -412,7 +412,8 @@
       "gross": "毛重",
       "volume": "体积",
       "value": "金额",
-      "marks": "唛头及编号"
+      "marks": "唛头及编号",
+      "taxRate": "税率"
     },
     "totals": {
       "title": "合计",
@@ -440,8 +441,12 @@
       "net_over_gross": "净重大于毛重。",
       "negative": "不能为负数。",
       "not_a_number": "请输入数字。",
-      "hs_code_format": "HS 编码为 6 至 10 位数字，如 3204.17 或 32041700。"
-    }
+      "hs_code_format": "HS 编码为 6 至 10 位数字，如 3204.17 或 32041700。",
+      "tax_rate_range": "请输入 0 到 100 之间的税率，最多 4 位小数"
+    },
+    "taxRateLabel": "税率 %",
+    "taxRateHint": "贵国对这些货物适用的货物及服务税、增值税或销售税税率",
+    "taxRateNotStated": "未填写"
   },
   "milestones": {
     "addTitle": "添加节点",
@@ -1021,7 +1026,6 @@
     },
     "marginCosted": "核算利润",
     "marginActual": "截至目前的利润",
-    "needsRate": "需要汇率",
     "importNote": "进口应付款在采购应付款到位前手工记录。资金状态为{state}；请在“更改状态”中调整。",
     "scroll": "表格，可横向滚动"
   },

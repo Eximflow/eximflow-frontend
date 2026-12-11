@@ -315,6 +315,7 @@
     "on": "計画と提案を行います。許可されていない限り、外部への送信は承認を待ちます。"
   },
   "approvals": {
+    "outOfDate": "最新ではありません",
     "title": "ご確認待ち",
     "empty": "ご確認待ちのものはありません。",
     "emptyHint": "AIの新しい提案は、届くとここに表示されます。",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation}：「{action}」は送信前に常に確認されるようになりました",
       "reported": "ご報告ありがとうございます。誤りとして記録しました。",
       "demotedToastTo": "{automation}：{recipient}への「{action}」は送信前に常に確認されるようになりました"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {添付されたセットに含まれる書類#件が最新ではありません} other {添付されたセットに含まれる書類#件が最新ではありません}}"
   },
   "runs": {
     "title": "AIの実行履歴",

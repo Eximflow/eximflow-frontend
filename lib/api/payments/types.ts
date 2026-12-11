@@ -170,38 +170,11 @@ export interface VendorBillTransitionInput {
 }
 // --- end #79
 
-/** MRG-01. `// MOCK: GET /shipments/{id}/margin` (API_PLAN §11, status "new"). */
-export type MarginLineKey =
-  | "revenue"
-  | "product_cost"
-  | "freight"
-  | "customs_broker"
-  | "inland"
-  | "insurance"
-  | "inspection"
-  | "bank_charges"
-  | "fx"
-  | "incentives"
-  | "other";
-
-export interface MarginLine {
-  key: MarginLineKey;
-  label: string;
-  /** Revenue and incentives add; costs subtract. Amounts are positive in base currency. */
-  kind: "income" | "cost";
-  costed: string | null;
-  actual: string | null;
-}
-
-export interface ShipmentMargin {
-  shipment_id: string;
-  currency: string;
-  lines: MarginLine[];
-  costed_margin: string | null;
-  actual_margin: string | null;
-  costed_margin_pct: string | null;
-  actual_margin_pct: string | null;
-  amounts_visible: boolean;
-  /** "Actual" isn't final while bills or receipts are still to come. */
-  provisional: boolean;
-}
+/** MRG-01 / SHP-03i / SO-02f, from the contract (`get_shipment_margin`, `get_sales_order_margin`; backend #223). */
+export type MarginRead = Schema<"MarginRead">;
+export type MarginLine = Schema<"MarginLineRead">;
+export type MarginLineKey = MarginLine["key"];
+/** What a margin is for (`shipment` or `sales_order`). */
+export type MarginSubject = MarginRead["subject_type"];
+/** Both operations answer the same shape; the old name stays for the shipment screen. */
+export type ShipmentMargin = MarginRead;
