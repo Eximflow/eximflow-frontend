@@ -1,8 +1,7 @@
 /**
  * The risk mock backend: in-memory screenings, matches, policies and declarations seeded from fixtures, enforcing
  * the backend's rules — permissions per role (screening:decide for owner/finance, screening:authorise for owners;
- * settings:manage for policies;
- * trade:write for declarations), 422 validation, 409 state guards and has_dependents, 412/428 versions,
+ * finance:write for policies and declarations), 422 validation, 409 state guards and has_dependents, 412/428 versions,
  * idempotent creates, and stream events so open screens refresh.
  *
  * Synchronous on purpose: the adapter adds latency and copies; tests call these directly.
@@ -276,7 +275,7 @@ function policyInvalid(issues: ReturnType<typeof validatePolicy>): never {
 }
 
 export function createPolicy(body: PolicyCreate, key?: string): InsurancePolicy {
-  need("settings:manage", "Only owners and admins manage insurance policies.");
+  need("finance:write", "Only finance and owners manage insurance policies.");
   return db.idem.run(key, () => {
     const issues = validatePolicy(body);
     if (issues.length) policyInvalid(issues);
@@ -313,7 +312,7 @@ export function createPolicy(body: PolicyCreate, key?: string): InsurancePolicy 
 }
 
 export function updatePolicy(id: string, body: PolicyUpdate, ifMatch?: string): InsurancePolicy {
-  need("settings:manage", "Only owners and admins manage insurance policies.");
+  need("finance:write", "Only finance and owners manage insurance policies.");
   const p = db.policies.find((x) => x.id === id) ?? notFound("Insurance policy");
   checkVersion(p, ifMatch);
   if (p.archived_at) archivedRefusal("policy");
@@ -330,7 +329,7 @@ export function updatePolicy(id: string, body: PolicyUpdate, ifMatch?: string): 
 }
 
 export function archivePolicy(id: string, ifMatch?: string): void {
-  need("settings:manage", "Only owners and admins manage insurance policies.");
+  need("finance:write", "Only finance and owners manage insurance policies.");
   const p = db.policies.find((x) => x.id === id) ?? notFound("Insurance policy");
   checkVersion(p, ifMatch);
   if (p.archived_at) return;
@@ -345,7 +344,7 @@ export function archivePolicy(id: string, ifMatch?: string): void {
 }
 
 export function restorePolicy(id: string): InsurancePolicy {
-  need("settings:manage", "Only owners and admins manage insurance policies.");
+  need("finance:write", "Only finance and owners manage insurance policies.");
   const p = db.policies.find((x) => x.id === id) ?? notFound("Insurance policy");
   if (!p.archived_at) return withUsage(p);
   if (db.policies.some((x) => x.id !== id && !x.archived_at && x.policy_no.trim().toLowerCase() === p.policy_no.trim().toLowerCase())) {
@@ -387,7 +386,7 @@ function checkDeclaration(policy: InsurancePolicy, input: DeclarationCreate, exc
 }
 
 export function createDeclaration(body: DeclarationCreate, key?: string): InsuranceDeclaration {
-  need("trade:write", "Your role can't declare shipments.");
+  need("finance:write", "Your role can't declare shipments.");
   return db.idem.run(key, () => {
     const policy = db.policies.find((p) => p.id === body.policy_id) ?? notFound("Insurance policy");
     checkDeclaration(policy, body);
@@ -441,7 +440,7 @@ function saveDeclaration(next: InsuranceDeclaration, event: string): InsuranceDe
 }
 
 export function updateDeclaration(id: string, body: DeclarationUpdate, ifMatch?: string): InsuranceDeclaration {
-  need("trade:write", "Your role can't declare shipments.");
+  need("finance:write", "Your role can't declare shipments.");
   const d = declarationRow(id);
   checkVersion(d, ifMatch);
   if (d.archived_at) archivedRefusal("declaration");
@@ -454,7 +453,7 @@ export function updateDeclaration(id: string, body: DeclarationUpdate, ifMatch?:
 }
 
 export function archiveDeclaration(id: string, ifMatch?: string): void {
-  need("trade:write", "Your role can't declare shipments.");
+  need("finance:write", "Your role can't declare shipments.");
   const d = declarationRow(id);
   checkVersion(d, ifMatch);
   if (d.status !== "draft") refuse("cancel_instead", "A declared shipment is cancelled, not deleted, so the insurer's record matches ours.");
@@ -462,7 +461,7 @@ export function archiveDeclaration(id: string, ifMatch?: string): void {
 }
 
 export function transitionDeclaration(id: string, body: DeclarationTransition, ifMatch?: string): InsuranceDeclaration {
-  need("trade:write", "Your role can't declare shipments.");
+  need("finance:write", "Your role can't declare shipments.");
   const d = declarationRow(id);
   checkVersion(d, ifMatch);
   if (d.archived_at) archivedRefusal("declaration");
