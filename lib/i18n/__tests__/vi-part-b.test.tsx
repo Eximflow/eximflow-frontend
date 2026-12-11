@@ -81,6 +81,15 @@ const vietnamese: Record<PartBNs, Tree> = {
 
 /** Keys whose Vietnamese value is identical to English. Each is a code, unit, brand, trade term or placeholder-only text. */
 const IDENTICAL_ALLOW: Record<string, string> = {
+  "parties.channels.email": "loanword email, the catalogue wording for the channel",
+  "parties.contacts.fields.email": "loanword email, the catalogue wording for the channel",
+  "purchasing.send.email": "loanword email, the catalogue wording for the channel",
+  "sales.source.email": "loanword email, the catalogue wording for the channel",
+  "sales.send.email": "loanword email, the catalogue wording for the channel",
+  "sales.followUp.kinds.email": "loanword email, the catalogue wording for the channel",
+  "sales.response.channels.email": "loanword email, the catalogue wording for the channel",
+  "sales.lead.field.email": "loanword email, the catalogue wording for the channel",
+  "customs.via.email": "loanword email, the catalogue wording for the channel",
   "parties.channels.whatsapp": "trade term, product or brand name kept Latin",
   "parties.bank.fields.iban": "code, abbreviation or unit symbol kept Latin",
   "parties.bank.fields.swift": "code, abbreviation or unit symbol kept Latin",
@@ -186,21 +195,56 @@ const IDENTICAL_ALLOW: Record<string, string> = {
 };
 
 /**
- * Latin words of three or more letters that may appear in Vietnamese values and that English also uses: codes,
- * brands, trade terms, keyboard keys, sample-message fields and loanwords Vietnamese trade users already write.
+ * Latin tokens that may appear in Vietnamese values and that English also uses, allowed everywhere: Incoterms and
+ * trade and document codes, certificate and regulation codes, units, product, brand and messaging names, file
+ * formats, and the loanwords Vietnamese trade users already write (email, container, pallet, tab, proforma, checklist).
  */
 const SHARED_ALLOW = new Set<string>(
   [
-    "IBAN", "SWIFT", "BIC", "IFSC", "CNPJ", "email", "WhatsApp", "Apostille", "Incoterm", "Incoterms", "Hamburg", "Purser",
-    "Halal", "Kosher", "REACH", "ISPM", "ASTM", "HDPE", "container", "pallet", "Excel", "IMDG", "Intertek", "Bureau",
-    "Veritas", "minimis", "Enter", "EximFlow", "Command", "Control", "Advance", "Authorisation", "EPCG", "EODC", "FIRA",
-    "scrip", "scroll", "RoDTEP", "CTSH", "URDG", "SECO", "SIGNED", "COMMERCIAL", "INVOICE", "NUMBER", "PLACE", "shipping",
-    "bill", "Word", "virus", "navy", "menu", "video", "logistics", "PCFC", "inquiry", "rfq", "IGST",
-    "PDF", "CSV", "PNG", "JPEG", "TIFF", "USD", "ETD", "ETA", "THC", "ISO", "CSL", "SGS", "ICC", "CIF", "CIP", "EEI", "MRN",
-    "EGM", "LEO", "FBN", "IRM", "UCP", "ISP", "SKU", "tab", "Tab", "UTR",
-    "CAS", "CBM", "CIM", "CMR", "CTH", "ECE", "EUR", "EXW", "EmS", "FOB", "GCC", "GMP", "ICS", "KYC", "LUT", "RVC", "SDS", "WCO",
+    "IBAN", "SWIFT", "BIC", "IFSC", "CNPJ", "WhatsApp", "Purser", "EximFlow", "Incoterm", "Incoterms", "SGS", "ICC",
+    "CIF", "CIP", "FOB", "FCA", "CFR", "EXW", "DAP", "DDP", "PDF", "CSV", "PNG", "JPEG", "TIFF", "USD", "EUR", "ISO",
+    "SKU", "UCP", "ISP", "URDG", "ISPM", "REACH", "GMP", "ASTM", "HDPE", "IMDG", "CAS", "CBM", "CIM", "CMR", "CTH",
+    "CTSH", "ECE", "EEI", "EGM", "ETA", "ETD", "EODC", "FBN", "FIRA", "IRM", "GCC", "ICS", "KYC", "LEO", "LUT", "MRN",
+    "PCFC", "RVC", "RoDTEP", "SDS", "SECO", "THC", "WCO", "IGST", "CSL", "Halal", "Kosher", "UTR", "RFQ", "EmS", "UN",
+    "email", "container", "pallet", "Excel", "tab", "Tab", "proforma", "checklist",
   ].map((w) => w.toLowerCase()),
 );
+
+/**
+ * Per-key allowance for the remaining Latin words that English also uses (product, place, keyboard and sample-text
+ * words, and scheme names). Each entry must still be needed: the word has to occur in that key's Vietnamese text and
+ * in its English source (the test below checks both ways).
+ */
+const SHARED_PER_KEY: Record<string, string[]> = {
+  "customs.register.paletteKeywords": ["shipping", "bill"],
+  "lc.create.pastePlaceholder": ["NUMBER", "PLACE", "SIGNED", "COMMERCIAL", "INVOICE"],
+  "lc.read.errors.blocked": ["virus"],
+  "lc.scrutiny.keys.spoken": ["Command", "Control"],
+  "parties.bank.methods.video_call": ["video"],
+  "parties.contacts.emptyBody": ["logistics"],
+  "parties.documentRules.legalisation.apostille": ["Apostille"],
+  "parties.fields.incotermPlaceHint": ["Hamburg"],
+  "proceeds.compliance.kind.scrip_expiry": ["Scrip"],
+  "proceeds.incentive.scrip": ["scrip", "scroll"],
+  "proceeds.licence.schemes.advance_authorisation": ["Advance", "Authorisation"],
+  "proceeds.licence.schemes.epcg": ["EPCG"],
+  "proceeds.scrip.add": ["scrip"],
+  "proceeds.scrip.addConfirm": ["scrip"],
+  "proceeds.scrip.number": ["scrip"],
+  "proceeds.scrip.transferred_toast": ["scrip"],
+  "proceeds.scrip.utilised_toast": ["scrip"],
+  "products.origin.findings.de_minimis": ["minimis"],
+  "products.origin.result.deMinimis": ["minimis"],
+  "products.pl.placePlaceholder": ["Hamburg"],
+  "purchasing.create.saveHint": ["Enter"],
+  "purchasing.inspect.agencyPlaceholder": ["Intertek", "Bureau", "Veritas"],
+  "purchasing.jobWork.form.processPlaceholder": ["navy"],
+  "risk.claims.evidence.badType": ["Word"],
+  "risk.claims.evidence.limits": ["Word"],
+  "sales.enquiry.namedPlaceHint": ["Hamburg"],
+  "sales.palette.newEnquiryKw": ["inquiry"],
+  "sales.returns.emptyBody": ["menu"],
+};
 
 /** Values with no Vietnamese diacritic that are allowed (the rest must use words the catalogue uses elsewhere). */
 const NO_DIACRITIC_ALLOW: Record<string, string> = {
@@ -216,6 +260,32 @@ function leaves(tree: Tree, prefix = ""): [string, string][] {
     const path = prefix ? `${prefix}.${k}` : k;
     return v && typeof v === "object" ? leaves(v as Tree, path) : [[path, String(v)] as [string, string]];
   });
+}
+
+/** Whether a branch uses `#` itself (not inside a nested plural). */
+function ownPound(els: MessageFormatElement[]): boolean {
+  return els.some((el) => {
+    if (el.type === TYPE.pound) return true;
+    if (el.type === TYPE.tag) return ownPound(el.children);
+    if (el.type === TYPE.select) return Object.values(el.options).some((b) => ownPound(b.value));
+    return false;
+  });
+}
+
+/** For each plural argument and option, whether that branch uses `#` itself. */
+function pluralPounds(source: string): Record<string, boolean> {
+  const out: Record<string, boolean> = {};
+  const walk = (els: MessageFormatElement[]) => {
+    for (const el of els) {
+      if (el.type === TYPE.plural) {
+        for (const [option, branch] of Object.entries(el.options)) out[`${el.value}|${option}`] = ownPound(branch.value);
+        for (const branch of Object.values(el.options)) walk(branch.value);
+      } else if (el.type === TYPE.select) for (const b of Object.values(el.options)) walk(b.value);
+      else if (el.type === TYPE.tag) walk(el.children);
+    }
+  };
+  walk(parse(source, { ignoreTag: false }));
+  return out;
 }
 
 /** Parser-level facts about one message: argument names, select cases, plural arguments, exact =N cases, tags, `#`, literal text. */
@@ -320,6 +390,12 @@ describe("AC1 the Vietnamese part-B catalogues match the English keys, arguments
         expect(uniqueSorted(v.exact), `${key} exact =N cases`).toEqual(uniqueSorted(e.exact));
         expect(v.plurals.filter((p) => p.endsWith(":NO-OTHER")), `${key} plural needs other`).toEqual([]);
         expect(v.pound, `${key} # presence`).toBe(e.pound);
+        // Each plural argument's `other` (and every exact =N case both languages keep) uses # exactly when English does.
+        const ep = pluralPounds(source);
+        const vp = pluralPounds(vi.find(([k]) => k === key)?.[1] ?? "");
+        for (const option of Object.keys(ep)) {
+          if (option.endsWith("|other") || option in vp) expect(vp[option], `${key} # in ${option}`).toBe(ep[option]);
+        }
       }
     });
   }
@@ -333,15 +409,33 @@ describe("AC2 identical values, shared Latin words, diacritics and banned words"
     for (const reason of Object.values(IDENTICAL_ALLOW)) expect(reason.length).toBeGreaterThan(10);
   });
 
-  it("every Latin word of three or more letters shared with the English value is on SHARED_ALLOW", () => {
+  it("every Latin word of three or more letters shared with the English value is on SHARED_ALLOW or its key's entry", () => {
     const offenders: string[] = [];
     for (const [key, value] of viLeaves) {
       const englishWords = new Set((enLeaves.get(key)?.match(/[A-Za-z]{3,}/g) ?? []).map((w) => w.toLowerCase()));
+      const perKey = new Set((SHARED_PER_KEY[key] ?? []).map((w) => w.toLowerCase()));
       for (const word of factsOf(value).literal.match(LATIN_RUN) ?? []) {
-        if (englishWords.has(word.toLowerCase()) && !SHARED_ALLOW.has(word.toLowerCase())) offenders.push(`${key}: ${word}`);
+        const w = word.toLowerCase();
+        if (englishWords.has(w) && !SHARED_ALLOW.has(w) && !perKey.has(w)) offenders.push(`${key}: ${word}`);
       }
     }
     expect(offenders).toEqual([]);
+  });
+
+  it("every per-key shared-word entry is still needed (the word is in the Vietnamese value and the English source)", () => {
+    const stale: string[] = [];
+    for (const [key, words] of Object.entries(SHARED_PER_KEY)) {
+      const vi = (viLeaves.get(key) ?? "").toLowerCase();
+      const en = (enLeaves.get(key) ?? "").toLowerCase();
+      if (!viLeaves.has(key)) stale.push(`${key}: no such key`);
+      for (const word of words) {
+        const w = word.toLowerCase();
+        if (!new RegExp(`(?<![a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z])`).test(vi)) stale.push(`${key}: ${word} not in Vietnamese`);
+        if (!en.includes(w)) stale.push(`${key}: ${word} not in English`);
+        if (SHARED_ALLOW.has(w)) stale.push(`${key}: ${word} is already global`);
+      }
+    }
+    expect(stale).toEqual([]);
   });
 
   it("every value without a Vietnamese diacritic is allow-listed or uses only words the catalogue uses elsewhere", () => {
@@ -435,9 +529,12 @@ describe("AC3 the parties list and the LC record render in Vietnamese", () => {
   it("the LC record shows its Vietnamese documents tab and no English tab label or raw lc. keys", async () => {
     render(createElement(LcRecord, { id: LC_IDS.alNoor }), { wrapper: makeWrapper() });
     await waitFor(() => expect(screen.getAllByText(viLc.tabs.documents).length).toBeGreaterThan(0));
-    expect(screen.getAllByText("Chứng từ bắt buộc").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Chứng từ yêu cầu").length).toBeGreaterThan(0);
     expect(screen.queryAllByText(enLc.tabs.documents)).toHaveLength(0);
-    expect(document.body.textContent ?? "").not.toMatch(/\blc\.[a-zA-Z]/);
+    const text = document.body.textContent ?? "";
+    for (const fact of ["Số tiền", "Số dư", "Đã sử dụng", "Ngân hàng phát hành", "Thư tín dụng"]) expect(text, fact).toContain(fact);
+    for (const english of ["Amount", "Balance", "Issuing bank"]) expect(text, english).not.toContain(english);
+    expect(text).not.toMatch(/\blc\.[a-zA-Z]/);
     expect(tradeWarnings()).toEqual([]);
   });
 });

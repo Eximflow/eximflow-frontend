@@ -9,8 +9,8 @@
     "quotationPreview": "Xem trước báo giá",
     "orders": "Đơn bán hàng",
     "order": "Đơn bán hàng {ref}",
-    "proforma": "Hóa đơn tạm tính (PI)",
-    "proformaPreview": "Xem trước hóa đơn tạm tính (PI)"
+    "proforma": "Hóa đơn proforma (PI)",
+    "proformaPreview": "Xem trước hóa đơn proforma (PI)"
   },
   "kinds": {
     "requirement": "Yêu cầu báo giá",
@@ -21,7 +21,7 @@
     "new": "Mới",
     "analysing": "Đang phân tích",
     "quoted": "Đã báo giá",
-    "won": "Thắng",
+    "won": "Đã thắng",
     "lost": "Đã thua",
     "cancelled": "Đã hủy",
     "draft": "Bản nháp",
@@ -33,11 +33,11 @@
     "pi_issued": "Đã phát hành PI",
     "confirmed": "Đã xác nhận",
     "partially_shipped": "Đã giao một phần",
-    "shipped": "Đã xuất hàng",
+    "shipped": "Đã giao hàng",
     "closed": "Đã đóng"
   },
   "source": {
-    "email": "Thư điện tử",
+    "email": "Email",
     "whatsapp": "WhatsApp",
     "phone": "Điện thoại",
     "portal": "Cổng người mua",
@@ -52,7 +52,7 @@
     "cad": "Trả tiền đổi chứng từ",
     "dp": "Nhờ thu trả tiền đổi chứng từ (D/P)",
     "da": "Nhờ thu chấp nhận đổi chứng từ (D/A)",
-    "open_account": "Mua chịu",
+    "open_account": "Ghi sổ",
     "mixed": "Trả trước + thanh toán phần còn lại"
   },
   "actions": {
@@ -92,7 +92,7 @@
     "createPurchaseOrders": "Tạo đơn mua hàng",
     "attachPo": "Đính kèm PO của người mua",
     "closeOrder": "Đóng đơn hàng",
-    "sendProforma": "Gửi hóa đơn tạm tính",
+    "sendProforma": "Gửi hóa đơn proforma",
     "draftWithAi": "Soạn bằng AI",
     "acceptAll": "Chấp nhận tất cả",
     "acceptField": "Chấp nhận",
@@ -142,7 +142,7 @@
     "buyerPoDate": "Ngày PO",
     "advance": "Trả trước",
     "balance": "Số dư",
-    "latestShipDate": "Ngày giao hàng muộn nhất",
+    "latestShipDate": "Ngày giao hàng chậm nhất",
     "partialShipments": "Giao hàng từng phần",
     "transhipment": "Chuyển tải",
     "piNumber": "Số PI",
@@ -164,7 +164,7 @@
   "tabs": {
     "overview": "Tổng quan",
     "lines": "Dòng hàng và lịch giao",
-    "documents": "Chứng từ cần thiết",
+    "documents": "Chứng từ yêu cầu",
     "purchasing": "Mua hàng",
     "shipments": "Lô hàng",
     "payments": "Thanh toán",
@@ -179,11 +179,11 @@
     "quoteLines": "Dòng hàng"
   },
   "empty": {
-    "pipeline": "Yêu cầu báo giá bạn nhận qua thư điện tử, WhatsApp hoặc cổng người mua sẽ xuất hiện tại đây, rồi chuyển sang báo giá và đơn hàng.",
+    "pipeline": "Yêu cầu báo giá bạn nhận qua email, WhatsApp hoặc cổng người mua sẽ xuất hiện tại đây, rồi chuyển sang báo giá và đơn hàng.",
     "enquiries": "Mọi yêu cầu của người mua đều được ghi vào đây, do AI đọc hoặc nhập tay.",
     "quotations": "Báo giá bạn soạn từ yêu cầu báo giá sẽ xuất hiện tại đây.",
     "orders": "Đơn hàng sẽ xuất hiện khi người mua chấp nhận báo giá hoặc bạn nhập PO của họ.",
-    "followUps": "Chưa có theo dõi nào. Ghi lại một cuộc gọi, thư điện tử hoặc cuộc họp và bước tiếp theo.",
+    "followUps": "Chưa có theo dõi nào. Ghi lại một cuộc gọi, email hoặc cuộc họp và bước tiếp theo.",
     "responses": "Chưa ghi nhận phản hồi nào của người mua.",
     "costSheet": "Chưa tính chi phí. Thêm chi phí nhà cung cấp và các khoản chi phí để xem bậc giá."
   },
@@ -242,7 +242,7 @@
     "defaultSubject": "Báo giá {ref}",
     "defaultBody": "Kính gửi Quý khách hàng,\n\nVui lòng xem báo giá {ref} đính kèm, có hiệu lực đến {validUntil}.\n\nTrân trọng",
     "description": "Việc gửi của bạn chính là phê duyệt. Tin sẽ được gửi sau một khoảng thời gian ngắn để bạn hoàn tác.",
-    "email": "Thư điện tử",
+    "email": "Email",
     "whatsapp": "WhatsApp",
     "markedSent": "Đã đánh dấu {ref} là đã gửi",
     "noContacts": "Chưa có người liên hệ nào của người mua này. Thêm một người trong hồ sơ đối tác, hoặc đánh dấu là đã gửi.",
@@ -391,7 +391,7 @@
   },
   "enquiry": {
     "newTitle": "Yêu cầu báo giá mới",
-    "newDescription": "Nhập yêu cầu báo giá nhận qua điện thoại, gặp trực tiếp hoặc tại hội chợ. Thư điện tử và WhatsApp sẽ tự động về.",
+    "newDescription": "Nhập yêu cầu báo giá nhận qua điện thoại, gặp trực tiếp hoặc tại hội chợ. Email và WhatsApp sẽ tự động về.",
     "created": "Đã tạo yêu cầu báo giá {ref}",
     "addLine": "Thêm dòng",
     "removeLine": "Xóa dòng {n}",
@@ -459,7 +459,7 @@
     "nextIs": "Tiếp theo: {step}",
     "kinds": {
       "call": "Cuộc gọi",
-      "email": "Thư điện tử",
+      "email": "Email",
       "whatsapp": "WhatsApp",
       "meeting": "Cuộc họp",
       "visit": "Thăm viếng",
@@ -499,10 +499,10 @@
     "original": "Như đã thỏa thuận",
     "amendTitle": "Sửa {ref} — sửa đổi {n}",
     "amendDescription": "Thay đổi những gì đã thỏa thuận. Đơn hàng giữ một phiên bản của mỗi lần sửa đổi.",
-    "amendPiNote": "Hóa đơn tạm tính {pi} được soạn lại với cùng số sau khi sửa đổi.",
-    "amendReasonHint": "Ví dụ: Người mua tăng số bát lên 80.000 qua thư điện tử ngày 2/12",
+    "amendPiNote": "Hóa đơn proforma {pi} được soạn lại với cùng số sau khi sửa đổi.",
+    "amendReasonHint": "Ví dụ: Người mua tăng số bát lên 80.000 qua email ngày 2/12",
     "amended": "Đã lưu sửa đổi {n}",
-    "amendedWithPi": "Đã lưu sửa đổi {n}; hóa đơn tạm tính {pi} được soạn lại",
+    "amendedWithPi": "Đã lưu sửa đổi {n}; hóa đơn proforma {pi} được soạn lại",
     "amendHint": "Đơn hàng này đã được thỏa thuận. Mọi thay đổi đi qua Sửa đơn hàng, kèm lý do.",
     "belowFloor": "Không thể giảm dưới {floor} {unit} (đã giao, đã phân bổ hoặc đã hủy).",
     "changesCount": "{count, plural, other {# thay đổi}}",
@@ -527,7 +527,7 @@
     "closedWithReason": "Đơn hàng này {status}: {reason}",
     "confirmTitle": "Xác nhận {ref}",
     "confirmDescription": "Người mua đã cam kết. Kiểm tra tín dụng của họ rồi xác nhận; mua hàng và giao hàng sẽ được mở.",
-    "piIssued": "Đã phát hành hóa đơn tạm tính {pi}",
+    "piIssued": "Đã phát hành hóa đơn proforma {pi}",
     "posTitle": "Tạo đơn mua hàng cho {ref}",
     "posDescription": "Một đơn mua hàng cho mỗi nhà cung cấp, theo nhà cung cấp và chi phí của các dòng hàng.",
     "createPos": "{count, plural, =0 {Tạo đơn mua hàng} other {Tạo # đơn mua hàng}}",
@@ -560,7 +560,7 @@
     },
     "noPos": "Chưa có đơn mua hàng nào.",
     "noShipments": "Chưa có lô hàng nào.",
-    "sailed": "Đã xuất hàng",
+    "sailed": "Đã giao hàng",
     "purchasedNote": "{lines, plural, =0 {Chưa dòng nào nằm trên PO của nhà cung cấp.} other {# dòng đã nằm trên PO của nhà cung cấp.}}",
     "unconverted": "Đã giao bằng đơn vị khác ({units}); không được tính ở đây.",
     "toleranceNote": "Dung sai, kiểm tra và ghi nhãn được giữ trong ghi chú cho đến khi đơn hàng có trường riêng cho các mục này.",
@@ -579,7 +579,7 @@
       "carrier": "Hãng vận chuyển",
       "broker": "Đại lý hải quan",
       "authority": "Cơ quan nhà nước",
-      "inspection_agency": "Cơ quan giám định",
+      "inspection_agency": "Tổ chức giám định",
       "insurer": "Công ty bảo hiểm",
       "bank": "Ngân hàng"
     },
@@ -830,7 +830,7 @@
     "language": "Ngôn ngữ",
     "languageHint": "Chứng từ được in bằng ngôn ngữ của người mua khi có mẫu.",
     "quotationTitle": "Báo giá",
-    "proformaTitle": "Hóa đơn tạm tính (PI)",
+    "proformaTitle": "Hóa đơn proforma (PI)",
     "yourCompany": "Công ty của bạn",
     "languages": {
       "en": "Tiếng Anh",
@@ -865,7 +865,7 @@
       "counter": "Đề nghị đối ứng"
     },
     "channels": {
-      "email": "Thư điện tử",
+      "email": "Email",
       "whatsapp": "WhatsApp",
       "phone": "Điện thoại",
       "meeting": "Cuộc họp",
@@ -923,8 +923,8 @@
     "yourPo": "PO của bạn {po}",
     "issueFirst": "Phát hành PI trước khi gửi.",
     "sendTitle": "Gửi PI {pi}",
-    "defaultSubject": "Hóa đơn tạm tính {pi} cho đơn hàng {ref}",
-    "defaultBody": "Kính gửi Quý khách hàng,\n\nVui lòng xem hóa đơn tạm tính {pi} đính kèm.\n\nTrân trọng",
+    "defaultSubject": "Hóa đơn proforma {pi} cho đơn hàng {ref}",
+    "defaultBody": "Kính gửi Quý khách hàng,\n\nVui lòng xem hóa đơn proforma {pi} đính kèm.\n\nTrân trọng",
     "undone": "Đã thu hồi tin nhắn.",
     "bank": {
       "title": "Thông tin ngân hàng",
@@ -981,9 +981,9 @@
     "lcAmount": "Giá trị L/C",
     "lcBalance": "Chưa sử dụng",
     "lcExpiry": "Hết hạn",
-    "lcLatestShipment": "Giao hàng muộn nhất",
+    "lcLatestShipment": "Giao hàng chậm nhất",
     "lcStatus": {
-      "draft_received": "Đã nhận bản nháp",
+      "draft_received": "Đã nhận dự thảo LC",
       "received": "Đã nhận",
       "under_review": "Đang xem xét",
       "amendment_requested": "Đã yêu cầu sửa đổi",
@@ -1022,7 +1022,7 @@
       "decide": "Quyết định",
       "change": "Thay đổi"
     },
-    "blockedTitle": "Việc xác nhận bị dừng bởi kiểm soát xuất khẩu",
+    "blockedTitle": "Kiểm soát xuất khẩu đã dừng việc xác nhận",
     "blockedBody": "Các dòng này vẫn cần xử lý:",
     "blockedLine": "Dòng {n} · {regime} · {status}",
     "blockedGeneric": "Một số dòng vẫn cần quyết định kiểm soát xuất khẩu. Xử lý từng dòng bên dưới, rồi xác nhận lại.",
@@ -1225,7 +1225,7 @@
     "field": {
       "contact_name": "Tên người liên hệ",
       "company": "Công ty",
-      "email": "Thư điện tử",
+      "email": "Email",
       "phone": "Điện thoại",
       "country": "Quốc gia",
       "message": "Nội dung",

@@ -236,7 +236,7 @@
     "search": "Tìm SKU, tên, mã HS hoặc số CAS",
     "variant": "Biến thể",
     "dgPill": "DG",
-    "notStated": "Chưa khai báo",
+    "notStated": "Chưa nêu",
     "chapter": "Chương {chapter}",
     "dgGroup": "Hàng nguy hiểm",
     "noHs": "Chưa có mã HS",
@@ -550,7 +550,7 @@
     "effNone": "Chưa có ngày hiệu lực",
     "basedOn": "Dựa trên bản sửa đổi {n}",
     "frozenActive": "Đang có hiệu lực: chỉ đọc. Tạo bản sửa đổi mới để thay đổi.",
-    "frozenSuperseded": "Đã được thay thế bởi bản sửa đổi mới hơn: chỉ đọc.",
+    "frozenSuperseded": "Đã có bản sửa đổi mới hơn thay thế: chỉ đọc.",
     "parameterCount": "{count, plural, other {# thông số}}",
     "noParameters": "Chưa có thông số.",
     "editParameters": "Sửa thông số",
@@ -585,7 +585,7 @@
     "emptyTitle": "Chưa có chứng nhận",
     "emptyBody": "Tải lên chứng nhận và bảng dữ liệu an toàn để tài liệu và người mua luôn có bản hiện hành.",
     "kinds": {
-      "sds": "Bảng dữ liệu an toàn",
+      "sds": "Phiếu an toàn hóa chất (SDS)",
       "halal": "Halal",
       "kosher": "Kosher",
       "gmp": "GMP",
@@ -616,7 +616,7 @@
     "emptyBody": "Thêm các nhà cung cấp bạn mua sản phẩm này; nhà cung cấp ưu tiên sẽ được gợi ý trên đơn mua hàng.",
     "preferred": "Ưu tiên",
     "lastPrice": "Giá gần nhất",
-    "leadTimeValue": "{days, plural, other {# ngày giao hàng}}",
+    "leadTimeValue": "{days, plural, other {giao trong # ngày}}",
     "noLeadTime": "Chưa khai báo thời gian giao hàng",
     "moqValue": "Số lượng tối thiểu {moq} {unit}",
     "noMoq": "Không có số lượng tối thiểu",
@@ -940,7 +940,7 @@
       "origin_validity_order": "Có hiệu lực đến không thể trước có hiệu lực từ.",
       "origin_currency_invalid": "Đây không phải mã tiền tệ."
     },
-    "confirmedBy": "Xác nhận {date} bởi {name}",
+    "confirmedBy": "{name} đã xác nhận {date}",
     "useCurrency": "Dùng {currency} cho mọi đầu vào"
   },
   "exportControl": {
@@ -965,7 +965,7 @@
       "authority": "được cơ quan có thẩm quyền xác nhận",
       "advisor": "do cố vấn phân loại"
     },
-    "methodLabel": "Phân loại bởi",
+    "methodLabel": "Người phân loại",
     "methodOptions": {
       "self": "Đội ngũ của chúng tôi",
       "supplier": "Nhà cung cấp",
@@ -1023,7 +1023,7 @@
       "retired": "Đã ngừng"
     },
     "lineCount": "{count, plural, other {# dòng}}",
-    "by": "bởi {name}",
+    "by": "{name}",
     "unknownPerson": "một người",
     "colComponent": "Linh kiện",
     "colQty": "SL mỗi 1 {unit}",

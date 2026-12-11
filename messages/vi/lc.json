@@ -22,7 +22,7 @@
       "amount": "Số tiền",
       "utilised": "Đã sử dụng",
       "balance": "Số dư",
-      "latestShipment": "Giao hàng muộn nhất",
+      "latestShipment": "Giao hàng chậm nhất",
       "expiry": "Hết hạn",
       "status": "Trạng thái",
       "currency": "Tiền tệ",
@@ -33,7 +33,7 @@
     },
     "attention": {
       "expiring": "Sắp hết hạn",
-      "shipment_date_passed": "Đã qua ngày giao hàng muộn nhất",
+      "shipment_date_passed": "Đã qua ngày giao hàng chậm nhất",
       "parse_warnings": "Một số trường MT700 cần kiểm tra"
     },
     "total": "Tổng theo tiền tệ",
@@ -69,7 +69,7 @@
     }
   },
   "status": {
-    "draft_received": "Đã nhận bản nháp",
+    "draft_received": "Đã nhận dự thảo LC",
     "received": "Đã nhận",
     "under_review": "Đang rà soát",
     "amendment_requested": "Đã yêu cầu sửa đổi",
@@ -83,7 +83,7 @@
     "issued": "Đã phát hành"
   },
   "countdown": {
-    "latest_shipment": "Giao hàng muộn nhất",
+    "latest_shipment": "Giao hàng chậm nhất",
     "presentation": "Xuất trình chứng từ trước",
     "expiry": "Hết hạn",
     "days": "{days, plural, =0 {hôm nay} other {còn # ngày}}",
@@ -105,9 +105,9 @@
     "previewEmpty": "Dán MT700 ở bên trái để xem điều khoản, chứng từ và điều kiện tại đây.",
     "pasteFirst": "Dán MT700 trước.",
     "clauseHint": "Mỗi điều khoản một dòng, bắt đầu bằng +.",
-    "documents": "{count, plural, other {# chứng từ bắt buộc}}",
+    "documents": "{count, plural, other {# chứng từ yêu cầu}}",
     "conditions": "{count, plural, other {# điều kiện}}",
-    "tolerance": "Sai số cho phép",
+    "tolerance": "Dung sai",
     "days": "{n, plural, other {# ngày}}",
     "warnings": "Trường cần kiểm tra",
     "created": "Đã thêm thư tín dụng {number}",
@@ -121,7 +121,7 @@
   },
   "tabs": {
     "terms": "Điều khoản",
-    "documents": "Chứng từ bắt buộc",
+    "documents": "Chứng từ yêu cầu",
     "scrutiny": "Rà soát",
     "amendments": "Sửa đổi",
     "utilisation": "Sử dụng",
@@ -135,7 +135,7 @@
       "dates": "Ngày tháng",
       "shipment": "Giao hàng",
       "goods": "Hàng hóa",
-      "documents": "Chứng từ bắt buộc",
+      "documents": "Chứng từ yêu cầu",
       "conditions": "Điều kiện bổ sung",
       "charges": "Phí và chỉ dẫn"
     },
@@ -171,9 +171,9 @@
       "tolerance_plus_pct": "Dung sai tăng (%)",
       "tolerance_minus_pct": "Dung sai giảm (%)",
       "additional_amounts": "Các khoản bổ sung",
-      "available_with_by": "Có hiệu lực tại / theo",
-      "draft_terms": "Hối phiếu trả tại",
-      "drawee": "Bên bị ký phát",
+      "available_with_by": "Có giá trị tại / bằng",
+      "draft_terms": "Thời hạn hối phiếu",
+      "drawee": "Người bị ký phát",
       "mixed_payment": "Thanh toán hỗn hợp",
       "deferred_payment": "Thanh toán trả chậm",
       "partial_shipments": "Giao hàng từng phần",
@@ -184,10 +184,10 @@
       "port_of_loading": "Cảng bốc hàng",
       "port_of_discharge": "Cảng dỡ hàng",
       "final_destination": "Điểm đến cuối cùng",
-      "latest_shipment_date": "Ngày giao hàng muộn nhất",
+      "latest_shipment_date": "Ngày giao hàng chậm nhất",
       "shipment_period": "Thời gian giao hàng",
       "goods_description": "Mô tả hàng hóa",
-      "documents_required_text": "Chứng từ bắt buộc",
+      "documents_required_text": "Chứng từ yêu cầu",
       "additional_conditions_text": "Điều kiện bổ sung",
       "charges": "Phí",
       "presentation_days": "Thời hạn xuất trình",
@@ -208,7 +208,7 @@
     "softClause": "Do người mua kiểm soát",
     "pushToChecklist": "Thêm vào danh sách kiểm tra lô hàng",
     "none": "LC này không liệt kê chứng từ bắt buộc (46A).",
-    "summary": "{count, plural, other {# chứng từ}} bắt buộc{risky, plural, =0 {} other {, # do người mua kiểm soát}}",
+    "summary": "{count, plural, other {# chứng từ}} yêu cầu{risky, plural, =0 {} other {, # do người mua kiểm soát}}",
     "pushTo": "Thêm vào danh sách kiểm tra {ref}",
     "linkFirst": "Liên kết một lô hàng để thêm các mục này vào danh sách kiểm tra chứng từ của lô hàng đó.",
     "allDocuments": "Điều kiện áp dụng cho mọi chứng từ"
@@ -226,9 +226,9 @@
     "flags": {
       "soft_clause": "Do người mua kiểm soát (điều khoản mềm): cân nhắc yêu cầu sửa đổi",
       "presentation_period_short": "Thời hạn xuất trình ngắn hơn 21 ngày",
-      "presentation_window_short": "Thời gian giữa giao hàng muộn nhất và ngày hết hạn ngắn hơn thời hạn xuất trình",
+      "presentation_window_short": "Thời gian giữa giao hàng chậm nhất và ngày hết hạn ngắn hơn thời hạn xuất trình",
       "expiry_passed": "Ngày hết hạn đã qua",
-      "latest_shipment_passed": "Ngày giao hàng muộn nhất đã qua",
+      "latest_shipment_passed": "Ngày giao hàng chậm nhất đã qua",
       "transhipment_prohibited": "Không cho phép chuyển tải: hãy kiểm tra tuyến vận chuyển với hãng vận chuyển"
     },
     "issues": {
@@ -240,7 +240,7 @@
     "save": "Lưu quyết định",
     "requestAmendment": "Yêu cầu sửa đổi {count, plural, other {# điều khoản}}",
     "aiSuggested": "Do AI đề xuất",
-    "counts": "{ok} đạt · {amend} cần sửa · {risk} chấp nhận rủi ro · {stale} đã thay đổi từ trước",
+    "counts": "{ok} đạt · {amend} cần sửa · {risk} chấp nhận rủi ro · {stale} đã đổi sau khi quyết định",
     "filter": "Hiển thị",
     "views": {
       "all": "Tất cả",
@@ -256,7 +256,7 @@
     },
     "decisionFor": "Quyết định về {clause}",
     "useSuggestion": "Dùng gợi ý",
-    "decidedBy": "Quyết định bởi {who}",
+    "decidedBy": "{who} đã quyết định",
     "nothingHere": "Không có gì để hiển thị với bộ lọc này.",
     "saved": "Đã lưu quyết định",
     "conflict": "Có người khác đã lưu quyết định cho LC này. Hãy tải lại trang để xem, rồi quyết định lại.",
@@ -268,7 +268,7 @@
       "periodWording": "Chứng từ phải được xuất trình trong vòng 21 ngày sau ngày giao hàng nhưng vẫn trong thời hạn hiệu lực của tín dụng.",
       "periodWhy": "Thời gian ngắn hơn mức UCP 600 cho phép để thu thập và xuất trình chứng từ.",
       "transhipWhy": "Tuyến thông thường đi qua một trung tâm trung chuyển; hãy kiểm tra với hãng vận chuyển hoặc yêu cầu cho phép chuyển tải.",
-      "extendWording": "Gia hạn ngày giao hàng muộn nhất và ngày hết hạn thêm 30 ngày.",
+      "extendWording": "Gia hạn ngày giao hàng chậm nhất và ngày hết hạn thêm 30 ngày.",
       "extendWhy": "Ngày này đã qua hoặc sẽ qua trước khi hàng có thể được giao đi."
     }
   },
@@ -286,7 +286,7 @@
       "unsupported": "Tải lên tệp PDF, PNG, JPEG hoặc TIFF, hoặc dán nội dung SWIFT thay thế.",
       "unreadable": "Không đọc được các trường SWIFT từ tệp này. Hãy tải lên bản rõ hơn hoặc dán nội dung SWIFT.",
       "off": "Đọc từ chứng từ đã bị tắt cho không gian làm việc của bạn. Hãy dán nội dung SWIFT thay thế.",
-      "blocked": "Tệp này đã bị chặn bởi quét virus."
+      "blocked": "Quét virus đã chặn tệp này."
     },
     "wrongType": "Có vẻ đây là {found}, không phải loại thông điệp bạn đã chọn. Hãy kiểm tra nội dung trước khi dùng.",
     "wrongTypeUnknown": "Đây có thể là loại thông điệp khác với loại bạn đã chọn. Hãy kiểm tra nội dung trước khi dùng."
@@ -330,7 +330,7 @@
     "remove": "Hủy liên kết",
     "salesOrder": "Đơn bán hàng",
     "shipment": "Lô hàng",
-    "inUse": "Một vận đơn theo LC này đang bao gồm lô hàng đó; hãy hủy hoặc từ chối vận đơn trước.",
+    "inUse": "Một bộ chứng từ theo LC này đang bao gồm lô hàng đó; hãy hủy hoặc từ chối bộ chứng từ đó trước.",
     "help": "Các bộ chứng từ theo {number} có thể bao gồm các lô hàng được liên kết tại đây.",
     "none": "Chưa liên kết với đơn hàng hoặc lô hàng.",
     "chooseOne": "Chọn một đơn bán hàng hoặc một lô hàng.",
@@ -343,17 +343,17 @@
   },
   "utilisation": {
     "maximum": "Tối đa có dung sai",
-    "minimumFull": "Lần rút đủ tối thiểu",
+    "minimumFull": "Mức xuất trình tối thiểu được tính là đủ",
     "drawn": "Đã rút",
     "settled": "Đã thanh toán",
     "balance": "Số dư",
     "utilised": "{pct}% đã sử dụng",
-    "drawings": "Các lần rút",
+    "drawings": "Các lần sử dụng",
     "amount": "Số tiền LC",
-    "tolerance": "Sai số cho phép",
+    "tolerance": "Dung sai",
     "figures": "Cách tính số dư",
     "minimumHint": "Không cho phép giao hàng từng phần: lần rút thiếu tới 5% vẫn được tính là đủ (UCP 600 điều 30(c)).",
-    "noDrawings": "Chưa có bộ chứng từ nào được rút theo LC này.",
+    "noDrawings": "Chưa có bộ chứng từ nào được xuất trình theo LC này.",
     "countsAsDrawn": "Được tính là đã rút",
     "notCounted": "Chưa được tính là đã rút",
     "settledOn": "Đã thanh toán"
@@ -376,7 +376,7 @@
     "refusals": {
       "illegal_transition": "LC này hiện không thể chuyển sang trạng thái đó.",
       "reason_required": "Nêu lý do để hủy LC.",
-      "has_drawings": "Đã có bộ chứng từ được rút theo LC này; hãy hủy hoặc từ chối chúng trước.",
+      "has_drawings": "Đã có bộ chứng từ được xuất trình theo LC này; hãy hủy hoặc từ chối chúng trước.",
       "open_drawings": "Các bộ chứng từ theo LC này vẫn đang ở ngân hàng; hãy thanh toán hoặc từ chối chúng trước.",
       "not_expired": "LC này chưa đến ngày hết hạn."
     },
@@ -384,13 +384,13 @@
   },
   "presentation": {
     "title": "Kiểm tra trước khi xuất trình",
-    "clean": "Không phát hiện chứng từ bất hợp lệ nào về ngày, số tiền hoặc chứng từ.",
+    "clean": "Không phát hiện điểm bất hợp lệ nào về ngày, số tiền hoặc chứng từ.",
     "issues": {
       "lc_closed": "LC đã kết thúc.",
-      "lc_currency": "Các bộ chứng từ theo LC này được rút bằng {currency}.",
+      "lc_currency": "Các bộ chứng từ theo LC này được lập bằng {currency}.",
       "lc_amount_exceeded": "Chỉ còn {available} {currency} để rút.",
-      "below_minimum_full_drawing": "Ít hơn lần rút đủ tối thiểu ({minimum} {currency}); không cho phép giao hàng từng phần.",
-      "late_shipment": "Giao hàng sau ngày giao hàng muộn nhất ({latest}).",
+      "below_minimum_full_drawing": "Ít hơn mức xuất trình tối thiểu được tính là đủ ({minimum} {currency}); không cho phép giao hàng từng phần.",
+      "late_shipment": "Giao hàng sau ngày giao hàng chậm nhất ({latest}).",
       "presented_after_expiry": "Xuất trình sau ngày hết hạn ({expiry}).",
       "late_presentation": "Xuất trình muộn hơn {days} ngày sau khi giao hàng ({deadline}).",
       "document_missing": "Thiếu: {document_type_code} (mục 46A số {position}).",
@@ -410,12 +410,12 @@
   },
   "bank": {
     "register": {
-      "title": "Nộp chứng từ cho ngân hàng",
+      "title": "Hồ sơ gửi ngân hàng",
       "noun": "{count, plural, other {# bộ chứng từ}}",
-      "new": "Nộp ngân hàng mới",
+      "new": "Hồ sơ gửi ngân hàng mới",
       "empty": {
         "title": "Chưa có bộ chứng từ nào tại ngân hàng",
-        "body": "Ghi lại từng bộ chứng từ bạn nộp cho ngân hàng, theo LC hoặc để nhờ thu, và theo dõi đến khi thanh toán."
+        "body": "Ghi lại từng bộ chứng từ bạn nộp cho ngân hàng, theo LC hoặc để nhờ thu, và theo dõi số đã sử dụng so với số dư đến khi thanh toán."
       },
       "buckets": {
         "draft": "Nháp",
@@ -429,7 +429,7 @@
         "ref": "Số tham chiếu",
         "route": "Hình thức",
         "bank": "Ngân hàng",
-        "drawee": "Bên bị ký phát",
+        "drawee": "Người bị ký phát",
         "lc": "LC",
         "shipments": "Lô hàng",
         "amount": "Số tiền",
@@ -442,13 +442,13 @@
       "outstanding": "Còn phải thu",
       "overdueTotal": "Quá hạn",
       "nounPlural": "bộ chứng từ",
-      "search": "Tìm số tham chiếu, ngân hàng, bên bị ký phát, LC hoặc lô hàng",
+      "search": "Tìm số tham chiếu, ngân hàng, người bị ký phát, LC hoặc lô hàng",
       "emptyFiltered": "Không có bộ chứng từ nào khớp với bộ lọc này",
       "boardLocked": "Một bộ chứng từ chuyển trạng thái khi bạn ghi lại việc ngân hàng đã làm trên trang của bộ chứng từ đó.",
       "open": "Mở bộ chứng từ"
     },
     "route": {
-      "lc": "Dưới LC",
+      "lc": "Theo L/C",
       "dp": "D/P",
       "da": "D/A",
       "direct": "Gửi trực tiếp cho người mua"
@@ -493,15 +493,15 @@
         "acceptance_before_submission": "Bộ chứng từ không thể được chấp nhận trước khi được nộp.",
         "future_date": "Ngày không thể ở tương lai.",
         "maturity_before_acceptance": "Ngày đáo hạn không thể trước ngày chấp nhận.",
-        "open_discrepancies": "Hãy xử lý các chứng từ bất hợp lệ đang mở trước."
+        "open_discrepancies": "Hãy xử lý các điểm bất hợp lệ đang mở trước."
       }
     },
     "discrepancy": {
-      "title": "Chứng từ bất hợp lệ của ngân hàng",
-      "add": "Ghi nhận chứng từ bất hợp lệ",
+      "title": "Bất hợp lệ do ngân hàng nêu",
+      "add": "Ghi nhận bất hợp lệ",
       "description": "Ngân hàng đã phát hiện điều gì",
       "document": "Chứng từ",
-      "fee": "Phí chứng từ bất hợp lệ",
+      "fee": "Phí bất hợp lệ",
       "raisedOn": "Ghi nhận ngày",
       "resolution": "Cách xử lý",
       "resolvedOn": "Xử lý ngày",
@@ -512,31 +512,31 @@
         "waived": "Đã miễn",
         "refused": "Đã từ chối"
       },
-      "openCount": "{count, plural, other {# chứng từ bất hợp lệ đang mở}}",
-      "none": "Ngân hàng không ghi nhận chứng từ bất hợp lệ nào.",
+      "openCount": "{count, plural, other {# bất hợp lệ đang mở}}",
+      "none": "Ngân hàng không ghi nhận bất hợp lệ nào.",
       "fees": "Phí",
       "resolve": "Ghi nhận cách xử lý",
       "saveResolution": "Lưu cách xử lý",
       "describe": "Nêu điều ngân hàng đã phát hiện.",
       "anyDocument": "Mọi chứng từ",
-      "feeHint": "Ngân hàng khấu trừ bao nhiêu cho chứng từ bất hợp lệ này, nếu có.",
-      "recorded": "Đã ghi nhận chứng từ bất hợp lệ",
-      "updated": "Đã đánh dấu chứng từ bất hợp lệ là {status}",
+      "feeHint": "Ngân hàng khấu trừ bao nhiêu cho điểm bất hợp lệ này, nếu có.",
+      "recorded": "Đã ghi nhận bất hợp lệ",
+      "updated": "Đã đánh dấu bất hợp lệ là {status}",
       "refusals": {
-        "discrepancy_not_presented": "Chứng từ bất hợp lệ chỉ được ghi nhận khi các chứng từ đã ở ngân hàng.",
-        "discrepancy_before_submission": "Chứng từ bất hợp lệ không thể ghi ngày trước khi nộp.",
-        "discrepancy_resolved": "Chứng từ bất hợp lệ này đã được xử lý và không thể thay đổi.",
+        "discrepancy_not_presented": "Điểm bất hợp lệ chỉ được ghi nhận khi các chứng từ đã ở ngân hàng.",
+        "discrepancy_before_submission": "Điểm bất hợp lệ không thể ghi ngày trước khi nộp.",
+        "discrepancy_resolved": "Điểm bất hợp lệ này đã được xử lý và không thể thay đổi.",
         "fee_currency": "Phí cần có tiền tệ.",
         "resolved_before_raised": "Không thể xử lý trước khi ghi nhận.",
-        "resolved_on_open": "Chứng từ bất hợp lệ đang mở chưa có ngày xử lý."
+        "resolved_on_open": "Điểm bất hợp lệ đang mở chưa có ngày xử lý."
       }
     },
     "create": {
-      "title": "Nộp chứng từ cho ngân hàng mới",
+      "title": "Hồ sơ gửi ngân hàng mới",
       "lc": "Thư tín dụng",
       "bank": "Ngân hàng của chúng tôi",
       "account": "Ghi có vào",
-      "drawee": "Bên bị ký phát",
+      "drawee": "Người bị ký phát",
       "counterpartyBank": "Ngân hàng nhờ thu hoặc ngân hàng phát hành",
       "shipments": "Lô hàng",
       "documents": "Chứng từ",
@@ -565,22 +565,22 @@
       "lc_not_for_route": "Chỉ bộ chứng từ theo LC mới nêu tên LC.",
       "amount_positive": "Nhập số tiền lớn hơn không.",
       "lc_amount_exceeded": "Chỉ còn {available} trên LC này.",
-      "lc_currency": "Các bộ chứng từ theo LC này được rút bằng {currency}.",
+      "lc_currency": "Các bộ chứng từ theo LC này được lập bằng {currency}.",
       "lc_closed": "LC này đã kết thúc.",
       "shipments_required": "Chọn ít nhất một lô hàng.",
       "document_twice": "Mỗi chứng từ một lần.",
       "tenor_range": "Từ 0 đến 720 ngày.",
-      "drawee_required": "Chọn bên bị ký phát cho một nhờ thu.",
+      "drawee_required": "Chọn người bị ký phát cho một nhờ thu.",
       "submission_locked": "Bộ chứng từ này đang ở ngân hàng: chỉ số tham chiếu, ngân hàng đối tác, ghi chú và chứng từ là có thể thay đổi.",
-      "open_discrepancies": "Hãy xử lý các chứng từ bất hợp lệ đang mở trước."
+      "open_discrepancies": "Hãy xử lý các điểm bất hợp lệ đang mở trước."
     },
     "instructions": {
-      "negotiate_under_lc": "Thương lượng chứng từ theo thư tín dụng và ghi có số tiền thu được vào tài khoản của chúng tôi.",
+      "negotiate_under_lc": "Chiết khấu bộ chứng từ theo thư tín dụng và ghi có số tiền thu được vào tài khoản của chúng tôi.",
       "send_by_courier": "Gửi chứng từ đến ngân hàng phát hành hoặc ngân hàng nhờ thu bằng chuyển phát nhanh.",
       "deliver_against_payment": "Chỉ giao chứng từ khi đã thanh toán.",
       "deliver_against_acceptance": "Giao chứng từ khi hối phiếu đã được chấp nhận.",
       "advise_acceptance_and_maturity": "Thông báo cho chúng tôi về việc chấp nhận và ngày đáo hạn.",
-      "charges_for_drawee": "Phí của quý ngân hàng do bên bị ký phát chịu.",
+      "charges_for_drawee": "Phí của quý ngân hàng do người bị ký phát chịu.",
       "protest_waived": "Không lập kháng nghị trong trường hợp không thanh toán hoặc không chấp nhận.",
       "credit_account": "Ghi có số tiền thu được vào tài khoản của chúng tôi tại quý ngân hàng."
     },
@@ -590,7 +590,7 @@
     },
     "attention": {
       "overdue": "Quá hạn",
-      "discrepancies": "Chứng từ bất hợp lệ đang mở",
+      "discrepancies": "Bất hợp lệ đang mở",
       "warnings": "Cảnh báo UCP",
       "maturity_soon": "Đáo hạn trong 7 ngày"
     },
@@ -599,7 +599,7 @@
       "noun": "bộ chứng từ",
       "atSight": "Trả ngay",
       "received": "Đã nhận",
-      "shortfall": "Đã thanh toán thiếu {amount} (phí hoặc phí chứng từ bất hợp lệ).",
+      "shortfall": "Đã thanh toán thiếu {amount} (phí hoặc phí bất hợp lệ).",
       "dateRequired": "Nhập ngày.",
       "moved": "Đã chuyển sang {status}",
       "referenceHint": "Số tham chiếu của ngân hàng cho bộ chứng từ (FBN, số nhờ thu).",
@@ -615,7 +615,7 @@
       "tabs": {
         "overview": "Tổng quan",
         "documents": "Chứng từ",
-        "discrepancies": "Chứng từ bất hợp lệ"
+        "discrepancies": "Bất hợp lệ"
       }
     },
     "letter": {
@@ -624,18 +624,18 @@
         "collection": "Nhờ thu chứng từ {ref} trị giá {amount}, {tenor}",
         "direct": "Chứng từ {ref} trị giá {amount}, {tenor}"
       },
-      "underLc": "Rút theo thư tín dụng số {number}",
+      "underLc": "Ký phát theo thư tín dụng số {number}",
       "enclosures": "Kèm theo (bản gốc / bản sao)"
     }
   },
   "facilities": {
-    "title": "Hạn mức ngân hàng",
-    "new": "Thêm khoản vay",
+    "title": "Hạn mức tín dụng ngân hàng",
+    "new": "Thêm hạn mức",
     "kind": {
-      "pre_shipment": "Tín dụng tiền giao hàng",
-      "pre_shipment_fc": "Tín dụng tiền giao hàng bằng ngoại tệ",
+      "pre_shipment": "Tín dụng trước giao hàng",
+      "pre_shipment_fc": "Tín dụng trước giao hàng bằng ngoại tệ",
       "bill_discounting": "Chiết khấu hối phiếu",
-      "bill_negotiation": "Mua chứng từ",
+      "bill_negotiation": "Chiết khấu bộ chứng từ",
       "overdraft": "Thấu chi",
       "import_loan": "Khoản vay nhập khẩu",
       "trade_loan": "Khoản vay thương mại"
@@ -654,13 +654,13 @@
       "overdue": "Quá hạn"
     },
     "issues": {
-      "limit_exceeded": "Vượt quá số còn lại trong khoản này.",
+      "limit_exceeded": "Vượt quá số còn lại trong hạn mức này.",
       "amount_positive": "Nhập số tiền lớn hơn không.",
       "due_before_drawn": "Ngày đến hạn không thể trước ngày rút.",
-      "facility_archived": "Khoản này đã được lưu trữ.",
+      "facility_archived": "Hạn mức này đã được lưu trữ.",
       "repaid_before_drawn": "Không thể trả một khoản đã rút trước khi rút.",
       "already_repaid": "Đã trả rồi.",
-      "currency_mismatch": "Khoản này dùng {currency}. Nhập số tiền bằng {currency}."
+      "currency_mismatch": "Hạn mức này dùng {currency}. Nhập số tiền bằng {currency}."
     },
     "intro": "Hạn mức mà ngân hàng đã phê duyệt cho hoạt động xuất khẩu. Ghi lại số đã rút và đã trả; sao kê của ngân hàng là nguồn chính xác nhất.",
     "showArchived": "Hiện mục đã lưu trữ",
@@ -680,9 +680,9 @@
     "archive": "Lưu trữ",
     "archived": "Đã lưu trữ",
     "archiveTitle": "Lưu trữ {name}?",
-    "archiveBody": "Khoản này sẽ biến khỏi danh sách; các lần rút phải được trả trước.",
+    "archiveBody": "Hạn mức sẽ biến khỏi danh sách; các lần rút phải được trả trước.",
     "archivedToast": "Đã lưu trữ {name}",
-    "cantArchive": "Khoản này chưa thể lưu trữ",
+    "cantArchive": "Hạn mức này chưa thể lưu trữ",
     "noDrawdowns": "Chưa rút khoản nào.",
     "drawnOn": "Rút ngày",
     "dueOn": "Đến hạn",
@@ -691,7 +691,7 @@
     "drawn_toast": "Đã ghi nhận lần rút",
     "repaidOn": "Đã trả ngày",
     "repaidToast": "Đã đánh dấu đã trả",
-    "saved": "Đã lưu khoản",
+    "saved": "Đã lưu hạn mức",
     "excess": {
       "body": "Số này vượt mức còn lại {available}.",
       "record": "Vẫn ghi nhận (ngân hàng cho phép vượt mức)",
@@ -705,7 +705,7 @@
     "discard": "Bỏ thay đổi",
     "yes": "Có",
     "no": "Không",
-    "notStated": "Chưa khai báo",
+    "notStated": "Chưa nêu",
     "someone": "một đồng nghiệp"
   },
   "docType": {
@@ -719,11 +719,11 @@
     "INSP": "Giấy chứng nhận giám định",
     "COA": "Giấy chứng nhận phân tích",
     "PHYTO": "Giấy chứng nhận kiểm dịch thực vật",
-    "FUMIG": "Giấy chứng nhận xông hơi khử trùng",
+    "FUMIG": "Giấy chứng nhận hun trùng",
     "HEALTH": "Giấy chứng nhận sức khỏe",
     "HALAL": "Giấy chứng nhận Halal",
     "DGD": "Tờ khai hàng nguy hiểm",
-    "SDS": "Bảng dữ liệu an toàn (SDS)",
+    "SDS": "Phiếu an toàn hóa chất (SDS)",
     "DRAFT": "Hối phiếu",
     "BC": "Giấy chứng nhận của người thụ hưởng",
     "SHIPPING_ADVICE": "Thông báo giao hàng",
@@ -733,7 +733,7 @@
     "must_show_field": "Chứng từ phải thể hiện một chi tiết",
     "docs_before_issue_date": "Chứng từ ghi ngày trước ngày LC được chấp nhận",
     "third_party_documents": "Chứng từ của bên thứ ba",
-    "discrepancy_fee": "Phí chứng từ bất hợp lệ",
+    "discrepancy_fee": "Phí bất hợp lệ",
     "language": "Ngôn ngữ của chứng từ",
     "vessel_age": "Giới hạn tuổi tàu",
     "quantity_tolerance": "Dung sai số lượng",
@@ -760,7 +760,7 @@
   },
   "presentations": {
     "title": "Các lần xuất trình theo LC này",
-    "new": "Nộp ngân hàng mới",
+    "new": "Hồ sơ gửi ngân hàng mới",
     "none": "Chưa có chứng từ nào được xuất trình theo LC này.",
     "notLodged": "chưa nộp"
   },
@@ -788,10 +788,10 @@
     "required": "Bắt buộc",
     "expiryDate": "Ngày hết hạn đề nghị",
     "expiryPlace": "Địa điểm hết hạn",
-    "latestShipment": "Ngày giao hàng muộn nhất",
+    "latestShipment": "Ngày giao hàng chậm nhất",
     "latestShipmentHint": "Không bắt buộc. Vào hoặc trước ngày hết hạn.",
     "fromPo": "Số tiền, nhà cung cấp, hàng hóa và cảng được lấy từ đơn mua hàng.",
-    "latestAfterExpiry": "Ngày giao hàng muộn nhất phải vào hoặc trước ngày hết hạn.",
+    "latestAfterExpiry": "Ngày giao hàng chậm nhất phải vào hoặc trước ngày hết hạn.",
     "refusals": {
       "purchase_order_not_import": "Đơn xin LC chỉ dành cho đơn mua hàng nhập khẩu.",
       "purchase_order_not_priced": "Hãy định giá mọi dòng của đơn mua hàng trước.",
@@ -818,19 +818,19 @@
     "none": "Chưa có xuất trình nào nhận được theo LC này.",
     "retry": "Thử lại",
     "notified": "Đã thông báo",
-    "discrepancies": "{count, plural, other {# chứng từ bất hợp lệ}}",
+    "discrepancies": "{count, plural, other {# bất hợp lệ}}",
     "decideBy": "quyết định trước",
     "payableOn": "thanh toán vào",
     "reason": "Lý do: {reason}",
     "waitingApproval": "Đang chờ phê duyệt",
     "payment": "Thanh toán {ref}",
     "accept": "Chấp nhận chứng từ",
-    "acceptDiscrepancies": "Chấp nhận chứng từ bất hợp lệ",
+    "acceptDiscrepancies": "Chấp nhận bất hợp lệ",
     "refuse": "Từ chối chứng từ",
     "refuseTitle": "Từ chối chứng từ",
     "refuseBody": "Từ chối các chứng từ của {reference}. Lý do sẽ được gửi đến ngân hàng của bạn.",
     "refuseReason": "Lý do từ chối",
-    "makePayable": "Đặt đến hạn thanh toán",
+    "makePayable": "Đặt ngày thanh toán",
     "payableBody": "Đặt ngày {reference} đến hạn. Một khoản thanh toán cho nhà cung cấp sẽ được soạn sẵn để bạn ghi nhận.",
     "dueDate": "Ngày đến hạn",
     "reference": "Tham chiếu của ngân hàng",
@@ -839,7 +839,7 @@
     "decisionDue": "Quyết định trước",
     "documents": "Chứng từ",
     "documentsHint": "Loại và số lượng, ví dụ CI 3, BL 3, PL 2.",
-    "discrepanciesLabel": "Chứng từ bất hợp lệ",
+    "discrepanciesLabel": "Bất hợp lệ",
     "discrepanciesHint": "Mỗi dòng một mục, theo cách ngân hàng liệt kê.",
     "required": "Bắt buộc",
     "recorded": "Đã ghi nhận xuất trình",
@@ -847,7 +847,7 @@
     "refused": "Đã từ chối chứng từ",
     "madePayable": "Đã đặt đến hạn thanh toán; khoản thanh toán đã được soạn",
     "sentForApproval": "Đã gửi để phê duyệt",
-    "sentForApprovalBody": "Chấp nhận chứng từ có chứng từ bất hợp lệ luôn cần một người phê duyệt.",
+    "sentForApprovalBody": "Chấp nhận chứng từ có bất hợp lệ luôn cần một người phê duyệt.",
     "openApproval": "Mở phê duyệt",
     "status": {
       "received": "Đã nhận",
@@ -938,7 +938,7 @@
     "create": {
       "title": "Bảo lãnh mới",
       "description": "Ghi lại bảo lãnh ngân hàng hoặc thư tín dụng dự phòng. Ban đầu bảo lãnh là nháp; kích hoạt khi ngân hàng đã phát hành.",
-      "direction": "Hướng",
+      "direction": "Chiều",
       "directionHint": {
         "issued": "Ngân hàng của chúng tôi phát hành cho chúng tôi, gửi người thụ hưởng.",
         "received": "Ngân hàng của đối tác phát hành cho chúng tôi."
@@ -976,7 +976,7 @@
     },
     "record": {
       "noun": "bảo lãnh",
-      "notStated": "Chưa khai báo",
+      "notStated": "Chưa nêu",
       "current": "Số tiền hiện tại",
       "original": "Số tiền gốc",
       "terms": "Điều khoản",
