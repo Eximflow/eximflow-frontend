@@ -865,5 +865,169 @@
       "presentation_not_payable": "Nur akzeptierte Dokumente können als zahlbar festgelegt werden.",
       "due_date_required": "Wählen Sie das Fälligkeitsdatum der Zahlung."
     }
+  },
+  "guarantees": {
+    "register": {
+      "title": "Garantien",
+      "nounPlural": "Garantien",
+      "new": "Neue Garantie",
+      "open": "Öffnen",
+      "search": "Garantien suchen",
+      "expiring": "Läuft innerhalb von 30 Tagen ab",
+      "emptyFiltered": "Keine Garantien entsprechen diesen Filtern.",
+      "empty": {
+        "title": "Noch keine Garantien",
+        "body": "Erfassen Sie eine Bankgarantie oder ein Standby-Akkreditiv, gegeben oder erhalten, um hier die Ablauf- und Anspruchsfristen zu sehen."
+      }
+    },
+    "columns": {
+      "ref": "Referenz",
+      "direction": "Richtung",
+      "instrument": "Instrument",
+      "purpose": "Zweck",
+      "counterparty": "Gegenpartei",
+      "amount": "Aktueller Betrag",
+      "expiry": "Ablauf",
+      "status": "Status"
+    },
+    "direction": {
+      "issued": "Gegeben",
+      "received": "Erhalten"
+    },
+    "instrument": {
+      "guarantee": "Garantie",
+      "standby_lc": "Standby-Akkreditiv"
+    },
+    "purpose": {
+      "advance_payment": "Anzahlung",
+      "performance": "Erfüllung",
+      "bid": "Angebot",
+      "customs": "Zoll",
+      "payment": "Zahlung",
+      "warranty": "Gewährleistung",
+      "other": "Sonstiges"
+    },
+    "rules": {
+      "urdg_758": "URDG 758",
+      "isp98": "ISP98",
+      "ucp600": "UCP 600",
+      "local_law": "Lokales Recht",
+      "none": "Nicht angegeben"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "active": "Aktiv",
+      "reduced": "Reduziert",
+      "claimed": "In Anspruch genommen",
+      "released": "Freigegeben",
+      "expired": "Abgelaufen",
+      "cancelled": "Storniert"
+    },
+    "linkKind": {
+      "sales_order_id": "Kundenauftrag",
+      "purchase_order_id": "Bestellung",
+      "lc_id": "Akkreditiv",
+      "customs_declaration_id": "Zollanmeldung"
+    },
+    "linkType": {
+      "sales_order": "Kundenauftrag",
+      "purchase_order": "Bestellung",
+      "lc": "Akkreditiv",
+      "customs_declaration": "Zollanmeldung"
+    },
+    "create": {
+      "title": "Neue Garantie",
+      "description": "Erfassen Sie eine Bankgarantie oder ein Standby-Akkreditiv. Sie beginnt als Entwurf; aktivieren Sie sie, sobald die Bank sie ausgestellt hat.",
+      "direction": "Richtung",
+      "directionHint": {
+        "issued": "Unsere Bank hat sie für uns zugunsten eines Begünstigten ausgestellt.",
+        "received": "Die Bank einer Gegenpartei hat sie zu unseren Gunsten ausgestellt."
+      },
+      "rules": "Geltende Regeln",
+      "issueDate": "Ausstellungsdatum",
+      "expiryDate": "Ablaufdatum",
+      "claimEnd": "Anspruchsfrist endet",
+      "claimEndHint": "Der letzte Tag, an dem ein Anspruch erhoben werden kann, falls nach dem Ablauf.",
+      "weApplicant": "Auftraggeber (wir)",
+      "theirBeneficiary": "Begünstigter",
+      "theirApplicant": "Auftraggeber",
+      "weBeneficiary": "Begünstigter (wir)",
+      "bank": "Ausstellende Bank",
+      "ourRef": "Unsere Referenz",
+      "bankRef": "Bankreferenz",
+      "linkKind": "Sichert",
+      "linkNone": "Nichts verknüpft",
+      "linkHint": "Höchstens ein Beleg. Wählen Sie einen vorhandenen.",
+      "link": "Verknüpfter Beleg",
+      "notes": "Notizen",
+      "draftHint": "Das Aktivieren ist ein eigener Schritt an der Garantie, sobald die Bank sie ausgestellt hat.",
+      "save": "Als Entwurf speichern",
+      "created": "Garantie {ref} erfasst",
+      "amount": "Betrag"
+    },
+    "issues": {
+      "required": "Pflichtangabe",
+      "positive": "Geben Sie einen Betrag über null ein.",
+      "expiry_before_issue": "Das Ablaufdatum darf nicht vor dem Ausstellungsdatum liegen.",
+      "claim_period_before_issue": "Die Anspruchsfrist darf nicht vor dem Ausstellungsdatum enden.",
+      "linked_record_invalid": "Wählen Sie einen Beleg zum Verknüpfen oder keinen.",
+      "reasonRequired": "Geben Sie einen Grund an."
+    },
+    "record": {
+      "noun": "Garantie",
+      "notStated": "Nicht angegeben",
+      "current": "Aktueller Betrag",
+      "original": "Ursprünglicher Betrag",
+      "terms": "Konditionen",
+      "applicant": "Auftraggeber",
+      "beneficiary": "Begünstigter",
+      "linked": "Verknüpfter Beleg",
+      "linkedNone": "Mit dieser Garantie ist nichts verknüpft.",
+      "secures": "Sichert",
+      "events": "Ereignisse",
+      "eventsNone": "Noch keine Reduzierungen, Inanspruchnahmen, Verlängerungen oder Freigaben.",
+      "addEvent": "Ereignis hinzufügen",
+      "tabs": {
+        "overview": "Übersicht",
+        "files": "Dateien"
+      },
+      "activeLocked": "Nach der Aktivierung sind Betrag, Währung und Ausstellungsdatum fest. Erfassen Sie stattdessen eine Reduzierung oder Verlängerung.",
+      "notSaved": "Nicht gespeichert.",
+      "changed": "Diese Garantie wurde geändert. Wir haben sie aktualisiert; prüfen Sie sie und versuchen Sie es erneut.",
+      "expiresSoon": "{days, plural, =0 {Läuft heute ab} one {Läuft in # Tag ab} other {Läuft in # Tagen ab}}",
+      "pastExpiry": "Diese Garantie ist über ihr Ablaufdatum hinaus."
+    },
+    "event": {
+      "kind": "Ereignis",
+      "date": "Datum",
+      "newExpiry": "Neues Ablaufdatum",
+      "newAmount": "Neuer Betrag",
+      "claimed": "Beanspruchter Betrag",
+      "result": "Ergebnis",
+      "chooseResult": "Ergebnis wählen",
+      "note": "Notiz",
+      "save": "Ereignis erfassen",
+      "saved": "{kind} erfasst",
+      "kinds": {
+        "reduction": "Reduzierung",
+        "claim": "Inanspruchnahme",
+        "extension": "Verlängerung",
+        "release": "Freigabe"
+      },
+      "results": {
+        "paid": "Bezahlt",
+        "refused": "Abgelehnt",
+        "pending": "Ausstehend"
+      }
+    },
+    "moves": {
+      "active": "Aktivieren",
+      "released": "Freigeben",
+      "cancelled": "Garantie stornieren",
+      "activeNote": "Mit der Aktivierung gilt die Garantie als wirksam. Ablaufwarnungen beginnen.",
+      "reason": "Grund",
+      "note": "Notiz",
+      "moved": "Die Garantie ist jetzt {status}"
+    }
   }
 }

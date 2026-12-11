@@ -865,5 +865,169 @@
       "presentation_not_payable": "Seuls des documents acceptés peuvent être définis comme payables.",
       "due_date_required": "Choisissez la date d'échéance du paiement."
     }
+  },
+  "guarantees": {
+    "register": {
+      "title": "Garanties",
+      "nounPlural": "garanties",
+      "new": "Nouvelle garantie",
+      "open": "Ouvrir",
+      "search": "Rechercher des garanties",
+      "expiring": "Échéance sous 30 jours",
+      "emptyFiltered": "Aucune garantie ne correspond à ces filtres.",
+      "empty": {
+        "title": "Aucune garantie pour l'instant",
+        "body": "Enregistrez une garantie bancaire ou une lettre de crédit stand-by, donnée ou reçue, pour voir ici les comptes à rebours d'échéance et de délai de réclamation."
+      }
+    },
+    "columns": {
+      "ref": "Référence",
+      "direction": "Sens",
+      "instrument": "Instrument",
+      "purpose": "Objet",
+      "counterparty": "Contrepartie",
+      "amount": "Montant actuel",
+      "expiry": "Échéance",
+      "status": "Statut"
+    },
+    "direction": {
+      "issued": "Donnée",
+      "received": "Reçue"
+    },
+    "instrument": {
+      "guarantee": "Garantie",
+      "standby_lc": "Lettre de crédit stand-by"
+    },
+    "purpose": {
+      "advance_payment": "Acompte",
+      "performance": "Bonne exécution",
+      "bid": "Soumission",
+      "customs": "Douane",
+      "payment": "Paiement",
+      "warranty": "Garantie de bon fonctionnement",
+      "other": "Autre"
+    },
+    "rules": {
+      "urdg_758": "URDG 758",
+      "isp98": "ISP98",
+      "ucp600": "UCP 600",
+      "local_law": "Droit local",
+      "none": "Non précisées"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "active": "Active",
+      "reduced": "Réduite",
+      "claimed": "Appelée",
+      "released": "Libérée",
+      "expired": "Expirée",
+      "cancelled": "Annulée"
+    },
+    "linkKind": {
+      "sales_order_id": "Commande client",
+      "purchase_order_id": "Commande fournisseur",
+      "lc_id": "Lettre de crédit",
+      "customs_declaration_id": "Déclaration en douane"
+    },
+    "linkType": {
+      "sales_order": "Commande client",
+      "purchase_order": "Commande fournisseur",
+      "lc": "Lettre de crédit",
+      "customs_declaration": "Déclaration en douane"
+    },
+    "create": {
+      "title": "Nouvelle garantie",
+      "description": "Enregistrez une garantie bancaire ou une lettre de crédit stand-by. Elle commence en brouillon ; activez-la une fois la banque l'a émise.",
+      "direction": "Sens",
+      "directionHint": {
+        "issued": "Notre banque l'a émise pour nous au profit d'un bénéficiaire.",
+        "received": "La banque d'une contrepartie l'a émise à notre profit."
+      },
+      "rules": "Règles applicables",
+      "issueDate": "Date d'émission",
+      "expiryDate": "Date d'échéance",
+      "claimEnd": "Fin du délai de réclamation",
+      "claimEndHint": "Le dernier jour où une réclamation peut être faite, s'il est postérieur à l'échéance.",
+      "weApplicant": "Donneur d'ordre (nous)",
+      "theirBeneficiary": "Bénéficiaire",
+      "theirApplicant": "Donneur d'ordre",
+      "weBeneficiary": "Bénéficiaire (nous)",
+      "bank": "Banque émettrice",
+      "ourRef": "Notre référence",
+      "bankRef": "Référence de la banque",
+      "linkKind": "Garantit",
+      "linkNone": "Rien de lié",
+      "linkHint": "Un seul enregistrement au plus. Choisissez-en un qui existe.",
+      "link": "Enregistrement lié",
+      "notes": "Notes",
+      "draftHint": "L'activation est une étape distincte sur la garantie, une fois la banque l'a émise.",
+      "save": "Enregistrer en brouillon",
+      "created": "Garantie {ref} enregistrée",
+      "amount": "Montant"
+    },
+    "issues": {
+      "required": "Obligatoire",
+      "positive": "Saisissez un montant supérieur à zéro.",
+      "expiry_before_issue": "La date d'échéance ne peut pas précéder la date d'émission.",
+      "claim_period_before_issue": "Le délai de réclamation ne peut pas se terminer avant la date d'émission.",
+      "linked_record_invalid": "Choisissez un enregistrement à lier, ou aucun.",
+      "reasonRequired": "Indiquez le motif."
+    },
+    "record": {
+      "noun": "garantie",
+      "notStated": "Non précisé",
+      "current": "Montant actuel",
+      "original": "Montant initial",
+      "terms": "Conditions",
+      "applicant": "Donneur d'ordre",
+      "beneficiary": "Bénéficiaire",
+      "linked": "Enregistrement lié",
+      "linkedNone": "Rien n'est lié à cette garantie.",
+      "secures": "Garantit",
+      "events": "Événements",
+      "eventsNone": "Aucune réduction, réclamation, prorogation ou libération pour l'instant.",
+      "addEvent": "Ajouter un événement",
+      "tabs": {
+        "overview": "Aperçu",
+        "files": "Fichiers"
+      },
+      "activeLocked": "Une fois active, le montant, la devise et la date d'émission sont figés. Enregistrez plutôt une réduction ou une prorogation.",
+      "notSaved": "Non enregistré.",
+      "changed": "Cette garantie a changé. Nous l'avons actualisée ; vérifiez-la et réessayez.",
+      "expiresSoon": "{days, plural, =0 {Échoit aujourd'hui} one {Échoit dans # jour} other {Échoit dans # jours}}",
+      "pastExpiry": "Cette garantie a dépassé sa date d'échéance."
+    },
+    "event": {
+      "kind": "Événement",
+      "date": "Date",
+      "newExpiry": "Nouvelle date d'échéance",
+      "newAmount": "Nouveau montant",
+      "claimed": "Montant réclamé",
+      "result": "Résultat",
+      "chooseResult": "Choisissez un résultat",
+      "note": "Note",
+      "save": "Enregistrer l'événement",
+      "saved": "{kind} enregistré",
+      "kinds": {
+        "reduction": "Réduction",
+        "claim": "Réclamation",
+        "extension": "Prorogation",
+        "release": "Libération"
+      },
+      "results": {
+        "paid": "Payée",
+        "refused": "Refusée",
+        "pending": "En attente"
+      }
+    },
+    "moves": {
+      "active": "Activer",
+      "released": "Libérer",
+      "cancelled": "Annuler la garantie",
+      "activeNote": "L'activation met la garantie en vigueur. Les alertes d'échéance démarrent.",
+      "reason": "Motif",
+      "note": "Note",
+      "moved": "La garantie est maintenant {status}"
+    }
   }
 }
