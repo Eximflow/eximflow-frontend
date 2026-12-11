@@ -4,6 +4,8 @@ import { setApiMode } from "@/lib/api/core/config";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { resetSalesMock, salesDb } from "@/lib/api/sales";
 import { sid } from "@/lib/api/sales/fixtures/directory";
+import { APPROVAL_IDS } from "@/lib/api/approvals/mock/fixtures";
+import { approvalsApi } from "@/lib/api/approvals";
 import { quotationsApi } from "@/lib/api/quotations";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { QuotationScreen } from "../quotation-screen";
@@ -18,7 +20,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-const APPROVAL = sid("appr", 5);
+const APPROVAL = APPROVAL_IDS.quotationDrafted;
 const WITH_SOURCE = sid("q", 5);
 const WITHOUT_SOURCE = sid("q", 1);
 
@@ -60,10 +62,16 @@ describe("QUO-01 source approval mark", () => {
   it("ac2_list_mark", async () => {
     renderWithProviders(<QuotationsScreen />);
     const marks = await screen.findAllByRole("img", { name: "Drafted with Purser" });
-    expect(marks.length).toBeGreaterThan(0);
-    for (const m of marks) expect(within(m.closest("tr") ?? document.body).getByText("QT-26-0125")).toBeInTheDocument();
-    await waitFor(() => expect(screen.getAllByText("QT-26-0118").length).toBeGreaterThan(0));
-    for (const r of screen.getAllByText("QT-26-0118")) expect(within(r.parentElement as HTMLElement).queryByRole("img", { name: "Drafted with Purser" })).toBeNull();
+    const rows = marks.map((m) => {
+      const row = m.closest('[role="row"]');
+      expect(row).not.toBeNull();
+      return row as HTMLElement;
+    });
+    expect(new Set(rows).size).toBe(1);
+    expect(within(rows[0]).getByText("QT-26-0125")).toBeInTheDocument();
+    const other = screen.getAllByText("QT-26-0118").map((r) => r.closest('[role="row"]')).filter(Boolean) as HTMLElement[];
+    expect(other.length).toBeGreaterThan(0);
+    for (const r of other) expect(within(r).queryByRole("img", { name: "Drafted with Purser" })).toBeNull();
   });
 });
 
@@ -76,6 +84,8 @@ describe("mock fixtures", () => {
     const detail = await quotationsApi.get(WITH_SOURCE);
     expect(detail.source_approval_id).toBe(APPROVAL);
     expect((await quotationsApi.get(WITHOUT_SOURCE)).source_approval_id).toBeNull();
+    const approval = await approvalsApi.get(detail.source_approval_id as string);
+    expect(approval).toMatchObject({ status: "approved", action_type: "change_buyer_commitment", subject_ref: "QT-26-0125" });
     const page = await quotationsApi.list({} as never);
     expect(page.items.find((r) => r.id === WITH_SOURCE)?.source_approval_id).toBe(APPROVAL);
   });

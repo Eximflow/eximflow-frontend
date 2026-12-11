@@ -11,6 +11,7 @@ import { calculateCosting } from "../costing";
 import type { IncotermCode } from "../incoterms";
 import { applyPricing } from "../mock/priced";
 import { DEMO_IDENTITIES, type DemoSubject } from "@/lib/auth/demo";
+import { APPROVAL_IDS } from "@/lib/api/approvals/mock/fixtures";
 import { CUSTOMERS, MOCK_WORKSPACE, PRODUCTS, USD_PER, sid, type MockProduct } from "./directory";
 import type {
   CostSheet,
@@ -386,8 +387,8 @@ const QUOTES: QuoteSpec[] = [
   // A revision chain: r1 countered by the buyer and superseded, r2 sent from the counter-offer.
   { id: Q(3), ref: "QT-26-0121", status: "superseded", req: 3, customer: 3, currency: "USD", incoterm: "FOB", place: "Nhava Sheva", lines: [{ product: 3, qty: "12000" }], createdAgo: 8 * DAY, sentAgo: 8 * DAY, validDays: 22 },
   { id: Q(4), ref: "QT-26-0121", revision: 2, status: "sent", req: 3, customer: 3, currency: "USD", incoterm: "FOB", place: "Nhava Sheva", lines: [{ product: 3, qty: "12000", price: "3.7500" }], createdAgo: 5 * DAY, sentAgo: 5 * DAY, validDays: 25, supersedes: Q(3), revisionReason: "Buyer's counter-offer on the towel price" },
-  // Draft from the AI analysis, priced, waiting to be sent.
-  { id: Q(5), ref: "QT-26-0125", status: "draft", req: 5, customer: 5, currency: "USD", incoterm: "DAP", place: "Ho Chi Minh City", lines: [{ product: 6, qty: "3000" }], freight: "1850.00", createdAgo: 1 * DAY, validDays: 29, sourceApproval: sid("appr", 5) },
+  // Draft from the AI analysis, priced, waiting to be sent: Purser drafted it and a person approved it in Approvals (#255).
+  { id: Q(5), ref: "QT-26-0125", status: "draft", req: 5, customer: 5, currency: "USD", incoterm: "DAP", place: "Ho Chi Minh City", lines: [{ product: 6, qty: "3000" }], freight: "1850.00", createdAgo: 1 * DAY, validDays: 29, sourceApproval: APPROVAL_IDS.quotationDrafted },
   { id: Q(6), ref: "QT-26-0097", status: "accepted", req: 6, customer: 6, currency: "USD", incoterm: "FCA", place: "Nhava Sheva", lines: [{ product: 2, qty: "75000" }], createdAgo: 44 * DAY, sentAgo: 43 * DAY, decidedAgo: 38 * DAY, validDays: -10, salesOrder: SO(2) },
   // Margin below the floor: approval requested by a colleague.
   {
