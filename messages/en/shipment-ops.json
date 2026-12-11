@@ -948,6 +948,7 @@
       "missing_weight": "Some packages have no weight",
       "dg_mixed_classes": "Different dangerous-goods classes in one container - check segregation",
       "unassigned_packages": "{count, plural, one {# package not in a container} other {# packages not in a container}}"
-    }
+    },
+    "volumeUnknown": "Volume unknown"
   }
 }

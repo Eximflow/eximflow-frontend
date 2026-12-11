@@ -948,6 +948,7 @@
       "missing_weight": "Bei einigen Packstücken fehlt das Gewicht",
       "dg_mixed_classes": "Verschiedene Gefahrgutklassen in einem Container - Trennung prüfen",
       "unassigned_packages": "{count, plural, one {# Packstück nicht in einem Container} other {# Packstücke nicht in einem Container}}"
-    }
+    },
+    "volumeUnknown": "Volumen unbekannt"
   }
 }

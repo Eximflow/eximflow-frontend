@@ -9,12 +9,15 @@ import { ApiError } from "@/lib/api/core/errors";
 import { defineMockOp } from "@/lib/api/core/ops";
 import { documentsApi } from "@/lib/api/documents";
 import { loadPlanFixture } from "@/lib/api/load-plan";
-import { useFinalizePackingList } from "@/lib/api/packing-lists";
+import { packingListsApi, toWrite, useFinalizePackingList, useSavePackingList } from "@/lib/api/packing-lists";
+import { containersApi, useAddContent, useContainers } from "@/lib/api/containers";
+import { shipmentContext } from "@/lib/api/shipment-ops/context";
 import { SHIPMENT_IDS } from "@/lib/api/shipment-ops/fixtures";
 import { resetShipmentOps } from "@/lib/api/shipment-ops/state";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { ToastProvider } from "@/components/ui";
 import { LoadPlanPanel } from "../load-plan-panel";
+import { ContainersTab } from "../containers-tab";
 
 const push = vi.fn();
 vi.mock("next/navigation", async (orig) => ({ ...(await orig<typeof import("next/navigation")>()), useRouter: () => ({ push, replace: vi.fn(), back: vi.fn(), prefetch: vi.fn() }) }));
@@ -28,10 +31,10 @@ function problem(status: number, code: string) {
   return new ApiError({ status, code, title: code, detail: "server text", type: "about:blank" } as never);
 }
 
-function show(hasPackingList = true) {
+function show() {
   return render(
     <Providers>
-      <LoadPlanPanel shipmentId={S} hasPackingList={hasPackingList} />
+      <LoadPlanPanel shipmentId={S} />
     </Providers>,
   );
 }
@@ -98,9 +101,14 @@ describe("load plan panel", () => {
 
   it("ac3_print_clp: disabled with the hint when there is no packing list", async () => {
     const generate = vi.spyOn(documentsApi, "generate");
-    show(false);
-    const button = (await screen.findByRole("button", { name: "Print load plan" })) as HTMLButtonElement;
-    expect(button.disabled).toBe(true);
+    defineMockOp("get_load_plan", ({ path }) => ({ ...fixture(path!.shipment_id), packing_list_id: null }));
+    show();
+    // while the plan loads: disabled without the hint
+    expect(screen.queryByText("Save a packing list first")).toBeNull();
+    const loadingButton = screen.queryByRole("button", { name: "Print load plan" }) as HTMLButtonElement | null;
+    if (loadingButton) expect(loadingButton.disabled).toBe(true);
+    await screen.findByText("Save a packing list first");
+    const button = screen.getByRole("button", { name: "Print load plan" }) as HTMLButtonElement;
     expect(screen.getByText("Save a packing list first")).toBeTruthy();
     expect(button.getAttribute("aria-describedby")).toBe(screen.getByText("Save a packing list first").id);
     fireEvent.click(button);
@@ -118,26 +126,55 @@ describe("load plan panel", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("ac4_refetch_on_change", async () => {
-    let calls = 0;
-    defineMockOp("get_load_plan", ({ path }) => {
-      calls += 1;
-      return fixture(path!.shipment_id);
+  describe("ac4_refetch_on_change", () => {
+    async function refetches(run: (helpers: { client: QueryClient; wrapper: (p: { children: ReactNode }) => ReactNode }) => Promise<void>) {
+      let calls = 0;
+      defineMockOp("get_load_plan", ({ path }) => {
+        calls += 1;
+        return fixture(path!.shipment_id);
+      });
+      const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+      const wrapper = ({ children }: { children: ReactNode }) => (
+        <QueryClientProvider client={client}>
+          <ToastProvider>{children}</ToastProvider>
+        </QueryClientProvider>
+      );
+      render(<LoadPlanPanel shipmentId={S} />, { wrapper });
+      await screen.findAllByTestId("load-plan-container");
+      expect(calls).toBe(1);
+      await run({ client, wrapper });
+      await waitFor(() => expect(calls).toBeGreaterThan(1));
+    }
+
+    it("finalising the packing list", async () => {
+      await refetches(async ({ wrapper }) => {
+        const { result } = renderHook(() => useFinalizePackingList(S), { wrapper });
+        act(() => result.current.mutate({}));
+        await waitFor(() => expect(result.current.isSuccess).toBe(true));
+      });
     });
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
-    const wrapper = ({ children }: { children: ReactNode }) => (
-      <QueryClientProvider client={client}>
-        <ToastProvider>{children}</ToastProvider>
-      </QueryClientProvider>
-    );
-    const { result } = renderHook(() => useFinalizePackingList(S), { wrapper });
-    render(<LoadPlanPanel shipmentId={S} hasPackingList />, { wrapper });
-    await screen.findAllByTestId("load-plan-container");
-    expect(calls).toBe(1);
-    // A packing-list write invalidates the shipment's queries, the load plan included.
-    act(() => result.current.mutate({}));
-    await waitFor(() => expect(result.current.isSuccess || result.current.isError).toBe(true));
-    await waitFor(() => expect(calls).toBeGreaterThan(1));
+
+    it("saving the packing list", async () => {
+      await refetches(async ({ wrapper }) => {
+        const { result } = renderHook(() => useSavePackingList(S), { wrapper });
+        const current = await packingListsApi.get(S);
+        act(() => result.current.mutate({ body: toWrite(current) }));
+        await waitFor(() => expect(result.current.isSuccess).toBe(true));
+      });
+    });
+
+    it("adding container content", async () => {
+      await refetches(async ({ wrapper }) => {
+        const { result } = renderHook(() => ({ list: useContainers(S), add: useAddContent(S) }), { wrapper });
+        await waitFor(() => expect(result.current.list.data?.length).toBeGreaterThan(0));
+        const line = shipmentContext(S).lines[0];
+        // The seeded line is fully allocated: free one package row first (setup, not under test).
+        const first = result.current.list.data![0];
+        await containersApi.removeContent(S, first.id, first.contents![0].id);
+        act(() => result.current.add.mutate({ containerId: first.id, body: { shipment_line_id: line.id, packages_count: 1 } }));
+        await waitFor(() => expect(result.current.add.isSuccess).toBe(true));
+      });
+    });
   });
 
   it("ac5_states_and_a11y", async () => {
@@ -149,9 +186,9 @@ describe("load plan panel", () => {
     const meters = within(cards[0]).getAllByRole("meter");
     expect(meters).toHaveLength(2);
     expect(meters[0].getAttribute("aria-label")).toBe("Payload");
-    expect(plain(meters[0].getAttribute("aria-valuetext"))).toMatch(/27,000 kg of 28,200 kg \(96 %\)/);
+    expect(plain(meters[0].getAttribute("aria-valuetext"))).toMatch(/27,000 kg of 28,200 kg \(95\.7 %\)/);
     expect(meters[0].getAttribute("aria-valuenow")).toBe("96");
-    expect(plain(meters[1].getAttribute("aria-valuetext"))).toMatch(/24 CBM of 33\.1 CBM \(73 %\)/);
+    expect(plain(meters[1].getAttribute("aria-valuetext"))).toMatch(/24 CBM of 33\.1 CBM \(72\.5 %\)/);
     // the lines inside
     expect(within(cards[0]).getByText("Industrial adhesive, 200 L drums", { exact: false })).toBeTruthy();
   });
@@ -159,13 +196,15 @@ describe("load plan panel", () => {
   it("ac5_states_and_a11y: unknown capacity has no bar", async () => {
     defineMockOp("get_load_plan", ({ path }) => {
       const p = fixture(path!.shipment_id);
-      Object.assign(p.containers[1], { capacity_source: null, max_payload_kg: null, internal_volume_cbm: null, payload_utilisation_pct: null, volume_utilisation_pct: null });
+      Object.assign(p.containers[1], { volume_cbm: null });
       return p;
     });
     show();
     const cards = await screen.findAllByTestId("load-plan-container");
     expect(within(cards[1]).queryAllByRole("meter")).toHaveLength(0);
     expect(within(cards[1]).getAllByText("Capacity unknown")).toHaveLength(2);
+    expect(within(cards[1]).getByText("Volume unknown")).toBeTruthy();
+    expect(within(cards[1]).queryByText(/0 CBM/)).toBeNull();
     expect(within(cards[1]).queryByText(/Typical capacity/)).toBeNull();
   });
 
@@ -191,5 +230,30 @@ describe("load plan panel", () => {
     show();
     expect(await screen.findByText("You don't have access to the load plan.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+  });
+});
+
+describe("load plan in the containers tab", () => {
+  const facts = (over: Record<string, unknown>) => ({ ...shipmentContext(SHIPMENT_IDS.s0418), ...over }) as never;
+  const mount = (over: Record<string, unknown>) =>
+    render(
+      <Providers>
+        <ContainersTab facts={facts(over)} />
+      </Providers>,
+    );
+
+  it("shows for sea FCL", async () => {
+    mount({ mode: "sea", is_fcl: true });
+    expect(await screen.findByTestId("load-plan-panel")).toBeTruthy();
+  });
+
+  it("stays hidden for LCL and for air", async () => {
+    const lcl = mount({ mode: "sea", is_fcl: false });
+    await screen.findByTestId("packing-card");
+    expect(screen.queryByTestId("load-plan-panel")).toBeNull();
+    lcl.unmount();
+    mount({ mode: "air", is_fcl: false });
+    await screen.findByTestId("packing-card");
+    expect(screen.queryByTestId("load-plan-panel")).toBeNull();
   });
 });

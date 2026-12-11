@@ -925,7 +925,7 @@
     "printSaveFirst": "احفظ قائمة التعبئة أولًا",
     "printed": "تمت صياغة خطة التحميل ({number})",
     "printFailed": "تعذّرت صياغة خطة التحميل.",
-    "packages": "{count, plural, one {# طرد} other {# طرود}}",
+    "packages": "{count, plural, one {طرد واحد} two {طردان} few {# طرود} many {# طردًا} other {# طرد}}",
     "numberNeeded": "لا يوجد رقم للحاوية",
     "typeUnknown": "النوع غير محدد",
     "payload": "الحمولة القصوى",
@@ -935,7 +935,7 @@
     "typicalHint": "السعة المعتادة لهذا النوع من الحاويات - تحقق منها مع الناقل",
     "lines": "البنود في هذه الحاوية",
     "noLines": "لا شيء معبأ في هذه الحاوية.",
-    "linePackages": "{count, plural, one {# طرد} other {# طرود}}",
+    "linePackages": "{count, plural, one {طرد واحد} two {طردان} few {# طرود} many {# طردًا} other {# طرد}}",
     "dgClass": "الفئة {imdg}",
     "warnings": "تنبيهات",
     "shipmentWarnings": "تنبيهات الشحنة",
@@ -947,7 +947,8 @@
       "missing_dimensions": "بعض الطرود بلا أبعاد",
       "missing_weight": "بعض الطرود بلا وزن",
       "dg_mixed_classes": "فئات بضائع خطرة مختلفة في حاوية واحدة - تحقق من الفصل",
-      "unassigned_packages": "{count, plural, one {# طرد ليس في حاوية} other {# طرود ليست في حاوية}}"
-    }
+      "unassigned_packages": "{count, plural, one {طرد واحد ليس في حاوية} two {طردان ليسا في حاوية} few {# طرود ليست في حاوية} many {# طردًا ليست في حاوية} other {# طرد ليست في حاوية}}"
+    },
+    "volumeUnknown": "الحجم غير معروف"
   }
 }

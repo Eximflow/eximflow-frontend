@@ -109,7 +109,7 @@ export function ContainersTab({ facts }: { facts: ShipmentFacts }) {
           />
         </section>
 
-        {fcl && <LoadPlanPanel shipmentId={facts.id} hasPackingList={!!packing.data?.exists} />}
+        {fcl && <LoadPlanPanel shipmentId={facts.id} />}
 
         <div className="grid items-start gap-5 wide:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]">
           <div className="flex min-w-0 flex-col gap-5">

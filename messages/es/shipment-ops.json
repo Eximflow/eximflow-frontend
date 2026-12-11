@@ -948,6 +948,7 @@
       "missing_weight": "Algunos bultos no tienen peso",
       "dg_mixed_classes": "Clases de mercancías peligrosas distintas en un contenedor - revise la segregación",
       "unassigned_packages": "{count, plural, one {# bulto no está en un contenedor} other {# bultos no están en un contenedor}}"
-    }
+    },
+    "volumeUnknown": "Volumen desconocido"
   }
 }

@@ -948,6 +948,7 @@
       "missing_weight": "Certains colis n'ont pas de poids",
       "dg_mixed_classes": "Classes de marchandises dangereuses différentes dans un conteneur - vérifiez la séparation",
       "unassigned_packages": "{count, plural, one {# colis n'est pas dans un conteneur} other {# colis ne sont pas dans un conteneur}}"
-    }
+    },
+    "volumeUnknown": "Volume inconnu"
   }
 }

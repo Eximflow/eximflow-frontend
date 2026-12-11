@@ -1,12 +1,15 @@
 // SHP-03e Load plan: per container the payload and volume against capacity, warnings, unassigned packages, print.
 "use client";
 
+import { useId } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { ApiError } from "@/lib/api/core/errors";
-import { useGenerateDocument } from "@/lib/api/documents";
-import { pctToRatio, useLoadPlan, warningTone, type ContainerLoad, type LoadPlan, type LoadWarningCode } from "@/lib/api/load-plan";
-import { formatContainerNumber } from "@/lib/api/containers";
+import { useGenerateDocument } from "@/lib/api/documents/hooks";
+import { useLoadPlan } from "@/lib/api/load-plan/hooks";
+import { pctToRatio, warningTone } from "@/lib/api/load-plan/logic";
+import type { ContainerLoad, LoadPlan, LoadWarningCode } from "@/lib/api/load-plan/types";
+import { formatContainerNumber } from "@/lib/api/containers/iso6346";
 import { formatDateTime, formatNumber } from "@/lib/format";
 import { usePermission } from "@/lib/permissions";
 import { StatusText } from "@/components/patterns";
@@ -15,9 +18,9 @@ import { IconRefresh } from "@/components/ui/icons";
 import { OpsCard, errorCode, qty, useOpsErrorText, useOpsT } from "./shared";
 
 /** A utilisation bar with its text on screen and as the meter's value text for screen readers. */
-function Meter({ label, ratio, text }: { label: string; ratio: number; text: string }) {
+function Meter({ label, ratio, text, tone: kind }: { label: string; ratio: number; text: string; tone: "block" | "warn" | "action" }) {
   const pct = Math.max(0, Math.min(1, ratio));
-  const tone = ratio > 1 ? "bg-block" : ratio > 0.95 ? "bg-warn" : "bg-action";
+  const tone = kind === "block" ? "bg-block" : kind === "warn" ? "bg-warn" : "bg-action";
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-[12px]">
@@ -31,11 +34,11 @@ function Meter({ label, ratio, text }: { label: string; ratio: number; text: str
   );
 }
 
-function WarningList({ codes, unassigned }: { codes: LoadWarningCode[]; unassigned: number }) {
+function WarningList({ codes, unassigned, label }: { codes: LoadWarningCode[]; unassigned: number; label: string }) {
   const t = useOpsT();
   if (!codes.length) return null;
   return (
-    <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={t("loadPlan.warnings")}>
+    <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-label={label}>
       {codes.map((c) => (
         <li key={c} data-code={c} data-tone={warningTone(c)}>
           <StatusText tone={warningTone(c)} className="whitespace-normal">
@@ -50,10 +53,19 @@ function WarningList({ codes, unassigned }: { codes: LoadWarningCode[]; unassign
 function ContainerLoadCard({ c }: { c: ContainerLoad }) {
   const t = useOpsT();
   const payloadRatio = c.max_payload_kg ? pctToRatio(c.payload_utilisation_pct) : null;
-  const volumeRatio = c.internal_volume_cbm ? pctToRatio(c.volume_utilisation_pct) : null;
-  const pct = (v: string | null) => formatNumber(v ?? "0", 0);
-  const payloadText = c.max_payload_kg ? t("loadPlan.of", { used: qty({ value: c.gross_weight_kg, unit: "KGM" }), capacity: qty({ value: c.max_payload_kg, unit: "KGM" }), pct: pct(c.payload_utilisation_pct) }) : qty({ value: c.gross_weight_kg, unit: "KGM" });
-  const volumeText = c.internal_volume_cbm ? t("loadPlan.of", { used: qty({ value: c.volume_cbm ?? "0", unit: "MTQ" }), capacity: qty({ value: c.internal_volume_cbm, unit: "MTQ" }), pct: pct(c.volume_utilisation_pct) }) : qty({ value: c.volume_cbm ?? "0", unit: "MTQ" });
+  const volumeRatio = c.internal_volume_cbm && c.volume_cbm !== null ? pctToRatio(c.volume_utilisation_pct) : null;
+  const pct = (v: string | null) => formatNumber(v ?? "0", 1);
+  const used = qty({ value: c.gross_weight_kg, unit: "KGM" });
+  const payloadText = c.max_payload_kg && c.payload_utilisation_pct !== null ? t("loadPlan.of", { used, capacity: qty({ value: c.max_payload_kg, unit: "KGM" }), pct: pct(c.payload_utilisation_pct) }) : used;
+  const volumeText =
+    c.volume_cbm === null
+      ? t("loadPlan.volumeUnknown")
+      : c.internal_volume_cbm && c.volume_utilisation_pct !== null
+        ? t("loadPlan.of", { used: qty({ value: c.volume_cbm, unit: "MTQ" }), capacity: qty({ value: c.internal_volume_cbm, unit: "MTQ" }), pct: pct(c.volume_utilisation_pct) })
+        : qty({ value: c.volume_cbm, unit: "MTQ" });
+  // The bar's colour follows the backend's warnings, never a threshold of ours.
+  const payloadTone = c.warnings.includes("over_payload") ? "block" : c.warnings.includes("near_payload") ? "warn" : "action";
+  const volumeTone = c.warnings.includes("over_volume") ? "block" : "action";
   return (
     <li className="flex min-w-0 flex-col gap-3 rounded-control border border-hairline p-3" data-testid="load-plan-container" data-number={c.container_number ?? ""}>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -66,17 +78,17 @@ function ContainerLoadCard({ c }: { c: ContainerLoad }) {
         {payloadRatio === null ? (
           <CapacityUnknown label={t("loadPlan.payload")} text={payloadText} />
         ) : (
-          <Meter label={t("loadPlan.payload")} ratio={payloadRatio} text={payloadText} />
+          <Meter label={t("loadPlan.payload")} ratio={payloadRatio} text={payloadText} tone={payloadTone} />
         )}
         {volumeRatio === null ? (
           <CapacityUnknown label={t("loadPlan.volume")} text={volumeText} />
         ) : (
-          <Meter label={t("loadPlan.volume")} ratio={volumeRatio} text={volumeText} />
+          <Meter label={t("loadPlan.volume")} ratio={volumeRatio} text={volumeText} tone={volumeTone} />
         )}
       </div>
       {c.capacity_source === "typical" && <p className="m-0 text-[12px] text-ink-4">{t("loadPlan.typicalHint")}</p>}
 
-      <WarningList codes={c.warnings} unassigned={0} />
+      <WarningList codes={c.warnings} unassigned={0} label={t("loadPlan.warnings")} />
 
       <div className="flex flex-col gap-1">
         <span className="text-[12px] text-ink-4">{t("loadPlan.lines")}</span>
@@ -125,7 +137,7 @@ function shipmentCodes(plan: LoadPlan): LoadWarningCode[] {
   return [...codes];
 }
 
-export function LoadPlanPanel({ shipmentId, hasPackingList }: { shipmentId: string; hasPackingList: boolean }) {
+export function LoadPlanPanel({ shipmentId }: { shipmentId: string }) {
   const t = useOpsT();
   const router = useRouter();
   const toast = useToast();
@@ -133,6 +145,9 @@ export function LoadPlanPanel({ shipmentId, hasPackingList }: { shipmentId: stri
   const plan = useLoadPlan(shipmentId);
   const generate = useGenerateDocument();
   const canDraft = usePermission("documents:write");
+  const hintId = useId();
+  const loaded = !!plan.data;
+  const hasPackingList = plan.data?.packing_list_id != null;
 
   const print = async () => {
     try {
@@ -146,11 +161,11 @@ export function LoadPlanPanel({ shipmentId, hasPackingList }: { shipmentId: stri
 
   const printButton = canDraft ? (
     <span className="inline-flex flex-col items-end gap-1">
-      <Button size="sm" variant="secondary" onClick={print} loading={generate.isPending} disabled={!hasPackingList} aria-describedby={hasPackingList ? undefined : "load-plan-print-hint"}>
+      <Button size="sm" variant="secondary" onClick={print} loading={generate.isPending} disabled={!hasPackingList} aria-describedby={loaded && !hasPackingList ? hintId : undefined}>
         {t("loadPlan.print")}
       </Button>
-      {!hasPackingList && (
-        <span id="load-plan-print-hint" className="text-[12px] text-ink-4">
+      {loaded && !hasPackingList && (
+        <span id={hintId} className="text-[12px] text-ink-4">
           {t("loadPlan.printSaveFirst")}
         </span>
       )}
@@ -179,7 +194,7 @@ export function LoadPlanPanel({ shipmentId, hasPackingList }: { shipmentId: stri
         </div>
       ) : (
         <div className="flex flex-col gap-4">
-          <WarningList codes={level} unassigned={data!.unassigned_packages} />
+          <WarningList codes={level} unassigned={data!.unassigned_packages} label={t("loadPlan.shipmentWarnings")} />
           {data!.containers.length ? (
             <ul className="m-0 grid list-none gap-3 p-0 lg:grid-cols-2">
               {data!.containers.map((c) => (

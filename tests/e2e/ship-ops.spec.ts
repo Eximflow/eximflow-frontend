@@ -192,6 +192,17 @@ test.describe("Closed shipment", () => {
 });
 
 test.describe("SHP-03e Containers and packing", () => {
+  test.describe("load plan at 390px", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+    test("EXP-0418: the load plan fits the phone and Print load plan is visible", async ({ page }) => {
+      await ready(page, "/shipments/EXP-0418/containers", "Load plan");
+      const panel = page.getByTestId("load-plan-panel");
+      await expect(panel.getByTestId("load-plan-container").first()).toBeVisible();
+      await expect(panel.getByRole("button", { name: "Print load plan" })).toBeVisible();
+      await noHorizontalScroll(page);
+    });
+  });
+
   test("EXP-0418: two 20′ GP, VGM states, removing a used container lists dependents", async ({ page }) => {
     await ready(page, "/shipments/EXP-0418/containers", "2 containers · 2 TEU");
     const cards = page.getByTestId("container-card");
