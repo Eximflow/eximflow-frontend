@@ -49,7 +49,19 @@
     "counter": "{count} / 4.000",
     "hint": "Enter untuk bertanya · Shift+Enter untuk baris baru",
     "label": "Pertanyaan Anda untuk Purser",
-    "offline": "Anda sedang luring. Tanyakan lagi saat Anda sudah tersambung."
+    "offline": "Anda sedang luring. Tanyakan lagi saat Anda sudah tersambung.",
+    "voice": {
+      "start": "Ucapkan pertanyaan Anda",
+      "listening": "Mendengarkan",
+      "stopped": "Dihentikan",
+      "blocked": "Akses mikrofon diblokir. Izinkan di peramban Anda untuk mengucapkan pertanyaan.",
+      "failed": "Suara tidak terdengar jelas. Coba lagi atau ketik pertanyaan Anda."
+    },
+    "language": {
+      "label": "Jawab dalam",
+      "automatic": "Otomatis",
+      "unsupported": "Purser belum bisa menjawab dalam bahasa itu."
+    }
   },
   "answer": {
     "thinking": "Sedang dikerjakan…",

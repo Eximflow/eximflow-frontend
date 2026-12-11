@@ -1,7 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { isApiError } from "@/lib/api/core/errors";
 import { useAsk, useCreateConversation, useThread } from "@/lib/api/purser";
+import { getAnswerLanguage, setAnswerLanguage } from "@/lib/api/purser/languages";
+import { rejectAnswerLanguage } from "./answer-language";
 
 /**
  * One Purser conversation as a screen drives it: the thread, asking (in this conversation or a new one, created on
@@ -29,13 +32,23 @@ export function usePurserChat(conversationId: string | null, opts: { onCreated?:
           return false;
         }
       }
-      return ask.sendTo(id, text);
+      return ask.sendTo(id, text, getAnswerLanguage());
     },
     [ask, conversationId, create, onCreated, skill],
   );
 
-  const error = failed?.error ?? ask.error ?? null;
-  const failedQuestion = failed?.question ?? (ask.error ? ask.lastAsked : null);
+  // A refused answer language is handled in the composer (question back in the box, pick reset), not as a failure panel.
+  const languageRefused = isApiError(ask.error) && ask.error.code === "answer_language_unsupported";
+  const { reset: resetAsk, lastAsked } = ask;
+  useEffect(() => {
+    if (!languageRefused) return;
+    setAnswerLanguage(null);
+    if (lastAsked) rejectAnswerLanguage(lastAsked);
+    resetAsk();
+  }, [languageRefused, lastAsked, resetAsk]);
+
+  const error = failed?.error ?? (languageRefused ? null : ask.error) ?? null;
+  const failedQuestion = failed?.question ?? (ask.error && !languageRefused ? ask.lastAsked : null);
   const streaming = ask.pending && ask.asking?.id === conversationId;
   const retry = useCallback(() => (failedQuestion ? askQuestion(failedQuestion) : Promise.resolve(false)), [askQuestion, failedQuestion]);
   const dismissError = useCallback(() => {
