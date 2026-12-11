@@ -32,6 +32,7 @@
       "settings": "Ayarlar"
     },
     "operations": "Operasyon",
+    "ownerDashboard": "Sahip panosu",
     "tasks": "Görevlerim",
     "inbox": "Gelen kutusu",
     "cases": "Destek kayıtları",
@@ -44,6 +45,7 @@
     "salesOrders": "Satış siparişleri",
     "returns": "İadeler",
     "purchaseOrders": "Satın alma siparişleri",
+    "openDemand": "Açık talep",
     "goodsReceipts": "Mal kabulleri",
     "jobWork": "Fason işler",
     "rfqs": "Tedarikçi teklif talepleri",

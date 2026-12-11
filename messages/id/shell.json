@@ -32,6 +32,7 @@
       "settings": "Pengaturan"
     },
     "operations": "Operasional",
+    "ownerDashboard": "Dasbor pemilik",
     "tasks": "Tugas saya",
     "inbox": "Kotak masuk",
     "cases": "Kasus",
@@ -44,6 +45,7 @@
     "salesOrders": "Pesanan penjualan",
     "returns": "Retur",
     "purchaseOrders": "Pesanan pembelian",
+    "openDemand": "Permintaan terbuka",
     "goodsReceipts": "Penerimaan barang",
     "jobWork": "Maklon",
     "rfqs": "Permintaan penawaran pemasok",

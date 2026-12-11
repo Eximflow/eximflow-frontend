@@ -35,6 +35,7 @@ import {
   taxRateText,
 } from "@/lib/api/sales-orders";
 import { supplierName } from "@/lib/api/sales/directory";
+import { ProcurementPanel } from "./procurement-panel";
 import { orderExportControlKey, unresolvedProblems, type UnresolvedProblem } from "@/lib/api/export-controls";
 import { ExportControlPanel } from "./export-control-panel";
 import { AgentField } from "./agent-field"; // #143
@@ -311,6 +312,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                         ) : undefined
                       }
                     >
+                      <ProcurementPanel soId={so.id} />
                       {so.purchase_orders.length ? (
                         <ul className="m-0 flex list-none flex-col divide-y divide-line-soft p-0">
                           {so.purchase_orders.map((po) => (

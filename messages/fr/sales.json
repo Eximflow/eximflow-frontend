@@ -1273,5 +1273,21 @@
     "conflict": "Quelqu'un a modifié cette commande pendant votre édition. Rechargez-la et réessayez.",
     "reload": "Recharger la commande",
     "editLabel": "Représentant commercial de {ref}"
+  },
+  "procurement": {
+    "coverage": "Couverture des achats : {pct} %",
+    "coverageLabel": "Couverture des achats",
+    "none": "Aucun composant à acheter pour cette commande",
+    "openDemand": "Besoins ouverts",
+    "component": "Composant",
+    "required": "Requis",
+    "covered": "Couvert",
+    "open": "Ouvert",
+    "needBy": "Requis pour le",
+    "noShipDate": "Pas de date d'expédition",
+    "line": "Ligne de commande {n}",
+    "rows": "Lignes de composants",
+    "markReviewed": "Marquer comme vérifié",
+    "componentFor": "Composant pour {sku}"
   }
 }

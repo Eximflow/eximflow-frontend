@@ -32,6 +32,7 @@
       "settings": "Settings"
     },
     "operations": "Operations",
+    "ownerDashboard": "Owner dashboard",
     "tasks": "My tasks",
     "inbox": "Inbox",
     "cases": "Cases",
@@ -44,6 +45,7 @@
     "salesOrders": "Sales orders",
     "returns": "Returns",
     "purchaseOrders": "Purchase orders",
+    "openDemand": "Open demand",
     "goodsReceipts": "Goods receipts",
     "jobWork": "Job work",
     "rfqs": "Supplier RFQs",

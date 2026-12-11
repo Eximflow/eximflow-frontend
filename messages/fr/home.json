@@ -217,5 +217,116 @@
     "empty": "Aucun appel ni réunion enregistré",
     "emptyBody": "Les appels et réunions enregistrés sur une fiche apparaissent ici.",
     "utcHint": "Jour UTC"
+  },
+  "owner": {
+    "title": "Tableau de bord du dirigeant",
+    "loading": "Chargement du tableau de bord du dirigeant",
+    "period": {
+      "label": "Période",
+      "month": "Mois",
+      "quarter": "Trimestre",
+      "year": "Année"
+    },
+    "errors": {
+      "needs": "Il vous faut {first} ou {second} pour voir cette page."
+    },
+    "figure": {
+      "converted": "≈ {amount} aux taux enregistrés",
+      "notConverted": "Non converti : aucun taux pour {currencies}",
+      "none": "Aucun"
+    },
+    "turnover": {
+      "title": "Chiffre d’affaires export",
+      "fiscalYear": "Exercice depuis le {date}",
+      "empty": {
+        "month": "Aucune facture export ce mois-ci",
+        "quarter": "Aucune facture export ce trimestre",
+        "year": "Aucune facture export sur cet exercice financier",
+        "fiscalYear": "Aucune facture export sur cet exercice"
+      }
+    },
+    "buyers": {
+      "title": "Principaux acheteurs",
+      "empty": "Aucune facture export sur cet exercice",
+      "share": "{pct} % du chiffre d’affaires"
+    },
+    "incentives": {
+      "title": "Incitations en attente",
+      "view": "Voir les incitations",
+      "empty": "Aucune incitation en attente",
+      "claims": "{count, plural, one {# demande} other {# demandes}}"
+    },
+    "pipeline": {
+      "title": "Pipeline"
+    },
+    "attention": {
+      "title": "À traiter",
+      "none": "Rien à traiter",
+      "critical": "{count} critique(s)",
+      "warning": "{count} avertissement(s)",
+      "info": "{count} information(s)",
+      "assigned": "{count} qui vous sont attribuées",
+      "view": "Voir les alertes"
+    },
+    "orderBook": {
+      "title": "Carnet de commandes",
+      "view": "Commandes clients",
+      "empty": "Aucune commande ouverte",
+      "open": "{count, plural, one {# commande ouverte} other {# commandes ouvertes}}",
+      "delayed": "{count} en retard",
+      "unpriced": "{count} sans prix",
+      "value": "Valeur des commandes",
+      "invoiced": "Facturé",
+      "balance": "Reste à facturer"
+    },
+    "cash": {
+      "title": "Trésorerie",
+      "view": "Encaissements",
+      "empty": "Aucun mouvement de trésorerie sur cette période",
+      "received": "Encaissé",
+      "expected": "Attendu dans les 30 prochains jours",
+      "advances": "Acomptes détenus",
+      "unmatched": "Encaissements non rapprochés"
+    },
+    "overdue": {
+      "title": "En retard",
+      "view": "Factures",
+      "empty": "Aucune facture en retard",
+      "count": "{count, plural, one {# facture en retard} other {# factures en retard}}",
+      "invoices": "{count, plural, one {# facture} other {# factures}}"
+    },
+    "proceeds": {
+      "title": "Échéances de rapatriement des recettes",
+      "view": "Réalisation",
+      "empty": "Aucune échéance de recettes dans les {days} prochains jours",
+      "passed": "{count} échéance(s) dépassée(s)",
+      "near": "{count} bientôt due(s)",
+      "overdue": "{count, plural, one {# jour de retard} other {# jours de retard}}",
+      "left": "{count, plural, =0 {aujourd’hui} one {dans # jour} other {dans # jours}}"
+    },
+    "atRisk": {
+      "title": "Expéditions à risque",
+      "view": "Expéditions",
+      "empty": "Aucune expédition à risque",
+      "blocking": "{count} bloquante(s)",
+      "watch": "{count} à surveiller"
+    },
+    "approvals": {
+      "title": "Validations en attente",
+      "view": "Examiner",
+      "empty": "Aucune validation en attente",
+      "count": "{count, plural, one {# validation} other {# validations}}",
+      "overDay": "{count} en attente depuis plus d’un jour"
+    },
+    "alerts": {
+      "title": "Alertes",
+      "empty": "Aucune alerte"
+    },
+    "rates": {
+      "title": "Taux utilisés",
+      "line": "{currency} {rate} (au {date}, {basis})",
+      "none": "Aucune conversion nécessaire ; tous les montants sont en {base}.",
+      "missing": "Aucun taux enregistré pour {currencies} : ces montants ne sont pas convertis."
+    }
   }
 }

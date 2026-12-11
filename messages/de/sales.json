@@ -1273,5 +1273,21 @@
     "conflict": "Jemand hat diesen Auftrag geändert, während Sie ihn bearbeitet haben. Laden Sie ihn neu und versuchen Sie es erneut.",
     "reload": "Auftrag neu laden",
     "editLabel": "Vertriebsvertreter von {ref}"
+  },
+  "procurement": {
+    "coverage": "Beschaffungsdeckung {pct} %",
+    "coverageLabel": "Beschaffungsdeckung",
+    "none": "Für diesen Auftrag sind keine Komponenten zu kaufen",
+    "openDemand": "Offener Bedarf",
+    "component": "Komponente",
+    "required": "Benötigt",
+    "covered": "Gedeckt",
+    "open": "Offen",
+    "needBy": "Benötigt bis",
+    "noShipDate": "Kein Versanddatum",
+    "line": "Auftragsposition {n}",
+    "rows": "Komponentenzeilen",
+    "markReviewed": "Als geprüft markieren",
+    "componentFor": "Komponente für {sku}"
   }
 }

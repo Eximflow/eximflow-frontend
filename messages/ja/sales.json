@@ -1273,5 +1273,21 @@
     "conflict": "編集中に、他のユーザーがこの受注を変更しました。再読み込みして、もう一度お試しください。",
     "reload": "受注を再読み込み",
     "editLabel": "{ref}の営業担当者"
+  },
+  "procurement": {
+    "coverage": "調達充足率 {pct}%",
+    "coverageLabel": "調達充足率",
+    "none": "この受注には購入する部品がありません",
+    "openDemand": "未充足の所要量",
+    "component": "部品",
+    "required": "必要数",
+    "covered": "充足済み",
+    "open": "未充足",
+    "needBy": "必要日",
+    "noShipDate": "出荷日なし",
+    "line": "受注明細 {n}",
+    "rows": "部品の行",
+    "markReviewed": "確認済みにする",
+    "componentFor": "{sku} の部品"
   }
 }

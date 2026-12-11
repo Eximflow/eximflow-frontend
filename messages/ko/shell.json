@@ -32,6 +32,7 @@
       "settings": "설정"
     },
     "operations": "운영",
+    "ownerDashboard": "경영자 대시보드",
     "tasks": "내 업무",
     "inbox": "받은 메시지함",
     "cases": "케이스",
@@ -44,6 +45,7 @@
     "salesOrders": "수주",
     "returns": "반품",
     "purchaseOrders": "발주서",
+    "openDemand": "미충족 소요량",
     "goodsReceipts": "입고",
     "jobWork": "외주 가공",
     "rfqs": "공급업체 견적 요청",

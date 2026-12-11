@@ -1273,5 +1273,21 @@
     "conflict": "Alguien cambió este pedido mientras lo editabas. Vuelve a cargarlo e inténtalo de nuevo.",
     "reload": "Recargar pedido",
     "editLabel": "Representante de ventas de {ref}"
+  },
+  "procurement": {
+    "coverage": "Cobertura de compras {pct} %",
+    "coverageLabel": "Cobertura de compras",
+    "none": "No hay componentes que comprar para este pedido",
+    "openDemand": "Demanda abierta",
+    "component": "Componente",
+    "required": "Necesario",
+    "covered": "Cubierto",
+    "open": "Abierto",
+    "needBy": "Necesario antes del",
+    "noShipDate": "Sin fecha de envío",
+    "line": "Línea de pedido {n}",
+    "rows": "Filas de componentes",
+    "markReviewed": "Marcar como revisado",
+    "componentFor": "Componente de {sku}"
   }
 }

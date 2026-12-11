@@ -32,6 +32,7 @@
       "settings": "設定"
     },
     "operations": "營運",
+    "ownerDashboard": "負責人儀表板",
     "tasks": "我的任務",
     "inbox": "收件箱",
     "cases": "個案",
@@ -44,6 +45,7 @@
     "salesOrders": "銷售訂單",
     "returns": "退貨",
     "purchaseOrders": "採購訂單",
+    "openDemand": "未滿足需求",
     "goodsReceipts": "收貨記錄",
     "jobWork": "外發加工",
     "rfqs": "供應商報價邀請",

@@ -42,6 +42,7 @@ export const NAV: NavGroup[] = [
     icon: "home",
     items: [
       { id: "operations", href: "/", icon: "pulse", screens: ["HOM-01", "HOM-02"] },
+      { id: "ownerDashboard", href: "/dashboards/owner", icon: "dashboards", permission: "trade:read", screens: ["HOM-04"] },
       { id: "tasks", href: "/tasks", icon: "tasks", count: "tasks", screens: ["TSK-01"] },
       { id: "inbox", href: "/inbox", icon: "inbox", count: "inbox", screens: ["INB-01"] },
       { id: "cases", href: "/cases", icon: "inbox", permission: "trade:read", screens: ["CAS-01", "CAS-02"] }, // #149
@@ -66,6 +67,7 @@ export const NAV: NavGroup[] = [
     icon: "po",
     items: [
       { id: "purchaseOrders", href: "/purchasing/orders", icon: "po", permission: "trade:read", screens: ["PO-01"] },
+      { id: "openDemand", href: "/purchasing/demand", icon: "po", permission: "trade:read", screens: ["PO-01"] }, // #242
       { id: "goodsReceipts", href: "/purchasing/receipts", icon: "receipt", permission: "trade:read", screens: ["GRN-01"] },
       { id: "jobWork", href: "/purchasing/job-work", icon: "po", permission: "trade:read", screens: ["JW-01"] }, // #148
       { id: "rfqs", href: "/purchasing/rfqs", icon: "rfq", permission: "trade:read", screens: ["RFQ-01"] },

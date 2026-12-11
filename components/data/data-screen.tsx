@@ -19,6 +19,7 @@ import { formatBytes as fmtBytes } from "@/lib/api/data-exports";
 import { formatRelative, formatNumber } from "@/lib/format";
 import { usePhone } from "@/components/patterns";
 import { Panel, PanelHead, SettingsPage, useHas, useRun, type Tx, StatusLabel } from "@/components/settings/kit";
+import { OnboardingImportEntry } from "@/components/onboarding-import/import-entry";
 
 export function useDataT() {
   const t = useT("data");
@@ -77,7 +78,7 @@ function Imports() {
   const rows = q.items;
   return (
     <Panel as="section" aria-labelledby="imp-h" className="overflow-hidden">
-      <PanelHead title={<span id="imp-h">{t("imports.title")}</span>} meta={t("imports.meta")} />
+      <PanelHead title={<span id="imp-h">{t("imports.title")}</span>} meta={t("imports.meta")} /* --- #239 */ actions={<OnboardingImportEntry variant="link" />} /* --- end #239 */ />
       {q.query.error ? (
         <ErrorPanel error={q.query.error} onRetry={() => q.query.refetch()} compact />
       ) : q.query.isPending ? (

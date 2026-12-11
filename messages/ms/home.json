@@ -217,5 +217,116 @@
     "empty": "Tiada panggilan atau mesyuarat dilog",
     "emptyBody": "Panggilan dan mesyuarat yang anda log pada rekod akan muncul di sini.",
     "utcHint": "Hari UTC"
+  },
+  "owner": {
+    "title": "Papan pemuka pemilik",
+    "loading": "Memuatkan papan pemuka pemilik",
+    "period": {
+      "label": "Tempoh",
+      "month": "Bulan",
+      "quarter": "Suku tahun",
+      "year": "Tahun"
+    },
+    "errors": {
+      "needs": "Anda memerlukan {first} atau {second} untuk melihat halaman ini."
+    },
+    "figure": {
+      "converted": "≈ {amount} pada kadar tersenarai",
+      "notConverted": "Belum ditukar: tiada kadar untuk {currencies}",
+      "none": "Tiada"
+    },
+    "turnover": {
+      "title": "Perolehan eksport",
+      "fiscalYear": "Tahun fiskal sejak {date}",
+      "empty": {
+        "month": "Tiada invois eksport bulan ini",
+        "quarter": "Tiada invois eksport suku tahun ini",
+        "year": "Tiada invois eksport tahun kewangan ini",
+        "fiscalYear": "Tiada invois eksport tahun fiskal ini"
+      }
+    },
+    "buyers": {
+      "title": "Pembeli teratas",
+      "empty": "Tiada invois eksport tahun fiskal ini",
+      "share": "{pct}% daripada perolehan"
+    },
+    "incentives": {
+      "title": "Insentif tertunggak",
+      "view": "Lihat insentif",
+      "empty": "Tiada insentif tertunggak",
+      "claims": "{count, plural, one {# tuntutan} other {# tuntutan}}"
+    },
+    "pipeline": {
+      "title": "Saluran jualan"
+    },
+    "attention": {
+      "title": "Perlu perhatian",
+      "none": "Tiada yang perlu diberi perhatian",
+      "critical": "{count} kritikal",
+      "warning": "{count} amaran",
+      "info": "{count} maklumat",
+      "assigned": "{count} ditugaskan kepada anda",
+      "view": "Lihat amaran"
+    },
+    "orderBook": {
+      "title": "Buku pesanan",
+      "view": "Pesanan jualan",
+      "empty": "Tiada pesanan terbuka",
+      "open": "{count, plural, one {# pesanan terbuka} other {# pesanan terbuka}}",
+      "delayed": "{count} lewat",
+      "unpriced": "{count} belum berharga",
+      "value": "Nilai pesanan",
+      "invoiced": "Telah diinvoiskan",
+      "balance": "Belum diinvoiskan"
+    },
+    "cash": {
+      "title": "Tunai",
+      "view": "Resit",
+      "empty": "Tiada pergerakan tunai dalam tempoh ini",
+      "received": "Diterima",
+      "expected": "Dijangka dalam 30 hari akan datang",
+      "advances": "Pendahuluan ditahan",
+      "unmatched": "Penerimaan belum dipadankan"
+    },
+    "overdue": {
+      "title": "Lewat",
+      "view": "Invois",
+      "empty": "Tiada invois lewat",
+      "count": "{count, plural, one {# invois lewat} other {# invois lewat}}",
+      "invoices": "{count, plural, one {# invois} other {# invois}}"
+    },
+    "proceeds": {
+      "title": "Tarikh akhir hasil eksport",
+      "view": "Realisasi",
+      "empty": "Tiada tarikh akhir hasil eksport dalam {days} hari akan datang",
+      "passed": "{count} melepasi tarikh akhir",
+      "near": "{count} hampir tamat",
+      "overdue": "{count, plural, one {lewat # hari} other {lewat # hari}}",
+      "left": "{count, plural, =0 {hari ini} one {dalam # hari} other {dalam # hari}}"
+    },
+    "atRisk": {
+      "title": "Penghantaran berisiko",
+      "view": "Penghantaran",
+      "empty": "Tiada penghantaran berisiko",
+      "blocking": "{count} menghalang",
+      "watch": "{count} perlu dipantau"
+    },
+    "approvals": {
+      "title": "Kelulusan menunggu",
+      "view": "Semak",
+      "empty": "Tiada kelulusan menunggu",
+      "count": "{count, plural, one {# kelulusan} other {# kelulusan}}",
+      "overDay": "{count} menunggu lebih sehari"
+    },
+    "alerts": {
+      "title": "Amaran",
+      "empty": "Tiada amaran"
+    },
+    "rates": {
+      "title": "Kadar yang digunakan",
+      "line": "{currency} {rate} (setakat {date}, {basis})",
+      "none": "Tiada penukaran diperlukan; semua jumlah dalam {base}.",
+      "missing": "Tiada kadar tersenarai untuk {currencies}: jumlah itu tidak ditukar."
+    }
   }
 }
