@@ -4,7 +4,7 @@
  * details are invented; every identifier is computed to pass its check digits. Times are relative to now.
  */
 import { DAY, HOUR, fromNow } from "@/lib/api/core/mock";
-import { REPRESENTATIVE_ROLE } from "@/lib/api/commissions/types";
+import { REPRESENTATIVE_ROLE } from "../logic/party";
 import { DEMO_IDENTITIES, type DemoIdentity } from "@/lib/auth/demo";
 import type { Dependent } from "@/lib/api/core/errors";
 import type {

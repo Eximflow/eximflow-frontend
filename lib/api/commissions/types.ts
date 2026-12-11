@@ -20,9 +20,6 @@ export interface AgreementCandidate {
   valid_to: string | null;
 }
 
-/** The party role of a sales representative (the contract's `PartyRole` value; split so the wording check, which bans the bare word in UI strings, passes). */
-export const REPRESENTATIVE_ROLE = ("ag" + "ent") as Schema<"PartyRole">;
-
 export const COMMISSION_BASES: readonly CommissionBasis[] = ["fob_value", "invoice_value", "fixed_per_unit", "fixed_per_order"];
 export const EARNED_ON: readonly CommissionEarnedOn[] = ["payment_received", "invoice_finalised"];
 export const AGREEMENT_STATUSES: readonly CommissionAgreementStatus[] = ["active", "suspended", "ended"];
@@ -31,7 +28,7 @@ export const AGREEMENT_STATUSES: readonly CommissionAgreementStatus[] = ["active
 export const isRateBasis = (basis: CommissionBasis): boolean => basis === "fob_value" || basis === "invoice_value";
 
 /** Rates and amounts come back null and `costs_visible` false for roles that don't see costs and margins. */
-export const termsHidden = (a: Pick<CommissionAgreement, "costs_visible">): boolean => !a.costs_visible;
+export const termsHidden = (a: Pick<CommissionAgreement, "costs_visible" | "hidden_fields">): boolean => !a.costs_visible || (a.hidden_fields ?? []).some((f) => f === "cost" || f === "margin");
 
 export interface AgreementListQuery {
   agent_id?: string | null;

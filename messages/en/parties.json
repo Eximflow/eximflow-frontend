@@ -890,7 +890,7 @@
       "validTo": "Valid to",
       "status": "Status",
       "countries": "Destination countries",
-      "countriesHelp": "Two-letter codes, separated by commas. Leave empty for all countries.",
+      "countriesHelp": "Leave empty for all countries.",
       "buyers": "Buyers",
       "buyersHelp": "Leave empty for all buyers.",
       "notes": "Notes"
@@ -911,6 +911,8 @@
     "archiveConfirm": "Archive agreement",
     "archived": "Agreement archived.",
     "inUseTitle": "Open orders still use this agreement",
-    "inUseBody": "Move these orders to another agreement first: {refs}."
+    "inUseBody": "Move these orders to another agreement first: {refs}.",
+    "removeCountry": "Remove {country}",
+    "noAccess": "You don't have access to change commission terms. Ask a workspace admin to change your role."
   }
 }

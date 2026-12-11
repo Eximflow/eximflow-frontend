@@ -1077,10 +1077,6 @@
   },
   "rep": {
     "label": "Sales representative",
-    "none": "No representative",
-    "set": "Set representative",
-    "change": "Change",
-    "remove": "Remove",
     "choose": "Choose a representative",
     "agreement": "Agreement: {name}",
     "noAgreement": "No agreement",

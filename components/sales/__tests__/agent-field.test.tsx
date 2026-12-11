@@ -55,6 +55,8 @@ describe("sales representative on the order header", () => {
     renderWithProviders(<Harness id={ae.id} />);
     await chooseRepresentative(user);
     const dialog = await screen.findByRole("dialog", undefined, WAIT);
+    // The chooser names the representative just picked, not the one the order still carries.
+    expect(dialog).toHaveTextContent("Gulf Trade Representatives Synthetic has more than one agreement");
     expect(within(dialog).getByRole("radio", { name: /GCC cover/ })).toBeInTheDocument();
     await user.click(within(dialog).getByRole("radio", { name: /Dubai key account/ }));
     await user.click(within(dialog).getByRole("button", { name: "Use this agreement" }));

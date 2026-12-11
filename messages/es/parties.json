@@ -878,7 +878,7 @@
     "save": "Guardar acuerdo",
     "saved": "Acuerdo guardado.",
     "fields": {
-      "representative": "Representante comercial",
+      "representative": "Representante de ventas",
       "name": "Nombre del acuerdo",
       "namePlaceholder": "GCC 2027",
       "basis": "Base de la comisión",
@@ -890,7 +890,7 @@
       "validTo": "Válido hasta",
       "status": "Estado",
       "countries": "Países de destino",
-      "countriesHelp": "Códigos de dos letras separados por comas. Déjalo vacío para todos los países.",
+      "countriesHelp": "Déjalo vacío para todos los países.",
       "buyers": "Compradores",
       "buyersHelp": "Déjalo vacío para todos los compradores.",
       "notes": "Notas"
@@ -911,6 +911,8 @@
     "archiveConfirm": "Archivar acuerdo",
     "archived": "Acuerdo archivado.",
     "inUseTitle": "Hay pedidos abiertos que aún usan este acuerdo",
-    "inUseBody": "Pasa primero estos pedidos a otro acuerdo: {refs}."
+    "inUseBody": "Pasa primero estos pedidos a otro acuerdo: {refs}.",
+    "removeCountry": "Quitar {country}",
+    "noAccess": "No tienes acceso para cambiar las condiciones de comisión. Pide a un administrador del espacio de trabajo que cambie tu rol."
   }
 }

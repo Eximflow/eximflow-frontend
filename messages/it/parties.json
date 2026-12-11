@@ -890,7 +890,7 @@
       "validTo": "Valido fino al",
       "status": "Stato",
       "countries": "Paesi di destinazione",
-      "countriesHelp": "Codici di due lettere separati da virgole. Lascia vuoto per tutti i paesi.",
+      "countriesHelp": "Lascia vuoto per tutti i paesi.",
       "buyers": "Acquirenti",
       "buyersHelp": "Lascia vuoto per tutti gli acquirenti.",
       "notes": "Note"
@@ -911,6 +911,8 @@
     "archiveConfirm": "Archivia accordo",
     "archived": "Accordo archiviato.",
     "inUseTitle": "Alcuni ordini aperti usano ancora questo accordo",
-    "inUseBody": "Sposta prima questi ordini su un altro accordo: {refs}."
+    "inUseBody": "Sposta prima questi ordini su un altro accordo: {refs}.",
+    "removeCountry": "Rimuovi {country}",
+    "noAccess": "Non hai accesso per modificare le condizioni di provvigione. Chiedi a un amministratore dello spazio di lavoro di cambiare il tuo ruolo."
   }
 }

@@ -104,6 +104,30 @@ describe("Commission tab on the party record", () => {
     expect(within(drawer).getByText(/takes a rate/)).toBeInTheDocument();
   });
 
+  it("ac2_party_role_mismatch_is_shown_on_the_representative_field", async () => {
+    const user = userEvent.setup();
+    await renderTab();
+    vi.spyOn(commissionsMock, "create").mockRejectedValueOnce(new ApiError({ title: "Unprocessable", status: 422, detail: "This party isn't a sales representative.", details: { code: "party_role_mismatch" } }));
+    await user.click(await screen.findByRole("button", { name: "Add agreement" }, WAIT));
+    const drawer = await screen.findByRole("dialog");
+    await user.type(within(drawer).getByLabelText(/^Agreement name/), "Wrong role");
+    await user.type(within(drawer).getByLabelText(/^Rate/), "2");
+    await user.click(within(drawer).getByRole("button", { name: "Save agreement" }));
+    expect(await within(drawer).findByText("This party isn't a sales representative.", undefined, WAIT)).toBeInTheDocument();
+  });
+
+  it("a refused write shows the no-access copy in the drawer", async () => {
+    const user = userEvent.setup();
+    await renderTab();
+    vi.spyOn(commissionsMock, "create").mockRejectedValueOnce(new ApiError({ title: "Forbidden", status: 403, detail: "No", details: { code: "costs_hidden" } }));
+    await user.click(await screen.findByRole("button", { name: "Add agreement" }, WAIT));
+    const drawer = await screen.findByRole("dialog");
+    await user.type(within(drawer).getByLabelText(/^Agreement name/), "No access");
+    await user.type(within(drawer).getByLabelText(/^Rate/), "2");
+    await user.click(within(drawer).getByRole("button", { name: "Save agreement" }));
+    expect(await within(drawer).findByText(/don't have access to change commission terms/, undefined, WAIT)).toBeInTheDocument();
+  });
+
   it("ac2_archive_in_use_shows_the_orders_that_still_use_it", async () => {
     const user = userEvent.setup();
     vi.spyOn(commissionsMock, "archive").mockRejectedValueOnce(

@@ -1,6 +1,7 @@
 /** Commission agreement form rules (mirrors the server's checks) and mapping of the server's codes onto fields. */
 import { ApiError, apiErrorFrom } from "@/lib/api/core/errors";
-import { cmp, isDecimal } from "@/lib/api/setup/decimal";
+import { formatMoney } from "@/lib/format";
+import { cmp, isDecimal, minorUnits, round, trimDecimal } from "@/lib/api/setup/decimal";
 import { isRateBasis, type CommissionBasis } from "./types";
 
 export type AgreementIssueCode =
@@ -82,8 +83,15 @@ export function withFieldError(err: unknown, basis: CommissionBasis | ""): unkno
   return apiErrorFrom({ ...err.problem, errors: [{ loc: ["body", field], msg: err.message, type: err.code ?? "invalid" }] });
 }
 
-/** "2.5% of FOB" style value as `[rate | amount, currency]`; null when the terms are hidden from this role. */
-export function termsOf(a: { basis: CommissionBasis; rate_pct: string | null; amount: string | null; currency: string | null }): { kind: "rate"; rate: string } | { kind: "amount"; amount: string; currency: string | null } | null {
-  if (isRateBasis(a.basis)) return a.rate_pct === null ? null : { kind: "rate", rate: a.rate_pct };
-  return a.amount === null ? null : { kind: "amount", amount: a.amount, currency: a.currency };
+/**
+ * The value a term is shown as: the rate without trailing zeros ("2.5000" -> "2.5" %), a per-order amount at its
+ * currency's minor units, a per-unit amount without trailing zeros but with at least two decimals ("0.0150" -> "0.015").
+ * Null when the terms are hidden from this role.
+ */
+export function termValue(a: { basis: CommissionBasis; rate_pct: string | null; amount: string | null; currency: string | null }): string | null {
+  if (isRateBasis(a.basis)) return a.rate_pct === null ? null : trimDecimal(a.rate_pct);
+  if (a.amount === null) return null;
+  const currency = a.currency ?? "";
+  const decimals = a.basis === "fixed_per_order" ? minorUnits(currency) : Math.max(2, (trimDecimal(a.amount).split(".")[1] ?? "").length);
+  return formatMoney({ amount: round(a.amount, decimals), currency }, { decimals });
 }

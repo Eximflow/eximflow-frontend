@@ -27,7 +27,7 @@ import { PartyAddresses } from "./party-addresses";
 import { PartyBank } from "./party-bank";
 import { PartyTerms } from "./party-terms";
 import { PartyCommission } from "./party-commission"; // #143
-import { REPRESENTATIVE_ROLE } from "@/lib/api/commissions/types"; // #143
+import { REPRESENTATIVE_ROLE } from "@/lib/api/parties/logic/party"; // #143
 import { PartyDocuments } from "./party-documents";
 import { PartyActivity } from "./party-activity";
 import { PartyMoney } from "./party-money";

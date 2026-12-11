@@ -4,22 +4,23 @@
  * readers without cost and margin visibility, the basis decides rate or amount, one active agreement per order or
  * 409 `agreement_ambiguous` with candidates, none sets no agreement and warns, archive refused while an open order uses it.
  */
+import { DAY, fromNow } from "@/lib/api/core/mock";
 import { defineMockOp } from "@/lib/api/core/ops";
 import { mockPartiesApi } from "@/lib/api/parties/mock/adapter";
-import { PARTY_IDS } from "@/lib/api/parties/mock/fixtures";
+import { REPRESENTATIVE_ROLE } from "@/lib/api/parties/logic/party";
 import { customerById } from "@/lib/api/sales/fixtures/directory";
 import { salesDb, salesOrderDetail } from "@/lib/api/sales/mock/db";
 import { ensureLive } from "@/lib/api/sales/mock/errors";
 import { ensureNotTerminal, requireSalesOrder } from "@/lib/api/sales/mock/records";
 import { SALES_ORDER_OPEN } from "@/lib/api/sales/states";
-import { cmp, isDecimal, trimDecimal } from "@/lib/api/setup/decimal";
+import { cmp, isDecimal, minorUnits, round } from "@/lib/api/setup/decimal";
 import { actorCan, audit, checkIfMatch, mockTable, mockUuid, nowIso, pageOf, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import { commissionAgreementFixtures } from "./fixtures";
-import { REPRESENTATIVE_ROLE, isRateBasis, type AgreementCandidate, type CommissionAgreement, type CommissionAgreementCreate, type CommissionAgreementUpdate, type CommissionsApi } from "./types";
+import { isRateBasis, type AgreementCandidate, type CommissionAgreement, type CommissionAgreementCreate, type CommissionAgreementUpdate, type CommissionsApi } from "./types";
 
-type Stored = CommissionAgreement & { archived_at: string | null };
+type Stored = CommissionAgreement & { archived_at: string | null; created_at: string };
 
-export const commissionAgreementsTable = mockTable<Stored>(() => commissionAgreementFixtures().map((a) => ({ ...a, archived_at: null })), "Commission agreement");
+export const commissionAgreementsTable = mockTable<Stored>(() => commissionAgreementFixtures().map((a, i) => ({ ...a, archived_at: null, created_at: fromNow(-(400 - i) * DAY) })), "Commission agreement");
 
 const SUBJECT = "commission_agreement";
 
@@ -31,8 +32,9 @@ function costsHidden() {
 }
 
 function view(stored: Stored): CommissionAgreement {
-  const { archived_at: _archivedAt, ...row } = stored;
+  const { archived_at: _archivedAt, created_at: _createdAt, ...row } = stored;
   void _archivedAt;
+  void _createdAt;
   if (costsVisible()) return { ...row, costs_visible: true, hidden_fields: [] };
   return { ...row, rate_pct: null, amount: null, costs_visible: false, hidden_fields: ["cost", "margin"] };
 }
@@ -46,7 +48,7 @@ async function agentOf(agentId: string): Promise<{ name: string }> {
   return { name: party.display_name || party.legal_name };
 }
 
-function checkTerms(t: { basis: CommissionAgreement["basis"]; rate_pct?: string | number | null; amount?: string | number | null; currency?: string | null; valid_from: string; valid_to?: string | null; scope_countries?: string[] | null; scope_buyer_ids?: string[] | null }) {
+async function checkTerms(t: { basis: CommissionAgreement["basis"]; rate_pct?: string | number | null; amount?: string | number | null; currency?: string | null; valid_from: string; valid_to?: string | null; scope_countries?: string[] | null; scope_buyer_ids?: string[] | null }) {
   const rate = t.rate_pct === null || t.rate_pct === undefined || t.rate_pct === "" ? null : String(t.rate_pct);
   const amount = t.amount === null || t.amount === undefined || t.amount === "" ? null : String(t.amount);
   const currency = t.currency ? t.currency.toUpperCase() : null;
@@ -57,14 +59,20 @@ function checkTerms(t: { basis: CommissionAgreement["basis"]; rate_pct?: string 
     if (amount === null || currency === null || rate !== null) throw code(422, "A fixed basis takes an amount and its currency and no rate.", "basis_fields_invalid");
     if (!isDecimal(amount) || cmp(amount, 0) <= 0) throw code(422, "The amount must be above 0.", "basis_fields_invalid");
     if (!/^[A-Z]{3}$/.test(currency)) throw code(422, "That currency code isn't valid.", "currency_invalid");
+    // A per-order amount is money in its currency; a per-unit one may be finer (0.0150).
+    if (t.basis === "fixed_per_order" && cmp(round(amount, minorUnits(currency)), amount) !== 0) throw code(422, `An amount in ${currency} can't have that many decimals.`, "amount_precision");
   }
   if (t.valid_to && t.valid_to < t.valid_from) throw code(422, "The agreement can't end before it starts.", "agreement_dates");
   const countries = [...new Set((t.scope_countries ?? []).map((c) => c.trim().toUpperCase()))];
   const bad = countries.find((c) => !/^[A-Z]{2}$/.test(c));
   if (bad) throw code(422, `${bad} isn't a country code.`, "scope_country_invalid");
   const buyers = [...new Set(t.scope_buyer_ids ?? [])];
-  if (buyers.some((b) => !customerById(b) && !Object.values(PARTY_IDS).includes(b))) throw code(422, "Every buyer in scope must be an existing customer.", "scope_buyer_invalid");
-  return { rate_pct: rate === null ? null : trimDecimal(rate), amount, currency, scope_countries: countries, scope_buyer_ids: buyers };
+  for (const b of buyers) {
+    const customer = customerById(b) ? true : (await mockPartiesApi.get(b).catch(() => null))?.roles.includes("customer");
+    if (!customer) throw code(422, "Every buyer in scope must be an existing customer.", "scope_buyer_invalid");
+  }
+  // The server sends terms as four-decimal strings ("2.5000", "150.0000").
+  return { rate_pct: rate === null ? null : round(rate, 4), amount: amount === null ? null : round(amount, 4), currency, scope_countries: countries, scope_buyer_ids: buyers };
 }
 
 const live = () => commissionAgreementsTable.all().filter((a) => !a.archived_at);
@@ -88,7 +96,7 @@ export const commissionsMock: CommissionsApi = {
     const rows = live()
       .filter((a) => !query.agent_id || a.agent_id === query.agent_id)
       .filter((a) => !query.status?.length || query.status.includes(a.status))
-      .sort((a, b) => b.valid_from.localeCompare(a.valid_from) || a.name.localeCompare(b.name))
+      .sort((a, b) => a.valid_from.localeCompare(b.valid_from) || a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id))
       .map(view);
     return respond(pageOf(rows, query.cursor, query.limit));
   },
@@ -101,7 +109,7 @@ export const commissionsMock: CommissionsApi = {
     requirePermission("master:write");
     if (!costsVisible()) throw costsHidden();
     const rep = await agentOf(body.agent_id);
-    const terms = checkTerms({ ...body, scope_countries: body.scope_countries ?? [], scope_buyer_ids: body.scope_buyer_ids ?? [] });
+    const terms = await checkTerms({ ...body, scope_countries: body.scope_countries ?? [], scope_buyer_ids: body.scope_buyer_ids ?? [] });
     const row: Stored = {
       id: mockUuid(),
       agent_id: body.agent_id,
@@ -118,6 +126,7 @@ export const commissionsMock: CommissionsApi = {
       hidden_fields: [],
       version: 1,
       archived_at: null,
+      created_at: nowIso(),
     };
     commissionAgreementsTable.insert(row);
     audit({ subject_type: SUBJECT, subject_id: row.id, action: "create", summary: `Added agreement ${row.name} for ${rep.name}` });
@@ -134,7 +143,7 @@ export const commissionsMock: CommissionsApi = {
     // Moving between a rate and a fixed amount drops the old kind's terms unless re-sent.
     const switched = isRateBasis(basis) !== isRateBasis(row.basis);
     const term = <K extends "rate_pct" | "amount" | "currency">(k: K) => (sent(k) ? body[k] : switched ? null : row[k]);
-    const terms = checkTerms({
+    const terms = await checkTerms({
       basis,
       rate_pct: term("rate_pct"),
       amount: term("amount"),
@@ -192,8 +201,9 @@ export const commissionsMock: CommissionsApi = {
       const on = (so.pi_date ?? so.created_at).slice(0, 10);
       const mine = live().filter((a) => a.agent_id === body.agent_id);
       if (body.commission_agreement_id) {
-        const chosen = mine.find((a) => a.id === body.commission_agreement_id);
-        if (!chosen || !covers(chosen, so.customer_id, country, on)) throw code(422, `${chosen?.name ?? "That agreement"} doesn't cover this order.`, "agreement_not_applicable");
+        const chosen = live().find((a) => a.id === body.commission_agreement_id);
+        if (!chosen) throw code(404, "Commission agreement not found.", "agreement_not_found");
+        if (chosen.agent_id !== body.agent_id || !covers(chosen, so.customer_id, country, on)) throw code(422, `${chosen.name} doesn't cover this order.`, "agreement_not_applicable");
         agreementId = chosen.id;
       } else {
         const found = mine.filter((a) => covers(a, so.customer_id, country, on));

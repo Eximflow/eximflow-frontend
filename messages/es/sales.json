@@ -1076,11 +1076,7 @@
     "suggested": "Sugerido por IA: número y fecha del pedido del comprador. Revíselos y adjúntelos."
   },
   "rep": {
-    "label": "Representante comercial",
-    "none": "Sin representante",
-    "set": "Asignar representante",
-    "change": "Cambiar",
-    "remove": "Quitar",
+    "label": "Representante de ventas",
     "choose": "Elegir un representante",
     "agreement": "Acuerdo: {name}",
     "noAgreement": "Sin acuerdo",
@@ -1094,6 +1090,6 @@
     "useAgreement": "Usar este acuerdo",
     "conflict": "Alguien cambió este pedido mientras lo editabas. Vuelve a cargarlo e inténtalo de nuevo.",
     "reload": "Recargar pedido",
-    "editLabel": "Representante comercial de {ref}"
+    "editLabel": "Representante de ventas de {ref}"
   }
 }

@@ -30,11 +30,15 @@ test.beforeEach(async ({ page }) => {
   await setCookies(page, { ef_demo_subject: "demo_owner" });
 });
 
-async function openRepresentative(page: Page) {
-  await page.goto("/parties");
-  await page.getByRole("link", { name: /Gulf Trade Representatives Synthetic/ }).first().click();
-  await expect(page.locator("[data-screen=PTY-03]")).toBeVisible();
+// Mock party ids are deterministic (uid("party:<key>")), as in parties.spec.
+const PARTY = { representative: "1fbbca9f-5977-4a86-9240-f49def2a3394", alNoor: "e273f370-ca3f-4155-a3a4-7c862835b7ab" };
+
+async function openParty(page: Page, id: string) {
+  await page.goto(`/parties/${id}`);
+  await expect(page.getByRole("tablist", { name: "Record sections" })).toBeVisible({ timeout: 30_000 });
 }
+
+const openRepresentative = (page: Page) => openParty(page, PARTY.representative);
 
 test.describe("commission agreements on the party record", () => {
   test("a representative has a Commission tab listing its agreements; other parties don't", async ({ page }) => {
@@ -47,9 +51,7 @@ test.describe("commission agreements on the party record", () => {
     await expect(page.getByRole("listitem").filter({ hasText: "Per-order retainer" })).toContainText("Suspended");
     await noHorizontalScroll(page);
 
-    await page.goto("/parties");
-    await page.getByRole("link", { name: /Al Noor Foodstuff/ }).first().click();
-    await expect(page.locator("[data-screen=PTY-03]")).toBeVisible();
+    await openParty(page, PARTY.alNoor);
     await expect(page.getByRole("tab", { name: /^Terms/ })).toBeVisible();
     await expect(page.getByRole("tab", { name: /Commission/ })).toHaveCount(0);
   });

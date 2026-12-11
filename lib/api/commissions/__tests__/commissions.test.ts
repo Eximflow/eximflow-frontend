@@ -5,7 +5,7 @@ import { setCurrentDemo } from "@/lib/auth/demo";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { resetSalesMock, salesDb } from "@/lib/api/sales";
 import { CUSTOMERS } from "@/lib/api/sales/fixtures/directory";
-import { commissionsHttp, commissionsMock as m, candidatesOf, fieldForCode, validateAgreement, withFieldError } from "../index";
+import { commissionsHttp, commissionsMock as m, candidatesOf, fieldForCode, termValue, validateAgreement, withFieldError } from "../index";
 import { REP_PARTY_ID } from "../fixtures";
 
 type Call = { url: string; method: string; headers: Record<string, string>; body: unknown };
@@ -101,6 +101,18 @@ describe("form rules and server codes", () => {
   });
 });
 
+describe("terms as the server sends them", () => {
+  it("shows four-decimal strings the way people write them", () => {
+    expect(termValue({ basis: "fob_value", rate_pct: "2.5000", amount: null, currency: null })).toBe("2.5");
+    expect(termValue({ basis: "invoice_value", rate_pct: "3.0000", amount: null, currency: null })).toBe("3");
+    expect(termValue({ basis: "fixed_per_order", rate_pct: null, amount: "150.0000", currency: "USD" })).toBe("$150.00");
+    expect(termValue({ basis: "fixed_per_order", rate_pct: null, amount: "12000.0000", currency: "JPY" })).toMatch(/12,000$/);
+    expect(termValue({ basis: "fixed_per_unit", rate_pct: null, amount: "0.0150", currency: "USD" })).toBe("$0.015");
+    expect(termValue({ basis: "fixed_per_unit", rate_pct: null, amount: "0.5000", currency: "USD" })).toBe("$0.50");
+    expect(termValue({ basis: "fob_value", rate_pct: null, amount: null, currency: null })).toBeNull();
+  });
+});
+
 describe("mock adapter", () => {
   beforeEach(() => {
     setApiMode("mock");
@@ -111,8 +123,8 @@ describe("mock adapter", () => {
 
   it("lists the agent's agreements, newest first, and reads one", async () => {
     const page = await m.list({ agent_id: AGENT, limit: 200 });
-    expect(page.items.map((a) => a.name)).toEqual(["Per-order retainer", "Dubai key account", "GCC cover", "Gulf pilot"]);
-    expect((await m.get(page.items[1]!.id)).name).toBe("Dubai key account");
+    expect(page.items.map((a) => a.name)).toEqual(["Gulf pilot", "GCC cover", "Dubai key account", "Per-order retainer"]);
+    expect((await m.get(page.items[2]!.id)).name).toBe("Dubai key account");
     expect((await m.list({ agent_id: AGENT, status: ["ended"] })).items.map((a) => a.name)).toEqual(["Gulf pilot"]);
   });
 
@@ -131,11 +143,18 @@ describe("mock adapter", () => {
     expect((await fails(m.create({ ...BODY, agent_id: CUSTOMERS[0]!.id }))).code).toMatch(/agent_not_found|party_role_mismatch/);
   });
 
+  it("checks money precision per order, and that scope buyers are customers", async () => {
+    expect((await fails(m.create({ ...BODY, basis: "fixed_per_order", rate_pct: undefined, amount: "10.505", currency: "USD" }))).code).toBe("amount_precision");
+    await m.create({ ...BODY, basis: "fixed_per_unit", rate_pct: undefined, amount: "0.0150", currency: "USD" });
+    expect((await fails(m.create({ ...BODY, scope_buyer_ids: [AGENT] }))).code).toBe("scope_buyer_invalid");
+    expect((await m.create({ ...BODY, scope_buyer_ids: [CUSTOMERS[1]!.id] })).scope_buyer_ids).toEqual([CUSTOMERS[1]!.id]);
+  });
+
   it("creates, updates with If-Match and archives; a stale version is a 412", async () => {
     const a = await m.create(BODY);
-    expect(a).toMatchObject({ version: 1, rate_pct: "2", agent_name: "Gulf Trade Representatives Synthetic", costs_visible: true });
+    expect(a).toMatchObject({ version: 1, rate_pct: "2.0000", agent_name: "Gulf Trade Representatives Synthetic", costs_visible: true });
     const b = await m.update(a.id, { basis: "fixed_per_order", amount: "120", currency: "usd" }, 'W/"1"');
-    expect(b).toMatchObject({ version: 2, rate_pct: null, amount: "120", currency: "USD" });
+    expect(b).toMatchObject({ version: 2, rate_pct: null, amount: "120.0000", currency: "USD" });
     expect((await fails(m.update(a.id, { name: "n" }, 'W/"1"'))).status).toBe(412);
     await m.archive(a.id, 'W/"2"');
     expect((await m.list({ agent_id: AGENT })).items.some((x) => x.id === a.id)).toBe(false);
@@ -166,6 +185,6 @@ describe("mock adapter", () => {
     expect((await fails(m.setOrderAgent(us.id, { agent_id: AGENT }, `W/"${us.version}"`))).status).toBe(412);
     const cleared = await m.setOrderAgent(us.id, { agent_id: null }, `W/"${none.version}"`);
     expect(cleared).toMatchObject({ agent_id: null, commission_agreement_id: null });
-    expect((await fails(m.setOrderAgent(ae.id, { agent_id: AGENT, commission_agreement_id: "00000000-0000-4000-8000-0000000000ff" }, `W/"${set.version}"`))).status).toBe(422);
+    expect((await fails(m.setOrderAgent(ae.id, { agent_id: AGENT, commission_agreement_id: "00000000-0000-4000-8000-0000000000ff" }, `W/"${set.version}"`))).code).toBe("agreement_not_found");
   });
 });

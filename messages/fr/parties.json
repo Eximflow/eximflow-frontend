@@ -890,7 +890,7 @@
       "validTo": "Valide jusqu'au",
       "status": "Statut",
       "countries": "Pays de destination",
-      "countriesHelp": "Codes à deux lettres, séparés par des virgules. Laissez vide pour tous les pays.",
+      "countriesHelp": "Laissez vide pour tous les pays.",
       "buyers": "Acheteurs",
       "buyersHelp": "Laissez vide pour tous les acheteurs.",
       "notes": "Notes"
@@ -911,6 +911,8 @@
     "archiveConfirm": "Archiver l'accord",
     "archived": "Accord archivé.",
     "inUseTitle": "Des commandes ouvertes utilisent encore cet accord",
-    "inUseBody": "Associez d'abord ces commandes à un autre accord : {refs}."
+    "inUseBody": "Associez d'abord ces commandes à un autre accord : {refs}.",
+    "removeCountry": "Retirer {country}",
+    "noAccess": "Vous n'avez pas accès pour modifier les conditions de commission. Demandez à un administrateur de l'espace de travail de changer votre rôle."
   }
 }

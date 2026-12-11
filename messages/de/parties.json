@@ -878,7 +878,7 @@
     "save": "Vereinbarung speichern",
     "saved": "Vereinbarung gespeichert.",
     "fields": {
-      "representative": "Handelsvertreter",
+      "representative": "Vertriebsvertreter",
       "name": "Name der Vereinbarung",
       "namePlaceholder": "GCC 2027",
       "basis": "Provisionsbasis",
@@ -890,7 +890,7 @@
       "validTo": "Gültig bis",
       "status": "Status",
       "countries": "Bestimmungsländer",
-      "countriesHelp": "Zweibuchstabige Codes, durch Kommas getrennt. Leer lassen für alle Länder.",
+      "countriesHelp": "Leer lassen für alle Länder.",
       "buyers": "Käufer",
       "buyersHelp": "Leer lassen für alle Käufer.",
       "notes": "Notizen"
@@ -911,6 +911,8 @@
     "archiveConfirm": "Vereinbarung archivieren",
     "archived": "Vereinbarung archiviert.",
     "inUseTitle": "Offene Aufträge nutzen diese Vereinbarung noch",
-    "inUseBody": "Ordnen Sie diese Aufträge zuerst einer anderen Vereinbarung zu: {refs}."
+    "inUseBody": "Ordnen Sie diese Aufträge zuerst einer anderen Vereinbarung zu: {refs}.",
+    "removeCountry": "{country} entfernen",
+    "noAccess": "Sie haben keinen Zugriff, um Provisionskonditionen zu ändern. Bitten Sie einen Workspace-Admin, Ihre Rolle zu ändern."
   }
 }

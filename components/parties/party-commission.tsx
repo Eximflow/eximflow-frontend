@@ -3,20 +3,20 @@
 // AGT-01 Commission agreements — what a sales representative earns, on the representative's party record (Commission
 // tab, shown for parties with that role). Create/edit in a drawer, archive with a notice when open orders still use it.
 import { useMemo, useState } from "react";
-import { Button, Callout, CountryPicker, CurrencyPicker, Dialog, DialogBody, EmptyState, MultiSelect, Skeleton, useToast } from "@/components/ui";
+import { Button, Callout, CountryPicker, countryName, CurrencyPicker, Dialog, DialogBody, EmptyState, MultiSelect, Skeleton, useToast } from "@/components/ui";
 import { IconPlus } from "@/components/ui/icons";
 import type { Option } from "@/components/ui/combobox";
 import { ErrorPanel, HiddenForRole, StatusText, formatAbsolute, type FieldSpec, type FormValues } from "@/components/patterns";
 import { usePermission, usePermissions, canSeeCosts } from "@/lib/permissions";
 import { useErrorText } from "@/lib/i18n/errors";
 import { ApiError } from "@/lib/api/core/errors";
-import { formatMoney } from "@/lib/format";
 import { useParties, useParty, type PartyDetail } from "@/lib/api/parties";
 import { directoryName } from "@/lib/api/sales/directory";
 import { useAgentAgreements, useArchiveAgreement, useCreateAgreement, useUpdateAgreement } from "@/lib/api/commissions/hooks";
-import { validateAgreement, withFieldError } from "@/lib/api/commissions/logic";
+import { termValue, validateAgreement, withFieldError } from "@/lib/api/commissions/logic";
 import { AGREEMENT_STATUSES, COMMISSION_BASES, EARNED_ON, isRateBasis, termsHidden, type CommissionAgreement, type CommissionAgreementCreate, type CommissionAgreementStatus, type CommissionBasis, type CommissionEarnedOn } from "@/lib/api/commissions/types";
 import { partyName } from "@/lib/api/parties/logic";
+import { trimDecimal } from "@/lib/api/setup/decimal";
 import { FormDrawer, Section, issuesToErrors, orNull, usePartiesT } from "./shared";
 
 const STATUS_TONE = { active: "ok", suspended: "warn", ended: "neutral" } as const;
@@ -52,8 +52,8 @@ function Scope({ a }: { a: CommissionAgreement }) {
 function Terms({ a }: { a: CommissionAgreement }) {
   const t = usePartiesT();
   if (termsHidden(a) || (isRateBasis(a.basis) ? a.rate_pct === null : a.amount === null)) return <HiddenForRole />;
-  const value = isRateBasis(a.basis) ? (a.rate_pct as string) : formatMoney({ amount: a.amount as string, currency: a.currency ?? "" }, { decimals: Math.max(2, (a.amount?.split(".")[1] ?? "").length) });
-  return <>{t(`commission.terms.${a.basis}`, { value })}</>;
+  const value = termValue(a);
+  return value === null ? <HiddenForRole /> : <>{t(`commission.terms.${a.basis}`, { value })}</>;
 }
 
 export function PartyCommission({ party, readOnly }: { party: PartyDetail; readOnly: boolean }) {
@@ -208,7 +208,7 @@ function AgreementDrawer({ party, agreement, open, onClose }: { party: PartyDeta
   const fields = useMemo<FieldSpec[]>(
     () => [
       { name: "agent_id", label: t("commission.fields.representative"), type: "custom", span: 2, readOnly: true, render: () => <span className="text-[14px] text-ink-2">{partyName(party)}</span> },
-      { name: "name", label: t("commission.fields.name"), type: "text", required: true, maxLength: 120, placeholder: t("commission.fields.namePlaceholder"), span: 2 },
+      { name: "name", label: t("commission.fields.name"), type: "text", required: true, maxLength: 200, placeholder: t("commission.fields.namePlaceholder"), span: 2 },
       { name: "basis", label: t("commission.fields.basis"), type: "select", required: true, options: COMMISSION_BASES.map((b) => ({ value: b, label: t(`commission.basis.${b}`) })) },
       { name: "earned_on", label: t("commission.fields.earnedOn"), type: "select", required: true, options: EARNED_ON.map((e) => ({ value: e, label: t(`commission.earned.${e}`) })) },
       { name: "rate_pct", label: t("commission.fields.rate"), type: "decimal", scale: 4, unit: "%", hidden: (v) => !rateBasis(v) },
@@ -239,8 +239,8 @@ function AgreementDrawer({ party, agreement, open, onClose }: { party: PartyDeta
             name: agreement.name,
             basis: agreement.basis,
             earned_on: agreement.earned_on,
-            rate_pct: agreement.rate_pct ?? "",
-            amount: agreement.amount ?? "",
+            rate_pct: agreement.rate_pct ? trimDecimal(agreement.rate_pct) : "",
+            amount: agreement.amount ? trimDecimal(agreement.amount) : "",
             currency: agreement.currency ?? "",
             valid_from: agreement.valid_from,
             valid_to: agreement.valid_to ?? "",
@@ -298,6 +298,8 @@ function AgreementDrawer({ party, agreement, open, onClose }: { party: PartyDeta
           if (agreement) await update.mutateAsync({ agreement, patch: body(v) });
           else await create.mutateAsync({ ...body(v), agent_id: party.id });
         } catch (err) {
+          // Terms follow cost visibility: a refused write is the no-access state, not a field error.
+          if (err instanceof ApiError && (err.kind === "costs_hidden" || err.kind === "forbidden")) throw new Error(t("commission.noAccess"));
           throw withFieldError(err, (v.basis as CommissionBasis) ?? "");
         }
         toast(t("commission.saved"), { tone: "ok" });
@@ -308,15 +310,16 @@ function AgreementDrawer({ party, agreement, open, onClose }: { party: PartyDeta
 
 /** Destination countries: several ISO codes, kept in the form as one comma-separated value. */
 function MultiSelectCountries({ id, value, onChange, disabled }: { id: string; value: string; onChange: (v: string) => void; disabled?: boolean }) {
+  const t = usePartiesT();
   const codes = useMemo(() => value.split(",").filter(Boolean), [value]);
-    return (
+  return (
     <div className="flex flex-col gap-2">
       <CountryPicker id={id} value="" onChange={(c) => (c && !codes.includes(c) ? onChange([...codes, c].join(",")) : undefined)} disabled={disabled} />
       {codes.length > 0 && (
         <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
           {codes.map((c) => (
             <li key={c}>
-              <button type="button" disabled={disabled} onClick={() => onChange(codes.filter((x) => x !== c).join(","))} className="inline-flex h-7 items-center gap-1 rounded-chip border border-hairline bg-subtle px-2 text-[12.5px] text-ink-2 touch:h-11" aria-label={c}>
+              <button type="button" disabled={disabled} onClick={() => onChange(codes.filter((x) => x !== c).join(","))} className="inline-flex h-7 items-center gap-1 rounded-chip border border-hairline bg-subtle px-2 text-[12.5px] text-ink-2 touch:h-11" aria-label={t("commission.removeCountry", { country: countryName(c) })}>
                 {c}
                 <span aria-hidden="true">×</span>
               </button>

@@ -1057,10 +1057,6 @@
   },
   "rep": {
     "label": "Rappresentante commerciale",
-    "none": "Nessun rappresentante",
-    "set": "Imposta rappresentante",
-    "change": "Cambia",
-    "remove": "Rimuovi",
     "choose": "Scegli un rappresentante",
     "agreement": "Accordo: {name}",
     "noAgreement": "Nessun accordo",
