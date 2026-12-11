@@ -180,6 +180,7 @@ const ALLOWED_NON_CJK = new Set<string>([
   "settings.bank.fields.iban",
   "settings.bank.fields.swift",
   "settings.bank.placeholders.bankName",
+  "settings.leadSources.form.presets.indiamart",
   "settings.users.emailsPlaceholder",
   "settings.lists.fields.percent",
   "settings.lists.master.units.codePlaceholder",

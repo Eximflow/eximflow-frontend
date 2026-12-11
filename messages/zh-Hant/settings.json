@@ -2017,5 +2017,215 @@
     "save": "儲存",
     "saved": "已儲存 {name}",
     "sinceRequired": "請輸入此實體屬於適用範圍的日期。"
+  },
+  "drives": {
+    "empty": "此工作區暫時沒有可用的雲端硬碟。",
+    "cancel": "取消",
+    "states": {
+      "connected": "已連接",
+      "connecting": "等待完成",
+      "needs_attention": "需要重新連接",
+      "not_connected": "未連接",
+      "unavailable": "暫時未能使用"
+    },
+    "tileHelp": "將貨運的最終文件儲存至{name}，上載時亦可從中選取檔案。",
+    "connect": "連接{name}",
+    "openAgain": "重新開始登入",
+    "reconnect": "重新連接",
+    "finishHint": "請在新分頁中完成登入{name}。此頁面會自動更新。",
+    "reconnectHint": "{name} 已無回應。請重新連接，以便繼續儲存文件。",
+    "folder": "資料夾：{folder}",
+    "noFolder": "尚未選擇資料夾",
+    "chooseFolder": "選擇資料夾",
+    "changeFolder": "更改",
+    "folderSet": "貨運資料夾已設為 {folder}",
+    "disconnect": "中斷連接",
+    "disconnectTitle": "中斷與{name}的連接？",
+    "disconnectBody": "EximFlow 將停止把文件儲存至{name}。硬碟中已有的檔案會保持原位。",
+    "disconnected": "已中斷與{name}的連接",
+    "folderDialog": {
+      "title": "為貨運選擇{name}資料夾",
+      "description": "每批貨運會儲存於其中自己的資料夾：資料夾 / 年份 / 貨運參考編號。",
+      "use": "使用「{folder}」",
+      "useNone": "選擇資料夾"
+    },
+    "browser": {
+      "top": "雲端硬碟",
+      "path": "資料夾路徑",
+      "emptyFolders": "此處沒有資料夾。",
+      "emptyFiles": "此處暫時沒有內容。",
+      "more": "載入更多"
+    },
+    "save": {
+      "title": "雲端硬碟",
+      "description": "此批貨運的最終文件，會儲存至你自己的雲端硬碟。",
+      "action": "儲存至雲端硬碟",
+      "none": "尚未有任何內容儲存至雲端硬碟。",
+      "openIntegrations": "開啟整合服務",
+      "openApprovals": "開啟審批",
+      "waiting": "等待審批",
+      "waitingToast": "在獲得審批前，不會儲存任何內容",
+      "startedToast": "正在儲存至你的雲端硬碟",
+      "scheduled": "正在儲存至{provider}",
+      "saved": "已儲存至{provider} · 同步於 {when}",
+      "keep": "保持同步",
+      "keepHint": "自動儲存此批貨運新增的最終文件。",
+      "keepOn": "保持同步中",
+      "keepOff": "同步已關閉",
+      "failed": "{count, plural, one {# 份文件} other {# 份文件}}未能儲存",
+      "dialogTitle": "將文件儲存至你的雲端硬碟",
+      "dialogDescription": "只會儲存最終文件。硬碟中的內容不會被更改或刪除。",
+      "drive": "雲端硬碟",
+      "where": "文件會儲存至{provider}：{folder} / 年份 / 貨運參考編號。",
+      "rootMissing": "請先在整合服務中選擇貨運資料夾。",
+      "submit": "儲存",
+      "approvalNote": "一批貨運的首次儲存需要審批。",
+      "again": "再次儲存",
+      "nothingToSave": "暫時沒有可儲存的最終文件。",
+      "upToDateToast": "所有最終文件已存在於你的雲端硬碟中。"
+    },
+    "picker": {
+      "none": "尚未連接任何雲端硬碟。",
+      "error": "無法載入你的雲端硬碟。請再試一次。",
+      "hint": "請選擇一個檔案。只會複製該檔案至 EximFlow；雲端硬碟不會有任何更改。"
+    },
+    "continue": "繼續前往{name}"
+  },
+  "leadSources": {
+    "title": "潛在客戶來源",
+    "intro": "連接你的網站表格，或 IndiaMART 等交易平台。每位潛在客戶都會以標示來源的查詢形式到達。在成員選定買家之前，潛在客戶的資料均未經核實。",
+    "create": "新增潛在客戶來源",
+    "showArchived": "顯示已封存",
+    "tableLabel": "潛在客戶來源",
+    "col": {
+      "name": "名稱",
+      "kind": "來源",
+      "status": "狀態",
+      "lastLead": "最近的潛在客戶"
+    },
+    "kind": {
+      "website": "網站",
+      "marketplace": "交易平台",
+      "other": "其他"
+    },
+    "marketplaceName": "交易平台 · {name}",
+    "state": {
+      "active": "使用中",
+      "disabled": "已停用",
+      "archived": "已封存"
+    },
+    "values": {
+      "never": "暫時沒有潛在客戶",
+      "unassigned": "未指派"
+    },
+    "empty": {
+      "title": "暫時沒有潛在客戶來源",
+      "body": "請新增你的網站表格或交易平台，其潛在客戶便會以查詢形式顯示。"
+    },
+    "actions": {
+      "details": "詳情",
+      "edit": "編輯",
+      "enable": "開啟",
+      "disable": "關閉",
+      "rotate": "更換密鑰",
+      "archive": "封存"
+    },
+    "form": {
+      "createTitle": "新增潛在客戶來源",
+      "editTitle": "編輯潛在客戶來源",
+      "createBody": "為來源命名，選擇以何種方式證明潛在客戶屬實，並說明應讀取其中哪些欄位。",
+      "name": "名稱",
+      "namePlaceholder": "網站聯絡表格",
+      "kind": "類型",
+      "marketplace": "交易平台名稱",
+      "marketplaceHelp": "一個簡短的小寫代碼，例如 indiamart 或 alibaba。",
+      "authMode": "如何核對潛在客戶",
+      "auth": {
+        "hmac": "簽署（建議）",
+        "token": "網址中的權杖（較弱）"
+      },
+      "authHelp": "經簽署的來源會附上以只有你和該來源知道的密鑰所作的簽名。",
+      "tokenWarning": "安全性較弱：任何得知接收網址的人都可以發送潛在客戶。只有當來源無法為其要求簽名時才應使用，如網址外洩，請封存該來源。",
+      "preset": "以此為起點",
+      "presets": {
+        "generic": "通用表格",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "會填入下方的欄位對應。你仍可更改每個鍵。",
+      "mapTitle": "欄位對應",
+      "mapHelp": "就我們的每個欄位，請輸入來源傳送該欄位時所用的鍵。若留空，該欄位會被忽略。",
+      "theirKey": "對方的鍵",
+      "keyPlaceholder": "未對應",
+      "ownerHelp": "來自此來源的新查詢會指派予此人。",
+      "enabled": "接收此來源的潛在客戶",
+      "cancel": "取消",
+      "save": "儲存",
+      "submitCreate": "新增來源",
+      "conflict": "你編輯時，此來源已被他人更改。請重新載入以查看其更改。",
+      "reload": "重新載入"
+    },
+    "field": {
+      "contact_name": "聯絡人姓名",
+      "company": "公司",
+      "email": "電郵",
+      "phone": "電話",
+      "country": "國家或地區",
+      "message": "訊息",
+      "product": "產品",
+      "quantity": "數量",
+      "source_ref": "參考編號"
+    },
+    "issues": {
+      "name_required": "請為此來源輸入名稱。",
+      "name_long": "最多使用 {max} 個字元。",
+      "marketplace_format": "請使用小寫字母、數字、破折號及底線，最多 {max} 個字元。",
+      "map_empty": "請至少對應一個欄位。",
+      "key_long": "鍵最多只可有 {max} 個字元。"
+    },
+    "detail": {
+      "facts": "關於此潛在客戶來源的資料",
+      "intakeUrl": "接收網址",
+      "intakeHelp": "你的表格或交易平台會把每位潛在客戶發送至此地址。",
+      "copy": "複製網址",
+      "authMode": "核對方式",
+      "owner": "預設負責人",
+      "lastLead": "最近的潛在客戶",
+      "created": "新增日期",
+      "mapping": "欄位對應",
+      "ours": "我方欄位",
+      "theirs": "對方的鍵",
+      "secretNote": "簽署密鑰不會再次顯示。如需新的密鑰，請更換。",
+      "tokenNote": "此來源以其網址中的權杖核對，因此沒有簽署密鑰。"
+    },
+    "secret": {
+      "createdTitle": "已新增潛在客戶來源",
+      "rotatedTitle": "新的簽署密鑰",
+      "warning": "請立即複製密鑰。它只會顯示一次，無法復原；如有遺失，請更換。",
+      "label": "簽署密鑰",
+      "urlLabel": "接收網址",
+      "copy": "複製",
+      "copyUrl": "複製網址",
+      "copyFailed": "無法複製。請選取文字並手動複製。",
+      "done": "我已儲存",
+      "howTo": "為每個要求簽名：傳送標頭 X-EximFlow-Signature，其值為 sha256= 加上以此密鑰為鍵、對原始要求內容計算的 HMAC-SHA256。",
+      "tokenOnly": "此來源以其網址中的權杖核對，因此無須保存簽署密鑰。請保持網址私密。"
+    },
+    "rotate": {
+      "title": "更換簽署密鑰？",
+      "body": "系統會產生新密鑰，舊密鑰會即時失效。請於來源簽署要求的地方同時更新。",
+      "confirm": "更換密鑰"
+    },
+    "archive": {
+      "title": "封存此潛在客戶來源？",
+      "body": "其接收網址將停止回應。已建立的查詢會保持不變。",
+      "confirm": "封存"
+    },
+    "toast": {
+      "copied": "已複製",
+      "saved": "已儲存",
+      "enabled": "已開啟潛在客戶來源",
+      "disabled": "已關閉潛在客戶來源",
+      "archived": "已封存潛在客戶來源"
+    }
   }
 }
