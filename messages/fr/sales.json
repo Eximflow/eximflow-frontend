@@ -1075,6 +1075,146 @@
     "button": "Préremplir avec l’IA",
     "suggested": "Suggéré par l’IA : numéro et date du bon de commande de l’acheteur. Vérifiez, puis joignez-le."
   },
+  "returns": {
+    "title": "Retours",
+    "one": "Retour",
+    "noun": "retours",
+    "returnGoods": "Retourner des marchandises",
+    "emptyTitle": "Aucun retour pour le moment",
+    "emptyBody": "Lorsqu’un acheteur refuse des marchandises, ouvrez un retour depuis le menu Plus de l’expédition. Il apparaîtra ici.",
+    "emptyAction": "Ouvrir les expéditions",
+    "cols": {
+      "ref": "Retour",
+      "buyer": "Acheteur",
+      "shipment": "Expédition",
+      "resolution": "Résolution",
+      "value": "Valeur",
+      "created": "Ouvert",
+      "status": "Statut"
+    },
+    "quick": {
+      "open": "Non terminés",
+      "coming": "Marchandises de retour"
+    },
+    "status": {
+      "open": "Ouvert",
+      "agreed": "Convenu",
+      "in_transit": "En transit",
+      "received": "Reçu",
+      "closed": "Clos",
+      "cancelled": "Annulé"
+    },
+    "reason": {
+      "quality": "Qualité",
+      "damage": "Dommage",
+      "wrong_item": "Mauvais article",
+      "short_shelf_life": "Durée de conservation courte",
+      "excess": "Quantité excédentaire",
+      "other": "Autre"
+    },
+    "resolution": {
+      "credit_note": "Avoir",
+      "replacement": "Remplacement",
+      "repair": "Réparation",
+      "discount_kept": "L’acheteur garde les marchandises avec une remise",
+      "write_off": "Passage en perte"
+    },
+    "tabs": {
+      "resolution": "Résolution",
+      "lines": "Lignes"
+    },
+    "lines": {
+      "product": "Produit",
+      "quantity": "Quantité",
+      "reason": "Motif",
+      "value": "Valeur",
+      "total": "Total"
+    },
+    "panel": {
+      "physical": "Les marchandises reviennent",
+      "physicalYes": "Oui, les marchandises nous sont renvoyées",
+      "physicalNo": "Non, l’acheteur les garde ou les détruit",
+      "reason": "Motif",
+      "creditNote": "Avoir",
+      "onInvoice": "facture {number}",
+      "noCreditNote": "Créé lorsque le retour est convenu",
+      "reimport": "Expédition de réimportation",
+      "noReimport": "Pas encore créée",
+      "replacementTitle": "Remplacement",
+      "replacementAction": "Créer une commande de remplacement",
+      "replacementBody": "Les commandes partent d’un devis. Démarrez-en un pour {buyer} avec les mêmes produits ; rien n’est prérempli.",
+      "repair": "Réparez les marchandises et renvoyez-les à l’acheteur.",
+      "stock": "Les marchandises reçues en retour ne sont pas encore enregistrées en stock. Saisissez-les à la main comme un lot, bloqué jusqu’au contrôle."
+    },
+    "agree": {
+      "action": "Convenir",
+      "needsFinance": "Convenir d’un avoir nécessite l’accès finance. Demandez à quelqu’un de la finance de convenir de ce retour.",
+      "needsTrade": "Convenir d’un retour nécessite l’accès commerce."
+    },
+    "reimport": {
+      "action": "Créer l’expédition de réimportation"
+    },
+    "move": {
+      "in_transit": "Enregistrer en transit",
+      "received": "Marquer comme reçu",
+      "closed": "Clore le retour",
+      "cancelled": "Annuler le retour",
+      "done": {
+        "in_transit": "Le retour est en transit",
+        "received": "Retour reçu",
+        "closed": "Retour clos",
+        "cancelled": "Retour annulé"
+      }
+    },
+    "record": {
+      "creditNoteCreated": "Avoir {number} créé",
+      "agreed": "Retour convenu",
+      "reimportCreated": "Expédition de réimportation {ref} créée",
+      "working": "En cours…",
+      "conflictTitle": "Modifié par quelqu’un d’autre",
+      "conflictBody": "Ce retour a changé après son ouverture. Rechargez pour voir la dernière version, puis réessayez.",
+      "reload": "Recharger"
+    },
+    "invoice": {
+      "label": "Facture de l’avoir",
+      "hint": "L’avoir est émis sur cette facture.",
+      "none": "Cette expédition n’a pas encore de facture. Créez d’abord la facture.",
+      "placeholder": "Aucune facture choisie",
+      "save": "Enregistrer la facture",
+      "saved": "Facture enregistrée"
+    },
+    "cancel": {
+      "title": "Annuler ce retour ?",
+      "description": "Un retour annulé ne peut pas être rouvert.",
+      "keep": "Garder le retour",
+      "confirm": "Annuler le retour",
+      "reason": "Pourquoi l’annuler ?",
+      "required": "Indiquez pourquoi vous annulez ce retour."
+    },
+    "drawer": {
+      "title": "Retourner des marchandises de {ref}",
+      "description": "Choisissez ce qui revient, pourquoi et comment c’est réglé.",
+      "cancel": "Annuler",
+      "submit": "Ouvrir le retour",
+      "loading": "Vérification de ce qui peut encore être retourné…",
+      "retry": "Réessayer",
+      "nothing": "Plus rien ne peut être retourné sur cette expédition.",
+      "lines": "Lignes de l’expédition",
+      "lineFact": "Expédié {shipped} {unit} · retournable {returnable}",
+      "quantity": "Quantité",
+      "reason": "Motif",
+      "note": "Note",
+      "resolution": "Résolution",
+      "physical": "Les marchandises reviennent",
+      "physicalHint": "Activez si les marchandises vous sont renvoyées. Vous pourrez alors créer l’expédition de réimportation.",
+      "created": "Retour {ref} ouvert",
+      "errors": {
+        "noLines": "Choisissez au moins une ligne à retourner.",
+        "quantity": "Saisissez une quantité entre 0 et {available} {unit}.",
+        "exceeds": "Seuls {available} {unit} peuvent encore revenir."
+      }
+    }
+  },
   "lead": {
     "title": "Issu du lead (non vérifié)",
     "note": "Voici ce que l'expéditeur a saisi. Rien n'a été vérifié et rien ne lui est renvoyé automatiquement. Choisissez l'acheteur avant d'aller plus loin.",

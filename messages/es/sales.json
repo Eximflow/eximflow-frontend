@@ -1075,6 +1075,146 @@
     "button": "Redactar con IA",
     "suggested": "Sugerido por IA: número y fecha del pedido del comprador. Revíselos y adjúntelos."
   },
+  "returns": {
+    "title": "Devoluciones",
+    "one": "Devolución",
+    "noun": "devoluciones",
+    "returnGoods": "Devolver mercancía",
+    "emptyTitle": "Aún no hay devoluciones",
+    "emptyBody": "Cuando un comprador rechaza mercancía, abre una devolución desde el menú Más del envío. Aparecerá aquí.",
+    "emptyAction": "Abrir envíos",
+    "cols": {
+      "ref": "Devolución",
+      "buyer": "Comprador",
+      "shipment": "Envío",
+      "resolution": "Resolución",
+      "value": "Valor",
+      "created": "Abierta",
+      "status": "Estado"
+    },
+    "quick": {
+      "open": "Sin terminar",
+      "coming": "Mercancía de vuelta"
+    },
+    "status": {
+      "open": "Abierta",
+      "agreed": "Acordada",
+      "in_transit": "En tránsito",
+      "received": "Recibida",
+      "closed": "Cerrada",
+      "cancelled": "Cancelada"
+    },
+    "reason": {
+      "quality": "Calidad",
+      "damage": "Daños",
+      "wrong_item": "Artículo equivocado",
+      "short_shelf_life": "Caducidad corta",
+      "excess": "Cantidad excedente",
+      "other": "Otro"
+    },
+    "resolution": {
+      "credit_note": "Nota de crédito",
+      "replacement": "Reposición",
+      "repair": "Reparación",
+      "discount_kept": "El comprador se queda la mercancía con descuento",
+      "write_off": "Baja contable"
+    },
+    "tabs": {
+      "resolution": "Resolución",
+      "lines": "Líneas"
+    },
+    "lines": {
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "reason": "Motivo",
+      "value": "Valor",
+      "total": "Total"
+    },
+    "panel": {
+      "physical": "La mercancía vuelve",
+      "physicalYes": "Sí, la mercancía se nos devuelve",
+      "physicalNo": "No, el comprador la conserva o la desecha",
+      "reason": "Motivo",
+      "creditNote": "Nota de crédito",
+      "onInvoice": "factura {number}",
+      "noCreditNote": "Se crea al acordar la devolución",
+      "reimport": "Envío de reimportación",
+      "noReimport": "Aún no creado",
+      "replacementTitle": "Reposición",
+      "replacementAction": "Crear un pedido de reposición",
+      "replacementBody": "Los pedidos parten de una cotización. Inicia una para {buyer} con los mismos productos; no se rellena nada por ti.",
+      "repair": "Repara la mercancía y envíala de nuevo al comprador.",
+      "stock": "La mercancía recibida aún no se registra en el stock. Regístrala a mano como lote, retenida hasta su revisión."
+    },
+    "agree": {
+      "action": "Acordar",
+      "needsFinance": "Acordar una nota de crédito requiere acceso a finanzas. Pide a alguien de finanzas que acuerde esta devolución.",
+      "needsTrade": "Acordar una devolución requiere acceso a comercio."
+    },
+    "reimport": {
+      "action": "Crear envío de reimportación"
+    },
+    "move": {
+      "in_transit": "Registrar en tránsito",
+      "received": "Marcar como recibida",
+      "closed": "Cerrar devolución",
+      "cancelled": "Cancelar devolución",
+      "done": {
+        "in_transit": "La devolución está en tránsito",
+        "received": "Devolución recibida",
+        "closed": "Devolución cerrada",
+        "cancelled": "Devolución cancelada"
+      }
+    },
+    "record": {
+      "creditNoteCreated": "Nota de crédito {number} creada",
+      "agreed": "Devolución acordada",
+      "reimportCreated": "Envío de reimportación {ref} creado",
+      "working": "Trabajando…",
+      "conflictTitle": "Cambiada por otra persona",
+      "conflictBody": "Esta devolución cambió después de que la abrieras. Recarga para ver lo último y vuelve a intentarlo.",
+      "reload": "Recargar"
+    },
+    "invoice": {
+      "label": "Factura de la nota de crédito",
+      "hint": "La nota de crédito se emite contra esta factura.",
+      "none": "Este envío aún no tiene factura. Crea primero la factura.",
+      "placeholder": "Sin factura elegida",
+      "save": "Guardar factura",
+      "saved": "Factura guardada"
+    },
+    "cancel": {
+      "title": "¿Cancelar esta devolución?",
+      "description": "Una devolución cancelada no se puede reabrir.",
+      "keep": "Mantener devolución",
+      "confirm": "Cancelar devolución",
+      "reason": "¿Por qué se cancela?",
+      "required": "Indica por qué cancelas esta devolución."
+    },
+    "drawer": {
+      "title": "Devolver mercancía de {ref}",
+      "description": "Elige qué vuelve, por qué y cómo se liquida.",
+      "cancel": "Cancelar",
+      "submit": "Abrir devolución",
+      "loading": "Comprobando qué se puede devolver…",
+      "retry": "Reintentar",
+      "nothing": "Ya no se puede devolver nada de este envío.",
+      "lines": "Líneas del envío",
+      "lineFact": "Enviado {shipped} {unit} · devolvible {returnable}",
+      "quantity": "Cantidad",
+      "reason": "Motivo",
+      "note": "Nota",
+      "resolution": "Resolución",
+      "physical": "La mercancía vuelve",
+      "physicalHint": "Actívalo si la mercancía se te devuelve. Después podrás crear el envío de reimportación.",
+      "created": "Devolución {ref} abierta",
+      "errors": {
+        "noLines": "Elige al menos una línea para devolver.",
+        "quantity": "Introduce una cantidad entre 0 y {available} {unit}.",
+        "exceeds": "Solo pueden volver {available} {unit}."
+      }
+    }
+  },
   "lead": {
     "title": "Del lead (no verificado)",
     "note": "Esto es lo que escribió el remitente. Nada de esto se ha comprobado y no se le envía nada automáticamente. Elija al comprador antes de continuar.",
