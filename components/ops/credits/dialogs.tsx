@@ -18,6 +18,8 @@ const MAX_TEXT = 500;
 /** What an operator may grant in one go (the API's own cap is higher). */
 export const MAX_GRANT = 100_000;
 export const DEFAULT_GRANT = "1500";
+/** The API's cap on one change (`MAX_CREDIT`). */
+export const MAX_CHANGE = 1_000_000;
 const CLOSED = "credit_request_closed";
 const NEGATIVE = "credits_would_go_negative";
 
@@ -168,31 +170,41 @@ export function DeclineDialog({ row, onClose }: { row: OpsCreditRequest; onClose
   );
 }
 
-/** "Add credits" sends `top_up` with a positive amount; "Deduct credits" sends `adjustment` with a negative one. One idempotency key per opened dialog, so a retry after a timeout can't post twice. */
+/**
+ * "Add credits" sends `top_up` with a positive amount; "Deduct credits" sends `adjustment` with a negative one. The
+ * idempotency key lives as long as the body is the same, so a blind retry after a timeout can't post twice; when the
+ * operator edits the amount or reason, the next attempt gets a new key (the API replays the first entry for a known key,
+ * whatever the body says). The toast reads the amount from the entry the API returns.
+ */
 export function ChangeCreditsDialog({ mode, tenantId, workspaceName, onClose }: { mode: "add" | "deduct"; tenantId: string; workspaceName: string; onClose: () => void }) {
   const t = useT("ops");
   const toast = useToast();
   const change = useChangeCredits();
-  const key = useRef(crypto.randomUUID());
+  const attempt = useRef<{ key: string; body: string } | null>(null);
   const [amount, setAmount] = useState("");
   const [reason, setReason] = useState("");
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const parsed = parseCreditAmount(amount);
+  const parsed = parseCreditAmount(amount, MAX_CHANGE);
   const noReason = reason.trim() === "";
   const adding = mode === "add";
+  const max = formatNumber(MAX_CHANGE);
   const submit = () => {
     if (!parsed || noReason) {
       setTouched(true);
       return;
     }
     setError(null);
+    const body = { kind: adding ? ("top_up" as const) : ("adjustment" as const), amount: adding ? parsed : `-${parsed}`, reason: reason.trim() };
+    const text = JSON.stringify(body);
+    if (attempt.current?.body !== text) attempt.current = { key: crypto.randomUUID(), body: text };
     change.mutate(
-      { tenantId, idempotencyKey: key.current, body: { kind: adding ? "top_up" : "adjustment", amount: adding ? parsed : `-${parsed}`, reason: reason.trim() } },
+      { tenantId, idempotencyKey: attempt.current.key, body },
       {
-        onSuccess: () => {
+        onSuccess: (entry) => {
+          const done = entry.amount.replace(/^[-+]/, "");
           onClose();
-          toast(t(adding ? "credits.change.added" : "credits.change.deducted", { count: Number(parsed), amount: formatCredits(parsed), name: workspaceName }), { tone: "ok" });
+          toast(t(adding ? "credits.change.added" : "credits.change.deducted", { count: Number(done), amount: formatCredits(done), name: workspaceName }), { tone: "ok" });
         },
         onError: (err) => setError(err instanceof ApiError && err.status === 409 && err.code === NEGATIVE ? t("credits.change.negative") : messageOf(err, t("credits.change.failed"))),
       },
@@ -219,7 +231,7 @@ export function ChangeCreditsDialog({ mode, tenantId, workspaceName, onClose }: 
     >
       <DialogBody>
         <div className="flex flex-col gap-3">
-          <TextInput label={t("credits.change.amount")} required inputMode="decimal" value={amount} onChange={setAmount} error={touched && !parsed ? t("credits.change.amountInvalid") : undefined} />
+          <TextInput label={t("credits.change.amount")} required inputMode="decimal" value={amount} onChange={setAmount} hint={t("credits.change.amountHint", { max })} error={touched && !parsed ? t("credits.change.amountInvalid", { max }) : undefined} />
           <Textarea label={t("credits.change.reason")} required value={reason} onChange={setReason} maxLength={MAX_TEXT} rows={3} error={touched && noReason ? t("credits.change.reasonRequired") : undefined} />
         </div>
         <InlineError error={error} />

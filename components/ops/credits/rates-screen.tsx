@@ -3,11 +3,15 @@
 // OPS-03 How credits are counted (platform console): the rate card, read-only in V1.
 import Link from "next/link";
 import { useCreditRates } from "@/lib/api/ops/credits";
-import type { OpsCreditRate } from "@/lib/api/ops/types";
+import type { Meter, OpsCreditRate } from "@/lib/api/ops/types";
 import { useT } from "@/lib/i18n";
 import { Card, EmptyState, ErrorState, Skeleton } from "@/components/ui";
 import { ShellIcon } from "@/components/shell/nav-icons";
 import { formatCredits, formatOpsDate } from "../insights/shared";
+
+/** The nine meters in ADR 0210 §9 order, so the card doesn't depend on the API's row order. */
+const METER_ORDER: readonly Meter[] = ["document_pages_read", "messages_analysed", "ai_drafts", "autonomous_actions", "assistant_questions", "voice_minutes", "ai_managed_records", "external_agent_calls", "tracked_containers"];
+const byMeter = (a: OpsCreditRate, b: OpsCreditRate) => METER_ORDER.indexOf(a.meter) - METER_ORDER.indexOf(b.meter);
 
 export function RatesScreen() {
   const t = useT("ops");
@@ -37,7 +41,7 @@ export function RatesScreen() {
           <EmptyState title={t("credits.rates.empty")} drawing="chart" compact />
         </Card>
       ) : (
-        <RateCard rates={q.data.current} />
+        <RateCard rates={[...q.data.current].sort(byMeter)} />
       )}
     </div>
   );

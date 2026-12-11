@@ -22,15 +22,19 @@ export interface CreditsApi {
   rates(): Promise<OpsCreditRates>;
 }
 
+/** What the list calls ask for (the API's maxima): when a list is this long it may be cut. */
+export const REQUESTS_LIMIT = 200;
+export const LEDGER_LIMIT = 50;
+
 const etag = (version: number) => `"${version}"`;
 
 export const creditsHttp: CreditsApi = {
-  listRequests: (status) => opsRequest<OpsCreditRequest[]>(opsPath("list_credit_requests"), { query: { status, limit: 200 } }),
+  listRequests: (status) => opsRequest<OpsCreditRequest[]>(opsPath("list_credit_requests"), { query: { status, limit: REQUESTS_LIMIT } }),
   grant: (tenantId, requestId, version, body) =>
     opsRequest<OpsCreditRequest>(opsPath("grant_credit_request", { tenant_id: tenantId, request_id: requestId }), { method: "POST", body, ifMatch: etag(version) }),
   decline: (tenantId, requestId, version, note) =>
     opsRequest<OpsCreditRequest>(opsPath("decline_credit_request", { tenant_id: tenantId, request_id: requestId }), { method: "POST", body: { note }, ifMatch: etag(version) }),
-  getAccount: (tenantId) => opsRequest<OpsCreditAccount>(opsPath("get_workspace_credits", { tenant_id: tenantId }), { query: { limit: 50 } }),
+  getAccount: (tenantId) => opsRequest<OpsCreditAccount>(opsPath("get_workspace_credits", { tenant_id: tenantId }), { query: { limit: LEDGER_LIMIT } }),
   change: (tenantId, body, idempotencyKey) => opsRequest<OpsCreditEntry>(opsPath("change_credits", { tenant_id: tenantId }), { method: "POST", body, idempotencyKey }),
   rates: () => opsRequest<OpsCreditRates>(opsPath("get_credit_rates")),
 };

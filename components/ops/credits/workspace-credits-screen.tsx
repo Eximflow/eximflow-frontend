@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { isApiError } from "@/lib/api/core/errors";
-import { useWorkspaceCredits } from "@/lib/api/ops/credits";
+import { LEDGER_LIMIT, useWorkspaceCredits } from "@/lib/api/ops/credits";
 import type { OpsCreditAccount, OpsCreditEntry } from "@/lib/api/ops/types";
 import { formatDateTime } from "@/lib/format";
 import { useT } from "@/lib/i18n";
@@ -69,7 +69,7 @@ function Account({ account }: { account: OpsCreditAccount }) {
         <div className="min-w-0">
           <h1 className="m-0 break-words text-[22px] font-semibold tracking-[-0.015em] text-ink">{workspace.name}</h1>
           <p className="m-0 mt-1 text-[13.5px] text-ink-3">
-            {t("credits.workspace.title")} · <span title={countryName(workspace.country)}>{workspace.country}</span>
+            {t("credits.workspace.title")} · {countryName(workspace.country)}
           </p>
         </div>
         {canChange && (
@@ -86,8 +86,8 @@ function Account({ account }: { account: OpsCreditAccount }) {
 
       <Card className="p-4" data-testid="ops-credits-summary">
         <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-4 shell:grid-cols-4">
-          <Stat label={t("credits.workspace.balance")} testId="ops-credits-balance">
-            <span className="text-[22px] font-semibold tabular-nums text-ink">{formatCredits(account.balance)}</span>
+          <Stat label={t("credits.workspace.balance")}>
+            <span data-testid="ops-credits-balance" className="text-[22px] font-semibold tabular-nums text-ink">{formatCredits(account.balance)}</span>
           </Stat>
           <Stat label={t("credits.workspace.state")}>
             <ToneLabel tone={CREDIT_TONE[account.state]}>{t(`credits.state.${account.state}`)}</ToneLabel>
@@ -138,7 +138,8 @@ function Ledger({ entries }: { entries: OpsCreditEntry[] }) {
   const t = useT("ops");
   const detail = (e: OpsCreditEntry): string =>
     [e.meter ? t(`workspace.meterName.${e.meter}`) : null, e.reason, Number(e.unfunded) > 0 ? t("credits.workspace.unfunded", { amount: formatCredits(e.unfunded) }) : null].filter(Boolean).join(" · ") || "—";
-  const by = (e: OpsCreditEntry) => e.actor_label ?? t("credits.workspace.system");
+  // the API writes "operator" or "system"; anything else is shown as sent
+  const by = (e: OpsCreditEntry) => (e.actor_label === "operator" ? t("credits.workspace.byOperator") : e.actor_label === null || e.actor_label === "system" ? t("credits.workspace.system") : e.actor_label);
   return (
     <div>
       <Card className="overflow-x-auto max-shell:hidden">
@@ -186,6 +187,7 @@ function Ledger({ entries }: { entries: OpsCreditEntry[] }) {
           </li>
         ))}
       </ul>
+      {entries.length >= LEDGER_LIMIT && <p className="m-0 mt-2 text-[12.5px] text-ink-3">{t("credits.showingLatest", { count: entries.length })}</p>}
     </div>
   );
 }

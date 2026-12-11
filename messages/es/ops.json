@@ -251,7 +251,7 @@
       "amount": "Cantidad",
       "amountHint": "Hasta {max}, con hasta 4 decimales.",
       "amountInvalid": "Escribe una cantidad mayor que 0, hasta {max}, con hasta 4 decimales.",
-      "note": "Nota (opcional)",
+      "note": "Nota",
       "confirm": "Conceder",
       "done": "{count, plural, one {{amount} crédito añadido} other {{amount} créditos añadidos}} a {name}."
     },
@@ -296,14 +296,15 @@
         "by": "Por"
       },
       "kind": {
-        "grant": "Abono mensual",
+        "grant": "Créditos gratuitos",
         "top_up": "Recarga",
         "usage": "Uso",
         "adjustment": "Ajuste",
         "expiry": "Caducidad"
       },
       "unfunded": "{amount} sin cubrir",
-      "system": "Sistema"
+      "system": "Sistema",
+      "byOperator": "Equipo de EximFlow"
     },
     "state": {
       "not_metered": "Sin medición",
@@ -317,7 +318,7 @@
       "addBody": "Los créditos se suman al saldo de inmediato.",
       "deductBody": "Los créditos se restan del saldo de inmediato. El saldo no puede bajar de 0.",
       "amount": "Cantidad",
-      "amountInvalid": "Escribe una cantidad mayor que 0, con hasta 4 decimales.",
+      "amountInvalid": "Escribe una cantidad mayor que 0, hasta {max}, con hasta 4 decimales.",
       "reason": "Motivo",
       "reasonRequired": "Escribe un motivo.",
       "addConfirm": "Añadir créditos",
@@ -325,7 +326,8 @@
       "negative": "Eso dejaría el saldo por debajo de 0.",
       "failed": "No se pudieron cambiar los créditos.",
       "added": "{count, plural, one {{amount} crédito añadido} other {{amount} créditos añadidos}} a {name}.",
-      "deducted": "{count, plural, one {{amount} crédito descontado} other {{amount} créditos descontados}} a {name}."
+      "deducted": "{count, plural, one {{amount} crédito descontado} other {{amount} créditos descontados}} a {name}.",
+      "amountHint": "Hasta {max}, con hasta 4 decimales."
     },
     "rates": {
       "title": "Cómo se cuentan los créditos",
@@ -335,9 +337,9 @@
       "meter": "Medidor",
       "perUnit": "Créditos por unidad",
       "effective": "En vigor desde",
-      "note": "Nota",
       "error": "No se pudieron cargar las tarifas de créditos.",
       "empty": "Aún no hay tarifas."
-    }
+    },
+    "showingLatest": "Se muestran los {count} más recientes."
   }
 }

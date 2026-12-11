@@ -251,7 +251,7 @@
       "amount": "Amount",
       "amountHint": "Up to {max}, with up to 4 decimal places.",
       "amountInvalid": "Enter an amount above 0, up to {max}, with up to 4 decimal places.",
-      "note": "Note (optional)",
+      "note": "Note",
       "confirm": "Grant",
       "done": "{count, plural, one {{amount} credit} other {{amount} credits}} added to {name}."
     },
@@ -296,14 +296,15 @@
         "by": "By"
       },
       "kind": {
-        "grant": "Monthly grant",
+        "grant": "Free credits",
         "top_up": "Top-up",
         "usage": "Usage",
         "adjustment": "Adjustment",
         "expiry": "Expiry"
       },
       "unfunded": "{amount} not covered",
-      "system": "System"
+      "system": "System",
+      "byOperator": "EximFlow team"
     },
     "state": {
       "not_metered": "Not metered",
@@ -317,7 +318,7 @@
       "addBody": "The credits are added to the balance straight away.",
       "deductBody": "The credits are taken off the balance straight away. The balance can't go below 0.",
       "amount": "Amount",
-      "amountInvalid": "Enter an amount above 0, with up to 4 decimal places.",
+      "amountInvalid": "Enter an amount above 0, up to {max}, with up to 4 decimal places.",
       "reason": "Reason",
       "reasonRequired": "Enter a reason.",
       "addConfirm": "Add credits",
@@ -325,7 +326,8 @@
       "negative": "That would take the balance below 0.",
       "failed": "Couldn't change the credits.",
       "added": "{count, plural, one {{amount} credit} other {{amount} credits}} added to {name}.",
-      "deducted": "{count, plural, one {{amount} credit} other {{amount} credits}} deducted from {name}."
+      "deducted": "{count, plural, one {{amount} credit} other {{amount} credits}} deducted from {name}.",
+      "amountHint": "Up to {max}, with up to 4 decimal places."
     },
     "rates": {
       "title": "How credits are counted",
@@ -335,9 +337,9 @@
       "meter": "Meter",
       "perUnit": "Credits per unit",
       "effective": "In effect since",
-      "note": "Note",
       "error": "Couldn't load the credit rates.",
       "empty": "No rates yet."
-    }
+    },
+    "showingLatest": "Showing the latest {count}."
   }
 }

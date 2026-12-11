@@ -251,7 +251,7 @@
       "amount": "Montant",
       "amountHint": "Jusqu’à {max}, avec 4 décimales au plus.",
       "amountInvalid": "Saisissez un montant supérieur à 0, jusqu’à {max}, avec 4 décimales au plus.",
-      "note": "Note (facultative)",
+      "note": "Note",
       "confirm": "Accorder",
       "done": "{count, plural, one {{amount} crédit ajouté} other {{amount} crédits ajoutés}} à {name}."
     },
@@ -296,14 +296,15 @@
         "by": "Par"
       },
       "kind": {
-        "grant": "Crédit mensuel",
+        "grant": "Crédits offerts",
         "top_up": "Recharge",
         "usage": "Utilisation",
         "adjustment": "Ajustement",
         "expiry": "Expiration"
       },
       "unfunded": "{amount} non couverts",
-      "system": "Système"
+      "system": "Système",
+      "byOperator": "Équipe EximFlow"
     },
     "state": {
       "not_metered": "Non mesuré",
@@ -317,7 +318,7 @@
       "addBody": "Les crédits sont ajoutés au solde immédiatement.",
       "deductBody": "Les crédits sont retirés du solde immédiatement. Le solde ne peut pas passer sous 0.",
       "amount": "Montant",
-      "amountInvalid": "Saisissez un montant supérieur à 0, avec 4 décimales au plus.",
+      "amountInvalid": "Saisissez un montant supérieur à 0, jusqu’à {max}, avec 4 décimales au plus.",
       "reason": "Motif",
       "reasonRequired": "Saisissez un motif.",
       "addConfirm": "Ajouter des crédits",
@@ -325,7 +326,8 @@
       "negative": "Cela ferait passer le solde sous 0.",
       "failed": "Impossible de modifier les crédits.",
       "added": "{count, plural, one {{amount} crédit ajouté} other {{amount} crédits ajoutés}} à {name}.",
-      "deducted": "{count, plural, one {{amount} crédit retiré} other {{amount} crédits retirés}} à {name}."
+      "deducted": "{count, plural, one {{amount} crédit retiré} other {{amount} crédits retirés}} à {name}.",
+      "amountHint": "Jusqu’à {max}, avec 4 décimales au plus."
     },
     "rates": {
       "title": "Comment les crédits sont comptés",
@@ -335,9 +337,9 @@
       "meter": "Compteur",
       "perUnit": "Crédits par unité",
       "effective": "En vigueur depuis",
-      "note": "Note",
       "error": "Impossible de charger les tarifs des crédits.",
       "empty": "Aucun tarif pour l’instant."
-    }
+    },
+    "showingLatest": "Affichage des {count} plus récents."
   }
 }

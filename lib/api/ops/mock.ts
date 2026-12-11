@@ -7,9 +7,11 @@ import { ApiError } from "@/lib/api/core/errors";
 import { currentDemo } from "@/lib/auth/demo";
 import { MOCK_OPERATORS, OPS_WORKSPACES, dayOf, daysBetween, funnelOf, utcDay, type WorkspaceFixture } from "./fixtures";
 import { OPERATOR_ONLY, STEP_UP_REQUIRED, emitStepUpRequired } from "./http";
+import { add, compare, isZero, mul } from "@/lib/print/decimal";
 import { creditAccountFixtures, creditRateFixtures, creditRequestFixtures } from "./credits-fixtures";
 import { signupFixtures } from "./signups-fixtures";
-import type { CreditRequestStatus, InsightsQuery, OperatorRole, OpsCreditAccount, OpsCreditChange, OpsCreditEntry, OpsCreditRates, OpsCreditRequest, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, OpsSignup, SignupApprovalSetting, SignupFilter, WeekCount, WorkspaceInsightsQuery } from "./types";
+import type { CreditRequestStatus, OpsCreditAccount, OpsCreditChange, OpsCreditEntry, OpsCreditRates, OpsCreditRequest } from "./types";
+import type { InsightsQuery, OperatorRole, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, OpsSignup, SignupApprovalSetting, SignupFilter, WeekCount, WorkspaceInsightsQuery } from "./types";
 
 export type OpsMockMe = "auto" | OperatorRole | "operator_only" | "step_up";
 export interface OpsMockState {
@@ -312,7 +314,7 @@ export function resetCreditsMock(): void {
 
 /** Someone else resolves this request first (tests of 409 `credit_request_closed`). */
 export function resolveCreditRequestBehindBack(requestId: string): void {
-  creditRequests = creditRequests.map((r) => (r.id === requestId ? { ...r, status: "declined", resolved_at: fromNow(0), resolved_by_label: "EximFlow team", resolution_note: "Handled elsewhere.", version: r.version + 1 } : r));
+  creditRequests = creditRequests.map((r) => (r.id === requestId ? { ...r, status: "declined", resolved_at: fromNow(0), resolved_by_label: "operator", resolution_note: "Handled elsewhere.", version: r.version + 1 } : r));
 }
 
 /** Someone else changes this request without closing it (tests of 412). */
@@ -328,9 +330,21 @@ function requireOperator(): void {
   if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", OPERATOR_ONLY);
 }
 
-/** Credit amounts are decimals with at most 4 places: work in ten-thousandths so sums stay exact. */
-const toUnits = (s: string | number) => Math.round(Number(s) * 10_000);
-const fromUnits = (n: number) => (n / 10_000).toString();
+/** Credit amounts are decimal strings with at most 4 places; sums go through the BigInt decimal helper so they stay exact. */
+const MAX_CREDIT = "1000000";
+
+function amountInvalid(): ApiError {
+  return problem(422, "Enter a valid amount.", "credit_amount_invalid");
+}
+
+/** The API validates the body first (422): a number with at most 4 decimals, within the cap, and "positive" or "nonzero". */
+function checkedAmount(raw: string | number, rule: "positive" | "nonzero"): string {
+  const s = String(raw).trim();
+  if (!/^[+-]?\d+(\.\d{1,4})?$/.test(s)) throw amountInvalid();
+  if (compare(s.replace(/^[+-]/, ""), MAX_CREDIT) > 0) throw amountInvalid();
+  if (rule === "positive" ? compare(s, "0") <= 0 : isZero(s)) throw amountInvalid();
+  return s.replace(/^\+/, "");
+}
 
 function accountOf(tenantId: string): OpsCreditAccount {
   const a = creditAccounts.find((x) => x.workspace.tenant_id === tenantId);
@@ -338,40 +352,38 @@ function accountOf(tenantId: string): OpsCreditAccount {
   return a;
 }
 
-function stateOf(balance: number, credited: number): OpsCreditAccount["state"] {
-  if (balance <= 0) return "exhausted";
-  return balance < credited * 0.2 ? "low" : "ok";
+function stateOf(balance: string, credited: string): OpsCreditAccount["state"] {
+  if (compare(balance, "0") <= 0) return "exhausted";
+  return compare(balance, mul(credited, "0.2")) < 0 ? "low" : "ok";
 }
 
-/** Money in the balance after `delta` ten-thousandths, rewriting the account (and its latest ledger entry). */
-function postEntry(tenantId: string, kind: OpsCreditEntry["kind"], delta: number, reason: string | null): OpsCreditEntry {
+/** Posts a ledger entry of `delta` credits (a decimal string, negative to deduct), rewriting the account. */
+function postEntry(tenantId: string, kind: OpsCreditEntry["kind"], delta: string, reason: string | null): OpsCreditEntry {
   const account = accountOf(tenantId);
-  const before = toUnits(account.balance ?? 0);
-  const after = before + delta;
-  if (after < 0) throw new ApiError({ title: "That would take the balance below 0.", status: 409, detail: "That would take the balance below 0.", details: { code: "credits_would_go_negative", balance: fromUnits(before) } });
+  const before = account.balance ?? "0";
+  const after = add(before, delta);
+  if (compare(after, "0") < 0) throw new ApiError({ title: "That would take the balance below 0.", status: 409, detail: "That would take the balance below 0.", details: { code: "credits_would_go_negative", balance: before } });
   const entry: OpsCreditEntry = {
     id: `0190f0d4-7c1a-7000-e000-${String(1000 + creditsMockCalls.length + account.entries.length).padStart(12, "0")}`,
     created_at: fromNow(0),
     kind,
-    amount: fromUnits(delta),
-    balance_after: fromUnits(after),
+    amount: delta,
+    balance_after: after,
     unfunded: "0",
     meter: null,
     quantity: null,
     feature: null,
     reason,
-    actor_label: "EximFlow team",
+    actor_label: "operator",
   };
-  const credited = toUnits(account.cycle_credited ?? 0) + (delta > 0 ? delta : 0);
+  const credited = compare(delta, "0") > 0 ? add(account.cycle_credited ?? "0", delta) : (account.cycle_credited ?? "0");
   creditAccounts = creditAccounts.map((a) =>
-    a.workspace.tenant_id === tenantId
-      ? { ...a, balance: fromUnits(after), cycle_credited: fromUnits(credited), state: stateOf(after, credited), entries: [entry, ...a.entries] }
-      : a,
+    a.workspace.tenant_id === tenantId ? { ...a, balance: after, cycle_credited: credited, state: stateOf(after, credited), entries: [entry, ...a.entries] } : a,
   );
   return entry;
 }
 
-/** The order the API checks in: the request exists, then closed (409), then stale (412). */
+/** The order the API checks in: the workspace and request exist (404), then closed (409), then stale (412). */
 function openRequest(tenantId: string, requestId: string, version: number): OpsCreditRequest {
   accountOf(tenantId);
   const row = creditRequests.find((r) => r.id === requestId && r.workspace.tenant_id === tenantId);
@@ -383,7 +395,7 @@ function openRequest(tenantId: string, requestId: string, version: number): OpsC
 
 function resolveRequest(row: OpsCreditRequest, patch: Partial<OpsCreditRequest>): OpsCreditRequest {
   const balance = creditAccounts.find((a) => a.workspace.tenant_id === row.workspace.tenant_id)?.balance ?? row.balance_now;
-  const next: OpsCreditRequest = { ...row, ...patch, balance_now: balance, resolved_at: fromNow(0), resolved_by_label: "EximFlow team", version: row.version + 1 };
+  const next: OpsCreditRequest = { ...row, ...patch, balance_now: balance, resolved_at: fromNow(0), resolved_by_label: "operator", version: row.version + 1 };
   creditRequests = creditRequests.map((r) => (r.id === row.id ? next : r));
   return next;
 }
@@ -399,18 +411,19 @@ export const creditsMock = {
   },
   async grant(tenantId: string, requestId: string, version: number, body: { amount: string; note: string | null }): Promise<OpsCreditRequest> {
     requireOperator();
-    creditsUnavailable();
     creditsMockCalls.push({ op: "grant", tenantId, requestId, ifMatch: `"${version}"`, body });
+    creditsUnavailable();
+    // body first (422), then the workspace and request (404), closed (409), stale (412)
+    const amount = checkedAmount(body.amount, "positive");
     const row = openRequest(tenantId, requestId, version);
-    const amount = toUnits(body.amount);
-    if (!(amount > 0)) throw problem(422, "Enter an amount above 0.", "validation_error");
     const entry = postEntry(tenantId, "top_up", amount, body.note || `Top-up for ${row.reference}`);
     return mockResponse(resolveRequest(row, { status: "granted", granted_amount: entry.amount, resolution_note: body.note }));
   },
   async decline(tenantId: string, requestId: string, version: number, note: string): Promise<OpsCreditRequest> {
     requireOperator();
-    creditsUnavailable();
     creditsMockCalls.push({ op: "decline", tenantId, requestId, ifMatch: `"${version}"`, body: { note } });
+    creditsUnavailable();
+    if (note.trim() === "" || note.length > 500) throw problem(422, "Enter a note.", "validation_error");
     const row = openRequest(tenantId, requestId, version);
     return mockResponse(resolveRequest(row, { status: "declined", resolution_note: note }));
   },
@@ -421,12 +434,14 @@ export const creditsMock = {
   },
   async change(tenantId: string, body: OpsCreditChange, idempotencyKey: string): Promise<OpsCreditEntry> {
     requireOperator();
-    creditsUnavailable();
     creditsMockCalls.push({ op: "change", tenantId, idempotencyKey, body });
+    creditsUnavailable();
+    // body first (422), then the key (400), the replay, the workspace (404) and the balance floor (409)
+    const amount = checkedAmount(body.amount, body.kind === "top_up" ? "positive" : "nonzero");
+    if (body.reason.trim() === "" || body.reason.length > 500) throw problem(422, "Enter a reason.", "validation_error");
+    if (idempotencyKey.trim() === "") throw problem(400, "An Idempotency-Key is required.", "idempotency_key_required");
     const seen = changeEntries.get(`${tenantId}:${idempotencyKey}`);
     if (seen) return mockResponse(seen);
-    const amount = toUnits(body.amount);
-    if ((body.kind === "top_up" && !(amount > 0)) || (body.kind === "adjustment" && amount === 0)) throw problem(400, "Enter an amount.", "invalid_credit_amount");
     const entry = postEntry(tenantId, body.kind, amount, body.reason);
     changeEntries.set(`${tenantId}:${idempotencyKey}`, entry);
     return mockResponse(entry);

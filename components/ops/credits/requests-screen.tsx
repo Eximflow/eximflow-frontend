@@ -8,7 +8,7 @@
  */
 import Link from "next/link";
 import { useState } from "react";
-import { useCreditRequests } from "@/lib/api/ops/credits";
+import { REQUESTS_LIMIT, useCreditRequests } from "@/lib/api/ops/credits";
 import { CREDIT_REQUEST_STATUSES, type CreditRequestStatus, type OpsCreditRequest } from "@/lib/api/ops/types";
 import { formatDateTime } from "@/lib/format";
 import { useT } from "@/lib/i18n";
@@ -93,14 +93,12 @@ function RequestsList({ rows, status, canDecide, onDecide }: { rows: OpsCreditRe
       r.resolution_note ? t("credits.outcome.note", { note: r.resolution_note }) : null,
     ].filter((x): x is string => x !== null);
   const workspace = (r: OpsCreditRequest) => (
-    <Link href={workspaceHref(r)} className="font-medium text-ink hover:underline">
+    <Link href={workspaceHref(r)} className="inline-flex min-h-11 items-center font-medium text-ink hover:underline shell:min-h-0">
       {r.workspace.name}
     </Link>
   );
   const country = (r: OpsCreditRequest) => (
-    <span title={countryName(r.workspace.country)} className="text-ink-3">
-      {r.workspace.country}
-    </span>
+    <span className="text-ink-3">{countryName(r.workspace.country)}</span>
   );
 
   return (
@@ -119,7 +117,8 @@ function RequestsList({ rows, status, canDecide, onDecide }: { rows: OpsCreditRe
               <tr key={r.id} data-request={r.id} className="border-b border-hairline align-top last:border-b-0">
                 <td className="whitespace-nowrap px-3 py-2.5 tabular-nums text-ink-2">{r.reference}</td>
                 <td className="px-3 py-2.5">
-                  {workspace(r)} {country(r)}
+                  {workspace(r)}
+                  <span className="block text-[12px]">{country(r)}</span>
                 </td>
                 <td className="max-w-[320px] px-3 py-2.5 text-ink-2">{r.reason}</td>
                 <td className="whitespace-nowrap px-3 py-2.5 tabular-nums text-ink-2">{balances(r)}</td>
@@ -145,7 +144,10 @@ function RequestsList({ rows, status, canDecide, onDecide }: { rows: OpsCreditRe
         {rows.map((r) => (
           <li key={r.id} data-request={r.id} className="rounded-card border border-hairline bg-panel p-4 shadow-raise">
             <div className="flex items-start justify-between gap-3">
-              <span className="min-w-0 break-words">{workspace(r)}</span>
+              <span className="min-w-0 break-words">
+                {workspace(r)}
+                <span className="block text-[12.5px]">{country(r)}</span>
+              </span>
               <span className="shrink-0 text-[12.5px] tabular-nums text-ink-3">{r.reference}</span>
             </div>
             <div className="mt-2 grid grid-cols-1 gap-y-1 text-[12.5px] text-ink-2">
@@ -159,6 +161,7 @@ function RequestsList({ rows, status, canDecide, onDecide }: { rows: OpsCreditRe
           </li>
         ))}
       </ul>
+      {rows.length >= REQUESTS_LIMIT && <p className="m-0 mt-2 text-[12.5px] text-ink-3">{t("credits.showingLatest", { count: rows.length })}</p>}
     </div>
   );
 }

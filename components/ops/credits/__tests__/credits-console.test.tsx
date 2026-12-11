@@ -4,10 +4,11 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core/config";
-import { creditRequestFixtures } from "@/lib/api/ops/credits-fixtures";
+import { creditRateFixtures, creditRequestFixtures } from "@/lib/api/ops/credits-fixtures";
 import { OPS_WORKSPACES } from "@/lib/api/ops/fixtures";
-import { bumpCreditRequestVersion, creditsMockCalls, resetCreditsMock, resetOpsMock, resolveCreditRequestBehindBack, setCreditsMock, setOpsMock } from "@/lib/api/ops/mock";
+import { bumpCreditRequestVersion, creditsMock, creditsMockCalls, resetCreditsMock, resetOpsMock, resolveCreditRequestBehindBack, setCreditsMock, setOpsMock } from "@/lib/api/ops/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
+import { formatOpsDate } from "../../insights/shared";
 import { OpsConsole } from "../../console-shell";
 import { RatesScreen } from "../rates-screen";
 import { RequestsScreen } from "../requests-screen";
@@ -95,7 +96,7 @@ describe("platform console credits (#265)", () => {
 
     await user.clear(amount);
     await user.type(amount, "1500");
-    await user.type(within(dialog).getByRole("textbox", { name: /Note/ }), "Welcome");
+    await user.type(within(dialog).getByRole("textbox", { name: "Note Optional" }), "Welcome");
     await user.click(within(dialog).getByRole("button", { name: "Grant" }));
 
     expect(await screen.findByText("1,500 credits added to Meridian Exports Synthetic.")).toBeVisible();
@@ -117,7 +118,7 @@ describe("platform console credits (#265)", () => {
     expect(await within(dialog).findByText("Enter a note.")).toBeVisible();
     expect(creditsMockCalls).toEqual([]);
 
-    await user.type(within(dialog).getByRole("textbox", { name: /Note/ }), "Use the monthly credits first");
+    await user.type(within(dialog).getByRole("textbox", { name: "Note" }), "Use the monthly credits first");
     await user.click(within(dialog).getByRole("button", { name: "Decline" }));
     expect(await screen.findByText("Request CR-0193D4B7 from Nordhafen Handel Synthetic declined.")).toBeVisible();
     expect(creditsMockCalls).toEqual([{ op: "decline", tenantId: NORDHAFEN, requestId: NORDHAFEN_REQ!.id, ifMatch: '"1"', body: { note: "Use the monthly credits first" } }]);
@@ -141,14 +142,14 @@ describe("platform console credits (#265)", () => {
     bumpCreditRequestVersion(MERIDIAN_REQ!.id);
     await user.click(within(table()).getByRole("button", { name: "Decline the request from Meridian Exports Synthetic" }));
     const dialog = await screen.findByRole("dialog");
-    await user.type(within(dialog).getByRole("textbox", { name: /Note/ }), "No");
+    await user.type(within(dialog).getByRole("textbox", { name: "Note" }), "No");
     await user.click(within(dialog).getByRole("button", { name: "Decline" }));
     expect(await screen.findByText("This request changed. Reload and try again.")).toBeVisible();
     expect(creditsMockCalls.at(-1)).toMatchObject({ op: "decline", ifMatch: '"1"' });
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 
     await user.click(await within(table()).findByRole("button", { name: "Decline the request from Meridian Exports Synthetic" }));
-    await user.type(within(await screen.findByRole("dialog")).getByRole("textbox", { name: /Note/ }), "No");
+    await user.type(within(await screen.findByRole("dialog")).getByRole("textbox", { name: "Note" }), "No");
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Decline" }));
     await waitFor(() => expect(creditsMockCalls.at(-1)).toMatchObject({ op: "decline", ifMatch: '"2"' }));
     await waitFor(() => expect(screen.getByText("No requests waiting.")).toBeVisible());
@@ -161,7 +162,7 @@ describe("platform console credits (#265)", () => {
     expect(screen.getByTestId("ops-credits-balance")).toHaveTextContent("480");
     expect(screen.getByTestId("ops-credits-summary")).toHaveTextContent("Credits available");
     expect(screen.getByTestId("ops-credits-summary")).toHaveTextContent("1,500 / 1,020");
-    expect(screen.getByRole("table", { name: "Credit ledger" })).toHaveTextContent("Monthly grant");
+    expect(screen.getByRole("table", { name: "Credit ledger" })).toHaveTextContent("Free credits");
 
     // deduct 200: an adjustment of -200 with an idempotency key
     await user.click(screen.getByRole("button", { name: "Deduct credits" }));
@@ -211,7 +212,9 @@ describe("platform console credits (#265)", () => {
     expect(rows[1]).toHaveTextContent("0.1");
     expect(rates).toHaveTextContent("Credits per unit");
     expect(rates).toHaveTextContent("In effect since");
-    expect(rates).toHaveTextContent("1 Nov");
+    expect(rates).toHaveTextContent(formatOpsDate(creditRateFixtures().current[0]!.effective_from));
+    // the rows stay in meter order even when the API answers in another
+    expect(rows.map((r) => r.getAttribute("data-meter"))).toEqual(creditRateFixtures().current.map((r) => r.meter));
     // nothing to edit
     expect(screen.queryByRole("button", { name: /Add|Edit|Save|Change/ })).toBeNull();
     expect(screen.queryAllByRole("textbox")).toHaveLength(0);
@@ -250,8 +253,96 @@ describe("platform console credits (#265)", () => {
     await screen.findByRole("table", { name: "Credit requests" });
   });
 
+  it("rates sort in meter order", async () => {
+    const fixture = creditRateFixtures();
+    vi.spyOn(creditsMock, "rates").mockResolvedValue({ ...fixture, current: [...fixture.current].reverse() });
+    inConsole(<RatesScreen />);
+    const rates = await screen.findByRole("table", { name: "Credit rates" });
+    expect(within(rates).getAllByRole("row").slice(1).map((r) => r.getAttribute("data-meter"))).toEqual(fixture.current.map((r) => r.meter));
+    vi.restoreAllMocks();
+  });
+
   it("workspace credits not found and failing", async () => {
-    inConsole(<WorkspaceCreditsScreen workspaceId="not-a-uuid" />);
+    const user = userEvent.setup();
+    const first = inConsole(<WorkspaceCreditsScreen workspaceId="not-a-uuid" />);
     expect(await screen.findByText("This workspace doesn't exist or was removed.")).toBeVisible();
+    first.unmount();
+
+    // a valid id the API doesn't know: 404 workspace_not_found
+    const second = inConsole(<WorkspaceCreditsScreen workspaceId="0190f0d4-7c1a-7000-a000-0000000000ff" />);
+    expect(await screen.findByText("This workspace doesn't exist or was removed.")).toBeVisible();
+    second.unmount();
+
+    // a failing call shows the error and Try again works
+    setCreditsMock({ list: "error" });
+    inConsole(<WorkspaceCreditsScreen workspaceId={MERIDIAN!} />);
+    expect(await screen.findByText("Couldn't load this workspace's credits.")).toBeVisible();
+    setCreditsMock({ list: "data" });
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Meridian Exports Synthetic" })).toBeVisible();
+  });
+
+  it("idempotency key survives a retry and rotates with the body", async () => {
+    const user = userEvent.setup();
+    inConsole(<WorkspaceCreditsScreen workspaceId={GULF!} />);
+    await screen.findByRole("heading", { level: 1, name: "Gulf Line Trading Synthetic" });
+    await user.click(screen.getByRole("button", { name: "Deduct credits" }));
+    const dialog = await screen.findByRole("dialog");
+    const amount = within(dialog).getByRole("textbox", { name: "Amount" });
+    await user.type(amount, "20");
+    await user.type(within(dialog).getByRole("textbox", { name: "Reason" }), "Duplicate top-up");
+    const submit = () => user.click(within(dialog).getByRole("button", { name: "Deduct credits" }));
+
+    // a failed attempt (503), then the same body again: the same key
+    setCreditsMock({ list: "error" });
+    await submit();
+    expect(await within(dialog).findByRole("alert")).toBeVisible();
+    await submit();
+    await waitFor(() => expect(creditsMockCalls).toHaveLength(2));
+    expect(creditsMockCalls[1]!.idempotencyKey).toBe(creditsMockCalls[0]!.idempotencyKey);
+
+    // the amount changes after a failure: a new key, and the toast reads what the API posted
+    await user.clear(amount);
+    await user.type(amount, "25");
+    await submit();
+    await waitFor(() => expect(creditsMockCalls).toHaveLength(3));
+    expect(creditsMockCalls[2]!.idempotencyKey).not.toBe(creditsMockCalls[0]!.idempotencyKey);
+    setCreditsMock({ list: "data" });
+    await submit();
+    expect(await screen.findByText("25 credits deducted from Gulf Line Trading Synthetic.")).toBeVisible();
+    expect(creditsMockCalls[3]!.idempotencyKey).toBe(creditsMockCalls[2]!.idempotencyKey);
+    await waitFor(() => expect(screen.getByTestId("ops-credits-balance")).toHaveTextContent("455"));
+  });
+
+  it("change amounts are capped and the ledger names who", async () => {
+    const user = userEvent.setup();
+    inConsole(<WorkspaceCreditsScreen workspaceId={GULF!} />);
+    await screen.findByRole("heading", { level: 1, name: "Gulf Line Trading Synthetic" });
+    expect(screen.getByRole("table", { name: "Credit ledger" })).toHaveTextContent("Free credits");
+    expect(screen.getByRole("table", { name: "Credit ledger" })).toHaveTextContent("System");
+    await user.click(screen.getByRole("button", { name: "Add credits" }));
+    const dialog = await screen.findByRole("dialog");
+    await user.type(within(dialog).getByRole("textbox", { name: "Amount" }), "1000001");
+    await user.type(within(dialog).getByRole("textbox", { name: "Reason" }), "Too much");
+    await user.click(within(dialog).getByRole("button", { name: "Add credits" }));
+    expect(await within(dialog).findByText(/Enter an amount above 0, up to .*4 decimal places/)).toBeVisible();
+    expect(creditsMockCalls).toEqual([]);
+    const amount = within(dialog).getByRole("textbox", { name: "Amount" });
+    await user.clear(amount);
+    await user.type(amount, "10");
+    await user.click(within(dialog).getByRole("button", { name: "Add credits" }));
+    await screen.findByText("10 credits added to Gulf Line Trading Synthetic.");
+    await waitFor(() => expect(screen.getByRole("table", { name: "Credit ledger" })).toHaveTextContent("EximFlow team"));
+  });
+
+  it("shows the country name and a note when the list is cut", async () => {
+    const rows = creditRequestFixtures().filter((r) => r.status === "open");
+    const many = Array.from({ length: 200 }, (_, i) => ({ ...rows[i % 2]!, id: `0190f0d4-7c1a-7000-d000-${String(500 + i).padStart(12, "0")}` }));
+    vi.spyOn(creditsMock, "listRequests").mockResolvedValue(many);
+    inConsole(<RequestsScreen />);
+    await screen.findByRole("table", { name: "Credit requests" });
+    expect(table().querySelector(`tr[data-request="${many[0]!.id}"]`)).toHaveTextContent("India");
+    expect(screen.getByText("Showing the latest 200.")).toBeVisible();
+    vi.restoreAllMocks();
   });
 });
