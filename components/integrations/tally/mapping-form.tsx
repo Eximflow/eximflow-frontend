@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 import { companyOptions, mappingClientErrors, mappingUpdateBody, masterOptions, type MappingsRead, type MappingsUpdate, type MasterName, type RateSource, type TallyStatus } from "@/lib/api/tally";
 import { useRefreshTallyMasters, useSaveTallyMappings, useTallyMappings } from "@/lib/api/tally/hooks";
 import { isApiError, isConflictError } from "@/lib/api/core/errors";
+import { useOp } from "@/lib/api/core/hooks";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Callout, Combobox, DateInput, NumberInput, Select, Switch, TextInput } from "@/components/ui";
 import { IconRefresh } from "@/components/ui/icons";
@@ -13,8 +14,8 @@ import { formatRelative } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { Panel, PanelHead, QueryGate, useRun, type Tx } from "@/components/settings/kit";
 
-type Ledger = "sales_ledger" | "credit_note_ledger" | "debit_note_ledger" | "bank_ledger" | "bank_charges_ledger" | "forex_gain_loss_ledger" | "round_off_ledger" | "tax_ledger";
-type VoucherType = "sales_voucher_type" | "receipt_voucher_type" | "credit_note_voucher_type" | "debit_note_voucher_type";
+type Ledger = "sales_ledger" | "credit_note_ledger" | "debit_note_ledger" | "bank_ledger" | "bank_charges_ledger" | "forex_gain_loss_ledger" | "round_off_ledger" | "tax_ledger" | "purchase_ledger" | "expense_ledger" | "input_tax_ledger" | "input_igst_ledger" | "input_cgst_ledger" | "input_sgst_ledger";
+type VoucherType = "sales_voucher_type" | "receipt_voucher_type" | "credit_note_voucher_type" | "debit_note_voucher_type" | "purchase_voucher_type" | "payment_voucher_type";
 const RATE_SOURCES: RateSource[] = ["any", "reference", "bank", "manual"];
 
 function useMapT() {
@@ -86,6 +87,8 @@ function MappingForm({ m, companies, canWrite, onReload }: { m: MappingsRead; co
   const { t, tx } = useMapT();
   const save = useSaveTallyMappings();
   const run = useRun();
+  // India posts input tax as IGST, CGST and SGST; every other country has one input tax ledger.
+  const indian = useOp("me", undefined, { staleTime: 5 * 60_000 }).data?.tenant?.country === "IN";
   const errorText = useErrorText();
   const [v, setV] = useState<MappingsUpdate>(() => mappingUpdateBody(m));
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -152,6 +155,22 @@ function MappingForm({ m, companies, canWrite, onReload }: { m: MappingsRead; co
       <Group title={t("tally.map.groups.tax")}>
         {ledger("tax_ledger", m.tax_label)}
         {ledger("round_off_ledger", t("tally.map.roundOff"))}
+      </Group>
+      <Group title={t("tally.map.purchases.title")}>
+        {ledger("purchase_ledger", t("tally.map.purchases.purchaseLedger"))}
+        {ledger("expense_ledger", t("tally.map.purchases.expenseLedger"))}
+        {indian ? (
+          <>
+            {ledger("input_igst_ledger", t("tally.map.purchases.inputIgst"))}
+            {ledger("input_cgst_ledger", t("tally.map.purchases.inputCgst"))}
+            {ledger("input_sgst_ledger", t("tally.map.purchases.inputSgst"))}
+          </>
+        ) : (
+          ledger("input_tax_ledger", t("tally.map.purchases.inputTax"))
+        )}
+        <NameField label={t("tally.map.purchases.supplierGroup")} value={v.supplier_group} names={m.tally.groups} onChange={(x) => set("supplier_group", x ?? "")} disabled={ro} error={errors.supplier_group} required />
+        {voucher("purchase_voucher_type", t("tally.map.purchases.purchaseVoucher"))}
+        {voucher("payment_voucher_type", t("tally.map.purchases.paymentVoucher"))}
       </Group>
       <Group title={t("tally.map.groups.customers")}>
         <NameField label={t("tally.map.customerGroup")} value={v.customer_group} names={m.tally.groups} onChange={(x) => set("customer_group", x ?? "")} disabled={ro} error={errors.customer_group} required />
