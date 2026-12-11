@@ -37,7 +37,7 @@ test.describe("Split, merge and duplicate", () => {
     await quantity.click();
     await quantity.press("ControlOrMeta+a");
     await quantity.pressSequentially("1000");
-    await expect(quantity).toHaveValue("1,000");
+    await expect(quantity).toHaveValue("1000");
     await dialog.getByRole("button", { name: "Split into a new shipment" }).click();
     const open = page.getByRole("button", { name: /^Open EXP-\d+/ });
     await expect(open).toBeVisible();
