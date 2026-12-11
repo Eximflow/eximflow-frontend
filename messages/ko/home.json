@@ -328,5 +328,38 @@
       "none": "환산이 필요하지 않았습니다. 모든 금액이 {base}입니다.",
       "missing": "{currencies}의 등록된 환율이 없습니다. 해당 금액은 환산되지 않습니다."
     }
+  },
+  "moneyAtRisk": {
+    "title": "위험에 처한 자금",
+    "loading": "위험에 처한 자금을 불러오는 중",
+    "total": "위험 총액",
+    "totalSelected": "선택한 유형의 합계",
+    "recovered": "{date} 이후 회수됨",
+    "recoveredSelected": "{date} 이후 회수됨 (선택한 유형)",
+    "recoveredCard": "올해 회수됨",
+    "asOf": "{date} 기준",
+    "lastChecked": "마지막 확인 {when}",
+    "items": "{count, plural, other {#건}}",
+    "seeAll": "모두 보기",
+    "checkAgain": "다시 확인",
+    "checking": "확인 중…",
+    "checked": "다시 확인했습니다",
+    "kindsLabel": "유형별로 필터",
+    "kindsAll": "전체",
+    "nothingTitle": "현재 위험에 처한 항목이 없습니다",
+    "nothingBody": "마지막 확인 {when}.",
+    "nothingKindTitle": "이 유형의 항목이 없습니다",
+    "nothingKindClear": "모든 유형 보기",
+    "due": {
+      "overdue": "{count, plural, other {#일 지연}}",
+      "today": "오늘 마감",
+      "upcoming": "{count, plural, other {#일 후}}"
+    },
+    "firstFlagged": "처음 표시된 날짜 {date}",
+    "next": "다음 단계: {action}",
+    "notConverted": "환산되지 않음",
+    "record": "레코드 열기",
+    "truncated": "{count}건 중 금액이 큰 상위 {shown}건을 표시합니다",
+    "listLabel": "위험 항목"
   }
 }

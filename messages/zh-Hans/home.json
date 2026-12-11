@@ -328,5 +328,38 @@
       "none": "无需折算；所有金额均为 {base}。",
       "missing": "{currencies} 没有登记汇率：这些金额未折算。"
     }
+  },
+  "moneyAtRisk": {
+    "title": "面临风险的资金",
+    "loading": "正在加载面临风险的资金",
+    "total": "风险总额",
+    "totalSelected": "所选类型合计",
+    "recovered": "自 {date} 起已追回",
+    "recoveredSelected": "自 {date} 起已追回（所选类型）",
+    "recoveredCard": "今年已追回",
+    "asOf": "截至 {date}",
+    "lastChecked": "上次检查 {when}",
+    "items": "{count, plural, other {# 项}}",
+    "seeAll": "查看全部",
+    "checkAgain": "再次检查",
+    "checking": "正在检查…",
+    "checked": "已再次检查",
+    "kindsLabel": "按类型筛选",
+    "kindsAll": "全部",
+    "nothingTitle": "目前没有面临风险的资金",
+    "nothingBody": "上次检查 {when}。",
+    "nothingKindTitle": "没有此类项目",
+    "nothingKindClear": "显示所有类型",
+    "due": {
+      "overdue": "{count, plural, other {已逾期 # 天}}",
+      "today": "今天到期",
+      "upcoming": "{count, plural, other {# 天后}}"
+    },
+    "firstFlagged": "首次标记于 {date}",
+    "next": "下一步：{action}",
+    "notConverted": "未换算",
+    "record": "打开记录",
+    "truncated": "共 {count} 项，显示金额最大的 {shown} 项",
+    "listLabel": "风险项目"
   }
 }
