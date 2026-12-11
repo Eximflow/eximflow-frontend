@@ -48,25 +48,24 @@ const InlineError = ({ error }: { error: string | null }) =>
 export function HoldActions({ workspace }: { workspace: OpsWorkspaceDetail }) {
   const t = useT("ops");
   const [asking, setAsking] = useState<"suspend" | "resume" | null>(null);
-  if (workspace.hold === null)
-    return (
-      <>
+  // The dialogs hang off `asking`, not off the hold: the answer to the call flips the hold (and the button), and the
+  // dialog must outlive that to close itself and show its toast.
+  return (
+    <>
+      {workspace.hold === null && (
         <Button variant="danger" onClick={() => setAsking("suspend")}>
           {t("workspaces.hold.suspend.button")}
         </Button>
-        {asking === "suspend" && <SuspendDialog workspace={workspace} onClose={() => setAsking(null)} />}
-      </>
-    );
-  if (workspace.hold === "suspended")
-    return (
-      <>
+      )}
+      {workspace.hold === "suspended" && (
         <Button variant="primary" onClick={() => setAsking("resume")}>
           {t("workspaces.hold.resume.button")}
         </Button>
-        {asking === "resume" && <ResumeDialog workspace={workspace} onClose={() => setAsking(null)} />}
-      </>
-    );
-  return null;
+      )}
+      {asking === "suspend" && <SuspendDialog workspace={workspace} onClose={() => setAsking(null)} />}
+      {asking === "resume" && <ResumeDialog workspace={workspace} onClose={() => setAsking(null)} />}
+    </>
+  );
 }
 
 function useHoldFailure(onClose: () => void) {
