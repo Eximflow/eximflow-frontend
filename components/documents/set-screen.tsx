@@ -7,7 +7,7 @@
 // approval or sent can't change; one whose originals are with a courier can't be archived.
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/format";
 import { isApiError } from "@/lib/api/core/errors";
@@ -138,6 +138,8 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const [savedAt, setSavedAt] = useState<number | null>(null);
   // Items changed after the set was merged: the merged file shows the old list until it is merged again.
   const [changedAfterMerge, setChangedAfterMerge] = useState(false);
+  // Counts item edits, so a merge that resolves late only clears the flag if nothing was edited while it ran.
+  const edits = useRef(0);
 
   const title = name || t("sets.screen.title");
   useBreadcrumb(title);
@@ -161,10 +163,15 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const problems = validateItems(items, docs.items, shipmentId);
   const problemOf = (docId: string) => problems.items.find((p) => p.document_id === docId)?.problem;
 
+  const touch = () => {
+    edits.current += 1;
+    setDirty(true);
+  };
   const change = (next: Item[]) => {
     setItems(renumber(next));
-    setDirty(true);
-    if (set?.status === "merged" || set?.status === "sent") setChangedAfterMerge(true);
+    touch();
+    // While the merge POST is in flight the set still reads "draft", but the merged file won't include this edit.
+    if (set?.status === "merged" || set?.status === "sent" || merge.isPending) setChangedAfterMerge(true);
   };
   const toggle = (d: DocumentRead) => {
     if (!editable) return;
@@ -179,6 +186,7 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
 
   const save = async (): Promise<DocumentSet | null> => {
     setProblem(null);
+    const editsAtSave = edits.current;
     if (!name.trim()) {
       setProblem(t("sets.screen.nameRequired"));
       return null;
@@ -187,7 +195,8 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
     try {
       if (set) {
         const s = await update.mutateAsync({ body, version: set.version });
-        setDirty(false);
+        // mutateAsync settles after the post-save refetch: an edit made meanwhile stays unsaved.
+        if (edits.current === editsAtSave) setDirty(false);
         setSavedAt(Date.now());
         return s;
       }
@@ -202,12 +211,15 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   };
 
   const doMerge = async () => {
+    const editsAtStart = edits.current;
     let target = set;
     if (dirty) target = await save();
     if (!target) return;
     try {
       await merge.mutateAsync(target.version);
-      setChangedAfterMerge(false);
+      // mutateAsync settles only after the post-merge refetch; an edit made meanwhile (the cache already shows
+      // "merged", so the screen is live) must keep the "changed since the last merge" flag.
+      if (edits.current === editsAtStart) setChangedAfterMerge(false);
       toast(t("sets.screen.merged", { name }), { tone: "ok" });
     } catch (e) {
       setProblem(errorText(e));
@@ -322,12 +334,12 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
 
         <section aria-label={t("sets.screen.inSet")} className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-card border border-hairline bg-panel shadow-raise">
           <div className="grid gap-3 border-b border-line-soft p-4 md:grid-cols-2">
-            <TextInput label={t("sets.screen.name")} value={name} onChange={(v) => (setName(v), setDirty(true))} disabled={!editable} />
-            <Select label={t("sets.screen.purpose")} value={purpose} onChange={(v) => (setPurpose(v as DocumentSetPurpose), setDirty(true))} options={PURPOSES.map((p) => ({ value: p, label: t(`sets.purpose.${p}`) }))} disabled={!editable} />
+            <TextInput label={t("sets.screen.name")} value={name} onChange={(v) => (setName(v), touch())} disabled={!editable} />
+            <Select label={t("sets.screen.purpose")} value={purpose} onChange={(v) => (setPurpose(v as DocumentSetPurpose), touch())} options={PURPOSES.map((p) => ({ value: p, label: t(`sets.purpose.${p}`) }))} disabled={!editable} />
             <Combobox
               label={t("sets.screen.recipient")}
               value={recipient}
-              onChange={(v) => (setRecipient(v), setDirty(true))}
+              onChange={(v) => (setRecipient(v), touch())}
               options={partyOptions}
               onQueryChange={setPartyQ}
               serverFiltered
@@ -406,7 +418,7 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
           )}
           {editable && (
             <div className="border-t border-line-soft p-3">
-              <Textarea label={t("sets.screen.note")} value={note} onChange={(v) => (setNote(v), setDirty(true))} rows={2} />
+              <Textarea label={t("sets.screen.note")} value={note} onChange={(v) => (setNote(v), touch())} rows={2} />
             </div>
           )}
           {editable && (
