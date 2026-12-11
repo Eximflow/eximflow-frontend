@@ -380,10 +380,10 @@
   },
   "external": {
     "title": "外部系统",
-    "subtitle": "连接到您工作区的 AI 客户端、合作伙伴系统以及买方或卖方助理。",
+    "subtitle": "连接到您工作区的 AI 客户端、合作伙伴系统以及买方或供应商助理。",
     "grants": "AI 客户端",
     "partners": "合作伙伴系统",
-    "endpoints": "买方和卖方助理",
+    "endpoints": "买方和供应商助理",
     "log": "活动记录",
     "revoke": "撤销访问权限",
     "connect": "连接合作伙伴",
@@ -441,7 +441,7 @@
     "tab": {
       "clients": "AI 客户端",
       "partners": "合作伙伴系统",
-      "assistants": "买方和卖方助理",
+      "assistants": "买方和供应商助理",
       "activity": "活动记录"
     },
     "revoked": "已撤销",
@@ -474,11 +474,11 @@
     "serverUrl": "服务器地址",
     "serverUrlHint": "合作伙伴的 MCP 服务器，以 https:// 开头",
     "role": {
-      "forwarder": "货代",
+      "forwarder": "货运代理",
       "carrier": "承运人",
       "supplier": "供应商",
       "customs_broker": "报关行",
-      "freight_forwarder": "货代",
+      "freight_forwarder": "货运代理",
       "shipping_line": "船公司",
       "trucker": "陆运公司"
     },
@@ -509,8 +509,8 @@
     "cantDisconnect": "{name}仍有排队中的消息",
     "cantDisconnectBody": "已批准的消息正等待发送给此合作伙伴。请先让其发出或取消。",
     "partnerNoun": "连接",
-    "partnersIntro": "EximFlow 所读取的合作伙伴系统：货代、承运人、供应商和报关行。您可选择每个系统可使用的工具。",
-    "partnersEmpty": "尚无合作伙伴系统。连接货代或承运人后，即可直接从其系统读取订舱和船期。",
+    "partnersIntro": "EximFlow 所读取的合作伙伴系统：货运代理、承运人、供应商和报关行。您可选择每个系统可使用的工具。",
+    "partnersEmpty": "尚无合作伙伴系统。连接货运代理或承运人后，即可直接从其系统读取订舱和船期。",
     "endpointStatus": {
       "unverified": "未验证",
       "verified": "已验证",
@@ -521,7 +521,7 @@
     "domainBad": "由{card}提供，而非{party}",
     "skills": "可请求",
     "a2aSkill": {
-      "request_quotation": "报价",
+      "request_quotation": "报价单",
       "shipment_status": "货运状态",
       "document_request": "单证"
     },
@@ -531,7 +531,7 @@
     "rejectedToast": "端点已拒绝",
     "verifiedToast": "{name}的助理已验证",
     "endpointNoun": "端点",
-    "assistantsIntro": "买方和卖方自有的 AI 助理，会向我们询问报价、状态和单证。每一个均需由人员验证；回复仍遵循您的审批规则。",
+    "assistantsIntro": "买方和供应商自有的 AI 助理，会向我们询问报价、状态和单证。每一个均需由人员验证；回复仍遵循您的审批规则。",
     "assistantsEmpty": "尚无助理请求连接。",
     "sumCalls": "调用",
     "sumFailed": "失败",
@@ -645,7 +645,7 @@
     "recipient": {
       "customer": "发给买方",
       "booked_carrier": "发给承运人",
-      "quote_provider": "发给报价的货代"
+      "quote_provider": "发给报价的货运代理"
     }
   },
   "skills": {

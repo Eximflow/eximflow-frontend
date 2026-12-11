@@ -117,7 +117,7 @@
     },
     "pending-documents": {
       "shipment": "货运",
-      "document": "单据",
+      "document": "单证",
       "status": "状态",
       "owner": "负责人",
       "due": "截止日期",
@@ -256,7 +256,7 @@
     },
     "pending-documents": {
       "owner": "负责人",
-      "document": "单据",
+      "document": "单证",
       "status": "状态",
       "due": "截止日期",
       "overdue": "仅显示逾期",
@@ -349,7 +349,7 @@
     "pending-documents": {
       "shipment": "货运",
       "owner": "负责人",
-      "document": "单据",
+      "document": "单证",
       "status": "状态"
     },
     "ageing": {
@@ -926,7 +926,7 @@
   "charts": {
     "order-book": "按买方的余额金额",
     "shipment-register": "按 ETD 月份及阶段的货运",
-    "pending-documents": "按负责人及状态的单据",
+    "pending-documents": "按负责人及状态的单证",
     "ageing": "按买方及账龄的应收款",
     "realisation": "按截止月份的未收金额",
     "incentives": "按计划及状态的激励",

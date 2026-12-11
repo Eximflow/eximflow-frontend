@@ -2,12 +2,12 @@
   "actions": {
     "send_message": "发送消息",
     "send_reminder": "发送提醒",
-    "send_document": "发送单据",
+    "send_document": "发送单证",
     "send_buyer_update": "向买方发送货运更新",
     "request_amendment": "申请更正",
     "send_payment_reminder": "发送付款提醒",
     "submit_shipping_instructions": "提交托运单（SI）",
-    "finalize_document": "定稿单据",
+    "finalize_document": "定稿单证",
     "select_freight_quote": "选择运费报价",
     "move_money": "转移资金",
     "change_bank_details": "更改银行信息",
@@ -16,11 +16,11 @@
     "change_buyer_commitment": "更改与买方约定的价格、数量或日期",
     "delete_data": "删除数据",
     "confirm_memory": "记住 AI 所了解的事实",
-    "adopt_rule": "添加 AI 建议的单据规则",
+    "adopt_rule": "添加 AI 建议的单证规则",
     "apply_record_change": "用 AI 读取的内容更新记录",
     "submit_lc_application": "向银行提交信用证申请",
-    "save_to_drive": "将单据保存到您的云端硬盘",
-    "accept_lc_discrepancies": "在信用证项下接受存在不符点的单据",
+    "save_to_drive": "将单证保存到您的云端硬盘",
+    "accept_lc_discrepancies": "在信用证项下接受存在不符点的单证",
     "submit_booking_request": "向合作伙伴的 AI 发送订舱请求",
     "verify_agent_endpoint": "核实已连接 AI 的地址",
     "approve_report_schedule": "批准发往外部地址的报表计划"
@@ -55,9 +55,9 @@
     "cancelled": "已撤销"
   },
   "routeReasons": {
-    "never_automatic": "此操作始终需要人员批准。",
+    "never_automatic": "此操作始终需人工审批。",
     "first_contact": "这是发给该收件人的首条消息。",
-    "sensitive_recipient": "发给此收件人的消息始终需要批准。",
+    "sensitive_recipient": "发给此收件人的消息始终需要审批。",
     "risk_flags": "由 AI 建议，但需先核对一项内容。",
     "no_policy": "您未允许此项自动执行。",
     "policy_mismatch": "您未允许此项自动执行。",
@@ -67,7 +67,7 @@
     "policy_allows": "已按您的允许为您完成。",
     "sent_by_person": "由人员撰写并发送。",
     "allowance_exhausted": "本月自动操作额度已用完，因此此项等待您处理。",
-    "untrusted_trigger": "由外部消息或单据触发，因此需由人员先行核对。",
+    "untrusted_trigger": "由外部消息或单证触发，因此需由人员先行核对。",
     "ai_free_text": "由 AI 而非您的模板撰写，因此需由人员先行阅读。",
     "no_gate": "目前无法自动执行：尚未达到该级别。",
     "policy_daily_cap": "已达今日自动执行上限，因此需由人员核对。",
@@ -80,7 +80,7 @@
     "resume": "恢复",
     "paused": "已暂停",
     "manualWay": "手工方式：{manual}",
-    "offManual": "单据、跟进及回复均由人员从各记录开始，不会自动发出任何内容。",
+    "offManual": "单证、跟进及回复均由人员从各记录开始，不会自动发出任何内容。",
     "today": "{count, plural, other {今日 # 项}}",
     "pending": "{count} 项等待中",
     "automatic": "{count} 项已自动完成",
@@ -125,9 +125,9 @@
   },
   "automationNames": {
     "smart_inbox": "智能收件箱",
-    "document_reading": "单据读取",
-    "document_check": "单据核查",
-    "document_drafting": "单据起草",
+    "document_reading": "单证读取",
+    "document_check": "单证核查",
+    "document_drafting": "单证起草",
     "follow_ups": "跟进",
     "freight_quotes": "运费报价",
     "live_tracking": "实时跟踪",
@@ -188,7 +188,7 @@
     "notAvailable": "暂不可用。",
     "subtitle": "按团队角色设计的 AI 工作人员",
     "purpose": {
-      "documentation": "阅读、核查和起草单据；跟进更正及申报。",
+      "documentation": "阅读、核查和起草单证；跟进更正及申报。",
       "logistics": "订舱、截止时间、货运代理跟进及买方更新。",
       "collections": "发票、提醒、付款匹配及收汇。",
       "sales": "询价、缺失信息及报价跟进。"
@@ -211,7 +211,7 @@
     "lastTurn": "上次运行",
     "never": "尚未",
     "open": "打开工作台",
-    "oneWriter": "工作台从不自行更改记录：每项更改均须经过该记录自身的规则；对外的事项须经批准，除非您已允许。",
+    "oneWriter": "工作台从不自行更改记录：每项更改均须经过该记录自身的规则；对外的事项须经审批，除非您已允许。",
     "oneWriterShort": "更改仍须经过记录及您的批准。",
     "modeFor": "{desk}模式",
     "modeSet": "{desk}：{mode}。",
@@ -271,12 +271,12 @@
     "first_contact": "发给该收件人的首条消息",
     "scan_blocked": "被对外发送检查拦截",
     "chat_draft": "应您要求在 Purser 中起草",
-    "untrusted_context": "阅读外部消息或单据后起草：请仔细核对",
+    "untrusted_context": "阅读外部消息或单证后起草：请仔细核对",
     "untrusted_trigger": "由外部消息触发",
     "ai_free_text": "由 AI 撰写，而非来自模板",
-    "above_limit": "超出您的批准限额",
-    "owner_required": "需所有者批准：达到或超过付款门槛",
-    "limit_currency": "您的批准限额使用其他币种",
+    "above_limit": "超出您的审批限额",
+    "owner_required": "需所有者审批：达到或超过付款门槛",
+    "limit_currency": "您的审批限额使用其他币种",
     "large_payment": "达到或超过您的付款门槛",
     "bank_detail_change": "更改银行信息",
     "payee_unverified": "收款人的银行账户未经核实",
@@ -288,7 +288,7 @@
     "bank_details_to_non_bank": "包含银行信息，而收件人不是银行",
     "unexpected_link": "包含指向未知网站的链接",
     "injected_instructions": "包含类似给 AI 的指令的文字",
-    "blocking_discrepancy": "单据核查发现阻碍性不符点"
+    "blocking_discrepancy": "单证核查发现阻碍性不符点"
   },
   "tabs": {
     "all": "全部",
@@ -312,7 +312,7 @@
   "modeHints": {
     "off": "不运行。“下一步”检查清单仍可手工操作。",
     "shadow": "运行但不显示或发送任何内容，以衡量准确率。",
-    "on": "进行规划并提出建议；对外事项须经批准，除非您已允许。"
+    "on": "进行规划并提出建议；对外事项须经审批，除非您已允许。"
   },
   "approvals": {
     "title": "等待您处理",
@@ -393,8 +393,8 @@
       "expired": "此项在决定前已过期。",
       "scan_findings": "请先编辑消息：对外发送检查发现了问题。",
       "permission": "您的角色无法批准此项。",
-      "over_limit": "超出您的批准限额。",
-      "limit_currency": "您的批准限额使用其他币种。",
+      "over_limit": "超出您的审批限额。",
+      "limit_currency": "您的审批限额使用其他币种。",
       "owner_required": "需所有者批准。"
     },
     "keyboard": {
@@ -470,8 +470,8 @@
       "expired": "已超过截止时间。如仍需办理，请从记录中重新发起。",
       "scan_findings": "对外发送检查在消息中发现问题。请先删除相关内容再批准。",
       "permission": "您的角色可以查看审批，但无权决定。",
-      "over_limit": "超出您的批准限额。拥有更高限额的人员或所有者可以批准。",
-      "limit_currency": "您的批准限额使用其他币种，因此无法核对。请找有该币种限额的人员处理。",
+      "over_limit": "超出您的审批限额。拥有更高限额的人员或所有者可以批准。",
+      "limit_currency": "您的审批限额使用其他币种，因此无法核对。请找有该币种限额的人员处理。",
       "owner_required": "金额达到此规模的付款需要所有者批准。"
     },
     "editErrors": {
@@ -624,7 +624,7 @@
     "task": "任务",
     "links": {
       "title": "关联",
-      "document": "单据 {n}",
+      "document": "单证 {n}",
       "audit": "{count, plural, other {# 条审计记录}}"
     }
   },
@@ -718,8 +718,8 @@
       "alwaysAsks": "始终询问 — 此操作无法自动执行"
     },
     "refusals": {
-      "never_automatic": "此操作始终需要人员批准。",
-      "sensitive_recipient": "发给此收件人的消息始终需要批准。",
+      "never_automatic": "此操作始终需人工审批。",
+      "sensitive_recipient": "发给此收件人的消息始终需要审批。",
       "no_gate": "目前尚无经测量的方式允许此项自动执行。",
       "above_gate": "不能超过其门槛所允许的级别。",
       "gate_not_met": "目前测量证据不足。"

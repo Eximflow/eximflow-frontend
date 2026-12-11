@@ -1,9 +1,10 @@
 /**
  * #82 AC1/AC2/AC3: the eight Simplified Chinese part C catalogues (shipments, shipment-ops, documents, reports, ai,
- * purser, portals, print) mirror the English keys in English order, resolve through the real provider and useT with
- * Simplified text (no "[i18n]" warning, no raw key path, no unfilled placeholder), and contain no Traditional-only
- * characters. The shipment record renders its Simplified labels, and the commercial invoice prints in Chinese with
- * lang="zh".
+ * purser, portals, print) mirror the English keys in English order and the English ICU structure (plural =N and select
+ * keys, argument names), resolve through the real provider and useT with Simplified text (no "[i18n]" warning, no raw
+ * key path, no unfilled placeholder), use no Latin words outside a short list of codes and names, use no Traditional-only
+ * characters, and use 文件 wording for documents (单证, never 单据) in every UI string. The shipment record renders its
+ * Simplified tab labels, and the commercial invoice and shipping instructions print in Chinese with lang="zh".
  */
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { createElement, type ComponentType, type ReactNode } from "react";
@@ -69,29 +70,205 @@ const simplified: Record<PartCNs, Tree> = {
 
 const NAMESPACES = Object.keys(english) as PartCNs[];
 
-/**
- * A value without CJK text is allowed only when, once its ICU placeholders are removed, what is left is punctuation or
- * a code, brand or format token that has the same form in Chinese (VGM, SI, ETD, FOB, kg, DHL Express, Purser, ...).
- * Anything else without CJK fails the test, so a copied English sentence cannot slip through.
- */
-const CODE_TOKENS = new Set([
-  "A4", "ABCU", "v", "Blue", "Dart", "SHA", "KB", "MB", "GB", "xlsx", "Google", "Excel", "FedEx", "UPS", "TNT", "AI", "AWB", "BIC", "BL", "B", "L", "CBM", "CIF", "CSV", "CY", "DHL", "Express", "EmS", "EximFlow", "ETA",
-  "ETD", "EPL", "FCL", "FOB", "HS", "IBAN", "IMO", "Incoterm", "Incoterms", "LCL", "Letter", "PDF", "Purser", "SI",
-  "SWIFT", "TEU", "Tally", "VGM", "WhatsApp", "kg", "m³", "Aramex", "MT", "USD", "ID", "UN", "LOCODE", "IS", "RoDTEP",
-  "IGST", "GST", "PAN", "IEC", "LUT", "ARN", "CoA", "OK", "ok", "Esc", "Ctrl", "Enter", "Shift", "Google", "Microsoft",
-]);
-function allowedWithoutCjk(value: string): boolean {
-  const bare = value.replace(/\{[^}]*\}/g, " ");
-  const tokens = bare.match(/[A-Za-z³][A-Za-z0-9³]*/g) ?? [];
-  return tokens.every((t) => CODE_TOKENS.has(t));
-}
-
 /** Every leaf path of a catalogue tree, as dotted keys, with its value. */
 function leaves(tree: Tree, prefix = ""): [string, string][] {
   return Object.entries(tree).flatMap(([k, v]) => {
     const path = prefix ? `${prefix}.${k}` : k;
     return v && typeof v === "object" ? leaves(v as Tree, path) : [[path, String(v)] as [string, string]];
   });
+}
+
+/* ---------------------------------------------------------------------------------------------------------------------
+ * A small ICU MessageFormat parser for the subset the catalogues use: literals, {arg}, {arg, number|date|time},
+ * {arg, plural|selectordinal|select, selector {...} ...} and rich-text tags <x>...</x>. It builds an AST so the tests
+ * compare structure, not text.
+ * ------------------------------------------------------------------------------------------------------------------ */
+type IcuNode =
+  | { type: "literal"; value: string }
+  | { type: "argument"; name: string; argType?: string }
+  | { type: "plural" | "selectordinal" | "select"; name: string; options: Record<string, IcuNode[]> }
+  | { type: "tag"; name: string; children: IcuNode[] };
+
+function parseIcu(src: string): IcuNode[] {
+  let i = 0;
+  const parseSeq = (closing: string | null): IcuNode[] => {
+    const out: IcuNode[] = [];
+    let buf = "";
+    const flush = () => {
+      if (buf) out.push({ type: "literal", value: buf });
+      buf = "";
+    };
+    while (i < src.length) {
+      const c = src[i];
+      if (closing && src.startsWith(closing, i) && closing === "}") break;
+      if (c === "}") throw new Error(`unexpected } at ${i} in ${src}`);
+      if (c === "'") {
+        // ICU apostrophes: '' is a quote, and '...' quotes the text up to the next apostrophe.
+        if (src[i + 1] === "'") {
+          buf += "'";
+          i += 2;
+        } else if (/[{}#|]/.test(src[i + 1] ?? "")) {
+          const end = src.indexOf("'", i + 1);
+          if (end < 0) throw new Error(`unclosed quote at ${i} in ${src}`);
+          buf += src.slice(i + 1, end);
+          i = end + 1;
+        } else {
+          buf += "'";
+          i += 1;
+        }
+        continue;
+      }
+      if (c === "{") {
+        flush();
+        out.push(parseArgument());
+        continue;
+      }
+      const tag = /^<\/?([A-Za-z][\w-]*)>/.exec(src.slice(i));
+      if (tag && !tag[0].startsWith("</")) {
+        flush();
+        i += tag[0].length;
+        const children = parseSeq("</" + tag[1] + ">");
+        if (!src.startsWith(`</${tag[1]}>`, i)) throw new Error(`unclosed <${tag[1]}> in ${src}`);
+        i += `</${tag[1]}>`.length;
+        out.push({ type: "tag", name: tag[1], children });
+        continue;
+      }
+      buf += c;
+      i += 1;
+    }
+    flush();
+    return out;
+  };
+  const parseArgument = (): IcuNode => {
+    i += 1; // {
+    const start = i;
+    while (i < src.length && src[i] !== "," && src[i] !== "}") i += 1;
+    const name = src.slice(start, i).trim();
+    if (src[i] === "}") {
+      i += 1;
+      return { type: "argument", name };
+    }
+    i += 1; // ,
+    const typeStart = i;
+    while (i < src.length && src[i] !== "," && src[i] !== "}") i += 1;
+    const argType = src.slice(typeStart, i).trim();
+    if (src[i] === "}") {
+      i += 1;
+      return { type: "argument", name, argType };
+    }
+    if (argType !== "plural" && argType !== "select" && argType !== "selectordinal") {
+      // number, date or time: the style follows; the structure is the argument itself.
+      while (i < src.length && src[i] !== "}") i += 1;
+      i += 1;
+      return { type: "argument", name, argType };
+    }
+    i += 1; // ,
+    const options: Record<string, IcuNode[]> = {};
+    for (;;) {
+      while (i < src.length && /\s/.test(src[i])) i += 1;
+      if (src[i] === "}") {
+        i += 1;
+        break;
+      }
+      const selStart = i;
+      while (i < src.length && src[i] !== "{") i += 1;
+      const selector = src.slice(selStart, i).trim();
+      i += 1; // {
+      options[selector] = parseSeq("}");
+      i += 1; // }
+    }
+    return { type: argType, name, options } as IcuNode;
+  };
+  const nodes = parseSeq(null);
+  if (i < src.length) throw new Error(`trailing input in ${src}`);
+  return nodes;
+}
+
+/** Literal text of a value; a value that is not ICU (a template sample) keeps its words with its braces removed. */
+function literalOf(value: string): string {
+  try {
+    return plainText(parseIcu(value));
+  } catch {
+    let s = value;
+    while (/\{[^{}]*\}/.test(s)) s = s.replace(/\{[^{}]*\}/g, "");
+    return s;
+  }
+}
+
+/** Literal text only: arguments and selectors removed, every branch's words kept. */
+function plainText(nodes: IcuNode[]): string {
+  return nodes
+    .map((n) => {
+      if (n.type === "literal") return n.value;
+      if (n.type === "tag") return plainText(n.children);
+      if (n.type === "argument") return "";
+      return Object.values(n.options).map(plainText).join(" ");
+    })
+    .join("");
+}
+
+/**
+ * The structure the translation must keep, as a sorted set: every argument name, every select key, and every =N choice
+ * of a plural. Chinese has no one/other plural split, so the one/other branches are not compared; a plural without =N
+ * choices counts as its argument.
+ */
+function structure(nodes: IcuNode[]): string[] {
+  const out = new Set<string>();
+  const walkNodes = (list: IcuNode[]) => {
+    for (const n of list) {
+      if (n.type === "literal") continue;
+      if (n.type === "argument") {
+        out.add(`arg:${n.name}`);
+        continue;
+      }
+      if (n.type === "tag") {
+        out.add(`tag:${n.name}`);
+        walkNodes(n.children);
+        continue;
+      }
+      out.add(`arg:${n.name}`);
+      const keys = Object.keys(n.options).filter((k) => n.type === "select" || k.startsWith("="));
+      if (keys.length) out.add(`${n.type}:${n.name}:${keys.sort().join(",")}`);
+      Object.values(n.options).forEach(walkNodes);
+    }
+  };
+  walkNodes(nodes);
+  return [...out].sort();
+}
+
+/* ---------------------------------------------------------------------------------------------------------------------
+ * Latin words: every Latin word of two or more letters left in a Simplified value must be a code, a brand or a name
+ * on this list. Single letters (B/L, m³, F-E) and template-syntax samples are not checked. Each entry is a code,
+ * brand, format or scheme name that the Chinese text carries as written.
+ * ------------------------------------------------------------------------------------------------------------------ */
+const LATIN_ALLOWED = new Set([
+  // Shipping and trade codes
+  "AI", "AWB", "BIC", "BL", "CBM", "CIM", "CIF", "CMR", "CSC", "CY", "DG", "DGD", "EC", "EmS", "ETA", "ETD", "FCL",
+  "FOB", "HC", "HS", "IGST", "IMDG", "IMO", "ISO", "ISPM", "KRA", "LCL", "LR", "PIN", "PRN", "PG", "SDS", "SI",
+  "SOLAS", "TEU", "UN", "VGM", "ARN", "CAS", "ADR", "IPI", "PIS", "COFINS", "ICMS", "MST", "RoDTEP", "RoSCTL",
+  "EPCG", "II", "III", "Incoterm", "Incoterms", "KYC", "ABCU", "Advance", "Authorisation", "Duty", "drawback",
+  "Apostille", "MCP", "Rheinwerk", "E-way", "way", "bill", "VI", "R1", "G1",
+  // Products, brands and carriers
+  "EximFlow", "Purser", "WhatsApp", "DHL", "Express", "FedEx", "UPS", "Aramex", "TNT", "Blue", "Dart", "SWIFT",
+  "Excel", "Word", "Google",
+  // Formats, units and file types
+  "A4", "Letter", "CSV", "PDF", "pdf", "PNG", "JPEG", "TIFF", "WebM", "WAV", "OGG", "MP3", "M4A", "AAC", "AMR",
+  "https", "kg", "lb", "mm", "KB", "MB", "GB", "SHA", "Alt", "Delete", "Shift", "Enter", "Esc", "Token",
+]);
+
+/* ---------------------------------------------------------------------------------------------------------------------
+ * Traditional-only characters: forms a copied or machine-converted string carries where the Simplified form differs.
+ * ------------------------------------------------------------------------------------------------------------------ */
+const TRADITIONAL_ONLY = [...new Set([
+  ..."們這個與為對於會從來時後說還檔設資訊裡麼價單據號碼帳戶",
+  ..."貨運關發證費額輸報幣聯絡讓審門戶櫃艙匯稅簽",
+  ..."機場點網線體實項與為對員場條歸將嗎紅紙級盡組義滿處隊壓專業東車轉邊釋錄錯節鐵鎖長陸陳陰階雖順須預頭題顯風飛驗鹽齊補倉僅劃協圖團圍壽夠導廣廢彈彙愛慣態憑戰擔擇擬數極標樣橋歡殘氣決況測環現異疊監盤礎禮紀納紐約結絕續總織聽肅脅腳舉艦莊華蓋蘇術衛裝複見規覺視觀記許訂試詞誠誰調課謝譯豐貝貴賣買質賬購贈跡蹤躍軟較載輛辦農遷遞選遲郵鄉醫針錢鏡鑑間陽隱際雙離電靈頻顧館驅驚魚鳥黃齒龍",
+  ..."國當臺萬無響應開製務動進過達認誤請話議讀寫頁點準種應嘗圖讓場緊廠號辦學師傳備夢網與關車",
+])].filter((ch) => /[一-鿿]/.test(ch));
+
+/** The Latin words of a value's literal text; arguments and selectors are not text, so they never count. */
+function latinWords(value: string): string[] {
+  return literalOf(value).match(/[A-Za-z][A-Za-z0-9]*/g)?.filter((w) => w.length >= 2) ?? [];
 }
 
 const zhMessages = Object.fromEntries(
@@ -142,6 +319,11 @@ function resolveAll(ns: PartCNs, keys: string[]) {
   }
 }
 
+/** Keys where a document may be called 单据: the printed legal text, which stays as it is. */
+function isPrintedLegalText(ns: PartCNs, key: string) {
+  return ns === "print" && (key.startsWith("doc.") || key.startsWith("decl."));
+}
+
 afterEach(() => cleanup());
 
 describe("AC1 the eight zh-Hans part C files mirror the English keys and order", () => {
@@ -154,9 +336,28 @@ describe("AC1 the eight zh-Hans part C files mirror the English keys and order",
   }
 });
 
+describe("AC1 the ICU structure of every value matches English: argument names, =N choices and select keys", () => {
+  for (const ns of NAMESPACES) {
+    it(`${ns}: every message parses and keeps its arguments, plural =N and select choices`, () => {
+      const enLeaves = new Map(leaves(english[ns]));
+      for (const [key, value] of leaves(simplified[ns])) {
+        const enValue = enLeaves.get(key) ?? "";
+        if (enValue === "") continue;
+        let enAst: IcuNode[];
+        try {
+          enAst = parseIcu(enValue);
+        } catch {
+          continue; // not an ICU message in English either (a template sample)
+        }
+        expect(structure(parseIcu(value)), key).toEqual(structure(enAst));
+      }
+    });
+  }
+});
+
 describe("AC1 every part C key resolves to Simplified Chinese through useT", () => {
   for (const ns of NAMESPACES) {
-    it(`${ns}: CJK unless allow-listed, no [i18n] warnings, no raw keys, no unfilled placeholder`, () => {
+    it(`${ns}: Simplified text, no [i18n] warnings, no raw keys, no unfilled placeholder`, () => {
       const pairs = leaves(simplified[ns]);
       const keys = pairs.map(([k]) => k);
       const { out, warnings } = resolveAll(ns, keys);
@@ -168,7 +369,6 @@ describe("AC1 every part C key resolves to Simplified Chinese through useT", () 
           continue;
         }
         expect(value, key).not.toBe("");
-        if (!/[一-鿿]/.test(value)) expect(allowedWithoutCjk(value), `${key}: "${value}" has no CJK`).toBe(true);
         const rendered = out.get(key);
         expect(rendered, key).toBeTypeOf("string");
         expect(rendered, key).not.toBe(key);
@@ -178,11 +378,22 @@ describe("AC1 every part C key resolves to Simplified Chinese through useT", () 
   }
 });
 
-describe("AC2 no Traditional-only characters in the zh-Hans part C files", () => {
-  // Traditional-only forms that a copied or machine-converted string would carry. Checked per character.
-  const TRADITIONAL_ONLY = [..."們這個與為對於會從來時後說還檔設資訊裡麼價單據號碼帳戶"];
+describe("AC1 no Latin word outside the allow-list in any Simplified value", () => {
   for (const ns of NAMESPACES) {
-    it(`${ns}: no Traditional-only character`, () => {
+    it(`${ns}: every Latin word of two or more letters is a code, brand or allowed name`, () => {
+      for (const [key, value] of leaves(simplified[ns])) {
+        // A template-syntax sample ({{ value }}, {% if %}) is code, not prose: it is shown as written.
+        if (/\{\{|\{%/.test(value)) continue;
+        const stray = latinWords(value).filter((w) => !LATIN_ALLOWED.has(w));
+        expect(stray, `${key}: "${value}"`).toEqual([]);
+      }
+    });
+  }
+});
+
+describe("AC2 no Traditional-only characters in the zh-Hans part C files", () => {
+  for (const ns of NAMESPACES) {
+    it(`${ns}: no Traditional-only character (${TRADITIONAL_ONLY.length} forms checked)`, () => {
       for (const [key, value] of leaves(simplified[ns])) {
         const hit = TRADITIONAL_ONLY.find((ch) => value.includes(ch));
         expect(hit, `${key}: "${value}" contains Traditional "${hit}"`).toBeUndefined();
@@ -191,8 +402,19 @@ describe("AC2 no Traditional-only characters in the zh-Hans part C files", () =>
   }
 });
 
-describe("AC3 the shipment record renders Simplified Chinese labels", () => {
-  it("shows Simplified shipment labels with no English label text and no [i18n] warnings", async () => {
+describe("AC1 documents are 单证, never 单据, in the UI strings of part C", () => {
+  for (const ns of NAMESPACES) {
+    it(`${ns}: no 单据 outside the printed legal text (print doc.* and decl.*)`, () => {
+      for (const [key, value] of leaves(simplified[ns])) {
+        if (isPrintedLegalText(ns, key)) continue;
+        expect(value.includes("单据"), `${key}: "${value}"`).toBe(false);
+      }
+    });
+  }
+});
+
+describe("AC3 the shipment record renders Simplified Chinese tab labels", () => {
+  it("shows 往来单位 and 单证 tabs, no English tab label text, and no [i18n] warnings", async () => {
     const detail = await mockShipmentsApi.get(shipmentId(2));
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
@@ -205,10 +427,12 @@ describe("AC3 the shipment record renders Simplified Chinese labels", () => {
           </Provide>
         </Providers>,
       );
-      await waitFor(() => expect(container.textContent).toContain("货运"));
-      for (const label of ["Shipment record", "Commercial invoice", "Packing list", "Bill of lading", "Parties", "Documents"]) {
-        expect(screen.queryByText(label), label).toBeNull();
-      }
+      await waitFor(() => expect(container.textContent).toContain("往来单位"));
+      expect(container.textContent).toContain("单证");
+      // The English tab labels from messages/en/shipments.json, as whole words.
+      const englishTabs = Object.values(enShipments.record.tabs as Record<string, string>);
+      const english = new RegExp(`\\b(${englishTabs.map((l) => l.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`);
+      expect(container.textContent ?? "").not.toMatch(english);
       const i18nWarnings = warn.mock.calls.map((c: unknown[]) => String(c[0])).filter((m: string) => m.startsWith("[i18n]"));
       expect(i18nWarnings).toEqual([]);
     } finally {
@@ -231,7 +455,7 @@ describe("AC3 the commercial invoice and shipping instructions print in Chinese"
     expect(sheet?.getAttribute("lang")).toBe("zh");
     const text = container.textContent ?? "";
     // The commercial invoice lays out its exporter block without a label, so 发货人 is checked on the shipping
-    // instructions below; here the consignee, buyer and bill of lading labels must be present.
+    // instructions below; here the buyer, consignee and bill of lading labels must be present.
     expect(text).toContain("买方");
     expect(text).toContain("收货人");
     expect(text).toContain("提单号");

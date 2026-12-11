@@ -92,7 +92,7 @@
     "DG_SUBMITTED": "已提交危险货物申报（DG）",
     "DOCS_SUBMITTED": "已提交单证",
     "GATE_IN": "已在港口进闸",
-    "CUSTOMS_CLEARED": "已通过海关放行",
+    "CUSTOMS_CLEARED": "海关已放行",
     "LOADED": "已装船",
     "SAILED": "已开航",
     "TRANSHIPMENT": "中转",
@@ -100,7 +100,7 @@
     "DISCHARGED": "已卸船",
     "IMPORT_CLEARED": "已办理进口放行",
     "DELIVERED": "已交付",
-    "DOCS_TO_BANK": "单据已寄交银行",
+    "DOCS_TO_BANK": "单证已寄交银行",
     "PAYMENT_RECEIVED": "已收款"
   },
   "cutoff": {
@@ -542,7 +542,7 @@
     "containers": "本行程的集装箱",
     "notes": "备注",
     "noteLabel": {
-      "IN": "LR 号（lorry receipt）",
+      "IN": "LR 号（货车运单）",
       "CMR": "CMR 号",
       "default": "运单号"
     },
@@ -809,7 +809,7 @@
     },
     "planner": {
       "title": "恢复方案",
-      "description": "航程中断时：列出各方案的延误、成本及将发出的内容。未经您批准，不会发出任何内容。",
+      "description": "航程中断时：列出各方案的延误、成本及将发出的内容。未经您审批，不会发出任何内容。",
       "prepared": "由 AI 生成",
       "none": "尚未发生中断。如有中断，可在下方请求方案。",
       "delay": "延误",
@@ -910,7 +910,7 @@
     "side": "费用方",
     "basisLabel": {
       "per_container": "每箱",
-      "per_bl": "每份提单",
+      "per_bl": "每份 B/L",
       "per_shipment": "每票货运"
     },
     "sideLabel": {

@@ -118,7 +118,7 @@
     "title": "合作伙伴门户",
     "kind": {
       "cha": "报关行",
-      "forwarder": "货代",
+      "forwarder": "货运代理",
       "buyer": "买方",
       "supplier": "供应商"
     },
@@ -134,7 +134,7 @@
     "uploadKind": {
       "checklist": "清单",
       "shipping_bill": "出口报关单",
-      "bl_draft": "B/L 草稿",
+      "bl_draft": "提单草稿",
       "booking_confirmation": "订舱确认书",
       "coa": "分析证书",
       "packing_list": "装箱单",
@@ -252,15 +252,15 @@
     "greeting": "您好，{name}",
     "intro": {
       "cha": "{company}与您分享的货运，以及报关所需由您提供的事项。",
-      "forwarder": "{company}与您分享的货运。请在此更新进度节点，并发送订舱及 B/L 单证。",
+      "forwarder": "{company}与您分享的货运。请在此更新进度节点，并发送订舱及提单相关单证。",
       "buyer": "您在{company}的订单：所处状态、单证及发票。",
       "supplier": "来自{company}的采购订单。请接受订单、发送分析证书，并告知我们货物何时备妥。"
     },
     "phase": {
       "planning": "计划中",
-      "pre_shipment": "发运前",
+      "pre_shipment": "装运前",
       "in_transit": "运输中",
-      "post_shipment": "发运后",
+      "post_shipment": "装运后",
       "closed": "已关闭"
     },
     "shipments": {
@@ -305,7 +305,7 @@
     },
     "milestone": {
       "title": "更新{ref}的进度节点",
-      "body": "请告知发货方发生了什么及发生的时间。买方的跟踪页面也将同步更新。",
+      "body": "请告知发货人发生了什么及发生的时间。买方的跟踪页面也将同步更新。",
       "which": "进度节点",
       "next": "下一步",
       "corrections": "已记录（可更正）",
@@ -395,12 +395,12 @@
     "CARGO_READY": "货物备妥",
     "EMPTY_PICKUP": "已提取空箱",
     "STUFFED": "集装箱已装货",
-    "SI_SUBMITTED": "已发送装货指示（SI）",
+    "SI_SUBMITTED": "已发送托运单（SI）",
     "VGM_SUBMITTED": "已发送核实总重（VGM）",
     "DG_SUBMITTED": "已申报危险品",
     "DOCS_SUBMITTED": "已向海关提交单证",
     "GATE_IN": "港口已进闸",
-    "CUSTOMS_CLEARED": "出口报关已放行",
+    "CUSTOMS_CLEARED": "海关已放行",
     "LOADED": "已装船",
     "SAILED": "已离港",
     "TRANSHIPMENT": "中转",
@@ -413,7 +413,7 @@
   },
   "people": {
     "title": "外部人员",
-    "subtitle": "拥有门户访问权限的报关行、货代、买方及供应商",
+    "subtitle": "拥有门户访问权限的报关行、货运代理、买方及供应商",
     "noun": "门户访问权限",
     "tabs": "外部人员分区",
     "tabPeople": "人员",
@@ -428,13 +428,13 @@
     "kind": "访问类型",
     "kindHelp": {
       "cha": "报关行：货运、海关上传",
-      "forwarder": "货代：货运、进度节点、订舱及 B/L",
+      "forwarder": "货运代理：货运、进度节点、订舱及提单",
       "buyer": "买方：其订单、货运、单证、发票",
       "supplier": "供应商：采购订单、分析证书、货物备妥"
     },
     "role": {
       "customs_broker": "报关行",
-      "freight_forwarder": "货代",
+      "freight_forwarder": "货运代理",
       "customer": "买方",
       "supplier": "供应商"
     },
@@ -468,7 +468,7 @@
     "selectedCount": "{count, plural, other {# 条记录}}",
     "inviteExpired": "邀请已过期",
     "emptyTitle": "暂无外部人员",
-    "empty": "邀请您的报关行、货代、买方或供应商，查看分享给他们的内容。",
+    "empty": "邀请您的报关行、货运代理、买方或供应商，查看分享给他们的内容。",
     "emptyFiltered": "没有符合条件的人员。",
     "uploads": {
       "title": "待审核的上传",
