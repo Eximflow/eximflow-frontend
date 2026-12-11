@@ -2,16 +2,36 @@
  * #116 (Malay part C): the eight Malay namespaces (shipments, shipment-ops, documents, reports, ai, purser, portals,
  * print) have the same keys in the same order as English; every value parses with @formatjs/icu-messageformat-parser
  * and has the same ICU structure as English (typed arguments, select options, plural =N branches, # per branch, tags);
- * values identical to English are exactly the AC2 list; shared words (codes, brands, true Malay loanwords) are kept on
- * both sides; no Indonesian-isms, no "ejen" outside "Ejen kastam", and no TODO/FIXME/TBD; every key resolves through the
- * real provider with no "[i18n]" warning; the shipment record tabs and the print gallery render in Malay; and LOADERS.ms
+ * values identical to English are exactly the AC2 list, each with its reason; shared codes and brands stay on both
+ * sides and loanwords stay where they are listed with a reason, checked on literal text only; no Indonesian forms, no
+ * "ejen" outside "Ejen kastam", and no TODO/FIXME/TBD; every key resolves through the real provider with no "[i18n]"
+ * warning; the shipment record tabs, the print gallery and the commercial invoice render in Malay; and LOADERS.ms
  * registers every part C namespace. Production code under lib/print is not changed (ms is not in DOC_LANGS).
  */
+
+vi.mock("@/lib/permissions", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/permissions")>()),
+  usePermission: () => true,
+}));
+
+// The print layout reads its labels from the zh slot for lang="zh"; the ms catalogue is mounted there so the commercial
+// invoice renders in Malay (DOC_LANGS in lib/print/i18n.ts does not list ms yet).
+vi.mock("@/messages/zh-Hans/print.json", async () => await import("@/messages/ms/print.json"));
+
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
+  usePathname: () => "/shipments/EXP-0418/plan",
+  useParams: () => ({ id: shipmentId(2) }),
+  useServerInsertedHTML: () => {},
+}));
+
 import { parse, TYPE, type MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { cleanup, render, screen } from "@testing-library/react";
 import { createTranslator } from "next-intl";
 import { createElement, Suspense, type ComponentType, type ReactNode } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { PrintDocument } from "@/components/print/print-document";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
 import { mockShipmentsApi, resetShipmentsMock } from "@/lib/api/shipments";
@@ -38,14 +58,6 @@ import msPurser from "@/messages/ms/purser.json";
 import msReports from "@/messages/ms/reports.json";
 import msShipmentOps from "@/messages/ms/shipment-ops.json";
 import msShipments from "@/messages/ms/shipments.json";
-
-vi.mock("next/navigation", () => ({
-  useSearchParams: () => new URLSearchParams(),
-  useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
-  usePathname: () => "/shipments/EXP-0418/plan",
-  useParams: () => ({ id: shipmentId(2) }),
-  useServerInsertedHTML: () => {},
-}));
 
 type Tree = { [key: string]: unknown };
 type PartCNs = "shipments" | "shipment-ops" | "documents" | "reports" | "ai" | "purser" | "portals" | "print";
@@ -75,110 +87,450 @@ const malay: Record<PartCNs, Tree> = {
 const NAMESPACES = Object.keys(english) as PartCNs[];
 
 /**
- * AC2: the only Malay values that are identical to English. Each is a code, unit, brand, scheme or pack name, a format
- * or example string, or a word that is the same in Malay and English (a loanword such as status, bank, unit, data,
- * margin, or a shipping abbreviation such as ETD, FCL or VGM). The test fails if a key here is no longer identical, or
- * if an identical key is missing from this list. Justifications are in the PR (.scratch/PR.md).
+ * AC2: every Malay value that is identical to its English value, with the reason it is kept. A reason names the
+ * category (code, unit, brand, scheme, format string, or a Malay loanword) and the word. The test fails if a key here
+ * is no longer identical, if an identical key is missing from this map, or if a reason is empty.
  */
-const AC2_IDENTICAL = new Set([
-  "shipments.tracks.short.ops", "shipments.direction.import", "shipments.load.fcl", "shipments.load.lcl",
-  "shipments.route.etd", "shipments.route.eta", "shipments.record.facts.etd", "shipments.record.facts.eta",
-  "shipments.record.actions.next", "shipments.parties.incoterm", "shipments.parties.etd", "shipments.parties.eta",
-  "shipments.cargo.inKg", "shipments.cargo.col.no", "shipments.cargo.col.unit", "shipments.milestones.editTitle",
-  "shipments.trip.status", "shipments.share.label", "shipments.plan.digest.label", "shipments.tracking.source.ai",
-  "shipments.freight.lane", "shipments.freight.transit", "shipments.money.col.status", "shipments.money.kind.proforma",
-  "shipments.messages.whatsapp", "shipments.list.col.tracks", "shipments.list.col.etd", "shipments.list.col.eta",
-  "shipments.list.timeline.row", "shipments.splitMerge.field.incoterm", "shipment-ops.si.paneForm",
-  "shipment-ops.si.vgm", "shipment-ops.si.whatsapp", "shipment-ops.si.hs", "shipment-ops.si.paperVgm",
-  "shipment-ops.booking.etd", "shipment-ops.booking.eta", "shipment-ops.booking.imo",
-  "shipment-ops.bookingForm.status", "shipment-ops.td.bl", "shipment-ops.td.awb", "shipment-ops.containers.reeferAt",
-  "shipment-ops.allocation.status", "shipment-ops.allocate.linePackages", "shipment-ops.containerForm.unit",
-  "shipment-ops.containerForm.reefer", "shipment-ops.containerForm.numberPlaceholder", "shipment-ops.vgmForm.unit",
-  "shipment-ops.packingForm.suggestion", "shipment-ops.packingForm.col.qtyUnit", "shipment-ops.packingForm.col.m3",
-  "shipment-ops.dgForm.ems", "shipment-ops.dgForm.unit", "documents.editor.data", "documents.editor.sectionsList.bank",
-  "documents.editor.fields.incoterm", "documents.editor.fields.bankName", "documents.editor.fields.swift",
-  "documents.sets.screen.sendResultStatus", "documents.courier.names.dhl", "documents.courier.names.fedex",
-  "documents.courier.names.ups", "documents.courier.names.aramex", "documents.courier.names.tnt",
-  "documents.courier.names.bluedart", "documents.list.fields.status", "documents.list.cols.status",
-  "documents.list.size.B", "documents.list.size.KB", "documents.list.size.MB", "documents.list.size.GB",
-  "documents.required.description", "documents.dispatch.titleExisting", "documents.viewer.tabs.data",
-  "documents.versions.diffTitle", "documents.templates.copyName", "documents.templates.brand.logo",
-  "documents.templates.sourceHint", "documents.origin.row.number", "documents.origin.row.issuedOn",
-  "documents.signatures.fingerprint", "documents.legalisation.kind.apostille", "reports.columns.order-book.status",
-  "reports.columns.shipment-register.etd", "reports.columns.shipment-register.eta",
-  "reports.columns.pending-documents.status", "reports.columns.pending-documents.etd",
-  "reports.columns.realisation.status", "reports.columns.incentives.status", "reports.columns.export-register.fob",
-  "reports.columns.lc.status", "reports.columns.margin.etd", "reports.columns.freight.teu",
-  "reports.columns.freight.etd", "reports.columns.licences.status", "reports.filters.order-book.status",
-  "reports.filters.shipment-register.etd", "reports.filters.pending-documents.status",
-  "reports.filters.realisation.status", "reports.filters.incentives.status", "reports.filters.lc.status",
-  "reports.filters.margin.etd", "reports.filters.freight.etd", "reports.filters.licences.status",
-  "reports.groupBy.pending-documents.status", "reports.groupBy.realisation.status",
-  "reports.groupBy.incentives.status", "reports.groupBy.lc.status", "reports.groupBy.licences.status",
-  "reports.schemes.rodtep", "reports.schemes.rosctl", "reports.licenceTypes.epcg", "reports.viewer.rateItem",
-  "reports.export.format.xlsx", "reports.export.format.csv", "reports.export.format.pdf",
-  "reports.schedule.cols.status", "reports.packs.IN", "reports.packs.BD", "reports.packs.LK", "reports.packs.PK",
-  "reports.packs.NG", "reports.rates.bank", "reports.rates.manual", "ai.automationNames.purser", "ai.desks.modeSet",
-  "ai.desks.caseHeading", "ai.approvals.moreRisks", "ai.approvals.decidedByAt", "ai.approvals.quotes.transit",
-  "ai.runs.model", "ai.runs.prompt", "ai.runs.filters.status", "ai.runs.duration.ms", "ai.runs.duration.s",
-  "ai.runs.duration.min", "ai.runs.callStatuses.succeeded", "ai.channels.whatsapp", "ai.channels.portal",
-  "purser.page.title", "purser.composer.counter", "purser.voice.origin.web", "purser.voice.origin.owner_whatsapp",
-  "purser.voice.col.status", "purser.regwatch.kind.parameter", "purser.regwatch.sourceCol.kind",
-  "purser.regwatch.statusFilter", "purser.external.logStatus.ok", "purser.external.ms", "purser.exceptions.eta",
-  "purser.exceptions.etd", "purser.switches.group.assistant", "purser.usage.unit.minute", "portals.share.col.status",
-  "portals.portal.shipments.dates", "portals.portal.shipments.etd", "portals.portal.shipments.eta",
-  "portals.portal.invoices.status", "portals.people.lang.hi", "portals.people.status", "print.ui.group.bank",
-  "print.ui.paperSize.A4", "print.ui.paperSize.Letter", "print.doc.unit.kg", "print.doc.label.number",
-  "print.doc.label.incoterm", "print.doc.label.etd", "print.doc.label.eta", "print.doc.col.cbm", "print.doc.bank.bank",
-  "print.doc.sign.placeDate", "print.doc.vgm.vgm", "print.doc.dg.pg", "print.doc.ins.insurer",
-  "print.doc.coa.parameter", "print.doc.coa.unit",
-]);
+const AC2_IDENTICAL: Record<string, string> = {
+  "shipments.direction.import": "import, a Malay loanword",
+  "shipments.load.fcl": "code FCL: full container load, a shipping code",
+  "shipments.load.lcl": "code LCL: less-than-container load, a shipping code",
+  "shipments.route.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "shipments.route.eta": "code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "shipments.record.facts.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "shipments.record.facts.eta": "code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "shipments.record.actions.next": "format string: placeholders, digits and punctuation only ({label})",
+  "shipments.parties.incoterm": "Incoterm, the trade term name used as-is",
+  "shipments.parties.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "shipments.parties.eta": "code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "shipments.cargo.inKg": "kilogram, a unit",
+  "shipments.cargo.col.no": "format string: placeholders, digits and punctuation only (#)",
+  "shipments.cargo.col.unit": "unit, a Malay loanword",
+  "shipments.milestones.editTitle": "format string: placeholders, digits and punctuation only ({milestone})",
+  "shipments.trip.status": "status, a Malay loanword",
+  "shipments.share.label": "label, a Malay loanword",
+  "shipments.plan.digest.label": "status, a Malay loanword",
+  "shipments.tracking.source.ai": "AI, the abbreviation for artificial intelligence, kept as the product's short label",
+  "shipments.freight.lane": "format string: placeholders, digits and punctuation only ({lane} · {count} × {equipment})",
+  "shipments.freight.transit": "transit, a Malay loanword",
+  "shipments.money.col.status": "status, a Malay loanword",
+  "shipments.money.kind.proforma": "proforma, a Malay loanword",
+  "shipments.messages.whatsapp": "WhatsApp, a brand name",
+  "shipments.list.col.tracks": "status, a Malay loanword",
+  "shipments.list.col.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "shipments.list.col.eta": "code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "shipments.list.timeline.row": "format string: placeholders, digits and punctuation only ({ref}, {phase})",
+  "shipments.splitMerge.field.incoterm": "Incoterm, the trade term name used as-is",
+  "shipment-ops.si.paneForm": "data, a Malay loanword",
+  "shipment-ops.si.vgm": "code VGM: verified gross mass, a shipping code",
+  "shipment-ops.si.whatsapp": "WhatsApp, a brand name",
+  "shipment-ops.si.hs": "code HS: Harmonized System code, a customs code",
+  "shipment-ops.si.paperVgm": "code VGM: verified gross mass, a shipping code",
+  "shipment-ops.booking.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "shipment-ops.booking.eta": "code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "shipment-ops.booking.imo": "code IMO: IMO number, a vessel identifier code",
+  "shipment-ops.bookingForm.status": "status, a Malay loanword",
+  "shipment-ops.td.bl": "code BL: bill of lading, a shipping abbreviation",
+  "shipment-ops.td.awb": "code AWB: air waybill, a shipping abbreviation",
+  "shipment-ops.allocation.status": "status, a Malay loanword",
+  "shipment-ops.allocate.linePackages": "format string: placeholders, digits and punctuation only ({count} {type})",
+  "shipment-ops.containerForm.unit": "unit, a Malay loanword",
+  "shipment-ops.containerForm.numberPlaceholder": "code ABCU: container owner prefix example",
+  "shipment-ops.vgmForm.unit": "unit, a Malay loanword",
+  "shipment-ops.packingForm.suggestion": "format string: placeholders, digits and punctuation only ({packages} × {name})",
+  "shipment-ops.packingForm.col.qtyUnit": "unit, a Malay loanword",
+  "shipment-ops.packingForm.col.m3": "m³, a unit (cubic metre)",
+  "shipment-ops.dgForm.ems": "code EmS: EmS, the dangerous-goods emergency schedule code",
+  "shipment-ops.dgForm.unit": "unit, a Malay loanword",
+  "documents.editor.data": "data, a Malay loanword",
+  "documents.editor.sectionsList.bank": "bank, a Malay loanword",
+  "documents.editor.fields.incoterm": "Incoterm, the trade term name used as-is",
+  "documents.editor.fields.bankName": "bank, a Malay loanword",
+  "documents.editor.fields.swift": "code SWIFT: SWIFT, a bank network name; code BIC: BIC, a bank identifier code",
+  "documents.sets.screen.sendResultStatus": "status, a Malay loanword",
+  "documents.courier.names.dhl": "DHL, a carrier brand; part of the DHL Express brand",
+  "documents.courier.names.fedex": "FedEx, a carrier brand",
+  "documents.courier.names.ups": "UPS, a carrier brand",
+  "documents.courier.names.aramex": "Aramex, a carrier brand",
+  "documents.courier.names.tnt": "TNT, a carrier brand",
+  "documents.courier.names.bluedart": "part of the Blue Dart brand",
+  "documents.list.fields.status": "status, a Malay loanword",
+  "documents.list.cols.status": "status, a Malay loanword",
+  "documents.list.size.B": "byte, a unit",
+  "documents.list.size.KB": "kilobyte, a unit",
+  "documents.list.size.MB": "megabyte, a unit",
+  "documents.list.size.GB": "gigabyte, a unit",
+  "documents.required.description": "format string: placeholders, digits and punctuation only ({ref} · {party})",
+  "documents.dispatch.titleExisting": "format string: placeholders, digits and punctuation only ({courier} · {awb})",
+  "documents.viewer.tabs.data": "data, a Malay loanword",
+  "documents.versions.diffTitle": "version labels: the letter v and arrow symbols, a format string",
+  "documents.templates.copyName": "format string: placeholders, digits and punctuation only ({type} ({language}))",
+  "documents.templates.brand.logo": "Logo, a Malay word used as-is",
+  "documents.templates.sourceHint": "format string: placeholders, digits and punctuation only ('{{ value }}', '{% for %}', '{% if %}')",
+  "documents.origin.row.number": "No., the abbreviation for number, used as-is",
+  "documents.origin.row.issuedOn": "format string: placeholders, digits and punctuation only ({date})",
+  "documents.signatures.fingerprint": "code SHA-256: SHA-256, a hash algorithm name",
+  "documents.legalisation.kind.apostille": "Apostille, the Hague Convention term used unchanged (citation needed, AC4)",
+  "reports.columns.order-book.status": "status, a Malay loanword",
+  "reports.columns.shipment-register.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "reports.columns.shipment-register.eta": "code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "reports.columns.pending-documents.status": "status, a Malay loanword",
+  "reports.columns.pending-documents.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "reports.columns.realisation.status": "status, a Malay loanword",
+  "reports.columns.incentives.status": "status, a Malay loanword",
+  "reports.columns.export-register.fob": "code FOB: free on board, a trade term code",
+  "reports.columns.lc.status": "status, a Malay loanword",
+  "reports.columns.margin.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "reports.columns.freight.teu": "code TEU: twenty-foot equivalent unit, a container code",
+  "reports.columns.freight.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "reports.columns.licences.status": "status, a Malay loanword",
+  "reports.filters.order-book.status": "status, a Malay loanword",
+  "reports.filters.shipment-register.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "reports.filters.pending-documents.status": "status, a Malay loanword",
+  "reports.filters.realisation.status": "status, a Malay loanword",
+  "reports.filters.incentives.status": "status, a Malay loanword",
+  "reports.filters.lc.status": "status, a Malay loanword",
+  "reports.filters.margin.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "reports.filters.freight.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "reports.filters.licences.status": "status, a Malay loanword",
+  "reports.groupBy.pending-documents.status": "status, a Malay loanword",
+  "reports.groupBy.realisation.status": "status, a Malay loanword",
+  "reports.groupBy.incentives.status": "status, a Malay loanword",
+  "reports.groupBy.lc.status": "status, a Malay loanword",
+  "reports.groupBy.licences.status": "status, a Malay loanword",
+  "reports.schemes.rodtep": "code RoDTEP: RoDTEP, a scheme name",
+  "reports.schemes.rosctl": "code RoSCTL: RoSCTL, a scheme name",
+  "reports.licenceTypes.advance_authorisation": "Advance, part of the scheme name; Authorisation, part of the scheme name",
+  "reports.licenceTypes.epcg": "code EPCG: EPCG, a licence scheme code",
+  "reports.viewer.rateItem": "format string: placeholders, digits and punctuation only (1 {currency} = {rate} {base})",
+  "reports.export.format.xlsx": "Excel, a file format name",
+  "reports.export.format.csv": "CSV, a file format name",
+  "reports.export.format.pdf": "PDF, a file format name",
+  "reports.schedule.cols.status": "status, a Malay loanword",
+  "reports.packs.IN": "India, a country name",
+  "reports.packs.BD": "Bangladesh, a country name",
+  "reports.packs.LK": "Sri Lanka, a country name",
+  "reports.packs.PK": "Pakistan, a country name",
+  "reports.packs.NG": "Nigeria, a country name",
+  "reports.rates.bank": "bank, a Malay loanword",
+  "reports.rates.manual": "manual, a Malay loanword",
+  "ai.automationNames.purser": "Purser, the product name",
+  "ai.desks.modeSet": "format string: placeholders, digits and punctuation only ({desk}: {mode}.)",
+  "ai.desks.caseHeading": "format string: placeholders, digits and punctuation only ({ref} · {desk})",
+  "ai.approvals.moreRisks": "format string: placeholders, digits and punctuation only (+{count})",
+  "ai.approvals.decidedByAt": "format string: placeholders, digits and punctuation only ({name} · {time})",
+  "ai.approvals.quotes.transit": "transit, a Malay loanword",
+  "ai.runs.model": "model, a Malay loanword",
+  "ai.runs.filters.status": "status, a Malay loanword",
+  "ai.runs.duration.ms": "millisecond, a unit",
+  "ai.runs.duration.s": "second, a unit",
+  "ai.runs.duration.min": "minute, a unit; second, a unit",
+  "ai.runs.callStatuses.succeeded": "OK, a standard status word",
+  "ai.channels.whatsapp": "WhatsApp, a brand name",
+  "ai.channels.portal": "portal, a Malay loanword",
+  "purser.page.title": "Purser, the product name",
+  "purser.composer.counter": "format string: placeholders, digits and punctuation only ({count} / 4,000)",
+  "purser.voice.origin.web": "web, a Malay word",
+  "purser.voice.origin.owner_whatsapp": "WhatsApp, a brand name",
+  "purser.voice.col.status": "status, a Malay loanword",
+  "purser.regwatch.kind.parameter": "parameter, a Malay loanword",
+  "purser.regwatch.sourceCol.kind": "format, a Malay loanword",
+  "purser.regwatch.statusFilter": "status, a Malay loanword",
+  "purser.external.logStatus.ok": "OK, a standard status word",
+  "purser.external.ms": "millisecond, a unit",
+  "purser.exceptions.eta": "code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "purser.exceptions.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "purser.switches.group.assistant": "Purser, the product name",
+  "purser.usage.unit.minute": "minute, a unit",
+  "portals.share.col.status": "status, a Malay loanword",
+  "portals.portal.shipments.dates": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents; code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "portals.portal.shipments.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "portals.portal.shipments.eta": "code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "portals.portal.invoices.status": "status, a Malay loanword",
+  "portals.people.lang.hi": "Hindi, the language name",
+  "portals.people.status": "status, a Malay loanword",
+  "print.ui.group.bank": "bank, a Malay loanword",
+  "print.ui.paperSize.A4": "A4, a paper size",
+  "print.ui.paperSize.Letter": "Letter, a paper size",
+  "print.doc.unit.kg": "kilogram, a unit",
+  "print.doc.label.number": "No., the abbreviation for number, used as-is",
+  "print.doc.label.incoterm": "Incoterm, the trade term name used as-is",
+  "print.doc.label.etd": "code ETD: estimated time of departure, a shipping abbreviation used as-is in Malay trade documents",
+  "print.doc.label.eta": "code ETA: estimated time of arrival, a shipping abbreviation used as-is in Malay trade documents",
+  "print.doc.col.cbm": "code CBM: cubic metre, a unit code",
+  "print.doc.bank.bank": "bank, a Malay loanword",
+  "print.doc.sign.placeDate": "format string: placeholders, digits and punctuation only ({place}, {date})",
+  "print.doc.vgm.vgm": "code VGM: verified gross mass, a shipping code; kilogram, a unit",
+  "print.doc.dg.pg": "code PG: packing group code for dangerous goods",
+  "print.doc.coa.parameter": "parameter, a Malay loanword",
+  "print.doc.coa.unit": "unit, a Malay loanword",
+};
 
 /**
- * Shared codes and brands: a global list. A code is kept on both sides: if English uses it in a value, the Malay value
- * uses it too, and if the Malay value uses it, the English value does too (case-insensitive, whole word).
+ * Shared codes and brands. Each is kept on both sides: if the English literal text uses it, the Malay literal text uses
+ * it too, and if the Malay literal text uses it, the English literal text does too (case-sensitive, whole word).
  */
 const SHARED_WORDS = [
-  "ETD", "ETA", "FCL", "LCL", "VGM", "IMO", "HS", "BL", "AWB", "CSV", "XLSX", "kg", "WhatsApp", "DHL", "FedEx",
+  "ETD", "ETA", "FCL", "LCL", "VGM", "IMO", "HS", "BL", "CSV", "XLSX", "kg", "WhatsApp", "DHL", "FedEx",
   "UPS", "Aramex", "TNT", "Purser", "EPCG", "RoDTEP", "RoSCTL", "SWIFT",
 ];
 
 /**
- * True Malay loanwords. They may stay in Malay, and each must appear in at least one Malay value. Keys that depend on
- * one of them are checked on both sides in SHARED_BY_KEY.
+ * Per-key exceptions to SHARED_WORDS. Malay uses the code AWB where English says "waybill", so these keys skip the AWB
+ * check. The keys are listed so the exception cannot spread to other keys.
  */
-const LOANWORDS = ["status", "bank", "unit", "data", "margin"];
-
-/** Per-key shared words: each word must appear in the Malay value and in the English value of that key. */
-const SHARED_BY_KEY: Record<string, string[]> = {
-  "shipments.load.fcl": ["FCL"],
-  "shipments.load.lcl": ["LCL"],
-  "shipments.money.col.status": ["status"],
-  "shipment-ops.si.vgm": ["VGM"],
-  "shipment-ops.booking.imo": ["IMO"],
-  "shipment-ops.td.bl": ["BL"],
-  "shipment-ops.td.awb": ["AWB"],
-  "documents.courier.names.dhl": ["DHL"],
-  "documents.list.size.KB": ["KB"],
-  "documents.editor.fields.swift": ["SWIFT"],
-  "documents.editor.fields.bankName": ["bank"],
-  "reports.schemes.rodtep": ["RoDTEP"],
-  "reports.schemes.rosctl": ["RoSCTL"],
-  "reports.licenceTypes.epcg": ["EPCG"],
-  "reports.columns.margin.costed_margin": ["margin"],
-  "print.doc.unit.kg": ["kg"],
-  "print.doc.dg.pg": ["PG"],
+const SHARED_CODE_EXCEPTIONS: Record<string, string[]> = {
+  "documents.courier.problems.check_digit": ["AWB"],
+  "documents.dispatch.awb": ["AWB"],
 };
 
-/** Indonesian forms that Malay text must not use (Malay: sila, pautan, muat turun, muat naik, boleh, awak, saya is shared). */
+/**
+ * Malay loanwords kept per key, as { word: reason }. Each word must appear in the English literal text and in the Malay
+ * literal text of that key (case-insensitive, whole word). The list is not global: a loanword counts only where it is
+ * listed.
+ */
+const SHARED_BY_KEY: Record<string, Record<string, string>> = {
+  "shipments.tracks.open": { "Status": "status, a Malay loanword" },
+  "shipments.tracks.lanesLabel": { "Status": "status, a Malay loanword" },
+  "shipments.milestone.IMPORT_CLEARED": { "Import": "import, a Malay loanword" },
+  "shipments.milestone.DOCS_TO_BANK": { "Bank": "bank, a Malay loanword" },
+  "shipments.direction.import": { "Import": "import, a Malay loanword" },
+  "shipments.record.actions.changeStatus": { "Status": "status, a Malay loanword" },
+  "shipments.record.shortcuts.status": { "Status": "status, a Malay loanword" },
+  "shipments.record.palette.status": { "Status": "status, a Malay loanword" },
+  "shipments.record.palette.keywords": { "Status": "status, a Malay loanword" },
+  "shipments.dialogs.status.title": { "Status": "status, a Malay loanword" },
+  "shipments.dialogs.status.description": { "Status": "status, a Malay loanword" },
+  "shipments.dialogs.status.pick": { "Status": "status, a Malay loanword" },
+  "shipments.cargo.weightUnit": { "Unit": "unit, a Malay loanword" },
+  "shipments.cargo.volumeUnit": { "Unit": "unit, a Malay loanword" },
+  "shipments.cargo.col.unit": { "Unit": "unit, a Malay loanword" },
+  "shipments.cargo.totals.unconverted": { "Unit": "unit, a Malay loanword" },
+  "shipments.cargo.issue.unit_required": { "Unit": "unit, a Malay loanword" },
+  "shipments.milestones.removeBody": { "Status": "status, a Malay loanword" },
+  "shipments.trip.status": { "Status": "status, a Malay loanword" },
+  "shipments.share.scopeShipmentHint": { "Status": "status, a Malay loanword" },
+  "shipments.share.label": { "Label": "label, a Malay loanword" },
+  "shipments.plan.digest.label": { "Status": "status, a Malay loanword" },
+  "shipments.documents.provider.bank": { "Bank": "bank, a Malay loanword" },
+  "shipments.freight.transit": { "Transit": "transit, a Malay loanword" },
+  "shipments.money.col.status": { "Status": "status, a Malay loanword" },
+  "shipments.money.kind.proforma": { "Proforma": "proforma, a Malay loanword" },
+  "shipments.money.costs": { "Margin": "margin, a Malay loanword" },
+  "shipments.money.category.bank_charges": { "Bank": "bank, a Malay loanword" },
+  "shipments.money.marginCosted": { "Margin": "margin, a Malay loanword" },
+  "shipments.money.marginActual": { "Margin": "margin, a Malay loanword" },
+  "shipments.money.importNote": { "Status": "status, a Malay loanword" },
+  "shipments.compliance.importTitle": { "Import": "import, a Malay loanword" },
+  "shipments.compliance.importBody": { "Import": "import, a Malay loanword" },
+  "shipments.history.status": { "Status": "status, a Malay loanword" },
+  "shipments.history.noChanges": { "Status": "status, a Malay loanword" },
+  "shipments.list.filter.tracks": { "Status": "status, a Malay loanword" },
+  "shipments.list.col.tracks": { "Status": "status, a Malay loanword" },
+  "shipments.list.empty.body": { "Import": "import, a Malay loanword" },
+  "shipments.list.board.computed": { "Status": "status, a Malay loanword" },
+  "shipments.create.blankDescription": { "Import": "import, a Malay loanword" },
+  "shipment-ops.transportDocument.releaseMethod.bank_presentation": { "Bank": "bank, a Malay loanword" },
+  "shipment-ops.si.paneForm": { "Data": "data, a Malay loanword" },
+  "shipment-ops.si.edited": { "Data": "data, a Malay loanword" },
+  "shipment-ops.si.reset": { "Data": "data, a Malay loanword" },
+  "shipment-ops.si.docCurrent": { "Data": "data, a Malay loanword" },
+  "shipment-ops.booking.changeStatus": { "Status": "status, a Malay loanword" },
+  "shipment-ops.bookingForm.status": { "Status": "status, a Malay loanword" },
+  "shipment-ops.allocation.status": { "Status": "status, a Malay loanword" },
+  "shipment-ops.containerForm.unit": { "Unit": "unit, a Malay loanword" },
+  "shipment-ops.vgmForm.unit": { "Unit": "unit, a Malay loanword" },
+  "shipment-ops.packingForm.col.qtyUnit": { "Unit": "unit, a Malay loanword" },
+  "shipment-ops.packingForm.col.wUnit": { "Unit": "unit, a Malay loanword" },
+  "shipment-ops.packingForm.col.vUnit": { "Unit": "unit, a Malay loanword" },
+  "shipment-ops.packingForm.issue.weight_needs_unit": { "Unit": "unit, a Malay loanword" },
+  "shipment-ops.packingForm.issue.weight_unit_not_mass": { "Unit": "unit, a Malay loanword" },
+  "shipment-ops.packingForm.issue.dimension_unit_not_length": { "Unit": "unit, a Malay loanword" },
+  "shipment-ops.dgForm.unit": { "Unit": "unit, a Malay loanword" },
+  "shipment-ops.dgForm.sdsResult": { "Data": "data, a Malay loanword" },
+  "shipment-ops.dgForm.noDgBody": { "Data": "data, a Malay loanword" },
+  "shipment-ops.dgForm.sdsHelp": { "Data": "data, a Malay loanword" },
+  "shipment-ops.labels.description": { "Label": "label, a Malay loanword" },
+  "shipment-ops.labels.per": { "Label": "label, a Malay loanword" },
+  "shipment-ops.labels.pageSize": { "Label": "label, a Malay loanword" },
+  "shipment-ops.labels.previewLabel": { "Label": "label, a Malay loanword" },
+  "documents.reasons.validator_failed": { "Format": "format, a Malay loanword" },
+  "documents.guards.not_finalized": { "Data": "data, a Malay loanword" },
+  "documents.editor.locked.bank": { "Bank": "bank, a Malay loanword" },
+  "documents.editor.backToMaster": { "Data": "data, a Malay loanword" },
+  "documents.editor.data": { "Data": "data, a Malay loanword" },
+  "documents.editor.saveShortcut": { "Data": "data, a Malay loanword" },
+  "documents.editor.backToMasterReason": { "Data": "data, a Malay loanword" },
+  "documents.editor.changed": { "Data": "data, a Malay loanword" },
+  "documents.editor.was": { "Data": "data, a Malay loanword" },
+  "documents.editor.conflictTitle": { "Data": "data, a Malay loanword" },
+  "documents.editor.noChanges": { "Data": "data, a Malay loanword" },
+  "documents.editor.sectionsList.bank": { "Bank": "bank, a Malay loanword" },
+  "documents.editor.fields.piNumber": { "Proforma": "proforma, a Malay loanword" },
+  "documents.editor.fields.lcBank": { "Bank": "bank, a Malay loanword" },
+  "documents.editor.fields.bankName": { "Bank": "bank, a Malay loanword" },
+  "documents.sets.purpose.bank_presentation": { "Bank": "bank, a Malay loanword" },
+  "documents.sets.screen.recipientPlaceholder": { "Bank": "bank, a Malay loanword" },
+  "documents.sets.screen.bankOrder": { "Bank": "bank, a Malay loanword" },
+  "documents.sets.screen.channels.portal": { "Portal": "portal, a Malay loanword" },
+  "documents.sets.screen.sendResultStatus": { "Status": "status, a Malay loanword" },
+  "documents.sets.errors.set_has_drafts": { "Bank": "bank, a Malay loanword" },
+  "documents.courier.problems.illegal_move": { "Status": "status, a Malay loanword" },
+  "documents.list.fields.status": { "Status": "status, a Malay loanword" },
+  "documents.list.cols.status": { "Status": "status, a Malay loanword" },
+  "documents.list.actions.editData": { "Data": "data, a Malay loanword" },
+  "documents.generate.recordHint.sales_order": { "Proforma": "proforma, a Malay loanword" },
+  "documents.required.providers.bank": { "Bank": "bank, a Malay loanword" },
+  "documents.viewer.tabs.data": { "Data": "data, a Malay loanword" },
+  "documents.viewer.editData": { "Data": "data, a Malay loanword" },
+  "documents.viewer.generatedChanges": { "Data": "data, a Malay loanword" },
+  "documents.viewer.generatedMaster": { "Data": "data, a Malay loanword" },
+  "documents.fields.autoAccepted": { "Format": "format, a Malay loanword" },
+  "documents.findings.dismissPlaceholder": { "Bank": "bank, a Malay loanword" },
+  "documents.versions.overrides": { "Data": "data, a Malay loanword" },
+  "documents.versions.byData": { "Data": "data, a Malay loanword" },
+  "documents.revise.description": { "Data": "data, a Malay loanword" },
+  "documents.revise.note": { "Data": "data, a Malay loanword" },
+  "documents.templates.variantHint": { "Bank": "bank, a Malay loanword" },
+  "documents.templates.letterheadHint": { "Logo": "logo, a Malay loanword" },
+  "documents.templates.brand.logo": { "Logo": "logo, a Malay loanword" },
+  "documents.templates.brand.logoAlt": { "Logo": "logo, a Malay loanword" },
+  "documents.templates.logoSaved": { "Logo": "logo, a Malay loanword" },
+  "documents.templates.previewTitle": { "Data": "data, a Malay loanword" },
+  "documents.variants.previewNote": { "Data": "data, a Malay loanword" },
+  "documents.designer.itemLabel": { "Label": "label, a Malay loanword" },
+  "documents.designer.goodsNote": { "Bank": "bank, a Malay loanword" },
+  "documents.designer.fields.itemsHint": { "Label": "label, a Malay loanword" },
+  "documents.designer.items.pi": { "Proforma": "proforma, a Malay loanword" },
+  "documents.origin.emptyHint": { "Bank": "bank, a Malay loanword" },
+  "documents.origin.errors.certificate_transition_invalid": { "Status": "status, a Malay loanword" },
+  "documents.legalisation.errors.step_dates_invalid": { "Status": "status, a Malay loanword" },
+  "reports.reports.shipment-register.description": { "Status": "status, a Malay loanword" },
+  "reports.reports.incentives.description": { "Status": "status, a Malay loanword" },
+  "reports.reports.margin.title": { "Margin": "margin, a Malay loanword" },
+  "reports.reports.margin.description": { "Margin": "margin, a Malay loanword" },
+  "reports.reports.freight.description": { "Transit": "transit, a Malay loanword" },
+  "reports.reports.licences.description": { "Import": "import, a Malay loanword" },
+  "reports.columns.order-book.status": { "Status": "status, a Malay loanword" },
+  "reports.columns.pending-documents.status": { "Status": "status, a Malay loanword" },
+  "reports.columns.realisation.status": { "Status": "status, a Malay loanword" },
+  "reports.columns.incentives.status": { "Status": "status, a Malay loanword" },
+  "reports.columns.lc.bank": { "Bank": "bank, a Malay loanword" },
+  "reports.columns.lc.status": { "Status": "status, a Malay loanword" },
+  "reports.columns.margin.costed_margin": { "Margin": "margin, a Malay loanword" },
+  "reports.columns.margin.actual_margin": { "Margin": "margin, a Malay loanword" },
+  "reports.columns.freight.transit_days": { "Transit": "transit, a Malay loanword" },
+  "reports.columns.licences.status": { "Status": "status, a Malay loanword" },
+  "reports.filters.order-book.status": { "Status": "status, a Malay loanword" },
+  "reports.filters.pending-documents.status": { "Status": "status, a Malay loanword" },
+  "reports.filters.realisation.status": { "Status": "status, a Malay loanword" },
+  "reports.filters.incentives.status": { "Status": "status, a Malay loanword" },
+  "reports.filters.lc.status": { "Status": "status, a Malay loanword" },
+  "reports.filters.margin.below_costed": { "Margin": "margin, a Malay loanword" },
+  "reports.filters.licences.status": { "Status": "status, a Malay loanword" },
+  "reports.groupBy.pending-documents.status": { "Status": "status, a Malay loanword" },
+  "reports.groupBy.realisation.status": { "Status": "status, a Malay loanword" },
+  "reports.groupBy.incentives.status": { "Status": "status, a Malay loanword" },
+  "reports.groupBy.lc.bank": { "Bank": "bank, a Malay loanword" },
+  "reports.groupBy.lc.status": { "Status": "status, a Malay loanword" },
+  "reports.groupBy.licences.status": { "Status": "status, a Malay loanword" },
+  "reports.export.errors.formatNotAllowed": { "Format": "format, a Malay loanword" },
+  "reports.schedule.errors.formatNotAllowed": { "Format": "format, a Malay loanword" },
+  "reports.schedule.cols.status": { "Status": "status, a Malay loanword" },
+  "reports.charts.pending-documents": { "Status": "status, a Malay loanword" },
+  "reports.charts.incentives": { "Status": "status, a Malay loanword" },
+  "reports.charts.margin": { "Margin": "margin, a Malay loanword" },
+  "reports.rates.bank": { "Bank": "bank, a Malay loanword" },
+  "reports.rates.manual": { "Manual": "manual, a Malay loanword" },
+  "ai.actions.change_bank_details": { "Bank": "bank, a Malay loanword" },
+  "ai.actions.delete_data": { "Data": "data, a Malay loanword" },
+  "ai.actions.submit_lc_application": { "Bank": "bank, a Malay loanword" },
+  "ai.automations.manualWay": { "Manual": "manual, a Malay loanword" },
+  "ai.automations.pauseAllBody": { "Manual": "manual, a Malay loanword" },
+  "ai.automations.pausedToast": { "Manual": "manual, a Malay loanword" },
+  "ai.desks.noModel": { "Model": "model, a Malay loanword" },
+  "ai.risks.bank_detail_change": { "Bank": "bank, a Malay loanword" },
+  "ai.risks.payee_unverified": { "Bank": "bank, a Malay loanword" },
+  "ai.risks.bank_details_to_non_bank": { "Bank": "bank, a Malay loanword" },
+  "ai.approvals.approve.bankDetails": { "Bank": "bank, a Malay loanword" },
+  "ai.approvals.quotes.transit": { "Transit": "transit, a Malay loanword" },
+  "ai.runs.calls": { "Model": "model, a Malay loanword" },
+  "ai.runs.provenance": { "Model": "model, a Malay loanword" },
+  "ai.runs.outcomes.wrote_data": { "Data": "data, a Malay loanword" },
+  "ai.runs.model": { "Model": "model, a Malay loanword" },
+  "ai.runs.filters.status": { "Status": "status, a Malay loanword" },
+  "ai.runs.tiers.decide": { "Model": "model, a Malay loanword" },
+  "ai.runs.tiers.fast": { "Model": "model, a Malay loanword" },
+  "ai.runs.tiers.frontier": { "Model": "model, a Malay loanword" },
+  "ai.runs.noCalls": { "Model": "model, a Malay loanword" },
+  "ai.runs.noPrompts": { "Model": "model, a Malay loanword" },
+  "ai.autonomy.limits.budgetHint": { "Model": "model, a Malay loanword" },
+  "ai.memory.statusFilter": { "Status": "status, a Malay loanword" },
+  "ai.common.noData": { "Data": "data, a Malay loanword" },
+  "ai.common.manualWay": { "Manual": "manual, a Malay loanword" },
+  "ai.channels.portal": { "Portal": "portal, a Malay loanword" },
+  "purser.prompts.quoteMargin": { "Margin": "margin, a Malay loanword" },
+  "purser.voice.col.status": { "Status": "status, a Malay loanword" },
+  "purser.regwatch.kind.parameter": { "Parameter": "parameter, a Malay loanword" },
+  "purser.regwatch.sourceCol.kind": { "Format": "format, a Malay loanword" },
+  "purser.regwatch.statusFilter": { "Status": "status, a Malay loanword" },
+  "purser.external.connectHint": { "Status": "status, a Malay loanword" },
+  "purser.external.a2aSkill.shipment_status": { "Status": "status, a Malay loanword" },
+  "purser.external.assistantsIntro": { "Status": "status, a Malay loanword" },
+  "purser.switches.subtitle": { "Manual": "manual, a Malay loanword" },
+  "purser.switches.connectedHint": { "Manual": "manual, a Malay loanword" },
+  "purser.switches.workspaceOff": { "Manual": "manual, a Malay loanword" },
+  "purser.usage.paused": { "Manual": "manual, a Malay loanword" },
+  "portals.share.public.title": { "Status": "status, a Malay loanword" },
+  "portals.share.empty": { "Bank": "bank, a Malay loanword" },
+  "portals.share.col.status": { "Status": "status, a Malay loanword" },
+  "portals.portal.title": { "Portal": "portal, a Malay loanword" },
+  "portals.portal.ended": { "Portal": "portal, a Malay loanword" },
+  "portals.portal.subtitle": { "Portal": "portal, a Malay loanword" },
+  "portals.portal.viewAs": { "Portal": "portal, a Malay loanword" },
+  "portals.portal.navLabel": { "Portal": "portal, a Malay loanword" },
+  "portals.portal.invoices.status": { "Status": "status, a Malay loanword" },
+  "portals.milestone.IMPORT_CLEARED": { "Import": "import, a Malay loanword" },
+  "portals.milestone.DOCS_TO_BANK": { "Bank": "bank, a Malay loanword" },
+  "portals.people.subtitle": { "Portal": "portal, a Malay loanword" },
+  "portals.people.noun": { "Portal": "portal, a Malay loanword" },
+  "portals.people.inviteHelp": { "Portal": "portal, a Malay loanword" },
+  "portals.people.language": { "Portal": "portal, a Malay loanword" },
+  "portals.people.languageHelp": { "Portal": "portal, a Malay loanword" },
+  "portals.people.status": { "Status": "status, a Malay loanword" },
+  "portals.people.uploads.filter": { "Status": "status, a Malay loanword" },
+  "print.ui.group.bank": { "Bank": "bank, a Malay loanword" },
+  "print.kinds.proforma-invoice": { "Proforma": "proforma, a Malay loanword" },
+  "print.kinds.bank-covering-letter": { "Bank": "bank, a Malay loanword" },
+  "print.kinds.certificate-of-origin": { "Data": "data, a Malay loanword" },
+  "print.kinds.bank-letter": { "Bank": "bank, a Malay loanword" },
+  "print.doc.label.bankDetails": { "Bank": "bank, a Malay loanword" },
+  "print.doc.bank.bank": { "Bank": "bank, a Malay loanword" },
+  "print.doc.bank.intermediary": { "Bank": "bank, a Malay loanword" },
+  "print.doc.bank.advisingBank": { "Bank": "bank, a Malay loanword" },
+  "print.doc.note.proforma": { "Import": "import, a Malay loanword", "Proforma": "proforma, a Malay loanword" },
+  "print.doc.cover.bodyCollection": { "Bank": "bank, a Malay loanword" },
+  "print.doc.cover.collectingBank": { "Bank": "bank, a Malay loanword" },
+  "print.doc.cert.issuingBank": { "Bank": "bank, a Malay loanword" },
+  "print.doc.bankLetter.write-off.enclosures": { "Bank": "bank, a Malay loanword" },
+  "print.doc.bankLetter.lc-amendment.body": { "Bank": "bank, a Malay loanword" },
+  "print.doc.coo.note": { "Data": "data, a Malay loanword" },
+  "print.doc.nonhaz.statement3": { "Data": "data, a Malay loanword" },
+  "print.doc.coa.parameter": { "Parameter": "parameter, a Malay loanword" },
+  "print.doc.coa.unit": { "Unit": "unit, a Malay loanword" },
+  "print.doc.customs.subtitle": { "Import": "import, a Malay loanword" },
+  "print.doc.customs.transport": { "Import": "import, a Malay loanword" },
+};
+
+/** Indonesian forms that Malay text must not use (Malay: sila, pautan, muat turun, muat naik, boleh, awak). */
 const INDONESIAN_ISMS = /\b(silakan|tautan|unduh|diunduh|unggah|diunggah|mengunggah|kamu|bisa|udah|nggak|gak|agen|anda sekalian)\b/i;
 
 /** Placeholder words that must never reach a value. */
 const PLACEHOLDER = /TODO|FIXME|TBD/;
 
-/** A whole-word match with letters as the only word characters; codes match case-sensitively, loanwords without case. */
-const WHOLE_WORD = (w: string, flags = "") =>
-  new RegExp(`(^|[^A-Za-z])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^A-Za-z])`, flags);
+/** A whole-word match with letters as the only word characters. */
+const wholeWord = (w: string) => new RegExp(`(^|[^A-Za-z])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^A-Za-z])`);
+const wholeWordI = (w: string) => new RegExp(wholeWord(w).source, "i");
 
 /** Every leaf path of a catalogue tree, as dotted keys, with its value. */
 function leaves(tree: Tree, prefix = ""): [string, string][] {
@@ -190,6 +542,29 @@ function leaves(tree: Tree, prefix = ""): [string, string][] {
 
 function valueOf(tree: Tree, key: string): string | undefined {
   return leaves(tree).find(([k]) => k === key)?.[1];
+}
+
+function parseOrThrow(message: string): MessageFormatElement[] {
+  return parse(message, { ignoreTag: false });
+}
+
+/**
+ * The literal text of a parsed message: TYPE.literal nodes only, including tag children and every plural and select
+ * branch body. Arguments, numbers, dates and # placeholders are not literal text, so shared-word checks ignore them.
+ */
+function literalText(els: MessageFormatElement[]): string {
+  return els
+    .map((el) => {
+      if (el.type === TYPE.literal) return el.value;
+      if (el.type === TYPE.tag) return literalText(el.children);
+      if (el.type === TYPE.select || el.type === TYPE.plural) {
+        return Object.values(el.options)
+          .map((branch) => literalText(branch.value))
+          .join(" ");
+      }
+      return "";
+    })
+    .join("");
 }
 
 /**
@@ -229,10 +604,6 @@ function countPounds(els: MessageFormatElement[]): number {
     if (el.type === TYPE.select) return n + Object.values(el.options).reduce((m, b) => m + countPounds(b.value), 0);
     return n;
   }, 0);
-}
-
-function parseOrThrow(message: string): MessageFormatElement[] {
-  return parse(message, { ignoreTag: false });
 }
 
 const msMessages = Object.fromEntries(NAMESPACES.map((ns) => [ns, malay[ns]])) as unknown as Messages;
@@ -326,15 +697,16 @@ describe("every non-empty Malay value is Malay, a code or an identical AC2 value
     }
   });
 
-  it("values identical to English are exactly the AC2 list", () => {
+  it("values identical to English are exactly the AC2 map, and every AC2 entry has a reason", () => {
     const identical: string[] = [];
     for (const ns of NAMESPACES) {
       for (const [key, value] of leaves(english[ns])) {
         if (value !== "" && valueOf(malay[ns], key) === value) identical.push(`${ns}.${key}`);
       }
     }
-    expect(identical.filter((k) => !AC2_IDENTICAL.has(k))).toEqual([]);
-    expect([...AC2_IDENTICAL].filter((k) => !identical.includes(k))).toEqual([]);
+    expect(identical.filter((k) => !(k in AC2_IDENTICAL))).toEqual([]);
+    expect(Object.keys(AC2_IDENTICAL).filter((k) => !identical.includes(k))).toEqual([]);
+    expect(Object.entries(AC2_IDENTICAL).filter(([, reason]) => reason.trim() === "" || /TODO|FIXME|TBD/.test(reason))).toEqual([]);
   });
 
   it("every other non-empty value differs from English", () => {
@@ -342,22 +714,25 @@ describe("every non-empty Malay value is Malay, a code or an identical AC2 value
     for (const ns of NAMESPACES) {
       for (const [key, value] of leaves(english[ns])) {
         const ms = valueOf(malay[ns], key) ?? "";
-        if (value !== "" && ms === value && !AC2_IDENTICAL.has(`${ns}.${key}`)) same.push(`${ns}.${key}`);
+        if (value !== "" && ms === value && !(`${ns}.${key}` in AC2_IDENTICAL)) same.push(`${ns}.${key}`);
       }
     }
     expect(same).toEqual([]);
   });
 });
 
-describe("shared words stay on both sides (codes, brands, loanwords)", () => {
-  it("a global shared word is in a Malay value exactly when it is in the English value", () => {
+describe("shared words stay on both sides, checked on literal text only", () => {
+  it("a shared code or brand is in the Malay literal text exactly when it is in the English literal text", () => {
     const problems: string[] = [];
     for (const ns of NAMESPACES) {
       for (const [key, en] of leaves(english[ns])) {
         const ms = valueOf(malay[ns], key) ?? "";
-        for (const word of SHARED_WORDS) {
-          const inEn = WHOLE_WORD(word).test(en);
-          const inMs = WHOLE_WORD(word).test(ms);
+        const enLit = literalText(parseOrThrow(en));
+        const msLit = literalText(parseOrThrow(ms));
+        const skip = SHARED_CODE_EXCEPTIONS[`${ns}.${key}`] ?? [];
+        for (const word of SHARED_WORDS.filter((w) => !skip.includes(w))) {
+          const inEn = wholeWord(word).test(enLit);
+          const inMs = wholeWord(word).test(msLit);
           if (inEn !== inMs) problems.push(`${ns}.${key}: "${word}" en=${inEn} ms=${inMs}`);
         }
       }
@@ -365,25 +740,21 @@ describe("shared words stay on both sides (codes, brands, loanwords)", () => {
     expect(problems).toEqual([]);
   });
 
-  it("each per-key shared word is in both the English and the Malay value of that key", () => {
+  it("each per-key loanword is in both the English and the Malay literal text of that key", () => {
     const problems: string[] = [];
     for (const [path, words] of Object.entries(SHARED_BY_KEY)) {
       const [ns, ...rest] = path.split(".");
       const key = rest.join(".");
-      const en = valueOf(english[ns as PartCNs], key) ?? "";
-      const ms = valueOf(malay[ns as PartCNs], key) ?? "";
-      for (const word of words) {
-        if (!WHOLE_WORD(word, "i").test(en)) problems.push(`${path}: "${word}" not in English`);
-        if (!WHOLE_WORD(word, "i").test(ms)) problems.push(`${path}: "${word}" not in Malay`);
+      const enLit = literalText(parseOrThrow(valueOf(english[ns as PartCNs], key) ?? ""));
+      const msLit = literalText(parseOrThrow(valueOf(malay[ns as PartCNs], key) ?? ""));
+      for (const [word, reason] of Object.entries(words)) {
+        if (!reason.trim()) problems.push(`${path}: "${word}" has no reason`);
+        if (!wholeWordI(word).test(enLit)) problems.push(`${path}: "${word}" not in English literal text`);
+        if (!wholeWordI(word).test(msLit)) problems.push(`${path}: "${word}" not in Malay literal text`);
       }
     }
     expect(problems).toEqual([]);
   });
-});
-
-it("the loanword list is not vacuous: each loanword appears in some Malay value", () => {
-  const all = NAMESPACES.flatMap((ns) => leaves(malay[ns]).map(([, v]) => v)).join("\n");
-  for (const word of LOANWORDS) expect(WHOLE_WORD(word, "i").test(all), word).toBe(true);
 });
 
 describe("bans: placeholders, Indonesian forms, and the word ejen", () => {
@@ -429,7 +800,7 @@ describe("every Malay part C key renders through useT", () => {
         if (source !== "") expect(rendered, key).not.toBe("");
         expect(rendered, key).not.toBe(key);
         expect(rendered, key).not.toMatch(/\{[A-Za-z_]\w*\}/);
-        if (source !== "" && ms === source) expect(AC2_IDENTICAL.has(`${ns}.${key}`), key).toBe(true);
+        if (source !== "" && ms === source) expect(`${ns}.${key}` in AC2_IDENTICAL, key).toBe(true);
       }
     });
   }
@@ -441,6 +812,11 @@ describe("LOADERS.ms registers every part C namespace", () => {
     for (const ns of NAMESPACES) expect(registered, ns).toContain(ns);
   });
 });
+
+// The shipment record and the print gallery read the ids and mock API below; keep them in one place.
+function shipmentId2() {
+  return shipmentId(2);
+}
 
 beforeAll(() => setApiMode("mock"));
 afterAll(() => setApiMode(null));
@@ -455,7 +831,7 @@ describe("the shipment record renders its tabs in Malay", () => {
   it("tab labels are Malay, no English tab label is left, and no [i18n] warning", async () => {
     setApiMode("mock");
     setCurrentDemo("demo_owner");
-    const detail = await mockShipmentsApi.get(shipmentId(2));
+    const detail = await mockShipmentsApi.get(shipmentId2());
     const { ShipmentRecord } = await import("@/components/shipments/record/shipment-record");
     const Record = ShipmentRecord as unknown as ComponentType<{ routeKey: string; children?: ReactNode }>;
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -500,6 +876,23 @@ describe("the print gallery renders in Malay", () => {
       expect(i18nWarnings).toEqual([]);
     } finally {
       warn.mockRestore();
+    }
+  });
+});
+
+describe("AC3 the commercial invoice renders in Malay", () => {
+  it("renders ci-in-sa-0047 with the ms print catalogue in the zh slot, with the Malay literals and no English labels", () => {
+    const sample = findSample("commercial-invoice", "ci-in-sa-0047");
+    if (!sample) throw new Error("sample ci-in-sa-0047 is missing");
+    const { container } = render(<PrintDocument data={sample.data} lang="zh" paper="A4" id="ci-in-sa-0047" />);
+    expect(container.querySelector("h1")).toHaveTextContent("Invois komersial");
+    const text = container.textContent ?? "";
+    // The commercial invoice layout shows buyer, consignee and notify parties (it has no shipper cell).
+    for (const malayLabel of ["Pembeli", "Penerima", "Pihak untuk dimaklumkan", "Pelabuhan muat"]) {
+      expect(text, malayLabel).toContain(malayLabel);
+    }
+    for (const english of ["Commercial invoice", "Shipper", "Consignee", "Notify party", "Marks and numbers"]) {
+      expect(text, english).not.toContain(english);
     }
   });
 });

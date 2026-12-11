@@ -50,7 +50,7 @@
       "eta": "Tiba",
       "departed": "Telah berlepas",
       "arrived": "Telah tiba",
-      "carrier": "Pembawa",
+      "carrier": "Pengangkut",
       "vessel": "Kapal · pelayaran",
       "flight": "Penerbangan",
       "containers": "Kontena",
@@ -153,7 +153,7 @@
     "orderStatus": {
       "confirmed": "Disahkan",
       "in_production": "Dalam pengeluaran",
-      "partly_shipped": "Dihantar sebahagian",
+      "partly_shipped": "Dikapalkan sebahagian",
       "shipped": "Dikapalkan",
       "completed": "Selesai"
     },
@@ -399,7 +399,7 @@
     "VGM_SUBMITTED": "Jisim kasar disahkan dihantar",
     "DG_SUBMITTED": "Barang berbahaya diisytiharkan",
     "DOCS_SUBMITTED": "Dokumen kastam difailkan",
-    "GATE_IN": "Masuk pintu di pelabuhan",
+    "GATE_IN": "Masuk terminal di pelabuhan",
     "CUSTOMS_CLEARED": "Kastam eksport dilepaskan",
     "LOADED": "Dimuatkan ke atas kapal",
     "SAILED": "Telah berlepas",
@@ -407,7 +407,7 @@
     "ARRIVED": "Telah tiba",
     "DISCHARGED": "Dinyahmuatkan",
     "IMPORT_CLEARED": "Kastam import dilepaskan",
-    "DELIVERED": "Dihantar",
+    "DELIVERED": "Diserahkan",
     "DOCS_TO_BANK": "Dokumen kepada bank",
     "PAYMENT_RECEIVED": "Bayaran diterima"
   },

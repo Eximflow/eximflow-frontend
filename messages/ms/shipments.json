@@ -12,20 +12,20 @@
       "shipment": "Penghantaran"
     },
     "short": {
-      "ops": "Ops",
+      "ops": "Op.",
       "documents": "Dok.",
       "money": "Wang",
-      "regulatory": "Per."
+      "regulatory": "Kawal."
     },
     "state": {
       "ops": {
         "planning": "Perancangan",
         "booked": "Ditempah",
         "cargo_ready": "Kargo sedia",
-        "gated_in": "Masuk pintu",
+        "gated_in": "Masuk terminal",
         "sailed": "Berlepas",
         "arrived": "Tiba",
-        "delivered": "Dihantar"
+        "delivered": "Diserahkan"
       },
       "documents": {
         "not_started": "Belum dimulakan",
@@ -91,7 +91,7 @@
     "VGM_SUBMITTED": "VGM dihantar",
     "DG_SUBMITTED": "Pengisytiharan DG dihantar",
     "DOCS_SUBMITTED": "Dokumen dihantar",
-    "GATE_IN": "Masuk pintu di pelabuhan",
+    "GATE_IN": "Masuk terminal di pelabuhan",
     "CUSTOMS_CLEARED": "Dilepaskan oleh kastam",
     "LOADED": "Dimuatkan ke kapal",
     "SAILED": "Berlepas",
@@ -99,7 +99,7 @@
     "ARRIVED": "Tiba",
     "DISCHARGED": "Dinyahmuatkan",
     "IMPORT_CLEARED": "Dilepaskan untuk import",
-    "DELIVERED": "Dihantar",
+    "DELIVERED": "Diserahkan",
     "DOCS_TO_BANK": "Dokumen dihantar ke bank",
     "PAYMENT_RECEIVED": "Bayaran diterima"
   },
@@ -107,7 +107,7 @@
     "si": "Tarikh tutup arahan penghantaran",
     "vgm": "Tarikh tutup VGM",
     "dg": "Tarikh tutup DG",
-    "cy": "Tarikh tutup masuk pintu",
+    "cy": "Tarikh tutup masuk terminal",
     "doc": "Tarikh tutup dokumen"
   },
   "docStatus": {
@@ -146,10 +146,10 @@
       "cutoff": "Tarikh tutup",
       "sailing": "Pelayaran",
       "arrival": "Ketibaan",
-      "document_due": "Dokumen perlu",
+      "document_due": "Tarikh akhir dokumen",
       "invoice_due": "Invois perlu dibayar",
-      "realisation_due": "Realisasi perlu",
-      "task_due": "Tugasan perlu"
+      "realisation_due": "Tarikh akhir realisasi",
+      "task_due": "Tarikh akhir tugasan"
     },
     "overdue": "Lewat",
     "none": "Tiada tarikh akan datang.",
@@ -179,7 +179,7 @@
   "paymentDays": "{method}, {days} hari",
   "freightTerms": {
     "prepaid": "Dibayar awal",
-    "collect": "Dikutip"
+    "collect": "Dibayar di destinasi"
   },
   "insurance": {
     "seller": "Penjual menginsuranskan",
@@ -215,7 +215,7 @@
       "rolledTimes": "Dialihkan {count}×",
       "booking": "Tempahan",
       "notBooked": "Belum ditempah",
-      "unassigned": "Tidak diberikan"
+      "unassigned": "Belum ditugaskan"
     },
     "actions": {
       "changeStatus": "Tukar status",
@@ -348,7 +348,7 @@
     "textHint": "Guna apabila L/C atau pembeli menulisnya dengan cara berbeza.",
     "forwarder": "Pengurus penghantaran",
     "broker": "Ejen kastam",
-    "carrier": "Pembawa",
+    "carrier": "Pengangkut",
     "carrierFromBooking": "Daripada tempahan",
     "customer": "Pembeli",
     "supplier": "Pembekal",
@@ -426,9 +426,9 @@
     },
     "empty": {
       "title": "Belum ada kargo",
-      "body": "Tambah apa yang dihantar: dokumen, senarai pembungkusan dan nilai datang daripada baris ini."
+      "body": "Tambah apa yang dikapalkan: dokumen, senarai pembungkusan dan nilai datang daripada baris ini."
     },
-    "packed": "Dibungkus dalam kontena",
+    "packed": "Dimuatkan dalam kontena",
     "openContainers": "Buka Kontena",
     "issue": {
       "description_required": "Terangkan barangan.",
@@ -494,7 +494,7 @@
     "issue": {
       "nothing": "Pilih sekurang-kurangnya satu untuk meneruskan.",
       "everything": "Tinggalkan sesuatu pada penghantaran ini, atau duplikasikannya sebaliknya.",
-      "line_has_contents": "Satu baris yang dipilih dibungkus dalam kontena. Keluarkannya dari kontena dahulu.",
+      "line_has_contents": "Satu baris yang dipilih dimuatkan dalam kontena. Keluarkannya dari kontena dahulu.",
       "quantity_positive": "Kuantiti mesti lebih daripada sifar.",
       "reason_required": "Berikan sebab.",
       "same": "Penghantaran tidak boleh digabungkan ke dalam dirinya sendiri.",
@@ -527,11 +527,11 @@
       "planned": "Dirancang",
       "dispatched": "Dihantar keluar",
       "in_transit": "Dalam perjalanan",
-      "delivered": "Dihantar",
+      "delivered": "Diserahkan",
       "cancelled": "Dibatalkan"
     },
-    "transporter": "Pengangkut",
-    "transporterName": "Nama pengangkut",
+    "transporter": "Syarikat pengangkutan darat",
+    "transporterName": "Syarikat pengangkutan darat",
     "transporterHint": "Atau taip nama jika mereka tiada dalam rakan niaga anda.",
     "vehicle": "Nombor kenderaan",
     "driver": "Pemandu",
@@ -698,11 +698,11 @@
       "supplier": "Daripada pembekal",
       "buyer": "Daripada pembeli",
       "forwarder": "Daripada pengurus penghantaran",
-      "carrier": "Daripada pembawa",
+      "carrier": "Daripada pengangkut",
       "broker": "Daripada ejen kastam",
       "authority": "Daripada pihak berkuasa",
       "inspection_agency": "Daripada agensi pemeriksaan",
-      "insurer": "Daripada insurer",
+      "insurer": "Daripada syarikat insurans",
       "bank": "Daripada bank"
     },
     "stage": {
@@ -779,7 +779,7 @@
     "noMilestones": "Belum ada mercu tanda.",
     "notYet": "Belum lagi",
     "revisions": "{count, plural, one {Berubah sekali} other {Berubah # kali}}",
-    "was": "ialah {time}",
+    "was": "sebelum ini {time}",
     "state": {
       "done": "selesai",
       "late": "lewat",
@@ -790,16 +790,16 @@
     "source": {
       "manual": "Secara manual",
       "email": "Daripada e-mel",
-      "carrier_api": "Pembawa",
+      "carrier_api": "Pengangkut",
       "ai": "AI",
       "system": "Sistem"
     },
-    "events": "Peristiwa pembawa",
-    "noEvents": "Belum ada peristiwa daripada pembawa.",
+    "events": "Peristiwa pengangkut",
+    "noEvents": "Belum ada peristiwa daripada pengangkut.",
     "position": "{vessel} di {lat}, {lon} · {when}",
     "freeKind": {
-      "demurrage": "Demurraj",
-      "combined": "Demurraj dan detensi"
+      "demurrage": "Demuraj",
+      "combined": "Demuraj dan detensi"
     },
     "kind": {
       "rolled_container": "Kontena dialihkan",
@@ -821,7 +821,7 @@
       "task": "Tugasan",
       "recipient": {
         "customer": "Pembeli",
-        "booked_carrier": "Pembawa",
+        "booked_carrier": "Pengangkut",
         "quote_provider": "Pengurus penghantaran"
       },
       "choose": "Pilih pilihan ini",
@@ -858,7 +858,7 @@
     "title": "Masa percuma",
     "kind": {
       "origin_detention": "Detensi di asal",
-      "demurrage": "Demurraj di destinasi",
+      "demurrage": "Demuraj di destinasi",
       "combined": "Masa percuma di destinasi"
     },
     "daysLeft": "{count, plural, =0 {Tamat hari ini} one {# hari lagi} other {# hari lagi}}",
@@ -896,8 +896,8 @@
     "enterDescription": "{lane}, {count} × {equipment}. Amaun setiap kontena melainkan anda nyatakan sebaliknya.",
     "forwarder": "Pengurus penghantaran",
     "forwarderNeeded": "Pilih pengurus penghantaran.",
-    "carrier": "Pembawa",
-    "carrierUnknown": "Pembawa tidak dinyatakan",
+    "carrier": "Pengangkut",
+    "carrierUnknown": "Pengangkut tidak dinyatakan",
     "transit": "Transit",
     "daysUnit": "hari",
     "validUntil": "Sah sehingga",
@@ -958,7 +958,7 @@
     "bookingSent": "Permintaan tempahan menunggu dalam Kelulusan",
     "bookingWaiting": "Permintaan tempahan menunggu",
     "recommended": "Dicadangkan:",
-    "perDiem": "Anggaran elaun harian",
+    "perDiem": "Andaian kadar harian (per diem)",
     "perDiemHint": "Menilai hari percuma di destinasi dalam perbandingan.",
     "empty": "Belum ada sebut harga",
     "emptyBody": "Minta sebut harga daripada pengurus penghantaran, atau masukkan satu yang anda terima.",
@@ -1078,7 +1078,7 @@
     "playbook": "Guna buku panduan",
     "newTitle": "Tugasan baharu",
     "newPlaceholder": "Tambah tugasan untuk penghantaran ini",
-    "due": "Perlu",
+    "due": "Tarikh akhir",
     "assignee": "Penerima tugasan",
     "add": "Tambah tugasan",
     "added": "Tugasan ditambah",
@@ -1086,7 +1086,7 @@
     "changed": "Seseorang menukar tugasan ini. Ia telah dimuat semula.",
     "complete": "Tandakan {title} selesai",
     "reopen": "Buka semula {title}",
-    "unassigned": "Tidak diberikan",
+    "unassigned": "Belum ditugaskan",
     "checklist": "{done}/{total} disemak",
     "fromAi": "Daripada AI",
     "priority": {
@@ -1113,7 +1113,7 @@
     "description": "E-mel dan WhatsApp tentang penghantaran ini, yang terbaharu dahulu.",
     "compose": "Tulis mesej",
     "empty": "Belum ada mesej",
-    "emptyBody": "Mesej kepada dan daripada pembeli, pengurus penghantaran dan pembawa tentang penghantaran ini akan muncul di sini.",
+    "emptyBody": "Mesej kepada dan daripada pembeli, pengurus penghantaran dan pengangkut tentang penghantaran ini akan muncul di sini.",
     "sent": "Dihantar",
     "received": "Diterima",
     "email": "E-mel",
@@ -1234,7 +1234,7 @@
         "cutoff": "Tarikh tutup",
         "sailing": "Berlepas",
         "arrival": "Tiba",
-        "task_due": "Tugasan perlu"
+        "task_due": "Tarikh akhir tugasan"
       }
     },
     "map": {
@@ -1260,7 +1260,7 @@
     "fromOrder": "Daripada pesanan jualan",
     "blank": "Kosong",
     "order": "Pesanan jualan",
-    "orderHint": "Pesanan yang disahkan atau dihantar sebahagian.",
+    "orderHint": "Pesanan yang disahkan atau dikapalkan sebahagian.",
     "copyLines": "Salin baris pesanan",
     "copyLinesHint": "Kuantiti yang masih perlu dihantar menjadi baris kargo.",
     "direction": "Arah",
@@ -1279,7 +1279,7 @@
       "not_splittable_closed": "{ref} telah ditutup atau dibatalkan, jadi ia tidak boleh dipecah atau digabung.",
       "not_splittable_sailed": "{ref} telah melepasi kargo sedia, jadi ia tidak boleh dipecah atau digabung lagi.",
       "not_splittable_final_document": "{ref} mempunyai dokumen muktamad, jadi ia tidak boleh dipecah atau digabung lagi.",
-      "line_packed": "Baris {line} dibungkus dalam {containers}. Nyahbungkus dahulu.",
+      "line_packed": "Baris {line} dimuatkan dalam {containers}. Keluarkan dari kontena dahulu.",
       "line_packed_listed": "Baris {line} berada pada senarai pembungkusan. Nyahbungkus dahulu.",
       "line_reserved": "Baris {line} masih mempunyai {kinds}. Lepaskan itu dahulu.",
       "line_reserved_on": "Baris {line} bagi {ref} masih mempunyai {kinds}. Lepaskan itu dahulu.",
@@ -1309,11 +1309,11 @@
       "container": "kontena",
       "document": "dokumen",
       "task": "tugasan terbuka",
-      "licence_drawdown": "pengeluaran lesen eksport"
+      "licence_drawdown": "penggunaan lesen eksport"
     },
     "kind": {
-      "lot_allocation": "stok ditempah daripada lot",
-      "licence_drawdown": "pengeluaran lesen eksport"
+      "lot_allocation": "dikhaskan",
+      "licence_drawdown": "penggunaan lesen eksport"
     }
   }
 }

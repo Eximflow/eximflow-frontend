@@ -64,7 +64,7 @@
     "bill-of-exchange": "Bil pertukaran",
     "bank-covering-letter": "Surat iringan bank",
     "beneficiary-certificate": "Sijil benefisiari",
-    "shipment-advice": "Nasihat penghantaran",
+    "shipment-advice": "Notis penghantaran",
     "certificate-of-origin": "Data sijil asal",
     "non-hazardous-declaration": "Pengisytiharan bukan berbahaya",
     "cha-authority": "Surat kuasa kepada ejen kastam",
@@ -93,14 +93,14 @@
       "shipper": "Pengirim",
       "preparedFor": "Disediakan untuk",
       "deliverTo": "Hantar kepada",
-      "deliveryDate": "Tarikh penghantaran",
+      "deliveryDate": "Tarikh serahan",
       "vendor": "Penjual (pengeksport)",
       "purchaser": "Pembeli",
       "terms": "Syarat",
       "incoterm": "Incoterm",
       "payment": "Syarat bayaran",
       "validUntil": "Sah sehingga",
-      "leadTime": "Masa hadapan",
+      "leadTime": "Masa pendahuluan",
       "mode": "Mod pengangkutan",
       "pol": "Pelabuhan muat",
       "pod": "Pelabuhan nyahmuat",
@@ -110,7 +110,7 @@
       "eta": "ETA",
       "bl": "Bil muatan",
       "booking": "No. tempahan",
-      "carrier": "Pembawa",
+      "carrier": "Pengangkut",
       "countryOfOrigin": "Negara asal",
       "countryOfDestination": "Negara destinasi",
       "currency": "Mata wang",
@@ -171,7 +171,7 @@
       "discount": "Diskaun",
       "handling": "Pengendalian",
       "tax": "Cukai",
-      "advance": "Advance boleh dibayar"
+      "advance": "Pendahuluan perlu dibayar"
     },
     "total": {
       "subtotal": "Subjumlah",
@@ -219,8 +219,8 @@
       "originalsCopies": "{originals} asal, {copies} salinan",
       "freight": "Tambang",
       "freightPrepaid": "Dibayar awal",
-      "freightCollect": "Dikutip",
-      "payableAt": "Boleh dibayar di",
+      "freightCollect": "Dibayar di destinasi",
+      "payableAt": "Dibayar di",
       "goods": "Bilangan dan jenis pakej; perihal barangan",
       "special": "Arahan khas",
       "note": "Sila cetak blok tepat seperti yang ditunjukkan. Hantar draf bil muatan untuk kelulusan sebelum mengeluarkan dokumen asal."
@@ -230,7 +230,7 @@
       "method": "Kaedah penimbangan",
       "method1": "Kaedah 1",
       "method2": "Kaedah 2",
-      "method1Detail": "Kontena yang telah dibungkus ditimbang menggunakan peralatan yang ditentukur.",
+      "method1Detail": "Kontena yang telah dimuatkan ditimbang menggunakan peralatan yang ditentukur.",
       "method2Detail": "Semua pakej dan kargo ditimbang dan ditambah kepada berat tara kontena.",
       "cargo": "Kargo kg",
       "tare": "Tara kg",
@@ -244,33 +244,33 @@
       "signatory": "Pegawai yang diberi kuasa bagi pihak pengirim"
     },
     "advice": {
-      "subject": "Nasihat penghantaran bagi invois {invoice}",
+      "subject": "Notis penghantaran bagi invois {invoice}",
       "subjectInsurer": "Pengisytiharan penghantaran di bawah polisi terbuka {policy}, invois {invoice}",
-      "body": "Dengan segala hormatnya dimaklumkan bahawa barangan di bawah invois kami {invoice} telah dihantar seperti yang diperincikan di bawah. Dokumen penghantaran akan menyusul melalui saluran yang dipersetujui.",
+      "body": "Dengan segala hormatnya dimaklumkan bahawa barangan di bawah invois kami {invoice} telah dikapalkan seperti yang diperincikan di bawah. Dokumen penghantaran akan menyusul melalui saluran yang dipersetujui.",
       "bodyInsurer": "Kami mengisytiharkan penghantaran berikut di bawah polisi terbuka {policy} untuk perlindungan dari tarikh pemuatan. Invois {invoice} dilampirkan.",
       "goods": "Barangan",
       "invoiceValue": "Nilai invois",
       "closing": "Sila uruskan pelepasan kastam dan maklumkan kepada kami tentang sebarang percanggahan semasa ketibaan. Terima kasih atas urusan anda."
     },
     "tenor": {
-      "sight": "Semasa dilihat",
-      "days-after-sight": "{days} hari selepas dilihat",
-      "days-after-bl": "{days} hari selepas tarikh bil muatan",
-      "days-after-invoice": "{days} hari selepas tarikh invois"
+      "sight": "Atas unjuk",
+      "days-after-sight": "Pada {days} hari selepas unjuk",
+      "days-after-bl": "Pada {days} hari selepas tarikh bil muatan",
+      "days-after-invoice": "Pada {days} hari selepas tarikh invois"
     },
     "boe": {
-      "first": "Pertama bil pertukaran (yang kedua tidak dibayar)",
-      "second": "Kedua bil pertukaran (yang pertama tidak dibayar)",
+      "first": "Bil pertukaran pertama (yang kedua belum dibayar)",
+      "second": "Bil pertukaran kedua (yang pertama belum dibayar)",
       "firstOf": "Bil Pertukaran Pertama",
       "secondOf": "Bil Pertukaran Kedua",
       "exchangeFor": "Pertukaran untuk",
-      "body": "{tenor} bagi {copy} ini, bayarlah kepada perintah {payee} jumlah {amount}, sebagai",
+      "body": "{tenor} bagi {copy} ini, bayarlah kepada perintah {payee} amaun sebanyak {amount}, iaitu",
       "value": "Nilai yang diterima.",
       "drawnUnder": "Ditarik di bawah surat kredit {lc} bertarikh {date} yang diterbitkan oleh {bank}.",
       "invoice": "Terhadap invois {invoice}.",
       "drawee": "Kepada (pihak ditarik)",
       "tenor": "Tempoh",
-      "drawer": "Bagi dan bagi pihak {company} (penarik)",
+      "drawer": "Untuk dan bagi pihak {company} (penarik)",
       "footnote": "Tarik dua dalam satu set; bayar hanya satu."
     },
     "collection": {
@@ -280,7 +280,7 @@
     },
     "cover": {
       "subject": "{route}: invois {invoice} bagi {amount}",
-      "bodyLc": "Bersama ini kami lampirkan dokumen di bawah yang ditarik di bawah surat kredit {lc} dan memohon pihak tuan merundingkannya serta mengkreditkan hasilnya seperti yang diarahkan.",
+      "bodyLc": "Bersama ini kami lampirkan dokumen berikut yang ditarik di bawah surat kredit {lc} dan memohon pihak tuan merundingkannya serta mengkreditkan hasilnya seperti yang diarahkan.",
       "bodyCollection": "Bersama ini kami lampirkan dokumen di bawah untuk kutipan atas asas {route} dan memohon pihak tuan menghantarnya kepada bank pemungut dengan arahan yang berikut.",
       "collectingBank": "Bank pemungut",
       "creditAccount": "Kredit ke akaun",
@@ -290,7 +290,7 @@
       "totalDocs": "{count, plural, one {# dokumen} other {# dokumen}}",
       "instructions": "Arahan",
       "rules": "Peraturan",
-      "ucp": "Tertakluk kepada Peraturan dan Amalan Seragam Kastam bagi Kredit Dokumentar, Penerbitan ICC No. 600.",
+      "ucp": "Tertakluk kepada Adat dan Amalan Seragam bagi Kredit Dokumentari, Penerbitan ICC No. 600.",
       "urc": "Tertakluk kepada Peraturan Seragam bagi Kutipan, Penerbitan ICC No. 522."
     },
     "docs": {
@@ -307,7 +307,7 @@
       "negotiate": "Rundingkan dokumen di bawah surat kredit dan tuntut pembayaran balik selaras dengan terma-termanya.",
       "discrepancies": "Jika tuan mendapati percanggahan, hubungi kami sebelum menghantar dokumen; jangan merundingkan di bawah rizab tanpa persetujuan kami.",
       "release-dp": "Serahkan dokumen kepada pihak ditarik terhadap bayaran sahaja.",
-      "protest-no": "Jangan membuat bantahan sekiranya gagal bayar; maklumkan kepada kami melalui SWIFT dengan sebabnya.",
+      "protest-no": "Jangan buat protes sekiranya gagal bayar; maklumkan kepada kami melalui SWIFT dengan sebabnya.",
       "advise-swift": "Maklumkan bayaran atau kegagalan bayaran melalui SWIFT.",
       "storage": "Jangan menyimpan di gudang atau menginsuranskan barangan semasa ketibaan tanpa arahan kami.",
       "charges-drawee": "Caj di luar negara kami adalah atas akaun pihak ditarik.",
@@ -323,7 +323,7 @@
       "docs-sent": "Satu set dokumen penghantaran tidak boleh dirunding telah dihantar kepada {applicant} melalui kurier dalam tempoh {days} hari selepas penghantaran.",
       "origin": "Barangan adalah berasal dari {country}.",
       "packing": "Barangan dibungkus dalam pembungkusan baharu yang sesuai untuk eksport dan pengangkutan laut.",
-      "advice-insurer": "Nasihat penghantaran telah dihantar kepada insurer pemohon dalam tempoh {days} hari selepas penghantaran.",
+      "advice-insurer": "Notis penghantaran telah dihantar kepada syarikat insurans pemohon dalam tempoh {days} hari selepas penghantaran.",
       "vessel-age": "Kapal pengangkut tidak melebihi {years} tahun usianya.",
       "labels": "Setiap pakej dilabel dengan nombor pesanan, berat bersih dan berat kasar."
     },
@@ -363,7 +363,7 @@
       "subtitle": "{scheme} · untuk permohonan kepada {body}",
       "exporter": "Pengeksport",
       "scheme": "Skim",
-      "issuingBody": "Badan penerbit",
+      "issuingBody": "Badan pengeluar",
       "criterion": "Kriteria asal",
       "invoice": "Invois",
       "declaration": "Pihak yang bertandatangan di bawah mengisytiharkan bahawa barangan yang diperihalkan di atas berasal dari {origin} dan mematuhi keperluan asal untuk eksport ke {destination}.",
@@ -392,10 +392,10 @@
     "scope": {
       "file": "Memfailkan pengisytiharan eksport dan dokumen sokongan bagi pihak kami.",
       "examine": "Hadir pada pemeriksaan barangan dan menandatangani laporan pemeriksaan.",
-      "duty": "Membayar duti, cess dan caj, yang akan diganti oleh kami terhadap resit.",
-      "drawback": "Memfailkan tuntutan lebihan duti dan insentif eksport.",
-      "liaise": "Berhubung dengan pembawa, terminal dan pihak berkuasa pelabuhan.",
-      "collect": "Mengutip salinan pengisytiharan eksport dan perintah let-export."
+      "duty": "Membayar duti, ses dan caj, yang akan diganti oleh kami terhadap resit.",
+      "drawback": "Memfailkan tuntutan bayaran balik duti dan insentif eksport.",
+      "liaise": "Berhubung dengan pengangkut, terminal dan pihak berkuasa pelabuhan.",
+      "collect": "Mengutip salinan pengisytiharan eksport dan perintah kebenaran eksport (LEO)."
     },
     "dg": {
       "subtitle": "Borang barangan berbahaya pelbagai mod (Kod IMDG 5.4)",
@@ -417,15 +417,15 @@
     },
     "ins": {
       "subtitle": "Pengisytiharan di bawah polisi terbuka {policy}",
-      "insurer": "Insurer",
+      "insurer": "Syarikat insurans",
       "policy": "Polisi terbuka",
       "declaration": "No. pengisytiharan",
-      "insured": "Diinsuranskan",
+      "insured": "Pihak diinsuranskan",
       "subject": "Perkara yang diinsuranskan",
       "invoiceValue": "Nilai invois",
       "sumInsured": "Jumlah yang diinsuranskan (invois + {uplift}%)",
       "clauses": "Syarat",
-      "claimsPayable": "Tuntutan boleh dibayar di",
+      "claimsPayable": "Tuntutan dibayar di",
       "statement": "Pengisytiharan ini dibuat di bawah polisi terbuka {policy} dan tertakluk kepada terma dan syarat-syaratnya."
     },
     "coa": {
@@ -482,14 +482,14 @@
     "in": {
       "lut": "Bekalan untuk eksport di bawah Surat Akujanji (ARN {arn}, bertarikh {lutDate}) tanpa pembayaran cukai bersepadu (IGST).",
       "igst": "Bekalan untuk eksport dengan pembayaran cukai bersepadu (IGST); tuntutan bayaran balik IGST akan dibuat.",
-      "rodtep": "Kami berhasrat untuk menuntut ganjaran di bawah skim Pengecualian Duti dan Cukai bagi Produk Eksport (RoDTEP)."
+      "rodtep": "Kami berhasrat untuk menuntut ganjaran di bawah skim Remisi Duti dan Cukai bagi Produk Eksport (RoDTEP)."
     },
     "eu": {
       "vat-export": "Bekalan eksport dikecualikan daripada VAT di bawah Perkara 146 Arahan 2006/112/EC.",
-      "origin-rex": "Pengeksport produk yang diliputi dokumen ini (no. pengeksport berdaftar {rex}) mengisytiharkan bahawa, kecuali jika dinyatakan dengan jelas sebaliknya, produk ini berasal dari {origin} secara keutamaan."
+      "origin-rex": "Pengeksport produk yang diliputi dokumen ini (no. pengeksport berdaftar {rex}) mengisytiharkan bahawa, kecuali jika dinyatakan dengan jelas sebaliknya, produk ini mempunyai asal pilihan {origin}."
     },
     "us": {
-      "ear": "Barangan ini dikawal oleh Kerajaan Amerika Syarikat dan diberi kuasa untuk dieksport hanya ke negara destinasi akhir untuk kegunaan penerima muktamad. Ia tidak boleh dijual semula, dipindahkan atau dilupuskan dengan cara lain kepada mana-mana negara atau pihak lain tanpa kebenaran, seperti yang dikehendaki undang-undang Amerika Syarikat."
+      "ear": "Barangan ini dikawal oleh Kerajaan Amerika Syarikat dan diberi kuasa untuk dieksport hanya ke negara destinasi akhir untuk kegunaan penerima akhir. Ia tidak boleh dijual semula, dipindahkan atau dilupuskan dengan cara lain kepada mana-mana negara atau pihak lain tanpa kebenaran, seperti yang dikehendaki undang-undang Amerika Syarikat."
     },
     "ae": {
       "zero-rated": "Eksport barangan berkadar sifar di bawah undang-undang VAT UAE. TRN pembekal {trn}."

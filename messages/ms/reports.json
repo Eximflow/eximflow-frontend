@@ -13,7 +13,7 @@
     "schedules": "{count, plural, =0 {Tidak dijadualkan} one {Dihantar mengikut # jadual} other {Dihantar mengikut # jadual}}",
     "unavailable": {
       "forbidden": "Peranan anda tidak boleh membuka laporan ini",
-      "pack_not_enabled": "Tidak digunakan dalam pakej negara anda"
+      "pack_not_enabled": "Tidak digunakan dalam pek negara anda"
     },
     "hiddenColumns": "{count, plural, one {# lajur disembunyikan untuk peranan anda} other {# lajur disembunyikan untuk peranan anda}}",
     "dashboards": "Papan pemuka",
@@ -61,7 +61,7 @@
     },
     "lc": {
       "title": "Daftar L/C",
-      "description": "Surat kredit dengan baki yang belum ditarik dan tarikh akhir yang penting: tamat tempoh, penghantaran selewat-lewatnya, pembentangan."
+      "description": "Surat kredit dengan baki yang belum ditarik dan tarikh akhir yang penting: tamat tempoh, penghantaran selewat-lewatnya, penyerahan."
     },
     "sales": {
       "title": "Analisis jualan",
@@ -73,7 +73,7 @@
     },
     "freight": {
       "title": "Kos tambang dan logistik",
-      "description": "Kos memindahkan barangan mengikut laluan, pembawa dan pengurus penghantaran: bagi setiap kontena, masa transit dan kadar tepat masa."
+      "description": "Kos memindahkan barangan mengikut laluan, pengangkut dan pengurus penghantaran: bagi setiap kontena, masa transit dan kadar tepat masa."
     },
     "licences": {
       "title": "Kewajipan lesen",
@@ -86,9 +86,9 @@
       "buyer": "Pembeli",
       "product": "Produk",
       "ordered": "Dipesan",
-      "shipped": "Dihantar",
+      "shipped": "Dikapalkan",
       "balance": "Baki",
-      "fulfilment": "Dihantar %",
+      "fulfilment": "Dikapalkan %",
       "balance_value": "Nilai baki",
       "balance_value_base": "Nilai baki (asas)",
       "promised": "Tarikh hantar dijanjikan",
@@ -105,12 +105,12 @@
       "pol": "Pelabuhan muat",
       "pod": "Pelabuhan nyahmuat",
       "mode": "Mod",
-      "carrier": "Pembawa",
+      "carrier": "Pengangkut",
       "etd": "ETD",
       "eta": "ETA",
       "atd": "Telah berlepas",
       "containers": "Kontena",
-      "exceptions": "Pengecualian",
+      "exceptions": "Isu",
       "value": "Nilai",
       "value_base": "Nilai (asas)",
       "owner": "Pemilik"
@@ -186,7 +186,7 @@
       "balance_base": "Baki (asas)",
       "latest_shipment": "Penghantaran selewat-lewatnya",
       "expiry": "Tamat tempoh",
-      "presentation_days": "Hari pembentangan",
+      "presentation_days": "Hari penyerahan",
       "status": "Status"
     },
     "sales": {
@@ -213,7 +213,7 @@
     "freight": {
       "shipment": "Penghantaran",
       "lane": "Laluan",
-      "carrier": "Pembawa",
+      "carrier": "Pengangkut",
       "forwarder": "Pengurus penghantaran",
       "teu": "TEU",
       "freight_base": "Tambang",
@@ -250,9 +250,9 @@
       "etd": "ETD",
       "buyer": "Pembeli",
       "country": "Negara destinasi",
-      "carrier": "Pembawa",
+      "carrier": "Pengangkut",
       "mode": "Mod",
-      "has_exceptions": "Dengan pengecualian"
+      "has_exceptions": "Isu"
     },
     "pending-documents": {
       "owner": "Pemilik",
@@ -276,7 +276,7 @@
     "incentives": {
       "scheme": "Skim",
       "status": "Status",
-      "shipped": "Dihantar"
+      "shipped": "Dikapalkan"
     },
     "export-register": {
       "invoice_date": "Tarikh invois",
@@ -307,7 +307,7 @@
     },
     "freight": {
       "etd": "ETD",
-      "carrier": "Pembawa",
+      "carrier": "Pengangkut",
       "forwarder": "Pengurus penghantaran",
       "mode": "Mod"
     },
@@ -342,7 +342,7 @@
     "shipment-register": {
       "phase": "Fasa",
       "buyer": "Pembeli",
-      "carrier": "Pembawa",
+      "carrier": "Pengangkut",
       "country": "Negara destinasi",
       "etd_month": "Bulan ETD"
     },
@@ -364,7 +364,7 @@
     "incentives": {
       "scheme": "Skim",
       "status": "Status",
-      "shipped_month": "Bulan dihantar"
+      "shipped_month": "Bulan dikapalkan"
     },
     "export-register": {
       "invoice_month": "Bulan invois",
@@ -396,7 +396,7 @@
     },
     "freight": {
       "lane": "Laluan",
-      "carrier": "Pembawa",
+      "carrier": "Pengangkut",
       "forwarder": "Pengurus penghantaran",
       "etd_month": "Bulan ETD"
     },
@@ -413,7 +413,7 @@
     "closed": "Ditutup",
     "on_hold": "Ditahan",
     "confirmed": "Disahkan",
-    "part_shipped": "Dihantar sebahagian",
+    "part_shipped": "Dikapalkan sebahagian",
     "missing": "Tiada",
     "draft": "Draf",
     "in_review": "Dalam semakan",
@@ -457,11 +457,11 @@
   },
   "schemes": {
     "rodtep": "RoDTEP",
-    "drawback": "Lebihan duti",
+    "drawback": "Bayaran balik duti",
     "rosctl": "RoSCTL"
   },
   "licenceTypes": {
-    "advance_authorisation": "Kebenaran Pendahuluan",
+    "advance_authorisation": "Advance Authorisation",
     "epcg": "EPCG"
   },
   "buckets": {
@@ -635,7 +635,7 @@
     "title": "Jadualkan laporan",
     "list": "Laporan berjadual",
     "new": "Jadualkan laporan ini",
-    "edit": "Edit jadual",
+    "edit": "Sunting jadual",
     "name": "Nama",
     "report": "Laporan",
     "view": "Paparan disimpan",
@@ -664,7 +664,7 @@
     "pause": "Gantung",
     "resume": "Sambung semula",
     "sendNow": "Hantar sekarang",
-    "archive": "Arkib",
+    "archive": "Arkibkan",
     "restore": "Pulihkan",
     "approve": "Luluskan jadual",
     "reject": "Tolak",
@@ -748,7 +748,7 @@
       "7": "Ahd"
     },
     "defaultView": "Laporan seperti yang dibuka",
-    "editAndAsk": "Edit dan minta semula",
+    "editAndAsk": "Sunting dan minta semula",
     "help": "Laporan dihantar sebagai fail dengan tapisan paparan yang anda pilih.",
     "insideOnly": "Hanya orang dalam ruang kerja anda yang menerimanya.",
     "listMeta": "Laporan dan papan pemuka dihantar melalui e-mel mengikut jadual",
@@ -791,7 +791,7 @@
   "dashboard": {
     "title": "Papan pemuka",
     "new": "Papan pemuka baharu",
-    "edit": "Edit papan pemuka",
+    "edit": "Sunting papan pemuka",
     "done": "Selesai",
     "addWidget": "Tambah widget",
     "removeWidget": "Buang widget",

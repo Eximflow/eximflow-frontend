@@ -121,7 +121,7 @@
     "unanswered": "Mesej mana yang belum kami jawab?",
     "promisesDue": "Janji mana yang perlu ditunaikan minggu ini?",
     "lcExpiring": "Surat kredit mana yang akan tamat tempoh tidak lama lagi?",
-    "lcDiscrepancies": "Pembentangan mana yang mempunyai percanggahan?",
+    "lcDiscrepancies": "Penyerahan mana yang mempunyai percanggahan?",
     "customsPending": "Pengisytiharan mana yang masih terbuka?",
     "approvalsRisky": "Kelulusan mana yang membawa bendera risiko?",
     "topBuyers": "Siapakah pembeli utama kami suku tahun ini?",
@@ -475,11 +475,11 @@
     "serverUrlHint": "Pelayan MCP rakan kongsi, bermula dengan https://",
     "role": {
       "forwarder": "Pengurus penghantaran",
-      "carrier": "Pembawa",
+      "carrier": "Pengangkut",
       "supplier": "Pembekal",
       "customs_broker": "Ejen kastam",
       "freight_forwarder": "Pengurus penghantaran",
-      "shipping_line": "Talian perkapalan",
+      "shipping_line": "Syarikat perkapalan",
       "trucker": "Pemandu lori"
     },
     "memberRole": {
@@ -509,8 +509,8 @@
     "cantDisconnect": "{name} masih mempunyai mesej dalam baris gilir",
     "cantDisconnectBody": "Mesej yang diluluskan sedang menunggu untuk dihantar kepada rakan kongsi ini. Biarkan ia keluar atau batalkannya dahulu.",
     "partnerNoun": "sambungan",
-    "partnersIntro": "Sistem rakan kongsi yang EximFlow baca: pengurus penghantaran, pembawa, pembekal dan ejen kastam. Anda memilih setiap alat yang boleh digunakannya.",
-    "partnersEmpty": "Belum ada sistem rakan kongsi. Sambungkan pengurus penghantaran atau pembawa untuk membaca tempahan dan pelayaran terus daripada mereka.",
+    "partnersIntro": "Sistem rakan kongsi yang EximFlow baca: pengurus penghantaran, pengangkut, pembekal dan ejen kastam. Anda memilih setiap alat yang boleh digunakannya.",
+    "partnersEmpty": "Belum ada sistem rakan kongsi. Sambungkan pengurus penghantaran atau pengangkut untuk membaca tempahan dan pelayaran terus daripada mereka.",
     "endpointStatus": {
       "unverified": "Belum disahkan",
       "verified": "Disahkan",
@@ -644,7 +644,7 @@
     "willTasks": "{count, plural, =0 {Tiada tugasan} one {# tugasan untuk pasukan anda} other {# tugasan untuk pasukan anda}}",
     "recipient": {
       "customer": "Kepada pembeli",
-      "booked_carrier": "Kepada pembawa",
+      "booked_carrier": "Kepada pengangkut",
       "quote_provider": "Kepada pengurus penghantaran yang memberi sebut harga"
     }
   },

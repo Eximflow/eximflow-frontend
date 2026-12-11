@@ -321,9 +321,9 @@
     "count": "{count, plural, one {# menunggu} other {# menunggu}}",
     "groupBy": {
       "desk": "Mengikut meja",
-      "urgency": "Mengikut keutamaan",
+      "urgency": "Kesegeraan",
       "deskShort": "Meja",
-      "urgencyShort": "Keutamaan"
+      "urgencyShort": "Kesegeraan"
     },
     "approve": {
       "send": "Luluskan & hantar",
@@ -353,7 +353,7 @@
       "wrong_language": "Bahasa salah",
       "duplicate": "Sudah dilakukan",
       "not_needed": "Tidak diperlukan",
-      "tone": "Nada atau ungkapan",
+      "tone": "Nada atau teks",
       "other": "Sesuatu yang lain"
     },
     "allowSimilar": "Benarkan yang serupa berjalan sendiri",
@@ -518,7 +518,7 @@
     "calls": "Panggilan model",
     "cost": "Kos",
     "timing": "Masa",
-    "provenance": "Model, versi prompt dan ID larian",
+    "provenance": "Model, versi arahan dan ID larian",
     "outcomes": {
       "waiting": "Menunggu anda",
       "approved": "Diluluskan",
@@ -542,7 +542,7 @@
     "activity": "Aktiviti AI",
     "activityEmpty": "Belum ada aktiviti AI pada rekod ini.",
     "model": "Model",
-    "prompt": "Prompt",
+    "prompt": "Arahan",
     "runId": "ID larian",
     "subtitle": "Setiap larian AI: untuk apa ia, apa hasilnya, masa dan kos",
     "empty": "Belum ada larian AI.",
@@ -620,8 +620,8 @@
       "invalid": "Output tidak sah"
     },
     "latency": "Masa",
-    "noPrompts": "Prompt dan output model mentah tidak pernah dipaparkan.",
-    "task": "Tugas",
+    "noPrompts": "Arahan dan output model mentah tidak pernah dipaparkan.",
+    "task": "Tugasan",
     "links": {
       "title": "Dipautkan",
       "document": "Dokumen {n}",
@@ -631,7 +631,7 @@
   "accuracy": {
     "title": "Ketepatan",
     "shadow": "Mod bayang",
-    "aiWould": "AI akan telah",
+    "aiWould": "Apa yang akan dilakukan AI",
     "personDid": "Apa yang pasukan anda lakukan",
     "interval": "{value} ({lower}–{upper}, {n} item)",
     "early": "Awal: kurang daripada 30 item",
@@ -875,7 +875,7 @@
     "shadow": "Sepakat dengan kakitangan",
     "undone": "Dibatalkan",
     "coverage": "Liputan",
-    "minutes": "Median masa, AI berbanding orang",
+    "minutes": "Masa median, AI berbanding orang",
     "minutesValue": "{ai} min berbanding {person} min",
     "costPerItem": "Kos setiap item",
     "rejectsBy": "Ditolak kerana",

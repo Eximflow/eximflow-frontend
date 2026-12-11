@@ -292,10 +292,10 @@
   },
   "sets": {
     "purpose": {
-      "bank_presentation": "Pembentangan kepada bank",
+      "bank_presentation": "Penyerahan kepada bank",
       "buyer": "Kepada pembeli",
       "customs_broker": "Kepada ejen kastam",
-      "insurer": "Kepada insurer",
+      "insurer": "Kepada syarikat insurans",
       "other": "Lain-lain"
     },
     "status": {
@@ -333,7 +333,7 @@
       "mergeBlocked": "{count, plural, one {# dokumen belum muktamad} other {# dokumen belum muktamad}}",
       "send": "Hantar untuk kelulusan",
       "openApproval": "Buka kelulusan",
-      "locked": "Dihantar untuk kelulusan: set ini tidak boleh berubah. Buat set baharu untuk pembentangan yang berbeza.",
+      "locked": "Dihantar untuk kelulusan: set ini tidak boleh berubah. Buat set baharu untuk penyerahan yang berbeza.",
       "available": "Dokumen penghantaran",
       "availableHint": "Versi semasa pada {ref}",
       "final": "Muktamad",
@@ -342,7 +342,7 @@
       "name": "Nama",
       "purpose": "Untuk",
       "recipient": "Penerima",
-      "recipientPlaceholder": "Bank, pembeli, ejen kastam atau insurer",
+      "recipientPlaceholder": "Bank, pembeli, ejen kastam atau syarikat insurans",
       "bankOrder": "Guna susunan bank",
       "emptySet": "Tanda dokumen di sebelah kiri untuk menambahkannya.",
       "order": "Susunan dalam PDF yang digabung",
@@ -391,7 +391,7 @@
       "set_document_foreign": "Salah satu dokumen ini milik penghantaran yang berbeza. Buangnya dan cuba lagi.",
       "set_item_duplicate": "Satu dokumen ada dalam set dua kali. Simpan sekali sahaja.",
       "set_not_merged": "Gabungkan set menjadi satu PDF sebelum menghantarnya.",
-      "set_has_drafts": "Pembentangan bank memerlukan dokumen muktamad. Muktamadkan: {list}.",
+      "set_has_drafts": "Penyerahan bank memerlukan dokumen muktamad. Muktamadkan: {list}.",
       "set_item_outdated": "Versi yang lebih baharu wujud untuk: {list}. Kemas kini set, kemudian gabung semula.",
       "set_item_not_pdf": "Dokumen ini bukan PDF, jadi ia tidak boleh digabung: {list}.",
       "set_document_cost_bearing": "Dokumen yang menunjukkan kos pembekal tidak boleh dimasukkan ke dalam set.",
@@ -425,19 +425,19 @@
     "status": {
       "prepared": "Disediakan",
       "sent": "Dalam perjalanan",
-      "delivered": "Dihantar",
+      "delivered": "Diserahkan",
       "returned": "Dikembalikan"
     },
     "problems": {
       "required": "Masukkan nombor penjejakan.",
       "format": "Ini bukan nombor penjejakan untuk kurier itu.",
-      "check_digit": "Digit semak salah. Semaknya dengan bil waybill.",
-      "illegal_move": "Penghantaran tidak boleh bertukar kepada status itu dari sini.",
+      "check_digit": "Digit semak salah. Semaknya dengan AWB.",
+      "illegal_move": "Kiriman tidak boleh bertukar kepada status itu dari sini.",
       "sent_at_required": "Bila ia dihantar?",
       "sent_in_future": "Tarikh dihantar tidak boleh pada masa hadapan.",
-      "delivered_before_sent": "Tarikh dihantar tidak boleh sebelum tarikh dihantar.",
-      "delivered_in_future": "Tarikh dihantar tidak boleh pada masa hadapan.",
-      "in_transit": "Dokumen sedang dalam perjalanan. Tandakan sebagai dihantar atau dikembalikan dahulu."
+      "delivered_before_sent": "Tarikh diserahkan tidak boleh sebelum tarikh dihantar.",
+      "delivered_in_future": "Tarikh diserahkan tidak boleh pada masa hadapan.",
+      "in_transit": "Dokumen sedang dalam perjalanan. Tandakan sebagai diserahkan atau dikembalikan dahulu."
     }
   },
   "stream": {
@@ -607,11 +607,11 @@
       "supplier": "Daripada pembekal",
       "buyer": "Daripada pembeli",
       "forwarder": "Daripada pengurus penghantaran",
-      "carrier": "Daripada pembawa",
+      "carrier": "Daripada pengangkut",
       "broker": "Daripada ejen kastam",
       "authority": "Daripada pihak berkuasa",
       "inspection_agency": "Daripada agensi pemeriksaan",
-      "insurer": "Daripada insurer",
+      "insurer": "Daripada syarikat insurans",
       "bank": "Daripada bank"
     },
     "stages": {
@@ -624,9 +624,9 @@
       "payment": "bayaran"
     },
     "neededBy": "Diperlukan oleh {stage}",
-    "due": "Perlu {date}",
+    "due": "Tarikh akhir {date}",
     "overdue": "Lewat sejak {date}",
-    "reason": "{rule} (pakej {pack} v{version})",
+    "reason": "{rule} (pek {pack} v{version})",
     "waivedBecause": "Tidak diperlukan: {reason}",
     "openDocument": "Buka dokumen",
     "owner": "Pemilik",
@@ -655,7 +655,7 @@
     "description": "Dokumen asal untuk {ref}",
     "courier": "Kurier",
     "courierName": "Nama kurier",
-    "awb": "Nombor bil waybill",
+    "awb": "Nombor AWB",
     "awbFixed": "Ditetapkan sekarang kerana dokumen dalam perjalanan.",
     "awbValid": "Digit semak betul.",
     "awbHint": {
@@ -681,36 +681,36 @@
     "copies": "Salinan",
     "totals": "{documents, plural, one {# dokumen} other {# dokumen}} · {originals, plural, one {# asal} other {# asal}} · {copies, plural, one {# salinan} other {# salinan}}",
     "note": "Nota",
-    "create": "Rekod penghantaran",
+    "create": "Rekod kiriman",
     "save": "Simpan perubahan",
     "created": "Penghantaran {awb} direkodkan",
     "saved": "Penghantaran disimpan",
-    "shipmentRequired": "Buka ini daripada dokumen penghantaran.",
+    "shipmentRequired": "Buka ini daripada dokumen kiriman.",
     "archive": "Arkibkan",
     "archived": "Penghantaran diarkibkan",
     "sentOn": "Dihantar {date}",
-    "deliveredOn": "Dihantar {date}",
+    "deliveredOn": "Diserahkan {date}",
     "transitDays": "{count, plural, =0 {Hari yang sama} one {# hari dalam perjalanan} other {# hari dalam perjalanan}}",
     "track": "Jejak",
     "sentDate": "Dihantar pada",
-    "deliveredDate": "Dihantar pada",
+    "deliveredDate": "Diserahkan pada",
     "markSent": "Tandakan dihantar",
-    "markDelivered": "Tandakan dihantar",
+    "markDelivered": "Tandakan diserahkan",
     "markReturned": "Tandakan dikembalikan",
     "moved": {
       "sent": "Ditandakan dalam perjalanan",
-      "delivered": "Ditandakan dihantar",
+      "delivered": "Ditandakan diserahkan",
       "returned": "Ditandakan dikembalikan",
       "prepared": "Ditandakan disediakan"
     },
-    "contentsRequired": "Tambah sekurang-kurangnya satu dokumen atau baris pada penghantaran.",
+    "contentsRequired": "Tambah sekurang-kurangnya satu dokumen atau baris pada kiriman.",
     "errors": {
-      "dispatch_document_foreign": "Salah satu dokumen ini milik penghantaran yang berbeza.",
-      "dispatch_set_foreign": "Set dokumen itu milik penghantaran yang berbeza.",
+      "dispatch_document_foreign": "Salah satu dokumen ini milik kiriman yang berbeza.",
+      "dispatch_set_foreign": "Set dokumen itu milik kiriman yang berbeza.",
       "courier_name_required": "Berikan nama kurier.",
       "dispatch_transition_invalid": "Penghantaran yang {current} tidak boleh menjadi {target}. Ia bergerak ke hadapan satu langkah pada satu masa.",
       "dispatch_archived": "Penghantaran ini diarkibkan.",
-      "dispatch_dates_invalid": "Tarikh itu tidak sepadan: dihantar sebelum dihantar, dan kedua-duanya tidak boleh pada masa hadapan."
+      "dispatch_dates_invalid": "Tarikh itu tidak sepadan: dihantar sebelum diserahkan, dan kedua-duanya tidak boleh pada masa hadapan."
     }
   },
   "strip": {
@@ -727,7 +727,7 @@
     "setMeta": "{count, plural, one {# dokumen} other {# dokumen}} · {recipient}",
     "couriers": "Kurier",
     "couriersEmpty": "Tiada yang dihantar melalui kurier",
-    "newDispatch": "Rekod penghantaran",
+    "newDispatch": "Rekod kiriman",
     "dispatchMeta": "{recipient} · dihantar {date}"
   },
   "viewer": {
@@ -863,7 +863,7 @@
     "requestCorrection": "Minta pembetulan",
     "show": "Tunjuk pada halaman",
     "dismissNote": "Kenapa ketepikannya",
-    "dismissPlaceholder": "Bank menerima ungkapan ini",
+    "dismissPlaceholder": "Bank menerima teks ini",
     "dismissConfirm": "Ketepikan penemuan",
     "correctionNote": "Sila hantar dokumen yang diperbetulkan: {rule}. {fix}",
     "recipientRequired": "Pilih siapa yang mengeluarkan dokumen yang diperbetulkan.",
@@ -1046,7 +1046,7 @@
     "default": "Lalai",
     "standards": "Standard EximFlow",
     "standardsMeta": "Salin satu untuk menyesuaikannya",
-    "usingStandard": "Dokumen ini dicetak dengan templat standard EximFlow. Salinnya untuk menukar ungkapan, kepala surat atau susun atur.",
+    "usingStandard": "Dokumen ini dicetak dengan templat standard EximFlow. Salinnya untuk menukar teks, kepala surat atau susun atur.",
     "customise": "Salin templat standard",
     "copyName": "{type} ({language})",
     "newTitle": "Templat baharu",
@@ -1100,28 +1100,28 @@
     "loading": "Memuatkan…",
     "count": "{count, plural, one {# templat} other {# templat}} dalam {languages, plural, one {# bahasa} other {# bahasa}}",
     "wording": {
-      "title": "Ungkapan pada halaman",
-      "hint": "Akuan, pengaki dan kotak setem yang dicetak oleh susun atur ini.",
+      "title": "Teks pada halaman",
+      "hint": "Akuan, pengaki dan kotak cop yang dicetak oleh susun atur ini.",
       "designerLink": "Tukar susun atur dalam pereka",
       "declaration": "Akuan",
       "footer": "Pengaki",
       "addDeclaration": "Tambah akuan",
       "addFooter": "Tambah pengaki",
-      "stamp": "Ruang untuk setem di atas tandatangan",
-      "stampHint": "Kotak bergaris untuk setem syarikat.",
-      "byHand": "Templat ini ditulis dengan tangan: tukar ungkapannya dalam sumber di bawah, atau susun atur dengan blok.",
+      "stamp": "Ruang untuk cop di atas tandatangan",
+      "stampHint": "Kotak bergaris untuk cop syarikat.",
+      "byHand": "Templat ini ditulis dengan tangan: tukar teksnya dalam sumber di bawah, atau susun atur dengan blok.",
       "edited": "Sumber telah disunting dengan tangan selepas pereka menyimpannya: tukarnya di bawah, atau buka semula susun atur.",
-      "standard": "Templat ini ialah susun atur standard EximFlow: tukar ungkapannya dalam sumber di bawah, atau susun atur dengan blok.",
+      "standard": "Templat ini ialah susun atur standard EximFlow: tukar teksnya dalam sumber di bawah, atau susun atur dengan blok.",
       "empty": "Tulis templat di bawah, atau susun halaman dengan blok."
     },
     "checkedByPreview": "Templat ini menggunakan ciri yang tidak dapat disemak oleh penyunting di sini. Pratonton di bawah menunjukkan hasilnya."
   },
   "variants": {
     "title": "Varian pembeli",
-    "meta": "Bahasa, ungkapan dan susun atur untuk satu pembeli",
+    "meta": "Bahasa, teks dan susun atur untuk satu pembeli",
     "add": "Tambah pembeli",
     "empty": "Belum ada pembeli yang mempunyai tetapan sendiri untuk dokumen ini.",
-    "wordingCount": "{count, plural, one {# perubahan ungkapan} other {# perubahan ungkapan}}",
+    "wordingCount": "{count, plural, one {# perubahan teks} other {# perubahan teks}}",
     "newTitle": "Tetapan untuk pembeli",
     "editTitle": "Tetapan {party}",
     "description": "Ini hanya terpakai untuk dokumen jenis ini bagi pembeli ini.",
@@ -1145,7 +1145,7 @@
       "show_buyer_po": "Nombor pesanan pembeli",
       "amount_in_words": "Amaun dalam perkataan"
     },
-    "wording": "Ungkapan",
+    "wording": "Teks",
     "slots": {
       "declaration": "Akuan",
       "payment_note": "Nota bayaran",
@@ -1174,7 +1174,7 @@
       "language_unavailableNone": "Dokumen belum boleh dicetak dalam {language}.",
       "variant_party_invalid": "Pilih pelanggan atau penerima",
       "variant_exists": "Pembeli ini sudah mempunyai varian untuk dokumen ini",
-      "variant_wording_invalid": "Buang '{{' atau '{%' daripada ungkapan",
+      "variant_wording_invalid": "Buang '{{' atau '{%' daripada teks",
       "variant_template_mismatch": "Pilih templat untuk jenis dokumen yang sama"
     }
   },
@@ -1226,7 +1226,7 @@
     "goodsNote": "Dicetak hanya apabila surat kredit memberi perihal barangan (medan 45A), perkataan demi perkataan seperti yang dijangka bank.",
     "restart": "Mulakan semula daripada susun atur standard",
     "restartTitle": "Mulakan semula daripada susun atur standard?",
-    "restartBody": "Halaman kembali kepada blok dan ungkapan standard EximFlow untuk bahasa ini. Tiada apa disimpan sehingga anda menyimpan; Batal mengembalikan susun atur anda.",
+    "restartBody": "Halaman kembali kepada blok dan teks standard EximFlow untuk bahasa ini. Tiada apa disimpan sehingga anda menyimpan; Batal mengembalikan susun atur anda.",
     "restartConfirm": "Mulakan semula",
     "groups": {
       "header": "Kepala",
@@ -1253,8 +1253,8 @@
       "textHint": "Dicetak seperti yang ditaip. Baris kosong memulakan perenggan baharu.",
       "align": "Penjajaran",
       "columns": "Rakan niaga bersebelahan",
-      "stamp": "Ruang untuk setem",
-      "stampHint": "Kotak bergaris di atas nama penandatangan untuk setem syarikat.",
+      "stamp": "Ruang untuk cop",
+      "stampHint": "Kotak bergaris di atas nama penandatangan untuk cop syarikat.",
       "items": "Apa yang dicetak",
       "columnsList": "Lajur",
       "itemsHint": "Tanda untuk cetak · seret untuk menyusun semula · namakan semula label"
@@ -1286,7 +1286,7 @@
       },
       "goods": {
         "name": "Perihal barangan",
-        "hint": "Ungkapan surat kredit, apabila ada"
+        "hint": "Teks surat kredit, apabila ada"
       },
       "lines": {
         "name": "Item baris",
@@ -1306,7 +1306,7 @@
       },
       "declaration": {
         "name": "Akuan",
-        "hint": "Penyataan dalam kotak mengikut ungkapan anda"
+        "hint": "Penyataan dalam kotak mengikut teks anda"
       },
       "note": {
         "name": "Nota",
@@ -1314,7 +1314,7 @@
       },
       "signature": {
         "name": "Tandatangan",
-        "hint": "Penandatangan, dengan ruang untuk setem"
+        "hint": "Penandatangan, dengan ruang untuk cop"
       },
       "footer": {
         "name": "Pengaki",
@@ -1367,10 +1367,10 @@
     },
     "summary": {
       "title": "Halaman",
-      "hint": "Pilih blok pada halaman untuk menukar apa yang dicetaknya dan cara ungkapannya.",
+      "hint": "Pilih blok pada halaman untuk menukar apa yang dicetaknya dan cara teksnya.",
       "hintReadOnly": "Pilih blok pada halaman untuk melihat apa yang dicetaknya.",
       "type": "Dokumen",
-      "language": "Ungkapan",
+      "language": "Teks",
       "blocks": "Blok",
       "required": "Mesti kekal",
       "noneRequired": "Tiada: setiap blok boleh dibuang",
@@ -1384,7 +1384,7 @@
       "openLayout": "Buka susun atur pereka",
       "standard": "Mulakan daripada susun atur standard",
       "keepSource": "Kekalkan sumber dan kembali",
-      "footnote": "Tiada yang berubah sehingga anda menyimpan. Tetapan templat mengekalkan penyunting sumber untuk ungkapan yang tidak dapat dinyatakan oleh pereka."
+      "footnote": "Tiada yang berubah sehingga anda menyimpan. Tetapan templat mengekalkan penyunting sumber untuk teks yang tidak dapat dinyatakan oleh pereka."
     },
     "saveShort": "Simpan"
   },
@@ -1394,8 +1394,8 @@
     "empty": "Belum ada sijil asal.",
     "emptyHint": "Rekod satu apabila pembeli atau bank meminta bukti asal barangan.",
     "kind": {
-      "non_preferential": "Bukan keutamaan",
-      "preferential": "Keutamaan"
+      "non_preferential": "Bukan asal pilihan",
+      "preferential": "Asal pilihan"
     },
     "status": {
       "draft": "Draf",
@@ -1437,7 +1437,7 @@
       "form": "Borang",
       "formPlaceholder": "Pilih borang",
       "formName": "Nama borang",
-      "formNameHint": "Pakej negara anda tidak menyenaraikan borang untuk laluan ini. Taip borang seperti yang dinamakan oleh badan pengeluar.",
+      "formNameHint": "Pek negara anda tidak menyenaraikan borang untuk laluan ini. Taip borang seperti yang dinamakan oleh badan pengeluar.",
       "toVerify": "Untuk disahkan",
       "agreement": "Perjanjian",
       "agreementHint": "Perjanjian perdagangan yang didakwa pembeli untuk pelepasan duti.",
@@ -1478,22 +1478,22 @@
     "problems": {
       "form": "Pilih atau taip borang.",
       "lines": "Sertakan sekurang-kurangnya satu baris.",
-      "agreement": "Sijil keutamaan memerlukan perjanjiannya.",
+      "agreement": "Sijil asal pilihan memerlukan perjanjiannya.",
       "date": "Masukkan tarikh.",
       "number": "Masukkan nombor sijil.",
       "reason": "Nyatakan sebabnya."
     },
     "errors": {
-      "agreement_required": "Sijil keutamaan memerlukan perjanjiannya.",
-      "criterion_on_non_preferential": "Kriteria hanya terpakai untuk sijil keutamaan. Kosongkannya atau tukar jenisnya.",
+      "agreement_required": "Sijil asal pilihan memerlukan perjanjiannya.",
+      "criterion_on_non_preferential": "Kriteria hanya terpakai untuk sijil asal pilihan. Kosongkannya atau tukar jenisnya.",
       "certificate_line_foreign": "Salah satu baris tiada pada penghantaran ini. Muat semula dan pilih semula baris.",
       "issuing_body_invalid": "Rakan niaga itu tidak boleh mengeluarkan sijil. Pilih badan pengesah.",
-      "form_unknown": "Borang itu tiada dalam pakej negara. Pilih satu daripada senarai.",
+      "form_unknown": "Borang itu tiada dalam pek negara. Pilih satu daripada senarai.",
       "certificate_transition_invalid": "Langkah itu tidak tersedia daripada status semasa sijil. Muat semula untuk melihat kedudukannya.",
       "certificate_issued_locked": "Sijil yang dikeluarkan tidak boleh diubah.",
       "certificate_not_draft": "Borang, perjanjian, badan pengeluar dan baris hanya boleh berubah semasa sijil masih draf.",
       "certificate_cancelled": "Sijil yang dibatalkan tidak boleh diubah.",
-      "agreement_on_non_preferential": "Perjanjian hanya terpakai untuk sijil keutamaan. Kosongkannya atau tukar jenisnya.",
+      "agreement_on_non_preferential": "Perjanjian hanya terpakai untuk sijil asal pilihan. Kosongkannya atau tukar jenisnya.",
       "origin_country_required": "Setiap baris memerlukan negara asalnya.",
       "issued_before_applied": "Tarikh keluaran tidak boleh sebelum tarikh permohonan.",
       "exporting_country_required": "Penghantaran tiada negara eksport. Tetapkannya pada penghantaran dahulu."
@@ -1542,12 +1542,12 @@
   },
   "legalisation": {
     "title": "Pengesahan dokumen",
-    "description": "Setem dan pengesahan yang diminta negara pembeli sebelum ia menerima dokumen.",
-    "start": "Mula pengesahan",
+    "description": "Cop dan pengesahan yang diminta negara pembeli sebelum ia menerima dokumen.",
+    "start": "Mula pengesahan dokumen",
     "empty": "Belum ada pengesahan",
     "emptyBody": "Mulakan kerja apabila negara pembeli memerlukan dokumen dicop oleh dewan, kementerian atau kedutaan.",
-    "jobTitle": "Pengesahan · {country}",
-    "jobTitleNone": "Pengesahan",
+    "jobTitle": "Pengesahan dokumen · {country}",
+    "jobTitleNone": "Pengesahan dokumen",
     "open": "Buka {name}",
     "documentsCount": "{count, plural, one {# dokumen} other {# dokumen}}",
     "stepsProgress": "{done} daripada {total} langkah selesai",
@@ -1568,7 +1568,7 @@
       "rejected": "Ditolak"
     },
     "kind": {
-      "chamber_of_commerce": "Dewan perdagangan",
+      "chamber_of_commerce": "Dewan perniagaan",
       "ministry_of_foreign_affairs": "Kementerian luar negeri",
       "embassy": "Kedutaan",
       "consulate": "Konsulat",
@@ -1577,7 +1577,7 @@
       "other": "Lain-lain"
     },
     "drawer": {
-      "createTitle": "Mula pengesahan",
+      "createTitle": "Mula pengesahan dokumen",
       "createDescription": "Pilih dokumen. Langkah-langkahnya diisi daripada peraturan pembeli; anda boleh menukarnya sebelum langkah pertama bermula.",
       "close": "Tutup",
       "cancel": "Batal",
