@@ -14,6 +14,7 @@ import { Button, Drawer, Flag, KeyValueList, Pill, RefChip, Segmented } from "@/
 import { countryName } from "@/components/ui/display";
 import { IconEdit } from "@/components/ui/icons";
 import { SeriesForm } from "../numbering/numbering-screen";
+import { useRegistrationTypes } from "@/lib/api/registrations/hooks";
 import { DrawerBody, StatusLabel, useHas, useLabel, useSettingsT } from "../kit";
 import { useEntitiesT } from "./t";
 
@@ -38,9 +39,12 @@ export function EntityDetailDrawer({ entity, onClose, onEdit }: { entity: Entity
 
 function Profile({ id, onEdit }: { id: string; onEdit: (e: Entity) => void }) {
   const { t, tx } = useEntitiesT();
-  const { tx: settings } = useSettingsT();
+  const { t: st, tx: settings } = useSettingsT();
   const has = useHas();
   const q = useEntity(id);
+  // BEGIN #227 REX: offered when the entity's country pack lists a REX type and no live one is recorded
+  const regTypes = useRegistrationTypes(q.data?.country ?? null);
+  // END #227 REX
   if (q.error) return <ErrorPanel error={q.error} onRetry={() => void q.refetch()} compact />;
   if (q.isPending) return <div className="skeleton h-[260px] rounded-card" aria-busy="true" />;
   const e = q.data;
@@ -90,6 +94,13 @@ function Profile({ id, onEdit }: { id: string; onEdit: (e: Entity) => void }) {
         <Link href="/settings/registrations" className="self-start text-[12.5px] text-action hover:underline">
           {t("detail.manageRegistrations")}
         </Link>
+        {/* BEGIN #227 REX */}
+        {has("settings:manage") && !e.archived_at && regTypes.data?.types.some((x) => x.code === "REX") && !(e.registrations ?? []).some((r) => r.type_code === "REX" && !r.archived_at) && (
+          <Link href={`/settings/registrations?new=REX&entity=${encodeURIComponent(e.id)}`} className="self-start text-[12.5px] font-medium text-action hover:underline touch:min-h-11">
+            {st("registrations.addRex")}
+          </Link>
+        )}
+        {/* END #227 REX */}
       </section>
       <section aria-label={t("detail.linked")} className="grid grid-cols-2 gap-3">
         <Link href="/settings/bank-accounts" className="flex flex-col gap-0.5 rounded-card border border-hairline px-3 py-2.5 hover:bg-subtle">

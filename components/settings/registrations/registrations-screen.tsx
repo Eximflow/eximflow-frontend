@@ -2,6 +2,7 @@
 
 // SET-03 Registrations: tax and trade ids from the country pack (PackForm), expiry, what prints on documents.
 import { useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   addableTypes,
@@ -15,6 +16,8 @@ import {
 } from "@/lib/api/registrations";
 import { registrationKeys, useArchiveRegistration, useCreateRegistration, useRegistrations, useRegistrationTypes, useUpdateRegistration } from "@/lib/api/registrations/hooks";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
+import type { Entity } from "@/lib/api/entities";
+import { useEntities } from "@/lib/api/entities/hooks";
 import { DataTable, PackForm, SectionDrawer, type FieldSpec, type FormValues, type TableColumn } from "@/components/patterns";
 import { Button, Callout, ConfirmDialog, CountryPicker, Drawer, Select, Switch, RefChip, Flag } from "@/components/ui";
 import { countryName } from "@/components/ui/display";
@@ -35,7 +38,21 @@ export function RegistrationsScreen() {
   const update = useUpdateRegistration();
   const archive = useArchiveRegistration();
   const run = useRun();
-  const [editing, setEditing] = useState<Registration | "new" | null>(null);
+  const router = useRouter();
+  const params = useSearchParams();
+  // BEGIN #227 REX: "Add REX number" links here with ?new=<type>&entity=<id>; the drawer opens prefilled.
+  const prefill = useMemo(() => {
+    const type = params.get("new");
+    return type ? { type: type.toUpperCase(), entity: params.get("entity") ?? "" } : null;
+  }, [params]);
+  const entities = useEntities();
+  const liveEntities = useMemo(() => (entities.data?.items ?? []).filter((e) => !e.archived_at), [entities.data]);
+  const [editing, setEditing] = useState<Registration | "new" | null>(() => (prefill ? "new" : null));
+  const closeDrawer = () => {
+    setEditing(null);
+    if (prefill) router.replace("/settings/registrations");
+  };
+  // END #227 REX
   const [packOpen, setPackOpen] = useState(false);
   const [archiving, setArchiving] = useState<Registration | null>(null);
 
@@ -51,6 +68,7 @@ export function RegistrationsScreen() {
         ? t("registrations.status.expiring", { days: r.days_to_expiry ?? 0 })
         : tx(`registrations.status.${r.status}`);
 
+  const entityCode = (id: string | null | undefined) => liveEntities.find((e) => e.id === id)?.code ?? "";
   const columns: TableColumn<Registration>[] = [
     {
       id: "type",
@@ -66,6 +84,20 @@ export function RegistrationsScreen() {
         </span>
       ),
     },
+    // BEGIN #227 REX: the legal entity, when the workspace has more than one
+    ...(liveEntities.length > 1
+      ? [
+          {
+            id: "entity",
+            header: t("registrations.col.entity"),
+            value: (r: Registration) => entityCode(r.entity_id),
+            width: 120,
+            card: "hidden",
+            cell: (r: Registration) => <span className="mono text-[12.5px] text-ink-3">{entityCode(r.entity_id) || "–"}</span>,
+          } satisfies TableColumn<Registration>,
+        ]
+      : []),
+    // END #227 REX
     {
       id: "number",
       header: t("registrations.col.number"),
@@ -232,7 +264,7 @@ export function RegistrationsScreen() {
         />
       </Panel>
 
-      <RegistrationDrawer editing={editing} home={home} held={rows} onClose={() => setEditing(null)} />
+      <RegistrationDrawer editing={prefill && !entities.isSuccess ? null : editing} home={home} held={rows} entities={liveEntities} prefill={prefill} onClose={closeDrawer} />
       <PackDrawer open={packOpen} onClose={() => setPackOpen(false)} country={home} held={rows.filter((r) => !r.archived_at && r.country === home)} />
       <ConfirmDialog
         open={!!archiving}
@@ -260,15 +292,47 @@ export function RegistrationsScreen() {
 }
 
 /** Add or edit one registration (any country: an EORI for an EU warehouse, a TRN for a UAE branch). */
-function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registration | "new" | null; home: string; held: Registration[]; onClose: () => void }) {
+function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }: { editing: Registration | "new" | null; home: string; held: Registration[]; entities: Entity[]; prefill: { type: string; entity: string } | null; onClose: () => void }) {
   const { t } = useSettingsT();
   const create = useCreateRegistration();
   const update = useUpdateRegistration();
   const client = useQueryClient();
   const isNew = editing === "new";
   const r = isNew ? null : editing;
+  // BEGIN #227 REX: with one legal entity there is nothing to choose (entity_id is omitted).
+  const multi = entities.length > 1;
+  const preEntity = prefill ? entities.find((e) => e.id === prefill.entity) : undefined;
+  const defaultEntity = preEntity ?? entities.find((e) => e.is_default) ?? entities[0];
+  const entityField: FieldSpec[] = multi
+    ? [
+        {
+          name: "entity_id",
+          label: t("registrations.fields.entity"),
+          type: "custom",
+          required: true,
+          readOnly: !isNew,
+          help: t("registrations.help.entity"),
+          render: (p) => (
+            <Select
+              id={p.id}
+              value={p.value}
+              onChange={(v) => {
+                p.onChange(v);
+                p.setValue("country", entities.find((e) => e.id === v)?.country ?? home);
+                p.setValue("type_code", "");
+              }}
+              options={entities.map((e) => ({ value: e.id, label: e.legal_name, hint: e.code }))}
+              disabled={p.disabled}
+              invalid={p.invalid}
+            />
+          ),
+        },
+      ]
+    : [];
+  // END #227 REX
 
   const fields: FieldSpec[] = [
+    ...entityField,
     {
       name: "country",
       label: t("registrations.fields.country"),
@@ -295,7 +359,7 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
       type: "custom",
       required: true,
       readOnly: !isNew,
-      render: (p) => <TypeSelect id={p.id} country={String(p.values.country ?? "")} value={p.value} onChange={p.onChange} disabled={p.disabled} invalid={p.invalid} held={held} keep={r?.type_code} />,
+      render: (p) => <TypeSelect id={p.id} country={String(p.values.country ?? "")} value={p.value} onChange={p.onChange} disabled={p.disabled} invalid={p.invalid} held={multi ? held.filter((h) => (h.entity_id ?? null) === (String(p.values.entity_id ?? "") || null)) : held} keep={r?.type_code} />,
     },
     {
       name: "number",
@@ -359,6 +423,7 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
       initial={
         r
           ? {
+              entity_id: r.entity_id ?? "",
               country: r.country,
               type_code: r.type_code,
               number: r.number,
@@ -370,8 +435,9 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
               notes: r.notes ?? "",
             }
           : {
-              country: home,
-              type_code: "",
+              entity_id: multi ? (defaultEntity?.id ?? "") : "",
+              country: (multi && defaultEntity?.country) || home,
+              type_code: prefill?.type ?? "",
               number: "",
               print_on_documents: true,
             }
@@ -379,6 +445,7 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
       onSave={async (v: FormValues) => {
         const country = str(v.country) || home;
         const body: RegistrationCreate = {
+          ...(multi && str(v.entity_id) ? { entity_id: str(v.entity_id) } : {}),
           country,
           type_code: str(v.type_code),
           number: str(v.number).toUpperCase().replace(/\s+/g, ""),
@@ -401,9 +468,10 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
           ),
         );
         if (r) {
-          const { country: _c, type_code: _t, ...patch } = body;
+          const { country: _c, type_code: _t, entity_id: _e, ...patch } = body;
           void _c;
           void _t;
+          void _e;
           await update.mutateAsync({ registration: r, patch });
         } else await create.mutateAsync(body);
       }}
