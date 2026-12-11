@@ -244,7 +244,8 @@
       "source": "nguồn",
       "newTab": "(mở trong tab mới)",
       "detail": "Đề nghị {actual} {unit}; mức {limit} {unit}"
-    }
+    },
+    "openedOne": "Đang hiển thị đề nghị bạn đã mở."
   },
   "incentive": {
     "title": "Ưu đãi xuất khẩu",
@@ -544,14 +545,18 @@
       "reduction": "Soạn đề nghị giảm giá trị"
     },
     "openRequest": "Mở đề nghị {ref}",
-    "emptyTitle": "Không có tờ khai xuất khẩu nào đang mở",
-    "emptyBody": "Mọi khoản tiền đã được thu.",
-    "noMatchTitle": "Không có tờ khai xuất khẩu nào khớp",
-    "noMatchBody": "Xóa bộ lọc để xem mọi tờ khai xuất khẩu đang mở.",
-    "truncated": "Đang hiển thị 2.000 tờ khai xuất khẩu đang mở cũ nhất",
+    "emptyTitle": "Không có bản ghi {term} nào đang mở",
+    "emptyBody": "Mọi {term} đã được thu tiền.",
+    "noMatchTitle": "Không có bản ghi {term} nào khớp",
+    "noMatchBody": "Xóa bộ lọc để xem mọi bản ghi {term} đang mở.",
+    "truncated": "Đang hiển thị 2.000 bản ghi {term} đang mở cũ nhất",
     "noCautionRule": "Gói quốc gia của bạn chưa có ngưỡng danh sách cảnh báo đã xác nhận, nên các khoản quá hạn chỉ hiển thị là quá hạn.",
     "ruleSource": "Nguồn của quy tắc",
     "newTab": "(mở trong tab mới)",
-    "notVerified": "Chưa được chuyên gia xác nhận"
+    "notVerified": "Chưa được chuyên gia xác nhận",
+    "completeStage": "Hoàn thành {stage}",
+    "invoiceDraftNote": "{count, plural, other {Bản nháp này bao gồm # hóa đơn của bộ chứng từ.}}",
+    "missingStepSr": "Bước thiếu tiếp theo",
+    "applyFilters": "Áp dụng bộ lọc"
   }
 }

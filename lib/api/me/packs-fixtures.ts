@@ -52,7 +52,7 @@ const SEEDS: PackSeed[] = [
       ["ADVANCE_AUTHORISATION", "Advance Authorisation", [], { authorisation_label: "Advance Authorisation", authorisation_fact: "authorisation_no", debit: "Bill of entry lines debit the item they import.", discharge: "Shipping bill lines discharge the export obligation.", closing: "Export obligation discharge certificate (EODC)", sources: [] }],
       ["EPCG", "EPCG (capital goods)", [], { authorisation_label: "EPCG authorisation", authorisation_fact: "authorisation_no", debit: "Bill of entry lines debit the capital goods they import.", discharge: "Shipping bill lines discharge the export obligation.", closing: "Export obligation discharge certificate (EODC)", sources: [] }],
     ],
-    remittance: { name: "Inward remittance", short_name: "IRM", reference_label: "IRM number", bank_code_label: "AD code", branch_code_label: "IFSC", purpose_codes: [{ code: "P0102", name: "Export of goods", certificate_eligible: true }], sources: [], notes: [] },
+    remittance: { name: "Inward remittance", short_name: "IRM", reference_label: "IRM number", bank_code_label: "IFSC", branch_code_label: "AD code", purpose_codes: [{ code: "P0102", name: "Export of goods", certificate_eligible: true }], sources: [], notes: [] },
     realisation: {
       name: "Export proceeds realisation",
       stages: [

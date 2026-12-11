@@ -244,7 +244,8 @@
       "source": "출처",
       "newTab": "(새 탭에서 열림)",
       "detail": "요청 {actual} {unit}, 한도 {limit} {unit}"
-    }
+    },
+    "openedOne": "열어 본 요청을 표시하고 있습니다."
   },
   "incentive": {
     "title": "인센티브",
@@ -544,14 +545,18 @@
       "reduction": "감액 초안"
     },
     "openRequest": "요청 {ref} 열기",
-    "emptyTitle": "열려 있는 수출 신고가 없습니다",
-    "emptyBody": "모든 대금이 수취되었습니다.",
-    "noMatchTitle": "일치하는 수출 신고가 없습니다",
-    "noMatchBody": "필터를 지우면 열려 있는 모든 수출 신고를 볼 수 있습니다.",
-    "truncated": "가장 오래된 열린 수출 신고 2,000건을 표시합니다",
+    "emptyTitle": "열려 있는 {term} 기록이 없습니다",
+    "emptyBody": "모든 {term}의 대금이 수취되었습니다.",
+    "noMatchTitle": "일치하는 {term} 기록이 없습니다",
+    "noMatchBody": "필터를 지우면 열려 있는 모든 {term} 기록을 볼 수 있습니다.",
+    "truncated": "가장 오래된 열린 {term} 기록 2,000건을 표시합니다",
     "noCautionRule": "고객의 국가 규정 팩에 아직 확인된 주의 명단 기준이 없어서, 기한이 지난 건은 기한 경과로만 표시됩니다.",
     "ruleSource": "규칙 출처",
     "newTab": "(새 탭에서 열림)",
-    "notVerified": "아직 전문가의 확인을 받지 않았습니다"
+    "notVerified": "아직 전문가의 확인을 받지 않았습니다",
+    "completeStage": "{stage} 완료",
+    "invoiceDraftNote": "{count, plural, other {이 초안은 서류의 송장 #건을 다룹니다.}}",
+    "missingStepSr": "다음으로 누락된 단계",
+    "applyFilters": "필터 적용"
   }
 }

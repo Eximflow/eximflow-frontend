@@ -244,7 +244,8 @@
       "source": "来源",
       "newTab": "（在新标签页中打开）",
       "detail": "申请 {actual} {unit}；上限 {limit} {unit}"
-    }
+    },
+    "openedOne": "正在显示您打开的申请。"
   },
   "incentive": {
     "title": "出口奖励",
@@ -544,14 +545,18 @@
       "reduction": "起草减值申请"
     },
     "openRequest": "打开申请 {ref}",
-    "emptyTitle": "没有未结的出口报关单",
-    "emptyBody": "所有款项均已收汇。",
-    "noMatchTitle": "没有匹配的出口报关单",
-    "noMatchBody": "清除筛选即可查看所有未结的出口报关单。",
-    "truncated": "显示最早的 2,000 份未结出口报关单",
+    "emptyTitle": "没有未结的{term}记录",
+    "emptyBody": "所有{term}均已收汇。",
+    "noMatchTitle": "没有匹配的{term}记录",
+    "noMatchBody": "清除筛选即可查看所有未结的{term}记录。",
+    "truncated": "显示最早的 2,000 条未结{term}记录",
     "noCautionRule": "您所在国家规则包尚无已确认的关注名单门槛，因此逾期单据只显示为已逾期。",
     "ruleSource": "规则来源",
     "newTab": "（在新标签页中打开）",
-    "notVerified": "尚未经专家确认"
+    "notVerified": "尚未经专家确认",
+    "completeStage": "完成{stage}",
+    "invoiceDraftNote": "{count, plural, other {此草稿涉及该单据的 # 张发票。}}",
+    "missingStepSr": "下一个缺少的步骤",
+    "applyFilters": "应用筛选"
   }
 }

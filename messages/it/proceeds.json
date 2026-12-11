@@ -218,7 +218,8 @@
       "rejected": "La banca ha respinto la richiesta.",
       "withdrawn": "Ferma la richiesta. Non si può annullare.",
       "draft": "Torni a una bozza che può ancora modificare."
-    }
+    },
+    "openedOne": "Viene mostrata la richiesta aperta."
   },
   "incentive": {
     "title": "Incentivi",
@@ -518,14 +519,18 @@
       "reduction": "Prepara riduzione del valore"
     },
     "openRequest": "Apri la richiesta {ref}",
-    "emptyTitle": "Nessuna dichiarazione di esportazione aperta",
-    "emptyBody": "Tutti i proventi sono incassati.",
-    "noMatchTitle": "Nessuna dichiarazione di esportazione corrisponde",
-    "noMatchBody": "Azzera i filtri per vedere tutte le dichiarazioni di esportazione aperte.",
-    "truncated": "Sono mostrate le 2.000 dichiarazioni di esportazione aperte più vecchie",
+    "emptyTitle": "Nessun record aperto per {term}",
+    "emptyBody": "Ogni {term} è incassato.",
+    "noMatchTitle": "Nessun record di {term} corrisponde",
+    "noMatchBody": "Azzera i filtri per vedere tutti i record aperti di {term}.",
+    "truncated": "Sono mostrati i 2.000 record aperti di {term} più vecchi",
     "noCautionRule": "Il Suo pacchetto paese non ha ancora una soglia confermata per la lista di attenzione, quindi le pratiche scadute risultano come scadute.",
     "ruleSource": "Fonte della regola",
     "newTab": "(si apre in una nuova scheda)",
-    "notVerified": "Non ancora confermato da un esperto"
+    "notVerified": "Non ancora confermato da un esperto",
+    "completeStage": "Completa: {stage}",
+    "invoiceDraftNote": "{count, plural, one {Questa bozza riguarda # fattura della pratica.} other {Questa bozza riguarda # fatture della pratica.}}",
+    "missingStepSr": "Prossimo passo mancante",
+    "applyFilters": "Applica i filtri"
   }
 }

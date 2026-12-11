@@ -244,7 +244,8 @@
       "source": "source",
       "newTab": "(opens in a new tab)",
       "detail": "Asked {actual} {unit}; limit {limit} {unit}"
-    }
+    },
+    "openedOne": "Showing the request you opened."
   },
   "incentive": {
     "title": "Incentives",
@@ -544,14 +545,18 @@
       "reduction": "Draft reduction"
     },
     "openRequest": "Open request {ref}",
-    "emptyTitle": "No open shipping bills",
-    "emptyBody": "Every bill is realised.",
-    "noMatchTitle": "No shipping bills match",
-    "noMatchBody": "Clear the filters to see every open shipping bill.",
-    "truncated": "Showing the 2,000 oldest open shipping bills",
+    "emptyTitle": "No open {term} records",
+    "emptyBody": "Every {term} is realised.",
+    "noMatchTitle": "No {term} records match",
+    "noMatchBody": "Clear the filters to see every open {term} record.",
+    "truncated": "Showing the 2,000 oldest open {term} records",
     "noCautionRule": "Your country pack has no confirmed caution-list threshold yet, so overdue bills show as overdue.",
     "ruleSource": "Rule source",
     "newTab": "(opens in a new tab)",
-    "notVerified": "Not yet confirmed by an expert"
+    "notVerified": "Not yet confirmed by an expert",
+    "completeStage": "Complete {stage}",
+    "invoiceDraftNote": "{count, plural, one {This draft covers # invoice of the bill.} other {This draft covers # invoices of the bill.}}",
+    "missingStepSr": "Next missing step",
+    "applyFilters": "Apply filters"
   }
 }

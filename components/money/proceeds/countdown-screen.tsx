@@ -9,15 +9,17 @@ import { DataTable, DateText, ErrorPanel, NoAccess, NotStated, type TableColumn 
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { Button, Callout, EmptyState, PartyPicker, Skeleton, TextInput } from "@/components/ui";
+import * as D from "@/lib/api/payments/decimal";
 import { opKey } from "@/lib/api/core/ops";
 import type { ExportProceedsQuery, ExportProceedsRow, ProceedsBand, RequestDraft } from "@/lib/api/proceeds/api";
 import { useExportProceeds } from "@/lib/api/proceeds/hooks";
-import { PROCEEDS_BANDS, bandKey, bandTone, hasLiveRequest, nextActionKey } from "@/lib/api/proceeds/logic";
+import { PROCEEDS_BANDS, bandKey, bandTone } from "@/lib/api/proceeds/logic";
 import { cn } from "@/lib/cn";
-import { formatMoney } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import { packTerm } from "@/lib/packs";
-import { ProceedsTabs, StatusPill, TableMoney, useFittedColumns, useHomePack, useMoneyAccess, useProceedsT } from "../shared";
-import { CountdownDrawer, DaysText } from "./countdown-drawer";
+import { usePermissions } from "@/lib/permissions";
+import { ProceedsTabs, StatusPill, TableMoney, moneyLabel, useFittedColumns, useHomePack, useMoneyAccess, useProceedsT, useUrlFlag } from "../shared";
+import { CountdownDrawer, DaysText, draftLabel, linkCls, nextText } from "./countdown-drawer";
 import { NoScheme } from "./realisation-screen";
 import { NewRequestDialog } from "./request-dialogs";
 
@@ -25,7 +27,7 @@ const BANDS: readonly ProceedsBand[] = PROCEEDS_BANDS;
 
 /** Outstanding per currency, one line each; a dash when nothing is outstanding. */
 export function OutstandingLines({ row }: { row: Pick<ExportProceedsRow, "amounts"> }) {
-  const lines = row.amounts.filter((a) => a.outstanding !== "0.00" && a.outstanding !== "0");
+  const lines = row.amounts.filter((a) => !D.isZero(a.outstanding));
   if (!lines.length) return <span className="text-ink-5">—</span>;
   return (
     <span className="flex flex-col items-end gap-0.5 max-md:items-start">
@@ -48,6 +50,7 @@ function Countdown() {
   useBreadcrumb(t("countdown.title"));
   const pack = useHomePack();
   const { canRead, canWrite } = useMoneyAccess();
+  const { ready } = usePermissions();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -62,8 +65,8 @@ function Countdown() {
     setSeenBank(bank);
     setBankDraft(bank);
   }
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [drafting, setDrafting] = useState<RequestDraft["body"] | null>(null);
+  const [openId, setOpenId] = useUrlFlag("id");
+  const [drafting, setDrafting] = useState<RequestDraft | null>(null);
 
   const query: ExportProceedsQuery = { ...(bands.length ? { band: bands } : {}), ...(customer ? { customer_id: customer } : {}), ...(bank ? { bank_code: bank } : {}), limit: 100 };
   const list = useExportProceeds(query, { enabled: canRead });
@@ -89,8 +92,9 @@ function Countdown() {
     setFilters({ band: now.includes(b) ? now.filter((x) => x !== b) : [...now, b] });
   };
   const filtered = bands.length > 0 || !!customer || !!bank;
+  const termLower = packTerm(pack.code, "exportDeclaration", pack.pack).toLowerCase();
   const adviceTerm = pack.remittance?.short_name ?? t("countdown.bankAdvice");
-  const bankLabel = pack.remittance?.bank_code_label ?? t("countdown.bankCode");
+  const bankLabel = pack.remittance?.branch_code_label ?? t("countdown.bankCode");
 
   const columns = useMemo<TableColumn<ExportProceedsRow>[]>(
     () => [
@@ -120,7 +124,7 @@ function Countdown() {
         cell: (r) => (
           <span className="flex flex-col leading-tight">
             {r.due_date ? <DateText value={r.due_date} /> : <NotStated />}
-            <DaysText days={r.days_left} />
+            <DaysText days={r.days_left} band={r.band} />
           </span>
         ),
         card: "subtitle",
@@ -131,13 +135,13 @@ function Countdown() {
         width: 200,
         value: (r) => r.missing_step,
         cell: (r) => {
-          const key = nextActionKey(r.next_action);
+          const next = nextText(t, r, first?.step_labels ?? {});
           const missing = r.steps.find((s) => s.step === r.missing_step)?.label ?? (r.missing_step ? first?.step_labels[r.missing_step] : null);
           return (
             <span className="flex min-w-0 flex-col leading-tight">
               {missing && <span className="truncate text-[12.5px]">{t("countdown.missing", { step: missing })}</span>}
-              {key && <span className="truncate text-[11.5px] text-ink-4">{t(`countdown.${key}`)}</span>}
-              {!missing && !key && <NotStated />}
+              {next && <span className="truncate text-[11.5px] text-ink-4">{next}</span>}
+              {!missing && !next && <NotStated />}
             </span>
           );
         },
@@ -151,11 +155,12 @@ function Countdown() {
 
   function onCreated(r: { id: string }) {
     void qc.invalidateQueries({ queryKey: opKey("list_export_proceeds") });
+    void qc.invalidateQueries({ queryKey: opKey("get_export_proceeds") });
     setDrafting(null);
     router.push(`/payments/realisation/requests?id=${r.id}`);
   }
 
-  if (!canRead) {
+  if (ready && !canRead) {
     return (
       <div data-screen="RLS-01" className="flex min-w-0 flex-col">
         <PageHeader title={t("countdown.title")} />
@@ -172,18 +177,18 @@ function Countdown() {
 
   return (
     <div data-screen="RLS-01" className="flex min-w-0 flex-col">
-      <PageHeader title={t("countdown.title")} meta={first ? <span className="max-md:hidden">{t("countdown.asOf", { date: first.as_of })}</span> : null} />
+      <PageHeader title={t("countdown.title")} meta={first ? <span className="max-md:hidden">{t("countdown.asOf", { date: formatDate(first.as_of, { day: "numeric", month: "short", year: "numeric" }) })}</span> : null} />
       <div className="border-b border-line-soft px-4 py-1.5 md:px-6">
         <ProceedsTabs />
       </div>
       <PageBody>
         <div className="flex flex-col gap-3">
-          {first?.truncated && <Callout tone="info">{t("countdown.truncated")}</Callout>}
+          {first?.truncated && <Callout tone="info">{t("countdown.truncated", { term: termLower })}</Callout>}
           {rule && rule.after_days_overdue === null && (
             <Callout tone="warn">
               {t("countdown.noCautionRule")}{" "}
               {ruleSource && (
-                <a href={ruleSource} target="_blank" rel="noreferrer" className="text-action hover:underline">
+                <a href={ruleSource} target="_blank" rel="noreferrer" className={linkCls}>
                   {t("countdown.ruleSource")}
                   <span className="sr-only"> {t("countdown.newTab")}</span>
                 </a>
@@ -196,22 +201,28 @@ function Countdown() {
             {BANDS.map((b) => {
               const total = totals.find((x) => x.band === b);
               const on = bands.includes(b);
+              const label = t(`countdown.${bandKey(b)}`);
               return (
                 <button
                   key={b}
                   type="button"
                   aria-pressed={on}
+                  aria-label={label}
+                  aria-describedby={`band-${b}-detail`}
                   onClick={() => toggleBand(b)}
                   className={cn(
                     "flex min-h-11 min-w-0 flex-col items-start rounded-card border px-3 py-1.5 text-left text-[12.5px] leading-tight transition-colors md:min-h-0",
                     on ? "border-action bg-action-soft" : "border-line-soft hover:bg-hover",
                   )}
                 >
-                  <span className="flex items-center gap-1.5 font-medium">
-                    {t(`countdown.${bandKey(b)}`)}
+                  <span aria-hidden="true" className="flex items-center gap-1.5 font-medium">
+                    {label}
                     <span className="tabular-nums text-ink-3">{total?.count ?? 0}</span>
                   </span>
-                  <span className="mono text-[11.5px] text-ink-4">{total?.outstanding.length ? total.outstanding.map((o) => formatMoney({ amount: o.amount, currency: o.currency })).join(" · ") : "—"}</span>
+                  <span id={`band-${b}-detail`} className="mono text-[11.5px] text-ink-4">
+                    <span className="sr-only">{total?.count ?? 0} </span>
+                    {total?.outstanding.length ? total.outstanding.map((o) => moneyLabel(o.amount, o.currency)).join(" · ") : "—"}
+                  </span>
                 </button>
               );
             })}
@@ -230,6 +241,9 @@ function Countdown() {
             <div className="w-56 max-md:w-full">
               <TextInput label={bankLabel} mono value={bankDraft} onChange={setBankDraft} onBlur={() => bankDraft.trim() !== bank && setFilters({ bank_code: bankDraft.trim() })} optional />
             </div>
+            <button type="submit" className="sr-only" tabIndex={-1}>
+              {t("countdown.applyFilters")}
+            </button>
             {filtered && (
               <Button variant="ghost" onClick={() => setFilters({ band: [], customer_id: "", bank_code: "" })}>
                 {t("countdown.clearFilters")}
@@ -239,11 +253,11 @@ function Countdown() {
 
           {list.query.error ? (
             <ErrorPanel error={list.query.error} onRetry={() => list.query.refetch()} />
-          ) : list.query.isLoading || pack.loading ? (
+          ) : !ready || list.query.isPending || pack.loading ? (
             <Skeleton className="h-80 w-full" />
           ) : rows.length === 0 ? (
-            <EmptyState drawing="doc" title={filtered ? t("countdown.noMatchTitle") : t("countdown.emptyTitle")}>
-              {filtered ? t("countdown.noMatchBody") : t("countdown.emptyBody")}
+            <EmptyState drawing="doc" title={filtered ? t("countdown.noMatchTitle", { term: termLower }) : t("countdown.emptyTitle", { term: termLower })}>
+              {filtered ? t("countdown.noMatchBody", { term: termLower }) : t("countdown.emptyBody", { term: termLower })}
             </EmptyState>
           ) : (
             <DataTable
@@ -256,12 +270,9 @@ function Countdown() {
               onRowOpen={(r) => setOpenId(r.declaration_id)}
               rowActions={(r) => [
                 { id: "open", label: t("countdown.openDetails"), onSelect: () => setOpenId(r.declaration_id) },
-                ...(r.next_action === "get_bank_advice" ? [{ id: "map", label: t("countdown.mapAdvice", { advice: adviceTerm, term: declaration }), href: "/payments/realisation/irm?new=1" }] : []),
-                ...(canWrite
-                  ? r.request_drafts
-                      .filter((d) => !hasLiveRequest(r, d.kind))
-                      .map((d, i) => ({ id: `draft-${d.kind}`, label: t(`countdown.draft.${d.kind}`), separator: i === 0, onSelect: () => setDrafting(d.body) }))
-                  : []),
+                ...(r.next_action === "get_bank_advice" ? [{ id: "map", label: t("countdown.mapAdvice", { advice: adviceTerm, term: termLower }), href: "/payments/realisation/irm?new=1" }] : []),
+                ...r.open_requests.map((q, i) => ({ id: `request-${q.id}`, label: t("countdown.openRequest", { ref: q.ref }), href: `/payments/realisation/requests?id=${q.id}`, separator: i === 0 })),
+                ...(canWrite ? r.request_drafts.map((d, i) => ({ id: `draft-${d.kind}-${d.currency}-${i}`, label: draftLabel(t, r, d), separator: i === 0 && !r.open_requests.length, onSelect: () => setDrafting(d) })) : []),
               ]}
               hasMore={list.hasMore}
               loadingMore={list.isLoadingMore}
@@ -277,14 +288,15 @@ function Countdown() {
         stepLabels={first?.step_labels ?? {}}
         declarationTerm={declaration}
         adviceTerm={adviceTerm}
+        hasRemittance={!!pack.remittance}
         canWrite={canWrite}
         onClose={() => setOpenId(null)}
-        onDraft={(body) => {
+        onDraft={(draft) => {
           setOpenId(null);
-          setDrafting(body);
+          setDrafting(draft);
         }}
       />
-      <NewRequestDialog open={!!drafting} prefill={drafting} onClose={() => setDrafting(null)} onCreated={onCreated} />
+      <NewRequestDialog open={!!drafting} prefill={drafting?.body ?? null} prefillCurrency={drafting?.currency} onClose={() => setDrafting(null)} onCreated={onCreated} />
     </div>
   );
 }

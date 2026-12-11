@@ -244,7 +244,8 @@
       "source": "source",
       "newTab": "(s'ouvre dans un nouvel onglet)",
       "detail": "Demandé {actual} {unit} ; limite {limit} {unit}"
-    }
+    },
+    "openedOne": "Affichage de la demande ouverte."
   },
   "incentive": {
     "title": "Incitations",
@@ -544,14 +545,18 @@
       "reduction": "Préparer une réduction de valeur"
     },
     "openRequest": "Ouvrir la demande {ref}",
-    "emptyTitle": "Aucun shipping bill ouvert",
-    "emptyBody": "Toutes les recettes sont rapatriées.",
-    "noMatchTitle": "Aucun shipping bill ne correspond",
-    "noMatchBody": "Effacez les filtres pour voir tous les shipping bills ouverts.",
-    "truncated": "Affichage des 2 000 shipping bills ouverts les plus anciens",
+    "emptyTitle": "Aucun enregistrement ouvert pour {term}",
+    "emptyBody": "Chaque {term} est rapatrié.",
+    "noMatchTitle": "Aucun enregistrement {term} ne correspond",
+    "noMatchBody": "Effacez les filtres pour voir tous les enregistrements ouverts pour {term}.",
+    "truncated": "Affichage des 2 000 plus anciens enregistrements ouverts pour {term}",
     "noCautionRule": "Votre pack pays n'a pas encore de seuil confirmé pour la liste d'alerte : les dossiers en retard s'affichent donc comme en retard.",
     "ruleSource": "Source de la règle",
     "newTab": "(s'ouvre dans un nouvel onglet)",
-    "notVerified": "Pas encore confirmé par un expert"
+    "notVerified": "Pas encore confirmé par un expert",
+    "completeStage": "Terminer : {stage}",
+    "invoiceDraftNote": "{count, plural, one {Ce brouillon couvre # facture du dossier.} other {Ce brouillon couvre # factures du dossier.}}",
+    "missingStepSr": "Prochaine étape manquante",
+    "applyFilters": "Appliquer les filtres"
   }
 }

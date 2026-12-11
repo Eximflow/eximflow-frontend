@@ -244,7 +244,8 @@
       "source": "sumber",
       "newTab": "(dibuka dalam tab baharu)",
       "detail": "Dimohon {actual} {unit}; had {limit} {unit}"
-    }
+    },
+    "openedOne": "Memaparkan permohonan yang anda buka."
   },
   "incentive": {
     "title": "Insentif",
@@ -544,14 +545,18 @@
       "reduction": "Draf pengurangan nilai"
     },
     "openRequest": "Buka permohonan {ref}",
-    "emptyTitle": "Tiada perisytiharan eksport terbuka",
-    "emptyBody": "Semua hasil telah direalisasikan.",
-    "noMatchTitle": "Tiada perisytiharan eksport yang sepadan",
-    "noMatchBody": "Kosongkan penapis untuk melihat semua perisytiharan eksport terbuka.",
-    "truncated": "Memaparkan 2,000 perisytiharan eksport terbuka yang paling lama",
+    "emptyTitle": "Tiada rekod {term} yang terbuka",
+    "emptyBody": "Setiap {term} telah direalisasikan.",
+    "noMatchTitle": "Tiada rekod {term} yang sepadan",
+    "noMatchBody": "Kosongkan penapis untuk melihat semua rekod {term} yang terbuka.",
+    "truncated": "Memaparkan 2,000 rekod {term} terbuka yang paling lama",
     "noCautionRule": "Pek negara anda belum mempunyai ambang senarai amaran yang disahkan, jadi yang lewat dipaparkan sebagai lewat.",
     "ruleSource": "Sumber peraturan",
     "newTab": "(dibuka dalam tab baharu)",
-    "notVerified": "Belum disahkan oleh pakar"
+    "notVerified": "Belum disahkan oleh pakar",
+    "completeStage": "Selesaikan {stage}",
+    "invoiceDraftNote": "{count, plural, one {Draf ini meliputi # invois bagi dokumen.} other {Draf ini meliputi # invois bagi dokumen.}}",
+    "missingStepSr": "Langkah seterusnya yang tiada",
+    "applyFilters": "Guna penapis"
   }
 }

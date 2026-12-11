@@ -10,7 +10,7 @@ import { subjectHref } from "@/components/shell/subject-links";
 import { useContacts } from "@/lib/api/parties/hooks";
 import type { RealisationRequest, RealisationRequestKind, RealisationRequestStatus, RealisationRequestWarning, RequestDraft } from "@/lib/api/proceeds/api";
 import { useCreateRealisationRequest, useRealisations, useSendRealisationRequest, useUpdateRealisationRequest } from "@/lib/api/proceeds/hooks";
-import { realisationRequestProblem } from "@/lib/api/proceeds/logic";
+import { invoiceRequestProblem, realisationRequestProblem } from "@/lib/api/proceeds/logic";
 import { ApiError } from "@/lib/api/core/errors";
 import { packTerm } from "@/lib/packs";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -79,6 +79,7 @@ export function NewRequestDialog({
   onClose,
   // --- #353 countdown
   prefill,
+  prefillCurrency,
   onCreated,
   // --- end #353
 }: {
@@ -89,6 +90,8 @@ export function NewRequestDialog({
   // --- #353 countdown
   /** A drafted body (the Countdown's "Draft extension"): the form opens filled with it; the person edits and confirms. */
   prefill?: RequestDraft["body"] | null;
+  /** The draft's currency (an invoice-targeted write-off has no record to read it from). */
+  prefillCurrency?: string;
   /** Called with the new request once created (before the dialog closes). */
   onCreated?: (request: RealisationRequest) => void;
   // --- end #353
@@ -112,7 +115,7 @@ export function NewRequestDialog({
   if (open !== wasOpen) {
     setWasOpen(open);
     if (open) {
-      setKind(kinds.find((k) => k === (prefill?.kind ?? initialKind)) ?? kinds[0] ?? "extension");
+      setKind(prefill?.kind ?? kinds.find((k) => k === initialKind) ?? kinds[0] ?? "extension");
       setIds(prefill?.realisation_ids?.length ? prefill.realisation_ids : preselect ? [preselect] : []);
       setReason(prefill?.reason ?? "");
       setDate(prefill?.requested_date ?? null);
@@ -123,9 +126,12 @@ export function NewRequestDialog({
   }
   const declaration = packTerm(pack.code, "exportDeclaration", pack.pack);
   const targets = realisations.items.filter((r) => ids.includes(r.id));
-  const currency = targets[0]?.currency ?? realisations.items[0]?.currency ?? pack.pack?.default_currency ?? "";
+  // --- #353 countdown: a draft that names invoices only (the backend's write-off, an extension with nothing received yet)
+  const invoiceMode = !!prefill && !prefill.realisation_ids?.length && prefill.invoice_ids.length > 0;
+  // --- end #353
+  const currency = prefillCurrency ?? targets[0]?.currency ?? realisations.items[0]?.currency ?? pack.pack?.default_currency ?? "";
   const form = { kind, realisation_ids: ids, reason, requested_date: kind === "extension" ? date : null, amount: kind === "extension" ? null : amount || null };
-  const p = realisationRequestProblem(form, targets);
+  const p = invoiceMode ? invoiceRequestProblem(form, currency) : realisationRequestProblem(form, targets); // #353
   const err = (f: string) => (touched && p?.field === f ? tm(`rules.${p.key}`, p.params ?? {}) : undefined);
 
   async function submit() {
@@ -133,7 +139,8 @@ export function NewRequestDialog({
     if (p) return;
     setError(null);
     try {
-      const r = await create.mutateAsync({ ...form, invoice_ids: [...new Set(targets.map((x) => x.invoice_id))] });
+      const fromRecords = [...new Set(targets.map((x) => x.invoice_id))];
+      const r = await create.mutateAsync({ ...form, invoice_ids: invoiceMode || (!fromRecords.length && prefill) ? (prefill?.invoice_ids ?? fromRecords) : fromRecords }); // #353: invoice-only drafts keep their invoices
       onCreated?.(r); // #353
       toast(t("request.createdToast", { ref: r.ref }), { tone: r.warnings.length ? "warn" : "ok", description: t("request.letterNote") });
       onClose();
@@ -161,6 +168,8 @@ export function NewRequestDialog({
     >
       <form noValidate className="flex flex-col gap-3" onSubmit={(e) => (e.preventDefault(), void submit())}>
         <Segmented label={t("request.kindLabel")} value={kind} onChange={setKind} items={kinds.map((k) => ({ key: k, label: t(`request.kind.${k}`) }))} />
+        {invoiceMode && <p className="m-0 text-[12.5px] text-ink-3">{t("countdown.invoiceDraftNote", { count: prefill?.invoice_ids.length ?? 0 })}</p>}
+        {!invoiceMode && (
         <MultiSelect
           label={t("request.declarations", { term: declaration })}
           required
@@ -169,6 +178,7 @@ export function NewRequestDialog({
           options={realisations.items.map((r) => ({ value: r.id, label: r.declaration_ref ?? r.invoice_ref ?? r.id, hint: r.invoice_ref ?? undefined, description: r.deadline ? t("request.deadlineHint", { date: r.deadline }) : undefined }))}
           error={err("realisation_ids")}
         />
+        )}
         {kind === "extension" ? (
           <DateInput label={t("request.newDeadline")} required value={date} onChange={setDate} error={err("requested_date")} />
         ) : (

@@ -539,4 +539,16 @@ export function stepTone(status: ChainStep["status"]): Tone {
 export function hasLiveRequest(row: { open_requests: readonly { kind: string }[] }, kind: string): boolean {
   return row.open_requests.some((r) => r.kind === kind);
 }
+
+/** Checks for a draft that names invoices only (no records to read deadlines or balances from; the backend checks those). */
+export function invoiceRequestProblem(body: Pick<RealisationRequestForm, "kind" | "reason" | "requested_date" | "amount">, currency: string): RuleProblem | null {
+  if (!body.reason?.trim()) return problem("request_reason_required", undefined, "reason");
+  if (body.kind === "extension") {
+    if (!body.requested_date || !isIsoDate(body.requested_date)) return problem("request_extension_date", { deadline: "Not stated" }, "requested_date");
+  } else {
+    if (!body.amount || !D.isPositiveAmount(body.amount)) return problem("amount_not_positive", undefined, "amount");
+    if (currency && !D.fitsMinorUnit(body.amount, currency)) return problem("amount_precision", { currency }, "amount");
+  }
+  return null;
+}
 // --- end #353

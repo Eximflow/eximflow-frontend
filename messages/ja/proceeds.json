@@ -244,7 +244,8 @@
       "source": "出典",
       "newTab": "（新しいタブで開きます）",
       "detail": "申請：{actual} {unit}、上限：{limit} {unit}"
-    }
+    },
+    "openedOne": "開いた申請を表示しています。"
   },
   "incentive": {
     "title": "インセンティブ",
@@ -544,14 +545,18 @@
       "reduction": "減額の下書き"
     },
     "openRequest": "申請 {ref} を開く",
-    "emptyTitle": "未決済の輸出申告はありません",
-    "emptyBody": "すべての代金が回収済みです。",
-    "noMatchTitle": "一致する輸出申告はありません",
-    "noMatchBody": "絞り込みを解除すると、未決済の輸出申告をすべて表示できます。",
-    "truncated": "古い順に、未決済の輸出申告2,000件を表示しています",
+    "emptyTitle": "未決済の{term}はありません",
+    "emptyBody": "すべての{term}が回収済みです。",
+    "noMatchTitle": "一致する{term}はありません",
+    "noMatchBody": "絞り込みを解除すると、未決済の{term}をすべて表示できます。",
+    "truncated": "古い順に、未決済の{term} 2,000件を表示しています",
     "noCautionRule": "お使いの国別パックには、要注意リストの確認済みのしきい値がまだないため、期限超過の案件は期限超過として表示されます。",
     "ruleSource": "ルールの出典",
     "newTab": "(新しいタブで開きます)",
-    "notVerified": "専門家による確認はまだです"
+    "notVerified": "専門家による確認はまだです",
+    "completeStage": "{stage}を完了する",
+    "invoiceDraftNote": "{count, plural, other {この下書きは、書類の請求書 # 件が対象です。}}",
+    "missingStepSr": "次に不足している手順",
+    "applyFilters": "絞り込みを適用"
   }
 }

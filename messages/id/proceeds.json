@@ -244,7 +244,8 @@
       "source": "sumber",
       "newTab": "(dibuka di tab baru)",
       "detail": "Diminta {actual} {unit}; batas {limit} {unit}"
-    }
+    },
+    "openedOne": "Menampilkan permohonan yang Anda buka."
   },
   "incentive": {
     "title": "Insentif",
@@ -544,14 +545,18 @@
       "reduction": "Susun pengurangan nilai"
     },
     "openRequest": "Buka permohonan {ref}",
-    "emptyTitle": "Tidak ada pemberitahuan ekspor yang terbuka",
-    "emptyBody": "Semua hasil ekspor sudah direalisasikan.",
-    "noMatchTitle": "Tidak ada pemberitahuan ekspor yang cocok",
-    "noMatchBody": "Hapus filter untuk melihat semua pemberitahuan ekspor yang terbuka.",
-    "truncated": "Menampilkan 2.000 pemberitahuan ekspor terbuka yang paling lama",
+    "emptyTitle": "Tidak ada catatan {term} yang terbuka",
+    "emptyBody": "Setiap {term} sudah direalisasikan.",
+    "noMatchTitle": "Tidak ada catatan {term} yang cocok",
+    "noMatchBody": "Hapus filter untuk melihat semua catatan {term} yang terbuka.",
+    "truncated": "Menampilkan 2.000 catatan {term} terbuka yang paling lama",
     "noCautionRule": "Paket negara Anda belum punya ambang daftar peringatan yang terkonfirmasi, sehingga yang terlambat tampil sebagai terlambat.",
     "ruleSource": "Sumber aturan",
     "newTab": "(terbuka di tab baru)",
-    "notVerified": "Belum dikonfirmasi oleh pakar"
+    "notVerified": "Belum dikonfirmasi oleh pakar",
+    "completeStage": "Selesaikan {stage}",
+    "invoiceDraftNote": "{count, plural, other {Draf ini mencakup # faktur dari dokumen.}}",
+    "missingStepSr": "Langkah berikutnya yang kurang",
+    "applyFilters": "Terapkan filter"
   }
 }

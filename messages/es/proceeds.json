@@ -244,7 +244,8 @@
       "source": "fuente",
       "newTab": "(se abre en una pestaña nueva)",
       "detail": "Solicitado {actual} {unit}; límite {limit} {unit}"
-    }
+    },
+    "openedOne": "Se muestra la solicitud que abriste."
   },
   "incentive": {
     "title": "Incentivos",
@@ -544,14 +545,18 @@
       "reduction": "Preparar reducción de valor"
     },
     "openRequest": "Abrir la solicitud {ref}",
-    "emptyTitle": "No hay shipping bills abiertos",
-    "emptyBody": "Todos los ingresos están realizados.",
-    "noMatchTitle": "Ningún shipping bill coincide",
-    "noMatchBody": "Quita los filtros para ver todos los shipping bills abiertos.",
-    "truncated": "Se muestran los 2.000 shipping bills abiertos más antiguos",
+    "emptyTitle": "No hay registros abiertos de {term}",
+    "emptyBody": "Todo {term} está realizado.",
+    "noMatchTitle": "Ningún registro de {term} coincide",
+    "noMatchBody": "Quita los filtros para ver todos los registros abiertos de {term}.",
+    "truncated": "Se muestran los 2.000 registros abiertos de {term} más antiguos",
     "noCautionRule": "Tu paquete de país aún no tiene un umbral confirmado para la lista de precaución, así que los vencidos aparecen como vencidos.",
     "ruleSource": "Fuente de la regla",
     "newTab": "(se abre en una pestaña nueva)",
-    "notVerified": "Aún sin confirmar por un experto"
+    "notVerified": "Aún sin confirmar por un experto",
+    "completeStage": "Completar {stage}",
+    "invoiceDraftNote": "{count, plural, one {Este borrador cubre # factura del documento.} other {Este borrador cubre # facturas del documento.}}",
+    "missingStepSr": "Siguiente paso que falta",
+    "applyFilters": "Aplicar filtros"
   }
 }

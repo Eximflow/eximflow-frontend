@@ -244,7 +244,8 @@
       "source": "來源",
       "newTab": "（於新分頁開啟）",
       "detail": "申請 {actual} {unit}；上限 {limit} {unit}"
-    }
+    },
+    "openedOne": "正在顯示你開啟的申請。"
   },
   "incentive": {
     "title": "獎勵計劃",
@@ -544,14 +545,18 @@
       "reduction": "草擬減值申請"
     },
     "openRequest": "開啟申請 {ref}",
-    "emptyTitle": "沒有未結的出口報關單",
-    "emptyBody": "所有款項均已收匯。",
-    "noMatchTitle": "沒有符合的出口報關單",
-    "noMatchBody": "清除篩選即可查看所有未結的出口報關單。",
-    "truncated": "顯示最早的 2,000 份未結出口報關單",
+    "emptyTitle": "沒有未結的{term}記錄",
+    "emptyBody": "所有{term}均已收匯。",
+    "noMatchTitle": "沒有符合的{term}記錄",
+    "noMatchBody": "清除篩選即可查看所有未結的{term}記錄。",
+    "truncated": "顯示最早的 2,000 筆未結{term}記錄",
     "noCautionRule": "你所在國家的規則包尚無已確認的關注名單門檻，因此逾期單據只顯示為逾期。",
     "ruleSource": "規則來源",
     "newTab": "（在新分頁中開啟）",
-    "notVerified": "尚未經專家確認"
+    "notVerified": "尚未經專家確認",
+    "completeStage": "完成{stage}",
+    "invoiceDraftNote": "{count, plural, other {此草稿涉及該單據的 # 張發票。}}",
+    "missingStepSr": "下一個缺少的步驟",
+    "applyFilters": "套用篩選"
   }
 }

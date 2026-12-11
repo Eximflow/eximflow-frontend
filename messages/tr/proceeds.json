@@ -244,7 +244,8 @@
       "source": "kaynak",
       "newTab": "(yeni sekmede açılır)",
       "detail": "Talep edilen {actual} {unit}; sınır {limit} {unit}"
-    }
+    },
+    "openedOne": "Açtığınız talep gösteriliyor."
   },
   "incentive": {
     "title": "Teşvikler",
@@ -544,14 +545,18 @@
       "reduction": "Değer indirimi taslağı hazırla"
     },
     "openRequest": "{ref} talebini aç",
-    "emptyTitle": "Açık ihracat beyannamesi yok",
-    "emptyBody": "Tüm ihracat bedelleri tahsil edildi.",
-    "noMatchTitle": "Eşleşen ihracat beyannamesi yok",
-    "noMatchBody": "Tüm açık ihracat beyannamelerini görmek için süzgeçleri temizleyin.",
-    "truncated": "En eski 2.000 açık ihracat beyannamesi gösteriliyor",
+    "emptyTitle": "Açık {term} kaydı yok",
+    "emptyBody": "Her {term} tahsil edildi.",
+    "noMatchTitle": "Eşleşen {term} kaydı yok",
+    "noMatchBody": "Tüm açık {term} kayıtlarını görmek için süzgeçleri temizleyin.",
+    "truncated": "En eski 2.000 açık {term} kaydı gösteriliyor",
     "noCautionRule": "Ülke paketinizde henüz onaylanmış bir uyarı listesi eşiği yok; bu yüzden gecikmiş kayıtlar gecikmiş olarak görünür.",
     "ruleSource": "Kuralın kaynağı",
     "newTab": "(yeni sekmede açılır)",
-    "notVerified": "Henüz bir uzman tarafından onaylanmadı"
+    "notVerified": "Henüz bir uzman tarafından onaylanmadı",
+    "completeStage": "{stage} adımını tamamla",
+    "invoiceDraftNote": "{count, plural, one {Bu taslak belgenin # faturasını kapsar.} other {Bu taslak belgenin # faturasını kapsar.}}",
+    "missingStepSr": "Sonraki eksik adım",
+    "applyFilters": "Süzgeçleri uygula"
   }
 }

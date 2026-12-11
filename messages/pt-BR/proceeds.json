@@ -244,7 +244,8 @@
       "source": "origem",
       "newTab": "(abre em nova aba)",
       "detail": "Pedido: {actual} {unit}; limite: {limit} {unit}"
-    }
+    },
+    "openedOne": "Mostrando a solicitação aberta."
   },
   "incentive": {
     "title": "Incentivos",
@@ -544,14 +545,18 @@
       "reduction": "Preparar redução de valor"
     },
     "openRequest": "Abrir a solicitação {ref}",
-    "emptyTitle": "Nenhuma declaração de exportação em aberto",
-    "emptyBody": "Todos os recursos já ingressaram.",
-    "noMatchTitle": "Nenhuma declaração de exportação corresponde",
-    "noMatchBody": "Limpe os filtros para ver todas as declarações de exportação em aberto.",
-    "truncated": "Mostrando as 2.000 declarações de exportação em aberto mais antigas",
+    "emptyTitle": "Nenhum registro em aberto de {term}",
+    "emptyBody": "Todo {term} já ingressou.",
+    "noMatchTitle": "Nenhum registro de {term} corresponde",
+    "noMatchBody": "Limpe os filtros para ver todos os registros em aberto de {term}.",
+    "truncated": "Mostrando os 2.000 registros em aberto de {term} mais antigos",
     "noCautionRule": "Seu pacote de país ainda não tem um limite confirmado para a lista de restrição, então os itens em atraso aparecem como em atraso.",
     "ruleSource": "Fonte da regra",
     "newTab": "(abre em nova aba)",
-    "notVerified": "Ainda não confirmado por um especialista"
+    "notVerified": "Ainda não confirmado por um especialista",
+    "completeStage": "Concluir {stage}",
+    "invoiceDraftNote": "{count, plural, one {Este rascunho cobre # fatura do documento.} other {Este rascunho cobre # faturas do documento.}}",
+    "missingStepSr": "Próximo passo que falta",
+    "applyFilters": "Aplicar filtros"
   }
 }

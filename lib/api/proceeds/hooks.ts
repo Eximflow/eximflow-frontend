@@ -26,11 +26,10 @@ import type {
   RemittancePage,
   RemittanceQuery,
   StageRecord,
-  ExportProceedsDetail,
-  ExportProceedsPage,
-  ExportProceedsQuery,
-  ExportProceedsRow,
 } from "./api";
+// --- #353 countdown (imports)
+import type { ExportProceedsDetail, ExportProceedsPage, ExportProceedsQuery, ExportProceedsRow } from "./api";
+// --- end #353
 import { proceedsApi } from "./mock";
 
 export const proceedsKeys = {

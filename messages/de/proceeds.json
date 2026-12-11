@@ -244,7 +244,8 @@
       "source": "Quelle",
       "newTab": "(öffnet in einem neuen Tab)",
       "detail": "Beantragt {actual} {unit}; Grenze {limit} {unit}"
-    }
+    },
+    "openedOne": "Angezeigt wird der geöffnete Antrag."
   },
   "incentive": {
     "title": "Förderungen",
@@ -544,14 +545,18 @@
       "reduction": "Wertminderung entwerfen"
     },
     "openRequest": "Antrag {ref} öffnen",
-    "emptyTitle": "Keine offenen Ausfuhranmeldungen",
-    "emptyBody": "Alle Erlöse sind realisiert.",
-    "noMatchTitle": "Keine passenden Ausfuhranmeldungen",
-    "noMatchBody": "Setzen Sie die Filter zurück, um alle offenen Ausfuhranmeldungen zu sehen.",
-    "truncated": "Angezeigt werden die 2.000 ältesten offenen Ausfuhranmeldungen",
+    "emptyTitle": "Keine offenen Einträge für {term}",
+    "emptyBody": "Jede Position ({term}) ist realisiert.",
+    "noMatchTitle": "Keine passenden Einträge für {term}",
+    "noMatchBody": "Setzen Sie die Filter zurück, um alle offenen Einträge für {term} zu sehen.",
+    "truncated": "Angezeigt werden die 2.000 ältesten offenen Einträge für {term}",
     "noCautionRule": "Für Ihr Länderpaket ist noch keine bestätigte Schwelle für die Warnliste hinterlegt, daher erscheinen überfällige Posten als überfällig.",
     "ruleSource": "Quelle der Regel",
     "newTab": "(öffnet in neuem Tab)",
-    "notVerified": "Noch nicht von einer Fachperson bestätigt"
+    "notVerified": "Noch nicht von einer Fachperson bestätigt",
+    "completeStage": "{stage} abschließen",
+    "invoiceDraftNote": "{count, plural, one {Dieser Entwurf betrifft # Rechnung des Belegs.} other {Dieser Entwurf betrifft # Rechnungen des Belegs.}}",
+    "missingStepSr": "Nächster fehlender Schritt",
+    "applyFilters": "Filter anwenden"
   }
 }
