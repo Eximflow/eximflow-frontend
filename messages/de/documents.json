@@ -271,7 +271,12 @@
     "reading": "Wird jetzt gelesen. Sie werden gebeten zu prüfen, was die KI nicht sicher wusste.",
     "typeFields": "Tragen Sie die wichtigen Felder auf der Dokumentseite ein.",
     "openReview": "Prüfen",
-    "open": "Öffnen"
+    "open": "Öffnen",
+    "source": {
+      "label": "Woher die Datei kommt",
+      "upload": "Hochladen",
+      "drive": "Vom Laufwerk"
+    }
   },
   "requirements": {
     "problems": {
