@@ -58,6 +58,7 @@ export const NAV: NavGroup[] = [
       { id: "enquiries", href: "/sales/enquiries", icon: "enquiry", permission: "trade:read", screens: ["ENQ-01"] },
       { id: "quotations", href: "/sales/quotations", icon: "quote", permission: "trade:read", screens: ["QUO-01"] },
       { id: "salesOrders", href: "/sales/orders", icon: "order", permission: "trade:read", match: ["/orders"], screens: ["SO-01"] },
+      { id: "returns", href: "/returns", icon: "order", permission: "trade:read", screens: ["RET-01"] }, // #147
     ],
   },
   {

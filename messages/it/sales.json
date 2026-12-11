@@ -1054,5 +1054,145 @@
       "save": "Salva decisione",
       "saved": "Decisione salvata per la riga {n}"
     }
+  },
+  "returns": {
+    "title": "Resi",
+    "one": "Reso",
+    "noun": "resi",
+    "returnGoods": "Rendi la merce",
+    "emptyTitle": "Ancora nessun reso",
+    "emptyBody": "Quando un acquirente rifiuta la merce, apri un reso dal menu Altro della spedizione. Comparirà qui.",
+    "emptyAction": "Apri le spedizioni",
+    "cols": {
+      "ref": "Reso",
+      "buyer": "Acquirente",
+      "shipment": "Spedizione",
+      "resolution": "Risoluzione",
+      "value": "Valore",
+      "created": "Aperto",
+      "status": "Stato"
+    },
+    "quick": {
+      "open": "Non conclusi",
+      "coming": "Merce di ritorno"
+    },
+    "status": {
+      "open": "Aperto",
+      "agreed": "Concordato",
+      "in_transit": "In transito",
+      "received": "Ricevuto",
+      "closed": "Chiuso",
+      "cancelled": "Annullato"
+    },
+    "reason": {
+      "quality": "Qualità",
+      "damage": "Danno",
+      "wrong_item": "Articolo sbagliato",
+      "short_shelf_life": "Scadenza ravvicinata",
+      "excess": "Quantità in eccesso",
+      "other": "Altro"
+    },
+    "resolution": {
+      "credit_note": "Nota di credito",
+      "replacement": "Sostituzione",
+      "repair": "Riparazione",
+      "discount_kept": "L’acquirente tiene la merce con uno sconto",
+      "write_off": "Svalutazione"
+    },
+    "tabs": {
+      "resolution": "Risoluzione",
+      "lines": "Righe"
+    },
+    "lines": {
+      "product": "Prodotto",
+      "quantity": "Quantità",
+      "reason": "Motivo",
+      "value": "Valore",
+      "total": "Totale"
+    },
+    "panel": {
+      "physical": "La merce ritorna",
+      "physicalYes": "Sì, la merce ci viene rispedita",
+      "physicalNo": "No, l’acquirente la tiene o la smaltisce",
+      "reason": "Motivo",
+      "creditNote": "Nota di credito",
+      "onInvoice": "fattura {number}",
+      "noCreditNote": "Creata quando il reso viene concordato",
+      "reimport": "Spedizione di reimportazione",
+      "noReimport": "Non ancora creata",
+      "replacementTitle": "Sostituzione",
+      "replacementAction": "Crea un ordine di sostituzione",
+      "replacementBody": "Gli ordini partono da un preventivo. Avviane uno per {buyer} con gli stessi prodotti; nulla viene precompilato.",
+      "repair": "Ripara la merce e rispediscila all’acquirente.",
+      "stock": "La merce rientrata non viene ancora registrata a magazzino. Registrala a mano come lotto, in blocco fino al controllo."
+    },
+    "agree": {
+      "action": "Concorda",
+      "needsFinance": "Concordare una nota di credito richiede l’accesso alla finanza. Chiedi a qualcuno della finanza di concordare questo reso.",
+      "needsTrade": "Concordare un reso richiede l’accesso al commercio."
+    },
+    "reimport": {
+      "action": "Crea spedizione di reimportazione"
+    },
+    "move": {
+      "in_transit": "Registra in transito",
+      "received": "Segna come ricevuto",
+      "closed": "Chiudi il reso",
+      "cancelled": "Annulla il reso",
+      "done": {
+        "in_transit": "Il reso è in transito",
+        "received": "Reso ricevuto",
+        "closed": "Reso chiuso",
+        "cancelled": "Reso annullato"
+      }
+    },
+    "record": {
+      "creditNoteCreated": "Nota di credito {number} creata",
+      "agreed": "Reso concordato",
+      "reimportCreated": "Spedizione di reimportazione {ref} creata",
+      "working": "In corso…",
+      "conflictTitle": "Modificato da un’altra persona",
+      "conflictBody": "Questo reso è cambiato dopo che l’hai aperto. Ricarica per vedere l’ultima versione, poi riprova.",
+      "reload": "Ricarica"
+    },
+    "invoice": {
+      "label": "Fattura della nota di credito",
+      "hint": "La nota di credito viene emessa su questa fattura.",
+      "none": "Questa spedizione non ha ancora una fattura. Crea prima la fattura.",
+      "placeholder": "Nessuna fattura scelta",
+      "save": "Salva fattura",
+      "saved": "Fattura salvata"
+    },
+    "cancel": {
+      "title": "Annullare questo reso?",
+      "description": "Un reso annullato non può essere riaperto.",
+      "keep": "Mantieni il reso",
+      "confirm": "Annulla il reso",
+      "reason": "Perché viene annullato?",
+      "required": "Indica perché annulli questo reso."
+    },
+    "drawer": {
+      "title": "Rendi la merce di {ref}",
+      "description": "Scegli cosa ritorna, perché e come viene regolato.",
+      "cancel": "Annulla",
+      "submit": "Apri il reso",
+      "loading": "Verifica di ciò che si può ancora rendere…",
+      "retry": "Riprova",
+      "nothing": "Di questa spedizione non si può più rendere nulla.",
+      "lines": "Righe della spedizione",
+      "lineFact": "Spedito {shipped} {unit} · restituibile {returnable}",
+      "quantity": "Quantità",
+      "reason": "Motivo",
+      "note": "Nota",
+      "resolution": "Risoluzione",
+      "physical": "La merce ritorna",
+      "physicalHint": "Attivalo se la merce ti viene rispedita. Potrai poi creare la spedizione di reimportazione.",
+      "created": "Reso {ref} aperto",
+      "errors": {
+        "noLines": "Scegli almeno una riga da rendere.",
+        "quantity": "Inserisci una quantità tra 0 e {available} {unit}.",
+        "exceeds": "Possono ancora tornare solo {available} {unit}."
+      }
+    }
   }
 }
