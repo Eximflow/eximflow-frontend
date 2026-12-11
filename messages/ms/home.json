@@ -333,7 +333,9 @@
     "title": "Wang yang berisiko",
     "loading": "Memuatkan wang yang berisiko",
     "total": "Jumlah yang berisiko",
+    "totalSelected": "Jumlah untuk jenis yang dipilih",
     "recovered": "Dipulihkan sejak {date}",
+    "recoveredSelected": "Dipulihkan sejak {date} (jenis yang dipilih)",
     "recoveredCard": "Dipulihkan tahun ini",
     "asOf": "Setakat {date}",
     "lastChecked": "Disemak kali terakhir {when}",
@@ -357,7 +359,7 @@
     "next": "Langkah seterusnya: {action}",
     "notConverted": "Belum ditukar",
     "record": "Buka rekod",
-    "truncated": "Memaparkan 200 item terbesar",
+    "truncated": "Memaparkan {shown} item terbesar daripada {count} item",
     "listLabel": "Item yang berisiko"
   }
 }

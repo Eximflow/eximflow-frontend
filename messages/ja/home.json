@@ -333,7 +333,9 @@
     "title": "危険にさらされているお金",
     "loading": "危険にさらされているお金を読み込み中",
     "total": "危険にさらされている合計",
+    "totalSelected": "選択した種類の合計",
     "recovered": "{date} 以降に回収済み",
+    "recoveredSelected": "{date} 以降に回収済み (選択した種類)",
     "recoveredCard": "今年回収済み",
     "asOf": "{date} 時点",
     "lastChecked": "最終確認 {when}",
@@ -357,7 +359,7 @@
     "next": "次の対応: {action}",
     "notConverted": "未換算",
     "record": "レコードを開く",
-    "truncated": "金額の大きい上位200件を表示しています",
+    "truncated": "{count} 件のうち金額の大きい上位 {shown} 件を表示しています",
     "listLabel": "危険にさらされている項目"
   }
 }

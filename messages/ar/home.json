@@ -333,7 +333,9 @@
     "title": "أموال معرّضة للخطر",
     "loading": "جارٍ تحميل الأموال المعرّضة للخطر",
     "total": "إجمالي المعرّض للخطر",
+    "totalSelected": "الإجمالي للأنواع المحددة",
     "recovered": "تم استردادها منذ {date}",
+    "recoveredSelected": "تم استردادها منذ {date} (الأنواع المحددة)",
     "recoveredCard": "تم استردادها هذا العام",
     "asOf": "حتى {date}",
     "lastChecked": "آخر فحص {when}",
@@ -357,7 +359,7 @@
     "next": "الخطوة التالية: {action}",
     "notConverted": "غير محوَّل",
     "record": "فتح السجل",
-    "truncated": "عرض أكبر 200 عنصر",
+    "truncated": "عرض أكبر {shown} عنصرًا من أصل {count}",
     "listLabel": "عناصر معرّضة للخطر"
   }
 }

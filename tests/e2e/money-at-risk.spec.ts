@@ -29,7 +29,7 @@ test.describe("money at risk", () => {
     await expect(card.getByText("9 items", { exact: true })).toBeVisible();
     await expect(card.getByText("Recovered this year", { exact: true })).toBeVisible();
     await expect(card.locator("[data-risk-top]")).toHaveCount(3);
-    await card.getByRole("link", { name: /See all/ }).filter({ visible: true }).click();
+    await card.getByRole("link", { name: "See all", exact: true }).filter({ visible: true }).click();
     await expect(page).toHaveURL(/\/money-at-risk$/);
     await expect(page.getByRole("heading", { level: 1, name: "Money at risk", exact: true })).toBeAttached();
     await expect(rows(page)).toHaveCount(9);
@@ -49,6 +49,9 @@ test.describe("money at risk", () => {
     await tab(page, "scrip_expiring").click();
     await expect(page).toHaveURL(/\/money-at-risk\?kind=scrip_expiring$/);
     await expect(rows(page)).toHaveCount(1);
+    await expect(totals.getByText("Total for the selected kinds", { exact: true })).toBeVisible();
+    // The other chips keep their own counts and totals while one kind is picked.
+    await expect(tab(page, "proceeds_deadline")).toContainText("USD 40,000.00");
     await tab(page, "refund_held").click();
     await expect(page).toHaveURL(/kind=scrip_expiring&kind=refund_held$/);
     await expect(rows(page)).toHaveCount(2);
@@ -70,15 +73,14 @@ test.describe("money at risk", () => {
     await expect(rows(page)).toHaveCount(9);
   });
 
-  test("a viewer is told they have no access, and the dashboard card hides the amounts", async ({ page }) => {
+  test("a viewer is told they have no access, and the dashboard has no money-at-risk card", async ({ page }) => {
     await as(page, "demo_viewer");
     await page.goto("/money-at-risk");
-    await expect(page.getByText("You don't have access to this")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Check again" })).toHaveCount(0);
+    await expect(page.getByText("You don't have access to this", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Check again", exact: true })).toHaveCount(0);
     await page.goto("/dashboards/owner");
-    const card = page.locator('[data-block="money-at-risk"]');
-    await expect(card.getByText("Hidden for your role").first()).toBeVisible();
-    await expect(card.locator("[data-risk-top]")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Export turnover", exact: true })).toBeVisible();
+    await expect(page.locator('[data-block="money-at-risk"]')).toHaveCount(0);
   });
 
   test("fits the screen: no sideways scroll, kind tabs scroll in their own row on a phone, targets of 44 px or more", async ({ page }) => {

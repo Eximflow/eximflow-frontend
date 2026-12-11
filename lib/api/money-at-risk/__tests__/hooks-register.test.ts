@@ -11,3 +11,13 @@ describe("money at risk hooks", () => {
     expect(hasMockOp("refresh_money_at_risk")).toBe(true);
   });
 });
+
+describe("money at risk stream", () => {
+  it("money_at_risk.refreshed refreshes the lists and the dashboard", async () => {
+    await import("..");
+    const { keysForEvent } = await import("@/lib/api/stream/registry");
+    const keys = keysForEvent({ type: "money_at_risk.refreshed", subject_type: null, subject_id: null, payload: {} } as never);
+    expect(keys).toContainEqual(["money-at-risk"]);
+    expect(keys).toContainEqual(["dashboards"]);
+  });
+});

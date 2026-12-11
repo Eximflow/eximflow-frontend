@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
 import { defineMockOp } from "@/lib/api/core/ops";
-import { moneyAtRiskFixture, type MoneyAtRisk, type MoneyAtRiskKind } from "@/lib/api/money-at-risk";
+import type { MoneyAtRisk, MoneyAtRiskKind } from "@/lib/api/money-at-risk";
+import { moneyAtRiskFixture } from "@/lib/api/money-at-risk/fixtures";
+import { moneyAtRiskKeys } from "@/lib/api/money-at-risk/keys";
 import { registerMoneyAtRiskMockOps, resetMoneyAtRiskMock } from "@/lib/api/money-at-risk/mock";
 import { problem } from "@/lib/api/setup/mock-kit";
 import { setCurrentDemo } from "@/lib/auth/demo";
@@ -58,14 +60,15 @@ describe("MoneyAtRiskScreen", () => {
     const d = moneyAtRiskFixture();
     // Totals: per currency, never added; the base is missing because AED has no rate.
     const totals = document.querySelector('[data-block="totals"]') as HTMLElement;
-    expect(within(totals).getByText("INR 4,69,513.80")).toBeInTheDocument();
-    expect(within(totals).getByText("USD 52,400.80")).toBeInTheDocument();
-    expect(within(totals).getByText("AED 3,400.45")).toBeInTheDocument();
+    expect(within(totals).getByText("INR 4,69,500.00")).toBeInTheDocument();
+    expect(within(totals).getByText("USD 52,400.00")).toBeInTheDocument();
+    expect(within(totals).getByText("AED 3,400.00")).toBeInTheDocument();
     expect(within(totals).getByText("Not converted: no rate for AED")).toBeInTheDocument();
     // Recovered since the fiscal year start.
     expect(within(totals).getByText(/^Recovered since 1 Apr \d{4}$/)).toBeInTheDocument();
-    expect(totals.querySelector("[data-recovered]")!.textContent).toBe("INR 50,000.40");
-    expect(within(totals).getByText(/^As of \d{1,2} \w{3} \d{4}$/)).toBeInTheDocument();
+    expect(totals.querySelector("[data-recovered]")!.textContent).toBe("INR 50,000.00");
+    expect(document.querySelector("[data-as-of]")!.textContent).toMatch(/^As of \d{1,2} \w{3} \d{4}$/);
+    expect(totals.querySelector("[data-count]")!.textContent).toBe("9 items");
     // Rates used footer and the missing rate.
     expect(screen.getByText(/USD 84\.100000 \(as of/)).toBeInTheDocument();
     expect(screen.getByRole("note").textContent).toBe("No listed rate for AED: those amounts are not converted.");
@@ -76,7 +79,7 @@ describe("MoneyAtRiskScreen", () => {
       const chip = tabs.querySelector(`[data-kind-tab="${k.kind}"]`) as HTMLElement;
       expect(chip.textContent).toContain(k.label);
     }
-    expect((tabs.querySelector('[data-kind-tab="proceeds_deadline"]') as HTMLElement).textContent).toContain("USD 40,000.20");
+    expect((tabs.querySelector('[data-kind-tab="proceeds_deadline"]') as HTMLElement).textContent).toContain("USD 40,000.00");
     // Items in the server's order.
     expect(rows().map((r) => r.getAttribute("data-risk-row"))).toEqual(d.items.map((i) => i.key));
     expect(screen.getByRole("heading", { name: "Money at risk", level: 1 })).toBeInTheDocument();
@@ -121,8 +124,8 @@ describe("MoneyAtRiskScreen", () => {
     const line = byKind("proceeds_deadline");
     expect(within(p).getByText("Proceeds deadline")).toBeInTheDocument();
     expect(within(p).getByRole("link", { name: "INV-26-0141" })).toHaveAttribute("href", line.subject.href);
-    expect(within(p).getByText("$40,000.20")).toBeInTheDocument();
-    expect(p.querySelector("[data-base]")!.textContent).toBe("≈ ₹33,64,016.82");
+    expect(within(p).getByText("USD 40,000.00")).toBeInTheDocument();
+    expect(p.querySelector("[data-base]")!.textContent).toBe("≈ INR 33,64,000.00");
     expect(within(p).getByText("9 days overdue")).toBeInTheDocument();
     expect(within(p).getByText(line.explanation)).toBeInTheDocument();
     expect(within(p).getByText("Next step: Ask the bank for an extension")).toBeInTheDocument();
@@ -141,16 +144,71 @@ describe("MoneyAtRiskScreen", () => {
     expect(aed.querySelector("[data-base]")).toBeNull();
     // The two newer kinds show the server's labels and next steps as sent.
     expect(within(row("refund_held")).getByText("Next step: Follow up the refund")).toBeInTheDocument();
-    expect(within(aed).getByText("Next step: Dispute the charges with the bank")).toBeInTheDocument();
+    expect(within(aed).getByText("Next step: Ask the bank to refund the excess")).toBeInTheDocument();
     // Never "agent", never a claim that EximFlow recovered anything on its own.
     expect(document.body.textContent).not.toMatch(/agent/i);
     expect(screen.queryByText("200 largest", { exact: false })).toBeNull();
   });
 
-  it("truncated says so", async () => {
-    listAnswer = (k) => ({ ...fixture(k), truncated: true });
+  it("truncated says how many are shown of how many exist, not a fixed 200; the count is the server's, not the list's", async () => {
+    listAnswer = (k) => {
+      const d = fixture(k);
+      // A rule hit its cap: 9 lines listed, the totals count 140.
+      return { ...d, truncated: true, kinds: d.kinds.map((x, i) => (i === 0 ? { ...x, count: 132 } : x)) };
+    };
     renderWithProviders(<MoneyAtRiskScreen />);
-    expect(await screen.findByText("Showing the 200 largest items")).toBeInTheDocument();
+    expect(await screen.findByText("Showing the 9 largest of 140 items")).toBeInTheDocument();
+    expect(document.querySelector("[data-count]")!.textContent).toBe("140 items");
+  });
+
+  it("a filtered view relabels the total and recovered, and the chips keep every kind's own count from the unfiltered list", async () => {
+    nav.params = new URLSearchParams("kind=scrip_expiring");
+    renderWithProviders(<MoneyAtRiskScreen />);
+    await screen.findByRole("heading", { name: "Rates used" });
+    const totals = document.querySelector('[data-block="totals"]') as HTMLElement;
+    expect(within(totals).getByText("Total for the selected kinds")).toBeInTheDocument();
+    expect(within(totals).getByText(/^Recovered since 1 Apr \d{4} \(selected kinds\)$/)).toBeInTheDocument();
+    expect(within(totals).queryByText("Total at risk")).toBeNull();
+    // The filtered answer has zero counts for the other kinds (as the server sends), yet every chip still shows its own count.
+    expect(rows()).toHaveLength(1);
+    const chip = (k: string) => document.querySelector(`[data-kind-tab="${k}"]`) as HTMLElement;
+    expect(chip("proceeds_deadline").textContent).toContain("1");
+    expect(chip("proceeds_deadline").textContent).toContain("USD 40,000.00");
+    expect(chip("scrip_expiring").textContent).toContain("INR 60,000.00");
+    expect(listed.some((k) => k.length === 0)).toBe(true);
+    expect(listed.some((k) => k.length === 1)).toBe(true);
+  });
+
+  it("changing the filter keeps the screen and the pressed chip (focus) while the new list loads", async () => {
+    const view = renderWithProviders(<MoneyAtRiskScreen />);
+    await screen.findByRole("heading", { name: "Rates used" });
+    const chip = () => document.querySelector('[data-kind-tab="scrip_expiring"]') as HTMLElement;
+    chip().focus();
+    let release: (v: MoneyAtRisk) => void = () => {};
+    listAnswer = (k) => (k.length ? new Promise<MoneyAtRisk>((r) => (release = r)) : fixture(k));
+    fireEvent.click(chip());
+    nav.params = new URLSearchParams("kind=scrip_expiring");
+    view.rerender(<MoneyAtRiskScreen />);
+    await waitFor(() => expect(listed.at(-1)).toEqual(["scrip_expiring"]));
+    // Still the old list, the same chip element with focus, no skeleton.
+    expect(screen.queryByRole("status", { name: "Loading money at risk" })).toBeNull();
+    expect(document.activeElement).toBe(chip());
+    expect(rows()).toHaveLength(9);
+    expect(document.querySelector("ul[aria-busy='true']")).not.toBeNull();
+    release(fixture(["scrip_expiring"]));
+    await waitFor(() => expect(rows()).toHaveLength(1));
+    expect(document.activeElement).toBe(chip());
+  });
+
+  it("RiskRow has a slot for a sentence after the explanation and one for actions", () => {
+    const line = moneyAtRiskFixture().items[0];
+    renderWithProviders(<ul><RiskRow line={line} baseCurrency="INR" aside={<p data-testid="aside">AI sentence</p>} actions={<button type="button">Draft</button>} /></ul>);
+    const p = screen.getByText(line.explanation);
+    expect(p.nextElementSibling).toBe(screen.getByTestId("aside"));
+    // The record link is 44 px only for touch layouts, not on every desktop row.
+    const link = screen.getByRole("link", { name: line.subject.ref! });
+    expect(link.className).toContain("touch:min-h-11");
+    expect(link.className).not.toMatch(/(^|\s)min-h-11/);
   });
 
   it("RiskRow keeps an actions slot for the AI draft button", () => {
@@ -183,6 +241,28 @@ describe("MoneyAtRiskScreen", () => {
     await waitFor(() => expect(rows()).toHaveLength(2));
     expect(document.querySelector("[data-last-checked]")!.textContent).toBe("Last checked now");
     expect(screen.getByRole("button", { name: "Check again" })).toBeEnabled();
+  });
+
+  it("a refresh lands under the kinds it was sent with, even if the filter changes while it runs", async () => {
+    let release: (v: MoneyAtRisk) => void = () => {};
+    defineMockOp("refresh_money_at_risk", () => new Promise<MoneyAtRisk>((res) => (release = res)));
+    nav.params = new URLSearchParams("kind=scrip_expiring");
+    const view = renderWithProviders(<MoneyAtRiskScreen />);
+    await screen.findByRole("heading", { name: "Rates used" });
+    const write = vi.spyOn(view.client, "setQueryData");
+    fireEvent.click(screen.getByRole("button", { name: "Check again" }));
+    await screen.findByRole("button", { name: "Checking…" });
+    // The person moves to another filter before the answer comes.
+    nav.params = new URLSearchParams("kind=refund_held");
+    view.rerender(<MoneyAtRiskScreen />);
+    await waitFor(() => expect(listed.at(-1)).toEqual(["refund_held"]));
+    const answer = { ...fixture(["scrip_expiring"]), generated_at: "2030-01-01T00:00:00.000Z" };
+    release(answer);
+    await screen.findByText("Checked again");
+    // Written under the filter it was sent with (the test client drops unobserved entries at once, so watch the write).
+    expect(write).toHaveBeenCalledTimes(1);
+    expect(write.mock.calls[0][0]).toEqual(moneyAtRiskKeys.list({ kinds: ["scrip_expiring"] }));
+    expect(write.mock.calls[0][1]).toBe(answer);
   });
 
   it("ac4_check_again: absent without finance:write; a 403 shows the permission text and no toast", async () => {

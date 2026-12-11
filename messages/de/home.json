@@ -333,7 +333,9 @@
     "title": "Gefährdetes Geld",
     "loading": "Gefährdetes Geld wird geladen",
     "total": "Gesamt gefährdet",
+    "totalSelected": "Summe für die gewählten Arten",
     "recovered": "Zurückgeholt seit {date}",
+    "recoveredSelected": "Zurückgeholt seit {date} (gewählte Arten)",
     "recoveredCard": "In diesem Jahr zurückgeholt",
     "asOf": "Stand {date}",
     "lastChecked": "Zuletzt geprüft {when}",
@@ -357,7 +359,7 @@
     "next": "Nächster Schritt: {action}",
     "notConverted": "Nicht umgerechnet",
     "record": "Datensatz öffnen",
-    "truncated": "Die 200 größten Posten werden angezeigt",
+    "truncated": "Die {shown} größten von {count} Posten werden angezeigt",
     "listLabel": "Gefährdete Posten"
   }
 }

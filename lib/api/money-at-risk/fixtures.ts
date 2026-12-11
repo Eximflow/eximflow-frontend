@@ -19,42 +19,42 @@ const id = (n: number) => `d1000000-0000-4000-8000-${String(n).padStart(12, "0")
 
 const KIND_LABELS: Record<MoneyAtRiskKind, string> = {
   incentive_unclaimed: "Incentives not claimed",
-  incentive_not_credited: "Incentives claimed, not credited",
-  scrip_expiring: "Scrips about to expire",
+  incentive_not_credited: "Incentives not credited",
+  scrip_expiring: "Scrips expiring",
   proceeds_deadline: "Proceeds deadline",
-  ebrc_missing: "Bank certificate missing",
+  ebrc_missing: "Realisation certificate missing",
   forward_cover_unused: "Forward cover unused",
-  lc_presentation_closing: "Letter of credit closing",
-  refund_held: "IGST refunds held",
-  bank_overcharge: "Bank charges above the agreed tariff",
+  lc_presentation_closing: "LC presentation closing",
+  refund_held: "Refunds held",
+  bank_overcharge: "Bank charges above tariff",
 };
 
 const ACTION_LABELS: Record<SuggestedActionCode, string> = {
   file_claim: "File the claim",
-  clear_blocker: "Clear what is blocking the claim",
+  clear_blocker: "Clear what blocks the claim",
   follow_up_claim: "Follow up the claim",
-  use_or_transfer_scrip: "Use or transfer the scrip",
+  use_or_transfer_scrip: "Use or sell the scrip",
   request_extension: "Ask the bank for an extension",
   chase_buyer: "Chase the buyer",
   chase_bank_certificate: "Ask the bank for the certificate",
   use_or_roll_over_cover: "Use or roll over the cover",
   present_documents: "Present the documents",
   follow_up_refund: "Follow up the refund",
-  dispute_bank_charges: "Dispute the charges with the bank",
+  dispute_bank_charges: "Ask the bank to refund the excess",
 };
 
 type Seed = { n: number; kind: MoneyAtRiskKind; currency: string; amount: number; due: number | null; subject: [type: string, ref: string, href: string]; code: SuggestedActionCode; text: string; seen: number };
 
 const SEEDS: Seed[] = [
-  { n: 1, kind: "incentive_unclaimed", currency: "INR", amount: 168512.5, due: 12, subject: ["shipping_bill", "SB-4821907", "/customs/shipping-bills"], code: "file_claim", text: "RoDTEP of INR 1,68,512.50 on shipping bill SB-4821907 is not claimed yet; the claim window closes soon.", seen: -20 },
-  { n: 2, kind: "incentive_not_credited", currency: "INR", amount: 150000.25, due: null, subject: ["incentive_claim", "RODTEP-0092", "/payments/incentives"], code: "follow_up_claim", text: "INR 1,50,000.25 claimed 41 days ago has not been credited.", seen: -41 },
-  { n: 3, kind: "scrip_expiring", currency: "INR", amount: 60000.75, due: 9, subject: ["scrip", "SCRIP-2210", "/payments/incentives"], code: "use_or_transfer_scrip", text: "A scrip worth INR 60,000.75 expires soon and is still unused.", seen: -6 },
-  { n: 4, kind: "proceeds_deadline", currency: "USD", amount: 40000.2, due: -9, subject: ["invoice", "INV-26-0141", "/payments/invoices/7d2f0000-0000-4000-8000-000000000141"], code: "request_extension", text: "USD 40,000.20 from Northwind Trading GmbH was due to be realised by the deadline; ask your bank to extend the period before it is reported.", seen: -38 },
-  { n: 5, kind: "ebrc_missing", currency: "USD", amount: 6200.35, due: 0, subject: ["invoice", "INV-26-0133", "/payments/invoices/7d2f0000-0000-4000-8000-000000000133"], code: "chase_bank_certificate", text: "The bank certificate for USD 6,200.35 realised is still missing.", seen: -14 },
-  { n: 6, kind: "forward_cover_unused", currency: "USD", amount: 4800.1, due: 30, subject: ["forward_contract", "FWD-0048", "/payments/forward-contracts"], code: "use_or_roll_over_cover", text: "A forward cover of USD 4,800.10 has no invoice against it.", seen: -3 },
-  { n: 7, kind: "lc_presentation_closing", currency: "USD", amount: 1400.15, due: 4, subject: ["letter_of_credit", "LC-2026-019", "/letters-of-credit"], code: "present_documents", text: "Documents under LC-2026-019 (USD 1,400.15) must be presented within 4 days.", seen: -2 },
-  { n: 8, kind: "refund_held", currency: "INR", amount: 91000.3, due: null, subject: ["refund", "RFD-0007", "/payments/incentives"], code: "follow_up_refund", text: "An IGST refund of INR 91,000.30 has been held since filing.", seen: -52 },
-  { n: 9, kind: "bank_overcharge", currency: "AED", amount: 3400.45, due: null, subject: ["bank_statement", "STMT-1109", "/payments/bank-charges"], code: "dispute_bank_charges", text: "The bank charged AED 3,400.45 more than the agreed tariff.", seen: -8 },
+  { n: 1, kind: "incentive_unclaimed", currency: "INR", amount: 168500, due: 12, subject: ["shipping_bill", "SB-4821907", "/customs/shipping-bills"], code: "file_claim", text: "RoDTEP of INR 1,68,500.00 on shipping bill SB-4821907 is not claimed yet; the claim window closes soon.", seen: -20 },
+  { n: 2, kind: "incentive_not_credited", currency: "INR", amount: 150000, due: null, subject: ["incentive_claim", "RODTEP-0092", "/payments/incentives"], code: "follow_up_claim", text: "INR 1,50,000.00 claimed 41 days ago has not been credited.", seen: -41 },
+  { n: 3, kind: "scrip_expiring", currency: "INR", amount: 60000, due: 9, subject: ["scrip", "SCRIP-2210", "/payments/incentives"], code: "use_or_transfer_scrip", text: "A scrip worth INR 60,000.00 expires soon and is still unused.", seen: -6 },
+  { n: 4, kind: "proceeds_deadline", currency: "USD", amount: 40000, due: -9, subject: ["invoice", "INV-26-0141", "/payments/invoices/7d2f0000-0000-4000-8000-000000000141"], code: "request_extension", text: "USD 40,000.00 from Northwind Trading GmbH was due to be realised by the deadline; ask your bank to extend the period before it is reported.", seen: -38 },
+  { n: 5, kind: "ebrc_missing", currency: "USD", amount: 6200, due: 0, subject: ["invoice", "INV-26-0133", "/payments/invoices/7d2f0000-0000-4000-8000-000000000133"], code: "chase_bank_certificate", text: "The bank certificate for USD 6,200.00 realised is still missing.", seen: -14 },
+  { n: 6, kind: "forward_cover_unused", currency: "USD", amount: 4800, due: 30, subject: ["forward_contract", "FWD-0048", "/payments/forward-contracts"], code: "use_or_roll_over_cover", text: "A forward cover of USD 4,800.00 has no invoice against it.", seen: -3 },
+  { n: 7, kind: "lc_presentation_closing", currency: "USD", amount: 1400, due: 4, subject: ["letter_of_credit", "LC-2026-019", "/letters-of-credit"], code: "present_documents", text: "Documents under LC-2026-019 (USD 1,400.00) must be presented within 4 days.", seen: -2 },
+  { n: 8, kind: "refund_held", currency: "INR", amount: 91000, due: null, subject: ["refund", "RFD-0007", "/payments/incentives"], code: "follow_up_refund", text: "An IGST refund of INR 91,000.00 has been held since filing.", seen: -52 },
+  { n: 9, kind: "bank_overcharge", currency: "AED", amount: 3400, due: null, subject: ["bank_statement", "STMT-1109", "/payments/bank-charges"], code: "dispute_bank_charges", text: "The bank charged AED 3,400.00 more than the agreed tariff.", seen: -8 },
 ];
 
 const baseOf = (currency: string, amount: number): number | null => (currency === "INR" ? amount : currency === "USD" ? amount * USD_INR : null);
@@ -104,21 +104,29 @@ export function figureOf(lines: readonly Pick<MoneyAtRiskLine, "currency" | "amo
 
 const RATES = (): FxRateUsed[] => [{ currency: "USD", base_currency: "INR", rate: "84.100000", rate_date: day(-1), basis: "rate_table", basis_label: "Listed rate", inverse: false, fx_rate_id: null, source: "reference" }];
 
-/** `kinds` limits the items and the total; `kinds[]` always lists every kind. */
+/** Which kind the recovered figure belongs to (a credited incentive): filtering by kind filters it too, as on the server. */
+const RECOVERED_KIND: MoneyAtRiskKind = "incentive_not_credited";
+const RECOVERED = { currency: "INR", amount: "50000.0000", base_amount: "50000.0000" };
+
+/**
+ * Like the server: `kinds` filters the items, and `kinds[]`, `total`, `recovered` and `missing_rates` are all worked
+ * out over the filtered items (an unselected kind comes back with count 0 and an empty total).
+ */
 export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], generatedAt: string = new Date().toISOString()): MoneyAtRisk {
   const all = SEEDS.map(line).sort(byRisk);
   const items = kinds.length ? all.filter((l) => kinds.includes(l.kind)) : all;
+  const recovered = !kinds.length || kinds.includes(RECOVERED_KIND) ? [RECOVERED] : [];
   return {
     generated_at: generatedAt,
     as_of: day(0),
     base_currency: "INR",
     rates: RATES(),
-    missing_rates: ["AED"],
+    missing_rates: [...new Set(items.filter((l) => l.base_amount === null).map((l) => l.currency))],
     total: figureOf(items),
-    recovered: { amounts: [{ currency: "INR", amount: "50000.4000", count: 1 }], base: "50000.4000", missing_rates: [] },
+    recovered: figureOf(recovered),
     recovered_since: periodStart(),
     kinds: MONEY_AT_RISK_KINDS.map((kind) => {
-      const of = all.filter((l) => l.kind === kind);
+      const of = items.filter((l) => l.kind === kind);
       return { kind, label: KIND_LABELS[kind], count: of.length, total: figureOf(of) };
     }),
     items,
@@ -132,9 +140,8 @@ function periodStart(): string {
   return `${m >= 4 ? y : y - 1}-04-01`;
 }
 
-/** The owner dashboard's `money_at_risk` block; `visible: false` is what a person without `finance:read` gets. */
-export function moneyAtRiskBlockFixture(visible = true): MoneyAtRiskBlock {
+/** The owner dashboard's `money_at_risk` block (the server sends `null` instead without `finance:read`). */
+export function moneyAtRiskBlockFixture(): MoneyAtRiskBlock {
   const d = moneyAtRiskFixture();
-  const hide = (f: MoneyFigure): MoneyFigure => ({ amounts: f.amounts.map((a) => ({ ...a, amount: null })), base: null, missing_rates: [] });
-  return { total: visible ? d.total : hide(d.total), recovered: visible ? d.recovered : d.recovered && hide(d.recovered), count: d.items.length, href: "/money-at-risk" };
+  return { total: d.total, recovered: d.recovered, count: d.items.length, href: "/money-at-risk" };
 }

@@ -333,7 +333,9 @@
     "title": "Dinero en riesgo",
     "loading": "Cargando el dinero en riesgo",
     "total": "Total en riesgo",
+    "totalSelected": "Total de los tipos seleccionados",
     "recovered": "Recuperado desde el {date}",
+    "recoveredSelected": "Recuperado desde el {date} (tipos seleccionados)",
     "recoveredCard": "Recuperado este año",
     "asOf": "A fecha de {date}",
     "lastChecked": "Última comprobación {when}",
@@ -357,7 +359,7 @@
     "next": "Siguiente paso: {action}",
     "notConverted": "Sin convertir",
     "record": "Abrir el registro",
-    "truncated": "Se muestran las 200 partidas más grandes",
+    "truncated": "Se muestran las {shown} partidas más grandes de {count}",
     "listLabel": "Partidas en riesgo"
   }
 }

@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
 import { defineMockOp } from "@/lib/api/core/ops";
-import { moneyAtRiskBlockFixture, moneyAtRiskFixture, type MoneyAtRisk } from "@/lib/api/money-at-risk";
+import type { MoneyAtRisk } from "@/lib/api/money-at-risk";
+import { moneyAtRiskBlockFixture, moneyAtRiskFixture } from "@/lib/api/money-at-risk/fixtures";
 import { registerMoneyAtRiskMockOps } from "@/lib/api/money-at-risk/mock";
 import { ownerDashboardFixture } from "@/lib/api/owner-dashboard";
 import { problem } from "@/lib/api/setup/mock-kit";
@@ -40,8 +41,8 @@ describe("MoneyAtRiskCard (on the owner dashboard)", () => {
     renderWithProviders(<MoneyAtRiskCard block={block} baseCurrency="INR" />);
     const card = document.querySelector('[data-block="money-at-risk"]') as HTMLElement;
     expect(within(card).getByRole("heading", { name: "Money at risk" })).toBeInTheDocument();
-    expect(within(card).getByText("INR 4,69,513.80")).toBeInTheDocument();
-    expect(card.querySelector("[data-recovered]")!.textContent).toBe("INR 50,000.40");
+    expect(within(card).getByText("INR 4,69,500.00")).toBeInTheDocument();
+    expect(card.querySelector("[data-recovered]")!.textContent).toBe("INR 50,000.00");
     expect(within(card).getByText("Recovered this year")).toBeInTheDocument();
     expect(card.querySelector("[data-count]")!.textContent).toBe("9 items");
     expect(within(card).getByRole("link", { name: /See all/ })).toHaveAttribute("href", "/money-at-risk");
@@ -58,16 +59,34 @@ describe("MoneyAtRiskCard (on the owner dashboard)", () => {
     expect(screen.queryByText("Recovered this year")).toBeNull();
   });
 
-  it("ac5_card: without finance:read the amounts are hidden and the list is never asked for", async () => {
+  it("ac5_card: without finance:read the server sends no block, so the card is absent and the list is never asked for", async () => {
     setCurrentDemo("demo_sales");
-    const block = moneyAtRiskBlockFixture(false);
+    // What the owner dashboard hands the card for this person (mock mode serves null, as the server does).
+    const block = ownerDashboardFixture("month", false).money_at_risk;
+    expect(block).toBeNull();
     renderWithProviders(<MoneyAtRiskCard block={block} baseCurrency="INR" />);
-    const card = document.querySelector('[data-block="money-at-risk"]') as HTMLElement;
-    await waitFor(() => expect(within(card).getAllByText("Hidden for your role").length).toBeGreaterThan(0));
-    expect(card.querySelector("[data-count]")!.textContent).toBe("9 items");
-    expect(card.querySelector("[data-top-items]")).toBeNull();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(document.querySelector('[data-block="money-at-risk"]')).toBeNull();
     expect(calls).toBe(0);
-    expect(card.textContent).not.toMatch(/\d,\d{2}/);
+  });
+
+  it("with nothing at risk the card says so, has no list and asks for none", async () => {
+    const none = { total: { amounts: [], base: "0", missing_rates: [] }, recovered: null, count: 0, href: "/money-at-risk" };
+    renderWithProviders(<MoneyAtRiskCard block={none} baseCurrency="INR" />);
+    const card = document.querySelector('[data-block="money-at-risk"]') as HTMLElement;
+    expect(within(card).getByText("Nothing at risk right now")).toBeInTheDocument();
+    expect(card.querySelector("ul")).toBeNull();
+    expect(card.querySelector("[data-top-items]")).toBeNull();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(calls).toBe(0);
+  });
+
+  it("a top item without a due date shows no empty days line", async () => {
+    renderWithProviders(<MoneyAtRiskCard block={moneyAtRiskBlockFixture()} baseCurrency="INR" />);
+    await waitFor(() => expect(document.querySelectorAll("[data-risk-top]")).toHaveLength(3));
+    for (const li of document.querySelectorAll("[data-risk-top]")) {
+      for (const span of li.querySelectorAll("span")) expect(span.textContent).not.toBe("");
+    }
   });
 
   it("ac5_card: the top items have their own loading and error state", async () => {
@@ -75,7 +94,7 @@ describe("MoneyAtRiskCard (on the owner dashboard)", () => {
     renderWithProviders(<MoneyAtRiskCard block={moneyAtRiskBlockFixture()} baseCurrency="INR" />);
     expect(await screen.findByRole("status", { name: "Loading money at risk" })).toHaveAttribute("aria-busy", "true");
     // The figures from the dashboard read are already there.
-    expect(screen.getByText("INR 4,69,513.80")).toBeInTheDocument();
+    expect(screen.getByText("INR 4,69,500.00")).toBeInTheDocument();
     cleanup();
 
     let fail = true;
@@ -85,7 +104,7 @@ describe("MoneyAtRiskCard (on the owner dashboard)", () => {
     };
     renderWithProviders(<MoneyAtRiskCard block={moneyAtRiskBlockFixture()} baseCurrency="INR" />);
     expect(await screen.findByText("This didn't load")).toBeInTheDocument();
-    expect(screen.getByText("INR 4,69,513.80")).toBeInTheDocument();
+    expect(screen.getByText("INR 4,69,500.00")).toBeInTheDocument();
     fail = false;
     fireEvent.click(screen.getByRole("button", { name: /Try again/ }));
     await waitFor(() => expect(document.querySelectorAll("[data-risk-top]")).toHaveLength(3));

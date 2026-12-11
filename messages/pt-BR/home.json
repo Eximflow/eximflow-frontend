@@ -333,7 +333,9 @@
     "title": "Dinheiro em risco",
     "loading": "Carregando o dinheiro em risco",
     "total": "Total em risco",
+    "totalSelected": "Total dos tipos selecionados",
     "recovered": "Recuperado desde {date}",
+    "recoveredSelected": "Recuperado desde {date} (tipos selecionados)",
     "recoveredCard": "Recuperado este ano",
     "asOf": "Em {date}",
     "lastChecked": "Última verificação {when}",
@@ -357,7 +359,7 @@
     "next": "Próximo passo: {action}",
     "notConverted": "Não convertido",
     "record": "Abrir o registro",
-    "truncated": "Mostrando os 200 maiores itens",
+    "truncated": "Mostrando os {shown} maiores de {count} itens",
     "listLabel": "Itens em risco"
   }
 }

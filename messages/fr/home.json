@@ -333,7 +333,9 @@
     "title": "Argent à risque",
     "loading": "Chargement de l’argent à risque",
     "total": "Total à risque",
+    "totalSelected": "Total des types sélectionnés",
     "recovered": "Récupéré depuis le {date}",
+    "recoveredSelected": "Récupéré depuis le {date} (types sélectionnés)",
     "recoveredCard": "Récupéré cette année",
     "asOf": "Au {date}",
     "lastChecked": "Dernière vérification {when}",
@@ -357,7 +359,7 @@
     "next": "Prochaine étape : {action}",
     "notConverted": "Non converti",
     "record": "Ouvrir la fiche",
-    "truncated": "Affichage des 200 plus gros éléments",
+    "truncated": "Affichage des {shown} plus gros éléments sur {count}",
     "listLabel": "Éléments à risque"
   }
 }

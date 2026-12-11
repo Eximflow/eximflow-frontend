@@ -333,7 +333,9 @@
     "title": "面臨風險的資金",
     "loading": "正在載入面臨風險的資金",
     "total": "風險總額",
+    "totalSelected": "所選類型合計",
     "recovered": "自 {date} 起已追回",
+    "recoveredSelected": "自 {date} 起已追回（所選類型）",
     "recoveredCard": "今年已追回",
     "asOf": "截至 {date}",
     "lastChecked": "上次檢查 {when}",
@@ -357,7 +359,7 @@
     "next": "下一步：{action}",
     "notConverted": "未換算",
     "record": "開啟記錄",
-    "truncated": "顯示金額最大的 200 項",
+    "truncated": "共 {count} 項，顯示金額最大的 {shown} 項",
     "listLabel": "風險項目"
   }
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { formatMoney } from "@/lib/format";
+import { formatFigureAmount } from "@/components/dashboard/owner/money-figure";
 import { dayText } from "@/components/dashboard/owner/shared";
 import { dueState, showsBase, type MoneyAtRiskLine } from "@/lib/api/money-at-risk";
 import { useMoneyT, type MoneyT } from "./use-money-t";
@@ -20,8 +20,8 @@ export function RiskAmount({ line, baseCurrency, className }: { line: MoneyAtRis
   const t = useMoneyT();
   return (
     <div className={cn("flex min-w-0 flex-col gap-0.5", className)} data-amount="">
-      <span className="mono tabular break-words text-[14px] font-medium text-ink">{formatMoney({ amount: line.amount, currency: line.currency })}</span>
-      {showsBase(line, baseCurrency) && <span data-base="" className="mono tabular text-[12.5px] text-ink-3">{`≈ ${formatMoney({ amount: line.base_amount as string, currency: baseCurrency })}`}</span>}
+      <span className="mono tabular break-words text-[14px] font-medium text-ink">{formatFigureAmount(line.amount, line.currency)}</span>
+      {showsBase(line, baseCurrency) && <span data-base="" className="mono tabular text-[12.5px] text-ink-3">{`≈ ${formatFigureAmount(line.base_amount as string, baseCurrency)}`}</span>}
       {line.currency !== baseCurrency && line.base_amount == null && (
         <span data-not-converted="" className="text-[12.5px] text-warn-ink">
           {t("notConverted")}
@@ -35,7 +35,7 @@ export function RiskAmount({ line, baseCurrency, className }: { line: MoneyAtRis
 export function SubjectLink({ line, className }: { line: MoneyAtRiskLine; className?: string }) {
   const t = useMoneyT();
   return (
-    <Link href={line.subject.href} className={cn("hit inline-flex min-h-11 min-w-0 items-center text-[13.5px] font-medium", className)}>
+    <Link href={line.subject.href} className={cn("hit inline-flex min-w-0 items-center text-[13.5px] touch:min-h-11 font-medium", className)}>
       <span className="mono break-words">{line.subject.ref ?? t("record")}</span>
     </Link>
   );
@@ -43,9 +43,10 @@ export function SubjectLink({ line, className }: { line: MoneyAtRiskLine; classN
 
 /**
  * One item at risk: kind, record, amount, days, the server's sentence and next step, when it was first flagged.
- * `actions` is the slot for what a sibling adds (the AI "Draft next step" button, #248); nothing is sent from here.
+ * Slots for what a sibling adds, so it only appends: `aside` goes right after the sentence (#248's AI sentence),
+ * `actions` sits beside the next step (#248's "Draft next step"). Nothing is sent from here.
  */
-export function RiskRow({ line, baseCurrency, actions }: { line: MoneyAtRiskLine; baseCurrency: string; actions?: ReactNode }) {
+export function RiskRow({ line, baseCurrency, actions, aside }: { line: MoneyAtRiskLine; baseCurrency: string; actions?: ReactNode; aside?: ReactNode }) {
   const t = useMoneyT();
   const due = dueText(t, line);
   const overdue = (line.days_left ?? 0) < 0;
@@ -66,6 +67,7 @@ export function RiskRow({ line, baseCurrency, actions }: { line: MoneyAtRiskLine
         </div>
       </div>
       <p className="m-0 text-[13.5px] leading-5 text-ink-2">{line.explanation}</p>
+      {aside}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <p data-next="" className="m-0 text-[13px] text-ink">{t("next", { action: line.suggested_action.label })}</p>
         {actions}

@@ -13,9 +13,6 @@ export const MONEY_AT_RISK_KINDS = [
   "bank_overcharge",
 ] as const satisfies readonly MoneyAtRiskKind[];
 
-/** How many items the server returns at most; more sets `truncated`. */
-export const MAX_ITEMS = 200;
-
 const isKind = (v: string): v is MoneyAtRiskKind => (MONEY_AT_RISK_KINDS as readonly string[]).includes(v);
 
 /** `?kind=a&kind=b` as a list in the server's order; unknown values and repeats are dropped. */

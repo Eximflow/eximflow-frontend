@@ -333,7 +333,9 @@
     "title": "Money at risk",
     "loading": "Loading money at risk",
     "total": "Total at risk",
+    "totalSelected": "Total for the selected kinds",
     "recovered": "Recovered since {date}",
+    "recoveredSelected": "Recovered since {date} (selected kinds)",
     "recoveredCard": "Recovered this year",
     "asOf": "As of {date}",
     "lastChecked": "Last checked {when}",
@@ -357,7 +359,7 @@
     "next": "Next step: {action}",
     "notConverted": "Not converted",
     "record": "Open record",
-    "truncated": "Showing the 200 largest items",
+    "truncated": "Showing the {shown} largest of {count} items",
     "listLabel": "Items at risk"
   }
 }

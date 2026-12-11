@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
 import { setMockActor } from "@/lib/api/setup/mock-kit";
+import { ownerDashboardFixture } from "@/lib/api/owner-dashboard/fixtures";
 import { setTokenSource } from "@/lib/auth/token";
-import { moneyAtRiskApi, moneyAtRiskFixture, MONEY_AT_RISK_KINDS, dueState, kindsFromParams, paramsWithKinds, toggleKind } from "..";
-import { moneyAtRiskBlockFixture } from "../fixtures";
+import { moneyAtRiskApi, MONEY_AT_RISK_KINDS, dueState, kindsFromParams, paramsWithKinds, toggleKind } from "..";
+import { moneyAtRiskBlockFixture, moneyAtRiskFixture } from "../fixtures";
+import { moneyAtRiskKeys } from "../keys";
 import { resetMoneyAtRiskMock } from "../mock";
 
 const calls: { url: string; method: string; headers: Record<string, string> }[] = [];
@@ -42,8 +44,10 @@ describe("money at risk: http", () => {
     expect(new URL(calls[0].url).pathname).toMatch(/\/money-at-risk$/);
     expect(new URL(calls[0].url).searchParams.has("kind")).toBe(false);
 
-    await moneyAtRiskApi.list(["scrip_expiring", "refund_held"]);
+    await moneyAtRiskApi.list({ kinds: ["scrip_expiring", "refund_held"], order: "ai" });
     expect(new URL(calls[1].url).searchParams.getAll("kind")).toEqual(["scrip_expiring", "refund_held"]);
+    expect(new URL(calls[1].url).searchParams.get("order")).toBe("ai");
+    expect(new URL(calls[0].url).searchParams.has("order")).toBe(false);
 
     await moneyAtRiskApi.refresh(["ebrc_missing"]);
     expect(calls[2].method).toBe("POST");
@@ -93,11 +97,25 @@ describe("money at risk: mock", () => {
     expect(fromMock.truncated).toBe(false);
   });
 
-  it("filters by kind, keeps every kind in kinds[], and a refresh answers the same shape with a new generated_at", async () => {
+  it("filters like the server: kinds[], total, recovered and missing_rates are all over the filtered items", async () => {
     const all = await moneyAtRiskApi.list();
-    const some = await moneyAtRiskApi.list(["scrip_expiring", "bank_overcharge"]);
+    const some = await moneyAtRiskApi.list({ kinds: ["scrip_expiring", "bank_overcharge"] });
     expect(some.items.map((i) => i.kind).sort()).toEqual(["bank_overcharge", "scrip_expiring"]);
-    expect(some.kinds).toEqual(all.kinds.map((k) => ({ ...k })));
+    // Every kind is listed, but an unselected one has count 0 and an empty total.
+    expect(some.kinds.map((k) => k.kind)).toEqual([...MONEY_AT_RISK_KINDS]);
+    expect(some.kinds.filter((k) => k.count > 0).map((k) => k.kind)).toEqual(["scrip_expiring", "bank_overcharge"]);
+    expect(some.kinds.find((k) => k.kind === "refund_held")).toMatchObject({ count: 0, total: { amounts: [] } });
+    expect(some.total.amounts.map((a) => a.currency).sort()).toEqual(["AED", "INR"]);
+    // Recovered follows the filter (it belongs to one kind); missing rates come from the filtered currencies.
+    expect(all.recovered!.amounts).toHaveLength(1);
+    expect(some.recovered!.amounts).toEqual([]);
+    expect(some.missing_rates).toEqual(["AED"]);
+    expect((await moneyAtRiskApi.list({ kinds: ["scrip_expiring"] })).missing_rates).toEqual([]);
+    expect((await moneyAtRiskApi.list({ kinds: ["incentive_not_credited"] })).recovered!.amounts).toHaveLength(1);
+  });
+
+  it("a refresh answers the same shape with a new generated_at", async () => {
+    const all = await moneyAtRiskApi.list();
     await new Promise((r) => setTimeout(r, 5));
     const again = await moneyAtRiskApi.refresh();
     expect(again.generated_at > all.generated_at).toBe(true);
@@ -114,13 +132,12 @@ describe("money at risk: mock", () => {
     await expect(moneyAtRiskApi.refresh()).resolves.toBeTruthy();
   });
 
-  it("the dashboard block carries total, recovered, count and the link; amounts are null without finance:read", () => {
+  it("the dashboard block carries total, recovered, count and the link; without finance:read the dashboard sends no block", () => {
     const b = moneyAtRiskBlockFixture();
     expect(b).toMatchObject({ count: 9, href: "/money-at-risk" });
     expect(b.recovered).not.toBeNull();
-    const hidden = moneyAtRiskBlockFixture(false);
-    expect(hidden.total.amounts.every((a) => a.amount === null)).toBe(true);
-    expect(hidden.count).toBe(9);
+    expect(ownerDashboardFixture("month", false).money_at_risk).toBeNull();
+    expect(ownerDashboardFixture("month", true).money_at_risk).toEqual(b);
   });
 });
 
@@ -132,6 +149,13 @@ describe("money at risk: rules", () => {
     expect(paramsWithKinds(sp, [])).toBe("period=month");
     expect(toggleKind(["scrip_expiring"], "incentive_unclaimed")).toEqual(["incentive_unclaimed", "scrip_expiring"]);
     expect(toggleKind(["scrip_expiring"], "scrip_expiring")).toEqual([]);
+  });
+
+  it("keys carry kinds and order, the default order is left out", () => {
+    expect(moneyAtRiskKeys.list()).toEqual(moneyAtRiskKeys.list({}));
+    expect(JSON.stringify(moneyAtRiskKeys.list({ kinds: ["refund_held"], order: "ai" }))).toContain('"order":"ai"');
+    expect(JSON.stringify(moneyAtRiskKeys.list({ order: "default" }))).toBe(JSON.stringify(moneyAtRiskKeys.list({})));
+    expect(JSON.stringify(moneyAtRiskKeys.list({ kinds: ["refund_held"] }))).not.toBe(JSON.stringify(moneyAtRiskKeys.list({})));
   });
 
   it("works out the due state from days_left", () => {

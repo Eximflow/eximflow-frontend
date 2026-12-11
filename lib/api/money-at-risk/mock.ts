@@ -18,7 +18,7 @@ export function resetMoneyAtRiskMock(): void {
 }
 
 export const moneyAtRiskMock: MoneyAtRiskApi = {
-  list: (kinds = []) =>
+  list: ({ kinds = [] } = {}) =>
     act(() => {
       requirePermission("finance:read");
       return moneyAtRiskFixture(kinds, lastChecked());
@@ -32,7 +32,7 @@ export const moneyAtRiskMock: MoneyAtRiskApi = {
 };
 
 export function registerMoneyAtRiskMockOps(): void {
-  defineMockOp("money_at_risk", ({ query }) => moneyAtRiskMock.list(query?.kind ?? []));
+  defineMockOp("money_at_risk", ({ query }) => moneyAtRiskMock.list({ kinds: query?.kind ?? [], order: query?.order }));
   defineMockOp("refresh_money_at_risk", ({ query }) => moneyAtRiskMock.refresh(query?.kind ?? []));
 }
 registerMoneyAtRiskMockOps();

@@ -333,7 +333,9 @@
     "title": "面临风险的资金",
     "loading": "正在加载面临风险的资金",
     "total": "风险总额",
+    "totalSelected": "所选类型合计",
     "recovered": "自 {date} 起已追回",
+    "recoveredSelected": "自 {date} 起已追回（所选类型）",
     "recoveredCard": "今年已追回",
     "asOf": "截至 {date}",
     "lastChecked": "上次检查 {when}",
@@ -357,7 +359,7 @@
     "next": "下一步：{action}",
     "notConverted": "未换算",
     "record": "打开记录",
-    "truncated": "显示金额最大的 200 项",
+    "truncated": "共 {count} 项，显示金额最大的 {shown} 项",
     "listLabel": "风险项目"
   }
 }

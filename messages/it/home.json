@@ -333,7 +333,9 @@
     "title": "Denaro a rischio",
     "loading": "Caricamento del denaro a rischio",
     "total": "Totale a rischio",
+    "totalSelected": "Totale dei tipi selezionati",
     "recovered": "Recuperato dal {date}",
+    "recoveredSelected": "Recuperato dal {date} (tipi selezionati)",
     "recoveredCard": "Recuperato quest’anno",
     "asOf": "Al {date}",
     "lastChecked": "Ultimo controllo {when}",
@@ -357,7 +359,7 @@
     "next": "Prossimo passo: {action}",
     "notConverted": "Non convertito",
     "record": "Apri il record",
-    "truncated": "Vengono mostrate le 200 voci più grandi",
+    "truncated": "Vengono mostrate le {shown} voci più grandi su {count}",
     "listLabel": "Voci a rischio"
   }
 }
