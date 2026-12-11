@@ -1,0 +1,221 @@
+{
+  "title": "Vận hành",
+  "greeting": "{greeting}, {name}",
+  "actions": {
+    "import": "Nhập từ Excel",
+    "newShipment": "Lô hàng mới",
+    "newShipmentKw": "tạo lô hàng đặt chỗ xuất nhập khẩu"
+  },
+  "shortcuts": {
+    "refresh": "Làm mới trang vận hành",
+    "next": "Mục tiếp theo",
+    "prev": "Mục trước"
+  },
+  "errors": {
+    "summary": "Không tải được tổng quan vận hành"
+  },
+  "decisions": {
+    "cta": "{count, plural, one {# quyết định cần bạn} other {# quyết định cần bạn}}",
+    "line": "{count, plural, one {# quyết định cần bạn.} other {# quyết định cần bạn.}}",
+    "none": "Không có gì đang chờ quyết định của bạn.",
+    "review": "Xem xét",
+    "oldest": "cũ nhất"
+  },
+  "overnight": {
+    "done": "{count, plural, one {# công việc đã hoàn thành qua đêm.} other {# công việc đã hoàn thành qua đêm.}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "Hạn chót tiếp theo",
+    "left": "{label}: còn {time}",
+    "calendar": "Tất cả thời hạn",
+    "none": "Không có hạn chót sắp tới",
+    "noneBody": "Hạn chót từ các đặt chỗ của bạn sẽ hiển thị ở đây với đếm ngược trực tiếp."
+  },
+  "documents": {
+    "title": "Tài liệu sẵn sàng gửi",
+    "all": "Tài liệu",
+    "ringLabel": "{pct} phần trăm tài liệu đã sẵn sàng",
+    "mismatches": "chênh lệch đang chặn",
+    "awaited": "đang chờ từ bên khác",
+    "inReview": "đang xem xét",
+    "ready": "đã xác minh và sẵn sàng",
+    "reviewMismatches": "{count, plural, one {Xem chênh lệch} other {Xem # chênh lệch}}"
+  },
+  "money": {
+    "title": "Dòng tiền",
+    "all": "Thanh toán",
+    "unavailable": "Hiện chưa có dữ liệu khoản phải thu.",
+    "outstanding": "Khoản phải thu chưa thanh toán",
+    "nothingOutstanding": "Không có khoản nào chưa thanh toán.",
+    "hidden": "Ẩn với vai trò của bạn",
+    "invoices": "{count, plural, one {# hóa đơn} other {# hóa đơn}}",
+    "overdue": "{count, plural, =0 {Không có hóa đơn quá hạn} one {# hóa đơn quá hạn} other {# hóa đơn quá hạn}}",
+    "reminders": "{count, plural, =0 {Không có nhắc nhở đang chờ} one {# nhắc nhở đang chờ} other {# nhắc nhở đang chờ}}",
+    "remindersHint": "Đã soạn, đang chờ phê duyệt",
+    "realisation": "{count, plural, one {# lô hàng xuất khẩu đang chờ thu ngoại tệ} other {# lô hàng xuất khẩu đang chờ thu ngoại tệ}}"
+  },
+  "atRisk": {
+    "title": "Có rủi ro",
+    "all": "Tất cả lô hàng",
+    "none": "Không có rủi ro",
+    "noneBody": "Các lô hàng có thể trễ hạn chót, tài liệu hoặc thanh toán sẽ hiển thị ở đây.",
+    "noReason": "Cần xem lại",
+    "etd": "ETD {date}",
+    "noEtd": "Chưa có ETD"
+  },
+  "tasks": {
+    "title": "Công việc đến hạn của tôi",
+    "all": "Tất cả công việc",
+    "completed": "Đã hoàn thành “{title}”",
+    "failed": "Không cập nhật được công việc. Thử lại.",
+    "none": "Không có việc đến hạn hôm nay hoặc ngày mai",
+    "noneBody": "Công việc được giao cho bạn có ngày đến hạn sẽ hiển thị ở đây.",
+    "more": "{count, plural, one {# việc khác sắp đến hạn} other {# việc khác sắp đến hạn}}",
+    "new": "Công việc mới",
+    "group": {
+      "overdue": "Quá hạn",
+      "today": "Hôm nay",
+      "tomorrow": "Ngày mai"
+    }
+  },
+  "phases": {
+    "title": "Lô hàng theo giai đoạn",
+    "all": "{count, plural, one {# lô hàng} other {# lô hàng}}"
+  },
+  "ai": {
+    "title": "AI đang làm việc",
+    "all": "Hoạt động AI",
+    "none": "Không có công việc AI nào từ hôm qua.",
+    "byAutomation": "Công việc theo tự động hóa"
+  },
+  "activity": {
+    "title": "Hoạt động gần đây",
+    "all": "Tất cả hoạt động",
+    "none": "Hôm nay chưa có gì xảy ra.",
+    "someone": "Ai đó",
+    "ai": "AI",
+    "system": "EximFlow",
+    "viewRun": "Xem lượt chạy AI",
+    "subject": {
+      "shipment": "Lô hàng",
+      "sales_order": "Đơn bán hàng",
+      "purchase_order": "Đơn mua hàng",
+      "quotation": "Báo giá",
+      "invoice": "Hóa đơn",
+      "party": "Đối tác",
+      "document": "Tài liệu",
+      "message_thread": "Cuộc trò chuyện",
+      "task": "Công việc",
+      "letter_of_credit": "Thư tín dụng (L/C)",
+      "payment": "Thanh toán",
+      "approval": "Phê duyệt",
+      "other": "Bản ghi"
+    }
+  },
+  "firstRun": {
+    "title": "Trang vận hành sẽ đầy dần khi bạn làm việc",
+    "body": "Thêm lô hàng hoặc nhập các lô hàng đang mở từ Excel. Hạn chót, tài liệu, tiền và công việc sau đó sẽ hiển thị ở đây mỗi sáng.",
+    "hint": "Không có gì ở đây được gửi đi cho đến khi bạn phê duyệt."
+  },
+  "days": {
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "tomorrow": "Ngày mai"
+  },
+  "activityPage": {
+    "title": "Hoạt động",
+    "noun": "sự kiện",
+    "meta": "Mọi thao tác của con người, AI và EximFlow, mới nhất trước.",
+    "search": "Tìm hoạt động",
+    "empty": "Không có gì xảy ra trong khoảng thời gian này",
+    "emptyBody": "Các thay đổi về lô hàng, đơn hàng, tài liệu, tiền và công việc sẽ xuất hiện ở đây khi chúng xảy ra.",
+    "loadMore": "Tải hoạt động cũ hơn",
+    "filteredNote": "Bộ lọc chỉ áp dụng cho hoạt động đã tải. Tải hoạt động cũ hơn để xem xa hơn.",
+    "fields": {
+      "person": "Người",
+      "record": "Loại bản ghi",
+      "when": "Ngày"
+    },
+    "quick": {
+      "ai": "AI",
+      "people": "Con người",
+      "shipments": "Lô hàng",
+      "week": "7 ngày qua"
+    },
+    "tabsLabel": "Chế độ xem hoạt động",
+    "tabFeed": "Tất cả"
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "unreadMeta": "{count, plural, one {# chưa đọc} other {# chưa đọc}}",
+    "caughtUp": "Bạn đã xem hết thông báo",
+    "preferences": "Cài đặt thông báo",
+    "markAll": "Đánh dấu tất cả là đã đọc",
+    "allRead": "Đã đánh dấu tất cả thông báo là đã đọc",
+    "failed": "Không cập nhật được thông báo. Thử lại.",
+    "tabsLabel": "Hiển thị thông báo",
+    "tabs": {
+      "all": "Tất cả",
+      "unread": "Chưa đọc"
+    },
+    "empty": "Chưa có thông báo nào",
+    "emptyUnread": "Bạn đã xem hết thông báo",
+    "emptyBody": "Các công việc được giao, lượt nhắc tên, phê duyệt và hạn chót cần bạn sẽ hiển thị ở đây.",
+    "unread": "Chưa đọc",
+    "open": "Mở",
+    "markRead": "Đánh dấu “{title}” là đã đọc",
+    "loadMore": "Tải thông báo cũ hơn"
+  },
+  "calendar": {
+    "title": "Thời hạn",
+    "meta": "Hạn chót, lịch tàu, ngày L/C, thanh toán và ngày hết hạn trong một lịch.",
+    "viewLabel": "Chế độ xem lịch",
+    "month": "Tháng",
+    "agenda": "Danh sách",
+    "prev": "Tháng trước",
+    "next": "Tháng sau",
+    "today": "Hôm nay",
+    "count": "{count, plural, =0 {Không có thời hạn} one {# thời hạn} other {# thời hạn}}",
+    "kindsLabel": "Hiển thị loại thời hạn",
+    "clearKinds": "Hiển thị tất cả loại",
+    "more": "+{count} nữa",
+    "dayPanel": "Thời hạn trong ngày đã chọn",
+    "closeDay": "Đóng",
+    "allDay": "Cả ngày",
+    "zones": "{place} · {viewer} theo giờ của bạn",
+    "nextWeek": "7 ngày tới",
+    "nothingNextWeek": "Không có thời hạn trong 7 ngày tới.",
+    "empty": "Không có thời hạn trong tháng này",
+    "emptyBody": "Đổi tháng hoặc hiển thị thêm loại thời hạn.",
+    "kinds": {
+      "cutoff": "Hạn chót",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "Xuất trình L/C",
+      "lc_expiry": "Hết hạn L/C",
+      "payment_due": "Thanh toán đến hạn",
+      "realisation_due": "Hạn thu ngoại tệ",
+      "licence_expiry": "Hết hạn giấy phép",
+      "certificate_expiry": "Hết hạn chứng nhận",
+      "task_due": "Công việc"
+    }
+  },
+  "attention": {
+    "held": "Một tin nhắn đáng ngờ đã được giữ lại để bạn kiểm tra",
+    "reminder": "Nhắc nhở: {title}",
+    "promiseLate": "Một cam kết trong cuộc trò chuyện đã trễ; đã soạn sẵn một lượt theo dõi"
+  },
+  "myCalls": {
+    "tab": "Cuộc gọi và cuộc họp của tôi",
+    "meta": "Cuộc gọi và cuộc họp bạn đã ghi lại, trên mọi bản ghi.",
+    "kind": "Loại",
+    "allKinds": "Tất cả loại",
+    "from": "Từ",
+    "to": "Đến",
+    "clear": "Xóa bộ lọc",
+    "empty": "Chưa ghi lại cuộc gọi hoặc cuộc họp nào",
+    "emptyBody": "Cuộc gọi và cuộc họp bạn ghi lại trên một bản ghi sẽ hiển thị ở đây.",
+    "utcHint": "Ngày UTC"
+  }
+}
