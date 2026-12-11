@@ -37,8 +37,9 @@ async function withFilters(page: Page, fn: () => Promise<void>) {
   const sheet = page.getByRole("dialog", { name: "Filter alerts", exact: true });
   await expect(sheet).toBeVisible();
   await fn();
-  await page.keyboard.press("Tab"); // leaves the field, which closes an open list
-  await sheet.getByRole("button", { name: "Show alerts", exact: true }).click();
+  // The first Escape closes an open list, the next closes the sheet; the filters stay in the URL.
+  await page.keyboard.press("Escape");
+  if (await sheet.isVisible()) await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
 }
 
