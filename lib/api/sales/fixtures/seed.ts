@@ -75,6 +75,8 @@ interface ReqSpec {
   notes?: string;
   analysis?: Partial<Record<RequirementField, FieldAnalysisRead>>;
   archived?: boolean;
+  /** #150: an enquiry made from a lead (website form or marketplace): unverified lead block, source and repeat deliveries. */
+  lead?: { source: string; duplicates: number; block: NonNullable<Requirement["lead"]> };
 }
 
 function requirement(s: ReqSpec): Requirement {
@@ -101,7 +103,10 @@ function requirement(s: ReqSpec): Requirement {
     ref: `RFQ-26-${String(230 + s.n).padStart(4, "0")}`,
     status: s.status,
     source_channel: s.source,
-    lead_duplicates: 0,
+    lead_duplicates: s.lead?.duplicates ?? 0,
+    lead: s.lead?.block ?? null,
+    lead_source_id: s.lead ? sid("ls", s.n) : null,
+    lead_source_name: s.lead?.source ?? null,
     source_message_id: s.source === "email" || s.source === "whatsapp" ? sid("m", s.n) : null,
     customer_id: s.customer ? cust(s.customer).id : null,
     customer_name: s.customer ? cust(s.customer).name : null,
@@ -230,6 +235,18 @@ const REQUIREMENTS: ReqSpec[] = [
     lines: [{ product: 5, qty: "10000", unit: "kg" }],
     incoterm: "CFR", place: "Jebel Ali", currency: "USD", destination: ["AE", "AEJEA"],
     notes: "Cancelled: the buyer's tender was withdrawn.",
+  },
+  {
+    n: 15, customer: null, status: "new", source: "website", receivedAgo: 2 * HOUR,
+    lines: [{ product: 5, description: "Cumin seeds, 2 FCL monthly", qty: null, unit: null }],
+    incoterm: null, place: null, currency: null, destination: ["AE", "AEJEA"],
+    lead: { source: "Website form", duplicates: 2, block: { contact_name: "Omar Synthetic", company: "Synthetic Foods LLC", country: "AE", email: "omar@synthetic.example", message: "Need 2 FCL cumin seeds monthly.", verified: false, via: "intake", source_name: "Website form" } },
+  },
+  {
+    n: 16, customer: null, status: "new", source: "marketplace", receivedAgo: 5 * HOUR,
+    lines: [{ product: 7, description: "Steel bowls", qty: null, unit: null }],
+    incoterm: null, place: null, currency: null, destination: null,
+    lead: { source: "IndiaMART", duplicates: 0, block: { contact_name: "Test Buyer", company: "Example Trading Co", country: "KE", phone: "+000 0000 0000", message: "Price for 5000 pcs?", verified: false, via: "intake", source_name: "IndiaMART" } },
   },
 ];
 

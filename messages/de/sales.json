@@ -1214,5 +1214,40 @@
         "exceeds": "Nur {available} {unit} können noch zurückkommen."
       }
     }
+  },
+  "lead": {
+    "title": "Vom Lead (nicht geprüft)",
+    "note": "Das hat der Absender eingegeben. Nichts davon wurde geprüft, und es wird nichts automatisch an ihn zurückgesendet. Wählen Sie den Käufer, bevor Sie weitermachen.",
+    "via": "Eingegangen über {source}",
+    "duplicates": "Duplikate: {count}",
+    "duplicatesHint": "{count} wiederholte Zustellungen dieses Leads wurden ignoriert.",
+    "marketplaceName": "Marktplatz · {name}",
+    "field": {
+      "contact_name": "Ansprechpartner",
+      "company": "Firma",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "country": "Land",
+      "message": "Nachricht",
+      "product": "Produkt",
+      "quantity": "Menge",
+      "source_ref": "Referenz"
+    },
+    "setBuyer": "Käufer festlegen",
+    "createParty": "Partei aus diesem Lead anlegen",
+    "pickTitle": "Käufer festlegen",
+    "pickBody": "Wählen Sie die Partei, von der dieser Lead stammt. Die Anfrage zeigt diese Partei danach als Käufer.",
+    "pickLabel": "Käufer",
+    "pickConfirm": "Käufer festlegen",
+    "pickCancel": "Abbrechen",
+    "linked": "Käufer festgelegt: {name}",
+    "stale": "Jemand hat diese Anfrage geändert. Laden Sie sie neu und versuchen Sie es erneut.",
+    "reload": "Neu laden",
+    "confirmTitle": "Angaben des Leads prüfen",
+    "confirmBody": "Nichts wird für Sie in die neue Partei übernommen, außer dem Firmennamen als Ausgangspunkt. Prüfen Sie jede Angabe unten selbst und tragen Sie die ein, denen Sie vertrauen.",
+    "confirmCheck": "Ich habe diese Angaben selbst geprüft",
+    "confirmOpen": "Formular für neue Partei öffnen",
+    "confirmCancel": "Abbrechen",
+    "linkedPlain": "Käufer festgelegt"
   }
 }
