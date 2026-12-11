@@ -98,19 +98,29 @@ export function termValue(a: { basis: CommissionBasis; rate_pct: string | null; 
 
 // ---------------------------------------------------------------- COM-01 commissions payable (#144)
 
-/** Why the accrual took commission back: the reason line names it. `null` for an ordinary earning. */
-export type ReversalReason = "credit_note" | "invoice_cancelled" | "allocation_reversed" | "other";
+/** Why an item exists when it isn't an ordinary earning: commission taken back, or a credit note that changed. */
+export type ReversalReason = "credit_note" | "credit_note_changed" | "invoice_cancelled" | "allocation_reversed" | "other";
 
-/** A negative item (a credit note, a cancelled invoice or an undone receipt took commission back) or one marked reversed. */
+/**
+ * A negative item (a credit note, a cancelled invoice or an undone receipt took commission back) or one marked
+ * reversed; a positive credit-note item reads "changed". When amounts are hidden (`amount` null) the sign is unknown,
+ * but the backend books `credit_note`, `invoice_cancelled` and `allocation_reversed` items only as negatives, so those
+ * events still name their reason. `credit_note_adjusted` can have either sign: nothing is said while it is hidden.
+ */
 export function reversalReason(a: Pick<CommissionAccrual, "amount" | "status" | "source_event">): ReversalReason | null {
-  const negative = a.amount !== null && isNegative(a.amount);
-  if (!negative && a.status !== "reversed") return null;
-  if (a.source_event === "credit_note" || a.source_event === "credit_note_adjusted") return "credit_note";
-  if (a.source_event === "invoice_cancelled" || a.source_event === "allocation_reversed") return a.source_event;
+  const e = a.source_event;
+  if (a.amount === null) {
+    if (e === "credit_note" || e === "invoice_cancelled" || e === "allocation_reversed") return e;
+    return a.status === "reversed" ? "other" : null;
+  }
+  const negative = isNegative(a.amount);
+  if (!negative && a.status !== "reversed") return e === "credit_note_adjusted" ? "credit_note_changed" : null;
+  if (e === "credit_note" || e === "credit_note_adjusted") return "credit_note";
+  if (e === "invoice_cancelled" || e === "allocation_reversed") return e;
   return "other";
 }
 
-export type SettleBlock = "hidden" | "notOwed" | "agent" | "currency" | "total";
+export type SettleBlock = "hidden" | "notOwed" | "representative" | "currency" | "total";
 
 /**
  * Whether a selection can be settled, in the backend's check order (cost visibility, owed only, one representative, one
@@ -121,7 +131,7 @@ export function settleBlock(rows: readonly CommissionAccrual[]): SettleBlock | n
   if (rows.length === 0) return "total";
   if (rows.some((r) => !r.costs_visible || r.amount === null)) return "hidden";
   if (rows.some((r) => r.status !== "accrued")) return "notOwed";
-  if (new Set(rows.map((r) => r.agent_id)).size > 1) return "agent";
+  if (new Set(rows.map((r) => r.agent_id)).size > 1) return "representative";
   if (new Set(rows.map((r) => r.currency)).size > 1) return "currency";
   if (cmp(add(...rows.map((r) => r.amount as string)), 0) <= 0) return "total";
   return null;

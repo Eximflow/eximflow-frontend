@@ -3,8 +3,8 @@
 // AGT-02 Commissions payable — what each sales representative has earned, per order and invoice, and settling it as one drafted payment.
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
-import { DataTable, DateText, ListPage, useListState, type BulkAction, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
-import { useToast } from "@/components/ui";
+import { DataTable, DateText, ErrorPanel, ListPage, useListState, type BulkAction, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
+import { Skeleton, useToast } from "@/components/ui";
 import { useCommissionAccruals, useCommissionSummary, useSettleCommissions } from "@/lib/api/commissions/hooks";
 import { reversalReason, settleBlock, settleTotal } from "@/lib/api/commissions/logic";
 import { ACCRUAL_STATUSES, type CommissionAccrual, type CommissionAccrualStatus, type CommissionSummaryRow } from "@/lib/api/commissions/types";
@@ -12,6 +12,9 @@ import { isApiError } from "@/lib/api/core/errors";
 import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Amount, StatusPill, inValues, useFittedColumns, useMoneyAccess, useMoneyT } from "../shared";
+
+/** The one value of a filter, or null when none or several are chosen. */
+const only = (v: string[] | undefined): string | null => (v?.length === 1 ? v[0] : null);
 
 const tone = (s: CommissionAccrualStatus) => (s === "settled" ? "ok" : s === "in_settlement" ? "info" : s === "reversed" ? "muted" : "warn");
 
@@ -43,10 +46,10 @@ export function CommissionsScreen() {
   const quick = useMemo<QuickFilter[]>(() => [{ id: "accrued", label: t("commissions.status.accrued"), clauses: [{ field: "status", op: "in", values: ["accrued"] }] }], [t]);
   const list = useListState<CommissionAccrual>({ page: "commissions", fields, quickFilters: quick, defaults: { sort: [{ id: "created_at", desc: true }] } });
 
-  // The backend filters by one representative and one status at a time; the table narrows the rest.
+  // The backend filters by one representative and one status: with several chosen, fetch unfiltered and let the table narrow.
   const accruals = useCommissionAccruals({
-    agent_id: inValues(list.clauses, "rep")?.[0] ?? null,
-    status: (inValues(list.clauses, "status")?.[0] as CommissionAccrualStatus | undefined) ?? null,
+    agent_id: only(inValues(list.clauses, "rep")),
+    status: (only(inValues(list.clauses, "status")) as CommissionAccrualStatus | undefined) ?? null,
     limit: 100,
   });
   const rows = useMemo(() => list.apply(accruals.items, { search: (r) => [r.order_ref, r.invoice_number, r.agent_name].join(" ") }), [list, accruals.items]);
@@ -71,7 +74,7 @@ export function CommissionsScreen() {
     ],
     [t],
   );
-  const fitted = useFittedColumns(columns, ["agent", "basis", "created_at"]);
+  const fitted = useFittedColumns(columns, ["rep", "basis", "created_at"], canWrite);
 
   const reasonText = (b: NonNullable<ReturnType<typeof settleBlock>>) => t(`commissions.settleDisabled.${b}`);
   const bulk: BulkAction<CommissionAccrual>[] = canWrite
@@ -89,7 +92,7 @@ export function CommissionsScreen() {
               const done = await settle.mutateAsync(sel.map((r) => r.id));
               const first = done.accruals[0];
               const amount = `${first.currency} ${formatMoney({ amount: settleTotal(done.accruals), currency: first.currency }, { display: "none" })}`;
-              toast(t("commissions.drafted", { name: first.agent_name ?? "", amount }), { tone: "ok", action: { label: t("commissions.viewPayments"), onClick: () => router.push(PAYMENTS_HREF) } });
+              toast(t("commissions.drafted", { name: first.agent_name ?? t("commissions.representative"), amount }), { tone: "ok", action: { label: t("commissions.viewPayments"), onClick: () => router.push(PAYMENTS_HREF) } });
               clear();
             } catch (e) {
               toast(errorText(e), { tone: "block" });
@@ -99,6 +102,10 @@ export function CommissionsScreen() {
       ]
     : [];
 
+  const retry = () => {
+    void accruals.query.refetch();
+    void summary.refetch();
+  };
   const cards = (summary.data ?? []).filter((s) => !list.clauses.some((c) => c.field === "rep") || inValues(list.clauses, "rep")?.includes(s.agent_id));
 
   return (
@@ -107,7 +114,15 @@ export function CommissionsScreen() {
       screen="AGT-02"
       title={t("commissions.title")}
       noun={t("commissions.noun")}
-      meta={cards.length > 0 ? <SummaryCards rows={cards} /> : null}
+      meta={
+        summary.isLoading ? (
+          <Skeleton className="h-[88px] w-full max-w-md" rounded="card" />
+        ) : summary.isError && !isApiError(summary.error, "forbidden") ? (
+          <ErrorPanel error={summary.error} onRetry={retry} compact />
+        ) : cards.length > 0 ? (
+          <SummaryCards rows={cards} />
+        ) : null
+      }
       count={rows.length}
       archivable={false}
       sortOptions={[
@@ -116,7 +131,7 @@ export function CommissionsScreen() {
       ]}
       loading={accruals.query.isLoading}
       error={accruals.query.error ?? (isApiError(summary.error, "forbidden") ? summary.error : undefined)}
-      onRetry={() => void accruals.query.refetch()}
+      onRetry={retry}
       isEmpty={rows.length === 0}
       empty={{ title: t("commissions.emptyTitle"), body: t("commissions.emptyBody") }}
     >
@@ -132,6 +147,7 @@ export function CommissionsScreen() {
         hasMore={accruals.hasMore}
         loadingMore={accruals.isLoadingMore}
         onLoadMore={accruals.loadMore}
+        rowMuted={(r) => r.status !== "accrued"}
         persistKey="money-commissions"
       />
     </ListPage>
@@ -155,8 +171,8 @@ function SummaryCards({ rows }: { rows: CommissionSummaryRow[] }) {
   return (
     <ul aria-label={t("commissions.summaryTitle")} className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
       {rows.map((r) => (
-        <li key={`${r.agent_id}-${r.currency}`} aria-label={t("commissions.summaryGroup", { name: r.agent_name ?? "", currency: r.currency })} className="rounded-card border border-hairline bg-panel p-3.5">
-          <div className="truncate text-[13px] font-medium">
+        <li key={`${r.agent_id}-${r.currency}`} aria-labelledby={`commission-card-${r.agent_id}-${r.currency}`} className="rounded-card border border-hairline bg-panel p-3.5">
+          <div id={`commission-card-${r.agent_id}-${r.currency}`} className="truncate text-[13px] font-medium">
             {r.agent_name} <span className="text-ink-4">· {r.currency}</span>
           </div>
           <dl className="m-0 mt-2 grid grid-cols-3 gap-2 text-[12px]">

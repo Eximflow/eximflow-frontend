@@ -1010,7 +1010,6 @@
     "title": "Zu zahlende Provisionen",
     "noun": "Provisionsposten",
     "summaryTitle": "Provision je Vertriebsvertreter",
-    "summaryGroup": "{name} in {currency}",
     "accrued": "Aufgelaufen",
     "inSettlement": "In Abrechnung",
     "settled": "Abgerechnet",
@@ -1029,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Durch Gutschrift zur Rechnung {invoice} storniert",
+      "credit_note_changed": "Gutschrift zur Rechnung {invoice} geändert",
       "invoice_cancelled": "Storniert: Rechnung {invoice} wurde annulliert",
       "allocation_reversed": "Storniert: Ein Zahlungseingang zur Rechnung {invoice} wurde rückgängig gemacht",
       "other": "Storniert"
@@ -1036,7 +1036,7 @@
     "settle": "Abrechnen",
     "settleDisabled": {
       "notOwed": "Nur aufgelaufene Posten können abgerechnet werden. Wählen Sie die anderen ab.",
-      "agent": "Wählen Sie Posten jeweils nur eines Vertriebsvertreters aus.",
+      "representative": "Wählen Sie Posten jeweils nur eines Vertriebsvertreters aus.",
       "currency": "Wählen Sie Posten jeweils nur in einer Währung aus.",
       "total": "Diese Posten ergeben keinen Zahlbetrag. Wählen Sie weitere Posten aus.",
       "hidden": "Beträge sind für Ihre Rolle ausgeblendet."

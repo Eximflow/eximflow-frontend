@@ -1010,7 +1010,6 @@
     "title": "支払うべき手数料",
     "noun": "手数料明細",
     "summaryTitle": "営業担当者別の手数料",
-    "summaryGroup": "{name}の{currency}建て",
     "accrued": "発生済み",
     "inSettlement": "精算中",
     "settled": "精算済み",
@@ -1029,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "請求書 {invoice} のクレジットノートにより取消",
+      "credit_note_changed": "請求書 {invoice} のクレジットノートが変更されました",
       "invoice_cancelled": "取消: 請求書 {invoice} が取り消されました",
       "allocation_reversed": "取消: 請求書 {invoice} の入金が取り消されました",
       "other": "取消済み"
@@ -1036,7 +1036,7 @@
     "settle": "精算",
     "settleDisabled": {
       "notOwed": "精算できるのは発生済みの明細のみです。ほかの選択を外してください。",
-      "agent": "営業担当者ごとに選択してください。",
+      "representative": "営業担当者ごとに選択してください。",
       "currency": "通貨ごとに選択してください。",
       "total": "これらの明細の合計は 0 のため、支払う金額がありません。明細を追加で選択してください。",
       "hidden": "金額はあなたのロールでは非表示です。"

@@ -20,7 +20,11 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => search,
 }));
 // jsdom has no layout width: show every column.
-vi.mock("../../shared", async (orig) => ({ ...(await orig<typeof import("../../shared")>()), useFittedColumns: <T,>(columns: T[]) => columns }));
+vi.mock("../../shared", async (orig) => ({ ...(await orig<typeof import("../../shared")>()), useFittedColumns: <T,>(columns: T[], drop: readonly string[], selectable?: boolean) => {
+    fitCalls.push({ drop: [...drop], selectable });
+    return columns;
+  } }));
+const fitCalls: { drop: string[]; selectable?: boolean }[] = [];
 
 type Accrual = Schema<"CommissionAccrualRead">;
 type Req = { method: string; path: string; query: URLSearchParams; body: Record<string, unknown> | undefined; headers: Headers };
@@ -33,7 +37,7 @@ const NILE = "00000000-0000-4000-8000-0000000000a2";
 const accrual = (n: number, over: Partial<Accrual> = {}): Accrual => ({
   id: `00000000-0000-4000-8000-00000000c${String(n).padStart(3, "0")}`,
   agent_id: GULF,
-  agent_name: "Gulf Trade Agents Synthetic",
+  agent_name: "Gulf Trade Representatives Synthetic",
   agreement_id: "00000000-0000-4000-8000-0000000000b1",
   amount: "475.0000",
   basis_amount: "9500.0000",
@@ -51,7 +55,7 @@ const accrual = (n: number, over: Partial<Accrual> = {}): Accrual => ({
 });
 const summaryRow = (over: Partial<Schema<"CommissionSummaryRow">> = {}): Schema<"CommissionSummaryRow"> => ({
   agent_id: GULF,
-  agent_name: "Gulf Trade Agents Synthetic",
+  agent_name: "Gulf Trade Representatives Synthetic",
   currency: "USD",
   accrued: "950.0000",
   in_settlement: "0.0000",
@@ -63,6 +67,7 @@ const summaryRow = (over: Partial<Schema<"CommissionSummaryRow">> = {}): Schema<
 const OWED = [accrual(1), accrual(2)];
 let items: Accrual[] = [];
 let summary: Schema<"CommissionSummaryRow">[] = [];
+let statefulSummary = false;
 let override: ((r: Req) => Response | undefined) | null = null;
 
 function serve(rows: Accrual[] = OWED, sums: Schema<"CommissionSummaryRow">[] = [summaryRow()], custom: ((r: Req) => Response | undefined) | null = null) {
@@ -72,6 +77,7 @@ function serve(rows: Accrual[] = OWED, sums: Schema<"CommissionSummaryRow">[] = 
   items = rows.map((r) => ({ ...r }));
   summary = sums;
   override = custom;
+  statefulSummary = false;
   requests = [];
   setApiMode("http");
   vi.stubGlobal(
@@ -88,7 +94,14 @@ function serve(rows: Accrual[] = OWED, sums: Schema<"CommissionSummaryRow">[] = 
         const agent = r.query.get("agent_id");
         return json({ items: items.filter((i) => (!status || i.status === status) && (!agent || i.agent_id === agent)), next_cursor: null });
       }
-      if (r.method === "GET" && r.path === "/commissions/summary") return json(summary);
+      if (r.method === "GET" && r.path === "/commissions/summary") {
+        if (statefulSummary) {
+          const owedNow = items.filter((i) => i.status === "accrued").reduce((n, i) => n + Number(i.amount), 0);
+          const onPayment = items.filter((i) => i.status === "in_settlement").reduce((n, i) => n + Number(i.amount), 0);
+          return json([{ ...summary[0], accrued: owedNow.toFixed(4), in_settlement: onPayment.toFixed(4) }]);
+        }
+        return json(summary);
+      }
       if (r.method === "POST" && r.path === "/commissions/settle") {
         const ids = (r.body as { accrual_ids: string[] }).accrual_ids;
         const done = items.filter((i) => ids.includes(i.id)).map((i) => ({ ...i, status: "in_settlement" as const, outgoing_payment_id: "00000000-0000-4000-8000-0000000000f1" }));
@@ -101,6 +114,7 @@ function serve(rows: Accrual[] = OWED, sums: Schema<"CommissionSummaryRow">[] = 
 }
 
 beforeEach(() => {
+  fitCalls.length = 0;
   search = new URLSearchParams();
   push.mockClear();
 });
@@ -123,7 +137,7 @@ describe("ac1 http: summary and accruals load, filters and paging", () => {
     await screen.findByText("SO-26-0041");
     expect(calls("GET", "/commissions/summary")).toHaveLength(1);
     expect(calls("GET", "/commissions")[0].query.get("limit")).toBe("100");
-    const card = screen.getByLabelText("Gulf Trade Agents Synthetic in USD");
+    const card = screen.getByLabelText("Gulf Trade Representatives Synthetic · USD");
     expect(within(card).getByText(/950\.00/)).toBeTruthy();
     expect(within(card).getByText("In settlement")).toBeTruthy();
     expect(within(card).getByText(/1,425\.00/)).toBeTruthy();
@@ -205,7 +219,7 @@ describe("ac3_settle", () => {
     await tick("SO-26-0041");
     await tick("SO-26-0042");
     await userEvent.click(settleButton());
-    await screen.findByText("Drafted payment to Gulf Trade Agents Synthetic: USD 950.00");
+    await screen.findByText("Drafted payment to Gulf Trade Representatives Synthetic: USD 950.00");
     const post = calls("POST", "/commissions/settle");
     expect(post).toHaveLength(1);
     expect(post[0].body).toEqual({ accrual_ids: OWED.map((o) => o.id) });
@@ -242,7 +256,7 @@ describe("ac4_reversals_and_hidden", () => {
     render();
     await screen.findByText("SO-26-0041");
     expect(within(rowOf("SO-26-0041")).getAllByText("Hidden for your role").length).toBeGreaterThan(0);
-    expect(within(screen.getByLabelText("Gulf Trade Agents Synthetic in USD")).getAllByText("Hidden for your role")).toHaveLength(3);
+    expect(within(screen.getByLabelText("Gulf Trade Representatives Synthetic · USD")).getAllByText("Hidden for your role")).toHaveLength(3);
     await tick("SO-26-0041");
     expect(settleButton().getAttribute("title")).toBe("Amounts are hidden for your role.");
   });
@@ -250,7 +264,7 @@ describe("ac4_reversals_and_hidden", () => {
   it("shows the no-access state on a 403", async () => {
     serve(OWED, [summaryRow()], (r) => (r.method === "GET" && r.path.startsWith("/commissions") ? json({ title: "Forbidden", status: 403, detail: "Your role can't see this.", details: { permission: "finance:read" } }, 403) : undefined));
     render();
-    await screen.findByText(/access/i);
+    await screen.findByText("You don't have access to this");
     expect(screen.queryByText("SO-26-0041")).toBeNull();
   });
 });
@@ -280,7 +294,7 @@ describe("ac5 mock mode", () => {
     setCurrentDemo("demo_owner");
     render();
     await screen.findByText("INV-26-0101");
-    const card = await screen.findByLabelText("Gulf Trade Representatives Synthetic in USD");
+    const card = await screen.findByLabelText("Gulf Trade Representatives Synthetic · USD");
     expect(within(card).getByText(/950\.00/)).toBeTruthy();
     expect(within(card).getByText(/1,425\.00/)).toBeTruthy();
     await tick("SO-26-0042");
@@ -288,7 +302,95 @@ describe("ac5 mock mode", () => {
     await userEvent.click(settleButton());
     await screen.findByText("Drafted payment to Gulf Trade Representatives Synthetic: USD 950.00");
     await waitFor(() => expect(within(rowOf("SO-26-0042")).getByText("In settlement")).toBeTruthy());
-    const after = screen.getByLabelText("Gulf Trade Representatives Synthetic in USD");
+    const after = screen.getByLabelText("Gulf Trade Representatives Synthetic · USD");
     expect(within(after).getByText(/1,425\.00/)).toBeTruthy();
+  });
+});
+
+describe("fix round (review of #144)", () => {
+  it("settling refreshes the summary cards and the outgoing payments", async () => {
+    serve();
+    statefulSummary = true;
+    const { client } = render();
+    const spy = vi.spyOn(client, "invalidateQueries");
+    await screen.findByText("SO-26-0041");
+    const card = screen.getByRole("listitem", { name: "Gulf Trade Representatives Synthetic · USD" });
+    expect(within(card).getByText(/950\.00/)).toBeTruthy();
+    await tick("SO-26-0041");
+    await tick("SO-26-0042");
+    await userEvent.click(settleButton());
+    await screen.findByText("Drafted payment to Gulf Trade Representatives Synthetic: USD 950.00");
+    await waitFor(() => expect(calls("GET", "/commissions/summary").length).toBeGreaterThan(1));
+    await waitFor(() => expect(within(card).getAllByText(/0\.00/).length).toBeGreaterThan(0));
+    expect(within(screen.getByTestId(`summary-${GULF}-USD-in_settlement`)).getByText(/950\.00/)).toBeTruthy();
+    expect(within(screen.getByTestId(`summary-${GULF}-USD-accrued`)).queryByText(/950\.00/)).toBeNull();
+    expect(spy.mock.calls.some(([f]) => JSON.stringify((f as { queryKey: unknown }).queryKey) === JSON.stringify(["outgoing-payments"]))).toBe(true);
+  });
+
+  it("fits the table with the representative column and the checkbox column", async () => {
+    serve();
+    render();
+    await screen.findByText("SO-26-0041");
+    expect(fitCalls.at(-1)).toEqual({ drop: ["rep", "basis", "created_at"], selectable: true });
+  });
+
+  it("a hidden reversal still says why", async () => {
+    serve([accrual(1, { amount: null, basis_amount: null, costs_visible: false, source_event: "credit_note" })], [summaryRow({ accrued: null, in_settlement: null, settled: null, costs_visible: false })]);
+    render();
+    await screen.findByText("SO-26-0041");
+    const row = rowOf("SO-26-0041");
+    expect(within(row).getAllByText("Hidden for your role").length).toBeGreaterThan(0);
+    expect(within(row).getByText("Reversed by credit note on invoice INV-26-0101")).toBeTruthy();
+  });
+
+  it("a positive credit-note item says the note changed", async () => {
+    serve([accrual(1, { amount: "30.0000", source_event: "credit_note_adjusted" })]);
+    render();
+    await screen.findByText("SO-26-0041");
+    expect(within(rowOf("SO-26-0041")).getByText("Credit note on invoice INV-26-0101 changed")).toBeTruthy();
+  });
+
+  it("sends the filter to the API only when one value is chosen", async () => {
+    const NILE_ROW = accrual(2, { agent_id: NILE, agent_name: "Nile Valley Sales Synthetic" });
+    serve([accrual(1), NILE_ROW, accrual(3, { status: "settled" })], [summaryRow(), summaryRow({ agent_id: NILE, agent_name: "Nile Valley Sales Synthetic" })]);
+    search = new URLSearchParams(`f=rep:in:${GULF},${NILE}&f=status:in:accrued,settled`);
+    render();
+    await screen.findByText("SO-26-0041");
+    const q = calls("GET", "/commissions")[0].query;
+    expect(q.get("agent_id")).toBeNull();
+    expect(q.get("status")).toBeNull();
+    // both representatives' rows and both statuses show
+    expect(screen.getByText("SO-26-0042")).toBeTruthy();
+    expect(screen.getByText("SO-26-0043")).toBeTruthy();
+  });
+
+  it("a failed summary shows an error with a retry that reloads both lists", async () => {
+    let fail = true;
+    serve(OWED, [summaryRow()], (r) => (fail && r.method === "GET" && r.path === "/commissions/summary" ? json({ title: "Server error", status: 500, detail: "Summary broke." }, 500) : undefined));
+    render();
+    await screen.findByText("SO-26-0041");
+    const retry = await screen.findByRole("button", { name: /try again/i });
+    const before = calls("GET", "/commissions").length;
+    fail = false;
+    await userEvent.click(retry);
+    await screen.findByRole("listitem", { name: "Gulf Trade Representatives Synthetic · USD" });
+    expect(calls("GET", "/commissions").length).toBeGreaterThan(before);
+  });
+
+  it("names the representative generically when the API has no name", async () => {
+    serve([accrual(1, { agent_name: null })], [summaryRow({ agent_name: null })]);
+    render();
+    await screen.findByText("SO-26-0041");
+    await tick("SO-26-0041");
+    await userEvent.click(settleButton());
+    await screen.findByText("Drafted payment to Sales representative: USD 475.00");
+  });
+
+  it("mutes rows that are not owed", async () => {
+    serve([accrual(1), accrual(2, { status: "settled" })]);
+    render();
+    await screen.findByText("SO-26-0041");
+    expect(rowOf("SO-26-0042").className).toMatch(/text-ink-4/);
+    expect(rowOf("SO-26-0041").className).not.toMatch(/text-ink-4/);
   });
 });

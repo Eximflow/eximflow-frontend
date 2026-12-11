@@ -1010,7 +1010,6 @@
     "title": "Commissions à payer",
     "noun": "lignes de commission",
     "summaryTitle": "Commission par représentant commercial",
-    "summaryGroup": "{name} en {currency}",
     "accrued": "Acquise",
     "inSettlement": "En règlement",
     "settled": "Réglée",
@@ -1029,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Annulée par un avoir sur la facture {invoice}",
+      "credit_note_changed": "Avoir sur la facture {invoice} modifié",
       "invoice_cancelled": "Annulée : la facture {invoice} a été annulée",
       "allocation_reversed": "Annulée : un encaissement sur la facture {invoice} a été défait",
       "other": "Annulée"
@@ -1036,7 +1036,7 @@
     "settle": "Régler",
     "settleDisabled": {
       "notOwed": "Seules les lignes acquises peuvent être réglées. Désélectionnez les autres.",
-      "agent": "Sélectionnez les lignes d’un seul représentant commercial à la fois.",
+      "representative": "Sélectionnez les lignes d’un seul représentant commercial à la fois.",
       "currency": "Sélectionnez les lignes d’une seule devise à la fois.",
       "total": "Ces lignes totalisent zéro : rien à payer. Sélectionnez d’autres lignes.",
       "hidden": "Les montants sont masqués pour votre rôle."

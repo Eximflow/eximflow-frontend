@@ -1010,7 +1010,6 @@
     "title": "Comissões a pagar",
     "noun": "itens de comissão",
     "summaryTitle": "Comissão por representante de vendas",
-    "summaryGroup": "{name} em {currency}",
     "accrued": "Apurada",
     "inSettlement": "Em liquidação",
     "settled": "Liquidada",
@@ -1029,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Estornada por nota de crédito na fatura {invoice}",
+      "credit_note_changed": "Nota de crédito da fatura {invoice} alterada",
       "invoice_cancelled": "Estornada: a fatura {invoice} foi cancelada",
       "allocation_reversed": "Estornada: um recebimento da fatura {invoice} foi desfeito",
       "other": "Estornada"
@@ -1036,7 +1036,7 @@
     "settle": "Liquidar",
     "settleDisabled": {
       "notOwed": "Só é possível liquidar itens apurados. Desmarque os demais.",
-      "agent": "Selecione itens de um único representante de vendas por vez.",
+      "representative": "Selecione itens de um único representante de vendas por vez.",
       "currency": "Selecione itens de uma única moeda por vez.",
       "total": "Esses itens somam zero e não há nada a pagar. Selecione mais itens.",
       "hidden": "Os valores estão ocultos para o seu perfil."

@@ -1010,7 +1010,6 @@
     "title": "Commissions payable",
     "noun": "commission items",
     "summaryTitle": "Commission per sales representative",
-    "summaryGroup": "{name} in {currency}",
     "accrued": "Accrued",
     "inSettlement": "In settlement",
     "settled": "Settled",
@@ -1029,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Reversed by credit note on invoice {invoice}",
+      "credit_note_changed": "Credit note on invoice {invoice} changed",
       "invoice_cancelled": "Reversed: invoice {invoice} was cancelled",
       "allocation_reversed": "Reversed: a receipt on invoice {invoice} was undone",
       "other": "Reversed"
@@ -1036,7 +1036,7 @@
     "settle": "Settle",
     "settleDisabled": {
       "notOwed": "Only accrued items can be settled. Deselect the others.",
-      "agent": "Select items of one sales representative at a time.",
+      "representative": "Select items of one sales representative at a time.",
       "currency": "Select items in one currency at a time.",
       "total": "These items add up to nothing to pay. Select more items.",
       "hidden": "Amounts are hidden for your role."

@@ -894,7 +894,6 @@
     "title": "Provvigioni da pagare",
     "noun": "voci di provvigione",
     "summaryTitle": "Provvigione per rappresentante commerciale",
-    "summaryGroup": "{name} in {currency}",
     "accrued": "Maturata",
     "inSettlement": "In liquidazione",
     "settled": "Liquidata",
@@ -913,6 +912,7 @@
     },
     "reversal": {
       "credit_note": "Stornata da nota di credito sulla fattura {invoice}",
+      "credit_note_changed": "Nota di credito sulla fattura {invoice} modificata",
       "invoice_cancelled": "Stornata: la fattura {invoice} è stata annullata",
       "allocation_reversed": "Stornata: un incasso sulla fattura {invoice} è stato annullato",
       "other": "Stornata"
@@ -920,7 +920,7 @@
     "settle": "Liquida",
     "settleDisabled": {
       "notOwed": "Si possono liquidare solo le voci maturate. Deseleziona le altre.",
-      "agent": "Seleziona voci di un solo rappresentante commerciale alla volta.",
+      "representative": "Seleziona voci di un solo rappresentante commerciale alla volta.",
       "currency": "Seleziona voci in una sola valuta alla volta.",
       "total": "Queste voci sommano zero: non c’è nulla da pagare. Seleziona altre voci.",
       "hidden": "Gli importi sono nascosti per il tuo ruolo."

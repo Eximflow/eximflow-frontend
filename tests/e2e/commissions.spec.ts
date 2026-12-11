@@ -35,7 +35,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("the summary shows what each representative is owed per currency, and the accruals list below it", async ({ page }) => {
-  const card = page.getByRole("listitem", { name: `${REP} in USD`, exact: true });
+  const card = page.getByRole("listitem", { name: `${REP} · USD`, exact: true });
   await expect(card).toContainText("950.00");
   await expect(card).toContainText("1,425.00");
   await expect(itemOf(page, "SO-26-0042")).toContainText("INV-26-0101");

@@ -1010,7 +1010,6 @@
     "title": "Comisiones por pagar",
     "noun": "partidas de comisión",
     "summaryTitle": "Comisión por representante de ventas",
-    "summaryGroup": "{name} en {currency}",
     "accrued": "Devengada",
     "inSettlement": "En liquidación",
     "settled": "Liquidada",
@@ -1029,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Revertida por nota de crédito en la factura {invoice}",
+      "credit_note_changed": "Nota de crédito de la factura {invoice} modificada",
       "invoice_cancelled": "Revertida: la factura {invoice} se anuló",
       "allocation_reversed": "Revertida: se deshizo un cobro de la factura {invoice}",
       "other": "Revertida"
@@ -1036,7 +1036,7 @@
     "settle": "Liquidar",
     "settleDisabled": {
       "notOwed": "Solo se pueden liquidar las partidas devengadas. Desmarque las demás.",
-      "agent": "Seleccione partidas de un solo representante de ventas a la vez.",
+      "representative": "Seleccione partidas de un solo representante de ventas a la vez.",
       "currency": "Seleccione partidas de una sola moneda a la vez.",
       "total": "Estas partidas suman cero y no hay nada que pagar. Seleccione más partidas.",
       "hidden": "Los importes están ocultos para su rol."

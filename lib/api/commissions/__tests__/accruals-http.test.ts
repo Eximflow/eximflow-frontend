@@ -123,7 +123,7 @@ describe("logic", () => {
   it("settleBlock mirrors the server's checks", () => {
     expect(settleBlock([by(0), by(1)])).toBeNull();
     expect(settleBlock([by(0), by(2)])).toBe("currency");
-    expect(settleBlock([by(0), by(3)])).toBe("agent");
+    expect(settleBlock([by(0), by(3)])).toBe("representative");
     expect(settleBlock([by(0), by(6)])).toBe("notOwed");
     expect(settleBlock([by(5)])).toBe("total");
     expect(settleBlock([{ ...by(0), amount: null, costs_visible: false }])).toBe("hidden");
@@ -136,6 +136,15 @@ describe("logic", () => {
     expect(reversalReason({ amount: "-1.0000", status: "accrued", source_event: "allocation_reversed" })).toBe("allocation_reversed");
     expect(reversalReason({ amount: "-1.0000", status: "accrued", source_event: "payment_allocated" })).toBe("other");
     expect(reversalReason(by(0))).toBeNull();
-    expect(reversalReason({ amount: "3.0000", status: "accrued", source_event: "credit_note_adjusted" })).toBeNull();
+    // hidden amounts: the three always-negative events still name the reason, the two-signed one stays silent
+    const hidden = (source_event: string, status: CommissionAccrual["status"] = "accrued") => ({ amount: null, status, source_event });
+    expect(reversalReason(hidden("credit_note"))).toBe("credit_note");
+    expect(reversalReason(hidden("invoice_cancelled"))).toBe("invoice_cancelled");
+    expect(reversalReason(hidden("allocation_reversed"))).toBe("allocation_reversed");
+    expect(reversalReason(hidden("credit_note_adjusted"))).toBeNull();
+    expect(reversalReason(hidden("payment_allocated"))).toBeNull();
+    expect(reversalReason(hidden("payment_allocated", "reversed"))).toBe("other");
+    expect(reversalReason({ amount: "30.0000", status: "accrued", source_event: "credit_note_adjusted" })).toBe("credit_note_changed");
+    expect(reversalReason({ amount: "3.0000", status: "accrued", source_event: "payment_allocated" })).toBeNull();
   });
 });

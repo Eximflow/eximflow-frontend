@@ -1010,7 +1010,6 @@
     "title": "Ödenecek komisyonlar",
     "noun": "komisyon kalemleri",
     "summaryTitle": "Satış temsilcisi başına komisyon",
-    "summaryGroup": "{name}, {currency}",
     "accrued": "Tahakkuk etti",
     "inSettlement": "Mutabakatta",
     "settled": "Mutabık kalındı",
@@ -1029,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "{invoice} numaralı faturada alacak dekontuyla iptal edildi",
+      "credit_note_changed": "{invoice} numaralı faturadaki alacak dekontu değişti",
       "invoice_cancelled": "İptal edildi: {invoice} numaralı fatura iptal edildi",
       "allocation_reversed": "İptal edildi: {invoice} numaralı faturadaki bir tahsilat geri alındı",
       "other": "İptal edildi"
@@ -1036,7 +1036,7 @@
     "settle": "Öde",
     "settleDisabled": {
       "notOwed": "Yalnızca tahakkuk etmiş kalemler ödenebilir. Diğerlerinin seçimini kaldırın.",
-      "agent": "Aynı anda yalnızca tek bir satış temsilcisinin kalemlerini seçin.",
+      "representative": "Aynı anda yalnızca tek bir satış temsilcisinin kalemlerini seçin.",
       "currency": "Aynı anda yalnızca tek para biriminde kalemler seçin.",
       "total": "Bu kalemlerin toplamı sıfır, ödenecek bir şey yok. Daha fazla kalem seçin.",
       "hidden": "Tutarlar rolünüz için gizlidir."

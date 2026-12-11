@@ -74,6 +74,6 @@ export function useCommissionSummary(agentId?: string | null) {
 export function useSettleCommissions() {
   return useSetupMutation({
     mutationFn: (accrualIds: string[], { idempotencyKey }) => commissionsApi().settle(accrualIds, { idempotencyKey }),
-    invalidate: () => [commissionKeys.accrualsAll],
+    invalidate: () => [commissionKeys.accrualsAll, ["outgoing-payments"]],
   });
 }

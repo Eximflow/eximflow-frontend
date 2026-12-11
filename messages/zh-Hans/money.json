@@ -1010,7 +1010,6 @@
     "title": "应付佣金",
     "noun": "佣金明细",
     "summaryTitle": "按销售代表的佣金",
-    "summaryGroup": "{name}，{currency}",
     "accrued": "已计提",
     "inSettlement": "结算中",
     "settled": "已结算",
@@ -1029,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "已因发票 {invoice} 的贷项通知单冲回",
+      "credit_note_changed": "发票 {invoice} 的贷项通知单已变更",
       "invoice_cancelled": "已冲回：发票 {invoice} 已作废",
       "allocation_reversed": "已冲回：发票 {invoice} 的一笔收款已撤销",
       "other": "已冲回"
@@ -1036,7 +1036,7 @@
     "settle": "结算",
     "settleDisabled": {
       "notOwed": "只能结算已计提的明细。请取消选择其他明细。",
-      "agent": "一次只能选择一位销售代表的明细。",
+      "representative": "一次只能选择一位销售代表的明细。",
       "currency": "一次只能选择一种币种的明细。",
       "total": "这些明细合计为零，没有可付金额。请多选一些明细。",
       "hidden": "您的角色无法查看金额。"

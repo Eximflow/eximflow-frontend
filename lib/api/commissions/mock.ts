@@ -233,6 +233,7 @@ export const commissionsMock: CommissionsApi = {
     if (new Set(found.map((r) => r.currency)).size > 1) throw code(422, "Settle commission in one currency at a time.", "currency_mismatch");
     const total = found.reduce((sum, r) => add(sum, r.amount ?? "0"), "0");
     if (cmp(total, 0) <= 0) throw code(422, "These items add up to nothing to pay: choose more items.", "settlement_not_positive");
+    // Known mock difference: the real backend also creates the drafted outgoing payment; the mock only mints its id (the purchasing mock has no representative payees).
     const paymentId = mockUuid();
     const accruals = found.map((r) => {
       const next: CommissionAccrual = { ...r, status: "in_settlement", outgoing_payment_id: paymentId };

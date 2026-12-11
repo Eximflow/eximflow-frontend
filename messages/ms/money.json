@@ -1010,7 +1010,6 @@
     "title": "Komisen kena bayar",
     "noun": "item komisen",
     "summaryTitle": "Komisen bagi setiap wakil jualan",
-    "summaryGroup": "{name} dalam {currency}",
     "accrued": "Terakru",
     "inSettlement": "Dalam penyelesaian",
     "settled": "Diselesaikan",
@@ -1029,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Dibatalkan melalui nota kredit pada invois {invoice}",
+      "credit_note_changed": "Nota kredit pada invois {invoice} diubah",
       "invoice_cancelled": "Dibatalkan: invois {invoice} telah dibatalkan",
       "allocation_reversed": "Dibatalkan: terimaan pada invois {invoice} telah dibatalkan",
       "other": "Dibatalkan"
@@ -1036,7 +1036,7 @@
     "settle": "Selesaikan",
     "settleDisabled": {
       "notOwed": "Hanya item terakru boleh diselesaikan. Nyahpilih yang lain.",
-      "agent": "Pilih item bagi satu wakil jualan pada satu masa.",
+      "representative": "Pilih item bagi satu wakil jualan pada satu masa.",
       "currency": "Pilih item dalam satu mata wang pada satu masa.",
       "total": "Item ini berjumlah sifar jadi tiada apa untuk dibayar. Pilih lebih banyak item.",
       "hidden": "Amaun disembunyikan untuk peranan anda."
