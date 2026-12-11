@@ -85,7 +85,7 @@
   "countdown": {
     "latest_shipment": "최종 선적일",
     "presentation": "다음 날짜까지 서류 제시",
-    "expiry": "만기",
+    "expiry": "유효기간",
     "days": "{days, plural, =0 {오늘} other {#일 후}}",
     "missed": "{days, plural, other {#일 전}}"
   },
@@ -226,7 +226,7 @@
     "flags": {
       "soft_clause": "바이어가 통제함(연성 조항): 변경을 검토하세요",
       "presentation_period_short": "제시 기간이 21일보다 짧습니다",
-      "presentation_window_short": "최종 선적일과 만기 사이가 제시 기간보다 짧습니다",
+      "presentation_window_short": "최종 선적일과 유효기간 사이가 제시 기간보다 짧습니다",
       "expiry_passed": "유효기간이 지났습니다",
       "latest_shipment_passed": "최종 선적일이 지났습니다",
       "transhipment_prohibited": "환적 불가: 운송사와 경로를 확인하세요"
@@ -384,7 +384,7 @@
   },
   "presentation": {
     "title": "제시 전 확인",
-    "clean": "유효기간, 금액 또는 서류에서 불일치가 발견되지 않았습니다.",
+    "clean": "날짜, 금액 또는 서류에서 하자가 발견되지 않았습니다.",
     "issues": {
       "lc_closed": "신용장이 종료되었습니다.",
       "lc_currency": "이 신용장으로 발행된 어음은 {currency}로 발행됩니다.",
@@ -410,9 +410,9 @@
   },
   "bank": {
     "register": {
-      "title": "은행 서류 제시",
+      "title": "은행 제출",
       "noun": "{count, plural, other {제시 건 #건}}",
-      "new": "새 은행 서류 제시",
+      "new": "새 은행 제출",
       "empty": {
         "title": "아직 은행에 제시한 건이 없습니다",
         "body": "신용장 또는 추심으로 은행에 제출하는 서류 세트를 기록하고 결제까지 따라가세요."
@@ -449,14 +449,14 @@
     },
     "route": {
       "lc": "신용장에 따름",
-      "dp": "D/P",
-      "da": "D/A",
+      "dp": "지급인도 (D/P)",
+      "da": "인수인도 (D/A)",
       "direct": "바이어에게 직접"
     },
     "routeLong": {
       "lc": "신용장에 따른 제시",
-      "dp": "서류 지급 조건(D/P)",
-      "da": "서류 인수 조건(D/A)",
+      "dp": "지급인도 (D/P)",
+      "da": "인수인도 (D/A)",
       "direct": "바이어에게 직접 전달"
     },
     "status": {
@@ -485,23 +485,23 @@
       "date": "인수일",
       "maturity": "만기일",
       "ref": "인수 참조번호",
-      "suggested": "기한에서 계산: {tenor}",
+      "suggested": "어음 기간에서 계산: {tenor}",
       "saved": "인수 기록됨",
       "taskNote": "만기일에 작업이 이어집니다.",
       "refusals": {
-        "acceptance_not_applicable": "일람 후 정기출급(usance) 어음(D/A 또는 일람 후 기한)으로서 은행에 있는 것만 인수할 수 있습니다.",
+        "acceptance_not_applicable": "은행에 있는 기한부 어음(D/A 또는 일람 후 정해진 기간 지급)만 인수할 수 있습니다.",
         "acceptance_before_submission": "제출 전에는 어음을 인수할 수 없습니다.",
         "future_date": "날짜는 미래일 수 없습니다.",
         "maturity_before_acceptance": "만기는 인수일보다 앞설 수 없습니다.",
-        "open_discrepancies": "먼저 열린 불일치를 해결하세요."
+        "open_discrepancies": "먼저 열린 하자를 해결하세요."
       }
     },
     "discrepancy": {
-      "title": "은행 불일치",
-      "add": "불일치 기록",
+      "title": "은행 하자",
+      "add": "하자 기록",
       "description": "은행이 발견한 내용",
       "document": "서류",
-      "fee": "불일치 수수료",
+      "fee": "하자 수수료",
       "raisedOn": "제기일",
       "resolution": "해결 방법",
       "resolvedOn": "해결일",
@@ -512,27 +512,27 @@
         "waived": "면책됨",
         "refused": "거절됨"
       },
-      "openCount": "{count, plural, other {열린 불일치 #건}}",
-      "none": "은행이 제기한 불일치가 없습니다.",
+      "openCount": "{count, plural, other {열린 하자 #건}}",
+      "none": "은행이 제기한 하자가 없습니다.",
       "fees": "수수료",
       "resolve": "해결 기록",
       "saveResolution": "해결 저장",
       "describe": "은행이 발견한 내용을 적으세요.",
       "anyDocument": "모든 서류",
-      "feeHint": "이 불일치에 대해 은행이 공제하는 수수료가 있다면 입력하세요.",
-      "recorded": "불일치가 기록되었습니다",
-      "updated": "불일치가 {status}(으)로 표시되었습니다",
+      "feeHint": "이 하자에 대해 은행이 공제하는 수수료가 있다면 입력하세요.",
+      "recorded": "하자가 기록되었습니다",
+      "updated": "하자가 {status}(으)로 표시되었습니다",
       "refusals": {
-        "discrepancy_not_presented": "서류가 은행에 있은 뒤에 불일치를 기록합니다.",
-        "discrepancy_before_submission": "불일치는 제출 이전 날짜로 기록할 수 없습니다.",
-        "discrepancy_resolved": "이 불일치는 해결되어 변경할 수 없습니다.",
+        "discrepancy_not_presented": "서류가 은행에 있은 뒤에 하자를 기록합니다.",
+        "discrepancy_before_submission": "하자는 제출 이전 날짜로 기록할 수 없습니다.",
+        "discrepancy_resolved": "이 하자는 해결되어 변경할 수 없습니다.",
         "fee_currency": "수수료에는 통화가 필요합니다.",
         "resolved_before_raised": "제기되기 전에는 해결할 수 없습니다.",
-        "resolved_on_open": "열린 불일치에는 해결일이 없습니다."
+        "resolved_on_open": "열린 하자에는 해결일이 없습니다."
       }
     },
     "create": {
-      "title": "새 은행 서류 제시",
+      "title": "새 은행 제출",
       "lc": "신용장",
       "bank": "거래 은행",
       "account": "입금 계좌",
@@ -572,12 +572,12 @@
       "tenor_range": "0에서 720일 사이여야 합니다.",
       "drawee_required": "추심에는 지급인을 고르세요.",
       "submission_locked": "이 어음은 은행에 있으므로 참조번호, 상대방 은행, 메모와 서류만 바꿀 수 있습니다.",
-      "open_discrepancies": "먼저 열린 불일치를 해결하세요."
+      "open_discrepancies": "먼저 열린 하자를 해결하세요."
     },
     "instructions": {
       "negotiate_under_lc": "신용장에 따라 서류를 매입하고 대금을 우리에게 입금하세요.",
       "send_by_courier": "서류를 개설은행 또는 추심은행에 택배로 보내세요.",
-      "deliver_against_payment": "서류 지급 조건으로만 인도하세요.",
+      "deliver_against_payment": "지급인도 조건으로만 서류를 인도하십시오.",
       "deliver_against_acceptance": "어음 인수를 조건으로 서류를 인도하세요.",
       "advise_acceptance_and_maturity": "인수와 만기일을 알려 주세요.",
       "charges_for_drawee": "귀사의 수수료는 지급인이 부담합니다.",
@@ -590,16 +590,16 @@
     },
     "attention": {
       "overdue": "기한 경과",
-      "discrepancies": "열린 불일치",
+      "discrepancies": "열린 하자",
       "warnings": "UCP 경고",
       "maturity_soon": "7일 내 만기"
     },
     "record": {
-      "title": "은행 서류 제시",
+      "title": "은행 제출",
       "noun": "제시 건",
       "atSight": "일람출급",
       "received": "접수됨",
-      "shortfall": "{amount} 부족하게 지급됨(수수료 또는 불일치 수수료).",
+      "shortfall": "{amount} 부족하게 지급됨(수수료 또는 하자 수수료).",
       "dateRequired": "날짜를 입력하세요.",
       "moved": "{status}(으)로 이동됨",
       "referenceHint": "은행이 어음에 붙인 참조번호(FBN, 추심 번호)입니다.",
@@ -615,7 +615,7 @@
       "tabs": {
         "overview": "개요",
         "documents": "서류",
-        "discrepancies": "불일치"
+        "discrepancies": "하자"
       }
     },
     "letter": {
@@ -629,10 +629,10 @@
     }
   },
   "facilities": {
-    "title": "은행 여신 한도",
+    "title": "은행 여신",
     "new": "한도 추가",
     "kind": {
-      "pre_shipment": "선적 전 대출",
+      "pre_shipment": "선적 전 금융(패킹 크레딧)",
       "pre_shipment_fc": "외화 선적 전 대출(PCFC)",
       "bill_discounting": "어음 할인",
       "bill_negotiation": "어음 매입",
@@ -665,7 +665,7 @@
     "intro": "은행이 수출에 대해 승인한 한도입니다. 인출과 상환을 기록하세요. 은행의 명세서가 기준입니다.",
     "showArchived": "보관된 항목 표시",
     "availableIn": "사용 가능 {currency}",
-    "emptyTitle": "아직 은행 한도가 없습니다",
+    "emptyTitle": "아직 은행 여신이 없습니다",
     "emptyBody": "포장 대출, PCFC 또는 어음 할인 한도를 추가하면 인출 내역과 만기를 추적할 수 있습니다.",
     "noun": "한도",
     "bank": "은행",
@@ -733,7 +733,7 @@
     "must_show_field": "서류에 특정 내용이 있어야 함",
     "docs_before_issue_date": "신용장 수락일 이전 날짜의 서류",
     "third_party_documents": "제3자 서류",
-    "discrepancy_fee": "불일치 수수료",
+    "discrepancy_fee": "하자 수수료",
     "language": "서류 언어",
     "vessel_age": "선박 연령 제한",
     "quantity_tolerance": "수량 과부족 허용",
@@ -760,7 +760,7 @@
   },
   "presentations": {
     "title": "이 신용장에 따른 제시",
-    "new": "새 은행 서류 제시",
+    "new": "새 은행 제출",
     "none": "이 신용장에 따라 제시된 서류가 아직 없습니다.",
     "notLodged": "아직 제출되지 않음"
   },
@@ -818,14 +818,14 @@
     "none": "이 신용장에 따라 받은 제시 건이 아직 없습니다.",
     "retry": "다시 시도",
     "notified": "통보됨",
-    "discrepancies": "{count, plural, other {불일치 #건}}",
+    "discrepancies": "{count, plural, other {하자 #건}}",
     "decideBy": "다음까지 결정",
     "payableOn": "다음 날짜에 지급 예정",
     "reason": "사유: {reason}",
     "waitingApproval": "승인 대기 중",
     "payment": "결제 {ref}",
     "accept": "서류 수락",
-    "acceptDiscrepancies": "불일치 수락",
+    "acceptDiscrepancies": "하자 수락",
     "refuse": "서류 거절",
     "refuseTitle": "서류 거절",
     "refuseBody": "{reference}의 서류를 거절합니다. 사유는 은행에 전달됩니다.",
@@ -839,7 +839,7 @@
     "decisionDue": "다음까지 결정",
     "documents": "서류",
     "documentsHint": "서류 종류와 수량을 입력하세요. 예: CI 3, BL 3, PL 2.",
-    "discrepanciesLabel": "불일치",
+    "discrepanciesLabel": "하자",
     "discrepanciesHint": "은행이 목록으로 보낸 대로 한 줄에 하나씩 입력하세요.",
     "required": "필수",
     "recorded": "제시 기록됨",
@@ -847,7 +847,7 @@
     "refused": "서류 거절됨",
     "madePayable": "지급 예정으로 설정됨. 지급이 초안으로 작성됨",
     "sentForApproval": "승인 대기 중",
-    "sentForApprovalBody": "불일치가 있는 서류를 수락하려면 항상 담당자의 승인이 필요합니다.",
+    "sentForApprovalBody": "하자가 있는 서류를 수락하려면 항상 담당자의 승인이 필요합니다.",
     "openApproval": "승인 열기",
     "status": {
       "received": "접수됨",

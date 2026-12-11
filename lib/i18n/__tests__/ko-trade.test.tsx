@@ -5,8 +5,11 @@
  * parties list and the LC record heading render Korean with no English label left on the page.
  */
 import { cleanup, render, screen } from "@testing-library/react";
-import { createElement, type ComponentType, type ReactNode } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { createElement, Suspense, type ComponentType, type ReactNode } from "react";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { renderWithProviders } from "@/components/patterns/__tests__/utils";
+import { setApiMode } from "@/lib/api/core/config";
+import { LC_IDS } from "@/lib/api/lc/fixtures";
 import enCustoms from "@/messages/en/customs.json";
 import enLc from "@/messages/en/lc.json";
 import enMoney from "@/messages/en/money.json";
@@ -73,8 +76,7 @@ const HANGUL = /[가-힣]/;
  */
 const LATIN_ALLOWED = new Set([
   // channels, banking and identifiers
-  "WhatsApp", "IBAN", "SWIFT / BIC", "SWIFT/BIC", "HS {list}", "GCC 2027", "PI", "PO", "AI", "ETD", "ETA", "D/P", "D/A",
-  "EPCG", "IGST", "SKU", "DG", "UN", "EmS", "CBM", "GMP", "REACH", "ISO", "ASTM D1209", "CTH", "CTSH", "CC", "RVC", "WO",
+  "WhatsApp", "IBAN", "SWIFT / BIC", "SWIFT/BIC", "HS {list}", "GCC 2027", "PI", "PO", "AI", "ETD", "ETA",   "EPCG", "IGST", "SKU", "DG", "UN", "EmS", "CBM", "GMP", "REACH", "ISO", "ASTM D1209", "CTH", "CTSH", "CC", "RVC", "WO",
   // units
   "kg", "g", "lb", "cm", "mm", "m", "in", "ft", "L × W × H",
   // trade rules, clauses and standards
@@ -141,11 +143,6 @@ function resolveAll(ns: TradeNs, keys: string[]) {
   }
 }
 
-function Heading({ ns, k }: { ns: TradeNs; k: string }) {
-  const t = useT(ns) as unknown as (key: string) => string;
-  return createElement("h1", null, t(k));
-}
-
 afterEach(() => cleanup());
 
 describe("AC1 the Korean trade catalogues have the same keys in the same order as English", () => {
@@ -195,25 +192,56 @@ describe("AC3 every Korean trade key renders through useT", () => {
   }
 });
 
-describe("AC3 the parties list and the LC record heading render in Korean", () => {
-  it("shows 거래처 and 신용장 and no English label", () => {
-    const { container } = render(
-      createElement(
-        Provide,
-        { locale: "ko", messages: koMessages },
-        createElement(
-          "div",
-          null,
-          createElement(Heading, { ns: "parties", k: "list.title" }),
-          createElement(Heading, { ns: "lc", k: "record.noun" }),
-        ),
-      ),
+vi.mock("@/lib/permissions", async (orig) => {
+  const real = await orig<typeof import("@/lib/permissions")>();
+  return { ...real, usePermission: () => true, usePermissions: () => ({ permissions: ["settings:manage", "tenant:read", "trade:write", "finance:write"], role: "owner", ready: true }) };
+});
+
+beforeAll(() => setApiMode("mock"));
+afterAll(() => setApiMode(null));
+
+describe("every English =N exact selector exists in the Korean catalogues", () => {
+  const EXACT = /=\d+\s*\{/g;
+  for (const ns of NAMESPACES) {
+    it(`${ns}: each =N branch English has, Korean has too`, () => {
+      const koValues = new Map(leaves(korean[ns]));
+      const missing: string[] = [];
+      for (const [key, value] of leaves(english[ns])) {
+        for (const sel of value.match(EXACT) ?? []) {
+          const selector = sel.replace(/\s*\{$/, "");
+          if (!(koValues.get(key) ?? "").includes(selector)) missing.push(`${key} ${selector}`);
+        }
+      }
+      expect(missing).toEqual([]);
+    });
+  }
+});
+
+describe("AC3 the parties list and the LC record header render Korean with mocked data", () => {
+  it("the parties list title is 거래처 and no English title is left", async () => {
+    const { PartiesScreen } = await import("@/components/parties/parties-screen");
+    const { container } = renderWithProviders(
+      createElement(Provide, { locale: "ko", messages: koMessages }, createElement(Suspense, { fallback: null }, createElement(PartiesScreen))),
     );
-    expect(screen.getByRole("heading", { level: 1, name: "거래처" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 1, name: "신용장" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "거래처" })).toBeTruthy();
     const text = container.textContent ?? "";
-    expect(text).not.toContain(String(english.parties.list && (english.parties.list as Tree).title));
-    expect(text).not.toContain(String((english.lc.record as Tree).noun));
+    expect(text).not.toContain(String((english.parties.list as Tree).title));
+    expect(text).not.toMatch(/\[i18n\]|\{[A-Za-z_]\w*\}/);
+  });
+
+  it("the LC record header is 신용장 and no English noun is left", async () => {
+    const { LcRecord } = await import("@/components/lc/lc-record");
+    const { container } = renderWithProviders(
+      createElement(Provide, { locale: "ko", messages: koMessages }, createElement(Suspense, { fallback: null }, createElement(LcRecord, { id: LC_IDS.alNoor }))),
+    );
+    // The record's type kicker and its party section come from the lc and parties catalogues.
+    expect(await screen.findByText("신용장", { exact: true })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 2, name: "거래처" })).toBeTruthy();
+    const text = container.textContent ?? "";
+    // English lc and parties labels are gone. Shared "patterns" labels (Next deadlines, Related) are part A's namespace.
+    for (const value of [(english.lc.record as Tree).noun, (english.parties.list as Tree).title]) {
+      expect(text.toLowerCase()).not.toContain(String(value).toLowerCase());
+    }
     expect(text).not.toMatch(/\[i18n\]|\{[A-Za-z_]\w*\}/);
   });
 });

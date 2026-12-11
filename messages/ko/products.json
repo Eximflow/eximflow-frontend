@@ -432,7 +432,7 @@
     "quantity": "수량({unit})",
     "hint": "수량을 입력하면 어떻게 포장되는지 보입니다.",
     "packages": "포장",
-    "lastPart": "마지막 포장에는 {qty} {unit}이 들어갑니다",
+    "lastPart": "마지막 포장의 양은 {qty} {unit}입니다",
     "net": "순중량",
     "gross": "총중량",
     "volume": "부피",

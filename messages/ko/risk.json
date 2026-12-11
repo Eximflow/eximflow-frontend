@@ -157,7 +157,7 @@
       "partyRequired": "심사할 거래처를 고르세요.",
       "placeholder": "거래처 검색",
       "clearToast": "{party}은(는) 모든 목록에서 이상 없음",
-      "matchToast": "{party}: {count, plural, other {결정이 필요한 일치 #건}}"
+      "matchToast": "{party}: {count, plural, =0 {일치 후보, 이미 결정됨} other {결정이 필요한 일치 #건}}"
     },
     "matchLabel": "{name}, {score}% 유사",
     "compare": {
@@ -326,12 +326,12 @@
     "none": "없음",
     "usageLabel": "사용한 연간 한도",
     "remainingLine": "이 기간에 남은 보상 한도 {amount}",
-    "counts": "{declarations, plural, other {신고 #건}} · {claims, plural, other {열린 클레임 #건}}",
+    "counts": "{declarations, plural, =0 {신고 없음} other {신고 #건}} · {claims, plural, =0 {열린 클레임 없음} other {열린 클레임 #건}}",
     "lateShort": "지연",
     "kindHelp": {
       "marine_open": "정해진 기간 안에 신고하는 모든 선적을 한도 내에서 보장합니다.",
       "marine_single": "명시된 항해 한 건을 보장합니다.",
-      "credit": "구매자가 지급하지 않는 경우를 보장하며, 구매자별로 보험사가 정한 한도까지 보장합니다."
+      "credit": "바이어가 지급하지 않는 경우를 보장하며, 바이어별로 보험사가 정한 한도까지 보장합니다."
     },
     "mode": {
       "sea": "해상",
@@ -371,12 +371,12 @@
       "notificationHelp": "원래 만기일 이후 며칠 안에 통지하는지 정합니다.",
       "waitingDays": "대기 기간",
       "waitingHelp": "통지 후 클레임을 제기하기 전까지의 대기 일수입니다.",
-      "buyerLimits": "구매자 한도",
-      "buyer": "구매자 {n}",
+      "buyerLimits": "바이어 한도",
+      "buyer": "바이어 {n}",
       "limit": "한도",
       "limitStatus": "상태",
-      "removeLimit": "구매자 한도 {n} 삭제",
-      "addLimit": "구매자 한도 추가",
+      "removeLimit": "바이어 한도 {n} 삭제",
+      "addLimit": "바이어 한도 추가",
       "notes": "메모",
       "save": "변경 사항 저장",
       "shipmentRequired": "선적을 고르세요."
