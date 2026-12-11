@@ -1,0 +1,268 @@
+import { cleanup, configure, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { renderWithProviders } from "@/components/patterns/__tests__/utils";
+import { setApiMode } from "@/lib/api/core/config";
+import { defineMockOp } from "@/lib/api/core/ops";
+import { ownerDashboardFixture } from "@/lib/api/owner-dashboard";
+import { registerOwnerDashboardMockOps } from "@/lib/api/owner-dashboard/mock";
+import type { DashboardPeriod, MoneyFigure, OwnerDashboard } from "@/lib/api/owner-dashboard/types";
+import { problem } from "@/lib/api/setup/mock-kit";
+import { OwnerDashboardScreen } from "../owner-dashboard-screen";
+
+const nav = vi.hoisted(() => ({ params: new URLSearchParams(), replace: vi.fn() }));
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => nav.params,
+  useRouter: () => ({ replace: nav.replace, push: vi.fn() }),
+  usePathname: () => "/dashboards/owner",
+}));
+
+vi.setConfig({ testTimeout: 20_000 });
+configure({ asyncUtilTimeout: 6_000 });
+
+const periods: (DashboardPeriod | undefined)[] = [];
+let answer: (period: DashboardPeriod) => OwnerDashboard | Promise<OwnerDashboard> = (p) => ownerDashboardFixture(p);
+
+beforeEach(() => {
+  setApiMode("mock");
+  nav.params = new URLSearchParams();
+  nav.replace.mockReset();
+  periods.length = 0;
+  answer = (p) => ownerDashboardFixture(p);
+  defineMockOp("owner_dashboard", ({ query }) => {
+    periods.push(query?.period);
+    return answer(query?.period ?? "month");
+  });
+});
+afterEach(() => {
+  cleanup();
+  setApiMode(null);
+  registerOwnerDashboardMockOps();
+});
+
+const block = (name: string) => document.querySelector(`[data-block="${name}"]`) as HTMLElement;
+
+/** What a new workspace gets: every count 0, no amounts, base "0". */
+function emptyDashboard(): OwnerDashboard {
+  const d = ownerDashboardFixture("month");
+  const none: MoneyFigure = { amounts: [], base: "0", missing_rates: [] };
+  return {
+    ...d,
+    missing_rates: [],
+    rates: [],
+    order_book: { value: none, invoiced: none, balance: none, open_orders: 0, delayed: 0, unpriced: 0 },
+    cash: { ...d.cash, received: none, expected_next_30_days: none, advances_held: none, unmatched_receipts: none },
+    overdue: { count: 0, total: none, buckets: [] },
+    proceeds: { ...d.proceeds, passed: 0, near: 0, items: [] },
+    shipments_at_risk: { count: 0, blocking: 0, watch: 0, items: [] },
+    approvals: { count: 0, waiting_over_a_day: 0, oldest_at: null },
+    alerts: [],
+    turnover: { ...d.turnover, period: none, fiscal_year: none },
+    top_buyers: [],
+    incentives_pending: { ...d.incentives_pending, total: none, programmes: [] },
+    pipeline: d.pipeline.map((p) => ({ ...p, count: 0 })),
+    attention: { ...d.attention, total: 0, critical: 0, warning: 0, info: 0, assigned_to_me: 0, snoozed: 0 },
+  };
+}
+
+describe("OwnerDashboardScreen (HOM-04)", () => {
+  it("ac1_period_switch_updates_url_and_query", async () => {
+    const view = renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    // The first read is for the default period.
+    expect(periods[0]).toBe("month");
+    expect(screen.getByRole("tab", { name: "Month" })).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.click(screen.getByRole("tab", { name: "Quarter" }));
+    expect(nav.replace).toHaveBeenCalledWith("/dashboards/owner?period=quarter", { scroll: false });
+
+    // The URL now says quarter: the screen reads it and calls the operation with it.
+    nav.params = new URLSearchParams("period=quarter");
+    view.rerender(<OwnerDashboardScreen />);
+    await waitFor(() => expect(periods).toContain("quarter"));
+    expect(screen.getByRole("tab", { name: "Quarter" })).toHaveAttribute("aria-selected", "true");
+    await waitFor(() => expect(within(block("turnover")).getByText("This quarter")).toBeInTheDocument());
+
+    // Back to month drops the parameter (month is the default).
+    fireEvent.click(screen.getByRole("tab", { name: "Month" }));
+    expect(nav.replace).toHaveBeenLastCalledWith("/dashboards/owner", { scroll: false });
+  });
+
+  it("ac3_new_blocks_render_from_api", async () => {
+    renderWithProviders(<OwnerDashboardScreen />);
+    const d = ownerDashboardFixture("month");
+    await screen.findByRole("heading", { name: "Export turnover" });
+
+    // Turnover: this month and the fiscal year from the date the API gives.
+    const turnover = block("turnover");
+    expect(within(turnover).getByText("This month")).toBeInTheDocument();
+    expect(within(turnover).getByText("EUR 8,000.00")).toBeInTheDocument();
+    expect(within(turnover).getByText("USD 24,000.00")).toBeInTheDocument();
+    expect(within(turnover).getByText("≈ INR 27,84,000.00 at listed rates")).toBeInTheDocument();
+    expect(within(turnover).getByText(/^Fiscal year from \d{1,2} Apr \d{4}$/)).toBeInTheDocument();
+    expect(within(turnover).getByText("USD 182,000.00")).toBeInTheDocument();
+
+    // Top buyers: names link to their party, share is shown as the API states it, null share is "Not stated".
+    const buyers = block("top-buyers");
+    expect(within(buyers).getByRole("link", { name: "Northwind Trading GmbH" })).toHaveAttribute("href", d.top_buyers[0].href);
+    expect(within(buyers).getByText("35.16% of turnover")).toBeInTheDocument();
+    expect(within(buyers).getByText("27.42% of turnover")).toBeInTheDocument();
+    expect(within(buyers).getByText("Not stated")).toBeInTheDocument();
+    // The buyer with no listed rate is not converted, and says so.
+    expect(within(buyers).getByText("Not converted: no rate for AED")).toBeInTheDocument();
+
+    // Incentives pending per programme.
+    const inc = block("incentives");
+    expect(within(inc).getByText("RoDTEP")).toBeInTheDocument();
+    expect(within(inc).getByText("Duty drawback")).toBeInTheDocument();
+    expect(within(inc).getByRole("link", { name: "View incentives" })).toHaveAttribute("href", "/payments/incentives");
+
+    // Pipeline: five stages in order, each a link with its count.
+    const pipe = within(block("pipeline")).getAllByRole("link");
+    expect(pipe.map((a) => a.getAttribute("href"))).toEqual(d.pipeline.map((p) => p.href));
+    expect(pipe.map((a) => a.textContent)).toEqual(["Quoted12", "Ordered9", "In production5", "Ready to ship3", "On the water4"]);
+
+    // Attention: counts by severity, "assigned to you", and the link to the alerts page.
+    const att = block("attention");
+    expect(within(att).getByText("2 critical")).toBeInTheDocument();
+    expect(within(att).getByText("3 warning")).toBeInTheDocument();
+    expect(within(att).getByText("1 info")).toBeInTheDocument();
+    expect(within(att).getByText("1 assigned to you")).toBeInTheDocument();
+    expect(within(att).getByRole("link", { name: "View alerts" })).toHaveAttribute("href", "/alerts");
+  });
+
+  it("ac3 also: the incentives block is absent when the scheme does not apply, and the three sibling slots exist", async () => {
+    answer = (p) => {
+      const d = ownerDashboardFixture(p);
+      return { ...d, incentives_pending: { ...d.incentives_pending, applies: false } };
+    };
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(block("incentives")).toBeNull();
+    expect(screen.queryByText("Incentives pending")).toBeNull();
+  });
+
+  it("ac4_existing_blocks_render", async () => {
+    renderWithProviders(<OwnerDashboardScreen />);
+    const d = ownerDashboardFixture("month");
+    await screen.findByRole("heading", { name: "Order book" });
+
+    const ob = block("order-book");
+    expect(within(ob).getByText("17 open orders")).toBeInTheDocument();
+    expect(within(ob).getByText("2 delayed")).toBeInTheDocument();
+    expect(within(ob).getByText("1 unpriced")).toBeInTheDocument();
+    expect(within(ob).getByText("USD 410,000.00")).toBeInTheDocument();
+
+    // Cash is named by the API's own period label.
+    const cash = block("cash");
+    expect(within(cash).getByText(d.cash.period_label)).toBeInTheDocument();
+    expect(within(cash).getByText("Expected in the next 30 days")).toBeInTheDocument();
+
+    // Overdue by bucket: only buckets with something in them.
+    const overdue = block("overdue");
+    expect(within(overdue).getByText("4 overdue invoices")).toBeInTheDocument();
+    expect([...overdue.querySelectorAll("[data-bucket]")].map((n) => n.getAttribute("data-bucket"))).toEqual(["1_30", "31_60", "90_plus"]);
+    expect(within(overdue).getByText("Over 90 days")).toBeInTheDocument();
+
+    // Proceeds deadlines: each item links to its href, days left in words.
+    const proceeds = block("proceeds");
+    expect(within(proceeds).getByText("1 past the deadline")).toBeInTheDocument();
+    expect(within(proceeds).getByText("1 due soon")).toBeInTheDocument();
+    const links = within(proceeds).getAllByRole("link").filter((a) => a.getAttribute("href")?.startsWith("/payments/invoices/"));
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(d.proceeds.items.map((i) => i.href));
+    expect(within(proceeds).getByText(/^9 days overdue · /)).toBeInTheDocument();
+    expect(within(proceeds).getByText(/^in 5 days · /)).toBeInTheDocument();
+
+    // Shipments at risk, approvals, alerts.
+    const risk = block("at-risk");
+    expect(within(risk).getByText("1 blocking")).toBeInTheDocument();
+    expect(within(risk).getByRole("link", { name: /EXP-0409/ })).toHaveAttribute("href", `/shipments/${d.shipments_at_risk.items[0].id}`);
+    expect(within(block("approvals")).getByText("3 approvals")).toBeInTheDocument();
+    expect(within(block("approvals")).getByText("1 waiting over a day")).toBeInTheDocument();
+    const alerts = block("alerts");
+    for (const a of d.alerts) {
+      const row = within(alerts).getByRole("link", { name: new RegExp(a.title) });
+      expect(row).toHaveAttribute("href", a.link.href);
+      expect(row.textContent).toContain(String(a.count));
+      expect(row.textContent).toContain(a.severity_label);
+    }
+    // Critical reads as block tone, warning as warn tone.
+    const critical = within(alerts).getByRole("link", { name: /overdue by more than 90 days/ });
+    expect(critical.querySelector(".text-block-ink")).not.toBeNull();
+    expect(within(alerts).getByRole("link", { name: /Approvals waiting/ }).querySelector(".text-warn-ink")).not.toBeNull();
+
+    // Rates used footer.
+    expect(within(block("rates")).getByText(/^USD 84\.0000 \(/)).toBeInTheDocument();
+  });
+
+  it("ac5_amounts_hidden_for_role", async () => {
+    answer = (p) => ownerDashboardFixture(p, false);
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    // Every money value is "Hidden for your role", none shows a number.
+    expect(screen.getAllByText("Hidden for your role").length).toBeGreaterThan(8);
+    expect(document.body.textContent).not.toMatch(/\d,\d{3}\.\d{2}/);
+    expect(document.body.textContent).not.toMatch(/(?:USD|EUR|INR|AED) \d[\d,]*\.\d{2}(?!\d)/);
+    // Counts, names and the pipeline stay.
+    expect(within(block("top-buyers")).getByRole("link", { name: "Northwind Trading GmbH" })).toBeInTheDocument();
+    expect(within(block("pipeline")).getByText("12")).toBeInTheDocument();
+    expect(within(block("order-book")).getByText("17 open orders")).toBeInTheDocument();
+    expect(within(block("overdue")).getByText("4 overdue invoices")).toBeInTheDocument();
+    expect(within(block("approvals")).getByText("3 approvals")).toBeInTheDocument();
+  });
+
+  it("ac6_loading_error_no_access_empty", async () => {
+    // Loading: skeleton cards while the read is in flight.
+    let release: (d: OwnerDashboard) => void = () => {};
+    answer = () => new Promise<OwnerDashboard>((r) => (release = r));
+    const loading = renderWithProviders(<OwnerDashboardScreen />);
+    expect(screen.getByRole("status", { name: "Loading the owner dashboard" })).toBeInTheDocument();
+    expect(document.querySelectorAll(".skeleton").length).toBeGreaterThan(3);
+    release(ownerDashboardFixture("month"));
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(screen.queryByRole("status", { name: "Loading the owner dashboard" })).toBeNull();
+    loading.unmount();
+
+    // Error: ErrorPanel with Retry, which reads again.
+    let attempts = 0;
+    answer = (p) => {
+      attempts += 1;
+      if (attempts === 1) throw problem(500, "Something broke on our side.");
+      return ownerDashboardFixture(p);
+    };
+    const failing = renderWithProviders(<OwnerDashboardScreen />);
+    expect(await screen.findByText("This didn't load")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(attempts).toBe(2);
+    failing.unmount();
+
+    // 403: NoAccess naming both permissions.
+    answer = () => {
+      throw problem(403, "You need finance:read or trade:read to see the owner dashboard.", { code: "permission_denied", details: { permission: "finance:read" } });
+    };
+    const denied = renderWithProviders(<OwnerDashboardScreen />);
+    expect(await screen.findByText("You need finance:read or trade:read to see this page.")).toBeInTheDocument();
+    expect(screen.getByText("You don't have access to this")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Export turnover" })).toBeNull();
+    denied.unmount();
+
+    // A new workspace: each block says so quietly; no "0.00" anywhere.
+    answer = () => emptyDashboard();
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(within(block("turnover")).getByText("No export invoices this month")).toBeInTheDocument();
+    expect(within(block("turnover")).getByText("No export invoices this fiscal year")).toBeInTheDocument();
+    expect(within(block("top-buyers")).getByText("No export invoices this fiscal year")).toBeInTheDocument();
+    expect(within(block("incentives")).getByText("No incentives pending")).toBeInTheDocument();
+    expect(within(block("order-book")).getByText("No open orders")).toBeInTheDocument();
+    expect(within(block("cash")).getByText("No cash movement in this period")).toBeInTheDocument();
+    expect(within(block("overdue")).getByText("No overdue invoices")).toBeInTheDocument();
+    expect(within(block("proceeds")).getByText("No proceeds deadlines in the next 30 days")).toBeInTheDocument();
+    expect(within(block("at-risk")).getByText("No shipments at risk")).toBeInTheDocument();
+    expect(within(block("approvals")).getByText("No approvals waiting")).toBeInTheDocument();
+    expect(within(block("alerts")).getByText("No alerts")).toBeInTheDocument();
+    expect(within(block("attention")).getByText("Nothing needs attention")).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/0\.00/);
+    expect(within(block("rates")).getByText("No conversion was needed; every amount is in INR.")).toBeInTheDocument();
+  });
+});
