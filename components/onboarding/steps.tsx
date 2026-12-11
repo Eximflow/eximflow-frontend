@@ -35,6 +35,7 @@ import { packInitial, usePackSave } from "@/components/settings/registrations/re
 import { bankBody, bankInitial, useBankFields } from "@/components/settings/bank-accounts/fields";
 import { InviteForm, useRoleText } from "@/components/settings/users/users-screen";
 import { ProviderCard } from "@/components/integrations/integrations-screen";
+import { OnboardingImportEntry } from "@/components/onboarding-import/import-entry";
 import { PackForm } from "@/components/patterns";
 import { StepCard, useOnbStepT } from "./onboarding-screen";
 import paper from "@/components/ui/documents/paper.module.css";
@@ -320,6 +321,11 @@ export function ImportStep() {
           </Link>
         ))}
       </div>
+      {/* --- #239 bring your old documents (IMX-05) */}
+      <div className="grid gap-3 empty:hidden md:grid-cols-3">
+        <OnboardingImportEntry />
+      </div>
+      {/* --- end #239 */}
       <p className="m-0 text-[12.5px] text-ink-3">
         {t("import.planned", { list: PLANNED_KINDS.map((k) => tx(`import.plannedKinds.${k}`)).join(", ") })} {t("import.help")}
       </p>
