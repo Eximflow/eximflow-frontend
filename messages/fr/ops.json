@@ -209,6 +209,139 @@
     "alreadyDecided": "Cette inscription a déjà fait l'objet d'une décision.",
     "decisionFailed": "Impossible d'enregistrer la décision."
   },
+  "credits": {
+    "title": "Crédits",
+    "intro": "Demandes de recharge des espaces de travail et solde de crédits d’IA de chacun.",
+    "ratesLink": "Comment les crédits sont comptés",
+    "cancel": "Annuler",
+    "tabs": {
+      "label": "Statut de la demande",
+      "open": "Ouvertes",
+      "granted": "Accordées",
+      "declined": "Refusées"
+    },
+    "empty": {
+      "open": "Aucune demande en attente.",
+      "granted": "Aucune demande accordée.",
+      "declined": "Aucune demande refusée."
+    },
+    "error": "Impossible de charger les demandes de crédits.",
+    "table": {
+      "label": "Demandes de crédits",
+      "reference": "Référence",
+      "workspace": "Espace de travail",
+      "reason": "Motif",
+      "balances": "Solde alors / maintenant",
+      "requestedBy": "Demandée par",
+      "when": "Demandée",
+      "actions": "Actions",
+      "resolution": "Résultat"
+    },
+    "balances": "{then} alors / {now} maintenant",
+    "outcome": {
+      "granted": "{amount} accordés le {date}",
+      "declined": "Refusée le {date}",
+      "note": "Note : {note}"
+    },
+    "grant": {
+      "button": "Accorder",
+      "open": "Accorder des crédits à {name}",
+      "title": "Accorder des crédits à {name} ?",
+      "body": "Les crédits sont ajoutés au solde immédiatement.",
+      "amount": "Montant",
+      "amountHint": "Jusqu’à {max}, avec 4 décimales au plus.",
+      "amountInvalid": "Saisissez un montant supérieur à 0, jusqu’à {max}, avec 4 décimales au plus.",
+      "note": "Note",
+      "confirm": "Accorder",
+      "done": "{count, plural, one {{amount} crédit ajouté} other {{amount} crédits ajoutés}} à {name}."
+    },
+    "decline": {
+      "button": "Refuser",
+      "open": "Refuser la demande de {name}",
+      "title": "Refuser la demande de {name} ?",
+      "body": "Votre note est enregistrée avec la demande.",
+      "note": "Note",
+      "noteRequired": "Saisissez une note.",
+      "confirm": "Refuser",
+      "done": "Demande {reference} de {name} refusée."
+    },
+    "conflict": {
+      "closed": "Quelqu’un a déjà traité cette demande.",
+      "stale": "Cette demande a changé. Rechargez et réessayez.",
+      "failed": "Impossible d’enregistrer la décision."
+    },
+    "workspace": {
+      "back": "Toutes les demandes de crédits",
+      "title": "Crédits",
+      "balance": "Solde",
+      "state": "État",
+      "cycle": "Ce cycle",
+      "cycleStarted": "Depuis le {date}",
+      "credited": "Crédités",
+      "used": "Utilisés",
+      "add": "Ajouter des crédits",
+      "deduct": "Retirer des crédits",
+      "ledger": "Derniers mouvements",
+      "ledgerEmpty": "Aucun mouvement de crédits pour l’instant.",
+      "notMetered": "Cet espace de travail n’est pas encore mesuré : il n’a donc pas de solde.",
+      "notFound": "Cet espace de travail n’existe pas ou a été supprimé.",
+      "error": "Impossible de charger les crédits de cet espace de travail.",
+      "table": {
+        "label": "Journal des crédits",
+        "when": "Quand",
+        "kind": "Mouvement",
+        "amount": "Crédits",
+        "balanceAfter": "Solde après",
+        "detail": "Détail",
+        "by": "Par"
+      },
+      "kind": {
+        "grant": "Crédits offerts",
+        "top_up": "Recharge",
+        "usage": "Utilisation",
+        "adjustment": "Ajustement",
+        "expiry": "Expiration"
+      },
+      "unfunded": "{amount} non couverts",
+      "system": "Système",
+      "byOperator": "Équipe EximFlow"
+    },
+    "state": {
+      "not_metered": "Non mesuré",
+      "ok": "Crédits disponibles",
+      "low": "Bientôt épuisés",
+      "exhausted": "Épuisés"
+    },
+    "change": {
+      "addTitle": "Ajouter des crédits à {name}",
+      "deductTitle": "Retirer des crédits à {name}",
+      "addBody": "Les crédits sont ajoutés au solde immédiatement.",
+      "deductBody": "Les crédits sont retirés du solde immédiatement. Le solde ne peut pas passer sous 0.",
+      "amount": "Montant",
+      "amountInvalid": "Saisissez un montant supérieur à 0, jusqu’à {max}, avec 4 décimales au plus.",
+      "reason": "Motif",
+      "reasonRequired": "Saisissez un motif.",
+      "addConfirm": "Ajouter des crédits",
+      "deductConfirm": "Retirer des crédits",
+      "negative": "Cela ferait passer le solde sous 0.",
+      "failed": "Impossible de modifier les crédits.",
+      "added": "{count, plural, one {{amount} crédit ajouté} other {{amount} crédits ajoutés}} à {name}.",
+      "deducted": "{count, plural, one {{amount} crédit retiré} other {{amount} crédits retirés}} à {name}.",
+      "amountHint": "Jusqu’à {max}, avec 4 décimales au plus."
+    },
+    "rates": {
+      "title": "Comment les crédits sont comptés",
+      "back": "Crédits",
+      "intro": "Chaque action d’IA consomme des crédits selon son compteur. Ici, les tarifs sont en lecture seule.",
+      "label": "Tarifs des crédits",
+      "meter": "Compteur",
+      "perUnit": "Crédits par unité",
+      "effective": "En vigueur depuis",
+      "error": "Impossible de charger les tarifs des crédits.",
+      "empty": "Aucun tarif pour l’instant."
+    },
+    "showingLatest": "Affichage des {count} plus récents."
+  },
   "workspaces": {
     "title": "Espaces de travail",
     "intro": "Tous les espaces de travail d'EximFlow : formule, statut et personnes. Suspendez-le ou reprenez-le, coupez l'IA et fixez des limites d'usage. Aucune donnée métier n'est affichée.",

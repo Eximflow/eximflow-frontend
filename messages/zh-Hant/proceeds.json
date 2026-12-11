@@ -12,7 +12,8 @@
     "requests": "延期及撇賬",
     "incentivesLabel": "獎勵計劃及許可證",
     "claims": "索償",
-    "calendar": "合規日曆"
+    "calendar": "合規日曆",
+    "countdown": "倒數"
   },
   "realisation": {
     "title": "收匯",
@@ -243,7 +244,8 @@
       "source": "來源",
       "newTab": "（於新分頁開啟）",
       "detail": "申請 {actual} {unit}；上限 {limit} {unit}"
-    }
+    },
+    "openedOne": "正在顯示你開啟的申請。"
   },
   "incentive": {
     "title": "獎勵計劃",
@@ -567,5 +569,81 @@
     },
     "alreadyCurrentMonth": "此檔案已是{month}的目前版本。",
     "openRegistrations": "開啟登記資料"
+  },
+  "countdown": {
+    "title": "出口收匯倒數",
+    "asOf": "截至 {date}",
+    "customer": "客戶",
+    "bankCode": "銀行代碼",
+    "bankAdvice": "銀行通知",
+    "outstanding": "尚欠",
+    "invoiced": "已開發票",
+    "received": "已收到",
+    "awaitingProof": "待補憑證",
+    "due": "收匯限期",
+    "nextStep": "下一步",
+    "risk": "風險",
+    "missing": "缺少：{step}",
+    "none": "暫無",
+    "daysLeft": "{count, plural, other {剩餘 # 天}}",
+    "daysOverdue": "{count, plural, other {已過 # 天}}",
+    "band": {
+      "ok": "正常",
+      "due_soon": "即將到期",
+      "overdue": "逾期",
+      "caution": "有列入關注名單的風險",
+      "no_due_date": "尚無到期日"
+    },
+    "bandFilter": "按風險等級篩選",
+    "clearFilters": "清除篩選",
+    "next": {
+      "add_invoice": "新增發票",
+      "collect_payment": "追收款項",
+      "get_bank_advice": "取得銀行通知",
+      "complete_stage": "完成下一步",
+      "request_extension": "請銀行給予更多時間"
+    },
+    "mapAdvice": "關聯{advice}（{term}）",
+    "openDetails": "開啟詳情",
+    "drawerTitle": "{term} {number} 詳情",
+    "openShippingBill": "開啟{term}",
+    "chain": "流程鏈",
+    "step": {
+      "done": "已完成",
+      "partial": "部分完成",
+      "missing": "缺少",
+      "not_yet": "尚未開始"
+    },
+    "basis": {
+      "extension": "到期日來自銀行的延期",
+      "realisation_record": "到期日來自收匯記錄",
+      "invoice_date": "到期日來自發票日期"
+    },
+    "realisationRecord": "收匯記錄",
+    "requests": "申請",
+    "requestKind": {
+      "extension": "延期",
+      "write_off": "撇賬",
+      "reduction": "減值"
+    },
+    "draft": {
+      "extension": "草擬延期申請",
+      "write_off": "草擬撇賬申請",
+      "reduction": "草擬減值申請"
+    },
+    "openRequest": "開啟申請 {ref}",
+    "emptyTitle": "沒有未結的{term}記錄",
+    "emptyBody": "所有{term}均已收匯。",
+    "noMatchTitle": "沒有符合的{term}記錄",
+    "noMatchBody": "清除篩選即可查看所有未結的{term}記錄。",
+    "truncated": "顯示最早的 2,000 筆未結{term}記錄",
+    "noCautionRule": "你所在國家的規則包尚無已確認的關注名單門檻，因此逾期單據只顯示為逾期。",
+    "ruleSource": "規則來源",
+    "newTab": "（在新分頁中開啟）",
+    "notVerified": "尚未經專家確認",
+    "completeStage": "完成{stage}",
+    "invoiceDraftNote": "{count, plural, other {此草稿涉及該單據的 # 張發票。}}",
+    "missingStepSr": "下一個缺少的步驟",
+    "applyFilters": "套用篩選"
   }
 }

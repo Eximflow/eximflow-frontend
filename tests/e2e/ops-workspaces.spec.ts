@@ -56,6 +56,11 @@ test.describe("Platform console workspaces (OPS-06, OPS-07)", () => {
     await expect(page.getByRole("link", { name: "Manage credits", exact: true })).toHaveAttribute("href", /\/ops\/workspaces\/0190f0d4-7c1a-7000-a000-000000000001\/credits$/);
     await noHorizontalScroll(page);
     await noSeriousA11y(page);
+
+    // "Manage credits" opens #265's page for the same workspace
+    await page.getByRole("link", { name: "Manage credits", exact: true }).click();
+    await expect(page).toHaveURL(/\/ops\/workspaces\/0190f0d4-7c1a-7000-a000-000000000001\/credits$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Meridian Exports Synthetic", exact: true })).toBeVisible();
   });
 
   test("an operator suspends and resumes, switches AI off and sets limits", async ({ page }) => {

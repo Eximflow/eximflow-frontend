@@ -94,3 +94,13 @@ export const LIMIT_KEYS: readonly LimitKey[] = [
   "tracked_containers",
   "seats",
 ];
+// --- credits (OPS-03 / OPS-04, #265) ---
+export type OpsCreditRequest = Schema<"OpsCreditRequestRead">;
+export type CreditRequestStatus = Schema<"CreditRequestStatus">;
+export type OpsCreditAccount = Schema<"OpsCreditAccountRead">;
+export type OpsCreditEntry = Schema<"OpsCreditEntryRead">;
+export type OpsCreditChange = Schema<"OpsCreditChange">;
+export type OpsCreditRates = Schema<"OpsCreditRatesRead">;
+export type OpsCreditRate = Schema<"OpsCreditRateRead">;
+export type CreditEntryKind = Schema<"CreditEntryKind">;
+export const CREDIT_REQUEST_STATUSES: readonly CreditRequestStatus[] = ["open", "granted", "declined"];

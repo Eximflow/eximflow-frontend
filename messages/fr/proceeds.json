@@ -12,7 +12,8 @@
     "requests": "Prorogations et abandons",
     "incentivesLabel": "Incitations et licences",
     "claims": "Demandes",
-    "calendar": "Calendrier de conformité"
+    "calendar": "Calendrier de conformité",
+    "countdown": "Compte à rebours"
   },
   "realisation": {
     "title": "Rapatriement",
@@ -243,7 +244,8 @@
       "source": "source",
       "newTab": "(s'ouvre dans un nouvel onglet)",
       "detail": "Demandé {actual} {unit} ; limite {limit} {unit}"
-    }
+    },
+    "openedOne": "Affichage de la demande ouverte."
   },
   "incentive": {
     "title": "Incitations",
@@ -567,5 +569,81 @@
     },
     "alreadyCurrentMonth": "Ce fichier est déjà la version actuelle de {month}.",
     "openRegistrations": "Ouvrir les enregistrements"
+  },
+  "countdown": {
+    "title": "Compte à rebours des recettes d'exportation",
+    "asOf": "Au {date}",
+    "customer": "Client",
+    "bankCode": "Code banque",
+    "bankAdvice": "avis de la banque",
+    "outstanding": "Reste dû",
+    "invoiced": "Facturé",
+    "received": "Reçu",
+    "awaitingProof": "Justificatif attendu",
+    "due": "À rapatrier avant le",
+    "nextStep": "Étape suivante",
+    "risk": "Risque",
+    "missing": "Manque : {step}",
+    "none": "Rien pour l'instant",
+    "daysLeft": "{count, plural, one {# jour restant} other {# jours restants}}",
+    "daysOverdue": "{count, plural, one {# jour de retard} other {# jours de retard}}",
+    "band": {
+      "ok": "Dans les temps",
+      "due_soon": "Échéance proche",
+      "overdue": "En retard",
+      "caution": "Risque de liste d'alerte",
+      "no_due_date": "Pas encore d'échéance"
+    },
+    "bandFilter": "Filtrer par niveau de risque",
+    "clearFilters": "Effacer les filtres",
+    "next": {
+      "add_invoice": "Ajouter la facture",
+      "collect_payment": "Encaisser le paiement",
+      "get_bank_advice": "Obtenir l'avis de la banque",
+      "complete_stage": "Terminer l'étape suivante",
+      "request_extension": "Demander un délai à la banque"
+    },
+    "mapAdvice": "Rattacher {advice} ({term})",
+    "openDetails": "Ouvrir le détail",
+    "drawerTitle": "Détails : {term} {number}",
+    "openShippingBill": "Ouvrir le {term}",
+    "chain": "Chaîne",
+    "step": {
+      "done": "Fait",
+      "partial": "En partie fait",
+      "missing": "Manquant",
+      "not_yet": "Pas encore"
+    },
+    "basis": {
+      "extension": "Échéance issue de la prorogation de la banque",
+      "realisation_record": "Échéance issue de l'enregistrement de rapatriement",
+      "invoice_date": "Échéance issue de la date de facture"
+    },
+    "realisationRecord": "Enregistrement de rapatriement",
+    "requests": "Demandes",
+    "requestKind": {
+      "extension": "Prorogation",
+      "write_off": "Abandon de créance",
+      "reduction": "Réduction de valeur"
+    },
+    "draft": {
+      "extension": "Préparer une prorogation",
+      "write_off": "Préparer un abandon de créance",
+      "reduction": "Préparer une réduction de valeur"
+    },
+    "openRequest": "Ouvrir la demande {ref}",
+    "emptyTitle": "Aucun enregistrement ouvert pour {term}",
+    "emptyBody": "Chaque {term} est rapatrié.",
+    "noMatchTitle": "Aucun enregistrement {term} ne correspond",
+    "noMatchBody": "Effacez les filtres pour voir tous les enregistrements ouverts pour {term}.",
+    "truncated": "Affichage des 2 000 plus anciens enregistrements ouverts pour {term}",
+    "noCautionRule": "Votre pack pays n'a pas encore de seuil confirmé pour la liste d'alerte : les dossiers en retard s'affichent donc comme en retard.",
+    "ruleSource": "Source de la règle",
+    "newTab": "(s'ouvre dans un nouvel onglet)",
+    "notVerified": "Pas encore confirmé par un expert",
+    "completeStage": "Terminer : {stage}",
+    "invoiceDraftNote": "{count, plural, one {Ce brouillon couvre # facture du dossier.} other {Ce brouillon couvre # factures du dossier.}}",
+    "missingStepSr": "Prochaine étape manquante",
+    "applyFilters": "Appliquer les filtres"
   }
 }

@@ -1005,5 +1005,45 @@
     "exceedsLine": "이 배분들의 합계가 줄 금액보다 큽니다.",
     "headerLocked": "저장된 청구서는 세부 정보를 바꿀 수 없습니다. 각 비용을 배분할 선적은 바꿀 수 있습니다.",
     "reload": "다시 불러오기"
+  },
+  "commissions": {
+    "title": "지급할 수수료",
+    "noun": "수수료 항목",
+    "summaryTitle": "영업 담당자별 수수료",
+    "accrued": "발생",
+    "inSettlement": "정산 중",
+    "settled": "정산 완료",
+    "order": "주문",
+    "invoice": "송장",
+    "representative": "영업 담당자",
+    "basis": "기준 금액",
+    "commission": "수수료",
+    "statusLabel": "상태",
+    "created": "생성일",
+    "status": {
+      "accrued": "발생",
+      "in_settlement": "정산 중",
+      "settled": "정산 완료",
+      "reversed": "취소됨"
+    },
+    "reversal": {
+      "credit_note": "송장 {invoice}의 대변 메모로 취소됨",
+      "credit_note_changed": "송장 {invoice}의 대변 메모가 변경되었습니다",
+      "invoice_cancelled": "취소됨: 송장 {invoice}이(가) 취소되었습니다",
+      "allocation_reversed": "취소됨: 송장 {invoice}의 입금이 취소되었습니다",
+      "other": "취소됨"
+    },
+    "settle": "정산",
+    "settleDisabled": {
+      "notOwed": "발생한 항목만 정산할 수 있습니다. 나머지는 선택을 해제하세요.",
+      "representative": "영업 담당자별로 한 명씩 선택하세요.",
+      "currency": "통화별로 한 통화씩 선택하세요.",
+      "total": "이 항목들의 합계가 0이라 지급할 금액이 없습니다. 항목을 더 선택하세요.",
+      "hidden": "금액은 회원님의 역할에서는 숨겨져 있습니다."
+    },
+    "drafted": "{name}에게 보낼 결제 초안을 만들었습니다: {amount}",
+    "viewPayments": "결제 보기",
+    "emptyTitle": "아직 수수료가 없습니다",
+    "emptyBody": "영업 담당자가 있는 주문의 송장이 결제되거나 확정되면 수수료가 여기에 표시됩니다."
   }
 }

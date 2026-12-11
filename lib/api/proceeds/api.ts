@@ -49,6 +49,21 @@ export interface RealisationRequestForm {
 }
 export type RealisationRequestCreate = Schema<"RealisationRequestCreate-Input">;
 
+// --- #353 countdown
+export type ExportProceedsPage = Schema<"ExportProceedsPage">;
+export type ExportProceedsRow = Schema<"ExportProceedsRow">;
+export type ExportProceedsDetail = Schema<"ExportProceedsDetail">;
+export type ProceedsBand = Schema<"ProceedsBand">;
+export type BandTotal = Schema<"BandTotal">;
+export type ChainStep = Schema<"ChainStep">;
+export type DueDateBasis = Schema<"DueDateBasis">;
+export type NextAction = Schema<"NextAction">;
+export type OpenRequestRef = Schema<"OpenRequestRef">;
+export type RequestDraft = Schema<"RequestDraft">;
+export type CautionRule = Schema<"CautionRuleRead">;
+export type ExportProceedsQuery = QueryOf<"/export-proceeds">;
+// --- end #353
+
 export interface WriteOptions {
   idempotencyKey?: string;
 }
@@ -74,4 +89,9 @@ export interface ProceedsApi {
   draftRequestLetter(id: string): Promise<RealisationRequest>;
   /** Propose sending the finalised letter: one pending approval (`approval_id`); the request becomes `sent` once it is delivered. */
   sendRequest(id: string, body: RealisationRequestSend, version: number): Promise<RealisationRequest>;
+  // --- #353 countdown
+  /** Every open shipping bill with its chain, days left and risk band (server-sorted, with band totals). */
+  exportProceeds(query?: ExportProceedsQuery): Promise<ExportProceedsPage>;
+  exportProceedsDetail(declarationId: string): Promise<ExportProceedsDetail>;
+  // --- end #353
 }
