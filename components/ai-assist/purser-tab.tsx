@@ -11,7 +11,7 @@ import { IconExternal, IconPlus, IconSearch } from "@/components/ui/icons";
 import { useAssistTab } from "@/components/shell/assist-panel";
 import { useShell } from "@/components/shell/shell-context";
 import { isNotForRoleError, usePurserAllowed, useSuggestedPrompts } from "@/lib/api/purser";
-import { PurserNotForRole } from "./ai-settings/purser-roles";
+import { PurserNotForRole } from "./ai-settings/purser-not-for-role";
 import { Composer, type ComposerHandle } from "@/components/purser/composer";
 import { PurserIntro, Thread } from "@/components/purser/thread";
 import { usePurserChat } from "@/components/purser/use-purser-chat";

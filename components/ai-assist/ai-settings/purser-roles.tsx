@@ -11,7 +11,7 @@ import { useAiSettings, useSaveAiSettings, type AiWorkspaceSettings } from "@/li
 import { splitRoles, type RoleInfo } from "@/lib/api/roles";
 import { useRoles } from "@/lib/api/roles/hooks";
 import type { Schema } from "@/lib/api/core/typed";
-import { Button, ButtonLink, Checkbox, RadioGroup, Skeleton, useToast } from "@/components/ui";
+import { Button, Checkbox, RadioGroup, Skeleton, useToast } from "@/components/ui";
 import { ErrorPanel } from "@/components/patterns";
 import { StaleDialog, isStale } from "../shared";
 
@@ -196,22 +196,6 @@ function PurserRolesForm({ data, roles, onReload }: { data: AiWorkspaceSettings;
         onReload={onReload}
         noun={t("switches.purserRoles.noun")}
       />
-    </div>
-  );
-}
-
-/** Shown in place of the question box when the person's role isn't switched on for Purser. */
-export function PurserNotForRole({ compact }: { compact?: boolean }) {
-  const t = useT("purser");
-  const canManage = usePermission("settings:manage");
-  return (
-    <div role="status" data-testid="purser-not-for-role" className={cn("flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-subtle text-[13px] text-ink-3", compact ? "px-3 py-2.5" : "px-4 py-3")}>
-      <span className="min-w-0 flex-1">{t("access.notForRole")}</span>
-      {canManage && (
-        <ButtonLink href="/settings/ai" variant="secondary" size="sm">
-          {t("common.aiSettings")}
-        </ButtonLink>
-      )}
     </div>
   );
 }

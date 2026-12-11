@@ -14,7 +14,7 @@ import { usePhone } from "@/components/patterns";
 import { PageHeader } from "@/components/shell/panel";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useShortcut } from "@/components/shell/shortcuts";
-import { PurserNotForRole } from "@/components/ai-assist/ai-settings/purser-roles";
+import { PurserNotForRole } from "@/components/ai-assist/ai-settings/purser-not-for-role";
 import { CitationChip } from "./citation-chip";
 import { Composer, type ComposerHandle } from "./composer";
 import { HistoryPanel } from "./history";
