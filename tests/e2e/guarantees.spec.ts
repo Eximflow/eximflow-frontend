@@ -29,7 +29,14 @@ test.describe("bank guarantees", () => {
     await expect(dialog).toHaveCount(0);
     await expect(page.getByText("Reduced").first()).toBeVisible();
     await expect(page.getByText(/15,000/).first()).toBeVisible();
-    await page.getByRole("button", { name: "Cancel guarantee" }).click();
+    // On a phone the cancel action sits in the more menu.
+    const direct = page.getByRole("button", { name: "Cancel guarantee" });
+    if (!(await direct.first().isVisible())) {
+      await page.getByRole("button", { name: "More actions" }).first().click();
+      await page.getByRole("menuitem", { name: "Cancel guarantee" }).click();
+    } else {
+      await direct.first().click();
+    }
     const cancel = page.getByRole("dialog", { name: "Cancel guarantee" });
     await cancel.getByRole("button", { name: "Cancel guarantee" }).click();
     await expect(cancel.getByText("Say why.")).toBeVisible();
