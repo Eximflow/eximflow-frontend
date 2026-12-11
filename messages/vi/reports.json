@@ -41,7 +41,7 @@
     },
     "pending-documents": {
       "title": "Chứng từ đang chờ",
-      "description": "Các chứng từ yêu cầu chưa sẵn sàng, theo lô hàng, người phụ trách và hạn chót."
+      "description": "Các chứng từ yêu cầu chưa sẵn sàng, theo lô hàng, người phụ trách và thời hạn."
     },
     "ageing": {
       "title": "Tuổi nợ phải thu",
@@ -49,7 +49,7 @@
     },
     "realisation": {
       "title": "Thu ngoại tệ đang chờ",
-      "description": "Các tờ khai xuất khẩu mà ngoại tệ chưa thu đủ, theo ngày đến hạn."
+      "description": "Các tờ khai hải quan xuất khẩu mà ngoại tệ chưa thu đủ, theo ngày đến hạn."
     },
     "incentives": {
       "title": "Ưu đãi đang chờ",
@@ -61,7 +61,7 @@
     },
     "lc": {
       "title": "Sổ thư tín dụng",
-      "description": "Các thư tín dụng cùng phần còn lại có thể rút và các hạn chót quan trọng: hết hạn, giao hàng chậm nhất, xuất trình."
+      "description": "Các thư tín dụng cùng phần còn lại có thể rút và các thời hạn quan trọng: hết hạn, giao hàng chậm nhất, xuất trình."
     },
     "sales": {
       "title": "Phân tích bán hàng",
@@ -120,7 +120,7 @@
       "document": "Chứng từ",
       "status": "Trạng thái",
       "owner": "Người phụ trách",
-      "due": "Hạn chót",
+      "due": "Thời hạn",
       "blocking": "Chặn việc giao hàng",
       "buyer": "Người mua",
       "etd": "ETD"
@@ -157,8 +157,8 @@
       "scheme": "Chương trình",
       "amount": "Số tiền",
       "status": "Trạng thái",
-      "claimed_on": "Đề nghị ngày",
-      "credited_on": "Ghi có ngày",
+      "claimed_on": "Ngày đề nghị",
+      "credited_on": "Ngày ghi có",
       "age_days": "Số ngày kể từ khi giao"
     },
     "export-register": {
@@ -258,7 +258,7 @@
       "owner": "Người phụ trách",
       "document": "Chứng từ",
       "status": "Trạng thái",
-      "due": "Hạn chót",
+      "due": "Thời hạn",
       "overdue": "Chỉ quá hạn",
       "blocking": "Chỉ mục chặn"
     },
@@ -432,7 +432,7 @@
     "fully_utilised": "Đã rút hết",
     "expired": "Đã hết hạn",
     "eo_fulfilled": "Đã đáp ứng nghĩa vụ",
-    "redeemed": "Đã thanh lý",
+    "redeemed": "Đã tất toán",
     "lapsed": "Đã mất hiệu lực",
     "sea_fcl": "Đường biển, nguyên container",
     "sea_lcl": "Đường biển, container ghép",
@@ -453,7 +453,7 @@
     "phytosanitary": "Giấy chứng nhận kiểm dịch thực vật",
     "inspection_certificate": "Giấy chứng nhận giám định",
     "shipping_instructions": "Chỉ dẫn vận chuyển (SI)",
-    "vgm": "Khối lượng bì tổng đã xác minh (VGM)"
+    "vgm": "Khối lượng toàn bộ đã xác minh (VGM)"
   },
   "schemes": {
     "rodtep": "RoDTEP",
@@ -505,7 +505,7 @@
       "bothShort": "Cả hai"
     },
     "total": "Tổng",
-    "subtotal": "Tiểu tính",
+    "subtotal": "Tạm tính",
     "other": "Khác",
     "baseNote": "Số liệu tiền tệ cơ sở theo tỷ giá {source} ngày {date}",
     "notes": "Ghi chú về các số liệu này",

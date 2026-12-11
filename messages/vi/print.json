@@ -62,7 +62,7 @@
     "shipping-instructions": "Chỉ dẫn vận chuyển (SI)",
     "vgm": "Khai báo VGM",
     "bill-of-exchange": "Hối phiếu",
-    "bank-covering-letter": "Hồ sơ gửi ngân hàng",
+    "bank-covering-letter": "Thư kèm chứng từ gửi ngân hàng",
     "beneficiary-certificate": "Giấy chứng nhận của người thụ hưởng",
     "shipment-advice": "Thông báo lô hàng",
     "certificate-of-origin": "Dữ liệu Giấy chứng nhận xuất xứ (C/O)",
@@ -129,7 +129,7 @@
     "ref": {
       "buyerPo": "Đơn đặt hàng của người mua",
       "enquiry": "Yêu cầu của bạn",
-      "shippingBill": "Tờ khai xuất khẩu",
+      "shippingBill": "Tờ khai hải quan xuất khẩu",
       "lc": "Thư tín dụng",
       "policy": "Hợp đồng bảo hiểm mở",
       "supplierQuote": "Báo giá của bạn",
@@ -171,12 +171,12 @@
       "discount": "Chiết khấu",
       "handling": "Xếp dỡ",
       "tax": "Thuế",
-      "advance": "Số tiền trả trước phải thu"
+      "advance": "Khoản trả trước phải thanh toán"
     },
     "total": {
-      "subtotal": "Tiểu tính",
+      "subtotal": "Tạm tính",
       "total": "Tổng{incoterm}",
-      "balance": "Số dư của lô hàng",
+      "balance": "Số còn lại thanh toán khi giao hàng",
       "quantity": "Tổng số lượng"
     },
     "bank": {
@@ -212,21 +212,21 @@
       "blType": "Chứng từ",
       "bl": {
         "original": "Vận đơn gốc (B/L)",
-        "seaway": "Vận đơn đường biển",
-        "telex": "Giao bằng telex"
+        "seaway": "Giấy gửi hàng đường biển (sea waybill)",
+        "telex": "Điện giao hàng (telex release)"
       },
       "originals": "Bản gốc và bản sao",
       "originalsCopies": "{originals} bản gốc, {copies} bản sao",
       "freight": "Cước",
       "freightPrepaid": "Trả trước",
-      "freightCollect": "Trả khi nhận",
+      "freightCollect": "Cước trả sau",
       "payableAt": "Thanh toán tại",
       "goods": "Số lượng và loại kiện; mô tả hàng hóa",
       "special": "Chỉ dẫn đặc biệt",
       "note": "Vui lòng in đúng các ô như đã hiển thị. Gửi bản nháp vận đơn để phê duyệt trước khi phát hành bản gốc."
     },
     "vgm": {
-      "subtitle": "Khối lượng bì tổng đã xác minh theo Chương VI, Quy định 2 của SOLAS",
+      "subtitle": "Khối lượng toàn bộ đã xác minh theo Chương VI, Quy định 2 của SOLAS",
       "method": "Phương pháp cân",
       "method1": "Phương pháp 1",
       "method2": "Phương pháp 2",
@@ -240,13 +240,13 @@
       "station": "Trạm cân",
       "certificate": "Giấy chứng nhận trạm cân",
       "weighed": "Cân ngày",
-      "statement": "{company} khai báo rằng khối lượng bì tổng đã xác minh nêu trên được xác định theo Chương VI, Quy định 2 của SOLAS, và là chính xác.",
+      "statement": "{company} khai báo rằng khối lượng toàn bộ đã xác minh nêu trên được xác định theo Chương VI, Quy định 2 của SOLAS, và là chính xác.",
       "signatory": "Người ký được ủy quyền của người gửi hàng"
     },
     "advice": {
       "subject": "Thông báo lô hàng cho hóa đơn {invoice}",
       "subjectInsurer": "Khai báo lô hàng theo hợp đồng bảo hiểm mở {policy}, hóa đơn {invoice}",
-      "body": "Chúng tôi trân trọng thông báo hàng hóa theo hóa đơn {invoice} đã được giao như chi tiết dưới đây. Chứng từ vận chuyển sẽ được gửi qua kênh đã thỏa thuận.",
+      "body": "Chúng tôi trân trọng thông báo hàng hóa theo hóa đơn {invoice} đã được gửi đi như chi tiết dưới đây. Chứng từ vận chuyển sẽ được gửi qua kênh đã thỏa thuận.",
       "bodyInsurer": "Chúng tôi khai báo lô hàng sau theo hợp đồng bảo hiểm mở {policy} để được bảo hiểm từ ngày xếp hàng. Hóa đơn {invoice} được đính kèm.",
       "goods": "Hàng hóa",
       "invoiceValue": "Giá trị hóa đơn",
@@ -254,9 +254,9 @@
     },
     "tenor": {
       "sight": "Trả ngay khi xuất trình",
-      "days-after-sight": "Sau {days} ngày kể từ khi xuất trình",
-      "days-after-bl": "Sau {days} ngày kể từ ngày vận đơn (B/L)",
-      "days-after-invoice": "Sau {days} ngày kể từ ngày hóa đơn"
+      "days-after-sight": "{days} ngày sau khi xuất trình",
+      "days-after-bl": "{days} ngày sau ngày vận đơn (B/L)",
+      "days-after-invoice": "{days} ngày sau ngày hóa đơn"
     },
     "boe": {
       "first": "Bản thứ nhất (bản thứ hai chưa thanh toán)",
@@ -264,7 +264,7 @@
       "firstOf": "Bản thứ nhất của hối phiếu",
       "secondOf": "Bản thứ hai của hối phiếu",
       "exchangeFor": "Hối phiếu cho",
-      "body": "{tenor} của {copy} này, trả theo lệnh của {payee} số tiền {amount}, là",
+      "body": "{copy} này được thanh toán theo kỳ hạn: {tenor}. Trả theo lệnh của {payee} số tiền {amount}, bằng chữ:",
       "value": "Giá trị đã nhận.",
       "drawnUnder": "Lập theo thư tín dụng {lc} ngày {date} do {bank} phát hành.",
       "invoice": "Theo hóa đơn {invoice}.",
@@ -275,14 +275,14 @@
     },
     "collection": {
       "lc": "Chiết khấu bộ chứng từ theo thư tín dụng",
-      "dp": "Chứng từ trả tiền (D/P)",
-      "da": "Chứng từ chấp nhận (D/A)"
+      "dp": "Nhờ thu trả tiền đổi chứng từ (D/P)",
+      "da": "Nhờ thu chấp nhận đổi chứng từ (D/A)"
     },
     "cover": {
       "subject": "{route}: hóa đơn {invoice} trị giá {amount}",
       "bodyLc": "Chúng tôi gửi kèm các chứng từ dưới đây lập theo thư tín dụng {lc} và đề nghị quý ngân hàng chiết khấu bộ chứng từ và ghi có số tiền theo chỉ dẫn.",
-      "bodyCollection": "Chúng tôi gửi kèm các chứng từ dưới đây để nhờ thu theo phương thức {route} và đề nghị quý ngân hàng chuyển chứng từ cho ngân hàng nhờ thu kèm các chỉ dẫn bên dưới.",
-      "collectingBank": "Ngân hàng nhờ thu",
+      "bodyCollection": "Chúng tôi gửi kèm các chứng từ dưới đây theo phương thức {route} và đề nghị quý ngân hàng chuyển chứng từ cho ngân hàng thu hộ kèm các chỉ dẫn bên dưới.",
+      "collectingBank": "Ngân hàng thu hộ",
       "creditAccount": "Ghi có vào tài khoản",
       "document": "Chứng từ",
       "originals": "Bản gốc",
@@ -307,7 +307,7 @@
       "negotiate": "Chiết khấu bộ chứng từ theo thư tín dụng và yêu cầu hoàn trả theo đúng điều khoản của thư tín dụng.",
       "discrepancies": "Nếu phát hiện điểm bất hợp lệ, hãy liên hệ chúng tôi trước khi gửi chứng từ; không chiết khấu có bảo lưu khi chưa có sự đồng ý của chúng tôi.",
       "release-dp": "Chỉ giao chứng từ cho bên bị ký phát khi đã thanh toán.",
-      "protest-no": "Không lập biên bản phản đối khi không thanh toán; hãy thông báo cho chúng tôi qua SWIFT kèm lý do.",
+      "protest-no": "Không kháng nghị khi bị từ chối thanh toán; hãy thông báo cho chúng tôi qua SWIFT kèm lý do.",
       "advise-swift": "Thông báo việc thanh toán hoặc không thanh toán qua SWIFT.",
       "storage": "Không lưu kho hoặc mua bảo hiểm cho hàng hóa khi đến nếu chưa có chỉ dẫn của chúng tôi.",
       "charges-drawee": "Các khoản phí phát sinh ngoài nước chúng tôi do bên bị ký phát chịu.",
@@ -336,19 +336,19 @@
       "closing": "Chúng tôi đề nghị quý ngân hàng xử lý sớm và trân trọng cảm ơn sự hỗ trợ của quý ngân hàng.",
       "realisation-extension": {
         "title": "Đề nghị gia hạn thời hạn thu ngoại tệ",
-        "ref": "Tờ khai xuất khẩu và hóa đơn",
+        "ref": "Tờ khai hải quan xuất khẩu và hóa đơn",
         "subject": "Gia hạn thời hạn thu ngoại tệ xuất khẩu: {sb}, hóa đơn {invoice}",
         "body": "Số tiền xuất khẩu {amount} theo {sb} ngày {sbDate} (hóa đơn {invoice}, người mua {buyer}) đến hạn thu ngoại tệ vào ngày {due}. Chúng tôi đề nghị gia hạn đến {newDate}.",
         "reason": "Người mua đã xác nhận thanh toán nhưng cần thêm thời gian do chậm trễ tại cảng đến; xác nhận của người mua được gửi kèm.",
-        "enclosures": "Bản sao tờ khai xuất khẩu và hóa đơn; thư của người mua xác nhận thanh toán; bảng kê hóa đơn còn nợ."
+        "enclosures": "Bản sao tờ khai hải quan xuất khẩu và hóa đơn; thư của người mua xác nhận thanh toán; bảng kê hóa đơn còn nợ."
       },
       "write-off": {
         "title": "Đề nghị xóa khoản chưa thu ngoại tệ",
-        "ref": "Tờ khai xuất khẩu và hóa đơn",
+        "ref": "Tờ khai hải quan xuất khẩu và hóa đơn",
         "subject": "Xóa khoản {amount} chưa thu ngoại tệ theo {sb}, hóa đơn {invoice}",
         "body": "Theo hóa đơn {invoice} trị giá {total} theo {sb} ngày {sbDate}, người mua {buyer} đã thanh toán tất cả trừ {amount} ({percent}% giá trị hóa đơn). Chúng tôi đề nghị xóa khoản tiền này.",
         "reason": "Khoản thiếu hụt do khiếu nại về chất lượng đã được giải quyết với người mua; biên bản giải quyết và chứng từ hỗ trợ được gửi kèm.",
-        "enclosures": "Bản sao tờ khai xuất khẩu và hóa đơn; khiếu nại chất lượng và biên bản giải quyết; giấy chứng nhận thu ngoại tệ của ngân hàng đối với số tiền đã nhận."
+        "enclosures": "Bản sao tờ khai hải quan xuất khẩu và hóa đơn; khiếu nại chất lượng và biên bản giải quyết; giấy chứng nhận thu ngoại tệ của ngân hàng đối với số tiền đã nhận."
       },
       "lc-amendment": {
         "title": "Đề nghị sửa đổi thư tín dụng",
@@ -401,7 +401,7 @@
       "subtitle": "Mẫu khai báo hàng nguy hiểm đa phương thức (Bộ luật IMDG 5.4)",
       "un": "Số UN",
       "properName": "Tên vận chuyển đúng",
-      "class": "Nhóm",
+      "class": "Loại",
       "pg": "PG",
       "flashPoint": "Điểm chớp cháy",
       "weights": "Tịnh / cả bì kg",
@@ -482,7 +482,7 @@
     "in": {
       "lut": "Cung ứng để xuất khẩu theo Thư cam kết (LUT) (ARN {arn}, ngày {lutDate}) không nộp thuế tổng hợp (IGST).",
       "igst": "Cung ứng để xuất khẩu khi đã nộp thuế tổng hợp (IGST); sẽ đề nghị hoàn IGST.",
-      "rodtep": "Chúng tôi dự kiến đề nghị hưởng ưu đãi theo chương trình Miễn giảm thuế và thuế đối với sản phẩm xuất khẩu (RoDTEP)."
+      "rodtep": "Chúng tôi dự kiến đề nghị hưởng ưu đãi theo chương trình Hoàn thuế, phí đối với sản phẩm xuất khẩu (RoDTEP)."
     },
     "eu": {
       "vat-export": "Cung ứng xuất khẩu được miễn VAT theo Điều 146 của Chỉ thị 2006/112/EC.",

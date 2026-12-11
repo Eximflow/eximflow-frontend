@@ -186,7 +186,7 @@
     "plannedBy": "Lập bởi {desk}",
     "plannedByDesks": "Lập bởi các bàn làm việc",
     "notAvailable": "Chưa khả dụng.",
-    "subtitle": "Các công việc AI theo vai trò trong đội của bạn",
+    "subtitle": "Các bàn làm việc AI theo vai trò trong đội của bạn",
     "purpose": {
       "documentation": "Đọc, kiểm tra và soạn chứng từ; đôn đốc chỉnh sửa và nộp hồ sơ.",
       "logistics": "Đặt chỗ, hạn chót, theo dõi công ty giao nhận và cập nhật cho người mua.",
@@ -222,7 +222,7 @@
     "shadowNote": "Chế độ thử: bàn lập kế hoạch mà không hiển thị hay gửi gì, để đo độ chính xác.",
     "noCases": "Hiện chưa xử lý gì.",
     "linkHidden": "Một bản ghi liên kết",
-    "caseChanged": "Hồ sơ này đã thay đổi — hãy tải lại",
+    "caseChanged": "Kế hoạch này đã thay đổi — hãy tải lại",
     "wakeAiOff": "Bật bàn trong cài đặt AI để đánh thức",
     "noCasesNone": "Chưa có bàn nào đang chạy.",
     "noCasesOff": "Bàn này đang tắt.",
@@ -328,7 +328,7 @@
     "approve": {
       "send": "Phê duyệt và gửi",
       "sendWhatsapp": "Phê duyệt và gửi qua WhatsApp",
-      "chooseQuote": "Đặt báo giá này",
+      "chooseQuote": "Đặt chỗ theo báo giá này",
       "finalize": "Phê duyệt và chốt",
       "pay": "Phê duyệt thanh toán",
       "bankDetails": "Phê duyệt thông tin ngân hàng",
@@ -456,7 +456,7 @@
     "openItem": "Mở {title}",
     "openToDecide": "Mở để quyết định",
     "quotes": {
-      "caption": "So sánh báo cáo cước",
+      "caption": "So sánh báo giá cước",
       "provider": "Công ty giao nhận",
       "price": "Giá",
       "transit": "Thời gian vận chuyển",

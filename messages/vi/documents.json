@@ -108,7 +108,7 @@
     "not_generated": "Chứng từ này là chứng từ đã nhận, không phải chứng từ được lập. Tải tệp đã sửa lên làm phiên bản mới.",
     "not_finalized": "Chỉ chứng từ đã chốt mới được điều chỉnh. Hãy sửa dữ liệu của bản nháp này.",
     "blocking_open": "Hãy xử lý hoặc chấp nhận các điểm chặn trước: {rules}.",
-    "generated_field": "Đây là chứng từ được lập: hãy đổi {fields} qua dữ liệu hoặc hồ sơ của nó.",
+    "generated_field": "Đây là chứng từ được lập: hãy đổi {fields} qua dữ liệu hoặc bản ghi của nó.",
     "reason_required": "Nêu lý do.",
     "not_open": "Điểm bất hợp lệ này đã được quyết định.",
     "permission": "Vai trò của bạn không thể thực hiện việc này.",
@@ -121,7 +121,7 @@
       "identity": "Loại và số chứng từ được đặt khi chứng từ được lập.",
       "company": "Thông tin công ty của chúng tôi lấy từ Cài đặt › Công ty.",
       "bank": "Thông tin ngân hàng không bao giờ được đổi trên chứng từ. Hãy đổi trong Cài đặt › Tài khoản ngân hàng.",
-      "lc": "Điều khoản L/C lấy từ thư tín dụng. Hãy ghi nhận một điều chỉnh thay thế.",
+      "lc": "Điều khoản L/C lấy từ thư tín dụng. Thay vào đó, hãy ghi nhận một bản sửa đổi L/C.",
       "money": "Giá, số tiền và tiền tệ lấy từ đơn hàng, để mọi chứng từ khớp nhau. Hãy đổi đơn hàng.",
       "record": "Mã bản ghi không thể thay đổi.",
       "invalid": "Giá trị này không thể thay đổi tại đây."
@@ -292,7 +292,7 @@
   },
   "sets": {
     "purpose": {
-      "bank_presentation": "Gửi hồ sơ cho ngân hàng",
+      "bank_presentation": "Xuất trình cho ngân hàng",
       "buyer": "Gửi người mua",
       "customs_broker": "Gửi đại lý hải quan",
       "insurer": "Gửi công ty bảo hiểm",
@@ -333,7 +333,7 @@
       "mergeBlocked": "{count, plural, one {# chứng từ chưa được chốt} other {# chứng từ chưa được chốt}}",
       "send": "Gửi để phê duyệt",
       "openApproval": "Mở phê duyệt",
-      "locked": "Đã gửi để phê duyệt: bộ này không thể thay đổi. Hãy tạo bộ mới cho một cách trình bày khác.",
+      "locked": "Đã gửi để phê duyệt: bộ này không thể thay đổi. Hãy tạo bộ mới cho lần xuất trình khác.",
       "available": "Chứng từ của lô hàng",
       "availableHint": "Phiên bản hiện tại trên {ref}",
       "final": "Đã chốt",
@@ -391,7 +391,7 @@
       "set_document_foreign": "Một trong các chứng từ này thuộc lô hàng khác. Hãy gỡ và thử lại.",
       "set_item_duplicate": "Một chứng từ có trong bộ hai lần. Chỉ giữ một lần.",
       "set_not_merged": "Hãy gộp bộ thành một PDF trước khi gửi.",
-      "set_has_drafts": "Hồ sơ gửi ngân hàng cần chứng từ đã chốt. Hãy chốt: {list}.",
+      "set_has_drafts": "Bộ chứng từ xuất trình ngân hàng cần chứng từ đã chốt. Hãy chốt: {list}.",
       "set_item_outdated": "Đã có phiên bản mới hơn cho: {list}. Hãy cập nhật bộ, rồi gộp lại.",
       "set_item_not_pdf": "Các chứng từ này không phải PDF nên không gộp được: {list}.",
       "set_document_cost_bearing": "Chứng từ thể hiện chi phí nhà cung cấp không thể đưa vào bộ.",
@@ -431,7 +431,7 @@
     "problems": {
       "required": "Nhập số theo dõi.",
       "format": "Đây không phải số theo dõi của đơn vị chuyển phát đó.",
-      "check_digit": "Chữ số kiểm tra sai. Hãy đối chiếu với vận đơn.",
+      "check_digit": "Chữ số kiểm tra sai. Hãy đối chiếu với phiếu gửi.",
       "illegal_move": "Gửi chứng từ không thể chuyển sang trạng thái đó từ đây.",
       "sent_at_required": "Gửi lúc nào?",
       "sent_in_future": "Ngày gửi không thể ở tương lai.",
@@ -515,7 +515,7 @@
   },
   "archive": {
     "noun": "chứng từ",
-    "allVersions": "{count, plural, one {Phiên bản # của chứng từ cũng được lưu trữ} other {Tất cả # phiên bản cũng được lưu trữ}}",
+    "allVersions": "{count, plural, one {# phiên bản của chứng từ cũng được lưu trữ} other {Tất cả # phiên bản cũng được lưu trữ}}",
     "reasons": {
       "duplicate": "Đã tải lên hai lần",
       "wrongShipment": "Thuộc lô hàng khác",
@@ -525,7 +525,7 @@
   },
   "generate": {
     "title": "Lập chứng từ",
-    "description": "Soạn từ hồ sơ của bạn. Bản nháp chờ có người chốt; không có gì được gửi đi.",
+    "description": "Soạn từ bản ghi của bạn. Bản nháp chờ có người chốt; không có gì được gửi đi.",
     "type": "Chứng từ",
     "groups": {
       "shipment": "Từ lô hàng",
@@ -543,7 +543,7 @@
       "shipment": "Hóa đơn, phiếu đóng gói, SI, VGM và giấy chứng nhận lấy từ lô hàng.",
       "sales_order": "Hóa đơn proforma (PI) lấy từ đơn bán hàng.",
       "quotation": "Chứng từ báo giá lấy từ báo giá.",
-      "purchase_order": "Đơn đặt hàng của nhà cung cấp lấy từ đơn đặt hàng."
+      "purchase_order": "Đơn đặt hàng gửi nhà cung cấp, lấy từ đơn đặt hàng."
     },
     "recordPlaceholder": "Tìm theo mã tham chiếu hoặc bên liên quan",
     "recordEmpty": "Không có bản ghi nào khớp",
@@ -562,9 +562,9 @@
     "existsFinal": "{number} v{version} đã chốt. Hãy điều chỉnh để tạo phiên bản tiếp theo.",
     "openExisting": "Mở chứng từ này",
     "aiAssist": "AI hỗ trợ",
-    "aiAssistHint": "Dùng chính lời lẽ của thư tín dụng khi hồ sơ cho phép, như mô tả hàng hóa. Mọi đề xuất đều được trích từ nguồn của nó.",
-    "aiOff": "Soạn chứng từ bằng AI đang tắt: bản nháp chỉ lấy từ hồ sơ của bạn.",
-    "aiPreviewNote": "Bản xem trước hiển thị bản nháp từ hồ sơ của bạn; đề xuất của AI xuất hiện trong trình sửa kèm nguồn.",
+    "aiAssistHint": "Dùng chính lời lẽ của thư tín dụng khi bản ghi cho phép, như mô tả hàng hóa. Mọi đề xuất đều được trích từ nguồn của nó.",
+    "aiOff": "Soạn chứng từ bằng AI đang tắt: bản nháp chỉ lấy từ bản ghi của bạn.",
+    "aiPreviewNote": "Bản xem trước hiển thị bản nháp từ bản ghi của bạn; đề xuất của AI xuất hiện trong trình sửa kèm nguồn.",
     "missingTitle": "Cần bổ sung thông tin trước",
     "failedTitle": "Không lập được chứng từ này",
     "fixIn": {
@@ -626,7 +626,7 @@
     "neededBy": "Cần trước {stage}",
     "due": "Đến hạn {date}",
     "overdue": "Quá hạn từ {date}",
-    "reason": "{rule} (bộ {pack} v{version})",
+    "reason": "{rule} (gói {pack} v{version})",
     "waivedBecause": "Không cần: {reason}",
     "openDocument": "Mở chứng từ",
     "owner": "Người phụ trách",
@@ -655,7 +655,7 @@
     "description": "Bản gốc cho {ref}",
     "courier": "Đơn vị chuyển phát",
     "courierName": "Tên đơn vị chuyển phát",
-    "awb": "Số vận đơn",
+    "awb": "Mã vận đơn chuyển phát",
     "awbFixed": "Đã cố định sau khi chứng từ được gửi đi.",
     "awbValid": "Chữ số kiểm tra đúng.",
     "awbHint": {
@@ -1001,7 +1001,7 @@
       "info": "Kiểm tra"
     },
     "sources": {
-      "master": "Hồ sơ của bạn",
+      "master": "Bản ghi của bạn",
       "lc": "Thư tín dụng"
     },
     "rules": {
@@ -1036,7 +1036,7 @@
     "archivedWhen": "đã lưu trữ {when}",
     "restore": "Khôi phục",
     "restored": "Đã khôi phục {name}",
-    "footnote": "Chứng từ được in bằng ngôn ngữ của người mua: thiết lập của người mua trước, rồi đến ngôn ngữ của bên liên quan, rồi đến ngôn ngữ của không gian làm việc. Ngôn ngữ in đậm dùng mẫu riêng của bạn; ngôn ngữ gạch nối dùng mẫu chuẩn EximFlow.",
+    "footnote": "Chứng từ được in bằng ngôn ngữ của người mua: thiết lập của người mua trước, rồi đến ngôn ngữ của bên liên quan, rồi đến ngôn ngữ của không gian làm việc. Ngôn ngữ in đậm dùng mẫu riêng của bạn; ngôn ngữ nét đứt dùng mẫu chuẩn EximFlow.",
     "typeTitle": "Mẫu {type}",
     "openDesigner": "Mở trình thiết kế",
     "new": "Mẫu mới",
@@ -1167,7 +1167,7 @@
     "archived": "Đã gỡ thiết lập của {party}",
     "printsIn": "In bằng {language}",
     "preview": "Xem trước bằng ngôn ngữ của người mua",
-    "previewNote": "Dữ liệu mẫu; chứng từ thật của người mua dùng hồ sơ của họ.",
+    "previewNote": "Dữ liệu mẫu; chứng từ thật của người mua dùng bản ghi của họ.",
     "helper": "Chứng từ lập cho người mua này sẽ theo các lựa chọn này trừ khi bạn chọn mẫu hoặc ngôn ngữ khác khi lập.",
     "errors": {
       "language_unavailable": "Chứng từ chưa thể in bằng {language}. Hiện có: {available}.",
@@ -1541,7 +1541,7 @@
     }
   },
   "legalisation": {
-    "title": "Hợp pháp hóa lãnh sự",
+    "title": "Hợp pháp hóa",
     "description": "Con dấu và xác nhận mà quốc gia của người mua yêu cầu trước khi chấp nhận chứng từ.",
     "start": "Bắt đầu hợp pháp hóa",
     "empty": "Chưa có hợp pháp hóa nào",

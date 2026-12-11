@@ -100,7 +100,7 @@
     "DISCHARGED": "Đã dỡ hàng",
     "IMPORT_CLEARED": "Đã thông quan nhập khẩu",
     "DELIVERED": "Đã giao",
-    "DOCS_TO_BANK": "Đã gửi hồ sơ cho ngân hàng",
+    "DOCS_TO_BANK": "Đã gửi chứng từ cho ngân hàng",
     "PAYMENT_RECEIVED": "Đã nhận thanh toán"
   },
   "cutoff": {
@@ -170,16 +170,16 @@
     "advance": "Trả trước",
     "lc_sight": "L/C trả ngay",
     "lc_usance": "L/C trả chậm",
-    "cad": "Trả tiền khi nhận chứng từ",
-    "dp": "Chứng từ trả tiền (D/P)",
-    "da": "Chứng từ chấp nhận (D/A)",
+    "cad": "Giao chứng từ trả tiền (CAD)",
+    "dp": "Nhờ thu trả tiền đổi chứng từ (D/P)",
+    "da": "Nhờ thu chấp nhận đổi chứng từ (D/A)",
     "open_account": "Ghi sổ",
     "mixed": "Kết hợp"
   },
   "paymentDays": "{method}, {days} ngày",
   "freightTerms": {
-    "prepaid": "Trả trước cước",
-    "collect": "Trả cước khi nhận"
+    "prepaid": "Cước trả trước",
+    "collect": "Cước trả sau"
   },
   "insurance": {
     "seller": "Người bán mua bảo hiểm",
@@ -342,9 +342,9 @@
     "shipperSupplier": "Người gửi hàng (nhà cung cấp)",
     "shipperUs": "Người gửi hàng (công ty của bạn)",
     "consignee": "Người nhận hàng",
-    "consigneeText": "Người nhận hàng theo cách ghi trong L/C",
+    "consigneeText": "Người nhận hàng theo đúng cách ghi",
     "notify": "Bên được thông báo",
-    "notifyText": "Bên được thông báo theo cách ghi trong L/C",
+    "notifyText": "Bên được thông báo theo đúng cách ghi",
     "textHint": "Dùng khi L/C hoặc người mua ghi khác đi.",
     "forwarder": "Công ty giao nhận",
     "broker": "Đại lý hải quan",
@@ -798,8 +798,8 @@
     "noEvents": "Chưa có sự kiện nào từ hãng vận chuyển.",
     "position": "{vessel} tại {lat}, {lon} · {when}",
     "freeKind": {
-      "demurrage": "Phí lưu container tại bãi",
-      "combined": "Phí lưu bãi và phí lưu container"
+      "demurrage": "Phí lưu container tại bãi (DEM)",
+      "combined": "Phí DEM và DET (lưu container tại bãi và ngoài cảng)"
     },
     "kind": {
       "rolled_container": "Container bị dời chuyến",
@@ -857,8 +857,8 @@
   "freeTime": {
     "title": "Thời gian miễn phí",
     "kind": {
-      "origin_detention": "Phí lưu container tại cảng đi",
-      "demurrage": "Phí lưu bãi tại cảng đến",
+      "origin_detention": "Phí lưu container ngoài cảng tại nơi đi (DET)",
+      "demurrage": "Phí lưu container tại bãi cảng đến (DEM)",
       "combined": "Thời gian miễn phí tại cảng đến"
     },
     "daysLeft": "{count, plural, =0 {Hết hạn hôm nay} one {Còn # ngày} other {Còn # ngày}}",
@@ -924,7 +924,7 @@
     "saveQuote": "Lưu báo giá",
     "quoteAdded": "Đã thêm báo giá",
     "quoteSaved": "Đã lưu báo giá",
-    "landed": "Chi phí đầu vào tổng",
+    "landed": "Tổng chi phí về đến nơi",
     "adjusted": "Đã điều chỉnh",
     "mixed": "Nhiều loại tiền tệ: không có chi phí đầu vào tổng duy nhất",
     "actions": "Thao tác",
@@ -995,7 +995,7 @@
       "proforma": "Hóa đơn proforma (PI)"
     },
     "costs": "Chi phí và lợi nhuận",
-    "landedTitle": "Chi phí đầu vào tổng",
+    "landedTitle": "Tổng chi phí về đến nơi",
     "costsDescription": "Tính theo bảng chi phí của báo giá; thực tế lấy từ hóa đơn nhà cung cấp.",
     "noCosts": "Chưa ghi nhận chi phí nào.",
     "notCosted": "Chưa tính chi phí",
@@ -1042,7 +1042,7 @@
     "receivedTotal": "Đã nhận",
     "claimBy": "Đề nghị trước {date}",
     "dest": {
-      "title": "Yêu cầu tại cảng đến",
+      "title": "Yêu cầu tại nước đến",
       "description": "Những gì điểm đến yêu cầu ngoài chứng từ.",
       "empty": "Điểm đến không yêu cầu gì thêm ngoài chứng từ.",
       "references": "Mã tham chiếu",
@@ -1069,13 +1069,13 @@
       "openRegistrations": "Mở đăng ký của chúng tôi",
       "openKyc": "Mở KYC của bên liên quan",
       "willPrint": "Sẽ in",
-      "openToast": "Một yêu cầu tại cảng đến vẫn đang mở. Ghi nhận để lô hàng tiếp tục.",
+      "openToast": "Một yêu cầu tại nước đến vẫn đang mở. Ghi nhận để lô hàng tiếp tục.",
       "openToastAction": "Mở tuân thủ"
     }
   },
   "tasks": {
     "title": "Công việc",
-    "playbook": "Áp dụng kịch bản",
+    "playbook": "Áp dụng bộ mẫu công việc",
     "newTitle": "Công việc mới",
     "newPlaceholder": "Thêm công việc cho lô hàng này",
     "due": "Đến hạn",
@@ -1271,7 +1271,7 @@
     "etaBeforeEtd": "ETA trước ETD.",
     "action": "Tạo lô hàng",
     "created": "Đã tạo {ref}",
-    "useOrder": "Bắt đầu từ đơn bán hàng thay thế"
+    "useOrder": "Thay vào đó, bắt đầu từ đơn bán hàng"
   },
   "splitMerge": {
     "error": {
@@ -1309,11 +1309,11 @@
       "container": "container",
       "document": "chứng từ",
       "task": "công việc đang mở",
-      "licence_drawdown": "các lần rút giấy phép xuất khẩu"
+      "licence_drawdown": "các lần sử dụng giấy phép xuất khẩu"
     },
     "kind": {
       "lot_allocation": "hàng tồn kho đã giữ từ lô",
-      "licence_drawdown": "một lần rút giấy phép xuất khẩu"
+      "licence_drawdown": "một lần sử dụng giấy phép xuất khẩu"
     }
   }
 }
