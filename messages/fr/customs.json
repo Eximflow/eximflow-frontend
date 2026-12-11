@@ -340,6 +340,73 @@
         "expired": "Note expirée",
         "cancelled": "Note annulée"
       }
+    },
+    "check": {
+      "loading": "Vérification de la check-list",
+      "reading": {
+        "title": "La check-list est encore en cours de lecture",
+        "body": "Nous lisons encore le fichier. Réessayez dans un instant."
+      },
+      "retry": "Réessayer",
+      "notCompared": "Pas encore comparée",
+      "compareAgain": "Comparer à nouveau",
+      "manualHint": "Saisissez ce qu’indique la check-list pour toute valeur non lue ; la vérification se relance.",
+      "viewOnly": "Vous pouvez consulter cette check-list ; la décision revient à une personne ayant le droit d’écriture sur les opérations.",
+      "empty": {
+        "title": "Rien à comparer pour le moment",
+        "body": "Aucun champ de la check-list n’a pu être comparé à nos données."
+      },
+      "filterLabel": "Afficher",
+      "filterEmpty": "Rien ne correspond à ce filtre.",
+      "filters": {
+        "needs": "À trancher",
+        "all": "Toutes",
+        "changes": "Changements depuis la version {n}"
+      },
+      "results": {
+        "match": "Concordant",
+        "blocking": "Bloquant",
+        "check": "À vérifier",
+        "not_read": "Non lu",
+        "no_reference": "Rien à comparer"
+      },
+      "rounds": {
+        "fixed": "Corrigé",
+        "still_open": "Demandé, toujours ouvert",
+        "changed_unasked": "Modifié sans demande"
+      },
+      "since": "Depuis la version {n}",
+      "sources": {
+        "CI": "Facture",
+        "PL": "Liste de colisage",
+        "MASTER": "Expédition",
+        "declaration": "Déclaration",
+        "registration": "Enregistrement : {name}"
+      },
+      "aiUnchecked": "Lu par l’IA, pas encore vérifié",
+      "save": "Enregistrer",
+      "saved": "Enregistré",
+      "decide": "Trancher",
+      "decideFor": "Trancher {field}",
+      "actions": {
+        "ask_broker": "Demander au commissionnaire de corriger",
+        "broker_right": "Le commissionnaire a raison",
+        "dismissed": "Sans importance"
+      },
+      "decisions": {
+        "ask_broker": "Correction demandée au commissionnaire",
+        "broker_right": "Le commissionnaire a raison",
+        "dismissed": "Sans importance"
+      },
+      "decisionNote": "Note",
+      "saveDecision": "Enregistrer la décision",
+      "changed": "Modifié par quelqu’un d’autre ; examinez à nouveau",
+      "errors": {
+        "finding_not_decidable": "Seule une différence bloquante ou une valeur à vérifier peut être tranchée.",
+        "checklist_decided": "Cette version a déjà fait l’objet d’une décision."
+      },
+      "blocked": "{count, plural, one {# différence bloquante reste ouverte : tranchez d’abord chacune} other {# différences bloquantes restent ouvertes : tranchez d’abord chacune}}",
+      "returnNone": "Demandez d’abord au commissionnaire de corriger au moins une différence"
     }
   },
   "errors": {

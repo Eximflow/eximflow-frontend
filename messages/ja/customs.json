@@ -340,6 +340,73 @@
         "expired": "メモの期限が切れました",
         "cancelled": "メモを取り消しました"
       }
+    },
+    "check": {
+      "loading": "チェックリストを確認しています",
+      "reading": {
+        "title": "チェックリストをまだ読み取っています",
+        "body": "ファイルを読み取り中です。しばらくしてからもう一度お試しください。"
+      },
+      "retry": "再試行",
+      "notCompared": "未比較",
+      "compareAgain": "再比較",
+      "manualHint": "読み取れなかった値は、チェックリストの記載内容を入力してください。チェックが再実行されます。",
+      "viewOnly": "このチェックリストは閲覧できます。判断は取引の書き込み権限を持つ人が行います。",
+      "empty": {
+        "title": "比較できるものはまだありません",
+        "body": "チェックリストの項目をEximFlowのデータと比較できませんでした。"
+      },
+      "filterLabel": "表示",
+      "filterEmpty": "この絞り込みに該当するものはありません。",
+      "filters": {
+        "needs": "判断が必要",
+        "all": "すべて",
+        "changes": "第{n}版からの変更"
+      },
+      "results": {
+        "match": "一致",
+        "blocking": "要対応",
+        "check": "要確認",
+        "not_read": "未読取",
+        "no_reference": "比較対象なし"
+      },
+      "rounds": {
+        "fixed": "修正済み",
+        "still_open": "依頼済み・未解決",
+        "changed_unasked": "依頼なしで変更"
+      },
+      "since": "第{n}版から",
+      "sources": {
+        "CI": "インボイス",
+        "PL": "梱包明細書",
+        "MASTER": "出荷",
+        "declaration": "申告",
+        "registration": "登録: {name}"
+      },
+      "aiUnchecked": "AIが読み取り済み、未確認",
+      "save": "保存",
+      "saved": "保存しました",
+      "decide": "判断する",
+      "decideFor": "{field}を判断",
+      "actions": {
+        "ask_broker": "通関業者に修正を依頼",
+        "broker_right": "通関業者が正しい",
+        "dismissed": "重要ではない"
+      },
+      "decisions": {
+        "ask_broker": "通関業者に依頼済み",
+        "broker_right": "通関業者が正しい",
+        "dismissed": "重要ではない"
+      },
+      "decisionNote": "メモ",
+      "saveDecision": "判断を保存",
+      "changed": "他の人が変更しました。もう一度確認してください",
+      "errors": {
+        "finding_not_decidable": "判断できるのは、要対応の相違または要確認の値のみです。",
+        "checklist_decided": "この版はすでに判断済みです。"
+      },
+      "blocked": "{count, plural, other {要対応の相違が#件残っています。先にそれぞれ判断してください}}",
+      "returnNone": "まず、通関業者に修正を依頼する相違を1件以上選んでください"
     }
   },
   "errors": {

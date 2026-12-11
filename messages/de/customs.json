@@ -340,6 +340,73 @@
         "expired": "Hinweis abgelaufen",
         "cancelled": "Hinweis zurückgenommen"
       }
+    },
+    "check": {
+      "loading": "Checkliste wird geprüft",
+      "reading": {
+        "title": "Checkliste wird noch gelesen",
+        "body": "Wir lesen die Datei noch. Versuchen Sie es gleich noch einmal."
+      },
+      "retry": "Erneut versuchen",
+      "notCompared": "Noch nicht verglichen",
+      "compareAgain": "Erneut vergleichen",
+      "manualHint": "Geben Sie ein, was die Checkliste für einen nicht gelesenen Wert angibt; die Prüfung läuft danach erneut.",
+      "viewOnly": "Sie können diese Checkliste einsehen; entscheiden darf eine Person mit Schreibrecht für den Handel.",
+      "empty": {
+        "title": "Noch nichts zu vergleichen",
+        "body": "Kein Feld der Checkliste konnte mit unseren Daten verglichen werden."
+      },
+      "filterLabel": "Anzeigen",
+      "filterEmpty": "Für diesen Filter gibt es hier nichts.",
+      "filters": {
+        "needs": "Braucht eine Entscheidung",
+        "all": "Alle",
+        "changes": "Änderungen seit Fassung {n}"
+      },
+      "results": {
+        "match": "Stimmt überein",
+        "blocking": "Blockierend",
+        "check": "Prüfen lohnt sich",
+        "not_read": "Nicht gelesen",
+        "no_reference": "Nichts zum Vergleichen"
+      },
+      "rounds": {
+        "fixed": "Behoben",
+        "still_open": "Angefordert, noch offen",
+        "changed_unasked": "Ungefragt geändert"
+      },
+      "since": "Seit Fassung {n}",
+      "sources": {
+        "CI": "Rechnung",
+        "PL": "Packliste",
+        "MASTER": "Sendung",
+        "declaration": "Anmeldung",
+        "registration": "Registrierung: {name}"
+      },
+      "aiUnchecked": "Von KI gelesen, noch nicht geprüft",
+      "save": "Speichern",
+      "saved": "Gespeichert",
+      "decide": "Entscheiden",
+      "decideFor": "{field} entscheiden",
+      "actions": {
+        "ask_broker": "Zollbeauftragten um Korrektur bitten",
+        "broker_right": "Zollbeauftragter hat recht",
+        "dismissed": "Nicht wichtig"
+      },
+      "decisions": {
+        "ask_broker": "Beim Zollbeauftragten angefordert",
+        "broker_right": "Zollbeauftragter hat recht",
+        "dismissed": "Nicht wichtig"
+      },
+      "decisionNote": "Notiz",
+      "saveDecision": "Entscheidung speichern",
+      "changed": "Von jemand anderem geändert; bitte erneut prüfen",
+      "errors": {
+        "finding_not_decidable": "Nur eine blockierende Abweichung oder ein Wert, den man prüfen sollte, kann entschieden werden.",
+        "checklist_decided": "Diese Fassung ist bereits entschieden."
+      },
+      "blocked": "{count, plural, one {# blockierende Abweichung ist noch offen: Entscheiden Sie zuerst jede einzelne} other {# blockierende Abweichungen sind noch offen: Entscheiden Sie zuerst jede einzelne}}",
+      "returnNone": "Bitten Sie den Zollbeauftragten zuerst, mindestens eine Abweichung zu korrigieren"
     }
   },
   "errors": {

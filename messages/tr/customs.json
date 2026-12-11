@@ -340,6 +340,73 @@
         "expired": "Notun süresi doldu",
         "cancelled": "Not geri alındı"
       }
+    },
+    "check": {
+      "loading": "Kontrol listesi denetleniyor",
+      "reading": {
+        "title": "Kontrol listesi hâlâ okunuyor",
+        "body": "Dosyayı hâlâ okuyoruz. Birazdan tekrar deneyin."
+      },
+      "retry": "Tekrar dene",
+      "notCompared": "Henüz karşılaştırılmadı",
+      "compareAgain": "Yeniden karşılaştır",
+      "manualHint": "Okunamayan değerler için kontrol listesinde yazanı girin; denetim yeniden çalışır.",
+      "viewOnly": "Bu kontrol listesini görüntüleyebilirsiniz; kararı ticaret yazma yetkisi olan bir kişi verir.",
+      "empty": {
+        "title": "Henüz karşılaştırılacak bir şey yok",
+        "body": "Kontrol listesinin hiçbir alanı kayıtlarımızla karşılaştırılamadı."
+      },
+      "filterLabel": "Göster",
+      "filterEmpty": "Bu filtreyle burada bir şey yok.",
+      "filters": {
+        "needs": "Karar bekleyenler",
+        "all": "Tümü",
+        "changes": "{n}. sürümden beri değişenler"
+      },
+      "results": {
+        "match": "Eşleşiyor",
+        "blocking": "Engelleyici",
+        "check": "Bakmaya değer",
+        "not_read": "Okunamadı",
+        "no_reference": "Karşılaştırılacak veri yok"
+      },
+      "rounds": {
+        "fixed": "Düzeltildi",
+        "still_open": "İstendi, hâlâ açık",
+        "changed_unasked": "İstenmeden değişti"
+      },
+      "since": "{n}. sürümden beri",
+      "sources": {
+        "CI": "Fatura",
+        "PL": "Çeki listesi",
+        "MASTER": "Sevkiyat",
+        "declaration": "Beyanname",
+        "registration": "Kayıt: {name}"
+      },
+      "aiUnchecked": "Yapay zekâ okudu, henüz kontrol edilmedi",
+      "save": "Kaydet",
+      "saved": "Kaydedildi",
+      "decide": "Karar ver",
+      "decideFor": "{field} için karar ver",
+      "actions": {
+        "ask_broker": "Müşavirden düzeltmesini iste",
+        "broker_right": "Müşavir haklı",
+        "dismissed": "Önemli değil"
+      },
+      "decisions": {
+        "ask_broker": "Müşavirden istendi",
+        "broker_right": "Müşavir haklı",
+        "dismissed": "Önemli değil"
+      },
+      "decisionNote": "Not",
+      "saveDecision": "Kararı kaydet",
+      "changed": "Başka biri değiştirdi; yeniden inceleyin",
+      "errors": {
+        "finding_not_decidable": "Yalnızca engelleyici bir fark ya da bakmaya değer bir değer için karar verilebilir.",
+        "checklist_decided": "Bu sürüm zaten karara bağlandı."
+      },
+      "blocked": "{count, plural, one {# engelleyici fark hâlâ açık: önce her birine karar verin} other {# engelleyici fark hâlâ açık: önce her birine karar verin}}",
+      "returnNone": "Önce müşavirden en az bir farkı düzeltmesini isteyin"
     }
   },
   "errors": {

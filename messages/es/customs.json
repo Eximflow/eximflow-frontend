@@ -340,6 +340,73 @@
         "expired": "Nota caducada",
         "cancelled": "Nota deshecha"
       }
+    },
+    "check": {
+      "loading": "Comprobando la lista de control",
+      "reading": {
+        "title": "Todavía se está leyendo la lista de control",
+        "body": "Seguimos leyendo el archivo. Vuelve a intentarlo en un momento."
+      },
+      "retry": "Reintentar",
+      "notCompared": "Aún sin comparar",
+      "compareAgain": "Comparar de nuevo",
+      "manualHint": "Escribe lo que dice la lista de control en los valores que no se pudieron leer; la comprobación se repite.",
+      "viewOnly": "Puedes ver esta lista de control; la decide una persona con acceso de escritura a operaciones.",
+      "empty": {
+        "title": "Todavía no hay nada que comparar",
+        "body": "No se pudo comparar ningún campo de la lista de control con nuestros registros."
+      },
+      "filterLabel": "Mostrar",
+      "filterEmpty": "No hay nada con este filtro.",
+      "filters": {
+        "needs": "Requieren una decisión",
+        "all": "Todas",
+        "changes": "Cambios desde la versión {n}"
+      },
+      "results": {
+        "match": "Coincide",
+        "blocking": "Bloqueante",
+        "check": "Conviene revisar",
+        "not_read": "Sin leer",
+        "no_reference": "Nada con qué comparar"
+      },
+      "rounds": {
+        "fixed": "Corregido",
+        "still_open": "Pedido, aún abierto",
+        "changed_unasked": "Cambiado sin pedirlo"
+      },
+      "since": "Desde la versión {n}",
+      "sources": {
+        "CI": "Factura",
+        "PL": "Lista de empaque",
+        "MASTER": "Embarque",
+        "declaration": "Declaración",
+        "registration": "Registro: {name}"
+      },
+      "aiUnchecked": "Leído por IA, aún sin comprobar",
+      "save": "Guardar",
+      "saved": "Guardado",
+      "decide": "Decidir",
+      "decideFor": "Decidir {field}",
+      "actions": {
+        "ask_broker": "Pedir al representante que corrija",
+        "broker_right": "El representante tiene razón",
+        "dismissed": "No es importante"
+      },
+      "decisions": {
+        "ask_broker": "Pedido al representante",
+        "broker_right": "El representante tiene razón",
+        "dismissed": "No es importante"
+      },
+      "decisionNote": "Nota",
+      "saveDecision": "Guardar decisión",
+      "changed": "Otra persona lo cambió; revísalo de nuevo",
+      "errors": {
+        "finding_not_decidable": "Solo se puede decidir una diferencia bloqueante o un valor que conviene revisar.",
+        "checklist_decided": "Esta versión ya está decidida."
+      },
+      "blocked": "{count, plural, one {Queda # diferencia bloqueante abierta: decide cada una primero} other {Quedan # diferencias bloqueantes abiertas: decide cada una primero}}",
+      "returnNone": "Pide primero al representante que corrija al menos una diferencia"
     }
   },
   "errors": {

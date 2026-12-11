@@ -340,6 +340,73 @@
         "expired": "Catatan kedaluwarsa",
         "cancelled": "Catatan dibatalkan"
       }
+    },
+    "check": {
+      "loading": "Memeriksa daftar periksa",
+      "reading": {
+        "title": "Daftar periksa masih dibaca",
+        "body": "Kami masih membaca berkasnya. Coba lagi sebentar lagi."
+      },
+      "retry": "Coba lagi",
+      "notCompared": "Belum dibandingkan",
+      "compareAgain": "Bandingkan lagi",
+      "manualHint": "Ketik isi daftar periksa untuk nilai yang tidak terbaca; pemeriksaan dijalankan lagi.",
+      "viewOnly": "Anda dapat melihat daftar periksa ini; keputusan diambil oleh orang yang punya akses tulis perdagangan.",
+      "empty": {
+        "title": "Belum ada yang dibandingkan",
+        "body": "Tidak ada kolom daftar periksa yang dapat dibandingkan dengan data kami."
+      },
+      "filterLabel": "Tampilkan",
+      "filterEmpty": "Tidak ada yang cocok dengan saringan ini.",
+      "filters": {
+        "needs": "Perlu keputusan",
+        "all": "Semua",
+        "changes": "Perubahan sejak versi {n}"
+      },
+      "results": {
+        "match": "Sesuai",
+        "blocking": "Menghambat",
+        "check": "Perlu dicek",
+        "not_read": "Tidak terbaca",
+        "no_reference": "Tidak ada pembanding"
+      },
+      "rounds": {
+        "fixed": "Sudah diperbaiki",
+        "still_open": "Diminta, masih terbuka",
+        "changed_unasked": "Diubah tanpa diminta"
+      },
+      "since": "Sejak versi {n}",
+      "sources": {
+        "CI": "Faktur",
+        "PL": "Daftar kemasan",
+        "MASTER": "Pengiriman",
+        "declaration": "Deklarasi",
+        "registration": "Registrasi: {name}"
+      },
+      "aiUnchecked": "Dibaca AI, belum diperiksa",
+      "save": "Simpan",
+      "saved": "Tersimpan",
+      "decide": "Putuskan",
+      "decideFor": "Putuskan {field}",
+      "actions": {
+        "ask_broker": "Minta PPJK memperbaiki",
+        "broker_right": "PPJK benar",
+        "dismissed": "Tidak penting"
+      },
+      "decisions": {
+        "ask_broker": "Diminta dari PPJK",
+        "broker_right": "PPJK benar",
+        "dismissed": "Tidak penting"
+      },
+      "decisionNote": "Catatan",
+      "saveDecision": "Simpan keputusan",
+      "changed": "Diubah orang lain; tinjau lagi",
+      "errors": {
+        "finding_not_decidable": "Hanya perbedaan yang menghambat atau nilai yang perlu dicek yang dapat diputuskan.",
+        "checklist_decided": "Versi ini sudah diputuskan."
+      },
+      "blocked": "{count, plural, other {# perbedaan yang menghambat masih terbuka: putuskan satu per satu terlebih dahulu}}",
+      "returnNone": "Minta PPJK memperbaiki setidaknya satu perbedaan terlebih dahulu"
     }
   },
   "errors": {
