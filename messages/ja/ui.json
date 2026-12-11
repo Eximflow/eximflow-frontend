@@ -1,0 +1,536 @@
+{
+  "field": {
+    "optional": "任意",
+    "hiddenForRole": "お使いの役割では非表示",
+    "notStated": "未記載"
+  },
+  "dialog": {
+    "close": "閉じる",
+    "cancel": "キャンセル"
+  },
+  "confirm": {
+    "typeToConfirm": "確認のため {text} と入力してください"
+  },
+  "button": {
+    "moreOptions": "その他の操作"
+  },
+  "toast": {
+    "undo": "元に戻す",
+    "dismiss": "閉じる"
+  },
+  "input": {
+    "clear": "クリア",
+    "emailInvalid": "name@company.com のようなメールアドレスを入力してください",
+    "tooManyDecimals": "{scale, plural, =0 {整数のみ入力できます} other {小数点以下は # 桁までにしてください}}",
+    "between": "{min} から {max} までの値を入力してください",
+    "atLeast": "{min} 以上を入力してください",
+    "atMost": "{max} 以下を入力してください",
+    "increase": "増やす",
+    "decrease": "減らす"
+  },
+  "ai": {
+    "label": "AI",
+    "confident": "確信度 {pct}%",
+    "checkThis": "確認してください",
+    "page": "{page}ページ",
+    "unverified": "未確認",
+    "openEvidence": "根拠を開く：{source}",
+    "why": "理由",
+    "whyTitle": "この値の理由",
+    "noReasoning": "説明は記録されていません。",
+    "sources": "参照元",
+    "details": "詳細",
+    "model": "モデル",
+    "prompt": "プロンプト",
+    "run": "実行",
+    "suggested": "AIの提案",
+    "suggestedValue": "AIの提案：{value}",
+    "editedSuggestion": "AIの提案（編集済み）",
+    "accept": "採用",
+    "reject": "却下",
+    "draft": {
+      "button": "AIで下書き",
+      "drafting": "下書き中…",
+      "nothing": "追加する内容はありません。フォームはAIの検出結果と一致しています",
+      "failed": "このフォームの下書きを作成できませんでした",
+      "applied": "{count, plural, other {AIが # 件の項目を入力しました}}",
+      "reviewThenSave": "フォームを確認してから、いつもどおり保存してください。",
+      "reviewTitle": "AIで下書き",
+      "reviewDescription": "{count, plural, other {AIが # 件の項目を提案しています。}}使用する項目を選んでください。フォームを保存するまで、何も保存されません。",
+      "nothingSaved": "フォームを保存するまで、何も保存されません",
+      "discard": "下書きを破棄",
+      "apply": "{count, plural, =0 {使用する項目を選択} other {# 件の項目を使用}}",
+      "selectAll": "すべて選択",
+      "selected": "{total} 件中 {n} 件を選択",
+      "useField": "提案された{label}を使用",
+      "busy": "現在、下書き作成が混み合っています。数分後にもう一度お試しください。",
+      "unverifiedNote": "スキャン画像から読み取られ、書類のテキストには見つかりませんでした。使用する前に元の書類と照合してください。",
+      "missing": {
+        "unsupported_fact": "除外しました：参照元にない数値またはリンクが含まれていました",
+        "invalid_value": "見つかりましたが、有効な値ではありません",
+        "no_catalogue_match": "製品カタログに一致する製品がありません",
+        "no_list_price": "適用できる定価がありません",
+        "tax_id_invalid": "見つかりましたが、登録番号の確認に通りませんでした",
+        "supplier_required": "仕入先がまだ選択されていません",
+        "no_cost_price": "受注に原価が登録されていません"
+      },
+      "source": {
+        "description": "下書きの元にする情報を選択してください。空欄の項目のみ入力され、フォームを保存するまで何も保存されません。",
+        "label": "下書きの元",
+        "enquiry": "問い合わせ {ref}",
+        "message": "返信中のメール",
+        "document": "書類",
+        "documentPlaceholder": "書類を検索",
+        "text": "貼り付けたテキスト",
+        "textLabel": "下書きの元になるテキスト",
+        "textHint": "メール、署名、注文書などを貼り付けてください。2万文字まで。",
+        "submit": "下書きを作成",
+        "cancel": "キャンセル"
+      }
+    },
+    "autonomy": {
+      "always_ask": "常に確認",
+      "ask_if_unsure": "不確かな場合は確認",
+      "act_then_tell": "実行後に通知",
+      "never": "自動実行しない",
+      "hint": {
+        "always_ask": "AIが準備し、毎回担当者が承認します。",
+        "ask_if_unsure": "AIは確信がある場合に実行し、確信がない場合は確認を求めます。",
+        "act_then_tell": "AIが実行し、後から通知します。元に戻すこともできます。",
+        "never": "送金、銀行情報の変更、初回の連絡、官公庁への提出は、必ず担当者が行います。"
+      }
+    },
+    "activity": {
+      "read": "読み取り",
+      "checked": "確認",
+      "decided": "判断",
+      "proposed": "提案",
+      "drafted": "下書き",
+      "acted": "実行"
+    },
+    "outcome": {
+      "pending": "承認待ち",
+      "approved": "承認済み",
+      "edited": "編集済み",
+      "rejected": "却下",
+      "sent": "自動送信済み",
+      "undone": "取り消し済み"
+    },
+    "outcomeBy": "{by}により{outcome}",
+    "approval": {
+      "to": "宛先",
+      "risks": "リスクの注意点",
+      "approve": "承認して送信",
+      "edit": "編集",
+      "reject": "却下",
+      "rejectConfirm": "提案を却下",
+      "reasonLabel": "却下する理由",
+      "reasonPlaceholder": "例：買主の連絡先が違います。ハンブルク事務所を使用してください",
+      "reasonHint": "AIは却下理由から学習します。",
+      "sendingIn": "{time}後に送信",
+      "sent": "自動送信済み",
+      "rejected": "却下しました。AIはこの内容を送信しません。",
+      "risk": {
+        "first_contact": "初回の連絡",
+        "bank_change": "銀行情報の変更",
+        "above_limit": "上限額を超過",
+        "new_recipient": "新しい宛先"
+      }
+    }
+  },
+  "party": {
+    "outside": "社外"
+  },
+  "route": {
+    "label": "{pol} から {pod} まで、航海の {pct}%"
+  },
+  "docs": {
+    "notStarted": "未着手",
+    "awaited": "受領待ち",
+    "verified": "確認済み",
+    "mismatch": "不一致"
+  },
+  "error": {
+    "title": "読み込めませんでした",
+    "generic": "問題が発生しました。少し時間をおいて、もう一度お試しください。",
+    "retry": "再試行"
+  },
+  "combobox": {
+    "choose": "選択",
+    "loading": "読み込み中…",
+    "noMatches": "一致する項目がありません",
+    "nothingToChoose": "選択できる項目がありません",
+    "search": "検索"
+  },
+  "multiselect": {
+    "more": "他 {count} 件",
+    "remove": "{label}を削除"
+  },
+  "countdown": {
+    "dh": "{d} 日 {h} 時間",
+    "hm": "{h} 時間 {m} 分",
+    "m": "{m} 分",
+    "missed": "期限超過 · {ago}",
+    "yourTime": "お客様の時間"
+  },
+  "date": {
+    "anyDate": "任意の日付",
+    "invalid": "2026年12月2日 のような日付を入力してください",
+    "invalidTime": "14:30 のような時刻を入力してください",
+    "last7": "過去7日間",
+    "last30": "過去30日間",
+    "thisMonth": "今月",
+    "lastMonth": "先月",
+    "next14": "今後14日間",
+    "prevMonth": "前の月",
+    "nextMonth": "次の月",
+    "openCalendar": "カレンダーを開く",
+    "outOfRange": "この日付は指定できる範囲外です",
+    "placeholder": "日付",
+    "time": "時刻",
+    "timeZone": "タイムゾーン",
+    "today": "今日",
+    "yourTime": "お客様の時間で {time}（{date}）"
+  },
+  "diff": {
+    "caption": "変更された項目",
+    "field": "項目",
+    "before": "変更前",
+    "after": "変更後"
+  },
+  "files": {
+    "drop": "ここにファイルをドロップするか、",
+    "browse": "ファイルを選択",
+    "rejected": "{count, plural, other {# 件のファイルを追加できませんでした}}：{names}。ファイルの種類とサイズを確認してください。",
+    "maxSize": "各ファイル {max} まで。"
+  },
+  "lanes": {
+    "ops": "業務",
+    "documents": "書類",
+    "money": "資金",
+    "regulatory": "規制対応",
+    "summary": "{name}：{steps} 手順中 {done} 手順が完了。{status}"
+  },
+  "money": {
+    "baseEquivalent": "≈ {amount} {currency}（{date} のレート {rate}）",
+    "currency": "通貨",
+    "noNegative": "0以上の金額を入力してください",
+    "tooPrecise": "{currency}の小数点以下は {scale, plural, =0 {ありません} other {# 桁まで}}です。余分な桁を削除してください。"
+  },
+  "phone": {
+    "country": "国番号",
+    "invalid": "+49 621 555 0142 のように、国番号を含む完全な電話番号を入力してください",
+    "placeholder": "電話番号"
+  },
+  "quantity": {
+    "converted": "{from} から換算",
+    "unit": "単位"
+  },
+  "ref": {
+    "copied": "{value} をコピーしました",
+    "copy": "コピー",
+    "copyLabel": "{value} をコピー",
+    "openLabel": "{value} を開く"
+  },
+  "slider": {
+    "min": "{label}の最小値",
+    "max": "{label}の最大値"
+  },
+  "phase": {
+    "planning": "計画",
+    "pre_shipment": "船積み前",
+    "in_transit": "輸送中",
+    "post_shipment": "船積み後",
+    "closed": "完了",
+    "on_hold": "保留"
+  },
+  "unit": {
+    "XBX": "{count, plural, other {箱}}",
+    "XCT": "{count, plural, other {カートン}}",
+    "XCS": "{count, plural, other {ケース}}",
+    "XCR": "{count, plural, other {クレート}}",
+    "XPK": "{count, plural, other {包}}",
+    "XPX": "{count, plural, other {パレット}}",
+    "XBG": "{count, plural, other {袋}}",
+    "XSA": "{count, plural, other {麻袋}}",
+    "XBA": "{count, plural, other {樽}}",
+    "XDR": "{count, plural, other {ドラム缶}}",
+    "XBE": "{count, plural, other {束}}",
+    "XRO": "{count, plural, other {ロール}}",
+    "NAR": "{count, plural, other {点}}",
+    "PR": "{count, plural, other {組}}",
+    "CEN": "{count, plural, other {百}}",
+    "MIL": "{count, plural, other {千}}",
+    "SET": "{count, plural, other {セット}}"
+  },
+  "kbd": {
+    "then": "、次に "
+  },
+  "pickers": {
+    "country": "国",
+    "currency": "通貨",
+    "common": "よく使う",
+    "allCurrencies": "すべての通貨",
+    "minorUnits": "{n, plural, =0 {小数点以下なし} other {小数点以下 # 桁}}",
+    "port": "港、都市、UN/LOCODE",
+    "noPorts": "一致する港がありません。都市名または5文字のUN/LOCODEで検索してください。",
+    "portFn": {
+      "seaport": "海港",
+      "rail": "鉄道",
+      "road": "陸上",
+      "airport": "空港",
+      "icd": "内陸コンテナ基地（ICD）"
+    },
+    "incoterm": {
+      "placeholder": "インコタームズ",
+      "risk": "リスク：",
+      "cost": "費用：",
+      "seaOnly": "海上輸送と内陸水路のみ。コンテナ輸送では、通常 FCA または CPT が適しています。",
+      "groupSea": "海上輸送・内陸水路",
+      "groupAny": "すべての輸送手段",
+      "place": {
+        "place_of_delivery": "指定引渡地",
+        "place_of_destination": "指定仕向地",
+        "port_of_shipment": "指定船積港",
+        "port_of_destination": "指定仕向港"
+      }
+    },
+    "hs": {
+      "placeholder": "HSコードまたは品目説明",
+      "wco": "HS（WCO統一システム）",
+      "national": "{country} · {schedule}",
+      "unit": "単位 {unit}",
+      "level": {
+        "section": "部",
+        "chapter": "類",
+        "heading": "項"
+      }
+    },
+    "unit": "単位",
+    "unitKind": {
+      "weight": "重量",
+      "volume": "容積",
+      "length": "長さ",
+      "area": "面積",
+      "count": "数量",
+      "packaging": "包装"
+    },
+    "package": "包装の種類",
+    "container": "コンテナの種類",
+    "teu": "{teu} TEU",
+    "containerGroup": {
+      "general": "汎用",
+      "reefer": "冷凍コンテナ",
+      "open_top": "オープントップ",
+      "flat_rack": "フラットラック",
+      "tank": "タンク",
+      "ventilated": "換気",
+      "bulk": "バルク"
+    },
+    "paymentTerm": "支払条件",
+    "party": "名称または税番号で検索",
+    "createParty": "「{name}」を{role}として追加",
+    "role": {
+      "party": "取引先",
+      "customer": "得意先",
+      "supplier": "仕入先",
+      "shipping_line": "船会社",
+      "freight_forwarder": "フォワーダー",
+      "customs_broker": "通関業者",
+      "certifying_body": "認証機関",
+      "inspection_agency": "検査機関",
+      "bank": "銀行",
+      "insurer": "保険会社",
+      "notify_party": "通知先",
+      "consignee": "荷受人",
+      "trucker": "運送業者",
+      "other": "その他",
+      "agent": "営業担当者"
+    },
+    "newParty": {
+      "title": "新規取引先",
+      "description": "まずは基本情報だけ追加してください。税番号と連絡先は後から入力できます。",
+      "create": "{name}を作成",
+      "legalName": "正式名称",
+      "country": "国",
+      "role": "役割",
+      "nameRequired": "正式名称を入力してください",
+      "countryRequired": "国を選択してください"
+    },
+    "primary": "主担当",
+    "contact": "連絡先",
+    "contactNeedsParty": "先に取引先を選択してください",
+    "noContacts": "連絡先はまだありません",
+    "product": "製品、SKU、またはHSコード",
+    "dg": "危険物",
+    "user": "担当者",
+    "users": "メンバーを追加",
+    "memberRole": {
+      "owner": "オーナー",
+      "admin": "管理者",
+      "sales": "営業",
+      "operations": "業務",
+      "purchasing": "購買",
+      "finance": "経理",
+      "viewer": "閲覧者"
+    },
+    "record": "参照番号または名称",
+    "recordHint": "EXP-0418 のような参照番号、または名称を入力してください"
+  },
+  "chart": {
+    "category": "区分",
+    "value": "値",
+    "total": "合計",
+    "showTable": "表を表示",
+    "showChart": "グラフを表示"
+  },
+  "map": {
+    "keys": "矢印キーで移動、プラスとマイナスで拡大・縮小、0 で初期表示に戻ります。",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "reset": "マーカーに合わせる",
+    "port": "港：{name}（{code}）",
+    "vessel": "{name}、{from} から {to}、航海の {pct}%。{label}"
+  },
+  "pdf": {
+    "prevPage": "前のページ",
+    "nextPage": "次のページ",
+    "pageOf": "{total} ページ中 {page} ページ",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "fitWidth": "幅に合わせる",
+    "fit": "全体表示",
+    "download": "PDFをダウンロード",
+    "failed": "このPDFを開けませんでした。ダウンロードして表示するか、もう一度お試しください。",
+    "pageLabel": "{title}、{total} ページ中 {page} ページ"
+  },
+  "paper": {
+    "draft": "下書き",
+    "billTo": "請求先",
+    "date": "日付",
+    "description": "内容",
+    "hs": "HSコード",
+    "qty": "数量",
+    "price": "単価",
+    "amount": "金額（{currency}）"
+  },
+  "fields": {
+    "title": "AIによる読み取り",
+    "needReview": "{count, plural, other {# 件の確認が必要}}",
+    "allGood": "すべての項目が確認されました",
+    "mismatch": "一致しません",
+    "matches": "記録と一致しています",
+    "save": "保存",
+    "edit": "{label}を編集",
+    "expected": "記録上は {value}"
+  },
+  "upload": {
+    "hint": "PDF、画像、Officeファイル、メール（各 {max} まで）",
+    "listLabel": "アップロード済みファイル",
+    "progress": "{name}をアップロード中",
+    "failed": "アップロードに失敗しました。接続を確認して、もう一度お試しください。",
+    "cancelled": "アップロードを取り消しました",
+    "type": "種類",
+    "typeFor": "{name}の書類の種類",
+    "cancel": "{name}のアップロードを取り消す",
+    "retry": "{name}を再試行",
+    "remove": "{name}を削除",
+    "done": "アップロード済み",
+    "kind": {
+      "commercial_invoice": "コマーシャルインボイス",
+      "packing_list": "パッキングリスト",
+      "bill_of_lading": "船荷証券",
+      "certificate_of_origin": "原産地証明書",
+      "purchase_order": "発注書",
+      "letter_of_credit": "信用状",
+      "insurance": "保険証明書",
+      "shipping_bill": "輸出申告書",
+      "other": "その他の書類"
+    }
+  },
+  "catalogue": {
+    "title": "コンポーネントカタログ",
+    "subtitle": "すべての部品と状態を表示 · テーマ、密度、方向、AIを切り替え",
+    "theme": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム設定",
+    "density": "密度",
+    "comfortable": "ゆったり",
+    "compact": "コンパクト",
+    "direction": "方向",
+    "ai": "AIオン",
+    "jump": "グループへ移動",
+    "groupsNav": "グループ",
+    "groups": {
+      "actions": "操作",
+      "inputs": "入力",
+      "pickers": "業務用の選択部品",
+      "display": "表示",
+      "overlays": "オーバーレイ",
+      "charts": "グラフ",
+      "map": "地図",
+      "documents": "書類",
+      "ai": "AI"
+    },
+    "desc": {
+      "actions": "結果を示す動詞で始まるラベル。1画面に主要な操作は1つだけ。AI用の操作はAIの作業にのみ使います。",
+      "inputs": "正確な値：金額と数量は小数の文字列、日付はタイムゾーンを明示します。",
+      "pickers": "APIの参照データ（デモではモックデータ）：ISOの国と通貨、UN/LOCODEの港、インコタームズ 2020、HS、単位、ISO 6346のコンテナ。",
+      "display": "色は意味のみを伝えます。値がない場合は「未記載」、非表示の場合は「お使いの役割では非表示」と表示します。",
+      "overlays": "Escで閉じ、フォーカスは開いたボタンに戻ります。スマートフォンでは全幅のシートで表示します。",
+      "charts": "細い線、1つの軸、2系列以上の場合は凡例、すべてのグラフに表形式の表示があります。遅延読み込みです。",
+      "map": "港と船舶を、落ち着いた点線の世界地図に表示します。遅延読み込みです。",
+      "documents": "根拠ボックス付きの読み取り書類、白い用紙に生成したプレビュー、進捗表示付きのアップロード。",
+      "ai": "グラデーションはAIの作業にのみ使います。すべてのAIの値には根拠と確信度があり、自動で保存や送信は行いません。"
+    },
+    "states": {
+      "variants": "バリエーション",
+      "sizes": "サイズ",
+      "states": "状態"
+    },
+    "notes": {
+      "iconButton": "ラベルとツールチップ付き",
+      "split": "主要な操作と代替操作",
+      "buttonLink": "画面遷移",
+      "kbd": "Macでは ⌘、それ以外は Ctrl",
+      "exact": "小数の文字列、浮動小数点は使用しない",
+      "money": "ISO 4217の最小単位",
+      "quantity": "正確な換算",
+      "dates": "キーボード操作のカレンダー · タイムゾーン",
+      "combobox": "入力して絞り込み · 新規作成",
+      "slider": "まれに使用",
+      "fileDrop": "ドロップ、選択、貼り付け",
+      "party": "名称または税番号で検索 · その場で作成",
+      "port": "主要港 約300",
+      "incoterm": "リスクと費用の目安",
+      "hs": "WCO + 国別関税",
+      "tracks": "業務 · 書類 · 資金 · 規制対応",
+      "moneyText": "正確な値、後ろに通貨コードを薄く表示",
+      "countdown": "48時間超は通常色 · 48時間以内は警告 · 6時間以内は保留",
+      "kv": "未記載 · お使いの役割では非表示",
+      "diff": "項目 変更前 → 変更後",
+      "dialog": "取り消しできない操作には入力による確認",
+      "menus": "矢印キー、入力補完、サブメニュー",
+      "toast": "取り消しのカウントダウン付き",
+      "chartTable": "ホバー、← → キー、または表を表示",
+      "map": "ドラッグ、+/−、矢印キー",
+      "pdf": "項目またはボックスをクリック",
+      "paper": "常に白地",
+      "uploader": "ファイル名を「fail」にするとエラーを確認できます",
+      "suggestion": "Tabで採用 · Escで却下",
+      "draft": "POST /ai/drafts · 自動保存なし",
+      "approval": "カードにフォーカス：A · E · R"
+    }
+  },
+  "find": {
+    "search": "検索",
+    "clear": "検索をクリア",
+    "bar": "このページを検索",
+    "previous": "前の一致",
+    "next": "次の一致",
+    "close": "検索を閉じる",
+    "position": "{total} 件中 {current} 件目",
+    "none": "一致する項目がありません"
+  }
+}

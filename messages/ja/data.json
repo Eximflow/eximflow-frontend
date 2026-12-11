@@ -1,0 +1,388 @@
+{
+  "tally": {
+    "title": "Tally",
+    "intro": "請求書、貸方票、領収書は、Tallyを実行しているパソコン上の小さなプログラム「Tallyブリッジ」を経由してTallyに送られます。記録は確定すると、自動的にTallyへの送信待ちに入ります。",
+    "readOnly": "Tallyの設定内容は確認できます。マッピングを変更するには、金額設定の変更権限が必要です。",
+    "connection": {
+      "not_set_up": "未設定",
+      "waiting_for_bridge": "ブリッジの接続待ち",
+      "offline": "オフライン",
+      "online": "オンライン"
+    },
+    "status": {
+      "title": "接続状態",
+      "connection": "接続",
+      "company": "Tallyの会社",
+      "notSet": "未設定",
+      "lastSeen": "最終接続 {when}",
+      "lastSuccess": "最終送信 {when}",
+      "neverSent": "まだ送信していません",
+      "waiting": "送信待ち",
+      "attention": "要確認",
+      "failed": "失敗",
+      "succeeded": "Tallyに登録済み",
+      "missingTitle": "まだ送信できない記録があります"
+    },
+    "bridges": {
+      "title": "ブリッジ",
+      "version": "ブリッジ {version}",
+      "tallyUnknown": "Tallyのバージョンが報告されていません",
+      "seen": "最終接続 {when}",
+      "companyClosed": "このパソコンのTallyでは会社が開かれていません。記録を送信できるよう、Tallyで会社を開いてください。",
+      "none": "Tallyブリッジはまだ接続されていません。"
+    },
+    "kinds": {
+      "sales_invoice": "コマーシャルインボイス",
+      "credit_note": "貸方票",
+      "debit_note": "借方票",
+      "receipt": "領収書",
+      "bank_charges": "銀行手数料",
+      "forex_gain_loss": "為替差益・差損",
+      "ledger": "元帳",
+      "party": "取引先元帳"
+    },
+    "log": {
+      "title": "同期ログ",
+      "meta": "Tallyに送信したすべての記録（新しい順）",
+      "filter": "表示",
+      "kind": "種類",
+      "filters": {
+        "all": "すべて",
+        "needs_attention": "要確認",
+        "failed": "失敗",
+        "pending": "待機中",
+        "succeeded": "Tallyに登録済み"
+      },
+      "kinds": {
+        "all": "すべての種類",
+        "ledger": "得意先元帳",
+        "sales_voucher": "売上伝票",
+        "receipt_voucher": "入金伝票",
+        "credit_note_voucher": "貸方票の伝票",
+        "debit_note_voucher": "借方票の伝票",
+        "cancel_voucher": "取消",
+        "export_masters": "Tallyからの名称"
+      },
+      "empty": "Tallyへの送信はまだありません",
+      "emptyFiltered": "条件に一致する項目はありません。",
+      "more": "古い項目を読み込む",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, other {# 回の試行}}",
+      "retry": "再試行",
+      "retried": "再度送信待ちに入れました：{ref}",
+      "inTally": "すでにTallyにあります",
+      "confirmTitle": "{ref}はすでにTallyに登録済みとしますか？",
+      "confirmBody": "Tallyの「Day Book」で登録を確認できた場合にのみ行ってください。EximFlowはこの記録を再送信しません。",
+      "confirm": "登録済みにする",
+      "confirmed": "登録済みにしました"
+    },
+    "map": {
+      "title": "マッピング",
+      "meta": "Tallyにある名称をそのまま入力してください",
+      "groups": {
+        "company": "会社と開始日",
+        "sales": "売上と備考",
+        "receipts": "入金と銀行",
+        "tax": "税と端数処理",
+        "customers": "得意先",
+        "rates": "為替レート"
+      },
+      "enabled": "記録をTallyに送信",
+      "enabledHelp": "確定した請求書、各種票、領収書が自動的に送信待ちに入ります。",
+      "company": "Tallyの会社",
+      "companyRequired": "送信を有効にする前に、Tallyの会社を選択してください。",
+      "syncFrom": "この日付以降の記録を送信",
+      "syncFromHelp": "空欄にすると、すべての記録を送信します。",
+      "salesLedger": "売上元帳",
+      "creditNoteLedger": "貸方票の元帳",
+      "debitNoteLedger": "借方票の元帳",
+      "salesVoucher": "売上伝票の種類",
+      "creditNoteVoucher": "貸方票の伝票の種類",
+      "debitNoteVoucher": "借方票の伝票の種類",
+      "receiptVoucher": "入金伝票の種類",
+      "bankLedger": "銀行元帳",
+      "bankCharges": "銀行手数料の元帳",
+      "forex": "為替差益・差損の元帳",
+      "roundOff": "端数処理の元帳",
+      "customerGroup": "得意先グループ",
+      "template": "得意先元帳の名称",
+      "templateHelp": "得意先の情報から作成します。legal_name、display_name、country または currency を波括弧で囲んで指定してください。",
+      "overrides": "{banks, plural, other {銀行口座 # 件}}と{parties, plural, other {得意先 # 社}}は、それぞれ専用の元帳に計上されます。",
+      "currency": "{currency}で計上",
+      "rateSource": "使用する為替レート",
+      "rateSources": {
+        "any": "登録されているすべてのレート",
+        "reference": "参照レート",
+        "bank": "銀行レート",
+        "manual": "手入力したレート"
+      },
+      "rateMaxAge": "使用するレートの最長期間",
+      "days": "日",
+      "noNames": "Tallyからの名称はまだ読み込まれていません。それまでは、Tallyにある名称をそのまま入力してください。",
+      "namesRead": "Tallyから名称を読み込んだ日時 {when}",
+      "refresh": "Tallyから名称を再読み込み",
+      "refreshed": "ブリッジに名称の取得を依頼しました",
+      "typed": "「{name}」を使用",
+      "save": "マッピングを保存",
+      "saved": "マッピングを保存しました",
+      "discard": "変更を破棄",
+      "conflict": "他の方がマッピングを変更しました。再読み込みして内容を確認してから、もう一度変更してください。",
+      "reload": "再読み込み"
+    },
+    "keys": {
+      "title": "ブリッジキー",
+      "meta": "Tallyブリッジごとに、それぞれのキーで接続します",
+      "new": "新しいキー",
+      "createTitle": "新しいブリッジキー",
+      "label": "名称",
+      "labelHelp": "キーの用途を入力してください（例：経理PC）。",
+      "create": "キーを作成",
+      "empty": "キーはまだありません",
+      "more": "さらにキーを表示",
+      "lastUsed": "最終利用 {when}",
+      "neverUsed": "未利用",
+      "expires": "{when}に無効になります",
+      "states": {
+        "active": "有効",
+        "expiring": "失効間近",
+        "expired": "失効済み",
+        "revoked": "取り消し済み"
+      },
+      "replace": "差し替え",
+      "replaceTitle": "{label}を差し替えますか？",
+      "replaceBody": "新しいキーが発行されます。旧キーは24時間は引き続き使用できるため、Tallyのパソコン上のキーファイルを更新してからブリッジを再起動できます。",
+      "replaceConfirm": "キーを差し替え",
+      "revoke": "取り消し",
+      "revokeTitle": "{label}を取り消しますか？",
+      "revokeBody": "このキーを使用しているブリッジは、直ちにTallyへの送信を停止します。",
+      "revokeConfirm": "キーを取り消し",
+      "revoked": "キーを取り消しました",
+      "tokenTitle": "新しいブリッジキー",
+      "tokenOnce": "今すぐコピーしてください。再表示はできません。Tallyのパソコン上のキーファイルに保存してください。",
+      "copy": "キーをコピー",
+      "copied": "コピーしました",
+      "done": "完了"
+    },
+    "setup": {
+      "title": "Tallyブリッジを設定",
+      "meta": "Tallyのパソコンごとに1回",
+      "step1": "Tallyで、ポート9000のXMLサーバーを有効にし、送信先の会社を開いたままにしてください。",
+      "step2": "「ブリッジキー」でキーを作成し、Tallyのパソコン上のファイルに保存してください。",
+      "step3": "ブリッジの設定にEximFlowのアドレスを入力し、接続確認を実行してください。1分以内にここにブリッジが表示されます。"
+    },
+    "tile": {
+      "attention": "{count, plural, other {# 件を確認してください}}"
+    }
+  },
+  "title": "取り込みと書き出し",
+  "intro": "普段お使いの表から データを取り込み、必要なときに書き出せます。各一覧にも個別の「書き出し」があります。",
+  "importButton": "Excelから取り込む",
+  "show": "表示",
+  "more": "古いものを表示",
+  "cancel": "キャンセル",
+  "imports": {
+    "title": "取り込み",
+    "meta": "チェックした行を確定するまで、何も作成されません",
+    "rows": "{count, plural, other {# 行}}",
+    "kinds": {
+      "parties": "取引先",
+      "products": "製品",
+      "contacts": "連絡先"
+    },
+    "status": {
+      "mapping_proposed": "照合する列",
+      "validated": "行の確認済み",
+      "completed": "取り込み済み",
+      "failed": "失敗"
+    },
+    "summaryDone": "{created} 件を取り込み、{invalid} 件を修正が必要、{duplicate} 件は既存",
+    "summaryOpen": "{valid} 件は準備完了、{invalid} 件は修正が必要、{duplicate} 件は既存",
+    "continue": "続ける",
+    "otherKind": "その他の記録",
+    "unavailable": "ここではまだ利用できません",
+    "empty": {
+      "title": "取り込みはまだありません",
+      "body": "普段お使いの表から、取引先と製品を取り込めます。テンプレートをダウンロードするか、ご自身のファイルをアップロードしてください。"
+    },
+    "importFailedAgain": "{count, plural, other {失敗した # 行を再度取り込む}}"
+  },
+  "exports": {
+    "title": "書き出し",
+    "meta": "書き出した一覧です。リンクは1日間有効です",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel"
+    },
+    "status": {
+      "queued": "待機中",
+      "running": "準備中",
+      "ready": "準備完了",
+      "failed": "失敗",
+      "expired": "期限切れ"
+    },
+    "size": "{rows} 行 · {size}",
+    "preparing": "ファイルを準備しています…",
+    "download": "ダウンロード",
+    "linkExpired": "リンクの期限が切れました。もう一度書き出してください",
+    "empty": {
+      "title": "書き出しはまだありません",
+      "body": "取引先、出荷、請求書などの一覧で「書き出し」を使うとダウンロードできます。書き出した結果はここに表示されます。"
+    }
+  },
+  "workspace": {
+    "button": "すべてを書き出す",
+    "title": "ワークスペース全体の書き出し",
+    "meta": "すべての記録、ファイル、監査ログ",
+    "requested": "依頼日時 {when}",
+    "status": {
+      "queued": "待機中",
+      "scheduled": "予約済み",
+      "running": "準備中",
+      "ready": "準備完了",
+      "retaining": "記録として保管中",
+      "completed": "完了",
+      "cancelled": "キャンセル",
+      "failed": "失敗",
+      "expired": "期限切れ"
+    },
+    "download": "ダウンロード（{size}）",
+    "dialogTitle": "ワークスペース全体を書き出す",
+    "dialogBody": "すべてのデータをまとめたZIPファイルを、準備が完了したらメールでお送りします。",
+    "point1": "記録はCSVとJSON、ファイルは元の形式で、監査ログも含めて書き出されます。",
+    "point2": "ダウンロードリンクはオーナー宛てにメールで届き、7日間有効です。",
+    "point3": "大規模なワークスペースでは、完了まで最大1時間かかることがあります。",
+    "confirm": "全体の書き出しを開始",
+    "started": "書き出しを開始しました。準備ができたらリンクをメールでお知らせします。",
+    "running": "書き出しを準備中です。完了までお待ちください。",
+    "listsNote": "一覧だけ必要ですか？",
+    "listsLink": "その一覧の「書き出し」をご利用ください。"
+  },
+  "accounting": {
+    "intro": "請求書、貸方票、借方票、得意先、領収書は、確定すると{provider}に送信されます。送信済みの内容はすべて以下に表示されます。",
+    "readOnly": "この設定内容は確認できます。接続、マッピング、再送信には、連携の管理権限が必要です。",
+    "connect": "{provider}に接続",
+    "disconnect": "接続を解除",
+    "disconnectTitle": "{provider}との接続を解除しますか？",
+    "disconnectBody": "同期は停止し、サインイン情報は削除されます。同期ログは残り、会計帳簿にすでにある内容は変更されません。",
+    "disconnected": "{provider}との接続を解除しました",
+    "state": {
+      "not_connected": "未接続",
+      "connected": "接続済み",
+      "needs_reconnect": "再接続が必要"
+    },
+    "status": {
+      "title": "接続状態",
+      "lastSuccess": "最終送信 {when}",
+      "neverSent": "まだ送信していません",
+      "organisation": "組織",
+      "notConnected": "未接続",
+      "connectedSince": "接続済み",
+      "queued": "待機中",
+      "waiting": "マッピング待ち",
+      "failed": "失敗",
+      "doneToday": "本日送信済み"
+    },
+    "reconnect": {
+      "title": "同期を続けるには{provider}を再接続してください",
+      "body": "{provider}でもう一度サインインが必要です。項目は待機し、再接続後に送信されます。",
+      "action": "{provider}を再接続"
+    },
+    "blocked": {
+      "title": "先に{current}の接続を解除してください",
+      "open": "{current}を開く"
+    },
+    "return": {
+      "connected": "{provider}に接続しました",
+      "errorTitle": "{provider}に接続できませんでした",
+      "errors": {
+        "oauth_state_invalid": "サインイン用のリンクは期限切れか、すでに使用されています。もう一度接続してください。",
+        "oauth_denied": "サインイン画面でアクセスが許可されませんでした。もう一度接続し、アクセスを許可してください。",
+        "oauth_exchange_failed": "サービス側のサインイン画面で接続が承認されませんでした。もう一度接続してください。",
+        "oauth_failed": "接続を完了できませんでした。もう一度接続をお試しください。",
+        "accounting_already_connected": "先に他の帳簿の接続を解除してから、こちらを接続してください。",
+        "unknown_provider": "EximFlowが接続に対応していない会計サービスです。",
+        "other": "接続中に問題が発生しました。もう一度お試しください。"
+      }
+    },
+    "map": {
+      "title": "マッピング",
+      "meta": "EximFlowの各勘定、税、品目を、{provider}でどの名称にするか選択してください。",
+      "groups": {
+        "accounts": "勘定科目",
+        "taxes": "税",
+        "items": "品目",
+        "bank_accounts": "銀行口座"
+      },
+      "accountKeys": {
+        "export_sales": "輸出売上",
+        "domestic_sales": "国内売上",
+        "credit_notes": "貸方票",
+        "debit_notes": "借方票",
+        "bank_charges": "銀行手数料"
+      },
+      "itemKeys": {
+        "sales": "請求書に記載される販売商品"
+      },
+      "taxDefault": "税区分のない請求書",
+      "bankDefault": "その他の銀行口座",
+      "choose": "{provider}から選択",
+      "noOptions": "{provider}に選択できる項目がありません",
+      "missingTitle": "未設定の項目",
+      "waitingNote": "{count, plural, other {# 件の項目がマッピング待ちです。保存すると送信を開始します。}}",
+      "save": "マッピングを保存",
+      "saveWaiting": "保存して{count, plural, other {送信待ちの # 件}}を送信",
+      "saved": "マッピングを保存しました",
+      "conflict": "読み込んだ後に、他の方がこのマッピングを変更しました。再読み込みして、その内容を確認してください。",
+      "reload": "再読み込み",
+      "optionsFailed": "{provider}の勘定科目一覧を読み込めませんでした。",
+      "optionsRetry": "再試行"
+    },
+    "log": {
+      "title": "同期ログ",
+      "meta": "送信済み、または送信待ちのすべての項目（新しい順）。",
+      "filter": "状態で絞り込む",
+      "filters": {
+        "all": "すべて",
+        "waiting": "待機中",
+        "failed": "失敗",
+        "pending": "待機中",
+        "done": "送信済み"
+      },
+      "empty": "まだ送信された項目はありません。",
+      "emptyFiltered": "この状態の項目はありません。",
+      "more": "さらに読み込む",
+      "retry": "再試行",
+      "retried": "{ref}を再送信しています",
+      "notRetryable": "この項目は再送信できません。すでに送信済みか、取り消されている可能性があります。",
+      "attempts": "{count} 回の試行",
+      "recordTypes": {
+        "contact": "得意先",
+        "invoice": "請求書",
+        "credit_note": "貸方票",
+        "debit_note": "借方票",
+        "payment": "領収書"
+      },
+      "actions": {
+        "create": "作成",
+        "update": "更新",
+        "void": "無効化"
+      },
+      "statuses": {
+        "pending": "待機中",
+        "waiting": "待機中",
+        "sending": "送信中",
+        "done": "送信済み",
+        "failed": "失敗",
+        "cancelled": "キャンセル"
+      }
+    },
+    "card": {
+      "about": "請求書、貸方票、領収書を{provider}に計上します。",
+      "setUp": "{provider}を設定",
+      "open": "開く",
+      "doneToday": "{count, plural, other {本日の同期 # 件}}",
+      "waiting": "{count, plural, other {マッピング待ち # 件}}",
+      "failed": "{count} 件失敗"
+    }
+  }
+}
