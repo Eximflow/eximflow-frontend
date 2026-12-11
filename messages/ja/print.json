@@ -1,0 +1,507 @@
+{
+  "ui": {
+    "gallery": {
+      "title": "印刷レイアウト",
+      "subtitle": "貿易書類20種類。それぞれA4またはLetterで、7言語で印刷できます。",
+      "search": "レイアウトまたはPRN IDを検索",
+      "searchLabel": "レイアウトを検索",
+      "previewIn": "プレビューの言語",
+      "all": "すべて",
+      "count": "{count, plural, one {レイアウト#件} other {レイアウト#件}}",
+      "samples": "{count, plural, one {サンプル#件} other {サンプル#件}}",
+      "open": "{title}を開く",
+      "emptyTitle": "「{query}」に一致するレイアウトはありません",
+      "emptyBody": "「インボイス」などの書類名、PRN-04などの画面ID、または国名で検索してください。",
+      "clear": "検索をクリア",
+      "pages": "複数ページでは、見出しを毎ページ繰り返し、合計を次ページへ繰り越します",
+      "back": "書類",
+      "groupLabel": "書類のグループ"
+    },
+    "group": {
+      "sales": "販売",
+      "shipping": "輸送",
+      "bank": "銀行",
+      "compliance": "コンプライアンス"
+    },
+    "preview": {
+      "back": "すべてのレイアウト",
+      "language": "書類の言語",
+      "paper": "用紙",
+      "zoom": "拡大率",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "fit": "幅に合わせる",
+      "print": "印刷またはPDFで保存",
+      "printShort": "印刷",
+      "sample": "サンプル",
+      "pages": "{count, plural, one {#ページ} other {#ページ}}",
+      "buyerLanguage": "買主の言語",
+      "loading": "書類を準備しています…",
+      "notFoundTitle": "この書類は存在しません",
+      "notFoundBody": "新しいバージョンに置き換えられた可能性があります。レイアウトの一覧から別の書類を選んでください。",
+      "forbiddenTitle": "お使いの役割では非表示です",
+      "forbiddenBody": "お使いの役割ではこの書類を開けません。ワークスペースの管理者に書類へのアクセスを依頼してください。",
+      "errorTitle": "書類を読み込めませんでした",
+      "errorBody": "書類サービスが応答していません。接続を確認して、もう一度お試しください。",
+      "retry": "再試行",
+      "unknownKindTitle": "「{kind}」という印刷レイアウトはありません",
+      "shortcuts": "ショートカット：+と−で拡大・縮小、0で幅に合わせる、Pで印刷",
+      "rtl": "右から左"
+    },
+    "paperSize": {
+      "A4": "A4",
+      "Letter": "Letter"
+    }
+  },
+  "kinds": {
+    "quotation": "見積書",
+    "proforma-invoice": "プロフォーマインボイス",
+    "purchase-order": "発注書",
+    "commercial-invoice": "コマーシャルインボイス",
+    "packing-list": "パッキングリスト",
+    "shipping-instructions": "船積指図書（SI）",
+    "vgm": "総重量申告書（VGM）",
+    "bill-of-exchange": "為替手形",
+    "bank-covering-letter": "銀行への送付状",
+    "beneficiary-certificate": "受益者証明書",
+    "shipment-advice": "船積通知",
+    "certificate-of-origin": "原産地証明書のデータ",
+    "non-hazardous-declaration": "非危険物申告書",
+    "cha-authority": "通関業者への委任状",
+    "dg-declaration": "危険物申告書",
+    "insurance-declaration": "保険申告書",
+    "certificate-of-analysis": "分析証明書",
+    "customs-invoice": "税関用インボイス",
+    "labels": "ラベルと荷印",
+    "bank-letter": "銀行宛て書簡"
+  },
+  "doc": {
+    "page": "{pages}ページ中 {page}ページ目",
+    "yes": "はい",
+    "no": "いいえ",
+    "unit": {
+      "kg": "kg"
+    },
+    "label": {
+      "number": "番号",
+      "date": "日付",
+      "buyer": "買主",
+      "supplier": "仕入先",
+      "consignee": "荷受人",
+      "notify": "通知先",
+      "sameAsConsignee": "荷受人と同じ",
+      "shipper": "荷送人",
+      "preparedFor": "宛先",
+      "deliverTo": "納品先",
+      "deliveryDate": "納品日",
+      "vendor": "売主（輸出者）",
+      "purchaser": "購入者",
+      "terms": "取引条件",
+      "incoterm": "インコタームズ",
+      "payment": "支払条件",
+      "validUntil": "有効期限",
+      "leadTime": "リードタイム",
+      "mode": "輸送方法",
+      "pol": "船積港",
+      "pod": "荷揚港",
+      "finalDestination": "最終仕向地",
+      "vessel": "船名 / 航海番号",
+      "etd": "ETD",
+      "eta": "ETA",
+      "bl": "船荷証券",
+      "booking": "ブッキング番号",
+      "carrier": "運送会社",
+      "countryOfOrigin": "原産国",
+      "countryOfDestination": "仕向国",
+      "currency": "通貨",
+      "packages": "梱包数",
+      "netWeight": "正味重量",
+      "grossWeight": "総重量",
+      "marks": "荷印と番号",
+      "containers": "コンテナ",
+      "amount": "金額",
+      "amountInWords": "金額（文字）",
+      "bankDetails": "支払先の銀行情報",
+      "lcBeneficiary": "信用状の発行依頼のための情報",
+      "termsConditions": "取引条件・約款",
+      "declarations": "申告事項"
+    },
+    "ref": {
+      "buyerPo": "買主の発注書",
+      "enquiry": "お問い合わせ",
+      "shippingBill": "輸出申告書",
+      "lc": "信用状",
+      "policy": "包括保険証券",
+      "supplierQuote": "お見積り",
+      "commercialInvoice": "コマーシャルインボイス",
+      "shipment": "出荷"
+    },
+    "mode": {
+      "sea": "海上",
+      "air": "航空",
+      "road": "陸上",
+      "rail": "鉄道"
+    },
+    "col": {
+      "description": "商品の内容",
+      "hs": "HSコード",
+      "origin": "原産地",
+      "quantity": "数量",
+      "unitPrice": "単価 {currency}",
+      "amount": "金額 {currency}",
+      "packages": "梱包数",
+      "batch": "バッチ",
+      "netKg": "正味 kg",
+      "grossKg": "総重量 kg",
+      "cbm": "CBM",
+      "container": "コンテナ",
+      "type": "種類",
+      "seal": "シール"
+    },
+    "table": {
+      "carriedForward": "次ページへ繰越",
+      "broughtForward": "前ページからの繰越",
+      "continued": "続き",
+      "empty": "この書類には明細がありません"
+    },
+    "charge": {
+      "freight": "運賃",
+      "insurance": "保険料",
+      "packing": "梱包費",
+      "discount": "値引",
+      "handling": "取扱料",
+      "tax": "税金",
+      "advance": "前払金"
+    },
+    "total": {
+      "subtotal": "小計",
+      "total": "合計{incoterm}",
+      "balance": "船積時の残高",
+      "quantity": "合計数量"
+    },
+    "bank": {
+      "beneficiary": "受取人",
+      "bank": "銀行",
+      "account": "口座番号",
+      "routing": "銀行コード",
+      "intermediary": "中継銀行",
+      "advisingBank": "通知銀行"
+    },
+    "sign": {
+      "for": "{company}の代表として",
+      "seal": "会社印",
+      "placeDate": "{place}、{date}",
+      "placeDateLabel": "場所と日付"
+    },
+    "note": {
+      "quotation": "この見積りは{date}まで有効です。価格は上記の取引条件に従います。",
+      "proforma": "前払いおよび輸入手続きのためのプロフォーマインボイスです。{date}まで有効です。関税の支払請求ではありません。",
+      "purchaseOrder": "インボイス、納品書、すべての梱包に{number}を記載してください。"
+    },
+    "letter": {
+      "to": "宛先",
+      "attn": "担当：{name}",
+      "salutation": "拝啓"
+    },
+    "pl": {
+      "packagesTotal": "{count, plural, one {梱包#個} other {梱包#個}}"
+    },
+    "si": {
+      "subtitle": "宛先：{carrier}",
+      "blInstructions": "船荷証券の指示",
+      "blType": "書類",
+      "bl": {
+        "original": "船荷証券（原本）",
+        "seaway": "海上運送状",
+        "telex": "テレックスリリース"
+      },
+      "originals": "原本とコピー",
+      "originalsCopies": "原本 {originals}通、コピー {copies}通",
+      "freight": "運賃",
+      "freightPrepaid": "前払い",
+      "freightCollect": "着払い",
+      "payableAt": "支払地",
+      "goods": "梱包の個数と種類、商品の内容",
+      "special": "特別な指示",
+      "note": "欄は表示どおりに印刷してください。原本を発行する前に、船荷証券の草案を承認のため送付してください。"
+    },
+    "vgm": {
+      "subtitle": "SOLAS条約第VI章・規則2に基づく検認済み総重量",
+      "method": "計量方法",
+      "method1": "方法1",
+      "method2": "方法2",
+      "method1Detail": "梱包済みのコンテナを、校正済みの機器で計量しました。",
+      "method2Detail": "すべての梱包と貨物を計量し、コンテナの風袋重量に加算しました。",
+      "cargo": "貨物 kg",
+      "tare": "風袋 kg",
+      "vgm": "VGM kg",
+      "maxGross": "最大総重量 kg",
+      "weighbridge": "計量",
+      "station": "計量場所",
+      "certificate": "計量証明書",
+      "weighed": "計量日",
+      "statement": "{company}は、上記の検認済み総重量がSOLAS条約第VI章・規則2に従って取得されたものであり、正しいことを申告します。",
+      "signatory": "荷送人の権限を有する署名者"
+    },
+    "advice": {
+      "subject": "インボイス{invoice}の船積通知",
+      "subjectInsurer": "包括保険証券{policy}、インボイス{invoice}に基づく船積申告",
+      "body": "下記のとおり、インボイス{invoice}の商品を船積みしましたのでご連絡いたします。船積書類は合意の経路で別途お送りします。",
+      "bodyInsurer": "包括保険証券{policy}に基づき、積込日からの補償として次の船積みを申告します。インボイス{invoice}を添付します。",
+      "goods": "商品",
+      "invoiceValue": "インボイス金額",
+      "closing": "通関手続きの手配と、到着時の不一致のご連絡をお願いします。ご愛顧に感謝いたします。"
+    },
+    "tenor": {
+      "sight": "一覧払",
+      "days-after-sight": "一覧後{days}日払",
+      "days-after-bl": "船荷証券日付から{days}日後払",
+      "days-after-invoice": "インボイス日付から{days}日後払"
+    },
+    "boe": {
+      "first": "第1券（第2券は未払い）",
+      "second": "第2券（第1券は未払い）",
+      "firstOf": "第1券",
+      "secondOf": "第2券",
+      "exchangeFor": "手形金額",
+      "body": "本為替手形の{copy}により、{tenor}に、{payee}の指図人へ、金額{amount}を、以下の対価として支払ってください。",
+      "value": "対価として受領しました。",
+      "drawnUnder": "{bank}が発行し、{date}付の信用状{lc}に基づいて振り出されました。",
+      "invoice": "インボイス{invoice}に対して。",
+      "drawee": "支払人（名宛人）",
+      "tenor": "支払期日",
+      "drawer": "{company}を代表して（振出人）",
+      "footnote": "1組2通で振り出し、いずれか1通のみ支払ってください。"
+    },
+    "collection": {
+      "lc": "信用状に基づく買取",
+      "dp": "支払渡し（D/P）",
+      "da": "引受渡し（D/A）"
+    },
+    "cover": {
+      "subject": "{route}：インボイス{invoice}、金額{amount}",
+      "bodyLc": "信用状{lc}に基づく下記の書類を同封しますので、買取と指示のとおりの入金をお願いします。",
+      "bodyCollection": "{route}による取立てのため、下記の書類を同封します。以下の指示とともに取立銀行へお送りください。",
+      "collectingBank": "取立銀行",
+      "creditAccount": "入金口座",
+      "document": "書類",
+      "originals": "原本",
+      "copies": "コピー",
+      "totalDocs": "{count, plural, one {書類#件} other {書類#件}}",
+      "instructions": "指示",
+      "rules": "準拠規則",
+      "ucp": "荷為替信用状に関する統一規則および慣例（ICC刊行物 第600号）に従います。",
+      "urc": "取立統一規則（ICC刊行物 第522号）に従います。"
+    },
+    "docs": {
+      "billOfExchange": "為替手形",
+      "commercialInvoice": "コマーシャルインボイス",
+      "packingList": "パッキングリスト",
+      "billOfLading": "船荷証券",
+      "certificateOfOrigin": "原産地証明書",
+      "insuranceCertificate": "保険証明書",
+      "beneficiaryCertificate": "受益者証明書",
+      "certificateOfAnalysis": "分析証明書"
+    },
+    "instr": {
+      "negotiate": "信用状の条件に従い書類を買い取り、その条件に従って償還を請求してください。",
+      "discrepancies": "不一致を発見した場合は、書類を送付する前にご連絡ください。当方の同意なく留保付きで買い取らないでください。",
+      "release-dp": "支払と引き換えにのみ、支払人へ書類を引き渡してください。",
+      "protest-no": "不払いの場合でも拒絶証書の作成はせず、理由とともにSWIFTでご連絡ください。",
+      "advise-swift": "支払または不払いの結果をSWIFTでご連絡ください。",
+      "storage": "当方の指示なく、到着後の商品を倉庫保管または保険付保しないでください。",
+      "charges-drawee": "当国以外で発生する費用は支払人の負担とします。",
+      "charges-drawer": "すべての費用は当方の負担とします。",
+      "credit": "入金は当方の口座{account}へお振込みください。"
+    },
+    "cert": {
+      "heading": "受益者の証明書",
+      "intro": "当社{company}は、信用状{lc}の受益者として、次のことを証明します。",
+      "applicant": "依頼人",
+      "lcDate": "発行日",
+      "issuingBank": "発行銀行",
+      "docs-sent": "船積後{days}日以内に、非流通の船積書類一式を宅配便で{applicant}へ送付しました。",
+      "origin": "商品の原産国は{country}です。",
+      "packing": "商品は、海上輸送に適した新品の輸出向け梱包で包装されています。",
+      "advice-insurer": "船積後{days}日以内に、船積通知を依頼人の保険会社へ送付しました。",
+      "vessel-age": "積載船舶の船齢は{years}年を超えていません。",
+      "labels": "各梱包には注文番号、正味重量と総重量を表示しています。"
+    },
+    "bankLetter": {
+      "account": "当社口座",
+      "field": "項目",
+      "from": "現在の記載",
+      "to": "次のとおり修正してください",
+      "enclosures": "同封書類",
+      "closing": "早急なご対応をお願いします。ご協力に感謝いたします。",
+      "realisation-extension": {
+        "title": "輸出代金の回収期限の延長依頼",
+        "ref": "輸出申告書およびインボイス",
+        "subject": "輸出代金の回収期限の延長：{sb}、インボイス{invoice}",
+        "body": "{sbDate}付の{sb}（インボイス{invoice}、買主{buyer}）に基づく輸出代金{amount}の回収期限は{due}です。{newDate}までの延長をお願いします。",
+        "reason": "買主から入金の確認を得ていますが、仕向港での遅延により、さらに時間が必要な状況です。買主の確認書を同封します。",
+        "enclosures": "輸出申告書およびインボイスの写し、入金を確認する買主の書簡、未払い請求の明細書。"
+      },
+      "write-off": {
+        "title": "未回収額の償却依頼",
+        "ref": "輸出申告書およびインボイス",
+        "subject": "{sb}に基づく未回収額{amount}の償却、インボイス{invoice}",
+        "body": "{sbDate}付の{sb}に基づく、合計{total}のインボイス{invoice}について、買主{buyer}は{amount}（インボイス金額の{percent}%）を除いて支払いました。この金額の償却をお願いします。",
+        "reason": "不足分は、買主との間で解決した品質クレームによるものです。和解書と裏付け書類を同封します。",
+        "enclosures": "輸出申告書およびインボイスの写し、品質クレームと和解書、受領額の銀行回収証明書。"
+      },
+      "lc-amendment": {
+        "title": "信用状の修正依頼",
+        "ref": "信用状",
+        "subject": "信用状{lc}の修正、依頼人{applicant}",
+        "body": "表に示すとおり、発行銀行に信用状{lc}の修正を依頼してください。その他の条件は変更ありません。",
+        "reason": "船舶の日程が変更されたため、依頼人は新しい日付に同意しています。",
+        "enclosures": "依頼人による修正への同意、修正後の船舶日程。"
+      }
+    },
+    "coo": {
+      "subtitle": "{scheme} · {body}への申請用",
+      "exporter": "輸出者",
+      "scheme": "制度",
+      "issuingBody": "発給機関",
+      "criterion": "原産地基準",
+      "invoice": "インボイス",
+      "declaration": "署名者は、上記の商品が{origin}原産であり、{destination}への輸出に関する原産地要件を満たしていることを申告します。",
+      "note": "{body}への申請用のデータシートです。原産地証明書ではありません。"
+    },
+    "nonhaz": {
+      "intro": "{company}は、下記の商品について次のとおり申告します。",
+      "product": "商品",
+      "cas": "CAS番号",
+      "packing": "梱包",
+      "statement1": "本商品は、IMDGコード、IATA危険物規則、ADRのいずれにおいても危険物に分類されず、これらの規則の適用を受けません。",
+      "statement2": "本商品は、引火性、毒性、腐食性、放射性、爆発性、酸化性のいずれでもなく、通常の取扱いと輸送において安全です。",
+      "statement3": "安全データシートは請求に応じてご提供します。本申告について全責任を負います。"
+    },
+    "cha": {
+      "licence": "通関業者の許可番号",
+      "station": "税関官署",
+      "subject": "出荷{shipment}の通関手続きについて、当社に代わって行為する権限",
+      "body": "当社{company}は、{broker}が上記の出荷について、{station}の税関に対して当社に代わり、次の行為を行うことを委任します。",
+      "scope": "委任する行為",
+      "validity": "本委任は、事前に書面で撤回しない限り{date}まで有効です。",
+      "responsibility": "当社が提供する書類と情報が真実かつ完全であること、およびその内容について当社が引き続き責任を負うことを確認します。",
+      "accepted": "{broker}が受諾",
+      "brokerSign": "通関業者の署名と社判"
+    },
+    "scope": {
+      "file": "当社に代わり、輸出申告書および関連書類を提出します。",
+      "examine": "商品の検査に立ち会い、検査報告書に署名します。",
+      "duty": "関税、賦課金および諸費用を支払います。当社は領収書と引き換えに償還します。",
+      "drawback": "関税還付および輸出奨励措置の申請を行います。",
+      "liaise": "運送会社、ターミナル、港湾当局との連絡を行います。",
+      "collect": "輸出申告書および輸出許可書の写しを受け取ります。"
+    },
+    "dg": {
+      "subtitle": "複合輸送用危険物申告書（IMDGコード 5.4）",
+      "un": "UN番号",
+      "properName": "正式輸送名",
+      "class": "等級",
+      "pg": "容器等級",
+      "flashPoint": "引火点",
+      "weights": "正味 / 総重量 kg",
+      "marinePollutant": "海洋汚染物質",
+      "limitedQuantity": "少量危険物",
+      "emergency": "24時間緊急連絡先",
+      "shipperDeclaration": "荷送人の申告",
+      "shipperText": "本貨物の内容は、上記の正式輸送名により正確に記載されており、適用される国際および国内の政府規則に従って等級分類、包装、表示および標識が行われ、輸送に適した状態にあることをここに申告します。",
+      "packingCertificate": "コンテナ積付証明書",
+      "packingText": "上記の商品は、IMDGコードの規定に従ってコンテナに梱包または積込みされたことをここに申告します。",
+      "handling": "取扱い",
+      "handlingText": "熱源および発火源から遠ざけてください。IMDGの隔離表に従って積み付けてください。"
+    },
+    "ins": {
+      "subtitle": "包括保険証券{policy}に基づく申告",
+      "insurer": "保険者",
+      "policy": "包括保険証券",
+      "declaration": "申告番号",
+      "insured": "被保険者",
+      "subject": "保険の対象",
+      "invoiceValue": "インボイス金額",
+      "sumInsured": "保険金額（インボイス金額 + {uplift}%）",
+      "clauses": "約款",
+      "claimsPayable": "保険金支払地",
+      "statement": "本申告は包括保険証券{policy}に基づき行われ、その条件と約款に従います。"
+    },
+    "coa": {
+      "product": "商品",
+      "manufactured": "製造日",
+      "expiry": "再試験日 / 有効期限",
+      "parameter": "項目",
+      "method": "試験方法",
+      "unit": "単位",
+      "spec": "規格",
+      "result": "結果",
+      "verdict": "判定",
+      "pass": "適合",
+      "fail": "規格外",
+      "conforms": "適合",
+      "deviates": "不適合",
+      "statement": "ロット{batch}は、上記の規格に照らして試験を行い、すべての点で適合しています。",
+      "statementFail": "ロット{batch}は、規格外と表示された項目について規格に適合していません。出荷にあたっては、買主の書面による承諾が必要です。",
+      "analyst": "分析者",
+      "qc": "品質管理",
+      "approved": "出荷承認"
+    },
+    "customs": {
+      "titleCA": "カナダ税関用インボイス",
+      "subtitle": "{country}への輸入のための価格申告",
+      "valuation": "評価",
+      "relatedParties": "売主と購入者は関係者ですか？",
+      "includedInPrice": "支払価格に含まれる",
+      "transport": "輸入地までの輸送費",
+      "insurance": "保険料",
+      "commissions": "買付手数料以外の手数料",
+      "royalties": "ロイヤルティおよびライセンス料",
+      "certify": "本インボイスが実際に支払われた、または支払われるべき価格を示し、すべての記載事項が真実かつ正確であることを証明します。"
+    },
+    "labels": {
+      "subtitle": "貨物の{count, plural, one {梱包#個} other {梱包#個}}",
+      "package": "梱包",
+      "product": "商品",
+      "net": "正味",
+      "gross": "総重量",
+      "dims": "寸法",
+      "handling": {
+        "fragile": "割れ物注意",
+        "this-way-up": "天地無用",
+        "keep-dry": "濡れ厳禁",
+        "no-hooks": "フック禁止"
+      }
+    }
+  },
+  "decl": {
+    "gen": {
+      "true-correct": "本インボイスが記載商品の実際の価格を示し、すべての記載事項が真実かつ正確であることを証明します。"
+    },
+    "in": {
+      "lut": "統合物品・サービス税（IGST）を納付せず、誓約書（Letter of Undertaking、ARN {arn}、{lutDate}付）に基づく輸出向けの供給です。",
+      "igst": "統合物品・サービス税（IGST）を納付して行う輸出向けの供給です。IGSTの還付を請求します。",
+      "rodtep": "輸出品に係る関税および税の免除制度（Remission of Duties and Taxes on Exported Products、RoDTEP）に基づく奨励金を請求する予定です。"
+    },
+    "eu": {
+      "vat-export": "指令2006/112/EC第146条に基づき、付加価値税（VAT）が免除される輸出の供給です。",
+      "origin-rex": "本書類に記載の産品の登録輸出者（登録番号{rex}）は、別段の明示がない限り、これらの産品が{origin}の特恵原産であることを申告します。"
+    },
+    "us": {
+      "ear": "これらの品目は米国政府の管理対象であり、最終仕向地の国に対して、最終受取人が使用する目的でのみ輸出が認められています。米国法で要求される許可なく、他の国または人への再販、譲渡、その他の処分はできません。"
+    },
+    "ae": {
+      "zero-rated": "UAE付加価値税法に基づくゼロ税率（zero-rated）の物品の輸出です。供給者TRN {trn}。"
+    },
+    "vn": {
+      "vat-zero": "付加価値税0%の対象となる輸出品です。納税者番号（MST）{mst}。"
+    },
+    "br": {
+      "export-exempt": "IPI、PIS、COFINSが免除され、ICMSの課税対象外となる輸出取引です。"
+    },
+    "ke": {
+      "zero-rated": "付加価値税法（VAT Act）に基づくゼロ税率の輸出供給です。KRA PIN {pin}。"
+    }
+  }
+}
