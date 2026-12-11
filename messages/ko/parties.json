@@ -145,7 +145,7 @@
     "otherHelp": "거래처가 사용하는 다른 번호를 적힌 그대로(유형과 번호) 입력하세요.",
     "anyHelp": "거래처가 사용하는 등록번호를 적힌 그대로(유형과 번호) 입력하세요. 예: CNPJ 12.345.678/0001-95.",
     "otherShort": "기타",
-    "onDocuments": "서류에"
+    "onDocuments": "문서에"
   },
   "issues": {
     "legal_name_required": "법인명을 입력하세요.",
@@ -223,7 +223,7 @@
     "added": "주소가 추가됨",
     "saved": "주소가 저장됨",
     "emptyTitle": "아직 주소가 없습니다",
-    "emptyBody": "먼저 등록 사무소를 추가하세요. 서류에는 거래처 이름 아래에 이 주소가 인쇄됩니다.",
+    "emptyBody": "먼저 등록 사무소를 추가하세요. 문서에는 거래처 이름 아래에 이 주소가 인쇄됩니다.",
     "fields": {
       "kind": "종류",
       "country": "국가",
@@ -589,7 +589,7 @@
   },
   "empty": {
     "title": "거래하는 모든 상대를 한곳에서",
-    "body": "바이어, 공급업체, 포워더, 은행을 한 번 등록해 두세요. 모든 견적서, 주문 및 서류가 여기서 가져갑니다.",
+    "body": "바이어, 공급업체, 포워더, 은행을 한 번 등록해 두세요. 모든 견적서, 주문 및 문서가 여기서 가져갑니다.",
     "filteredTitle": "맞는 거래처가 없습니다",
     "filteredBody": "다른 검색어를 입력하거나 필터를 지워 보세요."
   },
@@ -635,7 +635,7 @@
     "incotermPlaceHint": "항구 또는 장소, 예: 함부르크",
     "channel": "선호 연락 방법",
     "language": "언어",
-    "languageHelp": "이들에게 보내는 서류와 메시지는 이 언어를 사용합니다.",
+    "languageHelp": "이들에게 보내는 문서와 메시지는 이 언어를 사용합니다.",
     "notes": "메모",
     "creditLimit": "신용 한도",
     "creditLimitCurrency": "신용 한도 통화",
@@ -645,7 +645,7 @@
     "title": "거래처 추가",
     "description": "바이어, 공급업체, 포워더, 관세사, 선사, 은행 등 거래하거나 함께 일하는 모든 상대입니다.",
     "intro": "등록번호는 거래처의 국가를 따릅니다.",
-    "fillFromDocument": "서류 또는 이메일에서 채우기",
+    "fillFromDocument": "문서 또는 이메일에서 채우기",
     "submit": "거래처 추가",
     "another": "추가하고 다른 거래처 추가",
     "created": "{name} 추가됨",
@@ -691,7 +691,7 @@
     "bank": "은행",
     "bankUnverified": "은행 · 확인 필요",
     "terms": "조건",
-    "documents": "서류",
+    "documents": "문서",
     "activity": "주문 및 선적",
     "money": "금액",
     "files": "파일",
@@ -741,7 +741,7 @@
   },
   "terms": {
     "defaults": "기본값",
-    "defaultsHelp": "이 거래처의 새 견적서, 주문 및 서류는 이 값에서 시작합니다."
+    "defaultsHelp": "이 거래처의 새 견적서, 주문 및 문서는 이 값에서 시작합니다."
   },
   "activity": {
     "enquiries": "문의",
