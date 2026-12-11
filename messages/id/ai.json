@@ -147,7 +147,7 @@
     "other": "Lainnya"
   },
   "desks": {
-    "title": "Meja",
+    "title": "Meja kerja",
     "workingOn": "Sedang dikerjakan",
     "waiting": "Menunggu Anda",
     "recent": "Yang dikerjakan baru-baru ini",
@@ -189,7 +189,7 @@
     "subtitle": "Pekerja AI yang disusun seperti peran tim Anda",
     "purpose": {
       "documentation": "Membaca, memeriksa, dan menyusun dokumen; menagih koreksi dan pengajuan.",
-      "logistics": "Pemesanan, batas waktu, tindak lanjut forwarder, dan pembaruan pembeli.",
+      "logistics": "Pemesanan, batas akhir, tindak lanjut forwarder, dan pembaruan pembeli.",
       "collections": "Faktur, pengingat, pencocokan pembayaran, dan realisasi.",
       "sales": "Permintaan, rincian yang belum lengkap, dan tindak lanjut penawaran."
     },
@@ -459,7 +459,7 @@
       "caption": "Perbandingan penawaran biaya angkut",
       "provider": "Forwarder",
       "price": "Harga",
-      "transit": "Transit",
+      "transit": "Waktu transit",
       "freeDays": "Hari bebas biaya",
       "validUntil": "Berlaku sampai",
       "recommended": "Direkomendasikan",
@@ -749,7 +749,7 @@
       "capHint": "Untuk seluruh ruang kerja. Setelah itu, semuanya menunggu seseorang sampai besok.",
       "capError": "Bilangan bulat dari 1 sampai 1.000.",
       "budget": "Anggaran bulanan per rencana meja",
-      "budgetHint": "Jika melebihi, rencana tetap berjalan dengan urutan bawaannya tanpa model.",
+      "budgetHint": "Jika melebihi, rencana tetap berjalan dengan urutan default tanpa model.",
       "hold": "Tahan tindakan otomatis pada hari yang tidak biasa",
       "holdHint": "Jika suatu hari melebihi tiga kali volume biasanya, sisanya menunggu seseorang.",
       "digest": "Ringkasan \"Dikerjakan untuk Anda\"",
@@ -816,7 +816,7 @@
       "expired": "Kedaluwarsa"
     },
     "subtitle": "Yang dipelajari AI dari pekerjaan Anda. Tidak ada yang dipakai sampai seseorang mengonfirmasinya.",
-    "panelHint": "Dari suntingan dan balasan Anda · tidak ada yang berubah sampai Anda mengonfirmasi",
+    "panelHint": "Dari perubahan dan balasan Anda · tidak ada yang berubah sampai Anda mengonfirmasi",
     "confident": "{pct}% yakin",
     "confirmed": "Dikonfirmasi: {text}",
     "rejectedToast": "Ditolak. Tidak akan dipakai.",
@@ -857,7 +857,7 @@
     "open": "Buka"
   },
   "channels": {
-    "email": "Surel",
+    "email": "Email",
     "whatsapp": "WhatsApp",
     "phone": "Telepon",
     "portal": "Portal"

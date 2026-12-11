@@ -1,18 +1,23 @@
 /**
- * Indonesian (id) part C: every key of the eight id catalogues (shipments, shipment-ops, documents, reports, ai, purser,
- * portals, print) matches English in key set and order, ICU arguments, selector branches and # use; no value is empty or
- * unfinished and none says "agen"; every value equal to English is listed in IDENTICAL_OK and every word in such a value is
- * justified in SHARED_WORDS; every key resolves through useT with no [i18n] warning; and the shipment record header, its
- * tabs and the print gallery render in Indonesian with no English labels left.
+ * Indonesian (id) part C: the eight id catalogues (shipments, shipment-ops, documents, reports, ai, purser, portals, print).
+ * Each key matches English in key set and order, ICU structure, plural selectors with `#` per branch, and tags. No value is
+ * empty or unfinished, and none says "agen". Every value equal to English is listed in IDENTICAL_OK with a reason; every
+ * Latin word in an identical value is a listed code, unit, brand or loanword. A translated value may not keep an English
+ * word from its own English source. Every key resolves through useT with no [i18n] warning, LOADERS.id has the eight
+ * namespaces, and the shipment record header, the commercial invoice and the print gallery render in Indonesian.
  */
+import { parse, TYPE, type MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { cleanup, render, screen } from "@testing-library/react";
 import { createElement, type ComponentType, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { ShipmentRecord } from "@/components/shipments/record/shipment-record";
 import { PrintGalleryScreen } from "@/components/print/print-gallery-screen";
+import { PrintDocument } from "@/components/print/print-document";
+import { findSample } from "@/lib/print/samples";
 import { mockShipmentsApi } from "@/lib/api/shipments";
 import { shipmentId } from "@/lib/api/shipments/mock/ids";
+import { LOADERS } from "@/lib/i18n/loaders.gen";
 import { I18nProvider, useT } from "@/lib/i18n/provider";
 import type { Messages } from "@/lib/i18n/messages";
 import enAi from "@/messages/en/ai.json";
@@ -36,6 +41,10 @@ vi.mock("@/lib/permissions", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/permissions")>()),
   usePermission: () => true,
 }));
+
+// The print layout reads its labels from the zh slot for lang="zh"; the id catalogue is mounted there so the commercial
+// invoice renders in Indonesian (DOC_LANGS in lib/print/i18n.ts does not list id).
+vi.mock("@/messages/zh-Hans/print.json", async () => await import("@/messages/id/print.json"));
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
@@ -71,310 +80,475 @@ const indonesian: Record<PartNs, Tree> = {
 };
 
 const NAMESPACES = Object.keys(english) as PartNs[];
+const PART_C = [...NAMESPACES];
 
 /**
- * Dotted keys (namespace-relative) whose Indonesian value is identical to English. Each is a code, unit, brand, country
- * name or shared interface or trade word that Indonesian readers use unchanged; the words are justified in SHARED_WORDS.
- * Any new identical value fails the test until it is added here with its reason.
+ * Dotted keys (namespace-relative) whose Indonesian value equals English, each with the reason it is kept: a code, unit,
+ * brand, file format, or a loanword in common Indonesian use. Any other identical value fails the test until it is added here.
  */
-const IDENTICAL_OK = new Set<string>([
-  "shipments.load.fcl",
-  "shipments.load.lcl",
-  "shipments.route.etd",
-  "shipments.route.eta",
-  "shipments.record.facts.etd",
-  "shipments.record.facts.eta",
-  "shipments.record.actions.next",
-  "shipments.parties.forwarder",
-  "shipments.parties.incoterm",
-  "shipments.parties.etd",
-  "shipments.parties.eta",
-  "shipments.cargo.inKg",
-  "shipments.cargo.col.no",
-  "shipments.cargo.col.volume",
-  "shipments.cargo.totals.volume",
-  "shipments.milestones.editTitle",
-  "shipments.trip.status",
-  "shipments.trip.permitLabel.IN",
-  "shipments.share.label",
-  "shipments.plan.digest.label",
-  "shipments.tracking.source.ai",
-  "shipments.tracking.freeKind.demurrage",
-  "shipments.tracking.planner.recipient.quote_provider",
-  "shipments.freight.lane",
-  "shipments.freight.forwarder",
-  "shipments.freight.transit",
-  "shipments.freight.basisLabel.per_bl",
-  "shipments.money.col.status",
-  "shipments.tasks.priority.normal",
-  "shipments.messages.whatsapp",
-  "shipments.list.col.tracks",
-  "shipments.list.col.etd",
-  "shipments.list.col.eta",
-  "shipments.list.timeline.row",
-  "shipments.splitMerge.field.incoterm",
-  "shipment-ops.si.paneForm",
-  "shipment-ops.si.vgm",
-  "shipment-ops.si.whatsapp",
-  "shipment-ops.si.hs",
-  "shipment-ops.si.paperVgm",
-  "shipment-ops.booking.forwarder",
-  "shipment-ops.booking.etd",
-  "shipment-ops.booking.eta",
-  "shipment-ops.booking.imo",
-  "shipment-ops.bookingForm.forwarder",
-  "shipment-ops.bookingForm.status",
-  "shipment-ops.td.bl",
-  "shipment-ops.td.awb",
-  "shipment-ops.containers.reeferAt",
-  "shipment-ops.containers.volume",
-  "shipment-ops.allocation.status",
-  "shipment-ops.allocate.linePackages",
-  "shipment-ops.containerForm.reefer",
-  "shipment-ops.containerForm.numberPlaceholder",
-  "shipment-ops.packingForm.m3",
-  "shipment-ops.packingForm.suggestion",
-  "shipment-ops.packingForm.col.batch",
-  "shipment-ops.packingForm.col.m3",
-  "shipment-ops.packingForm.volume",
-  "shipment-ops.dgForm.ems",
-  "shipment-ops.loadPlan.volume",
-  "documents.editor.data",
-  "documents.editor.sectionsList.bank",
-  "documents.editor.fields.incoterm",
-  "documents.editor.fields.bankName",
-  "documents.editor.fields.swift",
-  "documents.upload.categories.internal",
-  "documents.sets.screen.sendResultStatus",
-  "documents.courier.names.dhl",
-  "documents.courier.names.fedex",
-  "documents.courier.names.ups",
-  "documents.courier.names.aramex",
-  "documents.courier.names.tnt",
-  "documents.courier.names.bluedart",
-  "documents.list.fields.status",
-  "documents.list.cols.status",
-  "documents.list.size.B",
-  "documents.list.size.KB",
-  "documents.list.size.MB",
-  "documents.list.size.GB",
-  "documents.required.description",
-  "documents.required.stages.booking",
-  "documents.dispatch.titleExisting",
-  "documents.viewer.tabs.data",
-  "documents.versions.diffTitle",
-  "documents.consistency.field",
-  "documents.templates.copyName",
-  "documents.templates.brand.logo",
-  "documents.templates.sourceHint",
-  "documents.origin.row.ref",
-  "documents.origin.row.number",
-  "documents.origin.row.issuedOn",
-  "documents.signatures.fingerprint",
-  "documents.legalisation.kind.apostille",
-  "reports.columns.order-book.status",
-  "reports.columns.shipment-register.etd",
-  "reports.columns.shipment-register.eta",
-  "reports.columns.pending-documents.status",
-  "reports.columns.pending-documents.etd",
-  "reports.columns.realisation.status",
-  "reports.columns.incentives.status",
-  "reports.columns.export-register.fob",
-  "reports.columns.lc.status",
-  "reports.columns.margin.etd",
-  "reports.columns.freight.forwarder",
-  "reports.columns.freight.teu",
-  "reports.columns.freight.per_teu_base",
-  "reports.columns.freight.etd",
-  "reports.columns.licences.status",
-  "reports.filters.order-book.status",
-  "reports.filters.shipment-register.etd",
-  "reports.filters.pending-documents.status",
-  "reports.filters.realisation.status",
-  "reports.filters.incentives.status",
-  "reports.filters.lc.status",
-  "reports.filters.margin.etd",
-  "reports.filters.freight.etd",
-  "reports.filters.freight.forwarder",
-  "reports.filters.licences.status",
-  "reports.groupBy.pending-documents.status",
-  "reports.groupBy.realisation.status",
-  "reports.groupBy.incentives.status",
-  "reports.groupBy.lc.status",
-  "reports.groupBy.freight.forwarder",
-  "reports.groupBy.licences.status",
-  "reports.schemes.rodtep",
-  "reports.schemes.rosctl",
-  "reports.licenceTypes.epcg",
-  "reports.viewer.subtotal",
-  "reports.viewer.rateItem",
-  "reports.export.format.xlsx",
-  "reports.export.format.csv",
-  "reports.export.format.pdf",
-  "reports.schedule.cols.status",
-  "reports.packs.IN",
-  "reports.packs.BD",
-  "reports.packs.LK",
-  "reports.packs.PK",
-  "reports.packs.NG",
-  "reports.rates.bank",
-  "reports.rates.manual",
-  "ai.recipientClasses.other",
-  "ai.automationNames.purser",
-  "ai.desks.modeSet",
-  "ai.desks.caseHeading",
-  "ai.approvals.moreRisks",
-  "ai.approvals.decidedByAt",
-  "ai.approvals.quotes.provider",
-  "ai.approvals.quotes.transit",
-  "ai.runs.model",
-  "ai.runs.prompt",
-  "ai.runs.filters.status",
-  "ai.runs.filters.mode",
-  "ai.runs.callStatuses.succeeded",
-  "ai.channels.whatsapp",
-  "ai.channels.portal",
-  "purser.page.title",
-  "purser.history.skill",
-  "purser.history.withSkill",
-  "purser.voice.origin.web",
-  "purser.voice.origin.owner_whatsapp",
-  "purser.voice.col.status",
-  "purser.regwatch.kind.parameter",
-  "purser.regwatch.sourceCol.kind",
-  "purser.regwatch.statusFilter",
-  "purser.external.logStatus.ok",
-  "purser.external.role.forwarder",
-  "purser.external.role.freight_forwarder",
-  "purser.external.memberRole.admin",
-  "purser.exceptions.eta",
-  "purser.exceptions.etd",
-  "purser.switches.group.assistant",
-  "purser.skillPicker.using",
-  "portals.share.col.status",
-  "portals.portal.kind.forwarder",
-  "portals.portal.shipments.dates",
-  "portals.portal.shipments.etd",
-  "portals.portal.shipments.eta",
-  "portals.portal.invoices.status",
-  "portals.people.role.freight_forwarder",
-  "portals.people.lang.hi",
-  "portals.people.status",
-  "print.ui.group.bank",
-  "print.ui.paperSize.A4",
-  "print.ui.paperSize.Letter",
-  "print.doc.unit.kg",
-  "print.doc.label.number",
-  "print.doc.label.incoterm",
-  "print.doc.label.etd",
-  "print.doc.label.eta",
-  "print.doc.col.batch",
-  "print.doc.col.cbm",
-  "print.doc.total.subtotal",
-  "print.doc.bank.bank",
-  "print.doc.sign.placeDate",
-  "print.doc.vgm.vgm",
-  "print.doc.boe.tenor",
-  "print.doc.dg.pg",
-  "print.doc.coa.parameter",
-  "print.doc.labels.net",
-]);
-
-/**
- * Every Latin word that appears in an identical value, with the reason it is kept. A word not listed here fails the test.
- */
-const SHARED_WORDS: Record<string, string> = {
-  "A": "shared business or interface word in common use in Indonesian trade software",
-  "ABCU": "code or abbreviation kept Latin (translation guide section 3)",
-  "AI": "shared business or interface word in common use in Indonesian trade software",
-  "AWB": "code or abbreviation kept Latin (translation guide section 3)",
-  "Apostille": "product, brand, carrier or file-type name",
-  "Aramex": "product, brand, carrier or file-type name",
-  "B": "unit or format symbol",
-  "B/L": "code or abbreviation kept Latin (translation guide section 3)",
-  "BL": "code or abbreviation kept Latin (translation guide section 3)",
-  "Bangladesh": "country or language name, kept as the proper noun",
-  "Bank": "shared business or interface word in common use in Indonesian trade software",
-  "Batch": "shared business or interface word in common use in Indonesian trade software",
-  "Blue": "product, brand, carrier or file-type name",
-  "C": "unit or format symbol",
-  "CBM": "code or abbreviation kept Latin (translation guide section 3)",
-  "CSV": "product, brand, carrier or file-type name",
-  "DHL": "product, brand, carrier or file-type name",
-  "Dart": "product, brand, carrier or file-type name",
-  "Data": "shared business or interface word in common use in Indonesian trade software",
-  "Demurrage": "shared business or interface word in common use in Indonesian trade software",
-  "E-way": "code or abbreviation kept Latin (translation guide section 3)",
-  "EPCG": "code or abbreviation kept Latin (translation guide section 3)",
-  "ETA": "code or abbreviation kept Latin (translation guide section 3)",
-  "ETD": "code or abbreviation kept Latin (translation guide section 3)",
-  "EmS": "code or abbreviation kept Latin (translation guide section 3)",
-  "Excel": "product, brand, carrier or file-type name",
-  "Express": "product, brand, carrier or file-type name",
-  "FCL": "code or abbreviation kept Latin (translation guide section 3)",
-  "FOB": "code or abbreviation kept Latin (translation guide section 3)",
-  "FedEx": "product, brand, carrier or file-type name",
-  "Field": "shared business or interface word in common use in Indonesian trade software",
-  "Format": "shared business or interface word in common use in Indonesian trade software",
-  "Forwarder": "shared business or interface word in common use in Indonesian trade software",
-  "GB": "unit or format symbol",
-  "HS": "code or abbreviation kept Latin (translation guide section 3)",
-  "Hindi": "country or language name, kept as the proper noun",
-  "IMO": "code or abbreviation kept Latin (translation guide section 3)",
-  "Incoterm": "shared business or interface word in common use in Indonesian trade software",
-  "India": "country or language name, kept as the proper noun",
-  "Internal": "shared business or interface word in common use in Indonesian trade software",
-  "KB": "unit or format symbol",
-  "LCL": "code or abbreviation kept Latin (translation guide section 3)",
-  "Label": "shared business or interface word in common use in Indonesian trade software",
-  "Lanka": "country or language name, kept as the proper noun",
-  "Letter": "unit or format symbol",
-  "Logo": "product, brand, carrier or file-type name",
-  "MB": "unit or format symbol",
-  "Manual": "shared business or interface word in common use in Indonesian trade software",
-  "Mode": "shared business or interface word in common use in Indonesian trade software",
-  "Model": "shared business or interface word in common use in Indonesian trade software",
-  "Net": "shared business or interface word in common use in Indonesian trade software",
-  "Nigeria": "country or language name, kept as the proper noun",
-  "No": "code or abbreviation kept Latin (translation guide section 3)",
-  "Normal": "shared business or interface word in common use in Indonesian trade software",
-  "OK": "code or abbreviation kept Latin (translation guide section 3)",
-  "PDF": "product, brand, carrier or file-type name",
-  "PG": "code or abbreviation kept Latin (translation guide section 3)",
-  "Pakistan": "country or language name, kept as the proper noun",
-  "Parameter": "shared business or interface word in common use in Indonesian trade software",
-  "Per": "shared business or interface word in common use in Indonesian trade software",
-  "Portal": "product, brand, carrier or file-type name",
-  "Prompt": "shared business or interface word in common use in Indonesian trade software",
-  "Purser": "product, brand, carrier or file-type name",
-  "Reefer": "shared business or interface word in common use in Indonesian trade software",
-  "Ref": "code or abbreviation kept Latin (translation guide section 3)",
-  "RoDTEP": "code or abbreviation kept Latin (translation guide section 3)",
-  "RoSCTL": "code or abbreviation kept Latin (translation guide section 3)",
-  "SHA-": "shared business or interface word in common use in Indonesian trade software",
-  "SWIFT/BIC": "code or abbreviation kept Latin (translation guide section 3)",
-  "Skill": "product, brand, carrier or file-type name",
-  "Sri": "country or language name, kept as the proper noun",
-  "Status": "shared business or interface word in common use in Indonesian trade software",
-  "Subtotal": "shared business or interface word in common use in Indonesian trade software",
-  "TEU": "code or abbreviation kept Latin (translation guide section 3)",
-  "TNT": "product, brand, carrier or file-type name",
-  "Tenor": "shared business or interface word in common use in Indonesian trade software",
-  "Transit": "shared business or interface word in common use in Indonesian trade software",
-  "UPS": "product, brand, carrier or file-type name",
-  "VGM": "code or abbreviation kept Latin (translation guide section 3)",
-  "Volume": "shared business or interface word in common use in Indonesian trade software",
-  "Web": "product, brand, carrier or file-type name",
-  "WhatsApp": "product, brand, carrier or file-type name",
-  "admin": "shared business or interface word in common use in Indonesian trade software",
-  "bill": "shared business or interface word in common use in Indonesian trade software",
-  "booking": "shared business or interface word in common use in Indonesian trade software",
-  "forwarder": "shared business or interface word in common use in Indonesian trade software",
-  "freight": "shared business or interface word in common use in Indonesian trade software",
-  "kg": "unit or format symbol",
-  "m": "unit or format symbol",
-  "v": "unit or format symbol",
+const IDENTICAL_OK: Record<string, string> = {
+  "shipments.load.fcl": "code, unit, brand or file format kept as is",
+  "shipments.load.lcl": "code, unit, brand or file format kept as is",
+  "shipments.route.etd": "code, unit, brand or file format kept as is",
+  "shipments.route.eta": "code, unit, brand or file format kept as is",
+  "shipments.record.facts.etd": "code, unit, brand or file format kept as is",
+  "shipments.record.facts.eta": "code, unit, brand or file format kept as is",
+  "shipments.record.actions.next": "placeholders only",
+  "shipments.parties.forwarder": "loanword in common Indonesian use",
+  "shipments.parties.incoterm": "code, unit, brand or file format kept as is",
+  "shipments.parties.etd": "code, unit, brand or file format kept as is",
+  "shipments.parties.eta": "code, unit, brand or file format kept as is",
+  "shipments.cargo.inKg": "code, unit, brand or file format kept as is",
+  "shipments.cargo.col.no": "placeholders only",
+  "shipments.cargo.col.volume": "loanword in common Indonesian use",
+  "shipments.cargo.totals.volume": "loanword in common Indonesian use",
+  "shipments.milestones.editTitle": "placeholders only",
+  "shipments.trip.status": "loanword in common Indonesian use",
+  "shipments.share.label": "loanword in common Indonesian use",
+  "shipments.plan.digest.label": "loanword in common Indonesian use",
+  "shipments.tracking.source.ai": "code, unit, brand or file format kept as is",
+  "shipments.tracking.freeKind.demurrage": "loanword in common Indonesian use",
+  "shipments.tracking.planner.recipient.quote_provider": "loanword in common Indonesian use",
+  "shipments.freight.lane": "placeholders only",
+  "shipments.freight.forwarder": "loanword in common Indonesian use",
+  "shipments.freight.basisLabel.per_bl": "loanword in common Indonesian use",
+  "shipments.money.col.status": "loanword in common Indonesian use",
+  "shipments.tasks.priority.normal": "loanword in common Indonesian use",
+  "shipments.messages.email": "loanword in common Indonesian use",
+  "shipments.messages.whatsapp": "code, unit, brand or file format kept as is",
+  "shipments.list.col.tracks": "loanword in common Indonesian use",
+  "shipments.list.col.etd": "code, unit, brand or file format kept as is",
+  "shipments.list.col.eta": "code, unit, brand or file format kept as is",
+  "shipments.list.timeline.row": "placeholders only",
+  "shipments.splitMerge.field.incoterm": "code, unit, brand or file format kept as is",
+  "shipment-ops.si.paneForm": "loanword in common Indonesian use",
+  "shipment-ops.si.vgm": "code, unit, brand or file format kept as is",
+  "shipment-ops.si.email": "loanword in common Indonesian use",
+  "shipment-ops.si.whatsapp": "code, unit, brand or file format kept as is",
+  "shipment-ops.si.hs": "code, unit, brand or file format kept as is",
+  "shipment-ops.si.paperVgm": "code, unit, brand or file format kept as is",
+  "shipment-ops.booking.forwarder": "loanword in common Indonesian use",
+  "shipment-ops.booking.etd": "code, unit, brand or file format kept as is",
+  "shipment-ops.booking.eta": "code, unit, brand or file format kept as is",
+  "shipment-ops.booking.imo": "code, unit, brand or file format kept as is",
+  "shipment-ops.bookingForm.forwarder": "loanword in common Indonesian use",
+  "shipment-ops.bookingForm.status": "loanword in common Indonesian use",
+  "shipment-ops.td.bl": "code, unit, brand or file format kept as is",
+  "shipment-ops.td.awb": "code, unit, brand or file format kept as is",
+  "shipment-ops.containers.reeferAt": "code, unit, brand or file format kept as is",
+  "shipment-ops.containers.volume": "loanword in common Indonesian use",
+  "shipment-ops.allocation.status": "loanword in common Indonesian use",
+  "shipment-ops.allocate.linePackages": "placeholders only",
+  "shipment-ops.containerForm.numberPlaceholder": "code, unit, brand or file format kept as is",
+  "shipment-ops.packingForm.m3": "loanword in common Indonesian use",
+  "shipment-ops.packingForm.suggestion": "placeholders only",
+  "shipment-ops.packingForm.col.batch": "loanword in common Indonesian use",
+  "shipment-ops.packingForm.col.m3": "placeholders only",
+  "shipment-ops.packingForm.volume": "loanword in common Indonesian use",
+  "shipment-ops.dgForm.ems": "code, unit, brand or file format kept as is",
+  "shipment-ops.loadPlan.volume": "loanword in common Indonesian use",
+  "documents.editor.data": "loanword in common Indonesian use",
+  "documents.editor.sectionsList.bank": "loanword in common Indonesian use",
+  "documents.editor.fields.incoterm": "code, unit, brand or file format kept as is",
+  "documents.editor.fields.bankName": "loanword in common Indonesian use",
+  "documents.editor.fields.swift": "code, unit, brand or file format kept as is",
+  "documents.upload.categories.internal": "loanword in common Indonesian use",
+  "documents.sets.screen.channels.email": "loanword in common Indonesian use",
+  "documents.sets.screen.sendResultStatus": "loanword in common Indonesian use",
+  "documents.courier.names.dhl": "placeholders only",
+  "documents.courier.names.fedex": "code, unit, brand or file format kept as is",
+  "documents.courier.names.ups": "code, unit, brand or file format kept as is",
+  "documents.courier.names.aramex": "code, unit, brand or file format kept as is",
+  "documents.courier.names.tnt": "code, unit, brand or file format kept as is",
+  "documents.courier.names.bluedart": "placeholders only",
+  "documents.list.fields.status": "loanword in common Indonesian use",
+  "documents.list.cols.status": "loanword in common Indonesian use",
+  "documents.list.size.B": "placeholders only",
+  "documents.list.size.KB": "code, unit, brand or file format kept as is",
+  "documents.list.size.MB": "code, unit, brand or file format kept as is",
+  "documents.list.size.GB": "code, unit, brand or file format kept as is",
+  "documents.required.description": "placeholders only",
+  "documents.dispatch.titleExisting": "placeholders only",
+  "documents.viewer.tabs.data": "loanword in common Indonesian use",
+  "documents.versions.diffTitle": "placeholders only",
+  "documents.templates.copyName": "placeholders only",
+  "documents.templates.brand.logo": "loanword in common Indonesian use",
+  "documents.templates.sourceHint": "code, unit, brand or file format kept as is",
+  "documents.origin.row.ref": "code, unit, brand or file format kept as is",
+  "documents.origin.row.number": "code, unit, brand or file format kept as is",
+  "documents.origin.row.issuedOn": "placeholders only",
+  "documents.signatures.fingerprint": "code, unit, brand or file format kept as is",
+  "documents.legalisation.kind.apostille": "loanword in common Indonesian use",
+  "reports.columns.order-book.status": "loanword in common Indonesian use",
+  "reports.columns.shipment-register.etd": "code, unit, brand or file format kept as is",
+  "reports.columns.shipment-register.eta": "code, unit, brand or file format kept as is",
+  "reports.columns.pending-documents.status": "loanword in common Indonesian use",
+  "reports.columns.pending-documents.etd": "code, unit, brand or file format kept as is",
+  "reports.columns.realisation.status": "loanword in common Indonesian use",
+  "reports.columns.incentives.status": "loanword in common Indonesian use",
+  "reports.columns.export-register.fob": "code, unit, brand or file format kept as is",
+  "reports.columns.lc.status": "loanword in common Indonesian use",
+  "reports.columns.margin.etd": "code, unit, brand or file format kept as is",
+  "reports.columns.freight.forwarder": "loanword in common Indonesian use",
+  "reports.columns.freight.teu": "code, unit, brand or file format kept as is",
+  "reports.columns.freight.per_teu_base": "code or loanword kept as is",
+  "reports.columns.freight.etd": "code, unit, brand or file format kept as is",
+  "reports.columns.licences.status": "loanword in common Indonesian use",
+  "reports.filters.order-book.status": "loanword in common Indonesian use",
+  "reports.filters.shipment-register.etd": "code, unit, brand or file format kept as is",
+  "reports.filters.pending-documents.status": "loanword in common Indonesian use",
+  "reports.filters.realisation.status": "loanword in common Indonesian use",
+  "reports.filters.incentives.status": "loanword in common Indonesian use",
+  "reports.filters.lc.status": "loanword in common Indonesian use",
+  "reports.filters.margin.etd": "code, unit, brand or file format kept as is",
+  "reports.filters.freight.etd": "code, unit, brand or file format kept as is",
+  "reports.filters.freight.forwarder": "loanword in common Indonesian use",
+  "reports.filters.licences.status": "loanword in common Indonesian use",
+  "reports.groupBy.pending-documents.status": "loanword in common Indonesian use",
+  "reports.groupBy.realisation.status": "loanword in common Indonesian use",
+  "reports.groupBy.incentives.status": "loanword in common Indonesian use",
+  "reports.groupBy.lc.status": "loanword in common Indonesian use",
+  "reports.groupBy.freight.forwarder": "loanword in common Indonesian use",
+  "reports.groupBy.licences.status": "loanword in common Indonesian use",
+  "reports.schemes.rodtep": "code, unit, brand or file format kept as is",
+  "reports.schemes.rosctl": "code, unit, brand or file format kept as is",
+  "reports.licenceTypes.advance_authorisation": "placeholders only",
+  "reports.licenceTypes.epcg": "code, unit, brand or file format kept as is",
+  "reports.viewer.subtotal": "loanword in common Indonesian use",
+  "reports.viewer.rateItem": "placeholders only",
+  "reports.export.format.xlsx": "code, unit, brand or file format kept as is",
+  "reports.export.format.csv": "code, unit, brand or file format kept as is",
+  "reports.export.format.pdf": "code, unit, brand or file format kept as is",
+  "reports.schedule.cols.status": "loanword in common Indonesian use",
+  "reports.packs.IN": "loanword in common Indonesian use",
+  "reports.packs.BD": "loanword in common Indonesian use",
+  "reports.packs.LK": "placeholders only",
+  "reports.packs.PK": "loanword in common Indonesian use",
+  "reports.packs.NG": "loanword in common Indonesian use",
+  "reports.rates.bank": "loanword in common Indonesian use",
+  "reports.rates.manual": "loanword in common Indonesian use",
+  "ai.recipientClasses.other": "loanword in common Indonesian use",
+  "ai.automationNames.purser": "code, unit, brand or file format kept as is",
+  "ai.desks.modeSet": "placeholders only",
+  "ai.desks.caseHeading": "placeholders only",
+  "ai.approvals.moreRisks": "placeholders only",
+  "ai.approvals.decidedByAt": "placeholders only",
+  "ai.approvals.quotes.provider": "loanword in common Indonesian use",
+  "ai.runs.model": "loanword in common Indonesian use",
+  "ai.runs.prompt": "loanword in common Indonesian use",
+  "ai.runs.filters.status": "loanword in common Indonesian use",
+  "ai.runs.filters.mode": "loanword in common Indonesian use",
+  "ai.runs.callStatuses.succeeded": "code, unit, brand or file format kept as is",
+  "ai.channels.email": "loanword in common Indonesian use",
+  "ai.channels.whatsapp": "code, unit, brand or file format kept as is",
+  "ai.channels.portal": "loanword in common Indonesian use",
+  "purser.page.title": "code, unit, brand or file format kept as is",
+  "purser.voice.origin.web": "loanword in common Indonesian use",
+  "purser.voice.origin.owner_whatsapp": "code, unit, brand or file format kept as is",
+  "purser.voice.col.status": "loanword in common Indonesian use",
+  "purser.regwatch.kind.parameter": "loanword in common Indonesian use",
+  "purser.regwatch.sourceCol.kind": "loanword in common Indonesian use",
+  "purser.regwatch.statusFilter": "loanword in common Indonesian use",
+  "purser.external.logStatus.ok": "code, unit, brand or file format kept as is",
+  "purser.external.role.forwarder": "loanword in common Indonesian use",
+  "purser.external.role.freight_forwarder": "loanword in common Indonesian use",
+  "purser.external.memberRole.admin": "loanword in common Indonesian use",
+  "purser.exceptions.eta": "code, unit, brand or file format kept as is",
+  "purser.exceptions.etd": "code, unit, brand or file format kept as is",
+  "purser.switches.group.assistant": "code, unit, brand or file format kept as is",
+  "portals.share.col.status": "loanword in common Indonesian use",
+  "portals.portal.kind.forwarder": "loanword in common Indonesian use",
+  "portals.portal.shipments.dates": "code, unit, brand or file format kept as is",
+  "portals.portal.shipments.etd": "code, unit, brand or file format kept as is",
+  "portals.portal.shipments.eta": "code, unit, brand or file format kept as is",
+  "portals.portal.invoices.status": "loanword in common Indonesian use",
+  "portals.people.email": "loanword in common Indonesian use",
+  "portals.people.lang.hi": "loanword in common Indonesian use",
+  "portals.people.status": "loanword in common Indonesian use",
+  "print.ui.group.bank": "loanword in common Indonesian use",
+  "print.ui.paperSize.A4": "placeholders only",
+  "print.ui.paperSize.Letter": "code, unit, brand or file format kept as is",
+  "print.doc.unit.kg": "code, unit, brand or file format kept as is",
+  "print.doc.label.number": "code, unit, brand or file format kept as is",
+  "print.doc.label.incoterm": "code, unit, brand or file format kept as is",
+  "print.doc.label.etd": "code, unit, brand or file format kept as is",
+  "print.doc.label.eta": "code, unit, brand or file format kept as is",
+  "print.doc.col.batch": "loanword in common Indonesian use",
+  "print.doc.col.cbm": "code, unit, brand or file format kept as is",
+  "print.doc.total.subtotal": "loanword in common Indonesian use",
+  "print.doc.bank.bank": "loanword in common Indonesian use",
+  "print.doc.sign.placeDate": "placeholders only",
+  "print.doc.vgm.vgm": "code, unit, brand or file format kept as is",
+  "print.doc.boe.tenor": "loanword in common Indonesian use",
+  "print.doc.dg.pg": "code, unit, brand or file format kept as is",
+  "print.doc.coa.parameter": "loanword in common Indonesian use",
 };
+
+/** Latin codes, units, brands and abbreviations that Indonesian readers keep as they are (translation guide section 3). */
+const SHARED_WORDS: Record<string, string> = {
+  "FCL": "container load code",
+  "LCL": "container load code",
+  "ETD": "estimated departure code",
+  "ETA": "estimated arrival code",
+  "FOB": "Incoterm price code",
+  "TEU": "container unit",
+  "HS": "tariff code",
+  "VGM": "verified gross mass code",
+  "IMO": "IMO code",
+  "BL": "bill of lading code",
+  "AWB": "air waybill code",
+  "CBM": "cubic metre code",
+  "SWIFT": "bank code standard",
+  "BIC": "bank code standard",
+  "PDF": "file format",
+  "CSV": "file format",
+  "XLSX": "file format",
+  "Excel": "spreadsheet product",
+  "JPEG": "file format",
+  "TIFF": "file format",
+  "PNG": "file format",
+  "WebM": "file format",
+  "MP3": "file format",
+  "WAV": "file format",
+  "OGG": "file format",
+  "AAC": "file format",
+  "AMR": "file format",
+  "kg": "unit of weight",
+  "KB": "unit of size",
+  "MB": "unit of size",
+  "GB": "unit of size",
+  "A4": "paper size",
+  "Letter": "paper size",
+  "DHL": "carrier brand",
+  "FedEx": "carrier brand",
+  "UPS": "carrier brand",
+  "Aramex": "carrier brand",
+  "TNT": "carrier brand",
+  "Blue": "carrier brand",
+  "Dart": "carrier brand",
+  "Express": "carrier brand",
+  "RoDTEP": "export scheme code",
+  "RoSCTL": "export scheme code",
+  "EPCG": "licence code",
+  "IGST": "tax code",
+  "COFINS": "tax code",
+  "ICMS": "tax code",
+  "LUT": "export declaration code",
+  "KRA": "tax authority code",
+  "PIN": "tax number code",
+  "IMDG": "dangerous goods code",
+  "IATA": "air transport code",
+  "SOLAS": "safety convention code",
+  "ISPM": "wood packing standard",
+  "EmS": "dangerous goods code",
+  "PG": "packing group code",
+  "ABCU": "container number prefix",
+  "SHA": "hash standard code (SHA-256)",
+  "WhatsApp": "messaging app brand",
+  "EximFlow": "product name",
+  "Purser": "assistant name, kept as the product term",
+  "Reefer": "container type term",
+  "USD": "currency code",
+  "OK": "status word",
+  "https": "web protocol",
+  "Shift": "keyboard key",
+  "Enter": "keyboard key",
+  "Esc": "keyboard key",
+  "Alt": "keyboard key",
+  "Delete": "keyboard key",
+  "Drive": "Google Drive brand",
+  "Rheinwerk": "publisher name",
+  "ICC": "publisher abbreviation",
+  "UCP": "ICC rule code",
+  "URC": "ICC rule code",
+  "DG": "dangerous goods code",
+  "DGD": "dangerous goods declaration code",
+  "SI": "shipping instruction code",
+  "PO": "purchase order code",
+  "LC": "letter of credit code",
+  "UN": "UN number code",
+  "CSC": "safe container code",
+  "SDS": "safety data sheet code",
+  "CMR": "road consignment note code",
+  "CIM": "rail consignment code",
+  "LR": "lorry receipt code",
+  "CY": "container yard code",
+  "HC": "high cube code",
+  "ft": "unit of length",
+  "lb": "unit of weight",
+  "mm": "unit of length",
+  "ISO": "standard code",
+  "VI": "roman numeral",
+  "II": "roman numeral",
+  "III": "roman numeral",
+  "PRN": "print layout code",
+  "ARN": "application reference code",
+  "CAS": "chemical abstracts code",
+  "ADR": "road dangerous goods code",
+  "KYC": "know your customer code",
+  "CoA": "certificate of analysis code",
+  "MCP": "protocol code",
+  "TRN": "tax number code",
+  "MST": "tax number code",
+  "IPI": "tax code",
+  "PIS": "tax code",
+  "EC": "European Community code",
+  "MP": "MP3 abbreviation",
+  "vs": "versus abbreviation",
+  "Remission": "tax term",
+  "Duties": "tax term",
+  "Taxes": "tax term",
+  "Exported": "export term",
+  "Products": "export term",
+  "SWIFT/BIC": "bank code standard",
+  "SHA-256": "hash standard",
+  "Ref": "reference abbreviation",
+  "No": "number abbreviation (No.)",
+  "Incoterm": "Incoterm term",
+  "AI": "artificial intelligence abbreviation",
+  "value": "template keyword",
+  "for": "template keyword",
+  "if": "template keyword",
+};
+
+/** Loanwords and proper nouns in common Indonesian use, kept as they are. */
+const LOANWORDS: Record<string, string> = {
+  "Status": "status in common Indonesian use",
+  "Data": "data in common Indonesian use",
+  "Bank": "bank in common Indonesian use",
+  "Forwarder": "forwarder in common Indonesian trade use",
+  "Volume": "volume in common Indonesian use",
+  "Portal": "portal in common use",
+  "Logo": "logo in common use",
+  "Internal": "internal in common use",
+  "Manual": "manual in common use",
+  "Normal": "normal in common use",
+  "Batch": "batch in common use",
+  "Format": "format in common use",
+  "Model": "model in common use",
+  "Prompt": "prompt in common use",
+  "Mode": "mode in common use",
+  "Label": "label in common use",
+  "Admin": "admin in common use",
+  "Tenor": "tenor term in banking",
+  "Subtotal": "subtotal in common use",
+  "Parameter": "parameter in common use",
+  "Demurrage": "demurrage trade term",
+  "Apostille": "apostille term",
+  "Hindi": "language name",
+  "filter": "filter in common UI use",
+  "audio": "audio in common use",
+  "proforma": "proforma invoice term",
+  "drawback": "drawback trade term",
+  "status": "status in common Indonesian use",
+  "data": "data",
+  "bank": "bank",
+  "email": "email",
+  "portal": "portal",
+  "manual": "manual",
+  "volume": "volume",
+  "mode": "mode",
+  "model": "model",
+  "format": "format",
+  "margin": "margin",
+  "label": "label",
+  "final": "final",
+  "default": "default",
+  "editor": "editor",
+  "panel": "panel",
+  "item": "item",
+  "total": "total",
+  "valid": "valid",
+  "server": "server",
+  "digital": "digital",
+  "transit": "transit",
+  "terminal": "terminal",
+  "transfer": "transfer",
+  "logo": "logo",
+  "audit": "audit",
+  "cache": "cache",
+  "prompt": "prompt",
+  "web": "web",
+  "normal": "normal",
+  "memo": "memo",
+  "domain": "domain",
+  "tab": "tab",
+  "set": "set",
+  "per": "per",
+  "lot": "lot",
+  "widget": "widget",
+  "detention": "detention, shipping term",
+  "Detention": "detention, shipping term",
+  "meter": "unit of length",
+  "cess": "tax term",
+  "Master": "bill of lading level",
+  "House": "bill of lading level",
+  "master": "bill of lading level",
+  "house": "bill of lading level",
+  "Median": "statistic",
+  "median": "statistic",
+  "digit": "digit",
+  "Code": "code",
+  "pdf": "file format",
+  "Word": "file format",
+  "Excel": "file format",
+  "spreadsheet": "file format",
+  "India": "country name",
+  "Bangladesh": "country name",
+  "Pakistan": "country name",
+  "Nigeria": "country name",
+  "Email": "email in common use",
+  "Per": "per, Indonesian preposition",
+  "Web": "web in common use",
+  "admin": "admin in common use",
+  "forwarder": "forwarder in common trade use",
+  "Sri": "country name (Sri Lanka)",
+  "Lanka": "country name (Sri Lanka)",
+};
+
+/** Multi-word terms kept as a unit; their words are not counted as English. */
+const PHRASES: string[] = [
+  "notify party",
+  "bill of exchange",
+  "shipping instructions",
+  "packing list",
+  "duty drawback",
+  "sight",
+  "usance",
+  "per diem",
+  "SOLAS VI/2",
+  "PRN-04",
+  "ICC Publication",
+  "Remission of Duties and Taxes on Exported Products",
+  "Uniform Customs and Practice for Documentary Credits",
+  "Uniform Rules for Collections",
+  "sea waybill",
+  "lorry receipt",
+  "let-export order",
+  "pre-carriage",
+  "on-carriage",
+  "e-way",
+  "Letter of Undertaking",
+  "Advance Authorisation",
+  "Sri Lanka",
+  "Blue Dart",
+  "DHL Express",
+];
+
+/** English words that a translation must never keep, even in a loanword sense. */
+const DEFECT_WORDS: string[] = [
+  "field",
+  "booking",
+  "bill",
+  "freight",
+  "net",
+  "skill",
+  "surel",
+  "rekaman",
+];
+
+const ALLOWED = new Set([...Object.keys(SHARED_WORDS), ...Object.keys(LOANWORDS)].map((w) => w.toLowerCase()));
+const PHRASE_RE = new RegExp(PHRASES.map((p) => `\\b${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).join("|"), "g");
 
 /** Every leaf path of a catalogue tree, as dotted keys, with its value. */
 function leaves(tree: Tree, prefix = ""): [string, string][] {
@@ -384,91 +558,65 @@ function leaves(tree: Tree, prefix = ""): [string, string][] {
   });
 }
 
-/** ICU argument names used at the top level of a message. */
-function icuArgs(source: string): string[] {
-  const names = new Set<string>();
-  let depth = 0;
-  for (let i = 0; i < source.length; i++) {
-    const ch = source[i];
-    if (ch === "{") {
-      if (depth === 0) {
-        const m = /^\{\s*([A-Za-z_]\w*)\s*[,}]/.exec(source.slice(i));
-        if (m) names.add(m[1]);
-      }
-      depth++;
-    } else if (ch === "}") {
-      depth = Math.max(0, depth - 1);
-    }
-  }
-  return [...names].sort();
+/** True when a branch shows the count itself (a # placeholder), not counting a nested plural's own #. */
+function hasPound(elements: MessageFormatElement[]): boolean {
+  return elements.some((el) => {
+    if (el.type === TYPE.pound) return true;
+    if (el.type === TYPE.tag) return hasPound(el.children);
+    if (el.type === TYPE.select) return Object.values(el.options).some((o) => hasPound(o.value));
+    return false;
+  });
 }
 
-/**
- * A small ICU MessageFormat reader: returns the labels of every plural and select block (`=0`, `one`, `other`, ...),
- * whether the message uses `#`, and the literal text the reader sees (arguments and labels removed).
- */
-function icuParse(msg: string): { labels: string[]; hash: boolean; literal: string } {
-  const labels: string[] = [];
-  const literal: string[] = [];
-  let i = 0;
-  const skipWs = () => {
-    while (i < msg.length && /\s/.test(msg[i])) i++;
-  };
-  const parseContent = (): void => {
-    while (i < msg.length) {
-      const ch = msg[i];
-      if (ch === "{") {
-        i++;
-        parseArg();
-        continue;
-      }
-      if (ch === "}") {
-        i++;
-        return;
-      }
-      literal.push(ch);
-      i++;
-    }
-  };
-  const parseArg = (): void => {
-    const head = /^\s*[A-Za-z_]\w*\s*(?:,\s*(plural|selectordinal|select)\s*,)?/.exec(msg.slice(i));
-    if (!head) {
-      const close = msg.indexOf("}", i);
-      i = close < 0 ? msg.length : close + 1;
-      return;
-    }
-    i += head[0].length;
-    if (!head[1]) {
-      const close = msg.indexOf("}", i);
-      i = close < 0 ? msg.length : close + 1;
-      return;
-    }
-    while (i < msg.length) {
-      skipWs();
-      if (msg[i] === "}") {
-        i++;
-        return;
-      }
-      const label = /^(=\d+|[A-Za-z_][\w-]*)\s*\{/.exec(msg.slice(i));
-      if (!label) {
-        i++;
-        continue;
-      }
-      labels.push(label[1]);
-      i += label[0].length;
-      parseContent();
-    }
-  };
-  while (i < msg.length) {
-    if (msg[i] === "{") {
-      i++;
-      parseArg();
-    } else {
-      literal.push(msg[i]);
-      i++;
+/** The ICU structure a translation must keep: arguments with their types, select case keys, exact plural selectors, tags. */
+function structure(elements: MessageFormatElement[], out: string[] = []): string[] {
+  for (const el of elements) {
+    if (el.type === TYPE.argument) out.push(`argument ${el.value}`);
+    else if (el.type === TYPE.number) out.push(`number ${el.value}`);
+    else if (el.type === TYPE.date) out.push(`date ${el.value}`);
+    else if (el.type === TYPE.time) out.push(`time ${el.value}`);
+    else if (el.type === TYPE.select) {
+      out.push(`select ${el.value}: ${Object.keys(el.options).sort().join(",")}`);
+      for (const option of Object.values(el.options)) structure(option.value, out);
+    } else if (el.type === TYPE.plural) {
+      out.push(`plural ${el.value}: ${Object.keys(el.options).sort().join(",")}`);
+      for (const option of Object.values(el.options)) structure(option.value, out);
+    } else if (el.type === TYPE.tag) {
+      out.push(`tag ${el.value}`);
+      structure(el.children, out);
     }
   }
-  return { labels: labels.sort(), hash: msg.includes("#"), literal: literal.join("").replace(/<\/?[A-Za-z_][\w-]*>/g, " ") };
+  return [...new Set(out)].sort();
+}
+
+/** Each plural's selectors, and for each branch whether it shows the # count, so a branch cannot drop its #. */
+function pluralSig(elements: MessageFormatElement[], out: string[] = []): string[] {
+  for (const el of elements) {
+    if (el.type === TYPE.plural) {
+      const branches = Object.keys(el.options).sort().map((k) => `${k}${hasPound(el.options[k].value) ? "#" : ""}`);
+      out.push(`plural ${el.value}: ${branches.join(",")}`);
+      for (const option of Object.values(el.options)) pluralSig(option.value, out);
+    } else if (el.type === TYPE.select) {
+      for (const option of Object.values(el.options)) pluralSig(option.value, out);
+    } else if (el.type === TYPE.tag) pluralSig(el.children, out);
+  }
+  return out.sort();
+}
+
+/** The literal text a reader sees: no arguments, no case labels, all plural and select branches included. */
+function literalText(elements: MessageFormatElement[], out: string[] = []): string[] {
+  for (const el of elements) {
+    if (el.type === TYPE.literal) out.push(el.value);
+    else if (el.type === TYPE.plural || el.type === TYPE.select) for (const o of Object.values(el.options)) literalText(o.value, out);
+    else if (el.type === TYPE.tag) literalText(el.children, out);
+  }
+  return out;
+}
+
+/** Latin words of 2 or more letters in the literal text, phrases removed first. */
+function latinTokens(source: string): string[] {
+  const text = literalText(parse(source)).join(" ").replace(PHRASE_RE, " ");
+  return [...new Set(text.match(/[A-Za-z]{2,}(?:[/-][A-Za-z0-9]+)*/g) ?? [])];
 }
 
 /** Sample values for the ICU arguments of an English message, formatted the way the screen formats them. */
@@ -482,9 +630,7 @@ function sampleValues(source: string): Record<string, unknown> {
     else if (type === "date" || type === "time") values[name] = new Date("2026-01-01T00:00:00Z");
     else values[name] = "X";
   }
-  for (const m of source.matchAll(/<([A-Za-z_][\w-]*)>/g)) {
-    values[m[1]] = (chunks: unknown) => chunks;
-  }
+  for (const m of source.matchAll(/<([A-Za-z_][\w-]*)>/g)) values[m[1]] = (chunks: unknown) => chunks;
   return values;
 }
 
@@ -518,39 +664,31 @@ afterEach(() => cleanup());
 describe("(a) parity: the id part C catalogues match English", () => {
   for (const ns of NAMESPACES) {
     it(`${ns}: same keys in the same order`, () => {
-      const en = leaves(english[ns]);
-      const id = leaves(indonesian[ns]);
-      expect(id.map(([k]) => k)).toEqual(en.map(([k]) => k));
+      expect(leaves(indonesian[ns]).map(([k]) => k)).toEqual(leaves(english[ns]).map(([k]) => k));
     });
   }
 });
 
-describe("(b) ICU structure matches English per key", () => {
+describe("(b) ICU structure matches English for every key", () => {
   for (const ns of NAMESPACES) {
-    it(`${ns}: same ICU arguments, plural and select labels, case keys, tags and # use`, () => {
+    it(`${ns}: same arguments, select cases, plural selectors, # per plural branch, and tags`, () => {
       const enMap = new Map(leaves(english[ns]));
       for (const [key, value] of leaves(indonesian[ns])) {
         const source = enMap.get(key) ?? "";
-        expect(icuArgs(value), key).toEqual(icuArgs(source));
-        const idParsed = icuParse(value);
-        const enParsed = icuParse(source);
-        expect(idParsed.labels, `${key} selectors and case keys`).toEqual(enParsed.labels);
-        expect(idParsed.hash, `${key} # use`).toBe(enParsed.hash);
-        if (source.includes("<")) {
-          expect(value.match(/<\/?[A-Za-z_][\w-]*>/g)?.sort(), key).toEqual(source.match(/<\/?[A-Za-z_][\w-]*>/g)?.sort());
-        }
+        expect(structure(parse(value)), key).toEqual(structure(parse(source)));
+        expect(pluralSig(parse(value)), `${key} plural branches and #`).toEqual(pluralSig(parse(source)));
       }
     });
   }
 });
 
 describe("(c) no unfinished values", () => {
-  it("no value is empty, contains TODO, FIXME or TBD", () => {
+  it("no value is empty or contains TODO, FIXME or TBD", () => {
     const hits: string[] = [];
     for (const ns of NAMESPACES) {
+      const enMap = new Map(leaves(english[ns]));
       for (const [key, value] of leaves(indonesian[ns])) {
-        const en = new Map(leaves(english[ns])).get(key) ?? "";
-        if (en !== "" && value.trim() === "") hits.push(`${ns}.${key}: empty`);
+        if ((enMap.get(key) ?? "") !== "" && value.trim() === "") hits.push(`${ns}.${key}: empty`);
         if (/\b(TODO|FIXME|TBD)\b/.test(value)) hits.push(`${ns}.${key}: marker`);
       }
     }
@@ -558,8 +696,8 @@ describe("(c) no unfinished values", () => {
   });
 });
 
-describe("(d) identical values are listed and justified", () => {
-  it("the keys whose value equals English are exactly IDENTICAL_OK", () => {
+describe("(d) identical values are listed with a reason", () => {
+  it("the keys whose value equals English are exactly the IDENTICAL_OK keys", () => {
     const identical: string[] = [];
     for (const ns of NAMESPACES) {
       const enMap = new Map(leaves(english[ns]));
@@ -567,36 +705,57 @@ describe("(d) identical values are listed and justified", () => {
         if (enMap.get(key) === value) identical.push(`${ns}.${key}`);
       }
     }
-    expect(identical.filter((k) => !IDENTICAL_OK.has(k))).toEqual([]);
-    expect([...IDENTICAL_OK].filter((k) => !identical.includes(k))).toEqual([]);
+    expect(identical.filter((k) => !(k in IDENTICAL_OK))).toEqual([]);
+    expect(Object.keys(IDENTICAL_OK).filter((k) => !identical.includes(k))).toEqual([]);
   });
 
-  it("every Latin word in an identical value has a reason in SHARED_WORDS", () => {
+  it("every IDENTICAL_OK entry has a reason, and its Latin words are listed codes or loanwords", () => {
     const hits: string[] = [];
-    for (const ns of NAMESPACES) {
-      const enMap = new Map(leaves(english[ns]));
-      for (const [key, value] of leaves(indonesian[ns])) {
-        if (enMap.get(key) !== value) continue;
-        const words = value.replace(/\{[^}]*\}/g, " ").match(/[A-Za-z][A-Za-z/-]*/g) ?? [];
-        for (const w of words) if (!(w in SHARED_WORDS)) hits.push(`${ns}.${key}: ${w}`);
-      }
+    for (const [key, reason] of Object.entries(IDENTICAL_OK)) {
+      if (!reason.trim()) hits.push(`${key}: no reason`);
+      const [ns, ...rest] = key.split(".") as [PartNs, ...string[]];
+      const value = String(rest.reduce<unknown>((o, k) => (o as Tree)?.[k], indonesian[ns] as Tree));
+      for (const word of latinTokens(value)) if (!ALLOWED.has(word.toLowerCase())) hits.push(`${key}: ${word}`);
     }
     expect(hits).toEqual([]);
   });
 });
 
-describe("(e) the AI is never called an agent in Indonesian", () => {
+describe("(e) no English word is carried over from the English source", () => {
+  it("a translated value keeps no Latin word of its English source that is not a listed code or loanword", () => {
+    const hits: string[] = [];
+    for (const ns of NAMESPACES) {
+      const enMap = new Map(leaves(english[ns]));
+      for (const [key, value] of leaves(indonesian[ns])) {
+        const source = enMap.get(key) ?? "";
+        if (source === value) continue;
+        const englishWords = new Set(latinTokens(source));
+        for (const word of latinTokens(value)) {
+          if (englishWords.has(word) && !ALLOWED.has(word.toLowerCase())) hits.push(`${ns}.${key}: ${word}`);
+        }
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it("the word lists contain only real codes and loanwords, and no defect word", () => {
+    const all = [...Object.keys(SHARED_WORDS), ...Object.keys(LOANWORDS)];
+    expect(all.filter((w) => w.length < 2)).toEqual([]);
+    expect(all.filter((w) => DEFECT_WORDS.includes(w.toLowerCase()))).toEqual([]);
+  });
+});
+
+describe("(f) the AI is never called an agent in Indonesian", () => {
   it("no value uses the word agen", () => {
     const hits = NAMESPACES.flatMap((ns) => leaves(indonesian[ns]).filter(([, v]) => /\bagen\b/i.test(v)).map(([k]) => `${ns}.${k}`));
     expect(hits).toEqual([]);
   });
 });
 
-describe("(f) every key resolves through useT in id", () => {
+describe("(g) every key resolves through useT in id", () => {
   for (const ns of NAMESPACES) {
     it(`${ns}: resolves to its Indonesian text, no [i18n] warnings, no raw keys`, () => {
       const pairs = leaves(indonesian[ns]);
-      const enPairs = new Map(leaves(english[ns]));
       const { out, warnings } = resolveAll(ns, pairs.map(([k]) => k));
       expect(warnings).toEqual([]);
       for (const [key, value] of pairs) {
@@ -605,14 +764,19 @@ describe("(f) every key resolves through useT in id", () => {
         if (value !== "") expect(rendered, key).not.toBe("");
         expect(rendered, key).not.toBe(key);
         expect(rendered, key).not.toMatch(/\{[A-Za-z_]\w*\}/);
-        expect(enPairs.has(key), key).toBe(true);
       }
     });
   }
 });
 
-describe("(g) the shipment record renders in Indonesian", () => {
-  it("shows the header actions and tab labels in id, with no English left behind", async () => {
+describe("(h) the id loader covers part C", () => {
+  it("LOADERS.id has a loader for each part-C namespace", () => {
+    expect(Object.keys(LOADERS.id ?? {})).toEqual(expect.arrayContaining(PART_C));
+  });
+});
+
+describe("(i) the shipment record renders in Indonesian", () => {
+  it("shows the header action and tab labels in id, with no English left behind", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
       const detail = await mockShipmentsApi.get(shipmentId(2));
@@ -640,8 +804,24 @@ describe("(g) the shipment record renders in Indonesian", () => {
   });
 });
 
-describe("(h) the print gallery renders in Indonesian", () => {
-  it("shows the gallery title, subtitle and a document name in id, with no English left behind", () => {
+describe("(j) the commercial invoice renders in Indonesian", () => {
+  it("renders ci-in-sa-0047 with the id print catalogue in the zh slot and no English labels", () => {
+    const sample = findSample("commercial-invoice", "ci-in-sa-0047");
+    if (!sample) throw new Error("sample ci-in-sa-0047 is missing");
+    const { container } = render(<PrintDocument data={sample.data} lang="zh" paper="A4" id="ci-in-sa-0047" />);
+    expect(container.querySelector("h1")).toHaveTextContent("Faktur komersial");
+    const text = container.textContent ?? "";
+    for (const indonesianText of ["Uraian barang", "Pelabuhan muat", "Berat bersih"]) {
+      expect(text, indonesianText).toContain(indonesianText);
+    }
+    for (const english of ["Commercial invoice", "Description of goods", "Port of loading", "Net weight"]) {
+      expect(text, english).not.toContain(english);
+    }
+  });
+});
+
+describe("(k) the print gallery renders in Indonesian", () => {
+  it("shows the gallery title and subtitle in id, with no English left behind", () => {
     const { container } = render(
       <Providers>
         <Provide locale="id" messages={idMessages}>

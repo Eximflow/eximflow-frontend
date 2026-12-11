@@ -9,15 +9,15 @@
     "completed": "Selesai"
   },
   "cutoff": {
-    "si": "Batas waktu SI",
-    "vgm": "Batas waktu VGM",
-    "dg": "Batas waktu DG",
-    "cy": "Batas waktu CY",
-    "doc": "Batas waktu dokumen",
+    "si": "Batas akhir SI",
+    "vgm": "Batas akhir VGM",
+    "dg": "Batas akhir DG",
+    "cy": "Batas akhir CY",
+    "doc": "Batas akhir dokumen",
     "done": "Selesai",
     "missed": "Terlewat",
     "notSet": "Belum diatur",
-    "afterEtd": "Batas waktu ini setelah ETD."
+    "afterEtd": "Batas akhir ini setelah ETD."
   },
   "vgm": {
     "state": {
@@ -195,12 +195,12 @@
     "sendTitle": "Kirim instruksi pengiriman",
     "cantSend": "Belum siap dikirim",
     "channel": "Saluran",
-    "email": "Surel",
+    "email": "Email",
     "whatsapp": "WhatsApp",
     "recipients": "Penerima",
-    "noEmail": "Tidak ada alamat surel",
+    "noEmail": "Tidak ada alamat email",
     "noWhatsapp": "Tidak ada nomor WhatsApp",
-    "noContactFor": "Tidak ada kontak di forwarder dengan {channel, select, email {alamat surel} other {nomor WhatsApp}}.",
+    "noContactFor": "Tidak ada kontak di forwarder dengan {channel, select, email {alamat email} other {nomor WhatsApp}}.",
     "subject": "Subjek",
     "message": "Pesan",
     "messagePlaceholder": "Catatan singkat untuk {name}; dokumen SI terlampir.",
@@ -269,28 +269,28 @@
     "dg_declaration_final": "Pemberitahuan DG sudah final. Revisi dengan alasan untuk mengubahnya."
   },
   "cutoffAir": {
-    "doc": "Batas waktu dokumen",
+    "doc": "Batas akhir dokumen",
     "cy": "Penerimaan kargo"
   },
   "cutoffs": {
-    "title": "Batas waktu",
+    "title": "Batas akhir",
     "next": "Berikutnya: {kind}",
     "allDone": "Semua selesai",
-    "edit": "Ubah batas waktu",
+    "edit": "Ubah batas akhir",
     "editOne": "Ubah {kind}",
     "zoneNote": "Waktu di {port}, dengan waktu Anda jika berbeda.",
     "clear": "Hapus",
     "saveOne": "Simpan waktu",
     "saved": "{kind} diubah",
     "cleared": "{kind} dihapus",
-    "dialogTitle": "Batas waktu",
+    "dialogTitle": "Batas akhir",
     "dialogBody": "Masukkan waktu seperti yang diberikan pengangkut, dalam waktu {port} ({zone}).",
     "saveMany": "{count, plural, one {Simpan # perubahan} other {Simpan # perubahan}}",
-    "savedMany": "{count, plural, one {# batas waktu disimpan} other {# batas waktu disimpan}}",
+    "savedMany": "{count, plural, one {# batas akhir disimpan} other {# batas akhir disimpan}}",
     "partly": "{count, plural, one {# perubahan sudah disimpan sebelumnya.} other {# perubahan sudah disimpan sebelumnya.}}",
     "noChanges": "Tidak ada perubahan",
     "changed": "Diubah",
-    "afterEtdNote": "Batas waktu setelah ETD biasanya berarti salah ketik. Periksa tanggalnya sebelum menyimpan."
+    "afterEtdNote": "Batas akhir setelah ETD biasanya berarti salah ketik. Periksa tanggalnya sebelum menyimpan."
   },
   "shortcuts": {
     "booking": "Catat atau konfirmasi pemesanan",
@@ -347,7 +347,7 @@
     "earlier": "Pemesanan sebelumnya",
     "earlierCount": "{count, plural, one {# pemesanan} other {# pemesanan}}",
     "emptyTitle": "Belum ada pemesanan",
-    "emptyBody": "Catat pemesanan pengangkut untuk memulai hitungan batas waktu.",
+    "emptyBody": "Catat pemesanan pengangkut untuk memulai hitungan batas akhir.",
     "imo": "IMO {imo}"
   },
   "bookingForm": {
@@ -399,10 +399,10 @@
     "newEtd": "ETD baru",
     "newEta": "ETA baru",
     "etaHint": "Biarkan kosong untuk memindahkannya bersama ETD.",
-    "shiftCutoffs": "Pindahkan batas waktu bersama ETD",
-    "shiftHelp": "Setiap batas waktu bergeser sebesar jumlah yang sama dengan ETD.",
+    "shiftCutoffs": "Pindahkan batas akhir bersama ETD",
+    "shiftHelp": "Setiap batas akhir bergeser sebesar jumlah yang sama dengan ETD.",
     "preview": "Yang berubah",
-    "cutoff": "Batas waktu",
+    "cutoff": "Batas akhir",
     "before": "Sebelum",
     "after": "Sesudah",
     "shift": "{days, plural, =0 {ETD sama} one {ETD bergeser # hari} other {ETD bergeser # hari}}",
@@ -413,7 +413,7 @@
     "sailed": "Kargo sudah berangkat",
     "history": "Pengalihan",
     "count": "{count, plural, one {# pengalihan} other {# pengalihan}}",
-    "cutoffsMoved": "{count, plural, one {# batas waktu dipindahkan} other {# batas waktu dipindahkan}}",
+    "cutoffsMoved": "{count, plural, one {# batas akhir dipindahkan} other {# batas akhir dipindahkan}}",
     "issue": {
       "booking_not_current": "Hanya pemesanan yang berlaku saat ini yang dapat dialihkan.",
       "booking_dead": "Pemesanan yang dibatalkan, ditolak, atau selesai tidak dapat dialihkan.",
@@ -618,7 +618,7 @@
     "typicalTare": "Tipikal: tara {kg} kg, berat kotor maksimum {max} kg.",
     "unit": "Satuan",
     "notWeight": "Masukkan berat 0 atau lebih.",
-    "reefer": "Reefer",
+    "reefer": "Reefer (berpendingin)",
     "reeferHelp": "Kargo berpendingin; pengangkut memerlukan suhu yang ditetapkan.",
     "temp": "Suhu yang ditetapkan",
     "tempRequired": "Masukkan suhu yang ditetapkan.",
@@ -874,7 +874,7 @@
     },
     "missingTechnical": "Nama teknis untuk baris {line} (N.O.S.)",
     "staleTitle": "Pemberitahuan ini berubah",
-    "staleBody": "Seseorang mengubahnya setelah Anda memuatnya. Muat ulang untuk melihat versi terbaru; suntingan Anda yang belum disimpan akan diganti.",
+    "staleBody": "Seseorang mengubahnya setelah Anda memuatnya. Muat ulang untuk melihat versi terbaru; perubahan Anda yang belum disimpan akan diganti.",
     "reload": "Muat ulang",
     "missingOther": "Ada rincian lain yang masih diperlukan",
     "reasonTooShort": "Berikan alasan minimal 5 karakter."

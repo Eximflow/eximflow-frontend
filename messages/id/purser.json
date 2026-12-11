@@ -31,13 +31,13 @@
     "showArchived": "Tampilkan yang diarsipkan",
     "archivedHint": "Percakapan yang diarsipkan disembunyikan. Aktifkan Tampilkan yang diarsipkan untuk melihatnya.",
     "messages": "{count, plural, one {# pesan} other {# pesan}}",
-    "skill": "Skill · {name}",
+    "skill": "Keahlian · {name}",
     "label": "Percakapan",
     "actions": "Tindakan percakapan",
     "actionsFor": "Tindakan untuk “{title}”",
     "archivedToast": "Percakapan diarsipkan",
     "restoredToast": "Percakapan dipulihkan",
-    "withSkill": "Skill",
+    "withSkill": "Keahlian",
     "loadMore": "Tampilkan percakapan yang lebih lama"
   },
   "composer": {
@@ -393,7 +393,7 @@
     "disconnect": "Putuskan",
     "verify": "Verifikasi",
     "rejectEndpoint": "Tolak",
-    "acknowledge": "Saya memahami bahwa klien ini akan melihat surel dan dokumen dari luar perusahaan.",
+    "acknowledge": "Saya memahami bahwa klien ini akan melihat email dan dokumen dari luar perusahaan.",
     "calls30d": "{count, plural, one {# panggilan dalam 30 hari} other {# panggilan dalam 30 hari}}",
     "rateLimit": "{count} panggilan per menit",
     "scopeName": {
@@ -451,14 +451,14 @@
     "scopeHelp": {
       "read": "Mencari catatan yang dapat dilihat anggota.",
       "draft": "Menyusun ke Persetujuan; tidak ada yang dikirim dengan sendirinya.",
-      "read_external_content": "Surel dan dokumen dari luar perusahaan."
+      "read_external_content": "Email dan dokumen dari luar perusahaan."
     },
     "usage": "Pemakaian",
     "limit": "Batas",
     "lastUsed": "Terakhir dipakai",
     "never": "Belum pernah",
     "externalTitle": "Izinkan {client} membaca konten dari luar?",
-    "externalBody": "Surel dan dokumen dari luar perusahaan dapat memuat instruksi tersembunyi. Di dalam EximFlow, Purser berhenti bertindak setelah membacanya; kami tidak dapat menegakkan itu di dalam klien AI milik orang lain.",
+    "externalBody": "Email dan dokumen dari luar perusahaan dapat memuat instruksi tersembunyi. Di dalam EximFlow, Purser berhenti bertindak setelah membacanya; kami tidak dapat menegakkan itu di dalam klien AI milik orang lain.",
     "allowExternal": "Izinkan konten dari luar",
     "revokeTitle": "Cabut {client}?",
     "revokeBody": "Klien milik {name} kehilangan akses seketika. Mereka dapat terhubung lagi nanti dan meminta akses baru.",
@@ -479,7 +479,7 @@
       "supplier": "Pemasok",
       "customs_broker": "PPJK",
       "freight_forwarder": "Forwarder",
-      "shipping_line": "Lini pelayaran",
+      "shipping_line": "Perusahaan pelayaran",
       "trucker": "Pengemudi truk"
     },
     "memberRole": {
@@ -528,7 +528,7 @@
     "verifiedBy": "Diverifikasi oleh {name} · {date}",
     "rejectedFor": "Ditolak: {reason}",
     "rejectReason": "Mengapa menolaknya?",
-    "rejectedToast": "Endpoint ditolak",
+    "rejectedToast": "Titik akhir ditolak",
     "verifiedToast": "Asisten {name} terverifikasi",
     "endpointNoun": "titik akhir",
     "assistantsIntro": "Asisten AI milik pembeli dan pemasok yang meminta penawaran, status, dan dokumen dari kami. Seseorang memverifikasi setiap asisten; jawaban tetap mengikuti aturan persetujuan Anda.",
@@ -561,9 +561,9 @@
     },
     "loadMore": "Tampilkan lainnya",
     "aiOffTitle": "AI terhubung nonaktif",
-    "aiOff": "Klien AI, sistem mitra, dan asisten dari luar dimatikan untuk ruang kerja ini. Pekerjaan tetap berjalan di EximFlow, dan lewat surel atau WhatsApp dengan pihak yang sama.",
+    "aiOff": "Klien AI, sistem mitra, dan asisten dari luar dimatikan untuk ruang kerja ini. Pekerjaan tetap berjalan di EximFlow, dan lewat email atau WhatsApp dengan pihak yang sama.",
     "integrationsLink": "Integrasi",
-    "footer": "Koneksi surel, WhatsApp, akuntansi, dan pelacakan ada di"
+    "footer": "Koneksi email, WhatsApp, akuntansi, dan pelacakan ada di"
   },
   "exceptions": {
     "title": "Rencana pemulihan",
@@ -587,7 +587,7 @@
     },
     "kind": {
       "rolled_container": "Kontainer tertunda",
-      "missed_cutoff": "Batas waktu terlewat",
+      "missed_cutoff": "Batas akhir terlewat",
       "transshipment_delay": "Tertahan di pindah kapal (transhipment)",
       "eta_slip": "Kedatangan terlambat"
     },
@@ -611,7 +611,7 @@
     "delayLabel": "Keterlambatan",
     "dismissedLine": "Ditutup: tidak ada pemulihan yang diperlukan.",
     "dueIn": "jatuh tempo dalam {hours} jam",
-    "emptyBody": "Saat kontainer tertunda, batas waktu terlewat, atau kedatangan bergeser, cara kembali akan muncul di sini.",
+    "emptyBody": "Saat kontainer tertunda, batas akhir terlewat, atau kedatangan bergeser, cara kembali akan muncul di sini.",
     "eta": "ETA",
     "etd": "ETD",
     "loadMore": "Tampilkan lainnya",
@@ -649,9 +649,9 @@
     }
   },
   "skills": {
-    "title": "Skill",
+    "title": "Keahlian",
     "subtitle": "Prosedur yang membentuk cara Purser menjawab. Sebuah versi aktif hanya setelah lolos evaluasinya.",
-    "new": "Skill baru",
+    "new": "Keahlian baru",
     "addVersion": "Versi baru",
     "runEvals": "Jalankan evaluasi",
     "activate": "Jadikan aktif",
@@ -678,20 +678,20 @@
     "activeVersion": "Aktif: v{version}",
     "addVersionHint": "Versi baru dimulai sebagai draf. Versi itu aktif hanya setelah lolos evaluasinya.",
     "addVersionTitle": "Versi baru dari {name}",
-    "aiOff": "Skill dimatikan: Purser menjawab tanpanya, dan evaluasi tidak dapat dijalankan. Anda tetap dapat membaca dan mengubah skill.",
-    "aiOffTitle": "Skill dimatikan",
+    "aiOff": "Keahlian dimatikan: Purser menjawab tanpanya, dan evaluasi tidak dapat dijalankan. Anda tetap dapat membaca dan mengubah keahlian.",
+    "aiOffTitle": "Keahlian dimatikan",
     "cases": "Kasus evaluasi",
     "compare": "Bandingkan versi",
     "compareFrom": "Dari",
     "compareTo": "Ke",
     "created": "{name} dibuat sebagai draf. Jalankan evaluasinya agar aktif.",
     "createdOn": "Dibuat {date}",
-    "createSkill": "Buat skill",
-    "empty": "Skill memfokuskan Purser pada satu tugas (arahan pemilik, pengingat sopan dalam dua bahasa) dan harus lolos evaluasinya sebelum dipakai.",
-    "emptyTitle": "Belum ada skill",
+    "createSkill": "Buat keahlian",
+    "empty": "Keahlian memfokuskan Purser pada satu tugas (arahan pemilik, pengingat sopan dalam dua bahasa) dan harus lolos evaluasinya sebelum dipakai.",
+    "emptyTitle": "Belum ada keahlian",
     "evalFailed": "v{version} gagal pada beberapa kasus evaluasi",
     "evalPassed": "v{version} lolos evaluasinya",
-    "evalsOff": "Evaluasi tidak dapat dijalankan saat skill dimatikan.",
+    "evalsOff": "Evaluasi tidak dapat dijalankan saat keahlian dimatikan.",
     "exampleCount": "{count, plural, =0 {Tidak ada contoh} one {# contoh} other {# contoh}}",
     "examplesChanged": "contoh {from} → {to}",
     "form": {
@@ -700,7 +700,7 @@
       "answer": "Jawaban yang baik",
       "cases": "{count, plural, one {# kasus} other {# kasus}}",
       "description": "Untuk apa",
-      "descriptionNeeded": "Jelaskan untuk apa skill ini.",
+      "descriptionNeeded": "Jelaskan untuk apa keahlian ini.",
       "drafts": "draf",
       "example": "Contoh {n}",
       "name": "Nama",
@@ -708,11 +708,11 @@
       "otherTool": "Alat lain menurut nama",
       "outside": "konten dari luar",
       "prompt": "Instruksi",
-      "promptHint": "Bagaimana Purser harus menjawab dengan skill ini, dalam kata-kata sederhana.",
+      "promptHint": "Bagaimana Purser harus menjawab dengan keahlian ini, dalam kata-kata sederhana.",
       "question": "Pertanyaan",
       "removeExample": "Hapus",
       "removeTool": "Hapus {tool}",
-      "suiteHint": "Kasus evaluasi yang harus dilalui skill ini sebelum aktif.",
+      "suiteHint": "Kasus evaluasi yang harus dilalui keahlian ini sebelum aktif.",
       "toolsHint": "Purser hanya boleh memakai ini. Alat penyusunan menaruh draf di Persetujuan; alat konten dari luar menghentikan langkah lanjutan."
     },
     "gateExplainer": "Setiap versi diperiksa oleh rangkaian evaluasinya sesuai isinya. Jika ada yang berubah, evaluasi dijalankan lagi sebelum bisa aktif.",
@@ -766,7 +766,7 @@
       "external_agents": {
         "name": "AI terhubung",
         "description": "Klien AI, sistem mitra, dan asisten pembeli Anda yang terhubung ke EximFlow.",
-        "manual": "bekerja di EximFlow, dan kirim surel atau WhatsApp kepada pihak yang sama"
+        "manual": "bekerja di EximFlow, dan kirim email atau WhatsApp kepada pihak yang sama"
       },
       "translation": {
         "name": "Terjemahan",
@@ -842,7 +842,7 @@
   "tools": {
     "search_shipments": "Mencari pengiriman",
     "get_shipment": "Membaca pengiriman",
-    "list_cutoffs": "Mencari batas waktu",
+    "list_cutoffs": "Mencari batas akhir",
     "get_party": "Membaca mitra",
     "query_metrics": "Memeriksa angka",
     "get_receivables": "Memeriksa piutang",
@@ -857,7 +857,7 @@
   },
   "errors": {
     "archived": "Pulihkan percakapan ini untuk melanjutkan.",
-    "skillNotActive": "Skill itu tidak memiliki versi aktif. Mulai percakapan tanpanya, atau aktifkan sebuah versi di Skill.",
+    "skillNotActive": "Keahlian itu tidak memiliki versi aktif. Mulai percakapan tanpanya, atau aktifkan sebuah versi di Keahlian.",
     "tryAgain": "Tanya lagi",
     "generic": "Itu tidak berhasil. Coba lagi."
   },
@@ -875,10 +875,10 @@
     }
   },
   "skillPicker": {
-    "label": "Jawab dengan skill",
-    "using": "Skill: {name}",
-    "none": "Tanpa skill",
-    "noSkill": "Jawab tanpa skill"
+    "label": "Jawab dengan keahlian",
+    "using": "Keahlian: {name}",
+    "none": "Tanpa keahlian",
+    "noSkill": "Jawab tanpa keahlian"
   },
   "shortcuts": {
     "new": "Percakapan Purser baru",

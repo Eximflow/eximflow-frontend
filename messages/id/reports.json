@@ -186,7 +186,7 @@
       "balance_base": "Saldo (dasar)",
       "latest_shipment": "Batas pengiriman",
       "expiry": "Kedaluwarsa",
-      "presentation_days": "Hari penyerahan",
+      "presentation_days": "Periode penyerahan dokumen",
       "status": "Status"
     },
     "sales": {
@@ -461,7 +461,7 @@
     "rosctl": "RoSCTL"
   },
   "licenceTypes": {
-    "advance_authorisation": "Otorisasi Advance (Advance Authorisation)",
+    "advance_authorisation": "Advance Authorisation",
     "epcg": "EPCG"
   },
   "buckets": {
@@ -550,7 +550,7 @@
     "print": "Cetak",
     "rateItem": "1 {currency} = {rate} {base}",
     "rateSource": "Kurs",
-    "resetColumns": "Kembali ke bawaan",
+    "resetColumns": "Kembali ke default",
     "rowsOf": "{count} dari {total} baris",
     "search": "Cari di laporan ini",
     "searchPlaceholder": "Cari",
@@ -593,7 +593,7 @@
     "deleted": "Tampilan dihapus",
     "unsaved": "Perubahan belum disimpan",
     "cancel": "Batal",
-    "default": "Tampilan bawaan",
+    "default": "Default tim",
     "deleteHelp": "Semua orang yang dibagi akan kehilangannya. Laporan dan datanya tidak berubah.",
     "gotIt": "Mengerti",
     "inUseTitle": "Tampilan ini masih digunakan",
@@ -652,12 +652,12 @@
     "timezone": "Zona waktu",
     "format": "Kirim sebagai",
     "recipients": "Kirim kepada",
-    "addRecipient": "Tambah orang atau surel",
+    "addRecipient": "Tambah orang atau email",
     "subject": "Subjek",
     "message": "Pesan",
     "skipIfEmpty": "Jangan kirim jika laporan kosong",
     "external": "Di luar perusahaan",
-    "needsApproval": "Surel ke luar perusahaan memerlukan persetujuan sebelum pengiriman pertama.",
+    "needsApproval": "Email ke luar perusahaan memerlukan persetujuan sebelum pengiriman pertama.",
     "create": "Jadwalkan laporan",
     "createForApproval": "Jadwalkan dan minta persetujuan",
     "saveChanges": "Simpan perubahan",
@@ -704,7 +704,7 @@
       "formatNotAllowed": "Laporan ini tidak dapat dikirim dalam format tersebut",
       "recipientsRequired": "Tambahkan minimal satu penerima",
       "tooManyRecipients": "Paling banyak 20 penerima",
-      "emailInvalid": "Masukkan alamat surel",
+      "emailInvalid": "Masukkan alamat email",
       "emailDuplicate": "Alamat ini sudah ada dalam daftar",
       "subjectTooLong": "Persingkat subjek",
       "messageTooLong": "Persingkat pesan"
@@ -751,12 +751,12 @@
     "editAndAsk": "Ubah dan minta lagi",
     "help": "Laporan dikirim sebagai berkas dengan filter dari tampilan yang Anda pilih.",
     "insideOnly": "Hanya orang di ruang kerja Anda yang menerimanya.",
-    "listMeta": "Laporan dan dasbor yang dikirim lewat surel sesuai jadwal",
+    "listMeta": "Laporan dan dasbor yang dikirim lewat email sesuai jadwal",
     "namePlaceholder": "mis. Buku pesanan Senin",
     "noNextRun": "Pilih kapan dikirim untuk melihat pengiriman berikutnya.",
     "none": "Belum ada yang dijadwalkan",
     "noneMatch": "Tidak ada jadwal yang cocok",
-    "noneBody": "Kirim laporan atau dasbor lewat surel setiap hari, minggu, atau bulan. Alamat di luar perusahaan memerlukan persetujuan terlebih dahulu.",
+    "noneBody": "Kirim laporan atau dasbor lewat email setiap hari, minggu, atau bulan. Alamat di luar perusahaan memerlukan persetujuan terlebih dahulu.",
     "outsideCount": "{count, plural, one {# di luar} other {# di luar}}",
     "paused": "Jadwal dijeda",
     "pendingBanner": "Menunggu peninjau. Tidak ada yang dikirim sampai disetujui.",
@@ -766,7 +766,7 @@
       "archived": "Diarsipkan",
       "label": "Tampilkan"
     },
-    "recipientsHint": "Orang di ruang kerja Anda, atau alamat surel apa pun. Tekan Enter setelah setiap alamat.",
+    "recipientsHint": "Orang di ruang kerja Anda, atau alamat email apa pun. Tekan Enter setelah setiap alamat.",
     "rejectTitle": "Tolak “{name}”?",
     "rejected": "Jadwal ditolak",
     "rejectedBanner": "Ditolak: {reason}",
@@ -797,8 +797,8 @@
     "removeWidget": "Hapus widget",
     "moveUp": "Pindah ke atas",
     "moveDown": "Pindah ke bawah",
-    "makeDefault": "Jadikan bawaan tim",
-    "default": "Bawaan tim",
+    "makeDefault": "Jadikan default tim",
+    "default": "Default tim",
     "scope": {
       "user": "Hanya saya",
       "team": "Semua orang di ruang kerja"
@@ -819,7 +819,7 @@
     "vsPrevious": "{change} dibandingkan periode sebelumnya",
     "archive": "Arsipkan dasbor",
     "archived": "Dasbor diarsipkan",
-    "inUse": "Laporan terjadwal masih mengirim dasbor ini lewat surel. Ubah itu terlebih dahulu.",
+    "inUse": "Laporan terjadwal masih mengirim dasbor ini lewat email. Ubah itu terlebih dahulu.",
     "empty": {
       "title": "Belum ada widget",
       "body": "Tambahkan angka, bagan, dan tabel dari laporan mana pun."
@@ -835,7 +835,7 @@
       "groupByInvalid": "Laporan ini tidak dapat dikelompokkan dengan cara itu",
       "groupByRequired": "Pilih apa yang akan dibagankan",
       "teamNotAllowed": "Hanya admin ruang kerja yang dapat membuat dasbor untuk semua orang.",
-      "defaultNotAllowed": "Hanya admin ruang kerja yang dapat menetapkan dasbor bawaan tim."
+      "defaultNotAllowed": "Hanya admin ruang kerja yang dapat menetapkan dasbor default tim."
     },
     "add": "Tambah widget",
     "addHelp": "Pilih laporan, apa yang ditampilkan, dan ukurannya.",
@@ -848,10 +848,10 @@
     "copyOf": "Salinan dari {name}",
     "count": "Jumlah baris",
     "create": "Buat dasbor",
-    "defaultSet": "Sekarang menjadi dasbor bawaan tim",
+    "defaultSet": "Sekarang menjadi dasbor default tim",
     "duplicate": "Duplikat",
     "editHelp": "{count, plural, one {# widget} other {# widget}} · perubahan tersimpan otomatis. Tombol Alt + panah untuk memindahkan widget.",
-    "inUseTitle": "Masih dikirim lewat surel sesuai jadwal",
+    "inUseTitle": "Masih dikirim lewat email sesuai jadwal",
     "kind": "Tampilkan sebagai",
     "moveDownNamed": "Pindahkan {name} ke bawah",
     "moveUpNamed": "Pindahkan {name} ke atas",

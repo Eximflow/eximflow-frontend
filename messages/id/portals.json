@@ -17,7 +17,7 @@
     },
     "fields": {
       "recipient": "Untuk siapa",
-      "email": "Surel mereka (opsional)",
+      "email": "Email mereka (opsional)",
       "showCommercial": "Tampilkan harga dan nilai",
       "allowDownload": "Izinkan unduhan",
       "note": "Pesan di halaman",
@@ -67,7 +67,7 @@
     "issues": {
       "shipment_required": "Pilih pengiriman yang akan dibagikan.",
       "recipient_required": "Tuliskan untuk siapa tautan ini.",
-      "email_invalid": "Periksa alamat surel.",
+      "email_invalid": "Periksa alamat email.",
       "expiry_required": "Pilih kapan tautan ini berakhir.",
       "expiry_too_soon": "Tautan harus tetap terbuka selama minimal satu jam.",
       "expiry_too_far": "Tautan berakhir dalam waktu 90 hari.",
@@ -203,7 +203,7 @@
     },
     "issues": {
       "account": {
-        "email_invalid": "Periksa alamat surel.",
+        "email_invalid": "Periksa alamat email.",
         "name_required": "Masukkan nama orang tersebut.",
         "party_required": "Pilih perusahaannya.",
         "party_role_mismatch": "Perusahaan itu belum diatur untuk jenis akses ini (periksa perannya pada mitra).",
@@ -419,7 +419,7 @@
     "tabPeople": "Orang",
     "tabUploads": "Unggahan untuk ditinjau",
     "inviteTitle": "Undang pihak luar",
-    "inviteHelp": "Mereka menerima surel untuk menyiapkan masuk ke portal. Mengirim undangan ini adalah persetujuan Anda.",
+    "inviteHelp": "Mereka menerima email untuk menyiapkan masuk ke portal. Mengirim undangan ini adalah persetujuan Anda.",
     "sendInvite": "Kirim undangan",
     "invited": "Undangan dikirim ke {email}",
     "resent": "Undangan dikirim ulang ke {email}",
@@ -434,18 +434,18 @@
     },
     "role": {
       "customs_broker": "PPJK",
-      "freight_forwarder": "freight forwarder",
+      "freight_forwarder": "forwarder angkutan",
       "customer": "pembeli",
       "supplier": "pemasok"
     },
-    "email": "Surel",
+    "email": "Email",
     "name": "Nama",
     "company": "Perusahaan",
     "companyHelp": "Mitra dengan peran {role}.",
     "access": "Yang dapat mereka lihat",
     "shipments": "Pengiriman",
     "language": "Bahasa portal",
-    "languageHelp": "Portal dan surelnya menggunakan bahasa ini.",
+    "languageHelp": "Portal dan emailnya menggunakan bahasa ini.",
     "lang": {
       "en": "Inggris",
       "de": "Jerman",

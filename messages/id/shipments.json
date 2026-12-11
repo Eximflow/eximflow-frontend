@@ -101,14 +101,14 @@
     "IMPORT_CLEARED": "Selesai bea cukai impor",
     "DELIVERED": "Diserahkan",
     "DOCS_TO_BANK": "Dokumen dikirim ke bank",
-    "PAYMENT_RECEIVED": "Penerimaan pembayaran diterima"
+    "PAYMENT_RECEIVED": "Pembayaran diterima"
   },
   "cutoff": {
-    "si": "Batas waktu SI",
-    "vgm": "Batas waktu VGM",
-    "dg": "Batas waktu DG",
-    "cy": "Batas waktu gate-in",
-    "doc": "Batas waktu dokumen"
+    "si": "Batas akhir SI",
+    "vgm": "Batas akhir VGM",
+    "dg": "Batas akhir DG",
+    "cy": "Batas akhir gate-in",
+    "doc": "Batas akhir dokumen"
   },
   "docStatus": {
     "missing": "Belum ada",
@@ -143,7 +143,7 @@
   },
   "deadline": {
     "kind": {
-      "cutoff": "Batas waktu",
+      "cutoff": "Batas akhir",
       "sailing": "Keberangkatan",
       "arrival": "Kedatangan",
       "document_due": "Dokumen jatuh tempo",
@@ -168,11 +168,11 @@
   },
   "payment": {
     "advance": "Uang muka",
-    "lc_sight": "L/C pada saat dilihat",
-    "lc_usance": "L/C berjangka",
+    "lc_sight": "L/C atas unjuk (sight)",
+    "lc_usance": "L/C berjangka (usance)",
     "cad": "Tunai terhadap dokumen",
-    "dp": "Dokumen terhadap pembayaran (D/P)",
-    "da": "Dokumen terhadap akseptasi (D/A)",
+    "dp": "Dokumen atas pembayaran (D/P)",
+    "da": "Dokumen atas akseptasi (D/A)",
     "open_account": "Rekening terbuka",
     "mixed": "Campuran"
   },
@@ -211,8 +211,8 @@
       "eta": "ETA",
       "value": "Nilai",
       "owner": "Penanggung jawab",
-      "rolled": "Tertunda",
-      "rolledTimes": "Tertunda {count}×",
+      "rolled": "Dialihkan",
+      "rolledTimes": "Dialihkan {count}×",
       "booking": "Pemesanan",
       "notBooked": "Belum dipesan",
       "unassigned": "Belum ditugaskan"
@@ -292,7 +292,7 @@
     },
     "placeholder": {
       "title": "{tab} sedang disiapkan",
-      "body": "Bagian ini dari pengiriman sedang dibangun. Semua bagian lain pada {ref} berfungsi."
+      "body": "Bagian pengiriman ini sedang dibangun. Semua bagian lain pada {ref} berfungsi."
     }
   },
   "header": {
@@ -548,7 +548,7 @@
     },
     "permit": "Izin angkut",
     "permitLabel": {
-      "IN": "E-way bill"
+      "IN": "Surat e-way"
     },
     "permitNo": "Nomor {permit}",
     "permitValid": "Berlaku sampai",
@@ -580,7 +580,7 @@
     "label": "Label",
     "labelPlaceholder": "Untuk tim logistik pembeli",
     "amounts": "Tampilkan jumlah",
-    "amountsHint": "Nilai faktur dan nilai kargo. Nonaktif secara bawaan.",
+    "amountsHint": "Nilai faktur dan nilai kargo. Nonaktif secara default.",
     "create": "Buat dan salin tautan",
     "created": "Tautan dibuat dan disalin",
     "createdNote": "Tidak ada yang dikirim. Tempelkan di tempat Anda ingin membagikannya.",
@@ -635,10 +635,10 @@
       "recoveryAction": "Tinjau pilihan"
     },
     "cutoffs": {
-      "title": "Batas waktu",
+      "title": "Batas akhir",
       "where": "Di {port}, dalam waktu pelabuhan",
       "manage": "Kelola di Pemesanan",
-      "none": "Belum ada batas waktu. Batas waktu mengikuti pemesanan.",
+      "none": "Belum ada batas akhir. Batas akhir mengikuti pemesanan.",
       "done": "Selesai",
       "passed": "Terlewati"
     },
@@ -789,7 +789,7 @@
     },
     "source": {
       "manual": "Manual",
-      "email": "Dari surel",
+      "email": "Dari email",
       "carrier_api": "Pengangkut",
       "ai": "AI",
       "system": "Sistem"
@@ -803,7 +803,7 @@
     },
     "kind": {
       "rolled_container": "Kontainer tertunda",
-      "missed_cutoff": "Batas waktu terlewat",
+      "missed_cutoff": "Batas akhir terlewat",
       "transshipment_delay": "Keterlambatan pindah kapal",
       "eta_slip": "ETA bergeser"
     },
@@ -898,7 +898,7 @@
     "forwarderNeeded": "Pilih forwarder.",
     "carrier": "Pengangkut",
     "carrierUnknown": "Pengangkut belum dicantumkan",
-    "transit": "Transit",
+    "transit": "Waktu transit",
     "daysUnit": "hari",
     "validUntil": "Berlaku sampai",
     "freeOrigin": "Hari bebas di asal",
@@ -926,7 +926,7 @@
     "quoteSaved": "Penawaran disimpan",
     "landed": "Biaya landed",
     "adjusted": "Disesuaikan",
-    "mixed": "Beberapa mata uang: tidak ada satu biaya landed",
+    "mixed": "Beberapa mata uang: tidak ada satu total biaya tiba",
     "actions": "Tindakan",
     "days": "{count, plural, one {# hari} other {# hari}}",
     "daysLeft": "{count, plural, =0 {Berakhir hari ini} one {# hari tersisa} other {# hari tersisa}}",
@@ -1110,13 +1110,13 @@
   },
   "messages": {
     "title": "Pesan",
-    "description": "Surel dan WhatsApp tentang pengiriman ini, yang terbaru lebih dulu.",
+    "description": "Email dan WhatsApp tentang pengiriman ini, yang terbaru lebih dulu.",
     "compose": "Tulis pesan",
     "empty": "Belum ada pesan",
     "emptyBody": "Pesan dari dan kepada pembeli, forwarder, dan pengangkut tentang pengiriman ini tampil di sini.",
     "sent": "Terkirim",
     "received": "Diterima",
-    "email": "Surel",
+    "email": "Email",
     "whatsapp": "WhatsApp",
     "you": "Anda",
     "unknownSender": "Pengirim tidak diketahui",
@@ -1225,13 +1225,13 @@
       "atSea": "Di laut",
       "watch": "Dipantau",
       "blocked": "Terhambat",
-      "cutoff": "Batas waktu",
+      "cutoff": "Batas akhir",
       "empty": "Tidak ada pengiriman pada rentang ini."
     },
     "calendar": {
       "zone": "Waktu dalam {zone}",
       "kind": {
-        "cutoff": "Batas waktu",
+        "cutoff": "Batas akhir",
         "sailing": "Berlayar",
         "arrival": "Tiba",
         "task_due": "Tugas jatuh tempo"

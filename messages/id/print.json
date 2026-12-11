@@ -13,7 +13,7 @@
       "emptyTitle": "Tidak ada tata letak yang cocok dengan “{query}”",
       "emptyBody": "Coba nama dokumen seperti “faktur”, ID layar seperti PRN-04, atau nama negara.",
       "clear": "Hapus pencarian",
-      "pages": "Halaman mengulang kepala dan membawa jumlah ke halaman berikutnya",
+      "pages": "Halaman mengulang kop dan membawa jumlah ke halaman berikutnya",
       "back": "Dokumen",
       "groupLabel": "Grup dokumen"
     },
@@ -93,7 +93,7 @@
       "shipper": "Pengirim",
       "preparedFor": "Disiapkan untuk",
       "deliverTo": "Serahkan ke",
-      "deliveryDate": "Tanggal pengiriman",
+      "deliveryDate": "Tanggal penyerahan",
       "vendor": "Penjual (eksportir)",
       "purchaser": "Pembeli",
       "terms": "Ketentuan",
@@ -176,7 +176,7 @@
     "total": {
       "subtotal": "Subtotal",
       "total": "Jumlah keseluruhan{incoterm}",
-      "balance": "Saldo pengiriman",
+      "balance": "Sisa dibayar saat pengapalan",
       "quantity": "Kuantitas keseluruhan"
     },
     "bank": {
@@ -195,7 +195,7 @@
     },
     "note": {
       "quotation": "Penawaran ini berlaku sampai {date}. Harga tunduk pada ketentuan di atas.",
-      "proforma": "Faktur proforma untuk uang muka pembayaran dan keperluan impor; berlaku sampai {date}. Bukan permintaan pembayaran bea.",
+      "proforma": "Faktur proforma untuk pembayaran uang muka dan keperluan impor; berlaku sampai {date}. Bukan permintaan pembayaran bea.",
       "purchaseOrder": "Mohon cantumkan {number} pada faktur, surat jalan, dan setiap kemasan Anda."
     },
     "letter": {
@@ -250,11 +250,11 @@
       "bodyInsurer": "Kami menyatakan pengiriman berikut berdasarkan polis terbuka {policy} untuk perlindungan sejak tanggal pemuatan. Faktur {invoice} terlampir.",
       "goods": "Barang",
       "invoiceValue": "Nilai faktur",
-      "closing": "Mohon atur pemeriksaan bea cukai dan beri tahu kami jika ada ketidaksesuaian saat tiba. Terima kasih atas kerja sama Anda."
+      "closing": "Mohon atur pengurusan kepabeanan dan pemeriksaan, dan beri tahu kami jika ada ketidaksesuaian saat tiba. Terima kasih atas kerja sama Anda."
     },
     "tenor": {
-      "sight": "Pada saat dilihat",
-      "days-after-sight": "{days} hari setelah dilihat",
+      "sight": "Atas unjuk",
+      "days-after-sight": "{days} hari setelah unjuk",
       "days-after-bl": "{days} hari setelah tanggal konosemen",
       "days-after-invoice": "{days} hari setelah tanggal faktur"
     },
@@ -263,8 +263,8 @@
       "second": "Wesel kedua (yang pertama belum dibayar)",
       "firstOf": "Wesel Pertama",
       "secondOf": "Wesel Kedua",
-      "exchangeFor": "Pertukaran untuk",
-      "body": "{tenor} dari {copy} ini, bayarkan kepada yang berhak atas perintah {payee} sejumlah {amount}, sebagai",
+      "exchangeFor": "Wesel senilai",
+      "body": "{tenor} atas {copy} ini, bayarlah atas perintah {payee} uang sejumlah {amount}, untuk",
       "value": "Nilai telah diterima.",
       "drawnUnder": "Ditarik berdasarkan surat kredit berdokumen (L/C) {lc} tanggal {date} yang diterbitkan oleh {bank}.",
       "invoice": "Terhadap faktur {invoice}.",
@@ -275,8 +275,8 @@
     },
     "collection": {
       "lc": "Negosiasi berdasarkan surat kredit berdokumen (L/C)",
-      "dp": "Dokumen terhadap pembayaran (D/P)",
-      "da": "Dokumen terhadap akseptasi (D/A)"
+      "dp": "Dokumen atas pembayaran (D/P)",
+      "da": "Dokumen atas akseptasi (D/A)"
     },
     "cover": {
       "subject": "{route}: faktur {invoice} sebesar {amount}",
@@ -323,7 +323,7 @@
       "docs-sent": "Satu set dokumen pengiriman yang tidak dapat dinegosiasikan telah dikirim kepada {applicant} melalui kurir dalam {days} hari setelah pengiriman.",
       "origin": "Barang berasal dari {country}.",
       "packing": "Barang dikemas dalam kemasan baru yang layak ekspor dan sesuai untuk pengangkutan laut.",
-      "advice-insurer": "Pemberitahuan pengiriman telah dikirim kepada asuransi pemohon dalam {days} hari setelah pengiriman.",
+      "advice-insurer": "Pemberitahuan pengiriman telah dikirim kepada penanggung asuransi pemohon dalam {days} hari setelah pengiriman.",
       "vessel-age": "Kapal pengangkut berusia tidak lebih dari {years} tahun.",
       "labels": "Setiap kemasan diberi label dengan nomor pesanan, berat bersih, dan berat kotor."
     },
@@ -333,7 +333,7 @@
       "from": "Sekarang tertulis",
       "to": "Mohon ubah menjadi",
       "enclosures": "Lampiran",
-      "closing": "Kami mohon tindakan segera Anda dan terima kasih atas dukungannya.",
+      "closing": "Kami mohon tindakan segera Anda dan terima kasih atas dukungan Anda.",
       "realisation-extension": {
         "title": "Permohonan perpanjangan jangka waktu realisasi",
         "ref": "Pemberitahuan ekspor barang dan faktur",
@@ -381,18 +381,18 @@
     "cha": {
       "licence": "Lisensi PPJK",
       "station": "Kantor pabean",
-      "subject": "Kuasa bertindak atas nama kami dalam pengurusan bea cukai pengiriman {shipment}",
+      "subject": "Kuasa bertindak atas nama kami dalam pengurusan kepabeanan pengiriman {shipment}",
       "body": "Kami, {company}, memberi kuasa kepada {broker} untuk bertindak atas nama kami di hadapan otoritas pabean di {station} untuk pengiriman yang disebut di atas, serta melakukan hal berikut:",
       "scope": "Tindakan yang dikuasakan",
       "validity": "Kuasa ini berlaku sampai {date} kecuali dicabut lebih awal secara tertulis.",
-      "responsibility": "Kami memastikan bahwa dokumen dan informasi yang kami berikan kepada Anda benar dan lengkap, dan kami tetap bertanggung jawab atasnya.",
+      "responsibility": "Kami menegaskan bahwa dokumen dan informasi yang kami berikan kepada Anda benar dan lengkap, dan kami tetap bertanggung jawab atasnya.",
       "accepted": "Diterima oleh {broker}",
       "brokerSign": "Tanda tangan dan cap PPJK"
     },
     "scope": {
       "file": "Mengajukan pemberitahuan ekspor barang dan dokumen pendukung atas nama kami.",
       "examine": "Menghadiri pemeriksaan barang dan menandatangani laporan pemeriksaan.",
-      "duty": "Membayar bea, cukai, dan biaya, yang akan kami ganti berdasarkan kwitansi.",
+      "duty": "Membayar bea, pungutan (cess), dan biaya, yang akan kami ganti berdasarkan bukti pembayaran.",
       "drawback": "Mengajukan klaim pengembalian bea (drawback) dan insentif ekspor.",
       "liaise": "Berkoordinasi dengan pengangkut, terminal, dan otoritas pelabuhan.",
       "collect": "Mengambil salinan pemberitahuan ekspor barang dan surat perintah muat (let-export order)."
@@ -404,7 +404,7 @@
       "class": "Kelas",
       "pg": "PG",
       "flashPoint": "Titik nyala",
-      "weights": "Net / bruto kg",
+      "weights": "Netto / bruto kg",
       "marinePollutant": "Polutan laut",
       "limitedQuantity": "Jumlah terbatas",
       "emergency": "Kontak darurat 24 jam",
@@ -464,12 +464,12 @@
       "subtitle": "{count, plural, one {# kemasan} other {# kemasan}} dalam pengiriman",
       "package": "Kemasan",
       "product": "Produk",
-      "net": "Net",
+      "net": "Netto",
       "gross": "Bruto",
       "dims": "Dimensi",
       "handling": {
         "fragile": "Mudah pecah",
-        "this-way-up": "Arah ini ke atas",
+        "this-way-up": "Sisi ini di atas",
         "keep-dry": "Jaga tetap kering",
         "no-hooks": "Dilarang menggunakan kait"
       }
@@ -480,13 +480,13 @@
       "true-correct": "Kami menyatakan bahwa faktur ini menunjukkan harga aktual barang yang diuraikan, dan seluruh rinciannya benar."
     },
     "in": {
-      "lut": "Pasokan untuk ekspor berdasarkan Surat Pernyataan Jaminan (LUT) (ARN {arn}, tanggal {lutDate}) tanpa pembayaran pajak terintegrasi (IGST).",
-      "igst": "Pasokan untuk ekspor dengan pembayaran pajak terintegrasi (IGST); pengembalian IGST akan diajukan.",
+      "lut": "Penyerahan untuk ekspor berdasarkan Letter of Undertaking (LUT) (ARN {arn}, tanggal {lutDate}) tanpa pembayaran pajak terintegrasi (IGST).",
+      "igst": "Penyerahan untuk ekspor dengan pembayaran pajak terintegrasi (IGST); pengembalian IGST akan diajukan.",
       "rodtep": "Kami bermaksud mengajukan insentif berdasarkan skema Remission of Duties and Taxes on Exported Products (RoDTEP)."
     },
     "eu": {
-      "vat-export": "Pasokan ekspor dibebaskan dari PPN berdasarkan Pasal 146 Direktif 2006/112/EC.",
-      "origin-rex": "Eksportir produk yang tercakup dalam dokumen ini (eksportir terdaftar no. {rex}) menyatakan bahwa, kecuali dinyatakan lain secara jelas, produk ini berasal dari {origin} dengan perlakuan preferensial."
+      "vat-export": "Penyerahan ekspor dibebaskan dari PPN berdasarkan Pasal 146 Direktif 2006/112/EC.",
+      "origin-rex": "Eksportir produk yang tercakup dalam dokumen ini (eksportir terdaftar no. {rex}) menyatakan bahwa, kecuali dinyatakan lain secara jelas, produk ini memiliki asal preferensial {origin}."
     },
     "us": {
       "ear": "Barang ini dikendalikan oleh Pemerintah Amerika Serikat dan hanya diizinkan untuk diekspor ke negara tujuan akhir untuk digunakan oleh penerima akhir. Barang tidak boleh dijual kembali, dipindahtangankan, atau dialihkan dengan cara lain ke negara atau pihak lain tanpa otorisasi, sebagaimana disyaratkan oleh hukum AS."
@@ -501,7 +501,7 @@
       "export-exempt": "Operasi ekspor dibebaskan dari IPI, PIS, dan COFINS, dan berada di luar cakupan ICMS."
     },
     "ke": {
-      "zero-rated": "Pasokan ekspor tarif nol berdasarkan Undang-Undang PPN. KRA PIN {pin}."
+      "zero-rated": "Penyerahan ekspor tarif nol berdasarkan Undang-Undang PPN. KRA PIN {pin}."
     }
   }
 }
