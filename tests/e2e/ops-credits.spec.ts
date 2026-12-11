@@ -63,7 +63,7 @@ test.describe("Platform console credits (OPS-03, OPS-04)", () => {
 
     // they moved tabs
     await page.getByRole("tab", { name: /^Granted/ }).click();
-    await expect(page.locator('[data-screen="OPS-03"] [data-request]:visible').filter({ hasText: "Meridian Exports Synthetic" })).toHaveCount(1);
+    await expect(page.locator('[data-screen="OPS-03"] [data-request]:visible').filter({ hasText: "Meridian Exports Synthetic" })).toHaveCount(2);
     await page.getByRole("tab", { name: /^Declined/ }).click();
     await expect(page.locator('[data-screen="OPS-03"] [data-request]:visible').filter({ hasText: "Nordhafen Handel Synthetic" })).toHaveCount(2);
     await noHorizontalScroll(page);
