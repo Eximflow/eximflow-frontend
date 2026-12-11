@@ -1,7 +1,7 @@
 "use client";
 
 // INS-01 Declaration detail: the calculation step by step and the next step for its state (declare to the
-// insurer, record the certificate, cancel). Declaring is the person's own send: their click is the approval.
+// insurer, record the certificate, cancel). Declaring records it as declared; EximFlow sends nothing to the insurer.
 import { useState } from "react";
 import { Button, ButtonLink, Callout, ConfirmDialog, Dialog, DialogBody, Drawer, KeyValueList, Pill, RefChip, Skeleton, TextInput, useToast } from "@/components/ui";
 import { IconPrint } from "@/components/ui/icons";
@@ -15,7 +15,7 @@ import { ReasonDialog } from "../kit";
 import { insuranceErrorCode, useInsuranceError } from "./errors";
 import { Calculation } from "./declaration-form";
 
-const TRANSITION_CODES = new Set(["not_allowed", "certificate_required", "reason_required", "already_departed"]);
+const TRANSITION_CODES = new Set(["reason_required", "already_departed"]);
 
 export function declarationTone(s: DeclarationStatus) {
   return s === "certified" ? "ok" : s === "declared" ? "info" : "neutral";
@@ -152,6 +152,7 @@ export function DeclarationDrawer({ id, onClose, onEdit, policies, canWrite }: {
               <div className="flex flex-wrap items-center gap-2">
                 <StatusText tone={declarationTone(d.status)}>{t(`insurance.declarationStatus.${d.status}`)}</StatusText>
                 {d.late && <Pill tone="warn">{t("insurance.late")}</Pill>}
+                {d.over_limit_kind && <Pill tone="warn">{t(`insurance.overLimit.${d.over_limit_kind}`)}</Pill>}
                 {d.certificate_no && <Pill tone="ok">{t("insurance.declaration.certNo", { no: d.certificate_no })}</Pill>}
               </div>
               {d.status === "draft" && <Callout tone="info">{t("insurance.declaration.draftHelp", { insurer: policy?.insurer_name ?? d.policy_no })}</Callout>}

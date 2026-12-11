@@ -5,18 +5,18 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { usePaletteAction } from "@/components/shell/palette-actions";
-import { ArchiveDialog, DataTable, DateText, ErrorPanel, NoAccess, StatusText, type TableColumn } from "@/components/patterns";
-import { Button, DropdownMenu, EmptyState, IconButton, MoneyText, PartyChip, Pill, RefChip, Segmented, Select, Skeleton, Switch, Tag, TextInput, useToast } from "@/components/ui";
+import { ArchiveDialog, DataTable, DateText, ErrorPanel, StatusText, type TableColumn } from "@/components/patterns";
+import { Button, Callout, DropdownMenu, HiddenForRole, EmptyState, IconButton, MoneyText, PartyChip, Pill, RefChip, Segmented, Select, Skeleton, Switch, Tag, TextInput, useToast } from "@/components/ui";
 import { IconArchive, IconEdit, IconMore, IconPlus, IconRefresh, IconSearch } from "@/components/ui/icons";
 import { useT } from "@/lib/i18n";
-import { usePermission } from "@/lib/permissions";
+import { usePermission, usePermissions } from "@/lib/permissions";
 import { formatDate, formatMoney, formatMoneyCompact } from "@/lib/format";
 import { useArchivePolicy, useDeclarations, useRestorePolicy, usePolicies, type DeclarationStatus, type InsuranceDeclaration, type InsurancePolicy } from "@/lib/api/risk";
 import { limitTone, remainingCapacity, usagePct } from "@/lib/api/risk/logic";
 import { useSetUrlParams, useUrlParam } from "../kit";
 import { DeclarationDrawer, declarationTone } from "./declaration-drawer";
 import { DeclarationForm } from "./declaration-form";
-import { insuranceErrorCode, useInsuranceError } from "./errors";
+import { useInsuranceError } from "./errors";
 import { PolicyDrawer } from "./policy-drawer";
 
 const STATUS_TONE = { upcoming: "info", active: "ok", expiring: "warn", expired: "neutral" } as const;
@@ -33,7 +33,7 @@ function Fact({ label, children, wide }: { label: string; children: React.ReactN
   );
 }
 
-function PolicyCard({ p, canManage, onEdit, onArchive, onRestore, onDeclare }: { p: InsurancePolicy; canManage: boolean; onEdit: () => void; onArchive: () => void; onRestore: () => void; onDeclare?: () => void }) {
+function PolicyCard({ p, canManage, canRestore, onEdit, onArchive, onRestore, onDeclare }: { p: InsurancePolicy; canManage: boolean; canRestore: boolean; onEdit: () => void; onArchive: () => void; onRestore: () => void; onDeclare?: () => void }) {
   const t = useT("risk");
   const m = p.marine;
   const c = p.credit;
@@ -57,7 +57,7 @@ function PolicyCard({ p, canManage, onEdit, onArchive, onRestore, onDeclare }: {
             {p.broker_name ? ` · ${t("insurance.via", { broker: p.broker_name })}` : ""}
           </p>
         </div>
-        {canManage && p.archived_at && (
+        {canRestore && p.archived_at && (
           <Button size="sm" variant="ghost" icon={<IconRefresh size={13} />} onClick={onRestore} aria-label={`${t("insurance.restorePolicy")} ${p.policy_no}`}>
             {t("insurance.restorePolicy")}
           </Button>
@@ -158,10 +158,12 @@ export function InsuranceScreen() {
   const toast = useToast();
   const ie = useInsuranceError();
   // Finance owns insurance: reading needs finance:read, adding and changing needs finance:write.
+  const { ready } = usePermissions();
   const canRead = usePermission("finance:read");
   const canManage = usePermission("finance:write");
   const canWrite = canManage;
   const canArchived = usePermission("records:archived");
+  const [stale, setStale] = useState(false);
   const [tab, setTab] = useUrlParam("tab");
   const [declOpen, setDeclOpen] = useUrlParam("declaration");
   const setParams = useSetUrlParams();
@@ -183,6 +185,7 @@ export function InsuranceScreen() {
       await restore.mutateAsync({ id: p.id });
       toast(t("insurance.restoredToast", { no: p.policy_no }), { tone: "ok" });
     } catch (err) {
+      if (ie.stale(err)) setStale(true);
       toast(ie.text(err), { tone: "block" });
     }
   };
@@ -214,6 +217,7 @@ export function InsuranceScreen() {
           <span className="flex items-center gap-1.5">
             <StatusText tone={declarationTone(r.status)}>{t(`insurance.declarationStatus.${r.status}`)}</StatusText>
             {r.late && <Pill tone="warn">{t("insurance.lateShort")}</Pill>}
+            {r.over_limit_kind && <Pill tone="warn">{t(`insurance.overLimit.${r.over_limit_kind}`)}</Pill>}
           </span>
         ),
         card: "badge",
@@ -234,15 +238,13 @@ export function InsuranceScreen() {
     </Button>
   ) : null;
 
-  if (!canRead) {
+  if (!ready || !canRead) {
+    // Wait for /me before deciding, so a permitted person never sees the hidden state flash.
     return (
       <div data-screen="INS-01" className="flex min-w-0 flex-col">
         <PageHeader title={t("insurance.title")} meta={t("insurance.subtitle")} />
         <PageBody>
-          <div className="rounded-card border border-hairline bg-panel">
-            <NoAccess permission="finance:read" />
-            <p className="m-0 pb-8 text-center text-[13px] text-ink-4">{t("insurance.hiddenForRole")}</p>
-          </div>
+          <div className="flex justify-center rounded-card border border-hairline bg-panel px-6 py-16">{ready ? <HiddenForRole /> : <Skeleton className="h-6 w-40" />}</div>
         </PageBody>
       </div>
     );
@@ -264,6 +266,22 @@ export function InsuranceScreen() {
           />
           {current === "policies" && canArchived && <Switch size="sm" checked={showArchived} onChange={setShowArchived} label={t("insurance.showArchived")} />}
         </div>
+        {stale && (
+          <Callout tone="warn">
+            <span className="flex flex-wrap items-center gap-3">
+              {t("insurance.stalePolicyNote")}
+              <Button
+                size="sm"
+                onClick={async () => {
+                  await ie.reload();
+                  setStale(false);
+                }}
+              >
+                {t("insurance.reload")}
+              </Button>
+            </span>
+          </Callout>
+        )}
         {!canManage && current === "policies" && <p className="m-0 -mt-2 text-[12.5px] text-ink-4">{t("insurance.readOnlyFinance")}</p>}
 
         {current === "policies" ? (
@@ -284,7 +302,7 @@ export function InsuranceScreen() {
           ) : (
             <div className="grid items-start gap-4 wide:grid-cols-2">
               {sorted.map((p) => (
-                <PolicyCard key={p.id} p={p} canManage={canManage} onEdit={() => setEditing(p)} onArchive={() => setArchiving(p)} onRestore={() => void restorePolicy(p)} onDeclare={canWrite ? () => setDeclForm({ declaration: null, policyId: p.id }) : undefined} />
+                <PolicyCard key={p.id} p={p} canManage={canManage} canRestore={canArchived} onEdit={() => setEditing(p)} onArchive={() => setArchiving(p)} onRestore={() => void restorePolicy(p)} onDeclare={canWrite ? () => setDeclForm({ declaration: null, policyId: p.id }) : undefined} />
               ))}
             </div>
           )
@@ -333,7 +351,12 @@ export function InsuranceScreen() {
             try {
               await archive.mutateAsync({ id: archiving.id, version: archiving.version });
             } catch (err) {
-              throw insuranceErrorCode(err) ? ie.present(err) : err;
+              if (ie.stale(err)) {
+                // Someone saved first: close the dialog and offer a reload.
+                setStale(true);
+                setArchiving(null);
+              }
+              throw ie.present(err);
             }
           }}
           dependentHref={(d) => (d.subject_type === "claim" ? "/claims" : "/settings/insurance?tab=declarations")}

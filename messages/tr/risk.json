@@ -306,7 +306,6 @@
       "declarations": "Bildirimler"
     },
     "showArchived": "Arşivlenenleri göster",
-    "readOnly": "Poliçe ekleyebilmek ya da değiştirebilmek için yalnızca bir sahip ya da yönetici.",
     "emptyTitle": "Henüz poliçe yok",
     "added": "{no} poliçesi eklendi",
     "saved": "{no} poliçesi kaydedildi",
@@ -437,7 +436,6 @@
       "emptyFiltered": "Bu filtrelerle eşleşen bildirim yok."
     },
     "readOnlyFinance": "Poliçeleri ve bildirimleri yalnızca finans erişimi olanlar ekleyebilir veya değiştirebilir.",
-    "hiddenForRole": "Rolünüz için gizli",
     "estimate": "Tahmin",
     "estimateNote": "Bu bir tahmindir. Kaydettiğinizde EximFlow'un rakamları bunun yerine geçer.",
     "restorePolicy": "Poliçeyi geri yükle",
@@ -448,7 +446,7 @@
       "policy_terms_mismatch": "Teminat koşulları poliçe türüyle uyuşmuyor: deniz poliçeleri deniz koşullarını, kredi poliçeleri kredi koşullarını gerektirir.",
       "policy_currency_mismatch": "Poliçenin para birimini kullanın.",
       "policy_no_taken": "Başka bir poliçe bu poliçe numarasını zaten kullanıyor.",
-      "policy_in_use": "Açık bildirimler veya hasar talepleri bu poliçeyi hâlâ kullanıyor, bu yüzden bu şekilde değiştirilemez ya da arşivlenemez.",
+      "policy_in_use": "Açık bildirimler veya hasar talepleri bu poliçeyi hâlâ kullanıyor, bu yüzden arşivlenemez.",
       "declaration_exists": "Bu sevkiyat bu poliçe altında zaten bildirildi.",
       "policy_not_marine": "Bildirimler açık deniz teminatı altında yapılır.",
       "policy_not_valid_on_date": "Çıkış tarihi poliçe süresinin dışında.",
@@ -456,7 +454,12 @@
       "declaration_currency_mismatch": "Poliçenin para biriminde bildirin.",
       "certificate_no_required": "Sigortacının düzenlediği sertifika numarasını girin.",
       "declaration_transition_invalid": "Bildirim bulunduğu durumdan bu duruma geçemez."
-    }
+    },
+    "overLimit": {
+      "per_shipment": "Sevkiyat limitini aşıyor",
+      "annual": "Yıllık limiti aşıyor"
+    },
+    "stalePolicyNote": "Başka biri bu poliçeyi değiştirdi. Onun sürümünü görmek için yeniden yükleyin."
   },
   "claims": {
     "title": "Talepler",

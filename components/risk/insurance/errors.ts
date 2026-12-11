@@ -44,7 +44,7 @@ export function useInsuranceError() {
   );
   const stale = useCallback((err: unknown) => isApiError(err, "precondition_failed"), []);
   const reload = useCallback(() => Promise.all([qc.invalidateQueries({ queryKey: riskKeys.policies }), qc.invalidateQueries({ queryKey: riskKeys.declarations })]), [qc]);
-  /** The same error with our sentence as its detail, for dialogs that print `errorText(err)` themselves. */
-  const present = useCallback((err: unknown) => (isApiError(err) && insuranceErrorCode(err) ? apiErrorFrom({ ...err.problem, status: 422, detail: text(err) }) : err), [text]);
+  /** The same error with our sentence as its detail (status unchanged), for dialogs that print the detail themselves. */
+  const present = useCallback((err: unknown) => (isApiError(err) && insuranceErrorCode(err) ? apiErrorFrom({ ...err.problem, detail: text(err) }) : err), [text]);
   return { text, stale, reload, present };
 }

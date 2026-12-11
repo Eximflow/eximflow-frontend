@@ -28,7 +28,6 @@ import {
   createIdempotency,
   emit,
   fail,
-  hasDependents,
   invalid,
   matches as textMatches,
   need,
@@ -280,7 +279,7 @@ export function createPolicy(body: PolicyCreate, key?: string): InsurancePolicy 
     const issues = validatePolicy(body);
     if (issues.length) policyInvalid(issues);
     if (db.policies.some((p) => !p.archived_at && p.policy_no.trim().toLowerCase() === body.policy_no.trim().toLowerCase())) {
-      refuse("duplicate_policy_no", `Policy ${body.policy_no} is already recorded.`);
+      refuse("policy_no_taken", `Policy ${body.policy_no} is already recorded.`);
     }
     const now = nowIso();
     const row: InsurancePolicy = {
@@ -338,15 +337,17 @@ export function archivePolicy(id: string, ifMatch?: string): void {
   const dependents: Dependent[] = [];
   if (live.length) dependents.push({ subject_type: "insurance_declaration", label: "Open declarations", count: live.length, refs: live.map((d) => d.ref) });
   if (claims) dependents.push({ subject_type: "claim", label: "Open claims", count: claims, refs: [] });
-  if (dependents.length) hasDependents("This policy still covers open declarations or claims.", dependents);
+  if (dependents.length) refuse("policy_in_use", "This policy still covers open declarations or claims.", { dependents });
   db.policies = db.policies.map((x) => (x.id === id ? { ...x, archived_at: nowIso(), version: x.version + 1, updated_at: nowIso() } : x));
   emit("insurance_policy.archived", "insurance_policy", id);
 }
 
 export function restorePolicy(id: string): InsurancePolicy {
-  need("finance:write", "Only finance and owners manage insurance policies.");
+  // The backend: finance:read plus records:archived (owners and admins).
+  need("finance:read", "Only finance and owners can see insurance policies.");
+  need("records:archived", "Only owners and admins can restore archived records.");
   const p = db.policies.find((x) => x.id === id) ?? notFound("Insurance policy");
-  if (!p.archived_at) return withUsage(p);
+  if (!p.archived_at) fail(400, "Not archived", "This policy isn't archived.", { code: "not_archived" });
   if (db.policies.some((x) => x.id !== id && !x.archived_at && x.policy_no.trim().toLowerCase() === p.policy_no.trim().toLowerCase())) {
     refuse("policy_no_taken", `Policy ${p.policy_no} is already recorded.`);
   }
@@ -375,21 +376,31 @@ export function getDeclaration(id: string): InsuranceDeclaration {
   return db.declarations.find((d) => d.id === id) ?? notFound("Declaration");
 }
 
-function checkDeclaration(policy: InsurancePolicy, input: DeclarationCreate, excludeId?: string): void {
+/** Over-limit is a flag on the saved declaration, never a refusal (the backend's `_over_limit`: per shipment first, then annual). */
+interface OverLimit {
+  over_limit: boolean;
+  over_limit_kind: "per_shipment" | "annual" | null;
+}
+
+function checkDeclaration(policy: InsurancePolicy, input: DeclarationCreate, excludeId?: string): OverLimit {
   const usage = withUsage(policy);
   const self = excludeId ? db.declarations.find((d) => d.id === excludeId) : undefined;
   const selfCounted = self && (self.status === "declared" || self.status === "certified") ? self.insured_value.amount : "0";
   const declaredTotal = money(subDec(usage.declared_total.amount, selfCounted, 8), policy.currency);
   const alreadyDeclared = db.declarations.some((d) => d.id !== excludeId && d.policy_id === policy.id && d.shipment_id === input.shipment_id && d.status !== "cancelled" && !d.archived_at);
   const issues = validateDeclaration(policy, input, { declaredTotal, alreadyDeclared });
-  if (issues.length) invalid(issues.map((i) => ({ field: i.field, code: i.code, msg: DECLARATION_ISSUE_TEXT[i.code] })));
+  if (issues.some((i) => i.code === "shipment_already_declared")) refuse("declaration_exists", DECLARATION_ISSUE_TEXT.shipment_already_declared);
+  const blocking = issues.filter((i) => i.code !== "over_shipment_limit" && i.code !== "over_annual_limit");
+  if (blocking.length) invalid(blocking.map((i) => ({ field: i.field, code: i.code, msg: DECLARATION_ISSUE_TEXT[i.code] })));
+  const kind = issues.some((i) => i.code === "over_shipment_limit") ? "per_shipment" : issues.some((i) => i.code === "over_annual_limit") ? "annual" : null;
+  return { over_limit: kind !== null, over_limit_kind: kind };
 }
 
 export function createDeclaration(body: DeclarationCreate, key?: string): InsuranceDeclaration {
   need("finance:write", "Your role can't declare shipments.");
   return db.idem.run(key, () => {
     const policy = db.policies.find((p) => p.id === body.policy_id) ?? notFound("Insurance policy");
-    checkDeclaration(policy, body);
+    const over = checkDeclaration(policy, body);
     db.declSeq += 1;
     const now = nowIso();
     const row: InsuranceDeclaration = {
@@ -415,8 +426,7 @@ export function createDeclaration(body: DeclarationCreate, key?: string): Insura
       declared_at: null,
       declared_by_name: null,
       late: false,
-      over_limit: false,
-      over_limit_kind: null,
+      ...over,
       cancel_reason: null,
       version: 1,
       archived_at: null,
@@ -448,15 +458,15 @@ export function updateDeclaration(id: string, body: DeclarationUpdate, ifMatch?:
   const policy = db.policies.find((p) => p.id === d.policy_id) ?? notFound("Insurance policy");
   const merged = { ...d, ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)) } as InsuranceDeclaration;
   const input: DeclarationCreate = { ...merged, uplift_pct: body.uplift_pct ?? d.uplift_pct };
-  checkDeclaration(policy, input, id);
-  return saveDeclaration({ ...merged, ...declarationFigures(policy, input), version: d.version + 1, updated_at: nowIso() }, "insurance_declaration.updated");
+  const over = checkDeclaration(policy, input, id);
+  return saveDeclaration({ ...merged, ...declarationFigures(policy, input), ...over, version: d.version + 1, updated_at: nowIso() }, "insurance_declaration.updated");
 }
 
 export function archiveDeclaration(id: string, ifMatch?: string): void {
   need("finance:write", "Your role can't declare shipments.");
   const d = declarationRow(id);
   checkVersion(d, ifMatch);
-  if (d.status !== "draft") refuse("cancel_instead", "A declared shipment is cancelled, not deleted, so the insurer's record matches ours.");
+  if (d.status !== "draft" && d.status !== "cancelled") refuse("declaration_not_archivable", "A declared shipment is cancelled first; only a draft or cancelled declaration is archived.");
   saveDeclaration({ ...d, archived_at: nowIso(), version: d.version + 1, updated_at: nowIso() }, "insurance_declaration.archived");
 }
 
@@ -466,17 +476,17 @@ export function transitionDeclaration(id: string, body: DeclarationTransition, i
   checkVersion(d, ifMatch);
   if (d.archived_at) archivedRefusal("declaration");
   const refusal = declarationTransitionRefusal(d, body, todayIso());
-  if (refusal === "certificate_required") invalid([{ field: "certificate_no", code: refusal, msg: DECLARATION_REFUSAL_TEXT[refusal] }]);
+  if (refusal === "certificate_required") invalid([{ field: "certificate_no", code: "certificate_no_required", msg: DECLARATION_REFUSAL_TEXT[refusal] }]);
   if (refusal === "reason_required") invalid([{ field: "reason", code: refusal, msg: DECLARATION_REFUSAL_TEXT[refusal] }]);
-  if (refusal) refuse(refusal, DECLARATION_REFUSAL_TEXT[refusal], { from: d.status, to: body.to });
+  if (refusal) refuse(refusal === "not_allowed" ? "declaration_transition_invalid" : refusal, DECLARATION_REFUSAL_TEXT[refusal], { from: d.status, to: body.to });
   const actor = actingAs();
   const base = { ...d, version: d.version + 1, updated_at: nowIso() };
   if (body.to === "declared") {
     const policy = db.policies.find((p) => p.id === d.policy_id) ?? notFound("Insurance policy");
     if (policyStatus(policy) === "expired" || policy.archived_at) refuse("policy_inactive", "The policy has expired or is archived.");
-    checkDeclaration(policy, { ...d, uplift_pct: d.uplift_pct }, id);
+    const over = checkDeclaration(policy, { ...d, uplift_pct: d.uplift_pct }, id);
     const late = isLateDeclaration(d.departure_date, policy.marine?.declare_within_days ?? 0, todayIso());
-    return saveDeclaration({ ...base, status: "declared", declared_at: nowIso(), declared_by_name: actor.name, late }, "insurance_declaration.declared");
+    return saveDeclaration({ ...base, status: "declared", declared_at: nowIso(), declared_by_name: actor.name, late, ...over }, "insurance_declaration.declared");
   }
   if (body.to === "certified") return saveDeclaration({ ...base, status: "certified", certificate_no: body.certificate_no.trim() }, "insurance_declaration.certified");
   if (body.to === "cancelled") return saveDeclaration({ ...base, status: "cancelled", cancel_reason: body.reason.trim() }, "insurance_declaration.cancelled");

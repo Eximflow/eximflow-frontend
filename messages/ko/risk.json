@@ -306,7 +306,6 @@
       "declarations": "신고"
     },
     "showArchived": "보관된 항목 표시",
-    "readOnly": "소유자 또는 관리자만 증권을 추가하거나 변경할 수 있습니다.",
     "emptyTitle": "아직 증권이 없습니다",
     "added": "증권 {no}이(가) 추가됨",
     "saved": "증권 {no}이(가) 저장됨",
@@ -437,7 +436,6 @@
       "emptyFiltered": "이 필터와 일치하는 신고가 없습니다."
     },
     "readOnlyFinance": "재무 권한이 있는 사용자만 증권과 신고를 추가하거나 변경할 수 있습니다.",
-    "hiddenForRole": "현재 역할에서 숨겨짐",
     "estimate": "예상치",
     "estimateNote": "예상치입니다. 저장하면 EximFlow의 수치로 바뀝니다.",
     "restorePolicy": "증권 복원",
@@ -448,7 +446,7 @@
       "policy_terms_mismatch": "보장 조건이 증권 종류와 맞지 않습니다. 해상 증권에는 해상 조건이, 신용 증권에는 신용 조건이 필요합니다.",
       "policy_currency_mismatch": "증권 통화를 사용하세요.",
       "policy_no_taken": "다른 증권이 이미 이 증권 번호를 사용하고 있습니다.",
-      "policy_in_use": "진행 중인 신고나 청구가 이 증권을 사용하고 있어 이 방법으로는 변경하거나 보관할 수 없습니다.",
+      "policy_in_use": "진행 중인 신고나 청구가 이 증권을 사용하고 있어 보관할 수 없습니다.",
       "declaration_exists": "이 선적은 이 증권으로 이미 신고되었습니다.",
       "policy_not_marine": "신고는 포괄 해상 보험 아래에서 이루어집니다.",
       "policy_not_valid_on_date": "출항일이 증권 기간을 벗어납니다.",
@@ -456,7 +454,12 @@
       "declaration_currency_mismatch": "증권 통화로 신고하세요.",
       "certificate_no_required": "보험사가 발급한 증명서 번호를 입력하세요.",
       "declaration_transition_invalid": "이 상태에서는 신고를 해당 상태로 바꿀 수 없습니다."
-    }
+    },
+    "overLimit": {
+      "per_shipment": "선적당 한도 초과",
+      "annual": "연간 한도 초과"
+    },
+    "stalePolicyNote": "다른 사용자가 이 증권을 변경했습니다. 새로고침하여 그 버전을 확인하세요."
   },
   "claims": {
     "title": "클레임",

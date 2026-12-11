@@ -97,7 +97,11 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
 
   const declaredTotal: Money | undefined = policy ? (declaration && declaration.status !== "draft" && declaration.status !== "cancelled" ? subMoney(policy.declared_total, declaration.insured_value) : policy.declared_total) : undefined;
   const alreadyDeclared = existing.items.some((d) => d.id !== declaration?.id && d.status !== "cancelled");
-  const issues = useMemo(() => (policy ? validateDeclaration(policy, body(), { declaredTotal, alreadyDeclared }) : []), [policy, f, declaredTotal, alreadyDeclared]); // eslint-disable-line react-hooks/exhaustive-deps
+  const allIssues = useMemo(() => (policy ? validateDeclaration(policy, body(), { declaredTotal, alreadyDeclared }) : []), [policy, f, declaredTotal, alreadyDeclared]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Over a limit is a warning, not a refusal: the server saves the declaration and flags it.
+  const isLimit = (code: string) => code === "over_shipment_limit" || code === "over_annual_limit";
+  const issues = allIssues.filter((i) => !isLimit(i.code));
+  const limitWarning = allIssues.find((i) => i.code === "over_shipment_limit") ?? allIssues.find((i) => i.code === "over_annual_limit");
   const figures = useMemo(() => {
     if (!policy?.marine || !f.invoice || Number(f.invoice) <= 0) return null;
     if (incotermBasis(f.incoterm) === "excludes_freight" && !f.freight) return null;
@@ -128,7 +132,7 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
   const text = (code: string) => t(`insurance.issues.declaration.${code as "goods_required"}`);
   const fieldError = (field: string) => {
     const i = issues.find((x) => x.field === field);
-    return errors[field] ?? (i && (summary !== null || ["over_shipment_limit", "over_annual_limit", "outside_validity", "mode_not_covered", "shipment_already_declared", "freight_required"].includes(i.code)) ? text(i.code) : undefined);
+    return errors[field] ?? (i && (summary !== null || ["outside_validity", "mode_not_covered", "shipment_already_declared", "freight_required"].includes(i.code)) ? text(i.code) : undefined);
   };
 
   const submit = async () => {
@@ -251,6 +255,11 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
             <Pill tone="info">{t("insurance.estimate")}</Pill>
           </h3>
           <p className="m-0 mb-1 text-[12.5px] text-ink-4">{t("insurance.estimateNote")}</p>
+          {limitWarning && (
+            <p role="status" className="m-0 mb-2 text-[12.5px] text-warn-ink">
+              {text(limitWarning.code)}
+            </p>
+          )}
           {figures && policy?.marine ? (
             <Calculation invoice={{ amount: f.invoice, currency: cur }} freight={needsFreight ? { amount: f.freight, currency: cur } : null} incoterm={f.incoterm} figures={figures} minPremium={policy.marine.min_premium} />
           ) : (

@@ -306,7 +306,6 @@
       "declarations": "Dichiarazioni"
     },
     "showArchived": "Mostra archiviate",
-    "readOnly": "Solo un titolare o un amministratore può aggiungere o modificare polizze.",
     "emptyTitle": "Nessuna polizza ancora",
     "added": "Polizza {no} aggiunta",
     "saved": "Polizza {no} salvata",
@@ -437,7 +436,6 @@
       "emptyFiltered": "Nessuna dichiarazione corrisponde a questi filtri."
     },
     "readOnlyFinance": "Solo le persone con accesso alla finanza possono aggiungere o modificare polizze e dichiarazioni.",
-    "hiddenForRole": "Nascosto per il Suo ruolo",
     "estimate": "Stima",
     "estimateNote": "È una stima. I valori di EximFlow la sostituiscono al salvataggio.",
     "restorePolicy": "Ripristina polizza",
@@ -448,7 +446,7 @@
       "policy_terms_mismatch": "Le condizioni di copertura non corrispondono al tipo di polizza: le polizze marittime richiedono condizioni marittime, quelle di credito condizioni di credito.",
       "policy_currency_mismatch": "Usi la valuta della polizza.",
       "policy_no_taken": "Un'altra polizza usa già questo numero di polizza.",
-      "policy_in_use": "Dichiarazioni o sinistri aperti usano ancora questa polizza, quindi non può essere modificata o archiviata così.",
+      "policy_in_use": "Dichiarazioni o sinistri aperti usano ancora questa polizza, quindi non può essere archiviata.",
       "declaration_exists": "Questa spedizione è già dichiarata con questa polizza.",
       "policy_not_marine": "Le dichiarazioni si fanno sotto una copertura marittima aperta.",
       "policy_not_valid_on_date": "La data di partenza è fuori dal periodo della polizza.",
@@ -456,7 +454,12 @@
       "declaration_currency_mismatch": "Dichiari nella valuta della polizza.",
       "certificate_no_required": "Inserisca il numero del certificato rilasciato dall'assicuratore.",
       "declaration_transition_invalid": "La dichiarazione non può passare a questo stato da qui."
-    }
+    },
+    "overLimit": {
+      "per_shipment": "Oltre il limite per spedizione",
+      "annual": "Oltre il limite annuo"
+    },
+    "stalePolicyNote": "Qualcun altro ha modificato questa polizza. Ricarichi per vedere la sua versione."
   },
   "claims": {
     "title": "Reclami",

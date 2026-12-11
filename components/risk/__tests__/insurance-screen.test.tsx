@@ -1,5 +1,6 @@
 import "@/components/ui/__tests__/helpers";
 import { fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
@@ -169,11 +170,24 @@ describe("INS-01 declarations", () => {
     expect(screen.queryByRole("button", { name: "Add policy" })).toBeNull();
   });
 
-  it("shows policies to finance and offers Restore on an archived one", async () => {
-    setCurrentDemo("demo_owner");
+  it("restore is offered to people with records:archived (admin), not to finance", async () => {
     const archived = (await riskApi.listPolicies({})).items.find((p) => p.kind === "credit")!;
     await riskApi.archivePolicy(archived.id, { ifMatch: `W/"${archived.version}"` });
     const restore = vi.spyOn(mockRiskApi, "restorePolicy");
+
+    // Finance holds finance:read but not records:archived: no archived list, no Restore.
+    setCurrentDemo("demo_finance");
+    const first = render(
+      <Providers>
+        <InsuranceScreen />
+      </Providers>,
+    );
+    await screen.findAllByRole("article");
+    expect(screen.queryByRole("switch", { name: "Show archived" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Restore policy/ })).toBeNull();
+    first.unmount();
+
+    setCurrentDemo("demo_admin");
     render(
       <Providers>
         <InsuranceScreen />
@@ -182,5 +196,44 @@ describe("INS-01 declarations", () => {
     fireEvent.click(await screen.findByRole("switch", { name: "Show archived" }));
     fireEvent.click(await screen.findByRole("button", { name: `Restore policy ${archived.policy_no}` }));
     await waitFor(() => expect(restore).toHaveBeenCalledWith(archived.id));
+  });
+
+  it("a 412 on restore or archive offers Reload", async () => {
+    const policies = (await riskApi.listPolicies({})).items;
+    const archived = policies.find((p) => p.kind === "credit")!;
+    await riskApi.archivePolicy(archived.id, { ifMatch: `W/"${archived.version}"` });
+    vi.spyOn(mockRiskApi, "restorePolicy").mockRejectedValueOnce(problem(412, "precondition_failed"));
+    render(
+      <Providers>
+        <InsuranceScreen />
+      </Providers>,
+    );
+    fireEvent.click(await screen.findByRole("switch", { name: "Show archived" }));
+    fireEvent.click(await screen.findByRole("button", { name: `Restore policy ${archived.policy_no}` }));
+    const reload = await screen.findByRole("button", { name: "Reload" });
+    fireEvent.click(reload);
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Reload" })).toBeNull());
+
+    // Archive: the dialog closes and the same reload is offered.
+    const open = policies.find((p) => p.kind === "marine_single") ?? policies.find((p) => p.kind === "marine_open")!;
+    vi.spyOn(mockRiskApi, "archivePolicy").mockRejectedValueOnce(problem(412, "precondition_failed"));
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: `Actions for ${open.policy_no}` }));
+    await user.click(await screen.findByRole("menuitem", { name: "Archive policy" }));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getAllByRole("button", { name: /^Archive/ }).at(-1)!);
+    await screen.findByRole("button", { name: "Reload" });
+  });
+
+  it("an over-limit declaration is saved and flagged, not refused", async () => {
+    const { policies, draft } = await fixtures();
+    const flagged: InsuranceDeclaration = { ...draft, over_limit: true, over_limit_kind: "annual" };
+    vi.spyOn(mockRiskApi, "getDeclaration").mockResolvedValue(flagged);
+    render(
+      <Providers>
+        <DeclarationDrawer id={draft.id} onClose={() => {}} onEdit={() => {}} policies={policies} canWrite />
+      </Providers>,
+    );
+    await screen.findByText("Over the annual limit");
   });
 });

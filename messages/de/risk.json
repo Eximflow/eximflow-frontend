@@ -306,7 +306,6 @@
       "declarations": "Meldungen"
     },
     "showArchived": "Archivierte anzeigen",
-    "readOnly": "Nur ein Inhaber oder ein Administrator kann Policen hinzufügen oder ändern.",
     "emptyTitle": "Noch keine Policen",
     "added": "Police {no} hinzugefügt",
     "saved": "Police {no} gespeichert",
@@ -437,7 +436,6 @@
       "emptyFiltered": "Keine Meldung entspricht diesen Filtern."
     },
     "readOnlyFinance": "Nur Personen mit Finanzzugriff können Policen und Meldungen hinzufügen oder ändern.",
-    "hiddenForRole": "Für Ihre Rolle ausgeblendet",
     "estimate": "Schätzung",
     "estimateNote": "Das ist eine Schätzung. Beim Speichern ersetzen die Werte von EximFlow sie.",
     "restorePolicy": "Police wiederherstellen",
@@ -448,7 +446,7 @@
       "policy_terms_mismatch": "Die Deckungsbedingungen passen nicht zur Art der Police: Transportpolicen brauchen Transportbedingungen, Kreditversicherungen Kreditbedingungen.",
       "policy_currency_mismatch": "Verwenden Sie die Währung der Police.",
       "policy_no_taken": "Eine andere Police verwendet diese Policennummer bereits.",
-      "policy_in_use": "Offene Meldungen oder Schadenfälle nutzen diese Police noch, deshalb kann sie so nicht geändert oder archiviert werden.",
+      "policy_in_use": "Offene Meldungen oder Schadenfälle nutzen diese Police noch, deshalb kann sie nicht archiviert werden.",
       "declaration_exists": "Diese Sendung ist unter dieser Police bereits gemeldet.",
       "policy_not_marine": "Meldungen werden unter einer offenen Transportversicherung gemacht.",
       "policy_not_valid_on_date": "Das Abfahrtsdatum liegt außerhalb der Laufzeit der Police.",
@@ -456,7 +454,12 @@
       "declaration_currency_mismatch": "Melden Sie in der Währung der Police.",
       "certificate_no_required": "Geben Sie die Zertifikatsnummer ein, die der Versicherer ausgestellt hat.",
       "declaration_transition_invalid": "Die Meldung kann von hier aus nicht in diesen Status wechseln."
-    }
+    },
+    "overLimit": {
+      "per_shipment": "Über dem Sendungslimit",
+      "annual": "Über dem Jahreslimit"
+    },
+    "stalePolicyNote": "Jemand anderes hat diese Police geändert. Laden Sie neu, um deren Fassung zu sehen."
   },
   "claims": {
     "title": "Schadensfälle",

@@ -89,7 +89,7 @@ describe("insurance on the real API", () => {
   });
 
   it("surfaces the backend's code on a refused declaration", async () => {
-    stub({ title: "Conflict", status: 409, detail: "x", code: "declaration_exists" }, 409);
+    stub({ title: "Conflict", status: 409, detail: "x", details: { code: "declaration_exists" } }, 409);
     await expect(riskApi.createDeclaration({ policy_id: "p", shipment_id: "s", buyer_name: "b", origin: "o", destination: "d", mode: "sea", departure_date: "2027-01-01", goods_description: "g", incoterm: "CIF", invoice_value: { amount: "1", currency: "USD" } })).rejects.toMatchObject({ code: "declaration_exists" });
   });
 });

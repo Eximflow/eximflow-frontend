@@ -46,8 +46,8 @@ export interface RiskApi {
   updatePolicy(policyId: string, body: PolicyUpdate, opts: WriteOpts): Promise<InsurancePolicy>;
   /** DELETE archives; 409 has_dependents while live declarations or open claims use it. */
   archivePolicy(policyId: string, opts: WriteOpts): Promise<void>;
-  /** restore_insurance_policy: POST /insurance-policies/{policy_id}/restore — brings an archived policy back (no If-Match). */
-  restorePolicy(policyId: string, opts?: WriteOpts): Promise<InsurancePolicy>;
+  /** restore_insurance_policy: POST /insurance-policies/{policy_id}/restore — brings an archived policy back (no If-Match; finance:read + records:archived). */
+  restorePolicy(policyId: string): Promise<InsurancePolicy>;
 
   /* per-shipment declarations (INS-01, SHP insurance panel, PRN-16) */
   listDeclarations(filters: DeclarationFilters, opts?: ListOpts): Promise<Page<InsuranceDeclaration>>;
@@ -57,6 +57,6 @@ export interface RiskApi {
   updateDeclaration(declarationId: string, body: DeclarationUpdate, opts: WriteOpts): Promise<InsuranceDeclaration>;
   /** Drafts only; a declared one is cancelled with a transition. */
   archiveDeclaration(declarationId: string, opts: WriteOpts): Promise<void>;
-  /** declare (sends it to the insurer: the person's click is the approval) · certify · cancel. */
+  /** declare (records it as declared: EximFlow sends nothing to the insurer) · certify · cancel. */
   transitionDeclaration(declarationId: string, body: DeclarationTransition, opts: WriteOpts): Promise<InsuranceDeclaration>;
 }

@@ -217,7 +217,7 @@ export function useArchiveDeclaration() {
   });
 }
 
-/** Declare (sends to the insurer; the person's click is the approval), certify or cancel. Optimistic status. */
+/** Declare (records it; EximFlow sends nothing to the insurer), certify or cancel. Optimistic status. */
 export function useTransitionDeclaration(id: string) {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();

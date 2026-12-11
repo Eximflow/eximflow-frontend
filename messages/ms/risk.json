@@ -306,7 +306,6 @@
       "declarations": "Pengisytiharan"
     },
     "showArchived": "Tunjuk yang diarkibkan",
-    "readOnly": "Hanya pemilik atau pentadbir boleh menambah atau mengubah polisi.",
     "emptyTitle": "Belum ada polisi",
     "added": "Polisi {no} ditambah",
     "saved": "Polisi {no} disimpan",
@@ -437,7 +436,6 @@
       "emptyFiltered": "Tiada pengisytiharan sepadan dengan penapis ini."
     },
     "readOnlyFinance": "Hanya orang yang mempunyai akses kewangan boleh menambah atau mengubah polisi dan pengisytiharan.",
-    "hiddenForRole": "Disembunyikan untuk peranan anda",
     "estimate": "Anggaran",
     "estimateNote": "Ini anggaran. Angka EximFlow akan menggantikannya apabila anda menyimpan.",
     "restorePolicy": "Pulihkan polisi",
@@ -448,7 +446,7 @@
       "policy_terms_mismatch": "Terma perlindungan tidak sepadan dengan jenis polisi: polisi marin memerlukan terma marin dan polisi kredit memerlukan terma kredit.",
       "policy_currency_mismatch": "Guna mata wang polisi.",
       "policy_no_taken": "Polisi lain sudah menggunakan nombor polisi ini.",
-      "policy_in_use": "Pengisytiharan atau tuntutan yang masih terbuka menggunakan polisi ini, jadi ia tidak boleh diubah atau diarkibkan dengan cara ini.",
+      "policy_in_use": "Pengisytiharan atau tuntutan yang masih terbuka menggunakan polisi ini, jadi ia tidak boleh diarkibkan.",
       "declaration_exists": "Penghantaran ini telah diisytiharkan di bawah polisi ini.",
       "policy_not_marine": "Pengisytiharan dibuat di bawah perlindungan marin terbuka.",
       "policy_not_valid_on_date": "Tarikh berlepas berada di luar tempoh polisi.",
@@ -456,7 +454,12 @@
       "declaration_currency_mismatch": "Isytiharkan dalam mata wang polisi.",
       "certificate_no_required": "Masukkan nombor sijil yang dikeluarkan oleh syarikat insurans.",
       "declaration_transition_invalid": "Pengisytiharan tidak boleh beralih ke keadaan itu dari sini."
-    }
+    },
+    "overLimit": {
+      "per_shipment": "Melebihi had setiap penghantaran",
+      "annual": "Melebihi had tahunan"
+    },
+    "stalePolicyNote": "Orang lain telah menukar polisi ini. Muat semula untuk melihat versi mereka."
   },
   "claims": {
     "title": "Tuntutan",
