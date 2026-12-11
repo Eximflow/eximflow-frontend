@@ -229,5 +229,121 @@
     "data_import": "Import atau tambah rakan niaga dan produk anda.",
     "channels": "Sambungkan akaun e-mel atau WhatsApp.",
     "trade_lanes": "Pasang peraturan dokumen untuk laluan perdagangan anda."
+  },
+  "onboardingImport": {
+    "title": "Bawa data anda",
+    "entry": {
+      "title": "Bawa dokumen lama anda",
+      "body": "Muat naik invois lama, senarai pembungkusan, senarai Excel atau eksport Tally. Kami mencadangkan pembeli, pembekal dan produk anda untuk disemak.",
+      "open": "Mula"
+    },
+    "list": {
+      "intro": "Muat naik dokumen lama anda dan semak apa yang kami temui sebelum apa-apa ditambah.",
+      "start": "Mula import",
+      "heading": "Import anda",
+      "emptyTitle": "Belum ada import",
+      "emptyBody": "Muat naik invois lama, senarai atau eksport Tally anda dan kami akan mencadangkan pembeli, pembekal dan produk anda",
+      "untitled": "Import pada {date}",
+      "filesRead": "{read} daripada {total} fail telah dibaca",
+      "toReview": "{count} untuk disemak",
+      "created": "Dimulakan {when}",
+      "more": "Tunjuk lagi"
+    },
+    "status": {
+      "reading": "Membaca fail",
+      "open": "Terbuka",
+      "closed": "Selesai"
+    },
+    "noAccess": {
+      "title": "Tiada akses kepada import",
+      "body": "Minta seseorang yang boleh mengedit data induk"
+    },
+    "tabs": {
+      "label": "Bahagian import",
+      "files": "Fail",
+      "review": "Semak"
+    },
+    "batch": {
+      "done": "Semua import",
+      "finish": "Selesaikan import ini",
+      "finished": "Selesai",
+      "finishedNote": "Import ini telah selesai. Mulakan import baharu untuk menambah lebih banyak fail.",
+      "finishWait": "Anda boleh menyelesaikannya apabila pembacaan tamat.",
+      "closeReading": "Sesetengah fail masih dibaca. Selesaikan import ini apabila pembacaan tamat.",
+      "closeChanged": "Import ini berubah selepas anda membukanya. Muat semula halaman dan cuba lagi."
+    },
+    "ai": {
+      "off": "Pembacaan PDF dan imbasan dimatikan buat masa ini. Hamparan dan eksport Tally masih berfungsi; PDF akan disenaraikan untuk ditambah secara manual.",
+      "reason": {
+        "ai_off_for_deployment": "Pembacaan dengan AI belum dihidupkan untuk EximFlow.",
+        "feature_off_for_deployment": "Pembacaan dokumen lama belum dihidupkan untuk EximFlow.",
+        "ai_off_for_workspace": "AI dimatikan untuk ruang kerja anda.",
+        "feature_off_for_workspace": "Pembacaan dokumen lama dimatikan untuk ruang kerja anda.",
+        "allowance_exhausted": "Kuota pembacaan AI telah habis."
+      }
+    },
+    "upload": {
+      "title": "Letakkan fail lama anda di sini, atau pilih fail",
+      "hint": "PDF, imej, Excel, CSV atau eksport XML Tally. Sehingga 200 fail bagi setiap import.",
+      "progress": "Memuat naik {sent} daripada {total} fail",
+      "added": "{count, plural, one {# fail ditambah} other {# fail ditambah}}",
+      "skipped": "{name} tidak ditambah: {reason}",
+      "notSent": "{count, plural, one {# fail tidak dimuat naik.} other {# fail tidak dimuat naik.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Satu import menerima paling banyak 200 fail. Tiada apa-apa daripada muat naik ini disimpan.",
+        "onboarding_import_closed": "Import ini telah selesai. Mulakan import baharu untuk menambah lebih banyak fail.",
+        "no_files": "Pilih sekurang-kurangnya satu fail untuk dimuat naik."
+      }
+    },
+    "files": {
+      "heading": "Fail",
+      "emptyTitle": "Belum ada fail",
+      "emptyBody": "Letakkan dokumen lama anda di atas dan kami akan mula membacanya.",
+      "pages": "{count, plural, one {# halaman} other {# halaman}}"
+    },
+    "file": {
+      "status": {
+        "queued": "Dalam giliran",
+        "reading": "Membaca…",
+        "read": "Telah dibaca",
+        "readCount": "Telah dibaca · {count, plural, one {# rekod} other {# rekod}}",
+        "needs_manual": "Tambah secara manual",
+        "failed": "Gagal"
+      },
+      "needsManualHint": "Tambah ini secara manual, atau muat naik hamparan.",
+      "mapColumns": "Petakan lajur",
+      "openWizard": "Buka pembantu import",
+      "open": "Buka fail",
+      "notKept": "Fail ini tidak disimpan"
+    },
+    "reason": {
+      "ai_off": "Pembacaan PDF dimatikan — tambah secara manual",
+      "budget_reached": "Kuota pembacaan untuk import ini telah habis; tambah selebihnya secara manual atau mulakan import baharu",
+      "no_text": "Tiada teks ditemui dalam fail ini",
+      "render_failed": "Fail ini tidak dapat dibuka untuk dibaca",
+      "too_large": "Fail ini terlalu besar untuk dibaca",
+      "too_many_pages": "Fail ini mempunyai terlalu banyak halaman untuk dibaca",
+      "unsupported_type": "Jenis fail ini tidak dapat dibaca. Muat naik PDF, imej, Excel, CSV atau eksport XML Tally.",
+      "virus_found": "Fail ini disekat oleh imbasan perisian hasad dan tidak disimpan",
+      "empty": "Fail ini kosong",
+      "spreadsheet_kind_unclear": "Kami tidak dapat mengetahui apa yang disenaraikan oleh hamparan ini. Buka pembantu import dan pilih.",
+      "spreadsheet_unreadable": "Hamparan ini tidak dapat dibaca",
+      "tally_unreadable": "Eksport Tally ini tidak dapat dibaca",
+      "read_failed": "Pembacaan fail ini gagal. Cuba muat naik semula.",
+      "not_supported_yet": "Pembacaan jenis fail ini belum tersedia",
+      "unknown": "Fail ini tidak dapat dibaca"
+    },
+    "review": {
+      "empty": "Belum ada apa-apa untuk disemak.",
+      "reading": "Semakan dibuka apabila pembacaan tamat.",
+      "line": "{kind}: {count} untuk disemak",
+      "kind": {
+        "party": "Rakan niaga",
+        "product": "Produk",
+        "company_registration": "Pendaftaran",
+        "company_bank_account": "Akaun bank",
+        "numbering_series": "Siri penomboran"
+      }
+    }
   }
 }

@@ -229,5 +229,121 @@
     "data_import": "請匯入或新增你的客戶及產品。",
     "channels": "請連接一個電郵或 WhatsApp 帳戶。",
     "trade_lanes": "請為你的貿易路線安裝文件規則。"
+  },
+  "onboardingImport": {
+    "title": "匯入你的數據",
+    "entry": {
+      "title": "匯入你的舊文件",
+      "body": "上載舊發票、裝箱單、Excel 清單或 Tally 匯出檔。我們會提出買家、供應商和產品的建議，供你核對。",
+      "open": "開始"
+    },
+    "list": {
+      "intro": "上載你的舊文件，在加入任何內容之前先核對我們找到的內容。",
+      "start": "開始匯入",
+      "heading": "你的匯入",
+      "emptyTitle": "還沒有匯入",
+      "emptyBody": "上載你的舊發票、清單或 Tally 匯出檔，我們會提出買家、供應商和產品的建議",
+      "untitled": "{date} 的匯入",
+      "filesRead": "已讀取 {read}/{total} 個檔案",
+      "toReview": "待核對 {count} 項",
+      "created": "{when}開始",
+      "more": "顯示更多"
+    },
+    "status": {
+      "reading": "正在讀取檔案",
+      "open": "進行中",
+      "closed": "已完成"
+    },
+    "noAccess": {
+      "title": "無權存取匯入",
+      "body": "請聯絡可以編輯主資料的人"
+    },
+    "tabs": {
+      "label": "匯入分區",
+      "files": "檔案",
+      "review": "核對"
+    },
+    "batch": {
+      "done": "全部匯入",
+      "finish": "完成此次匯入",
+      "finished": "已完成",
+      "finishedNote": "此次匯入已完成。如要加入更多檔案，請開始新的匯入。",
+      "finishWait": "讀取完成後即可完成匯入。",
+      "closeReading": "仍有檔案在讀取中。讀取完成後再完成此次匯入。",
+      "closeChanged": "此次匯入在你開啟後有所更改。請重新整理頁面後再試。"
+    },
+    "ai": {
+      "off": "讀取 PDF 和掃描檔目前已關閉。試算表和 Tally 匯出檔仍可使用；PDF 會列出，供你手動加入。",
+      "reason": {
+        "ai_off_for_deployment": "EximFlow 尚未開啟 AI 讀取。",
+        "feature_off_for_deployment": "EximFlow 尚未開啟舊文件讀取。",
+        "ai_off_for_workspace": "你的工作區已關閉 AI。",
+        "feature_off_for_workspace": "你的工作區已關閉舊文件讀取。",
+        "allowance_exhausted": "AI 讀取額度已用完。"
+      }
+    },
+    "upload": {
+      "title": "將舊檔案拖到此處，或選擇檔案",
+      "hint": "PDF、圖片、Excel、CSV 或 Tally XML 匯出檔。每次匯入最多 200 個檔案。",
+      "progress": "正在上載 {sent}/{total} 個檔案",
+      "added": "{count, plural, other {已加入 # 個檔案}}",
+      "skipped": "未加入 {name}：{reason}",
+      "notSent": "{count, plural, other {# 個檔案未上載。}}",
+      "error": {
+        "onboarding_import_too_many_files": "每次匯入最多 200 個檔案。今次上載沒有儲存任何內容。",
+        "onboarding_import_closed": "此次匯入已完成。如要加入更多檔案，請開始新的匯入。",
+        "no_files": "請至少選擇一個要上載的檔案。"
+      }
+    },
+    "files": {
+      "heading": "檔案",
+      "emptyTitle": "還沒有檔案",
+      "emptyBody": "將舊文件拖到上方，我們就會開始讀取。",
+      "pages": "{count, plural, other {# 頁}}"
+    },
+    "file": {
+      "status": {
+        "queued": "排隊中",
+        "reading": "讀取中…",
+        "read": "已讀取",
+        "readCount": "已讀取 · {count, plural, other {# 筆記錄}}",
+        "needs_manual": "手動加入",
+        "failed": "失敗"
+      },
+      "needsManualHint": "請手動加入這些內容，或上載試算表。",
+      "mapColumns": "對應欄位",
+      "openWizard": "開啟匯入精靈",
+      "open": "開啟檔案",
+      "notKept": "此檔案未保留"
+    },
+    "reason": {
+      "ai_off": "PDF 讀取已關閉——請手動加入",
+      "budget_reached": "此次匯入的讀取額度已用完；其餘請手動加入，或開始新的匯入",
+      "no_text": "此檔案中找不到文字",
+      "render_failed": "無法開啟此檔案進行讀取",
+      "too_large": "此檔案太大，無法讀取",
+      "too_many_pages": "此檔案頁數過多，無法讀取",
+      "unsupported_type": "無法讀取此類檔案。請上載 PDF、圖片、Excel、CSV 或 Tally XML 匯出檔。",
+      "virus_found": "此檔案被病毒檢查攔截，未保留",
+      "empty": "此檔案是空的",
+      "spreadsheet_kind_unclear": "我們無法判斷此試算表列出的是什麼。請開啟匯入精靈進行選擇。",
+      "spreadsheet_unreadable": "無法讀取此試算表",
+      "tally_unreadable": "無法讀取此 Tally 匯出檔",
+      "read_failed": "讀取此檔案失敗。請重新上載。",
+      "not_supported_yet": "暫不支援讀取此類檔案",
+      "unknown": "無法讀取此檔案"
+    },
+    "review": {
+      "empty": "暫時沒有待核對的內容。",
+      "reading": "讀取完成後將開放核對。",
+      "line": "{kind} 待核對 {count} 項",
+      "kind": {
+        "party": "客戶及夥伴",
+        "product": "產品",
+        "company_registration": "登記編號",
+        "company_bank_account": "銀行帳戶",
+        "numbering_series": "編號"
+      }
+    }
   }
 }

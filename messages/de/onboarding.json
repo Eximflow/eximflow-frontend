@@ -229,5 +229,121 @@
     "data_import": "Importieren oder erfassen Sie Ihre Geschäftspartner und Produkte.",
     "channels": "Verbinden Sie ein E-Mail- oder WhatsApp-Konto.",
     "trade_lanes": "Installieren Sie die Dokumentenregeln für Ihre Handelsrouten."
+  },
+  "onboardingImport": {
+    "title": "Daten übernehmen",
+    "entry": {
+      "title": "Alte Dokumente übernehmen",
+      "body": "Laden Sie alte Rechnungen, Packlisten, Excel-Listen oder einen Tally-Export hoch. Wir schlagen Ihre Kunden, Lieferanten und Produkte zur Prüfung vor.",
+      "open": "Starten"
+    },
+    "list": {
+      "intro": "Laden Sie Ihre alten Dokumente hoch und prüfen Sie, was wir gefunden haben, bevor etwas angelegt wird.",
+      "start": "Import starten",
+      "heading": "Ihre Importe",
+      "emptyTitle": "Noch keine Importe",
+      "emptyBody": "Laden Sie Ihre alten Rechnungen, Listen oder einen Tally-Export hoch, und wir schlagen Ihre Kunden, Lieferanten und Produkte vor",
+      "untitled": "Import vom {date}",
+      "filesRead": "{read} von {total} Dateien gelesen",
+      "toReview": "{count} zu prüfen",
+      "created": "Gestartet {when}",
+      "more": "Mehr anzeigen"
+    },
+    "status": {
+      "reading": "Dateien werden gelesen",
+      "open": "Offen",
+      "closed": "Abgeschlossen"
+    },
+    "noAccess": {
+      "title": "Kein Zugriff auf Importe",
+      "body": "Fragen Sie jemanden, der Stammdaten bearbeiten darf"
+    },
+    "tabs": {
+      "label": "Bereiche des Imports",
+      "files": "Dateien",
+      "review": "Prüfen"
+    },
+    "batch": {
+      "done": "Alle Importe",
+      "finish": "Diesen Import abschließen",
+      "finished": "Abgeschlossen",
+      "finishedNote": "Dieser Import ist abgeschlossen. Starten Sie einen neuen, um weitere Dateien hinzuzufügen.",
+      "finishWait": "Sie können abschließen, wenn das Lesen beendet ist.",
+      "closeReading": "Einige Dateien werden noch gelesen. Schließen Sie diesen Import ab, wenn das Lesen beendet ist.",
+      "closeChanged": "Dieser Import wurde geändert, nachdem Sie ihn geöffnet haben. Laden Sie die Seite neu und versuchen Sie es erneut."
+    },
+    "ai": {
+      "off": "Das Lesen von PDFs und Scans ist vorerst aus. Tabellen und Tally-Exporte funktionieren weiterhin; PDFs werden zum manuellen Erfassen aufgelistet.",
+      "reason": {
+        "ai_off_for_deployment": "Das Lesen per KI ist für EximFlow noch nicht eingeschaltet.",
+        "feature_off_for_deployment": "Das Lesen alter Dokumente ist für EximFlow noch nicht eingeschaltet.",
+        "ai_off_for_workspace": "KI ist für Ihren Arbeitsbereich aus.",
+        "feature_off_for_workspace": "Das Lesen alter Dokumente ist für Ihren Arbeitsbereich aus.",
+        "allowance_exhausted": "Das KI-Lesekontingent ist aufgebraucht."
+      }
+    },
+    "upload": {
+      "title": "Ziehen Sie Ihre alten Dateien hierher oder wählen Sie Dateien aus",
+      "hint": "PDF, Bilder, Excel, CSV oder ein Tally-XML-Export. Bis zu 200 Dateien pro Import.",
+      "progress": "{sent} von {total} Dateien werden hochgeladen",
+      "added": "{count, plural, one {# Datei hinzugefügt} other {# Dateien hinzugefügt}}",
+      "skipped": "{name} wurde nicht hinzugefügt: {reason}",
+      "notSent": "{count, plural, one {# Datei wurde nicht hochgeladen.} other {# Dateien wurden nicht hochgeladen.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Ein Import nimmt höchstens 200 Dateien auf. Aus diesem Upload wurde nichts gespeichert.",
+        "onboarding_import_closed": "Dieser Import ist abgeschlossen. Starten Sie einen neuen, um weitere Dateien hinzuzufügen.",
+        "no_files": "Wählen Sie mindestens eine Datei zum Hochladen aus."
+      }
+    },
+    "files": {
+      "heading": "Dateien",
+      "emptyTitle": "Noch keine Dateien",
+      "emptyBody": "Legen Sie oben Ihre alten Dokumente ab, dann beginnen wir mit dem Lesen.",
+      "pages": "{count, plural, one {# Seite} other {# Seiten}}"
+    },
+    "file": {
+      "status": {
+        "queued": "In Warteschlange",
+        "reading": "Wird gelesen …",
+        "read": "Gelesen",
+        "readCount": "Gelesen · {count, plural, one {# Datensatz} other {# Datensätze}}",
+        "needs_manual": "Manuell erfassen",
+        "failed": "Fehlgeschlagen"
+      },
+      "needsManualHint": "Erfassen Sie diese manuell oder laden Sie eine Tabelle hoch.",
+      "mapColumns": "Spalten zuordnen",
+      "openWizard": "Import-Assistent öffnen",
+      "open": "Datei öffnen",
+      "notKept": "Diese Datei wurde nicht aufbewahrt"
+    },
+    "reason": {
+      "ai_off": "Das Lesen von PDFs ist aus – bitte manuell erfassen",
+      "budget_reached": "Das Lesekontingent für diesen Import ist aufgebraucht; erfassen Sie den Rest manuell oder starten Sie einen neuen Import",
+      "no_text": "In dieser Datei wurde kein Text gefunden",
+      "render_failed": "Diese Datei konnte zum Lesen nicht geöffnet werden",
+      "too_large": "Diese Datei ist zu groß zum Lesen",
+      "too_many_pages": "Diese Datei hat zu viele Seiten zum Lesen",
+      "unsupported_type": "Dieser Dateityp kann nicht gelesen werden. Laden Sie PDF, Bilder, Excel, CSV oder einen Tally-XML-Export hoch.",
+      "virus_found": "Diese Datei wurde von der Virenprüfung blockiert und nicht aufbewahrt",
+      "empty": "Diese Datei ist leer",
+      "spreadsheet_kind_unclear": "Wir konnten nicht erkennen, was diese Tabelle auflistet. Öffnen Sie den Import-Assistenten und wählen Sie es aus.",
+      "spreadsheet_unreadable": "Diese Tabelle konnte nicht gelesen werden",
+      "tally_unreadable": "Dieser Tally-Export konnte nicht gelesen werden",
+      "read_failed": "Das Lesen dieser Datei ist fehlgeschlagen. Laden Sie sie erneut hoch.",
+      "not_supported_yet": "Dieser Dateityp kann noch nicht gelesen werden",
+      "unknown": "Diese Datei konnte nicht gelesen werden"
+    },
+    "review": {
+      "empty": "Noch nichts zu prüfen.",
+      "reading": "Die Prüfung öffnet sich, wenn das Lesen beendet ist.",
+      "line": "{kind} {count} zu prüfen",
+      "kind": {
+        "party": "Geschäftspartner",
+        "product": "Produkte",
+        "company_registration": "Registrierungen",
+        "company_bank_account": "Bankkonten",
+        "numbering_series": "Nummernkreise"
+      }
+    }
   }
 }

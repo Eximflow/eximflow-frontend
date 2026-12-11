@@ -229,5 +229,121 @@
     "data_import": "Impor atau tambahkan mitra dan produk Anda.",
     "channels": "Hubungkan akun email atau WhatsApp.",
     "trade_lanes": "Pasang aturan dokumen untuk jalur perdagangan Anda."
+  },
+  "onboardingImport": {
+    "title": "Bawa data Anda",
+    "entry": {
+      "title": "Bawa dokumen lama Anda",
+      "body": "Unggah faktur lama, packing list, daftar Excel, atau ekspor Tally. Kami mengusulkan pembeli, pemasok, dan produk Anda untuk Anda periksa.",
+      "open": "Mulai"
+    },
+    "list": {
+      "intro": "Unggah dokumen lama Anda dan periksa temuan kami sebelum apa pun ditambahkan.",
+      "start": "Mulai impor",
+      "heading": "Impor Anda",
+      "emptyTitle": "Belum ada impor",
+      "emptyBody": "Unggah faktur lama, daftar, atau ekspor Tally Anda dan kami akan mengusulkan pembeli, pemasok, dan produk Anda",
+      "untitled": "Impor {date}",
+      "filesRead": "{read} dari {total} file sudah dibaca",
+      "toReview": "{count} perlu diperiksa",
+      "created": "Dimulai {when}",
+      "more": "Tampilkan lebih banyak"
+    },
+    "status": {
+      "reading": "Membaca file",
+      "open": "Terbuka",
+      "closed": "Selesai"
+    },
+    "noAccess": {
+      "title": "Tidak ada akses ke impor",
+      "body": "Mintalah orang yang dapat mengubah data induk"
+    },
+    "tabs": {
+      "label": "Bagian impor",
+      "files": "File",
+      "review": "Periksa"
+    },
+    "batch": {
+      "done": "Semua impor",
+      "finish": "Selesaikan impor ini",
+      "finished": "Selesai",
+      "finishedNote": "Impor ini sudah selesai. Mulai impor baru untuk menambahkan file lain.",
+      "finishWait": "Anda dapat menyelesaikannya setelah pembacaan selesai.",
+      "closeReading": "Beberapa file masih dibaca. Selesaikan impor ini setelah pembacaan selesai.",
+      "closeChanged": "Impor ini berubah setelah Anda membukanya. Muat ulang halaman lalu coba lagi."
+    },
+    "ai": {
+      "off": "Pembacaan PDF dan hasil pindai sedang nonaktif. Spreadsheet dan ekspor Tally tetap berfungsi; PDF akan didaftarkan untuk ditambahkan secara manual.",
+      "reason": {
+        "ai_off_for_deployment": "Pembacaan dengan AI belum diaktifkan untuk EximFlow.",
+        "feature_off_for_deployment": "Pembacaan dokumen lama belum diaktifkan untuk EximFlow.",
+        "ai_off_for_workspace": "AI nonaktif untuk ruang kerja Anda.",
+        "feature_off_for_workspace": "Pembacaan dokumen lama nonaktif untuk ruang kerja Anda.",
+        "allowance_exhausted": "Kuota pembacaan AI sudah habis."
+      }
+    },
+    "upload": {
+      "title": "Letakkan file lama Anda di sini, atau pilih file",
+      "hint": "PDF, gambar, Excel, CSV, atau ekspor XML Tally. Hingga 200 file per impor.",
+      "progress": "Mengunggah {sent} dari {total} file",
+      "added": "{count, plural, other {# file ditambahkan}}",
+      "skipped": "{name} tidak ditambahkan: {reason}",
+      "notSent": "{count, plural, other {# file tidak diunggah.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Satu impor menampung paling banyak 200 file. Tidak ada yang tersimpan dari unggahan ini.",
+        "onboarding_import_closed": "Impor ini sudah selesai. Mulai impor baru untuk menambahkan file lain.",
+        "no_files": "Pilih setidaknya satu file untuk diunggah."
+      }
+    },
+    "files": {
+      "heading": "File",
+      "emptyTitle": "Belum ada file",
+      "emptyBody": "Letakkan dokumen lama Anda di atas dan kami akan mulai membacanya.",
+      "pages": "{count, plural, other {# halaman}}"
+    },
+    "file": {
+      "status": {
+        "queued": "Mengantre",
+        "reading": "Membaca…",
+        "read": "Sudah dibaca",
+        "readCount": "Sudah dibaca · {count, plural, other {# catatan}}",
+        "needs_manual": "Tambahkan manual",
+        "failed": "Gagal"
+      },
+      "needsManualHint": "Tambahkan ini secara manual, atau unggah spreadsheet.",
+      "mapColumns": "Petakan kolom",
+      "openWizard": "Buka panduan impor",
+      "open": "Buka file",
+      "notKept": "File ini tidak disimpan"
+    },
+    "reason": {
+      "ai_off": "Pembacaan PDF nonaktif — tambahkan secara manual",
+      "budget_reached": "Kuota pembacaan untuk impor ini sudah habis; tambahkan sisanya secara manual atau mulai impor baru",
+      "no_text": "Tidak ada teks yang ditemukan di file ini",
+      "render_failed": "File ini tidak dapat dibuka untuk dibaca",
+      "too_large": "File ini terlalu besar untuk dibaca",
+      "too_many_pages": "File ini memiliki terlalu banyak halaman untuk dibaca",
+      "unsupported_type": "Jenis file ini tidak dapat dibaca. Unggah PDF, gambar, Excel, CSV, atau ekspor XML Tally.",
+      "virus_found": "File ini diblokir oleh pemeriksaan virus dan tidak disimpan",
+      "empty": "File ini kosong",
+      "spreadsheet_kind_unclear": "Kami tidak dapat mengetahui isi spreadsheet ini. Buka panduan impor lalu pilih.",
+      "spreadsheet_unreadable": "Spreadsheet ini tidak dapat dibaca",
+      "tally_unreadable": "Ekspor Tally ini tidak dapat dibaca",
+      "read_failed": "Pembacaan file ini gagal. Coba unggah lagi.",
+      "not_supported_yet": "Pembacaan jenis file ini belum tersedia",
+      "unknown": "File ini tidak dapat dibaca"
+    },
+    "review": {
+      "empty": "Belum ada yang perlu diperiksa.",
+      "reading": "Pemeriksaan terbuka setelah pembacaan selesai.",
+      "line": "{kind}: {count} perlu diperiksa",
+      "kind": {
+        "party": "Mitra",
+        "product": "Produk",
+        "company_registration": "Registrasi",
+        "company_bank_account": "Rekening bank",
+        "numbering_series": "Seri penomoran"
+      }
+    }
   }
 }

@@ -229,5 +229,121 @@
     "data_import": "Importe ou adicione seus parceiros e produtos.",
     "channels": "Conecte uma conta de e-mail ou WhatsApp.",
     "trade_lanes": "Instale as regras de documentos para suas rotas comerciais."
+  },
+  "onboardingImport": {
+    "title": "Traga seus dados",
+    "entry": {
+      "title": "Traga seus documentos antigos",
+      "body": "Envie faturas antigas, listas de embalagem, listas do Excel ou uma exportação do Tally. Nós propomos seus compradores, fornecedores e produtos para você conferir.",
+      "open": "Começar"
+    },
+    "list": {
+      "intro": "Envie seus documentos antigos e confira o que encontramos antes de qualquer coisa ser adicionada.",
+      "start": "Iniciar uma importação",
+      "heading": "Suas importações",
+      "emptyTitle": "Nenhuma importação ainda",
+      "emptyBody": "Envie suas faturas antigas, listas ou uma exportação do Tally e nós propomos seus compradores, fornecedores e produtos",
+      "untitled": "Importação de {date}",
+      "filesRead": "{read} de {total} arquivos lidos",
+      "toReview": "{count} para conferir",
+      "created": "Iniciada {when}",
+      "more": "Mostrar mais"
+    },
+    "status": {
+      "reading": "Lendo arquivos",
+      "open": "Aberta",
+      "closed": "Concluída"
+    },
+    "noAccess": {
+      "title": "Sem acesso às importações",
+      "body": "Peça a alguém que possa editar os dados mestres"
+    },
+    "tabs": {
+      "label": "Seções da importação",
+      "files": "Arquivos",
+      "review": "Conferência"
+    },
+    "batch": {
+      "done": "Todas as importações",
+      "finish": "Concluir esta importação",
+      "finished": "Concluída",
+      "finishedNote": "Esta importação foi concluída. Inicie uma nova para adicionar mais arquivos.",
+      "finishWait": "Você poderá concluir quando a leitura terminar.",
+      "closeReading": "Alguns arquivos ainda estão sendo lidos. Conclua esta importação quando a leitura terminar.",
+      "closeChanged": "Esta importação mudou depois que você a abriu. Recarregue a página e tente de novo."
+    },
+    "ai": {
+      "off": "A leitura de arquivos PDF e digitalizações está desativada por enquanto. Planilhas e exportações do Tally continuam funcionando; os arquivos PDF serão listados para você adicionar manualmente.",
+      "reason": {
+        "ai_off_for_deployment": "A leitura por IA ainda não foi ativada no EximFlow.",
+        "feature_off_for_deployment": "A leitura de documentos antigos ainda não foi ativada no EximFlow.",
+        "ai_off_for_workspace": "A IA está desativada no seu espaço de trabalho.",
+        "feature_off_for_workspace": "A leitura de documentos antigos está desativada no seu espaço de trabalho.",
+        "allowance_exhausted": "A cota de leitura por IA acabou."
+      }
+    },
+    "upload": {
+      "title": "Solte aqui seus arquivos antigos ou escolha arquivos",
+      "hint": "PDF, imagens, Excel, CSV ou uma exportação XML do Tally. Até 200 arquivos por importação.",
+      "progress": "Enviando {sent} de {total} arquivos",
+      "added": "{count, plural, one {# arquivo adicionado} other {# arquivos adicionados}}",
+      "skipped": "{name} não foi adicionado: {reason}",
+      "notSent": "{count, plural, one {# arquivo não foi enviado.} other {# arquivos não foram enviados.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Uma importação aceita no máximo 200 arquivos. Nada deste envio foi salvo.",
+        "onboarding_import_closed": "Esta importação foi concluída. Inicie uma nova para adicionar mais arquivos.",
+        "no_files": "Escolha pelo menos um arquivo para enviar."
+      }
+    },
+    "files": {
+      "heading": "Arquivos",
+      "emptyTitle": "Nenhum arquivo ainda",
+      "emptyBody": "Solte seus documentos antigos acima e começaremos a lê-los.",
+      "pages": "{count, plural, one {# página} other {# páginas}}"
+    },
+    "file": {
+      "status": {
+        "queued": "Na fila",
+        "reading": "Lendo…",
+        "read": "Lido",
+        "readCount": "Lido · {count, plural, one {# registro} other {# registros}}",
+        "needs_manual": "Adicionar manualmente",
+        "failed": "Falhou"
+      },
+      "needsManualHint": "Adicione manualmente ou envie uma planilha.",
+      "mapColumns": "Mapear colunas",
+      "openWizard": "Abrir o assistente de importação",
+      "open": "Abrir arquivo",
+      "notKept": "Este arquivo não foi guardado"
+    },
+    "reason": {
+      "ai_off": "A leitura de arquivos PDF está desativada: adicione manualmente",
+      "budget_reached": "A cota de leitura desta importação acabou; adicione o restante manualmente ou inicie uma nova importação",
+      "no_text": "Nenhum texto foi encontrado neste arquivo",
+      "render_failed": "Este arquivo não pôde ser aberto para leitura",
+      "too_large": "Este arquivo é grande demais para ser lido",
+      "too_many_pages": "Este arquivo tem páginas demais para ser lido",
+      "unsupported_type": "Este tipo de arquivo não pode ser lido. Envie PDF, imagens, Excel, CSV ou uma exportação XML do Tally.",
+      "virus_found": "Este arquivo foi bloqueado pela verificação de vírus e não foi guardado",
+      "empty": "Este arquivo está vazio",
+      "spreadsheet_kind_unclear": "Não conseguimos saber o que esta planilha lista. Abra o assistente de importação e escolha.",
+      "spreadsheet_unreadable": "Esta planilha não pôde ser lida",
+      "tally_unreadable": "Esta exportação do Tally não pôde ser lida",
+      "read_failed": "A leitura deste arquivo falhou. Tente enviá-lo de novo.",
+      "not_supported_yet": "A leitura deste tipo de arquivo ainda não está disponível",
+      "unknown": "Este arquivo não pôde ser lido"
+    },
+    "review": {
+      "empty": "Nada para conferir ainda.",
+      "reading": "A conferência abre quando a leitura terminar.",
+      "line": "{kind}: {count} para conferir",
+      "kind": {
+        "party": "Parceiros",
+        "product": "Produtos",
+        "company_registration": "Inscrições",
+        "company_bank_account": "Contas bancárias",
+        "numbering_series": "Séries de numeração"
+      }
+    }
   }
 }
