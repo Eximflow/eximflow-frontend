@@ -138,6 +138,7 @@ export function insertQuotation(h: QuotationHeaderInput, lines: QuotationLine[])
     decision_reason: null,
     supersedes_id: h.supersedes_id ?? null,
     revision_reason: h.revision_reason ?? null,
+    source_approval_id: h.source_approval_id ?? null,
     sales_order_id: null,
     margin_approval: null,
     margin_approval_status: null,

@@ -1026,7 +1026,6 @@
     },
     "marginCosted": "核算利润",
     "marginActual": "截至目前的利润",
-    "needsRate": "需要汇率",
     "importNote": "进口应付款在采购应付款到位前手工记录。资金状态为{state}；请在“更改状态”中调整。",
     "scroll": "表格，可横向滚动"
   },

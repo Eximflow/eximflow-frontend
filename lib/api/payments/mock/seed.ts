@@ -232,6 +232,11 @@ export function buildMoneySeed(): MoneyState {
       createIncentive({ programme_code: "IGST_REFUND", shipment_id: ship(3), currency: "INR", expected_amount: "62880.00" }, at(-95));
       const c6 = createIncentive({ programme_code: "RODTEP", shipment_id: ship(6), currency: "INR", expected_amount: "115200.00", claim_deadline: day(330) }, at(-30));
       updateIncentive(c6.id, { status: "claimed", claimed_amount: "115200.00" }, c6.version);
+      // One claim whose amount the backend copied from the recorded shipping bill (#703): source "declaration".
+      const c6rec = db().incentives.find((x) => x.id === c6.id)!;
+      c6rec.claimed_amount_source = "declaration";
+      c6rec.declaration_ref ??= "4821937";
+      c6rec.declaration_date ??= day(-28);
       const c11 = createIncentive({ programme_code: "RODTEP", shipment_id: ship(11), currency: "INR", expected_amount: "27000.00" }, at(-190));
       const c11a = updateIncentive(c11.id, { status: "claimed", claimed_amount: "27000.00" }, c11.version);
       const c11b = updateIncentive(c11.id, { status: "sanctioned", scrip_ref: "RODTEP-SCRIP-2026-000814" }, c11a.version);

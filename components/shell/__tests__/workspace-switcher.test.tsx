@@ -105,4 +105,14 @@ describe("ACC-05 workspace switcher (#11)", () => {
     expect(clerkSetActive).not.toHaveBeenCalled();
     expect(order).toEqual(["push:/"]);
   });
+
+  it("ac2 demo mode: a person absent from the workspace signs in as its owner, with a toast (#60)", async () => {
+    const LAKE = { ...GULF, name: "Lakeshore Industrial Supply", slug: "lakeshore", external_org_id: "org_demo_lakeshore", country: "US" };
+    backend([LAKE]);
+    const value = session("demo", { subject: "demo_sales" });
+    renderIn(value, <WorkspaceList />);
+    fireEvent.click(await item("Lakeshore Industrial Supply"));
+    expect(await screen.findByText("Signed in as the owner: Sales isn't in this demo workspace")).toBeTruthy();
+    expect(value.signInDemo).toHaveBeenCalledWith("demo_sales", "org_demo_lakeshore");
+  });
 });

@@ -1026,7 +1026,6 @@
     },
     "marginCosted": "估算利潤率",
     "marginActual": "目前利潤率",
-    "needsRate": "需要匯率",
     "importNote": "進口應付款項會在採購應付款項功能推出前以人手記錄。款項目前狀態為{state}；請於「更改狀態」中推進。",
     "scroll": "表格可橫向捲動"
   },

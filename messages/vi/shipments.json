@@ -1026,7 +1026,6 @@
     },
     "marginCosted": "Lợi nhuận theo chi phí đã tính",
     "marginActual": "Lợi nhuận tính đến nay",
-    "needsRate": "Cần tỷ giá",
     "importNote": "Các khoản phải trả của lô nhập khẩu được ghi bằng tay cho đến khi có khoản phải trả từ mua hàng. Tiền đang ở {state}; chuyển từ Đổi trạng thái.",
     "scroll": "Bảng, cuộn ngang"
   },

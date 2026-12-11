@@ -631,6 +631,9 @@
     "toConfirm": "確定待ち"
   },
   "quotation": {
+    "fromApproval": "Purserで下書きし、承認画面で承認済み",
+    "fromPurserMark": "Purserで下書き",
+    "openApproval": "承認を開く",
     "revision": "改定 {n}",
     "addLines": "見積の価格を設定するため、明細を追加してください。",
     "byAmount": "金額",

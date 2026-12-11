@@ -1649,6 +1649,7 @@ export function createIncentive(body: IncentiveCreate, at?: string): Incentive {
     currency,
     expected_amount: body.expected_amount === undefined || body.expected_amount === null ? null : D.roundMoney(String(body.expected_amount), currency!),
     claimed_amount: body.claimed_amount === undefined || body.claimed_amount === null ? null : D.roundMoney(String(body.claimed_amount), currency!),
+    claimed_amount_source: body.claimed_amount === undefined || body.claimed_amount === null ? null : "person",
     received_amount: body.received_amount === undefined || body.received_amount === null ? null : D.roundMoney(String(body.received_amount), currency!),
     claim_deadline: body.claim_deadline ?? null,
     broker_party_id: body.broker_party_id ?? null,
@@ -1688,6 +1689,14 @@ export function updateIncentive(id: string, body: IncentiveUpdate, ifMatch?: str
   }
   for (const k of ["expected_amount", "claimed_amount", "received_amount"] as const) {
     if (body[k] !== undefined) next[k] = body[k] === null ? null : D.normalize(String(body[k]));
+  }
+  // A typed amount (or a clear) takes the source over; a body without the key leaves amount and source alone.
+  if (body.claimed_amount !== undefined) next.claimed_amount_source = body.claimed_amount === null ? null : "person";
+  // Backend #703: a currency change on a claim whose amount came from the shipping bill drops that amount and its source
+  // (the copied value was in the old currency). A person's own amount in the same request wins, so it is left alone.
+  if (body.claimed_amount === undefined && body.currency !== undefined && body.currency !== c.currency && c.claimed_amount_source === "declaration") {
+    next.claimed_amount = null;
+    next.claimed_amount_source = null;
   }
   if (body.declaration_data !== undefined && body.declaration_data !== null) next.declaration_data = { ...body.declaration_data } as Incentive["declaration_data"];
   const blockers = evaluateBlockers(programme, factsFor(next));

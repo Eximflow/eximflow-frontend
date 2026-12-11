@@ -1026,7 +1026,6 @@
     },
     "marginCosted": "Marge wie kalkuliert",
     "marginActual": "Marge bisher",
-    "needsRate": "Braucht einen Wechselkurs",
     "importNote": "Verbindlichkeiten aus Importen werden von Hand erfasst, bis die Einkaufsverbindlichkeiten eintreffen. Das Geld steht auf {state}; ändern Sie es über Status ändern.",
     "scroll": "Tabelle, seitlich scrollbar"
   },

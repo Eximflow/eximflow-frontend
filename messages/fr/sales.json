@@ -631,6 +631,9 @@
     "toConfirm": "À confirmer"
   },
   "quotation": {
+    "fromApproval": "Rédigée avec Purser et approuvée dans Validations",
+    "fromPurserMark": "Rédigée avec Purser",
+    "openApproval": "Ouvrir la validation",
     "revision": "Révision {n}",
     "addLines": "Ajoutez des lignes pour chiffrer le devis.",
     "byAmount": "Montant",

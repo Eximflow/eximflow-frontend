@@ -129,7 +129,8 @@
     "onHold": "In sospeso",
     "create": "Crea uno spazio di lavoro",
     "switched": "Passato a {name}",
-    "switchFailed": "Impossibile passare a {name}. Riprovi."
+    "switchFailed": "Impossibile passare a {name}. Riprovi.",
+    "demoFallback": "Accesso come titolare: il ruolo {role} non esiste in questo spazio di lavoro dimostrativo"
   },
   "topbar": {
     "breadcrumb": "Percorso",
