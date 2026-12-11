@@ -2017,5 +2017,75 @@
     "save": "Enregistrer",
     "saved": "{name} enregistré",
     "sinceRequired": "Indiquez la date à partir de laquelle cette entité entre dans le champ."
+  },
+  "drives": {
+    "empty": "Aucun lecteur cloud n'est encore disponible pour cet espace de travail.",
+    "cancel": "Annuler",
+    "states": {
+      "connected": "Connecté",
+      "connecting": "En attente de fin de connexion",
+      "needs_attention": "À reconnecter",
+      "not_connected": "Non connecté",
+      "unavailable": "Pas encore disponible"
+    },
+    "tileHelp": "Enregistrez les documents définitifs de vos expéditions dans {name} et choisissez-y des fichiers lors du téléversement.",
+    "connect": "Connecter {name}",
+    "openAgain": "Rouvrir la connexion",
+    "reconnect": "Reconnecter",
+    "finishHint": "Terminez la connexion à {name} dans le nouvel onglet. Cette page se met à jour toute seule.",
+    "reconnectHint": "{name} ne répond plus. Reconnectez-le pour continuer à enregistrer des documents.",
+    "folder": "Dossier : {folder}",
+    "noFolder": "Aucun dossier choisi pour l'instant",
+    "chooseFolder": "Choisir un dossier",
+    "changeFolder": "Modifier",
+    "folderSet": "Dossier des expéditions défini sur {folder}",
+    "disconnect": "Déconnecter",
+    "disconnectTitle": "Déconnecter {name} ?",
+    "disconnectBody": "EximFlow n'enregistrera plus de documents dans {name}. Les fichiers déjà présents sur le lecteur y restent.",
+    "disconnected": "{name} déconnecté",
+    "folderDialog": {
+      "title": "Choisir le dossier {name} pour les expéditions",
+      "description": "Chaque expédition est enregistrée dans son propre dossier à l'intérieur : dossier / année / référence de l'expédition.",
+      "use": "Utiliser « {folder} »",
+      "useNone": "Choisir un dossier"
+    },
+    "browser": {
+      "top": "Lecteur",
+      "path": "Chemin du dossier",
+      "emptyFolders": "Aucun dossier ici.",
+      "emptyFiles": "Rien ici pour l'instant.",
+      "more": "Charger plus"
+    },
+    "save": {
+      "title": "Lecteur cloud",
+      "description": "Documents définitifs de cette expédition, enregistrés sur votre propre lecteur.",
+      "action": "Enregistrer sur le lecteur",
+      "none": "Rien n'est encore enregistré sur un lecteur.",
+      "noDrive": "Aucun lecteur n'est encore connecté.",
+      "openIntegrations": "Ouvrir les intégrations",
+      "openApprovals": "Ouvrir les approbations",
+      "waiting": "En attente d'approbation",
+      "waitingToast": "Rien ne sera enregistré avant l'approbation",
+      "startedToast": "Enregistrement sur votre lecteur",
+      "scheduled": "Enregistrement dans {provider}",
+      "saved": "Enregistré dans {provider} · synchronisé {when}",
+      "keep": "Garder synchronisé",
+      "keepHint": "Enregistrer automatiquement les nouveaux documents définitifs de cette expédition.",
+      "keepOn": "Synchronisation active",
+      "keepOff": "Synchronisation désactivée",
+      "failed": "{count, plural, one {# document n'a pas pu être enregistré} other {# documents n'ont pas pu être enregistrés}}",
+      "dialogTitle": "Enregistrer les documents sur votre lecteur",
+      "dialogDescription": "Seuls les documents définitifs sont enregistrés. Rien n'est modifié ni supprimé sur le lecteur.",
+      "drive": "Lecteur",
+      "where": "Ils vont dans {provider} : {folder} / année / référence de l'expédition.",
+      "rootMissing": "Choisissez d'abord le dossier des expéditions dans Intégrations.",
+      "submit": "Le premier enregistrement d'une expédition nécessite une approbation.",
+      "approvalNote": "Enregistrer"
+    },
+    "picker": {
+      "none": "Aucun lecteur n'est encore connecté.",
+      "error": "Nous n'avons pas pu charger vos lecteurs. Réessayez.",
+      "hint": "Choisissez un fichier. Seul le fichier est copié dans EximFlow ; le lecteur n'est pas modifié."
+    }
   }
 }

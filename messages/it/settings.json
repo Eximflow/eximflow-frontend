@@ -2017,5 +2017,75 @@
     "save": "Salva",
     "saved": "{name} salvato",
     "sinceRequired": "Indichi da quando questa entità rientra nell'ambito."
+  },
+  "drives": {
+    "empty": "Per questo spazio di lavoro non ci sono ancora unità cloud disponibili.",
+    "cancel": "Annulla",
+    "states": {
+      "connected": "Collegata",
+      "connecting": "In attesa del completamento",
+      "needs_attention": "Da ricollegare",
+      "not_connected": "Non collegata",
+      "unavailable": "Non ancora disponibile"
+    },
+    "tileHelp": "Salva i documenti finali delle tue spedizioni su {name} e scegli i file da lì quando carichi.",
+    "connect": "Collega {name}",
+    "openAgain": "Riapri l'accesso",
+    "reconnect": "Ricollega",
+    "finishHint": "Completa l'accesso a {name} nella nuova scheda. Questa pagina si aggiorna da sola.",
+    "reconnectHint": "{name} non risponde più. Ricollega per continuare a salvare i documenti.",
+    "folder": "Cartella: {folder}",
+    "noFolder": "Nessuna cartella scelta",
+    "chooseFolder": "Scegli cartella",
+    "changeFolder": "Cambia",
+    "folderSet": "Cartella delle spedizioni impostata su {folder}",
+    "disconnect": "Scollega",
+    "disconnectTitle": "Scollegare {name}?",
+    "disconnectBody": "EximFlow smette di salvare documenti su {name}. I file già presenti sull'unità restano dove sono.",
+    "disconnected": "{name} scollegata",
+    "folderDialog": {
+      "title": "Scegli la cartella {name} per le spedizioni",
+      "description": "Ogni spedizione viene salvata in una propria cartella al suo interno: cartella / anno / riferimento della spedizione.",
+      "use": "Usa \"{folder}\"",
+      "useNone": "Scegli una cartella"
+    },
+    "browser": {
+      "top": "Unità",
+      "path": "Percorso della cartella",
+      "emptyFolders": "Nessuna cartella qui.",
+      "emptyFiles": "Ancora niente qui.",
+      "more": "Carica altro"
+    },
+    "save": {
+      "title": "Unità cloud",
+      "description": "Documenti finali di questa spedizione, salvati sulla tua unità.",
+      "action": "Salva sull'unità",
+      "none": "Ancora nulla salvato su un'unità.",
+      "noDrive": "Nessuna unità collegata.",
+      "openIntegrations": "Apri integrazioni",
+      "openApprovals": "Apri approvazioni",
+      "waiting": "In attesa di approvazione",
+      "waitingToast": "Non verrà salvato nulla finché non è approvato",
+      "startedToast": "Salvataggio sulla tua unità",
+      "scheduled": "Salvataggio su {provider}",
+      "saved": "Salvato su {provider} · sincronizzato {when}",
+      "keep": "Mantieni sincronizzato",
+      "keepHint": "Salva automaticamente i nuovi documenti finali di questa spedizione.",
+      "keepOn": "Sincronizzazione attiva",
+      "keepOff": "Sincronizzazione disattivata",
+      "failed": "{count, plural, one {# documento non è stato salvato} other {# documenti non sono stati salvati}}",
+      "dialogTitle": "Salva i documenti sulla tua unità",
+      "dialogDescription": "Vengono salvati solo i documenti finali. Sull'unità non viene modificato né eliminato nulla.",
+      "drive": "Unità",
+      "where": "Vanno su {provider}: {folder} / anno / riferimento della spedizione.",
+      "rootMissing": "Scegli prima in Integrazioni la cartella per le spedizioni.",
+      "submit": "Il primo salvataggio di una spedizione richiede un'approvazione.",
+      "approvalNote": "Salva"
+    },
+    "picker": {
+      "none": "Nessuna unità collegata.",
+      "error": "Non siamo riusciti a caricare le tue unità. Riprova.",
+      "hint": "Scegli un file. Viene copiato in EximFlow solo il file; l'unità non cambia."
+    }
   }
 }

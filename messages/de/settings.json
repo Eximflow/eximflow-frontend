@@ -2017,5 +2017,75 @@
     "save": "Speichern",
     "saved": "{name} gespeichert",
     "sinceRequired": "Geben Sie an, seit wann diese Einheit betroffen ist."
+  },
+  "drives": {
+    "empty": "Für diesen Arbeitsbereich sind noch keine Cloud-Laufwerke verfügbar.",
+    "cancel": "Abbrechen",
+    "states": {
+      "connected": "Verbunden",
+      "connecting": "Wartet auf Abschluss",
+      "needs_attention": "Muss neu verbunden werden",
+      "not_connected": "Nicht verbunden",
+      "unavailable": "Noch nicht verfügbar"
+    },
+    "tileHelp": "Speichern Sie die endgültigen Dokumente Ihrer Sendungen in {name} und wählen Sie beim Hochladen Dateien daraus.",
+    "connect": "{name} verbinden",
+    "openAgain": "Anmeldung erneut öffnen",
+    "reconnect": "Neu verbinden",
+    "finishHint": "Schließen Sie die Anmeldung bei {name} im neuen Tab ab. Diese Seite aktualisiert sich selbst.",
+    "reconnectHint": "{name} antwortet nicht mehr. Verbinden Sie neu, um weiter Dokumente zu speichern.",
+    "folder": "Ordner: {folder}",
+    "noFolder": "Noch kein Ordner gewählt",
+    "chooseFolder": "Ordner wählen",
+    "changeFolder": "Ändern",
+    "folderSet": "Sendungsordner auf {folder} gesetzt",
+    "disconnect": "Trennen",
+    "disconnectTitle": "{name} trennen?",
+    "disconnectBody": "EximFlow speichert keine Dokumente mehr in {name}. Dateien, die schon auf dem Laufwerk liegen, bleiben dort.",
+    "disconnected": "{name} getrennt",
+    "folderDialog": {
+      "title": "{name}-Ordner für Sendungen wählen",
+      "description": "Jede Sendung wird darin in einem eigenen Ordner gespeichert: Ordner / Jahr / Sendungsnummer.",
+      "use": "\"{folder}\" verwenden",
+      "useNone": "Ordner wählen"
+    },
+    "browser": {
+      "top": "Laufwerk",
+      "path": "Ordnerpfad",
+      "emptyFolders": "Hier gibt es keine Ordner.",
+      "emptyFiles": "Hier ist noch nichts.",
+      "more": "Mehr laden"
+    },
+    "save": {
+      "title": "Cloud-Laufwerk",
+      "description": "Endgültige Dokumente dieser Sendung, gespeichert auf Ihrem eigenen Laufwerk.",
+      "action": "Auf Laufwerk speichern",
+      "none": "Noch nichts auf einem Laufwerk gespeichert.",
+      "noDrive": "Noch kein Laufwerk verbunden.",
+      "openIntegrations": "Integrationen öffnen",
+      "openApprovals": "Freigaben öffnen",
+      "waiting": "Wartet auf Freigabe",
+      "waitingToast": "Es wird erst gespeichert, wenn die Freigabe da ist",
+      "startedToast": "Wird auf Ihrem Laufwerk gespeichert",
+      "scheduled": "Wird in {provider} gespeichert",
+      "saved": "In {provider} gespeichert · synchronisiert {when}",
+      "keep": "Synchron halten",
+      "keepHint": "Neue endgültige Dokumente dieser Sendung automatisch speichern.",
+      "keepOn": "Wird synchron gehalten",
+      "keepOff": "Synchronisierung ausgeschaltet",
+      "failed": "{count, plural, one {# Dokument konnte} other {# Dokumente konnten}} nicht gespeichert werden",
+      "dialogTitle": "Dokumente auf Ihrem Laufwerk speichern",
+      "dialogDescription": "Nur endgültige Dokumente werden gespeichert. Auf dem Laufwerk wird nichts geändert oder gelöscht.",
+      "drive": "Laufwerk",
+      "where": "Sie landen in {provider}: {folder} / Jahr / Sendungsnummer.",
+      "rootMissing": "Wählen Sie zuerst in den Integrationen den Ordner für Sendungen.",
+      "submit": "Das erste Speichern einer Sendung braucht eine Freigabe.",
+      "approvalNote": "Speichern"
+    },
+    "picker": {
+      "none": "Noch kein Laufwerk verbunden.",
+      "error": "Wir konnten Ihre Laufwerke nicht laden. Versuchen Sie es erneut.",
+      "hint": "Wählen Sie eine Datei. Nur die Datei wird nach EximFlow kopiert; das Laufwerk bleibt unverändert."
+    }
   }
 }

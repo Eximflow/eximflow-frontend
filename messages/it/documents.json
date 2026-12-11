@@ -271,7 +271,12 @@
     "reading": "Lettura in corso. Le chiederà di verificare ciò di cui l'IA non è sicura.",
     "typeFields": "Inserisca i suoi campi principali nella pagina del documento.",
     "openReview": "Revisiona",
-    "open": "Apri"
+    "open": "Apri",
+    "source": {
+      "label": "Da dove arriva il file",
+      "upload": "Carica",
+      "drive": "Dall'unità"
+    }
   },
   "requirements": {
     "problems": {
