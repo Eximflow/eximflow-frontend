@@ -480,5 +480,92 @@
     "fira_number": "Numéro IRM / FIRA",
     "buyer_name": "Acheteur",
     "buyer_country": "Pays de l’acheteur"
+  },
+  "igstCheck": {
+    "tab": "Contrôle du remboursement d'IGST",
+    "title": "Contrôle du remboursement d'IGST",
+    "noun": "shipping bills",
+    "monthLabel": "Mois",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "notAvailableTitle": "Le contrôle du remboursement d'IGST n'est pas disponible dans votre pays",
+    "notAvailableBody": "Il compare votre GSTR-1 aux remboursements d'IGST sur les exportations depuis l'Inde.",
+    "summary": "Résumé du rapprochement",
+    "uploadTitle": "GSTR-1 de {month}",
+    "noUpload": "Aucun GSTR-1 importé pour {month}",
+    "noUploadHint": "Importez le GSTR-1 de ce mois pour voir quels shipping bills concordent avant que la douane ne contrôle le remboursement.",
+    "gstin": "GSTIN {gstin}",
+    "version": "Version {version}",
+    "lineCount": "{count, plural, one {# ligne} other {# lignes}}",
+    "uploadedAt": "Importé {when}",
+    "dropHint": "Téléchargez le JSON du GSTR-1 depuis le portail GST",
+    "chosen": "Sélectionné : {name}",
+    "replaces": "Remplace la version {version} ; la version précédente est conservée.",
+    "uploadButton": "Importer le GSTR-1",
+    "uploading": "Import du GSTR-1…",
+    "uploaded": "GSTR-1 importé en version {version}.",
+    "alreadyCurrent": "Ce fichier est déjà la version actuelle.",
+    "otherMonth": "Ce fichier concerne {month}, ce mois est donc affiché maintenant.",
+    "earlierVersions": "Versions précédentes ({count})",
+    "earlierItem": "Version {version} · {gstin} · {filename} · importé {when}",
+    "status": {
+      "matched": "Concordant",
+      "mismatch": "Écart",
+      "missing_from_return": "Absent du GSTR-1",
+      "not_in_records": "Absent de vos données",
+      "no_return_uploaded": "Aucun GSTR-1 importé"
+    },
+    "col": {
+      "status": "Statut",
+      "shippingBill": "Shipping bill",
+      "invoice": "N° de facture",
+      "returnIgst": "IGST du GSTR-1",
+      "ourIgst": "IGST chez nous",
+      "problems": "Problèmes"
+    },
+    "problems": "{count, plural, one {# problème} other {# problèmes}}",
+    "emptyTitle": "Aucun shipping bill avec IGST payée ni exportation dans le GSTR-1 ce mois-ci",
+    "panelTitle": "Shipping bill {number}",
+    "diff": {
+      "field": "Champ",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "Erreur de remboursement probable",
+      "fix": "Correction"
+    },
+    "field": {
+      "declarationNumber": "Numéro du shipping bill",
+      "declarationDate": "Date du shipping bill",
+      "portCode": "Code du port",
+      "invoiceNumber": "Numéro de facture",
+      "invoiceDate": "Date de facture",
+      "taxAmount": "Montant d'IGST",
+      "taxPaid": "IGST payée",
+      "other": "Autre"
+    },
+    "yes": "Oui",
+    "no": "Non",
+    "noDiffs": {
+      "matched": "Tous les champs contrôlés sont identiques dans votre GSTR-1 et dans EximFlow.",
+      "mismatch": "Aucun écart de champ n'a été signalé pour ce shipping bill.",
+      "missing_from_return": "Ce shipping bill a de l'IGST payée dans EximFlow mais ne figure pas dans votre GSTR-1 du mois. La douane risque de retenir le remboursement tant qu'il n'est pas déclaré.",
+      "not_in_records": "Cette exportation figure dans votre GSTR-1 mais EximFlow n'a pas de shipping bill correspondant. Vérifiez le numéro et la date du shipping bill, ou ajoutez-le ici.",
+      "no_return_uploaded": "Importez le GSTR-1 de ce mois pour contrôler ce shipping bill."
+    },
+    "openShipment": "Ouvrir l'expédition",
+    "openClaim": "Ouvrir la demande",
+    "error": {
+      "tooLarge": "Le fichier est trop volumineux pour être importé.",
+      "format": "Seul le JSON du GSTR-1 du portail GST peut être importé ; les fichiers Excel ne sont pas acceptés.",
+      "unreadable": "Le fichier n'a pas pu être lu comme un GSTR-1.",
+      "unreadableReason": "Le fichier n'a pas pu être lu comme un GSTR-1 : {reason}",
+      "kindUnknown": "Ce type de déclaration n'est pas pris en charge.",
+      "taxIdUnknown": "Le GSTIN {taxId} n'est enregistré dans aucune de vos sociétés. Ajoutez-le dans Paramètres → Enregistrements.",
+      "taxIdAmbiguous": "Le GSTIN {taxId} est enregistré dans plusieurs de vos sociétés ; impossible de savoir à laquelle la déclaration appartient.",
+      "generic": "L'import n'a pas abouti. Réessayez.",
+      "conflict": "Quelqu'un a importé un GSTR-1 pour ce mois au même moment. Réessayez."
+    },
+    "alreadyCurrentMonth": "Ce fichier est déjà la version actuelle de {month}.",
+    "openRegistrations": "Ouvrir les enregistrements"
   }
 }

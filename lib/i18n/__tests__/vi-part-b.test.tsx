@@ -81,6 +81,9 @@ const vietnamese: Record<PartBNs, Tree> = {
 
 /** Keys whose Vietnamese value is identical to English. Each is a code, unit, brand, trade term or placeholder-only text. */
 const IDENTICAL_ALLOW: Record<string, string> = {
+  "proceeds.igstCheck.gstin": "GSTIN, the Indian tax registration number name, kept with its value",
+  "proceeds.igstCheck.diff.returnValue": "GSTR-1, the Indian return form name used as a column head",
+  "proceeds.igstCheck.diff.ourValue": "EximFlow, the product name used as a column head",
   "parties.channels.email": "loanword email, the catalogue wording for the channel",
   "parties.contacts.fields.email": "loanword email, the catalogue wording for the channel",
   "purchasing.send.email": "loanword email, the catalogue wording for the channel",
@@ -207,6 +210,8 @@ const SHARED_ALLOW = new Set<string>(
     "CTSH", "ECE", "EEI", "EGM", "ETA", "ETD", "EODC", "FBN", "FIRA", "IRM", "GCC", "ICS", "KYC", "LEO", "LUT", "MRN",
     "PCFC", "RVC", "RoDTEP", "SDS", "SECO", "THC", "WCO", "IGST", "CSL", "Halal", "Kosher", "UTR", "RFQ", "EmS", "UN",
     "email", "container", "pallet", "Excel", "tab", "Tab", "proforma", "checklist",
+    // IGST refund check (#355): the Indian return, tax registration, portal and file format names
+    "GSTR", "GSTIN", "GST", "JSON",
   ].map((w) => w.toLowerCase()),
 );
 

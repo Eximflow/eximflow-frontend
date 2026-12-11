@@ -94,6 +94,8 @@ const TOKEN_ALLOW = new Set<string>([
   "LEO", "MRN", "PCFC", "RVC", "SDS", "SECO", "THC", "WCO", "Air", "Command", "Control", "Enter", "Tab", "NUMBER", "PLACE",
   // Inspection agencies, product and assistant names
   "SGS", "Intertek", "Bureau", "Veritas", "EmS", "Purser", "EximFlow",
+  // IGST refund check (#355): the Indian return, tax registration, portal and file format names
+  "GSTR", "GSTIN", "GST", "JSON",
 ]);
 
 /** Traditional-only characters. Part A's list, extended with the terms the trade files could otherwise slip into. */

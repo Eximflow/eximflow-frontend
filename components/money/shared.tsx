@@ -16,6 +16,7 @@ import type { RuleProblem } from "@/lib/api/payments/logic";
 import { todayIn } from "@/lib/api/payments/dates";
 import { cn } from "@/lib/cn";
 import { formatMoney } from "@/lib/format";
+import { IGST_REFUND } from "@/lib/api/tax-returns/logic"; // #355
 import { useT } from "@/lib/i18n";
 import { usePermission } from "@/lib/permissions";
 import { useNow } from "@/lib/use-now";
@@ -204,12 +205,15 @@ export function ProceedsTabs() {
 
 export function IncentiveTabs() {
   const t = useProceedsT();
+  const { programmes, loading } = useHomePack(); // #355
   return (
     <SectionTabs
       label={t("nav.incentivesLabel")}
       tabs={[
         { href: "/payments/incentives", label: t("nav.claims"), prefix: false },
         { href: "/payments/incentives/scrips", label: t("nav.scrips") },
+        // --- #355 the IGST refund check: only where the home pack has the IGST refund programme
+        { href: "/payments/incentives/igst-check", label: t("igstCheck.tab"), hidden: !loading && !programmes.some((p) => p.code === IGST_REFUND) },
         { href: "/licences", label: t("nav.licences") },
         { href: "/compliance", label: t("nav.calendar"), prefix: false },
       ]}
