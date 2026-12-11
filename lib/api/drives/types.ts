@@ -14,6 +14,7 @@ export type DriveFolder = Schema<"DriveFolderRead">;
 export type DriveFile = Schema<"DriveFileRead">;
 export type ShipmentDriveSync = Schema<"ShipmentDriveSyncRead">;
 export type ShipmentDriveSyncs = Schema<"ShipmentDriveSyncsRead">;
+export type ShipmentDriveSyncUpdate = Schema<"ShipmentDriveSyncUpdate">;
 export type ShipmentDriveSyncStart = Schema<"ShipmentDriveSyncStart">;
 export type ShipmentDriveSyncStarted = Schema<"ShipmentDriveSyncStarted">;
 export type DriveSyncOutcome = Schema<"DriveSyncOutcome">;

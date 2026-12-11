@@ -2086,7 +2086,10 @@
       "approvalNote": "Enregistrer",
       "again": "Enregistrer à nouveau",
       "nothingToSave": "Aucun document définitif à enregistrer pour l'instant.",
-      "upToDateToast": "Tout ce qui est définitif est déjà sur votre lecteur."
+      "upToDateToast": "Tout ce qui est définitif est déjà sur votre lecteur.",
+      "staleToast": "Ce réglage a changé ailleurs. L'onglet affiche maintenant le réglage actuel.",
+      "notConnected": "Ce lecteur n'est plus connecté. Reconnectez-le dans Intégrations, puis enregistrez de nouveau cette expédition.",
+      "disconnectedNote": "Enregistré dans {provider} · ce lecteur a été déconnecté"
     },
     "picker": {
       "none": "Aucun lecteur n'est encore connecté.",
