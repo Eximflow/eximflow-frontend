@@ -298,6 +298,14 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
   tr: {
   },
   vi: {
+    ai: () => import("@/messages/vi/ai.json"),
+    documents: () => import("@/messages/vi/documents.json"),
+    portals: () => import("@/messages/vi/portals.json"),
+    print: () => import("@/messages/vi/print.json"),
+    purser: () => import("@/messages/vi/purser.json"),
+    reports: () => import("@/messages/vi/reports.json"),
+    "shipment-ops": () => import("@/messages/vi/shipment-ops.json"),
+    shipments: () => import("@/messages/vi/shipments.json"),
   },
   "zh-Hans": {
     ai: () => import("@/messages/zh-Hans/ai.json"),

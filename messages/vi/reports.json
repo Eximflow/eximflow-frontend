@@ -1,0 +1,973 @@
+{
+  "catalogue": {
+    "title": "Báo cáo",
+    "subtitle": "Mọi số liệu từ các bản ghi bạn đã lưu sẵn. Lọc, nhóm, vẽ biểu đồ, xuất, lưu và lên lịch.",
+    "search": "Tìm báo cáo",
+    "categories": {
+      "sales": "Bán hàng",
+      "shipments": "Lô hàng",
+      "money": "Tiền",
+      "compliance": "Tuân thủ"
+    },
+    "savedViews": "{count, plural, =0 {Chưa có chế độ xem đã lưu} one {# chế độ xem đã lưu} other {# chế độ xem đã lưu}}",
+    "schedules": "{count, plural, =0 {Chưa lên lịch} one {Gửi theo # lịch} other {Gửi theo # lịch}}",
+    "unavailable": {
+      "forbidden": "Vai trò của bạn không mở được báo cáo này",
+      "pack_not_enabled": "Không dùng trong các gói quốc gia của bạn"
+    },
+    "hiddenColumns": "{count, plural, one {# cột bị ẩn với vai trò của bạn} other {# cột bị ẩn với vai trò của bạn}}",
+    "dashboards": "Bảng điều khiển",
+    "schedulesLink": "Báo cáo đã lên lịch",
+    "ask": "Hỏi bằng lời",
+    "allReports": "Tất cả báo cáo",
+    "allSchedules": "Tất cả báo cáo đã lên lịch",
+    "noMatch": "Không có báo cáo nào khớp với “{q}”.",
+    "noSchedules": "Chưa có gì được lên lịch. Mở một báo cáo và chọn Lên lịch báo cáo này.",
+    "noViews": "Lưu một chế độ xem từ bất kỳ báo cáo nào để tìm lại ở đây.",
+    "openReport": "Mở báo cáo: {name}",
+    "pausedCount": "{count, plural, one {# lịch đang tạm dừng} other {# lịch đang tạm dừng}}",
+    "scheduled": "Sắp tới",
+    "subtitleShort": "Số liệu từ các bản ghi bạn đã lưu sẵn",
+    "waitingApproval": "{count, plural, one {# lịch đang chờ phê duyệt} other {# lịch đang chờ phê duyệt}}"
+  },
+  "reports": {
+    "order-book": {
+      "title": "Sổ đơn hàng",
+      "description": "Các đơn bán hàng đang mở theo từng dòng: đã đặt, đã giao và số dư, cùng độ trễ so với ngày giao hẹn."
+    },
+    "shipment-register": {
+      "title": "Sổ lô hàng",
+      "description": "Mọi lô hàng với ngày tháng, bốn luồng trạng thái và các ngoại lệ đang mở."
+    },
+    "pending-documents": {
+      "title": "Chứng từ đang chờ",
+      "description": "Các chứng từ yêu cầu chưa sẵn sàng, theo lô hàng, người phụ trách và hạn chót."
+    },
+    "ageing": {
+      "title": "Tuổi nợ phải thu",
+      "description": "Mỗi người mua còn nợ bao nhiêu, theo nhóm tuổi nợ, bằng tiền của hóa đơn và bằng tiền tệ cơ sở của bạn."
+    },
+    "realisation": {
+      "title": "Thu ngoại tệ đang chờ",
+      "description": "Các tờ khai xuất khẩu mà ngoại tệ chưa thu đủ, theo ngày đến hạn."
+    },
+    "incentives": {
+      "title": "Ưu đãi đang chờ",
+      "description": "Các đề nghị hưởng ưu đãi xuất khẩu theo chương trình và trạng thái, kèm số tiền còn sẽ về."
+    },
+    "export-register": {
+      "title": "Sổ tờ khai xuất khẩu",
+      "description": "Mọi hóa đơn xuất khẩu kèm tờ khai, cảng, người mua, mã HS, trị giá FOB, vận đơn và số tiền thu về."
+    },
+    "lc": {
+      "title": "Sổ thư tín dụng",
+      "description": "Các thư tín dụng cùng phần còn lại có thể rút và các hạn chót quan trọng: hết hạn, giao hàng chậm nhất, xuất trình."
+    },
+    "sales": {
+      "title": "Phân tích bán hàng",
+      "description": "Đơn hàng theo sản phẩm, quốc gia, người mua, nhân viên kinh doanh hoặc kỳ, so với kỳ trước."
+    },
+    "margin": {
+      "title": "Lợi nhuận theo lô hàng",
+      "description": "Lợi nhuận theo chi phí đã tính so với lợi nhuận thực tế của từng lô hàng, và chênh lệch đến từ đâu."
+    },
+    "freight": {
+      "title": "Cước và chi phí logistics",
+      "description": "Chi phí vận chuyển hàng theo tuyến, hãng vận chuyển và công ty giao nhận: theo container, thời gian vận chuyển và tỷ lệ đúng giờ."
+    },
+    "licences": {
+      "title": "Nghĩa vụ giấy phép",
+      "description": "Nghĩa vụ xuất khẩu theo giấy phép nhập khẩu miễn thuế: cần, đã thực hiện, còn lại và đến hạn khi nào."
+    }
+  },
+  "columns": {
+    "order-book": {
+      "order": "Đơn hàng",
+      "buyer": "Người mua",
+      "product": "Sản phẩm",
+      "ordered": "Đã đặt",
+      "shipped": "Đã giao",
+      "balance": "Số dư",
+      "fulfilment": "Đã giao %",
+      "balance_value": "Giá trị số dư",
+      "balance_value_base": "Giá trị số dư (cơ sở)",
+      "promised": "Ngày giao hẹn",
+      "delay_days": "Trễ",
+      "salesperson": "Nhân viên kinh doanh",
+      "status": "Trạng thái",
+      "order_date": "Ngày đặt hàng"
+    },
+    "shipment-register": {
+      "shipment": "Lô hàng",
+      "buyer": "Người mua",
+      "phase": "Giai đoạn",
+      "tracks": "Luồng",
+      "pol": "Cảng xếp hàng",
+      "pod": "Cảng dỡ hàng",
+      "mode": "Phương thức",
+      "carrier": "Hãng vận chuyển",
+      "etd": "ETD",
+      "eta": "ETA",
+      "atd": "Đã khởi hành",
+      "containers": "Container",
+      "exceptions": "Ngoại lệ",
+      "value": "Giá trị",
+      "value_base": "Giá trị (cơ sở)",
+      "owner": "Người phụ trách"
+    },
+    "pending-documents": {
+      "shipment": "Lô hàng",
+      "document": "Chứng từ",
+      "status": "Trạng thái",
+      "owner": "Người phụ trách",
+      "due": "Hạn chót",
+      "blocking": "Chặn việc giao hàng",
+      "buyer": "Người mua",
+      "etd": "ETD"
+    },
+    "ageing": {
+      "buyer": "Người mua",
+      "currency": "Tiền tệ",
+      "invoices": "Hóa đơn",
+      "current": "Chưa đến hạn",
+      "1_30": "1–30 ngày",
+      "31_60": "31–60 ngày",
+      "61_90": "61–90 ngày",
+      "90_plus": "Trên 90 ngày",
+      "total": "Tổng",
+      "total_base": "Tổng (cơ sở)",
+      "secured": "Được bảo đảm bằng L/C"
+    },
+    "realisation": {
+      "declaration": "Tờ khai",
+      "declaration_date": "Ngày tờ khai",
+      "shipment": "Lô hàng",
+      "buyer": "Người mua",
+      "invoice_value": "Giá trị hóa đơn",
+      "realised": "Đã nhận",
+      "outstanding": "Còn lại",
+      "outstanding_base": "Còn lại (cơ sở)",
+      "due": "Hạn thu",
+      "status": "Trạng thái",
+      "certificate": "Giấy chứng nhận"
+    },
+    "incentives": {
+      "declaration": "Tờ khai",
+      "shipment": "Lô hàng",
+      "scheme": "Chương trình",
+      "amount": "Số tiền",
+      "status": "Trạng thái",
+      "claimed_on": "Đề nghị ngày",
+      "credited_on": "Ghi có ngày",
+      "age_days": "Số ngày kể từ khi giao"
+    },
+    "export-register": {
+      "invoice": "Hóa đơn",
+      "invoice_date": "Ngày hóa đơn",
+      "declaration": "Tờ khai",
+      "declaration_date": "Ngày tờ khai",
+      "port": "Cảng",
+      "buyer": "Người mua",
+      "country": "Điểm đến",
+      "hs_code": "Mã HS",
+      "fob": "FOB",
+      "fob_base": "FOB (cơ sở)",
+      "bl": "Vận đơn (B/L)",
+      "realisation": "Số tiền thu về",
+      "certificate": "Giấy chứng nhận"
+    },
+    "lc": {
+      "lc": "L/C",
+      "buyer": "Bên yêu cầu",
+      "bank": "Ngân hàng phát hành",
+      "amount": "Số tiền",
+      "utilised": "Đã rút",
+      "balance": "Số dư",
+      "balance_base": "Số dư (cơ sở)",
+      "latest_shipment": "Giao hàng chậm nhất",
+      "expiry": "Hết hạn",
+      "presentation_days": "Số ngày xuất trình",
+      "status": "Trạng thái"
+    },
+    "sales": {
+      "dimension": "Tên",
+      "orders": "Đơn hàng",
+      "quantity": "Số lượng",
+      "value_base": "Giá trị (cơ sở)",
+      "previous_base": "Kỳ trước",
+      "change": "Thay đổi",
+      "share": "Tỷ trọng"
+    },
+    "margin": {
+      "shipment": "Lô hàng",
+      "buyer": "Người mua",
+      "revenue_base": "Doanh thu",
+      "costed_cost_base": "Chi phí đã tính",
+      "costed_margin": "Lợi nhuận đã tính",
+      "actual_cost_base": "Chi phí thực tế",
+      "actual_margin": "Lợi nhuận thực tế",
+      "variance_base": "Chênh lệch",
+      "variance_driver": "Nguyên nhân chính",
+      "etd": "ETD"
+    },
+    "freight": {
+      "shipment": "Lô hàng",
+      "lane": "Tuyến",
+      "carrier": "Hãng vận chuyển",
+      "forwarder": "Công ty giao nhận",
+      "teu": "TEU",
+      "freight_base": "Cước",
+      "local_base": "Phí tại chỗ",
+      "per_teu_base": "Mỗi TEU",
+      "transit_days": "Số ngày vận chuyển",
+      "on_time": "Đúng giờ",
+      "etd": "ETD"
+    },
+    "licences": {
+      "licence": "Giấy phép",
+      "type": "Loại",
+      "issued": "Ngày cấp",
+      "eo_required_base": "Nghĩa vụ",
+      "eo_fulfilled_base": "Đã thực hiện",
+      "eo_balance_base": "Còn phải xuất",
+      "fulfilled": "Đã thực hiện %",
+      "eo_deadline": "Nghĩa vụ kết thúc",
+      "status": "Trạng thái"
+    }
+  },
+  "filters": {
+    "order-book": {
+      "buyer": "Người mua",
+      "country": "Quốc gia người mua",
+      "salesperson": "Nhân viên kinh doanh",
+      "status": "Trạng thái",
+      "promised": "Ngày giao hẹn",
+      "delayed": "Chỉ đơn bị trễ",
+      "currency": "Tiền tệ"
+    },
+    "shipment-register": {
+      "phase": "Giai đoạn",
+      "etd": "ETD",
+      "buyer": "Người mua",
+      "country": "Quốc gia đến",
+      "carrier": "Hãng vận chuyển",
+      "mode": "Phương thức",
+      "has_exceptions": "Có ngoại lệ"
+    },
+    "pending-documents": {
+      "owner": "Người phụ trách",
+      "document": "Chứng từ",
+      "status": "Trạng thái",
+      "due": "Hạn chót",
+      "overdue": "Chỉ quá hạn",
+      "blocking": "Chỉ mục chặn"
+    },
+    "ageing": {
+      "currency": "Tiền tệ",
+      "overdue_only": "Chỉ quá hạn"
+    },
+    "realisation": {
+      "due": "Hạn thu",
+      "status": "Trạng thái",
+      "buyer": "Người mua",
+      "currency": "Tiền tệ",
+      "overdue": "Chỉ quá hạn"
+    },
+    "incentives": {
+      "scheme": "Chương trình",
+      "status": "Trạng thái",
+      "shipped": "Đã giao"
+    },
+    "export-register": {
+      "invoice_date": "Ngày hóa đơn",
+      "buyer": "Người mua",
+      "country": "Điểm đến",
+      "port": "Cảng",
+      "currency": "Tiền tệ",
+      "hs_code": "Mã HS bắt đầu bằng",
+      "realisation": "Số tiền thu về"
+    },
+    "lc": {
+      "status": "Trạng thái",
+      "expiry": "Hết hạn",
+      "buyer": "Bên yêu cầu",
+      "currency": "Tiền tệ"
+    },
+    "sales": {
+      "period": "Kỳ",
+      "compare": "So sánh với",
+      "country": "Quốc gia người mua",
+      "category": "Nhóm sản phẩm",
+      "salesperson": "Nhân viên kinh doanh"
+    },
+    "margin": {
+      "etd": "ETD",
+      "buyer": "Người mua",
+      "below_costed": "Dưới lợi nhuận đã tính"
+    },
+    "freight": {
+      "etd": "ETD",
+      "carrier": "Hãng vận chuyển",
+      "forwarder": "Công ty giao nhận",
+      "mode": "Phương thức"
+    },
+    "licences": {
+      "type": "Loại",
+      "status": "Trạng thái",
+      "eo_deadline": "Nghĩa vụ kết thúc"
+    },
+    "ui": {
+      "any": "Bất kỳ",
+      "clearOne": "Xóa {name}",
+      "contains": "Chứa…",
+      "filters": "Bộ lọc",
+      "filtersCount": "Bộ lọc ({count})",
+      "find": "Tìm",
+      "from": "từ {date}",
+      "noChoices": "Không có gì để chọn",
+      "openSheet": "{count, plural, =0 {Mở bộ lọc} one {Mở bộ lọc, # mục} other {Mở bộ lọc, # mục}}",
+      "showResults": "Xem kết quả",
+      "startsWith": "Bắt đầu bằng…",
+      "until": "đến {date}"
+    }
+  },
+  "groupBy": {
+    "order-book": {
+      "buyer": "Người mua",
+      "product": "Sản phẩm",
+      "salesperson": "Nhân viên kinh doanh",
+      "country": "Quốc gia người mua",
+      "promised_month": "Tháng giao hẹn"
+    },
+    "shipment-register": {
+      "phase": "Giai đoạn",
+      "buyer": "Người mua",
+      "carrier": "Hãng vận chuyển",
+      "country": "Quốc gia đến",
+      "etd_month": "Tháng ETD"
+    },
+    "pending-documents": {
+      "shipment": "Lô hàng",
+      "owner": "Người phụ trách",
+      "document": "Chứng từ",
+      "status": "Trạng thái"
+    },
+    "ageing": {
+      "currency": "Tiền tệ"
+    },
+    "realisation": {
+      "due_month": "Tháng đến hạn",
+      "buyer": "Người mua",
+      "currency": "Tiền tệ",
+      "status": "Trạng thái"
+    },
+    "incentives": {
+      "scheme": "Chương trình",
+      "status": "Trạng thái",
+      "shipped_month": "Tháng giao hàng"
+    },
+    "export-register": {
+      "invoice_month": "Tháng hóa đơn",
+      "buyer": "Người mua",
+      "country": "Điểm đến",
+      "port": "Cảng",
+      "hs_chapter": "Chương HS"
+    },
+    "lc": {
+      "buyer": "Bên yêu cầu",
+      "bank": "Ngân hàng phát hành",
+      "currency": "Tiền tệ",
+      "status": "Trạng thái",
+      "expiry_month": "Tháng hết hạn"
+    },
+    "sales": {
+      "product": "Sản phẩm",
+      "category": "Nhóm",
+      "country": "Quốc gia",
+      "buyer": "Người mua",
+      "salesperson": "Nhân viên kinh doanh",
+      "month": "Tháng",
+      "quarter": "Quý"
+    },
+    "margin": {
+      "buyer": "Người mua",
+      "etd_month": "Tháng ETD",
+      "variance_driver": "Nguyên nhân chính"
+    },
+    "freight": {
+      "lane": "Tuyến",
+      "carrier": "Hãng vận chuyển",
+      "forwarder": "Công ty giao nhận",
+      "etd_month": "Tháng ETD"
+    },
+    "licences": {
+      "type": "Loại",
+      "status": "Trạng thái"
+    }
+  },
+  "status": {
+    "planning": "Lên kế hoạch",
+    "pre_shipment": "Trước giao hàng",
+    "in_transit": "Đang vận chuyển",
+    "post_shipment": "Sau giao hàng",
+    "closed": "Đã đóng",
+    "on_hold": "Tạm giữ",
+    "confirmed": "Đã xác nhận",
+    "part_shipped": "Đã giao một phần",
+    "missing": "Thiếu",
+    "draft": "Bản nháp",
+    "in_review": "Đang rà soát",
+    "rejected": "Bị từ chối",
+    "open": "Đang mở",
+    "part_realised": "Đã thu một phần",
+    "overdue": "Quá hạn",
+    "extension_requested": "Đã xin gia hạn",
+    "realised": "Đã nhận",
+    "not_claimed": "Chưa đề nghị",
+    "claimed": "Đã đề nghị",
+    "sanctioned": "Đã phê duyệt",
+    "credited": "Đã ghi có",
+    "advised": "Đã thông báo",
+    "partly_utilised": "Đã rút một phần",
+    "fully_utilised": "Đã rút hết",
+    "expired": "Đã hết hạn",
+    "eo_fulfilled": "Đã đáp ứng nghĩa vụ",
+    "redeemed": "Đã thanh lý",
+    "lapsed": "Đã mất hiệu lực",
+    "sea_fcl": "Đường biển, nguyên container",
+    "sea_lcl": "Đường biển, container ghép",
+    "air": "Đường hàng không",
+    "freight": "Cước",
+    "purchase": "Chi phí mua hàng",
+    "fx": "Tỷ giá",
+    "duties": "Thuế",
+    "other": "Khác",
+    "none": "Không thay đổi"
+  },
+  "documents": {
+    "commercial_invoice": "Hóa đơn thương mại",
+    "packing_list": "Phiếu đóng gói",
+    "certificate_of_origin": "Giấy chứng nhận xuất xứ (C/O)",
+    "bill_of_lading": "Vận đơn (B/L)",
+    "insurance_certificate": "Giấy chứng nhận bảo hiểm",
+    "phytosanitary": "Giấy chứng nhận kiểm dịch thực vật",
+    "inspection_certificate": "Giấy chứng nhận giám định",
+    "shipping_instructions": "Chỉ dẫn vận chuyển (SI)",
+    "vgm": "Khối lượng bì tổng đã xác minh (VGM)"
+  },
+  "schemes": {
+    "rodtep": "RoDTEP",
+    "drawback": "Hoàn thuế nhập khẩu (duty drawback)",
+    "rosctl": "RoSCTL"
+  },
+  "licenceTypes": {
+    "advance_authorisation": "Giấy phép ứng trước (Advance Authorisation)",
+    "epcg": "EPCG"
+  },
+  "buckets": {
+    "current": "Chưa đến hạn",
+    "1_30": "1–30 ngày",
+    "31_60": "31–60 ngày",
+    "61_90": "61–90 ngày",
+    "90_plus": "Trên 90 ngày"
+  },
+  "compare": {
+    "previous_period": "Kỳ trước",
+    "previous_year": "Cùng kỳ năm trước",
+    "none": "Không so sánh"
+  },
+  "presets": {
+    "today": "Hôm nay",
+    "last_7": "7 ngày qua",
+    "last_30": "30 ngày qua",
+    "last_90": "90 ngày qua",
+    "next_30": "30 ngày tới",
+    "this_month": "Tháng này",
+    "last_month": "Tháng trước",
+    "this_quarter": "Quý này",
+    "last_quarter": "Quý trước",
+    "this_fy": "Năm tài chính này",
+    "last_fy": "Năm tài chính trước",
+    "ytd": "Từ đầu năm đến nay",
+    "custom": "Khoảng tùy chọn"
+  },
+  "viewer": {
+    "asOf": "Tính đến {date} · {zone}",
+    "rows": "{count, plural, =0 {Không có dòng} one {# dòng} other {# dòng}}",
+    "groupBy": "Nhóm theo",
+    "noGrouping": "Không nhóm",
+    "sort": "Sắp xếp",
+    "columns": "Cột",
+    "show": {
+      "table": "Bảng",
+      "chart": "Biểu đồ",
+      "both": "Biểu đồ và bảng",
+      "bothShort": "Cả hai"
+    },
+    "total": "Tổng",
+    "subtotal": "Tiểu tính",
+    "other": "Khác",
+    "baseNote": "Số liệu tiền tệ cơ sở theo tỷ giá {source} ngày {date}",
+    "notes": "Ghi chú về các số liệu này",
+    "chartPartial": "Biểu đồ chỉ gồm {count} dòng đầu. Thu hẹp bộ lọc để xem đủ.",
+    "missingRates": "Không có tỷ giá cho {currencies}. Các số tiền này không được tính vào tổng tiền tệ cơ sở.",
+    "hiddenForRole": "Ẩn với vai trò của bạn",
+    "loadMore": "Xem thêm dòng",
+    "empty": {
+      "title": "Không có gì khớp với các bộ lọc này",
+      "body": "Xóa một bộ lọc hoặc mở rộng ngày.",
+      "clear": "Xóa bộ lọc",
+      "nothing": "Báo cáo này chưa có gì."
+    },
+    "notAvailable": {
+      "forbidden": "Báo cáo này cần một quyền mà vai trò của bạn không có.",
+      "pack": "Báo cáo này chỉ áp dụng cho {packs}.",
+      "packTitle": "Không dùng trong không gian làm việc này"
+    },
+    "openRecord": "Mở {ref}",
+    "days": "{count, plural, one {# ngày} other {# ngày}}",
+    "late": "{count, plural, one {Trễ # ngày} other {Trễ # ngày}}",
+    "left": "{count, plural, one {Còn # ngày} other {Còn # ngày}}",
+    "rate": "{rate} ngày {date}",
+    "addRate": "Thêm tỷ giá",
+    "agg": {
+      "avg": "trung bình",
+      "max": "dài nhất"
+    },
+    "analyseBy": "Phân tích theo",
+    "backToReports": "Quay lại báo cáo",
+    "chartLabel": "Biểu đồ",
+    "copyLink": "Sao chép liên kết",
+    "inTime": "trong {when}",
+    "linkCopied": "Đã sao chép liên kết",
+    "linkFailed": "Không sao chép được liên kết",
+    "matching": "Dòng",
+    "missed": "trễ {when}",
+    "more": "Thao tác khác",
+    "no": "Không",
+    "yes": "Có",
+    "notStated": "Chưa nêu",
+    "print": "In",
+    "rateItem": "1 {currency} = {rate} {base}",
+    "rateSource": "Tỷ giá",
+    "resetColumns": "Đặt lại mặc định",
+    "rowsOf": "{count} trên {total} dòng",
+    "search": "Tìm trong báo cáo này",
+    "searchPlaceholder": "Tìm",
+    "showLabel": "Hiện",
+    "tableLabel": "Dòng",
+    "today": "Đến hạn hôm nay",
+    "tryAgain": "Thử lại",
+    "updated": "Vừa cập nhật",
+    "lanes": {
+      "ops": "Vận hành",
+      "documents": "Chứng từ",
+      "money": "Tiền",
+      "regulatory": "Thủ tục"
+    },
+    "trackState": {
+      "done": "xong",
+      "active": "đang thực hiện",
+      "waiting": "đang chờ",
+      "blocked": "bị chặn",
+      "not_started": "chưa bắt đầu"
+    },
+    "salesPeriodHint": "Chọn một kỳ để so sánh từng số liệu với kỳ trước.",
+    "salesCompareFy": "Năm tài chính này so với năm trước"
+  },
+  "views": {
+    "title": "Chế độ xem đã lưu",
+    "save": "Lưu chế độ xem",
+    "saveChanges": "Lưu thay đổi",
+    "saveAs": "Lưu thành chế độ xem mới",
+    "rename": "Đổi tên",
+    "delete": "Xóa chế độ xem",
+    "name": "Tên chế độ xem",
+    "scope": {
+      "user": "Chỉ mình tôi",
+      "team": "Mọi người trong không gian làm việc"
+    },
+    "deleteConfirm": "Xóa “{name}”?",
+    "inUse": "Báo cáo hoặc bảng điều khiển đã lên lịch vẫn đang dùng chế độ xem này. Hãy đổi chúng trước.",
+    "saved": "Đã lưu chế độ xem",
+    "deleted": "Đã xóa chế độ xem",
+    "unsaved": "Thay đổi chưa lưu",
+    "cancel": "Hủy",
+    "default": "Chế độ xem mặc định",
+    "deleteHelp": "Mọi người được chia sẻ sẽ mất chế độ xem này. Báo cáo và dữ liệu không thay đổi.",
+    "gotIt": "Đã hiểu",
+    "inUseTitle": "Chế độ xem này vẫn đang được dùng",
+    "menuLabel": "Chế độ xem đã lưu: {name}",
+    "nameRequired": "Đặt tên cho chế độ xem",
+    "teamRestricted": "Chế độ xem của nhóm không được có cột số tiền hoặc chi phí",
+    "saveHelp": "Giữ bộ lọc, cách nhóm, sắp xếp, cột và biểu đồ.",
+    "saveTitle": "Lưu chế độ xem này",
+    "teamShort": "Nhóm",
+    "updatedAgo": "cập nhật {when}",
+    "who": "Ai xem được"
+  },
+  "export": {
+    "action": "Xuất",
+    "format": {
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "pdf": "PDF"
+    },
+    "preparing": "Đang chuẩn bị {name}…",
+    "ready": "{name} đã sẵn sàng",
+    "download": "Tải về",
+    "failed": "Việc xuất chưa hoàn tất. Thử lại.",
+    "scope": "Các cột như đang hiển thị, đã áp dụng bộ lọc",
+    "errors": {
+      "formatNotAllowed": "Báo cáo này không thể xuất theo định dạng đó.",
+      "tooManyRowsForPdf": "PDF chứa tối đa 2.000 dòng. Hãy xuất sang Excel.",
+      "tooManyColumnsForPdf": "PDF chứa tối đa 14 cột. Hãy ẩn bớt hoặc xuất sang Excel.",
+      "nothingToExport": "Không có dòng nào để xuất."
+    },
+    "short": {
+      "formatNotAllowed": "Không dùng cho báo cáo này",
+      "tooManyRowsForPdf": "Quá nhiều dòng",
+      "tooManyColumnsForPdf": "Quá nhiều cột",
+      "nothingToExport": "Không có dòng"
+    }
+  },
+  "schedule": {
+    "title": "Lên lịch báo cáo",
+    "list": "Báo cáo đã lên lịch",
+    "new": "Lên lịch báo cáo này",
+    "edit": "Sửa lịch",
+    "name": "Tên",
+    "report": "Báo cáo",
+    "view": "Chế độ xem đã lưu",
+    "dashboard": "Bảng điều khiển",
+    "frequency": {
+      "daily": "Mỗi ngày",
+      "weekly": "Mỗi tuần",
+      "monthly": "Mỗi tháng"
+    },
+    "weekdays": "Vào",
+    "dayOfMonth": "Vào ngày",
+    "lastDay": "Ngày cuối cùng của tháng",
+    "time": "Lúc",
+    "timezone": "Múi giờ",
+    "format": "Gửi dưới dạng",
+    "recipients": "Gửi đến",
+    "addRecipient": "Thêm người hoặc email",
+    "subject": "Tiêu đề",
+    "message": "Nội dung",
+    "skipIfEmpty": "Không gửi khi báo cáo trống",
+    "external": "Ngoài công ty",
+    "needsApproval": "Email ngoài công ty cần được phê duyệt trước lần gửi đầu tiên.",
+    "create": "Lên lịch báo cáo",
+    "createForApproval": "Lên lịch và xin phê duyệt",
+    "saveChanges": "Lưu thay đổi",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "sendNow": "Gửi ngay",
+    "archive": "Lưu trữ",
+    "restore": "Khôi phục",
+    "approve": "Phê duyệt lịch",
+    "reject": "Từ chối",
+    "rejectReason": "Vì sao không duyệt?",
+    "nextRun": "Tiếp theo: {when}",
+    "lastRun": "Gửi gần nhất {when}",
+    "never": "Chưa gửi",
+    "status": {
+      "pending_approval": "Đang chờ phê duyệt",
+      "active": "Đang chạy",
+      "paused": "Tạm dừng",
+      "rejected": "Bị từ chối",
+      "archived": "Đã lưu trữ"
+    },
+    "runStatus": {
+      "sent": "Đã gửi",
+      "skipped_empty": "Bỏ qua (không có dòng)",
+      "failed": "Thất bại"
+    },
+    "runs": "Lần gửi gần đây",
+    "trigger": {
+      "schedule": "Theo lịch",
+      "manual": "Gửi bằng tay"
+    },
+    "sent": "Đã gửi cho {count, plural, one {# người} other {# người}}",
+    "errors": {
+      "nameRequired": "Đặt tên",
+      "nameTooLong": "Rút ngắn tên",
+      "targetRequired": "Chọn một báo cáo hoặc bảng điều khiển",
+      "cadenceRequired": "Chọn thời điểm gửi",
+      "timeInvalid": "Nhập giờ như 08:30",
+      "timezoneInvalid": "Chọn một múi giờ",
+      "weekdaysRequired": "Chọn ít nhất một ngày",
+      "weekdaysInvalid": "Chọn các ngày trong tuần",
+      "dayOfMonthInvalid": "Chọn một ngày từ 1 đến 28, hoặc ngày cuối cùng",
+      "frequencyInvalid": "Chọn hằng ngày, hằng tuần hoặc hằng tháng",
+      "formatNotAllowed": "Báo cáo này không thể gửi theo định dạng đó",
+      "recipientsRequired": "Thêm ít nhất một người nhận",
+      "tooManyRecipients": "Tối đa 20 người nhận",
+      "emailInvalid": "Nhập một địa chỉ email",
+      "emailDuplicate": "Địa chỉ này đã có trong danh sách",
+      "subjectTooLong": "Rút ngắn tiêu đề",
+      "messageTooLong": "Rút ngắn nội dung"
+    },
+    "actionsFor": "Thao tác cho {name}",
+    "approved": "Đã phê duyệt. Lịch sẽ gửi đúng giờ từ bây giờ.",
+    "archived": "Đã lưu trữ lịch",
+    "cadence": {
+      "daily": "Mỗi ngày lúc {time}",
+      "weekly": "{days} lúc {time}",
+      "monthly": "Ngày {day} hằng tháng lúc {time}",
+      "monthlyLast": "Ngày cuối cùng hằng tháng lúc {time}"
+    },
+    "chooseReport": "Chọn một báo cáo",
+    "cols": {
+      "name": "Tên",
+      "what": "Gửi",
+      "when": "Khi nào",
+      "to": "Đến",
+      "status": "Trạng thái",
+      "next": "Lần gửi tới",
+      "last": "Gửi gần nhất",
+      "actions": "Thao tác"
+    },
+    "days": {
+      "1": "Thứ Hai",
+      "2": "Thứ Ba",
+      "3": "Thứ Tư",
+      "4": "Thứ Năm",
+      "5": "Thứ Sáu",
+      "6": "Thứ Bảy",
+      "7": "Chủ Nhật"
+    },
+    "daysShort": {
+      "1": "T2",
+      "2": "T3",
+      "3": "T4",
+      "4": "T5",
+      "5": "T6",
+      "6": "T7",
+      "7": "CN"
+    },
+    "defaultView": "Báo cáo như khi mở",
+    "editAndAsk": "Sửa và xin phê duyệt lại",
+    "help": "Báo cáo được gửi dưới dạng tệp với bộ lọc của chế độ xem bạn chọn.",
+    "insideOnly": "Chỉ người trong không gian làm việc của bạn nhận được.",
+    "listMeta": "Báo cáo và bảng điều khiển được gửi qua email theo lịch",
+    "namePlaceholder": "ví dụ: Sổ đơn hàng thứ Hai",
+    "noNextRun": "Chọn thời điểm gửi để xem lần gửi tiếp theo.",
+    "none": "Chưa có lịch nào",
+    "noneMatch": "Không có lịch nào khớp",
+    "noneBody": "Gửi email báo cáo hoặc bảng điều khiển mỗi ngày, tuần hoặc tháng. Địa chỉ ngoài công ty cần được phê duyệt trước.",
+    "outsideCount": "{count, plural, one {# bên ngoài} other {# bên ngoài}}",
+    "paused": "Đã tạm dừng lịch",
+    "pendingBanner": "Đang chờ người phê duyệt. Chưa có gì được gửi cho đến khi duyệt.",
+    "quick": {
+      "all": "Tất cả",
+      "mine": "Của tôi",
+      "archived": "Đã lưu trữ",
+      "label": "Hiện"
+    },
+    "recipientsHint": "Người trong không gian làm việc, hoặc địa chỉ email bất kỳ. Nhấn Enter sau mỗi người.",
+    "rejectTitle": "Từ chối “{name}”?",
+    "rejected": "Đã từ chối lịch",
+    "rejectedBanner": "Bị từ chối: {reason}",
+    "removeRecipient": "Gỡ {name}",
+    "reopens": "Bạn đã thêm một địa chỉ ngoài công ty. Lịch sẽ chờ phê duyệt lại trước khi gửi.",
+    "restored": "Đã khôi phục lịch. Lịch tạm dừng cho đến khi bạn tiếp tục.",
+    "resumed": "Đã tiếp tục lịch",
+    "saveForApproval": "Lưu và xin phê duyệt",
+    "saved": "Đã lên lịch báo cáo",
+    "savedPending": "Đã lên lịch. Lịch chờ phê duyệt trước lần gửi đầu tiên.",
+    "search": "Tìm lịch",
+    "sendBlocked": "Đang chờ phê duyệt",
+    "short": "Lịch",
+    "unsavedView": "Thay đổi chưa lưu của chế độ xem này không nằm trong lịch. Hãy lưu chế độ xem trước để gửi đúng những gì bạn thấy.",
+    "what": "Gửi gì",
+    "when": "Khi nào",
+    "whenEmpty": "Khi trống",
+    "yourTime": "{when} theo giờ của bạn",
+    "noneMatchBody": "Thử bộ lọc khác, hoặc xóa nội dung tìm kiếm.",
+    "showAll": "Xem tất cả lịch"
+  },
+  "dashboard": {
+    "title": "Bảng điều khiển",
+    "new": "Bảng điều khiển mới",
+    "edit": "Sửa bảng điều khiển",
+    "done": "Xong",
+    "addWidget": "Thêm tiện ích",
+    "removeWidget": "Gỡ tiện ích",
+    "moveUp": "Di chuyển lên",
+    "moveDown": "Di chuyển xuống",
+    "makeDefault": "Đặt làm mặc định của nhóm",
+    "default": "Mặc định của nhóm",
+    "scope": {
+      "user": "Chỉ mình tôi",
+      "team": "Mọi người trong không gian làm việc"
+    },
+    "kinds": {
+      "kpi": "Số",
+      "chart": "Biểu đồ",
+      "table": "Bảng"
+    },
+    "sizes": {
+      "s": "Nhỏ",
+      "m": "Vừa",
+      "l": "Rộng"
+    },
+    "measure": "Hiện",
+    "groupBy": "Theo",
+    "compare": "So sánh với kỳ trước",
+    "vsPrevious": "{change} so với kỳ trước",
+    "archive": "Lưu trữ bảng điều khiển",
+    "archived": "Đã lưu trữ bảng điều khiển",
+    "inUse": "Các báo cáo đã lên lịch vẫn gửi email bảng điều khiển này. Hãy đổi chúng trước.",
+    "empty": {
+      "title": "Chưa có tiện ích",
+      "body": "Thêm số, biểu đồ và bảng từ bất kỳ báo cáo nào."
+    },
+    "errors": {
+      "nameRequired": "Đặt tên",
+      "nameTooLong": "Rút ngắn tên",
+      "nameTaken": "Đã có bảng điều khiển với tên này",
+      "tooManyWidgets": "Một bảng điều khiển chứa tối đa 12 tiện ích",
+      "unknownReport": "Chọn một báo cáo",
+      "kindInvalid": "Chọn loại tiện ích",
+      "measureInvalid": "Chọn một số để hiện",
+      "groupByInvalid": "Báo cáo này không thể nhóm theo cách đó",
+      "groupByRequired": "Chọn nhóm để vẽ biểu đồ",
+      "teamNotAllowed": "Chỉ quản trị viên không gian làm việc mới tạo bảng điều khiển cho mọi người.",
+      "defaultNotAllowed": "Chỉ quản trị viên không gian làm việc mới đặt được bảng điều khiển mặc định của nhóm."
+    },
+    "add": "Thêm tiện ích",
+    "addHelp": "Chọn báo cáo, nội dung hiện và kích thước.",
+    "all": "Tất cả bảng điều khiển",
+    "anyTime": "Mọi thời điểm",
+    "archiveConfirm": "Lưu trữ “{name}”?",
+    "archiveHelp": "Bảng sẽ biến mất khỏi danh sách với mọi người. Bạn có thể khôi phục sau.",
+    "archivedBanner": "Bảng điều khiển này đã được lưu trữ. Khôi phục để dùng lại.",
+    "compareNeedsPeriod": "Chọn một kỳ trước.",
+    "copyOf": "Bản sao của {name}",
+    "count": "Số dòng",
+    "create": "Tạo bảng điều khiển",
+    "defaultSet": "Giờ là bảng điều khiển mặc định của nhóm",
+    "duplicate": "Nhân bản",
+    "editHelp": "{count, plural, one {# tiện ích} other {# tiện ích}} · thay đổi được lưu khi bạn làm. Phím Alt + mũi tên để di chuyển tiện ích.",
+    "inUseTitle": "Vẫn được gửi email theo lịch",
+    "kind": "Hiện dưới dạng",
+    "moveDownNamed": "Di chuyển {name} xuống",
+    "moveUpNamed": "Di chuyển {name} lên",
+    "name": "Tên",
+    "noPrevious": "Không có số liệu cho kỳ trước",
+    "none": "Chưa có bảng điều khiển nào",
+    "notAvailable": "Báo cáo này không khả dụng trong không gian làm việc này.",
+    "openFull": "Mở bảng điều khiển",
+    "openReport": "Mở báo cáo",
+    "openReportFor": "Mở báo cáo của {name}",
+    "period": "Kỳ",
+    "removeNamed": "Gỡ {name}",
+    "rename": "Đổi tên",
+    "restored": "Đã khôi phục bảng điều khiển",
+    "schedule": "Lên lịch",
+    "showArchived": "Hiện đã lưu trữ",
+    "size": "Kích thước",
+    "subtitle": "Số, biểu đồ và bảng từ bất kỳ báo cáo nào, xem nhanh",
+    "switch": "Bảng điều khiển",
+    "teamNeedsManage": "Chỉ quản trị viên không gian làm việc mới chia sẻ bảng điều khiển với mọi người.",
+    "updated": "Cập nhật {when}",
+    "widgetActions": "Sắp xếp {name}",
+    "widgetCount": "{count, plural, =0 {Không có tiện ích} one {# tiện ích} other {# tiện ích}}",
+    "widgetFailed": "Tiện ích này không tải được.",
+    "widgetTitle": "Tiêu đề",
+    "explain": "Giải thích với Purser",
+    "explainQuestion": "Giải thích bảng điều khiển {name}: điều gì đã thay đổi và cần chú ý gì?",
+    "byTitle": "{report} theo {by}",
+    "moreRows": "{count, plural, one {# dòng nữa} other {# dòng nữa}} trong báo cáo",
+    "widgetInvalid": "Tiện ích này có vấn đề. Hãy sửa hoặc gỡ, rồi lưu lại.",
+    "staleTitle": "Bảng điều khiển này đã thay đổi",
+    "staleBody": "Có người đã lưu phiên bản mới hơn. Tải lại để xem, rồi thực hiện thay đổi của bạn.",
+    "reload": "Tải lại"
+  },
+  "ai": {
+    "ask": "Hỏi bằng lời",
+    "askPlaceholder": "ví dụ: Những người mua nào ở Đức đang quá hạn?",
+    "askAction": "Tìm báo cáo",
+    "readAs": "Hiểu là: {explanation}",
+    "open": "Mở báo cáo này",
+    "notWhatIMeant": "Cách hiểu khác",
+    "summary": "Phát hiện chính",
+    "summarise": "Tóm tắt bằng AI",
+    "suggested": "AI đề xuất",
+    "evidence": "Xem {count, plural, one {dòng đó} other {# dòng}}",
+    "off": "AI đang tắt cho không gian làm việc này. Hãy chọn báo cáo trong danh sách.",
+    "askHelp": "Hỏi một câu về số liệu của bạn. Báo cáo phù hợp sẽ mở với bộ lọc đã điền; không có gì khác được chạy.",
+    "hide": "Ẩn",
+    "hideEvidence": "Ẩn dòng",
+    "nothing": "Không có gì nổi bật trong các dòng này.",
+    "question": "Câu hỏi của bạn",
+    "unsupported": "Chưa có báo cáo nào trả lời câu hỏi đó.",
+    "closest": "Báo cáo gần nhất: {title}",
+    "tryInstead": "Báo cáo khác có thể thử",
+    "dropped": "Không áp dụng: {items}"
+  },
+  "chart": {
+    "abovePlan": "Tốt hơn mức đã tính",
+    "belowPlan": "Kém hơn mức đã tính",
+    "category": "Nhóm",
+    "empty": "Không có gì để vẽ với các bộ lọc này",
+    "failed": "Biểu đồ không tải được. Bảng bên dưới vẫn có đủ mọi dòng.",
+    "filterTo": "Lọc theo {name}",
+    "of": "Trên",
+    "open": "Mở {name}",
+    "previousPeriod": "Kỳ trước",
+    "showChart": "Hiện biểu đồ",
+    "showTable": "Hiện bảng",
+    "thisPeriod": "Kỳ này",
+    "value": "Giá trị"
+  },
+  "charts": {
+    "order-book": "Giá trị số dư theo người mua",
+    "shipment-register": "Lô hàng theo tháng ETD và giai đoạn",
+    "pending-documents": "Chứng từ theo người phụ trách và trạng thái",
+    "ageing": "Nợ phải thu theo người mua và tuổi nợ",
+    "realisation": "Còn lại theo tháng đến hạn",
+    "incentives": "Ưu đãi theo chương trình và trạng thái",
+    "export-register": "Giá trị FOB theo tháng hóa đơn",
+    "lc": "Số dư cần rút theo tháng hết hạn",
+    "sales": "Giá trị bán hàng",
+    "margin": "Chênh lệch so với lợi nhuận đã tính",
+    "freight": "Chi phí mỗi TEU theo tuyến",
+    "licences": "Nghĩa vụ đã thực hiện"
+  },
+  "facts": {
+    "balance_value_base": "Giá trị số dư"
+  },
+  "packs": {
+    "IN": "Ấn Độ",
+    "BD": "Bangladesh",
+    "LK": "Sri Lanka",
+    "PK": "Pakistan",
+    "NG": "Nigeria",
+    "EG": "Ai Cập",
+    "EU": "Liên minh châu Âu (EU)",
+    "US": "Hoa Kỳ"
+  },
+  "rates": {
+    "reference": "Tham chiếu",
+    "bank": "Ngân hàng",
+    "manual": "Nhập tay"
+  },
+  "shortcuts": {
+    "export": "Xuất báo cáo",
+    "filters": "Mở bộ lọc",
+    "group": "Đổi cách nhóm",
+    "rows": "Di chuyển giữa các dòng (J / K)",
+    "save": "Lưu chế độ xem",
+    "search": "Tìm trong báo cáo"
+  },
+  "productCategories": {
+    "spices": "Gia vị",
+    "food": "Thực phẩm",
+    "textiles": "Dệt may",
+    "chemicals": "Hóa chất",
+    "engineering": "Hàng cơ khí"
+  }
+}
