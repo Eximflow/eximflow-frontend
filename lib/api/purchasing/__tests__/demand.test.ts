@@ -3,7 +3,7 @@ import { ApiError, setApiMode } from "@/lib/api/core";
 import { resetProductsMock, setMockPermissions } from "@/lib/api/products";
 import { pid } from "@/lib/api/products/fixtures";
 import { resetPurchasingMock } from "../index";
-import { buildDemandPoBody, demandApi, orderCount, prefillDemandPo, resetDemandMock, validateShares, type DemandComponent, type DemandLineDraft } from "../demand";
+import { buildDemandPoBody, closeMockDemandOrder, demandApi, orderCount, prefillDemandPo, resetDemandMock, validateShares, type DemandComponent, type DemandLineDraft } from "../demand";
 
 interface Call {
   url: URL;
@@ -25,7 +25,8 @@ function stub(status = 200, body: unknown = {}) {
 }
 
 const SO_A = "so000000-0000-4000-8000-000000000001";
-const SO_C = "so000000-0000-4000-8000-000000000003";
+const SO_B = "so000000-0000-4000-8000-000000000002";
+const SO_C = "so000000-0000-4000-8000-000000000008";
 
 async function err(p: Promise<unknown>): Promise<ApiError> {
   try {
@@ -113,13 +114,20 @@ describe("prefill_demand_po", () => {
     expect(validateShares(one.lines)).toEqual([]);
   });
 
-  it("a row with nothing suggested defaults its share to its open quantity and lifts the line so the prefill is consistent", async () => {
+  it("a row with nothing suggested starts at a share of 0, so nothing already covered is bought again", async () => {
     const c = await poplin();
     const both = prefillDemandPo([c], new Set(c.rows.map((r) => r.id)));
-    expect(both.lines[0].shares.map((s) => s.quantity)).toEqual(["200", "250"]);
-    expect(both.lines[0].quantity).toBe("450");
+    expect(both.lines[0].shares.map((s) => s.quantity)).toEqual(["0", "250"]);
+    expect(both.lines[0].quantity).toBe("250"); // the sum of the suggestions
     expect(validateShares(both.lines)).toEqual([]);
-    expect(orderCount(both.lines)).toBe(2);
+    expect(orderCount(both.lines)).toBe(1); // the zero share isn't sent
+    const [a] = c.rows;
+    const zero = prefillDemandPo([c], new Set([a.id]));
+    expect(zero.lines[0]).toMatchObject({ quantity: "0" });
+    expect(orderCount(zero.lines)).toBe(0);
+    // A share is the smaller of the suggestion and the open quantity.
+    const capped = prefillDemandPo([{ ...c, rows: [{ ...c.rows[1], suggested_qty: "999.0000", open_qty: "300.0000" }] }], new Set([c.rows[1].id]));
+    expect(capped.lines[0].shares[0].quantity).toBe("300");
   });
 
   it("takes the supplier only when every selected component prefers the same one", async () => {
@@ -172,7 +180,7 @@ describe("mock_same_shape_and_effects", () => {
     const page = await demandApi().page();
     expect(page.items.map((c) => c.component_sku)).toEqual(["DYE-RR-195", "TEX-CPW-58"]);
     const dye = page.items[0];
-    expect(dye.rows.map((r) => r.sales_order_ref)).toEqual(["SO-26-0042", "SO-26-0031"]); // SO-26-0042's first 40 are covered, so left out
+    expect(dye.rows.map((r) => r.sales_order_ref)).toEqual(["SO-26-0042", "SO-26-0040"]); // SO-26-0042's first 40 are covered, so left out
     expect(Object.keys(dye.rows[0]).sort()).toEqual(["bom_id", "bom_revision", "covered_qty", "id", "line_no", "need_by", "needs_review", "open_qty", "product_id", "product_sku", "required_qty", "review_reason", "reviewed_at", "sales_order_id", "sales_order_line_id", "sales_order_ref", "suggested_qty", "unit"]);
     expect((await demandApi().page({ include_covered: true })).items[0].rows).toHaveLength(3);
     expect((await demandApi().page({ needs_review: true })).items.flatMap((c) => c.rows).every((r) => r.needs_review)).toBe(true);
@@ -181,7 +189,8 @@ describe("mock_same_shape_and_effects", () => {
     expect(first.next_cursor).toBe("1");
     expect((await demandApi().page({ limit: 1, cursor: first.next_cursor })).items[0].component_sku).toBe("TEX-CPW-58");
     expect((await demandApi().page({ sales_order_id: SO_C })).items.map((c) => c.component_sku)).toEqual(["DYE-RR-195"]);
-    expect((await err(demandApi().page({ sales_order_id: "00000000-0000-4000-8000-0000000000ff" }))).status).toBe(404);
+    // An order the demo created has no components yet: an empty page, not a 404.
+    expect(await demandApi().page({ sales_order_id: "00000000-0000-4000-8000-0000000000ff" })).toEqual({ items: [], next_cursor: null });
   });
 
   it("raising a purchase order drafts it, covers the shares and recomputes open and suggested", async () => {
@@ -203,26 +212,43 @@ describe("mock_same_shape_and_effects", () => {
     expect((await demandApi().page({ component_product_id: pid(7) })).items).toEqual([]);
   });
 
-  it("refuses what the backend refuses, with its stable codes", async () => {
+  it("refuses what the backend refuses, with its stable codes, line_no and row ids", async () => {
     const c = await poplin();
     const [a, b] = c.rows;
-    const dye = (await demandApi().page({ component_product_id: pid(3) })).items[0];
+    const dye = (await demandApi().page({ component_product_id: pid(3), include_covered: true })).items[0];
     const line = (shares: { id: string; q: string }[], over: Partial<{ quantity: string; unit: string }> = {}) => ({ product_id: pid(7), quantity: over.quantity ?? "1000", unit: over.unit ?? "MTR", shares: shares.map((s) => ({ component_demand_id: s.id, quantity: s.q })) });
     const raise = (lines: ReturnType<typeof line>[]) => demandApi().raisePo({ supplier_id: "pty_mekong", currency: "INR", lines });
-    const code = async (p: Promise<unknown>) => (await err(p)).code;
-    expect(await code(raise([line([{ id: a.id, q: "201" }])]))).toBe("share_exceeds_open");
-    expect(await code(raise([line([{ id: a.id, q: "200" }, { id: b.id, q: "300" }], { quantity: "400" })]))).toBe("shares_exceed_line");
-    expect(await code(raise([line([{ id: dye.rows[0].id, q: "1" }])]))).toBe("share_product_mismatch");
-    expect(await code(raise([line([{ id: a.id, q: "1" }]), line([{ id: a.id, q: "1" }])]))).toBe("demand_repeated");
-    expect(await code(raise([line([{ id: a.id, q: "1" }], { unit: "KGM" })]))).toBe("line_unit_not_component_unit");
-    expect(await code(raise([line([{ id: "00000000-0000-7000-8000-000000000999", q: "1" }])]))).toBe("demand_not_found");
-    // SO-26-0042 and SO-26-0031 sit in different legal entities.
-    const dyeMixed = (await demandApi().page({ component_product_id: pid(3), include_covered: true })).items[0].rows;
-    const e = await err(demandApi().raisePo({ supplier_id: "pty_andes", currency: "INR", lines: [{ product_id: pid(3), quantity: "100", unit: "KGM", shares: dyeMixed.filter((r) => r.open_qty !== "0.0000").map((r) => ({ component_demand_id: r.id, quantity: "1" })) }] }));
-    expect(e.code).toBe("demand_mixed_entities");
-    // A covered row can't be shared again.
-    const covered = dyeMixed.find((r) => r.open_qty === "0.0000")!;
-    expect(await code(demandApi().raisePo({ supplier_id: "pty_andes", currency: "INR", lines: [{ product_id: pid(3), quantity: "5", unit: "KGM", shares: [{ component_demand_id: covered.id, quantity: "1" }] }] }))).toBe("demand_not_open");
+    const failure = async (p: Promise<unknown>) => {
+      const e = await err(p);
+      return { code: e.code, details: e.problem.details };
+    };
+    expect(await failure(raise([line([{ id: a.id, q: "201" }])]))).toMatchObject({ code: "share_exceeds_open", details: { component_demand_id: a.id } });
+    expect(await failure(raise([line([{ id: a.id, q: "200" }, { id: b.id, q: "300" }], { quantity: "400" })]))).toMatchObject({ code: "shares_exceed_line", details: { line_no: 1 } });
+    expect(await failure(raise([line([{ id: dye.rows[0].id, q: "1" }])]))).toMatchObject({ code: "share_product_mismatch", details: { line_no: 1 } });
+    expect(await failure(raise([line([{ id: a.id, q: "1" }]), line([{ id: a.id, q: "1" }])]))).toMatchObject({ code: "demand_repeated", details: { component_demand_ids: [a.id] } });
+    expect(await failure(raise([line([{ id: a.id, q: "1" }], { unit: "KGM" })]))).toMatchObject({ code: "line_unit_not_component_unit", details: { line_no: 1 } });
+    const ghost = "00000000-0000-7000-8000-000000000999";
+    const gone = await err(raise([line([{ id: ghost, q: "1" }])]));
+    expect(gone.status).toBe(404);
+    expect(gone).toMatchObject({ code: "demand_not_found", problem: { details: { component_demand_ids: [ghost] } } });
+    // The checks run in the backend's order: a repeated row beats an unknown one, a unit beats the line total.
+    expect((await err(raise([line([{ id: ghost, q: "1" }, { id: ghost, q: "1" }])]))).code).toBe("demand_repeated");
+    expect((await err(raise([line([{ id: a.id, q: "500" }], { quantity: "1", unit: "KGM" })]))).code).toBe("line_unit_not_component_unit");
+    // SO-26-0042 and SO-26-0040 sit in different legal entities.
+    const open = dye.rows.filter((r) => r.open_qty !== "0.0000");
+    const mixed = await err(demandApi().raisePo({ supplier_id: "pty_andes", currency: "INR", lines: [{ product_id: pid(3), quantity: "100", unit: "KGM", shares: open.map((r) => ({ component_demand_id: r.id, quantity: "1" })) }] }));
+    expect(mixed.code).toBe("demand_mixed_entities");
+    // A covered row can't take a share: it exceeds the (zero) open quantity.
+    const covered = dye.rows.find((r) => r.open_qty === "0.0000")!;
+    expect((await err(demandApi().raisePo({ supplier_id: "pty_andes", currency: "INR", lines: [{ product_id: pid(3), quantity: "5", unit: "KGM", shares: [{ component_demand_id: covered.id, quantity: "1" }] }] }))).code).toBe("share_exceeds_open");
+  });
+
+  it("an order that stopped being open for buying is demand_not_open, and its rows leave the list", async () => {
+    const c = await poplin();
+    closeMockDemandOrder(SO_B);
+    const e = await err(demandApi().raisePo({ supplier_id: "pty_mekong", currency: "INR", lines: [{ product_id: pid(7), quantity: "10", unit: "MTR", shares: [{ component_demand_id: c.rows[1].id, quantity: "10" }] }] }));
+    expect(e).toMatchObject({ status: 409, code: "demand_not_open", problem: { details: { component_demand_ids: [c.rows[1].id] } } });
+    expect((await demandApi().page({ component_product_id: pid(7) })).items[0].rows.map((r) => r.sales_order_ref)).toEqual(["SO-26-0042"]);
   });
 
   it("marking a row reviewed clears its flag; a second time is demand_not_flagged; reading needs trade:read and writing trade:write", async () => {
@@ -245,7 +271,7 @@ describe("mock_same_shape_and_effects", () => {
     expect(p.sales_order_id).toBe(SO_A);
     expect(p.rows.map((r) => r.sales_order_ref)).toEqual(["SO-26-0042", "SO-26-0042", "SO-26-0042"]);
     expect(p.coverage_pct).toBe("33.3");
-    const empty = await demandApi().procurement("so000000-0000-4000-8000-000000000009");
+    const empty = await demandApi().procurement("so000000-0000-4000-8000-000000000009"); // also an order the demo created: no 404
     expect(empty).toMatchObject({ coverage_pct: null, rows: [] });
     const c = await poplin();
     await demandApi().raisePo({ supplier_id: "pty_mekong", currency: "INR", lines: [{ product_id: pid(7), quantity: "200", unit: "MTR", shares: [{ component_demand_id: c.rows[0].id, quantity: "200" }] }] });

@@ -1287,6 +1287,7 @@
     "noShipDate": "Sem data de embarque",
     "line": "Linha do pedido {n}",
     "rows": "Linhas de componentes",
-    "markReviewed": "Marcar como revisado"
+    "markReviewed": "Marcar como revisado",
+    "componentFor": "Componente de {sku}"
   }
 }

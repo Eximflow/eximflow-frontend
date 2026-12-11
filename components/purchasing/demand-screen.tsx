@@ -4,7 +4,7 @@
 // stock and purchase orders, with a suggested quantity; select rows and raise one draft purchase order.
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Button, Checkbox, Pill, ProductPicker, Skeleton } from "@/components/ui";
 import { ErrorPanel, ListEmpty } from "@/components/patterns";
 import { DateText } from "@/components/patterns";
@@ -13,10 +13,9 @@ import { PageBody, PageHeader } from "@/components/shell/panel";
 import { Qty } from "@/components/stock/common";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
-import { useParty } from "@/lib/api/reference";
 import type { DemandComponent, DemandRow } from "@/lib/api/purchasing/demand";
 import { isZero } from "@/lib/api/products/decimal";
-import { useOpenDemand } from "@/lib/api/purchasing/hooks";
+import { useOpenDemand, useSupplierInfo } from "@/lib/api/purchasing/hooks";
 import { useLooseT, usePermSet } from "@/components/products/shared";
 import { DemandPoDialog } from "./demand-po-dialog";
 import { DemandReviewDialog } from "./demand-review-dialog";
@@ -33,7 +32,7 @@ export function DemandScreen() {
   const [needsReview, setNeedsReview] = useState(false);
   const [includeCovered, setIncludeCovered] = useState(false);
   const [component, setComponent] = useState("");
-  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+  const [picked, setSelected] = useState<ReadonlySet<string>>(new Set());
   const [raising, setRaising] = useState(false);
   const [reviewing, setReviewing] = useState<DemandRow | null>(null);
 
@@ -44,16 +43,13 @@ export function DemandScreen() {
   const components = demand.items;
   const rowIds = useMemo(() => new Set(components.flatMap((c) => c.rows.map((r) => r.id))), [components]);
   // A refetch can drop rows (covered now): selected rows that are gone are forgotten.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSelected((s) => (s.size && [...s].some((id) => !rowIds.has(id)) ? new Set([...s].filter((id) => rowIds.has(id))) : s));
-  }, [rowIds]);
+  const selected = useMemo<ReadonlySet<string>>(() => new Set([...picked].filter((id) => rowIds.has(id))), [picked, rowIds]);
 
   if (ready && !canRead) return <NoAccess permission="trade:read" what={t("demand.title")} />;
 
   const toggle = (id: string, on: boolean) =>
     setSelected((s) => {
-      const next = new Set(s);
+      const next = new Set([...s].filter((x) => rowIds.has(x)));
       if (on) next.add(id);
       else next.delete(id);
       return next;
@@ -71,7 +67,7 @@ export function DemandScreen() {
           {salesOrderId && (
             <span className="inline-flex items-center gap-2 text-[13px] text-ink-3">
               {filterRef ? t("demand.onlyOrder", { ref: filterRef }) : t("demand.onlyOneOrder")}
-              <Link href="/purchasing/demand" className="text-action hover:underline">
+              <Link href="/purchasing/demand" className="text-action hover:underline max-md:flex max-md:min-h-11 max-md:items-center">
                 {t("demand.clearOrder")}
               </Link>
             </span>
@@ -137,7 +133,7 @@ export function DemandScreen() {
 
 function ComponentCard({ c, canWrite, selected, onToggle, onReview }: { c: DemandComponent; canWrite: boolean; selected: ReadonlySet<string>; onToggle: (id: string, on: boolean) => void; onReview: (r: DemandRow) => void }) {
   const t = useT("purchasing");
-  const supplier = useParty(c.preferred_supplier_id);
+  const supplier = useSupplierInfo(c.preferred_supplier_id);
   const stat = (label: string, node: ReactNode, strong = false) => (
     <span className="flex items-baseline gap-1.5 text-[12.5px]">
       <span className="text-ink-4">{label}</span>
@@ -156,7 +152,7 @@ function ComponentCard({ c, canWrite, selected, onToggle, onReview }: { c: Deman
           {stat(t("demand.available"), <Qty value={c.available} unit={c.unit} />)}
           {stat(t("demand.onOrder"), <Qty value={c.on_order} unit={c.unit} />)}
           {stat(t("demand.suggested"), <Qty value={c.suggested_qty} unit={c.unit} strong />, true)}
-          {c.preferred_supplier_id && stat(t("demand.preferredSupplier"), supplier.data ? (supplier.data.display_name ?? supplier.data.legal_name) : <Skeleton className="inline-block h-3 w-24" />)}
+          {c.preferred_supplier_id && (supplier.isLoading || supplier.data) && stat(t("demand.preferredSupplier"), supplier.data ? supplier.data.name : <Skeleton className="inline-block h-3 w-24" />)}
         </div>
       </header>
       <div className="px-4 py-2 md:px-5">
@@ -198,10 +194,10 @@ function RowItem({ r, canWrite, on, onToggle, onReview }: { r: DemandRow; canWri
         {canWrite && <Checkbox checked={on} disabled={covered} onChange={(v) => onToggle(r.id, v)} ariaLabel={t("demand.selectRow", { order: r.sales_order_ref })} />}
       </span>
       <span className="col-span-2 flex flex-wrap items-center gap-x-2 gap-y-1 md:col-span-1">
-        <Link href={`/sales/orders/${r.sales_order_id}`} className="mono text-[13px] font-medium text-ink hover:text-action">
+        <Link href={`/sales/orders/${r.sales_order_id}`} className="mono text-[13px] font-medium text-ink hover:text-action max-md:flex max-md:min-h-11 max-md:items-center">
           {r.sales_order_ref}
         </Link>
-        {r.needs_review && <Pill tone="warn">{lt(`demand.reason.${r.review_reason ?? "order_changed"}`)}</Pill>}
+        {r.needs_review && <Pill tone="warn">{r.review_reason ? lt(`demand.reason.${r.review_reason}`) : t("demand.filterReview")}</Pill>}
       </span>
       <span className="col-span-2 flex flex-col text-[12.5px] md:col-span-1">
         <span className="mono text-ink-2">{r.product_sku}</span>

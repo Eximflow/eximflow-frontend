@@ -1287,6 +1287,7 @@
     "noShipDate": "출하일 없음",
     "line": "수주 품목 {n}",
     "rows": "구성 부품 행",
-    "markReviewed": "확인 완료로 표시"
+    "markReviewed": "확인 완료로 표시",
+    "componentFor": "{sku}의 구성 부품"
   }
 }

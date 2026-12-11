@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "Ein Teil des ausgewählten Bedarfs existiert nicht mehr. Schließen Sie das Fenster und wählen Sie erneut aus.",
-      "demand_not_open": "Ein ausgewählter Auftrag ist bereits gedeckt. Schließen Sie das Fenster und wählen Sie erneut aus.",
+      "demand_not_open": "Dieser Verkaufsauftrag ist für den Einkauf nicht mehr offen. Schließen Sie das Fenster und wählen Sie erneut aus.",
       "share_exceeds_open": "Ein Anteil ist größer, als sein Auftrag noch braucht.",
       "share_product_mismatch": "Ein Anteil gehört zu einer anderen Komponente als seine Position.",
       "shares_exceed_line": "Die Anteile ergeben mehr als die Positionsmenge.",
       "demand_mixed_entities": "Diese Aufträge gehören zu verschiedenen Rechtseinheiten: {orders}. Legen Sie je Einheit eine eigene Bestellung an.",
       "demand_repeated": "Dieselbe Bedarfszeile ist mehrfach aufgeteilt.",
       "line_unit_not_component_unit": "Die Einheit der Position muss die Einheit der Komponente sein."
-    }
+    },
+    "noShares": "Geben Sie mindestens einem Verkaufsauftrag einen Anteil, um die Bestellung anzulegen."
   }
 }

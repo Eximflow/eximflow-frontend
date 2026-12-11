@@ -1051,13 +1051,14 @@
     },
     "errors": {
       "demand_not_found": "Parte del fabbisogno selezionato non esiste più. Chiudi e seleziona di nuovo.",
-      "demand_not_open": "Un ordine selezionato è già coperto. Chiudi e seleziona di nuovo.",
+      "demand_not_open": "Quell'ordine di vendita non è più aperto agli acquisti. Chiudi e seleziona di nuovo.",
       "share_exceeds_open": "Una quota supera ciò che il suo ordine richiede ancora.",
       "share_product_mismatch": "Una quota appartiene a un componente diverso da quello della sua riga.",
       "shares_exceed_line": "Le quote superano la quantità della riga.",
       "demand_mixed_entities": "Questi ordini appartengono a entità giuridiche diverse: {orders}. Crea un ordine di acquisto per ogni entità.",
       "demand_repeated": "La stessa riga di fabbisogno è ripartita più di una volta.",
       "line_unit_not_component_unit": "L'unità della riga deve essere quella del componente."
-    }
+    },
+    "noShares": "Assegna una quota ad almeno un ordine di vendita per creare l'ordine di acquisto."
   }
 }

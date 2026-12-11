@@ -2,7 +2,10 @@
 
 /** TanStack Query hooks for purchase orders (PO-01…PO-04) and supplier advances and payments (PO-05). */
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { getApiMode } from "@/lib/api/core/config";
+import { callOp } from "@/lib/api/core/ops";
 import { useCursorList } from "@/lib/api/core/pagination";
+import { PICKER_PARTIES } from "@/lib/api/reference/fixtures";
 import { productKeys } from "@/lib/api/products";
 import { useOptimisticMutation } from "@/lib/api/products/optimistic";
 import { purchasingApi, purchasingKeys } from "./index";
@@ -209,5 +212,19 @@ export function useClearDemandReview() {
   return useOptimisticMutation<DemandRow, { id: string; note?: string | null }>({
     mutationFn: ({ id, note }) => demandApi().clearReview(id, note),
     invalidate: demandInvalidate,
+  });
+}
+
+/** A component's preferred supplier: its name and default currency (null when the party can't be read). */
+export function useSupplierInfo(partyId: string | null | undefined) {
+  return useQuery({
+    queryKey: ["purchasing", "supplier-info", partyId ?? ""],
+    enabled: !!partyId,
+    staleTime: 60_000,
+    retry: false,
+    queryFn: async ({ signal }): Promise<{ name: string; currency: string | null } | null> => {
+      const p = getApiMode() === "mock" ? PICKER_PARTIES.find((x) => x.id === partyId) : await callOp("get_party", { path: { party_id: partyId! }, signal });
+      return p ? { name: p.display_name ?? p.legal_name, currency: p.default_currency ?? null } : null;
+    },
   });
 }

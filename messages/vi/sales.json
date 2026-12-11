@@ -1287,6 +1287,7 @@
     "noShipDate": "Không có ngày giao hàng",
     "line": "Dòng đơn hàng {n}",
     "rows": "Các dòng linh kiện",
-    "markReviewed": "Đánh dấu đã xem lại"
+    "markReviewed": "Đánh dấu đã xem lại",
+    "componentFor": "Linh kiện của {sku}"
   }
 }

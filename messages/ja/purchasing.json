@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "選択した所要量の一部が存在しません。閉じて、選択し直してください。",
-      "demand_not_open": "選択した受注の 1 件がすでに充足しています。閉じて、選択し直してください。",
+      "demand_not_open": "その受注はもう購入の対象ではありません。閉じて、選択し直してください。",
       "share_exceeds_open": "割当が、その受注の残り必要数を超えています。",
       "share_product_mismatch": "割当が、明細とは別の部品のものです。",
       "shares_exceed_line": "割当の合計が明細の数量を超えています。",
       "demand_mixed_entities": "これらの受注は法人が異なります: {orders}。法人ごとに発注書を作成してください。",
       "demand_repeated": "同じ所要量の行が複数回割り当てられています。",
       "line_unit_not_component_unit": "明細の単位は部品の単位にしてください。"
-    }
+    },
+    "noShares": "発注書を作成するには、少なくとも 1 件の受注に割当を入力してください。"
   }
 }

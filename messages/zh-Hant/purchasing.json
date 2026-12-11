@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "所選需求中有一部分已不存在。請關閉後重新選取。",
-      "demand_not_open": "所選訂單中有一張已被滿足。請關閉後重新選取。",
+      "demand_not_open": "該銷售訂單已不再開放採購。請關閉後重新選取。",
       "share_exceeds_open": "某個份額超過其訂單仍需的數量。",
       "share_product_mismatch": "某個份額所屬的組件與其所在行不同。",
       "shares_exceed_line": "份額總和超過行數量。",
       "demand_mixed_entities": "這些訂單屬於不同的法人實體：{orders}。請為每個實體分別建立採購訂單。",
       "demand_repeated": "同一筆需求列被重複分配。",
       "line_unit_not_component_unit": "行單位必須是組件的單位。"
-    }
+    },
+    "noShares": "請至少為一張銷售訂單設定份額，才能建立採購訂單。"
   }
 }

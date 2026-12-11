@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "Một phần nhu cầu đã chọn không còn nữa. Hãy đóng cửa sổ này và chọn lại.",
-      "demand_not_open": "Một đơn đã chọn đã được đáp ứng. Hãy đóng cửa sổ này và chọn lại.",
+      "demand_not_open": "Đơn bán hàng đó không còn mở để mua nữa. Hãy đóng cửa sổ này và chọn lại.",
       "share_exceeds_open": "Một phần lớn hơn mức đơn của nó còn cần.",
       "share_product_mismatch": "Một phần thuộc về linh kiện khác với dòng của nó.",
       "shares_exceed_line": "Tổng các phần lớn hơn số lượng của dòng.",
       "demand_mixed_entities": "Các đơn này thuộc pháp nhân khác nhau: {orders}. Hãy tạo một đơn mua hàng cho mỗi pháp nhân.",
       "demand_repeated": "Cùng một dòng nhu cầu được chia phần nhiều lần.",
       "line_unit_not_component_unit": "Đơn vị của dòng phải là đơn vị của linh kiện."
-    }
+    },
+    "noShares": "Hãy chia phần cho ít nhất một đơn bán hàng để tạo đơn mua hàng."
   }
 }

@@ -1287,6 +1287,7 @@
     "noShipDate": "Tiada tarikh penghantaran",
     "line": "Baris pesanan {n}",
     "rows": "Baris komponen",
-    "markReviewed": "Tandakan telah disemak"
+    "markReviewed": "Tandakan telah disemak",
+    "componentFor": "Komponen untuk {sku}"
   }
 }

@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "Some of the selected demand no longer exists. Close this and select again.",
-      "demand_not_open": "An order you selected is already covered. Close this and select again.",
+      "demand_not_open": "That sales order is no longer open for buying. Close this and select again.",
       "share_exceeds_open": "A share is more than its order still needs.",
       "share_product_mismatch": "A share belongs to a different component than its line.",
       "shares_exceed_line": "The shares add up to more than the line quantity.",
       "demand_mixed_entities": "These orders belong to different legal entities: {orders}. Raise one purchase order per entity.",
       "demand_repeated": "The same demand row is shared more than once.",
       "line_unit_not_component_unit": "The line's unit must be the component's unit."
-    }
+    },
+    "noShares": "Give at least one sales order a share to create the purchase order."
   }
 }

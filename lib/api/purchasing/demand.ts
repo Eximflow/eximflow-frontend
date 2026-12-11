@@ -11,7 +11,7 @@ import { dayFromNow, mockResponse } from "@/lib/api/core/mock";
 import { apiErrorFrom } from "@/lib/api/core/errors";
 import { DEFAULT_PAGE_SIZE } from "@/lib/api/core/pagination";
 import type { Schema } from "@/lib/api/core/typed";
-import { add, cmp, dec, isZero, max, sub, sum, toFixed, toPlain, tryDec } from "@/lib/api/products/decimal";
+import { add, cmp, dec, div, isZero, max, mul, sub, sum, toFixed, toPlain, tryDec } from "@/lib/api/products/decimal";
 import { conflict, newId, notFound, nowIso, pageOf, requirePermission, unprocessable } from "@/lib/api/products/mock-kit";
 import { mockProduct } from "@/lib/api/products/mock";
 import { pid } from "@/lib/api/products/fixtures";
@@ -33,6 +33,7 @@ export interface DemandQuery {
   sales_order_id?: string | null;
   needs_review?: boolean | null;
   include_covered?: boolean | null;
+  limit?: number | null;
 }
 
 /** The three reasons a row can need a person's review (ADR 0731 §9); the labels live in `purchasing.demand.reason.*`. */
@@ -77,10 +78,9 @@ const plain = (v: string | null | undefined): string => {
 
 /**
  * The dialog's starting point for the selected rows: one line per component (quantity = Σ the selected rows'
- * suggested quantity, editable) with one share per row (its suggested quantity; a row with nothing suggested
- * defaults to its open quantity). When such a row would push Σ shares above the line, the line is raised to Σ
- * shares so the prefill never contradicts itself. The supplier is the components' preferred supplier when they
- * all share one, else empty (the person picks).
+ * suggested quantity, editable) with one share per row: the smaller of its suggested and open quantity, so a row
+ * with nothing suggested starts at 0 (nothing already covered is bought again; the person can type a share). The
+ * supplier is the components' preferred supplier when they all share one, else empty (the person picks).
  */
 export function prefillDemandPo(components: readonly DemandComponent[], selected: ReadonlySet<string>): DemandPoDraft {
   const lines: DemandLineDraft[] = [];
@@ -94,11 +94,9 @@ export function prefillDemandPo(components: readonly DemandComponent[], selected
       salesOrderId: r.sales_order_id,
       salesOrderRef: r.sales_order_ref,
       openQty: r.open_qty,
-      quantity: plain(isZero(r.suggested_qty) ? r.open_qty : r.suggested_qty),
+      quantity: toPlain(cmp(r.suggested_qty, r.open_qty) < 0 ? r.suggested_qty : r.open_qty),
     }));
-    const suggested = sum(rows.map((r) => r.suggested_qty));
-    const shared = sum(shares.map((s) => s.quantity));
-    lines.push({ productId: c.component_product_id, sku: c.component_sku, name: c.component_name, unit: c.unit, quantity: toPlain(max(suggested, shared)), unitPrice: "", shares });
+    lines.push({ productId: c.component_product_id, sku: c.component_sku, name: c.component_name, unit: c.unit, quantity: toPlain(sum(rows.map((r) => r.suggested_qty))), unitPrice: "", shares });
   }
   const only = suppliers.size === 1 ? [...suppliers][0] : null;
   return { supplierId: only ?? "", lines };
@@ -174,7 +172,7 @@ export function orderCount(lines: readonly Pick<DemandLineDraft, "shares">[]): n
 /* ---------------- the adapter (both modes) ---------------- */
 
 export const demandApi = () => ({
-  page: (query: DemandQuery & { cursor?: string | null; limit?: number } = {}, signal?: AbortSignal): Promise<DemandPage> =>
+  page: (query: DemandQuery & { cursor?: string | null } = {}, signal?: AbortSignal): Promise<DemandPage> =>
     callOp("list_demand", {
       query: {
         ...(query.component_product_id ? { component_product_id: query.component_product_id } : {}),
@@ -207,11 +205,19 @@ export const demandKeys = {
 
 const K = 0x4d;
 const SO = (n: number) => `so000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
-const ORDERS: Record<string, { ref: string; entity: string }> = {
-  [SO(1)]: { ref: "SO-26-0042", entity: "a" },
-  [SO(2)]: { ref: "SO-26-0038", entity: "a" },
-  [SO(3)]: { ref: "SO-26-0031", entity: "b" },
+/** The sales fixtures' confirmed and partly shipped orders; the demand of any other status isn't purchasable. */
+const ORDERS: Record<string, { ref: string; entity: string; status: "confirmed" | "partially_shipped" }> = {
+  [SO(1)]: { ref: "SO-26-0042", entity: "a", status: "confirmed" },
+  [SO(2)]: { ref: "SO-26-0038", entity: "a", status: "partially_shipped" },
+  [SO(8)]: { ref: "SO-26-0040", entity: "b", status: "confirmed" },
 };
+/** Orders that stopped being purchasable (shipped, closed, cancelled) since the list was read. */
+const closed = new Set<string>();
+const purchasable = (soId: string): boolean => !!ORDERS[soId] && !closed.has(soId);
+/** Test hook: the order is no longer confirmed or partly shipped, so its demand can't be bought against. */
+export function closeMockDemandOrder(soId: string): void {
+  closed.add(soId);
+}
 
 interface StoredRow extends Omit<DemandRow, "open_qty" | "suggested_qty"> {
   component_id: string;
@@ -226,7 +232,7 @@ interface StoredComponent {
 /**
  * Two components of the terry kitchen towel (50 x 70): cotton poplin for orders SO-26-0042 and SO-26-0038 (one of
  * them flagged after a bill of materials revision), and reactive red dye for SO-26-0042 (one line already covered, one open) and
- * SO-26-0031 (another legal entity, no need-by date, flagged after an order change).
+ * SO-26-0040 (another legal entity, no need-by date, flagged after an order change).
  */
 function fixtures(): { components: StoredComponent[]; rows: StoredRow[] } {
   const towel = mockProduct(pid(8));
@@ -259,7 +265,7 @@ function fixtures(): { components: StoredComponent[]; rows: StoredRow[] } {
       row(1, 1, 1, 7, "200.0000", "0.0000", 30),
       row(2, 2, 1, 7, "300.0000", "0.0000", 60, { needs_review: true, review_reason: "bom_revised", bom_revision: 2 }),
       row(3, 1, 1, 3, "40.0000", "40.0000", 30),
-      row(4, 3, 1, 3, "25.0000", "0.0000", null, { needs_review: true, review_reason: "order_changed" }),
+      row(4, 8, 1, 3, "25.0000", "0.0000", null, { needs_review: true, review_reason: "order_changed" }),
       row(5, 1, 2, 3, "15.0000", "0.0000", 45),
     ],
   };
@@ -270,6 +276,7 @@ const db = () => (store ??= fixtures());
 
 export function resetDemandMock(): void {
   store = null;
+  closed.clear();
   registerDemandMockOps(); // tests may have replaced a handler
 }
 
@@ -311,13 +318,12 @@ const rowOf = (id: string): StoredRow | undefined => db().rows.find((r) => r.id 
 const mock = {
   list: async (q: DemandQuery & { cursor?: string | null; limit?: number | null } = {}): Promise<DemandPage> => {
     requirePermission("trade:read");
-    if (q.sales_order_id && !ORDERS[q.sales_order_id]) throw notFound("Sales order");
     const items = db()
       .components.filter((c) => !q.component_product_id || c.product_id === q.component_product_id)
       .map(({ ...c }) => component(c))
       .map(({ all, ...c }) => ({
         ...c,
-        rows: all.filter((r) => (q.include_covered || !isZero(r.open_qty)) && (!q.needs_review || r.needs_review) && (!q.sales_order_id || r.sales_order_id === q.sales_order_id)),
+        rows: all.filter((r) => purchasable(r.sales_order_id) && (q.include_covered || !isZero(r.open_qty)) && (!q.needs_review || r.needs_review) && (!q.sales_order_id || r.sales_order_id === q.sales_order_id)),
       }))
       .filter((c) => c.rows.length)
       .sort((a, b) => a.component_sku.localeCompare(b.component_sku));
@@ -338,46 +344,46 @@ const mock = {
 
   procurement: async (soId: string): Promise<SalesOrderProcurement> => {
     requirePermission("trade:read");
-    if (!ORDERS[soId] && !soId.startsWith("so000000-")) throw notFound("Sales order");
+    // An order the demo created has no components yet: nothing to buy, not an error.
     const rows = db()
       .components.flatMap((c) => component(c).all)
       .filter((r) => r.sales_order_id === soId);
-    const ratios = rows.map((r) => (isZero(r.required_qty) ? 1 : Number(toFixed(sub(r.required_qty, r.open_qty), 4)) / Number(toFixed(r.required_qty, 4))));
-    const pct = rows.length ? ((ratios.reduce((a, b) => a + b, 0) / rows.length) * 100).toFixed(1) : null;
+    const ratios = rows.map((r) => (isZero(r.required_qty) ? dec(1) : div(sub(r.required_qty, r.open_qty), r.required_qty, 8)));
+    const pct = rows.length ? toFixed(mul(div(sum(ratios), rows.length, 8), 100), 1) : null;
     return mockResponse({ sales_order_id: soId, coverage_pct: pct, rows });
   },
 
   raise: async (body: DemandPurchaseOrderCreate): Promise<DemandPurchaseOrderResult> => {
     requirePermission("trade:write");
-    const seen = new Set<string>();
-    const entities = new Set<string>();
-    const plan: { row: StoredRow; qty: string }[] = [];
+    const notFoundWith = (ids: string[]) => apiErrorFrom({ title: "Not found", status: 404, detail: "A selected demand row no longer exists.", details: { code: "demand_not_found", component_demand_ids: ids } });
+    // The backend's order of checks: repeated, not found, product, unit, line total, one entity, still open, within open.
+    const ids = body.lines.flatMap((l) => (l.shares ?? []).map((s) => s.component_demand_id));
+    const repeated = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+    if (repeated.length) throw unprocessable("demand_repeated", "A demand row can be shared once.", { component_demand_ids: repeated });
+    const missing = ids.filter((id) => !rowOf(id));
+    if (missing.length) throw notFoundWith(missing);
     body.lines.forEach((l, li) => {
-      const c = db().components.find((x) => x.product_id === l.product_id);
+      const lineNo = li + 1;
       const cmpUnit = mockProduct(l.product_id)?.unit;
-      if (c && cmpUnit && l.unit !== cmpUnit) throw unprocessable("line_unit_not_component_unit", `Line ${li + 1}: the unit must be ${cmpUnit}.`, { line: li + 1 });
-      let total = dec(0);
       for (const s of l.shares ?? []) {
-        const r = rowOf(s.component_demand_id);
-        if (!r) throw apiErrorFrom({ title: "Not found", status: 404, detail: "A selected demand row no longer exists.", details: { code: "demand_not_found", component_demand_id: s.component_demand_id } });
-        if (seen.has(r.id)) throw unprocessable("demand_repeated", "A demand row can be shared once.", { component_demand_id: r.id });
-        seen.add(r.id);
-        if (r.component_id !== l.product_id) throw unprocessable("share_product_mismatch", `${r.sales_order_ref} needs a different component than line ${li + 1}.`, { component_demand_id: r.id, line: li + 1 });
-        const o = open(r);
-        if (isZero(o)) throw conflict("demand_not_open", `${r.sales_order_ref} is already covered.`, { component_demand_id: r.id });
-        const qty = tryDec(String(s.quantity));
-        if (!qty || cmp(qty, 0) <= 0) throw unprocessable("share_exceeds_open", "A share must be above zero.", { component_demand_id: r.id });
-        if (cmp(qty, o) > 0) throw conflict("share_exceeds_open", `${r.sales_order_ref} needs only ${q4(o)} more.`, { component_demand_id: r.id, open_qty: q4(o) });
-        total = add(total, qty);
-        entities.add(ORDERS[r.sales_order_id]?.entity ?? r.sales_order_id);
-        plan.push({ row: r, qty: toPlain(qty) });
+        const r = rowOf(s.component_demand_id)!;
+        if (r.component_id !== l.product_id) throw unprocessable("share_product_mismatch", `${r.sales_order_ref} needs a different component than line ${lineNo}.`, { component_demand_id: r.id, line_no: lineNo });
       }
+      if (cmpUnit && l.unit !== cmpUnit) throw unprocessable("line_unit_not_component_unit", `Line ${lineNo}: the unit must be ${cmpUnit}.`, { line_no: lineNo });
       const q = tryDec(String(l.quantity));
-      if (q && cmp(total, q) > 0) throw unprocessable("shares_exceed_line", `Line ${li + 1}: the shares add up to more than the line.`, { line: li + 1 });
+      const total = sum((l.shares ?? []).map((s) => String(s.quantity)));
+      if (q && cmp(total, q) > 0) throw unprocessable("shares_exceed_line", `Line ${lineNo}: the shares add up to more than the line.`, { line_no: lineNo });
     });
+    const plan = body.lines.flatMap((l) => (l.shares ?? []).map((s) => ({ row: rowOf(s.component_demand_id)!, qty: toPlain(dec(String(s.quantity))) })));
+    const entities = new Set(plan.map((p) => ORDERS[p.row.sales_order_id]?.entity ?? p.row.sales_order_id));
     if (entities.size > 1) {
       const refs = [...new Set(plan.map((p) => p.row.sales_order_ref))].join(", ");
       throw unprocessable("demand_mixed_entities", `${refs} belong to different legal entities.`, { orders: refs });
+    }
+    const gone = plan.filter((p) => !purchasable(p.row.sales_order_id)).map((p) => p.row.id);
+    if (gone.length) throw conflict("demand_not_open", "A sales order is no longer open for buying.", { component_demand_ids: gone });
+    for (const { row, qty } of plan) {
+      if (cmp(qty, open(row)) > 0) throw conflict("share_exceeds_open", `${row.sales_order_ref} needs only ${q4(open(row))} more.`, { component_demand_id: row.id, open_qty: q4(open(row)) });
     }
     const po = await mockPurchasingApi.create({
       supplier_id: body.supplier_id,

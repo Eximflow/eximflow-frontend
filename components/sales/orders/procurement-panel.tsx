@@ -23,7 +23,7 @@ export function ProcurementPanel({ soId }: { soId: string }) {
   const canWrite = perms.has("trade:write");
   const proc = useSalesOrderProcurement(soId);
   // The order's rows don't name their component; the demand list does (best effort: the SKU of the finished product stands in).
-  const names = useOpenDemand({ sales_order_id: soId, include_covered: true }, { enabled: proc.isSuccess && (proc.data?.rows.length ?? 0) > 0 });
+  const names = useOpenDemand({ sales_order_id: soId, include_covered: true, limit: 200 }, { enabled: proc.isSuccess && (proc.data?.rows.length ?? 0) > 0 });
   const componentOf = useMemo(() => {
     const m = new Map<string, { sku: string; name: string }>();
     for (const c of names.items) for (const r of c.rows) m.set(r.id, { sku: c.component_sku, name: c.component_name });
@@ -76,7 +76,7 @@ export function ProcurementPanel({ soId }: { soId: string }) {
               return (
                 <li key={r.id} className={cn(GRID, "py-3")}>
                   <span className="col-span-2 flex min-w-0 flex-col text-[12.5px] md:col-span-1">
-                    <span className="mono font-medium text-ink">{comp?.sku ?? r.product_sku}</span>
+                    <span className="mono font-medium text-ink">{comp ? comp.sku : t("procurement.componentFor", { sku: r.product_sku })}</span>
                     <span className="truncate text-ink-4">{comp ? comp.name : t("procurement.line", { n: r.line_no ?? 0 })}</span>
                   </span>
                   {num(t("procurement.required"), r.required_qty)}
@@ -87,7 +87,7 @@ export function ProcurementPanel({ soId }: { soId: string }) {
                     {r.need_by ? <DateText value={r.need_by} /> : <span className="text-ink-4">{t("procurement.noShipDate")}</span>}
                   </span>
                   <span className="col-span-2 flex flex-wrap items-center gap-2 md:col-span-1 md:justify-end">
-                    {r.needs_review && <Pill tone="warn">{lt(`demand.reason.${r.review_reason ?? "order_changed"}`)}</Pill>}
+                    {r.needs_review && <Pill tone="warn">{r.review_reason ? lt(`demand.reason.${r.review_reason}`) : lt("demand.filterReview")}</Pill>}
                     {canWrite && r.needs_review && (
                       <button type="button" onClick={() => setReviewing(r)} className="text-[12.5px] text-action hover:underline max-md:min-h-11">
                         {t("procurement.markReviewed")}

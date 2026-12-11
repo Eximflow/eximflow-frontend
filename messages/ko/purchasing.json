@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "선택한 소요량 중 일부가 더 이상 없습니다. 닫고 다시 선택하세요.",
-      "demand_not_open": "선택한 수주 중 하나가 이미 충족되었습니다. 닫고 다시 선택하세요.",
+      "demand_not_open": "해당 수주는 더 이상 구매할 수 있는 상태가 아닙니다. 닫고 다시 선택하세요.",
       "share_exceeds_open": "배분이 해당 수주에 아직 필요한 수량을 초과합니다.",
       "share_product_mismatch": "배분이 해당 품목과 다른 구성 부품에 속합니다.",
       "shares_exceed_line": "배분 합계가 품목 수량을 초과합니다.",
       "demand_mixed_entities": "이 수주들은 법인이 서로 다릅니다: {orders}. 법인마다 발주서를 따로 작성하세요.",
       "demand_repeated": "같은 소요량 행이 두 번 이상 배분되었습니다.",
       "line_unit_not_component_unit": "품목 단위는 구성 부품의 단위여야 합니다."
-    }
+    },
+    "noShares": "발주서를 만들려면 수주 한 건 이상에 배분을 입력하세요."
   }
 }

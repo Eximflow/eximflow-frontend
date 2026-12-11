@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "Sebahagian permintaan yang dipilih sudah tiada. Tutup ini dan pilih semula.",
-      "demand_not_open": "Satu pesanan yang dipilih telah diliputi. Tutup ini dan pilih semula.",
+      "demand_not_open": "Pesanan jualan itu tidak lagi terbuka untuk pembelian. Tutup ini dan pilih semula.",
       "share_exceeds_open": "Satu bahagian melebihi keperluan pesanannya.",
       "share_product_mismatch": "Satu bahagian milik komponen yang berbeza daripada barisnya.",
       "shares_exceed_line": "Jumlah bahagian melebihi kuantiti baris.",
       "demand_mixed_entities": "Pesanan ini milik entiti undang-undang yang berbeza: {orders}. Buat satu pesanan belian bagi setiap entiti.",
       "demand_repeated": "Baris permintaan yang sama dikongsi lebih daripada sekali.",
       "line_unit_not_component_unit": "Unit baris mestilah unit komponen."
-    }
+    },
+    "noShares": "Beri sekurang-kurangnya satu pesanan jualan satu bahagian untuk membuat pesanan belian."
   }
 }

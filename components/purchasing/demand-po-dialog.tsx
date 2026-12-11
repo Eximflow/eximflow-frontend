@@ -8,7 +8,7 @@ import { qtyText } from "@/components/stock/common";
 import { isApiError } from "@/lib/api/core/errors";
 import { useT } from "@/lib/i18n";
 import { buildDemandPoBody, orderCount, prefillDemandPo, validateShares, type DemandComponent, type DemandLineDraft, type ShareIssue } from "@/lib/api/purchasing/demand";
-import { useRaiseDemandPo } from "@/lib/api/purchasing/hooks";
+import { useRaiseDemandPo, useSupplierInfo } from "@/lib/api/purchasing/hooks";
 import { canSeeCosts } from "@/lib/permissions";
 import { useApiErrorText, useLooseT, usePermSet } from "@/components/products/shared";
 
@@ -16,8 +16,9 @@ import { useApiErrorText, useLooseT, usePermSet } from "@/components/products/sh
 interface Refusal {
   code: string | null;
   message: string;
-  demandId: string | null;
-  line: number | null;
+  demandIds: string[];
+  /** The backend's `line_no` (1-based). */
+  lineNo: number | null;
   field: string | null;
 }
 
@@ -32,7 +33,10 @@ export function DemandPoDialog({ components, selected, onClose, onRaised }: { co
   const raise = useRaiseDemandPo();
   const initial = useMemo(() => prefillDemandPo(components, selected), [components, selected]);
   const [supplier, setSupplier] = useState(initial.supplierId);
-  const [currency, setCurrency] = useState("INR");
+  // The currency follows the supplier's default until the person picks one.
+  const supplierInfo = useSupplierInfo(supplier || null);
+  const [pickedCurrency, setCurrency] = useState("");
+  const currency = pickedCurrency || supplierInfo.data?.currency || "INR";
   const [lines, setLines] = useState<DemandLineDraft[]>(initial.lines);
   const [submitted, setSubmitted] = useState(false);
   const [refusal, setRefusal] = useState<Refusal | null>(null);
@@ -68,8 +72,8 @@ export function DemandPoDialog({ components, selected, onClose, onRaised }: { co
       setRefusal({
         code,
         message,
-        demandId: typeof details.component_demand_id === "string" ? details.component_demand_id : null,
-        line: typeof details.line === "number" ? details.line : null,
+        demandIds: [...(typeof details.component_demand_id === "string" ? [details.component_demand_id] : []), ...(Array.isArray(details.component_demand_ids) ? (details.component_demand_ids as unknown[]).filter((x): x is string => typeof x === "string") : [])],
+        lineNo: typeof details.line_no === "number" ? details.line_no : null,
         field: fields.supplier_id ? "supplier_id" : fields.currency ? "currency" : null,
       });
     }
@@ -87,13 +91,14 @@ export function DemandPoDialog({ components, selected, onClose, onRaised }: { co
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" loading={raise.isPending} disabled={issues.length > 0} onClick={() => void submit()}>
+          <Button variant="primary" loading={raise.isPending} disabled={issues.length > 0 || orderCount(lines) === 0} onClick={() => void submit()}>
             {t("demand.poCreate")}
           </Button>
         </>
       }
     >
       <div className="flex flex-col gap-5 px-5 py-4">
+        {orderCount(lines) === 0 && <p className="m-0 text-[12.5px] text-ink-3">{t("demand.noShares")}</p>}
         <div className="grid gap-4 sm:grid-cols-3">
           <PartyPicker
             label={t("demand.supplier")}
@@ -107,11 +112,11 @@ export function DemandPoDialog({ components, selected, onClose, onRaised }: { co
             error={submitted && !supplier ? t("create.supplierRequired") : refusal?.field === "supplier_id" ? refusal.message : undefined}
             className="sm:col-span-2"
           />
-          <CurrencyPicker label={t("terms.currency")} required value={currency} onChange={(v) => setCurrency(v || "INR")} error={refusal?.field === "currency" ? refusal.message : undefined} />
+          <CurrencyPicker label={t("terms.currency")} required value={currency} onChange={(v) => setCurrency(v)} error={refusal?.field === "currency" ? refusal.message : undefined} />
         </div>
         {lines.map((l, li) => {
           const li1 = lineIssue(li);
-          const lineRefused = refusal && refusal.line === li + 1 && !refusal.demandId;
+          const lineRefused = !!refusal && refusal.lineNo === li + 1 && refusal.demandIds.length === 0;
           return (
             <section key={l.productId} aria-label={`${l.sku} ${l.name}`} className="flex flex-col gap-3 rounded-card border border-hairline bg-panel p-4">
               <header className="flex flex-wrap items-baseline gap-x-2">
@@ -126,7 +131,7 @@ export function DemandPoDialog({ components, selected, onClose, onRaised }: { co
                   onChange={(v) => setLine(li, { quantity: v })}
                   scale={4}
                   min="0"
-                  error={li1 ? issueText(li1) : lineRefused ? refusal.message : undefined}
+                  error={li1 ? issueText(li1) : lineRefused ? refusal?.message : undefined}
                 />
                 {showPrice && <NumberInput label={t("demand.unitPrice")} optional value={l.unitPrice} onChange={(v) => setLine(li, { unitPrice: v })} scale={4} min="0" suffix={<span className="text-[12px] text-ink-4">{currency}</span>} />}
               </div>
@@ -134,7 +139,7 @@ export function DemandPoDialog({ components, selected, onClose, onRaised }: { co
                 <legend className="mb-1 p-0 text-[12.5px] font-medium text-ink-3">{t("demand.sharesTitle")}</legend>
                 {l.shares.map((s, si) => {
                   const issue = shareIssue(li, si);
-                  const refused = refusal && refusal.demandId === s.demandId;
+                  const refused = refusal?.demandIds.includes(s.demandId);
                   return (
                     <NumberInput
                       key={s.demandId}
@@ -144,7 +149,7 @@ export function DemandPoDialog({ components, selected, onClose, onRaised }: { co
                       onChange={(v) => setShare(li, si, v)}
                       scale={4}
                       min="0"
-                      error={issue ? issueText(issue, qtyText(s.openQty)) : refused ? refusal.message : undefined}
+                      error={issue ? issueText(issue, qtyText(s.openQty)) : refusal && refused ? refusal.message : undefined}
                     />
                   );
                 })}
@@ -153,7 +158,7 @@ export function DemandPoDialog({ components, selected, onClose, onRaised }: { co
             </section>
           );
         })}
-        {refusal && !refusal.field && !refusal.demandId && !(refusal.line && lines[refusal.line - 1]) && (
+        {refusal && !refusal.field && refusal.demandIds.length === 0 && !(refusal.lineNo && lines[refusal.lineNo - 1]) && (
           <p role="alert" className="m-0 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[13px] text-block-ink">
             {refusal.message}
           </p>

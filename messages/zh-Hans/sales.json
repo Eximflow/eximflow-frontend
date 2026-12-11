@@ -1287,6 +1287,7 @@
     "noShipDate": "无发货日期",
     "line": "订单行 {n}",
     "rows": "组件行",
-    "markReviewed": "标记为已复核"
+    "markReviewed": "标记为已复核",
+    "componentFor": "{sku} 的组件"
   }
 }

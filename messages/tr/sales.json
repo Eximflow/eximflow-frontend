@@ -1287,6 +1287,7 @@
     "noShipDate": "Sevk tarihi yok",
     "line": "Sipariş satırı {n}",
     "rows": "Bileşen satırları",
-    "markReviewed": "İncelendi olarak işaretle"
+    "markReviewed": "İncelendi olarak işaretle",
+    "componentFor": "{sku} için bileşen"
   }
 }

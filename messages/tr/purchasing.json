@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "Seçilen talebin bir kısmı artık yok. Bunu kapatıp yeniden seçin.",
-      "demand_not_open": "Seçtiğiniz bir sipariş zaten karşılanmış. Bunu kapatıp yeniden seçin.",
+      "demand_not_open": "Bu satış siparişi artık satın alma için açık değil. Bunu kapatıp yeniden seçin.",
       "share_exceeds_open": "Bir pay, siparişinin hâlâ ihtiyaç duyduğundan fazla.",
       "share_product_mismatch": "Bir pay, satırından farklı bir bileşene ait.",
       "shares_exceed_line": "Paylar satır miktarından fazla tutuyor.",
       "demand_mixed_entities": "Bu siparişler farklı tüzel kişiliklere ait: {orders}. Her tüzel kişilik için ayrı bir satın alma siparişi oluşturun.",
       "demand_repeated": "Aynı talep satırı birden fazla kez paylaştırılmış.",
       "line_unit_not_component_unit": "Satırın birimi bileşenin birimi olmalıdır."
-    }
+    },
+    "noShares": "Satın alma siparişini oluşturmak için en az bir satış siparişine pay verin."
   }
 }

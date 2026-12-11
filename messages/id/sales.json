@@ -1287,6 +1287,7 @@
     "noShipDate": "Tanpa tanggal pengiriman",
     "line": "Baris pesanan {n}",
     "rows": "Baris komponen",
-    "markReviewed": "Tandai sudah ditinjau"
+    "markReviewed": "Tandai sudah ditinjau",
+    "componentFor": "Komponen untuk {sku}"
   }
 }

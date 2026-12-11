@@ -1287,6 +1287,7 @@
     "noShipDate": "Pas de date d'expédition",
     "line": "Ligne de commande {n}",
     "rows": "Lignes de composants",
-    "markReviewed": "Marquer comme vérifié"
+    "markReviewed": "Marquer comme vérifié",
+    "componentFor": "Composant pour {sku}"
   }
 }

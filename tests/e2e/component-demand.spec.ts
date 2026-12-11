@@ -43,6 +43,9 @@ test.describe("PO-01 open demand", () => {
     await expect(dialog.getByText("More than the order still needs (300).")).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Create draft purchase order", exact: true })).toBeDisabled();
     await dialog.getByRole("textbox", { name: /^Share for SO-26-0038/ }).fill("250");
+    // Both orders get a share: 200 + 250 on one line of 450.
+    await dialog.getByRole("textbox", { name: /^Share for SO-26-0042/ }).fill("200");
+    await dialog.getByRole("textbox", { name: /^Quantity \(/ }).fill("450");
     await dialog.getByRole("button", { name: "Create draft purchase order", exact: true }).click();
 
     await expect(page).toHaveURL(/\/purchasing\/orders\/[^/]+$/);
@@ -72,7 +75,7 @@ test.describe("SO-07 procurement coverage", () => {
     await page.getByTestId("procurement-panel").getByRole("link", { name: "Open demand", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/purchasing/demand\\?sales_order_id=${SO_0042}`));
     await expect(page.getByText("Only SO-26-0042")).toBeVisible();
-    await expect(page.getByText("SO-26-0031")).toHaveCount(0);
+    await expect(page.getByText("SO-26-0040")).toHaveCount(0);
     await noHorizontalScroll(page);
   });
 });

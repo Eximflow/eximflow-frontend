@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "Une partie des besoins sélectionnés n'existe plus. Fermez cette fenêtre et sélectionnez à nouveau.",
-      "demand_not_open": "Une commande sélectionnée est déjà couverte. Fermez cette fenêtre et sélectionnez à nouveau.",
+      "demand_not_open": "Cette commande client n'est plus ouverte à l'achat. Fermez cette fenêtre et sélectionnez à nouveau.",
       "share_exceeds_open": "Une part dépasse ce dont sa commande a encore besoin.",
       "share_product_mismatch": "Une part concerne un autre composant que celui de sa ligne.",
       "shares_exceed_line": "Les parts dépassent la quantité de la ligne.",
       "demand_mixed_entities": "Ces commandes relèvent d'entités juridiques différentes : {orders}. Créez un bon de commande par entité.",
       "demand_repeated": "La même ligne de besoin est répartie plusieurs fois.",
       "line_unit_not_component_unit": "L'unité de la ligne doit être celle du composant."
-    }
+    },
+    "noShares": "Donnez une part à au moins une commande client pour créer le bon de commande."
   }
 }

@@ -1055,13 +1055,14 @@
     },
     "errors": {
       "demand_not_found": "Parte de la demanda seleccionada ya no existe. Cierre esto y vuelva a seleccionar.",
-      "demand_not_open": "Un pedido seleccionado ya está cubierto. Cierre esto y vuelva a seleccionar.",
+      "demand_not_open": "Ese pedido de venta ya no está abierto para comprar. Cierre esto y vuelva a seleccionar.",
       "share_exceeds_open": "Una parte supera lo que su pedido aún necesita.",
       "share_product_mismatch": "Una parte pertenece a un componente distinto del de su línea.",
       "shares_exceed_line": "Las partes suman más que la cantidad de la línea.",
       "demand_mixed_entities": "Estos pedidos pertenecen a entidades legales distintas: {orders}. Cree una orden de compra por entidad.",
       "demand_repeated": "La misma fila de demanda se reparte más de una vez.",
       "line_unit_not_component_unit": "La unidad de la línea debe ser la del componente."
-    }
+    },
+    "noShares": "Asigne una parte a al menos un pedido de venta para crear la orden de compra."
   }
 }

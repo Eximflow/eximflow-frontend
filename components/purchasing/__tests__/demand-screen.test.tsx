@@ -80,7 +80,7 @@ describe("ac1_lists_components_and_rows", () => {
     expect(within(second).getByText("Bill of materials revised")).toBeTruthy();
     expect(within(rowOf("SO-26-0042", poplin)).queryByText(/revised/)).toBeNull();
     expect(screen.getByText("DYE-RR-195")).toBeTruthy();
-    expect(screen.getByText("No ship date")).toBeTruthy(); // SO-26-0031 has no need-by
+    expect(screen.getByText("No ship date")).toBeTruthy(); // SO-26-0040 has no need-by
   });
 
   it("the filters update the query and Load more follows next_cursor", async () => {
@@ -101,12 +101,12 @@ describe("ac1_lists_components_and_rows", () => {
   });
 
   it("filters by the order in the URL and says so", async () => {
-    search = "sales_order_id=so000000-0000-4000-8000-000000000003";
-    const only = await demandApi().page({ sales_order_id: "so000000-0000-4000-8000-000000000003" });
+    search = "sales_order_id=so000000-0000-4000-8000-000000000008";
+    const only = await demandApi().page({ sales_order_id: "so000000-0000-4000-8000-000000000008" });
     const queries = scripted(() => only);
     renderScreen();
-    expect(await screen.findByText("Only SO-26-0031")).toBeTruthy();
-    expect(queries[0]).toMatchObject({ sales_order_id: "so000000-0000-4000-8000-000000000003" });
+    expect(await screen.findByText("Only SO-26-0040")).toBeTruthy();
+    expect(queries[0]).toMatchObject({ sales_order_id: "so000000-0000-4000-8000-000000000008" });
     expect(screen.queryByText("TEX-CPW-58")).toBeNull();
   });
 });
@@ -155,7 +155,9 @@ describe("ac2_states_and_permissions", () => {
 });
 
 describe("ac3_one_line_two_orders", () => {
-  it("prefills one line with a share per order, sends one request with an Idempotency-Key-bearing body, navigates and refetches", async () => {
+  it("prefills one line with a share per order, sends one request with the hook's Idempotency-Key, navigates and refetches the list", async () => {
+    const real = await demandApi().page();
+    const queries = scripted(() => real);
     renderScreen();
     const poplin = (await screen.findByText("TEX-CPW-58")).closest("li")!;
     fireEvent.click(within(poplin).getByRole("checkbox", { name: "Select SO-26-0042" }));
@@ -164,31 +166,46 @@ describe("ac3_one_line_two_orders", () => {
     fireEvent.click(screen.getByRole("button", { name: "Raise purchase order" }));
     const dialog = await screen.findByRole("dialog", { name: "Raise purchase order" });
     expect(within(dialog).getByText("TEX-CPW-58")).toBeTruthy();
-    expect(within(dialog).getByRole("textbox", { name: /Share for SO-26-0042/ })).toBeTruthy();
     const shares = within(dialog).getAllByRole("textbox", { name: /^Share for / }) as HTMLInputElement[];
-    expect(shares.map((s) => s.value)).toEqual(["200", "250"]);
-    expect((within(dialog).getByRole("textbox", { name: /^Quantity \(/ }) as HTMLInputElement).value).toBe("450");
+    // The line is the sum of the suggestions; a row with nothing suggested starts at 0, the other at its suggestion.
+    expect(shares.map((s) => s.value)).toEqual(["0", "250"]);
+    const quantity = within(dialog).getByRole("textbox", { name: /^Quantity \(/ }) as HTMLInputElement;
+    expect(quantity.value).toBe("250");
 
-    const bodies: unknown[] = [];
+    const sent: { body: { supplier_id: string; currency: string; lines: { product_id: string; quantity: string; unit: string; shares: { quantity: string }[] }[] }; idempotencyKey?: string | false }[] = [];
     defineMockOp("create_demand_purchase_order", ({ body, idempotencyKey }) => {
-      bodies.push({ body, idempotencyKey });
+      sent.push({ body: body as never, idempotencyKey });
       return Promise.resolve({ purchase_order: { id: "po-new", ref: "PO-26-0042" } as never, shares: [] });
     });
-    const quantity = within(dialog).getByRole("textbox", { name: /^Quantity \(/ });
     fireEvent.change(quantity, { target: { value: "600" } });
+    fireEvent.change(shares[0], { target: { value: "200" } });
     fireEvent.change(shares[1], { target: { value: "300" } });
+    const before = queries.length;
     fireEvent.click(within(dialog).getByRole("button", { name: "Create draft purchase order" }));
-    await waitFor(() => expect(bodies).toHaveLength(1));
-    const sent = bodies[0] as { body: { supplier_id: string; currency: string; lines: { product_id: string; quantity: string; unit: string; shares: { quantity: string }[] }[] }; idempotencyKey?: string };
-    expect(sent.body.supplier_id).toBe("pty_mekong"); // the component's preferred supplier, prefilled
-    expect(sent.body.currency).toBe("INR");
-    expect(sent.body.lines).toHaveLength(1);
-    expect(sent.body.lines[0]).toMatchObject({ quantity: "600", unit: "MTR" });
-    expect(sent.body.lines[0].shares.map((s) => s.quantity)).toEqual(["200", "300"]);
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(typeof sent[0].idempotencyKey).toBe("string");
+    expect((sent[0].idempotencyKey as string).length).toBeGreaterThan(8);
+    expect(sent[0].body.supplier_id).toBe("pty_mekong"); // the component's preferred supplier, prefilled
+    expect(sent[0].body.currency).toBe("USD"); // that supplier's default currency
+    expect(sent[0].body.lines).toHaveLength(1);
+    expect(sent[0].body.lines[0]).toMatchObject({ quantity: "600", unit: "MTR" });
+    expect(sent[0].body.lines[0].shares.map((s) => s.quantity)).toEqual(["200", "300"]);
     await waitFor(() => expect(push).toHaveBeenCalledWith("/purchasing/orders/po-new"));
     expect(await screen.findByText("Purchase order PO-26-0042 drafted for 2 sales orders")).toBeTruthy();
     expect(screen.queryByText(/sent/i)).toBeNull();
+    // The list is read again after the write.
+    await waitFor(() => expect(queries.length).toBeGreaterThan(before));
     registerDemandMockOps();
+  });
+
+  it("with every share at 0 Create is disabled and says why", async () => {
+    renderScreen();
+    const poplin = (await screen.findByText("TEX-CPW-58")).closest("li")!;
+    fireEvent.click(within(poplin).getByRole("checkbox", { name: "Select SO-26-0042" }));
+    fireEvent.click(screen.getByRole("button", { name: "Raise purchase order" }));
+    const dialog = await screen.findByRole("dialog", { name: "Raise purchase order" });
+    expect(within(dialog).getByText("Give at least one sales order a share to create the purchase order.")).toBeTruthy();
+    expect((within(dialog).getByRole("button", { name: "Create draft purchase order" }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it("raises through the mock, covers the orders and refetches the list", async () => {
@@ -232,7 +249,7 @@ describe("ac4_share_errors", () => {
 
   it.each([
     ["share_exceeds_open", 409, "A share is more than its order still needs."],
-    ["demand_not_open", 409, "An order you selected is already covered. Close this and select again."],
+    ["demand_not_open", 409, "That sales order is no longer open for buying. Close this and select again."],
     ["shares_exceed_line", 422, "The shares add up to more than the line quantity."],
     ["share_product_mismatch", 422, "A share belongs to a different component than its line."],
     ["demand_mixed_entities", 422, "These orders belong to different legal entities: SO-26-0038. Raise one purchase order per entity."],
@@ -251,6 +268,16 @@ describe("ac4_share_errors", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
+  it("puts a line refusal (line_no) on the line's quantity", async () => {
+    const dialog = await openDialog();
+    defineMockOp("create_demand_purchase_order", () => {
+      throw apiErrorFrom({ title: "Refused", status: 422, detail: "no", details: { code: "line_unit_not_component_unit", line_no: 1 } });
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Create draft purchase order" }));
+    await within(dialog).findByText("The line's unit must be the component's unit.");
+    expect(within(dialog).getByRole("textbox", { name: /^Quantity \(/ }).getAttribute("aria-invalid")).toBe("true");
+  });
+
   it("puts a refusal on the share when the backend names the demand row", async () => {
     const dialog = await openDialog();
     const id = (await demandApi().page({ component_product_id: pid(7) })).items[0]?.rows[1]?.id;
@@ -261,6 +288,19 @@ describe("ac4_share_errors", () => {
     await within(dialog).findByText("A share is more than its order still needs.");
     expect(within(dialog).getByRole("textbox", { name: /^Share for SO-26-0038/ }).getAttribute("aria-invalid")).toBe("true");
     expect(screen.getByRole("dialog", { name: "Raise purchase order" })).toBeTruthy();
+  });
+});
+
+describe("review flags without a reason", () => {
+  it("a flagged row whose reason is unknown reads Needs review, not a made-up reason", async () => {
+    const real = await demandApi().page();
+    const items = structuredClone(real.items);
+    items[1].rows[1] = { ...items[1].rows[1], needs_review: true, review_reason: null };
+    scripted(() => ({ items, next_cursor: null }));
+    renderScreen();
+    const row = rowOf("SO-26-0038", (await screen.findByText("TEX-CPW-58")).closest("li")!);
+    expect(within(row).getByText("Needs review")).toBeTruthy();
+    expect(within(row).queryByText("Order changed")).toBeNull();
   });
 });
 
@@ -276,7 +316,7 @@ describe("ac5_mark_reviewed", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Mark reviewed" }));
     await waitFor(() => expect(screen.queryByText("Bill of materials revised")).toBeNull());
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(screen.getByText("Order changed")).toBeTruthy(); // the other flag (SO-26-0031) is untouched
+    expect(screen.getByText("Order changed")).toBeTruthy(); // the other flag (SO-26-0040) is untouched
   });
 
   it("a 409 demand_not_flagged closes quietly and the list refetches", async () => {

@@ -15,7 +15,7 @@ import { setCurrentDemo } from "@/lib/auth/demo";
 import { ProcurementPanel } from "../procurement-panel";
 
 const SO_A = "so000000-0000-4000-8000-000000000001";
-const SO_C = "so000000-0000-4000-8000-000000000003";
+const SO_C = "so000000-0000-4000-8000-000000000008";
 const SO_NONE = "so000000-0000-4000-8000-000000000009";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/sales/orders", useSearchParams: () => new URLSearchParams() }));
@@ -70,12 +70,24 @@ describe("ac6_coverage_and_rows", () => {
     expect(within(poplin).queryByText(/revised|changed/)).toBeNull();
   });
 
+  it("names rows by their component (asking for up to 200) and never passes the finished product's SKU off as the component", async () => {
+    const queries: Record<string, unknown>[] = [];
+    defineMockOp("list_demand", ({ query }) => {
+      queries.push({ ...query });
+      return { items: [], next_cursor: null };
+    });
+    renderPanel(SO_A);
+    expect(await screen.findAllByText("Component for TEX-TWL-500")).toHaveLength(3);
+    expect(queries[0]).toMatchObject({ sales_order_id: SO_A, include_covered: true, limit: 200 });
+    expect(screen.queryByText("TEX-TWL-500")).toBeNull();
+  });
+
   it("a flagged row shows its reason and Mark reviewed clears it (with trade:write only)", async () => {
     renderPanel(SO_C);
     expect(await screen.findByText("Order changed")).toBeTruthy();
     expect(screen.getByText("No ship date")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Mark reviewed" }));
-    const dialog = await screen.findByRole("dialog", { name: "Mark SO-26-0031 reviewed" });
+    const dialog = await screen.findByRole("dialog", { name: "Mark SO-26-0040 reviewed" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Mark reviewed" }));
     await waitFor(() => expect(screen.queryByText("Order changed")).toBeNull());
   });

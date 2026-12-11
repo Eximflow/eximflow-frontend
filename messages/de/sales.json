@@ -1287,6 +1287,7 @@
     "noShipDate": "Kein Versanddatum",
     "line": "Auftragsposition {n}",
     "rows": "Komponentenzeilen",
-    "markReviewed": "Als geprüft markieren"
+    "markReviewed": "Als geprüft markieren",
+    "componentFor": "Komponente für {sku}"
   }
 }
