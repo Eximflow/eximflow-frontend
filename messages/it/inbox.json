@@ -415,7 +415,12 @@
       "future": "Non può essere più di un giorno in anticipo",
       "duration": "Da 0 a 1.440 minuti",
       "nextStep": "Scriva qual è il prossimo passo"
-    }
+    },
+    "createTask": "Crea un'attività di follow-up",
+    "createTaskHint": "Aggiunge un'attività con scadenza all'orario del passo successivo.",
+    "createTaskNeedsDate": "Imposta una data per il passo successivo per attivarlo.",
+    "doneWithTask": "{kind} registrata. Attività aggiunta: {step}",
+    "viewTask": "Vedi attività"
   },
   "templates": {
     "title": "Modelli di messaggio",
@@ -633,6 +638,26 @@
       "range": "Usi ore intere da 1 a 1.440",
       "required": "Indichi le ore",
       "hint": "Vale per le pratiche aperte o con priorità modificata da ora in poi."
+    }
+  },
+  "interaction": {
+    "by": "di {name}",
+    "archived": "Archiviata",
+    "edit": "Modifica",
+    "archive": "Archivia",
+    "archivedToast": "{kind} archiviata",
+    "saved": "{kind} aggiornata",
+    "save": "Salva le modifiche",
+    "editTitle": "Modifica {kind}",
+    "showArchived": "Mostra archiviate",
+    "outcome": "Esito: {outcome}",
+    "next": "Passo successivo: {step}",
+    "viewTask": "Vedi attività",
+    "openRecord": "Apri il record",
+    "errors": {
+      "notAuthor": "Solo chi l'ha registrata può modificarla.",
+      "windowClosed": "Si può modificare solo nei 7 giorni successivi alla registrazione.",
+      "changed": "Qualcuno l'ha modificata dopo che l'hai aperta. Chiudila e riprova."
     }
   }
 }

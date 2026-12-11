@@ -415,7 +415,12 @@
       "future": "Ne peut pas dépasser un jour dans le futur",
       "duration": "De 0 à 1 440 minutes",
       "nextStep": "Indiquez la prochaine étape"
-    }
+    },
+    "createTask": "Créer une tâche de suivi",
+    "createTaskHint": "Ajoute une tâche échéant à l'heure de la prochaine étape.",
+    "createTaskNeedsDate": "Indiquez une date pour la prochaine étape afin d'activer cette option.",
+    "doneWithTask": "{kind} enregistré. Tâche ajoutée : {step}",
+    "viewTask": "Voir la tâche"
   },
   "templates": {
     "title": "Modèles de messages",
@@ -633,6 +638,26 @@
       "range": "Saisissez des heures entières de 1 à 1 440",
       "required": "Saisissez les heures",
       "hint": "S’applique aux dossiers ouverts ou dont la priorité change à partir de maintenant."
+    }
+  },
+  "interaction": {
+    "by": "par {name}",
+    "archived": "Archivé",
+    "edit": "Modifier",
+    "archive": "Archiver",
+    "archivedToast": "{kind} archivé",
+    "saved": "{kind} mis à jour",
+    "save": "Enregistrer les modifications",
+    "editTitle": "Modifier {kind}",
+    "showArchived": "Afficher les archivés",
+    "outcome": "Résultat : {outcome}",
+    "next": "Prochaine étape : {step}",
+    "viewTask": "Voir la tâche",
+    "openRecord": "Ouvrir la fiche",
+    "errors": {
+      "notAuthor": "Seule la personne qui l'a enregistré peut le modifier.",
+      "windowClosed": "Modifiable uniquement pendant les 7 jours suivant son enregistrement.",
+      "changed": "Quelqu'un l'a modifié après votre ouverture. Fermez-le et réessayez."
     }
   }
 }

@@ -48,6 +48,11 @@ export const messagesHttp: MessagesApi = {
 
   listInteractions: (q, signal) => api.get("/interactions", { query: q, signal }),
   logInteraction: (body, opts) => api.post("/interactions", { body, idempotencyKey: opts?.idempotencyKey, signal: opts?.signal }),
+  getInteraction: (id, signal) => api.get("/interactions/{interaction_id}", { path: { interaction_id: id }, signal }),
+  updateInteraction: (id, body, ifMatch) => api.patch("/interactions/{interaction_id}", { path: { interaction_id: id }, body, ifMatch }),
+  archiveInteraction: async (id, ifMatch) => {
+    await api.delete("/interactions/{interaction_id}", { path: { interaction_id: id }, ifMatch });
+  },
 
   party: async (partyId, signal) => {
     const p = await api.get("/parties/{party_id}", { path: { party_id: partyId }, signal });

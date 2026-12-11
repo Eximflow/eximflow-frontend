@@ -142,7 +142,9 @@
       "people": "Personen",
       "shipments": "Sendungen",
       "week": "Letzte 7 Tage"
-    }
+    },
+    "tabsLabel": "Aktivitätsansichten",
+    "tabFeed": "Alles"
   },
   "notifications": {
     "title": "Benachrichtigungen",
@@ -203,5 +205,16 @@
     "held": "Eine verdächtige Nachricht wurde für Ihre Prüfung zurückgehalten",
     "reminder": "Erinnerung: {title}",
     "promiseLate": "Eine Zusage in einer Unterhaltung ist überfällig; ein Follow-up wurde als Entwurf angelegt"
+  },
+  "myCalls": {
+    "tab": "Meine Anrufe und Meetings",
+    "meta": "Anrufe und Meetings, die du über alle Datensätze hinweg protokolliert hast.",
+    "kind": "Art",
+    "allKinds": "Alle Arten",
+    "from": "Von",
+    "to": "Bis",
+    "clear": "Filter zurücksetzen",
+    "empty": "Keine Anrufe oder Meetings protokolliert",
+    "emptyBody": "Anrufe und Meetings, die du an einem Datensatz protokollierst, erscheinen hier."
   }
 }

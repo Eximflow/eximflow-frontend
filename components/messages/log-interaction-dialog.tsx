@@ -2,14 +2,16 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useT } from "@/lib/i18n";
-import { formatDateTime } from "@/lib/format";
 import { getLocaleContext } from "@/lib/locale-context";
 import { useErrorText } from "@/lib/i18n/errors";
 import type { ApiError, SubjectType } from "@/lib/api/core";
-import { Button, DateTimeInput, Dialog, NumberInput, Select, TextInput, Textarea, useToast } from "@/components/ui";
+import { Button, Checkbox, DateTimeInput, Dialog, NumberInput, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { useThread } from "@/lib/api/inbox/hooks";
-import type { InteractionKind } from "@/lib/api/messages";
+import type { Interaction, InteractionKind } from "@/lib/api/messages";
+import { EditInteractionDialog } from "./edit-interaction-dialog";
+import { InteractionRow } from "./interaction-row";
 import { useInteractions, useLogInteraction, useRecipients, useRecordParty } from "@/lib/api/messages/hooks";
 
 const KINDS: InteractionKind[] = ["call", "meeting", "visit", "email", "whatsapp", "follow_up", "note"];
@@ -26,7 +28,9 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
   const recordParty = useRecordParty(subject && !givenParty ? subject : null);
   const partyId = givenParty ?? (subject?.type === "party" ? subject.id : (recordParty.data ?? null));
   const contacts = useRecipients(partyId);
-  const recent = useInteractions(subject);
+  const [showArchived, setShowArchived] = useState(false);
+  const recent = useInteractions(subject, 50, showArchived);
+  const router = useRouter();
   const log = useLogInteraction();
   const tz = getLocaleContext().timeZone;
   const [kind, setKind] = useState<InteractionKind>("call");
@@ -38,6 +42,8 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
   const [outcome, setOutcome] = useState("");
   const [next, setNext] = useState("");
   const [nextAt, setNextAt] = useState<string | null>(null);
+  const [editing, setEditing] = useState<Interaction | null>(null);
+  const [createTask, setCreateTask] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const submit = () => {
@@ -51,10 +57,14 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
     setErrors(e);
     if (Object.keys(e).length || !subject || !when) return;
     log.mutate(
-      { subject_type: subject.type, subject_id: subject.id, kind, direction, create_task: false, contact_id: contact || null, occurred_at: when, duration_minutes: mins, summary: summary.trim(), outcome: outcome.trim() || null, next_step: next.trim() || null, next_step_at: nextAt },
+      { subject_type: subject.type, subject_id: subject.id, kind, direction, create_task: createTask && !!nextAt, contact_id: contact || null, occurred_at: when, duration_minutes: mins, summary: summary.trim(), outcome: outcome.trim() || null, next_step: next.trim() || null, next_step_at: nextAt },
       {
-        onSuccess: () => {
-          toast(t("log.done", { kind: t(`log.kindLabels.${kind}`) }), { tone: "ok", description: nextAt ? t("log.reminderNote") : undefined });
+        onSuccess: (saved) => {
+          const done = t("log.done", { kind: t(`log.kindLabels.${kind}`) });
+          if (saved.task_id) {
+            const taskId = saved.task_id;
+            toast(t("log.doneWithTask", { kind: t(`log.kindLabels.${kind}`), step: next.trim() }), { tone: "ok", action: { label: t("log.viewTask"), onClick: () => router.push(`/tasks?task=${encodeURIComponent(taskId)}`) } });
+          } else toast(done, { tone: "ok", description: nextAt ? t("log.reminderNote") : undefined });
           onClose();
         },
         onError: (err) => {
@@ -114,22 +124,23 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
           <TextInput label={t("log.next")} optional value={next} onChange={setNext} error={errors.next_step} placeholder={t("log.nextPlaceholder")} />
           <DateTimeInput label={t("log.nextAt")} value={nextAt} onChange={setNextAt} timeZone={tz} hint={t("log.nextAtHint")} />
         </div>
-        {recent.items.length > 0 && (
+        <Checkbox checked={createTask && !!nextAt} onChange={setCreateTask} disabled={!nextAt} label={t("log.createTask")} description={nextAt ? t("log.createTaskHint") : t("log.createTaskNeedsDate")} />
+        {(recent.items.length > 0 || showArchived) && (
           <section className="flex flex-col gap-1.5 border-t border-line-soft pt-3">
-            <h3 className="eyebrow m-0">{t("log.recent")}</h3>
-            <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="eyebrow m-0">{t("log.recent")}</h3>
+              <Checkbox checked={showArchived} onChange={setShowArchived} label={t("interaction.showArchived")} />
+            </div>
+            <ul className="m-0 flex list-none flex-col gap-1 p-0">
               {recent.items.slice(0, 3).map((i) => (
-                <li key={i.id} className="text-[12.5px]">
-                  <span className="font-medium text-ink-2">{i.kind_label}</span>
-                  <span className="text-ink-4"> · {formatDateTime(i.occurred_at)}</span>
-                  <span className="block truncate text-ink-3">{i.summary}</span>
-                </li>
+                <InteractionRow key={i.id} interaction={i} onEdit={setEditing} />
               ))}
             </ul>
           </section>
         )}
         <button type="submit" hidden />
       </form>
+      {editing && <EditInteractionDialog interaction={editing} onClose={() => setEditing(null)} />}
     </Dialog>
   );
 }

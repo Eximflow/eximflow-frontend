@@ -36,6 +36,12 @@ function registerMockOps(): void {
   def("list_communication_log", (i) => m.communicationLog(i.query!));
   def("list_interactions", (i) => m.listInteractions(i.query!));
   def("log_interaction", (i) => m.logInteraction(i.body!, { idempotencyKey: i.idempotencyKey || undefined }));
+  def("get_interaction", (i) => m.getInteraction(i.path!.interaction_id));
+  def("update_interaction", (i) => m.updateInteraction(i.path!.interaction_id, i.body!, i.ifMatch ?? ""));
+  def("archive_interaction", async (i) => {
+    await m.archiveInteraction(i.path!.interaction_id, i.ifMatch ?? "");
+    return undefined;
+  });
 }
 
 registerMockOps();

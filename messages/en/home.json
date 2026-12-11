@@ -142,7 +142,9 @@
       "people": "People",
       "shipments": "Shipments",
       "week": "Last 7 days"
-    }
+    },
+    "tabsLabel": "Activity views",
+    "tabFeed": "Everything"
   },
   "notifications": {
     "title": "Notifications",
@@ -203,5 +205,16 @@
     "held": "A suspicious message was held for you to check",
     "reminder": "Reminder: {title}",
     "promiseLate": "A promise in a conversation is late; a follow-up is drafted"
+  },
+  "myCalls": {
+    "tab": "My calls and meetings",
+    "meta": "Calls and meetings you logged, across every record.",
+    "kind": "Kind",
+    "allKinds": "All kinds",
+    "from": "From",
+    "to": "To",
+    "clear": "Clear filters",
+    "empty": "No calls or meetings logged",
+    "emptyBody": "Calls and meetings you log on a record show up here."
   }
 }

@@ -142,7 +142,9 @@
       "people": "Personnes",
       "shipments": "Expéditions",
       "week": "7 derniers jours"
-    }
+    },
+    "tabsLabel": "Vues d'activité",
+    "tabFeed": "Tout"
   },
   "notifications": {
     "title": "Notifications",
@@ -203,5 +205,16 @@
     "held": "Un message suspect a été retenu pour que vous le vérifiiez",
     "reminder": "Rappel : {title}",
     "promiseLate": "Un engagement pris dans une conversation est en retard ; une relance a été rédigée"
+  },
+  "myCalls": {
+    "tab": "Mes appels et réunions",
+    "meta": "Appels et réunions que vous avez enregistrés, sur toutes les fiches.",
+    "kind": "Type",
+    "allKinds": "Tous les types",
+    "from": "Du",
+    "to": "Au",
+    "clear": "Effacer les filtres",
+    "empty": "Aucun appel ni réunion enregistré",
+    "emptyBody": "Les appels et réunions enregistrés sur une fiche apparaissent ici."
   }
 }

@@ -3,7 +3,7 @@
  * backend's rules (app/services/message_service.py, message_template_service.py, approval_service.py undo,
  * interaction_service.py). Mutations change module state, so the UI reacts; `resetMessagesMock()` for tests.
  */
-import { mockResponse, type Subject, type SubjectType } from "@/lib/api/core";
+import { mockError, mockResponse, type Subject, type SubjectType } from "@/lib/api/core";
 import { badRequest, byNewest, checkIfMatch, conflict, emitMock, invalid, memberById, mockSession, newUid, notFound, pageOf, requirePermission } from "@/lib/api/operations/mock-kit";
 import type { MessagesApi, WriteOpts } from "./api";
 import { MAX_ATTACHMENT_BYTES, MAX_SCHEDULE_DAYS, MERGE_CATALOGUE, SUBJECT_GROUPS, WHATSAPP_CAPTION_MAX, WHATSAPP_MEDIA, hasMissingMarker, renderTemplate, statusAt, syntaxError, undoUntil, unknownFields, type MergeValues } from "./logic";
@@ -22,6 +22,8 @@ import type {
 } from "./types";
 
 const STATUS_LABEL: Record<OutboundStatus, string> = { scheduled: "Scheduled", queued: "Waiting to send", sending: "Sending", sent: "Sent", failed: "Not sent", cancelled: "Undone" };
+/** An interaction can be edited by its author for this many days (backend rule). */
+const INTERACTION_EDIT_DAYS = 7;
 const KIND_LABEL: Record<Interaction["kind"], string> = { call: "Call", meeting: "Meeting", visit: "Visit", email: "Email", whatsapp: "WhatsApp", follow_up: "Follow-up", note: "Note" };
 const PURPOSE_LABEL: Record<MessageTemplate["purpose"], string> = {
   quote_cover: "Quotation cover",
@@ -416,8 +418,44 @@ export const messagesMock: MessagesApi = {
   },
 
   listInteractions: async (q) => {
-    const list = state.interactions.filter((i) => i.subject_type === q.subject_type && i.subject_id === q.subject_id).sort(byNewest((i) => i.occurred_at));
+    const who = q.created_by === "me" ? mockSession.meId : q.created_by;
+    const day = (iso: string) => iso.slice(0, 10);
+    const list = state.interactions
+      .filter((i) => (!q.subject_type || i.subject_type === q.subject_type) && (!q.subject_id || i.subject_id === q.subject_id))
+      .filter((i) => (!who || i.created_by === who) && (!q.kind?.length || q.kind.includes(i.kind)) && (!q.contact_id || i.contact_id === q.contact_id))
+      .filter((i) => (!q.from || day(i.occurred_at) >= q.from) && (!q.to || day(i.occurred_at) <= q.to))
+      .filter((i) => q.include_archived || !i.archived_at)
+      .sort(byNewest((i) => i.occurred_at));
     return mockResponse(pageOf(list, q.cursor, q.limit));
+  },
+  getInteraction: async (id) => {
+    const row = state.interactions.find((i) => i.id === id);
+    if (!row) throw notFound("We couldn't find that call or meeting.");
+    return mockResponse(row);
+  },
+  updateInteraction: async (id, body, ifMatch) => {
+    requirePermission("trade:write");
+    const row = state.interactions.find((i) => i.id === id);
+    if (!row) throw notFound("We couldn't find that call or meeting.");
+    if (row.created_by !== mockSession.meId) throw mockError(403, "Only the person who logged this can change it.", { code: "interaction_not_author" }, "Forbidden");
+    if (Date.now() - Date.parse(row.created_at) > INTERACTION_EDIT_DAYS * 86_400_000) throw mockError(409, "This can only be edited for 7 days after it was logged.", { code: "interaction_edit_window_closed" }, "Conflict");
+    checkIfMatch(ifMatch, row.version);
+    if (body.summary !== undefined && !body.summary?.trim()) throw invalid("Write what was discussed.", { field: "summary" });
+    if (body.occurred_at && Date.parse(body.occurred_at) > Date.now() + 86_400_000) throw badRequest("An interaction can't be logged more than a day ahead.");
+    if (body.duration_minutes != null && (body.duration_minutes < 0 || body.duration_minutes > 1440)) throw invalid("Duration is 0 to 1,440 minutes.", { field: "duration_minutes" });
+    const next: Interaction = { ...row, ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)), summary: body.summary?.trim() || row.summary, version: row.version + 1 };
+    state.interactions = state.interactions.map((i) => (i.id === id ? next : i));
+    return mockResponse(next);
+  },
+  archiveInteraction: async (id, ifMatch) => {
+    const row = state.interactions.find((i) => i.id === id);
+    if (!row) throw notFound("We couldn't find that call or meeting.");
+    if (row.created_by !== mockSession.meId && !mockSession.can("settings:manage")) throw mockError(403, "Only the person who logged this or a settings manager can archive it.", { code: "interaction_not_author" }, "Forbidden");
+    checkIfMatch(ifMatch, row.version);
+    const now = new Date().toISOString();
+    state.interactions = state.interactions.map((i) => (i.id === id ? { ...i, archived_at: now, version: i.version + 1 } : i));
+    emitMock("interaction.archived", row.subject_type, row.subject_id, { id });
+    await mockResponse(null);
   },
   logInteraction: async (body) => {
     requirePermission("trade:write");
@@ -442,6 +480,9 @@ export const messagesMock: MessagesApi = {
       contact_id: body.contact_id ?? null,
       created_at: now,
       created_by: mockSession.meId,
+      created_by_name: memberById(mockSession.meId)?.name ?? null,
+      archived_at: null,
+      task_id: body.create_task && body.next_step_at && body.next_step?.trim() ? newUid("tsk") : null,
       version: 1,
     };
     state.interactions = [row, ...state.interactions];

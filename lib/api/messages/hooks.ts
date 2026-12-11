@@ -14,7 +14,9 @@ import { messagesApi } from "./index";
 import type {
   CommunicationLog,
   InteractionCreate,
+  InteractionListQuery,
   InteractionPage,
+  InteractionUpdate,
   MessageCreate,
   MessageTemplate,
   MessageTemplateCreate,
@@ -170,11 +172,37 @@ export function useCommunicationLog(subject: Subject | null, limit = 50) {
   });
 }
 
-export function useInteractions(subject: Subject | null, limit = 50) {
+export function useInteractions(subject: Subject | null, limit = 50, includeArchived = false) {
   return useCursorList<InteractionPage["items"][number], InteractionPage>({
-    queryKey: [...messagesKeys.interactions(subject ?? { type: "party", id: "" }), "infinite"],
-    fetchPage: (cursor, signal) => messagesApi.listInteractions({ subject_type: subject!.type, subject_id: subject!.id, cursor, limit }, signal),
+    queryKey: [...messagesKeys.interactions(subject ?? { type: "party", id: "" }), includeArchived, "infinite"],
+    fetchPage: (cursor, signal) => messagesApi.listInteractions({ subject_type: subject!.type, subject_id: subject!.id, include_archived: includeArchived || undefined, cursor, limit }, signal),
     enabled: !!subject,
+  });
+}
+
+/** "My calls and meetings": interactions across records, filtered (no subject needed). */
+export function useInteractionList(filter: Omit<InteractionListQuery, "cursor" | "limit">, limit = 50) {
+  return useCursorList<InteractionPage["items"][number], InteractionPage>({
+    queryKey: [...opKey("list_interactions", { query: filter }), "infinite"],
+    fetchPage: (cursor, signal) => messagesApi.listInteractions({ ...filter, cursor, limit }, signal),
+  });
+}
+
+/** Edit a logged call or meeting (If-Match from the row's version). */
+export function useUpdateInteraction() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, version, body }: { id: string; version: number; body: InteractionUpdate }) => messagesApi.updateInteraction(id, body, etagFor(version)),
+    onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: ["interactions"] }), qc.invalidateQueries({ queryKey: ["activity"] })]),
+  });
+}
+
+/** Archive: leaves the lists (the follow-up task, if any, is untouched). */
+export function useArchiveInteraction() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, version }: { id: string; version: number }) => messagesApi.archiveInteraction(id, etagFor(version)),
+    onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: ["interactions"] }), qc.invalidateQueries({ queryKey: ["activity"] })]),
   });
 }
 
