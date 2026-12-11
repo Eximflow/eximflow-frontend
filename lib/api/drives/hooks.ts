@@ -5,7 +5,7 @@ import { etagFor } from "@/lib/api/core/etag";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { drivesApi } from "./adapter";
 import { driveKeys } from "./keys";
-import type { DriveConnectionUpdate, DriveImport, DriveProvider, DrivesRead } from "./types";
+import type { DriveConnectionUpdate, DriveImport, DriveProvider, DrivesRead, ShipmentDriveSync, ShipmentDriveSyncs } from "./types";
 
 /** Polls every 5 s while a connection is pending (the person may finish in another tab). */
 export function useDrives(opts: { enabled?: boolean } = {}) {
@@ -76,6 +76,19 @@ export function useStartShipmentDriveSync(shipmentId: string) {
       idem.reset();
       return qc.invalidateQueries({ queryKey: driveKeys.sync(shipmentId) });
     },
+  });
+}
+
+/** The keep-in-sync switch: changes only that flag (If-Match = the sync's version) and writes the answer into the cached list. */
+export function useUpdateShipmentDriveSync(shipmentId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ sync, keep_in_sync }: { sync: Pick<ShipmentDriveSync, "id" | "version">; keep_in_sync: boolean }) => drivesApi().updateSync(shipmentId, sync.id, { keep_in_sync }, etagFor(sync.version)),
+    onSuccess: (updated) => {
+      qc.setQueryData<ShipmentDriveSyncs>(driveKeys.sync(shipmentId), (old) => (old ? { syncs: old.syncs.map((s) => (s.id === updated.id ? updated : s)) } : old));
+    },
+    // The PATCH is idempotent, so there is no Idempotency-Key; after any answer look at the server's list again.
+    onSettled: () => qc.invalidateQueries({ queryKey: driveKeys.sync(shipmentId) }),
   });
 }
 

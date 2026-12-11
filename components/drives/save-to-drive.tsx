@@ -9,13 +9,13 @@ import { useId, useState } from "react";
 import { Button, Dialog, Pill, Select, Switch, useToast } from "@/components/ui";
 import { Callout } from "@/components/ui";
 import { Section, SectionState } from "@/components/shipments/tabs/section";
-import { isApiError } from "@/lib/api/core/errors";
+import { isApiError, isConflictError } from "@/lib/api/core/errors";
 import { formatRelative } from "@/lib/format";
 import { usePermission } from "@/lib/permissions";
 import { useErrorText } from "@/lib/i18n/errors";
-import { useDrives, useShipmentDriveSync, useStartShipmentDriveSync } from "@/lib/api/drives/hooks";
+import { useDrives, useShipmentDriveSync, useStartShipmentDriveSync, useUpdateShipmentDriveSync } from "@/lib/api/drives/hooks";
 import type { ShipmentDriveSyncStarted } from "@/lib/api/drives/types";
-import { failedUploads, liveConnectionIds, pickSync, savable, syncView } from "@/lib/api/drives/logic";
+import { archivedSync, failedUploads, pickSync, savable, syncView } from "@/lib/api/drives/logic";
 import { PROVIDER_NAMES, useDriveT } from "./shared";
 
 export function SaveToDriveSection({ shipmentId, canWrite: shipmentWritable }: { shipmentId: string; canWrite: boolean }) {
@@ -27,11 +27,16 @@ export function SaveToDriveSection({ shipmentId, canWrite: shipmentWritable }: {
   const drives = useDrives();
   const syncs = useShipmentDriveSync(shipmentId);
   const start = useStartShipmentDriveSync(shipmentId);
+  const update = useUpdateShipmentDriveSync(shipmentId);
   const [open, setOpen] = useState(false);
+  const [notConnected, setNotConnected] = useState(false);
   const [justScheduled, setJustScheduled] = useState(false);
   const providers = drives.data?.providers ?? [];
   const connections = savable(providers);
-  const sync = pickSync(syncs.data?.syncs ?? [], liveConnectionIds(providers));
+  const syncList = syncs.data?.syncs ?? [];
+  const sync = pickSync(syncList);
+  // Only records of a drive that is gone, and no drive connected now: say so instead of showing them as current.
+  const archived = !sync && connections.length === 0 ? archivedSync(syncList) : null;
   const view = syncView(sync, justScheduled);
   const providerName = sync ? PROVIDER_NAMES[sync.provider] : "";
   const failed = sync ? failedUploads(sync) : [];
@@ -45,13 +50,31 @@ export function SaveToDriveSection({ shipmentId, canWrite: shipmentWritable }: {
     else if (r.status === "up_to_date") toast(t("drives.save.upToDateToast"), { tone: "ok" });
     else toast(keep ? t("drives.save.keepOn") : t("drives.save.keepOff"), { tone: "ok" });
   };
+  /** "Save again": a save is proposed (the switch keeps its current value). */
   const restart = (keep: boolean) => {
     if (!sync) return;
     start.mutate({ connection_id: sync.connection_id, keep_in_sync: keep }, { onSuccess: (r) => answered(r, keep), onError: (e) => toast(errorText(e), { tone: "block" }) });
   };
+  /** The switch: changes only the setting. Never proposes a save. */
+  const toggle = (keep: boolean) => {
+    if (!sync) return;
+    setNotConnected(false);
+    update.mutate(
+      { sync, keep_in_sync: keep },
+      {
+        onSuccess: () => toast(keep ? t("drives.save.keepOn") : t("drives.save.keepOff"), { tone: "ok" }),
+        onError: (e) => {
+          // 412: changed elsewhere; the list is refetched (never retried with a guessed version) and the switch shows the server value.
+          if (isConflictError(e)) toast(t("drives.save.staleToast"), { tone: "warn" });
+          else if (isApiError(e) && e.status === 409 && e.code === "not_connected") setNotConnected(true);
+          else toast(errorText(e), { tone: "block" });
+        },
+      },
+    );
+  };
 
   // Nothing to offer: the backend lists no drives, or none is connected and this shipment has no saved record.
-  if (drives.isSuccess && syncs.isSuccess && connections.length === 0 && !sync) return null;
+  if (drives.isSuccess && syncs.isSuccess && connections.length === 0 && !sync && !archived) return null;
 
   return (
     <Section
@@ -85,8 +108,25 @@ export function SaveToDriveSection({ shipmentId, canWrite: shipmentWritable }: {
           {view === "scheduled" && <p className="m-0 text-ink-3">{t("drives.save.scheduled", { provider: providerName })}</p>}
           {view === "empty" && <p className="m-0 text-ink-3">{t("drives.save.nothingToSave")}</p>}
           {view === "saved" && sync?.last_synced_at && <p className="m-0 text-ink">{t("drives.save.saved", { provider: providerName, when: formatRelative(sync.last_synced_at) })}</p>}
+          {archived && <p className="m-0 text-ink-3">{t("drives.save.disconnectedNote", { provider: PROVIDER_NAMES[archived.provider] })}</p>}
           {sync && view !== "none" && (
-            <Switch size="sm" checked={sync.keep_in_sync} disabled={!canWrite || start.isPending} onChange={restart} label={t("drives.save.keep")} description={t("drives.save.keepHint")} />
+            <Switch
+              size="sm"
+              className="max-md:min-h-11"
+              checked={sync.keep_in_sync}
+              disabled={!canWrite || update.isPending || start.isPending}
+              onChange={toggle}
+              label={t("drives.save.keep")}
+              description={t("drives.save.keepHint")}
+            />
+          )}
+          {notConnected && (
+            <p role="alert" className="m-0 text-[12.5px] text-warn-ink">
+              {t("drives.save.notConnected")}{" "}
+              <Link href="/integrations" className="underline">
+                {t("drives.save.openIntegrations")}
+              </Link>
+            </p>
           )}
           {failed.length > 0 && (
             <Callout tone="warn" title={t("drives.save.failed", { count: failed.length })}>

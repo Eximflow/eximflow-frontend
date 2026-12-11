@@ -41,11 +41,17 @@ export function syncView(sync: ShipmentDriveSync | null | undefined, justSchedul
 
 export const failedUploads = (sync: ShipmentDriveSync) => sync.uploads.filter((u) => u.status === "failed");
 
-/** The shipment's sync on a connection that still exists (a record of a disconnected one is dead), preferring one that is waiting. */
-export function pickSync(syncs: readonly ShipmentDriveSync[], live: ReadonlySet<string>, connectionId?: string | null): ShipmentDriveSync | null {
-  const own = syncs.filter((s) => live.has(s.connection_id) && (!connectionId || s.connection_id === connectionId));
+/**
+ * The shipment's sync on the live drive (`connection_live`; a record of a disconnected or replaced connection is history),
+ * preferring one that is waiting. The second argument is the old connections guess and is ignored.
+ */
+export function pickSync(syncs: readonly ShipmentDriveSync[], _legacyLive?: ReadonlySet<string> | null, connectionId?: string | null): ShipmentDriveSync | null {
+  const own = syncs.filter((s) => s.connection_live && (!connectionId || s.connection_id === connectionId));
   return own.find((s) => s.pending_approval_ids.length > 0) ?? own[0] ?? null;
 }
+
+/** The newest record on a drive that is gone, for the "that drive was disconnected" note (only when no live record exists). */
+export const archivedSync = (syncs: readonly ShipmentDriveSync[]): ShipmentDriveSync | null => syncs.find((s) => !s.connection_live) ?? null;
 
 /** Folder trail while browsing: the drive's top, then each folder opened. */
 export interface Crumb {
