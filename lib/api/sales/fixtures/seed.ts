@@ -447,6 +447,7 @@ function salesOrder(s: SoSpec, quotes: Quotation[]): SalesOrder {
     cost_source: l.cost_source ?? null,
     cost_source_ref: l.cost_source_ref ?? null,
     supplier_id: l.supplier_id ?? null,
+    tax_rate_pct: i === 0 ? "18.0000" : i === 1 ? "0.0000" : null,
     quotation_line_id: q ? l.id : null,
     cancelled_qty: "0",
     opening_shipped_qty: "0",

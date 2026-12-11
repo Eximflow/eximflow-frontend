@@ -412,7 +412,8 @@
       "gross": "Gross weight",
       "volume": "Volume",
       "value": "Value",
-      "marks": "Marks and numbers"
+      "marks": "Marks and numbers",
+      "taxRate": "Tax rate"
     },
     "totals": {
       "title": "Totals",
@@ -440,8 +441,12 @@
       "net_over_gross": "Net weight is more than the gross weight.",
       "negative": "This can't be negative.",
       "not_a_number": "Enter a number.",
-      "hs_code_format": "An HS code has 6 to 10 digits, like 3204.17 or 32041700."
-    }
+      "hs_code_format": "An HS code has 6 to 10 digits, like 3204.17 or 32041700.",
+      "tax_rate_range": "Enter a rate from 0 to 100 with up to 4 decimals"
+    },
+    "taxRateLabel": "Tax rate %",
+    "taxRateHint": "GST, VAT or sales tax rate on these goods in your country",
+    "taxRateNotStated": "Not stated"
   },
   "milestones": {
     "addTitle": "Add milestone",

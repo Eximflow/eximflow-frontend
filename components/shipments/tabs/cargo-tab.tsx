@@ -10,7 +10,7 @@ import { DataTable, type TableColumn } from "@/components/patterns";
 import { isApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
 import { useRemoveLine, useShipmentLines, type ShipmentLine } from "@/lib/api/shipments";
-import { cargoTotals } from "@/lib/api/shipments/logic";
+import { cargoTotals, taxRateText } from "@/lib/api/shipments/logic";
 import { useShipT } from "../i18n";
 import { useShipmentRecord } from "../record/context";
 import { Section, SectionState, TabTitle } from "./section";
@@ -52,8 +52,30 @@ export function CargoTab() {
     { id: "gross", header: t("cargo.col.gross"), align: "end", value: (r) => Number(r.gross_weight ?? 0), width: 110, hidden: true, cell: (r) => (r.gross_weight ? <QuantityText value={r.gross_weight} unit={r.weight_unit ?? "KGM"} /> : <span className="text-ink-4">—</span>), card: "meta" },
     { id: "volume", header: t("cargo.col.volume"), align: "end", value: (r) => Number(r.volume ?? 0), width: 100, hidden: true, cell: (r) => (r.volume ? <QuantityText value={r.volume} unit={r.volume_unit ?? "MTQ"} /> : <span className="text-ink-4">—</span>), card: "hidden" },
     { id: "value", header: t("cargo.col.value"), align: "end", value: (r) => Number(r.value_amount ?? 0), width: 132, cell: (r) => (r.value_amount && r.value_currency ? <MoneyText amount={r.value_amount} currency={r.value_currency} hidden={!ctx.canFinance} size="sm" /> : <span className="text-ink-4">—</span>), card: "meta" },
+    { id: "taxRate", header: t("cargo.col.taxRate"), align: "end", value: (r) => Number(r.tax_rate_pct ?? -1), width: 96, hidden: true, cell: (r) => <TaxRateCell value={r.tax_rate_pct} notStated={t("cargo.taxRateNotStated")} />, card: "meta" },
     { id: "marks", header: t("cargo.col.marks"), value: (r) => r.marks_and_numbers ?? "", width: 160, hidden: true, cell: (r) => <span className="truncate text-ink-3">{r.marks_and_numbers ?? "—"}</span>, card: "hidden" },
   ];
+
+  // Phone card: the grid's default card plus the tax rate on its meta line (a hidden column never reaches the default card).
+  const renderCard = (r: ShipmentLine) => (
+    <span className="flex min-w-0 flex-1 flex-col gap-1">
+      <span className="flex items-center justify-between gap-3">
+        <span className="flex min-w-0 flex-col text-[14px] font-medium text-ink">
+          <span className="truncate">{r.description}</span>
+          {packed.has(r.id) && <span className="text-[11.5px] font-normal text-ink-4">{t("cargo.packed")}</span>}
+        </span>
+        <span className="mono shrink-0 text-[13px] text-ink-4">{r.line_no}</span>
+      </span>
+      {r.hs_code && <span className="mono min-w-0 truncate text-[13px] text-ink-2">{r.hs_code}</span>}
+      <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 text-[12.5px] text-ink-3">
+        <QuantityText value={r.quantity} unit={r.quantity_unit} />
+        <span className="flex min-w-0 items-center gap-1">
+          <span className="text-ink-4">{t("cargo.col.taxRate")}</span>
+          <TaxRateCell value={r.tax_rate_pct} notStated={t("cargo.taxRateNotStated")} />
+        </span>
+      </span>
+    </span>
+  );
 
   const doRemove = () => {
     if (!removing) return;
@@ -101,6 +123,7 @@ export function CargoTab() {
               footer={false}
               className="[&>[role=table]]:min-h-0"
               persistKey="shipment-cargo-v2"
+              renderCard={renderCard}
               onRowOpen={ctx.canWrite ? (r) => ctx.open({ kind: "line", line: r }) : undefined}
               rowActions={
                 ctx.canWrite
@@ -172,4 +195,9 @@ export function CargoTab() {
       </ConfirmDialog>
     </div>
   );
+}
+
+function TaxRateCell({ value, notStated }: { value: string | null | undefined; notStated: string }) {
+  const text = taxRateText(value);
+  return text ? <span className="tabular-nums">{text}</span> : <span className="text-ink-4">{notStated}</span>;
 }

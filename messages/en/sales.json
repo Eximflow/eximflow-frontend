@@ -159,7 +159,11 @@
     "destinationCountry": "Destination country",
     "destinationPort": "Port of discharge",
     "notes": "Notes",
-    "source": "Source"
+    "source": "Source",
+    "taxRate": "Tax rate",
+    "taxRatePct": "Tax rate %",
+    "taxRateNotStated": "Not stated",
+    "taxRateRange": "Enter a rate from 0 to 100 with up to 4 decimals"
   },
   "tabs": {
     "overview": "Overview",

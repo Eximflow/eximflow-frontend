@@ -30,9 +30,10 @@ interface Form {
   value_amount: string;
   value_currency: string;
   marks_and_numbers: string;
+  tax_rate_pct: string;
 }
 
-const blank = (currency: string, origin: string): Form => ({ product_id: "", description: "", hs_code: "", origin_country: origin, quantity: "", quantity_unit: "KGM", packages_count: "", package_type: "", net_weight: "", gross_weight: "", weight_unit: "KGM", volume: "", volume_unit: "MTQ", value_amount: "", value_currency: currency, marks_and_numbers: "" });
+const blank = (currency: string, origin: string): Form => ({ product_id: "", description: "", hs_code: "", origin_country: origin, quantity: "", quantity_unit: "KGM", packages_count: "", package_type: "", net_weight: "", gross_weight: "", weight_unit: "KGM", volume: "", volume_unit: "MTQ", value_amount: "", value_currency: currency, marks_and_numbers: "", tax_rate_pct: "" });
 
 const fromLine = (l: ShipmentLine): Form => ({
   product_id: l.product_id ?? "",
@@ -51,6 +52,7 @@ const fromLine = (l: ShipmentLine): Form => ({
   value_amount: l.value_amount ?? "",
   value_currency: l.value_currency ?? "",
   marks_and_numbers: l.marks_and_numbers ?? "",
+  tax_rate_pct: l.tax_rate_pct ? decimalOrNull(l.tax_rate_pct) ?? "" : "",
 });
 
 function toBody(f: Form): ShipmentLineCreate {
@@ -71,6 +73,7 @@ function toBody(f: Form): ShipmentLineCreate {
     value_amount: decimalOrNull(f.value_amount),
     value_currency: f.value_amount ? f.value_currency || null : null,
     marks_and_numbers: f.marks_and_numbers.trim() || null,
+    tax_rate_pct: decimalOrNull(f.tax_rate_pct.trim()),
   };
 }
 
@@ -186,6 +189,7 @@ export function LineDialog({ ctx, open, onClose, line }: { ctx: ShipmentRecordCt
             hint={lockedCurrency ? t("cargo.currencyLocked", { currency: lockedCurrency }) : undefined}
             error={msg("value_amount") ?? msg("value_currency")}
           />
+          <NumberInput label={t("cargo.taxRateLabel")} optional value={f.tax_rate_pct} onChange={(x) => set("tax_rate_pct", x)} suffix="%" hint={t("cargo.taxRateHint")} error={msg("tax_rate_pct")} />
           <Textarea label={t("cargo.col.marks")} optional value={f.marks_and_numbers} onChange={(x) => set("marks_and_numbers", x)} rows={2} maxLength={500} />
         </div>
         <DialogError error={conflict409 ? null : error} />

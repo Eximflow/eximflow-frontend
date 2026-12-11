@@ -238,7 +238,7 @@ const HEADER_KEYS: (keyof SalesOrderAmendChanges & keyof SalesOrder)[] = [
   "notes",
 ];
 
-const LINE_KEYS = ["product_id", "description", "quantity", "unit", "packing", "unit_price", "discount_pct", "unit_cost", "supplier_id"] as const;
+const LINE_KEYS = ["product_id", "description", "quantity", "unit", "packing", "unit_price", "discount_pct", "unit_cost", "supplier_id", "tax_rate_pct"] as const;
 
 function sameValue(a: unknown, b: unknown): boolean {
   if ((a ?? null) === (b ?? null)) return true;
@@ -316,7 +316,13 @@ export function validateAmend(so: SalesOrder, f: Fulfilment | undefined, body: S
 
 /** Amendment lines from the current order (the editor's starting point). */
 export function amendLinesFrom(so: SalesOrder): AmendLineDraft[] {
-  return so.lines.map((l) => ({ id: l.id, product_id: l.product_id, description: l.description, quantity: l.quantity, unit: l.unit, packing: l.packing, unit_price: l.unit_price, discount_pct: l.discount_pct, unit_cost: l.unit_cost ?? null, supplier_id: l.supplier_id ?? null }));
+  return so.lines.map((l) => ({ id: l.id, product_id: l.product_id, description: l.description, quantity: l.quantity, unit: l.unit, packing: l.packing, unit_price: l.unit_price, discount_pct: l.discount_pct, unit_cost: l.unit_cost ?? null, supplier_id: l.supplier_id ?? null, tax_rate_pct: l.tax_rate_pct ?? null }));
+}
+
+/** Display text for a line's tax rate: "18%", "5.5%", "0%", or null when not stated. */
+export function taxRateText(v: string | null | undefined): string | null {
+  if (v === null || v === undefined || v === "" || !Dec.isDecimal(v)) return null;
+  return `${dec(v).toString()}%`;
 }
 
 /* ------------------------------------------------------------------ shipments (SO-06) */

@@ -1481,7 +1481,8 @@ function makeTask(shipmentId: string, body: { title: string; detail?: string | n
 function normalizeLine(l: Record<string, unknown>): ShipmentLine {
   const out = { ...l } as Record<string, unknown>;
   for (const k of ["quantity", "net_weight", "gross_weight", "volume", "value_amount"]) if (typeof out[k] === "number") out[k] = String(out[k]);
-  for (const k of ["hs_code", "marks_and_numbers", "origin_country", "package_type", "packages_count", "product_id", "sales_order_line_id", "value_amount", "value_currency", "volume", "volume_unit", "weight_unit", "net_weight", "gross_weight"]) if (out[k] === undefined) out[k] = null;
+  if (out.tax_rate_pct !== undefined && out.tax_rate_pct !== null) out.tax_rate_pct = dec.round(out.tax_rate_pct as string | number, 4);
+  for (const k of ["tax_rate_pct", "hs_code", "marks_and_numbers", "origin_country", "package_type", "packages_count", "product_id", "sales_order_line_id", "value_amount", "value_currency", "volume", "volume_unit", "weight_unit", "net_weight", "gross_weight"]) if (out[k] === undefined) out[k] = null;
   return out as unknown as ShipmentLine;
 }
 

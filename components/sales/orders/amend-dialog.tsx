@@ -6,14 +6,15 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { GridEditor, type GridColumn, type GridRow, type PickerOption } from "@/components/patterns";
 import { Button, DateInput, Dialog, DialogBody, IncotermPicker, NumberInput, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import type { Fulfilment, SalesOrder } from "@/lib/api/sales";
+import { Dec, dec } from "@/lib/api/sales/decimal";
 import { amendBody, amendFloors, amendLinesFrom, useAmendSalesOrder, validateAmend, type AmendLineDraft } from "@/lib/api/sales-orders";
 import { directorySku, productBySkuSync, searchProducts } from "@/lib/api/sales/directory";
 import { useSalesT, useSalesTx } from "../shared";
 
-type ARow = GridRow & { product_id: string; description: string; quantity: string; unit: string; unit_price: string; discount_pct: string; packing: string; line_id: string | null; unit_cost: string | null; supplier_id: string | null };
+type ARow = GridRow & { product_id: string; description: string; quantity: string; unit: string; unit_price: string; discount_pct: string; packing: string; line_id: string | null; unit_cost: string | null; supplier_id: string | null; tax_rate_pct: string };
 const METHODS = ["advance", "mixed", "lc_sight", "lc_usance", "cad", "dp", "da", "open_account"] as const;
 let n = 0;
-const blank = (): ARow => ({ id: `new-${++n}`, line_id: null, product_id: "", description: "", quantity: "", unit: "", unit_price: "", discount_pct: "", packing: "", unit_cost: null, supplier_id: null });
+const blank = (): ARow => ({ id: `new-${++n}`, line_id: null, product_id: "", description: "", quantity: "", unit: "", unit_price: "", discount_pct: "", packing: "", unit_cost: null, supplier_id: null, tax_rate_pct: "" });
 
 export function AmendDialog({ open, onClose, so, fulfilment }: { open: boolean; onClose: () => void; so: SalesOrder; fulfilment: Fulfilment | undefined }) {
   const t = useSalesT();
@@ -22,7 +23,7 @@ export function AmendDialog({ open, onClose, so, fulfilment }: { open: boolean; 
   const errorText = useErrorText();
   const amend = useAmendSalesOrder(so.id);
   const floors = useMemo(() => amendFloors(so, fulfilment), [so, fulfilment]);
-  const [rows, setRows] = useState<ARow[]>(() => amendLinesFrom(so).map((l) => ({ id: l.id ?? `new-${++n}`, line_id: l.id ?? null, product_id: l.product_id, description: l.description, quantity: String(l.quantity), unit: l.unit, unit_price: l.unit_price ? String(l.unit_price) : "", discount_pct: l.discount_pct && String(l.discount_pct) !== "0" ? String(l.discount_pct) : "", packing: l.packing ?? "", unit_cost: l.unit_cost ? String(l.unit_cost) : null, supplier_id: l.supplier_id ?? null })));
+  const [rows, setRows] = useState<ARow[]>(() => amendLinesFrom(so).map((l) => ({ id: l.id ?? `new-${++n}`, line_id: l.id ?? null, product_id: l.product_id, description: l.description, quantity: String(l.quantity), unit: l.unit, unit_price: l.unit_price ? String(l.unit_price) : "", discount_pct: l.discount_pct && String(l.discount_pct) !== "0" ? String(l.discount_pct) : "", packing: l.packing ?? "", unit_cost: l.unit_cost ? String(l.unit_cost) : null, supplier_id: l.supplier_id ?? null, tax_rate_pct: l.tax_rate_pct ? dec(l.tax_rate_pct).toString() : "" })));
   const [header, setHeader] = useState({
     customer_po_number: so.customer_po_number ?? "",
     incoterm: so.incoterm ?? "",
@@ -39,7 +40,7 @@ export function AmendDialog({ open, onClose, so, fulfilment }: { open: boolean; 
 
   const lines: AmendLineDraft[] = rows
     .filter((r) => r.product_id || r.description || r.quantity)
-    .map((r) => ({ id: r.line_id, product_id: r.product_id, description: r.description, quantity: r.quantity, unit: r.unit, packing: r.packing || null, unit_price: r.unit_price || null, discount_pct: r.discount_pct || "0", unit_cost: r.unit_cost, supplier_id: r.supplier_id }));
+    .map((r) => ({ id: r.line_id, product_id: r.product_id, description: r.description, quantity: r.quantity, unit: r.unit, packing: r.packing || null, unit_price: r.unit_price || null, discount_pct: r.discount_pct || "0", unit_cost: r.unit_cost, supplier_id: r.supplier_id, tax_rate_pct: r.tax_rate_pct || null }));
   const body = amendBody(
     so,
     {
@@ -98,6 +99,16 @@ export function AmendDialog({ open, onClose, so, fulfilment }: { open: boolean; 
       { key: "unit", header: t("fields.unit"), type: "text", width: 72, required: true, readOnly: (r) => !!(r.line_id && floors.get(r.line_id)?.inUse) },
       { key: "unit_price", header: t("quotation.unitPriceIn", { currency: so.currency }), type: "decimal", scale: 4, width: 120 },
       { key: "discount_pct", header: t("fields.discountPct"), type: "decimal", scale: 2, width: 90, unit: "%" },
+      {
+        key: "tax_rate_pct",
+        header: t("fields.taxRatePct"),
+        type: "decimal",
+        scale: 4,
+        width: 100,
+        unit: "%",
+        min: "0",
+        validate: (v) => (v && Dec.isDecimal(v) && dec(v).gt(100) ? t("fields.taxRateRange") : null),
+      },
     ],
     [floors, so.currency, t],
   );
