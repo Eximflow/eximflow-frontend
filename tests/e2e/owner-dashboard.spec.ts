@@ -74,9 +74,10 @@ test.describe("owner dashboard", () => {
         .filter((x) => x.h < 44),
     );
     expect(small).toEqual([]);
+    // The period tabs use the design system's `hit` utility: the control stays small, its invisible ::after is 44 px.
     for (const name of ["Month", "Quarter", "Year"]) {
-      const box = await page.getByRole("tab", { name, exact: true }).boundingBox();
-      expect(box!.height).toBeGreaterThanOrEqual(44);
+      const target = await page.getByRole("tab", { name, exact: true }).evaluate((el) => Math.max(el.getBoundingClientRect().height, Number.parseFloat(getComputedStyle(el, "::after").height) || 0));
+      expect(target).toBeGreaterThanOrEqual(44);
     }
   });
 });
