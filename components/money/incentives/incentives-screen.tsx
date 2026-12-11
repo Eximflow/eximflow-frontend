@@ -14,7 +14,7 @@ import { packTerm } from "@/lib/packs";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 import { Amount, IncentiveTabs, TableMoney, StatusPill, inValues, useHomePack, useMoneyAccess, useProceedsT, useSetParams, useUrlFlag, useWorkspaceDay, useFittedColumns } from "../shared";
-import { NewClaimDialog, UpdateClaimDialog, claimTone } from "./claim-dialogs";
+import { NewClaimDialog, UpdateClaimDialog, ClaimSource, claimTone } from "./claim-dialogs";
 
 const STATUSES: IncentiveStatus[] = ["eligible", "blocked", "claimed", "sanctioned", "received", "rejected", "expired"];
 
@@ -101,7 +101,20 @@ function Claims() {
       { id: "programme", header: t("incentive.programme"), width: 140, value: (r) => r.programme_name, cell: (r) => <span className="font-medium">{r.programme_name}</span>, card: "subtitle" },
       { id: "shipment", header: t("incentive.shipment"), value: (r) => r.shipment_id, cell: (r) => <Link className="hit-y text-[12.5px] text-action hover:underline" href={`/shipments/${r.shipment_id}`}>{t("incentive.openShipment")}</Link>, hidden: true, card: "hidden" },
       { id: "expected", width: 140, header: t("incentive.expected"), kind: "money", money: (r) => (r.expected_amount && r.currency && r.amounts_visible ? { amount: r.expected_amount, currency: r.currency } : null), cell: (r) => <TableMoney amount={r.expected_amount} currency={r.currency} visible={r.amounts_visible} />, sum: true, card: "meta" },
-      { id: "claimed", hidden: true, header: t("incentive.claimed"), kind: "money", money: (r) => (r.claimed_amount && r.currency && r.amounts_visible ? { amount: r.claimed_amount, currency: r.currency } : null), cell: (r) => <TableMoney amount={r.claimed_amount} currency={r.currency} visible={r.amounts_visible} />, card: "hidden" },
+      {
+        id: "claimed",
+        width: 170,
+        header: t("incentive.claimed"),
+        kind: "money",
+        money: (r) => (r.claimed_amount && r.currency && r.amounts_visible ? { amount: r.claimed_amount, currency: r.currency } : null),
+        cell: (r) => (
+          <span className="flex flex-col leading-tight">
+            <TableMoney amount={r.claimed_amount} currency={r.currency} visible={r.amounts_visible} />
+            <ClaimSource claim={r} />
+          </span>
+        ),
+        card: "subtitle",
+      },
       { id: "received", width: 140, header: t("incentive.received"), kind: "money", money: (r) => (r.received_amount && r.currency && r.amounts_visible ? { amount: r.received_amount, currency: r.currency } : null), cell: (r) => <TableMoney amount={r.received_amount} currency={r.currency} visible={r.amounts_visible} />, sum: true, card: "hidden" },
       { id: "scrip", header: t("incentive.scrip"), value: (r) => r.scrip_ref, cell: (r) => (r.scrip_ref ? <span className="mono text-[12px] text-ink-3">{r.scrip_ref}</span> : <span className="text-ink-5">—</span>), hidden: true, card: "hidden" },
       {

@@ -157,6 +157,41 @@ export function statusLabel(s: IncentiveStatus): string {
   return INCENTIVE_STATUS_LABELS[s];
 }
 
+/** The claim form as the person left it (amounts are decimal strings, "" when empty). */
+export interface ClaimForm {
+  status: IncentiveStatus;
+  claimed: string;
+  received: string;
+  scrip: string;
+  deadline: string | null;
+  declRef: string;
+  declDate: string | null;
+  notes: string;
+  facts: Record<string, unknown>;
+}
+
+const sameAmount = (a: string | null, b: string | null) => (a === null || b === null ? a === b : D.isDecimal(a) && D.isDecimal(b) ? D.eq(a, b) : a === b);
+
+/**
+ * The PATCH body for Update claim. `claimed_amount` is sent only when the person changed it (a value marks the
+ * source `person`, null clears it); an untouched amount is omitted so a shipping-bill amount keeps its source.
+ */
+export function claimUpdateBody(claim: Pick<Incentive, "status" | "claimed_amount" | "declaration_data">, form: ClaimForm): IncentiveUpdate {
+  const claimed = form.claimed || null;
+  const factsChanged = JSON.stringify(form.facts) !== JSON.stringify(claim.declaration_data ?? {});
+  return {
+    ...(form.status !== claim.status ? { status: form.status } : {}),
+    ...(sameAmount(claimed, claim.claimed_amount ?? null) ? {} : { claimed_amount: claimed }),
+    received_amount: form.received || null,
+    scrip_ref: form.scrip.trim() || null,
+    claim_deadline: form.deadline,
+    declaration_ref: form.declRef.trim() || null,
+    declaration_date: form.declDate,
+    notes: form.notes.trim() || null,
+    ...(factsChanged ? { declaration_data: form.facts } : {}),
+  };
+}
+
 /** INC-02 checks, in the server's order, given the blockers after the update's facts. */
 export function incentiveUpdateProblem(claim: Pick<Incentive, "status" | "currency" | "received_amount" | "expected_amount" | "claimed_amount">, body: IncentiveUpdate, blockersAfter: readonly Blocker[]): RuleProblem | null {
   const currency = body.currency !== undefined ? body.currency : claim.currency;

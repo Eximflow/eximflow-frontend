@@ -286,6 +286,11 @@
       "invoice_value": "Valore fattura dichiarato",
       "invoice_currency": "Valuta fattura dichiarata",
       "drawback_sr_no": "Numero di serie del drawback"
+    },
+    "source": {
+      "declaration": "Dalla dichiarazione di esportazione {ref}",
+      "person": "Inserito a mano",
+      "replaceHint": "Inserendo un importo si sostituisce quello della dichiarazione di esportazione ({amount}); le modifiche successive alla dichiarazione non lo aggiorneranno."
     }
   },
   "scrip": {

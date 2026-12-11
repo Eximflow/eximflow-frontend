@@ -312,6 +312,11 @@
       "invoice_value": "Valor da fatura declarado",
       "invoice_currency": "Moeda da fatura declarada",
       "drawback_sr_no": "Número de série do drawback"
+    },
+    "source": {
+      "declaration": "Da declaração de exportação {ref}",
+      "person": "Digitado",
+      "replaceHint": "Digitar um valor substitui o valor da declaração de exportação ({amount}); alterações posteriores na declaração não vão atualizá-lo."
     }
   },
   "scrip": {
