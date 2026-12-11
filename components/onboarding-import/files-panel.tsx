@@ -163,16 +163,16 @@ function FileRow({ file, batchId }: { file: OnboardingFile; batchId: string }) {
       </span>
       <span className="flex flex-wrap items-center gap-2 md:justify-end">
         {file.import_id && (
-          <Link href={mapColumnsHref(file.import_id, back)} className="inline-flex h-8 items-center rounded-control border border-control bg-panel px-3 text-[12.5px] font-medium text-ink-2 shadow-raise hover:bg-subtle touch:h-11">
+          <Link href={mapColumnsHref(file.import_id, back)} className="inline-flex h-8 items-center rounded-control border border-control bg-panel px-3 text-[12.5px] font-medium text-ink-2 shadow-raise hover:bg-subtle touch:h-11 max-md:min-h-11">
             {tx("file.mapColumns")}
           </Link>
         )}
         {unclearSheet && !file.import_id && (
-          <Link href={`/settings/data/import?return=${encodeURIComponent(back)}`} className="inline-flex h-8 items-center rounded-control border border-control bg-panel px-3 text-[12.5px] font-medium text-ink-2 shadow-raise hover:bg-subtle touch:h-11">
+          <Link href={`/settings/data/import?return=${encodeURIComponent(back)}`} className="inline-flex h-8 items-center rounded-control border border-control bg-panel px-3 text-[12.5px] font-medium text-ink-2 shadow-raise hover:bg-subtle touch:h-11 max-md:min-h-11">
             {tx("file.openWizard")}
           </Link>
         )}
-        <Button size="sm" variant="ghost" loading={opening} onClick={() => void open()}>
+        <Button size="sm" variant="ghost" className="max-md:min-h-11" loading={opening} onClick={() => void open()}>
           {tx("file.open")}
         </Button>
       </span>
