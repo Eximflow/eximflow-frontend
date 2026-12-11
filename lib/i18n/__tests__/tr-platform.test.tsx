@@ -335,6 +335,9 @@ const LOANWORD_SCOPED = new Map<string, { reason: string; keys: Set<string> }>([
   ["signature", { reason: "X-EximFlow-Signature, a header name", keys: new Set([
     "settings.leadSources.secret.howTo",
   ]) }],
+  ["scrip", { reason: "the Indian duty-credit certificate's own name, kept as the authority writes it (TRANSLATION_GUIDE section 7)", keys: new Set([
+    "home.alerts.kinds.scrip_expiring",
+  ]) }],
   ["sort", { reason: "sort code, the UK bank code term, used as written", keys: new Set([
     "settings.bank.help.routing",
   ]) }],

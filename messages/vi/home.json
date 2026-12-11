@@ -361,5 +361,106 @@
     "record": "Mở bản ghi",
     "truncated": "Đang hiển thị {shown} mục lớn nhất trong {count} mục",
     "listLabel": "Các mục có rủi ro"
+  },
+  "alerts": {
+    "title": "Cảnh báo",
+    "loading": "Đang tải cảnh báo",
+    "listLabel": "Các cảnh báo cần chú ý",
+    "counts": {
+      "label": "Số lượng cảnh báo",
+      "critical": "{count} nghiêm trọng",
+      "warning": "{count} cảnh báo",
+      "info": "{count} thông tin",
+      "assignedToYou": "{count} giao cho bạn",
+      "snoozed": "{count} đã hoãn"
+    },
+    "filters": {
+      "open": "Bộ lọc",
+      "title": "Lọc cảnh báo",
+      "kind": "Loại",
+      "kindAll": "Tất cả loại",
+      "severity": "Mức độ",
+      "severityAll": "Tất cả mức độ",
+      "assignee": "Giao cho",
+      "anyone": "Bất kỳ ai",
+      "me": "Tôi",
+      "nobody": "Không ai",
+      "dueBefore": "Đến hạn trước",
+      "showSnoozed": "Hiện cảnh báo đã hoãn",
+      "clear": "Xóa bộ lọc",
+      "show": "Hiện cảnh báo"
+    },
+    "severity": {
+      "critical": "Nghiêm trọng",
+      "warning": "Cảnh báo",
+      "info": "Thông tin"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Đã quá hạn thu tiền",
+      "proceeds_deadline_near": "Sắp đến hạn thu tiền",
+      "lot_expiring_unallocated": "Lô sắp hết hạn nhưng chưa phân bổ",
+      "registration_expiring": "Đăng ký sắp hết hạn",
+      "ebrc_missing": "Thiếu chứng nhận thực thu",
+      "lc_shipment_date_near": "Sắp đến ngày giao hàng theo thư tín dụng",
+      "lc_presentation_closing": "Sắp hết hạn xuất trình bộ chứng từ theo thư tín dụng",
+      "lc_amendment_pending": "Sửa đổi thư tín dụng đang chờ xử lý",
+      "forward_cover_maturing": "Hợp đồng kỳ hạn sắp đáo hạn",
+      "incentive_not_credited": "Ưu đãi chưa được ghi có",
+      "quotation_below_margin_floor": "Báo giá thấp hơn mức biên lợi nhuận tối thiểu",
+      "documents_incomplete": "Chứng từ chưa đầy đủ",
+      "scrip_expiring": "Scrip sắp hết hạn",
+      "incentive_unclaimed": "Ưu đãi chưa được yêu cầu"
+    },
+    "due": {
+      "overdue": "{count, plural, one {Quá hạn # ngày} other {Quá hạn # ngày}}",
+      "today": "Đến hạn hôm nay",
+      "upcoming": "{count, plural, one {Còn # ngày} other {Còn # ngày}}"
+    },
+    "assignedTo": "Giao cho {name}",
+    "unassigned": "Chưa giao",
+    "snoozedUntil": "Hoãn đến {date}",
+    "record": "Mở bản ghi",
+    "cancel": "Hủy",
+    "actions": {
+      "open": "Mở",
+      "snooze": "Hoãn",
+      "assign": "Giao",
+      "more": "Thao tác khác"
+    },
+    "snooze": {
+      "day1": "1 ngày",
+      "days3": "3 ngày",
+      "week1": "1 tuần",
+      "until": "Đến ngày…",
+      "untilTitle": "Hoãn đến",
+      "untilDate": "Ngày",
+      "untilHint": "Cảnh báo sẽ quay lại vào 9:00 ngày hôm đó.",
+      "confirm": "Hoãn",
+      "tooSoon": "Chọn một ngày cách bây giờ ít nhất một giờ.",
+      "tooFar": "Chọn một ngày trong vòng 90 ngày.",
+      "invalid": "Chọn một ngày.",
+      "done": "Đã hoãn đến {date}",
+      "undone": "Đã hoàn tác việc hoãn"
+    },
+    "assign": {
+      "title": "Giao cảnh báo",
+      "member": "Thành viên",
+      "placeholder": "Chọn thành viên",
+      "unassign": "Bỏ giao",
+      "confirm": "Giao",
+      "done": "Đã giao cho {name}",
+      "cleared": "Đã bỏ giao cảnh báo"
+    },
+    "gone": "Cảnh báo này không còn áp dụng",
+    "empty": {
+      "title": "Hiện không có gì cần chú ý",
+      "filtered": "Không có cảnh báo nào khớp với các bộ lọc này"
+    },
+    "more": "Xem thêm",
+    "card": {
+      "title": "Cảnh báo hàng đầu",
+      "viewAll": "Xem tất cả ({total})",
+      "loading": "Đang tải cảnh báo hàng đầu"
+    }
   }
 }

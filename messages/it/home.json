@@ -361,5 +361,106 @@
     "record": "Apri il record",
     "truncated": "Vengono mostrate le {shown} voci più grandi su {count}",
     "listLabel": "Voci a rischio"
+  },
+  "alerts": {
+    "title": "Avvisi",
+    "loading": "Caricamento degli avvisi",
+    "listLabel": "Avvisi che richiedono attenzione",
+    "counts": {
+      "label": "Numero di avvisi",
+      "critical": "{count} critici",
+      "warning": "{count} di attenzione",
+      "info": "{count} informativi",
+      "assignedToYou": "{count} assegnati a te",
+      "snoozed": "{count} posticipati"
+    },
+    "filters": {
+      "open": "Filtri",
+      "title": "Filtra gli avvisi",
+      "kind": "Tipo",
+      "kindAll": "Tutti i tipi",
+      "severity": "Gravità",
+      "severityAll": "Tutte le gravità",
+      "assignee": "Assegnato a",
+      "anyone": "Chiunque",
+      "me": "Io",
+      "nobody": "Nessuno",
+      "dueBefore": "Scade prima del",
+      "showSnoozed": "Mostra i posticipati",
+      "clear": "Rimuovi filtri",
+      "show": "Mostra gli avvisi"
+    },
+    "severity": {
+      "critical": "Critico",
+      "warning": "Attenzione",
+      "info": "Informativo"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Termine per l’incasso scaduto",
+      "proceeds_deadline_near": "Termine per l’incasso vicino",
+      "lot_expiring_unallocated": "Lotto in scadenza non assegnato",
+      "registration_expiring": "Registrazione in scadenza",
+      "ebrc_missing": "Certificato di realizzo mancante",
+      "lc_shipment_date_near": "Data di spedizione della lettera di credito vicina",
+      "lc_presentation_closing": "Presentazione della lettera di credito in chiusura",
+      "lc_amendment_pending": "Modifica della lettera di credito in sospeso",
+      "forward_cover_maturing": "Copertura a termine in scadenza",
+      "incentive_not_credited": "Incentivo non accreditato",
+      "quotation_below_margin_floor": "Preventivo sotto la soglia di margine",
+      "documents_incomplete": "Documenti incompleti",
+      "scrip_expiring": "Scrip in scadenza",
+      "incentive_unclaimed": "Incentivo non richiesto"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# giorno di ritardo} other {# giorni di ritardo}}",
+      "today": "Scade oggi",
+      "upcoming": "{count, plural, one {Tra # giorno} other {Tra # giorni}}"
+    },
+    "assignedTo": "Assegnato a {name}",
+    "unassigned": "Non assegnato",
+    "snoozedUntil": "Posticipato fino al {date}",
+    "record": "Apri il record",
+    "cancel": "Annulla",
+    "actions": {
+      "open": "Apri",
+      "snooze": "Posticipa",
+      "assign": "Assegna",
+      "more": "Altre azioni"
+    },
+    "snooze": {
+      "day1": "1 giorno",
+      "days3": "3 giorni",
+      "week1": "1 settimana",
+      "until": "Fino al…",
+      "untilTitle": "Posticipa fino al",
+      "untilDate": "Giorno",
+      "untilHint": "L’avviso torna quel giorno alle 9:00.",
+      "confirm": "Posticipa",
+      "tooSoon": "Scegli un giorno ad almeno un’ora da adesso.",
+      "tooFar": "Scegli un giorno entro 90 giorni.",
+      "invalid": "Scegli un giorno.",
+      "done": "Posticipato fino al {date}",
+      "undone": "Posticipo annullato"
+    },
+    "assign": {
+      "title": "Assegna l’avviso",
+      "member": "Membro",
+      "placeholder": "Scegli un membro",
+      "unassign": "Rimuovi assegnazione",
+      "confirm": "Assegna",
+      "done": "Assegnato a {name}",
+      "cleared": "Avviso non assegnato"
+    },
+    "gone": "Questo avviso non è più valido",
+    "empty": {
+      "title": "Al momento nulla richiede attenzione",
+      "filtered": "Nessun avviso corrisponde a questi filtri"
+    },
+    "more": "Mostra altri",
+    "card": {
+      "title": "Avvisi principali",
+      "viewAll": "Vedi tutti ({total})",
+      "loading": "Caricamento degli avvisi principali"
+    }
   }
 }

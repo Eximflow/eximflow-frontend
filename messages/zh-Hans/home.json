@@ -361,5 +361,106 @@
     "record": "打开记录",
     "truncated": "共 {count} 项，显示金额最大的 {shown} 项",
     "listLabel": "风险项目"
+  },
+  "alerts": {
+    "title": "提醒",
+    "loading": "正在加载提醒",
+    "listLabel": "需要关注的提醒",
+    "counts": {
+      "label": "提醒数量",
+      "critical": "严重 {count} 条",
+      "warning": "警告 {count} 条",
+      "info": "信息 {count} 条",
+      "assignedToYou": "分配给你 {count} 条",
+      "snoozed": "已推迟 {count} 条"
+    },
+    "filters": {
+      "open": "筛选",
+      "title": "筛选提醒",
+      "kind": "类型",
+      "kindAll": "所有类型",
+      "severity": "严重程度",
+      "severityAll": "所有严重程度",
+      "assignee": "分配给",
+      "anyone": "任何人",
+      "me": "我",
+      "nobody": "无人",
+      "dueBefore": "到期早于",
+      "showSnoozed": "显示已推迟的提醒",
+      "clear": "清除筛选",
+      "show": "显示提醒"
+    },
+    "severity": {
+      "critical": "严重",
+      "warning": "警告",
+      "info": "信息"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "回款期限已过",
+      "proceeds_deadline_near": "回款期限临近",
+      "lot_expiring_unallocated": "批次即将到期且未分配",
+      "registration_expiring": "登记即将到期",
+      "ebrc_missing": "缺少核销证明",
+      "lc_shipment_date_near": "信用证装运日期临近",
+      "lc_presentation_closing": "信用证交单即将截止",
+      "lc_amendment_pending": "信用证修改待处理",
+      "forward_cover_maturing": "远期结汇即将到期",
+      "incentive_not_credited": "激励款未到账",
+      "quotation_below_margin_floor": "报价低于最低利润率",
+      "documents_incomplete": "单据不完整",
+      "scrip_expiring": "退税凭证（Scrip）即将到期",
+      "incentive_unclaimed": "激励款未申领"
+    },
+    "due": {
+      "overdue": "{count, plural, other {已逾期 # 天}}",
+      "today": "今天到期",
+      "upcoming": "{count, plural, other {# 天后}}"
+    },
+    "assignedTo": "分配给 {name}",
+    "unassigned": "未分配",
+    "snoozedUntil": "已推迟至 {date}",
+    "record": "打开记录",
+    "cancel": "取消",
+    "actions": {
+      "open": "打开",
+      "snooze": "推迟",
+      "assign": "分配",
+      "more": "更多操作"
+    },
+    "snooze": {
+      "day1": "1 天",
+      "days3": "3 天",
+      "week1": "1 周",
+      "until": "推迟到…",
+      "untilTitle": "推迟至",
+      "untilDate": "日期",
+      "untilHint": "提醒将在当天 9:00 重新出现。",
+      "confirm": "推迟",
+      "tooSoon": "请选择至少一小时之后的日期。",
+      "tooFar": "请选择 90 天以内的日期。",
+      "invalid": "请选择日期。",
+      "done": "已推迟至 {date}",
+      "undone": "已撤销推迟"
+    },
+    "assign": {
+      "title": "分配提醒",
+      "member": "成员",
+      "placeholder": "选择成员",
+      "unassign": "取消分配",
+      "confirm": "分配",
+      "done": "已分配给 {name}",
+      "cleared": "已取消提醒的分配"
+    },
+    "gone": "此提醒已不再适用",
+    "empty": {
+      "title": "目前没有需要关注的事项",
+      "filtered": "没有符合这些筛选条件的提醒"
+    },
+    "more": "显示更多",
+    "card": {
+      "title": "重点提醒",
+      "viewAll": "查看全部（{total} 条）",
+      "loading": "正在加载重点提醒"
+    }
   }
 }

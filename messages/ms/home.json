@@ -361,5 +361,106 @@
     "record": "Buka rekod",
     "truncated": "Memaparkan {shown} item terbesar daripada {count} item",
     "listLabel": "Item yang berisiko"
+  },
+  "alerts": {
+    "title": "Amaran",
+    "loading": "Memuatkan amaran",
+    "listLabel": "Amaran yang perlu diberi perhatian",
+    "counts": {
+      "label": "Bilangan amaran",
+      "critical": "{count} kritikal",
+      "warning": "{count} amaran",
+      "info": "{count} maklumat",
+      "assignedToYou": "{count} diberikan kepada anda",
+      "snoozed": "{count} ditangguhkan"
+    },
+    "filters": {
+      "open": "Penapis",
+      "title": "Tapis amaran",
+      "kind": "Jenis",
+      "kindAll": "Semua jenis",
+      "severity": "Tahap keterukan",
+      "severityAll": "Semua tahap",
+      "assignee": "Diberikan kepada",
+      "anyone": "Sesiapa",
+      "me": "Saya",
+      "nobody": "Tiada seorang pun",
+      "dueBefore": "Tarikh akhir sebelum",
+      "showSnoozed": "Tunjuk yang ditangguhkan",
+      "clear": "Kosongkan penapis",
+      "show": "Tunjuk amaran"
+    },
+    "severity": {
+      "critical": "Kritikal",
+      "warning": "Amaran",
+      "info": "Maklumat"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Tarikh akhir penerimaan bayaran telah lepas",
+      "proceeds_deadline_near": "Tarikh akhir penerimaan bayaran hampir tiba",
+      "lot_expiring_unallocated": "Lot hampir tamat tempoh dan belum diperuntukkan",
+      "registration_expiring": "Pendaftaran hampir tamat tempoh",
+      "ebrc_missing": "Sijil realisasi tiada",
+      "lc_shipment_date_near": "Tarikh penghantaran surat kredit hampir tiba",
+      "lc_presentation_closing": "Pengemukaan dokumen surat kredit hampir ditutup",
+      "lc_amendment_pending": "Pindaan surat kredit belum diselesaikan",
+      "forward_cover_maturing": "Perlindungan niaga hadapan hampir matang",
+      "incentive_not_credited": "Insentif belum dikreditkan",
+      "quotation_below_margin_floor": "Sebut harga di bawah had margin",
+      "documents_incomplete": "Dokumen belum lengkap",
+      "scrip_expiring": "Skrip hampir tamat tempoh",
+      "incentive_unclaimed": "Insentif belum dituntut"
+    },
+    "due": {
+      "overdue": "{count, plural, one {Lewat # hari} other {Lewat # hari}}",
+      "today": "Perlu dibayar hari ini",
+      "upcoming": "{count, plural, one {# hari lagi} other {# hari lagi}}"
+    },
+    "assignedTo": "Diberikan kepada {name}",
+    "unassigned": "Belum diberikan",
+    "snoozedUntil": "Ditangguhkan sehingga {date}",
+    "record": "Buka rekod",
+    "cancel": "Batal",
+    "actions": {
+      "open": "Buka",
+      "snooze": "Tangguh",
+      "assign": "Berikan",
+      "more": "Tindakan lain"
+    },
+    "snooze": {
+      "day1": "1 hari",
+      "days3": "3 hari",
+      "week1": "1 minggu",
+      "until": "Sehingga…",
+      "untilTitle": "Tangguh sehingga",
+      "untilDate": "Hari",
+      "untilHint": "Amaran muncul semula pada hari itu pada pukul 9:00.",
+      "confirm": "Tangguh",
+      "tooSoon": "Pilih hari yang sekurang-kurangnya sejam dari sekarang.",
+      "tooFar": "Pilih hari dalam masa 90 hari.",
+      "invalid": "Pilih satu hari.",
+      "done": "Ditangguhkan sehingga {date}",
+      "undone": "Penangguhan dibatalkan"
+    },
+    "assign": {
+      "title": "Berikan amaran",
+      "member": "Ahli",
+      "placeholder": "Pilih ahli",
+      "unassign": "Batalkan pemberian",
+      "confirm": "Berikan",
+      "done": "Diberikan kepada {name}",
+      "cleared": "Pemberian amaran dibatalkan"
+    },
+    "gone": "Amaran ini tidak lagi berkenaan",
+    "empty": {
+      "title": "Buat masa ini tiada apa yang perlu diberi perhatian",
+      "filtered": "Tiada amaran yang sepadan dengan penapis ini"
+    },
+    "more": "Tunjuk lagi",
+    "card": {
+      "title": "Amaran teratas",
+      "viewAll": "Lihat semua ({total})",
+      "loading": "Memuatkan amaran teratas"
+    }
   }
 }

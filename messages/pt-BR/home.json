@@ -361,5 +361,106 @@
     "record": "Abrir o registro",
     "truncated": "Mostrando os {shown} maiores de {count} itens",
     "listLabel": "Itens em risco"
+  },
+  "alerts": {
+    "title": "Alertas",
+    "loading": "Carregando alertas",
+    "listLabel": "Alertas que precisam de atenção",
+    "counts": {
+      "label": "Contagem de alertas",
+      "critical": "{count} críticos",
+      "warning": "{count} de aviso",
+      "info": "{count} informativos",
+      "assignedToYou": "{count} atribuídos a você",
+      "snoozed": "{count} adiados"
+    },
+    "filters": {
+      "open": "Filtros",
+      "title": "Filtrar alertas",
+      "kind": "Tipo",
+      "kindAll": "Todos os tipos",
+      "severity": "Gravidade",
+      "severityAll": "Todas as gravidades",
+      "assignee": "Atribuído a",
+      "anyone": "Qualquer um",
+      "me": "Eu",
+      "nobody": "Ninguém",
+      "dueBefore": "Vence antes de",
+      "showSnoozed": "Mostrar adiados",
+      "clear": "Limpar filtros",
+      "show": "Mostrar alertas"
+    },
+    "severity": {
+      "critical": "Crítico",
+      "warning": "Aviso",
+      "info": "Informativo"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Prazo de recebimento vencido",
+      "proceeds_deadline_near": "Prazo de recebimento próximo",
+      "lot_expiring_unallocated": "Lote prestes a vencer sem alocação",
+      "registration_expiring": "Registro prestes a vencer",
+      "ebrc_missing": "Certificado de realização ausente",
+      "lc_shipment_date_near": "Data de embarque da carta de crédito próxima",
+      "lc_presentation_closing": "Apresentação da carta de crédito perto do fim",
+      "lc_amendment_pending": "Alteração da carta de crédito pendente",
+      "forward_cover_maturing": "Cobertura a termo prestes a vencer",
+      "incentive_not_credited": "Incentivo não creditado",
+      "quotation_below_margin_floor": "Cotação abaixo da margem mínima",
+      "documents_incomplete": "Documentos incompletos",
+      "scrip_expiring": "Scrip prestes a vencer",
+      "incentive_unclaimed": "Incentivo não solicitado"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# dia de atraso} other {# dias de atraso}}",
+      "today": "Vence hoje",
+      "upcoming": "{count, plural, one {Em # dia} other {Em # dias}}"
+    },
+    "assignedTo": "Atribuído a {name}",
+    "unassigned": "Sem responsável",
+    "snoozedUntil": "Adiado até {date}",
+    "record": "Abrir registro",
+    "cancel": "Cancelar",
+    "actions": {
+      "open": "Abrir",
+      "snooze": "Adiar",
+      "assign": "Atribuir",
+      "more": "Mais ações"
+    },
+    "snooze": {
+      "day1": "1 dia",
+      "days3": "3 dias",
+      "week1": "1 semana",
+      "until": "Até…",
+      "untilTitle": "Adiar até",
+      "untilDate": "Dia",
+      "untilHint": "O alerta volta nesse dia às 9h00.",
+      "confirm": "Adiar",
+      "tooSoon": "Escolha um dia que esteja a pelo menos uma hora de distância.",
+      "tooFar": "Escolha um dia dentro de 90 dias.",
+      "invalid": "Escolha um dia.",
+      "done": "Adiado até {date}",
+      "undone": "Adiamento desfeito"
+    },
+    "assign": {
+      "title": "Atribuir alerta",
+      "member": "Membro",
+      "placeholder": "Escolha um membro",
+      "unassign": "Remover atribuição",
+      "confirm": "Atribuir",
+      "done": "Atribuído a {name}",
+      "cleared": "Alerta sem responsável"
+    },
+    "gone": "Este alerta não se aplica mais",
+    "empty": {
+      "title": "Nada precisa de atenção no momento",
+      "filtered": "Nenhum alerta corresponde a estes filtros"
+    },
+    "more": "Mostrar mais",
+    "card": {
+      "title": "Principais alertas",
+      "viewAll": "Ver todos ({total})",
+      "loading": "Carregando os principais alertas"
+    }
   }
 }

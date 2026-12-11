@@ -361,5 +361,106 @@
     "record": "レコードを開く",
     "truncated": "{count} 件のうち金額の大きい上位 {shown} 件を表示しています",
     "listLabel": "危険にさらされている項目"
+  },
+  "alerts": {
+    "title": "アラート",
+    "loading": "アラートを読み込み中",
+    "listLabel": "対応が必要なアラート",
+    "counts": {
+      "label": "アラート件数",
+      "critical": "重大 {count} 件",
+      "warning": "注意 {count} 件",
+      "info": "情報 {count} 件",
+      "assignedToYou": "あなたの担当 {count} 件",
+      "snoozed": "スヌーズ中 {count} 件"
+    },
+    "filters": {
+      "open": "絞り込み",
+      "title": "アラートを絞り込み",
+      "kind": "種類",
+      "kindAll": "すべての種類",
+      "severity": "重要度",
+      "severityAll": "すべての重要度",
+      "assignee": "担当者",
+      "anyone": "全員",
+      "me": "自分",
+      "nobody": "担当者なし",
+      "dueBefore": "期限が次の日より前",
+      "showSnoozed": "スヌーズ中を表示",
+      "clear": "絞り込みを解除",
+      "show": "アラートを表示"
+    },
+    "severity": {
+      "critical": "重大",
+      "warning": "注意",
+      "info": "情報"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "回収期限を超過",
+      "proceeds_deadline_near": "回収期限が近い",
+      "lot_expiring_unallocated": "期限切れ間近で未引当のロット",
+      "registration_expiring": "登録の期限切れが近い",
+      "ebrc_missing": "実現証明書が未取得",
+      "lc_shipment_date_near": "信用状の船積期限が近い",
+      "lc_presentation_closing": "信用状の提示期限が迫っている",
+      "lc_amendment_pending": "信用状の条件変更が保留中",
+      "forward_cover_maturing": "為替予約の期日が近い",
+      "incentive_not_credited": "輸出奨励金が未入金",
+      "quotation_below_margin_floor": "見積が最低マージンを下回っている",
+      "documents_incomplete": "書類が未完了",
+      "scrip_expiring": "スクリップの期限切れが近い",
+      "incentive_unclaimed": "輸出奨励金が未請求"
+    },
+    "due": {
+      "overdue": "{count, plural, other {# 日超過}}",
+      "today": "本日期限",
+      "upcoming": "{count, plural, other {あと # 日}}"
+    },
+    "assignedTo": "担当: {name}",
+    "unassigned": "未割当",
+    "snoozedUntil": "{date}までスヌーズ中",
+    "record": "レコードを開く",
+    "cancel": "キャンセル",
+    "actions": {
+      "open": "開く",
+      "snooze": "スヌーズ",
+      "assign": "割り当て",
+      "more": "その他の操作"
+    },
+    "snooze": {
+      "day1": "1日",
+      "days3": "3日",
+      "week1": "1週間",
+      "until": "日付を指定…",
+      "untilTitle": "スヌーズの期限",
+      "untilDate": "日付",
+      "untilHint": "この日の9:00にアラートが再表示されます。",
+      "confirm": "スヌーズ",
+      "tooSoon": "1時間以上先の日付を選んでください。",
+      "tooFar": "90日以内の日付を選んでください。",
+      "invalid": "日付を選んでください。",
+      "done": "{date}までスヌーズしました",
+      "undone": "スヌーズを取り消しました"
+    },
+    "assign": {
+      "title": "アラートの担当を割り当て",
+      "member": "メンバー",
+      "placeholder": "メンバーを選択",
+      "unassign": "割り当てを解除",
+      "confirm": "割り当て",
+      "done": "{name}に割り当てました",
+      "cleared": "割り当てを解除しました"
+    },
+    "gone": "このアラートは対象外になりました",
+    "empty": {
+      "title": "今のところ対応が必要なものはありません",
+      "filtered": "この条件に一致するアラートはありません"
+    },
+    "more": "さらに表示",
+    "card": {
+      "title": "重要なアラート",
+      "viewAll": "すべて表示（{total}件）",
+      "loading": "重要なアラートを読み込み中"
+    }
   }
 }

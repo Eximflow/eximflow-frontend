@@ -361,5 +361,106 @@
     "record": "Ouvrir la fiche",
     "truncated": "Affichage des {shown} plus gros éléments sur {count}",
     "listLabel": "Éléments à risque"
+  },
+  "alerts": {
+    "title": "Alertes",
+    "loading": "Chargement des alertes",
+    "listLabel": "Alertes qui demandent votre attention",
+    "counts": {
+      "label": "Nombre d’alertes",
+      "critical": "{count} critiques",
+      "warning": "{count} avertissements",
+      "info": "{count} informations",
+      "assignedToYou": "{count} qui vous sont attribuées",
+      "snoozed": "{count} reportées"
+    },
+    "filters": {
+      "open": "Filtres",
+      "title": "Filtrer les alertes",
+      "kind": "Type",
+      "kindAll": "Tous les types",
+      "severity": "Gravité",
+      "severityAll": "Toutes les gravités",
+      "assignee": "Attribuée à",
+      "anyone": "Tout le monde",
+      "me": "Moi",
+      "nobody": "Personne",
+      "dueBefore": "Échéance avant le",
+      "showSnoozed": "Afficher les alertes reportées",
+      "clear": "Effacer les filtres",
+      "show": "Afficher les alertes"
+    },
+    "severity": {
+      "critical": "Critique",
+      "warning": "Avertissement",
+      "info": "Information"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Échéance de rapatriement dépassée",
+      "proceeds_deadline_near": "Échéance de rapatriement proche",
+      "lot_expiring_unallocated": "Lot bientôt périmé, non affecté",
+      "registration_expiring": "Enregistrement bientôt expiré",
+      "ebrc_missing": "Certificat de réalisation manquant",
+      "lc_shipment_date_near": "Date d’expédition du crédit documentaire proche",
+      "lc_presentation_closing": "Présentation du crédit documentaire bientôt close",
+      "lc_amendment_pending": "Modification du crédit documentaire en attente",
+      "forward_cover_maturing": "Couverture à terme bientôt échue",
+      "incentive_not_credited": "Incitation non créditée",
+      "quotation_below_margin_floor": "Devis sous le seuil de marge",
+      "documents_incomplete": "Documents incomplets",
+      "scrip_expiring": "Scrip bientôt expiré",
+      "incentive_unclaimed": "Incitation non réclamée"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# jour de retard} other {# jours de retard}}",
+      "today": "Échéance aujourd’hui",
+      "upcoming": "{count, plural, one {Dans # jour} other {Dans # jours}}"
+    },
+    "assignedTo": "Attribuée à {name}",
+    "unassigned": "Non attribuée",
+    "snoozedUntil": "Reportée jusqu’au {date}",
+    "record": "Ouvrir la fiche",
+    "cancel": "Annuler",
+    "actions": {
+      "open": "Ouvrir",
+      "snooze": "Reporter",
+      "assign": "Attribuer",
+      "more": "Autres actions"
+    },
+    "snooze": {
+      "day1": "1 jour",
+      "days3": "3 jours",
+      "week1": "1 semaine",
+      "until": "Jusqu’au…",
+      "untilTitle": "Reporter jusqu’au",
+      "untilDate": "Jour",
+      "untilHint": "L’alerte revient ce jour-là à 9 h 00.",
+      "confirm": "Reporter",
+      "tooSoon": "Choisissez un jour au moins une heure plus tard.",
+      "tooFar": "Choisissez un jour dans les 90 prochains jours.",
+      "invalid": "Choisissez un jour.",
+      "done": "Reportée jusqu’au {date}",
+      "undone": "Report annulé"
+    },
+    "assign": {
+      "title": "Attribuer l’alerte",
+      "member": "Membre",
+      "placeholder": "Choisir un membre",
+      "unassign": "Retirer l’attribution",
+      "confirm": "Attribuer",
+      "done": "Attribuée à {name}",
+      "cleared": "Alerte non attribuée"
+    },
+    "gone": "Cette alerte ne s’applique plus",
+    "empty": {
+      "title": "Rien ne demande votre attention pour le moment",
+      "filtered": "Aucune alerte ne correspond à ces filtres"
+    },
+    "more": "Afficher plus",
+    "card": {
+      "title": "Alertes principales",
+      "viewAll": "Tout voir ({total})",
+      "loading": "Chargement des alertes principales"
+    }
   }
 }
