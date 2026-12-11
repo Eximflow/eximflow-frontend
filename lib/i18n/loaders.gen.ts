@@ -184,6 +184,17 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     webhooks: () => import("@/messages/fr/webhooks.json"),
   },
   id: {
+    auth: () => import("@/messages/id/auth.json"),
+    common: () => import("@/messages/id/common.json"),
+    data: () => import("@/messages/id/data.json"),
+    home: () => import("@/messages/id/home.json"),
+    inbox: () => import("@/messages/id/inbox.json"),
+    onboarding: () => import("@/messages/id/onboarding.json"),
+    patterns: () => import("@/messages/id/patterns.json"),
+    settings: () => import("@/messages/id/settings.json"),
+    shell: () => import("@/messages/id/shell.json"),
+    tasks: () => import("@/messages/id/tasks.json"),
+    ui: () => import("@/messages/id/ui.json"),
   },
   it: {
     ai: () => import("@/messages/it/ai.json"),
@@ -313,6 +324,17 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
   tr: {
   },
   vi: {
+    auth: () => import("@/messages/vi/auth.json"),
+    common: () => import("@/messages/vi/common.json"),
+    data: () => import("@/messages/vi/data.json"),
+    home: () => import("@/messages/vi/home.json"),
+    inbox: () => import("@/messages/vi/inbox.json"),
+    onboarding: () => import("@/messages/vi/onboarding.json"),
+    patterns: () => import("@/messages/vi/patterns.json"),
+    settings: () => import("@/messages/vi/settings.json"),
+    shell: () => import("@/messages/vi/shell.json"),
+    tasks: () => import("@/messages/vi/tasks.json"),
+    ui: () => import("@/messages/vi/ui.json"),
   },
   "zh-Hans": {
     ai: () => import("@/messages/zh-Hans/ai.json"),
