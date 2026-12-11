@@ -2017,5 +2017,78 @@
     "save": "Guardar",
     "saved": "{name} guardado",
     "sinceRequired": "Indique la fecha desde la que esta entidad entra en el ámbito."
+  },
+  "drives": {
+    "empty": "Todavía no hay unidades en la nube disponibles para este espacio de trabajo.",
+    "cancel": "Cancelar",
+    "states": {
+      "connected": "Conectada",
+      "connecting": "Esperando a que termines",
+      "needs_attention": "Requiere reconexión",
+      "not_connected": "No conectada",
+      "unavailable": "Aún no disponible"
+    },
+    "tileHelp": "Guarda los documentos finales de tus envíos en {name} y elige archivos de ahí al subir.",
+    "connect": "Conectar {name}",
+    "openAgain": "Reiniciar el inicio de sesión",
+    "reconnect": "Reconectar",
+    "finishHint": "Termina de iniciar sesión en {name} en la pestaña nueva. Esta página se actualiza sola.",
+    "reconnectHint": "{name} dejó de responder. Reconecta para seguir guardando documentos.",
+    "folder": "Carpeta: {folder}",
+    "noFolder": "Aún no hay carpeta elegida",
+    "chooseFolder": "Elegir carpeta",
+    "changeFolder": "Cambiar",
+    "folderSet": "Carpeta de envíos definida: {folder}",
+    "disconnect": "Desconectar",
+    "disconnectTitle": "¿Desconectar {name}?",
+    "disconnectBody": "EximFlow dejará de guardar documentos en {name}. Los archivos que ya están en la unidad se quedan donde están.",
+    "disconnected": "{name} desconectada",
+    "folderDialog": {
+      "title": "Elige la carpeta de {name} para los envíos",
+      "description": "Cada envío se guarda en su propia carpeta dentro de ella: carpeta / año / referencia del envío.",
+      "use": "Usar \"{folder}\"",
+      "useNone": "Elige una carpeta"
+    },
+    "browser": {
+      "top": "Unidad",
+      "path": "Ruta de la carpeta",
+      "emptyFolders": "No hay carpetas aquí.",
+      "emptyFiles": "Aún no hay nada aquí.",
+      "more": "Cargar más"
+    },
+    "save": {
+      "title": "Unidad en la nube",
+      "description": "Documentos finales de este envío, guardados en tu propia unidad.",
+      "action": "Guardar en la unidad",
+      "none": "Todavía no se ha guardado nada en una unidad.",
+      "openIntegrations": "Abrir integraciones",
+      "openApprovals": "Abrir aprobaciones",
+      "waiting": "Esperando aprobación",
+      "waitingToast": "No se guardará nada hasta que se apruebe",
+      "startedToast": "Guardando en tu unidad",
+      "scheduled": "Guardando en {provider}",
+      "saved": "Guardado en {provider} · sincronizado {when}",
+      "keep": "Mantener sincronizado",
+      "keepHint": "Guardar automáticamente los nuevos documentos finales de este envío.",
+      "keepOn": "Se mantiene sincronizado",
+      "keepOff": "Sincronización desactivada",
+      "failed": "{count, plural, one {No se pudo guardar # documento} other {No se pudieron guardar # documentos}}",
+      "dialogTitle": "Guardar documentos en tu unidad",
+      "dialogDescription": "Solo se guardan los documentos finales. No se cambia ni se borra nada en la unidad.",
+      "drive": "Unidad",
+      "where": "Van a {provider}: {folder} / año / referencia del envío.",
+      "rootMissing": "Primero elige en Integraciones la carpeta para los envíos.",
+      "submit": "El primer guardado de un envío necesita aprobación.",
+      "approvalNote": "Guardar",
+      "again": "Guardar de nuevo",
+      "nothingToSave": "Aún no hay documentos finales que guardar.",
+      "upToDateToast": "Todo lo final ya está en tu unidad."
+    },
+    "picker": {
+      "none": "Aún no hay ninguna unidad conectada.",
+      "error": "No pudimos cargar tus unidades. Inténtalo de nuevo.",
+      "hint": "Elige un archivo. Solo se copia el archivo a EximFlow; la unidad no cambia."
+    },
+    "continue": "Continuar con {name}"
   }
 }
