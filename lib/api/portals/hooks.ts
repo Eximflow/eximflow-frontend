@@ -130,8 +130,22 @@ export function useReviewUpload() {
 
 /* ---------------- the outside person ---------------- */
 
-export function usePortalSession() {
-  return useQuery({ queryKey: portalsKeys.me(), queryFn: ({ signal }) => portalsApi.me({ signal }), retry: false, staleTime: 5 * 60_000 });
+/**
+ * The outside person's session (`get_portal_me`). `enabled: false` while the sign-in provider is still loading.
+ * The query yields once before calling: the auth provider registers its token source in an effect that runs after
+ * its children's, so a call started in the same commit would go without the bearer token and read as signed out.
+ */
+export function usePortalSession(options: { enabled?: boolean } = {}) {
+  return useQuery({
+    queryKey: portalsKeys.me(),
+    queryFn: async ({ signal }) => {
+      await Promise.resolve();
+      return portalsApi.me({ signal });
+    },
+    retry: false,
+    staleTime: 5 * 60_000,
+    enabled: options.enabled,
+  });
 }
 
 export function usePortalShipments(filters: PortalShipmentFilters = {}, options: { enabled?: boolean } = {}) {

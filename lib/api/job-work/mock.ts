@@ -18,6 +18,7 @@ import { PICKER_PARTIES, PICKER_PRODUCTS } from "@/lib/api/reference/fixtures";
 import { salesOrdersApi } from "@/lib/api/sales-orders/mock";
 import { sid } from "@/lib/api/sales/fixtures/directory";
 import { lotId, whId } from "@/lib/api/stock/fixtures";
+import { dayKey } from "@/lib/dates";
 import { mockStockApi } from "@/lib/api/stock/mock";
 import { registerSupplierBillMockOps } from "@/lib/api/supplier-bills/mock";
 import { callOp } from "@/lib/api/core/ops";
@@ -362,7 +363,7 @@ const mock = {
     const r = find(id);
     if (!canIssueMaterial(r.status)) throw conflict("not_editable", "This job work order can't take more material.", { status: r.status });
     checkVersion(r.version, ifMatch, false);
-    if (b.issued_on > dayFromNow(0)) throw unprocessable("future_date", "The date can't be in the future.");
+    if (b.issued_on > dayKey(Date.now())) throw unprocessable("future_date", "The date can't be in the future.");
     if (!productUnit(b.product_id)) throw unprocessable("product_not_found", "That product doesn't exist.");
     const qty = tryDec(String(b.quantity));
     if (!qty || cmp(qty, 0) <= 0) throw fieldError("quantity", "quantity_positive", "quantity_positive");
@@ -400,7 +401,7 @@ const mock = {
     const r = find(id);
     if (!canReceive(r.status)) throw conflict("not_editable", "This job work order can't take receipts.", { status: r.status });
     checkVersion(r.version, ifMatch, false);
-    if (b.received_on > dayFromNow(0)) throw unprocessable("future_date", "The date can't be in the future.");
+    if (b.received_on > dayKey(Date.now())) throw unprocessable("future_date", "The date can't be in the future.");
     const settlements: Settlement[] = r.receipts.flatMap((rc) => rc.lines.flatMap((l) => l.consumptions.map((c) => ({ issue_id: c.issue_id, kind: l.kind, quantity: c.issue_quantity, loss: c.issue_loss }))));
     const used = new Map<string, string>([...issueTotals(settlements)].map(([k, t]) => [k, t.settled]));
     const lines: JobWorkReceipt["lines"] = [];

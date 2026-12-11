@@ -380,6 +380,22 @@
       "declined": "Sipariş reddedildi",
       "readyReported": "Yük hazır bildirildi",
       "changed": "Bu sipariş değişti. En son hali görmek için yeniden yükleyin."
+    },
+    "notInvitedTitle": "Bu hesabın portal erişimi yok",
+    "notInvited": "Davetin gönderildiği e-posta adresiyle oturum açın veya sizi davet eden şirketten yeni bir davet göndermesini isteyin.",
+    "signInAgainTitle": "Yeniden oturum açın",
+    "signInAgain": "Oturum açma işleminiz doğrulanamadı. Oturumu kapatın, ardından davetin gönderildiği e-posta adresiyle yeniden oturum açın.",
+    "chooser": {
+      "title": "Hangi şirketin portalı?",
+      "body": "Birden fazla şirket sizi davet etti. Hangisinin sevkiyatlarını ve siparişlerini açacağınızı seçin; daha sonra hesap menünüzden değiştirebilirsiniz.",
+      "listLabel": "Sizi davet eden şirketler",
+      "switch": "Şirket değiştir"
+    },
+    "signIn": {
+      "title": "Portalda oturum açın",
+      "body": "Davetin gönderildiği e-posta adresini kullanın. Burada yeni misiniz? Hesabınızı aynı adımda oluşturabilirsiniz.",
+      "unavailableTitle": "Burada oturum açılamıyor",
+      "unavailable": "Bu EximFlow kopyasında dışarıdan kişiler için oturum açma yok. Bunun yerine davet e-postanızdaki bağlantıyı açın."
     }
   },
   "common": {
