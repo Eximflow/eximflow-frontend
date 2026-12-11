@@ -26,3 +26,10 @@ export type WorkspaceInsightsQuery = NonNullable<operations["get_insights"]["par
 
 export const INSIGHT_ALERTS: readonly InsightAlert[] = ["near_zero", "exhausted", "inactive_7d", "stalled_onboarding"];
 export const FUNNEL_KEYS: readonly FunnelKey[] = ["created", "first_party", "first_shipment", "first_document_issued", "first_ai_use", "first_approval"];
+
+// --- sign-ups (OPS-05, #266) ---
+export type OpsSignup = Schema<"OpsSignupRead">;
+export type SignupApprovalSetting = Schema<"SignupApprovalSettingRead">;
+export type SignupFilter = Schema<"SignupFilter">;
+export type SignupStatus = OpsSignup["status"];
+export const SIGNUP_STATUSES: readonly SignupStatus[] = ["pending", "active", "declined"];
