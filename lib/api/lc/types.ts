@@ -9,6 +9,20 @@ export type LCCreateInput = Omit<LCCreate, "status"> & { status?: LCCreate["stat
 export type LCUpdate = Schema<"LCUpdate">;
 export type LCStatus = Schema<"LCStatus">;
 export type LCTransitionIn = Schema<"LCTransitionIn">;
+export type LCRole = Schema<"LCRole">;
+/** Import LC (we are the applicant): the application for an import purchase order. */
+export type LCFromPurchaseOrder = Schema<"LCFromPurchaseOrder">;
+/** 202 to `applied`: the application went to Approvals; the LC moves when it is approved. */
+export type LCApplicationSubmitted = Schema<"LCApplicationSubmitted">;
+/** A supplier's presentation our bank notified us of under an import LC (LC-03f, applicant mode). */
+export type PresentationReceived = Schema<"LCPresentationReceivedRead">;
+export type PresentationReceivedCreate = Schema<"LCPresentationReceivedCreate">;
+export type PresentationReceivedStatus = Schema<"LCPresentationReceivedStatus">;
+export type PresentationDecision = Schema<"PresentationDecision">;
+export type PresentationDiscrepancy = Schema<"PresentationDiscrepancy">;
+export type PresentedDocument = Schema<"PresentedDocument">;
+/** 202 to `accept` with discrepancies: the `accept_lc_discrepancies` approval that will accept the documents. */
+export type PresentationUnderReview = Schema<"LCPresentationUnderReview">;
 export type LCPage = Schema<"Page_LCRead_">;
 export type LCAmendment = Schema<"LCAmendmentRead">;
 export type LCAmendmentCreate = Schema<"LCAmendmentCreate">;
@@ -37,5 +51,7 @@ export interface WriteOptions {
 
 /** Statuses after which an LC can't change (backend LC_ENDED_STATUSES). */
 export const LC_ENDED_STATUSES: readonly LCStatus[] = ["expired", "closed", "cancelled"];
-/** Every status in the backend's order (LCStatus enum). */
+/** Statuses of an import LC's own flow (we apply, the bank issues). */
+export const LC_APPLICANT_STATUSES: readonly LCStatus[] = ["application_draft", "applied", "issued"];
+/** Every status of an export LC (we are the beneficiary), in the backend's order. */
 export const LC_STATUSES: readonly LCStatus[] = ["draft_received", "received", "under_review", "amendment_requested", "accepted", "utilized", "expired", "closed", "cancelled"];
