@@ -29,7 +29,7 @@ export const MAX_KEY_LENGTH = 120;
 export const MAX_MARKETPLACE_LENGTH = 32;
 /** A marketplace code as an example in the form (a product name, not translated text). */
 export const MARKETPLACE_EXAMPLE = "indiamart";
-const MARKETPLACE_RE = /^[a-z0-9_-]+$/;
+export const MARKETPLACE_RE = /^[a-z0-9_-]+$/;
 
 /** The presets the backend ships (services/lead_intake_service.py): our field -> the sender's key. */
 const PRESET_MAPS: Record<LeadFieldMapPreset, Partial<Record<LeadField, string>>> = {

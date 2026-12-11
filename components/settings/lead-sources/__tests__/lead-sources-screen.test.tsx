@@ -219,6 +219,34 @@ describe("LEAD-01 lead sources (#150)", () => {
     expect(create).not.toHaveBeenCalled();
   });
 
+  it("switching a token source to signed makes a secret and shows it once", async () => {
+    const user = userEvent.setup();
+    const rotate = vi.spyOn(leadSourcesMock, "rotateSecret");
+    renderScreen();
+    const drawer = await openDetail("IndiaMART");
+    await user.click(within(drawer).getByRole("button", { name: "Edit" }));
+    const form = await dialog("Edit lead source");
+    await user.click(within(form).getByRole("combobox", { name: /How leads are checked/ }));
+    await user.click(await screen.findByRole("option", { name: "Signed (recommended)" }));
+    await user.click(within(form).getByRole("button", { name: "Save" }));
+    const secret = await dialog("New signing secret");
+    expect(rotate).toHaveBeenCalledTimes(1);
+    const value = secret.querySelector('[data-copy-value="lead-secret"]')!.textContent!;
+    expect(value).toMatch(/^lss_/);
+    await user.click(within(secret).getByRole("button", { name: "I've saved it" }));
+    await act(async () => undefined);
+    expect(everywhere()).not.toContain(value);
+    // Changing something else on a token source rotates nothing.
+    rotate.mockClear();
+    const again = await openDetail("Alibaba inquiries");
+    await user.click(within(again).getByRole("button", { name: "Edit" }));
+    const f2 = await dialog("Edit lead source");
+    fireEvent.change(within(f2).getByRole("textbox", { name: /^Name/ }), { target: { value: "Alibaba leads" } });
+    await user.click(within(f2).getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Edit lead source" })).toBeNull());
+    expect(rotate).not.toHaveBeenCalled();
+  });
+
   it("ac3_edit_uses_if_match_enable_rotate_and_archive", async () => {
     const user = userEvent.setup();
     Object.defineProperty(navigator, "clipboard", { value: { writeText: clipboard }, configurable: true });

@@ -1107,6 +1107,7 @@
     "confirmBody": "Rien n'est copié pour vous dans le nouveau tiers, sauf le nom de la société comme point de départ. Vérifiez vous-même chaque information ci-dessous et saisissez celles auxquelles vous vous fiez.",
     "confirmCheck": "J'ai vérifié ces informations moi-même",
     "confirmOpen": "Ouvrir le formulaire de nouveau tiers",
-    "confirmCancel": "Annuler"
+    "confirmCancel": "Annuler",
+    "linkedPlain": "Acheteur défini"
   }
 }

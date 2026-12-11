@@ -6,9 +6,10 @@
  */
 import { defineMockOp } from "@/lib/api/core/ops";
 import { DAY, HOUR } from "@/lib/api/core/mock";
-import { act, audit, checkIfMatch, fixtureId, invalidField, mockTable, mockUuid, nowIso, pageOf, problem, requirePermission } from "@/lib/api/setup/mock-kit";
+import { membersTable } from "@/lib/api/members/mock";
+import { act, audit, checkIfMatch, checkIncludeArchived, fixtureId, invalidField, mockTable, mockUuid, nowIso, pageOf, problem, requirePermission } from "@/lib/api/setup/mock-kit";
 import type { LeadSourcesApi } from "./api";
-import { LEAD_FIELDS, MAX_NAME_LENGTH, presetFieldMap, apiMap, type LeadSecret, type LeadSource, type LeadSourceSecret } from "./logic";
+import { LEAD_FIELDS, MARKETPLACE_RE, MAX_MARKETPLACE_LENGTH, MAX_NAME_LENGTH, presetFieldMap, apiMap, type LeadSecret, type LeadSource, type LeadSourceSecret } from "./logic";
 
 const SRC = 61;
 const at = (ms: number) => new Date(Date.now() + ms).toISOString();
@@ -65,8 +66,18 @@ function checkName(name: string, except?: string): string {
   if (leadSourcesTable.all().some((r) => r.id !== except && r.name.toLowerCase() === v.toLowerCase())) throw problem(409, `A lead source called ${v} already exists.`, { code: "lead_source_name_taken" });
   return v;
 }
-function checkMarketplace(kind: string, marketplace: string | null | undefined): void {
-  if (marketplace != null && kind !== "marketplace") throw invalidField("marketplace", "Only a marketplace source has a marketplace name.", "lead_marketplace_kind");
+/** Like the backend: lowercased and trimmed (1 to 32 of a-z 0-9 _ -), and only on the marketplace kind. */
+function checkMarketplace(kind: string, marketplace: string | null | undefined): string | null {
+  if (marketplace == null) return null;
+  if (kind !== "marketplace") throw invalidField("marketplace", "Only a marketplace source has a marketplace name.", "lead_marketplace_kind");
+  const v = marketplace.trim().toLowerCase();
+  if (!v || v.length > MAX_MARKETPLACE_LENGTH || !MARKETPLACE_RE.test(v)) throw invalidField("marketplace", "Use lowercase letters, numbers, dashes and underscores.");
+  return v;
+}
+/** The default owner must be an active member (backend `lead_owner_not_member`, 422). */
+function checkOwner(userId: string | null | undefined): void {
+  if (!userId) return;
+  if (!membersTable.all().some((m) => m.user_id === userId && m.status === "active")) throw invalidField("default_owner_id", "That person isn't a member of this workspace.", "lead_owner_not_member");
 }
 function checkMap(map: Readonly<Record<string, string>> | null | undefined): Record<string, string> {
   const entries = Object.entries(map ?? {});
@@ -86,6 +97,7 @@ export const leadSourcesMock: LeadSourcesApi = {
   list: (query = {}) =>
     act(() => {
       manage();
+      checkIncludeArchived(query.include_archived);
       const rows = leadSourcesTable
         .all()
         .filter((r) => query.include_archived || !r.archived_at)
@@ -101,13 +113,14 @@ export const leadSourcesMock: LeadSourcesApi = {
     const secret = newSecret();
     const source = await act(() => {
       manage();
-      checkMarketplace(body.kind, body.marketplace);
+      const marketplace = checkMarketplace(body.kind, body.marketplace);
       const name = checkName(body.name);
+      checkOwner(body.default_owner_id);
       const map = body.field_map ? checkMap(body.field_map) : apiMap(presetFieldMap(body.preset ?? "generic"));
       const r: LeadSource = {
         ...row(0, name, body.kind),
         id: mockUuid(),
-        marketplace: body.marketplace ?? null,
+        marketplace,
         auth_mode: body.auth_mode ?? "hmac",
         field_map: map,
         default_owner_id: body.default_owner_id ?? null,
@@ -135,11 +148,11 @@ export const leadSourcesMock: LeadSourcesApi = {
       if (body.auth_mode != null) next.auth_mode = body.auth_mode;
       if (body.enabled != null) next.enabled = body.enabled;
       if (body.field_map != null) next.field_map = checkMap(body.field_map);
-      if (body.default_owner_id !== undefined) next.default_owner_id = body.default_owner_id;
-      if (body.marketplace !== undefined) {
-        checkMarketplace(next.kind, body.marketplace);
-        next.marketplace = body.marketplace;
+      if (body.default_owner_id !== undefined) {
+        checkOwner(body.default_owner_id);
+        next.default_owner_id = body.default_owner_id;
       }
+      if (body.marketplace !== undefined) next.marketplace = checkMarketplace(next.kind, body.marketplace);
       if (next.kind !== "marketplace") next.marketplace = null;
       const saved = bump(r, next);
       audit({ subject_type: "lead_source", subject_id: id, action: "update", summary: `Updated lead source ${saved.name}` });
@@ -151,7 +164,7 @@ export const leadSourcesMock: LeadSourcesApi = {
       const r = leadSourcesTable.find(id);
       if (r.archived_at) return r;
       const saved = bump(r, { archived_at: nowIso() });
-      audit({ subject_type: "lead_source", subject_id: id, action: "update", summary: `Archived lead source ${r.name}` });
+      audit({ subject_type: "lead_source", subject_id: id, action: "archive", summary: `Archived lead source ${r.name}` });
       return saved;
     }),
   rotateSecret: async (id): Promise<LeadSecret> => {

@@ -114,7 +114,7 @@ export function EnquiriesScreen() {
       },
       card: "meta",
     },
-    { id: "source", header: t("fields.source"), value: (r) => sourceText(r), cell: (r) => <SourceCell r={r} />, card: "hidden" }, // #150
+    { id: "source", header: t("fields.source"), value: (r) => sourceText(r), cell: (r) => <SourceCell r={r} />, card: "subtitle" }, // #150: on phone cards the label and the duplicates pill show
     { id: "received", header: t("cols.received"), kind: "date", value: (r) => r.received_at, cell: (r) => <DateText value={r.received_at} mode="relative" />, card: "meta" },
     { id: "terms", header: t("cols.terms"), value: (r) => r.incoterm, cell: (r) => (r.incoterm ? <span className="text-[12.5px]">{[r.incoterm, r.incoterm_place].filter(Boolean).join(" ")}</span> : <NotStated />), card: "hidden" },
     { id: "destination", header: t("fields.destinationCountry"), value: (r) => r.destination_port ?? r.destination_country, cell: (r) => <PlaceName port={r.destination_port} country={r.destination_country} className="text-[12.5px] text-ink-3" />, card: "hidden" },

@@ -1107,6 +1107,7 @@
     "confirmBody": "No se copia nada al nuevo tercero por usted, salvo el nombre de la empresa como punto de partida. Compruebe usted mismo cada dato de abajo y escriba los que considere fiables.",
     "confirmCheck": "He comprobado estos datos yo mismo",
     "confirmOpen": "Abrir el formulario de nuevo tercero",
-    "confirmCancel": "Cancelar"
+    "confirmCancel": "Cancelar",
+    "linkedPlain": "Comprador definido"
   }
 }

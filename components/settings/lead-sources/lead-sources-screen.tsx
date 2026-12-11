@@ -142,6 +142,7 @@ export function LeadSourcesScreen() {
         <SourceFormDrawer
           mode="edit"
           source={editing}
+          onSecret={onRotated}
           onClose={() => setEditing(null)}
           onReload={() => {
             setEditing(null);

@@ -1087,6 +1087,7 @@
     "confirmBody": "Nella nuova controparte non viene copiato nulla al posto tuo, tranne il nome dell'azienda come punto di partenza. Controlla tu stesso ogni dato qui sotto e inserisci quelli di cui ti fidi.",
     "confirmCheck": "Ho controllato io stesso questi dati",
     "confirmOpen": "Apri il modulo per la nuova controparte",
-    "confirmCancel": "Annulla"
+    "confirmCancel": "Annulla",
+    "linkedPlain": "Acquirente impostato"
   }
 }

@@ -31,11 +31,12 @@ export function LeadPanel({ enquiry, onReload }: { enquiry: LeadEnquiry; onReloa
   const [checked, setChecked] = useState(false);
   const [error, setError] = useState<{ text: string; stale: boolean } | null>(null);
   const lead = enquiry.lead;
-  if (!lead || enquiry.customer_id) return null;
-
-  const entries = leadEntries(lead);
+  // The panel shows while the lead has no buyer; the dialogs stay mounted while open, so a save that sets the buyer
+  // (optimistically) does not unmount the dialog under it.
+  const showPanel = !!lead && !enquiry.customer_id;
+  const entries = lead ? leadEntries(lead) : [];
   const canAct = access.canWrite && !enquiry.archived_at;
-  const sourceName = lead.source_name ?? enquiry.lead_source_name;
+  const sourceName = lead?.source_name ?? enquiry.lead_source_name;
   const closePick = () => {
     setDialog(null);
     setBuyer("");
@@ -50,8 +51,9 @@ export function LeadPanel({ enquiry, onReload }: { enquiry: LeadEnquiry; onReloa
     if (!buyer) return;
     setError(null);
     try {
-      await update.mutateAsync({ body: { customer_id: buyer }, version: enquiry.version });
-      toast(t("lead.linked", { name: buyerName || "" }), { tone: "ok" });
+      const saved = await update.mutateAsync({ body: { customer_id: buyer }, version: enquiry.version });
+      const name = saved.customer_name ?? buyerName;
+      toast(name ? t("lead.linked", { name }) : t("lead.linkedPlain"), { tone: "ok" });
       closePick();
     } catch (err) {
       setError(isConflictError(err) ? { text: t("lead.stale"), stale: true } : { text: errorText(err), stale: false });
@@ -60,6 +62,7 @@ export function LeadPanel({ enquiry, onReload }: { enquiry: LeadEnquiry; onReloa
 
   return (
     <>
+      {showPanel && lead && (
       <Section id="lead-panel" title={t("lead.title")} className="border-warn/40">
         <div className="flex flex-col gap-3">
           <p className="m-0 text-[13px] text-ink-3">{t("lead.note")}</p>
@@ -84,6 +87,7 @@ export function LeadPanel({ enquiry, onReload }: { enquiry: LeadEnquiry; onReloa
           )}
         </div>
       </Section>
+      )}
 
       <Dialog
         open={dialog === "pick"}
@@ -116,7 +120,13 @@ export function LeadPanel({ enquiry, onReload }: { enquiry: LeadEnquiry; onReloa
               tone="block"
               action={
                 error.stale && onReload ? (
-                  <Button size="sm" onClick={onReload}>
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      onReload();
+                      closePick();
+                    }}
+                  >
                     {t("lead.reload")}
                   </Button>
                 ) : undefined
@@ -172,7 +182,7 @@ export function LeadPanel({ enquiry, onReload }: { enquiry: LeadEnquiry; onReloa
         <NewPartyDrawer
           open
           defaultRole="customer"
-          initialName={lead.company ?? ""}
+          initialName={lead?.company ?? lead?.contact_name ?? ""}
           onClose={() => {
             setCreating(false);
             setChecked(false);

@@ -1107,6 +1107,7 @@
     "confirmBody": "Nothing is copied into the new party for you except the company name as a starting point. Check each detail below yourself and type the ones you trust.",
     "confirmCheck": "I have checked these details myself",
     "confirmOpen": "Open the new party form",
-    "confirmCancel": "Cancel"
+    "confirmCancel": "Cancel",
+    "linkedPlain": "Buyer set"
   }
 }

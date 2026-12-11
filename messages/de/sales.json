@@ -1107,6 +1107,7 @@
     "confirmBody": "Nichts wird für Sie in die neue Partei übernommen, außer dem Firmennamen als Ausgangspunkt. Prüfen Sie jede Angabe unten selbst und tragen Sie die ein, denen Sie vertrauen.",
     "confirmCheck": "Ich habe diese Angaben selbst geprüft",
     "confirmOpen": "Formular für neue Partei öffnen",
-    "confirmCancel": "Abbrechen"
+    "confirmCancel": "Abbrechen",
+    "linkedPlain": "Käufer festgelegt"
   }
 }

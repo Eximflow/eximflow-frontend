@@ -3,8 +3,8 @@ import { setApiMode } from "@/lib/api/core/config";
 import { etagOf } from "@/lib/api/core/etag";
 import { ApiError } from "@/lib/api/core/errors";
 import { callOp, hasMockOp } from "@/lib/api/core/ops";
-import { setCurrentDemo } from "@/lib/auth/demo";
-import { mockAuditRows, resetSetupMocks } from "@/lib/api/setup/mock-kit";
+import { DEMO_IDENTITIES, setCurrentDemo } from "@/lib/auth/demo";
+import { mockAuditRows, resetSetupMocks, setMockActor } from "@/lib/api/setup/mock-kit";
 import { apiMap, createBodyOf, editorMap, emptyForm, formOf, intakeUrl, leadEntries, leadSourcesApi, leadSourcesHttp, leadSourcesMock, presetFieldMap, splitSecret, stateOf, updateOf, validateForm, type LeadSource } from "@/lib/api/lead-sources";
 import { leadSourcesTable } from "@/lib/api/lead-sources/mock";
 
@@ -171,6 +171,25 @@ describe("lead sources mock adapter (ac5)", () => {
     expect(await status(leadSourcesMock.rotateSecret(ARCHIVED))).toBe(409);
     const ar = await leadSourcesMock.archive(INDIAMART);
     expect(ar.archived_at).toBeTruthy();
+  });
+
+  it("lowercases and checks the marketplace code, and the default owner must be a member", async () => {
+    const ok = await leadSourcesMock.create(body({ name: "Alibaba 2", kind: "marketplace", marketplace: " Alibaba ", field_map: { email: "e" } }));
+    expect(ok.marketplace).toBe("alibaba");
+    expect(await status(leadSourcesMock.create(body({ name: "Bad code", kind: "marketplace", marketplace: "Bad Code!", field_map: { email: "e" } })))).toBe(422);
+    expect(await code(leadSourcesMock.create(body({ name: "Ghost owner", kind: "website", default_owner_id: "00000000-0000-4000-8000-00000000dead", field_map: { email: "e" } })))).toBe("lead_owner_not_member");
+    const w = await leadSourcesMock.get(WEBSITE);
+    expect(await code(leadSourcesMock.update(WEBSITE, { default_owner_id: "00000000-0000-4000-8000-00000000dead" }, etagOf(w)))).toBe("lead_owner_not_member");
+    const member = DEMO_IDENTITIES.demo_sales.userId;
+    expect((await leadSourcesMock.update(WEBSITE, { default_owner_id: member }, etagOf(w))).default_owner_id).toBe(member);
+  });
+
+  it("audits archiving as an archive and lists archived sources only with records:archived", async () => {
+    await leadSourcesMock.archive(WEBSITE);
+    expect(mockAuditRows().some((r) => r.action === "archive" && r.summary?.includes("Website form"))).toBe(true);
+    setMockActor({ role: "operations" });
+    expect(await status(leadSourcesMock.list({ include_archived: true }))).toBe(403);
+    setMockActor(null);
   });
 
   it("needs settings:manage for everything, reads included", async () => {

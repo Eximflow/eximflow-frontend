@@ -149,4 +149,28 @@ test.describe("Lead sources (LEAD-01)", () => {
     await expect(drawer.getByRole("table", { name: "Field mapping" })).toBeVisible();
     await noHorizontalScroll(page);
   });
+
+  test("enquiries from leads show their source and duplicates (ENQ-01) and the not-verified panel (ENQ-03)", async ({ page }) => {
+    await page.goto("/sales/enquiries");
+    // Desktop rows and phone cards both carry the label and the pill.
+    await expect(page.getByText("Duplicates: 2").first()).toBeVisible();
+    await expect(page.getByText("Marketplace · IndiaMART").first()).toBeVisible();
+    await noHorizontalScroll(page);
+
+    await page.goto("/sales/enquiries/r0000000-0000-4000-8000-000000000015");
+    const panel = page.locator("#lead-panel").first();
+    await expect(page.getByRole("heading", { name: "From the lead (not verified)" })).toBeVisible();
+    await expect(page.getByText("Synthetic Foods LLC").first()).toBeVisible();
+    await expect(page.getByText(/2 repeat deliveries/)).toBeVisible();
+    await noHorizontalScroll(page);
+    await page.getByRole("button", { name: "Set buyer" }).first().click();
+    const pick = dialog(page, "Set the buyer");
+    await pick.getByRole("combobox", { name: /Buyer/ }).click();
+    await page.getByRole("option", { name: /Rheinland/ }).click();
+    await pick.getByRole("button", { name: "Set buyer" }).click();
+    await expect(page.getByText(/^Buyer set to /).first()).toBeVisible();
+    await expect(pick).toBeHidden();
+    await expect(page.getByRole("heading", { name: "From the lead (not verified)" })).toHaveCount(0);
+    expect(await panel.count()).toBe(0);
+  });
 });

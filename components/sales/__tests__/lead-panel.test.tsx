@@ -51,13 +51,11 @@ afterEach(() => {
 
 describe("ENQ-01 lead source and duplicates (#150)", () => {
   it("ac3_list_shows_source_label_and_duplicates_pill", async () => {
-    makeLead();
-    salesDb().requirements.update(sid("r", 5), { source_channel: "marketplace", lead_source_name: "indiamart", lead_duplicates: 0 } as never);
+    // The seed has a website lead (2 repeat deliveries) and a marketplace lead (IndiaMART, none).
     renderWithProviders(<EnquiriesScreen />);
     expect(await screen.findByText("Duplicates: 2")).toBeTruthy();
     expect(screen.getAllByText("Website").length).toBeGreaterThan(0);
-    expect(screen.getByText("Marketplace · indiamart")).toBeTruthy();
-    // Rows without duplicates have no pill.
+    expect(screen.getByText("Marketplace · IndiaMART")).toBeTruthy();
     expect(screen.getAllByText(/^Duplicates:/)).toHaveLength(1);
   });
 });
@@ -130,6 +128,52 @@ describe("ENQ-03 lead panel (#150)", () => {
     // Only the company name is a starting point; the lead's other fields are not copied in.
     expect(drawer).toHaveBeenLastCalledWith(expect.objectContaining({ open: true, initialName: "Synthetic Foods LLC", defaultRole: "customer" }));
     expect(Object.keys(drawer.mock.calls.at(-1)![0]).sort()).toEqual(["defaultRole", "initialName", "onClose", "open"]);
+  });
+
+  it("a stale save shows the callout, Reload refetches and clears it, and the dialog stays up while saving", async () => {
+    const user = userEvent.setup();
+    makeLead();
+    renderWithProviders(<EnquiryScreen id={ID} />);
+    await user.click(await screen.findByRole("button", { name: "Set buyer" }));
+    const dialog = await screen.findByRole("dialog", { name: "Set the buyer" });
+    await user.click(within(dialog).getByRole("combobox", { name: /Buyer/ }));
+    await user.click(await screen.findByRole("option", { name: /Rheinland/ }));
+    // Someone else saves first: our version is now behind.
+    const current = salesDb().requirements.get(ID)!;
+    salesDb().requirements.update(ID, { version: current.version + 3 } as never);
+    await user.click(within(dialog).getByRole("button", { name: "Set buyer" }));
+    expect(await within(dialog).findByText("Someone changed this enquiry. Reload it and try again.")).toBeTruthy();
+    // Still mounted after the failed (optimistic, rolled back) save.
+    expect(screen.getByRole("dialog", { name: "Set the buyer" })).toBe(dialog);
+    await user.click(within(dialog).getByRole("button", { name: "Reload" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Set the buyer" })).toBeNull());
+    // Reopen: the old error is gone.
+    await user.click(await screen.findByRole("button", { name: "Set buyer" }));
+    const again = await screen.findByRole("dialog", { name: "Set the buyer" });
+    expect(within(again).queryByText(/Someone changed this enquiry/)).toBeNull();
+  });
+
+  it("names the buyer in the toast", async () => {
+    const user = userEvent.setup();
+    makeLead();
+    renderWithProviders(<EnquiryScreen id={ID} />);
+    await user.click(await screen.findByRole("button", { name: "Set buyer" }));
+    const dialog = await screen.findByRole("dialog", { name: "Set the buyer" });
+    await user.click(within(dialog).getByRole("combobox", { name: /Buyer/ }));
+    await user.click(await screen.findByRole("option", { name: /Rheinland/ }));
+    await user.click(within(dialog).getByRole("button", { name: "Set buyer" }));
+    expect(await screen.findByText(/^Buyer set to .+/)).toBeTruthy();
+  });
+
+  it("starts the new party from the contact name when the lead has no company", async () => {
+    const user = userEvent.setup();
+    makeLead({ lead: { ...LEAD, company: null } });
+    renderWithProviders(<EnquiryScreen id={ID} />);
+    await user.click(await screen.findByRole("button", { name: "Create party from this lead" }));
+    const confirm = await screen.findByRole("dialog", { name: "Check the lead's details" });
+    await user.click(within(confirm).getByRole("checkbox", { name: "I have checked these details myself" }));
+    await user.click(within(confirm).getByRole("button", { name: "Open the new party form" }));
+    await waitFor(() => expect(drawer).toHaveBeenLastCalledWith(expect.objectContaining({ initialName: "Omar Synthetic" })));
   });
 
   it("a role that cannot write sees the lead but no buttons", async () => {

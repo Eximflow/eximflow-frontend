@@ -5,7 +5,7 @@
 // presets that fill it. The server has the last word (unique name, default owner a member) and its text is shown.
 import { useState } from "react";
 import { AUTH_MODES, emptyForm, formOf, LEAD_FIELDS, MARKETPLACE_EXAMPLE, MAX_KEY_LENGTH, MAX_MARKETPLACE_LENGTH, MAX_NAME_LENGTH, PRESETS, presetFieldMap, SOURCE_KINDS, updateOf, validateForm, createBodyOf, type IssuedSecret, type LeadFieldMapPreset, type LeadSource, type SourceForm } from "@/lib/api/lead-sources/logic";
-import { useCreateLeadSource, useUpdateLeadSource } from "@/lib/api/lead-sources/hooks";
+import { useCreateLeadSource, useRotateLeadSecret, useUpdateLeadSource } from "@/lib/api/lead-sources/hooks";
 import { isConflictError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Callout, Drawer, Select, Switch, TextInput, useToast } from "@/components/ui";
@@ -13,7 +13,7 @@ import { OwnerField } from "@/components/sales/enquiries/owner-field";
 import { DrawerBody } from "../kit";
 import { useLeadT } from "./shared";
 
-type Props = { mode: "create"; onClose: () => void; onSecret: (issued: IssuedSecret) => void } | { mode: "edit"; source: LeadSource; onClose: () => void; onReload: () => void };
+type Props = { mode: "create"; onClose: () => void; onSecret: (issued: IssuedSecret) => void } | { mode: "edit"; source: LeadSource; onClose: () => void; onReload: () => void; onSecret: (issued: IssuedSecret) => void };
 
 export function SourceFormDrawer(props: Props) {
   const { t } = useLeadT();
@@ -22,12 +22,13 @@ export function SourceFormDrawer(props: Props) {
   const editing = props.mode === "edit" ? props.source : null;
   const create = useCreateLeadSource(props.mode === "create" ? props.onSecret : noop);
   const update = useUpdateLeadSource();
+  const rotate = useRotateLeadSecret(props.onSecret ?? noop);
   const [form, setForm] = useState<SourceForm>(editing ? formOf(editing) : emptyForm());
   const [preset, setPreset] = useState<LeadFieldMapPreset | "">(editing ? "" : "generic");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
-  const busy = create.isPending || update.isPending;
+  const busy = create.isPending || update.isPending || rotate.isPending;
   const set = <K extends keyof SourceForm>(k: K, v: SourceForm[K]) => setForm((f) => ({ ...f, [k]: v }));
 
   const issues = validateForm(form);
@@ -52,8 +53,10 @@ export function SourceFormDrawer(props: Props) {
       } else {
         const patch = updateOf(editing, form);
         if (patch) {
-          await update.save(editing, patch);
+          const saved = await update.save(editing, patch);
           toast(t("toast.saved"), { tone: "ok" });
+          // Token -> signed: the source now has a secret nobody has seen. Make a fresh one and show it once.
+          if (editing.auth_mode === "token" && saved.auth_mode === "hmac") await rotate.mutateAsync(saved);
         }
       }
       props.onClose();
@@ -104,7 +107,7 @@ export function SourceFormDrawer(props: Props) {
               {t("form.conflict")}
             </Callout>
           )}
-          <TextInput label={t("form.name")} value={form.name} onChange={(v) => set("name", v)} placeholder={t("form.namePlaceholder")} maxLength={MAX_NAME_LENGTH + 20} required error={issueText(shown.name)} />
+          <TextInput label={t("form.name")} value={form.name} onChange={(v) => set("name", v)} placeholder={t("form.namePlaceholder")} maxLength={MAX_NAME_LENGTH} required error={issueText(shown.name)} />
           <Select label={t("form.kind")} value={form.kind} onChange={(v) => set("kind", v as SourceForm["kind"])} options={SOURCE_KINDS.map((k) => ({ value: k, label: t(`kind.${k}`) }))} />
           {form.kind === "marketplace" && <TextInput label={t("form.marketplace")} value={form.marketplace} onChange={(v) => set("marketplace", v)} placeholder={MARKETPLACE_EXAMPLE} hint={shown.marketplace ? undefined : t("form.marketplaceHelp")} error={issueText(shown.marketplace)} optional />}
           <Select label={t("form.authMode")} value={form.auth_mode} onChange={(v) => set("auth_mode", v as SourceForm["auth_mode"])} options={AUTH_MODES.map((m) => ({ value: m, label: t(`form.auth.${m}`) }))} hint={t("form.authHelp")} />
