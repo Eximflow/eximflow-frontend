@@ -344,7 +344,8 @@
       "notify_party": "通知人",
       "consignee": "收貨人",
       "trucker": "貨車營辦商",
-      "other": "其他"
+      "other": "其他",
+      "agent": "銷售代表"
     },
     "newParty": {
       "title": "新增客戶及夥伴",
