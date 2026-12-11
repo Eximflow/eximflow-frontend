@@ -6,7 +6,12 @@
 // (number, date, uploaded certificate) or rejected / cancelled (reason) are the steps. Issued is read-only.
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useMe } from "@/lib/api/me";
+import { isConflictError } from "@/lib/api/core/errors";
+import { useEntities } from "@/lib/api/entities/hooks";
+import { usePermission } from "@/lib/permissions";
+import { ErrorPanel } from "@/components/patterns";
 import { todayIn } from "@/lib/api/payments/dates";
 import { Button, Callout, Checkbox, Combobox, DateInput, Drawer, FileDrop, Pill, Segmented, Select, Textarea, TextInput, formatBytes, type Option } from "@/components/ui";
 import { useToast } from "@/components/ui/toast";
@@ -15,6 +20,17 @@ import { formatDate } from "@/lib/format";
 import { relatedHref, useShipmentLines } from "@/lib/api/shipments";
 import { useUploadDocument } from "@/lib/api/documents";
 import {
+  criterionErrorOf,
+  joinCriterion,
+  splitCriterion,
+  takesHeading,
+  criterionOptions,
+  defaultForm,
+  groupForms,
+  isRexRequired,
+  needsCriteria,
+  originCertificateKeys,
+  rexRegistrationHref,
   FREE_FORM_CODE,
   isDraft,
   nextSteps,
@@ -34,9 +50,12 @@ import {
   type OriginTransitionBody,
   type OriginTransitionTarget,
 } from "@/lib/api/origin-certificates";
+import { GenerateDialog } from "./generate-dialog";
 import { useDocT } from "./shared";
 
 const KINDS: OriginKind[] = ["non_preferential", "preferential"];
+/** The criterion Select's "no criterion yet" choice (an empty option value is a placeholder to the Select). */
+const LEAVE = "__worksheet__";
 
 interface Props {
   open: boolean;
@@ -85,6 +104,11 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
   const [picked, setPicked] = useState<Record<string, LineDraft>>(() => Object.fromEntries((cert?.lines ?? []).map((l) => [l.shipment_line_id, { shipment_line_id: l.shipment_line_id, origin_country: l.origin_country, origin_criterion: l.origin_criterion ?? "" }])));
   const [tried, setTried] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const [lineErrors, setLineErrors] = useState<Record<number, string>>({});
+  const [defaulted, setDefaulted] = useState(false);
+  const [invoice, setInvoice] = useState(false);
+  const qc = useQueryClient();
+  const canManageSettings = usePermission("settings:manage");
 
   const [step, setStep] = useState<OriginTransitionTarget | null>(initialStep);
   const [on, setOn] = useState<string | null>(() => todayIn(me.data?.tenant?.timezone ?? "UTC"));
@@ -104,18 +128,24 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
   }, [parties.data, cert]);
 
   const formOptions = useMemo<Option[]>(() => {
-    const list: Option[] = packForms.map((f) => ({ value: f.code, label: f.name, ...(f.verified ? {} : { hint: t("origin.fields.toVerify") }) }));
+    // The pack's order stands; statements on origin (REX) are listed apart, under their own heading.
+    const groups = groupForms(packForms);
+    const opt = (f: (typeof packForms)[number]): Option => ({ value: f.code, label: f.name, ...(f.verified ? {} : { hint: t("origin.fields.toVerify") }) });
+    const list: Option[] = [...groups.certificates.map(opt), ...groups.statements.map((f) => ({ ...opt(f), group: t("origin.preferential.statementGroup") }))];
     if (formCode && !list.some((o) => o.value === formCode)) list.unshift({ value: formCode, label: formName || formCode });
     return list;
   }, [packForms, formCode, formName, t]);
   const chosenForm = pickForm(packForms, formCode);
   const fromPack = packForms.length > 0;
+  const selfCertified = needsCriteria(chosenForm);
+  const criteria = criterionOptions(chosenForm);
 
   const lines = shipmentLines.data ?? [];
   const lineList = cert && !editable ? cert.lines : lines.map((l) => ({ shipment_line_id: l.id, line_no: l.line_no, description: l.description, hs_code: l.hs_code ?? null, origin_country: l.origin_country ?? "", origin_criterion: null as string | null }));
+  const productOf = (lineId: string) => lines.find((l) => l.id === lineId)?.product_id ?? null;
 
   const preferential = kind === "preferential";
-  const problems = validateDraft({ kind, formCode: fromPack ? formCode : formCode || FREE_FORM_CODE, formName, agreement, lines: Object.values(picked) });
+  const problems = validateDraft({ kind, formCode: fromPack ? formCode : formCode || FREE_FORM_CODE, formName, agreement, lines: Object.values(picked), selfCertified });
   const showProblem = (p: (typeof problems)[number]) => tried && problems.includes(p);
 
   const chooseForm = (code: string) => {
@@ -124,9 +154,19 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
     if (f) {
       setFormName(f.name);
       setKind(f.kind);
-      if (f.agreement_code) setAgreement(f.agreement_code);
+      setAgreement(f.agreement_code ?? "");
+      // A statement is made by the exporter: no issuing body. A criterion the new form doesn't list is dropped.
+      if (f.self_certified) setBody("");
+      if (f.criteria.length > 0) setPicked((p) => Object.fromEntries(Object.entries(p).map(([id, l]) => [id, f.criteria.some((c) => c.toLowerCase() === splitCriterion(l.origin_criterion).code.toLowerCase()) ? l : { ...l, origin_criterion: "" }])));
     }
+    setLineErrors({});
   };
+  // A new certificate opens on the pack's first preferential form (the pack's order is its preference).
+  if (!defaulted && !cert && editable && forms.isSuccess) {
+    setDefaulted(true);
+    const f = defaultForm(packForms);
+    if (f && !formCode) chooseForm(f.code);
+  }
   const toggleLine = (id: string, country: string, on: boolean) =>
     setPicked((p) => {
       const next = { ...p };
@@ -134,14 +174,18 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
       else delete next[id];
       return next;
     });
-  const patchLine = (id: string, patch: Partial<LineDraft>) => setPicked((p) => (p[id] ? { ...p, [id]: { ...p[id], ...patch } } : p));
+  const patchLine = (id: string, patch: Partial<LineDraft>) => {
+    setPicked((p) => (p[id] ? { ...p, [id]: { ...p[id], ...patch } } : p));
+    const no = lineList.find((x) => x.shipment_line_id === id)?.line_no;
+    if (no !== undefined && lineErrors[no]) setLineErrors(({ [no]: _gone, ...rest }) => (void _gone, rest));
+  };
 
   const buildBody = () => ({
     kind,
     form_code: fromPack ? formCode : FREE_FORM_CODE,
     form_name: formName.trim(),
     agreement_code: preferential ? agreement.trim() || null : null,
-    issuing_body_party_id: body || null,
+    issuing_body_party_id: selfCertified ? null : body || null,
     lines: toLinesIn(Object.values(picked), kind),
   });
   // Unsaved edits on a draft are saved before a step is taken, so the step acts on what the person sees.
@@ -152,6 +196,7 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
   const save = async () => {
     setTried(true);
     setError(null);
+    setLineErrors({});
     if (problems.length) return;
     try {
       if (cert) await update.mutateAsync({ cert, body: buildBody() });
@@ -159,8 +204,16 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
       toast(cert ? t("origin.drawer.saved") : t("origin.drawer.created"), { tone: "ok" });
       onClose();
     } catch (e) {
-      setError(e);
+      fail(e);
     }
+  };
+
+  /** A criterion refusal belongs to its line; everything else shows once, above the actions. */
+  const fail = (e: unknown) => {
+    const c = criterionErrorOf(e);
+    // A refusal that names no line on screen shows once, above the actions.
+    if (c && lineList.some((l) => l.line_no === c.lineNo)) setLineErrors({ [c.lineNo]: c.code === "origin_criterion_unknown" ? t("origin.preferential.criterionAllowed", { allowed: c.allowed.join(", ") }) : t("origin.preferential.criterionRequired") });
+    else setError(e);
   };
 
   const stepProblem = (): "date" | "number" | "reason" | null => {
@@ -191,7 +244,7 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
       toast(t("origin.drawer.transitioned", { status: t(`origin.status.${step === "applied" ? "applied" : step}`) }), { tone: "ok" });
       onClose();
     } catch (e) {
-      setError(e);
+      fail(e);
     }
   };
 
@@ -205,6 +258,8 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
   const description = !cert ? t("origin.drawer.descriptionNew") : cert.status === "issued" ? t("origin.drawer.descriptionLocked") : !editable ? t("origin.drawer.descriptionReadOnly") : undefined;
 
   return (
+    <>
+    {invoice && <GenerateDialog open onClose={() => setInvoice(false)} initial={{ type: "CI", kind: "shipment", recordId: shipmentId }} />}
     <Drawer
       open={open}
       onClose={onClose}
@@ -232,9 +287,11 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
     >
       {/* DOC-14 Certificate of origin */}
       <div data-screen="DOC-14" className="flex flex-col gap-4 px-5 py-4">
-        {cert && !editable ? <Summary cert={cert} /> : null}
+        {cert && !editable ? <Summary cert={cert} worksheetHref={(lineId) => worksheetHref(productOf(lineId))} /> : null}
 
-        {editable && (
+        {editable && forms.isLoading && <div className="skeleton h-[96px] rounded-card" aria-busy="true" data-testid="origin-forms-loading" />}
+        {editable && forms.error && <ErrorPanel error={forms.error} onRetry={() => void forms.refetch()} compact />}
+        {editable && forms.isSuccess && (
           <>
             {chosenForm ? (
               <div className="flex flex-col gap-1">
@@ -253,6 +310,18 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
               <TextInput label={t("origin.fields.formName")} value={formName} onChange={(v) => (setFormName(v), setFormCode(FREE_FORM_CODE))} maxLength={160} hint={forms.isSuccess ? t("origin.fields.formNameHint") : undefined} error={showProblem("form") ? t("origin.problems.form") : undefined} />
             )}
             {preferential && <TextInput label={t("origin.fields.agreement")} value={agreement} onChange={setAgreement} maxLength={30} mono hint={t("origin.fields.agreementHint")} error={showProblem("agreement") ? t("origin.problems.agreement") : undefined} />}
+            {selfCertified ? (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <p className="m-0 text-[13px] text-ink-3" data-testid="origin-prints-on-invoice">
+                  {t("origin.preferential.printsOnInvoice")}
+                </p>
+                {cert && canWrite && (
+                  <Button size="sm" variant="secondary" onClick={() => setInvoice(true)}>
+                    {t("origin.preferential.draftInvoice")}
+                  </Button>
+                )}
+              </div>
+            ) : (
             <Combobox
               label={t("origin.fields.issuingBody")}
               value={body}
@@ -266,6 +335,7 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
               clearable
               optional
             />
+            )}
             <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
               <legend className="mb-1 p-0 text-[13px] font-medium text-ink-2">{t("origin.fields.lines")}</legend>
               {shipmentLines.isLoading && <p className="m-0 text-[13px] text-ink-4">…</p>}
@@ -276,10 +346,39 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
                   <div key={l.shipment_line_id} className="flex flex-col gap-2 rounded-control border border-hairline px-3 py-2.5">
                     <Checkbox checked={!!p} onChange={(v) => toggleLine(l.shipment_line_id, l.origin_country, v)} label={`${l.line_no}. ${l.description}`} ariaLabel={t("origin.fields.lineSelect", { no: l.line_no })} description={l.hs_code ?? undefined} />
                     {p && (
-                      <div className={preferential ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-3"}>
+                      <div className={preferential ? "grid grid-cols-1 gap-3 sm:grid-cols-2" : "grid grid-cols-1 gap-3"}>
                         <TextInput label={t("origin.fields.lineOrigin")} value={p.origin_country} onChange={(v) => patchLine(l.shipment_line_id, { origin_country: v.toUpperCase() })} maxLength={2} mono />
-                        {preferential && <TextInput label={t("origin.fields.lineCriterion")} value={p.origin_criterion} onChange={(v) => patchLine(l.shipment_line_id, { origin_criterion: v })} maxLength={10} mono />}
+                        {preferential && (() => {
+                          const lineError = lineErrors[l.line_no] ?? (tried && selfCertified && !p.origin_criterion.trim() ? t("origin.preferential.criterionRequired") : undefined);
+                          const { code, qualifier } = splitCriterion(p.origin_criterion);
+                          return criteria.length > 0 ? (
+                            <>
+                              <Select
+                                label={t("origin.preferential.criterionLine", { no: l.line_no })}
+                                value={code || (selfCertified ? "" : LEAVE)}
+                                onChange={(v) => patchLine(l.shipment_line_id, { origin_criterion: v === LEAVE ? "" : takesHeading(v) && selfCertified ? joinCriterion(v, qualifier) : v })}
+                                options={[
+                                  ...(selfCertified ? [] : [{ value: LEAVE, label: t("origin.preferential.leaveForWorksheet") }]),
+                                  ...(code && !criteria.includes(code) ? [{ value: code, label: code }] : []),
+                                  ...criteria.map((c) => ({ value: c, label: c })),
+                                ]}
+                                placeholder={t("origin.preferential.chooseCriterion")}
+                                error={lineError}
+                              />
+                              {selfCertified && takesHeading(code) && (
+                                <TextInput label={t("origin.preferential.hsHeading")} value={qualifier} onChange={(v) => patchLine(l.shipment_line_id, { origin_criterion: joinCriterion(code, v.replace(/\D/g, "")) })} maxLength={6} mono optional />
+                              )}
+                            </>
+                          ) : (
+                            <TextInput label={t("origin.fields.lineCriterion")} value={p.origin_criterion} onChange={(v) => patchLine(l.shipment_line_id, { origin_criterion: v })} maxLength={10} mono error={lineError} />
+                          );
+                        })()}
                       </div>
+                    )}
+                    {preferential && worksheetHref(productOf(l.shipment_line_id)) && (
+                      <Link href={worksheetHref(productOf(l.shipment_line_id))!} className="self-start text-[12.5px] text-action hover:underline touch:min-h-11">
+                        {t("origin.preferential.worksheetLink")}
+                      </Link>
                     )}
                   </div>
                 );
@@ -335,16 +434,51 @@ function DrawerBody({ open, onClose, shipmentId, certificate, canWrite, initialS
           </div>
         )}
 
-        {error != null && (
-          <Callout tone="block">{errorMessage(error)}</Callout>
+        {error != null && isConflictError(error) && (
+          <Callout tone="warn">
+            <div className="flex flex-col items-start gap-2">
+              <span>{t("origin.preferential.changed")}</span>
+              <Button size="sm" variant="secondary" onClick={() => (void qc.invalidateQueries({ queryKey: originCertificateKeys.list(shipmentId) }), onClose())}>
+                {t("origin.preferential.reload")}
+              </Button>
+            </div>
+          </Callout>
+        )}
+        {error != null && !isConflictError(error) && (
+          <Callout tone="block">
+            <div className="flex flex-col items-start gap-1">
+              <span>{errorMessage(error)}</span>
+              {isRexRequired(error) && canManageSettings && <RexLink />}
+            </div>
+          </Callout>
         )}
       </div>
     </Drawer>
+    </>
+  );
+}
+
+/** The product record's Origin tab (FE #43), where the line's origin worksheet lives; null when the line has no product. */
+const worksheetHref = (productId: string | null | undefined) => (productId ? `/products/${encodeURIComponent(productId)}?tab=origin` : null);
+
+/**
+ * "Add the REX number": the registrations screen with the type filled in. The backend checks the SHIPMENT's own legal
+ * entity, which the contract does not expose yet (backend gap), so with several live entities the person picks it;
+ * the entity is prefilled only when there is exactly one.
+ */
+function RexLink() {
+  const t = useDocT();
+  const entities = useEntities();
+  const list = (entities.data?.items ?? []).filter((e) => !e.archived_at);
+  return (
+    <Link href={rexRegistrationHref(list.length === 1 ? list[0].id : null)} className="font-medium text-ink underline underline-offset-2 hover:no-underline touch:min-h-11">
+      {t("origin.preferential.addRex")}
+    </Link>
   );
 }
 
 /** Read-only view of a certificate that can't be edited (issued, rejected, cancelled). */
-function Summary({ cert }: { cert: OriginCertificate }) {
+function Summary({ cert, worksheetHref: wsHref }: { cert: OriginCertificate; worksheetHref: (lineId: string) => string | null }) {
   const t = useDocT();
   const rows: [string, React.ReactNode][] = [
     [t("origin.fields.kind"), t(`origin.kind.${cert.kind}`)],
@@ -390,6 +524,11 @@ function Summary({ cert }: { cert: OriginCertificate }) {
             </span>
             <span className="mono text-ink-4">{l.origin_country}</span>
             {cert.kind === "preferential" && l.origin_criterion && <span className="mono text-ink-4">{l.origin_criterion}</span>}
+            {cert.kind === "preferential" && wsHref(l.shipment_line_id) && (
+              <Link href={wsHref(l.shipment_line_id)!} className="text-action hover:underline touch:min-h-11">
+                {t("origin.preferential.worksheetLink")}
+              </Link>
+            )}
           </li>
         ))}
       </ul>

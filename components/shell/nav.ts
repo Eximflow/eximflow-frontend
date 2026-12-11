@@ -166,7 +166,7 @@ export const NAV: NavGroup[] = [
       { id: "externalSystems", href: "/settings/external-systems", icon: "external", permission: "integrations:manage", screens: ["AIA-04"] },
       { id: "leadSources", href: "/settings/lead-sources", icon: "plug", permission: "settings:manage", screens: ["LEAD-01"] }, // #150
       { id: "bankFacilities", href: "/settings/bank-facilities", icon: "lc", permission: "finance:read", screens: ["BNK-05"] },
-      { id: "insurance", href: "/settings/insurance", icon: "customs", permission: "settings:manage", screens: ["INS-01"] },
+      { id: "insurance", href: "/settings/insurance", icon: "customs", permission: "finance:read", screens: ["INS-01"] },
       { id: "data", href: "/settings/data", icon: "download", permission: "workspace:data", screens: ["IMX-01", "IMX-02"] },
       { id: "audit", href: "/settings/audit", icon: "activity", permission: "audit:read", screens: ["SET-14"] },
       { id: "security", href: "/settings/security", icon: "lock", permission: "tenant:manage", screens: ["SET-15"] },

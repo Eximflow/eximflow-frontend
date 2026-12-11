@@ -21,6 +21,7 @@ const OWNED_ELSEWHERE: readonly OperationId[] = [
 const SECURITY = "kushalninjatech/eximflow-frontend#24";
 const DRIVES = "kushalninjatech/eximflow-frontend#151";
 const RESIDENCY = "kushalninjatech/eximflow-frontend#36";
+const BANK_TARIFF = "Eximflow/eximflow-frontend#354";
 /** No frontend ticket owns the domain yet. */
 const UNTRACKED = "UNTRACKED";
 
@@ -61,11 +62,9 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   list_onboarding_files: UNTRACKED,
   list_onboarding_imports: UNTRACKED,
   list_onboarding_proposals: UNTRACKED,
-  list_tally_reviews: UNTRACKED,
   list_template_candidates: UNTRACKED,
   reject_onboarding_proposal: UNTRACKED,
   request_credits: UNTRACKED,
-  resolve_tally_review: UNTRACKED,
   retry_accounting_sync_item: UNTRACKED,
   set_accounting_mappings: UNTRACKED,
   sync_tally_now: UNTRACKED,
@@ -78,6 +77,10 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   update_drive: DRIVES,
   // data residency
   get_country_pack_residency: RESIDENCY,
+  // SET-04 agreed bank charge tariff per account (bank charges above tariff)
+  list_charge_tariffs: BANK_TARIFF,
+  create_charge_tariff: BANK_TARIFF,
+  archive_charge_tariff: BANK_TARIFF,
 };
 
 function screenTagged(): OperationId[] {

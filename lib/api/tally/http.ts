@@ -15,6 +15,8 @@ export const tallyHttp: TallyApi = {
   syncItem: (id) => callOp("get_tally_sync_item", { path: { tally_sync_item_id: id } }),
   // The generated type requires `body`, but the backend treats a missing body as RetryRequest() (a plain retry).
   retry: (id, opts) => callOp("retry_tally_sync_item", { path: { tally_sync_item_id: id }, body: (opts?.confirmInTally ? { confirm_in_tally: true } : undefined) as RetryBody }),
+  reviews: (query = {}) => callOp("list_tally_reviews", { query }),
+  resolveReview: (id, body) => callOp("resolve_tally_review", { path: { tally_review_id: id }, body }),
   bridgeKeys: (query = {}) => callOp("list_tally_bridge_keys", { query }),
   createBridgeKey: (label) => callOp("create_tally_bridge_key", { body: { label } }),
   rotateBridgeKey: (id, body) => callOp("rotate_tally_bridge_key", { path: { bridge_key_id: id }, body: { overlap_hours: body?.overlap_hours ?? 24, ...(body?.label ? { label: body.label } : {}) } }),

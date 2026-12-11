@@ -22,6 +22,11 @@ export type BridgeKeyPage = Schema<"BridgeKeyPage">;
 export type BridgeKeyState = Schema<"BridgeKeyState">;
 export type MastersRefresh = Schema<"MastersRefreshRead">;
 export type RateSource = Schema<"RateSource">;
+export type TallyReview = Schema<"TallyReviewRead">;
+export type TallyReviewResolve = Schema<"TallyReviewResolve">;
+export type TallyReviewStatus = Schema<"TallyReviewStatus">;
+export type TallyReviewPage = Schema<"Page_TallyReviewRead_">;
+export type TallyReviewKind = TallyReview["kind"];
 
 /** Filters of `list_tally_sync_log`. */
 export interface SyncLogQuery {
@@ -29,6 +34,14 @@ export interface SyncLogQuery {
   kind?: SyncKind | null;
   source_type?: Schema<"SyncSource"> | null;
   source_id?: string | null;
+  cursor?: string | null;
+  limit?: number | null;
+}
+
+/** Filters of `list_tally_reviews`. The server's default status is `open`. */
+export interface ReviewQuery {
+  status?: TallyReviewStatus;
+  kind?: TallyReviewKind | null;
   cursor?: string | null;
   limit?: number | null;
 }
@@ -44,6 +57,9 @@ export interface TallyApi {
   syncItem(id: string): Promise<SyncItem>;
   /** Retry a failed item, or (`confirmInTally`) record that an item whose outcome is unknown is already in Tally. */
   retry(id: string, opts?: { confirmInTally?: boolean }): Promise<SyncItem>;
+  /** Tally ledgers and stock items EximFlow couldn't match on its own, newest first. */
+  reviews(query?: ReviewQuery): Promise<TallyReviewPage>;
+  resolveReview(id: string, body: TallyReviewResolve): Promise<TallyReview>;
   bridgeKeys(query?: { cursor?: string | null; limit?: number | null }): Promise<BridgeKeyPage>;
   /** The returned `token` is shown once and never stored. */
   createBridgeKey(label: string): Promise<BridgeKeyCreated>;
