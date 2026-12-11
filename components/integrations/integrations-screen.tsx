@@ -14,6 +14,9 @@ import { Button, ConfirmDialog, Pill } from "@/components/ui";
 import { IconChevronRight, IconMail, IconChat, IconCash, IconRefresh, IconPlug, IconFile, IconShip } from "@/components/ui/icons";
 import { formatRelative } from "@/lib/format";
 import { cn } from "@/lib/cn";
+// #151 cloud drives
+import { DriveTiles } from "@/components/drives/drive-tiles";
+// #151 end
 import { Eyebrow, Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT, StatusLabel, type Tx } from "@/components/settings/kit";
 
 const ICONS: Record<CatalogueCategory, typeof IconMail> = { email: IconMail, messaging: IconChat, accounting: IconCash, carriers: IconShip, storage: IconFile };
@@ -34,8 +37,8 @@ export function IntegrationsScreen() {
         <ErrorPanel error={q.error} onRetry={() => q.refetch()} />
       ) : (
         ORDER.map((cat) => {
-          const entries = CATALOGUE.filter((c) => c.category === cat && c.key !== "tally");
-          if (!entries.length) return null;
+          const entries = CATALOGUE.filter((c) => c.category === cat && c.key !== "tally" && c.key !== "google_drive"); // #151 drives have their own tiles
+          if (!entries.length && cat !== "storage") return null; // #151
           return (
             <section key={cat} aria-labelledby={`cat-${cat}`} className="flex flex-col gap-2.5">
               <h2 id={`cat-${cat}`} className="eyebrow m-0 text-ink-4">
@@ -53,6 +56,7 @@ export function IntegrationsScreen() {
                     )}
                   </li>
                 ))}
+                {cat === "storage" && <DriveTiles canManage={canManage} />}{/* #151 */}
               </ul>
             </section>
           );

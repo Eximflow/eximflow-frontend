@@ -34,6 +34,7 @@ import {
   useUpdateEnquiry,
 } from "@/lib/api/enquiries";
 import { AnalysisPanel } from "./analysis-panel";
+import { LeadPanel } from "./lead-panel"; // #150
 import { FollowUpDialog } from "./follow-up-dialog";
 import { ReasonDialog } from "../reason-dialog";
 import { lostReasons } from "../stage-moves";
@@ -212,6 +213,7 @@ export function EnquiryScreen({ id }: { id: string }) {
                   label: t("tabs.overview"),
                   content: (
                     <div className="flex flex-col gap-5">
+                      <LeadPanel enquiry={r} onReload={() => void enquiry.refetch()} /> {/* #150 */}
                       <div className="flex flex-col gap-2" data-testid="enquiry-owner">
                         <OwnerField
                           className="w-full md:max-w-sm"

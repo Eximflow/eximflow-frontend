@@ -1,0 +1,233 @@
+{
+  "title": "設定 {name}",
+  "subtitle": "約 15 分鐘",
+  "finishLater": "稍後完成",
+  "stepsLabel": "設定步驟",
+  "stepOf": "第 {n} 步，共 {total} 步",
+  "percent": "已完成 {pct}%",
+  "optional": "選填",
+  "required": "簽發文件所需",
+  "lastStep": "一切就緒",
+  "help": "以上所有內容日後都可以在設定中更改。",
+  "loading": "載入中",
+  "back": "返回",
+  "skip": "暫時略過",
+  "continue": "繼續",
+  "cancel": "取消",
+  "stepDone": "已完成",
+  "status": {
+    "done": "已完成",
+    "skipped": "已略過",
+    "todo": "待辦"
+  },
+  "finishStep": "完成此步驟",
+  "checklistTitle": "進入系統後",
+  "requiredLeft": "簽發文件前，須先提供公司資料及銀行帳戶。",
+  "open": "開啟我的工作區",
+  "steps": {
+    "company": {
+      "short": "公司資料",
+      "title": "你的公司",
+      "body": "每份文件都會列印的資料：法定名稱、地址、本國要求的登記編號，以及金額和時間的計算方式。",
+      "needed": "請先儲存公司資料。"
+    },
+    "bank": {
+      "short": "銀行帳戶",
+      "title": "買家付款至哪裡",
+      "body": "列印於形式發票及發票上的帳戶。每種收款貨幣各加一個帳戶。",
+      "needed": "請先新增銀行帳戶。"
+    },
+    "team": {
+      "short": "團隊",
+      "title": "邀請你的團隊",
+      "body": "每位成員都會獲派一個身份，決定其可查看及審批的內容。你日後亦可再邀請。",
+      "needed": ""
+    },
+    "import": {
+      "short": "匯入數據",
+      "title": "匯入客戶及產品",
+      "body": "上載你現有的試算表。欄位會自動配對；在你確認前，不會建立任何記錄。",
+      "needed": ""
+    },
+    "connect": {
+      "short": "電郵及 WhatsApp",
+      "title": "連接貨運資料來源",
+      "body": "連接你的電郵及 WhatsApp，讓訊息自動歸入正確的貿易記錄。未經你批准，不會發送任何內容。",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "貿易路線",
+      "title": "你運送什麼，運往哪裡",
+      "body": "你的主要產品及目的地，會決定每批貨運需要哪些文件，以及要啟用哪些國家套件。",
+      "needed": ""
+    },
+    "ready": {
+      "short": "就緒",
+      "title": "你已準備就緒",
+      "body": "以下是已完成的設定。如有略過的步驟，可於設定中補回。",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "登記編號"
+    }
+  },
+  "company": {
+    "title": "公司資料",
+    "legalName": "法定名稱",
+    "legalNameHelp": "須與登記資料完全相同；會印於文件上。",
+    "name": "大家熟悉的名稱",
+    "tradeName": "商業名稱",
+    "howYouTrade": "你的經營模式",
+    "roles": {
+      "exporter": "出口商",
+      "importer": "進口商",
+      "trader": "貿易商"
+    },
+    "address": "註冊地址",
+    "country": "國家或地區",
+    "line1": "街道地址",
+    "city": "城市",
+    "postalCode": "郵政編碼",
+    "moneyTime": "金額及時間",
+    "baseCurrency": "基本貨幣",
+    "fyStart": "財政年度開始月份",
+    "timezone": "時區",
+    "badZone": "請從清單中選擇時區。",
+    "save": "儲存公司資料",
+    "saved": "公司資料已儲存",
+    "noPermission": "由擁有人及管理員填寫公司資料。你可以查閱，待他們完成後便可繼續。",
+    "preview": "列印效果",
+    "previewDoc": "形式發票",
+    "previewFy": "財政年度 {fy} · 金額以 {currency} 計",
+    "registrations": "登記編號",
+    "registrationsMeta": "{country} 套件所要求的資料。輸入時會即時核對編號。",
+    "saveRegistrations": "儲存登記編號"
+  },
+  "bank": {
+    "added": "{count, plural, other {已新增 # 個帳戶}}",
+    "default": "預設",
+    "another": "新增另一種貨幣",
+    "formTitle": "銀行帳戶",
+    "formMeta": "某種貨幣的第一個帳戶會自動成為該貨幣的預設帳戶。",
+    "save": "新增銀行帳戶",
+    "saved": "已新增銀行帳戶",
+    "noPermission": "由財務或擁有人新增銀行帳戶。請與他們分享此步驟：他們可從選單開啟「設定工作區」。"
+  },
+  "team": {
+    "invite": "邀請成員",
+    "inviteMeta": "貼上電郵地址，並為每人選擇身份。",
+    "already": "目前共 {count, plural, other {# 位成員}}",
+    "invited": "已邀請",
+    "noPermission": "由擁有人及管理員邀請成員。"
+  },
+  "import": {
+    "kinds": {
+      "parties": "客戶及夥伴",
+      "products": "產品",
+      "contacts": "聯絡人"
+    },
+    "kindHelp": {
+      "parties": "買家、供應商、貨代及銀行。",
+      "products": "附有 HS 編碼、單位及原產地的貨品編號。",
+      "contacts": "客戶及夥伴的聯絡人，附電郵及電話。"
+    },
+    "start": "開始匯入",
+    "planned": "即將推出：{list}。",
+    "help": "需要協助？我們的團隊可代你匯入數據。",
+    "done": "迄今已匯入",
+    "plannedKinds": {
+      "price_lists": "價目表",
+      "open_orders": "未完成訂單",
+      "open_shipments": "未完成貨運",
+      "open_invoices": "未結發票",
+      "open_realisation_entries": "未完成的收益變現記錄",
+      "open_lcs": "未完成的信用證"
+    }
+  },
+  "connect": {
+    "note": "每位成員日後均可於設定中連接各自的電郵帳戶。有使用 Tally 嗎？",
+    "tally": "設定 Tally 橋接",
+    "noPermission": "由擁有人及管理員連接服務。"
+  },
+  "lanes": {
+    "suggested": "人工智能建議",
+    "suggestedBody": "根據你匯入的貨運記錄而來。如有錯誤，請自行更改。",
+    "product": "產品",
+    "hs": "HS 章",
+    "destination": "目的地",
+    "incoterm": "Incoterm",
+    "mode": "運輸方式",
+    "remove": "移除路線 {n}",
+    "add": "新增路線",
+    "save": "儲存路線",
+    "saveWithPacks": "{count, plural, other {儲存路線並啟用 # 個國家套件}}",
+    "saved": "{count, plural, =0 {路線已儲存} other {路線已儲存；已啟用 # 個國家套件}}",
+    "packs": "這些路線所需的國家套件：",
+    "categories": {
+      "chemicals": "化工",
+      "pharma": "醫藥",
+      "textiles": "紡織",
+      "agri": "農產品",
+      "food": "食品",
+      "engineering": "工程",
+      "ceramics": "陶瓷",
+      "electronics": "電子",
+      "other": "其他"
+    },
+    "modes": {
+      "sea": "海運",
+      "air": "空運",
+      "road": "陸運",
+      "rail": "鐵路"
+    },
+    "stages": {
+      "planning": "規劃",
+      "booking": "訂艙",
+      "docs": "文件",
+      "customs": "報關",
+      "at_sea": "航行中",
+      "arrived": "已抵達",
+      "payment": "付款"
+    },
+    "errors": {
+      "hs": "請輸入 2 至 8 位數字。",
+      "destination": "請選擇目的地。"
+    },
+    "previewTitle": "此路線所需的文件",
+    "previewMeta": "由 {from} 至 {to}",
+    "previewEmpty": "請選擇目的地",
+    "pickDestination": "請選擇目的地，以查看所需文件。",
+    "previewFoot": "{count, plural, other {# 份文件}}，來自 {packs}",
+    "apply": "為這些路線啟用規則",
+    "applyWithPacks": "{count, plural, other {安裝規則並啟用 # 個國家套件}}",
+    "applied": "{count, plural, =0 {規則已安裝} other {規則已安裝；已啟用 # 個國家套件}}",
+    "guide": "這些路線只供參考，顯示每條路線所需的文件。目前尚未儲存；但它們所啟用的規則及國家套件已經生效。"
+  },
+  "checklist": {
+    "title": "開始使用",
+    "progress": "已完成 {done}／{total}",
+    "dismiss": "隱藏清單",
+    "resume": "繼續設定",
+    "first_quote": "發出第一份報價單",
+    "first_shipment": "開立第一批貨運",
+    "first_document": "製作第一份文件",
+    "invite_team": "邀請你的團隊",
+    "showAgain": "在首頁顯示開始使用清單",
+    "restored": "開始使用清單已重新顯示於首頁。"
+  },
+  "requiredCompany": "簽發文件前，須先提供公司資料。",
+  "missing": {
+    "company": {
+      "legal_name": "請填寫公司的法定名稱。",
+      "address": "請填寫註冊地址。",
+      "country": "請選擇公司所在的國家或地區。",
+      "currency": "請選擇基本貨幣。"
+    },
+    "registrations": "請至少新增一項登記編號（稅務編號、出口牌照等）。",
+    "bank": "請新增買家付款所用的銀行帳戶。",
+    "team": "請邀請一位同事。",
+    "data_import": "請匯入或新增你的客戶及產品。",
+    "channels": "請連接一個電郵或 WhatsApp 帳戶。",
+    "trade_lanes": "請為你的貿易路線安裝文件規則。"
+  }
+}
