@@ -419,7 +419,23 @@
     "openInInbox": "Im Posteingang öffnen",
     "quotationDrafted": "Angebot {ref} entworfen",
     "sourceMessage": "Diese Anfrage kam per {source} herein.",
-    "terms": "Bedingungen"
+    "terms": "Bedingungen",
+    "owner": {
+      "label": "Verantwortlich",
+      "mine": "Meine Anfragen",
+      "unassigned": "Nicht zugewiesen",
+      "former": "Ehemaliges Mitglied",
+      "hint": "Die Person, die diese Anfrage bearbeitet. Standardmäßig sind Sie das.",
+      "changed": "Verantwortlich geändert auf {name}",
+      "cleared": "Verantwortliche Person entfernt. Die Anfrage ist nicht zugewiesen.",
+      "notMember": "Diese Person ist kein aktives Mitglied dieses Arbeitsbereichs.",
+      "stale": "Diese Anfrage wurde von jemand anderem geändert. Laden Sie neu, um den aktuellen Stand zu sehen.",
+      "reload": "Neu laden",
+      "emptyTitle": "Keine Anfragen Ihnen zugewiesen",
+      "emptyBody": "Anfragen, für die Sie verantwortlich sind, erscheinen hier.",
+      "showAll": "Alle anzeigen",
+      "loadedOnly": "Bei mehreren ausgewählten Personen gilt der Filter nur für die bereits geladenen Zeilen."
+    }
   },
   "filters": {
     "dates": "Termine",
@@ -1054,5 +1070,9 @@
       "save": "Entscheidung speichern",
       "saved": "Entscheidung für Position {n} gespeichert"
     }
+  },
+  "poDraft": {
+    "button": "Mit KI entwerfen",
+    "suggested": "Von KI vorgeschlagen: Bestellnummer und Datum des Käufers. Prüfen, dann anhängen."
   }
 }

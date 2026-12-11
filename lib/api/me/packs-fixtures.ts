@@ -7,6 +7,7 @@ import { currentDemo, DEMO_WORKSPACES } from "@/lib/auth/demo";
 
 type Detail = Schema<"CountryPackDetail">;
 type RegType = Schema<"RegistrationTypeRead">;
+type Relief = Schema<"ReliefInfo">;
 
 interface PackSeed {
   code: string;
@@ -19,7 +20,8 @@ interface PackSeed {
   registrations?: RegType[];
   customs?: string[];
   realises?: boolean;
-  programmes?: [string, string, string[]][];
+  /** [code, name, declaration fields, relief terms]: a programme with relief terms is a duty-relief scheme (`kind: relief`), e.g. LIC-01. */
+  programmes?: [string, string, string[], Relief?][];
   remittance?: Detail["remittance"];
   realisation?: Detail["realisation"];
 }
@@ -44,7 +46,12 @@ const SEEDS: PackSeed[] = [
     ],
     customs: ["ICEGATE"],
     realises: true,
-    programmes: [["RODTEP", "RoDTEP", ["rodtep_claimed"]], ["DBK", "Duty drawback", ["drawback_sr_no"]]],
+    programmes: [
+      ["RODTEP", "RoDTEP", ["rodtep_claimed"]],
+      ["DBK", "Duty drawback", ["drawback_sr_no"]],
+      ["ADVANCE_AUTHORISATION", "Advance Authorisation", [], { authorisation_label: "Advance Authorisation", authorisation_fact: "authorisation_no", debit: "Bill of entry lines debit the item they import.", discharge: "Shipping bill lines discharge the export obligation.", closing: "Export obligation discharge certificate (EODC)", sources: [] }],
+      ["EPCG", "EPCG (capital goods)", [], { authorisation_label: "EPCG authorisation", authorisation_fact: "authorisation_no", debit: "Bill of entry lines debit the capital goods they import.", discharge: "Shipping bill lines discharge the export obligation.", closing: "Export obligation discharge certificate (EODC)", sources: [] }],
+    ],
     remittance: { name: "Inward remittance", short_name: "IRM", reference_label: "IRM number", bank_code_label: "AD code", branch_code_label: "IFSC", purpose_codes: [{ code: "P0102", name: "Export of goods", certificate_eligible: true }], sources: [], notes: [] },
     realisation: {
       name: "Export proceeds realisation",
@@ -90,7 +97,10 @@ const SEEDS: PackSeed[] = [
       reg("REX", "Registered exporter (REX) number", "country code + REX + number", { on_trade_documents: true }),
     ],
     customs: ["AES", "ATLAS", "NCTS"],
-    programmes: [["INWARD_PROCESSING", "Inward processing", []], ["OUTWARD_PROCESSING", "Outward processing", []], ["CUSTOMS_WAREHOUSING", "Customs warehousing", []]],
+    programmes: [
+      ["INWARD_PROCESSING", "Inward processing", [], { authorisation_label: "Inward processing authorisation", authorisation_fact: "authorisation_no", debit: "Import declaration lines debit the goods placed under the procedure.", discharge: "Export declaration lines discharge the procedure.", closing: "Bill of discharge", sources: [] }],
+      ["OUTWARD_PROCESSING", "Outward processing", []], ["CUSTOMS_WAREHOUSING", "Customs warehousing", []],
+    ],
   },
   {
     code: "GB",
@@ -213,6 +223,7 @@ const SEEDS: PackSeed[] = [
     taxIds: [["RFC", "RFC"]],
     declarations: [["PED", "Pedimento"]],
     customs: ["VUCEM"],
+    programmes: [["IMMEX", "IMMEX (temporary imports for export)", [], { authorisation_label: "IMMEX programme authorisation", authorisation_fact: "authorisation_no", debit: "Import pedimento lines debit the goods imported temporarily.", discharge: "Export pedimento lines discharge the temporary imports.", closing: "Annual IMMEX report", sources: [] }]],
   },
   {
     code: "JP",
@@ -299,8 +310,8 @@ function detail(s: PackSeed, enabled: readonly string[], home: string): Detail {
     declarations: s.declarations.map(([code, name]) => ({ code, name })),
     registrations: (s.registrations ?? []).map(({ code, name }) => ({ code, name })),
     customs_systems: s.customs ?? [],
-    // The mock describes each programme by name only: no claim windows, steps or relief, and no kind beyond "incentive".
-    programmes: (s.programmes ?? []).map(([code, name, declaration_fields]) => ({ code, name, declaration_fields, kind: "incentive", direction: "export", effective_from: null, effective_to: null, in_force: true, windows: [], claim_types: [], steps: [], records: [], relief: null, notes: [], sources: [], verified: true, verify: null })),
+    // The mock describes each programme by name only: no claim windows or steps; only duty-relief schemes carry relief terms (kind "relief"), the rest are "incentive".
+    programmes: (s.programmes ?? []).map(([code, name, declaration_fields, relief]) => ({ code, name, declaration_fields, kind: relief ? "relief" : "incentive", direction: relief ? "both" : "export", effective_from: null, effective_to: null, in_force: true, windows: [], claim_types: [], steps: [], records: [], relief: relief ?? null, notes: [], sources: [], verified: true, verify: null })),
     realisation: s.realisation ?? null,
     remittance: s.remittance ?? null,
     parameters_list: [],
@@ -333,3 +344,9 @@ export function mockRegistrationTypes(country: string): RegType[] {
 }
 
 export const EU_MEMBERS = new Set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]);
+
+/** The duty-relief programme (with its relief terms) of a pack, as the mock describes it; null when the pack has none by that code. */
+export function mockReliefProgramme(packCode: string, programmeCode: string): { name: string; relief: Relief } | null {
+  const row = SEEDS.find((x) => x.code === packCode)?.programmes?.find(([code, , , relief]) => code === programmeCode && relief);
+  return row?.[3] ? { name: row[1], relief: row[3] } : null;
+}

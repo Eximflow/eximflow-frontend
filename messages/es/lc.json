@@ -12,7 +12,8 @@
       "expiring": "Vencen pronto",
       "under_review": "En revisión",
       "ended": "Terminadas",
-      "all": "Todas"
+      "all": "Todas",
+      "application": "Solicitud"
     },
     "columns": {
       "number": "N.º de carta de crédito",
@@ -26,7 +27,9 @@
       "status": "Estado",
       "currency": "Moneda",
       "links": "Vinculada a",
-      "phase": "Fase"
+      "phase": "Fase",
+      "beneficiary": "Beneficiario (proveedor)",
+      "purchaseOrder": "Orden de compra"
     },
     "attention": {
       "expiring": "Vence pronto",
@@ -49,7 +52,20 @@
       "review": "Recibidas y en revisión",
       "accepted": "Aceptadas",
       "utilized": "Utilizadas",
-      "ended": "Terminadas"
+      "ended": "Terminadas",
+      "application": "Solicitud",
+      "issued": "Emitida",
+      "amendment_requested": "Modificación solicitada"
+    },
+    "roles": {
+      "label": "Lado de la carta de crédito",
+      "export": "LC de exportación (las recibimos)",
+      "import": "LC de importación (las abrimos)"
+    },
+    "metaImport": "{expiring} vencen pronto · {review} en solicitud",
+    "emptyImport": {
+      "title": "Aún no hay LC de importación",
+      "body": "Abra una orden de compra de importación y elija Solicitar una LC, o solicítela desde aquí."
     }
   },
   "status": {
@@ -758,6 +774,96 @@
       "buyerCancelled": "El comprador canceló el pedido",
       "replaced": "Reemplazada por una nueva carta de crédito",
       "notUsed": "No se va a usar"
+    }
+  },
+  "apply": {
+    "action": "Solicitar una LC",
+    "title": "Solicitar una LC",
+    "description": "Elija la orden de compra de importación y el vencimiento que quiere. El importe, el proveedor, la mercancía y los puertos salen de la orden.",
+    "descriptionFor": "Redacta la solicitud de LC para {ref}. Todavía no se envía nada al banco.",
+    "save": "Crear solicitud",
+    "created": "Solicitud de LC en borrador",
+    "purchaseOrder": "Orden de compra de importación",
+    "noImportOrders": "No hay órdenes de compra de importación",
+    "required": "Obligatorio",
+    "expiryDate": "Fecha de vencimiento solicitada",
+    "expiryPlace": "Lugar de vencimiento",
+    "latestShipment": "Última fecha de embarque",
+    "latestShipmentHint": "Opcional. Igual o anterior al vencimiento.",
+    "fromPo": "El importe, el proveedor, la mercancía y los puertos se toman de la orden de compra.",
+    "latestAfterExpiry": "La última fecha de embarque debe ser igual o anterior al vencimiento.",
+    "refusals": {
+      "purchase_order_not_import": "Una solicitud de LC solo es para una orden de compra de importación.",
+      "purchase_order_not_priced": "Ponga precio primero a cada línea de la orden de compra.",
+      "beneficiary_not_supplier": "El proveedor de la orden aún no puede ser beneficiario. Revise su función en la ficha de la parte."
+    }
+  },
+  "application": {
+    "submit": "Enviar la solicitud",
+    "submitting": "Enviando la solicitud",
+    "sentForApproval": "Enviada para aprobación",
+    "sentForApprovalBody": "Una persona la aprueba antes de que vaya al banco.",
+    "openApproval": "Abrir la aprobación",
+    "recordIssued": "Registrar como emitida",
+    "recordIssuedBody": "Introduzca el número de LC y la fecha de emisión que le dio el banco.",
+    "recordIssuedSave": "Registrar como emitida",
+    "issueDetailsRequired": "Primero se necesitan el número de LC del banco y la fecha de emisión.",
+    "required": "Obligatorio"
+  },
+  "received": {
+    "title": "Presentaciones recibidas del proveedor",
+    "record": "Registrar presentación",
+    "recordBody": "Registre los documentos que su banco le notificó.",
+    "recordSave": "Registrar presentación",
+    "none": "Aún no se han recibido presentaciones bajo esta LC.",
+    "retry": "Reintentar",
+    "notified": "Notificada el",
+    "discrepancies": "{count, plural, one {# discrepancia} other {# discrepancias}}",
+    "decideBy": "decidir antes del",
+    "payableOn": "pagadera el",
+    "reason": "Motivo: {reason}",
+    "waitingApproval": "Esperando aprobación",
+    "payment": "Pago {ref}",
+    "accept": "Aceptar los documentos",
+    "acceptDiscrepancies": "Aceptar las discrepancias",
+    "refuse": "Rechazar los documentos",
+    "refuseTitle": "Rechazar los documentos",
+    "refuseBody": "Rechace los documentos de {reference}. El motivo se comunica a su banco.",
+    "refuseReason": "Motivo del rechazo",
+    "makePayable": "Marcar como pagadera",
+    "payableBody": "Indique la fecha de vencimiento de {reference}. Se redacta un pago al proveedor para que lo registre.",
+    "dueDate": "Fecha de vencimiento",
+    "reference": "Referencia del banco",
+    "amount": "Importe",
+    "notifiedOn": "Notificada el",
+    "decisionDue": "Decidir antes del",
+    "documents": "Documentos",
+    "documentsHint": "Tipo y cantidad, p. ej. CI 3, BL 3, PL 2.",
+    "discrepanciesLabel": "Discrepancias",
+    "discrepanciesHint": "Una por línea, tal como las lista su banco.",
+    "required": "Obligatorio",
+    "recorded": "Presentación registrada",
+    "accepted": "Documentos aceptados",
+    "refused": "Documentos rechazados",
+    "madePayable": "Marcada como pagadera; pago redactado",
+    "sentForApproval": "Enviada para aprobación",
+    "sentForApprovalBody": "Aceptar documentos con discrepancias siempre requiere la aprobación de una persona.",
+    "openApproval": "Abrir la aprobación",
+    "status": {
+      "received": "Recibida",
+      "under_review": "Esperando aprobación",
+      "accepted": "Aceptada",
+      "refused": "Rechazada",
+      "payable": "Pagadera",
+      "paid": "Pagada",
+      "cancelled": "Cancelada"
+    },
+    "refusals": {
+      "presentation_not_decidable": "Esta presentación ya se ha decidido.",
+      "reason_required": "Indique un motivo para rechazar los documentos.",
+      "supplier_required": "La LC no tiene proveedor al que pagar. Revise el beneficiario.",
+      "presentation_not_payable": "Solo los documentos aceptados pueden marcarse como pagaderos.",
+      "due_date_required": "Elija la fecha de vencimiento del pago."
     }
   }
 }

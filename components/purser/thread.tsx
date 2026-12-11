@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
 import { isApiError, type ApiError } from "@/lib/api/core/errors";
-import type { SuggestedPrompt } from "@/lib/api/purser";
+import { isNotForRoleError, type SuggestedPrompt } from "@/lib/api/purser";
 import { AiMark } from "@/components/ai";
 import { Button, Skeleton } from "@/components/ui";
 import { IconAlert, IconArrowRight, IconRefresh } from "@/components/ui/icons";
@@ -70,7 +70,8 @@ export function AskError({ chat, onRestore }: { chat: PurserChat; onRestore?: ()
   const t = useT("purser");
   const errorText = useErrorText();
   const err = chat.error;
-  if (!err) return null;
+  // A refusal for the person's role is shown by the gate that replaces the composer (no retry).
+  if (!err || isNotForRoleError(err)) return null;
   const code = isApiError(err) ? (err as ApiError).code : undefined;
   const archived = code === "conversation_archived";
   const skill = code === "skill_not_active";
@@ -145,8 +146,8 @@ export function Thread({ chat, compact, empty, onRestore, showSources = true }: 
   );
 }
 
-/** The intro of an empty conversation: what Purser is, the rule, and prompts. */
-export function PurserIntro({ prompts, onPick, compact }: { prompts: SuggestedPrompt[]; onPick: (text: string) => void; compact?: boolean }) {
+/** The intro of an empty conversation: what Purser is, the rule, and prompts (left out without `onPick`, e.g. when the role can't ask). */
+export function PurserIntro({ prompts, onPick, compact }: { prompts: SuggestedPrompt[]; onPick?: (text: string) => void; compact?: boolean }) {
   const t = useT("purser");
   return (
     <div className={cn("flex flex-col gap-6", compact ? "pt-2" : "items-center pt-[calc(var(--dvh)*0.08)] text-center max-md:pt-6")}>
@@ -160,7 +161,7 @@ export function PurserIntro({ prompts, onPick, compact }: { prompts: SuggestedPr
         </div>
       </div>
       <div className={cn("w-full text-start", !compact && "max-w-[640px]")}>
-        <PromptList prompts={prompts} onPick={onPick} variant={compact ? "list" : "cards"} />
+        {onPick && <PromptList prompts={prompts} onPick={onPick} variant={compact ? "list" : "cards"} />}
       </div>
       <p className={cn("m-0 text-[12px] leading-[18px] text-ink-4", !compact && "max-w-[520px]")}>{t("page.rule")}</p>
     </div>

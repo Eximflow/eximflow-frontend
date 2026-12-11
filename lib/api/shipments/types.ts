@@ -1,7 +1,7 @@
 /**
  * Shipments (Group H) types. Everything the backend publishes comes from the generated contract
  * (`lib/api/schema.d.ts`); only the P1 endpoints that aren't in openapi.json yet (split, merge, duplicate, inland
- * trips, share links, shipment costs) have hand-written shapes, each marked `MOCK:` with the endpoint it stands for.
+ * trips, share links) have hand-written shapes, each marked `MOCK:` with the endpoint it stands for.
  */
 import type { OpInit, OpResult } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
@@ -226,32 +226,31 @@ export interface ShareLink {
   view_count: number;
 }
 
-export type CostCategory = "freight" | "origin_charges" | "destination_charges" | "customs_broker" | "inland_transport" | "insurance" | "inspection" | "bank_charges" | "other";
+/** SHP-03i: `GET /shipments/{id}/costs`, the generated shapes. */
+export type ShipmentCostItemRead = Schema<"ShipmentCostItemRead">;
+export type ShipmentCostsRead = Schema<"ShipmentCostsRead">;
+export type ShipmentCostTotals = Schema<"ShipmentCostTotals">;
 
-/** MOCK: GET /shipments/{id}/costs item (SHP-03i): what the shipment cost, costed (from the cost sheet) and actual. */
-export interface ShipmentCost {
-  id: string;
+/** The categories the backend sends today; the older cost-sheet names stay valid for the mock's and the margin's inputs. */
+export type CostCategory = ShipmentCostItemRead["category"] | "origin_charges" | "destination_charges" | "inland_transport";
+
+/**
+ * What the shipment cost, costed (from the cost sheet) and actual (from bills). The backend's item, with the three
+ * fields the mock and older callers may leave out (`category_label`, `vendor_bill_id`) optional.
+ */
+export type ShipmentCost = Omit<ShipmentCostItemRead, "category" | "category_label" | "vendor_bill_id"> & {
   category: CostCategory;
-  description: string;
-  /** From the quotation's cost sheet; null when it wasn't costed. */
-  costed: MoneyAmount | null;
-  /** From supplier bills and charges recorded; null until billed. */
-  actual: MoneyAmount | null;
-  /** Rate to the base currency, for the margin. */
-  fx_rate: string | null;
-  party_name: string | null;
-  source_ref: string | null;
-}
+  category_label?: string;
+  vendor_bill_id?: string | null;
+};
 
-/** MOCK: GET /shipments/{id}/costs (amounts only with `finance:read`; `visible: false` hides them). */
-export interface ShipmentCosts {
-  shipment_id: string;
-  visible: boolean;
-  base_currency: string;
-  /** Rate from the shipment's value currency to the base currency (for the margin); null when not known. */
-  value_fx_rate?: string | null;
+/** Amounts only with `finance:read`; `visible: false` hides them. `totals` and `unconverted` come with the real API. */
+export type ShipmentCosts = Omit<ShipmentCostsRead, "items" | "totals" | "unconverted"> & {
   items: ShipmentCost[];
-}
+  totals?: ShipmentCostTotals;
+  /** True when some amounts have no exchange rate and aren't in the totals. */
+  unconverted?: boolean;
+};
 
 /* ---------------- request inputs ---------------- */
 

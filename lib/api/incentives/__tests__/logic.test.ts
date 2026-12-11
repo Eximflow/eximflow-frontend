@@ -101,7 +101,7 @@ describe("totals and deadlines", () => {
 });
 
 describe("scrips", () => {
-  const s = (o: Partial<Scrip> = {}): Scrip => ({ id: "s", number: "S1", pack_code: "IN", programme_code: "RODTEP", programme_name: "RoDTEP", currency: "INR", face_value: "26850.00", issued_on: "2026-07-15", expires_on: "2027-07-15", utilised_amount: "12000.00", transferred_amount: "0.00", balance_amount: "14850.00", status: "partly_used", status_label: "", incentive_ids: [], movements: [], amounts_visible: true, credited_total: null, transfer_discount: "0", notes: null, version: 1, created_at: "", ...o });
+  const s = (o: Partial<Scrip> = {}): Scrip => ({ id: "s", number: "S1", pack_code: "IN", programme_code: "RODTEP", programme_name: "RoDTEP", currency: "INR", face_value: "26850.00", issued_on: "2026-07-15", expires_on: "2027-07-15", utilised_amount: "12000.00", transferred_amount: "0.00", balance_amount: "14850.00", status: "partly_used", status_label: "", incentive_ids: [], movements: [], amounts_visible: true, credited_total: null, transfer_discount: "0", sale_outstanding: "0", notes: null, version: 1, created_at: "", ...o });
   it("tracks balance and status", () => {
     expect(scripBalance(s())).toBe("14850");
     expect(scripStatus(s(), T)).toBe("partly_used");
@@ -122,8 +122,15 @@ describe("licences", () => {
     id: "l",
     number: "0310876543",
     pack_code: "IN",
-    scheme: "advance_authorisation",
-    scheme_label: "Advance Authorisation",
+    programme_code: "ADVANCE_AUTHORISATION",
+    programme_name: "Advance Authorisation",
+    authorisation_label: "Advance Authorisation",
+    closing_due_on: null,
+    next_due: null,
+    closed_on: null,
+    notes: null,
+    warnings: [],
+    updated_at: "",
     issued_on: "2026-05-01",
     import_valid_until: "2027-05-01",
     eo_due_on: "2027-10-28",
@@ -131,8 +138,8 @@ describe("licences", () => {
     duty_saved: "1840000.00",
     eo_required_value: "21500000.00",
     eo_fulfilled_value: "9875000.00",
-    items: [{ id: "it", description: "TiO2", hs_code: "32061110", unit: "MT", allowed_quantity: "120.000", allowed_value: "16800000.00", used_quantity: "74.500", used_value: "10430000.00" }],
-    links: [{ id: "k", kind: "import", document_ref: "BE 1", document_date: "2026-06-01", line_no: 1, item_id: "it", quantity: "74.500", value: "10430000.00", created_at: "" }],
+    items: [{ id: "it", line_no: 1, warnings: [], description: "TiO2", hs_code: "32061110", unit: "MT", allowed_quantity: "120.000", allowed_value: "16800000.00", used_quantity: "74.500", used_value: "10430000.00" }],
+    links: [{ id: "k", source: "manual", claim_id: null, customs_declaration_id: null, unit: "MT", kind: "import", document_ref: "BE 1", document_date: "2026-06-01", line_no: 1, item_id: "it", quantity: "74.500", value: "10430000.00", created_at: "" }],
     status: "active",
     status_label: "",
     eodc_ref: null,
@@ -143,7 +150,7 @@ describe("licences", () => {
   it("measures entitlement used and obligation fulfilled", () => {
     expect(licenceProgress(l, T)).toMatchObject({ importUsedPct: "62.1", eoFulfilledPct: "45.9", eoRemaining: "11625000.00", tone: "neutral" });
     expect(licenceProgress({ ...l, eo_due_on: "2027-01-15" }, T).tone).toBe("warn");
-    expect(licenceStatus({ ...l, eo_fulfilled_value: "21500000" }, T)).toBe("eo_fulfilled");
+    expect(licenceStatus({ ...l, eo_fulfilled_value: "21500000" }, T)).toBe("obligation_fulfilled");
     expect(licenceStatus({ ...l, eo_due_on: "2026-11-01" }, T)).toBe("expired");
   });
   it("guards links", () => {

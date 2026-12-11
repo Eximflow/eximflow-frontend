@@ -269,7 +269,9 @@
     "undoTitle": "Annuler le rapprochement avec {invoice} ?",
     "undoBody": "La facture doit à nouveau ce montant et le paiement redevient disponible pour rapprochement. Un rapatriement lancé par ce rapprochement est annulé.",
     "undoConfirm": "Annuler le rapprochement",
-    "undoneToast": "Rapprochement avec {invoice} annulé"
+    "undoneToast": "Rapprochement avec {invoice} annulé",
+    "forwardTitle": "Couverture à terme",
+    "forwardAtRate": "à {rate}"
   },
   "allocate": {
     "title": "Rapprocher le paiement",
@@ -444,6 +446,23 @@
       "utilise": "Utiliser",
       "rollover": "Proroger",
       "cancel": "Annuler le contrat"
+    },
+    "bankRef": "Référence de la banque",
+    "receipt": "Encaissement",
+    "receiptPlaceholder": "Rechercher des encaissements en {currency}",
+    "receiptNone": "Aucun encaissement en {currency}",
+    "gain": "Gain",
+    "loss": "Perte",
+    "undo": "Annuler",
+    "undoTitle": "Annuler l'utilisation de {amount} ?",
+    "undoBody": "Le montant revient au solde du contrat et son gain ou sa perte est retiré. L'annulation est enregistrée avec votre motif.",
+    "undoReason": "Pourquoi annuler ?",
+    "undoConfirm": "Annuler l'utilisation",
+    "utilisedToast": "Utilisé. {result}",
+    "errors": {
+      "exceeds_forward_balance": "C'est plus que ce qui reste sur le contrat.",
+      "payment_currency_mismatch": "Cet encaissement n'est pas dans la devise vendue par ce contrat.",
+      "exceeds_payment": "C'est plus que ce que l'encaissement contient."
     }
   },
   "costs": {
@@ -651,7 +670,13 @@
     "licence_not_found": "Licence introuvable.",
     "licence_link_duplicate": "Cette ligne est déjà rattachée à la licence.",
     "licence_link_exceeds": "Cela importe plus que la licence ne l’autorise ({remaining} restant).",
-    "licence_expired": "La validité d’importation de la licence a pris fin le {date}."
+    "licence_expired": "La validité d’importation de la licence a pris fin le {date}.",
+    "forward_utilisation_not_found": "Nous n'avons pas trouvé cette utilisation.",
+    "exceeds_payment": "Cela utilise plus que ce qui reste sur l'encaissement ({amount}).",
+    "fx_contract_dates": "La date d'échéance ne peut pas précéder la date de réservation.",
+    "fx_contract_currencies": "Choisissez deux devises ISO 4217 différentes : celle vendue à terme et celle achetée.",
+    "rollover_date": "Prorogez à une date postérieure à l'échéance actuelle, {date}.",
+    "payment_currency_mismatch": "Ce paiement est en {currency} ; ce contrat vend {base}."
   },
   "common": {
     "cancel": "Annuler",
@@ -703,6 +728,83 @@
     "discountLine": "Cédé · remise {amount}",
     "transferredDiscount": "Scrip cédé · remise {amount}",
     "credited": "Crédité par les demandes"
+  },
+  "licences": {
+    "new": "Nouvelle licence",
+    "programme": "Programme",
+    "status": {
+      "active": "Active",
+      "obligation_fulfilled": "Obligation remplie",
+      "closure_applied": "Clôture demandée",
+      "closed": "Clôturée",
+      "expired": "Période d’obligation échue"
+    },
+    "obligationProgress": "{done} sur {required}",
+    "nextDue": {
+      "import_validity": "Prochaine échéance : fin de validité d’importation le {date}",
+      "obligation_due": "Prochaine échéance : obligation due le {date}",
+      "closing_due": "Prochaine échéance : clôture due le {date}"
+    },
+    "nextDueHeader": "Prochaine échéance",
+    "nothingDue": "Aucune échéance",
+    "overEntitlement": "Au-delà du droit",
+    "dutySaved": "Droits économisés",
+    "closingDue": "Échéance de clôture",
+    "source": {
+      "manual": "Ajouté à la main",
+      "claim": "D’une demande",
+      "declaration": "D’une déclaration"
+    },
+    "claimReadOnly": "Ce lien suit sa demande. Modifiez-le sur la demande.",
+    "removeLink": {
+      "action": "Retirer le lien",
+      "title": "Retirer ce lien ?",
+      "body": "La ligne {line} de {ref} ne compte plus pour {number}.",
+      "confirm": "Retirer le lien",
+      "removed": "Lien retiré"
+    },
+    "create": {
+      "description": "Enregistrez une autorisation d’exonération de droits que vous détenez. Les programmes viennent des pays que vous avez activés.",
+      "noProgrammes": "Aucun de vos pays n’a encore de régime d’exonération de droits.",
+      "closesWith": "Se clôt par : {closing}",
+      "number": "Numéro de {label}",
+      "items": "Articles couverts par la licence",
+      "itemDescription": "Description",
+      "itemHs": "Code SH",
+      "itemUnit": "Unité",
+      "addItem": "Ajouter un article",
+      "removeItem": "Retirer l’article",
+      "confirm": "Créer la licence",
+      "created": "Licence enregistrée",
+      "eoRequired": "Obligation d’exportation (valeur)"
+    },
+    "fromDeclaration": {
+      "title": "Lier depuis une déclaration en douane",
+      "description": "Les lignes d’une déclaration déposée sont liées à {number}, chacune avec sa propre valeur.",
+      "declaration": "Déclaration",
+      "none": "Aucune déclaration déposée à lier.",
+      "lines": "Lignes",
+      "allLines": "Toutes les lignes",
+      "someLines": "{count, plural, one {# ligne choisie} other {# lignes choisies}}",
+      "confirm": "Lier les lignes",
+      "linked": "Lignes de la déclaration liées"
+    },
+    "closure": {
+      "apply": "Enregistrer la demande de clôture",
+      "close": "Enregistrer la clôture",
+      "applyTitle": "Enregistrer la demande de clôture",
+      "closeTitle": "Enregistrer la clôture",
+      "description": "Déposez-la vous-même auprès de l’autorité, puis enregistrez ici la référence et la date. EximFlow n’envoie rien.",
+      "reference": "Référence",
+      "on": "Date",
+      "confirmApply": "Enregistrer la demande",
+      "confirmClose": "Enregistrer la clôture",
+      "appliedToast": "Demande de clôture enregistrée",
+      "closedToast": "Clôture enregistrée",
+      "closing": "Clôture : {closing}",
+      "recorded": "Référence {ref}",
+      "closedOn": "Clôturée le {date}"
+    }
   },
   "supplierBills": {
     "segmentLabel": "Type de facture",
@@ -874,5 +976,13 @@
     "endOfMonth": "reporté à la fin de ce mois",
     "dayOfMonth": "reporté au jour {day} de ce mois",
     "anyOf": "l'un de {sets}"
+  },
+  "costBills": {
+    "unallocated": "Non affecté",
+    "chargedTo": "Ligne {n} : imputée aux expéditions",
+    "linesLocked": "Les frais d'une facture enregistrée ne peuvent pas être modifiés. Vous pouvez modifier les expéditions auxquelles chacun est imputé.",
+    "exceedsLine": "Ces imputations dépassent le montant de la ligne.",
+    "headerLocked": "Seuls les détails d'une facture en brouillon peuvent être modifiés. Vous pouvez toujours modifier les expéditions auxquelles chaque frais est imputé.",
+    "reload": "Recharger"
   }
 }

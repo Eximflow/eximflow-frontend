@@ -1,7 +1,6 @@
 /**
  * Types for Group I (documents and templates). Everything the backend publishes comes from the generated contract
- * (`lib/api/schema.d.ts`); the few shapes for endpoints that aren't in openapi.json yet (document sets, courier
- * dispatches) are written here and marked `MOCK`.
+ * (`lib/api/schema.d.ts`); inputs that leave server-defaulted fields optional are written here.
  */
 import type { Schema } from "@/lib/api/core/typed";
 
@@ -177,106 +176,34 @@ export interface TemplateVariantCreate {
 
 export type TemplateVariantUpdate = Partial<Omit<TemplateVariantCreate, "party_id">>;
 
-/* ---------------- MOCK: document sets (DOC-10) ---------------- */
+/* ---------------- document sets (DOC-10) ---------------- */
 
-export type DocumentSetPurpose = "bank_presentation" | "buyer" | "customs_broker" | "insurer" | "other";
-export type DocumentSetStatus = "draft" | "merged" | "awaiting_approval" | "sent";
+export type DocumentSetPurpose = Schema<"DocumentSetPurpose">;
+export type DocumentSetStatus = Schema<"DocumentSetStatus">;
+export type DocumentSetChannel = Schema<"DocumentSetChannel">;
+/** `changed_fields` and `out_of_date` are server-defaulted; the mock and fixtures may leave them out (no change). */
+export type DocumentSetItem = WithDefaults<Schema<"DocumentSetItemRead">, "changed_fields" | "out_of_date">;
+export type DocumentSet = Omit<Schema<"DocumentSetRead">, "items"> & { items: DocumentSetItem[] };
+/** What `send_document_set` answers (202): the outbound message, with the approval and outbox item it created. */
+export type DocumentSetSendResult = Schema<"OutboundMessageRead">;
 
-export interface DocumentSetItem {
-  document_id: string;
-  document_type_code: string;
-  doc_number: string | null;
-  /** Position in the merged PDF, 1-based. */
-  position: number;
-  originals: number;
-  copies: number;
-  page_count: number | null;
-  /** Locked (finalised) when the set was last saved. */
-  final: boolean;
-}
-
-/** MOCK: `/document-sets` is not in openapi.json (API_PLAN: P1, "new"). */
-export interface DocumentSet {
-  id: string;
-  name: string;
-  shipment_id: string;
-  shipment_ref: string;
-  purpose: DocumentSetPurpose;
-  lc_id: string | null;
-  recipient_party_id: string | null;
-  recipient_name: string | null;
-  items: DocumentSetItem[];
-  status: DocumentSetStatus;
-  merged_document_id: string | null;
-  merged_at: string | null;
-  approval_id: string | null;
-  note: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-}
-
-export interface DocumentSetItemInput {
-  document_id: string;
-  originals?: number;
-  copies?: number;
-}
-
-export interface DocumentSetCreate {
-  name: string;
-  shipment_id: string;
-  purpose: DocumentSetPurpose;
+export type DocumentSetItemInput = WithDefaults<Schema<"DocumentSetItemIn">, "originals" | "copies">;
+export type DocumentSetCreate = Omit<Schema<"DocumentSetCreate">, "items" | "lc_id" | "recipient_party_id" | "note"> & {
   lc_id?: string | null;
   recipient_party_id?: string | null;
+  note?: string | null;
   items: DocumentSetItemInput[];
-  note?: string | null;
-}
-
+};
 export type DocumentSetUpdate = Partial<Omit<DocumentSetCreate, "shipment_id">>;
+export type DocumentSetSend = WithDefaults<Schema<"DocumentSetSend">, "channel" | "confirm_first_contact" | "note">;
 
-export interface DocumentSetSend {
-  recipient_party_id: string;
-  recipient_contact_ids: string[];
-  channel?: "email" | "portal";
-  note?: string | null;
-}
+/* ---------------- courier dispatches (DOC-11) ---------------- */
 
-/* ---------------- MOCK: courier dispatches (DOC-11) ---------------- */
-
-export type Courier = "dhl" | "fedex" | "ups" | "aramex" | "tnt" | "bluedart" | "other";
-export type DispatchStatus = "prepared" | "sent" | "delivered" | "returned";
-
-export interface DispatchContent {
-  document_id: string | null;
-  label: string;
-  originals: number;
-  copies: number;
-}
-
-/** MOCK: `/courier-dispatches` is not in openapi.json (API_PLAN: P1, "new"). */
-export interface CourierDispatch {
-  id: string;
-  shipment_id: string;
-  shipment_ref: string;
-  document_set_id: string | null;
-  courier: Courier;
-  courier_name: string | null;
-  awb: string;
-  recipient_party_id: string | null;
-  recipient_name: string;
-  recipient_country: string;
-  contents: DispatchContent[];
-  status: DispatchStatus;
-  sent_at: string | null;
-  delivered_at: string | null;
-  tracking_url: string | null;
-  note: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-}
+export type Courier = Schema<"Courier">;
+export type DispatchStatus = Schema<"DispatchStatus">;
+/** One line of what was inside; the same shape on the way in and out (the server defaults originals to 1, copies to 0). */
+export type DispatchContent = Schema<"DispatchContentRead">;
+export type CourierDispatch = Schema<"CourierDispatchRead">;
 
 export interface CourierDispatchCreate {
   shipment_id: string;
@@ -285,7 +212,8 @@ export interface CourierDispatchCreate {
   courier_name?: string | null;
   awb: string;
   recipient_party_id?: string | null;
-  recipient_name: string;
+  /** The backend fills it from the party when one is given. */
+  recipient_name?: string | null;
   recipient_country: string;
   contents: DispatchContent[];
   note?: string | null;

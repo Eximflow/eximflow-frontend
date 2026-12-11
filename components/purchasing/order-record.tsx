@@ -16,6 +16,7 @@ import { useArchivePurchaseOrder, usePurchaseOrder, useRestorePurchaseOrder, use
 import { receiptProgress } from "@/lib/api/stock";
 import { useGoodsReceipts, useReverseGoodsReceipt } from "@/lib/api/stock/hooks";
 import { ReceiptDialog } from "@/components/stock/receipt-dialog";
+import { ApplyImportLcDialog } from "@/components/lc/apply-import-lc-dialog";
 import { Section, useApiErrorText, useLooseT, usePermSet, useToday } from "@/components/products/shared";
 import { Amount, CargoReady, PoStatus } from "./common";
 import { PoBillsTab } from "./po-bills-tab";
@@ -28,6 +29,7 @@ const INCOTERMS = ["EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP"
 export function PurchaseOrderScreen({ id }: { id: string }) {
   const t = useT("purchasing");
   const lt = useLooseT("purchasing");
+  const lcT = useT("lc");
   const toast = useToast();
   const today = useToday();
   const router = useRouter();
@@ -41,6 +43,7 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
   const restore = useRestorePurchaseOrder(id);
   const payments = useSupplierPayments(id, { enabled: !!d && d.costs_visible });
   const receipts = useGoodsReceipts({ purchase_order_id: id }, { enabled: !!d });
+  const [applyLc, setApplyLc] = useState(false);
   const [dialog, setDialog] = useState<null | "ack" | "advance" | "issue" | "cancel" | "receive" | "history" | { move: PurchaseOrderStatus }>(null);
   useBreadcrumb(d ? `${d.ref} · ${d.supplier_name ?? ""}` : null);
 
@@ -91,6 +94,8 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
 
   const secondary: RecordAction[] = [
     { label: t("record.receive"), onClick: () => setDialog("receive"), hidden: !write_ || !["issued", "acknowledged", "in_production", "ready", "dispatched"].includes(d.status) },
+    // Import orders only: opens an LC application (finance:write; the LC then goes to Approvals before the bank).
+    { label: lcT("apply.action"), onClick: () => setApplyLc(true), hidden: d.trade_direction !== "import" || !perms.has("finance:write") || !!d.archived_at || d.status === "cancelled" || d.status === "draft" },
     { label: t("record.preview"), icon: <IconPrint size={14} />, href: `/purchasing/orders/${id}/preview` },
     { label: lt("actions.cancelled"), tone: "danger", onClick: () => setDialog("cancel"), hidden: !g.canCancel },
   ];
@@ -265,6 +270,7 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
         ]}
       />
       {write.dialog}
+      <ApplyImportLcDialog open={applyLc} onClose={() => setApplyLc(false)} purchaseOrder={{ id, ref: d.ref }} />
       {dialog === "ack" && <AcknowledgeDialog po={d} onClose={() => setDialog(null)} />}
       {dialog === "issue" && <IssueDialog po={d} busy={transition.isPending} onClose={() => setDialog(null)} onConfirm={() => void doMove("issued").catch(() => undefined)} />}
       {dialog === "advance" && <AdvanceDialog po={d} payments={paymentList} onClose={() => setDialog(null)} />}

@@ -719,5 +719,9 @@
     "available": "Available",
     "on_hold": "On hold",
     "reversed": "Reversed"
+  },
+  "draftAi": {
+    "button": "Draft with AI",
+    "suggested": "Suggested by AI: {fields}. Review before you save."
   }
 }

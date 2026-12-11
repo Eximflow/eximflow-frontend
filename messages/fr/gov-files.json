@@ -1,0 +1,51 @@
+{
+  "menu": {
+    "label": "Fichiers administratifs",
+    "download": "Télécharger {name}",
+    "upload": "Importer {name}",
+    "unverified": "Format pas encore vérifié par un expert",
+    "help": "EximFlow prépare le fichier et lit la réponse du portail. Vous déposez vous-même le fichier sur le portail."
+  },
+  "bulk": {
+    "download": "Télécharger {name}",
+    "limit": "Un fichier contient au plus {max, number} documents. Sélectionnez-en moins."
+  },
+  "download": {
+    "ready": "{name} est prêt : {count, plural, one {# document} other {# documents}}."
+  },
+  "incomplete": {
+    "title": "Il manque des données sur certains documents",
+    "description": "Aucun fichier n'a été préparé. Corrigez ces documents, puis préparez de nouveau le fichier.",
+    "missing": "Manquant",
+    "draft": "Brouillon (pas encore de numéro)",
+    "fix": "Corriger {ref}",
+    "close": "Fermer"
+  },
+  "import": {
+    "title": "Importer la réponse du portail",
+    "description": "Choisissez le fichier que le portail vous a remis après le dépôt. EximFlow le lit et enregistre les références. Rien n'est envoyé au portail.",
+    "kind": "Lecture : {name}",
+    "drop": "Déposez le fichier de réponse ici ou choisissez-le",
+    "hint": "Un fichier {format}, 5 Mo maximum",
+    "read": "Lire la réponse",
+    "another": "Importer un autre fichier",
+    "done": "Terminé",
+    "cancel": "Annuler",
+    "chosen": "Fichier choisi : {name}",
+    "results": "Résultats",
+    "summaryApplied": "{count, plural, one {# facture mise à jour avec sa référence.} other {# factures mises à jour avec leurs références.}}",
+    "summaryNone": "Aucune facture n'a été mise à jour.",
+    "line": "Ligne",
+    "document": "Document",
+    "outcome": "Résultat",
+    "note": "Note",
+    "tooLarge": "Ce fichier dépasse 5 Mo."
+  },
+  "outcome": {
+    "applied": "Enregistré",
+    "already_recorded": "Déjà enregistré",
+    "conflict": "Conflit",
+    "not_found": "Introuvable",
+    "invalid": "Invalide"
+  }
+}

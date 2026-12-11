@@ -216,7 +216,7 @@ export interface ShipmentsApi {
   createShareLink(body: ShareLinkCreate, opts?: WriteOpts): Promise<ShareLink>;
   /** MOCK: DELETE /share-links/{id}. */
   revokeShareLink(linkId: string): Promise<void>;
-  /** MOCK: GET /shipments/{id}/costs (SHP-03i: costed vs actual). */
+  /** get_shipment_costs (SHP-03i: costed vs actual). */
   costs(id: string, opts?: ReadOpts): Promise<ShipmentCosts>;
 
   /* ---- related reads: records other modules own, filtered by shipment ---- */

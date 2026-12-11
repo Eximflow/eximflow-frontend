@@ -8,7 +8,7 @@ import { requireAi, requirePermission, validationError } from "@/lib/api/ai-admi
 import { newUuid } from "@/lib/api/ai-admin/ids";
 import { isFilledValue } from "./paths";
 
-type Kind = "quotation" | "party" | "contact" | "message";
+type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order";
 
 type Field = OpResult<"create_ai_draft">["fields"][number];
 type Missing = OpResult<"create_ai_draft">["missing"][number];
@@ -68,6 +68,48 @@ const KINDS: OpResult<"list_ai_draft_kinds"> = [
       { path: "body", label: "Message" },
     ],
   },
+  // --- 259 sales_order, purchase_order
+  {
+    kind: "sales_order",
+    label: "Sales order",
+    fields: [
+      { path: "customer_id", label: "Customer" },
+      { path: "customer_po_number", label: "Buyer PO number" },
+      { path: "customer_po_date", label: "Buyer PO date" },
+      { path: "latest_ship_date", label: "Latest ship date" },
+      { path: "currency", label: "Currency" },
+      { path: "incoterm", label: "Incoterm" },
+      { path: "incoterm_place", label: "Named place" },
+      { path: "payment_terms", label: "Payment terms" },
+      { path: "lines.*.product_id", label: "Product" },
+      { path: "lines.*.description", label: "Description" },
+      { path: "lines.*.quantity", label: "Quantity" },
+      { path: "lines.*.unit", label: "Unit" },
+      { path: "lines.*.packing", label: "Packing" },
+      { path: "lines.*.unit_price", label: "Unit price" },
+    ],
+  },
+  {
+    kind: "purchase_order",
+    label: "Purchase order",
+    fields: [
+      { path: "supplier_id", label: "Supplier" },
+      { path: "sales_order_id", label: "Sales order" },
+      { path: "order_date", label: "Order date" },
+      { path: "cargo_ready_date", label: "Cargo ready" },
+      { path: "currency", label: "Currency" },
+      { path: "incoterm", label: "Incoterm" },
+      { path: "incoterm_place", label: "Named place" },
+      { path: "payment_terms", label: "Payment terms" },
+      { path: "lines.*.product_id", label: "Product" },
+      { path: "lines.*.description", label: "Description" },
+      { path: "lines.*.quantity", label: "Quantity" },
+      { path: "lines.*.unit", label: "Unit" },
+      { path: "lines.*.packing", label: "Packing" },
+      { path: "lines.*.unit_price", label: "Unit price" },
+    ],
+  },
+  // --- end 259
 ];
 
 type Src = { label: string; make: (quote: string) => Omit<Evidence, "verified"> };
@@ -113,6 +155,32 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
     ],
     missing: [],
   },
+  // --- 259 sales_order, purchase_order (synthetic; a price is never read from the source text)
+  sales_order: {
+    fields: [
+      f("customer_po_number", "Buyer PO number", "PO-4471-26", 0.97, "Purchase Order No. PO-4471-26"),
+      f("customer_po_date", "Buyer PO date", new Date(Date.now() - 5 * 86_400_000).toISOString().slice(0, 10), 0.93, "dated 5 days ago"),
+    ],
+    missing: [],
+  },
+  purchase_order: {
+    fields: [
+      f("cargo_ready_date", "Cargo ready", new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10), 0.9, "ready in 30 days"),
+      f("incoterm", "Incoterm", "FOB", 0.94, "FOB Kandla"),
+      f("incoterm_place", "Named place", "Kandla", 0.94, "FOB Kandla"),
+      f("payment_terms", "Payment terms", "30 days from invoice", 0.85, "30 days"),
+      f("lines.0.description", "Description", "Sorbitol 70%, 250 kg drums", 0.95, "Sorbitol 70% 18,000 KGM in 250 kg drums"),
+      f("lines.0.quantity", "Quantity", "18000", 0.96, "18,000 KGM", { display: "18,000 KGM" }),
+      f("lines.0.unit", "Unit", "KGM", 0.95, "18,000 KGM"),
+      f("lines.0.packing", "Packing", "250 kg drum", 0.92, "250 kg drums"),
+    ],
+    missing: [
+      { path: "supplier_id", label: "Supplier", reason: "supplier_required" },
+      { path: "lines.0.product_id", label: "Product", reason: "no_catalogue_match" },
+      { path: "lines.0.unit_price", label: "Unit price", reason: "no_cost_price" },
+    ],
+  },
+  // --- end 259
 };
 
 interface Offered {
@@ -144,6 +212,9 @@ function filled(obj: unknown, path: string): boolean {
 }
 
 const SUBJECTS = new Set(["requirement", "document", "party", "quotation"]);
+// --- 259 per-kind subjects (the backend's _KIND_SUBJECTS): a sales_order draft starts from a quotation, a purchase_order draft from a sales order
+const KIND_SUBJECTS: Partial<Record<Kind, Set<string>>> = { sales_order: new Set(["quotation", "party", "document"]), purchase_order: new Set(["sales_order", "party", "document"]) };
+// --- end 259
 
 
 let registered = false;
@@ -163,7 +234,7 @@ function defineHandlers(): void {
     requirePermission("trade:write");
     requireAi("form_drafts");
     const b = body!;
-    if (b.subject && b.kind !== "message" && !SUBJECTS.has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
+    if (b.subject && b.kind !== "message" && !(KIND_SUBJECTS[b.kind as Kind] ?? SUBJECTS).has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
     const s = b.source;
     const given = s ? [s.message_id, s.document_id, s.text].filter((x) => x !== undefined && x !== null).length : 0;
     if (s && given !== 1) throw validationError({ source: "Give exactly one of message_id, document_id or text." });
@@ -178,7 +249,7 @@ function defineHandlers(): void {
         : s
           ? { label: "Pasted text", make: (quote) => ({ kind: "text", quote, source_label: "Pasted text" }) }
           : { label: "Enquiry", make: (quote) => ({ kind: "record", record_type: "requirement", record_id: b.subject!.id, quote, source_label: "Enquiry" }) };
-    // The mock drafts the four kinds it lists; sales_order and purchase_order are in the contract but not listed here.
+    // The mock drafts the kinds it lists.
     if (!(b.kind in FIXTURES)) throw mockError(422, "This kind of record can't be drafted yet.", { code: "draft_kind_unsupported" }, "Unprocessable");
     const fx = FIXTURES[b.kind as Kind];
     // A message is email only (no subject on WhatsApp). When the source asks for a price the backend drops the whole

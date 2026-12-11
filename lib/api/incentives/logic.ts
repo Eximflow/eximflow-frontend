@@ -14,7 +14,6 @@ import type {
   IncentiveUpdate,
   Licence,
   LicenceLinkCreate,
-  LicenceScheme,
   LicenceStatus,
   Scrip,
   ScripStatus,
@@ -274,18 +273,12 @@ export function realisedPct(amount: string, price: string): string {
 
 // ---------------------------------------------------------------- LIC-01…03 licences (P1)
 
-export const LICENCE_SCHEME_LABELS: Record<LicenceScheme, string> = {
-  advance_authorisation: "Advance Authorisation",
-  epcg: "EPCG",
-  other: "Other licence",
-};
-
 export const LICENCE_STATUS_LABELS: Record<LicenceStatus, string> = {
   active: "Active",
-  eo_fulfilled: "Export obligation met",
-  eodc_applied: "EODC applied",
-  closed: "Closed (EODC issued)",
-  expired: "Export obligation period over",
+  obligation_fulfilled: "Obligation met",
+  closure_applied: "Closure applied",
+  closed: "Closed",
+  expired: "Obligation period over",
 };
 
 export interface LicenceProgress {
@@ -296,24 +289,45 @@ export interface LicenceProgress {
   tone: "neutral" | "warn" | "block" | "ok";
 }
 
+/** The part as a percentage of the whole; 0 when the whole is missing (amounts hidden) or not above zero. */
+function pctOf(part: string | null | undefined, whole: string | null | undefined): string {
+  return whole != null && D.isPositive(whole) ? D.share(part ?? "0", whole, 1) : "0";
+}
+
+/** Amounts arrive as decimal strings, or null when the role may not see them: compare with D, never as numbers. */
 export function licenceProgress(l: Licence, today: string): LicenceProgress {
   const allowed = D.sum(l.items.map((i) => i.allowed_value));
   const used = D.sum(l.items.map((i) => i.used_value));
-  const remaining = D.max(D.sub(l.eo_required_value, l.eo_fulfilled_value), "0");
+  const required = l.eo_required_value ?? "0";
+  const fulfilled = l.eo_fulfilled_value ?? "0";
+  const remaining = D.max(D.sub(required, fulfilled), "0");
   const daysToEo = daysBetween(today, l.eo_due_on);
-  const met = D.gte(l.eo_fulfilled_value, l.eo_required_value);
+  const met = l.eo_required_value != null && D.gte(fulfilled, required);
   const tone = met ? "ok" : daysToEo < 0 ? "block" : daysToEo <= 90 ? "warn" : "neutral";
-  return { importUsedPct: D.share(used, allowed, 1), eoFulfilledPct: D.share(l.eo_fulfilled_value, l.eo_required_value, 1), eoRemaining: D.roundMoney(remaining, l.currency), daysToEo, tone };
+  return { importUsedPct: pctOf(used, allowed), eoFulfilledPct: pctOf(fulfilled, l.eo_required_value), eoRemaining: D.roundMoney(remaining, l.currency), daysToEo, tone };
 }
 
+/** The status the backend would give an open licence (the mock derives it; the real API returns it). */
 export function licenceStatus(l: Pick<Licence, "status" | "eo_required_value" | "eo_fulfilled_value" | "eo_due_on">, today: string): LicenceStatus {
-  if (l.status === "closed" || l.status === "eodc_applied") return l.status;
-  if (D.gte(l.eo_fulfilled_value, l.eo_required_value)) return "eo_fulfilled";
+  if (l.status === "closed" || l.status === "closure_applied") return l.status;
+  if (l.eo_required_value != null && D.gte(l.eo_fulfilled_value ?? "0", l.eo_required_value)) return "obligation_fulfilled";
   if (compareDates(l.eo_due_on, today) < 0) return "expired";
   return "active";
 }
 
-/** LIC-03: no duplicate line, imports within validity and entitlement. */
+/** Links can be added or removed on any licence that is not closed (backend `_writable`): expired and closure-applied ones still take them. */
+export const licenceIsOpen = (l: Pick<Licence, "status">): boolean => l.status !== "closed";
+
+/** The obligation is discharged: met, or the licence is already being closed or closed. An expired period is not discharge. */
+export const licenceObligationDone = (l: Pick<Licence, "status">): boolean => l.status === "obligation_fulfilled" || l.status === "closure_applied" || l.status === "closed";
+
+/** An item or licence flagged by the backend as imported past its entitlement. */
+export const isOverEntitlement = (x: { warnings: readonly string[] }): boolean => x.warnings.includes("over_entitlement");
+
+/**
+ * LIC-03: no duplicate line, imports within validity. Going past an entitlement is not refused here (the backend accepts it,
+ * from customs data, and flags `over_entitlement`): the problem comes back with key `licence_link_exceeds` so the form can warn.
+ */
 export function licenceLinkProblem(l: Licence, body: LicenceLinkCreate): RuleProblem | null {
   if (l.links.some((x) => x.kind === body.kind && x.document_ref === body.document_ref && x.line_no === body.line_no)) return problem("licence_link_duplicate", undefined, "line_no", 409);
   if (!D.isPositiveAmount(body.value)) return problem("amount_not_positive", undefined, "value");
@@ -322,13 +336,18 @@ export function licenceLinkProblem(l: Licence, body: LicenceLinkCreate): RulePro
     if (compareDates(body.document_date, l.import_valid_until) > 0) return problem("licence_expired", { date: l.import_valid_until }, "document_date", 409);
     const item = l.items.find((i) => i.id === body.item_id);
     if (!item) return { key: "licence_not_found", field: "item_id", status: 422 };
-    const left = D.sub(item.allowed_value, item.used_value);
-    if (D.gt(body.value, left)) return problem("licence_link_exceeds", { remaining: fmtMoney(left, l.currency) }, "value", 409);
+    if (item.allowed_value != null) {
+      const left = D.sub(item.allowed_value, item.used_value ?? "0");
+      if (D.gt(body.value, left)) return problem("licence_link_exceeds", { remaining: fmtMoney(D.max(left, "0"), l.currency) }, "value", 409);
+    }
     if (item.allowed_quantity && body.quantity && D.gt(D.add(item.used_quantity, body.quantity), item.allowed_quantity))
-      return problem("licence_link_exceeds", { remaining: `${D.sub(item.allowed_quantity, item.used_quantity)} ${item.unit}` }, "quantity", 409);
+      return problem("licence_link_exceeds", { remaining: `${D.max(D.sub(item.allowed_quantity, item.used_quantity), "0")} ${item.unit}` }, "quantity", 409);
   }
   return null;
 }
+
+/** True for the problem that only warns (accepted by the backend, flagged `over_entitlement`). */
+export const isOverEntitlementProblem = (p: RuleProblem | null | undefined): boolean => p?.key === "licence_link_exceeds";
 
 // ---------------------------------------------------------------- CMP-01 compliance calendar (P1)
 

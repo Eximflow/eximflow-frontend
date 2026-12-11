@@ -256,5 +256,133 @@
     "running": "Ya se está preparando una exportación. Espera a que termine.",
     "listsNote": "¿Solo necesitas una lista?",
     "listsLink": "Usa Exportar en esa lista."
+  },
+  "accounting": {
+    "intro": "Las facturas, notas de crédito, notas de débito, clientes y recibos se envían a {provider} cuando son definitivos. Todo lo enviado aparece abajo.",
+    "readOnly": "Puede ver cómo está configurado. Conectar, asignar y reenviar requiere permiso para gestionar integraciones.",
+    "connect": "Conectar {provider}",
+    "disconnect": "Desconectar",
+    "disconnectTitle": "¿Desconectar {provider}?",
+    "disconnectBody": "La sincronización se detiene y se olvida el inicio de sesión. El registro de sincronización se conserva y lo que ya está en su contabilidad no cambia.",
+    "disconnected": "{provider} desconectado",
+    "state": {
+      "not_connected": "No conectado",
+      "connected": "Conectado",
+      "needs_reconnect": "Requiere reconexión"
+    },
+    "status": {
+      "title": "Conexión",
+      "lastSuccess": "Último envío {when}",
+      "neverSent": "Aún no se ha enviado nada",
+      "organisation": "Organización",
+      "notConnected": "No conectado",
+      "connectedSince": "Conectado",
+      "queued": "En cola",
+      "waiting": "Esperando una asignación",
+      "failed": "Con error",
+      "doneToday": "Enviados hoy"
+    },
+    "reconnect": {
+      "title": "Reconecte {provider} para seguir sincronizando",
+      "body": "{provider} necesita que vuelva a iniciar sesión. Las entradas esperan y se envían después de reconectar.",
+      "action": "Reconectar {provider}"
+    },
+    "blocked": {
+      "title": "Desconecte primero {current}",
+      "open": "Abrir {current}"
+    },
+    "return": {
+      "connected": "{provider} conectado",
+      "errorTitle": "No se conectó {provider}",
+      "errors": {
+        "oauth_state_invalid": "El enlace de inicio de sesión caducó o ya se usó. Vuelva a conectar.",
+        "oauth_denied": "No se permitió el acceso en la página de inicio de sesión. Vuelva a conectar y permita el acceso.",
+        "oauth_exchange_failed": "La página de inicio de sesión del proveedor no aceptó la conexión. Vuelva a conectar.",
+        "oauth_failed": "No se pudo completar la conexión. Intente conectar de nuevo.",
+        "accounting_already_connected": "Desconecte primero la otra contabilidad y luego conecte esta.",
+        "unknown_provider": "Este no es un servicio de contabilidad al que EximFlow se conecte.",
+        "other": "Algo salió mal al conectar. Inténtelo de nuevo."
+      }
+    },
+    "map": {
+      "title": "Asignación",
+      "meta": "Elija cómo se llama en {provider} cada cuenta, impuesto y artículo de EximFlow.",
+      "groups": {
+        "accounts": "Cuentas",
+        "taxes": "Impuestos",
+        "items": "Artículos",
+        "bank_accounts": "Cuentas bancarias"
+      },
+      "accountKeys": {
+        "export_sales": "Ventas de exportación",
+        "domestic_sales": "Ventas nacionales",
+        "credit_notes": "Notas de crédito",
+        "debit_notes": "Notas de débito",
+        "bank_charges": "Gastos bancarios"
+      },
+      "itemKeys": {
+        "sales": "Bienes vendidos en facturas"
+      },
+      "taxDefault": "Facturas sin tratamiento fiscal",
+      "bankDefault": "Cualquier otra cuenta bancaria",
+      "choose": "Elegir en {provider}",
+      "noOptions": "No hay nada que elegir en {provider}",
+      "missingTitle": "Falta asignar",
+      "waitingNote": "{count, plural, one {# entrada espera una asignación y se empezará a enviar al guardar.} other {# entradas esperan una asignación y se empezarán a enviar al guardar.}}",
+      "save": "Guardar asignación",
+      "saveWaiting": "Guardar y enviar {count, plural, one {# entrada en espera} other {# entradas en espera}}",
+      "saved": "Asignación guardada",
+      "conflict": "Alguien cambió esta asignación después de que usted la cargara. Recargue para ver su versión.",
+      "reload": "Recargar",
+      "optionsFailed": "No se pudo cargar la lista de cuentas de {provider}.",
+      "optionsRetry": "Reintentar"
+    },
+    "log": {
+      "title": "Registro de sincronización",
+      "meta": "Todo lo enviado o pendiente de enviar, lo más reciente primero.",
+      "filter": "Filtrar por estado",
+      "filters": {
+        "all": "Todos",
+        "waiting": "En espera",
+        "failed": "Con error",
+        "pending": "En cola",
+        "done": "Enviados"
+      },
+      "empty": "Aún no se ha enviado nada.",
+      "emptyFiltered": "No hay entradas con este estado.",
+      "more": "Cargar más",
+      "retry": "Reintentar",
+      "retried": "Reenviando {ref}",
+      "notRetryable": "Esta entrada no se puede reenviar. Quizá ya se envió o se canceló.",
+      "attempts": "{count} intentos",
+      "recordTypes": {
+        "contact": "Cliente",
+        "invoice": "Factura",
+        "credit_note": "Nota de crédito",
+        "debit_note": "Nota de débito",
+        "payment": "Recibo"
+      },
+      "actions": {
+        "create": "Crear",
+        "update": "Actualizar",
+        "void": "Anular"
+      },
+      "statuses": {
+        "pending": "En cola",
+        "waiting": "En espera",
+        "sending": "Enviando",
+        "done": "Enviado",
+        "failed": "Con error",
+        "cancelled": "Cancelado"
+      }
+    },
+    "card": {
+      "about": "Publique facturas, notas de crédito y recibos en {provider}.",
+      "setUp": "Configurar {provider}",
+      "open": "Abrir",
+      "doneToday": "{count, plural, one {# sincronizado hoy} other {# sincronizados hoy}}",
+      "waiting": "{count, plural, one {# espera una asignación} other {# esperan una asignación}}",
+      "failed": "{count} con error"
+    }
   }
 }
