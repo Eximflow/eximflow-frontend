@@ -863,7 +863,8 @@
     "perDay": "{money}/jour",
     "soFar": "{money} à ce jour",
     "rateUnknown": "Tarif inconnu",
-    "total": "Coût à ce jour, tous conteneurs : {money}",
+    "totalLabel": "Coût à ce jour, tous conteneurs :",
+    "freeDays": "{count, plural, one {# jour de franchise} other {# jours de franchise}}",
     "tone": {
       "neutral": "en cours",
       "warn": "bientôt terminé",

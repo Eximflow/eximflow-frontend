@@ -863,7 +863,8 @@
     "perDay": "{money}/day",
     "soFar": "{money} so far",
     "rateUnknown": "Rate unknown",
-    "total": "Cost so far, all containers: {money}",
+    "totalLabel": "Cost so far, all containers:",
+    "freeDays": "{count, plural, one {# free day} other {# free days}}",
     "tone": {
       "neutral": "running",
       "warn": "ending soon",

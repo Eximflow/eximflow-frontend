@@ -412,7 +412,7 @@ export function TrackingTab() {
                   </li>
                 ))}
             </ul>
-            {tr && <FreeTimeClocks clocks={tr.free_time} total={tr.free_time_cost_total} />}
+            {tr && <FreeTimeClocks clocks={tr.free_time} total={tr.free_time_cost_total} hideAmounts={!ctx.canFinance} />}
           </Section>
           <Subscriptions />
         </div>

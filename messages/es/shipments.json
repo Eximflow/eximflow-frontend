@@ -863,7 +863,8 @@
     "perDay": "{money}/día",
     "soFar": "{money} hasta ahora",
     "rateUnknown": "Tarifa desconocida",
-    "total": "Coste hasta ahora, todos los contenedores: {money}",
+    "totalLabel": "Coste hasta ahora, todos los contenedores:",
+    "freeDays": "{count, plural, one {# día libre} other {# días libres}}",
     "tone": {
       "neutral": "en curso",
       "warn": "termina pronto",

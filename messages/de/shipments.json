@@ -863,7 +863,8 @@
     "perDay": "{money}/Tag",
     "soFar": "{money} bisher",
     "rateUnknown": "Satz unbekannt",
-    "total": "Bisherige Kosten, alle Container: {money}",
+    "totalLabel": "Bisherige Kosten, alle Container:",
+    "freeDays": "{count, plural, one {# freier Tag} other {# freie Tage}}",
     "tone": {
       "neutral": "läuft",
       "warn": "endet bald",
