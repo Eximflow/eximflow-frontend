@@ -12,7 +12,8 @@
     "requests": "기간 연장 및 대손 처리",
     "incentivesLabel": "인센티브와 허가",
     "claims": "청구",
-    "calendar": "컴플라이언스 일정"
+    "calendar": "컴플라이언스 일정",
+    "countdown": "카운트다운"
   },
   "realisation": {
     "title": "수취 확인",
@@ -480,5 +481,77 @@
     "fira_number": "IRM / FIRA 번호",
     "buyer_name": "바이어",
     "buyer_country": "바이어 국가"
+  },
+  "countdown": {
+    "title": "수출대금 카운트다운",
+    "asOf": "{date} 기준",
+    "customer": "고객",
+    "bankCode": "은행 코드",
+    "bankAdvice": "은행 통지",
+    "outstanding": "미수 잔액",
+    "invoiced": "청구액",
+    "received": "수취액",
+    "awaitingProof": "증빙 대기",
+    "due": "수취 기한",
+    "nextStep": "다음 단계",
+    "risk": "위험",
+    "missing": "누락: {step}",
+    "none": "아직 없음",
+    "daysLeft": "{count, plural, other {#일 남음}}",
+    "daysOverdue": "{count, plural, other {#일 지남}}",
+    "band": {
+      "ok": "정상",
+      "due_soon": "곧 기한",
+      "overdue": "기한 경과",
+      "caution": "주의 명단 위험",
+      "no_due_date": "기한 미정"
+    },
+    "bandFilter": "위험 등급으로 필터링",
+    "clearFilters": "필터 지우기",
+    "next": {
+      "add_invoice": "송장 추가",
+      "collect_payment": "대금 수금",
+      "get_bank_advice": "은행 통지 받기",
+      "complete_stage": "다음 단계 완료",
+      "request_extension": "은행에 기간 연장 요청"
+    },
+    "mapAdvice": "{advice} 연결 ({term})",
+    "openDetails": "상세 열기",
+    "drawerTitle": "{term} {number}",
+    "openShippingBill": "{term} 열기",
+    "chain": "진행 단계",
+    "step": {
+      "done": "완료",
+      "partial": "일부 완료",
+      "missing": "누락",
+      "not_yet": "아직 아님"
+    },
+    "basis": {
+      "extension": "은행의 연장에 따른 기한",
+      "realisation_record": "수취 기록에 따른 기한",
+      "invoice_date": "송장 날짜에 따른 기한"
+    },
+    "realisationRecord": "수취 기록",
+    "requests": "요청",
+    "requestKind": {
+      "extension": "기간 연장",
+      "write_off": "대손 처리",
+      "reduction": "감액"
+    },
+    "draft": {
+      "extension": "기간 연장 초안",
+      "write_off": "대손 처리 초안",
+      "reduction": "감액 초안"
+    },
+    "openRequest": "요청 {ref} 열기",
+    "emptyTitle": "열려 있는 수출 신고가 없습니다",
+    "emptyBody": "모든 대금이 수취되었습니다.",
+    "noMatchTitle": "일치하는 수출 신고가 없습니다",
+    "noMatchBody": "필터를 지우면 열려 있는 모든 수출 신고를 볼 수 있습니다.",
+    "truncated": "가장 오래된 열린 수출 신고 2,000건을 표시합니다",
+    "noCautionRule": "고객의 국가 규정 팩에 아직 확인된 주의 명단 기준이 없어서, 기한이 지난 건은 기한 경과로만 표시됩니다.",
+    "ruleSource": "규칙 출처",
+    "newTab": "(새 탭에서 열림)",
+    "notVerified": "아직 전문가의 확인을 받지 않았습니다"
   }
 }

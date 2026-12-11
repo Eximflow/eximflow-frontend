@@ -12,7 +12,8 @@
     "requests": "Gia hạn và xóa nợ",
     "incentivesLabel": "Ưu đãi và giấy phép",
     "claims": "Yêu cầu",
-    "calendar": "Lịch tuân thủ"
+    "calendar": "Lịch tuân thủ",
+    "countdown": "Đếm ngược"
   },
   "realisation": {
     "title": "Thu ngoại tệ",
@@ -480,5 +481,77 @@
     "fira_number": "Số IRM / FIRA",
     "buyer_name": "Người mua",
     "buyer_country": "Quốc gia của người mua"
+  },
+  "countdown": {
+    "title": "Đếm ngược tiền hàng xuất khẩu",
+    "asOf": "Tính đến {date}",
+    "customer": "Khách hàng",
+    "bankCode": "Mã ngân hàng",
+    "bankAdvice": "thông báo của ngân hàng",
+    "outstanding": "Còn phải thu",
+    "invoiced": "Đã lập hóa đơn",
+    "received": "Đã nhận",
+    "awaitingProof": "Chờ chứng từ",
+    "due": "Thu ngoại tệ trước",
+    "nextStep": "Bước tiếp theo",
+    "risk": "Rủi ro",
+    "missing": "Thiếu: {step}",
+    "none": "Chưa có",
+    "daysLeft": "{count, plural, other {còn # ngày}}",
+    "daysOverdue": "{count, plural, other {quá # ngày}}",
+    "band": {
+      "ok": "Đúng tiến độ",
+      "due_soon": "Sắp đến hạn",
+      "overdue": "Quá hạn",
+      "caution": "Nguy cơ vào danh sách cảnh báo",
+      "no_due_date": "Chưa có ngày đến hạn"
+    },
+    "bandFilter": "Lọc theo mức rủi ro",
+    "clearFilters": "Xóa bộ lọc",
+    "next": {
+      "add_invoice": "Thêm hóa đơn",
+      "collect_payment": "Thu tiền thanh toán",
+      "get_bank_advice": "Lấy thông báo từ ngân hàng",
+      "complete_stage": "Hoàn thành bước tiếp theo",
+      "request_extension": "Đề nghị ngân hàng gia hạn thêm"
+    },
+    "mapAdvice": "Gắn {advice} ({term})",
+    "openDetails": "Mở chi tiết",
+    "drawerTitle": "{term} {number}",
+    "openShippingBill": "Mở {term}",
+    "chain": "Chuỗi bước",
+    "step": {
+      "done": "Xong",
+      "partial": "Xong một phần",
+      "missing": "Thiếu",
+      "not_yet": "Chưa đến"
+    },
+    "basis": {
+      "extension": "Hạn từ lần gia hạn của ngân hàng",
+      "realisation_record": "Hạn từ bản ghi thu ngoại tệ",
+      "invoice_date": "Hạn từ ngày hóa đơn"
+    },
+    "realisationRecord": "Bản ghi thu ngoại tệ",
+    "requests": "Đề nghị",
+    "requestKind": {
+      "extension": "Gia hạn",
+      "write_off": "Xóa nợ",
+      "reduction": "Giảm giá trị"
+    },
+    "draft": {
+      "extension": "Soạn đề nghị gia hạn",
+      "write_off": "Soạn đề nghị xóa nợ",
+      "reduction": "Soạn đề nghị giảm giá trị"
+    },
+    "openRequest": "Mở đề nghị {ref}",
+    "emptyTitle": "Không có tờ khai xuất khẩu nào đang mở",
+    "emptyBody": "Mọi khoản tiền đã được thu.",
+    "noMatchTitle": "Không có tờ khai xuất khẩu nào khớp",
+    "noMatchBody": "Xóa bộ lọc để xem mọi tờ khai xuất khẩu đang mở.",
+    "truncated": "Đang hiển thị 2.000 tờ khai xuất khẩu đang mở cũ nhất",
+    "noCautionRule": "Gói quốc gia của bạn chưa có ngưỡng danh sách cảnh báo đã xác nhận, nên các khoản quá hạn chỉ hiển thị là quá hạn.",
+    "ruleSource": "Nguồn của quy tắc",
+    "newTab": "(mở trong tab mới)",
+    "notVerified": "Chưa được chuyên gia xác nhận"
   }
 }

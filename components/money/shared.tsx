@@ -194,6 +194,7 @@ export function ProceedsTabs() {
       label={t("nav.label")}
       tabs={[
         { href: "/payments/realisation", label: t("nav.register"), prefix: false },
+        { href: "/payments/realisation/countdown", label: t("nav.countdown") }, // #353
         { href: "/payments/realisation/irm", label: pack.remittance?.short_name ?? t("nav.remittances"), hidden: !pack.remittance && !pack.loading },
         { href: "/payments/realisation/certificates", label: pack.pack?.realisation?.certificate?.name ?? t("nav.certificates") },
         { href: "/payments/realisation/requests", label: t("nav.requests") },

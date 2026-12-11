@@ -12,7 +12,8 @@
     "requests": "Prorrogações e baixas",
     "incentivesLabel": "Incentivos e licenças",
     "claims": "Pedidos de benefício",
-    "calendar": "Calendário de conformidade"
+    "calendar": "Calendário de conformidade",
+    "countdown": "Contagem regressiva"
   },
   "realisation": {
     "title": "Ingresso de divisas",
@@ -480,5 +481,77 @@
     "fira_number": "Número IRM / FIRA",
     "buyer_name": "Comprador",
     "buyer_country": "País do comprador"
+  },
+  "countdown": {
+    "title": "Contagem regressiva dos recursos de exportação",
+    "asOf": "Em {date}",
+    "customer": "Cliente",
+    "bankCode": "Código do banco",
+    "bankAdvice": "aviso do banco",
+    "outstanding": "Em aberto",
+    "invoiced": "Faturado",
+    "received": "Recebido",
+    "awaitingProof": "Aguardando comprovante",
+    "due": "Ingressar até",
+    "nextStep": "Próximo passo",
+    "risk": "Risco",
+    "missing": "Falta: {step}",
+    "none": "Nenhum ainda",
+    "daysLeft": "{count, plural, one {# dia restante} other {# dias restantes}}",
+    "daysOverdue": "{count, plural, one {# dia de atraso} other {# dias de atraso}}",
+    "band": {
+      "ok": "No prazo",
+      "due_soon": "Vence em breve",
+      "overdue": "Em atraso",
+      "caution": "Risco de lista de restrição",
+      "no_due_date": "Ainda sem data de vencimento"
+    },
+    "bandFilter": "Filtrar por faixa de risco",
+    "clearFilters": "Limpar filtros",
+    "next": {
+      "add_invoice": "Adicionar a fatura",
+      "collect_payment": "Cobrar o pagamento",
+      "get_bank_advice": "Obter o aviso do banco",
+      "complete_stage": "Concluir o próximo passo",
+      "request_extension": "Pedir mais prazo ao banco"
+    },
+    "mapAdvice": "Vincular o {advice} ({term})",
+    "openDetails": "Abrir detalhes",
+    "drawerTitle": "{term} {number}",
+    "openShippingBill": "Abrir {term}",
+    "chain": "Cadeia",
+    "step": {
+      "done": "Concluído",
+      "partial": "Concluído em parte",
+      "missing": "Faltando",
+      "not_yet": "Ainda não"
+    },
+    "basis": {
+      "extension": "Vencimento pela prorrogação do banco",
+      "realisation_record": "Vencimento pelo registro de ingresso",
+      "invoice_date": "Vencimento pela data da fatura"
+    },
+    "realisationRecord": "Registro de ingresso",
+    "requests": "Solicitações",
+    "requestKind": {
+      "extension": "Prorrogação",
+      "write_off": "Baixa",
+      "reduction": "Redução de valor"
+    },
+    "draft": {
+      "extension": "Preparar prorrogação",
+      "write_off": "Preparar baixa",
+      "reduction": "Preparar redução de valor"
+    },
+    "openRequest": "Abrir a solicitação {ref}",
+    "emptyTitle": "Nenhum shipping bill em aberto",
+    "emptyBody": "Todos os recursos já ingressaram.",
+    "noMatchTitle": "Nenhum shipping bill corresponde",
+    "noMatchBody": "Limpe os filtros para ver todos os shipping bills em aberto.",
+    "truncated": "Mostrando os 2.000 shipping bills em aberto mais antigos",
+    "noCautionRule": "Seu pacote de país ainda não tem um limite confirmado para a lista de restrição, então os itens em atraso aparecem como em atraso.",
+    "ruleSource": "Fonte da regra",
+    "newTab": "(abre em nova aba)",
+    "notVerified": "Ainda não confirmado por um especialista"
   }
 }

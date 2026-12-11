@@ -12,7 +12,8 @@
     "requests": "التمديدات والشطب",
     "incentivesLabel": "الحوافز والتراخيص",
     "claims": "المطالبات",
-    "calendar": "تقويم الامتثال"
+    "calendar": "تقويم الامتثال",
+    "countdown": "العدّ التنازلي"
   },
   "realisation": {
     "title": "التحصيل",
@@ -480,5 +481,77 @@
     "fira_number": "رقم IRM / FIRA",
     "buyer_name": "المشتري",
     "buyer_country": "دولة المشتري"
+  },
+  "countdown": {
+    "title": "العدّ التنازلي لمتحصلات التصدير",
+    "asOf": "حتى {date}",
+    "customer": "العميل",
+    "bankCode": "رمز البنك",
+    "bankAdvice": "إشعار البنك",
+    "outstanding": "ما زال مستحقًا",
+    "invoiced": "المفوتر",
+    "received": "المستلَم",
+    "awaitingProof": "بانتظار الإثبات",
+    "due": "حصّل بحلول",
+    "nextStep": "الخطوة التالية",
+    "risk": "المخاطر",
+    "missing": "ناقص: {step}",
+    "none": "لا شيء بعد",
+    "daysLeft": "{count, plural, one {متبقٍ يوم واحد} two {متبقٍ يومان} few {متبقٍ # أيام} many {متبقٍ # يومًا} other {متبقٍ # يوم}}",
+    "daysOverdue": "{count, plural, one {متأخر بيوم واحد} two {متأخر بيومين} few {متأخر بـ # أيام} many {متأخر بـ # يومًا} other {متأخر بـ # يوم}}",
+    "band": {
+      "ok": "في الموعد",
+      "due_soon": "يستحق قريبًا",
+      "overdue": "متأخرة",
+      "caution": "خطر الإدراج في قائمة التنبيه",
+      "no_due_date": "لا يوجد تاريخ استحقاق بعد"
+    },
+    "bandFilter": "التصفية حسب مستوى المخاطر",
+    "clearFilters": "مسح عوامل التصفية",
+    "next": {
+      "add_invoice": "إضافة الفاتورة",
+      "collect_payment": "تحصيل الدفعة",
+      "get_bank_advice": "الحصول على إشعار البنك",
+      "complete_stage": "إكمال الخطوة التالية",
+      "request_extension": "طلب مهلة إضافية من البنك"
+    },
+    "mapAdvice": "ربط {advice} ({term})",
+    "openDetails": "فتح التفاصيل",
+    "drawerTitle": "{term} {number}",
+    "openShippingBill": "فتح {term}",
+    "chain": "السلسلة",
+    "step": {
+      "done": "تم",
+      "partial": "تم جزئيًا",
+      "missing": "ناقص",
+      "not_yet": "لم يحن بعد"
+    },
+    "basis": {
+      "extension": "الاستحقاق من تمديد البنك",
+      "realisation_record": "الاستحقاق من سجل التحصيل",
+      "invoice_date": "الاستحقاق من تاريخ الفاتورة"
+    },
+    "realisationRecord": "سجل التحصيل",
+    "requests": "الطلبات",
+    "requestKind": {
+      "extension": "تمديد المهلة",
+      "write_off": "شطب",
+      "reduction": "تخفيض القيمة"
+    },
+    "draft": {
+      "extension": "صياغة طلب تمديد",
+      "write_off": "صياغة طلب شطب",
+      "reduction": "صياغة طلب تخفيض"
+    },
+    "openRequest": "فتح الطلب {ref}",
+    "emptyTitle": "لا توجد بيانات تصدير جمركية مفتوحة",
+    "emptyBody": "جميع المتحصلات تم تحصيلها.",
+    "noMatchTitle": "لا توجد بيانات تصدير جمركية مطابقة",
+    "noMatchBody": "امسح عوامل التصفية لرؤية كل بيانات التصدير الجمركية المفتوحة.",
+    "truncated": "يُعرض أقدم 2,000 بيان تصدير جمركي مفتوح",
+    "noCautionRule": "ليس في حزمة دولتك حدّ مؤكد بعد لقائمة التنبيه، لذلك تظهر البنود المتأخرة على أنها متأخرة فقط.",
+    "ruleSource": "مصدر القاعدة",
+    "newTab": "(يفتح في علامة تبويب جديدة)",
+    "notVerified": "لم يؤكده خبير بعد"
   }
 }

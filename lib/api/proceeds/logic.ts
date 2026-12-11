@@ -507,3 +507,36 @@ export function requestTransitionProblem(r: Pick<RealisationRequest, "status">, 
   if (!REQUEST_TRANSITIONS[r.status].includes(to)) return problem("request_closed", { status: REQUEST_STATUS_LABELS[r.status].toLowerCase() }, "status", 409);
   return null;
 }
+
+// --- #353 countdown
+import type { Tone } from "@/lib/api/core/types";
+import type { ChainStep, DueDateBasis, NextAction, ProceedsBand } from "./api";
+
+/** Band order on the chips (calmest last: the person starts with what is worst). */
+export const PROCEEDS_BANDS: readonly ProceedsBand[] = ["caution", "overdue", "due_soon", "ok", "no_due_date"];
+
+/** `ok` and `no_due_date` neutral, `due_soon` warning, `overdue` and `caution` danger. */
+export function bandTone(band: ProceedsBand): Tone {
+  return band === "due_soon" ? "warn" : band === "overdue" || band === "caution" ? "block" : "neutral";
+}
+
+/** Message key (under `countdown.`) for a band's label. */
+export const bandKey = (band: ProceedsBand) => `band.${band}` as const;
+
+/** Message key (under `countdown.`) for what to do next on a row (`none`: nothing to say). */
+export function nextActionKey(action: NextAction): `next.${Exclude<NextAction, "none">}` | null {
+  return action === "none" ? null : `next.${action}`;
+}
+
+export const dueBasisKey = (basis: DueDateBasis) => `basis.${basis}` as const;
+
+/** Chain step status → key under `countdown.step.` and a tone for its mark. */
+export function stepTone(status: ChainStep["status"]): Tone {
+  return status === "done" ? "ok" : status === "partial" ? "warn" : status === "missing" ? "block" : "neutral";
+}
+
+/** True when a live request (draft or sent) of this kind already exists on the row. */
+export function hasLiveRequest(row: { open_requests: readonly { kind: string }[] }, kind: string): boolean {
+  return row.open_requests.some((r) => r.kind === kind);
+}
+// --- end #353

@@ -12,7 +12,8 @@
     "requests": "展期与核销申请",
     "incentivesLabel": "出口奖励与许可证",
     "claims": "申请",
-    "calendar": "合规日历"
+    "calendar": "合规日历",
+    "countdown": "倒计时"
   },
   "realisation": {
     "title": "收汇",
@@ -480,5 +481,77 @@
     "fira_number": "IRM / FIRA 编号",
     "buyer_name": "买家",
     "buyer_country": "买家所在国家"
+  },
+  "countdown": {
+    "title": "出口收汇倒计时",
+    "asOf": "截至 {date}",
+    "customer": "客户",
+    "bankCode": "银行代码",
+    "bankAdvice": "银行通知",
+    "outstanding": "未收",
+    "invoiced": "已开票",
+    "received": "已收到",
+    "awaitingProof": "待补凭证",
+    "due": "收汇截止日期",
+    "nextStep": "下一步",
+    "risk": "风险",
+    "missing": "缺少：{step}",
+    "none": "暂无",
+    "daysLeft": "{count, plural, other {剩余 # 天}}",
+    "daysOverdue": "{count, plural, other {已过 # 天}}",
+    "band": {
+      "ok": "正常",
+      "due_soon": "即将到期",
+      "overdue": "已逾期",
+      "caution": "有列入关注名单的风险",
+      "no_due_date": "尚无到期日"
+    },
+    "bandFilter": "按风险等级筛选",
+    "clearFilters": "清除筛选",
+    "next": {
+      "add_invoice": "添加发票",
+      "collect_payment": "催收款项",
+      "get_bank_advice": "获取银行通知",
+      "complete_stage": "完成下一步",
+      "request_extension": "请银行给予更多时间"
+    },
+    "mapAdvice": "关联{advice}（{term}）",
+    "openDetails": "打开详情",
+    "drawerTitle": "{term} {number}",
+    "openShippingBill": "打开{term}",
+    "chain": "流程链",
+    "step": {
+      "done": "已完成",
+      "partial": "部分完成",
+      "missing": "缺少",
+      "not_yet": "尚未开始"
+    },
+    "basis": {
+      "extension": "到期日来自银行的展期",
+      "realisation_record": "到期日来自收汇记录",
+      "invoice_date": "到期日来自发票日期"
+    },
+    "realisationRecord": "收汇记录",
+    "requests": "申请",
+    "requestKind": {
+      "extension": "展期",
+      "write_off": "核销",
+      "reduction": "减值"
+    },
+    "draft": {
+      "extension": "起草展期申请",
+      "write_off": "起草核销申请",
+      "reduction": "起草减值申请"
+    },
+    "openRequest": "打开申请 {ref}",
+    "emptyTitle": "没有未结的出口报关单",
+    "emptyBody": "所有款项均已收汇。",
+    "noMatchTitle": "没有匹配的出口报关单",
+    "noMatchBody": "清除筛选即可查看所有未结的出口报关单。",
+    "truncated": "显示最早的 2,000 份未结出口报关单",
+    "noCautionRule": "您所在国家规则包尚无已确认的关注名单门槛，因此逾期单据只显示为已逾期。",
+    "ruleSource": "规则来源",
+    "newTab": "（在新标签页中打开）",
+    "notVerified": "尚未经专家确认"
   }
 }

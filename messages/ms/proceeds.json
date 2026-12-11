@@ -12,7 +12,8 @@
     "requests": "Lanjutan dan hapus kira",
     "incentivesLabel": "Insentif dan lesen",
     "claims": "Tuntutan",
-    "calendar": "Kalendar pematuhan"
+    "calendar": "Kalendar pematuhan",
+    "countdown": "Kira detik"
   },
   "realisation": {
     "title": "Realisasi",
@@ -480,5 +481,77 @@
     "fira_number": "Nombor IRM / FIRA",
     "buyer_name": "Pembeli",
     "buyer_country": "Negara pembeli"
+  },
+  "countdown": {
+    "title": "Kira detik hasil eksport",
+    "asOf": "Setakat {date}",
+    "customer": "Pelanggan",
+    "bankCode": "Kod bank",
+    "bankAdvice": "notis bank",
+    "outstanding": "Belum dijelaskan",
+    "invoiced": "Diinvois",
+    "received": "Diterima",
+    "awaitingProof": "Menunggu bukti",
+    "due": "Realisasi sebelum",
+    "nextStep": "Langkah seterusnya",
+    "risk": "Risiko",
+    "missing": "Tiada: {step}",
+    "none": "Belum ada",
+    "daysLeft": "{count, plural, one {# hari lagi} other {# hari lagi}}",
+    "daysOverdue": "{count, plural, one {# hari lewat} other {# hari lewat}}",
+    "band": {
+      "ok": "Mengikut jadual",
+      "due_soon": "Hampir tamat tempoh",
+      "overdue": "Lewat",
+      "caution": "Risiko senarai amaran",
+      "no_due_date": "Belum ada tarikh akhir"
+    },
+    "bandFilter": "Tapis mengikut tahap risiko",
+    "clearFilters": "Kosongkan penapis",
+    "next": {
+      "add_invoice": "Tambah invois",
+      "collect_payment": "Kutip bayaran",
+      "get_bank_advice": "Dapatkan notis daripada bank",
+      "complete_stage": "Selesaikan langkah seterusnya",
+      "request_extension": "Minta bank beri lebih masa"
+    },
+    "mapAdvice": "Petakan {advice} ({term})",
+    "openDetails": "Buka butiran",
+    "drawerTitle": "{term} {number}",
+    "openShippingBill": "Buka {term}",
+    "chain": "Rantaian",
+    "step": {
+      "done": "Selesai",
+      "partial": "Separa selesai",
+      "missing": "Tiada",
+      "not_yet": "Belum lagi"
+    },
+    "basis": {
+      "extension": "Tarikh akhir daripada lanjutan bank",
+      "realisation_record": "Tarikh akhir daripada rekod realisasi",
+      "invoice_date": "Tarikh akhir daripada tarikh invois"
+    },
+    "realisationRecord": "Rekod realisasi",
+    "requests": "Permohonan",
+    "requestKind": {
+      "extension": "Lanjutan",
+      "write_off": "Hapus kira",
+      "reduction": "Pengurangan nilai"
+    },
+    "draft": {
+      "extension": "Draf lanjutan",
+      "write_off": "Draf hapus kira",
+      "reduction": "Draf pengurangan nilai"
+    },
+    "openRequest": "Buka permohonan {ref}",
+    "emptyTitle": "Tiada perisytiharan eksport terbuka",
+    "emptyBody": "Semua hasil telah direalisasikan.",
+    "noMatchTitle": "Tiada perisytiharan eksport yang sepadan",
+    "noMatchBody": "Kosongkan penapis untuk melihat semua perisytiharan eksport terbuka.",
+    "truncated": "Memaparkan 2,000 perisytiharan eksport terbuka yang paling lama",
+    "noCautionRule": "Pek negara anda belum mempunyai ambang senarai amaran yang disahkan, jadi yang lewat dipaparkan sebagai lewat.",
+    "ruleSource": "Sumber peraturan",
+    "newTab": "(dibuka dalam tab baharu)",
+    "notVerified": "Belum disahkan oleh pakar"
   }
 }

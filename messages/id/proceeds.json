@@ -12,7 +12,8 @@
     "requests": "Perpanjangan dan penghapusan",
     "incentivesLabel": "Insentif dan lisensi",
     "claims": "Klaim",
-    "calendar": "Kalender kepatuhan"
+    "calendar": "Kalender kepatuhan",
+    "countdown": "Hitung mundur"
   },
   "realisation": {
     "title": "Realisasi",
@@ -480,5 +481,77 @@
     "fira_number": "Nomor IRM / FIRA",
     "buyer_name": "Pembeli",
     "buyer_country": "Negara pembeli"
+  },
+  "countdown": {
+    "title": "Hitung mundur hasil ekspor",
+    "asOf": "Per {date}",
+    "customer": "Pelanggan",
+    "bankCode": "Kode bank",
+    "bankAdvice": "pemberitahuan bank",
+    "outstanding": "Belum dilunasi",
+    "invoiced": "Ditagih",
+    "received": "Diterima",
+    "awaitingProof": "Menunggu bukti",
+    "due": "Realisasikan paling lambat",
+    "nextStep": "Langkah berikutnya",
+    "risk": "Risiko",
+    "missing": "Kurang: {step}",
+    "none": "Belum ada",
+    "daysLeft": "{count, plural, other {Sisa # hari}}",
+    "daysOverdue": "{count, plural, other {Lewat # hari}}",
+    "band": {
+      "ok": "Sesuai jadwal",
+      "due_soon": "Segera jatuh tempo",
+      "overdue": "Terlambat",
+      "caution": "Berisiko masuk daftar peringatan",
+      "no_due_date": "Belum ada tanggal jatuh tempo"
+    },
+    "bandFilter": "Saring menurut tingkat risiko",
+    "clearFilters": "Hapus filter",
+    "next": {
+      "add_invoice": "Tambahkan faktur",
+      "collect_payment": "Tagih pembayaran",
+      "get_bank_advice": "Dapatkan pemberitahuan dari bank",
+      "complete_stage": "Selesaikan langkah berikutnya",
+      "request_extension": "Minta bank menambah waktu"
+    },
+    "mapAdvice": "Petakan {advice} ({term})",
+    "openDetails": "Buka detail",
+    "drawerTitle": "{term} {number}",
+    "openShippingBill": "Buka {term}",
+    "chain": "Rantai",
+    "step": {
+      "done": "Selesai",
+      "partial": "Sebagian selesai",
+      "missing": "Belum ada",
+      "not_yet": "Belum waktunya"
+    },
+    "basis": {
+      "extension": "Jatuh tempo dari perpanjangan bank",
+      "realisation_record": "Jatuh tempo dari catatan realisasi",
+      "invoice_date": "Jatuh tempo dari tanggal faktur"
+    },
+    "realisationRecord": "Catatan realisasi",
+    "requests": "Permohonan",
+    "requestKind": {
+      "extension": "Perpanjangan",
+      "write_off": "Penghapusan",
+      "reduction": "Pengurangan nilai"
+    },
+    "draft": {
+      "extension": "Susun perpanjangan",
+      "write_off": "Susun penghapusan",
+      "reduction": "Susun pengurangan nilai"
+    },
+    "openRequest": "Buka permohonan {ref}",
+    "emptyTitle": "Tidak ada shipping bill yang terbuka",
+    "emptyBody": "Semua hasil ekspor sudah direalisasikan.",
+    "noMatchTitle": "Tidak ada shipping bill yang cocok",
+    "noMatchBody": "Hapus filter untuk melihat semua shipping bill yang terbuka.",
+    "truncated": "Menampilkan 2.000 shipping bill terbuka yang paling lama",
+    "noCautionRule": "Paket negara Anda belum punya ambang daftar peringatan yang terkonfirmasi, sehingga yang terlambat tampil sebagai terlambat.",
+    "ruleSource": "Sumber aturan",
+    "newTab": "(terbuka di tab baru)",
+    "notVerified": "Belum dikonfirmasi oleh pakar"
   }
 }

@@ -12,7 +12,8 @@
     "requests": "期限延長と償却",
     "incentivesLabel": "インセンティブと許可証",
     "claims": "申請",
-    "calendar": "遵守カレンダー"
+    "calendar": "遵守カレンダー",
+    "countdown": "カウントダウン"
   },
   "realisation": {
     "title": "回収",
@@ -480,5 +481,77 @@
     "fira_number": "IRM / FIRA番号",
     "buyer_name": "買主",
     "buyer_country": "買主の国"
+  },
+  "countdown": {
+    "title": "輸出代金カウントダウン",
+    "asOf": "{date} 時点",
+    "customer": "顧客",
+    "bankCode": "銀行コード",
+    "bankAdvice": "銀行の通知",
+    "outstanding": "未回収",
+    "invoiced": "請求済み",
+    "received": "受領済み",
+    "awaitingProof": "証憑待ち",
+    "due": "回収期限",
+    "nextStep": "次の手順",
+    "risk": "リスク",
+    "missing": "不足: {step}",
+    "none": "まだありません",
+    "daysLeft": "残り{count, plural, other {# 日}}",
+    "daysOverdue": "期限から{count, plural, other {# 日}}経過",
+    "band": {
+      "ok": "順調",
+      "due_soon": "まもなく期限",
+      "overdue": "期限超過",
+      "caution": "要注意リスト入りのおそれ",
+      "no_due_date": "期限日が未設定"
+    },
+    "bandFilter": "リスク区分で絞り込む",
+    "clearFilters": "絞り込みを解除",
+    "next": {
+      "add_invoice": "請求書を追加",
+      "collect_payment": "入金を回収する",
+      "get_bank_advice": "銀行の通知を受け取る",
+      "complete_stage": "次の手順を完了する",
+      "request_extension": "銀行に期限延長を依頼する"
+    },
+    "mapAdvice": "{advice}を紐付け ({term})",
+    "openDetails": "詳細を開く",
+    "drawerTitle": "{term} {number}",
+    "openShippingBill": "{term}を開く",
+    "chain": "手順の流れ",
+    "step": {
+      "done": "完了",
+      "partial": "一部完了",
+      "missing": "不足",
+      "not_yet": "未着手"
+    },
+    "basis": {
+      "extension": "銀行の延長に基づく期限",
+      "realisation_record": "回収記録に基づく期限",
+      "invoice_date": "請求書の日付に基づく期限"
+    },
+    "realisationRecord": "回収記録",
+    "requests": "申請",
+    "requestKind": {
+      "extension": "期限の延長",
+      "write_off": "償却",
+      "reduction": "金額の減額"
+    },
+    "draft": {
+      "extension": "期限延長の下書き",
+      "write_off": "償却の下書き",
+      "reduction": "減額の下書き"
+    },
+    "openRequest": "申請 {ref} を開く",
+    "emptyTitle": "未決済の輸出申告はありません",
+    "emptyBody": "すべての代金が回収済みです。",
+    "noMatchTitle": "一致する輸出申告はありません",
+    "noMatchBody": "絞り込みを解除すると、未決済の輸出申告をすべて表示できます。",
+    "truncated": "古い順に、未決済の輸出申告2,000件を表示しています",
+    "noCautionRule": "お使いの国別パックには、要注意リストの確認済みのしきい値がまだないため、期限超過の案件は期限超過として表示されます。",
+    "ruleSource": "ルールの出典",
+    "newTab": "(新しいタブで開きます)",
+    "notVerified": "専門家による確認はまだです"
   }
 }

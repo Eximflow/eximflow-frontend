@@ -8,7 +8,7 @@ import { useState } from "react";
 import { Button, Callout, DateInput, MoneyInput, MultiSelect, PartyPicker, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
 import { subjectHref } from "@/components/shell/subject-links";
 import { useContacts } from "@/lib/api/parties/hooks";
-import type { RealisationRequest, RealisationRequestKind, RealisationRequestStatus, RealisationRequestWarning } from "@/lib/api/proceeds/api";
+import type { RealisationRequest, RealisationRequestKind, RealisationRequestStatus, RealisationRequestWarning, RequestDraft } from "@/lib/api/proceeds/api";
 import { useCreateRealisationRequest, useRealisations, useSendRealisationRequest, useUpdateRealisationRequest } from "@/lib/api/proceeds/hooks";
 import { realisationRequestProblem } from "@/lib/api/proceeds/logic";
 import { ApiError } from "@/lib/api/core/errors";
@@ -72,7 +72,27 @@ export function RequestWarnings({ warnings }: { warnings: readonly RealisationRe
   );
 }
 
-export function NewRequestDialog({ open, preselect, initialKind, onClose }: { open: boolean; preselect?: string | null; initialKind?: string | null; onClose: () => void }) {
+export function NewRequestDialog({
+  open,
+  preselect,
+  initialKind,
+  onClose,
+  // --- #353 countdown
+  prefill,
+  onCreated,
+  // --- end #353
+}: {
+  open: boolean;
+  preselect?: string | null;
+  initialKind?: string | null;
+  onClose: () => void;
+  // --- #353 countdown
+  /** A drafted body (the Countdown's "Draft extension"): the form opens filled with it; the person edits and confirms. */
+  prefill?: RequestDraft["body"] | null;
+  /** Called with the new request once created (before the dialog closes). */
+  onCreated?: (request: RealisationRequest) => void;
+  // --- end #353
+}) {
   const t = useProceedsT();
   const tm = useMoneyT();
   const requestError = useRequestError();
@@ -92,11 +112,11 @@ export function NewRequestDialog({ open, preselect, initialKind, onClose }: { op
   if (open !== wasOpen) {
     setWasOpen(open);
     if (open) {
-      setKind(kinds.find((k) => k === initialKind) ?? kinds[0] ?? "extension");
-      setIds(preselect ? [preselect] : []);
-      setReason("");
-      setDate(null);
-      setAmount("");
+      setKind(kinds.find((k) => k === (prefill?.kind ?? initialKind)) ?? kinds[0] ?? "extension");
+      setIds(prefill?.realisation_ids?.length ? prefill.realisation_ids : preselect ? [preselect] : []);
+      setReason(prefill?.reason ?? "");
+      setDate(prefill?.requested_date ?? null);
+      setAmount(prefill?.amount ?? "");
       setTouched(false);
       setError(null);
     }
@@ -114,6 +134,7 @@ export function NewRequestDialog({ open, preselect, initialKind, onClose }: { op
     setError(null);
     try {
       const r = await create.mutateAsync({ ...form, invoice_ids: [...new Set(targets.map((x) => x.invoice_id))] });
+      onCreated?.(r); // #353
       toast(t("request.createdToast", { ref: r.ref }), { tone: r.warnings.length ? "warn" : "ok", description: t("request.letterNote") });
       onClose();
     } catch (e) {
