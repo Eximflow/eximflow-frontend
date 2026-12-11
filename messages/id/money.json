@@ -1005,5 +1005,45 @@
     "exceedsLine": "Alokasi ini berjumlah lebih dari jumlah baris.",
     "headerLocked": "Hanya rincian tagihan draf yang dapat diubah. Anda tetap dapat mengubah pengiriman tempat setiap biaya dialokasikan.",
     "reload": "Muat ulang"
+  },
+  "commissions": {
+    "title": "Komisi yang harus dibayar",
+    "noun": "item komisi",
+    "summaryTitle": "Komisi per perwakilan penjualan",
+    "summaryGroup": "{name} dalam {currency}",
+    "accrued": "Terakru",
+    "inSettlement": "Dalam penyelesaian",
+    "settled": "Terselesaikan",
+    "order": "Pesanan",
+    "invoice": "Faktur",
+    "representative": "Perwakilan penjualan",
+    "basis": "Jumlah dasar",
+    "commission": "Komisi",
+    "statusLabel": "Status",
+    "created": "Dibuat",
+    "status": {
+      "accrued": "Terakru",
+      "in_settlement": "Dalam penyelesaian",
+      "settled": "Terselesaikan",
+      "reversed": "Dibatalkan"
+    },
+    "reversal": {
+      "credit_note": "Dibatalkan oleh nota kredit pada faktur {invoice}",
+      "invoice_cancelled": "Dibatalkan: faktur {invoice} dibatalkan",
+      "allocation_reversed": "Dibatalkan: penerimaan pada faktur {invoice} dibatalkan",
+      "other": "Dibatalkan"
+    },
+    "settle": "Selesaikan",
+    "settleDisabled": {
+      "notOwed": "Hanya item yang terakru yang dapat diselesaikan. Batalkan pilihan item lainnya.",
+      "agent": "Pilih item dari satu perwakilan penjualan sekali waktu.",
+      "currency": "Pilih item dalam satu mata uang sekali waktu.",
+      "total": "Item ini berjumlah nol sehingga tidak ada yang dibayar. Pilih lebih banyak item.",
+      "hidden": "Jumlah disembunyikan untuk peran Anda."
+    },
+    "drafted": "Draf pembayaran ke {name}: {amount}",
+    "viewPayments": "Lihat pembayaran",
+    "emptyTitle": "Belum ada komisi",
+    "emptyBody": "Komisi muncul di sini setelah faktur pesanan dengan perwakilan penjualan dibayar atau ditetapkan."
   }
 }

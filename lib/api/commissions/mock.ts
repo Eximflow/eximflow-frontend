@@ -13,14 +13,16 @@ import { salesDb, salesOrderDetail } from "@/lib/api/sales/mock/db";
 import { ensureLive } from "@/lib/api/sales/mock/errors";
 import { ensureNotTerminal, requireSalesOrder } from "@/lib/api/sales/mock/records";
 import { SALES_ORDER_OPEN } from "@/lib/api/sales/states";
-import { cmp, isDecimal, minorUnits, round } from "@/lib/api/setup/decimal";
+import { add, cmp, isDecimal, minorUnits, round } from "@/lib/api/setup/decimal";
 import { actorCan, audit, checkIfMatch, mockTable, mockUuid, nowIso, pageOf, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
-import { commissionAgreementFixtures } from "./fixtures";
-import { isRateBasis, type AgreementCandidate, type CommissionAgreement, type CommissionAgreementCreate, type CommissionAgreementUpdate, type CommissionsApi } from "./types";
+import { commissionAccrualFixtures, commissionAgreementFixtures } from "./fixtures";
+import { isRateBasis, type AgreementCandidate, type CommissionAccrual, type CommissionAgreement, type CommissionAgreementCreate, type CommissionAgreementUpdate, type CommissionSummaryRow, type CommissionsApi } from "./types";
 
 type Stored = CommissionAgreement & { archived_at: string | null; created_at: string };
 
 export const commissionAgreementsTable = mockTable<Stored>(() => commissionAgreementFixtures().map((a, i) => ({ ...a, archived_at: null, created_at: fromNow(-(400 - i) * DAY) })), "Commission agreement");
+
+export const commissionAccrualsTable = mockTable<CommissionAccrual>(commissionAccrualFixtures, "Commission item");
 
 const SUBJECT = "commission_agreement";
 
@@ -37,6 +39,11 @@ function view(stored: Stored): CommissionAgreement {
   void _createdAt;
   if (costsVisible()) return { ...row, costs_visible: true, hidden_fields: [] };
   return { ...row, rate_pct: null, amount: null, costs_visible: false, hidden_fields: ["cost", "margin"] };
+}
+
+/** Amounts read as null without cost visibility. */
+function accrualView(a: CommissionAccrual): CommissionAccrual {
+  return costsVisible() ? { ...a, costs_visible: true } : { ...a, amount: null, basis_amount: null, costs_visible: false };
 }
 
 const code = (status: number, detail: string, c: string, details?: Record<string, unknown>) => problem(status, detail, { code: c, details });
@@ -183,6 +190,58 @@ export const commissionsMock: CommissionsApi = {
     commissionAgreementsTable.put({ ...row, archived_at: nowIso(), version: row.version + 1 });
     audit({ subject_type: SUBJECT, subject_id: id, action: "delete", summary: `Archived agreement ${row.name}` });
   },
+  async listAccruals(query = {}) {
+    requirePermission("finance:read");
+    const rows = commissionAccrualsTable
+      .all()
+      .filter((a) => !query.agent_id || a.agent_id === query.agent_id)
+      .filter((a) => !query.status || a.status === query.status)
+      .filter((a) => !query.sales_order_id || a.sales_order_id === query.sales_order_id)
+      .sort((a, b) => b.created_at.localeCompare(a.created_at) || a.id.localeCompare(b.id))
+      .map(accrualView);
+    return respond(pageOf(rows, query.cursor, query.limit));
+  },
+  async summary(query = {}) {
+    requirePermission("finance:read");
+    const visible = costsVisible();
+    const groups = new Map<string, CommissionSummaryRow>();
+    for (const a of commissionAccrualsTable.all()) {
+      if (query.agent_id && a.agent_id !== query.agent_id) continue;
+      const key = `${a.agent_id}|${a.currency}`;
+      const g = groups.get(key) ?? { agent_id: a.agent_id, agent_name: a.agent_name, currency: a.currency, accrued: "0.0000", in_settlement: "0.0000", settled: "0.0000", costs_visible: true };
+      if (a.status === "accrued") g.accrued = add(g.accrued ?? "0", a.amount ?? "0");
+      if (a.status === "in_settlement") g.in_settlement = add(g.in_settlement ?? "0", a.amount ?? "0");
+      if (a.status === "settled") g.settled = add(g.settled ?? "0", a.amount ?? "0");
+      groups.set(key, g);
+    }
+    const rows = [...groups.values()].map((g) => (visible ? g : { ...g, accrued: null, in_settlement: null, settled: null, costs_visible: false }));
+    rows.sort((a, b) => (a.agent_name ?? "").toLowerCase().localeCompare((b.agent_name ?? "").toLowerCase()) || a.currency.localeCompare(b.currency) || a.agent_id.localeCompare(b.agent_id));
+    return respond(rows);
+  },
+  async settle(accrualIds) {
+    await respond(undefined);
+    requirePermission("finance:write");
+    // The backend's order (commission_accrual_service.settle): cost visibility, every item exists, all owed, one agent, one currency, a positive total.
+    if (!costsVisible()) throw costsHidden();
+    const ids = [...new Set(accrualIds)];
+    const rows = ids.map((id) => commissionAccrualsTable.maybe(id));
+    if (rows.some((r) => !r)) throw code(404, "We couldn't find one of those commission items.", "accrual_not_found");
+    const found = rows as CommissionAccrual[];
+    const notOwed = found.filter((r) => r.status !== "accrued");
+    if (notOwed.length) throw code(409, "Only commission that is owed can be settled. Some of these items are already on a payment, settled or taken back.", "accrual_not_settleable", { accrual_ids: notOwed.map((r) => r.id) });
+    if (new Set(found.map((r) => r.agent_id)).size > 1) throw code(422, "Settle one sales representative's commission at a time.", "agent_mismatch");
+    if (new Set(found.map((r) => r.currency)).size > 1) throw code(422, "Settle commission in one currency at a time.", "currency_mismatch");
+    const total = found.reduce((sum, r) => add(sum, r.amount ?? "0"), "0");
+    if (cmp(total, 0) <= 0) throw code(422, "These items add up to nothing to pay: choose more items.", "settlement_not_positive");
+    const paymentId = mockUuid();
+    const accruals = found.map((r) => {
+      const next: CommissionAccrual = { ...r, status: "in_settlement", outgoing_payment_id: paymentId };
+      commissionAccrualsTable.put(next);
+      return accrualView(next);
+    });
+    audit({ subject_type: "commission_accrual", subject_id: paymentId, action: "update", summary: `Put ${found.length} commission items on a payment to ${found[0]!.agent_name ?? "the sales representative"}` });
+    return { outgoing_payment_id: paymentId, accruals };
+  },
   async setOrderAgent(salesOrderId, body, ifMatch) {
     await respond(undefined);
     requirePermission("trade:write");
@@ -232,6 +291,9 @@ export function registerCommissionsMockOps(): void {
     await commissionsMock.archive(path!.agreement_id, ifMatch ?? "");
     return undefined as never;
   });
+  defineMockOp("list_commission_accruals", ({ query }) => commissionsMock.listAccruals(query as never));
+  defineMockOp("commission_summary", ({ query }) => commissionsMock.summary(query as never));
+  defineMockOp("settle_commissions", ({ body, idempotencyKey }) => commissionsMock.settle(body!.accrual_ids, { idempotencyKey: idempotencyKey || undefined }));
   defineMockOp("set_sales_order_agent", ({ path, body, ifMatch }) => commissionsMock.setOrderAgent(path!.sales_order_id, body!, ifMatch ?? ""));
 }
 registerCommissionsMockOps();

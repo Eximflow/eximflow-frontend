@@ -1005,5 +1005,45 @@
     "exceedsLine": "Die Zuordnungen ergeben mehr als den Betrag der Position.",
     "headerLocked": "Nur die Angaben einer Entwurfsrechnung lassen sich ändern. Sie können weiterhin ändern, welchen Sendungen jede Position zugeordnet ist.",
     "reload": "Neu laden"
+  },
+  "commissions": {
+    "title": "Zu zahlende Provisionen",
+    "noun": "Provisionsposten",
+    "summaryTitle": "Provision je Vertriebsvertreter",
+    "summaryGroup": "{name} in {currency}",
+    "accrued": "Aufgelaufen",
+    "inSettlement": "In Abrechnung",
+    "settled": "Abgerechnet",
+    "order": "Auftrag",
+    "invoice": "Rechnung",
+    "representative": "Vertriebsvertreter",
+    "basis": "Bemessungsbetrag",
+    "commission": "Provision",
+    "statusLabel": "Status",
+    "created": "Erstellt",
+    "status": {
+      "accrued": "Aufgelaufen",
+      "in_settlement": "In Abrechnung",
+      "settled": "Abgerechnet",
+      "reversed": "Storniert"
+    },
+    "reversal": {
+      "credit_note": "Durch Gutschrift zur Rechnung {invoice} storniert",
+      "invoice_cancelled": "Storniert: Rechnung {invoice} wurde annulliert",
+      "allocation_reversed": "Storniert: Ein Zahlungseingang zur Rechnung {invoice} wurde rückgängig gemacht",
+      "other": "Storniert"
+    },
+    "settle": "Abrechnen",
+    "settleDisabled": {
+      "notOwed": "Nur aufgelaufene Posten können abgerechnet werden. Wählen Sie die anderen ab.",
+      "agent": "Wählen Sie Posten jeweils nur eines Vertriebsvertreters aus.",
+      "currency": "Wählen Sie Posten jeweils nur in einer Währung aus.",
+      "total": "Diese Posten ergeben keinen Zahlbetrag. Wählen Sie weitere Posten aus.",
+      "hidden": "Beträge sind für Ihre Rolle ausgeblendet."
+    },
+    "drafted": "Zahlung an {name} als Entwurf angelegt: {amount}",
+    "viewPayments": "Zahlungen ansehen",
+    "emptyTitle": "Noch keine Provision",
+    "emptyBody": "Provisionen erscheinen hier, sobald eine Rechnung zu einem Auftrag mit Vertriebsvertreter bezahlt oder final ist."
   }
 }

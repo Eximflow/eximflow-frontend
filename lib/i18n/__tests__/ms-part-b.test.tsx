@@ -243,6 +243,7 @@ const IDENTICAL: Record<string, string> = {
   "money.margin.summary.title": "Margin",
   "money.licences.create.itemUnit": "Unit",
   "money.supplierBills.statusLabel": "Status",
+  "money.commissions.statusLabel": "Status",
   "proceeds.realisation.statusLabel": "Status",
   "proceeds.request.statusLabel": "Status",
   "proceeds.request.bank": "Bank",

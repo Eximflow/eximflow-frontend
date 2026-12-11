@@ -1,8 +1,8 @@
 /** Commission agreement form rules (mirrors the server's checks) and mapping of the server's codes onto fields. */
 import { ApiError, apiErrorFrom } from "@/lib/api/core/errors";
 import { formatMoney } from "@/lib/format";
-import { cmp, isDecimal, minorUnits, round, trimDecimal } from "@/lib/api/setup/decimal";
-import { isRateBasis, type CommissionBasis } from "./types";
+import { add, cmp, isDecimal, isNegative, minorUnits, round, trimDecimal } from "@/lib/api/setup/decimal";
+import { isRateBasis, type CommissionAccrual, type CommissionBasis } from "./types";
 
 export type AgreementIssueCode =
   | "name_required"
@@ -94,4 +94,40 @@ export function termValue(a: { basis: CommissionBasis; rate_pct: string | null; 
   const currency = a.currency ?? "";
   const decimals = a.basis === "fixed_per_order" ? minorUnits(currency) : Math.max(2, (trimDecimal(a.amount).split(".")[1] ?? "").length);
   return formatMoney({ amount: round(a.amount, decimals), currency }, { decimals });
+}
+
+// ---------------------------------------------------------------- COM-01 commissions payable (#144)
+
+/** Why the accrual took commission back: the reason line names it. `null` for an ordinary earning. */
+export type ReversalReason = "credit_note" | "invoice_cancelled" | "allocation_reversed" | "other";
+
+/** A negative item (a credit note, a cancelled invoice or an undone receipt took commission back) or one marked reversed. */
+export function reversalReason(a: Pick<CommissionAccrual, "amount" | "status" | "source_event">): ReversalReason | null {
+  const negative = a.amount !== null && isNegative(a.amount);
+  if (!negative && a.status !== "reversed") return null;
+  if (a.source_event === "credit_note" || a.source_event === "credit_note_adjusted") return "credit_note";
+  if (a.source_event === "invoice_cancelled" || a.source_event === "allocation_reversed") return a.source_event;
+  return "other";
+}
+
+export type SettleBlock = "hidden" | "notOwed" | "agent" | "currency" | "total";
+
+/**
+ * Whether a selection can be settled, in the backend's check order (cost visibility, owed only, one representative, one
+ * currency, a positive total): the first reason it can't, or null. The server checks the same again (403 `costs_hidden`,
+ * 409 `accrual_not_settleable`, 422 `agent_mismatch` / `currency_mismatch` / `settlement_not_positive`).
+ */
+export function settleBlock(rows: readonly CommissionAccrual[]): SettleBlock | null {
+  if (rows.length === 0) return "total";
+  if (rows.some((r) => !r.costs_visible || r.amount === null)) return "hidden";
+  if (rows.some((r) => r.status !== "accrued")) return "notOwed";
+  if (new Set(rows.map((r) => r.agent_id)).size > 1) return "agent";
+  if (new Set(rows.map((r) => r.currency)).size > 1) return "currency";
+  if (cmp(add(...rows.map((r) => r.amount as string)), 0) <= 0) return "total";
+  return null;
+}
+
+/** The total of settled items (one currency): what the drafted payment is for. */
+export function settleTotal(rows: readonly Pick<CommissionAccrual, "amount">[]): string {
+  return add(...rows.map((r) => r.amount ?? "0"));
 }

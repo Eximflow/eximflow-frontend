@@ -1005,5 +1005,45 @@
     "exceedsLine": "Peruntukan ini berjumlah lebih daripada jumlah baris.",
     "headerLocked": "Hanya butiran bil draf boleh diubah. Anda masih boleh menukar penghantaran mana yang diperuntukkan bagi setiap caj.",
     "reload": "Muat semula"
+  },
+  "commissions": {
+    "title": "Komisen kena bayar",
+    "noun": "item komisen",
+    "summaryTitle": "Komisen bagi setiap wakil jualan",
+    "summaryGroup": "{name} dalam {currency}",
+    "accrued": "Terakru",
+    "inSettlement": "Dalam penyelesaian",
+    "settled": "Diselesaikan",
+    "order": "Pesanan",
+    "invoice": "Invois",
+    "representative": "Wakil jualan",
+    "basis": "Amaun asas",
+    "commission": "Komisen",
+    "statusLabel": "Status",
+    "created": "Dicipta",
+    "status": {
+      "accrued": "Terakru",
+      "in_settlement": "Dalam penyelesaian",
+      "settled": "Diselesaikan",
+      "reversed": "Dibatalkan"
+    },
+    "reversal": {
+      "credit_note": "Dibatalkan melalui nota kredit pada invois {invoice}",
+      "invoice_cancelled": "Dibatalkan: invois {invoice} telah dibatalkan",
+      "allocation_reversed": "Dibatalkan: terimaan pada invois {invoice} telah dibatalkan",
+      "other": "Dibatalkan"
+    },
+    "settle": "Selesaikan",
+    "settleDisabled": {
+      "notOwed": "Hanya item terakru boleh diselesaikan. Nyahpilih yang lain.",
+      "agent": "Pilih item bagi satu wakil jualan pada satu masa.",
+      "currency": "Pilih item dalam satu mata wang pada satu masa.",
+      "total": "Item ini berjumlah sifar jadi tiada apa untuk dibayar. Pilih lebih banyak item.",
+      "hidden": "Amaun disembunyikan untuk peranan anda."
+    },
+    "drafted": "Draf bayaran kepada {name}: {amount}",
+    "viewPayments": "Lihat bayaran",
+    "emptyTitle": "Belum ada komisen",
+    "emptyBody": "Komisen muncul di sini apabila invois pesanan yang mempunyai wakil jualan dibayar atau dimuktamadkan."
   }
 }

@@ -2,11 +2,12 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { etagFor } from "@/lib/api/core/etag";
+import { useCursorList } from "@/lib/api/core/pagination";
 import { ALL } from "@/lib/api/setup/adapter";
 import { useSetupMutation } from "@/lib/api/setup/query";
 import { commissionKeys } from "./keys";
 import { commissionsApi } from "./index";
-import type { CommissionAgreement, CommissionAgreementCreate, CommissionAgreementUpdate, SalesOrderAgentSet } from "./types";
+import type { AccrualListQuery, CommissionAccrual, CommissionAccrualPage, CommissionAgreement, CommissionAgreementCreate, CommissionAgreementUpdate, SalesOrderAgentSet } from "./types";
 
 /** One agent's agreements (the Commission tab). */
 export function useAgentAgreements(agentId: string | null | undefined, options: { enabled?: boolean } = {}) {
@@ -56,5 +57,23 @@ export function useSetOrderAgent(salesOrderId: string) {
       return commissionsApi().setOrderAgent(salesOrderId, body, etagFor(version));
     },
     invalidate: () => [["orders"], ["commission-agreements"]],
+  });
+}
+
+/** COM-01: what representatives earned, newest first, one cursor page at a time. */
+export function useCommissionAccruals(query: Omit<AccrualListQuery, "cursor"> = {}) {
+  return useCursorList<CommissionAccrual, CommissionAccrualPage>({ queryKey: commissionKeys.accruals(query), fetchPage: (cursor) => commissionsApi().listAccruals({ ...query, cursor }) });
+}
+
+/** COM-01: owed, on a payment and settled, per representative and currency. */
+export function useCommissionSummary(agentId?: string | null) {
+  return useQuery({ queryKey: commissionKeys.summary(agentId), queryFn: () => commissionsApi().summary({ agent_id: agentId ?? null }) });
+}
+
+/** Settle owed items of one representative and one currency with one drafted payment (one Idempotency-Key per attempt). */
+export function useSettleCommissions() {
+  return useSetupMutation({
+    mutationFn: (accrualIds: string[], { idempotencyKey }) => commissionsApi().settle(accrualIds, { idempotencyKey }),
+    invalidate: () => [commissionKeys.accrualsAll],
   });
 }

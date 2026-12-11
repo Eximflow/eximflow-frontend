@@ -1005,5 +1005,45 @@
     "exceedsLine": "これらの配分の合計が、明細の金額を超えています。",
     "headerLocked": "変更できるのは下書きの請求書の詳細のみです。各費用を配分する出荷は引き続き変更できます。",
     "reload": "再読み込み"
+  },
+  "commissions": {
+    "title": "支払うべき手数料",
+    "noun": "手数料明細",
+    "summaryTitle": "営業担当者別の手数料",
+    "summaryGroup": "{name}の{currency}建て",
+    "accrued": "発生済み",
+    "inSettlement": "精算中",
+    "settled": "精算済み",
+    "order": "注文",
+    "invoice": "請求書",
+    "representative": "営業担当者",
+    "basis": "基準額",
+    "commission": "手数料",
+    "statusLabel": "ステータス",
+    "created": "作成日",
+    "status": {
+      "accrued": "発生済み",
+      "in_settlement": "精算中",
+      "settled": "精算済み",
+      "reversed": "取消済み"
+    },
+    "reversal": {
+      "credit_note": "請求書 {invoice} のクレジットノートにより取消",
+      "invoice_cancelled": "取消: 請求書 {invoice} が取り消されました",
+      "allocation_reversed": "取消: 請求書 {invoice} の入金が取り消されました",
+      "other": "取消済み"
+    },
+    "settle": "精算",
+    "settleDisabled": {
+      "notOwed": "精算できるのは発生済みの明細のみです。ほかの選択を外してください。",
+      "agent": "営業担当者ごとに選択してください。",
+      "currency": "通貨ごとに選択してください。",
+      "total": "これらの明細の合計は 0 のため、支払う金額がありません。明細を追加で選択してください。",
+      "hidden": "金額はあなたのロールでは非表示です。"
+    },
+    "drafted": "{name} への支払いを下書きしました: {amount}",
+    "viewPayments": "支払いを見る",
+    "emptyTitle": "手数料はまだありません",
+    "emptyBody": "営業担当者が付いた注文の請求書が支払われるか確定すると、ここに手数料が表示されます。"
   }
 }

@@ -1005,5 +1005,45 @@
     "exceedsLine": "這些分配的總額超出該行的金額。",
     "headerLocked": "只可更改草稿賬單的資料。你仍可更改每項費用分配至哪些貨運。",
     "reload": "重新載入"
+  },
+  "commissions": {
+    "title": "應付佣金",
+    "noun": "佣金明細",
+    "summaryTitle": "按銷售代表的佣金",
+    "summaryGroup": "{name}，{currency}",
+    "accrued": "已計提",
+    "inSettlement": "結算中",
+    "settled": "已結算",
+    "order": "訂單",
+    "invoice": "發票",
+    "representative": "銷售代表",
+    "basis": "計提基數",
+    "commission": "佣金",
+    "statusLabel": "狀態",
+    "created": "建立時間",
+    "status": {
+      "accrued": "已計提",
+      "in_settlement": "結算中",
+      "settled": "已結算",
+      "reversed": "已沖回"
+    },
+    "reversal": {
+      "credit_note": "已因發票 {invoice} 的貸項通知單沖回",
+      "invoice_cancelled": "已沖回：發票 {invoice} 已作廢",
+      "allocation_reversed": "已沖回：發票 {invoice} 的一筆收款已撤銷",
+      "other": "已沖回"
+    },
+    "settle": "結算",
+    "settleDisabled": {
+      "notOwed": "只能結算已計提的明細。請取消選取其他明細。",
+      "agent": "一次只能選取一位銷售代表的明細。",
+      "currency": "一次只能選取一種幣別的明細。",
+      "total": "這些明細合計為零，沒有可付金額。請多選一些明細。",
+      "hidden": "您的角色無法查看金額。"
+    },
+    "drafted": "已擬定付給 {name} 的付款：{amount}",
+    "viewPayments": "查看付款",
+    "emptyTitle": "尚無佣金",
+    "emptyBody": "帶有銷售代表的訂單，其發票付款或定稿後，佣金會顯示在這裡。"
   }
 }

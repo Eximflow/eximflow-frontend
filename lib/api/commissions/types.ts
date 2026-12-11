@@ -9,6 +9,11 @@ export type CommissionBasis = Schema<"CommissionBasis">;
 export type CommissionEarnedOn = Schema<"CommissionEarnedOn">;
 export type CommissionAgreementStatus = Schema<"CommissionAgreementStatus">;
 export type CommissionWarning = Schema<"CommissionWarning">;
+export type CommissionAccrual = Schema<"CommissionAccrualRead">;
+export type CommissionAccrualPage = Schema<"Page_CommissionAccrualRead_">;
+export type CommissionAccrualStatus = Schema<"CommissionAccrualStatus">;
+export type CommissionSummaryRow = Schema<"CommissionSummaryRow">;
+export type CommissionSettleResult = Schema<"CommissionSettleResult">;
 export type SalesOrderAgentRead = Schema<"SalesOrderAgentRead">;
 export type SalesOrderAgentSet = Schema<"SalesOrderAgentSet">;
 
@@ -37,6 +42,16 @@ export interface AgreementListQuery {
   limit?: number | null;
 }
 
+export const ACCRUAL_STATUSES: readonly CommissionAccrualStatus[] = ["accrued", "in_settlement", "settled", "reversed"];
+
+export interface AccrualListQuery {
+  agent_id?: string | null;
+  status?: CommissionAccrualStatus | null;
+  sales_order_id?: string | null;
+  cursor?: string | null;
+  limit?: number | null;
+}
+
 /** Commission agreements and the order's agent. Writes need `master:write` and cost visibility (403 `costs_hidden`). */
 export interface CommissionsApi {
   list(query?: AgreementListQuery): Promise<CommissionAgreementPage>;
@@ -48,6 +63,15 @@ export interface CommissionsApi {
   archive(id: string, ifMatch: string): Promise<void>;
   /** Set (or with `agent_id: null` remove) the order's agent. 409 `agreement_ambiguous` carries `details.candidates`. */
   setOrderAgent(salesOrderId: string, body: SalesOrderAgentSet, ifMatch: string): Promise<SalesOrderAgentRead>;
+  /** COM-01 (#144): what sales representatives earned, newest first. Needs `finance:read`; amounts are null without cost visibility. */
+  listAccruals(query?: AccrualListQuery): Promise<CommissionAccrualPage>;
+  /** What each representative is owed, per currency. */
+  summary(query?: { agent_id?: string | null }): Promise<CommissionSummaryRow[]>;
+  /**
+   * One drafted payment out for owed items of one representative and one currency. Needs `finance:write`; 403 `costs_hidden`,
+   * 404 `accrual_not_found`, 409 `accrual_not_settleable`, 422 `agent_mismatch` / `currency_mismatch` / `settlement_not_positive`.
+   */
+  settle(accrualIds: string[], opts?: { idempotencyKey?: string }): Promise<CommissionSettleResult>;
 }
 
 /** The candidates of a 409 `agreement_ambiguous`, defensively read. */

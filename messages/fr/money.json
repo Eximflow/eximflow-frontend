@@ -1005,5 +1005,45 @@
     "exceedsLine": "Ces imputations dépassent le montant de la ligne.",
     "headerLocked": "Seuls les détails d'une facture en brouillon peuvent être modifiés. Vous pouvez toujours modifier les expéditions auxquelles chaque frais est imputé.",
     "reload": "Recharger"
+  },
+  "commissions": {
+    "title": "Commissions à payer",
+    "noun": "lignes de commission",
+    "summaryTitle": "Commission par représentant commercial",
+    "summaryGroup": "{name} en {currency}",
+    "accrued": "Acquise",
+    "inSettlement": "En règlement",
+    "settled": "Réglée",
+    "order": "Commande",
+    "invoice": "Facture",
+    "representative": "Représentant commercial",
+    "basis": "Montant de base",
+    "commission": "Commission",
+    "statusLabel": "Statut",
+    "created": "Créée",
+    "status": {
+      "accrued": "Acquise",
+      "in_settlement": "En règlement",
+      "settled": "Réglée",
+      "reversed": "Annulée"
+    },
+    "reversal": {
+      "credit_note": "Annulée par un avoir sur la facture {invoice}",
+      "invoice_cancelled": "Annulée : la facture {invoice} a été annulée",
+      "allocation_reversed": "Annulée : un encaissement sur la facture {invoice} a été défait",
+      "other": "Annulée"
+    },
+    "settle": "Régler",
+    "settleDisabled": {
+      "notOwed": "Seules les lignes acquises peuvent être réglées. Désélectionnez les autres.",
+      "agent": "Sélectionnez les lignes d’un seul représentant commercial à la fois.",
+      "currency": "Sélectionnez les lignes d’une seule devise à la fois.",
+      "total": "Ces lignes totalisent zéro : rien à payer. Sélectionnez d’autres lignes.",
+      "hidden": "Les montants sont masqués pour votre rôle."
+    },
+    "drafted": "Paiement en brouillon à {name} : {amount}",
+    "viewPayments": "Voir les paiements",
+    "emptyTitle": "Aucune commission pour l’instant",
+    "emptyBody": "Les commissions apparaissent ici dès qu’une facture d’une commande avec représentant commercial est payée ou définitive."
   }
 }

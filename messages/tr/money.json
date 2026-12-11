@@ -1005,5 +1005,45 @@
     "exceedsLine": "Bu dağıtımlar, satırın tutarından fazla tutarıyor.",
     "headerLocked": "Yalnızca taslak bir faturanın ayrıntıları değiştirilebilir. Her ücretin hangi sevkiyatlara dağıtıldığını yine de değiştirebilirsiniz.",
     "reload": "Yeniden yükle"
+  },
+  "commissions": {
+    "title": "Ödenecek komisyonlar",
+    "noun": "komisyon kalemleri",
+    "summaryTitle": "Satış temsilcisi başına komisyon",
+    "summaryGroup": "{name}, {currency}",
+    "accrued": "Tahakkuk etti",
+    "inSettlement": "Mutabakatta",
+    "settled": "Mutabık kalındı",
+    "order": "Sipariş",
+    "invoice": "Fatura",
+    "representative": "Satış temsilcisi",
+    "basis": "Baz tutar",
+    "commission": "Komisyon",
+    "statusLabel": "Durum",
+    "created": "Oluşturuldu",
+    "status": {
+      "accrued": "Tahakkuk etti",
+      "in_settlement": "Mutabakatta",
+      "settled": "Ödendi",
+      "reversed": "İptal edildi"
+    },
+    "reversal": {
+      "credit_note": "{invoice} numaralı faturada alacak dekontuyla iptal edildi",
+      "invoice_cancelled": "İptal edildi: {invoice} numaralı fatura iptal edildi",
+      "allocation_reversed": "İptal edildi: {invoice} numaralı faturadaki bir tahsilat geri alındı",
+      "other": "İptal edildi"
+    },
+    "settle": "Öde",
+    "settleDisabled": {
+      "notOwed": "Yalnızca tahakkuk etmiş kalemler ödenebilir. Diğerlerinin seçimini kaldırın.",
+      "agent": "Aynı anda yalnızca tek bir satış temsilcisinin kalemlerini seçin.",
+      "currency": "Aynı anda yalnızca tek para biriminde kalemler seçin.",
+      "total": "Bu kalemlerin toplamı sıfır, ödenecek bir şey yok. Daha fazla kalem seçin.",
+      "hidden": "Tutarlar rolünüz için gizlidir."
+    },
+    "drafted": "{name} için taslak ödeme: {amount}",
+    "viewPayments": "Ödemeleri gör",
+    "emptyTitle": "Henüz komisyon yok",
+    "emptyBody": "Satış temsilcisi olan bir siparişin faturası ödendiğinde veya kesinleştiğinde komisyonlar burada görünür."
   }
 }

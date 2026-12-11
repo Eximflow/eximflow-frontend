@@ -99,6 +99,7 @@ export const NAV: NavGroup[] = [
       { id: "incentives", href: "/payments/incentives", icon: "incentive", permission: "finance:read", screens: ["INC-01"] },
       { id: "costs", href: "/payments/costs", icon: "costs", permission: "finance:read", screens: ["CST-01"] },
       { id: "forwards", href: "/payments/forwards", icon: "forwards", permission: "finance:read", screens: ["FX-02"] },
+      { id: "commissions", href: "/payments/commissions", icon: "cash", permission: "finance:read", screens: ["AGT-02"] }, // #144
       { id: "licences", href: "/licences", icon: "licence", permission: "finance:read", screens: ["LIC-01"] },
     ],
   },

@@ -1005,5 +1005,45 @@
     "exceedsLine": "Các phân bổ này cộng lại vượt quá số tiền của dòng.",
     "headerLocked": "Chỉ có thể thay đổi thông tin của hóa đơn ở trạng thái bản nháp. Bạn vẫn có thể thay đổi lô hàng nào mỗi khoản phí được phân bổ.",
     "reload": "Tải lại"
+  },
+  "commissions": {
+    "title": "Hoa hồng phải trả",
+    "noun": "khoản hoa hồng",
+    "summaryTitle": "Hoa hồng theo đại diện bán hàng",
+    "summaryGroup": "{name} bằng {currency}",
+    "accrued": "Đã phát sinh",
+    "inSettlement": "Đang quyết toán",
+    "settled": "Đã quyết toán",
+    "order": "Đơn hàng",
+    "invoice": "Hóa đơn",
+    "representative": "Đại diện bán hàng",
+    "basis": "Số tiền cơ sở",
+    "commission": "Hoa hồng",
+    "statusLabel": "Trạng thái",
+    "created": "Ngày tạo",
+    "status": {
+      "accrued": "Đã phát sinh",
+      "in_settlement": "Đang quyết toán",
+      "settled": "Đã quyết toán",
+      "reversed": "Đã hoàn lại"
+    },
+    "reversal": {
+      "credit_note": "Đã hoàn lại do giấy báo có trên hóa đơn {invoice}",
+      "invoice_cancelled": "Đã hoàn lại: hóa đơn {invoice} đã bị hủy",
+      "allocation_reversed": "Đã hoàn lại: một khoản thu trên hóa đơn {invoice} đã được hoàn tác",
+      "other": "Đã hoàn lại"
+    },
+    "settle": "Quyết toán",
+    "settleDisabled": {
+      "notOwed": "Chỉ quyết toán được các khoản đã phát sinh. Hãy bỏ chọn các khoản còn lại.",
+      "agent": "Mỗi lần chỉ chọn các khoản của một đại diện bán hàng.",
+      "currency": "Mỗi lần chỉ chọn các khoản cùng một loại tiền.",
+      "total": "Các khoản này cộng lại bằng không nên không có gì để trả. Hãy chọn thêm khoản.",
+      "hidden": "Số tiền bị ẩn với vai trò của bạn."
+    },
+    "drafted": "Khoản thanh toán nháp cho {name}: {amount}",
+    "viewPayments": "Xem thanh toán",
+    "emptyTitle": "Chưa có hoa hồng",
+    "emptyBody": "Hoa hồng hiện ở đây khi hóa đơn của đơn hàng có đại diện bán hàng được thanh toán hoặc chốt."
   }
 }
