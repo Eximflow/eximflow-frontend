@@ -1074,5 +1074,26 @@
   "poDraft": {
     "button": "Draft with AI",
     "suggested": "Suggested by AI: buyer PO number and date. Review them, then attach."
+  },
+  "rep": {
+    "label": "Sales representative",
+    "none": "No representative",
+    "set": "Set representative",
+    "change": "Change",
+    "remove": "Remove",
+    "choose": "Choose a representative",
+    "agreement": "Agreement: {name}",
+    "noAgreement": "No agreement",
+    "noMatch": "No active agreement matches this order; commission won't be calculated.",
+    "saved": "Representative set on {ref}.",
+    "removed": "Representative removed from {ref}.",
+    "chooserTitle": "Which agreement applies?",
+    "chooserBody": "{name} has more than one agreement that covers this order. Choose the one to use.",
+    "candidate": "{name} · from {from}",
+    "candidateUntil": "{name} · {from} to {to}",
+    "useAgreement": "Use this agreement",
+    "conflict": "Someone changed this order while you were editing. Reload it and try again.",
+    "reload": "Reload order",
+    "editLabel": "Sales representative of {ref}"
   }
 }

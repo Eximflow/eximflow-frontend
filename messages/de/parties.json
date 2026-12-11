@@ -696,7 +696,8 @@
     "money": "Geld",
     "files": "Dateien",
     "messages": "Nachrichten",
-    "history": "Verlauf"
+    "history": "Verlauf",
+    "commission": "Provision"
   },
   "overview": {
     "attention": "Braucht Aufmerksamkeit",
@@ -832,5 +833,84 @@
   },
   "history": {
     "description": "Jede Änderung am Geschäftspartner, seinen Ansprechpartnern, Adressen, Bankkonten und Dokumentenregeln sowie wer sie vorgenommen hat."
+  },
+  "commission": {
+    "title": "Provisionsvereinbarungen",
+    "description": "Was dieser Vertreter an den Aufträgen verdient, die er bringt. Die passende Vereinbarung wird gewählt, wenn Sie ihn einem Kundenauftrag zuordnen.",
+    "add": "Vereinbarung hinzufügen",
+    "emptyTitle": "Noch keine Vereinbarungen",
+    "emptyBody": "Erfassen Sie die mit diesem Vertreter vereinbarten Konditionen, damit die Provision auf seinen Aufträgen berechnet werden kann.",
+    "scopeAll": "Alle Käufer und Länder",
+    "scopeBuyers": "{count, plural, one {# Käufer} other {# Käufer}}",
+    "buyerFallback": "Käufer",
+    "hiddenNote": "Sätze und Beträge sind für Ihre Rolle ausgeblendet, daher können Sie Vereinbarungen weder anlegen noch ändern.",
+    "basis": {
+      "fob_value": "% des FOB-Werts",
+      "invoice_value": "% des Rechnungswerts",
+      "fixed_per_unit": "Fixbetrag je Einheit",
+      "fixed_per_order": "Fixbetrag je Auftrag"
+    },
+    "terms": {
+      "fob_value": "{value} % des FOB-Werts",
+      "invoice_value": "{value} % des Rechnungswerts",
+      "fixed_per_unit": "{value} je Einheit",
+      "fixed_per_order": "{value} je Auftrag"
+    },
+    "earned": {
+      "payment_received": "Wenn der Käufer zahlt",
+      "invoice_finalised": "Wenn die Rechnung endgültig ist"
+    },
+    "status": {
+      "active": "Aktiv",
+      "suspended": "Ausgesetzt",
+      "ended": "Beendet"
+    },
+    "validFrom": "ab {date}",
+    "validTo": "bis {date}",
+    "edit": "Bearbeiten",
+    "editLabel": "{name} bearbeiten",
+    "archive": "Archivieren",
+    "archiveLabel": "{name} archivieren",
+    "addTitle": "Provisionsvereinbarung hinzufügen",
+    "addDescription": "Die mit diesem Vertreter vereinbarten Konditionen.",
+    "editTitle": "Provisionsvereinbarung bearbeiten",
+    "editDescription": "Änderungen gelten für Aufträge, die nach dem Speichern zugeordnet werden.",
+    "save": "Vereinbarung speichern",
+    "saved": "Vereinbarung gespeichert.",
+    "fields": {
+      "representative": "Handelsvertreter",
+      "name": "Name der Vereinbarung",
+      "namePlaceholder": "GCC 2027",
+      "basis": "Provisionsbasis",
+      "rate": "Satz",
+      "amount": "Betrag",
+      "currency": "Währung",
+      "earnedOn": "Verdient",
+      "validFrom": "Gültig ab",
+      "validTo": "Gültig bis",
+      "status": "Status",
+      "countries": "Bestimmungsländer",
+      "countriesHelp": "Zweibuchstabige Codes, durch Kommas getrennt. Leer lassen für alle Länder.",
+      "buyers": "Käufer",
+      "buyersHelp": "Leer lassen für alle Käufer.",
+      "notes": "Notizen"
+    },
+    "issues": {
+      "name_required": "Geben Sie der Vereinbarung einen Namen",
+      "valid_from_required": "Wählen Sie das Startdatum",
+      "dates_order": "Das Enddatum liegt vor dem Startdatum",
+      "rate_required": "Geben Sie den Satz ein",
+      "rate_range": "Der Satz muss über 0 und höchstens 100 liegen",
+      "amount_required": "Geben Sie den Betrag ein",
+      "amount_range": "Der Betrag muss über 0 liegen",
+      "currency_required": "Wählen Sie die Währung",
+      "country_invalid": "Verwenden Sie zweibuchstabige Ländercodes"
+    },
+    "archiveTitle": "Diese Vereinbarung archivieren?",
+    "archiveBody": "{name} wird archiviert. Solange offene Aufträge sie nutzen, kann sie nicht archiviert werden.",
+    "archiveConfirm": "Vereinbarung archivieren",
+    "archived": "Vereinbarung archiviert.",
+    "inUseTitle": "Offene Aufträge nutzen diese Vereinbarung noch",
+    "inUseBody": "Ordnen Sie diese Aufträge zuerst einer anderen Vereinbarung zu: {refs}."
   }
 }

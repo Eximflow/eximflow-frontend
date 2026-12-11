@@ -696,7 +696,8 @@
     "money": "Money",
     "files": "Files",
     "messages": "Messages",
-    "history": "History"
+    "history": "History",
+    "commission": "Commission"
   },
   "overview": {
     "attention": "Needs attention",
@@ -832,5 +833,84 @@
   },
   "history": {
     "description": "Every change to the party, its contacts, addresses, bank accounts and document rules, and who made it."
+  },
+  "commission": {
+    "title": "Commission agreements",
+    "description": "What this representative earns on the orders they bring. The matching agreement is picked when you set them on a sales order.",
+    "add": "Add agreement",
+    "emptyTitle": "No agreements yet",
+    "emptyBody": "Add the terms you agreed with this representative so commission can be worked out on their orders.",
+    "scopeAll": "All buyers and countries",
+    "scopeBuyers": "{count, plural, one {# buyer} other {# buyers}}",
+    "buyerFallback": "Buyer",
+    "hiddenNote": "Rates and amounts are hidden for your role, so you can't add or change agreements.",
+    "basis": {
+      "fob_value": "% of FOB value",
+      "invoice_value": "% of invoice value",
+      "fixed_per_unit": "Fixed per unit",
+      "fixed_per_order": "Fixed per order"
+    },
+    "terms": {
+      "fob_value": "{value}% of FOB value",
+      "invoice_value": "{value}% of invoice value",
+      "fixed_per_unit": "{value} per unit",
+      "fixed_per_order": "{value} per order"
+    },
+    "earned": {
+      "payment_received": "When the buyer pays",
+      "invoice_finalised": "When the invoice is final"
+    },
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "ended": "Ended"
+    },
+    "validFrom": "from {date}",
+    "validTo": "until {date}",
+    "edit": "Edit",
+    "editLabel": "Edit {name}",
+    "archive": "Archive",
+    "archiveLabel": "Archive {name}",
+    "addTitle": "Add commission agreement",
+    "addDescription": "The terms you agreed with this representative.",
+    "editTitle": "Edit commission agreement",
+    "editDescription": "Changes apply to orders set up after you save.",
+    "save": "Save agreement",
+    "saved": "Agreement saved.",
+    "fields": {
+      "representative": "Sales representative",
+      "name": "Agreement name",
+      "namePlaceholder": "GCC 2027",
+      "basis": "Commission basis",
+      "rate": "Rate",
+      "amount": "Amount",
+      "currency": "Currency",
+      "earnedOn": "Earned",
+      "validFrom": "Valid from",
+      "validTo": "Valid to",
+      "status": "Status",
+      "countries": "Destination countries",
+      "countriesHelp": "Two-letter codes, separated by commas. Leave empty for all countries.",
+      "buyers": "Buyers",
+      "buyersHelp": "Leave empty for all buyers.",
+      "notes": "Notes"
+    },
+    "issues": {
+      "name_required": "Name the agreement",
+      "valid_from_required": "Choose the start date",
+      "dates_order": "The end date is before the start date",
+      "rate_required": "Enter the rate",
+      "rate_range": "The rate must be above 0 and at most 100",
+      "amount_required": "Enter the amount",
+      "amount_range": "The amount must be above 0",
+      "currency_required": "Choose the currency",
+      "country_invalid": "Use two-letter country codes"
+    },
+    "archiveTitle": "Archive this agreement?",
+    "archiveBody": "{name} will be archived. It can't be archived while open orders use it.",
+    "archiveConfirm": "Archive agreement",
+    "archived": "Agreement archived.",
+    "inUseTitle": "Open orders still use this agreement",
+    "inUseBody": "Move these orders to another agreement first: {refs}."
   }
 }

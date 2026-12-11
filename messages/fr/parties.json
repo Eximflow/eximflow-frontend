@@ -696,7 +696,8 @@
     "money": "Argent",
     "files": "Fichiers",
     "messages": "Messages",
-    "history": "Historique"
+    "history": "Historique",
+    "commission": "Commission"
   },
   "overview": {
     "attention": "À traiter",
@@ -832,5 +833,84 @@
   },
   "history": {
     "description": "Chaque modification du tiers, de ses contacts, adresses, comptes bancaires et règles documentaires, et qui l’a faite."
+  },
+  "commission": {
+    "title": "Accords de commission",
+    "description": "Ce que ce représentant gagne sur les commandes qu'il apporte. L'accord correspondant est choisi lorsque vous l'associez à une commande client.",
+    "add": "Ajouter un accord",
+    "emptyTitle": "Aucun accord pour l'instant",
+    "emptyBody": "Ajoutez les conditions convenues avec ce représentant pour calculer la commission sur ses commandes.",
+    "scopeAll": "Tous les acheteurs et pays",
+    "scopeBuyers": "{count, plural, one {# acheteur} other {# acheteurs}}",
+    "buyerFallback": "Acheteur",
+    "hiddenNote": "Les taux et montants sont masqués pour votre rôle : vous ne pouvez ni ajouter ni modifier d'accords.",
+    "basis": {
+      "fob_value": "% de la valeur FOB",
+      "invoice_value": "% de la valeur facturée",
+      "fixed_per_unit": "Montant fixe par unité",
+      "fixed_per_order": "Montant fixe par commande"
+    },
+    "terms": {
+      "fob_value": "{value} % de la valeur FOB",
+      "invoice_value": "{value} % de la valeur facturée",
+      "fixed_per_unit": "{value} par unité",
+      "fixed_per_order": "{value} par commande"
+    },
+    "earned": {
+      "payment_received": "Quand l'acheteur paie",
+      "invoice_finalised": "Quand la facture est définitive"
+    },
+    "status": {
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "ended": "Terminé"
+    },
+    "validFrom": "à partir du {date}",
+    "validTo": "jusqu'au {date}",
+    "edit": "Modifier",
+    "editLabel": "Modifier {name}",
+    "archive": "Archiver",
+    "archiveLabel": "Archiver {name}",
+    "addTitle": "Ajouter un accord de commission",
+    "addDescription": "Les conditions convenues avec ce représentant.",
+    "editTitle": "Modifier l'accord de commission",
+    "editDescription": "Les modifications s'appliquent aux commandes associées après l'enregistrement.",
+    "save": "Enregistrer l'accord",
+    "saved": "Accord enregistré.",
+    "fields": {
+      "representative": "Représentant commercial",
+      "name": "Nom de l'accord",
+      "namePlaceholder": "GCC 2027",
+      "basis": "Base de commission",
+      "rate": "Taux",
+      "amount": "Montant",
+      "currency": "Devise",
+      "earnedOn": "Acquise",
+      "validFrom": "Valide à partir du",
+      "validTo": "Valide jusqu'au",
+      "status": "Statut",
+      "countries": "Pays de destination",
+      "countriesHelp": "Codes à deux lettres, séparés par des virgules. Laissez vide pour tous les pays.",
+      "buyers": "Acheteurs",
+      "buyersHelp": "Laissez vide pour tous les acheteurs.",
+      "notes": "Notes"
+    },
+    "issues": {
+      "name_required": "Donnez un nom à l'accord",
+      "valid_from_required": "Choisissez la date de début",
+      "dates_order": "La date de fin précède la date de début",
+      "rate_required": "Saisissez le taux",
+      "rate_range": "Le taux doit être supérieur à 0 et au plus 100",
+      "amount_required": "Saisissez le montant",
+      "amount_range": "Le montant doit être supérieur à 0",
+      "currency_required": "Choisissez la devise",
+      "country_invalid": "Utilisez des codes pays à deux lettres"
+    },
+    "archiveTitle": "Archiver cet accord ?",
+    "archiveBody": "{name} sera archivé. Il ne peut pas l'être tant que des commandes ouvertes l'utilisent.",
+    "archiveConfirm": "Archiver l'accord",
+    "archived": "Accord archivé.",
+    "inUseTitle": "Des commandes ouvertes utilisent encore cet accord",
+    "inUseBody": "Associez d'abord ces commandes à un autre accord : {refs}."
   }
 }

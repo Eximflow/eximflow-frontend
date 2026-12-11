@@ -1074,5 +1074,26 @@
   "poDraft": {
     "button": "Préremplir avec l’IA",
     "suggested": "Suggéré par l’IA : numéro et date du bon de commande de l’acheteur. Vérifiez, puis joignez-le."
+  },
+  "rep": {
+    "label": "Représentant commercial",
+    "none": "Aucun représentant",
+    "set": "Définir le représentant",
+    "change": "Changer",
+    "remove": "Retirer",
+    "choose": "Choisir un représentant",
+    "agreement": "Accord : {name}",
+    "noAgreement": "Aucun accord",
+    "noMatch": "Aucun accord actif ne correspond à cette commande ; la commission ne sera pas calculée.",
+    "saved": "Représentant défini sur {ref}.",
+    "removed": "Représentant retiré de {ref}.",
+    "chooserTitle": "Quel accord s'applique ?",
+    "chooserBody": "{name} a plus d'un accord couvrant cette commande. Choisissez celui à utiliser.",
+    "candidate": "{name} · à partir du {from}",
+    "candidateUntil": "{name} · du {from} au {to}",
+    "useAgreement": "Utiliser cet accord",
+    "conflict": "Quelqu'un a modifié cette commande pendant votre édition. Rechargez-la et réessayez.",
+    "reload": "Recharger la commande",
+    "editLabel": "Représentant commercial de {ref}"
   }
 }

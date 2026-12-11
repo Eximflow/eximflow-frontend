@@ -1074,5 +1074,26 @@
   "poDraft": {
     "button": "Redactar con IA",
     "suggested": "Sugerido por IA: número y fecha del pedido del comprador. Revíselos y adjúntelos."
+  },
+  "rep": {
+    "label": "Representante comercial",
+    "none": "Sin representante",
+    "set": "Asignar representante",
+    "change": "Cambiar",
+    "remove": "Quitar",
+    "choose": "Elegir un representante",
+    "agreement": "Acuerdo: {name}",
+    "noAgreement": "Sin acuerdo",
+    "noMatch": "Ningún acuerdo activo coincide con este pedido; no se calculará la comisión.",
+    "saved": "Representante asignado a {ref}.",
+    "removed": "Representante quitado de {ref}.",
+    "chooserTitle": "¿Qué acuerdo se aplica?",
+    "chooserBody": "{name} tiene más de un acuerdo que cubre este pedido. Elige el que se usará.",
+    "candidate": "{name} · desde el {from}",
+    "candidateUntil": "{name} · del {from} al {to}",
+    "useAgreement": "Usar este acuerdo",
+    "conflict": "Alguien cambió este pedido mientras lo editabas. Vuelve a cargarlo e inténtalo de nuevo.",
+    "reload": "Recargar pedido",
+    "editLabel": "Representante comercial de {ref}"
   }
 }

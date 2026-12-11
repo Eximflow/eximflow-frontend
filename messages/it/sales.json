@@ -1054,5 +1054,26 @@
       "save": "Salva decisione",
       "saved": "Decisione salvata per la riga {n}"
     }
+  },
+  "rep": {
+    "label": "Rappresentante commerciale",
+    "none": "Nessun rappresentante",
+    "set": "Imposta rappresentante",
+    "change": "Cambia",
+    "remove": "Rimuovi",
+    "choose": "Scegli un rappresentante",
+    "agreement": "Accordo: {name}",
+    "noAgreement": "Nessun accordo",
+    "noMatch": "Nessun accordo attivo corrisponde a questo ordine; la provvigione non verrà calcolata.",
+    "saved": "Rappresentante impostato su {ref}.",
+    "removed": "Rappresentante rimosso da {ref}.",
+    "chooserTitle": "Quale accordo si applica?",
+    "chooserBody": "{name} ha più di un accordo che copre questo ordine. Scegli quello da usare.",
+    "candidate": "{name} · dal {from}",
+    "candidateUntil": "{name} · dal {from} al {to}",
+    "useAgreement": "Usa questo accordo",
+    "conflict": "Qualcuno ha modificato questo ordine mentre lo modificavi. Ricaricalo e riprova.",
+    "reload": "Ricarica ordine",
+    "editLabel": "Rappresentante commerciale di {ref}"
   }
 }

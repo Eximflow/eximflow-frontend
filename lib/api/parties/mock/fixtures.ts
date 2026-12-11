@@ -4,6 +4,7 @@
  * details are invented; every identifier is computed to pass its check digits. Times are relative to now.
  */
 import { DAY, HOUR, fromNow } from "@/lib/api/core/mock";
+import { REPRESENTATIVE_ROLE } from "@/lib/api/commissions/types";
 import { DEMO_IDENTITIES, type DemoIdentity } from "@/lib/auth/demo";
 import type { Dependent } from "@/lib/api/core/errors";
 import type {
@@ -310,6 +311,12 @@ const SPECS: Spec[] = [
     taxIds: [{ type: "PIN", value: "P052345678Y" }], domains: ["eacis.example"], currency: "USD", channel: "email", language: "en", createdDaysAgo: 90,
     contacts: [["Certificates desk", null, "coc@eacis.example", "+254207654321", null, "email", "en", true]],
     addresses: [["registered", "Upper Hill Road, Block C", null, "Nairobi", "Nairobi", "00100", true]],
+  },
+  {
+    key: "gulf-reps", legal: "Gulf Trade Representatives Synthetic LLC", display: "Gulf Trade Representatives Synthetic", roles: [REPRESENTATIVE_ROLE], country: "AE",
+    taxIds: [], domains: ["gulf-trade-reps.example"], currency: "USD", channel: "email", language: "en", createdDaysAgo: 60,
+    contacts: [["Sample Representative Desk", null, "desk@gulf-trade-reps.example", "+97145550100", null, "email", "en", true]],
+    addresses: [["registered", "Sample Tower, Office 1", null, "Dubai", null, "00000", true]],
   },
   {
     key: "dup-rhein", legal: "Rhein-Chemie Handels GmbH", roles: ["customer"], country: "DE",
