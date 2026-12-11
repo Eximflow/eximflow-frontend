@@ -340,8 +340,7 @@
       "unknown": "Diese Datei konnte nicht gelesen werden"
     },
     "review": {
-      "empty": "Noch nichts zu prüfen.",
-      "reading": "Die Prüfung öffnet sich, wenn das Lesen beendet ist.",
+      "reading": "Neue Datensätze erscheinen hier, sobald jede Datei gelesen ist.",
       "line": "{kind} {count} zu prüfen",
       "kind": {
         "party": "Geschäftspartner",
@@ -439,7 +438,8 @@
         "value_too_long": "Bitte unter 2.000 Zeichen bleiben",
         "proposal_invalid": "{count, plural, one {# Feld vor dem Übernehmen korrigieren} other {# Felder vor dem Übernehmen korrigieren}}",
         "changed": "Von jemand anderem geändert — neu laden",
-        "reload": "Neu laden"
+        "reload": "Neu laden",
+        "duplicate_not_found": "Der vorhandene Datensatz ist nicht mehr verfügbar. Legen Sie diesen als neu an oder lehnen Sie ihn ab."
       },
       "fields": {
         "legal_name": "Rechtlicher Name",
@@ -490,7 +490,8 @@
         "template": "Nummernformat",
         "reset": "Zurücksetzen",
         "next_value": "Nächste Nummer"
-      }
+      },
+      "alreadyHaveShort": "Bereits in EximFlow"
     }
   }
 }

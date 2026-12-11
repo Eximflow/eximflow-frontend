@@ -47,7 +47,7 @@ export function BulkBar({ importId, ids, summary, onClear, onOutcome }: { import
         })
       : tx("review.bulk.summaryReject", { rejected: formatNumber(summary.results.filter((r) => !r.error && r.status === "rejected").length), failed: formatNumber(failed) });
   return (
-    <div role="region" aria-label={tx("review.bulk.label")} data-testid="bulk-bar" className="sticky bottom-0 z-30 -mx-4 flex flex-col gap-2 border-t border-hairline bg-panel px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 shadow-lift md:mx-0 md:rounded-card md:border">
+    <div role="region" aria-label={tx("review.bulk.label")} data-testid="bulk-bar" className="sticky bottom-0 z-[70] -mx-4 flex flex-col gap-2 border-t border-hairline bg-panel px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 shadow-lift md:mx-0 md:rounded-card md:border">
       {text && (
         <p role="status" data-testid="bulk-summary" className="m-0 text-[13px] font-medium text-ink">
           {text}

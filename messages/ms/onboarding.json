@@ -340,8 +340,7 @@
       "unknown": "Fail ini tidak dapat dibaca"
     },
     "review": {
-      "empty": "Belum ada apa-apa untuk disemak.",
-      "reading": "Semakan dibuka apabila pembacaan tamat.",
+      "reading": "Rekod baharu muncul di sini apabila setiap fail dibaca.",
       "line": "{kind}: {count} untuk disemak",
       "kind": {
         "party": "Rakan niaga",
@@ -439,7 +438,8 @@
         "value_too_long": "Kekalkan di bawah 2,000 aksara",
         "proposal_invalid": "{count, plural, one {Betulkan # medan sebelum menerima} other {Betulkan # medan sebelum menerima}}",
         "changed": "Diubah oleh orang lain — muat semula",
-        "reload": "Muat semula"
+        "reload": "Muat semula",
+        "duplicate_not_found": "Rekod sedia ada tidak lagi tersedia. Tambah yang ini sebagai baharu atau tolak."
       },
       "fields": {
         "legal_name": "Nama sah",
@@ -490,7 +490,8 @@
         "template": "Format nombor",
         "reset": "Ditetapkan semula",
         "next_value": "Nombor seterusnya"
-      }
+      },
+      "alreadyHaveShort": "Sudah ada dalam EximFlow"
     }
   }
 }

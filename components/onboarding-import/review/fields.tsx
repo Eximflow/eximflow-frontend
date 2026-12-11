@@ -81,7 +81,7 @@ export function SourceNote({ proposal }: { proposal: Pick<OnboardingProposal, "s
       </span>
     );
   return (
-    <span className="text-[12px] text-ink-4" data-testid="proposal-source" data-source={proposal.source}>
+    <span className="text-[12px] text-ink-3" data-testid="proposal-source" data-source={proposal.source}>
       {tx(proposal.source === "tally" ? "review.source.tally" : "review.source.rules")}
     </span>
   );

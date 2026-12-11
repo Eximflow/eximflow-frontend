@@ -340,8 +340,7 @@
       "unknown": "File ini tidak dapat dibaca"
     },
     "review": {
-      "empty": "Belum ada yang perlu diperiksa.",
-      "reading": "Pemeriksaan terbuka setelah pembacaan selesai.",
+      "reading": "Data baru muncul di sini saat setiap file selesai dibaca.",
       "line": "{kind}: {count} perlu diperiksa",
       "kind": {
         "party": "Mitra",
@@ -439,7 +438,8 @@
         "value_too_long": "Gunakan kurang dari 2.000 karakter",
         "proposal_invalid": "{count, plural, other {Perbaiki # kolom sebelum menerima}}",
         "changed": "Diubah oleh orang lain — muat ulang",
-        "reload": "Muat ulang"
+        "reload": "Muat ulang",
+        "duplicate_not_found": "Data yang ada sudah tidak tersedia. Tambahkan yang ini sebagai baru atau tolak."
       },
       "fields": {
         "legal_name": "Nama hukum",
@@ -490,7 +490,8 @@
         "template": "Format nomor",
         "reset": "Diatur ulang",
         "next_value": "Nomor berikutnya"
-      }
+      },
+      "alreadyHaveShort": "Sudah ada di EximFlow"
     }
   }
 }

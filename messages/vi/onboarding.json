@@ -340,8 +340,7 @@
       "unknown": "Không đọc được tệp này"
     },
     "review": {
-      "empty": "Chưa có gì để kiểm tra.",
-      "reading": "Phần kiểm tra mở ra khi việc đọc xong.",
+      "reading": "Bản ghi mới sẽ xuất hiện ở đây khi từng tệp được đọc xong.",
       "line": "{kind}: {count} cần kiểm tra",
       "kind": {
         "party": "Đối tác",
@@ -439,7 +438,8 @@
         "value_too_long": "Giữ dưới 2.000 ký tự",
         "proposal_invalid": "{count, plural, one {Sửa # trường trước khi chấp nhận} other {Sửa # trường trước khi chấp nhận}}",
         "changed": "Đã được người khác thay đổi — hãy tải lại",
-        "reload": "Tải lại"
+        "reload": "Tải lại",
+        "duplicate_not_found": "Bản ghi có sẵn không còn khả dụng. Hãy thêm bản ghi này làm bản ghi mới hoặc từ chối."
       },
       "fields": {
         "legal_name": "Tên pháp lý",
@@ -490,7 +490,8 @@
         "template": "Định dạng số",
         "reset": "Đặt lại",
         "next_value": "Số tiếp theo"
-      }
+      },
+      "alreadyHaveShort": "Đã có trong EximFlow"
     }
   }
 }

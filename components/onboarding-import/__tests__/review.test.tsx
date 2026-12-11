@@ -82,7 +82,7 @@ describe("IMX-05 review: list (AC1)", () => {
     expect(rows()[0]).toHaveTextContent("Northwind Trading GmbH");
     const north = rowOf("Northwind Trading GmbH");
     expect(north).toHaveTextContent("Seen in 14 files");
-    expect(north).toHaveTextContent("Hamburg · DE");
+    expect(north).toHaveTextContent("Hamburg, Germany");
     expect(north.querySelector("[data-ai-mark]")).toBeTruthy();
     expect(north).toHaveTextContent("90% confident");
     expect(north).toHaveTextContent("1 warning");
@@ -90,7 +90,10 @@ describe("IMX-05 review: list (AC1)", () => {
     expect(alNoor).toHaveTextContent("From your Tally export");
     expect(alNoor.querySelector("[data-ai-mark]")).toBeNull();
     expect(alNoor).toHaveTextContent("Possible duplicate");
-    expect(alNoor).toHaveTextContent("Already in EximFlow: Al Noor Trading LLC");
+    // the backend names a duplicate by type and id only: no label to show
+    expect(alNoor).toHaveTextContent("Already in EximFlow");
+    expect(alNoor).not.toHaveTextContent("Unnamed record");
+    expect(within(alNoor).getByRole("link", { name: "Open record" }).getAttribute("href")).toMatch(/^\/parties\//);
     expect(rowOf("Sunrise Foods")).toHaveTextContent("1 error");
     expect(rowOf("Pacific Rim Imports")).toHaveTextContent("Read from the document text");
     // other kind, other query
@@ -199,10 +202,12 @@ describe("IMX-05 review: detail and edit (AC2, AC3)", () => {
     await waitFor(() => expect(within(screen.getByRole("dialog")).getByLabelText("City")).toHaveValue("Bremen"));
     expect(within(screen.getByRole("dialog")).getByLabelText("City")).not.toHaveAttribute("data-low-confidence");
     expect(screen.getByRole("dialog")).toHaveTextContent(rv.edited);
+    // the reading's doubt about the old city is gone with the old city
+    expect(screen.getByRole("dialog")).not.toHaveTextContent("50% confident");
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     // the row behind shows the saved value
-    expect(rowOf("Northwind Trading GmbH")).toHaveTextContent("Bremen \u00b7 DE");
+    expect(rowOf("Northwind Trading GmbH")).toHaveTextContent("Bremen, Germany");
 
     await openRow("Northwind Trading GmbH");
     const refusals: [ReturnType<typeof problem>, string][] = [
@@ -230,7 +235,7 @@ describe("IMX-05 review: detail and edit (AC2, AC3)", () => {
     expect(number).toHaveAttribute("readonly");
     expect(within(bank).getByLabelText("IBAN")).toHaveAttribute("readonly");
     expect(within(bank).getByLabelText("SWIFT/BIC")).not.toHaveAttribute("readonly");
-    expect(bank).toHaveTextContent("A/c No. •••• 3000");
+    expect(within(bank).getAllByTestId("proposal-evidence")[0]).toHaveTextContent("•••• 3000");
     fireEvent.change(within(bank).getByLabelText("Bank name"), { target: { value: "ICICI Bank" } });
     sent.length = 0;
     refuse = null;
@@ -330,6 +335,29 @@ describe("IMX-05 review: accept, link, reject (AC4, AC5)", () => {
   });
 });
 
+describe("IMX-05 review: refusals in words", () => {
+  it("ac4_duplicate_link_or_new: a 422 duplicate_not_found says the existing record is gone; the reading note shows only when nothing is proposed yet", async () => {
+    await readEverything();
+    defineMockOp("accept_onboarding_proposal", () => {
+      throw problem(422, "The existing record this matches isn't available any more.", { code: "duplicate_not_found" });
+    });
+    renderWithProviders(<Harness />);
+    fireEvent.click(await screen.findByRole("button", { name: "Link Al Noor Trading LLC to the existing record" }));
+    await waitFor(() => expect(rowOf("Al Noor Trading LLC")).toHaveTextContent(rv.errors.duplicate_not_found));
+    cleanup();
+    // files still being read, one record proposed, a filter that matches nothing: no reading note under the empty list
+    resetSetupMocks();
+    registerOnboardingImportMockOps();
+    registerProposalsMockOps();
+    await proposalsMock.seed(OPEN_BATCH_ID, [{ kind: "party", values: { legal_name: "Only One", country: "AE" } }]);
+    renderWithProviders(<Harness />);
+    await screen.findByRole("button", { name: "Review Only One" });
+    fireEvent.click(screen.getByRole("checkbox", { name: rv.filter.duplicates }));
+    expect(await screen.findByText(rv.emptyFiltered)).toBeInTheDocument();
+    expect(screen.queryByText(rv.reading)).toBeNull();
+  });
+});
+
 describe("IMX-05 review: bulk (AC6)", () => {
   it("ac6_bulk_partial_results: one decide call in order, the summary counts, failed rows stay selected with their error", async () => {
     await readEverything();
@@ -362,6 +390,20 @@ describe("IMX-05 review: bulk (AC6)", () => {
     await waitFor(() => expect(screen.getByTestId("bulk-summary")).toHaveTextContent("1 rejected · 0 need fixing"));
     expect(calls[1]).toMatchObject({ decision: "reject", as_new: false });
     expect(rowOf("Sunrise Foods")).toHaveTextContent("Rejected");
+  });
+
+  it("ac6_bulk_partial_results: a row someone else already decided shows its decided state and leaves the selection", async () => {
+    await readEverything();
+    renderWithProviders(<Harness />);
+    await screen.findByRole("button", { name: "Review Pacific Rim Imports" });
+    const p = (await callOp("list_onboarding_proposals", { path: { onboarding_import_id: OPEN_BATCH_ID }, query: { kind: "party" } })).items.find((x) => x.values.legal_name === "Pacific Rim Imports")!;
+    await callOp("reject_onboarding_proposal", { path: { onboarding_import_id: OPEN_BATCH_ID, proposal_id: p.id }, ifMatch: 'W/"1"' });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Pacific Rim Imports" }));
+    fireEvent.click(within(screen.getByTestId("bulk-bar")).getByRole("button", { name: "Accept selected" }));
+    await waitFor(() => expect(rowOf("Pacific Rim Imports")).toHaveTextContent("Rejected"));
+    expect(rowOf("Pacific Rim Imports")).toHaveTextContent(rv.errors.proposal_decided);
+    expect(screen.getByTestId("bulk-summary")).toHaveTextContent("0 created · 0 linked · 1 need fixing");
+    await waitFor(() => expect(screen.getByTestId("bulk-bar")).not.toHaveTextContent("selected"));
   });
 
   it("ac6_bulk_partial_results: Select all on this page, and the 201st row can't be ticked", async () => {

@@ -340,8 +340,7 @@
       "unknown": "이 파일을 읽을 수 없었습니다"
     },
     "review": {
-      "empty": "아직 검토할 항목이 없습니다.",
-      "reading": "읽기가 끝나면 검토가 열립니다.",
+      "reading": "파일을 읽을 때마다 새 레코드가 여기에 나타납니다.",
       "line": "{kind} 확인 대기 {count}건",
       "kind": {
         "party": "거래처",
@@ -439,7 +438,8 @@
         "value_too_long": "2,000자 이내로 입력하세요",
         "proposal_invalid": "{count, plural, other {수락하기 전에 필드 #개를 수정하세요}}",
         "changed": "다른 사람이 변경했습니다. 새로 고치세요",
-        "reload": "새로 고침"
+        "reload": "새로 고침",
+        "duplicate_not_found": "기존 레코드를 더 이상 사용할 수 없습니다. 이 항목을 새로 추가하거나 거절하세요."
       },
       "fields": {
         "legal_name": "법적 명칭",
@@ -490,7 +490,8 @@
         "template": "번호 형식",
         "reset": "초기화 시점",
         "next_value": "다음 번호"
-      }
+      },
+      "alreadyHaveShort": "EximFlow에 이미 있음"
     }
   }
 }

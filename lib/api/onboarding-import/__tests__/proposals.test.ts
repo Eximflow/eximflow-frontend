@@ -48,6 +48,10 @@ describe("onboarding import proposals: operations", () => {
     await expect(callOp("edit_onboarding_proposal", { path: { onboarding_import_id: OPEN_BATCH_ID, proposal_id: p.id }, body: { values: { city: "Kiel" } } })).rejects.toMatchObject({ status: 428 });
     // masked values are never sent back
     expect(changedValues({ values: { iban: "•••• 1234" } }, { iban: "DE00" }, new Set(["iban"]))).toEqual({});
+    // the body is validated before the record is looked at: an empty edit is a 422 even without If-Match
+    await expect(callOp("edit_onboarding_proposal", { path: { onboarding_import_id: OPEN_BATCH_ID, proposal_id: p.id }, body: { values: {} } })).rejects.toMatchObject({ status: 422 });
+    // field confidence is the reading's, not the person's: an edit leaves it as the backend does
+    expect(next.field_confidence).toEqual(p.field_confidence);
     // the backend's checks, in its order: unknown field, then too long
     await expect(editProposal(next, { colour: "red", city: "x".repeat(2001) })).rejects.toMatchObject({ status: 422, code: "field_unknown" });
     await expect(editProposal(next, { city: "x".repeat(2001) })).rejects.toMatchObject({ status: 422, code: "value_too_long" });
@@ -73,7 +77,8 @@ describe("onboarding import proposals: operations", () => {
     await expect(acceptProposal(north)).rejects.toMatchObject({ status: 409, code: "proposal_decided" });
 
     const dup = await named(OPEN_BATCH_ID, "Al Noor Trading LLC");
-    expect(dup.duplicate_of).toMatchObject({ label: "Al Noor Trading LLC" });
+    // like the backend, a duplicate names its record by type and id only
+    expect(dup.duplicate_of).toMatchObject({ type: "party", label: null });
     const linked = await acceptProposal(dup, false);
     expect(linked).toMatchObject({ status: "linked", created_record: { id: dup.duplicate_of!.id } });
     const second = (await proposalsMock.seed(OPEN_BATCH_ID, [{ kind: "party", values: { legal_name: "Al Noor Trading FZE", country: "AE" }, duplicate_of: dup.duplicate_of }]))[0]!;
@@ -128,9 +133,9 @@ describe("onboarding import proposals: operations", () => {
       requests += 1;
       return proposalsMock.decide(init.path!.onboarding_import_id, init.body);
     });
-    expect(() => decideProposals(OPEN_BATCH_ID, "accept", seeded.map((p) => p.id))).toThrow(RangeError);
-    expect(() => decideProposals(OPEN_BATCH_ID, "accept", [])).toThrow(RangeError);
-    expect(() => decideProposals(OPEN_BATCH_ID, "accept", [seeded[0]!.id, seeded[0]!.id])).toThrow(RangeError);
+    await expect(decideProposals(OPEN_BATCH_ID, "accept", seeded.map((p) => p.id))).rejects.toThrow(RangeError);
+    await expect(decideProposals(OPEN_BATCH_ID, "accept", [])).rejects.toThrow(RangeError);
+    await expect(decideProposals(OPEN_BATCH_ID, "accept", [seeded[0]!.id, seeded[0]!.id])).rejects.toThrow(RangeError);
     expect(requests).toBe(0);
 
     const [a, b, c] = (await proposalsMock.seed(OPEN_BATCH_ID, [
@@ -195,7 +200,8 @@ describe("onboarding import proposals: operations", () => {
     asRole("admin");
     const masked = await named(OPEN_BATCH_ID, "Main account");
     expect(masked.values.account_number).toBe("•••• 3000");
-    expect(masked.evidence[0]!.quote).toBe("A/c No. •••• 3000");
+    // the backend masks the whole quote: four bullets and the last four letters or digits
+    expect(masked.evidence[0]!.quote).toBe("•••• 3000");
     expect(masked.values.swift_bic).toBe("HDFCINBB");
     // unknown ids and imports
     await expect(callOp("get_onboarding_proposal", { path: { onboarding_import_id: OPEN_BATCH_ID, proposal_id: "00000000-0000-4000-8000-0000000000ff" } })).rejects.toMatchObject({ status: 404, code: "proposal_not_found" });

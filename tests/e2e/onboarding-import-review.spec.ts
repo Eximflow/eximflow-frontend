@@ -42,7 +42,7 @@ test("edit, accept, link a duplicate, then reject in bulk", async ({ page }, inf
   const north = row(page, "Northwind Trading GmbH");
   await expect(north).toContainText("Seen in 14 files");
   await expect(north).toContainText("90% confident");
-  await expect(row(page, "Al Noor Trading LLC")).toContainText("Already in EximFlow: Al Noor Trading LLC");
+  await expect(row(page, "Al Noor Trading LLC")).toContainText("Already in EximFlow");
   if (phone) await noSidewaysScroll(page);
 
   // edit: open the sheet, change the city, save, then accept
@@ -82,7 +82,19 @@ test("edit, accept, link a duplicate, then reject in bulk", async ({ page }, inf
   const bar = page.getByTestId("bulk-bar");
   await expect(bar).toContainText("2 selected");
   const reject = bar.getByRole("button", { name: "Reject selected", exact: true });
-  if (phone) expect((await reject.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  if (phone) {
+    expect((await reject.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    // the bar is inside the screen and nothing (a bottom tab bar) sits over its buttons
+    const viewport = page.viewportSize()!;
+    const box = (await bar.boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height + 1);
+    const covered = await reject.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return !(top && el.contains(top));
+    });
+    expect(covered).toBe(false);
+  }
   await reject.click();
   await expect(page.getByTestId("bulk-summary")).toHaveText("2 rejected · 0 need fixing");
   await expect(row(page, "Pacific Rim Imports")).toContainText("Rejected");

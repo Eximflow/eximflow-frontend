@@ -340,8 +340,7 @@
       "unknown": "無法讀取此檔案"
     },
     "review": {
-      "empty": "暫時沒有待核對的內容。",
-      "reading": "讀取完成後將開放核對。",
+      "reading": "每讀完一個檔案，新記錄就會出現在這裡。",
       "line": "{kind} 待核對 {count} 項",
       "kind": {
         "party": "客戶及夥伴",
@@ -439,7 +438,8 @@
         "value_too_long": "請控制在 2,000 個字元以內",
         "proposal_invalid": "{count, plural, other {接受前請修正 # 個欄位}}",
         "changed": "已被其他人變更，請重新載入",
-        "reload": "重新載入"
+        "reload": "重新載入",
+        "duplicate_not_found": "現有記錄已無法使用。請將此筆新增為新記錄，或拒絕它。"
       },
       "fields": {
         "legal_name": "法定名稱",
@@ -490,7 +490,8 @@
         "template": "編號格式",
         "reset": "重置週期",
         "next_value": "下一個編號"
-      }
+      },
+      "alreadyHaveShort": "EximFlow 中已有"
     }
   }
 }

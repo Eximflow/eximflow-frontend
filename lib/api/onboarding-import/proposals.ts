@@ -141,8 +141,8 @@ export function rejectProposal(p: Pick<OnboardingProposal, "id" | "onboarding_im
  * error that kept it undecided (one refusal doesn't undo the others). Bulk accept never sends `as_new: true`.
  */
 export function decideProposals(importId: string, decision: ProposalDecision, ids: readonly string[]): Promise<DecideResults> {
-  if (ids.length < 1 || ids.length > MAX_DECIDE) throw new RangeError(`Decide takes 1 to ${MAX_DECIDE} proposals at a time.`);
-  if (new Set(ids).size !== ids.length) throw new RangeError("Each proposal can be listed only once.");
+  if (ids.length < 1 || ids.length > MAX_DECIDE) return Promise.reject(new RangeError(`Decide takes 1 to ${MAX_DECIDE} proposals at a time.`));
+  if (new Set(ids).size !== ids.length) return Promise.reject(new RangeError("Each proposal can be listed only once."));
   return callOp("decide_onboarding_proposals", { path: ID(importId), body: { decision, ids: [...ids], as_new: false } });
 }
 
@@ -226,8 +226,10 @@ export function useDecideMany(importId: string) {
     decide: async (decision: ProposalDecision, ids: readonly string[]): Promise<DecideResults> => {
       if (ids.length < 1 || ids.length > MAX_DECIDE) throw new RangeError(`Decide takes 1 to ${MAX_DECIDE} proposals at a time.`);
       const res = await m.mutateAsync({ path: ID(importId), body: { decision, ids: [...ids], as_new: false } });
-      for (const r of res.results) if (!r.error && r.status) patchProposal(client, { id: r.id, onboarding_import_id: importId, status: r.status });
-      await refreshAfterDecision(client, importId);
+      // A row someone else already decided comes back with an error and its decided status: show that status too.
+      for (const r of res.results) if (r.status && r.status !== "proposed") patchProposal(client, { id: r.id, onboarding_import_id: importId, status: r.status });
+      const stale = res.results.some((r) => r.error?.code === "proposal_not_found");
+      await refreshAfterDecision(client, importId, stale);
       return res;
     },
   };

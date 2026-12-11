@@ -340,8 +340,7 @@
       "unknown": "Bu dosya okunamadı"
     },
     "review": {
-      "empty": "Henüz kontrol edilecek bir şey yok.",
-      "reading": "Kontrol, okuma bittiğinde açılır.",
+      "reading": "Her dosya okundukça yeni kayıtlar burada görünür.",
       "line": "{kind}: {count} kontrol bekliyor",
       "kind": {
         "party": "Cariler",
@@ -439,7 +438,8 @@
         "value_too_long": "2.000 karakterin altında tutun",
         "proposal_invalid": "{count, plural, one {Kabul etmeden önce # alanı düzeltin} other {Kabul etmeden önce # alanı düzeltin}}",
         "changed": "Başka biri değiştirdi — yeniden yükleyin",
-        "reload": "Yeniden yükle"
+        "reload": "Yeniden yükle",
+        "duplicate_not_found": "Mevcut kayıt artık kullanılamıyor. Bunu yeni olarak ekleyin veya reddedin."
       },
       "fields": {
         "legal_name": "Ticari unvan",
@@ -490,7 +490,8 @@
         "template": "Numara biçimi",
         "reset": "Sıfırlanma",
         "next_value": "Sonraki numara"
-      }
+      },
+      "alreadyHaveShort": "EximFlow'da zaten var"
     }
   }
 }

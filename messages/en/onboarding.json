@@ -340,8 +340,7 @@
       "unknown": "This file couldn't be read"
     },
     "review": {
-      "empty": "Nothing to review yet.",
-      "reading": "Review opens when reading finishes.",
+      "reading": "New records appear here as each file is read.",
       "line": "{kind} {count} to review",
       "kind": {
         "party": "Parties",
@@ -439,7 +438,8 @@
         "value_too_long": "Keep it under 2,000 characters",
         "proposal_invalid": "{count, plural, one {Fix # field before accepting} other {Fix # fields before accepting}}",
         "changed": "Changed by someone else — reload",
-        "reload": "Reload"
+        "reload": "Reload",
+        "duplicate_not_found": "The existing record is no longer available. Add this one as new or reject it."
       },
       "fields": {
         "legal_name": "Legal name",
@@ -490,7 +490,8 @@
         "template": "Number format",
         "reset": "Restarts",
         "next_value": "Next number"
-      }
+      },
+      "alreadyHaveShort": "Already in EximFlow"
     }
   }
 }

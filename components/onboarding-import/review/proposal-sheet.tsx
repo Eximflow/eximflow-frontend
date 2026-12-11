@@ -115,7 +115,7 @@ export function ProposalSheet({ proposal, closed, onClose }: { proposal: Onboard
           </p>
         )}
         {proposal.duplicate_of && !decided && (
-          <Callout tone="info" title={tx("review.alreadyHave", { label: proposal.duplicate_of.label ?? tx("review.untitled") })}>
+          <Callout tone="info" title={proposal.duplicate_of.label ? tx("review.alreadyHave", { label: proposal.duplicate_of.label }) : tx("review.alreadyHaveShort")}>
             {proposal.duplicate_reason}
             {recordHref(proposal.duplicate_of) && (
               <Link href={recordHref(proposal.duplicate_of)!} className="ms-2 font-medium text-action hover:underline">
@@ -138,12 +138,13 @@ export function ProposalSheet({ proposal, closed, onClose }: { proposal: Onboard
             const errs = issues(field, proposal.errors);
             const warns = issues(field, proposal.warnings);
             const conf = proposal.field_confidence[field];
-            const low = conf != null && conf < LOW_FIELD_CONFIDENCE && !!(proposal.values[field] ?? "");
             const edited = proposal.edited_fields.includes(field);
+            // The reading was unsure of the old value: once the person has typed their own, there is nothing to check.
+            const low = !edited && conf != null && conf < LOW_FIELD_CONFIDENCE && !!(proposal.values[field] ?? "");
             const isMasked = masked.has(field);
             const hint = [
               edited ? <span key="e" className="font-medium text-ink-3">{tx("review.edited")}</span> : null,
-              conf != null && proposal.source === "ai" ? <Confidence key="c" value={conf} threshold={LOW_FIELD_CONFIDENCE} /> : null,
+              conf != null && !edited && proposal.source === "ai" ? <Confidence key="c" value={conf} threshold={LOW_FIELD_CONFIDENCE} /> : null,
               isMasked ? <span key="m">{tx("review.sheet.masked")}</span> : null,
               ...warns.map((w, i) => (
                 <span key={`w${i}`} className={cn(isSuggestion(w) ? "text-ink-3" : "text-warn-ink")}>

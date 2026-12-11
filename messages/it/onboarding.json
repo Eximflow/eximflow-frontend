@@ -340,8 +340,7 @@
       "unknown": "Questo file non si è potuto leggere"
     },
     "review": {
-      "empty": "Ancora niente da controllare.",
-      "reading": "Il controllo si apre quando la lettura è terminata.",
+      "reading": "I nuovi record compaiono qui man mano che ogni file viene letto.",
       "line": "{kind}: {count} da controllare",
       "kind": {
         "party": "Soggetti",
@@ -439,7 +438,8 @@
         "value_too_long": "Resta sotto i 2.000 caratteri",
         "proposal_invalid": "{count, plural, one {Correggi # campo prima di accettare} other {Correggi # campi prima di accettare}}",
         "changed": "Modificato da qualcun altro: ricarica",
-        "reload": "Ricarica"
+        "reload": "Ricarica",
+        "duplicate_not_found": "Il record esistente non è più disponibile. Aggiungi questo come nuovo oppure rifiutalo."
       },
       "fields": {
         "legal_name": "Ragione sociale",
@@ -490,7 +490,8 @@
         "template": "Formato del numero",
         "reset": "Si azzera",
         "next_value": "Numero successivo"
-      }
+      },
+      "alreadyHaveShort": "Già in EximFlow"
     }
   }
 }

@@ -7,6 +7,7 @@ import { ErrorPanel } from "@/components/patterns";
 import { Button, Callout, Checkbox, EmptyState, Segmented, StatusLabel } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { formatNumber } from "@/lib/format";
+import { useLocale } from "@/lib/i18n";
 import {
   MAX_DECIDE,
   PROPOSAL_KINDS,
@@ -27,11 +28,32 @@ type StatusChoice = ProposalStatus | "all";
 const STATUS_CHOICES: readonly StatusChoice[] = ["proposed", "all", "created", "linked", "rejected"];
 
 /** The second line of a row: where the party is, the HS code, the bank, the number format. */
-function subtitleOf(p: OnboardingProposal): string {
+function subtitleOf(p: OnboardingProposal, country: (code: string | undefined) => string | undefined): string {
   const v = p.values;
-  const parts =
-    p.kind === "party" ? [v.city, v.country] : p.kind === "product" ? [v.sku, v.hs_code] : p.kind === "company_registration" ? [v.country, v.issuer] : p.kind === "company_bank_account" ? [v.bank_name, v.account_number] : [v.template];
+  if (p.kind === "party") return [v.city, country(v.country)].filter(Boolean).join(", ");
+  const parts = p.kind === "product" ? [v.sku, v.hs_code] : p.kind === "company_registration" ? [country(v.country), v.issuer] : p.kind === "company_bank_account" ? [v.bank_name, v.account_number] : [v.template];
   return parts.filter(Boolean).join(" · ");
+}
+
+/** A country code as the country's name in the current language (the code itself when it isn't one). */
+function useCountryName() {
+  const locale = useLocale();
+  return useMemo(() => {
+    let names: Intl.DisplayNames | null = null;
+    try {
+      names = new Intl.DisplayNames([locale], { type: "region" });
+    } catch {
+      names = null;
+    }
+    return (code: string | undefined) => {
+      if (!code) return undefined;
+      try {
+        return names?.of(code.toUpperCase()) ?? code;
+      } catch {
+        return code;
+      }
+    };
+  }, [locale]);
 }
 
 export function ReviewList({ batch }: { batch: OnboardingImport }) {
@@ -124,9 +146,7 @@ export function ReviewList({ batch }: { batch: OnboardingImport }) {
       ) : list.query.isPending ? (
         <div className="skeleton h-40 rounded-card" aria-busy="true" aria-label={tx("review.loading")} />
       ) : items.length === 0 ? (
-        <EmptyState title={tx(status === "proposed" && !hasErrors && !duplicates ? (batch.reading ? "review.emptyReading" : "review.emptyDone") : "review.emptyFiltered")} drawing="doc" compact>
-          {batch.reading ? tx("review.reading") : undefined}
-        </EmptyState>
+        <EmptyState title={tx(status === "proposed" && !hasErrors && !duplicates ? (batch.reading ? "review.emptyReading" : "review.emptyDone") : "review.emptyFiltered")} drawing="doc" compact />
       ) : (
         <>
           {!closed && selectable.length > 0 && (
@@ -173,7 +193,8 @@ function ReviewRow({ proposal: p, closed, selected, limitReached, failure, onSel
   const { tx } = useOiT();
   const [error, setError] = useState<string | null>(null);
   const name = proposalName(p) || tx("review.untitled");
-  const sub = subtitleOf(p);
+  const country = useCountryName();
+  const sub = subtitleOf(p, country);
   const decided = p.status !== "proposed";
   const href = recordHref(p.created_record ?? (p.status === "linked" ? p.duplicate_of : null));
   const blocked = !closed && !decided && !selected && limitReached;
@@ -207,7 +228,7 @@ function ReviewRow({ proposal: p, closed, selected, limitReached, failure, onSel
           {p.duplicate_of && !decided && (
             <span className="flex flex-wrap items-center gap-x-2 text-[12.5px] text-ink-2" data-testid="duplicate-note">
               <StatusLabel tone="warn">{tx("review.duplicate")}</StatusLabel>
-              {tx("review.alreadyHave", { label: p.duplicate_of.label ?? tx("review.untitled") })}
+              {p.duplicate_of.label ? tx("review.alreadyHave", { label: p.duplicate_of.label }) : tx("review.alreadyHaveShort")}
               {recordHref(p.duplicate_of) && (
                 <Link href={recordHref(p.duplicate_of)!} className="font-medium text-action hover:underline">
                   {tx("review.openRecord")}

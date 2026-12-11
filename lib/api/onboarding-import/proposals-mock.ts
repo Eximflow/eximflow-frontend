@@ -43,7 +43,11 @@ export function resetProposalsMock(): void {
 }
 onMockReset(resetProposalsMock);
 
-const mask = (v: string) => (v ? `•••• ${v.slice(-4)}` : v);
+/** The backend's `mask()`: four bullets and the last four letters or digits (the whole text is replaced). */
+const mask = (v: string) => {
+  const tail = v.replace(/[^\p{L}\p{N}]/gu, "").slice(-4);
+  return "••••" + (tail.length === 4 ? ` ${tail}` : "");
+};
 const issue = (field: string, code: string, message: string): ProposalFieldIssue => ({ field, code, message });
 
 /** The shared checks on the current values: required fields; a warning about a field the person edited is dropped. */
@@ -104,7 +108,7 @@ function generate(batchId: string, kind: ProposalKind, i: number): Row {
       return blank(batchId, kind, {
         occurrences: 9,
         values: { legal_name: "Al Noor Trading LLC", roles: "customer", country: "AE", city: "Dubai" },
-        duplicate_of: { type: "party", id: fixtureId(58, 1), label: "Al Noor Trading LLC" },
+        duplicate_of: { type: "party", id: fixtureId(58, 1), label: null },
         duplicate_reason: "Same legal name and country",
         evidence: quote("legal_name", "Al Noor Trading LLC"),
       });
@@ -192,7 +196,7 @@ function read(r: Row): OnboardingProposal {
   p.edited_fields = DECIDED.has(p.status) ? p.edited_fields : [...r.edits].sort();
   if (p.kind === "company_bank_account" && !actorCan("bank:reveal")) {
     for (const k of Object.keys(p.values)) if (MASKED_BANK_FIELDS.has(k)) p.values[k] = mask(p.values[k]!);
-    p.evidence = p.evidence.map((e) => ({ ...e, quote: e.quote.replace(/\d{5,}/g, (m) => mask(m)) }));
+    p.evidence = p.evidence.map((e) => ({ ...e, quote: mask(e.quote) }));
   }
   return p;
 }
@@ -265,13 +269,14 @@ export const proposalsMock = {
   },
   async edit(importId: string, id: string, values: Record<string, string | null> | undefined, ifMatch: string | undefined) {
     requirePermission("master:write");
+    // Body validation comes before every 404, 409 and 412 (the backend's request model).
+    const entries = Object.entries(values ?? {});
+    if (entries.length < 1 || entries.length > 40) throw invalidField("values", "Send between 1 and 40 fields.");
     const { base, rows } = await batchOf(importId);
     const r = find(rows, importId, id);
     if (base.status === "closed") throw closed();
     ensureUndecided(r);
     checkIfMatch(r.p.version, ifMatch);
-    const entries = Object.entries(values ?? {});
-    if (entries.length < 1 || entries.length > 40) throw invalidField("values", "Send between 1 and 40 fields.");
     const allowed = PROPOSAL_FIELDS[r.p.kind];
     for (const [name, value] of entries) {
       if (!allowed.includes(name)) throw problem(422, `${name} isn't a field of a proposed ${KIND_WORD[r.p.kind]}.`, { code: "field_unknown", details: { field: name } });
@@ -282,7 +287,6 @@ export const proposalsMock = {
       if (text) r.p.values[name] = text;
       else delete r.p.values[name];
       r.edits.add(name);
-      delete r.p.field_confidence[name];
     }
     revalidate(r);
     r.p.version += 1;

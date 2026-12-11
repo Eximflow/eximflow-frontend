@@ -340,8 +340,7 @@
       "unknown": "Ce fichier n’a pas pu être lu"
     },
     "review": {
-      "empty": "Rien à vérifier pour le moment.",
-      "reading": "La vérification s’ouvre quand la lecture est terminée.",
+      "reading": "Les nouvelles fiches apparaissent ici à mesure que chaque fichier est lu.",
       "line": "{kind} : {count} à vérifier",
       "kind": {
         "party": "Tiers",
@@ -439,7 +438,8 @@
         "value_too_long": "Restez sous 2 000 caractères",
         "proposal_invalid": "{count, plural, one {Corrigez # champ avant d’accepter} other {Corrigez # champs avant d’accepter}}",
         "changed": "Modifié par quelqu’un d’autre : rechargez",
-        "reload": "Recharger"
+        "reload": "Recharger",
+        "duplicate_not_found": "La fiche existante n’est plus disponible. Ajoutez celle-ci comme nouvelle ou refusez-la."
       },
       "fields": {
         "legal_name": "Raison sociale",
@@ -490,7 +490,8 @@
         "template": "Format de numérotation",
         "reset": "Remise à zéro",
         "next_value": "Numéro suivant"
-      }
+      },
+      "alreadyHaveShort": "Déjà dans EximFlow"
     }
   }
 }

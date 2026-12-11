@@ -340,8 +340,7 @@
       "unknown": "このファイルは読み取れませんでした"
     },
     "review": {
-      "empty": "確認するものはまだありません。",
-      "reading": "読み取りが終わると確認が開きます。",
+      "reading": "ファイルの読み取りが終わるたびに、新しいレコードがここに表示されます。",
       "line": "{kind} 確認待ち{count}件",
       "kind": {
         "party": "取引先",
@@ -439,7 +438,8 @@
         "value_too_long": "2,000文字以内にしてください",
         "proposal_invalid": "{count, plural, other {承認する前に#項目を修正してください}}",
         "changed": "他の人が変更しました。再読み込みしてください",
-        "reload": "再読み込み"
+        "reload": "再読み込み",
+        "duplicate_not_found": "既存のレコードはもう利用できません。これを新規として追加するか、却下してください。"
       },
       "fields": {
         "legal_name": "正式名称",
@@ -490,7 +490,8 @@
         "template": "番号の形式",
         "reset": "リセット",
         "next_value": "次の番号"
-      }
+      },
+      "alreadyHaveShort": "EximFlowに登録済み"
     }
   }
 }

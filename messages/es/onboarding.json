@@ -340,8 +340,7 @@
       "unknown": "No se pudo leer este archivo"
     },
     "review": {
-      "empty": "Aún no hay nada que revisar.",
-      "reading": "La revisión se abre cuando termina la lectura.",
+      "reading": "Los registros nuevos aparecen aquí a medida que se lee cada archivo.",
       "line": "{kind}: {count} por revisar",
       "kind": {
         "party": "Contrapartes",
@@ -439,7 +438,8 @@
         "value_too_long": "Usa menos de 2000 caracteres",
         "proposal_invalid": "{count, plural, one {Corrige # campo antes de aceptar} other {Corrige # campos antes de aceptar}}",
         "changed": "Cambiado por otra persona: recarga",
-        "reload": "Recargar"
+        "reload": "Recargar",
+        "duplicate_not_found": "El registro existente ya no está disponible. Añade este como nuevo o recházalo."
       },
       "fields": {
         "legal_name": "Razón social",
@@ -490,7 +490,8 @@
         "template": "Formato de numeración",
         "reset": "Se reinicia",
         "next_value": "Siguiente número"
-      }
+      },
+      "alreadyHaveShort": "Ya está en EximFlow"
     }
   }
 }

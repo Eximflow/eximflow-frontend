@@ -340,8 +340,7 @@
       "unknown": "无法读取此文件"
     },
     "review": {
-      "empty": "暂无待核对的内容。",
-      "reading": "读取完成后将开放核对。",
+      "reading": "每读完一个文件，新记录就会出现在这里。",
       "line": "{kind} 待核对 {count} 项",
       "kind": {
         "party": "往来单位",
@@ -439,7 +438,8 @@
         "value_too_long": "请控制在 2,000 个字符以内",
         "proposal_invalid": "{count, plural, other {接受前请修正 # 个字段}}",
         "changed": "已被其他人更改，请重新加载",
-        "reload": "重新加载"
+        "reload": "重新加载",
+        "duplicate_not_found": "已有的记录不再可用。请将此条作为新记录添加，或拒绝它。"
       },
       "fields": {
         "legal_name": "法定名称",
@@ -490,7 +490,8 @@
         "template": "编号格式",
         "reset": "重置周期",
         "next_value": "下一个编号"
-      }
+      },
+      "alreadyHaveShort": "EximFlow 中已有"
     }
   }
 }
