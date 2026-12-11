@@ -315,6 +315,7 @@
     "on": "进行规划并提出建议；对外事项须经审批，除非您已允许。"
   },
   "approvals": {
+    "outOfDate": "已过时",
     "title": "等待您处理",
     "empty": "没有等待您处理的事项。",
     "emptyHint": "AI 的新建议会在此陆续出现。",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation}：“{action}”此后发送前将始终询问",
       "reported": "感谢，已报告为错误。",
       "demotedToastTo": "{automation}：发给{recipient}的“{action}”此后发送前将始终询问"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {所附套件中有 # 份单证已过时} other {所附套件中有 # 份单证已过时}}"
   },
   "runs": {
     "title": "AI 运行记录",

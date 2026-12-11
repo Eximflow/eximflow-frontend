@@ -159,7 +159,11 @@
     "destinationCountry": "목적지 국가",
     "destinationPort": "양하항",
     "notes": "메모",
-    "source": "출처"
+    "source": "출처",
+    "taxRate": "세율",
+    "taxRatePct": "세율 %",
+    "taxRateNotStated": "기재되지 않음",
+    "taxRateRange": "0에서 100 사이의 세율을 소수점 4자리까지 입력하세요"
   },
   "tabs": {
     "overview": "개요",
@@ -627,6 +631,9 @@
     "toConfirm": "확정 필요"
   },
   "quotation": {
+    "fromApproval": "Purser로 작성, 승인 화면에서 승인됨",
+    "fromPurserMark": "Purser로 초안 작성",
+    "openApproval": "승인 열기",
     "revision": "견적서 {n}차 수정",
     "addLines": "견적서의 가격을 정하려면 줄을 추가하세요.",
     "byAmount": "금액",

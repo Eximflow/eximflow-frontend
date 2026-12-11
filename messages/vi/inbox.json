@@ -291,6 +291,7 @@
   "done": "Đã thu hồi tin nhắn. Chưa có gì được gửi."
  },
  "composer": {
+   "outOfDate": "{name} đã lỗi thời. Hãy phát hành lại trước, hoặc gửi nguyên trạng.",
   "title": "Tin nhắn mới",
   "replyTitle": "Trả lời",
   "channel": "Kênh",

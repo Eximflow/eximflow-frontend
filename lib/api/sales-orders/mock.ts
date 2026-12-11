@@ -69,6 +69,7 @@ import type {
 import type { CreditExposure, OrderInvoice, OrderLc, OrderPayments, SalesOrdersApi, ShipmentPick } from "./api";
 import { salesOrdersHttp } from "./http";
 import { pickValue } from "./logic";
+import { isTaxRate } from "@/lib/api/core/tax-rate";
 import { adoptShipmentFromOrder, nextShipmentRef } from "@/lib/api/shipments/mock/adapter";
 
 const ALL_STATUSES: SalesOrderStatus[] = ["draft", "pi_issued", "confirmed", "partially_shipped", "shipped", "closed", "cancelled"];
@@ -280,6 +281,7 @@ function amend(id: string, body: SalesOrderAmend, ifMatch: string | undefined): 
     let nextNo = Math.max(0, ...so.lines.map((l) => l.line_no)) + 1;
     const out: SalesOrderLine[] = [];
     for (const item of c.lines) {
+      if (item.tax_rate_pct !== null && item.tax_rate_pct !== undefined && item.tax_rate_pct !== "" && !isTaxRate(String(item.tax_rate_pct))) throw unprocessable("Enter a rate from 0 to 100 with up to 4 decimals.", "tax_rate_range");
       if (!item.id) {
         out.push({ ...buildSalesOrderLines([item])[0], line_no: nextNo++ });
         continue;
@@ -297,7 +299,7 @@ function amend(id: string, body: SalesOrderAmend, ifMatch: string | undefined): 
         throw conflict(`Line ${line.line_no} can't go below ${floor.toString()} ${line.unit} (shipped, allocated or cancelled).`, { code: "quantity_below_committed", line_no: line.line_no, minimum: floor.toString() });
       }
       const rebuilt = buildSalesOrderLines([item])[0];
-      out.push({ ...line, ...rebuilt, id: line.id, line_no: line.line_no, cancelled_qty: line.cancelled_qty, quotation_line_id: line.quotation_line_id, cost_source: item.unit_cost !== line.unit_cost ? rebuilt.cost_source : line.cost_source, cost_source_ref: item.unit_cost !== line.unit_cost ? null : line.cost_source_ref });
+      out.push({ ...line, ...rebuilt, tax_rate_pct: item.tax_rate_pct === undefined ? (line.tax_rate_pct ?? null) : rebuilt.tax_rate_pct, id: line.id, line_no: line.line_no, cancelled_qty: line.cancelled_qty, quotation_line_id: line.quotation_line_id, cost_source: item.unit_cost !== line.unit_cost ? rebuilt.cost_source : line.cost_source, cost_source_ref: item.unit_cost !== line.unit_cost ? null : line.cost_source_ref });
     }
     for (const [lineId, line] of existing) {
       if (seen.has(lineId)) continue;
@@ -720,7 +722,7 @@ function createShipment(id: string, body: ShipmentFromOrder, picks?: ShipmentPic
     shipment,
     checked.map(({ p, order, line }) => {
       const v = pickValue(line, p.quantity, order.currency);
-      return { sales_order_line_id: line.id, description: line.description, quantity: dec(p.quantity).toString(), unit: line.unit, product_id: line.product_id ?? null, value_amount: v ?? null, value_currency: v ? order.currency : null };
+      return { sales_order_line_id: line.id, description: line.description, quantity: dec(p.quantity).toString(), unit: line.unit, product_id: line.product_id ?? null, value_amount: v ?? null, value_currency: v ? order.currency : null, tax_rate_pct: line.tax_rate_pct ?? null };
     }),
   );
   return shipment;

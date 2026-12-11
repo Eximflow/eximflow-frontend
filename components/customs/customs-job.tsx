@@ -35,6 +35,7 @@ import { usePartySearch, useShipmentDocuments, useShipmentInfo } from "@/lib/api
 import type { Tone } from "@/lib/api/core/types";
 import { ChecklistReview } from "./checklist-review";
 import { CorrectionNoteButton } from "./correction-note-button";
+import { ShippingBillImport } from "./shipping-bill-import";
 import { formatMoney } from "@/lib/format";
 import { Panel, currencyChoices, errorCode, useBaseCurrency, useToday } from "./shared";
 
@@ -488,9 +489,12 @@ function DeclarationsTab({ job, shipmentId, canWrite }: { job: CustomsJob; shipm
       bodyClassName="px-0 py-0 md:px-0"
       actions={
         canWrite ? (
-          <ButtonLink size="sm" variant="secondary" href={`/customs?new=1&shipment=${shipmentId}`} icon={<IconPlus size={14} />}>
-            {t("register.new")}
-          </ButtonLink>
+          <div className="flex flex-wrap items-center gap-2">
+            <ShippingBillImport shipmentId={shipmentId} />
+            <ButtonLink size="sm" variant="secondary" href={`/customs?new=1&shipment=${shipmentId}`} icon={<IconPlus size={14} />}>
+              {t("register.new")}
+            </ButtonLink>
+          </div>
         ) : undefined
       }
     >

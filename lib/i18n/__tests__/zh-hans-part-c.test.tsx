@@ -244,7 +244,7 @@ function structure(nodes: IcuNode[]): string[] {
 const LATIN_ALLOWED = new Set([
   // Shipping and trade codes
   "AI", "AWB", "BIC", "BL", "CBM", "CIM", "CIF", "CMR", "CSC", "CY", "DG", "DGD", "EC", "EmS", "ETA", "ETD", "FCL",
-  "FOB", "HC", "HS", "IGST", "IMDG", "IMO", "ISO", "ISPM", "KRA", "LCL", "LR", "PIN", "PRN", "PG", "SDS", "SI",
+  "FOB", "HC", "HS", "IGST", "IMDG", "IMO", "IRM", "EDPMS", "ISO", "ISPM", "KRA", "LCL", "LR", "PIN", "PRN", "PG", "SDS", "SI",
   "SOLAS", "TEU", "UN", "VGM", "ARN", "CAS", "ADR", "IPI", "PIS", "COFINS", "ICMS", "MST", "RoDTEP", "RoSCTL",
   "EPCG", "II", "III", "Incoterm", "Incoterms", "KYC", "ABCU", "Advance", "Authorisation", "Duty", "drawback",
   "Apostille", "MCP", "REX", "Rheinwerk", "E-way", "way", "bill", "VI", "R1", "G1",
@@ -378,13 +378,19 @@ describe("AC1 every part C key resolves to Simplified Chinese through useT", () 
   }
 });
 
+/** Words allowed in one key only. */
+const KEYED_LATIN: Record<string, string[]> = {
+  // India-only document name kept, TRANSLATION_GUIDE §7
+  "documents.errors.shipping_bill_required": ["Shipping", "Bill"],
+};
+
 describe("AC1 no Latin word outside the allow-list in any Simplified value", () => {
   for (const ns of NAMESPACES) {
     it(`${ns}: every Latin word of two or more letters is a code, brand or allowed name`, () => {
       for (const [key, value] of leaves(simplified[ns])) {
         // A template-syntax sample ({{ value }}, {% if %}) is code, not prose: it is shown as written.
         if (/\{\{|\{%/.test(value)) continue;
-        const stray = latinWords(value).filter((w) => !LATIN_ALLOWED.has(w));
+        const stray = latinWords(value).filter((w) => !LATIN_ALLOWED.has(w) && !KEYED_LATIN[`${ns}.${key}`]?.includes(w));
         expect(stray, `${key}: "${value}"`).toEqual([]);
       }
     });

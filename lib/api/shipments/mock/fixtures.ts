@@ -291,6 +291,7 @@ function lineOf(spec: Spec, sid: string, i: number, [key, pkgs, price]: [string,
     value_amount: dec.roundMoney(dec.mul(qty, price), spec.currency),
     value_currency: spec.currency,
     marks_and_numbers: `${spec.ref}/${i + 1} · 1-${pkgs} · MADE IN ${spec.dir === "import" ? PARTIES[spec.party].country : "INDIA"}`,
+    tax_rate_pct: (spec.n + i) % 3 === 0 ? "18.0000" : (spec.n + i) % 3 === 1 ? "0.0000" : null,
   };
 }
 

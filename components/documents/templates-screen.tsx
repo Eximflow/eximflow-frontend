@@ -15,7 +15,8 @@ import { Button, Switch } from "@/components/ui";
 import { IconArchive, IconRestore } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import { useArchivedTemplates, useBuiltinTemplates, useRestoreTemplate, useTemplateVariants, useTemplates, type ComposeDocType, type DocumentTemplate } from "@/lib/api/documents";
-import { COMPOSE_TYPES, baseLanguage } from "@/lib/api/documents/logic";
+import { COMPOSE_TYPES, baseLanguage, offeredTypes } from "@/lib/api/documents/logic";
+import { useWorkspace } from "@/lib/api/workspace/hooks"; // new document types
 import { useLanguageName } from "./generate-dialog";
 import { useDocT, useErrorCopy, useTypeNames } from "./shared";
 
@@ -32,13 +33,14 @@ export function TemplatesScreen() {
   const typeName = useTypeNames();
   const templates = useTemplates(null, { limit: 200 });
   const builtins = useBuiltinTemplates();
+  const country = useWorkspace().data?.country; // new document types: the pack documents follow the home country
   const [showArchived, setShowArchived] = useState(false);
   const canSeeArchived = usePermission("records:archived");
   const archived = useArchivedTemplates(showArchived && canSeeArchived);
 
   const rows = useMemo<Row[]>(
     () =>
-      COMPOSE_TYPES.map(({ type }) => {
+      offeredTypes(COMPOSE_TYPES, builtins.data, country).map(({ type }) => {
         const mine = templates.items.filter((x) => x.document_type_code === type && !x.archived_at);
         return {
           type,
@@ -48,7 +50,7 @@ export function TemplatesScreen() {
           updated: mine.map((x) => x.updated_at).sort().pop() ?? null,
         };
       }),
-    [templates.items, builtins.data, typeName],
+    [templates.items, builtins.data, typeName, country],
   );
 
   const columns = useMemo<TableColumn<Row>[]>(

@@ -308,11 +308,12 @@ test.describe("access and states", () => {
     await page.getByRole("button", { name: "Send reset link" }).click();
     await expect(page.getByRole("heading", { name: "Check your inbox" })).toBeVisible();
     await page.goto("/reset?token=abc123");
-    await page.getByLabel("New password", { exact: true }).fill("a brand new phrase");
-    await page.getByLabel("Confirm new password").fill("a different phrase");
+    await page.getByLabel("New password", { exact: true }).filter({ visible: true }).fill("a brand new phrase");
+    // A streamed Suspense leftover (<div hidden id="S:0">) can briefly hold a hidden copy of the form under CI load.
+    await page.getByLabel("Confirm new password").filter({ visible: true }).fill("a different phrase");
     await page.getByRole("button", { name: "Set new password" }).click();
     await expect(page.getByText("The passwords don’t match.")).toBeVisible();
-    await page.getByLabel("Confirm new password").fill("a brand new phrase");
+    await page.getByLabel("Confirm new password").filter({ visible: true }).fill("a brand new phrase");
     await page.getByRole("button", { name: "Set new password" }).click();
     await expect(page).toHaveURL(/\/sign-in\?reset=1/);
     await expect(page.getByText("Your password is changed.")).toBeVisible();
