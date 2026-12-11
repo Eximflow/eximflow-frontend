@@ -44,6 +44,11 @@ vi.mock("next/navigation", () => ({
   useServerInsertedHTML: () => {},
 }));
 
+vi.mock("@/lib/permissions", async (orig) => {
+  const actual = await orig<typeof import("@/lib/permissions")>();
+  return { ...actual, usePermissions: () => ({ permissions: actual.permissionsForRole("owner"), role: "owner", ready: true }) };
+});
+
 type Tree = { [key: string]: unknown };
 type Ns = "auth" | "common" | "data" | "home" | "onboarding" | "tasks" | "ui" | "inbox" | "shell" | "patterns" | "settings";
 
@@ -91,7 +96,6 @@ const SAME_AS_ENGLISH_ALLOWED = new Set([
   "D/A",
   "D/P",
   "DGFT, IRS, FTA…",
-  "E-invoicing",
   "EEFC (India)",
   "EPL",
   "ETA",
@@ -107,7 +111,6 @@ const SAME_AS_ENGLISH_ALLOWED = new Set([
   "Mundra (INMUN1)",
   "SI",
   "SWIFT / BIC",
-  "TEU",
   "UN/LOCODE",
   "VGM",
   "{teu} TEU",
@@ -125,11 +128,9 @@ const SAME_AS_ENGLISH_ALLOWED = new Set([
   "1 {base} = ? {quote}",
   "1 {quote} = {rate} {base}",
   "{greeting}, {name}",
-  "{count}",
   "%",
   "Minimum {label}",
   "Folder: {folder}",
-  "Email {email}",
   "Email: {what}",
   "Push: {what}",
   "Label",
@@ -146,6 +147,7 @@ const SAME_AS_ENGLISH_ALLOWED = new Set([
   "Microsoft",
   "Drive",
   "Forwarder",
+  "Freight forwarder",
   "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
   // Loanwords and short labels Indonesian business usage shares with English
   "Admin",
@@ -175,12 +177,43 @@ const SAME_AS_ENGLISH_ALLOWED = new Set([
   "Zoom",
 ]);
 
-/** Common English words that must not survive inside an Indonesian value (lowercase function words only). */
-const ENGLISH_WORDS = new Set([
+/** English function words that must not survive inside an Indonesian value (lowercase, checked on visible text). */
+const ENGLISH_FUNCTION_WORDS = new Set([
   "the", "and", "your", "you", "with", "for", "from", "to", "is", "are", "of", "has", "have", "not", "this", "that",
   "will", "can", "be", "by", "on", "or", "was", "were", "into", "when", "which", "their", "they", "our", "we", "it", "if",
   "than", "only", "an", "some", "each", "any", "nothing",
 ]);
+
+/**
+ * Loanwords Indonesian business usage shares with English. They are the allow-list for the English-word check below: a
+ * value may use them, and every other English word is reported against the key it appears in.
+ */
+const SHARED_LOANWORDS = new Set([
+  "bank", "email", "data", "filter", "default", "final", "log", "audit", "margin", "codes", "status", "total", "item",
+  "model", "format", "normal", "admin", "logo", "agenda", "volume", "zoom", "internal", "label", "push",
+]);
+
+/** English content words a reader would see as English inside an Indonesian sentence (lowercase). */
+const ENGLISH_CONTENT_WORDS = new Set([
+  ...SHARED_LOANWORDS,
+  "invoice", "invoices", "shipment", "shipments", "customer", "customers", "payment", "payments", "order", "orders",
+  "document", "documents", "approval", "approve", "approved", "reject", "rejected", "review", "comment", "comments",
+  "save", "cancel", "delete", "select", "search", "create", "update", "export", "import", "report", "reports", "team",
+  "user", "users", "message", "messages", "template", "templates", "price", "quantity", "due", "owner", "note", "notes",
+  "account", "accounts", "party", "parties", "view", "close", "open", "show", "hide", "more", "new", "upload", "download",
+  "sign", "signed", "sent", "send", "receive", "received", "shared", "share",
+]);
+
+/** Trade terms that keep their English name on purpose, in parentheses after the Indonesian term (TRANSLATION_GUIDE). */
+const ENGLISH_TERMS_ALLOWED = new Set(["Pihak yang diberi tahu (notify party)"]);
+
+/** English words in a value's visible text, minus the shared loanwords Indonesian usage also uses. */
+function englishWordsIn(value: string): string[] {
+  if (ENGLISH_TERMS_ALLOWED.has(value)) return [];
+  return (visibleText(value).match(/[a-z]+/g) ?? []).filter(
+    (w) => (ENGLISH_FUNCTION_WORDS.has(w) || ENGLISH_CONTENT_WORDS.has(w)) && !SHARED_LOANWORDS.has(w),
+  );
+}
 
 /** Sentence text of a value: ICU arguments and tags removed, so only words a reader sees remain. */
 function visibleText(value: string): string {
@@ -200,22 +233,45 @@ function leaves(tree: Tree, prefix = ""): [string, string][] {
   });
 }
 
-/** The ICU structure a translation must keep: select nodes with their case keys, exact plural selectors, and tags. */
+/** True when a branch shows the count itself (a # placeholder), not counting a nested plural's own #. */
+function hasPound(elements: MessageFormatElement[]): boolean {
+  return elements.some((el) => {
+    if (el.type === TYPE.pound) return true;
+    if (el.type === TYPE.tag) return hasPound(el.children);
+    if (el.type === TYPE.select) return Object.values(el.options).some((o) => hasPound(o.value));
+    return false;
+  });
+}
+
+/**
+ * The ICU structure a translation must keep: every argument with its name and type (argument, number, date, time),
+ * select nodes with their case keys, exact plural selectors, whether a plural's other branch shows the # count, and tags.
+ */
 function structure(elements: MessageFormatElement[], out: string[] = []): string[] {
   for (const el of elements) {
-    if (el.type === TYPE.select) {
+    if (el.type === TYPE.argument) {
+      out.push(`argument ${el.value}`);
+    } else if (el.type === TYPE.number) {
+      out.push(`number ${el.value}`);
+    } else if (el.type === TYPE.date) {
+      out.push(`date ${el.value}`);
+    } else if (el.type === TYPE.time) {
+      out.push(`time ${el.value}`);
+    } else if (el.type === TYPE.select) {
       out.push(`select ${el.value}: ${Object.keys(el.options).sort().join(",")}`);
       for (const option of Object.values(el.options)) structure(option.value, out);
     } else if (el.type === TYPE.plural) {
       const exact = Object.keys(el.options).filter((k) => k.startsWith("=")).sort();
-      out.push(`plural ${el.value}: exact ${exact.join(",")}`);
+      const other = el.options.other?.value ?? [];
+      out.push(`plural ${el.value}: exact ${exact.join(",")}; # in other ${hasPound(other)}`);
       for (const option of Object.values(el.options)) structure(option.value, out);
     } else if (el.type === TYPE.tag) {
       out.push(`tag ${el.value}`);
       structure(el.children, out);
     }
   }
-  return out.sort();
+  // A set: Indonesian has no one-category, so a plural's one branch (which English may repeat a name in) is not required.
+  return [...new Set(out)].sort();
 }
 
 const idMessages = { ...indonesian } as unknown as Messages;
@@ -297,6 +353,26 @@ describe("AC1 every ICU message keeps English's structure", () => {
   }
 });
 
+describe("AC1 count plurals keep the # count in their other branch", () => {
+  const cases: [Ns, string][] = [
+    ["tasks", "bulk.assignApply"],
+    ["tasks", "bulk.rescheduleApply"],
+    ["tasks", "bulk.priorityApply"],
+    ["shell", "session.bodyKept"],
+  ];
+  for (const [ns, key] of cases) {
+    it(`${ns}.${key} shows # in other, as English does`, () => {
+      const value = leaves(indonesian[ns]).find(([k]) => k === key)?.[1] ?? "";
+      expect(value).toMatch(/other \{[^}]*#/);
+    });
+  }
+  it("the structure check catches a count plural whose other branch drops the #", () => {
+    expect(structure(parse("{count, plural, other {Tugaskan ulang tugas}}"))).not.toEqual(
+      structure(parse("{count, plural, other {Tugaskan ulang # tugas}}")),
+    );
+  });
+});
+
 describe("AC2 every Indonesian value is Indonesian text, not a copied English value", () => {
   for (const ns of NAMESPACES) {
     it(`${ns}: values differ from English unless allow-listed`, () => {
@@ -309,12 +385,10 @@ describe("AC2 every Indonesian value is Indonesian text, not a copied English va
       expect(offenders).toEqual([]);
     });
 
-    it(`${ns}: no common English words left inside a value`, () => {
+    it(`${ns}: no English function or content words left inside a value (shared loanwords allow-listed)`, () => {
       const offenders = leaves(indonesian[ns])
         .filter(([, value]) => value !== "")
-        .flatMap(([key, value]) =>
-          (visibleText(value).match(/[a-z]+/g) ?? []).filter((w) => ENGLISH_WORDS.has(w)).map((w) => `${key}: "${w}" in ${value}`),
-        );
+        .flatMap(([key, value]) => englishWordsIn(value).map((w) => `${key}: "${w}" in ${value}`));
       expect(offenders).toEqual([]);
     });
 
@@ -325,6 +399,12 @@ describe("AC2 every Indonesian value is Indonesian text, not a copied English va
       expect(offenders).toEqual([]);
     });
   }
+
+  it("every same-as-English allow-list entry is used by an Indonesian value (no dead entries)", () => {
+    const idValues = new Set(NAMESPACES.flatMap((ns) => leaves(indonesian[ns]).map(([, v]) => v)));
+    const dead = [...SAME_AS_ENGLISH_ALLOWED].filter((v) => !idValues.has(v));
+    expect(dead).toEqual([]);
+  });
 
   it("keeps English's intentionally empty keys empty", () => {
     for (const ns of NAMESPACES) {
@@ -371,7 +451,7 @@ const ENGLISH_RENDER_TEXT = new Set(
 function expectNoEnglishText(root: Element) {
   const nodes = textNodes(root);
   expect(nodes.filter((n) => ENGLISH_RENDER_TEXT.has(n))).toEqual([]);
-  const words = nodes.flatMap((n) => (visibleText(n).match(/[a-z]+/g) ?? []).filter((w) => ENGLISH_WORDS.has(w)));
+  const words = nodes.flatMap(englishWordsIn);
   expect(words).toEqual([]);
 }
 
@@ -384,7 +464,9 @@ describe("AC3 the shell navigation and the settings home render Indonesian", () 
         </Provide>
       </Providers>,
     );
-    expect(screen.getByText("Lainnya")).toBeInTheDocument();
+    for (const label of ["Beranda", "Tugas", "Pengiriman", "Kotak masuk", "Lainnya"]) {
+      expect(screen.getAllByText(label).length, label).toBeGreaterThan(0);
+    }
     expect(container.textContent).not.toMatch(/\bnav\.[a-zA-Z]+/);
     expect(container.textContent).not.toMatch(/\btabMore\b/);
     expectNoEnglishText(container);
@@ -399,8 +481,10 @@ describe("AC3 the shell navigation and the settings home render Indonesian", () 
       </Providers>,
     );
     expect(screen.getByRole("heading", { name: "Pengaturan" })).toBeInTheDocument();
-    // The section list waits for the permission check, so assert the rendered intro and search copy instead.
     expect(container.textContent).toContain("cara ruang kerja Anda bekerja");
+    // The owner role sees every section; two section tiles by their Indonesian labels.
+    expect(screen.getByRole("link", { name: /^Perusahaan/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Pengguna/ })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Cari pengaturan" })).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\bhome\.[a-zA-Z]+/);
     expectNoEnglishText(container);

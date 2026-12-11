@@ -81,7 +81,7 @@
     },
     "numbering": {
       "label": "Penomoran",
-      "description": "Rangkaian referensi per dokumen dengan reset tahun anggaran"
+      "description": "Seri penomoran per dokumen dengan reset tahun anggaran"
     },
     "templates": {
       "label": "Templat dokumen",
@@ -199,11 +199,11 @@
     "signatories": "Penandatangan",
     "signatoriesMeta": "Orang yang menandatangani dokumen; default menandatangani kecuali Anda memilih yang lain",
     "editSignatories": "Ubah penandatangan",
-    "signatoriesHelp": "Tambahkan semua orang yang boleh menandatangani proforma, faktur, dan deklarasi. Penandatangan default dipakai kecuali seseorang memilih yang lain.",
+    "signatoriesHelp": "Tambahkan semua orang yang boleh menandatangani proforma, faktur, dan deklarasi. Penandatangan utama dipakai kecuali seseorang memilih yang lain.",
     "noSignatories": "Belum ada penandatangan. Dokumen tidak dapat diterbitkan sebelum seseorang ditetapkan untuk menandatanganinya.",
     "addSignatory": "Tambah penandatangan",
     "saveSignatories": "Simpan penandatangan",
-    "defaultSignatory": "Penandatangan default",
+    "defaultSignatory": "Penandatangan utama",
     "removeSignatory": "Hapus {name}",
     "thisSignatory": "penandatangan ini",
     "designationPlaceholder": "Direktur, manajer ekspor…",
@@ -272,7 +272,7 @@
       "timezone": "{zone} bukan zona waktu yang kami kenal. Pilih satu dari daftar.",
       "tradeRoles": "Pilih setidaknya satu: eksportir, importir, atau pedagang.",
       "signatoryFields": "Setiap penandatangan memerlukan nama dan jabatan.",
-      "signatoryDefault": "Tandai tepat satu penandatangan sebagai default."
+      "signatoryDefault": "Tandai tepat satu penandatangan sebagai utama."
     },
     "gaps": {
       "title": "Sebelum menerbitkan dokumen",
@@ -283,7 +283,7 @@
     },
     "confirmMoney": {
       "title": "Ubah mata uang dasar atau tahun anggaran?",
-      "body": "Angka yang sudah diterbitkan tetap memakai label tahun anggarannya dan jumlahnya tetap memakai mata uangnya. Laporan, batas, dan rangkaian baru mengikuti pengaturan baru.",
+      "body": "Nomor yang sudah diterbitkan tetap memakai label tahun anggarannya dan jumlahnya tetap memakai mata uangnya. Laporan, batas, dan seri baru mengikuti pengaturan baru.",
       "confirm": "Ubah"
     },
     "brand": {
@@ -378,7 +378,7 @@
     "editTitle": "Ubah {name}",
     "currencyMeta": "{count, plural, other {# rekening}}",
     "noDefault": "Tidak ada rekening default untuk {currencies}. Dokumen dalam mata uang ini tidak akan menampilkan rincian bank sampai Anda memilih satu.",
-    "nowDefault": "{name} sekarang menjadi rekening {currency} default",
+    "nowDefault": "{name} sekarang menjadi rekening {currency} utama",
     "makeDefault": "Jadikan default untuk {currency}",
     "actionsFor": "Tindakan untuk {name}",
     "showNumber": "Tampilkan nomor lengkap",
@@ -388,7 +388,7 @@
     "archiveTitle": "Arsipkan {name}?",
     "archiveConfirm": "Arsipkan rekening",
     "archiveBody": "Rekening ini tidak akan ditawarkan pada dokumen baru. Dokumen yang sudah diterbitkan tetap memakainya.",
-    "archiveDefault": "Ini adalah rekening {currency} default. Dokumen dalam {currency} tidak akan menampilkan rincian bank sampai Anda memilih default lain.",
+    "archiveDefault": "Ini adalah rekening {currency} utama. Dokumen dalam {currency} tidak akan menampilkan rincian bank sampai Anda memilih default lain.",
     "empty": {
       "title": "Belum ada rekening bank",
       "body": "Tambahkan rekening tempat pembeli membayar. Rekening pertama dalam suatu mata uang menjadi defaultnya."
@@ -929,7 +929,7 @@
       },
       "placeKinds": {
         "icd": "Depo kontainer darat",
-        "cfs": "Stasiun angkut kontainer",
+        "cfs": "Container freight station (CFS)",
         "terminal": "Terminal atau dermaga pribadi",
         "warehouse": "Gudang berikat",
         "border": "Pos perbatasan darat"
@@ -1991,13 +1991,13 @@
     "reasonLine": "Alasan: {reason}"
   },
   "eInvoicing": {
-    "title": "E-invoicing",
-    "intro": "Tentukan skema e-invoicing negara setiap entitas yang berlaku baginya, dan sejak kapan. Pemeriksaan faktur dan tenggat menggunakan jawaban Anda.",
-    "readOnly": "Pemilik dan admin mengubah jawaban e-invoicing.",
-    "noAccess": "Anda memerlukan akses ke pengaturan ruang kerja untuk melihat e-invoicing.",
+    "title": "Faktur elektronik (e-invoicing)",
+    "intro": "Tentukan skema faktur elektronik negara setiap entitas yang berlaku baginya, dan sejak kapan. Pemeriksaan faktur dan tenggat menggunakan jawaban Anda.",
+    "readOnly": "Pemilik dan admin mengubah jawaban faktur elektronik.",
+    "noAccess": "Anda memerlukan akses ke pengaturan ruang kerja untuk melihat faktur elektronik.",
     "noEntities": "Belum ada entitas hukum.",
-    "noSchemes": "Belum ada skema e-invoicing untuk {country}.",
-    "list": "Skema e-invoicing {name}",
+    "noSchemes": "Belum ada skema faktur elektronik untuk {country}.",
+    "list": "Skema faktur elektronik {name}",
     "issuedThrough": "Diterbitkan melalui {name}",
     "phases": "Tahapan {name}",
     "phase": "Mulai {date}: {scope}",
@@ -2145,7 +2145,7 @@
         "token": "Token di URL (lebih lemah)"
       },
       "authHelp": "Sumber yang ditandatangani mengirim tanda tangan yang dibuat dengan rahasia yang hanya Anda dan sumber itu ketahui.",
-      "tokenWarning": "Keamanan lebih lemah: siapa pun yang mengetahui URL intake dapat mengirim prospek. Gunakan ini hanya jika sumber tidak dapat menandatangani permintaannya, dan arsipkan sumber jika URL bocor.",
+      "tokenWarning": "Keamanan lebih lemah: siapa pun yang mengetahui URL penerimaan prospek dapat mengirim prospek. Gunakan ini hanya jika sumber tidak dapat menandatangani permintaannya, dan arsipkan sumber jika URL bocor.",
       "preset": "Mulai dari",
       "presets": {
         "generic": "Formulir umum",
@@ -2184,7 +2184,7 @@
     },
     "detail": {
       "facts": "Fakta tentang sumber prospek ini",
-      "intakeUrl": "URL intake",
+      "intakeUrl": "URL penerimaan prospek",
       "intakeHelp": "Formulir atau pasar Anda mengirim setiap prospek ke alamat ini.",
       "copy": "Salin URL",
       "authMode": "Diperiksa oleh",
@@ -2202,7 +2202,7 @@
       "rotatedTitle": "Rahasia penandatanganan baru",
       "warning": "Salin rahasianya sekarang. Rahasia hanya ditampilkan sekali dan tidak dapat dipulihkan; jika hilang, putar rahasia.",
       "label": "Rahasia penandatanganan",
-      "urlLabel": "URL intake",
+      "urlLabel": "URL penerimaan prospek",
       "copy": "Salin",
       "copyUrl": "Salin URL",
       "copyFailed": "Tidak dapat menyalin. Pilih teksnya dan salin secara manual.",
@@ -2217,7 +2217,7 @@
     },
     "archive": {
       "title": "Arsipkan sumber prospek ini?",
-      "body": "URL intake-nya berhenti merespons. Permintaan yang sudah dibuatnya tetap seperti semula.",
+      "body": "URL penerimaan prospeknya berhenti merespons. Permintaan yang sudah dibuatnya tetap seperti semula.",
       "confirm": "Arsipkan"
     },
     "toast": {

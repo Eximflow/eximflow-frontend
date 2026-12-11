@@ -43,7 +43,7 @@
     "reviewMismatches": "{count, plural, other {Tinjau # ketidaksesuaian}}"
   },
   "money": {
-    "title": "Uang yang bergerak",
+    "title": "Arus dana",
     "all": "Pembayaran",
     "unavailable": "Piutang belum tersedia saat ini.",
     "outstanding": "Piutang yang belum dibayar",

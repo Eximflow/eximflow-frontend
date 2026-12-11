@@ -45,7 +45,7 @@
     "returns": "Retur",
     "purchaseOrders": "Pesanan pembelian",
     "goodsReceipts": "Penerimaan barang",
-    "jobWork": "Kerja borongan",
+    "jobWork": "Maklon",
     "rfqs": "Permintaan penawaran pemasok",
     "stock": "Stok",
     "shipments": "Pengiriman",
@@ -57,12 +57,12 @@
     "claims": "Klaim",
     "payments": "Pembayaran",
     "invoices": "Faktur",
-    "receipts": "Kwitansi",
+    "receipts": "Penerimaan",
     "proceeds": "Hasil ekspor",
     "incentives": "Insentif",
     "costs": "Biaya dan tagihan",
-    "forwards": "Kontrak berjangka",
-    "licences": "Izin",
+    "forwards": "Kontrak forward",
+    "licences": "Lisensi",
     "parties": "Mitra",
     "products": "Produk",
     "priceLists": "Daftar harga",
@@ -114,7 +114,7 @@
     "externalSystems": "Sistem eksternal",
     "leadSources": "Sumber prospek",
     "screening": "Penyaringan",
-    "shareLinks": "Tautan bagikan",
+    "shareLinks": "Tautan berbagi",
     "outsidePeople": "Orang luar",
     "guarantees": "Jaminan"
   },
@@ -228,11 +228,11 @@
     "ask": "Tanya",
     "allActivity": "Lihat semua aktivitas AI",
     "prompt": {
-      "missVessel": "Apa yang bisa melewatkan kapal minggu ini?",
+      "missVessel": "Apa yang bisa membuat kapal minggu ini terlewat?",
       "waitingOnUs": "Apa yang sedang menunggu kami sekarang?",
       "thisWeek": "Ringkas tenggat minggu ini",
       "docsPending": "Pengiriman mana yang dokumennya belum lengkap sebelum ETD?",
-      "overdue": "Pembeli mana yang terlambat, dan berapa lama?"
+      "overdue": "Pembeli mana yang sudah lewat tenggat, dan berapa lama?"
     },
     "empty": {
       "activity": {
@@ -353,7 +353,7 @@
   "session": {
     "title": "Sesi Anda telah berakhir",
     "body": "Masuk lagi untuk terus bekerja. Halaman ini tetap seperti semula.",
-    "bodyKept": "{count, plural, other {Masuk lagi untuk terus bekerja. Perubahan Anda yang belum disimpan di halaman ini dipertahankan.}}",
+    "bodyKept": "{count, plural, other {Masuk lagi untuk terus bekerja. # perubahan belum disimpan di halaman ini dipertahankan.}}",
     "signIn": "Masuk lagi sebagai {name}",
     "signOut": "Keluar",
     "resumed": "Berhasil masuk lagi. Lanjutkan dari tempat Anda berhenti."
@@ -416,7 +416,7 @@
     },
     "hold": {
       "eyebrow": "Ruang kerja ditahan",
-      "email": "Email {email}",
+      "email": "Kirim email ke {email}",
       "signOut": "Keluar",
       "checkAgain": "Periksa lagi",
       "pending_approval": {
@@ -621,7 +621,7 @@
     "invoice_note": "Nota kredit dan nota debit",
     "inward_remittance": "Remitansi masuk",
     "realisation_certificate": "Sertifikat hasil ekspor",
-    "customs_declaration": "Pemberitahuan ekspor",
+    "customs_declaration": "Pemberitahuan Ekspor Barang (PEB)",
     "bank_submission": "Pengajuan bank",
     "price_list": "Daftar harga"
   },

@@ -59,7 +59,7 @@
     "too_large": "Berkas ini terlalu besar.",
     "rate_limited": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
     "unavailable": "Layanan yang terhubung tidak merespons. Coba lagi dalam satu menit.",
-    "server": "EximFlow mengalami masalah di sisi kami. Coba lagi dalam satu menit.",
+    "server": "EximFlow mengalami gangguan di sisi kami. Coba lagi dalam satu menit.",
     "unknown": "Terjadi kesalahan. Coba lagi.",
     "reference": "Referensi {traceId}",
     "conflictVersion": "Versi {version} adalah yang terbaru."

@@ -105,7 +105,7 @@
   },
   "bank": {
     "added": "{count, plural, other {# rekening ditambahkan}}",
-    "default": "Default",
+    "default": "Utama",
     "another": "Tambah mata uang lain",
     "formTitle": "Rekening bank",
     "formMeta": "Rekening pertama dalam suatu mata uang otomatis menjadi default.",

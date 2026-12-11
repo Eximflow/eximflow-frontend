@@ -1,7 +1,7 @@
 {
   "tally": {
     "title": "Tally",
-    "intro": "Faktur, nota kredit, dan kwitansi dikirim ke Tally melalui jembatan Tally, sebuah program kecil di komputer yang menjalankan Tally. Data akan masuk antrean untuk Tally secara otomatis setelah final.",
+    "intro": "Faktur, nota kredit, dan penerimaan dikirim ke Tally melalui jembatan Tally, sebuah program kecil di komputer yang menjalankan Tally. Data akan masuk antrean untuk Tally secara otomatis setelah final.",
     "readOnly": "Anda dapat melihat pengaturan Tally. Mengubah pemetaan memerlukan izin untuk mengubah pengaturan uang.",
     "connection": {
       "not_set_up": "Belum disiapkan",
@@ -35,7 +35,7 @@
       "sales_invoice": "Faktur komersial",
       "credit_note": "Nota kredit",
       "debit_note": "Nota debit",
-      "receipt": "Kwitansi",
+      "receipt": "Penerimaan",
       "bank_charges": "Biaya bank",
       "forex_gain_loss": "Laba atau rugi selisih kurs",
       "ledger": "Buku besar",
@@ -57,7 +57,7 @@
         "all": "Semua jenis",
         "ledger": "Buku besar pelanggan",
         "sales_voucher": "Voucher penjualan",
-        "receipt_voucher": "Voucher kwitansi",
+        "receipt_voucher": "Voucher penerimaan",
         "credit_note_voucher": "Voucher nota kredit",
         "debit_note_voucher": "Voucher nota debit",
         "cancel_voucher": "Pembatalan",
@@ -82,13 +82,13 @@
       "groups": {
         "company": "Perusahaan dan tanggal mulai",
         "sales": "Penjualan dan catatan",
-        "receipts": "Kwitansi dan bank",
+        "receipts": "Penerimaan dan bank",
         "tax": "Pajak dan pembulatan",
         "customers": "Pelanggan",
         "rates": "Kurs"
       },
       "enabled": "Kirim data ke Tally",
-      "enabledHelp": "Faktur final, nota, dan kwitansi masuk antrean untuk Tally secara otomatis.",
+      "enabledHelp": "Faktur final, nota, dan penerimaan masuk antrean untuk Tally secara otomatis.",
       "company": "Perusahaan Tally",
       "companyRequired": "Pilih perusahaan Tally sebelum mengaktifkan pengiriman.",
       "syncFrom": "Kirim data bertanggal mulai dari",
@@ -99,7 +99,7 @@
       "salesVoucher": "Jenis voucher penjualan",
       "creditNoteVoucher": "Jenis voucher nota kredit",
       "debitNoteVoucher": "Jenis voucher nota debit",
-      "receiptVoucher": "Jenis voucher kwitansi",
+      "receiptVoucher": "Jenis voucher penerimaan",
       "bankLedger": "Buku besar bank",
       "bankCharges": "Buku besar biaya bank",
       "forex": "Buku besar laba atau rugi selisih kurs",
@@ -258,7 +258,7 @@
     "listsLink": "Gunakan Ekspor pada daftar tersebut."
   },
   "accounting": {
-    "intro": "Faktur, nota kredit, nota debit, pelanggan, dan kwitansi dikirim ke {provider} saat sudah final. Semua yang terkirim tercantum di bawah.",
+    "intro": "Faktur, nota kredit, nota debit, pelanggan, dan penerimaan dikirim ke {provider} saat sudah final. Semua yang terkirim tercantum di bawah.",
     "readOnly": "Anda dapat melihat cara pengaturannya. Menghubungkan, memetakan, dan mengirim ulang memerlukan izin untuk mengelola integrasi.",
     "connect": "Hubungkan {provider}",
     "disconnect": "Putuskan",
@@ -360,7 +360,7 @@
         "invoice": "Faktur",
         "credit_note": "Nota kredit",
         "debit_note": "Nota debit",
-        "payment": "Kwitansi"
+        "payment": "Penerimaan"
       },
       "actions": {
         "create": "Buat",
@@ -377,7 +377,7 @@
       }
     },
     "card": {
-      "about": "Posting faktur, nota kredit, dan kwitansi ke {provider}.",
+      "about": "Posting faktur, nota kredit, dan penerimaan ke {provider}.",
       "setUp": "Siapkan {provider}",
       "open": "Buka",
       "doneToday": "{count, plural, other {# disinkronkan hari ini}}",

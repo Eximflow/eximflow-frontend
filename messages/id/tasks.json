@@ -140,9 +140,9 @@
     "assignTitle": "{count, plural, other {Tugaskan ulang # tugas}}",
     "rescheduleTitle": "{count, plural, other {Jadwalkan ulang # tugas}}",
     "priorityTitle": "{count, plural, other {Atur prioritas pada # tugas}}",
-    "assignApply": "{count, plural, other {Tugaskan ulang tugas}}",
-    "rescheduleApply": "{count, plural, other {Jadwalkan ulang tugas}}",
-    "priorityApply": "{count, plural, other {Atur prioritas}}"
+    "assignApply": "{count, plural, other {Tugaskan ulang # tugas}}",
+    "rescheduleApply": "{count, plural, other {Jadwalkan ulang # tugas}}",
+    "priorityApply": "{count, plural, other {Atur prioritas untuk # tugas}}"
   },
   "board": {
     "label": "Tugas menurut status",
