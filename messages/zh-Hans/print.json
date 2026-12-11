@@ -1,4 +1,58 @@
 {
+  "ui": {
+    "gallery": {
+      "title": "打印版式",
+      "subtitle": "二十种贸易单据，每种均可按 A4 或 Letter 纸张打印，支持七种语言。",
+      "search": "搜索版式或 PRN 编号",
+      "searchLabel": "搜索版式",
+      "previewIn": "预览语言",
+      "all": "全部",
+      "count": "{count, plural, other {# 种版式}}",
+      "samples": "{count, plural, other {# 个样本}}",
+      "open": "打开{title}",
+      "emptyTitle": "没有与“{query}”匹配的版式",
+      "emptyBody": "可尝试搜索单据名称（如“商业发票”）、屏幕编号（如 PRN-04）或国家。",
+      "clear": "清除搜索",
+      "pages": "各页重复表头，合计逐页结转",
+      "back": "单证",
+      "groupLabel": "单证分类"
+    },
+    "group": {
+      "sales": "销售",
+      "shipping": "货运",
+      "bank": "银行",
+      "compliance": "合规"
+    },
+    "preview": {
+      "back": "全部版式",
+      "language": "单据语言",
+      "paper": "纸张",
+      "zoom": "缩放",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "fit": "适合宽度",
+      "print": "打印或保存为 PDF",
+      "printShort": "打印",
+      "sample": "样本",
+      "pages": "{count, plural, other {# 页}}",
+      "buyerLanguage": "买方语言",
+      "loading": "正在准备单据…",
+      "notFoundTitle": "该单据不存在",
+      "notFoundBody": "该单据可能已被新版本取代。请打开版式列表选择其他单据。",
+      "forbiddenTitle": "您的角色无法查看",
+      "forbiddenBody": "您的角色无法打开此单据。请向工作区管理员申请单证的访问权限。",
+      "errorTitle": "无法加载单据",
+      "errorBody": "单据服务暂无响应。请检查网络连接后重试。",
+      "retry": "重试",
+      "unknownKindTitle": "没有名为“{kind}”的打印版式",
+      "shortcuts": "快捷键：+ 和 − 缩放，0 适合宽度，P 打印",
+      "rtl": "从右到左"
+    },
+    "paperSize": {
+      "A4": "A4",
+      "Letter": "Letter（信纸）"
+    }
+  },
   "kinds": {
     "quotation": "报价单",
     "proforma-invoice": "形式发票",
@@ -13,7 +67,7 @@
     "shipment-advice": "装运通知",
     "certificate-of-origin": "原产地证明数据",
     "non-hazardous-declaration": "非危险品声明",
-    "cha-authority": "报关代理委托书",
+    "cha-authority": "报关行委托书",
     "dg-declaration": "危险货物申报单",
     "insurance-declaration": "保险申报",
     "certificate-of-analysis": "分析证书",
@@ -43,7 +97,7 @@
       "vendor": "卖方（出口商）",
       "purchaser": "买方",
       "terms": "条款",
-      "incoterm": "贸易术语",
+      "incoterm": "Incoterm",
       "payment": "付款条件",
       "validUntil": "有效期至",
       "leadTime": "交货期",
@@ -52,8 +106,8 @@
       "pod": "卸货港",
       "finalDestination": "最终目的地",
       "vessel": "船名 / 航次",
-      "etd": "预计离港",
-      "eta": "预计到港",
+      "etd": "预计离港（ETD）",
+      "eta": "预计到港（ETA）",
       "bl": "提单号",
       "booking": "订舱号",
       "carrier": "承运人",
@@ -99,7 +153,7 @@
       "batch": "批号",
       "netKg": "净重 kg",
       "grossKg": "毛重 kg",
-      "cbm": "体积 m³",
+      "cbm": "体积 CBM",
       "container": "集装箱",
       "type": "箱型",
       "seal": "封条号"
@@ -212,7 +266,7 @@
       "exchangeFor": "汇票金额",
       "body": "凭本{copy}，{tenor}付 {payee} 或其指定人 {amount}，即",
       "value": "对价已收。",
-      "drawnUnder": "根据 {bank} 于 {date} 开立的第 {lc} 号信用证出具。",
+      "drawnUnder": "根据 {bank} 开立的信用证 {lc}（开证日期 {date}）出具。",
       "invoice": "对应发票 {invoice}。",
       "drawee": "付款人",
       "tenor": "期限",
@@ -325,7 +379,7 @@
       "statement3": "如需安全数据表，可应要求提供。我方对本声明承担全部责任。"
     },
     "cha": {
-      "licence": "报关企业注册号",
+      "licence": "报关行许可证号",
       "station": "报关口岸",
       "subject": "委托办理货物 {shipment} 报关事宜",
       "body": "我方 {company} 兹委托 {broker} 代表我方就上述货物在 {station} 向海关办理以下事项：",
@@ -333,7 +387,7 @@
       "validity": "本委托书有效期至 {date}，除非事先书面撤销。",
       "responsibility": "我方确认所提供的单据和信息真实完整，并对其承担责任。",
       "accepted": "{broker} 接受委托",
-      "brokerSign": "报关企业签章"
+      "brokerSign": "报关行签章"
     },
     "scope": {
       "file": "代我方申报出口报关单并提交随附单证。",
@@ -341,7 +395,7 @@
       "duty": "代缴税费，由我方凭票据偿付。",
       "drawback": "申请退税及出口激励。",
       "liaise": "与承运人、码头及港口当局联络。",
-      "collect": "领取出口报关单副本及放行通知。"
+      "collect": "领取出口报关单副本及放行令。"
     },
     "dg": {
       "subtitle": "多式联运危险货物申报单（IMDG 规则 5.4）",

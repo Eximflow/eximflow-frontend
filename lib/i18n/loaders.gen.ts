@@ -232,7 +232,14 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
   vi: {
   },
   "zh-Hans": {
+    ai: () => import("@/messages/zh-Hans/ai.json"),
+    documents: () => import("@/messages/zh-Hans/documents.json"),
+    portals: () => import("@/messages/zh-Hans/portals.json"),
     print: () => import("@/messages/zh-Hans/print.json"),
+    purser: () => import("@/messages/zh-Hans/purser.json"),
+    reports: () => import("@/messages/zh-Hans/reports.json"),
+    "shipment-ops": () => import("@/messages/zh-Hans/shipment-ops.json"),
+    shipments: () => import("@/messages/zh-Hans/shipments.json"),
   },
   "zh-Hant": {
     auth: () => import("@/messages/zh-Hant/auth.json"),
