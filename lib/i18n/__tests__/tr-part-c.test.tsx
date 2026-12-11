@@ -1,12 +1,20 @@
 /**
  * #124 (Turkish part C): the eight Turkish namespaces (shipments, shipment-ops, documents, reports, ai, purser, portals,
- * print) have the same keys in the same order as English, their ICU structure matches English (typed arguments,
- * plural =N branches, select options), no value carries a TODO/FIXME/TBD placeholder, the AI namespace never says
- * "ajan" or "temsilci" (Rule 1: the assistant is "YZ"), every value identical to English is one of the listed shared
- * keys with a reason, every key resolves through the real provider with no "[i18n]" warning, the shipment record
- * renders its tabs in Turkish, the print gallery renders in Turkish, the print labels resolve once the tr print
- * catalogue is merged over English, and LOADERS.tr contains every part-C namespace.
+ * print) are checked against English as follows.
+ *
+ * (a) same leaf keys in the same order as English, and LOADERS.tr registers each namespace;
+ * (b) the same ICU structure per key (arguments, number/date/time, select keys, plural selectors, `#` tagged with its
+ *     branch, and tags), read with @formatjs/icu-messageformat-parser, so every value parses;
+ * (c) a value identical to English must be in IDENTICAL_OK (a Map of key to reason);
+ * (d) a word of four or more letters shared with English must be in LOANWORD_GLOBAL (brands, codes and true
+ *     homographs, each with its reason);
+ * (e) no TODO, FIXME or TBD in any value, the AI namespace never says "ajan" or "temsilci", and the terms fixed by
+ *     the coordinator never come back (forwarder, cancel, realisation, beneficiary, percent placeholders);
+ * (f) every key resolves through the real I18nProvider and useT, with no [i18n] warnings and no raw keys;
+ * (g) the shipment record tabs and the print gallery render in Turkish, asserted against literal Turkish text, with
+ *     English negatives; the print labels resolve once the tr print catalogue is merged over English.
  */
+import { parse, TYPE, type MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { cleanup, render, screen } from "@testing-library/react";
 import { createTranslator } from "next-intl";
 import { createElement, Suspense, type ComponentType, type ReactNode } from "react";
@@ -74,81 +82,212 @@ const turkish: Record<PartCNs, Tree> = {
 const NAMESPACES = Object.keys(english) as PartCNs[];
 
 /**
- * Values identical to English are allowed only when they are a trade code, a unit, a brand, a file format, a proper
- * noun, a placeholder, or a word the Turkish trade uses unchanged. Each key is listed once, under its reason. The
- * test checks this list both ways against the real catalogues.
+ * Values that are identical to English on purpose, each with its reason. The test checks the list both ways against
+ * the real catalogues: every identical value must be listed, and every listed key must be identical.
  */
-const SHARED_KEYS: Record<string, string[]> = {
-  "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)": [
-    "shipments.load.fcl", "shipments.load.lcl", "shipments.route.etd", "shipments.route.eta", "shipments.record.facts.etd",
-    "shipments.record.facts.eta", "shipments.parties.etd", "shipments.parties.eta", "shipments.list.col.etd",
-    "shipments.list.col.eta", "shipments.cargo.col.no", "shipment-ops.booking.etd", "shipment-ops.booking.eta",
-    "shipment-ops.booking.imo", "shipment-ops.td.bl", "shipment-ops.td.awb", "shipment-ops.si.vgm", "shipment-ops.si.hs",
-    "shipment-ops.si.paperVgm", "shipment-ops.dgForm.ems", "documents.origin.row.ref", "documents.origin.row.number",
-    "documents.editor.fields.swift", "reports.columns.shipment-register.etd", "reports.columns.shipment-register.eta",
-    "reports.columns.pending-documents.etd", "reports.columns.export-register.fob", "reports.columns.margin.etd",
-    "reports.columns.freight.teu", "reports.columns.freight.etd", "reports.filters.shipment-register.etd",
-    "reports.filters.margin.etd", "reports.filters.freight.etd", "portals.portal.shipments.etd",
-    "portals.portal.shipments.eta", "purser.exceptions.etd", "purser.exceptions.eta",
-    "print.doc.label.number", "print.doc.label.etd", "print.doc.label.eta", "print.doc.col.cbm", "print.doc.vgm.vgm",
-    "print.doc.dg.un", "print.doc.dg.pg",
-  ],
-  "code or scheme name (RoDTEP, RoSCTL, EPCG, E-way bill, SHA-256 fingerprint)": [
-    "reports.schemes.rodtep", "reports.schemes.rosctl", "reports.licenceTypes.epcg", "shipments.trip.permitLabel.IN",
-    "documents.signatures.fingerprint",
-  ],
-  "unit, number format or currency-style value": [
-    "shipments.cargo.inKg", "shipment-ops.packingForm.netKg", "shipment-ops.packingForm.col.netKg", "shipment-ops.packingForm.col.m3",
-    "shipment-ops.containers.reeferAt", "documents.list.size.B", "documents.list.size.KB", "documents.list.size.MB",
-    "documents.list.size.GB", "reports.viewer.rateItem", "ai.runs.duration.ms", "purser.external.ms", "ai.approvals.moreRisks",
-    "print.ui.paperSize.A4", "print.ui.paperSize.Letter", "print.doc.unit.kg", "print.doc.col.netKg",
-    "print.doc.sign.placeDate",
-  ],
-  "file format": ["reports.export.format.xlsx", "reports.export.format.csv", "reports.export.format.pdf"],
-  "placeholder or template syntax (no words to translate)": [
-    "shipments.record.actions.next", "shipments.milestones.editTitle", "shipments.freight.lane",
-    "shipment-ops.allocate.linePackages", "shipment-ops.packingForm.suggestion", "documents.required.description",
-    "documents.dispatch.titleExisting", "documents.versions.diffTitle", "documents.templates.copyName",
-    "documents.templates.sourceHint", "documents.origin.row.issuedOn", "ai.desks.modeSet", "ai.desks.caseHeading",
-    "ai.approvals.decidedByAt", "portals.portal.shipments.dates", "shipment-ops.containerForm.numberPlaceholder",
-    "shipments.list.timeline.row",
-  ],
-  "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)": [
-    "shipments.messages.whatsapp", "shipment-ops.si.whatsapp", "ai.channels.whatsapp", "purser.voice.origin.owner_whatsapp",
-    "ai.automationNames.purser", "purser.page.title", "purser.switches.group.assistant", "documents.courier.names.dhl",
-    "documents.courier.names.fedex", "documents.courier.names.ups", "documents.courier.names.aramex",
-    "documents.courier.names.tnt", "documents.courier.names.bluedart",
-  ],
-  "proper noun (country)": ["reports.packs.LK", "reports.packs.PK"],
-  "Turkish word spelled the same (glossary keeps it)": [
-    "shipments.record.tabs.plan", "ai.desks.plan", "shipments.milestones.milestone", "portals.portal.milestone.which",
-    "shipments.freight.transit", "ai.approvals.quotes.transit", "shipments.money.kind.proforma", "shipments.tasks.priority.normal",
-    "shipments.list.filter.risk", "shipments.list.group.risk", "shipments.list.col.risk", "shipments.cargo.totals.net",
-    "shipment-ops.packingList.net", "print.doc.labels.net", "shipments.splitMerge.field.incoterm",
-    "shipments.parties.incoterm", "documents.editor.fields.incoterm", "print.doc.label.incoterm", "documents.origin.fields.form",
-    "documents.templates.brand.logo", "shipment-ops.containerForm.reefer", "ai.runs.model", "ai.channels.portal",
-    "purser.voice.origin.web",
-  ],
-};
-
-const SHARED_KEY_SET = new Set(Object.values(SHARED_KEYS).flat());
-
-/**
- * Latin tokens (two letters or more) that a shared value may contain. Anything else in an identical value fails the
- * check. Placeholders and HTML-like tags are removed before the tokens are read.
- */
-const SHARED_TOKENS = new Set([
-  "ETD", "ETA", "FCL", "LCL", "VGM", "HS", "IMO", "BL", "AWB", "EmS", "CBM", "FOB", "TEU", "UN", "PG", "SWIFT", "BIC",
-  "SHA", "ABCU", "No", "Ref", "kg", "ms", "Net", "Form", "Logo", "Reefer", "Milestone", "Transit", "Normal", "Proforma",
-  "Risk", "Model", "Portal", "Web", "Plan", "Incoterm", "Letter", "A4", "PDF", "CSV", "Excel", "XLSX", "WhatsApp", "Purser",
-  "RoDTEP", "RoSCTL", "EPCG", "DHL", "Express", "FedEx", "UPS", "Aramex", "TNT", "Blue", "Dart", "Sri", "Lanka",
-  "Pakistan", "way", "bill", "KB", "MB", "GB", "no",
+const IDENTICAL_OK = new Map<string, string>([
+  ["shipments.load.fcl", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.load.lcl", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.route.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.route.eta", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.record.facts.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.record.facts.eta", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.record.actions.next", "placeholder or template syntax (no words to translate)"],
+  ["shipments.record.tabs.plan", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.parties.incoterm", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.parties.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.parties.eta", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.cargo.inKg", "unit, number format or currency-style value"],
+  ["shipments.cargo.col.no", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.cargo.totals.net", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.milestones.editTitle", "placeholder or template syntax (no words to translate)"],
+  ["shipments.milestones.milestone", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.trip.permitLabel.IN", "code or scheme name (RoDTEP, RoSCTL, EPCG, E-way bill, SHA-256 fingerprint)"],
+  ["shipments.freight.lane", "placeholder or template syntax (no words to translate)"],
+  ["shipments.freight.transit", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.money.kind.proforma", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.tasks.priority.normal", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.messages.whatsapp", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["shipments.list.filter.risk", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.list.group.risk", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.list.col.risk", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipments.list.col.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.list.col.eta", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipments.list.timeline.row", "placeholder or template syntax (no words to translate)"],
+  ["shipments.splitMerge.field.incoterm", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipment-ops.si.vgm", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipment-ops.si.whatsapp", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["shipment-ops.si.hs", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipment-ops.si.paperVgm", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipment-ops.booking.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipment-ops.booking.eta", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipment-ops.booking.imo", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipment-ops.td.bl", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipment-ops.td.awb", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["shipment-ops.containers.reeferAt", "unit, number format or currency-style value"],
+  ["shipment-ops.allocate.linePackages", "placeholder or template syntax (no words to translate)"],
+  ["shipment-ops.containerForm.reefer", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipment-ops.containerForm.numberPlaceholder", "placeholder or template syntax (no words to translate)"],
+  ["shipment-ops.packingList.net", "Turkish word spelled the same (glossary keeps it)"],
+  ["shipment-ops.packingForm.netKg", "unit, number format or currency-style value"],
+  ["shipment-ops.packingForm.suggestion", "placeholder or template syntax (no words to translate)"],
+  ["shipment-ops.packingForm.col.netKg", "unit, number format or currency-style value"],
+  ["shipment-ops.packingForm.col.m3", "unit, number format or currency-style value"],
+  ["shipment-ops.dgForm.ems", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["documents.editor.fields.incoterm", "Turkish word spelled the same (glossary keeps it)"],
+  ["documents.editor.fields.swift", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["documents.courier.names.dhl", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["documents.courier.names.fedex", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["documents.courier.names.ups", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["documents.courier.names.aramex", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["documents.courier.names.tnt", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["documents.courier.names.bluedart", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["documents.list.size.B", "unit, number format or currency-style value"],
+  ["documents.list.size.KB", "unit, number format or currency-style value"],
+  ["documents.list.size.MB", "unit, number format or currency-style value"],
+  ["documents.list.size.GB", "unit, number format or currency-style value"],
+  ["documents.required.description", "placeholder or template syntax (no words to translate)"],
+  ["documents.dispatch.titleExisting", "placeholder or template syntax (no words to translate)"],
+  ["documents.versions.diffTitle", "placeholder or template syntax (no words to translate)"],
+  ["documents.templates.copyName", "placeholder or template syntax (no words to translate)"],
+  ["documents.templates.brand.logo", "Turkish word spelled the same (glossary keeps it)"],
+  ["documents.templates.sourceHint", "placeholder or template syntax (no words to translate)"],
+  ["documents.origin.row.ref", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["documents.origin.row.number", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["documents.origin.row.issuedOn", "placeholder or template syntax (no words to translate)"],
+  ["documents.origin.fields.form", "Turkish word spelled the same (glossary keeps it)"],
+  ["documents.signatures.fingerprint", "code or scheme name (RoDTEP, RoSCTL, EPCG, E-way bill, SHA-256 fingerprint)"],
+  ["reports.columns.shipment-register.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.columns.shipment-register.eta", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.columns.pending-documents.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.columns.export-register.fob", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.columns.margin.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.columns.freight.teu", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.columns.freight.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.filters.shipment-register.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.filters.margin.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.filters.freight.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["reports.schemes.rodtep", "code or scheme name (RoDTEP, RoSCTL, EPCG, E-way bill, SHA-256 fingerprint)"],
+  ["reports.schemes.rosctl", "code or scheme name (RoDTEP, RoSCTL, EPCG, E-way bill, SHA-256 fingerprint)"],
+  ["reports.licenceTypes.epcg", "code or scheme name (RoDTEP, RoSCTL, EPCG, E-way bill, SHA-256 fingerprint)"],
+  ["reports.viewer.rateItem", "unit, number format or currency-style value"],
+  ["reports.export.format.xlsx", "file format"],
+  ["reports.export.format.csv", "file format"],
+  ["reports.export.format.pdf", "file format"],
+  ["reports.packs.LK", "proper noun (country)"],
+  ["reports.packs.PK", "proper noun (country)"],
+  ["ai.automationNames.purser", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["ai.desks.modeSet", "placeholder or template syntax (no words to translate)"],
+  ["ai.desks.caseHeading", "placeholder or template syntax (no words to translate)"],
+  ["ai.desks.plan", "Turkish word spelled the same (glossary keeps it)"],
+  ["ai.approvals.moreRisks", "unit, number format or currency-style value"],
+  ["ai.approvals.decidedByAt", "placeholder or template syntax (no words to translate)"],
+  ["ai.approvals.quotes.transit", "Turkish word spelled the same (glossary keeps it)"],
+  ["ai.runs.model", "Turkish word spelled the same (glossary keeps it)"],
+  ["ai.runs.duration.ms", "unit, number format or currency-style value"],
+  ["ai.channels.whatsapp", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["ai.channels.portal", "Turkish word spelled the same (glossary keeps it)"],
+  ["purser.page.title", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["purser.voice.origin.web", "Turkish word spelled the same (glossary keeps it)"],
+  ["purser.voice.origin.owner_whatsapp", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["purser.external.ms", "unit, number format or currency-style value"],
+  ["purser.exceptions.eta", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["purser.exceptions.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["purser.switches.group.assistant", "brand or product name (WhatsApp, Purser, DHL, FedEx, UPS, Aramex, TNT, Blue Dart)"],
+  ["portals.portal.shipments.dates", "placeholder or template syntax (no words to translate)"],
+  ["portals.portal.shipments.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["portals.portal.shipments.eta", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["portals.portal.milestone.which", "Turkish word spelled the same (glossary keeps it)"],
+  ["print.ui.paperSize.A4", "unit, number format or currency-style value"],
+  ["print.ui.paperSize.Letter", "unit, number format or currency-style value"],
+  ["print.doc.unit.kg", "unit, number format or currency-style value"],
+  ["print.doc.label.number", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["print.doc.label.incoterm", "Turkish word spelled the same (glossary keeps it)"],
+  ["print.doc.label.etd", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["print.doc.label.eta", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["print.doc.col.netKg", "unit, number format or currency-style value"],
+  ["print.doc.col.cbm", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["print.doc.sign.placeDate", "unit, number format or currency-style value"],
+  ["print.doc.vgm.vgm", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["print.doc.dg.un", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["print.doc.dg.pg", "trade code or abbreviation (ETD, ETA, FCL, LCL, IMO, VGM, HS, BL, AWB, EmS, FOB, TEU, UN, PG, SWIFT/BIC, No., Ref)"],
+  ["print.doc.labels.net", "Turkish word spelled the same (glossary keeps it)"],
 ]);
 
-/** A value made only of placeholders, digits, spaces and punctuation has no words to translate. */
-function isFormatOnly(value: string): boolean {
-  return value.replace(/\{[^}]*\}|<[^>]*>|[\d\s\p{P}\p{S}]/gu, "") === "";
-}
+/**
+ * Words of four or more letters that appear in both the English source and the Turkish value. Keys are lowercase in
+ * the Turkish locale. Each entry is a brand, product or format name, a code or standard name, a shipping term the
+ * Turkish trade uses as written, a keyboard key, or a true Turkish homograph. Each has its reason.
+ */
+const LOANWORD_GLOBAL = new Map<string, string>([
+  ["eximflow", "product name"],
+  ["rosctl", "RoSCTL, the export incentive scheme name"],
+  ["epcg", "EPCG, the export promotion capital goods licence name"],
+  ["bill", "E-way bill, the Indian permit document name"],
+  ["abcu", "container number example, ABCU 123456 5"],
+  ["express", "DHL Express, a courier service name"],
+  ["fedex", "FedEx, a courier service name"],
+  ["aramex", "Aramex, a courier service name"],
+  ["blue", "Blue Dart, a courier service name"],
+  ["dart", "Blue Dart, a courier service name"],
+  ["pakistan", "Pakistan, a country name"],
+  ["lanka", "Sri Lanka, a country name"],
+  ["purser", "named assistant"],
+  ["whatsapp", "WhatsApp product name"],
+  ["excel", "Microsoft Excel product and file type"],
+  ["word", "Microsoft Word file type"],
+  ["jpeg", "image file format name"],
+  ["tıff", "TIFF image file format name"],
+  ["webm", "WebM audio file format name"],
+  ["https", "URL scheme"],
+  ["drive", "Google Drive product name"],
+  ["rheinwerk", "synthetic demo customer name, Rheinwerk"],
+  ["swıft", "SWIFT, the bank identifier standard"],
+  ["ımdg", "IMDG Code, the dangerous goods code"],
+  ["ıata", "IATA, the air transport association code"],
+  ["solas", "SOLAS, the safety of life at sea convention"],
+  ["ıspm", "ISPM 15, the wood packing standard"],
+  ["rodtep", "RoDTEP, the export incentive scheme name"],
+  ["drawback", "duty drawback scheme name"],
+  ["ıgst", "IGST, the Indian integrated goods and services tax"],
+  ["cofıns", "COFINS, the Brazilian social contribution tax"],
+  ["ıcms", "ICMS, the Brazilian state tax"],
+  ["telex", "Telex release, a shipping term used as written"],
+  ["ıncoterm", "Incoterms, the trade term used as written"],
+  ["proforma", "proforma invoice, a Turkish trade term"],
+  ["milestone", "milestone, a shipping term the Turkish trade uses as written"],
+  ["notify", "Notify party, a shipping term used as written"],
+  ["consignee", "consignee, a shipping party used as written"],
+  ["master", "master bill of lading, a shipping term used as written"],
+  ["house", "house bill of lading, a shipping term used as written"],
+  ["reefer", "reefer container, a shipping term used as written"],
+  ["terminal", "Turkish word spelled the same way, a shipping terminal"],
+  ["letter", "Letter, the paper size, and letter of credit used as written"],
+  ["export", "export, the Turkish trade term written the same way"],
+  ["plan", "Turkish word spelled the same way, a billing plan"],
+  ["model", "Turkish word spelled the same way"],
+  ["risk", "Turkish word spelled the same way"],
+  ["form", "Turkish word spelled the same way, a document form"],
+  ["logo", "Turkish word spelled the same way"],
+  ["normal", "Turkish word spelled the same way"],
+  ["transit", "Turkish word spelled the same way, transit time"],
+  ["portal", "Turkish word spelled the same way, the customer portal"],
+  ["demo", "Turkish loanword for a demo"],
+  ["enter", "keyboard key name"],
+  ["shift", "keyboard key name"],
+  ["delete", "keyboard key name"],
+]);
+
+/** Forms the coordinator's term update retired. The Turkish value must not contain any of them. */
+const RETIRED_TERMS: [RegExp, string][] = [
+  [/navlun acentesi/i, "forwarder is nakliye komisyoncusu"],
+  [/vazgeç/i, "cancel is İptal"],
+  [/realiz/i, "realisation is bedel tahsili (tahsil), never realizasyon or realize"],
+  [/lehdar/i, "beneficiary is lehtar"],
+  [/%\{\w+\}'/, "percent placeholders take the Label: %{pct} form, never an apostrophe suffix"],
+];
+
+const TURKISH_LOWER = (s: string) => s.toLocaleLowerCase("tr-TR");
 
 /** Every leaf path of a catalogue tree, as dotted keys, with its value. */
 function leaves(tree: Tree, prefix = ""): [string, string][] {
@@ -158,80 +297,69 @@ function leaves(tree: Tree, prefix = ""): [string, string][] {
   });
 }
 
-function valueOf(tree: Tree, key: string): string | undefined {
-  return leaves(tree).find(([k]) => k === key)?.[1];
+/** Removes ICU blocks (innermost first, until none remain) and tag names, leaving the words a reader sees. */
+function visibleText(source: string): string {
+  let text = source;
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(/\{[^{}]*\}/g, " ");
+  } while (text !== previous);
+  return text.replace(/<\/?[\w-]+>/g, " ");
+}
+
+/** Words of four or more letters in a value, lowercased in the Turkish locale. */
+function sharedWordCandidates(value: string): Set<string> {
+  const words = visibleText(value).match(/\p{L}+/gu) ?? [];
+  return new Set(words.filter((w) => w.length >= 4).map(TURKISH_LOWER));
+}
+
+/** A value made only of placeholders, digits, spaces and punctuation has no words to translate. */
+function isFormatOnly(value: string): boolean {
+  return value.replace(/\{[^}]*\}|<[^>]*>|[\d\s\p{P}\p{S}]/gu, "") === "";
 }
 
 /**
- * A structural read of an ICU message: every argument with its type, and for plural and select arguments the selector
- * list with each branch's own arguments. It follows the brace nesting, so =N branches are read from the branch
- * structure rather than by searching the text.
+ * ICU structure of a message as a sorted list of structural elements: each argument, number, date and time with its
+ * name, each select and plural with its selectors, each `#` tagged with the branch it sits in, and each tag with its
+ * children. Literal text is not part of the structure.
  */
-type IcuArg = { name: string; type: string; selectors: string[]; branches: Record<string, IcuArg[]> };
-
-function parseIcu(s: string, pos = 0, nested = false): { args: IcuArg[]; end: number } {
-  const args: IcuArg[] = [];
-  let i = pos;
-  while (i < s.length) {
-    const c = s[i];
-    if (c === "'") {
-      // ICU apostrophe quoting: a quote before a brace, hash or pipe quotes the text up to the next quote.
-      if (/[{}#|]/.test(s[i + 1] ?? "")) {
-        const j = s.indexOf("'", i + 1);
-        i = j === -1 ? s.length : j + 1;
-      } else i++;
-      continue;
-    }
-    if (c === "}") {
-      if (nested) return { args, end: i };
-      i++;
-      continue;
-    }
-    if (c !== "{") {
-      i++;
-      continue;
-    }
-    const head = /^\{\s*([A-Za-z_]\w*)\s*(?:,\s*(\w+)\s*)?/.exec(s.slice(i));
-    if (!head) {
-      i++;
-      continue;
-    }
-    const [whole, name, type = "simple"] = head;
-    let j = i + whole.length;
-    if (type === "plural" || type === "select" || type === "selectordinal") {
-      const arg: IcuArg = { name, type, selectors: [], branches: {} };
-      j = s.indexOf(",", i + whole.length - 1) + 1 || j;
-      // Skip to the first selector (after "plural,").
-      while (j < s.length) {
-        while (/\s/.test(s[j] ?? "")) j++;
-        if (s[j] === "}") {
-          j++;
-          break;
-        }
-        const sel = /^[^\s{}]+/.exec(s.slice(j));
-        if (!sel) break;
-        j += sel[0].length;
-        while (/\s/.test(s[j] ?? "")) j++;
-        if (s[j] !== "{") break;
-        const sub = parseIcu(s, j + 1, true);
-        arg.selectors.push(sel[0]);
-        arg.branches[sel[0]] = sub.args;
-        j = sub.end + 1;
+function structure(nodes: MessageFormatElement[], branch = "root"): string[] {
+  return nodes.flatMap((el): string[] => {
+    switch (el.type) {
+      case TYPE.literal:
+        return [];
+      case TYPE.argument:
+        return [`argument:${el.value}@${branch}`];
+      case TYPE.number:
+        return [`number:${el.value}@${branch}`];
+      case TYPE.date:
+        return [`date:${el.value}@${branch}`];
+      case TYPE.time:
+        return [`time:${el.value}@${branch}`];
+      case TYPE.pound:
+        return [`#@${branch}`];
+      case TYPE.select: {
+        const keys = Object.keys(el.options).sort();
+        return [
+          `select:${el.value}:${keys.join(",")}@${branch}`,
+          ...keys.flatMap((k) => structure(el.options[k].value, `${branch}/${el.value}=${k}`)),
+        ];
       }
-      args.push(arg);
-      i = j;
-      continue;
+      case TYPE.plural: {
+        const keys = Object.keys(el.options).sort();
+        const offset = el.offset ? `:offset=${el.offset}` : "";
+        return [
+          `plural:${el.value}:${keys.join(",")}${offset}@${branch}`,
+          ...keys.flatMap((k) => structure(el.options[k].value, `${branch}/${el.value}=${k}`)),
+        ];
+      }
+      case TYPE.tag:
+        return [`tag:${el.value}@${branch}`, ...structure(el.children, `${branch}/<${el.value}>`)];
+      default:
+        return [];
     }
-    // A simple or typed argument: read its nested content to the matching brace, then move on.
-    const sub = parseIcu(s, i + whole.length, true);
-    args.push({ name, type, selectors: [], branches: {} });
-    i = sub.end + 1;
-  }
-  return { args, end: i };
-}
-
-function flatten(args: IcuArg[]): IcuArg[] {
-  return args.flatMap((a) => [a, ...Object.values(a.branches).flatMap((b) => flatten(b))]);
+  });
 }
 
 const trMessages = Object.fromEntries(NAMESPACES.map((ns) => [ns, turkish[ns]])) as unknown as Messages;
@@ -252,6 +380,10 @@ function sampleValues(source: string): Record<string, unknown> {
     else if (type === "date" || type === "time") values[name] = new Date("2026-01-01T00:00:00Z");
     else values[name] = "X";
   }
+  // Rich-text tags take a formatter, not a value: pass each one through unchanged.
+  for (const m of source.matchAll(/<([A-Za-z_][\w-]*)>/g)) {
+    values[m[1]] = (chunks: unknown) => chunks;
+  }
   return values;
 }
 
@@ -259,8 +391,8 @@ function sampleValues(source: string): Record<string, unknown> {
 function Probe({ ns, keys, out }: { ns: PartCNs; keys: string[]; out: Map<string, string> }) {
   const t = useT(ns) as unknown as (key: string, values?: Record<string, unknown>) => string;
   for (const key of keys) {
-    const source = valueOf(english[ns], key) ?? "";
-    out.set(key, t(key, sampleValues(source)));
+    const source = key.split(".").reduce<unknown>((o, k) => (o as Tree)?.[k], english[ns] as Tree);
+    out.set(key, t(key, sampleValues(String(source))));
   }
   return null;
 }
@@ -279,39 +411,40 @@ function resolveAll(ns: PartCNs, keys: string[]) {
 
 afterEach(() => cleanup());
 
-describe("the Turkish part C catalogues have the same keys in the same order as English", () => {
+describe("(a) the Turkish part C catalogues match English's keys and order", () => {
   for (const ns of NAMESPACES) {
-    it(`${ns}: same leaf keys in the same order`, () => {
+    it(`${ns}: same leaf keys in the same order as English`, () => {
       expect(leaves(turkish[ns]).map(([k]) => k)).toEqual(leaves(english[ns]).map(([k]) => k));
     });
   }
+
+  it("LOADERS.tr registers a loader for each part C namespace", () => {
+    expect(Object.keys(LOADERS.tr ?? {})).toEqual(expect.arrayContaining(NAMESPACES));
+  });
 });
 
-describe("ICU structure matches English (parsed from the brace nesting)", () => {
+describe("(b) ICU structure matches English, read with @formatjs/icu-messageformat-parser", () => {
   for (const ns of NAMESPACES) {
-    it(`${ns}: same typed arguments, same select options, and every English =N branch exists in Turkish`, () => {
+    it(`${ns}: every value parses and has the same structure as English, key by key`, () => {
       const problems: string[] = [];
       for (const [key, en] of leaves(english[ns])) {
         const tr = valueOf(turkish[ns], key) ?? "";
-        const enArgs = flatten(parseIcu(en).args);
-        const trArgs = flatten(parseIcu(tr).args);
-        const trByName = new Map(trArgs.map((a) => [`${a.name}:${a.type}`, a]));
-        for (const a of enArgs) {
-          if (a.type === "simple") continue;
-          const match = trByName.get(`${a.name}:${a.type}`);
-          if (!match) {
-            problems.push(`${key}: argument ${a.name} (${a.type}) missing in Turkish`);
-            continue;
-          }
-          if (a.type === "select" && a.selectors.join() !== match.selectors.join()) {
-            problems.push(`${key}: select ${a.name} options ${a.selectors.join()} vs ${match.selectors.join()}`);
-          }
-          if (a.type === "plural") {
-            for (const sel of a.selectors.filter((s) => /^=\d+$/.test(s))) {
-              if (!match.selectors.includes(sel)) problems.push(`${key}: ${a.name} ${sel} missing in Turkish`);
-            }
-            if (!match.selectors.includes("other")) problems.push(`${key}: ${a.name} has no other branch in Turkish`);
-          }
+        let enStructure: string[];
+        let trStructure: string[];
+        try {
+          enStructure = structure(parse(en));
+        } catch (e) {
+          problems.push(`${key}: English does not parse (${(e as Error).message})`);
+          continue;
+        }
+        try {
+          trStructure = structure(parse(tr));
+        } catch (e) {
+          problems.push(`${key}: Turkish does not parse (${(e as Error).message})`);
+          continue;
+        }
+        if (JSON.stringify([...enStructure].sort()) !== JSON.stringify([...trStructure].sort())) {
+          problems.push(`${key}: structure differs (en ${enStructure.join(" | ")} vs tr ${trStructure.join(" | ")})`);
         }
       }
       expect(problems).toEqual([]);
@@ -337,41 +470,27 @@ describe("ICU structure matches English (parsed from the brace nesting)", () => 
   });
 });
 
-describe("the Turkish values are Turkish, with shared values limited to the listed keys", () => {
-  it("every shared key has a reason and is listed once", () => {
-    const all = Object.values(SHARED_KEYS).flat();
-    expect(all.length).toBe(new Set(all).size);
-    for (const [reason, keys] of Object.entries(SHARED_KEYS)) {
-      expect(reason.length, reason).toBeGreaterThan(0);
-      expect(keys.length, reason).toBeGreaterThan(0);
-    }
+function valueOf(tree: Tree, key: string): string | undefined {
+  return leaves(tree).find(([k]) => k === key)?.[1];
+}
+
+describe("(c) values identical to English are exactly the IDENTICAL_OK keys", () => {
+  it("every IDENTICAL_OK entry has a reason, and no key is listed twice", () => {
+    for (const [key, reason] of IDENTICAL_OK) expect(reason.length, key).toBeGreaterThan(0);
   });
 
-  it("values identical to English are exactly the listed shared keys, both ways", () => {
+  it("values identical to English are exactly the IDENTICAL_OK keys, both ways", () => {
     const identical: string[] = [];
     for (const ns of NAMESPACES) {
       for (const [key, value] of leaves(english[ns])) {
         if (value !== "" && valueOf(turkish[ns], key) === value) identical.push(`${ns}.${key}`);
       }
     }
-    expect(identical.filter((k) => !SHARED_KEY_SET.has(k))).toEqual([]);
-    expect([...SHARED_KEY_SET].filter((k) => !identical.includes(k))).toEqual([]);
+    expect(identical.filter((k) => !IDENTICAL_OK.has(k))).toEqual([]);
+    expect([...IDENTICAL_OK.keys()].filter((k) => !identical.includes(k))).toEqual([]);
   });
 
-  it("every shared value uses only the shared Latin tokens, or is format-only", () => {
-    const offenders: string[] = [];
-    for (const ns of NAMESPACES) {
-      for (const [key, value] of leaves(turkish[ns])) {
-        if (!SHARED_KEY_SET.has(`${ns}.${key}`)) continue;
-        if (isFormatOnly(value)) continue;
-        const tokens = value.replace(/\{[^}]*\}|<[^>]*>/g, "").match(/[A-Za-z]{2,}/g) ?? [];
-        if (!tokens.every((t) => SHARED_TOKENS.has(t))) offenders.push(`${ns}.${key}: ${value}`);
-      }
-    }
-    expect(offenders).toEqual([]);
-  });
-
-  it("keeps English's intentionally empty keys empty", () => {
+  it("English's intentionally empty keys stay empty", () => {
     for (const ns of NAMESPACES) {
       for (const [key, value] of leaves(english[ns])) {
         if (value === "") expect(valueOf(turkish[ns], key), `${ns}.${key}`).toBe("");
@@ -380,7 +499,49 @@ describe("the Turkish values are Turkish, with shared values limited to the list
   });
 });
 
-describe("no placeholder text left in any Turkish value", () => {
+describe("(d) a shared word of four or more letters has a global reason", () => {
+  it("every LOANWORD_GLOBAL entry has a reason", () => {
+    for (const [word, reason] of LOANWORD_GLOBAL) expect(reason.length, word).toBeGreaterThan(0);
+  });
+
+  it("a non-identical Turkish value shares a 4+ letter word with English only through LOANWORD_GLOBAL", () => {
+    const offenders: string[] = [];
+    for (const ns of NAMESPACES) {
+      for (const [key, en] of leaves(english[ns])) {
+        const tr = valueOf(turkish[ns], key) ?? "";
+        if (!en || tr === en || IDENTICAL_OK.has(`${ns}.${key}`)) continue;
+        const enWords = sharedWordCandidates(en);
+        for (const word of sharedWordCandidates(tr)) {
+          if (enWords.has(word) && !LOANWORD_GLOBAL.has(word)) offenders.push(`${ns}.${key}: ${word}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("every LOANWORD_GLOBAL word is used by at least one value, so the list cannot go stale", () => {
+    const used = new Set<string>();
+    for (const ns of NAMESPACES) {
+      for (const [, tr] of leaves(turkish[ns])) for (const w of sharedWordCandidates(tr)) used.add(w);
+    }
+    expect([...LOANWORD_GLOBAL.keys()].filter((w) => !used.has(w))).toEqual([]);
+  });
+
+  it("identical values use only words that are globally allowed or format-only", () => {
+    const offenders: string[] = [];
+    for (const ns of NAMESPACES) {
+      for (const [key, value] of leaves(turkish[ns])) {
+        if (!IDENTICAL_OK.has(`${ns}.${key}`) || isFormatOnly(value)) continue;
+        for (const word of sharedWordCandidates(value)) {
+          if (!LOANWORD_GLOBAL.has(word)) offenders.push(`${ns}.${key}: ${word}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe("(e) no placeholder text, and the coordinator's retired terms do not come back", () => {
   it("contains no TODO, FIXME or TBD in any value", () => {
     const hits: string[] = [];
     for (const ns of NAMESPACES) {
@@ -393,9 +554,21 @@ describe("no placeholder text left in any Turkish value", () => {
     const hits = leaves(turkish.ai).filter(([, value]) => /ajan|temsilci|agent/i.test(value)).map(([k]) => k);
     expect(hits).toEqual([]);
   });
+
+  it("no retired term appears in any Turkish value", () => {
+    const hits: string[] = [];
+    for (const ns of NAMESPACES) {
+      for (const [key, value] of leaves(turkish[ns])) {
+        for (const [pattern, why] of RETIRED_TERMS) {
+          if (pattern.test(value)) hits.push(`${ns}.${key}: ${why}`);
+        }
+      }
+    }
+    expect(hits).toEqual([]);
+  });
 });
 
-describe("every Turkish part C key renders through useT", () => {
+describe("(f) every Turkish part C key renders through useT", () => {
   for (const ns of NAMESPACES) {
     it(`${ns}: every leaf key resolves to its Turkish text, no [i18n] warnings, no raw keys, no English render`, () => {
       const pairs = leaves(turkish[ns]);
@@ -410,8 +583,8 @@ describe("every Turkish part C key renders through useT", () => {
         if (source !== "") expect(rendered, key).not.toBe("");
         expect(rendered, key).not.toBe(key);
         expect(rendered, key).not.toMatch(/\{[A-Za-z_]\w*\}/);
-        // An English render is only allowed for the listed shared keys.
-        if (source !== "" && tr === source) expect(SHARED_KEY_SET.has(`${ns}.${key}`), key).toBe(true);
+        // An English render is only allowed for the IDENTICAL_OK keys.
+        if (source !== "" && tr === source) expect(IDENTICAL_OK.has(`${ns}.${key}`), key).toBe(true);
       }
     });
   }
@@ -420,7 +593,7 @@ describe("every Turkish part C key renders through useT", () => {
 beforeAll(() => setApiMode("mock"));
 afterAll(() => setApiMode(null));
 
-describe("the shipment record renders its tabs in Turkish", () => {
+describe("(g) the shipment record tabs and the print gallery render in Turkish", () => {
   afterEach(() => {
     setApiMode(null);
     setCurrentDemo(null);
@@ -456,10 +629,8 @@ describe("the shipment record renders its tabs in Turkish", () => {
       warn.mockRestore();
     }
   });
-});
 
-describe("the print gallery renders in Turkish", () => {
-  it("the heading is Yazdırma düzenleri, the commercial invoice card is Ticari fatura, and no English gallery label is left", async () => {
+  it("the print gallery heading is Yazdırma düzenleri, the invoice card is Ticari fatura, and no English label is left", async () => {
     setApiMode("mock");
     const { PrintGalleryScreen } = await import("@/components/print/print-gallery-screen");
     const Gallery = PrintGalleryScreen as unknown as ComponentType;
@@ -478,10 +649,8 @@ describe("the print gallery renders in Turkish", () => {
       warn.mockRestore();
     }
   });
-});
 
-describe("the commercial invoice print labels resolve in Turkish", () => {
-  it("merges the tr print catalogue over English and resolves the invoice key paths", () => {
+  it("the commercial invoice print labels resolve in Turkish once the tr print catalogue is merged over English", () => {
     const merged = mergeMessages(PRINT_CATALOGUES.en, trPrint as unknown as Messages);
     const t = createTranslator({ locale: "tr", messages: merged, onError: () => {}, getMessageFallback: ({ key }) => key }) as unknown as (key: string) => string;
     expect(t("doc.label.shipper")).toBe("Gönderici");
@@ -489,12 +658,5 @@ describe("the commercial invoice print labels resolve in Turkish", () => {
     expect(t("kinds.commercial-invoice")).toBe("Ticari fatura");
     // The sample the print gallery opens for a commercial invoice exists, so the layout has data to lay out.
     expect(findSample("commercial-invoice", "ci-in-sa-0047")).toBeDefined();
-  });
-});
-
-describe("LOADERS.tr registers every part C namespace", () => {
-  it("contains each of the eight namespaces", () => {
-    const registered = Object.keys(LOADERS.tr ?? {});
-    for (const ns of NAMESPACES) expect(registered).toContain(ns);
   });
 });

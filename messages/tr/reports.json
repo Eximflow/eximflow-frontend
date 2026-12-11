@@ -48,7 +48,7 @@
       "description": "Her alıcının borcu; yaş dilimlerinde, fatura para biriminde ve temel para biriminizde."
     },
     "realisation": {
-      "title": "Bekleyen realizasyon",
+      "title": "Bekleyen bedel tahsili",
       "description": "Bedeli tam olarak alınmamış ihracat beyannameleri; vade tarihine göre."
     },
     "incentives": {
@@ -73,7 +73,7 @@
     },
     "freight": {
       "title": "Navlun ve lojistik maliyeti",
-      "description": "Malın taşınmasının hat, armatör ve navlun acentesine göre maliyeti: konteyner başına, transit süresi ve zamanında teslim oranı."
+      "description": "Malın taşınmasının hat, armatör ve nakliye komisyoncusuna göre maliyeti: konteyner başına, transit süresi ve zamanında teslim oranı."
     },
     "licences": {
       "title": "Lisans yükümlülükleri",
@@ -185,7 +185,7 @@
       "balance": "Bakiye",
       "balance_base": "Bakiye (temel)",
       "latest_shipment": "En geç yükleme",
-      "expiry": "Son geçerlilik",
+      "expiry": "Son geçerlilik (tarihi)",
       "presentation_days": "İbraz günleri",
       "status": "Durum"
     },
@@ -214,7 +214,7 @@
       "shipment": "Sevkiyat",
       "lane": "Hat",
       "carrier": "Armatör",
-      "forwarder": "Navlun acentesi",
+      "forwarder": "Nakliye komisyoncusu",
       "teu": "TEU",
       "freight_base": "Navlun",
       "local_base": "Yerel masraflar",
@@ -289,7 +289,7 @@
     },
     "lc": {
       "status": "Durum",
-      "expiry": "Son geçerlilik",
+      "expiry": "Son geçerlilik (tarihi)",
       "buyer": "Başvuran",
       "currency": "Para birimi"
     },
@@ -308,7 +308,7 @@
     "freight": {
       "etd": "ETD",
       "carrier": "Armatör",
-      "forwarder": "Navlun acentesi",
+      "forwarder": "Nakliye komisyoncusu",
       "mode": "Taşıma şekli"
     },
     "licences": {
@@ -397,7 +397,7 @@
     "freight": {
       "lane": "Hat",
       "carrier": "Armatör",
-      "forwarder": "Navlun acentesi",
+      "forwarder": "Nakliye komisyoncusu",
       "etd_month": "ETD ayı"
     },
     "licences": {
@@ -419,7 +419,7 @@
     "in_review": "İncelemede",
     "rejected": "Reddedildi",
     "open": "Açık",
-    "part_realised": "Kısmen alındı",
+    "part_realised": "Kısmen tahsil edildi",
     "overdue": "Gecikmiş",
     "extension_requested": "Uzatma istendi",
     "realised": "Alındı",

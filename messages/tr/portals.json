@@ -118,7 +118,7 @@
     "title": "İş ortağı portalı",
     "kind": {
       "cha": "Gümrük müşaviri",
-      "forwarder": "Navlun acentesi",
+      "forwarder": "Nakliye komisyoncusu",
       "buyer": "Alıcı",
       "supplier": "Tedarikçi"
     },
@@ -334,7 +334,7 @@
       "open": "Açık bakiye",
       "number": "Fatura",
       "order": "Sipariş",
-      "issued": "Düzenlendi",
+      "issued": "Kesildi",
       "due": "Vade",
       "amount": "Tutar",
       "paid": "Ödenen",
@@ -428,13 +428,13 @@
     "kind": "Erişim türü",
     "kindHelp": {
       "cha": "Gümrük müşaviri: sevkiyatlar, gümrük yüklemeleri",
-      "forwarder": "Navlun acentesi: sevkiyatlar, milestone'lar, rezervasyon ve BL",
+      "forwarder": "Nakliye komisyoncusu: sevkiyatlar, milestone'lar, rezervasyon ve BL",
       "buyer": "Alıcı: siparişleri, sevkiyatları, belgeleri, faturaları",
       "supplier": "Tedarikçi: satın alma siparişleri, analiz sertifikası, yük hazır"
     },
     "role": {
       "customs_broker": "gümrük müşaviri",
-      "freight_forwarder": "navlun acentesi",
+      "freight_forwarder": "nakliye komisyoncusu",
       "customer": "alıcı",
       "supplier": "tedarikçi"
     },

@@ -474,11 +474,11 @@
     "serverUrl": "Sunucu adresi",
     "serverUrlHint": "İş ortağının MCP sunucusu, https:// ile başlayan",
     "role": {
-      "forwarder": "Navlun acentesi",
+      "forwarder": "Nakliye komisyoncusu",
       "carrier": "Armatör",
       "supplier": "Tedarikçi",
       "customs_broker": "Gümrük müşaviri",
-      "freight_forwarder": "Navlun acentesi",
+      "freight_forwarder": "Nakliye komisyoncusu",
       "shipping_line": "Armatör",
       "trucker": "Kara nakliyecisi"
     },
@@ -510,7 +510,7 @@
     "cantDisconnectBody": "Onaylanmış mesajlar bu iş ortağına gitmeyi bekliyor. Önce gönderilmesine izin verin ya da iptal edin.",
     "partnerNoun": "bağlantı",
     "partnersIntro": "EximFlow’un okuduğu iş ortaklarının sistemleri: navlun acenteleri, armatörler, tedarikçiler ve gümrük müşavirleri. Her araç için hangisinin kullanılabileceğini siz seçersiniz.",
-    "partnersEmpty": "Henüz iş ortağı sistemi yok. Rezervasyonları ve kalkışları doğrudan okumak için bir navlun acentesi ya da armatör bağlayın.",
+    "partnersEmpty": "Henüz iş ortağı sistemi yok. Rezervasyonları ve kalkışları doğrudan okumak için bir nakliye komisyoncusu ya da armatör bağlayın.",
     "endpointStatus": {
       "unverified": "Doğrulanmadı",
       "verified": "Doğrulandı",
@@ -645,7 +645,7 @@
     "recipient": {
       "customer": "Alıcıya",
       "booked_carrier": "Armatöre",
-      "quote_provider": "Teklif veren navlun acentesine"
+      "quote_provider": "Teklif veren nakliye komisyoncusuna"
     }
   },
   "skills": {
@@ -656,7 +656,7 @@
     "runEvals": "Değerlendirmeleri çalıştır",
     "activate": "Etkinleştir",
     "rollback": "v{version} sürümüne dön",
-    "score": "Değerlendirme durumlarının %{score} geçti",
+    "score": "Değerlendirme geçme oranı: %{score}",
     "allowlist": "Kullanabileceği araçlar",
     "examples": "Örnekler",
     "suite": "Değerlendirme seti",
@@ -798,7 +798,7 @@
     "distinct": "YZ onda kaç kez çalışırsa çalışsın, her kayıt bu ay bir kez sayılır",
     "distinctContainers": "Her konteyner, kaç kez izlenirse izlensin bu ay bir kez sayılır",
     "overAllowance": "Planınızın {value} üzerinde",
-    "attention": "{meter} planınızın %{pct} seviyesinde",
+    "attention": "{meter} planınızın seviyesi: %{pct}",
     "export": "Kullanımı indir (CSV)",
     "meter": {
       "document_pages_read": "Okunan belge sayfaları",

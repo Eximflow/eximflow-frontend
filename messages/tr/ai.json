@@ -107,7 +107,7 @@
       "channels": "yalnızca {channels} ile",
       "maxAmount": "en fazla {amount}",
       "parties": "{count, plural, one {# cari} other {# cari}}",
-      "threshold": "%{pct} güvenin altındayken sorar"
+      "threshold": "Bu güven eşiğinin altında sorar: %{pct}"
     },
     "kpi": {
       "today": "Bugün",
@@ -189,8 +189,8 @@
     "subtitle": "Ekibinizin rollerine göre biçimlenmiş YZ çalışanları",
     "purpose": {
       "documentation": "Belgeleri okur, kontrol eder ve taslağını hazırlar; düzeltmeleri ve dosyalamaları takip eder.",
-      "logistics": "Rezervasyonlar, kesim zamanları, navlun acentesi takipleri ve alıcı güncellemeleri.",
-      "collections": "Faturalar, hatırlatmalar, ödeme eşleştirme ve realizasyon.",
+      "logistics": "Rezervasyonlar, kesim zamanları, nakliye komisyoncusu takipleri ve alıcı güncellemeleri.",
+      "collections": "Faturalar, hatırlatmalar, ödeme eşleştirme ve bedel tahsili.",
       "sales": "Talepler, eksik bilgiler ve teklif takipleri."
     },
     "stats": {
@@ -279,7 +279,7 @@
     "limit_currency": "Onay limitiniz başka bir para biriminde",
     "large_payment": "Ödeme eşiğinizde ya da üzerinde",
     "bank_detail_change": "Banka bilgilerini değiştiriyor",
-    "payee_unverified": "Lehdarın banka hesabı doğrulanmadı",
+    "payee_unverified": "Lehtarın banka hesabı doğrulanmadı",
     "lookalike_domain": "Göndericinin adresi bilinen bir carinin adresine benziyor",
     "urgency_pressure": "Hızlı hareket etmek için baskı",
     "voice_origin": "Sesli bir nottan taslak hazırlandı",
@@ -457,7 +457,7 @@
     "openToDecide": "Karar vermek için aç",
     "quotes": {
       "caption": "Karşılaştırılan navlun teklifleri",
-      "provider": "Navlun acentesi",
+      "provider": "Nakliye komisyoncusu",
       "price": "Fiyat",
       "transit": "Transit",
       "freeDays": "Ücretsiz günler",
@@ -596,7 +596,7 @@
     "openApproval": "Onayı aç",
     "attempts": "{count, plural, one {# deneme} other {# deneme}}",
     "tokens": "Tokenlar",
-    "cached": "%{pct} önbellekten",
+    "cached": "Önbellekten gelen oran: %{pct}",
     "tiers": {
       "decide": "Küçük model",
       "fast": "Hızlı model",
@@ -772,10 +772,10 @@
     },
     "missing": {
       "samples": "{count, plural, one {# örnek daha gerekli} other {# örnek daha gerekli}}",
-      "lower_bound": "Doğruluk alt sınırı %{actual} < %{need}",
+      "lower_bound": "Doğruluk alt sınırı: %{actual} < %{need}",
       "critical_errors": "{count, plural, one {En son kalemler arasında # kritik hata} other {En son kalemler arasında # kritik hata}}",
-      "golden_not_run": "Altın küme henüz çalıştırılmadı (gerekli %{need})",
-      "golden": "Altın küme %{actual} < %{need}",
+      "golden_not_run": "Altın küme henüz çalıştırılmadı (gerekli: %{need})",
+      "golden": "Altın küme: %{actual} < %{need}",
       "max_auto_per_day": "Günlük sınır {actual}, izin verilen {need} değerinin üzerinde",
       "no_gate": "Bu işlem için bir eşik yok",
       "level_after_ask_if_unsure": "Bu düzey yalnızca “Emin değilsem sor” kazanıldıktan sonra ayarlanabilir",
@@ -817,7 +817,7 @@
     },
     "subtitle": "YZ işinizden neyi öğrendi. Bir kişi onaylayana kadar hiçbir şey kullanılmaz.",
     "panelHint": "Düzenlemelerinizden ve yanıtlarınızdan · siz onaylayana kadar hiçbir şey değişmez",
-    "confident": "%{pct} emin",
+    "confident": "Güven oranı: %{pct}",
     "confirmed": "Onaylandı: {text}",
     "rejectedToast": "Reddedildi. Kullanılmayacak.",
     "addNote": "Not ekle",

@@ -253,7 +253,7 @@
       "closing": "Lütfen gümrük işlemlerini ayarlayın ve varışta herhangi bir uygunsuzluğu bize bildirin. İş birliğiniz için teşekkür ederiz."
     },
     "tenor": {
-      "sight": "Görüldüğünde",
+      "sight": "Görüldüğünde ödemeli",
       "days-after-sight": "Görüldükten {days} gün sonra",
       "days-after-bl": "Konşimento tarihinden {days} gün sonra",
       "days-after-invoice": "Fatura tarihinden {days} gün sonra"
@@ -264,7 +264,7 @@
       "firstOf": "Poliçenin birinci nüshası",
       "secondOf": "Poliçenin ikinci nüshası",
       "exchangeFor": "Karşılığında",
-      "body": "Bu {copy} nüshası karşılığında, {tenor} {payee} lehdarının emrine {amount} tutarını, değeri alınmış olarak ödeyiniz.",
+      "body": "Bu {copy} nüshası karşılığında, {tenor} {payee} lehtarının emrine {amount} tutarını, değeri alınmış olarak ödeyiniz.",
       "value": "Değer alınmıştır.",
       "drawnUnder": "{bank} tarafından düzenlenen {date} tarihli {lc} numaralı akreditif kapsamında keşide edilmiştir.",
       "invoice": "{invoice} numaralı faturaya karşılık.",
@@ -335,20 +335,20 @@
       "enclosures": "Ekler",
       "closing": "Acil işleminizi rica eder, desteğiniz için teşekkür ederiz.",
       "realisation-extension": {
-        "title": "Realizasyon süresinin uzatılması talebi",
+        "title": "Bedel tahsili süresinin uzatılması talebi",
         "ref": "İhracat beyannamesi ve fatura",
-        "subject": "İhracat bedelinin realizasyon süresinin uzatılması: {sb}, fatura {invoice}",
-        "body": "{sbDate} tarihli {sb} kapsamındaki {amount} tutarındaki ihracat bedeli (fatura {invoice}, alıcı {buyer}), {due} tarihinde realize edilmesi gereken bedeldir. {newDate} tarihine kadar uzatılmasını talep ediyoruz.",
+        "subject": "İhracat bedelinin tahsil süresinin uzatılması: {sb}, fatura {invoice}",
+        "body": "{sbDate} tarihli {sb} kapsamındaki {amount} tutarındaki ihracat bedeli (fatura {invoice}, alıcı {buyer}), {due} tarihinde tahsil edilmesi gereken bedeldir. {newDate} tarihine kadar uzatılmasını talep ediyoruz.",
         "reason": "Alıcı ödemeyi teyit etti ancak varış limanındaki gecikme nedeniyle daha fazla süreye ihtiyaç duyuyor; teyidi ekte yer almaktadır.",
         "enclosures": "İhracat beyannamesi ve faturanın kopyası; alıcının ödemeyi teyit eden yazısı; açık faturalar listesi"
       },
       "write-off": {
-        "title": "Realize edilmeyen tutarın silinmesi talebi",
+        "title": "Tahsil edilmeyen tutarın silinmesi talebi",
         "ref": "İhracat beyannamesi ve fatura",
-        "subject": "{sb} kapsamında realize edilmeyen {amount} tutarının silinmesi, fatura {invoice}",
+        "subject": "{sb} kapsamında tahsil edilmeyen {amount} tutarının silinmesi, fatura {invoice}",
         "body": "{sbDate} tarihli {sb} kapsamında, {total} tutarındaki {invoice} numaralı faturaya karşılık alıcı {buyer}, fatura değerinin {percent}%’i olan {amount} dışındaki tutarın tamamını ödedi. Bu tutarın silinmesini talep ediyoruz.",
         "reason": "Eksik tutar, alıcıyla kapatılan bir kalite talebinden kaynaklanmaktadır; kapatma belgesi ve destekleyici belgeler ekte yer almaktadır.",
-        "enclosures": "İhracat beyannamesi ve faturanın kopyası; kalite talebi ve kapatma belgesi; alınan tutar için banka realizasyon belgesi"
+        "enclosures": "İhracat beyannamesi ve faturanın kopyası; kalite talebi ve kapatma belgesi; alınan tutar için banka ihracat bedeli tahsil belgesi"
       },
       "lc-amendment": {
         "title": "Akreditifin değiştirilmesi talebi",
