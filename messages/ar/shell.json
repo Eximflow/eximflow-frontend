@@ -42,6 +42,7 @@
     "enquiries": "الاستفسارات",
     "quotations": "عروض الأسعار",
     "salesOrders": "أوامر البيع",
+    "returns": "المرتجعات",
     "purchaseOrders": "أوامر الشراء",
     "goodsReceipts": "استلام البضائع",
     "rfqs": "طلبات عروض الموردين",
@@ -112,7 +113,8 @@
     "externalSystems": "الأنظمة الخارجية",
     "screening": "الفحص",
     "shareLinks": "روابط المشاركة",
-    "outsidePeople": "أشخاص من الخارج"
+    "outsidePeople": "أشخاص من الخارج",
+    "guarantees": "الضمانات"
   },
   "mobile": {
     "tabs": "التنقل الرئيسي على الجوال",

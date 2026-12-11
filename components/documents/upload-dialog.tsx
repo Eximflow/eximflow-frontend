@@ -7,7 +7,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
-import { isApiError } from "@/lib/api/core/errors";
+import { ApiError, isApiError } from "@/lib/api/core/errors";
 import { useAiFeature } from "@/lib/api/me";
 import { Button, Checkbox, Combobox, DateInput, Dialog, FileDrop, Segmented, Select, TextInput, formatBytes, type Option } from "@/components/ui";
 import { IconClose, IconFile } from "@/components/ui/icons";
@@ -16,6 +16,14 @@ import { AiMark } from "@/components/ai";
 import { documentsApi, useDocument, useDocumentTypes, useParties, useRecordBrief, useRecordOptions, useUploadDocument, type RecordKind } from "@/lib/api/documents";
 import { documentEtag, UPLOAD_ACCEPT, UPLOAD_MAX_BYTES, guessTypeFromName, validateFile, validateUploadMeta, type UploadProblem } from "@/lib/api/documents/logic";
 import { docTitle, reviewHref, useDocT, useErrorCopy, useTypeNames } from "./shared";
+// #151 cloud drives: the "From drive" tab
+import { DriveFilePicker, type DrivePick } from "@/components/drives/drive-file-picker";
+import { useDrives, useImportFromDrive } from "@/lib/api/drives/hooks";
+import { savable } from "@/lib/api/drives/logic";
+// #151 end
+
+/** The upload checks refuse a file with 413, 415 or 422 and a sentence for people (the catalogue has none for 415). */
+const refusal = (e: unknown) => (e instanceof ApiError && [413, 415, 422].includes(e.status) ? e.problem.detail : undefined); // #151
 
 type LinkKind = Exclude<RecordKind, "quotation">;
 const LINK_KINDS: LinkKind[] = ["shipment", "sales_order", "purchase_order"];
@@ -53,6 +61,29 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
 
   const replacing = replaces.data ?? null;
   const effectiveType = replacing ? replacing.document_type_code : type;
+  // #151 cloud drives
+  const drives = useDrives({ enabled: open });
+  const importDrive = useImportFromDrive();
+  const [source, setSource] = useState<"upload" | "drive">("upload");
+  const [drivePick, setDrivePick] = useState<DrivePick | null>(null);
+  const [driveError, setDriveError] = useState<string | null>(null);
+  const showDriveTab = savable(drives.data?.providers ?? []).length > 0; // only with a connected drive
+  const fromDrive = source === "drive" && showDriveTab;
+  const busy = upload.isPending || importDrive.isPending;
+  const hasSource = fromDrive ? !!drivePick : !!file;
+  const pickFromDrive = (pick: DrivePick) => {
+    setServerError(null);
+    setDriveError(null);
+    setDrivePick(pick);
+    if (!replacing && !type) {
+      const g = guessTypeFromName(pick.file.name);
+      if (g && (!types.data || types.data.some((x) => x.code === g))) {
+        setType(g);
+        setTypeGuessed(true);
+      }
+    }
+  };
+  // #151 end
 
   const typeOptions = useMemo<Option[]>(
     () =>
@@ -92,11 +123,14 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
     setIssuer("");
     setServerError(null);
     setFieldErrors({});
+    setDrivePick(null); // #151
+    setDriveError(null); // #151
   };
 
   const save = async () => {
     setServerError(null);
-    if (!file) {
+    setDriveError(null); // #151
+    if (!hasSource) {
       setFileProblem("empty");
       return;
     }
@@ -116,7 +150,12 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
       return;
     }
     try {
-      const doc = await upload.mutateAsync({ file, filename: file.name, ...meta });
+      // #151 cloud drives: the same metadata, the file comes from the drive
+      const doc =
+        fromDrive && drivePick
+          ? (await importDrive.mutateAsync({ connection_id: drivePick.connectionId, file_id: drivePick.file.id, file_name: drivePick.file.name, ...meta })).document
+          : await upload.mutateAsync({ file: file!, filename: file!.name, ...meta });
+      // #151 end
       const party = partyOptions.find((p) => p.value === issuer);
       if (party) await documentsApi.update(doc.id, { issuer_party_id: party.value, issuer_name: party.label }, { ifMatch: documentEtag(doc) }).catch(() => undefined);
       const title = docTitle(typeName(doc.document_type_code), doc);
@@ -129,7 +168,8 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
       else onClose();
     } catch (e) {
       if (isApiError(e, "validation")) setFieldErrors(e.fieldErrors);
-      setServerError(errorText(e));
+      if (fromDrive && !(isApiError(e, "validation") && Object.keys(e.fieldErrors).length > 0)) setDriveError(refusal(e) ?? errorText(e)); // #151 refusals (size, type, virus) show on the file, in the server's words
+      else setServerError(errorText(e));
     }
   };
 
@@ -140,16 +180,16 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
       open={open}
       onClose={onClose}
       size="md"
-      dismissible={!upload.isPending}
+      dismissible={!busy}
       title={replacing ? t("upload.titleVersion", { title: docTitle(typeName(replacing.document_type_code), replacing) }) : t("upload.title")}
       description={replacing ? t("upload.descriptionVersion", { version: replacing.version + 1 }) : t("upload.description")}
       footer={
         <>
           {!replacing && <Checkbox checked={another} onChange={setAnother} label={t("upload.another")} className="me-auto max-md:hidden" />}
-          <Button variant="secondary" onClick={onClose} disabled={upload.isPending}>
+          <Button variant="secondary" onClick={onClose} disabled={busy}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" onClick={save} loading={upload.isPending} disabled={!file}>
+          <Button variant="primary" onClick={save} loading={busy} disabled={!hasSource}>
             {replacing ? t("upload.submitVersion", { version: replacing.version + 1 }) : t("upload.submit")}
           </Button>
         </>
@@ -163,6 +203,35 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
           void save();
         }}
       >
+        {/* #151 cloud drives: "From drive" tab */}
+        {showDriveTab && (
+          <Segmented<"upload" | "drive"> value={source} onChange={setSource} items={[{ key: "upload", label: t("upload.source.upload") }, { key: "drive", label: t("upload.source.drive") }]} label={t("upload.source.label")} className="self-start" />
+        )}
+        {fromDrive && drivePick && (
+          <div>
+            <div className="flex items-center gap-3 rounded-card border border-line bg-subtle px-3 py-2.5">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-control bg-panel text-ink-3 ring-1 ring-hairline">
+                <IconFile size={16} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13.5px] font-medium text-ink">{drivePick.file.name}</span>
+                <span className="block text-[12px] text-ink-4 tabular">{drivePick.file.size != null ? formatBytes(drivePick.file.size) : ""}</span>
+              </span>
+              <button type="button" onClick={() => { setDrivePick(null); setDriveError(null); }} aria-label={t("upload.removeFile")} className="press flex size-8 items-center justify-center rounded-control text-ink-4 hover:bg-hover hover:text-ink touch:size-11">
+                <IconClose size={14} />
+              </button>
+            </div>
+            {driveError && (
+              <p role="alert" data-testid="drive-file-error" className="m-0 mt-1.5 text-[12.5px] text-block-ink">
+                {driveError}
+              </p>
+            )}
+          </div>
+        )}
+        {fromDrive && !drivePick && <DriveFilePicker onPick={pickFromDrive} />}
+        {/* #151 end */}
+        {!fromDrive && (
+          <>
         {file ? (
           <div className="flex items-center gap-3 rounded-card border border-line bg-subtle px-3 py-2.5">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-control bg-panel text-ink-3 ring-1 ring-hairline">
@@ -191,6 +260,8 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
           <p role="alert" className="-mt-2 m-0 text-[12.5px] text-block-ink">
             {fileError}
           </p>
+        )}
+          </>
         )}
 
         {!replacing && (
