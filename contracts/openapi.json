@@ -139930,7 +139930,10 @@
           "report:sales",
           "report:margin",
           "report:freight",
-          "cases"
+          "cases",
+          "returns",
+          "guarantees",
+          "job-work"
         ],
         "title": "ViewPage",
         "type": "string"
@@ -188842,6 +188845,20 @@
           "403": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "costs_hidden": {
+                    "summary": "The document shows supplier costs, which your role can't see.",
+                    "value": {
+                      "details": {
+                        "code": "costs_hidden"
+                      },
+                      "instance": "/api/v1/interactions",
+                      "status": 403,
+                      "title": "You don't have permission to do that",
+                      "type": "https://eximflow.online/problems/forbidden"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -188878,6 +188895,14 @@
         "summary": "Interactions on a record, or mine across records, newest first",
         "tags": [
           "interactions"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "costs_hidden",
+            "description": "The document shows supplier costs, which your role can't see.",
+            "extensions": [],
+            "status": 403
+          }
         ],
         "x-screens": [
           "ENQ-05",
@@ -188920,6 +188945,20 @@
           "403": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "costs_hidden": {
+                    "summary": "The document shows supplier costs, which your role can't see.",
+                    "value": {
+                      "details": {
+                        "code": "costs_hidden"
+                      },
+                      "instance": "/api/v1/interactions",
+                      "status": 403,
+                      "title": "You don't have permission to do that",
+                      "type": "https://eximflow.online/problems/forbidden"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -188930,6 +188969,20 @@
           "409": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "subject_archived": {
+                    "summary": "The record is archived; restore it before changing it or what is on it.",
+                    "value": {
+                      "details": {
+                        "code": "subject_archived"
+                      },
+                      "instance": "/api/v1/interactions",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -188940,6 +188993,20 @@
           "422": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "next_step_at_required": {
+                    "summary": "A follow-up task needs the date of the next step.",
+                    "value": {
+                      "details": {
+                        "code": "next_step_at_required"
+                      },
+                      "instance": "/api/v1/interactions",
+                      "status": 422,
+                      "title": "Some fields need attention",
+                      "type": "https://eximflow.online/problems/validation"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -188966,6 +189033,26 @@
         "summary": "Log Interaction",
         "tags": [
           "interactions"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "costs_hidden",
+            "description": "The document shows supplier costs, which your role can't see.",
+            "extensions": [],
+            "status": 403
+          },
+          {
+            "code": "subject_archived",
+            "description": "The record is archived; restore it before changing it or what is on it.",
+            "extensions": [],
+            "status": 409
+          },
+          {
+            "code": "next_step_at_required",
+            "description": "A follow-up task needs the date of the next step.",
+            "extensions": [],
+            "status": 422
+          }
         ],
         "x-screens": [
           "ENQ-05",
@@ -189021,6 +189108,32 @@
           "403": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "costs_hidden": {
+                    "summary": "The document shows supplier costs, which your role can't see.",
+                    "value": {
+                      "details": {
+                        "code": "costs_hidden"
+                      },
+                      "instance": "/api/v1/interactions/{interaction_id}",
+                      "status": 403,
+                      "title": "You don't have permission to do that",
+                      "type": "https://eximflow.online/problems/forbidden"
+                    }
+                  },
+                  "interaction_not_author": {
+                    "summary": "Only the person who logged it can change it; an admin can also archive it.",
+                    "value": {
+                      "details": {
+                        "code": "interaction_not_author"
+                      },
+                      "instance": "/api/v1/interactions/{interaction_id}",
+                      "status": 403,
+                      "title": "You don't have permission to do that",
+                      "type": "https://eximflow.online/problems/forbidden"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -189041,6 +189154,20 @@
           "409": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "interaction_archived": {
+                    "summary": "The log is archived.",
+                    "value": {
+                      "details": {
+                        "code": "interaction_archived"
+                      },
+                      "instance": "/api/v1/interactions/{interaction_id}",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -189098,6 +189225,26 @@
         "tags": [
           "interactions"
         ],
+        "x-problem-codes": [
+          {
+            "code": "costs_hidden",
+            "description": "The document shows supplier costs, which your role can't see.",
+            "extensions": [],
+            "status": 403
+          },
+          {
+            "code": "interaction_not_author",
+            "description": "Only the person who logged it can change it; an admin can also archive it.",
+            "extensions": [],
+            "status": 403
+          },
+          {
+            "code": "interaction_archived",
+            "description": "The log is archived.",
+            "extensions": [],
+            "status": 409
+          }
+        ],
         "x-screens": [
           "ENQ-05",
           "INB-05"
@@ -189141,6 +189288,20 @@
           "403": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "costs_hidden": {
+                    "summary": "The document shows supplier costs, which your role can't see.",
+                    "value": {
+                      "details": {
+                        "code": "costs_hidden"
+                      },
+                      "instance": "/api/v1/interactions/{interaction_id}",
+                      "status": 403,
+                      "title": "You don't have permission to do that",
+                      "type": "https://eximflow.online/problems/forbidden"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -189187,6 +189348,14 @@
         "summary": "One logged interaction",
         "tags": [
           "interactions"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "costs_hidden",
+            "description": "The document shows supplier costs, which your role can't see.",
+            "extensions": [],
+            "status": 403
+          }
         ],
         "x-screens": [
           "ENQ-05",
@@ -189257,6 +189426,32 @@
           "403": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "costs_hidden": {
+                    "summary": "The document shows supplier costs, which your role can't see.",
+                    "value": {
+                      "details": {
+                        "code": "costs_hidden"
+                      },
+                      "instance": "/api/v1/interactions/{interaction_id}",
+                      "status": 403,
+                      "title": "You don't have permission to do that",
+                      "type": "https://eximflow.online/problems/forbidden"
+                    }
+                  },
+                  "interaction_not_author": {
+                    "summary": "Only the person who logged it can change it; an admin can also archive it.",
+                    "value": {
+                      "details": {
+                        "code": "interaction_not_author"
+                      },
+                      "instance": "/api/v1/interactions/{interaction_id}",
+                      "status": 403,
+                      "title": "You don't have permission to do that",
+                      "type": "https://eximflow.online/problems/forbidden"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -189277,6 +189472,44 @@
           "409": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "interaction_archived": {
+                    "summary": "The log is archived.",
+                    "value": {
+                      "details": {
+                        "code": "interaction_archived"
+                      },
+                      "instance": "/api/v1/interactions/{interaction_id}",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "interaction_edit_window_closed": {
+                    "summary": "The log is older than its edit window and can no longer be corrected.",
+                    "value": {
+                      "details": {
+                        "code": "interaction_edit_window_closed"
+                      },
+                      "instance": "/api/v1/interactions/{interaction_id}",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "subject_archived": {
+                    "summary": "The record is archived; restore it before changing it or what is on it.",
+                    "value": {
+                      "details": {
+                        "code": "subject_archived"
+                      },
+                      "instance": "/api/v1/interactions/{interaction_id}",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -189333,6 +189566,38 @@
         "summary": "Correct a logged interaction (its author, within 7 days)",
         "tags": [
           "interactions"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "costs_hidden",
+            "description": "The document shows supplier costs, which your role can't see.",
+            "extensions": [],
+            "status": 403
+          },
+          {
+            "code": "interaction_not_author",
+            "description": "Only the person who logged it can change it; an admin can also archive it.",
+            "extensions": [],
+            "status": 403
+          },
+          {
+            "code": "interaction_archived",
+            "description": "The log is archived.",
+            "extensions": [],
+            "status": 409
+          },
+          {
+            "code": "interaction_edit_window_closed",
+            "description": "The log is older than its edit window and can no longer be corrected.",
+            "extensions": [],
+            "status": 409
+          },
+          {
+            "code": "subject_archived",
+            "description": "The record is archived; restore it before changing it or what is on it.",
+            "extensions": [],
+            "status": 409
+          }
         ],
         "x-screens": [
           "ENQ-05",
@@ -247801,6 +248066,103 @@
           "409": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "line_packed": {
+                    "summary": "A line to move is in a container or on the packing list.",
+                    "value": {
+                      "details": {
+                        "code": "line_packed",
+                        "container_ids": [
+                          "01937000-0000-7000-8000-000000000021"
+                        ],
+                        "line_id": "01937000-0000-7000-8000-000000000011",
+                        "line_no": 2
+                      },
+                      "instance": "/api/v1/shipments/merge",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "line_reserved": {
+                    "summary": "A line to move still has a lot allocation or an export licence drawdown.",
+                    "value": {
+                      "details": {
+                        "code": "line_reserved",
+                        "kinds": [
+                          "lot_allocation"
+                        ],
+                        "line_id": "01937000-0000-7000-8000-000000000011",
+                        "line_no": 2,
+                        "shipment_id": "01937000-0000-7000-8000-000000000001"
+                      },
+                      "instance": "/api/v1/shipments/merge",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "merge_has_children": {
+                    "summary": "A shipment to merge still has bookings, containers, documents, open tasks or licence drawdowns.",
+                    "value": {
+                      "details": {
+                        "code": "merge_has_children",
+                        "kinds": [
+                          "booking"
+                        ],
+                        "shipment_id": "01937000-0000-7000-8000-000000000002"
+                      },
+                      "instance": "/api/v1/shipments/merge",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "merge_incompatible": {
+                    "summary": "The shipments differ in customer, consignee, direction, currency, Incoterm or entity.",
+                    "value": {
+                      "details": {
+                        "code": "merge_incompatible",
+                        "fields": [
+                          "incoterm"
+                        ]
+                      },
+                      "instance": "/api/v1/shipments/merge",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "merge_source_not_planning": {
+                    "summary": "A shipment to merge is no longer in planning (or is closed or cancelled).",
+                    "value": {
+                      "details": {
+                        "code": "merge_source_not_planning",
+                        "ops_state": "booked",
+                        "shipment_id": "01937000-0000-7000-8000-000000000002",
+                        "status": "open"
+                      },
+                      "instance": "/api/v1/shipments/merge",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "shipment_not_splittable": {
+                    "summary": "The shipment is closed, has sailed or has an issued document.",
+                    "value": {
+                      "details": {
+                        "code": "shipment_not_splittable",
+                        "reason": "sailed",
+                        "shipment_id": "01937000-0000-7000-8000-000000000001"
+                      },
+                      "instance": "/api/v1/shipments/merge",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -247837,6 +248199,65 @@
         "summary": "Merge planning shipments of one buyer into another shipment",
         "tags": [
           "shipments"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "line_packed",
+            "description": "A line to move is in a container or on the packing list.",
+            "extensions": [
+              "container_ids",
+              "line_id",
+              "line_no"
+            ],
+            "status": 409
+          },
+          {
+            "code": "line_reserved",
+            "description": "A line to move still has a lot allocation or an export licence drawdown.",
+            "extensions": [
+              "kinds",
+              "line_id",
+              "line_no",
+              "shipment_id"
+            ],
+            "status": 409
+          },
+          {
+            "code": "merge_has_children",
+            "description": "A shipment to merge still has bookings, containers, documents, open tasks or licence drawdowns.",
+            "extensions": [
+              "kinds",
+              "shipment_id"
+            ],
+            "status": 409
+          },
+          {
+            "code": "merge_incompatible",
+            "description": "The shipments differ in customer, consignee, direction, currency, Incoterm or entity.",
+            "extensions": [
+              "fields"
+            ],
+            "status": 409
+          },
+          {
+            "code": "merge_source_not_planning",
+            "description": "A shipment to merge is no longer in planning (or is closed or cancelled).",
+            "extensions": [
+              "ops_state",
+              "shipment_id",
+              "status"
+            ],
+            "status": 409
+          },
+          {
+            "code": "shipment_not_splittable",
+            "description": "The shipment is closed, has sailed or has an issued document.",
+            "extensions": [
+              "reason",
+              "shipment_id"
+            ],
+            "status": 409
+          }
         ],
         "x-screens": [
           "SHP-17",
@@ -258138,6 +258559,57 @@
           "409": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "line_packed": {
+                    "summary": "A line to move is in a container or on the packing list.",
+                    "value": {
+                      "details": {
+                        "code": "line_packed",
+                        "container_ids": [
+                          "01937000-0000-7000-8000-000000000021"
+                        ],
+                        "line_id": "01937000-0000-7000-8000-000000000011",
+                        "line_no": 2
+                      },
+                      "instance": "/api/v1/shipments/{shipment_id}/split",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "line_reserved": {
+                    "summary": "A line to move still has a lot allocation or an export licence drawdown.",
+                    "value": {
+                      "details": {
+                        "code": "line_reserved",
+                        "kinds": [
+                          "lot_allocation"
+                        ],
+                        "line_id": "01937000-0000-7000-8000-000000000011",
+                        "line_no": 2,
+                        "shipment_id": "01937000-0000-7000-8000-000000000001"
+                      },
+                      "instance": "/api/v1/shipments/{shipment_id}/split",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "shipment_not_splittable": {
+                    "summary": "The shipment is closed, has sailed or has an issued document.",
+                    "value": {
+                      "details": {
+                        "code": "shipment_not_splittable",
+                        "reason": "sailed",
+                        "shipment_id": "01937000-0000-7000-8000-000000000001"
+                      },
+                      "instance": "/api/v1/shipments/{shipment_id}/split",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -258158,6 +258630,35 @@
           "422": {
             "content": {
               "application/problem+json": {
+                "examples": {
+                  "split_quantity_invalid": {
+                    "summary": "A quantity to move is not above zero, above the line's, too precise, or a line is unknown or repeated.",
+                    "value": {
+                      "details": {
+                        "code": "split_quantity_invalid",
+                        "line_id": "01937000-0000-7000-8000-000000000011",
+                        "line_no": 2,
+                        "problem": "above_line"
+                      },
+                      "instance": "/api/v1/shipments/{shipment_id}/split",
+                      "status": 422,
+                      "title": "Some fields need attention",
+                      "type": "https://eximflow.online/problems/validation"
+                    }
+                  },
+                  "split_takes_everything": {
+                    "summary": "The split would move every line in full; leave something on the source.",
+                    "value": {
+                      "details": {
+                        "code": "split_takes_everything"
+                      },
+                      "instance": "/api/v1/shipments/{shipment_id}/split",
+                      "status": 422,
+                      "title": "Some fields need attention",
+                      "type": "https://eximflow.online/problems/validation"
+                    }
+                  }
+                },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
@@ -258194,6 +258695,54 @@
         "summary": "Split cargo lines of a shipment off into a new shipment",
         "tags": [
           "shipments"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "line_packed",
+            "description": "A line to move is in a container or on the packing list.",
+            "extensions": [
+              "container_ids",
+              "line_id",
+              "line_no"
+            ],
+            "status": 409
+          },
+          {
+            "code": "line_reserved",
+            "description": "A line to move still has a lot allocation or an export licence drawdown.",
+            "extensions": [
+              "kinds",
+              "line_id",
+              "line_no",
+              "shipment_id"
+            ],
+            "status": 409
+          },
+          {
+            "code": "shipment_not_splittable",
+            "description": "The shipment is closed, has sailed or has an issued document.",
+            "extensions": [
+              "reason",
+              "shipment_id"
+            ],
+            "status": 409
+          },
+          {
+            "code": "split_quantity_invalid",
+            "description": "A quantity to move is not above zero, above the line's, too precise, or a line is unknown or repeated.",
+            "extensions": [
+              "line_id",
+              "line_no",
+              "problem"
+            ],
+            "status": 422
+          },
+          {
+            "code": "split_takes_everything",
+            "description": "The split would move every line in full; leave something on the source.",
+            "extensions": [],
+            "status": 422
+          }
         ],
         "x-screens": [
           "SHP-17",
@@ -273110,5 +273659,41 @@
         ]
       }
     }
-  }
+  },
+  "x-problem-codes-global": [
+    {
+      "code": "api_key_ip_denied",
+      "description": "The API key may not be used from this IP address.",
+      "extensions": [],
+      "status": 403
+    },
+    {
+      "code": "api_key_route_not_public",
+      "description": "This operation can't be called with an API key.",
+      "extensions": [],
+      "status": 403
+    },
+    {
+      "code": "api_key_scope_missing",
+      "description": "The API key doesn't have the scope this operation needs.",
+      "extensions": [
+        "scope"
+      ],
+      "status": 403
+    },
+    {
+      "code": "linked_record",
+      "description": "This links to a record that doesn't exist in your workspace, or one other records still depend on.",
+      "extensions": [
+        "constraint"
+      ],
+      "status": 422
+    },
+    {
+      "code": "api_key_rate_limited",
+      "description": "The API key made too many requests; try again after the Retry-After seconds.",
+      "extensions": [],
+      "status": 429
+    }
+  ]
 }
