@@ -88,7 +88,7 @@ describe("onboarding import content", () => {
     );
     try {
       const blob = await onboardingFileContent("imp-1", "file-1");
-      expect(blob).toBeInstanceOf(Blob);
+      expect(blob).toMatchObject({ size: 18, type: "application/pdf" });
       expect(await textOf(blob)).toBe("%PDF-1.4 synthetic");
       expect(seen[0]!.url).toMatch(/\/onboarding-imports\/imp-1\/files\/file-1\/content$/);
       expect(seen[0]!.headers.get("Authorization")).toBe("Bearer fake:org_demo_meridian:demo_ops");
