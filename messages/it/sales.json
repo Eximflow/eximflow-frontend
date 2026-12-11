@@ -611,6 +611,9 @@
     "toConfirm": "Da confermare"
   },
   "quotation": {
+    "fromApproval": "Bozza creata con Purser e approvata in Approvazioni",
+    "fromPurserMark": "Bozza creata con Purser",
+    "openApproval": "Apri approvazione",
     "revision": "Revisione {n}",
     "addLines": "Aggiunga righe per prezzare l'offerta.",
     "byAmount": "Importo",

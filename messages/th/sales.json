@@ -627,6 +627,9 @@
     "toConfirm": "รอยืนยัน"
   },
   "quotation": {
+    "fromApproval": "ร่างด้วย Purser และอนุมัติในหน้าการอนุมัติ",
+    "fromPurserMark": "ร่างด้วย Purser",
+    "openApproval": "เปิดการอนุมัติ",
     "revision": "ฉบับแก้ไขที่ {n}",
     "addLines": "เพิ่มรายการเพื่อตั้งราคาใบเสนอราคา",
     "byAmount": "จำนวนเงิน",

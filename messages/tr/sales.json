@@ -627,6 +627,9 @@
     "toConfirm": "Kesinleştirilecek"
   },
   "quotation": {
+    "fromApproval": "Purser ile taslak hazırlandı ve Onaylar'da onaylandı",
+    "fromPurserMark": "Purser ile taslak hazırlandı",
+    "openApproval": "Onayı aç",
     "revision": "Revizyon {n}",
     "addLines": "Fiyat teklifini fiyatlandırmak için kalem ekleyin.",
     "byAmount": "Tutar",

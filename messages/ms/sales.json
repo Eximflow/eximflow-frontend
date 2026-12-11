@@ -627,6 +627,9 @@
     "toConfirm": "Untuk disahkan"
   },
   "quotation": {
+    "fromApproval": "Dirangka dengan Purser dan diluluskan dalam Kelulusan",
+    "fromPurserMark": "Dirangka dengan Purser",
+    "openApproval": "Buka kelulusan",
     "revision": "Semakan {n}",
     "addLines": "Tambah baris untuk menetapkan harga sebut harga.",
     "byAmount": "Amaun",

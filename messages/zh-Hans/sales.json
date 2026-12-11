@@ -627,6 +627,9 @@
     "toConfirm": "待确认"
   },
   "quotation": {
+    "fromApproval": "由 Purser 起草，并已在审批中批准",
+    "fromPurserMark": "由 Purser 起草",
+    "openApproval": "打开审批",
     "revision": "修订 {n}",
     "addLines": "添加明细行以便为报价单定价。",
     "byAmount": "金额",
