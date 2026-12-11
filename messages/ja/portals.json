@@ -12,7 +12,7 @@
     },
     "expiry": {
       "label": "リンクの有効期限",
-      "preset": "{days, plural, one {# 日後} other {# 日後}}",
+      "preset": "{days, plural, one {#日後} other {#日後}}",
       "date": "日付を選択"
     },
     "fields": {
@@ -42,7 +42,7 @@
       "documents": "書類",
       "timeline": "出荷の進捗",
       "late": "予定より遅延",
-      "title": "出荷状況",
+      "title": "出荷ステータス",
       "loading": "出荷を読み込んでいます",
       "sharedWith": "{name}と共有",
       "yourPo": "お客様のPO {ref}",
@@ -104,14 +104,14 @@
     "newForShipment": "{ref}の新しいリンク",
     "emptyTitle": "共有リンクはありません",
     "empty": "買主、通関業者、銀行に、出荷または選択した書類の閲覧専用リンクを送れます。",
-    "docCount": "{count, plural, one {書類 #件} other {書類 #件}}",
+    "docCount": "{count, plural, one {書類#件} other {書類#件}}",
     "withValues": "金額付き",
     "col": {
       "what": "共有内容",
       "created": "作成日",
       "expires": "有効期限",
       "views": "閲覧",
-      "status": "状況"
+      "status": "ステータス"
     }
   },
   "portal": {
@@ -245,7 +245,7 @@
     "accountOf": "{name}のアカウント",
     "signOut": "サインアウト",
     "signedOutTitle": "サインアウトしました",
-    "signedOutBody": "招待メールのリンクから再度サインインしてください。",
+    "signedOutBody": "招待メールのリンクからもう一度サインインしてください。",
     "suspendedTitle": "アクセスは一時停止中です",
     "endedTitle": "アクセスは終了しました",
     "navLabel": "ポータルのセクション",
@@ -264,7 +264,7 @@
       "closed": "終了"
     },
     "shipments": {
-      "title": "{count, plural, =0 {出荷} one {出荷 #件} other {出荷 #件}}",
+      "title": "{count, plural, =0 {出荷} one {出荷#件} other {出荷#件}}",
       "search": "参照番号または港で検索",
       "phase": "フェーズ",
       "allPhases": "すべてのフェーズ",
@@ -275,10 +275,10 @@
       "latest": "最新",
       "etd": "ETD {date}",
       "eta": "ETA {date}",
-      "waiting": "{count, plural, one {お客様の対応待ち #件} other {お客様の対応待ち #件}}",
-      "inReview": "{count, plural, one {確認中 #件} other {確認中 #件}}",
+      "waiting": "{count, plural, one {お客様の対応待ち#件} other {お客様の対応待ち#件}}",
+      "inReview": "{count, plural, one {確認中#件} other {確認中#件}}",
       "yourPo": "お客様のPO {ref}",
-      "requests": "{count, plural, one {依頼 #件} other {依頼 #件}}"
+      "requests": "{count, plural, one {依頼#件} other {依頼#件}}"
     },
     "shipment": {
       "loading": "出荷を読み込んでいます",
@@ -323,14 +323,14 @@
       "none": "まだ共有された書類はありません。"
     },
     "orders": {
-      "title": "{count, plural, one {注文 #件} other {注文 #件}}",
+      "title": "{count, plural, one {注文#件} other {注文#件}}",
       "yourPo": "お客様のPO",
       "ourRef": "当社参照番号 {ref}",
       "shipped": "出荷済み {pct}%",
       "nextEta": "次回の到着 {date}"
     },
     "invoices": {
-      "title": "{count, plural, one {請求書 #件} other {請求書 #件}}",
+      "title": "{count, plural, one {請求書#件} other {請求書#件}}",
       "open": "未払い残高",
       "number": "請求書番号",
       "order": "注文",
@@ -339,11 +339,11 @@
       "amount": "金額",
       "paid": "入金額",
       "balance": "残高",
-      "status": "状況",
+      "status": "ステータス",
       "dueLine": "注文 {order} · 支払期日 {due}"
     },
     "pos": {
-      "title": "{count, plural, one {発注書 #件} other {発注書 #件}}",
+      "title": "{count, plural, one {発注書#件} other {発注書#件}}",
       "ordered": "発注日 {date}",
       "requiredBy": "必要日 {date}",
       "promised": "お客様の回答納期 {date}"
@@ -361,7 +361,7 @@
       "packages": "梱包数",
       "grossWeight": "総重量",
       "lines": "注文明細",
-      "product": "製品",
+      "product": "商品",
       "quantity": "数量",
       "unitPrice": "単価",
       "amount": "金額",
@@ -460,19 +460,19 @@
     },
     "search": "関係者または会社を検索",
     "allKinds": "すべての種類",
-    "status": "状況",
-    "lastSeen": "最終ログイン",
+    "status": "ステータス",
+    "lastSeen": "最終アクセス",
     "never": "なし",
     "pending": "確認",
     "allForCompany": "会社全体",
-    "selectedCount": "{count, plural, one {データ #件} other {データ #件}}",
+    "selectedCount": "{count, plural, one {データ#件} other {データ#件}}",
     "inviteExpired": "招待の期限切れ",
     "emptyTitle": "まだ社外の関係者はいません",
     "empty": "通関業者、フォワーダー、買主、仕入先を招待すると、共有内容を確認できます。",
     "emptyFiltered": "一致する関係者はいません。",
     "uploads": {
       "title": "確認待ちのアップロード",
-      "filter": "アップロードの状況",
+      "filter": "アップロードのステータス",
       "file": "ファイル",
       "record": "記録",
       "from": "送信者",

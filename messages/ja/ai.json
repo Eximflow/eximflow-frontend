@@ -81,7 +81,7 @@
     "paused": "一時停止中",
     "manualWay": "手作業の方法：{manual}",
     "offManual": "書類、フォローアップ、返信は担当者が各記録から開始します。自動で送信されるものはありません。",
-    "today": "{count, plural, one {本日 #件} other {本日 #件}}",
+    "today": "{count, plural, one {本日#件} other {本日#件}}",
     "pending": "{count}件が待機中",
     "automatic": "{count}件を自動で完了",
     "subtitle": "自動で実行するものと、ご確認をお待ちするものを選択してください",
@@ -93,7 +93,7 @@
     "noPolicies": "AIが提案するものはすべて、ご確認をお待ちします。",
     "openDesk": "デスクを開く",
     "readiness": "準備状況",
-    "suggestions": "{count, plural, one {変更の提案 #件} other {変更の提案 #件}}",
+    "suggestions": "{count, plural, one {変更の提案#件} other {変更の提案#件}}",
     "pauseAll": "すべての自動化を一時停止",
     "pauseAllTitle": "すべての自動化を一時停止しますか？",
     "pauseAllBody": "このワークスペース全員の画面からAI機能がすべて消え、作業は手作業に戻ります。承認済みのものは取り消されません。ここまたは設定から、AIをいつでもオンに戻せます。",
@@ -106,7 +106,7 @@
     "conditions": {
       "channels": "{channels}のみ",
       "maxAmount": "{amount}まで",
-      "parties": "{count, plural, one {取引先 #件} other {取引先 #件}}",
+      "parties": "{count, plural, one {取引先#件} other {取引先#件}}",
       "threshold": "確信度{pct}%未満の場合は確認"
     },
     "kpi": {
@@ -117,7 +117,7 @@
       "automatic": "自動で完了",
       "automaticSub": "過去30日間。各件に取り消し期間があります",
       "accuracy": "精度",
-      "accuracySub": "{count, plural, one {判断 #件に基づく} other {判断 #件に基づく}}",
+      "accuracySub": "{count, plural, one {判断#件に基づく} other {判断#件に基づく}}",
       "paused": "一時停止中",
       "pausedSub": "自動化 {total}件のうち"
     },
@@ -207,7 +207,7 @@
       "done7d": "7日間の完了"
     },
     "spend": "今月の支出",
-    "overBudget": "{count, plural, one {予算超過の計画 #件} other {予算超過の計画 #件}}",
+    "overBudget": "{count, plural, one {予算超過の計画#件} other {予算超過の計画#件}}",
     "lastTurn": "前回の実行",
     "never": "まだありません",
     "open": "デスクを開く",
@@ -463,7 +463,7 @@
       "freeDays": "無料期間",
       "validUntil": "有効期限",
       "recommended": "おすすめ",
-      "days": "{count, plural, one {# 日} other {# 日}}"
+      "days": "{count, plural, one {#日} other {#日}}"
     },
     "blockHints": {
       "decided": "この件はすでに判断されています。",
@@ -489,7 +489,7 @@
       "tooLong": "1,000文字未満にしてください。",
       "whatWasWrong": "何が誤っていましたか？（任意）",
       "criticalTitle": "同様の操作は「常に確認」に変更されます",
-      "criticalBody": "送付先、記録、事実、言語の誤りは重大なミスのため、誰かが再度指摘するまで、AIは同様の操作のたびにお尋ねします。"
+      "criticalBody": "送付先、記録、事実、言語の誤りは重大なミスのため、誰かがもう一度指摘するまで、AIは同様の操作のたびにお尋ねします。"
     },
     "tray": {
       "rejected": "却下",
@@ -506,7 +506,7 @@
       "noteTooLong": "2,000文字未満にしてください。",
       "confirm": "誤りとして報告",
       "criticalTitle": "この自動化は「常に確認」に設定されます",
-      "criticalBody": "送付先、記録、事実、言語の誤りは重大なミスのため、誰かが再度指摘するまで、同様の操作は先に担当者に確認されます。",
+      "criticalBody": "送付先、記録、事実、言語の誤りは重大なミスのため、誰かがもう一度指摘するまで、同様の操作は先に担当者に確認されます。",
       "demotedToast": "{automation}：「{action}」は送信前に常に確認されるようになりました",
       "reported": "ご報告ありがとうございます。誤りとして記録しました。",
       "demotedToastTo": "{automation}：{recipient}への「{action}」は送信前に常に確認されるようになりました"
@@ -555,7 +555,7 @@
       "desk": "デスク",
       "job": "業務",
       "outcome": "結果",
-      "status": "状況",
+      "status": "ステータス",
       "mode": "モード",
       "attention": "要確認",
       "toggle": "{count, plural, =0 {絞り込み} other {絞り込み · #}}",
@@ -625,7 +625,7 @@
     "links": {
       "title": "リンク先",
       "document": "書類 {n}",
-      "audit": "{count, plural, one {監査記録 #件} other {監査記録 #件}}"
+      "audit": "{count, plural, one {監査記録#件} other {監査記録#件}}"
     }
   },
   "accuracy": {
@@ -659,13 +659,13 @@
     "synthetic": "デモ用の数値です：合成データであり、公表された精度ではありません。",
     "jobs": "業務",
     "compared": "スタッフの対応と比較",
-    "critical": "{count, plural, one {重大なエラー #件} other {重大なエラー #件}}",
+    "critical": "{count, plural, one {重大なエラー#件} other {重大なエラー#件}}",
     "criticalBadge": "重大",
     "noCritical": "重大なエラーはありません",
     "noComparisons": "まだ並べての比較はありません：この業務はシャドウモードで実行されていません",
     "open": "精度",
     "planner": "プランナー",
-    "samplesTitle": "{job}・サンプル",
+    "samplesTitle": "{job} · サンプル",
     "samplesHint": "AIの判断を、チームの対応と並べて表示します。",
     "promoteHint": "さらに任せられるようになりましたか？準備状況から、そのレベルを変更してください。",
     "field": "項目",
@@ -712,7 +712,7 @@
     "gate": {
       "samples": "{value}/{need}件のサンプル",
       "lower_bound": "下限 {value}（必要 {need}）",
-      "critical": "{value, plural, =0 {重大なエラーはありません} one {重大なエラー #件} other {重大なエラー #件}}",
+      "critical": "{value, plural, =0 {重大なエラーはありません} one {重大なエラー#件} other {重大なエラー#件}}",
       "golden": "ゴールデンセット {value}（必要 {need}）",
       "none": "自動では実行できません：この操作には基準がありません",
       "alwaysAsks": "常に確認：この操作は自動では実行できません"
@@ -784,7 +784,7 @@
   },
   "memory": {
     "title": "学習した事実",
-    "waiting": "{count, plural, one {確認が必要な事実 #件} other {確認が必要な事実 #件}}",
+    "waiting": "{count, plural, one {確認が必要な事実#件} other {確認が必要な事実#件}}",
     "confirm": "確認",
     "reject": "却下",
     "note": "メモ（任意）",
@@ -795,7 +795,7 @@
     "scopes": {
       "tenant": "会社",
       "party": "取引先",
-      "product": "製品",
+      "product": "商品",
       "lane": "航路",
       "user": "担当者"
     },
@@ -827,12 +827,12 @@
     "conflictNotLoaded": "確認済みの事実はこの一覧にありません。",
     "reviewAll": "学習した事実をすべて確認",
     "emptyHint": "AIがお客様の判断から学習すると、新しい事実がここに表示されます。",
-    "statusFilter": "状況で絞り込む",
+    "statusFilter": "ステータスで絞り込む",
     "scopeFilter": "対象で絞り込む",
     "all": "すべて",
     "allScopes": "すべて",
     "readOnly": "お使いの役割では学習した事実を閲覧できますが、確認はできません。",
-    "manualWay": "取引先または製品の記録にメモを残してください。",
+    "manualWay": "取引先または商品の記録にメモを残してください。",
     "manualParties": "取引先"
   },
   "off": {

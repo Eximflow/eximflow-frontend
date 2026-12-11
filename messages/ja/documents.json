@@ -95,7 +95,7 @@
     "type_conflict": "書類の種類が不明確です"
   },
   "requiredStatus": {
-    "missing": "未提出",
+    "missing": "未受領",
     "received": "受領済み",
     "in_review": "確認中",
     "approved": "承認済み",
@@ -252,7 +252,7 @@
     "linkTo": "関連先",
     "kinds": {
       "shipment": "出荷",
-      "sales_order": "販売注文",
+      "sales_order": "受注",
       "purchase_order": "発注書"
     },
     "recordPlaceholder": "参照番号または取引先で検索",
@@ -329,7 +329,7 @@
       "mergedAt": "{when}に結合",
       "archive": "アーカイブ",
       "merge": "1つのPDFに結合",
-      "mergeAgain": "再度結合",
+      "mergeAgain": "もう一度結合",
       "mergeBlocked": "{count, plural, one {書類#件がまだ確定していません} other {書類#件がまだ確定していません}}",
       "send": "承認のために送信",
       "openApproval": "承認を開く",
@@ -346,7 +346,7 @@
       "bankOrder": "銀行の指定順を使用",
       "emptySet": "左側の書類にチェックを入れて追加してください。",
       "order": "結合PDF内の順序",
-      "itemLabel": "{label}、{position}番目。AltキーとArrowキーで移動できます。",
+      "itemLabel": "{label}、{position}番目。Altキーと矢印キーで移動できます。",
       "notFinalYet": "まだ確定していません",
       "originals": "原本",
       "copies": "コピー",
@@ -374,12 +374,12 @@
         "email": "メール",
         "portal": "顧客ポータルのリンク"
       },
-      "staleMerge": "前回の結合後に変更されています。再度結合してください",
+      "staleMerge": "前回の結合後に変更されています。もう一度結合してください",
       "sendTo": "{recipient}へセットを送信",
       "sendNeedsMerge": "先にセットを結合してください。結合後に送信できます。",
       "sendResultTitle": "送信結果",
       "sendResultRecipient": "送付先：{recipient}",
-      "sendResultStatus": "状況：{status}",
+      "sendResultStatus": "ステータス：{status}",
       "sendResultClose": "完了",
       "recipientUnknown": "送付先",
       "contactsRequired": "送信先の連絡先を1つ以上選択してください。",
@@ -432,7 +432,7 @@
       "required": "追跡番号を入力してください。",
       "format": "その宅配業者の追跡番号の形式ではありません。",
       "check_digit": "チェックディジットが誤っています。送り状と照合してください。",
-      "illegal_move": "この状況から、その状況へは発送を移動できません。",
+      "illegal_move": "このステータスから、そのステータスへは発送を移動できません。",
       "sent_at_required": "発送日を入力してください。",
       "sent_in_future": "発送日は未来の日付にできません。",
       "delivered_before_sent": "配達日は発送日より前にはできません。",
@@ -469,7 +469,7 @@
     "showOlder": "古いバージョンを表示",
     "fields": {
       "type": "種類",
-      "status": "状況",
+      "status": "ステータス",
       "source": "入手元",
       "shipment": "出荷",
       "party": "取引先",
@@ -488,7 +488,7 @@
       "shipment": "出荷",
       "party": "取引先",
       "source": "入手元",
-      "status": "状況",
+      "status": "ステータス",
       "issuer": "発行者",
       "issued": "発行日",
       "received": "受領日",
@@ -529,19 +529,19 @@
     "type": "書類",
     "groups": {
       "shipment": "出荷から",
-      "sales_order": "販売注文から",
+      "sales_order": "受注から",
       "quotation": "見積書から",
       "purchase_order": "発注書から"
     },
     "record": {
       "shipment": "出荷",
-      "sales_order": "販売注文",
+      "sales_order": "受注",
       "quotation": "見積書",
       "purchase_order": "発注書"
     },
     "recordHint": {
       "shipment": "インボイス、パッキングリスト、SI、VGM、証明書は出荷から作成されます。",
-      "sales_order": "プロフォーマインボイスは販売注文から作成されます。",
+      "sales_order": "プロフォーマインボイスは受注から作成されます。",
       "quotation": "見積書の書類は見積書から作成されます。",
       "purchase_order": "仕入先の発注書は発注書から作成されます。"
     },
@@ -558,7 +558,7 @@
     "languageWorkspace": "ワークスペースの言語",
     "templateWorkspace": "テンプレート「{name}」",
     "templateBuiltin": "EximFlow標準テンプレート",
-    "exists": "{number} v{version}は存在します。再度作成すると、同じ番号でv{next}になります。",
+    "exists": "{number} v{version}は存在します。もう一度作成すると、同じ番号でv{next}になります。",
     "existsFinal": "{number} v{version}は確定しています。次のバージョンを作るには改訂してください。",
     "openExisting": "開く",
     "aiAssist": "AIアシスト",
@@ -569,7 +569,7 @@
     "failedTitle": "この書類を作成できませんでした",
     "fixIn": {
       "shipment": "出荷を開く",
-      "sales_order": "販売注文を開く",
+      "sales_order": "受注を開く",
       "quotation": "見積書を開く",
       "purchase_order": "発注書を開く"
     },
@@ -589,7 +589,7 @@
     "refresh": "ルールから更新",
     "refreshed": "ルールを再確認しました",
     "counts": {
-      "missing": "未提出",
+      "missing": "未受領",
       "in_review": "確認中",
       "approved": "承認済み",
       "overdue": "期限超過"
@@ -765,7 +765,7 @@
     "noFindings": "書類チェックでこの書類に問題は見つかりませんでした。",
     "noShipment": "出荷の他の書類と照合するには、出荷に関連付けてください。",
     "renderFailed": "このファイルからページを準備できませんでした。",
-    "renderAgain": "ページを再度準備",
+    "renderAgain": "ページをもう一度準備",
     "download": "ダウンロード",
     "more": "その他の操作",
     "issuedBy": "{issuer}が発行",
@@ -777,7 +777,7 @@
     "generatedMaster": "マスターデータから印刷。担当者による変更はありません。",
     "linked": {
       "shipment": "出荷",
-      "salesOrder": "販売注文",
+      "salesOrder": "受注",
       "purchaseOrder": "発注書",
       "party": "取引先",
       "issuer": "発行者",
@@ -813,7 +813,7 @@
     "add": "追加",
     "added": "{field}を追加しました",
     "corrected": "{field}を修正しました",
-    "lineLabel": "{label}・明細{line}",
+    "lineLabel": "{label} · 明細{line}",
     "highStakes": "重要",
     "empty": "未記載",
     "confirm": "確認",
@@ -909,8 +909,8 @@
     "showFindings": "指摘事項を表示",
     "effects": {
       "lock": "このバージョンは閲覧のみになります。",
-      "issued": "状況は「発行済み」になり、出荷の必要書類として扱われます。",
-      "approved": "状況は「承認済み」になり、出荷の必要書類として扱われます。",
+      "issued": "ステータスは「発行済み」になり、出荷の必要書類として扱われます。",
+      "approved": "ステータスは「承認済み」になり、出荷の必要書類として扱われます。",
       "approval": "これを待っていた承認は終了します。",
       "revise": "その後の変更には、理由を添えた新しいバージョンが必要です。"
     },
@@ -920,7 +920,7 @@
   },
   "revise": {
     "title": "{title}をv{version}として改訂",
-    "description": "バージョン{version}は閲覧専用のまま残ります。新しいバージョンは同じデータから始まり、再度チェックされます。",
+    "description": "バージョン{version}は閲覧専用のまま残ります。新しいバージョンは同じデータから始まり、もう一度チェックされます。",
     "reason": "改訂する理由",
     "placeholder": "買主のPO番号が変更されました",
     "reasonRequired": "理由を数語で入力してください。",
@@ -939,7 +939,7 @@
     "toCheck": "{count, plural, one {確認#件} other {確認#件}}",
     "nothingToCheck": "確認するものは残っていません",
     "readAgain": "再読み取り",
-    "readAgainHint": "ページを再度読み取ります。担当者が確認または修正した値は残ります。",
+    "readAgainHint": "ページをもう一度読み取ります。担当者が確認または修正した値は残ります。",
     "readingAgain": "再読み取り中です。確認済みの内容は残ります。",
     "checkWithAi": "AIでチェック",
     "runCheck": "書類チェックを実行",
@@ -1098,7 +1098,7 @@
     "picker": "テンプレート",
     "copyStandard": "EximFlow標準（{language}）をコピー",
     "loading": "読み込み中…",
-    "count": "{languages, plural, one {言語#} other {言語#}}の{count, plural, one {テンプレート#件} other {テンプレート#件}}",
+    "count": "{languages, plural, one {#言語} other {#言語}}の{count, plural, one {テンプレート#件} other {テンプレート#件}}",
     "wording": {
       "title": "ページ上の文言",
       "hint": "このレイアウトが印刷する宣言文、フッター、スタンプ欄です。",
@@ -1179,7 +1179,7 @@
     }
   },
   "designer": {
-    "title": "{type}・デザイナー",
+    "title": "{type} · デザイナー",
     "titlePlain": "テンプレートデザイナー",
     "standardSubtitle": "EximFlow標準（{language}）から",
     "createdDescription": "デザイナーでレイアウト",
@@ -1437,7 +1437,7 @@
       "form": "様式",
       "formPlaceholder": "様式を選択",
       "formName": "様式の名称",
-      "formNameHint": "この経路について、お客様の国パックには様式が登録されていません。発行機関の名称どおりに様式名を入力してください。",
+      "formNameHint": "この経路について、お使いの国別パックには様式が登録されていません。発行機関の名称どおりに様式名を入力してください。",
       "toVerify": "確認が必要",
       "agreement": "協定",
       "agreementHint": "買主が関税の減免を主張する貿易協定です。",
@@ -1488,8 +1488,8 @@
       "criterion_on_non_preferential": "原産性の基準は特恵の証明書にのみ適用されます。基準を解除するか、種類を変更してください。",
       "certificate_line_foreign": "明細の1つがこの出荷にありません。再読み込みして、明細を選び直してください。",
       "issuing_body_invalid": "その取引先は証明書を発行できません。認証機関を選択してください。",
-      "form_unknown": "その様式は国パックにありません。一覧から選択してください。",
-      "certificate_transition_invalid": "証明書の現在の状況からは、その手順は利用できません。再読み込みして現在の状態を確認してください。",
+      "form_unknown": "その様式はお使いの国別パックにありません。一覧から選択してください。",
+      "certificate_transition_invalid": "証明書の現在のステータスからは、その手順は利用できません。再読み込みして現在の状態を確認してください。",
       "certificate_issued_locked": "発行済みの証明書は変更できません。",
       "certificate_not_draft": "様式、協定、発行機関、明細は、証明書が下書きの間のみ変更できます。",
       "certificate_cancelled": "キャンセル済みの証明書は変更できません。",
@@ -1541,7 +1541,7 @@
     }
   },
   "legalisation": {
-    "title": "認証手続き TODO(authority): legalisation の正式用語",
+    "title": "認証",
     "description": "買主の国が書類を受け入れる前に求める、押印と認証です。",
     "start": "認証手続きを開始",
     "empty": "まだ認証手続きはありません",
@@ -1647,7 +1647,7 @@
       "conflict": "開いた後に、他の方がこの手続きを変更しました。再読み込みして変更内容を確認してください。",
       "reload": "再読み込み",
       "legalisation_steps_required": "これらの書類には、買主の認証ルールがありません。手順は自分で追加してください。",
-      "step_dates_invalid": "日付が手順の状況と合いません。または、提出前に完了しています。",
+      "step_dates_invalid": "日付が手順のステータスと合いません。または、提出前に完了しています。",
       "legalisation_fee": "その手数料は、通貨で許される小数桁数を超えています。",
       "fee_precision": "その手数料は、通貨で許される小数桁数を超えています。",
       "step_out_of_order": "この手順を提出する前に、前の手順を完了してください。",

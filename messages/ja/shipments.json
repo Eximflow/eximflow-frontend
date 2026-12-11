@@ -58,8 +58,8 @@
     "laneLabel": "{track}：{state}、ステップ {steps} 中 {step}",
     "laneSkipped": "{track}：対象外",
     "since": "{when}から",
-    "open": "{track}の状況を変更",
-    "lanesLabel": "進行状況のトラック"
+    "open": "{track}のステータスを変更",
+    "lanesLabel": "ステータスのトラック"
   },
   "phase": {
     "planning": "計画中",
@@ -111,7 +111,7 @@
     "doc": "書類締切"
   },
   "docStatus": {
-    "missing": "未提出",
+    "missing": "未受領",
     "received": "受領済み",
     "in_review": "確認中",
     "approved": "承認済み",
@@ -162,7 +162,7 @@
     "notSet": "未設定",
     "placeTime": "港の時刻：{time}",
     "yourTime": "お使いの時刻：{time}",
-    "transitDays": "{days, plural, one {# 日} other {# 日}}",
+    "transitDays": "{days, plural, one {#日} other {#日}}",
     "portUnknown": "港は未記載",
     "late": "最初の予定より{hours}時間遅延"
   },
@@ -218,7 +218,7 @@
       "unassigned": "未割当"
     },
     "actions": {
-      "changeStatus": "状況を変更",
+      "changeStatus": "ステータスを変更",
       "share": "共有",
       "more": "その他の操作",
       "editTerms": "取引先と取引条件を編集",
@@ -272,23 +272,23 @@
       "related": "関連",
       "relatedEmpty": "まだリンクされたものはありません。",
       "comments": "コメント",
-      "salesOrder": "販売注文",
+      "salesOrder": "受注",
       "lc": "信用状",
       "invoice": "インボイス",
       "declaration": "申告",
-      "openSalesOrder": "販売注文を開く",
+      "openSalesOrder": "受注を開く",
       "openLc": "信用状を開く"
     },
     "shortcuts": {
-      "status": "状況を変更",
+      "status": "ステータスを変更",
       "milestone": "マイルストーンを追加",
       "rail": "サイドパネルの表示を切り替え"
     },
     "palette": {
-      "status": "{ref}の状況を変更",
+      "status": "{ref}のステータスを変更",
       "milestone": "{ref}にマイルストーンを追加",
       "share": "{ref}を共有",
-      "keywords": "出荷 状況 保留 再開 追跡"
+      "keywords": "出荷 ステータス 保留 再開 追跡"
     },
     "placeholder": {
       "title": "{tab}は準備中です",
@@ -307,8 +307,8 @@
     "conflict": "この出荷は変更されました",
     "conflictBody": "開いた後に、他の方がこの出荷を変更しました。再読み込みして変更内容を確認してから、もう一度お試しください。",
     "status": {
-      "title": "状況を変更",
-      "description": "{ref}の進行状況のトラックを1つ移動するか、出荷全体を保留にします。",
+      "title": "ステータスを変更",
+      "description": "{ref}のステータスのトラックを1つ移動するか、出荷全体を保留にします。",
       "track": "トラック",
       "now": "現在",
       "moveTo_legend": "移動先",
@@ -322,9 +322,9 @@
       "cancelReason": "キャンセルする理由は何ですか？",
       "reasonHint": "変更とともに履歴に残ります。",
       "reasonRequired": "数語で理由を入力してください。",
-      "pick": "状況を選択",
+      "pick": "ステータスを選択",
       "moveTo": "{track}を{state}に移動",
-      "showBack": "{count, plural, one {前のステップ #件を表示} other {前のステップ #件を表示}}",
+      "showBack": "{count, plural, one {前のステップ#件を表示} other {前のステップ#件を表示}}",
       "hideBack": "前のステップを非表示"
     }
   },
@@ -392,7 +392,7 @@
     "removeConfirm": "明細 {no}を削除",
     "edit": "明細を編集",
     "actions": "明細 {no}の操作",
-    "product": "製品",
+    "product": "商品",
     "quantityTitle": "数量と梱包数",
     "weightTitle": "重量と容積",
     "weightUnit": "重量の単位",
@@ -416,7 +416,7 @@
     },
     "totals": {
       "title": "合計",
-      "lines": "{count, plural, one {明細 #件} other {明細 #件}}",
+      "lines": "{count, plural, one {明細#件} other {明細#件}}",
       "packages": "梱包数",
       "net": "正味",
       "gross": "総重量",
@@ -465,7 +465,7 @@
     "remove": "マイルストーンを削除",
     "removed": "マイルストーンを削除しました",
     "removeTitle": "{milestone}を削除しますか？",
-    "removeBody": "その時刻と修正履歴はこの出荷から削除されます。それに基づいていた状況は、前の状態に戻る場合があります。",
+    "removeBody": "その時刻と修正履歴はこの出荷から削除されます。それに基づいていたステータスは、前の状態に戻る場合があります。",
     "futureActual": "実績の時刻は未来にできません。",
     "needTime": "予定または実績の時刻を入力してください。"
   },
@@ -522,7 +522,7 @@
       "pre_carriage": "港まで（プレ輸送）",
       "on_carriage": "港から（オン輸送）"
     },
-    "status": "状況",
+    "status": "ステータス",
     "statuses": {
       "planned": "予定",
       "dispatched": "出発済み",
@@ -548,7 +548,7 @@
     },
     "permit": "輸送許可",
     "permitLabel": {
-      "IN": "Eウェイビル TODO(authority): 正式名称"
+      "IN": "e-Way Bill（電子運送票）"
     },
     "permitNo": "{permit}番号",
     "permitValid": "有効期限",
@@ -570,7 +570,7 @@
     "description": "閲覧専用のリンクです。作成しても何も送信されません。誰に渡すかはお客様が決めます。",
     "scope": "リンクに表示される内容",
     "scopeShipment": "出荷全体",
-    "scopeShipmentHint": "進行状況のトラック、マイルストーン、書類の一覧です。",
+    "scopeShipmentHint": "ステータスのトラック、マイルストーン、書類の一覧です。",
     "scopeDocs": "一部の書類",
     "scopeDocsHint": "選択した書類のみです。",
     "pickDocs": "書類",
@@ -596,7 +596,7 @@
     "expiresOn": "{date}まで有効",
     "views": "{count, plural, =0 {未閲覧} one {1回閲覧} other {#回閲覧}}",
     "withAmounts": "金額あり",
-    "docCount": "{count, plural, one {書類 #件} other {書類 #件}}"
+    "docCount": "{count, plural, one {書類#件} other {書類#件}}"
   },
   "duplicate": {
     "title": "{ref}を複製",
@@ -610,16 +610,16 @@
     "lines": "貨物の明細",
     "linesHint": "{count, plural, =0 {コピーする明細はありません。} one {明細#件（数量と金額を含む）} other {明細#件（数量と金額を含む）}}",
     "etd": "新しいETD",
-    "never": "日付、信用状、販売注文、ブッキング、状況はコピーされません。",
+    "never": "日付、信用状、受注、ブッキング、ステータスはコピーされません。",
     "skipped": "アーカイブ済みのため除外されました：{items}。",
     "skippedHint": "新しい出荷で必要な場合は、改めて追加してください。",
     "skippedParties": "{count, plural, one {取引先#件} other {取引先#件}}",
-    "skippedProducts": "{count, plural, one {製品#件} other {製品#件}}"
+    "skippedProducts": "{count, plural, one {商品#件} other {商品#件}}"
   },
   "plan": {
     "edit": "編集",
     "digest": {
-      "label": "状況",
+      "label": "ステータス",
       "blocked": "停止中です。",
       "watch": "{count, plural, one {順調ですが、リスクが1件あります。} other {注意が必要です：リスク#件。}}",
       "onTrack": "順調です。現在、リスクはありません。",
@@ -653,7 +653,7 @@
       "percent": "必要書類の{pct}%が完了",
       "approved": "承認済み {count}件",
       "inReview": "確認中 {count}件",
-      "missing": "未提出 {count}件",
+      "missing": "未受領 {count}件",
       "overdue": "期限超過 {count}件",
       "blocksCustoms": "通関を止めています",
       "allSet": "必須の書類はすべて承認済みか免除済みです。"
@@ -774,7 +774,7 @@
     "freeTime": "フリータイム終了",
     "freeTimeNone": "未開始",
     "freeTimeTitle": "仕向地のフリータイム",
-    "daysLeft": "{count, plural, =0 {本日終了} one {残り# 日} other {残り# 日}}",
+    "daysLeft": "{count, plural, =0 {本日終了} one {残り#日} other {残り#日}}",
     "milestones": "マイルストーン",
     "noMilestones": "まだマイルストーンはありません。",
     "notYet": "まだ",
@@ -813,7 +813,7 @@
       "prepared": "AIが作成",
       "none": "問題は発生していません。問題が起きた場合は、下で選択肢を求めてください。",
       "delay": "遅延",
-      "days": "{count, plural, =0 {なし} one {# 日} other {# 日}}",
+      "days": "{count, plural, =0 {なし} one {#日} other {#日}}",
       "newEta": "新しいETA",
       "cost": "費用",
       "noCost": "なし",
@@ -861,14 +861,14 @@
       "demurrage": "仕向地でのデマレージ",
       "combined": "仕向地のフリータイム"
     },
-    "daysLeft": "{count, plural, =0 {本日終了} one {残り# 日} other {残り# 日}}",
-    "daysOver": "{count, plural, one {超過# 日} other {超過# 日}}",
+    "daysLeft": "{count, plural, =0 {本日終了} one {残り#日} other {残り#日}}",
+    "daysOver": "{count, plural, one {超過#日} other {超過#日}}",
     "stopped": "停止",
     "perDay": "{money}/日",
     "soFar": "これまでに{money}",
     "rateUnknown": "料率不明",
     "totalLabel": "すべてのコンテナのこれまでの費用：",
-    "freeDays": "{count, plural, one {フリータイム# 日} other {フリータイム# 日}}",
+    "freeDays": "{count, plural, one {フリータイム#日} other {フリータイム#日}}",
     "tone": {
       "neutral": "進行中",
       "warn": "まもなく終了",
@@ -928,8 +928,8 @@
     "adjusted": "調整済み",
     "mixed": "複数の通貨：着地コストを1つに算出できません",
     "actions": "操作",
-    "days": "{count, plural, one {# 日} other {# 日}}",
-    "daysLeft": "{count, plural, =0 {本日終了} one {残り# 日} other {残り# 日}}",
+    "days": "{count, plural, one {#日} other {#日}}",
+    "daysLeft": "{count, plural, =0 {本日終了} one {残り#日} other {残り#日}}",
     "expired": "期限切れ",
     "tag": {
       "best_value": "最適",
@@ -972,7 +972,7 @@
     "invoiced": "請求済み",
     "received": "入金済み",
     "outstanding": "未払い",
-    "overdueTitle": "{count, plural, one {期限超過のインボイス #件} other {期限超過のインボイス #件}}",
+    "overdueTitle": "{count, plural, one {期限超過のインボイス#件} other {期限超過のインボイス#件}}",
     "overdueItem": "{ref} · {days}日遅延",
     "invoices": "インボイス",
     "noInvoices": "まだインボイスはありません",
@@ -983,7 +983,7 @@
       "total": "合計",
       "settled": "入金額",
       "outstanding": "未払い",
-      "status": "状況",
+      "status": "ステータス",
       "cost": "費用",
       "party": "相手先",
       "costed": "見積",
@@ -1017,18 +1017,18 @@
       "other": "その他",
       "port": "港の費用",
       "transport": "輸送",
-      "product_cost": "製品原価"
+      "product_cost": "商品原価"
     },
     "marginCosted": "見積どおりの粗利",
     "marginActual": "これまでの粗利",
     "needsRate": "為替レートが必要です",
-    "importNote": "輸入の買掛金は、仕入の買掛金が届くまで手入力で記録します。お金の状況は{state}です。状況の変更から移動してください。",
+    "importNote": "輸入の買掛金は、仕入の買掛金が届くまで手入力で記録します。お金のステータスは{state}です。ステータスの変更から移動してください。",
     "scroll": "表（横にスクロールできます）"
   },
   "compliance": {
     "importTitle": "輸入では回収する代金はありません",
     "importBody": "船積み後の義務は輸出に適用されます。この輸入の買掛金は、お金のタブにあります。",
-    "realisation": "輸出代金の回収 TODO(authority): realisation の正式用語",
+    "realisation": "輸出代金の回収",
     "realisationDone": "{total}件中 {done}件完了",
     "due": "期限",
     "noRealisation": "まだ回収する代金はありません。支払がインボイスと照合されると開始します。",
@@ -1065,7 +1065,7 @@
       "enter": "参照番号を入力",
       "recorded": "{label}を記録しました",
       "held": "保留",
-      "missing": "未提出",
+      "missing": "不足",
       "openRegistrations": "当社の登録を開く",
       "openKyc": "取引先のKYCを開く",
       "willPrint": "印字予定",
@@ -1104,7 +1104,7 @@
     "empty": "この出荷にタスクはありません",
     "emptyBody": "必要な作業を追加してください。期限超過のタスクは、出荷のリスクを高めます。",
     "allDone": "すべてのタスクが完了しています。",
-    "showDone": "{count, plural, one {完了したタスク #件を表示} other {完了したタスク #件を表示}}",
+    "showDone": "{count, plural, one {完了したタスク#件を表示} other {完了したタスク#件を表示}}",
     "hideDone": "完了したタスクを非表示",
     "more": "さらに読み込む"
   },
@@ -1118,21 +1118,21 @@
     "received": "受信",
     "email": "メール",
     "whatsapp": "WhatsApp",
-    "you": "お客様",
+    "you": "自分",
     "unknownSender": "送信者不明",
-    "attachments": "{count, plural, one {添付ファイル #件} other {添付ファイル #件}}",
+    "attachments": "{count, plural, one {添付ファイル#件} other {添付ファイル#件}}",
     "openThread": "受信トレイで開く",
     "loading": "古いメッセージを読み込んでいます…"
   },
   "history": {
     "title": "履歴",
     "view": "表示",
-    "status": "状況の変更",
+    "status": "ステータスの変更",
     "audit": "項目の変更",
     "activity": "活動",
     "filter": "トラック",
     "allTracks": "すべて",
-    "noChanges": "まだ状況の変更はありません。",
+    "noChanges": "まだステータスの変更はありません。",
     "noActivity": "この出荷ではまだ何も行われていません。",
     "byPerson": "{name}が変更",
     "byAi": "AIが提案し、担当者が承認",
@@ -1147,7 +1147,7 @@
     "notStated": "未記載",
     "askPurser": "今週、船を逃すおそれがあるものは何ですか？",
     "meta": {
-      "active": "{count, plural, one {出荷 #件} other {出荷 #件}}",
+      "active": "{count, plural, one {出荷#件} other {出荷#件}}",
       "attention": "{count}件が要確認",
       "atSea": "{count}件が海上"
     },
@@ -1159,7 +1159,7 @@
     },
     "filter": {
       "phase": "フェーズ",
-      "tracks": "進行状況のトラック",
+      "tracks": "ステータスのトラック",
       "risk": "リスク",
       "customer": "買主または仕入先",
       "cargo": "貨物",
@@ -1187,7 +1187,7 @@
       "ref": "出荷",
       "customer": "買主または仕入先",
       "route": "ルート",
-      "tracks": "状況",
+      "tracks": "ステータス",
       "risk": "リスク",
       "etd": "ETD",
       "eta": "ETA",
@@ -1209,11 +1209,11 @@
     },
     "empty": {
       "title": "まだ出荷はありません",
-      "body": "確定した販売注文から始めるか、未完了の出荷を取り込んでください。"
+      "body": "確定した受注から始めるか、未完了の出荷を取り込んでください。"
     },
     "board": {
       "viewOnly": "出荷は閲覧のみ可能です。移動には貿易の権限が必要です。",
-      "computed": "1つの進行状況のトラックでグループ化すると、出荷を列の間で移動できます。",
+      "computed": "1つのステータスのトラックでグループ化すると、出荷を列の間で移動できます。",
       "notAState": "そのトラックのステップではありません。",
       "open": "{ref}を開く",
       "empty": "ここには何もありません"
@@ -1240,14 +1240,14 @@
     "map": {
       "title": "航路別の出荷",
       "unplaced": "{count, plural, one {港が不明な出荷が#件あります。} other {港が不明な出荷が#件あります。}}",
-      "count": "{count, plural, one {出荷 #件} other {出荷 #件}}"
+      "count": "{count, plural, one {出荷#件} other {出荷#件}}"
     },
     "live": "たった今更新されました",
     "preview": {
       "label": "{ref}のプレビュー",
       "title": "プレビュー",
       "deadlines": "次の期限",
-      "tasks": "{count, plural, one {未完了のタスク #件} other {未完了のタスク #件}}",
+      "tasks": "{count, plural, one {未完了のタスク#件} other {未完了のタスク#件}}",
       "overdue": "期限超過 {count}件",
       "open": "{ref}を開く"
     }
@@ -1257,9 +1257,9 @@
     "fromOrderDescription": "取引先、取引条件、貨物は注文から引き継がれます。",
     "blankDescription": "輸出または輸入について、最初から作成します。",
     "source": "作成元",
-    "fromOrder": "販売注文から",
+    "fromOrder": "受注から",
     "blank": "白紙から",
-    "order": "販売注文",
+    "order": "受注",
     "orderHint": "確定済みまたは一部出荷済みの注文です。",
     "copyLines": "注文の明細をコピー",
     "copyLinesHint": "まだ出荷していない数量が貨物の明細になります。",
@@ -1271,7 +1271,7 @@
     "etaBeforeEtd": "ETAがETDより前になっています。",
     "action": "出荷を作成",
     "created": "{ref}を作成しました",
-    "useOrder": "代わりに販売注文から作成"
+    "useOrder": "代わりに受注から作成"
   },
   "splitMerge": {
     "error": {

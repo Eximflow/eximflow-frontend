@@ -7,8 +7,8 @@
       "searchLabel": "レイアウトを検索",
       "previewIn": "プレビューの言語",
       "all": "すべて",
-      "count": "{count, plural, one {レイアウト #件} other {レイアウト #件}}",
-      "samples": "{count, plural, one {サンプル #件} other {サンプル #件}}",
+      "count": "{count, plural, one {レイアウト#件} other {レイアウト#件}}",
+      "samples": "{count, plural, one {サンプル#件} other {サンプル#件}}",
       "open": "{title}を開く",
       "emptyTitle": "「{query}」に一致するレイアウトはありません",
       "emptyBody": "「インボイス」などの書類名、PRN-04などの画面ID、または国名で検索してください。",
@@ -34,7 +34,7 @@
       "print": "印刷またはPDFで保存",
       "printShort": "印刷",
       "sample": "サンプル",
-      "pages": "{count, plural, one {# ページ} other {# ページ}}",
+      "pages": "{count, plural, one {#ページ} other {#ページ}}",
       "buyerLanguage": "買主の言語",
       "loading": "書類を準備しています…",
       "notFoundTitle": "この書類は存在しません",
@@ -204,7 +204,7 @@
       "salutation": "拝啓"
     },
     "pl": {
-      "packagesTotal": "{count, plural, one {梱包 #個} other {梱包 #個}}"
+      "packagesTotal": "{count, plural, one {梱包#個} other {梱包#個}}"
     },
     "si": {
       "subtitle": "宛先：{carrier}",
@@ -287,7 +287,7 @@
       "document": "書類",
       "originals": "原本",
       "copies": "コピー",
-      "totalDocs": "{count, plural, one {書類 #件} other {書類 #件}}",
+      "totalDocs": "{count, plural, one {書類#件} other {書類#件}}",
       "instructions": "指示",
       "rules": "準拠規則",
       "ucp": "荷為替信用状に関する統一規則および慣例（ICC刊行物 第600号）に従います。",
@@ -371,7 +371,7 @@
     },
     "nonhaz": {
       "intro": "{company}は、下記の商品について次のとおり申告します。",
-      "product": "製品",
+      "product": "商品",
       "cas": "CAS番号",
       "packing": "梱包",
       "statement1": "本商品は、IMDGコード、IATA危険物規則、ADRのいずれにおいても危険物に分類されず、これらの規則の適用を受けません。",
@@ -429,7 +429,7 @@
       "statement": "本申告は包括保険証券{policy}に基づき行われ、その条件と約款に従います。"
     },
     "coa": {
-      "product": "製品",
+      "product": "商品",
       "manufactured": "製造日",
       "expiry": "再試験日 / 有効期限",
       "parameter": "項目",
@@ -461,9 +461,9 @@
       "certify": "本インボイスが実際に支払われた、または支払われるべき価格を示し、すべての記載事項が真実かつ正確であることを証明します。"
     },
     "labels": {
-      "subtitle": "貨物の{count, plural, one {梱包 #個} other {梱包 #個}}",
+      "subtitle": "貨物の{count, plural, one {梱包#個} other {梱包#個}}",
       "package": "梱包",
-      "product": "製品",
+      "product": "商品",
       "net": "正味",
       "gross": "総重量",
       "dims": "寸法",
@@ -480,28 +480,28 @@
       "true-correct": "本インボイスが記載商品の実際の価格を示し、すべての記載事項が真実かつ正確であることを証明します。"
     },
     "in": {
-      "lut": "統合税（IGST）の納付なしで、猶予証明書（ARN {arn}、{lutDate}付）に基づく輸出向けの供給。TODO(authority): Letter of Undertaking の日本語訳",
-      "igst": "統合税（IGST）を納付して行う輸出向けの供給。IGSTの還付を請求します。TODO(authority): IGST の正式名称",
-      "rodtep": "輸出品に対する関税・税金の免除制度（RoDTEP）に基づく奨励金を請求する予定です。TODO(authority): RoDTEP の正式名称"
+      "lut": "統合物品・サービス税（IGST）を納付せず、誓約書（Letter of Undertaking、ARN {arn}、{lutDate}付）に基づく輸出向けの供給です。",
+      "igst": "統合物品・サービス税（IGST）を納付して行う輸出向けの供給です。IGSTの還付を請求します。",
+      "rodtep": "輸出品に係る関税および税の免除制度（Remission of Duties and Taxes on Exported Products、RoDTEP）に基づく奨励金を請求する予定です。"
     },
     "eu": {
-      "vat-export": "指令2006/112/EC第146条に基づき、付加価値税が免除される輸出の供給です。TODO(authority): 付加価値税の法令用語",
-      "origin-rex": "本書類に記載の製品の登録輸出者（登録番号{rex}）は、別段の明示がない限り、これらの製品が{origin}の特恵原産であることを申告します。"
+      "vat-export": "指令2006/112/EC第146条に基づき、付加価値税（VAT）が免除される輸出の供給です。",
+      "origin-rex": "本書類に記載の産品の登録輸出者（登録番号{rex}）は、別段の明示がない限り、これらの産品が{origin}の特恵原産であることを申告します。"
     },
     "us": {
       "ear": "これらの品目は米国政府の管理対象であり、最終仕向地の国に対して、最終受取人が使用する目的でのみ輸出が認められています。米国法で要求される許可なく、他の国または人への再販、譲渡、その他の処分はできません。"
     },
     "ae": {
-      "zero-rated": "UAE付加価値税法に基づくゼロ税率の商品輸出です。供給者TRN {trn}。TODO(authority): ゼロ税率（zero-rated）の税務用語"
+      "zero-rated": "UAE付加価値税法に基づくゼロ税率（zero-rated）の物品の輸出です。供給者TRN {trn}。"
     },
     "vn": {
-      "vat-zero": "付加価値税0%の対象となる輸出品です。納税者番号（MST）{mst}。TODO(authority): 付加価値税0%の税務用語"
+      "vat-zero": "付加価値税0%の対象となる輸出品です。納税者番号（MST）{mst}。"
     },
     "br": {
-      "export-exempt": "IPI、PIS、COFINSの免除対象となる輸出取引で、ICMSの対象外です。TODO(authority): 輸出免税の税務用語"
+      "export-exempt": "IPI、PIS、COFINSが免除され、ICMSの課税対象外となる輸出取引です。"
     },
     "ke": {
-      "zero-rated": "付加価値税法に基づくゼロ税率の輸出供給です。KRA PIN {pin}。TODO(authority): ゼロ税率（zero-rated）の税務用語"
+      "zero-rated": "付加価値税法（VAT Act）に基づくゼロ税率の輸出供給です。KRA PIN {pin}。"
     }
   }
 }

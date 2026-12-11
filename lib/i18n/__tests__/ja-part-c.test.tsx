@@ -143,6 +143,9 @@ const ALLOWED_NON_JA = new Set<string>([
   "reports.filters.shipment-register.etd",
   "reports.filters.margin.etd",
   "reports.filters.freight.etd",
+  "reports.schemes.rodtep",
+  "reports.schemes.rosctl",
+  "reports.licenceTypes.epcg",
   "reports.viewer.rateItem",
   "reports.export.format.xlsx",
   "reports.export.format.csv",
@@ -208,6 +211,124 @@ function icuArgs(source: string): string[] {
   return [...names].sort();
 }
 
+/**
+ * A small ICU MessageFormat reader for the parts this test checks. It walks the message once and returns the labels
+ * of every plural and select block (`=0`, `one`, `other`, `email` ...), whether the message uses `#`, and the literal
+ * text that is shown to the reader (arguments, case labels and tags removed).
+ */
+function icuParse(msg: string): { labels: string[]; hash: boolean; literal: string } {
+  const labels: string[] = [];
+  const literal: string[] = [];
+  let i = 0;
+  const skipWs = () => {
+    while (i < msg.length && /\s/.test(msg[i])) i++;
+  };
+  const parseContent = (): void => {
+    while (i < msg.length) {
+      const ch = msg[i];
+      if (ch === "{") {
+        i++;
+        parseArg();
+        continue;
+      }
+      if (ch === "}") {
+        i++;
+        return;
+      }
+      literal.push(ch);
+      i++;
+    }
+  };
+  const parseArg = (): void => {
+    const head = /^\s*[A-Za-z_]\w*\s*(?:,\s*(plural|selectordinal|select)\s*,)?/.exec(msg.slice(i));
+    if (!head) {
+      const close = msg.indexOf("}", i);
+      i = close < 0 ? msg.length : close + 1;
+      return;
+    }
+    i += head[0].length;
+    if (!head[1]) {
+      const close = msg.indexOf("}", i);
+      i = close < 0 ? msg.length : close + 1;
+      return;
+    }
+    while (i < msg.length) {
+      skipWs();
+      if (msg[i] === "}") {
+        i++;
+        return;
+      }
+      const label = /^(=\d+|[A-Za-z_][\w-]*)\s*\{/.exec(msg.slice(i));
+      if (!label) {
+        i++;
+        continue;
+      }
+      labels.push(label[1]);
+      i += label[0].length;
+      parseContent();
+    }
+  };
+  while (i < msg.length) {
+    if (msg[i] === "{") {
+      i++;
+      parseArg();
+    } else {
+      literal.push(msg[i]);
+      i++;
+    }
+  }
+  return { labels: labels.sort(), hash: msg.includes("#"), literal: literal.join("").replace(/<\/?[A-Za-z_][\w-]*>/g, " ") };
+}
+
+/** Latin words of 4 letters or more that a Japanese value may show: codes, brands, keyboard keys and expansions. */
+const ALLOWED_LATIN_WORDS = new Set<string>([
+  "Purser",
+  "EximFlow",
+  "WhatsApp",
+  "IMDG",
+  "IATA",
+  "SOLAS",
+  "ISPM",
+  "SWIFT",
+  "IGST",
+  "COFINS",
+  "ICMS",
+  "RoDTEP",
+  "RoSCTL",
+  "EPCG",
+  "ABCU",
+  "Excel",
+  "Word",
+  "JPEG",
+  "TIFF",
+  "WebM",
+  "https",
+  "Express",
+  "FedEx",
+  "Aramex",
+  "Blue",
+  "Dart",
+  "Rheinwerk",
+  "Powered",
+  "Letter",
+  "Bill",
+  "Undertaking",
+  "Remission",
+  "Duties",
+  "Taxes",
+  "Exported",
+  "Products",
+  "Advance",
+  "Authorisation",
+  "zero",
+  "rated",
+  "standard",
+  "bank",
+  "Enter",
+  "Shift",
+  "Delete"
+]);
+
 const jaMessages = Object.fromEntries(NAMESPACES.map((ns) => [ns, japanese[ns]])) as unknown as Messages;
 const Provide = I18nProvider as unknown as ComponentType<{ locale: "ja"; messages: Messages; children?: ReactNode }>;
 
@@ -258,7 +379,7 @@ afterEach(() => cleanup());
 
 describe("AC2 parity: the ja part C catalogues match English", () => {
   for (const ns of NAMESPACES) {
-    it(`${ns}: same keys in the same order, same ICU arguments per key`, () => {
+    it(`${ns}: same keys in the same order, same ICU arguments, selectors, case keys and # use per key`, () => {
       const en = leaves(english[ns]);
       const ja = leaves(japanese[ns]);
       expect(ja.map(([k]) => k)).toEqual(en.map(([k]) => k));
@@ -266,12 +387,37 @@ describe("AC2 parity: the ja part C catalogues match English", () => {
       for (const [key, value] of ja) {
         const source = enMap.get(key) ?? "";
         expect(icuArgs(value), key).toEqual(icuArgs(source));
-        if (source.includes("<") && /<[A-Za-z_][\w-]*>/.test(source)) {
+        const jaParsed = icuParse(value);
+        const enParsed = icuParse(source);
+        expect(jaParsed.labels, `${key} selectors and case keys`).toEqual(enParsed.labels);
+        expect(jaParsed.hash, `${key} # use`).toBe(enParsed.hash);
+        if (source.includes("<")) {
           expect(value.match(/<\/?[A-Za-z_][\w-]*>/g)?.sort(), key).toEqual(source.match(/<\/?[A-Za-z_][\w-]*>/g)?.sort());
         }
       }
     });
   }
+});
+
+describe("AC2 no unfinished markers", () => {
+  it("no value contains TODO, FIXME or TBD", () => {
+    const hits = NAMESPACES.flatMap((ns) => leaves(japanese[ns]).filter(([, v]) => /TODO|FIXME|TBD/.test(v)).map(([k]) => `${ns}.${k}`));
+    expect(hits).toEqual([]);
+  });
+});
+
+describe("AC2 Latin words", () => {
+  it("every Latin word of 4 or more letters in a rendered ja value is a listed code, brand or key name", () => {
+    const hits: string[] = [];
+    for (const ns of NAMESPACES) {
+      for (const [key, value] of leaves(japanese[ns])) {
+        for (const word of icuParse(value).literal.match(/[A-Za-z]{4,}/g) ?? []) {
+          if (!ALLOWED_LATIN_WORDS.has(word)) hits.push(`${ns}.${key}: ${word}`);
+        }
+      }
+    }
+    expect(hits).toEqual([]);
+  });
 });
 
 describe("AC1 every ja part C key renders Japanese through useT", () => {
@@ -323,9 +469,13 @@ describe("AC3 the shipment record header renders Japanese", () => {
           </Provide>
         </Providers>,
       );
-      expect((await screen.findAllByText("状況を変更")).length).toBeGreaterThan(0);
+      expect((await screen.findAllByText("ステータスを変更")).length).toBeGreaterThan(0);
       expect(container.textContent).toMatch(JA_SCRIPT);
       expect(container.textContent).not.toContain("Change status");
+      for (const label of ["買主", "取引先", "貨物", "タスク", "メッセージ"]) expect(container.textContent, label).toContain(label);
+      for (const english of ["Change status", "Sales order", "Parties", "Buyer", "Tasks", "Messages", "Share", "Status"]) {
+        expect(container.textContent, english).not.toContain(english);
+      }
       expect(container.textContent).not.toMatch(/\b(record|kinds|print|ui|shipments)\.[a-zA-Z]+\.[a-zA-Z]+/);
       expect(warn.mock.calls.filter((call) => String(call[0]).includes("[i18n]"))).toEqual([]);
     } finally {

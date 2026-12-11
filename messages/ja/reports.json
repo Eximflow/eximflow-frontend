@@ -9,11 +9,11 @@
       "money": "お金",
       "compliance": "コンプライアンス"
     },
-    "savedViews": "{count, plural, =0 {保存したビューはありません} one {保存したビュー #件} other {保存したビュー #件}}",
-    "schedules": "{count, plural, =0 {配信スケジュールはありません} one {配信スケジュール #件で送信} other {配信スケジュール #件で送信}}",
+    "savedViews": "{count, plural, =0 {保存したビューはありません} one {保存したビュー#件} other {保存したビュー#件}}",
+    "schedules": "{count, plural, =0 {配信スケジュールはありません} one {配信スケジュール#件で送信} other {配信スケジュール#件で送信}}",
     "unavailable": {
       "forbidden": "お使いの役割ではこのレポートを開けません",
-      "pack_not_enabled": "お使いの国のパックでは使用されていません"
+      "pack_not_enabled": "お使いの国別パックでは使用されていません"
     },
     "hiddenColumns": "{count, plural, one {お使いの役割では#列が非表示です} other {お使いの役割では#列が非表示です}}",
     "dashboards": "ダッシュボード",
@@ -25,19 +25,19 @@
     "noSchedules": "まだ配信スケジュールはありません。レポートを開き、「このレポートを配信」を選んでください。",
     "noViews": "いずれかのレポートでビューを保存すると、ここに表示されます。",
     "openReport": "レポートを開く：{name}",
-    "pausedCount": "{count, plural, one {一時停止中の配信 #件} other {一時停止中の配信 #件}}",
+    "pausedCount": "{count, plural, one {一時停止中の配信#件} other {一時停止中の配信#件}}",
     "scheduled": "近日配信",
     "subtitleShort": "お使いの記録からの数字",
-    "waitingApproval": "{count, plural, one {承認待ちの配信 #件} other {承認待ちの配信 #件}}"
+    "waitingApproval": "{count, plural, one {承認待ちの配信#件} other {承認待ちの配信#件}}"
   },
   "reports": {
     "order-book": {
       "title": "受注台帳",
-      "description": "未完了の販売注文を明細ごとに表示します。注文数、出荷数、残高、約束した出荷日からの遅れを確認できます。"
+      "description": "未完了の受注を明細ごとに表示します。注文数、出荷数、残高、約束した出荷日からの遅れを確認できます。"
     },
     "shipment-register": {
       "title": "出荷台帳",
-      "description": "すべての出荷について、日付、4つの進行状況、未解決の例外を表示します。"
+      "description": "すべての出荷について、日付、4つのステータス、未解決の例外を表示します。"
     },
     "pending-documents": {
       "title": "未完了の書類",
@@ -48,12 +48,12 @@
       "description": "各買主の未払額を、経過期間の区分ごとに、インボイス通貨と基準通貨で表示します。"
     },
     "realisation": {
-      "title": "回収待ちの輸出代金 TODO(authority): realisation の正式用語",
+      "title": "回収待ちの輸出代金",
       "description": "回収が完了していない輸出申告書を、期日ごとに表示します。"
     },
     "incentives": {
       "title": "未入金の輸出奨励金",
-      "description": "制度と状況ごとの輸出奨励金の申請を、今後入金される見込みとともに表示します。"
+      "description": "制度とステータスごとの輸出奨励金の申請を、今後入金される見込みとともに表示します。"
     },
     "export-register": {
       "title": "輸出台帳",
@@ -65,7 +65,7 @@
     },
     "sales": {
       "title": "販売分析",
-      "description": "製品、国、買主、営業担当、期間ごとの注文を、前の期間と比較して表示します。"
+      "description": "商品、国、買主、営業担当、期間ごとの注文を、前の期間と比較して表示します。"
     },
     "margin": {
       "title": "出荷ごとの粗利",
@@ -84,7 +84,7 @@
     "order-book": {
       "order": "注文",
       "buyer": "買主",
-      "product": "製品",
+      "product": "商品",
       "ordered": "注文数",
       "shipped": "出荷数",
       "balance": "残高",
@@ -94,7 +94,7 @@
       "promised": "出荷予定日",
       "delay_days": "遅れ",
       "salesperson": "営業担当",
-      "status": "状況",
+      "status": "ステータス",
       "order_date": "注文日"
     },
     "shipment-register": {
@@ -118,7 +118,7 @@
     "pending-documents": {
       "shipment": "出荷",
       "document": "書類",
-      "status": "状況",
+      "status": "ステータス",
       "owner": "担当者",
       "due": "締切",
       "blocking": "出荷を止める",
@@ -148,7 +148,7 @@
       "outstanding": "未回収",
       "outstanding_base": "未回収（基準通貨）",
       "due": "期限",
-      "status": "状況",
+      "status": "ステータス",
       "certificate": "証明書"
     },
     "incentives": {
@@ -156,7 +156,7 @@
       "shipment": "出荷",
       "scheme": "制度",
       "amount": "金額",
-      "status": "状況",
+      "status": "ステータス",
       "claimed_on": "申請日",
       "credited_on": "入金日",
       "age_days": "船積後の日数"
@@ -187,7 +187,7 @@
       "latest_shipment": "最終船積日",
       "expiry": "有効期限",
       "presentation_days": "呈示期間（日）",
-      "status": "状況"
+      "status": "ステータス"
     },
     "sales": {
       "dimension": "名称",
@@ -232,7 +232,7 @@
       "eo_balance_base": "輸出残量",
       "fulfilled": "達成率",
       "eo_deadline": "義務の終了日",
-      "status": "状況"
+      "status": "ステータス"
     }
   },
   "filters": {
@@ -240,7 +240,7 @@
       "buyer": "買主",
       "country": "買主の国",
       "salesperson": "営業担当",
-      "status": "状況",
+      "status": "ステータス",
       "promised": "出荷予定日",
       "delayed": "遅延のみ",
       "currency": "通貨"
@@ -257,7 +257,7 @@
     "pending-documents": {
       "owner": "担当者",
       "document": "書類",
-      "status": "状況",
+      "status": "ステータス",
       "due": "締切",
       "overdue": "期限超過のみ",
       "blocking": "出荷を止めるもののみ"
@@ -268,14 +268,14 @@
     },
     "realisation": {
       "due": "期限",
-      "status": "状況",
+      "status": "ステータス",
       "buyer": "買主",
       "currency": "通貨",
       "overdue": "期限超過のみ"
     },
     "incentives": {
       "scheme": "制度",
-      "status": "状況",
+      "status": "ステータス",
       "shipped": "出荷"
     },
     "export-register": {
@@ -288,7 +288,7 @@
       "realisation": "回収金"
     },
     "lc": {
-      "status": "状況",
+      "status": "ステータス",
       "expiry": "有効期限",
       "buyer": "依頼人",
       "currency": "通貨"
@@ -297,7 +297,7 @@
       "period": "期間",
       "compare": "比較対象",
       "country": "買主の国",
-      "category": "製品カテゴリー",
+      "category": "商品カテゴリー",
       "salesperson": "営業担当"
     },
     "margin": {
@@ -313,7 +313,7 @@
     },
     "licences": {
       "type": "種類",
-      "status": "状況",
+      "status": "ステータス",
       "eo_deadline": "義務の終了日"
     },
     "ui": {
@@ -334,7 +334,7 @@
   "groupBy": {
     "order-book": {
       "buyer": "買主",
-      "product": "製品",
+      "product": "商品",
       "salesperson": "営業担当",
       "country": "買主の国",
       "promised_month": "出荷予定月"
@@ -350,7 +350,7 @@
       "shipment": "出荷",
       "owner": "担当者",
       "document": "書類",
-      "status": "状況"
+      "status": "ステータス"
     },
     "ageing": {
       "currency": "通貨"
@@ -359,11 +359,11 @@
       "due_month": "期限月",
       "buyer": "買主",
       "currency": "通貨",
-      "status": "状況"
+      "status": "ステータス"
     },
     "incentives": {
       "scheme": "制度",
-      "status": "状況",
+      "status": "ステータス",
       "shipped_month": "出荷月"
     },
     "export-register": {
@@ -377,11 +377,11 @@
       "buyer": "依頼人",
       "bank": "発行銀行",
       "currency": "通貨",
-      "status": "状況",
+      "status": "ステータス",
       "expiry_month": "有効期限月"
     },
     "sales": {
-      "product": "製品",
+      "product": "商品",
       "category": "カテゴリー",
       "country": "国",
       "buyer": "買主",
@@ -402,7 +402,7 @@
     },
     "licences": {
       "type": "種類",
-      "status": "状況"
+      "status": "ステータス"
     }
   },
   "status": {
@@ -414,7 +414,7 @@
     "on_hold": "保留中",
     "confirmed": "確定",
     "part_shipped": "一部出荷",
-    "missing": "未提出",
+    "missing": "未受領",
     "draft": "下書き",
     "in_review": "確認中",
     "rejected": "差戻し",
@@ -456,13 +456,13 @@
     "vgm": "検認済み総重量（VGM）"
   },
   "schemes": {
-    "rodtep": "RoDTEP TODO(authority): 制度の正式名称",
+    "rodtep": "RoDTEP",
     "drawback": "関税還付",
-    "rosctl": "RoSCTL TODO(authority): 制度の正式名称"
+    "rosctl": "RoSCTL"
   },
   "licenceTypes": {
-    "advance_authorisation": "Advance Authorisation TODO(authority): 許可証の正式名称",
-    "epcg": "EPCG TODO(authority): 許可証の正式名称"
+    "advance_authorisation": "事前輸入許可（Advance Authorisation）",
+    "epcg": "EPCG"
   },
   "buckets": {
     "current": "期日前",
@@ -493,7 +493,7 @@
   },
   "viewer": {
     "asOf": "{date}時点 · {zone}",
-    "rows": "{count, plural, =0 {行はありません} one {# 行} other {# 行}}",
+    "rows": "{count, plural, =0 {行はありません} one {#行} other {#行}}",
     "groupBy": "グループ化",
     "noGrouping": "グループ化しない",
     "sort": "並べ替え",
@@ -525,9 +525,9 @@
       "packTitle": "このワークスペースでは使用されていません"
     },
     "openRecord": "{ref}を開く",
-    "days": "{count, plural, one {# 日} other {# 日}}",
-    "late": "{count, plural, one {# 日遅れ} other {# 日遅れ}}",
-    "left": "{count, plural, one {残り # 日} other {残り # 日}}",
+    "days": "{count, plural, one {#日} other {#日}}",
+    "late": "{count, plural, one {#日遅れ} other {#日遅れ}}",
+    "left": "{count, plural, one {残り#日} other {残り#日}}",
     "rate": "{date}時点 {rate}",
     "addRate": "レートを追加",
     "agg": {
@@ -724,7 +724,7 @@
       "what": "送信内容",
       "when": "送信タイミング",
       "to": "送信先",
-      "status": "状況",
+      "status": "ステータス",
       "next": "次回送信",
       "last": "前回送信",
       "actions": "操作"
@@ -748,7 +748,7 @@
       "7": "日"
     },
     "defaultView": "レポートを開いたときの状態",
-    "editAndAsk": "編集して再度承認を依頼",
+    "editAndAsk": "編集してもう一度承認を依頼",
     "help": "選んだビューの絞り込みを適用したファイルとして、レポートが送信されます。",
     "insideOnly": "送信されるのはワークスペース内の人だけです。",
     "listMeta": "メールで定期送信するレポートとダッシュボード",
@@ -757,7 +757,7 @@
     "none": "まだ配信スケジュールはありません",
     "noneMatch": "一致する配信スケジュールはありません",
     "noneBody": "レポートまたはダッシュボードを毎日、毎週、毎月メールで送信できます。社外のアドレスには、先に承認が必要です。",
-    "outsideCount": "{count, plural, one {社外 #件} other {社外 #件}}",
+    "outsideCount": "{count, plural, one {社外#件} other {社外#件}}",
     "paused": "配信スケジュールを一時停止しました",
     "pendingBanner": "承認者の承認待ちです。承認されるまで送信されません。",
     "quick": {
@@ -850,7 +850,7 @@
     "create": "ダッシュボードを作成",
     "defaultSet": "チームの既定のダッシュボードになりました",
     "duplicate": "複製",
-    "editHelp": "{count, plural, one {ウィジェット #個} other {ウィジェット #個}} · 変更は自動で保存されます。Altと矢印キーでウィジェットを移動できます。",
+    "editHelp": "{count, plural, one {ウィジェット#個} other {ウィジェット#個}} · 変更は自動で保存されます。Altと矢印キーでウィジェットを移動できます。",
     "inUseTitle": "配信スケジュールでまだメール送信されています",
     "kind": "表示形式",
     "moveDownNamed": "{name}を下へ移動",
@@ -874,13 +874,13 @@
     "teamNeedsManage": "ワークスペースの管理者だけが、全員とダッシュボードを共有できます。",
     "updated": "{when}に更新",
     "widgetActions": "{name}の配置",
-    "widgetCount": "{count, plural, =0 {ウィジェットはありません} one {ウィジェット #個} other {ウィジェット #個}}",
+    "widgetCount": "{count, plural, =0 {ウィジェットはありません} one {ウィジェット#個} other {ウィジェット#個}}",
     "widgetFailed": "このウィジェットは読み込めませんでした。",
     "widgetTitle": "タイトル",
     "explain": "Purserで説明",
     "explainQuestion": "{name}のダッシュボードを説明してください。何が変わり、何に注意が必要ですか？",
     "byTitle": "{by}による{report}",
-    "moreRows": "レポート内にはさらに{count, plural, one {# 行} other {# 行}}があります",
+    "moreRows": "レポート内にはさらに{count, plural, one {#行} other {#行}}があります",
     "widgetInvalid": "このウィジェットに問題があります。変更するか削除してから、もう一度保存してください。",
     "staleTitle": "このダッシュボードは変更されました",
     "staleBody": "誰かが新しいバージョンを保存しました。再読み込みして確認してから、もう一度変更してください。",
@@ -896,7 +896,7 @@
     "summary": "主な発見事項",
     "summarise": "AIで要約",
     "suggested": "AIの提案",
-    "evidence": "{count, plural, one {該当行を表示} other {該当行 #件を表示}}",
+    "evidence": "{count, plural, one {該当行を表示} other {該当行#件を表示}}",
     "off": "このワークスペースではAIがオフになっています。代わりに一覧からレポートを選んでください。",
     "askHelp": "数字について質問してください。適切なレポートが、絞り込みを設定した状態で開きます。それ以外は実行されません。",
     "hide": "非表示",
@@ -926,10 +926,10 @@
   "charts": {
     "order-book": "買主別の残高金額",
     "shipment-register": "ETD月・フェーズ別の出荷",
-    "pending-documents": "担当者・状況別の書類",
+    "pending-documents": "担当者・ステータス別の書類",
     "ageing": "買主・経過期間別の売掛金",
     "realisation": "期限月別の未回収額",
-    "incentives": "制度・状況別の輸出奨励金",
+    "incentives": "制度・ステータス別の輸出奨励金",
     "export-register": "インボイス月別のFOB金額",
     "lc": "有効期限月別の未使用残高",
     "sales": "販売金額",
