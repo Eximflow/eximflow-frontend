@@ -1005,5 +1005,45 @@
     "exceedsLine": "These allocations add up to more than the line's amount.",
     "headerLocked": "Only a draft bill's details can be changed. You can still change which shipments each charge is allocated to.",
     "reload": "Reload"
+  },
+  "commissions": {
+    "title": "Commissions payable",
+    "noun": "commission items",
+    "summaryTitle": "Commission per sales representative",
+    "accrued": "Accrued",
+    "inSettlement": "In settlement",
+    "settled": "Settled",
+    "order": "Order",
+    "invoice": "Invoice",
+    "representative": "Sales representative",
+    "basis": "Basis amount",
+    "commission": "Commission",
+    "statusLabel": "Status",
+    "created": "Created",
+    "status": {
+      "accrued": "Accrued",
+      "in_settlement": "In settlement",
+      "settled": "Settled",
+      "reversed": "Reversed"
+    },
+    "reversal": {
+      "credit_note": "Reversed by credit note on invoice {invoice}",
+      "credit_note_changed": "Credit note on invoice {invoice} changed",
+      "invoice_cancelled": "Reversed: invoice {invoice} was cancelled",
+      "allocation_reversed": "Reversed: a receipt on invoice {invoice} was undone",
+      "other": "Reversed"
+    },
+    "settle": "Settle",
+    "settleDisabled": {
+      "notOwed": "Only accrued items can be settled. Deselect the others.",
+      "representative": "Select items of one sales representative at a time.",
+      "currency": "Select items in one currency at a time.",
+      "total": "These items add up to nothing to pay. Select more items.",
+      "hidden": "Amounts are hidden for your role."
+    },
+    "drafted": "Drafted payment to {name}: {amount}",
+    "viewPayments": "View payments",
+    "emptyTitle": "No commission yet",
+    "emptyBody": "Commission appears here once an invoice of an order with a sales representative is paid or final."
   }
 }
