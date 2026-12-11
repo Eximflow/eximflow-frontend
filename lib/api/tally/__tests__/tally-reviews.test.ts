@@ -68,7 +68,8 @@ describe("Tally read-back reviews: http and mock agree (AC6)", () => {
     setApiMode("mock");
     const id = ledgerReview().id;
     expect((await fails(callOp("resolve_tally_review", { path: { tally_review_id: id }, body: { action: "link" } }))).code).toBe("resolve_target_required");
-    expect((await fails(callOp("resolve_tally_review", { path: { tally_review_id: stockReview().id }, body: { action: "link", tally_name: "No such name" } }))).code).toBe("tally_name_unknown");
+    // A stock item's name can't be checked (the web app only gets ledger names); it keeps its Tally name when re-pointed.
+    expect((await fails(callOp("resolve_tally_review", { path: { tally_review_id: stockReview().id }, body: { action: "link" } }))).code).toBe("resolve_target_required");
     // A party that already has a Tally ledger link (the resolved fixture's) can't take a second one.
     expect((await fails(callOp("resolve_tally_review", { path: { tally_review_id: id }, body: { action: "link", party_id: fixtureId(20, 2) } }))).code).toBe("party_already_linked");
     await callOp("resolve_tally_review", { path: { tally_review_id: id }, body: { action: "ignore" } });

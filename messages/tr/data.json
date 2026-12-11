@@ -225,6 +225,7 @@
         "noPermission": "Tally adlarını bağlama veya yok sayma yetkiniz yok.",
         "closed": "Bunu başka biri zaten çözdü",
         "alreadyLinked": "Bu kayıt zaten başka bir Tally adına bağlı",
+        "nameTaken": "Bu Tally adı zaten başka bir kayda bağlı",
         "nameUnknown": "Bu ad Tally'den gelen son adlar arasında yok: önce adları yenileyin"
       }
     }

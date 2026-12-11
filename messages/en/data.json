@@ -225,6 +225,7 @@
         "noPermission": "You don't have permission to link or ignore Tally names.",
         "closed": "Someone already resolved this",
         "alreadyLinked": "That record is already linked to another Tally name",
+        "nameTaken": "That Tally name is already linked to another record",
         "nameUnknown": "That name isn't in the latest names from Tally: refresh names first"
       }
     }

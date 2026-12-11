@@ -52,7 +52,7 @@ export function useTallyReviews(showResolved: boolean, { enabled = true }: { ena
 export function useResolveTallyReview() {
   return useSetupMutation({
     mutationFn: ({ id, body }: { id: string; body: TallyReviewResolve }) => tallyApi().resolveReview(id, body),
-    invalidate: () => [tallyKeys.reviewsAll(), tallyKeys.status()],
+    invalidate: () => [tallyKeys.reviewsAll(), tallyKeys.status(), tallyKeys.mappings()],
   });
 }
 

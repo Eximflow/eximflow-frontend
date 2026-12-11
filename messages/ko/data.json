@@ -225,6 +225,7 @@
         "noPermission": "Tally 이름을 연결하거나 무시할 권한이 없습니다.",
         "closed": "다른 사람이 이미 처리했습니다",
         "alreadyLinked": "해당 기록은 이미 다른 Tally 이름에 연결되어 있습니다",
+        "nameTaken": "해당 Tally 이름은 이미 다른 기록에 연결되어 있습니다",
         "nameUnknown": "해당 이름은 Tally의 최신 이름에 없습니다. 먼저 이름을 새로고침하세요"
       }
     }

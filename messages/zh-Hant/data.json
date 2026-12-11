@@ -225,6 +225,7 @@
         "noPermission": "您沒有連結或忽略 Tally 名稱的權限。",
         "closed": "已有人處理過此項",
         "alreadyLinked": "該紀錄已連結至另一個 Tally 名稱",
+        "nameTaken": "該 Tally 名稱已連結至另一筆紀錄",
         "nameUnknown": "該名稱不在最新從 Tally 讀取的名稱中：請先重新讀取名稱"
       }
     }

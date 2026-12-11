@@ -225,6 +225,7 @@
         "noPermission": "Você não tem permissão para vincular ou ignorar nomes do Tally.",
         "closed": "Alguém já resolveu isto",
         "alreadyLinked": "Esse registro já está vinculado a outro nome do Tally",
+        "nameTaken": "Esse nome do Tally já está vinculado a outro registro",
         "nameUnknown": "Esse nome não está nos nomes mais recentes do Tally: atualize os nomes primeiro"
       }
     }

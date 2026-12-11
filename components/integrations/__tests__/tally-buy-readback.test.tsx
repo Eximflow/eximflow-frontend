@@ -18,14 +18,14 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-type Req = { method: string; path: string; query: URLSearchParams; body: unknown };
+type Req = { method: string; path: string; query: URLSearchParams; body: unknown; ifMatch: string | null };
 type Route = (r: Req) => Response | undefined;
 let requests: Req[] = [];
 let reviews: TallyReview[] = [];
 
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": status >= 400 ? "application/problem+json" : "application/json", ...headers } });
-const problem = (status: number, code: string, detail: string) => json({ title: detail, status, detail, code }, status);
+const problem = (status: number, code: string, detail: string) => json({ title: detail, status, detail, details: { code } }, status);
 
 const PARTY = { id: fixtureId(20, 7), legal_name: "Hanse Foods GmbH", display_name: null, country: "DE", roles: ["customer"], tax_ids: [], default_currency: null, language: null };
 const PRODUCT = { id: fixtureId(21, 7), name: "Black Pepper 500g", sku: "BP-500", hs_code: null, unit: "kg", is_dg: false };
@@ -47,7 +47,7 @@ async function serve(persona: DemoSubject, opts: { log?: SyncItem[]; country?: s
     vi.fn(async (u: string, init: RequestInit = {}) => {
       const url = new URL(String(u), "http://localhost");
       const path = url.pathname.replace(/^.*\/api\/v1/, "");
-      const r: Req = { method: init.method ?? "GET", path, query: url.searchParams, body: init.body === undefined ? undefined : JSON.parse(String(init.body)) };
+      const r: Req = { method: init.method ?? "GET", path, query: url.searchParams, body: init.body === undefined ? undefined : JSON.parse(String(init.body)), ifMatch: new Headers(init.headers).get("If-Match") };
       requests.push(r);
       const custom = opts.route?.(r);
       if (custom) return custom;
@@ -116,6 +116,7 @@ describe("TLY-01 buy side (AC1, AC2)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save mapping" }));
     await waitFor(() => expect(requests.some((r) => r.method === "PUT")).toBe(true));
     const put = requests.find((r) => r.method === "PUT")!;
+    expect(put.ifMatch).toBe('W/"4"');
     expect(put.body).toMatchObject({ supplier_group: "Sundry Debtors", purchase_ledger: "Purchases", expense_ledger: "Freight & Services", input_igst_ledger: "Input IGST", input_cgst_ledger: "Input CGST", input_sgst_ledger: "Input SGST", purchase_voucher_type: "Purchase", payment_voucher_type: "Payment", sales_ledger: "Export Sales (LUT)", sales_voucher_type: "Sales" });
     await screen.findByText("Mapping saved");
   });
@@ -159,10 +160,10 @@ describe("TLY-01 buy side (AC1, AC2)", () => {
     await within(log).findByText("OPAY-0017");
   });
 
-  it("ac2 a member without finance:write sees the problem but no Retry", async () => {
+  it("ac2 a member without finance:read gets the no-access screen, not the sync log", async () => {
     await serve("demo_viewer", { log: [supplierGstinMissingFixture()] });
     renderTally();
-    // finance:read is required for the screen itself; the viewer has none, so the screen says so.
+    // The viewer has no finance:read, so no Tally request runs and the problem text never shows.
     await screen.findByText(/permission/i);
     expect(screen.queryByText(/has no GSTIN/)).toBeNull();
   });
@@ -341,9 +342,15 @@ describe("TLY-01 matches to review (AC3, AC4, AC5)", () => {
     await attempt(problem(409, "product_already_linked", "Already linked."), "That record is already linked to another Tally name");
     await attempt(problem(422, "tally_name_unknown", "Unknown name."), "That name isn't in the latest names from Tally: refresh names first");
     await attempt(problem(403, "permission_denied", "No."), "You don't have permission to link or ignore Tally names.");
-    // 409 review_closed: the text, and the list is fetched again.
+    await attempt(problem(409, "ledger_already_linked", "Taken."), "That Tally name is already linked to another record");
+    await attempt(problem(409, "stock_item_already_linked", "Taken."), "That Tally name is already linked to another record");
+    // 409 review_closed: the dialog closes with a toast, and the list is fetched again.
     const before = requests.filter((r) => r.method === "GET" && r.path.endsWith("/reviews")).length;
-    await attempt(problem(409, "review_closed", "Closed."), "Someone already resolved this");
+    failure = problem(409, "review_closed", "Someone already resolved this.");
+    const dialog = await open();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Link" }));
+    await screen.findByText("Someone already resolved this");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(requests.filter((r) => r.method === "GET" && r.path.endsWith("/reviews")).length).toBeGreaterThan(before));
     // Nothing was reported as done.
     expect(screen.queryByText(/^Linked to/)).toBeNull();

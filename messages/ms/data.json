@@ -225,6 +225,7 @@
         "noPermission": "Anda tidak mempunyai kebenaran untuk memautkan atau mengabaikan nama Tally.",
         "closed": "Seseorang sudah menyelesaikannya",
         "alreadyLinked": "Rekod itu sudah dipautkan kepada nama Tally lain",
+        "nameTaken": "Nama Tally itu sudah dipautkan kepada rekod lain",
         "nameUnknown": "Nama itu tiada dalam nama terkini daripada Tally: muat semula nama dahulu"
       }
     }

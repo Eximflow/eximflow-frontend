@@ -23,6 +23,7 @@ export function useReviewErrorText(): (err: unknown) => string {
       if (err.status === 403) return tx("tally.reviews.errors.noPermission");
       if (err.code === "review_closed") return tx("tally.reviews.errors.closed");
       if (err.code === "party_already_linked" || err.code === "product_already_linked") return tx("tally.reviews.errors.alreadyLinked");
+      if (err.code === "ledger_already_linked" || err.code === "stock_item_already_linked") return tx("tally.reviews.errors.nameTaken");
       if (err.code === "tally_name_unknown") return tx("tally.reviews.errors.nameUnknown");
     }
     return errorText(err);
@@ -61,6 +62,12 @@ export function ResolveDialog({ review, ledgerNames, onClose, onDone }: { review
       }
       close();
     } catch (err) {
+      if (isApiError(err) && err.code === "review_closed") {
+        // Someone else got there first: the list refreshes, so say so and let the dialog go.
+        onDone(errorText(err));
+        close();
+        return;
+      }
       setError(errorText(err));
     }
   }

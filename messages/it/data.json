@@ -225,6 +225,7 @@
         "noPermission": "Non hai il permesso di collegare o ignorare i nomi Tally.",
         "closed": "Qualcuno l'ha già risolta",
         "alreadyLinked": "Quel record è già collegato a un altro nome Tally",
+        "nameTaken": "Quel nome Tally è già collegato a un altro record",
         "nameUnknown": "Quel nome non è tra gli ultimi nomi di Tally: aggiorna prima i nomi"
       }
     }

@@ -163,12 +163,13 @@ export const tallyMock: TallyApi = {
       if (row.reason === "missing") {
         const name = body.tally_name?.trim();
         if (!name) throw invalidField("tally_name", "Choose the name it has in Tally now.", "resolve_target_required");
-        if (!mappings.tally.ledgers.some((l) => l.name === name)) throw invalidField("tally_name", "That name isn't in the latest names from Tally: refresh names first.", "tally_name_unknown");
-        return reviewsTable.put({ ...closed, status: "linked", tally_name: name });
+        // Only ledger names are exposed to the web app; a stock item's name can't be checked here.
+        if (row.kind === "ledger" && !mappings.tally.ledgers.some((l) => l.name === name)) throw invalidField("tally_name", "That name isn't in the latest names from Tally: refresh names first.", "tally_name_unknown");
+        return reviewsTable.put({ ...closed, status: "linked" });
       }
       const target = row.kind === "ledger" ? body.party_id : body.product_id;
       if (!target) throw invalidField(row.kind === "ledger" ? "party_id" : "product_id", "Choose what to link it to.", "resolve_target_required");
-      const taken = reviewsTable.all().some((r) => r.id !== row.id && r.status === "linked" && r.kind === row.kind && (row.kind === "ledger" ? r.party_id : r.product_id) === target);
+      const taken = (row.kind === "ledger" && Object.keys(mappings.party_ledgers ?? {}).includes(target)) || reviewsTable.all().some((r) => r.id !== row.id && r.status === "linked" && r.kind === row.kind && (row.kind === "ledger" ? r.party_id : r.product_id) === target);
       if (taken) throw problem(409, "That record is already linked to another Tally name.", { code: row.kind === "ledger" ? "party_already_linked" : "product_already_linked" });
       return reviewsTable.put({ ...closed, status: "linked", ...(row.kind === "ledger" ? { party_id: target } : { product_id: target }) });
     }),

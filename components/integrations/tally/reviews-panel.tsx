@@ -36,7 +36,7 @@ export function TallyReviewsPanel({ canWrite }: { canWrite: boolean }) {
   return (
     <Panel as="section" aria-labelledby="tally-reviews-h" className="min-w-0 overflow-hidden">
       <PanelHead
-        title={<span id="tally-reviews-h">{open.query.isSuccess ? t("tally.reviews.title", { count: open.items.length }) : t("tally.reviews.heading")}</span>}
+        title={<span id="tally-reviews-h">{open.query.isSuccess ? t("tally.reviews.title", { count: `${open.items.length}${open.hasMore ? "+" : ""}` }) : t("tally.reviews.heading")}</span>}
         meta={t("tally.reviews.meta")}
         actions={<Switch size="sm" checked={showResolved} onChange={setShowResolved} label={t("tally.reviews.showResolved")} />}
       />

@@ -225,6 +225,7 @@
         "noPermission": "Bạn không có quyền liên kết hoặc bỏ qua tên Tally.",
         "closed": "Người khác đã xử lý mục này",
         "alreadyLinked": "Bản ghi đó đã liên kết với một tên Tally khác",
+        "nameTaken": "Tên Tally đó đã liên kết với một bản ghi khác",
         "nameUnknown": "Tên đó không có trong các tên mới nhất từ Tally: hãy làm mới tên trước"
       }
     }

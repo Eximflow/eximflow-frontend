@@ -225,6 +225,7 @@
         "noPermission": "Sie haben keine Berechtigung, Tally-Namen zu verknüpfen oder zu ignorieren.",
         "closed": "Das hat bereits jemand anderes erledigt",
         "alreadyLinked": "Dieser Datensatz ist bereits mit einem anderen Tally-Namen verknüpft",
+        "nameTaken": "Dieser Tally-Name ist bereits mit einem anderen Datensatz verknüpft",
         "nameUnknown": "Dieser Name steht nicht in den neuesten Namen aus Tally: Namen zuerst aktualisieren"
       }
     }

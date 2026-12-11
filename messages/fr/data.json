@@ -225,6 +225,7 @@
         "noPermission": "Vous n'avez pas l'autorisation de lier ou d'ignorer des noms Tally.",
         "closed": "Quelqu'un l'a déjà traité",
         "alreadyLinked": "Cette fiche est déjà liée à un autre nom Tally",
+        "nameTaken": "Ce nom Tally est déjà lié à une autre fiche",
         "nameUnknown": "Ce nom n'est pas dans les derniers noms de Tally : actualisez d'abord les noms"
       }
     }
