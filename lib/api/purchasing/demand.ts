@@ -239,6 +239,9 @@ function fixtures(): { components: StoredComponent[]; rows: StoredRow[] } {
   const row = (n: number, so: number, line: number, component: number, required: string, covered: string, needBy: number | null, extra: Partial<StoredRow> = {}): StoredRow => ({
     id: `${K.toString(16).padStart(8, "0")}-0000-7000-8000-${n.toString(16).padStart(12, "0")}`,
     component_id: pid(component),
+    component_product_id: pid(component),
+    component_sku: mockProduct(pid(component))?.sku ?? "",
+    component_name: mockProduct(pid(component))?.name ?? "",
     sales_order_id: SO(so),
     sales_order_ref: ORDERS[SO(so)].ref,
     sales_order_line_id: `${(K + 1).toString(16).padStart(8, "0")}-0000-7000-8000-${(so * 10 + line).toString(16).padStart(12, "0")}`,
