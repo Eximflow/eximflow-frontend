@@ -5,7 +5,7 @@ import { scriptFontClass } from "@/lib/i18n/fonts";
 import { getLocale, loadMessages } from "@/lib/i18n/server";
 import { CORE_NAMESPACES } from "@/lib/i18n/catalogue";
 import { cookies } from "next/headers";
-import { DEMO_ORG_COOKIE, DEMO_SUBJECT_COOKIE, isDemoSubject } from "@/lib/auth/demo-subjects";
+import { DEMO_ORG_COOKIE, DEMO_SUBJECT_COOKIE, isDemoSubject, resolveDemoSubject } from "@/lib/auth/demo-subjects";
 import { DENSITY_COOKIE, THEME_COOKIE, THEME_COLOR, isDensity, isThemePreference } from "@/lib/theme/config";
 import { ThemeScript } from "@/lib/theme/theme-script";
 import { Providers } from "./providers";
@@ -43,7 +43,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const densityPref = jar.get(DENSITY_COOKIE)?.value;
   const density = isDensity(densityPref) ? densityPref : "comfortable";
   const subject = jar.get(DEMO_SUBJECT_COOKIE)?.value;
-  const demo = { subject: isDemoSubject(subject) ? subject : null, org: jar.get(DEMO_ORG_COOKIE)?.value ?? null };
+  const demoOrg = jar.get(DEMO_ORG_COOKIE)?.value ?? null;
+  const demo = { subject: isDemoSubject(subject) ? (demoOrg ? resolveDemoSubject(subject, demoOrg).subject : subject) : null, org: demoOrg };
   const fonts = [geist.variable, geistMono.variable, poppins.variable, scriptFontClass(scriptFont(locale))].filter(Boolean).join(" ");
   return (
     <html

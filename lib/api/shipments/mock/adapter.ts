@@ -578,6 +578,7 @@ export interface AdoptedLine {
   product_id?: string | null;
   value_amount?: string | null;
   value_currency?: string | null;
+  tax_rate_pct?: string | null;
 }
 
 /** The next shipment number (EXP-/IMP-), shared with the sales module's mock so numbers never collide. */
@@ -599,7 +600,7 @@ export function adoptShipmentFromOrder(shipment: Partial<Shipment> & Pick<Shipme
   const { id, ref, ...body } = shipment;
   const r = newRecord({ ...body, destination_country: body.destination_country ?? "ZZ" }, { id, ref });
   r.lines = lines.map((l, i) =>
-    normalizeLine({ id: newId("line"), shipment_id: id, line_no: i + 1, description: l.description, quantity: l.quantity, quantity_unit: l.unit, product_id: l.product_id ?? null, sales_order_line_id: l.sales_order_line_id, value_amount: l.value_amount ?? null, value_currency: l.value_currency ?? null }),
+    normalizeLine({ id: newId("line"), shipment_id: id, line_no: i + 1, description: l.description, quantity: l.quantity, quantity_unit: l.unit, product_id: l.product_id ?? null, sales_order_line_id: l.sales_order_line_id, value_amount: l.value_amount ?? null, value_currency: l.value_currency ?? null, tax_rate_pct: l.tax_rate_pct ?? null }),
   );
   recompute(r);
 }
@@ -1481,7 +1482,8 @@ function makeTask(shipmentId: string, body: { title: string; detail?: string | n
 function normalizeLine(l: Record<string, unknown>): ShipmentLine {
   const out = { ...l } as Record<string, unknown>;
   for (const k of ["quantity", "net_weight", "gross_weight", "volume", "value_amount"]) if (typeof out[k] === "number") out[k] = String(out[k]);
-  for (const k of ["hs_code", "marks_and_numbers", "origin_country", "package_type", "packages_count", "product_id", "sales_order_line_id", "value_amount", "value_currency", "volume", "volume_unit", "weight_unit", "net_weight", "gross_weight"]) if (out[k] === undefined) out[k] = null;
+  if (out.tax_rate_pct !== undefined && out.tax_rate_pct !== null) out.tax_rate_pct = dec.round(out.tax_rate_pct as string | number, 4);
+  for (const k of ["tax_rate_pct", "hs_code", "marks_and_numbers", "origin_country", "package_type", "packages_count", "product_id", "sales_order_line_id", "value_amount", "value_currency", "volume", "volume_unit", "weight_unit", "net_weight", "gross_weight"]) if (out[k] === undefined) out[k] = null;
   return out as unknown as ShipmentLine;
 }
 

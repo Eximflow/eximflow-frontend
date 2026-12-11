@@ -312,6 +312,11 @@
       "invoice_value": "Invoice value declared",
       "invoice_currency": "Invoice currency declared",
       "drawback_sr_no": "Drawback serial number"
+    },
+    "source": {
+      "declaration": "From shipping bill {ref}",
+      "person": "Typed",
+      "replaceHint": "Typing an amount replaces the shipping bill's {amount}; later shipping bill changes won't update it."
     }
   },
   "scrip": {

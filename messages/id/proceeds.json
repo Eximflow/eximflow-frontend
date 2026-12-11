@@ -312,6 +312,11 @@
       "invoice_value": "Nilai faktur dideklarasikan",
       "invoice_currency": "Mata uang faktur dideklarasikan",
       "drawback_sr_no": "Nomor seri drawback"
+    },
+    "source": {
+      "declaration": "Dari shipping bill {ref}",
+      "person": "Diketik",
+      "replaceHint": "Mengetik jumlah akan menggantikan jumlah dari shipping bill ({amount}); perubahan shipping bill berikutnya tidak akan memperbaruinya."
     }
   },
   "scrip": {

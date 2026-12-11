@@ -159,7 +159,11 @@
     "destinationCountry": "Destination country",
     "destinationPort": "Port of discharge",
     "notes": "Notes",
-    "source": "Source"
+    "source": "Source",
+    "taxRate": "Tax rate",
+    "taxRatePct": "Tax rate %",
+    "taxRateNotStated": "Not stated",
+    "taxRateRange": "Enter a rate from 0 to 100 with up to 4 decimals"
   },
   "tabs": {
     "overview": "Overview",
@@ -627,6 +631,9 @@
     "toConfirm": "To confirm"
   },
   "quotation": {
+    "fromApproval": "Drafted with Purser and approved in Approvals",
+    "fromPurserMark": "Drafted with Purser",
+    "openApproval": "Open approval",
     "revision": "Revision {n}",
     "addLines": "Add lines to price the quotation.",
     "byAmount": "Amount",

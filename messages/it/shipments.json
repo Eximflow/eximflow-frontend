@@ -412,7 +412,8 @@
       "gross": "Peso lordo",
       "volume": "Volume",
       "value": "Valore",
-      "marks": "Marche e numeri"
+      "marks": "Marche e numeri",
+      "taxRate": "Aliquota"
     },
     "totals": {
       "title": "Totali",
@@ -440,8 +441,12 @@
       "net_over_gross": "Il peso netto è maggiore del peso lordo.",
       "negative": "Non può essere negativo.",
       "not_a_number": "Inserisca un numero.",
-      "hs_code_format": "Un codice HS ha da 6 a 10 cifre, per esempio 3204.17 o 32041700."
-    }
+      "hs_code_format": "Un codice HS ha da 6 a 10 cifre, per esempio 3204.17 o 32041700.",
+      "tax_rate_range": "Inserisca un'aliquota da 0 a 100 con al massimo 4 decimali"
+    },
+    "taxRateLabel": "Aliquota %",
+    "taxRateHint": "Aliquota GST, IVA o imposta sulle vendite applicabile a queste merci nel Suo paese",
+    "taxRateNotStated": "Non indicato"
   },
   "milestones": {
     "addTitle": "Aggiungi tappa",
@@ -990,7 +995,6 @@
     },
     "marginCosted": "Margine preventivato",
     "marginActual": "Margine finora",
-    "needsRate": "Serve un tasso di cambio",
     "importNote": "Le partite passive sulle importazioni vengono registrate a mano finché non arrivano quelle degli acquisti. Il denaro è in stato {state}; lo sposti da Cambiare stato.",
     "scroll": "Tabella, scorre in orizzontale"
   },

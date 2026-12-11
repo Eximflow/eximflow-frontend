@@ -312,6 +312,11 @@
       "invoice_value": "Nilai invois diisytiharkan",
       "invoice_currency": "Mata wang invois diisytiharkan",
       "drawback_sr_no": "Nombor siri bayaran balik duti"
+    },
+    "source": {
+      "declaration": "Daripada bil pengapalan {ref}",
+      "person": "Ditaip",
+      "replaceHint": "Menaip jumlah akan menggantikan jumlah bil pengapalan ({amount}); perubahan bil pengapalan kemudian tidak akan mengemas kininya."
     }
   },
   "scrip": {

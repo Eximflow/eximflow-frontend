@@ -159,7 +159,11 @@
     "destinationCountry": "目的地國家",
     "destinationPort": "卸貨港",
     "notes": "備註",
-    "source": "來源"
+    "source": "來源",
+    "taxRate": "稅率",
+    "taxRatePct": "稅率 %",
+    "taxRateNotStated": "未有註明",
+    "taxRateRange": "請輸入 0 到 100 之間的稅率，最多 4 位小數"
   },
   "tabs": {
     "overview": "概覽",
@@ -627,6 +631,9 @@
     "toConfirm": "待確認"
   },
   "quotation": {
+    "fromApproval": "由 Purser 起草，並已在審批中核准",
+    "fromPurserMark": "由 Purser 起草",
+    "openApproval": "開啟審批",
     "revision": "第 {n} 版",
     "addLines": "請加入項目，以為報價單定價。",
     "byAmount": "金額",
