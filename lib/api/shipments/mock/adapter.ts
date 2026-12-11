@@ -1199,7 +1199,14 @@ export const mockShipmentsApi: ShipmentsApi = {
     const src = recordOf(id);
     const packed = new Set(src.containers.flatMap((c) => (c.contents ?? []).map((x) => x.shipment_line_id)));
     const issues = validateSplit(src.row, src.lines, body, packed);
-    if (issues.some((i) => i.code === "closed" || i.code === "too_late" || i.code === "line_has_contents")) conflict(issues[0].message, { code: issues[0].code });
+    if (issues.some((i) => i.code === "closed" || i.code === "too_late")) conflict(issues[0].message, { code: issues[0].code });
+    const packedIssue = issues.find((i) => i.code === "line_has_contents");
+    if (packedIssue) {
+      const lineId = body.lines[Number(packedIssue.field.split(".")[1])]?.line_id;
+      const line = src.lines.find((l) => l.id === lineId);
+      throw mockError(409, packedIssue.message, { code: "line_packed", line_id: lineId, line_no: line?.line_no, container_ids: src.containers.filter((c) => (c.contents ?? []).some((x) => x.shipment_line_id === lineId)).map((c) => c.id) }, "Conflict");
+    }
+    if (issues.some((i) => i.code === "everything")) throw mockError(422, issues.find((i) => i.code === "everything")!.message, { code: "split_takes_everything" }, "Unprocessable");
     if (issues.length) invalid(issues);
     const created = newRecord({ ...duplicateBody(src.row), etd: src.row.etd, eta: src.row.eta, sales_order_id: src.row.sales_order_id, lc_id: src.row.lc_id, notes: `Split from ${src.row.ref}${body.reason ? `: ${body.reason}` : ""}` } as Parameters<typeof newRecord>[0]);
     mutateShipment(id, { ifMatch: opts.ifMatch, event: "shipment.split", label: `Split into ${created.row.ref}`, payload: { into: created.row.id } }, (rec) => {
@@ -1214,10 +1221,11 @@ export const mockShipmentsApi: ShipmentsApi = {
     created.flags.cargo_category = src.flags.cargo_category;
     created.requirements = requirementsForRecord(created);
     recompute(created);
-    return ok({ source: structuredClone(recordOf(id).row), created: structuredClone(created.row) });
+    return ok({ source: { ...structuredClone(recordOf(id).row), lines: structuredClone(recordOf(id).lines) }, created: { ...structuredClone(created.row), lines: structuredClone(created.lines) } });
   },
   merge: (body) => {
     const into = recordOf(body.into_shipment_id);
+    checkVersion(into, body.into_version);
     const from = body.from_shipment_ids.map(recordOf);
     const issues = validateMerge(into.row, from.map((f) => f.row), body);
     const hard = issues.find((i) => ["closed", "too_late", "different", "same"].includes(i.code));
@@ -1232,7 +1240,7 @@ export const mockShipmentsApi: ShipmentsApi = {
         applyTrackMoves(rec, [{ track: "shipment", from_state: rec.row.status, to_state: "cancelled", source: "manual", reason: `Merged into ${into.row.ref}: ${body.reason.trim()}`, evidence: [] }]);
       });
     }
-    return ok({ shipment: structuredClone(recordOf(into.row.id).row), merged: from.map((f) => ({ id: f.row.id, ref: f.row.ref })) });
+    return ok({ shipment: { ...structuredClone(recordOf(into.row.id).row), lines: structuredClone(recordOf(into.row.id).lines) }, merged: from.map((f) => ({ id: f.row.id, ref: f.row.ref })) });
   },
   duplicate: (id, body) => {
     requirePermission("trade:write");
@@ -1245,7 +1253,7 @@ export const mockShipmentsApi: ShipmentsApi = {
       recompute(created);
     }
     created.activity.unshift({ at: nowIso(), kind: "event", type: "shipment.duplicated", label: `Copied from ${src.row.ref}`, actor_type: "human", payload: { from: id } });
-    return ok(structuredClone(created.row));
+    return ok({ shipment: structuredClone(created.row), skipped: [] });
   },
   listTrips: (id) => ok(recordOf(id).trips),
   createTrip: (id, body) => {

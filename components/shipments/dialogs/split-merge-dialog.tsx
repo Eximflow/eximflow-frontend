@@ -2,15 +2,18 @@
 
 // SHP-17 Split or merge (P1). Split: choose lines (all or part of a quantity) to move to a new shipment; weights,
 // volume and value move pro rata. Merge: fold other shipments of the same buyer, route, Incoterm, direction and
-// currency into this one; they are cancelled with "Merged into …". Both stop once cargo has gated in.
-// MOCK: POST /shipments/{id}/split and POST /shipments/merge are not in openapi.json yet.
+// currency into this one; they are cancelled with "Merged into …". Both stop once cargo has gated in. The backend's
+// guard errors (split_shipment, merge_shipments) are shown in plain words by `guardText`.
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { Callout, Checkbox, Dialog, NumberInput, QuantityText, Segmented, Textarea, useToast } from "@/components/ui";
-import { useMergeShipments, useShipmentList, useSplitShipment, type ShipmentRow } from "@/lib/api/shipments";
+import { isApiError } from "@/lib/api/core/errors";
+import { shipmentsKeys, useMergeShipments, useShipmentList, useSplitShipment, type ShipmentRow } from "@/lib/api/shipments";
 import { cargoTotals, splitLine, validateMerge, validateSplit, type Issue } from "@/lib/api/shipments/logic";
-import { looseT, useShipT } from "../i18n";
+import { useLocale } from "@/lib/i18n";
+import { looseT, useShipT, type ShipT } from "../i18n";
 import { PhasePill } from "../parts/track-lanes";
 import type { ShipmentRecordCtx } from "../record/context";
 import { DialogActions, DialogError, useResetOnOpen } from "./common";
@@ -30,10 +33,61 @@ function Issues({ issues }: { issues: Issue[] }) {
   );
 }
 
+const str = (v: unknown): string | undefined => (typeof v === "string" && v ? v : undefined);
+const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+const spaced = (code: string) => code.replace(/_/g, " ");
+
+/**
+ * The backend's split/merge guard errors (`code` plus extras in `details`) as one sentence for people, or null
+ * when the error isn't one of them (the caller shows the generic error). Unknown codes and unknown `reason`s fall
+ * back to the server's own `detail`.
+ * @param names container and shipment names by id, so the sentence says "SYNU1234567", not a UUID.
+ */
+export function guardText(t: ShipT, locale: string, error: unknown, names: Record<string, string> = {}): string | null {
+  if (!isApiError(error) || error.status === 412) return null;
+  const l = looseT(t);
+  const d = error.problem.details ?? {};
+  const list = (items: string[]) => (items.length ? new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(items) : "");
+  const line = typeof d.line_no === "number" || typeof d.line_no === "string" ? String(d.line_no) : "";
+  const ref = names[str(d.shipment_id) ?? ""] ?? "";
+  switch (error.code) {
+    case "shipment_not_splittable": {
+      const reason = str(d.reason);
+      return (reason && l(`splitMerge.error.not_splittable_${reason}`, "")) || error.problem.detail || t("splitMerge.error.shipment_not_splittable");
+    }
+    case "line_packed": {
+      const containers = strs(d.container_ids).map((id) => names[id] ?? id);
+      return t("splitMerge.error.line_packed", { line, containers: list(containers), count: containers.length });
+    }
+    case "line_reserved": {
+      const kinds = strs(d.kinds).map((k) => l(`splitMerge.kind.${k}`, spaced(k)));
+      return t("splitMerge.error.line_reserved", { line, kinds: list(kinds), count: kinds.length });
+    }
+    case "split_quantity_invalid":
+      return line ? t("splitMerge.error.split_quantity_invalid_line", { line }) : t("splitMerge.error.split_quantity_invalid");
+    case "split_takes_everything":
+      return t("splitMerge.error.split_takes_everything");
+    case "merge_source_not_planning":
+      return t("splitMerge.error.merge_source_not_planning", { ref: ref || "—", status: spaced(str(d.status) ?? "") });
+    case "merge_incompatible": {
+      const fields = strs(d.fields).map((f) => l(`splitMerge.field.${f}`, spaced(f)));
+      return t("splitMerge.error.merge_incompatible", { fields: list(fields), count: fields.length });
+    }
+    case "merge_has_children": {
+      const kinds = strs(d.kinds).map((k) => l(`splitMerge.child.${k}`, spaced(k)));
+      return t("splitMerge.error.merge_has_children", { ref: ref || "—", kinds: list(kinds), count: kinds.length });
+    }
+    default:
+      return null;
+  }
+}
+
 export function SplitMergeDialog({ ctx, open, onClose, mode: initialMode }: { ctx: ShipmentRecordCtx; open: boolean; onClose: () => void; mode: "split" | "merge" }) {
   const t = useShipT();
   const toast = useToast();
   const router = useRouter();
+  const qc = useQueryClient();
+  const locale = useLocale();
   const formId = useId();
   const d = ctx.detail;
   const [mode, setMode] = useState(initialMode);
@@ -75,6 +129,14 @@ export function SplitMergeDialog({ ctx, open, onClose, mode: initialMode }: { ct
   const mergeIssues = validateMerge(asMergeable(d), chosen.map(asMergeable), { reason });
   const mismatch = (s: ShipmentRow) => validateMerge(asMergeable(d), [asMergeable(s)], { reason: "x" }).filter((i) => i.code === "different" || i.code === "too_late" || i.code === "closed");
 
+  const names = useMemo(() => ({ ...Object.fromEntries(d.containers.map((c) => [c.id, c.container_number ?? c.id])), ...Object.fromEntries(others.map((s) => [s.id, s.ref])), [d.id]: d.ref }), [d.containers, d.id, d.ref, others]);
+  const error = split.error ?? merge.error;
+  const guard = guardText(t, locale, error, names);
+  const reload = () => {
+    split.reset();
+    merge.reset();
+    void qc.invalidateQueries({ queryKey: shipmentsKeys.all });
+  };
   const issues = mode === "split" ? splitIssues : mergeIssues;
   const busy = split.isPending || merge.isPending;
 
@@ -94,11 +156,12 @@ export function SplitMergeDialog({ ctx, open, onClose, mode: initialMode }: { ct
       );
     else
       merge.mutate(
-        { into_shipment_id: d.id, from_shipment_ids: mergeIds, reason },
+        { into_shipment_id: d.id, from_shipment_ids: mergeIds, reason, into_version: d.version },
         {
           onSuccess: (r) => {
-            toast(t("planning.mergeDone", { count: r.merged.length, ref: d.ref }), { tone: "ok" });
+            toast(t("planning.mergeDone", { count: r.merged.length, ref: r.shipment.ref }), { tone: "ok" });
             onClose();
+            router.push(`/shipments/${r.shipment.ref}`);
           },
         },
       );
@@ -207,7 +270,13 @@ export function SplitMergeDialog({ ctx, open, onClose, mode: initialMode }: { ct
           </>
         )}
         {tried && <Issues issues={issues} />}
-        <DialogError error={split.error ?? merge.error} />
+        {guard ? (
+          <Callout tone="block">
+            {guard}
+          </Callout>
+        ) : (
+          <DialogError error={error} onReload={reload} />
+        )}
       </form>
     </Dialog>
   );

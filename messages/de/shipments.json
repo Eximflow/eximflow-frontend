@@ -610,7 +610,9 @@
     "lines": "Ladungspositionen",
     "linesHint": "{count, plural, =0 {Keine Positionen zum Kopieren.} one {# Position, mit Mengen und Werten.} other {# Positionen, mit Mengen und Werten.}}",
     "etd": "Neue ETD",
-    "never": "Termine, das Akkreditiv, der Verkaufsauftrag, Buchungen und Status werden nie kopiert."
+    "never": "Termine, das Akkreditiv, der Verkaufsauftrag, Buchungen und Status werden nie kopiert.",
+    "skipped": "Weggelassen, weil archiviert: {parties, plural, one {# Partner} other {# Partner}}, {products, plural, one {# Produkt} other {# Produkte}}.",
+    "skippedHint": "Fügen Sie sie in der neuen Sendung erneut hinzu, falls Sie sie noch brauchen."
   },
   "plan": {
     "edit": "Bearbeiten",
@@ -1246,5 +1248,37 @@
     "action": "Sendung erstellen",
     "created": "{ref} erstellt",
     "useOrder": "Stattdessen aus einem Verkaufsauftrag beginnen"
+  },
+  "splitMerge": {
+    "error": {
+      "shipment_not_splittable": "Diese Sendung ist bereits ausgelaufen oder hat endgültige Dokumente und kann nicht geteilt oder zusammengeführt werden.",
+      "line_packed": "Position {line} ist in {containers} gepackt. Packen Sie sie zuerst aus den Containern aus und teilen Sie dann.",
+      "line_reserved": "Position {line} ist reserviert für {kinds}. Geben Sie das zuerst frei und teilen Sie dann.",
+      "split_quantity_invalid": "Prüfen Sie die Mengen. Jede muss größer als null und kleiner als die Menge der Position sein.",
+      "split_quantity_invalid_line": "Prüfen Sie die Menge von Position {line}. Sie muss größer als null und kleiner als die Menge der Position sein.",
+      "split_takes_everything": "Lassen Sie etwas in dieser Sendung oder duplizieren Sie sie stattdessen.",
+      "merge_source_not_planning": "{ref} ist nicht mehr in der Planung (jetzt {status}) und kann nicht zusammengeführt werden.",
+      "merge_incompatible": "Diese Sendungen unterscheiden sich in {fields}.",
+      "merge_has_children": "{ref} kann nicht zusammengeführt werden, da sie noch {kinds} hat."
+    },
+    "field": {
+      "customer": "Kunde",
+      "consignee": "Empfänger",
+      "trade_direction": "Handelsrichtung",
+      "currency": "Währung",
+      "incoterm": "Incoterm",
+      "legal_entity": "juristische Person"
+    },
+    "child": {
+      "booking": "eine Buchung",
+      "container": "einen Container",
+      "document": "ein Dokument",
+      "task": "eine offene Aufgabe",
+      "licence_drawdown": "eine Ausfuhrlizenz-Abschreibung"
+    },
+    "kind": {
+      "lot_allocation": "eine Chargenzuteilung",
+      "licence_drawdown": "eine Ausfuhrlizenz-Abschreibung"
+    }
   }
 }

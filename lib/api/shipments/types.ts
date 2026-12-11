@@ -153,38 +153,22 @@ export type CheckRun = Schema<"CheckRunRead">;
 
 /* ---------------- P1 endpoints not in openapi.json (MOCK) ---------------- */
 
-/** MOCK: body of POST /shipments/{id}/split — the lines (or part quantities) that move to a new shipment. */
-export interface ShipmentSplitRequest {
-  lines: { line_id: string; quantity: string; packages_count?: number | null }[];
-  /** Copy the parties, route and terms (default) and start the new shipment in planning. */
-  reason?: string | null;
-}
-
-/** MOCK: response of POST /shipments/{id}/split. */
-export interface ShipmentSplitResult {
-  source: Shipment;
-  created: Shipment;
-}
-
-/** MOCK: body of POST /shipments/merge — `from` shipments are folded into `into` and cancelled. */
-export interface ShipmentMergeRequest {
-  into_shipment_id: string;
-  from_shipment_ids: string[];
-  reason: string;
-}
-
-export interface ShipmentMergeResult {
-  shipment: Shipment;
-  merged: { id: string; ref: string }[];
-}
-
-/** MOCK: body of POST /shipments/{id}/duplicate (SHP-22). */
-export interface ShipmentDuplicateRequest {
-  copy_parties?: boolean;
-  copy_route?: boolean;
-  copy_lines?: boolean;
-  etd?: string | null;
-}
+/** Body of POST /shipments/{id}/split: the lines (or part quantities, decimal strings) that move to a new shipment. */
+export type ShipmentSplitRequest = Omit<Schema<"ShipmentSplitRequest">, "lines"> & {
+  lines: (Omit<Schema<"ShipmentSplitLine">, "quantity"> & { quantity: string })[];
+};
+export type ShipmentSplitResult = Schema<"ShipmentSplitResult">;
+/** Body of POST /shipments/merge: `from` shipments are folded into `into` (at `into_version`) and cancelled. */
+export type ShipmentMergeRequest = Omit<Schema<"ShipmentMergeRequest">, "into_version"> & {
+  /** The target's version the person last saw; the server answers 412 when it moved. The dialog always sends it. */
+  into_version?: number;
+};
+export type ShipmentMergeResult = Schema<"ShipmentMergeResult">;
+/** Body of POST /shipments/{id}/duplicate (SHP-22). */
+export type ShipmentDuplicateRequest = Partial<Schema<"ShipmentDuplicateRequest">>;
+/** `{shipment, skipped}`: the archived parties and products that were left out of the copy. */
+export type ShipmentDuplicateResult = Schema<"ShipmentDuplicateResult">;
+export type SkippedReference = Schema<"SkippedReference">;
 
 export type InlandTripStatus = Schema<"TripStatus">;
 export type InlandTripLeg = Schema<"TripLeg">;

@@ -1,8 +1,8 @@
 "use client";
 
 // SHP-22 Duplicate shipment (P1): copy the parties, route and lines into a new shipment with a new ETD. Dates, the
-// letter of credit, the sales order, bookings and statuses are never copied. MOCK: POST /shipments/{id}/duplicate
-// is not in openapi.json yet.
+// letter of credit, the sales order, bookings and statuses are never copied. The backend answers the new shipment
+// and `skipped`: archived parties or products that were left out of the copy.
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { Checkbox, DateInput, Dialog, useToast } from "@/components/ui";
@@ -41,8 +41,13 @@ export function DuplicateDialog({ ctx, open, onClose }: { ctx: ShipmentRecordCtx
     dup.mutate(
       { copy_parties: parties, copy_route: route, copy_lines: lines, etd: etd ? `${etd}T00:00:00Z` : null },
       {
-        onSuccess: (s) => {
+        onSuccess: ({ shipment: s, skipped }) => {
           toast(t("duplicate.done", { ref: s.ref }), { tone: "ok" });
+          if (skipped.length) {
+            const parties = skipped.filter((x) => x.kind === "party").length;
+            const products = skipped.length - parties;
+            toast(t("duplicate.skipped", { parties, products }), { tone: "warn", description: t("duplicate.skippedHint"), duration: 15000 });
+          }
           onClose();
           router.push(`/shipments/${s.ref}`);
         },

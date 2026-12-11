@@ -610,7 +610,9 @@
     "lines": "Líneas de carga",
     "linesHint": "{count, plural, =0 {No hay líneas que copiar.} one {# línea, con cantidades y valores.} other {# líneas, con cantidades y valores.}}",
     "etd": "Nueva ETD",
-    "never": "Nunca se copian las fechas, la carta de crédito, el pedido de venta, las reservas ni los estados."
+    "never": "Nunca se copian las fechas, la carta de crédito, el pedido de venta, las reservas ni los estados.",
+    "skipped": "Omitidos por estar archivados: {parties, plural, one {# parte} other {# partes}}, {products, plural, one {# producto} other {# productos}}.",
+    "skippedHint": "Vuelva a añadirlos en el nuevo envío si aún los necesita."
   },
   "plan": {
     "edit": "Editar",
@@ -1246,5 +1248,37 @@
     "action": "Crear embarque",
     "created": "Se creó {ref}",
     "useOrder": "Partir de un pedido de venta en su lugar"
+  },
+  "splitMerge": {
+    "error": {
+      "shipment_not_splittable": "Este envío ya zarpó o tiene documentos finales, así que no se puede dividir ni fusionar.",
+      "line_packed": "La línea {line} está empacada en {containers}. Desempáquela de los contenedores primero y luego divida.",
+      "line_reserved": "La línea {line} está reservada para {kinds}. Libere eso primero y luego divida.",
+      "split_quantity_invalid": "Revise las cantidades. Cada una debe ser mayor que cero y menor que la cantidad de la línea.",
+      "split_quantity_invalid_line": "Revise la cantidad de la línea {line}. Debe ser mayor que cero y menor que la cantidad de la línea.",
+      "split_takes_everything": "Deje algo en este envío, o duplíquelo en su lugar.",
+      "merge_source_not_planning": "{ref} ya no está en planificación (ahora {status}), así que no se puede fusionar.",
+      "merge_incompatible": "Estos envíos difieren en {fields}.",
+      "merge_has_children": "{ref} no se puede fusionar porque aún tiene {kinds}."
+    },
+    "field": {
+      "customer": "cliente",
+      "consignee": "consignatario",
+      "trade_direction": "dirección comercial",
+      "currency": "moneda",
+      "incoterm": "Incoterm",
+      "legal_entity": "entidad legal"
+    },
+    "child": {
+      "booking": "una reserva",
+      "container": "un contenedor",
+      "document": "un documento",
+      "task": "una tarea abierta",
+      "licence_drawdown": "un descargo de licencia de exportación"
+    },
+    "kind": {
+      "lot_allocation": "una asignación de lote",
+      "licence_drawdown": "un descargo de licencia de exportación"
+    }
   }
 }

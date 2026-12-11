@@ -610,7 +610,9 @@
     "lines": "Cargo lines",
     "linesHint": "{count, plural, =0 {No lines to copy.} one {# line, with quantities and values.} other {# lines, with quantities and values.}}",
     "etd": "New ETD",
-    "never": "Dates, the letter of credit, the sales order, bookings and statuses are never copied."
+    "never": "Dates, the letter of credit, the sales order, bookings and statuses are never copied.",
+    "skipped": "Left out because they are archived: {parties, plural, one {# party} other {# parties}}, {products, plural, one {# product} other {# products}}.",
+    "skippedHint": "Add them again on the new shipment if you still need them."
   },
   "plan": {
     "edit": "Edit",
@@ -1246,5 +1248,37 @@
     "action": "Create shipment",
     "created": "Created {ref}",
     "useOrder": "Start from a sales order instead"
+  },
+  "splitMerge": {
+    "error": {
+      "shipment_not_splittable": "This shipment has sailed or has final documents, so it can't be split or merged.",
+      "line_packed": "Line {line} is packed in {containers}. Unpack it from the containers first, then split.",
+      "line_reserved": "Line {line} is reserved for {kinds}. Release that first, then split.",
+      "split_quantity_invalid": "Check the quantities. Each must be more than zero and less than the line's quantity.",
+      "split_quantity_invalid_line": "Check the quantity on line {line}. It must be more than zero and less than the line's quantity.",
+      "split_takes_everything": "Leave something on this shipment, or duplicate it instead.",
+      "merge_source_not_planning": "{ref} is no longer in planning (now {status}), so it can't be merged.",
+      "merge_incompatible": "These shipments differ in {fields}.",
+      "merge_has_children": "{ref} can't be merged because it still has {kinds}."
+    },
+    "field": {
+      "customer": "customer",
+      "consignee": "consignee",
+      "trade_direction": "trade direction",
+      "currency": "currency",
+      "incoterm": "Incoterm",
+      "legal_entity": "legal entity"
+    },
+    "child": {
+      "booking": "a booking",
+      "container": "a container",
+      "document": "a document",
+      "task": "an open task",
+      "licence_drawdown": "an export licence drawdown"
+    },
+    "kind": {
+      "lot_allocation": "a lot allocation",
+      "licence_drawdown": "an export licence drawdown"
+    }
   }
 }

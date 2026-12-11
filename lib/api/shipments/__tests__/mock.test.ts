@@ -441,7 +441,8 @@ describe("P1: split, merge, duplicate, trips, share links, costs (MOCK endpoints
   });
 
   it("duplicates parties, route and lines into a new planning shipment", async () => {
-    const copy = await api.duplicate(S1, { copy_lines: true });
+    const { shipment: copy, skipped } = await api.duplicate(S1, { copy_lines: true });
+    expect(skipped).toEqual([]);
     expect(copy).toMatchObject({ customer_id: partyId("rhein-chemie"), pol: "INNSA", pod: "DEHAM", phase: "planning", etd: null, lc_id: null });
     expect((await api.listLines(copy.id)).map((l) => l.description)).toEqual((await api.listLines(S1)).map((l) => l.description));
   });
