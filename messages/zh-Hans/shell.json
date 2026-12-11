@@ -45,6 +45,7 @@
     "returns": "退货",
     "purchaseOrders": "采购订单",
     "goodsReceipts": "收货单",
+    "jobWork": "委外加工",
     "rfqs": "供应商询价",
     "stock": "库存",
     "shipments": "货运",
@@ -677,6 +678,10 @@
     "pushOn": "此设备已开启推送通知",
     "pushOff": "此设备已关闭推送通知",
     "pushDenied": "此网站的通知已被阻止",
+    "pushUnavailable": "此工作区暂不支持推送通知。",
+    "pushColumn": "推送",
+    "pushFor": "推送：{what}",
+    "pushStateError": "您的浏览器保留了旧的推送订阅。请重试，或在网站设置中重置通知。",
     "kinds": {
       "task_assigned": "分配给我的任务",
       "task_reminder": "任务提醒",

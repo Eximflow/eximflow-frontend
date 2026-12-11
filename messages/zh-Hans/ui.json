@@ -344,7 +344,8 @@
       "notify_party": "通知方",
       "consignee": "收货人",
       "trucker": "陆运公司",
-      "other": "其他"
+      "other": "其他",
+      "agent": "销售代表"
     },
     "newParty": {
       "title": "新建往来单位",
