@@ -250,6 +250,17 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
   th: {
   },
   tr: {
+    auth: () => import("@/messages/tr/auth.json"),
+    common: () => import("@/messages/tr/common.json"),
+    data: () => import("@/messages/tr/data.json"),
+    home: () => import("@/messages/tr/home.json"),
+    inbox: () => import("@/messages/tr/inbox.json"),
+    onboarding: () => import("@/messages/tr/onboarding.json"),
+    patterns: () => import("@/messages/tr/patterns.json"),
+    settings: () => import("@/messages/tr/settings.json"),
+    shell: () => import("@/messages/tr/shell.json"),
+    tasks: () => import("@/messages/tr/tasks.json"),
+    ui: () => import("@/messages/tr/ui.json"),
   },
   vi: {
   },

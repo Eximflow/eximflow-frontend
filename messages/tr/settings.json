@@ -1,0 +1,2231 @@
+{
+  "common": {
+    "cancel": "İptal",
+    "save": "Değişiklikleri kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Kaydedildi",
+    "edit": "Düzenle",
+    "add": "Ekle",
+    "archive": "Arşivle",
+    "restore": "Geri yükle",
+    "remove": "Kaldır",
+    "close": "Kapat",
+    "back": "Geri",
+    "retry": "Yeniden dene",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "notStated": "Belirtilmemiş",
+    "comingSoon": "Yakında",
+    "showArchived": "Arşivlenenleri göster",
+    "default": "Varsayılan",
+    "makeDefault": "Varsayılan yap",
+    "readOnly": "Rolünüz bunu görebilir ama değiştiremez.",
+    "readOnlyNamed": "Bunu yalnızca {who} değiştirebilir.",
+    "archived": "Arşivlendi",
+    "active": "Etkin",
+    "you": "siz",
+    "open": "Aç",
+    "more": "Daha fazla",
+    "yes": "Evet",
+    "no": "Hayır",
+    "optional": "İsteğe bağlı",
+    "search": "Ara",
+    "discard": "Değişiklikleri at",
+    "done": "Tamam",
+    "archivedToast": "{name} arşivlendi",
+    "restoredToast": "{name} geri yüklendi",
+    "savedToast": "Kaydedildi",
+    "createdToast": "{name} eklendi"
+  },
+  "groups": {
+    "company": "Şirket",
+    "people": "Kişiler ve erişim",
+    "documents": "Belgeler ve yazışmalar",
+    "money": "Para",
+    "rules": "Kurallar ve ülkeler",
+    "data": "Veri ve bağlantılar",
+    "account": "Hesap"
+  },
+  "sections": {
+    "company": {
+      "label": "Şirket",
+      "description": "Resmî ünvan, adres, logo, imza yetkilileri, para birimi, mali yıl, saat dilimi"
+    },
+    "registrations": {
+      "label": "Kayıtlar",
+      "description": "Ülke paketinizden vergi ve ticaret numaraları, süre sonu hatırlatmalarıyla"
+    },
+    "bank-accounts": {
+      "label": "Banka hesapları",
+      "description": "Ödeme alan ve proforma ile faturalarda yazdırılan hesaplar"
+    },
+    "locations": {
+      "label": "Şubeler ve lokasyonlar",
+      "description": "Ofisler, fabrikalar ve depolar; her tesis için vergi numaraları"
+    },
+    "entities": {
+      "label": "Tüzel kişilikler",
+      "description": "Grubunuzun ticaret yaptığı şirketler: profil, numaralandırma, grup özeti"
+    },
+    "users": {
+      "label": "Kullanıcılar",
+      "description": "Kişi davet edin, rolleri ve onay limitlerini değiştirin, devre dışı bırakın"
+    },
+    "roles": {
+      "label": "Roller ve yetkiler",
+      "description": "Her rolün neleri görebildiği ve yapabildiği"
+    },
+    "approval-limits": {
+      "label": "Onay limitleri",
+      "description": "Role göre limitler, marj tabanı, sahibin onayladığı ödemeler"
+    },
+    "numbering": {
+      "label": "Numaralandırma",
+      "description": "Mali yıl sıfırlamalı, belgeye göre referans serileri"
+    },
+    "templates": {
+      "label": "Belge şablonları",
+      "description": "Belge türü ve dile göre antet, düzen ve metin"
+    },
+    "message-templates": {
+      "label": "Mesaj şablonları",
+      "description": "Birleştirme alanlarıyla e-posta ve WhatsApp metinleri"
+    },
+    "lists": {
+      "label": "Ödeme koşulları ve listeler",
+      "description": "Ödeme koşulları, birimler, ambalaj türleri, özel limanlar"
+    },
+    "fx-rates": {
+      "label": "Döviz kurları",
+      "description": "Tarihe ve kaynağa göre kurlar; ekleyin ya da içe aktarın"
+    },
+    "country-packs": {
+      "label": "Ülke paketleri",
+      "description": "Kullandığınız ülkeler ve tarihli parametreleri"
+    },
+    "rule-packs": {
+      "label": "Kural paketleri",
+      "description": "Her ticaret hattının ihtiyaç duyduğu belgeler; sürümler; yapay zekâ önerileri"
+    },
+    "integrations": {
+      "label": "Entegrasyonlar",
+      "description": "E-posta, WhatsApp, Tally ve daha fazlası"
+    },
+    "api-keys": {
+      "label": "API anahtarları",
+      "description": "Kendi sistemleriniz için anahtarlar: kapsamlar, döndürme ve istek günlüğü"
+    },
+    "webhooks": {
+      "label": "Webhook'lar",
+      "description": "Olayları kendi sistemlerinize gönderin: abonelikler, imzalama sırrı, teslimatlar"
+    },
+    "data": {
+      "label": "İçe ve dışa aktarma",
+      "description": "Excel'den veri getirin; önceki içe ve dışa aktarmalar"
+    },
+    "audit": {
+      "label": "Denetim günlüğü",
+      "description": "Her değişiklik: kim, ne zaman, ne"
+    },
+    "security": {
+      "label": "Güvenlik",
+      "description": "İki adımlı oturum açma, oturumlar, oturum açma yöntemleri, veri bölgesi"
+    },
+    "billing": {
+      "label": "Faturalandırma ve plan",
+      "description": "Plan, koltuklar, kullanım ve faturalar"
+    },
+    "purchasing": {
+      "label": "Satın alma",
+      "description": "Eşleştirme toleransları, fazla teslim ve son kullanma uyarıları"
+    },
+    "holidays": {
+      "label": "İş günleri ve tatiller",
+      "description": "Ülkeye göre tatiller, kendi eklemeleriniz ve çıkarmalarınız ile bir iş günü hesaplayıcı"
+    }
+  },
+  "home": {
+    "title": "Ayarlar",
+    "meta": "Çalışma alanı kurulumu",
+    "rail": "Ayar bölümleri",
+    "intro": "Çalışma alanınızın nasıl işlediğini belirleyen her şey: şirket bilgileri, kişiler, belgeler, para, ticaret yaptığınız kurallar ve bağladıklarınız.",
+    "search": "Ayarlarda ara",
+    "searchPlaceholder": "Ayarlarda ara — “gstin” ya da “davet” deneyin",
+    "searchShortcut": "Ayarlarda ara",
+    "noMatch": "“{q}” ile eşleşen bir şey yok",
+    "noMatchBody": "Başka bir kelime deneyin: bir kimlik, belge ya da kişinin adı gibi.",
+    "hints": {
+      "registrations": "{count, plural, one {# dikkat gerektiriyor} other {# dikkat gerektiriyor}}",
+      "integrationsAttention": "{count, plural, one {# yeniden bağlanması gerekiyor} other {# yeniden bağlanması gerekiyor}}",
+      "integrationsConnected": "{count} bağlı"
+    },
+    "ai": {
+      "title": "Yapay zekâ özellikleri",
+      "metaOn": "{total} içinden {count} açık",
+      "offBody": "Bu çalışma alanında yapay zekâ kapalı. Her iş elle de yapılabilir; yardım almak için bir özelliği açın.",
+      "manual": "Elle:",
+      "toggle": "{name} için yapay zekâ",
+      "turnedOn": "{name} açık",
+      "turnedOff": "{name} kapalı. Elle yöntem kalır.",
+      "readOnly": "Sahipler ve yöneticiler yapay zekâ özelliklerini açar ya da kapatır."
+    }
+  },
+  "delete": {
+    "title": "Bu çalışma alanını sil",
+    "description": "Her şey {days} günlük bir bekleme süresinden sonra kaldırılır. O zamana kadar iptal edebilirsiniz.",
+    "point1": "{days} gün boyunca hiçbir şey silinmez. Bu süre içinde bir sahip iptal edebilir.",
+    "point2": "Bu süreden sonra kayıtlar, dosyalar ve mesajlar kalıcı olarak kaldırılır.",
+    "point3": "Yasanın saklanmasını istediği kayıtlar (faturalar, denetim izi) yalnızca gerektiği kadar saklanır, sonra kaldırılır.",
+    "exportFirst": "Verilerinize daha sonra ihtiyacınız olabilirse önce tam bir dışa aktarma indirin.",
+    "typeName": "Onaylamak için çalışma alanı adını yazın: {name}",
+    "confirm": "Silmeyi planla",
+    "scheduled": "Bu çalışma alanı şu tarihte silinecek: {date} ({count, plural, one {# gün} other {# gün}} kaldı).",
+    "running": "Bu çalışma alanı siliniyor.",
+    "cancel": "Silmeyi iptal et",
+    "cancelled": "Silme iptal edildi. Çalışma alanınız kalır."
+  },
+  "company": {
+    "intro": "Her belgenin yazdırdığı bilgiler: kim olduğunuz, nerede kayıtlı olduğunuz, kimin imzaladığı ve para ile zamanın nasıl sayıldığı.",
+    "readOnly": "Şirket bilgilerini sahipler ve yöneticiler değiştirir.",
+    "identity": "Kimlik",
+    "identityMeta": "Belgelerdeki adlar ve nasıl ticaret yaptığınız",
+    "editIdentity": "Kimliği düzenle",
+    "address": "Kayıtlı adres",
+    "addressMeta": "Her belgede yazdırılır",
+    "editAddress": "Kayıtlı adresi düzenle",
+    "money": "Para ve zaman",
+    "moneyMeta": "Temel para birimi, mali yıl, saat dilimi",
+    "editMoney": "Para ve zamanı düzenle",
+    "signatories": "İmza yetkilileri",
+    "signatoriesMeta": "Belgeleri imzalayan kişiler; başka biri seçilmedikçe varsayılan imzalar",
+    "editSignatories": "İmza yetkililerini düzenle",
+    "signatoriesHelp": "Proforma, fatura ve beyanname imzalayabilecek herkesi ekleyin. Başka biri seçilmedikçe varsayılan imza yetkilisi kullanılır.",
+    "noSignatories": "Henüz imza yetkilisi yok. Birisi imzalayacak olarak adlandırılmadan belge düzenlenemez.",
+    "addSignatory": "İmza yetkilisi ekle",
+    "saveSignatories": "İmza yetkililerini kaydet",
+    "defaultSignatory": "Varsayılan imza yetkilisi",
+    "removeSignatory": "{name} kaldır",
+    "thisSignatory": "bu imza yetkilisi",
+    "designationPlaceholder": "Müdür, İhracat müdürü…",
+    "notLinked": "Bir kullanıcıyla bağlı değil",
+    "linkedTo": "kullanıcı {name}",
+    "hasSignature": "Kayıtlı imza var",
+    "noSignature": "İmza görüntüsü yok",
+    "region": "Veri bölgesi",
+    "regionMeta": "Verilerinizin saklandığı yer. Taşımak için bize yazın.",
+    "createdOn": "Çalışma alanı oluşturuldu",
+    "slug": "Çalışma alanı adresi",
+    "fyValue": "{month} · bu yıl {fy}",
+    "fields": {
+      "name": "Şirket adı",
+      "legalName": "Resmî ünvan",
+      "tradeName": "Ticari ad",
+      "tradeRoles": "Nasıl ticaret yaparsınız",
+      "country": "Ülke",
+      "line1": "Cadde adresi",
+      "line2": "Adres satırı 2",
+      "city": "Şehir",
+      "region": "Eyalet ya da bölge",
+      "postalCode": "Posta kodu",
+      "baseCurrency": "Temel para birimi",
+      "fyStart": "Mali yıl başlangıcı",
+      "timezone": "Saat dilimi",
+      "locale": "Sayı ve tarih biçimi",
+      "signatoryName": "Ad",
+      "designation": "Unvan",
+      "linkedMember": "Bağlı kullanıcı"
+    },
+    "help": {
+      "name": "İnsanların sizi nasıl andığı; uygulamada ve e-postalarda gösterilir.",
+      "legalName": "Kayıtlı olduğu gibi; belgelerde yazdırılır.",
+      "baseCurrency": "Raporlar ve onay limitleri bu para birimindedir.",
+      "fyStart": "Numaralandırma serileri sıfırlanır ve raporlar bu yıla göre gruplanır.",
+      "locale": "Belgelerde sayıların ve tarihlerin nasıl görüneceği.",
+      "linkedMember": "İmzaladıklarında imza görüntüleri yazdırılır."
+    },
+    "roles": {
+      "exporter": "İhracatçı",
+      "importer": "İthalatçı",
+      "trader": "Toptan tüccar"
+    },
+    "roleHelp": {
+      "exporter": "Mallarınızı yurt dışına satarsınız.",
+      "importer": "Mallarınızı yurt dışından satın alırsınız.",
+      "trader": "Yurt dışından satın alır, malların ülkenizden geçmeden yurt dışına satarsınız."
+    },
+    "months": {
+      "january": "Ocak",
+      "february": "Şubat",
+      "march": "Mart",
+      "april": "Nisan",
+      "may": "Mayıs",
+      "june": "Haziran",
+      "july": "Temmuz",
+      "august": "Ağustos",
+      "september": "Eylül",
+      "october": "Ekim",
+      "november": "Kasım",
+      "december": "Aralık"
+    },
+    "errors": {
+      "required": "{field} alanını girin.",
+      "timezone": "{zone} bildiğimiz bir saat dilimi değil. Listeden birini seçin.",
+      "tradeRoles": "En az birini seçin: ihracatçı, ithalatçı ya da toptan tüccar.",
+      "signatoryFields": "Her imza yetkilisinin bir adı ve unvanı olmalı.",
+      "signatoryDefault": "Tam olarak bir imza yetkilisini varsayılan olarak işaretleyin."
+    },
+    "gaps": {
+      "title": "Belge düzenlemeden önce",
+      "legal_name": "Resmî ünvanı ekleyin",
+      "registered_address": "Kayıtlı adresi ekleyin",
+      "signatories": "Bir imza yetkilisi adlandırın",
+      "logo": "Logonuzu yükleyin"
+    },
+    "confirmMoney": {
+      "title": "Temel para birimi ya da mali yıl değiştirilsin mi?",
+      "body": "Şimdiye kadar düzenlenmiş numaralar mali yıl etiketlerini ve tutarları kendi para birimlerinde korur. Yeni raporlar, limitler ve seriler yeni ayarı izler.",
+      "confirm": "Değiştir"
+    },
+    "brand": {
+      "title": "Logo ve antet",
+      "meta": "Oluşturulan belgelerde yazdırılır",
+      "logo": "Logo",
+      "letterhead": "Antet",
+      "logoAlt": "Şirket logosu",
+      "letterheadAlt": "Şirket anteti",
+      "none": "Henüz yok",
+      "upload": "Görüntü yükle",
+      "replace": "Görüntüyü değiştir",
+      "limit": "PNG ya da JPEG, en fazla {kb} KB",
+      "tooLarge": "Görüntü {kb} KB'tan büyük.",
+      "wrongType": "Bir PNG ya da JPEG görüntü yükleyin.",
+      "logoSaved": "Logo güncellendi",
+      "letterheadSaved": "Antet güncellendi"
+    }
+  },
+  "registrations": {
+    "intro": "Belgelerinizin taşıdığı vergi ve ticaret numaraları, {country} paketinden. Süresi dolan numaralar için 30 gün önce hatırlatma alınır.",
+    "readOnly": "Kayıtları sahipler ve yöneticiler ekler ve değiştirir.",
+    "add": "Kayıt ekle",
+    "addConfirm": "Kayıt ekle",
+    "fillFromPack": "Ülke paketinden doldur",
+    "editTitle": "{name} düzenle",
+    "count": "{count, plural, =0 {Kayıt yok} one {# kayıt} other {# kayıt}}",
+    "attention": "{count, plural, one {# kayıt dikkat gerektiriyor} other {# kayıt dikkat gerektiriyor}}",
+    "renew": "Yenile",
+    "wholeCompany": "Tüm şirket",
+    "noExpiry": "Süresi yok",
+    "printToggle": "{name} belgelerde yazdırılsın",
+    "willPrint": "{name} belgelerde yazdırılır",
+    "wontPrint": "{name} artık belgelerde yazdırılmaz",
+    "col": {
+      "type": "Kayıt",
+      "number": "Numara",
+      "scope": "Geçerli olduğu",
+      "valid": "Geçerlilik",
+      "status": "Durum",
+      "print": "Belgelerde"
+    },
+    "status": {
+      "active": "Etkin",
+      "not_yet_valid": "Henüz geçerli değil",
+      "expired": "{days, plural, =0 {Süresi bugün doldu} one {Süresi # gün önce doldu} other {Süresi # gün önce doldu}}",
+      "expiring": "{days, plural, =0 {Bugün sona eriyor} one {# gün içinde sona erecek} other {# gün içinde sona erecek}}"
+    },
+    "fields": {
+      "country": "Düzenlendiği ülke",
+      "type": "Tür",
+      "number": "Numara",
+      "validFrom": "Geçerlilik başlangıcı",
+      "validTo": "Sona erdiği tarih",
+      "issuer": "Düzenleyen",
+      "scope": "Geçerli olduğu",
+      "print": "Proforma ve faturalarda yazdır",
+      "notes": "Notlar"
+    },
+    "help": {
+      "country": "Genellikle ana ülkeniz; yurt dışındaki şubeler ve depolar için başkalarını ekleyin.",
+      "number": "Sertifikada göründüğü gibi. Boşluklar kaldırılır.",
+      "scope": "Tüm şirketi kapsamıyorsa bir liman, şube ya da ürün grubu.",
+      "print": "Geçerli oldukça ticaret belgelerinin satıcı bloğunda gösterilir."
+    },
+    "placeholders": {
+      "issuer": "DGFT, IRS, FTA…",
+      "scope": "Mundra (INMUN1)"
+    },
+    "errors": {
+      "dates": "Sona erme tarihi başlangıç tarihinden önce olamaz."
+    },
+    "chooseType": "Bir tür seçin",
+    "loadingTypes": "Paketin türleri yükleniyor…",
+    "archiveTitle": "{name} arşivlensin mi?",
+    "archiveConfirm": "Kaydı arşivle",
+    "archiveBody": "Belgelerde yazdırılmayı durdurur ve hatırlatmalardan çıkar. Daha önce düzenlenmiş belgeler bunu korur.",
+    "packTitle": "{country} kayıtları",
+    "packBody": "Ülke paketinin bildiği her kimlik. Sahip olduklarınızı doldurun; yeni numaralar eklenir, değişenler güncellenir.",
+    "packSave": "Kayıtları kaydet",
+    "empty": {
+      "title": "Henüz kayıt yok",
+      "body": "Ülke paketiniz {names} gibi kimlikler ister. Belgelerin bunları yazdırması için ekleyin.",
+      "yourIds": "vergi ve ticaret numaralarınız"
+    }
+  },
+  "bank": {
+    "intro": "Alıcılarınızın ödeme yaptığı hesaplar. Her para biriminin bir varsayılan hesabı vardır; o para birimindeki proforma ve faturalarda yazdırılır.",
+    "readOnly": "Finans ve sahip banka hesaplarını ekler ve değiştirir. Tam numaralar yalnızca görmeye yetkili rollere gösterilir.",
+    "add": "Banka hesabı ekle",
+    "addConfirm": "Hesap ekle",
+    "editTitle": "{name} düzenle",
+    "currencyMeta": "{count, plural, one {# hesap} other {# hesap}}",
+    "noDefault": "{currencies} için varsayılan hesap yok. Bu para birimlerindeki belgeler, siz bir tane seçene kadar banka bilgilerini göstermez.",
+    "nowDefault": "{name} artık varsayılan {currency} hesabı",
+    "makeDefault": "{currency} için varsayılan yap",
+    "actionsFor": "{name} için işlemler",
+    "showNumber": "Tam numarayı göster",
+    "hideNumber": "Numarayı gizle",
+    "maskedHint": "Rolünüz için gizli",
+    "printsOn": "{currency} proforma ve faturalarda yazdırılır",
+    "archiveTitle": "{name} arşivlensin mi?",
+    "archiveConfirm": "Hesabı arşivle",
+    "archiveBody": "Yeni belgelerde önerilmez. Daha önce düzenlenmiş belgeler bunu korur.",
+    "archiveDefault": "Bu varsayılan {currency} hesabı. {currency} belgeleri, başka bir varsayılan seçene kadar banka bilgilerini göstermez.",
+    "empty": {
+      "title": "Henüz banka hesabı yok",
+      "body": "Alıcıların ödeme yaptığı hesabı ekleyin. Bir para birimindeki ilk hesap varsayılan olur."
+    },
+    "kinds": {
+      "current": "Cari",
+      "savings": "Vadesiz / tasarruf",
+      "foreign_currency": "Yabancı para",
+      "eefc": "EEFC (Hindistan)",
+      "other": "Diğer"
+    },
+    "sections": {
+      "more": "Banka adresi ve aracı banka"
+    },
+    "fields": {
+      "label": "Hesap adı",
+      "country": "Bankanın ülkesi",
+      "currency": "Para birimi",
+      "bankName": "Banka",
+      "holder": "Hesap sahibi",
+      "iban": "IBAN",
+      "accountNumber": "Hesap numarası",
+      "swift": "SWIFT / BIC",
+      "routing": "Yönlendirme kodu",
+      "adCode": "AD kodu",
+      "kind": "Hesap türü",
+      "bankAddress": "Banka adresi",
+      "intermediaryBank": "Aracı banka",
+      "intermediarySwift": "Aracı SWIFT",
+      "isDefault": "Bu para birimi için varsayılan hesap"
+    },
+    "placeholders": {
+      "label": "USD tahsilatları – Citi",
+      "bankName": "Citibank N.A."
+    },
+    "help": {
+      "label": "Bu adı yalnızca siz görürsünüz.",
+      "holder": "Bankanın kayıtta tuttuğu gibi; alıcıların bankaları bunu eşleştirir.",
+      "iban": "Siz yazarken denetlenir (ülke, uzunluk, denetim rakamları).",
+      "swift": "8 ya da 11 karakter; bankanın ülkesiyle eşleşmeli.",
+      "routing": "Hindistan'da IFSC, ABD'de ABA, İngiltere'de sort code.",
+      "adCode": "Gümrük için bankanızın size verdiği yetkili satıcı kodu.",
+      "isDefault": "Bir para birimindeki ilk hesap otomatik olarak varsayılan olur."
+    }
+  },
+  "roleNames": {
+    "owner": "Sahip",
+    "admin": "Yönetici",
+    "sales": "Satış",
+    "operations": "Operasyon",
+    "purchasing": "Satın alma",
+    "finance": "Finans",
+    "viewer": "Görüntüleyici"
+  },
+  "roleDescriptions": {
+    "owner": "Faturalandırma, çalışma alanı dışa aktarma ve silme dahil her şey.",
+    "admin": "Çalışma alanını yönetir: ayarlar, kullanıcılar, otomasyonlar. Para hareket ettirmez ve banka numaralarının tamamını görmez.",
+    "sales": "Talepler, teklifler, satış siparişleri ve bunlara eşlik eden belgeler.",
+    "operations": "Sevkiyatlar, rezervasyonlar, belgeler ve gümrük.",
+    "purchasing": "Tedarikçiler, satın alma siparişleri ve tedarikçi banka bilgileri (finans tarafından doğrulanır).",
+    "finance": "Faturalar, ödemeler, banka hesapları, para onayları ve banka bilgisi kontrolleri.",
+    "viewer": "Gösterilen her şeyi okur; hiçbir şeyi değiştirmez."
+  },
+  "perm": {
+    "tenant_read": "Çalışma alanını görüntüle",
+    "tenant_manage": "Çalışma alanını yönet",
+    "members_manage": "Kişileri davet et ve yönet",
+    "audit_read": "Denetim günlüğünü oku",
+    "master_read": "Carileri ve ürünleri gör",
+    "master_write": "Carileri ve ürünleri değiştir",
+    "trade_read": "Siparişleri ve sevkiyatları gör",
+    "trade_write": "Siparişleri ve sevkiyatları değiştir",
+    "documents_write": "Belge oluştur ve değiştir",
+    "approvals_decide": "Eylemleri onayla ya da reddet",
+    "automations_manage": "Otomasyonları yapılandır",
+    "finance_read": "Faturaları, ödemeleri ve maliyetleri gör",
+    "finance_write": "Ödeme kaydet ve para ayarlarını değiştir",
+    "integrations_manage": "E-posta, WhatsApp ve diğer hizmetleri bağla",
+    "settings_manage": "Şirket ayarlarını değiştir",
+    "workspace_data": "Çalışma alanını dışa aktar ya da sil",
+    "bank_reveal": "Tam banka hesap numaralarını gör",
+    "bank_write": "Cari banka hesapları ekle ve değiştir",
+    "bank_verify": "Cari banka hesaplarını doğrula",
+    "records_archived": "Arşivlenmiş kayıtları gör ve geri yükle",
+    "documents_finalize": "Belgeleri kesinleştir"
+  },
+  "permGroups": {
+    "workspace": "Çalışma alanı",
+    "records": "Kayıtlar",
+    "documents": "Belgeler",
+    "money": "Para ve bankalar",
+    "ai": "Onaylar ve otomasyonlar"
+  },
+  "users": {
+    "intro": "Bu çalışma alanındaki herkes ve rollerinin neye izin verdiği. Yapay zekâ hiçbir zaman, çalıştığı kişiden fazla erişim almaz.",
+    "readOnly": "Sahipler ve yöneticiler kişi davet eder ve rolleri değiştirir.",
+    "invite": "Kişi davet et",
+    "inviteTitle": "Kişi davet et",
+    "inviteBody": "Yedi gün geçerli bir bağlantı içeren bir e-posta alırlar.",
+    "tabs": {
+      "label": "Göster",
+      "members": "Üyeler",
+      "invitations": "Davetler"
+    },
+    "search": "Kişi ara",
+    "searchPlaceholder": "Ad, e-posta ya da rol",
+    "count": "{count, plural, one {# etkin üye} other {# etkin üye}}",
+    "noMatch": "Bu aramayla eşleşen kimse yok.",
+    "col": {
+      "person": "Kişi",
+      "role": "Rol",
+      "limit": "Onay limiti",
+      "status": "Durum",
+      "email": "E-posta",
+      "sent": "Gönderildi",
+      "expires": "Son geçerlilik"
+    },
+    "status": {
+      "active": "Etkin",
+      "invited": "Davet edildi",
+      "disabled": "Devre dışı"
+    },
+    "invitationStatus": {
+      "pending": "Gönderiliyor…",
+      "sent": "Kabul bekleniyor",
+      "accepted": "Kabul edildi",
+      "revoked": "İptal edildi",
+      "expired": "Süresi doldu",
+      "failed": "Teslim edilemedi"
+    },
+    "roleFor": "{name} için rol",
+    "noLimit": "Limit yok (sahip)",
+    "limitNone": "Ayarlanmadı",
+    "fromRole": "rolden",
+    "personal": "kişisel",
+    "setLimit": "Onay limiti belirle",
+    "limitTitle": "{name} için onay limiti",
+    "limitAmount": "Limit",
+    "limitCurrency": "Para birimi",
+    "limitHelp": "Boş bırakırsanız {role} rolünün limiti kullanılır.",
+    "deactivate": "Devre dışı bırak",
+    "reactivate": "Yeniden etkinleştir",
+    "deactivated": "{name} artık oturum açamaz",
+    "reactivated": "{name} yeniden oturum açabilir",
+    "remove": "Çalışma alanından çıkar",
+    "removeTitle": "{name} çıkarılsın mı?",
+    "removeConfirm": "Çıkar",
+    "removeBody": "Erişimleri hemen kalkar. Geçmiş işleri, adları üzerinde kalarak durur.",
+    "removed": "{name} çıkarıldı",
+    "changeRoleTitle": "{name} kişisinin rolü {role} olsun mu?",
+    "changeRoleConfirm": "{role} yap",
+    "roleChanged": "{name} artık {role}",
+    "gains": "Kazanır",
+    "loses": "Kaybeder",
+    "nothing": "Hiçbiri",
+    "refusals": {
+      "lastOwner": "Bir çalışma alanında en az bir sahip olmalıdır. Önce birini başka bir sahip yapın.",
+      "ownerOnly": "Yalnızca bir sahip, sahip yapabilir ya da değiştirebilir."
+    },
+    "resend": "Yeniden gönder",
+    "resent": "Davet {email} adresine yeniden gönderildi",
+    "revoke": "Daveti iptal et",
+    "revoked": "{email} adresine davet iptal edildi",
+    "noInvitations": "Henüz davet yok",
+    "emails": "E-posta adresleri",
+    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsHint": "Virgül, boşluk ya da yeni satırla ayırın.",
+    "roleLabel": "Rol",
+    "parse": {
+      "valid": "{count, plural, one {# yeni adres} other {# yeni adres}} davet edilecek",
+      "invalid": "E-posta adresi değil: {list}",
+      "members": "Zaten üye: {list}",
+      "invited": "Zaten davet edildi: {list}"
+    },
+    "sendN": "{count, plural, one {# davet gönder} other {# davet gönder}}",
+    "sendNone": "Davet gönder",
+    "sentCount": "{count, plural, one {# davet gönderildi} other {# davet gönderildi}}"
+  },
+  "roles": {
+    "intro": "Roller, her kişinin neyi görebileceğini, değiştirebileceğini ve onaylayabileceğini belirler. Sunucu her birini uygular; yapay zekâ, çalıştığı kişinin yetkileriyle hareket eder.",
+    "newRole": "Yeni özel rol",
+    "create": "Rol oluştur",
+    "editTitle": "{name} düzenle",
+    "members": "{count, plural, =0 {Kimse yok} one {# kişi} other {# kişi}}",
+    "seesBank": "Tam banka numaralarını görür",
+    "matrixTitle": "Her rolün neler yapabildiği",
+    "matrixMeta": "Sunucuyla aynı kurallar",
+    "permission": "Yetki",
+    "yes": "İzinli",
+    "no": "İzinli değil",
+    "customTitle": "Özel roller",
+    "customMeta": "Yetkileri seçin ve hassas alanları gizleyin. Kimse bir role sahip olduğundan fazlasını veremez.",
+    "customEmpty": "Henüz özel rol yok. Yukarıdaki yedi rol çoğu ekibi karşılar.",
+    "hides": "{what} gizler",
+    "permCount": "{count} yetki",
+    "drawerBody": "Özel rolü olan kişiler yalnızca işaretlediğiniz yetkilerle hareket eder. Sabit rolleri onay limitlerini hâlâ belirler.",
+    "fields": {
+      "name": "Rol adı",
+      "description": "Ne için",
+      "basedOn": "Şundan başla",
+      "permissions": "Yetkiler",
+      "hidden": "Bu rolden gizle"
+    },
+    "placeholders": {
+      "name": "Lojistik koordinatörü"
+    },
+    "help": {
+      "basedOn": "Başlangıç yetkilerini seçer; aşağıdan değiştirin.",
+      "ownerOnly": "Çalışma alanını dışa aktarma ya da silme yetkisi sahiplerde kalır.",
+      "notYours": "Yalnızca kendi sahip olduğunuz yetkileri verebilirsiniz."
+    },
+    "hidden": {
+      "cost": "tedarikçi maliyetleri",
+      "margin": "marjlar",
+      "supplier": "tedarikçi adları",
+      "bank": "banka bilgileri",
+      "costs": "tedarikçi maliyetleri",
+      "margins": "marjlar",
+      "supplier_identity": "tedarikçi adları",
+      "bank_details": "banka bilgileri"
+    },
+    "hiddenHelp": {
+      "cost": "Satın alma fiyatları ve indiş maliyeti gizli görünür.",
+      "margin": "Marj ve kâr rakamları gizli görünür.",
+      "supplier": "Tedarikçi adları gizli görünür.",
+      "bank": "Tam banka numaraları maskeli kalır.",
+      "costs": "Satın alma fiyatları ve indiş maliyeti gizli görünür.",
+      "margins": "Marj ve kâr rakamları gizli görünür.",
+      "supplier_identity": "Tedarikçi adları bir kodla değiştirilir.",
+      "bank_details": "Banka numaraları maskeli kalır."
+    },
+    "errors": {
+      "name": "Role bir ad verin.",
+      "nameLong": "Adı en fazla {max} karakter tutun.",
+      "descriptionLong": "Açıklamayı en fazla {max} karakter tutun."
+    },
+    "archiveTitle": "{name} arşivlensin mi?",
+    "archiveConfirm": "Rolü arşivle",
+    "archiveBody": "Bu rolü kimse taşımıyor. Daha sonra geri yüklenebilir.",
+    "archiveInUse": "{count, plural, one {# kişi} other {# kişi}} bu rolde. Önce onları başka bir role taşıyın.",
+    "fixedTitle": "Sabit roller",
+    "fixedReadOnly": "Sabit roller EximFlow ile gelir ve değiştirilemez. Birini ayarlamak için özel rol oluşturun.",
+    "kind": {
+      "fixed": "Sabit",
+      "custom": "Özel"
+    },
+    "hidesSome": "{what} bazı yerlerde gizler",
+    "wider": "Sizin sahip olmadığınız bir erişime sahip; bu yüzden yalnızca o erişime sahip biri değiştirebilir.",
+    "permGroupOther": "Tarama ve diğerleri",
+    "fieldClass": {
+      "cost": "Tedarikçi maliyetlerini gizle",
+      "margin": "Marjları gizle",
+      "supplier": "Tedarikçi adlarını gizle",
+      "bank": "Tam banka bilgilerini gizle"
+    },
+    "hiddenYours": "Sizden de gizli, bu yüzden oluşturduğunuz rollerde gizli kalır.",
+    "hiddenOnly": "Yalnızca bazı kayıtlarda gizle",
+    "hiddenSome": "{count, plural, one {# kayıt türünde gizli} other {# kayıt türünde gizli}}",
+    "resource": {
+      "quotation": "Teklifler",
+      "sales_order": "Satış siparişleri",
+      "purchase_order": "Satın alma siparişleri",
+      "cost_sheet": "Maliyet tabloları",
+      "freight": "Navlun teklifleri ve indiş maliyeti",
+      "customs_job": "Gümrük müşaviri işleri",
+      "document": "Belgeler",
+      "approval": "Onaylar",
+      "bank_account": "Banka hesapları",
+      "vendor_bill": "Tedarikçi faturaları",
+      "outgoing_payment": "Tedarikçilere ödemeler",
+      "stock": "Partiler ve mal kabulleri",
+      "sample": "Numune talepleri",
+      "product_supplier": "Ürünlerin onaylı tedarikçileri"
+    },
+    "archiveBlocked": "{count, plural, one {# kişi hâlâ} other {# kişi hâlâ}} bu rolde.",
+    "pickerFixed": "Sabit roller",
+    "pickerCustom": "Özel roller",
+    "basedOn": "{role} rolüne dayalı"
+  },
+  "limits": {
+    "intro": "Her rolün tek başına ne kadar taahhüt edebileceği. Limitin üzerindeki iş, onaylayabilecek birine gider. Bir kişinin kendi limiti, rolünün limitinin yerine geçer.",
+    "readOnly": "Onay limitlerini yalnızca sahip değiştirir (ayarlar ve finans birlikte).",
+    "byRole": "Role göre limitler",
+    "byRoleMeta": "Bu değere kadar teklifler, siparişler ve satın alma siparişleri başka kimseye ihtiyaç duymaz",
+    "ownerNoLimit": "Limit yok: sahipler her şeyi onaylar",
+    "limitFor": "{role} için limit",
+    "currencyFor": "{role} için para birimi",
+    "noneSet": "Limit belirlenmedi",
+    "marginTitle": "Marj tabanı",
+    "marginBody": "Bu marjın altındaki teklifler, kimin gönderdiğinden bağımsız olarak bir sahibin onayını gerektirir.",
+    "marginFloor": "Onaysız en düşük marj",
+    "noFloor": "Taban yok",
+    "thresholdTitle": "Sahibin onayladığı ödemeler",
+    "thresholdBody": "Bu tutar ya da üzerindeki giden ödemeler her zaman sahibi gerektirir.",
+    "thresholdAmount": "Başlangıç",
+    "thresholdCurrency": "Para birimi",
+    "noThreshold": "Eşik yok",
+    "save": "Limitleri kaydet",
+    "saved": "Onay limitleri kaydedildi",
+    "updated": "Son değişiklik: {when}",
+    "conflictTitle": "Bu limitleri başka biri değiştirdi",
+    "conflictBody": "Değişiklikleriniz kaydedilmedi. En son limitleri yükleyin, sonra değişikliğinizi yeniden yapın.",
+    "loadLatest": "En sonuncuyu yükle",
+    "try": {
+      "title": "Deneyin",
+      "body": "Yukarıdaki limitlerle kimin neyi tek başına onaylayabileceğini kontrol edin (kaydedilmiş ya da değil).",
+      "who": "Kişi",
+      "amount": "Değer ({currency})",
+      "kind": "Ne",
+      "commitment": "Teklif ya da sipariş",
+      "payment": "Giden ödeme",
+      "yes": "{name} bunu tek başına onaylayabilir.",
+      "no": "{name} onay gerektirir: {reason}",
+      "over_limit": "limitinin üzerinde.",
+      "owner_threshold": "bu büyüklükteki ödemeler sahibi gerektirir.",
+      "currency_mismatch": "limitleri başka bir para biriminde.",
+      "no_limit": "onlar ya da rolleri için limit belirlenmedi."
+    }
+  },
+  "numbering": {
+    "series": {
+      "shipment": "İhracat sevkiyatları",
+      "import_shipment": "İthalat sevkiyatları",
+      "rfq": "Sorgular",
+      "quotation": "Teklifler",
+      "proforma": "Proforma faturalar",
+      "sales_order": "Satış siparişleri",
+      "purchase_order": "Satın alma siparişleri",
+      "invoice": "Ticari faturalar",
+      "credit_note": "Kredi notları",
+      "debit_note": "Borç notları",
+      "packing_list": "Çeki listeleri",
+      "shipping_instructions": "Gönderim talimatları",
+      "vgm_declaration": "VGM beyanları",
+      "coo_application": "Menşe şahadetnamesi başvuruları",
+      "dg_declaration": "Tehlikeli madde beyanları",
+      "insurance_declaration": "Sigorta beyanları",
+      "lc_presentation": "Akreditif sunumları",
+      "bill_of_exchange": "Poliçeler",
+      "bank_submission": "Banka sunumları",
+      "price_list": "Fiyat listeleri"
+    },
+    "intro": "Her belgenin referansı nasıl oluşturulur. Numaralar asla tekrarlanmaz; bir seri her takvim ya da mali yılda yeniden başlayabilir.",
+    "readOnly": "Numaralandırmayı sahipler ve yöneticiler değiştirir.",
+    "col": {
+      "document": "Belge",
+      "template": "Şablon",
+      "reset": "Yeniden başlar",
+      "next": "Sonraki numara"
+    },
+    "reset": {
+      "never": "Hiçbir zaman",
+      "calendar_year": "Her takvim yılı",
+      "fiscal_year": "Her mali yıl"
+    },
+    "edit": "Seriyi düzenle",
+    "editTitle": "{name} numaralandırması",
+    "drawerBody": "Yeni numaralar için desen değiştirin. Daha önce verilmiş numaralar olduğu gibi kalır.",
+    "fields": {
+      "template": "Şablon",
+      "reset": "Sayımı yeniden başlat",
+      "next": "Sayımdaki sonraki numara"
+    },
+    "help": {
+      "template": "Metin ve yer tutucular. Tam olarak bir tane '{seq:N}' bulunmalı; N basamak sayısıdır.",
+      "reset": "Dönem değiştiğinde sayım 1'e döner.",
+      "next": "Genellikle bunu olduğu gibi bırakın. Başka bir sistemde verilmiş numaralardan devam etmek için artırın."
+    },
+    "insertToken": "Yer tutucu ekle",
+    "tokens": {
+      "seq": "4 basamaklı sıra numarası",
+      "fy": "Mali yıl, kısa (26-27)",
+      "fyyyy": "Mali yıl, uzun (2026-27)",
+      "yyyy": "Takvim yılı (2026)",
+      "yy": "Takvim yılı, kısa (26)"
+    },
+    "lowers": "{from} ile {to} arasındaki numaralar zaten kullanılmış olabilir. Sayacı düşürmek yinelenen referanslar oluşturabilir.",
+    "overflow": "Sayım, şablonun izin verdiğinden daha fazla basamak içeriyor. Numaralar çalışır ama hizalanmaz; daha geniş bir '{seq:N}' düşünün.",
+    "preview": "Önizleme",
+    "sampleNext": "sonraki",
+    "sampleAfter": "bundan sonra",
+    "sampleNewPeriod": "bir sonraki dönemin ilki",
+    "fixTemplate": "Önizlemeyi görmek için şablonu düzeltin.",
+    "save": "Seriyi kaydet",
+    "saved": "Numaralandırma kaydedildi",
+    "conflict": "Bu seriyi başka biri değiştirdi. Değişikliği görmek için kapatıp yeniden açın."
+  },
+  "lists": {
+    "intro": "Belgelerinizin seçtiği listeler. Ödeme koşulları teklif, proforma ve faturalarda yazdırılır. Birimler, ambalaj türleri ve yerler, standart listelere kendi girdilerinizi ekler.",
+    "readOnly": "Sahipler, yöneticiler ve finans ödeme koşullarını değiştirir.",
+    "tabs": {
+      "label": "Liste",
+      "terms": "Ödeme koşulları",
+      "units": "Birimler",
+      "packages": "Ambalaj türleri",
+      "ports": "Limanlar ve yerler"
+    },
+    "col": {
+      "name": "Ad",
+      "wording": "Şöyle yazdırılır",
+      "advance": "Avans",
+      "credit": "Kredi"
+    },
+    "days": "{count, plural, one {# gün} other {# gün}}",
+    "presets": "Yaygın ödeme koşulları",
+    "addCommon": "Yaygın bir koşul ekle",
+    "newTerm": "Yeni ödeme koşulu",
+    "create": "Ödeme koşulu oluştur",
+    "editTitle": "{name} düzenle",
+    "drawerBody": "Ödemeyi toplamı %100 eden bölümlere ayırın. Cariler bir koşulu varsayılan olarak kullanır; belgeler bunu kopyalar.",
+    "fields": {
+      "name": "Ad",
+      "parts": "Bölümler",
+      "kind": "Yöntem",
+      "percent": "%",
+      "days": "Gün",
+      "from": "Sayım başlangıcı",
+      "milestone": "Ne zaman",
+      "wording": "Belgelerdeki ifade"
+    },
+    "placeholders": {
+      "name": "%30 avans, bakiye BL kopyasına karşı",
+      "milestone": "BL kopyasına karşı"
+    },
+    "help": {
+      "wording": "Bölümlerden oluşturulan ifadeyi yazdırmak için boş bırakın."
+    },
+    "allocated": "%100 dağıtıldı",
+    "left": "Dağıtılacak %{pct} kaldı",
+    "addPart": "Bölüm ekle",
+    "removePart": "{n}. bölümü kaldır",
+    "kinds": {
+      "advance": "Avans",
+      "lc_sight": "Görüldüğünde akreditif",
+      "lc_usance": "Vadeli akreditif",
+      "dp": "Ödemeye karşı belgeler (D/P)",
+      "da": "Kabule karşı belgeler (D/A)",
+      "open_account": "Açık hesap",
+      "milestone": "Aşama"
+    },
+    "triggers": {
+      "order": "Sipariş",
+      "bl_date": "BL tarihi",
+      "invoice_date": "Fatura tarihi",
+      "sight": "Görüldüğünde",
+      "arrival": "Varış",
+      "delivery": "Teslim"
+    },
+    "problems": {
+      "percent": "Her bölüm 0 ile 100 arasında bir yüzde gerektirir.",
+      "days_required": "Vadeli akreditif, D/A ve açık hesap bir gün sayısı gerektirir.",
+      "days_not_allowed": "Görüldüğünde akreditif ve D/P ibraz üzerine ödenir: günleri kaldırın.",
+      "label_required": "Her aşamayı tanımlayın.",
+      "total": "Bölümler toplamda %100 etmelidir.",
+      "empty": "En az bir bölüm ekleyin."
+    },
+    "errors": {
+      "name": "Koşula bir ad verin."
+    },
+    "example": "{amount} {currency} tutarındaki bir siparişte",
+    "usedNote": "Değişiklikler yeni belgelere uygulanır; düzenlenmiş belgeler kendi koşullarını korur",
+    "archiveTitle": "{name} arşivlensin mi?",
+    "archiveConfirm": "Koşulu arşivle",
+    "archiveBody": "Yeni belgelerde önerilmez. Daha önce düzenlenmiş belgeler bunu korur.",
+    "inUse": "Cariler bu koşulu varsayılan olarak kullanıyor. Önce onların varsayılanını değiştirin:",
+    "empty": {
+      "title": "Henüz ödeme koşulu yok",
+      "body": "%30 avans ya da görüldüğünde akreditif gibi yaygın bir koşuldan başlayın."
+    },
+    "master": {
+      "readOnly": "Sahipler ve yöneticiler bu listelere ekler.",
+      "searchOwn": "Kendi girdilerinizde arayın",
+      "searchOwnPlaceholder": "Kod ya da ad ara",
+      "standardTitle": "Standart liste",
+      "allKinds": "Tüm türler",
+      "showingOf": "{total} içinden {shown} gösteriliyor",
+      "matches": "{count, plural, =0 {Eşleşen yok} one {# eşleşme} other {# eşleşme}}",
+      "noMatch": "Eşleşen bir şey yok",
+      "noMatchBody": "Başka bir kod ya da ad deneyin.",
+      "noMatchStandard": "Başka bir kod ya da ad deneyin, ya da yukarıya kendi girdinizi ekleyin.",
+      "base": "Temel birim",
+      "restore": "Geri yükle",
+      "restored": "{code} geri yüklendi",
+      "editTitle": "{code} düzenle",
+      "archiveTitle": "{code} · {name} arşivlensin mi?",
+      "archiveConfirm": "Girdiyi arşivle",
+      "archiveBody": "Seçicilerde sunulmaz. Onu zaten kullanan kayıtlar bunu korur.",
+      "inUse": "Kayıtlar hâlâ bu girdiyi kullanıyor. Önce onları değiştirin:",
+      "chooseBase": "Bir birim seçin",
+      "chooseKindFirst": "Önce neyi ölçtüğünü seçin",
+      "col": {
+        "code": "Kod",
+        "name": "Ad",
+        "measures": "Ölçer",
+        "equals": "Eşittir",
+        "symbol": "Simge",
+        "factor": "Temel birime",
+        "size": "Dış boyut",
+        "volume": "Hacim",
+        "tare": "Boş ağırlık",
+        "placeKind": "Tür",
+        "region": "Bölge",
+        "via": "Şuradan sevk edilir",
+        "functions": "İşlevler"
+      },
+      "fields": {
+        "code": "Kod",
+        "name": "Ad",
+        "unitKind": "Ölçer",
+        "symbol": "Simge",
+        "base": "Dönüştürülür",
+        "factor": "Temel birimden kaç tane",
+        "length": "Uzunluk",
+        "width": "Genişlik",
+        "height": "Yükseklik",
+        "tare": "Boş ağırlık",
+        "placeKind": "Yer türü",
+        "country": "Ülke",
+        "subdivision": "Eyalet ya da bölge",
+        "via": "Şu limandan sevk edilir",
+        "notes": "Notlar"
+      },
+      "sections": {
+        "size": "Boyut ve ağırlık"
+      },
+      "help": {
+        "factor": "Bu birimden 1 tane, temel birimden bu kadar eder; ör. 25 kg'lık bir torba için 25.",
+        "tare": "Çeki listelerinde brüt ağırlığı hesaplamak için kullanılır.",
+        "via": "Bu yerin beslediği UN/LOCODE limanı. Belgeler bunu yükleme limanı olarak yazdırır."
+      },
+      "unitKinds": {
+        "weight": "Ağırlık",
+        "volume": "Hacim",
+        "length": "Uzunluk",
+        "area": "Alan",
+        "count": "Adet",
+        "packaging": "Ambalaj"
+      },
+      "placeKinds": {
+        "icd": "İç konteyner deposu",
+        "cfs": "Konteyner yük istasyonu",
+        "terminal": "Özel terminal ya da iskele",
+        "warehouse": "Gümrük antreposu",
+        "border": "Kara sınır kapısı"
+      },
+      "portFunctions": {
+        "seaport": "Deniz limanı",
+        "rail": "Demiryolu",
+        "road": "Karayolu",
+        "airport": "Havalimanı",
+        "icd": "İç depo"
+      },
+      "problems": {
+        "code_required": "Bir kod girin.",
+        "code_format": "2 ila 6 büyük harf ya da rakam kullanın.",
+        "port_code_format": "Beş karakter kullanın: ülke kodu ve üç harf ya da 2–9 arası rakam.",
+        "port_code_country": "Kod, yerin ülke koduyla başlar.",
+        "code_standard": "Bu kod zaten standart listede. Oradan seçin ya da başka bir kod seçin.",
+        "name_required": "Bir ad verin.",
+        "unit_kind_required": "Birimin neyi ölçtüğünü seçin.",
+        "base_required": "Dönüştüreceği standart birimi seçin.",
+        "base_kind": "Aynı türdeki bir standart birime dönüştürün.",
+        "factor_positive": "Sıfırdan büyük bir sayı girin.",
+        "dimension_positive": "Sıfırdan büyük bir sayı girin ya da boş bırakın.",
+        "country_required": "Ülkeyi seçin.",
+        "place_kind_required": "Yerin ne tür bir yer olduğunu seçin.",
+        "nearest_port_format": "Limanın UN/LOCODE'unu kullanın, ör. INNSA."
+      },
+      "units": {
+        "ownTitle": "Kendi birimleriniz",
+        "ownMeta": "{count, plural, =0 {Henüz yok} one {# birim} other {# birim}} · standart bir birime tam olarak dönüşen ticaret birimleri",
+        "add": "Birim ekle",
+        "addConfirm": "Birim ekle",
+        "codeHelp": "2 ila 6 büyük harf ya da rakam; standart bir kod olmasın.",
+        "codePlaceholder": "BG25",
+        "namePlaceholder": "25 kg'lık torba",
+        "empty": {
+          "title": "Kendi biriminiz yok",
+          "body": "25 kg'lık torba ya da 12'lik koli gibi ticaret birimleri ekleyin; belgelerde tam olarak kilogram ya da adede dönüşürler."
+        },
+        "standardMeta": "UN/ECE Tavsiye 20 · {count} birim",
+        "searchStandard": "Birimlerde ara"
+      },
+      "package_types": {
+        "ownTitle": "Kendi ambalaj türleriniz",
+        "ownMeta": "{count, plural, =0 {Henüz yok} one {# ambalaj türü} other {# ambalaj türü}} · çeki listeleri için boyut ve boş ağırlıkla",
+        "add": "Ambalaj türü ekle",
+        "addConfirm": "Ambalaj türü ekle",
+        "codeHelp": "2 ila 6 büyük harf ya da rakam; standart bir kod olmasın.",
+        "codePlaceholder": "EPL",
+        "namePlaceholder": "Avrupa paleti, ısıl işlemli",
+        "empty": {
+          "title": "Kendi ambalaj türünüz yok",
+          "body": "Kullandığınız paletleri, sandıkları ve torbaları boyut ve boş ağırlıklarıyla ekleyin; böylece çeki listeleri kendiliğinden dolar."
+        },
+        "standardMeta": "UN/ECE Tavsiye 21 · {count} ambalaj türü",
+        "searchStandard": "Ambalaj türlerinde ara"
+      },
+      "ports": {
+        "ownTitle": "Kendi yerleriniz",
+        "ownMeta": "{count, plural, =0 {Henüz yok} one {# yer} other {# yer}} · UN/LOCODE'da olmayan depolar, terminaller ve sınır kapıları",
+        "add": "Yer ekle",
+        "addConfirm": "Yer ekle",
+        "codeHelp": "Ülke koduyla başlayan beş karakter; mevcut bir UN/LOCODE olmasın.",
+        "codePlaceholder": "INZAK",
+        "namePlaceholder": "Ankleshwar özel yan hat",
+        "empty": {
+          "title": "Kendi yeriniz yok",
+          "body": "UN/LOCODE'un listelemediği bir iç depo, özel yan hat ya da sınır kapısını ve üzerinden sevk edildiği limanı ekleyin."
+        },
+        "standardTitle": "UN/LOCODE",
+        "standardMeta": "UN listesindeki her liman, havalimanı ve iç depo",
+        "searchStandard": "Limanları ada ya da koda göre ara",
+        "typeToSearch": "UN/LOCODE listesinde aramak için en az iki harf yazın.",
+        "noPort": "Eşleşen liman yok. Yukarıda kendi yeriniz olarak ekleyin."
+      },
+      "showMore": "{count} tane daha göster"
+    }
+  },
+  "fx": {
+    "intro": "Tutarları temel para biriminizde göstermek ve ödemeleri kapatmak için kullanılan kurlar. Para ekranları, bir tarihten en çok 7 gün öncesindeki en son kuru kullanır.",
+    "readOnly": "Döviz kurlarını finans ve sahip kaydeder.",
+    "add": "Kur ekle",
+    "import": "Kurları yapıştır",
+    "latest": "Parite başına en son kur",
+    "asOf": "{date} tarihi itibarıyla",
+    "col": {
+      "date": "Tarih",
+      "pair": "Parite",
+      "rate": "Kur",
+      "inverse": "Ters",
+      "source": "Kaynak"
+    },
+    "sources": {
+      "manual": "Elle girildi",
+      "bank": "Banka kuru",
+      "reference": "Referans kuru"
+    },
+    "filterBase": "Şuradan",
+    "filterQuote": "Şuraya",
+    "any": "Herhangi",
+    "clear": "Temizle",
+    "empty": "Henüz döviz kuru yok. Bankanızın verdiği kurları ekleyin.",
+    "noneForPair": "Bu parite için kur yok.",
+    "correct": "Kuru düzelt",
+    "correctTitle": "{pair} kurunu düzelt",
+    "drawerBody": "Parite, tarih ve kaynak başına bir kur. Aynı parite, tarih ve kaynak yeniden kaydedilirse üzerine yazılır.",
+    "fields": {
+      "base": "Şuradan",
+      "quote": "Şuraya",
+      "rate": "1 {base} = ? {quote}",
+      "date": "Kur tarihi",
+      "source": "Kaynak"
+    },
+    "rateHint": "En fazla 8 ondalık, tam olarak verildiği gibi.",
+    "inverseHint": "1 {quote} = {rate} {base}",
+    "errors": {
+      "same": "İki farklı para birimi seçin.",
+      "quote": "Çevireceğiniz para birimini seçin.",
+      "rate": "84.62 gibi sıfırdan büyük bir kur girin.",
+      "date": "Kurun hangi tarih için olduğunu seçin."
+    },
+    "jumpTitle": "Bu sayıyı kontrol edin",
+    "jumpConfirm": "Bu kadar farklı bir kuru kaydetmek, çevrilen tutarları yanlış gösterebilir. Yalnızca doğruysa kaydedin.",
+    "save": "Kuru kaydet",
+    "saveCorrection": "Düzeltmeyi kaydet",
+    "saveAnyway": "Yine de kaydet",
+    "inUse": "Bu kurla bir ödeme eşleştirildi; bu yüzden değiştirilemez. Bunun yerine yeni bir kur kaydedin.",
+    "archiveTitle": "{pair} kuru ({date}) arşivlensin mi?",
+    "archiveConfirm": "Kuru arşivle",
+    "archiveBody": "Dönüşümler artık bunu kullanmaz. Eşleştirilmiş ödemeler kendi kurunu korur.",
+    "archived": "Kur arşivlendi",
+    "importTitle": "Kurları yapıştır",
+    "importBody": "Satır başına bir kur: tarih, şuradan, şuraya, kur. Sütunları bir tablodan ya da bankanızın e-postasından kopyalayın.",
+    "pasteLabel": "Kurlar",
+    "parsed": "{count, plural, =0 {Henüz kur okunmadı} one {# kur hazır} other {# kur hazır}}",
+    "lineError": "{line}. satır: {message}",
+    "importN": "{count, plural, =0 {Kurları kaydet} one {# kur kaydet} other {# kur kaydet}}",
+    "imported": "{count, plural, one {# kur kaydedildi} other {# kur kaydedildi}}"
+  },
+  "packs": {
+    "intro": "Bir ülke paketi, bir ülkenin kimliklerini, beyannamelerini, teşvik programlarını ve tarihli kurallarını tutar. Ana paketiniz her zaman açıktır; gönderdiğiniz ülkelerin paketlerini açın.",
+    "readOnly": "Paketleri sahipler ve yöneticiler açar ya da kapatır.",
+    "search": "Paketlerde ara",
+    "searchPlaceholder": "Ülke ya da kod",
+    "enabledCount": "{count, plural, =0 {Yalnızca ana paketiniz} one {# hedef paket açık} other {# hedef paket açık}}",
+    "noMatch": "Bu aramayla eşleşen paket yok.",
+    "home": "Ana",
+    "realises": "ihracat bedellerini takip eder",
+    "summary": "{currency} · {params, plural, =0 {tarihli kural yok} one {# tarihli kural} other {# tarihli kural}} · {programmes, plural, =0 {teşvik programı yok} one {# teşvik programı} other {# teşvik programı}}",
+    "toggle": "{name} paketini kullan",
+    "homeLocked": "{name} ana paketinizdir ve açık kalır",
+    "turnedOn": "{name} paketi açık: belgeleri ve denetimleri artık uygulanır",
+    "turnedOff": "{name} paketi kapalı",
+    "drawerBody": "Bu paketin eklediği şeyler: kimlikler, beyannameler, programlar ve zamanla değişen kurallar.",
+    "currency": "Para birimi",
+    "tariff": "Tarife",
+    "customsSystems": "Gümrük sistemleri",
+    "verifyTitle": "Kaynakla karşılaştırılacak {count, plural, one {# değer} other {# değer}}",
+    "taxIds": "Vergi numaraları",
+    "registrations": "Kayıtlar",
+    "declarations": "Beyannameler",
+    "programmes": "Teşvik programları",
+    "realisation": "İhracat bedelleri",
+    "remittance": "Gelen havaleler",
+    "parameters": "Tarihli kurallar",
+    "notes": "Notlar",
+    "months": "Tahsil için {count, plural, one {# ay} other {# ay}}",
+    "sources": "Kaynaklar: {list}",
+    "range": "{from} – {to}",
+    "since": "Başlangıç: {date}",
+    "until": "Bitiş: {date}",
+    "always": "Bitiş tarihi yok",
+    "announced": "Duyuruldu: {value}, {when}",
+    "before": "Önceki: {value}, {when}",
+    "requiredDocuments": "Gerekli belgeler",
+    "fiscalYear": "Mali yıl başlar",
+    "direction": {
+      "export": "İhracatlar",
+      "import": "İthalatlar"
+    }
+  },
+  "locations": {
+    "intro": "Çalıştığınız ve sevk ettiğiniz yerler: her tüzel kişiliğin ofisleri, şubeleri, tesisleri ve depoları. Vergi kayıtları her tesiste gösterilir ve Kayıtlar altında yönetilir.",
+    "readOnly": "Tesisleri sahipler ve yöneticiler yönetir.",
+    "add": "Tesis ekle",
+    "addConfirm": "Tesis ekle",
+    "editTitle": "{name} düzenle",
+    "actionsFor": "{name} için işlemler",
+    "kinds": {
+      "head_office": "Merkez ofis",
+      "branch": "Şube",
+      "plant": "Tesis",
+      "warehouse": "Depo",
+      "other": "Diğer",
+      "office": "Ofis",
+      "factory": "Fabrika"
+    },
+    "sections": {
+      "address": "Adres",
+      "contact": "İletişim",
+      "tax": "Bu tesis için vergi kaydı"
+    },
+    "fields": {
+      "name": "Tesis adı",
+      "kind": "Tür",
+      "country": "Ülke",
+      "code": "Kod",
+      "entity": "Tüzel kişilik",
+      "timezone": "Saat dilimi",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "notes": "Notlar",
+      "port": "Olağan liman",
+      "taxIdType": "Kimlik türü",
+      "taxId": "Numara",
+      "registered": "Bu kayıtlı merkez ofistir"
+    },
+    "placeholders": {
+      "name": "Ankleshwar fabrikası"
+    },
+    "help": {
+      "code": "Tüzel kişilik içinde benzersiz kısa bir kod.",
+      "port": "Bu tesisten yapılan sevkiyatlar varsayılan olarak bu limana ya da ICD'ye gider.",
+      "taxId": "Ülke paketine karşı denetlenir; Hindistan'da GSTIN'in eyaleti tesisle eşleşmelidir.",
+      "registered": "Yalnızca bir tesis kayıtlı merkez ofis olabilir."
+    },
+    "archiveTitle": "{name} arşivlensin mi?",
+    "archiveConfirm": "Tesisi arşivle",
+    "archiveBody": "Yeni sevkiyatlarda önerilmez.",
+    "empty": {
+      "title": "Henüz tesis yok",
+      "body": "Ofislerinizi, fabrikalarınızı ve depolarınızı ekleyin; böylece sevkiyatlar ve belgeler doğru adresi ve vergi numarasını seçer."
+    },
+    "filters": {
+      "label": "Tesisleri filtrele",
+      "search": "Ad, kod ya da şehre göre ara",
+      "kind": "Tür",
+      "allKinds": "Tüm türler",
+      "country": "Ülke",
+      "allCountries": "Tüm ülkeler",
+      "entity": "Tüzel kişilik",
+      "allEntities": "Tüm tüzel kişilikler",
+      "showArchived": "Arşivlenenleri göster",
+      "clear": "Filtreleri temizle"
+    },
+    "view": "Ayrıntıları gör",
+    "archivedBadge": "Arşivlendi",
+    "loadMore": "Daha fazla göster",
+    "noMatch": {
+      "title": "Eşleşen tesis yok",
+      "body": "Farklı bir arama deneyin ya da filtreleri temizleyin."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Tesisi düzenle",
+      "registrations": "Kayıtlar",
+      "noRegistrations": "Bu tesiste henüz kayıt yok.",
+      "manageRegistrations": "Kayıtları yönet",
+      "validTo": "Bitiş: {date}",
+      "status": {
+        "active": "Etkin",
+        "expiring": "Yakında sona erecek",
+        "expired": "Süresi doldu",
+        "not_yet_valid": "Henüz geçerli değil"
+      }
+    },
+    "inUse": "Açık işler ya da kayıtlar hâlâ bu tesisi kullanıyor:",
+    "registeredOffice": "Kayıtlı merkez ofis",
+    "makeRegistered": "Kayıtlı merkez ofis yap",
+    "nowRegistered": "{name} artık kayıtlı merkez ofis",
+    "shipsFrom": "Sevk edilen yer"
+  },
+  "audit": {
+    "subjects": {
+      "tenant": "Şirket",
+      "company_registration": "Kayıt",
+      "company_bank_account": "Banka hesabı",
+      "membership": "Kullanıcı",
+      "invitation": "Davet",
+      "approval_limits": "Onay limitleri",
+      "numbering_series": "Numaralandırma",
+      "payment_term": "Ödeme koşulu",
+      "document_template": "Belge şablonu",
+      "message_template": "Mesaj şablonu",
+      "fx_rate": "Döviz kuru",
+      "rule_pack": "Kural paketi",
+      "rule_suggestion": "Kural önerisi",
+      "check_rule": "Belge denetimi",
+      "integration": "Entegrasyon",
+      "import": "İçe aktarma",
+      "export": "Dışa aktarma",
+      "tenant_data_request": "Çalışma alanı verisi",
+      "location": "Tesis",
+      "role": "Rol",
+      "shipment": "Sevkiyat",
+      "party": "Cari",
+      "invoice": "Fatura",
+      "document": "Belge"
+    },
+    "intro": "Çalışma alanındaki her değişiklik: bunu kimin yaptığı (bir kişi, yapay zekâ ya da sistem), ne zaman ve alan alan neyin değiştiği. Girdiler düzenlenemez ya da silinemez.",
+    "export": "CSV dışa aktar",
+    "search": "Günlükte ara",
+    "searchPlaceholder": "Neyin değiştiğini ara",
+    "kind": "Kim",
+    "kinds": {
+      "all": "Tümü",
+      "human": "Kişiler",
+      "ai": "Yapay zekâ",
+      "system": "Sistem"
+    },
+    "person": "Kişi",
+    "anyone": "Herkes",
+    "record": "Kayıt türü",
+    "anyRecord": "Herhangi bir kayıt",
+    "clear": "Filtreleri temizle",
+    "loadedOnly": "Arama ve Kim filtresi yalnızca şu ana kadar yüklenen girdilere uygulanır. Daha geriye bakmak için daha fazla yükleyin.",
+    "noMatch": "Bu filtrelerle eşleşen girdi yok.",
+    "empty": "Henüz hiçbir şey değişmedi.",
+    "loadMore": "Daha eski girdileri yükle",
+    "someone": "Biri",
+    "ai": "Yapay zekâ",
+    "system": "EximFlow",
+    "seeRun": "Yapay zekâ çalışmasını gör",
+    "changes": "{count, plural, one {# değişiklik} other {# değişiklik}}",
+    "hidden": "Değişti (rolünüz için gizli)"
+  },
+  "security": {
+    "intro": "Kişilerin bu çalışma alanında nasıl oturum açtığı, verilerin nerede durduğu ve oturum açık olan cihazlarınız.",
+    "readOnly": "Oturum açma politikasını yalnızca bir sahip değiştirir.",
+    "policy": {
+      "title": "Oturum açma politikası",
+      "meta": "Bu çalışma alanındaki herkes için geçerlidir"
+    },
+    "twoFactor": "İki adımlı oturum açma zorunlu olsun",
+    "twoFactorHelp": "Herkes oturum açmayı bir kimlik doğrulayıcı uygulaması ya da geçiş anahtarıyla onaylar.",
+    "lockOut": "{count, plural, one {# kişi} other {# kişi}} henüz iki adımlı oturum açmayı kurmadı. Devam etmeden önce bunu kurmaları istenir.",
+    "methods": "Oturum açma yolları",
+    "methodsError": "En az bir oturum açma yolu bırakın.",
+    "methodNames": {
+      "password": "E-posta ve parola",
+      "email_code": "E-posta kodu",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "saml_sso": "Tek oturum açma (SAML)"
+    },
+    "sessionLength": "İnsanlar şu süreden sonra oturumdan çıkarılır",
+    "sessionHelp": "Hareketsizlik süresi. Paylaşılan bilgisayarlarda kısa olması daha güvenlidir.",
+    "hours": "{count, plural, one {# saat} other {# saat}}",
+    "days": "{count, plural, one {# gün} other {# gün}}",
+    "region": "Veri bölgesi",
+    "training": "Yapay zekâ modellerini eğitmek için kullanılır",
+    "trainingValue": "Hiçbir zaman. Verileriniz yalnızca işinizi yapmak için kullanılır.",
+    "save": "Politikayı kaydet",
+    "saved": "Oturum açma politikası kaydedildi",
+    "conflict": "Politikayı başka biri değiştirdi. Değişikliği görmek için yeniden yükleyin.",
+    "sessions": {
+      "title": "Oturum açık olduğunuz yerler",
+      "meta": "Yalnızca sizin cihazlarınız",
+      "device": "{device} · {browser}",
+      "thisDevice": "Bu cihaz",
+      "activeNow": "şu anda etkin",
+      "lastActive": "son etkinlik {when}",
+      "signOut": "Oturumu kapat",
+      "signedOut": "{device} cihazından oturum kapatıldı",
+      "signOutOthers": "Diğer her yerde oturumu kapat",
+      "allOut": "Diğer cihazlarınızdan oturum kapatıldı",
+      "unknownDevice": "Bilinmeyen cihaz",
+      "unknownLocation": "Bilinmeyen konum",
+      "loadFailed": "Oturum açık olduğunuz yerler yüklenemedi. Yeniden deneyin."
+    },
+    "danger": {
+      "title": "Çalışma alanını sil",
+      "meta": "Yalnızca sahipler",
+      "body": "30 günlük bir bekleme süresinden sonra her kaydı, dosyayı ve mesajı kaldırır. Verilerinize ihtiyacınız olabilirse önce tam bir dışa aktarma indirin."
+    },
+    "twoStep": {
+      "on": "İki adımlı oturum açma artık zorunlu",
+      "off": "İki adımlı oturum açma artık zorunlu değil",
+      "confirmTitle": "Herkes için iki adımlı oturum açma zorunlu olsun mu?",
+      "confirmBody": "İki adımlı oturum açmayı kurmamış olan herkes bir sonraki işleminde oturumdan çıkarılır ve devam etmeden önce kurması istenir.",
+      "confirm": "Zorunlu yap",
+      "ownFirst": "Önce kendi hesabınızda iki adımlı oturum açmayı kurun, sonra yeniden oturum açın. Kendi oturum açmanız bunu kullanmıyorsa zorunlu kılamazsınız."
+    },
+    "readOnlyAdmins": "Oturum açma politikasını sahipler ve yöneticiler değiştirir.",
+    "sso": "Tek oturum açma",
+    "sessionsManagedElsewhere": "Cihazlarınız ve oturum açmalarınız hesap ayarlarınızda yönetilir."
+  },
+  "billing": {
+    "intro": "Planınız, bu dönemde kullandıklarınız ve faturalarınız.",
+    "currentPlan": "Mevcut plan",
+    "status": {
+      "trialing": "Deneme",
+      "active": "Etkin",
+      "past_due": "Ödeme bekleniyor",
+      "cancelled": "İptal edildi"
+    },
+    "per": {
+      "month": "aylık",
+      "year": "yıllık"
+    },
+    "renews": "Yenileme: {date}",
+    "trial": "{count, plural, =0 {Deneme süreniz bugün bitiyor} one {Deneme süresinden # gün kaldı} other {Deneme süresinden # gün kaldı}}",
+    "trialBody": "Deneme süresinden sonra çalışma alanınızın çalışmaya devam etmesi için bir ödeme yöntemi ekleyin.",
+    "pastDue": "Son ödemeniz gerçekleşmedi",
+    "pastDueBody": "Kesinti yaşamamak için ödeme yöntemini güncelleyin.",
+    "paymentMethod": "Ödeme yöntemi",
+    "card": "{brand}, son dört hanesi {last4}, son kullanma {expires}",
+    "email": "Fatura e-postası",
+    "changePlan": "Planı ya da ödeme yöntemini değiştirmek için bize yazın. Kendi kendine faturalandırma yakında geliyor.",
+    "usage": "Bu dönemdeki kullanım",
+    "period": "{from} – {to}",
+    "seats": "Koltuklar",
+    "shipments": "Etkin sevkiyatlar",
+    "aiRuns": "Yapay zekâ çalışmaları",
+    "ofIncluded": "{used} / {included}",
+    "extraSeats": "Planınızın üstünde {count, plural, one {# koltuk} other {# koltuk}}",
+    "aiNote": "Planınızda jeton başına ücret yoktur.",
+    "invoices": "Faturalar",
+    "noInvoices": "Henüz fatura yok.",
+    "olderInvoices": "Daha eski faturaları göster",
+    "downloadInvoice": "{number} numaralı faturayı indir",
+    "invoiceStatus": {
+      "paid": "Ödendi",
+      "open": "Açık",
+      "void": "Geçersiz"
+    }
+  },
+  "rulePacks": {
+    "intro": "Kural paketleri, bir sevkiyatın hangi belgelere ihtiyaç duyduğunu belirler: hangi hatlar için, ne zaman ve kimden. Taslağı düzenleyin, bir hatta test edin, sonra yeni bir sürüm yayımlayın; sevkiyatlar o andan itibaren onu kullanır.",
+    "readOnly": "Kural paketlerini sahipler ve yöneticiler değiştirir.",
+    "newPack": "Yeni kural paketi",
+    "create": "Paket oluştur",
+    "allPacks": "Tüm paketler",
+    "packCount": "{count, plural, one {# paket} other {# paket}}",
+    "suggestionsBadge": "{count} öneri",
+    "tabs": {
+      "label": "Göster",
+      "packs": "Kural paketleri",
+      "checks": "Belge denetimleri"
+    },
+    "origin": {
+      "starter": "Başlangıç",
+      "custom": "Özel"
+    },
+    "state": {
+      "draftOnly": "Taslak, yayımlanmadı",
+      "withDraft": "v{version} + taslak",
+      "published": "Yayımlandı v{version}"
+    },
+    "fields": {
+      "name": "Ad",
+      "code": "Kod",
+      "jurisdiction": "Geçerli olduğu yer",
+      "description": "Açıklama"
+    },
+    "placeholders": {
+      "name": "Vietnam gıda ve tarım"
+    },
+    "help": {
+      "code": "Kısa ve benzersiz, ör. vn_agri.",
+      "jurisdiction": "Bir ülke kodu, bir bölge (EU, GCC, ASEAN, USMCA) ya da _global."
+    },
+    "errors": {
+      "code": "Harf, rakam, . _ ya da - kullanın (en fazla 40)."
+    },
+    "empty": {
+      "title": "Henüz kural paketi yok",
+      "body": "Başlangıç paketleriyle başlayın: temel ticaret belgeleri, AB, ABD, GCC ve daha fazlası. Bunları düzenleyebilir ya da kendinizinkini yazabilirsiniz.",
+      "install": "Başlangıç paketlerini kur",
+      "installed": "Başlangıç paketleri kuruldu"
+    },
+    "stages": {
+      "planning": "Planlama",
+      "booking": "Rezervasyon",
+      "docs": "Belgeler",
+      "customs": "Gümrük",
+      "at_sea": "Denizde",
+      "arrived": "Varış yaptı",
+      "payment": "Ödeme"
+    },
+    "providers": {
+      "seller": "Satıcı",
+      "buyer": "Alıcı",
+      "supplier": "Tedarikçi",
+      "forwarder": "Nakliye komisyoncusu",
+      "carrier": "Taşıyıcı",
+      "broker": "Gümrük müşaviri",
+      "authority": "Yetkili kurum",
+      "inspection_agency": "Denetim kuruluşu",
+      "insurer": "Sigortacı",
+      "bank": "Banka",
+      "us": "Biz",
+      "exporter": "İhracatçı",
+      "importer": "İthalatçı"
+    },
+    "levels": {
+      "mandatory": "Zorunlu",
+      "conditional": "Duruma göre"
+    },
+    "sides": {
+      "any": "Her iki taraf",
+      "origin": "Çıkış tarafı",
+      "destination": "Varış tarafı"
+    },
+    "directions": {
+      "export": "İhracat",
+      "import": "İthalat"
+    },
+    "modes": {
+      "sea": "Deniz",
+      "air": "Hava",
+      "road": "Kara",
+      "rail": "Demiryolu",
+      "multimodal": "Çoklu taşıma"
+    },
+    "categories": {
+      "chemicals": "Kimyasallar",
+      "pharma": "Eczacılık",
+      "textiles": "Tekstil",
+      "agri": "Tarım",
+      "food": "Gıda",
+      "engineering": "Mühendislik",
+      "ceramics": "Seramik",
+      "electronics": "Elektronik",
+      "other": "Diğer"
+    },
+    "flags": {
+      "dangerous_goods": "Tehlikeli madde",
+      "perishable": "Bozulabilir",
+      "organic": "Organik",
+      "plant_origin": "Bitkisel menşeli",
+      "animal_origin": "Hayvansal menşeli",
+      "food": "Gıda",
+      "pharma_api": "Eczacılık etken maddesi",
+      "childrens_product": "Çocuk ürünü",
+      "metal_scrap": "Metal hurda",
+      "temperature_controlled": "Sıcaklık kontrollü"
+    },
+    "payments": {
+      "advance": "Avans",
+      "lc_sight": "Görüldüğünde akreditif",
+      "lc_usance": "Vadeli akreditif",
+      "dp": "D/P",
+      "da": "D/A",
+      "open_account": "Açık hesap",
+      "mixed": "Karışık"
+    },
+    "packing": {
+      "wood": "Ahşap",
+      "non_wood": "Ahşap değil",
+      "mixed": "Karışık"
+    },
+    "tri": {
+      "any": "Fark etmez",
+      "yes": "Evet",
+      "no": "Hayır"
+    },
+    "editor": {
+      "editingDraft": "v{version} taslağı düzenleniyor · başlangıç: {when}",
+      "publishedMeta": "Yayımlandı v{version} · {when}",
+      "empty": "Henüz kural yok",
+      "test": "Bir hatta test et",
+      "versions": "Sürümler",
+      "publish": "v{version} yayımla",
+      "rules": "{count, plural, one {# kural} other {# kural}}",
+      "addRule": "Kural ekle",
+      "noRules": "Henüz kural yok. Bu paketin istediği ilk belgeyi ekleyin.",
+      "lead": "{count, plural, one {# gün önce} other {# gün önce}}",
+      "dependencies": "Belge sırası",
+      "dependenciesMeta": "Bir belge, başka bir belgenin verisini bekleyebilir",
+      "cycle": "Bu belgeler birbirini bekliyor: {path}. Bağlantılardan birini kaldırın.",
+      "dependsOn": "{doc} için önce {on} gerekli",
+      "noDependencies": "Sıra belirlenmedi: belgeler herhangi bir sırayla hazırlanabilir.",
+      "document": "Belge",
+      "needsFirst": "Önce gereken",
+      "choose": "Seçin",
+      "addDependency": "Ekle",
+      "ruleSaved": "{name} taslağa kaydedildi",
+      "archiveTitle": "{name} arşivlensin mi?",
+      "archiveConfirm": "Paketi arşivle",
+      "archiveBody": "Sevkiyatlar onu yeni gereksinimler için kullanmayı bırakır. Geri yüklenebilir."
+    },
+    "diff": {
+      "none": "Kurallarda değişiklik yok.",
+      "added": "Eklendi",
+      "changed": "Değiştirildi",
+      "removed": "Kaldırıldı"
+    },
+    "publish": {
+      "title": "Sürüm {version} yayımla",
+      "body": "Yeni ve açık sevkiyatlar bundan sonra bu sürümü kullanır. Önceden düzenlenmiş belgeler değişmez.",
+      "changes": "v{from} sonrasındaki değişiklikler",
+      "notes": "Ne değişti ve neden",
+      "notesPlaceholder": "Vietnam artık ahşap paletlerde bitki sağlık sertifikası istiyor.",
+      "confirm": "v{version} yayımla",
+      "done": "{name} v{version} yayımlandı",
+      "conflict": "Bu paketi başka biri değiştirdi. Yeniden yükleyin, sonra yayımlayın."
+    },
+    "test": {
+      "title": "Bir hatta test et",
+      "body": "Yayımlanmadan önce, aşağıdaki hatta sürüm {version} (varsa taslak) çalıştırılır.",
+      "from": "Nereden",
+      "to": "Nereye",
+      "mode": "Taşıma",
+      "incoterm": "Incoterm",
+      "payment": "Ödeme",
+      "hs": "HS kodları",
+      "flags": "Ürün özellikleri",
+      "wood": "Ahşap ambalaj (palet, sandık)",
+      "preference": "Tercihli menşe talep edildi",
+      "result": "{count, plural, =0 {Belge yok} one {# belge gerekli} other {# belge gerekli}}",
+      "none": "Bu paket bu hatta hiçbir belge istemiyor.",
+      "after": "{list} sonrasında"
+    },
+    "versions": {
+      "title": "{name} sürümleri",
+      "version": "Sürüm {version}",
+      "published": "{date} tarihinde yayımlandı",
+      "draft": "Taslak"
+    },
+    "rule": {
+      "newTitle": "Yeni kural",
+      "editTitle": "{name} kuralını düzenle",
+      "description": "Koşullar bir sevkiyatla eşleştiğinde bu belge gerekli olur.",
+      "save": "Taslağa kaydet",
+      "fields": {
+        "name": "Kural adı",
+        "key": "Anahtar",
+        "document": "Belge",
+        "stage": "Gerekli olduğu aşama",
+        "provider": "Sağlayan",
+        "level": "Gereksinim",
+        "side": "Hangi taraf",
+        "lead": "Süre (gün)",
+        "active": "Etkin",
+        "note": "Ekip için not",
+        "source": "Kaynak",
+        "directions": "Yön",
+        "destCountries": "Varış ülkeleri",
+        "destRegions": "Varış bölgeleri",
+        "originCountries": "Çıkış ülkeleri",
+        "originRegions": "Çıkış bölgeleri",
+        "hs": "Şununla başlayan HS kodları",
+        "categories": "Ürün kategorileri",
+        "flagsAny": "Şu özelliklere sahip ürünler",
+        "incoterms": "Incoterm'ler",
+        "payments": "Ödeme yöntemleri",
+        "modes": "Taşıma",
+        "packing": "Ambalaj",
+        "lc": "Akreditif kapsamında",
+        "preference": "Tercihli menşe talep edildi"
+      },
+      "placeholders": {
+        "name": "Vietnam'a ahşap paletler için bitki sağlık sertifikası",
+        "source": "Genelge 15/2018/TT-BNNPTNT"
+      },
+      "help": {
+        "key": "Bir kez belirleyin; sürümler kuralları anahtara göre karşılaştırır.",
+        "lead": "Aşamadan kaç gün önce hazır olmalı.",
+        "hs": "Önek ya da aralık, virgülle ayrılmış: 29, 3301, 8501-8504."
+      },
+      "conditions": "Şu durumda uygulanır",
+      "conditionsHelp": "Herhangi bir sevkiyatla eşleşmesi için bir alanı boş bırakın.",
+      "chooseDocument": "Bir belge seçin",
+      "errors": {
+        "name": "Kuralı adlandırın.",
+        "rule_key": "Küçük harf, rakam, . _ veya - kullanın (2 ila 100); anahtarlar paket içinde benzersiz olmalı.",
+        "document_type_code": "Bu kuralın istediği belgeyi seçin.",
+        "needed_by_stage": "Ne zaman gerektiğini seçin.",
+        "provider": "Kimin sağlayacağını seçin.",
+        "lead_time_days": "Süre 0 ila 365 gün arasında olmalı."
+      }
+    },
+    "ai": {
+      "title": "{count, plural, one {# önerilen kural} other {# önerilen kural}}",
+      "label": "Sevkiyatlarınızdan yapay zekâ tarafından önerildi",
+      "addTo": "Ekle",
+      "choosePack": "Bir paket seçin",
+      "into": "{pack} taslağına gider",
+      "add": "Taslağa ekle",
+      "editFirst": "Önce düzenle",
+      "reject": "Reddet",
+      "accepted": "{pack} taslağına eklendi. Kullanmak için yayımlayın.",
+      "footer": "Kabul etmek kuralı bir taslağa ekler. Biri yayımlayana kadar sevkiyatlarda hiçbir şey değişmez.",
+      "rejectTitle": "Bu öneri reddedilsin mi?",
+      "rejectBody": "Nedenini yazın ki yapay zekâ bir dahaki sefere daha iyi kurallar önersin.",
+      "reason": "Neden",
+      "reasonPlaceholder": "Paletler ısıl işlemden geçip damgalandığında Vietnam bunu istemiyor.",
+      "rejectConfirm": "Öneriyi reddet",
+      "rejected": "Öneri reddedildi"
+    },
+    "checks": {
+      "title": "Belge denetimleri",
+      "meta": "Belge denetimi, bir sevkiyatın belgeleri arasında neyi karşılaştırır",
+      "lcOnly": "Yalnızca akreditif",
+      "severity": "Önem derecesi",
+      "saved": "Denetim güncellendi",
+      "toggle": "{name} kullan",
+      "on": "{name} açık",
+      "off": "{name} kapalı",
+      "severities": {
+        "blocking": "Göndermeyi engeller",
+        "warning": "Uyarır",
+        "info": "Yalnızca not düşer"
+      },
+      "operators": {
+        "exact": "tam olarak eşleşmeli",
+        "normalized_text": "eşleşmeli (büyük/küçük harf ve boşluklar yok sayılır)",
+        "fuzzy_text": "yakın olmalı",
+        "numeric_tolerance": "bir tolerans içinde eşleşmeli",
+        "as_set": "herhangi bir sırada aynı öğeler",
+        "date_order": "tarihler sırada olmalı",
+        "presence": "bulunmalı",
+        "lc_term": "akreditife uygun olmalı",
+        "consistency": "tutarlı olmalı"
+      }
+    }
+  },
+  "integrations": {
+    "intro": "{count, plural, =0 {Henüz bağlı bir şey yok.} one {# bağlantı.} other {# bağlantı.}} Yapay zekâ yalnızca burada bağladığınız şeylerle çalışır ve biri onaylamadan hiçbir şey gönderilmez.",
+    "readOnly": "Sahipler ve yöneticiler hizmetleri bağlar.",
+    "categories": {
+      "email": "E-posta",
+      "messaging": "Mesajlaşma",
+      "accounting": "Muhasebe",
+      "carriers": "Taşıyıcılar ve takip",
+      "storage": "Dosyalar"
+    },
+    "states": {
+      "connected": "Bağlı",
+      "connecting": "Bağlantının tamamlanması bekleniyor",
+      "needs_attention": "Yeniden bağlanmalı",
+      "not_connected": "Bağlı değil",
+      "unavailable": "Henüz kullanılamıyor"
+    },
+    "planned": {
+      "quickbooks": "Faturaları ve ödemeleri QuickBooks Online'a aktarın.",
+      "xero": "Faturaları ve ödemeleri Xero'ya aktarın.",
+      "zoho_books": "Faturaları ve ödemeleri Zoho Books'a aktarın.",
+      "google_drive": "Sevkiyat dosyalarını Drive'ınızda tutun.",
+      "carrier_tracking": "Konteynerleri ve gemileri doğrudan taşıyıcılardan izleyin."
+    },
+    "pendingAccount": "Hesap henüz onaylanmadı",
+    "synced": "{when} senkronize edildi",
+    "connect": "{name} bağla",
+    "finish": "Bağlantıyı tamamla",
+    "reconnect": "Yeniden bağla",
+    "sync": "Şimdi senkronize et",
+    "syncStarted": "Senkronizasyon başladı",
+    "disconnect": "Bağlantıyı kes",
+    "connected": "{name} bağlandı",
+    "notAvailable": "Bu çalışma alanında henüz kullanılamıyor",
+    "disconnectTitle": "{name} bağlantısı kesilsin mi?",
+    "disconnectBody": "Yeni mesajlar gelmeyi durdurur ve bu hesaptan taslaklar gönderilemez. EximFlow'da zaten olan mesajlar kalır.",
+    "disconnected": "{name} bağlantısı kesildi",
+    "footer": "Her kişi kendi posta kutusunu bağlar; EximFlow, mesajları ticarete eklemek için gereken kısmı okur. Yanıtlar ve takip mesajları sizin için taslak olarak hazırlanır ve yalnızca onaydan sonra gönderilir.",
+    "tally": {
+      "company": "Yazılan şirket: {company}",
+      "noCompany": "Köprü kurulmadı",
+      "lastSync": "son senkronizasyon {when}",
+      "failed": "{count, plural, one {# başarısız} other {# başarısız}}",
+      "syncNow": "Şimdi senkronize et",
+      "syncing": "Senkronizasyon sıraya alındı",
+      "open": "Tally ayarları"
+    }
+  },
+  "tally": {
+    "bridge": {
+      "online": "Köprü çevrimiçi",
+      "offline": "Köprü çevrimdışı",
+      "never_connected": "Bağlı değil"
+    }
+  },
+  "logic": {
+    "common": {
+      "currency": "Bir para birimi seçin.",
+      "street": "Sokak adresini girin.",
+      "city": "Şehri girin.",
+      "country": "Ülkeyi seçin.",
+      "unlocode": "Limanın UN/LOCODE kodunu kullanın, ör. INNSA."
+    },
+    "company": {
+      "signatory_fields": "Her imzacının adı ve unvanı olmalı.",
+      "one_default": "Tam olarak bir imzacıyı varsayılan olarak işaretleyin.",
+      "name": "İnsanların şirketi tanıdığı adı girin.",
+      "legal_name": "Kayıtlı yasal adı girin.",
+      "timezone": "{zone} tanıdığımız bir saat dilimi değil (Asia/Kolkata gibi bir IANA adı kullanın).",
+      "fy_month": "Mali yılınızın başladığı ayı seçin.",
+      "trade_roles": "En az birini seçin: ihracatçı, ithalatçı ya da tüccar.",
+      "image_type": "Bir PNG ya da JPEG görsel yükleyin.",
+      "image_size": "Görsel {kb} KB sınırını aşıyor."
+    },
+    "limits": {
+      "owner_threshold": "{amount} {currency} ve üzeri ödemeler sahibin onayını gerektirir.",
+      "no_limit": "Bu kişi ya da rolü için bir onay limiti belirlenmedi.",
+      "currency_mismatch": "Limit {limit} cinsinden; bu değer {value} cinsinden.",
+      "over_limit": "{amount} {currency} limitinin üzerinde.",
+      "margin_below": "{margin}% marj, çalışma alanının {floor}% alt sınırının altında. Fiyatı yükseltin ya da bir sahipten alt sınırı düşürmesini isteyin.",
+      "owner_row": "Sahipler limit olmadan onaylar.",
+      "role_twice": "Her rol için bir limit belirleyin ({role} iki kez var).",
+      "amount_min": "Sıfır ya da daha büyük bir tutar girin.",
+      "floor_range": "0 ile 99,99 arasında bir yüzde girin.",
+      "amount_positive": "Sıfırdan büyük bir tutar girin."
+    },
+    "bank": {
+      "bic_format": "Bu SWIFT/BIC geçerli değil (8 ya da 11 karakter: banka, ülke, konum).",
+      "bic_country": "Bu SWIFT/BIC {bic} için, ama hesap {account} ülkesinde.",
+      "ifsc": "IFSC 11 karakterdir: 4 harf, bir sıfır, sonra 6 harf ya da rakam.",
+      "aba_length": "ABA yönlendirme numarası 9 rakamdır.",
+      "aba_check": "Bu ABA yönlendirme numarasının kontrol basamağı uyuşmuyor.",
+      "account_number": "Hesap numarası 4 ila 34 harf ve rakamdan oluşur.",
+      "iban_start": "bir IBAN bir ülke koduyla ve iki kontrol basamağıyla başlar",
+      "iban_length": "IBAN uzunluğu {country} için {length} karakter olmalı",
+      "iban_check": "kontrol basamakları uyuşmuyor",
+      "iban_invalid": "Bu IBAN geçerli değil: {reason}",
+      "label": "Hesaba tanıyacağınız bir ad verin.",
+      "bank_name": "Bankanın adını girin.",
+      "holder": "Hesap sahibini bankanın kayıtlarındaki gibi girin.",
+      "currency": "Hesabın para birimini seçin.",
+      "country": "Bankanın ülkesini seçin.",
+      "number_or_iban": "Hesap numarasını ya da IBAN'ı ekleyin."
+    },
+    "rules": {
+      "name": "Kuralı adlandırın.",
+      "key_format": "Küçük harf, rakam, . _ ya da - kullanın (2–100).",
+      "key_taken": "İki kural aynı anahtarı kullanıyor: {key}.",
+      "document": "Bu kuralın istediği belgeyi seçin.",
+      "stage": "Belgenin ne zaman gerektiğini seçin.",
+      "provider": "Kimin sağlayacağını seçin.",
+      "lead_time": "Süre 0 ila 365 gün arasında olmalı.",
+      "country_code": "{code} bir ülke kodu değil.",
+      "pack_code": "Paket kodu harf, rakam, . _ ya da - kullanır (en fazla 40).",
+      "pack_name": "Paketi adlandırın.",
+      "jurisdiction": "Bir ülke, bölge (EU, GCC, ASEAN, USMCA) ya da Global seçin.",
+      "summary": {
+        "every": "Her sevkiyat",
+        "export": "İhracat",
+        "import": "İthalat",
+        "from": "Çıkış: {list}",
+        "to": "Varış: {list}",
+        "not": "{list} dışında",
+        "by": "{list} ile",
+        "packing": "{list} ambalaj",
+        "lc": "akreditif altında",
+        "no_lc": "akreditif yok",
+        "preference": "tercih talep edildi",
+        "no_preference": "tercih yok"
+      }
+    },
+    "messages": {
+      "name": "Şablona bir ad verin.",
+      "body": "Mesajı yazın.",
+      "unknown": "Bu birleştirme alanları yok: {fields}.",
+      "subject_email": "Yalnızca e-posta şablonlarının konusu olur.",
+      "wa_name": "Onaylı şablonun adını kullanın: küçük harf, rakam ve _.",
+      "wa_language": "WhatsApp şablonunun dilini de girin.",
+      "wa_param": "{field} bir birleştirme alanı değil."
+    },
+    "fx": {
+      "jump": "Kur, {date} tarihli kurdan ({rate}) {pct}% farklı. Kaydetmeden önce sayıyı kontrol edin.",
+      "base": "Dönüştürdüğünüz para birimini seçin.",
+      "quote": "Dönüştüreceğiniz para birimini seçin.",
+      "same": "İki farklı para birimi seçin.",
+      "rate": "Kuru girin, ör. 83,33.",
+      "rate_positive": "{pair} kuru sıfırdan büyük olmalı.",
+      "date": "Kurun geçerli olduğu tarihi seçin.",
+      "date_format": "Tarihi YYYY-AA-GG biçiminde yazın."
+    },
+    "numbering": {
+      "too_short": "Şablon en az 6 karakter olmalı, ör. EXP-'{seq:4}'.",
+      "too_long": "Şablonu 80 karakterin altında tutun.",
+      "unknown": "Bilinmeyen yer tutucular: {tokens}.",
+      "one_seq": "Şablonda tam olarak bir '{seq:N}' yer tutucusu olmalı.",
+      "width": "Sıraya 1 ile 9 arasında bir genişlik verin, ör. '{seq:4}'.",
+      "braces": "Süslü parantezler yalnızca yer tutucuların etrafında kullanılabilir.",
+      "lowers": "{from}–{to} aralığındaki numaralar zaten kullanılmış olabilir. Sayacı düşürmek yinelenen referanslara yol açabilir."
+    },
+    "locations": {
+      "name": "Tesise bir ad verin.",
+      "code": "Tesise kısa bir kod verin.",
+      "kind": "Tesisin türünü seçin.",
+      "phone": "Uluslararası biçimi kullanın, ör. +912255500100.",
+      "email": "Geçerli bir e-posta adresi girin.",
+      "timezone": "Bir saat dilimi seçin.",
+      "gstin_state": "Bu GSTIN'in kayıtlı eyaleti: {state}. Tesis ise {region} bölgesinde."
+    },
+    "users": {
+      "make_owner": "Yalnızca bir sahip birini sahip yapabilir.",
+      "change_owner": "Yalnızca bir sahip başka bir sahibi değiştirebilir.",
+      "last_owner": "Bir çalışma alanında en az bir sahip olmalı.",
+      "remove_self": "Kendinizi kaldıramazsınız. Başka bir sahibe ya da yöneticiye sorun.",
+      "remove_owner": "Yalnızca bir sahip başka bir sahibi kaldırabilir.",
+      "invite_owner": "Yalnızca bir sahip başka bir sahibi davet edebilir.",
+      "already_member": "{email} zaten bu çalışma alanının üyesi.",
+      "invitation_open": "{email} için zaten açık bir davet var."
+    },
+    "templates": {
+      "empty": "Şablon boş.",
+      "too_long": "Şablon çok uzun (en fazla 200.000 karakter).",
+      "placeholder_open": "Bir '{{' yer tutucusu '}}' ile kapatılmamış.",
+      "tag_open": "Bir '{%' etiketi '%}' ile kapatılmamış.",
+      "tag_mismatch": "'{%' {tag} '%}' açık bir '{%' {want} '%}' ile eşleşmiyor.",
+      "tag_unclosed": "'{%' {tag} '%}' hiç kapatılmamış.",
+      "letterhead_long": "{line}. satır 300 karakterden uzun."
+    },
+    "onboarding": {
+      "product": "Ne gönderdiğinizi seçin.",
+      "destination": "Nereye gönderdiğinizi seçin.",
+      "hs": "Bir HS bölümü ya da başlığı 2 ila 8 rakamdır."
+    },
+    "registrations": {
+      "required": "{name} girin.",
+      "format": "Bu {name} doğru görünmüyor: {hint}.",
+      "prefix": "{prefix} geçerli bir {name} öneki değil.",
+      "checksum_warn": "{name} kontrol basamağı uyuşmuyor; sertifikayla karşılaştırın.",
+      "checksum": "Bu {name} için kontrol karakteri uyuşmuyor. Yazım hatası olup olmadığını kontrol edin.",
+      "type": "Bu kaydın türünü seçin.",
+      "number": "Numarayı sertifikada göründüğü gibi girin.",
+      "expiry": "{name} sona eriyor: sona erme tarihini ekleyin.",
+      "dates": "Sona erme tarihi başlangıç tarihinden önce olamaz."
+    }
+  },
+  "language": {
+    "machineTranslated": "Makine çevirisi — inceleme sürüyor"
+  },
+  "retention": {
+    "title": "Silindikten sonra saklanır",
+    "meta": "Yasanın saklamamızı istediği kayıtlar ve ne zamana kadar",
+    "empty": "Hiçbir şey saklanmıyor: yasal kayıt yok.",
+    "count": "{count, plural, one {# kayıt} other {# kayıt}}",
+    "until": "{date} tarihine kadar saklanır",
+    "defaultBasis": "EximFlow varsayılanı: {years} yıl",
+    "startAssumed": "başlangıç tarihi varsayıldı"
+  },
+  "residency": {
+    "title": "Veri bölgesi",
+    "meta": "Çalışma alanı barındırma bölgesi: {region}",
+    "metaNone": "Verilerinizin barındırıldığı yer",
+    "empty": "Henüz yasal kuruluş yok.",
+    "entity": "Yasal kuruluş, ülke: {country}",
+    "suggested": "Önerilen bölgeler: {regions}",
+    "noSuggestion": "Bu ülke için önerilen bölge yok.",
+    "mismatch": "Çalışma alanı barındırma bölgesi: {region}. Bu, önerilen bölgelerden ({regions}) biri değil. Yerel kurallarınızın farklı bir bölge gerektirip gerektirmediğini kontrol edin.",
+    "noRules": "Geçerli veri yerleşimi kuralı yok.",
+    "toVerify": "Doğrulanacak kural",
+    "duty": "Veri sorumlusu olarak göreviniz:",
+    "source": "Kaynak {n}"
+  },
+  "signing": {
+    "title": "İmza sertifikası",
+    "help": "Bu imzacının anahtarını ve sertifikasını içeren bir PKCS#12 dosyası (.p12 veya .pfx). \"Dijital imzala\" ile sonlandırılan belgeler bununla imzalanır.",
+    "none": "İmza sertifikası yok",
+    "loading": "İmza sertifikası yükleniyor…",
+    "subject": "Konu",
+    "issuer": "Veren",
+    "validity": "Geçerlilik",
+    "validRange": "{from} – {to}",
+    "fingerprint": "SHA-256 parmak izi",
+    "serial": "Seri numarası",
+    "uploadedOn": "{date} tarihinde yüklendi",
+    "valid": "Geçerli",
+    "expired": "Süresi dolmuş",
+    "file": "Sertifika dosyası",
+    "fileHint": "PKCS#12 (.p12 veya .pfx)",
+    "chosen": "Seçilen: {name}",
+    "password": "Sertifika parolası",
+    "passwordHint": "Dosyayı açmak için bir kez kullanılır. EximFlow bunu saklamaz.",
+    "upload": "Sertifikayı yükle",
+    "replace": "Sertifikayı değiştir",
+    "remove": "Kaldır",
+    "removeLabel": "{name} için imza sertifikasını kaldır",
+    "removeTitle": "{name} için imza sertifikası kaldırılsın mı?",
+    "removeBody": "Belgeler artık bununla imzalanmaz. Sertifika arşivlenir, silinmez.",
+    "removeConfirm": "Sertifikayı kaldır",
+    "removed": "İmza sertifikası kaldırıldı",
+    "saved": "İmza sertifikası kaydedildi",
+    "readOnly": "Yalnızca ayarları yönetebilen kişiler imza sertifikalarını değiştirebilir.",
+    "noAccess": "İmza sertifikalarına erişiminiz yok.",
+    "saveFirst": "Önce bu imzacıyı kaydedin, sonra imza sertifikası ekleyin.",
+    "errors": {
+      "fileRequired": ".p12 veya .pfx dosyası seçin.",
+      "fileType": "PKCS#12 dosyası seçin (.p12 veya .pfx).",
+      "certificate_invalid": "Bu sertifika açılamadı - dosyayı ve parolayı kontrol edin",
+      "certificate_expired": "Bu sertifikanın süresi dolmuş. Hâlâ geçerli olan bir sertifika yükleyin.",
+      "not_signatory": "Yalnızca bu imzacı ya da bir sahip onun adına imzalayabilir.",
+      "sign_requires_final": "Yalnızca sonlandırılmış bir belge imzalanabilir.",
+      "no_certificate": "Bu imzacının imza sertifikası yok."
+    },
+    "summary": "İmza sertifikası: {holder} · geçerlilik sonu {date}",
+    "unavailable": "İmza sertifikası kullanılamıyor"
+  },
+  "holidays": {
+    "intro": "Son tarihler, vade tarihleri ve fatura kontrolleri iş günlerini sayar. Duyurulmuş bir tatil ekleyin ya da limanınızın çalıştığı bir günü işaretleyin. Değişiklik şimdiden geçerli olur ve denetim günlüğünde tutulur.",
+    "readOnly": "Sahipler ve yöneticiler tatilleri değiştirir.",
+    "country": "Ülke",
+    "year": "Yıl",
+    "noCountries": "Çalışma alanınızda henüz ülke yok. Önce Şirket bölümünden bir ana ülke seçin.",
+    "noCalendar": {
+      "title": "{country} için henüz tatil takvimi yok",
+      "body": "Siz tatil eklemeden yalnızca cumartesi ve pazar çalışılmayan gün sayılır. Limanınızın ya da ofisinizin kapandığı günleri ekleyin."
+    },
+    "listTitle": "{country} tatilleri, {year}",
+    "count": "{count, plural, one {# tatil} other {# tatil}}",
+    "list": "Tatiller",
+    "empty": {
+      "title": "Listelenmiş tatil yok",
+      "body": "Bu ülke ve yıl için bir şey listelenmemiş. Duyurulmuş bir tatil varsa ekleyin."
+    },
+    "add": "Tatil ekle",
+    "remove": "Kaldır",
+    "removeAria": "{name} ({day}) tatilini kaldır",
+    "undo": "Geri al",
+    "undoAria": "{name} ({day}) değişikliğini geri al",
+    "restore": "Geri yükle",
+    "restoreAria": "{name} ({day}) tatilini geri yükle",
+    "source": {
+      "library": "Kütüphane",
+      "workspace": "Çalışma alanınız",
+      "removed": "Çalışma alanınız tarafından kaldırıldı"
+    },
+    "added": "{day} tatil olarak eklendi",
+    "removed": "{name} takvimden kaldırıldı",
+    "undone": "{day} kütüphane ayarına geri döndü",
+    "undoTitle": "{name} için bu değişiklik geri alınsın mı?",
+    "undoBody": "Gün kütüphane takvimine geri döner. Bunu kullanan son tarihler yeniden hesaplanır.",
+    "undoConfirm": "Değişikliği geri al",
+    "restoreTitle": "{name} geri yüklensin mi?",
+    "restoreBody": "Gün yeniden tatil sayılır. Bunu kullanan son tarihler yeniden hesaplanır.",
+    "restoreConfirm": "Tatili geri yükle",
+    "dialog": {
+      "addTitle": "Tatil ekle",
+      "addBody": "{country} için. Duyurulmuş ya da kütüphanenin bilmediği bir tatili ekleyin.",
+      "addConfirm": "Tatili ekle",
+      "removeTitle": "{name} çalışma günü olarak işaretle",
+      "removeBody": "{day}, çalışma alanınız için artık tatil sayılmaz. Gerekçe denetim günlüğünde tutulur.",
+      "removeConfirm": "Takvimden kaldır",
+      "day": "Tarih",
+      "nameReason": "Ad ve gerekçe",
+      "nameReasonHint": "Örneğin: Ramazan Bayramı (duyuruldu)",
+      "reason": "Gerekçe",
+      "reasonHint": "Örneğin: liman bu gün çalışıyor"
+    },
+    "errors": {
+      "dayRequired": "Bir tarih seçin.",
+      "dayYear": "{year} yılında bir tarih seçin.",
+      "reasonRequired": "Bir gerekçe girin: denetim günlüğünde tutulur.",
+      "exists": "Çalışma alanınızda bu gün için zaten bir değişiklik var. Önce onu geri alın."
+    },
+    "calc": {
+      "title": "Bir tarihten itibaren iş günleri",
+      "intro": "Ülke: {country}. Hafta sonları ve tatiller atlanarak bir tarihten sayın.",
+      "from": "Başlangıç",
+      "days": "İş günü",
+      "go": "Hesapla",
+      "result": "Başlangıç: {from}, sonuç: {date} ({days, plural, one {# iş günü} other {# iş günü}} sonra)",
+      "weekendsOnly": "Bu ülke için tatil takvimi yok, bu yüzden yalnızca cumartesi ve pazar atlandı.",
+      "failed": "Bunu hesaplayamadık. Yeniden deneyin."
+    },
+    "reasonLine": "Gerekçe: {reason}"
+  },
+  "eInvoicing": {
+    "title": "E-fatura",
+    "intro": "Her kuruluşun ülkesinin hangi e-fatura şemalarının geçerli olduğunu ve hangi tarihten itibaren geçerli olduğunu belirtin. Fatura kontrolleri ve son tarihler cevabınızı kullanır.",
+    "readOnly": "Sahipler ve yöneticiler e-fatura cevaplarını değiştirir.",
+    "noAccess": "E-faturayı görmek için çalışma alanı ayarlarına erişmeniz gerekir.",
+    "noEntities": "Henüz yasal kuruluş yok.",
+    "noSchemes": "{country} için henüz e-fatura şeması yok.",
+    "list": "{name} e-fatura şemaları",
+    "issuedThrough": "Düzenlenme aracısı: {name}",
+    "phases": "{name} aşamaları",
+    "phase": "Başlangıç {date}: {scope}",
+    "phaseWithThreshold": "Başlangıç {date}: {scope} (eşik {amount})",
+    "unansweredHint": "Cevaplanmadı: fatura kontrolleri bu şemanın geçerli olup olmadığını söyleyemez.",
+    "choice": "Bu kuruluş {name} kapsamında mı?",
+    "state": {
+      "in": "Kapsamda",
+      "inSince": "Kapsamda, başlangıç: {date}",
+      "out": "Kapsam dışında",
+      "unanswered": "Cevaplanmadı"
+    },
+    "since": "Kapsama giriş tarihi",
+    "basis": "Dayanak",
+    "basisHint": "Neden geçerli olduğu, ör. ciro eşiğinin üzerinde olması.",
+    "basisLine": "Dayanak: {basis}",
+    "save": "Kaydet",
+    "saved": "{name} kaydedildi",
+    "sinceRequired": "Bu kuruluşun kapsama girdiği tarihi girin."
+  },
+  "drives": {
+    "empty": "Bu çalışma alanı için henüz bulut sürücü yok.",
+    "cancel": "Vazgeç",
+    "states": {
+      "connected": "Bağlı",
+      "connecting": "Bağlantının tamamlanması bekleniyor",
+      "needs_attention": "Yeniden bağlanmalı",
+      "not_connected": "Bağlı değil",
+      "unavailable": "Henüz kullanılamıyor"
+    },
+    "tileHelp": "Sevkiyatlarınızın son belgelerini şuraya kaydedin: {name}. Yükleme yaparken dosyaları oradan seçebilirsiniz.",
+    "connect": "{name} bağla",
+    "openAgain": "Oturum açmayı yeniden başlat",
+    "reconnect": "Yeniden bağla",
+    "finishHint": "Yeni sekmede {name} oturumunu tamamlayın. Bu sayfa kendiliğinden güncellenir.",
+    "reconnectHint": "{name} yanıt vermeyi durdurdu. Belgeleri kaydetmeye devam etmek için yeniden bağlanın.",
+    "folder": "Klasör: {folder}",
+    "noFolder": "Henüz klasör seçilmedi",
+    "chooseFolder": "Klasör seç",
+    "changeFolder": "Değiştir",
+    "folderSet": "Sevkiyat klasörü {folder} olarak ayarlandı",
+    "disconnect": "Bağlantıyı kes",
+    "disconnectTitle": "{name} bağlantısı kesilsin mi?",
+    "disconnectBody": "EximFlow belgeleri şuraya kaydetmeyi durdurur: {name}. Sürücüde zaten olan dosyalar olduğu yerde kalır.",
+    "disconnected": "{name} bağlantısı kesildi",
+    "folderDialog": {
+      "title": "Sevkiyatlar için {name} klasörünü seçin",
+      "description": "Her sevkiyat, içindeki kendi klasöründe kaydedilir: klasör / yıl / sevkiyat referansı.",
+      "use": "\"{folder}\" klasörünü kullan",
+      "useNone": "Bir klasör seçin"
+    },
+    "browser": {
+      "top": "Sürücü",
+      "path": "Klasör yolu",
+      "emptyFolders": "Burada klasör yok.",
+      "emptyFiles": "Henüz burada bir şey yok.",
+      "more": "Daha fazla yükle"
+    },
+    "save": {
+      "title": "Bulut sürücü",
+      "description": "Bu sevkiyatın son belgeleri, kendi sürücünüze kaydedilir.",
+      "action": "Sürücüye kaydet",
+      "none": "Henüz bir sürücüye kaydedilmiş bir şey yok.",
+      "openIntegrations": "Entegrasyonları aç",
+      "openApprovals": "Onayları aç",
+      "waiting": "Onay bekleniyor",
+      "waitingToast": "Hiçbir şey kaydedilmeden önce onay bekleniyor",
+      "startedToast": "Sürücünüze kaydediliyor",
+      "scheduled": "Kaydediliyor: {provider}",
+      "saved": "Kaydedildi: {provider} · senkronize edildi {when}",
+      "keep": "Senkron tut",
+      "keepHint": "Bu sevkiyatın yeni son belgelerini otomatik olarak kaydet.",
+      "keepOn": "Senkronize tutuluyor",
+      "keepOff": "Senkronizasyon kapalı",
+      "failed": "{count, plural, one {# belge} other {# belge}} kaydedilemedi",
+      "dialogTitle": "Belgeleri sürücünüze kaydedin",
+      "dialogDescription": "Yalnızca son belgeler kaydedilir. Sürücüdeki hiçbir şey değiştirilmez ya da silinmez.",
+      "drive": "Sürücü",
+      "where": "Belgeler şuraya gider: {provider}, {folder} / yıl / sevkiyat referansı.",
+      "rootMissing": "Önce Entegrasyonlar bölümünde sevkiyatlar için klasörü seçin.",
+      "submit": "Kaydet",
+      "approvalNote": "Bir sevkiyatın ilk kaydı için onay gerekir.",
+      "again": "Yeniden kaydet",
+      "nothingToSave": "Henüz kaydedilecek son belge yok.",
+      "upToDateToast": "Son belgelerin tümü zaten sürücünüzde."
+    },
+    "picker": {
+      "none": "Henüz bağlı bir sürücü yok.",
+      "error": "Sürücülerinizi yükleyemedik. Yeniden deneyin.",
+      "hint": "Bir dosya seçin. Yalnızca dosya EximFlow'a kopyalanır; sürücü değiştirilmez."
+    },
+    "continue": "{name} ile devam et"
+  },
+  "leadSources": {
+    "title": "Potansiyel müşteri kaynakları",
+    "intro": "Web sitenizin formunu ya da IndiaMART gibi bir pazar yerini bağlayın. Her potansiyel müşteri, kaynağıyla işaretli bir talep olarak gelir. Potansiyel müşteri bilgileri, bir ekip üyesi alıcıyı seçene kadar doğrulanmaz.",
+    "create": "Potansiyel müşteri kaynağı ekle",
+    "showArchived": "Arşivlenenleri göster",
+    "tableLabel": "Potansiyel müşteri kaynakları",
+    "col": {
+      "name": "Ad",
+      "kind": "Kaynak",
+      "status": "Durum",
+      "lastLead": "Son potansiyel müşteri"
+    },
+    "kind": {
+      "website": "Web sitesi",
+      "marketplace": "Pazar yeri",
+      "other": "Diğer"
+    },
+    "marketplaceName": "Pazar yeri · {name}",
+    "state": {
+      "active": "Etkin",
+      "disabled": "Kapalı",
+      "archived": "Arşivlenmiş"
+    },
+    "values": {
+      "never": "Henüz potansiyel müşteri yok",
+      "unassigned": "Atanmadı"
+    },
+    "empty": {
+      "title": "Henüz potansiyel müşteri kaynağı yok",
+      "body": "Web sitenizin formunu ya da bir pazar yerini ekleyin; gelen potansiyel müşteriler talep olarak görünür."
+    },
+    "actions": {
+      "details": "Ayrıntılar",
+      "edit": "Düzenle",
+      "enable": "Aç",
+      "disable": "Kapat",
+      "rotate": "Sırrı yenile",
+      "archive": "Arşivle"
+    },
+    "form": {
+      "createTitle": "Potansiyel müşteri kaynağı ekle",
+      "editTitle": "Potansiyel müşteri kaynağını düzenle",
+      "createBody": "Kaynağa bir ad verin, bir potansiyel müşterinin gerçek olduğunu nasıl kanıtladığını seçin ve bizim hangi alanları okumamızı istediğinizi belirtin.",
+      "name": "Ad",
+      "namePlaceholder": "Web sitesi iletişim formu",
+      "kind": "Tür",
+      "marketplace": "Pazar yeri adı",
+      "marketplaceHelp": "Kısa, küçük harfli bir kod, ör. indiamart ya da alibaba.",
+      "authMode": "Potansiyel müşteriler nasıl doğrulanır",
+      "auth": {
+        "hmac": "İmzalı (önerilir)",
+        "token": "URL'deki belirteç (daha zayıf)"
+      },
+      "authHelp": "İmzalı bir kaynak, yalnızca sizin ve kaynağın bildiği bir sırla oluşturulmuş bir imza gönderir.",
+      "tokenWarning": "Daha zayıf güvenlik: alım URL'sini öğrenen herkes potansiyel müşteri gönderebilir. Yalnızca kaynak isteklerini imzalayamıyorsa kullanın ve URL sızarsa kaynağı arşivleyin.",
+      "preset": "Şuradan başla",
+      "presets": {
+        "generic": "Genel form",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Aşağıdaki alan eşlemesini doldurur. Her anahtarı yine de değiştirebilirsiniz.",
+      "mapTitle": "Alan eşlemesi",
+      "mapHelp": "Her alanımız için kaynağın bu alanı hangi anahtarla gönderdiğini yazın. Yok saymak istediğiniz alanı boş bırakın.",
+      "theirKey": "Onların anahtarı",
+      "keyPlaceholder": "Eşlenmedi",
+      "ownerHelp": "Bu kaynaktan gelen yeni talepler bu kişiye atanır.",
+      "enabled": "Bu kaynaktan potansiyel müşteri kabul et",
+      "cancel": "Vazgeç",
+      "save": "Kaydet",
+      "submitCreate": "Kaynak ekle",
+      "conflict": "Düzenlerken bu kaynak başka biri tarafından değiştirildi. Değişiklikleri görmek için yeniden yükleyin.",
+      "reload": "Yeniden yükle"
+    },
+    "field": {
+      "contact_name": "İletişim adı",
+      "company": "Şirket",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "country": "Ülke",
+      "message": "Mesaj",
+      "product": "Ürün",
+      "quantity": "Miktar",
+      "source_ref": "Referans"
+    },
+    "issues": {
+      "name_required": "Bu kaynak için bir ad girin.",
+      "name_long": "En fazla {max} karakter kullanın.",
+      "marketplace_format": "Küçük harf, rakam, tire ve alt çizgi kullanın; en fazla {max} karakter.",
+      "map_empty": "En az bir alan eşleyin.",
+      "key_long": "Anahtarlar en fazla {max} karakter olabilir."
+    },
+    "detail": {
+      "facts": "Bu potansiyel müşteri kaynağı hakkında",
+      "intakeUrl": "Alım URL'si",
+      "intakeHelp": "Formunuz ya da pazar yeriniz her potansiyel müşteriyi bu adrese gönderir.",
+      "copy": "URL'yi kopyala",
+      "authMode": "Doğrulayan",
+      "owner": "Varsayılan sorumlu",
+      "lastLead": "Son potansiyel müşteri",
+      "created": "Eklendi",
+      "mapping": "Alan eşlemesi",
+      "ours": "Bizim alanımız",
+      "theirs": "Onların anahtarı",
+      "secretNote": "İmza sırrı bir daha gösterilmez. Yeni bir tane almak için yenileyin.",
+      "tokenNote": "Bu kaynak URL'sindeki belirteçle doğrulanır, bu yüzden imza sırrı yoktur."
+    },
+    "secret": {
+      "createdTitle": "Potansiyel müşteri kaynağı eklendi",
+      "rotatedTitle": "Yeni imza sırrı",
+      "warning": "Sırrı şimdi kopyalayın. Yalnızca bir kez gösterilir ve geri alınamaz; kaybederseniz yenileyin.",
+      "label": "İmza sırrı",
+      "urlLabel": "Alım URL'si",
+      "copy": "Kopyala",
+      "copyUrl": "URL'yi kopyala",
+      "copyFailed": "Kopyalanamadı. Metni seçip elle kopyalayın.",
+      "done": "Kaydettim",
+      "howTo": "Her isteği imzalayın: X-EximFlow-Signature başlığını, sha256= değeriyle birlikte gönderin. Değer, ham istek gövdesinin bu sırla anahtarlanmış HMAC-SHA256 özetidir.",
+      "tokenOnly": "Bu kaynak URL'sindeki belirteçle doğrulanır, bu yüzden saklanacak bir imza sırrı yoktur. URL'yi gizli tutun."
+    },
+    "rotate": {
+      "title": "İmza sırrı yenilensin mi?",
+      "body": "Yeni bir sır oluşturulur ve eski sır hemen çalışmaz. Kaynağın isteklerini imzaladığı her yerde güncelleyin.",
+      "confirm": "Sırrı yenile"
+    },
+    "archive": {
+      "title": "Bu potansiyel müşteri kaynağı arşivlensin mi?",
+      "body": "Alım URL'si yanıt vermeyi durdurur. Daha önce gelen potansiyel müşteriler olduğu gibi kalır.",
+      "confirm": "Arşivle"
+    },
+    "toast": {
+      "copied": "Kopyalandı",
+      "saved": "Kaydedildi",
+      "enabled": "Potansiyel müşteri kaynağı açıldı",
+      "disabled": "Potansiyel müşteri kaynağı kapatıldı",
+      "archived": "Potansiyel müşteri kaynağı arşivlendi"
+    }
+  }
+}

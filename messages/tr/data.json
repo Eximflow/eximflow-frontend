@@ -1,0 +1,388 @@
+{
+  "tally": {
+    "title": "Tally",
+    "intro": "Faturalar, kredi notları ve tahsilat makbuzları, Tally'yi çalıştıran bilgisayardaki küçük bir program olan Tally köprüsü üzerinden Tally'ye gider. Bir kayıt kesinleştiğinde Tally sırasına kendiliğinden girer.",
+    "readOnly": "Tally kurulumunu görebilirsiniz. Eşlemeyi değiştirmek için para ayarlarını değiştirme yetkisi gerekir.",
+    "connection": {
+      "not_set_up": "Kurulmadı",
+      "waiting_for_bridge": "Köprü bekleniyor",
+      "offline": "Çevrimdışı",
+      "online": "Çevrimiçi"
+    },
+    "status": {
+      "title": "Bağlantı",
+      "connection": "Bağlantı",
+      "company": "Tally şirketi",
+      "notSet": "Ayarlanmadı",
+      "lastSeen": "Son görülme: {when}",
+      "lastSuccess": "Son gönderim: {when}",
+      "neverSent": "Henüz bir şey gönderilmedi",
+      "waiting": "Gönderilmeyi bekliyor",
+      "attention": "İlgilenmeniz gerekiyor",
+      "failed": "Başarısız",
+      "succeeded": "Tally'de",
+      "missingTitle": "Bazı kayıtlar henüz gönderilemiyor"
+    },
+    "bridges": {
+      "title": "Köprüler",
+      "version": "Köprü {version}",
+      "tallyUnknown": "Tally sürümü bildirilmedi",
+      "seen": "Görüldü: {when}",
+      "companyClosed": "Bu bilgisayarda Tally'de şirket açık değil. Kayıtların gönderilebilmesi için orada açın.",
+      "none": "Henüz hiçbir Tally köprüsü bağlanmadı."
+    },
+    "kinds": {
+      "sales_invoice": "Ticari fatura",
+      "credit_note": "Kredi notu",
+      "debit_note": "Borç notu",
+      "receipt": "Tahsilat makbuzu",
+      "bank_charges": "Banka masrafları",
+      "forex_gain_loss": "Kur farkı kârı ya da zararı",
+      "ledger": "Defter",
+      "party": "Cari defter"
+    },
+    "log": {
+      "title": "Senkronizasyon günlüğü",
+      "meta": "Tally'ye gönderilen her kayıt, en yeniden eskiye",
+      "filter": "Göster",
+      "kind": "Tür",
+      "filters": {
+        "all": "Tümü",
+        "needs_attention": "İlgilenmeniz gerekiyor",
+        "failed": "Başarısız",
+        "pending": "Bekleyen",
+        "succeeded": "Tally'de"
+      },
+      "kinds": {
+        "all": "Tüm türler",
+        "ledger": "Müşteri defterleri",
+        "sales_voucher": "Satış fişleri",
+        "receipt_voucher": "Tahsilat fişleri",
+        "credit_note_voucher": "Kredi notu fişleri",
+        "debit_note_voucher": "Borç notu fişleri",
+        "cancel_voucher": "İptaller",
+        "export_masters": "Tally'den adlar"
+      },
+      "empty": "Henüz Tally'ye bir şey gönderilmedi",
+      "emptyFiltered": "Bu filtrelerle eşleşen kayıt yok.",
+      "more": "Daha eski kayıtları yükle",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, one {# deneme} other {# deneme}}",
+      "retry": "Yeniden dene",
+      "retried": "Yeniden sıraya alındı: {ref}",
+      "inTally": "Zaten Tally'de",
+      "confirmTitle": "{ref} zaten Tally'de olarak işaretlensin mi?",
+      "confirmBody": "Bunu yalnızca Tally'nin Gün Defteri'nde bulduysanız yapın. EximFlow bunu bir daha göndermez.",
+      "confirm": "Tally'de olarak işaretle",
+      "confirmed": "Tally'de olarak işaretlendi"
+    },
+    "map": {
+      "title": "Eşleme",
+      "meta": "Adlar Tally'de olduğu gibi",
+      "groups": {
+        "company": "Şirket ve başlangıç tarihi",
+        "sales": "Satış ve notlar",
+        "receipts": "Tahsilatlar ve banka",
+        "tax": "Vergi ve yuvarlama",
+        "customers": "Müşteriler",
+        "rates": "Kurlar"
+      },
+      "enabled": "Kayıtları Tally'ye gönder",
+      "enabledHelp": "Kesinleşmiş faturalar, notlar ve tahsilat makbuzları kendiliğinden Tally sırasına girer.",
+      "company": "Tally şirketi",
+      "companyRequired": "Göndermeyi açmadan önce Tally şirketini seçin.",
+      "syncFrom": "Şu tarihten itibaren tarihli kayıtları gönder",
+      "syncFromHelp": "Tüm kayıtları göndermek için boş bırakın.",
+      "salesLedger": "Satış defteri",
+      "creditNoteLedger": "Kredi notu defteri",
+      "debitNoteLedger": "Borç notu defteri",
+      "salesVoucher": "Satış fişi türü",
+      "creditNoteVoucher": "Kredi notu fişi türü",
+      "debitNoteVoucher": "Borç notu fişi türü",
+      "receiptVoucher": "Tahsilat fişi türü",
+      "bankLedger": "Banka defteri",
+      "bankCharges": "Banka masrafları defteri",
+      "forex": "Kur farkı kârı ya da zararı defteri",
+      "roundOff": "Yuvarlama defteri",
+      "customerGroup": "Müşteri grubu",
+      "template": "Müşteri defteri adı",
+      "templateHelp": "Müşteriden oluşturulur: legal_name, display_name, country ya da currency, her biri süslü parantez içinde.",
+      "overrides": "{banks, plural, one {# banka hesabı} other {# banka hesabı}} ve {parties, plural, one {# müşteri} other {# müşteri}} kendi defterine kaydedilir.",
+      "currency": "{currency} cinsinden kaydedilir",
+      "rateSource": "Kullanılacak döviz kuru",
+      "rateSources": {
+        "any": "Kayıtlı herhangi bir kur",
+        "reference": "Referans kur",
+        "bank": "Banka kuru",
+        "manual": "Elle girilen kur"
+      },
+      "rateMaxAge": "Kullanılacak en eski kur",
+      "days": "gün",
+      "noNames": "Adlar henüz Tally'den okunmadı. O zamana kadar her adı Tally'de olduğu gibi yazın.",
+      "namesRead": "Adlar Tally'den okundu: {when}",
+      "refresh": "Adları Tally'den yenile",
+      "refreshed": "Köprüden adlar istendi",
+      "typed": "“{name}” kullan",
+      "save": "Eşlemeyi kaydet",
+      "saved": "Eşleme kaydedildi",
+      "discard": "Değişiklikleri at",
+      "conflict": "Eşlemeyi başka biri değiştirdi. Görmek için yeniden yükleyin, sonra değişikliğinizi yeniden yapın.",
+      "reload": "Yeniden yükle"
+    },
+    "keys": {
+      "title": "Köprü anahtarları",
+      "meta": "Her Tally köprüsü kendi anahtarıyla oturum açar",
+      "new": "Yeni anahtar",
+      "createTitle": "Yeni köprü anahtarı",
+      "label": "Ad",
+      "labelHelp": "Anahtarın nerede kullanıldığı, örneğin Muhasebe bilgisayarı.",
+      "create": "Anahtar oluştur",
+      "empty": "Henüz anahtar yok",
+      "more": "Daha fazla anahtar göster",
+      "lastUsed": "Kullanıldı: {when}",
+      "neverUsed": "Hiç kullanılmadı",
+      "expires": "Çalışmayı durduracak: {when}",
+      "states": {
+        "active": "Etkin",
+        "expiring": "Sona eriyor",
+        "expired": "Süresi doldu",
+        "revoked": "İptal edildi"
+      },
+      "replace": "Değiştir",
+      "replaceTitle": "{label} değiştirilsin mi?",
+      "replaceBody": "Yeni bir anahtar alırsınız. Eski anahtar 24 saat çalışmaya devam eder; böylece Tally bilgisayarındaki anahtar dosyasını güncelleyip köprüyü yeniden başlatabilirsiniz.",
+      "replaceConfirm": "Anahtarı değiştir",
+      "revoke": "İptal et",
+      "revokeTitle": "{label} iptal edilsin mi?",
+      "revokeBody": "Bu anahtarı kullanan köprü Tally'ye göndermeyi hemen durdurur.",
+      "revokeConfirm": "Anahtarı iptal et",
+      "revoked": "Anahtar iptal edildi",
+      "tokenTitle": "Yeni köprü anahtarınız",
+      "tokenOnce": "Şimdi kopyalayın: bunu bir daha göremezsiniz. Tally bilgisayarındaki anahtar dosyasına kaydedin.",
+      "copy": "Anahtarı kopyala",
+      "copied": "Kopyalandı",
+      "done": "Tamam"
+    },
+    "setup": {
+      "title": "Tally köprüsünü kurun",
+      "meta": "Her Tally bilgisayarı için bir kez",
+      "step1": "Tally'de 9000 numaralı bağlantı noktasında XML sunucusunu açın ve göndermek istediğiniz şirketi açık tutun.",
+      "step2": "Köprü anahtarları bölümünden bir köprü anahtarı oluşturun ve Tally bilgisayarında bir dosyaya kaydedin.",
+      "step3": "EximFlow adresini köprünün ayarlarına girin ve denetimini çalıştırın. Köprü bir dakika içinde burada görünür."
+    },
+    "tile": {
+      "attention": "{count, plural, one {# kayıt incelenmeli} other {# kayıt incelenmeli}}"
+    }
+  },
+  "title": "İçe ve dışa aktarma",
+  "intro": "Zaten kullandığınız tablolardan veri getirin ve istediğiniz zaman dışarı çıkarın. Her listede ayrıca bir Dışa aktar seçeneği de vardır.",
+  "importButton": "Excel'den içe aktar",
+  "show": "Göster",
+  "more": "Daha eskileri göster",
+  "cancel": "İptal",
+  "imports": {
+    "title": "İçe aktarmalar",
+    "meta": "İşaretlediğiniz satırları onaylayana kadar hiçbir şey oluşturulmaz",
+    "rows": "{count, plural, one {# satır} other {# satır}}",
+    "kinds": {
+      "parties": "Cariler",
+      "products": "Ürünler",
+      "contacts": "Kişiler"
+    },
+    "status": {
+      "mapping_proposed": "Eşleştirilecek sütunlar",
+      "validated": "Satırlar denetlendi",
+      "completed": "İçe aktarıldı",
+      "failed": "Başarısız"
+    },
+    "summaryDone": "{created} içe aktarıldı, {invalid} düzeltilecek, {duplicate} zaten var",
+    "summaryOpen": "{valid} hazır, {invalid} düzeltilecek, {duplicate} zaten var",
+    "continue": "Devam et",
+    "otherKind": "Diğer kayıtlar",
+    "unavailable": "Burada henüz kullanılamıyor",
+    "empty": {
+      "title": "Henüz içe aktarma yok",
+      "body": "Zaten kullandığınız tablolardan cariler ve ürünler getirin. Bir şablon indirin ya da kendi dosyanızı yükleyin."
+    },
+    "importFailedAgain": "{count, plural, one {Başarısız olan # satırı yeniden içe aktarın} other {Başarısız olan # satırı yeniden içe aktarın}}"
+  },
+  "exports": {
+    "title": "Dışa aktarmalar",
+    "meta": "Dışa aktardığınız listeler; bağlantılar bir gün geçerlidir",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel"
+    },
+    "status": {
+      "queued": "Sırada",
+      "running": "Hazırlanıyor",
+      "ready": "Hazır",
+      "failed": "Başarısız",
+      "expired": "Süresi doldu"
+    },
+    "size": "{rows} satır · {size}",
+    "preparing": "Dosya hazırlanıyor…",
+    "download": "İndir",
+    "linkExpired": "Bağlantının süresi doldu; yeniden dışa aktarın",
+    "empty": {
+      "title": "Henüz dışa aktarma yok",
+      "body": "İndirmek istediğiniz her listede (cariler, sevkiyatlar, faturalar) Dışa aktar seçeneğini kullanın. Dışa aktarmalar burada görünür."
+    }
+  },
+  "workspace": {
+    "button": "Her şeyi dışa aktar",
+    "title": "Tam çalışma alanı dışa aktarmaları",
+    "meta": "Her kayıt, dosya ve denetim izi",
+    "requested": "İstendi: {when}",
+    "status": {
+      "queued": "Sırada",
+      "scheduled": "Planlandı",
+      "running": "Hazırlanıyor",
+      "ready": "Hazır",
+      "retaining": "Kayıtlar için saklanıyor",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal edildi",
+      "failed": "Başarısız",
+      "expired": "Süresi doldu"
+    },
+    "download": "İndir ({size})",
+    "dialogTitle": "Tüm çalışma alanını dışa aktar",
+    "dialogBody": "Her şeyi içeren bir zip dosyası, hazır olduğunda e-posta ile size gönderilir.",
+    "point1": "Kayıtlar CSV ve JSON olarak, dosyalar özgün biçimlerinde ve tam denetim günlüğü ile birlikte.",
+    "point2": "İndirme bağlantısı sahiplere e-posta ile gönderilir ve 7 gün geçerlidir.",
+    "point3": "Büyük çalışma alanlarında bir saate kadar sürebilir.",
+    "confirm": "Tam dışa aktarmayı başlat",
+    "started": "Dışa aktarma başladı. Hazır olduğunda bağlantıyı e-posta ile göndereceğiz.",
+    "running": "Bir dışa aktarma zaten hazırlanıyor. Bitmesini bekleyin.",
+    "listsNote": "Yalnızca tek bir liste mi gerekiyor?",
+    "listsLink": "O listede Dışa aktar seçeneğini kullanın."
+  },
+  "accounting": {
+    "intro": "Faturalar, kredi notları, borç notları, müşteriler ve tahsilat makbuzları kesinleştiğinde {provider} hesabına gönderilir. Gönderilen her şey aşağıda listelenir.",
+    "readOnly": "Bunun nasıl kurulduğunu görebilirsiniz. Bağlanmak, eşlemek ve yeniden göndermek için entegrasyonları yönetme yetkisi gerekir.",
+    "connect": "{provider} bağla",
+    "disconnect": "Bağlantıyı kes",
+    "disconnectTitle": "{provider} bağlantısı kesilsin mi?",
+    "disconnectBody": "Senkronizasyon durur ve oturum açma bilgisi unutulur. Senkronizasyon günlüğü kalır; muhasebe kayıtlarınızdaki mevcut veriler değişmez.",
+    "disconnected": "{provider} bağlantısı kesildi",
+    "state": {
+      "not_connected": "Bağlı değil",
+      "connected": "Bağlı",
+      "needs_reconnect": "Yeniden bağlanması gerekiyor"
+    },
+    "status": {
+      "title": "Bağlantı",
+      "lastSuccess": "Son gönderim: {when}",
+      "neverSent": "Henüz bir şey gönderilmedi",
+      "organisation": "Kuruluş",
+      "notConnected": "Bağlı değil",
+      "connectedSince": "Bağlı",
+      "queued": "Sırada",
+      "waiting": "Eşleme bekleniyor",
+      "failed": "Başarısız",
+      "doneToday": "Bugün gönderildi"
+    },
+    "reconnect": {
+      "title": "Senkronizasyona devam etmek için {provider} hesabını yeniden bağlayın",
+      "body": "{provider} için yeniden oturum açmanız gerekiyor. Kayıtlar bekler ve siz yeniden bağlandıktan sonra gönderilir.",
+      "action": "{provider} hesabını yeniden bağla"
+    },
+    "blocked": {
+      "title": "Önce {current} bağlantısını kesin",
+      "open": "{current} aç"
+    },
+    "return": {
+      "connected": "{provider} bağlandı",
+      "errorTitle": "{provider} bağlanamadı",
+      "errors": {
+        "oauth_state_invalid": "Oturum açma bağlantısının süresi doldu ya da daha önce kullanıldı. Yeniden bağlanın.",
+        "oauth_denied": "Oturum açma sayfasında erişime izin verilmedi. Yeniden bağlanın ve erişime izin verin.",
+        "oauth_exchange_failed": "Sağlayıcının oturum açma sayfası bağlantıyı kabul etmedi. Yeniden bağlanın.",
+        "oauth_failed": "Bağlantı tamamlanamadı. Yeniden bağlanmayı deneyin.",
+        "accounting_already_connected": "Önce diğer defterlerin bağlantısını kesin, sonra bunları bağlayın.",
+        "unknown_provider": "Bu, EximFlow'un bağlandığı bir muhasebe hizmeti değil.",
+        "other": "Bağlanırken bir sorun oluştu. Yeniden deneyin."
+      }
+    },
+    "map": {
+      "title": "Eşleme",
+      "meta": "Her EximFlow hesabının, vergisinin ve kaleminin {provider} içinde nasıl adlandırıldığını seçin.",
+      "groups": {
+        "accounts": "Hesaplar",
+        "taxes": "Vergiler",
+        "items": "Kalemler",
+        "bank_accounts": "Banka hesapları"
+      },
+      "accountKeys": {
+        "export_sales": "İhracat satışları",
+        "domestic_sales": "Yurt içi satışlar",
+        "credit_notes": "Kredi notları",
+        "debit_notes": "Borç notları",
+        "bank_charges": "Banka masrafları"
+      },
+      "itemKeys": {
+        "sales": "Faturalarda satılan mallar"
+      },
+      "taxDefault": "Vergi işlemi olmayan faturalar",
+      "bankDefault": "Diğer tüm banka hesapları",
+      "choose": "{provider} içinde seçin",
+      "noOptions": "{provider} içinde seçilecek bir şey yok",
+      "missingTitle": "Henüz eşlenmedi",
+      "waitingNote": "{count, plural, one {# kayıt eşleme bekliyor; kaydettiğinizde gönderilmeye başlar.} other {# kayıt eşleme bekliyor; kaydettiğinizde gönderilmeye başlar.}}",
+      "save": "Eşlemeyi kaydet",
+      "saveWaiting": "Kaydet ve {count, plural, one {# bekleyen kaydı} other {# bekleyen kaydı}} gönder",
+      "saved": "Eşleme kaydedildi",
+      "conflict": "Bu eşlemeyi siz yükledikten sonra biri değiştirdi. Onun sürümünü görmek için yeniden yükleyin.",
+      "reload": "Yeniden yükle",
+      "optionsFailed": "{provider} hesaplarının listesi yüklenemedi.",
+      "optionsRetry": "Yeniden dene"
+    },
+    "log": {
+      "title": "Senkronizasyon günlüğü",
+      "meta": "Gönderilen ya da gönderilmeyi bekleyen her şey, en yeniden eskiye.",
+      "filter": "Duruma göre filtrele",
+      "filters": {
+        "all": "Tümü",
+        "waiting": "Bekleyen",
+        "failed": "Başarısız",
+        "pending": "Sırada",
+        "done": "Gönderildi"
+      },
+      "empty": "Henüz bir şey gönderilmedi.",
+      "emptyFiltered": "Bu durumda kayıt yok.",
+      "more": "Daha fazla yükle",
+      "retry": "Yeniden dene",
+      "retried": "{ref} yeniden gönderiliyor",
+      "notRetryable": "Bu kayıt yeniden gönderilemez. Zaten gönderilmiş ya da iptal edilmiş olabilir.",
+      "attempts": "{count} deneme",
+      "recordTypes": {
+        "contact": "Müşteri",
+        "invoice": "Fatura",
+        "credit_note": "Kredi notu",
+        "debit_note": "Borç notu",
+        "payment": "Tahsilat makbuzu"
+      },
+      "actions": {
+        "create": "Oluştur",
+        "update": "Güncelle",
+        "void": "Geçersiz kıl"
+      },
+      "statuses": {
+        "pending": "Sırada",
+        "waiting": "Bekleyen",
+        "sending": "Gönderiliyor",
+        "done": "Gönderildi",
+        "failed": "Başarısız",
+        "cancelled": "İptal edildi"
+      }
+    },
+    "card": {
+      "about": "Faturaları, kredi notlarını ve tahsilat makbuzlarını {provider} hesabına işleyin.",
+      "setUp": "{provider} kur",
+      "open": "Aç",
+      "doneToday": "{count, plural, one {# bugün senkronize edildi} other {# bugün senkronize edildi}}",
+      "waiting": "{count, plural, one {# eşleme bekliyor} other {# eşleme bekliyor}}",
+      "failed": "{count} başarısız"
+    }
+  }
+}

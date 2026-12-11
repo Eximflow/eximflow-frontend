@@ -1,0 +1,233 @@
+{
+  "title": "{name} kurulumu",
+  "subtitle": "Yaklaşık 15 dakika",
+  "finishLater": "Sonra tamamla",
+  "stepsLabel": "Kurulum adımları",
+  "stepOf": "Adım {n} / {total}",
+  "percent": "%{pct} tamamlandı",
+  "optional": "İsteğe bağlı",
+  "required": "Belgeler için gerekli",
+  "lastStep": "Hepsi hazır",
+  "help": "Buradaki her şeyi daha sonra Ayarlar'dan değiştirebilirsiniz.",
+  "loading": "Yükleniyor",
+  "back": "Geri",
+  "skip": "Şimdilik atla",
+  "continue": "Devam et",
+  "cancel": "İptal",
+  "stepDone": "Tamamlandı",
+  "status": {
+    "done": "Tamamlandı",
+    "skipped": "Atlandı",
+    "todo": "Yapılacak"
+  },
+  "finishStep": "Bunu tamamla",
+  "checklistTitle": "İçeri girdiğinizde",
+  "requiredLeft": "Belge düzenleyebilmeniz için şirket bilgileri ve bir banka hesabı gerekir.",
+  "open": "Çalışma alanımı aç",
+  "steps": {
+    "company": {
+      "short": "Şirket bilgileri",
+      "title": "Şirketiniz",
+      "body": "Her belgenin yazdırdığı bilgiler: resmî ünvan, adres, ülkenizin istediği kimlik numaraları ve para ile zamanın nasıl sayıldığı.",
+      "needed": "Önce şirket bilgilerinizi kaydedin."
+    },
+    "bank": {
+      "short": "Banka hesabı",
+      "title": "Alıcılar size nereye öder",
+      "body": "Proformalarda ve faturalarda yazdırılan hesap. Aldığınız her para birimi için bir hesap ekleyin.",
+      "needed": "Önce bir banka hesabı ekleyin."
+    },
+    "team": {
+      "short": "Ekip",
+      "title": "Ekibinizi davet edin",
+      "body": "Her kişiye, neleri görebileceğini ve onaylayabileceğini belirleyen bir rol verilir. Bunu daha sonra da yapabilirsiniz.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Veri içe aktarma",
+      "title": "Carilerinizi ve ürünlerinizi getirin",
+      "body": "Zaten tuttuğunuz tabloları yükleyin. Sütunlar sizin için eşleştirilir; siz onaylayana kadar hiçbir şey oluşturulmaz.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "E-posta ve WhatsApp",
+      "title": "Sevkiyatların yaşadığı yerleri bağlayın",
+      "body": "Mesajların doğru ticarete düşmesi için e-posta kutunuzu ve WhatsApp'ınızı bağlayın. Onayınız olmadan hiçbir şey gönderilmez.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Ticaret hatları",
+      "title": "Ne gönderiyorsunuz ve nereye",
+      "body": "Başlıca ürünleriniz ve varış yerleriniz, her sevkiyatın hangi belgelere ihtiyaç duyduğunu ve hangi ülke paketlerinin açılacağını belirler.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Hazır",
+      "title": "Hazırsınız",
+      "body": "Kurulan her şey burada. Atladığınız adımları Ayarlar'dan tamamlayabilirsiniz.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Kayıtlar"
+    }
+  },
+  "company": {
+    "title": "Şirket bilgileri",
+    "legalName": "Resmî ünvan",
+    "legalNameHelp": "Kayıtlı olduğu gibi; belgelerde yazdırılır.",
+    "name": "İnsanların sizi tanıdığı ad",
+    "tradeName": "Ticari ad",
+    "howYouTrade": "Nasıl ticaret yaparsınız",
+    "roles": {
+      "exporter": "İhracatçı",
+      "importer": "İthalatçı",
+      "trader": "Toptan tüccar"
+    },
+    "address": "Kayıtlı adres",
+    "country": "Ülke",
+    "line1": "Cadde adresi",
+    "city": "Şehir",
+    "postalCode": "Posta kodu",
+    "moneyTime": "Para ve zaman",
+    "baseCurrency": "Temel para birimi",
+    "fyStart": "Mali yıl başlangıcı",
+    "timezone": "Saat dilimi",
+    "badZone": "Listeden bir saat dilimi seçin.",
+    "save": "Şirket bilgilerini kaydet",
+    "saved": "Şirket bilgileri kaydedildi",
+    "noPermission": "Şirket bilgilerini sahipler ve yöneticiler doldurur. Siz inceleyebilir, onlar bitirdiğinde devam edebilirsiniz.",
+    "preview": "Nasıl yazdırılır",
+    "previewDoc": "Proforma fatura",
+    "previewFy": "Mali yıl {fy} · tutarlar {currency} cinsinden",
+    "registrations": "Kayıtlar",
+    "registrationsMeta": "{country} paketinin istediği bilgiler. Numaralar siz yazarken denetlenir.",
+    "saveRegistrations": "Kayıtları kaydet"
+  },
+  "bank": {
+    "added": "{count, plural, one {# hesap eklendi} other {# hesap eklendi}}",
+    "default": "Varsayılan",
+    "another": "Başka bir para birimi ekle",
+    "formTitle": "Banka hesabı",
+    "formMeta": "Bir para birimindeki ilk hesap otomatik olarak varsayılan olur.",
+    "save": "Banka hesabı ekle",
+    "saved": "Banka hesabı eklendi",
+    "noPermission": "Banka hesaplarını finans ya da sahip ekler. Bu adımı onlarla paylaşın: menülerinden Çalışma alanını kur bölümünü açabilirler."
+  },
+  "team": {
+    "invite": "Kişileri davet et",
+    "inviteMeta": "Adresleri yapıştırın; her biri için bir rol seçin.",
+    "already": "Şu ana kadar {count, plural, one {# kişi} other {# kişi}}",
+    "invited": "Davet edildi",
+    "noPermission": "Sahipler ve yöneticiler kişileri davet eder."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Cariler",
+      "products": "Ürünler",
+      "contacts": "Kişiler"
+    },
+    "kindHelp": {
+      "parties": "Alıcılar, tedarikçiler, nakliye komisyoncuları ve bankalar.",
+      "products": "HS kodlu, birimli ve menşeli stok kalemleri.",
+      "contacts": "Carilerinizdeki kişiler; e-posta ve telefonla."
+    },
+    "start": "İçe aktarmayı başlat",
+    "planned": "Yakında: {list}.",
+    "help": "Yardıma mı ihtiyacınız var? Ekibimiz verilerinizi sizin için içe aktarabilir.",
+    "done": "Şimdiye kadar içe aktarılan",
+    "plannedKinds": {
+      "price_lists": "fiyat listeleri",
+      "open_orders": "açık siparişler",
+      "open_shipments": "açık sevkiyatlar",
+      "open_invoices": "açık faturalar",
+      "open_realisation_entries": "açık ihracat bedeli tahsili kayıtları",
+      "open_lcs": "açık akreditifler"
+    }
+  },
+  "connect": {
+    "note": "Her kişi kendi e-posta kutusunu daha sonra Ayarlar'dan bağlayabilir. Tally mi kullanıyorsunuz?",
+    "tally": "Tally köprüsünü kur",
+    "noPermission": "Sahipler ve yöneticiler hizmetleri bağlar."
+  },
+  "lanes": {
+    "suggested": "Yapay zekâ önerisi",
+    "suggestedBody": "İçe aktardığınız sevkiyatlardan. Yanlış olan her şeyi değiştirin.",
+    "product": "Ürün",
+    "hs": "HS faslı",
+    "destination": "Varış yeri",
+    "incoterm": "Incoterm",
+    "mode": "Taşıma",
+    "remove": "{n}. hattı kaldır",
+    "add": "Hat ekle",
+    "save": "Hatları kaydet",
+    "saveWithPacks": "{count, plural, one {Hatları kaydet ve # ülke paketini aç} other {Hatları kaydet ve # ülke paketini aç}}",
+    "saved": "{count, plural, =0 {Hatlar kaydedildi} one {Hatlar kaydedildi; # ülke paketi açık} other {Hatlar kaydedildi; # ülke paketi açık}}",
+    "packs": "Bu hatların ihtiyaç duyduğu ülke paketleri:",
+    "categories": {
+      "chemicals": "Kimyasallar",
+      "pharma": "Eczacılık",
+      "textiles": "Tekstil",
+      "agri": "Tarım",
+      "food": "Gıda",
+      "engineering": "Mühendislik",
+      "ceramics": "Seramik",
+      "electronics": "Elektronik",
+      "other": "Diğer"
+    },
+    "modes": {
+      "sea": "Deniz",
+      "air": "Hava",
+      "road": "Kara",
+      "rail": "Demiryolu"
+    },
+    "stages": {
+      "planning": "Planlama",
+      "booking": "Rezervasyon",
+      "docs": "Belgeler",
+      "customs": "Gümrük",
+      "at_sea": "Denizde",
+      "arrived": "Varış yaptı",
+      "payment": "Ödeme"
+    },
+    "errors": {
+      "hs": "2 ila 8 rakam.",
+      "destination": "Nereye gittiğini seçin."
+    },
+    "previewTitle": "Bu hattın ihtiyaç duyduğu belgeler",
+    "previewMeta": "{from} → {to}",
+    "previewEmpty": "Bir varış yeri seçin",
+    "pickDestination": "Belgeleri görmek için bir varış yeri seçin.",
+    "previewFoot": "{packs} kaynaklı {count, plural, one {# belge} other {# belge}}",
+    "apply": "Bu hatlar için kuralları aç",
+    "applyWithPacks": "{count, plural, one {Kuralları kur ve # ülke paketini aç} other {Kuralları kur ve # ülke paketini aç}}",
+    "applied": "{count, plural, =0 {Kurallar kuruldu} one {Kurallar kuruldu; # ülke paketi açık} other {Kurallar kuruldu; # ülke paketi açık}}",
+    "guide": "Bu hatlar bir rehberdir: her birinin ihtiyaç duyduğu belgeleri gösterir. Henüz saklanmazlar. Açtıkları kurallar ve ülke paketleri saklanır."
+  },
+  "checklist": {
+    "title": "Başlarken",
+    "progress": "{total} adımdan {done} tanesi tamamlandı",
+    "dismiss": "Kontrol listesini gizle",
+    "resume": "Kurulumu tamamla",
+    "first_quote": "İlk teklifinizi gönderin",
+    "first_shipment": "İlk sevkiyatınızı açın",
+    "first_document": "İlk belgenizi oluşturun",
+    "invite_team": "Ekibinizi davet edin",
+    "showAgain": "Başlarken kontrol listesini Ana sayfada göster",
+    "restored": "Kontrol listesi Ana sayfaya geri geldi."
+  },
+  "requiredCompany": "Belge düzenleyebilmeniz için şirket bilgileriniz gerekir.",
+  "missing": {
+    "company": {
+      "legal_name": "Şirketin resmî ünvanını ekleyin.",
+      "address": "Kayıtlı adresi ekleyin.",
+      "country": "Şirketin ülkesini seçin.",
+      "currency": "Temel para birimini seçin."
+    },
+    "registrations": "En az bir kayıt ekleyin (vergi numarası, ihracat lisansı…).",
+    "bank": "Alıcıların ödeme yaptığı banka hesabını ekleyin.",
+    "team": "Bir meslektaşınızı davet edin.",
+    "data_import": "Carilerinizi ve ürünlerinizi içe aktarın ya da ekleyin.",
+    "channels": "Bir e-posta ya da WhatsApp hesabı bağlayın.",
+    "trade_lanes": "Ticaret hatlarınız için belge kurallarını kurun."
+  }
+}
