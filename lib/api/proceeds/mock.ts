@@ -4,6 +4,14 @@ import { fileText, mocked, switchable, unprocessable } from "@/lib/api/payments/
 import * as m from "@/lib/api/payments/mock";
 import { onApprovalChanged } from "@/lib/api/approvals/mock/state";
 import type { ProceedsApi } from "./api";
+// --- #353 countdown (imports)
+import { mockError, mockPage } from "@/lib/api/core/mock";
+import { dayKey } from "@/lib/dates";
+import { addDays } from "@/lib/api/payments/dates";
+import * as D from "@/lib/api/payments/decimal";
+import { PARTY_IDS } from "@/lib/api/parties/mock/fixtures";
+import type { ExportProceedsDetail, ExportProceedsPage, ExportProceedsQuery, ExportProceedsRow, ProceedsBand, RealisationRequest, RealisationRequestCreate } from "./api";
+// --- end #353
 import { proceedsHttp } from "./http";
 
 export const proceedsMock: ProceedsApi = {
@@ -20,13 +28,17 @@ export const proceedsMock: ProceedsApi = {
     return mocked(() => m.importCertificates(text));
   },
   requests: (q) => mocked(() => m.listRequests(q)),
-  createRequest: (body) => mocked(() => m.createRequest(body)),
+  createRequest: (body) => mocked(() => createRequestFromDraft(body)), // #353
   updateRequest: (id, body, version) => mocked(() => m.updateRequest(id, body, version)),
   draftRequestLetter: (id) => mocked(() => m.draftRequestLetter(id)),
   sendRequest: async (id, body, version) => {
     await requireBank(body.bank_party_id);
     return mocked(() => m.sendRequest(id, body, version));
   },
+  // --- #353 countdown
+  exportProceeds: (q) => mocked(() => listExportProceeds(q)),
+  exportProceedsDetail: (id) => mocked(() => getExportProceeds(id)),
+  // --- end #353
 };
 
 /** 422 `bank_party_role`: the party chosen must have the bank role (read through the parties adapter, loaded on demand). */
@@ -52,7 +64,7 @@ export function registerProceedsMockOps(): void {
   defineMockOp("undo_irm_allocation", ({ path, query, ifMatch }) => mocked(() => m.undoIrmAllocation(path!.irm_id, path!.allocation_id, query?.reason, ifMatch)));
   defineMockOp("list_ebrcs", ({ query }) => mocked(() => m.listCertificates(query)));
   defineMockOp("list_realisation_requests", ({ query }) => mocked(() => m.listRequests(query)));
-  defineMockOp("create_realisation_request", ({ body }) => mocked(() => m.createRequest(body!)));
+  defineMockOp("create_realisation_request", ({ body }) => mocked(() => createRequestFromDraft(body!))); // #353
   defineMockOp("get_realisation_request", ({ path }) => mocked(() => m.getRequest(path!.realisation_request_id)));
   defineMockOp("update_realisation_request", ({ path, body, ifMatch }) => mocked(() => m.updateRequest(path!.realisation_request_id, body!, ifMatch)));
   defineMockOp("draft_realisation_request_letter", ({ path }) => mocked(() => m.draftRequestLetter(path!.realisation_request_id)));
@@ -60,6 +72,10 @@ export function registerProceedsMockOps(): void {
     await requireBank(body!.bank_party_id);
     return mocked(() => m.sendRequest(path!.realisation_request_id, body!, ifMatch));
   });
+  // --- #353 countdown
+  defineMockOp("list_export_proceeds", ({ query }) => mocked(() => listExportProceeds(query)));
+  defineMockOp("get_export_proceeds", ({ path }) => mocked(() => getExportProceeds(path!.declaration_id)));
+  // --- end #353
   // Approvals decides the letter's approval: approved sends the email (the request becomes `sent`).
   onApprovalChanged((a, change) => {
     if (change === "approved" || change === "rejected") m.settleRequestApproval(a.id, change);
@@ -70,3 +86,188 @@ export function registerProceedsMockOps(): void {
     return mocked(() => m.importCertificates(text));
   });
 }
+
+// --- #353 countdown
+// Synthetic open shipping bills in the backend's shapes (`export_proceeds_rules.py`): self-contained rows with fixed ids,
+// every date relative to the workspace day (never UTC), amounts with 4 decimals, bands with no bills left out of the totals.
+// Drafts follow the backend's `drafts_for`: only overdue / due-soon / caution rows, one extension and one write-off per
+// currency, a kind already live on the row is skipped, a write-off names no records, an extension names the open records
+// (none while nothing was received) and asks for the due date + 90 days.
+
+const CD_STEP_LABELS: Record<string, string> = { shipping_bill: "Shipping bill", invoice: "Invoice", payment_received: "Payment received", bank_advice: "IRM / FIRA / bank advice received", ebrc_filed: "e-BRC filed", ebrc_issued: "e-BRC issued" };
+const CD_STEPS = Object.keys(CD_STEP_LABELS);
+export const DRAFT_EXTENSION_DAYS = 90;
+const NEAR_DAYS = 30;
+const cdId = (kind: number, n: number) => `00000000-0000-4000-8${String(kind).padStart(3, "0")}-${String(n).padStart(12, "0")}`;
+const cdInvoiceId = (n: number) => cdId(64, n);
+
+type StepState = "done" | "partial" | "missing" | "not_yet";
+type Amt = { currency: string; invoiced: string; received: string; outstanding: string; awaiting_proof: string };
+
+const cdSteps = (states: StepState[]) => CD_STEPS.map((step, i) => ({ step, label: CD_STEP_LABELS[step], status: states[i] ?? ("not_yet" as StepState) }));
+
+function cdBand(days: number | null): ProceedsBand {
+  if (days === null) return "no_due_date";
+  if (days < 0) return "overdue"; // the IN pack has no confirmed caution-list threshold, so no `caution` band
+  return days <= NEAR_DAYS ? "due_soon" : "ok";
+}
+
+const amt = (currency: string, invoiced: string, received: string, awaiting = "0.0000"): Amt => ({ currency, invoiced, received, outstanding: D.round(D.sub(invoiced, received), 4), awaiting_proof: awaiting });
+
+interface CdSeed {
+  n: number;
+  bill: string;
+  billOffset: number;
+  customer: string;
+  name: string;
+  bank: string;
+  due: number | null;
+  basis: ExportProceedsRow["due_date_basis"];
+  /** One invoice per currency. */
+  amounts: Amt[];
+  steps: StepState[];
+  missing: string | null;
+  next: ExportProceedsRow["next_action"];
+  nextStage: string | null;
+  /** Rows whose drafts can really be created in mock mode borrow one of the money mock's open realisation records (by index). */
+  rec?: number;
+}
+
+const CD_SEEDS: CdSeed[] = [
+  { n: 1, bill: "4410275", billOffset: -300, customer: "rhein-chemie", name: "Rhein Chemie Handels GmbH", bank: "6390005000009", due: -276, basis: "invoice_date", amounts: [amt("USD", "18355.0000", "0.0000")], steps: ["done", "done", "missing"], missing: "payment_received", next: "request_extension", nextStage: null, rec: 0 },
+  { n: 2, bill: "4410390", billOffset: -120, customer: "al-noor", name: "Al Noor Foodstuff Trading LLC", bank: "6390007000011", due: -45, basis: "extension", amounts: [amt("USD", "9400.0000", "0.0000")], steps: ["done", "done", "missing"], missing: "payment_received", next: "request_extension", nextStage: null, rec: 2 },
+  { n: 3, bill: "4410560", billOffset: -80, customer: "veldhuis", name: "Veldhuis Pharma B.V.", bank: "6390005000009", due: 9, basis: "realisation_record", amounts: [amt("USD", "20000.0000", "12000.0000"), amt("EUR", "6500.0000", "0.0000")], steps: ["done", "done", "partial"], missing: "payment_received", next: "collect_payment", nextStage: null, rec: 1 },
+  { n: 4, bill: "4410981", billOffset: -50, customer: "rhein-chemie", name: "Rhein Chemie Handels GmbH", bank: "6390005000009", due: 221, basis: "invoice_date", amounts: [amt("USD", "12000.0000", "12000.0000", "12000.0000")], steps: ["done", "done", "done", "missing"], missing: "bank_advice", next: "get_bank_advice", nextStage: "bank_advice" },
+  { n: 5, bill: "4411002", billOffset: -3, customer: "al-noor", name: "Al Noor Foodstuff Trading LLC", bank: "6390007000011", due: null, basis: null, amounts: [], steps: ["done", "missing"], missing: "invoice", next: "add_invoice", nextStage: null },
+];
+
+/** The money mock's open realisation records, in a fixed order: the backing for the drafts that can be created. */
+function cdRecords() {
+  return [...m.realisationRecs()].filter((r) => r.status === "open").sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/** Synthetic invoice id of a row's currency line → the money-mock record it stands in for (mock mode only). */
+function cdBacking(invoiceId: string) {
+  const sd = CD_SEEDS.find((x) => x.amounts.some((_, i) => cdInvoiceId(x.n * 10 + i) === invoiceId));
+  const recs = cdRecords();
+  return sd?.rec === undefined || !recs.length ? null : recs[sd.rec % recs.length];
+}
+
+/** Create a request from a (possibly invoice-only) draft. Synthetic invoices are mapped onto the money mock's records. */
+function createRequestFromDraft(body: RealisationRequestCreate): RealisationRequest {
+  const ids = body.invoice_ids ?? [];
+  const backing = ids.map(cdBacking);
+  if (!ids.length || backing.some((r) => !r)) return m.createRequest(body);
+  const rec = backing[0]!;
+  // The money mock checks the date against its own record's deadline; keep the person's edit unless that would be refused.
+  const asked = body.requested_date && body.requested_date > rec.deadline! ? body.requested_date : addDays(rec.deadline!, DRAFT_EXTENSION_DAYS);
+  return m.createRequest({ ...body, invoice_ids: [...new Set(backing.map((r) => r!.invoice_id))], realisation_ids: [], requested_date: body.kind === "extension" ? asked : body.requested_date });
+}
+
+let cdSeededId: string | null = null;
+
+/** Requests (draft or sent) live on a row, found through the invoices it stands in for. */
+function cdLiveRequests(sd: CdSeed) {
+  const all = m.listRequests().items;
+  const own = new Set(sd.amounts.map((_, i) => cdBacking(cdInvoiceId(sd.n * 10 + i))?.invoice_id).filter(Boolean));
+  const live = () => all.filter((q) => (q.status === "draft" || q.status === "sent") && q.invoice_ids.some((i) => own.has(i)));
+  // The row meant to show a live extension gets one when the money mock has none on its record (once per mock database).
+  if (sd.n === 2 && !live().length && (!cdSeededId || !all.some((q) => q.id === cdSeededId))) {
+    const rec = cdBacking(cdInvoiceId(sd.n * 10));
+    if (rec) {
+      const made = m.asSystem(() => m.createRequest({ kind: "extension", invoice_ids: [rec.invoice_id], reason: "The buyer's bank is still reconciling the payment.", requested_date: addDays(rec.deadline!, DRAFT_EXTENSION_DAYS) }));
+      cdSeededId = made.id;
+      all.unshift(made);
+    }
+  }
+  return live();
+}
+
+function cdRows(today: string): ExportProceedsRow[] {
+  return CD_SEEDS.map((sd): ExportProceedsRow => {
+    const days = sd.due;
+    const due = days === null ? null : addDays(today, days);
+    const band = cdBand(days);
+    const open_requests: ExportProceedsRow["open_requests"] = cdLiveRequests(sd).map((q) => ({ id: q.id, ref: q.ref, kind: q.kind, status: q.status, extended_deadline: q.extended_deadline }));
+    const request_drafts: ExportProceedsRow["request_drafts"] = [];
+    if (band === "overdue" || band === "due_soon") {
+      sd.amounts.forEach((a, i) => {
+        if (D.isZero(a.outstanding)) return;
+        const body = { invoice_ids: [cdInvoiceId(sd.n * 10 + i)] };
+        const received = !D.isZero(a.received);
+        if (!open_requests.some((q) => q.kind === "extension"))
+          request_drafts.push({ kind: "extension", currency: a.currency, body: { ...body, kind: "extension", realisation_ids: received ? [cdId(65, sd.n * 10 + i)] : [], reason: `The proceeds of shipping bill ${sd.bill} are still awaited. We ask for more time to realise ${a.currency} ${a.outstanding}.`, requested_date: addDays(due!, DRAFT_EXTENSION_DAYS) } });
+        if (!open_requests.some((q) => q.kind === "write_off"))
+          request_drafts.push({ kind: "write_off", currency: a.currency, body: { ...body, kind: "write_off", realisation_ids: [], reason: `The proceeds of shipping bill ${sd.bill} cannot be realised. We ask to write off ${a.currency} ${a.outstanding}.`, amount: a.outstanding } });
+      });
+    }
+    return {
+      declaration_id: cdId(61, sd.n),
+      shipping_bill_number: sd.bill,
+      shipping_bill_date: addDays(today, sd.billOffset),
+      port_code: "INMUN1",
+      shipment_id: cdId(62, sd.n),
+      customer_id: PARTY_IDS[sd.customer],
+      customer_name: sd.name,
+      bank_code: sd.bank,
+      shared_shipment: false,
+      open: true,
+      amounts: sd.amounts,
+      due_date: due,
+      due_date_basis: sd.basis,
+      days_left: days,
+      band,
+      steps: cdSteps(sd.steps),
+      missing_step: sd.missing,
+      next_action: sd.next === "request_extension" && open_requests.some((q) => q.kind === "extension") && !request_drafts.length ? "none" : sd.next,
+      next_stage: sd.nextStage,
+      open_requests,
+      request_drafts,
+    };
+  }).sort((a, b) => (a.days_left ?? Number.POSITIVE_INFINITY) - (b.days_left ?? Number.POSITIVE_INFINITY));
+}
+
+export function listExportProceeds(q: ExportProceedsQuery = {}): ExportProceedsPage {
+  m.requireRead();
+  const today = dayKey(Date.now());
+  const base = cdRows(today).filter((r) => (!q.customer_id || r.customer_id === q.customer_id) && (!q.bank_code || r.bank_code === q.bank_code) && (!q.shipment_id || r.shipment_id === q.shipment_id));
+  const bands = q.band ?? [];
+  const items = bands.length ? base.filter((r) => bands.includes(r.band)) : base;
+  const totals = (["caution", "overdue", "due_soon", "ok", "no_due_date"] as const)
+    .map((band) => {
+      const inBand = base.filter((r) => r.band === band);
+      const byCurrency = new Map<string, string>();
+      for (const r of inBand) for (const a of r.amounts) byCurrency.set(a.currency, D.add(byCurrency.get(a.currency) ?? "0", a.outstanding));
+      return { band, count: inBand.length, outstanding: [...byCurrency].filter(([, v]) => !D.isZero(v)).map(([currency, amount]) => ({ currency, amount: D.round(amount, 4) })) };
+    })
+    .filter((t) => t.count > 0);
+  const page = mockPage(items, { cursor: q.cursor, limit: q.limit ?? 50 });
+  return {
+    ...page,
+    as_of: today,
+    tracked: true,
+    truncated: false,
+    totals,
+    // The IN pack has no confirmed threshold yet: null and unverified, so overdue bills show as overdue.
+    caution_rule: { label: "Caution-listing after unrealised export proceeds", after_days_overdue: null, verified: false, accessed_on: "2026-12-01", sources: ["https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11264"], verify: null },
+    step_labels: CD_STEP_LABELS,
+  };
+}
+
+export function getExportProceeds(declarationId: string): ExportProceedsDetail {
+  m.requireRead();
+  const today = dayKey(Date.now());
+  const row = cdRows(today).find((r) => r.declaration_id === declarationId);
+  if (!row) throw mockError(404, "Shipping bill was not found", { code: "shipping_bill_not_found" }, "Not found");
+  const sd = CD_SEEDS.find((x) => cdId(61, x.n) === declarationId)!;
+  const invoices = row.amounts.map((a, i) => ({ id: cdInvoiceId(sd.n * 10 + i), ref: `INV-${sd.bill.slice(-4)}${row.amounts.length > 1 ? `-${i + 1}` : ""}`, currency: a.currency, issue_date: row.shipping_bill_date ?? today, due_date: row.due_date, due_date_basis: row.due_date_basis, status: D.isZero(a.received) ? "issued" : "partly_paid", total_amount: a.invoiced, outstanding_amount: a.outstanding }));
+  const received = row.amounts.map((a, i) => ({ a, i })).filter(({ a }) => !D.isZero(a.received));
+  return {
+    ...row,
+    invoices,
+    realisations: received.map(({ a, i }) => ({ id: cdId(65, sd.n * 10 + i), invoice_id: cdInvoiceId(sd.n * 10 + i), amount: a.received, currency: a.currency, current_stage: row.next_action === "get_bank_advice" ? "payment_received" : "payment_received", deadline: row.due_date, payment_id: null, certificate_id: null, realised_on: addDays(today, -20), status: "open" })),
+    remittance_allocations: row.next_action === "get_bank_advice" ? received.map(({ a, i }) => ({ remittance_id: cdId(66, sd.n * 10 + i), reference: "IRM0026118871", remittance_date: addDays(today, -20), amount: a.received, currency: a.currency, invoice_id: cdInvoiceId(sd.n * 10 + i) })) : [],
+    requests: row.open_requests,
+  };
+}
+// --- end #353

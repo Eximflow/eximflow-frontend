@@ -12,7 +12,8 @@
     "requests": "Süre uzatımları ve silmeler",
     "incentivesLabel": "Teşvikler ve lisanslar",
     "claims": "Talepler",
-    "calendar": "Uyum takvimi"
+    "calendar": "Uyum takvimi",
+    "countdown": "Geri sayım"
   },
   "realisation": {
     "title": "Bedel tahsili",
@@ -243,7 +244,8 @@
       "source": "kaynak",
       "newTab": "(yeni sekmede açılır)",
       "detail": "Talep edilen {actual} {unit}; sınır {limit} {unit}"
-    }
+    },
+    "openedOne": "Açtığınız talep gösteriliyor."
   },
   "incentive": {
     "title": "Teşvikler",
@@ -567,5 +569,81 @@
     },
     "alreadyCurrentMonth": "Bu dosya zaten {month} için geçerli sürüm.",
     "openRegistrations": "Kayıtları aç"
+  },
+  "countdown": {
+    "title": "İhracat bedeli geri sayımı",
+    "asOf": "{date} itibarıyla",
+    "customer": "Müşteri",
+    "bankCode": "Banka kodu",
+    "bankAdvice": "banka bildirimi",
+    "outstanding": "Açık bakiye",
+    "invoiced": "Faturalanan",
+    "received": "Alınan",
+    "awaitingProof": "Belge bekleniyor",
+    "due": "Tahsil son tarihi",
+    "nextStep": "Sonraki adım",
+    "risk": "Risk düzeyi",
+    "missing": "Eksik: {step}",
+    "none": "Henüz yok",
+    "daysLeft": "{count, plural, one {# gün kaldı} other {# gün kaldı}}",
+    "daysOverdue": "{count, plural, one {# gün geçti} other {# gün geçti}}",
+    "band": {
+      "ok": "Yolunda",
+      "due_soon": "Yakında vadesi dolacak",
+      "overdue": "Gecikmiş",
+      "caution": "Uyarı listesi riski",
+      "no_due_date": "Henüz vade tarihi yok"
+    },
+    "bandFilter": "Risk düzeyine göre süz",
+    "clearFilters": "Süzgeçleri temizle",
+    "next": {
+      "add_invoice": "Faturayı ekle",
+      "collect_payment": "Ödemeyi tahsil et",
+      "get_bank_advice": "Bankadan bildirimi al",
+      "complete_stage": "Sonraki adımı tamamla",
+      "request_extension": "Bankadan ek süre iste"
+    },
+    "mapAdvice": "{advice} eşleştir ({term})",
+    "openDetails": "Ayrıntıları aç",
+    "drawerTitle": "{term} {number} ayrıntıları",
+    "openShippingBill": "{term} aç",
+    "chain": "Zincir",
+    "step": {
+      "done": "Tamam",
+      "partial": "Kısmen tamam",
+      "missing": "Eksik",
+      "not_yet": "Henüz değil"
+    },
+    "basis": {
+      "extension": "Bankanın uzatmasına göre vade",
+      "realisation_record": "Tahsilat kaydına göre vade",
+      "invoice_date": "Fatura tarihine göre vade"
+    },
+    "realisationRecord": "Tahsilat kaydı",
+    "requests": "Talepler",
+    "requestKind": {
+      "extension": "Süre uzatımı",
+      "write_off": "Silme",
+      "reduction": "Değer indirimi"
+    },
+    "draft": {
+      "extension": "Süre uzatımı taslağı hazırla",
+      "write_off": "Silme taslağı hazırla",
+      "reduction": "Değer indirimi taslağı hazırla"
+    },
+    "openRequest": "{ref} talebini aç",
+    "emptyTitle": "Açık {term} kaydı yok",
+    "emptyBody": "Her {term} tahsil edildi.",
+    "noMatchTitle": "Eşleşen {term} kaydı yok",
+    "noMatchBody": "Tüm açık {term} kayıtlarını görmek için süzgeçleri temizleyin.",
+    "truncated": "En eski 2.000 açık {term} kaydı gösteriliyor",
+    "noCautionRule": "Ülke paketinizde henüz onaylanmış bir uyarı listesi eşiği yok; bu yüzden gecikmiş kayıtlar gecikmiş olarak görünür.",
+    "ruleSource": "Kuralın kaynağı",
+    "newTab": "(yeni sekmede açılır)",
+    "notVerified": "Henüz bir uzman tarafından onaylanmadı",
+    "completeStage": "{stage} adımını tamamla",
+    "invoiceDraftNote": "{count, plural, one {Bu taslak belgenin # faturasını kapsar.} other {Bu taslak belgenin # faturasını kapsar.}}",
+    "missingStepSr": "Sonraki eksik adım",
+    "applyFilters": "Süzgeçleri uygula"
   }
 }

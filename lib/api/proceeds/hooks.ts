@@ -27,6 +27,9 @@ import type {
   RemittanceQuery,
   StageRecord,
 } from "./api";
+// --- #353 countdown (imports)
+import type { ExportProceedsDetail, ExportProceedsPage, ExportProceedsQuery, ExportProceedsRow } from "./api";
+// --- end #353
 import { proceedsApi } from "./mock";
 
 export const proceedsKeys = {
@@ -155,3 +158,19 @@ export function useSendRealisationRequest() {
     },
   });
 }
+
+// --- #353 countdown
+export const countdownKeys = {
+  list: (q: ExportProceedsQuery) => [...opKey("list_export_proceeds", { query: q }), "infinite"] as const,
+  detail: (id: string) => opKey("get_export_proceeds", { path: { declaration_id: id } }),
+};
+
+/** RLS-01 Countdown: open shipping bills in the server's order; `first` carries the band totals and callouts. */
+export function useExportProceeds(query: ExportProceedsQuery = {}, opts: { enabled?: boolean } = {}) {
+  return useCursorList<ExportProceedsRow, ExportProceedsPage>({ queryKey: countdownKeys.list(query), fetchPage: (cursor) => proceedsApi.exportProceeds({ ...query, cursor }), enabled: opts.enabled });
+}
+
+export function useExportProceedsDetail(id: string | null | undefined) {
+  return useQuery<ExportProceedsDetail>({ queryKey: countdownKeys.detail(id ?? ""), queryFn: () => proceedsApi.exportProceedsDetail(id as string), enabled: !!id });
+}
+// --- end #353

@@ -12,7 +12,8 @@
     "requests": "Fristverlängerungen und Abschreibungen",
     "incentivesLabel": "Förderungen und Lizenzen",
     "claims": "Anträge",
-    "calendar": "Compliance-Kalender"
+    "calendar": "Compliance-Kalender",
+    "countdown": "Countdown"
   },
   "realisation": {
     "title": "Realisierung",
@@ -243,7 +244,8 @@
       "source": "Quelle",
       "newTab": "(öffnet in einem neuen Tab)",
       "detail": "Beantragt {actual} {unit}; Grenze {limit} {unit}"
-    }
+    },
+    "openedOne": "Angezeigt wird der geöffnete Antrag."
   },
   "incentive": {
     "title": "Förderungen",
@@ -567,5 +569,81 @@
     },
     "alreadyCurrentMonth": "Diese Datei ist bereits die aktuelle Version für {month}.",
     "openRegistrations": "Registrierungen öffnen"
+  },
+  "countdown": {
+    "title": "Countdown für Exporterlöse",
+    "asOf": "Stand: {date}",
+    "customer": "Kunde",
+    "bankCode": "Bankcode",
+    "bankAdvice": "Bankavis",
+    "outstanding": "Offen",
+    "invoiced": "Fakturiert",
+    "received": "Eingegangen",
+    "awaitingProof": "Beleg ausstehend",
+    "due": "Realisieren bis",
+    "nextStep": "Nächster Schritt",
+    "risk": "Risiko",
+    "missing": "Fehlt: {step}",
+    "none": "Noch keine",
+    "daysLeft": "{count, plural, one {noch # Tag} other {noch # Tage}}",
+    "daysOverdue": "{count, plural, one {# Tag überfällig} other {# Tage überfällig}}",
+    "band": {
+      "ok": "Im Plan",
+      "due_soon": "Bald fällig",
+      "overdue": "Überfällig",
+      "caution": "Risiko: Warnliste",
+      "no_due_date": "Noch kein Fälligkeitsdatum"
+    },
+    "bandFilter": "Nach Risikostufe filtern",
+    "clearFilters": "Filter zurücksetzen",
+    "next": {
+      "add_invoice": "Rechnung hinzufügen",
+      "collect_payment": "Zahlung einholen",
+      "get_bank_advice": "Avis der Bank einholen",
+      "complete_stage": "Nächsten Schritt abschließen",
+      "request_extension": "Bank um mehr Zeit bitten"
+    },
+    "mapAdvice": "{advice} zuordnen ({term})",
+    "openDetails": "Details öffnen",
+    "drawerTitle": "{term} {number}: Details",
+    "openShippingBill": "{term} öffnen",
+    "chain": "Kette",
+    "step": {
+      "done": "Erledigt",
+      "partial": "Teilweise erledigt",
+      "missing": "Fehlt",
+      "not_yet": "Noch nicht"
+    },
+    "basis": {
+      "extension": "Fälligkeit aus der Verlängerung der Bank",
+      "realisation_record": "Fälligkeit aus dem Realisierungsdatensatz",
+      "invoice_date": "Fälligkeit aus dem Rechnungsdatum"
+    },
+    "realisationRecord": "Realisierungsdatensatz",
+    "requests": "Anträge",
+    "requestKind": {
+      "extension": "Fristverlängerung",
+      "write_off": "Abschreibung",
+      "reduction": "Wertminderung"
+    },
+    "draft": {
+      "extension": "Fristverlängerung entwerfen",
+      "write_off": "Abschreibung entwerfen",
+      "reduction": "Wertminderung entwerfen"
+    },
+    "openRequest": "Antrag {ref} öffnen",
+    "emptyTitle": "Keine offenen Einträge für {term}",
+    "emptyBody": "Jede Position ({term}) ist realisiert.",
+    "noMatchTitle": "Keine passenden Einträge für {term}",
+    "noMatchBody": "Setzen Sie die Filter zurück, um alle offenen Einträge für {term} zu sehen.",
+    "truncated": "Angezeigt werden die 2.000 ältesten offenen Einträge für {term}",
+    "noCautionRule": "Für Ihr Länderpaket ist noch keine bestätigte Schwelle für die Warnliste hinterlegt, daher erscheinen überfällige Posten als überfällig.",
+    "ruleSource": "Quelle der Regel",
+    "newTab": "(öffnet in neuem Tab)",
+    "notVerified": "Noch nicht von einer Fachperson bestätigt",
+    "completeStage": "{stage} abschließen",
+    "invoiceDraftNote": "{count, plural, one {Dieser Entwurf betrifft # Rechnung des Belegs.} other {Dieser Entwurf betrifft # Rechnungen des Belegs.}}",
+    "missingStepSr": "Nächster fehlender Schritt",
+    "applyFilters": "Filter anwenden"
   }
 }
