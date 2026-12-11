@@ -70,12 +70,12 @@ export function AlertRow({ item }: { item: AlertItem }) {
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <ButtonLink href={item.subject.href} variant="secondary" size="sm">
+          <ButtonLink href={item.subject.href} variant="secondary" size="sm" className="max-md:min-h-11 max-md:min-w-11">
             {t("actions.open")}
           </ButtonLink>
           {phone ? (
             overflow.length > 0 && (
-              <DropdownMenu label={t("actions.more")} items={overflow} trigger={<IconButton label={t("actions.more")} icon={<IconMore size={16} />} variant="secondary" size="sm" />} />
+              <DropdownMenu label={t("actions.more")} items={overflow} trigger={<IconButton label={t("actions.more")} icon={<IconMore size={16} />} variant="secondary" size="sm" className="max-md:!size-11" />} />
             )
           ) : (
             <>

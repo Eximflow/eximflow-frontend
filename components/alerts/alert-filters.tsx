@@ -53,7 +53,7 @@ export function AlertFilterBar({ filters, onChange, t, clearable = true }: { fil
   if (phone)
     return (
       <div data-filter-bar="" className="flex items-center gap-2">
-        <Button variant="secondary" icon={<IconFilter size={14} />} onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <Button variant="secondary" className="max-md:min-h-11" icon={<IconFilter size={14} />} onClick={() => setOpen(true)} aria-haspopup="dialog">
           {n > 0 ? `${t("filters.open")} (${n})` : t("filters.open")}
         </Button>
         {hasFilters(filters) && clearable && (

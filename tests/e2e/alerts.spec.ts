@@ -37,6 +37,7 @@ async function withFilters(page: Page, fn: () => Promise<void>) {
   const sheet = page.getByRole("dialog", { name: "Filter alerts", exact: true });
   await expect(sheet).toBeVisible();
   await fn();
+  await sheet.getByRole("heading", { name: "Filter alerts", exact: true }).click(); // closes an open list
   await sheet.getByRole("button", { name: "Show alerts", exact: true }).click();
   await expect(sheet).toBeHidden();
 }

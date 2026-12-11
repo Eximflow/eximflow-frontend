@@ -20,7 +20,7 @@ export function dueText(t: AlertsT, item: Pick<AlertItem, "days_left" | "due_on"
 
 export function SeverityLabel({ item }: { item: Pick<AlertItem, "severity" | "severity_label"> }) {
   return (
-    <StatusLabel tone={SEVERITY_TONE[item.severity]} className="shrink-0">
+    <StatusLabel tone={SEVERITY_TONE[item.severity]} className="shrink-0 !text-ink-2">
       <span data-severity-label="">{item.severity_label}</span>
     </StatusLabel>
   );
