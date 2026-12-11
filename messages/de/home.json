@@ -217,5 +217,116 @@
     "empty": "Keine Anrufe oder Meetings protokolliert",
     "emptyBody": "Anrufe und Meetings, die du an einem Datensatz protokollierst, erscheinen hier.",
     "utcHint": "UTC-Tag"
+  },
+  "owner": {
+    "title": "Inhaber-Dashboard",
+    "loading": "Inhaber-Dashboard wird geladen",
+    "period": {
+      "label": "Zeitraum",
+      "month": "Monat",
+      "quarter": "Quartal",
+      "year": "Jahr"
+    },
+    "errors": {
+      "needs": "Für diese Seite benötigen Sie {first} oder {second}."
+    },
+    "figure": {
+      "converted": "≈ {amount} zu den hinterlegten Kursen",
+      "notConverted": "Nicht umgerechnet: kein Kurs für {currencies}",
+      "none": "Keine"
+    },
+    "turnover": {
+      "title": "Exportumsatz",
+      "fiscalYear": "Geschäftsjahr ab {date}",
+      "empty": {
+        "month": "Keine Exportrechnungen in diesem Monat",
+        "quarter": "Keine Exportrechnungen in diesem Quartal",
+        "year": "Keine Exportrechnungen in diesem Geschäftsjahr",
+        "fiscalYear": "Keine Exportrechnungen in diesem Geschäftsjahr"
+      }
+    },
+    "buyers": {
+      "title": "Wichtigste Käufer",
+      "empty": "Keine Exportrechnungen in diesem Geschäftsjahr",
+      "share": "{pct} % des Umsatzes"
+    },
+    "incentives": {
+      "title": "Offene Förderungen",
+      "view": "Förderungen ansehen",
+      "empty": "Keine Förderungen offen",
+      "claims": "{count, plural, one {# Antrag} other {# Anträge}}"
+    },
+    "pipeline": {
+      "title": "Pipeline"
+    },
+    "attention": {
+      "title": "Braucht Aufmerksamkeit",
+      "none": "Nichts braucht Aufmerksamkeit",
+      "critical": "{count} kritisch",
+      "warning": "{count} Warnung",
+      "info": "{count} Hinweis",
+      "assigned": "{count} Ihnen zugewiesen",
+      "view": "Warnungen ansehen"
+    },
+    "orderBook": {
+      "title": "Auftragsbestand",
+      "view": "Verkaufsaufträge",
+      "empty": "Keine offenen Aufträge",
+      "open": "{count, plural, one {# offener Auftrag} other {# offene Aufträge}}",
+      "delayed": "{count} verspätet",
+      "unpriced": "{count} ohne Preis",
+      "value": "Auftragswert",
+      "invoiced": "Fakturiert",
+      "balance": "Noch zu fakturieren"
+    },
+    "cash": {
+      "title": "Liquidität",
+      "view": "Zahlungseingänge",
+      "empty": "Keine Geldbewegungen in diesem Zeitraum",
+      "received": "Eingegangen",
+      "expected": "Erwartet in den nächsten 30 Tagen",
+      "advances": "Gehaltene Anzahlungen",
+      "unmatched": "Nicht zugeordnete Zahlungseingänge"
+    },
+    "overdue": {
+      "title": "Überfällig",
+      "view": "Rechnungen",
+      "empty": "Keine überfälligen Rechnungen",
+      "count": "{count, plural, one {# überfällige Rechnung} other {# überfällige Rechnungen}}",
+      "invoices": "{count, plural, one {# Rechnung} other {# Rechnungen}}"
+    },
+    "proceeds": {
+      "title": "Fristen für Exporterlöse",
+      "view": "Realisierung",
+      "empty": "Keine Erlösfristen in den nächsten {days} Tagen",
+      "passed": "{count} Frist überschritten",
+      "near": "{count} bald fällig",
+      "overdue": "{count, plural, one {# Tag überfällig} other {# Tage überfällig}}",
+      "left": "{count, plural, =0 {heute} one {in # Tag} other {in # Tagen}}"
+    },
+    "atRisk": {
+      "title": "Gefährdete Sendungen",
+      "view": "Sendungen",
+      "empty": "Keine gefährdeten Sendungen",
+      "blocking": "{count} blockierend",
+      "watch": "{count} beobachten"
+    },
+    "approvals": {
+      "title": "Wartende Freigaben",
+      "view": "Prüfen",
+      "empty": "Keine Freigaben ausstehend",
+      "count": "{count, plural, one {# Freigabe} other {# Freigaben}}",
+      "overDay": "{count} warten seit über einem Tag"
+    },
+    "alerts": {
+      "title": "Warnungen",
+      "empty": "Keine Warnungen"
+    },
+    "rates": {
+      "title": "Verwendete Kurse",
+      "line": "{currency} {rate} (Stand {date}, {basis})",
+      "none": "Keine Umrechnung nötig; alle Beträge sind in {base}.",
+      "missing": "Kein hinterlegter Kurs für {currencies}: Diese Beträge werden nicht umgerechnet."
+    }
   }
 }
