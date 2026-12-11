@@ -2,7 +2,10 @@
  * #76 AC3: the parties list and the LC record header render with the zh-Hant catalogue (Traditional labels, no raw
  * keys, no "[i18n]" fallback warning). Part B namespaces only: parties and lc.
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { createTranslator } from "next-intl";
 import { createElement, type ComponentType, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
@@ -82,4 +85,76 @@ describe("AC3 zh-Hant trade namespaces (#76)", () => {
     expectNoRawKeys();
     expect(warn.mock.calls.map((c) => String(c[0])).filter((m) => m.startsWith("[i18n]"))).toEqual([]);
   });
+});
+
+/** Trade namespaces of part B (#76). Each must mirror messages/en/<ns>.json exactly. */
+const PART_B = ["parties", "products", "purchasing", "sales", "money", "proceeds", "customs", "lc", "risk"] as const;
+
+type Tree = { [key: string]: unknown };
+
+/** Every leaf key of a catalogue tree as a dotted path. */
+function leafKeys(tree: Tree, prefix = ""): string[] {
+  return Object.entries(tree).flatMap(([k, v]) => {
+    const path = prefix ? `${prefix}.${k}` : k;
+    return v && typeof v === "object" ? leafKeys(v as Tree, path) : [path];
+  });
+}
+
+/** Leaf value by dotted key. */
+function leafValue(tree: Tree, key: string): string {
+  return String(key.split(".").reduce<unknown>((o, k) => (o as Tree)[k], tree));
+}
+
+function readCatalogue(path: string): Tree {
+  return JSON.parse(readFileSync(join(process.cwd(), path), "utf8")) as Tree;
+}
+
+/** Sample values for an English message's arguments, so each zh-Hant message can be formatted like the screen does. */
+function sampleValues(english: string): Record<string, unknown> {
+  const values: Record<string, unknown> = {};
+  for (const m of english.matchAll(/\{\s*([A-Za-z_]\w*)\s*(?:,\s*(plural|selectordinal|select|number|date|time)\b)?/g)) {
+    const [, name, type] = m;
+    if (name in values) continue;
+    if (type === "select") values[name] = "other";
+    else if (type === "plural" || type === "selectordinal" || type === "number") values[name] = 1;
+    else if (type === "date" || type === "time") values[name] = new Date("2026-01-01T00:00:00Z");
+    else values[name] = "X";
+  }
+  for (const m of english.matchAll(/<([A-Za-z_][\w-]*)>/g)) values[m[1]] = (chunks: unknown) => chunks;
+  return values;
+}
+
+describe("zh-Hant part B catalogue parity and ICU (#76)", () => {
+  for (const ns of PART_B) {
+    it(`${ns}: exact leaf-key parity with messages/en (no missing and no extra keys)`, () => {
+      const en = leafKeys(readCatalogue(`messages/en/${ns}.json`));
+      const zh = leafKeys(readCatalogue(`messages/zh-Hant/${ns}.json`));
+      const zhSet = new Set(zh);
+      const enSet = new Set(en);
+      expect(en.filter((k) => !zhSet.has(k))).toEqual([]); // missing in zh-Hant
+      expect(zh.filter((k) => !enSet.has(k))).toEqual([]); // extra in zh-Hant
+      expect(zh.length).toBe(en.length);
+    });
+
+    it(`${ns}: typed ICU arguments match English and every value formats`, () => {
+      const enTree = readCatalogue(`messages/en/${ns}.json`);
+      const zhTree = readCatalogue(`messages/zh-Hant/${ns}.json`);
+      const typed = /\{\s*([A-Za-z_]\w*)\s*,\s*(plural|selectordinal|select|number|date|time)\b/g;
+      const errors: string[] = [];
+      const t = createTranslator({
+        locale: "zh-Hant",
+        namespace: ns,
+        messages: { [ns]: zhTree },
+        onError: (e: { message: string }) => errors.push(e.message),
+      } as never) as unknown as (key: string, values?: Record<string, unknown>) => string;
+      for (const key of leafKeys(enTree)) {
+        const en = leafValue(enTree, key);
+        const zh = leafValue(zhTree, key);
+        const argsOf = (text: string) => [...text.matchAll(typed)].map((m) => `${m[1]}:${m[2]}`).sort();
+        expect(argsOf(zh), key).toEqual(argsOf(en));
+        t(key, sampleValues(en));
+      }
+      expect(errors).toEqual([]);
+    });
+  }
 });

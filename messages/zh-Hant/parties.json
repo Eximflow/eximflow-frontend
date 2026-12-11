@@ -696,7 +696,8 @@
     "money": "款項",
     "files": "檔案",
     "messages": "訊息",
-    "history": "歷史記錄"
+    "history": "歷史記錄",
+    "commission": "佣金"
   },
   "overview": {
     "attention": "需要跟進",
@@ -832,5 +833,86 @@
   },
   "history": {
     "description": "客戶及夥伴的每項更改，包括其聯絡人、地址、銀行賬戶及文件規則，以及進行更改的人士。"
+  },
+  "commission": {
+    "title": "佣金協議",
+    "description": "此銷售代表就其帶來的訂單所賺取的佣金。設定銷售訂單時，會選取相符的協議。",
+    "add": "新增協議",
+    "emptyTitle": "暫時未有協議",
+    "emptyBody": "新增你與此銷售代表議定的條款，以便計算其訂單的佣金。",
+    "scopeAll": "所有買家及國家",
+    "scopeBuyers": "{count, plural, other {# 位買家}}",
+    "buyerFallback": "買家",
+    "hiddenNote": "因你的角色而隱藏佣金率及金額，因此你不能新增或更改協議。",
+    "basis": {
+      "fob_value": "FOB 價值的 %",
+      "invoice_value": "發票價值的 %",
+      "fixed_per_unit": "每單位定額",
+      "fixed_per_order": "每張訂單定額"
+    },
+    "terms": {
+      "fob_value": "FOB 價值的 {value}%",
+      "invoice_value": "發票價值的 {value}%",
+      "fixed_per_unit": "每單位 {value}",
+      "fixed_per_order": "每張訂單 {value}"
+    },
+    "earned": {
+      "payment_received": "買家付款時",
+      "invoice_finalised": "發票定稿時"
+    },
+    "status": {
+      "active": "使用中",
+      "suspended": "暫停",
+      "ended": "已結束"
+    },
+    "validFrom": "由 {date} 起",
+    "validTo": "至 {date} 止",
+    "edit": "編輯",
+    "editLabel": "編輯 {name}",
+    "archive": "封存",
+    "archiveLabel": "封存 {name}",
+    "addTitle": "新增佣金協議",
+    "addDescription": "你與此銷售代表議定的條款。",
+    "editTitle": "編輯佣金協議",
+    "editDescription": "更改會套用於儲存後設定的訂單。",
+    "save": "儲存協議",
+    "saved": "已儲存協議。",
+    "fields": {
+      "representative": "銷售代表",
+      "name": "協議名稱",
+      "namePlaceholder": "GCC 2027",
+      "basis": "佣金基準",
+      "rate": "佣金率",
+      "amount": "金額",
+      "currency": "貨幣",
+      "earnedOn": "賺取時間",
+      "validFrom": "生效日期",
+      "validTo": "結束日期",
+      "status": "狀態",
+      "countries": "目的地國家",
+      "countriesHelp": "留空則適用於所有國家。",
+      "buyers": "買家",
+      "buyersHelp": "留空則適用於所有買家。",
+      "notes": "備註"
+    },
+    "issues": {
+      "name_required": "請為協議命名",
+      "valid_from_required": "請選擇開始日期",
+      "dates_order": "結束日期早於開始日期",
+      "rate_required": "請輸入佣金率",
+      "rate_range": "佣金率須大於 0 並最多為 100",
+      "amount_required": "請輸入金額",
+      "amount_range": "金額須大於 0",
+      "currency_required": "請選擇貨幣",
+      "country_invalid": "請使用兩個字母的國家代碼"
+    },
+    "archiveTitle": "封存此協議？",
+    "archiveBody": "{name} 將被封存。如仍有未完成訂單使用此協議，則不能封存。",
+    "archiveConfirm": "封存協議",
+    "archived": "已封存協議。",
+    "inUseTitle": "仍有未完成訂單使用此協議",
+    "inUseBody": "請先把這些訂單改用其他協議：{refs}。",
+    "removeCountry": "移除 {country}",
+    "noAccess": "你沒有權限更改佣金條款。請向工作區管理員查詢以更改你的角色。"
   }
 }

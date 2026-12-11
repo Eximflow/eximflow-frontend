@@ -1214,5 +1214,57 @@
         "exceeds": "只可再退回 {available} {unit}。"
       }
     }
+  },
+  "lead": {
+    "title": "來自潛在客戶的資料（未經核實）",
+    "note": "此為提交人所填寫的內容。這些資料均未經核實，亦不會自動回覆對方。請先選取買家，再作其他處理。",
+    "via": "經 {source} 收到",
+    "duplicates": "重複提交：{count}",
+    "duplicatesHint": "已忽略此潛在客戶的 {count} 次重複提交。",
+    "marketplaceName": "網上市場 · {name}",
+    "field": {
+      "contact_name": "聯絡人姓名",
+      "company": "公司",
+      "email": "電郵",
+      "phone": "電話",
+      "country": "國家",
+      "message": "訊息",
+      "product": "產品",
+      "quantity": "數量",
+      "source_ref": "參考編號"
+    },
+    "setBuyer": "設定買家",
+    "createParty": "從此潛在客戶新增客戶及夥伴",
+    "pickTitle": "設定買家",
+    "pickBody": "請選取此潛在客戶所屬的客戶及夥伴。查詢隨後會以該客戶及夥伴作為買家。",
+    "pickLabel": "買家",
+    "pickConfirm": "設定買家",
+    "pickCancel": "取消",
+    "linked": "買家已設定為 {name}",
+    "stale": "有人更改了此查詢。請重新載入後再試。",
+    "reload": "重新載入",
+    "confirmTitle": "請核對潛在客戶的資料",
+    "confirmBody": "除公司名稱作為起點外，不會為你複製任何資料至新的客戶及夥伴。請自行核對以下每項資料，並只輸入你信任的資料。",
+    "confirmCheck": "我已自行核對這些資料",
+    "confirmOpen": "開啟新增客戶及夥伴表格",
+    "confirmCancel": "取消",
+    "linkedPlain": "已設定買家"
+  },
+  "rep": {
+    "label": "銷售代表",
+    "choose": "選擇銷售代表",
+    "agreement": "協議：{name}",
+    "noAgreement": "沒有協議",
+    "noMatch": "沒有使用中的協議符合此訂單；不會計算佣金。",
+    "saved": "已為 {ref} 設定銷售代表。",
+    "removed": "已從 {ref} 移除銷售代表。",
+    "chooserTitle": "應採用哪份協議？",
+    "chooserBody": "{name} 有多於一份涵蓋此訂單的協議。請選擇要採用的一份。",
+    "candidate": "{name} · 由 {from} 起",
+    "candidateUntil": "{name} · {from} 至 {to}",
+    "useAgreement": "採用此協議",
+    "conflict": "你編輯時有人更改了此訂單。請重新載入後再試。",
+    "reload": "重新載入訂單",
+    "editLabel": "{ref} 的銷售代表"
   }
 }
