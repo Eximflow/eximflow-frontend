@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "Simpan perubahan",
+    "saving": "Sedang menyimpan…",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "back": "Kembali",
+    "edit": "Sunting",
+    "create": "Cipta",
+    "archive": "Arkib",
+    "restore": "Pulihkan",
+    "delete": "Padam",
+    "retry": "Cuba lagi",
+    "reload": "Muat semula",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "open": "Buka",
+    "more": "Lagi",
+    "showMore": "Tunjuk lagi",
+    "showLess": "Tunjuk kurang",
+    "loadMore": "Muat lagi",
+    "clearFilters": "Kosongkan penapis",
+    "discard": "Buang perubahan",
+    "keepEditing": "Teruskan menyunting",
+    "signOut": "Log keluar"
+  },
+  "values": {
+    "notStated": "Tidak dinyatakan",
+    "hiddenForRole": "Disembunyikan untuk peranan anda",
+    "none": "Tiada",
+    "yes": "Ya",
+    "no": "Tidak",
+    "unknown": "Tidak diketahui"
+  },
+  "states": {
+    "loading": "Sedang dimuatkan…",
+    "empty": "Belum ada apa-apa di sini",
+    "noResults": "Tiada hasil yang sepadan dengan penapis ini",
+    "offline": "Anda luar talian. Perubahan akan diselaraskan apabila anda bersambung semula.",
+    "reconnecting": "Sedang bersambung semula…",
+    "live": "Langsung",
+    "archived": "Diarkibkan",
+    "aiOff": "AI dimatikan untuk ruang kerja ini"
+  },
+  "errors": {
+    "title": "Ada yang tidak kena",
+    "network": "Tidak dapat mencapai EximFlow. Semak sambungan anda dan cuba lagi.",
+    "unauthenticated": "Sesi anda telah tamat. Log masuk semula untuk meneruskan.",
+    "forbidden": "Peranan anda tidak membenarkan tindakan ini. Minta pentadbir untuk memberi akses.",
+    "costs_hidden": "Peranan anda tidak dapat melihat kos pembekal.",
+    "not_found": "Rekod ini tidak wujud atau telah dibuang.",
+    "has_dependents": "Ini masih digunakan oleh kerja yang belum selesai. Tutup atau pindahkan kerja itu dahulu.",
+    "archived": "Rekod ini telah diarkibkan. Pulihkannya untuk membuat perubahan.",
+    "ai_disabled": "Ciri AI ini dimatikan untuk ruang kerja anda.",
+    "conflict": "Ini bercanggah dengan keadaan semasa rekod. Muat semula dan cuba lagi.",
+    "precondition_failed": "Orang lain telah menukar ini semasa anda menyunting. Semak versi mereka, kemudian simpan semula.",
+    "precondition_required": "Muat semula rekod sebelum mengubahnya.",
+    "validation": "Beberapa medan memerlukan perhatian.",
+    "too_large": "Fail ini terlalu besar.",
+    "rate_limited": "Terlalu banyak permintaan. Tunggu sebentar dan cuba lagi.",
+    "unavailable": "Satu perkhidmatan yang bersambung tidak memberi respons. Cuba lagi dalam seminit.",
+    "server": "EximFlow menghadapi masalah di pihaknya. Cuba lagi dalam seminit.",
+    "unknown": "Ada yang tidak kena. Cuba lagi.",
+    "reference": "Rujukan {traceId}",
+    "conflictVersion": "Versi {version} ialah yang terkini."
+  },
+  "time": {
+    "now": "sekarang",
+    "overdue": "Lewat",
+    "missed": "Terlepas sebanyak {duration}",
+    "inDuration": "dalam {duration}",
+    "agoDuration": "{duration} lalu"
+  },
+  "count": {
+    "items": "{count, plural, =0 {Tiada item} one {# item} other {# item}}",
+    "selected": "{count, plural, one {# dipilih} other {# dipilih}}"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistem",
+    "light": "Cerah",
+    "dark": "Gelap"
+  },
+  "density": {
+    "label": "Ketumpatan baris",
+    "comfortable": "Selesa",
+    "compact": "Padat"
+  },
+  "language": {
+    "label": "Bahasa"
+  },
+  "permission": {
+    "hidden": "Disembunyikan untuk peranan anda",
+    "noAccess": "Anda tidak mempunyai akses ke sini",
+    "askAdmin": "Minta pentadbir ruang kerja untuk menukar peranan anda."
+  },
+  "stream": {
+    "connected": "Kemas kini langsung dihidupkan",
+    "connecting": "Sedang menyambung…",
+    "reconnecting": "Sedang bersambung semula…",
+    "offline": "Kemas kini langsung dihentikan",
+    "attention": {
+      "approval": "Kelulusan baharu menunggu: {title}",
+      "approvalGeneric": "Kelulusan baharu menunggu",
+      "reset": "Kemas kini langsung telah disegerakkan. Halaman telah dimuat semula."
+    },
+    "view": "Lihat"
+  },
+  "format": {
+    "confident": "{percent}% yakin",
+    "baseEquivalent": "{amount} pada kadar {rate} pada {date}",
+    "overdue": "lewat {duration}",
+    "duration": {
+      "dh": "{d}h {h}j",
+      "d": "{d}h",
+      "hm": "{h}j {m}m",
+      "m": "{m}m"
+    },
+    "greeting": {
+      "morning": "Selamat pagi",
+      "afternoon": "Selamat tengah hari",
+      "evening": "Selamat petang"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "{time} waktu anda",
+    "fiscalYear": "TK {year}",
+    "fiscalYearSpan": "TK {start}–{end}"
+  }
+}
