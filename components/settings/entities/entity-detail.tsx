@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useEntity, useEntityNumbering, usePutEntityNumbering } from "@/lib/api/entities/hooks";
-import type { Entity } from "@/lib/api/entities";
+import type { Entity, EntityDetail } from "@/lib/api/entities";
 import { DEFAULT_SERIES, previewNext, type NumberingSeries, type NumberingSeriesWrite } from "@/lib/api/numbering";
 import { etagOf } from "@/lib/api/core/etag";
 import { formatAddress } from "@/lib/api/workspace";
@@ -14,6 +14,9 @@ import { Button, Drawer, Flag, KeyValueList, Pill, RefChip, Segmented } from "@/
 import { countryName } from "@/components/ui/display";
 import { IconEdit } from "@/components/ui/icons";
 import { SeriesForm } from "../numbering/numbering-screen";
+// BEGIN #227 REX
+import { useRegistrationTypes } from "@/lib/api/registrations/hooks";
+// END #227 REX
 import { DrawerBody, StatusLabel, useHas, useLabel, useSettingsT } from "../kit";
 import { useEntitiesT } from "./t";
 
@@ -90,6 +93,9 @@ function Profile({ id, onEdit }: { id: string; onEdit: (e: Entity) => void }) {
         <Link href="/settings/registrations" className="self-start text-[12.5px] text-action hover:underline">
           {t("detail.manageRegistrations")}
         </Link>
+        {/* BEGIN #227 REX */}
+        <AddRexLink entity={e} />
+        {/* END #227 REX */}
       </section>
       <section aria-label={t("detail.linked")} className="grid grid-cols-2 gap-3">
         <Link href="/settings/bank-accounts" className="flex flex-col gap-0.5 rounded-card border border-hairline px-3 py-2.5 hover:bg-subtle">
@@ -104,6 +110,22 @@ function Profile({ id, onEdit }: { id: string; onEdit: (e: Entity) => void }) {
     </div>
   );
 }
+
+// BEGIN #227 REX
+/** Offered when the entity's country pack lists a REX type and the entity has no live one (valid today, not archived). */
+function AddRexLink({ entity: e }: { entity: EntityDetail }) {
+  const { t } = useSettingsT();
+  const has = useHas();
+  const types = useRegistrationTypes(e.country);
+  const live = (e.registrations ?? []).some((r) => r.type_code === "REX" && !r.archived_at && (r.status === "active" || r.status === "expiring"));
+  if (!has("settings:manage") || e.archived_at || live || !types.data?.types.some((x) => x.code === "REX")) return null;
+  return (
+    <Link href={`/settings/registrations?new=REX&entity=${encodeURIComponent(e.id)}`} className="self-start text-[12.5px] font-medium text-action hover:underline touch:min-h-11">
+      {t("registrations.addRex")}
+    </Link>
+  );
+}
+// END #227 REX
 
 function Numbering({ entity }: { entity: Entity }) {
   const { t } = useEntitiesT();

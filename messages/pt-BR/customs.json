@@ -340,6 +340,75 @@
         "expired": "Observação vencida",
         "cancelled": "Observação desfeita"
       }
+    },
+    "check": {
+      "loading": "Conferindo a lista de conferência",
+      "reading": {
+        "title": "A lista de conferência ainda está sendo lida",
+        "body": "Ainda estamos lendo o arquivo. Tente de novo em instantes."
+      },
+      "retry": "Tentar de novo",
+      "notCompared": "Ainda não comparada",
+      "compareAgain": "Comparar de novo",
+      "manualHint": "Digite o que a lista de conferência diz nos valores que não foram lidos; a conferência roda de novo.",
+      "viewOnly": "Você pode ver esta lista de conferência; quem decide é uma pessoa com acesso de escrita em operações.",
+      "empty": {
+        "title": "Ainda não há nada para comparar",
+        "body": "Nenhum campo da lista de conferência pôde ser comparado com os nossos registros."
+      },
+      "filterLabel": "Mostrar",
+      "filterEmpty": "Nada com este filtro.",
+      "filters": {
+        "needs": "Precisam de decisão",
+        "all": "Todas",
+        "changes": "Mudanças desde a versão {n}"
+      },
+      "results": {
+        "match": "Confere",
+        "blocking": "Bloqueante",
+        "check": "Vale conferir",
+        "not_read": "Não lido",
+        "no_reference": "Nada para comparar"
+      },
+      "rounds": {
+        "fixed": "Corrigido",
+        "still_open": "Pedido, ainda aberto",
+        "changed_unasked": "Alterado sem pedir"
+      },
+      "since": "Desde a versão {n}",
+      "sources": {
+        "CI": "Fatura",
+        "PL": "Romaneio",
+        "MASTER": "Embarque",
+        "declaration": "Declaração",
+        "registration": "Registro: {name}",
+        "incentive": "Incentivo: {name}",
+        "rule": "Regra"
+      },
+      "aiUnchecked": "Lido pela IA, ainda não conferido",
+      "save": "Salvar",
+      "saved": "Salvo",
+      "decide": "Decidir",
+      "decideFor": "Decidir {field}",
+      "actions": {
+        "ask_broker": "Pedir ao despachante que corrija",
+        "broker_right": "O despachante tem razão",
+        "dismissed": "Não é importante"
+      },
+      "decisions": {
+        "ask_broker": "Pedido ao despachante",
+        "broker_right": "O despachante tem razão",
+        "dismissed": "Não é importante"
+      },
+      "decisionNote": "Observação",
+      "saveDecision": "Salvar decisão",
+      "changed": "Outra pessoa alterou; revise de novo",
+      "errors": {
+        "finding_not_decidable": "Só é possível decidir uma diferença bloqueante ou um valor que vale conferir.",
+        "checklist_decided": "Esta versão já foi decidida."
+      },
+      "blocked": "{count, plural, one {# diferença bloqueante ainda aberta: decida cada uma primeiro} other {# diferenças bloqueantes ainda abertas: decida cada uma primeiro}}",
+      "returnNone": "Peça primeiro ao despachante que corrija pelo menos uma diferença"
     }
   },
   "errors": {

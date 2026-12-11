@@ -380,6 +380,22 @@
       "declined": "Pesanan ditolak",
       "readyReported": "Kargo siap dilaporkan",
       "changed": "Pesanan ini berubah. Muat ulang untuk melihat yang terbaru."
+    },
+    "notInvitedTitle": "Akun ini tidak punya akses portal",
+    "notInvited": "Masuk dengan alamat email tempat undangan Anda dikirim, atau minta perusahaan yang mengundang Anda untuk mengirim undangan baru.",
+    "signInAgainTitle": "Masuk lagi",
+    "signInAgain": "Masuk Anda tidak dapat dikonfirmasi. Keluar, lalu masuk lagi dengan alamat email tempat undangan Anda dikirim.",
+    "chooser": {
+      "title": "Portal perusahaan mana?",
+      "body": "Lebih dari satu perusahaan telah mengundang Anda. Pilih pengiriman dan pesanan milik siapa yang ingin dibuka; Anda dapat beralih nanti dari pengaturan akun Anda.",
+      "listLabel": "Perusahaan yang mengundang Anda",
+      "switch": "Ganti perusahaan"
+    },
+    "signIn": {
+      "title": "Masuk ke portal",
+      "body": "Gunakan alamat email tempat undangan Anda dikirim. Baru di sini? Anda dapat membuat akun dalam langkah yang sama.",
+      "unavailableTitle": "Masuk tidak tersedia di sini",
+      "unavailable": "EximFlow di salinan ini tidak menyediakan masuk bagi pihak luar. Buka tautan di email undangan Anda."
     }
   },
   "common": {

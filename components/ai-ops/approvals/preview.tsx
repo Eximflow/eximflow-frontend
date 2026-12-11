@@ -9,7 +9,7 @@ import type { Approval, FindingRead } from "@/lib/api/approvals";
 import { quotesOf, wordDiff, type MessageView } from "@/lib/api/approvals/logic";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/cn";
-import { HiddenForRole, MoneyText, TextInput, Textarea } from "@/components/ui";
+import { HiddenForRole, MoneyText, Pill, TextInput, Textarea } from "@/components/ui";
 import { IconAlert, IconArrowRight, IconClose, IconPaperclip } from "@/components/ui/icons";
 import { Chip, useAiT } from "../shared";
 
@@ -52,7 +52,11 @@ export function MessagePreview({ approval, message, editing, draft, onDraft, cha
   const { t } = useAiT();
   const d = draft ?? draftFrom(message);
   const names = new Map(message.attachments.map((id, i) => [id, message.attachment_names[i] ?? id]));
+  // #229 out-of-date: the proposal's attachments whose document changed after issue (read defensively: the key is not in the typed payload)
+  const staleIds = new Set(Array.isArray(approval.payload?.out_of_date_document_ids) ? (approval.payload.out_of_date_document_ids as unknown[]).filter((x): x is string => typeof x === "string") : []);
   const findings = approval.scan_findings;
+  // #229 out-of-date: flagged ids that are not attachments themselves (items inside an attached set)
+  const staleInSet = [...staleIds].filter((id) => !message.attachments.includes(id)).length;
   return (
     <div className="overflow-hidden rounded-control border border-hairline bg-subtle">
       <div className="flex flex-wrap items-center gap-2 border-b border-hairline px-3 py-2 text-[12px] text-ink-4">
@@ -72,6 +76,7 @@ export function MessagePreview({ approval, message, editing, draft, onDraft, cha
                   <li key={id} className="inline-flex h-7 items-center gap-1.5 rounded-chip border border-line bg-panel ps-2 text-[12px] text-ink-2">
                     <IconPaperclip size={12} />
                     {names.get(id) ?? id}
+                    {staleIds.has(id) && <Pill tone="warn">{t("approvals.outOfDate")}</Pill>}
                     <button type="button" aria-label={t("approvals.removeAttachment", { name: names.get(id) ?? id })} onClick={() => onDraft({ ...d, attachments: d.attachments.filter((x) => x !== id) })} className="flex h-full items-center px-1.5 text-ink-4 hover:text-block-ink max-md:min-w-11 max-md:justify-center">
                       <IconClose size={11} />
                     </button>
@@ -98,11 +103,19 @@ export function MessagePreview({ approval, message, editing, draft, onDraft, cha
                 <li key={id} className="inline-flex h-6 items-center gap-1 rounded-chip border border-line bg-panel px-2 text-[12px] text-ink-3">
                   <IconPaperclip size={11} />
                   {names.get(id)}
+                  {staleIds.has(id) && <Pill tone="warn">{t("approvals.outOfDate")}</Pill>}
                 </li>
               ))}
             </ul>
           )}
         </div>
+      )}
+      {/* #229 out-of-date */}
+      {staleInSet > 0 && (
+        <p role="status" className="m-0 flex items-center gap-1.5 border-t border-hairline px-3 py-2 text-[12.5px] text-warn-ink">
+          <IconAlert size={12} className="shrink-0" />
+          {t("approvals.outOfDateInSet", { count: staleInSet })}
+        </p>
       )}
       {findings.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-1 border-t border-block-line bg-block-tint px-3 py-2 text-[12.5px] text-block-ink">
@@ -160,7 +173,7 @@ export function QuotesTable({ payload, canSeeCosts }: { payload: Record<string, 
   );
 }
 
-const HIDDEN_KEYS = new Set(["options", "body", "subject", "attachments", "attachment_names", "template", "language", "memory_id", "document_id"]);
+const HIDDEN_KEYS = new Set(["options", "body", "subject", "attachments", "attachment_names", "template", "language", "memory_id", "document_id", "out_of_date_document_ids" /* #229 out-of-date */]);
 
 const humanKey = (k: string) => {
   const s = k.replace(/_/g, " ");

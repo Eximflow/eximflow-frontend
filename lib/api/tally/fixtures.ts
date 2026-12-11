@@ -1,7 +1,7 @@
 /** Synthetic Tally fixtures (Meridian Exports, the demo workspace), typed as the schema shapes. */
 import { DAY, fromNow, HOUR, MIN } from "@/lib/api/core/mock";
 import { fixtureId } from "@/lib/api/setup/mock-kit";
-import type { BridgeKey, MappingsRead, SyncItem, TallyStatus } from "./api";
+import type { BridgeKey, MappingsRead, SyncItem, TallyReview, TallyStatus } from "./api";
 
 const COMPANY = "Meridian Exports Pvt Ltd (2026-27)";
 
@@ -51,12 +51,12 @@ export function mappingsFixture(): MappingsRead {
     currency_mode: "base",
     rate_source: "any",
     rate_max_age_days: 31,
-    purchase_ledger: null,
-    expense_ledger: null,
+    purchase_ledger: "Purchases",
+    expense_ledger: "Freight & Services",
     input_tax_ledger: null,
-    input_igst_ledger: null,
-    input_cgst_ledger: null,
-    input_sgst_ledger: null,
+    input_igst_ledger: "Input IGST",
+    input_cgst_ledger: "Input CGST",
+    input_sgst_ledger: "Input SGST",
     purchase_voucher_type: "Purchase",
     payment_voucher_type: "Payment",
     supplier_group: "Sundry Creditors",
@@ -65,9 +65,9 @@ export function mappingsFixture(): MappingsRead {
     masters_synced_at: fromNow(-1 * DAY),
     updated_at: fromNow(-3 * DAY),
     tally: {
-      ledgers: [n("Export Sales (LUT)", "Sales Accounts"), n("Domestic Sales", "Sales Accounts"), n("Sales Returns", "Sales Accounts"), n("HDFC Bank EEFC", "Bank Accounts"), n("ICICI Bank Current", "Bank Accounts"), n("Bank Charges", "Indirect Expenses"), n("Exchange Fluctuation", "Indirect Incomes"), n("Round Off", "Indirect Expenses"), n("IGST Output", "Duties & Taxes")],
-      groups: [n("Sundry Debtors"), n("Export Debtors", "Sundry Debtors")],
-      voucher_types: [n("Sales"), n("Receipt"), n("Credit Note"), n("Debit Note"), n("Export Sales", "Sales")],
+      ledgers: [n("Export Sales (LUT)", "Sales Accounts"), n("Domestic Sales", "Sales Accounts"), n("Sales Returns", "Sales Accounts"), n("HDFC Bank EEFC", "Bank Accounts"), n("ICICI Bank Current", "Bank Accounts"), n("Bank Charges", "Indirect Expenses"), n("Exchange Fluctuation", "Indirect Incomes"), n("Round Off", "Indirect Expenses"), n("IGST Output", "Duties & Taxes"), n("Purchases", "Purchase Accounts"), n("Freight & Services", "Indirect Expenses"), n("Input IGST", "Duties & Taxes"), n("Input CGST", "Duties & Taxes"), n("Input SGST", "Duties & Taxes")],
+      groups: [n("Sundry Debtors"), n("Export Debtors", "Sundry Debtors"), n("Sundry Creditors")],
+      voucher_types: [n("Sales"), n("Receipt"), n("Credit Note"), n("Debit Note"), n("Export Sales", "Sales"), n("Purchase"), n("Payment")],
       stock_items_count: 42,
     },
   };
@@ -113,6 +113,36 @@ export function syncLogFixtures(): SyncItem[] {
     item(7, { kind: "sales_voucher", kind_label: "Sales voucher", source_type: "invoice", source_ref: "INV/26-27/0205", status: "cancelled", status_label: "Cancelled", voucher_type: "Sales" }, 2 * DAY),
     item(8, { kind: "sales_voucher", kind_label: "Sales voucher", source_type: "invoice", source_ref: "INV/26-27/0209", status: "superseded", status_label: "Replaced by a newer version", voucher_type: "Sales", generation: 1 }, 1 * DAY),
     item(9, { kind: "export_masters", kind_label: "Names from Tally", source_type: "workspace", source_ref: null, status: "succeeded", status_label: "In Tally", succeeded_at: fromNow(-1 * DAY) }, 1 * DAY),
+    // Buy side. Counted statuses (waiting, needs attention, failed, in Tally) stay as they were; see `supplierGstinMissingFixture`.
+    item(10, { kind: "purchase_voucher", kind_label: "Purchase voucher", source_type: "vendor_bill", source_ref: "BILL-0040", status: "cancelled", status_label: "Cancelled", voucher_type: "Purchase", voucher_number: "BILL-0040", voucher_date: "2026-12-03" }, 3 * DAY),
+    item(11, { kind: "payment_voucher", kind_label: "Payment voucher", source_type: "outgoing_payment", source_ref: "OPAY-0017", status: "cancelled", status_label: "Cancelled", voucher_type: "Payment", voucher_number: "OPAY-0017", voucher_date: "2026-12-05" }, 2 * DAY),
+  ];
+}
+
+/** A supplier bill Tally can't take yet: the problem text is the server's (`supplier_gstin_missing`). */
+export function supplierGstinMissingFixture(): SyncItem {
+  return item(12, { kind: "purchase_voucher", kind_label: "Purchase voucher", source_type: "vendor_bill", source_ref: "BILL-0042", status: "needs_attention", status_label: "Needs attention", error_code: "supplier_gstin_missing", error_message: "Sunrise Packaging has no GSTIN: add it to the supplier, or post this bill in Tally by hand.", voucher_type: "Purchase", can_retry: true }, 2 * HOUR);
+}
+
+const review = (i: number, o: Partial<TallyReview> & Pick<TallyReview, "kind" | "reason" | "tally_name">): TallyReview => ({
+  id: fixtureId(55, i),
+  tally_parent: null,
+  candidates: [],
+  party_id: null,
+  product_id: null,
+  status: "open",
+  resolved_by: null,
+  resolved_at: null,
+  created_at: fromNow(-i * HOUR),
+  ...o,
+});
+
+/** One ambiguous ledger (two candidates), one missing stock item, one already linked. */
+export function reviewFixtures(): TallyReview[] {
+  return [
+    review(1, { kind: "ledger", reason: "ambiguous", tally_name: "Patel Traders", tally_parent: "Sundry Debtors", candidates: [{ id: fixtureId(20, 4), name: "Patel Traders" }, { id: fixtureId(20, 5), name: "PATEL TRADERS" }] }),
+    review(2, { kind: "stock_item", reason: "missing", tally_name: "Cumin Seed 1kg", tally_parent: "Spices", product_id: fixtureId(21, 3) }),
+    review(3, { kind: "ledger", reason: "ambiguous", tally_name: "Gulf Star", tally_parent: "Sundry Debtors", candidates: [{ id: fixtureId(20, 2), name: "Gulf Star Trading LLC" }], status: "linked", party_id: fixtureId(20, 2), resolved_by: fixtureId(1, 1), resolved_at: fromNow(-1 * HOUR) }),
   ];
 }
 

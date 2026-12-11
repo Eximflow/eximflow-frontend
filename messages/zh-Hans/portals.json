@@ -380,6 +380,22 @@
       "declined": "订单已拒绝",
       "readyReported": "已报告货物备妥",
       "changed": "此订单已变更。请重新加载以查看最新内容。"
+    },
+    "notInvitedTitle": "此账户没有门户访问权限",
+    "notInvited": "请使用收到邀请的邮箱地址登录，或请邀请您的公司重新发送邀请。",
+    "signInAgainTitle": "请重新登录",
+    "signInAgain": "无法确认您的登录。请先退出登录，然后使用收到邀请的邮箱地址重新登录。",
+    "chooser": {
+      "title": "哪家公司的门户?",
+      "body": "有多家公司邀请了您。请选择要打开哪家公司的货运和订单；之后可在账户菜单中切换。",
+      "listLabel": "邀请您的公司",
+      "switch": "切换公司"
+    },
+    "signIn": {
+      "title": "登录门户",
+      "body": "请使用收到邀请的邮箱地址。初次使用？您可在同一步骤中创建账户。",
+      "unavailableTitle": "此处无法登录",
+      "unavailable": "此 EximFlow 副本未提供面向外部人员的登录。请改为打开邀请邮件中的链接。"
     }
   },
   "common": {

@@ -15,4 +15,6 @@ export * from "./sets";
 export * from "./courier";
 export * from "./requirements";
 export * from "./upload";
+// #229 out-of-date
+export * from "./staleness";
 export * as decimal from "./decimal";

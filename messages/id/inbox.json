@@ -291,6 +291,7 @@
     "done": "Pesan ditarik kembali. Tidak ada yang dikirim."
   },
   "composer": {
+    "outOfDate": "{name} tidak mutakhir. Terbitkan ulang dulu, atau kirim apa adanya.",
     "title": "Pesan baru",
     "replyTitle": "Balas",
     "channel": "Saluran",

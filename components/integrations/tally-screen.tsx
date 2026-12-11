@@ -15,9 +15,10 @@ import { useT } from "@/lib/i18n";
 import { usePermissions } from "@/lib/permissions";
 import { Panel, PanelHead, QueryGate, ReadOnlyNote, SettingsPage, StatusLabel, useHas, useRun, type Tx } from "@/components/settings/kit";
 import { TallyMappingPanel } from "./tally/mapping-form";
+import { TallyReviewsPanel } from "./tally/reviews-panel";
 
 const STATUS_FILTERS = ["all", "needs_attention", "failed", "pending", "succeeded"] as const;
-const KINDS: SyncKind[] = ["sales_voucher", "receipt_voucher", "credit_note_voucher", "debit_note_voucher", "cancel_voucher", "ledger", "export_masters"];
+const KINDS: SyncKind[] = ["sales_voucher", "receipt_voucher", "credit_note_voucher", "debit_note_voucher", "cancel_voucher", "purchase_voucher", "payment_voucher", "ledger", "export_masters"];
 
 export function useTallyT() {
   const t = useT("data");
@@ -57,6 +58,7 @@ function TallyBody() {
         )}
       </QueryGate>
       <SyncLog canRetry={canRetry} />
+      <TallyReviewsPanel canWrite={canWrite} />
       <TallyMappingPanel status={s} canWrite={canWrite} canRefresh={canRetry} />
       {canManageKeys && <BridgeKeys />}
       {s && s.connection !== "not_set_up" && <SetupSteps />}
