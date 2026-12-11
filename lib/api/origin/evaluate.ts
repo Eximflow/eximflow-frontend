@@ -14,9 +14,9 @@ export const MOCK_RULES: Record<string, { rule: OriginRule; threshold: string | 
 };
 
 export const MOCK_AGREEMENTS: OriginAgreement[] = [
-  { code: "SYN-FTA", name: "Synthetic trade agreement (CTH or RVC 40 %)", parties: ["IN", "AE", "SG"], cumulation: ["bilateral"], effective_from: "2022-05-01", de_minimis_pct: "10", rvc_method: "build_down", status: "verified", price_bases: ["FOB"], fob_rvc_uplift_pct: "0", party_entry_into_force: {} },
-  { code: "SYN-RVC", name: "Synthetic regional value agreement (RVC 60 %)", parties: ["IN", "AE"], cumulation: [], effective_from: "2021-01-01", de_minimis_pct: "0", rvc_method: "build_down", status: "to_verify", price_bases: ["FOB"], fob_rvc_uplift_pct: "0", party_entry_into_force: {} },
-  { code: "SYN-CTH", name: "Synthetic heading-shift agreement (CTH)", parties: ["IN", "VN"], cumulation: ["diagonal"], effective_from: "2023-03-01", de_minimis_pct: "7", rvc_method: "both", status: "verified", price_bases: ["FOB"], fob_rvc_uplift_pct: "0", party_entry_into_force: {} },
+  { code: "SYN-FTA", name: "Synthetic trade agreement (CTH or RVC 40 %)", parties: ["IN", "AE", "SG"], party_countries: ["IN", "AE", "SG"], cumulation: ["bilateral"], effective_from: "2022-05-01", de_minimis_pct: "10", rvc_method: "build_down", status: "verified", price_bases: ["FOB"], fob_rvc_uplift_pct: "0", party_entry_into_force: {} },
+  { code: "SYN-RVC", name: "Synthetic regional value agreement (RVC 60 %)", parties: ["IN", "AE"], party_countries: ["IN", "AE"], cumulation: [], effective_from: "2021-01-01", de_minimis_pct: "0", rvc_method: "build_down", status: "to_verify", price_bases: ["FOB"], fob_rvc_uplift_pct: "0", party_entry_into_force: {} },
+  { code: "SYN-CTH", name: "Synthetic heading-shift agreement (CTH)", parties: ["IN", "VN"], party_countries: ["IN", "VN"], cumulation: ["diagonal"], effective_from: "2023-03-01", de_minimis_pct: "7", rvc_method: "both", status: "verified", price_bases: ["FOB"], fob_rvc_uplift_pct: "0", party_entry_into_force: {} },
 ];
 
 /**
