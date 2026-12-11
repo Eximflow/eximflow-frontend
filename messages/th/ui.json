@@ -71,7 +71,7 @@
         "no_catalogue_match": "ไม่พบสินค้าที่ตรงกับแคตตาล็อกของคุณ",
         "no_list_price": "ไม่มีราคาตั้งต้นที่ใช้ได้",
         "tax_id_invalid": "พบแล้ว แต่ไม่ผ่านการตรวจสอบการจดทะเบียน",
-        "supplier_required": "ยังไม่ได้เลือกผู้ขาย",
+        "supplier_required": "ยังไม่ได้เลือกซัพพลายเออร์",
         "no_cost_price": "ไม่มีราคาต้นทุนในคำสั่งขาย"
       },
       "source": {
@@ -333,7 +333,7 @@
     "role": {
       "party": "คู่ค้า",
       "customer": "ลูกค้า",
-      "supplier": "ผู้ขาย",
+      "supplier": "ซัพพลายเออร์",
       "shipping_line": "สายเรือ",
       "freight_forwarder": "ฟอร์เวิร์ดเดอร์",
       "customs_broker": "ตัวแทนออกของ",

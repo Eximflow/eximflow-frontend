@@ -1,0 +1,388 @@
+{
+  "tally": {
+    "title": "Tally",
+    "intro": "Hóa đơn, giấy báo có và phiếu thu được gửi tới Tally qua cầu nối Tally, một chương trình nhỏ chạy trên máy tính có Tally. Khi bản ghi được chốt, nó tự động xếp hàng gửi tới Tally.",
+    "readOnly": "Bạn có thể xem cấu hình Tally. Thay đổi ánh xạ cần quyền chỉnh sửa cài đặt tiền.",
+    "connection": {
+      "not_set_up": "Chưa thiết lập",
+      "waiting_for_bridge": "Đang chờ cầu nối",
+      "offline": "Ngoại tuyến",
+      "online": "Trực tuyến"
+    },
+    "status": {
+      "title": "Kết nối",
+      "connection": "Kết nối",
+      "company": "Công ty trong Tally",
+      "notSet": "Chưa đặt",
+      "lastSeen": "Lần cuối thấy {when}",
+      "lastSuccess": "Lần gửi gần nhất {when}",
+      "neverSent": "Chưa gửi gì",
+      "waiting": "Đang chờ gửi",
+      "attention": "Cần xem lại",
+      "failed": "Thất bại",
+      "succeeded": "Đã có trong Tally",
+      "missingTitle": "Một số bản ghi chưa thể gửi"
+    },
+    "bridges": {
+      "title": "Cầu nối",
+      "version": "Cầu nối {version}",
+      "tallyUnknown": "Chưa có phiên bản Tally",
+      "seen": "Thấy lần {when}",
+      "companyClosed": "Công ty chưa được mở trong Tally trên máy tính này. Hãy mở công ty đó để có thể gửi bản ghi.",
+      "none": "Chưa có cầu nối Tally nào kết nối."
+    },
+    "kinds": {
+      "sales_invoice": "Hóa đơn thương mại",
+      "credit_note": "Giấy báo có",
+      "debit_note": "Giấy báo nợ",
+      "receipt": "Phiếu thu",
+      "bank_charges": "Phí ngân hàng",
+      "forex_gain_loss": "Lãi hoặc lỗ tỷ giá",
+      "ledger": "Sổ cái",
+      "party": "Sổ đối tác"
+    },
+    "log": {
+      "title": "Nhật ký đồng bộ",
+      "meta": "Mọi bản ghi đã gửi tới Tally, mới nhất trước",
+      "filter": "Hiển thị",
+      "kind": "Loại",
+      "filters": {
+        "all": "Tất cả",
+        "needs_attention": "Cần xem lại",
+        "failed": "Thất bại",
+        "pending": "Đang chờ",
+        "succeeded": "Đã có trong Tally"
+      },
+      "kinds": {
+        "all": "Mọi loại",
+        "ledger": "Sổ khách hàng",
+        "sales_voucher": "Chứng từ bán hàng",
+        "receipt_voucher": "Chứng từ thu",
+        "credit_note_voucher": "Chứng từ giấy báo có",
+        "debit_note_voucher": "Chứng từ giấy báo nợ",
+        "cancel_voucher": "Hủy chứng từ",
+        "export_masters": "Tên từ Tally"
+      },
+      "empty": "Chưa gửi gì tới Tally",
+      "emptyFiltered": "Không có mục nào khớp với bộ lọc này.",
+      "more": "Tải mục cũ hơn",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, one {# lần thử} other {# lần thử}}",
+      "retry": "Thử lại",
+      "retried": "Đã xếp hàng gửi lại: {ref}",
+      "inTally": "Đã có trong Tally",
+      "confirmTitle": "Đánh dấu {ref} là đã có trong Tally?",
+      "confirmBody": "Chỉ làm điều này khi bạn đã tìm thấy bản ghi trong Day Book của Tally. EximFlow sẽ không gửi lại.",
+      "confirm": "Đánh dấu là đã có trong Tally",
+      "confirmed": "Đã đánh dấu là đã có trong Tally"
+    },
+    "map": {
+      "title": "Ánh xạ",
+      "meta": "Tên đúng như trong Tally",
+      "groups": {
+        "company": "Công ty và ngày bắt đầu",
+        "sales": "Bán hàng và ghi chú",
+        "receipts": "Thu tiền và ngân hàng",
+        "tax": "Thuế và làm tròn",
+        "customers": "Khách hàng",
+        "rates": "Tỷ giá"
+      },
+      "enabled": "Gửi bản ghi tới Tally",
+      "enabledHelp": "Hóa đơn cuối, giấy báo và phiếu thu tự động xếp hàng gửi tới Tally.",
+      "company": "Công ty Tally",
+      "companyRequired": "Chọn công ty Tally trước khi bật gửi.",
+      "syncFrom": "Gửi bản ghi có ngày từ",
+      "syncFromHelp": "Để trống để gửi mọi bản ghi.",
+      "salesLedger": "Sổ bán hàng",
+      "creditNoteLedger": "Sổ giấy báo có",
+      "debitNoteLedger": "Sổ giấy báo nợ",
+      "salesVoucher": "Loại chứng từ bán hàng",
+      "creditNoteVoucher": "Loại chứng từ giấy báo có",
+      "debitNoteVoucher": "Loại chứng từ giấy báo nợ",
+      "receiptVoucher": "Loại chứng từ thu",
+      "bankLedger": "Sổ ngân hàng",
+      "bankCharges": "Sổ phí ngân hàng",
+      "forex": "Sổ lãi hoặc lỗ tỷ giá",
+      "roundOff": "Sổ làm tròn",
+      "customerGroup": "Nhóm khách hàng",
+      "template": "Tên sổ khách hàng",
+      "templateHelp": "Được tạo từ khách hàng: legal_name, display_name, country hoặc currency, mỗi mục nằm trong dấu ngoặc nhọn.",
+      "overrides": "{banks, plural, one {# tài khoản ngân hàng} other {# tài khoản ngân hàng}} và {parties, plural, one {# khách hàng} other {# khách hàng}} ghi vào sổ riêng của mình.",
+      "currency": "Ghi bằng {currency}",
+      "rateSource": "Tỷ giá sử dụng",
+      "rateSources": {
+        "any": "Mọi tỷ giá đang lưu",
+        "reference": "Tỷ giá tham chiếu",
+        "bank": "Tỷ giá ngân hàng",
+        "manual": "Tỷ giá nhập tay"
+      },
+      "rateMaxAge": "Tỷ giá cũ nhất được dùng",
+      "days": "ngày",
+      "noNames": "Chưa đọc được tên từ Tally. Cho đến lúc đó, hãy nhập từng tên đúng như trong Tally.",
+      "namesRead": "Đã đọc tên từ Tally {when}",
+      "refresh": "Làm mới tên từ Tally",
+      "refreshed": "Đã yêu cầu cầu nối lấy tên",
+      "typed": "Dùng “{name}”",
+      "save": "Lưu ánh xạ",
+      "saved": "Đã lưu ánh xạ",
+      "discard": "Hủy thay đổi",
+      "conflict": "Có người khác vừa thay đổi ánh xạ. Tải lại để xem, rồi thực hiện lại thay đổi của bạn.",
+      "reload": "Tải lại"
+    },
+    "keys": {
+      "title": "Khóa cầu nối",
+      "meta": "Mỗi cầu nối Tally đăng nhập bằng khóa riêng",
+      "new": "Khóa mới",
+      "createTitle": "Khóa cầu nối mới",
+      "label": "Tên",
+      "labelHelp": "Khóa được dùng ở đâu, ví dụ Máy kế toán.",
+      "create": "Tạo khóa",
+      "empty": "Chưa có khóa nào",
+      "more": "Xem thêm khóa",
+      "lastUsed": "Dùng lần cuối {when}",
+      "neverUsed": "Chưa từng dùng",
+      "expires": "Ngừng hoạt động {when}",
+      "states": {
+        "active": "Đang hoạt động",
+        "expiring": "Sắp hết hạn",
+        "expired": "Đã hết hạn",
+        "revoked": "Đã thu hồi"
+      },
+      "replace": "Thay thế",
+      "replaceTitle": "Thay thế {label}?",
+      "replaceBody": "Bạn sẽ nhận khóa mới. Khóa cũ vẫn hoạt động trong 24 giờ, để bạn cập nhật tệp khóa trên máy tính có Tally và khởi động lại cầu nối.",
+      "replaceConfirm": "Thay khóa",
+      "revoke": "Thu hồi",
+      "revokeTitle": "Thu hồi {label}?",
+      "revokeBody": "Cầu nối dùng khóa này sẽ ngừng gửi tới Tally ngay lập tức.",
+      "revokeConfirm": "Thu hồi khóa",
+      "revoked": "Đã thu hồi khóa",
+      "tokenTitle": "Khóa cầu nối mới của bạn",
+      "tokenOnce": "Sao chép ngay: bạn sẽ không thấy lại khóa này. Lưu vào tệp khóa trên máy tính có Tally.",
+      "copy": "Sao chép khóa",
+      "copied": "Đã sao chép",
+      "done": "Xong"
+    },
+    "setup": {
+      "title": "Thiết lập cầu nối Tally",
+      "meta": "Một lần cho mỗi máy tính có Tally",
+      "step1": "Trong Tally, bật máy chủ XML ở cổng 9000 và giữ mở công ty bạn gửi tới.",
+      "step2": "Tạo khóa cầu nối trong Khóa cầu nối và lưu vào một tệp trên máy tính có Tally.",
+      "step3": "Nhập địa chỉ EximFlow vào cài đặt của cầu nối rồi chạy kiểm tra. Cầu nối sẽ hiển thị ở đây trong vòng một phút."
+    },
+    "tile": {
+      "attention": "{count, plural, one {# cần xem} other {# cần xem}}"
+    }
+  },
+  "title": "Nhập và xuất dữ liệu",
+  "intro": "Nhập dữ liệu từ các bảng bạn đang dùng, và xuất ra bất cứ lúc nào. Mỗi danh sách cũng có nút Xuất riêng.",
+  "importButton": "Nhập từ Excel",
+  "show": "Hiển thị",
+  "more": "Hiển thị cũ hơn",
+  "cancel": "Hủy",
+  "imports": {
+    "title": "Nhập dữ liệu",
+    "meta": "Chưa có gì được tạo cho đến khi bạn xác nhận các dòng đã chọn",
+    "rows": "{count, plural, one {# dòng} other {# dòng}}",
+    "kinds": {
+      "parties": "Đối tác",
+      "products": "Sản phẩm",
+      "contacts": "Liên hệ"
+    },
+    "status": {
+      "mapping_proposed": "Cột cần ghép",
+      "validated": "Dòng đã kiểm tra",
+      "completed": "Đã nhập",
+      "failed": "Thất bại"
+    },
+    "summaryDone": "Đã nhập {created}, {invalid} cần sửa, {duplicate} đã tồn tại",
+    "summaryOpen": "{valid} sẵn sàng, {invalid} cần sửa, {duplicate} đã tồn tại",
+    "continue": "Tiếp tục",
+    "otherKind": "Bản ghi khác",
+    "unavailable": "Chưa có ở đây",
+    "empty": {
+      "title": "Chưa có lần nhập nào",
+      "body": "Nhập đối tác và sản phẩm từ các bảng bạn đang dùng. Tải mẫu về hoặc tải lên tệp của bạn."
+    },
+    "importFailedAgain": "{count, plural, one {Nhập lại # dòng lỗi} other {Nhập lại # dòng lỗi}}"
+  },
+  "exports": {
+    "title": "Xuất dữ liệu",
+    "meta": "Các danh sách bạn đã xuất; liên kết dùng được trong một ngày",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel"
+    },
+    "status": {
+      "queued": "Đang xếp hàng",
+      "running": "Đang chuẩn bị",
+      "ready": "Sẵn sàng",
+      "failed": "Thất bại",
+      "expired": "Hết hạn"
+    },
+    "size": "{rows} dòng · {size}",
+    "preparing": "Đang chuẩn bị tệp…",
+    "download": "Tải xuống",
+    "linkExpired": "Liên kết đã hết hạn; hãy xuất lại",
+    "empty": {
+      "title": "Chưa có lần xuất nào",
+      "body": "Dùng Xuất ở bất kỳ danh sách nào (đối tác, lô hàng, hóa đơn) để tải về. Các lần xuất sẽ hiển thị ở đây."
+    }
+  },
+  "workspace": {
+    "button": "Xuất toàn bộ",
+    "title": "Xuất toàn bộ không gian làm việc",
+    "meta": "Mọi bản ghi, tệp và nhật ký kiểm tra",
+    "requested": "Yêu cầu lúc {when}",
+    "status": {
+      "queued": "Đang xếp hàng",
+      "scheduled": "Đã lên lịch",
+      "running": "Đang chuẩn bị",
+      "ready": "Sẵn sàng",
+      "retaining": "Giữ lại để lưu hồ sơ",
+      "completed": "Xong",
+      "cancelled": "Đã hủy",
+      "failed": "Thất bại",
+      "expired": "Hết hạn"
+    },
+    "download": "Tải xuống ({size})",
+    "dialogTitle": "Xuất toàn bộ không gian làm việc",
+    "dialogBody": "Một tệp zip gồm mọi thứ, được gửi qua email khi sẵn sàng.",
+    "point1": "Bản ghi dạng CSV và JSON, tệp giữ nguyên định dạng gốc, và toàn bộ nhật ký kiểm tra.",
+    "point2": "Liên kết tải được gửi qua email cho chủ sở hữu và dùng được trong 7 ngày.",
+    "point3": "Không gian làm việc lớn có thể mất tới một giờ.",
+    "confirm": "Bắt đầu xuất toàn bộ",
+    "started": "Đã bắt đầu xuất. Chúng tôi sẽ gửi liên kết qua email khi sẵn sàng.",
+    "running": "Đang chuẩn bị một lần xuất khác. Hãy đợi lần đó hoàn tất.",
+    "listsNote": "Chỉ cần một danh sách?",
+    "listsLink": "Dùng Xuất ở danh sách đó."
+  },
+  "accounting": {
+    "intro": "Hóa đơn, giấy báo có, giấy báo nợ, khách hàng và phiếu thu được gửi tới {provider} khi đã chốt. Mọi nội dung đã gửi được liệt kê dưới đây.",
+    "readOnly": "Bạn có thể xem cách thiết lập này. Kết nối, ánh xạ và gửi lại cần quyền quản lý tích hợp.",
+    "connect": "Kết nối {provider}",
+    "disconnect": "Ngắt kết nối",
+    "disconnectTitle": "Ngắt kết nối {provider}?",
+    "disconnectBody": "Đồng bộ sẽ dừng và thông tin đăng nhập bị xóa. Nhật ký đồng bộ được giữ lại, và những gì đã có trong sổ sách của bạn không thay đổi.",
+    "disconnected": "Đã ngắt kết nối {provider}",
+    "state": {
+      "not_connected": "Chưa kết nối",
+      "connected": "Đã kết nối",
+      "needs_reconnect": "Cần kết nối lại"
+    },
+    "status": {
+      "title": "Kết nối",
+      "lastSuccess": "Lần gửi gần nhất {when}",
+      "neverSent": "Chưa gửi gì",
+      "organisation": "Tổ chức",
+      "notConnected": "Chưa kết nối",
+      "connectedSince": "Đã kết nối",
+      "queued": "Đang xếp hàng",
+      "waiting": "Đang chờ ánh xạ",
+      "failed": "Thất bại",
+      "doneToday": "Đã gửi hôm nay"
+    },
+    "reconnect": {
+      "title": "Kết nối lại {provider} để tiếp tục đồng bộ",
+      "body": "{provider} cần bạn đăng nhập lại. Các mục sẽ chờ và được gửi sau khi bạn kết nối lại.",
+      "action": "Kết nối lại {provider}"
+    },
+    "blocked": {
+      "title": "Ngắt kết nối {current} trước",
+      "open": "Mở {current}"
+    },
+    "return": {
+      "connected": "Đã kết nối {provider}",
+      "errorTitle": "Chưa kết nối được {provider}",
+      "errors": {
+        "oauth_state_invalid": "Liên kết đăng nhập đã hết hạn hoặc đã được dùng. Hãy kết nối lại.",
+        "oauth_denied": "Trang đăng nhập không cho phép truy cập. Hãy kết nối lại và cho phép truy cập.",
+        "oauth_exchange_failed": "Trang đăng nhập của nhà cung cấp không chấp nhận kết nối. Hãy kết nối lại.",
+        "oauth_failed": "Không hoàn tất được kết nối. Hãy thử kết nối lại.",
+        "accounting_already_connected": "Hãy ngắt kết nối các sổ sách khác trước, rồi kết nối những sổ này.",
+        "unknown_provider": "Đây không phải dịch vụ kế toán mà EximFlow kết nối được.",
+        "other": "Đã xảy ra lỗi khi kết nối. Thử lại."
+      }
+    },
+    "map": {
+      "title": "Ánh xạ",
+      "meta": "Chọn tên của từng tài khoản, thuế và mặt hàng trong EximFlow tương ứng với {provider}.",
+      "groups": {
+        "accounts": "Tài khoản",
+        "taxes": "Thuế",
+        "items": "Mặt hàng",
+        "bank_accounts": "Tài khoản ngân hàng"
+      },
+      "accountKeys": {
+        "export_sales": "Bán hàng xuất khẩu",
+        "domestic_sales": "Bán hàng nội địa",
+        "credit_notes": "Giấy báo có",
+        "debit_notes": "Giấy báo nợ",
+        "bank_charges": "Phí ngân hàng"
+      },
+      "itemKeys": {
+        "sales": "Hàng hóa bán theo hóa đơn"
+      },
+      "taxDefault": "Hóa đơn không có xử lý thuế",
+      "bankDefault": "Tài khoản ngân hàng khác",
+      "choose": "Chọn trong {provider}",
+      "noOptions": "Không có gì để chọn trong {provider}",
+      "missingTitle": "Còn cần ánh xạ",
+      "waitingNote": "{count, plural, one {# mục đang chờ ánh xạ và sẽ bắt đầu gửi khi bạn lưu.} other {# mục đang chờ ánh xạ và sẽ bắt đầu gửi khi bạn lưu.}}",
+      "save": "Lưu ánh xạ",
+      "saveWaiting": "Lưu và gửi {count, plural, one {# mục đang chờ} other {# mục đang chờ}}",
+      "saved": "Đã lưu ánh xạ",
+      "conflict": "Có người đã thay đổi ánh xạ này sau khi bạn tải. Tải lại để xem phiên bản của họ.",
+      "reload": "Tải lại",
+      "optionsFailed": "Không tải được danh sách tài khoản {provider}.",
+      "optionsRetry": "Thử lại"
+    },
+    "log": {
+      "title": "Nhật ký đồng bộ",
+      "meta": "Mọi nội dung đã gửi, hoặc đang chờ gửi, mới nhất trước.",
+      "filter": "Lọc theo trạng thái",
+      "filters": {
+        "all": "Tất cả",
+        "waiting": "Đang chờ",
+        "failed": "Thất bại",
+        "pending": "Đang xếp hàng",
+        "done": "Đã gửi"
+      },
+      "empty": "Chưa gửi gì.",
+      "emptyFiltered": "Không có mục nào với trạng thái này.",
+      "more": "Tải thêm",
+      "retry": "Thử lại",
+      "retried": "Đang gửi lại {ref}",
+      "notRetryable": "Mục này không thể gửi lại. Có thể đã được gửi hoặc đã hủy.",
+      "attempts": "{count} lần thử",
+      "recordTypes": {
+        "contact": "Khách hàng",
+        "invoice": "Hóa đơn",
+        "credit_note": "Giấy báo có",
+        "debit_note": "Giấy báo nợ",
+        "payment": "Phiếu thu"
+      },
+      "actions": {
+        "create": "Tạo",
+        "update": "Cập nhật",
+        "void": "Hủy bỏ"
+      },
+      "statuses": {
+        "pending": "Đang xếp hàng",
+        "waiting": "Đang chờ",
+        "sending": "Đang gửi",
+        "done": "Đã gửi",
+        "failed": "Thất bại",
+        "cancelled": "Đã hủy"
+      }
+    },
+    "card": {
+      "about": "Đưa hóa đơn, giấy báo có và phiếu thu vào {provider}.",
+      "setUp": "Thiết lập {provider}",
+      "open": "Mở",
+      "doneToday": "{count, plural, one {# đã đồng bộ hôm nay} other {# đã đồng bộ hôm nay}}",
+      "waiting": "{count, plural, one {# đang chờ ánh xạ} other {# đang chờ ánh xạ}}",
+      "failed": "{count} thất bại"
+    }
+  }
+}
