@@ -696,7 +696,8 @@
     "money": "المالية",
     "files": "الملفات",
     "messages": "الرسائل",
-    "history": "السجل"
+    "history": "السجل",
+    "commission": "العمولة"
   },
   "overview": {
     "attention": "تحتاج إلى انتباه",
@@ -832,5 +833,86 @@
   },
   "history": {
     "description": "كل تغيير على الجهة وجهات اتصالها وعناوينها وحساباتها البنكية وقواعد مستنداتها، ومن أجراه."
+  },
+  "commission": {
+    "title": "اتفاقيات العمولة",
+    "description": "ما يكسبه هذا الممثل من الطلبات التي يجلبها. يُختار الاتفاق المناسب عند تعيينه على أمر بيع.",
+    "add": "إضافة اتفاق",
+    "emptyTitle": "لا توجد اتفاقيات بعد",
+    "emptyBody": "أضف الشروط المتفق عليها مع هذا الممثل ليتم احتساب العمولة على طلباته.",
+    "scopeAll": "جميع المشترين والدول",
+    "scopeBuyers": "{count, plural, one {مشترٍ واحد} two {مشتريان} few {# مشترين} many {# مشترياً} other {# مشترٍ}}",
+    "buyerFallback": "مشترٍ",
+    "hiddenNote": "النسب والمبالغ مخفية عن دورك، لذا لا يمكنك إضافة الاتفاقيات أو تغييرها.",
+    "basis": {
+      "fob_value": "٪ من قيمة FOB",
+      "invoice_value": "٪ من قيمة الفاتورة",
+      "fixed_per_unit": "مبلغ ثابت لكل وحدة",
+      "fixed_per_order": "مبلغ ثابت لكل طلب"
+    },
+    "terms": {
+      "fob_value": "{value}٪ من قيمة FOB",
+      "invoice_value": "{value}٪ من قيمة الفاتورة",
+      "fixed_per_unit": "{value} لكل وحدة",
+      "fixed_per_order": "{value} لكل طلب"
+    },
+    "earned": {
+      "payment_received": "عند دفع المشتري",
+      "invoice_finalised": "عند اعتماد الفاتورة"
+    },
+    "status": {
+      "active": "نشط",
+      "suspended": "معلّق",
+      "ended": "منتهٍ"
+    },
+    "validFrom": "من {date}",
+    "validTo": "حتى {date}",
+    "edit": "تعديل",
+    "editLabel": "تعديل {name}",
+    "archive": "أرشفة",
+    "archiveLabel": "أرشفة {name}",
+    "addTitle": "إضافة اتفاق عمولة",
+    "addDescription": "الشروط المتفق عليها مع هذا الممثل.",
+    "editTitle": "تعديل اتفاق العمولة",
+    "editDescription": "تسري التغييرات على الطلبات التي تُعيَّن بعد الحفظ.",
+    "save": "حفظ الاتفاق",
+    "saved": "تم حفظ الاتفاق.",
+    "fields": {
+      "representative": "مندوب مبيعات",
+      "name": "اسم الاتفاق",
+      "namePlaceholder": "GCC 2027",
+      "basis": "أساس العمولة",
+      "rate": "النسبة",
+      "amount": "المبلغ",
+      "currency": "العملة",
+      "earnedOn": "تُستحق",
+      "validFrom": "ساري من",
+      "validTo": "ساري حتى",
+      "status": "الحالة",
+      "countries": "دول الوجهة",
+      "countriesHelp": "اتركه فارغاً لجميع الدول.",
+      "buyers": "المشترون",
+      "buyersHelp": "اتركه فارغاً لجميع المشترين.",
+      "notes": "ملاحظات"
+    },
+    "issues": {
+      "name_required": "سمِّ الاتفاق",
+      "valid_from_required": "اختر تاريخ البدء",
+      "dates_order": "تاريخ الانتهاء قبل تاريخ البدء",
+      "rate_required": "أدخل النسبة",
+      "rate_range": "يجب أن تكون النسبة أكبر من 0 وأقل من أو تساوي 100",
+      "amount_required": "أدخل المبلغ",
+      "amount_range": "يجب أن يكون المبلغ أكبر من 0",
+      "currency_required": "اختر العملة",
+      "country_invalid": "استخدم رموز دول من حرفين"
+    },
+    "archiveTitle": "أرشفة هذا الاتفاق؟",
+    "archiveBody": "سيتم أرشفة {name}. لا يمكن أرشفته ما دامت طلبات مفتوحة تستخدمه.",
+    "archiveConfirm": "أرشفة الاتفاق",
+    "archived": "تمت أرشفة الاتفاق.",
+    "inUseTitle": "ما زالت طلبات مفتوحة تستخدم هذا الاتفاق",
+    "inUseBody": "انقل هذه الطلبات إلى اتفاق آخر أولاً: {refs}.",
+    "removeCountry": "إزالة {country}",
+    "noAccess": "ليس لديك صلاحية لتغيير شروط العمولة. اطلب من مسؤول مساحة العمل تغيير دورك."
   }
 }

@@ -1249,5 +1249,22 @@
     "confirmOpen": "Abrir el formulario de nuevo tercero",
     "confirmCancel": "Cancelar",
     "linkedPlain": "Comprador definido"
+  },
+  "rep": {
+    "label": "Representante de ventas",
+    "choose": "Elegir un representante",
+    "agreement": "Acuerdo: {name}",
+    "noAgreement": "Sin acuerdo",
+    "noMatch": "Ningún acuerdo activo coincide con este pedido; no se calculará la comisión.",
+    "saved": "Representante asignado a {ref}.",
+    "removed": "Representante quitado de {ref}.",
+    "chooserTitle": "¿Qué acuerdo se aplica?",
+    "chooserBody": "{name} tiene más de un acuerdo que cubre este pedido. Elige el que se usará.",
+    "candidate": "{name} · desde el {from}",
+    "candidateUntil": "{name} · del {from} al {to}",
+    "useAgreement": "Usar este acuerdo",
+    "conflict": "Alguien cambió este pedido mientras lo editabas. Vuelve a cargarlo e inténtalo de nuevo.",
+    "reload": "Recargar pedido",
+    "editLabel": "Representante de ventas de {ref}"
   }
 }
