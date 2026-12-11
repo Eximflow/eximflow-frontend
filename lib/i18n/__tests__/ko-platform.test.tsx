@@ -138,6 +138,15 @@ function isFormatOnly(value: string): boolean {
   return value.replace(/\{[^}]*\}|<[^>]*>|[\d\s\p{P}\p{S}]/gu, "") === "";
 }
 
+/** Latin words a rendered Korean screen may show: product, brand and code names only. */
+const RENDER_LATIN_ALLOWED = new Set(["EximFlow", "AI", "WhatsApp", "Google", "Microsoft", "CSV", "Excel", "PDF"]);
+
+/** Every Latin word in the rendered text must be on the allow-list above. */
+function expectNoStrayLatin(text: string) {
+  const words = text.match(/[A-Za-z][A-Za-z.-]*/g) ?? [];
+  expect(words.filter((w) => !RENDER_LATIN_ALLOWED.has(w))).toEqual([]);
+}
+
 const koMessages = { ...korean } as unknown as Messages;
 const Provide = I18nProvider as unknown as ComponentType<{ locale: "ko"; messages: Messages; children?: ReactNode }>;
 
@@ -248,6 +257,7 @@ describe("AC3 the shell navigation and the settings home render Korean", () => {
     expect(screen.getByText("더 보기")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\bnav\.[a-zA-Z]+/);
     expect(container.textContent).not.toMatch(/\btabMore\b/);
+    expectNoStrayLatin(container.textContent ?? "");
   });
 
   it("renders the settings home in Korean: 설정 title, Korean intro and search, no raw keys", () => {
@@ -263,5 +273,6 @@ describe("AC3 the shell navigation and the settings home render Korean", () => {
     expect(container.textContent).toContain("워크스페이스의 작동 방식을 정하는");
     expect(screen.getByRole("textbox", { name: "설정 검색" })).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\bhome\.[a-zA-Z]+/);
+    expectNoStrayLatin(container.textContent ?? "");
   });
 });

@@ -56,7 +56,7 @@
     "claims": "클레임",
     "payments": "결제",
     "invoices": "송장",
-    "receipts": "영수증",
+    "receipts": "수금",
     "proceeds": "수출대금",
     "incentives": "수출 지원금",
     "costs": "원가 및 청구서",
@@ -449,7 +449,7 @@
       "globalBody": "국가 팩이 각 시장의 문서와 규칙을 제공하며, 금액은 해당 통화로 정확하게 유지됩니다.",
       "historyTitle": "기록의 모든 변경 사항",
       "historyBody": "모든 선적, 문서 및 결제에 대해 누가, 언제, 왜 무엇을 바꿨는지 확인할 수 있습니다.",
-      "footer": "데모 데이터는 합성 데이터입니다. 실제 회사나 사람이 아닙니다."
+      "footer": "데모 데이터는 가상 데이터입니다. 실제 회사나 사람이 아닙니다."
     },
     "fields": {
       "email": "이메일",
@@ -469,10 +469,10 @@
       "ssoHint": "워크스페이스에서 연결하면 Google 및 단일 로그인(SSO)을 사용할 수 있습니다.",
       "emailInvalid": "name@company.com 형식의 이메일 주소를 입력하세요.",
       "emailUnknown": "이 워크스페이스에 해당 이메일의 계정이 없습니다. 철자를 확인하거나 아래에서 데모 사용자를 선택하세요.",
-      "signedOut": "로그아웃했습니다. 다음에 또 만나요.",
+      "signedOut": "로그아웃했습니다. 다음에 또 뵙겠습니다.",
       "resetDone": "비밀번호를 변경했습니다. 새 비밀번호로 로그인하세요.",
       "demoTitle": "데모 워크스페이스 둘러보기",
-      "demoHint": "사용자마다 역할이 달라서 소유자, 운영, 재무 등이 보는 화면을 확인할 수 있습니다. 모든 데이터는 합성 데이터입니다.",
+      "demoHint": "사용자마다 역할이 달라서 소유자, 운영, 재무 등이 보는 화면을 확인할 수 있습니다. 모든 데이터는 가상 데이터입니다.",
       "continueAs": "{name}, {role}(으)로 계속",
       "new": "EximFlow가 처음이신가요?",
       "create": "워크스페이스 만들기",
@@ -579,9 +579,9 @@
       "demo_owner": "대표이사",
       "demo_admin": "사무실 관리자",
       "demo_ops": "문서 담당 팀장",
-      "demo_ops2": "물류 담당 임원",
+      "demo_ops2": "물류 담당자",
       "demo_sales": "수출 영업",
-      "demo_purchasing": "구매 담당 임원",
+      "demo_purchasing": "구매 담당자",
       "demo_finance": "회계 담당자",
       "demo_viewer": "외부 감사인"
     }

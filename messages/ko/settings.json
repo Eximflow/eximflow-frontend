@@ -283,7 +283,7 @@
     },
     "confirmMoney": {
       "title": "기준 통화 또는 회계연도를 변경할까요?",
-      "body": "이미 발행된 숫자는 기존 회계연도 표시와 통화를 그대로 유지합니다. 새 보고서, 한도 및 번호 체계는 새 설정을 따릅니다.",
+      "body": "이미 발행된 번호는 기존 회계연도 표시와 통화를 그대로 유지합니다. 새 보고서, 한도 및 번호 체계는 새 설정을 따릅니다.",
       "confirm": "변경"
     },
     "brand": {
@@ -429,7 +429,7 @@
       "holder": "은행에 등록된 그대로 입력하세요. 바이어의 은행이 이 이름과 대조합니다.",
       "iban": "입력하는 동안 국가, 길이, 검사 숫자를 확인합니다.",
       "swift": "8자 또는 11자이며, 은행 소재 국가와 일치해야 합니다.",
-      "routing": "인도는 IFSC, 미국은 ABA, 영국은 sort code입니다.",
+      "routing": "인도는 IFSC, 미국은 ABA, 영국은 소트 코드(sort code)입니다.",
       "adCode": "세관용으로 은행이 발급한 외국환은행 코드입니다.",
       "isDefault": "통화별로 처음 추가한 계좌가 자동으로 기본 계좌가 됩니다."
     }
@@ -1318,7 +1318,7 @@
     "sessionsManagedElsewhere": "기기와 로그인 정보는 계정 설정에서 관리합니다."
   },
   "billing": {
-    "intro": "요금제, 이번 기간의 사용량 및 송장입니다.",
+    "intro": "요금제, 이번 기간의 사용량 및 청구서입니다.",
     "currentPlan": "현재 요금제",
     "status": {
       "trialing": "체험판",
@@ -1347,10 +1347,10 @@
     "ofIncluded": "{included} 중 {used}",
     "extraSeats": "요금제를 초과한 좌석 {count, plural, other {#석}}",
     "aiNote": "요금제에는 토큰별 요금이 없습니다.",
-    "invoices": "송장",
-    "noInvoices": "아직 송장이 없습니다.",
-    "olderInvoices": "이전 송장 보기",
-    "downloadInvoice": "송장 {number} 다운로드",
+    "invoices": "청구서",
+    "noInvoices": "아직 청구서가 없습니다.",
+    "olderInvoices": "이전 청구서 보기",
+    "downloadInvoice": "청구서 {number} 다운로드",
     "invoiceStatus": {
       "paid": "결제 완료",
       "open": "미결제",
@@ -1460,8 +1460,8 @@
       "dangerous_goods": "위험물",
       "perishable": "부패성",
       "organic": "유기농",
-      "plant_origin": "식물 기원",
-      "animal_origin": "동물 기원",
+      "plant_origin": "식물성",
+      "animal_origin": "동물성",
       "food": "식품",
       "pharma_api": "원료의약품(API)",
       "childrens_product": "어린이 제품",
@@ -1539,7 +1539,7 @@
       "hs": "HS 코드",
       "flags": "제품 표시",
       "wood": "목재 포장 (팔레트, 크레이트)",
-      "preference": "특혜 원산지 주장",
+      "preference": "특혜원산지 적용 신청",
       "result": "{count, plural, =0 {필요한 문서 없음} other {필요한 문서 #건}}",
       "none": "이 팩은 이 경로에서 요구하는 것이 없습니다.",
       "after": "{list} 이후"
@@ -1580,7 +1580,7 @@
         "modes": "운송 방식",
         "packing": "포장",
         "lc": "신용장 하에서",
-        "preference": "특혜 원산지 주장"
+        "preference": "특혜원산지 적용 신청"
       },
       "placeholders": {
         "name": "베트남행 목재 팔레트용 식물검역증",
@@ -1763,7 +1763,7 @@
       "country_code": "{code}은(는) 국가 코드가 아닙니다.",
       "pack_code": "팩 코드는 문자, 숫자, . _ 또는 -를 사용합니다(최대 40자).",
       "pack_name": "팩 이름을 입력하세요.",
-      "jurisdiction": "국가, 지역(EU, GCC, ASEAN, USMCA) 또는 Global을 선택하세요.",
+      "jurisdiction": "국가, 지역(EU, GCC, ASEAN, USMCA) 또는 글로벌을 선택하세요.",
       "summary": {
         "every": "모든 선적",
         "export": "수출",

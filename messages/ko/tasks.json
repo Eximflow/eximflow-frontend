@@ -36,7 +36,7 @@
     "open": "진행 전",
     "in_progress": "진행 중",
     "waiting_external": "타 부서 대기 중",
-    "blocked": "차단됨",
+    "blocked": "진행 불가",
     "done": "완료",
     "cancelled": "취소됨"
   },
@@ -140,9 +140,9 @@
     "assignTitle": "{count, plural, other {업무 #건 담당자 변경}}",
     "rescheduleTitle": "{count, plural, other {업무 #건 마감일 변경}}",
     "priorityTitle": "{count, plural, other {업무 #건의 우선순위 설정}}",
-    "assignApply": "{count, plural, other {업무 담당자 변경}}",
-    "rescheduleApply": "{count, plural, other {업무 마감일 변경}}",
-    "priorityApply": "{count, plural, other {우선순위 설정}}"
+    "assignApply": "{count, plural, other {업무 #건 담당자 변경}}",
+    "rescheduleApply": "{count, plural, other {업무 #건 마감일 변경}}",
+    "priorityApply": "{count, plural, other {업무 #건 우선순위 설정}}"
   },
   "board": {
     "label": "상태별 업무",

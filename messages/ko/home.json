@@ -37,7 +37,7 @@
     "all": "문서",
     "ringLabel": "문서 {pct}%가 준비됨",
     "mismatches": "진행을 막는 불일치",
-    "awaited": "타 부서 제출 대기",
+    "awaited": "외부 수령 대기",
     "inReview": "검토 중",
     "ready": "검증 완료 및 준비됨",
     "reviewMismatches": "{count, plural, other {불일치 #건 검토}}"

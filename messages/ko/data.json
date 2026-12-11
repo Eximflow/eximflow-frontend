@@ -283,7 +283,7 @@
       "doneToday": "오늘 전송됨"
     },
     "reconnect": {
-      "title": "동기화를 계속하려면 {provider}를 다시 연결하세요",
+      "title": "{provider}을(를) 다시 연결하세요",
       "body": "{provider}에 다시 로그인해야 합니다. 항목은 대기하다가 다시 연결한 뒤 전송됩니다.",
       "action": "{provider} 다시 연결"
     },
@@ -360,7 +360,7 @@
         "invoice": "송장",
         "credit_note": "신용메모",
         "debit_note": "차변메모",
-        "payment": "영수증"
+        "payment": "수금"
       },
       "actions": {
         "create": "만들기",
