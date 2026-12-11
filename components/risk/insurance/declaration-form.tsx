@@ -4,11 +4,10 @@
 // the same rules as the server (CIF/CIP from the Incoterm, uplift, rate, minimum premium) and every limit is
 // checked before saving.
 import { useMemo, useState } from "react";
-import { Button, Combobox, DateInput, Drawer, MoneyInput, PercentInput, Select, TextInput, useToast, type Option } from "@/components/ui";
+import { Button, Combobox, DateInput, Drawer, MoneyInput, PercentInput, Pill, Select, TextInput, useToast, type Option } from "@/components/ui";
 import { DraftWithAiButton } from "@/components/ai";
 import { usePhone } from "@/components/patterns";
 import { useT } from "@/lib/i18n";
-import { useErrorText } from "@/lib/i18n/errors";
 import { formatMoney } from "@/lib/format";
 import { useCreateDeclaration, useDeclarations, useUpdateDeclaration, type DeclarationCreate, type InsuranceDeclaration, type InsurancePolicy, type Money, type TransportMode } from "@/lib/api/risk";
 import { declarationFigures, incotermBasis, validateDeclaration } from "@/lib/api/risk/logic";
@@ -16,6 +15,7 @@ import { subMoney } from "@/lib/api/risk/decimal";
 import { registerRiskDraftFixtures } from "@/lib/api/claims/drafts";
 import { useShipmentSearch, type ShipmentOption } from "@/lib/api/risk/lookups";
 import { CalcRow, fieldErrorsOf, useResetOnOpen } from "../kit";
+import { useInsuranceError } from "./errors";
 
 registerRiskDraftFixtures();
 
@@ -57,7 +57,7 @@ function fromDecl(d: InsuranceDeclaration | null, policyId: string): Form {
 export function DeclarationForm({ open, onClose, declaration, policies, initialPolicyId, onSaved }: { open: boolean; onClose: () => void; declaration: InsuranceDeclaration | null; policies: InsurancePolicy[]; initialPolicyId?: string; onSaved?: (d: InsuranceDeclaration) => void }) {
   const t = useT("risk");
   const toast = useToast();
-  const errorText = useErrorText();
+  const ie = useInsuranceError();
   const phone = usePhone();
   const open_covers = policies.filter((p) => p.kind === "marine_open" && !p.archived_at && p.status !== "expired");
   const [f, setF] = useState<Form>(() => fromDecl(declaration, initialPolicyId ?? open_covers[0]?.id ?? ""));
@@ -67,11 +67,13 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
   const update = useUpdateDeclaration(declaration?.id ?? "");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [summary, setSummary] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
   const busy = create.isPending || update.isPending;
   useResetOnOpen(open, () => {
       setF(fromDecl(declaration, initialPolicyId ?? open_covers[0]?.id ?? ""));
       setErrors({});
       setSummary(null);
+      setStale(false);
   });
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((s) => ({ ...s, [k]: v }));
   const policy = policies.find((p) => p.id === f.policy_id) ?? null;
@@ -81,7 +83,6 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
   const body = (): Partial<DeclarationCreate> => ({
     policy_id: f.policy_id,
     shipment_id: f.shipment?.id ?? "",
-    shipment_ref: f.shipment?.ref ?? "",
     buyer_name: f.buyer_name.trim(),
     origin: f.origin.trim(),
     destination: f.destination.trim(),
@@ -96,7 +97,11 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
 
   const declaredTotal: Money | undefined = policy ? (declaration && declaration.status !== "draft" && declaration.status !== "cancelled" ? subMoney(policy.declared_total, declaration.insured_value) : policy.declared_total) : undefined;
   const alreadyDeclared = existing.items.some((d) => d.id !== declaration?.id && d.status !== "cancelled");
-  const issues = useMemo(() => (policy ? validateDeclaration(policy, body(), { declaredTotal, alreadyDeclared }) : []), [policy, f, declaredTotal, alreadyDeclared]); // eslint-disable-line react-hooks/exhaustive-deps
+  const allIssues = useMemo(() => (policy ? validateDeclaration(policy, body(), { declaredTotal, alreadyDeclared }) : []), [policy, f, declaredTotal, alreadyDeclared]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Over a limit is a warning, not a refusal: the server saves the declaration and flags it.
+  const isLimit = (code: string) => code === "over_shipment_limit" || code === "over_annual_limit";
+  const issues = allIssues.filter((i) => !isLimit(i.code));
+  const limitWarning = allIssues.find((i) => i.code === "over_shipment_limit") ?? allIssues.find((i) => i.code === "over_annual_limit");
   const figures = useMemo(() => {
     if (!policy?.marine || !f.invoice || Number(f.invoice) <= 0) return null;
     if (incotermBasis(f.incoterm) === "excludes_freight" && !f.freight) return null;
@@ -127,7 +132,7 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
   const text = (code: string) => t(`insurance.issues.declaration.${code as "goods_required"}`);
   const fieldError = (field: string) => {
     const i = issues.find((x) => x.field === field);
-    return errors[field] ?? (i && (summary !== null || ["over_shipment_limit", "over_annual_limit", "outside_validity", "mode_not_covered", "shipment_already_declared", "freight_required"].includes(i.code)) ? text(i.code) : undefined);
+    return errors[field] ?? (i && (summary !== null || ["outside_validity", "mode_not_covered", "shipment_already_declared", "freight_required"].includes(i.code)) ? text(i.code) : undefined);
   };
 
   const submit = async () => {
@@ -152,7 +157,8 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
       onSaved?.(saved);
     } catch (err) {
       setErrors(fieldErrorsOf(err));
-      setSummary(errorText(err));
+      setSummary(ie.text(err));
+      setStale(ie.stale(err));
     }
   };
 
@@ -176,6 +182,18 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
             <span role="alert" className="me-auto text-[12.5px] text-block-ink">
               {summary}
             </span>
+          )}
+          {stale && (
+            <Button
+              variant="secondary"
+              onClick={async () => {
+                await ie.reload();
+                onClose();
+              }}
+              size={phone ? "lg" : "md"}
+            >
+              {t("insurance.reload")}
+            </Button>
           )}
           <Button variant="ghost" onClick={onClose} disabled={busy} size={phone ? "lg" : "md"}>
             {t("kit.cancel")}
@@ -232,7 +250,16 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
           <PercentInput label={t("insurance.fields.uplift")} value={f.uplift} onChange={(v) => set("uplift", v)} scale={2} placeholder={policy?.marine?.uplift_pct} hint={t("insurance.declaration.upliftHint", { pct: policy?.marine?.uplift_pct ?? "10" })} error={errors.uplift_pct} />
         </div>
         <section aria-label={t("insurance.declaration.calcTitle")} className="rounded-card border border-hairline bg-subtle px-4 py-3">
-          <h3 className="eyebrow m-0 mb-1 text-ink-4">{t("insurance.declaration.calcTitle")}</h3>
+          <h3 className="eyebrow m-0 mb-1 flex items-center gap-2 text-ink-4">
+            {t("insurance.declaration.calcTitle")}
+            <Pill tone="info">{t("insurance.estimate")}</Pill>
+          </h3>
+          <p className="m-0 mb-1 text-[12.5px] text-ink-4">{t("insurance.estimateNote")}</p>
+          {limitWarning && (
+            <p role="status" className="m-0 mb-2 text-[12.5px] text-warn-ink">
+              {text(limitWarning.code)}
+            </p>
+          )}
           {figures && policy?.marine ? (
             <Calculation invoice={{ amount: f.invoice, currency: cur }} freight={needsFreight ? { amount: f.freight, currency: cur } : null} incoterm={f.incoterm} figures={figures} minPremium={policy.marine.min_premium} />
           ) : (
