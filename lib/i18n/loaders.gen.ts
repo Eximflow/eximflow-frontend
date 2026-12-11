@@ -279,7 +279,14 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
   ms: {
   },
   "pt-BR": {
+    ai: () => import("@/messages/pt-BR/ai.json"),
+    documents: () => import("@/messages/pt-BR/documents.json"),
+    portals: () => import("@/messages/pt-BR/portals.json"),
     print: () => import("@/messages/pt-BR/print.json"),
+    purser: () => import("@/messages/pt-BR/purser.json"),
+    reports: () => import("@/messages/pt-BR/reports.json"),
+    "shipment-ops": () => import("@/messages/pt-BR/shipment-ops.json"),
+    shipments: () => import("@/messages/pt-BR/shipments.json"),
   },
   th: {
     auth: () => import("@/messages/th/auth.json"),
