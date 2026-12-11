@@ -7,8 +7,16 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { createElement, type ComponentType, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LcRecord } from "@/components/lc/lc-record";
 import { NewPartyDrawer } from "@/components/parties/new-party-drawer";
+import { PartiesScreen } from "@/components/parties/parties-screen";
+import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { Providers } from "@/components/ui/__tests__/helpers";
+import { setCurrentDemo } from "@/lib/auth/demo";
+import { LC_IDS } from "@/lib/api/lc/fixtures";
+import { resetTradeFinanceDb } from "@/lib/api/lc";
+import { resetPurchasingMock } from "@/lib/api/purchasing";
+import { LOADERS } from "@/lib/i18n/loaders.gen";
 import { setApiMode } from "@/lib/api/core";
 import { resetPartiesMock } from "@/lib/api/parties";
 import { mergeMessages } from "@/lib/i18n/catalogue";
@@ -161,7 +169,25 @@ const ALLOWED_NON_JA = new Set<string>([
   "risk.insurance.pct",
   "risk.insurance.declaration.timesUplift",
   "risk.claims.history.moved",
+  "purchasing.jobWork.record.perUnit",
+  "purchasing.jobWork.transition.title",
 ]);
+
+/**
+ * Latin words of three or more letters that may appear in Japanese text. Code tokens pass by shape: all-caps codes
+ * (SWIFT, IBAN, EGM, MRN), tokens with an inner capital or digit (WhatsApp, EximFlow, RoDTEP, EmS, ICS2), as they are
+ * written in the English source. The few plain English words that are proper names or file formats are listed here.
+ * Any other Latin word is an English word left in the Japanese, which fails the test.
+ */
+const ALLOWED_LATIN_WORDS = new Set<string>([
+  "Excel", // spreadsheet product name in import instructions
+  "CSV", "PDF", "Word", // file formats users upload
+  "Web", // Webサイト, the standard term for a website
+  "Tab", "Enter", "Command", "Control", // keyboard keys in hints
+  "Intertek", "Bureau", "Veritas", // inspection agency brands in the placeholder
+  "Air", "Advance", "Authorisation", "Purser", // clause names, the AI assistant's name
+]);
+const isCodeToken = (w: string) => w === w.toUpperCase() || /[a-z][A-Z]/.test(w) || /\d/.test(w);
 
 /**
  * Sample values for the ICU arguments of an English message, so each Japanese message can be formatted the way the
@@ -257,5 +283,78 @@ describe("AC3 a trade screen renders Japanese labels, with no English left", () 
     expect(document.body.textContent).not.toContain("Legal name");
     expect(document.body.textContent).not.toMatch(/\bcreate\.[a-zA-Z]+/);
     expect(document.body.textContent).not.toMatch(/\{[A-Za-z_]\w*\}/);
+  });
+});
+
+/**
+ * The Japanese value as a reader sees its words: ICU argument names, plural/select keywords (other, =0), braces and
+ * rich-text tags are removed, the branch text is kept.
+ */
+function visibleText(value: string): string {
+  return value
+    .replace(/<\/?[A-Za-z_][\w-]*>/g, " ")
+    .replace(/\{\s*[A-Za-z_]\w*\s*(,\s*(plural|select|selectordinal)\s*,)?/g, " ")
+    .replace(/[A-Za-z_]\w*\s*(?=\{)/g, " ")
+    .replace(/=\d+|\bother\b/g, " ")
+    .replace(/[{}]/g, " ");
+}
+
+describe("AC2 no English words or camelCase identifiers in the Japanese text", () => {
+  for (const ns of NAMESPACES) {
+    it(`${ns}: no camelCase identifier and no unlisted Latin word of 3+ letters`, () => {
+      const problems: string[] = [];
+      for (const [key, value] of leaves(japanese[ns])) {
+        const text = visibleText(value);
+        // camelCase or snake_case identifiers (valueDate, rodtep_claimed), not brand tokens such as WhatsApp.
+        for (const id of text.match(/\b[a-z]+(?:[A-Z][A-Za-z]*|_[a-z_]+)\b/g) ?? []) problems.push(`${key}: identifier "${id}" in "${value}"`);
+        for (const word of text.match(/[A-Za-z]{3,}/g) ?? []) {
+          const allowed = isCodeToken(word) || ALLOWED_LATIN_WORDS.has(word);
+          if (!allowed) problems.push(`${key}: "${word}" in "${value}"`);
+        }
+      }
+      expect(problems).toEqual([]);
+    });
+  }
+});
+
+describe("AC3 the parties list and the LC record headers render in Japanese", () => {
+  beforeEach(() => {
+    setApiMode("mock");
+    resetPartiesMock();
+    resetTradeFinanceDb();
+    resetPurchasingMock();
+    setCurrentDemo("demo_owner");
+  });
+  afterEach(() => {
+    setApiMode(null);
+    setCurrentDemo(null);
+  });
+
+  it("the parties list shows 取引先 as its heading, not Parties", () => {
+    render(
+      <Providers>
+        <Provide locale="ja" messages={jaMessages}>
+          <PartiesScreen />
+        </Provide>
+      </Providers>,
+    );
+    expect(screen.getAllByRole("heading", { name: "取引先" }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("heading", { name: "Parties" })).toBeNull();
+  });
+
+  it("the LC record shows the Japanese back link 信用状 and no English register title", async () => {
+    renderWithProviders(
+      <Provide locale="ja" messages={jaMessages}>
+        <LcRecord id={LC_IDS.alNoor} />
+      </Provide>,
+    );
+    expect((await screen.findAllByRole("link", { name: "信用状" })).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("link", { name: "Letters of credit" })).toBeNull();
+  });
+});
+
+describe("AC4 the loader registry ships every ja namespace of part B", () => {
+  it("LOADERS.ja has the nine trade namespaces", () => {
+    expect(Object.keys(LOADERS.ja ?? {}).sort()).toEqual([...NAMESPACES].sort());
   });
 });

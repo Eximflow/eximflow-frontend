@@ -8,7 +8,7 @@
     "costing": "原価表",
     "quotationPreview": "見積のプレビュー",
     "orders": "受注",
-    "order": "受注書 {ref}",
+    "order": "受注 {ref}",
     "proforma": "プロフォーマインボイス",
     "proformaPreview": "プロフォーマインボイスのプレビュー"
   },
@@ -47,8 +47,8 @@
   },
   "paymentMethod": {
     "advance": "前払い",
-    "lc_sight": "信用状（一覧払い）",
-    "lc_usance": "信用状（期限付き）",
+    "lc_sight": "一覧払信用状（L/C）",
+    "lc_usance": "期限付信用状（L/C）",
     "cad": "書類との引換え払い（CAD）",
     "dp": "支払渡し（D/P）",
     "da": "引受渡し（D/A）",
@@ -350,7 +350,7 @@
     "title": "問い合わせ{ref}を取り消しますか？"
   },
   "cancelOrder": {
-    "title": "受注書{ref}を取り消しますか？"
+    "title": "受注{ref}を取り消しますか？"
   },
   "chain": {
     "label": "販売の流れ",
@@ -385,8 +385,8 @@
     "readOnlyRole": "あなたの役割では販売の記録を閲覧できますが、変更はできません。",
     "no": "いいえ",
     "yes": "はい",
-    "retry": "もう一度試す",
-    "allowed": "許可",
+    "retry": "再試行",
+    "allowed": "可",
     "notAllowed": "不可"
   },
   "enquiry": {
@@ -575,7 +575,7 @@
       "us": "当社",
       "supplier": "仕入先",
       "buyer": "買主",
-      "forwarder": "貨物運送取扱業者",
+      "forwarder": "フォワーダー",
       "carrier": "運送人",
       "broker": "通関業者",
       "authority": "当局",
@@ -738,7 +738,7 @@
     "to": "へ",
     "rateValue": "レート",
     "removeRate": "レートを削除",
-    "incentives": "輸出インセンティブ（国の設定から）",
+    "incentives": "輸出インセンティブ（国別パックから）",
     "ladder": "インコタームズの階段表",
     "ladderHint": "{currency}での合計",
     "price": "価格",
@@ -780,11 +780,11 @@
     "pack": {
       "howLabel": "{programme}のレート",
       "manual": "レートを入力",
-      "pack": "国の設定からのレート",
+      "pack": "国別パックからのレート",
       "asOf": "{country}向けの貨物について、{date}時点で有効なレート",
       "asOfNoDestination": "{date}時点で有効なレート。買主の国が未設定のため、仕向地の制限がないレートのみが適用されます。",
-      "loadFailed": "国の設定のレートを読み込めませんでした。引き続きレートを入力できます。",
-      "noLongerInPack": "お使いの国の設定には、{programme}のレートがなくなりました。代わりにレートを入力してください。",
+      "loadFailed": "国別パックのレートを読み込めませんでした。引き続きレートを入力できます。",
+      "noLongerInPack": "お使いの国別パックには、{programme}のレートがなくなりました。代わりにレートを入力してください。",
       "matched": "{prefix}に一致",
       "fromHs": "HSコード：商品に国内の輸出コードがありません",
       "notified": "通知済み {rate}%",
@@ -806,10 +806,10 @@
       "undoConfirm": "使用しない",
       "confirmedPending": "このレートを確認しました。原価表を保存したときに計上されます。",
       "confirmedSaved": "適用済み：このレートを確認しました",
-      "ladderPending": "国の設定のレートは、原価表を保存すると「インセンティブ込み」に加算されます。",
+      "ladderPending": "国別パックのレートは、原価表を保存すると「インセンティブ込み」に加算されます。",
       "capPer": "{unit}あたり",
       "rate": "{rate}%",
-      "packKept": "{programme}は国の設定のレートのままで、原価表を保存しても維持されます。"
+      "packKept": "{programme}は国別パックのレートのままで、原価表を保存しても維持されます。"
     }
   },
   "marginDialog": {
@@ -1197,7 +1197,7 @@
       "cancel": "キャンセル",
       "submit": "返品を開く",
       "loading": "まだ返品可能なものを確認しています…",
-      "retry": "もう一度試す",
+      "retry": "再試行",
       "nothing": "この出荷で、まだ返品できるものはありません。",
       "lines": "出荷の明細",
       "lineFact": "出荷 {shipped} {unit}・返品可能 {returnable}",

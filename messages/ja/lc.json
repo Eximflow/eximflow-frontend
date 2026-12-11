@@ -151,7 +151,7 @@
     "notSaved": "未保存",
     "parseWarnings": "MT700の一部の項目を確認してください",
     "shipmentTerm": {
-      "allowed": "許可",
+      "allowed": "可",
       "not_allowed": "不可",
       "conditional": "条件付き"
     },
@@ -172,10 +172,10 @@
       "tolerance_minus_pct": "許容不足（%）",
       "additional_amounts": "追加金額",
       "available_with_by": "利用可能銀行・方法",
-      "draft_terms": "手形の支払人",
+      "draft_terms": "手形期限",
       "drawee": "支払人",
       "mixed_payment": "混合支払",
-      "deferred_payment": "後払い",
+      "deferred_payment": "延払い",
       "partial_shipments": "分割船積",
       "partial_shipments_text": "分割船積（文言）",
       "transhipment": "積替え",
@@ -328,12 +328,12 @@
     "title": "紐付けた注文と出荷",
     "add": "注文または出荷を紐付け",
     "remove": "紐付けを解除",
-    "salesOrder": "受注書",
+    "salesOrder": "受注",
     "shipment": "出荷",
     "inUse": "この信用状の下の手形が、その出荷を対象にしています。先に取り消すか、拒否してください。",
     "help": "{number}の下の手形は、ここに紐付けた出荷を対象にできます。",
     "none": "まだ注文または出荷に紐付けられていません。",
-    "chooseOne": "受注書または出荷を選択してください。",
+    "chooseOne": "受注または出荷を選択してください。",
     "exists": "この信用状はその記録にすでに紐付けられています。",
     "save": "紐付ける",
     "added": "紐付けました",
@@ -384,7 +384,7 @@
   },
   "presentation": {
     "title": "呈示前の確認",
-    "clean": "日付、金額、書類に不一致は見つかりませんでした。",
+    "clean": "日付、金額、書類に不符合は見つかりませんでした。",
     "issues": {
       "lc_closed": "この信用状は終了しています。",
       "lc_currency": "この信用状の下の手形は{currency}で振り出されます。",
@@ -398,7 +398,7 @@
       "soft_clause_open": "買主が管理する条項が{count, plural, other {# 件}}未決です。",
       "scrutiny_incomplete": "{count, plural, other {# 件の条項}}がまだ確認されていません。"
     },
-    "help": "書類一式を提出する前に、銀行が行う日付、金額、書類の確認です。",
+    "help": "書類一式を呈示する前に、銀行が行う日付、金額、書類の確認です。",
     "shippedOn": "船積日（B/Lの日付）",
     "fromShipment": "紐付けた出荷から",
     "presentOn": "呈示日",
@@ -415,12 +415,12 @@
       "new": "銀行への書類呈示を新規作成",
       "empty": {
         "title": "銀行に呈示中の書類はまだありません",
-        "body": "信用状の下、または取立のために銀行へ提出する書類一式を1件ずつ記録し、入金まで追跡してください。"
+        "body": "信用状の下、または取立のために銀行へ呈示する書類一式を1件ずつ記録し、入金まで追跡してください。"
       },
       "buckets": {
         "draft": "下書き",
         "with_bank": "銀行で処理中",
-        "accepted": "受諾済み",
+        "accepted": "引受済み",
         "overdue": "期限超過",
         "settled": "決済済み",
         "closed": "拒否または取消し"
@@ -433,7 +433,7 @@
         "lc": "信用状",
         "shipments": "出荷",
         "amount": "金額",
-        "submitted": "提出日",
+        "submitted": "呈示日",
         "bankRef": "銀行の参照番号",
         "maturity": "満期日",
         "status": "ステータス",
@@ -461,17 +461,17 @@
     },
     "status": {
       "draft": "下書き",
-      "submitted": "銀行に提出済み",
+      "submitted": "銀行に呈示済み",
       "forwarded": "銀行が送付済み",
-      "accepted": "受諾済み",
+      "accepted": "引受済み",
       "settled": "決済済み",
       "refused": "拒否",
       "cancelled": "取消済み"
     },
     "moves": {
-      "submitted": "銀行に提出",
+      "submitted": "銀行に呈示",
       "forwarded": "送付済みにする",
-      "accepted": "受諾を記録",
+      "accepted": "引受けを記録",
       "settled": "入金を記録",
       "refused": "拒否にする",
       "cancelled": "呈示書類を取り消す",
@@ -489,8 +489,8 @@
       "saved": "引受けを記録しました",
       "taskNote": "満期日に、タスクが作成されます。",
       "refusals": {
-        "acceptance_not_applicable": "銀行にある期限付き手形（D/A、または一覧払い後の期間）のみ引受けできます。",
-        "acceptance_before_submission": "提出前の呈示書類は引受けできません。",
+        "acceptance_not_applicable": "銀行にある期限付手形（D/A、または一覧後定期払）のみ引受けできます。",
+        "acceptance_before_submission": "呈示前の手形は引受けできません。",
         "future_date": "日付は未来の日付にはできません。",
         "maturity_before_acceptance": "満期日は引受日より前にはできません。",
         "open_discrepancies": "先に未解決の不符合を解消してください。"
@@ -507,9 +507,9 @@
       "resolvedOn": "解決日",
       "status": {
         "open": "未解決",
-        "waiver_sought": "免責を依頼中",
+        "waiver_sought": "買主の承諾を依頼中",
         "corrected": "修正済み",
-        "waived": "免責済み",
+        "waived": "買主承諾済み",
         "refused": "拒否"
       },
       "openCount": "{count, plural, other {# 件の不符合が未解決}}",
@@ -524,7 +524,7 @@
       "updated": "不符合を{status}に変更しました",
       "refusals": {
         "discrepancy_not_presented": "不符合は、書類が銀行にあるときに記録します。",
-        "discrepancy_before_submission": "不符合の日付は提出日より前にはできません。",
+        "discrepancy_before_submission": "不符合の日付は呈示日より前にはできません。",
         "discrepancy_resolved": "この不符合は解決済みのため、変更できません。",
         "fee_currency": "手数料には通貨が必要です。",
         "resolved_before_raised": "指摘される前に解決することはできません。",
@@ -545,11 +545,11 @@
       "tenorDays": "日数",
       "coveringLetter": "添え状",
       "save": "下書きを保存",
-      "description": "銀行に提出する書類一式を記録します。下書きとして保存され、提出は別の手順です。",
+      "description": "銀行に呈示する書類一式を記録します。下書きとして保存され、呈示は別の手順です。",
       "route": "方法",
       "chooseLc": "信用状を選択",
       "lcBalance": "請求できる残り {balance}",
-      "bankRequired": "提出先の銀行を選択してください。",
+      "bankRequired": "呈示先の銀行を選択してください。",
       "chooseAccount": "口座を選択",
       "noDocuments": "これらの出荷にはまだ書類がありません。",
       "originals": "原本",
@@ -558,7 +558,7 @@
       "tenorPlaceholder": "例：B/L日付から60日",
       "notes": "メモ",
       "created": "呈示書類{ref}を下書きとして保存しました",
-      "lodgeHint": "呈示書類から添え状を作成し、銀行に提出してください。"
+      "lodgeHint": "呈示書類から添え状を作成し、銀行に呈示してください。"
     },
     "issues": {
       "lc_required": "信用状を選択してください。",
@@ -597,7 +597,7 @@
     "record": {
       "title": "銀行への書類呈示",
       "noun": "件の呈示",
-      "atSight": "一覧払い",
+      "atSight": "一覧払",
       "received": "受領済み",
       "shortfall": "{amount}不足して支払われました（手数料または不符合手数料）。",
       "dateRequired": "日付を入力してください。",
@@ -710,7 +710,7 @@
   },
   "docType": {
     "CI": "コマーシャルインボイス",
-    "PL": "梱包明細書",
+    "PL": "パッキングリスト",
     "BL": "船荷証券",
     "AWB": "航空貨物運送状",
     "COO": "原産地証明書",
@@ -762,7 +762,7 @@
     "title": "この信用状の下での呈示",
     "new": "銀行への書類呈示を新規作成",
     "none": "この信用状の下で呈示された書類はまだありません。",
-    "notLodged": "まだ提出されていません"
+    "notLodged": "まだ呈示されていません"
   },
   "record": {
     "noun": "信用状",
@@ -924,13 +924,13 @@
       "cancelled": "取消済み"
     },
     "linkKind": {
-      "sales_order_id": "受注書",
+      "sales_order_id": "受注",
       "purchase_order_id": "発注書",
       "lc_id": "信用状",
       "customs_declaration_id": "通関申告"
     },
     "linkType": {
-      "sales_order": "受注書",
+      "sales_order": "受注",
       "purchase_order": "発注書",
       "lc": "信用状",
       "customs_declaration": "通関申告"

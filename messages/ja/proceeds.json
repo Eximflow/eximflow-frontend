@@ -16,7 +16,7 @@
   },
   "realisation": {
     "title": "回収",
-    "noScheme": "お使いの国の設定では、輸出代金の回収は管理されていません。",
+    "noScheme": "お使いの国別パックでは、輸出代金の回収は管理されていません。",
     "deadline": "回収期限",
     "deadlinePassed": "期限を過ぎています",
     "recordStep": "{stage}を記録",
@@ -66,7 +66,7 @@
     "mapped": "照合済み",
     "purpose": "送金目的",
     "eligible": "証明書の根拠にできる",
-    "notInPack": "お使いの国の設定には、受取送金の通知がありません。",
+    "notInPack": "お使いの国別パックには、受取送金の通知がありません。",
     "status": {
       "unallocated": "未照合",
       "partially_allocated": "一部照合済み",
@@ -93,7 +93,7 @@
     },
     "emptyTitle": "記録された{short}はありません",
     "emptyBody": "銀行からの受取送金の通知をここに記録し、請求書に照合してください。",
-    "recordDescription": "銀行から届いた内容のとおりに入力してください。形式はお使いの国の設定に従います。",
+    "recordDescription": "銀行から届いた内容のとおりに入力してください。形式はお使いの国別パックに従います。",
     "forPayment": "先ほど記録した入金について。",
     "recordConfirm": "受取送金を記録",
     "notEligibleHint": "この送金目的コードは、回収証明書の根拠にはできません。",
@@ -220,7 +220,7 @@
     },
     "waiting": "承認待ち",
     "warningsLabel": "メモ",
-    "noRules": "お使いの国の設定には、申請のルールがまだありません",
+    "noRules": "お使いの国別パックには、申請のルールがまだありません",
     "askBank": "銀行に依頼：{kind}",
     "letterDrafted": "{ref}の書状を下書きしました",
     "draftLetterAction": "書状を下書き",
@@ -247,7 +247,7 @@
   },
   "incentive": {
     "title": "インセンティブ",
-    "noProgrammes": "お使いの国の設定には、輸出インセンティブの制度がありません。",
+    "noProgrammes": "お使いの国別パックには、輸出インセンティブの制度がありません。",
     "update": "申請を更新",
     "expected": "見込み",
     "claimed": "申請済み",
@@ -360,7 +360,7 @@
   "licence": {
     "title": "許可証",
     "link": "許可証に紐付け",
-    "entitlement": "輸入の許可",
+    "entitlement": "輸入許容量",
     "obligation": "輸出義務",
     "eoDue": "輸出義務の期限",
     "status": {
@@ -375,7 +375,7 @@
     "number": "許可証",
     "scheme": "制度",
     "schemes": {
-      "advance_authorisation": "前受輸入許可（Advance Authorisation）",
+      "advance_authorisation": "事前輸入許可（Advance Authorisation）",
       "epcg": "EPCG",
       "other": "その他"
     },
@@ -447,7 +447,7 @@
     "daysAgo": "{count, plural, other {# 日前}}",
     "inDays": "{count, plural, other {# 日後}}",
     "emptyTitle": "期限の項目はありません",
-    "empty": "お使いの国の設定にある更新、許可証の期日、期限をここに表示します。"
+    "empty": "お使いの国別パックにある更新、許可証の期日、期限をここに表示します。"
   },
   "common": {
     "cancel": "キャンセル",

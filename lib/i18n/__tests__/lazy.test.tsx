@@ -14,13 +14,17 @@ const inserted = vi.hoisted(() => [] as (() => unknown)[]);
 const route = vi.hoisted(() => ({ path: "/" }));
 /** A Spanish lc catalogue with one key translated and the rest missing (English fills them). */
 const esLc = vi.hoisted(() => ({ register: { title: "Cartas de crédito" } }));
+/** The one locale/namespace file the mock leaves out on purpose: English fills it. Not tied to any shipped catalogue. */
+const NO_FILE = vi.hoisted(() => ({ locale: "ko" as const, ns: "lc" }));
 
 vi.mock("@/lib/i18n/loaders.gen", async (importOriginal) => {
   const { LOADERS } = await importOriginal<typeof import("@/lib/i18n/loaders.gen")>();
   const spied: typeof LOADERS = {};
   for (const [locale, files] of Object.entries(LOADERS)) {
     spied[locale] = Object.fromEntries(
-      Object.entries(files).map(([ns, load]) => [
+      Object.entries(files)
+        .filter(([ns]) => !(locale === NO_FILE.locale && ns === NO_FILE.ns))
+        .map(([ns, load]) => [
         ns,
         async () => {
           loaded.push(`${locale}/${ns}`);
@@ -169,8 +173,8 @@ describe("AC3 locale fallback is unchanged", () => {
     function Lc() {
       return createElement("h1", null, f.useT("lc")("register.title"));
     }
-    // ko: no messages/ko/lc.json (de now ships one, #127; ja now ships one, #84).
-    await renderAsync(inProvider(f, "ko", createElement(Lc)));
+    // NO_FILE: the loader for this locale's lc is left out of the mock, so the lc file is not there to load.
+    await renderAsync(inProvider(f, NO_FILE.locale, createElement(Lc)));
     expect(await screen.findByRole("heading", { name: "Letters of credit" })).toBeInTheDocument();
     expect(loaded).toEqual(["en/lc"]);
   });

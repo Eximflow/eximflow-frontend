@@ -3,7 +3,7 @@
     "customer": "得意先",
     "supplier": "仕入先",
     "shipping_line": "船会社",
-    "freight_forwarder": "貨物運送取扱業者",
+    "freight_forwarder": "フォワーダー",
     "customs_broker": "通関業者",
     "certifying_body": "認証機関",
     "inspection_agency": "検査機関",
@@ -261,7 +261,7 @@
       "seller": "売主（当社）",
       "buyer": "買主",
       "supplier": "仕入先",
-      "forwarder": "貨物運送取扱業者",
+      "forwarder": "フォワーダー",
       "carrier": "運送人",
       "broker": "通関業者",
       "authority": "当局",
@@ -355,8 +355,8 @@
     },
     "payments": {
       "advance": "前払い",
-      "lc_sight": "信用状（一覧払い）",
-      "lc_usance": "信用状（期限付き）",
+      "lc_sight": "一覧払信用状（L/C）",
+      "lc_usance": "期限付信用状（L/C）",
       "dp": "支払渡し（D/P）",
       "da": "引受渡し（D/A）",
       "open_account": "掛け取引",
@@ -589,7 +589,7 @@
   },
   "empty": {
     "title": "取引先をまとめて管理",
-    "body": "得意先、仕入先、貨物運送取扱業者、銀行を一度登録すると、すべての見積、注文、書類がここから情報を取り込みます。",
+    "body": "得意先、仕入先、フォワーダー、銀行を一度登録すると、すべての見積、注文、書類がここから情報を取り込みます。",
     "filteredTitle": "一致する取引先はありません",
     "filteredBody": "別の語で検索するか、絞り込みを解除してください。"
   },
@@ -621,7 +621,7 @@
     "displayName": "略称",
     "displayNameHelp": "社内で呼んでいる名称です。",
     "roles": "役割",
-    "rolesHelp": "1社に複数の役割を設定できます。例：通関業者でもある貨物運送取扱業者。",
+    "rolesHelp": "1社に複数の役割を設定できます。例：通関業者でもあるフォワーダー。",
     "rolesPlaceholder": "役割を選択",
     "country": "国",
     "website": "Webサイト",
@@ -643,7 +643,7 @@
   },
   "create": {
     "title": "取引先を追加",
-    "description": "買主、仕入先、貨物運送取扱業者、通関業者、船会社、銀行など、取引やお手続きをする相手先です。",
+    "description": "買主、仕入先、フォワーダー、通関業者、船会社、銀行など、取引やお手続きをする相手先です。",
     "intro": "登録番号は、取引先の国に従って設定されます。",
     "fillFromDocument": "書類またはメールから入力",
     "submit": "取引先を追加",
@@ -697,7 +697,7 @@
     "files": "ファイル",
     "messages": "メッセージ",
     "history": "履歴",
-    "commission": "手数料"
+    "commission": "販売手数料"
   },
   "overview": {
     "attention": "対応が必要",
@@ -786,7 +786,7 @@
   "documentTypes": {
     "PI": "プロフォーマインボイス",
     "CI": "コマーシャルインボイス",
-    "PL": "梱包明細書",
+    "PL": "パッキングリスト",
     "SI": "船積指図書",
     "VGM": "検証済み総重量申告書",
     "LC_COVER": "銀行の添え状（信用状の呈示または取立）",
@@ -835,11 +835,11 @@
     "description": "取引先、その連絡先、住所、銀行口座、書類ルールに対するすべての変更と、その変更を行った人です。"
   },
   "commission": {
-    "title": "手数料契約",
-    "description": "この営業担当者が持ち込んだ受注について受け取る手数料です。該当する契約は、受注に営業担当者を設定するときに選択されます。",
+    "title": "販売手数料契約",
+    "description": "この営業担当者が持ち込んだ受注について受け取る販売手数料です。該当する契約は、受注に営業担当者を設定するときに選択されます。",
     "add": "契約を追加",
     "emptyTitle": "契約はまだありません",
-    "emptyBody": "この営業担当者と合意した条件を追加すると、その受注の手数料を計算できます。",
+    "emptyBody": "この営業担当者と合意した条件を追加すると、その受注の販売手数料を計算できます。",
     "scopeAll": "すべての買主と国",
     "scopeBuyers": "{count, plural, other {買主# 社}}",
     "buyerFallback": "買主",
@@ -871,9 +871,9 @@
     "editLabel": "{name}を編集",
     "archive": "アーカイブ",
     "archiveLabel": "{name}をアーカイブ",
-    "addTitle": "手数料契約を追加",
+    "addTitle": "販売手数料契約を追加",
     "addDescription": "この営業担当者と合意した条件です。",
-    "editTitle": "手数料契約を編集",
+    "editTitle": "販売手数料契約を編集",
     "editDescription": "変更は、保存後に設定された受注に適用されます。",
     "save": "契約を保存",
     "saved": "契約を保存しました。",
@@ -881,7 +881,7 @@
       "representative": "営業担当者",
       "name": "契約名",
       "namePlaceholder": "GCC 2027",
-      "basis": "手数料の基準",
+      "basis": "販売手数料の基準",
       "rate": "料率",
       "amount": "金額",
       "currency": "通貨",
@@ -913,6 +913,6 @@
     "inUseTitle": "未完了の受注がまだこの契約を使用しています",
     "inUseBody": "先に、これらの受注を別の契約に移動してください：{refs}。",
     "removeCountry": "{country}を削除",
-    "noAccess": "手数料の条件を変更する権限がありません。ワークスペースの管理者に、あなたの役割の変更を依頼してください。"
+    "noAccess": "販売手数料の条件を変更する権限がありません。ワークスペースの管理者に、あなたの役割の変更を依頼してください。"
   }
 }

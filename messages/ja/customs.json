@@ -5,7 +5,7 @@
     "new": "申告を記録",
     "empty": {
       "title": "通関申告はまだありません",
-      "body": "通関業者が提出した申告を、通関と輸出の完了とともに1件ずつ記録してください。インセンティブと出荷の進行状況に反映されます。"
+      "body": "通関業者が申告した内容を、通関と輸出の完了とともに1件ずつ記録してください。インセンティブと出荷の進行状況に反映されます。"
     },
     "filters": {
       "all": "すべて",
@@ -34,38 +34,38 @@
       "baseCurrency": "通関通貨",
       "exitRef": "輸出完了の参照番号"
     },
-    "stuck": "提出から{days, plural, other {# 日}}経過していますが、まだ通関されていません",
+    "stuck": "申告から{days, plural, other {# 日}}経過していますが、まだ通関されていません",
     "total": "有効な申告の通関価格の合計",
     "nounPlural": "件の申告",
     "search": "番号、出荷、種類で検索",
-    "meta": "{filed} 通関待ち・{exit} 輸出完了待ち",
+    "meta": "{filed}件の通関待ち・{exit}件の輸出完了待ち",
     "emptyFiltered": "条件に一致する申告はありません",
     "exportCsv": "CSVを書き出す",
     "boardLocked": "申告は、ドラッグではなく税関からの連絡を記録したときに移動します。",
-    "noNumber": "まだ提出されていません",
+    "noNumber": "まだ申告されていません",
     "noFlags": "適用された制度はありません",
     "notApplicable": "不要",
     "warnings": "確認が必要な項目が{count, plural, other {# 件}}あります",
     "stuckChip": "停滞中",
-    "stuckHint": "3日を超えて提出されていますが、通関されていません。通関業者に確認してください。",
+    "stuckHint": "3日を超えて申告されていますが、通関されていません。通関業者に確認してください。",
     "open": "申告を開く",
     "openJob": "通関業者の案件を開く",
     "openShipment": "出荷を開く",
     "groups": {
       "dates": "日付"
     },
-    "paletteKeywords": "通関申告 輸出申告 輸入申告 船積依頼書 EEI MRN 輸出 輸入"
+    "paletteKeywords": "通関申告 輸出申告 輸入申告 EEI MRN 輸出 輸入"
   },
   "status": {
     "draft": "下書き",
-    "filed": "提出済み",
+    "filed": "申告済み",
     "cleared": "通関済み",
     "completed": "完了",
     "cancelled": "取消済み"
   },
   "step": {
     "draft": "下書き",
-    "filed": "提出済み",
+    "filed": "申告済み",
     "cleared": "通関済み",
     "exited": "輸出完了",
     "cancelled": "取消済み"
@@ -82,7 +82,7 @@
     "igst_status": "IGST：{value}",
     "igstValue": {
       "lut": "LUT",
-      "bond": "保税",
+      "bond": "ボンド（保証書）",
       "igst_paid": "納付済み",
       "not_applicable": "該当なし"
     }
@@ -110,19 +110,19 @@
       "pack": "{country}で必要な項目",
       "notes": "メモ"
     },
-    "draftHint": "番号と日付を入れずに保存すると下書きになります。両方が確定すると提出されます。",
+    "draftHint": "番号と日付を入れずに保存すると下書きになります。両方を入力すると申告済みとして扱われます。",
     "lockedHint": "通関済みのため、番号と日付は変更できません。代わりに訂正を記録してください。",
     "prefill": "コマーシャルインボイスから入力済み",
     "issues": "{count, plural, other {# 件の項目}}に確認が必要です",
-    "warnings": "提出済みの控えと照合して確認が必要な項目が{count, plural, other {# 件}}あります",
+    "warnings": "申告済みの控えと照合して確認が必要な項目が{count, plural, other {# 件}}あります",
     "save": "申告を保存",
     "saveDraft": "下書きとして保存",
     "declaration": "申告",
     "type": "申告の種類",
     "forShipment": "{ref}・{country}向け",
     "noTypeTitle": "この出荷には申告の種類がありません",
-    "filedOn": "通関業者が{system}で提出",
-    "willFile": "番号と日付が入力されているため、提出済みとして保存されます。",
+    "filedOn": "通関業者が{system}で申告",
+    "willFile": "番号と日付が入力されているため、申告済みとして保存されます。",
     "baseValueHelp": "空欄の場合は、金額×レートで計算します。",
     "computedBase": "金額×レート＝{value}",
     "linesHint": "Excelから貼り付けできます。Tabキーで行を追加します。",
@@ -146,7 +146,7 @@
     "ref": "参照番号",
     "note": "メモ",
     "save": "イベントを記録",
-    "none": "申告が提出されるまで記録する内容はありません。",
+    "none": "申告が行われるまで記録する内容はありません。",
     "allDone": "通関と輸出完了は記録済みです。訂正は、税関が承認した後に申告から記録します。",
     "clearedHint": "通関すると出荷の通関段階が進みます。輸出完了（EGMなど）は、貨物の出港後に記録します。",
     "dateRequired": "日付を入力してください。",
@@ -160,7 +160,7 @@
     "reason": "理由",
     "confirm": "申告を取り消す",
     "reasons": {
-      "refiled": "新しい番号で再提出する",
+      "refiled": "新しい番号で再申告済み",
       "shipmentCancelled": "出荷が取り消された",
       "wrongShipment": "誤った出荷に記録された"
     }
@@ -207,8 +207,8 @@
       "awaiting_checklist": "通関業者のチェックリストを待っています",
       "checklist_review": "チェックリストを確認してください",
       "checklist_returned": "チェックリストを修正のため返却しました",
-      "approved": "チェックリストを承認しました。提出を待っています",
-      "filed": "提出済み。通関を待っています",
+      "approved": "チェックリストを承認しました。申告を待っています",
+      "filed": "申告済み。通関を待っています",
       "cleared": "通関済み"
     },
     "chargeIssues": {
@@ -360,7 +360,7 @@
     "shipmentPlaceholder": "参照番号または買主で検索",
     "noShipments": "一致する出荷はありません",
     "chooseShipment": "申告の対象となる出荷を選択してください。",
-    "newHelp": "出荷の国ごとの制度により、申告の種類と項目が決まります。",
+    "newHelp": "出荷の国別パックにより、申告の種類と項目が決まります。",
     "continue": "次へ",
     "direction": "{direction}の出荷"
   },
@@ -392,7 +392,7 @@
     "drawback_claimed": "関税の払戻しを申請済み",
     "licence_claimed": "許可証を使用",
     "leo_granted": "通関済み（LEO）",
-    "egm_filed": "輸出完了の提出（EGM）",
+    "egm_filed": "輸出完了報告（EGM）提出済み",
     "igst_status": "IGST",
     "ooc_granted": "通関完了"
   }
