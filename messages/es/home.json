@@ -328,5 +328,36 @@
       "none": "No hizo falta convertir; todos los importes están en {base}.",
       "missing": "No hay tipo de cambio registrado para {currencies}: esos importes no se convierten."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Dinero en riesgo",
+    "loading": "Cargando el dinero en riesgo",
+    "total": "Total en riesgo",
+    "recovered": "Recuperado desde el {date}",
+    "recoveredCard": "Recuperado este año",
+    "asOf": "A fecha de {date}",
+    "lastChecked": "Última comprobación {when}",
+    "items": "{count, plural, one {# partida} other {# partidas}}",
+    "seeAll": "Ver todo",
+    "checkAgain": "Comprobar de nuevo",
+    "checking": "Comprobando…",
+    "checked": "Comprobado de nuevo",
+    "kindsLabel": "Filtrar por tipo",
+    "kindsAll": "Todos",
+    "nothingTitle": "Nada en riesgo por ahora",
+    "nothingBody": "Última comprobación {when}.",
+    "nothingKindTitle": "Nada de este tipo",
+    "nothingKindClear": "Mostrar todos los tipos",
+    "due": {
+      "overdue": "{count, plural, one {# día de retraso} other {# días de retraso}}",
+      "today": "Vence hoy",
+      "upcoming": "{count, plural, one {En # día} other {En # días}}"
+    },
+    "firstFlagged": "Detectado por primera vez el {date}",
+    "next": "Siguiente paso: {action}",
+    "notConverted": "Sin convertir",
+    "record": "Abrir el registro",
+    "truncated": "Se muestran las 200 partidas más grandes",
+    "listLabel": "Partidas en riesgo"
   }
 }

@@ -328,5 +328,36 @@
       "none": "無需折算；所有金額均為 {base}。",
       "missing": "{currencies} 沒有登記匯率：這些金額未折算。"
     }
+  },
+  "moneyAtRisk": {
+    "title": "面臨風險的資金",
+    "loading": "正在載入面臨風險的資金",
+    "total": "風險總額",
+    "recovered": "自 {date} 起已追回",
+    "recoveredCard": "今年已追回",
+    "asOf": "截至 {date}",
+    "lastChecked": "上次檢查 {when}",
+    "items": "{count, plural, other {# 項}}",
+    "seeAll": "查看全部",
+    "checkAgain": "再次檢查",
+    "checking": "正在檢查…",
+    "checked": "已再次檢查",
+    "kindsLabel": "依類型篩選",
+    "kindsAll": "全部",
+    "nothingTitle": "目前沒有面臨風險的資金",
+    "nothingBody": "上次檢查 {when}。",
+    "nothingKindTitle": "沒有此類項目",
+    "nothingKindClear": "顯示所有類型",
+    "due": {
+      "overdue": "{count, plural, other {已逾期 # 天}}",
+      "today": "今天到期",
+      "upcoming": "{count, plural, other {# 天後}}"
+    },
+    "firstFlagged": "首次標記於 {date}",
+    "next": "下一步：{action}",
+    "notConverted": "未換算",
+    "record": "開啟記錄",
+    "truncated": "顯示金額最大的 200 項",
+    "listLabel": "風險項目"
   }
 }

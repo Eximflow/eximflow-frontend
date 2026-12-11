@@ -328,5 +328,36 @@
       "none": "Aucune conversion nécessaire ; tous les montants sont en {base}.",
       "missing": "Aucun taux enregistré pour {currencies} : ces montants ne sont pas convertis."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Argent à risque",
+    "loading": "Chargement de l’argent à risque",
+    "total": "Total à risque",
+    "recovered": "Récupéré depuis le {date}",
+    "recoveredCard": "Récupéré cette année",
+    "asOf": "Au {date}",
+    "lastChecked": "Dernière vérification {when}",
+    "items": "{count, plural, one {# élément} other {# éléments}}",
+    "seeAll": "Tout voir",
+    "checkAgain": "Vérifier à nouveau",
+    "checking": "Vérification…",
+    "checked": "Vérifié à nouveau",
+    "kindsLabel": "Filtrer par type",
+    "kindsAll": "Tous",
+    "nothingTitle": "Rien n’est à risque pour le moment",
+    "nothingBody": "Dernière vérification {when}.",
+    "nothingKindTitle": "Rien de ce type",
+    "nothingKindClear": "Afficher tous les types",
+    "due": {
+      "overdue": "{count, plural, one {# jour de retard} other {# jours de retard}}",
+      "today": "Échéance aujourd’hui",
+      "upcoming": "{count, plural, one {Dans # jour} other {Dans # jours}}"
+    },
+    "firstFlagged": "Signalé pour la première fois le {date}",
+    "next": "Prochaine étape : {action}",
+    "notConverted": "Non converti",
+    "record": "Ouvrir la fiche",
+    "truncated": "Affichage des 200 plus gros éléments",
+    "listLabel": "Éléments à risque"
   }
 }

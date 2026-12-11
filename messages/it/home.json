@@ -328,5 +328,36 @@
       "none": "Nessuna conversione necessaria; tutti gli importi sono in {base}.",
       "missing": "Nessun tasso registrato per {currencies}: questi importi non sono convertiti."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Denaro a rischio",
+    "loading": "Caricamento del denaro a rischio",
+    "total": "Totale a rischio",
+    "recovered": "Recuperato dal {date}",
+    "recoveredCard": "Recuperato quest’anno",
+    "asOf": "Al {date}",
+    "lastChecked": "Ultimo controllo {when}",
+    "items": "{count, plural, one {# voce} other {# voci}}",
+    "seeAll": "Vedi tutto",
+    "checkAgain": "Controlla di nuovo",
+    "checking": "Controllo in corso…",
+    "checked": "Controllato di nuovo",
+    "kindsLabel": "Filtra per tipo",
+    "kindsAll": "Tutti",
+    "nothingTitle": "Al momento nulla è a rischio",
+    "nothingBody": "Ultimo controllo {when}.",
+    "nothingKindTitle": "Nulla di questo tipo",
+    "nothingKindClear": "Mostra tutti i tipi",
+    "due": {
+      "overdue": "{count, plural, one {# giorno di ritardo} other {# giorni di ritardo}}",
+      "today": "Scade oggi",
+      "upcoming": "{count, plural, one {Tra # giorno} other {Tra # giorni}}"
+    },
+    "firstFlagged": "Segnalato per la prima volta il {date}",
+    "next": "Prossimo passo: {action}",
+    "notConverted": "Non convertito",
+    "record": "Apri il record",
+    "truncated": "Vengono mostrate le 200 voci più grandi",
+    "listLabel": "Voci a rischio"
   }
 }

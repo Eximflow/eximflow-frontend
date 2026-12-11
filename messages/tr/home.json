@@ -328,5 +328,36 @@
       "none": "Çevirme gerekmedi; tüm tutarlar {base} cinsinden.",
       "missing": "{currencies} için kayıtlı kur yok: bu tutarlar çevrilmez."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Risk altındaki para",
+    "loading": "Risk altındaki para yükleniyor",
+    "total": "Risk altındaki toplam",
+    "recovered": "{date} tarihinden beri geri alınan",
+    "recoveredCard": "Bu yıl geri alınan",
+    "asOf": "{date} itibarıyla",
+    "lastChecked": "Son kontrol {when}",
+    "items": "{count, plural, one {# kalem} other {# kalem}}",
+    "seeAll": "Tümünü gör",
+    "checkAgain": "Yeniden kontrol et",
+    "checking": "Kontrol ediliyor…",
+    "checked": "Yeniden kontrol edildi",
+    "kindsLabel": "Türe göre filtrele",
+    "kindsAll": "Tümü",
+    "nothingTitle": "Şu anda risk altında bir şey yok",
+    "nothingBody": "Son kontrol {when}.",
+    "nothingKindTitle": "Bu türden bir şey yok",
+    "nothingKindClear": "Tüm türleri göster",
+    "due": {
+      "overdue": "{count, plural, one {# gün gecikmiş} other {# gün gecikmiş}}",
+      "today": "Bugün vadesi doluyor",
+      "upcoming": "{count, plural, one {# gün içinde} other {# gün içinde}}"
+    },
+    "firstFlagged": "İlk işaretlenme: {date}",
+    "next": "Sonraki adım: {action}",
+    "notConverted": "Çevrilmedi",
+    "record": "Kaydı aç",
+    "truncated": "En büyük 200 kalem gösteriliyor",
+    "listLabel": "Risk altındaki kalemler"
   }
 }

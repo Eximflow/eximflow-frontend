@@ -328,5 +328,36 @@
       "none": "Tidak perlu konversi; semua jumlah dalam {base}.",
       "missing": "Tidak ada kurs terdaftar untuk {currencies}: jumlah tersebut tidak dikonversi."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Uang yang berisiko",
+    "loading": "Memuat uang yang berisiko",
+    "total": "Total yang berisiko",
+    "recovered": "Dipulihkan sejak {date}",
+    "recoveredCard": "Dipulihkan tahun ini",
+    "asOf": "Per {date}",
+    "lastChecked": "Terakhir diperiksa {when}",
+    "items": "{count, plural, other {# item}}",
+    "seeAll": "Lihat semua",
+    "checkAgain": "Periksa lagi",
+    "checking": "Memeriksa…",
+    "checked": "Sudah diperiksa lagi",
+    "kindsLabel": "Filter menurut jenis",
+    "kindsAll": "Semua",
+    "nothingTitle": "Saat ini tidak ada yang berisiko",
+    "nothingBody": "Terakhir diperiksa {when}.",
+    "nothingKindTitle": "Tidak ada yang berjenis ini",
+    "nothingKindClear": "Tampilkan semua jenis",
+    "due": {
+      "overdue": "{count, plural, other {Terlambat # hari}}",
+      "today": "Jatuh tempo hari ini",
+      "upcoming": "{count, plural, other {# hari lagi}}"
+    },
+    "firstFlagged": "Pertama kali ditandai {date}",
+    "next": "Langkah berikutnya: {action}",
+    "notConverted": "Belum dikonversi",
+    "record": "Buka catatan",
+    "truncated": "Menampilkan 200 item terbesar",
+    "listLabel": "Item yang berisiko"
   }
 }
