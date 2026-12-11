@@ -283,7 +283,8 @@
       "noSteps": "Añade al menos un paso",
       "stale": "Alguien cambió este procedimiento. Recarga para ver sus cambios.",
       "reload": "Recargar",
-      "assigneeNotMember": "Esta persona no es miembro de este espacio de trabajo"
+      "assigneeNotMember": "Esta persona no es miembro de este espacio de trabajo",
+      "gone": "Otra persona archivó o eliminó este procedimiento."
     }
   },
   "apply": {

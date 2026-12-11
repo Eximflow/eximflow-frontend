@@ -283,7 +283,8 @@
       "noSteps": "Ajoutez au moins une étape",
       "stale": "Quelqu’un a modifié cette procédure type. Rechargez pour voir ses modifications.",
       "reload": "Recharger",
-      "assigneeNotMember": "Cette personne n’est pas membre de cet espace de travail"
+      "assigneeNotMember": "Cette personne n’est pas membre de cet espace de travail",
+      "gone": "Cette procédure type a été archivée ou supprimée par quelqu’un d’autre."
     }
   },
   "apply": {

@@ -129,7 +129,12 @@ export function PlaybooksScreen() {
           people={people.data ?? []}
           onClose={() => set("playbook", null)}
           onReload={async () => {
-            await list.refetch();
+            const fresh = await list.refetch();
+            if (editing !== "new" && !fresh.data?.items.some((p) => p.id === editing)) {
+              toast(t("playbooks.errors.gone"), { tone: "warn" });
+              set("playbook", null);
+              return;
+            }
             setReloadKey((k) => k + 1);
           }}
         />
@@ -186,6 +191,8 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose, onRel
   const [draft, setDraft] = useState<Draft>(() => draftOf(playbook));
   const [tried, setTried] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  // The version the person started from. The list refetches while they edit; sending the live version would let a second Save overwrite someone else's change.
+  const [baseVersion] = useState(() => playbook?.version);
   const [stale, setStale] = useState(false);
   const [reloading, setReloading] = useState(false);
   const [serverNameTaken, setServerNameTaken] = useState<string | null>(null);
@@ -198,6 +205,7 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose, onRel
   const assigneeOptions = [{ value: "", label: t("row.unassigned") }, { value: "owner", label: t("playbooks.shipmentOwner") }, ...people.filter((p) => p.canTrade).map((p) => ({ value: p.id, label: p.name }))];
 
   const save = () => {
+    if (stale) return;
     setTried(true);
     setServerError(null);
     setStale(false);
@@ -218,16 +226,17 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose, onRel
     };
     const fail = (e: unknown) => {
       if (e instanceof ApiError) {
-        if (e.status === 412) return setStale(true);
-        if (e.status === 409 && (e.code === "playbook_name_taken" || e.code === "name_taken")) return setServerNameTaken(body.name.toLowerCase());
-        if (e.status === 422 && e.code === "assignee_not_member") {
-          const key = assigneeStepKey(e, draft.steps);
-          if (key) return setAssigneeErrors({ [key]: t("playbooks.errors.assigneeNotMember") });
+        if (e.kind === "precondition_failed") return setStale(true);
+        if (e.kind === "conflict" && e.code === "playbook_name_taken") return setServerNameTaken(body.name.toLowerCase());
+        if (e.kind === "validation" && e.code === "assignee_not_member") {
+          // The server names no step: mark every step whose assignee is no longer a member who can take tasks.
+          const bad = draft.steps.filter((x) => notAMember(x.assignee, people));
+          if (bad.length) return setAssigneeErrors(Object.fromEntries(bad.map((x) => [x.key, t("playbooks.errors.assigneeNotMember")])));
         }
       }
       setServerError(errorText(e));
     };
-    if (playbook) update.mutate({ id: playbook.id, version: playbook.version, body: patch }, { onSuccess: done, onError: fail });
+    if (playbook && baseVersion !== undefined) update.mutate({ id: playbook.id, version: baseVersion, body: patch }, { onSuccess: done, onError: fail });
     else create.mutate(body, { onSuccess: done, onError: fail });
   };
 
@@ -244,7 +253,7 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose, onRel
             <Button variant="ghost" onClick={onClose}>
               {t("create.cancel")}
             </Button>
-            <Button variant="primary" onClick={save} loading={create.isPending || update.isPending}>
+            <Button variant="primary" onClick={save} loading={create.isPending || update.isPending} disabled={stale}>
               {playbook ? t("playbooks.save") : t("playbooks.create")}
             </Button>
           </div>
@@ -342,14 +351,7 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose, onRel
   );
 }
 
-/** The draft step a 422 `assignee_not_member` is about: by `details.step_id`, a step index, or the first step with a named member. */
-function assigneeStepKey(e: ApiError, steps: DraftStep[]): string | null {
-  const d = e.problem.details ?? {};
-  if (typeof d.step_id === "string") {
-    const hit = steps.find((s) => s.id === d.step_id);
-    if (hit) return hit.key;
-  }
-  const idx = typeof d.step_index === "number" ? d.step_index : Number(Object.keys(e.fieldErrors).map((k) => /^steps\.(\d+)/.exec(k)?.[1]).find(Boolean));
-  if (Number.isInteger(idx) && steps[idx]) return steps[idx].key;
-  return steps.find((x) => x.assignee && x.assignee !== "owner")?.key ?? null;
+/** A named assignee who isn't (any longer) a workspace member who can take tasks. */
+function notAMember(assignee: string | null, people: { id: string; canTrade: boolean }[]): boolean {
+  return !!assignee && assignee !== "owner" && !people.some((p) => p.id === assignee && p.canTrade);
 }

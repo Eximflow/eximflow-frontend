@@ -3,6 +3,8 @@ import { api } from "@/lib/api/core";
 import type { NotificationsApi, OperationsApi, TasksApi } from "./api";
 import type { Playbook, ShipmentPlan } from "./types";
 
+const MAX_PAGES = 50;
+
 export const operationsHttp: OperationsApi = {
   summary: (q, signal) => api.get("/operations/summary", { query: q, signal }),
   activity: (q, signal) => api.get("/activity", { query: q, signal }),
@@ -10,10 +12,14 @@ export const operationsHttp: OperationsApi = {
   listPlaybooks: async (q, signal) => {
     const items: Playbook[] = [];
     let cursor: string | null = null;
+    const seen = new Set<string>();
     do {
       const page: { items: Playbook[]; next_cursor?: string | null } = await api.get("/playbooks", { query: { include_archived: q?.include_archived, cursor, limit: 100 }, signal });
       items.push(...page.items);
       cursor = page.next_cursor ?? null;
+      // A cursor that repeats, or an endless list, must not loop forever.
+      if (cursor && (seen.has(cursor) || seen.size >= MAX_PAGES)) break;
+      if (cursor) seen.add(cursor);
     } while (cursor);
     return { items };
   },

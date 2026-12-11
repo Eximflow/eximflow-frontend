@@ -283,7 +283,8 @@
       "noSteps": "Adicione pelo menos uma etapa",
       "stale": "Alguém alterou este roteiro. Recarregue para ver as alterações.",
       "reload": "Recarregar",
-      "assigneeNotMember": "Esta pessoa não é membro deste espaço de trabalho"
+      "assigneeNotMember": "Esta pessoa não é membro deste espaço de trabalho",
+      "gone": "Outra pessoa arquivou ou removeu este roteiro."
     }
   },
   "apply": {

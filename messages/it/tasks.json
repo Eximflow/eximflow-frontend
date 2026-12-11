@@ -283,7 +283,8 @@
       "noSteps": "Aggiunga almeno un passaggio",
       "stale": "Qualcuno ha modificato questo playbook. Ricarichi per vedere le modifiche.",
       "reload": "Ricarica",
-      "assigneeNotMember": "Questa persona non è un membro di questo spazio di lavoro"
+      "assigneeNotMember": "Questa persona non è un membro di questo spazio di lavoro",
+      "gone": "Un’altra persona ha archiviato o rimosso questo playbook."
     }
   },
   "apply": {

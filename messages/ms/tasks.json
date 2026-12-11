@@ -283,7 +283,8 @@
       "noSteps": "Tambah sekurang-kurangnya satu langkah",
       "stale": "Seseorang telah mengubah pelan tindakan ini. Muat semula untuk melihat perubahannya.",
       "reload": "Muat semula",
-      "assigneeNotMember": "Orang ini bukan ahli ruang kerja ini"
+      "assigneeNotMember": "Orang ini bukan ahli ruang kerja ini",
+      "gone": "Pelan tindakan ini telah diarkibkan atau dipadam oleh orang lain."
     }
   },
   "apply": {

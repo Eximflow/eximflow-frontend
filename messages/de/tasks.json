@@ -283,7 +283,8 @@
       "noSteps": "Fügen Sie mindestens einen Schritt hinzu",
       "stale": "Jemand hat dieses Playbook geändert. Laden Sie neu, um die Änderungen zu sehen.",
       "reload": "Neu laden",
-      "assigneeNotMember": "Diese Person gehört nicht zu diesem Arbeitsbereich"
+      "assigneeNotMember": "Diese Person gehört nicht zu diesem Arbeitsbereich",
+      "gone": "Dieses Playbook wurde von jemand anderem archiviert oder entfernt."
     }
   },
   "apply": {

@@ -283,7 +283,8 @@
       "noSteps": "Add at least one step",
       "stale": "Someone changed this playbook. Reload to see their changes.",
       "reload": "Reload",
-      "assigneeNotMember": "This person isn't a member of this workspace"
+      "assigneeNotMember": "This person isn't a member of this workspace",
+      "gone": "This playbook was archived or removed by someone else."
     }
   },
   "apply": {

@@ -283,7 +283,8 @@
       "noSteps": "En az bir adım ekleyin",
       "stale": "Birisi bu hazır iş akışını değiştirdi. Değişiklikleri görmek için sayfayı yenileyin.",
       "reload": "Yenile",
-      "assigneeNotMember": "Bu kişi bu çalışma alanının üyesi değil"
+      "assigneeNotMember": "Bu kişi bu çalışma alanının üyesi değil",
+      "gone": "Bu hazır iş akışı başka biri tarafından arşivlendi veya kaldırıldı."
     }
   },
   "apply": {

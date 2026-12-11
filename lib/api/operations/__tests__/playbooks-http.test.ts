@@ -55,6 +55,13 @@ describe("playbooks on the real API", () => {
     expect(new URL(calls[1].url).searchParams.get("cursor")).toBe("c2");
   });
 
+  it("ac1_stops_when_the_server_repeats_a_cursor", async () => {
+    const calls = stubFetch(() => ({ body: { items: [pb("p1", "A")], next_cursor: "same" } }));
+    const r = await operationsApi.listPlaybooks();
+    expect(calls.length).toBeLessThanOrEqual(3);
+    expect(r.items.length).toBeGreaterThan(0);
+  });
+
   it("ac2_writes_send_if_match_and_idempotency", async () => {
     const calls = stubFetch((c) => (c.method === "DELETE" ? {} : { body: pb("p1", "A") }));
     const step = { title: "VGM", anchor: "vgm_cutoff" as const, offset_days: -1, at_hour: 10, priority: "normal" as const, assignee: "owner", checklist: [] };
@@ -71,7 +78,7 @@ describe("playbooks on the real API", () => {
   it("ac3_maps_409_and_412", async () => {
     stubFetch((c) =>
       c.method === "POST"
-        ? { status: 409, problem: true, body: { title: "Conflict", status: 409, code: "playbook_name_taken", detail: "A playbook with this name exists." } }
+        ? { status: 409, problem: true, body: { title: "Conflict", status: 409, details: { code: "playbook_name_taken" }, detail: "A playbook with this name exists." } }
         : { status: 412, problem: true, body: { title: "Precondition Failed", status: 412, details: { current_version: 5 } } },
     );
     const dup = await operationsApi.createPlaybook({ name: "A", steps: [] }, { idempotencyKey: "k" }).catch((e) => e);

@@ -246,7 +246,10 @@ function checkSteps(steps: Omit<PlaybookStep, "id">[]): void {
   steps.forEach((s, i) => {
     const issues = stepIssues(s);
     if (issues.length) throw invalid(`Step ${i + 1} needs attention: ${issues.join(", ")}.`, { field: `steps.${i}`, codes: issues });
-    if (s.assignee && s.assignee !== "owner") requireMember(s.assignee);
+    if (s.assignee && s.assignee !== "owner") {
+      const m = memberById(s.assignee);
+      if (!m || !m.can_trade) throw invalid("The assignee must be an active member of this workspace.", { code: "assignee_not_member" });
+    }
   });
 }
 
@@ -286,7 +289,7 @@ export const operationsMock: OperationsApi = {
   createPlaybook: async (body) => {
     requirePermission("settings:manage");
     if (!body.name?.trim()) throw invalid("Give the playbook a name.", { field: "name" });
-    if (state.playbooks.some((p) => !p.archived_at && p.name.trim().toLowerCase() === body.name.trim().toLowerCase())) throw conflict("Another playbook already has this name.", { code: "name_taken" });
+    if (state.playbooks.some((p) => !p.archived_at && p.name.trim().toLowerCase() === body.name.trim().toLowerCase())) throw conflict("Another playbook already has this name.", { code: "playbook_name_taken" });
     checkSteps(body.steps);
     const now = new Date().toISOString();
     const p: Playbook = { id: newUid("pbk"), name: body.name, description: body.description ?? null, applies_to: body.applies_to ?? null, steps: body.steps.map((s) => ({ ...s, id: newUid("pbs") })), version: 1, archived_at: null, created_at: now, updated_at: now };
@@ -296,10 +299,10 @@ export const operationsMock: OperationsApi = {
   updatePlaybook: async (id, body, ifMatch) => {
     requirePermission("settings:manage");
     const p = findPlaybook(id);
-    if (p.archived_at) throw conflict("This record is archived. Restore it to change it.", { code: "subject_archived" });
+    if (p.archived_at) throw conflict("This record is archived. Restore it to change it.", { code: "playbook_archived" });
     checkIfMatch(ifMatch, p.version);
     if (body.name != null && !body.name.trim()) throw invalid("Give the playbook a name.", { field: "name" });
-    if (body.name && state.playbooks.some((x) => x.id !== id && !x.archived_at && x.name.trim().toLowerCase() === body.name!.trim().toLowerCase())) throw conflict("Another playbook already has this name.", { code: "name_taken" });
+    if (body.name && state.playbooks.some((x) => x.id !== id && !x.archived_at && x.name.trim().toLowerCase() === body.name!.trim().toLowerCase())) throw conflict("Another playbook already has this name.", { code: "playbook_name_taken" });
     if (body.steps) checkSteps(body.steps);
     const next: Playbook = {
       ...p,
@@ -316,7 +319,7 @@ export const operationsMock: OperationsApi = {
   archivePlaybook: async (id, ifMatch) => {
     requirePermission("settings:manage");
     const p = findPlaybook(id);
-    if (p.archived_at) throw conflict("This record is archived. Restore it to change it.", { code: "subject_archived" });
+    if (p.archived_at) throw notFound("We couldn't find that playbook.");
     checkIfMatch(ifMatch, p.version);
     state.playbooks = state.playbooks.map((x) => (x.id === id ? { ...x, archived_at: new Date().toISOString(), version: x.version + 1 } : x));
     await mockResponse(null);
@@ -331,7 +334,7 @@ export const operationsMock: OperationsApi = {
     const ship = shipmentDatesSeed()[shipmentId];
     if (!ship) throw notFound("We couldn't find that shipment.");
     const p = findPlaybook(playbookId);
-    if (p.archived_at) throw conflict("This record is archived. Restore it to change it.", { code: "subject_archived" });
+    if (p.archived_at) throw notFound("We couldn't find that playbook.");
     const plan = planPlaybook(p.steps, ship.dates, { timeZone: "Asia/Kolkata", ownerId: ship.owner });
     const created: Task[] = [];
     const skipped: PlaybookApplyResult["skipped"] = [];

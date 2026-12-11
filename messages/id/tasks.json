@@ -283,7 +283,8 @@
       "noSteps": "Tambahkan setidaknya satu langkah",
       "stale": "Seseorang telah mengubah panduan kerja ini. Muat ulang untuk melihat perubahannya.",
       "reload": "Muat ulang",
-      "assigneeNotMember": "Orang ini bukan anggota ruang kerja ini"
+      "assigneeNotMember": "Orang ini bukan anggota ruang kerja ini",
+      "gone": "Panduan kerja ini telah diarsipkan atau dihapus oleh orang lain."
     }
   },
   "apply": {

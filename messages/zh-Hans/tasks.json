@@ -283,7 +283,8 @@
       "noSteps": "请至少添加一个步骤",
       "stale": "有人修改了此操作手册。请重新加载以查看其更改。",
       "reload": "重新加载",
-      "assigneeNotMember": "此人不是该工作区的成员"
+      "assigneeNotMember": "此人不是该工作区的成员",
+      "gone": "此操作手册已被其他人归档或删除。"
     }
   },
   "apply": {

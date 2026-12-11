@@ -283,7 +283,8 @@
       "noSteps": "Thêm ít nhất một bước",
       "stale": "Có người đã thay đổi bộ mẫu này. Hãy tải lại để xem thay đổi của họ.",
       "reload": "Tải lại",
-      "assigneeNotMember": "Người này không phải là thành viên của không gian làm việc này"
+      "assigneeNotMember": "Người này không phải là thành viên của không gian làm việc này",
+      "gone": "Có người khác đã lưu trữ hoặc xóa bộ mẫu này."
     }
   },
   "apply": {

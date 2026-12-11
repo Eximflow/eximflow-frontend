@@ -283,7 +283,8 @@
       "noSteps": "請至少新增一個步驟",
       "stale": "有人修改了此作業手冊。請重新載入以查看其變更。",
       "reload": "重新載入",
-      "assigneeNotMember": "此人並非該工作區的成員"
+      "assigneeNotMember": "此人並非該工作區的成員",
+      "gone": "此作業手冊已被其他人封存或刪除。"
     }
   },
   "apply": {

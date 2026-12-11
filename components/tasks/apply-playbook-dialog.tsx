@@ -2,7 +2,8 @@
 // Opens from a shipment by URL: /tasks?apply=playbook&shipment=<id> (or from Settings › Playbooks).
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { formatDateTime } from "@/lib/format";
@@ -11,7 +12,8 @@ import { usePermission } from "@/lib/permissions";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Banner, Button, Combobox, Dialog } from "@/components/ui";
 import { IconAlert, IconClock } from "@/components/ui/icons";
-import { planPlaybook, sortSteps, type PlaybookApplyResult } from "@/lib/api/operations";
+import { planPlaybook, sortSteps } from "@/lib/api/operations";
+import type { PlaybookApplyResult, PlaybookStep } from "@/lib/api/operations/types";
 import { ApiError } from "@/lib/api/core/errors";
 import { personName, useApplyPlaybook, usePlaybooks, useShipmentPlan, useWorkspacePeople } from "@/lib/api/operations/hooks";
 import { useLinkTargets } from "@/lib/api/inbox/hooks";
@@ -28,7 +30,10 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
   const [playbookId, setPlaybookId] = useState(initialPlaybook ?? "");
   const plan = useShipmentPlan(shipmentId || null);
   const apply = useApplyPlaybook();
-  const [result, setResult] = useState<PlaybookApplyResult | null>(null);
+  const qc = useQueryClient();
+  const doneRef = useRef<HTMLButtonElement>(null);
+  // The steps as the person saw them when they applied, so the skipped list names them even if the playbook changes after.
+  const [result, setResult] = useState<{ data: PlaybookApplyResult; steps: PlaybookStep[] } | null>(null);
   const [applyError, setApplyError] = useState<string | null>(null);
   const tz = (getLocaleContext().workspaceTimeZone ?? getLocaleContext().timeZone);
 
@@ -37,21 +42,49 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
   const dated = preview.filter((p) => p.due_at);
   const waiting = preview.filter((p) => !p.due_at);
 
+  useEffect(() => {
+    if (result) doneRef.current?.focus();
+  }, [result]);
+
+  const pickShipment = (v: string) => {
+    setApplyError(null);
+    setShipmentId(v);
+  };
+  const pickPlaybook = (v: string) => {
+    setApplyError(null);
+    setPlaybookId(v);
+  };
+
   const submit = () => {
     setApplyError(null);
+    const steps = pb?.steps ?? [];
     apply.mutate(
       { shipmentId, playbookId },
       {
         onSuccess: (r) => {
-          setResult(r);
+          setResult({ data: r, steps });
+          void qc.invalidateQueries({ queryKey: ["playbooks"] });
         },
-        // 404: the playbook was archived (or removed) since the list loaded.
-        onError: (e) => setApplyError(e instanceof ApiError && e.status === 404 ? t("apply.archived") : errorText(e)),
+        onError: (e) => {
+          // 404 also covers a missing shipment: say "archived" only when the playbook is really gone from the fresh list.
+          if (e instanceof ApiError && e.kind === "not_found") {
+            void playbooks.refetch().then((fresh) => {
+              const gone = !fresh.data?.items.some((p) => p.id === playbookId);
+              if (gone) setPlaybookId("");
+              setApplyError(gone ? t("apply.archived") : errorText(e));
+            });
+            return;
+          }
+          setApplyError(errorText(e));
+        },
       },
     );
   };
-  const stepTitle = (id: string) => pb?.steps.find((x) => x.id === id)?.title ?? "";
-  const stepAnchor = (id: string) => pb?.steps.find((x) => x.id === id)?.anchor ?? "etd";
+  const skippedLine = (x: PlaybookApplyResult["skipped"][number]) => {
+    const step = result?.steps.find((st) => st.id === x.step_id);
+    if (!step) return x.reason === "anchor_unknown" ? t("apply.waitingNote", { count: 1 }) : t("apply.alreadyNote", { count: 1 });
+    return x.reason === "anchor_unknown" ? t("apply.skipped.anchor_unknown", { step: step.title, anchor: t(`anchors.${step.anchor}`) }) : t("apply.skipped.already_applied", { step: step.title });
+  };
 
   return (
     <Dialog
@@ -62,7 +95,7 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
       description={plan.data ? t("apply.descriptionFor", { ref: plan.data.ref }) : t("apply.description")}
       footer={
         result ? (
-          <Button variant="primary" onClick={onClose}>
+          <Button ref={doneRef} variant="primary" onClick={onClose}>
             {t("apply.close")}
           </Button>
         ) : (
@@ -82,13 +115,13 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
         {applyError && <Banner tone="block">{applyError}</Banner>}
         {result && (
           <div data-testid="apply-result" className="flex flex-col gap-2">
-            <p role="status" className="m-0 text-[14px] font-medium text-ink">{t("apply.done", { count: result.created.length })}</p>
-            {result.skipped.length > 0 && (
+            <p role="status" className="m-0 text-[14px] font-medium text-ink">{t("apply.done", { count: result.data.created.length })}</p>
+            {result.data.skipped.length > 0 && (
               <>
                 <h3 className="m-0 text-[13px] font-semibold text-ink">{t("apply.skippedTitle")}</h3>
                 <ul className="m-0 flex list-none flex-col gap-1 p-0 text-[13px] text-ink-3">
-                  {result.skipped.map((x) => (
-                    <li key={x.step_id}>{x.reason === "anchor_unknown" ? t("apply.skipped.anchor_unknown", { step: stepTitle(x.step_id), anchor: t(`anchors.${stepAnchor(x.step_id)}`) }) : t("apply.skipped.already_applied", { step: stepTitle(x.step_id) })}</li>
+                  {result.data.skipped.map((x) => (
+                    <li key={x.step_id}>{skippedLine(x)}</li>
                   ))}
                 </ul>
               </>
@@ -100,7 +133,7 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
             <Combobox
               label={t("apply.shipment")}
               value={shipmentId}
-              onChange={(v) => setShipmentId(v)}
+              onChange={pickShipment}
               onQueryChange={setQ}
               serverFiltered
               options={(targets.data ?? []).filter((x) => x.kind === "shipment").map((x) => ({ value: x.id, label: x.label, description: x.line }))}
@@ -125,7 +158,7 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
                       type="button"
                       role="radio"
                       aria-checked={on}
-                      onClick={() => setPlaybookId(p.id)}
+                      onClick={() => pickPlaybook(p.id)}
                       className={cn(
                         "press flex min-h-[68px] min-w-0 flex-col items-start gap-1 rounded-card border px-3.5 py-2.5 text-start transition-[border-color,box-shadow,background-color]",
                         on ? "border-action bg-action-tint/40 shadow-[0_0_0_1px_var(--color-action)]" : "border-line bg-panel hover:border-ink-6 hover:bg-subtle",
