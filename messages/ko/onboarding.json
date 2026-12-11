@@ -1,0 +1,233 @@
+{
+  "title": "{name} 설정",
+  "subtitle": "약 15분 소요",
+  "finishLater": "나중에 마치기",
+  "stepsLabel": "설정 단계",
+  "stepOf": "{total}단계 중 {n}단계",
+  "percent": "{pct}% 완료",
+  "optional": "선택 사항",
+  "required": "문서 발행에 필요",
+  "lastStep": "준비 완료",
+  "help": "여기서 입력한 내용은 나중에 설정에서 모두 바꿀 수 있습니다.",
+  "loading": "불러오는 중",
+  "back": "뒤로",
+  "skip": "나중에 하기",
+  "continue": "계속",
+  "cancel": "취소",
+  "stepDone": "완료",
+  "status": {
+    "done": "완료",
+    "skipped": "건너뜀",
+    "todo": "할 일"
+  },
+  "finishStep": "이 단계 마치기",
+  "checklistTitle": "시작한 뒤에 할 일",
+  "requiredLeft": "문서를 발행하려면 회사 정보와 은행 계좌가 필요합니다.",
+  "open": "내 워크스페이스 열기",
+  "steps": {
+    "company": {
+      "short": "회사 정보",
+      "title": "회사 정보",
+      "body": "모든 문서에 인쇄되는 기본 정보입니다. 법적 상호, 주소, 국가에서 요구하는 식별 번호, 그리고 금액과 시간을 계산하는 방식을 입력하세요.",
+      "needed": "먼저 회사 정보를 저장하세요."
+    },
+    "bank": {
+      "short": "은행 계좌",
+      "title": "바이어가 대금을 입금할 계좌",
+      "body": "견적송장과 송장에 인쇄되는 계좌입니다. 대금을 받는 통화마다 하나씩 추가하세요.",
+      "needed": "먼저 은행 계좌를 추가하세요."
+    },
+    "team": {
+      "short": "팀",
+      "title": "팀원 초대",
+      "body": "각 사람에게 역할을 지정하면 볼 수 있는 항목과 승인할 수 있는 항목이 정해집니다. 나중에 해도 됩니다.",
+      "needed": ""
+    },
+    "import": {
+      "short": "데이터 가져오기",
+      "title": "거래처와 제품 가져오기",
+      "body": "지금 보관하고 있는 스프레드시트를 올리세요. 열은 자동으로 매칭되며, 확인하기 전에는 아무것도 만들어지지 않습니다.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "이메일 및 WhatsApp",
+      "title": "선적 소통 채널 연결",
+      "body": "메일함과 WhatsApp을 연결하면 메시지가 알맞은 거래에 저장됩니다. 승인하기 전에는 아무것도 보내지 않습니다.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "무역 경로",
+      "title": "취급 품목과 목적지",
+      "body": "주요 품목과 목적지에 따라 각 선적에 필요한 문서와 켜질 국가 팩이 정해집니다.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "준비",
+      "title": "준비되었습니다",
+      "body": "설정된 내용입니다. 건너뛴 항목은 설정에서 마칠 수 있습니다.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "등록 정보"
+    }
+  },
+  "company": {
+    "title": "회사 정보",
+    "legalName": "법적 상호",
+    "legalNameHelp": "등록된 그대로 입력하세요. 문서에 인쇄됩니다.",
+    "name": "사람들이 아는 회사명",
+    "tradeName": "거래 상호",
+    "howYouTrade": "거래 형태",
+    "roles": {
+      "exporter": "수출자",
+      "importer": "수입자",
+      "trader": "무역상"
+    },
+    "address": "등록 주소",
+    "country": "국가",
+    "line1": "상세 주소",
+    "city": "도시",
+    "postalCode": "우편번호",
+    "moneyTime": "금액과 시간",
+    "baseCurrency": "기준 통화",
+    "fyStart": "회계연도 시작 월",
+    "timezone": "시간대",
+    "badZone": "목록에서 시간대를 선택하세요.",
+    "save": "회사 정보 저장",
+    "saved": "회사 정보를 저장했습니다",
+    "noPermission": "회사 정보는 소유자와 관리자가 입력합니다. 내용을 확인할 수 있으며, 입력이 끝나면 계속 진행하세요.",
+    "preview": "인쇄 예시",
+    "previewDoc": "견적송장",
+    "previewFy": "회계연도 {fy} · 금액 단위 {currency}",
+    "registrations": "등록 정보",
+    "registrationsMeta": "{country} 팩이 요구하는 항목입니다. 입력하는 동안 번호가 확인됩니다.",
+    "saveRegistrations": "등록 정보 저장"
+  },
+  "bank": {
+    "added": "{count, plural, other {은행 계좌 #개 추가됨}}",
+    "default": "기본",
+    "another": "다른 통화 추가",
+    "formTitle": "은행 계좌",
+    "formMeta": "통화별로 처음 추가한 계좌가 자동으로 기본 계좌가 됩니다.",
+    "save": "은행 계좌 추가",
+    "saved": "은행 계좌를 추가했습니다",
+    "noPermission": "은행 계좌는 재무 담당자나 소유자가 추가합니다. 이 단계를 그 사람과 공유하세요. 메뉴에서 워크스페이스 설정을 열 수 있습니다."
+  },
+  "team": {
+    "invite": "사람 초대",
+    "inviteMeta": "이메일 주소를 붙여 넣고 각 사람의 역할을 고르세요.",
+    "already": "지금까지 {count, plural, other {#명}}",
+    "invited": "초대됨",
+    "noPermission": "사람 초대는 소유자와 관리자가 합니다."
+  },
+  "import": {
+    "kinds": {
+      "parties": "거래처",
+      "products": "제품",
+      "contacts": "연락처"
+    },
+    "kindHelp": {
+      "parties": "바이어, 공급업체, 포워더 및 은행.",
+      "products": "HS 코드, 단위 및 원산지가 있는 SKU.",
+      "contacts": "거래처 담당자의 이메일과 전화번호."
+    },
+    "start": "가져오기 시작",
+    "planned": "곧 지원 예정: {list}.",
+    "help": "도움이 필요하신가요? 저희 팀이 데이터를 대신 가져와 드릴 수 있습니다.",
+    "done": "지금까지 가져온 항목",
+    "plannedKinds": {
+      "price_lists": "가격표",
+      "open_orders": "진행 중인 주문",
+      "open_shipments": "진행 중인 선적",
+      "open_invoices": "미결제 송장",
+      "open_realisation_entries": "미완료 수출대금 회수 항목",
+      "open_lcs": "진행 중인 신용장"
+    }
+  },
+  "connect": {
+    "note": "각자 나중에 설정에서 자신의 메일함을 연결할 수 있습니다. Tally를 쓰시나요?",
+    "tally": "Tally 브리지 설정",
+    "noPermission": "서비스 연결은 소유자와 관리자가 합니다."
+  },
+  "lanes": {
+    "suggested": "AI 추천",
+    "suggestedBody": "가져온 선적을 바탕으로 추천했습니다. 잘못된 내용은 수정하세요.",
+    "product": "제품",
+    "hs": "HS 장",
+    "destination": "목적지",
+    "incoterm": "인코텀즈",
+    "mode": "운송 방식",
+    "remove": "{n}번 경로 삭제",
+    "add": "경로 추가",
+    "save": "경로 저장",
+    "saveWithPacks": "{count, plural, other {경로를 저장하고 국가 팩 #개를 켜기}}",
+    "saved": "{count, plural, =0 {경로를 저장했습니다} other {경로를 저장했습니다. 국가 팩 #개 켜짐}}",
+    "packs": "이 경로에 필요한 국가 팩:",
+    "categories": {
+      "chemicals": "화학",
+      "pharma": "제약",
+      "textiles": "섬유",
+      "agri": "농산물",
+      "food": "식품",
+      "engineering": "기계·공학",
+      "ceramics": "세라믹",
+      "electronics": "전자",
+      "other": "기타"
+    },
+    "modes": {
+      "sea": "해상",
+      "air": "항공",
+      "road": "도로",
+      "rail": "철도"
+    },
+    "stages": {
+      "planning": "계획",
+      "booking": "부킹",
+      "docs": "문서",
+      "customs": "통관",
+      "at_sea": "해상 운송 중",
+      "arrived": "도착",
+      "payment": "결제"
+    },
+    "errors": {
+      "hs": "2~8자리 숫자를 입력하세요.",
+      "destination": "목적지를 선택하세요."
+    },
+    "previewTitle": "이 경로에 필요한 문서",
+    "previewMeta": "{from}에서 {to}까지",
+    "previewEmpty": "목적지를 선택하세요",
+    "pickDestination": "문서를 보려면 목적지를 선택하세요.",
+    "previewFoot": "{packs}의 문서 {count, plural, other {#건}}",
+    "apply": "이 경로의 규칙 켜기",
+    "applyWithPacks": "{count, plural, other {규칙을 설치하고 국가 팩 #개를 켜기}}",
+    "applied": "{count, plural, =0 {규칙을 설치했습니다} other {규칙을 설치했습니다. 국가 팩 #개 켜짐}}",
+    "guide": "이 경로는 안내용입니다. 각 경로에 필요한 문서를 보여 줍니다. 아직 저장되지는 않습니다. 켜지는 규칙과 국가 팩은 저장됩니다."
+  },
+  "checklist": {
+    "title": "시작하기",
+    "progress": "{total}개 중 {done}개 완료",
+    "dismiss": "체크리스트 숨기기",
+    "resume": "설정 이어서 하기",
+    "first_quote": "첫 견적 보내기",
+    "first_shipment": "첫 선적 열기",
+    "first_document": "첫 문서 만들기",
+    "invite_team": "팀원 초대하기",
+    "showAgain": "홈에서 시작하기 체크리스트 표시",
+    "restored": "홈에 체크리스트를 다시 표시했습니다."
+  },
+  "requiredCompany": "문서를 발행하려면 회사 정보가 필요합니다.",
+  "missing": {
+    "company": {
+      "legal_name": "회사의 법적 상호를 입력하세요.",
+      "address": "등록 주소를 입력하세요.",
+      "country": "회사의 국가를 선택하세요.",
+      "currency": "기준 통화를 선택하세요."
+    },
+    "registrations": "등록 정보(사업자등록번호, 수출 허가 등)를 한 개 이상 입력하세요.",
+    "bank": "바이어가 입금할 은행 계좌를 추가하세요.",
+    "team": "동료를 초대하세요.",
+    "data_import": "거래처와 제품을 가져오거나 추가하세요.",
+    "channels": "이메일 또는 WhatsApp 계정을 연결하세요.",
+    "trade_lanes": "무역 경로에 맞는 문서 규칙을 설치하세요."
+  }
+}

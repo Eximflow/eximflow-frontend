@@ -1,0 +1,233 @@
+{
+  "title": "{name}のセットアップ",
+  "subtitle": "所要時間は約15分です",
+  "finishLater": "後で完了する",
+  "stepsLabel": "セットアップの手順",
+  "stepOf": "手順 {n} / {total}",
+  "percent": "{pct}% 完了",
+  "optional": "任意",
+  "required": "書類の発行に必要",
+  "lastStep": "準備完了",
+  "help": "ここで入力した内容は、後から設定画面で変更できます。",
+  "loading": "読み込み中",
+  "back": "戻る",
+  "skip": "今はスキップ",
+  "continue": "続ける",
+  "cancel": "キャンセル",
+  "stepDone": "完了",
+  "status": {
+    "done": "完了",
+    "skipped": "スキップ済み",
+    "todo": "未完了"
+  },
+  "finishStep": "この手順を完了",
+  "checklistTitle": "利用開始後",
+  "requiredLeft": "書類を発行する前に、会社情報と銀行口座の登録が必要です。",
+  "open": "ワークスペースを開く",
+  "steps": {
+    "company": {
+      "short": "会社情報",
+      "title": "会社情報",
+      "body": "すべての書類に記載される基本情報です。正式名称、住所、各国で必要な番号、金額と時刻の扱い方を設定します。",
+      "needed": "先に会社情報を保存してください。"
+    },
+    "bank": {
+      "short": "銀行口座",
+      "title": "買主からの入金先",
+      "body": "プロフォーマインボイスと請求書に記載される口座です。入金を受ける通貨ごとに1つ追加してください。",
+      "needed": "先に銀行口座を追加してください。"
+    },
+    "team": {
+      "short": "チーム",
+      "title": "チームを招待",
+      "body": "メンバーごとに、閲覧と承認ができる範囲を決める役割を設定します。後から行うこともできます。",
+      "needed": ""
+    },
+    "import": {
+      "short": "データ取り込み",
+      "title": "取引先と製品を取り込む",
+      "body": "既存の表をアップロードしてください。列は自動で照合されます。確認するまで、何も作成されません。",
+      "needed": ""
+    },
+    "connect": {
+      "short": "メールとWhatsApp",
+      "title": "出荷情報の接続先",
+      "body": "メールボックスとWhatsAppを接続すると、メッセージが正しい取引に届きます。承認なしで送信されることはありません。",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "貿易ルート",
+      "title": "取り扱う製品と仕向地",
+      "body": "主な製品と仕向地によって、出荷ごとに必要な書類と、有効にする国別パックが決まります。",
+      "needed": ""
+    },
+    "ready": {
+      "short": "準備完了",
+      "title": "準備が整いました",
+      "body": "設定内容は以下のとおりです。スキップした項目は、設定画面からいつでも完了できます。",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "登録番号"
+    }
+  },
+  "company": {
+    "title": "会社情報",
+    "legalName": "正式名称",
+    "legalNameHelp": "登録されているとおりに入力してください。書類に印字されます。",
+    "name": "通称",
+    "tradeName": "取引上の名称",
+    "howYouTrade": "取引の形態",
+    "roles": {
+      "exporter": "輸出者",
+      "importer": "輸入者",
+      "trader": "商社"
+    },
+    "address": "登記住所",
+    "country": "国",
+    "line1": "番地",
+    "city": "市区町村",
+    "postalCode": "郵便番号",
+    "moneyTime": "金額と時刻",
+    "baseCurrency": "基準通貨",
+    "fyStart": "会計年度の開始月",
+    "timezone": "タイムゾーン",
+    "badZone": "一覧からタイムゾーンを選択してください。",
+    "save": "会社情報を保存",
+    "saved": "会社情報を保存しました",
+    "noPermission": "会社情報は、オーナーまたは管理者が入力します。内容は確認でき、入力が完了したら次に進めます。",
+    "preview": "印字イメージ",
+    "previewDoc": "プロフォーマインボイス",
+    "previewFy": "会計年度 {fy} · 金額の通貨 {currency}",
+    "registrations": "登録番号",
+    "registrationsMeta": "{country}のパックで必要な番号です。入力中に形式を確認します。",
+    "saveRegistrations": "登録番号を保存"
+  },
+  "bank": {
+    "added": "{count, plural, other {# 件の口座を追加しました}}",
+    "default": "既定",
+    "another": "別の通貨を追加",
+    "formTitle": "銀行口座",
+    "formMeta": "通貨ごとに最初に追加した口座が、自動的に既定になります。",
+    "save": "銀行口座を追加",
+    "saved": "銀行口座を追加しました",
+    "noPermission": "銀行口座は、経理担当者またはオーナーが追加します。この手順を共有してください。メニューの「ワークスペースを設定」から開けます。"
+  },
+  "team": {
+    "invite": "メンバーを招待",
+    "inviteMeta": "メールアドレスを貼り付け、それぞれの役割を選択してください。",
+    "already": "現在 {count, plural, other {# 名}}",
+    "invited": "招待済み",
+    "noPermission": "メンバーの招待は、オーナーまたは管理者が行います。"
+  },
+  "import": {
+    "kinds": {
+      "parties": "取引先",
+      "products": "製品",
+      "contacts": "連絡先"
+    },
+    "kindHelp": {
+      "parties": "買主、仕入先、フォワーダー、銀行。",
+      "products": "HSコード、単位、原産地を含む品目。",
+      "contacts": "取引先の担当者。メールアドレスと電話番号を含みます。"
+    },
+    "start": "取り込みを開始",
+    "planned": "近日対応予定：{list}。",
+    "help": "お困りですか？当社チームがデータの取り込みを代行できます。",
+    "done": "取り込み済み",
+    "plannedKinds": {
+      "price_lists": "価格表",
+      "open_orders": "未完了の受注",
+      "open_shipments": "未完了の出荷",
+      "open_invoices": "未払いの請求書",
+      "open_realisation_entries": "未完了の輸出代金回収",
+      "open_lcs": "未決済の信用状"
+    }
+  },
+  "connect": {
+    "note": "各メンバーは後から、設定画面で自分のメールボックスを接続できます。Tallyをお使いですか？",
+    "tally": "Tallyブリッジを設定",
+    "noPermission": "サービスの接続は、オーナーまたは管理者が行います。"
+  },
+  "lanes": {
+    "suggested": "AIの提案",
+    "suggestedBody": "取り込んだ出荷から作成しました。誤りがあれば変更してください。",
+    "product": "製品",
+    "hs": "HS分類（章）",
+    "destination": "仕向地",
+    "incoterm": "インコタームズ",
+    "mode": "輸送手段",
+    "remove": "ルート{n}を削除",
+    "add": "ルートを追加",
+    "save": "ルートを保存",
+    "saveWithPacks": "{count, plural, other {ルートを保存し、国別パック # 件を有効にする}}",
+    "saved": "{count, plural, =0 {ルートを保存しました} other {ルートを保存し、国別パック # 件を有効にしました}}",
+    "packs": "これらのルートに必要な国別パック：",
+    "categories": {
+      "chemicals": "化学品",
+      "pharma": "医薬品",
+      "textiles": "繊維",
+      "agri": "農産物",
+      "food": "食品",
+      "engineering": "機械・工業製品",
+      "ceramics": "陶磁器",
+      "electronics": "電子機器",
+      "other": "その他"
+    },
+    "modes": {
+      "sea": "海上",
+      "air": "航空",
+      "road": "陸送",
+      "rail": "鉄道"
+    },
+    "stages": {
+      "planning": "計画",
+      "booking": "ブッキング",
+      "docs": "書類",
+      "customs": "通関",
+      "at_sea": "航行中",
+      "arrived": "到着",
+      "payment": "支払"
+    },
+    "errors": {
+      "hs": "2桁から8桁で入力してください。",
+      "destination": "仕向地を選択してください。"
+    },
+    "previewTitle": "このルートに必要な書類",
+    "previewMeta": "{from} から {to} まで",
+    "previewEmpty": "仕向地を選択してください",
+    "pickDestination": "仕向地を選択すると、必要な書類が表示されます。",
+    "previewFoot": "{packs}から、書類 {count, plural, other {# 件}}",
+    "apply": "これらのルートのルールを有効にする",
+    "applyWithPacks": "{count, plural, other {ルールをインストールし、国別パック # 件を有効にする}}",
+    "applied": "{count, plural, =0 {ルールをインストールしました} other {ルールをインストールし、国別パック # 件を有効にしました}}",
+    "guide": "これらのルートは参考情報です。それぞれに必要な書類を示します。まだ保存はされていません。有効になるルールと国別パックは保存されます。"
+  },
+  "checklist": {
+    "title": "はじめに",
+    "progress": "{done}/{total} 完了",
+    "dismiss": "チェックリストを非表示",
+    "resume": "セットアップを完了する",
+    "first_quote": "最初の見積を送信",
+    "first_shipment": "最初の出荷を作成",
+    "first_document": "最初の書類を作成",
+    "invite_team": "チームを招待",
+    "showAgain": "ホームにはじめのチェックリストを表示",
+    "restored": "チェックリストをホームに再表示しました。"
+  },
+  "requiredCompany": "書類を発行する前に、会社情報の入力が必要です。",
+  "missing": {
+    "company": {
+      "legal_name": "会社の正式名称を入力してください。",
+      "address": "登記住所を入力してください。",
+      "country": "会社の国を選択してください。",
+      "currency": "基準通貨を選択してください。"
+    },
+    "registrations": "登録番号（税番号、輸出許可など）を1つ以上入力してください。",
+    "bank": "買主からの入金先となる銀行口座を追加してください。",
+    "team": "同僚を招待してください。",
+    "data_import": "取引先と製品を取り込むか、追加してください。",
+    "channels": "メールまたはWhatsAppのアカウントを接続してください。",
+    "trade_lanes": "貿易ルートに必要な書類ルールをインストールしてください。"
+  }
+}

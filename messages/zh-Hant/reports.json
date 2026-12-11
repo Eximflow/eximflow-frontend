@@ -1,0 +1,973 @@
+{
+  "catalogue": {
+    "title": "報告",
+    "subtitle": "所有數字均來自你已備存的記錄。可篩選、分組、製作圖表、匯出、儲存及定時。",
+    "search": "搜尋報告",
+    "categories": {
+      "sales": "銷售",
+      "shipments": "貨運",
+      "money": "款項",
+      "compliance": "合規"
+    },
+    "savedViews": "{count, plural, =0 {沒有已儲存的檢視} other {# 個已儲存的檢視}}",
+    "schedules": "{count, plural, =0 {未設定定時發送} other {已設定 # 個定時發送}}",
+    "unavailable": {
+      "forbidden": "你的角色無法開啟此報告",
+      "pack_not_enabled": "你的國家套件未使用此報告"
+    },
+    "hiddenColumns": "{count, plural, other {# 欄因你的角色而隱藏}}",
+    "dashboards": "儀表板",
+    "schedulesLink": "定時報告",
+    "ask": "用文字提問",
+    "allReports": "所有報告",
+    "allSchedules": "所有定時報告",
+    "noMatch": "沒有符合「{q}」的報告。",
+    "noSchedules": "目前沒有定時。請開啟報告，然後選擇「定時此報告」。",
+    "noViews": "在任何報告中儲存檢視，即可在此找到。",
+    "openReport": "開啟報告：{name}",
+    "pausedCount": "{count, plural, other {# 個定時已暫停}}",
+    "scheduled": "即將發送",
+    "subtitleShort": "來自你已備存記錄的數字",
+    "waitingApproval": "{count, plural, other {# 個定時等待批准}}"
+  },
+  "reports": {
+    "order-book": {
+      "title": "訂單簿",
+      "description": "逐項列出未完成的銷售訂單：已訂購、已出貨及結餘，並顯示與承諾交付日期相比的延誤。"
+    },
+    "shipment-register": {
+      "title": "貨運登記冊",
+      "description": "每批貨運的日期、四條狀態軌跡及未解決的例外情況。"
+    },
+    "pending-documents": {
+      "title": "待辦文件",
+      "description": "按貨運、負責人及截止日期列出尚未備妥的所需文件。"
+    },
+    "ageing": {
+      "title": "應收賬款賬齡",
+      "description": "每位買家的欠款，按賬齡分組，並以發票貨幣及你的基本貨幣顯示。"
+    },
+    "realisation": {
+      "title": "待收匯",
+      "description": "按到期日列出尚未全數收妥款項的出口報關單。"
+    },
+    "incentives": {
+      "title": "待收取獎勵",
+      "description": "按計劃及狀態列出出口獎勵申索，以及仍待收取的金額。"
+    },
+    "export-register": {
+      "title": "出口登記冊",
+      "description": "每張出口發票，連同其報關單、港口、買家、HS 編碼、FOB 價值、提單及收匯資料。"
+    },
+    "lc": {
+      "title": "信用證登記冊",
+      "description": "信用證的未提取結餘，以及重要的期限：到期日、最遲裝運日期及交單期限。"
+    },
+    "sales": {
+      "title": "銷售分析",
+      "description": "按產品、國家、買家、銷售員或期間分列訂單，並與上一個期間比較。"
+    },
+    "margin": {
+      "title": "每批貨運的利潤率",
+      "description": "每批貨運的成本估算利潤率與實際利潤率，以及差異來源。"
+    },
+    "freight": {
+      "title": "運費及物流成本",
+      "description": "按航線、承運人及貨運代理列出運送貨物的成本：每貨櫃、運輸時間及準時率。"
+    },
+    "licences": {
+      "title": "許可證責任",
+      "description": "免關稅進口許可證下的出口責任：所需數量、已履行數量、結餘及截止日期。"
+    }
+  },
+  "columns": {
+    "order-book": {
+      "order": "訂單",
+      "buyer": "買家",
+      "product": "產品",
+      "ordered": "已訂購",
+      "shipped": "已出貨",
+      "balance": "結餘",
+      "fulfilment": "已出貨 %",
+      "balance_value": "結餘金額",
+      "balance_value_base": "結餘金額（基本貨幣）",
+      "promised": "承諾裝運日期",
+      "delay_days": "延誤",
+      "salesperson": "銷售員",
+      "status": "狀態",
+      "order_date": "訂單日期"
+    },
+    "shipment-register": {
+      "shipment": "貨運",
+      "buyer": "買家",
+      "phase": "階段",
+      "tracks": "軌跡",
+      "pol": "裝貨港",
+      "pod": "卸貨港",
+      "mode": "運輸方式",
+      "carrier": "承運人",
+      "etd": "預計開航",
+      "eta": "預計抵達",
+      "atd": "已開航",
+      "containers": "貨櫃",
+      "exceptions": "例外情況",
+      "value": "金額",
+      "value_base": "金額（基本貨幣）",
+      "owner": "負責人"
+    },
+    "pending-documents": {
+      "shipment": "貨運",
+      "document": "文件",
+      "status": "狀態",
+      "owner": "負責人",
+      "due": "截止日期",
+      "blocking": "阻礙裝運",
+      "buyer": "買家",
+      "etd": "預計開航"
+    },
+    "ageing": {
+      "buyer": "買家",
+      "currency": "貨幣",
+      "invoices": "發票",
+      "current": "未到期",
+      "1_30": "1 至 30 日",
+      "31_60": "31 至 60 日",
+      "61_90": "61 至 90 日",
+      "90_plus": "超過 90 日",
+      "total": "總計",
+      "total_base": "總計（基本貨幣）",
+      "secured": "由信用證擔保"
+    },
+    "realisation": {
+      "declaration": "報關單",
+      "declaration_date": "報關日期",
+      "shipment": "貨運",
+      "buyer": "買家",
+      "invoice_value": "發票金額",
+      "realised": "已收妥",
+      "outstanding": "未收",
+      "outstanding_base": "未收（基本貨幣）",
+      "due": "到期日",
+      "status": "狀態",
+      "certificate": "證明書"
+    },
+    "incentives": {
+      "declaration": "報關單",
+      "shipment": "貨運",
+      "scheme": "計劃",
+      "amount": "金額",
+      "status": "狀態",
+      "claimed_on": "申索日期",
+      "credited_on": "入賬日期",
+      "age_days": "自裝運起計日數"
+    },
+    "export-register": {
+      "invoice": "發票",
+      "invoice_date": "發票日期",
+      "declaration": "報關單",
+      "declaration_date": "報關日期",
+      "port": "港口",
+      "buyer": "買家",
+      "country": "目的地",
+      "hs_code": "HS 編碼",
+      "fob": "FOB",
+      "fob_base": "FOB （基本貨幣）",
+      "bl": "提單",
+      "realisation": "出口收匯",
+      "certificate": "證明書"
+    },
+    "lc": {
+      "lc": "信用證",
+      "buyer": "申請人",
+      "bank": "開證行",
+      "amount": "金額",
+      "utilised": "已提取",
+      "balance": "結餘",
+      "balance_base": "結餘（基本貨幣）",
+      "latest_shipment": "最遲裝運日期",
+      "expiry": "到期日",
+      "presentation_days": "交單期限",
+      "status": "狀態"
+    },
+    "sales": {
+      "dimension": "名稱",
+      "orders": "訂單",
+      "quantity": "數量",
+      "value_base": "金額（基本貨幣）",
+      "previous_base": "上一個期間",
+      "change": "變動",
+      "share": "佔比"
+    },
+    "margin": {
+      "shipment": "貨運",
+      "buyer": "買家",
+      "revenue_base": "收入",
+      "costed_cost_base": "估算成本",
+      "costed_margin": "估算利潤率",
+      "actual_cost_base": "實際成本",
+      "actual_margin": "實際利潤率",
+      "variance_base": "差異",
+      "variance_driver": "主要因素",
+      "etd": "預計開航"
+    },
+    "freight": {
+      "shipment": "貨運",
+      "lane": "航線",
+      "carrier": "承運人",
+      "forwarder": "貨運代理",
+      "teu": "TEU",
+      "freight_base": "運費",
+      "local_base": "本地費用",
+      "per_teu_base": "每 TEU",
+      "transit_days": "運輸日數",
+      "on_time": "準時",
+      "etd": "預計開航"
+    },
+    "licences": {
+      "licence": "許可證",
+      "type": "類別",
+      "issued": "簽發日期",
+      "eo_required_base": "責任",
+      "eo_fulfilled_base": "已履行",
+      "eo_balance_base": "尚餘出口數量",
+      "fulfilled": "已履行 %",
+      "eo_deadline": "責任期限",
+      "status": "狀態"
+    }
+  },
+  "filters": {
+    "order-book": {
+      "buyer": "買家",
+      "country": "買家所在國家",
+      "salesperson": "銷售員",
+      "status": "狀態",
+      "promised": "承諾裝運日期",
+      "delayed": "只顯示延誤",
+      "currency": "貨幣"
+    },
+    "shipment-register": {
+      "phase": "階段",
+      "etd": "預計開航",
+      "buyer": "買家",
+      "country": "目的地國家",
+      "carrier": "承運人",
+      "mode": "運輸方式",
+      "has_exceptions": "有例外情況"
+    },
+    "pending-documents": {
+      "owner": "負責人",
+      "document": "文件",
+      "status": "狀態",
+      "due": "截止日期",
+      "overdue": "只顯示逾期",
+      "blocking": "只顯示阻礙裝運"
+    },
+    "ageing": {
+      "currency": "貨幣",
+      "overdue_only": "只顯示逾期"
+    },
+    "realisation": {
+      "due": "到期日",
+      "status": "狀態",
+      "buyer": "買家",
+      "currency": "貨幣",
+      "overdue": "只顯示逾期"
+    },
+    "incentives": {
+      "scheme": "計劃",
+      "status": "狀態",
+      "shipped": "已出貨"
+    },
+    "export-register": {
+      "invoice_date": "發票日期",
+      "buyer": "買家",
+      "country": "目的地",
+      "port": "港口",
+      "currency": "貨幣",
+      "hs_code": "HS 編碼開頭為",
+      "realisation": "出口收匯"
+    },
+    "lc": {
+      "status": "狀態",
+      "expiry": "到期日",
+      "buyer": "申請人",
+      "currency": "貨幣"
+    },
+    "sales": {
+      "period": "期間",
+      "compare": "比較對象",
+      "country": "買家所在國家",
+      "category": "產品類別",
+      "salesperson": "銷售員"
+    },
+    "margin": {
+      "etd": "預計開航",
+      "buyer": "買家",
+      "below_costed": "低於估算利潤率"
+    },
+    "freight": {
+      "etd": "預計開航",
+      "carrier": "承運人",
+      "forwarder": "貨運代理",
+      "mode": "運輸方式"
+    },
+    "licences": {
+      "type": "類別",
+      "status": "狀態",
+      "eo_deadline": "責任期限"
+    },
+    "ui": {
+      "any": "全部",
+      "clearOne": "清除{name}",
+      "contains": "包含…",
+      "filters": "篩選",
+      "filtersCount": "篩選（{count}）",
+      "find": "搜尋",
+      "from": "由 {date} 起",
+      "noChoices": "沒有可選項目",
+      "openSheet": "{count, plural, =0 {開啟篩選} other {開啟篩選，已設定 # 項}}",
+      "showResults": "顯示結果",
+      "startsWith": "開頭為…",
+      "until": "直至 {date}"
+    }
+  },
+  "groupBy": {
+    "order-book": {
+      "buyer": "買家",
+      "product": "產品",
+      "salesperson": "銷售員",
+      "country": "買家所在國家",
+      "promised_month": "承諾裝運月份"
+    },
+    "shipment-register": {
+      "phase": "階段",
+      "buyer": "買家",
+      "carrier": "承運人",
+      "country": "目的地國家",
+      "etd_month": "預計開航月份"
+    },
+    "pending-documents": {
+      "shipment": "貨運",
+      "owner": "負責人",
+      "document": "文件",
+      "status": "狀態"
+    },
+    "ageing": {
+      "currency": "貨幣"
+    },
+    "realisation": {
+      "due_month": "到期月份",
+      "buyer": "買家",
+      "currency": "貨幣",
+      "status": "狀態"
+    },
+    "incentives": {
+      "scheme": "計劃",
+      "status": "狀態",
+      "shipped_month": "裝運月份"
+    },
+    "export-register": {
+      "invoice_month": "發票月份",
+      "buyer": "買家",
+      "country": "目的地",
+      "port": "港口",
+      "hs_chapter": "HS 章"
+    },
+    "lc": {
+      "buyer": "申請人",
+      "bank": "開證行",
+      "currency": "貨幣",
+      "status": "狀態",
+      "expiry_month": "到期月份"
+    },
+    "sales": {
+      "product": "產品",
+      "category": "類別",
+      "country": "國家",
+      "buyer": "買家",
+      "salesperson": "銷售員",
+      "month": "月份",
+      "quarter": "季度"
+    },
+    "margin": {
+      "buyer": "買家",
+      "etd_month": "預計開航月份",
+      "variance_driver": "主要因素"
+    },
+    "freight": {
+      "lane": "航線",
+      "carrier": "承運人",
+      "forwarder": "貨運代理",
+      "etd_month": "預計開航月份"
+    },
+    "licences": {
+      "type": "類別",
+      "status": "狀態"
+    }
+  },
+  "status": {
+    "planning": "籌劃中",
+    "pre_shipment": "裝運前",
+    "in_transit": "運輸中",
+    "post_shipment": "裝運後",
+    "closed": "已結案",
+    "on_hold": "暫停",
+    "confirmed": "已確認",
+    "part_shipped": "部分已出貨",
+    "missing": "缺少",
+    "draft": "草稿",
+    "in_review": "審閱中",
+    "rejected": "已拒絕",
+    "open": "未完成",
+    "part_realised": "部分已收妥",
+    "overdue": "逾期",
+    "extension_requested": "已申請延期",
+    "realised": "已收妥",
+    "not_claimed": "未申索",
+    "claimed": "已申索",
+    "sanctioned": "已批准",
+    "credited": "已入賬",
+    "advised": "已通知",
+    "partly_utilised": "部分已提取",
+    "fully_utilised": "已全數提取",
+    "expired": "已過期",
+    "eo_fulfilled": "已履行責任",
+    "redeemed": "已贖回",
+    "lapsed": "已失效",
+    "sea_fcl": "海運整櫃",
+    "sea_lcl": "海運拼櫃",
+    "air": "空運",
+    "freight": "運費",
+    "purchase": "採購成本",
+    "fx": "匯率",
+    "duties": "關稅",
+    "other": "其他",
+    "none": "無變動"
+  },
+  "documents": {
+    "commercial_invoice": "商業發票",
+    "packing_list": "裝箱單",
+    "certificate_of_origin": "原產地證明書",
+    "bill_of_lading": "提單",
+    "insurance_certificate": "保險證明書",
+    "phytosanitary": "植物檢疫證書",
+    "inspection_certificate": "檢驗證書",
+    "shipping_instructions": "裝運指示",
+    "vgm": "VGM"
+  },
+  "schemes": {
+    "rodtep": "RoDTEP",
+    "drawback": "退還關稅",
+    "rosctl": "RoSCTL"
+  },
+  "licenceTypes": {
+    "advance_authorisation": "預先授權",
+    "epcg": "EPCG"
+  },
+  "buckets": {
+    "current": "未到期",
+    "1_30": "1 至 30 日",
+    "31_60": "31 至 60 日",
+    "61_90": "61 至 90 日",
+    "90_plus": "超過 90 日"
+  },
+  "compare": {
+    "previous_period": "上一個期間",
+    "previous_year": "去年同期",
+    "none": "不作比較"
+  },
+  "presets": {
+    "today": "今日",
+    "last_7": "過去 7 日",
+    "last_30": "過去 30 日",
+    "last_90": "過去 90 日",
+    "next_30": "未來 30 日",
+    "this_month": "本月",
+    "last_month": "上月",
+    "this_quarter": "本季",
+    "last_quarter": "上季",
+    "this_fy": "本財政年度",
+    "last_fy": "上一財政年度",
+    "ytd": "年初至今",
+    "custom": "自訂範圍"
+  },
+  "viewer": {
+    "asOf": "截至 {date} · {zone}",
+    "rows": "{count, plural, =0 {沒有資料列} other {# 行}}",
+    "groupBy": "分組方式",
+    "noGrouping": "不分組",
+    "sort": "排序",
+    "columns": "欄",
+    "show": {
+      "table": "表格",
+      "chart": "圖表",
+      "both": "圖表及表格",
+      "bothShort": "兩者"
+    },
+    "total": "總計",
+    "subtotal": "小計",
+    "other": "其他",
+    "baseNote": "基本貨幣金額，按 {source} 於 {date} 的匯率計算",
+    "notes": "關於這些數字的附註",
+    "chartPartial": "圖表只涵蓋首 {count} 行。請縮小篩選範圍以查看全部。",
+    "missingRates": "{currencies} 沒有匯率。這些金額不計入基本貨幣總計。",
+    "hiddenForRole": "因你的角色而隱藏",
+    "loadMore": "顯示更多資料列",
+    "empty": {
+      "title": "沒有符合這些篩選條件的項目",
+      "body": "請清除篩選條件或擴大日期範圍。",
+      "clear": "清除篩選",
+      "nothing": "此報告目前沒有任何資料。"
+    },
+    "notAvailable": {
+      "forbidden": "此報告需要你的角色沒有的權限。",
+      "pack": "此報告只適用於{packs}。",
+      "packTitle": "此工作區未有使用"
+    },
+    "openRecord": "開啟 {ref}",
+    "days": "{count, plural, other {# 日}}",
+    "late": "{count, plural, other {逾期 # 日}}",
+    "left": "{count, plural, other {尚餘 # 日}}",
+    "rate": "{date} 的 {rate}",
+    "addRate": "新增匯率",
+    "agg": {
+      "avg": "平均",
+      "max": "最長"
+    },
+    "analyseBy": "分析方式",
+    "backToReports": "返回報告",
+    "chartLabel": "圖表",
+    "copyLink": "複製連結",
+    "inTime": "{when}內",
+    "linkCopied": "已複製連結",
+    "linkFailed": "無法複製連結",
+    "matching": "資料列",
+    "missed": "逾期 {when}",
+    "more": "更多操作",
+    "no": "否",
+    "yes": "是",
+    "notStated": "未列明",
+    "print": "列印",
+    "rateItem": "1 {currency} = {rate} {base}",
+    "rateSource": "匯率",
+    "resetColumns": "還原為預設值",
+    "rowsOf": "{total} 行中的 {count} 行",
+    "search": "搜尋此報告",
+    "searchPlaceholder": "搜尋",
+    "showLabel": "顯示",
+    "tableLabel": "資料列",
+    "today": "今日到期",
+    "tryAgain": "重試",
+    "updated": "剛剛更新",
+    "lanes": {
+      "ops": "營運",
+      "documents": "文件",
+      "money": "款項",
+      "regulatory": "監管"
+    },
+    "trackState": {
+      "done": "已完成",
+      "active": "進行中",
+      "waiting": "等待中",
+      "blocked": "受阻",
+      "not_started": "未開始"
+    },
+    "salesPeriodHint": "選擇一個期間，以便將每項數字與上一期間比較。",
+    "salesCompareFy": "本財政年度與上一財政年度比較"
+  },
+  "views": {
+    "title": "已儲存的檢視",
+    "save": "儲存檢視",
+    "saveChanges": "儲存變更",
+    "saveAs": "另存為新檢視",
+    "rename": "重新命名",
+    "delete": "刪除檢視",
+    "name": "檢視名稱",
+    "scope": {
+      "user": "只限你",
+      "team": "工作區所有人"
+    },
+    "deleteConfirm": "刪除「{name}」？",
+    "inUse": "仍有定時報告或儀表板使用此檢視。請先更改該等報告或儀表板。",
+    "saved": "已儲存檢視",
+    "deleted": "已刪除檢視",
+    "unsaved": "未儲存的變更",
+    "cancel": "取消",
+    "default": "預設檢視",
+    "deleteHelp": "已與其分享此檢視的人士將無法使用。報告及其資料不會有任何改變。",
+    "gotIt": "明白",
+    "inUseTitle": "此檢視仍在使用中",
+    "menuLabel": "已儲存的檢視：{name}",
+    "nameRequired": "請為檢視命名",
+    "teamRestricted": "團隊檢視不可包括金額或成本欄",
+    "saveHelp": "會保留篩選條件、分組、排序、欄及圖表。",
+    "saveTitle": "儲存此檢視",
+    "teamShort": "團隊",
+    "updatedAgo": "{when}更新",
+    "who": "可見對象"
+  },
+  "export": {
+    "action": "匯出",
+    "format": {
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "pdf": "PDF"
+    },
+    "preparing": "正在準備 {name}…",
+    "ready": "{name} 已就緒",
+    "download": "下載",
+    "failed": "匯出未能完成，請重試。",
+    "scope": "欄按所示匯出，並套用篩選條件",
+    "errors": {
+      "formatNotAllowed": "此報告不能以該格式匯出。",
+      "tooManyRowsForPdf": "PDF 最多只能容納 2,000 個資料列，請改為匯出至 Excel。",
+      "tooManyColumnsForPdf": "PDF 最多只能容納 14 欄，請隱藏部分欄，或改為匯出至 Excel。",
+      "nothingToExport": "沒有可匯出的資料列。"
+    },
+    "short": {
+      "formatNotAllowed": "此報告不適用",
+      "tooManyRowsForPdf": "資料列過多",
+      "tooManyColumnsForPdf": "欄過多",
+      "nothingToExport": "沒有資料列"
+    }
+  },
+  "schedule": {
+    "title": "定時報告",
+    "list": "定時報告",
+    "new": "定時此報告",
+    "edit": "編輯定時設定",
+    "name": "名稱",
+    "report": "報告",
+    "view": "已儲存的檢視",
+    "dashboard": "儀表板",
+    "frequency": {
+      "daily": "每日",
+      "weekly": "每週",
+      "monthly": "每月"
+    },
+    "weekdays": "於",
+    "dayOfMonth": "於每月",
+    "lastDay": "每月最後一日",
+    "time": "時間",
+    "timezone": "時區",
+    "format": "發送格式",
+    "recipients": "發送予",
+    "addRecipient": "新增人士或電郵",
+    "subject": "主旨",
+    "message": "訊息",
+    "skipIfEmpty": "報告為空時不發送",
+    "external": "公司以外",
+    "needsApproval": "發送予公司以外電郵地址的郵件，須在首次發送前獲得批准。",
+    "create": "定時報告",
+    "createForApproval": "定時並申請批准",
+    "saveChanges": "儲存變更",
+    "pause": "暫停",
+    "resume": "恢復",
+    "sendNow": "立即發送",
+    "archive": "封存",
+    "restore": "還原",
+    "approve": "批准定時",
+    "reject": "拒絕",
+    "rejectReason": "原因為何？",
+    "nextRun": "下次：{when}",
+    "lastRun": "上次發送 {when}",
+    "never": "尚未發送",
+    "status": {
+      "pending_approval": "等待批准",
+      "active": "有效",
+      "paused": "已暫停",
+      "rejected": "已拒絕",
+      "archived": "已封存"
+    },
+    "runStatus": {
+      "sent": "已發送",
+      "skipped_empty": "已略過（沒有資料列）",
+      "failed": "失敗"
+    },
+    "runs": "最近發送",
+    "trigger": {
+      "schedule": "按定時設定",
+      "manual": "手動發送"
+    },
+    "sent": "已發送予 {count, plural, other {# 人}}",
+    "errors": {
+      "nameRequired": "請為定時命名",
+      "nameTooLong": "請將名稱縮短",
+      "targetRequired": "請選擇報告或儀表板",
+      "cadenceRequired": "請選擇發送時間",
+      "timeInvalid": "請使用例如 08:30 的時間格式",
+      "timezoneInvalid": "請選擇時區",
+      "weekdaysRequired": "請至少選擇一天",
+      "weekdaysInvalid": "請選擇星期",
+      "dayOfMonthInvalid": "請選擇 1 至 28 日，或最後一日",
+      "frequencyInvalid": "請選擇每日、每週或每月",
+      "formatNotAllowed": "此報告不能以該格式發送",
+      "recipientsRequired": "請至少新增一位收件人",
+      "tooManyRecipients": "收件人最多 20 位",
+      "emailInvalid": "請輸入電郵地址",
+      "emailDuplicate": "此地址已在名單中",
+      "subjectTooLong": "請將主旨縮短",
+      "messageTooLong": "請將訊息縮短"
+    },
+    "actionsFor": "{name} 的操作",
+    "approved": "已批准，現時會按定時發送。",
+    "archived": "已封存定時",
+    "cadence": {
+      "daily": "每日 {time}",
+      "weekly": "{days} {time}",
+      "monthly": "每月第 {day} 日 {time}",
+      "monthlyLast": "每月最後一日 {time}"
+    },
+    "chooseReport": "選擇報告",
+    "cols": {
+      "name": "名稱",
+      "what": "發送內容",
+      "when": "時間",
+      "to": "收件人",
+      "status": "狀態",
+      "next": "下次發送",
+      "last": "上次發送",
+      "actions": "操作"
+    },
+    "days": {
+      "1": "星期一",
+      "2": "星期二",
+      "3": "星期三",
+      "4": "星期四",
+      "5": "星期五",
+      "6": "星期六",
+      "7": "星期日"
+    },
+    "daysShort": {
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
+      "7": "日"
+    },
+    "defaultView": "開啟時的報告",
+    "editAndAsk": "編輯並重新申請",
+    "help": "報告會以檔案形式發出，並套用所選檢視的篩選條件。",
+    "insideOnly": "只有工作區內的人士會收到。",
+    "listMeta": "按定時以電郵發送的報告及儀表板",
+    "namePlaceholder": "例如：每週一的訂單簿",
+    "noNextRun": "選擇發送時間後，即可查看下次發送時間。",
+    "none": "目前沒有定時",
+    "noneMatch": "沒有符合的定時",
+    "noneBody": "每日、每週或每月以電郵發送報告或儀表板。公司以外的地址須先獲批准。",
+    "outsideCount": "{count, plural, other {# 個公司以外}}",
+    "paused": "定時已暫停",
+    "pendingBanner": "等待審批人批准。在批准前不會發送。",
+    "quick": {
+      "all": "全部",
+      "mine": "我的",
+      "archived": "已封存",
+      "label": "顯示"
+    },
+    "recipientsHint": "工作區內的人士，或任何電郵地址。每輸入一項後請按 Enter。",
+    "rejectTitle": "拒絕「{name}」？",
+    "rejected": "已拒絕定時",
+    "rejectedBanner": "已拒絕：{reason}",
+    "removeRecipient": "移除 {name}",
+    "reopens": "你新增了一個公司以外的地址。定時在發送前須重新獲得批准。",
+    "restored": "已還原定時。在恢復之前會保持暫停。",
+    "resumed": "已恢復定時",
+    "saveForApproval": "儲存並申請批准",
+    "saved": "已定時報告",
+    "savedPending": "已定時。首次發送前須先獲得批准。",
+    "search": "搜尋定時",
+    "sendBlocked": "等待批准",
+    "short": "定時",
+    "unsavedView": "你對此檢視未儲存的變更不屬於定時的一部分。請先儲存檢視，才能準確發送畫面所示的內容。",
+    "what": "發送內容",
+    "when": "時間",
+    "whenEmpty": "報告為空時",
+    "yourTime": "你本地時間 {when}",
+    "noneMatchBody": "請嘗試其他篩選條件，或清除搜尋。",
+    "showAll": "顯示所有定時"
+  },
+  "dashboard": {
+    "title": "儀表板",
+    "new": "新增儀表板",
+    "edit": "編輯儀表板",
+    "done": "完成",
+    "addWidget": "新增小工具",
+    "removeWidget": "移除小工具",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "makeDefault": "設為團隊預設",
+    "default": "團隊預設",
+    "scope": {
+      "user": "只限你",
+      "team": "工作區所有人"
+    },
+    "kinds": {
+      "kpi": "數字",
+      "chart": "圖表",
+      "table": "表格"
+    },
+    "sizes": {
+      "s": "小",
+      "m": "中",
+      "l": "寬"
+    },
+    "measure": "顯示",
+    "groupBy": "按",
+    "compare": "與上一個期間比較",
+    "vsPrevious": "與上一個期間相比 {change}",
+    "archive": "封存儀表板",
+    "archived": "已封存儀表板",
+    "inUse": "定時報告仍會以電郵發送此儀表板。請先更改該等報告。",
+    "empty": {
+      "title": "尚無小工具",
+      "body": "從任何報告新增數字、圖表及表格。"
+    },
+    "errors": {
+      "nameRequired": "請為儀表板命名",
+      "nameTooLong": "請將名稱縮短",
+      "nameTaken": "已有同名的儀表板",
+      "tooManyWidgets": "每個儀表板最多可包含 12 個小工具",
+      "unknownReport": "請選擇報告",
+      "kindInvalid": "請選擇小工具類型",
+      "measureInvalid": "請選擇要顯示的數字",
+      "groupByInvalid": "此報告不能以該方式分組",
+      "groupByRequired": "請選擇圖表的分組依據",
+      "teamNotAllowed": "只有工作區管理員可為所有人建立儀表板。",
+      "defaultNotAllowed": "只有工作區管理員可設定團隊預設儀表板。"
+    },
+    "add": "新增小工具",
+    "addHelp": "選擇報告、要顯示的內容及大小。",
+    "all": "所有儀表板",
+    "anyTime": "任何時間",
+    "archiveConfirm": "封存「{name}」？",
+    "archiveHelp": "所有人在清單中都將看不到此儀表板。之後可以還原。",
+    "archivedBanner": "此儀表板已封存。請還原後再使用。",
+    "compareNeedsPeriod": "請先選擇期間。",
+    "copyOf": "{name} 的副本",
+    "count": "資料列數目",
+    "create": "建立儀表板",
+    "defaultSet": "現已設為團隊預設儀表板",
+    "duplicate": "複製",
+    "editHelp": "{count, plural, other {# 個小工具}} · 變更會自動儲存。按 Alt 加方向鍵可移動小工具。",
+    "inUseTitle": "仍在按定時以電郵發送",
+    "kind": "顯示為",
+    "moveDownNamed": "將 {name} 下移",
+    "moveUpNamed": "將 {name} 上移",
+    "name": "名稱",
+    "noPrevious": "沒有上一個期間的數字",
+    "none": "尚無儀表板",
+    "notAvailable": "此工作區未能使用此報告。",
+    "openFull": "開啟儀表板",
+    "openReport": "開啟報告",
+    "openReportFor": "開啟 {name} 背後的報告",
+    "period": "期間",
+    "removeNamed": "移除 {name}",
+    "rename": "重新命名",
+    "restored": "已還原儀表板",
+    "schedule": "定時發送",
+    "showArchived": "顯示已封存",
+    "size": "大小",
+    "subtitle": "一眼看清任何報告中的數字、圖表及表格",
+    "switch": "儀表板",
+    "teamNeedsManage": "只有工作區管理員可與所有人分享儀表板。",
+    "updated": "更新於 {when}",
+    "widgetActions": "排列 {name}",
+    "widgetCount": "{count, plural, =0 {沒有小工具} other {# 個小工具}}",
+    "widgetFailed": "此小工具未能載入。",
+    "widgetTitle": "標題",
+    "explain": "用 Purser 解釋",
+    "explainQuestion": "請解釋「{name}」儀表板：有甚麼變化，以及哪些地方需要注意？",
+    "byTitle": "{report}（按{by}）",
+    "moreRows": "報告中另有 {count, plural, other {# 個資料列}}",
+    "widgetInvalid": "此小工具有問題。請更改或移除後再儲存。",
+    "staleTitle": "此儀表板已有變更",
+    "staleBody": "有人已儲存較新的版本。請重新載入以查看，然後再進行變更。",
+    "reload": "重新載入"
+  },
+  "ai": {
+    "ask": "用文字提問",
+    "askPlaceholder": "例如：德國有哪些買家逾期？",
+    "askAction": "尋找報告",
+    "readAs": "理解為：{explanation}",
+    "open": "開啟此報告",
+    "notWhatIMeant": "其他理解方式",
+    "summary": "主要發現",
+    "summarise": "用人工智能總結",
+    "suggested": "人工智能建議",
+    "evidence": "顯示{count, plural, other {# 行}}",
+    "off": "此工作區已關閉人工智能。請改從清單中選擇報告。",
+    "askHelp": "就你的數字提出問題。系統會開啟正確的報告並填入篩選條件，不會執行其他操作。",
+    "hide": "隱藏",
+    "hideEvidence": "隱藏資料列",
+    "nothing": "這些資料列中沒有特別突出的項目。",
+    "question": "你的問題",
+    "unsupported": "目前沒有報告能回答此問題。",
+    "closest": "最接近的報告：{title}",
+    "tryInstead": "可以嘗試的其他報告",
+    "dropped": "未套用：{items}"
+  },
+  "chart": {
+    "abovePlan": "優於估算",
+    "belowPlan": "劣於估算",
+    "category": "類別",
+    "empty": "按這些篩選條件沒有可製圖的資料",
+    "failed": "圖表未能載入。下方的表格仍列出所有資料列。",
+    "filterTo": "篩選至 {name}",
+    "of": "佔",
+    "open": "開啟 {name}",
+    "previousPeriod": "上一個期間",
+    "showChart": "顯示圖表",
+    "showTable": "顯示表格",
+    "thisPeriod": "本期間",
+    "value": "金額"
+  },
+  "charts": {
+    "order-book": "按買家列出的結餘金額",
+    "shipment-register": "按預計開航月份及階段列出的貨運",
+    "pending-documents": "按負責人及狀態列出的文件",
+    "ageing": "按買家及賬齡列出的應收賬款",
+    "realisation": "按到期月份列出的未收款項",
+    "incentives": "按計劃及狀態列出的獎勵",
+    "export-register": "按發票月份列出的 FOB 金額",
+    "lc": "按到期月份列出的待提取結餘",
+    "sales": "銷售金額",
+    "margin": "與估算利潤率的差異",
+    "freight": "按航線列出的每 TEU 成本",
+    "licences": "已履行的責任"
+  },
+  "facts": {
+    "balance_value_base": "結餘金額"
+  },
+  "packs": {
+    "IN": "印度",
+    "BD": "孟加拉",
+    "LK": "斯里蘭卡",
+    "PK": "巴基斯坦",
+    "NG": "尼日利亞",
+    "EG": "埃及",
+    "EU": "歐盟",
+    "US": "美國"
+  },
+  "rates": {
+    "reference": "參考",
+    "bank": "銀行",
+    "manual": "手動"
+  },
+  "shortcuts": {
+    "export": "匯出報告",
+    "filters": "開啟篩選",
+    "group": "更改分組",
+    "rows": "在資料列之間移動（J / K）",
+    "save": "儲存檢視",
+    "search": "搜尋報告"
+  },
+  "productCategories": {
+    "spices": "香料",
+    "food": "食品",
+    "textiles": "紡織品",
+    "chemicals": "化工產品",
+    "engineering": "工程產品"
+  }
+}

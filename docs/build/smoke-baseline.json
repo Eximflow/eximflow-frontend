@@ -8,6 +8,7 @@
   "_cases": "/cases/[id] (demo_owner, demo_viewer): new in FE #149; the demo seed has no cases yet, so the smoke has no sample and skips the route. Drop @skipped once the backend demo seed adds a case.",
   "_ops_console": "/ops, /ops/insights, /ops/insights/[workspaceId] (demo_owner, demo_viewer): the platform console is EximFlow-staff only. The smoke backend has no staff organisation (STAFF_ORG_ID unset), so GET /ops/v1/me answers 403 operator_only and the gate shows the not-found page (@error); expected by design (FE #263, #426). The workspace id is a fixed sample: no workspace can be listed without staff. Covered with a staff session by tests/e2e/ops-insights.spec.ts (mock mode).",
   "_bom_dg": "/products/[id]/bom (demo_owner, demo_viewer): the demo seed has no bill of materials or dangerous-goods data, so GET /products/{id}/bom and /dangerous-goods answer a handled 404 (the adapters read it as 'none yet'); new in FE #43 (PRD-03). Expected until the seed adds them.",
+  "_new_detail_routes": "/guarantees/[id], /returns/[id], /purchasing/job-work/[id] (demo_owner): new in FE #146/#147/#148; the backend demo seed has no guarantee, return or job-work order yet (backend #979/#981 pending), so the smoke has no sample and skips the route. Drop @skipped once the seed adds one.",
   "demo_owner": {
     "/ai/activity/[runId]": [
       "GET /api/v1/ai/runs/{id} 404"
@@ -33,6 +34,9 @@
     ],
     "/document-sets/[id]": [
       "GET /api/v1/document-sets/{id} 404"
+    ],
+    "/guarantees/[id]": [
+      "@skipped"
     ],
     "/invite/[token]": [
       "GET /api/v1/invitations/inv-demo-token/preview 404"
@@ -94,12 +98,18 @@
     "/products/[id]/suppliers": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
     ],
+    "/purchasing/job-work/[id]": [
+      "@skipped"
+    ],
     "/purchasing/orders/[id]/preview": [
       "POST /api/v1/documents/generate/preview 0",
       "@error"
     ],
     "/reports/dashboards/[id]": [
       "GET /api/v1/dashboards/{id} 404"
+    ],
+    "/returns/[id]": [
+      "@skipped"
     ],
     "/s/[token]": [
       "GET /api/v1/public/shares/{id} 404"
