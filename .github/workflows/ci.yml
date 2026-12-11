@@ -321,18 +321,45 @@ jobs:
             build.log
           retention-days: 14
 
+  # Performance budgets (#137): build once (mock mode), then (1) per-route first-load JS against perf/budgets.json
+  # (scripts/check-bundle.mjs, deterministic, blocking) and (2) Lighthouse CI on five key screens (lighthouserc.json).
+  # The Lighthouse step runs on full runs only (15 runs). It is advisory (continue-on-error) until the dashboard's
+  # layout shift found by #137 is fixed; remove continue-on-error then to make it blocking.
+  perf:
+    needs: [changes, check]
+    if: needs.changes.outputs.mode != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_API_MODE: mock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: nextjs-perf-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('**/*.[jt]s', '**/*.[jt]sx', '**/*.json', '**/*.css', '!node_modules/**', '!.next/**') }}
+          restore-keys: nextjs-perf-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - name: JavaScript budget per route
+        run: pnpm check:bundle
+      - name: Lighthouse CI (LCP, CLS, TBT on five screens)
+        if: needs.changes.outputs.full_run == 'true'
+        continue-on-error: true
+        run: pnpm lhci
+
   # One result for the whole run: green only when every job that ran passed (skipped jobs were not needed).
   ci:
     if: always()
-    needs: [changes, check, e2e, smoke]
+    needs: [changes, check, e2e, smoke, perf]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Result
         run: |
           echo "mode: ${{ needs.changes.outputs.mode }}  full run: ${{ needs.changes.outputs.full_run }}"
-          echo "changes: ${{ needs.changes.result }}  check: ${{ needs.check.result }}  e2e: ${{ needs.e2e.result }}  smoke: ${{ needs.smoke.result }}"
-          for r in "${{ needs.changes.result }}" "${{ needs.check.result }}" "${{ needs.e2e.result }}" "${{ needs.smoke.result }}"; do
+          echo "changes: ${{ needs.changes.result }}  check: ${{ needs.check.result }}  e2e: ${{ needs.e2e.result }}  smoke: ${{ needs.smoke.result }}  perf: ${{ needs.perf.result }}"
+          for r in "${{ needs.changes.result }}" "${{ needs.check.result }}" "${{ needs.e2e.result }}" "${{ needs.smoke.result }}" "${{ needs.perf.result }}"; do
             case "$r" in success|skipped) ;; *) exit 1 ;; esac
           done
           [ "${{ needs.changes.result }}" = success ]
