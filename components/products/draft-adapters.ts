@@ -1,0 +1,54 @@
+// Put the fields of an AI draft (backend kind `product`) into the New product dialog. Form state only: nothing is
+// saved here. The caller has already dropped paths the person filled.
+import type { DraftField } from "@/lib/api/ai-drafts";
+import { normalizeHs } from "@/lib/api/products";
+
+/** The dialog's text inputs, by draft path. Everything else the draft names has no input and is left out. */
+const TEXT = ["sku", "name", "unit", "technical_name", "grade", "cas_number", "net_weight_per_unit", "weight_unit"] as const;
+
+/** Draft paths the dialog has no input for: not applied, and `is_dg` is never offered. */
+export const PRODUCT_DRAFT_UNUSED = ["description", "default_packing", "customs_description"] as const;
+
+export interface ProductFormValues {
+  sku: string;
+  name: string;
+  category: string;
+  unit: string;
+  hs_code: string;
+  hs_country: string;
+  origin_country: string;
+  cas_number: string;
+  technical_name: string;
+  grade: string;
+  net_weight_per_unit: string;
+  weight_unit: string;
+}
+
+/** Every filled input, in the create-body shape (never `is_dg`). */
+export function productDraftCurrent(d: ProductFormValues): Record<string, unknown> {
+  const keys: (keyof ProductFormValues)[] = ["sku", "name", "category", "unit", "hs_code", "hs_country", "origin_country", "cas_number", "technical_name", "grade", "net_weight_per_unit", "weight_unit"];
+  return Object.fromEntries(keys.map((k) => [k, d[k].trim()]).filter(([, v]) => v !== ""));
+}
+
+/**
+ * What a draft puts in the dialog: a patch of input values and the fields it used. `offered` is the whole draft: an HS
+ * code the person ticks brings the draft's HS country with it when the dialog's is still empty.
+ */
+export function applyProductDraft(fields: readonly DraftField[], offered: readonly DraftField[] = fields, form?: Pick<ProductFormValues, "hs_country">): { patch: Partial<Omit<ProductFormValues, "category">>; applied: DraftField[] } {
+  const patch: Partial<Omit<ProductFormValues, "category">> = {};
+  const applied: DraftField[] = [];
+  const taken = new Set<string>();
+  for (const f of fields) {
+    if ((TEXT as readonly string[]).includes(f.path)) patch[f.path as (typeof TEXT)[number]] = f.value;
+    else if (f.path === "origin_country" || f.path === "hs_country") patch[f.path] = f.value.toUpperCase();
+    else if (f.path === "hs_code") patch.hs_code = normalizeHs(f.value);
+    else continue;
+    applied.push(f);
+    taken.add(f.path);
+  }
+  if (taken.has("hs_code") && !taken.has("hs_country") && !(form?.hs_country ?? "").trim()) {
+    const c = offered.find((f) => f.path === "hs_country");
+    if (c) patch.hs_country = c.value.toUpperCase();
+  }
+  return { patch, applied };
+}

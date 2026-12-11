@@ -4,9 +4,14 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button, Checkbox, CountryPicker, Dialog, HSCodePicker, NumberInput, Select, TextInput, UnitPicker, useToast } from "@/components/ui";
+import { FormDraftButton } from "@/components/ai";
+import { useUiT } from "@/components/ui/i18n";
+import type { DraftField } from "@/lib/api/ai-drafts";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { useT } from "@/lib/i18n";
 import { checkProductDraft, normalizeCas, normalizeHs, productCreate, PRODUCT_CATEGORIES, type ProductCategory } from "@/lib/api/products";
 import { useCreateProduct } from "@/lib/api/products/hooks";
+import { applyProductDraft, productDraftCurrent } from "./draft-adapters";
 import { useApiFieldErrors, issuesByField, useApiErrorText, useIssueText, useLooseT } from "./shared";
 
 interface Draft {
@@ -35,7 +40,10 @@ export function NewProductDialog({ open, onClose }: { open: boolean; onClose: ()
   const issueText = useIssueText("products");
   const errorText = useApiErrorText("products");
   const fieldErrorsOf = useApiFieldErrors("products");
+  const ui = useUiT();
   const toast = useToast();
+  const outcome = useDraftOutcome();
+  const [drafted, setDrafted] = useState<DraftField[]>([]);
   const router = useRouter();
   const create = useCreateProduct();
   const [d, setD] = useState<Draft>(blank);
@@ -61,6 +69,8 @@ export function NewProductDialog({ open, onClose }: { open: boolean; onClose: ()
 
   const close = () => {
     if (dirty && !window.confirm(t("form.discardConfirm"))) return;
+    outcome.discarded();
+    setDrafted([]);
     setD(blank());
     setTouched({});
     setSubmitted(false);
@@ -90,6 +100,8 @@ export function NewProductDialog({ open, onClose }: { open: boolean; onClose: ()
         is_dg: d.is_dg,
       });
       const created = await create.mutateAsync(body);
+      outcome.saved(body);
+      setDrafted([]);
       toast(t("new.created", { sku: created.sku }), { tone: "ok", action: { label: t("new.open"), onClick: () => router.push(`/products/${created.id}`) } });
       if (another) {
         setD((x) => ({ ...blank(), category: x.category, unit: x.unit, origin_country: x.origin_country, hs_country: x.hs_country }));
@@ -148,6 +160,26 @@ export function NewProductDialog({ open, onClose }: { open: boolean; onClose: ()
         }}
         className="grid gap-x-4 gap-y-4 px-5 py-4 sm:grid-cols-2"
       >
+        <div className="col-span-full flex flex-col gap-1.5 empty:hidden">
+          <FormDraftButton
+            kind="product"
+            label={ui("ai.draft.button")}
+            className="max-md:min-h-11 max-md:w-full md:self-start"
+            outcome={outcome}
+            current={() => productDraftCurrent(d)}
+            apply={(picked, draft) => {
+              const r = applyProductDraft(picked, draft.fields, d);
+              setD((x) => ({ ...x, ...r.patch }));
+              setDrafted((prev) => [...prev.filter((p) => !r.applied.some((a) => a.path === p.path)), ...r.applied]);
+              return r.applied;
+            }}
+          />
+          {drafted.length > 0 && (
+            <p data-testid="product-draft-suggested" className="m-0 text-[12.5px] text-ink-3">
+              {ui("ai.suggestedValue", { value: drafted.map((f) => f.label).join(", ") })}
+            </p>
+          )}
+        </div>
         {formError && (
           <p role="alert" className="col-span-full m-0 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[13px] text-block-ink">
             {formError}

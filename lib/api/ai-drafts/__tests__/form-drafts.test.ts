@@ -159,9 +159,9 @@ describe("mock mode", () => {
   const err = (p: Promise<unknown>) => p.then(() => null, (e) => e as { status: number; code?: string });
 
   it("mock_ops_match_backend_rules", async () => {
-    // The kinds (FE #259 added sales_order and purchase_order), the source rules and the filled-path rule.
+    // The kinds (FE #259 added sales_order and purchase_order, FE #260 product, company_profile and registration), the source rules and the filled-path rule.
     const kinds = await callOp("list_ai_draft_kinds");
-    expect(kinds.map((k) => k.kind)).toEqual(["quotation", "party", "contact", "message", "sales_order", "purchase_order"]);
+    expect(kinds.map((k) => k.kind)).toEqual(["quotation", "party", "contact", "message", "sales_order", "purchase_order", "product", "company_profile", "registration"]);
     expect(await err(createFormDraft("quotation", { kind: "text", text: "x" }, {}, null).then(() => callOp("create_ai_draft", { body: { kind: "quotation" } })))).toMatchObject({ status: 422, code: "draft_source_required" });
     expect(await err(callOp("create_ai_draft", { body: { kind: "quotation", subject: { type: "quotation", id: DRAFT_ID } } }))).toMatchObject({ status: 422, code: "draft_source_required" });
     expect(await err(callOp("create_ai_draft", { body: { kind: "party", source: { text: "a", document_id: "d" } } }))).toMatchObject({ status: 422 });
