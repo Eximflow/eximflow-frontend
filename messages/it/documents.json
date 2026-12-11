@@ -387,7 +387,8 @@
       "newDraft": "Nuova bozza: finalizzala prima di unire",
       "nothing": "Nulla in questo set è non aggiornato",
       "itemFailed": "{item} non è stato redatto di nuovo: {reason}",
-      "stale": "Questo set è cambiato da quando l'ha aperto. Ricarichi per vedere l'ultima versione."
+      "stale": "Questo set è cambiato da quando l'ha aperto. Ricarichi per vedere l'ultima versione.",
+      "unchanged": "Nulla è cambiato in questi documenti da quando sono stati emessi, quindi non c'è nulla da redigere di nuovo"
     }
   },
   "courier": {

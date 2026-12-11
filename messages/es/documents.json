@@ -423,7 +423,8 @@
       "newDraft": "Nuevo borrador: finalízalo antes de unir",
       "nothing": "Nada en este juego está desactualizado",
       "itemFailed": "No se redactó de nuevo {item}: {reason}",
-      "stale": "Este juego cambió desde que lo abriste. Recarga para ver lo más reciente."
+      "stale": "Este juego cambió desde que lo abriste. Recarga para ver lo más reciente.",
+      "unchanged": "Nada cambió en estos documentos desde que se emitieron, así que no hay nada que redactar de nuevo"
     }
   },
   "courier": {

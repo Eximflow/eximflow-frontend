@@ -423,7 +423,8 @@
       "newDraft": "Bản nháp mới: hãy chốt trước khi gộp",
       "nothing": "Không có chứng từ nào trong bộ này bị lỗi thời",
       "itemFailed": "Không soạn lại được {item}: {reason}",
-      "stale": "Bộ chứng từ này đã thay đổi kể từ khi bạn mở. Hãy tải lại để xem bản mới nhất."
+      "stale": "Bộ chứng từ này đã thay đổi kể từ khi bạn mở. Hãy tải lại để xem bản mới nhất.",
+      "unchanged": "Các chứng từ này không thay đổi kể từ khi phát hành nên không có gì cần soạn lại"
     }
   },
   "courier": {

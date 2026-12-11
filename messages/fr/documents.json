@@ -423,7 +423,8 @@
       "newDraft": "Nouveau brouillon : à finaliser avant la fusion",
       "nothing": "Rien n’est obsolète dans ce jeu",
       "itemFailed": "{item} n’a pas été rédigé de nouveau : {reason}",
-      "stale": "Ce jeu a changé depuis que vous l’avez ouvert. Rechargez pour voir la dernière version."
+      "stale": "Ce jeu a changé depuis que vous l’avez ouvert. Rechargez pour voir la dernière version.",
+      "unchanged": "Rien n’a changé dans ces documents depuis leur émission, il n’y a donc rien à rédiger de nouveau"
     }
   },
   "courier": {

@@ -423,7 +423,8 @@
       "newDraft": "Draf baharu: muktamadkan sebelum digabung",
       "nothing": "Tiada dokumen dalam set ini yang tidak terkini",
       "itemFailed": "{item} tidak disediakan semula: {reason}",
-      "stale": "Set ini telah berubah sejak anda membukanya. Muat semula untuk melihat yang terkini."
+      "stale": "Set ini telah berubah sejak anda membukanya. Muat semula untuk melihat yang terkini.",
+      "unchanged": "Tiada perubahan pada dokumen ini sejak dikeluarkan, jadi tiada apa yang perlu disediakan semula"
     }
   },
   "courier": {

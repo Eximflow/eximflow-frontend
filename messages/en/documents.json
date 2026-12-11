@@ -423,7 +423,8 @@
       "newDraft": "New draft: finalise before merging",
       "nothing": "Nothing in this set is out of date",
       "itemFailed": "{item} wasn't redrafted: {reason}",
-      "stale": "This set changed since you opened it. Reload to see the latest."
+      "stale": "This set changed since you opened it. Reload to see the latest.",
+      "unchanged": "Nothing changed in these documents since they were issued, so there is nothing to redraft"
     }
   },
   "courier": {

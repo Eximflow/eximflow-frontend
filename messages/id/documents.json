@@ -423,7 +423,8 @@
       "newDraft": "Draf baru: finalkan sebelum digabung",
       "nothing": "Tidak ada dokumen di set ini yang tidak mutakhir",
       "itemFailed": "{item} tidak dibuat ulang: {reason}",
-      "stale": "Set ini berubah sejak Anda membukanya. Muat ulang untuk melihat yang terbaru."
+      "stale": "Set ini berubah sejak Anda membukanya. Muat ulang untuk melihat yang terbaru.",
+      "unchanged": "Tidak ada yang berubah pada dokumen ini sejak diterbitkan, jadi tidak ada yang perlu dibuat ulang"
     }
   },
   "courier": {

@@ -423,7 +423,8 @@
       "newDraft": "Yeni taslak: birleştirmeden önce kesinleştirin",
       "nothing": "Bu sette güncel olmayan belge yok",
       "itemFailed": "{item} yeniden hazırlanamadı: {reason}",
-      "stale": "Bu set siz açtığınızdan beri değişti. En günceli görmek için yeniden yükleyin."
+      "stale": "Bu set siz açtığınızdan beri değişti. En günceli görmek için yeniden yükleyin.",
+      "unchanged": "Bu belgelerde düzenlendikten sonra değişen bir şey yok, yeniden hazırlanacak bir şey yok"
     }
   },
   "courier": {

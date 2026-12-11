@@ -423,7 +423,8 @@
       "newDraft": "Novo rascunho: finalize antes de unificar",
       "nothing": "Nada neste conjunto está desatualizado",
       "itemFailed": "{item} não foi refeito: {reason}",
-      "stale": "Este conjunto mudou desde que você o abriu. Recarregue para ver a versão mais recente."
+      "stale": "Este conjunto mudou desde que você o abriu. Recarregue para ver a versão mais recente.",
+      "unchanged": "Nada mudou nestes documentos desde a emissão, então não há nada para refazer"
     }
   },
   "courier": {

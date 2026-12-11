@@ -423,7 +423,8 @@
       "newDraft": "Neuer Entwurf: vor dem Zusammenführen finalisieren",
       "nothing": "Nichts in diesem Satz ist veraltet",
       "itemFailed": "{item} wurde nicht neu erstellt: {reason}",
-      "stale": "Dieser Satz hat sich geändert, seit Sie ihn geöffnet haben. Laden Sie neu, um den aktuellen Stand zu sehen."
+      "stale": "Dieser Satz hat sich geändert, seit Sie ihn geöffnet haben. Laden Sie neu, um den aktuellen Stand zu sehen.",
+      "unchanged": "An diesen Dokumenten hat sich seit der Ausstellung nichts geändert, es gibt nichts neu zu erstellen"
     }
   },
   "courier": {
