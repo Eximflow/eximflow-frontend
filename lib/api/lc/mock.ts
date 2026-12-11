@@ -9,6 +9,7 @@
 import { mockPage } from "@/lib/api/core/mock";
 import { defineMockOp } from "@/lib/api/core/ops";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
+import { mockPurchasingApi } from "@/lib/api/purchasing/mock";
 import { SALES_ORDERS, newId, salesOrderRef, shipmentFacts, shipmentRef } from "@/lib/api/customs/directory";
 import { actorId, conflict, ensureVersion, hasDependents, notFound, nowIso, requireIfMatch, requirePermission, run, todayIso, unprocessable } from "@/lib/api/customs/mock-support";
 import type { LettersOfCreditApi } from "./api";
@@ -16,7 +17,7 @@ import { allowedTargets, amendmentChanges, amendmentTouchesClauses, applyAmendme
 import { buildLc, db, findLc, liveLinks, scrutinyStale, submissionsUnder, writeClauses, type LcRecord } from "./mock-db";
 import { MT700ParseError, parseMt707 } from "./mt700";
 import { TERM_FIELDS } from "./logic";
-import type { Drawing, LCAmendment, LCCreateInput, LCLink, LetterOfCredit, Scrutiny, ScrutinyItem, Utilisation } from "./types";
+import type { Drawing, LCAmendment, LCApplicationSubmitted, LCCreateInput, LCFromPurchaseOrder, LCLink, LetterOfCredit, PresentationReceived, PresentationReceivedCreate, PresentationUnderReview, Scrutiny, ScrutinyItem, Utilisation } from "./types";
 
 const STATUS_LABELS: Record<string, string> = {
   draft_received: "Draft received",
@@ -28,6 +29,9 @@ const STATUS_LABELS: Record<string, string> = {
   expired: "Expired",
   closed: "Closed",
   cancelled: "Cancelled",
+  application_draft: "Application draft",
+  applied: "Applied to the bank",
+  issued: "Issued",
 };
 
 const FLAG_LABELS: Record<string, string> = {
@@ -120,7 +124,7 @@ export function readLc(rec: LcRecord, detail = false): LetterOfCredit {
     utilised_amount: u.drawn,
     balance: u.balance,
     links: linksOf(lc.id),
-    transitions: detail ? allowedTargets(lc.status, { expiryDate: lc.expiry_date, today, drawings: drawingCounts(drawingsOf(lc.id)) }) : [],
+    transitions: detail ? allowedTargets(lc.status, { expiryDate: lc.expiry_date, today, drawings: drawingCounts(drawingsOf(lc.id)), role: lc.role }) : [],
   };
 }
 
@@ -232,9 +236,15 @@ function create(body: LCCreateInput): LetterOfCredit {
   return readLc(rec, true);
 }
 
+/** Import LCs (we apply) are a finance matter; export LCs we receive are trade work. */
+function requireWrite(rec: LcRecord) {
+  if (rec.lc.role === "applicant") requirePermission("finance:write");
+  else requirePermission("trade:write");
+}
+
 function update(id: string, body: Record<string, unknown>, version: number): LetterOfCredit {
-  requirePermission("trade:write");
   const rec = requireLc(id);
+  requireWrite(rec);
   ensureOpen(rec);
   ensureVersion(version, rec.lc.version);
   const changes: Record<string, unknown> = {};
@@ -255,13 +265,13 @@ function update(id: string, body: Record<string, unknown>, version: number): Let
   return readLc(rec, true);
 }
 
-function transition(id: string, body: { to: LetterOfCredit["status"]; reason?: string | null }, version: number): LetterOfCredit {
-  requirePermission("trade:write");
+function transition(id: string, body: { to: LetterOfCredit["status"]; reason?: string | null }, version: number): LetterOfCredit | LCApplicationSubmitted {
   const rec = requireLc(id);
+  requireWrite(rec);
   ensureVersion(version, rec.lc.version);
   const drawings = drawingsOf(id);
   const current = rec.lc.status;
-  const code = transitionRefusal(current, body.to, { reason: body.reason, expiryDate: rec.lc.expiry_date, today: todayIso(), drawings: drawingCounts(drawings) });
+  const code = transitionRefusal(current, body.to, { reason: body.reason, expiryDate: rec.lc.expiry_date, today: todayIso(), drawings: drawingCounts(drawings), role: rec.lc.role });
   if (code === "has_drawings") {
     const refs = drawings.filter((d) => d.status !== "cancelled" && d.status !== "refused").map((d) => d.ref);
     hasDependents("Bank submissions are drawn under this LC; cancel or refuse them first.", [{ subject_type: "bank_submission", label: "Bank submissions", count: refs.length, refs: refs.slice(0, 5) }]);
@@ -274,6 +284,16 @@ function transition(id: string, body: { to: LetterOfCredit["status"]; reason?: s
       not_expired: "This LC hasn't reached its expiry date yet.",
     };
     conflict(copy[code], code, { from: current, to: body.to });
+  }
+  if (body.to === "issued" && (!rec.lc.lc_number || !rec.lc.issue_date)) {
+    unprocessable("Enter the bank's LC number and the issue date first.", "issue_details_required", { missing: [!rec.lc.lc_number && "lc_number", !rec.lc.issue_date && "issue_date"].filter(Boolean) });
+  }
+  if (body.to === "applied") {
+    // submit_lc_application is never automatic: the backend sends the application to Approvals (202) and the LC
+    // stays application_draft until a person approves it (`approveLcApplication` plays that in tests).
+    const approvalId = newId("apr");
+    emit("letter_of_credit.application_submitted", id, { lc_number: rec.lc.lc_number, approval_id: approvalId });
+    return { approval_id: approvalId, status: rec.lc.status };
   }
   rec.lc = { ...rec.lc, status: body.to, status_reason: body.reason ?? null, status_changed_at: nowIso(), updated_at: nowIso(), version: rec.lc.version + 1 };
   emit("letter_of_credit.status_changed", id, { lc_number: rec.lc.lc_number, from: current, to: body.to, ...(body.reason ? { reason: body.reason } : {}) });
@@ -384,6 +404,119 @@ function unlink(id: string, linkId: string): void {
 }
 
 /* ------------------------------------------------------------------ */
+/* import LCs: the application and the presentations received           */
+/* ------------------------------------------------------------------ */
+
+type PoForLc = Awaited<ReturnType<typeof mockPurchasingApi.get>>;
+
+function applyFromPo(po: PoForLc, body: LCFromPurchaseOrder): LetterOfCredit {
+  if (po.trade_direction !== "import") unprocessable("An LC application is for an import purchase order.", "purchase_order_not_import");
+  if (po.pricing_status !== "complete" || !po.supplier_id) unprocessable("Price every line of the purchase order first.", "purchase_order_not_priced");
+  const id = newId("lc");
+  const today = todayIso();
+  if (body.expiry_date < today) unprocessable("The expiry date can't be in the past.", "expiry_in_past");
+  if (body.latest_shipment_date && body.latest_shipment_date > body.expiry_date) unprocessable("The latest shipment date must be on or before the expiry date.", "dates_inconsistent");
+  const { lc, raw_text } = buildLc({
+    id,
+    status: "application_draft",
+    mt700: null,
+    createdAt: nowIso(),
+    importFields: { role: "applicant", purchase_order_id: po.id, purchase_order_ref: po.ref, beneficiary_party_id: po.supplier_id, beneficiary_party_name: po.supplier_name },
+    manual: {
+      lc_number: null,
+      expiry_date: body.expiry_date,
+      expiry_place: body.expiry_place ?? null,
+      latest_shipment_date: body.latest_shipment_date ?? null,
+      currency: po.currency,
+      amount: po.total_amount,
+      presentation_days: 21,
+      applicant: "MERIDIAN EXPORTS PRIVATE LIMITED",
+      beneficiary: po.supplier_name,
+      port_of_loading: po.port_of_loading ?? null,
+      port_of_discharge: po.port_of_discharge ?? null,
+      goods_description: po.lines.map((l) => l.description).join("\n") || null,
+    },
+  });
+  const rec: LcRecord = { lc, raw_text, scrutiny_version: 0, scrutiny: {} };
+  db.lcs.unshift(rec);
+  emit("letter_of_credit.application_drafted", id, { purchase_order_id: po.id });
+  return readLc(rec, true);
+}
+
+function requirePresentation(id: string): PresentationReceived {
+  const p = db.presentationsReceived.find((x) => x.id === id);
+  if (!p) notFound("Presentation not found.");
+  return p;
+}
+
+function recordPresentation(lcId: string, body: PresentationReceivedCreate): PresentationReceived {
+  requirePermission("finance:write");
+  const rec = requireLc(lcId);
+  if (rec.lc.role !== "applicant") conflict("Presentations received are for import LCs.", "lc_not_applicant");
+  if (rec.lc.status !== "issued") conflict("The LC isn't issued yet.", "lc_not_issued", { status: rec.lc.status });
+  if (Number(body.amount) <= 0) unprocessable("The amount must be above zero.", "amount_invalid");
+  const now = nowIso();
+  const discrepancies = body.discrepancies ?? [];
+  const p: PresentationReceived = {
+    id: newId("lcpr"),
+    letter_of_credit_id: lcId,
+    lc_number: rec.lc.lc_number,
+    reference: body.reference,
+    amount: String(body.amount),
+    currency: body.currency,
+    notified_on: body.notified_on,
+    decision_due_on: body.decision_due_on ?? null,
+    documents: body.documents ?? [],
+    discrepancies,
+    discrepant: discrepancies.length > 0,
+    status: "received",
+    approval_id: null,
+    available_balance: null,
+    exceeds_available: false,
+    decided_at: null,
+    decision_reason: null,
+    due_date: null,
+    outgoing_payment_id: null,
+    outgoing_payment_ref: null,
+    created_at: now,
+    updated_at: now,
+    version: 1,
+  };
+  db.presentationsReceived.unshift(p);
+  emit("letter_of_credit.presentation_received", lcId, { reference: p.reference });
+  return p;
+}
+
+function decidePresentation(id: string, body: { decision: "accept" | "refuse"; reason?: string | null }, version: number): PresentationReceived | PresentationUnderReview {
+  requirePermission("finance:write");
+  const p = requirePresentation(id);
+  ensureVersion(version, p.version);
+  if (p.status !== "received") conflict("This presentation has already been decided.", "presentation_not_decidable", { status: p.status });
+  const reason = (body.reason ?? "").trim();
+  if (body.decision === "refuse" && !reason) unprocessable("Give a reason for refusing the documents.", "reason_required");
+  const now = nowIso();
+  if (body.decision === "accept" && p.discrepant) {
+    // Never automatic: accepting discrepant documents commits payment, so a person approves it in Approvals.
+    const approvalId = newId("apr");
+    Object.assign(p, { status: "under_review", approval_id: approvalId, updated_at: now, version: p.version + 1 });
+    return { approval_id: approvalId, status: "under_review" };
+  }
+  Object.assign(p, { status: body.decision === "accept" ? "accepted" : "refused", decision_reason: reason || null, decided_at: now, updated_at: now, version: p.version + 1 });
+  return p;
+}
+
+function makePayable(id: string, dueDate: string | null, version: number): PresentationReceived {
+  requirePermission("finance:write");
+  const p = requirePresentation(id);
+  ensureVersion(version, p.version);
+  if (p.status !== "accepted") conflict("Only accepted documents can be made payable.", "presentation_not_payable", { status: p.status });
+  if (!dueDate) unprocessable("Choose the date the payment is due.", "due_date_required");
+  const paymentId = newId("op");
+  Object.assign(p, { status: "payable", due_date: dueDate, outgoing_payment_id: paymentId, outgoing_payment_ref: `OP-${paymentId.slice(-6).toUpperCase()}`, updated_at: nowIso(), version: p.version + 1 });
+  return p;
+}
+
+/* ------------------------------------------------------------------ */
 /* the adapter                                                         */
 /* ------------------------------------------------------------------ */
 
@@ -391,7 +524,9 @@ export const lcMock: LettersOfCreditApi = {
   list: (query = {}) =>
     run(() => {
       requirePermission("trade:read");
+      // The mock's register always sends `role`; a caller that doesn't gets the export LCs, as before import LCs.
       const rows = db.lcs
+        .filter((r) => r.lc.role === (query.role ?? "beneficiary"))
         .filter((r) => !query.status || r.lc.status === query.status)
         .filter((r) => !query.shipment_id || r.lc.shipment_id === query.shipment_id || liveLinks(r.lc.id).some((l) => l.subject_type === "shipment" && l.subject_id === query.shipment_id))
         .sort((a, b) => (a.lc.created_at < b.lc.created_at ? 1 : -1))
@@ -405,7 +540,7 @@ export const lcMock: LettersOfCreditApi = {
     }),
   create: (body) => run(() => create(body)),
   update: (id, body, version) => run(() => update(id, body as Record<string, unknown>, version)),
-  transition: (id, body, version) => run(() => transition(id, body, version)),
+  transition: (id, body, version) => run(() => transition(id, body, version) as LetterOfCredit),
   amendments: (id) =>
     run(() => {
       requirePermission("trade:read");
@@ -436,7 +571,34 @@ export const lcMock: LettersOfCreditApi = {
       requirePermission("trade:read");
       return utilisationRead(requireLc(id));
     }),
+  applyFromPurchaseOrder: async (poIdValue, body) => {
+    requirePermission("finance:write");
+    const po = await mockPurchasingApi.get(poIdValue);
+    return run(() => applyFromPo(po, body));
+  },
+  submitApplication: (id, version) =>
+    run(() => {
+      const rec = requireLc(id);
+      if (rec.lc.role !== "applicant") conflict("Only an import LC has an application.", "illegal_transition", { from: rec.lc.status, to: "applied" });
+      return transition(id, { to: "applied" }, version) as LCApplicationSubmitted;
+    }),
+  presentationsReceived: (id) =>
+    run(() => {
+      requirePermission("finance:read");
+      requireLc(id);
+      return db.presentationsReceived.filter((p) => p.letter_of_credit_id === id).sort((a, b) => (a.notified_on < b.notified_on ? 1 : -1));
+    }),
+  recordPresentationReceived: (id, body) => run(() => recordPresentation(id, body)),
+  decidePresentationReceived: (presentationId, body, version) => run(() => decidePresentation(presentationId, body, version)),
+  makePresentationPayable: (presentationId, dueDate, version) => run(() => makePayable(presentationId, dueDate, version)),
 };
+
+/** What a person's approval of the application does (tests and the demo): the LC moves to `applied`. */
+export function approveLcApplication(id: string): void {
+  const rec = requireLc(id);
+  if (rec.lc.status !== "application_draft") conflict("The application isn't waiting for approval.", "illegal_transition", { status: rec.lc.status });
+  rec.lc = { ...rec.lc, status: "applied", status_changed_at: nowIso(), updated_at: nowIso(), version: rec.lc.version + 1 };
+}
 
 let registered = false;
 
@@ -448,7 +610,14 @@ export function registerLcMockOps(): void {
   defineMockOp("get_letter_of_credit", ({ path }) => lcMock.get(path!.letter_of_credit_id));
   defineMockOp("create_letter_of_credit", ({ body }) => lcMock.create(body!));
   defineMockOp("update_letter_of_credit", ({ path, body, ifMatch }) => lcMock.update(path!.letter_of_credit_id, body!, requireIfMatch(ifMatch)));
-  defineMockOp("transition_letter_of_credit", ({ path, body, ifMatch }) => lcMock.transition(path!.letter_of_credit_id, body!, requireIfMatch(ifMatch)));
+  defineMockOp("transition_letter_of_credit", ({ path, body, ifMatch }) =>
+    body!.to === "applied" ? (lcMock.submitApplication(path!.letter_of_credit_id, requireIfMatch(ifMatch)) as never) : lcMock.transition(path!.letter_of_credit_id, body!, requireIfMatch(ifMatch)),
+  );
+  defineMockOp("create_import_lc_from_po", ({ path, body }) => lcMock.applyFromPurchaseOrder(path!.purchase_order_id, body!));
+  defineMockOp("list_lc_presentations_received", ({ path }) => lcMock.presentationsReceived(path!.letter_of_credit_id));
+  defineMockOp("create_lc_presentation_received", ({ path, body }) => lcMock.recordPresentationReceived(path!.letter_of_credit_id, body!));
+  defineMockOp("decide_lc_presentation_received", ({ path, body, ifMatch }) => lcMock.decidePresentationReceived(path!.presentation_id, body!, requireIfMatch(ifMatch)) as never);
+  defineMockOp("set_lc_presentation_payable", ({ path, body, ifMatch }) => lcMock.makePresentationPayable(path!.presentation_id, body?.due_date ?? null, requireIfMatch(ifMatch)));
   defineMockOp("list_lc_amendments", ({ path }) => lcMock.amendments(path!.letter_of_credit_id));
   defineMockOp("add_lc_amendment", ({ path, body }) => lcMock.addAmendment(path!.letter_of_credit_id, body!));
   defineMockOp("accept_lc_amendment", ({ path, body }) => lcMock.acceptAmendment(path!.letter_of_credit_id, path!.amendment_id, body?.note));

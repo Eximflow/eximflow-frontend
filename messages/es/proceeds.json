@@ -217,6 +217,32 @@
       "rejected": "El banco rechazó la solicitud.",
       "withdrawn": "Detén la solicitud. No se puede deshacer.",
       "draft": "Vuelve a un borrador que todavía puedes cambiar."
+    },
+    "waiting": "Esperando aprobación",
+    "warningsLabel": "Notas",
+    "noRules": "Su paquete de país aún no tiene reglas de solicitud",
+    "askBank": "Pedir al banco: {kind}",
+    "letterDrafted": "Carta de {ref} redactada",
+    "draftLetterAction": "Redactar carta",
+    "redraftLetter": "Redactar la carta de nuevo",
+    "sendAction": "Enviar a aprobación",
+    "sendTitle": "Enviar {ref} al banco",
+    "sendDescription": "Elija el banco y quién recibe la carta. Pasa por Aprobaciones antes de enviarse.",
+    "bank": "Banco",
+    "bankRequired": "Elija el banco",
+    "contacts": "Enviar a",
+    "contactsRequired": "Elija al menos un contacto",
+    "message": "Nota de acompañamiento",
+    "sentToast": "Enviado a aprobación",
+    "sentToastBody": "La carta llega al banco cuando se apruebe.",
+    "bankReferenceRequired": "Introduzca la referencia del banco",
+    "decisionNote": "Nota",
+    "warn": {
+      "above_pack_limit": "Por encima del límite que el banco suele permitir",
+      "limit_not_checked": "No pudimos comprobarlo con el límite del banco",
+      "source": "fuente",
+      "newTab": "(se abre en una pestaña nueva)",
+      "detail": "Solicitado {actual} {unit}; límite {limit} {unit}"
     }
   },
   "incentive": {

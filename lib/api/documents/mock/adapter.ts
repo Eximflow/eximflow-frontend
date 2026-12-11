@@ -89,7 +89,7 @@ export const mockDocumentsApi: DocumentsApi = {
   documentSet: (id) => run(() => s.getSet(id)),
   createDocumentSet: (body, opts = {}) => run(() => s.createSet(body, opts.idempotencyKey)),
   updateDocumentSet: (id, body, opts) => run(() => s.updateSet(id, body, opts.ifMatch)),
-  mergeDocumentSet: (id) => run(() => s.mergeSet(id)),
+  mergeDocumentSet: (id, opts = {}) => run(() => s.mergeSet(id, opts.ifMatch)),
   sendDocumentSet: (id, body, opts = {}) => run(() => s.sendSet(id, body, opts.idempotencyKey)),
   archiveDocumentSet: (id, opts) => run(() => s.archiveSet(id, opts.ifMatch)),
 

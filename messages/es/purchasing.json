@@ -719,5 +719,9 @@
     "available": "Disponible",
     "on_hold": "En espera",
     "reversed": "Revertido"
+  },
+  "draftAi": {
+    "button": "Redactar con IA",
+    "suggested": "Sugerido por IA: {fields}. Revíselo antes de guardar."
   }
 }

@@ -138,6 +138,10 @@
     "purchasing": {
       "label": "Purchasing",
       "description": "Matching tolerances, over-receipt and expiry alerts"
+    },
+    "holidays": {
+      "label": "Business days and holidays",
+      "description": "Holidays per country, your own additions and removals, and a business-day calculator"
     }
   },
   "home": {
@@ -1916,5 +1920,102 @@
     },
     "summary": "Signing certificate: {holder} · valid until {date}",
     "unavailable": "Signing certificate unavailable"
+  },
+  "holidays": {
+    "intro": "Deadlines, due dates and invoice checks count business days. Add a holiday that was announced, or mark one your port works through. The change applies from now on and is kept in the audit log.",
+    "readOnly": "Owners and admins change holidays.",
+    "country": "Country",
+    "year": "Year",
+    "noCountries": "Your workspace has no countries yet. Choose a home country in Company first.",
+    "noCalendar": {
+      "title": "No holiday calendar for {country} yet",
+      "body": "Only Saturdays and Sundays count as non-working days until you add holidays. Add the days your port or office closes."
+    },
+    "listTitle": "Holidays in {country}, {year}",
+    "count": "{count, plural, one {# holiday} other {# holidays}}",
+    "list": "Holidays",
+    "empty": {
+      "title": "No holidays listed",
+      "body": "Nothing is listed for this country and year. Add a holiday if one has been announced."
+    },
+    "add": "Add a holiday",
+    "remove": "Remove",
+    "removeAria": "Remove {name} on {day}",
+    "undo": "Undo",
+    "undoAria": "Undo the change for {name} on {day}",
+    "restore": "Restore",
+    "restoreAria": "Restore {name} on {day}",
+    "source": {
+      "library": "Library",
+      "workspace": "Your workspace",
+      "removed": "Removed by your workspace"
+    },
+    "added": "{day} added as a holiday",
+    "removed": "{name} removed from the calendar",
+    "undone": "{day} is back to its library setting",
+    "undoTitle": "Undo this change for {name}?",
+    "undoBody": "The day goes back to the library calendar. Deadlines that already use it are recalculated.",
+    "undoConfirm": "Undo change",
+    "restoreTitle": "Restore {name}?",
+    "restoreBody": "The day counts as a holiday again. Deadlines that already use it are recalculated.",
+    "restoreConfirm": "Restore holiday",
+    "dialog": {
+      "addTitle": "Add a holiday",
+      "addBody": "For {country}. Add a holiday that was announced or one the library does not know.",
+      "addConfirm": "Add holiday",
+      "removeTitle": "Work through {name}",
+      "removeBody": "{day} stops counting as a holiday for your workspace. The reason is kept in the audit log.",
+      "removeConfirm": "Remove from calendar",
+      "day": "Date",
+      "nameReason": "Name and reason",
+      "nameReasonHint": "For example: Eid al-Fitr (announced)",
+      "reason": "Reason",
+      "reasonHint": "For example: the port works on this day"
+    },
+    "errors": {
+      "dayRequired": "Choose a date.",
+      "dayYear": "Choose a date in {year}.",
+      "reasonRequired": "Enter a reason: it is kept in the audit log.",
+      "exists": "Your workspace already has a change for this day. Undo it first."
+    },
+    "calc": {
+      "title": "Business days from a date",
+      "intro": "Count from a date in {country}, skipping weekends and holidays.",
+      "from": "From",
+      "days": "Business days",
+      "go": "Calculate",
+      "result": "{days, plural, one {# business day} other {# business days}} after {from} is {date}",
+      "weekendsOnly": "No holiday calendar for this country, so only Saturdays and Sundays were skipped.",
+      "failed": "We could not work that out. Try again."
+    },
+    "reasonLine": "Reason: {reason}"
+  },
+  "eInvoicing": {
+    "title": "E-invoicing",
+    "intro": "Say which e-invoicing schemes of each entity's country apply to it, and since when. Invoice checks and deadlines use your answer.",
+    "readOnly": "Owners and admins change e-invoicing answers.",
+    "noAccess": "You need access to workspace settings to see e-invoicing.",
+    "noEntities": "No legal entities yet.",
+    "noSchemes": "No e-invoicing schemes for {country} yet.",
+    "list": "E-invoicing schemes of {name}",
+    "issuedThrough": "Issued through {name}",
+    "phases": "Phases of {name}",
+    "phase": "From {date}: {scope}",
+    "phaseWithThreshold": "From {date}: {scope} (threshold {amount})",
+    "unansweredHint": "Not answered: invoice checks cannot tell whether this scheme applies.",
+    "choice": "Is this entity in scope of {name}?",
+    "state": {
+      "in": "In scope",
+      "inSince": "In scope since {date}",
+      "out": "Not in scope",
+      "unanswered": "Not answered"
+    },
+    "since": "In scope since",
+    "basis": "Basis",
+    "basisHint": "Why it applies, for example turnover above the threshold.",
+    "basisLine": "Basis: {basis}",
+    "save": "Save",
+    "saved": "{name} saved",
+    "sinceRequired": "Enter the date this entity came into scope."
   }
 }

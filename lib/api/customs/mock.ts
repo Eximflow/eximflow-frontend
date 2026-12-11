@@ -146,9 +146,16 @@ function seedJobs(): JobRecord[] {
 const state: CustomsDb = { declarations: seedDeclarations(), jobs: seedJobs() };
 
 /** Back to the seeded demo (tests, the demo's reset). */
+const resetHooks: (() => void)[] = [];
+/** Run `fn` whenever the customs mock database is reset (state kept beside it, e.g. drafted notes). */
+export function onCustomsReset(fn: () => void): void {
+  resetHooks.push(fn);
+}
+
 export function resetCustomsDb(): void {
   state.declarations = seedDeclarations();
   state.jobs = seedJobs();
+  for (const fn of resetHooks) fn();
 }
 
 /* ------------------------------------------------------------------ */

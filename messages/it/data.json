@@ -256,5 +256,133 @@
     "running": "Un'esportazione è già in preparazione. Attenda che sia completata.",
     "listsNote": "Le serve solo un elenco?",
     "listsLink": "Usi Esporta su quell'elenco."
+  },
+  "accounting": {
+    "intro": "Fatture, note di credito, note di debito, clienti e ricevute vengono inviati a {provider} quando sono definitivi. Tutto ciò che è stato inviato è elencato qui sotto.",
+    "readOnly": "Puoi vedere come è configurato. Collegare, abbinare e reinviare richiedono il permesso di gestire le integrazioni.",
+    "connect": "Collega {provider}",
+    "disconnect": "Scollega",
+    "disconnectTitle": "Scollegare {provider}?",
+    "disconnectBody": "La sincronizzazione si ferma e l'accesso viene dimenticato. Il registro di sincronizzazione resta e ciò che è già nella tua contabilità non cambia.",
+    "disconnected": "{provider} scollegato",
+    "state": {
+      "not_connected": "Non collegato",
+      "connected": "Collegato",
+      "needs_reconnect": "Da ricollegare"
+    },
+    "status": {
+      "title": "Connessione",
+      "lastSuccess": "Ultimo invio {when}",
+      "neverSent": "Non è stato ancora inviato nulla",
+      "organisation": "Organizzazione",
+      "notConnected": "Non collegato",
+      "connectedSince": "Collegato",
+      "queued": "In coda",
+      "waiting": "In attesa di un abbinamento",
+      "failed": "Non riuscito",
+      "doneToday": "Inviati oggi"
+    },
+    "reconnect": {
+      "title": "Ricollega {provider} per continuare a sincronizzare",
+      "body": "{provider} richiede di accedere di nuovo. Le registrazioni restano in attesa e vengono inviate dopo il ricollegamento.",
+      "action": "Ricollega {provider}"
+    },
+    "blocked": {
+      "title": "Scollega prima {current}",
+      "open": "Apri {current}"
+    },
+    "return": {
+      "connected": "{provider} collegato",
+      "errorTitle": "{provider} non è stato collegato",
+      "errors": {
+        "oauth_state_invalid": "Il link di accesso è scaduto o è già stato usato. Collega di nuovo.",
+        "oauth_denied": "L'accesso non è stato consentito nella pagina di accesso. Collega di nuovo e consenti l'accesso.",
+        "oauth_exchange_failed": "La pagina di accesso del fornitore non ha accettato il collegamento. Collega di nuovo.",
+        "oauth_failed": "Non è stato possibile completare il collegamento. Prova a collegare di nuovo.",
+        "accounting_already_connected": "Scollega prima l'altra contabilità, poi collega questa.",
+        "unknown_provider": "Questo non è un servizio di contabilità a cui EximFlow si collega.",
+        "other": "Qualcosa è andato storto durante il collegamento. Riprova."
+      }
+    },
+    "map": {
+      "title": "Abbinamento",
+      "meta": "Scegli come si chiama in {provider} ogni conto, imposta e articolo di EximFlow.",
+      "groups": {
+        "accounts": "Conti",
+        "taxes": "Imposte",
+        "items": "Articoli",
+        "bank_accounts": "Conti bancari"
+      },
+      "accountKeys": {
+        "export_sales": "Vendite export",
+        "domestic_sales": "Vendite nazionali",
+        "credit_notes": "Note di credito",
+        "debit_notes": "Note di debito",
+        "bank_charges": "Spese bancarie"
+      },
+      "itemKeys": {
+        "sales": "Merci vendute in fattura"
+      },
+      "taxDefault": "Fatture senza trattamento fiscale",
+      "bankDefault": "Qualsiasi altro conto bancario",
+      "choose": "Scegli in {provider}",
+      "noOptions": "Niente da scegliere in {provider}",
+      "missingTitle": "Ancora da abbinare",
+      "waitingNote": "{count, plural, one {# registrazione attende un abbinamento e parte all'invio dopo il salvataggio.} other {# registrazioni attendono un abbinamento e partono all'invio dopo il salvataggio.}}",
+      "save": "Salva abbinamento",
+      "saveWaiting": "Salva e invia {count, plural, one {# registrazione in attesa} other {# registrazioni in attesa}}",
+      "saved": "Abbinamento salvato",
+      "conflict": "Qualcuno ha modificato questo abbinamento dopo che lo hai caricato. Ricarica per vedere la sua versione.",
+      "reload": "Ricarica",
+      "optionsFailed": "Non è stato possibile caricare l'elenco dei conti {provider}.",
+      "optionsRetry": "Riprova"
+    },
+    "log": {
+      "title": "Registro di sincronizzazione",
+      "meta": "Tutto ciò che è stato inviato o è in attesa di invio, dal più recente.",
+      "filter": "Filtra per stato",
+      "filters": {
+        "all": "Tutti",
+        "waiting": "In attesa",
+        "failed": "Non riuscito",
+        "pending": "In coda",
+        "done": "Inviati"
+      },
+      "empty": "Non è stato ancora inviato nulla.",
+      "emptyFiltered": "Nessuna registrazione con questo stato.",
+      "more": "Carica altro",
+      "retry": "Riprova",
+      "retried": "Nuovo invio di {ref}",
+      "notRetryable": "Questa registrazione non può essere reinviata. Forse è già stata inviata o annullata.",
+      "attempts": "{count} tentativi",
+      "recordTypes": {
+        "contact": "Cliente",
+        "invoice": "Fattura",
+        "credit_note": "Nota di credito",
+        "debit_note": "Nota di debito",
+        "payment": "Ricevuta"
+      },
+      "actions": {
+        "create": "Crea",
+        "update": "Aggiorna",
+        "void": "Storna"
+      },
+      "statuses": {
+        "pending": "In coda",
+        "waiting": "In attesa",
+        "sending": "Invio in corso",
+        "done": "Inviato",
+        "failed": "Non riuscito",
+        "cancelled": "Annullato"
+      }
+    },
+    "card": {
+      "about": "Registra fatture, note di credito e ricevute in {provider}.",
+      "setUp": "Configura {provider}",
+      "open": "Apri",
+      "doneToday": "{count, plural, one {# sincronizzato oggi} other {# sincronizzati oggi}}",
+      "waiting": "{count, plural, one {# in attesa di un abbinamento} other {# in attesa di un abbinamento}}",
+      "failed": "{count} non riusciti"
+    }
   }
 }

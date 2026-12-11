@@ -27,6 +27,7 @@ import { IconAlert, IconArrowRight } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/patterns";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { Section } from "../shared";
+import { PurserRoles } from "./purser-roles";
 
 function FeatureRow({ name, description, manual, reason, on, blocker, pending, onToggle }: { name: string; description: string; manual: string; reason: string | null; on: boolean; blocker: string | null; pending?: boolean; onToggle: (on: boolean) => void }) {
   const t = useT("purser");
@@ -166,6 +167,7 @@ export function AiFeaturesScreen() {
                     );
                   })}
                 </ul>
+                {g.id === "assistant" && <PurserRoles />}
                 {g.features.some((f) => f.updated_at) && (
                   <p className="m-0 border-t border-line-soft px-5 py-2.5 text-[11.5px] text-ink-4">
                     {t("switches.lastChange", { date: formatRelative(g.features.map((f) => f.updated_at ?? "").sort().at(-1) ?? new Date().toISOString()) })}

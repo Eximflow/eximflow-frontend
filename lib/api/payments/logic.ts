@@ -6,7 +6,7 @@
  */
 import { BUCKET_LABELS, type MoneyCopyKey } from "./copy";
 import * as D from "./decimal";
-import { compareDates, daysBetween } from "./dates";
+import { addDays, compareDates, daysBetween } from "./dates";
 import type {
   AgeingAmount,
   AgeingBase,
@@ -19,6 +19,7 @@ import type {
   ForwardCancel,
   ForwardContract,
   ForwardCreate,
+  ForwardQuery,
   ForwardRolloverRequest,
   ForwardStatus,
   ForwardUtilise,
@@ -446,6 +447,36 @@ export function forwardCancelProblem(c: ForwardContract, input: ForwardCancel, t
   if (!input.reason?.trim()) return problem("cancel_reason_required", undefined, "reason");
   if (!D.isPositiveAmount(input.spot_rate)) return problem("amount_not_positive", undefined, "spot_rate");
   return null;
+}
+
+/** A rate for people: trailing zeros dropped, at least two decimals ("83.900000" is "83.90"). Text only, no arithmetic. */
+export function formatRate(rate: string): string {
+  const [int, frac = ""] = rate.trim().split(".");
+  const trimmed = frac.replace(/0+$/, "");
+  return `${int}.${trimmed.padEnd(2, "0")}`;
+}
+
+/**
+ * The list filters the API understands (`status`, `base`, `maturity_before`), from the filter clauses. Each is the
+ * same or a wider set than the clause, so the screen's own filter still gives the exact rows.
+ */
+export function forwardServerQuery(clauses: readonly { field: string; op: string; values: readonly string[] }[], today: string): Pick<ForwardQuery, "status" | "base" | "maturity_before"> {
+  const out: Pick<ForwardQuery, "status" | "base" | "maturity_before"> = {};
+  const status = [...new Set(clauses.filter((c) => c.field === "status" && c.op === "in").flatMap((c) => c.values))] as ForwardStatus[];
+  if (status.length) out.status = status;
+  const base = clauses.find((c) => c.field === "base" && c.op === "eq" && /^[A-Za-z]{3}$/.test(c.values[0] ?? ""));
+  if (base) out.base = base.values[0].toUpperCase();
+  const limits: string[] = [];
+  for (const c of clauses) {
+    if (c.field !== "maturity_date") continue;
+    const v = c.values[0]?.slice(0, 10);
+    if (c.op === "before" && v) limits.push(v);
+    else if (c.op === "on" && v) limits.push(addDays(v, 1));
+    else if (c.op === "between" && c.values[1]) limits.push(addDays(c.values[1].slice(0, 10), 1));
+    else if (c.op === "next_days") limits.push(addDays(today, (Number.parseInt(v ?? "", 10) || 0) + 1));
+  }
+  if (limits.length) out.maturity_before = limits.reduce((a, b) => (compareDates(a, b) <= 0 ? a : b));
+  return out;
 }
 
 // ---------------------------------------------------------------- CST-01/02 vendor bills (P1)

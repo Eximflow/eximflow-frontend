@@ -7,6 +7,9 @@
  */
 import type { Dependent } from "@/lib/api/core/errors";
 import type {
+  Bom,
+  BomRevisionList,
+  BomWrite,
   ClassificationRead,
   ClassificationWrite,
   DGInfoRead,
@@ -97,6 +100,18 @@ export interface ProductsApi {
   updateSupplier(productId: string, linkId: string, body: SupplierUpdate, version: number): Promise<ProductSupplier>;
   /** Archive the approved-supplier link. */
   removeSupplier(productId: string, linkId: string, version: number): Promise<void>;
+
+  /** The active bill of materials, or null when the product has none (the API answers 404 `bom_not_found`). */
+  bom(productId: string, signal?: AbortSignal): Promise<Bom | null>;
+  /**
+   * Save the whole bill of materials as the next revision. `revision` is the active one from the last read
+   * (sent as If-Match); null for the first save.
+   */
+  saveBom(productId: string, body: BomWrite, revision: number | null): Promise<Bom>;
+  /** Retire the active bill of materials (its last revision stays in the history). */
+  retireBom(productId: string, revision: number): Promise<void>;
+  /** Every revision, newest first. */
+  bomRevisions(productId: string, signal?: AbortSignal): Promise<BomRevisionList>;
 }
 
 /**

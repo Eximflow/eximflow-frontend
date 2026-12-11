@@ -34,6 +34,7 @@ import {
 import { usePartySearch, useShipmentDocuments, useShipmentInfo } from "@/lib/api/customs/lookup";
 import type { Tone } from "@/lib/api/core/types";
 import { ChecklistReview } from "./checklist-review";
+import { CorrectionNoteButton } from "./correction-note-button";
 import { formatMoney } from "@/lib/format";
 import { Panel, currencyChoices, errorCode, useBaseCurrency, useToday } from "./shared";
 
@@ -424,6 +425,7 @@ function ChecklistTab({ job, shipmentId, readOnly, onReview }: { job: CustomsJob
                     ))}
                   </ul>
                 )}
+                <CorrectionNoteButton shipmentId={shipmentId} checklist={c} isLatest={latest?.id === c.id} readOnly={readOnly} brokerId={job.broker_id} />
               </li>
             ))}
           </ol>
