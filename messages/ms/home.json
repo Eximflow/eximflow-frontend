@@ -328,5 +328,38 @@
       "none": "Tiada penukaran diperlukan; semua jumlah dalam {base}.",
       "missing": "Tiada kadar tersenarai untuk {currencies}: jumlah itu tidak ditukar."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Wang yang berisiko",
+    "loading": "Memuatkan wang yang berisiko",
+    "total": "Jumlah yang berisiko",
+    "totalSelected": "Jumlah untuk jenis yang dipilih",
+    "recovered": "Dipulihkan sejak {date}",
+    "recoveredSelected": "Dipulihkan sejak {date} (jenis yang dipilih)",
+    "recoveredCard": "Dipulihkan tahun ini",
+    "asOf": "Setakat {date}",
+    "lastChecked": "Disemak kali terakhir {when}",
+    "items": "{count, plural, one {# item} other {# item}}",
+    "seeAll": "Lihat semua",
+    "checkAgain": "Semak semula",
+    "checking": "Sedang menyemak…",
+    "checked": "Telah disemak semula",
+    "kindsLabel": "Tapis mengikut jenis",
+    "kindsAll": "Semua",
+    "nothingTitle": "Tiada yang berisiko buat masa ini",
+    "nothingBody": "Disemak kali terakhir {when}.",
+    "nothingKindTitle": "Tiada yang berjenis ini",
+    "nothingKindClear": "Papar semua jenis",
+    "due": {
+      "overdue": "{count, plural, one {Lewat # hari} other {Lewat # hari}}",
+      "today": "Perlu dibayar hari ini",
+      "upcoming": "{count, plural, one {# hari lagi} other {# hari lagi}}"
+    },
+    "firstFlagged": "Mula-mula ditandakan {date}",
+    "next": "Langkah seterusnya: {action}",
+    "notConverted": "Belum ditukar",
+    "record": "Buka rekod",
+    "truncated": "Memaparkan {shown} item terbesar daripada {count} item",
+    "listLabel": "Item yang berisiko"
   }
 }
