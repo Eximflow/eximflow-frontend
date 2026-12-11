@@ -193,7 +193,7 @@ function Countdown() {
                   <span className="sr-only"> {t("countdown.newTab")}</span>
                 </a>
               )}
-              {!rule.verified && <span className="text-ink-4"> {ruleSource ? "· " : ""}{t("countdown.notVerified")}</span>}
+              {!rule.verified && <span> {ruleSource ? "· " : ""}{t("countdown.notVerified")}</span>}
             </Callout>
           )}
 
