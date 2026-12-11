@@ -129,7 +129,7 @@ A term the authority defines precisely (e.g. HK's "Trade Declaration", Japan's �
 | realisation of export proceeds | Receiving the export payment into the exporter's bank within the legal period | 出口收匯 (unverified) | | | | | | | | | | Realisierung des Exporterlöses (unverified) | Realizzazione dei proventi d'esportazione (unverified) |
 | drawback | Refund of duties paid on inputs used in exported goods | 退還關稅 (drawback) (unverified) | | | | | | | | | | Zollrückvergütung (unverified) | Restituzione di dazi (drawback) (unverified) |
 | duty | Customs duty charged on imported (or exported) goods | | | | | | | | | | | Zoll (unverified) | Dazio (unverified) |
-| VAT / GST | Value-added tax or goods and services tax; use the local tax's own name (消費税, 부가가치세, VAT/ภาษีมูลค่าเพิ่ม, PPN, SST, ICMS/IPI, KDV, Umsatzsteuer) | 「增值稅 / 商品及服務稅（按當地名稱）」 (unverified) | | | | | | | | | | Umsatzsteuer (USt) (unverified) | IVA (unverified) |
+| VAT / GST | Value-added tax or goods and services tax; use the local tax's own name (消費税, 부가가치세, VAT/ภาษีมูลค่าเพิ่ม, PPN, SST, ICMS/IPI, KDV, Umsatzsteuer) | 增值稅 / 商品及服務稅（按當地稅種名稱） (unverified) | | | | | | | | | | Umsatzsteuer (USt) (unverified) | IVA (unverified) |
 | HS code | Harmonized System commodity code; "HS" and the digits stay | | | | | | | | | | | HS-Code (unverified) | Codice HS (unverified) |
 | Incoterm | The ICC trade term on a sale (FOB, CIF…); codes stay | Incoterm (unverified) | | | | | | | | | | Incoterm (unverified) | Incoterm (unverified) |
 | container | A shipping container (20′, 40′, 40′HC); container numbers stay | 貨櫃 (unverified) | | | | | | | | | | Container (unverified) | Container (unverified) |
