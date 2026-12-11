@@ -78,9 +78,11 @@ function Chrome({ children }: { children: ReactNode }) {
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar />
-          <ConnectionBanner />
-          {/* #264 */}
-          <CreditBanner />
+          {/* #264: one sticky block under the top bar on desktop (so the two never slide over each other); `contents` on a phone, where the credit banner scrolls away */}
+          <div className="z-[35] max-shell:contents shell:sticky shell:top-14">
+            <ConnectionBanner />
+            <CreditBanner />
+          </div>
           <div className="flex min-w-0 flex-1 items-start gap-2 shell:pb-2 shell:pe-2">
             <main
               id="main"

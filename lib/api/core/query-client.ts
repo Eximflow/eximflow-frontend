@@ -1,5 +1,5 @@
 import { MutationCache, QueryCache, QueryClient, type Query } from "@tanstack/react-query";
-import { ApiError, isRetryable } from "./errors";
+import { ApiError, isRetryable, problemCode } from "./errors";
 import { opKey } from "./ops";
 
 /** The 403 codes a held workspace answers (backend #714); other `workspace_*` codes mean something else. */
@@ -10,11 +10,15 @@ export function isWorkspaceHoldError(err: unknown): boolean {
   return err instanceof ApiError && err.status === 403 && WORKSPACE_HOLD_CODES.has(err.code ?? "");
 }
 
-// --- #264 AI paused: an AI call answering 409 `ai_feature_disabled` with reason `credits_exhausted` refetches the credit
-// status at once, so the shell's "AI is paused" banner appears without a reload.
-/** True for the 409 an AI call answers when the workspace's credits are used up (backend #709). */
-export function isCreditsExhaustedError(err: unknown): boolean {
-  return err instanceof ApiError && err.status === 409 && err.problem.details?.reason === "credits_exhausted";
+// --- #264 AI paused: an AI call answering 409 `ai_feature_disabled` with a credits pause reason refetches the credit status
+// at once, so the shell's "AI is paused" banner appears without a reload.
+const AI_PAUSE_REASONS: ReadonlySet<string> = new Set(["credits_exhausted", "credits_cap_reached", "allowance_exhausted"]);
+
+/** True for the 409 an AI call answers while credits pause AI (backend #709: `details.code` `ai_feature_disabled` + `details.reason`). */
+export function isAiPausedError(err: unknown): boolean {
+  if (!(err instanceof ApiError) || err.status !== 409 || problemCode(err.problem) !== "ai_feature_disabled") return false;
+  const reason = err.problem.details?.reason;
+  return typeof reason === "string" && AI_PAUSE_REASONS.has(reason);
 }
 // --- end #264
 
@@ -40,21 +44,14 @@ export function makeQueryClient(): QueryClient {
   };
   // --- end #268
   // --- #264
-  const onCreditsExhausted = (err: unknown) => {
-    if (isCreditsExhaustedError(err)) void client.invalidateQueries({ queryKey: opKey("get_credit_status") });
+  const onAnyError = (err: unknown, query?: Query<unknown, unknown, unknown, readonly unknown[]>) => {
+    onHold(err, query);
+    if (isAiPausedError(err)) void client.invalidateQueries({ queryKey: opKey("get_credit_status") });
   };
   // --- end #264
   const client: QueryClient = new QueryClient({
-    queryCache: new QueryCache({ onError: (err, query) => {
-        onHold(err, query);
-        onCreditsExhausted(err);
-      },
-    }),
-    mutationCache: new MutationCache({ onError: (err) => {
-        onHold(err);
-        onCreditsExhausted(err);
-      },
-    }),
+    queryCache: new QueryCache({ onError: onAnyError }),
+    mutationCache: new MutationCache({ onError: (err) => onAnyError(err) }),
     defaultOptions: {
       queries: {
         staleTime: 15_000,

@@ -351,7 +351,7 @@
     "low": "AI 額度偏低：本月尚餘 {amount}。",
     "seeUsage": "查看用量",
     "askMore": "申請更多",
-    "paused": "人工智能已暫停：本月額度已用完。您仍可手動繼續工作。",
+    "paused": "AI 已暫停：本月額度已用完。您仍可手動繼續工作。",
     "requestMore": "申請更多額度",
     "requestSent": "申請已送出，等待審核",
     "dismiss": "關閉此訊息"

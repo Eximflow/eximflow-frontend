@@ -5,7 +5,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui/toast";
 import { ApiError } from "@/lib/api/core/errors";
-import { callOp, defineMockOp } from "@/lib/api/core/ops";
+import { defineMockOp } from "@/lib/api/core/ops";
+import { opKey } from "@/lib/api/core/ops";
 import { makeQueryClient } from "@/lib/api/core/query-client";
 import { registerCreditMockOps } from "@/lib/api/credits/mock";
 import { mockMe } from "@/lib/api/me/mock";
@@ -20,9 +21,9 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePat
 import { CreditBanner, EARLY_ACCESS_KEY, LOW_KEY } from "../credit-banner";
 
 const CYCLE = "2027-02-01T12:00:00Z";
-type Partial_ = Record<string, unknown>;
-const status = (over: Partial_ = {}) => ({ state: "ok", balance: "1240.0000", cycle_started_at: CYCLE, cycle_credited: "1500.0000", open_request: null, pauses_at_zero: true, ...over });
-const useStatus = (over: Partial_ = {}) => defineMockOp("get_credit_status", () => status(over) as never);
+type Over = Record<string, unknown>;
+const status = (over: Over = {}) => ({ state: "ok", balance: "1240.0000", cycle_started_at: CYCLE, cycle_credited: "1500.0000", open_request: null, pauses_at_zero: true, ...over });
+const useStatus = (over: Over = {}) => defineMockOp("get_credit_status", () => status(over) as never);
 const useEarly = (early: boolean) => defineMockOp("me", () => ({ ...mockMe(), early_access: early }));
 
 let client = makeQueryClient();
@@ -32,6 +33,7 @@ function renderBanner() {
     <QueryClientProvider client={client}>
       <ToastProvider>
         <CreditBanner />
+        <main id="main" tabIndex={-1} />
       </ToastProvider>
     </QueryClientProvider>,
   );
@@ -60,6 +62,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+// AC5 "(focus) route": only app/(app)/layout.tsx mounts AppShell, so the (focus) and (print) layouts never render this banner.
 describe("credits banners", () => {
   it("early access banner dismisses and stays dismissed", async () => {
     useEarly(true);
@@ -128,25 +131,70 @@ describe("credits banners", () => {
     await none();
   });
 
-  it("409 credits_exhausted refetches status", async () => {
-    let current = status() as Partial_;
-    defineMockOp("get_credit_status", () => current as never);
+  describe("409 credits_exhausted refetches status", () => {
+    const paused = (reason: string, code = "ai_feature_disabled") => new ApiError({ title: "AI is off", status: 409, details: { code, reason } });
+    const failMutation = (err: ApiError) =>
+      act(async () => {
+        await client.getMutationCache().build(client, { mutationFn: () => Promise.reject(err) }).execute(undefined).catch(() => undefined);
+      });
+    const failQuery = (err: ApiError) =>
+      act(async () => {
+        await client.fetchQuery({ queryKey: ["ai", "probe"], queryFn: () => Promise.reject(err), retry: false }).catch(() => undefined);
+      });
+
+    it("a failing AI mutation shows the paused banner without a reload", async () => {
+      let current = status() as Over;
+      defineMockOp("get_credit_status", () => current as never);
+      renderBanner();
+      await none();
+      current = status({ state: "exhausted", balance: "0.0000" });
+      await failMutation(paused("credits_exhausted"));
+      await waitFor(() => expect(screen.getByTestId("credit-banner").textContent).toContain("AI is paused"));
+    });
+
+    it("a failing AI query does the same", async () => {
+      let current = status() as Over;
+      defineMockOp("get_credit_status", () => current as never);
+      renderBanner();
+      await none();
+      current = status({ state: "exhausted", balance: "0.0000" });
+      await failQuery(paused("credits_exhausted"));
+      await waitFor(() => expect(screen.getByTestId("credit-banner").textContent).toContain("AI is paused"));
+    });
+
+    it.each(["credits_exhausted", "credits_cap_reached", "allowance_exhausted"])("invalidates the status for reason %s", async (reason) => {
+      renderBanner();
+      await none();
+      const spy = vi.spyOn(client, "invalidateQueries");
+      await failMutation(paused(reason));
+      expect(spy).toHaveBeenCalledWith({ queryKey: opKey("get_credit_status") });
+    });
+
+    it.each([
+      ["another reason", paused("ai_off_for_workspace")],
+      ["another code with the same reason", paused("credits_exhausted", "something_else")],
+      ["another status", new ApiError({ title: "x", status: 403, details: { code: "ai_feature_disabled", reason: "credits_exhausted" } })],
+    ])("leaves the status alone for %s", async (_name, err) => {
+      renderBanner();
+      await none();
+      const spy = vi.spyOn(client, "invalidateQueries");
+      await failMutation(err);
+      expect(spy).not.toHaveBeenCalledWith({ queryKey: opKey("get_credit_status") });
+    });
+  });
+
+  it("a response without pauses_at_zero shows no credit banner", async () => {
+    defineMockOp("get_credit_status", () => ({ state: "exhausted", balance: "0.0000", cycle_started_at: CYCLE, cycle_credited: "1500.0000", open_request: null }) as never);
     renderBanner();
     await none();
-    current = status({ state: "exhausted", balance: "0.0000" });
-    const err = new ApiError({ title: "AI is off", status: 409, details: { code: "ai_feature_disabled", reason: "credits_exhausted" } });
-    await act(async () => {
-      await client.getMutationCache().config.onError?.(err, undefined, undefined, undefined as never, undefined as never);
-    });
-    await waitFor(() => expect(screen.getByTestId("credit-banner").textContent).toContain("AI is paused"));
-    // another 409 reason leaves the status alone
-    const calls = vi.fn();
-    defineMockOp("get_credit_status", () => (calls(), current as never));
-    await act(async () => {
-      await client.getMutationCache().config.onError?.(new ApiError({ title: "x", status: 409, details: { reason: "ai_off_for_workspace" } }), undefined, undefined, undefined as never, undefined as never);
-    });
-    expect(calls).not.toHaveBeenCalled();
-    void callOp;
+  });
+
+  it("dismissing hands focus to the page", async () => {
+    useEarly(true);
+    renderBanner();
+    await banner();
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss this message" }));
+    expect(document.activeElement).toBe(document.getElementById("main"));
   });
 
   it("no banner when not metered or held", async () => {

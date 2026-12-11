@@ -4,18 +4,19 @@
  * SH-01 credits banner (#264): under the top bar, at most one of "free during early access" (dismissible),
  * "AI credits are running low" (dismissible for the cycle) and "AI is paused" (not dismissible). Paused > low > early.
  * The status refetches every 60 s while the tab is visible, on focus, and at once when an AI call answers 409
- * `credits_exhausted` (lib/api/core/query-client.ts). Mock demo: `?credits=low|exhausted|ok|not_metered`.
+ * an AI pause (lib/api/core/query-client.ts). Placement: Chrome wraps this and ConnectionBanner in one sticky block on desktop;
+ * on a phone this banner scrolls away (it is persistent, so it must not pin over the page). Mock demo: `?credits=low|exhausted|exhausted_continues|ok|not_metered`.
  */
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { getApiMode } from "@/lib/api/core";
+import { useOp } from "@/lib/api/core/hooks";
 import { opKey } from "@/lib/api/core/ops";
 import { useCreditStatus } from "@/lib/api/credits/hooks";
 import { formatCredits } from "@/lib/api/credits/logic";
 import { setCreditsScenario, type CreditsScenario } from "@/lib/api/credits/mock";
-import { useMe } from "@/lib/api/me";
 import { RequestCreditsDialog } from "@/components/settings/credits/request-dialog";
 import { ShellIcon } from "./nav-icons";
 import { useT } from "./i18n";
@@ -41,9 +42,12 @@ function writeKey(key: string, value: string): void {
   }
 }
 
-const DEMO_SCENARIOS: readonly CreditsScenario[] = ["ok", "low", "exhausted", "not_metered"];
+// The focused dismiss button unmounts with the banner: hand focus to the page so keyboard users keep their place.
+const toMain = () => document.getElementById("main")?.focus();
 
-/** Demo only (mock mode): `?credits=low|exhausted|ok|not_metered` switches the demo workspace's credit state. */
+const DEMO_SCENARIOS: readonly CreditsScenario[] = ["ok", "low", "exhausted", "exhausted_continues", "not_metered"];
+
+/** Demo only (mock mode): `?credits=low|exhausted|exhausted_continues|ok|not_metered` switches the demo workspace's credit state. */
 function useCreditsQueryParam(): void {
   const client = useQueryClient();
   useEffect(() => {
@@ -84,7 +88,8 @@ export function CreditBanner() {
   const t = useT("shell");
   const session = useShellSession();
   const live = session.signedIn && session.ready && !session.workspace.hold;
-  const me = useMe({ enabled: live });
+  // The same query as `useMe` (one cache entry), read through core so no other domain's barrel is imported.
+  const me = useOp("me", undefined, { staleTime: 5 * 60_000, enabled: live });
   const status = useCreditStatus({ enabled: live });
   const [requesting, setRequesting] = useState(false);
   // Read from storage after mount (SSR renders nothing); `loaded` keeps the first paint free of a flash.
@@ -96,10 +101,12 @@ export function CreditBanner() {
   useCreditsQueryParam();
   useStatusRefresh(live);
   const dismissEarly = useCallback(() => {
+    toMain();
     writeKey(EARLY_ACCESS_KEY, "1");
     setStored((s) => ({ low: s?.low ?? null, early: true }));
   }, []);
   const dismissLow = useCallback((cycle: string) => {
+    toMain();
     writeKey(LOW_KEY, cycle);
     setStored((s) => ({ early: s?.early ?? false, low: cycle }));
   }, []);
@@ -108,7 +115,8 @@ export function CreditBanner() {
   const data = status.data;
   const manage = session.can("settings:manage");
   // Owner decision: customer banners for the balance only show when the workspace pauses at zero.
-  const pauses = data?.pauses_at_zero !== false;
+  // A missing field means "does not pause" (the backend default): stay quiet.
+  const pauses = data?.pauses_at_zero === true;
   const cycle = data?.cycle_started_at ?? "";
 
   let tone: Tone;
@@ -153,7 +161,7 @@ export function CreditBanner() {
         aria-live="polite"
         data-testid="credit-banner"
         className={cn(
-          "sticky top-14 z-[34] flex flex-wrap items-center justify-center gap-x-2 gap-y-0 px-4 py-1 text-[12.5px] font-medium max-shell:top-[calc(56px+env(safe-area-inset-top))] motion-safe:animate-[banner-in_220ms_var(--ease-out-expo)]",
+          "flex flex-wrap items-center justify-center gap-x-2 gap-y-0 px-4 py-1 text-[12.5px] font-medium motion-safe:animate-[banner-in_220ms_var(--ease-out-expo)]",
           TONE[tone],
         )}
       >
