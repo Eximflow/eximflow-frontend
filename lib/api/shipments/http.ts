@@ -5,7 +5,7 @@
 import { request } from "@/lib/api/core/http";
 import { api } from "@/lib/api/core/typed";
 import type { ShipmentsApi } from "./api";
-import type { FreightQuoteCreate, FreightQuoteInput, InlandTrip, ShareLink, ShipmentCosts, ShipmentMergeResult, ShipmentSplitResult, Shipment } from "./types";
+import type { FreightQuoteCreate, FreightQuoteInput, ShareLink, ShipmentMergeResult, ShipmentSplitResult, Shipment } from "./types";
 
 const enc = encodeURIComponent;
 
