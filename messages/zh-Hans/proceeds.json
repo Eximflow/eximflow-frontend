@@ -517,7 +517,7 @@
     },
     "mapAdvice": "关联{advice}（{term}）",
     "openDetails": "打开详情",
-    "drawerTitle": "{term} {number}",
+    "drawerTitle": "{term} {number} 详情",
     "openShippingBill": "打开{term}",
     "chain": "流程链",
     "step": {

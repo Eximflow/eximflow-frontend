@@ -517,7 +517,7 @@
     },
     "mapAdvice": "{advice}を紐付け ({term})",
     "openDetails": "詳細を開く",
-    "drawerTitle": "{term} {number}",
+    "drawerTitle": "{term} {number} の詳細",
     "openShippingBill": "{term}を開く",
     "chain": "手順の流れ",
     "step": {

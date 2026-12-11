@@ -517,7 +517,7 @@
     },
     "mapAdvice": "{advice} zuordnen ({term})",
     "openDetails": "Details öffnen",
-    "drawerTitle": "{term} {number}",
+    "drawerTitle": "{term} {number}: Details",
     "openShippingBill": "{term} öffnen",
     "chain": "Kette",
     "step": {

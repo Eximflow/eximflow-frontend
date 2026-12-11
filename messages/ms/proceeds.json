@@ -517,7 +517,7 @@
     },
     "mapAdvice": "Petakan {advice} ({term})",
     "openDetails": "Buka butiran",
-    "drawerTitle": "{term} {number}",
+    "drawerTitle": "Butiran {term} {number}",
     "openShippingBill": "Buka {term}",
     "chain": "Rantaian",
     "step": {

@@ -517,7 +517,7 @@
     },
     "mapAdvice": "{advice} 연결 ({term})",
     "openDetails": "상세 열기",
-    "drawerTitle": "{term} {number}",
+    "drawerTitle": "{term} {number} 상세",
     "openShippingBill": "{term} 열기",
     "chain": "진행 단계",
     "step": {

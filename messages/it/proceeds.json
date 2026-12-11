@@ -491,7 +491,7 @@
     },
     "mapAdvice": "Abbina {advice} ({term})",
     "openDetails": "Apri i dettagli",
-    "drawerTitle": "{term} {number}",
+    "drawerTitle": "Dettagli di {term} {number}",
     "openShippingBill": "Apri {term}",
     "chain": "Catena",
     "step": {

@@ -517,7 +517,7 @@
     },
     "mapAdvice": "ربط {advice} ({term})",
     "openDetails": "فتح التفاصيل",
-    "drawerTitle": "{term} {number}",
+    "drawerTitle": "تفاصيل {term} {number}",
     "openShippingBill": "فتح {term}",
     "chain": "السلسلة",
     "step": {

@@ -517,7 +517,7 @@
     },
     "mapAdvice": "จับคู่{advice} ({term})",
     "openDetails": "เปิดรายละเอียด",
-    "drawerTitle": "{term} {number}",
+    "drawerTitle": "รายละเอียด {term} {number}",
     "openShippingBill": "เปิด {term}",
     "chain": "ลำดับขั้นตอน",
     "step": {
