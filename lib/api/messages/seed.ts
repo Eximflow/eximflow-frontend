@@ -342,6 +342,9 @@ export function interactionsSeed(): Interaction[] {
     contact_id: null,
     created_at: fromNow(-agoMs + 5 * MIN),
     created_by: me,
+    created_by_name: MOCK_MEMBERS[0].name,
+    archived_at: null,
+    task_id: null,
     version: 1,
     ...extra,
   });

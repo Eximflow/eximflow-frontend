@@ -415,7 +415,13 @@
       "future": "لا يمكن أن يكون بعد أكثر من يوم",
       "duration": "من 0 إلى 1,440 دقيقة",
       "nextStep": "اذكر الخطوة التالية"
-    }
+    },
+    "createTask": "إنشاء مهمة متابعة",
+    "createTaskHint": "تضيف مهمة تستحق في موعد الخطوة التالية.",
+    "createTaskNeedsDate": "حدّد تاريخًا للخطوة التالية لتفعيل هذا الخيار.",
+    "doneWithTask": "تم تسجيل {kind}. أُضيفت المهمة: {step} ({when})",
+    "viewTask": "عرض المهمة",
+    "followUpTitle": "متابعة: {kind}"
   },
   "templates": {
     "title": "قوالب الرسائل",
@@ -634,5 +640,32 @@
       "required": "أدخل عدد الساعات",
       "hint": "تسري على البلاغات التي تُفتح أو تتغير أولويتها من الآن فصاعدًا."
     }
+  },
+  "interaction": {
+    "by": "بواسطة {name}",
+    "archived": "مؤرشف",
+    "edit": "تعديل",
+    "archive": "أرشفة",
+    "archivedToast": "تمت أرشفة {kind}",
+    "saved": "تم تحديث {kind}",
+    "save": "حفظ التغييرات",
+    "editTitle": "تعديل {kind}",
+    "showArchived": "عرض المؤرشف",
+    "outcome": "النتيجة: {outcome}",
+    "next": "الخطوة التالية: {step}",
+    "viewTask": "عرض المهمة",
+    "openRecord": "فتح السجل",
+    "errors": {
+      "notAuthor": "لا يستطيع تعديله إلا الشخص الذي سجّل هذا.",
+      "windowClosed": "يمكن تعديله فقط خلال 7 أيام من تسجيله.",
+      "changed": "غيّر شخص ما هذا بعد أن فتحته. أغلقه وحاول مرة أخرى.",
+      "archived": "تمت إزالة هذا. لا يمكن تغيير أي شيء فيه."
+    },
+    "editLabel": "تعديل {kind} بتاريخ {date}",
+    "archiveLabel": "أرشفة {kind} بتاريخ {date}",
+    "openRecordLabel": "فتح {record} الخاص بـ {kind} بتاريخ {date}",
+    "confirmTitle": "أرشفة هذا السجل ({kind})؟",
+    "confirmBody": "يختفي من كل القوائم ولا يمكن استرجاعه. تبقى مهمة المتابعة، إن وُجدت، كما هي.",
+    "confirmAction": "أرشفة {kind}"
   }
 }

@@ -415,7 +415,13 @@
       "future": "Darf höchstens einen Tag in der Zukunft liegen",
       "duration": "0 bis 1.440 Minuten",
       "nextStep": "Schreiben Sie, was der nächste Schritt ist"
-    }
+    },
+    "createTask": "Folgeaufgabe erstellen",
+    "createTaskHint": "Legt eine Aufgabe zum Zeitpunkt des nächsten Schritts an.",
+    "createTaskNeedsDate": "Lege ein Datum für den nächsten Schritt fest, um dies zu aktivieren.",
+    "doneWithTask": "{kind} protokolliert. Aufgabe hinzugefügt: {step} ({when})",
+    "viewTask": "Aufgabe ansehen",
+    "followUpTitle": "Nachfassen: {kind}"
   },
   "templates": {
     "title": "Nachrichtenvorlagen",
@@ -634,5 +640,32 @@
       "required": "Geben Sie die Stunden ein",
       "hint": "Gilt für Fälle, die ab jetzt eröffnet oder neu priorisiert werden."
     }
+  },
+  "interaction": {
+    "by": "von {name}",
+    "archived": "Archiviert",
+    "edit": "Bearbeiten",
+    "archive": "Archivieren",
+    "archivedToast": "{kind} archiviert",
+    "saved": "{kind} aktualisiert",
+    "save": "Änderungen speichern",
+    "editTitle": "{kind} bearbeiten",
+    "showArchived": "Archivierte anzeigen",
+    "outcome": "Ergebnis: {outcome}",
+    "next": "Nächster Schritt: {step}",
+    "viewTask": "Aufgabe ansehen",
+    "openRecord": "Datensatz öffnen",
+    "errors": {
+      "notAuthor": "Nur die Person, die dies protokolliert hat, kann es ändern.",
+      "windowClosed": "Dies lässt sich nur 7 Tage nach dem Protokollieren bearbeiten.",
+      "changed": "Jemand hat dies geändert, nachdem du es geöffnet hast. Schließe es und versuche es erneut.",
+      "archived": "Dies wurde entfernt. Daran lässt sich nichts mehr ändern."
+    },
+    "editLabel": "{kind} vom {date} bearbeiten",
+    "archiveLabel": "{kind} vom {date} archivieren",
+    "openRecordLabel": "{record} zu {kind} vom {date} öffnen",
+    "confirmTitle": "Diesen Eintrag ({kind}) archivieren?",
+    "confirmBody": "Er verschwindet aus allen Listen und lässt sich nicht wiederherstellen. Eine Folgeaufgabe bleibt unverändert.",
+    "confirmAction": "{kind} archivieren"
   }
 }

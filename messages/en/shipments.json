@@ -850,6 +850,28 @@
       }
     }
   },
+  "freeTime": {
+    "title": "Free time",
+    "kind": {
+      "origin_detention": "Detention at origin",
+      "demurrage": "Demurrage at destination",
+      "combined": "Free time at destination"
+    },
+    "daysLeft": "{count, plural, =0 {Ends today} one {# day left} other {# days left}}",
+    "daysOver": "{count, plural, one {# day over} other {# days over}}",
+    "stopped": "Stopped",
+    "perDay": "{money}/day",
+    "soFar": "{money} so far",
+    "rateUnknown": "Rate unknown",
+    "totalLabel": "Cost so far, all containers:",
+    "freeDays": "{count, plural, one {# free day} other {# free days}}",
+    "tone": {
+      "neutral": "running",
+      "warn": "ending soon",
+      "block": "over the free time",
+      "stopped": "stopped"
+    }
+  },
   "freight": {
     "title": "Freight quotes",
     "lane": "{lane} · {count} × {equipment}",

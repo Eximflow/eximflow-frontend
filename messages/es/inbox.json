@@ -415,7 +415,13 @@
       "future": "No puede ser más de un día después",
       "duration": "De 0 a 1440 minutos",
       "nextStep": "Indica cuál es el próximo paso"
-    }
+    },
+    "createTask": "Crear una tarea de seguimiento",
+    "createTaskHint": "Añade una tarea con vencimiento a la hora del siguiente paso.",
+    "createTaskNeedsDate": "Indica una fecha para el siguiente paso para activarlo.",
+    "doneWithTask": "{kind} registrada. Tarea añadida: {step} ({when})",
+    "viewTask": "Ver tarea",
+    "followUpTitle": "Seguimiento: {kind}"
   },
   "templates": {
     "title": "Plantillas de mensajes",
@@ -634,5 +640,32 @@
       "required": "Indica las horas",
       "hint": "Se aplica a los casos que se abran o cambien de prioridad a partir de ahora."
     }
+  },
+  "interaction": {
+    "by": "por {name}",
+    "archived": "Archivada",
+    "edit": "Editar",
+    "archive": "Archivar",
+    "archivedToast": "{kind} archivada",
+    "saved": "{kind} actualizada",
+    "save": "Guardar cambios",
+    "editTitle": "Editar {kind}",
+    "showArchived": "Mostrar archivadas",
+    "outcome": "Resultado: {outcome}",
+    "next": "Siguiente paso: {step}",
+    "viewTask": "Ver tarea",
+    "openRecord": "Abrir registro",
+    "errors": {
+      "notAuthor": "Solo quien la registró puede modificarla.",
+      "windowClosed": "Solo se puede editar durante los 7 días posteriores a su registro.",
+      "changed": "Alguien la cambió después de que la abrieras. Ciérrala e inténtalo de nuevo.",
+      "archived": "Esto se eliminó. Ya no se puede cambiar nada."
+    },
+    "editLabel": "Editar {kind} del {date}",
+    "archiveLabel": "Archivar {kind} del {date}",
+    "openRecordLabel": "Abrir {record} de {kind} del {date}",
+    "confirmTitle": "¿Archivar este registro ({kind})?",
+    "confirmBody": "Desaparece de todas las listas y no se puede recuperar. La tarea de seguimiento, si la hay, queda como está.",
+    "confirmAction": "Archivar {kind}"
   }
 }
