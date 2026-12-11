@@ -6,6 +6,7 @@
 #   e.g. scripts/agents/cloud-gate.sh "components/money/forwards lib/api/payments" "tests/e2e/money/forwards.spec.ts"
 #        scripts/agents/cloud-gate.sh "" "tests/e2e/routes.spec.ts -g settings"     # e2e only
 #        scripts/agents/cloud-gate.sh "" "" "tests/e2e/http/masters.spec.ts"         # http e2e on the real backend
+#        scripts/agents/cloud-gate.sh "" "" "" yes                                    # CI's smoke job vs the baseline (#426)
 #
 # The gate (.github/workflows/agent-gate.yml) runs: pnpm typecheck, lint, check:wording, check:strings,
 # check:catalogues, api:check, then `pnpm vitest run <vitest args>` and, if given, `pnpm e2e <playwright args>`
@@ -26,9 +27,11 @@ fi
 vitest="${1:-}"
 e2e="${2:-}"
 http="${3:-}"
+smoke="${4:-}"   # any text (e.g. "yes"): also run CI's smoke job (http smoke as owner and viewer, compare with the baseline)
 message="gate: ${vitest}"
 if [ -n "$e2e" ]; then message="${message}"$'\n'"e2e: ${e2e}"; fi
 if [ -n "$http" ]; then message="${message}"$'\n'"http: ${http}"; fi
+if [ -n "$smoke" ]; then message="${message}"$'\n'"smoke: ${smoke}"; fi
 
 sha=$(git rev-parse HEAD)
 slug=$(git rev-parse --abbrev-ref HEAD | tr '/' '-')

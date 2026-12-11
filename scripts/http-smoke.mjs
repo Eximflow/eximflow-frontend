@@ -87,6 +87,10 @@ const SAMPLES = {
   "/purchasing/orders/[id]": ["00000041-0000-7000-8000-000000000001"],
   "/settings/ai/skills/[id]": ["5c000000-0000-4000-8000-000000000002"],
   "/invite/[token]": ["inv-demo-token"],
+  // Fixed ids, not from the API: the books are never connected in the demo seed (get_accounting_status answers a handled 404),
+  // and /ops answers 403 `operator_only` to the demo subjects (no staff organisation on the smoke backend), so no workspace is listable.
+  "/integrations/accounting/[provider]": ["quickbooks"],
+  "/ops/insights/[workspaceId]": ["72646200-0000-4000-8000-0000000000a1"],
 };
 for (const [route, ids] of Object.entries(found)) {
   const real = ids.filter(Boolean);
