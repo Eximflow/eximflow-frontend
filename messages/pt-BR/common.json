@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "Salvar alterações",
+    "saving": "Salvando…",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "back": "Voltar",
+    "edit": "Editar",
+    "create": "Criar",
+    "archive": "Arquivar",
+    "restore": "Restaurar",
+    "delete": "Excluir",
+    "retry": "Tentar novamente",
+    "reload": "Recarregar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "open": "Abrir",
+    "more": "Mais",
+    "showMore": "Mostrar mais",
+    "showLess": "Mostrar menos",
+    "loadMore": "Carregar mais",
+    "clearFilters": "Limpar filtros",
+    "discard": "Descartar alterações",
+    "keepEditing": "Continuar editando",
+    "signOut": "Sair"
+  },
+  "values": {
+    "notStated": "Não informado",
+    "hiddenForRole": "Oculto para seu perfil",
+    "none": "Nenhum",
+    "yes": "Sim",
+    "no": "Não",
+    "unknown": "Desconhecido"
+  },
+  "states": {
+    "loading": "Carregando…",
+    "empty": "Nada aqui ainda",
+    "noResults": "Nenhum resultado para estes filtros",
+    "offline": "Você está offline. As alterações serão sincronizadas quando a conexão voltar.",
+    "reconnecting": "Reconectando…",
+    "live": "Ao vivo",
+    "archived": "Arquivado",
+    "aiOff": "A IA está desativada neste espaço de trabalho"
+  },
+  "errors": {
+    "title": "Algo deu errado",
+    "network": "Não foi possível acessar o EximFlow. Verifique sua conexão e tente novamente.",
+    "unauthenticated": "Sua sessão foi encerrada. Entre novamente para continuar.",
+    "forbidden": "Seu perfil não permite isto. Peça acesso a um administrador.",
+    "costs_hidden": "Seu perfil não pode ver os custos dos fornecedores.",
+    "not_found": "Este registro não existe ou foi removido.",
+    "has_dependents": "Isto ainda é usado por trabalhos em aberto. Feche ou mova esse trabalho primeiro.",
+    "archived": "Este registro está arquivado. Restaure-o para alterá-lo.",
+    "ai_disabled": "Este recurso de IA está desativado em seu espaço de trabalho.",
+    "conflict": "Isto conflita com o estado atual do registro. Recarregue e tente novamente.",
+    "precondition_failed": "Outra pessoa alterou isto enquanto você editava. Revise a versão dela e salve novamente.",
+    "precondition_required": "Recarregue o registro antes de alterá-lo.",
+    "validation": "Alguns campos precisam de atenção.",
+    "too_large": "Este arquivo é grande demais.",
+    "rate_limited": "Muitas solicitações. Aguarde um momento e tente novamente.",
+    "unavailable": "Um serviço conectado não está respondendo. Tente novamente em um minuto.",
+    "server": "O EximFlow teve um problema do lado dele. Tente novamente em um minuto.",
+    "unknown": "Algo deu errado. Tente novamente.",
+    "reference": "Referência {traceId}",
+    "conflictVersion": "A versão {version} é a mais recente."
+  },
+  "time": {
+    "now": "agora",
+    "overdue": "Atrasado",
+    "missed": "Perdido por {duration}",
+    "inDuration": "em {duration}",
+    "agoDuration": "há {duration}"
+  },
+  "count": {
+    "items": "{count, plural, =0 {Nenhum item} one {# item} other {# itens}}",
+    "selected": "{count, plural, one {# selecionado} other {# selecionados}}"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Escuro"
+  },
+  "density": {
+    "label": "Densidade das linhas",
+    "comfortable": "Confortável",
+    "compact": "Compacta"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "permission": {
+    "hidden": "Oculto para seu perfil",
+    "noAccess": "Você não tem acesso a isto",
+    "askAdmin": "Peça a um administrador do espaço de trabalho para alterar seu perfil."
+  },
+  "stream": {
+    "connected": "Atualizações ao vivo ativadas",
+    "connecting": "Conectando…",
+    "reconnecting": "Reconectando…",
+    "offline": "Atualizações ao vivo pausadas",
+    "attention": {
+      "approval": "Nova aprovação aguardando: {title}",
+      "approvalGeneric": "Nova aprovação aguardando",
+      "reset": "As atualizações ao vivo foram sincronizadas. A página foi atualizada."
+    },
+    "view": "Ver"
+  },
+  "format": {
+    "confident": "{percent}% de confiança",
+    "baseEquivalent": "{amount} a {rate} em {date}",
+    "overdue": "atrasado por {duration}",
+    "duration": {
+      "dh": "{d}d {h}h",
+      "d": "{d}d",
+      "hm": "{h}h {m}min",
+      "m": "{m}min"
+    },
+    "greeting": {
+      "morning": "Bom dia",
+      "afternoon": "Boa tarde",
+      "evening": "Boa noite"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "{time} em seu horário",
+    "fiscalYear": "Exercício {year}",
+    "fiscalYearSpan": "Exercício {start}–{end}"
+  }
+}
