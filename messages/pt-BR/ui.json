@@ -444,7 +444,7 @@
       "purchase_order": "Pedido de compra",
       "letter_of_credit": "Carta de crédito",
       "insurance": "Certificado de seguro",
-      "shipping_bill": "Declaração Única de Exportação (DU-E)",
+      "shipping_bill": "Declaração de exportação",
       "other": "Outro documento"
     }
   },
