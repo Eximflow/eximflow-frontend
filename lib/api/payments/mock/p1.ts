@@ -47,12 +47,13 @@ import type { RealisationRequest, RealisationRequestCreate, RealisationRequestPa
 import { mockPackDetails } from "@/lib/api/me/packs-fixtures";
 import { proposeMock } from "@/lib/api/approvals/mock/state";
 import { REQUEST_KIND_LABELS, REQUEST_STATUS_LABELS, realisationRequestProblem, requestTransitionProblem } from "@/lib/api/proceeds/logic";
-import type { ComplianceItem, ComplianceQuery, Licence, LicenceCreate, LicenceLinkCreate, Scrip, ScripCreate, ScripTransfer, ScripUpdate, ScripUtilise } from "@/lib/api/incentives/api";
+import type { Declaration } from "@/lib/api/customs/types";
+import type { ComplianceItem, ComplianceQuery, Licence, LicenceCreate, LicenceDeclarationLink, LicenceLinkCreate, LicencePage, LicenceQuery, LicenceTransition, LicenceUpdate, Scrip, ScripCreate, ScripTransfer, ScripUpdate, ScripUtilise } from "@/lib/api/incentives/api";
 import {
   COMPLIANCE_KIND_LABELS,
-  LICENCE_SCHEME_LABELS,
   LICENCE_STATUS_LABELS,
   SCRIP_STATUS_LABELS,
+  isOverEntitlementProblem,
   licenceLinkProblem,
   licenceStatus,
   programmeFor,
@@ -60,6 +61,7 @@ import {
   scripProblem,
   scripStatus,
 } from "@/lib/api/incentives/logic";
+import { mockReliefProgramme } from "@/lib/api/me/packs-fixtures";
 import { amountsVisible, checkVersion, db, emit, invoiceRecs, incentiveRecs, newId, realisationRecs, requireRead, requireWrite, setForwardUtilisationLookup, today } from "./db";
 import { KIND, SHIPMENTS, VENDORS, WORKSPACE, shipment, uid } from "./directory";
 
@@ -929,12 +931,62 @@ export function reverseScripMovement(id: string, movementId: string, reason: str
 
 // ---------------------------------------------------------------- LIC-01…03 licences
 
+/** Errors only the licence rules raise: English detail and the backend's code (the other rules share `MONEY_COPY`). */
+const LICENCE_ERRORS = {
+  licence_exists: [409, "A licence with this number is already recorded for that programme."],
+  licence_programme_not_relief: [422, "That programme is not a duty-relief scheme."],
+  licence_dates: [422, "The dates must not be before the issue date."],
+  licence_closed: [409, "This licence is closed; its links can't change."],
+  licence_in_use: [409, "This licence has links; remove them before archiving it."],
+  licence_items_in_use: [409, "Items can't change once a link uses them."],
+  link_from_claim: [409, "This link follows its claim; change the claim instead."],
+  invalid_transition: [409, "The licence can't move to that step from where it is now."],
+  declaration_not_found: [422, "We couldn't find that declaration."],
+  declaration_not_final: [422, "That declaration isn't filed yet."],
+  link_currency_mismatch: [422, "That declaration isn't in the licence's currency."],
+  link_item_required: [422, "Choose the licence item these import lines use."],
+} as const;
+
+function licenceError(code: keyof typeof LICENCE_ERRORS, field?: string): ApiError {
+  const [status, detail] = LICENCE_ERRORS[code];
+  const err = mockError(status, detail, { code }, status === 409 ? "Conflict" : "Unprocessable");
+  if (field && status === 422) err.problem.errors = [{ loc: ["body", ...field.split(".")], msg: detail, type: code }];
+  return err;
+}
+
+function nextDue(l: Licence, t: string): Licence["next_due"] {
+  const open: NonNullable<Licence["next_due"]>[] = [];
+  if (compareDates(l.import_valid_until, t) >= 0) open.push({ kind: "import_validity", on: l.import_valid_until });
+  if (l.status === "active" || l.status === "expired") open.push({ kind: "obligation_due", on: l.eo_due_on });
+  if (l.closing_due_on && l.status !== "closed") open.push({ kind: "closing_due", on: l.closing_due_on });
+  return open.sort((a, b) => compareDates(a.on, b.on)).find((d) => compareDates(d.on, t) >= 0) ?? null;
+}
+
+/** Items past their entitlement are flagged, never refused (the data comes from customs). */
+function itemWarnings(l: Licence): void {
+  for (const i of l.items) {
+    const over = (i.allowed_value != null && D.gt(i.used_value ?? "0", i.allowed_value)) || (i.allowed_quantity != null && D.gt(i.used_quantity, i.allowed_quantity));
+    i.warnings = over ? ["over_entitlement"] : [];
+  }
+  l.warnings = l.items.some((i) => i.warnings.length) ? ["over_entitlement"] : [];
+}
+
 function licenceRead(l: Licence): Licence {
   const r = structuredClone(l);
-  r.status = licenceStatus(r, today());
+  if (r.status !== "closed" && r.status !== "closure_applied") r.status = licenceStatus(r, today());
   r.status_label = LICENCE_STATUS_LABELS[r.status];
+  r.next_due = nextDue(r, today());
+  itemWarnings(r);
   if (amountsVisible()) return r;
-  return { ...r, amounts_visible: false, duty_saved: "0", eo_required_value: "0", eo_fulfilled_value: "0", items: r.items.map((i) => ({ ...i, allowed_value: "0", used_value: "0" })), links: r.links.map((k) => ({ ...k, value: "0" })) };
+  return {
+    ...r,
+    amounts_visible: false,
+    duty_saved: null,
+    eo_required_value: null,
+    eo_fulfilled_value: null,
+    items: r.items.map((i) => ({ ...i, allowed_value: null, used_value: null })),
+    links: r.links.map((k) => ({ ...k, value: null })),
+  };
 }
 
 function findLicence(id: string): Licence {
@@ -943,9 +995,13 @@ function findLicence(id: string): Licence {
   return l;
 }
 
-export function listLicences(): { items: Licence[]; next_cursor: string | null } {
+export function listLicences(q: LicenceQuery = {}): LicencePage {
   requireRead(true);
-  return mockPage(s().licences.map(licenceRead), { limit: 200 });
+  const rows = s()
+    .licences.map(licenceRead)
+    .filter((l) => (!q.status?.length || q.status.includes(l.status)) && (!q.pack_code || l.pack_code === q.pack_code) && (!q.programme_code || l.programme_code === q.programme_code) && (!q.due_before || compareDates(l.eo_due_on, q.due_before) <= 0))
+    .sort((a, b) => compareDates(a.eo_due_on, b.eo_due_on));
+  return mockPage(rows, { limit: q.limit ?? 200, cursor: q.cursor ?? undefined });
 }
 
 export function getLicence(id: string): Licence {
@@ -953,59 +1009,237 @@ export function getLicence(id: string): Licence {
   return licenceRead(findLicence(id));
 }
 
+function checkMoney(currency: string, values: readonly (string | number | null | undefined)[]): void {
+  for (const v of values) {
+    if (v == null) continue;
+    if (!D.isDecimal(String(v)) || D.isNegative(String(v))) throw unprocessable("amount_not_positive");
+    if (!D.fitsMinorUnit(String(v), currency)) throw unprocessable("amount_precision", { currency });
+  }
+}
+
 export function createLicence(body: LicenceCreate): Licence {
   requireWrite();
-  if (s().licences.some((l) => l.number === body.number)) throw conflict("licence_link_duplicate");
-  for (const v of [body.duty_saved, body.eo_required_value, ...body.items.map((i) => i.allowed_value)]) {
-    if (!D.isDecimal(v) || D.isNegative(v)) throw unprocessable("amount_not_positive");
-    if (!D.fitsMinorUnit(v, body.currency)) throw unprocessable("amount_precision", { currency: body.currency });
-  }
+  const pack = body.pack_code ?? WORKSPACE.pack;
+  const programme = mockReliefProgramme(pack, body.programme_code);
+  if (!programme) throw licenceError("licence_programme_not_relief", "programme_code");
+  if (s().licences.some((l) => l.number === body.number && l.programme_code === body.programme_code)) throw licenceError("licence_exists");
+  checkMoney(body.currency, [body.duty_saved, body.eo_required_value, ...body.items.map((i) => i.allowed_value)]);
+  if (compareDates(body.import_valid_until, body.issued_on) < 0 || compareDates(body.eo_due_on, body.issued_on) < 0) throw licenceError("licence_dates");
   const l: Licence = {
     id: newId(KIND.licence),
     number: body.number,
-    pack_code: WORKSPACE.pack,
-    scheme: body.scheme,
-    scheme_label: LICENCE_SCHEME_LABELS[body.scheme],
+    pack_code: pack,
+    programme_code: body.programme_code,
+    programme_name: programme.name,
+    authorisation_label: programme.relief.authorisation_label,
     issued_on: body.issued_on,
     import_valid_until: body.import_valid_until,
     eo_due_on: body.eo_due_on,
+    closing_due_on: null,
+    next_due: null,
     currency: body.currency,
     duty_saved: D.roundMoney(body.duty_saved, body.currency),
     eo_required_value: D.roundMoney(body.eo_required_value, body.currency),
     eo_fulfilled_value: D.roundMoney("0", body.currency),
-    items: body.items.map((i) => ({ ...i, id: newId(KIND.licence), allowed_value: D.roundMoney(i.allowed_value, body.currency), used_quantity: "0", used_value: D.roundMoney("0", body.currency) })),
+    items: body.items.map((i, n) => ({
+      id: newId(KIND.licence),
+      line_no: n + 1,
+      description: i.description,
+      hs_code: i.hs_code ?? null,
+      unit: i.unit,
+      allowed_quantity: i.allowed_quantity == null ? null : String(i.allowed_quantity),
+      allowed_value: D.roundMoney(i.allowed_value, body.currency),
+      used_quantity: "0",
+      used_value: D.roundMoney("0", body.currency),
+      warnings: [],
+    })),
     links: [],
     status: "active",
     status_label: LICENCE_STATUS_LABELS.active,
     eodc_ref: null,
+    closed_on: null,
+    notes: body.notes ?? null,
+    warnings: [],
     amounts_visible: true,
     version: 1,
     created_at: now(),
+    updated_at: now(),
   };
   s().licences.unshift(l);
   emit("licence.recorded", "licence", l.id);
   return licenceRead(l);
 }
 
+export function updateLicence(id: string, body: LicenceUpdate, ifMatch?: string | number | null): Licence {
+  requireWrite();
+  const l = findLicence(id);
+  checkVersion(l.version, ifMatch, true);
+  if (body.items && l.links.some((k) => k.item_id)) throw licenceError("licence_items_in_use");
+  checkMoney(l.currency, [body.duty_saved, body.eo_required_value, ...(body.items ?? []).map((i) => i.allowed_value)]);
+  if (body.issued_on) l.issued_on = body.issued_on;
+  if (body.import_valid_until) l.import_valid_until = body.import_valid_until;
+  if (body.eo_due_on) l.eo_due_on = body.eo_due_on;
+  if (body.duty_saved != null) l.duty_saved = D.roundMoney(body.duty_saved, l.currency);
+  if (body.eo_required_value != null) l.eo_required_value = D.roundMoney(body.eo_required_value, l.currency);
+  if (body.notes !== undefined) l.notes = body.notes;
+  if (body.items) {
+    l.items = body.items.map((i, n) => ({
+      id: newId(KIND.licence),
+      line_no: n + 1,
+      description: i.description,
+      hs_code: i.hs_code ?? null,
+      unit: i.unit,
+      allowed_quantity: i.allowed_quantity == null ? null : String(i.allowed_quantity),
+      allowed_value: D.roundMoney(i.allowed_value, l.currency),
+      used_quantity: "0",
+      used_value: D.roundMoney("0", l.currency),
+      warnings: [],
+    }));
+  }
+  l.version += 1;
+  l.updated_at = now();
+  emit("licence.updated", "licence", l.id);
+  return licenceRead(l);
+}
+
+export function archiveLicence(id: string, ifMatch?: string | number | null): void {
+  requireWrite();
+  const l = findLicence(id);
+  checkVersion(l.version, ifMatch, true);
+  if (l.links.length) throw licenceError("licence_in_use");
+  s().licences = s().licences.filter((x) => x.id !== id);
+  emit("licence.archived", "licence", id);
+}
+
+export function listLicenceLinks(id: string): { items: Licence["links"]; next_cursor: string | null } {
+  requireRead(true);
+  return mockPage(licenceRead(findLicence(id)).links, { limit: 200 });
+}
+
+/** Debit an import line against its item, or credit an export line to the obligation. */
+function applyLink(l: Licence, link: Licence["links"][number]): void {
+  const value = link.value ?? "0";
+  if (link.kind === "import") {
+    const item = l.items.find((i) => i.id === link.item_id);
+    if (item) {
+      item.used_value = D.roundMoney(D.add(item.used_value ?? "0", value), l.currency);
+      if (link.quantity) item.used_quantity = D.add(item.used_quantity, link.quantity);
+    }
+  } else {
+    l.eo_fulfilled_value = D.roundMoney(D.add(l.eo_fulfilled_value ?? "0", value), l.currency);
+  }
+}
+
+function openForLinks(l: Licence): void {
+  if (l.status === "closed") throw licenceError("licence_closed");
+}
+
 export function linkLicence(id: string, body: LicenceLinkCreate, ifMatch?: string | number | null): Licence {
   requireWrite();
   const l = findLicence(id);
   checkVersion(l.version, ifMatch, true);
+  openForLinks(l);
   const p = licenceLinkProblem(l, body);
-  if (p) {
+  if (p && !isOverEntitlementProblem(p)) {
     if (p.key === "licence_not_found") throw unprocessable("licence_not_found", undefined, "item_id");
     raise(p);
   }
-  l.links.push({ id: newId(KIND.licence), kind: body.kind, document_ref: body.document_ref, document_date: body.document_date, line_no: body.line_no, item_id: body.item_id ?? null, quantity: body.quantity ?? null, value: D.roundMoney(body.value, l.currency), created_at: now() });
-  if (body.kind === "import") {
-    const item = l.items.find((i) => i.id === body.item_id)!;
-    item.used_value = D.roundMoney(D.add(item.used_value, body.value), l.currency);
-    if (body.quantity) item.used_quantity = D.add(item.used_quantity, body.quantity);
-  } else {
-    l.eo_fulfilled_value = D.roundMoney(D.add(l.eo_fulfilled_value, body.value), l.currency);
-  }
+  const link: Licence["links"][number] = {
+    id: newId(KIND.licence),
+    kind: body.kind,
+    source: "manual",
+    claim_id: null,
+    customs_declaration_id: body.customs_declaration_id ?? null,
+    document_ref: body.document_ref,
+    document_date: body.document_date,
+    line_no: body.line_no,
+    item_id: body.item_id ?? null,
+    quantity: body.quantity == null ? null : String(body.quantity),
+    unit: body.unit ?? null,
+    value: D.roundMoney(body.value, l.currency),
+    created_at: now(),
+  };
+  l.links.push(link);
+  applyLink(l, link);
   l.version += 1;
   emit("licence.linked", "licence", l.id, { kind: body.kind });
+  return licenceRead(l);
+}
+
+/** `d` is the declaration the body names, read by the caller from the customs mock. */
+export function linkLicenceDeclaration(id: string, body: LicenceDeclarationLink, d: Declaration | null, ifMatch?: string | number | null): Licence {
+  requireWrite();
+  const l = findLicence(id);
+  checkVersion(l.version, ifMatch, true);
+  openForLinks(l);
+  if (!d) throw licenceError("declaration_not_found", "customs_declaration_id");
+  if (d.status === "draft" || d.status === "cancelled") throw licenceError("declaration_not_final", "customs_declaration_id");
+  if (d.currency && d.currency !== l.currency) throw licenceError("link_currency_mismatch", "customs_declaration_id");
+  const kind = d.trade_direction === "import" ? "import" : "export";
+  if (kind === "import" && !body.item_id) throw licenceError("link_item_required", "item_id");
+  const lines = (d.lines ?? []).filter((x) => !body.line_nos || body.line_nos.includes(x.line_no));
+  for (const x of lines) {
+    if (l.links.some((k) => k.customs_declaration_id === d.id && k.line_no === x.line_no)) throw conflict("licence_link_duplicate");
+  }
+  for (const x of lines) {
+    const link: Licence["links"][number] = {
+      id: newId(KIND.licence),
+      kind,
+      source: "declaration",
+      claim_id: null,
+      customs_declaration_id: d.id,
+      document_ref: d.number ?? d.id.slice(0, 8),
+      document_date: d.declaration_date ?? today(),
+      line_no: x.line_no,
+      item_id: kind === "import" ? (body.item_id ?? null) : null,
+      quantity: x.quantity ?? null,
+      unit: x.quantity_unit ?? null,
+      value: D.roundMoney(x.value ?? "0", l.currency),
+      created_at: now(),
+    };
+    l.links.push(link);
+    applyLink(l, link);
+  }
+  l.version += 1;
+  emit("licence.linked", "licence", l.id, { kind });
+  return licenceRead(l);
+}
+
+export function deleteLicenceLink(id: string, linkId: string, ifMatch?: string | number | null): Licence {
+  requireWrite();
+  const l = findLicence(id);
+  checkVersion(l.version, ifMatch, true);
+  openForLinks(l);
+  const link = l.links.find((k) => k.id === linkId);
+  if (!link) throw notFound("licence_not_found");
+  if (link.source === "claim") throw licenceError("link_from_claim");
+  l.links = l.links.filter((k) => k.id !== linkId);
+  // Recompute use and fulfilment from the links that remain.
+  for (const i of l.items) {
+    const mine = l.links.filter((k) => k.kind === "import" && k.item_id === i.id);
+    i.used_value = D.roundMoney(D.sum(mine.map((k) => k.value)), l.currency);
+    i.used_quantity = D.sum(mine.map((k) => k.quantity));
+  }
+  l.eo_fulfilled_value = D.roundMoney(D.sum(l.links.filter((k) => k.kind === "export").map((k) => k.value)), l.currency);
+  l.version += 1;
+  emit("licence.unlinked", "licence", l.id);
+  return licenceRead(l);
+}
+
+export function transitionLicence(id: string, body: LicenceTransition, ifMatch?: string | number | null): Licence {
+  requireWrite();
+  const l = findLicence(id);
+  const current = licenceRead(l).status;
+  const ok = body.to === "closure_applied" ? current === "active" || current === "obligation_fulfilled" || current === "expired" : current === "closure_applied";
+  if (!ok) throw licenceError("invalid_transition");
+  checkVersion(l.version, ifMatch, true);
+  l.status = body.to;
+  l.closed_on = body.on;
+  if (body.to === "closure_applied") l.closing_due_on = null;
+  l.eodc_ref = body.reference;
+  l.version += 1;
+  l.updated_at = now();
+  emit("licence.transitioned", "licence", l.id, { to: body.to });
   return licenceRead(l);
 }
 
@@ -1044,8 +1278,8 @@ export function complianceCalendar(q: ComplianceQuery = {}): { items: Compliance
       .map((c) => item("claim_deadline", c.id, `${c.programme_name} claim · ${c.declaration_ref ?? ""}`.trim(), c.claim_deadline!, "incentive_claim", "/payments/incentives", !["eligible", "blocked"].includes(c.status))),
     ...s().scrips.map((x) => item("scrip_expiry", x.id, `Scrip ${x.number} expires`, x.expires_on, "scrip", "/payments/incentives/scrips", !D.isPositive(scripBalance(x)))),
     ...s().licences.flatMap((l) => [
-      item("licence_expiry", l.id, `${l.scheme_label} ${l.number}: import validity ends`, l.import_valid_until, "licence", `/licences/${l.id}`),
-      item("eo_due", l.id, `${l.scheme_label} ${l.number}: export obligation due`, l.eo_due_on, "licence", `/licences/${l.id}`, D.gte(l.eo_fulfilled_value, l.eo_required_value)),
+      item("licence_expiry", l.id, `${l.programme_name} ${l.number}: import validity ends`, l.import_valid_until, "licence", `/licences/${l.id}`),
+      item("eo_due", l.id, `${l.programme_name} ${l.number}: export obligation due`, l.eo_due_on, "licence", `/licences/${l.id}`, D.gte(l.eo_fulfilled_value ?? "0", l.eo_required_value ?? "0")),
     ]),
   ];
   const filtered = items
@@ -1175,58 +1409,87 @@ function seedP1(): P1State {
     created_at: at(issued),
   });
   st.scrips = [scrip(1, "RODTEP-SCRIP-2026-000814", "26850.00", -140, 225, "12000.00", "0"), scrip(2, "RODTEP-SCRIP-2026-000655", "41200.00", -330, 35, "0", "41200.00"), scrip(3, "RODTEP-SCRIP-2025-009120", "8800.00", -400, -35, "5000.00", "0")];
+  const lic = (o: Pick<Licence, "id" | "number" | "pack_code" | "programme_code" | "programme_name" | "authorisation_label" | "currency" | "duty_saved" | "eo_required_value" | "eo_fulfilled_value" | "items" | "links"> & Partial<Licence> & { issued: number; validUntil: number; eoDue: number }): Licence => ({
+    closing_due_on: null,
+    next_due: null,
+    status: "active",
+    status_label: "",
+    eodc_ref: null,
+    closed_on: null,
+    notes: null,
+    warnings: [],
+    amounts_visible: true,
+    version: 1,
+    ...o,
+    issued_on: day(o.issued),
+    import_valid_until: day(o.validUntil),
+    eo_due_on: day(o.eoDue),
+    created_at: at(o.issued),
+    updated_at: at(o.issued),
+  });
+  const item = (id: string, line_no: number, o: Omit<Licence["items"][number], "id" | "line_no" | "warnings">): Licence["items"][number] => ({ id, line_no, warnings: [], ...o });
   st.licences = [
-    {
+    lic({
       id: uid(KIND.licence, 1),
       number: "0310876543",
       pack_code: "IN",
-      scheme: "advance_authorisation",
-      scheme_label: LICENCE_SCHEME_LABELS.advance_authorisation,
-      issued_on: day(-210),
-      import_valid_until: day(155),
-      eo_due_on: day(330),
+      programme_code: "ADVANCE_AUTHORISATION",
+      programme_name: "Advance Authorisation",
+      authorisation_label: "Advance Authorisation",
+      issued: -210,
+      validUntil: 155,
+      eoDue: 330,
       currency: "INR",
       duty_saved: "1840000.00",
       eo_required_value: "21500000.00",
       eo_fulfilled_value: "9875000.00",
       items: [
-        { id: uid(KIND.licence, 11), description: "Titanium dioxide (rutile grade)", hs_code: "32061110", unit: "MT", allowed_quantity: "120.000", allowed_value: "16800000.00", used_quantity: "74.500", used_value: "10430000.00" },
-        { id: uid(KIND.licence, 12), description: "Alkyd resin", hs_code: "39075000", unit: "MT", allowed_quantity: "40.000", allowed_value: "3600000.00", used_quantity: "12.000", used_value: "1080000.00" },
+        item(uid(KIND.licence, 11), 1, { description: "Titanium dioxide (rutile grade)", hs_code: "32061110", unit: "MT", allowed_quantity: "120.000", allowed_value: "16800000.00", used_quantity: "74.500", used_value: "10430000.00" }),
+        item(uid(KIND.licence, 12), 2, { description: "Alkyd resin", hs_code: "39075000", unit: "MT", allowed_quantity: "40.000", allowed_value: "3600000.00", used_quantity: "12.000", used_value: "1080000.00" }),
       ],
       links: [
-        { id: uid(KIND.licence, 21), kind: "import", document_ref: "BE 4471893", document_date: day(-180), line_no: 1, item_id: uid(KIND.licence, 11), quantity: "74.500", value: "10430000.00", created_at: at(-180) },
-        { id: uid(KIND.licence, 22), kind: "import", document_ref: "BE 4519022", document_date: day(-150), line_no: 2, item_id: uid(KIND.licence, 12), quantity: "12.000", value: "1080000.00", created_at: at(-150) },
-        { id: uid(KIND.licence, 23), kind: "export", document_ref: "SB 7338701", document_date: day(-74), line_no: 1, item_id: null, quantity: null, value: "9875000.00", created_at: at(-74) },
+        { id: uid(KIND.licence, 21), kind: "import", source: "manual", claim_id: null, customs_declaration_id: null, document_ref: "BE 4471893", document_date: day(-180), line_no: 1, item_id: uid(KIND.licence, 11), quantity: "74.500", unit: "MT", value: "10430000.00", created_at: at(-180) },
+        { id: uid(KIND.licence, 22), kind: "import", source: "manual", claim_id: null, customs_declaration_id: null, document_ref: "BE 4519022", document_date: day(-150), line_no: 2, item_id: uid(KIND.licence, 12), quantity: "12.000", unit: "MT", value: "1080000.00", created_at: at(-150) },
+        { id: uid(KIND.licence, 23), kind: "export", source: "claim", claim_id: uid(KIND.licence, 91), customs_declaration_id: null, document_ref: "SB 7338701", document_date: day(-74), line_no: 1, item_id: null, quantity: null, unit: null, value: "9875000.00", created_at: at(-74) },
       ],
-      status: "active",
-      status_label: "",
-      eodc_ref: null,
-      amounts_visible: true,
-      version: 1,
-      created_at: at(-210),
-    },
-    {
+    }),
+    lic({
       id: uid(KIND.licence, 2),
       number: "0330112244",
       pack_code: "IN",
-      scheme: "epcg",
-      scheme_label: LICENCE_SCHEME_LABELS.epcg,
-      issued_on: day(-900),
-      import_valid_until: day(-535),
-      eo_due_on: day(1290),
+      programme_code: "EPCG",
+      programme_name: "EPCG (capital goods)",
+      authorisation_label: "EPCG authorisation",
+      issued: -900,
+      validUntil: -535,
+      eoDue: 1290,
       currency: "INR",
       duty_saved: "2450000.00",
       eo_required_value: "14700000.00",
       eo_fulfilled_value: "6120000.00",
-      items: [{ id: uid(KIND.licence, 31), description: "Bead mill with chiller (capital goods)", hs_code: "84742090", unit: "set", allowed_quantity: "1", allowed_value: "13600000.00", used_quantity: "1", used_value: "13600000.00" }],
+      items: [item(uid(KIND.licence, 31), 1, { description: "Bead mill with chiller (capital goods)", hs_code: "84742090", unit: "set", allowed_quantity: "1", allowed_value: "13600000.00", used_quantity: "1", used_value: "13600000.00" })],
       links: [],
-      status: "active",
-      status_label: "",
-      eodc_ref: null,
-      amounts_visible: true,
-      version: 1,
-      created_at: at(-900),
-    },
+    }),
+    lic({
+      id: uid(KIND.licence, 3),
+      number: "IP-DE-SYN-001",
+      pack_code: "EU",
+      programme_code: "INWARD_PROCESSING",
+      programme_name: "Inward processing",
+      authorisation_label: "Inward processing authorisation",
+      issued: -120,
+      validUntil: 245,
+      eoDue: 520,
+      currency: "EUR",
+      duty_saved: "0.00",
+      eo_required_value: "250000.00",
+      eo_fulfilled_value: "40000.00",
+      items: [item(uid(KIND.licence, 41), 1, { description: "Synthetic fibre, polyester staple", hs_code: "55032000", unit: "KG", allowed_quantity: "20000.000", allowed_value: "80000.00", used_quantity: "21600.000", used_value: "86400.00" })],
+      links: [
+        { id: uid(KIND.licence, 51), kind: "import", source: "declaration", claim_id: null, customs_declaration_id: uid(KIND.licence, 92), document_ref: "IM-DE-2026-0412", document_date: day(-90), line_no: 1, item_id: uid(KIND.licence, 41), quantity: "21600.000", unit: "KG", value: "86400.00", created_at: at(-90) },
+        { id: uid(KIND.licence, 52), kind: "export", source: "manual", claim_id: null, customs_declaration_id: null, document_ref: "EX-DE-2026-0215", document_date: day(-30), line_no: 1, item_id: null, quantity: null, unit: null, value: "40000.00", created_at: at(-30) },
+      ],
+    }),
   ];
   return st;
 }

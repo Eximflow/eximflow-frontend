@@ -1,9 +1,11 @@
 "use client";
 
 /** TanStack Query hooks for incentive claims, scrips, licences and the compliance calendar. */
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { opKey } from "@/lib/api/core/ops";
 import { useCursorList } from "@/lib/api/core/pagination";
+import { countryPackKeys, usePackDetail, usePackList } from "@/lib/api/country-packs/hooks";
+import { countryPacksApi } from "@/lib/api/country-packs";
 import { INCENTIVE_STATUS_LABELS } from "@/lib/api/payments/copy";
 import { patchQueries, useMoneyMutation } from "@/lib/api/payments/query";
 import type {
@@ -15,7 +17,12 @@ import type {
   IncentiveUpdate,
   Licence,
   LicenceCreate,
+  LicenceDeclarationLink,
   LicenceLinkCreate,
+  LicencePage,
+  LicenceQuery,
+  LicenceTransition,
+  ReliefTerms,
   Scrip,
   ScripCreate,
   ScripPage,
@@ -111,10 +118,11 @@ export function useReverseScripMovement() {
   });
 }
 
-// ---------------------------------------------------------------- LIC-01…03 licences (MOCK endpoints)
+// ---------------------------------------------------------------- LIC-01…03 duty-relief licences
 
-export function useLicences() {
-  return useQuery({ queryKey: incentiveKeys.licences(), queryFn: () => incentivesApi.licences() });
+/** LIC-01: every page of licences, following the cursor (earliest export obligation first). */
+export function useLicences(query: LicenceQuery = {}) {
+  return useCursorList<Licence, LicencePage>({ queryKey: [...incentiveKeys.licences(), "infinite", query], fetchPage: (cursor) => incentivesApi.licences({ ...query, cursor }) });
 }
 
 export function useLicence(id: string | null | undefined) {
@@ -122,15 +130,74 @@ export function useLicence(id: string | null | undefined) {
 }
 
 export function useCreateLicence() {
-  return useMoneyMutation<LicenceCreate, Licence>({ mutationFn: (body, idempotencyKey) => incentivesApi.createLicence(body, { idempotencyKey }), affects: ["p1"], idempotent: true });
+  return useMoneyMutation<LicenceCreate, Licence>({
+    mutationFn: (body, idempotencyKey) => incentivesApi.createLicence(body, { idempotencyKey }),
+    affects: ["p1"],
+    idempotent: true,
+    onSuccess: (qc, l) => qc.setQueryData(incentiveKeys.licence(l.id), l),
+  });
 }
 
+/** LIC-03: a manual link (If-Match: the licence's version). */
 export function useLinkLicence() {
   return useMoneyMutation<{ id: string; version: number; body: LicenceLinkCreate }, Licence>({
     mutationFn: ({ id, body, version }) => incentivesApi.linkLicence(id, body, version),
     affects: ["p1"],
     onSuccess: (qc, l) => qc.setQueryData(incentiveKeys.licence(l.id), l),
   });
+}
+
+/** LIC-03: lines of a filed customs declaration. */
+export function useLinkLicenceDeclaration() {
+  return useMoneyMutation<{ id: string; version: number; body: LicenceDeclarationLink }, Licence>({
+    mutationFn: ({ id, body, version }) => incentivesApi.linkLicenceDeclaration(id, body, version),
+    affects: ["p1"],
+    onSuccess: (qc, l) => qc.setQueryData(incentiveKeys.licence(l.id), l),
+  });
+}
+
+/** LIC-03: remove a manual or declaration link (a claim's link is refused by the server). */
+export function useDeleteLicenceLink() {
+  return useMoneyMutation<{ id: string; version: number; linkId: string }, Licence>({
+    mutationFn: ({ id, linkId, version }) => incentivesApi.deleteLicenceLink(id, linkId, version),
+    affects: ["p1"],
+    onSuccess: (qc, l) => qc.setQueryData(incentiveKeys.licence(l.id), l),
+  });
+}
+
+/** LIC-02: record the closing application, then the closing (reference and date are the authority's). */
+export function useTransitionLicence() {
+  return useMoneyMutation<{ id: string; version: number; body: LicenceTransition }, Licence>({
+    mutationFn: ({ id, body, version }) => incentivesApi.transitionLicence(id, body, version),
+    affects: ["p1"],
+    onSuccess: (qc, l) => qc.setQueryData(incentiveKeys.licence(l.id), l),
+  });
+}
+
+/** One duty-relief programme of an enabled pack, with the pack's own words for its obligation and closing. */
+export interface ReliefProgramme {
+  pack_code: string;
+  pack_name: string;
+  code: string;
+  name: string;
+  relief: ReliefTerms;
+}
+
+/** The relief programmes (`kind: relief`) of every enabled pack (the home pack first): what a new licence can be under. */
+export function useReliefProgrammes() {
+  const list = usePackList();
+  const codes = list.data ? [...new Set([list.data.home, ...list.data.enabled])] : [];
+  const packs = useQueries({ queries: codes.map((code) => ({ queryKey: countryPackKeys.detail(code), queryFn: () => countryPacksApi().get(code), staleTime: 30 * 60_000 })) });
+  const programmes: ReliefProgramme[] = packs.flatMap((q) =>
+    (q.data?.programmes ?? []).flatMap((p) => (p.kind === "relief" && p.relief && p.in_force ? [{ pack_code: q.data!.code, pack_name: q.data!.name, code: p.code, name: p.name, relief: p.relief }] : [])),
+  );
+  return { programmes, loading: list.isLoading || packs.some((q) => q.isLoading), error: list.error ?? packs.find((q) => q.error)?.error ?? null };
+}
+
+/** The relief terms of the programme a licence is under (its `closing` text names the closing document), once the pack has loaded. */
+export function useLicenceRelief(l: Pick<Licence, "pack_code" | "programme_code"> | null | undefined) {
+  const pack = usePackDetail(l?.pack_code);
+  return pack.data?.programmes.find((p) => p.code === l?.programme_code)?.relief ?? null;
 }
 
 // ---------------------------------------------------------------- CMP-01 compliance calendar (MOCK endpoint)

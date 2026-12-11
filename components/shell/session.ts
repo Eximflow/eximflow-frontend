@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { getApiMode } from "@/lib/api/core";
 import { useMe, useWorkspaces } from "@/lib/api/me";
+import { isPlatformHold, setMockWorkspaceHoldSource, type PlatformHold } from "@/lib/api/me/workspace-access";
 import { DEMO_IDENTITIES, useSession, type DemoSubject } from "@/lib/auth";
 import { setTenantId } from "@/lib/auth/token";
 import { usePermissions, type Permission, type Role } from "@/lib/permissions";
@@ -34,9 +35,17 @@ export interface ShellWorkspace {
   current?: boolean;
   /** Clerk organisation / demo org, used to switch. */
   org?: string | null;
+  /** "suspended" whenever a hold is set (EximFlow's from `/me.workspace_hold`, or the demo's). */
   status: "active" | "suspended";
-  hold?: "billing" | "admin";
+  hold?: WorkspaceHold;
 }
+
+/**
+ * Why the workspace is on hold: EximFlow's platform holds from `/me.workspace_hold` (sign-up under review, paused,
+ * declined; #268) or the demo-only billing/admin holds. A platform hold closes every route.
+ */
+// `string & {}`: a newer backend may add a hold; it is shown as a platform hold (isAppHold), never as the demo's.
+export type WorkspaceHold = PlatformHold | "billing" | "admin" | (string & {});
 
 export interface ShellSession {
   signedIn: boolean;
@@ -62,11 +71,23 @@ export function initialsOf(name: string): string {
 }
 
 /**
- * Demo only: put the current workspace on hold to show ST-04 (`?workspace=suspended`, `?workspace=active`).
- * MOCK: the backend has no workspace status in TenantRead yet; a held workspace will answer 403 with
- * `workspace_suspended`, which the shell turns into this state.
+ * Demo only (mock mode): put the current workspace on hold to show ST-04 (`?workspace=suspended` billing hold,
+ * `?workspace=pending` sign-up under review, `?workspace=active` clears it). In http mode the hold comes from
+ * `/me.workspace_hold`; a 403 `workspace_*` refetches `/me` (lib/api/core/query-client.ts).
  */
-export const demoHold = createStore<"billing" | "admin" | null>("ef.demo-hold", null);
+export const demoHold = createStore<WorkspaceHold | null>("ef.demo-hold", null);
+
+// The mock `/workspace/access` answers for the demo's platform hold.
+setMockWorkspaceHoldSource(() => {
+  const h = demoHold.get();
+  return isPlatformHold(h) ? h : null;
+});
+
+/** The hold in force: the API's (`/me.workspace_hold`) wins; the demo store only applies in mock mode. */
+export function holdOf(apiHold: string | null | undefined, demo: WorkspaceHold | null, mode: "mock" | "http"): WorkspaceHold | undefined {
+  if (apiHold) return apiHold;
+  return demo && mode === "mock" ? demo : undefined;
+}
 
 export function useShellSession(): ShellSession {
   const session = useSession();
@@ -81,14 +102,15 @@ export function useShellSession(): ShellSession {
     const m = me.data;
     const name = m?.full_name || demo?.name || "";
     const tenant = m?.tenant;
+    const wsHold = holdOf(m?.workspace_hold, hold, getApiMode());
     const current: ShellWorkspace = {
       id: tenant?.id ?? "",
       name: tenant?.name ?? "",
       initial: (tenant?.name ?? " ").trim()[0]?.toUpperCase() ?? "",
       country: tenant?.country ?? "",
       baseCurrency: tenant?.base_currency ?? "",
-      status: hold && getApiMode() === "mock" ? "suspended" : "active",
-      hold: hold ?? undefined,
+      status: wsHold ? "suspended" : "active",
+      hold: wsHold,
     };
     const workspaces: ShellWorkspace[] = (wss.data ?? []).map((w) => ({
       id: w.tenant_id,

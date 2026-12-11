@@ -138,6 +138,10 @@
     "purchasing": {
       "label": "Compras",
       "description": "Tolerancias de conciliación, recepción en exceso y alertas de caducidad"
+    },
+    "holidays": {
+      "label": "Días hábiles y festivos",
+      "description": "Festivos por país, sus altas y bajas, y una calculadora de días hábiles"
     }
   },
   "home": {
@@ -1916,5 +1920,102 @@
     },
     "summary": "Certificado de firma: {holder} · válido hasta el {date}",
     "unavailable": "Certificado de firma no disponible"
+  },
+  "holidays": {
+    "intro": "Los plazos, los vencimientos y las comprobaciones de facturas cuentan días hábiles. Añada un festivo anunciado, o marque uno en el que su puerto trabaja. El cambio se aplica desde ahora y queda en el registro de auditoría.",
+    "readOnly": "Los propietarios y administradores cambian los festivos.",
+    "country": "País",
+    "year": "Año",
+    "noCountries": "Su espacio de trabajo aún no tiene países. Elija primero un país de origen en Empresa.",
+    "noCalendar": {
+      "title": "Aún no hay calendario de festivos para {country}",
+      "body": "Solo los sábados y domingos cuentan como días no laborables hasta que añada festivos. Añada los días en que cierra su puerto u oficina."
+    },
+    "listTitle": "Festivos en {country}, {year}",
+    "count": "{count, plural, one {# festivo} other {# festivos}}",
+    "list": "Festivos",
+    "empty": {
+      "title": "No hay festivos en la lista",
+      "body": "No hay nada en la lista para este país y año. Añada un festivo si se ha anunciado."
+    },
+    "add": "Añadir un festivo",
+    "remove": "Quitar",
+    "removeAria": "Quitar {name} el {day}",
+    "undo": "Deshacer",
+    "undoAria": "Deshacer el cambio de {name} el {day}",
+    "restore": "Restaurar",
+    "restoreAria": "Restaurar {name} el {day}",
+    "source": {
+      "library": "Biblioteca",
+      "workspace": "Su espacio de trabajo",
+      "removed": "Quitado por su espacio de trabajo"
+    },
+    "added": "{day} añadido como festivo",
+    "removed": "{name} quitado del calendario",
+    "undone": "{day} vuelve a la configuración de la biblioteca",
+    "undoTitle": "¿Deshacer este cambio de {name}?",
+    "undoBody": "El día vuelve al calendario de la biblioteca. Los plazos que ya lo usan se recalculan.",
+    "undoConfirm": "Deshacer cambio",
+    "restoreTitle": "¿Restaurar {name}?",
+    "restoreBody": "El día vuelve a contar como festivo. Los plazos que ya lo usan se recalculan.",
+    "restoreConfirm": "Restaurar festivo",
+    "dialog": {
+      "addTitle": "Añadir un festivo",
+      "addBody": "Para {country}. Añada un festivo anunciado o uno que la biblioteca no conoce.",
+      "addConfirm": "Añadir festivo",
+      "removeTitle": "Trabajar en {name}",
+      "removeBody": "El {day} deja de contar como festivo para su espacio de trabajo. El motivo queda en el registro de auditoría.",
+      "removeConfirm": "Quitar del calendario",
+      "day": "Fecha",
+      "nameReason": "Nombre y motivo",
+      "nameReasonHint": "Por ejemplo: Eid al-Fitr (anunciado)",
+      "reason": "Motivo",
+      "reasonHint": "Por ejemplo: el puerto trabaja ese día"
+    },
+    "errors": {
+      "dayRequired": "Elija una fecha.",
+      "dayYear": "Elija una fecha de {year}.",
+      "reasonRequired": "Indique un motivo: queda en el registro de auditoría.",
+      "exists": "Su espacio de trabajo ya tiene un cambio para este día. Deshágalo primero."
+    },
+    "calc": {
+      "title": "Días hábiles desde una fecha",
+      "intro": "Cuente desde una fecha en {country}, saltando fines de semana y festivos.",
+      "from": "Desde",
+      "days": "Días hábiles",
+      "go": "Calcular",
+      "result": "{days, plural, one {# día hábil} other {# días hábiles}} después del {from}: {date}",
+      "weekendsOnly": "No hay calendario de festivos para este país, así que solo se saltaron sábados y domingos.",
+      "failed": "No pudimos calcularlo. Inténtelo de nuevo."
+    },
+    "reasonLine": "Motivo: {reason}"
+  },
+  "eInvoicing": {
+    "title": "Facturación electrónica",
+    "intro": "Indique qué sistemas de facturación electrónica del país de cada entidad se aplican, y desde cuándo. Las comprobaciones de facturas y los plazos usan su respuesta.",
+    "readOnly": "Los propietarios y administradores cambian las respuestas de facturación electrónica.",
+    "noAccess": "Necesita acceso a los ajustes del espacio de trabajo para ver la facturación electrónica.",
+    "noEntities": "Aún no hay entidades jurídicas.",
+    "noSchemes": "Aún no hay sistemas de facturación electrónica para {country}.",
+    "list": "Sistemas de facturación electrónica de {name}",
+    "issuedThrough": "Emitida a través de {name}",
+    "phases": "Fases de {name}",
+    "phase": "Desde el {date}: {scope}",
+    "phaseWithThreshold": "Desde el {date}: {scope} (umbral {amount})",
+    "unansweredHint": "Sin respuesta: las comprobaciones de facturas no pueden saber si este sistema se aplica.",
+    "choice": "¿Está esta entidad dentro del ámbito de {name}?",
+    "state": {
+      "in": "Dentro del ámbito",
+      "inSince": "Dentro del ámbito desde el {date}",
+      "out": "Fuera del ámbito",
+      "unanswered": "Sin respuesta"
+    },
+    "since": "Dentro del ámbito desde",
+    "basis": "Fundamento",
+    "basisHint": "Por qué se aplica, por ejemplo una facturación superior al umbral.",
+    "basisLine": "Fundamento: {basis}",
+    "save": "Guardar",
+    "saved": "{name} guardado",
+    "sinceRequired": "Indique la fecha desde la que esta entidad entra en el ámbito."
   }
 }

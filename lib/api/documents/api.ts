@@ -38,6 +38,7 @@ import type {
   DocumentSet,
   DocumentSetCreate,
   DocumentSetSend,
+  DocumentSetSendResult,
   DocumentSetUpdate,
   DocumentTemplate,
   DocumentTemplateCreate,
@@ -225,16 +226,18 @@ export interface DocumentsApi {
   updateVariant(type: ComposeDocType, id: string, body: TemplateVariantUpdate, opts: WriteOpts): Promise<TemplateVariant>;
   archiveVariant(type: ComposeDocType, id: string, opts: WriteOpts): Promise<void>;
 
-  /* MOCK: document sets (DOC-10) */
+  /* document sets (DOC-10) */
   documentSets(shipmentId: string | null, opts?: ListOpts): Promise<{ items: DocumentSet[]; next_cursor: string | null }>;
   documentSet(id: string, opts?: ReadOpts): Promise<DocumentSet>;
   createDocumentSet(body: DocumentSetCreate, opts?: WriteOpts): Promise<DocumentSet>;
   updateDocumentSet(id: string, body: DocumentSetUpdate, opts: WriteOpts): Promise<DocumentSet>;
-  mergeDocumentSet(id: string): Promise<DocumentSet>;
-  sendDocumentSet(id: string, body: DocumentSetSend, opts?: WriteOpts): Promise<ProposalOutcome>;
+  /** merge_document_set: POST /document-sets/{id}/merge (If-Match). Run again after items change. */
+  mergeDocumentSet(id: string, opts?: WriteOpts): Promise<DocumentSet>;
+  /** send_document_set: POST /document-sets/{id}/send (202, Idempotency-Key) → the outbound message. */
+  sendDocumentSet(id: string, body: DocumentSetSend, opts?: WriteOpts): Promise<DocumentSetSendResult>;
   archiveDocumentSet(id: string, opts: WriteOpts): Promise<void>;
 
-  /* MOCK: courier dispatches (DOC-11) */
+  /* courier dispatches (DOC-11) */
   dispatches(shipmentId: string | null, opts?: ListOpts): Promise<{ items: CourierDispatch[]; next_cursor: string | null }>;
   dispatch(id: string, opts?: ReadOpts): Promise<CourierDispatch>;
   createDispatch(body: CourierDispatchCreate, opts?: WriteOpts): Promise<CourierDispatch>;

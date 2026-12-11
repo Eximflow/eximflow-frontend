@@ -27,6 +27,8 @@ import { Section, SectionState, TabTitle } from "./section";
 // BEGIN DOC-15 legalisation (#132)
 import { LegalisationsSection } from "@/components/documents/legalisations-section";
 // END DOC-15 legalisation (#132)
+// BM-180 government files (#162)
+import { GovFilesMenu } from "@/components/gov-files";
 
 const STATUS_TONE: Record<RequiredDocStatus, Tone> = { missing: "block", received: "info", in_review: "warn", approved: "ok", waived: "neutral" };
 
@@ -163,6 +165,8 @@ export function DocumentsTab() {
         description={r ? [r.rules_source ? t("documents.rules", { source: r.rules_source }) : null, r.computed_at ? t("documents.computed", { when: formatRelative(r.computed_at) }) : null].filter(Boolean).join(" · ") : undefined}
         actions={
           <>
+            {/* BM-180 government files (#162): shows only when the packs define shipment files */}
+            <GovFilesMenu recordType="shipment" records={[{ id: ctx.id }]} canWrite={ctx.canWrite} />
             {aiCheck.enabled && <AiLabel size="xs">{t("documents.aiChecks")}</AiLabel>}
             {ctx.canWrite && (
               <Button size="sm" variant="ghost" icon={<IconRefresh size={13} />} loading={refresh.isPending} onClick={() => refresh.mutate({}, { onSuccess: () => toast(t("documents.refreshed"), { tone: "ok" }), onError: (e) => toast(errorText(e), { tone: "block" }) })}>
