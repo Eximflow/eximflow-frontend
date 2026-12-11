@@ -288,6 +288,8 @@ const LOANWORD_SCOPED = new Map<string, { reason: string; keys: Set<string> }>([
     "money.rules.request_needs_declarations",
     "proceeds.filing.shipping_bill_date",
     "proceeds.filing.shipping_bill_number",
+    "proceeds.incentive.source.declaration", // India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.incentive.source.replaceHint",
       ]),
     },
   ],
@@ -301,6 +303,8 @@ const LOANWORD_SCOPED = new Map<string, { reason: string; keys: Set<string> }>([
     "money.rules.request_needs_declarations",
     "proceeds.filing.shipping_bill_date",
     "proceeds.filing.shipping_bill_number",
+    "proceeds.incentive.source.declaration", // India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.incentive.source.replaceHint",
     "proceeds.scrip.billOfEntry",
       ]),
     },

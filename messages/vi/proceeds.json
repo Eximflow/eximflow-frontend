@@ -312,6 +312,11 @@
       "invoice_value": "Giá trị hóa đơn đã khai",
       "invoice_currency": "Tiền tệ hóa đơn đã khai",
       "drawback_sr_no": "Số thứ tự hoàn thuế"
+    },
+    "source": {
+      "declaration": "Từ tờ khai hải quan xuất khẩu {ref}",
+      "person": "Nhập tay",
+      "replaceHint": "Nhập số tiền sẽ thay thế số tiền từ tờ khai hải quan xuất khẩu ({amount}); các thay đổi sau này của tờ khai sẽ không cập nhật số tiền này."
     }
   },
   "scrip": {
