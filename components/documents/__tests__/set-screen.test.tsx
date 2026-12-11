@@ -50,6 +50,68 @@ async function open(set: DocumentSet) {
 const sendButton = () => screen.getByRole("button", { name: /^Send set to/ });
 
 describe("document set screen on the real contract", () => {
+  it("an edit made while the post-merge refetch is still in flight keeps the stale warning (flaky e2e #416)", async () => {
+    const set = await makeSet(false);
+    await open(set);
+    const real = documentsApi.documentSet.bind(documentsApi);
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    vi.spyOn(documentsApi, "documentSet").mockImplementation(async (...a) => {
+      await gate;
+      return real(...a);
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Merge into one PDF" }));
+    await waitFor(() => expect((sendButton() as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(screen.getAllByRole("button", { name: /^Remove / })[0]);
+    expect(await screen.findByText("Changed since the last merge - merge again")).toBeTruthy();
+    await act(async () => release());
+    // The merge toast is shown after mutateAsync (and so the post-merge refetch) has settled.
+    await screen.findByText("Merged Originals to Savanna into one PDF");
+    expect(screen.getByText("Changed since the last merge - merge again")).toBeTruthy();
+    expect((sendButton() as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("an edit made while the merge request itself is in flight is flagged as changed after the merge", async () => {
+    const set = await makeSet(false);
+    await open(set);
+    const real = documentsApi.mergeDocumentSet.bind(documentsApi);
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    vi.spyOn(documentsApi, "mergeDocumentSet").mockImplementation(async (...a) => {
+      await gate;
+      return real(...a);
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Merge into one PDF" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Merge into one PDF" }).getAttribute("aria-busy")).toBe("true"));
+    fireEvent.click(screen.getAllByRole("button", { name: /^Remove / })[0]);
+    expect(await screen.findByText("Changed since the last merge - merge again")).toBeTruthy();
+    await act(async () => release());
+    await screen.findByText("Merged Originals to Savanna into one PDF");
+    expect(screen.getByText("Changed since the last merge - merge again")).toBeTruthy();
+    expect((sendButton() as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("an edit made while the post-save refetch is still in flight stays unsaved", async () => {
+    const set = await makeSet(false);
+    await open(set);
+    fireEvent.click(screen.getAllByRole("button", { name: /^Remove / })[0]);
+    const real = documentsApi.documentSet.bind(documentsApi);
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    vi.spyOn(documentsApi, "documentSet").mockImplementation(async (...a) => {
+      await gate;
+      return real(...a);
+    });
+    const saveBtn = () => screen.getAllByRole("button", { name: "Save set" })[0] as HTMLButtonElement;
+    fireEvent.click(saveBtn());
+    await waitFor(() => expect(saveBtn().getAttribute("aria-busy")).toBe("true"));
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Renamed while saving" } });
+    await act(async () => release());
+    await waitFor(() => expect(saveBtn().getAttribute("aria-busy")).toBeNull());
+    await act(async () => {});
+    expect(saveBtn().disabled).toBe(false);
+  });
+
   it("ac2_stale_merge: changing items after a merge asks to merge again and keeps Send disabled", async () => {
     const set = await makeSet(true);
     await open(set);

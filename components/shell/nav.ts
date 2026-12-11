@@ -79,6 +79,7 @@ export const NAV: NavGroup[] = [
       { id: "customs", href: "/customs", icon: "customs", permission: "trade:read", screens: ["CUS-01"] },
       { id: "lettersOfCredit", href: "/letters-of-credit", icon: "lc", permission: "trade:read", screens: ["LC-01"] },
       { id: "bankSubmissions", href: "/bank-submissions", icon: "bank", permission: "trade:read", screens: ["BNK-01"] },
+      { id: "guarantees", href: "/guarantees", icon: "bank", permission: "finance:read", screens: ["GTE-01"] }, // #146
       { id: "compliance", href: "/compliance", icon: "compliance", permission: "trade:read", screens: ["CMP-01"] },
       { id: "screening", href: "/compliance/screening", icon: "compliance", permission: "master:read", screens: ["SCR-01"] },
       { id: "claims", href: "/claims", icon: "claims", permission: "trade:read", screens: ["CLM-01"] },

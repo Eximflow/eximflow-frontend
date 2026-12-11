@@ -56,6 +56,8 @@ describe("palette helpers", () => {
   it("links every subject type to a route", () => {
     expect(subjectHref("shipment", "EXP-0418")).toBe("/shipments/EXP-0418");
     expect(subjectHref("approval", "apr-1")).toBe("/approvals?id=apr-1");
+    expect(subjectHref("bank_guarantee", "g-1")).toBe("/guarantees/g-1");
+    expect(SUBJECT_ICON.bank_guarantee).toBe("bank");
     expect(subjectHref("unknown", "x")).toBeNull();
     expect(subjectHref(null, "x")).toBeNull();
     expect(SUBJECT_ICON.shipment).toBe("ship");
