@@ -186,10 +186,10 @@
     "plannedBy": "Planejado pela {desk}",
     "plannedByDesks": "Planejado pelas mesas",
     "notAvailable": "Ainda não disponível.",
-    "subtitle": "Trabalhadores de IA com o formato dos papéis da sua equipe",
+    "subtitle": "IA organizada conforme as funções da sua equipe",
     "purpose": {
       "documentation": "Lê, confere e redige documentos; cobra correções e registros.",
-      "logistics": "Reservas, prazos de corte, acompanhamento com agentes de carga e atualizações ao comprador.",
+      "logistics": "Reservas, cut-offs, acompanhamento com agentes de carga e atualizações ao comprador.",
       "collections": "Faturas, lembretes, conciliação de pagamentos e ingresso de divisas.",
       "sales": "Consultas, dados faltantes e acompanhamento de cotações."
     },

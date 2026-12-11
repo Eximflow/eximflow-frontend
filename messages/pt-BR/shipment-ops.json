@@ -82,17 +82,17 @@
       "release": "Registrar liberação"
     },
     "releaseMethod": {
-      "originals_couriered": "Originais enviados por courier",
+      "originals_couriered": "Originais enviados por transportadora expressa",
       "bank_presentation": "Apresentado ao banco",
       "telex_release": "Liberação por telex",
-      "sea_waybill": "Sea waybill",
+      "sea_waybill": "Conhecimento não negociável (sea waybill)",
       "express_release": "Liberação expressa",
       "electronic": "Liberação eletrônica"
     },
     "blForm": {
       "order": "À ordem",
       "straight": "Nominativo",
-      "sea_waybill": "Sea waybill"
+      "sea_waybill": "Conhecimento não negociável (sea waybill)"
     }
   },
   "si": {
@@ -143,7 +143,7 @@
     "consignee": "Consignatário",
     "notify": "Parte a notificar",
     "alsoNotify": "Notificar também",
-    "lcConsigneeHint": "A carta de crédito pede “{wording}”.",
+    "lcConsigneeHint": "A L/C pede “{wording}”.",
     "document": "Documento de transporte",
     "docType": "Documento",
     "docTypes": {
@@ -152,7 +152,7 @@
       "CMR": "Conhecimento CMR",
       "CIM": "Conhecimento ferroviário CIM"
     },
-    "lcOriginals": "A carta de crédito pede {count}.",
+    "lcOriginals": "A L/C pede {count}.",
     "payableAt": "Frete pagável em",
     "sailing": "Saída",
     "pol": "Porto de embarque",
@@ -170,7 +170,7 @@
     "special": "Instruções especiais",
     "checkLc": "Conferir com a L/C",
     "lcClean": "A SI corresponde à redação da carta de crédito.",
-    "lcConsignee": "A carta de crédito pede o consignatário “{wording}”.",
+    "lcConsignee": "A L/C pede o consignatário “{wording}”.",
     "edited": "Alterado em relação aos dados mestres",
     "reset": "Restaurar os dados mestres",
     "notYet": "Ainda não",
@@ -282,7 +282,7 @@
     "clear": "Limpar",
     "saveOne": "Salvar horário",
     "saved": "{kind} alterado",
-    "cleared": "{kind} limpo",
+    "cleared": "{kind} removido",
     "dialogTitle": "Cut-offs",
     "dialogBody": "Digite os horários como o transportador informa, no horário de {port} ({zone}).",
     "saveMany": "{count, plural, one {Salvar # alteração} other {Salvar # alterações}}",
@@ -319,7 +319,7 @@
     "keep": "Manter reserva",
     "cancelled": "Reserva cancelada",
     "cancelTitle": "Cancelar a reserva {number}?",
-    "cancelBody": "Avise {carrier} à parte. A reserva continua no histórico do embarque, com o seu motivo.",
+    "cancelBody": "Avise {carrier} separadamente. A reserva continua no histórico do embarque, com o seu motivo.",
     "cancelBodyNoCarrier": "A reserva continua no histórico do embarque, com o seu motivo.",
     "cancelReasonLabel": "Motivo",
     "reasonRequired": "Diga por que a reserva está sendo cancelada.",
@@ -463,10 +463,10 @@
     "openDraft": "Abrir rascunho",
     "lcHints": "A carta de crédito pede outra coisa",
     "conflict": {
-      "originals_count": "A carta de crédito pede {originals} originais.",
-      "bl_form_not_order": "A carta de crédito pede um conhecimento de embarque à ordem.",
+      "originals_count": "A L/C pede {originals} originais.",
+      "bl_form_not_order": "A L/C pede um conhecimento de embarque à ordem.",
       "freight_terms": "Os termos de frete não conferem com o Incoterm.",
-      "not_a_bl": "A carta de crédito pede um conhecimento de embarque."
+      "not_a_bl": "A L/C pede um conhecimento de embarque."
     },
     "step": {
       "approve": "Conferir e aprovar o rascunho",
@@ -490,7 +490,7 @@
     "issued": "Emissão registrada",
     "releaseMethod": "Forma de liberação",
     "releaseReference": "Referência",
-    "courierHint": "O número de rastreamento do courier.",
+    "courierHint": "O número de rastreamento da transportadora expressa.",
     "releasedAt": "Liberado em",
     "releasedToast": "Liberação registrada: {method}",
     "releaseLcHint": "Pela carta de crédito, os originais vão para {bank} junto com os documentos.",
@@ -708,7 +708,7 @@
     "readContainer": "Ler a ordem de liberação",
     "readTicket": "Ler o ticket da balança",
     "readBlDraft": "Ler o rascunho do BL",
-    "readAwbDraft": "Ler o rascunho da AWB"
+    "readAwbDraft": "Ler o rascunho do AWB"
   },
   "packingForm": {
     "gridLabel": "Faixas de volumes",

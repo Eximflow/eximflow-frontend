@@ -420,7 +420,7 @@
       "aramex": "Aramex",
       "tnt": "TNT",
       "bluedart": "Blue Dart",
-      "other": "Outro courier"
+      "other": "Outra transportadora expressa"
     },
     "status": {
       "prepared": "Preparado",
@@ -430,7 +430,7 @@
     },
     "problems": {
       "required": "Informe o número de rastreamento.",
-      "format": "Este não é um número de rastreamento desse courier.",
+      "format": "Este não é um número de rastreamento dessa transportadora.",
       "check_digit": "O dígito verificador está errado. Confira no conhecimento.",
       "illegal_move": "Uma remessa não pode mudar para essa situação a partir daqui.",
       "sent_at_required": "Quando foi enviado?",
@@ -650,11 +650,11 @@
     "rulesSource": "Das regras {source}, conferidas {when}"
   },
   "dispatch": {
-    "title": "Remessa por courier",
+    "title": "Remessa por transportadora expressa",
     "titleExisting": "{courier} · {awb}",
     "description": "Originais de {ref}",
-    "courier": "Courier",
-    "courierName": "Nome do courier",
+    "courier": "Transportadora expressa",
+    "courierName": "Nome da transportadora",
     "awb": "Número do conhecimento",
     "awbFixed": "Fixado agora que os documentos estão a caminho.",
     "awbValid": "O dígito verificador está certo.",
@@ -667,7 +667,7 @@
       "bluedart": "11 dígitos.",
       "other": "De 6 a 30 letras e dígitos."
     },
-    "checkTracking": "Confira no site do courier",
+    "checkTracking": "Confira no site da transportadora",
     "recipient": "Destinatário",
     "recipientPlaceholder": "Um parceiro, ou digite um nome",
     "recipientRequired": "Quem recebe os documentos?",
@@ -707,7 +707,7 @@
     "errors": {
       "dispatch_document_foreign": "Um destes documentos pertence a outro embarque.",
       "dispatch_set_foreign": "Este conjunto de documentos pertence a outro embarque.",
-      "courier_name_required": "Informe o nome do courier.",
+      "courier_name_required": "Informe o nome da transportadora.",
       "dispatch_transition_invalid": "Uma remessa que está {current} não pode virar {target}. Ela avança uma etapa de cada vez.",
       "dispatch_archived": "Esta remessa está arquivada.",
       "dispatch_dates_invalid": "Essas datas não batem: enviada antes de entregue, nenhuma no futuro."
@@ -725,8 +725,8 @@
     "setsEmpty": "Nenhum conjunto ainda",
     "newSet": "Novo conjunto",
     "setMeta": "{count, plural, one {# documento} other {# documentos}} · {recipient}",
-    "couriers": "Courier",
-    "couriersEmpty": "Nada enviado por courier",
+    "couriers": "Transportadora expressa",
+    "couriersEmpty": "Nada enviado por transportadora expressa",
     "newDispatch": "Registrar remessa",
     "dispatchMeta": "{recipient} · enviada em {date}"
   },
@@ -865,7 +865,7 @@
     "dismissNote": "Por que descartar",
     "dismissPlaceholder": "O banco aceita esta redação",
     "dismissConfirm": "Descartar indicação",
-    "correctionNote": "Envie por favor um documento corrigido: {rule}. {fix}",
+    "correctionNote": "Por favor, envie um documento corrigido: {rule}. {fix}",
     "recipientRequired": "Escolha quem emite o documento corrigido.",
     "correctionQueued": "Pedido de correção aguardando em Aprovações",
     "correctionQueuedHint": "Alguém aprova antes de enviar.",
@@ -1442,8 +1442,8 @@
       "agreement": "Acordo",
       "agreementHint": "O acordo comercial pelo qual o comprador pede redução de tributos.",
       "issuingBody": "Órgão emissor",
-      "issuingBodyPlaceholder": "Pesquisar entidades certificadoras",
-      "issuingBodyEmpty": "Nenhuma entidade certificadora encontrada. Adicione uma em Parceiros com o papel de Entidade certificadora.",
+      "issuingBodyPlaceholder": "Pesquisar organismos certificadores",
+      "issuingBodyEmpty": "Nenhum organismo certificador encontrado. Adicione um em Parceiros com o papel de Organismo certificador.",
       "lines": "Linhas cobertas",
       "linesEmpty": "Este embarque ainda não tem linhas de carga.",
       "lineOrigin": "Origem",
@@ -1487,7 +1487,7 @@
       "agreement_required": "Um certificado preferencial precisa do seu acordo.",
       "criterion_on_non_preferential": "O critério vale somente para certificados preferenciais. Limpe-o ou troque o tipo.",
       "certificate_line_foreign": "Uma das linhas não está neste embarque. Recarregue e escolha as linhas de novo.",
-      "issuing_body_invalid": "Este parceiro não pode emitir certificados. Escolha uma entidade certificadora.",
+      "issuing_body_invalid": "Este parceiro não pode emitir certificados. Escolha um organismo certificador.",
       "form_unknown": "Este formulário não está no pacote do país. Escolha um da lista.",
       "certificate_transition_invalid": "Esta etapa não está disponível a partir da situação atual do certificado. Recarregue para ver em que pé ele está.",
       "certificate_issued_locked": "Um certificado emitido não pode ser alterado.",

@@ -43,7 +43,7 @@
       "regulatory": {
         "not_started": "Não iniciado",
         "filed": "Declaração registrada",
-        "cleared": "Despachado",
+        "cleared": "Desembaraçado",
         "post_shipment": "Pós-embarque pendente",
         "complete": "Concluído",
         "not_applicable": "Não se aplica"
@@ -92,13 +92,13 @@
     "DG_SUBMITTED": "Declaração de mercadoria perigosa enviada",
     "DOCS_SUBMITTED": "Documentos enviados",
     "GATE_IN": "Entrada no porto",
-    "CUSTOMS_CLEARED": "Despachado pela aduana",
+    "CUSTOMS_CLEARED": "Desembaraçado pela aduana",
     "LOADED": "Carregado no navio",
     "SAILED": "Saiu",
     "TRANSHIPMENT": "Transbordo",
     "ARRIVED": "Chegou",
     "DISCHARGED": "Descarregado",
-    "IMPORT_CLEARED": "Despachado para importação",
+    "IMPORT_CLEARED": "Desembaraçado na importação",
     "DELIVERED": "Entregue",
     "DOCS_TO_BANK": "Documentos enviados ao banco",
     "PAYMENT_RECEIVED": "Pagamento recebido"
@@ -107,7 +107,7 @@
     "si": "Cut-off da SI",
     "vgm": "Cut-off do VGM",
     "dg": "Cut-off de mercadoria perigosa",
-    "cy": "Cut-off de entrada no terminal",
+    "cy": "Cut-off do terminal (CY)",
     "doc": "Cut-off de documentos"
   },
   "docStatus": {
@@ -525,14 +525,14 @@
     "status": "Situação",
     "statuses": {
       "planned": "Planejada",
-      "dispatched": "Despachada",
+      "dispatched": "Expedida",
       "in_transit": "Em trânsito",
       "delivered": "Entregue",
       "cancelled": "Cancelada"
     },
     "transporter": "Transportadora",
     "transporterName": "Nome da transportadora",
-    "transporterHint": "Ou digite o nome, se ela não estiver em suas partes.",
+    "transporterHint": "Ou digite o nome, se ela não estiver entre os seus parceiros.",
     "vehicle": "Número do veículo",
     "driver": "Motorista",
     "driverPhone": "Telefone do motorista",
@@ -550,10 +550,10 @@
     "permitLabel": {
       "IN": "E-way bill"
     },
-    "permitNo": "Número do {permit}",
+    "permitNo": "Nº de {permit}",
     "permitValid": "Válido até",
     "permitHint": "Necessário antes de o caminhão sair.",
-    "permitNeeded": "O {permit} é necessário antes de o caminhão sair.",
+    "permitNeeded": "{permit}: necessário antes de o caminhão sair.",
     "move": "Marcar como {status}",
     "issue": {
       "transporter_name": "Escolha ou informe a transportadora.",
@@ -738,7 +738,7 @@
     "type": "Tipo",
     "office": "Unidade aduaneira",
     "date": "Declarada em",
-    "cleared": "Despachado em",
+    "cleared": "Desembaraçado em",
     "exited": "Saiu do país",
     "released": "Liberado",
     "value": "Valor declarado",
@@ -753,7 +753,7 @@
     "status": {
       "draft": "Rascunho",
       "filed": "Registrada",
-      "cleared": "Despachada",
+      "cleared": "Desembaraçada",
       "completed": "Concluída",
       "cancelled": "Cancelada"
     },
@@ -809,9 +809,9 @@
     },
     "planner": {
       "title": "Opções de recuperação",
-      "description": "Quando a programação quebra: opções com o atraso, o custo e o que enviariam. Nada sai sem a sua aprovação.",
+      "description": "Quando a programação sai do previsto: opções com o atraso, o custo e o que enviariam. Nada sai sem a sua aprovação.",
       "prepared": "Preparado pela IA",
-      "none": "Nada quebrou. Se quebrar, peça opções abaixo.",
+      "none": "Nenhum problema na programação. Se houver, peça opções abaixo.",
       "delay": "Atraso",
       "days": "{count, plural, =0 {Nenhum} one {# dia} other {# dias}}",
       "newEta": "Novo ETA",

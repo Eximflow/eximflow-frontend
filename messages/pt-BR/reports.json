@@ -44,7 +44,7 @@
       "description": "Documentos exigidos que ainda não estão prontos, por embarque, responsável e prazo."
     },
     "ageing": {
-      "title": "Idade dos recebíveis",
+      "title": "Contas a receber por vencimento",
       "description": "Quanto cada comprador deve, por faixas de idade, na moeda da fatura e na sua moeda-base."
     },
     "realisation": {

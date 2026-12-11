@@ -2,7 +2,7 @@
   "ui": {
     "gallery": {
       "title": "Layouts de impressão",
-      "subtitle": "Vinte documentos comerciais, cada um imprimível em A4 ou Letter, em sete idiomas.",
+      "subtitle": "Vinte documentos comerciais, cada um imprimível em A4 ou Carta, em sete idiomas.",
       "search": "Pesquisar layouts ou IDs PRN",
       "searchLabel": "Pesquisar layouts",
       "previewIn": "Visualizar em",
@@ -50,7 +50,7 @@
     },
     "paperSize": {
       "A4": "A4",
-      "Letter": "Letter"
+      "Letter": "Carta"
     }
   },
   "kinds": {
@@ -101,7 +101,7 @@
       "payment": "Condições de pagamento",
       "validUntil": "Válida até",
       "leadTime": "Prazo de entrega",
-      "mode": "Modal de transporte",
+      "mode": "Via de transporte",
       "pol": "Porto de embarque",
       "pod": "Porto de descarga",
       "finalDestination": "Destino final",
@@ -212,7 +212,7 @@
       "blType": "Documento",
       "bl": {
         "original": "Conhecimento de embarque original",
-        "seaway": "Sea waybill",
+        "seaway": "Conhecimento não negociável (sea waybill)",
         "telex": "Liberação por telex"
       },
       "originals": "Originais e cópias",
@@ -280,7 +280,7 @@
     },
     "cover": {
       "subject": "{route}: fatura {invoice} no valor de {amount}",
-      "bodyLc": "Anexamos os documentos abaixo, sacados sob a carta de crédito {lc}, e solicitamos que os negociem e creditem o produto conforme indicado.",
+      "bodyLc": "Anexamos os documentos abaixo, sacados sob a carta de crédito {lc}, e solicitamos que os negociem e creditem o valor conforme indicado.",
       "bodyCollection": "Anexamos os documentos abaixo para cobrança na modalidade {route} e solicitamos que os encaminhem ao banco cobrador com as instruções a seguir.",
       "collectingBank": "Banco cobrador",
       "creditAccount": "Creditar na conta",
@@ -320,7 +320,7 @@
       "applicant": "Ordenante",
       "lcDate": "Data de emissão",
       "issuingBank": "Banco emissor",
-      "docs-sent": "Um jogo de documentos de embarque não negociáveis foi enviado a {applicant} por courier em até {days} dias após o embarque.",
+      "docs-sent": "Um jogo de documentos de embarque não negociáveis foi enviado a {applicant} por transportadora expressa em até {days} dias após o embarque.",
       "origin": "A mercadoria é de origem {country}.",
       "packing": "A mercadoria está acondicionada em embalagens novas, próprias para exportação e transporte marítimo.",
       "advice-insurer": "O aviso de embarque foi enviado à seguradora do ordenante em até {days} dias após o embarque.",
@@ -363,7 +363,7 @@
       "subtitle": "{scheme} · para solicitação a {body}",
       "exporter": "Exportador",
       "scheme": "Regime",
-      "issuingBody": "Entidade emissora",
+      "issuingBody": "Órgão emissor",
       "criterion": "Critério de origem",
       "invoice": "Fatura",
       "declaration": "O abaixo assinado declara que a mercadoria descrita é originária de {origin} e cumpre os requisitos de origem para exportação a {destination}.",
@@ -395,7 +395,7 @@
       "duty": "Pagar tributos, taxas e despesas, que reembolsaremos mediante recibo.",
       "drawback": "Solicitar drawback e incentivos à exportação.",
       "liaise": "Tratar com o transportador, o terminal e as autoridades portuárias.",
-      "collect": "Retirar as cópias da declaração de exportação e a autorização de embarque."
+      "collect": "Retirar as cópias da declaração de exportação e a ordem de liberação para exportação (LEO)."
     },
     "dg": {
       "subtitle": "Formulário multimodal de mercadorias perigosas (Código IMDG 5.4)",
@@ -408,7 +408,7 @@
       "marinePollutant": "Poluente marinho",
       "limitedQuantity": "Quantidade limitada",
       "emergency": "Contato de emergência 24 horas",
-      "shipperDeclaration": "Declaração do expedidor",
+      "shipperDeclaration": "Declaração do embarcador",
       "shipperText": "Declaro que o conteúdo desta remessa está descrito de forma completa e exata pelo nome apropriado para embarque, e que está classificado, embalado, marcado e etiquetado/rotulado e, em todos os aspectos, em condições adequadas para o transporte segundo os regulamentos internacionais e nacionais aplicáveis.",
       "packingCertificate": "Certificado de estufagem do contêiner",
       "packingText": "Declaro que a mercadoria descrita foi embalada ou carregada no contêiner de acordo com as disposições do Código IMDG.",
@@ -438,7 +438,7 @@
       "spec": "Especificação",
       "result": "Resultado",
       "verdict": "Parecer",
-      "pass": "Conforme",
+      "pass": "Aprovado",
       "fail": "Fora de especificação",
       "conforms": "Conforme",
       "deviates": "Não conforme",
@@ -480,13 +480,13 @@
       "true-correct": "Certificamos que esta fatura mostra o preço real da mercadoria descrita e que todos os dados são verdadeiros e corretos."
     },
     "in": {
-      "lut": "Fornecimento destinado à exportação sob carta de compromisso (ARN {arn}, de {lutDate}) sem pagamento do imposto integrado (IGST).",
-      "igst": "Fornecimento destinado à exportação com pagamento do imposto integrado (IGST); a restituição do IGST será solicitada.",
+      "lut": "Venda destinada à exportação sob carta de compromisso (ARN {arn}, de {lutDate}) sem pagamento do imposto integrado (IGST).",
+      "igst": "Venda destinada à exportação com pagamento do imposto integrado (IGST); a restituição do IGST será solicitada.",
       "rodtep": "Pretendemos solicitar os benefícios do regime de remissão de tributos sobre produtos exportados (RoDTEP)."
     },
     "eu": {
-      "vat-export": "Fornecimento de exportação isento de IVA nos termos do artigo 146 da Diretiva 2006/112/CE.",
-      "origin-rex": "O exportador dos produtos abrangidos pelo presente documento (exportador registrado nº {rex}) declara que, salvo indicação em contrário, estes produtos são de origem preferencial {origin}."
+      "vat-export": "Entrega de bens para exportação isenta de IVA nos termos do artigo 146.º da Diretiva 2006/112/CE.",
+      "origin-rex": "O exportador dos produtos abrangidos pelo presente documento (Número de exportador registado {rex}) declara que, salvo indicação claramente expressa em contrário, estes produtos são de origem preferencial {origin}."
     },
     "us": {
       "ear": "Estes itens são controlados pelo Governo dos EUA e autorizados para exportação apenas ao país de destino final, para uso pelo destinatário final. Não podem ser revendidos, transferidos ou cedidos a qualquer outro país ou pessoa sem autorização, conforme exigido pela lei dos EUA."
