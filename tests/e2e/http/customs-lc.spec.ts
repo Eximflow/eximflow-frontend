@@ -274,10 +274,13 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
   // returns no origin country, so no pack is found); use the picker once that is fixed.
   await page.goto(`/customs?new=1&shipment=${shipment.id}`);
   // The options of the two selects come from the pack's field spec, not from typed-in values.
-  const choiceOf = (label: string) => {
+  // A choice needs no extra field to file (IGST "lut" would need the LUT's ARN, "igst_paid" the amount), so name the value
+  // wanted and fail clearly if the pack no longer offers it.
+  const choiceOf = (label: string, value: string) => {
     const field = declarationType.fields.find((f) => f.label.startsWith(label));
-    if (!field?.choices.length) throw new Error(`${declarationType.name} has no choices for "${label}": ${JSON.stringify(declarationType.fields)}`);
-    return field.choices[0].value;
+    const choice = field?.choices.find((c) => c.value === value);
+    if (!choice) throw new Error(`${declarationType.name}: no "${value}" choice for "${label}": ${JSON.stringify(field?.choices)}`);
+    return choice.value;
   };
   const form = page.getByRole("form", { name: declarationType.name });
   await expect(form).toBeVisible();
@@ -287,8 +290,8 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
   await form.getByRole("textbox", { name: new RegExp(`^${escapeRe(declarationType.office_label)}`) }).fill("INNSA1");
   await typeNumber(form.getByRole("textbox", { name: new RegExp(`^${escapeRe(declarationType.value_basis_label)}`) }), FOB);
   await form.getByRole("textbox", { name: /^Exchange rate/ }).fill("84.10");
-  await form.getByRole("combobox", { name: /^Shipping bill type/ }).selectOption(choiceOf("Shipping bill type"));
-  await form.getByRole("combobox", { name: /^IGST/ }).selectOption(choiceOf("IGST"));
+  await form.getByRole("combobox", { name: /^Shipping bill type/ }).selectOption(choiceOf("Shipping bill type", "free"));
+  await form.getByRole("combobox", { name: /^IGST/ }).selectOption(choiceOf("IGST", "bond"));
   // With a number and a date the form files it ("Save declaration"); without them it would only save a draft.
   await expect(form.getByRole("button", { name: "Save declaration" })).toBeVisible();
   await form.getByRole("button", { name: "Save declaration" }).click();
