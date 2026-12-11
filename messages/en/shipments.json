@@ -610,7 +610,11 @@
     "lines": "Cargo lines",
     "linesHint": "{count, plural, =0 {No lines to copy.} one {# line, with quantities and values.} other {# lines, with quantities and values.}}",
     "etd": "New ETD",
-    "never": "Dates, the letter of credit, the sales order, bookings and statuses are never copied."
+    "never": "Dates, the letter of credit, the sales order, bookings and statuses are never copied.",
+    "skipped": "Left out because they are archived: {items}.",
+    "skippedHint": "Add them again on the new shipment if you still need them.",
+    "skippedParties": "{count, plural, one {# party} other {# parties}}",
+    "skippedProducts": "{count, plural, one {# product} other {# products}}"
   },
   "plan": {
     "edit": "Edit",
@@ -1268,5 +1272,48 @@
     "action": "Create shipment",
     "created": "Created {ref}",
     "useOrder": "Start from a sales order instead"
+  },
+  "splitMerge": {
+    "error": {
+      "shipment_not_splittable": "This shipment can't be split or merged.",
+      "not_splittable_closed": "{ref} is closed or cancelled, so it can't be split or merged.",
+      "not_splittable_sailed": "{ref} is past cargo ready, so it can't be split or merged any more.",
+      "not_splittable_final_document": "{ref} has a finalised document, so it can't be split or merged any more.",
+      "line_packed": "Line {line} is packed in {containers}. Unpack it first.",
+      "line_packed_listed": "Line {line} is on the packing list. Unpack it first.",
+      "line_reserved": "Line {line} still has {kinds}. Release that first.",
+      "line_reserved_on": "Line {line} of {ref} still has {kinds}. Release that first.",
+      "onLine": "Line {line}: {message}",
+      "quantity_not_positive": "Move a quantity above zero.",
+      "quantity_above_line": "You can't move more than the line holds.",
+      "quantity_precision": "The quantity has more decimals than its unit allows.",
+      "quantity_packages": "The number of packages must be a whole number from 0 to the line's packages.",
+      "quantity_unknown_line": "One of the lines isn't on this shipment.",
+      "quantity_duplicate_line": "List each line once.",
+      "split_quantity_invalid": "Check the quantities to move.",
+      "split_takes_everything": "That would move every line. Leave at least part of one line on this shipment.",
+      "merge_source_not_planning": "{ref} is past planning or no longer open, so it can't be merged into another.",
+      "merge_incompatible": "These shipments can't be merged: their {fields} differ.",
+      "merge_has_children": "{ref} still has {kinds}, which would stay behind. Remove them first."
+    },
+    "field": {
+      "customer": "customer",
+      "consignee": "consignee",
+      "trade_direction": "trade direction",
+      "currency": "currency",
+      "incoterm": "Incoterm",
+      "entity": "legal entity"
+    },
+    "child": {
+      "booking": "a booking",
+      "container": "containers",
+      "document": "documents",
+      "task": "open tasks",
+      "licence_drawdown": "export licence drawdowns"
+    },
+    "kind": {
+      "lot_allocation": "stock reserved from a lot",
+      "licence_drawdown": "an export licence drawdown"
+    }
   }
 }
