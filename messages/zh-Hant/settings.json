@@ -1,0 +1,2021 @@
+{
+  "common": {
+    "cancel": "取消",
+    "save": "儲存更改",
+    "saving": "正在儲存…",
+    "saved": "已儲存",
+    "edit": "編輯",
+    "add": "新增",
+    "archive": "封存",
+    "restore": "還原",
+    "remove": "移除",
+    "close": "關閉",
+    "back": "返回",
+    "retry": "再試一次",
+    "copy": "複製",
+    "copied": "已複製",
+    "notStated": "未有註明",
+    "comingSoon": "即將推出",
+    "showArchived": "顯示已封存",
+    "default": "預設",
+    "makeDefault": "設為預設",
+    "readOnly": "你的身份可以查看此項，但不可更改。",
+    "readOnlyNamed": "只有{who}可以更改此項。",
+    "archived": "已封存",
+    "active": "使用中",
+    "you": "你",
+    "open": "開啟",
+    "more": "更多",
+    "yes": "是",
+    "no": "否",
+    "optional": "選填",
+    "search": "搜尋",
+    "discard": "捨棄更改",
+    "done": "完成",
+    "archivedToast": "已封存{name}",
+    "restoredToast": "已還原{name}",
+    "savedToast": "已儲存",
+    "createdToast": "已新增{name}"
+  },
+  "groups": {
+    "company": "公司",
+    "people": "人員及權限",
+    "documents": "文件及訊息",
+    "money": "款項",
+    "rules": "規則及國家",
+    "data": "數據及連接",
+    "account": "帳戶"
+  },
+  "sections": {
+    "company": {
+      "label": "公司",
+      "description": "法定名稱、地址、標誌、簽署人、貨幣、財政年度、時區"
+    },
+    "registrations": {
+      "label": "登記編號",
+      "description": "來自你的國家套件的稅務及貿易編號，附到期提醒"
+    },
+    "bank-accounts": {
+      "label": "銀行帳戶",
+      "description": "收取款項的帳戶，並會列印於形式發票及發票上"
+    },
+    "locations": {
+      "label": "分行及地點",
+      "description": "辦事處、工廠及倉庫；各地點的稅務編號"
+    },
+    "entities": {
+      "label": "法律實體",
+      "description": "你的集團進行貿易所用的公司：資料、編號、集團摘要"
+    },
+    "users": {
+      "label": "使用者",
+      "description": "邀請人員、更改身份及審批限額、停用"
+    },
+    "roles": {
+      "label": "身份及權限",
+      "description": "每個身份可查看及執行的內容"
+    },
+    "approval-limits": {
+      "label": "審批限額",
+      "description": "按身份劃分的限額、最低利潤率，以及須由擁有人批准的付款"
+    },
+    "numbering": {
+      "label": "編號",
+      "description": "每種文件的編號系列，並於財政年度重設"
+    },
+    "templates": {
+      "label": "文件範本",
+      "description": "按文件類型及語言劃分的信頭、版面及用字"
+    },
+    "message-templates": {
+      "label": "訊息範本",
+      "description": "附合併欄位的電郵及 WhatsApp 內容"
+    },
+    "lists": {
+      "label": "付款條款及清單",
+      "description": "付款條款、單位、包裝類型、自訂港口"
+    },
+    "fx-rates": {
+      "label": "匯率",
+      "description": "按日期及來源劃分的匯率；可新增或匯入"
+    },
+    "country-packs": {
+      "label": "國家套件",
+      "description": "你所用規則的國家及其附日期的參數"
+    },
+    "rule-packs": {
+      "label": "規則套件",
+      "description": "每條路線所需的文件；版本；人工智能建議"
+    },
+    "integrations": {
+      "label": "整合服務",
+      "description": "電郵、WhatsApp、Tally 等"
+    },
+    "api-keys": {
+      "label": "API 金鑰",
+      "description": "供你自己的系統使用的金鑰：權限範圍、輪換及要求紀錄"
+    },
+    "webhooks": {
+      "label": "Webhook",
+      "description": "將事件發送至你自己的系統：訂閱、簽署密鑰、傳送紀錄"
+    },
+    "data": {
+      "label": "匯入及匯出",
+      "description": "從 Excel 匯入數據；過往的匯入及匯出紀錄"
+    },
+    "audit": {
+      "label": "稽核紀錄",
+      "description": "每項更改：誰、何時、更改了什麼"
+    },
+    "security": {
+      "label": "保安",
+      "description": "兩步驟登入、工作階段、登入方式、數據所在地區"
+    },
+    "billing": {
+      "label": "收費及方案",
+      "description": "方案、席位、用量及帳單"
+    },
+    "purchasing": {
+      "label": "採購",
+      "description": "配對容差、超額收貨及到期提示"
+    },
+    "holidays": {
+      "label": "營業日及假期",
+      "description": "各國家或地區的假期、你自行新增或移除的日期，以及營業日計算機"
+    }
+  },
+  "home": {
+    "title": "設定",
+    "meta": "工作區設定",
+    "rail": "設定頁面",
+    "intro": "決定工作區運作方式的一切：公司資料、人員、文件、款項、你進行貿易所依循的規則，以及你所連接的服務。",
+    "search": "搜尋設定",
+    "searchPlaceholder": "搜尋設定 — 可試試「gstin」或「邀請」",
+    "searchShortcut": "搜尋設定",
+    "noMatch": "沒有與「{q}」相符的項目",
+    "noMatchBody": "請嘗試其他字詞，例如編號、文件或人員的名稱。",
+    "hints": {
+      "registrations": "{count, plural, other {# 項需要留意}}",
+      "integrationsAttention": "{count, plural, other {# 項需要重新連接}}",
+      "integrationsConnected": "已連接 {count} 項"
+    },
+    "ai": {
+      "title": "人工智能功能",
+      "metaOn": "{total} 項中已開啟 {count} 項",
+      "offBody": "此工作區已關閉人工智能。所有工作仍可由人手完成；開啟某項功能，即可讓人工智能協助處理。",
+      "manual": "人手處理：",
+      "toggle": "{name}的人工智能",
+      "turnedOn": "{name}已開啟",
+      "turnedOff": "{name}已關閉。人手處理的方式會保留。",
+      "readOnly": "只有擁有人及管理員可以開啟或關閉人工智能功能。"
+    }
+  },
+  "delete": {
+    "title": "刪除此工作區",
+    "description": "所有內容會在 {days} 日的寬限期後被移除。在此之前你可以取消。",
+    "point1": "{days} 日內不會刪除任何內容。在此之前，擁有人可以取消。",
+    "point2": "之後，記錄、檔案及訊息將被永久移除。",
+    "point3": "法律要求保留的記錄（例如發票、稽核紀錄）只會按所需期限保留，之後才會移除。",
+    "exportFirst": "如日後可能需要你的數據，請先下載完整匯出檔案。",
+    "typeName": "請輸入工作區名稱「{name}」以確認",
+    "confirm": "排定刪除",
+    "scheduled": "此工作區將於 {date} 刪除（尚餘 {count, plural, other {# 日}}）。",
+    "running": "此工作區正在刪除中。",
+    "cancel": "取消刪除",
+    "cancelled": "已取消刪除。你的工作區會保留。"
+  },
+  "company": {
+    "intro": "每份文件都會列印的資料：你是誰、在何處註冊、由誰簽署，以及金額和時間的計算方式。",
+    "readOnly": "由擁有人及管理員更改公司資料。",
+    "identity": "身份資料",
+    "identityMeta": "文件上的名稱及你的經營模式",
+    "editIdentity": "編輯身份資料",
+    "address": "註冊地址",
+    "addressMeta": "會列印於每份文件上",
+    "editAddress": "編輯註冊地址",
+    "money": "金額及時間",
+    "moneyMeta": "基本貨幣、財政年度、時區",
+    "editMoney": "編輯金額及時間",
+    "signatories": "簽署人",
+    "signatoriesMeta": "簽署文件的人員；除非另行選擇，否則由預設簽署人簽署",
+    "editSignatories": "編輯簽署人",
+    "signatoriesHelp": "請加入所有可簽署形式發票、發票及聲明的人員。除非有人另行選擇，否則會使用預設簽署人。",
+    "noSignatories": "暫時沒有簽署人。在指定簽署人之前，無法簽發文件。",
+    "addSignatory": "新增簽署人",
+    "saveSignatories": "儲存簽署人",
+    "defaultSignatory": "預設簽署人",
+    "removeSignatory": "移除{name}",
+    "thisSignatory": "此簽署人",
+    "designationPlaceholder": "董事、出口經理…",
+    "notLinked": "未連結至使用者",
+    "linkedTo": "使用者 {name}",
+    "hasSignature": "檔案中已有簽名",
+    "noSignature": "沒有簽名圖像",
+    "region": "數據所在地區",
+    "regionMeta": "你的數據儲存的地點。如需遷移，請與我們聯絡。",
+    "createdOn": "工作區建立日期",
+    "slug": "工作區地址",
+    "fyValue": "{month} · 本年度為 {fy}",
+    "fields": {
+      "name": "公司名稱",
+      "legalName": "法定名稱",
+      "tradeName": "商業名稱",
+      "tradeRoles": "你的經營模式",
+      "country": "國家或地區",
+      "line1": "街道地址",
+      "line2": "地址第二行",
+      "city": "城市",
+      "region": "州或地區",
+      "postalCode": "郵政編碼",
+      "baseCurrency": "基本貨幣",
+      "fyStart": "財政年度開始月份",
+      "timezone": "時區",
+      "locale": "數字及日期格式",
+      "signatoryName": "姓名",
+      "designation": "職銜",
+      "linkedMember": "連結的使用者"
+    },
+    "help": {
+      "name": "人們對你的稱呼；會顯示於應用程式及電郵中。",
+      "legalName": "須與登記資料完全相同；會印於文件上。",
+      "baseCurrency": "報告及審批限額均以此貨幣計算。",
+      "fyStart": "編號系列會重設，報告亦會按此年度分組。",
+      "locale": "數字及日期在文件上的顯示方式。",
+      "linkedMember": "其簽署時，會列印他們的簽名圖像。"
+    },
+    "roles": {
+      "exporter": "出口商",
+      "importer": "進口商",
+      "trader": "貿易商"
+    },
+    "roleHelp": {
+      "exporter": "你向海外出售貨品。",
+      "importer": "你向海外購買貨品。",
+      "trader": "你在海外買入並在海外賣出，貨品不經過你所在的國家或地區。"
+    },
+    "months": {
+      "january": "一月",
+      "february": "二月",
+      "march": "三月",
+      "april": "四月",
+      "may": "五月",
+      "june": "六月",
+      "july": "七月",
+      "august": "八月",
+      "september": "九月",
+      "october": "十月",
+      "november": "十一月",
+      "december": "十二月"
+    },
+    "errors": {
+      "required": "請輸入{field}。",
+      "timezone": "我們不認識 {zone} 這個時區。請從清單中選擇。",
+      "tradeRoles": "請至少選擇一項：出口商、進口商或貿易商。",
+      "signatoryFields": "每位簽署人都需要姓名及職銜。",
+      "signatoryDefault": "請只將一位簽署人設為預設。"
+    },
+    "gaps": {
+      "title": "簽發文件前",
+      "legal_name": "請填寫法定名稱",
+      "registered_address": "請填寫註冊地址",
+      "signatories": "請指定一位簽署人",
+      "logo": "請上載標誌"
+    },
+    "confirmMoney": {
+      "title": "更改基本貨幣或財政年度？",
+      "body": "已簽發的編號會保留其財政年度標籤，金額亦會保留其貨幣。新的報告、限額及系列將跟隨新的設定。",
+      "confirm": "更改"
+    },
+    "brand": {
+      "title": "標誌及信頭",
+      "meta": "會列印於生成的文件上",
+      "logo": "標誌",
+      "letterhead": "信頭",
+      "logoAlt": "公司標誌",
+      "letterheadAlt": "公司信頭",
+      "none": "尚未有",
+      "upload": "上載圖像",
+      "replace": "更換圖像",
+      "limit": "PNG 或 JPEG，最大 {kb} KB",
+      "tooLarge": "圖像超過 {kb} KB。",
+      "wrongType": "請上載 PNG 或 JPEG 圖像。",
+      "logoSaved": "標誌已更新",
+      "letterheadSaved": "信頭已更新"
+    }
+  },
+  "registrations": {
+    "intro": "你的文件所載的稅務及貿易編號，來自{country}套件。會於到期前 30 日發出提醒。",
+    "readOnly": "由擁有人及管理員新增及更改登記編號。",
+    "add": "新增登記編號",
+    "addConfirm": "新增登記編號",
+    "fillFromPack": "從國家套件填寫",
+    "editTitle": "編輯{name}",
+    "count": "{count, plural, =0 {沒有登記編號} other {# 項登記編號}}",
+    "attention": "{count, plural, other {# 項登記編號需要留意}}",
+    "renew": "續期",
+    "wholeCompany": "整間公司",
+    "noExpiry": "沒有到期日",
+    "printToggle": "在文件上列印{name}",
+    "willPrint": "{name} 將會列印於文件上",
+    "wontPrint": "{name} 不再列印於文件上",
+    "col": {
+      "type": "登記類型",
+      "number": "編號",
+      "scope": "適用範圍",
+      "valid": "有效期",
+      "status": "狀態",
+      "print": "列印於文件上"
+    },
+    "status": {
+      "active": "有效",
+      "not_yet_valid": "尚未生效",
+      "expired": "已於 {days, plural, =0 {今日} other {# 日前}}到期",
+      "expiring": "將於 {days, plural, =0 {今日} other {# 日後}}到期"
+    },
+    "fields": {
+      "country": "簽發地",
+      "type": "類型",
+      "number": "編號",
+      "validFrom": "生效日期",
+      "validTo": "到期日",
+      "issuer": "簽發機構",
+      "scope": "適用範圍",
+      "print": "列印於形式發票及發票上",
+      "notes": "備註"
+    },
+    "help": {
+      "country": "通常為你的所在國家或地區；如有海外分行或倉庫，可加入其他地區。",
+      "number": "須與證書上的字樣相同。空格會被移除。",
+      "scope": "如不涵蓋整間公司，可填寫港口、分行或產品組別。",
+      "print": "有效期內，會顯示於貿易文件的賣方資料區塊中。"
+    },
+    "placeholders": {
+      "issuer": "DGFT、IRS、FTA…",
+      "scope": "Mundra (INMUN1)"
+    },
+    "errors": {
+      "dates": "到期日不可早於生效日期。"
+    },
+    "chooseType": "選擇類型",
+    "loadingTypes": "正在載入套件的類型…",
+    "archiveTitle": "封存{name}？",
+    "archiveConfirm": "封存登記編號",
+    "archiveBody": "此項將停止列印於文件上，並不再發出提醒。已簽發的文件會保留此項。",
+    "packTitle": "{country}登記編號",
+    "packBody": "國家套件所知的所有編號。請填寫你持有的編號；新編號會被加入，已更改的編號會被更新。",
+    "packSave": "儲存登記編號",
+    "empty": {
+      "title": "暫時沒有登記編號",
+      "body": "你的國家套件要求提供 {names} 等編號。請加入這些編號，文件才會將其列印出來。",
+      "yourIds": "你的稅務及貿易編號"
+    }
+  },
+  "bank": {
+    "intro": "你的買家付款所用的帳戶。每種貨幣各有一個預設帳戶，並會列印於該貨幣的形式發票及發票上。",
+    "readOnly": "財務及擁有人可新增及更改銀行帳戶。完整號碼只會顯示予獲准查看的身份。",
+    "add": "新增銀行帳戶",
+    "addConfirm": "新增帳戶",
+    "editTitle": "編輯{name}",
+    "currencyMeta": "{count, plural, other {# 個帳戶}}",
+    "noDefault": "{currencies} 沒有預設帳戶。在你選擇之前，使用這些貨幣的文件將不會顯示銀行資料。",
+    "nowDefault": "{name} 現已成為預設的 {currency} 帳戶",
+    "makeDefault": "設為 {currency} 的預設",
+    "actionsFor": "{name} 的操作",
+    "showNumber": "顯示完整號碼",
+    "hideNumber": "隱藏號碼",
+    "maskedHint": "因你的身份而隱藏",
+    "printsOn": "列印於 {currency} 的形式發票及發票上",
+    "archiveTitle": "封存{name}？",
+    "archiveConfirm": "封存帳戶",
+    "archiveBody": "此帳戶將不再提供予新文件使用。已簽發的文件會保留此帳戶。",
+    "archiveDefault": "這是預設的 {currency} 帳戶。在你選擇另一個預設帳戶之前，使用 {currency} 的文件將不會顯示銀行資料。",
+    "empty": {
+      "title": "暫時沒有銀行帳戶",
+      "body": "請加入買家付款所用的帳戶。某種貨幣的第一個帳戶會自動成為該貨幣的預設帳戶。"
+    },
+    "kinds": {
+      "current": "往來",
+      "savings": "儲蓄",
+      "foreign_currency": "外幣",
+      "eefc": "EEFC（印度）",
+      "other": "其他"
+    },
+    "sections": {
+      "more": "銀行地址及中介銀行"
+    },
+    "fields": {
+      "label": "帳戶名稱",
+      "country": "銀行所在國家或地區",
+      "currency": "貨幣",
+      "bankName": "銀行",
+      "holder": "帳戶持有人",
+      "iban": "IBAN",
+      "accountNumber": "帳戶號碼",
+      "swift": "SWIFT / BIC",
+      "routing": "路由編號",
+      "adCode": "AD 編號",
+      "kind": "帳戶類型",
+      "bankAddress": "銀行地址",
+      "intermediaryBank": "中介銀行",
+      "intermediarySwift": "中介銀行 SWIFT",
+      "isDefault": "此貨幣的預設帳戶"
+    },
+    "placeholders": {
+      "label": "美元收款 – 花旗",
+      "bankName": "Citibank N.A."
+    },
+    "help": {
+      "label": "只有你能看到此名稱。",
+      "holder": "須與銀行記錄完全相同；買家的銀行會作比對。",
+      "iban": "輸入時會即時核對（國家或地區、長度、核對碼）。",
+      "swift": "8 或 11 個字元；須與銀行所在國家或地區相符。",
+      "routing": "印度為 IFSC，美國為 ABA，英國為 sort code。",
+      "adCode": "銀行為你提供、用於報關的授權交易商編號。",
+      "isDefault": "某種貨幣的第一個帳戶會自動成為該貨幣的預設帳戶。"
+    }
+  },
+  "roleNames": {
+    "owner": "擁有人",
+    "admin": "管理員",
+    "sales": "銷售",
+    "operations": "營運",
+    "purchasing": "採購",
+    "finance": "財務",
+    "viewer": "檢視者"
+  },
+  "roleDescriptions": {
+    "owner": "全部權限，包括收費、工作區匯出及刪除。",
+    "admin": "管理工作區：設定、使用者、自動化功能。不處理款項，亦不查看完整銀行號碼。",
+    "sales": "查詢、報價單、銷售訂單及與之相關的文件。",
+    "operations": "貨運、訂艙、文件及報關。",
+    "purchasing": "供應商、採購單及供應商銀行資料（經財務核實）。",
+    "finance": "發票、付款、銀行帳戶、款項的審批及銀行資料核對。",
+    "viewer": "可閱覽獲准查看的所有內容；不可更改任何內容。"
+  },
+  "perm": {
+    "tenant_read": "查看工作區",
+    "tenant_manage": "管理工作區",
+    "members_manage": "邀請及管理使用者",
+    "audit_read": "閱讀稽核紀錄",
+    "master_read": "查看客戶、夥伴及產品",
+    "master_write": "更改客戶、夥伴及產品",
+    "trade_read": "查看訂單及貨運",
+    "trade_write": "更改訂單及貨運",
+    "documents_write": "建立及更改文件",
+    "approvals_decide": "批准或拒絕操作",
+    "automations_manage": "設定自動化功能",
+    "finance_read": "查看發票、付款及費用",
+    "finance_write": "登錄付款及更改款項設定",
+    "integrations_manage": "連接電郵、WhatsApp 及其他服務",
+    "settings_manage": "更改公司設定",
+    "workspace_data": "匯出或刪除工作區",
+    "bank_reveal": "查看完整銀行帳戶號碼",
+    "bank_write": "新增及更改客戶及夥伴的銀行帳戶",
+    "bank_verify": "核實客戶及夥伴的銀行帳戶",
+    "records_archived": "查看及還原已封存的記錄",
+    "documents_finalize": "定稿文件"
+  },
+  "permGroups": {
+    "workspace": "工作區",
+    "records": "記錄",
+    "documents": "文件",
+    "money": "款項及銀行",
+    "ai": "審批及自動化功能"
+  },
+  "users": {
+    "intro": "工作區內的所有人員，以及其身份所允許的操作。人工智能的權限永遠不會超過其所服務的人員。",
+    "readOnly": "由擁有人及管理員邀請人員及更改身份。",
+    "invite": "邀請人員",
+    "inviteTitle": "邀請人員",
+    "inviteBody": "對方會收到一封附連結的電郵，連結有效期為 7 日。",
+    "tabs": {
+      "label": "顯示",
+      "members": "成員",
+      "invitations": "邀請"
+    },
+    "search": "搜尋人員",
+    "searchPlaceholder": "姓名、電郵或身份",
+    "count": "{count, plural, other {# 位使用中的成員}}",
+    "noMatch": "沒有符合此搜尋的人員。",
+    "col": {
+      "person": "人員",
+      "role": "身份",
+      "limit": "審批限額",
+      "status": "狀態",
+      "email": "電郵",
+      "sent": "發送日期",
+      "expires": "到期日"
+    },
+    "status": {
+      "active": "使用中",
+      "invited": "已邀請",
+      "disabled": "已停用"
+    },
+    "invitationStatus": {
+      "pending": "正在發送…",
+      "sent": "等待接受",
+      "accepted": "已接受",
+      "revoked": "已撤銷",
+      "expired": "已過期",
+      "failed": "未能送達"
+    },
+    "roleFor": "{name} 的身份",
+    "noLimit": "無限額（擁有人）",
+    "limitNone": "未設定",
+    "fromRole": "來自身份",
+    "personal": "個人",
+    "setLimit": "設定審批限額",
+    "limitTitle": "{name} 的審批限額",
+    "limitAmount": "限額",
+    "limitCurrency": "貨幣",
+    "limitHelp": "留空則採用{role}身份的限額。",
+    "deactivate": "停用",
+    "reactivate": "重新啟用",
+    "deactivated": "{name} 已無法登入",
+    "reactivated": "{name} 現可再次登入",
+    "remove": "從工作區移除",
+    "removeTitle": "移除{name}？",
+    "removeConfirm": "移除",
+    "removeBody": "對方會即時失去存取權限。其過往的工作會保留，並仍顯示其姓名。",
+    "removed": "已移除{name}",
+    "changeRoleTitle": "將{name}設為{role}？",
+    "changeRoleConfirm": "設為{role}",
+    "roleChanged": "{name} 現為{role}",
+    "gains": "新增",
+    "loses": "失去",
+    "nothing": "沒有",
+    "refusals": {
+      "lastOwner": "工作區至少需要一位擁有人。請先將其他人設為擁有人。",
+      "ownerOnly": "只有擁有人可以設定或更改擁有人。"
+    },
+    "resend": "再次發送",
+    "resent": "已再次將邀請發送至 {email}",
+    "revoke": "撤銷邀請",
+    "revoked": "已撤銷發送至 {email} 的邀請",
+    "noInvitations": "暫時沒有邀請",
+    "emails": "電郵地址",
+    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsHint": "以逗號、空格或換行分隔。",
+    "roleLabel": "身份",
+    "parse": {
+      "valid": "將會邀請 {count, plural, other {# 個新地址}}",
+      "invalid": "並非電郵地址：{list}",
+      "members": "已是成員：{list}",
+      "invited": "已邀請：{list}"
+    },
+    "sendN": "{count, plural, other {發送 # 項邀請}}",
+    "sendNone": "發送邀請",
+    "sentCount": "{count, plural, other {已發送 # 項邀請}}"
+  },
+  "roles": {
+    "intro": "身份決定每位人員可以查看、更改及批准的內容。伺服器會逐一強制執行；人工智能會按其所服務的人員的權限行事。",
+    "newRole": "新增自訂身份",
+    "create": "建立身份",
+    "editTitle": "編輯{name}",
+    "members": "{count, plural, =0 {沒有人} other {# 位人員}}",
+    "seesBank": "可查看完整銀行號碼",
+    "matrixTitle": "每個身份可執行的操作",
+    "matrixMeta": "與伺服器採用相同的規則",
+    "permission": "權限",
+    "yes": "允許",
+    "no": "不允許",
+    "customTitle": "自訂身份",
+    "customMeta": "選擇權限，並隱藏敏感欄位。任何人都不能授予比自己擁有的更多權限的身份。",
+    "customEmpty": "暫時沒有自訂身份。以上七種身份已足以涵蓋大部分團隊。",
+    "hides": "隱藏{what}",
+    "permCount": "{count} 項權限",
+    "drawerBody": "持有自訂身份的人員只會按你勾選的權限行事。其固定身份仍會決定其審批限額。",
+    "fields": {
+      "name": "身份名稱",
+      "description": "用途",
+      "basedOn": "以此為起點",
+      "permissions": "權限",
+      "hidden": "對此身份隱藏"
+    },
+    "placeholders": {
+      "name": "物流統籌員"
+    },
+    "help": {
+      "basedOn": "決定起始權限；可於下方更改。",
+      "ownerOnly": "匯出或刪除工作區的權限仍只屬於擁有人。",
+      "notYours": "你只能授予自己持有的權限。"
+    },
+    "hidden": {
+      "cost": "供應商成本",
+      "margin": "利潤率",
+      "supplier": "供應商名稱",
+      "bank": "銀行資料",
+      "costs": "供應商成本",
+      "margins": "利潤率",
+      "supplier_identity": "供應商名稱",
+      "bank_details": "銀行資料"
+    },
+    "hiddenHelp": {
+      "cost": "採購價及到岸成本會顯示為已隱藏。",
+      "margin": "利潤率及利潤數字會顯示為已隱藏。",
+      "supplier": "供應商名稱會顯示為已隱藏。",
+      "bank": "完整銀行號碼會保持遮蔽。",
+      "costs": "採購價及到岸成本會顯示為已隱藏。",
+      "margins": "利潤率及利潤數字會顯示為已隱藏。",
+      "supplier_identity": "供應商名稱會以代碼取代。",
+      "bank_details": "銀行號碼會保持遮蔽。"
+    },
+    "errors": {
+      "name": "請為身份命名。",
+      "nameLong": "名稱請保持在 {max} 個字元或以下。",
+      "descriptionLong": "描述請保持在 {max} 個字元或以下。"
+    },
+    "archiveTitle": "封存{name}？",
+    "archiveConfirm": "封存身份",
+    "archiveBody": "沒有任何人持有此身份。日後可以還原。",
+    "archiveInUse": "{count, plural, other {# 位人員}}持有此身份。請先將他們調配至其他身份。",
+    "fixedTitle": "固定身份",
+    "fixedReadOnly": "固定身份隨 EximFlow 提供，不可更改。如需調整，請建立自訂身份。",
+    "kind": {
+      "fixed": "固定",
+      "custom": "自訂"
+    },
+    "hidesSome": "在部分地方隱藏{what}",
+    "wider": "此身份擁有你並不具備的存取權限，因此只有擁有該權限的人員才可更改。",
+    "permGroupOther": "篩查及其他",
+    "fieldClass": {
+      "cost": "隱藏供應商成本",
+      "margin": "隱藏利潤率",
+      "supplier": "隱藏供應商名稱",
+      "bank": "隱藏完整銀行資料"
+    },
+    "hiddenYours": "你本人也看不到此項，因此在你建立的身份上它會保持隱藏。",
+    "hiddenOnly": "只在部分記錄中隱藏",
+    "hiddenSome": "{count, plural, other {在 # 類記錄中隱藏}}",
+    "resource": {
+      "quotation": "報價單",
+      "sales_order": "銷售訂單",
+      "purchase_order": "採購單",
+      "cost_sheet": "成本表",
+      "freight": "運費報價及到岸成本",
+      "customs_job": "報關行工作",
+      "document": "文件",
+      "approval": "審批",
+      "bank_account": "銀行帳戶",
+      "vendor_bill": "供應商賬單",
+      "outgoing_payment": "向供應商付款",
+      "stock": "批次及收貨記錄",
+      "sample": "樣本要求",
+      "product_supplier": "產品的認可供應商"
+    },
+    "archiveBlocked": "{count, plural, other {# 位人員}}仍持有此身份。",
+    "pickerFixed": "固定身份",
+    "pickerCustom": "自訂身份",
+    "basedOn": "以{role}為基礎"
+  },
+  "limits": {
+    "intro": "每個身份可獨自承諾的金額上限。超出上限的工作會交由有權批准的人員處理。個人的限額會取代其身份的限額。",
+    "readOnly": "只有擁有人（同時負責設定及財務）可以更改審批限額。",
+    "byRole": "按身份劃分的限額",
+    "byRoleMeta": "此金額以下的報價單、訂單及採購單無須其他人批准",
+    "ownerNoLimit": "無限額：擁有人可批准任何金額",
+    "limitFor": "{role}的限額",
+    "currencyFor": "{role}的貨幣",
+    "noneSet": "未設定限額",
+    "marginTitle": "最低利潤率",
+    "marginBody": "低於此利潤率的報價單，無論由誰發出，均須由擁有人批准。",
+    "marginFloor": "無須批准的最低利潤率",
+    "noFloor": "沒有下限",
+    "thresholdTitle": "由擁有人批准的付款",
+    "thresholdBody": "達到或超過此金額的付款，一律須由擁有人批准。",
+    "thresholdAmount": "由",
+    "thresholdCurrency": "貨幣",
+    "noThreshold": "沒有門檻",
+    "save": "儲存限額",
+    "saved": "已儲存審批限額",
+    "updated": "最後更改於 {when}",
+    "conflictTitle": "他人已更改這些限額",
+    "conflictBody": "你的更改未有儲存。請載入最新的限額，然後再作更改。",
+    "loadLatest": "載入最新版本",
+    "try": {
+      "title": "試用",
+      "body": "根據上述限額（無論是否已儲存），查看誰可以批准哪些事項。",
+      "who": "人員",
+      "amount": "金額（{currency}）",
+      "kind": "事項",
+      "commitment": "報價單或訂單",
+      "payment": "付款",
+      "yes": "{name} 可以獨自批准此項。",
+      "no": "{name} 需要批准：{reason}",
+      "over_limit": "超出其限額。",
+      "owner_threshold": "如此大額的付款須由擁有人批准。",
+      "currency_mismatch": "其限額以另一種貨幣計算。",
+      "no_limit": "未為其本人或其身份設定限額。"
+    }
+  },
+  "numbering": {
+    "series": {
+      "shipment": "出口貨運",
+      "import_shipment": "進口貨運",
+      "rfq": "查詢",
+      "quotation": "報價單",
+      "proforma": "形式發票",
+      "sales_order": "銷售訂單",
+      "purchase_order": "採購單",
+      "invoice": "商業發票",
+      "credit_note": "信用票據",
+      "debit_note": "借項票據",
+      "packing_list": "裝箱單",
+      "shipping_instructions": "裝運指示",
+      "vgm_declaration": "VGM 聲明",
+      "coo_application": "產地證明書申請",
+      "dg_declaration": "危險品聲明",
+      "insurance_declaration": "保險聲明",
+      "lc_presentation": "信用證交單",
+      "bill_of_exchange": "匯票",
+      "bank_submission": "銀行遞交",
+      "price_list": "價目表"
+    },
+    "intro": "每份文件的參考編號的組成方式。編號永不重複；系列可按曆年或財政年度重新開始。",
+    "readOnly": "由擁有人及管理員更改編號。",
+    "col": {
+      "document": "文件",
+      "template": "範本",
+      "reset": "重新開始",
+      "next": "下一個編號"
+    },
+    "reset": {
+      "never": "從不",
+      "calendar_year": "每個曆年",
+      "fiscal_year": "每個財政年度"
+    },
+    "edit": "編輯系列",
+    "editTitle": "{name}編號",
+    "drawerBody": "更改新編號的格式。已簽發的編號會保持不變。",
+    "fields": {
+      "template": "範本",
+      "reset": "重新計數",
+      "next": "計數中的下一個編號"
+    },
+    "help": {
+      "template": "文字加上佔位符。必須恰好包含一個 '{seq:N}'，其中 N 為數字的位數。",
+      "reset": "期間改變時，計數會重設為 1。",
+      "next": "通常無須更改。如要接續其他系統已簽發的編號，可將此數字調高。"
+    },
+    "insertToken": "插入佔位符",
+    "tokens": {
+      "seq": "4 位數的順序編號",
+      "fy": "財政年度，短格式（26-27）",
+      "fyyyy": "財政年度，長格式（2026-27）",
+      "yyyy": "曆年（2026）",
+      "yy": "曆年，短格式（26）"
+    },
+    "lowers": "編號 {from} 至 {to} 可能已被使用。調低計數器可能會產生重複的參考編號。",
+    "overflow": "計數的位數多於範本所允許的位數。編號仍可使用，但不會對齊；請考慮使用更闊的 '{seq:N}'。",
+    "preview": "預覽",
+    "sampleNext": "下一個",
+    "sampleAfter": "之後",
+    "sampleNewPeriod": "下一期間的第一個",
+    "fixTemplate": "請先修正範本，以查看預覽。",
+    "save": "儲存系列",
+    "saved": "已儲存編號",
+    "conflict": "他人已更改此系列。請關閉後重新開啟，以查看其更改。"
+  },
+  "lists": {
+    "intro": "文件可供選擇的清單。付款條款會列印於報價單、形式發票及發票上。單位、包裝類型及地點可於標準清單之外加入你自己的項目。",
+    "readOnly": "由擁有人、管理員及財務更改付款條款。",
+    "tabs": {
+      "label": "清單",
+      "terms": "付款條款",
+      "units": "單位",
+      "packages": "包裝類型",
+      "ports": "港口及地點"
+    },
+    "col": {
+      "name": "名稱",
+      "wording": "列印為",
+      "advance": "預付",
+      "credit": "信貸"
+    },
+    "days": "{count, plural, other {# 日}}",
+    "presets": "常用付款條款",
+    "addCommon": "新增常用條款",
+    "newTerm": "新增付款條款",
+    "create": "建立付款條款",
+    "editTitle": "編輯{name}",
+    "drawerBody": "將付款分為多個部分，合計為 100%。客戶及夥伴以某一條款作為預設；文件會複製該條款。",
+    "fields": {
+      "name": "名稱",
+      "parts": "部分",
+      "kind": "方式",
+      "percent": "%",
+      "days": "日數",
+      "from": "計算起點",
+      "milestone": "時間",
+      "wording": "文件上的用字"
+    },
+    "placeholders": {
+      "name": "30% 預付，餘額憑提單副本支付",
+      "milestone": "憑提單副本"
+    },
+    "help": {
+      "wording": "留空則會列印根據各部分組成的用字。"
+    },
+    "allocated": "已分配 100%",
+    "left": "尚餘 {pct}% 待分配",
+    "addPart": "新增部分",
+    "removePart": "移除第 {n} 部分",
+    "kinds": {
+      "advance": "預付",
+      "lc_sight": "即期信用證",
+      "lc_usance": "遠期信用證",
+      "dp": "付款交單（D/P）",
+      "da": "承兌交單（D/A）",
+      "open_account": "記帳交易",
+      "milestone": "里程碑"
+    },
+    "triggers": {
+      "order": "訂單",
+      "bl_date": "提單日期",
+      "invoice_date": "發票日期",
+      "sight": "見票",
+      "arrival": "抵達",
+      "delivery": "交貨"
+    },
+    "problems": {
+      "percent": "每個部分須為 0 至 100 之間的百分比。",
+      "days_required": "遠期信用證、承兌交單及記帳交易須填寫日數。",
+      "days_not_allowed": "即期信用證及付款交單於交單時付款：請移除日數。",
+      "label_required": "請描述每個里程碑。",
+      "total": "各部分須合計為 100%。",
+      "empty": "請至少新增一個部分。"
+    },
+    "errors": {
+      "name": "請為條款命名。"
+    },
+    "example": "以金額 {amount} {currency} 的訂單計",
+    "usedNote": "更改只適用於新文件；已簽發的文件保留其條款",
+    "archiveTitle": "封存{name}？",
+    "archiveConfirm": "封存條款",
+    "archiveBody": "此條款將不再提供予新文件。已簽發的文件會保留此條款。",
+    "inUse": "客戶及夥伴以此條款作為預設。請先更改他們的預設：",
+    "empty": {
+      "title": "暫時沒有付款條款",
+      "body": "可從常用條款開始，例如 30% 預付或即期信用證。"
+    },
+    "master": {
+      "readOnly": "由擁有人及管理員新增至這些清單。",
+      "searchOwn": "搜尋你的項目",
+      "searchOwnPlaceholder": "搜尋代碼或名稱",
+      "standardTitle": "標準清單",
+      "allKinds": "所有類別",
+      "showingOf": "顯示 {total} 項中的 {shown} 項",
+      "matches": "{count, plural, =0 {沒有相符項目} other {# 項相符}}",
+      "noMatch": "沒有相符項目",
+      "noMatchBody": "請嘗試其他代碼或名稱。",
+      "noMatchStandard": "請嘗試其他代碼或名稱，或在上方新增你自己的項目。",
+      "base": "基本單位",
+      "restore": "還原",
+      "restored": "已還原 {code}",
+      "editTitle": "編輯 {code}",
+      "archiveTitle": "封存 {code} · {name}？",
+      "archiveConfirm": "封存項目",
+      "archiveBody": "選擇器中將不再提供此項目。已使用此項目的記錄會保留。",
+      "inUse": "仍有記錄使用此項目。請先更改這些記錄：",
+      "chooseBase": "選擇單位",
+      "chooseKindFirst": "請先選擇其量度種類",
+      "col": {
+        "code": "代碼",
+        "name": "名稱",
+        "measures": "量度",
+        "equals": "等於",
+        "symbol": "符號",
+        "factor": "換算為基本單位",
+        "size": "外部尺寸",
+        "volume": "容量",
+        "tare": "空重",
+        "placeKind": "類別",
+        "region": "地區",
+        "via": "經此港口裝運",
+        "functions": "用途"
+      },
+      "fields": {
+        "code": "代碼",
+        "name": "名稱",
+        "unitKind": "量度",
+        "symbol": "符號",
+        "base": "換算為",
+        "factor": "等於多少個基本單位",
+        "length": "長",
+        "width": "闊",
+        "height": "高",
+        "tare": "空重",
+        "placeKind": "地點類別",
+        "country": "國家或地區",
+        "subdivision": "州或地區",
+        "via": "經由港口裝運",
+        "notes": "備註"
+      },
+      "sections": {
+        "size": "尺寸及重量"
+      },
+      "help": {
+        "factor": "此單位的 1 個等於多少個基本單位，例如 25 公斤包裝袋為 25。",
+        "tare": "用於在裝箱單上計算毛重。",
+        "via": "此地點所連接的 UN/LOCODE 港口。文件會將其列印為裝貨港。"
+      },
+      "unitKinds": {
+        "weight": "重量",
+        "volume": "體積",
+        "length": "長度",
+        "area": "面積",
+        "count": "數量",
+        "packaging": "包裝"
+      },
+      "placeKinds": {
+        "icd": "內陸貨櫃場",
+        "cfs": "貨櫃貨運站",
+        "terminal": "私營碼頭或躉船",
+        "warehouse": "保稅倉庫",
+        "border": "陸路口岸"
+      },
+      "portFunctions": {
+        "seaport": "海港",
+        "rail": "鐵路",
+        "road": "公路",
+        "airport": "機場",
+        "icd": "內陸貨站"
+      },
+      "problems": {
+        "code_required": "請輸入代碼。",
+        "code_format": "請使用 2 至 6 個大寫字母或數字。",
+        "port_code_format": "請使用五個字元：國家或地區代碼，加上三個字母或 2 至 9 的數字。",
+        "port_code_country": "代碼須以該地點的國家或地區代碼開首。",
+        "code_standard": "此代碼已存在於標準清單中。請直接於清單中選擇，或選用其他代碼。",
+        "name_required": "請為其命名。",
+        "unit_kind_required": "請選擇此單位的量度種類。",
+        "base_required": "請選擇其換算至的標準單位。",
+        "base_kind": "請換算為同類的標準單位。",
+        "factor_positive": "請輸入大於零的數字。",
+        "dimension_positive": "請輸入大於零的數字，或留空。",
+        "country_required": "請選擇國家或地區。",
+        "place_kind_required": "請選擇此地點的類別。",
+        "nearest_port_format": "請使用港口的 UN/LOCODE，例如 INNSA。"
+      },
+      "units": {
+        "ownTitle": "你的單位",
+        "ownMeta": "{count, plural, =0 {暫時沒有} other {# 個單位}} · 可準確換算為標準單位的貿易單位",
+        "add": "新增單位",
+        "addConfirm": "新增單位",
+        "codeHelp": "2 至 6 個大寫字母或數字，不可為標準代碼。",
+        "codePlaceholder": "BG25",
+        "namePlaceholder": "25 公斤包裝袋",
+        "empty": {
+          "title": "沒有你自己的單位",
+          "body": "請新增貿易單位，例如 25 公斤包裝袋或每箱 12 件；它們會在文件上準確換算為公斤或件數。"
+        },
+        "standardMeta": "UN/ECE 建議書 20 · {count} 個單位",
+        "searchStandard": "搜尋單位"
+      },
+      "package_types": {
+        "ownTitle": "你的包裝類型",
+        "ownMeta": "{count, plural, =0 {暫時沒有} other {# 種包裝類型}} · 附尺寸及空重，供裝箱單使用",
+        "add": "新增包裝類型",
+        "addConfirm": "新增包裝類型",
+        "codeHelp": "2 至 6 個大寫字母或數字，不可為標準代碼。",
+        "codePlaceholder": "EPL",
+        "namePlaceholder": "歐洲棧板，經熱處理",
+        "empty": {
+          "title": "沒有你自己的包裝類型",
+          "body": "請新增你所用的棧板、木箱及包裝袋，並附上其尺寸及空重，讓裝箱單自動填寫。"
+        },
+        "standardMeta": "UN/ECE 建議書 21 · {count} 種包裝類型",
+        "searchStandard": "搜尋包裝類型"
+      },
+      "ports": {
+        "ownTitle": "你的地點",
+        "ownMeta": "{count, plural, =0 {暫時沒有} other {# 個地點}} · UN/LOCODE 未有列出的貨站、碼頭及陸路口岸",
+        "add": "新增地點",
+        "addConfirm": "新增地點",
+        "codeHelp": "以國家或地區代碼開首的五個字元，且不可為現有的 UN/LOCODE。",
+        "codePlaceholder": "INZAK",
+        "namePlaceholder": "Ankleshwar 私營支線",
+        "empty": {
+          "title": "沒有你自己的地點",
+          "body": "請新增 UN/LOCODE 未有列出的內陸貨站、私營支線或陸路口岸，以及其透過的港口。"
+        },
+        "standardTitle": "UN/LOCODE",
+        "standardMeta": "UN 清單中的每個港口、機場及內陸貨站",
+        "searchStandard": "按名稱或代碼搜尋港口",
+        "typeToSearch": "請輸入至少兩個字母，以搜尋 UN/LOCODE 清單。",
+        "noPort": "沒有相符的港口。請在上方將其新增為你自己的地點。"
+      },
+      "showMore": "再顯示 {count} 項"
+    }
+  },
+  "fx": {
+    "intro": "用於以基本貨幣顯示金額及結算付款的匯率。款項頁面會採用日期前後 7 日內最新的匯率。",
+    "readOnly": "由財務及擁有人記錄匯率。",
+    "add": "新增匯率",
+    "import": "貼上匯率",
+    "latest": "每個貨幣組合的最新匯率",
+    "asOf": "截至 {date}",
+    "col": {
+      "date": "日期",
+      "pair": "貨幣組合",
+      "rate": "匯率",
+      "inverse": "反向匯率",
+      "source": "來源"
+    },
+    "sources": {
+      "manual": "手動輸入",
+      "bank": "銀行匯率",
+      "reference": "參考匯率"
+    },
+    "filterBase": "由",
+    "filterQuote": "至",
+    "any": "任何",
+    "clear": "清除",
+    "empty": "暫時沒有匯率。請加入銀行提供給你的匯率。",
+    "noneForPair": "此貨幣組合沒有匯率。",
+    "correct": "更正匯率",
+    "correctTitle": "更正 {pair} 匯率",
+    "drawerBody": "每個貨幣組合、日期及來源只保留一個匯率。再次記錄相同的貨幣組合、日期及來源，會取代原有的匯率。",
+    "fields": {
+      "base": "由",
+      "quote": "至",
+      "rate": "1 {base} = ? {quote}",
+      "date": "匯率日期",
+      "source": "來源"
+    },
+    "rateHint": "最多 8 位小數，須與報價完全相同。",
+    "inverseHint": "1 {quote} = {rate} {base}",
+    "errors": {
+      "same": "請選擇兩種不同的貨幣。",
+      "quote": "請選擇你要兌換成的貨幣。",
+      "rate": "請輸入大於零的匯率，例如 84.62。",
+      "date": "請選擇此匯率所屬的日期。"
+    },
+    "jumpTitle": "請核對此數字",
+    "jumpConfirm": "如以此差距甚大的匯率儲存，可能會令兌換後的金額有誤。只有在正確的情況下才應儲存。",
+    "save": "儲存匯率",
+    "saveCorrection": "儲存更正",
+    "saveAnyway": "仍要儲存",
+    "inUse": "已有付款配對此匯率，因此無法更改。請改為記錄新的匯率。",
+    "archiveTitle": "封存 {date} 的 {pair} 匯率？",
+    "archiveConfirm": "封存匯率",
+    "archiveBody": "換算將不再使用此匯率。已配對的付款會保留其匯率。",
+    "archived": "已封存匯率",
+    "importTitle": "貼上匯率",
+    "importBody": "每行一個匯率：日期、由、至、匯率。可從試算表或銀行的電郵中複製各欄。",
+    "pasteLabel": "匯率",
+    "parsed": "{count, plural, =0 {尚未讀取任何匯率} other {# 個匯率已備妥}}",
+    "lineError": "第 {line} 行：{message}",
+    "importN": "{count, plural, =0 {儲存匯率} other {儲存 # 個匯率}}",
+    "imported": "{count, plural, other {已儲存 # 個匯率}}"
+  },
+  "packs": {
+    "intro": "國家套件載有一個國家或地區的編號、聲明、獎勵計劃及附日期的規則。你的本地套件會一直開啟；請開啟你出口或進口所涉及的國家或地區的套件。",
+    "readOnly": "由擁有人及管理員開啟或關閉套件。",
+    "search": "搜尋套件",
+    "searchPlaceholder": "國家或地區或代碼",
+    "enabledCount": "{count, plural, =0 {只有你的本地套件} other {已開啟 # 個目的地套件}}",
+    "noMatch": "沒有符合此搜尋的套件。",
+    "home": "本地",
+    "realises": "追蹤出口收益",
+    "summary": "{currency} · {params, plural, =0 {沒有附日期的規則} other {# 條附日期的規則}} · {programmes, plural, =0 {沒有獎勵計劃} other {# 個獎勵計劃}}",
+    "toggle": "使用{name}套件",
+    "homeLocked": "{name}是你的本地套件，會保持開啟",
+    "turnedOn": "已開啟{name}套件：其文件及核對現已適用",
+    "turnedOff": "已關閉{name}套件",
+    "drawerBody": "此套件會新增的內容：編號、聲明、計劃，以及會隨時間改變的規則。",
+    "currency": "貨幣",
+    "tariff": "稅則",
+    "customsSystems": "海關系統",
+    "verifyTitle": "{count, plural, other {# 項數值}}須對照來源作確認",
+    "taxIds": "稅務編號",
+    "registrations": "登記編號",
+    "declarations": "聲明",
+    "programmes": "獎勵計劃",
+    "realisation": "出口收益",
+    "remittance": "匯入匯款",
+    "parameters": "附日期的規則",
+    "notes": "備註",
+    "months": "{count, plural, other {# 個月}}內變現",
+    "sources": "來源：{list}",
+    "range": "由 {from} 至 {to}",
+    "since": "自 {date} 起",
+    "until": "直至 {date}",
+    "always": "沒有結束日期",
+    "announced": "已公布：{value}，{when}",
+    "before": "原為 {value}，{when}",
+    "requiredDocuments": "所需文件",
+    "fiscalYear": "財政年度開始",
+    "direction": {
+      "export": "出口",
+      "import": "進口"
+    }
+  },
+  "locations": {
+    "intro": "你工作及發貨的地點：各法律實體的辦事處、分行、工廠及倉庫。稅務登記會顯示於各地點，並於「登記編號」下管理。",
+    "readOnly": "由擁有人及管理員管理地點。",
+    "add": "新增地點",
+    "addConfirm": "新增地點",
+    "editTitle": "編輯{name}",
+    "actionsFor": "{name} 的操作",
+    "kinds": {
+      "head_office": "總辦事處",
+      "branch": "分行",
+      "plant": "廠房",
+      "warehouse": "倉庫",
+      "other": "其他",
+      "office": "辦事處",
+      "factory": "工廠"
+    },
+    "sections": {
+      "address": "地址",
+      "contact": "聯絡方式",
+      "tax": "此地點的稅務登記"
+    },
+    "fields": {
+      "name": "地點名稱",
+      "kind": "類別",
+      "country": "國家或地區",
+      "code": "代碼",
+      "entity": "法律實體",
+      "timezone": "時區",
+      "email": "電郵",
+      "phone": "電話",
+      "notes": "備註",
+      "port": "常用港口",
+      "taxIdType": "編號類型",
+      "taxId": "號碼",
+      "registered": "此為註冊辦事處"
+    },
+    "placeholders": {
+      "name": "Ankleshwar 工廠"
+    },
+    "help": {
+      "code": "在法律實體內獨一無二的簡短代碼。",
+      "port": "從此地點出運的貨運預設使用此港口或內陸貨站。",
+      "taxId": "會按國家套件核對；在印度，GSTIN 的州份須與地點相符。",
+      "registered": "只可有一個地點為註冊辦事處。"
+    },
+    "archiveTitle": "封存{name}？",
+    "archiveConfirm": "封存地點",
+    "archiveBody": "此地點將不再提供予新貨運使用。",
+    "empty": {
+      "title": "暫時沒有地點",
+      "body": "請加入你的辦事處、工廠及倉庫，讓貨運及文件自動採用正確的地址及稅務編號。"
+    },
+    "filters": {
+      "label": "篩選地點",
+      "search": "按名稱、代碼或城市搜尋",
+      "kind": "類別",
+      "allKinds": "所有類別",
+      "country": "國家或地區",
+      "allCountries": "所有國家或地區",
+      "entity": "法律實體",
+      "allEntities": "所有實體",
+      "showArchived": "顯示已封存",
+      "clear": "清除篩選"
+    },
+    "view": "查看詳情",
+    "archivedBadge": "已封存",
+    "loadMore": "顯示更多",
+    "noMatch": {
+      "title": "沒有相符的地點",
+      "body": "請嘗試其他搜尋字詞，或清除篩選條件。"
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "編輯地點",
+      "registrations": "登記編號",
+      "noRegistrations": "此地點暫時沒有登記編號。",
+      "manageRegistrations": "管理登記編號",
+      "validTo": "有效至 {date}",
+      "status": {
+        "active": "有效",
+        "expiring": "即將到期",
+        "expired": "已到期",
+        "not_yet_valid": "尚未生效"
+      }
+    },
+    "inUse": "仍有進行中的工作或登記編號使用此地點：",
+    "registeredOffice": "註冊辦事處",
+    "makeRegistered": "設為註冊辦事處",
+    "nowRegistered": "{name} 現為註冊辦事處",
+    "shipsFrom": "出運地點"
+  },
+  "audit": {
+    "subjects": {
+      "tenant": "公司",
+      "company_registration": "登記編號",
+      "company_bank_account": "銀行帳戶",
+      "membership": "使用者",
+      "invitation": "邀請",
+      "approval_limits": "審批限額",
+      "numbering_series": "編號",
+      "payment_term": "付款條款",
+      "document_template": "文件範本",
+      "message_template": "訊息範本",
+      "fx_rate": "匯率",
+      "rule_pack": "規則套件",
+      "rule_suggestion": "規則建議",
+      "check_rule": "文件核對",
+      "integration": "整合服務",
+      "import": "匯入",
+      "export": "匯出",
+      "tenant_data_request": "工作區數據",
+      "location": "地點",
+      "role": "身份",
+      "shipment": "貨運",
+      "party": "客戶及夥伴",
+      "invoice": "發票",
+      "document": "文件"
+    },
+    "intro": "工作區內的每項更改：由誰作出（人員、人工智能或系統）、何時作出，以及逐一欄位列出的更改內容。紀錄不可編輯或刪除。",
+    "export": "匯出 CSV",
+    "search": "搜尋紀錄",
+    "searchPlaceholder": "搜尋更改的內容",
+    "kind": "由誰",
+    "kinds": {
+      "all": "全部",
+      "human": "人員",
+      "ai": "人工智能",
+      "system": "系統"
+    },
+    "person": "人員",
+    "anyone": "任何人",
+    "record": "記錄類型",
+    "anyRecord": "任何記錄",
+    "clear": "清除篩選",
+    "loadedOnly": "搜尋及「由誰」篩選只適用於目前已載入的紀錄。如要搜尋更早的紀錄，請載入更多。",
+    "noMatch": "沒有符合這些篩選條件的紀錄。",
+    "empty": "暫時未有任何更改。",
+    "loadMore": "載入較早的紀錄",
+    "someone": "某位成員",
+    "ai": "人工智能",
+    "system": "EximFlow",
+    "seeRun": "查看人工智能的操作",
+    "changes": "{count, plural, other {# 項更改}}",
+    "hidden": "已更改（因你的身份而隱藏）"
+  },
+  "security": {
+    "intro": "人員如何登入此工作區、數據存放於何處，以及你已登入的裝置。",
+    "readOnly": "只有擁有人可以更改登入政策。",
+    "policy": {
+      "title": "登入政策",
+      "meta": "適用於此工作區的所有人員"
+    },
+    "twoFactor": "要求兩步驟登入",
+    "twoFactorHelp": "所有人員均須以驗證器應用程式或通行密鑰確認登入。",
+    "lockOut": "{count, plural, other {# 位人員}}尚未設定兩步驟登入。他們在繼續之前會被要求設定。",
+    "methods": "登入方式",
+    "methodsError": "請至少保留一種登入方式。",
+    "methodNames": {
+      "password": "電郵及密碼",
+      "email_code": "電郵驗證碼",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "saml_sso": "單一登入（SAML）"
+    },
+    "sessionLength": "閒置以下時間後自動登出",
+    "sessionHelp": "以閒置時間計算。在共用電腦上，時間越短越安全。",
+    "hours": "{count, plural, other {# 小時}}",
+    "days": "{count, plural, other {# 日}}",
+    "region": "數據所在地區",
+    "training": "用於訓練人工智能模型",
+    "trainingValue": "絕不會。你的數據只用於處理你的工作。",
+    "save": "儲存政策",
+    "saved": "已儲存登入政策",
+    "conflict": "他人已更改此政策。請重新載入以查看其更改。",
+    "sessions": {
+      "title": "你已登入的位置",
+      "meta": "只顯示你的裝置",
+      "device": "{device} · {browser}",
+      "thisDevice": "此裝置",
+      "activeNow": "目前使用中",
+      "lastActive": "最後使用於 {when}",
+      "signOut": "登出",
+      "signedOut": "已從 {device} 登出",
+      "signOutOthers": "在其他所有地方登出",
+      "allOut": "已從你的其他裝置登出",
+      "unknownDevice": "未知裝置",
+      "unknownLocation": "未知位置",
+      "loadFailed": "無法載入你已登入的位置。請再試一次。"
+    },
+    "danger": {
+      "title": "刪除工作區",
+      "meta": "只限擁有人",
+      "body": "在 30 日寬限期後，會移除所有記錄、檔案及訊息。如日後可能需要你的數據，請先下載完整匯出檔案。"
+    },
+    "twoStep": {
+      "on": "現已要求兩步驟登入",
+      "off": "已不再要求兩步驟登入",
+      "confirmTitle": "要求所有人員使用兩步驟登入？",
+      "confirmBody": "任何尚未設定兩步驟登入的人員，在其下一步操作時會被登出，並會被要求先完成設定才可繼續。",
+      "confirm": "要求使用",
+      "ownFirst": "請先為你自己的帳戶設定兩步驟登入，然後重新登入。如你自己的登入未有使用此功能，便無法要求所有人員使用。"
+    },
+    "readOnlyAdmins": "由擁有人及管理員更改登入政策。",
+    "sso": "單一登入",
+    "sessionsManagedElsewhere": "你的裝置及登入會在你的帳戶設定中管理。"
+  },
+  "billing": {
+    "intro": "你的方案、本期的用量，以及你的發票。",
+    "currentPlan": "現行方案",
+    "status": {
+      "trialing": "試用中",
+      "active": "使用中",
+      "past_due": "待付款",
+      "cancelled": "已取消"
+    },
+    "per": {
+      "month": "每月",
+      "year": "每年"
+    },
+    "renews": "於 {date} 續期",
+    "trial": "{count, plural, =0 {你的試用期今日結束} other {試用期尚餘 # 日}}",
+    "trialBody": "請新增付款方式，以便試用期後工作區可以繼續運作。",
+    "pastDue": "你上一次的付款未能成功",
+    "pastDueBody": "請更新付款方式，以免服務中斷。",
+    "paymentMethod": "付款方式",
+    "card": "{brand} 尾號 {last4}，有效期至 {expires}",
+    "email": "收費電郵",
+    "changePlan": "如需更改方案或付款方式，請與我們聯絡。自助收費功能即將推出。",
+    "usage": "本期用量",
+    "period": "{from} 至 {to}",
+    "seats": "席位",
+    "shipments": "進行中的貨運",
+    "aiRuns": "人工智能運作次數",
+    "ofIncluded": "{used}／{included}",
+    "extraSeats": "超出方案的{count, plural, other {# 個席位}}",
+    "aiNote": "你的方案不按字符數收費。",
+    "invoices": "發票",
+    "noInvoices": "暫時沒有發票。",
+    "olderInvoices": "顯示較早的發票",
+    "downloadInvoice": "下載發票 {number}",
+    "invoiceStatus": {
+      "paid": "已付款",
+      "open": "未付款",
+      "void": "已作廢"
+    }
+  },
+  "rulePacks": {
+    "intro": "規則套件會決定每批貨運需要哪些文件：適用於哪些路線、何時需要，以及由誰提供。編輯草稿、在路線上測試，然後發布新版本；貨運會從此時起採用新版本。",
+    "readOnly": "由擁有人及管理員更改規則套件。",
+    "newPack": "新增規則套件",
+    "create": "建立套件",
+    "allPacks": "所有套件",
+    "packCount": "{count, plural, other {# 個套件}}",
+    "suggestionsBadge": "{count} 項建議",
+    "tabs": {
+      "label": "顯示",
+      "packs": "規則套件",
+      "checks": "文件核對"
+    },
+    "origin": {
+      "starter": "入門版",
+      "custom": "自訂"
+    },
+    "state": {
+      "draftOnly": "草稿，未發布",
+      "withDraft": "v{version} + 草稿",
+      "published": "已發布 v{version}"
+    },
+    "fields": {
+      "name": "名稱",
+      "code": "代碼",
+      "jurisdiction": "適用於",
+      "description": "描述"
+    },
+    "placeholders": {
+      "name": "越南食品及農產品"
+    },
+    "help": {
+      "code": "簡短且獨一無二，例如 vn_agri。",
+      "jurisdiction": "國家或地區代碼、地區（EU、GCC、ASEAN、USMCA）或 _global。"
+    },
+    "errors": {
+      "code": "請使用字母、數字、. _ 或 -（最多 40 個字元）。"
+    },
+    "empty": {
+      "title": "暫時沒有規則套件",
+      "body": "可從入門套件開始：基本貿易文件、歐盟、美國、海灣合作委員會等。你可以編輯這些套件，或撰寫自己的套件。",
+      "install": "安裝入門套件",
+      "installed": "已安裝入門套件"
+    },
+    "stages": {
+      "planning": "規劃",
+      "booking": "訂艙",
+      "docs": "文件",
+      "customs": "報關",
+      "at_sea": "航行中",
+      "arrived": "已抵達",
+      "payment": "付款"
+    },
+    "providers": {
+      "seller": "賣方",
+      "buyer": "買方",
+      "supplier": "供應商",
+      "forwarder": "貨運代理",
+      "carrier": "承運人",
+      "broker": "報關行",
+      "authority": "主管當局",
+      "inspection_agency": "檢驗機構",
+      "insurer": "保險公司",
+      "bank": "銀行",
+      "us": "我方",
+      "exporter": "出口商",
+      "importer": "進口商"
+    },
+    "levels": {
+      "mandatory": "必須",
+      "conditional": "視乎情況"
+    },
+    "sides": {
+      "any": "任一方",
+      "origin": "起運地一方",
+      "destination": "目的地一方"
+    },
+    "directions": {
+      "export": "出口",
+      "import": "進口"
+    },
+    "modes": {
+      "sea": "海運",
+      "air": "空運",
+      "road": "陸運",
+      "rail": "鐵路",
+      "multimodal": "多式聯運"
+    },
+    "categories": {
+      "chemicals": "化工",
+      "pharma": "醫藥",
+      "textiles": "紡織",
+      "agri": "農產品",
+      "food": "食品",
+      "engineering": "工程",
+      "ceramics": "陶瓷",
+      "electronics": "電子",
+      "other": "其他"
+    },
+    "flags": {
+      "dangerous_goods": "危險品",
+      "perishable": "易腐品",
+      "organic": "有機",
+      "plant_origin": "植物來源",
+      "animal_origin": "動物來源",
+      "food": "食品",
+      "pharma_api": "醫藥原料",
+      "childrens_product": "兒童產品",
+      "metal_scrap": "金屬廢料",
+      "temperature_controlled": "溫度受控"
+    },
+    "payments": {
+      "advance": "預付",
+      "lc_sight": "即期信用證",
+      "lc_usance": "遠期信用證",
+      "dp": "D/P",
+      "da": "D/A",
+      "open_account": "記帳交易",
+      "mixed": "混合"
+    },
+    "packing": {
+      "wood": "木質",
+      "non_wood": "非木質",
+      "mixed": "混合"
+    },
+    "tri": {
+      "any": "不拘",
+      "yes": "是",
+      "no": "否"
+    },
+    "editor": {
+      "editingDraft": "正在編輯 v{version} 草稿 · 開始於 {when}",
+      "publishedMeta": "已發布 v{version} · {when}",
+      "empty": "暫時沒有規則",
+      "test": "在路線上測試",
+      "versions": "版本",
+      "publish": "發布 v{version}",
+      "rules": "{count, plural, other {# 條規則}}",
+      "addRule": "新增規則",
+      "noRules": "暫時沒有規則。請新增此套件所需的第一份文件。",
+      "lead": "{count, plural, other {提前 # 日}}",
+      "dependencies": "文件次序",
+      "dependenciesMeta": "一份文件可等待另一份文件的數據",
+      "cycle": "以下文件互相等待：{path}。請移除其中一個連結。",
+      "dependsOn": "{doc} 須先於 {on} 完成",
+      "noDependencies": "未設定次序：文件可按任何次序準備。",
+      "document": "文件",
+      "needsFirst": "須先完成",
+      "choose": "選擇",
+      "addDependency": "新增",
+      "ruleSaved": "{name} 已儲存至草稿",
+      "archiveTitle": "封存{name}？",
+      "archiveConfirm": "封存套件",
+      "archiveBody": "貨運將不再將此套件用於新的要求。日後可以還原。"
+    },
+    "diff": {
+      "none": "規則沒有更改。",
+      "added": "已新增",
+      "changed": "已更改",
+      "removed": "已移除"
+    },
+    "publish": {
+      "title": "發布版本 {version}",
+      "body": "由現在起，新的及未完成的貨運會採用此版本。已簽發的文件不會更改。",
+      "changes": "自 v{from} 以來的更改",
+      "notes": "更改內容及原因",
+      "notesPlaceholder": "越南現時要求木質棧板須附植物檢疫證書。",
+      "confirm": "發布 v{version}",
+      "done": "已發布 {name} v{version}",
+      "conflict": "他人已更改此套件。請重新載入後再發布。"
+    },
+    "test": {
+      "title": "在路線上測試",
+      "body": "在發布任何內容之前，先於下方路線上執行版本 {version}（如有草稿，則執行草稿）。",
+      "from": "由",
+      "to": "至",
+      "mode": "運輸方式",
+      "incoterm": "Incoterm",
+      "payment": "付款",
+      "hs": "HS 編碼",
+      "flags": "產品標記",
+      "wood": "木質包裝（棧板、木箱）",
+      "preference": "已申請優惠原產地",
+      "result": "{count, plural, =0 {不需要文件} other {需要 # 份文件}}",
+      "none": "此套件在此路線上不要求任何文件。",
+      "after": "在 {list} 之後"
+    },
+    "versions": {
+      "title": "{name} 的版本",
+      "version": "版本 {version}",
+      "published": "發布於 {date}",
+      "draft": "草稿"
+    },
+    "rule": {
+      "newTitle": "新增規則",
+      "editTitle": "編輯{name}",
+      "description": "當條件與貨運相符時，該貨運便需要此文件。",
+      "save": "儲存至草稿",
+      "fields": {
+        "name": "規則名稱",
+        "key": "鍵",
+        "document": "文件",
+        "stage": "所需時段",
+        "provider": "提供方",
+        "level": "要求",
+        "side": "適用一方",
+        "lead": "提前時間（日）",
+        "active": "啟用",
+        "note": "給團隊的備註",
+        "source": "來源",
+        "directions": "方向",
+        "destCountries": "目的地國家或地區",
+        "destRegions": "目的地地區",
+        "originCountries": "起運國家或地區",
+        "originRegions": "起運地區",
+        "hs": "以此開首的 HS 編碼",
+        "categories": "產品類別",
+        "flagsAny": "以下產品",
+        "incoterms": "Incoterms",
+        "payments": "付款方式",
+        "modes": "運輸方式",
+        "packing": "包裝",
+        "lc": "根據信用證",
+        "preference": "已申請優惠原產地"
+      },
+      "placeholders": {
+        "name": "前往越南的木質棧板植物檢疫證書",
+        "source": "Circular 15/2018/TT-BNNPTNT"
+      },
+      "help": {
+        "key": "只需設定一次；各版本會按鍵比較規則。",
+        "lead": "須於該時段前多少日準備妥當。",
+        "hs": "前綴或範圍，以逗號分隔：29、3301、8501-8504。"
+      },
+      "conditions": "適用條件",
+      "conditionsHelp": "留空則適用於任何貨運。",
+      "chooseDocument": "選擇文件",
+      "errors": {
+        "name": "請為規則命名。",
+        "rule_key": "請使用小寫字母、數字、. _ 或 -（2 至 100 個字元）；同一套件內的鍵須獨一無二。",
+        "document_type_code": "請選擇此規則所要求的文件。",
+        "needed_by_stage": "請選擇所需時段。",
+        "provider": "請選擇提供方。",
+        "lead_time_days": "提前時間須為 0 至 365 日。"
+      }
+    },
+    "ai": {
+      "title": "{count, plural, other {# 條人工智能建議規則}}",
+      "label": "人工智能根據你的貨運而作出的建議",
+      "addTo": "加入",
+      "choosePack": "選擇套件",
+      "into": "將加入 {pack} 的草稿",
+      "add": "加入草稿",
+      "editFirst": "先編輯",
+      "reject": "拒絕",
+      "accepted": "已加入 {pack} 的草稿。發布後即可使用。",
+      "footer": "接受建議會將規則加入草稿。在有人發布前，貨運不會有任何改變。",
+      "rejectTitle": "拒絕此建議？",
+      "rejectBody": "請說明原因，以便人工智能下次提出更佳的規則。",
+      "reason": "原因",
+      "reasonPlaceholder": "當棧板經過熱處理並蓋章時，越南並不要求此項。",
+      "rejectConfirm": "拒絕建議",
+      "rejected": "已拒絕建議"
+    },
+    "checks": {
+      "title": "文件核對",
+      "meta": "「文件核對」會在貨運的各份文件之間比較的項目",
+      "lcOnly": "只適用於信用證",
+      "severity": "嚴重程度",
+      "saved": "已更新核對項目",
+      "toggle": "使用{name}",
+      "on": "{name}已開啟",
+      "off": "{name}已關閉",
+      "severities": {
+        "blocking": "阻止發送",
+        "warning": "發出警告",
+        "info": "僅作備註"
+      },
+      "operators": {
+        "exact": "必須完全相符",
+        "normalized_text": "必須相符（不計大小寫及空格）",
+        "fuzzy_text": "必須相近",
+        "numeric_tolerance": "必須在容差範圍內相符",
+        "as_set": "項目相同，次序不拘",
+        "date_order": "日期須依次序排列",
+        "presence": "必須有填寫",
+        "lc_term": "必須符合信用證",
+        "consistency": "必須前後一致"
+      }
+    }
+  },
+  "integrations": {
+    "intro": "{count, plural, =0 {尚未連接任何服務。} other {已連接 # 項服務。}}人工智能只會處理你在此連接的內容，未經有人批准，不會發送任何內容。",
+    "readOnly": "由擁有人及管理員連接服務。",
+    "categories": {
+      "email": "電郵",
+      "messaging": "訊息",
+      "accounting": "會計",
+      "carriers": "承運人及追蹤",
+      "storage": "檔案"
+    },
+    "states": {
+      "connected": "已連接",
+      "connecting": "等待完成",
+      "needs_attention": "需要重新連接",
+      "not_connected": "未連接",
+      "unavailable": "暫時未能使用"
+    },
+    "planned": {
+      "quickbooks": "將發票及付款過賬至 QuickBooks Online。",
+      "xero": "將發票及付款過賬至 Xero。",
+      "zoho_books": "將發票及付款過賬至 Zoho Books。",
+      "google_drive": "將貨運檔案保存於你的 Drive。",
+      "carrier_tracking": "直接從承運人追蹤貨櫃及船隻。"
+    },
+    "pendingAccount": "帳戶尚未確認",
+    "synced": "於 {when} 同步",
+    "connect": "連接{name}",
+    "finish": "完成連接",
+    "reconnect": "重新連接",
+    "sync": "立即同步",
+    "syncStarted": "已開始同步",
+    "disconnect": "中斷連接",
+    "connected": "已連接{name}",
+    "notAvailable": "此工作區暫時未能使用",
+    "disconnectTitle": "中斷與{name}的連接？",
+    "disconnectBody": "新訊息將不再送達，亦無法經此帳戶發送草稿。已存於 EximFlow 的訊息會保留。",
+    "disconnected": "已中斷與{name}的連接",
+    "footer": "每位人員各自連接其郵箱；EximFlow 只會讀取將訊息歸入貿易記錄所需的資料。回覆及跟進會為你擬稿，並只會在獲批准後發出。",
+    "tally": {
+      "company": "正寫入 {company}",
+      "noCompany": "未設定橋接程式",
+      "lastSync": "最後同步於 {when}",
+      "failed": "{count, plural, other {# 項失敗}}",
+      "syncNow": "立即同步",
+      "syncing": "同步已排入佇列",
+      "open": "Tally 設定"
+    }
+  },
+  "tally": {
+    "bridge": {
+      "online": "橋接程式在線",
+      "offline": "橋接程式離線",
+      "never_connected": "未連接"
+    }
+  },
+  "logic": {
+    "common": {
+      "currency": "請選擇貨幣。",
+      "street": "請輸入街道地址。",
+      "city": "請輸入城市。",
+      "country": "請選擇國家或地區。",
+      "unlocode": "請使用港口的 UN/LOCODE，例如 INNSA。"
+    },
+    "company": {
+      "signatory_fields": "每位簽署人都需要姓名及職銜。",
+      "one_default": "請只將一位簽署人設為預設。",
+      "name": "請輸入人們所熟悉的公司名稱。",
+      "legal_name": "請輸入註冊的法定名稱。",
+      "timezone": "{zone} 並非我們認可的時區（請使用如 Asia/Kolkata 的 IANA 名稱）。",
+      "fy_month": "請選擇財政年度開始的月份。",
+      "trade_roles": "請至少選擇一項：出口商、進口商或貿易商。",
+      "image_type": "請上載 PNG 或 JPEG 圖像。",
+      "image_size": "圖像超過 {kb} KB。"
+    },
+    "limits": {
+      "owner_threshold": "達到或超過 {amount} {currency} 的付款，須經擁有人批准。",
+      "no_limit": "未為此人員或其身份設定審批限額。",
+      "currency_mismatch": "限額以 {limit} 計算；此項以 {value} 計算。",
+      "over_limit": "超出 {amount} {currency} 的限額。",
+      "margin_below": "利潤率 {margin}% 低於工作區的下限 {floor}%。請提高售價，或請擁有人降低下限。",
+      "owner_row": "擁有人無須限額即可批准。",
+      "role_twice": "每個身份只可設定一個限額（{role} 出現了兩次）。",
+      "amount_min": "請輸入零或以上的金額。",
+      "floor_range": "請輸入 0 至 99.99 之間的百分比。",
+      "amount_positive": "請輸入大於零的金額。"
+    },
+    "bank": {
+      "bic_format": "此 SWIFT/BIC 無效（須為 8 或 11 個字元：銀行、國家或地區、地點）。",
+      "bic_country": "此 SWIFT/BIC 屬於 {bic}，但該帳戶位於 {account}。",
+      "ifsc": "IFSC 須為 11 個字元：4 個字母、一個零，然後是 6 個字母或數字。",
+      "aba_length": "ABA 路由編號須為 9 位數字。",
+      "aba_check": "此 ABA 路由編號的核對碼不正確。",
+      "account_number": "帳戶號碼須為 4 至 34 個字母及數字。",
+      "iban_start": "IBAN 須以國家或地區代碼及兩個核對碼開首",
+      "iban_length": "來自 {country} 的 IBAN 須為 {length} 個字元",
+      "iban_check": "核對碼不相符",
+      "iban_invalid": "此 IBAN 無效：{reason}",
+      "label": "請為帳戶命名，以便辨認。",
+      "bank_name": "請輸入銀行名稱。",
+      "holder": "請按銀行的記錄輸入帳戶持有人。",
+      "currency": "請選擇帳戶的貨幣。",
+      "country": "請選擇銀行所在的國家或地區。",
+      "number_or_iban": "請填寫帳戶號碼或 IBAN。"
+    },
+    "rules": {
+      "name": "請為規則命名。",
+      "key_format": "請使用小寫字母、數字、. _ 或 -（2 至 100 個字元）。",
+      "key_taken": "有兩條規則使用相同的鍵：{key}。",
+      "document": "請選擇此規則所要求的文件。",
+      "stage": "請選擇需要該文件的時段。",
+      "provider": "請選擇提供方。",
+      "lead_time": "提前時間須為 0 至 365 日。",
+      "country_code": "{code} 不是國家或地區代碼。",
+      "pack_code": "套件代碼只可使用字母、數字、. _ 或 -（最多 40 個字元）。",
+      "pack_name": "請為套件命名。",
+      "jurisdiction": "請選擇國家或地區、地區（EU、GCC、ASEAN、USMCA）或「全球」。",
+      "summary": {
+        "every": "每批貨運",
+        "export": "出口",
+        "import": "進口",
+        "from": "由 {list}",
+        "to": "至 {list}",
+        "not": "不是 {list}",
+        "by": "由 {list}",
+        "packing": "{list} 包裝",
+        "lc": "根據信用證",
+        "no_lc": "無信用證",
+        "preference": "已申請優惠",
+        "no_preference": "未申請優惠"
+      }
+    },
+    "messages": {
+      "name": "請為範本命名。",
+      "body": "請撰寫訊息。",
+      "unknown": "這些合併欄位不存在：{fields}。",
+      "subject_email": "只有電郵範本設有主旨。",
+      "wa_name": "請使用已批准範本的名稱：小寫字母、數字及 _。",
+      "wa_language": "請同時填寫 WhatsApp 範本的語言。",
+      "wa_param": "{field} 並非合併欄位。"
+    },
+    "fx": {
+      "jump": "此匯率與 {date} 的匯率（{rate}）相差 {pct}%。儲存前請核對此數字。",
+      "base": "請選擇你要兌換的原貨幣。",
+      "quote": "請選擇你要兌換成的貨幣。",
+      "same": "請選擇兩種不同的貨幣。",
+      "rate": "請輸入匯率，例如 83.33。",
+      "rate_positive": "{pair} 的匯率必須大於零。",
+      "date": "請選擇此匯率所屬的日期。",
+      "date_format": "請以 YYYY-MM-DD 格式輸入日期。"
+    },
+    "numbering": {
+      "too_short": "範本須至少 6 個字元，例如 EXP-'{seq:4}'。",
+      "too_long": "範本請保持在 80 個字元以內。",
+      "unknown": "未知的佔位符：{tokens}。",
+      "one_seq": "範本必須恰好包含一個 '{seq:N}' 佔位符。",
+      "width": "請為順序編號設定 1 至 9 的位數，例如 '{seq:4}'。",
+      "braces": "大括號只可用於佔位符周圍。",
+      "lowers": "編號 {from} 至 {to} 可能已被使用。調低計數器可能會產生重複的參考編號。"
+    },
+    "locations": {
+      "name": "請為地點命名。",
+      "code": "請為地點設定簡短代碼。",
+      "kind": "請選擇此地點的類別。",
+      "phone": "請使用國際格式，例如 +912255500100。",
+      "email": "請輸入有效的電郵地址。",
+      "timezone": "請選擇時區。",
+      "gstin_state": "此 GSTIN 於 {state} 登記，但該地點位於 {region}。"
+    },
+    "users": {
+      "make_owner": "只有擁有人可以將他人設為擁有人。",
+      "change_owner": "只有擁有人可以更改其他擁有人。",
+      "last_owner": "工作區至少需要一位擁有人。",
+      "remove_self": "你不能移除自己。請要求其他擁有人或管理員處理。",
+      "remove_owner": "只有擁有人可以移除其他擁有人。",
+      "invite_owner": "只有擁有人可以邀請其他擁有人。",
+      "already_member": "{email} 已是此工作區的成員。",
+      "invitation_open": "{email} 已有一項未完成的邀請。"
+    },
+    "templates": {
+      "empty": "範本是空的。",
+      "too_long": "範本太長（最多 200,000 個字元）。",
+      "placeholder_open": "'{{' 佔位符 '}}' 未有閉合。",
+      "tag_open": "'{%' 標籤 '%}' 未有閉合。",
+      "tag_mismatch": "'{%' {tag} '%}' 與未閉合的 '{%' {want} '%}' 不相符。",
+      "tag_unclosed": "'{%' {tag} '%}' 從未閉合。",
+      "letterhead_long": "第 {line} 行超過 300 個字元。"
+    },
+    "onboarding": {
+      "product": "請選擇你出運的貨品。",
+      "destination": "請選擇其目的地。",
+      "hs": "HS 章或項須為 2 至 8 位數字。"
+    },
+    "registrations": {
+      "required": "請輸入{name}。",
+      "format": "此{name}的格式似乎不正確：{hint}。",
+      "prefix": "{prefix} 並非有效的{name}前綴。",
+      "checksum_warn": "{name} 的核對碼不相符；請對照證書核實。",
+      "checksum": "此{name}的核對字元不相符，請檢查是否有輸入錯誤。",
+      "type": "請選擇此登記的類別。",
+      "number": "請按證書上的字樣輸入號碼。",
+      "expiry": "{name} 會到期：請加入到期日。",
+      "dates": "到期日不可早於生效日期。"
+    }
+  },
+  "language": {
+    "machineTranslated": "機器翻譯，正在檢閱中"
+  },
+  "retention": {
+    "title": "刪除後保留的內容",
+    "meta": "法律規定我們須保留的記錄，以及保留至何時",
+    "empty": "沒有需要保留的內容：沒有法定記錄。",
+    "count": "{count, plural, other {# 項記錄}}",
+    "until": "保留至 {date}",
+    "defaultBasis": "EximFlow 預設：{years} 年",
+    "startAssumed": "假設以開始日期計算"
+  },
+  "residency": {
+    "title": "數據所在地區",
+    "meta": "你的工作區託管於 {region}",
+    "metaNone": "你的數據的託管地點",
+    "empty": "暫時沒有法律實體。",
+    "entity": "位於 {country} 的法律實體",
+    "suggested": "建議地區：{regions}",
+    "noSuggestion": "此國家或地區沒有建議的地區。",
+    "mismatch": "你的工作區託管於 {region}，而非建議地區（{regions}）之一。請確認你所在地的規則是否需要其他地區。",
+    "noRules": "沒有適用的數據駐留規則。",
+    "toVerify": "需要核實的規則",
+    "duty": "你作為數據控制者的責任：",
+    "source": "來源 {n}"
+  },
+  "signing": {
+    "title": "簽署證書",
+    "help": "載有此簽署人的密鑰及證書的 PKCS#12 檔案（.p12 或 .pfx）。以「數碼簽署」定稿的文件會以此證書簽署。",
+    "none": "沒有簽署證書",
+    "loading": "正在載入簽署證書…",
+    "subject": "主體",
+    "issuer": "簽發者",
+    "validity": "有效期",
+    "validRange": "由 {from} 至 {to}",
+    "fingerprint": "SHA-256 指紋",
+    "serial": "序號",
+    "uploadedOn": "於 {date} 上載",
+    "valid": "有效",
+    "expired": "已過期",
+    "file": "證書檔案",
+    "fileHint": "PKCS#12（.p12 或 .pfx）",
+    "chosen": "已選擇：{name}",
+    "password": "證書密碼",
+    "passwordHint": "僅用於開啟檔案一次。EximFlow 不會保留此密碼。",
+    "upload": "上載證書",
+    "replace": "更換證書",
+    "remove": "移除",
+    "removeLabel": "移除{name}的簽署證書",
+    "removeTitle": "移除{name}的簽署證書？",
+    "removeBody": "文件將不再以此證書簽署。證書會被封存，而非刪除。",
+    "removeConfirm": "移除證書",
+    "removed": "已移除簽署證書",
+    "saved": "已儲存簽署證書",
+    "readOnly": "只有管理設定的人員可以更改簽署證書。",
+    "noAccess": "你無權存取簽署證書。",
+    "saveFirst": "請先儲存此簽署人，然後再加入簽署證書。",
+    "errors": {
+      "fileRequired": "請選擇 .p12 或 .pfx 檔案。",
+      "fileType": "請選擇 PKCS#12 檔案（.p12 或 .pfx）。",
+      "certificate_invalid": "無法開啟此證書，請檢查檔案及密碼",
+      "certificate_expired": "此證書已過期。請上載仍然有效的證書。",
+      "not_signatory": "只有此簽署人或擁有人才可以其名義簽署。",
+      "sign_requires_final": "只有已定稿的文件才可以簽署。",
+      "no_certificate": "此簽署人沒有簽署證書。"
+    },
+    "summary": "簽署證書：{holder} · 有效至 {date}",
+    "unavailable": "簽署證書暫時無法使用"
+  },
+  "holidays": {
+    "intro": "截止時間、到期日及發票核對均以營業日計算。你可加入已公布的假期，或標示你的港口會照常運作的日子。更改即時生效，並會記錄於稽核紀錄中。",
+    "readOnly": "由擁有人及管理員更改假期。",
+    "country": "國家或地區",
+    "year": "年份",
+    "noCountries": "你的工作區暫時沒有國家或地區。請先於「公司」中選擇本地國家或地區。",
+    "noCalendar": {
+      "title": "{country} 暫時沒有假期日曆",
+      "body": "在你加入假期之前，只有星期六及星期日會被視為非營業日。請加入你的港口或辦事處休息的日子。"
+    },
+    "listTitle": "{country} {year} 年的假期",
+    "count": "{count, plural, other {# 個假期}}",
+    "list": "假期",
+    "empty": {
+      "title": "沒有列出假期",
+      "body": "此國家或地區及年份沒有列出任何假期。如有已公布的假期，請加入。"
+    },
+    "add": "新增假期",
+    "remove": "移除",
+    "removeAria": "移除 {day} 的 {name}",
+    "undo": "復原",
+    "undoAria": "復原 {day} 的 {name} 更改",
+    "restore": "還原",
+    "restoreAria": "還原 {day} 的 {name}",
+    "source": {
+      "library": "資料庫",
+      "workspace": "你的工作區",
+      "removed": "已由你的工作區移除"
+    },
+    "added": "已將 {day} 加為假期",
+    "removed": "已從日曆移除 {name}",
+    "undone": "{day} 已回復為資料庫的設定",
+    "undoTitle": "復原 {name} 的此項更改？",
+    "undoBody": "該日會回復至資料庫日曆的設定。已使用該日的到期日會重新計算。",
+    "undoConfirm": "復原更改",
+    "restoreTitle": "還原{name}？",
+    "restoreBody": "該日會再次被計為假期。已使用該日的到期日會重新計算。",
+    "restoreConfirm": "還原假期",
+    "dialog": {
+      "addTitle": "新增假期",
+      "addBody": "適用於{country}。可加入已公布的假期，或資料庫未有的假期。",
+      "addConfirm": "新增假期",
+      "removeTitle": "處理{name}",
+      "removeBody": "{day} 於你的工作區將不再被計為假期。原因會保留於稽核紀錄中。",
+      "removeConfirm": "從日曆移除",
+      "day": "日期",
+      "nameReason": "名稱及原因",
+      "nameReasonHint": "例如：開齋節（已公布）",
+      "reason": "原因",
+      "reasonHint": "例如：港口於此日照常運作"
+    },
+    "errors": {
+      "dayRequired": "請選擇日期。",
+      "dayYear": "請選擇 {year} 年內的日期。",
+      "reasonRequired": "請輸入原因：此原因會保留於稽核紀錄中。",
+      "exists": "你的工作區已對此日作出更改。請先復原。"
+    },
+    "calc": {
+      "title": "由某日期起計的營業日",
+      "intro": "由 {country} 的某日期起計，略過週末及假期。",
+      "from": "由",
+      "days": "營業日",
+      "go": "計算",
+      "result": "{from} 之後的第 {days, plural, other {# 個營業日}}為 {date}",
+      "weekendsOnly": "此國家或地區沒有假期日曆，因此只略過星期六及星期日。",
+      "failed": "我們無法計算出結果。請再試一次。"
+    },
+    "reasonLine": "原因：{reason}"
+  },
+  "eInvoicing": {
+    "title": "電子發票",
+    "intro": "請說明各實體所在國家或地區的哪些電子發票計劃適用於該實體，以及由哪一日起適用。發票核對及截止時間會採用你的答覆。",
+    "readOnly": "由擁有人及管理員更改電子發票的答覆。",
+    "noAccess": "你需要工作區設定的存取權限，才可查看電子發票。",
+    "noEntities": "暫時沒有法律實體。",
+    "noSchemes": "{country} 暫時沒有電子發票計劃。",
+    "list": "{name} 的電子發票計劃",
+    "issuedThrough": "透過 {name} 簽發",
+    "phases": "{name} 的階段",
+    "phase": "由 {date} 起：{scope}",
+    "phaseWithThreshold": "由 {date} 起：{scope}（門檻 {amount}）",
+    "unansweredHint": "未有答覆：發票核對無法判斷此計劃是否適用。",
+    "choice": "此實體是否屬於 {name} 的適用範圍？",
+    "state": {
+      "in": "屬於適用範圍",
+      "inSince": "自 {date} 起屬於適用範圍",
+      "out": "不屬於適用範圍",
+      "unanswered": "未有答覆"
+    },
+    "since": "屬於適用範圍的日期",
+    "basis": "依據",
+    "basisHint": "適用的原因，例如營業額超過門檻。",
+    "basisLine": "依據：{basis}",
+    "save": "儲存",
+    "saved": "已儲存 {name}",
+    "sinceRequired": "請輸入此實體屬於適用範圍的日期。"
+  }
+}

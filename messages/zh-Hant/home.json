@@ -1,0 +1,221 @@
+{
+  "title": "營運",
+  "greeting": "{greeting}，{name}",
+  "actions": {
+    "import": "從 Excel 匯入",
+    "newShipment": "新增貨運",
+    "newShipmentKw": "建立 貨運 訂艙 出口 進口 新增"
+  },
+  "shortcuts": {
+    "refresh": "重新整理營運首頁",
+    "next": "下一項",
+    "prev": "上一項"
+  },
+  "errors": {
+    "summary": "無法載入營運摘要"
+  },
+  "decisions": {
+    "cta": "{count, plural, other {# 項待你決定}}",
+    "line": "{count, plural, other {# 項待你決定。}}",
+    "none": "目前沒有等待你決定的事項。",
+    "review": "檢視",
+    "oldest": "最舊"
+  },
+  "overnight": {
+    "done": "{count, plural, other {隔夜已完成 # 項工作。}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "下一個截止時間",
+    "left": "{label}：尚餘 {time}",
+    "calendar": "所有截止日期",
+    "none": "暫時沒有即將到期的截止時間",
+    "noneBody": "你的訂艙所對應的截止時間會顯示於此，並附即時倒數。"
+  },
+  "documents": {
+    "title": "待出貨的文件",
+    "all": "文件",
+    "ringLabel": "{pct}% 的文件已準備就緒",
+    "mismatches": "阻礙出貨的不符之處",
+    "awaited": "等待他人提供",
+    "inReview": "審閱中",
+    "ready": "已核對並準備就緒",
+    "reviewMismatches": "{count, plural, other {檢視 # 項不符之處}}"
+  },
+  "money": {
+    "title": "資金流動",
+    "all": "付款",
+    "unavailable": "暫時無法查看應收款項。",
+    "outstanding": "未收應收款項",
+    "nothingOutstanding": "沒有未收款項。",
+    "hidden": "因你的身份而隱藏",
+    "invoices": "{count, plural, other {# 張發票}}",
+    "overdue": "{count, plural, =0 {沒有逾期發票} other {# 張逾期發票}}",
+    "reminders": "{count, plural, =0 {沒有待發的提醒} other {# 則提醒待發}}",
+    "remindersHint": "已擬稿，等待批准",
+    "realisation": "{count, plural, other {# 批出口貨待確認收益變現}}"
+  },
+  "atRisk": {
+    "title": "有風險",
+    "all": "所有貨運",
+    "none": "沒有有風險的項目",
+    "noneBody": "可能錯過截止時間、文件或付款的貨運會顯示於此。",
+    "noReason": "需要留意",
+    "etd": "預計開航 {date}",
+    "noEtd": "未有預計開航日"
+  },
+  "tasks": {
+    "title": "我的到期任務",
+    "all": "所有任務",
+    "completed": "已完成「{title}」",
+    "failed": "無法更新任務。請再試一次。",
+    "none": "今日及明日沒有到期的任務",
+    "noneBody": "分配給你且設有到期日的任務會顯示於此。",
+    "more": "{count, plural, other {另有 # 項即將到期}}",
+    "new": "新增任務",
+    "group": {
+      "overdue": "已逾期",
+      "today": "今日",
+      "tomorrow": "明日"
+    }
+  },
+  "phases": {
+    "title": "按階段劃分的貨運",
+    "all": "{count, plural, other {# 批貨運}}"
+  },
+  "ai": {
+    "title": "人工智能運作中",
+    "all": "人工智能活動",
+    "none": "自昨日起沒有人工智能工作。",
+    "byAutomation": "按自動化功能劃分的工作"
+  },
+  "activity": {
+    "title": "近期活動",
+    "all": "所有活動",
+    "none": "今日尚未有任何活動。",
+    "someone": "某位成員",
+    "ai": "人工智能",
+    "system": "EximFlow",
+    "viewRun": "查看人工智能紀錄",
+    "subject": {
+      "shipment": "貨運",
+      "sales_order": "銷售訂單",
+      "purchase_order": "採購單",
+      "quotation": "報價單",
+      "invoice": "發票",
+      "party": "客戶及夥伴",
+      "document": "文件",
+      "message_thread": "對話",
+      "task": "任務",
+      "letter_of_credit": "信用證",
+      "payment": "付款",
+      "approval": "審批",
+      "other": "記錄"
+    }
+  },
+  "firstRun": {
+    "title": "隨著你的工作，營運首頁會逐漸充實",
+    "body": "新增一批貨運，或從 Excel 匯入未完成的貨運。截止時間、文件、款項及任務其後每天早上都會顯示於此。",
+    "hint": "未經你批准，此處的任何內容都不會發送。"
+  },
+  "days": {
+    "today": "今日",
+    "yesterday": "昨日",
+    "tomorrow": "明日"
+  },
+  "activityPage": {
+    "title": "活動",
+    "noun": "個事件",
+    "meta": "人員、人工智能及 EximFlow 所做的一切，最新的排在最前。",
+    "search": "搜尋活動",
+    "empty": "此時段內沒有任何活動",
+    "emptyBody": "貨運、訂單、文件、款項及任務的更改會在發生時顯示於此。",
+    "loadMore": "載入較早的活動",
+    "filteredNote": "篩選只適用於目前已載入的活動。如需查看更早的記錄，請載入較早的活動。",
+    "fields": {
+      "person": "人員",
+      "record": "記錄類型",
+      "when": "日期"
+    },
+    "quick": {
+      "ai": "人工智能",
+      "people": "人員",
+      "shipments": "貨運",
+      "week": "過去 7 日"
+    },
+    "tabsLabel": "活動檢視",
+    "tabFeed": "全部"
+  },
+  "notifications": {
+    "title": "通知",
+    "unreadMeta": "{count, plural, other {# 則未讀}}",
+    "caughtUp": "你已閱覽所有通知",
+    "preferences": "通知設定",
+    "markAll": "全部標示為已讀",
+    "allRead": "已將所有通知標示為已讀",
+    "failed": "無法更新通知。請再試一次。",
+    "tabsLabel": "顯示通知",
+    "tabs": {
+      "all": "全部",
+      "unread": "未讀"
+    },
+    "empty": "暫時沒有通知",
+    "emptyUnread": "你已閱覽所有通知",
+    "emptyBody": "需要你處理的指派、提及、審批及到期事項會顯示於此。",
+    "unread": "未讀",
+    "open": "開啟",
+    "markRead": "將「{title}」標示為已讀",
+    "loadMore": "載入較早的通知"
+  },
+  "calendar": {
+    "title": "到期日",
+    "meta": "截止時間、開航、信用證日期、付款及到期事項，全部於同一月曆內。",
+    "viewLabel": "月曆檢視",
+    "month": "月",
+    "agenda": "議程",
+    "prev": "上個月",
+    "next": "下個月",
+    "today": "今日",
+    "count": "{count, plural, =0 {沒有到期事項} other {# 項到期事項}}",
+    "kindsLabel": "顯示到期事項類別",
+    "clearKinds": "顯示所有類別",
+    "more": "另有 {count} 項",
+    "dayPanel": "所選日期的到期事項",
+    "closeDay": "關閉",
+    "allDay": "全日",
+    "zones": "{place} · 你的時間 {viewer}",
+    "nextWeek": "未來 7 日",
+    "nothingNextWeek": "未來 7 日沒有到期事項。",
+    "empty": "本月沒有到期事項",
+    "emptyBody": "請更改月份，或顯示更多到期事項類別。",
+    "kinds": {
+      "cutoff": "截止時間",
+      "etd": "預計開航",
+      "eta": "預計抵達",
+      "lc_presentation": "信用證交單",
+      "lc_expiry": "信用證到期",
+      "payment_due": "應付款項",
+      "realisation_due": "收益變現到期",
+      "licence_expiry": "牌照到期",
+      "certificate_expiry": "證書到期",
+      "task_due": "任務"
+    }
+  },
+  "attention": {
+    "held": "一則可疑訊息已被扣留，等待你檢查",
+    "reminder": "提醒：{title}",
+    "promiseLate": "對話中的一項承諾已逾期；後續跟進已擬稿"
+  },
+  "myCalls": {
+    "tab": "我的通話及會議",
+    "meta": "你在各項記錄中登錄的通話及會議。",
+    "kind": "類別",
+    "allKinds": "所有類別",
+    "from": "由",
+    "to": "至",
+    "clear": "清除篩選",
+    "empty": "未有登錄任何通話或會議",
+    "emptyBody": "你在記錄上登錄的通話及會議會顯示於此。",
+    "utcHint": "世界協調時間日期"
+  }
+}

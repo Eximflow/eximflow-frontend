@@ -1,0 +1,309 @@
+{
+  "title": "我的任務",
+  "noun": "任務",
+  "search": "搜尋任務",
+  "loadMore": "載入更多任務",
+  "actions": {
+    "new": "新增任務",
+    "newKw": "新增 任務 待辦 提醒 跟進"
+  },
+  "scopes": {
+    "label": "任務擁有人",
+    "mine": "我的",
+    "team": "團隊",
+    "unassigned": "未指派",
+    "overdue": "已逾期",
+    "done": "已完成"
+  },
+  "groupBy": {
+    "due": "到期日",
+    "record": "記錄",
+    "status": "狀態"
+  },
+  "groups": {
+    "noRecord": "沒有記錄"
+  },
+  "buckets": {
+    "overdue": "已逾期",
+    "today": "今日",
+    "tomorrow": "明日",
+    "this_week": "本週",
+    "later": "較後",
+    "no_date": "沒有到期日",
+    "closed": "已完成"
+  },
+  "status": {
+    "open": "待辦",
+    "in_progress": "處理中",
+    "waiting_external": "等待他人",
+    "blocked": "受阻",
+    "done": "已完成",
+    "cancelled": "已取消"
+  },
+  "priority": {
+    "urgent": "緊急",
+    "high": "高",
+    "normal": "一般",
+    "low": "低"
+  },
+  "source": {
+    "ai": "人工智能建議",
+    "aiCreated": "由跟進功能建立",
+    "timer": "由截止時間計時器建立",
+    "tracking": "由即時追蹤建立"
+  },
+  "sources": {
+    "manual": "人員",
+    "ai": "人工智能",
+    "timer": "截止時間計時器",
+    "tracking": "即時追蹤"
+  },
+  "recordTypes": {
+    "shipment": "貨運",
+    "sales_order": "銷售訂單",
+    "purchase_order": "採購單",
+    "quotation": "報價單",
+    "invoice": "發票",
+    "party": "客戶及夥伴",
+    "letter_of_credit": "信用證",
+    "document": "文件"
+  },
+  "quick": {
+    "urgent": "緊急及高優先",
+    "week": "本週到期",
+    "blocked": "受阻或等待中",
+    "ai": "來自人工智能"
+  },
+  "fields": {
+    "title": "任務",
+    "status": "狀態",
+    "priority": "優先次序",
+    "assignee": "負責人",
+    "due": "到期",
+    "remind": "提醒我",
+    "remindDone": "已完成的任務不會發出提醒。",
+    "detail": "詳情",
+    "detailPlaceholder": "需要處理的事項、連結，以及應向誰查詢",
+    "noDate": "未有日期",
+    "record": "記錄",
+    "recordType": "記錄類型",
+    "source": "建立者"
+  },
+  "row": {
+    "complete": "完成「{title}」",
+    "reopen": "重新開啟「{title}」",
+    "select": "選取「{title}」",
+    "overdue": "已逾期 · {when}",
+    "checklistLabel": "清單已完成 {done}／{total}",
+    "archived": "已封存",
+    "aiOwner": "由人工智能處理",
+    "unassigned": "未指派",
+    "swipeHint": "完成",
+    "noDue": "沒有到期日"
+  },
+  "keys": {
+    "next": "下一項任務",
+    "prev": "上一項任務",
+    "complete": "完成或重新開啟任務",
+    "open": "開啟任務",
+    "assign": "指派任務",
+    "due": "更改到期日",
+    "select": "選取任務",
+    "short": {
+      "move": "移動",
+      "complete": "完成",
+      "open": "開啟",
+      "assign": "指派",
+      "due": "到期日",
+      "select": "選取",
+      "new": "新增任務"
+    },
+    "label": "鍵盤快速鍵"
+  },
+  "toast": {
+    "completed": "已完成「{title}」",
+    "reload": "重新載入",
+    "bulkCompleted": "{count, plural, other {已完成 # 項任務}}",
+    "bulkAssigned": "{count, plural, other {已重新指派 # 項任務}}",
+    "bulkRescheduled": "{count, plural, other {已重新安排 # 項任務}}",
+    "bulkPriority": "{count, plural, other {已為 # 項任務設定優先次序}}",
+    "bulkArchived": "{count, plural, other {已封存 # 項任務}}",
+    "bulkPartial": "{ok} 項已完成 · {failed, plural, other {# 項無法更改（已被他人更改），仍保持選取。}}"
+  },
+  "bulk": {
+    "complete": "完成",
+    "allDone": "這些任務已經完成",
+    "assign": "重新指派…",
+    "reschedule": "重新安排…",
+    "priority": "設定優先次序…",
+    "archive": "封存",
+    "assignTitle": "{count, plural, other {重新指派 # 項任務}}",
+    "rescheduleTitle": "{count, plural, other {重新安排 # 項任務}}",
+    "priorityTitle": "{count, plural, other {為 # 項任務設定優先次序}}",
+    "assignApply": "{count, plural, other {重新指派任務}}",
+    "rescheduleApply": "{count, plural, other {重新安排任務}}",
+    "priorityApply": "{count, plural, other {設定優先次序}}"
+  },
+  "board": {
+    "label": "按狀態劃分的任務",
+    "empty": "沒有任務",
+    "readOnly": "你的身份不可更改任務。"
+  },
+  "empty": {
+    "filtered": "沒有符合這些篩選條件的任務",
+    "mine": {
+      "title": "你的清單中沒有任務",
+      "body": "由你建立或指派給你的任務會顯示於此，並按到期時間排列。"
+    },
+    "team": {
+      "title": "團隊沒有待辦任務",
+      "body": "所有貨運、訂單及夥伴的待辦任務會顯示於此。"
+    },
+    "unassigned": {
+      "title": "所有任務都已有負責人",
+      "body": "尚未有人認領的任務會顯示於此。"
+    },
+    "overdue": {
+      "title": "沒有已逾期的任務",
+      "body": "超過到期日的待辦任務會顯示於此。"
+    },
+    "done": {
+      "title": "暫時沒有已完成的任務",
+      "body": "你完成的任務會移至此處。"
+    }
+  },
+  "drawer": {
+    "title": "任務",
+    "noun": "任務",
+    "notFound": "此任務不存在，或已被移除。",
+    "loadFailed": "無法載入此任務。請再試一次。",
+    "more": "更多任務操作",
+    "copyLink": "複製連結",
+    "linkCopied": "已複製任務連結",
+    "archive": "封存任務",
+    "archived": "已封存「{title}」",
+    "restore": "還原",
+    "archivedBanner": "於 {when} 封存。請先還原才可更改。",
+    "tabsLabel": "留言及紀錄",
+    "comments": "留言",
+    "history": "紀錄",
+    "created": "建立於 {when}",
+    "completedAt": "於 {when} 完成",
+    "overdue": "已逾期",
+    "close": "關閉",
+    "complete": "完成任務",
+    "reopen": "重新開啟任務"
+  },
+  "checklist": {
+    "title": "清單",
+    "progress": "已完成 {done}／{total}",
+    "remove": "移除「{label}」",
+    "add": "新增清單項目",
+    "addPlaceholder": "新增項目後按 Enter",
+    "addButton": "新增項目"
+  },
+  "create": {
+    "title": "新增任務",
+    "titlePlaceholder": "致電買家，商討信用證修改事宜",
+    "recordPlaceholder": "貨運、訂單、客戶及夥伴…",
+    "checklistHint": "每行一項",
+    "another": "再建立一項",
+    "cancel": "取消",
+    "submit": "建立任務",
+    "created": "已建立「{title}」"
+  },
+  "errors": {
+    "titleRequired": "請為任務命名",
+    "recordRequired": "請選擇此任務所屬的記錄",
+    "remindPast": "請選擇一個未來的提醒時間",
+    "checklistFull": "清單最多可有 {max} 個項目"
+  },
+  "anchors": {
+    "booking_confirmed": "訂艙確認",
+    "si_cutoff": "SI 截止",
+    "vgm_cutoff": "VGM 截止",
+    "cy_cutoff": "CY 截止",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "已交付"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "訂艙",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "交付"
+  },
+  "playbooks": {
+    "title": "作業手冊",
+    "meta": "貨運的任務範本",
+    "intro": "作業手冊會把相同的任務加到每批適用的貨運上，到期日按貨運日期相對計算，例如 VGM 截止前一日。",
+    "new": "新增作業手冊",
+    "showArchived": "顯示已封存",
+    "empty": "暫時未有作業手冊",
+    "emptyBody": "為你每批貨運都重複的步驟建立一份。",
+    "steps": "{count, plural, other {# 個步驟}}",
+    "updated": "更新於 {when}",
+    "archived": "已封存",
+    "actions": "{name} 的操作",
+    "apply": "套用至貨運…",
+    "archive": "封存",
+    "archiveTitle": "封存「{name}」？",
+    "archiveBody": "已建立的任務會保留在其貨運中。已封存的作業手冊不可再套用。",
+    "archiveConfirm": "封存作業手冊",
+    "archivedToast": "已封存「{name}」",
+    "timeline": "按次序排列的步驟",
+    "offsetChip": "{anchor} {direction, select, before {前} other {後}} {count} 日",
+    "editorHint": "到期日以貨運日期計算，並以工作區時區為準。",
+    "name": "名稱",
+    "appliesTo": "適用於",
+    "appliesToPlaceholder": "出口 · FCL",
+    "description": "描述",
+    "stepsTitle": "步驟",
+    "stepTitle": "任務",
+    "anchor": "計算基準",
+    "offset": "日數",
+    "hour": "時間",
+    "shipmentOwner": "貨運負責人",
+    "removeStep": "移除第 {n} 步",
+    "addStep": "新增步驟",
+    "stepSummary": "{count, plural, =0 {當天} other {{direction, select, before {前} other {後}} # 日}} {anchor}，於 {hour}:00",
+    "save": "儲存作業手冊",
+    "create": "建立作業手冊",
+    "saved": "已儲存「{name}」",
+    "created": "已建立「{name}」",
+    "errors": {
+      "name": "請為作業手冊命名",
+      "nameTaken": "已有另一份作業手冊使用此名稱",
+      "stepTitle": "請為任務命名",
+      "offset": "須介乎負 365 至 365 日之間",
+      "hour": "請輸入 0 至 23 的小時",
+      "noSteps": "請至少新增一個步驟"
+    }
+  },
+  "apply": {
+    "title": "套用作業手冊",
+    "description": "選擇一批貨運及一份作業手冊，以預覽會新增的任務。",
+    "descriptionFor": "預覽此作業手冊會為 {ref} 新增的任務。",
+    "shipment": "貨運",
+    "shipmentPlaceholder": "搜尋貨運",
+    "playbook": "作業手冊",
+    "playbookPlaceholder": "選擇作業手冊",
+    "previewCaption": "作業手冊將會建立的任務",
+    "colTask": "任務",
+    "colDue": "到期",
+    "colOwner": "負責人",
+    "checklist": "{count, plural, other {# 個清單項目}}",
+    "inPast": "已過期",
+    "whenKnown": "待 {anchor} 確定後",
+    "summary": "{count, plural, =0 {暫時未能為任何任務訂定日期。} other {將會建立 # 項任務。}}",
+    "waitingNote": "{count, plural, other {# 項任務待到期日確定。}}",
+    "alreadyNote": "{count, plural, other {# 項任務已經套用。}}",
+    "pastNote": "部分到期日已過；這些任務會顯示為已逾期。",
+    "submit": "{count, plural, =0 {建立任務} other {建立 # 項任務}}",
+    "done": "{count, plural, =0 {沒有新增任務} other {已新增 # 項任務}}",
+    "readOnly": "你的身份不可為貨運新增任務。"
+  }
+}

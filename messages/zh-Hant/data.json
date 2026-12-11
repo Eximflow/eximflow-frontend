@@ -1,0 +1,388 @@
+{
+  "tally": {
+    "title": "Tally",
+    "intro": "發票、信用票據及收據會透過 Tally 橋接程式傳送至 Tally。橋接程式是在運行 Tally 的電腦上執行的小型程式。記錄一經確定，便會自動排入 Tally 的傳送佇列。",
+    "readOnly": "你可以查看 Tally 的設定。更改對應設定需要有更改款項設定的權限。",
+    "connection": {
+      "not_set_up": "未設定",
+      "waiting_for_bridge": "等待橋接程式",
+      "offline": "離線",
+      "online": "在線"
+    },
+    "status": {
+      "title": "連線狀態",
+      "connection": "連線",
+      "company": "Tally 公司",
+      "notSet": "未設定",
+      "lastSeen": "最後連線 {when}",
+      "lastSuccess": "最後傳送 {when}",
+      "neverSent": "尚未傳送任何內容",
+      "waiting": "等待傳送",
+      "attention": "需要留意",
+      "failed": "失敗",
+      "succeeded": "已存入 Tally",
+      "missingTitle": "部分記錄暫時無法傳送"
+    },
+    "bridges": {
+      "title": "橋接程式",
+      "version": "橋接程式 {version}",
+      "tallyUnknown": "未有回報 Tally 版本",
+      "seen": "最後出現於 {when}",
+      "companyClosed": "此電腦上的 Tally 未有開啟該公司。請在 Tally 中開啟，以便傳送記錄。",
+      "none": "尚未有 Tally 橋接程式連線。"
+    },
+    "kinds": {
+      "sales_invoice": "商業發票",
+      "credit_note": "信用票據",
+      "debit_note": "借項票據",
+      "receipt": "收據",
+      "bank_charges": "銀行費用",
+      "forex_gain_loss": "匯兌損益",
+      "ledger": "分類帳",
+      "party": "客戶及夥伴分類帳"
+    },
+    "log": {
+      "title": "同步紀錄",
+      "meta": "所有傳送至 Tally 的記錄，最新的排在最前",
+      "filter": "顯示",
+      "kind": "類型",
+      "filters": {
+        "all": "全部",
+        "needs_attention": "需要留意",
+        "failed": "失敗",
+        "pending": "等待中",
+        "succeeded": "已存入 Tally"
+      },
+      "kinds": {
+        "all": "所有類型",
+        "ledger": "客戶分類帳",
+        "sales_voucher": "銷售傳票",
+        "receipt_voucher": "收款傳票",
+        "credit_note_voucher": "信用票據傳票",
+        "debit_note_voucher": "借項票據傳票",
+        "cancel_voucher": "取消紀錄",
+        "export_masters": "來自 Tally 的名稱"
+      },
+      "empty": "尚未有任何內容傳送至 Tally",
+      "emptyFiltered": "沒有符合這些篩選條件的項目。",
+      "more": "載入較早的紀錄",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, other {嘗試 # 次}}",
+      "retry": "重試",
+      "retried": "已重新排入佇列：{ref}",
+      "inTally": "已存在於 Tally 中",
+      "confirmTitle": "將 {ref} 標示為已存在於 Tally 中？",
+      "confirmBody": "只有在你於 Tally 的日記簿中找到該記錄時才需這樣做。EximFlow 將不會再次傳送它。",
+      "confirm": "標示為已存入 Tally",
+      "confirmed": "已標示為已存入 Tally"
+    },
+    "map": {
+      "title": "對應設定",
+      "meta": "名稱須與 Tally 中的完全相同",
+      "groups": {
+        "company": "公司及開始日期",
+        "sales": "銷售及附註",
+        "receipts": "收款及銀行",
+        "tax": "稅項及捨入",
+        "customers": "客戶",
+        "rates": "匯率"
+      },
+      "enabled": "將記錄傳送至 Tally",
+      "enabledHelp": "正式的發票、票據及收據會自動排入 Tally 的傳送佇列。",
+      "company": "Tally 公司",
+      "companyRequired": "開啟傳送前，請先選擇 Tally 公司。",
+      "syncFrom": "傳送以下日期之後的記錄",
+      "syncFromHelp": "留空則傳送所有記錄。",
+      "salesLedger": "銷售分類帳",
+      "creditNoteLedger": "信用票據分類帳",
+      "debitNoteLedger": "借項票據分類帳",
+      "salesVoucher": "銷售傳票類型",
+      "creditNoteVoucher": "信用票據傳票類型",
+      "debitNoteVoucher": "借項票據傳票類型",
+      "receiptVoucher": "收款傳票類型",
+      "bankLedger": "銀行分類帳",
+      "bankCharges": "銀行費用分類帳",
+      "forex": "匯兌損益分類帳",
+      "roundOff": "捨入分類帳",
+      "customerGroup": "客戶群組",
+      "template": "客戶分類帳名稱",
+      "templateHelp": "根據客戶資料組成，可使用 legal_name、display_name、country 或 currency，每項須置於大括號內。",
+      "overrides": "{banks, plural, other {# 個銀行帳戶}}及{parties, plural, other {# 位客戶}}會過賬至各自的分類帳。",
+      "currency": "以 {currency} 過賬",
+      "rateSource": "使用的匯率",
+      "rateSources": {
+        "any": "任何已記錄的匯率",
+        "reference": "參考匯率",
+        "bank": "銀行匯率",
+        "manual": "手動輸入的匯率"
+      },
+      "rateMaxAge": "可使用的最舊匯率",
+      "days": "日",
+      "noNames": "尚未從 Tally 讀取名稱。在此之前，請逐字輸入 Tally 中的名稱。",
+      "namesRead": "於 {when} 從 Tally 讀取名稱",
+      "refresh": "從 Tally 重新讀取名稱",
+      "refreshed": "已要求橋接程式提供名稱",
+      "typed": "使用「{name}」",
+      "save": "儲存對應設定",
+      "saved": "已儲存對應設定",
+      "discard": "捨棄更改",
+      "conflict": "其他人已更改對應設定。請重新載入以查看，然後再作更改。",
+      "reload": "重新載入"
+    },
+    "keys": {
+      "title": "橋接金鑰",
+      "meta": "每個 Tally 橋接程式均使用各自的金鑰登入",
+      "new": "新增金鑰",
+      "createTitle": "新增橋接金鑰",
+      "label": "名稱",
+      "labelHelp": "說明此金鑰的用途，例如「會計電腦」。",
+      "create": "建立金鑰",
+      "empty": "尚未有金鑰",
+      "more": "顯示更多金鑰",
+      "lastUsed": "最後使用於 {when}",
+      "neverUsed": "從未使用",
+      "expires": "將於 {when} 停止運作",
+      "states": {
+        "active": "使用中",
+        "expiring": "即將到期",
+        "expired": "已到期",
+        "revoked": "已撤銷"
+      },
+      "replace": "更換",
+      "replaceTitle": "更換 {label}？",
+      "replaceBody": "你會獲發新金鑰。舊金鑰會再運作 24 小時，讓你有時間在 Tally 電腦上更新金鑰檔案並重新啟動橋接程式。",
+      "replaceConfirm": "更換金鑰",
+      "revoke": "撤銷",
+      "revokeTitle": "撤銷 {label}？",
+      "revokeBody": "使用此金鑰的橋接程式會即時停止向 Tally 傳送。",
+      "revokeConfirm": "撤銷金鑰",
+      "revoked": "已撤銷金鑰",
+      "tokenTitle": "你的新橋接金鑰",
+      "tokenOnce": "請立即複製：之後將不會再次顯示。請將其儲存於 Tally 電腦的金鑰檔案中。",
+      "copy": "複製金鑰",
+      "copied": "已複製",
+      "done": "完成"
+    },
+    "setup": {
+      "title": "設定 Tally 橋接程式",
+      "meta": "每部 Tally 電腦設定一次",
+      "step1": "在 Tally 中，於通訊埠 9000 開啟 XML 伺服器，並保持要傳送至的公司處於開啟狀態。",
+      "step2": "在「橋接金鑰」下建立橋接金鑰，並將其儲存於 Tally 電腦上的檔案中。",
+      "step3": "在橋接程式的設定中輸入 EximFlow 位址，然後執行其檢查。橋接程式會於一分鐘內在此顯示。"
+    },
+    "tile": {
+      "attention": "{count, plural, other {# 項需要查看}}"
+    }
+  },
+  "title": "匯入及匯出",
+  "intro": "從你現有使用的試算表匯入數據，並可隨時匯出。每個清單亦附有各自的匯出功能。",
+  "importButton": "從 Excel 匯入",
+  "show": "顯示",
+  "more": "顯示較早的項目",
+  "cancel": "取消",
+  "imports": {
+    "title": "匯入",
+    "meta": "在你確認已勾選的列之前，不會建立任何記錄",
+    "rows": "{count, plural, other {# 列}}",
+    "kinds": {
+      "parties": "客戶及夥伴",
+      "products": "產品",
+      "contacts": "聯絡人"
+    },
+    "status": {
+      "mapping_proposed": "待配對的欄位",
+      "validated": "已檢查的列",
+      "completed": "已匯入",
+      "failed": "失敗"
+    },
+    "summaryDone": "已匯入 {created} 項，{invalid} 項需要修正，{duplicate} 項已存在",
+    "summaryOpen": "{valid} 項可匯入，{invalid} 項需要修正，{duplicate} 項已存在",
+    "continue": "繼續",
+    "otherKind": "其他記錄",
+    "unavailable": "此處暫時未能使用",
+    "empty": {
+      "title": "尚未有匯入紀錄",
+      "body": "從你現有使用的試算表匯入客戶及夥伴與產品。你可以下載範本，或上載你自己的檔案。"
+    },
+    "importFailedAgain": "{count, plural, other {重新匯入 # 列失敗的記錄}}"
+  },
+  "exports": {
+    "title": "匯出",
+    "meta": "你已匯出的清單；連結有效期為一日",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel"
+    },
+    "status": {
+      "queued": "排隊中",
+      "running": "準備中",
+      "ready": "已就緒",
+      "failed": "失敗",
+      "expired": "已過期"
+    },
+    "size": "{rows} 列 · {size}",
+    "preparing": "正在準備檔案…",
+    "download": "下載",
+    "linkExpired": "連結已過期；請重新匯出",
+    "empty": {
+      "title": "尚未有匯出紀錄",
+      "body": "在任何清單（例如客戶及夥伴、貨運、發票）上使用「匯出」即可下載。匯出紀錄會顯示於此。"
+    }
+  },
+  "workspace": {
+    "button": "匯出全部資料",
+    "title": "完整工作區匯出",
+    "meta": "所有記錄、檔案及稽核紀錄",
+    "requested": "於 {when} 要求",
+    "status": {
+      "queued": "排隊中",
+      "scheduled": "已排程",
+      "running": "準備中",
+      "ready": "已就緒",
+      "retaining": "為記錄而保留",
+      "completed": "已完成",
+      "cancelled": "已取消",
+      "failed": "失敗",
+      "expired": "已過期"
+    },
+    "download": "下載（{size}）",
+    "dialogTitle": "匯出整個工作區",
+    "dialogBody": "所有內容會壓縮為一個 zip 檔案，準備就緒後會電郵給你。",
+    "point1": "記錄以 CSV 及 JSON 格式提供，檔案則維持原本格式，並附完整稽核紀錄。",
+    "point2": "下載連結會電郵給擁有人，有效期為 7 日。",
+    "point3": "資料量龐大的工作區可能需時多達一小時。",
+    "confirm": "開始完整匯出",
+    "started": "已開始匯出。準備就緒後，我們會電郵連結給你。",
+    "running": "已有匯出正在準備中。請等待其完成。",
+    "listsNote": "只需要其中一個清單？",
+    "listsLink": "在該清單上使用「匯出」。"
+  },
+  "accounting": {
+    "intro": "發票、信用票據、借項票據、客戶及收據在確定後會傳送至 {provider}。所有已傳送的內容均列於下方。",
+    "readOnly": "你可以查看此項設定方式。連接、對應設定及重新傳送需要有管理整合功能的權限。",
+    "connect": "連接 {provider}",
+    "disconnect": "中斷連接",
+    "disconnectTitle": "中斷與 {provider} 的連接？",
+    "disconnectBody": "同步會停止，登入資料亦會被刪除。同步紀錄會保留，而你的帳冊中已有的內容不會被更改。",
+    "disconnected": "已中斷與 {provider} 的連接",
+    "state": {
+      "not_connected": "未連接",
+      "connected": "已連接",
+      "needs_reconnect": "需要重新連接"
+    },
+    "status": {
+      "title": "連線狀態",
+      "lastSuccess": "最後傳送 {when}",
+      "neverSent": "尚未傳送任何內容",
+      "organisation": "機構",
+      "notConnected": "未連接",
+      "connectedSince": "已連接",
+      "queued": "排隊中",
+      "waiting": "等待對應設定",
+      "failed": "失敗",
+      "doneToday": "今日已傳送"
+    },
+    "reconnect": {
+      "title": "重新連接 {provider} 以繼續同步",
+      "body": "{provider} 需要你重新登入。項目會等待，並於你重新連接後傳送。",
+      "action": "重新連接 {provider}"
+    },
+    "blocked": {
+      "title": "請先中斷與 {current} 的連接",
+      "open": "開啟 {current}"
+    },
+    "return": {
+      "connected": "已連接 {provider}",
+      "errorTitle": "未能連接 {provider}",
+      "errors": {
+        "oauth_state_invalid": "登入連結已過期或已被使用。請重新連接。",
+        "oauth_denied": "登入頁面未獲准存取。請重新連接，並允許存取。",
+        "oauth_exchange_failed": "服務商的登入頁面未接受此連接。請重新連接。",
+        "oauth_failed": "未能完成連接。請再試一次連接。",
+        "accounting_already_connected": "請先中斷其他帳冊的連接，然後再連接這些帳冊。",
+        "unknown_provider": "這不是 EximFlow 可以連接的記帳服務。",
+        "other": "連接時發生錯誤。請再試一次。"
+      }
+    },
+    "map": {
+      "title": "對應設定",
+      "meta": "選擇 EximFlow 中每個帳戶、稅項及項目在 {provider} 中的名稱。",
+      "groups": {
+        "accounts": "帳戶",
+        "taxes": "稅項",
+        "items": "項目",
+        "bank_accounts": "銀行帳戶"
+      },
+      "accountKeys": {
+        "export_sales": "出口銷售",
+        "domestic_sales": "本地銷售",
+        "credit_notes": "信用票據",
+        "debit_notes": "借項票據",
+        "bank_charges": "銀行費用"
+      },
+      "itemKeys": {
+        "sales": "發票上列出的已售貨品"
+      },
+      "taxDefault": "沒有稅務處理方式的發票",
+      "bankDefault": "其他任何銀行帳戶",
+      "choose": "在 {provider} 中選擇",
+      "noOptions": "{provider} 中沒有可供選擇的項目",
+      "missingTitle": "仍待對應",
+      "waitingNote": "{count, plural, other {# 項記錄正等待對應，儲存後便會開始傳送。}}",
+      "save": "儲存對應設定",
+      "saveWaiting": "儲存並傳送 {count, plural, other {# 項等待中的記錄}}",
+      "saved": "已儲存對應設定",
+      "conflict": "你載入後，此對應設定已被他人更改。請重新載入以查看其版本。",
+      "reload": "重新載入",
+      "optionsFailed": "未能載入 {provider} 的帳戶清單。",
+      "optionsRetry": "再試一次"
+    },
+    "log": {
+      "title": "同步紀錄",
+      "meta": "所有已傳送或等待傳送的內容，最新的排在最前。",
+      "filter": "按狀態篩選",
+      "filters": {
+        "all": "全部",
+        "waiting": "等待中",
+        "failed": "失敗",
+        "pending": "排隊中",
+        "done": "已傳送"
+      },
+      "empty": "尚未傳送任何內容。",
+      "emptyFiltered": "沒有此狀態的項目。",
+      "more": "載入更多",
+      "retry": "重試",
+      "retried": "正在重新傳送 {ref}",
+      "notRetryable": "此項目無法重新傳送。它可能已傳送或已取消。",
+      "attempts": "{count} 次嘗試",
+      "recordTypes": {
+        "contact": "客戶",
+        "invoice": "發票",
+        "credit_note": "信用票據",
+        "debit_note": "借項票據",
+        "payment": "收據"
+      },
+      "actions": {
+        "create": "建立",
+        "update": "更新",
+        "void": "作廢"
+      },
+      "statuses": {
+        "pending": "排隊中",
+        "waiting": "等待中",
+        "sending": "傳送中",
+        "done": "已傳送",
+        "failed": "失敗",
+        "cancelled": "已取消"
+      }
+    },
+    "card": {
+      "about": "將發票、信用票據及收據過賬至 {provider}。",
+      "setUp": "設定 {provider}",
+      "open": "開啟",
+      "doneToday": "{count, plural, other {今日已同步 # 項}}",
+      "waiting": "{count, plural, other {# 項等待對應}}",
+      "failed": "{count} 項失敗"
+    }
+  }
+}
