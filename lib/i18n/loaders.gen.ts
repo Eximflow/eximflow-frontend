@@ -246,5 +246,16 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     print: () => import("@/messages/zh-Hans/print.json"),
   },
   "zh-Hant": {
+    auth: () => import("@/messages/zh-Hant/auth.json"),
+    common: () => import("@/messages/zh-Hant/common.json"),
+    data: () => import("@/messages/zh-Hant/data.json"),
+    home: () => import("@/messages/zh-Hant/home.json"),
+    inbox: () => import("@/messages/zh-Hant/inbox.json"),
+    onboarding: () => import("@/messages/zh-Hant/onboarding.json"),
+    patterns: () => import("@/messages/zh-Hant/patterns.json"),
+    settings: () => import("@/messages/zh-Hant/settings.json"),
+    shell: () => import("@/messages/zh-Hant/shell.json"),
+    tasks: () => import("@/messages/zh-Hant/tasks.json"),
+    ui: () => import("@/messages/zh-Hant/ui.json"),
   },
 };

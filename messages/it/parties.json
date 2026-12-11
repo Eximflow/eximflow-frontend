@@ -696,7 +696,8 @@
     "money": "Denaro",
     "files": "File",
     "messages": "Messaggi",
-    "history": "Cronologia"
+    "history": "Cronologia",
+    "commission": "Provvigione"
   },
   "overview": {
     "attention": "Richiede attenzione",
@@ -832,5 +833,86 @@
   },
   "history": {
     "description": "Ogni modifica al soggetto, ai suoi contatti, indirizzi, conti bancari e regole sui documenti, e chi l'ha fatta."
+  },
+  "commission": {
+    "title": "Accordi di provvigione",
+    "description": "Quanto guadagna questo rappresentante sugli ordini che porta. L'accordo corrispondente viene scelto quando lo associ a un ordine di vendita.",
+    "add": "Aggiungi accordo",
+    "emptyTitle": "Ancora nessun accordo",
+    "emptyBody": "Aggiungi le condizioni concordate con questo rappresentante per calcolare la provvigione sui suoi ordini.",
+    "scopeAll": "Tutti gli acquirenti e i paesi",
+    "scopeBuyers": "{count, plural, one {# acquirente} other {# acquirenti}}",
+    "buyerFallback": "Acquirente",
+    "hiddenNote": "Aliquote e importi sono nascosti per il tuo ruolo, quindi non puoi aggiungere né modificare accordi.",
+    "basis": {
+      "fob_value": "% del valore FOB",
+      "invoice_value": "% del valore fatturato",
+      "fixed_per_unit": "Importo fisso per unità",
+      "fixed_per_order": "Importo fisso per ordine"
+    },
+    "terms": {
+      "fob_value": "{value}% del valore FOB",
+      "invoice_value": "{value}% del valore fatturato",
+      "fixed_per_unit": "{value} per unità",
+      "fixed_per_order": "{value} per ordine"
+    },
+    "earned": {
+      "payment_received": "Quando l'acquirente paga",
+      "invoice_finalised": "Quando la fattura è definitiva"
+    },
+    "status": {
+      "active": "Attivo",
+      "suspended": "Sospeso",
+      "ended": "Terminato"
+    },
+    "validFrom": "dal {date}",
+    "validTo": "fino al {date}",
+    "edit": "Modifica",
+    "editLabel": "Modifica {name}",
+    "archive": "Archivia",
+    "archiveLabel": "Archivia {name}",
+    "addTitle": "Aggiungi accordo di provvigione",
+    "addDescription": "Le condizioni concordate con questo rappresentante.",
+    "editTitle": "Modifica accordo di provvigione",
+    "editDescription": "Le modifiche valgono per gli ordini associati dopo il salvataggio.",
+    "save": "Salva accordo",
+    "saved": "Accordo salvato.",
+    "fields": {
+      "representative": "Rappresentante commerciale",
+      "name": "Nome dell'accordo",
+      "namePlaceholder": "GCC 2027",
+      "basis": "Base della provvigione",
+      "rate": "Aliquota",
+      "amount": "Importo",
+      "currency": "Valuta",
+      "earnedOn": "Maturata",
+      "validFrom": "Valido dal",
+      "validTo": "Valido fino al",
+      "status": "Stato",
+      "countries": "Paesi di destinazione",
+      "countriesHelp": "Lascia vuoto per tutti i paesi.",
+      "buyers": "Acquirenti",
+      "buyersHelp": "Lascia vuoto per tutti gli acquirenti.",
+      "notes": "Note"
+    },
+    "issues": {
+      "name_required": "Dai un nome all'accordo",
+      "valid_from_required": "Scegli la data di inizio",
+      "dates_order": "La data di fine precede la data di inizio",
+      "rate_required": "Inserisci l'aliquota",
+      "rate_range": "L'aliquota deve essere superiore a 0 e al massimo 100",
+      "amount_required": "Inserisci l'importo",
+      "amount_range": "L'importo deve essere superiore a 0",
+      "currency_required": "Scegli la valuta",
+      "country_invalid": "Usa codici paese di due lettere"
+    },
+    "archiveTitle": "Archiviare questo accordo?",
+    "archiveBody": "{name} verrà archiviato. Non si può archiviare finché lo usano ordini aperti.",
+    "archiveConfirm": "Archivia accordo",
+    "archived": "Accordo archiviato.",
+    "inUseTitle": "Alcuni ordini aperti usano ancora questo accordo",
+    "inUseBody": "Sposta prima questi ordini su un altro accordo: {refs}.",
+    "removeCountry": "Rimuovi {country}",
+    "noAccess": "Non hai accesso per modificare le condizioni di provvigione. Chiedi a un amministratore dello spazio di lavoro di cambiare il tuo ruolo."
   }
 }
