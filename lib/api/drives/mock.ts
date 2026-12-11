@@ -176,7 +176,7 @@ export const drivesMock: DrivesApi = {
       // One record per shipment and connection: a NEW connection (after a reconnect) starts a new record.
       let sync = syncs.find((s) => s.shipment_id === shipmentId && s.connection_id === c.id);
       if (!sync) {
-        sync = { id: nextId(), shipment_id: shipmentId, connection_id: c.id, provider: c.provider, folder_id: null, keep_in_sync: keep, last_synced_at: null, uploads: [], pending_approval_ids: [] };
+        sync = { id: nextId(), shipment_id: shipmentId, connection_id: c.id, provider: c.provider, folder_id: null, keep_in_sync: keep, last_synced_at: null, uploads: [], pending_approval_ids: [], version: 1, connection_live: true };
         syncs.push(sync);
       }
       sync.keep_in_sync = keep;

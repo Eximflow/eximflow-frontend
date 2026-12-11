@@ -70,6 +70,7 @@ export const bankAccountsMock: BankAccountsApi = {
         routing_type: values.routing_type ?? null,
         routing_code: values.routing_code ?? null,
         ad_code: values.ad_code ?? null,
+        refund_account_status: "none",
         is_default: makeDefault,
         masked: false,
         archived_at: null,

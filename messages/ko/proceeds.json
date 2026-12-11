@@ -12,7 +12,8 @@
     "requests": "기간 연장 및 대손 처리",
     "incentivesLabel": "인센티브와 허가",
     "claims": "청구",
-    "calendar": "컴플라이언스 일정"
+    "calendar": "컴플라이언스 일정",
+    "countdown": "카운트다운"
   },
   "realisation": {
     "title": "수취 확인",
@@ -243,7 +244,8 @@
       "source": "출처",
       "newTab": "(새 탭에서 열림)",
       "detail": "요청 {actual} {unit}, 한도 {limit} {unit}"
-    }
+    },
+    "openedOne": "열어 본 요청을 표시하고 있습니다."
   },
   "incentive": {
     "title": "인센티브",
@@ -480,5 +482,168 @@
     "fira_number": "IRM / FIRA 번호",
     "buyer_name": "바이어",
     "buyer_country": "바이어 국가"
+  },
+  "igstCheck": {
+    "tab": "IGST 환급 점검",
+    "title": "IGST 환급 점검",
+    "noun": "수출신고",
+    "monthLabel": "월",
+    "prevMonth": "이전 달",
+    "nextMonth": "다음 달",
+    "notAvailableTitle": "IGST 환급 점검은 사용 중인 국가에서 이용할 수 없습니다",
+    "notAvailableBody": "GSTR-1을 인도발 수출의 IGST 환급 내역과 대조합니다.",
+    "summary": "대조 요약",
+    "uploadTitle": "{month} GSTR-1 신고서",
+    "noUpload": "{month}의 GSTR-1이 업로드되지 않았습니다",
+    "noUploadHint": "세관이 환급을 확인하기 전에 이번 달 GSTR-1을 업로드하여 어떤 수출신고가 일치하는지 확인하세요.",
+    "gstin": "GSTIN 번호 {gstin}",
+    "version": "버전 {version}",
+    "lineCount": "{count, plural, other {#줄}}",
+    "uploadedAt": "{when} 업로드",
+    "dropHint": "GST 포털에서 GSTR-1 JSON을 내려받으세요",
+    "chosen": "선택됨: {name}",
+    "replaces": "버전 {version}을(를) 대체합니다. 이전 버전은 보관됩니다.",
+    "uploadButton": "GSTR-1 업로드",
+    "uploading": "GSTR-1 업로드 중…",
+    "uploaded": "GSTR-1을 버전 {version}(으)로 업로드했습니다.",
+    "alreadyCurrent": "이 파일은 이미 현재 버전입니다.",
+    "otherMonth": "이 파일은 {month} 자료이므로 해당 월을 표시합니다.",
+    "earlierVersions": "이전 버전 ({count})",
+    "earlierItem": "버전 {version} · {gstin} · {filename} · {when} 업로드",
+    "status": {
+      "matched": "일치",
+      "mismatch": "불일치",
+      "missing_from_return": "GSTR-1에 없음",
+      "not_in_records": "기록에 없음",
+      "no_return_uploaded": "GSTR-1 미업로드"
+    },
+    "col": {
+      "status": "상태",
+      "shippingBill": "수출신고",
+      "invoice": "인보이스 번호",
+      "returnIgst": "GSTR-1의 IGST",
+      "ourIgst": "당사 IGST",
+      "problems": "문제"
+    },
+    "problems": "{count, plural, other {문제 #건}}",
+    "emptyTitle": "이번 달에는 IGST를 납부한 수출신고도, GSTR-1의 수출 내역도 없습니다",
+    "panelTitle": "수출신고 {number}",
+    "diff": {
+      "field": "항목",
+      "returnValue": "GSTR-1 값",
+      "ourValue": "EximFlow 값",
+      "refundError": "예상되는 환급 오류",
+      "fix": "해결 방법"
+    },
+    "field": {
+      "declarationNumber": "수출신고 번호",
+      "declarationDate": "수출신고일",
+      "portCode": "항구 코드",
+      "invoiceNumber": "인보이스 번호",
+      "invoiceDate": "인보이스 날짜",
+      "taxAmount": "IGST 금액",
+      "taxPaid": "IGST 납부",
+      "other": "기타"
+    },
+    "yes": "예",
+    "no": "아니요",
+    "noDiffs": {
+      "matched": "점검한 모든 항목이 GSTR-1과 EximFlow에서 같습니다.",
+      "mismatch": "이 수출신고에서 보고된 항목 차이는 없습니다.",
+      "missing_from_return": "이 수출신고는 EximFlow에서 IGST를 납부한 것으로 되어 있으나 해당 월 GSTR-1에는 없습니다. 신고될 때까지 세관이 환급을 보류할 가능성이 큽니다.",
+      "not_in_records": "이 수출은 GSTR-1에 있으나 EximFlow에는 해당하는 수출신고가 없습니다. 수출신고 번호와 날짜를 확인하거나 여기에 수출신고를 추가하세요.",
+      "no_return_uploaded": "이 수출신고를 점검하려면 이번 달 GSTR-1을 업로드하세요."
+    },
+    "openShipment": "선적 열기",
+    "openClaim": "청구 열기",
+    "error": {
+      "tooLarge": "파일이 너무 커서 업로드할 수 없습니다.",
+      "format": "GST 포털의 GSTR-1 JSON만 업로드할 수 있으며 Excel 파일은 허용되지 않습니다.",
+      "unreadable": "파일을 GSTR-1로 읽을 수 없습니다.",
+      "unreadableReason": "파일을 GSTR-1로 읽을 수 없습니다: {reason}",
+      "kindUnknown": "이 종류의 신고서는 지원하지 않습니다.",
+      "taxIdUnknown": "GSTIN {taxId}은(는) 어느 회사에도 등록되어 있지 않습니다. 설정 → 등록 정보에서 추가하세요.",
+      "taxIdAmbiguous": "GSTIN {taxId}이(가) 두 개 이상의 회사에 등록되어 있어 신고서가 어느 회사 것인지 알 수 없습니다.",
+      "generic": "업로드가 완료되지 않았습니다. 다시 시도하세요.",
+      "conflict": "같은 시각에 다른 사람이 이번 달 GSTR-1을 업로드했습니다. 다시 시도하세요."
+    },
+    "alreadyCurrentMonth": "이 파일은 이미 {month}의 현재 버전입니다.",
+    "openRegistrations": "등록 정보 열기"
+  },
+  "countdown": {
+    "title": "수출대금 카운트다운",
+    "asOf": "{date} 기준",
+    "customer": "고객",
+    "bankCode": "은행 코드",
+    "bankAdvice": "은행 통지",
+    "outstanding": "미수 잔액",
+    "invoiced": "청구액",
+    "received": "수취액",
+    "awaitingProof": "증빙 대기",
+    "due": "수취 기한",
+    "nextStep": "다음 단계",
+    "risk": "위험",
+    "missing": "누락: {step}",
+    "none": "아직 없음",
+    "daysLeft": "{count, plural, other {#일 남음}}",
+    "daysOverdue": "{count, plural, other {#일 지남}}",
+    "band": {
+      "ok": "정상",
+      "due_soon": "곧 기한",
+      "overdue": "기한 경과",
+      "caution": "주의 명단 위험",
+      "no_due_date": "기한 미정"
+    },
+    "bandFilter": "위험 등급으로 필터링",
+    "clearFilters": "필터 지우기",
+    "next": {
+      "add_invoice": "송장 추가",
+      "collect_payment": "대금 수금",
+      "get_bank_advice": "은행 통지 받기",
+      "complete_stage": "다음 단계 완료",
+      "request_extension": "은행에 기간 연장 요청"
+    },
+    "mapAdvice": "{advice} 연결 ({term})",
+    "openDetails": "상세 열기",
+    "drawerTitle": "{term} {number} 상세",
+    "openShippingBill": "{term} 열기",
+    "chain": "진행 단계",
+    "step": {
+      "done": "완료",
+      "partial": "일부 완료",
+      "missing": "누락",
+      "not_yet": "아직 아님"
+    },
+    "basis": {
+      "extension": "은행의 연장에 따른 기한",
+      "realisation_record": "수취 기록에 따른 기한",
+      "invoice_date": "송장 날짜에 따른 기한"
+    },
+    "realisationRecord": "수취 기록",
+    "requests": "요청",
+    "requestKind": {
+      "extension": "기간 연장",
+      "write_off": "대손 처리",
+      "reduction": "감액"
+    },
+    "draft": {
+      "extension": "기간 연장 초안",
+      "write_off": "대손 처리 초안",
+      "reduction": "감액 초안"
+    },
+    "openRequest": "요청 {ref} 열기",
+    "emptyTitle": "열려 있는 {term} 기록이 없습니다",
+    "emptyBody": "모든 {term}의 대금이 수취되었습니다.",
+    "noMatchTitle": "일치하는 {term} 기록이 없습니다",
+    "noMatchBody": "필터를 지우면 열려 있는 모든 {term} 기록을 볼 수 있습니다.",
+    "truncated": "가장 오래된 열린 {term} 기록 2,000건을 표시합니다",
+    "noCautionRule": "고객의 국가 규정 팩에 아직 확인된 주의 명단 기준이 없어서, 기한이 지난 건은 기한 경과로만 표시됩니다.",
+    "ruleSource": "규칙 출처",
+    "newTab": "(새 탭에서 열림)",
+    "notVerified": "아직 전문가의 확인을 받지 않았습니다",
+    "completeStage": "{stage} 완료",
+    "invoiceDraftNote": "{count, plural, other {이 초안은 서류의 송장 #건을 다룹니다.}}",
+    "missingStepSr": "다음으로 누락된 단계",
+    "applyFilters": "필터 적용"
   }
 }

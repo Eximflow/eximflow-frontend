@@ -12,7 +12,8 @@
     "requests": "Perpanjangan dan penghapusan",
     "incentivesLabel": "Insentif dan lisensi",
     "claims": "Klaim",
-    "calendar": "Kalender kepatuhan"
+    "calendar": "Kalender kepatuhan",
+    "countdown": "Hitung mundur"
   },
   "realisation": {
     "title": "Realisasi",
@@ -243,7 +244,8 @@
       "source": "sumber",
       "newTab": "(dibuka di tab baru)",
       "detail": "Diminta {actual} {unit}; batas {limit} {unit}"
-    }
+    },
+    "openedOne": "Menampilkan permohonan yang Anda buka."
   },
   "incentive": {
     "title": "Insentif",
@@ -480,5 +482,168 @@
     "fira_number": "Nomor IRM / FIRA",
     "buyer_name": "Pembeli",
     "buyer_country": "Negara pembeli"
+  },
+  "igstCheck": {
+    "tab": "Pemeriksaan pengembalian IGST",
+    "title": "Pemeriksaan pengembalian IGST",
+    "noun": "shipping bill",
+    "monthLabel": "Bulan",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "notAvailableTitle": "Pemeriksaan pengembalian IGST tidak tersedia di negara Anda",
+    "notAvailableBody": "Fitur ini membandingkan GSTR-1 Anda dengan pengembalian IGST atas ekspor Anda.",
+    "summary": "Ringkasan pencocokan",
+    "uploadTitle": "GSTR-1 untuk {month}",
+    "noUpload": "Belum ada GSTR-1 yang diunggah untuk {month}",
+    "noUploadHint": "Unggah GSTR-1 bulan ini untuk melihat shipping bill mana yang cocok sebelum bea cukai memeriksa pengembalian.",
+    "gstin": "GSTIN {gstin}",
+    "version": "Versi {version}",
+    "lineCount": "{count, plural, other {# baris}}",
+    "uploadedAt": "Diunggah {when}",
+    "dropHint": "Unduh JSON GSTR-1 dari portal GST",
+    "chosen": "Dipilih: {name}",
+    "replaces": "Menggantikan versi {version}; versi sebelumnya tetap disimpan.",
+    "uploadButton": "Unggah GSTR-1",
+    "uploading": "Mengunggah GSTR-1…",
+    "uploaded": "GSTR-1 diunggah sebagai versi {version}.",
+    "alreadyCurrent": "Berkas ini sudah menjadi versi saat ini.",
+    "otherMonth": "Berkas itu untuk {month}, jadi bulan tersebut ditampilkan sekarang.",
+    "earlierVersions": "Versi sebelumnya ({count})",
+    "earlierItem": "Versi {version} · {gstin} · {filename} · diunggah {when}",
+    "status": {
+      "matched": "Cocok",
+      "mismatch": "Tidak cocok",
+      "missing_from_return": "Tidak ada di GSTR-1",
+      "not_in_records": "Tidak ada di catatan",
+      "no_return_uploaded": "GSTR-1 belum diunggah"
+    },
+    "col": {
+      "status": "Status",
+      "shippingBill": "Shipping bill",
+      "invoice": "No. faktur",
+      "returnIgst": "IGST di GSTR-1",
+      "ourIgst": "IGST kami",
+      "problems": "Masalah"
+    },
+    "problems": "{count, plural, other {# masalah}}",
+    "emptyTitle": "Bulan ini tidak ada shipping bill dengan IGST yang dibayar maupun ekspor di GSTR-1",
+    "panelTitle": "Shipping bill {number}",
+    "diff": {
+      "field": "Kolom",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "Kemungkinan kesalahan pengembalian",
+      "fix": "Perbaikan"
+    },
+    "field": {
+      "declarationNumber": "Nomor shipping bill",
+      "declarationDate": "Tanggal shipping bill",
+      "portCode": "Kode pelabuhan",
+      "invoiceNumber": "Nomor faktur",
+      "invoiceDate": "Tanggal faktur",
+      "taxAmount": "Jumlah IGST",
+      "taxPaid": "IGST dibayar",
+      "other": "Lainnya"
+    },
+    "yes": "Ya",
+    "no": "Tidak",
+    "noDiffs": {
+      "matched": "Semua kolom yang diperiksa sama di GSTR-1 Anda dan di EximFlow.",
+      "mismatch": "Tidak ada perbedaan kolom yang dilaporkan untuk shipping bill ini.",
+      "missing_from_return": "Shipping bill ini punya IGST yang dibayar di EximFlow tetapi tidak ada di GSTR-1 Anda untuk bulan ini. Bea cukai kemungkinan menahan pengembalian sampai shipping bill ini dilaporkan.",
+      "not_in_records": "Ekspor ini ada di GSTR-1 Anda tetapi EximFlow tidak punya shipping bill untuknya. Periksa nomor dan tanggal shipping bill, atau tambahkan shipping bill di sini.",
+      "no_return_uploaded": "Unggah GSTR-1 bulan ini untuk memeriksa shipping bill ini."
+    },
+    "openShipment": "Buka pengiriman",
+    "openClaim": "Buka klaim",
+    "error": {
+      "tooLarge": "Berkas terlalu besar untuk diunggah.",
+      "format": "Hanya JSON GSTR-1 dari portal GST yang dapat diunggah; berkas Excel tidak diterima.",
+      "unreadable": "Berkas tidak dapat dibaca sebagai GSTR-1.",
+      "unreadableReason": "Berkas tidak dapat dibaca sebagai GSTR-1: {reason}",
+      "kindUnknown": "Jenis pengembalian pajak ini tidak didukung.",
+      "taxIdUnknown": "GSTIN {taxId} tidak terdaftar di perusahaan Anda mana pun. Tambahkan di Pengaturan → Registrasi.",
+      "taxIdAmbiguous": "GSTIN {taxId} terdaftar di lebih dari satu perusahaan Anda, sehingga kami tidak dapat menentukan perusahaan mana pemilik laporan ini.",
+      "generic": "Pengunggahan tidak berhasil. Coba lagi.",
+      "conflict": "Seseorang mengunggah GSTR-1 bulan ini pada saat yang sama. Coba lagi."
+    },
+    "alreadyCurrentMonth": "Berkas ini sudah menjadi versi saat ini untuk {month}.",
+    "openRegistrations": "Buka registrasi"
+  },
+  "countdown": {
+    "title": "Hitung mundur hasil ekspor",
+    "asOf": "Per {date}",
+    "customer": "Pelanggan",
+    "bankCode": "Kode bank",
+    "bankAdvice": "pemberitahuan bank",
+    "outstanding": "Belum dilunasi",
+    "invoiced": "Ditagih",
+    "received": "Diterima",
+    "awaitingProof": "Menunggu bukti",
+    "due": "Realisasikan paling lambat",
+    "nextStep": "Langkah berikutnya",
+    "risk": "Risiko",
+    "missing": "Kurang: {step}",
+    "none": "Belum ada",
+    "daysLeft": "{count, plural, other {Sisa # hari}}",
+    "daysOverdue": "{count, plural, other {Lewat # hari}}",
+    "band": {
+      "ok": "Sesuai jadwal",
+      "due_soon": "Segera jatuh tempo",
+      "overdue": "Terlambat",
+      "caution": "Berisiko masuk daftar peringatan",
+      "no_due_date": "Belum ada tanggal jatuh tempo"
+    },
+    "bandFilter": "Saring menurut tingkat risiko",
+    "clearFilters": "Hapus filter",
+    "next": {
+      "add_invoice": "Tambahkan faktur",
+      "collect_payment": "Tagih pembayaran",
+      "get_bank_advice": "Dapatkan pemberitahuan dari bank",
+      "complete_stage": "Selesaikan langkah berikutnya",
+      "request_extension": "Minta bank menambah waktu"
+    },
+    "mapAdvice": "Petakan {advice} ({term})",
+    "openDetails": "Buka detail",
+    "drawerTitle": "Detail {term} {number}",
+    "openShippingBill": "Buka {term}",
+    "chain": "Rantai",
+    "step": {
+      "done": "Selesai",
+      "partial": "Sebagian selesai",
+      "missing": "Belum ada",
+      "not_yet": "Belum waktunya"
+    },
+    "basis": {
+      "extension": "Jatuh tempo dari perpanjangan bank",
+      "realisation_record": "Jatuh tempo dari catatan realisasi",
+      "invoice_date": "Jatuh tempo dari tanggal faktur"
+    },
+    "realisationRecord": "Catatan realisasi",
+    "requests": "Permohonan",
+    "requestKind": {
+      "extension": "Perpanjangan",
+      "write_off": "Penghapusan",
+      "reduction": "Pengurangan nilai"
+    },
+    "draft": {
+      "extension": "Susun perpanjangan",
+      "write_off": "Susun penghapusan",
+      "reduction": "Susun pengurangan nilai"
+    },
+    "openRequest": "Buka permohonan {ref}",
+    "emptyTitle": "Tidak ada catatan {term} yang terbuka",
+    "emptyBody": "Setiap {term} sudah direalisasikan.",
+    "noMatchTitle": "Tidak ada catatan {term} yang cocok",
+    "noMatchBody": "Hapus filter untuk melihat semua catatan {term} yang terbuka.",
+    "truncated": "Menampilkan 2.000 catatan {term} terbuka yang paling lama",
+    "noCautionRule": "Paket negara Anda belum punya ambang daftar peringatan yang terkonfirmasi, sehingga yang terlambat tampil sebagai terlambat.",
+    "ruleSource": "Sumber aturan",
+    "newTab": "(terbuka di tab baru)",
+    "notVerified": "Belum dikonfirmasi oleh pakar",
+    "completeStage": "Selesaikan {stage}",
+    "invoiceDraftNote": "{count, plural, other {Draf ini mencakup # faktur dari dokumen.}}",
+    "missingStepSr": "Langkah berikutnya yang kurang",
+    "applyFilters": "Terapkan filter"
   }
 }
