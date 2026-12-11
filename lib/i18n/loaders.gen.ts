@@ -241,6 +241,17 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
   tr: {
   },
   vi: {
+    auth: () => import("@/messages/vi/auth.json"),
+    common: () => import("@/messages/vi/common.json"),
+    data: () => import("@/messages/vi/data.json"),
+    home: () => import("@/messages/vi/home.json"),
+    inbox: () => import("@/messages/vi/inbox.json"),
+    onboarding: () => import("@/messages/vi/onboarding.json"),
+    patterns: () => import("@/messages/vi/patterns.json"),
+    settings: () => import("@/messages/vi/settings.json"),
+    shell: () => import("@/messages/vi/shell.json"),
+    tasks: () => import("@/messages/vi/tasks.json"),
+    ui: () => import("@/messages/vi/ui.json"),
   },
   "zh-Hans": {
     auth: () => import("@/messages/zh-Hans/auth.json"),
