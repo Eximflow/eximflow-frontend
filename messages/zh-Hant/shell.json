@@ -1,7 +1,7 @@
 {
   "brand": {
     "home": "EximFlow 首頁",
-    "tagline": "由人工智能運作的貿易後勤平台，任何離開公司的內容均須由人員批准。"
+    "tagline": "由人工智能運作的貿易後勤平台，任何離開公司的內容都須經人員批准。"
   },
   "a11y": {
     "skip": "跳至內容"
@@ -42,7 +42,7 @@
     "enquiries": "查詢",
     "quotations": "報價單",
     "salesOrders": "銷售訂單",
-    "purchaseOrders": "採購單",
+    "purchaseOrders": "採購訂單",
     "goodsReceipts": "收貨記錄",
     "rfqs": "供應商報價邀請",
     "stock": "存貨",
@@ -56,7 +56,7 @@
     "payments": "付款",
     "invoices": "發票",
     "receipts": "收據",
-    "proceeds": "收益",
+    "proceeds": "出口收匯",
     "incentives": "出口獎勵",
     "costs": "費用及賬單",
     "forwards": "遠期合約",
@@ -76,9 +76,9 @@
     "company": "公司",
     "registrations": "登記編號",
     "bankAccounts": "銀行帳戶",
-    "locations": "分行及地點",
-    "users": "使用者",
-    "roles": "身份及權限",
+    "locations": "分部及地點",
+    "users": "用戶",
+    "roles": "角色及權限",
     "approvalLimits": "審批限額",
     "numbering": "編號",
     "templates": "文件範本",
@@ -92,7 +92,7 @@
     "bankFacilities": "銀行信貸",
     "insurance": "保險單",
     "data": "匯入及匯出",
-    "audit": "稽核紀錄",
+    "audit": "審計記錄",
     "security": "保安",
     "billing": "收費及方案",
     "search": "搜尋",
@@ -219,7 +219,7 @@
     "purserTitle": "Purser",
     "purserSub": "根據貴公司數據作答，並附上來源",
     "tryAsking": "可以試問",
-    "purserRule": "Purser 負責擬稿及解釋。它絕不會發送、付款、歸檔或刪除任何內容：凡離開公司的內容，都須等待人員批准。",
+    "purserRule": "Purser 負責擬稿及解釋。它絕不會發送、付款、提交或刪除任何內容：凡離開公司的內容，都須等待人員批准。",
     "askLabel": "問 Purser",
     "askPlaceholder": "詢問此頁面的內容…",
     "ask": "提問",
@@ -293,8 +293,8 @@
   "permissions": {
     "tenant_read": "查看工作區",
     "tenant_manage": "管理工作區",
-    "members_manage": "管理使用者及身份",
-    "audit_read": "查看稽核紀錄",
+    "members_manage": "管理用戶及角色",
+    "audit_read": "查看審計記錄",
     "master_read": "查看客戶、夥伴及產品",
     "master_write": "編輯客戶、夥伴及產品",
     "trade_read": "查看貿易記錄",
@@ -442,7 +442,7 @@
     "aside": {
       "title": "從查詢到收款，所有貿易業務都在一處井然有序地管理。",
       "approvalTitle": "沒有人工批准，任何內容都不會離開",
-      "approvalBody": "人工智能負責閱讀、核對及擬稿。凡是發送、歸檔或付款的內容，均須由你批准。",
+      "approvalBody": "人工智能負責閱讀、核對及擬稿。凡是發送、提交或付款的內容，均須由你批准。",
       "globalTitle": "任何國家，任何貨幣",
       "globalBody": "國家套件會提供各市場的文件及規則；金額則以原有貨幣精確計算。",
       "historyTitle": "記錄中的每項更改",
@@ -493,7 +493,7 @@
       "countryRequired": "請選擇公司註冊所在的國家或地區。",
       "countryPick": "選擇國家或地區",
       "countryHint": "公司註冊所在地。",
-      "currencyHint": "帳冊所用的貨幣。貿易可使用任何貨幣。",
+      "currencyHint": "賬冊所用的貨幣。貿易可使用任何貨幣。",
       "rolesLabel": "貴公司從事什麼業務？",
       "rolesRequired": "請至少選擇一項。",
       "role": {
@@ -606,7 +606,7 @@
     "requirement": "查詢",
     "quotation": "報價單",
     "sales_order": "銷售訂單",
-    "purchase_order": "採購單",
+    "purchase_order": "採購訂單",
     "shipment": "貨運",
     "document": "文件",
     "letter_of_credit": "信用證",

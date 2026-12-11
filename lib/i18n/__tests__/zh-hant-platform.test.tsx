@@ -132,6 +132,75 @@ function resolveAll(ns: Ns, keys: string[]) {
   }
 }
 
+/**
+ * Keys whose Traditional Chinese value is intentionally Latin-only: product and brand names, document codes and
+ * format examples (docs/i18n/TRANSLATION_GUIDE.md §3). Every other rendered value must contain CJK text.
+ */
+const ALLOWED_NON_CJK = new Set<string>([
+  "common.format.inZone",
+  "data.tally.title",
+  "data.tally.log.voucher",
+  "data.exports.formats.csv",
+  "data.exports.formats.xlsx",
+  "home.greeting",
+  "home.overnight.by",
+  "home.activity.system",
+  "onboarding.lanes.incoterm",
+  "tasks.anchors.etd",
+  "tasks.anchors.eta",
+  "tasks.anchorsShort.si_cutoff",
+  "tasks.anchorsShort.vgm_cutoff",
+  "tasks.anchorsShort.cy_cutoff",
+  "tasks.anchorsShort.etd",
+  "tasks.anchorsShort.eta",
+  "ui.pickers.incoterm.placeholder",
+  "ui.pickers.hs.national",
+  "ui.map.port",
+  "inbox.channels.whatsapp",
+  "inbox.composer.size",
+  "shell.nav.purser",
+  "shell.palette.esc",
+  "shell.palette.section.ask",
+  "shell.assist.tab.purser",
+  "shell.assist.purserTitle",
+  "shell.access.fields.emailPlaceholder",
+  "patterns.common.currency",
+  "patterns.filter.range",
+  "patterns.demo.incoterm",
+  "patterns.catalogue.items.forms",
+  "patterns.history.system",
+  "patterns.tasks.checklist",
+  "patterns.docDemo.incoterm",
+  "patterns.createDemo.incoterm",
+  "patterns.formsDemo.title",
+  "patterns.viewsUi.board.overRefused",
+  "settings.sections.webhooks.label",
+  "settings.registrations.placeholders.issuer",
+  "settings.registrations.placeholders.scope",
+  "settings.bank.fields.iban",
+  "settings.bank.fields.swift",
+  "settings.bank.placeholders.bankName",
+  "settings.users.emailsPlaceholder",
+  "settings.lists.fields.percent",
+  "settings.lists.master.units.codePlaceholder",
+  "settings.lists.master.package_types.codePlaceholder",
+  "settings.lists.master.ports.codePlaceholder",
+  "settings.lists.master.ports.standardTitle",
+  "settings.fx.fields.rate",
+  "settings.fx.inverseHint",
+  "settings.locations.detail.title",
+  "settings.audit.system",
+  "settings.security.methodNames.google",
+  "settings.security.methodNames.microsoft",
+  "settings.security.sessions.device",
+  "settings.billing.ofIncluded",
+  "settings.rulePacks.payments.dp",
+  "settings.rulePacks.payments.da",
+  "settings.rulePacks.test.incoterm",
+  "settings.rulePacks.rule.fields.incoterms",
+  "settings.rulePacks.rule.placeholders.source",
+]);
+
 afterEach(() => cleanup());
 
 describe("AC1 every zh-Hant platform key renders Traditional Chinese through useT", () => {
@@ -149,6 +218,7 @@ describe("AC1 every zh-Hant platform key renders Traditional Chinese through use
         if (enPairs.get(key) !== "") expect(rendered, key).not.toBe("");
         expect(rendered, key).not.toBe(key);
         expect(rendered, key).not.toMatch(/\{[A-Za-z_]\w*\}/);
+        if (enPairs.get(key) !== "" && !ALLOWED_NON_CJK.has(`${ns}.${key}`)) expect(rendered, key).toMatch(/[一-鿿]/);
       }
       // Every English key exists in the Traditional Chinese file, so no key falls back to English.
       const enKeys = new Set(enPairs.keys());
@@ -181,6 +251,7 @@ describe("AC3 the shell chrome and the settings home render Traditional Chinese"
       </Providers>,
     );
     expect(container.textContent).toContain("營運");
+    expect(container.textContent).toContain("收件箱");
     expect(container.textContent).not.toMatch(/\bnav\.[a-zA-Z]+/);
     expect(container.textContent).not.toMatch(/\bgroup\.[a-zA-Z]+/);
   });
@@ -194,6 +265,8 @@ describe("AC3 the shell chrome and the settings home render Traditional Chinese"
       </Providers>,
     );
     expect(container.textContent).not.toMatch(/\btopbar\.[a-zA-Z]+/);
+    // The search and notifications controls are icon-led: their Traditional Chinese labels live in aria-labels.
+    expect(screen.getAllByRole("button", { name: /搜尋或提問|通知/ }).length).toBeGreaterThan(0);
     expect(container.textContent).not.toMatch(/\{[A-Za-z_]\w*\}/);
   });
 

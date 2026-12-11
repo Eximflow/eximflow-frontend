@@ -7,7 +7,7 @@
       "not_set_up": "未設定",
       "waiting_for_bridge": "等待橋接程式",
       "offline": "離線",
-      "online": "在線"
+      "online": "已連線"
     },
     "status": {
       "title": "連線狀態",
@@ -232,11 +232,11 @@
   "workspace": {
     "button": "匯出全部資料",
     "title": "完整工作區匯出",
-    "meta": "所有記錄、檔案及稽核紀錄",
+    "meta": "所有記錄、檔案及審計記錄",
     "requested": "於 {when} 要求",
     "status": {
       "queued": "排隊中",
-      "scheduled": "已排程",
+      "scheduled": "已預定",
       "running": "準備中",
       "ready": "已就緒",
       "retaining": "為記錄而保留",
@@ -248,7 +248,7 @@
     "download": "下載（{size}）",
     "dialogTitle": "匯出整個工作區",
     "dialogBody": "所有內容會壓縮為一個 zip 檔案，準備就緒後會電郵給你。",
-    "point1": "記錄以 CSV 及 JSON 格式提供，檔案則維持原本格式，並附完整稽核紀錄。",
+    "point1": "記錄以 CSV 及 JSON 格式提供，檔案則維持原本格式，並附完整審計記錄。",
     "point2": "下載連結會電郵給擁有人，有效期為 7 日。",
     "point3": "資料量龐大的工作區可能需時多達一小時。",
     "confirm": "開始完整匯出",
@@ -263,7 +263,7 @@
     "connect": "連接 {provider}",
     "disconnect": "中斷連接",
     "disconnectTitle": "中斷與 {provider} 的連接？",
-    "disconnectBody": "同步會停止，登入資料亦會被刪除。同步紀錄會保留，而你的帳冊中已有的內容不會被更改。",
+    "disconnectBody": "同步會停止，登入資料亦會被刪除。同步紀錄會保留，而你的賬冊中已有的內容不會被更改。",
     "disconnected": "已中斷與 {provider} 的連接",
     "state": {
       "not_connected": "未連接",
@@ -299,7 +299,7 @@
         "oauth_denied": "登入頁面未獲准存取。請重新連接，並允許存取。",
         "oauth_exchange_failed": "服務商的登入頁面未接受此連接。請重新連接。",
         "oauth_failed": "未能完成連接。請再試一次連接。",
-        "accounting_already_connected": "請先中斷其他帳冊的連接，然後再連接這些帳冊。",
+        "accounting_already_connected": "請先中斷其他賬冊的連接，然後再連接這些賬冊。",
         "unknown_provider": "這不是 EximFlow 可以連接的記帳服務。",
         "other": "連接時發生錯誤。請再試一次。"
       }

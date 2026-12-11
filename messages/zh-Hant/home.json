@@ -53,7 +53,7 @@
     "overdue": "{count, plural, =0 {沒有逾期發票} other {# 張逾期發票}}",
     "reminders": "{count, plural, =0 {沒有待發的提醒} other {# 則提醒待發}}",
     "remindersHint": "已擬稿，等待批准",
-    "realisation": "{count, plural, other {# 批出口貨待確認收益變現}}"
+    "realisation": "{count, plural, other {# 批出口貨待確認收匯}}"
   },
   "atRisk": {
     "title": "有風險",
@@ -100,7 +100,7 @@
     "subject": {
       "shipment": "貨運",
       "sales_order": "銷售訂單",
-      "purchase_order": "採購單",
+      "purchase_order": "採購訂單",
       "quotation": "報價單",
       "invoice": "發票",
       "party": "客戶及夥伴",
@@ -208,14 +208,14 @@
   },
   "myCalls": {
     "tab": "我的通話及會議",
-    "meta": "你在各項記錄中登錄的通話及會議。",
+    "meta": "你在各項記錄中記錄的通話及會議。",
     "kind": "類別",
     "allKinds": "所有類別",
     "from": "由",
     "to": "至",
     "clear": "清除篩選",
-    "empty": "未有登錄任何通話或會議",
-    "emptyBody": "你在記錄上登錄的通話及會議會顯示於此。",
+    "empty": "未有記錄任何通話或會議",
+    "emptyBody": "你在記錄上記錄的通話及會議會顯示於此。",
     "utcHint": "世界協調時間日期"
   }
 }

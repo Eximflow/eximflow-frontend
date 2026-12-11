@@ -229,7 +229,7 @@
     "newValue": "新數值",
     "choose": "選擇…",
     "clear": "清除{field}（未有註明）",
-    "historyNote": "每項更改都會記錄於該記錄的「紀錄」中，並註明你為作者。",
+    "historyNote": "每項更改都會記錄於該記錄的「歷史記錄」中，並註明你為作者。",
     "progress": "正在更改第 {done} 項，共 {count} 項…",
     "finished": "已更改 {changed} 項，共 {count} 項",
     "failures": "{count, plural, other {# 項無法更改}}",
@@ -239,8 +239,8 @@
   "archive": {
     "title": "封存{label}？",
     "cancelTitle": "取消{label}？",
-    "body": "已封存的{noun}會從清單及搜尋中移除，但會保留其紀錄。擁有人及管理員可以還原。",
-    "cancelBody": "取消將會結束此{noun}。它會保留可見，並附有其紀錄；不會刪除任何內容。",
+    "body": "已封存的{noun}會從清單及搜尋中移除，但會保留其歷史記錄。擁有人及管理員可以還原。",
+    "cancelBody": "取消將會結束此{noun}。它會保留可見，並附有其歷史記錄；不會刪除任何內容。",
     "commonReasons": "常見原因",
     "reason": "原因",
     "reasonPlaceholder": "發生了什麼事？同事可於記錄中看到此內容。",
@@ -297,7 +297,7 @@
       "lines": "項目",
       "files": "檔案",
       "tasks": "任務",
-      "history": "紀錄"
+      "history": "歷史記錄"
     },
     "terms": "條款",
     "margin": "利潤率",
@@ -310,7 +310,7 @@
     "deadlineLc": "買家銀行開立信用證",
     "deadlineLcPlace": "Deutsche Handelsbank，漢堡",
     "deadlineCutoff": "港口截止時間，Nhava Sheva",
-    "aiRead": "閱讀買家採購單並填寫 3 個欄位",
+    "aiRead": "閱讀買家採購訂單並填寫 3 個欄位",
     "aiReadMeta": "信心度 97% · 3 小時前",
     "aiCheck": "已將形式發票與訂單核對",
     "aiCheckMeta": "發現 1 項差異：付款條款",
@@ -318,7 +318,7 @@
     "accepted": "已接受",
     "relPi": "形式發票",
     "draft": "草稿",
-    "historyOf": "{ref} 的紀錄",
+    "historyOf": "{ref} 的歷史記錄",
     "incotermHelp": "由誰負擔運費及保險費，以及風險在何處轉移。",
     "steps": {
       "draft": "確認訂單",
@@ -326,12 +326,12 @@
       "in_production": "標示為準備出運",
       "ready": "建立貨運",
       "shipped": "開立發票",
-      "invoiced": "登錄付款"
+      "invoiced": "記錄付款"
     }
   },
   "catalogue": {
-    "nav": "範式示範",
-    "title": "範式",
+    "nav": "模式示範",
+    "title": "模式",
     "items": {
       "list": "清單頁面",
       "record": "記錄頁面",
@@ -339,20 +339,20 @@
       "grid": "格狀編輯器",
       "documents": "文件",
       "import": "匯入",
-      "panels": "紀錄 · 檔案 · 留言 · 任務",
+      "panels": "歷史記錄 · 檔案 · 留言 · 任務",
       "forms": "PackForm",
       "states": "系統狀態"
     },
-    "indexTitle": "共用範式",
-    "indexBody": "每個模組畫面都是由這些範式組成。每個示範均在模擬模式下使用模擬數據運作；做法記載於 docs/patterns/patterns.md。",
+    "indexTitle": "共用模式",
+    "indexBody": "每個模組畫面都是由這些模式組成。每個示範均在模擬模式下使用模擬數據運作；做法記載於 docs/patterns/patterns.md。",
     "desc": {
       "list": "標題、網址中的篩選條件、已儲存的檢視、附總計的表格、看板、月曆、時間線、批量編輯、匯出。",
-      "record": "標題、分頁、側欄、即時編輯、衝突處理、封存及還原、紀錄。",
+      "record": "標題、分頁、側欄、即時編輯、衝突處理、封存及還原、歷史記錄。",
       "create": "抽屜式及頁面式表單、自動儲存的草稿、Idempotency-Key、建立並新增另一筆，以及預先填寫。",
       "grid": "試算表按鍵、以配對方式從 Excel 貼上、驗證、精確總計、產品選擇器。",
       "documents": "附即時預覽的生成文件、定稿、修訂、版本、差異比較；附證據的收到文件。",
       "import": "範本、上載、配對欄位（或人工智能建議）、修正列、確認。",
-      "panels": "紀錄、檔案、附 @ 提及的留言，以及任何記錄上的任務。",
+      "panels": "歷史記錄、檔案、附 @ 提及的留言，以及任何記錄上的任務。",
       "forms": "PackForm：國家套件的欄位，附其自身的標籤及格式。",
       "states": "骨架畫面、空白、錯誤、無權存取、限速、維護及樂觀更新。"
     }
@@ -426,8 +426,8 @@
     "cancelRecord": "取消{noun}…"
   },
   "history": {
-    "title": "紀錄",
-    "filters": "紀錄篩選",
+    "title": "歷史記錄",
+    "filters": "歷史記錄篩選",
     "source": "更改者",
     "sources": {
       "all": "全部",
@@ -477,7 +477,7 @@
   },
   "comments": {
     "mention": "提及的人員",
-    "editHistory": "編輯紀錄",
+    "editHistory": "編輯歷史記錄",
     "before": "編輯前，{when} · {who}",
     "edited": "已編輯",
     "actions": "留言操作",
@@ -685,7 +685,7 @@
     "continue": "繼續",
     "create": "建立 {count, plural, other {# 筆{noun}}}",
     "created": "已建立 {count} 筆{noun}",
-    "createdBody": "{skipped, plural, =0 {所有列均已匯入。} other {已略過 # 列。}} 每筆新記錄的紀錄都會註明其來自此次匯入。",
+    "createdBody": "{skipped, plural, =0 {所有列均已匯入。} other {已略過 # 列。}} 每筆新記錄的歷史記錄都會註明其來自此次匯入。",
     "open": "開啟{noun}",
     "another": "匯入另一個檔案",
     "kindLabels": {
@@ -723,7 +723,7 @@
     "diffTitle": "由 v{from} 至 v{to} 的更改",
     "noChanges": "這些版本之間沒有差異。",
     "finalizeTitle": "定稿 {number}？",
-    "finalizeBody": "定稿後此版本會被鎖定：可以發送及歸檔，之後如要更改，須以附原因的修訂版處理。",
+    "finalizeBody": "定稿後此版本會被鎖定：可以發送及提交，之後如要更改，須以附原因的修訂版處理。",
     "keepDraft": "保留為草稿",
     "finalized": "{number} 已定稿",
     "reviseTitle": "將 {number} 修訂為 v{n}",
@@ -808,10 +808,10 @@
     "files": "檔案",
     "tasks": "任務",
     "comments": "留言",
-    "history": "紀錄",
+    "history": "歷史記錄",
     "historyIntro": "逐一欄位列出每項更改，包括人員、人工智能及 EximFlow 本身所作的更改。",
-    "openHistory": "開啟紀錄",
-    "historyTitle": "EXP-0418 的紀錄"
+    "openHistory": "開啟歷史記錄",
+    "historyTitle": "EXP-0418 的歷史記錄"
   },
   "formsDemo": {
     "title": "PackForm",

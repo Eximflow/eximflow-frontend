@@ -61,7 +61,7 @@
   "recordTypes": {
     "shipment": "貨運",
     "sales_order": "銷售訂單",
-    "purchase_order": "採購單",
+    "purchase_order": "採購訂單",
     "quotation": "報價單",
     "invoice": "發票",
     "party": "客戶及夥伴",
@@ -140,9 +140,9 @@
     "assignTitle": "{count, plural, other {重新指派 # 項任務}}",
     "rescheduleTitle": "{count, plural, other {重新安排 # 項任務}}",
     "priorityTitle": "{count, plural, other {為 # 項任務設定優先次序}}",
-    "assignApply": "{count, plural, other {重新指派任務}}",
-    "rescheduleApply": "{count, plural, other {重新安排任務}}",
-    "priorityApply": "{count, plural, other {設定優先次序}}"
+    "assignApply": "{count, plural, other {重新指派 # 項任務}}",
+    "rescheduleApply": "{count, plural, other {重新安排 # 項任務}}",
+    "priorityApply": "{count, plural, other {為 # 項任務設定優先次序}}"
   },
   "board": {
     "label": "按狀態劃分的任務",
@@ -269,7 +269,7 @@
     "shipmentOwner": "貨運負責人",
     "removeStep": "移除第 {n} 步",
     "addStep": "新增步驟",
-    "stepSummary": "{count, plural, =0 {當天} other {{direction, select, before {前} other {後}} # 日}} {anchor}，於 {hour}:00",
+    "stepSummary": "{count, plural, =0 {{anchor}當天} other {{anchor}{direction, select, before {前} other {後}} # 日}}，於 {hour}:00",
     "save": "儲存作業手冊",
     "create": "建立作業手冊",
     "saved": "已儲存「{name}」",

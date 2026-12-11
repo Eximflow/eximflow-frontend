@@ -201,7 +201,7 @@
   "files": {
     "drop": "將檔案拖放至此處，或",
     "browse": "瀏覽",
-    "rejected": "{count, plural, other {無法新增 {names}}}。{count, plural, other {無法新增 # 個檔案：{names}}}。請檢查檔案類型及大小。",
+    "rejected": "{count, plural, one {無法新增 {names}} other {無法新增 # 個檔案：{names}}}。請檢查檔案類型及大小。",
     "maxSize": "每個檔案最大 {max}。"
   },
   "lanes": {
@@ -250,11 +250,11 @@
     "XCS": "{count, plural, other {箱}}",
     "XCR": "{count, plural, other {板條箱}}",
     "XPK": "{count, plural, other {包裝}}",
-    "XPX": "{count, plural, other {棧板}}",
+    "XPX": "{count, plural, other {卡板}}",
     "XBG": "{count, plural, other {袋}}",
     "XSA": "{count, plural, other {麻袋}}",
     "XBA": "{count, plural, other {桶}}",
-    "XDR": "{count, plural, other {鼓桶}}",
+    "XDR": "{count, plural, other {圓桶}}",
     "XBE": "{count, plural, other {捆}}",
     "XRO": "{count, plural, other {卷}}",
     "NAR": "{count, plural, other {件}}",
@@ -440,7 +440,7 @@
       "packing_list": "裝箱單",
       "bill_of_lading": "提單",
       "certificate_of_origin": "產地證明書",
-      "purchase_order": "採購單",
+      "purchase_order": "採購訂單",
       "letter_of_credit": "信用證",
       "insurance": "保險證明書",
       "shipping_bill": "出口報關單",

@@ -68,7 +68,7 @@
       "description": "你的集團進行貿易所用的公司：資料、編號、集團摘要"
     },
     "users": {
-      "label": "使用者",
+      "label": "用戶",
       "description": "邀請人員、更改身份及審批限額、停用"
     },
     "roles": {
@@ -124,7 +124,7 @@
       "description": "從 Excel 匯入數據；過往的匯入及匯出紀錄"
     },
     "audit": {
-      "label": "稽核紀錄",
+      "label": "審計記錄",
       "description": "每項更改：誰、何時、更改了什麼"
     },
     "security": {
@@ -133,7 +133,7 @@
     },
     "billing": {
       "label": "收費及方案",
-      "description": "方案、席位、用量及帳單"
+      "description": "方案、席位、用量及賬單"
     },
     "purchasing": {
       "label": "採購",
@@ -175,7 +175,7 @@
     "description": "所有內容會在 {days} 日的寬限期後被移除。在此之前你可以取消。",
     "point1": "{days} 日內不會刪除任何內容。在此之前，擁有人可以取消。",
     "point2": "之後，記錄、檔案及訊息將被永久移除。",
-    "point3": "法律要求保留的記錄（例如發票、稽核紀錄）只會按所需期限保留，之後才會移除。",
+    "point3": "法律要求保留的記錄（例如發票、審計記錄）只會按所需期限保留，之後才會移除。",
     "exportFirst": "如日後可能需要你的數據，請先下載完整匯出檔案。",
     "typeName": "請輸入工作區名稱「{name}」以確認",
     "confirm": "排定刪除",
@@ -207,8 +207,8 @@
     "removeSignatory": "移除{name}",
     "thisSignatory": "此簽署人",
     "designationPlaceholder": "董事、出口經理…",
-    "notLinked": "未連結至使用者",
-    "linkedTo": "使用者 {name}",
+    "notLinked": "未連結至用戶",
+    "linkedTo": "用戶 {name}",
     "hasSignature": "檔案中已有簽名",
     "noSignature": "沒有簽名圖像",
     "region": "數據所在地區",
@@ -233,7 +233,7 @@
       "locale": "數字及日期格式",
       "signatoryName": "姓名",
       "designation": "職銜",
-      "linkedMember": "連結的使用者"
+      "linkedMember": "連結的用戶"
     },
     "help": {
       "name": "人們對你的稱呼；會顯示於應用程式及電郵中。",
@@ -429,7 +429,7 @@
       "holder": "須與銀行記錄完全相同；買家的銀行會作比對。",
       "iban": "輸入時會即時核對（國家或地區、長度、核對碼）。",
       "swift": "8 或 11 個字元；須與銀行所在國家或地區相符。",
-      "routing": "印度為 IFSC，美國為 ABA，英國為 sort code。",
+      "routing": "印度為 IFSC，美國為 ABA，英國為 sort code（分行編號）。",
       "adCode": "銀行為你提供、用於報關的授權交易商編號。",
       "isDefault": "某種貨幣的第一個帳戶會自動成為該貨幣的預設帳戶。"
     }
@@ -445,18 +445,18 @@
   },
   "roleDescriptions": {
     "owner": "全部權限，包括收費、工作區匯出及刪除。",
-    "admin": "管理工作區：設定、使用者、自動化功能。不處理款項，亦不查看完整銀行號碼。",
+    "admin": "管理工作區：設定、用戶、自動化功能。不處理款項，亦不查看完整銀行號碼。",
     "sales": "查詢、報價單、銷售訂單及與之相關的文件。",
     "operations": "貨運、訂艙、文件及報關。",
-    "purchasing": "供應商、採購單及供應商銀行資料（經財務核實）。",
+    "purchasing": "供應商、採購訂單及供應商銀行資料（經財務核實）。",
     "finance": "發票、付款、銀行帳戶、款項的審批及銀行資料核對。",
     "viewer": "可閱覽獲准查看的所有內容；不可更改任何內容。"
   },
   "perm": {
     "tenant_read": "查看工作區",
     "tenant_manage": "管理工作區",
-    "members_manage": "邀請及管理使用者",
-    "audit_read": "閱讀稽核紀錄",
+    "members_manage": "邀請及管理用戶",
+    "audit_read": "閱讀審計記錄",
     "master_read": "查看客戶、夥伴及產品",
     "master_write": "更改客戶、夥伴及產品",
     "trade_read": "查看訂單及貨運",
@@ -465,7 +465,7 @@
     "approvals_decide": "批准或拒絕操作",
     "automations_manage": "設定自動化功能",
     "finance_read": "查看發票、付款及費用",
-    "finance_write": "登錄付款及更改款項設定",
+    "finance_write": "記錄付款及更改款項設定",
     "integrations_manage": "連接電郵、WhatsApp 及其他服務",
     "settings_manage": "更改公司設定",
     "workspace_data": "匯出或刪除工作區",
@@ -650,7 +650,7 @@
     "resource": {
       "quotation": "報價單",
       "sales_order": "銷售訂單",
-      "purchase_order": "採購單",
+      "purchase_order": "採購訂單",
       "cost_sheet": "成本表",
       "freight": "運費報價及到岸成本",
       "customs_job": "報關行工作",
@@ -672,7 +672,7 @@
     "intro": "每個身份可獨自承諾的金額上限。超出上限的工作會交由有權批准的人員處理。個人的限額會取代其身份的限額。",
     "readOnly": "只有擁有人（同時負責設定及財務）可以更改審批限額。",
     "byRole": "按身份劃分的限額",
-    "byRoleMeta": "此金額以下的報價單、訂單及採購單無須其他人批准",
+    "byRoleMeta": "此金額以下的報價單、訂單及採購訂單無須其他人批准",
     "ownerNoLimit": "無限額：擁有人可批准任何金額",
     "limitFor": "{role}的限額",
     "currencyFor": "{role}的貨幣",
@@ -716,7 +716,7 @@
       "quotation": "報價單",
       "proforma": "形式發票",
       "sales_order": "銷售訂單",
-      "purchase_order": "採購單",
+      "purchase_order": "採購訂單",
       "invoice": "商業發票",
       "credit_note": "信用票據",
       "debit_note": "借項票據",
@@ -979,10 +979,10 @@
         "addConfirm": "新增包裝類型",
         "codeHelp": "2 至 6 個大寫字母或數字，不可為標準代碼。",
         "codePlaceholder": "EPL",
-        "namePlaceholder": "歐洲棧板，經熱處理",
+        "namePlaceholder": "歐洲卡板，經熱處理",
         "empty": {
           "title": "沒有你自己的包裝類型",
-          "body": "請新增你所用的棧板、木箱及包裝袋，並附上其尺寸及空重，讓裝箱單自動填寫。"
+          "body": "請新增你所用的卡板、木箱及包裝袋，並附上其尺寸及空重，讓裝箱單自動填寫。"
         },
         "standardMeta": "UN/ECE 建議書 21 · {count} 種包裝類型",
         "searchStandard": "搜尋包裝類型"
@@ -1207,7 +1207,7 @@
       "tenant": "公司",
       "company_registration": "登記編號",
       "company_bank_account": "銀行帳戶",
-      "membership": "使用者",
+      "membership": "用戶",
       "invitation": "邀請",
       "approval_limits": "審批限額",
       "numbering_series": "編號",
@@ -1523,7 +1523,7 @@
       "body": "由現在起，新的及未完成的貨運會採用此版本。已簽發的文件不會更改。",
       "changes": "自 v{from} 以來的更改",
       "notes": "更改內容及原因",
-      "notesPlaceholder": "越南現時要求木質棧板須附植物檢疫證書。",
+      "notesPlaceholder": "越南現時要求木質卡板須附植物檢疫證書。",
       "confirm": "發布 v{version}",
       "done": "已發布 {name} v{version}",
       "conflict": "他人已更改此套件。請重新載入後再發布。"
@@ -1538,7 +1538,7 @@
       "payment": "付款",
       "hs": "HS 編碼",
       "flags": "產品標記",
-      "wood": "木質包裝（棧板、木箱）",
+      "wood": "木質包裝（卡板、木箱）",
       "preference": "已申請優惠原產地",
       "result": "{count, plural, =0 {不需要文件} other {需要 # 份文件}}",
       "none": "此套件在此路線上不要求任何文件。",
@@ -1583,7 +1583,7 @@
         "preference": "已申請優惠原產地"
       },
       "placeholders": {
-        "name": "前往越南的木質棧板植物檢疫證書",
+        "name": "前往越南的木質卡板植物檢疫證書",
         "source": "Circular 15/2018/TT-BNNPTNT"
       },
       "help": {
@@ -1617,7 +1617,7 @@
       "rejectTitle": "拒絕此建議？",
       "rejectBody": "請說明原因，以便人工智能下次提出更佳的規則。",
       "reason": "原因",
-      "reasonPlaceholder": "當棧板經過熱處理並蓋章時，越南並不要求此項。",
+      "reasonPlaceholder": "當卡板經過熱處理並蓋章時，越南並不要求此項。",
       "rejectConfirm": "拒絕建議",
       "rejected": "已拒絕建議"
     },
@@ -1698,7 +1698,7 @@
   },
   "tally": {
     "bridge": {
-      "online": "橋接程式在線",
+      "online": "橋接程式已連線",
       "offline": "橋接程式離線",
       "never_connected": "未連接"
     }
@@ -1922,7 +1922,7 @@
     "unavailable": "簽署證書暫時無法使用"
   },
   "holidays": {
-    "intro": "截止時間、到期日及發票核對均以營業日計算。你可加入已公布的假期，或標示你的港口會照常運作的日子。更改即時生效，並會記錄於稽核紀錄中。",
+    "intro": "截止時間、到期日及發票核對均以營業日計算。你可加入已公布的假期，或標示你的港口會照常運作的日子。更改即時生效，並會記錄於審計記錄中。",
     "readOnly": "由擁有人及管理員更改假期。",
     "country": "國家或地區",
     "year": "年份",
@@ -1964,7 +1964,7 @@
       "addBody": "適用於{country}。可加入已公布的假期，或資料庫未有的假期。",
       "addConfirm": "新增假期",
       "removeTitle": "處理{name}",
-      "removeBody": "{day} 於你的工作區將不再被計為假期。原因會保留於稽核紀錄中。",
+      "removeBody": "{day} 於你的工作區將不再被計為假期。原因會保留於審計記錄中。",
       "removeConfirm": "從日曆移除",
       "day": "日期",
       "nameReason": "名稱及原因",
@@ -1975,7 +1975,7 @@
     "errors": {
       "dayRequired": "請選擇日期。",
       "dayYear": "請選擇 {year} 年內的日期。",
-      "reasonRequired": "請輸入原因：此原因會保留於稽核紀錄中。",
+      "reasonRequired": "請輸入原因：此原因會保留於審計記錄中。",
       "exists": "你的工作區已對此日作出更改。請先復原。"
     },
     "calc": {
