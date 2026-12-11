@@ -1513,7 +1513,26 @@
       "agreement_on_non_preferential": "协定仅适用于优惠证明。请清除或更改证明类型。",
       "origin_country_required": "每个货物行都需填写原产国。",
       "issued_before_applied": "签发日期不能早于申请日期。",
-      "exporting_country_required": "本票货运没有出口国。请先在货运中设置。"
+      "exporting_country_required": "本票货运没有出口国。请先在货运中设置。",
+      "origin_criterion_unknown": "该标准不在此证书类型中。请从列表中选择。",
+      "origin_criterion_required": "原产地声明的每一行都需要原产地标准。",
+      "rex_number_required": "作出原产地声明前，请先添加公司的 REX 编号。"
+    },
+    "preferential": {
+      "statementGroup": "原产地声明（REX）",
+      "printsOnInvoice": "打印在商业发票上",
+      "draftInvoice": "起草商业发票",
+      "draftCertificate": "起草证明",
+      "leaveForWorksheet": "留给原产地工作表",
+      "chooseCriterion": "选择标准",
+      "worksheetLink": "原产地工作表",
+      "criterionAllowed": "请使用以下之一：{allowed}",
+      "criterionRequired": "请为此行选择原产地标准。",
+      "addRex": "添加 REX 编号",
+      "changed": "其他人已更改此证明。请重新加载以查看最新版本。",
+      "reload": "重新加载证明",
+      "hsHeading": "HS 品目号",
+      "criterionLine": "标准（第 {no} 行）"
     }
   },
   "signatures": {

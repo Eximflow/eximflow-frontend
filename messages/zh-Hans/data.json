@@ -61,7 +61,9 @@
         "credit_note_voucher": "贷项通知单凭证",
         "debit_note_voucher": "借项通知单凭证",
         "cancel_voucher": "作废",
-        "export_masters": "来自 Tally 的名称"
+        "export_masters": "来自 Tally 的名称",
+        "purchase_voucher": "采购凭证",
+        "payment_voucher": "付款凭证"
       },
       "empty": "尚未向 Tally 发送任何内容",
       "emptyFiltered": "没有符合这些筛选条件的记录。",
@@ -127,7 +129,19 @@
       "saved": "对应关系已保存",
       "discard": "放弃更改",
       "conflict": "对应关系已被他人修改。请重新加载查看，然后再次进行更改。",
-      "reload": "重新加载"
+      "reload": "重新加载",
+      "purchases": {
+        "title": "采购和付款",
+        "purchaseLedger": "采购分类账",
+        "expenseLedger": "费用分类账（服务账单）",
+        "inputIgst": "进项 IGST 分类账",
+        "inputCgst": "进项 CGST 分类账",
+        "inputSgst": "进项 SGST 分类账",
+        "inputTax": "进项税分类账",
+        "supplierGroup": "供应商组",
+        "purchaseVoucher": "采购凭证类型",
+        "paymentVoucher": "付款凭证类型"
+      }
     },
     "keys": {
       "title": "桥接程序密钥",
@@ -172,6 +186,48 @@
     },
     "tile": {
       "attention": "{count, plural, other {# 项需要查看}}"
+    },
+    "reviews": {
+      "title": "待审核的匹配（{count}）",
+      "heading": "待审核的匹配",
+      "meta": "EximFlow 无法自行匹配的 Tally 名称",
+      "showResolved": "显示已处理",
+      "empty": "没有待审核的内容。Tally 名称与您的记录一致。",
+      "more": "加载更多",
+      "kind": {
+        "ledger": "分类账",
+        "stock_item": "库存项目"
+      },
+      "reason": {
+        "ambiguous": "有多个可能的匹配",
+        "missing": "已不在 Tally 中"
+      },
+      "status": {
+        "linked": "已关联",
+        "ignored": "已忽略"
+      },
+      "parent": "在 {group} 中",
+      "candidateCount": "{count, plural, other {# 个候选}}",
+      "ignoreOnly": "EximFlow 目前还无法列出您的 Tally 库存项目,因此这一项只能忽略。",
+      "link": "关联",
+      "ignore": "忽略",
+      "cancel": "取消",
+      "linkTitle": "关联“{name}”",
+      "candidates": "可能的匹配",
+      "searchParty": "或搜索其他客户或供应商",
+      "searchProduct": "或搜索其他产品",
+      "missingHelp": "此名称已不在 Tally 中。请选择它现在在 Tally 中使用的名称。",
+      "refreshFirst": "请先从 Tally 刷新名称",
+      "tallyName": "Tally 中的名称",
+      "linkedTo": "已关联到 {name}",
+      "ignoredToast": "已忽略",
+      "errors": {
+        "noPermission": "您没有关联或忽略 Tally 名称的权限。",
+        "closed": "已有人处理过此项",
+        "alreadyLinked": "该记录已关联到另一个 Tally 名称",
+        "nameTaken": "该 Tally 名称已关联到另一条记录",
+        "nameUnknown": "该名称不在最新从 Tally 读取的名称中：请先刷新名称"
+      }
     }
   },
   "title": "导入和导出",

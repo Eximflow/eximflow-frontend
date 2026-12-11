@@ -1513,7 +1513,26 @@
       "agreement_on_non_preferential": "협정은 특혜 증명서에만 적용됩니다. 지우거나 종류를 바꾸세요.",
       "origin_country_required": "모든 품목에 원산지 국가가 필요합니다.",
       "issued_before_applied": "발급일은 신청일보다 빠를 수 없습니다.",
-      "exporting_country_required": "이 선적에는 수출국이 없습니다. 먼저 선적에서 설정하세요."
+      "exporting_country_required": "이 선적에는 수출국이 없습니다. 먼저 선적에서 설정하세요.",
+      "origin_criterion_unknown": "이 기준은 이 서식에 없습니다. 목록에서 선택하세요.",
+      "origin_criterion_required": "원산지 신고의 모든 품목에는 원산지 기준이 필요합니다.",
+      "rex_number_required": "원산지 신고를 하기 전에 회사의 REX 번호를 추가하세요."
+    },
+    "preferential": {
+      "statementGroup": "원산지 신고(REX)",
+      "printsOnInvoice": "상업 송장에 인쇄됩니다",
+      "draftInvoice": "상업 송장 초안 작성",
+      "draftCertificate": "증명서 초안 작성",
+      "leaveForWorksheet": "원산지 산출표에 맡기기",
+      "chooseCriterion": "기준 선택",
+      "worksheetLink": "원산지 산출표",
+      "criterionAllowed": "다음 중 하나를 사용하세요: {allowed}",
+      "criterionRequired": "이 품목의 원산지 기준을 선택하세요.",
+      "addRex": "REX 번호 추가",
+      "changed": "다른 사람이 이 증명서를 변경했습니다. 다시 불러와 최신 버전을 확인하세요.",
+      "reload": "증명서 다시 불러오기",
+      "hsHeading": "HS 호",
+      "criterionLine": "기준(품목 {no})"
     }
   },
   "signatures": {

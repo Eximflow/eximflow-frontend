@@ -2,9 +2,9 @@
  * Risk domain types (Group R): sanctions / denied-party screening (SCR-01) and insurance policies with
  * per-shipment declarations (INS-01).
  *
- * Screening uses the generated types (openapi.json; ADRs 0234, 0235). Insurance (API_PLAN §15) is not in
- * openapi.json yet, so its types are written by hand from the backend's design; generated types are reused
- * wherever one exists (MoneyRead, TransportMode, PartyRole).
+ * Screening uses the generated types (openapi.json; ADRs 0234, 0235). Insurance keeps hand-written shapes that
+ * match the generated schema field for field (read models use plain strings for enums); generated types are
+ * reused wherever one exists (MoneyRead, TransportMode, PartyRole).
  */
 import type { Schema } from "@/lib/api/core/typed";
 
@@ -137,7 +137,7 @@ export interface CreditTerms {
   buyer_limits: BuyerLimit[];
 }
 
-/** MOCK: GET /insurance-policies/{policy_id}. */
+/** get_insurance_policy: GET /insurance-policies/{policy_id}. The server computes `status` and the usage figures. */
 export interface InsurancePolicy {
   id: string;
   kind: PolicyKind;
@@ -169,7 +169,7 @@ export interface PolicyFilters {
   include_archived?: boolean;
 }
 
-/** MOCK: body of POST /insurance-policies. `status`, usage and audit fields are the server's. */
+/** create_insurance_policy body. `status`, usage and audit fields are the server's. */
 export interface PolicyCreate {
   kind: PolicyKind;
   policy_no: string;
@@ -188,7 +188,7 @@ export type PolicyUpdate = Partial<Omit<PolicyCreate, "kind">>;
 
 export type DeclarationStatus = "draft" | "declared" | "certified" | "cancelled";
 
-/** MOCK: GET /insurance-declarations/{declaration_id} — one shipment declared under an open policy. */
+/** get_insurance_declaration — one shipment declared under an open policy. The server computes cif, insured value, premium and `late`. */
 export interface InsuranceDeclaration {
   id: string;
   ref: string;
@@ -219,6 +219,9 @@ export interface InsuranceDeclaration {
   declared_by_name: string | null;
   /** Declared after the policy's window (`declare_within_days`). */
   late: boolean;
+  /** The insured value is over a policy limit (the server flags it on save). */
+  over_limit: boolean;
+  over_limit_kind: "per_shipment" | "annual" | null;
   cancel_reason: string | null;
   version: number;
   archived_at: string | null;
@@ -233,11 +236,12 @@ export interface DeclarationFilters {
   status?: DeclarationStatus;
 }
 
-/** MOCK: body of POST /insurance-declarations (values computed server-side from the policy). */
+/** create_insurance_declaration body (values are computed server-side from the policy). */
 export interface DeclarationCreate {
   policy_id: string;
   shipment_id: string;
-  shipment_ref: string;
+  /** Ignored: the server derives it from the shipment (the http adapter never sends it; the mock uses it as a fallback). */
+  shipment_ref?: string;
   buyer_name: string;
   origin: string;
   destination: string;
@@ -253,7 +257,7 @@ export interface DeclarationCreate {
 
 export type DeclarationUpdate = Partial<Omit<DeclarationCreate, "policy_id" | "shipment_id">>;
 
-/** MOCK: body of POST /insurance-declarations/{declaration_id}/transitions. */
+/** transition_insurance_declaration body. */
 export type DeclarationTransition =
   | { to: "declared" }
   | { to: "certified"; certificate_no: string }

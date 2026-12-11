@@ -306,7 +306,6 @@
       "declarations": "通知"
     },
     "showArchived": "アーカイブ済みを表示",
-    "readOnly": "証券を追加・変更できるのは、オーナーまたは管理者のみです。",
     "emptyTitle": "保険証券はまだありません",
     "added": "証券{no}を追加しました",
     "saved": "証券{no}を保存しました",
@@ -435,7 +434,32 @@
       "emptyTitle": "通知はありません",
       "empty": "出荷前に、包括予定の下で出荷を通知してください。",
       "emptyFiltered": "条件に一致する通知はありません。"
-    }
+    },
+    "readOnlyFinance": "財務の権限を持つ人のみ、証券と通知を追加・変更できます。",
+    "estimate": "概算",
+    "estimateNote": "これは概算です。保存すると EximFlow の数値に置き換わります。",
+    "restorePolicy": "証券を復元",
+    "restoredToast": "証券{no}を復元しました",
+    "reload": "再読み込み",
+    "staleNote": "他の方がこの通知を変更しました。再読み込みして、その内容を確認してください。",
+    "errors": {
+      "policy_terms_mismatch": "補償条件が証券の種類と合っていません。海上保険の証券には海上の条件、信用保険の証券には信用の条件が必要です。",
+      "policy_currency_mismatch": "証券の通貨を使用してください。",
+      "policy_no_taken": "この証券番号は別の証券で使われています。",
+      "policy_in_use": "未完了の通知または請求がこの証券を使っているため、アーカイブできません。",
+      "declaration_exists": "この出荷は、この証券ですでに通知されています。",
+      "policy_not_marine": "通知は、貨物海上保険の包括予定に基づいて行います。",
+      "policy_not_valid_on_date": "出港日が証券の有効期間外です。",
+      "freight_required": "運賃を入力してください。このインコタームズには運賃が含まれていません。",
+      "declaration_currency_mismatch": "証券の通貨で通知してください。",
+      "certificate_no_required": "保険会社が発行した証明書番号を入力してください。",
+      "declaration_transition_invalid": "この時点から、通知をその状態に変更することはできません。"
+    },
+    "overLimit": {
+      "per_shipment": "出荷ごとの限度額を超過",
+      "annual": "年間限度額を超過"
+    },
+    "stalePolicyNote": "他の方がこの証券を変更しました。再読み込みして、その内容を確認してください。"
   },
   "claims": {
     "title": "クレーム",
