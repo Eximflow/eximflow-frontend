@@ -91,6 +91,7 @@ const NAMESPACES = Object.keys(english) as Ns[];
  */
 const LATIN_ALLOWED = new Set([
   // Codes and identifiers
+  "IGST", "CGST", "SGST",
   "ETD {date}",
   "HS (WCO)",
   "{teu} TEU",

@@ -61,7 +61,9 @@
         "credit_note_voucher": "Chứng từ giấy báo có",
         "debit_note_voucher": "Chứng từ giấy báo nợ",
         "cancel_voucher": "Hủy chứng từ",
-        "export_masters": "Tên từ Tally"
+        "export_masters": "Tên từ Tally",
+        "purchase_voucher": "Chứng từ mua hàng",
+        "payment_voucher": "Chứng từ thanh toán"
       },
       "empty": "Chưa gửi gì tới Tally",
       "emptyFiltered": "Không có mục nào khớp với bộ lọc này.",
@@ -127,7 +129,19 @@
       "saved": "Đã lưu ánh xạ",
       "discard": "Hủy thay đổi",
       "conflict": "Có người khác vừa thay đổi ánh xạ. Tải lại để xem, rồi thực hiện lại thay đổi của bạn.",
-      "reload": "Tải lại"
+      "reload": "Tải lại",
+      "purchases": {
+        "title": "Mua hàng và thanh toán",
+        "purchaseLedger": "Sổ mua hàng",
+        "expenseLedger": "Sổ chi phí (hóa đơn dịch vụ)",
+        "inputIgst": "Sổ IGST đầu vào",
+        "inputCgst": "Sổ CGST đầu vào",
+        "inputSgst": "Sổ SGST đầu vào",
+        "inputTax": "Sổ thuế đầu vào",
+        "supplierGroup": "Nhóm nhà cung cấp",
+        "purchaseVoucher": "Loại chứng từ mua hàng",
+        "paymentVoucher": "Loại chứng từ thanh toán"
+      }
     },
     "keys": {
       "title": "Khóa cầu nối",
@@ -172,6 +186,48 @@
     },
     "tile": {
       "attention": "{count, plural, one {# cần xem} other {# cần xem}}"
+    },
+    "reviews": {
+      "title": "Khớp cần xem xét ({count})",
+      "heading": "Khớp cần xem xét",
+      "meta": "Tên Tally mà EximFlow không tự khớp được",
+      "showResolved": "Hiện mục đã xử lý",
+      "empty": "Không có gì cần xem xét. Tên trong Tally khớp với dữ liệu của bạn.",
+      "more": "Tải thêm",
+      "kind": {
+        "ledger": "Sổ cái",
+        "stock_item": "Mặt hàng tồn kho"
+      },
+      "reason": {
+        "ambiguous": "Có nhiều khả năng khớp",
+        "missing": "Không còn trong Tally"
+      },
+      "status": {
+        "linked": "Đã liên kết",
+        "ignored": "Đã bỏ qua"
+      },
+      "parent": "Trong {group}",
+      "candidateCount": "{count, plural, one {# ứng viên} other {# ứng viên}}",
+      "ignoreOnly": "EximFlow chưa liệt kê được các mặt hàng tồn kho trong Tally, nên mục này chỉ có thể bỏ qua.",
+      "link": "Liên kết",
+      "ignore": "Bỏ qua",
+      "cancel": "Hủy",
+      "linkTitle": "Liên kết “{name}”",
+      "candidates": "Các khả năng khớp",
+      "searchParty": "Hoặc tìm khách hàng hoặc nhà cung cấp khác",
+      "searchProduct": "Hoặc tìm sản phẩm khác",
+      "missingHelp": "Tên này không còn trong Tally. Hãy chọn tên hiện đang dùng ở đó.",
+      "refreshFirst": "Hãy làm mới tên từ Tally trước",
+      "tallyName": "Tên trong Tally",
+      "linkedTo": "Đã liên kết với {name}",
+      "ignoredToast": "Đã bỏ qua",
+      "errors": {
+        "noPermission": "Bạn không có quyền liên kết hoặc bỏ qua tên Tally.",
+        "closed": "Người khác đã xử lý mục này",
+        "alreadyLinked": "Bản ghi đó đã liên kết với một tên Tally khác",
+        "nameTaken": "Tên Tally đó đã liên kết với một bản ghi khác",
+        "nameUnknown": "Tên đó không có trong các tên mới nhất từ Tally: hãy làm mới tên trước"
+      }
     }
   },
   "title": "Nhập và xuất dữ liệu",
