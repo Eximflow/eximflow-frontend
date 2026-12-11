@@ -8,6 +8,7 @@
 import { useEffect, useId, useState } from "react";
 import { Button, Callout, Checkbox, DateTimeInput, Dialog, PartyPicker, PhoneInput, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { isApiError } from "@/lib/api/core/errors";
+import { usePort } from "@/lib/api/reference";
 import { useCreateTrip, useShipmentTrips, useUpdateTrip, type InlandTrip, type InlandTripLeg, type InlandTripStatus } from "@/lib/api/shipments";
 import { inlandPaperwork, portTimeZone, TRIP_FLOW, validateTrip } from "@/lib/api/shipments/logic";
 import { looseT, useShipT } from "../i18n";
@@ -27,13 +28,23 @@ interface Form {
   container_ids: string[];
   from_place: string;
   to_place: string;
+  to_postal_code: string;
+  /** `null` until the person types: a new pre-carriage trip then shows the port's region. */
+  to_region: string | null;
+  distance_km: string;
   planned_departure_at: string | null;
   status: InlandTripStatus;
   notes: string;
 }
 
 function initForm(trip: InlandTrip): Form {
-  return { leg: trip.leg, transporter_party_id: trip.transporter_party_id ?? "", transporter_name: trip.transporter_name ?? "", vehicle_number: trip.vehicle_number ?? "", driver_name: trip.driver_name ?? "", driver_phone: trip.driver_phone ?? "", consignment_note_no: trip.consignment_note_no ?? "", transport_permit_no: trip.transport_permit_no ?? "", transport_permit_valid_until: trip.transport_permit_valid_until, container_ids: trip.container_ids, from_place: trip.from_place, to_place: trip.to_place, planned_departure_at: trip.planned_departure_at, status: trip.status, notes: trip.notes ?? "" };
+  return { leg: trip.leg, transporter_party_id: trip.transporter_party_id ?? "", transporter_name: trip.transporter_name ?? "", vehicle_number: trip.vehicle_number ?? "", driver_name: trip.driver_name ?? "", driver_phone: trip.driver_phone ?? "", consignment_note_no: trip.consignment_note_no ?? "", transport_permit_no: trip.transport_permit_no ?? "", transport_permit_valid_until: trip.transport_permit_valid_until, container_ids: trip.container_ids, from_place: trip.from_place, to_place: trip.to_place, to_postal_code: trip.to_postal_code ?? "", to_region: trip.to_region ?? "", distance_km: trip.distance_km == null ? "" : String(trip.distance_km), planned_departure_at: trip.planned_departure_at, status: trip.status, notes: trip.notes ?? "" };
+}
+
+/** The distance as typed: blank is none; anything that is not a plain number stays NaN so validation catches it. */
+function distanceOf(v: string): number | null {
+  const s = v.trim();
+  return s ? Number(s) : null;
 }
 
 /** The request fields of a form (what create sends, and what an update is compared on). */
@@ -51,13 +62,19 @@ function toBody(f: Form) {
     container_ids: f.container_ids,
     from_place: f.from_place,
     to_place: f.to_place,
+    to_postal_code: f.to_postal_code.trim() || null,
+    to_region: (f.to_region ?? "").trim().toUpperCase() || null,
+    distance_km: distanceOf(f.distance_km),
     planned_departure_at: f.planned_departure_at,
     notes: f.notes || null,
   };
 }
 
+/** The sample region code in the format hint (a code, not a word to translate). */
+const REGION_EXAMPLE = "IN-GJ";
+
 /** Fields the dialog shows an error under; a server error on any other field goes in the form-level message. */
-const INLINE_FIELDS = new Set(["transporter_name", "vehicle_number", "transport_permit_no", "transport_permit_valid_until", "from_place", "to_place", "notes"]);
+const INLINE_FIELDS = new Set(["transporter_name", "vehicle_number", "transport_permit_no", "transport_permit_valid_until", "from_place", "to_place", "to_postal_code", "to_region", "distance_km", "notes"]);
 
 export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCtx; open: boolean; onClose: () => void; trip?: InlandTrip }) {
   const t = useShipT();
@@ -69,7 +86,7 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
   const init = (): Form =>
     trip
       ? initForm(trip)
-      : { leg: exportSide ? "pre_carriage" : "on_carriage", transporter_party_id: "", transporter_name: "", vehicle_number: "", driver_name: "", driver_phone: "", consignment_note_no: "", transport_permit_no: "", transport_permit_valid_until: null, container_ids: d.containers.map((c) => c.id), from_place: exportSide ? (d.place_of_receipt ?? "") : (d.pod ?? ""), to_place: exportSide ? (d.pol ?? "") : (d.place_of_delivery ?? ""), planned_departure_at: null, status: "planned", notes: "" };
+      : { leg: exportSide ? "pre_carriage" : "on_carriage", transporter_party_id: "", transporter_name: "", vehicle_number: "", driver_name: "", driver_phone: "", consignment_note_no: "", transport_permit_no: "", transport_permit_valid_until: null, container_ids: d.containers.map((c) => c.id), from_place: exportSide ? (d.place_of_receipt ?? "") : (d.pod ?? ""), to_place: exportSide ? (d.pol ?? "") : (d.place_of_delivery ?? ""), to_postal_code: "", to_region: null, distance_km: "", planned_departure_at: null, status: "planned", notes: "" };
   const [f, setF] = useState<Form>(init);
   const [tried, setTried] = useState(false);
   const trips = useShipmentTrips(ctx.id, { enabled: open });
@@ -90,13 +107,22 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
     // eslint-disable-next-line react-hooks/exhaustive-deps -- clear the last attempt's error when it opens
   }, [open]);
 
+  // A new pre-carriage trip of an export shipment starts with the port of loading's region (editable, shown until the
+  // person types); never the postal code or distance.
+  const port = usePort(open && !trip && exportSide ? d.pol : null);
+  const subdivision = port.data?.subdivision;
+  const prefill = !trip && exportSide && f.leg === "pre_carriage" && d.pol && subdivision ? `${d.pol.slice(0, 2)}-${subdivision}` : "";
+  const region = f.to_region ?? prefill;
+  const values: Form = { ...f, to_region: region };
+
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
   const country = (f.leg === "pre_carriage" ? d.pol : d.pod)?.slice(0, 2) ?? null;
   const paper = inlandPaperwork(country);
   const permitLabel = paper.permitKey ? l(`trip.permitLabel.${paper.permitKey}`, t("trip.permit")) : t("trip.permit");
   const noteLabel = l(`trip.noteLabel.${paper.noteKey}`, t("trip.noteLabel.default"));
+  const indian = paper.noteKey === "IN";
   const zone = portTimeZone(f.leg === "pre_carriage" ? d.pol : d.pod) ?? undefined;
-  const issues = validateTrip({ ...f, transporter_party_id: f.transporter_party_id || null, transport_permit_valid_until: f.transport_permit_valid_until }, { permitRequired: paper.permitRequired, permitLabel });
+  const issues = validateTrip({ ...f, to_region: region, distance_km: distanceOf(f.distance_km), transporter_party_id: f.transporter_party_id || null, transport_permit_valid_until: f.transport_permit_valid_until }, { permitRequired: paper.permitRequired, permitLabel });
   const cancelling = !!trip && f.status === "cancelled" && trip.status !== "cancelled";
   const reasonMissing = cancelling && !f.notes.trim();
   const apiError = create.error ?? update.error;
@@ -107,6 +133,7 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
     if (!tried) return undefined;
     const i = issues.find((x) => x.field === field);
     if (!i) return undefined;
+    if (i.code === "to_region_format") return t("trip.issue.to_region", { example: REGION_EXAMPLE });
     return i.code === "permit_required" ? t("trip.permitNeeded", { permit: permitLabel }) : l(`trip.issue.${field}`, l(`planning.issue.${i.code}`, i.message));
   };
 
@@ -114,7 +141,7 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
     e.preventDefault();
     setTried(true);
     if (issues.length || reasonMissing) return;
-    const body = toBody(f);
+    const body = toBody(values);
     const done = () => {
       toast(trip ? t("trip.saved") : t("trip.created"), { tone: "ok" });
       onClose();
@@ -153,6 +180,11 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
           <TextInput label={t("trip.from")} required value={f.from_place} onChange={(x) => set("from_place", x)} error={err("from_place")} />
           <TextInput label={t("trip.to")} required value={f.to_place} onChange={(x) => set("to_place", x)} error={err("to_place")} />
           <DateTimeInput label={t("trip.departure")} value={f.planned_departure_at} onChange={(x) => set("planned_departure_at", x)} timeZone={zone} />
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <TextInput label={indian ? t("trip.toPostalCode.IN") : t("trip.toPostalCode.default")} value={f.to_postal_code} onChange={(x) => set("to_postal_code", x)} mono autoComplete="postal-code" optional hint={indian ? t("trip.ewayInputsHint", { permit: permitLabel }) : undefined} error={err("to_postal_code")} />
+          <TextInput label={indian ? t("trip.toRegion.IN") : t("trip.toRegion.default")} value={region} onChange={(x) => set("to_region", x.toUpperCase())} mono optional hint={t("trip.toRegionHint", { example: REGION_EXAMPLE })} error={err("to_region")} />
+          <TextInput label={t("trip.distanceKm")} value={f.distance_km} onChange={(x) => set("distance_km", x)} inputMode="numeric" mono optional error={err("distance_km")} />
         </div>
         {paper.permitKey && (
           <fieldset className="m-0 grid gap-3 rounded-card border border-line p-3 sm:grid-cols-2">
