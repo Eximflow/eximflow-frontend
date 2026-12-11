@@ -10,6 +10,7 @@ import { resetDraftMock } from "@/lib/api/ai-drafts/mock";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { registrationsMock } from "@/lib/api/registrations";
 import { workspaceApi } from "@/lib/api/workspace";
+import { mockTenant } from "@/lib/api/workspace/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { applyCompanyAddressDraft, applyCompanyIdentityDraft, applyRegistrationDraft } from "../draft-adapters";
 
@@ -103,7 +104,10 @@ describe("company profile draft", () => {
     await waitFor(() => expect(legal()).toHaveValue("Harbour Spice Exports Private Limited"));
     expect(trade()).toHaveValue("Harbour Spice");
     expect(await screen.findByText("2 fields filled by AI")).toBeInTheDocument();
-    expect(screen.getAllByText(/Suggested by AI/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Suggested by AI/)).toHaveLength(2);
+    // Retyping a drafted field takes its mark away.
+    await user.type(trade(), "!");
+    await waitFor(() => expect(screen.getAllByText(/Suggested by AI/)).toHaveLength(1));
     expect((await workspaceApi().get()).legal_name).toBe("Meridian Exports Private Limited");
     expect(outcomes).toHaveLength(0);
     // Saving is the person's: it reports kept and changed.
@@ -111,7 +115,22 @@ describe("company profile draft", () => {
     await user.click(within(drawer).getByRole("button", { name: "Save Edit identity" }));
     await waitFor(() => expect(outcomes).toHaveLength(1));
     expect((await workspaceApi().get()).legal_name).toBe("Harbour Spice Exports Private Limited Ltd");
-    expect(outcomes[0]).toMatchObject({ status: "saved", kept: ["trade_name"], changed: ["legal_name"] });
+    expect(outcomes[0]).toMatchObject({ status: "saved", kept: [], changed: expect.arrayContaining(["legal_name", "trade_name"]) });
+  });
+
+  it("rows that belong to the other drawer are announced, not silently dropped", async () => {
+    // A company with no trade name: the address drawer's draft offers one it can't take.
+    answer("company_profile", COMPANY_FIELDS());
+    (mockTenant() as { trade_name: string | null }).trade_name = null;
+    const user = userEvent.setup();
+    render(<CompanyScreen />, { wrapper: Providers });
+    await user.click(await screen.findByRole("button", { name: "Edit registered address" }));
+    const drawer = await screen.findByRole("dialog", { name: "Edit registered address" });
+    await user.clear(within(drawer).getByRole("textbox", { name: /^City/ }));
+    await draftFromText();
+    fireEvent.click(await screen.findByRole("button", { name: /^Use \d+ fields?$/ }));
+    expect(await screen.findByText("1 field filled by AI")).toBeInTheDocument();
+    expect(await screen.findByText(/Trade name: not applied here\. Open “Edit identity”/)).toBeInTheDocument();
   });
 
   it("the address drawer takes the address parts only", async () => {
@@ -189,6 +208,18 @@ describe("registration draft", () => {
     await waitFor(() => expect(outcomes).toHaveLength(1));
     expect(outcomes[0]).toMatchObject({ status: "saved", changed: [] });
     expect(outcomes[0].kept).toEqual(expect.arrayContaining(["type_code", "number", "issuer", "valid_from"]));
+  });
+
+  it("a draft country with no type clears the type that no longer fits", async () => {
+    answer("registration", [field("country", "Country", "AE")]);
+    const { user, drawer } = await openDrawer();
+    await user.click(within(drawer).getByRole("combobox", { name: /^Type/ }));
+    await user.click((await screen.findAllByRole("option"))[0]);
+    const before = within(drawer).getByRole("combobox", { name: /^Type/ }).textContent;
+    expect(before).not.toMatch(/^\s*$/);
+    await draftFromText("Certificate");
+    fireEvent.click(await screen.findByRole("button", { name: /^Use \d+ fields?$/ }));
+    await waitFor(() => expect(within(drawer).getByRole("combobox", { name: /^Type/ }).textContent).not.toBe(before));
   });
 
   it("shows the labels of the registration reasons", async () => {

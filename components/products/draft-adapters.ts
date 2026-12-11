@@ -48,7 +48,19 @@ export function applyProductDraft(fields: readonly DraftField[], offered: readon
   }
   if (taken.has("hs_code") && !taken.has("hs_country") && !(form?.hs_country ?? "").trim()) {
     const c = offered.find((f) => f.path === "hs_country");
-    if (c) patch.hs_country = c.value.toUpperCase();
+    if (c) {
+      patch.hs_country = c.value.toUpperCase();
+      applied.push(c);
+    }
   }
   return { patch, applied };
+}
+
+/** The drafted fields still showing in the dialog: an applied field the person has retyped no longer says "Suggested by AI". */
+export function stillSuggested(applied: readonly DraftField[], form: ProductFormValues): DraftField[] {
+  return applied.filter((f) => {
+    const now = (form as unknown as Record<string, string>)[f.path] ?? "";
+    const was = f.path === "hs_code" ? normalizeHs(f.value) : f.path === "origin_country" || f.path === "hs_country" ? f.value.toUpperCase() : f.value;
+    return now === was;
+  });
 }

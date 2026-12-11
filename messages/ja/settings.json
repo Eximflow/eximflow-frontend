@@ -193,6 +193,7 @@
     "address": "登記住所",
     "addressMeta": "すべての書類に印字されます",
     "editAddress": "登記住所を編集",
+    "draftElsewhere": "{fields}: ここには反映されません。「{where}」を開いて、そちらで下書きしてください。",
     "money": "金額と時刻",
     "moneyMeta": "基準通貨、会計年度、タイムゾーン",
     "editMoney": "金額と時刻を編集",

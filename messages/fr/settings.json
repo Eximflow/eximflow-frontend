@@ -193,6 +193,7 @@
     "address": "Adresse du siège",
     "addressMeta": "Imprimée sur chaque document",
     "editAddress": "Modifier l’adresse du siège",
+    "draftElsewhere": "{fields} : non appliqué ici. Ouvrez « {where} » et préremplissez-le là.",
     "money": "Argent et temps",
     "moneyMeta": "Devise de référence, exercice, fuseau horaire",
     "editMoney": "Modifier l’argent et le temps",

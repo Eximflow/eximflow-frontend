@@ -11,7 +11,7 @@ import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { useT } from "@/lib/i18n";
 import { checkProductDraft, normalizeCas, normalizeHs, productCreate, PRODUCT_CATEGORIES, type ProductCategory } from "@/lib/api/products";
 import { useCreateProduct } from "@/lib/api/products/hooks";
-import { applyProductDraft, productDraftCurrent } from "./draft-adapters";
+import { applyProductDraft, productDraftCurrent, stillSuggested } from "./draft-adapters";
 import { useApiFieldErrors, issuesByField, useApiErrorText, useIssueText, useLooseT } from "./shared";
 
 interface Draft {
@@ -52,6 +52,8 @@ export function NewProductDialog({ open, onClose }: { open: boolean; onClose: ()
   const [server, setServer] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
 
+  // The HS code row starts unticked only because the backend caps HS confidence at 0.7 (HS_MAX_CONFIDENCE) and the review
+  // pre-ticks rows at >= LOW_CONFIDENCE (0.9): raise the cap or lower the threshold and the opt-in is gone.
   // The source and review dialogs render beside this dialog, not inside it: a dialog nested in a dialog closes its parent.
   const draft = useFormDraft({
     kind: "product",
@@ -180,9 +182,9 @@ export function NewProductDialog({ open, onClose }: { open: boolean; onClose: ()
                 {ui("ai.draft.button")}
               </Button>
             )}
-            {drafted.length > 0 && (
+            {stillSuggested(drafted, d).length > 0 && (
               <p data-testid="product-draft-suggested" className="m-0 text-[12.5px] text-ink-3">
-                {ui("ai.suggestedValue", { value: drafted.map((f) => f.label).join(", ") })}
+                {ui("ai.suggestedValue", { value: stillSuggested(drafted, d).map((f) => f.label).join(", ") })}
               </p>
             )}
           </div>

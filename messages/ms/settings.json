@@ -193,6 +193,7 @@
     "address": "Alamat berdaftar",
     "addressMeta": "Dicetak pada setiap dokumen",
     "editAddress": "Sunting alamat berdaftar",
+    "draftElsewhere": "{fields}: tidak digunakan di sini. Buka “{where}” dan draf di sana.",
     "money": "Wang dan masa",
     "moneyMeta": "Mata wang asas, tahun kewangan, zon masa",
     "editMoney": "Sunting wang dan masa",

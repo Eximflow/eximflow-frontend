@@ -193,6 +193,7 @@
     "address": "Alamat terdaftar",
     "addressMeta": "Dicetak pada setiap dokumen",
     "editAddress": "Ubah alamat terdaftar",
+    "draftElsewhere": "{fields}: tidak diterapkan di sini. Buka “{where}” dan susun di sana.",
     "money": "Uang dan waktu",
     "moneyMeta": "Mata uang dasar, tahun anggaran, zona waktu",
     "editMoney": "Ubah uang dan waktu",

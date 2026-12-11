@@ -76,7 +76,7 @@
         "no_valid_hs_code": "Không tìm thấy mã HS hợp lệ",
         "hs_suggest_unavailable": "Hiện chưa thể gợi ý mã HS",
         "registration_type_unknown": "Không nhận ra loại đăng ký này cho quốc gia này",
-        "registration_invalid": "Có nhưng số không qua kiểm tra của quốc gia"
+        "registration_invalid": "Đã tìm thấy, nhưng số không qua kiểm tra của quốc gia"
       },
       "source": {
         "description": "Chọn nguồn để soạn. Chỉ các trường trống được điền, và chưa có gì được lưu cho đến khi bạn lưu biểu mẫu.",

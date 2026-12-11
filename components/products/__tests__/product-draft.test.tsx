@@ -125,8 +125,12 @@ describe("product draft", () => {
     await user.click(within(review).getByRole("checkbox", { name: "Use the suggested HS code" }));
     fireEvent.click(within(review).getByRole("button", { name: /^Use \d+ fields?$/ }));
     // description has no input in the dialog: name, grade and the HS code are applied; the HS country comes with the code.
-    expect(await screen.findByText("3 fields filled by AI")).toBeInTheDocument();
-    expect(screen.getByTestId("product-draft-suggested")).toHaveTextContent("Suggested by AI: Name, Grade, HS code");
+    // The HS country counts too: it was taken from the draft.
+    expect(await screen.findByText("4 fields filled by AI")).toBeInTheDocument();
+    expect(screen.getByTestId("product-draft-suggested")).toHaveTextContent("Suggested by AI: Name, Grade, HS code, HS code country");
+    // A drafted value the person retypes stops claiming to be AI.
+    fireEvent.change(screen.getByRole("textbox", { name: /^Grade/ }), { target: { value: "Pharma" } });
+    expect(screen.getByTestId("product-draft-suggested")).toHaveTextContent("Suggested by AI: Name, HS code, HS code country");
     await waitFor(() => expect(screen.getByRole("combobox", { name: "HS code" })).toHaveValue("29054400"));
     expect(screen.getByRole("combobox", { name: /Country of the HS code/ })).toHaveValue("India");
   });
@@ -186,6 +190,30 @@ describe("product draft", () => {
     expect(await screen.findByText("AI is off for drafts")).toBeInTheDocument();
   });
 
+  it("hs_suggest_unavailable shows its label and the rest of the draft still applies", async () => {
+    answerWithSheet();
+    defineMockOp("create_ai_draft", async () =>
+      mockResponse({
+        draft_id: "55555555-5555-4555-8555-555555555556",
+        kind: "product",
+        fields: [field("name", "Name", "Sorbitol 70% Solution", 0.97)],
+        missing: [
+          { path: "hs_code", label: "HS code", reason: "hs_suggest_unavailable" },
+          { path: "hs_country", label: "HS code country", reason: "no_valid_hs_code" },
+        ],
+        run: { id: "66666666-6666-4666-8666-666666666667", model: "m", prompt_version: "product@1" },
+      } as never),
+    );
+    render(<NewProductDialog open onClose={vi.fn()} />, { wrapper: Providers });
+    await draftFromText();
+    const use = await screen.findByRole("button", { name: /^Use \d+ fields?$/ });
+    const review = use.closest("dialog") as HTMLElement;
+    expect(within(review).getByText("HS suggestion unavailable right now")).toBeInTheDocument();
+    expect(within(review).getByText("No valid HS code found")).toBeInTheDocument();
+    fireEvent.click(use);
+    await waitFor(() => expect(screen.getByRole("textbox", { name: /^Name/ })).toHaveValue("Sorbitol 70% Solution"));
+  });
+
   it("saving reports the draft as saved with kept and changed paths", async () => {
     answerWithSheet();
     const user = userEvent.setup();
@@ -233,7 +261,7 @@ describe("product adapters", () => {
     const offered = [...fields, f("hs_country", "in")];
     const r = applyProductDraft(fields, offered, { hs_country: "" });
     expect(r.patch).toEqual({ name: "Sorbitol", hs_code: "29054400", origin_country: "IN", hs_country: "IN" });
-    expect(r.applied.map((x) => x.path)).toEqual(["name", "hs_code", "origin_country"]);
+    expect(r.applied.map((x) => x.path)).toEqual(["name", "hs_code", "origin_country", "hs_country"]);
     // A country the person already chose stays.
     expect(applyProductDraft(fields, offered, { hs_country: "DE" }).patch).not.toHaveProperty("hs_country");
     // Without the HS code there is no HS country.
