@@ -7,6 +7,7 @@ import type {
   InteractionCreate,
   InteractionListQuery,
   InteractionPage,
+  InteractionUpdate,
   MergeFieldGroup,
   MessageCreate,
   MessageTemplate,
@@ -59,6 +60,12 @@ export interface MessagesApi {
   listInteractions(q: InteractionListQuery, signal?: AbortSignal): Promise<InteractionPage>;
   /** `POST /interactions` (log_interaction). */
   logInteraction(body: InteractionCreate, opts?: WriteOpts): Promise<Interaction>;
+  /** `GET /interactions/{id}` (get_interaction). */
+  getInteraction(id: string, signal?: AbortSignal): Promise<Interaction>;
+  /** `PATCH /interactions/{id}` (update_interaction) with If-Match: its author, within 7 days. */
+  updateInteraction(id: string, body: InteractionUpdate, ifMatch: string): Promise<Interaction>;
+  /** `DELETE /interactions/{id}` (archive_interaction) with If-Match: its author or `settings:manage`. */
+  archiveInteraction(id: string, ifMatch: string): Promise<void>;
 
   /** `GET /parties/{id}` (get_party): the party's name, country and language. */
   party(partyId: string, signal?: AbortSignal): Promise<PartyBrief>;

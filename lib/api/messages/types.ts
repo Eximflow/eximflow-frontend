@@ -25,6 +25,7 @@ export type TemplateRender = Schema<"TemplateRenderRead">;
 
 export type Interaction = Schema<"InteractionRead">;
 export type InteractionCreate = Schema<"InteractionCreate">;
+export type InteractionUpdate = Schema<"InteractionUpdate">;
 export type InteractionKind = Schema<"InteractionKind">;
 export type InteractionPage = Schema<"Page_InteractionRead_">;
 

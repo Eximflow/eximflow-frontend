@@ -854,6 +854,28 @@
       }
     }
   },
+  "freeTime": {
+    "title": "Temps de franchise",
+    "kind": {
+      "origin_detention": "Surestaries à l’origine",
+      "demurrage": "Surestaries à destination",
+      "combined": "Temps de franchise à destination"
+    },
+    "daysLeft": "{count, plural, =0 {Se termine aujourd’hui} one {# jour restant} other {# jours restants}}",
+    "daysOver": "{count, plural, one {# jour de dépassement} other {# jours de dépassement}}",
+    "stopped": "Arrêté",
+    "perDay": "{money}/jour",
+    "soFar": "{money} à ce jour",
+    "rateUnknown": "Tarif inconnu",
+    "totalLabel": "Coût à ce jour, tous conteneurs :",
+    "freeDays": "{count, plural, one {# jour de franchise} other {# jours de franchise}}",
+    "tone": {
+      "neutral": "en cours",
+      "warn": "bientôt terminé",
+      "block": "franchise dépassée",
+      "stopped": "arrêté"
+    }
+  },
   "freight": {
     "title": "Offres de fret",
     "lane": "{lane} · {count} × {equipment}",

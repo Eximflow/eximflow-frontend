@@ -1,13 +1,15 @@
 // HOM-03 Activity feed
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useT } from "@/lib/i18n";
 import { useNow } from "@/lib/use-now";
 import { getLocaleContext } from "@/lib/locale-context";
 import { useAiEnabled } from "@/lib/api/me";
 import { ListPage, useListState, type FilterField, type QuickFilter } from "@/components/patterns";
-import { Button } from "@/components/ui";
+import { Button, Segmented } from "@/components/ui";
+import { MyCallsPanel } from "@/components/messages/my-calls-panel";
 import { activityByDay, isAiEvent, type ActivityEvent } from "@/lib/api/operations";
 import { useActivity, useWorkspacePeople } from "@/lib/api/operations/hooks";
 import { ActivityRow } from "./activity-row";
@@ -15,7 +17,28 @@ import { dayLabel } from "./shared";
 
 const RECORD_TYPES = ["shipment", "sales_order", "purchase_order", "quotation", "invoice", "party", "document", "message_thread", "task", "letter_of_credit", "payment", "approval"] as const;
 
+/** HOM-03: the activity feed, plus a "My calls and meetings" tab (`?tab=calls`) listing what I logged across records. */
 export function ActivityScreen() {
+  const t = useT("home");
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const tab = params.get("tab") === "calls" ? "calls" : "feed";
+  const tabs = (
+    <Segmented
+      label={t("activityPage.tabsLabel")}
+      value={tab}
+      onChange={(k) => router.replace(k === "calls" ? `${pathname}?tab=calls` : pathname, { scroll: false })}
+      items={[
+        { key: "feed", label: t("activityPage.tabFeed") },
+        { key: "calls", label: t("myCalls.tab") },
+      ]}
+    />
+  );
+  return tab === "calls" ? <MyCallsPanel tabs={tabs} /> : <ActivityFeed tabs={tabs} />;
+}
+
+function ActivityFeed({ tabs }: { tabs: ReactNode }) {
   const t = useT("home");
   const ai = useAiEnabled();
   const people = useWorkspacePeople();
@@ -75,6 +98,7 @@ export function ActivityScreen() {
       savedViews={false}
       rememberView={false}
       searchPlaceholder={t("activityPage.search")}
+      toolbarExtra={tabs}
       loading={feed.query.isLoading}
       error={feed.query.error}
       onRetry={() => feed.query.refetch()}

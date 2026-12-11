@@ -344,6 +344,13 @@ export function isoWeekOf(day: string): string {
 
 /* ---------------- requirements ---------------- */
 
+/** Sum of the clocks' costs so far when they share one currency; null when none has a cost or currencies differ. */
+function freeTimeCostTotal(clocks: readonly Schema<"FreeTimeRead">[]): Schema<"MoneyOut"> | null {
+  const costs = clocks.flatMap((f) => (f.cost_so_far ? [f.cost_so_far] : []));
+  if (!costs.length || costs.some((c) => c.currency !== costs[0].currency)) return null;
+  return { amount: dec.sum(costs.map((c) => c.amount)), currency: costs[0].currency };
+}
+
 function requirementsOf(r: ShipmentRecord): ShipmentRequirements {
   return {
     shipment_id: r.row.id,
@@ -863,6 +870,7 @@ export const mockShipmentsApi: ShipmentsApi = {
       latest_position: r.positions[r.positions.length - 1] ?? null,
       free_time: r.free_time,
       free_time_ends: running[0] ?? null,
+      free_time_cost_total: freeTimeCostTotal(r.free_time),
       open_exceptions: r.exceptions.filter((e) => e.status === "open").length,
       subscriptions: r.subscriptions,
     });

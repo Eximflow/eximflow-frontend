@@ -854,6 +854,28 @@
       }
     }
   },
+  "freeTime": {
+    "title": "Freie Zeit",
+    "kind": {
+      "origin_detention": "Standgeld am Ursprung",
+      "demurrage": "Liegegeld am Bestimmungsort",
+      "combined": "Freie Zeit am Bestimmungsort"
+    },
+    "daysLeft": "{count, plural, =0 {Endet heute} one {# Tag übrig} other {# Tage übrig}}",
+    "daysOver": "{count, plural, one {# Tag überschritten} other {# Tage überschritten}}",
+    "stopped": "Angehalten",
+    "perDay": "{money}/Tag",
+    "soFar": "{money} bisher",
+    "rateUnknown": "Satz unbekannt",
+    "totalLabel": "Bisherige Kosten, alle Container:",
+    "freeDays": "{count, plural, one {# freier Tag} other {# freie Tage}}",
+    "tone": {
+      "neutral": "läuft",
+      "warn": "endet bald",
+      "block": "freie Zeit überschritten",
+      "stopped": "angehalten"
+    }
+  },
   "freight": {
     "title": "Frachtangebote",
     "lane": "{lane} · {count} × {equipment}",

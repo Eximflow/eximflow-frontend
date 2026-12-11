@@ -854,6 +854,28 @@
       }
     }
   },
+  "freeTime": {
+    "title": "المهلة المجانية",
+    "kind": {
+      "origin_detention": "غرامة احتجاز في بلد المنشأ",
+      "demurrage": "غرامة تأخير في الوجهة",
+      "combined": "المهلة المجانية في الوجهة"
+    },
+    "daysLeft": "{count, plural, =0 {تنتهي اليوم} one {متبقٍ يوم واحد} two {متبقٍ يومان} few {متبقٍ # أيام} many {متبقٍ # يومًا} other {متبقٍ # يوم}}",
+    "daysOver": "{count, plural, one {تجاوز يوم واحد} two {تجاوز يومين} few {تجاوز # أيام} many {تجاوز # يومًا} other {تجاوز # يوم}}",
+    "stopped": "متوقفة",
+    "perDay": "{money} في اليوم",
+    "soFar": "{money} حتى الآن",
+    "rateUnknown": "السعر غير معروف",
+    "totalLabel": "التكلفة حتى الآن لكل الحاويات:",
+    "freeDays": "{count, plural, one {يوم مجاني واحد} two {يومان مجانيان} few {# أيام مجانية} many {# يومًا مجانيًا} other {# يوم مجاني}}",
+    "tone": {
+      "neutral": "جارية",
+      "warn": "تنتهي قريبًا",
+      "block": "تجاوزت المهلة المجانية",
+      "stopped": "متوقفة"
+    }
+  },
   "freight": {
     "title": "عروض أسعار الشحن",
     "lane": "{lane} · {count} × {equipment}",
