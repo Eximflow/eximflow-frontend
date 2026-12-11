@@ -1,4 +1,4 @@
-import type { MoneyAtRisk, MoneyAtRiskKind, MoneyAtRiskParams } from "./types";
+import type { MoneyAtRisk, MoneyAtRiskDraftBody, MoneyAtRiskDraftResult, MoneyAtRiskKind, MoneyAtRiskParams } from "./types";
 
 /**
  * Money at risk (HOM-04). `list` needs `finance:read`, `refresh` needs `finance:write` (403 otherwise). `kinds`
@@ -8,4 +8,11 @@ import type { MoneyAtRisk, MoneyAtRiskKind, MoneyAtRiskParams } from "./types";
 export interface MoneyAtRiskApi {
   list(params?: MoneyAtRiskParams, signal?: AbortSignal): Promise<MoneyAtRisk>;
   refresh(kinds?: readonly MoneyAtRiskKind[]): Promise<MoneyAtRisk>;
+  // --- #248 (marked block) ---
+  /**
+   * "Draft next step" for one live item (`finance:write`): creates an approval that waits in Approvals, nothing is
+   * sent. 404 `item_not_found` (no longer at risk), 422 `no_contact` (no contact with that channel), 422
+   * `party_unavailable` (archived or foreign party), 403 without `finance:write`. No Idempotency-Key.
+   */
+  draft(itemKey: string, body: MoneyAtRiskDraftBody): Promise<MoneyAtRiskDraftResult>;
 }

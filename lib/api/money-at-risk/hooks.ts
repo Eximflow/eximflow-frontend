@@ -34,3 +34,12 @@ export function useRefreshMoneyAtRisk() {
     },
   });
 }
+
+// --- #248 (marked block) ---
+/**
+ * "Draft next step": the answer is an approval waiting in Approvals, nothing is sent. The list stays as it is (the
+ * item is still at risk); Approvals and the dashboard refetch.
+ */
+export function useDraftMoneyAtRisk() {
+  return useOpMutation("draft_money_at_risk", { invalidate: [["approvals"], ["dashboards"]], retry: false });
+}
