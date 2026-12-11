@@ -5,11 +5,20 @@ import Link from "next/link";
 import { useState } from "react";
 import { subjectHref } from "@/components/shell/subject-links";
 import { Button, Callout, Checkbox, CurrencyPicker, DateInput, MoneyInput, Select, TextInput, Textarea, useToast } from "@/components/ui";
-import { MANUAL_STATUSES, incentiveUpdateProblem, nextStatuses, useCreateIncentive, useUpdateIncentive, type Incentive, type IncentiveStatus } from "@/lib/api/incentives";
+import { MANUAL_STATUSES, claimUpdateBody, incentiveUpdateProblem, nextStatuses, useCreateIncentive, useUpdateIncentive, type Incentive, type IncentiveStatus } from "@/lib/api/incentives";
 import { useShipmentRefs } from "@/lib/api/payments";
 import { packTerm } from "@/lib/packs";
+import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Dialog, StatusPill, useHomePack, useMoneyT, useProceedsT, useWorkspaceDay } from "../shared";
+
+/** Where a claimed amount came from: copied from the recorded shipping bill, or typed by a person. Nothing for no amount. */
+export function ClaimSource({ claim: c }: { claim: Pick<Incentive, "claimed_amount" | "claimed_amount_source" | "declaration_ref" | "amounts_visible"> }) {
+  const t = useProceedsT();
+  if (!c.amounts_visible || c.claimed_amount === null) return null;
+  const label = c.claimed_amount_source === "declaration" ? t("incentive.source.declaration", { ref: c.declaration_ref ?? "" }) : c.claimed_amount_source === "person" ? t("incentive.source.person") : null;
+  return label ? <span className="text-[11.5px] text-ink-4">{label}</span> : null;
+}
 
 export const claimTone = (s: IncentiveStatus) => (s === "received" ? "ok" : s === "blocked" || s === "rejected" ? "block" : s === "expired" ? "neutral" : s === "eligible" ? "info" : "warn");
 
@@ -37,19 +46,11 @@ export function UpdateClaimDialog({ claim: c, readOnly, onClose }: { claim: Ince
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const currency = c.currency ?? "";
+  const fromShippingBill = c.claimed_amount_source === "declaration" && c.claimed_amount !== null;
   const factsChanged = JSON.stringify(facts) !== JSON.stringify(c.declaration_data ?? {});
 
-  const body = {
-    ...(status !== c.status ? { status } : {}),
-    claimed_amount: claimed || null,
-    received_amount: received || null,
-    scrip_ref: scrip.trim() || null,
-    claim_deadline: deadline,
-    declaration_ref: declRef.trim() || null,
-    declaration_date: declDate,
-    notes: notes.trim() || null,
-    ...(factsChanged ? { declaration_data: facts } : {}),
-  };
+  const body = claimUpdateBody(c, { status, claimed, received, scrip, deadline, declRef, declDate, notes, facts });
+  const claimedChanged = "claimed_amount" in body;
   // Blockers are re-checked by the server with the new facts; until then the current ones stand.
   const p = incentiveUpdateProblem(c, body, factsChanged ? [] : c.blockers);
   const err = (f: string) => (touched && p?.field === f ? tm(`rules.${p.key}`, p.params ?? {}) : undefined);
@@ -120,7 +121,7 @@ export function UpdateClaimDialog({ claim: c, readOnly, onClose }: { claim: Ince
             hint={!MANUAL_STATUSES.has(c.status) ? t("incentive.statusComputedHint") : undefined}
           />
           <DateInput label={t("incentive.claimDeadline")} value={deadline} onChange={setDeadline} />
-          <MoneyInput label={t("incentive.claimed")} optional currencyLocked value={{ amount: claimed, currency }} onChange={(m) => setClaimed(m.amount)} error={err("claimed_amount")} />
+          <MoneyInput label={t("incentive.claimed")} optional currencyLocked value={{ amount: claimed, currency }} onChange={(m) => setClaimed(m.amount)} error={err("claimed_amount")} hint={fromShippingBill && claimedChanged && claimed !== "" ? t("incentive.source.replaceHint", { amount: formatMoney({ amount: c.claimed_amount!, currency }, { display: "code" }) }) : undefined} />
           <MoneyInput label={t("incentive.receivedAmount")} optional currencyLocked value={{ amount: received, currency }} onChange={(m) => setReceived(m.amount)} error={err("received_amount")} hint={status === "received" ? t("incentive.receivedHint") : undefined} />
           <TextInput className="sm:col-span-2" label={t("incentive.scrip")} optional mono value={scrip} onChange={setScrip} />
         </fieldset>

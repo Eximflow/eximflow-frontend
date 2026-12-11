@@ -573,6 +573,23 @@
       "quotation": "Open the quotation",
       "purchase_order": "Open the purchase order"
     },
+    "purpose": {
+      "label": "Purpose",
+      "placeholder": "Choose what the letter is for",
+      "hint": "Each purpose is kept as its own letter.",
+      "options": {
+        "bill_submission": "Bill submission",
+        "irm_realisation": "IRM realisation",
+        "edpms_closure": "EDPMS closure"
+      }
+    },
+    "fix": {
+      "parties": "Open the shipment's parties",
+      "cargo": "Open the shipment's cargo",
+      "customs": "Open the shipment's customs",
+      "irm": "Open inward remittances",
+      "dg": "Open the dangerous goods declaration"
+    },
     "preview": "Preview",
     "previewLabel": "Preview of the draft",
     "previewEmpty": "Choose the record to see the draft.",
@@ -1655,6 +1672,19 @@
     },
     "started": "Legalisation started.",
     "notFound": "This legalisation job is no longer on the shipment."
+  },
+  "errors": {
+    "forwarder_required": "This shipment has neither a forwarder nor a booked carrier. Add one on the shipment's parties, then draft the letter again.",
+    "unvalued_lines": "A line has no amount, so this document can't be drafted. Enter an amount on every line, then draft it again.",
+    "packing_material_required": "The shipment's packing material isn't set. Set it on the shipment's parties (wood treated to ISPM 15, or no wood), then draft the declaration again.",
+    "dangerous_goods_present": "A line on this shipment carries dangerous goods data, so a non-hazardous cargo declaration can't be drafted. Draft the dangerous goods declaration instead.",
+    "customs_broker_required": "This shipment has no customs broker. Add one on the shipment's parties, then draft the letter of authority again.",
+    "shipping_bill_required": "This shipment has no shipping bill number yet. Enter it on the customs tab, then draft the letter again.",
+    "no_remittance_allocated": "No inward remittance is allocated to this shipment yet. Allocate an inward remittance to it, then draft the letter again.",
+    "doc_type_not_offered": "This document is offered only for companies in some countries, and yours isn't one of them.",
+    "purpose_required": "Choose what the letter is for.",
+    "purpose_unknown": "That purpose isn't available. Choose one from the list.",
+    "purpose_not_supported": "This document has no purpose. Choose another document type or reload the page."
   },
   "outOfDate": {
     "badge": "Out of date",

@@ -190,6 +190,19 @@ export function QuotationScreen({ id }: { id: string }) {
             <div className="flex flex-col gap-2">
               <ChainStrip links={chain} />
               {!editable && !q.archived_at && q.status !== "draft" && <Banner tone="neutral">{t("quotation.readOnly", { status: tx(`status.${q.status}`) })}</Banner>}
+              {q.source_approval_id && (
+                <Banner
+                  tone="neutral"
+                  icon={<AiMark size={14} />}
+                  action={
+                    <Link href={`/approvals?id=${q.source_approval_id}`} className="inline-flex min-h-11 items-center rounded-control px-1 font-medium text-action hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                      {t("quotation.openApproval")}
+                    </Link>
+                  }
+                >
+                  {t("quotation.fromApproval")}
+                </Banner>
+              )}
               {q.margin_approval?.required && (
                 <Banner tone={q.margin_approval.status === "requested" ? "warn" : "block"}>
                   {q.margin_approval.status === "requested" ? t("quotation.marginRequested", { floor: q.margin_approval.floor_pct ?? "—" }) : t("quotation.marginBelow", { floor: q.margin_approval.floor_pct ?? "—" })}

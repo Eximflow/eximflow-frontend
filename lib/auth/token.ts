@@ -7,6 +7,7 @@
  * you signed in; Clerk refreshes its own tokens.
  */
 import type { Problem } from "@/lib/api/core/errors";
+import { fakeSubject } from "./demo-subjects";
 
 export type TokenSource = () => Promise<string | null>;
 
@@ -66,9 +67,9 @@ export function emitUnauthenticated(problem: Problem): void {
  */
 export const onSessionExpired = onUnauthenticated;
 
-/** Build the demo bearer the backend's fake auth accepts: `fake:<org>:<subject>`. */
+/** Build the demo bearer the backend's fake auth accepts: `fake:<org>:<prefix><person>` (the prefix is per workspace). */
 export function demoToken(subject: string, org = DEMO_ORG): string {
-  return `fake:${org}:${subject}`;
+  return `fake:${org}:${fakeSubject(subject, org)}`;
 }
 
 export const DEMO_ORG = "org_demo_meridian";

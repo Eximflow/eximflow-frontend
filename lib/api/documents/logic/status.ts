@@ -120,6 +120,15 @@ export const COMPOSE_TYPES: readonly { type: ComposeDocType; subject: "shipment"
   { type: "VGM", subject: "shipment" },
   { type: "COO", subject: "shipment" },
   { type: "DGD", subject: "shipment" },
+  // new document types
+  { type: "CUSTOMS_INV", subject: "shipment" },
+  { type: "SLI", subject: "shipment" },
+  { type: "NON_HAZ", subject: "shipment" },
+  { type: "NWPD", subject: "shipment" },
+  { type: "EVD", subject: "shipment" },
+  { type: "CB_AUTH", subject: "shipment" },
+  { type: "AD_LETTER", subject: "shipment" },
+  // end new document types
   { type: "INS", subject: "shipment" },
   { type: "LC_COVER", subject: "shipment" },
   { type: "DRAFT", subject: "shipment" },

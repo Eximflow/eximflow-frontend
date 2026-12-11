@@ -573,6 +573,23 @@
       "quotation": "Ouvrir le devis",
       "purchase_order": "Ouvrir le bon de commande"
     },
+    "purpose": {
+      "label": "Objet",
+      "placeholder": "Choisissez à quoi sert la lettre",
+      "hint": "Chaque objet est conservé comme une lettre distincte.",
+      "options": {
+        "bill_submission": "Remise des documents",
+        "irm_realisation": "Réalisation du transfert IRM",
+        "edpms_closure": "Clôture dans l’EDPMS"
+      }
+    },
+    "fix": {
+      "parties": "Ouvrir les parties de l’expédition",
+      "cargo": "Ouvrir la cargaison de l’expédition",
+      "customs": "Ouvrir la douane de l’expédition",
+      "irm": "Ouvrir les transferts reçus",
+      "dg": "Ouvrir la déclaration de marchandises dangereuses"
+    },
     "preview": "Aperçu",
     "previewLabel": "Aperçu du brouillon",
     "previewEmpty": "Choisissez l’enregistrement pour voir le brouillon.",
@@ -1655,6 +1672,19 @@
     },
     "started": "Légalisation lancée.",
     "notFound": "Ce dossier de légalisation n'est plus sur l'expédition."
+  },
+  "errors": {
+    "forwarder_required": "Cette expédition n’a ni transitaire ni transporteur réservé. Ajoutez-en un dans les parties de l’expédition, puis rédigez de nouveau la lettre.",
+    "unvalued_lines": "Une ligne n’a pas de montant, ce document ne peut donc pas être rédigé. Saisissez un montant sur chaque ligne, puis rédigez-le de nouveau.",
+    "packing_material_required": "Le matériau d’emballage de l’expédition n’est pas renseigné. Renseignez-le dans les parties de l’expédition (bois traité selon la NIMP 15, ou sans bois), puis rédigez de nouveau la déclaration.",
+    "dangerous_goods_present": "Une ligne de cette expédition porte des données de marchandises dangereuses : une déclaration de cargaison non dangereuse ne peut pas être rédigée. Rédigez plutôt la déclaration de marchandises dangereuses.",
+    "customs_broker_required": "Cette expédition n’a pas de commissionnaire en douane. Ajoutez-en un dans les parties de l’expédition, puis rédigez de nouveau la lettre d’autorisation.",
+    "shipping_bill_required": "Cette expédition n’a pas encore de numéro de shipping bill. Saisissez-le dans l’onglet Douane, puis rédigez de nouveau la lettre.",
+    "no_remittance_allocated": "Aucun transfert reçu n’est encore affecté à cette expédition. Affectez-lui un transfert reçu, puis rédigez de nouveau la lettre.",
+    "doc_type_not_offered": "Ce document n’est proposé qu’aux entreprises de certains pays, et le vôtre n’en fait pas partie.",
+    "purpose_required": "Choisissez à quoi sert la lettre.",
+    "purpose_unknown": "Cet objet n’est pas disponible. Choisissez-en un dans la liste.",
+    "purpose_not_supported": "Ce document n’a pas d’objet. Choisissez un autre type de document ou rechargez la page."
   },
   "outOfDate": {
     "badge": "Obsolète",

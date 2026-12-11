@@ -312,6 +312,11 @@
       "invoice_value": "Valor da fatura declarado",
       "invoice_currency": "Moeda da fatura declarada",
       "drawback_sr_no": "Número de série do drawback"
+    },
+    "source": {
+      "declaration": "Do shipping bill {ref}",
+      "person": "Digitado",
+      "replaceHint": "Digitar um valor substitui o do shipping bill ({amount}); alterações posteriores no shipping bill não vão atualizá-lo."
     }
   },
   "scrip": {

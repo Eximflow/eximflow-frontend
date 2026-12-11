@@ -84,7 +84,7 @@ describe("/me in mock mode", () => {
   });
   it("lists workspaces with the current one marked", async () => {
     const ws = await callOp("list_my_workspaces");
-    expect(ws.map((w) => w.name)).toEqual(["Meridian Exports", "Nordhafen Handel"]);
+    expect(ws.map((w) => w.name)).toEqual(["Meridian Exports", "Nordhafen Handel", "Harbourline Trading", "Lakeshore Industrial Supply", "Gulfgate General Trading"]);
     expect(ws[0].is_current).toBe(true);
   });
   it("loads through useMe", async () => {

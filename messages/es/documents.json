@@ -573,6 +573,23 @@
       "quotation": "Abrir la cotización",
       "purchase_order": "Abrir la orden de compra"
     },
+    "purpose": {
+      "label": "Finalidad",
+      "placeholder": "Elija para qué es la carta",
+      "hint": "Cada finalidad se guarda como una carta propia.",
+      "options": {
+        "bill_submission": "Presentación de documentos",
+        "irm_realisation": "Realización de la remesa IRM",
+        "edpms_closure": "Cierre en EDPMS"
+      }
+    },
+    "fix": {
+      "parties": "Abrir las partes del embarque",
+      "cargo": "Abrir la carga del embarque",
+      "customs": "Abrir la aduana del embarque",
+      "irm": "Abrir las remesas recibidas",
+      "dg": "Abrir la declaración de mercancías peligrosas"
+    },
     "preview": "Vista previa",
     "previewLabel": "Vista previa del borrador",
     "previewEmpty": "Elige el registro para ver el borrador.",
@@ -1655,6 +1672,19 @@
     },
     "started": "Legalización iniciada.",
     "notFound": "Este trámite de legalización ya no está en el embarque."
+  },
+  "errors": {
+    "forwarder_required": "Este embarque no tiene transitario ni transportista reservado. Añada uno en las partes del embarque y vuelva a redactar la carta.",
+    "unvalued_lines": "Una línea no tiene importe, así que no se puede redactar este documento. Indique un importe en cada línea y vuelva a redactarlo.",
+    "packing_material_required": "No se ha fijado el material de embalaje del embarque. Fíjelo en las partes del embarque (madera tratada según NIMF 15, o sin madera) y vuelva a redactar la declaración.",
+    "dangerous_goods_present": "Una línea de este embarque tiene datos de mercancías peligrosas, así que no se puede redactar una declaración de carga no peligrosa. Redacte en su lugar la declaración de mercancías peligrosas.",
+    "customs_broker_required": "Este embarque no tiene representante aduanero. Añada uno en las partes del embarque y vuelva a redactar la carta de autorización.",
+    "shipping_bill_required": "Este embarque aún no tiene número de shipping bill. Indíquelo en la pestaña de aduana y vuelva a redactar la carta.",
+    "no_remittance_allocated": "Aún no hay ninguna remesa recibida asignada a este embarque. Asígnele una remesa recibida y vuelva a redactar la carta.",
+    "doc_type_not_offered": "Este documento solo se ofrece a empresas de algunos países, y el de su empresa no es uno de ellos.",
+    "purpose_required": "Elija para qué es la carta.",
+    "purpose_unknown": "Esa finalidad no está disponible. Elija una de la lista.",
+    "purpose_not_supported": "Este documento no tiene finalidad. Elija otro tipo de documento o recargue la página."
   },
   "outOfDate": {
     "badge": "Desactualizado",

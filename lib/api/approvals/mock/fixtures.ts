@@ -10,6 +10,7 @@ import { ACTION_LABELS, APPROVAL_STATUS_LABELS, AUTOMATION_NAMES, RECIPIENT_CLAS
 import { fixtureId } from "@/lib/api/autonomy/mock/actor";
 import { POLICY_IDS } from "@/lib/api/autonomy/mock/fixtures";
 import { AI_PARTIES as P, type MockParty } from "@/lib/api/autonomy/mock/parties";
+import { sid } from "@/lib/api/sales/fixtures/directory";
 import { MEMORY_IDS } from "@/lib/api/memory/mock/fixtures";
 import type { Approval, ApprovalLimits, ApprovalStatus, FindingRead, OutboxItemRead } from "../types";
 
@@ -40,6 +41,7 @@ export const APPROVAL_IDS = {
   rejected: fixtureId(0xa1, 35),
   undone: fixtureId(0xa1, 36),
   expired: fixtureId(0xa1, 37),
+  quotationDrafted: fixtureId(0xa1, 38),
 } as const;
 
 export const SHIPMENT_IDS: Record<string, string> = {
@@ -360,6 +362,14 @@ function decidedSeeds(): Seed[] {
       payload: { body: "Olá Rafael, could you send the copy of the import declaration for EXP-0402?" },
       reasoning: { trigger: "Declaration copy not received", reasoning: "Needed for the export incentive claim.", if_approved: "Emails Rafael Lima." },
       confidence: "0.9100", createdAgo: 3 * DAY, expiresIn: -2 * HOUR, reason: "always_ask", policyId: POLICY_IDS.remindersOther, status: "expired", decidedAgo: 2 * HOUR,
+    },
+    {
+      // The approval behind the Purser-drafted quotation QT-26-0125 (its `source_approval_id`, #255).
+      id: A.quotationDrafted, automation: "purser", action: "change_buyer_commitment", desk: null, subject: { type: "quotation", id: sid("q", 5), ref: "QT-26-0125" },
+      summary: "Draft quotation QT-26-0125 from the buyer's enquiry",
+      payload: { quotation_ref: "QT-26-0125", note: "Drafted with Purser; prices from the last sales order." },
+      reasoning: { trigger: "You asked Purser to draft a quotation from the enquiry", reasoning: "Lines and prices follow the enquiry and the last order price.", if_approved: "Creates a draft quotation for you to review and send." },
+      confidence: "0.9400", createdAgo: 1 * DAY + 20 * MIN, reason: "never_automatic", trigger: "person", status: "approved", decidedBy: ASHA, decidedAgo: 1 * DAY,
     },
   ];
 }

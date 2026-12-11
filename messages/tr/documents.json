@@ -573,6 +573,23 @@
       "quotation": "Teklifi aç",
       "purchase_order": "Satın alma siparişini aç"
     },
+    "purpose": {
+      "label": "Amaç",
+      "placeholder": "Mektubun ne için olduğunu seçin",
+      "hint": "Her amaç ayrı bir mektup olarak saklanır.",
+      "options": {
+        "bill_submission": "Belge sunumu",
+        "irm_realisation": "IRM havalesinin tahsili",
+        "edpms_closure": "EDPMS kapatma"
+      }
+    },
+    "fix": {
+      "parties": "Sevkiyatın taraflarını aç",
+      "cargo": "Sevkiyatın yükünü aç",
+      "customs": "Sevkiyatın gümrüğünü aç",
+      "irm": "Gelen havaleleri aç",
+      "dg": "Tehlikeli mal beyanını aç"
+    },
     "preview": "Önizleme",
     "previewLabel": "Taslağın önizlemesi",
     "previewEmpty": "Taslağı görmek için kaydı seçin.",
@@ -1655,6 +1672,19 @@
     },
     "started": "Tasdik süreci başlatıldı.",
     "notFound": "Bu tasdik süreci artık sevkiyatta değil."
+  },
+  "errors": {
+    "forwarder_required": "Bu sevkiyatta ne nakliye komisyoncusu ne de rezerve edilmiş taşıyıcı var. Sevkiyatın taraflarına birini ekleyin, sonra mektubu yeniden taslak olarak hazırlayın.",
+    "unvalued_lines": "Bir satırın tutarı yok, bu yüzden bu belgenin taslağı hazırlanamıyor. Her satıra tutar girin, sonra yeniden hazırlayın.",
+    "packing_material_required": "Sevkiyatın ambalaj malzemesi ayarlanmamış. Sevkiyatın taraflarında ayarlayın (ISPM 15'e göre işlem görmüş ahşap ya da ahşapsız), sonra beyanı yeniden taslak olarak hazırlayın.",
+    "dangerous_goods_present": "Bu sevkiyatın bir satırında tehlikeli mal verisi var, bu yüzden tehlikeli olmayan yük beyanı hazırlanamıyor. Bunun yerine tehlikeli mal beyanını taslak olarak hazırlayın.",
+    "customs_broker_required": "Bu sevkiyatta gümrük müşaviri yok. Sevkiyatın taraflarına birini ekleyin, sonra yetki mektubunu yeniden taslak olarak hazırlayın.",
+    "shipping_bill_required": "Bu sevkiyatın henüz shipping bill (SB) numarası yok. Gümrük sekmesine girin, sonra mektubu yeniden taslak olarak hazırlayın.",
+    "no_remittance_allocated": "Bu sevkiyata henüz gelen havale tahsis edilmedi. Ona bir gelen havale tahsis edin, sonra mektubu yeniden taslak olarak hazırlayın.",
+    "doc_type_not_offered": "Bu belge yalnızca bazı ülkelerdeki şirketlere sunuluyor, şirketinizin ülkesi bunların arasında değil.",
+    "purpose_required": "Mektubun ne için olduğunu seçin.",
+    "purpose_unknown": "Bu amaç kullanılamıyor. Listeden birini seçin.",
+    "purpose_not_supported": "Bu belgenin amacı yok. Başka bir belge türü seçin ya da sayfayı yenileyin."
   },
   "outOfDate": {
     "badge": "Güncel değil",

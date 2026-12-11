@@ -412,7 +412,8 @@
       "gross": "総重量",
       "volume": "容積",
       "value": "金額",
-      "marks": "荷印と番号"
+      "marks": "荷印と番号",
+      "taxRate": "税率"
     },
     "totals": {
       "title": "合計",
@@ -440,8 +441,12 @@
       "net_over_gross": "正味重量が総重量を超えています。",
       "negative": "マイナスの値は入力できません。",
       "not_a_number": "数値を入力してください。",
-      "hs_code_format": "HSコードは6〜10桁の数字です（例：3204.17、32041700）。"
-    }
+      "hs_code_format": "HSコードは6〜10桁の数字です（例：3204.17、32041700）。",
+      "tax_rate_range": "0〜100の税率を、小数点以下4桁まで入力してください"
+    },
+    "taxRateLabel": "税率 %",
+    "taxRateHint": "お客様の国でこの商品に適用されるGST、VAT、または売上税の税率",
+    "taxRateNotStated": "未記載"
   },
   "milestones": {
     "addTitle": "マイルストーンを追加",
@@ -1021,7 +1026,6 @@
     },
     "marginCosted": "見積どおりの粗利",
     "marginActual": "これまでの粗利",
-    "needsRate": "為替レートが必要です",
     "importNote": "輸入の買掛金は、仕入の買掛金が届くまで手入力で記録します。お金のステータスは{state}です。ステータスの変更から移動してください。",
     "scroll": "表（横にスクロールできます）"
   },
