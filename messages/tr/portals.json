@@ -34,7 +34,7 @@
       "sharedBy": "{company} tarafından paylaşıldı",
       "expires": "Bu sayfa {date} tarihine kadar kullanılabilir",
       "download": "İndir",
-      "progress": "Yolculuğun {pct}% tamamlandı",
+      "progress": "Yolculuğun %{pct} kadarı tamamlandı",
       "expired": "Bu bağlantının süresi doldu. Yeni bir tane için {company} ile iletişime geçin.",
       "expiredGeneric": "Bu bağlantının süresi doldu. Yeni bir tane için göndericiye başvurun.",
       "revoked": "Bu bağlantı gönderici tarafından kapatıldı.",
@@ -68,7 +68,7 @@
       "shipment_required": "Paylaşılacak sevkiyatı seçin.",
       "recipient_required": "Bağlantının kimin için olduğunu yazın.",
       "email_invalid": "E-posta adresini kontrol edin.",
-      "expiry_required": "Bağlantının ne zaman süreceğini seçin.",
+      "expiry_required": "Bağlantının ne zaman sona ereceğini seçin.",
       "expiry_too_soon": "Bağlantı en az bir saat açık kalmalı.",
       "expiry_too_far": "Bağlantıların süresi 90 gün içinde dolar.",
       "documents_required": "En az bir belge seçin.",
@@ -103,7 +103,7 @@
     "new": "Yeni paylaşım bağlantısı",
     "newForShipment": "{ref} için yeni bağlantı",
     "emptyTitle": "Paylaşım bağlantısı yok",
-    "empty": "Bir alıcıya, aracıya ya da bankaya bir sevkiyata ya da seçilen belgelere salt okunur bir bağlantı verin.",
+    "empty": "Bir alıcıya, gümrük müşavirine ya da bankaya bir sevkiyata ya da seçilen belgelere salt okunur bir bağlantı verin.",
     "docCount": "{count, plural, one {# belge} other {# belge}}",
     "withValues": "değerlerle",
     "col": {
@@ -180,7 +180,7 @@
     },
     "actions": {
       "upload": "Belge yükle",
-      "recordMilestone": "Milestone güncelle",
+      "recordMilestone": "Aşama güncelle",
       "accept": "Siparişi kabul et",
       "decline": "Siparişi reddet",
       "cargoReady": "Yük hazır olduğunu bildir",
@@ -217,11 +217,11 @@
         "file_type": "Bir PDF, fotoğraf, elektronik tablo ya da Word belgesi yükleyin."
       },
       "milestone": {
-        "code_not_allowed": "Bu milestone'u kaydedemezsiniz.",
+        "code_not_allowed": "Bu aşamayı kaydedemezsiniz.",
         "time_required": "Ne zaman gerçekleştiğini girin.",
         "time_in_future": "Zaman gelecekte olamaz.",
         "out_of_order": "Bu zaman yolculuğun sırasına uymuyor. Tarihi ve saat dilimini kontrol edin.",
-        "correction_note_required": "Bu milestone zaten kayıtlı. Neyi düzelttiğinizi yazın."
+        "correction_note_required": "Bu aşama zaten kayıtlı. Neyi düzelttiğinizi yazın."
       },
       "po": {
         "not_open": "Bu siparişe zaten yanıt verildi.",
@@ -251,8 +251,8 @@
     "navLabel": "Portal bölümleri",
     "greeting": "Merhaba, {name}",
     "intro": {
-      "cha": "{company} ile paylaşılan sevkiyatlar ve gümrük için sizden istedikleri.",
-      "forwarder": "{company} ile paylaşılan sevkiyatlar. Milestone'ları güncelleyin ve rezervasyon ile BL belgelerini buradan gönderin.",
+      "cha": "{company} şirketinin sizinle paylaştığı sevkiyatlar ve gümrük için sizden istedikleri.",
+      "forwarder": "{company} şirketinin sizinle paylaştığı sevkiyatlar. Aşamaları güncelleyin ve rezervasyon ile konşimento belgelerini buradan gönderin.",
       "buyer": "{company} ile siparişleriniz: nerede oldukları, belgeleri ve faturaları.",
       "supplier": "{company} tarafından satın alma siparişleri. Kabul edin, analiz sertifikasını gönderin ve yükün ne zaman hazır olduğunu bize bildirin."
     },
@@ -266,11 +266,11 @@
     "shipments": {
       "title": "{count, plural, =0 {Sevkiyatlar} one {# sevkiyat} other {# sevkiyat}}",
       "search": "Referansa ya da limana göre ara",
-      "phase": "Aşama",
-      "allPhases": "Tüm aşamalar",
+      "phase": "Evre",
+      "allPhases": "Tüm evreler",
       "noMatch": "Eşleşen sevkiyat yok.",
       "ref": "Sevkiyat",
-      "route": "Rota",
+      "route": "Güzergâh",
       "dates": "ETD → ETA",
       "latest": "En son",
       "etd": "ETD {date}",
@@ -304,9 +304,9 @@
       "sent": "{name} incelemeye gönderildi"
     },
     "milestone": {
-      "title": "{ref} üzerinde bir milestone güncelleyin",
+      "title": "{ref} üzerinde bir aşama güncelleyin",
       "body": "Göndericiye ne olduğunu ve ne zaman olduğunu bildirin. Alıcının izleme sayfası da güncellenir.",
-      "which": "Milestone",
+      "which": "Aşama",
       "next": "Sonraki",
       "corrections": "Zaten kayıtlı (düzeltin)",
       "recorded": "kaydedildi",
@@ -314,9 +314,9 @@
       "where": "Nerede",
       "note": "Not",
       "correctionNote": "Neyi düzeltiyorsunuz",
-      "record": "Milestone'u kaydet",
-      "correct": "Milestone'u düzelt",
-      "sent": "Milestone kaydedildi"
+      "record": "Aşamayı kaydet",
+      "correct": "Aşamayı düzelt",
+      "sent": "Aşama kaydedildi"
     },
     "documents": {
       "openShipment": "Sevkiyatı aç",
@@ -326,7 +326,7 @@
       "title": "{count, plural, one {# sipariş} other {# sipariş}}",
       "yourPo": "Satın alma siparişiniz",
       "ourRef": "Referansımız {ref}",
-      "shipped": "{pct}% sevk edildi",
+      "shipped": "%{pct} sevk edildi",
       "nextEta": "Sonraki varış {date}"
     },
     "invoices": {
@@ -398,7 +398,7 @@
     "SI_SUBMITTED": "Yükleme talimatı gönderildi",
     "VGM_SUBMITTED": "Doğrulanmış brüt kütle gönderildi",
     "DG_SUBMITTED": "Tehlikeli madde beyan edildi",
-    "DOCS_SUBMITTED": "Gümrük belgeleri dosyalandı",
+    "DOCS_SUBMITTED": "Gümrük belgeleri verildi",
     "GATE_IN": "Liman kapısından giriş yapıldı",
     "CUSTOMS_CLEARED": "İhracat gümrüğü geçildi",
     "LOADED": "Gemiye yüklendi",
@@ -413,7 +413,7 @@
   },
   "people": {
     "title": "Dışarıdaki kişiler",
-    "subtitle": "Portal erişimi olan gümrük müşavirleri, navlun acenteleri, alıcılar ve tedarikçiler",
+    "subtitle": "Portal erişimi olan gümrük müşavirleri, nakliye komisyoncuları, alıcılar ve tedarikçiler",
     "noun": "portal erişimi",
     "tabs": "Dışarıdaki kişiler bölümleri",
     "tabPeople": "Kişiler",
@@ -428,7 +428,7 @@
     "kind": "Erişim türü",
     "kindHelp": {
       "cha": "Gümrük müşaviri: sevkiyatlar, gümrük yüklemeleri",
-      "forwarder": "Nakliye komisyoncusu: sevkiyatlar, milestone'lar, rezervasyon ve BL",
+      "forwarder": "Nakliye komisyoncusu: sevkiyatlar, aşamalar, rezervasyon ve BL",
       "buyer": "Alıcı: siparişleri, sevkiyatları, belgeleri, faturaları",
       "supplier": "Tedarikçi: satın alma siparişleri, analiz sertifikası, yük hazır"
     },
@@ -468,7 +468,7 @@
     "selectedCount": "{count, plural, one {# kayıt} other {# kayıt}}",
     "inviteExpired": "Davetin süresi doldu",
     "emptyTitle": "Henüz dışarıda kimse yok",
-    "empty": "Gümrük müşavirinizi, navlun acentenizi, alıcılarınızı ya da tedarikçilerinizi davet edin; onlarla neyin paylaşıldığını görün.",
+    "empty": "Gümrük müşavirinizi, nakliye komisyoncunuzu, alıcılarınızı ya da tedarikçilerinizi davet edin; davet edilenler kendileriyle paylaşılanı görür.",
     "emptyFiltered": "Eşleşen kimse yok.",
     "uploads": {
       "title": "İncelenecek yüklemeler",

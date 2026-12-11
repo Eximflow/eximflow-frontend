@@ -11,7 +11,7 @@
     "select_freight_quote": "Bir navlun teklifi seç",
     "move_money": "Para hareketi yap",
     "change_bank_details": "Banka bilgilerini değiştir",
-    "government_filing": "Bir devlet sistemine dosyala",
+    "government_filing": "Bir devlet sistemine beyan et",
     "accept_lc_amendment": "Bir akreditif değişikliğini kabul et",
     "change_buyer_commitment": "Alıcıyla kararlaştırılan fiyatı, miktarı ya da tarihleri değiştir",
     "delete_data": "Veriyi sil",
@@ -26,7 +26,7 @@
     "approve_report_schedule": "Dış bir adrese rapor zamanlamasını onayla"
   },
   "recipientClasses": {
-    "regular_forwarder": "Navlun acenteleri ve lojistik iş ortakları",
+    "regular_forwarder": "Nakliye komisyoncuları ve lojistik iş ortakları",
     "customer": "Alıcılar",
     "supplier": "Tedarikçiler",
     "bank": "Bankalar",
@@ -37,7 +37,7 @@
   },
   "levels": {
     "always_ask": "Her zaman sor",
-    "ask_if_unsure": "Emin değilsem sor",
+    "ask_if_unsure": "Emin değilse sor",
     "act_then_tell": "Yap, sonra bildir"
   },
   "levelHints": {
@@ -107,7 +107,7 @@
       "channels": "yalnızca {channels} ile",
       "maxAmount": "en fazla {amount}",
       "parties": "{count, plural, one {# cari} other {# cari}}",
-      "threshold": "Bu güven eşiğinin altında sorar: %{pct}"
+      "threshold": "%{pct} güvenin altında sorar"
     },
     "kpi": {
       "today": "Bugün",
@@ -163,7 +163,7 @@
       "waiting_for_you": "Sizi bekliyor",
       "scheduled": "Zamanlandı",
       "in_progress": "Devam ediyor",
-      "blocked": "Engelli",
+      "blocked": "Engellendi",
       "open": "Açık"
     },
     "wakeRefusals": {
@@ -188,7 +188,7 @@
     "notAvailable": "Henüz kullanılamıyor.",
     "subtitle": "Ekibinizin rollerine göre biçimlenmiş YZ çalışanları",
     "purpose": {
-      "documentation": "Belgeleri okur, kontrol eder ve taslağını hazırlar; düzeltmeleri ve dosyalamaları takip eder.",
+      "documentation": "Belgeleri okur, kontrol eder ve taslağını hazırlar; düzeltmeleri ve beyanları takip eder.",
       "logistics": "Rezervasyonlar, kesim zamanları, nakliye komisyoncusu takipleri ve alıcı güncellemeleri.",
       "collections": "Faturalar, hatırlatmalar, ödeme eşleştirme ve bedel tahsili.",
       "sales": "Talepler, eksik bilgiler ve teklif takipleri."
@@ -279,7 +279,7 @@
     "limit_currency": "Onay limitiniz başka bir para biriminde",
     "large_payment": "Ödeme eşiğinizde ya da üzerinde",
     "bank_detail_change": "Banka bilgilerini değiştiriyor",
-    "payee_unverified": "Lehtarın banka hesabı doğrulanmadı",
+    "payee_unverified": "Alacaklının banka hesabı doğrulanmadı",
     "lookalike_domain": "Göndericinin adresi bilinen bir carinin adresine benziyor",
     "urgency_pressure": "Hızlı hareket etmek için baskı",
     "voice_origin": "Sesli bir nottan taslak hazırlandı",
@@ -332,7 +332,7 @@
       "finalize": "Onayla ve kesinleştir",
       "pay": "Ödemeyi onayla",
       "bankDetails": "Banka bilgilerini onayla",
-      "file": "Onayla ve dosyala",
+      "file": "Onayla ve beyan et",
       "acceptAmendment": "Değişikliği kabul et",
       "commitment": "Değişikliği onayla",
       "delete": "Silmeyi onayla",
@@ -652,7 +652,7 @@
       "field_accuracy": "Doğru okunan alanlar",
       "coverage": "Kapsam"
     },
-    "range": "{lower}–{upper}% · {n, plural, one {# kalem} other {# kalem}}",
+    "range": "%{lower}–%{upper} · {n, plural, one {# kalem} other {# kalem}}",
     "earlyShort": "Erken",
     "subtitle": "{from} – {to}, bu çalışma alanında ölçüldü",
     "intro": "Her işin çıktısının olduğu gibi onaylanma sıklığı ya da (gölge modunda) ekibinizin yaptığıyla eşleşme sıklığı. Her oran, aralığını ve dayandığı kalem sayısını gösterir.",
@@ -714,20 +714,20 @@
       "lower_bound": "Alt sınır {value} (gerekli {need})",
       "critical": "{value, plural, =0 {Kritik hata yok} one {# kritik hata} other {# kritik hata}}",
       "golden": "Altın küme {value} (gerekli {need})",
-      "none": "Kendi başına çalışamaz: bunun için bir kapı yok",
+      "none": "Kendi başına çalışamaz: bunun için bir onay noktası yok",
       "alwaysAsks": "Her zaman sorar — bu işlem kendi başına çalışamaz"
     },
     "refusals": {
       "never_automatic": "Bu her zaman bir kişinin onayını gerektirir.",
       "sensitive_recipient": "Bu alıcıya giden mesajlar her zaman onay gerektirir.",
       "no_gate": "Bunun kendi başına çalışmasına izin verecek ölçülmüş bir yol henüz yok.",
-      "above_gate": "Bu, kapısının izin verdiğinden daha yükseğe çıkamaz.",
+      "above_gate": "Bu, onay noktasının izin verdiğinden daha yükseğe çıkamaz.",
       "gate_not_met": "Henüz yeterli ölçülmüş kanıt yok."
     },
     "locks": {
       "never_automatic": "Asla otomatik değil",
       "sensitive_recipient": "Her zaman sorar",
-      "no_gate": "Henüz kapı yok"
+      "no_gate": "Henüz onay noktası yok"
     },
     "subtitle": "{count, plural, =0 {Her şey önce sorar} one {# işlem türü kendi başına çalışır} other {# işlem türü kendi başına çalışır}}",
     "matrixHint": "Her hücre, o işlem ve alıcı türü için düzeydir. Kazandığını görmek için birini seçin.",
@@ -778,7 +778,7 @@
       "golden": "Altın küme: %{actual} < %{need}",
       "max_auto_per_day": "Günlük sınır {actual}, izin verilen {need} değerinin üzerinde",
       "no_gate": "Bu işlem için bir eşik yok",
-      "level_after_ask_if_unsure": "Bu düzey yalnızca “Emin değilsem sor” kazanıldıktan sonra ayarlanabilir",
+      "level_after_ask_if_unsure": "Bu düzey yalnızca “Emin değilse sor” kazanıldıktan sonra ayarlanabilir",
       "level_above": "Bu düzey, eşiğin izin verdiğinden yüksek"
     }
   },
@@ -817,7 +817,7 @@
     },
     "subtitle": "YZ işinizden neyi öğrendi. Bir kişi onaylayana kadar hiçbir şey kullanılmaz.",
     "panelHint": "Düzenlemelerinizden ve yanıtlarınızdan · siz onaylayana kadar hiçbir şey değişmez",
-    "confident": "Güven oranı: %{pct}",
+    "confident": "%{pct} güven",
     "confirmed": "Onaylandı: {text}",
     "rejectedToast": "Reddedildi. Kullanılmayacak.",
     "addNote": "Not ekle",
@@ -866,9 +866,9 @@
     "title": "{name} · hazırlık",
     "description": "Her işlemin bu çalışma alanında ne kazandığı. Bir düzeyi yükseltmek her zaman bir kişinin kararıdır.",
     "empty": "Henüz ölçülen bir şey yok.",
-    "progress": "Kapıya doğru örnekler",
+    "progress": "Onay noktasına doğru örnekler",
     "gateTitle": "Kendi başına çalışmak için (en fazla {level})",
-    "noGateTitle": "Kapı yok",
+    "noGateTitle": "Onay noktası yok",
     "volume": "Son 30 gün",
     "edited": "Düzenlendi",
     "rejected": "Reddedildi",

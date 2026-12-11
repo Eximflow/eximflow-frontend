@@ -36,7 +36,7 @@
       "description": "Açık satış siparişleri kalem kalem: sipariş edilen, sevk edilen ve bakiye; söz verilen tarihe göre gecikmeler."
     },
     "shipment-register": {
-      "title": "Sevkiyat kaydı",
+      "title": "Sevkiyat defteri",
       "description": "Her sevkiyat; tarihleri, dört takip durumu ve açık istisnalarıyla."
     },
     "pending-documents": {
@@ -56,11 +56,11 @@
       "description": "Program ve duruma göre ihracat teşvik talepleri; hâlâ gelecek olan tutarlarla."
     },
     "export-register": {
-      "title": "İhracat kaydı",
+      "title": "İhracat defteri",
       "description": "Her ihracat faturası; beyannamesi, limanı, alıcısı, HS kodu, FOB değeri, konşimentosu ve bedeliyle."
     },
     "lc": {
-      "title": "Akreditif kaydı",
+      "title": "Akreditif defteri",
       "description": "Akreditifler; kullanılmamış kalan tutar ve önemli son tarihlerle: son geçerlilik, en geç yükleme, ibraz."
     },
     "sales": {
@@ -100,7 +100,7 @@
     "shipment-register": {
       "shipment": "Sevkiyat",
       "buyer": "Alıcı",
-      "phase": "Aşama",
+      "phase": "Evre",
       "tracks": "Takipler",
       "pol": "Yükleme limanı",
       "pod": "Boşaltma limanı",
@@ -178,7 +178,7 @@
     },
     "lc": {
       "lc": "Akreditif",
-      "buyer": "Başvuran",
+      "buyer": "Amir",
       "bank": "Amir banka",
       "amount": "Tutar",
       "utilised": "Kullanılan",
@@ -246,7 +246,7 @@
       "currency": "Para birimi"
     },
     "shipment-register": {
-      "phase": "Aşama",
+      "phase": "Evre",
       "etd": "ETD",
       "buyer": "Alıcı",
       "country": "Varış ülkesi",
@@ -290,7 +290,7 @@
     "lc": {
       "status": "Durum",
       "expiry": "Son geçerlilik (tarihi)",
-      "buyer": "Başvuran",
+      "buyer": "Amir",
       "currency": "Para birimi"
     },
     "sales": {
@@ -340,7 +340,7 @@
       "promised_month": "Söz verilen ay"
     },
     "shipment-register": {
-      "phase": "Aşama",
+      "phase": "Evre",
       "buyer": "Alıcı",
       "carrier": "Armatör",
       "country": "Varış ülkesi",
@@ -374,7 +374,7 @@
       "hs_chapter": "HS bölümü"
     },
     "lc": {
-      "buyer": "Başvuran",
+      "buyer": "Amir",
       "bank": "Amir banka",
       "currency": "Para birimi",
       "status": "Durum",
@@ -422,7 +422,7 @@
     "part_realised": "Kısmen tahsil edildi",
     "overdue": "Gecikmiş",
     "extension_requested": "Uzatma istendi",
-    "realised": "Alındı",
+    "realised": "Tahsil edildi",
     "not_claimed": "Talep edilmedi",
     "claimed": "Talep edildi",
     "sanctioned": "Onaylandı",
@@ -433,7 +433,7 @@
     "expired": "Süresi doldu",
     "eo_fulfilled": "Yükümlülük karşılandı",
     "redeemed": "Kullanıldı",
-    "lapsed": "Hükümsüz",
+    "lapsed": "Süresi doldu",
     "sea_fcl": "Deniz, tam konteyner (FCL)",
     "sea_lcl": "Deniz, paylaşımlı konteyner (LCL)",
     "air": "Hava",
@@ -461,7 +461,7 @@
     "rosctl": "RoSCTL"
   },
   "licenceTypes": {
-    "advance_authorisation": "Avans yetkilendirmesi",
+    "advance_authorisation": "Advance Authorisation",
     "epcg": "EPCG"
   },
   "buckets": {
@@ -569,7 +569,7 @@
       "done": "tamamlandı",
       "active": "devam ediyor",
       "waiting": "bekliyor",
-      "blocked": "engelli",
+      "blocked": "engellendi",
       "not_started": "başlamadı"
     },
     "salesPeriodHint": "Her rakamı bir önceki dönemle karşılaştırmak için bir dönem seçin.",
@@ -713,7 +713,7 @@
     "approved": "Onaylandı. Artık zamanlamaya göre gönderilecek.",
     "archived": "Zamanlama arşivlendi",
     "cadence": {
-      "daily": "Her gün {time} itibarıyla",
+      "daily": "Her gün saat {time}",
       "weekly": "{days}, {time}",
       "monthly": "Her ayın {day}. günü, {time}",
       "monthlyLast": "Her ayın son günü, {time}"
@@ -879,7 +879,7 @@
     "widgetTitle": "Başlık",
     "explain": "Purser ile açıkla",
     "explainQuestion": "{name} panosunu açıklayın: neler değişti ve neye dikkat edilmesi gerekiyor?",
-    "byTitle": "{by} göre {report}",
+    "byTitle": "{report} · {by} bazında",
     "moreRows": "Raporda {count, plural, one {# satır daha} other {# satır daha}} var",
     "widgetInvalid": "Bu bileşende bir sorun var. Değiştirin ya da kaldırın, sonra yeniden kaydedin.",
     "staleTitle": "Bu pano değişti",
@@ -925,7 +925,7 @@
   },
   "charts": {
     "order-book": "Alıcıya göre bakiye değeri",
-    "shipment-register": "ETD ayı ve aşamaya göre sevkiyatlar",
+    "shipment-register": "ETD ayı ve evreye göre sevkiyatlar",
     "pending-documents": "Sorumluya ve duruma göre belgeler",
     "ageing": "Alıcıya ve yaşa göre alacaklar",
     "realisation": "Vade ayına göre kalan",

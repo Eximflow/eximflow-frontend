@@ -9,7 +9,7 @@
     "searchHistory": "Sohbetlerde ara",
     "emptyHistory": "Henüz sohbet yok. Aşağıda ilk sorunuzu sorun.",
     "noMatches": "“{q}” ile eşleşen sohbet yok.",
-    "rule": "Purser taslak hazırlar, asla göndermez, ödemez, dosyalamaz ya da silmez. Hazırladığı her şey Onaylar bölümünde bir kişiyi bekler.",
+    "rule": "Purser taslak hazırlar, asla göndermez, ödemez, beyan etmez ya da silmez. Hazırladığı her şey Onaylar bölümünde bir kişiyi bekler.",
     "aiOff": "Purser bu çalışma alanında kapalı. Arama, kayıtlar ve raporlar her zamanki gibi çalışır.",
     "aiOffAction": "Aramayı aç",
     "introTitle": "Ticaretiniz hakkında sorun",
@@ -104,7 +104,7 @@
     "docsPending": "Hâlâ eksik olan belgeler hangileri?",
     "etaSlips": "Hangi varışlar gecikiyor?",
     "shipmentStatus": "{ref} şu anda nerede?",
-    "shipmentBlockers": "{ref} neyi engelliyor?",
+    "shipmentBlockers": "{ref} sevkiyatını ne engelliyor?",
     "draftBuyerUpdate": "{ref} için alıcıya güncelleme taslağı hazırla",
     "openQuotes": "Hangi teklifler yanıt bekliyor?",
     "repeatBuyers": "Hangi alıcılar bu ay genellikle yeniden sipariş veriyor?",
@@ -296,7 +296,7 @@
       "approved": "Onaylandı",
       "applied": "Uygulandı",
       "rejected": "Reddedildi",
-      "superseded": "Yerine geçildi"
+      "superseded": "Yenisiyle değiştirildi"
     },
     "kind": {
       "parameter": "Parametre",
@@ -352,7 +352,7 @@
     "readByAi": "YZ tarafından okundu {date}",
     "rejectConfirm": "Öneriyi reddet",
     "rejectedToast": "Öneri reddedildi",
-    "rejectHint": "Neden bir sonraki okumaya yardımcı olur.",
+    "rejectHint": "Reddetme nedenini yazın; bir sonraki okuma bunu dikkate alır.",
     "retrieved": "{date} tarihinde alındı",
     "someone": "biri",
     "sourceCol": {
@@ -370,7 +370,7 @@
       "approved": "Onaylandı",
       "applied": "Uygulandı",
       "rejected": "Reddedildi",
-      "superseded": "Yerine geçildi"
+      "superseded": "Yenisiyle değiştirildi"
     },
     "summary": "Neler değişti",
     "target": "Paket ayarı",
@@ -509,7 +509,7 @@
     "cantDisconnect": "{name} için hâlâ sırada mesaj var",
     "cantDisconnectBody": "Onaylanmış mesajlar bu iş ortağına gitmeyi bekliyor. Önce gönderilmesine izin verin ya da iptal edin.",
     "partnerNoun": "bağlantı",
-    "partnersIntro": "EximFlow’un okuduğu iş ortaklarının sistemleri: navlun acenteleri, armatörler, tedarikçiler ve gümrük müşavirleri. Her araç için hangisinin kullanılabileceğini siz seçersiniz.",
+    "partnersIntro": "EximFlow’un okuduğu iş ortaklarının sistemleri: nakliye komisyoncuları, armatörler, tedarikçiler ve gümrük müşavirleri. Her araç için hangisinin kullanılabileceğini siz seçersiniz.",
     "partnersEmpty": "Henüz iş ortağı sistemi yok. Rezervasyonları ve kalkışları doğrudan okumak için bir nakliye komisyoncusu ya da armatör bağlayın.",
     "endpointStatus": {
       "unverified": "Doğrulanmadı",
@@ -586,7 +586,7 @@
       "unknown_option": "Bu plan artık kullanılamıyor."
     },
     "kind": {
-      "rolled_container": "Konteyner ertelendi",
+      "rolled_container": "Konteyner kaydırıldı",
       "missed_cutoff": "Kesim zamanı kaçırıldı",
       "transshipment_delay": "Aktarmada bekletildi",
       "eta_slip": "Varış gecikti"
@@ -611,7 +611,7 @@
     "delayLabel": "Gecikme",
     "dismissedLine": "Kapatıldı: kurtarma gerekmedi.",
     "dueIn": "{hours} sa içinde vade",
-    "emptyBody": "Bir konteyner ertelendiğinde, bir kesim zamanı kaçırıldığında ya da bir varış kaydığında geri dönüş yolları burada görünür.",
+    "emptyBody": "Bir konteyner kaydırıldığında, bir kesim zamanı kaçırıldığında ya da bir varış kaydığında geri dönüş yolları burada görünür.",
     "eta": "ETA",
     "etd": "ETD",
     "loadMore": "Daha fazla göster",
@@ -716,7 +716,7 @@
       "toolsHint": "Purser yalnızca bunları kullanabilir. Taslak hazırlayan araçlar taslakları Onaylar bölümüne koyar; dış içerik araçları sonraki adımları durdurur."
     },
     "gateExplainer": "Her sürüm, tam olarak kendi içeriği için değerlendirme setiyle kontrol edilir. Bir şeyi değiştirirseniz, yayına girmeden önce değerlendirmeler yeniden çalışır.",
-    "newHint": "Bir ad verin, Purser’ın nasıl yanıt vermesi gerektiğini yazın, araçları ve onu kapılayan değerlendirmeleri seçin.",
+    "newHint": "Bir ad verin, Purser’ın nasıl yanıt vermesi gerektiğini yazın, araçlarını ve değerlendirmelerini seçin.",
     "noActive": "Yayında sürüm yok",
     "noPrevious": "Değerlendirmelerini geçmiş daha eski bir sürüm yok.",
     "notEvaluated": "Bu sürüm için değerlendirmeler çalıştırılmadı.",
@@ -798,7 +798,7 @@
     "distinct": "YZ onda kaç kez çalışırsa çalışsın, her kayıt bu ay bir kez sayılır",
     "distinctContainers": "Her konteyner, kaç kez izlenirse izlensin bu ay bir kez sayılır",
     "overAllowance": "Planınızın {value} üzerinde",
-    "attention": "{meter} planınızın seviyesi: %{pct}",
+    "attention": "{meter}, planınızın %{pct} düzeyinde",
     "export": "Kullanımı indir (CSV)",
     "meter": {
       "document_pages_read": "Okunan belge sayfaları",

@@ -3,8 +3,8 @@
     "not_started": "Başlamadı",
     "requested": "İstendi",
     "draft": "Taslak",
-    "in_review": "İnceleniyor",
-    "discrepancy": "Uyuşmazlık",
+    "in_review": "İncelemede",
+    "discrepancy": "Uygunsuzluk",
     "approved": "Onaylandı",
     "issued": "Düzenlendi",
     "submitted": "Gönderildi",
@@ -27,7 +27,7 @@
   },
   "board": {
     "to_do": "Yapılacak",
-    "in_review": "İnceleniyor",
+    "in_review": "İncelemede",
     "discrepancy": "Düzeltme gerekiyor",
     "ready": "Hazır",
     "done": "Tamamlandı",
@@ -97,7 +97,7 @@
   "requiredStatus": {
     "missing": "Eksik",
     "received": "Alındı",
-    "in_review": "İnceleniyor",
+    "in_review": "İncelemede",
     "approved": "Onaylandı",
     "waived": "Gerekmiyor"
   },
@@ -110,7 +110,7 @@
     "blocking_open": "Önce engelleyici bulguları çözün ya da kabul edin: {rules}.",
     "generated_field": "Bu üretilmiş bir belge: {fields} alanlarını verisi ya da kaydı üzerinden değiştirin.",
     "reason_required": "Nedenini yazın.",
-    "not_open": "Bu uyuşmazlık zaten karara bağlandı.",
+    "not_open": "Bu uygunsuzluk zaten karara bağlandı.",
     "permission": "Rolünüz bunu yapamaz.",
     "rendering": "Sayfalar hâlâ hazırlanıyor.",
     "superseded": "Bu belgenin daha yeni bir sürümü var. Onu kesinleştirin.",
@@ -162,7 +162,7 @@
     "language": "Şu dilde basılır: {language} · {template}",
     "finalizeHint": "Bu sürümü geçerli kabul edilen sürüm olarak kilitle",
     "conflictTitle": "Bu belgenin verilerini başka biri değiştirdi",
-    "conflictBody": "Onların sürümü kaydedildi. Kendi sürümünüzle üzerine yazmak için yerinizde tutun, ya da onlarınkini alıp kaydetmediğiniz düzenlemelerinizi kaybedin.",
+    "conflictBody": "Başkası bu belgenin verilerini değiştirdi ve onların sürümü kaydedildi. Kendi değişikliklerinizle üzerine yazmak için “Benimkini tut”u, onlarınkini alıp kaydedilmemiş düzenlemelerinizi kaybetmek için “Onlarınkini al”ı seçin.",
     "takeTheirs": "Onlarınkini al",
     "keepMine": "Benimkini tut",
     "findings": "Belge kontrolü",
@@ -182,8 +182,8 @@
     "fields": {
       "buyer": "Alıcı",
       "buyerAddress": "Alıcının adresi",
-      "consignee": "Konsimento alıcısı",
-      "notify": "Bilgilendirilecek taraf",
+      "consignee": "Alıcı",
+      "notify": "Notify (ihbar tarafı)",
       "seller": "Satıcı",
       "docNumber": "Belge numarası",
       "docDate": "Belge tarihi",
@@ -211,9 +211,9 @@
       "linePrice": "Kalem {n} · Birim fiyat",
       "lineAmount": "Kalem {n} · Tutar",
       "lcNumber": "Akreditif numarası",
-      "lcBank": "Açan banka",
+      "lcBank": "Amir banka",
       "lcGoods": "Akreditifteki mal tanımı (45A)",
-      "lcLatest": "En geç sevkiyat tarihi",
+      "lcLatest": "En geç yükleme tarihi",
       "bankName": "Banka",
       "swift": "SWIFT/BIC",
       "account": "Hesap"
@@ -222,7 +222,7 @@
   "upload": {
     "problems": {
       "type": "PDF, PNG, JPEG ya da TIFF yükleyin.",
-      "size": "Dosya 25 MB'tan büyük.",
+      "size": "Dosya 25 MB’tan büyük.",
       "empty": "Dosya boş.",
       "subject_pair": "Kayıt türünü ve kaydı seçin.",
       "subject_and_link": "Bir kayıt ya da sevkiyat, sipariş veya satın alma siparişi seçin."
@@ -246,7 +246,7 @@
       "customs": "Gümrük",
       "financial": "Finansal",
       "insurance": "Sigorta",
-      "inspection": "Denetim",
+      "inspection": "Muayene",
       "internal": "Dahili"
     },
     "linkTo": "Şuna ait",
@@ -268,14 +268,14 @@
     "submitVersion": "{version}. sürüm olarak yükle",
     "done": "{title} yüklendi",
     "doneVersion": "{title}, {version}. sürüm olarak yüklendi",
-    "reading": "Şimdi okunuyor. YZ'nin emin olmadığı şeyleri kontrol etmeniz istenecek.",
+    "reading": "Şimdi okunuyor. YZ’nin emin olmadığı şeyleri kontrol etmeniz istenecek.",
     "typeFields": "Önemli alanlarını belge sayfasında yazın.",
     "openReview": "İncele",
     "open": "Aç",
     "source": {
       "label": "Dosyanın kaynağı",
       "upload": "Yükleme",
-      "drive": "Drive'dan"
+      "drive": "Drive’dan"
     }
   },
   "requirements": {
@@ -292,7 +292,7 @@
   },
   "sets": {
     "purpose": {
-      "bank_presentation": "Bankaya sunum",
+      "bank_presentation": "Bankaya ibraz",
       "buyer": "Alıcıya",
       "customs_broker": "Gümrük müşavirine",
       "insurer": "Sigortacıya",
@@ -300,15 +300,15 @@
     },
     "status": {
       "draft": "Taslak",
-      "merged": "Tek PDF'te birleştirildi",
+      "merged": "Tek PDF’te birleştirildi",
       "awaiting_approval": "Onay bekliyor",
       "sent": "Gönderildi"
     },
     "problems": {
       "duplicate": "Bu belge set içinde iki kez var.",
       "originals_range": "Asıllar: 0 ile 10 arası.",
-      "copies_range": "Suretler: 0 ile 20 arası.",
-      "nothing_to_send": "En az bir asıl ya da suret gönderin.",
+      "copies_range": "Kopyalar: 0 ile 20 arası.",
+      "nothing_to_send": "En az bir asıl ya da kopya gönderin.",
       "not_found": "Bu belgeyi bulamadık.",
       "other_shipment": "Bu belge başka bir sevkiyata ait.",
       "archived": "Bu belge arşivlendi.",
@@ -320,20 +320,20 @@
       "defaultName": "{ref} için belgeler",
       "nameRequired": "Sete bir ad verin.",
       "created": "{name} oluşturuldu",
-      "merged": "{name} tek bir PDF'te birleştirildi",
+      "merged": "{name} tek bir PDF’te birleştirildi",
       "notFinal": "Önce bunları kesinleştirin: {list}",
       "save": "Seti kaydet",
       "create": "Set oluştur",
       "new": "Yeni set",
-      "totals": "{documents, plural, one {# belge} other {# belge}} · {originals} asıl · {copies} suret · {pages, plural, one {# sayfa} other {# sayfa}}",
+      "totals": "{documents, plural, one {# belge} other {# belge}} · {originals} asıl · {copies} kopya · {pages, plural, one {# sayfa} other {# sayfa}}",
       "mergedAt": "Birleştirilme: {when}",
       "archive": "Arşivle",
-      "merge": "Tek PDF'te birleştir",
+      "merge": "Tek PDF’te birleştir",
       "mergeAgain": "Yeniden birleştir",
       "mergeBlocked": "{count, plural, one {# belge henüz kesinleşmedi} other {# belge henüz kesinleşmedi}}",
       "send": "Onaya gönder",
       "openApproval": "Onayı aç",
-      "locked": "Onaya gönderildi: bu set değiştirilemez. Farklı bir sunum için yeni bir set oluşturun.",
+      "locked": "Onaya gönderildi: bu set değiştirilemez. Farklı bir ibraz için yeni bir set oluşturun.",
       "available": "Sevkiyat belgeleri",
       "availableHint": "{ref} üzerindeki geçerli sürümler",
       "final": "Kesin",
@@ -345,11 +345,11 @@
       "recipientPlaceholder": "Bir banka, alıcı, müşavir ya da sigortacı",
       "bankOrder": "Bankanın sırasını kullan",
       "emptySet": "Eklemek için soldaki belgeleri işaretleyin.",
-      "order": "Birleştirilmiş PDF'teki sıra",
+      "order": "Birleştirilmiş PDF’teki sıra",
       "itemLabel": "{label}, {position}. konumda. Alt ve ok tuşları taşır.",
       "notFinalYet": "Henüz kesin değil",
       "originals": "Asıllar",
-      "copies": "Suretler",
+      "copies": "Kopyalar",
       "moveUp": "Yukarı taşı",
       "moveDown": "Aşağı taşı",
       "remove": "{label} öğesini kaldır",
@@ -362,7 +362,7 @@
       "mergedPages": "{count, plural, one {# sayfa} other {# sayfa}}",
       "openMerged": "Aç",
       "finaliseFirst": "Birleştirmeden önce her belge kesin olmalı:",
-      "mergeToSee": "PDF'i oluşturmak için seti birleştirin.",
+      "mergeToSee": "PDF’i oluşturmak için seti birleştirin.",
       "saveFirst": "Önce seti oluşturun, sonra birleştirin.",
       "sendNote": "Gönderim Onaylar bölümünde bekler; biri onaylayana kadar hiçbir şey çıkmaz.",
       "sentForApproval": "{name} Onaylar bölümünde bekliyor",
@@ -390,8 +390,8 @@
     "errors": {
       "set_document_foreign": "Bu belgelerden biri başka bir sevkiyata ait. Çıkarıp yeniden deneyin.",
       "set_item_duplicate": "Bir belge set içinde iki kez var. Bir kez bırakın.",
-      "set_not_merged": "Göndermeden önce seti tek bir PDF'te birleştirin.",
-      "set_has_drafts": "Banka sunumları kesin belgeler ister. Şunları kesinleştirin: {list}.",
+      "set_not_merged": "Göndermeden önce seti tek bir PDF’te birleştirin.",
+      "set_has_drafts": "Banka ibrazları kesin belgeler ister. Şunları kesinleştirin: {list}.",
       "set_item_outdated": "{list} için daha yeni bir sürüm var. Seti güncelleyip yeniden birleştirin.",
       "set_item_not_pdf": "Bu belgeler PDF değil, bu yüzden birleştirilemez: {list}.",
       "set_document_cost_bearing": "Tedarikçi maliyetlerini gösteren belgeler bir sete konamaz.",
@@ -431,8 +431,8 @@
     "problems": {
       "required": "Takip numarasını girin.",
       "format": "Bu, o kuryeye ait bir takip numarası değil.",
-      "check_digit": "Kontrol basamağı yanlış. AWB ile karşılaştırın.",
-      "illegal_move": "Kurye sevkiyatı şu anki durumdan bu duruma geçemez.",
+      "check_digit": "Kontrol hanesi yanlış. AWB ile karşılaştırın.",
+      "illegal_move": "Kurye gönderisi şu anki durumdan bu duruma geçemez.",
       "sent_at_required": "Ne zaman gönderildi?",
       "sent_in_future": "Gönderim tarihi gelecekte olamaz.",
       "delivered_before_sent": "Teslim, gönderimden önce olamaz.",
@@ -502,7 +502,7 @@
     },
     "actions": {
       "open": "Aç",
-      "review": "YZ'nin okuduklarını incele",
+      "review": "YZ’nin okuduklarını incele",
       "editData": "Veriyi düzenle",
       "download": "İndir",
       "archive": "Arşivle"
@@ -590,7 +590,7 @@
     "refreshed": "Kurallar yeniden kontrol edildi",
     "counts": {
       "missing": "Eksik",
-      "in_review": "İnceleniyor",
+      "in_review": "İncelemede",
       "approved": "Onaylandı",
       "overdue": "Gecikmiş"
     },
@@ -607,7 +607,7 @@
       "supplier": "Tedarikçiden",
       "buyer": "Alıcıdan",
       "forwarder": "Nakliye komisyoncusundan",
-      "carrier": "Taşıyıcıdan",
+      "carrier": "Armatörden",
       "broker": "Gümrük müşavirinden",
       "authority": "Otoriteden",
       "inspection_agency": "Denetim kuruluşundan",
@@ -637,7 +637,7 @@
     "waivePlaceholder": "Alıcı bir kopyayı e-postayla kabul ediyor",
     "waiveConfirm": "Gerekmiyor olarak işaretle",
     "waived": "{name} gerekmiyor olarak işaretlendi",
-    "unwaive": "Sonunda gerekli",
+    "unwaive": "Yine de gerekli",
     "unwaived": "{name} yeniden gerekli",
     "add": "Belge ekle",
     "addConfirm": "Listeye ekle",
@@ -650,20 +650,20 @@
     "rulesSource": "{source} kurallarından, {when} kontrol edildi"
   },
   "dispatch": {
-    "title": "Kurye sevkiyatı",
+    "title": "Kurye gönderisi",
     "titleExisting": "{courier} · {awb}",
     "description": "{ref} için asıllar",
     "courier": "Kurye",
     "courierName": "Kuryenin adı",
     "awb": "AWB numarası",
     "awbFixed": "Belgeler yola çıktığı için şimdi sabitlendi.",
-    "awbValid": "Kontrol basamağı doğru.",
+    "awbValid": "Kontrol hanesi doğru.",
     "awbHint": {
-      "dhl": "10 basamak; sonuncusu kontrol basamağı.",
-      "fedex": "12 basamak; sonuncusu kontrol basamağı.",
+      "dhl": "10 basamak; sonuncusu kontrol hanesi.",
+      "fedex": "12 basamak; sonuncusu kontrol hanesi.",
       "ups": "1Z ile başlar, ardından 16 harf ve rakam.",
       "aramex": "10 ila 12 basamak.",
-      "tnt": "9 basamak; sonuncusu kontrol basamağı.",
+      "tnt": "9 basamak; sonuncusu kontrol hanesi.",
       "bluedart": "11 basamak.",
       "other": "6 ila 30 harf ve rakam."
     },
@@ -678,17 +678,17 @@
     "noSet": "Aşağıdan belge seçin",
     "noDocuments": "Bu sevkiyatın henüz belgesi yok.",
     "originals": "Asıllar",
-    "copies": "Suretler",
-    "totals": "{documents, plural, one {# belge} other {# belge}} · {originals, plural, one {# asıl} other {# asıl}} · {copies, plural, one {# suret} other {# suret}}",
+    "copies": "Kopyalar",
+    "totals": "{documents, plural, one {# belge} other {# belge}} · {originals, plural, one {# asıl} other {# asıl}} · {copies, plural, one {# kopya} other {# kopya}}",
     "note": "Not",
-    "create": "Sevkiyatı kaydet",
+    "create": "Gönderiyi kaydet",
     "save": "Değişiklikleri kaydet",
-    "created": "{awb} sevkiyatı kaydedildi",
-    "saved": "Sevkiyat kaydedildi",
+    "created": "{awb} gönderisi kaydedildi",
+    "saved": "Gönderi kaydedildi",
     "shipmentRequired": "Bunu bir sevkiyatın belgelerinden açın.",
     "archive": "Arşivle",
-    "archived": "Sevkiyat arşivlendi",
-    "sentOn": "Gönderildi {date}",
+    "archived": "Gönderi arşivlendi",
+    "sentOn": "{date} tarihinde gönderildi",
     "deliveredOn": "Teslim edildi {date}",
     "transitDays": "{count, plural, =0 {Aynı gün} one {# gün yolda} other {# gün yolda}}",
     "track": "Takip et",
@@ -703,13 +703,13 @@
       "returned": "İade edildi olarak işaretlendi",
       "prepared": "Hazırlandı olarak işaretlendi"
     },
-    "contentsRequired": "Sevkiyata en az bir belge ya da kalem ekleyin.",
+    "contentsRequired": "Gönderiye en az bir belge ya da kalem ekleyin.",
     "errors": {
       "dispatch_document_foreign": "Bu belgelerden biri başka bir sevkiyata ait.",
       "dispatch_set_foreign": "Bu belge seti başka bir sevkiyata ait.",
       "courier_name_required": "Kuryenin adını yazın.",
-      "dispatch_transition_invalid": "{current} durumundaki bir sevkiyat {target} durumuna geçemez. Adım adım, bir seferde bir adım ilerler.",
-      "dispatch_archived": "Bu sevkiyat arşivlendi.",
+      "dispatch_transition_invalid": "{current} durumundaki bir gönderi {target} durumuna geçemez. Adım adım, bir seferde bir adım ilerler.",
+      "dispatch_archived": "Bu gönderi arşivlendi.",
       "dispatch_dates_invalid": "Bu tarihler uymuyor: gönderim teslimden önce olmalı, ikisi de gelecekte olamaz."
     }
   },
@@ -727,7 +727,7 @@
     "setMeta": "{count, plural, one {# belge} other {# belge}} · {recipient}",
     "couriers": "Kurye",
     "couriersEmpty": "Kuryeyle bir şey gönderilmedi",
-    "newDispatch": "Sevkiyatı kaydet",
+    "newDispatch": "Gönderiyi kaydet",
     "dispatchMeta": "{recipient} · gönderildi {date}"
   },
   "viewer": {
@@ -756,7 +756,7 @@
     "revise": "Revize et",
     "editData": "Veriyi düzenle",
     "finalize": "Kesinleştir",
-    "reviewAi": "YZ'nin okuduklarını incele",
+    "reviewAi": "YZ’nin okuduklarını incele",
     "sendBack": "Geri gönder",
     "approve": "Onayla",
     "archivedBanner": "{date} tarihinde arşivlendi. Kayıt için burada kalır ve değiştirilemez.",
@@ -826,7 +826,7 @@
     "confirmed": "Onaylandı",
     "readByAi": "YZ tarafından okundu",
     "why": "{field} neden böyle okundu?",
-    "autoAccepted": "Tüm kontroller uyuştu: değer YZ'nin söylediği sayfada, beklenen biçimde ve ikinci bir okuma da aynı sonucu veriyor.",
+    "autoAccepted": "Tüm kontroller uyuştu: değer YZ’nin söylediği sayfada, beklenen biçimde ve ikinci bir okuma da aynı sonucu veriyor.",
     "evidenceSource": "Bu belgenin {page}. sayfası",
     "quote": "Sayfadaki metin:",
     "secondOpinion": {
@@ -869,7 +869,7 @@
     "recipientRequired": "Düzeltilmiş belgeyi kimin düzenleyeceğini seçin.",
     "correctionQueued": "Düzeltme isteği Onaylar bölümünde bekliyor",
     "correctionQueuedHint": "Gönderilmeden önce biri onaylar.",
-    "openApprovals": "Onaylar'ı aç",
+    "openApprovals": "Onaylar’ı aç",
     "correctionTitle": "Düzeltilmiş belge iste",
     "correctionDescription": "Belgeyi düzenleyene bir mesaj taslağı hazırlar. Onaylar bölümünde bekler; biri onaylamadan hiçbir şey gönderilmez.",
     "correctionConfirm": "Onay için taslak hazırla",
@@ -960,7 +960,7 @@
   "thresholds": {
     "open": "Okuma eşikleri",
     "title": "Okuma eşikleri",
-    "description": "Eşiğinin altındaki, YZ'nin okuduğu bir değer bir kişiyi bekler.",
+    "description": "Eşiğinin altındaki, YZ’nin okuduğu bir değer bir kişiyi bekler.",
     "empty": "Henüz eşik yok: her alan 0,85 kullanır.",
     "calibrated": "{support} incelenmiş değere göre kalibre edildi · {precision} kesin",
     "manual": "Elle ayarlandı",
@@ -1172,7 +1172,7 @@
     "errors": {
       "language_unavailable": "Belgeler henüz {language} dilinde basılamaz. Mevcut diller: {available}.",
       "language_unavailableNone": "Belgeler henüz {language} dilinde basılamaz.",
-      "variant_party_invalid": "Bir müşteri ya da konsimento alıcısı seçin",
+      "variant_party_invalid": "Bir müşteri ya da alıcı seçin",
       "variant_exists": "Bu alıcının bu belge için zaten bir varyantı var",
       "variant_wording_invalid": "Metinden '{{' ya da '{%' ifadelerini kaldırın",
       "variant_template_mismatch": "Aynı belge türü için bir şablon seçin"
@@ -1274,7 +1274,7 @@
       },
       "parties": {
         "name": "Cariler",
-        "hint": "Satıcı, alıcı, konsimento alıcısı, bilgilendirilecek taraf"
+        "hint": "Satıcı, alıcı, Notify (ihbar tarafı)"
       },
       "references": {
         "name": "Referanslar",
@@ -1326,8 +1326,8 @@
       "date": "belge tarihi",
       "seller": "satıcı",
       "buyer": "alıcı",
-      "consignee": "konsimento alıcısı",
-      "notify": "bilgilendirilecek taraf",
+      "consignee": "alıcı",
+      "notify": "notify (ihbar tarafı)",
       "shipment": "sevkiyat referansı",
       "order": "sipariş referansı",
       "pi": "proforma fatura numarası",
@@ -1338,7 +1338,7 @@
       "vessel": "gemi ve sefer",
       "description": "tanım",
       "hs_code": "HS kodu",
-      "marks": "markalar",
+      "marks": "marka ve numaralar",
       "sku": "ürün kodu",
       "origin_country": "menşe",
       "quantity": "miktar",
@@ -1358,7 +1358,7 @@
       "containers": "konteyner numaraları",
       "incoterm": "teslim koşulları",
       "payment": "ödeme koşulları",
-      "discount": "indirim"
+      "discount": "iskonto"
     },
     "sketch": {
       "nothing": "Hiçbir şey işaretli değil",
@@ -1445,7 +1445,7 @@
       "issuingBodyPlaceholder": "Tasdik kuruluşlarında ara",
       "issuingBodyEmpty": "Tasdik kuruluşu bulunamadı. Cariler bölümünde “Tasdik kuruluşu” rolüyle bir tane ekleyin.",
       "lines": "Kapsanan kalemler",
-      "linesEmpty": "Bu sevkiyatın henüz kargo kalemi yok.",
+      "linesEmpty": "Bu sevkiyatta henüz yük kalemi yok.",
       "lineOrigin": "Menşe",
       "lineCriterion": "Kriter",
       "lineSelect": "{no}. kalemi dahil et",

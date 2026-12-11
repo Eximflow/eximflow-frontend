@@ -42,7 +42,7 @@
       },
       "regulatory": {
         "not_started": "Başlamadı",
-        "filed": "Beyanname dosyalandı",
+        "filed": "Beyanname tescil edildi",
         "cleared": "Gümrükten geçti",
         "post_shipment": "Sevk sonrası bekliyor",
         "complete": "Tamamlandı",
@@ -73,7 +73,7 @@
   },
   "risk": {
     "level": {
-      "blocking": "Engelli",
+      "blocking": "Engellendi",
       "watch": "İzleniyor",
       "on_track": "Yolunda"
     },
@@ -134,7 +134,7 @@
   },
   "requirement": {
     "fixDocument": "Belgelerde aç",
-    "fixMilestone": "Milestone'u kaydet",
+    "fixMilestone": "Aşamayı kaydet",
     "fixTrack": "{track} takibini ilerlet",
     "fixCargo": "Yük ekle",
     "fixBooking": "Rezervasyonu aç",
@@ -156,7 +156,7 @@
     "title": "Sonraki son tarihler"
   },
   "route": {
-    "title": "Rota",
+    "title": "Güzergâh",
     "etd": "ETD",
     "eta": "ETA",
     "notSet": "ayarlanmadı",
@@ -168,7 +168,7 @@
   },
   "payment": {
     "advance": "Avans",
-    "lc_sight": "Görüldüğünde ödemeli",
+    "lc_sight": "Akreditif, görüldüğünde ödemeli",
     "lc_usance": "Akreditif, vadeli",
     "cad": "Vesaik karşılığı nakit ödeme (CAD)",
     "dp": "Vesaik mukabili ödeme (D/P)",
@@ -205,14 +205,14 @@
     "cargoMore": "{first} +{count} daha",
     "noCargo": "Henüz yük yok",
     "facts": {
-      "route": "Rota",
+      "route": "Güzergâh",
       "vessel": "Gemi",
       "etd": "ETD",
       "eta": "ETA",
       "value": "Değer",
       "owner": "Sorumlu",
-      "rolled": "Ertelendi",
-      "rolledTimes": "{count} kez ertelendi",
+      "rolled": "Kaydırıldı",
+      "rolledTimes": "{count} kez kaydırıldı",
       "booking": "Rezervasyon",
       "notBooked": "Rezerve edilmedi",
       "unassigned": "Atanmadı"
@@ -221,11 +221,11 @@
       "changeStatus": "Durumu değiştir",
       "share": "Paylaş",
       "more": "Diğer işlemler",
-      "editTerms": "Cariler ve şartları düzenle",
+      "editTerms": "Cariler ve koşulları düzenle",
       "duplicate": "Sevkiyatı çoğalt",
       "split": "Sevkiyatı böl",
       "merge": "Sevkiyatları birleştir",
-      "addMilestone": "Milestone ekle",
+      "addMilestone": "Aşama ekle",
       "copyLink": "Bağlantıyı kopyala",
       "print": "Yazdır",
       "hold": "Beklemeye al",
@@ -281,17 +281,17 @@
     },
     "shortcuts": {
       "status": "Durumu değiştir",
-      "milestone": "Milestone ekle",
+      "milestone": "Aşama ekle",
       "rail": "Yan paneli göster ya da gizle"
     },
     "palette": {
       "status": "{ref} durumunu değiştir",
-      "milestone": "{ref} sevkiyatına milestone ekle",
+      "milestone": "{ref} sevkiyatına aşama ekle",
       "share": "{ref} paylaş",
       "keywords": "sevkiyat durumu beklet devam takip"
     },
     "placeholder": {
-      "title": "{tab} yolda",
+      "title": "{tab} yakında",
       "body": "Sevkiyatın bu bölümü hazırlanıyor. {ref} üzerindeki diğer her şey çalışıyor."
     }
   },
@@ -329,15 +329,15 @@
     }
   },
   "parties": {
-    "title": "Cariler ve şartlar",
-    "editTitle": "Cariler ve şartları düzenle",
+    "title": "Cariler ve koşullar",
+    "editTitle": "Cariler ve koşulları düzenle",
     "editDescription": "Değişiklikler {ref} ve ondan üretilen belgelere uygulanır.",
     "edit": "Düzenle",
     "save": "Değişiklikleri kaydet",
-    "saved": "Cariler ve şartlar kaydedildi",
+    "saved": "Cariler ve koşullar kaydedildi",
     "partiesTitle": "Cariler",
-    "termsTitle": "Şartlar",
-    "routeTitle": "Rota ve elleçleme",
+    "termsTitle": "Koşullar",
+    "routeTitle": "Güzergâh ve elleçleme",
     "shipper": "Gönderici",
     "shipperSupplier": "Gönderici (tedarikçi)",
     "shipperUs": "Gönderici (sizin şirketiniz)",
@@ -444,13 +444,13 @@
     }
   },
   "milestones": {
-    "addTitle": "Milestone ekle",
+    "addTitle": "Aşama ekle",
     "editTitle": "{milestone}",
     "revisedEta": "Revize ETA kaydet",
     "description": "Burada girdiğiniz saatler, {ref} üzerindeki revizyonlarıyla birlikte saklanır.",
-    "milestone": "Milestone",
+    "milestone": "Aşama",
     "done": "Tamamlandı",
-    "revises": "Bu milestone zaten sevkiyatta. Kaydetmek onu revize eder ve önceki saati saklar.",
+    "revises": "Bu aşama zaten sevkiyatta. Kaydetmek onu revize eder ve önceki saati saklar.",
     "planned": "Planlanan",
     "actual": "Gerçekleşen",
     "actualHint": "Ne zaman gerçekleştiği. Henüz gerçekleşmediyse boş bırakın.",
@@ -459,11 +459,11 @@
     "remark": "Açıklama",
     "remarkHint": "Neden değiştiği. Revizyonla birlikte saklanır.",
     "zoneNote": "Saatler limanın saatindedir ({zone}).",
-    "record": "Milestone'u kaydet",
+    "record": "Aşamayı kaydet",
     "saveRevision": "Revizyonu kaydet",
     "saved": "{milestone} kaydedildi",
-    "remove": "Milestone'u kaldır",
-    "removed": "Milestone kaldırıldı",
+    "remove": "Aşamayı kaldır",
+    "removed": "Aşama kaldırıldı",
     "removeTitle": "{milestone} kaldırılsın mı?",
     "removeBody": "Saatleri ve revizyonları bu sevkiyattan çıkar. Buna dayanan bir durum geri alınabilir.",
     "futureActual": "Gerçekleşen bir saat gelecekte olamaz.",
@@ -475,8 +475,8 @@
     "merge": "Birleştir",
     "splitTitle": "{ref} sevkiyatını böl",
     "mergeTitle": "{ref} içine birleştir",
-    "splitDescription": "Satırları ya da bir satırın bir kısmını, aynı cariler, rota ve şartlarla yeni bir sevkiyata taşıyın.",
-    "mergeDescription": "Aynı alıcının ve rotanın diğer sevkiyatlarını bu sevkiyata getirin. Onlar iptal edilir ve buraya işaret eder.",
+    "splitDescription": "Satırları ya da bir satırın bir kısmını, aynı cariler, güzergâh ve koşullarla yeni bir sevkiyata taşıyın.",
+    "mergeDescription": "Aynı alıcının ve güzergâhın diğer sevkiyatlarını bu sevkiyata getirin. Onlar iptal edilir ve buraya işaret eder.",
     "splitAction": "Yeni bir sevkiyata böl",
     "mergeAction": "{count, plural, =0 {Sevkiyatları birleştir} one {# sevkiyatı {ref} içine birleştir} other {# sevkiyatı {ref} içine birleştir}}",
     "moveLine": "{no} satırını taşı",
@@ -570,7 +570,7 @@
     "description": "Salt okunur bir bağlantı. Oluşturmak hiçbir şey göndermez: kimin alacağına siz karar verirsiniz.",
     "scope": "Bağlantının gösterdikleri",
     "scopeShipment": "Tüm sevkiyat",
-    "scopeShipmentHint": "Durum takipleri, milestone’lar ve belge listesi.",
+    "scopeShipmentHint": "Durum takipleri, aşamalar ve belge listesi.",
     "scopeDocs": "Bazı belgeler",
     "scopeDocsHint": "Yalnızca seçtiğiniz belgeler.",
     "pickDocs": "Belgeler",
@@ -605,7 +605,7 @@
     "done": "{ref} oluşturuldu",
     "parties": "Cariler",
     "partiesHint": "Gönderici, alıcı, notify (ihbar tarafı), nakliye komisyoncusu ve gümrük müşaviri.",
-    "route": "Rota",
+    "route": "Güzergâh",
     "routeHint": "{route} ile teslim alma ve teslim yerleri.",
     "lines": "Yük satırları",
     "linesHint": "{count, plural, =0 {Kopyalanacak satır yok.} one {# satır, miktar ve değerleriyle.} other {# satır, miktar ve değerleriyle.}}",
@@ -620,7 +620,7 @@
     "edit": "Düzenle",
     "digest": {
       "label": "Durum",
-      "blocked": "Engelli.",
+      "blocked": "Engellendi.",
       "watch": "{count, plural, one {Yolunda, bir riskle.} other {Dikkat gerekiyor: # risk.}}",
       "onTrack": "Yolunda. Şu anda riskte bir şey yok.",
       "fix": {
@@ -671,7 +671,7 @@
     "checkFound": "Belge kontrolü: {blocking} engelleyici, {warnings} incelenecek",
     "openCheck": "Kontrolü aç",
     "forCustoms": "{count, plural, one {# belge hâlâ gümrüğü engelliyor.} other {# belge hâlâ gümrüğü engelliyor.}}",
-    "noneRequired": "Henüz zorunlu belge yok. Yük ve şartları ekleyin, sonra yenileyin.",
+    "noneRequired": "Henüz zorunlu belge yok. Yük ve koşulları ekleyin, sonra yenileyin.",
     "conditional": "Geçerliyse",
     "why": "{count, plural, one {Neden zorunlu} other {Neden zorunlu (#)}}",
     "waivedBecause": "Muaf tutuldu: {reason}",
@@ -721,7 +721,7 @@
       "in_review": "İncelemede",
       "discrepancy": "Uygunsuzluk",
       "approved": "Onaylandı",
-      "issued": "Kesildi",
+      "issued": "Düzenlendi",
       "submitted": "Gönderildi",
       "accepted": "Kabul edildi",
       "rejected": "Reddedildi",
@@ -732,8 +732,8 @@
     "openJob": "Gümrük işini aç",
     "newDeclaration": "Yeni beyanname",
     "none": "Henüz {declaration} yok",
-    "noneBody": "Gümrük için belgeler hazır olduğunda gümrük müşaviri dosyalar.",
-    "notFiled": "Henüz dosyalanmadı",
+    "noneBody": "Gümrük için belgeler hazır olduğunda gümrük müşaviri beyan eder.",
+    "notFiled": "Henüz beyan edilmedi",
     "regulatory": "Mevzuat: {state}",
     "type": "Tür",
     "office": "Gümrük idaresi",
@@ -752,7 +752,7 @@
     "all": "Tüm beyannameler",
     "status": {
       "draft": "Taslak",
-      "filed": "Dosyalandı",
+      "filed": "Beyan edildi",
       "cleared": "Gümrükten geçti",
       "completed": "Tamamlandı",
       "cancelled": "İptal edildi"
@@ -761,7 +761,7 @@
       "pending": "Onay bekliyor",
       "approved": "Onaylandı",
       "returned": "Geri gönderildi",
-      "superseded": "Yerine geçildi"
+      "superseded": "Yenisiyle değiştirildi"
     }
   },
   "tracking": {
@@ -775,8 +775,8 @@
     "freeTimeNone": "Başlamadı",
     "freeTimeTitle": "Varış yerinde serbest süre",
     "daysLeft": "{count, plural, =0 {Bugün biter} one {# gün kaldı} other {# gün kaldı}}",
-    "milestones": "Milestone’lar",
-    "noMilestones": "Henüz milestone yok.",
+    "milestones": "Aşamalar",
+    "noMilestones": "Henüz aşama yok.",
     "notYet": "Henüz değil",
     "revisions": "{count, plural, one {Bir kez değişti} other {# kez değişti}}",
     "was": "önceki: {time}",
@@ -802,7 +802,7 @@
       "combined": "Demuraj ve konteyner bekletme"
     },
     "kind": {
-      "rolled_container": "Ertelenen konteyner",
+      "rolled_container": "Sonraki sefere kaydırılan konteyner",
       "missed_cutoff": "Kaçırılan kesim zamanı",
       "transshipment_delay": "Aktarma gecikmesi",
       "eta_slip": "ETA kayması"
@@ -845,7 +845,7 @@
       "stopped": "İzleme durduruldu",
       "none": "Henüz izlenmiyor.",
       "needRef": "Bir konteyner numarası ya da rezervasyon olduğunda izleme başlar.",
-      "off": "Canlı izleme bu çalışma alanında kapalı. Milestone’ları elle kaydedin.",
+      "off": "Canlı izleme bu çalışma alanında kapalı. Aşamaları elle kaydedin.",
       "lastEvent": "Son olay {when}",
       "refType": {
         "container": "Konteyner",
@@ -961,7 +961,7 @@
     "perDiem": "Varsayılan günlük ücret",
     "perDiemHint": "Karşılaştırmada varış yerindeki serbest günleri değerlendirir.",
     "empty": "Henüz teklif yok",
-    "emptyBody": "Navlun acentelerinden teklif isteyin ya da aldığınız bir teklifi girin.",
+    "emptyBody": "Nakliye komisyoncularından teklif isteyin ya da aldığınız bir teklifi girin.",
     "waiting": "Yanıtlar bekleniyor",
     "rfqWaiting": "Talep Onaylar bölümünde bekliyor",
     "asked": "{date} tarihinde soruldu"
@@ -1158,7 +1158,7 @@
       "mine": "Benimkiler"
     },
     "filter": {
-      "phase": "Aşama",
+      "phase": "Evre",
       "tracks": "Durum takipleri",
       "risk": "Risk",
       "customer": "Alıcı ya da tedarikçi",
@@ -1178,7 +1178,7 @@
       "other": "Diğer"
     },
     "group": {
-      "phase": "Aşama",
+      "phase": "Evre",
       "risk": "Risk",
       "customer": "Alıcı ya da tedarikçi",
       "noCustomer": "Alıcı yok"
@@ -1186,7 +1186,7 @@
     "col": {
       "ref": "Sevkiyat",
       "customer": "Alıcı ya da tedarikçi",
-      "route": "Rota",
+      "route": "Güzergâh",
       "tracks": "Durum",
       "risk": "Risk",
       "etd": "ETD",
@@ -1224,12 +1224,12 @@
       "preparing": "Hazırlanıyor",
       "atSea": "Denizde",
       "watch": "İzleniyor",
-      "blocked": "Engelli",
+      "blocked": "Engellendi",
       "cutoff": "Kesim zamanı",
       "empty": "Bu pencerede sevkiyat yok."
     },
     "calendar": {
-      "zone": "Saatler {zone}",
+      "zone": "Saat dilimi: {zone}",
       "kind": {
         "cutoff": "Kesim zamanı",
         "sailing": "Kalkış",
@@ -1254,7 +1254,7 @@
   },
   "create": {
     "title": "Yeni sevkiyat",
-    "fromOrderDescription": "Cariler, şartlar ve yük siparişten gelir.",
+    "fromOrderDescription": "Cariler, koşullar ve yük siparişten gelir.",
     "blankDescription": "Bir ihracat ya da ithalat için sıfırdan başlayın.",
     "source": "Başlangıç",
     "fromOrder": "Bir satış siparişinden",
@@ -1279,8 +1279,8 @@
       "not_splittable_closed": "{ref} kapatıldı ya da iptal edildi; bu yüzden bölünemez ya da birleştirilemez.",
       "not_splittable_sailed": "{ref} yük hazır aşamasını geçti; bu yüzden artık bölünemez ya da birleştirilemez.",
       "not_splittable_final_document": "{ref} kesinleştirilmiş bir belgeye sahip; bu yüzden artık bölünemez ya da birleştirilemez.",
-      "line_packed": "{line} satırı {containers} içine paketlenmiş. Önce paketini açın.",
-      "line_packed_listed": "{line} satırı çeki listesinde. Önce paketini açın.",
+      "line_packed": "{line} satırı {containers} içine paketlenmiş. Önce konteynerden çıkarın.",
+      "line_packed_listed": "{line} satırı çeki listesinde. Önce çeki listesinden çıkarın.",
       "line_reserved": "{line} satırında hâlâ {kinds} var. Önce onu serbest bırakın.",
       "line_reserved_on": "{ref} sevkiyatının {line} satırında hâlâ {kinds} var. Önce onu serbest bırakın.",
       "onLine": "{line} satırı: {message}",
