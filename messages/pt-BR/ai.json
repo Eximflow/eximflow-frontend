@@ -315,6 +315,7 @@
     "on": "Planeja e propõe; qualquer coisa que saia aguarda aprovação, a menos que você tenha permitido."
   },
   "approvals": {
+    "outOfDate": "Desatualizado",
     "title": "Aguardando você",
     "empty": "Nada aguarda você.",
     "emptyHint": "Novas sugestões da IA aparecem aqui conforme chegam.",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation}: \"{action}\" agora sempre vai perguntar antes de enviar",
       "reported": "Obrigado, informado como errado.",
       "demotedToastTo": "{automation}: \"{action}\" para {recipient} agora sempre vai perguntar antes de enviar"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {# documento de um conjunto anexado está desatualizado} other {# documentos de um conjunto anexado estão desatualizados}}"
   },
   "runs": {
     "title": "Execuções da IA",
