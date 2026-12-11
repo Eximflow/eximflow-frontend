@@ -237,14 +237,11 @@
     },
     "turnover": {
       "title": "Omzet ekspor",
-      "month": "Bulan ini",
-      "quarter": "Kuartal ini",
-      "year": "Tahun ini",
       "fiscalYear": "Tahun fiskal sejak {date}",
       "empty": {
         "month": "Belum ada faktur ekspor bulan ini",
         "quarter": "Belum ada faktur ekspor kuartal ini",
-        "year": "Belum ada faktur ekspor tahun ini",
+        "year": "Belum ada faktur ekspor di tahun keuangan ini",
         "fiscalYear": "Belum ada faktur ekspor di tahun fiskal ini"
       }
     },

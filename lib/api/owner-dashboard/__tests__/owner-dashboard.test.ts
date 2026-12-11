@@ -93,4 +93,46 @@ describe("owner dashboard: mock", () => {
     setMockActor({ role: "finance" });
     expect((await ownerDashboardApi.get("month")).amounts_visible).toBe(true);
   });
+
+  it("sf7_backend_facts: the mock keeps the shapes owner_dashboard_service.py sends", async () => {
+    const month = await ownerDashboardApi.get("month");
+    const year = await ownerDashboardApi.get("year");
+    // The `current` ageing bucket is never sent.
+    expect(month.overdue.buckets.map((b) => b.bucket)).not.toContain("current");
+    // Cash starts at the period start (first of the month; the fiscal year's 1 April for year).
+    expect(month.cash.date_from).toMatch(/^\d{4}-\d{2}-01$/);
+    expect(month.cash.date_from <= month.cash.date_to).toBe(true);
+    expect(year.cash.date_from).toBe(year.turnover.fiscal_year_from);
+    // period=year is the fiscal year, and says so.
+    expect(year.turnover.period).toEqual(year.turnover.fiscal_year);
+    expect(year.cash.period_label).toBe("This financial year");
+    // Dates are workspace days and agree with days_left.
+    const today = month.as_of;
+    for (const i of month.proceeds.items) expect(Math.round((Date.parse(i.deadline) - Date.parse(today)) / 86_400_000)).toBe(i.days_left);
+    // Ordered and in-production both go to the sales orders list; the 90+ alert goes to the ageing report.
+    expect(month.pipeline.filter((p) => ["ordered", "in_production"].includes(p.stage)).map((p) => p.href)).toEqual(["/sales/orders", "/sales/orders"]);
+    expect(month.alerts.find((a) => a.code === "overdue_90_plus")!.link.href).toBe("/payments/ageing?bucket=90_plus");
+
+    // Without finance:read: the order book still has amounts (ADR 0025), everything else is null, and no missing rates for hidden figures.
+    setMockActor({ role: "sales" });
+    const hidden = await ownerDashboardApi.get("month");
+    expect(hidden.amounts_visible).toBe(false);
+    expect(hidden.order_book.value.amounts.every((a) => a.amount !== null)).toBe(true);
+    expect(hidden.cash.received.amounts.every((a) => a.amount === null)).toBe(true);
+    expect(hidden.cash.received.missing_rates).toEqual([]);
+    expect(hidden.top_buyers.every((b) => b.turnover.missing_rates?.length === 0)).toBe(true);
+  });
+
+  it("sf8_forbidden_problem_names_both_permissions", async () => {
+    // No built-in role lacks both, so the 403 is built the way the mock does it, from a role with neither.
+    const { ownerDashboardMock } = await import("../mock");
+    const kit = await import("@/lib/api/setup/mock-kit");
+    setMockActor({ role: "viewer" });
+    const spy = vi.spyOn(kit, "actorCan").mockReturnValue(false);
+    const err = await ownerDashboardMock.get("month").catch((e) => e);
+    spy.mockRestore();
+    expect(err).toMatchObject({ status: 403 });
+    expect(err.problem.details).toMatchObject({ permission: "finance:read", permissions: ["finance:read", "trade:read"] });
+    expect(err.problem.detail).toContain("Ask an owner or admin");
+  });
 });

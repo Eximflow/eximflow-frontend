@@ -31,7 +31,7 @@ export function OwnerDashboardScreen() {
   const t = useOwnerT();
   const [period, setPeriod] = useOwnerPeriod();
   const q = useOwnerDashboard(period);
-  const d = q.data;
+  const data = q.data;
 
   return (
     <div data-screen="HOM-04" className="flex min-w-0 flex-col">
@@ -42,37 +42,38 @@ export function OwnerDashboardScreen() {
       <PageBody className="gap-4 md:gap-5">
         {q.isError ? (
           isApiError(q.error, "forbidden") ? (
-            <div className="flex flex-col items-center">
-              <NoAccess permission={null} />
-              <p className="m-0 -mt-10 mb-10 max-w-sm text-center text-[13px] text-ink-3">{t("errors.needs", { first: "finance:read", second: "trade:read" })}</p>
+            <div className="flex flex-col items-center gap-2 pb-10">
+              <NoAccess permission={null} compact />
+              <p className="m-0 max-w-sm text-center text-[13px] text-ink-3">{t("errors.needs", { first: "finance:read", second: "trade:read" })}</p>
             </div>
           ) : (
             <ErrorPanel error={q.error} onRetry={() => void q.refetch()} />
           )
-        ) : !d ? (
+        ) : !data ? (
           <Skeleton label={t("loading")} />
         ) : (
           <>
-            <AttentionRow attention={d.attention} />
+            <AttentionRow attention={data.attention} />
             {/* slot:top-alerts #244 */}
             {/* slot:money-at-risk #237 */}
+            {/* slot:owed-by-government #354 */}
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 wide:grid-cols-3">
-              <TurnoverCard turnover={d.turnover} period={period} baseCurrency={d.base_currency} />
+              <TurnoverCard turnover={data.turnover} period={period} periodLabel={data.cash.period_label} baseCurrency={data.base_currency} />
               {/* slot:profit #246 */}
-              <TopBuyersCard buyers={d.top_buyers} baseCurrency={d.base_currency} />
-              <IncentivesCard block={d.incentives_pending} baseCurrency={d.base_currency} />
+              <TopBuyersCard buyers={data.top_buyers} baseCurrency={data.base_currency} />
+              <IncentivesCard block={data.incentives_pending} baseCurrency={data.base_currency} />
             </div>
-            <PipelineCard stages={d.pipeline} />
+            <PipelineCard stages={data.pipeline} />
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 wide:grid-cols-3">
-              <OrderBookCard d={d} />
-              <CashCard d={d} />
-              <OverdueCard d={d} />
-              <ProceedsCard d={d} />
-              <AtRiskCard d={d} />
-              <ApprovalsCard d={d} />
-              <AlertsCard d={d} className="md:col-span-2 wide:col-span-3" />
+              <OrderBookCard d={data} />
+              <CashCard d={data} />
+              <OverdueCard d={data} />
+              <ProceedsCard d={data} />
+              <AtRiskCard d={data} />
+              <ApprovalsCard d={data} />
+              <AlertsCard d={data} className="md:col-span-2 wide:col-span-3" />
             </div>
-            <RatesFooter d={d} />
+            <RatesFooter d={data} />
           </>
         )}
       </PageBody>

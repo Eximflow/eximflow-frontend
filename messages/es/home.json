@@ -237,14 +237,11 @@
     },
     "turnover": {
       "title": "Facturación de exportación",
-      "month": "Este mes",
-      "quarter": "Este trimestre",
-      "year": "Este año",
       "fiscalYear": "Ejercicio fiscal desde el {date}",
       "empty": {
         "month": "No hay facturas de exportación este mes",
         "quarter": "No hay facturas de exportación este trimestre",
-        "year": "No hay facturas de exportación este año",
+        "year": "No hay facturas de exportación en este ejercicio financiero",
         "fiscalYear": "No hay facturas de exportación en este ejercicio fiscal"
       }
     },

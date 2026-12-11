@@ -76,7 +76,7 @@ export function OverdueCard({ d, className }: { d: OwnerDashboard; className?: s
   const t = useOwnerT();
   const o = d.overdue;
   return (
-    <Tile title={t("overdue.title")} href="/payments/invoices?overdue=1" hrefLabel={t("overdue.view")} className={className} data-block="overdue">
+    <Tile title={t("overdue.title")} href="/payments/ageing" hrefLabel={t("overdue.view")} className={className} data-block="overdue">
       {o.count === 0 ? (
         <EmptyLine>{t("overdue.empty")}</EmptyLine>
       ) : (
@@ -114,11 +114,11 @@ function ProceedsRow({ item, t }: { item: ProceedsItem; t: ReturnType<typeof use
     <li className="border-b border-hairline last:border-b-0">
       <RowLink href={item.href}>
         <span className="flex min-w-0 flex-col">
-          <span className="mono text-[13px]">{item.invoice_ref ?? item.source_label}</span>
+          <span className="mono text-[13px]">{item.invoice_ref ?? item.source_label}</span>{" "}
           <span className="break-words text-[12.5px] text-ink-4">{item.customer_name ? `${item.customer_name} · ${item.source_label}` : item.source_label}</span>
-        </span>
+        </span>{" "}
         <span className="flex flex-col items-end gap-0.5 max-md:items-start">
-          <span className="mono tabular text-[13px]">{item.amount === null ? <HiddenForRole permission="finance:read" /> : formatFigureAmount(item.amount, item.currency)}</span>
+          <span className="mono tabular text-[13px]">{item.amount === null ? <HiddenForRole permission="finance:read" /> : formatFigureAmount(item.amount, item.currency)}</span>{" "}
           <span className={cn("inline-flex items-center gap-1.5 text-[12.5px]", toneInk[tone])}>
             <ToneDot tone={tone} />
             {daysText(t, item.days_left)} · {dayText(item.deadline)}
@@ -141,8 +141,8 @@ export function ProceedsCard({ d, className }: { d: OwnerDashboard; className?: 
       ) : (
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
-            <span className={toneInk.block}>{t("proceeds.passed", { count: p.passed })}</span>
-            <span className={toneInk.warn}>{t("proceeds.near", { count: p.near })}</span>
+            {p.passed > 0 && <span className={toneInk.block}>{t("proceeds.passed", { count: p.passed })}</span>}
+            {p.near > 0 && <span className={toneInk.warn}>{t("proceeds.near", { count: p.near })}</span>}
           </div>
           <ul className="m-0 flex list-none flex-col p-0">
             {p.items.map((item) => (
@@ -166,8 +166,8 @@ export function AtRiskCard({ d, className }: { d: OwnerDashboard; className?: st
       ) : (
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
-            <span className={toneInk.block}>{t("atRisk.blocking", { count: r.blocking })}</span>
-            <span className={toneInk.warn}>{t("atRisk.watch", { count: r.watch })}</span>
+            {r.blocking > 0 && <span className={toneInk.block}>{t("atRisk.blocking", { count: r.blocking })}</span>}
+            {r.watch > 0 && <span className={toneInk.warn}>{t("atRisk.watch", { count: r.watch })}</span>}
           </div>
           <ul className="m-0 flex list-none flex-col p-0">
             {r.items.map((s) => {
@@ -221,17 +221,17 @@ export function AlertsCard({ d, className }: { d: OwnerDashboard; className?: st
         <EmptyLine>{t("alerts.empty")}</EmptyLine>
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
-          {d.alerts.map((a) => {
+          {d.alerts.map((a, i) => {
             const tone = SEVERITY_TONE[a.severity];
             return (
-              <li key={a.code} className="border-b border-hairline last:border-b-0">
+              <li key={`${a.code}-${a.link.subject_id ?? i}`} className="border-b border-hairline last:border-b-0">
                 <RowLink href={a.link.href}>
                   <span className="flex min-w-0 items-center gap-2">
                     <ToneDot tone={tone} />
-                    <span className="sr-only">{a.severity_label}: </span>
+                    <span className="sr-only">{`${a.severity_label}: `}</span>
                     <span className="break-words text-[13.5px]">{a.title}</span>
                   </span>
-                  <span className={cn("tabular text-[13px] font-medium", toneInk[tone])}>{a.count}</span>
+                  <span className={cn("tabular text-[13px] font-medium", toneInk[tone])}>{` ${a.count}`}</span>
                 </RowLink>
               </li>
             );

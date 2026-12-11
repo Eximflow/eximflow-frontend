@@ -237,14 +237,11 @@
     },
     "turnover": {
       "title": "Export turnover",
-      "month": "This month",
-      "quarter": "This quarter",
-      "year": "This year",
       "fiscalYear": "Fiscal year from {date}",
       "empty": {
         "month": "No export invoices this month",
         "quarter": "No export invoices this quarter",
-        "year": "No export invoices this year",
+        "year": "No export invoices this financial year",
         "fiscalYear": "No export invoices this fiscal year"
       }
     },

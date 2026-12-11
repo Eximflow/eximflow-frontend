@@ -237,14 +237,11 @@
     },
     "turnover": {
       "title": "İhracat cirosu",
-      "month": "Bu ay",
-      "quarter": "Bu çeyrek",
-      "year": "Bu yıl",
       "fiscalYear": "{date} tarihinden beri mali yıl",
       "empty": {
         "month": "Bu ay ihracat faturası yok",
         "quarter": "Bu çeyrekte ihracat faturası yok",
-        "year": "Bu yıl ihracat faturası yok",
+        "year": "Bu finans yılında ihracat faturası yok",
         "fiscalYear": "Bu mali yılda ihracat faturası yok"
       }
     },

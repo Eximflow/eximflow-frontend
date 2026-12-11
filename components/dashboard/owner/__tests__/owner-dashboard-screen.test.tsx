@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { cleanup, configure, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
@@ -104,8 +105,8 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     // Top buyers: names link to their party, share is shown as the API states it, null share is "Not stated".
     const buyers = block("top-buyers");
     expect(within(buyers).getByRole("link", { name: "Northwind Trading GmbH" })).toHaveAttribute("href", d.top_buyers[0].href);
-    expect(within(buyers).getByText("35.16% of turnover")).toBeInTheDocument();
-    expect(within(buyers).getByText("27.42% of turnover")).toBeInTheDocument();
+    expect(within(buyers).getByText("26.51% of turnover")).toBeInTheDocument();
+    expect(within(buyers).getByText("24.62% of turnover")).toBeInTheDocument();
     expect(within(buyers).getByText("Not stated")).toBeInTheDocument();
     // The buyer with no listed rate is not converted, and says so.
     expect(within(buyers).getByText("Not converted: no rate for AED")).toBeInTheDocument();
@@ -130,7 +131,7 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     expect(within(att).getByRole("link", { name: "View alerts" })).toHaveAttribute("href", "/alerts");
   });
 
-  it("ac3 also: the incentives block is absent when the scheme does not apply, and the three sibling slots exist", async () => {
+  it("the incentives block is absent when the scheme does not apply", async () => {
     answer = (p) => {
       const d = ownerDashboardFixture(p);
       return { ...d, incentives_pending: { ...d.incentives_pending, applies: false } };
@@ -198,10 +199,14 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     answer = (p) => ownerDashboardFixture(p, false);
     renderWithProviders(<OwnerDashboardScreen />);
     await screen.findByRole("heading", { name: "Export turnover" });
-    // Every money value is "Hidden for your role", none shows a number.
+    // Every money block but the order book hides its amounts (the order book prices customers: ADR 0025, every reader sees it).
     expect(screen.getAllByText("Hidden for your role").length).toBeGreaterThan(8);
-    expect(document.body.textContent).not.toMatch(/\d,\d{3}\.\d{2}/);
-    expect(document.body.textContent).not.toMatch(/(?:USD|EUR|INR|AED) \d[\d,]*\.\d{2}(?!\d)/);
+    for (const name of ["turnover", "top-buyers", "incentives", "cash", "overdue", "proceeds"]) {
+      expect(block(name).textContent, name).not.toMatch(/(?:USD|EUR|INR|AED) \d/);
+      expect(within(block(name)).getAllByText("Hidden for your role").length, name).toBeGreaterThan(0);
+    }
+    expect(within(block("order-book")).getByText("USD 410,000.00")).toBeInTheDocument();
+    expect(within(block("order-book")).queryByText("Hidden for your role")).toBeNull();
     // Counts, names and the pipeline stay.
     expect(within(block("top-buyers")).getByRole("link", { name: "Northwind Trading GmbH" })).toBeInTheDocument();
     expect(within(block("pipeline")).getByText("12")).toBeInTheDocument();
@@ -264,5 +269,60 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     expect(within(block("attention")).getByText("Nothing needs attention")).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/0\.00/);
     expect(within(block("rates")).getByText("No conversion was needed; every amount is in INR.")).toBeInTheDocument();
+  });
+
+  it("sf5_slot_markers_in_order: the sibling tickets mount their cards on these lines", () => {
+    const src = readFileSync("components/dashboard/owner/owner-dashboard-screen.tsx", "utf8");
+    const markers = ["{/* slot:top-alerts #244 */}", "{/* slot:money-at-risk #237 */}", "{/* slot:owed-by-government #354 */}", "{/* slot:profit #246 */}"];
+    const at = markers.map((m) => {
+      expect(src.split(m).length - 1, m).toBe(1);
+      return src.indexOf(m);
+    });
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+  });
+
+  it("sf1_alert_rows_with_the_same_code_each_render (one per blocked shipment)", async () => {
+    answer = (p) => {
+      const d = ownerDashboardFixture(p);
+      const a = d.alerts[0];
+      return { ...d, alerts: [{ ...a, code: "shipment_blocking", link: { href: "/shipments/s1", subject_type: "shipment", subject_id: "s1" } }, { ...a, code: "shipment_blocking", link: { href: "/shipments/s2", subject_type: "shipment", subject_id: "s2" } }] };
+    };
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Alerts" });
+    expect(within(block("alerts")).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/shipments/s1", "/shipments/s2"]);
+    expect(err.mock.calls.flat().join(" ")).not.toContain("same key");
+    err.mockRestore();
+  });
+
+  it("sf2_sf4_turnover_label_comes_from_the_api; the overdue tile links to the ageing report", async () => {
+    answer = (p) => ({ ...ownerDashboardFixture(p), cash: { ...ownerDashboardFixture(p).cash, period_label: "Label from the API" } });
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(within(block("turnover")).getByText("Label from the API")).toBeInTheDocument();
+    expect(within(block("overdue")).getByRole("link", { name: "Invoices" })).toHaveAttribute("href", "/payments/ageing");
+  });
+
+  it("sf6_no_access_names_both_permissions_in_normal_flow", async () => {
+    answer = () => {
+      throw problem(403, "no", { code: "permission_denied" });
+    };
+    renderWithProviders(<OwnerDashboardScreen />);
+    const line = await screen.findByText("You need finance:read or trade:read to see this page.");
+    expect(line.className).not.toMatch(/-mt-|mb-10/);
+  });
+
+  it("nits: accessible names have spaces, zero counts are not shown, share is formatted not recomputed", async () => {
+    answer = (p) => {
+      const d = ownerDashboardFixture(p);
+      return { ...d, proceeds: { ...d.proceeds, passed: 0 }, shipments_at_risk: { ...d.shipments_at_risk, watch: 0 } };
+    };
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(within(block("pipeline")).getByRole("link", { name: "Quoted: 12" })).toBeInTheDocument();
+    expect(within(block("alerts")).getByRole("link", { name: /overdue by more than 90 days 1$/ })).toBeInTheDocument();
+    expect(within(block("proceeds")).queryByText(/past the deadline/)).toBeNull();
+    expect(within(block("at-risk")).queryByText(/to watch/)).toBeNull();
+    expect(within(block("top-buyers")).getByText("26.51% of turnover")).toBeInTheDocument();
   });
 });

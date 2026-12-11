@@ -237,14 +237,11 @@
     },
     "turnover": {
       "title": "Perolehan eksport",
-      "month": "Bulan ini",
-      "quarter": "Suku tahun ini",
-      "year": "Tahun ini",
       "fiscalYear": "Tahun fiskal sejak {date}",
       "empty": {
         "month": "Tiada invois eksport bulan ini",
         "quarter": "Tiada invois eksport suku tahun ini",
-        "year": "Tiada invois eksport tahun ini",
+        "year": "Tiada invois eksport tahun kewangan ini",
         "fiscalYear": "Tiada invois eksport tahun fiskal ini"
       }
     },

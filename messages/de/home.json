@@ -237,14 +237,11 @@
     },
     "turnover": {
       "title": "Exportumsatz",
-      "month": "Diesen Monat",
-      "quarter": "Dieses Quartal",
-      "year": "Dieses Jahr",
       "fiscalYear": "Geschäftsjahr ab {date}",
       "empty": {
         "month": "Keine Exportrechnungen in diesem Monat",
         "quarter": "Keine Exportrechnungen in diesem Quartal",
-        "year": "Keine Exportrechnungen in diesem Jahr",
+        "year": "Keine Exportrechnungen in diesem Geschäftsjahr",
         "fiscalYear": "Keine Exportrechnungen in diesem Geschäftsjahr"
       }
     },

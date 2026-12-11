@@ -15,7 +15,7 @@ async function noHorizontalScroll(page: Page) {
 test.describe("owner dashboard", () => {
   test("opens with the month, blocks render and each money figure is per currency", async ({ page }) => {
     await page.goto("/dashboards/owner");
-    await expect(page.getByRole("heading", { level: 1, name: "Owner dashboard" })).toBeAttached();
+    await expect(page.getByRole("heading", { level: 1, name: "Owner dashboard", exact: true })).toBeAttached();
     await expect(page.getByRole("heading", { name: "Export turnover", exact: true })).toBeVisible();
     await expect(page.getByRole("tab", { name: "Month", exact: true })).toHaveAttribute("aria-selected", "true");
     const turnover = page.locator('[data-block="turnover"]');
@@ -37,7 +37,7 @@ test.describe("owner dashboard", () => {
     await expect(page.locator('[data-block="turnover"]').getByText("USD 72,000.00", { exact: true })).toBeVisible();
     await page.getByRole("tab", { name: "Year", exact: true }).click();
     await expect(page).toHaveURL(/period=year/);
-    await expect(page.locator('[data-block="turnover"]').getByText("USD 288,000.00", { exact: true })).toBeVisible();
+    await expect(page.locator('[data-block="turnover"]').getByText("USD 182,000.00", { exact: true }).first()).toBeVisible();
     // A reload keeps the period.
     await page.reload();
     await expect(page.getByRole("tab", { name: "Year", exact: true })).toHaveAttribute("aria-selected", "true");

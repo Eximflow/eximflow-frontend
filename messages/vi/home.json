@@ -237,14 +237,11 @@
     },
     "turnover": {
       "title": "Doanh thu xuất khẩu",
-      "month": "Tháng này",
-      "quarter": "Quý này",
-      "year": "Năm nay",
       "fiscalYear": "Năm tài chính từ {date}",
       "empty": {
         "month": "Tháng này chưa có hóa đơn xuất khẩu",
         "quarter": "Quý này chưa có hóa đơn xuất khẩu",
-        "year": "Năm nay chưa có hóa đơn xuất khẩu",
+        "year": "Năm tài chính này chưa có hóa đơn xuất khẩu",
         "fiscalYear": "Năm tài chính này chưa có hóa đơn xuất khẩu"
       }
     },

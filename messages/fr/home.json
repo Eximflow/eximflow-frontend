@@ -237,14 +237,11 @@
     },
     "turnover": {
       "title": "Chiffre d’affaires export",
-      "month": "Ce mois-ci",
-      "quarter": "Ce trimestre",
-      "year": "Cette année",
       "fiscalYear": "Exercice depuis le {date}",
       "empty": {
         "month": "Aucune facture export ce mois-ci",
         "quarter": "Aucune facture export ce trimestre",
-        "year": "Aucune facture export cette année",
+        "year": "Aucune facture export sur cet exercice financier",
         "fiscalYear": "Aucune facture export sur cet exercice"
       }
     },

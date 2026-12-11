@@ -237,14 +237,11 @@
     },
     "turnover": {
       "title": "出口营业额",
-      "month": "本月",
-      "quarter": "本季度",
-      "year": "本年",
       "fiscalYear": "自 {date} 起的财政年度",
       "empty": {
         "month": "本月没有出口发票",
         "quarter": "本季度没有出口发票",
-        "year": "本年没有出口发票",
+        "year": "本财务年度没有出口发票",
         "fiscalYear": "本财政年度没有出口发票"
       }
     },

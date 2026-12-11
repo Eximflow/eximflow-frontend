@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import { formatNumber } from "@/lib/format";
 import { NotStated } from "@/components/patterns";
 import { IconArrowRight } from "@/components/ui/icons";
 import { Tile } from "@/components/operations/shared";
@@ -11,12 +12,12 @@ import { EmptyLine, Fact, ToneDot, dayText, hasAmounts, toneInk } from "./shared
 import { useOwnerT } from "./use-owner-t";
 
 /** Export turnover: this period and the fiscal year to date (the server's figures, one line per currency). */
-export function TurnoverCard({ turnover, period, baseCurrency, className }: { turnover: TurnoverBlock; period: DashboardPeriod; baseCurrency: string; className?: string }) {
+export function TurnoverCard({ turnover, period, periodLabel, baseCurrency, className }: { turnover: TurnoverBlock; period: DashboardPeriod; periodLabel: string; baseCurrency: string; className?: string }) {
   const t = useOwnerT();
   return (
     <Tile title={t("turnover.title")} className={className} data-block="turnover">
       <div className="flex flex-col gap-4">
-        <Fact label={t(`turnover.${period}`)}>
+        <Fact label={periodLabel}>
           <MoneyFigureText figure={turnover.period} baseCurrency={baseCurrency} size="lg" empty={t(`turnover.empty.${period}`)} />
         </Fact>
         <Fact label={t("turnover.fiscalYear", { date: dayText(turnover.fiscal_year_from) })}>
@@ -25,6 +26,12 @@ export function TurnoverCard({ turnover, period, baseCurrency, className }: { tu
       </div>
     </Tile>
   );
+}
+
+/** The server's share ("35.16") in the person's number format, with the digits it sent; nothing is recomputed. */
+function sharePct(pct: string): string {
+  const digits = pct.includes(".") ? pct.split(".")[1].length : 0;
+  return formatNumber(pct, digits);
 }
 
 /** The five biggest buyers of the fiscal year, each a link to the party; share is shown as the server states it. */
@@ -44,7 +51,7 @@ export function TopBuyersCard({ buyers, baseCurrency, className }: { buyers: Top
                 </Link>
                 <div className="flex min-w-0 flex-col items-end gap-0.5 max-md:items-start">
                   <MoneyFigureText figure={b.turnover} baseCurrency={baseCurrency} />
-                  <span className="tabular text-[12.5px] text-ink-4">{b.share_pct === null ? <NotStated /> : t("buyers.share", { pct: b.share_pct })}</span>
+                  <span className="tabular text-[12.5px] text-ink-4">{b.share_pct === null ? <NotStated /> : t("buyers.share", { pct: sharePct(b.share_pct) })}</span>
                 </div>
               </div>
             </li>
@@ -91,7 +98,7 @@ export function PipelineCard({ stages, className }: { stages: PipelineStage[]; c
       <ol aria-label={t("pipeline.title")} className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-5">
         {stages.map((s) => (
           <li key={s.stage}>
-            <Link href={s.href} className="press flex min-h-11 items-center justify-between gap-2 rounded-control border border-hairline px-3 py-2 hover:bg-subtle sm:flex-col sm:items-start sm:justify-center">
+            <Link href={s.href} aria-label={`${s.label}: ${s.count}`} className="press flex min-h-11 items-center justify-between gap-2 rounded-control border border-hairline px-3 py-2 hover:bg-subtle sm:flex-col sm:items-start sm:justify-center">
               <span className="text-[12.5px] text-ink-3">{s.label}</span>
               <span className="tabular text-[22px] font-semibold leading-7 text-ink">{s.count}</span>
             </Link>

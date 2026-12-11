@@ -3,6 +3,7 @@
  * money only with `finance:read`) over the synthetic fixture.
  */
 import { defineMockOp } from "@/lib/api/core/ops";
+import { missingPermissionText } from "@/lib/api/roles/logic";
 import { act, actorCan, problem } from "@/lib/api/setup/mock-kit";
 import type { OwnerDashboardApi } from "./api";
 import { ownerDashboardFixture } from "./fixtures";
@@ -11,7 +12,7 @@ export const ownerDashboardMock: OwnerDashboardApi = {
   get: (period = "month") =>
     act(() => {
       const money = actorCan("finance:read");
-      if (!money && !actorCan("trade:read")) throw problem(403, "You need finance:read or trade:read to see the owner dashboard.", { code: "permission_denied", details: { permission: "finance:read" } });
+      if (!money && !actorCan("trade:read")) throw problem(403, missingPermissionText("finance:read"), { code: "permission_denied", details: { permission: "finance:read", permissions: ["finance:read", "trade:read"] } });
       return ownerDashboardFixture(period, money);
     }),
 };
