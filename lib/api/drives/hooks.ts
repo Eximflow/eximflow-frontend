@@ -2,6 +2,7 @@
 
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { etagFor } from "@/lib/api/core/etag";
+import { isApiError } from "@/lib/api/core/errors";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { drivesApi } from "./adapter";
 import { driveKeys } from "./keys";
@@ -86,6 +87,10 @@ export function useUpdateShipmentDriveSync(shipmentId: string) {
     mutationFn: ({ sync, keep_in_sync }: { sync: Pick<ShipmentDriveSync, "id" | "version">; keep_in_sync: boolean }) => drivesApi().updateSync(shipmentId, sync.id, { keep_in_sync }, etagFor(sync.version)),
     onSuccess: (updated) => {
       qc.setQueryData<ShipmentDriveSyncs>(driveKeys.sync(shipmentId), (old) => (old ? { syncs: old.syncs.map((s) => (s.id === updated.id ? updated : s)) } : old));
+    },
+    // A 409 not_connected means this tab's drive list is stale too: look at it again, so "Save to drive" is not offered on a gone drive.
+    onError: (e) => {
+      if (isApiError(e) && e.code === "not_connected") void qc.invalidateQueries({ queryKey: driveKeys.all });
     },
     // The PATCH is idempotent, so there is no Idempotency-Key; after any answer look at the server's list again.
     onSettled: () => qc.invalidateQueries({ queryKey: driveKeys.sync(shipmentId) }),

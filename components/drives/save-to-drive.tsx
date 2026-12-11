@@ -96,7 +96,7 @@ export function SaveToDriveSection({ shipmentId, canWrite: shipmentWritable }: {
       <SectionState loading={drives.isPending || syncs.isPending} error={drives.error ?? syncs.error} onRetry={() => (drives.error ? drives.refetch() : syncs.refetch())} rows={1} />
       {drives.isSuccess && syncs.isSuccess && (
         <div className="flex flex-col gap-2.5 text-[13px]" data-testid="drive-sync-state">
-          {view === "none" && <p className="m-0 text-ink-3">{t("drives.save.none")}</p>}
+          {view === "none" && !archived && <p className="m-0 text-ink-3">{t("drives.save.none")}</p>}
           {view === "waiting" && (
             <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1">
               <Pill tone="warn">{t("drives.save.waiting")}</Pill>
@@ -112,7 +112,6 @@ export function SaveToDriveSection({ shipmentId, canWrite: shipmentWritable }: {
           {sync && view !== "none" && (
             <Switch
               size="sm"
-              className="max-md:min-h-11"
               checked={sync.keep_in_sync}
               disabled={!canWrite || update.isPending || start.isPending}
               onChange={toggle}

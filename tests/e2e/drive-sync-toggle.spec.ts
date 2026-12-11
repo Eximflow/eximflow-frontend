@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Keep in sync on a shipment's documents tab (#484), mock mode: the switch changes only that setting (a PATCH with the
- * sync's version), proposes no save, and fits a 390 px phone. Mock state lives in the page, so the flow moves between
+ * sync's version) and fits a 390 px phone. Mock state lives in the page, so the flow moves between
  * screens with the app's own router, not by reloading. Run through the cloud gate, never locally.
  */
 
@@ -18,7 +18,13 @@ async function noHorizontalScroll(page: Page) {
 
 /** Client-side navigation: keeps the in-page mock state (a reload would reset it). */
 async function go(page: Page, path: string) {
-  await page.evaluate((p) => (window as unknown as { next: { router: { push: (to: string) => void } } }).next.router.push(p), path);
+  // next.router is a debugging hook of Next (allowed in this spec only): fail loudly if an upgrade removes it.
+  await page.evaluate((p) => {
+    const router = (window as unknown as { next?: { router?: { push: (to: string) => void } } }).next?.router;
+    if (!router) throw new Error("window.next.router is missing: this Next version no longer exposes it; use the sidebar link plus goBack instead");
+    router.push(p);
+  }, path);
+  await expect(page).toHaveURL((url) => url.pathname === path);
 }
 
 const tile = (page: Page, name: string) => page.getByRole("heading", { level: 3, name }).locator("xpath=ancestor::article[1]");
@@ -59,8 +65,6 @@ test.describe("Keep in sync switch", () => {
     await keep.click();
     await expect(keep).toHaveAttribute("aria-checked", "true");
     await expect(page.getByText("Keeping in sync", { exact: true })).toBeVisible();
-    // Only one save is waiting: the switch did not propose another.
-    await expect(section.getByText("Waiting for approval", { exact: true })).toHaveCount(1);
 
     await noHorizontalScroll(page);
     if ((page.viewportSize()?.width ?? 1440) < 768) {

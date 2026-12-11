@@ -98,6 +98,7 @@ describe("SHP-03 keep in sync", () => {
     await drivesApi().disconnect(connection.id);
     renderWithProviders(<SaveToDriveSection shipmentId={SHIPMENT} canWrite />);
     expect(await screen.findByText("Saved to Google Drive · that drive was disconnected")).toBeTruthy();
+    expect(screen.queryByText("Nothing saved to a drive yet.")).toBeNull();
     expect(screen.queryByRole("switch")).toBeNull();
     expect(screen.queryByRole("button", { name: "Save again" })).toBeNull();
     expect(screen.queryByText(/synced/)).toBeNull();
@@ -110,14 +111,26 @@ describe("SHP-03 keep in sync", () => {
     expect(((await keepSwitch()) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.queryByRole("button", { name: "Save again" })).toBeNull();
     unmount();
-    cleanup();
+
+    // The switch is disabled while its PATCH runs.
+    setCurrentDemo("demo_owner");
+    let finish!: () => void;
+    const pending = new Promise<never>((_, reject) => (finish = () => reject(new Error("stop"))));
+    vi.spyOn(drivesApi(), "updateSync").mockReturnValue(pending);
+    const busy = renderWithProviders(<SaveToDriveSection shipmentId={SHIPMENT} canWrite />);
+    fireEvent.click(await keepSwitch());
+    await waitFor(() => expect((screen.getByRole("switch", { name: /Keep in sync/ }) as HTMLButtonElement).disabled).toBe(true));
+    finish();
+    await waitFor(() => expect((screen.getByRole("switch", { name: /Keep in sync/ }) as HTMLButtonElement).disabled).toBe(false));
+    busy.unmount();
+    vi.restoreAllMocks();
 
     setCurrentDemo("demo_owner");
     vi.spyOn(drivesApi(), "getSync").mockRejectedValue(new Error("boom"));
-    renderWithProviders(<SaveToDriveSection shipmentId={SHIPMENT} canWrite />);
+    const broken = renderWithProviders(<SaveToDriveSection shipmentId={SHIPMENT} canWrite />);
     expect(await screen.findByRole("button", { name: /Try again/ })).toBeTruthy();
     expect(screen.queryByRole("switch")).toBeNull();
-    cleanup();
+    broken.unmount();
     vi.restoreAllMocks();
 
     resetDrivesMock();

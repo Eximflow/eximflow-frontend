@@ -50,7 +50,7 @@ export function pickSync(syncs: readonly ShipmentDriveSync[], _legacyLive?: Read
   return own.find((s) => s.pending_approval_ids.length > 0) ?? own[0] ?? null;
 }
 
-/** The newest record on a drive that is gone, for the "that drive was disconnected" note (only when no live record exists). */
+/** The first record (API order) on a drive that is gone, for the "that drive was disconnected" note (only when no live record exists). */
 export const archivedSync = (syncs: readonly ShipmentDriveSync[]): ShipmentDriveSync | null => syncs.find((s) => !s.connection_live) ?? null;
 
 /** Folder trail while browsing: the drive's top, then each folder opened. */
