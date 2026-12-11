@@ -173,7 +173,7 @@
     "cad": "Tunai terhadap dokumen",
     "dp": "Dokumen atas pembayaran (D/P)",
     "da": "Dokumen atas akseptasi (D/A)",
-    "open_account": "Rekening terbuka",
+    "open_account": "Pembayaran akun terbuka",
     "mixed": "Campuran"
   },
   "paymentDays": "{method}, {days} hari",
