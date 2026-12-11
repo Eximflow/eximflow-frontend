@@ -76,66 +76,149 @@ const thai: Record<PartNs, Tree> = {
   print: thPrint,
 };
 
-/** Latin words that Thai trade text keeps everywhere: codes, document formats, keyboard keys and brand names. */
+/** Latin codes, keyboard keys and file-format or unit names that Thai trade text keeps everywhere. */
 const GLOBAL_LATIN = new Set<string>([
-  "AI", "Purser", "EximFlow", "ETD", "ETA", "VGM", "PDF", "pdf", "SI", "WhatsApp", "L/C", "HS", "B/L", "BL", "AWB",
-  "Waybill", "IMO", "IMDG", "DGD", "UN", "TEU", "CBM", "FOB", "FCL", "LCL", "Incoterm", "Proforma", "ISO", "CSC",
-  "SDS", "SWIFT", "SOLAS", "USD", "A4", "Letter", "PNG", "JPEG", "TIFF", "Excel", "Word", "CSV", "MP3", "M4A", "WebM",
-  "WAV", "AAC", "AMR", "OGG", "MP4", "https", "MB", "KB", "GB", "B", "v", "Alt", "Enter", "Esc", "Shift", "Delete",
-  "DHL", "Express", "FedEx", "UPS", "Aramex", "TNT", "Blue", "Dart", "Drive",
+  "AI",
+  "ETD",
+  "ETA",
+  "VGM",
+  "PDF",
+  "pdf",
+  "SI",
+  "HS",
+  "B/L",
+  "L/C",
+  "LC",
+  "AWB",
+  "IMO",
+  "IMDG",
+  "DGD",
+  "UN",
+  "TEU",
+  "CBM",
+  "FOB",
+  "FCL",
+  "LCL",
+  "ISO",
+  "CSC",
+  "SDS",
+  "SWIFT",
+  "SOLAS",
+  "USD",
+  "PNG",
+  "JPEG",
+  "TIFF",
+  "CSV",
+  "MP3",
+  "M4A",
+  "WebM",
+  "WAV",
+  "AAC",
+  "AMR",
+  "OGG",
+  "MP4",
+  "https",
+  "MB",
+  "KB",
+  "GB",
+  "B",
+  "v",
+  "Alt",
+  "Enter",
+  "Esc",
+  "Shift",
+  "Delete",
+  "CAS",
+  "IATA",
+  "ADR",
+  "IGST",
+  "EC",
+  "TRN",
+  "PIN",
+  "KRA",
+  "IPI",
+  "PIS",
+  "COFINS",
+  "ICMS",
+  "RoDTEP",
+  "RoSCTL",
+  "EPCG",
+  "MCP",
+  "KYC",
+  "CMR",
+  "CY",
+  "LR",
+  "G1",
+  "R1",
+  "HC",
+  "EmS",
+  "F-E",
+  "S-D",
+  "N.O.S.",
+  "SHA-256",
+  "PRN",
+  "VI",
+  "ARN",
+  "ABCU",
 ]);
+
+/** Product, assistant and carrier brand names, printed as their owners spell them. */
+const BRANDS = new Set<string>(["EximFlow", "Purser", "WhatsApp", "DHL", "FedEx", "UPS", "Aramex", "TNT"]);
 
 /** Latin words allowed in one key's literal Thai text, each with the reason it stays. */
 const LATIN_OK: [key: string, words: string[], reason: string][] = [
-  ["shipments.trip.noteLabel.IN", ["LR"], "LR is the Indian lorry receipt code"],
-  ["shipments.trip.noteLabel.CMR", ["CMR"], "CMR is the road consignment note code"],
   ["shipments.trip.permitLabel.IN", ["E-way", "bill"], "E-way bill is the Indian permit name"],
-  ["shipments.compliance.dest.openKyc", ["KYC"], "KYC is the know-your-customer check code"],
-  ["shipment-ops.cutoff.cy", ["CY"], "CY is the container yard code"],
+  ["shipments.parties.incoterm", ["Incoterm"], "Incoterm is the Latin trade term name"],
+  ["shipments.splitMerge.field.incoterm", ["Incoterm"], "Incoterm is the Latin trade term name"],
+  ["shipment-ops.td.conflict.freight_terms", ["Incoterm"], "Incoterm is the Latin trade term name"],
   ["shipment-ops.container.number.category", ["U", "J", "Z"], "ISO 6346 container category letters"],
-  ["shipment-ops.container.type.type_format", ["G1", "R1"], "G1 and R1 are ISO 6346 container type codes"],
   ["shipment-ops.containers.reeferAt", ["C"], "C is the Celsius unit symbol"],
   ["shipment-ops.containerForm.tempRange", ["C"], "C is the Celsius unit symbol"],
-  ["documents.legalisation.kind.apostille", ["Apostille"], "Apostille is the Hague Convention term, kept in its Latin form"],
-  ["shipment-ops.containerForm.typeHint", ["G1", "HC"], "G1 and HC are ISO 6346 container type codes"],
-  ["shipment-ops.containerForm.numberPlaceholder", ["ABCU"], "example container number in its ISO format"],
+  ["shipment-ops.containerForm.numberPlaceholder", ["ABCU"], "example container owner prefix in its ISO format"],
   ["shipment-ops.packingForm.renumber", ["n"], "n is the last package number in the sequence 1 to n"],
-  ["shipment-ops.dgForm.ems", ["EmS"], "EmS is the IMDG emergency schedule code"],
-  ["shipment-ops.dgForm.lineIssue.packing_group_value", ["I", "II", "III"], "UN packing group numerals"],
-  ["shipment-ops.dgForm.lineIssue.ems_format", ["EmS", "F-E", "S-D"], "IMDG EmS code format"],
-  ["shipment-ops.dgForm.lineIssue.nos_technical_name", ["N.O.S."], "not otherwise specified, the IMDG abbreviation"],
+  ["shipment-ops.packingForm.newBody", ["Excel"], "Excel is the spreadsheet name the paste hint refers to"],
+  ["shipment-ops.packingForm.newBodySuggestions", ["Excel"], "Excel is the spreadsheet name the paste hint refers to"],
+  ["shipment-ops.dgForm.lineIssue.packing_group_value", ["I", "II", "III"], "UN packing group roman numerals"],
+  ["shipment-ops.labels.sizeA4", ["A4"], "A4 is the paper size name"],
+  ["shipment-ops.labels.perPage", ["A4"], "A4 is the paper size name"],
   ["shipment-ops.labels.sizeThermal", ["x"], "x separates the label's dimensions"],
+  ["documents.editor.export.docx", ["Word"], "Word is the file format name"],
+  ["documents.editor.export.xlsx", ["Excel"], "Excel is the file format name"],
+  ["documents.editor.fields.incoterm", ["Incoterm"], "Incoterm is the Latin trade term name"],
+  ["documents.editor.fields.incotermPlace", ["Incoterm"], "Incoterm is the Latin trade term name"],
   ["documents.editor.fields.swift", ["SWIFT/BIC"], "SWIFT/BIC is the bank identifier code name"],
-  ["documents.list.uploadKeywords", ["pdf"], "search keyword that matches the file type"],
+  ["documents.upload.source.drive", ["Drive"], "Drive is the Google Drive product name"],
+  ["documents.courier.names.dhl", ["Express"], "Express is part of the DHL Express brand name"],
+  ["documents.courier.names.bluedart", ["Blue", "Dart"], "Blue Dart is the courier brand name"],
+  ["documents.courier.problems.check_digit", ["Waybill"], "Waybill is the courier's document name"],
+  ["documents.dispatch.awb", ["Waybill"], "Waybill is the courier's document name"],
   ["documents.dispatch.awbHint.ups", ["Z"], "UPS tracking numbers start with 1Z"],
   ["documents.review.keysHint", ["J/K", "E"], "keyboard shortcut letters"],
   ["documents.templates.variantHint", ["standard"], "the stored variant name standard, quoted"],
+  ["documents.templates.brand.letterheadHint", ["A4"], "A4 is the paper size name"],
   ["documents.templates.sourceHint", ["value", "for", "if"], "template syntax quoted as typed"],
   ["documents.designer.canvasKeys", ["Z"], "the ⌘Z undo shortcut"],
-  ["documents.signatures.fingerprint", ["SHA-256"], "hash algorithm name"],
-  ["reports.schemes.rodtep", ["RoDTEP"], "RoDTEP is the Indian export incentive scheme name"],
-  ["reports.schemes.rosctl", ["RoSCTL"], "RoSCTL is the Indian export incentive scheme name"],
+  ["documents.legalisation.kind.apostille", ["Apostille"], "Apostille is the Hague Convention term, kept in its Latin form"],
   ["reports.licenceTypes.advance_authorisation", ["Advance", "Authorisation"], "Advance Authorisation is the licence name"],
-  ["reports.licenceTypes.epcg", ["EPCG"], "EPCG is the Indian export licence scheme name"],
-  ["purser.external.serverUrlHint", ["MCP"], "MCP is the protocol name"],
+  ["reports.export.format.xlsx", ["Excel"], "Excel is the file format name"],
+  ["reports.export.errors.tooManyRowsForPdf", ["Excel"], "Excel is the file format name the message points to"],
+  ["reports.export.errors.tooManyColumnsForPdf", ["Excel"], "Excel is the file format name the message points to"],
   ["portals.share.recipientPlaceholder", ["Rheinwerk"], "example recipient name carried from the English placeholder"],
-  ["print.ui.gallery.search", ["PRN"], "PRN is the layout code prefix"],
+  ["portals.portal.issues.upload.file_type", ["Word"], "Word is the file format name"],
+  ["portals.portal.upload.limits", ["Word"], "Word is the file format name"],
+  ["print.ui.gallery.subtitle", ["A4", "Letter"], "A4 and Letter are paper size names"],
   ["print.ui.gallery.emptyBody", ["invoice", "PRN-04"], "example document name and layout code the search matches"],
   ["print.ui.preview.shortcuts", ["P"], "keyboard shortcut letter"],
-  ["print.doc.nonhaz.cas", ["CAS"], "CAS is the Chemical Abstracts Service number label"],
-  ["print.doc.nonhaz.statement1", ["IATA", "ADR"], "IATA and ADR are the regulatory bodies named in the statement"],
-  ["print.doc.vgm.subtitle", ["VI"], "VI is the SOLAS chapter number"],
-  ["print.doc.vgm.statement", ["VI"], "VI is the SOLAS chapter number"],
-  ["print.decl.in.igst", ["IGST"], "IGST is the Indian goods and services tax term"],
-  ["print.decl.eu.vat-export", ["EC"], "EC is the EU VAT export statement term"],
-  ["print.decl.ae.zero-rated", ["TRN"], "TRN is the UAE tax registration number"],
-  ["print.decl.br.export-exempt", ["IPI", "PIS", "COFINS", "ICMS"], "Brazilian tax names as printed on the declaration"],
-  ["print.decl.ke.zero-rated", ["PIN", "KRA"], "Kenyan tax PIN and KRA name"],
+  ["print.ui.paperSize.A4", ["A4"], "A4 is the paper size name"],
+  ["print.ui.paperSize.Letter", ["Letter"], "Letter is the paper size name"],
+  ["print.doc.label.incoterm", ["Incoterm"], "Incoterm is the Latin trade term name"],
+  ["print.decl.in.lut", ["Letter", "of", "Undertaking"], "the Letter of Undertaking name, printed in English beside the Thai term"],
 ];
 
 /** Keys whose Thai value is only a Latin trade code, though English differs, with the reason. */
 const LATIN_CODE_ONLY = new Map<string, string>([
   ["reports.columns.lc.lc", "the L/C column header is the letter-of-credit code used in Thai trade documents"],
+  ["shipment-ops.td.bl", "B/L is the bill-of-lading code used in Thai trade documents"],
 ]);
 
 const same = (why: string, keys: string[]): [string, string][] => keys.map((k) => [k, why]);
@@ -144,36 +227,43 @@ const same = (why: string, keys: string[]): [string, string][] => keys.map((k) =
 const IDENTICAL_OK = new Map<string, string>([
   ...same("Latin trade code printed unchanged in Thai trade usage", [
     "shipments.load.fcl", "shipments.load.lcl", "shipments.route.etd", "shipments.route.eta", "shipments.record.facts.etd",
-    "shipments.record.facts.eta", "shipments.parties.incoterm", "shipments.parties.etd", "shipments.parties.eta",
-    "shipments.splitMerge.field.incoterm", "shipments.list.col.etd", "shipments.list.col.eta", "shipment-ops.booking.etd",
-    "shipment-ops.booking.eta", "shipment-ops.td.bl", "shipment-ops.td.awb", "shipment-ops.si.vgm", "shipment-ops.si.paperVgm",
-    "shipment-ops.si.hs", "shipment-ops.booking.imo", "documents.editor.fields.incoterm", "reports.columns.shipment-register.etd",
-    "reports.columns.shipment-register.eta", "reports.columns.pending-documents.etd", "reports.columns.margin.etd",
-    "reports.columns.freight.etd", "reports.columns.freight.teu", "reports.filters.shipment-register.etd",
-    "reports.filters.margin.etd", "reports.filters.freight.etd", "purser.exceptions.eta", "purser.exceptions.etd",
-    "portals.portal.shipments.etd", "portals.portal.shipments.eta", "portals.portal.shipments.dates", "print.doc.label.incoterm",
+    "shipments.record.facts.eta", "shipments.parties.etd", "shipments.parties.eta", "shipments.list.col.etd",
+    "shipments.list.col.eta", "shipment-ops.booking.etd", "shipment-ops.booking.eta", "shipment-ops.td.awb",
+    "shipment-ops.si.vgm", "shipment-ops.si.paperVgm", "shipment-ops.si.hs", "shipment-ops.booking.imo",
+    "reports.columns.shipment-register.etd", "reports.columns.shipment-register.eta", "reports.columns.pending-documents.etd",
+    "reports.columns.margin.etd", "reports.columns.freight.etd", "reports.columns.freight.teu", "reports.columns.export-register.fob",
+    "reports.filters.shipment-register.etd", "reports.filters.margin.etd", "reports.filters.freight.etd", "purser.exceptions.eta",
+    "purser.exceptions.etd", "portals.portal.shipments.etd", "portals.portal.shipments.eta", "portals.portal.shipments.dates",
     "print.doc.label.etd", "print.doc.label.eta", "print.doc.col.cbm",
   ]),
-  ...same("brand, product or file format name, unchanged", [
+  ...same("Incoterm, the Latin trade term printed unchanged", [
+    "shipments.parties.incoterm", "shipments.splitMerge.field.incoterm", "documents.editor.fields.incoterm", "print.doc.label.incoterm",
+  ]),
+  ...same("Latin bank identifier name, printed unchanged", ["documents.editor.fields.swift"]),
+  ...same("IMDG emergency schedule code, printed unchanged", ["shipment-ops.dgForm.ems"]),
+  ...same("official Latin name used in Thai legal and trade usage", [
+    "documents.legalisation.kind.apostille", "shipments.trip.permitLabel.IN",
+  ]),
+  ...same("product, assistant or carrier brand name, printed as its owner spells it", [
     "shipments.messages.whatsapp", "shipment-ops.si.whatsapp", "ai.channels.whatsapp", "purser.voice.origin.owner_whatsapp",
     "shipments.tracking.source.ai", "ai.automationNames.purser", "purser.page.title", "purser.switches.group.assistant",
-    "reports.export.format.xlsx", "reports.export.format.csv", "reports.export.format.pdf", "documents.courier.names.dhl",
-    "documents.courier.names.fedex", "documents.courier.names.ups", "documents.courier.names.aramex",
-    "documents.courier.names.tnt", "documents.courier.names.bluedart", "print.ui.paperSize.A4", "print.ui.paperSize.Letter",
-    "documents.legalisation.kind.apostille", "shipments.trip.permitLabel.IN", "documents.signatures.fingerprint",
+    "documents.courier.names.dhl", "documents.courier.names.fedex", "documents.courier.names.ups",
+    "documents.courier.names.aramex", "documents.courier.names.tnt", "documents.courier.names.bluedart",
   ]),
+  ...same("file format name, unchanged", ["reports.export.format.xlsx", "reports.export.format.csv", "reports.export.format.pdf"]),
+  ...same("paper size name, unchanged", ["print.ui.paperSize.A4", "print.ui.paperSize.Letter"]),
   ...same("Indian export scheme or licence name, kept in its official Latin form", [
-    "reports.columns.export-register.fob", "reports.licenceTypes.advance_authorisation", "reports.licenceTypes.epcg",
-    "reports.schemes.rodtep", "reports.schemes.rosctl",
+    "reports.schemes.rodtep", "reports.schemes.rosctl", "reports.licenceTypes.advance_authorisation", "reports.licenceTypes.epcg",
   ]),
-  ...same("ICU placeholders only, with no words to translate", [
+  ...same("example container number, shown in its ISO format", ["shipment-ops.containerForm.numberPlaceholder"]),
+  ...same("hash algorithm name, printed with its placeholder", ["documents.signatures.fingerprint"]),
+  ...same("ICU placeholders and quoted template syntax only, with no words to translate", [
     "shipments.record.actions.next", "shipments.milestones.editTitle", "shipments.freight.lane", "shipments.cargo.col.no",
-    "shipment-ops.allocate.linePackages", "shipment-ops.packingForm.suggestion", "shipment-ops.dgForm.ems",
-    "documents.list.size.B", "documents.list.size.KB", "documents.list.size.MB", "documents.list.size.GB",
-    "documents.required.description", "documents.dispatch.titleExisting", "documents.versions.diffTitle",
-    "documents.templates.copyName", "documents.templates.sourceHint", "documents.origin.row.issuedOn", "reports.viewer.rateItem",
-    "ai.desks.caseHeading", "ai.approvals.moreRisks", "ai.approvals.decidedByAt", "purser.composer.counter",
-    "shipment-ops.containerForm.numberPlaceholder", "documents.editor.fields.swift",
+    "shipment-ops.allocate.linePackages", "shipment-ops.packingForm.suggestion", "documents.list.size.B",
+    "documents.list.size.KB", "documents.list.size.MB", "documents.list.size.GB", "documents.required.description",
+    "documents.dispatch.titleExisting", "documents.versions.diffTitle", "documents.templates.copyName",
+    "documents.templates.sourceHint", "documents.origin.row.issuedOn", "reports.viewer.rateItem", "ai.desks.caseHeading",
+    "ai.approvals.moreRisks", "ai.approvals.decidedByAt", "purser.composer.counter",
   ]),
 ]);
 
@@ -272,6 +362,18 @@ function Probe({ ns, keys, out }: { ns: PartNs; keys: string[]; out: Map<string,
   return null;
 }
 
+/** Three print labels read through the real useT path, so the literal Thai values are checked directly. */
+function PrintLabels() {
+  const t = useT("print");
+  return createElement(
+    "div",
+    null,
+    createElement("span", null, t("doc.label.consignee")),
+    createElement("span", null, t("doc.label.shipper")),
+    createElement("span", null, t("kinds.commercial-invoice")),
+  );
+}
+
 function resolveAll(ns: PartNs, keys: string[]) {
   const out = new Map<string, string>();
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -333,7 +435,7 @@ describe("(d) Latin words in literal Thai text are explained", () => {
         const full = `${ns}.${key}`;
         const own = allowed.get(full) ?? new Set<string>();
         for (const w of latinWords(th)) {
-          if (GLOBAL_LATIN.has(w) || own.has(w)) continue;
+          if (GLOBAL_LATIN.has(w) || BRANDS.has(w) || own.has(w)) continue;
           problems.push(`${full}: "${w}"`);
         }
       }
@@ -420,7 +522,7 @@ describe("(g) real renders in Thai", () => {
     }
   });
 
-  it("the print layout gallery shows its Thai title and search, and no English title", async () => {
+  it("the print layout gallery shows its Thai title and search, and no English title or search", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
       const { container } = render(
@@ -430,10 +532,29 @@ describe("(g) real renders in Thai", () => {
           </Provide>
         </Providers>,
       );
-      expect(await screen.findByRole("heading", { name: "รูปแบบการพิมพ์" })).toBeInTheDocument();
-      expect(screen.getByPlaceholderText(at(thai.print, "ui.gallery.search"))).toBeInTheDocument();
+      expect(await screen.findByRole("heading", { name: "เค้าโครงการพิมพ์" })).toBeInTheDocument();
+      expect(screen.getByPlaceholderText("ค้นหาเค้าโครงหรือรหัส PRN")).toBeInTheDocument();
       expect(container.textContent).toContain("บัญชีราคาสินค้า");
-      expect(screen.queryByRole("heading", { name: at(english.print, "ui.gallery.title") })).toBeNull();
+      expect(screen.queryByRole("heading", { name: "Print layouts" })).toBeNull();
+      expect(screen.queryByText("Commercial invoice")).toBeNull();
+      expect(screen.queryByPlaceholderText("Search layouts or PRN ids")).toBeNull();
+      expect(warn.mock.calls.filter((call) => String(call[0]).includes("[i18n]"))).toEqual([]);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it("useT returns the literal Thai labels for the consignee, shipper and commercial invoice", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      render(
+        <Provide locale="th" messages={thMessages}>
+          <PrintLabels />
+        </Provide>,
+      );
+      expect(screen.getByText("ผู้รับสินค้า")).toBeInTheDocument();
+      expect(screen.getByText("ผู้ส่งสินค้า")).toBeInTheDocument();
+      expect(screen.getByText("บัญชีราคาสินค้า")).toBeInTheDocument();
       expect(warn.mock.calls.filter((call) => String(call[0]).includes("[i18n]"))).toEqual([]);
     } finally {
       warn.mockRestore();
@@ -449,13 +570,14 @@ describe("(h) LOADERS.th contains every part-C namespace", () => {
 });
 
 describe("wording rules", () => {
-  it("no first-person or third-person pronouns, polite sentence particles, or AI described as an agent", () => {
-    const banned = /ฉัน|ดิฉัน|ผม|เขา|พวกเขา|ของเขา|ของฉัน|ครับ|ค่ะ|เอเจนต์/;
+  it("no first-person or third-person pronouns, polite sentence particles, ของมัน, bare ตัวแทน, or AI described as an agent", () => {
+    const banned = /ฉัน|ดิฉัน|ผม|เขา|พวกเขา|ของเขา|ของฉัน|ของมัน|ครับ|ค่ะ|เอเจนต์/;
     const hits: string[] = [];
     for (const ns of NAMESPACES) {
       for (const [key, value] of leaves(thai[ns])) {
         if (banned.test(value)) hits.push(`${ns}.${key}`);
         if (value.includes("AI") && value.includes("ตัวแทน")) hits.push(`${ns}.${key} (AI as ตัวแทน)`);
+        if (value.replaceAll("ตัวแทนออกของ", "").includes("ตัวแทน")) hits.push(`${ns}.${key} (bare ตัวแทน)`);
       }
     }
     expect(hits).toEqual([]);
