@@ -6,7 +6,8 @@ import { DOCUMENTS_MOCK_IDS, resetDocumentsMock, settleMockExtractions } from "@
 import "@/lib/api/documents/adapter";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import "../adapter";
-import { applyDeclarationPrefill, lineSourceOf, mismatchItemNo, proposalChangeCount, proposeDeclaration, rememberUpload, sourceOf } from "../declaration-proposal";
+import { applyDeclarationPrefill, documentName, lineSourceOf, proposalChangeCount, proposeDeclaration, sourceOf } from "../declaration-proposal";
+import { mockRememberUpload as rememberUpload } from "../declaration-proposal-mock";
 import { DECLARATION_IDS } from "../fixtures";
 import { sid } from "../directory";
 import { formFrom } from "../logic";
@@ -60,18 +61,21 @@ describe("declaration proposal (#253)", () => {
   });
 
   it("ac7_mock_matches_schema", async () => {
-    // EXP-0418: a create proposal with a quantity mismatch and the IGST invoice-number tag
-    const id = await upload({ docs: "EXP-0418" });
+    // EXP-0431 has no declaration yet: a create proposal with a quantity mismatch and the IGST invoice-number tag
+    const id = await upload({ customs: sid("sh", 2) });
     settleMockExtractions();
     const p = await proposeDeclaration(id);
-    expect(p).toMatchObject({ document_id: id, shipment_id: sid("sh", 1), country: "IN", type_code: "SHIPPING_BILL", action: "create", existing_declaration_id: null, existing_version: null, update: null });
-    expect(p.create).toMatchObject({ shipment_id: sid("sh", 1), type_code: "SHIPPING_BILL", number: "4821937", currency: "USD", value: "12400.00", base_value: "1034780.00" });
+    expect(p).toMatchObject({ document_id: id, shipment_id: sid("sh", 2), country: "IN", type_code: "SHIPPING_BILL", action: "create", existing_declaration_id: null, existing_version: null, update: null });
+    expect(p.create).toMatchObject({ shipment_id: sid("sh", 2), type_code: "SHIPPING_BILL", number: "4821937", currency: "USD", value: "12400.00", base_value: "1034780.00" });
     expect(p.create?.lines).toHaveLength(1);
     expect(p.not_read).toEqual(["data.lut_arn"]);
-    expect(p.mismatches.map((m) => [m.field_key, m.result, m.blocks_igst_refund])).toEqual([["invoice.quantity", "blocking", false], ["invoice.number", "blocking", true]]);
+    expect(p.mismatches.map((m) => [m.field_key, m.row_ref, m.result, m.blocks_igst_refund])).toEqual([["invoice.quantity", "line:1", "blocking", false], ["invoice.number", null, "blocking", true], ["invoice.item", "row:1", "check", false]]);
+    expect(p.mismatches[0]!.label).toBe("Item 1: Quantity");
+    expect(p.notes).toHaveLength(1);
     expect(sourceOf(p.sources, "number")).toMatchObject({ status: "needs_review", quote: "SB No. 4821937", page: 1 });
-    expect(lineSourceOf(p.sources, 0, "quantity")?.value_text).toBe("950");
-    expect(mismatchItemNo(p.mismatches[0]!.row_ref)).toBe(1);
+    // item paths are 1-based: lines.<line_no>.<field>
+    expect(lineSourceOf(p.sources, 1, "quantity")?.value_text).toBe("950");
+    expect(lineSourceOf(p.sources, 0, "quantity")).toBeUndefined();
 
     // EXP-0412: an update of the draft already there, carrying its version
     const id2 = await upload({ customs: sid("sh", 7) });
@@ -79,12 +83,36 @@ describe("declaration proposal (#253)", () => {
     const u = await proposeDeclaration(id2);
     expect(u).toMatchObject({ action: "update", existing_declaration_id: DECLARATION_IDS.sb0412, create: null });
     expect(typeof u.existing_version).toBe("number");
-    expect(proposalChangeCount(u)).toBe(7);
+    expect(proposalChangeCount(u)).toBe(6);
+    expect(u.update).not.toHaveProperty("base_value");
     expect(proposalChangeCount({ update: {} })).toBe(0);
     // the proposal seeds the form without losing what the draft already has
     const form = applyDeclarationPrefill(formFrom(null, { type_code: "SHIPPING_BILL" }), u.update!);
     expect(form).toMatchObject({ number: "4821937", exchange_rate: "83.45" });
+    // a new rate without a base value: the form works the base value out again
+    expect(applyDeclarationPrefill(formFrom(null, { type_code: "SHIPPING_BILL", base_value: "100.00" }), u.update!).base_value).toBe("");
+    expect(applyDeclarationPrefill(formFrom(null, { type_code: "SHIPPING_BILL", base_value: "100.00" }), { number: "1" }).base_value).toBe("100.00");
+    expect(applyDeclarationPrefill(formFrom(null, { type_code: "SHIPPING_BILL" }), { value: "1.00", base_value: "83.00" }).base_value).toBe("83.00");
     expect(form.data).toMatchObject({ iec: "AAACM4471K" });
+  });
+
+  it("names the document from the pack's own name", () => {
+    expect(documentName("Shipping bill")).toBe("shipping bill");
+    expect(documentName("EEI")).toBe("EEI");
+  });
+
+  it("proposes an update of the oldest declaration that isn't cancelled, in any status", async () => {
+    // EXP-0409 has a filed shipping bill: the proposal updates that one
+    const id = await upload({ docs: "EXP-0409" });
+    settleMockExtractions();
+    expect(await proposeDeclaration(id)).toMatchObject({ action: "update", existing_declaration_id: DECLARATION_IDS.sb0409 });
+    // a cleared one keeps its number and date
+    const cleared = await upload({ docs: "EXP-0421" });
+    settleMockExtractions();
+    const u = await proposeDeclaration(cleared);
+    expect(u.action).toBe("update");
+    expect(u.update).not.toHaveProperty("number");
+    expect(u.notes.join(" ")).toMatch(/cleared/);
   });
 
   it("answers with the API's error codes", async () => {

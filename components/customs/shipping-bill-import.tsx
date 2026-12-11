@@ -12,14 +12,16 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { usePermission } from "@/lib/permissions";
 import { useAiFeature } from "@/lib/api/me";
 import { AiLabel } from "@/components/ai";
-import { Badge, Button, ButtonLink, Callout, Drawer, FileDrop, Skeleton, useToast } from "@/components/ui";
+import { Badge, Button, ButtonLink, Callout, Drawer, FileDrop, Skeleton } from "@/components/ui";
+import { countryName } from "@/components/ui/display";
+import { DateText } from "@/components/patterns";
 import { IconPlus } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format";
 import { useExtraction, useUploadDocument } from "@/lib/api/documents";
 import {
   EXPORT_DECLARATION_DOCUMENT_TYPE,
   lineSourceOf,
-  mismatchItemNo,
+  documentName,
   proposalChangeCount,
   rememberUpload,
   uploadShipmentId,
@@ -28,18 +30,25 @@ import {
   useCustomsDeclaration,
   useDeclarationTypes,
   useProposeDeclaration,
+  useUploadedDeclarations,
   type Declaration,
   type DeclarationPrefill,
   type DeclarationProposal,
   type DeclarationProposalMismatch,
   type DeclarationProposalSource,
   type DeclarationType,
+  type UploadedShippingBill,
 } from "@/lib/api/customs";
 import { useShipmentInfo } from "@/lib/api/customs/lookup";
 import { DeclarationEditor } from "./declaration-editor";
 import { errorCode } from "./shared";
 
 const READING = new Set(["queued", "running"]);
+const UNREADABLE = new Set(["failed", "skipped"]);
+/** Asking again while the server still reads the file: 1.5 s, doubling to 30 s, for about two minutes. */
+const RETRY_FIRST_MS = 1_500;
+const RETRY_MAX_MS = 30_000;
+const RETRY_GIVE_UP_MS = 120_000;
 const KNOWN_ERRORS = new Set(["document_not_export_declaration", "document_without_shipment", "no_export_declaration_type"]);
 const MAX_BYTES = 25 * 1024 * 1024;
 
@@ -48,18 +57,19 @@ type Translate = ReturnType<typeof useT<"customs">>;
 /** The "Import filed shipping bill" action of the Declarations tab: only for export shipments whose origin pack has an export declaration type. */
 export function ShippingBillImport({ shipmentId }: { shipmentId: string }) {
   const t = useT("customs");
-  const canWrite = usePermission("trade:write");
+  const canPropose = usePermission("trade:write");
+  const canUpload = usePermission("documents:write");
+  const canWrite = canPropose && canUpload;
   const shipment = useShipmentInfo(shipmentId);
   const origin = shipment.data?.direction === "export" ? shipment.data.originCountry : null;
   const types = useDeclarationTypes({ country: origin ?? undefined, direction: "export" }, { enabled: !!origin });
   if (!canWrite || !origin || !(types.data?.length ?? 0)) return null;
-  return <ImportFlow shipmentId={shipmentId} types={types.data ?? []} label={t("sbImport.action")} />;
+  return <ImportFlow shipmentId={shipmentId} types={types.data ?? []} label={t("sbImport.action", { doc: documentName(types.data![0]!.name) })} />;
 }
 
 function ImportFlow({ shipmentId, types, label }: { shipmentId: string; types: DeclarationType[]; label: string }) {
   const t = useT("customs");
   const errorText = useErrorText();
-  const toast = useToast();
   const client = useQueryClient();
   const ai = useAiFeature("document_reading");
   const shipment = useShipmentInfo(shipmentId);
@@ -76,11 +86,18 @@ function ImportFlow({ shipmentId, types, label }: { shipmentId: string; types: D
   const [stale, setStale] = useState(false);
   const [recording, setRecording] = useState(false);
   const [recorded, setRecorded] = useState<Declaration | null>(null);
+  const uploaded = useUploadedDeclarations(shipmentId, open && !documentId);
   const proposedFor = useRef<string | null>(null);
+  const uploadToken = useRef(0);
+  const attempts = useRef({ count: 0, since: 0 });
 
   const extraction = useExtraction(documentId, { enabled: !!documentId && ai.enabled });
   const reading = !!documentId && ai.enabled && (!extraction.data ? extraction.isPending : READING.has(extraction.data.status));
   const type = types.find((x) => x.code === proposal?.type_code) ?? types[0] ?? null;
+  const doc = documentName(type?.name ?? "");
+  const docRaw = type?.name ?? "";
+  const unreadable = !!documentId && ai.enabled && !!extraction.data && UNREADABLE.has(extraction.data.status);
+  const needsTyping = !!documentId && (!ai.enabled && !ai.loading ? true : unreadable);
 
   const existing = useCustomsDeclaration(proposal?.action === "update" ? proposal.existing_declaration_id : null);
 
@@ -100,33 +117,44 @@ function ImportFlow({ shipmentId, types, label }: { shipmentId: string; types: D
       onError: (err) => {
         const code = errorCode(err);
         if (code === "document_reading") {
-          // The server still says it is being read: keep waiting, then ask again.
+          // The server still says it is being read: keep waiting and ask again, backing off, for about two minutes.
+          const a = attempts.current;
+          if (a.count === 0) a.since = Date.now();
+          if (Date.now() - a.since > RETRY_GIVE_UP_MS) {
+            setWaiting(false);
+            setProposeError({ code, text: t("sbImport.stillReading", { doc }) });
+            return;
+          }
           setWaiting(true);
           stopRetry();
-          retryTimer.current = setTimeout(() => runProposal(id), 1_500);
+          retryTimer.current = setTimeout(() => runProposal(id), Math.min(RETRY_FIRST_MS * 2 ** a.count, RETRY_MAX_MS));
+          a.count += 1;
           return;
         }
         setWaiting(false);
-        setProposeError({ code, text: code && KNOWN_ERRORS.has(code) ? t(`sbImport.errors.${code as "document_not_export_declaration"}`) : errorText(err) });
+        setProposeError({ code, text: code && KNOWN_ERRORS.has(code) ? t(`sbImport.errors.${code as "document_not_export_declaration"}`, { doc }) : errorText(err) });
       },
     });
   };
   const retry = (id: string) => {
+    attempts.current = { count: 0, since: 0 };
     setProposeError(null);
     runProposal(id);
   };
 
   // Reading finished (or failed to start): propose once per document.
   useEffect(() => {
-    if (!documentId || !ai.enabled || reading || proposedFor.current === documentId) return;
+    if (!documentId || !ai.enabled || reading || unreadable || proposedFor.current === documentId) return;
     if (!extraction.data && extraction.isPending) return;
     proposedFor.current = documentId;
     runProposal(documentId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [documentId, ai.enabled, reading, extraction.data, extraction.isPending]);
+  }, [documentId, ai.enabled, reading, unreadable, extraction.data, extraction.isPending]);
 
   const reset = () => {
     stopRetry();
+    uploadToken.current += 1;
+    attempts.current = { count: 0, since: 0 };
     setFileName(null);
     setDocumentId(null);
     setUploadError(null);
@@ -149,20 +177,31 @@ function ImportFlow({ shipmentId, types, label }: { shipmentId: string; types: D
     const file = files[0];
     if (!file) return;
     reset();
+    const token = uploadToken.current;
     setFileName(file.name);
     try {
-      const doc = await upload.mutateAsync({ file, filename: file.name, document_type_code: EXPORT_DECLARATION_DOCUMENT_TYPE, shipment_id: shipment.data ? uploadShipmentId(shipment.data) : shipmentId });
-      rememberUpload(doc.id, shipmentId);
-      setDocumentId(doc.id);
+      const target = shipment.data ? await uploadShipmentId(shipment.data) : shipmentId;
+      const created = await upload.mutateAsync({ file, filename: file.name, document_type_code: EXPORT_DECLARATION_DOCUMENT_TYPE, shipment_id: target });
+      await rememberUpload(created.id, shipmentId);
+      // The drawer was closed (or another file chosen) while this was uploading: the file stays uploaded, the flow doesn't start.
+      if (token === uploadToken.current) setDocumentId(created.id);
     } catch (err) {
-      setUploadError(errorText(err));
+      if (token === uploadToken.current) setUploadError(errorText(err));
     }
+  };
+
+  /** Start from a shipping bill that is already uploaded: propose from it right away (the person may have typed the values since). */
+  const chooseUploaded = (d: UploadedShippingBill) => {
+    reset();
+    setFileName(d.fileName);
+    setDocumentId(d.id);
+    proposedFor.current = d.id;
+    runProposal(d.id);
   };
 
   const afterRecord = (d: Declaration) => {
     setRecorded(d);
     setRecording(false);
-    toast(d.number ? t("sbImport.recorded", { number: d.number }) : t("sbImport.recordedNoNumber"), { tone: "ok" });
     for (const queryKey of [["incentives"], ["customs-declarations"], ["shipments"]]) void client.invalidateQueries({ queryKey });
   };
 
@@ -176,15 +215,16 @@ function ImportFlow({ shipmentId, types, label }: { shipmentId: string; types: D
   const changes = proposal ? proposalChangeCount(proposal) : 0;
   const nothingToChange = proposal?.action === "update" && changes === 0;
   const prefill: DeclarationPrefill | null = proposal ? ((proposal.action === "create" ? proposal.create : proposal.update) ?? null) : null;
-  const editingExisting = proposal?.action === "update" ? (existing.data ? { ...existing.data, version: proposal.existing_version ?? existing.data.version } : null) : null;
+  const existingVersion = proposal?.existing_version;
+  const editingExisting = useMemo(() => (existing.data ? { ...existing.data, version: existingVersion ?? existing.data.version } : null), [existing.data, existingVersion]);
   const canRecord = !!proposal && !nothingToChange && (proposal.action === "create" ? !!shipment.data : !!editingExisting);
 
   let body: ReactNode;
   if (recorded) {
     body = (
       <div className="flex flex-col gap-4">
-        <Callout tone="ok" title={recorded.number ? t("sbImport.recorded", { number: recorded.number }) : t("sbImport.recordedNoNumber")}>
-          {t("sbImport.incentives")}
+        <Callout tone="ok" title={recorded.number ? t("sbImport.recorded", { doc: docRaw, number: recorded.number }) : t("sbImport.recordedNoNumber", { doc: docRaw })}>
+          {t("sbImport.incentives", { doc })}
         </Callout>
         <div className="flex flex-col gap-2 md:flex-row md:justify-end">
           <ButtonLink href="/payments/incentives" variant="secondary" className="h-11 w-full justify-center md:h-8 md:w-auto">
@@ -201,8 +241,25 @@ function ImportFlow({ shipmentId, types, label }: { shipmentId: string; types: D
   } else if (!documentId) {
     body = (
       <div className="flex flex-col gap-4">
-        <FileDrop onFiles={(f) => void onFiles(f)} accept=".pdf,image/*" multiple={false} maxSize={MAX_BYTES} compact title={t("sbImport.drop")} hint={t("sbImport.dropHint")} />
+        <FileDrop onFiles={(f) => void onFiles(f)} accept=".pdf,image/*" multiple={false} maxSize={MAX_BYTES} compact title={t("sbImport.drop", { doc })} hint={t("sbImport.dropHint")} />
         {uploadError && <Callout tone="block">{uploadError}</Callout>}
+        {(uploaded.data?.length ?? 0) > 0 && (
+          <section aria-label={t("sbImport.useExisting", { doc })} className="flex flex-col gap-2">
+            <h3 className="m-0 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-ink-4">{t("sbImport.useExisting", { doc })}</h3>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {uploaded.data!.map((d) => (
+                <li key={d.id}>
+                  <button type="button" onClick={() => chooseUploaded(d)} className="flex min-h-11 w-full min-w-0 flex-col items-start gap-0.5 rounded-control border border-hairline bg-panel px-3 py-2 text-start hover:bg-subtle">
+                    <span className="min-w-0 max-w-full truncate text-[13.5px] font-medium text-ink">{d.fileName}</span>
+                    <span className="text-[12px] text-ink-4">
+                      <DateText value={d.createdAt} />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     );
   } else if (proposal) {
@@ -213,6 +270,8 @@ function ImportFlow({ shipmentId, types, label }: { shipmentId: string; types: D
         existing={existing.data ?? null}
         stale={stale}
         aiOn={ai.enabled}
+        doc={doc}
+        docRaw={docRaw}
         nothingToChange={nothingToChange}
         fileName={fileName}
         footer={
@@ -245,22 +304,26 @@ function ImportFlow({ shipmentId, types, label }: { shipmentId: string; types: D
         </div>
       </div>
     );
-  } else if (reading || waiting || ai.loading) {
+  } else if (waiting || (!needsTyping && (reading || ai.loading))) {
     body = (
-      <Busy title={t("sbImport.reading")} hint={t("sbImport.readingHint")}>
-        <Link href={`/documents/${documentId}`} className="text-[13px] font-medium text-action hover:underline touch:flex touch:min-h-11 touch:items-center">
+      <Busy title={t("sbImport.reading", { doc })} hint={t("sbImport.readingHint")}>
+        <Link href={`/documents/${documentId}`} target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium text-action hover:underline touch:flex touch:min-h-11 touch:items-center">
           {t("sbImport.typeValues")}
         </Link>
       </Busy>
     );
-  } else if (!ai.enabled) {
+  } else if (needsTyping) {
     body = (
       <div className="flex flex-col gap-4">
+        {unreadable && <Callout tone="warn" title={t("sbImport.readFailed")} />}
         <Callout tone="info" title={t("sbImport.manualTitle")}>
-          {t("sbImport.manualHint")}
+          {t("sbImport.manualHint", { doc })}
         </Callout>
         <div className="flex flex-col gap-2 md:flex-row md:justify-end">
-          <ButtonLink href={`/documents/${documentId}`} variant="secondary" className="h-11 w-full justify-center md:h-8 md:w-auto">
+          <Button variant="ghost" className="h-11 w-full justify-center md:h-8 md:w-auto" onClick={reset}>
+            {t("sbImport.chooseAnother")}
+          </Button>
+          <ButtonLink href={`/documents/${documentId}`} target="_blank" rel="noopener noreferrer" variant="secondary" className="h-11 w-full justify-center md:h-8 md:w-auto">
             {t("sbImport.documentLink")}
           </ButtonLink>
           <Button variant="primary" className="h-11 w-full justify-center md:h-8 md:w-auto" loading={propose.isPending} onClick={() => retry(documentId)}>
@@ -278,7 +341,7 @@ function ImportFlow({ shipmentId, types, label }: { shipmentId: string; types: D
       <Button size="sm" variant="secondary" icon={<IconPlus size={14} />} onClick={() => setOpen(true)}>
         {label}
       </Button>
-      <Drawer open={open && !recording} onClose={close} size="lg" title={t("sbImport.title")} description={t("sbImport.description")}>
+      <Drawer open={open && !recording} onClose={close} size="lg" title={t("sbImport.title", { doc })} description={t("sbImport.description", { doc })}>
         <div className="p-5 max-md:p-4">{body}</div>
       </Drawer>
       {recording && proposal && prefill && (
@@ -312,11 +375,11 @@ function Busy({ title, hint, children }: { title: string; hint?: string; childre
 /* the proposal                                                        */
 /* ------------------------------------------------------------------ */
 
-function ProposalView({ proposal, type, existing, stale, aiOn, nothingToChange, fileName, footer }: { proposal: DeclarationProposal; type: DeclarationType | null; existing: Declaration | null; stale: boolean; aiOn: boolean; nothingToChange: boolean; fileName: string | null; footer: ReactNode }) {
+function ProposalView({ proposal, type, existing, stale, aiOn, doc, docRaw, nothingToChange, fileName, footer }: { proposal: DeclarationProposal; type: DeclarationType | null; existing: Declaration | null; stale: boolean; aiOn: boolean; doc: string; docRaw: string; nothingToChange: boolean; fileName: string | null; footer: ReactNode }) {
   const t = useT("customs");
   const base = type?.base_currency ?? "INR";
   const body = proposal.action === "create" ? proposal.create : proposal.update;
-  const currency = (proposal.create?.currency ?? existing?.currency ?? base) as string;
+  const currency = ((body as { currency?: string | null } | null)?.currency ?? existing?.currency ?? base) as string;
   const labels = useMemo(() => fieldLabels(type, t, base), [type, t, base]);
 
   const rows = body ? headerRows(body as HeaderBody, labels, { currency, base, existing, t }) : [];
@@ -325,11 +388,11 @@ function ProposalView({ proposal, type, existing, stale, aiOn, nothingToChange, 
 
   return (
     <div className="flex flex-col gap-4">
-      {stale && <Callout tone="warn">{t("sbImport.stale")}</Callout>}
+      {stale && <Callout tone="warn">{t("sbImport.stale", { doc })}</Callout>}
       {fileName && <p className="m-0 truncate text-[12.5px] text-ink-4">{t("sbImport.forDocument", { name: fileName })}</p>}
 
       {nothingToChange ? (
-        <Callout tone="ok" title={t("sbImport.nothingToChange")}>
+        <Callout tone="ok" title={t("sbImport.nothingToChange", { doc })}>
           {t("sbImport.nothingToChangeHint")}
         </Callout>
       ) : (
@@ -345,10 +408,10 @@ function ProposalView({ proposal, type, existing, stale, aiOn, nothingToChange, 
       {lines.length > 0 && (
         <section aria-label={t("sbImport.sections.items")} className="flex flex-col gap-3">
           {lines.map((l, i) => (
-            <Card key={`${l.line_no ?? i}-${i}`} title={t("sbImport.itemTitle", { n: i + 1, description: l.description })}>
+            <Card key={`${l.line_no ?? i}-${i}`} title={t("sbImport.itemTitle", { n: l.line_no ?? i + 1, description: l.description })}>
               <dl className="m-0 flex flex-col divide-y divide-hairline">
-                {lineRows(l, labels, currency, t).map((r) => (
-                  <ValueRow key={r.path} label={r.label} value={r.value} source={lineSourceOf(sources, i, r.path)} aiOn={aiOn} />
+                {lineRows(l, labels, currency, base, t).map((r) => (
+                  <ValueRow key={r.path} label={r.label} value={r.value} source={lineSourceOf(sources, l.line_no ?? i + 1, r.path)} aiOn={aiOn} />
                 ))}
               </dl>
             </Card>
@@ -360,11 +423,11 @@ function ProposalView({ proposal, type, existing, stale, aiOn, nothingToChange, 
         {proposal.not_read.length ? <p className="m-0 text-[13px] text-ink-2">{t("sbImport.notRead", { list: proposal.not_read.map((p) => pathLabel(p, labels, t)).join(", ") })}</p> : <p className="m-0 text-[13px] text-ink-4">{t("sbImport.nothingNotRead")}</p>}
       </Card>
 
-      <Card title={t("sbImport.sections.issues", { country: proposal.country })}>
+      <Card title={t("sbImport.sections.issues", { country: countryName(proposal.country) })}>
         {proposal.issues.length ? (
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {proposal.issues.map((i) => (
-              <li key={`${i.path}-${i.code}`} className="flex flex-wrap items-start gap-2 text-[13px]">
+            {proposal.issues.map((i, n) => (
+              <li key={`${i.path}-${i.code}-${n}`} className="flex flex-wrap items-start gap-2 text-[13px]">
                 <Badge tone={i.severity === "error" ? "block" : "warn"} className="h-auto min-h-[18px] shrink-0 py-0.5">
                   {i.severity === "error" ? t("sbImport.issue.error") : t("sbImport.issue.warning")}
                 </Badge>
@@ -380,10 +443,17 @@ function ProposalView({ proposal, type, existing, stale, aiOn, nothingToChange, 
       </Card>
 
       <Card title={t("sbImport.sections.mismatches")}>
+        {proposal.notes.length > 0 && (
+          <ul className="m-0 mb-2.5 flex list-none flex-col gap-1 p-0 text-[12.5px] text-ink-4">
+            {proposal.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        )}
         {proposal.mismatches.length ? (
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
-            {proposal.mismatches.map((m) => (
-              <MismatchRow key={`${m.field_key}-${m.row_ref ?? ""}`} m={m} t={t} />
+            {proposal.mismatches.map((m, i) => (
+              <MismatchRow key={`${m.field_key}-${m.row_ref ?? ""}-${i}`} m={m} doc={docRaw} t={t} />
             ))}
           </ul>
         ) : (
@@ -431,13 +501,17 @@ function ValueRow({ label, value, was, source, aiOn }: { label: string; value: s
   );
 }
 
-function MismatchRow({ m, t }: { m: DeclarationProposalMismatch; t: Translate }) {
-  const n = mismatchItemNo(m.row_ref);
-  const args = { label: m.label, declared: m.declaration_value ?? t("sbImport.noValue"), invoiced: m.invoice_value ?? t("sbImport.noValue"), result: t(`sbImport.mismatchResult.${m.result}`) };
+function MismatchRow({ m, doc, t }: { m: DeclarationProposalMismatch; doc: string; t: Translate }) {
+  // The label already names the item ("Item 1: Quantity").
+  const text = t("sbImport.mismatchRow", { doc, label: m.label, declared: m.declaration_value ?? t("sbImport.noValue"), invoiced: m.invoice_value ?? t("sbImport.noValue"), result: t(`sbImport.mismatchResult.${m.result}`) });
   return (
     <li className="flex min-w-0 flex-col items-start gap-1.5 text-[13px]">
-      <span className="min-w-0 break-words text-ink-2">{n !== null ? t("sbImport.mismatchRowItem", { ...args, n }) : t("sbImport.mismatchRow", args)}</span>
-      {m.blocks_igst_refund && <Callout tone="block" className="w-full !py-1.5">{t("sbImport.holdsIgst")}</Callout>}
+      <span className="min-w-0 break-words text-ink-2">{text}</span>
+      {m.blocks_igst_refund && (
+        <Badge tone="block" className="h-auto min-h-[18px] whitespace-normal py-0.5 text-start">
+          {t("sbImport.holdsIgst")}
+        </Badge>
+      )}
     </li>
   );
 }
@@ -472,7 +546,7 @@ function pathLabel(path: string, labels: Labels, t: Translate): string {
   if (m) {
     const field = m[2];
     const label = field.startsWith("data.") ? (labels.lineData[field.slice(5)] ?? field.slice(5)) : (labels.line[field] ?? field);
-    return `${t("sbImport.item", { n: Number(m[1]) + 1 })}: ${label}`;
+    return `${t("sbImport.item", { n: Number(m[1]) })}: ${label}`;
   }
   if (path.startsWith("data.")) return labels.data[path.slice(5)] ?? path.slice(5);
   return labels.header[path] ?? path;
@@ -487,7 +561,7 @@ interface Row {
   was?: string | null;
 }
 
-const HEADER_ORDER = ["number", "declaration_date", "customs_office", "value_basis", "value", "exchange_rate", "base_value", "notes"] as const;
+const HEADER_ORDER = ["number", "declaration_date", "customs_office", "value_basis", "currency", "value", "exchange_rate", "base_value", "notes"] as const;
 
 function show(v: string | boolean | number | null | undefined, labels: Labels, money?: string): string {
   if (v === null || v === undefined || v === "") return "";
@@ -513,13 +587,13 @@ function headerRows(b: HeaderBody, labels: Labels, ctx: { currency: string; base
   return rows;
 }
 
-function lineRows(l: LineBody, labels: Labels, currency: string, t: Translate): Row[] {
+function lineRows(l: LineBody, labels: Labels, currency: string, base: string, t: Translate): Row[] {
   const rows: Row[] = [];
   if (l.tariff_code) rows.push({ path: "tariff_code", label: labels.line.tariff_code!, value: l.tariff_code });
   if (l.quantity) rows.push({ path: "quantity", label: labels.line.quantity!, value: [l.quantity, l.quantity_unit].filter(Boolean).join(" ") });
   if (l.value) rows.push({ path: "value", label: labels.line.value!, value: formatMoney({ amount: l.value, currency }) });
   for (const [key, v] of Object.entries(l.data ?? {})) {
-    rows.push({ path: `data.${key}`, label: labels.lineData[key] ?? key, value: show(v, labels, /_amount$/.test(key) ? currency : undefined) || t("sbImport.noValue") });
+    rows.push({ path: `data.${key}`, label: labels.lineData[key] ?? key, value: show(v, labels, /_amount$/.test(key) ? base : undefined) || t("sbImport.noValue") });
   }
   return rows;
 }

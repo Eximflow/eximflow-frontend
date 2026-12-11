@@ -5,7 +5,7 @@
 import { registerStreamInvalidation } from "@/lib/api/stream/registry";
 import type { CustomsApi } from "./api";
 import { registerCorrectionNoteMockOps } from "./correction-note";
-import { registerDeclarationProposalMockOps } from "./declaration-proposal";
+import { registerDeclarationProposalMockOps } from "./declaration-proposal-mock";
 import { customsHttp } from "./http";
 import { customsMock, registerCustomsMockOps } from "./mock";
 import { switchable } from "./mock-support";

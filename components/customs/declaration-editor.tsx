@@ -30,6 +30,7 @@ import {
   useDeclarationTypes,
   useUpdateDeclaration,
   applyDeclarationPrefill,
+  documentName,
   validateDeclaration,
   validationSchema,
   warningsOf,
@@ -299,7 +300,7 @@ function DeclarationFormBody({ type, declaration, shipment, direction, onClose, 
           </Callout>
         )}
         {proposal && (
-          <Callout tone="info" title={proposal.action === "update" ? t("sbImport.bannerUpdate", { n: proposal.changes }) : t("sbImport.bannerCreate")}>
+          <Callout tone="info" title={proposal.action === "update" ? t("sbImport.bannerUpdate", { n: proposal.changes, doc: documentName(type.name) }) : t("sbImport.bannerCreate", { doc: documentName(type.name) })}>
             {t("sbImport.bannerHint")}
           </Callout>
         )}

@@ -9,7 +9,8 @@ test.describe.configure({ timeout: 120_000 });
  * person records it through the normal declaration form. Runs on desktop and at 390 px.
  */
 
-const JOB_0418 = "sh000000-0000-4000-8000-000000000001";
+/** EXP-0431 has no declaration yet (EXP-0418 already has a completed one). */
+const JOB_0431 = "sh000000-0000-4000-8000-000000000002";
 const JOB_0412 = "sh000000-0000-4000-8000-000000000007";
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 1440) < 768;
 const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
@@ -23,7 +24,7 @@ async function importFile(page: Page, job: string) {
 }
 
 test("create: read, proposal with mismatches, record through the form", async ({ page }) => {
-  const dlg = await importFile(page, JOB_0418);
+  const dlg = await importFile(page, JOB_0431);
   await expect(dlg.getByText("Proposed values")).toBeVisible();
   await expect(dlg.getByText("Item 1: Quantity — Shipping bill 950 KGS · Invoice 1000 KGS · Blocking")).toBeVisible();
   await expect(dlg.getByText("Holds up the IGST refund")).toBeVisible();
@@ -52,4 +53,6 @@ test("update: a draft already there gets the differing fields", async ({ page })
   const editor = page.getByRole("dialog", { name: /Shipping bill/ });
   await expect(editor.getByText(/^Changes from the shipping bill: \d+ fields$/)).toBeVisible();
   if (isPhone(page)) await noSideScroll(page);
+  await editor.getByRole("button", { name: "Save declaration" }).click();
+  await expect(page.getByText("Incentive claims update from the recorded shipping bill")).toBeVisible();
 });
