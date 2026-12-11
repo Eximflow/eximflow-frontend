@@ -309,7 +309,7 @@
     "deadlinePi": "Hantar invois proforma",
     "deadlineLc": "L/C dibuka oleh bank pembeli",
     "deadlineLcPlace": "Deutsche Handelsbank, Hamburg",
-    "deadlineCutoff": "Tarikh akhir pelabuhan, Nhava Sheva",
+    "deadlineCutoff": "Tarikh tutup pelabuhan, Nhava Sheva",
     "aiRead": "Membaca pesanan belian pembeli dan mengisi 3 medan",
     "aiReadMeta": "97% yakin · 3 j lalu",
     "aiCheck": "Menyemak invois proforma dengan pesanan",
@@ -319,7 +319,7 @@
     "relPi": "Invois proforma",
     "draft": "Draf",
     "historyOf": "Sejarah {ref}",
-    "incotermHelp": "Siapa yang membayar kargo dan insurans, dan di mana risiko berpindah.",
+    "incotermHelp": "Siapa yang membayar tambang dan insurans, dan di mana risiko berpindah.",
     "steps": {
       "draft": "Sahkan pesanan",
       "confirmed": "Keluarkan invois proforma",
@@ -363,7 +363,7 @@
     "maxLength": "Gunakan {count} aksara atau kurang",
     "email": "Masukkan e-mel seperti nama@syarikat.com",
     "url": "Masukkan alamat web yang bermula dengan https://",
-    "phone": "Masukkan nombor dengan kod negaranya, seperti +60 3 1234567",
+    "phone": "Masukkan nombor dengan kod negaranya, seperti +60 3 1234 5678",
     "number": "Masukkan nombor, seperti 1250.50",
     "wholeNumber": "Gunakan nombor bulat",
     "decimals": "Gunakan paling banyak {count, plural, one {# tempat perpuluhan} other {# tempat perpuluhan}}",
@@ -777,7 +777,7 @@
     "days": "hari",
     "incoterm": "Incoterms",
     "paymentTerms": "Terma pembayaran",
-    "freight": "Kargo",
+    "freight": "Tambang",
     "notes": "Nota"
   },
   "createDemo": {

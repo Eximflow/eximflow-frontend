@@ -32,7 +32,7 @@
     "label": "AI",
     "confident": "{pct}% yakin",
     "checkThis": "Semak ini",
-    "page": "m. {page}",
+    "page": "hlm. {page}",
     "unverified": "Belum disahkan",
     "openEvidence": "Buka bukti: {source}",
     "why": "Kenapa?",
@@ -125,7 +125,7 @@
       "reject": "Tolak",
       "rejectConfirm": "Tolak cadangan",
       "reasonLabel": "Kenapa tolak ini?",
-      "reasonPlaceholder": "contoh: Hubungan pembeli yang salah, guna pejabat Hamburg",
+      "reasonPlaceholder": "contoh: Kenalan pembeli yang salah, guna pejabat Hamburg",
       "reasonHint": "AI belajar daripada sebab anda.",
       "sendingIn": "Dihantar dalam {time}",
       "sent": "Dihantar untuk anda",
@@ -212,7 +212,7 @@
     "summary": "{name}: {done} daripada {steps} langkah selesai. {status}"
   },
   "money": {
-    "baseEquivalent": "≈ {amount} {currency} pada {rate} pada {date}",
+    "baseEquivalent": "≈ {amount} {currency} pada kadar {rate} pada {date}",
     "currency": "Mata wang",
     "noNegative": "Masukkan amaun sifar atau lebih",
     "tooPrecise": "{currency} mempunyai {scale, plural, =0 {tiada perpuluhan} one {# perpuluhan} other {# perpuluhan}}. Buang digit tambahan."
@@ -301,9 +301,9 @@
       "national": "{country} · {schedule}",
       "unit": "Unit {unit}",
       "level": {
-        "section": "Seksyen",
+        "section": "Bahagian",
         "chapter": "Bab",
-        "heading": "Pengepala"
+        "heading": "Kepala"
       }
     },
     "unit": "Unit",
@@ -343,13 +343,13 @@
       "insurer": "Syarikat insurans",
       "notify_party": "Pihak untuk dimaklumkan",
       "consignee": "Penerima barang",
-      "trucker": "Pemandu lori",
+      "trucker": "Syarikat pengangkutan lori",
       "other": "Lain-lain",
       "agent": "Wakil jualan"
     },
     "newParty": {
       "title": "Rakan niaga baharu",
-      "description": "Tambah maklumat asas sekarang; isi nombor cukai dan hubungan kemudian.",
+      "description": "Tambah maklumat asas sekarang; isi nombor cukai dan kenalan kemudian.",
       "create": "Cipta {name}",
       "legalName": "Nama sah",
       "country": "Negara",
@@ -358,9 +358,9 @@
       "countryRequired": "Pilih negara"
     },
     "primary": "Utama",
-    "contact": "Hubungan",
+    "contact": "Kenalan",
     "contactNeedsParty": "Pilih rakan niaga dahulu",
-    "noContacts": "Belum ada hubungan",
+    "noContacts": "Belum ada kenalan",
     "product": "Produk, SKU atau kod HS",
     "dg": "Barang berbahaya",
     "user": "Orang",
@@ -425,7 +425,7 @@
     "expected": "Rekod menyatakan {value}"
   },
   "upload": {
-    "hint": "PDF, imej, fail Pejabat atau e-mel, sehingga {max} setiap satu",
+    "hint": "PDF, imej, fail Office atau e-mel, sehingga {max} setiap satu",
     "listLabel": "Muat naik",
     "progress": "Sedang memuat naik {name}",
     "failed": "Muat naik gagal. Semak sambungan anda dan cuba semula.",
@@ -440,7 +440,7 @@
       "commercial_invoice": "Invois komersial",
       "packing_list": "Senarai pembungkusan",
       "bill_of_lading": "Bil muatan (B/L)",
-      "certificate_of_origin": "Sijil Asal",
+      "certificate_of_origin": "Sijil asal",
       "purchase_order": "Pesanan belian",
       "letter_of_credit": "Surat kredit (L/C)",
       "insurance": "Sijil insurans",
@@ -517,7 +517,7 @@
       "map": "seret, +/−, kekunci anak panah",
       "pdf": "klik medan atau kotak",
       "paper": "sentiasa putih",
-      "uploader": "namakan fail gagal untuk melihat ralat",
+      "uploader": "namakan fail *fail* untuk melihat ralat",
       "suggestion": "Tab menerima · Esc menolak",
       "draft": "POST /ai/drafts · tiada apa disimpan",
       "approval": "fokus pada kad: A · E · R"

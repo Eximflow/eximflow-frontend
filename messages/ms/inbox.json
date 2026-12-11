@@ -44,7 +44,7 @@
     "suspected_phishing": "Dicurigai pancingan data"
   },
   "riskLong": {
-    "lookalike_domain": "Alamat pengirim kelihatan seperti alamat hubungan yang dikenali, tetapi bukan.",
+    "lookalike_domain": "Alamat pengirim kelihatan seperti alamat kenalan yang dikenali, tetapi bukan.",
     "bank_detail_change": "Mesej ini meminta bayaran dimasukkan ke maklumat bank yang berbeza.",
     "urgency_pressure": "Mesej ini mendesak bayaran atau tindakan segera.",
     "risky_attachment": "Satu lampiran mungkin berbahaya dan tidak dibuka.",
@@ -79,7 +79,7 @@
     "needs_linking": "Tiada yang perlu dipautkan",
     "risk": "Tiada mesej berisiko",
     "mine": "Tiada yang diberikan kepada anda",
-    "unread": "Anda sudah mengemas kini semuanya",
+    "unread": "Semua sudah dibaca",
     "archived": "Tiada perbualan yang diarkibkan",
     "body": "Perbualan yang sepadan muncul di sini apabila tiba.",
     "search": "Tiada perbualan yang sepadan dengan carian anda",
@@ -177,7 +177,7 @@
     "commercial_invoice": "Invois komersial",
     "packing_list": "Senarai pembungkusan",
     "bill_of_lading": "Bil muatan (B/L)",
-    "certificate_of_origin": "Sijil Asal",
+    "certificate_of_origin": "Sijil asal",
     "purchase_order": "Pesanan belian",
     "payment_advice": "Notis pembayaran",
     "other": "Dokumen lain"
@@ -281,9 +281,9 @@
     "nobody": "Tiada seorang pun",
     "toMe": "Berikan kepada saya",
     "submit": "Berikan",
-    "clear": "Buang penerima tugas",
+    "clear": "Buang pemegang tugasan",
     "done": "Diberikan kepada {name}",
-    "cleared": "Penerima tugas dibuang"
+    "cleared": "Pemegang tugasan dibuang"
   },
   "undo": {
     "sendingIn": "Dihantar dalam {time}",
@@ -321,7 +321,7 @@
     "scheduleSubmit": "Jadualkan mesej",
     "sentToast": "Dihantar dalam 30 saat",
     "scheduledToast": "Dijadualkan pada {time}",
-    "noParty": "Rekod ini tiada rakan niaga, jadi tiada siapa untuk dihubungi. Tambah pembeli atau pembekal pada rekod dahulu.",
+    "noParty": "Rekod ini tiada rakan niaga, jadi tiada siapa untuk dihubungi. Tambah pelanggan atau pembekal pada rekod dahulu.",
     "noPermission": "Peranan anda tidak boleh menghantar mesej. Minta pemilik atau pentadbir.",
     "firstContactTitle": "Mesej pertama kepada kenalan ini",
     "firstContactBody": "Anda belum pernah menulis kepada kenalan ini sebelum ini. Semak alamat betul sebelum menghantar:",
@@ -383,7 +383,7 @@
     "nextAtHint": "Anda akan menerima peringatan.",
     "recent": "Terkini pada rekod ini",
     "noRecord": "Perbualan ini belum ada rakan niaga atau rekod. Pautkannya dahulu.",
-    "submit": "Rekod {kind}",
+    "submit": "Log {kind}",
     "done": "{kind} dilog",
     "reminderNote": "Peringatan susulan telah ditetapkan.",
     "kinds": {
@@ -425,7 +425,7 @@
   },
   "templates": {
     "title": "Templat mesej",
-    "meta": "Wording e-mel dan WhatsApp untuk setiap rekod",
+    "meta": "Teks e-mel dan WhatsApp untuk setiap rekod",
     "settings": "Tetapan",
     "new": "Templat baharu",
     "newHint": "Medan gabungan diisi daripada rekod apabila seseorang menulis daripadanya.",
@@ -475,11 +475,11 @@
     "saved": "“{name}” disimpan",
     "created": "“{name}” dicipta",
     "purposes": {
-      "quote_cover": "Penutup sebut harga",
+      "quote_cover": "Surat iringan sebut harga",
       "si_to_forwarder": "Arahan penghantaran",
-      "shipment_advice": "Nasihat penghantaran",
+      "shipment_advice": "Notis penghantaran",
       "payment_reminder": "Peringatan pembayaran",
-      "document_cover": "Penutup dokumen",
+      "document_cover": "Surat iringan dokumen",
       "general": "Umum"
     },
     "kinds": {

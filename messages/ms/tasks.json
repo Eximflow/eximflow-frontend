@@ -78,7 +78,7 @@
     "title": "Tugasan",
     "status": "Status",
     "priority": "Keutamaan",
-    "assignee": "Pemegang tugas",
+    "assignee": "Pemegang tugasan",
     "due": "Tarikh akhir",
     "remind": "Ingatkan saya",
     "remindDone": "Tugasan yang selesai tidak menghantar peringatan.",
@@ -204,7 +204,7 @@
   },
   "create": {
     "title": "Tugasan baharu",
-    "titlePlaceholder": "Hubungi pembeli tentang pindaan LC",
+    "titlePlaceholder": "Hubungi pembeli tentang pindaan L/C",
     "recordPlaceholder": "Penghantaran, pesanan, rakan niaga…",
     "checklistHint": "Satu item setiap baris",
     "another": "Cipta yang lain",
@@ -220,12 +220,12 @@
   },
   "anchors": {
     "booking_confirmed": "Tempahan disahkan",
-    "si_cutoff": "Tarikh akhir SI",
-    "vgm_cutoff": "Tarikh akhir VGM",
-    "cy_cutoff": "Tarikh akhir CY",
+    "si_cutoff": "Tarikh tutup SI",
+    "vgm_cutoff": "Tarikh tutup VGM",
+    "cy_cutoff": "Tarikh tutup CY",
     "etd": "ETD",
     "eta": "ETA",
-    "delivered": "Dihantar"
+    "delivered": "Diserahkan"
   },
   "anchorsShort": {
     "booking_confirmed": "Tempahan",
@@ -234,12 +234,12 @@
     "cy_cutoff": "CY",
     "etd": "ETD",
     "eta": "ETA",
-    "delivered": "Penghantaran"
+    "delivered": "Diserahkan"
   },
   "playbooks": {
     "title": "Pelan tindakan",
     "meta": "Templat tugasan untuk penghantaran",
-    "intro": "Pelan tindakan menambah tugasan yang sama kepada setiap penghantaran yang sesuai, dengan tarikh akhir berdasarkan tarikh penghantaran, contohnya VGM sehari sebelum tarikh akhir VGM.",
+    "intro": "Pelan tindakan menambah tugasan yang sama kepada setiap penghantaran yang sesuai, dengan tarikh tutup berdasarkan tarikh penghantaran, contohnya VGM sehari sebelum tarikh tutup VGM.",
     "new": "Pelan tindakan baharu",
     "showArchived": "Tunjuk yang diarkibkan",
     "empty": "Belum ada pelan tindakan",
@@ -294,7 +294,7 @@
     "previewCaption": "Tugasan yang akan dicipta oleh pelan tindakan",
     "colTask": "Tugasan",
     "colDue": "Tarikh akhir",
-    "colOwner": "Pemegang tugas",
+    "colOwner": "Pemegang tugasan",
     "checklist": "{count, plural, one {# item senarai semak} other {# item senarai semak}}",
     "inPast": "Sudah berlalu",
     "whenKnown": "Apabila {anchor} diketahui",

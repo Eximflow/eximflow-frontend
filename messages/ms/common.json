@@ -102,13 +102,13 @@
     "attention": {
       "approval": "Kelulusan baharu menunggu: {title}",
       "approvalGeneric": "Kelulusan baharu menunggu",
-      "reset": "Kemas kini langsung sudah dikemas kini. Halaman telah dimuat semula."
+      "reset": "Kemas kini langsung telah disegerakkan. Halaman telah dimuat semula."
     },
     "view": "Lihat"
   },
   "format": {
     "confident": "{percent}% yakin",
-    "baseEquivalent": "{amount} pada {rate} pada {date}",
+    "baseEquivalent": "{amount} pada kadar {rate} pada {date}",
     "overdue": "lewat {duration}",
     "duration": {
       "dh": "{d}h {h}j",

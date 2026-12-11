@@ -106,7 +106,7 @@
       "roundOff": "Lejar pembundaran",
       "customerGroup": "Kumpulan pelanggan",
       "template": "Nama lejar pelanggan",
-      "templateHelp": "Dibina daripada pelanggan: legal_name, display_name, country atau currency, setiap satu dalam kurungan kerinting.",
+      "templateHelp": "Dibina daripada pelanggan: legal_name, display_name, country atau currency, setiap satu dalam tanda kurung kurawal.",
       "overrides": "{banks, plural, one {# akaun bank} other {# akaun bank}} dan {parties, plural, one {# pelanggan} other {# pelanggan}} dihantar ke lejar mereka sendiri.",
       "currency": "Dihantar dalam {currency}",
       "rateSource": "Kadar pertukaran untuk digunakan",

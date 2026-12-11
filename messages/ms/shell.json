@@ -24,10 +24,10 @@
       "home": "Laman utama",
       "sell": "Jual",
       "buy": "Beli",
-      "ship": "Hantar",
+      "ship": "Penghantaran",
       "money": "Wang",
       "masters": "Data induk",
-      "insights": "Wawasan",
+      "insights": "Analitik",
       "ai": "AI",
       "settings": "Tetapan"
     },
@@ -199,7 +199,7 @@
     "open": "Buka",
     "loading": "Sedang memuatkan pemberitahuan",
     "error": "Pemberitahuan tidak dapat dimuatkan.",
-    "empty": "Anda sudah mengemas kini semuanya",
+    "empty": "Semua sudah dibaca",
     "emptyUnread": "Tiada pemberitahuan yang belum dibaca",
     "emptyHint": "Tarikh akhir, tugasan, sebutan dan perubahan status akan dipaparkan di sini.",
     "settings": "Tetapan pemberitahuan",
@@ -258,7 +258,7 @@
   "support": {
     "title": "Hubungi sokongan",
     "intro": "Beritahu kami apa yang berlaku. Kami membalas ke {email}, biasanya dalam masa satu hari bekerja.",
-    "what": "Apa yang anda perlukan bantuan?",
+    "what": "Apakah yang boleh kami bantu?",
     "placeholder": "Apa yang anda sedang lakukan, dan apa yang anda jangkakan akan berlaku?",
     "privacy": "Sokongan melihat mesej anda dan halaman yang anda sedang lihat, tidak sekali-kali rekod anda melainkan anda berkongsinya.",
     "send": "Hantar kepada sokongan",
@@ -377,7 +377,7 @@
       "search": "Cari sebaliknya"
     },
     "soon": {
-      "title": "{page} sedang dalam perjalanan",
+      "title": "{page} sedang disediakan",
       "body": "Bahagian EximFlow ini sedang dibina dan belum dibuka dalam ruang kerja anda. Yang lain berfungsi seperti biasa."
     },
     "error": {
@@ -470,7 +470,7 @@
       "ssoHint": "Google dan log masuk tunggal akan diaktifkan apabila ruang kerja anda menyambungkannya.",
       "emailInvalid": "Masukkan alamat e-mel seperti nama@syarikat.com.",
       "emailUnknown": "Tiada akaun dengan e-mel itu dalam ruang kerja ini. Semak ejaannya, atau pilih seorang individu demo di bawah.",
-      "signedOut": "Anda telah log keluar. Jumpa lagi tidak lama lagi.",
+      "signedOut": "Anda telah log keluar. Jumpa lagi.",
       "resetDone": "Kata laluan anda telah ditukar. Log masuk dengan kata laluan baharu.",
       "demoTitle": "Teroka ruang kerja demo",
       "demoHint": "Setiap individu mempunyai peranan yang berbeza, supaya anda dapat melihat apa yang dilihat oleh pemilik, operasi, kewangan dan yang lain. Semua data adalah sintetik.",
@@ -501,7 +501,7 @@
       "rolesRequired": "Pilih sekurang-kurangnya satu.",
       "role": {
         "exporter": "Eksport",
-        "importer": "Pengimport",
+        "importer": "Import",
         "trader": "Perdagangan"
       },
       "packNote": "Pek negara {country} akan diaktifkan: dokumen, pendaftaran dan peraturannya. Negara lain boleh ditambah dalam Tetapan › Pek negara.",
@@ -642,7 +642,7 @@
     "signatureDrop": "Lepaskan fail PNG atau JPEG di sini",
     "signatureUpload": "Muat naik tandatangan",
     "signatureReplace": "Ganti tandatangan",
-    "signatureHint": "PNG atau JPEG, sehingga 1 MB, pada latar putih atau jelas.",
+    "signatureHint": "PNG atau JPEG, sehingga 1 MB, pada latar putih atau lutsinar.",
     "signatureType": "Gunakan imej PNG atau JPEG.",
     "signatureSize": "Imej itu melebihi 1 MB. Gunakan yang lebih kecil.",
     "signatureSaved": "Tandatangan disimpan",
@@ -687,7 +687,7 @@
       "task_reminder": "Peringatan tugasan",
       "mention": "Sebutan",
       "approval_waiting": "Kelulusan yang menunggu saya",
-      "cutoff_near": "Tarikh akhir dan tarikh luput",
+      "cutoff_near": "Tarikh tutup dan tarikh akhir",
       "payment_overdue": "Pembayaran lewat",
       "shipment_alert": "Amaran penghantaran",
       "export_ready": "Eksport sedia untuk dimuat turun",

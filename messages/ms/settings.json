@@ -85,11 +85,11 @@
     },
     "templates": {
       "label": "Templat dokumen",
-      "description": "Kepala surat, susun atur dan wording mengikut jenis dokumen dan bahasa"
+      "description": "Kepala surat, susun atur dan teks mengikut jenis dokumen dan bahasa"
     },
     "message-templates": {
       "label": "Templat mesej",
-      "description": "Wording e-mel dan WhatsApp dengan medan gabungan"
+      "description": "Teks e-mel dan WhatsApp dengan medan gabungan"
     },
     "lists": {
       "label": "Terma pembayaran dan senarai",
@@ -133,7 +133,7 @@
     },
     "billing": {
       "label": "Bil dan pelan langganan",
-      "description": "Pelan, tempat duduk, penggunaan dan invois langganan"
+      "description": "Pelan, bilangan pengguna, penggunaan dan invois langganan"
     },
     "purchasing": {
       "label": "Perolehan",
@@ -340,7 +340,7 @@
       "validTo": "Tamat tempoh pada",
       "issuer": "Dikeluarkan oleh",
       "scope": "Terpakai untuk",
-      "print": "Cetak pada sebut harga proforma dan invois",
+      "print": "Cetak pada invois proforma dan invois",
       "notes": "Nota"
     },
     "help": {
@@ -652,7 +652,7 @@
       "sales_order": "Pesanan jualan",
       "purchase_order": "Pesanan belian",
       "cost_sheet": "Helaian kos",
-      "freight": "Sebut harga kargo dan kos mendarat",
+      "freight": "Sebut harga tambang dan kos pendaratan",
       "customs_job": "Kerja ejen kastam",
       "document": "Dokumen",
       "approval": "Kelulusan",
@@ -723,7 +723,7 @@
       "packing_list": "Senarai pembungkusan",
       "shipping_instructions": "Arahan penghantaran",
       "vgm_declaration": "Perisytiharan VGM",
-      "coo_application": "Permohonan Sijil Asal",
+      "coo_application": "Permohonan sijil asal",
       "dg_declaration": "Perisytiharan barang berbahaya",
       "insurance_declaration": "Perisytiharan insurans",
       "lc_presentation": "Penyerahan L/C",
@@ -807,14 +807,14 @@
       "days": "Hari",
       "from": "Dikira dari",
       "milestone": "Bila",
-      "wording": "Wording pada dokumen"
+      "wording": "Teks pada dokumen"
     },
     "placeholders": {
       "name": "30% bayaran pendahuluan, baki terhadap salinan B/L",
       "milestone": "terhadap salinan B/L"
     },
     "help": {
-      "wording": "Biarkan kosong untuk mencetak wording yang dibina daripada bahagian."
+      "wording": "Biarkan kosong untuk mencetak teks yang dibina daripada bahagian-bahagian."
     },
     "allocated": "100% diperuntukkan",
     "left": "{pct}% lagi untuk diperuntukkan",
@@ -822,8 +822,8 @@
     "removePart": "Buang bahagian {n}",
     "kinds": {
       "advance": "Bayaran pendahuluan",
-      "lc_sight": "L/C penglihatan",
-      "lc_usance": "L/C tempoh",
+      "lc_sight": "L/C atas unjuk",
+      "lc_usance": "L/C bertempoh",
       "dp": "Dokumen terhadap bayaran (D/P)",
       "da": "Dokumen terhadap penerimaan (D/A)",
       "open_account": "Akaun terbuka",
@@ -931,7 +931,7 @@
         "icd": "Depoh kontena pedalaman",
         "cfs": "Stesen kargo kontena",
         "terminal": "Terminal atau jeti persendirian",
-        "warehouse": "Gudang berbonded",
+        "warehouse": "Gudang berlesen",
         "border": "Pos sempadan darat"
       },
       "portFunctions": {
@@ -994,10 +994,10 @@
         "addConfirm": "Tambah tempat",
         "codeHelp": "Lima aksara bermula dengan kod negara, bukan UN/LOCODE sedia ada.",
         "codePlaceholder": "INZAK",
-        "namePlaceholder": "Persimpangan persendirian Ankleshwar",
+        "namePlaceholder": "Landasan sisi persendirian Ankleshwar",
         "empty": {
           "title": "Tiada tempat milik anda",
-          "body": "Tambah depoh pedalaman, persimpangan persendirian atau pos sempadan yang tidak disenaraikan oleh UN/LOCODE, serta pelabuhan ia dihantar melaluinya."
+          "body": "Tambah depoh pedalaman, landasan sisi persendirian atau pos sempadan yang tidak disenaraikan oleh UN/LOCODE, serta pelabuhan ia dihantar melaluinya."
         },
         "standardTitle": "UN/LOCODE",
         "standardMeta": "Setiap pelabuhan, lapangan terbang dan depoh pedalaman dalam senarai UN",
@@ -1052,7 +1052,7 @@
       "date": "Pilih tarikh bagi kadar ini."
     },
     "jumpTitle": "Semak nombor ini",
-    "jumpConfirm": "Menyimpan kadar yang berbeza sebanyak ini boleh menyalah nyatakan amaun yang ditukar. Simpan hanya jika betul.",
+    "jumpConfirm": "Menyimpan kadar yang berbeza sebanyak ini boleh menyebabkan amaun yang ditukar tersalah nyata. Simpan hanya jika betul.",
     "save": "Simpan kadar",
     "saveCorrection": "Simpan pembetulan",
     "saveAnyway": "Simpan juga",
@@ -1103,7 +1103,7 @@
     "until": "Sehingga {date}",
     "always": "Tiada tarikh tamat",
     "announced": "Diumumkan: {value}, {when}",
-    "before": "Ialah {value}, {when}",
+    "before": "Sebelum ini {value}, {when}",
     "requiredDocuments": "Dokumen yang diperlukan",
     "fiscalYear": "Tahun kewangan bermula",
     "direction": {
@@ -1430,9 +1430,9 @@
       "conditional": "Jika berkenaan"
     },
     "sides": {
-      "any": "Mana-mana pihak",
-      "origin": "Pihak asal",
-      "destination": "Pihak destinasi"
+      "any": "Mana-mana hujung",
+      "origin": "Di asal",
+      "destination": "Di destinasi"
     },
     "directions": {
       "export": "Eksport",
@@ -1470,8 +1470,8 @@
     },
     "payments": {
       "advance": "Bayaran pendahuluan",
-      "lc_sight": "L/C penglihatan",
-      "lc_usance": "L/C tempoh",
+      "lc_sight": "L/C atas unjuk",
+      "lc_usance": "L/C bertempoh",
       "dp": "D/P",
       "da": "D/A",
       "open_account": "Akaun terbuka",
@@ -1562,7 +1562,7 @@
         "stage": "Diperlukan oleh",
         "provider": "Disediakan oleh",
         "level": "Keperluan",
-        "side": "Pihak mana",
+        "side": "Hujung mana",
         "lead": "Masa awal (hari)",
         "active": "Aktif",
         "note": "Nota untuk pasukan",
@@ -2165,7 +2165,7 @@
       "reload": "Muat semula"
     },
     "field": {
-      "contact_name": "Nama hubungan",
+      "contact_name": "Nama kenalan",
       "company": "Syarikat",
       "email": "E-mel",
       "phone": "Telefon",

@@ -34,7 +34,7 @@
     "bank": {
       "short": "Akaun bank",
       "title": "Tempat pembeli membayar anda",
-      "body": "Akaun yang dicetak pada sebut harga dan invois. Tambah satu bagi setiap mata wang yang anda terima bayaran.",
+      "body": "Akaun yang dicetak pada invois proforma dan invois. Tambah satu bagi setiap mata wang yang anda terima bayaran.",
       "needed": "Tambah akaun bank dahulu."
     },
     "team": {
@@ -127,9 +127,9 @@
       "contacts": "Kenalan"
     },
     "kindHelp": {
-      "parties": "Pembeli, pembekal, pengurus hantaran dan bank.",
+      "parties": "Pembeli, pembekal, pengurus penghantaran dan bank.",
       "products": "SKU dengan kod HS, unit dan asal.",
-      "contacts": "Individu di kalangan rakan niaga anda, dengan e-mel dan telefon."
+      "contacts": "Individu antara rakan niaga anda, dengan e-mel dan telefon."
     },
     "start": "Mula import",
     "planned": "Akan datang: {list}.",

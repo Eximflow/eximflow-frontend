@@ -26,11 +26,11 @@
     "by": "{name} · {count}"
   },
   "cutoff": {
-    "title": "Tarikh akhir keras seterusnya",
+    "title": "Tarikh tutup muktamad seterusnya",
     "left": "{label}: tinggal {time}",
-    "calendar": "Semua tarikh akhir",
-    "none": "Tiada tarikh akhir akan datang",
-    "noneBody": "Tarikh akhir daripada tempahan anda dipaparkan di sini dengan kiraan detik langsung."
+    "calendar": "Semua tarikh tutup",
+    "none": "Tiada tarikh tutup akan datang",
+    "noneBody": "Tarikh tutup daripada tempahan anda dipaparkan di sini dengan kiraan detik langsung."
   },
   "documents": {
     "title": "Dokumen sedia dihantar",
@@ -59,7 +59,7 @@
     "title": "Berisiko",
     "all": "Semua penghantaran",
     "none": "Tiada yang berisiko",
-    "noneBody": "Penghantaran yang mungkin terlepas tarikh akhir, dokumen atau pembayaran akan dipaparkan di sini.",
+    "noneBody": "Penghantaran yang mungkin terlepas tarikh tutup, dokumen atau pembayaran akan dipaparkan di sini.",
     "noReason": "Perlu diperiksa",
     "etd": "ETD {date}",
     "noEtd": "Tiada ETD"
@@ -115,7 +115,7 @@
   },
   "firstRun": {
     "title": "Laman operasi anda akan terisi semasa anda bekerja",
-    "body": "Tambah penghantaran atau import penghantaran terbuka anda daripada Excel. Tarikh akhir, dokumen, wang dan tugasan kemudian akan dipaparkan di sini setiap pagi.",
+    "body": "Tambah penghantaran atau import penghantaran terbuka anda daripada Excel. Tarikh tutup, dokumen, wang dan tugasan kemudian akan dipaparkan di sini setiap pagi.",
     "hint": "Tiada apa-apa di sini dihantar ke mana-mana sehingga anda meluluskannya."
   },
   "days": {
@@ -149,7 +149,7 @@
   "notifications": {
     "title": "Pemberitahuan",
     "unreadMeta": "{count, plural, one {# belum dibaca} other {# belum dibaca}}",
-    "caughtUp": "Anda sudah mengemas kini semuanya",
+    "caughtUp": "Semua sudah dibaca",
     "preferences": "Tetapan pemberitahuan",
     "markAll": "Tandakan semua sebagai dibaca",
     "allRead": "Semua pemberitahuan ditandakan sebagai dibaca",
@@ -160,7 +160,7 @@
       "unread": "Belum dibaca"
     },
     "empty": "Belum ada pemberitahuan",
-    "emptyUnread": "Anda sudah mengemas kini semuanya",
+    "emptyUnread": "Semua sudah dibaca",
     "emptyBody": "Tugasan, sebutan, kelulusan dan tarikh akhir yang memerlukan anda akan dipaparkan di sini.",
     "unread": "Belum dibaca",
     "open": "Buka",
@@ -169,7 +169,7 @@
   },
   "calendar": {
     "title": "Tarikh akhir",
-    "meta": "Tarikh akhir, pelayaran, tarikh LC, pembayaran dan tarikh luput dalam satu kalendar.",
+    "meta": "Tarikh tutup, pelayaran, tarikh L/C, pembayaran dan tarikh luput dalam satu kalendar.",
     "viewLabel": "Paparan kalendar",
     "month": "Bulan",
     "agenda": "Agenda",
@@ -189,11 +189,11 @@
     "empty": "Tiada tarikh akhir bulan ini",
     "emptyBody": "Tukar bulan atau tunjuk lebih banyak jenis tarikh akhir.",
     "kinds": {
-      "cutoff": "Tarikh akhir",
+      "cutoff": "Tarikh tutup",
       "etd": "ETD",
       "eta": "ETA",
-      "lc_presentation": "Penyerahan LC",
-      "lc_expiry": "Tarikh luput LC",
+      "lc_presentation": "Penyerahan L/C",
+      "lc_expiry": "Tarikh luput L/C",
       "payment_due": "Pembayaran perlu dibuat",
       "realisation_due": "Realisasi perlu dibuat",
       "licence_expiry": "Tarikh luput lesen",

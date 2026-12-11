@@ -163,6 +163,7 @@ const SAME_ALLOWED = new Set([
   "November",
   "Folder: {folder}",
   "Unit {unit}",
+  "Log {kind}",
   "Import {noun}",
   "{m}m",
   "{m} min",
@@ -172,8 +173,37 @@ const SAME_ALLOWED = new Set([
 const ENGLISH_WORDS =
   /\b(the|and|for|from|you|your|yours|with|this|that|these|those|will|have|has|not|can|cannot|to|is|are|was|were|be|been|of|please|click|when|where|which|who|what|doesn't|isn't|aren't|can't|won't|don't|it's|you're|we're|there|their|they|our|about)\b/i;
 
-/** Latin words a rendered Malay screen may show: product, brand and code names only. */
-const RENDER_LATIN_ALLOWED = new Set(["EximFlow", "AI", "WhatsApp", "Google", "Microsoft", "CSV", "Excel", "PDF", "Purser", "Tally", "IBAN"]);
+/** Latin words a rendered Malay screen may show: product, brand, code and standard loanword names only. */
+const RENDER_LATIN_ALLOWED = new Set([
+  "EximFlow", "AI", "WhatsApp", "Google", "Microsoft", "CSV", "Excel", "PDF", "Purser", "Tally", "IBAN", "SWIFT", "BIC",
+  "UN", "LOCODE", "HS", "WCO", "TEU", "SI", "VGM", "CY", "ETD", "MT", "L/C", "D/P", "D/A", "B/L", "Incoterm", "Incoterms",
+  "Model", "Status", "Unit", "Bank", "Import", "Folder", "Data", "Item", "Label", "Format", "Logo", "Margin", "Agenda",
+]);
+
+/**
+ * 4+ letter words that a Malay value may share with its English source. Each is a standard Malay loanword or term,
+ * a brand or product name, a proper noun, a code identifier or path, or a keyboard key label. Any other shared word
+ * is an untranslated English word and fails the test.
+ */
+const SHARED_WORD_ALLOWED = new Set([
+  // Standard Malay loanwords and terms
+  "agenda", "audit", "bank", "book", "data", "debit", "demo", "digit", "dialog", "domain", "excel", "fail", "folder",
+  "format", "global", "grid", "import", "incoterm", "incoterms", "item", "label", "logo", "manual", "margin", "menu",
+  "minimum", "model", "panel", "port", "proforma", "program", "standard", "status", "terminal", "unit", "april",
+  "september", "november", "word", "office", "circular", "name", "country", "currency", "legal", "display", "example",
+  "trading", "tooltip", "post", "online", "sort", "code", "space", "jpeg",
+  // Brands, products and proper nouns
+  "eximflow", "whatsapp", "tally", "purser", "google", "microsoft", "gmail", "outlook", "xero", "zoho", "quickbooks",
+  "books", "drive", "sheets", "iban", "swift", "locode", "saml", "pkcs", "iana", "hmac", "signature", "token", "json",
+  "xlsx", "yyyy", "https", "ifsc", "eefc", "india", "asia", "asean", "usmca", "vietnam", "kolkata", "mundra", "inmun",
+  "innsa", "inzak", "ankleshwar", "hamburg", "handelsbank", "deutsche", "rhein", "chemie", "resin", "nhava", "sheva",
+  "saopaulo", "meridian", "exports", "arjun", "rafael", "lena", "citi", "citibank", "dgft", "gstin", "indiamart",
+  "alibaba", "bnnptnt", "agri", "euro", "packform", "idempotency", "patterns", "docs", "drafts", "ctrl", "escape",
+  "enter", "spam",
+]);
+
+/** English words that must never appear in a Malay value or a rendered Malay screen. */
+const ENGLISH_NEGATIVE = /\b(Settings|More|Home)\b/;
 
 const HANGUL = /[가-힣]/;
 
@@ -207,10 +237,36 @@ function visibleTextOf(container: HTMLElement): string {
 function expectNoEnglishInRender(container: HTMLElement) {
   const text = visibleTextOf(container);
   expect(ENGLISH_WORDS.exec(text)?.[0] ?? null).toBeNull();
-  const latin = text.match(/[A-Za-z][A-Za-z.-]*/g) ?? [];
-  const stray = latin.filter((w) => !RENDER_LATIN_ALLOWED.has(w) && !/^(?:[A-Z]{1,4})$/.test(w));
-  expect(stray.filter((w) => ENGLISH_WORDS.test(w))).toEqual([]);
+  expect(ENGLISH_NEGATIVE.exec(text)?.[0] ?? null).toBeNull();
+  // Malay is Latin script, so a Latin word is judged against the catalogues: every rendered word must come from the
+  // Malay catalogue, and a word that is also English must be on the allow-list.
+  const words = text.match(/[A-Za-z]+(?:[/-][A-Za-z]+)*/g) ?? [];
+  const outside = words.filter((w) => {
+    const lower = w.toLowerCase();
+    if (ALLOWED_LOWER.has(lower)) return false;
+    return !MALAY_VOCAB.has(lower) || ENGLISH_VOCAB.has(lower);
+  });
+  expect(outside).toEqual([]);
 }
+
+/** The words a reader sees: ICU arguments (nested ones too), plural cases and rich-text tags removed. */
+function readerWords(value: string): string[] {
+  let text = value.replace(/<[^>]*>/g, " ");
+  for (let prev = ""; prev !== text; ) {
+    prev = text;
+    text = text.replace(/\{[^{}]*\}/g, " ");
+  }
+  return text.match(/[A-Za-z]{2,}/g)?.map((w) => w.toLowerCase()) ?? [];
+}
+
+/** Every reader-visible word in one catalogue set, lower-cased. */
+function vocabularyOf(trees: Record<Ns, Tree>): Set<string> {
+  return new Set(NAMESPACES.flatMap((ns) => leaves(trees[ns]).flatMap(([, v]) => readerWords(v))));
+}
+
+const ENGLISH_VOCAB = vocabularyOf(english);
+const MALAY_VOCAB = vocabularyOf(malay);
+const ALLOWED_LOWER = new Set([...RENDER_LATIN_ALLOWED].map((w) => w.toLowerCase()));
 
 /** The `=N` exact selectors of a message, in order. English's must be kept exactly. */
 function exactSelectors(message: string): string[] {
@@ -327,6 +383,27 @@ describe("AC2 every non-empty Malay value is Malay: not English, no English word
       expect(offenders).toEqual([]);
     });
   }
+
+  for (const ns of NAMESPACES) {
+    it(`${ns}: no 4+ letter word shared with the English source unless it is a standard loanword or brand`, () => {
+      const enValues = new Map(leaves(english[ns]));
+      const offenders = leaves(malay[ns])
+        .filter(([, value]) => value !== "")
+        .flatMap(([key, value]) => {
+          const en = new Set(readerWords(enValues.get(key) ?? ""));
+          const shared = readerWords(value).filter((w) => w.length >= 4 && en.has(w) && !SHARED_WORD_ALLOWED.has(w));
+          return shared.map((w) => `${key}: "${w}" is English in ${value}`);
+        });
+      expect(offenders).toEqual([]);
+    });
+  }
+
+  it("no ms value uses the English words Settings, More or Home", () => {
+    const offenders = NAMESPACES.flatMap((ns) =>
+      leaves(malay[ns]).filter(([, value]) => ENGLISH_NEGATIVE.test(value)).map(([key, value]) => `${ns}.${key}: ${value}`),
+    );
+    expect(offenders).toEqual([]);
+  });
 
   it("no value carries a TODO, FIXME or TBD marker", () => {
     for (const ns of NAMESPACES) {
