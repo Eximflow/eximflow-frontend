@@ -36,6 +36,7 @@ import {
   splitLine,
   toFreightLines,
   validateLine,
+  SPLITTABLE_OPS,
   validateMerge,
   validateMilestone,
   validateShareLink,
@@ -113,6 +114,14 @@ function foreignContainers(r: ShipmentRecord, ids: readonly string[] | null | un
 
 function conflict(detail: string, details: Record<string, unknown> = {}): never {
   throw mockError(409, detail, { code: "conflict", ...details }, "Conflict");
+}
+
+/** 409 `shipment_not_splittable` {reason, shipment_id}: closed, or the cargo has moved past cargo ready (a split or merge target). */
+function refuseGuard(s: Shipment): void {
+  const reason = s.status === "closed" || s.status === "cancelled" ? "closed" : SPLITTABLE_OPS.has(s.tracks.ops.state) ? null : "sailed";
+  if (!reason) return;
+  const why = reason === "closed" ? `${s.ref} is closed or cancelled` : `${s.ref} is past cargo ready`;
+  throw mockError(409, `${why}, so it can't be split or merged any more.`, { code: "shipment_not_splittable", reason, shipment_id: s.id }, "Conflict");
 }
 
 function aiFeatureOn(key: Schema<"AIFeature">): boolean {
@@ -1207,7 +1216,21 @@ export const mockShipmentsApi: ShipmentsApi = {
     const src = recordOf(id);
     const packed = new Set(src.containers.flatMap((c) => (c.contents ?? []).map((x) => x.shipment_line_id)));
     const issues = validateSplit(src.row, src.lines, body, packed);
-    if (issues.some((i) => i.code === "closed" || i.code === "too_late" || i.code === "line_has_contents")) conflict(issues[0].message, { code: issues[0].code });
+    refuseGuard(src.row);
+    const lineAt = (field: string) => {
+      const lineId = body.lines[Number(field.split(".")[1])]?.line_id;
+      return { line_id: lineId, line_no: src.lines.find((l) => l.id === lineId)?.line_no };
+    };
+    for (const [code, problem] of [["unknown_line", "unknown_line"], ["quantity_positive", "not_positive"], ["over_quantity", "above_line"], ["over_packages", "packages"]] as const) {
+      const bad = issues.find((i) => i.code === code);
+      if (bad) throw mockError(422, bad.message, { code: "split_quantity_invalid", problem, ...lineAt(bad.field) }, "Unprocessable");
+    }
+    const packedIssue = issues.find((i) => i.code === "line_has_contents");
+    if (packedIssue) {
+      const at = lineAt(packedIssue.field);
+      throw mockError(409, packedIssue.message, { code: "line_packed", ...at, container_ids: src.containers.filter((c) => (c.contents ?? []).some((x) => x.shipment_line_id === at.line_id)).map((c) => c.id) }, "Conflict");
+    }
+    if (issues.some((i) => i.code === "everything")) throw mockError(422, issues.find((i) => i.code === "everything")!.message, { code: "split_takes_everything" }, "Unprocessable");
     if (issues.length) invalid(issues);
     const created = newRecord({ ...duplicateBody(src.row), etd: src.row.etd, eta: src.row.eta, sales_order_id: src.row.sales_order_id, lc_id: src.row.lc_id, notes: `Split from ${src.row.ref}${body.reason ? `: ${body.reason}` : ""}` } as Parameters<typeof newRecord>[0]);
     mutateShipment(id, { ifMatch: opts.ifMatch, event: "shipment.split", label: `Split into ${created.row.ref}`, payload: { into: created.row.id } }, (rec) => {
@@ -1222,15 +1245,30 @@ export const mockShipmentsApi: ShipmentsApi = {
     created.flags.cargo_category = src.flags.cargo_category;
     created.requirements = requirementsForRecord(created);
     recompute(created);
-    return ok({ source: structuredClone(recordOf(id).row), created: structuredClone(created.row) });
+    return ok({ source: { ...structuredClone(recordOf(id).row), lines: structuredClone(recordOf(id).lines) }, created: { ...structuredClone(created.row), lines: structuredClone(created.lines) } });
   },
   merge: (body) => {
     const into = recordOf(body.into_shipment_id);
     const from = body.from_shipment_ids.map(recordOf);
     const issues = validateMerge(into.row, from.map((f) => f.row), body);
-    const hard = issues.find((i) => ["closed", "too_late", "different", "same"].includes(i.code));
-    if (hard) conflict(hard.message, { code: hard.code });
+    if (issues.some((i) => i.code === "same")) invalid(issues.filter((i) => i.code === "same"));
+    refuseGuard(into.row);
+    for (const f of from) {
+      if (f.row.status === "closed" || f.row.status === "cancelled" || f.row.tracks.ops.state !== "planning") {
+        throw mockError(409, `${f.row.ref} is past planning or no longer open, so it can't be merged into another.`, { code: "merge_source_not_planning", shipment_id: f.row.id, status: f.row.status, ops_state: f.row.tracks.ops.state }, "Conflict");
+      }
+    }
+    const fields = ([
+      ["customer", (r: Shipment) => r.customer_id],
+      ["consignee", (r: Shipment) => r.consignee_id ?? r.consignee_text],
+      ["trade_direction", (r: Shipment) => r.trade_direction],
+      ["incoterm", (r: Shipment) => r.incoterm],
+    ] as const).filter(([, key]) => from.some((f) => key(f.row) !== key(into.row))).map(([name]) => name) as string[];
+    const currencies = new Set([into.row, ...from.map((f) => f.row)].map((r) => r.value_currency).filter(Boolean));
+    if (currencies.size > 1) fields.splice(3, 0, "currency");
+    if (fields.length) throw mockError(409, `These shipments can't be merged: their ${fields.join(", ")} differ.`, { code: "merge_incompatible", fields }, "Conflict");
     if (issues.length) invalid(issues);
+    checkVersion(into, body.into_version);
     mutateShipment(into.row.id, { event: "shipment.merged", label: `Merged ${from.map((f) => f.row.ref).join(", ")}`, payload: { from: body.from_shipment_ids } }, (rec) => {
       for (const f of from) for (const l of f.lines) rec.lines.push(copyLine(l, rec.row.id, rec.lines.length + 1));
     });
@@ -1240,20 +1278,20 @@ export const mockShipmentsApi: ShipmentsApi = {
         applyTrackMoves(rec, [{ track: "shipment", from_state: rec.row.status, to_state: "cancelled", source: "manual", reason: `Merged into ${into.row.ref}: ${body.reason.trim()}`, evidence: [] }]);
       });
     }
-    return ok({ shipment: structuredClone(recordOf(into.row.id).row), merged: from.map((f) => ({ id: f.row.id, ref: f.row.ref })) });
+    return ok({ shipment: { ...structuredClone(recordOf(into.row.id).row), lines: structuredClone(recordOf(into.row.id).lines) }, merged: from.map((f) => ({ id: f.row.id, ref: f.row.ref })) });
   },
   duplicate: (id, body) => {
     requirePermission("trade:write");
     const src = recordOf(id);
     const created = newRecord(duplicateBody(src.row, { copy_parties: body.copy_parties, copy_route: body.copy_route, etd: body.etd ?? null }) as Parameters<typeof newRecord>[0]);
-    if (body.copy_lines ?? true) {
+    if (body.copy_lines ?? false) {
       created.lines = src.lines.map((l, i) => ({ ...copyLine(l, created.row.id, i + 1), sales_order_line_id: null }));
       created.flags.cargo_category = src.flags.cargo_category;
       created.requirements = requirementsForRecord(created);
       recompute(created);
     }
     created.activity.unshift({ at: nowIso(), kind: "event", type: "shipment.duplicated", label: `Copied from ${src.row.ref}`, actor_type: "human", payload: { from: id } });
-    return ok(structuredClone(created.row));
+    return ok({ shipment: structuredClone(created.row), skipped: [] });
   },
   listTrips: (id) => ok(recordOf(id).trips),
   createTrip: (id, body) => {

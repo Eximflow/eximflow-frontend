@@ -77,7 +77,7 @@ describe("http adapter: real paths from openapi.json", () => {
   it("calls the expected paths for the P1 endpoints not in openapi.json yet", async () => {
     await shipmentsApi.split("s1", { lines: [{ line_id: "l1", quantity: "1" }] }, {});
     expect(last()).toMatchObject({ url: `${BASE}/shipments/s1/split`, method: "POST" });
-    await shipmentsApi.merge({ into_shipment_id: "s1", from_shipment_ids: ["s2"], reason: "x" });
+    await shipmentsApi.merge({ into_shipment_id: "s1", from_shipment_ids: ["s2"], reason: "x", into_version: 1 });
     expect(last().url).toBe(`${BASE}/shipments/merge`);
     await shipmentsApi.duplicate("s1", {});
     expect(last().url).toBe(`${BASE}/shipments/s1/duplicate`);

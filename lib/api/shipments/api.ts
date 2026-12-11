@@ -41,6 +41,7 @@ import type {
   ShipmentDetail,
   ShipmentDocument,
   ShipmentDuplicateRequest,
+  ShipmentDuplicateResult,
   ShipmentException,
   ShipmentFromOrder,
   ShipmentGantt,
@@ -197,13 +198,13 @@ export interface ShipmentsApi {
   /** parse_reply: AI reads the forwarder's reply into the quote (needs_review until confirmed). */
   parseReply(quoteId: string, messageId: string): Promise<FreightQuote>;
 
-  /* ---- P1, not in openapi.json yet (MOCK) ---- */
-  /** MOCK: POST /shipments/{id}/split (SHP-17). */
+  /* ---- split, merge, duplicate, trips (SHP-17, 18, 22); share links below are not in openapi.json yet (MOCK) ---- */
+  /** split_shipment: POST /shipments/{id}/split (SHP-17); If-Match + Idempotency-Key. */
   split(id: string, body: ShipmentSplitRequest, opts: WriteOpts): Promise<ShipmentSplitResult>;
-  /** MOCK: POST /shipments/merge (SHP-17). */
+  /** merge_shipments: POST /shipments/merge (SHP-17); `into_version` is the target's version you last saw. */
   merge(body: ShipmentMergeRequest, opts?: WriteOpts): Promise<ShipmentMergeResult>;
-  /** MOCK: POST /shipments/{id}/duplicate (SHP-22). */
-  duplicate(id: string, body: ShipmentDuplicateRequest, opts?: WriteOpts): Promise<Shipment>;
+  /** duplicate_shipment: POST /shipments/{id}/duplicate (SHP-22); answers the new shipment and what was skipped. */
+  duplicate(id: string, body: ShipmentDuplicateRequest, opts?: WriteOpts): Promise<ShipmentDuplicateResult>;
   /** GET /shipments/{id}/trips (SHP-18). */
   listTrips(id: string, opts?: ReadOpts): Promise<InlandTrip[]>;
   /** POST /shipments/{id}/trips. */

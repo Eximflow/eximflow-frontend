@@ -610,7 +610,11 @@
     "lines": "Ladungspositionen",
     "linesHint": "{count, plural, =0 {Keine Positionen zum Kopieren.} one {# Position, mit Mengen und Werten.} other {# Positionen, mit Mengen und Werten.}}",
     "etd": "Neue ETD",
-    "never": "Termine, das Akkreditiv, der Verkaufsauftrag, Buchungen und Status werden nie kopiert."
+    "never": "Termine, das Akkreditiv, der Verkaufsauftrag, Buchungen und Status werden nie kopiert.",
+    "skipped": "Weggelassen, weil archiviert: {items}.",
+    "skippedHint": "Fügen Sie sie in der neuen Sendung erneut hinzu, falls Sie sie noch brauchen.",
+    "skippedParties": "{count, plural, one {# Partner} other {# Partner}}",
+    "skippedProducts": "{count, plural, one {# Produkt} other {# Produkte}}"
   },
   "plan": {
     "edit": "Bearbeiten",
@@ -1268,5 +1272,48 @@
     "action": "Sendung erstellen",
     "created": "{ref} erstellt",
     "useOrder": "Stattdessen aus einem Verkaufsauftrag beginnen"
+  },
+  "splitMerge": {
+    "error": {
+      "shipment_not_splittable": "Diese Sendung kann nicht geteilt oder zusammengeführt werden.",
+      "not_splittable_closed": "{ref} ist geschlossen oder storniert und kann nicht geteilt oder zusammengeführt werden.",
+      "not_splittable_sailed": "{ref} ist über „Ladung bereit“ hinaus und kann nicht mehr geteilt oder zusammengeführt werden.",
+      "not_splittable_final_document": "{ref} hat ein abgeschlossenes Dokument und kann nicht mehr geteilt oder zusammengeführt werden.",
+      "line_packed": "Position {line} ist in {containers} gepackt. Packen Sie sie zuerst aus.",
+      "line_packed_listed": "Position {line} steht auf der Packliste. Packen Sie sie zuerst aus.",
+      "line_reserved": "Position {line} hat noch {kinds}. Geben Sie das zuerst frei.",
+      "line_reserved_on": "Position {line} von {ref} hat noch {kinds}. Geben Sie das zuerst frei.",
+      "onLine": "Position {line}: {message}",
+      "quantity_not_positive": "Verschieben Sie eine Menge über null.",
+      "quantity_above_line": "Sie können nicht mehr verschieben, als die Position enthält.",
+      "quantity_precision": "Die Menge hat mehr Dezimalstellen, als ihre Einheit erlaubt.",
+      "quantity_packages": "Die Anzahl der Packstücke muss eine ganze Zahl von 0 bis zu den Packstücken der Position sein.",
+      "quantity_unknown_line": "Eine der Positionen gehört nicht zu dieser Sendung.",
+      "quantity_duplicate_line": "Nennen Sie jede Position nur einmal.",
+      "split_quantity_invalid": "Prüfen Sie die zu verschiebenden Mengen.",
+      "split_takes_everything": "Damit würden alle Positionen verschoben. Lassen Sie mindestens einen Teil einer Position in dieser Sendung.",
+      "merge_source_not_planning": "{ref} ist über die Planung hinaus oder nicht mehr offen und kann nicht in eine andere zusammengeführt werden.",
+      "merge_incompatible": "Diese Sendungen können nicht zusammengeführt werden: {fields} unterscheiden sich.",
+      "merge_has_children": "{ref} hat noch {kinds}, die zurückbleiben würden. Entfernen Sie sie zuerst."
+    },
+    "field": {
+      "customer": "Kunde",
+      "consignee": "Empfänger",
+      "trade_direction": "Handelsrichtung",
+      "currency": "Währung",
+      "incoterm": "Incoterm",
+      "entity": "juristische Person"
+    },
+    "child": {
+      "booking": "eine Buchung",
+      "container": "Container",
+      "document": "Dokumente",
+      "task": "offene Aufgaben",
+      "licence_drawdown": "Ausfuhrlizenz-Abschreibungen"
+    },
+    "kind": {
+      "lot_allocation": "aus einer Charge reservierter Bestand",
+      "licence_drawdown": "eine Ausfuhrlizenz-Abschreibung"
+    }
   }
 }
