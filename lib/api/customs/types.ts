@@ -3,12 +3,12 @@ import type { OpInit } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
 
 export type Declaration = Schema<"DeclarationRead">;
-export type DeclarationCreate = Schema<"DeclarationCreate">;
-export type DeclarationUpdate = Schema<"DeclarationUpdate">;
+export type DeclarationCreate = Schema<"DeclarationCreate-Input">;
+export type DeclarationUpdate = Schema<"DeclarationUpdate-Input">;
 export type DeclarationStatus = Schema<"CustomsDeclarationStatus">;
 export type DeclarationSummary = Schema<"DeclarationSummary">;
 export type DeclarationLine = Schema<"DeclarationLineRead">;
-export type DeclarationLineIn = Schema<"DeclarationLineIn">;
+export type DeclarationLineIn = Schema<"DeclarationLineIn-Input">;
 export type DeclarationEvent = Schema<"DeclarationEventRead">;
 export type DeclarationEventIn = Schema<"DeclarationEventIn">;
 export type DeclarationTransitionIn = Schema<"DeclarationTransitionIn">;
