@@ -1,0 +1,221 @@
+{
+  "title": "운영",
+  "greeting": "{greeting}, {name}님",
+  "actions": {
+    "import": "Excel에서 가져오기",
+    "newShipment": "새 선적",
+    "newShipmentKw": "만들기 선적 부킹 수출 수입 신규"
+  },
+  "shortcuts": {
+    "refresh": "운영 홈 새로고침",
+    "next": "다음 항목",
+    "prev": "이전 항목"
+  },
+  "errors": {
+    "summary": "운영 요약을 불러오지 못했습니다"
+  },
+  "decisions": {
+    "cta": "{count, plural, other {결정 #건이 필요합니다}}",
+    "line": "{count, plural, other {결정 #건이 필요합니다.}}",
+    "none": "결정을 기다리는 항목이 없습니다.",
+    "review": "검토",
+    "oldest": "가장 오래됨"
+  },
+  "overnight": {
+    "done": "{count, plural, other {밤사이 처리된 작업 #건.}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "다음 마감 시한",
+    "left": "{label}: {time} 남음",
+    "calendar": "모든 마감일",
+    "none": "곧 다가오는 마감 시한이 없습니다",
+    "noneBody": "부킹의 마감 시한이 실시간 카운트다운과 함께 여기에 표시됩니다."
+  },
+  "documents": {
+    "title": "선적 준비가 된 문서",
+    "all": "문서",
+    "ringLabel": "문서 {pct}%가 준비됨",
+    "mismatches": "진행을 막는 불일치",
+    "awaited": "외부 수령 대기",
+    "inReview": "검토 중",
+    "ready": "검증 완료 및 준비됨",
+    "reviewMismatches": "{count, plural, other {불일치 #건 검토}}"
+  },
+  "money": {
+    "title": "진행 중인 자금",
+    "all": "결제",
+    "unavailable": "지금은 미수금을 확인할 수 없습니다.",
+    "outstanding": "미회수 채권",
+    "nothingOutstanding": "미회수 금액이 없습니다.",
+    "hidden": "역할에 따라 숨겨짐",
+    "invoices": "{count, plural, other {송장 #건}}",
+    "overdue": "{count, plural, =0 {기한 초과 송장 없음} other {기한 초과 송장 #건}}",
+    "reminders": "{count, plural, =0 {대기 중인 알림 없음} other {대기 중인 알림 #건}}",
+    "remindersHint": "작성됨, 승인 대기 중",
+    "realisation": "{count, plural, other {수출대금 회수 대기 건 #건}}"
+  },
+  "atRisk": {
+    "title": "위험",
+    "all": "모든 선적",
+    "none": "위험한 항목이 없습니다",
+    "noneBody": "마감 시한, 문서 또는 결제를 놓칠 수 있는 선적이 여기에 표시됩니다.",
+    "noReason": "확인 필요",
+    "etd": "ETD {date}",
+    "noEtd": "ETD 없음"
+  },
+  "tasks": {
+    "title": "내 기한 임박 업무",
+    "all": "모든 업무",
+    "completed": "“{title}” 완료",
+    "failed": "업무를 업데이트하지 못했습니다. 다시 시도하세요.",
+    "none": "오늘이나 내일 기한인 업무가 없습니다",
+    "noneBody": "나에게 배정되고 기한이 있는 업무가 여기에 표시됩니다.",
+    "more": "{count, plural, other {곧 마감될 업무 #건 더}}",
+    "new": "새 업무",
+    "group": {
+      "overdue": "기한 초과",
+      "today": "오늘",
+      "tomorrow": "내일"
+    }
+  },
+  "phases": {
+    "title": "단계별 선적",
+    "all": "{count, plural, other {선적 #건}}"
+  },
+  "ai": {
+    "title": "AI 작업 현황",
+    "all": "AI 활동",
+    "none": "어제 이후 AI 작업이 없습니다.",
+    "byAutomation": "자동화별 작업"
+  },
+  "activity": {
+    "title": "최근 활동",
+    "all": "모든 활동",
+    "none": "오늘은 아직 아무 활동이 없습니다.",
+    "someone": "누군가",
+    "ai": "AI",
+    "system": "EximFlow",
+    "viewRun": "AI 실행 보기",
+    "subject": {
+      "shipment": "선적",
+      "sales_order": "수주",
+      "purchase_order": "발주서",
+      "quotation": "견적",
+      "invoice": "송장",
+      "party": "거래처",
+      "document": "문서",
+      "message_thread": "대화",
+      "task": "업무",
+      "letter_of_credit": "신용장",
+      "payment": "결제",
+      "approval": "승인",
+      "other": "기록"
+    }
+  },
+  "firstRun": {
+    "title": "작업을 하면서 운영 홈이 채워집니다",
+    "body": "선적을 추가하거나 진행 중인 선적을 Excel에서 가져오세요. 그러면 마감 시한, 문서, 자금 및 업무가 매일 아침 여기에 표시됩니다.",
+    "hint": "승인하기 전에는 여기 있는 내용이 어디에도 전송되지 않습니다."
+  },
+  "days": {
+    "today": "오늘",
+    "yesterday": "어제",
+    "tomorrow": "내일"
+  },
+  "activityPage": {
+    "title": "활동",
+    "noun": "이벤트",
+    "meta": "사람, AI 및 EximFlow가 수행한 모든 작업을 최신순으로 표시합니다.",
+    "search": "활동 검색",
+    "empty": "이 기간에 활동이 없습니다",
+    "emptyBody": "선적, 수주, 문서, 자금 및 업무의 변경 사항이 발생하면 여기에 표시됩니다.",
+    "loadMore": "이전 활동 불러오기",
+    "filteredNote": "필터는 지금까지 불러온 활동에 적용됩니다. 더 이전 기록을 보려면 이전 활동을 불러오세요.",
+    "fields": {
+      "person": "사용자",
+      "record": "기록 유형",
+      "when": "날짜"
+    },
+    "quick": {
+      "ai": "AI",
+      "people": "사용자",
+      "shipments": "선적",
+      "week": "최근 7일"
+    },
+    "tabsLabel": "활동 보기",
+    "tabFeed": "전체"
+  },
+  "notifications": {
+    "title": "알림",
+    "unreadMeta": "{count, plural, other {읽지 않음 #건}}",
+    "caughtUp": "모든 알림을 확인했습니다",
+    "preferences": "알림 설정",
+    "markAll": "모두 읽음으로 표시",
+    "allRead": "모든 알림을 읽음으로 표시했습니다",
+    "failed": "알림을 업데이트하지 못했습니다. 다시 시도하세요.",
+    "tabsLabel": "알림 보기",
+    "tabs": {
+      "all": "전체",
+      "unread": "읽지 않음"
+    },
+    "empty": "아직 알림이 없습니다",
+    "emptyUnread": "모든 알림을 확인했습니다",
+    "emptyBody": "나에게 배정된 업무, 멘션, 승인 및 마감 시한이 여기에 표시됩니다.",
+    "unread": "읽지 않음",
+    "open": "열기",
+    "markRead": "“{title}”을(를) 읽음으로 표시",
+    "loadMore": "이전 알림 불러오기"
+  },
+  "calendar": {
+    "title": "마감일",
+    "meta": "마감 시한, 출항, 신용장 일정, 결제 및 만료일을 한 캘린더에서 확인합니다.",
+    "viewLabel": "캘린더 보기",
+    "month": "월",
+    "agenda": "일정 목록",
+    "prev": "이전 달",
+    "next": "다음 달",
+    "today": "오늘",
+    "count": "{count, plural, =0 {마감일 없음} other {마감일 #건}}",
+    "kindsLabel": "마감일 종류 표시",
+    "clearKinds": "모든 종류 표시",
+    "more": "+{count}건 더",
+    "dayPanel": "선택한 날짜의 마감일",
+    "closeDay": "닫기",
+    "allDay": "종일",
+    "zones": "{place} · 내 시간 {viewer}",
+    "nextWeek": "다음 7일",
+    "nothingNextWeek": "다음 7일 동안 마감일이 없습니다.",
+    "empty": "이번 달에는 마감일이 없습니다",
+    "emptyBody": "월을 바꾸거나 더 많은 마감일 종류를 표시하세요.",
+    "kinds": {
+      "cutoff": "마감 시한",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "신용장 제시",
+      "lc_expiry": "신용장 만료",
+      "payment_due": "결제 기한",
+      "realisation_due": "수출대금 회수 기한",
+      "licence_expiry": "허가 만료",
+      "certificate_expiry": "증명서 만료",
+      "task_due": "업무"
+    }
+  },
+  "attention": {
+    "held": "의심스러운 메시지가 확인을 위해 보류되었습니다",
+    "reminder": "알림: {title}",
+    "promiseLate": "대화 속 약속이 지연되었습니다. 후속 조치가 작성되어 있습니다"
+  },
+  "myCalls": {
+    "tab": "내 통화 및 미팅",
+    "meta": "내가 기록한 모든 기록의 통화 및 미팅입니다.",
+    "kind": "종류",
+    "allKinds": "모든 종류",
+    "from": "시작",
+    "to": "종료",
+    "clear": "필터 지우기",
+    "empty": "기록된 통화 또는 미팅이 없습니다",
+    "emptyBody": "기록에서 내가 기록한 통화 및 미팅이 여기에 표시됩니다.",
+    "utcHint": "UTC 기준 일자"
+  }
+}

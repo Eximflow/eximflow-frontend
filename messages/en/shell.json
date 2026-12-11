@@ -42,8 +42,10 @@
     "enquiries": "Enquiries",
     "quotations": "Quotations",
     "salesOrders": "Sales orders",
+    "returns": "Returns",
     "purchaseOrders": "Purchase orders",
     "goodsReceipts": "Goods receipts",
+    "jobWork": "Job work",
     "rfqs": "Supplier RFQs",
     "stock": "Stock",
     "shipments": "Shipments",
@@ -110,6 +112,7 @@
     "aiFeatures": "AI features",
     "aiSkills": "Skills",
     "externalSystems": "External systems",
+    "leadSources": "Lead sources",
     "screening": "Screening",
     "shareLinks": "Share links",
     "outsidePeople": "Outside people",
@@ -126,7 +129,8 @@
     "onHold": "On hold",
     "create": "Create a workspace",
     "switched": "Switched to {name}",
-    "switchFailed": "Couldn't switch to {name}. Try again."
+    "switchFailed": "Couldn't switch to {name}. Try again.",
+    "demoFallback": "Signed in as the owner: {role} isn't in this demo workspace"
   },
   "topbar": {
     "breadcrumb": "Breadcrumb",
@@ -675,6 +679,10 @@
     "pushOn": "Push notifications are on for this device",
     "pushOff": "Push notifications are off for this device",
     "pushDenied": "Notifications are blocked for this site",
+    "pushUnavailable": "Push isn’t available for this workspace yet.",
+    "pushColumn": "Push",
+    "pushFor": "Push: {what}",
+    "pushStateError": "Your browser kept an older push subscription. Try again, or reset notifications in the site settings.",
     "kinds": {
       "task_assigned": "Tasks assigned to me",
       "task_reminder": "Task reminders",

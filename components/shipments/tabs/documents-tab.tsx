@@ -27,6 +27,9 @@ import { Section, SectionState, TabTitle } from "./section";
 // BEGIN DOC-15 legalisation (#132)
 import { LegalisationsSection } from "@/components/documents/legalisations-section";
 // END DOC-15 legalisation (#132)
+// #151 cloud drives
+import { SaveToDriveSection } from "@/components/drives/save-to-drive";
+// #151 end
 // BM-180 government files (#162)
 import { GovFilesMenu } from "@/components/gov-files";
 
@@ -199,6 +202,10 @@ export function DocumentsTab() {
       {/* #129 origin certificates start */}
       <OriginCertificatesSection shipmentId={ctx.id} canWrite={ctx.canWrite} />
       {/* #129 end */}
+
+      {/* #151 cloud drives */}
+      <SaveToDriveSection shipmentId={ctx.id} canWrite={ctx.canWrite} />
+      {/* #151 end */}
 
       <div className="grid gap-4 lg:grid-cols-2">
         {([["generated", generated], ["received", received]] as const).map(([kind, list]) => (

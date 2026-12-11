@@ -344,7 +344,8 @@
       "notify_party": "Meldeadresse",
       "consignee": "Empfänger",
       "trucker": "Frachtführer",
-      "other": "Sonstige"
+      "other": "Sonstige",
+      "agent": "Vertriebsvertreter"
     },
     "newParty": {
       "title": "Neuer Geschäftspartner",

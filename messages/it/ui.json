@@ -344,7 +344,8 @@
       "notify_party": "Parte da notificare",
       "consignee": "Destinatario",
       "trucker": "Autotrasportatore",
-      "other": "Altro"
+      "other": "Altro",
+      "agent": "Rappresentante commerciale"
     },
     "newParty": {
       "title": "Nuovo soggetto",

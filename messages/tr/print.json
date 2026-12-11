@@ -1,0 +1,507 @@
+{
+  "ui": {
+    "gallery": {
+      "title": "Yazdırma düzenleri",
+      "subtitle": "Yirmi ticari belge; her biri A4 ya da Letter boyutunda, yedi dilde yazdırılabilir.",
+      "search": "Düzenlerde ya da PRN kimliklerinde ara",
+      "searchLabel": "Düzenlerde ara",
+      "previewIn": "Önizleme dili",
+      "all": "Tümü",
+      "count": "{count, plural, one {# düzen} other {# düzen}}",
+      "samples": "{count, plural, one {# örnek} other {# örnek}}",
+      "open": "{title} aç",
+      "emptyTitle": "“{query}” ile eşleşen düzen yok",
+      "emptyBody": "“fatura” gibi bir belge adı, PRN-04 gibi bir ekran kimliği ya da bir ülke deneyin.",
+      "clear": "Aramayı temizle",
+      "pages": "Sayfalar, başlıkları tekrarlar ve toplamları taşır",
+      "back": "Belgeler",
+      "groupLabel": "Belge grubu"
+    },
+    "group": {
+      "sales": "Satış",
+      "shipping": "Sevkiyat",
+      "bank": "Banka",
+      "compliance": "Uygunluk"
+    },
+    "preview": {
+      "back": "Tüm düzenler",
+      "language": "Belge dili",
+      "paper": "Kağıt",
+      "zoom": "Yakınlaştırma",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır",
+      "fit": "Genişliğe sığdır",
+      "print": "Yazdır ya da PDF olarak kaydet",
+      "printShort": "Yazdır",
+      "sample": "Örnek",
+      "pages": "{count, plural, one {# sayfa} other {# sayfa}}",
+      "buyerLanguage": "Alıcının dili",
+      "loading": "Belge hazırlanıyor…",
+      "notFoundTitle": "Bu belge yok",
+      "notFoundBody": "Daha yeni bir sürümle değiştirilmiş olabilir. Başka bir belge seçmek için düzenleri açın.",
+      "forbiddenTitle": "Rolünüz için gizli",
+      "forbiddenBody": "Rolünüz bu belgeyi açamaz. Belgelere erişim için bir çalışma alanı yöneticisine başvurun.",
+      "errorTitle": "Belge yüklenemedi",
+      "errorBody": "Belge servisi yanıt vermiyor. Bağlantınızı kontrol edip yeniden deneyin.",
+      "retry": "Yeniden dene",
+      "unknownKindTitle": "“{kind}” adında bir yazdırma düzeni yok",
+      "shortcuts": "Kısayollar: + ve − yakınlaştırır, 0 genişliğe sığdırır, P yazdırır",
+      "rtl": "Sağdan sola"
+    },
+    "paperSize": {
+      "A4": "A4",
+      "Letter": "Letter"
+    }
+  },
+  "kinds": {
+    "quotation": "Teklif",
+    "proforma-invoice": "Proforma fatura",
+    "purchase-order": "Satın alma siparişi",
+    "commercial-invoice": "Ticari fatura",
+    "packing-list": "Çeki listesi",
+    "shipping-instructions": "Yükleme talimatı",
+    "vgm": "VGM beyanı",
+    "bill-of-exchange": "Poliçe",
+    "bank-covering-letter": "Banka ön yazısı",
+    "beneficiary-certificate": "Lehtar sertifikası",
+    "shipment-advice": "Sevkiyat bildirimi",
+    "certificate-of-origin": "Menşe şahadetnamesi verileri",
+    "non-hazardous-declaration": "Tehlikesiz madde beyanı",
+    "cha-authority": "Gümrük müşavirine yetki mektubu",
+    "dg-declaration": "Tehlikeli madde beyanı",
+    "insurance-declaration": "Sigorta beyanı",
+    "certificate-of-analysis": "Analiz sertifikası",
+    "customs-invoice": "Gümrük faturası",
+    "labels": "Etiketler ve sevkiyat işaretleri",
+    "bank-letter": "Banka yazısı"
+  },
+  "doc": {
+    "page": "Sayfa {page} / {pages}",
+    "yes": "Evet",
+    "no": "Hayır",
+    "unit": {
+      "kg": "kg"
+    },
+    "label": {
+      "number": "No.",
+      "date": "Tarih",
+      "buyer": "Alıcı",
+      "supplier": "Tedarikçi",
+      "consignee": "Alıcı",
+      "notify": "Notify (ihbar tarafı)",
+      "sameAsConsignee": "Alıcıyla aynı",
+      "shipper": "Gönderici",
+      "preparedFor": "Hazırlandığı firma",
+      "deliverTo": "Teslim edilecek yer",
+      "deliveryDate": "Teslim tarihi",
+      "vendor": "Satıcı (ihracatçı)",
+      "purchaser": "Satın alan",
+      "terms": "Koşullar",
+      "incoterm": "Incoterm",
+      "payment": "Ödeme koşulları",
+      "validUntil": "Geçerlilik sonu",
+      "leadTime": "Teslim süresi",
+      "mode": "Taşıma şekli",
+      "pol": "Yükleme limanı",
+      "pod": "Boşaltma limanı",
+      "finalDestination": "Nihai varış yeri",
+      "vessel": "Gemi / sefer",
+      "etd": "ETD",
+      "eta": "ETA",
+      "bl": "Konşimento",
+      "booking": "Rezervasyon no.",
+      "carrier": "Armatör",
+      "countryOfOrigin": "Menşe ülke",
+      "countryOfDestination": "Varış ülkesi",
+      "currency": "Para birimi",
+      "packages": "Kap (sayısı ve cinsi)",
+      "netWeight": "Net ağırlık",
+      "grossWeight": "Brüt ağırlık",
+      "marks": "Marka ve numaralar",
+      "containers": "Konteynerler",
+      "amount": "Tutar",
+      "amountInWords": "Yazıyla tutar",
+      "bankDetails": "Ödeme için banka bilgileri",
+      "lcBeneficiary": "Akreditif açmak için",
+      "termsConditions": "Koşullar ve koşullar",
+      "declarations": "Beyanlar"
+    },
+    "ref": {
+      "buyerPo": "Alıcının siparişi",
+      "enquiry": "Talebiniz",
+      "shippingBill": "İhracat beyannamesi",
+      "lc": "Akreditif",
+      "policy": "Açık poliçe",
+      "supplierQuote": "Teklifiniz",
+      "commercialInvoice": "Ticari fatura",
+      "shipment": "Sevkiyat"
+    },
+    "mode": {
+      "sea": "Deniz",
+      "air": "Hava",
+      "road": "Kara",
+      "rail": "Demiryolu"
+    },
+    "col": {
+      "description": "Malın tanımı",
+      "hs": "HS kodu",
+      "origin": "Menşe",
+      "quantity": "Miktar",
+      "unitPrice": "Birim fiyat {currency}",
+      "amount": "Tutar {currency}",
+      "packages": "Koli",
+      "batch": "Parti",
+      "netKg": "Net kg",
+      "grossKg": "Brüt kg",
+      "cbm": "CBM",
+      "container": "Konteyner",
+      "type": "Tür",
+      "seal": "Mühür"
+    },
+    "table": {
+      "carriedForward": "Sonraki sayfaya devreden",
+      "broughtForward": "Önceki sayfadan devreden",
+      "continued": "devamı",
+      "empty": "Bu belgede kalem yok"
+    },
+    "charge": {
+      "freight": "Navlun",
+      "insurance": "Sigorta",
+      "packing": "Ambalaj",
+      "discount": "İskonto",
+      "handling": "Elleçleme",
+      "tax": "Vergi",
+      "advance": "Ödenecek avans"
+    },
+    "total": {
+      "subtotal": "Ara toplam",
+      "total": "Toplam{incoterm}",
+      "balance": "Sevkiyatta ödenecek bakiye",
+      "quantity": "Toplam miktar"
+    },
+    "bank": {
+      "beneficiary": "Lehtar",
+      "bank": "Banka",
+      "account": "Hesap no.",
+      "routing": "Yönlendirme kodu",
+      "intermediary": "Aracı banka",
+      "advisingBank": "İhbar bankası"
+    },
+    "sign": {
+      "for": "{company} adına",
+      "seal": "Şirket mührü",
+      "placeDate": "{place}, {date}",
+      "placeDateLabel": "Yer ve tarih"
+    },
+    "note": {
+      "quotation": "Bu teklif {date} tarihine kadar geçerlidir. Fiyatlar yukarıdaki koşullara tabidir.",
+      "proforma": "Avans ödemesi ve ithalat işlemleri için proforma fatura; {date} tarihine kadar geçerlidir. Gümrük vergisi ödeme talebi değildir.",
+      "purchaseOrder": "Faturanızda, irsaliyenizde ve her kolide {number} numarasını belirtin."
+    },
+    "letter": {
+      "to": "Kime",
+      "attn": "İlgili kişi: {name}",
+      "salutation": "Sayın yetkililer,"
+    },
+    "pl": {
+      "packagesTotal": "{count, plural, one {# koli} other {# koli}}"
+    },
+    "si": {
+      "subtitle": "Armatör: {carrier}",
+      "blInstructions": "Konşimento talimatları",
+      "blType": "Belge",
+      "bl": {
+        "original": "Asıl konşimento",
+        "seaway": "Deniz yük senedi (sea waybill)",
+        "telex": "Telex ile serbest bırakma"
+      },
+      "originals": "Asıllar ve kopyalar",
+      "originalsCopies": "{originals} asıl, {copies} kopya",
+      "freight": "Navlun",
+      "freightPrepaid": "Önceden ödenmiş",
+      "freightCollect": "Varışta ödenecek",
+      "payableAt": "Ödeneceği yer",
+      "goods": "Kap (sayısı ve cinsi)",
+      "special": "Özel talimatlar",
+      "note": "Blokları gösterildiği gibi yazdırın. Asıl konşimentoları düzenlemeden önce konşimento taslağını onaya gönderin."
+    },
+    "vgm": {
+      "subtitle": "SOLAS Sözleşmesi VI. bölüm, 2. kural uyarınca doğrulanmış brüt kütle",
+      "method": "Tartım yöntemi",
+      "method1": "Yöntem 1",
+      "method2": "Yöntem 2",
+      "method1Detail": "Doldurulmuş konteyner, kalibre edilmiş ekipmanla tartıldı.",
+      "method2Detail": "Tüm koliler ve yük tartıldı ve konteynerin dara ağırlığına eklendi.",
+      "cargo": "Yük kg",
+      "tare": "Dara kg",
+      "vgm": "VGM kg",
+      "maxGross": "Azami brüt kg",
+      "weighbridge": "Tartım",
+      "station": "Tartım istasyonu",
+      "certificate": "Kantar fişi",
+      "weighed": "Tartım tarihi",
+      "statement": "{company}, yukarıda belirtilen doğrulanmış brüt kütlenin SOLAS Sözleşmesi VI. bölüm, 2. kurala uygun olarak elde edildiğini ve doğru olduğunu beyan eder.",
+      "signatory": "Gönderici adına yetkili imza sahibi"
+    },
+    "advice": {
+      "subject": "{invoice} numaralı fatura için sevkiyat bildirimi",
+      "subjectInsurer": "{policy} açık poliçesi kapsamında sevkiyat beyanı, fatura {invoice}",
+      "body": "{invoice} numaralı faturamız kapsamındaki malların aşağıda ayrıntılandırıldığı şekilde sevk edildiğini bildirmekten memnuniyet duyarız. Sevk belgeleri kararlaştırılan kanaldan ayrıca gönderilecektir.",
+      "bodyInsurer": "Yükleme tarihinden itibaren teminat için {policy} açık poliçesi kapsamında aşağıdaki sevkiyatı beyan ederiz. {invoice} numaralı fatura ekte yer almaktadır.",
+      "goods": "Mallar",
+      "invoiceValue": "Fatura değeri",
+      "closing": "Lütfen gümrük işlemlerini ayarlayın ve varışta herhangi bir uygunsuzluğu bize bildirin. İş birliğiniz için teşekkür ederiz."
+    },
+    "tenor": {
+      "sight": "Görüldüğünde ödemeli",
+      "days-after-sight": "Görüldükten {days} gün sonra",
+      "days-after-bl": "Konşimento tarihinden {days} gün sonra",
+      "days-after-invoice": "Fatura tarihinden {days} gün sonra"
+    },
+    "boe": {
+      "first": "(ikincisi ödenmemiş olmak kaydıyla)",
+      "second": "(birincisi ödenmemiş olmak kaydıyla)",
+      "firstOf": "birinci nüsha poliçe",
+      "secondOf": "ikinci nüsha poliçe",
+      "exchangeFor": "Poliçe tutarı",
+      "body": "{tenor}, işbu {copy} karşılığında {payee} emrine {amount} tutarı ödeyiniz; yazıyla:",
+      "value": "Değer alınmıştır.",
+      "drawnUnder": "{bank} tarafından düzenlenen {date} tarihli {lc} numaralı akreditif kapsamında keşide edilmiştir.",
+      "invoice": "{invoice} numaralı faturaya karşılık.",
+      "drawee": "Muhatap",
+      "tenor": "Vade",
+      "drawer": "{company} adına ve hesabına (keşideci)",
+      "footnote": "Bir takım halinde iki kopya düzenlenir; yalnızca birini ödeyin."
+    },
+    "collection": {
+      "lc": "Akreditif kapsamında iştira",
+      "dp": "Vesaik mukabili ödeme (D/P)",
+      "da": "Kabul karşılığı vesaik (D/A)"
+    },
+    "cover": {
+      "subject": "{route}: {amount} tutarındaki {invoice} numaralı fatura",
+      "bodyLc": "Aşağıdaki belgeleri {lc} numaralı akreditif kapsamında düzenlenmiş olarak ekte gönderiyor; bunları iştira etmenizi ve bedelini talimatta belirtildiği gibi alacaklandırmanızı rica ediyoruz.",
+      "bodyCollection": "Aşağıdaki belgeleri {route} esasına göre tahsil için ekte gönderiyor; bunları izleyen talimatlarla birlikte tahsil eden bankaya iletmenizi rica ediyoruz.",
+      "collectingBank": "Tahsil eden banka",
+      "creditAccount": "Hesaba alacaklandırılacak",
+      "document": "Belge",
+      "originals": "Asıl",
+      "copies": "Kopya",
+      "totalDocs": "{count, plural, one {# belge} other {# belge}}",
+      "instructions": "Talimatlar",
+      "rules": "Kurallar",
+      "ucp": "Belgeli Akreditiflere İlişkin Tek Tip Teamüller ve Uygulamalar (ICC Yayın No. 600) hükümlerine tabidir.",
+      "urc": "Tahsillere İlişkin Tek Tip Kurallar (URC 522) hükümlerine tabidir."
+    },
+    "docs": {
+      "billOfExchange": "Poliçe",
+      "commercialInvoice": "Ticari fatura",
+      "packingList": "Çeki listesi",
+      "billOfLading": "Konşimento",
+      "certificateOfOrigin": "Menşe şahadetnamesi",
+      "insuranceCertificate": "Sigorta sertifikası",
+      "beneficiaryCertificate": "Lehtar sertifikası",
+      "certificateOfAnalysis": "Analiz sertifikası"
+    },
+    "instr": {
+      "negotiate": "Belgeleri akreditif koşullarına göre iştira edin ve koşullarına uygun olarak geri ödeme talep edin.",
+      "discrepancies": "Uygunsuzluk bulursanız belgeleri göndermeden önce bizimle iletişime geçin; onayımız olmadan rezerv ile iştira etmeyin.",
+      "release-dp": "Belgeleri yalnızca ödeme karşılığında muhataba teslim edin.",
+      "protest-no": "Ödenmemesi hâlinde protesto çekmeyin; bu durumu SWIFT ile bize bildirin.",
+      "advise-swift": "Ödeme ya da ödenmeme durumunu SWIFT ile bildirin.",
+      "storage": "Varışta malları, talimatımız olmadan depolamayın ya da sigortalamayın.",
+      "charges-drawee": "Ülkemiz dışındaki masraflar muhataba aittir.",
+      "charges-drawer": "Tüm masraflar hesabımıza aittir.",
+      "credit": "Bedeli {account} hesabımıza alacaklandırın."
+    },
+    "cert": {
+      "heading": "Lehtar sertifikası",
+      "intro": "Biz, {company}, {lc} numaralı akreditifin lehtarı olarak aşağıdakileri onaylarız:",
+      "applicant": "Amir",
+      "lcDate": "Düzenleme tarihi",
+      "issuingBank": "Amir banka",
+      "docs-sent": "Sevkiyattan sonra {days} gün içinde, devredilemez nitelikte bir takım sevkiyat belgesi kurye ile {applicant} adresine gönderilmiştir.",
+      "origin": "Mallar {country} menşelidir.",
+      "packing": "Mallar, deniz taşımacılığına uygun, yeni ve ihracata elverişli ambalajda paketlenmiştir.",
+      "advice-insurer": "Sevkiyat bildirimi, sevkiyattan sonra {days} gün içinde amirin sigortacısına gönderilmiştir.",
+      "vessel-age": "Taşıyan gemi {years} yaşından büyük değildir.",
+      "labels": "Her koli; sipariş numarası, net ve brüt ağırlık ile etiketlenmiştir."
+    },
+    "bankLetter": {
+      "account": "Hesabımız",
+      "field": "Alan",
+      "from": "Şu anki metin",
+      "to": "Lütfen şu şekilde değiştirin",
+      "enclosures": "Ekler",
+      "closing": "Acil işleminizi rica eder, desteğiniz için teşekkür ederiz.",
+      "realisation-extension": {
+        "title": "Bedel tahsili süresinin uzatılması talebi",
+        "ref": "İhracat beyannamesi ve fatura",
+        "subject": "İhracat bedelinin tahsil süresinin uzatılması: {sb}, fatura {invoice}",
+        "body": "{sbDate} tarihli {sb} kapsamındaki {amount} tutarındaki ihracat bedeli (fatura {invoice}, alıcı {buyer}), {due} tarihinde tahsil edilmesi gereken bedeldir. Sürenin {newDate} tarihine kadar uzatılmasını talep ediyoruz.",
+        "reason": "Alıcı ödemeyi teyit etti ancak varış limanındaki gecikme nedeniyle daha fazla süreye ihtiyaç duyuyor; teyidi ekte yer almaktadır.",
+        "enclosures": "İhracat beyannamesi ve faturanın kopyası; alıcının ödemeyi teyit eden yazısı; açık faturalar listesi"
+      },
+      "write-off": {
+        "title": "Tahsil edilmeyen tutarın silinmesi talebi",
+        "ref": "İhracat beyannamesi ve fatura",
+        "subject": "{sb} kapsamında tahsil edilmeyen {amount} tutarının silinmesi, fatura {invoice}",
+        "body": "{sbDate} tarihli {sb} kapsamında, {total} tutarındaki {invoice} numaralı faturaya karşılık alıcı {buyer}, fatura değerinin %{percent} oranına karşılık gelen {amount} dışındaki tutarın tamamını ödedi. Bu tutarın silinmesini talep ediyoruz.",
+        "reason": "Eksik tutar, alıcıyla kapatılan bir kalite talebinden kaynaklanmaktadır; uzlaşma belgesi ve destekleyici belgeler ekte yer almaktadır.",
+        "enclosures": "İhracat beyannamesi ve faturanın kopyası; kalite talebi ve uzlaşma belgesi; alınan tutar için banka ihracat bedeli tahsil belgesi"
+      },
+      "lc-amendment": {
+        "title": "Akreditifin değiştirilmesi talebi",
+        "ref": "Akreditif",
+        "subject": "{lc} numaralı akreditifin değiştirilmesi, amir {applicant}",
+        "body": "Lütfen amir bankadan, tabloda gösterildiği gibi {lc} numaralı akreditifi değiştirmesini isteyin. Diğer tüm koşullar aynen kalır.",
+        "reason": "Gemi programı değişti; amir yeni tarihleri kabul etti.",
+        "enclosures": "Amirin değişikliği kabul ettiğini gösteren yazı; güncellenmiş gemi programı"
+      }
+    },
+    "coo": {
+      "subtitle": "{scheme} · {body} başvurusu için",
+      "exporter": "İhracatçı",
+      "scheme": "Program",
+      "issuingBody": "Düzenleyen kurum",
+      "criterion": "Menşe kriteri",
+      "invoice": "Fatura",
+      "declaration": "Aşağıda imzası bulunan, yukarıda tanımlanan malların {origin} menşeli olduğunu ve {destination} ihracatına ilişkin menşe koşullarına uyduğunu beyan eder.",
+      "note": "{body} başvurusu için veri formu. Menşe şahadetnamesi değildir."
+    },
+    "nonhaz": {
+      "intro": "{company}, aşağıdaki mallar için beyanda bulunur:",
+      "product": "Ürün",
+      "cas": "CAS numarası",
+      "packing": "Ambalaj",
+      "statement1": "Mallar, IMDG Kodu, IATA Tehlikeli Mallar Yönetmeliği veya ADR kapsamında tehlikeli mal olarak sınıflandırılmamıştır ve bunların koşullarına tabi değildir.",
+      "statement2": "Mallar yanıcı, zehirli, aşındırıcı, radyoaktif, patlayıcı ya da yükseltgen değildir; normal taşıma ve elleçleme için güvenlidir.",
+      "statement3": "Bu beyanın tüm sorumluluğunu üstleniriz."
+    },
+    "cha": {
+      "licence": "Gümrük müşaviri lisansı",
+      "station": "Gümrük idaresi",
+      "subject": "{shipment} sevkiyatının gümrükleme işlemlerinde adımıza hareket etme yetkisi",
+      "body": "Biz, {company}, {broker} unvanlı gümrük müşavirini, yukarıda referansı verilen sevkiyat için {station} gümrük idaresi önünde adımıza hareket etmeye ve aşağıdakileri yapmaya yetkilendiriyoruz:",
+      "scope": "Yetkili işlemler",
+      "validity": "Bu yetki, daha önce yazılı olarak geri alınmadıkça {date} tarihine kadar geçerlidir.",
+      "responsibility": "Size verdiğimiz belge ve bilgilerin doğru ve eksiksiz olduğunu, bunlardan sorumlu olmaya devam ettiğimizi onaylarız.",
+      "accepted": "{broker} tarafından kabul edildi",
+      "brokerSign": "Gümrük müşavirinin imzası ve kaşesi"
+    },
+    "scope": {
+      "file": "İhracat beyannamesini ve destekleyici belgeleri adımıza verin.",
+      "examine": "Malların muayenesine katılın ve muayene raporlarını imzalayın.",
+      "duty": "Gümrük vergilerini, fonları ve masrafları ödeyin; makbuzlar karşılığında tarafımızca geri ödenir.",
+      "drawback": "Gümrük vergisi iadesi (drawback) ve ihracat teşviki taleplerini beyan edin.",
+      "liaise": "Armatör, terminal ve liman otoriteleriyle irtibat kurun.",
+      "collect": "İhracat beyannamesinin ve çıkış izni (let-export) emrinin kopyalarını alın."
+    },
+    "dg": {
+      "subtitle": "Çok modlu tehlikeli mal formu (IMDG Kodu 5.4)",
+      "un": "UN no.",
+      "properName": "Resmi sevk adı",
+      "class": "Sınıf",
+      "pg": "PG",
+      "flashPoint": "Parlama noktası",
+      "weights": "Net / brüt kg",
+      "marinePollutant": "Deniz kirletici",
+      "limitedQuantity": "Sınırlı miktar",
+      "emergency": "24 saat acil durum iletişimi",
+      "shipperDeclaration": "Gönderici beyanı",
+      "shipperText": "Bu sevkiyatın içeriğinin yukarıda resmi sevk adıyla tam ve doğru biçimde tanımlandığı, uygulanabilir uluslararası ve ulusal yasal düzenlemelere göre sınıflandırıldığı, ambalajlandığı, işaretlendiği ve etiketlendiği (ya da plakalandığı) ve taşıma için her bakımdan uygun durumda olduğu beyan edilir.",
+      "packingCertificate": "Konteyner yükleme sertifikası",
+      "packingText": "Yukarıda tanımlanan malların IMDG Kodu hükümlerine uygun olarak konteynere yüklendiği ya da konteyner içine paketlendiği beyan edilir.",
+      "handling": "Elleçleme",
+      "handlingText": "Isı ve tutuşturma kaynaklarından uzak tutun. IMDG ayırma tablosuna göre istifleyin."
+    },
+    "ins": {
+      "subtitle": "{policy} açık poliçesi kapsamında beyan",
+      "insurer": "Sigortacı",
+      "policy": "Açık poliçe",
+      "declaration": "Beyan no.",
+      "insured": "Sigortalı",
+      "subject": "Sigortalanan konu",
+      "invoiceValue": "Fatura değeri",
+      "sumInsured": "Sigorta bedeli (fatura + %{uplift})",
+      "clauses": "Koşullar",
+      "claimsPayable": "Tazminatın ödeneceği yer",
+      "statement": "Bu beyan {policy} açık poliçesi kapsamında yapılmıştır ve poliçenin şart ve koşullarına tabidir."
+    },
+    "coa": {
+      "product": "Ürün",
+      "manufactured": "Üretim tarihi",
+      "expiry": "Yeniden test / son kullanma",
+      "parameter": "Parametre",
+      "method": "Yöntem",
+      "unit": "Birim",
+      "spec": "Spesifikasyon",
+      "result": "Sonuç",
+      "verdict": "Karar",
+      "pass": "Uygun",
+      "fail": "Spesifikasyon dışı",
+      "conforms": "Uygun",
+      "deviates": "Uygun değil",
+      "statement": "{batch} partisi yukarıdaki spesifikasyona göre test edilmiş ve her bakımdan uygun bulunmuştur.",
+      "statementFail": "{batch} partisi, spesifikasyon dışı olarak işaretlenen parametreler bakımından spesifikasyona uygun değildir. Serbest bırakma için alıcının yazılı kabulü gerekir.",
+      "analyst": "Analizi yapan",
+      "qc": "Kalite kontrol",
+      "approved": "Serbest bırakma için onaylandı"
+    },
+    "customs": {
+      "titleCA": "Kanada gümrük faturası",
+      "subtitle": "{country} ithalatı için değer beyanı",
+      "valuation": "Değerleme",
+      "relatedParties": "Satıcı ve satın alan birbiriyle ilişkili mi?",
+      "includedInPrice": "Ödenen fiyata dahil",
+      "transport": "İthalat yerine taşıma",
+      "insurance": "Sigorta",
+      "commissions": "Satın alma komisyonları dışındaki komisyonlar",
+      "royalties": "Telif ve lisans ücretleri",
+      "certify": "Bu faturanın ödenen ya da ödenecek gerçek fiyatı gösterdiğini ve tüm ayrıntıların doğru olduğunu onaylarız."
+    },
+    "labels": {
+      "subtitle": "Sevkiyattaki {count, plural, one {# koli} other {# koli}}",
+      "package": "Koli",
+      "product": "Ürün",
+      "net": "Net",
+      "gross": "Brüt",
+      "dims": "Boyutlar",
+      "handling": {
+        "fragile": "Kırılabilir",
+        "this-way-up": "Bu yön yukarı",
+        "keep-dry": "Kuru tutun",
+        "no-hooks": "Kanca kullanmayın"
+      }
+    }
+  },
+  "decl": {
+    "gen": {
+      "true-correct": "Bu faturanın tarif edilen malların gerçek fiyatını gösterdiğini ve tüm ayrıntıların doğru olduğunu onaylarız."
+    },
+    "in": {
+      "lut": "ARN {arn} ve {lutDate} tarihli Taahhüt Mektubu (LUT) kapsamında, entegre vergi (IGST) ödenmeksizin ihracat amaçlı teslim.",
+      "igst": "Entegre vergi (IGST) ödenerek ihracat amaçlı teslim; IGST iadesi talep edilecektir.",
+      "rodtep": "İhraç edilen ürünlerdeki vergi ve harçların iadesi (RoDTEP) programı kapsamında teşvik talep etmeyi planlıyoruz."
+    },
+    "eu": {
+      "vat-export": "Direktif 2006/112/EC’nin 146. maddesi uyarınca KDV’den istisna ihracat teslimi.",
+      "origin-rex": "Bu belgede yer alan ürünlerin ihracatçısı (kayıtlı ihracatçı no. {rex}), açıkça aksi belirtilmedikçe bu ürünlerin {origin} tercihli menşeli olduğunu beyan eder."
+    },
+    "us": {
+      "ear": "Bu kalemler ABD Hükümeti tarafından kontrol edilmekte olup yalnızca nihai alıcının kullanımı için nihai varış ülkesine ihracata yetkilendirilmiştir. ABD yasalarının gerektirdiği yetki olmaksızın başka bir ülkeye ya da kişiye yeniden satılamaz, devredilemez ya da başka şekilde elden çıkarılamaz."
+    },
+    "ae": {
+      "zero-rated": "BAE KDV kanunu kapsamında mal ihracatında sıfır oranlı teslim. Tedarikçi TRN {trn}."
+    },
+    "vn": {
+      "vat-zero": "Sıfır oranlı KDV’ye (%0) tabi ihraç edilen mallar. Vergi kodu (MST) {mst}."
+    },
+    "br": {
+      "export-exempt": "IPI, PIS ve COFINS’ten istisna, ICMS kapsamı dışında ihracat işlemi."
+    },
+    "ke": {
+      "zero-rated": "KDV Kanunu kapsamında sıfır oranlı ihracat teslimi. KRA PIN {pin}."
+    }
+  }
+}

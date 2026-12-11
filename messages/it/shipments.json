@@ -990,7 +990,6 @@
     },
     "marginCosted": "Margine preventivato",
     "marginActual": "Margine finora",
-    "needsRate": "Serve un tasso di cambio",
     "importNote": "Le partite passive sulle importazioni vengono registrate a mano finché non arrivano quelle degli acquisti. Il denaro è in stato {state}; lo sposti da Cambiare stato.",
     "scroll": "Tabella, scorre in orizzontale"
   },

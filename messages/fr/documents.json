@@ -271,7 +271,12 @@
     "reading": "Lecture en cours. Il vous sera demandé de vérifier ce dont l’IA n’était pas sûre.",
     "typeFields": "Saisissez ses champs clés sur la page du document.",
     "openReview": "Examiner",
-    "open": "Ouvrir"
+    "open": "Ouvrir",
+    "source": {
+      "label": "D'où vient le fichier",
+      "upload": "Téléverser",
+      "drive": "Depuis le lecteur"
+    }
   },
   "requirements": {
     "problems": {

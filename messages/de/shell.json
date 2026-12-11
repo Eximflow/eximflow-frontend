@@ -42,8 +42,10 @@
     "enquiries": "Anfragen",
     "quotations": "Angebote",
     "salesOrders": "Verkaufsaufträge",
+    "returns": "Retouren",
     "purchaseOrders": "Bestellungen",
     "goodsReceipts": "Wareneingänge",
+    "jobWork": "Lohnfertigung",
     "rfqs": "Lieferantenanfragen",
     "stock": "Lagerbestand",
     "shipments": "Sendungen",
@@ -110,6 +112,7 @@
     "aiFeatures": "KI-Funktionen",
     "aiSkills": "Fähigkeiten",
     "externalSystems": "Externe Systeme",
+    "leadSources": "Lead-Quellen",
     "screening": "Prüfung",
     "shareLinks": "Freigabelinks",
     "outsidePeople": "Externe Personen",
@@ -126,7 +129,8 @@
     "onHold": "Angehalten",
     "create": "Arbeitsbereich anlegen",
     "switched": "Zu {name} gewechselt",
-    "switchFailed": "Wechsel zu {name} nicht möglich. Versuchen Sie es erneut."
+    "switchFailed": "Wechsel zu {name} nicht möglich. Versuchen Sie es erneut.",
+    "demoFallback": "Als Inhaber angemeldet: Die Rolle {role} gibt es in diesem Demo-Arbeitsbereich nicht"
   },
   "topbar": {
     "breadcrumb": "Navigationspfad",
@@ -675,6 +679,10 @@
     "pushOn": "Push-Benachrichtigungen sind für dieses Gerät aktiv",
     "pushOff": "Push-Benachrichtigungen sind für dieses Gerät deaktiviert",
     "pushDenied": "Benachrichtigungen sind für diese Website blockiert",
+    "pushUnavailable": "Push ist für diesen Arbeitsbereich noch nicht verfügbar.",
+    "pushColumn": "Push",
+    "pushFor": "Push: {what}",
+    "pushStateError": "Ihr Browser hat ein älteres Push-Abonnement behalten. Versuchen Sie es erneut oder setzen Sie die Benachrichtigungen in den Website-Einstellungen zurück.",
     "kinds": {
       "task_assigned": "Mir zugewiesene Aufgaben",
       "task_reminder": "Aufgabenerinnerungen",

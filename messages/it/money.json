@@ -541,6 +541,21 @@
       "fx": "Utile o perdita su cambi",
       "incentives": "Incentivi all'export",
       "other": "Altro"
+    },
+    "reasons": {
+      "money_track_open": "Incasso non ancora completo",
+      "invoice_unpaid": "Fatture ancora non pagate",
+      "incentive_not_credited": "Incentivi richiesti, non ancora accreditati",
+      "actual_missing": "Costi non ancora fatturati",
+      "other": "Altre voci ancora aperte"
+    },
+    "fxGain": "Utile su cambi",
+    "fxLoss": "Perdita su cambi",
+    "unconverted": "Alcuni importi non hanno ancora un tasso di cambio e sono esclusi da queste cifre.",
+    "summary": {
+      "title": "Margine",
+      "openFull": "Apri il margine completo",
+      "empty": "Il margine compare quando una spedizione viene fatturata."
     }
   },
   "rules": {

@@ -42,8 +42,10 @@
     "enquiries": "Richieste",
     "quotations": "Offerte",
     "salesOrders": "Ordini di vendita",
+    "returns": "Resi",
     "purchaseOrders": "Ordini di acquisto",
     "goodsReceipts": "Ricevimenti merci",
+    "jobWork": "Lavorazione conto terzi",
     "rfqs": "Richieste d'offerta ai fornitori",
     "stock": "Magazzino",
     "shipments": "Spedizioni",
@@ -110,6 +112,7 @@
     "aiFeatures": "Funzioni IA",
     "aiSkills": "Competenze",
     "externalSystems": "Sistemi esterni",
+    "leadSources": "Fonti dei lead",
     "screening": "Screening",
     "shareLinks": "Link di condivisione",
     "outsidePeople": "Persone esterne",
@@ -126,7 +129,8 @@
     "onHold": "In sospeso",
     "create": "Crea uno spazio di lavoro",
     "switched": "Passato a {name}",
-    "switchFailed": "Impossibile passare a {name}. Riprovi."
+    "switchFailed": "Impossibile passare a {name}. Riprovi.",
+    "demoFallback": "Accesso come titolare: il ruolo {role} non esiste in questo spazio di lavoro dimostrativo"
   },
   "topbar": {
     "breadcrumb": "Percorso",
@@ -675,6 +679,10 @@
     "pushOn": "Le notifiche push sono attive su questo dispositivo",
     "pushOff": "Le notifiche push sono disattivate su questo dispositivo",
     "pushDenied": "Le notifiche sono bloccate per questo sito",
+    "pushUnavailable": "Le notifiche push non sono ancora disponibili per questo spazio di lavoro.",
+    "pushColumn": "Push",
+    "pushFor": "Push: {what}",
+    "pushStateError": "Il browser ha mantenuto una sottoscrizione push precedente. Riprova o reimposta le notifiche nelle impostazioni del sito.",
     "kinds": {
       "task_assigned": "Attività assegnate a me",
       "task_reminder": "Promemoria delle attività",

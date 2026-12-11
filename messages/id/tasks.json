@@ -1,0 +1,309 @@
+{
+  "title": "Tugas saya",
+  "noun": "tugas",
+  "search": "Cari tugas",
+  "loadMore": "Muat tugas lainnya",
+  "actions": {
+    "new": "Tugas baru",
+    "newKw": "tambah tugas todo pengingat tindak lanjut"
+  },
+  "scopes": {
+    "label": "Tugas siapa",
+    "mine": "Milik saya",
+    "team": "Tim",
+    "unassigned": "Belum ditugaskan",
+    "overdue": "Terlambat",
+    "done": "Selesai"
+  },
+  "groupBy": {
+    "due": "Tanggal jatuh tempo",
+    "record": "Data",
+    "status": "Status"
+  },
+  "groups": {
+    "noRecord": "Tanpa data"
+  },
+  "buckets": {
+    "overdue": "Terlambat",
+    "today": "Hari ini",
+    "tomorrow": "Besok",
+    "this_week": "Minggu ini",
+    "later": "Nanti",
+    "no_date": "Tanpa tanggal jatuh tempo",
+    "closed": "Selesai"
+  },
+  "status": {
+    "open": "Terbuka",
+    "in_progress": "Sedang dikerjakan",
+    "waiting_external": "Menunggu pihak lain",
+    "blocked": "Terhambat",
+    "done": "Selesai",
+    "cancelled": "Dibatalkan"
+  },
+  "priority": {
+    "urgent": "Mendesak",
+    "high": "Tinggi",
+    "normal": "Normal",
+    "low": "Rendah"
+  },
+  "source": {
+    "ai": "Disarankan oleh AI",
+    "aiCreated": "Dibuat oleh Tindak lanjut",
+    "timer": "Dibuat oleh pengatur waktu tenggat",
+    "tracking": "Dibuat oleh Pelacakan langsung"
+  },
+  "sources": {
+    "manual": "Orang",
+    "ai": "AI",
+    "timer": "Pengatur waktu tenggat",
+    "tracking": "Pelacakan langsung"
+  },
+  "recordTypes": {
+    "shipment": "Pengiriman",
+    "sales_order": "Pesanan penjualan",
+    "purchase_order": "Pesanan pembelian",
+    "quotation": "Penawaran",
+    "invoice": "Faktur",
+    "party": "Mitra",
+    "letter_of_credit": "Surat kredit (L/C)",
+    "document": "Dokumen"
+  },
+  "quick": {
+    "urgent": "Mendesak dan tinggi",
+    "week": "Jatuh tempo minggu ini",
+    "blocked": "Terhambat atau menunggu",
+    "ai": "Dari AI"
+  },
+  "fields": {
+    "title": "Tugas",
+    "status": "Status",
+    "priority": "Prioritas",
+    "assignee": "Penanggung jawab",
+    "due": "Jatuh tempo",
+    "remind": "Ingatkan saya",
+    "remindDone": "Tugas yang selesai tidak mengirim pengingat.",
+    "detail": "Rincian",
+    "detailPlaceholder": "Apa yang perlu dikerjakan, tautan, siapa yang ditanya",
+    "noDate": "Tanpa tanggal",
+    "record": "Data",
+    "recordType": "Jenis data",
+    "source": "Dibuat oleh"
+  },
+  "row": {
+    "complete": "Selesaikan “{title}”",
+    "reopen": "Buka kembali “{title}”",
+    "select": "Pilih “{title}”",
+    "overdue": "Terlambat · {when}",
+    "checklistLabel": "Daftar periksa {done} dari {total} selesai",
+    "archived": "Diarsipkan",
+    "aiOwner": "Ditangani oleh AI",
+    "unassigned": "Belum ditugaskan",
+    "swipeHint": "Selesaikan",
+    "noDue": "Tanpa tanggal jatuh tempo"
+  },
+  "keys": {
+    "next": "Tugas berikutnya",
+    "prev": "Tugas sebelumnya",
+    "complete": "Selesaikan atau buka kembali tugas",
+    "open": "Buka tugas",
+    "assign": "Tugaskan tugas",
+    "due": "Ubah tanggal jatuh tempo",
+    "select": "Pilih tugas",
+    "short": {
+      "move": "pindah",
+      "complete": "selesaikan",
+      "open": "buka",
+      "assign": "tugaskan",
+      "due": "jatuh tempo",
+      "select": "pilih",
+      "new": "tugas baru"
+    },
+    "label": "Pintasan keyboard"
+  },
+  "toast": {
+    "completed": "Diselesaikan “{title}”",
+    "reload": "Muat ulang",
+    "bulkCompleted": "{count, plural, other {# tugas diselesaikan}}",
+    "bulkAssigned": "{count, plural, other {# tugas ditugaskan ulang}}",
+    "bulkRescheduled": "{count, plural, other {# tugas dijadwalkan ulang}}",
+    "bulkPriority": "{count, plural, other {Prioritas diatur pada # tugas}}",
+    "bulkArchived": "{count, plural, other {# tugas diarsipkan}}",
+    "bulkPartial": "{ok} selesai · {failed, plural, other {# tidak dapat diubah (orang lain mengubahnya). Tetap dipilih.}}"
+  },
+  "bulk": {
+    "complete": "Selesaikan",
+    "allDone": "Tugas-tugas ini sudah selesai",
+    "assign": "Tugaskan ulang…",
+    "reschedule": "Jadwalkan ulang…",
+    "priority": "Atur prioritas…",
+    "archive": "Arsipkan",
+    "assignTitle": "{count, plural, other {Tugaskan ulang # tugas}}",
+    "rescheduleTitle": "{count, plural, other {Jadwalkan ulang # tugas}}",
+    "priorityTitle": "{count, plural, other {Atur prioritas pada # tugas}}",
+    "assignApply": "{count, plural, other {Tugaskan ulang # tugas}}",
+    "rescheduleApply": "{count, plural, other {Jadwalkan ulang # tugas}}",
+    "priorityApply": "{count, plural, other {Atur prioritas untuk # tugas}}"
+  },
+  "board": {
+    "label": "Tugas menurut status",
+    "empty": "Tidak ada tugas",
+    "readOnly": "Peran Anda tidak dapat mengubah tugas."
+  },
+  "empty": {
+    "filtered": "Tidak ada tugas yang cocok dengan filter ini",
+    "mine": {
+      "title": "Tidak ada di daftar Anda",
+      "body": "Tugas yang Anda buat atau yang ditugaskan kepada Anda muncul di sini, diurutkan menurut tanggal jatuh tempo."
+    },
+    "team": {
+      "title": "Tim tidak memiliki tugas terbuka",
+      "body": "Tugas terbuka di setiap pengiriman, pesanan, dan mitra ditampilkan di sini."
+    },
+    "unassigned": {
+      "title": "Setiap tugas sudah memiliki penanggung jawab",
+      "body": "Tugas yang belum diambil siapa pun ditampilkan di sini."
+    },
+    "overdue": {
+      "title": "Tidak ada yang terlambat",
+      "body": "Tugas terbuka yang melewati tanggal jatuh temponya ditampilkan di sini."
+    },
+    "done": {
+      "title": "Belum ada tugas yang selesai",
+      "body": "Tugas yang Anda selesaikan akan pindah ke sini."
+    }
+  },
+  "drawer": {
+    "title": "Tugas",
+    "noun": "tugas",
+    "notFound": "Tugas ini tidak ada atau sudah dihapus.",
+    "loadFailed": "Tugas ini tidak dapat dimuat. Coba lagi.",
+    "more": "Tindakan tugas lainnya",
+    "copyLink": "Salin tautan",
+    "linkCopied": "Tautan ke tugas disalin",
+    "archive": "Arsipkan tugas",
+    "archived": "“{title}” diarsipkan",
+    "restore": "Pulihkan",
+    "archivedBanner": "Diarsipkan pada {when}. Pulihkan untuk mengubahnya.",
+    "tabsLabel": "Komentar dan riwayat",
+    "comments": "Komentar",
+    "history": "Riwayat",
+    "created": "Dibuat {when}",
+    "completedAt": "diselesaikan {when}",
+    "overdue": "Terlambat",
+    "close": "Tutup",
+    "complete": "Selesaikan tugas",
+    "reopen": "Buka kembali tugas"
+  },
+  "checklist": {
+    "title": "Daftar periksa",
+    "progress": "{done} dari {total} selesai",
+    "remove": "Hapus “{label}”",
+    "add": "Item daftar periksa baru",
+    "addPlaceholder": "Tambahkan item lalu tekan Enter",
+    "addButton": "Tambah item"
+  },
+  "create": {
+    "title": "Tugas baru",
+    "titlePlaceholder": "Hubungi pembeli tentang amendemen L/C",
+    "recordPlaceholder": "Pengiriman, pesanan, mitra…",
+    "checklistHint": "Satu item per baris",
+    "another": "Buat lagi",
+    "cancel": "Batal",
+    "submit": "Buat tugas",
+    "created": "“{title}” dibuat"
+  },
+  "errors": {
+    "titleRequired": "Beri nama tugas",
+    "recordRequired": "Pilih data yang berkaitan dengan tugas ini",
+    "remindPast": "Pilih waktu pengingat di masa depan",
+    "checklistFull": "Daftar periksa dapat memiliki hingga {max} item"
+  },
+  "anchors": {
+    "booking_confirmed": "Pemesanan dikonfirmasi",
+    "si_cutoff": "Batas akhir SI",
+    "vgm_cutoff": "Batas akhir VGM",
+    "cy_cutoff": "Batas akhir CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Terkirim"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "Pemesanan",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Pengiriman"
+  },
+  "playbooks": {
+    "title": "Panduan kerja",
+    "meta": "Templat tugas untuk pengiriman",
+    "intro": "Panduan kerja menambahkan tugas yang sama ke setiap pengiriman yang sesuai, dengan tenggat relatif terhadap tanggal pengiriman, misalnya VGM satu hari sebelum batas akhir VGM.",
+    "new": "Panduan kerja baru",
+    "showArchived": "Tampilkan yang diarsipkan",
+    "empty": "Belum ada panduan kerja",
+    "emptyBody": "Buat satu untuk langkah yang Anda ulangi pada setiap pengiriman.",
+    "steps": "{count, plural, other {# langkah}}",
+    "updated": "Diperbarui {when}",
+    "archived": "Diarsipkan",
+    "actions": "Tindakan untuk {name}",
+    "apply": "Terapkan ke pengiriman…",
+    "archive": "Arsipkan",
+    "archiveTitle": "Arsipkan “{name}”?",
+    "archiveBody": "Tugas yang sudah dibuatnya tetap ada di pengirimannya. Panduan kerja yang diarsipkan tidak dapat diterapkan.",
+    "archiveConfirm": "Arsipkan panduan kerja",
+    "archivedToast": "“{name}” diarsipkan",
+    "timeline": "Langkah sesuai urutan",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count} hari",
+    "editorHint": "Tanggal jatuh tempo dihitung dari tanggal pengiriman, dalam zona waktu ruang kerja.",
+    "name": "Nama",
+    "appliesTo": "Berlaku untuk",
+    "appliesToPlaceholder": "Ekspor · FCL",
+    "description": "Deskripsi",
+    "stepsTitle": "Langkah",
+    "stepTitle": "Tugas",
+    "anchor": "Dihitung dari",
+    "offset": "Hari",
+    "hour": "Jam",
+    "shipmentOwner": "Pemilik pengiriman",
+    "removeStep": "Hapus langkah {n}",
+    "addStep": "Tambah langkah",
+    "stepSummary": "{count, plural, =0 {Pada hari yang sama dengan} one {# hari {direction, select, before {sebelum} other {sesudah}}} other {# hari {direction, select, before {sebelum} other {sesudah}}}} {anchor}, pukul {hour}:00",
+    "save": "Simpan panduan kerja",
+    "create": "Buat panduan kerja",
+    "saved": "“{name}” disimpan",
+    "created": "“{name}” dibuat",
+    "errors": {
+      "name": "Beri nama panduan kerja",
+      "nameTaken": "Panduan kerja lain sudah memakai nama ini",
+      "stepTitle": "Beri nama tugas",
+      "offset": "Antara −365 dan 365 hari",
+      "hour": "Jam dari 0 sampai 23",
+      "noSteps": "Tambahkan setidaknya satu langkah"
+    }
+  },
+  "apply": {
+    "title": "Terapkan panduan kerja",
+    "description": "Pilih pengiriman dan panduan kerja untuk melihat pratinjau tugas yang ditambahkan.",
+    "descriptionFor": "Lihat pratinjau tugas yang ditambahkan panduan kerja ke {ref}.",
+    "shipment": "Pengiriman",
+    "shipmentPlaceholder": "Cari pengiriman",
+    "playbook": "Panduan kerja",
+    "playbookPlaceholder": "Pilih panduan kerja",
+    "previewCaption": "Tugas yang akan dibuat panduan kerja",
+    "colTask": "Tugas",
+    "colDue": "Jatuh tempo",
+    "colOwner": "Penanggung jawab",
+    "checklist": "{count, plural, other {# item daftar periksa}}",
+    "inPast": "Sudah lewat",
+    "whenKnown": "Saat {anchor} diketahui",
+    "summary": "{count, plural, =0 {Belum ada tugas yang dapat diberi tanggal.} other {# tugas akan dibuat.}}",
+    "waitingNote": "{count, plural, other {# menunggu tanggalnya.}}",
+    "alreadyNote": "{count, plural, other {# sudah pernah diterapkan.}}",
+    "pastNote": "Beberapa tanggal jatuh tempo sudah lewat; tugas tersebut akan ditampilkan sebagai terlambat.",
+    "submit": "{count, plural, =0 {Buat tugas} other {Buat # tugas}}",
+    "done": "{count, plural, =0 {Tidak ada tugas baru ditambahkan} other {# tugas ditambahkan}}",
+    "readOnly": "Peran Anda tidak dapat menambahkan tugas ke pengiriman."
+  }
+}
