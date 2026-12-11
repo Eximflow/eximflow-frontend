@@ -256,13 +256,16 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
 
   const form = page.getByRole("form", { name: declarationType.name });
   await expect(form).toBeVisible();
-  await typeDate(form.getByRole("textbox", { name: /^Date/ }), "-3");
+  // Three days back, in ISO form: always in the past in any zone the workspace uses.
+  await typeDate(form.getByRole("textbox", { name: /^Date/ }), isoDay(new Date(Date.now() - 3 * 86_400_000)));
   await form.getByRole("textbox", { name: new RegExp(`^${escapeRe(declarationType.number_label)}`) }).fill(sbNumber);
   await form.getByRole("textbox", { name: new RegExp(`^${escapeRe(declarationType.office_label)}`) }).fill("INNSA1");
   await typeNumber(form.getByRole("textbox", { name: new RegExp(`^${escapeRe(declarationType.value_basis_label)}`) }), FOB);
   await form.getByRole("textbox", { name: /^Exchange rate/ }).fill("84.10");
   await form.getByRole("combobox", { name: /^Shipping bill type/ }).selectOption("free");
   await form.getByRole("combobox", { name: /^IGST/ }).selectOption("bond");
+  // With a number and a date the form files it ("Save declaration"); without them it would only save a draft.
+  await expect(form.getByRole("button", { name: "Save declaration" })).toBeVisible();
   await form.getByRole("button", { name: "Save declaration" }).click();
   await expect(page).toHaveURL(/\/customs\/[0-9a-f-]{36}/);
   declarationId = /\/customs\/([0-9a-f-]{36})/.exec(page.url())?.[1] ?? "";
