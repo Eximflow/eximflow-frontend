@@ -213,8 +213,10 @@ describe("platform console workspaces (#267)", () => {
     expect(workspacesMockCalls).toEqual([{ op: "ai_override", tenantId: WS_MERIDIAN, body: { mode: "features_off", features: ["document_reading", "voice_notes"], reason: "Cost spike" } }]);
     expect(within(card).getByText(/Set by ops@example\.test at /)).toBeVisible();
 
-    // all off
+    // all off: changing the mode clears the reason, so it is typed again
     await user.click(within(modes).getByRole("tab", { name: "All AI off" }));
+    expect(within(card).getByRole("textbox", { name: /Reason/ })).toHaveValue("");
+    await user.type(within(card).getByRole("textbox", { name: /Reason/ }), "Cost spike");
     await user.click(within(card).getByRole("button", { name: "Save override" }));
     await waitFor(() => expect(workspacesMockCalls.at(-1)).toEqual({ op: "ai_override", tenantId: WS_MERIDIAN, body: { mode: "all_off", features: [], reason: "Cost spike" } }));
 

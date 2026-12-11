@@ -244,9 +244,9 @@
         "confirm": "Reprendre",
         "done": "{name} repris."
       },
+      "decideOnSignups": "Décider dans Inscriptions",
       "cancel": "Annuler",
-      "conflict": "Le statut de cet espace de travail a changé. Rechargez.",
-      "failed": "Impossible de changer le statut."
+      "conflict": "Le statut de cet espace de travail a changé. Rechargez."
     },
     "holdSince": {
       "pending_approval": "En attente d'approbation depuis le {date}",
@@ -335,7 +335,6 @@
       "save": "Enregistrer la dérogation",
       "saved": "Dérogation IA enregistrée.",
       "cleared": "Dérogation IA supprimée.",
-      "failed": "Impossible d'enregistrer la dérogation IA.",
       "setBy": "Définie par {who} le {time}"
     },
     "limits": {
@@ -364,7 +363,6 @@
       "save": "Enregistrer les limites",
       "saved": "Limites enregistrées.",
       "nothingChanged": "Rien à enregistrer : aucune limite n'a changé.",
-      "failed": "Impossible d'enregistrer les limites.",
       "error": "Impossible de charger les limites.",
       "name": {
         "seats": "Postes"

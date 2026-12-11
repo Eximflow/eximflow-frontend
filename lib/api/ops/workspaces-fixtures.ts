@@ -1,14 +1,22 @@
 /** Synthetic workspaces for the platform console mock (OPS-06/OPS-07): invented companies, `.example` emails, relative times. */
 import { DAY, HOUR, fromNow } from "@/lib/api/core/mock";
+import { dayKey } from "@/lib/dates";
+import { OPS_WORKSPACES } from "./fixtures";
+import { signupFixtures } from "./signups-fixtures";
 import type { LimitKey, OpsAIOverride, OpsLimit, OpsLimits, OpsMember, OpsWorkspaceDetail } from "./types";
 import { LIMIT_KEYS } from "./types";
 
-const id = (n: number) => `0190f0d4-7c1a-7000-c000-${String(n).padStart(12, "0")}`;
+/** The same synthetic company has the same id on every console screen: Insights' ids for Meridian and Nordhafen, Sign-ups' for the other two. */
+const insightsId = (slug: string) => OPS_WORKSPACES.find((w) => w.slug === slug)!.workspace_id;
+const signupId = (name: string) => signupFixtures().find((s) => s.name === name)!.tenant_id;
 
-export const WS_QUICK = id(1);
-export const WS_MERIDIAN = id(2);
-export const WS_NORDHAFEN = id(3);
-export const WS_HARBOUR = id(4);
+export const WS_QUICK = signupId("Quick Trade Synthetic");
+export const WS_MERIDIAN = insightsId("meridian-exports-synthetic");
+export const WS_NORDHAFEN = insightsId("nordhafen-handel-synthetic");
+export const WS_HARBOUR = signupId("Harbour Lane Imports Synthetic");
+
+/** This month, as the API names it ("2026-12"). */
+const thisPeriod = () => dayKey(new Date()).slice(0, 7);
 
 const NO_OVERRIDE: OpsAIOverride = { mode: "none", features: [], reason: null, set_at: null, set_by_email: null };
 
@@ -25,7 +33,7 @@ function member(n: number, full_name: string, email: string, role: OpsMember["ro
 }
 
 export function workspaceFixtures(): OpsWorkspaceDetail[] {
-  const base = { base_currency: "USD", timezone: "UTC", open_credit_request_reference: null, usage_period: "2026-12", credits_cycle_started_at: null, credits_cycle_credited: null, credits_used_cycle: "0" };
+  const base = { base_currency: "USD", timezone: "UTC", open_credit_request_reference: null, usage_period: thisPeriod(), credits_cycle_started_at: null, credits_cycle_credited: null, credits_used_cycle: "0" };
   return [
     {
       ...base,
@@ -34,6 +42,7 @@ export function workspaceFixtures(): OpsWorkspaceDetail[] {
       slug: "quick-trade-synthetic",
       country: "AE",
       base_currency: "AED",
+      timezone: "Asia/Dubai",
       created_at: fromNow(-9 * DAY),
       status: "active",
       hold: "suspended",
@@ -58,6 +67,7 @@ export function workspaceFixtures(): OpsWorkspaceDetail[] {
       slug: "meridian-exports-synthetic",
       country: "IN",
       base_currency: "INR",
+      timezone: "Asia/Kolkata",
       created_at: fromNow(-40 * DAY),
       status: "active",
       hold: null,
@@ -88,6 +98,7 @@ export function workspaceFixtures(): OpsWorkspaceDetail[] {
       slug: "nordhafen-handel-synthetic",
       country: "DE",
       base_currency: "EUR",
+      timezone: "Europe/Berlin",
       created_at: fromNow(-21 * DAY),
       status: "active",
       hold: null,
@@ -113,6 +124,7 @@ export function workspaceFixtures(): OpsWorkspaceDetail[] {
       slug: "harbour-lane-imports-synthetic",
       country: "GB",
       base_currency: "GBP",
+      timezone: "Europe/London",
       created_at: fromNow(-26 * HOUR),
       status: "active",
       hold: "pending_approval",
@@ -144,16 +156,14 @@ const UNITS: Record<LimitKey, string> = {
   seats: "member",
 };
 
-/** What this month's usage reads for a workspace (a few meters used, the rest zero). */
-const USED: Partial<Record<LimitKey, string>> = { document_pages_read: "412", assistant_questions: "38", voice_minutes: "12.5", seats: "3" };
-
-/** Every key unlimited and on the platform default (the owner's default: nothing is capped), except what `overrides` sets. */
-export function limitsFixture(overrides: Partial<Record<LimitKey, Pick<OpsLimit, "limit" | "mode">>> = {}): OpsLimits {
+/** Every key unlimited and on the platform default (the owner's default: nothing is capped), except what `overrides` sets. This month's usage comes from the workspace's own usage lines and member count. */
+export function limitsFixture(w: Pick<OpsWorkspaceDetail, "usage" | "members" | "usage_period">, overrides: Partial<Record<LimitKey, Pick<OpsLimit, "limit" | "mode">>> = {}): OpsLimits {
   return {
-    period: "2026-12",
+    period: w.usage_period,
     limits: LIMIT_KEYS.map((key): OpsLimit => {
       const o = overrides[key];
-      return { key, unit: UNITS[key], limit: o?.limit ?? null, mode: o?.mode ?? "alert_only", source: o ? "workspace" : "platform", used: USED[key] ?? "0", paused: false, overridden: !!o };
+      const used = key === "seats" ? String(w.members) : (w.usage.find((u) => u.meter === key)?.quantity ?? "0");
+      return { key, unit: UNITS[key], limit: o?.limit ?? null, mode: o?.mode ?? "alert_only", source: o ? "workspace" : "platform", used, paused: false, overridden: !!o };
     }),
   };
 }

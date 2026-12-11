@@ -9,7 +9,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { formatDecimal } from "@/lib/format";
+import { formatDate, formatDecimal } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { isApiError } from "@/lib/api/core/errors";
 import { useOpsWorkspace } from "@/lib/api/ops/workspaces";
@@ -19,6 +19,11 @@ import { ShellIcon } from "@/components/shell/nav-icons";
 import { useOperator } from "../operator-gate";
 import { CREDIT_TONE, ToneLabel, formatCredits, formatOpsDate, formatUsd } from "../insights/shared";
 import { AiOverrideCard, HoldActions, HoldPill, LimitsCard, planLabel } from "./controls";
+
+/** "2026-12" → "December 2026" in the UI language. */
+function monthLabel(period: string): string {
+  return /^\d{4}-\d{2}$/.test(period) ? formatDate(`${period}-01T00:00:00Z`, { month: "long", year: "numeric" }, "UTC") : period;
+}
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -181,7 +186,7 @@ function Usage({ w }: { w: OpsWorkspaceDetail }) {
   const t = useT("ops");
   return (
     <>
-      <p className="m-0 text-[12.5px] text-ink-3">{t("workspaces.usage.period", { period: w.usage_period })}</p>
+      <p className="m-0 text-[12.5px] text-ink-3">{t("workspaces.usage.period", { period: monthLabel(w.usage_period) })}</p>
       {w.usage.length === 0 ? (
         <p className="m-0 text-[13.5px] text-ink-3">{t("workspaces.usage.none")}</p>
       ) : (

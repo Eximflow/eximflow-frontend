@@ -11,9 +11,11 @@ import { cn } from "@/lib/cn";
 import { ApiError } from "@/lib/api/core/errors";
 import { formatDateTime } from "@/lib/format";
 import { useT } from "@/lib/i18n";
+import { useErrorText } from "@/lib/i18n/errors";
+import { compare } from "@/lib/print/decimal";
 import { useResumeWorkspace, useSaveAiOverride, useSaveLimits, useSuspendWorkspace, useWorkspaceLimits } from "@/lib/api/ops/workspaces";
 import { AI_FEATURES, AI_OVERRIDE_MODES, LIMIT_KEYS, type AIFeature, type AIOverrideMode, type LimitKey, type OpsAIOverride, type OpsLimit, type OpsLimitWrite, type OpsWorkspaceDetail, type PlatformHold } from "@/lib/api/ops/types";
-import { Button, Card, Checkbox, Dialog, DialogBody, ErrorState, NumberInput, Pill, Segmented, Skeleton, Textarea, useToast } from "@/components/ui";
+import { Button, ButtonLink, Card, Checkbox, Dialog, DialogBody, ErrorState, NumberInput, Pill, Segmented, Skeleton, Textarea, useToast } from "@/components/ui";
 import type { Tone } from "@/lib/api/core/types";
 import { browserTimeZone } from "../insights/shared";
 
@@ -62,6 +64,11 @@ export function HoldActions({ workspace }: { workspace: OpsWorkspaceDetail }) {
           {t("workspaces.hold.resume.button")}
         </Button>
       )}
+      {(workspace.hold === "pending_approval" || workspace.hold === "declined") && (
+        <ButtonLink href="/ops/signups" variant="secondary">
+          {t("workspaces.hold.decideOnSignups")}
+        </ButtonLink>
+      )}
       {asking === "suspend" && <SuspendDialog workspace={workspace} onClose={() => setAsking(null)} />}
       {asking === "resume" && <ResumeDialog workspace={workspace} onClose={() => setAsking(null)} />}
     </>
@@ -70,13 +77,14 @@ export function HoldActions({ workspace }: { workspace: OpsWorkspaceDetail }) {
 
 function useHoldFailure(onClose: () => void) {
   const t = useT("ops");
+  const errorText = useErrorText();
   const toast = useToast();
   const [error, setError] = useState<string | null>(null);
   const onError = (err: unknown) => {
     if (err instanceof ApiError && err.status === 409 && err.code && HOLD_CONFLICTS.has(err.code)) {
       onClose();
       toast(t("workspaces.hold.conflict"), { tone: "warn" });
-    } else setError(err instanceof Error && err.message ? err.message : t("workspaces.hold.failed"));
+    } else setError(errorText(err));
   };
   return { error, onError, clear: () => setError(null) };
 }
@@ -178,6 +186,7 @@ function ResumeDialog({ workspace, onClose }: { workspace: OpsWorkspaceDetail; o
 export function AiOverrideCard({ tenantId, current, canEdit }: { tenantId: string; current: OpsAIOverride; canEdit: boolean }) {
   const t = useT("ops");
   const toast = useToast();
+  const errorText = useErrorText();
   const save = useSaveAiOverride(tenantId);
   const [mode, setMode] = useState<AIOverrideMode>(current.mode);
   const [features, setFeatures] = useState<ReadonlySet<AIFeature>>(() => new Set(current.features));
@@ -201,9 +210,10 @@ export function AiOverrideCard({ tenantId, current, canEdit }: { tenantId: strin
       onSuccess: (saved) => {
         setTouched(false);
         if (saved.mode === "none") setReason("");
-        toast(saved.mode === "none" ? t("workspaces.ai.cleared") : t("workspaces.ai.saved"), { tone: "ok" });
+        if (saved.mode !== "none") toast(t("workspaces.ai.saved"), { tone: "ok" });
+        else if (current.mode !== "none") toast(t("workspaces.ai.cleared"), { tone: "ok" }); // nothing was set: nothing to say
       },
-      onError: (err) => setError(err instanceof Error && err.message ? err.message : t("workspaces.ai.failed")),
+      onError: (err) => setError(errorText(err)),
     });
   };
 
@@ -216,7 +226,7 @@ export function AiOverrideCard({ tenantId, current, canEdit }: { tenantId: strin
 
       {canEdit ? (
         <>
-          <Segmented<AIOverrideMode> label={t("workspaces.ai.mode.label")} value={mode} onChange={setMode} items={AI_OVERRIDE_MODES.map((m) => ({ key: m, label: t(`workspaces.ai.mode.${m}`) }))} />
+          <Segmented<AIOverrideMode> label={t("workspaces.ai.mode.label")} value={mode} onChange={(m) => { setMode(m); setReason(m === current.mode ? (current.reason ?? "") : ""); setTouched(false); }} items={AI_OVERRIDE_MODES.map((m) => ({ key: m, label: t(`workspaces.ai.mode.${m}`) }))} />
           {mode === "features_off" && (
             <fieldset className="m-0 min-w-0 border-0 p-0">
               <legend className="mb-2 text-[13px] font-medium text-ink-2">{t("workspaces.ai.features")}</legend>
@@ -289,10 +299,10 @@ function decimalsOf(v: string): number {
   return v.includes(".") ? v.split(".")[1].length : 0;
 }
 
-/** A typed limit the API would refuse: too many decimals for its step, or over its maximum. */
+/** A typed limit the API would refuse: off its step (too many decimals) or over its maximum. Strings and decimal compare, never float. */
 export function limitInvalid(key: LimitKey, value: string): boolean {
   if (value === "") return false;
-  return decimalsOf(value) > limitScale(key) || Number(value) > Number(limitMax(key)) || Number(value) < 0;
+  return decimalsOf(value) > limitScale(key) || compare(value, limitMax(key)) > 0 || compare(value, "0") < 0;
 }
 
 const isDirty = (base: Draft, d: Draft): boolean => d.inherit || d.limit !== base.limit || (d.limit !== "" && d.pause !== base.pause);
@@ -326,6 +336,7 @@ const rowGrid = "grid grid-cols-1 items-center gap-x-4 gap-y-2 shell:grid-cols-[
 function LimitsForm({ tenantId, limits, canEdit }: { tenantId: string; limits: OpsLimit[]; canEdit: boolean }) {
   const t = useT("ops");
   const toast = useToast();
+  const errorText = useErrorText();
   const save = useSaveLimits(tenantId);
   const byKey = new Map(limits.map((l) => [l.key, l]));
   const rows = LIMIT_KEYS.map((k) => byKey.get(k)).filter((l): l is OpsLimit => !!l);
@@ -362,7 +373,7 @@ function LimitsForm({ tenantId, limits, canEdit }: { tenantId: string; limits: O
           setTouched(false);
           toast(t("workspaces.limits.saved"), { tone: "ok" });
         },
-        onError: (err) => setError(err instanceof Error && err.message ? err.message : t("workspaces.limits.failed")),
+        onError: (err) => setError(errorText(err)),
       },
     );
   };

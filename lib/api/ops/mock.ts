@@ -8,6 +8,7 @@ import { currentDemo } from "@/lib/auth/demo";
 import { MOCK_OPERATORS, OPS_WORKSPACES, dayOf, daysBetween, funnelOf, utcDay, type WorkspaceFixture } from "./fixtures";
 import { OPERATOR_ONLY, STEP_UP_REQUIRED, emitStepUpRequired } from "./http";
 import { signupFixtures } from "./signups-fixtures";
+import { compare as compareDecimal } from "@/lib/print/decimal";
 import { limitsFixture, workspaceFixtures } from "./workspaces-fixtures"; // #267
 import type { InsightsQuery, OperatorRole, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, OpsSignup, SignupApprovalSetting, SignupFilter, WeekCount, WorkspaceInsightsQuery } from "./types";
 import type { LimitKey, OpsAIOverride, OpsAIOverrideWrite, OpsLimit, OpsLimits, OpsLimitsWrite, OpsWorkspaceDetail, OpsWorkspaceRow, PlatformHold, WorkspacesQuery } from "./types"; // #267
@@ -319,7 +320,7 @@ function workspacesUnavailable(): void {
 }
 
 function requireOperator(): void {
-  if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_role_required");
+  if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", OPERATOR_ONLY);
 }
 
 function workspaceOf(tenantId: string): OpsWorkspaceDetail {
@@ -342,13 +343,24 @@ function limitsOf(tenantId: string): OpsLimits {
   workspaceOf(tenantId);
   let l = workspaceLimits.get(tenantId);
   if (!l) {
-    l = limitsFixture();
+    l = limitsFixture(workspaceOf(tenantId));
     workspaceLimits.set(tenantId, l);
   }
   return l;
 }
 
-const scaled = (v: string | number): string => Number(v).toFixed(4);
+/** A limit as the API reads it back: four decimals ("300" → "300.0000"), as a string (no float). */
+const scaled = (v: string | number): string => {
+  const [whole = "0", frac = ""] = String(v).split(".");
+  return `${whole}.${frac.padEnd(4, "0").slice(0, 4)}`;
+};
+
+/** What the API refuses in a limit: not a plain decimal, not on the key's step (0.1 for voice minutes, whole otherwise), or over its maximum. */
+function limitRefused(key: LimitKey, raw: string | number): boolean {
+  const v = String(raw);
+  const stepOk = key === "voice_minutes" ? /^\d+(\.\d0*)?$/.test(v) : /^\d+(\.0*)?$/.test(v);
+  return !stepOk || compareDecimal(v, key === "seats" ? "100000" : "1000000") > 0;
+}
 
 export const workspacesMock = {
   async list(query: WorkspacesQuery = {}): Promise<OpsWorkspaceRow[]> {
@@ -384,12 +396,12 @@ export const workspacesMock = {
   async putAiOverride(tenantId: string, body: OpsAIOverrideWrite): Promise<OpsAIOverride> {
     requireOperator();
     workspacesUnavailable();
-    const w = workspaceOf(tenantId);
     const reason = (body.reason ?? "").trim();
     const features = [...new Set(body.features ?? [])];
     if (body.mode === "features_off" && features.length === 0) throw problem(422, "List at least one feature to turn off.", "validation_error");
     if (body.mode !== "features_off" && features.length > 0) throw problem(422, "Features are only for features_off.", "validation_error");
     if (body.mode !== "none" && reason === "") throw problem(422, "A reason is required to set an override.", "validation_error");
+    const w = workspaceOf(tenantId); // the body is checked first, as the API's schema does, then the workspace
     workspacesMockCalls.push({ op: "ai_override", tenantId, body });
     const next: OpsAIOverride = body.mode === "none" ? { mode: "none", features: [], reason: null, set_at: null, set_by_email: null } : { mode: body.mode, features, reason, set_at: fromNow(0), set_by_email: MOCK_OPERATORS.operator.email ?? null };
     replaceWorkspace({ ...w, ai_override: next });
@@ -403,25 +415,23 @@ export const workspacesMock = {
   async putLimits(tenantId: string, body: OpsLimitsWrite): Promise<OpsLimits> {
     requireOperator();
     workspacesUnavailable();
-    const current = limitsOf(tenantId);
     if (body.reason.trim() === "") throw problem(422, "Enter a reason.", "validation_error");
     const keys = body.limits.map((l) => l.key);
     if (body.limits.length === 0 || new Set(keys).size !== keys.length) throw problem(422, "List each limit once.", "validation_error");
     for (const item of body.limits) {
       const mode = item.mode ?? "alert_only";
       if (item.inherit && (item.limit != null || mode !== "alert_only")) throw problem(422, "inherit cannot be combined with a limit or a mode.", "validation_error");
-      if (item.limit != null) {
-        const n = Number(item.limit);
-        const step = item.key === ("voice_minutes" satisfies LimitKey) ? 0.1 : 1;
-        if (!Number.isFinite(n) || n < 0 || n > 1_000_000 || Math.abs(Math.round(n / step) * step - n) > 1e-9) throw problem(422, `${item.key}: limit must be in steps of ${step}.`, "validation_error");
-      }
+      if (item.limit != null && limitRefused(item.key, item.limit)) throw problem(422, `${item.key}: limit is out of range or off its step.`, "validation_error");
     }
+    const current = limitsOf(tenantId);
     workspacesMockCalls.push({ op: "limits", tenantId, body });
     const limits = current.limits.map((l): OpsLimit => {
       const item = body.limits.find((x) => x.key === l.key);
       if (!item) return l;
-      if (item.inherit) return { ...l, limit: null, mode: "alert_only", source: "platform", overridden: false };
-      return { ...l, limit: item.limit == null ? null : scaled(item.limit), mode: item.mode ?? "alert_only", source: "workspace", overridden: true };
+      if (item.inherit) return { ...l, limit: null, mode: "alert_only", source: "platform", overridden: false, paused: false };
+      const limit = item.limit == null ? null : scaled(item.limit);
+      const mode = item.mode ?? "alert_only";
+      return { ...l, limit, mode, source: "workspace", overridden: true, paused: limit !== null && mode === "pause" && compareDecimal(l.used, limit) >= 0 };
     });
     const next = { ...current, limits };
     workspaceLimits.set(tenantId, next);
