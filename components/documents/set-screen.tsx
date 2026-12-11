@@ -221,7 +221,7 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const qc = useQueryClient();
   const reissue = useReissueDocumentSet(set?.id ?? "");
   const [reissuing, setReissuing] = useState(false);
-  const [focusProblem, setFocusProblem] = useState(false);
+  const focusProblem = useRef(false);
   const problemRef = useRef<HTMLParagraphElement>(null);
   const [reissueError, setReissueError] = useState<{ text: string; stale: boolean } | null>(null);
   // The new drafts of the last reissue (by document id), flagged until they are final.
@@ -377,7 +377,7 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
         // set level: nothing to redraft, or every redraft would be identical. Show it on the page, read the set again.
         setReissuing(false);
         setProblem(code === "nothing_out_of_date" ? t("sets.reissue.nothing") : t("sets.reissue.unchanged"));
-        setFocusProblem(true);
+        focusProblem.current = true;
         await reloadSet();
       } else {
         // a failing item: nothing changed, so the screen stays as it is and the sentence names the document
@@ -392,11 +392,11 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
 
   // set reissue: the dialog closed and its trigger is gone, so focus goes to the page alert that says why
   useEffect(() => {
-    if (focusProblem && problem) {
+    if (focusProblem.current && problem) {
+      focusProblem.current = false;
       problemRef.current?.focus();
-      setFocusProblem(false);
     }
-  }, [focusProblem, problem]);
+  }, [problem]);
 
   const saveState: SaveState = create.isPending || update.isPending ? { status: "saving" } : dirty ? { status: "dirty" } : savedAt ? { status: "saved", at: savedAt } : { status: "idle" };
   const partyOptions = useMemo<Option[]>(() => (parties.data ?? []).map((p) => ({ value: p.id, label: p.name, hint: p.country ?? undefined })), [parties.data]);
