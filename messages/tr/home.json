@@ -217,5 +217,119 @@
     "empty": "Kaydedilmiş arama ya da toplantı yok",
     "emptyBody": "Bir kayıtta kaydettiğiniz aramalar ve toplantılar burada görünür.",
     "utcHint": "UTC günü"
+  },
+  "owner": {
+    "title": "Sahip panosu",
+    "loading": "Sahip panosu yükleniyor",
+    "period": {
+      "label": "Dönem",
+      "month": "Ay",
+      "quarter": "Çeyrek",
+      "year": "Yıl"
+    },
+    "errors": {
+      "needs": "Bu sayfayı görmek için finance:read veya trade:read gerekir."
+    },
+    "figure": {
+      "converted": "≈ {amount} kayıtlı kurlarla",
+      "notConverted": "Çevrilmedi: {currencies} için kur yok",
+      "none": "Yok"
+    },
+    "turnover": {
+      "title": "İhracat cirosu",
+      "month": "Bu ay",
+      "quarter": "Bu çeyrek",
+      "year": "Bu yıl",
+      "fiscalYear": "{date} tarihinden beri mali yıl",
+      "empty": {
+        "month": "Bu ay ihracat faturası yok",
+        "quarter": "Bu çeyrekte ihracat faturası yok",
+        "year": "Bu yıl ihracat faturası yok",
+        "fiscalYear": "Bu mali yılda ihracat faturası yok"
+      }
+    },
+    "buyers": {
+      "title": "En büyük alıcılar",
+      "empty": "Bu mali yılda ihracat faturası yok",
+      "share": "Cironun %{pct}’i"
+    },
+    "incentives": {
+      "title": "Bekleyen teşvikler",
+      "view": "Teşvikleri gör",
+      "empty": "Bekleyen teşvik yok",
+      "claims": "{count, plural, one {# talep} other {# talep}}"
+    },
+    "pipeline": {
+      "title": "Satış hattı"
+    },
+    "attention": {
+      "title": "Dikkat gerektirenler",
+      "none": "Dikkat gerektiren bir şey yok",
+      "critical": "{count} kritik",
+      "warning": "{count} uyarı",
+      "info": "{count} bilgi",
+      "assigned": "{count} size atanmış",
+      "view": "Uyarıları gör"
+    },
+    "orderBook": {
+      "title": "Sipariş portföyü",
+      "view": "Satış siparişleri",
+      "empty": "Açık sipariş yok",
+      "open": "{count, plural, one {# açık sipariş} other {# açık sipariş}}",
+      "delayed": "{count} gecikmiş",
+      "unpriced": "{count} fiyatsız",
+      "value": "Sipariş değeri",
+      "invoiced": "Faturalanan",
+      "balance": "Faturalanacak kalan"
+    },
+    "cash": {
+      "title": "Nakit",
+      "view": "Tahsilat makbuzları",
+      "empty": "Bu dönemde nakit hareketi yok",
+      "received": "Tahsil edilen",
+      "expected": "Önümüzdeki 30 günde beklenen",
+      "advances": "Tutulan avanslar",
+      "unmatched": "Eşleşmeyen tahsilatlar"
+    },
+    "overdue": {
+      "title": "Gecikmiş",
+      "view": "Faturalar",
+      "empty": "Gecikmiş fatura yok",
+      "count": "{count, plural, one {# gecikmiş fatura} other {# gecikmiş fatura}}",
+      "invoices": "{count, plural, one {# fatura} other {# fatura}}"
+    },
+    "proceeds": {
+      "title": "İhracat bedeli süreleri",
+      "view": "Bedel tahsili",
+      "empty": "Önümüzdeki {days} günde bedel süresi yok",
+      "passed": "{count} süresi geçmiş",
+      "near": "{count} yakında dolacak",
+      "overdue": "{count, plural, one {# gün gecikmiş} other {# gün gecikmiş}}",
+      "left": "{count, plural, =0 {bugün} one {# gün içinde} other {# gün içinde}}"
+    },
+    "atRisk": {
+      "title": "Riskli sevkiyatlar",
+      "view": "Sevkiyatlar",
+      "empty": "Riskli sevkiyat yok",
+      "blocking": "{count} engelleyen",
+      "watch": "{count} izlenecek"
+    },
+    "approvals": {
+      "title": "Bekleyen onaylar",
+      "view": "İncele",
+      "empty": "Bekleyen onay yok",
+      "count": "{count, plural, one {# onay} other {# onay}}",
+      "overDay": "{count} bir günden uzun süredir bekliyor"
+    },
+    "alerts": {
+      "title": "Uyarılar",
+      "empty": "Uyarı yok"
+    },
+    "rates": {
+      "title": "Kullanılan kurlar",
+      "line": "{currency} {rate} ({date}, {basis})",
+      "none": "Çevirme gerekmedi; tüm tutarlar {base} cinsinden.",
+      "missing": "{currencies} için kayıtlı kur yok: bu tutarlar çevrilmez."
+    }
   }
 }

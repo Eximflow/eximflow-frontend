@@ -217,5 +217,119 @@
     "empty": "記録された通話や打ち合わせはありません",
     "emptyBody": "記録に対して記録した通話や打ち合わせが、ここに表示されます。",
     "utcHint": "UTCの日付"
+  },
+  "owner": {
+    "title": "オーナーダッシュボード",
+    "loading": "オーナーダッシュボードを読み込み中",
+    "period": {
+      "label": "期間",
+      "month": "月",
+      "quarter": "四半期",
+      "year": "年"
+    },
+    "errors": {
+      "needs": "このページを表示するには finance:read または trade:read が必要です。"
+    },
+    "figure": {
+      "converted": "≈ {amount}（登録レート換算）",
+      "notConverted": "未換算: {currencies} のレートがありません",
+      "none": "なし"
+    },
+    "turnover": {
+      "title": "輸出売上",
+      "month": "今月",
+      "quarter": "今四半期",
+      "year": "今年",
+      "fiscalYear": "{date}からの会計年度",
+      "empty": {
+        "month": "今月の輸出インボイスはありません",
+        "quarter": "今四半期の輸出インボイスはありません",
+        "year": "今年の輸出インボイスはありません",
+        "fiscalYear": "今会計年度の輸出インボイスはありません"
+      }
+    },
+    "buyers": {
+      "title": "主要バイヤー",
+      "empty": "今会計年度の輸出インボイスはありません",
+      "share": "売上の{pct}%"
+    },
+    "incentives": {
+      "title": "未受領のインセンティブ",
+      "view": "インセンティブを見る",
+      "empty": "未受領のインセンティブはありません",
+      "claims": "{count, plural, other {# 件の申請}}"
+    },
+    "pipeline": {
+      "title": "パイプライン"
+    },
+    "attention": {
+      "title": "要対応",
+      "none": "対応が必要なものはありません",
+      "critical": "重大 {count} 件",
+      "warning": "警告 {count} 件",
+      "info": "情報 {count} 件",
+      "assigned": "あなた宛て {count} 件",
+      "view": "アラートを見る"
+    },
+    "orderBook": {
+      "title": "受注残",
+      "view": "受注",
+      "empty": "未完了の受注はありません",
+      "open": "{count, plural, other {未完了の受注 # 件}}",
+      "delayed": "遅延 {count} 件",
+      "unpriced": "価格未設定 {count} 件",
+      "value": "受注額",
+      "invoiced": "請求済み",
+      "balance": "未請求残"
+    },
+    "cash": {
+      "title": "資金",
+      "view": "領収書",
+      "empty": "この期間の資金の動きはありません",
+      "received": "入金済み",
+      "expected": "今後30日の入金予定",
+      "advances": "預かり前受金",
+      "unmatched": "未消込の入金"
+    },
+    "overdue": {
+      "title": "期限超過",
+      "view": "請求書",
+      "empty": "期限超過の請求書はありません",
+      "count": "{count, plural, other {期限超過の請求書 # 件}}",
+      "invoices": "{count, plural, other {請求書 # 件}}"
+    },
+    "proceeds": {
+      "title": "輸出代金の回収期限",
+      "view": "代金回収",
+      "empty": "今後{days}日以内の回収期限はありません",
+      "passed": "期限切れ {count} 件",
+      "near": "まもなく期限 {count} 件",
+      "overdue": "{count, plural, other {# 日超過}}",
+      "left": "{count, plural, =0 {本日} other {あと # 日}}"
+    },
+    "atRisk": {
+      "title": "要注意の出荷",
+      "view": "出荷",
+      "empty": "要注意の出荷はありません",
+      "blocking": "停止要因 {count} 件",
+      "watch": "経過観察 {count} 件"
+    },
+    "approvals": {
+      "title": "承認待ち",
+      "view": "確認",
+      "empty": "承認待ちはありません",
+      "count": "{count, plural, other {承認待ち # 件}}",
+      "overDay": "1日以上待ち {count} 件"
+    },
+    "alerts": {
+      "title": "アラート",
+      "empty": "アラートはありません"
+    },
+    "rates": {
+      "title": "使用レート",
+      "line": "{currency} {rate}（{date}、{basis}）",
+      "none": "換算は不要でした。すべての金額が {base} です。",
+      "missing": "{currencies} の登録レートがありません。これらの金額は換算されません。"
+    }
   }
 }

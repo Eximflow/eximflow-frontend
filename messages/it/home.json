@@ -217,5 +217,119 @@
     "empty": "Nessuna chiamata o riunione registrata",
     "emptyBody": "Le chiamate e le riunioni che registri su un record compaiono qui.",
     "utcHint": "Giorno UTC"
+  },
+  "owner": {
+    "title": "Cruscotto del titolare",
+    "loading": "Caricamento del cruscotto del titolare",
+    "period": {
+      "label": "Periodo",
+      "month": "Mese",
+      "quarter": "Trimestre",
+      "year": "Anno"
+    },
+    "errors": {
+      "needs": "Per vedere questa pagina serve finance:read o trade:read."
+    },
+    "figure": {
+      "converted": "≈ {amount} ai tassi di cambio registrati",
+      "notConverted": "Non convertito: nessun tasso per {currencies}",
+      "none": "Nessuno"
+    },
+    "turnover": {
+      "title": "Fatturato export",
+      "month": "Questo mese",
+      "quarter": "Questo trimestre",
+      "year": "Quest’anno",
+      "fiscalYear": "Esercizio dal {date}",
+      "empty": {
+        "month": "Nessuna fattura export questo mese",
+        "quarter": "Nessuna fattura export questo trimestre",
+        "year": "Nessuna fattura export quest’anno",
+        "fiscalYear": "Nessuna fattura export in questo esercizio"
+      }
+    },
+    "buyers": {
+      "title": "Principali acquirenti",
+      "empty": "Nessuna fattura export in questo esercizio",
+      "share": "{pct}% del fatturato"
+    },
+    "incentives": {
+      "title": "Incentivi in sospeso",
+      "view": "Vedi gli incentivi",
+      "empty": "Nessun incentivo in sospeso",
+      "claims": "{count, plural, one {# richiesta} other {# richieste}}"
+    },
+    "pipeline": {
+      "title": "Pipeline"
+    },
+    "attention": {
+      "title": "Richiede attenzione",
+      "none": "Niente richiede attenzione",
+      "critical": "{count} critici",
+      "warning": "{count} avvisi",
+      "info": "{count} informativi",
+      "assigned": "{count} assegnati a te",
+      "view": "Vedi gli avvisi"
+    },
+    "orderBook": {
+      "title": "Portafoglio ordini",
+      "view": "Ordini di vendita",
+      "empty": "Nessun ordine aperto",
+      "open": "{count, plural, one {# ordine aperto} other {# ordini aperti}}",
+      "delayed": "{count} in ritardo",
+      "unpriced": "{count} senza prezzo",
+      "value": "Valore degli ordini",
+      "invoiced": "Fatturato",
+      "balance": "Ancora da fatturare"
+    },
+    "cash": {
+      "title": "Cassa",
+      "view": "Ricevute",
+      "empty": "Nessun movimento di cassa in questo periodo",
+      "received": "Incassato",
+      "expected": "Atteso nei prossimi 30 giorni",
+      "advances": "Anticipi trattenuti",
+      "unmatched": "Incassi non abbinati"
+    },
+    "overdue": {
+      "title": "Scadute",
+      "view": "Fatture",
+      "empty": "Nessuna fattura scaduta",
+      "count": "{count, plural, one {# fattura scaduta} other {# fatture scadute}}",
+      "invoices": "{count, plural, one {# fattura} other {# fatture}}"
+    },
+    "proceeds": {
+      "title": "Scadenze dei proventi",
+      "view": "Realizzo",
+      "empty": "Nessuna scadenza dei proventi nei prossimi {days} giorni",
+      "passed": "{count} oltre la scadenza",
+      "near": "{count} in scadenza",
+      "overdue": "{count, plural, one {# giorno di ritardo} other {# giorni di ritardo}}",
+      "left": "{count, plural, =0 {oggi} one {tra # giorno} other {tra # giorni}}"
+    },
+    "atRisk": {
+      "title": "Spedizioni a rischio",
+      "view": "Spedizioni",
+      "empty": "Nessuna spedizione a rischio",
+      "blocking": "{count} bloccanti",
+      "watch": "{count} da tenere d’occhio"
+    },
+    "approvals": {
+      "title": "Approvazioni in attesa",
+      "view": "Verifica",
+      "empty": "Nessuna approvazione in attesa",
+      "count": "{count, plural, one {# approvazione} other {# approvazioni}}",
+      "overDay": "{count} in attesa da più di un giorno"
+    },
+    "alerts": {
+      "title": "Avvisi",
+      "empty": "Nessun avviso"
+    },
+    "rates": {
+      "title": "Tassi usati",
+      "line": "{currency} {rate} ({date}, {basis})",
+      "none": "Nessuna conversione necessaria; tutti gli importi sono in {base}.",
+      "missing": "Nessun tasso registrato per {currencies}: questi importi non sono convertiti."
+    }
   }
 }

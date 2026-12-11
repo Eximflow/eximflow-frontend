@@ -217,5 +217,119 @@
     "empty": "未有記錄任何通話或會議",
     "emptyBody": "你在記錄上記錄的通話及會議會顯示於此。",
     "utcHint": "世界協調時間日期"
+  },
+  "owner": {
+    "title": "負責人儀表板",
+    "loading": "正在載入負責人儀表板",
+    "period": {
+      "label": "週期",
+      "month": "月",
+      "quarter": "季度",
+      "year": "年"
+    },
+    "errors": {
+      "needs": "檢視此頁面需要 finance:read 或 trade:read 權限。"
+    },
+    "figure": {
+      "converted": "≈ {amount}（按登記匯率）",
+      "notConverted": "未折算：缺少 {currencies} 的匯率",
+      "none": "無"
+    },
+    "turnover": {
+      "title": "出口營業額",
+      "month": "本月",
+      "quarter": "本季度",
+      "year": "本年",
+      "fiscalYear": "自 {date} 起的財政年度",
+      "empty": {
+        "month": "本月沒有出口發票",
+        "quarter": "本季度沒有出口發票",
+        "year": "本年沒有出口發票",
+        "fiscalYear": "本財政年度沒有出口發票"
+      }
+    },
+    "buyers": {
+      "title": "主要買家",
+      "empty": "本財政年度沒有出口發票",
+      "share": "佔營業額的 {pct}%"
+    },
+    "incentives": {
+      "title": "待領取的出口獎勵",
+      "view": "檢視出口獎勵",
+      "empty": "沒有待領取的出口獎勵",
+      "claims": "{count, plural, other {# 筆申請}}"
+    },
+    "pipeline": {
+      "title": "銷售管道"
+    },
+    "attention": {
+      "title": "需要關注",
+      "none": "沒有需要關注的事項",
+      "critical": "{count} 項嚴重",
+      "warning": "{count} 項警告",
+      "info": "{count} 項提示",
+      "assigned": "{count} 項分配給你",
+      "view": "檢視提醒"
+    },
+    "orderBook": {
+      "title": "手持訂單",
+      "view": "銷售訂單",
+      "empty": "沒有未結訂單",
+      "open": "{count, plural, other {# 個未結訂單}}",
+      "delayed": "{count} 個延誤",
+      "unpriced": "{count} 個未定價",
+      "value": "訂單金額",
+      "invoiced": "已開票",
+      "balance": "待開票餘額"
+    },
+    "cash": {
+      "title": "現金",
+      "view": "收據",
+      "empty": "此期間沒有資金往來",
+      "received": "已收款",
+      "expected": "未來 30 天預計收款",
+      "advances": "代管預收款",
+      "unmatched": "未核銷的收款"
+    },
+    "overdue": {
+      "title": "逾期",
+      "view": "發票",
+      "empty": "沒有逾期發票",
+      "count": "{count, plural, other {# 張逾期發票}}",
+      "invoices": "{count, plural, other {# 張發票}}"
+    },
+    "proceeds": {
+      "title": "出口收匯期限",
+      "view": "收匯",
+      "empty": "未來 {days} 天內沒有收匯期限",
+      "passed": "{count} 筆已逾期限",
+      "near": "{count} 筆即將到期",
+      "overdue": "{count, plural, other {逾期 # 天}}",
+      "left": "{count, plural, =0 {今天} other {# 天後}}"
+    },
+    "atRisk": {
+      "title": "有風險的貨運",
+      "view": "貨運",
+      "empty": "沒有有風險的貨運",
+      "blocking": "{count} 項阻塞",
+      "watch": "{count} 項需關注"
+    },
+    "approvals": {
+      "title": "待審批",
+      "view": "檢視",
+      "empty": "沒有待審批事項",
+      "count": "{count, plural, other {# 項審批}}",
+      "overDay": "{count} 項已等待超過一天"
+    },
+    "alerts": {
+      "title": "提醒",
+      "empty": "沒有提醒"
+    },
+    "rates": {
+      "title": "使用的匯率",
+      "line": "{currency} {rate}（{date}，{basis}）",
+      "none": "無需折算；所有金額均為 {base}。",
+      "missing": "{currencies} 沒有登記匯率：這些金額未折算。"
+    }
   }
 }

@@ -217,5 +217,119 @@
     "empty": "No hay llamadas ni reuniones registradas",
     "emptyBody": "Las llamadas y reuniones que registres en un registro aparecen aquí.",
     "utcHint": "Día UTC"
+  },
+  "owner": {
+    "title": "Panel del propietario",
+    "loading": "Cargando el panel del propietario",
+    "period": {
+      "label": "Periodo",
+      "month": "Mes",
+      "quarter": "Trimestre",
+      "year": "Año"
+    },
+    "errors": {
+      "needs": "Necesitas finance:read o trade:read para ver esta página."
+    },
+    "figure": {
+      "converted": "≈ {amount} a los tipos de cambio registrados",
+      "notConverted": "Sin convertir: no hay tipo de cambio para {currencies}",
+      "none": "Ninguno"
+    },
+    "turnover": {
+      "title": "Facturación de exportación",
+      "month": "Este mes",
+      "quarter": "Este trimestre",
+      "year": "Este año",
+      "fiscalYear": "Ejercicio fiscal desde el {date}",
+      "empty": {
+        "month": "No hay facturas de exportación este mes",
+        "quarter": "No hay facturas de exportación este trimestre",
+        "year": "No hay facturas de exportación este año",
+        "fiscalYear": "No hay facturas de exportación en este ejercicio fiscal"
+      }
+    },
+    "buyers": {
+      "title": "Principales compradores",
+      "empty": "No hay facturas de exportación en este ejercicio fiscal",
+      "share": "{pct} % de la facturación"
+    },
+    "incentives": {
+      "title": "Incentivos pendientes",
+      "view": "Ver incentivos",
+      "empty": "No hay incentivos pendientes",
+      "claims": "{count, plural, one {# solicitud} other {# solicitudes}}"
+    },
+    "pipeline": {
+      "title": "Embudo"
+    },
+    "attention": {
+      "title": "Requiere atención",
+      "none": "Nada requiere atención",
+      "critical": "{count} crítico(s)",
+      "warning": "{count} aviso(s)",
+      "info": "{count} informativo(s)",
+      "assigned": "{count} asignado(s) a ti",
+      "view": "Ver alertas"
+    },
+    "orderBook": {
+      "title": "Cartera de pedidos",
+      "view": "Pedidos de venta",
+      "empty": "No hay pedidos abiertos",
+      "open": "{count, plural, one {# pedido abierto} other {# pedidos abiertos}}",
+      "delayed": "{count} con retraso",
+      "unpriced": "{count} sin precio",
+      "value": "Valor de los pedidos",
+      "invoiced": "Facturado",
+      "balance": "Pendiente de facturar"
+    },
+    "cash": {
+      "title": "Caja",
+      "view": "Cobros",
+      "empty": "No hay movimientos de caja en este periodo",
+      "received": "Cobrado",
+      "expected": "Previsto en los próximos 30 días",
+      "advances": "Anticipos retenidos",
+      "unmatched": "Cobros sin conciliar"
+    },
+    "overdue": {
+      "title": "Vencidas",
+      "view": "Facturas",
+      "empty": "No hay facturas vencidas",
+      "count": "{count, plural, one {# factura vencida} other {# facturas vencidas}}",
+      "invoices": "{count, plural, one {# factura} other {# facturas}}"
+    },
+    "proceeds": {
+      "title": "Plazos de cobro de exportaciones",
+      "view": "Realización",
+      "empty": "No hay plazos de cobro en los próximos {days} días",
+      "passed": "{count} con el plazo vencido",
+      "near": "{count} por vencer",
+      "overdue": "{count, plural, one {# día de retraso} other {# días de retraso}}",
+      "left": "{count, plural, =0 {hoy} one {en # día} other {en # días}}"
+    },
+    "atRisk": {
+      "title": "Embarques en riesgo",
+      "view": "Embarques",
+      "empty": "No hay embarques en riesgo",
+      "blocking": "{count} bloqueante(s)",
+      "watch": "{count} en vigilancia"
+    },
+    "approvals": {
+      "title": "Aprobaciones pendientes",
+      "view": "Revisar",
+      "empty": "No hay aprobaciones pendientes",
+      "count": "{count, plural, one {# aprobación} other {# aprobaciones}}",
+      "overDay": "{count} esperan más de un día"
+    },
+    "alerts": {
+      "title": "Alertas",
+      "empty": "No hay alertas"
+    },
+    "rates": {
+      "title": "Tipos de cambio usados",
+      "line": "{currency} {rate} ({date}, {basis})",
+      "none": "No hizo falta convertir; todos los importes están en {base}.",
+      "missing": "No hay tipo de cambio registrado para {currencies}: esos importes no se convierten."
+    }
   }
 }
