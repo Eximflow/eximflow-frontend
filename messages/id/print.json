@@ -1,0 +1,507 @@
+{
+  "ui": {
+    "gallery": {
+      "title": "Tata letak cetak",
+      "subtitle": "Dua puluh dokumen perdagangan, masing-masing dapat dicetak pada A4 atau Letter dalam tujuh bahasa.",
+      "search": "Cari tata letak atau ID PRN",
+      "searchLabel": "Cari tata letak",
+      "previewIn": "Pratinjau dalam",
+      "all": "Semua",
+      "count": "{count, plural, one {# tata letak} other {# tata letak}}",
+      "samples": "{count, plural, one {# contoh} other {# contoh}}",
+      "open": "Buka {title}",
+      "emptyTitle": "Tidak ada tata letak yang cocok dengan “{query}”",
+      "emptyBody": "Coba nama dokumen seperti “faktur”, ID layar seperti PRN-04, atau nama negara.",
+      "clear": "Hapus pencarian",
+      "pages": "Halaman mengulang kop dan membawa jumlah ke halaman berikutnya",
+      "back": "Dokumen",
+      "groupLabel": "Grup dokumen"
+    },
+    "group": {
+      "sales": "Penjualan",
+      "shipping": "Pengiriman",
+      "bank": "Bank",
+      "compliance": "Kepatuhan"
+    },
+    "preview": {
+      "back": "Semua tata letak",
+      "language": "Bahasa dokumen",
+      "paper": "Kertas",
+      "zoom": "Perbesaran",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "fit": "Sesuaikan lebar",
+      "print": "Cetak atau simpan PDF",
+      "printShort": "Cetak",
+      "sample": "Contoh",
+      "pages": "{count, plural, one {# halaman} other {# halaman}}",
+      "buyerLanguage": "Bahasa pembeli",
+      "loading": "Menyiapkan dokumen…",
+      "notFoundTitle": "Dokumen ini tidak ada",
+      "notFoundBody": "Dokumen ini mungkin telah diganti dengan versi yang lebih baru. Buka tata letak untuk memilih dokumen lain.",
+      "forbiddenTitle": "Disembunyikan untuk peran Anda",
+      "forbiddenBody": "Peran Anda tidak dapat membuka dokumen ini. Minta admin ruang kerja untuk akses dokumen.",
+      "errorTitle": "Dokumen tidak dapat dimuat",
+      "errorBody": "Layanan dokumen tidak merespons. Periksa koneksi Anda lalu coba lagi.",
+      "retry": "Coba lagi",
+      "unknownKindTitle": "Tidak ada tata letak cetak bernama “{kind}”",
+      "shortcuts": "Pintasan: + dan − untuk perbesar, 0 untuk sesuaikan lebar, P untuk mencetak",
+      "rtl": "Kanan ke kiri"
+    },
+    "paperSize": {
+      "A4": "A4",
+      "Letter": "Letter"
+    }
+  },
+  "kinds": {
+    "quotation": "Penawaran",
+    "proforma-invoice": "Faktur proforma",
+    "purchase-order": "Pesanan pembelian",
+    "commercial-invoice": "Faktur komersial",
+    "packing-list": "Daftar kemasan",
+    "shipping-instructions": "Instruksi pengiriman (shipping instructions)",
+    "vgm": "Deklarasi VGM",
+    "bill-of-exchange": "Wesel (bill of exchange)",
+    "bank-covering-letter": "Surat pengantar bank",
+    "beneficiary-certificate": "Sertifikat penerima manfaat",
+    "shipment-advice": "Pemberitahuan pengiriman",
+    "certificate-of-origin": "Data surat keterangan asal (SKA)",
+    "non-hazardous-declaration": "Pernyataan bukan barang berbahaya",
+    "cha-authority": "Surat kuasa kepada PPJK",
+    "dg-declaration": "Pernyataan barang berbahaya",
+    "insurance-declaration": "Pernyataan asuransi",
+    "certificate-of-analysis": "Sertifikat analisis",
+    "customs-invoice": "Faktur bea cukai",
+    "labels": "Label dan tanda pengiriman",
+    "bank-letter": "Surat bank"
+  },
+  "doc": {
+    "page": "Halaman {page} dari {pages}",
+    "yes": "Ya",
+    "no": "Tidak",
+    "unit": {
+      "kg": "kg"
+    },
+    "label": {
+      "number": "No.",
+      "date": "Tanggal",
+      "buyer": "Pembeli",
+      "supplier": "Pemasok",
+      "consignee": "Penerima barang",
+      "notify": "Pihak yang diberi tahu (notify party)",
+      "sameAsConsignee": "Sama dengan penerima barang",
+      "shipper": "Pengirim",
+      "preparedFor": "Disiapkan untuk",
+      "deliverTo": "Serahkan ke",
+      "deliveryDate": "Tanggal penyerahan",
+      "vendor": "Penjual (eksportir)",
+      "purchaser": "Pembeli",
+      "terms": "Ketentuan",
+      "incoterm": "Incoterm",
+      "payment": "Ketentuan pembayaran",
+      "validUntil": "Berlaku sampai",
+      "leadTime": "Waktu tunggu",
+      "mode": "Moda pengangkutan",
+      "pol": "Pelabuhan muat",
+      "pod": "Pelabuhan bongkar",
+      "finalDestination": "Tujuan akhir",
+      "vessel": "Kapal / pelayaran",
+      "etd": "ETD",
+      "eta": "ETA",
+      "bl": "Konosemen (B/L)",
+      "booking": "No. pemesanan",
+      "carrier": "Pengangkut",
+      "countryOfOrigin": "Negara asal",
+      "countryOfDestination": "Negara tujuan",
+      "currency": "Mata uang",
+      "packages": "Kemasan",
+      "netWeight": "Berat bersih",
+      "grossWeight": "Berat kotor",
+      "marks": "Tanda dan nomor",
+      "containers": "Kontainer",
+      "amount": "Jumlah",
+      "amountInWords": "Jumlah dalam kata-kata",
+      "bankDetails": "Rincian bank untuk pembayaran",
+      "lcBeneficiary": "Untuk membuka surat kredit berdokumen (L/C)",
+      "termsConditions": "Syarat dan ketentuan",
+      "declarations": "Pernyataan"
+    },
+    "ref": {
+      "buyerPo": "Pesanan pembeli",
+      "enquiry": "Permintaan Anda",
+      "shippingBill": "Pemberitahuan ekspor barang (PEB)",
+      "lc": "Surat kredit berdokumen (L/C)",
+      "policy": "Polis terbuka",
+      "supplierQuote": "Penawaran Anda",
+      "commercialInvoice": "Faktur komersial",
+      "shipment": "Pengiriman"
+    },
+    "mode": {
+      "sea": "Laut",
+      "air": "Udara",
+      "road": "Darat",
+      "rail": "Kereta api"
+    },
+    "col": {
+      "description": "Uraian barang",
+      "hs": "Kode HS",
+      "origin": "Asal",
+      "quantity": "Kuantitas",
+      "unitPrice": "Harga satuan {currency}",
+      "amount": "Jumlah {currency}",
+      "packages": "Kemasan",
+      "batch": "Batch",
+      "netKg": "Berat bersih (kg)",
+      "grossKg": "Berat kotor (kg)",
+      "cbm": "CBM",
+      "container": "Kontainer",
+      "type": "Jenis",
+      "seal": "Segel"
+    },
+    "table": {
+      "carriedForward": "Dipindahkan ke halaman berikutnya",
+      "broughtForward": "Dibawa dari halaman sebelumnya",
+      "continued": "lanjutan",
+      "empty": "Tidak ada baris pada dokumen ini"
+    },
+    "charge": {
+      "freight": "Biaya angkut",
+      "insurance": "Asuransi",
+      "packing": "Pengemasan",
+      "discount": "Diskon",
+      "handling": "Penanganan",
+      "tax": "Pajak",
+      "advance": "Uang muka yang harus dibayar"
+    },
+    "total": {
+      "subtotal": "Subtotal",
+      "total": "Jumlah keseluruhan{incoterm}",
+      "balance": "Sisa dibayar saat pengapalan",
+      "quantity": "Kuantitas keseluruhan"
+    },
+    "bank": {
+      "beneficiary": "Penerima manfaat",
+      "bank": "Bank",
+      "account": "No. rekening",
+      "routing": "Kode routing",
+      "intermediary": "Bank perantara",
+      "advisingBank": "Bank pemberitahu"
+    },
+    "sign": {
+      "for": "Untuk {company}",
+      "seal": "Cap perusahaan",
+      "placeDate": "{place}, {date}",
+      "placeDateLabel": "Tempat dan tanggal"
+    },
+    "note": {
+      "quotation": "Penawaran ini berlaku sampai {date}. Harga tunduk pada ketentuan di atas.",
+      "proforma": "Faktur proforma untuk pembayaran uang muka dan keperluan impor; berlaku sampai {date}. Bukan permintaan pembayaran bea.",
+      "purchaseOrder": "Mohon cantumkan {number} pada faktur, surat jalan, dan setiap kemasan Anda."
+    },
+    "letter": {
+      "to": "Kepada",
+      "attn": "Perhatian: {name}",
+      "salutation": "Dengan hormat,"
+    },
+    "pl": {
+      "packagesTotal": "{count, plural, one {# kemasan} other {# kemasan}}"
+    },
+    "si": {
+      "subtitle": "Kepada {carrier}",
+      "blInstructions": "Instruksi konosemen (B/L)",
+      "blType": "Dokumen",
+      "bl": {
+        "original": "Konosemen asli (B/L)",
+        "seaway": "Surat muatan laut (sea waybill)",
+        "telex": "Pelepasan telex"
+      },
+      "originals": "Asli dan salinan",
+      "originalsCopies": "{originals} asli, {copies} salinan",
+      "freight": "Biaya angkut",
+      "freightPrepaid": "Dibayar di muka",
+      "freightCollect": "Dibayar di tujuan",
+      "payableAt": "Dapat dibayar di",
+      "goods": "Jumlah dan jenis kemasan; uraian barang",
+      "special": "Instruksi khusus",
+      "note": "Mohon cetak blok persis seperti yang ditampilkan. Kirim draf konosemen untuk persetujuan sebelum menerbitkan yang asli."
+    },
+    "vgm": {
+      "subtitle": "Berat kotor terverifikasi berdasarkan SOLAS bab VI, peraturan 2",
+      "method": "Metode penimbangan",
+      "method1": "Metode 1",
+      "method2": "Metode 2",
+      "method1Detail": "Kontainer yang sudah dikemas ditimbang dengan peralatan terkalibrasi.",
+      "method2Detail": "Semua kemasan dan kargo ditimbang lalu ditambahkan ke tara kontainer.",
+      "cargo": "Kargo kg",
+      "tare": "Tara kg",
+      "vgm": "VGM kg",
+      "maxGross": "Berat kotor maks. kg",
+      "weighbridge": "Penimbangan",
+      "station": "Stasiun penimbangan",
+      "certificate": "Sertifikat jembatan timbang",
+      "weighed": "Ditimbang pada",
+      "statement": "{company} menyatakan bahwa berat kotor terverifikasi yang tercantum di atas diperoleh sesuai SOLAS bab VI, peraturan 2, dan benar adanya.",
+      "signatory": "Penandatangan resmi pengirim"
+    },
+    "advice": {
+      "subject": "Pemberitahuan pengiriman untuk faktur {invoice}",
+      "subjectInsurer": "Pernyataan pengiriman berdasarkan polis terbuka {policy}, faktur {invoice}",
+      "body": "Dengan senang hati kami beritahukan bahwa barang sesuai faktur kami {invoice} telah dikirim seperti rincian di bawah. Dokumen pengiriman menyusul melalui jalur yang disepakati.",
+      "bodyInsurer": "Kami menyatakan pengiriman berikut berdasarkan polis terbuka {policy} untuk perlindungan sejak tanggal pemuatan. Faktur {invoice} terlampir.",
+      "goods": "Barang",
+      "invoiceValue": "Nilai faktur",
+      "closing": "Mohon atur pengurusan kepabeanan dan pemeriksaan, dan beri tahu kami jika ada ketidaksesuaian saat tiba. Terima kasih atas kerja sama Anda."
+    },
+    "tenor": {
+      "sight": "Atas unjuk",
+      "days-after-sight": "{days} hari setelah unjuk",
+      "days-after-bl": "{days} hari setelah tanggal konosemen",
+      "days-after-invoice": "{days} hari setelah tanggal faktur"
+    },
+    "boe": {
+      "first": "Wesel pertama (yang kedua belum dibayar)",
+      "second": "Wesel kedua (yang pertama belum dibayar)",
+      "firstOf": "Wesel Pertama",
+      "secondOf": "Wesel Kedua",
+      "exchangeFor": "Wesel senilai",
+      "body": "{tenor} atas {copy} ini, bayarlah atas perintah {payee} uang sejumlah {amount}, untuk",
+      "value": "Nilai telah diterima.",
+      "drawnUnder": "Ditarik berdasarkan surat kredit berdokumen (L/C) {lc} tanggal {date} yang diterbitkan oleh {bank}.",
+      "invoice": "Terhadap faktur {invoice}.",
+      "drawee": "Kepada (tertarik)",
+      "tenor": "Tenor",
+      "drawer": "Untuk dan atas nama {company} (penarik)",
+      "footnote": "Terbitkan dua lembar dalam satu set; bayar hanya satu."
+    },
+    "collection": {
+      "lc": "Negosiasi berdasarkan surat kredit berdokumen (L/C)",
+      "dp": "Dokumen atas pembayaran (D/P)",
+      "da": "Dokumen atas akseptasi (D/A)"
+    },
+    "cover": {
+      "subject": "{route}: faktur {invoice} sebesar {amount}",
+      "bodyLc": "Kami lampirkan dokumen di bawah yang ditarik berdasarkan surat kredit berdokumen (L/C) {lc}, dan mohon Anda menegosiasikannya serta mengkreditkan hasilnya sesuai instruksi.",
+      "bodyCollection": "Kami lampirkan dokumen di bawah untuk penagihan dengan dasar {route}, dan mohon Anda meneruskannya ke bank penagih beserta instruksi berikut.",
+      "collectingBank": "Bank penagih",
+      "creditAccount": "Kredit ke rekening",
+      "document": "Dokumen",
+      "originals": "Asli",
+      "copies": "Salinan",
+      "totalDocs": "{count, plural, one {# dokumen} other {# dokumen}}",
+      "instructions": "Instruksi",
+      "rules": "Aturan",
+      "ucp": "Tunduk pada Uniform Customs and Practice for Documentary Credits, ICC Publication No. 600.",
+      "urc": "Tunduk pada Uniform Rules for Collections, ICC Publication No. 522."
+    },
+    "docs": {
+      "billOfExchange": "Wesel (bill of exchange)",
+      "commercialInvoice": "Faktur komersial",
+      "packingList": "Daftar kemasan",
+      "billOfLading": "Konosemen",
+      "certificateOfOrigin": "Surat keterangan asal",
+      "insuranceCertificate": "Sertifikat asuransi",
+      "beneficiaryCertificate": "Sertifikat penerima manfaat",
+      "certificateOfAnalysis": "Sertifikat analisis"
+    },
+    "instr": {
+      "negotiate": "Negosiasikan dokumen berdasarkan surat kredit berdokumen (L/C) dan tagih penggantian dana sesuai ketentuannya.",
+      "discrepancies": "Jika Anda menemukan ketidaksesuaian, hubungi kami sebelum mengirim dokumen; jangan menegosiasikan dengan syarat cadangan tanpa persetujuan kami.",
+      "release-dp": "Serahkan dokumen kepada tertarik hanya terhadap pembayaran.",
+      "protest-no": "Jangan membuat protes jika tidak dibayar; beri tahu kami melalui SWIFT beserta alasannya.",
+      "advise-swift": "Beri tahu pembayaran atau tidak dibayarnya melalui SWIFT.",
+      "storage": "Jangan menyimpan di gudang atau mengasuransikan barang saat tiba tanpa instruksi dari kami.",
+      "charges-drawee": "Biaya di luar negara kami menjadi tanggungan tertarik.",
+      "charges-drawer": "Seluruh biaya menjadi tanggungan kami.",
+      "credit": "Kreditkan hasilnya ke rekening kami {account}."
+    },
+    "cert": {
+      "heading": "Sertifikat penerima manfaat",
+      "intro": "Kami, {company}, penerima manfaat surat kredit berdokumen (L/C) {lc}, menyatakan bahwa:",
+      "applicant": "Pemohon",
+      "lcDate": "Tanggal penerbitan",
+      "issuingBank": "Bank penerbit",
+      "docs-sent": "Satu set dokumen pengiriman yang tidak dapat dinegosiasikan telah dikirim kepada {applicant} melalui kurir dalam {days} hari setelah pengiriman.",
+      "origin": "Barang berasal dari {country}.",
+      "packing": "Barang dikemas dalam kemasan baru yang layak ekspor dan sesuai untuk pengangkutan laut.",
+      "advice-insurer": "Pemberitahuan pengiriman telah dikirim kepada penanggung asuransi pemohon dalam {days} hari setelah pengiriman.",
+      "vessel-age": "Kapal pengangkut berusia tidak lebih dari {years} tahun.",
+      "labels": "Setiap kemasan diberi label dengan nomor pesanan, berat bersih, dan berat kotor."
+    },
+    "bankLetter": {
+      "account": "Rekening kami",
+      "field": "Kolom",
+      "from": "Sekarang tertulis",
+      "to": "Mohon ubah menjadi",
+      "enclosures": "Lampiran",
+      "closing": "Kami mohon tindakan segera Anda dan terima kasih atas dukungan Anda.",
+      "realisation-extension": {
+        "title": "Permohonan perpanjangan jangka waktu realisasi",
+        "ref": "Pemberitahuan ekspor barang dan faktur",
+        "subject": "Perpanjangan jangka waktu realisasi hasil ekspor: {sb}, faktur {invoice}",
+        "body": "Hasil ekspor sebesar {amount} berdasarkan {sb} tanggal {sbDate} (faktur {invoice}, pembeli {buyer}) jatuh tempo realisasi pada {due}. Kami mohon perpanjangan sampai {newDate}.",
+        "reason": "Pembeli telah mengonfirmasi pembayaran tetapi memerlukan waktu tambahan karena keterlambatan di pelabuhan tujuan; konfirmasinya terlampir.",
+        "enclosures": "Salinan pemberitahuan ekspor barang dan faktur; surat pembeli yang mengonfirmasi pembayaran; rincian tagihan yang belum dibayar."
+      },
+      "write-off": {
+        "title": "Permohonan penghapusbukuan jumlah yang belum direalisasi",
+        "ref": "Pemberitahuan ekspor barang dan faktur",
+        "subject": "Penghapusbukuan {amount} yang belum direalisasi berdasarkan {sb}, faktur {invoice}",
+        "body": "Terhadap faktur {invoice} sebesar {total} berdasarkan {sb} tanggal {sbDate}, pembeli {buyer} telah membayar seluruhnya kecuali {amount} ({percent}% dari nilai faktur). Kami mohon jumlah ini dihapusbukukan.",
+        "reason": "Selisih ini disebabkan klaim mutu yang telah diselesaikan dengan pembeli; penyelesaian dan dokumen pendukung terlampir.",
+        "enclosures": "Salinan pemberitahuan ekspor barang dan faktur; klaim mutu dan penyelesaiannya; sertifikat realisasi bank untuk jumlah yang diterima."
+      },
+      "lc-amendment": {
+        "title": "Permohonan amendemen surat kredit berdokumen (L/C)",
+        "ref": "Surat kredit berdokumen (L/C)",
+        "subject": "Amendemen surat kredit berdokumen (L/C) {lc}, pemohon {applicant}",
+        "body": "Mohon minta bank penerbit untuk mengubah surat kredit berdokumen (L/C) {lc} seperti yang ditampilkan pada tabel. Ketentuan lainnya tetap tidak berubah.",
+        "reason": "Jadwal kapal telah berubah; pemohon telah menyetujui tanggal baru.",
+        "enclosures": "Persetujuan pemohon atas amendemen; jadwal kapal yang direvisi."
+      }
+    },
+    "coo": {
+      "subtitle": "{scheme} · untuk diajukan kepada {body}",
+      "exporter": "Eksportir",
+      "scheme": "Skema",
+      "issuingBody": "Lembaga penerbit",
+      "criterion": "Kriteria asal",
+      "invoice": "Faktur",
+      "declaration": "Yang bertanda tangan di bawah ini menyatakan bahwa barang yang diuraikan di atas berasal dari {origin} dan memenuhi persyaratan asal untuk ekspor ke {destination}.",
+      "note": "Lembar data untuk pengajuan kepada {body}. Bukan surat keterangan asal."
+    },
+    "nonhaz": {
+      "intro": "{company} menyatakan untuk barang di bawah ini:",
+      "product": "Produk",
+      "cas": "Nomor CAS",
+      "packing": "Pengemasan",
+      "statement1": "Barang tidak diklasifikasikan sebagai barang berbahaya menurut IMDG Code, Peraturan Barang Berbahaya IATA, atau ADR, dan tidak tunduk pada persyaratannya.",
+      "statement2": "Barang tidak mudah terbakar, beracun, korosif, radioaktif, eksplosif, atau pengoksidasi, dan aman untuk penanganan dan pengangkutan normal.",
+      "statement3": "Lembar data keselamatan tersedia atas permintaan. Kami bertanggung jawab penuh atas pernyataan ini."
+    },
+    "cha": {
+      "licence": "Lisensi PPJK",
+      "station": "Kantor pabean",
+      "subject": "Kuasa bertindak atas nama kami dalam pengurusan kepabeanan pengiriman {shipment}",
+      "body": "Kami, {company}, memberi kuasa kepada {broker} untuk bertindak atas nama kami di hadapan otoritas pabean di {station} untuk pengiriman yang disebut di atas, serta melakukan hal berikut:",
+      "scope": "Tindakan yang dikuasakan",
+      "validity": "Kuasa ini berlaku sampai {date} kecuali dicabut lebih awal secara tertulis.",
+      "responsibility": "Kami menegaskan bahwa dokumen dan informasi yang kami berikan kepada Anda benar dan lengkap, dan kami tetap bertanggung jawab atasnya.",
+      "accepted": "Diterima oleh {broker}",
+      "brokerSign": "Tanda tangan dan cap PPJK"
+    },
+    "scope": {
+      "file": "Mengajukan pemberitahuan ekspor barang dan dokumen pendukung atas nama kami.",
+      "examine": "Menghadiri pemeriksaan barang dan menandatangani laporan pemeriksaan.",
+      "duty": "Membayar bea, pungutan (cess), dan biaya, yang akan kami ganti berdasarkan bukti pembayaran.",
+      "drawback": "Mengajukan klaim pengembalian bea (drawback) dan insentif ekspor.",
+      "liaise": "Berkoordinasi dengan pengangkut, terminal, dan otoritas pelabuhan.",
+      "collect": "Mengambil salinan pemberitahuan ekspor barang dan surat perintah muat (let-export order)."
+    },
+    "dg": {
+      "subtitle": "Formulir barang berbahaya multimoda (IMDG Code 5.4)",
+      "un": "Nomor UN",
+      "properName": "Nama pengiriman yang tepat",
+      "class": "Kelas",
+      "pg": "PG",
+      "flashPoint": "Titik nyala",
+      "weights": "Netto / bruto kg",
+      "marinePollutant": "Polutan laut",
+      "limitedQuantity": "Jumlah terbatas",
+      "emergency": "Kontak darurat 24 jam",
+      "shipperDeclaration": "Pernyataan pengirim",
+      "shipperText": "Dengan ini saya menyatakan bahwa isi kiriman ini diuraikan secara lengkap dan akurat di atas dengan nama pengiriman yang tepat, diklasifikasikan, dikemas, diberi tanda dan label/plakat, serta dalam segala hal layak untuk diangkut sesuai peraturan pemerintah internasional dan nasional yang berlaku.",
+      "packingCertificate": "Sertifikat pengemasan kontainer",
+      "packingText": "Dengan ini saya menyatakan bahwa barang yang diuraikan di atas telah dikemas atau dimuat ke dalam kontainer sesuai ketentuan IMDG Code.",
+      "handling": "Penanganan",
+      "handlingText": "Jauhkan dari panas dan sumber api. Tata muat sesuai tabel pemisahan IMDG."
+    },
+    "ins": {
+      "subtitle": "Pernyataan berdasarkan polis terbuka {policy}",
+      "insurer": "Penanggung",
+      "policy": "Polis terbuka",
+      "declaration": "No. pernyataan",
+      "insured": "Tertanggung",
+      "subject": "Objek pertanggungan",
+      "invoiceValue": "Nilai faktur",
+      "sumInsured": "Nilai pertanggungan (faktur + {uplift}%)",
+      "clauses": "Ketentuan",
+      "claimsPayable": "Klaim dibayarkan di",
+      "statement": "Pernyataan ini dibuat berdasarkan polis terbuka {policy} dan tunduk pada syarat dan ketentuannya."
+    },
+    "coa": {
+      "product": "Produk",
+      "manufactured": "Tanggal produksi",
+      "expiry": "Uji ulang / kedaluwarsa",
+      "parameter": "Parameter",
+      "method": "Metode",
+      "unit": "Satuan",
+      "spec": "Spesifikasi",
+      "result": "Hasil",
+      "verdict": "Keputusan",
+      "pass": "Lulus",
+      "fail": "Di luar spesifikasi",
+      "conforms": "Sesuai",
+      "deviates": "Tidak sesuai",
+      "statement": "Batch {batch} telah diuji terhadap spesifikasi di atas dan sesuai dalam segala hal.",
+      "statementFail": "Batch {batch} tidak sesuai dengan spesifikasi untuk parameter yang ditandai di luar spesifikasi. Pelepasan memerlukan persetujuan tertulis dari pembeli.",
+      "analyst": "Dianalisis oleh",
+      "qc": "Pengendalian mutu",
+      "approved": "Disetujui untuk dilepas"
+    },
+    "customs": {
+      "titleCA": "Faktur bea cukai Kanada",
+      "subtitle": "Pernyataan nilai untuk impor ke {country}",
+      "valuation": "Penilaian",
+      "relatedParties": "Apakah penjual dan pembeli memiliki hubungan?",
+      "includedInPrice": "Termasuk dalam harga yang dibayar",
+      "transport": "Pengangkutan ke tempat impor",
+      "insurance": "Asuransi",
+      "commissions": "Komisi selain komisi pembelian",
+      "royalties": "Royalti dan biaya lisensi",
+      "certify": "Kami menyatakan bahwa faktur ini menunjukkan harga aktual yang dibayar atau harus dibayar, dan seluruh rinciannya benar."
+    },
+    "labels": {
+      "subtitle": "{count, plural, one {# kemasan} other {# kemasan}} dalam pengiriman",
+      "package": "Kemasan",
+      "product": "Produk",
+      "net": "Netto",
+      "gross": "Bruto",
+      "dims": "Dimensi",
+      "handling": {
+        "fragile": "Mudah pecah",
+        "this-way-up": "Sisi ini di atas",
+        "keep-dry": "Jaga tetap kering",
+        "no-hooks": "Dilarang menggunakan kait"
+      }
+    }
+  },
+  "decl": {
+    "gen": {
+      "true-correct": "Kami menyatakan bahwa faktur ini menunjukkan harga aktual barang yang diuraikan, dan seluruh rinciannya benar."
+    },
+    "in": {
+      "lut": "Penyerahan untuk ekspor berdasarkan Letter of Undertaking (LUT) (ARN {arn}, tanggal {lutDate}) tanpa pembayaran pajak terintegrasi (IGST).",
+      "igst": "Penyerahan untuk ekspor dengan pembayaran pajak terintegrasi (IGST); pengembalian IGST akan diajukan.",
+      "rodtep": "Kami bermaksud mengajukan insentif berdasarkan skema Remission of Duties and Taxes on Exported Products (RoDTEP)."
+    },
+    "eu": {
+      "vat-export": "Penyerahan ekspor dibebaskan dari PPN berdasarkan Pasal 146 Direktif 2006/112/EC.",
+      "origin-rex": "Eksportir produk yang tercakup dalam dokumen ini (eksportir terdaftar no. {rex}) menyatakan bahwa, kecuali dinyatakan lain secara jelas, produk ini memiliki asal preferensial {origin}."
+    },
+    "us": {
+      "ear": "Barang ini dikendalikan oleh Pemerintah Amerika Serikat dan hanya diizinkan untuk diekspor ke negara tujuan akhir untuk digunakan oleh penerima akhir. Barang tidak boleh dijual kembali, dipindahtangankan, atau dialihkan dengan cara lain ke negara atau pihak lain tanpa otorisasi, sebagaimana disyaratkan oleh hukum AS."
+    },
+    "ae": {
+      "zero-rated": "Ekspor barang dengan tarif nol berdasarkan undang-undang PPN UEA. TRN pemasok {trn}."
+    },
+    "vn": {
+      "vat-zero": "Barang ekspor dikenakan PPN 0%. Kode pajak (MST) {mst}."
+    },
+    "br": {
+      "export-exempt": "Operasi ekspor dibebaskan dari IPI, PIS, dan COFINS, dan berada di luar cakupan ICMS."
+    },
+    "ke": {
+      "zero-rated": "Penyerahan ekspor tarif nol berdasarkan Undang-Undang PPN. KRA PIN {pin}."
+    }
+  }
+}
