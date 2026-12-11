@@ -120,7 +120,7 @@ describe("the portal (outside person)", () => {
       expect(me.user.id).toBe(EXTERNAL_USER_IDS.forwarderDe);
       expect((await portalsApi.listShipments({})).items.map((x) => x.ref)).toEqual(["EXP-2026-0412"]);
       setPortalWorkspace(PORTAL_MOCK_WORKSPACES[0].id);
-      expect((await portalsApi.me()).workspace.name).toBe("Meridian Exports");
+      expect((await portalsApi.me()).workspace.name).toBe("Meridian Exports (demo)");
       setPortalWorkspace("0190f0d4-9300-7000-9000-0000000000ff");
       expect((await fails(portalsApi.me())).code).toBe("portal_not_invited");
     } finally {

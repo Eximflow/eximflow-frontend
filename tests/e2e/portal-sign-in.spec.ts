@@ -72,7 +72,7 @@ test.describe("#95 portal sign-in", () => {
     await page.getByRole("button", { name: /^Account of / }).click();
     await page.getByRole("menuitem", { name: "Switch company" }).click();
     await expect(page.getByRole("heading", { name: "Which company's portal?" })).toBeVisible();
-    await page.getByRole("button", { name: /Meridian Exports/ }).click();
+    await page.getByRole("button", { name: /Meridian Exports \(demo\)/ }).click();
     await expect(page.getByRole("heading", { name: "4 shipments" })).toBeVisible();
   });
 
