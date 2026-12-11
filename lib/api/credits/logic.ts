@@ -12,7 +12,7 @@ export function formatCredits(value: string | number | null | undefined, locale?
 
 /** A signed change for the ledger: "+1,500", "−3". */
 export function formatChange(value: string, locale?: string): string {
-  const negative = Number(value) < 0;
+  const negative = Number(value) < 0 && Number(formatCredits(value.replace(/^-/, ""), "en")) !== 0;
   const body = formatCredits(negative ? value.replace(/^-/, "") : value, locale);
   return `${negative ? "−" : "+"}${body}`;
 }

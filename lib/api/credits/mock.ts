@@ -1,10 +1,10 @@
 /**
- * Mock handlers for the credits operations (backend #710). The page, ledger and requests need `settings:manage`;
- * the status answers any member. One open request at a time (409 `credit_request_open`); a workspace that is not
+ * Mock handlers for the credits operations (backend #710). The page and ledger need `settings:manage`; the status,
+ * sending a request and reading one answer any member. One open request at a time (409 `credit_request_open`); a workspace that is not
  * metered refuses requests (409 `credits_not_enabled`).
  */
 import { defineMockOp } from "@/lib/api/core/ops";
-import { act, mockUuid, onMockReset, pageOf, problem, invalidField, requirePermission, notFound } from "@/lib/api/setup/mock-kit";
+import { act, mockUuid, onMockReset, pageOf, problem, invalidField, requirePermission } from "@/lib/api/setup/mock-kit";
 import { ledgerFor, overviewFor, USED, MONTHLY_GRANT, type CreditsScenario } from "./fixtures";
 import type { Schema } from "@/lib/api/core/typed";
 
@@ -55,7 +55,7 @@ export function registerCreditMockOps(force = false): void {
   );
   defineMockOp("request_credits", ({ body }) =>
     act(() => {
-      requirePermission("settings:manage");
+      // Member-level on the backend (any member of the workspace can ask; the app-wide banners rely on it).
       const reason = (body?.reason ?? "").trim();
       if (!reason) throw invalidField("reason", "Tell us what you need the credits for.");
       if (reason.length > 500) throw invalidField("reason", "Use at most 500 characters.");
@@ -64,7 +64,7 @@ export function registerCreditMockOps(force = false): void {
       const id = mockUuid();
       const request: Schema<"CreditRequestRead"> = {
         id,
-        reference: `CR-${id.replace(/-/g, "").slice(-8).toUpperCase()}`,
+        reference: `CR-${id.replace(/-/g, "").slice(0, 8).toUpperCase()}`,
         status: "open",
         reason,
         balance_at_request: (MONTHLY_GRANT - USED[scenario]).toFixed(4),
@@ -77,11 +77,11 @@ export function registerCreditMockOps(force = false): void {
       return request;
     }),
   );
+  // Member-level on the backend (a tenant read): any member can see their workspace's request.
   defineMockOp("get_credit_request", ({ path }) =>
     act(() => {
-      requirePermission("settings:manage");
       const r = requests.find((x) => x.id === path!.request_id);
-      if (!r) throw notFound("Credit request");
+      if (!r) throw problem(404, "Credit request not found.", { code: "credit_request_not_found" });
       return r;
     }),
   );

@@ -1,7 +1,8 @@
 /** Synthetic credits data for mock mode and tests: one workspace, four states (ok, low, exhausted, not metered). */
 import type { Schema } from "@/lib/api/core/typed";
 
-export type CreditsScenario = "ok" | "low" | "exhausted" | "not_metered";
+/** `exhausted_continues`: used up, but the workspace keeps running AI (`pauses_at_zero` false). */
+export type CreditsScenario = "ok" | "low" | "exhausted" | "exhausted_continues" | "not_metered";
 type Overview = Schema<"CreditsOverviewRead">;
 type Entry = Schema<"CreditEntryRead">;
 type Meter = Schema<"Meter">;
@@ -28,16 +29,19 @@ const OTHER_RATES: { meter: Meter; unit: Unit; name: string; unit_label: string;
   { meter: "tracked_containers", unit: "container_month", name: "Tracked containers", unit_label: "containers", rate: 0.5 },
 ];
 
-export const USED: Record<CreditsScenario, number> = { ok: 260, low: 1287.5, exhausted: 1500, not_metered: 0 };
+export const USED: Record<CreditsScenario, number> = { ok: 260, low: 1287.5, exhausted: 1500, exhausted_continues: 1500, not_metered: 0 };
 
 /** The first of this month at noon UTC: every workspace time zone shows the 1st. */
 export function cycleStart(now = new Date()): string {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1, 12)).toISOString();
 }
 
+/** The rate card names one unit ("1 credit per page"). */
+const SINGULAR: Record<Unit, string> = { page: "page", message: "message", draft: "draft", action: "action", question: "question", minute: "minute", record_month: "record", call: "call", container_month: "container" };
+
 export function rateCard(): Overview["rates"] {
   const eff = new Date(Date.UTC(2026, 0, 1)).toISOString();
-  return [...METERS, ...OTHER_RATES].map((m) => ({ meter: m.meter, name: m.name, unit: m.unit, unit_label: m.unit_label, credits_per_unit: d4(m.rate), effective_from: eff }));
+  return [...METERS, ...OTHER_RATES].map((m) => ({ meter: m.meter, name: m.name, unit: m.unit, unit_label: SINGULAR[m.unit], credits_per_unit: d4(m.rate), effective_from: eff }));
 }
 
 export function overviewFor(s: CreditsScenario, open: Schema<"CreditRequestSummary"> | null): Overview {
@@ -47,14 +51,14 @@ export function overviewFor(s: CreditsScenario, open: Schema<"CreditRequestSumma
   const used = USED[s];
   const k = used / BASE_USED;
   const by_meter = METERS.map((m) => ({ meter: m.meter, name: m.name, unit: m.unit, unit_label: m.unit_label, quantity: d4(m.qty * k), credits: d4(m.rate * m.qty * k) }));
-  const by_feature = METERS.map((m) => ({ feature: m.feature, name: m.feature_name, credits: d4(m.rate * m.qty * k) }));
+  const by_feature = METERS.map((m) => ({ feature: m.feature, name: m.feature_name, credits: d4(m.rate * m.qty * k) })).sort((a, b) => Number(b.credits) - Number(a.credits));
   return {
-    state: s,
+    state: s === "exhausted_continues" ? "exhausted" : s,
     balance: d4(MONTHLY_GRANT - used),
     cycle_started_at: cycleStart(),
     cycle_credited: d4(MONTHLY_GRANT),
     open_request: open,
-    pauses_at_zero: true,
+    pauses_at_zero: s !== "exhausted_continues",
     used_this_cycle: d4(used),
     unfunded_this_cycle: d4(0),
     by_meter,

@@ -59,10 +59,12 @@ describe("credits http adapter", () => {
   it("calls each operation's contract path", async () => {
     setApiMode("http");
     const calls: string[] = [];
+    const headers: Headers[] = [];
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init: RequestInit = {}) => {
         const u = new URL(url, "http://x");
+        headers.push(new Headers(init.headers));
         calls.push(`${init.method ?? "GET"} ${u.pathname.replace(/^\/api\/v1/, "")}${u.search}`);
         return new Response(JSON.stringify({ items: [], next_cursor: null }), { status: init.method === "POST" ? 201 : 200, headers: { "content-type": "application/json" } });
       }),
@@ -71,6 +73,7 @@ describe("credits http adapter", () => {
     await callOp("list_credit_ledger", { query: { cursor: "50" } });
     await callOp("get_credit_status");
     await callOp("request_credits", { body: { reason: "More please" } });
+    expect(headers[3].get("Idempotency-Key")).toBeTruthy();
     await callOp("get_credit_request", { path: { request_id: "r1" } });
     expect(calls).toEqual(["GET /billing/credits", "GET /billing/credits/ledger?cursor=50", "GET /billing/credits/status", "POST /billing/credits/requests", "GET /billing/credits/requests/r1"]);
   });
@@ -105,6 +108,7 @@ describe("credits mock handlers", () => {
     expect(await code(callOp("request_credits", { body: { reason: "  " } }))).toBe("invalid");
     const r = await callOp("request_credits", { body: { reason: "Onboarding a team" } });
     expect(r.reference).toMatch(/^CR-[0-9A-F]{8}$/);
+    expect(r.reference).toBe(`CR-${r.id.replace(/-/g, "").slice(0, 8).toUpperCase()}`);
     expect((await callOp("get_credit_status")).open_request?.reference).toBe(r.reference);
     expect(await code(callOp("request_credits", { body: { reason: "Again" } }))).toBe("credit_request_open");
     expect((await callOp("get_credit_request", { path: { request_id: r.id } })).status).toBe("open");
@@ -112,11 +116,27 @@ describe("credits mock handlers", () => {
     setCreditsScenario("not_metered");
     expect(await code(callOp("request_credits", { body: { reason: "Hi" } }))).toBe("credits_not_enabled");
   });
-  it("keeps the page, ledger and requests to settings:manage but the status open to every member", async () => {
+  it("keeps the page and ledger to settings:manage; the status, sending a request and reading one are open to every member", async () => {
     setCurrentDemo("demo_viewer");
     expect(await code(callOp("get_credits"))).toBe("permission_denied");
     expect(await code(callOp("list_credit_ledger", { query: {} }))).toBe("permission_denied");
-    expect(await code(callOp("request_credits", { body: { reason: "x" } }))).toBe("permission_denied");
     expect((await callOp("get_credit_status")).state).toBe("ok");
+    const r = await callOp("request_credits", { body: { reason: "A viewer asks" } });
+    expect((await callOp("get_credit_request", { path: { request_id: r.id } })).reference).toBe(r.reference);
+    expect(await code(callOp("get_credit_request", { path: { request_id: "00000000-0000-4000-8000-000000000000" } }))).toBe("credit_request_not_found");
+  });
+  it("answers used-up workspaces that keep running AI", async () => {
+    setCreditsScenario("exhausted_continues");
+    const o = await callOp("get_credits");
+    expect(o.state).toBe("exhausted");
+    expect(o.pauses_at_zero).toBe(false);
+    setCreditsScenario("exhausted");
+    expect((await callOp("get_credits")).pauses_at_zero).toBe(true);
+  });
+  it("sorts usage by feature, biggest first, and names one unit on the rate card", async () => {
+    const o = await callOp("get_credits");
+    const credits = o.by_feature.map((f) => Number(f.credits));
+    expect(credits).toEqual([...credits].sort((x, y) => y - x));
+    expect(o.rates.find((r) => r.meter === "document_pages_read")?.unit_label).toBe("page");
   });
 });

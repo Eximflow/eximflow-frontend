@@ -4,7 +4,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui/toast";
-import { defineMockOp } from "@/lib/api/core/ops";
+import { callOp, defineMockOp } from "@/lib/api/core/ops";
 import { makeQueryClient } from "@/lib/api/core/query-client";
 import { registerCreditMockOps, setCreditsScenario, type CreditsScenario } from "@/lib/api/credits/mock";
 import { mockMe } from "@/lib/api/me/mock";
@@ -85,7 +85,6 @@ describe("SET-16 Usage & credits (#262)", () => {
     renderScreen();
     fireEvent.click(await screen.findByRole("button", { name: "Request more credits" }));
     // Another member's request lands while the dialog is open: the second send is refused.
-    const { callOp } = await import("@/lib/api/core/ops");
     await callOp("request_credits", { body: { reason: "First" } });
     const dialog = await screen.findByRole("dialog");
     fireEvent.change(within(dialog).getByLabelText(/What do you need the credits for/), { target: { value: "Second" } });
@@ -100,6 +99,7 @@ describe("SET-16 Usage & credits (#262)", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Send request" }));
     expect(await within(dialog).findByText("Tell us what you need the credits for.")).toBeInTheDocument();
     expect(screen.queryByText(/Request sent/)).not.toBeInTheDocument();
+    expect(await callOp("get_credit_status")).toMatchObject({ open_request: null });
   });
 
   it("shows loading error and empty states", async () => {
@@ -126,6 +126,13 @@ describe("SET-16 Usage & credits (#262)", () => {
     renderScreen();
     expect(await screen.findByText("Credits aren't switched on for this workspace yet.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Request more credits" })).not.toBeInTheDocument();
+  });
+
+  it("shows the keeps-running text when the workspace is used up but not paused", async () => {
+    scenario("exhausted_continues");
+    renderScreen();
+    expect(await screen.findByText(/Used up: AI keeps running, but the extra use is not covered/)).toBeInTheDocument();
+    expect(screen.queryByText(/AI is paused/)).not.toBeInTheDocument();
   });
 
   it("viewer sees no access", async () => {

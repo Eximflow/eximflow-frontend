@@ -156,7 +156,7 @@ const IDENTICAL_ALLOWED = new Set([
 ]);
 
 /** English labels that must not appear on a rendered Portuguese screen (the navigation and the settings home). */
-const NAV_ENGLISH_LABELS = ["Home", "Tasks", "Shipments", "Inbox", "More", "Operations", "Settings", "Search settings", "Company", "Users", "Roles", "Security", "Billing and plan", "Audit log"];
+const NAV_ENGLISH_LABELS = ["Home", "Tasks", "Shipments", "Inbox", "More", "Operations", "Settings", "Search settings", "Company", "Users", "Roles", "Security", "Usage & credits", "Audit log"];
 
 /**
  * English function words that must not appear in a Portuguese value. Portuguese has no homographs for these; "for" is

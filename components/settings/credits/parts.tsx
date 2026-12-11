@@ -164,25 +164,28 @@ export function LedgerPanel({ enabled }: { enabled: boolean }) {
           q.items.length === 0 ? (
             <p className="m-0 px-4 py-6 text-[13px] text-ink-4">{t("credits.history.empty")}</p>
           ) : (
-            <table aria-label={t("credits.history.label")} className="w-full border-collapse text-[13px] max-sm:block">
-              <thead className="max-sm:sr-only">
-                <tr className="text-[12px] text-ink-4">
-                  <th scope="col" className="px-4 py-2 text-start font-medium">{t("credits.history.colDate")}</th>
-                  <th scope="col" className="px-2 py-2 text-start font-medium">{t("credits.history.colWhat")}</th>
-                  <th scope="col" className="px-2 py-2 text-end font-medium">{t("credits.history.colChange")}</th>
-                  <th scope="col" className="px-4 py-2 text-end font-medium">{t("credits.history.colBalance")}</th>
+            <table role="table" aria-label={t("credits.history.label")} className="w-full border-collapse text-[13px] max-sm:block">
+              <thead role="rowgroup" className="max-sm:sr-only">
+                <tr role="row" className="text-[12px] text-ink-4">
+                  <th role="columnheader" scope="col" className="px-4 py-2 text-start font-medium">{t("credits.history.colDate")}</th>
+                  <th role="columnheader" scope="col" className="px-2 py-2 text-start font-medium">{t("credits.history.colWhat")}</th>
+                  <th role="columnheader" scope="col" className="px-2 py-2 text-end font-medium">{t("credits.history.colChange")}</th>
+                  <th role="columnheader" scope="col" className="px-4 py-2 text-end font-medium">{t("credits.history.colBalance")}</th>
                 </tr>
               </thead>
-              <tbody className="max-sm:block">
+              <tbody role="rowgroup" className="max-sm:block">
                 {q.items.map((e) => (
-                  <tr key={e.id} className="border-t border-line-soft max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-0.5 max-sm:px-4 max-sm:py-3">
-                    <td className="whitespace-nowrap px-4 py-2.5 text-ink-3 max-sm:order-3 max-sm:p-0 max-sm:text-[12px]">{formatDate(e.created_at, DATE_Y)}</td>
-                    <td className="min-w-0 px-2 py-2.5 text-ink max-sm:order-1 max-sm:p-0">
+                  <tr key={e.id} role="row" className="border-t border-line-soft max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:gap-y-0.5 max-sm:px-4 max-sm:py-3">
+                    <td role="cell" className="whitespace-nowrap px-4 py-2.5 text-ink-3 max-sm:order-3 max-sm:p-0 max-sm:text-[12px]">{formatDate(e.created_at, DATE_Y)}</td>
+                    <td role="cell" className="min-w-0 px-2 py-2.5 text-ink max-sm:order-1 max-sm:p-0">
                       {whatOf(e)}
                       {Number(e.unfunded) > 0 && <span className="block text-[12px] text-warn-ink">{t("credits.usage.unfunded", { amount: amount(e.unfunded) })}</span>}
                     </td>
-                    <td className={`whitespace-nowrap px-2 py-2.5 text-end font-medium tabular-nums max-sm:order-2 max-sm:p-0 ${Number(e.amount) < 0 ? "text-ink" : "text-ok-ink"}`}>{formatChange(e.amount)}</td>
-                    <td className="whitespace-nowrap px-4 py-2.5 text-end tabular-nums text-ink-3 max-sm:order-4 max-sm:p-0 max-sm:text-[12px]">{formatCredits(e.balance_after)}</td>
+                    <td role="cell" className={`whitespace-nowrap px-2 py-2.5 text-end font-medium tabular-nums max-sm:order-2 max-sm:p-0 ${Number(e.amount) < 0 ? "text-ink" : "text-ok-ink"}`}>{formatChange(e.amount)}</td>
+                    <td role="cell" className="whitespace-nowrap px-4 py-2.5 text-end tabular-nums text-ink-3 max-sm:order-4 max-sm:p-0 max-sm:text-[12px]">
+                      <span className="sm:hidden">{t("credits.history.colBalance")} </span>
+                      {formatCredits(e.balance_after)}
+                    </td>
                   </tr>
                 ))}
               </tbody>

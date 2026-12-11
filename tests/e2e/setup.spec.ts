@@ -54,7 +54,7 @@ test.describe("settings home (SET-01)", () => {
     const screen = page.locator('[data-screen="SET-01"]');
     await expect(screen.getByRole("link", { name: /Registrations/ })).toBeVisible();
     await expect(screen.getByRole("link", { name: /locations/i })).toBeVisible();
-    await expect(screen.getByRole("link", { name: /Billing and plan/ })).toHaveCount(0);
+    await expect(screen.getByRole("link", { name: /Usage & credits/ })).toHaveCount(0);
     await screen.getByRole("link", { name: /Registrations/ }).focus();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/settings\/registrations/);
@@ -80,7 +80,7 @@ test.describe("settings home (SET-01)", () => {
     await page.goto("/settings");
     const screen = page.locator('[data-screen="SET-01"]');
     await expect(screen.getByRole("link", { name: /Registrations/ })).toBeVisible();
-    await expect(screen.getByRole("link", { name: /Billing and plan/ })).toHaveCount(0);
+    await expect(screen.getByRole("link", { name: /Usage & credits/ })).toHaveCount(0);
     await expect(screen.getByRole("link", { name: /Audit log/ })).toHaveCount(0);
   });
 
