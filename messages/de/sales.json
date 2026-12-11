@@ -1249,5 +1249,22 @@
     "confirmOpen": "Formular für neue Partei öffnen",
     "confirmCancel": "Abbrechen",
     "linkedPlain": "Käufer festgelegt"
+  },
+  "rep": {
+    "label": "Vertriebsvertreter",
+    "choose": "Vertreter wählen",
+    "agreement": "Vereinbarung: {name}",
+    "noAgreement": "Keine Vereinbarung",
+    "noMatch": "Keine aktive Vereinbarung passt zu diesem Auftrag; die Provision wird nicht berechnet.",
+    "saved": "Vertreter für {ref} festgelegt.",
+    "removed": "Vertreter von {ref} entfernt.",
+    "chooserTitle": "Welche Vereinbarung gilt?",
+    "chooserBody": "{name} hat mehr als eine Vereinbarung, die diesen Auftrag abdeckt. Wählen Sie die zu verwendende.",
+    "candidate": "{name} · ab {from}",
+    "candidateUntil": "{name} · {from} bis {to}",
+    "useAgreement": "Diese Vereinbarung verwenden",
+    "conflict": "Jemand hat diesen Auftrag geändert, während Sie ihn bearbeitet haben. Laden Sie ihn neu und versuchen Sie es erneut.",
+    "reload": "Auftrag neu laden",
+    "editLabel": "Vertriebsvertreter von {ref}"
   }
 }

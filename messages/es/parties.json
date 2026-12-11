@@ -696,7 +696,8 @@
     "money": "Dinero",
     "files": "Archivos",
     "messages": "Mensajes",
-    "history": "Historial"
+    "history": "Historial",
+    "commission": "Comisión"
   },
   "overview": {
     "attention": "Requiere atención",
@@ -832,5 +833,86 @@
   },
   "history": {
     "description": "Cada cambio en la contraparte, sus contactos, direcciones, cuentas bancarias y reglas de documentos, y quién lo hizo."
+  },
+  "commission": {
+    "title": "Acuerdos de comisión",
+    "description": "Lo que gana este representante por los pedidos que trae. El acuerdo aplicable se elige al asignarlo a un pedido de venta.",
+    "add": "Añadir acuerdo",
+    "emptyTitle": "Aún no hay acuerdos",
+    "emptyBody": "Añade las condiciones pactadas con este representante para poder calcular la comisión de sus pedidos.",
+    "scopeAll": "Todos los compradores y países",
+    "scopeBuyers": "{count, plural, one {# comprador} other {# compradores}}",
+    "buyerFallback": "Comprador",
+    "hiddenNote": "Las tarifas y los importes están ocultos para tu rol, por lo que no puedes añadir ni cambiar acuerdos.",
+    "basis": {
+      "fob_value": "% del valor FOB",
+      "invoice_value": "% del valor facturado",
+      "fixed_per_unit": "Importe fijo por unidad",
+      "fixed_per_order": "Importe fijo por pedido"
+    },
+    "terms": {
+      "fob_value": "{value} % del valor FOB",
+      "invoice_value": "{value} % del valor facturado",
+      "fixed_per_unit": "{value} por unidad",
+      "fixed_per_order": "{value} por pedido"
+    },
+    "earned": {
+      "payment_received": "Cuando el comprador paga",
+      "invoice_finalised": "Cuando la factura es definitiva"
+    },
+    "status": {
+      "active": "Activo",
+      "suspended": "Suspendido",
+      "ended": "Terminado"
+    },
+    "validFrom": "desde el {date}",
+    "validTo": "hasta el {date}",
+    "edit": "Editar",
+    "editLabel": "Editar {name}",
+    "archive": "Archivar",
+    "archiveLabel": "Archivar {name}",
+    "addTitle": "Añadir acuerdo de comisión",
+    "addDescription": "Las condiciones pactadas con este representante.",
+    "editTitle": "Editar acuerdo de comisión",
+    "editDescription": "Los cambios se aplican a los pedidos asignados después de guardar.",
+    "save": "Guardar acuerdo",
+    "saved": "Acuerdo guardado.",
+    "fields": {
+      "representative": "Representante de ventas",
+      "name": "Nombre del acuerdo",
+      "namePlaceholder": "GCC 2027",
+      "basis": "Base de la comisión",
+      "rate": "Tarifa",
+      "amount": "Importe",
+      "currency": "Moneda",
+      "earnedOn": "Se devenga",
+      "validFrom": "Válido desde",
+      "validTo": "Válido hasta",
+      "status": "Estado",
+      "countries": "Países de destino",
+      "countriesHelp": "Déjalo vacío para todos los países.",
+      "buyers": "Compradores",
+      "buyersHelp": "Déjalo vacío para todos los compradores.",
+      "notes": "Notas"
+    },
+    "issues": {
+      "name_required": "Pon nombre al acuerdo",
+      "valid_from_required": "Elige la fecha de inicio",
+      "dates_order": "La fecha de fin es anterior a la de inicio",
+      "rate_required": "Introduce la tarifa",
+      "rate_range": "La tarifa debe ser mayor que 0 y como máximo 100",
+      "amount_required": "Introduce el importe",
+      "amount_range": "El importe debe ser mayor que 0",
+      "currency_required": "Elige la moneda",
+      "country_invalid": "Usa códigos de país de dos letras"
+    },
+    "archiveTitle": "¿Archivar este acuerdo?",
+    "archiveBody": "{name} se archivará. No se puede archivar mientras lo usen pedidos abiertos.",
+    "archiveConfirm": "Archivar acuerdo",
+    "archived": "Acuerdo archivado.",
+    "inUseTitle": "Hay pedidos abiertos que aún usan este acuerdo",
+    "inUseBody": "Pasa primero estos pedidos a otro acuerdo: {refs}.",
+    "removeCountry": "Quitar {country}",
+    "noAccess": "No tienes acceso para cambiar las condiciones de comisión. Pide a un administrador del espacio de trabajo que cambie tu rol."
   }
 }
