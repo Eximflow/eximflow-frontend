@@ -254,7 +254,16 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
   ms: {
   },
   "pt-BR": {
+    customs: () => import("@/messages/pt-BR/customs.json"),
+    lc: () => import("@/messages/pt-BR/lc.json"),
+    money: () => import("@/messages/pt-BR/money.json"),
+    parties: () => import("@/messages/pt-BR/parties.json"),
     print: () => import("@/messages/pt-BR/print.json"),
+    proceeds: () => import("@/messages/pt-BR/proceeds.json"),
+    products: () => import("@/messages/pt-BR/products.json"),
+    purchasing: () => import("@/messages/pt-BR/purchasing.json"),
+    risk: () => import("@/messages/pt-BR/risk.json"),
+    sales: () => import("@/messages/pt-BR/sales.json"),
   },
   th: {
   },
