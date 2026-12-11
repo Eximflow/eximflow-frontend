@@ -929,10 +929,18 @@ function paymentRead(p: PaymentRec): Payment {
   };
 }
 
+let forwardLookup: ((paymentId: string) => PaymentDetail["forward_utilisations"]) | null = null;
+
+/** The forward-contract mock (p1.ts) says which utilisations a receipt carries (RCP-01). */
+export function setForwardUtilisationLookup(fn: (paymentId: string) => PaymentDetail["forward_utilisations"]): void {
+  forwardLookup = fn;
+}
+
 export function paymentDetail(p: PaymentRec): PaymentDetail {
   const all = db().allocations.filter((a) => a.payment_id === p.id);
   return {
     ...paymentRead(p),
+    forward_utilisations: forwardLookup?.(p.id) ?? [],
     allocations: all.filter((a) => !a.reversed_at).map(allocationRead),
     reversed_allocations: all.filter((a) => a.reversed_at).map(allocationRead),
   };

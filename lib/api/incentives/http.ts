@@ -1,10 +1,7 @@
-/** Incentives, scrips and the compliance calendar over the typed operations; licences call the API_PLAN §12 paths (not in openapi.json yet). */
+/** Incentives, scrips, duty-relief licences and the compliance calendar over the typed operations. */
 import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
-import { request } from "@/lib/api/core/http";
-import type { IncentivesApi, Licence } from "./api";
-
-const id = (v: string) => encodeURIComponent(v);
+import type { IncentivesApi } from "./api";
 
 export const incentivesHttp: IncentivesApi = {
   list: (query) => callOp("list_incentives", { query }),
@@ -17,13 +14,17 @@ export const incentivesHttp: IncentivesApi = {
   utiliseScrip: (sid, body, version) => callOp("utilise_scrip", { path: { scrip_id: sid }, body, ifMatch: etagFor(version) }),
   transferScrip: (sid, body, version) => callOp("transfer_scrip", { path: { scrip_id: sid }, body, ifMatch: etagFor(version) }),
   reverseScripMovement: (sid, mid, reason, version) => callOp("reverse_scrip_movement", { path: { scrip_id: sid, movement_id: mid }, query: { reason }, ifMatch: etagFor(version) }),
-  // MOCK: GET /licences not in openapi.json (API_PLAN §12 LIC-01…03, status "new").
-  licences: () => request<{ items: Licence[]; next_cursor: string | null }>("/licences"),
-  // MOCK: GET /licences/{id} not in openapi.json.
-  licence: (lid) => request<Licence>(`/licences/${id(lid)}`),
-  // MOCK: POST /licences not in openapi.json.
-  createLicence: (body, opts) => request<Licence>("/licences", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: POST /licences/{id}/links not in openapi.json.
-  linkLicence: (lid, body, version) => request<Licence>(`/licences/${id(lid)}/links`, { method: "POST", body, ifMatch: etagFor(version) }),
+  licences: (query) => callOp("list_licences", { query }),
+  licence: (lid) => callOp("get_licence", { path: { licence_id: lid } }),
+  createLicence: (body, opts) => callOp("create_licence", { body, idempotencyKey: opts?.idempotencyKey }),
+  updateLicence: (lid, body, version) => callOp("update_licence", { path: { licence_id: lid }, body, ifMatch: etagFor(version) }),
+  archiveLicence: async (lid, version) => {
+    await callOp("archive_licence", { path: { licence_id: lid }, ifMatch: etagFor(version) });
+  },
+  licenceLinks: (lid, query) => callOp("list_licence_links", { path: { licence_id: lid }, query }),
+  linkLicence: (lid, body, version) => callOp("create_licence_link", { path: { licence_id: lid }, body, ifMatch: etagFor(version) }),
+  linkLicenceDeclaration: (lid, body, version) => callOp("link_licence_declaration", { path: { licence_id: lid }, body, ifMatch: etagFor(version) }),
+  deleteLicenceLink: (lid, linkId, version) => callOp("delete_licence_link", { path: { licence_id: lid, link_id: linkId }, ifMatch: etagFor(version) }),
+  transitionLicence: (lid, body, version) => callOp("transition_licence", { path: { licence_id: lid }, body, ifMatch: etagFor(version) }),
   calendar: (query) => callOp("list_compliance_calendar", { query }),
 };

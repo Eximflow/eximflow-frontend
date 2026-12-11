@@ -147,7 +147,7 @@ function Issues({ issues, empty }: { issues: MatchIssue[]; empty?: string }) {
   );
 }
 
-function ReasonDialog({ open, title, body, confirmLabel, busy, error, onClose, onConfirm }: { open: boolean; title: string; body: string; confirmLabel: string; busy: boolean; error: string | null; onClose: () => void; onConfirm: (reason: string) => void }) {
+export function ReasonDialog({ open, title, body, confirmLabel, busy, error, onClose, onConfirm }: { open: boolean; title: string; body: string; confirmLabel: string; busy: boolean; error: string | null; onClose: () => void; onConfirm: (reason: string) => void }) {
   const t = useMoneyT();
   const [reason, setReason] = useState("");
   const [touched, setTouched] = useState(false);

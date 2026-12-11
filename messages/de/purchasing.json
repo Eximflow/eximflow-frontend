@@ -719,5 +719,9 @@
     "available": "Verfügbar",
     "on_hold": "Gesperrt",
     "reversed": "Storniert"
+  },
+  "draftAi": {
+    "button": "Mit KI entwerfen",
+    "suggested": "Von KI vorgeschlagen: {fields}. Vor dem Speichern prüfen."
   }
 }

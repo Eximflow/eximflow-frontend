@@ -773,6 +773,23 @@
         "description": "Translate messages, notes and documents to and from the workspace language.",
         "manual": "read in the original language"
       }
+    },
+    "purserRoles": {
+      "title": "Who can use Purser",
+      "description": "Choose which roles can ask Purser questions. Earlier conversations stay readable for everyone.",
+      "everyone": "Everyone",
+      "everyoneHint": "Every member of the workspace can use Purser.",
+      "chosen": "Only these roles",
+      "chosenHint": "Members whose role isn't ticked can read their earlier conversations but can't ask new questions.",
+      "fixedLabel": "Roles",
+      "customLabel": "Custom roles",
+      "ownerHint": "The owner can always use Purser",
+      "save": "Save who can use Purser",
+      "saved": "Saved",
+      "readOnly": "Only admins can change this",
+      "roleGone": "This role no longer exists",
+      "remove": "Remove",
+      "noun": "setting"
     }
   },
   "usage": {
@@ -877,5 +894,8 @@
     "reload": "Load the latest",
     "staleTitle": "Someone changed this",
     "staleBody": "This {noun} changed after you opened it. Load the latest version and decide again."
+  },
+  "access": {
+    "notForRole": "Purser isn't switched on for your role. An admin can switch it on in Settings > AI."
   }
 }

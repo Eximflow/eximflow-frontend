@@ -70,7 +70,9 @@
         "invalid_value": "Trouvé, mais la valeur n’est pas valide",
         "no_catalogue_match": "Aucun produit correspondant dans votre catalogue",
         "no_list_price": "Aucun tarif ne s’applique",
-        "tax_id_invalid": "Trouvé, mais il échoue au contrôle d’enregistrement"
+        "tax_id_invalid": "Trouvé, mais il échoue au contrôle d’enregistrement",
+        "supplier_required": "Aucun fournisseur choisi pour l’instant",
+        "no_cost_price": "Aucun prix de revient sur la commande client"
       },
       "source": {
         "description": "Choisissez la source du brouillon. Seuls les champs vides sont remplis et rien n’est enregistré tant que vous n’enregistrez pas le formulaire.",

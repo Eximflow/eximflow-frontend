@@ -3,6 +3,7 @@
 // PO-01 create flow: New purchase order (page-style create, plan §5.3)
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AiMark, FormDraftButton } from "@/components/ai";
 import { GridEditor } from "@/components/patterns";
 import { Button, CurrencyPicker, DateInput, IncotermPicker, NumberInput, PartyPicker, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { PageBody, PageHeader } from "@/components/shell/panel";
@@ -13,6 +14,9 @@ import { chargeRules, minorUnits, SALES_ORDERS, toPoLinesIn, validatePoGrid, typ
 import { useCreatePurchaseOrder } from "@/lib/api/purchasing/hooks";
 import { Section, useApiErrorText, useApiFieldErrors, useIssueText, usePermSet, useToday } from "@/components/products/shared";
 import { NoAccess } from "@/components/shell/states";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { productsApi } from "@/lib/api/products";
+import { applyPurchaseOrderDraft, purchaseOrderCurrent, purchaseOrderSubject, stillSuggested } from "./draft-adapters";
 import { blankPoRow, toGrid, usePoColumns, usePoTotals, type PoRow } from "./po-lines";
 
 const DRAFT_KEY = "eximflow:new-po-draft";
@@ -53,6 +57,9 @@ export function NewPurchaseOrderScreen() {
   const [submitted, setSubmitted] = useState(false);
   const [server, setServer] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
+  // "Draft with AI": the labels of the fields the draft put in the form; they stay marked until the form is saved.
+  const outcome = useDraftOutcome();
+  const [applied, setApplied] = useState<{ path: string; label: string; value: string }[]>([]);
 
   // Autosaved local draft, restored on the next visit.
   useEffect(() => {
@@ -91,6 +98,7 @@ export function NewPurchaseOrderScreen() {
     { currency: h.currency, incoterm: (h.incoterm || null) as never, freight_amount: h.freight_amount || null, insurance_amount: h.insurance_amount || null, insurance_rate_pct: h.insurance_rate_pct || null, insurance_cover_pct: h.insurance_cover_pct || "110", discount_pct: h.discount_pct || null, discount_amount: null },
     true,
   );
+  const suggested = stillSuggested(applied, h, rows);
   const set = <K extends keyof Header>(k: K, v: Header[K]) => setH((x) => ({ ...x, [k]: v }));
   const errs: Record<string, string> = { ...(submitted && !h.supplier_id ? { supplier_id: t("create.supplierRequired") } : {}), ...(submitted && !live.length ? { lines: t("create.linesRequired") } : {}), ...server };
 
@@ -120,6 +128,8 @@ export function NewPurchaseOrderScreen() {
     };
     try {
       const po = await create.mutateAsync(body);
+      outcome.saved(body);
+      setApplied([]);
       try {
         window.localStorage.removeItem(DRAFT_KEY);
       } catch {
@@ -159,6 +169,8 @@ export function NewPurchaseOrderScreen() {
     setH(blankHeader());
     setRows([blankPoRow(), blankPoRow()]);
     setRestored(false);
+    setApplied([]);
+    outcome.discarded();
   };
 
   if (ready && !perms.has("trade:write")) return <NoAccess permission="trade:write" what={t("create.what")} />;
@@ -182,6 +194,39 @@ export function NewPurchaseOrderScreen() {
               </button>
             </p>
           )}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 max-md:flex-col max-md:items-stretch">
+            <FormDraftButton
+              kind="purchase_order"
+              size="lg"
+              className="max-md:min-h-11 max-md:w-full"
+              label={t("draftAi.button")}
+              subject={purchaseOrderSubject(h)}
+              outcome={outcome}
+              current={() => purchaseOrderCurrent(h, rows)}
+              apply={(picked) => {
+                const r = applyPurchaseOrderDraft({ h, rows }, picked);
+                if (r.applied.length) {
+                  setH(r.h);
+                  setRows(r.rows);
+                  setApplied((x) => [...x.filter((a) => !r.applied.some((f) => f.path === a.path)), ...r.applied.map((f) => ({ path: f.path, label: f.label, value: f.value }))]);
+                  // The grid shows a product's code: look the drafted products up when they land (works beyond any catalogue page).
+                  for (const f of r.applied.filter((x) => /\.product_id$/.test(x.path))) {
+                    void productsApi()
+                      .get(f.value)
+                      .then((p) => setRows((rs) => rs.map((row) => (row.product_id === p.id && !row.sku ? { ...row, sku: p.sku } : row))))
+                      .catch(() => {});
+                  }
+                }
+                return r.applied;
+              }}
+            />
+            {suggested.length > 0 && (
+              <p data-testid="po-draft-suggested" className="m-0 inline-flex items-center gap-1.5 text-[12.5px] text-ink-3">
+                <AiMark size={12} />
+                {t("draftAi.suggested", { fields: suggested.join(", ") })}
+              </p>
+            )}
+          </div>
           <Section title={t("create.supplierSection")}>
             <div className="grid gap-4 px-4 py-4 sm:grid-cols-2 wide:grid-cols-4 md:px-5">
               <PartyPicker label={t("create.supplier")} role="supplier" required value={h.supplier_id} onChange={(v) => set("supplier_id", v)} error={errs.supplier_id} className="sm:col-span-2" />

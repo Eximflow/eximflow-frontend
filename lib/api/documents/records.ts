@@ -75,7 +75,8 @@ const MOCK_BANKS: PartyBrief[] = [...new Map(SHIPMENTS.filter((s) => s.lc).map((
 const FIRST = ["Anna", "Omar", "Beatriz", "Wanjiru", "Linh", "Megan", "Diego", "Haruto", "Priya", "Jonas", "Lucía"];
 const LAST = ["Vogt", "Haddad", "Carvalho", "Mwangi", "Nguyen", "Brooks", "Quispe", "Tanaka", "Shah", "Keller", "Rojas"];
 
-function mockContacts(partyIdValue: string): ContactBrief[] {
+/** The demo's two contacts of a party (the second has never been written to). */
+export function mockContacts(partyIdValue: string): ContactBrief[] {
   const all = [...Object.values(PARTIES).map(partyBrief), ...MOCK_BANKS];
   const i = all.findIndex((p) => p.id === partyIdValue);
   if (i < 0) return [];

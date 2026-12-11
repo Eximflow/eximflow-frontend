@@ -1,7 +1,6 @@
 /**
- * Incentives (INC-01…03), licences (LIC-01…03) and the compliance calendar (CMP-01). Claims, scrips and the calendar are in
- * openapi.json; licences are P1 (`// MOCK:` in http.ts) and typed here in the backend's style.
- * Programmes, licence schemes and calendar kinds come from the country pack.
+ * Incentives (INC-01…03), duty-relief licences (LIC-01…03) and the compliance calendar (CMP-01), all typed from openapi.json.
+ * Programmes (claims, scrips, relief schemes) and calendar kinds come from the country pack.
  */
 import type { QueryOf, Schema } from "@/lib/api/core/typed";
 
@@ -26,82 +25,23 @@ export type ScripUtilise = Schema<"ScripUtilise">;
 export type ScripTransfer = Schema<"ScripTransfer">;
 export type ScripQuery = QueryOf<"/scrips">;
 
-// ---------------------------------------------------------------- LIC-01…03 licences (P1) `// MOCK: /licences`
+// ---------------------------------------------------------------- LIC-01…03 duty-relief licences
 
-export type LicenceScheme = "advance_authorisation" | "epcg" | "other";
-export type LicenceStatus = "active" | "eo_fulfilled" | "eodc_applied" | "closed" | "expired";
-
-export interface LicenceItem {
-  id: string;
-  description: string;
-  hs_code: string | null;
-  unit: string;
-  /** Import entitlement (AA: inputs; EPCG: capital goods). */
-  allowed_quantity: string | null;
-  allowed_value: string;
-  used_quantity: string;
-  used_value: string;
-}
-
-export interface LicenceLink {
-  id: string;
-  kind: "import" | "export";
-  /** Bill of entry (import) or export declaration (export). */
-  document_ref: string;
-  document_date: string;
-  line_no: number;
-  item_id: string | null;
-  quantity: string | null;
-  value: string;
-  created_at: string;
-}
-
-export interface Licence {
-  id: string;
-  number: string;
-  pack_code: string;
-  scheme: LicenceScheme;
-  scheme_label: string;
-  issued_on: string;
-  import_valid_until: string;
-  /** Export obligation period end. */
-  eo_due_on: string;
-  currency: string;
-  /** Duty saved (EPCG: EO is a multiple of it). */
-  duty_saved: string;
-  eo_required_value: string;
-  eo_fulfilled_value: string;
-  items: LicenceItem[];
-  links: LicenceLink[];
-  status: LicenceStatus;
-  status_label: string;
-  eodc_ref: string | null;
-  amounts_visible: boolean;
-  version: number;
-  created_at: string;
-}
-
-export interface LicenceCreate {
-  number: string;
-  scheme: LicenceScheme;
-  issued_on: string;
-  import_valid_until: string;
-  eo_due_on: string;
-  currency: string;
-  duty_saved: string;
-  eo_required_value: string;
-  items: Omit<LicenceItem, "id" | "used_quantity" | "used_value">[];
-}
-
-export interface LicenceLinkCreate {
-  kind: "import" | "export";
-  document_ref: string;
-  document_date: string;
-  line_no: number;
-  item_id?: string | null;
-  quantity?: string | null;
-  value: string;
-}
+export type Licence = Schema<"LicenceRead">;
+export type LicencePage = Schema<"Page_LicenceRead_">;
+/** A relief programme's own words (pack data): the authorisation, what debits, what discharges and the closing. */
+export type ReliefTerms = Schema<"ReliefInfo">;
+export type LicenceStatus = Schema<"ReliefStatus">;
+export type LicenceItem = Schema<"LicenceItemRead">;
+export type LicenceItemIn = Schema<"LicenceItemIn">;
+export type LicenceLink = Schema<"LicenceLinkRead">;
+export type LicenceLinkPage = Schema<"Page_LicenceLinkRead_">;
+export type LicenceCreate = Schema<"LicenceCreate">;
+export type LicenceUpdate = Schema<"LicenceUpdate">;
+export type LicenceLinkCreate = Schema<"LicenceLinkCreate">;
+export type LicenceDeclarationLink = Schema<"LicenceDeclarationLink">;
+export type LicenceTransition = Schema<"LicenceTransition">;
+export type LicenceQuery = QueryOf<"/licences">;
 
 // ---------------------------------------------------------------- CMP-01 compliance calendar (`list_compliance_calendar`)
 
@@ -126,9 +66,19 @@ export interface IncentivesApi {
   reverseScripMovement(id: string, movementId: string, reason: string, version: number): Promise<Scrip>;
   utiliseScrip(id: string, body: ScripUtilise, version: number): Promise<Scrip>;
   transferScrip(id: string, body: ScripTransfer, version: number): Promise<Scrip>;
-  licences(): Promise<{ items: Licence[]; next_cursor: string | null }>;
+  licences(query?: LicenceQuery): Promise<LicencePage>;
   licence(id: string): Promise<Licence>;
   createLicence(body: LicenceCreate, opts?: WriteOptions): Promise<Licence>;
+  updateLicence(id: string, body: LicenceUpdate, version: number): Promise<Licence>;
+  archiveLicence(id: string, version: number): Promise<void>;
+  licenceLinks(id: string, query?: { cursor?: string | null; limit?: number | null }): Promise<LicenceLinkPage>;
+  /** A manual link: an import line names the item it uses, an export line discharges the obligation (If-Match: the licence's version). */
   linkLicence(id: string, body: LicenceLinkCreate, version: number): Promise<Licence>;
+  /** Link lines of a filed customs declaration; each becomes a `declaration` link with the line's own value. */
+  linkLicenceDeclaration(id: string, body: LicenceDeclarationLink, version: number): Promise<Licence>;
+  /** Remove a manual or declaration link; a link that follows a claim is refused (409 `link_from_claim`). */
+  deleteLicenceLink(id: string, linkId: string, version: number): Promise<Licence>;
+  /** Record the closing application, then the closing itself. */
+  transitionLicence(id: string, body: LicenceTransition, version: number): Promise<Licence>;
   calendar(query?: ComplianceQuery): Promise<Schema<"ComplianceCalendar">>;
 }

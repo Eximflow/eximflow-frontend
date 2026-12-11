@@ -5,7 +5,7 @@
 import { request } from "@/lib/api/core/http";
 import { api } from "@/lib/api/core/typed";
 import type { ShipmentsApi } from "./api";
-import type { FreightQuoteCreate, FreightQuoteInput, ShareLink, ShipmentCosts, ShipmentMergeResult, ShipmentSplitResult, Shipment } from "./types";
+import type { FreightQuoteCreate, FreightQuoteInput, ShareLink, ShipmentMergeResult, ShipmentSplitResult, Shipment } from "./types";
 
 const enc = encodeURIComponent;
 
@@ -107,8 +107,7 @@ export const httpShipmentsApi: ShipmentsApi = {
   revokeShareLink: async (linkId) => {
     await request<void>(`/share-links/${enc(linkId)}`, { method: "DELETE" });
   },
-  // MOCK: GET /shipments/{shipment_id}/costs not in openapi.json
-  costs: (id, opts = {}) => request<ShipmentCosts>(`/shipments/${enc(id)}/costs`, { signal: opts.signal }),
+  costs: (id, opts = {}) => api.get("/shipments/{shipment_id}/costs", { path: S(id), signal: opts.signal }),
 
   customsDeclarations: (id, opts = {}) => api.get("/customs-declarations", { query: { shipment_id: id }, signal: opts.signal }),
   customsJob: (id, opts = {}) => api.get("/shipments/{shipment_id}/customs-job", { path: S(id), signal: opts.signal }),

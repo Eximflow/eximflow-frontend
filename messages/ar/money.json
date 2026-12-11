@@ -269,7 +269,9 @@
     "undoTitle": "إلغاء المطابقة مع {invoice}؟",
     "undoBody": "تعود الفاتورة مدينة بهذا المبلغ ويصبح متاحًا للمطابقة في الدفعة. يُلغى أي تحصيل بدأته هذه المطابقة.",
     "undoConfirm": "ألغِ المطابقة",
-    "undoneToast": "أُلغيت المطابقة مع {invoice}"
+    "undoneToast": "أُلغيت المطابقة مع {invoice}",
+    "forwardTitle": "تغطية العقد الآجل",
+    "forwardAtRate": "بسعر {rate}"
   },
   "allocate": {
     "title": "طابق الدفعة",
@@ -444,6 +446,23 @@
       "utilise": "استخدم",
       "rollover": "مدّد",
       "cancel": "ألغِ العقد"
+    },
+    "bankRef": "مرجع البنك",
+    "receipt": "المقبوضات",
+    "receiptPlaceholder": "ابحث في مقبوضات {currency}",
+    "receiptNone": "لا توجد مقبوضات بعملة {currency}",
+    "gain": "ربح",
+    "loss": "خسارة",
+    "undo": "تراجع",
+    "undoTitle": "التراجع عن استخدام {amount}؟",
+    "undoBody": "يعود المبلغ إلى رصيد العقد ويُخصم ربحه أو خسارته. يُسجَّل التراجع مع السبب الذي تذكره.",
+    "undoReason": "لماذا التراجع؟",
+    "undoConfirm": "تراجع عن الاستخدام",
+    "utilisedToast": "تم الاستخدام. {result}",
+    "errors": {
+      "exceeds_forward_balance": "هذا أكثر مما تبقى في العقد.",
+      "payment_currency_mismatch": "هذه المقبوضات ليست بالعملة التي يبيعها هذا العقد.",
+      "exceeds_payment": "هذا أكثر مما تحتويه المقبوضات."
     }
   },
   "costs": {
@@ -651,7 +670,13 @@
     "licence_not_found": "تعذّر إيجاد ذلك الترخيص.",
     "licence_link_duplicate": "هذا البند مرتبط بالترخيص بالفعل.",
     "licence_link_exceeds": "هذا يستورد أكثر مما يسمح به الترخيص (المتبقي {remaining}).",
-    "licence_expired": "انتهت صلاحية الاستيراد للترخيص في {date}."
+    "licence_expired": "انتهت صلاحية الاستيراد للترخيص في {date}.",
+    "forward_utilisation_not_found": "لم نعثر على هذا الاستخدام.",
+    "exceeds_payment": "هذا يستخدم أكثر مما تبقى في المقبوضات ({amount}).",
+    "fx_contract_dates": "لا يمكن أن يسبق تاريخ الاستحقاق تاريخ الحجز.",
+    "fx_contract_currencies": "اختر عملتين مختلفتين وفق ISO 4217: المباعة آجلًا والمشتراة.",
+    "rollover_date": "مدّد إلى تاريخ بعد الاستحقاق الحالي، {date}.",
+    "payment_currency_mismatch": "هذه الدفعة بعملة {currency}؛ هذا العقد يبيع {base}."
   },
   "common": {
     "cancel": "إلغاء",
@@ -703,6 +728,83 @@
     "discountLine": "تم التحويل · خصم {amount}",
     "transferredDiscount": "تم تحويل السكريب · خصم {amount}",
     "credited": "المقيد من المطالبات"
+  },
+  "licences": {
+    "new": "ترخيص جديد",
+    "programme": "البرنامج",
+    "status": {
+      "active": "نشط",
+      "obligation_fulfilled": "تم الوفاء بالالتزام",
+      "closure_applied": "تم طلب الإغلاق",
+      "closed": "مغلق",
+      "expired": "انتهت فترة الالتزام"
+    },
+    "obligationProgress": "{done} من {required}",
+    "nextDue": {
+      "import_validity": "التالي: تنتهي صلاحية الاستيراد في {date}",
+      "obligation_due": "التالي: استحقاق الالتزام في {date}",
+      "closing_due": "التالي: استحقاق الإغلاق في {date}"
+    },
+    "nextDueHeader": "الاستحقاق التالي",
+    "nothingDue": "لا استحقاق",
+    "overEntitlement": "تجاوز الاستحقاق",
+    "dutySaved": "الرسوم الموفَّرة",
+    "closingDue": "استحقاق الإغلاق",
+    "source": {
+      "manual": "أُضيف يدوياً",
+      "claim": "من مطالبة",
+      "declaration": "من إقرار"
+    },
+    "claimReadOnly": "هذا الربط تابع لمطالبته. عدّله من المطالبة.",
+    "removeLink": {
+      "action": "إزالة الربط",
+      "title": "إزالة هذا الربط؟",
+      "body": "لم يعد السطر {line} من {ref} محسوباً على {number}.",
+      "confirm": "إزالة الربط",
+      "removed": "تمت إزالة الربط"
+    },
+    "create": {
+      "description": "سجّل ترخيص إعفاء من الرسوم تملكه. تأتي البرامج من الدول التي فعّلتها.",
+      "noProgrammes": "لا توجد في أي من دولك آلية إعفاء من الرسوم بعد.",
+      "closesWith": "يُغلق بـ: {closing}",
+      "number": "رقم {label}",
+      "items": "البنود التي يغطيها الترخيص",
+      "itemDescription": "الوصف",
+      "itemHs": "رمز النظام المنسق",
+      "itemUnit": "الوحدة",
+      "addItem": "إضافة بند",
+      "removeItem": "إزالة البند",
+      "confirm": "إنشاء الترخيص",
+      "created": "تم تسجيل الترخيص",
+      "eoRequired": "التزام التصدير (القيمة)"
+    },
+    "fromDeclaration": {
+      "title": "ربط من إقرار جمركي",
+      "description": "تُربط سطور الإقرار المقدَّم بـ {number}، ولكل منها قيمتها.",
+      "declaration": "الإقرار",
+      "none": "لا توجد إقرارات مقدَّمة للربط.",
+      "lines": "السطور",
+      "allLines": "كل السطور",
+      "someLines": "{count, plural, one {تم اختيار سطر} other {تم اختيار # سطور}}",
+      "confirm": "ربط السطور",
+      "linked": "تم ربط سطور الإقرار"
+    },
+    "closure": {
+      "apply": "تسجيل طلب الإغلاق",
+      "close": "تسجيل الإغلاق",
+      "applyTitle": "تسجيل طلب الإغلاق",
+      "closeTitle": "تسجيل الإغلاق",
+      "description": "قدّمه بنفسك إلى الجهة، ثم سجّل هنا المرجع والتاريخ. لا يرسل EximFlow شيئاً.",
+      "reference": "المرجع",
+      "on": "التاريخ",
+      "confirmApply": "تسجيل الطلب",
+      "confirmClose": "تسجيل الإغلاق",
+      "appliedToast": "تم تسجيل طلب الإغلاق",
+      "closedToast": "تم تسجيل الإغلاق",
+      "closing": "الإغلاق: {closing}",
+      "recorded": "المرجع {ref}",
+      "closedOn": "أُغلق في {date}"
+    }
   },
   "supplierBills": {
     "segmentLabel": "نوع الفاتورة",
@@ -874,5 +976,13 @@
     "endOfMonth": "يُنقل إلى نهاية ذلك الشهر",
     "dayOfMonth": "يُنقل إلى اليوم {day} من ذلك الشهر",
     "anyOf": "أحد {sets}"
+  },
+  "costBills": {
+    "unallocated": "غير مخصص",
+    "chargedTo": "البند {n}: محمّل على الشحنات",
+    "linesLocked": "لا يمكن تغيير بنود فاتورة محفوظة. يمكنك تغيير الشحنات التي يُحمَّل عليها كل بند.",
+    "exceedsLine": "مجموع التخصيصات أكبر من مبلغ البند.",
+    "headerLocked": "يمكن تغيير تفاصيل الفاتورة المسودة فقط. ما زال بإمكانك تغيير الشحنات التي يُحمَّل عليها كل بند.",
+    "reload": "إعادة التحميل"
   }
 }

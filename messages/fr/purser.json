@@ -773,6 +773,23 @@
         "description": "Traduire les messages, notes et documents vers et depuis la langue de l’espace de travail.",
         "manual": "lire dans la langue d’origine"
       }
+    },
+    "purserRoles": {
+      "title": "Qui peut utiliser Purser",
+      "description": "Choisissez les rôles qui peuvent poser des questions à Purser. Les conversations précédentes restent lisibles pour tous.",
+      "everyone": "Tout le monde",
+      "everyoneHint": "Tous les membres de l'espace de travail peuvent utiliser Purser.",
+      "chosen": "Ces rôles uniquement",
+      "chosenHint": "Les membres dont le rôle n'est pas coché peuvent relire leurs conversations précédentes, mais pas poser de nouvelles questions.",
+      "fixedLabel": "Rôles",
+      "customLabel": "Rôles personnalisés",
+      "ownerHint": "Le propriétaire peut toujours utiliser Purser",
+      "save": "Enregistrer qui peut utiliser Purser",
+      "saved": "Enregistré",
+      "readOnly": "Seuls les administrateurs peuvent modifier ceci",
+      "roleGone": "Ce rôle n'existe plus",
+      "remove": "Retirer",
+      "noun": "réglage"
     }
   },
   "usage": {
@@ -877,5 +894,8 @@
     "reload": "Charger la dernière version",
     "staleTitle": "Quelqu’un a modifié cet élément",
     "staleBody": "Cet élément ({noun}) a changé après son ouverture. Chargez la dernière version et décidez à nouveau."
+  },
+  "access": {
+    "notForRole": "Purser n'est pas activé pour votre rôle. Un administrateur peut l'activer dans Paramètres > IA."
   }
 }
