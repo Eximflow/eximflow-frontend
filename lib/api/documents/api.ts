@@ -60,6 +60,8 @@ import type {
   RequirementCreate,
   RequirementUpdate,
   Revision,
+  ReissueRead,
+  ReissueRequest,
   ShipmentRequirements,
   SignedUrl,
   TemplatePreviewRequest,
@@ -145,6 +147,10 @@ export interface DocumentsApi {
   generated(id: string, opts?: ReadOpts): Promise<GeneratedDocument>;
   /** generated_document_html: GET /generated-documents/{id}/html */
   generatedHtml(id: string, opts?: ReadOpts): Promise<string>;
+  // #229 out-of-date start
+  /** reissue_generated_document: POST /generated-documents/{id}/reissue (If-Match = etagFor(generated.version)) → the new proposed version and the changes it dropped. */
+  reissue(id: string, body: ReissueRequest, opts: WriteOpts): Promise<ReissueRead>;
+  // #229 out-of-date end
   /** export_generated_document: GET /generated-documents/{id}/export?format= → a file. */
   exportGenerated(id: string, format: ExportFormat): Promise<Blob>;
   /** get_document_data: GET /documents/{id}/data */

@@ -12,6 +12,7 @@ import { DEFAULT_PAGE_SIZE, useCursorList } from "@/lib/api/core/pagination";
 import { documentsApi } from "./adapter";
 import { documentsKeys } from "./keys";
 import { documentEtag } from "./logic/guards";
+import { outOfDateMap } from "./logic/staleness"; // #229 out-of-date
 import { replaceField } from "./logic/fields";
 import { apply as applyOverrides, OverrideError } from "./logic/overrides";
 import { applyUpdate } from "./logic/requirements";
@@ -47,6 +48,7 @@ import type {
   GenerateRequest,
   GeneratedDocumentPage,
   GeneratedFilters,
+  ReissueRequest,
   Json,
   RequirementCreate,
   RequirementUpdate,
@@ -335,6 +337,46 @@ export function useGeneratedDocument(id: string | null | undefined) {
 export function useGeneratedHtml(id: string | null | undefined) {
   return useQuery({ queryKey: documentsKeys.generated.html(id ?? ""), queryFn: ({ signal }) => documentsApi.generatedHtml(id as string, { signal }), enabled: !!id });
 }
+
+// #229 out-of-date start
+/**
+ * The out-of-date issued documents (optionally of one shipment) as a map by document id: one extra query beside the
+ * list, never blocking it. Pages through the filtered list (it is short). Flags are eventually consistent (~1.5 min).
+ */
+export function useOutOfDateDocuments(shipmentId?: string | null, options: { enabled?: boolean } = {}) {
+  const filters: GeneratedFilters = { shipment_id: shipmentId ?? null, out_of_date: true };
+  return useQuery({
+    queryKey: [...documentsKeys.generated.list(filters), "out-of-date-map"],
+    queryFn: async ({ signal }) => {
+      const items: GeneratedDocumentPage["items"] = [];
+      let cursor: string | null = null;
+      for (let i = 0; i < 20; i++) {
+        const page: GeneratedDocumentPage = await documentsApi.generatedList(filters, { cursor, limit: 200, signal });
+        items.push(...page.items);
+        cursor = page.next_cursor ?? null;
+        if (!cursor) break;
+      }
+      return items;
+    },
+    select: outOfDateMap,
+    enabled: options.enabled,
+  });
+}
+
+/** Reissue an issued document from today's data: a new proposed version in the same lineage (If-Match = its version). */
+export function useReissueDocument() {
+  const qc = useQueryClient();
+  const idem = useIdempotencyKey();
+  return useMutation({
+    mutationFn: ({ id, version, body }: { id: string; version: number; body?: ReissueRequest }) => documentsApi.reissue(id, body ?? {}, { ifMatch: etagFor(version), idempotencyKey: idem.key() }),
+    onSuccess: (res) => {
+      idem.reset();
+      const gen = res.generated_document;
+      return invalidate(qc, documentsKeys.lists(), documentsKeys.generated.all, documentsKeys.approvals, documentsKeys.sets.all, ...(gen.shipment_id ? [documentsKeys.requirements(gen.shipment_id)] : []));
+    },
+  });
+}
+// #229 out-of-date end
 
 /** Word/Excel copy of an invoice, packing list or proforma (a file, fetched on click). */
 export function useExportGenerated() {

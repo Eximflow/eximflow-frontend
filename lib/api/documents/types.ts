@@ -68,7 +68,15 @@ export interface GeneratedFilters {
   quotation_id?: string | null;
   purchase_order_id?: string | null;
   type?: ComposeDocType | null;
+  // #229 out-of-date start
+  out_of_date?: boolean | null;
+  // #229 out-of-date end
 }
+
+// #229 out-of-date start
+export type ReissueRead = Schema<"ReissueRead">;
+export type ReissueRequest = Schema<"ReissueRequest">;
+// #229 out-of-date end
 
 export type DocumentData = Schema<"DocumentDataRead">;
 export type DocumentDataUpdate = Schema<"DocumentDataUpdate">;

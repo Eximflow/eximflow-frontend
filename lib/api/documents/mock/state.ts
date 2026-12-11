@@ -1063,6 +1063,9 @@ export function listGenerated(f: GeneratedFilters, cursor?: string | null, limit
     .filter((g) => !f.quotation_id || g.quotation_id === f.quotation_id)
     .filter((g) => !f.purchase_order_id || g.purchase_order_id === f.purchase_order_id)
     .filter((g) => !f.type || g.document_type_code === f.type)
+    // #229 out-of-date start
+    .filter((g) => f.out_of_date === undefined || f.out_of_date === null || g.out_of_date === f.out_of_date)
+    // #229 out-of-date end
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
   return page(rows, cursor, limit);
 }
@@ -1253,6 +1256,47 @@ export function revise(id: string, reason: string, idempotencyKey?: string): Rev
     return { document: structuredClone(next), generated_document: structuredClone(gen), previous_document_id: id, dropped_overrides: dropped };
   });
 }
+
+// --- #229 out-of-date: reissue (begin) --------------------------------------------------------------------------
+/**
+ * `reissue_generated_document`: drafts the next version of an issued document from today's data (master data
+ * replaces the person's changes; their paths come back as `dropped_overrides`). Same lineage, proposed, with its own
+ * finalise approval; the old version stops being current.
+ */
+export function reissueGenerated(id: string, body: { doc_date?: string | null }, ifMatch: string | undefined, idempotencyKey?: string): { generated_document: GeneratedDocument; dropped_overrides: string[] } {
+  require("documents:write", "reissue documents");
+  return once(idempotencyKey, () => {
+    const old = genRow(id);
+    checkIfMatch(old.gen.version, ifMatch);
+    const doc = docOf(old.gen.document_id);
+    if (old.gen.status === "superseded" || !doc.is_current) throw mockError(409, "A newer version of this document exists. Open the latest one.", { code: "document_superseded" });
+    if (old.gen.status !== "issued") throw mockError(409, "Only an issued document is reissued. Finalise this draft instead.", { code: "document_not_issued" });
+    if (old.gen.document_type_code === "LABELS") throw mockError(422, "This document type can't be reissued.", { code: "reissue_not_supported" });
+    const at = now();
+    const date = body.doc_date ?? at.slice(0, 10);
+    const spec = old.gen.shipment_id ? shipmentSpec(old.gen.shipment_id) : SALES_ORDERS.find((o) => o.id === old.gen.sales_order_id)?.shipment;
+    const base = spec ? composeContext(spec, old.gen.document_type_code, old.gen.doc_number, date) : structuredClone(old.base);
+    const dropped = Object.keys(old.overrides).sort();
+    const newDocId = newId("document");
+    const version = Math.max(...lineage(doc).map((v) => v.version)) + 1;
+    const next: DocumentRead = { ...structuredClone(doc), id: newDocId, version, supersedes_id: doc.id, is_current: true, locked_at: null, locked_by: null, status: "in_review", issued_on: null, revision_reason: null, created_at: at, created_by: actor(), updated_at: at, row_version: 1, sha256: sha(newDocId) };
+    touch(doc, { is_current: false });
+    state.docs.push(next);
+    old.gen.status = "superseded";
+    old.gen.out_of_date = false;
+    old.gen.changed_fields = [];
+    const gen: GeneratedDocument = { ...structuredClone(old.gen), id: newId("generated"), document_id: newDocId, document_version: version, doc_date: date, status: "proposed", issued_at: null, findings: [], blocking_count: 0, approval_id: null, approval_status: null, created_at: at, ai_run_id: null, ai_explanation: null, out_of_date: false, changed_fields: [], staleness_checked_at: null, version: 1 };
+    const row: GenRow = { gen, base, overrides: {}, data: structuredClone(base), history: [], source: old.source };
+    state.gens.push(row);
+    refreshFindings(row);
+    const a = approval({ action: "finalize_document", label: "Finalize", summary: `Finalize ${typeName(gen.document_type_code)} ${gen.doc_number}`, subject_type: "document", subject_id: newDocId, payload: { document_id: newDocId }, reasoning: "A new version drafted from today's records." });
+    gen.approval_id = a.id;
+    gen.approval_status = "pending";
+    emit("document.reissued", "document", newDocId, { previous_document_id: doc.id, version, shipment_id: next.shipment_id });
+    return { generated_document: structuredClone(gen), dropped_overrides: dropped };
+  });
+}
+// --- #229 out-of-date: reissue (end) ----------------------------------------------------------------------------
 
 export function versions(id: string): DocumentVersion[] {
   const doc = docOf(id);
