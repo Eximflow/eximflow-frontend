@@ -1,9 +1,14 @@
 /** INC-04 rules: the order of statuses, counts, the labels of the fields a mismatch can name, and upload error codes. */
 import { problemCode, type ApiError } from "@/lib/api/core/errors";
+import { formatDate } from "@/lib/format";
 import type { TaxReturnCheckRow, TaxReturnField, TaxReturnMatchStatus } from "./api";
 
 /** Worst first: what holds up the refund leads. */
-export const STATUS_ORDER: readonly TaxReturnMatchStatus[] = ["mismatch", "missing_from_return", "not_in_records", "matched", "no_return_uploaded"];
+/** The pack programme the GSTR-1 check (INC-04) belongs to. */
+export const IGST_REFUND = "IGST_REFUND";
+
+/** The backend's order (matcher `_ORDER`): worst first, then by shipping bill number. */
+export const STATUS_ORDER: readonly TaxReturnMatchStatus[] = ["mismatch", "missing_from_return", "no_return_uploaded", "not_in_records", "matched"];
 
 export const STATUS_TONE: Record<TaxReturnMatchStatus, "ok" | "warn" | "block" | "info" | "neutral"> = {
   matched: "ok",
@@ -13,10 +18,13 @@ export const STATUS_TONE: Record<TaxReturnMatchStatus, "ok" | "warn" | "block" |
   no_return_uploaded: "neutral",
 };
 
-/** Rows grouped worst-first, each group keeping the order the API gave (stable). */
-export function sortRows<R extends Pick<TaxReturnCheckRow, "status">>(rows: readonly R[]): R[] {
+/** Rows grouped worst-first, then by shipping bill number (the API's order); equal rows keep their place. */
+export function sortRows<R extends Pick<TaxReturnCheckRow, "status"> & { declaration_number?: string | null }>(rows: readonly R[]): R[] {
   const rank = (s: TaxReturnMatchStatus) => STATUS_ORDER.indexOf(s);
-  return rows.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r.status) - rank(b.r.status) || a.i - b.i).map((x) => x.r);
+  return rows
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => rank(a.r.status) - rank(b.r.status) || (a.r.declaration_number ?? "").localeCompare(b.r.declaration_number ?? "", undefined, { numeric: true }) || a.i - b.i)
+    .map((x) => x.r);
 }
 
 export interface MatchCounts {
@@ -24,10 +32,12 @@ export interface MatchCounts {
   mismatch: number;
   missing_from_return: number;
   not_in_records: number;
+  /** Not in the API's `counts` (it leaves it out on purpose): counted from the rows. */
+  no_return_uploaded: number;
 }
 
 export function countRows(rows: readonly Pick<TaxReturnCheckRow, "status">[]): MatchCounts {
-  const out: MatchCounts = { matched: 0, mismatch: 0, missing_from_return: 0, not_in_records: 0 };
+  const out: MatchCounts = { matched: 0, mismatch: 0, missing_from_return: 0, not_in_records: 0, no_return_uploaded: 0 };
   for (const r of rows) if (r.status in out) out[r.status as keyof MatchCounts] += 1;
   return out;
 }
@@ -60,12 +70,19 @@ export const rowInvoiceNumber = (r: TaxReturnCheckRow): string | null => r.invoi
 /** IGST on the GSTR-1 side of a row (INR), if the row has a line. */
 export const returnIgst = (r: TaxReturnCheckRow): string | null => r.line?.tax_amount ?? null;
 
-/** IGST on our side: the difference's own value when the amounts differ; the same figure when the row matched; else unknown. */
+/** IGST on our side: only when the amounts differ (the API gives no claim-side amount otherwise; a match is within a rupee, so the GSTR-1 figure is not ours). */
 export function ourIgst(r: TaxReturnCheckRow): string | null {
-  const d = r.diffs.find((x) => x.field === "tax_amount");
-  if (d) return d.our_value;
-  return r.status === "matched" ? (r.line?.tax_amount ?? null) : null;
+  return r.diffs.find((x) => x.field === "tax_amount")?.our_value ?? null;
 }
+
+/** A key for a row that does not depend on its place in the list. */
+export const rowKey = (r: TaxReturnCheckRow): string => r.claim_id ?? r.line?.id ?? r.declaration_id ?? `${r.status}-${r.gstin ?? ""}-${r.declaration_number ?? r.invoice_number ?? ""}`;
+
+/** "November 2026" for a "2026-11" period. */
+export const monthText = (period: string): string => formatDate(`${period}-01`, { month: "long", year: "numeric" }, "UTC");
+
+/** The month asked for in the URL, unless it is missing, malformed or in the future of the workspace's day. */
+export const periodFromUrl = (asked: string | null | undefined, today: string): string => (isPeriod(asked) && asked <= today.slice(0, 7) ? asked : previousMonth(today));
 
 /** The workspace month before `today` ("2026-12-12" gives "2026-11"). */
 export function previousMonth(today: string): string {
@@ -82,27 +99,32 @@ export function shiftMonth(period: string, delta: number): string {
   return `${Math.floor(idx / 12)}-${String((idx % 12) + 1).padStart(2, "0")}`;
 }
 
-/** The message key (under `igstCheck.error.`) for an upload the API refused, with what fills it; unknown codes have none. */
-export type UploadErrorKey = "tooLarge" | "format" | "unreadable" | "unreadableReason" | "kindUnknown" | "taxIdUnknown" | "taxIdAmbiguous";
+export type UploadErrorKey = "tooLarge" | "format" | "unreadable" | "unreadableReason" | "kindUnknown" | "taxIdUnknown" | "taxIdAmbiguous" | "conflict";
 
-export function uploadErrorKey(err: unknown): { key: UploadErrorKey; params: { reason: string } } | null {
+/** The message key (under `igstCheck.error.`) for an upload the API refused, with what fills it; unknown codes have none. */
+export function uploadErrorKey(err: unknown): { key: UploadErrorKey; params: { reason: string; taxId: string } } | null {
   const p = (err as ApiError | undefined)?.problem;
   if (!p) return null;
   const code = problemCode(p);
-  const reason = typeof p.details?.reason === "string" ? p.details.reason : "";
+  // `details.reason` is a machine code (not_gstr1, empty…): the readable, localised sentence is the problem's own detail.
+  const reason = typeof p.detail === "string" ? p.detail : "";
+  const taxId = typeof p.details?.tax_id === "string" ? p.details.tax_id : "";
+  const params = { reason, taxId };
   switch (code) {
     case "tax_return_too_large":
-      return { key: "tooLarge", params: { reason } };
+      return { key: "tooLarge", params };
     case "tax_return_format":
-      return { key: "format", params: { reason } };
+      return { key: "format", params };
     case "tax_return_unreadable":
-      return { key: reason ? "unreadableReason" : "unreadable", params: { reason } };
+      return { key: reason ? "unreadableReason" : "unreadable", params };
     case "tax_return_kind_unknown":
-      return { key: "kindUnknown", params: { reason } };
+      return { key: "kindUnknown", params };
     case "tax_return_tax_id_unknown":
-      return { key: "taxIdUnknown", params: { reason } };
+      return { key: "taxIdUnknown", params };
     case "tax_return_tax_id_ambiguous":
-      return { key: "taxIdAmbiguous", params: { reason } };
+      return { key: "taxIdAmbiguous", params };
+    case "upload_conflict":
+      return { key: "conflict", params };
     default:
       return null;
   }

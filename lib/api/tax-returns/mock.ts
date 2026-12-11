@@ -11,6 +11,10 @@ import { countRows, previousMonth, sortRows } from "./logic";
 
 /** A synthetic GSTIN (never a real one). */
 export const MOCK_GSTIN = "24AAACE1234F1Z5";
+/** A second registration of the same company, and a third that has shipping bills but no return uploaded. */
+export const MOCK_GSTIN_2 = "29AAACE5555F1Z7";
+export const MOCK_GSTIN_NO_RETURN = "27AAACE9999F1Z2";
+const KNOWN_GSTINS = [MOCK_GSTIN, MOCK_GSTIN_2];
 const ENTITY_ID = "0190f0d4-7c1a-7000-9000-0000000e0001";
 const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -53,7 +57,7 @@ const line = (n: number, day: string, o: Partial<TaxReturnLine>): TaxReturnLine 
 function rowsFor(period: string): TaxReturnCheckRow[] {
   const day = (d: number) => `${period}-${String(d).padStart(2, "0")}`;
   const base = { claim_id: null, declaration_id: null, shipment_id: null, invoice_id: null, diffs: [], line: null };
-  const ours = (n: number, d: number, inv: string) => ({ ...base, claim_id: uuid(8100 + n), declaration_id: uuid(8200 + n), shipment_id: uuid(8300 + n), invoice_id: uuid(8400 + n), declaration_number: `78012${30 + n}`, declaration_date: day(d), invoice_number: inv });
+  const ours = (n: number, d: number, inv: string) => ({ ...base, gstin: MOCK_GSTIN, claim_id: uuid(8100 + n), declaration_id: uuid(8200 + n), shipment_id: uuid(8300 + n), invoice_id: uuid(8400 + n), declaration_number: `78012${30 + n}`, declaration_date: day(d), invoice_number: inv });
   const rows: TaxReturnCheckRow[] = [
     { ...ours(0, 3, "EXP/26-27/039"), status: "matched", line: line(2, day(3), { invoice_number: "EXP/26-27/039", declaration_number: "7801230", tax_amount: "95000.0000" }) },
     { ...ours(1, 5, "EXP/26-27/040"), status: "matched", line: line(3, day(5), { invoice_number: "EXP/26-27/040", declaration_number: "7801231", tax_amount: "126000.0000" }) },
@@ -65,14 +69,19 @@ function rowsFor(period: string): TaxReturnCheckRow[] {
       diffs: [{ field: "invoice_number", return_value: "EXP/26-27/14", our_value: "EXP/26-27/041", refund_error: "SB005", fix: "Amend the invoice number in GSTR-1 Table 9A in your next return, or correct the invoice here if ours is wrong." }],
     },
     { ...ours(10, 12, "EXP/26-27/052"), declaration_number: "7801240", status: "missing_from_return" },
+    { ...ours(11, 16, "EXP/26-27/070"), declaration_number: "7801250", gstin: MOCK_GSTIN_NO_RETURN, status: "no_return_uploaded" },
     { ...base, status: "not_in_records", declaration_number: null, declaration_date: null, invoice_number: null, line: line(4, day(14), { invoice_number: "EXP/26-27/060", declaration_number: "7801299", tax_amount: "42000.0000" }) },
   ];
   return rows;
 }
 
 function checkFor(period: string): TaxReturnCheck {
-  const current = store.uploads.find((u) => u.period === period && !u.superseded_at) ?? null;
+  const currents = store.uploads.filter((u) => u.period === period && !u.superseded_at).sort((a, b) => a.tax_id.localeCompare(b.tax_id));
+  const current = [...currents].sort((a, b) => b.created_at.localeCompare(a.created_at))[0] ?? null;
   const rows = current ? sortRows(rowsFor(period)) : [];
+  // The API's counts leave out `no_return_uploaded` on purpose.
+  const all = countRows(rows);
+  const counts = { matched: all.matched, mismatch: all.mismatch, missing_from_return: all.missing_from_return, not_in_records: all.not_in_records };
   return {
     kind_code: GSTR1_KIND,
     period,
@@ -80,8 +89,8 @@ function checkFor(period: string): TaxReturnCheck {
     tax_id: current?.tax_id ?? null,
     gstin: current?.tax_id ?? null,
     upload: current,
-    uploads: current ? [current] : [],
-    counts: countRows(rows),
+    uploads: currents,
+    counts,
     rows,
   };
 }
@@ -103,23 +112,29 @@ async function readText(file: Blob): Promise<string> {
   });
 }
 
+const unprocessable = (code: string, detail: string, extra: Record<string, unknown> = {}) => mockError(422, detail, { code, ...extra }, "Unprocessable");
+const SPREADSHEET_EXT = /\.(xlsx|xlsm|xls|ods)$/i;
+
+/** The backend's order: kind, size, empty, spreadsheet, parse, then the tax id. */
 async function uploadFile(file: Blob & { name?: string }, kind: string) {
-  if (kind !== GSTR1_KIND) throw mockError(422, "This kind of return isn't supported.", { code: "tax_return_kind_unknown" }, "Unprocessable");
-  if (file.size > MAX_BYTES) throw mockError(422, "That file is too large.", { code: "tax_return_too_large" }, "Unprocessable");
-  if (!(file.name ?? "").toLowerCase().endsWith(".json")) throw mockError(422, "Upload the GSTR-1 as a JSON file.", { code: "tax_return_format" }, "Unprocessable");
+  if (kind !== GSTR1_KIND) throw unprocessable("tax_return_kind_unknown", "This kind of return isn't supported.");
+  if (file.size > MAX_BYTES) throw unprocessable("tax_return_too_large", "That file is too large.");
+  if (file.size === 0) throw unprocessable("tax_return_unreadable", "The file is empty.", { reason: "empty" });
   const text = await readText(file);
-  let parsed: { fp?: string; gstin?: string };
+  if (SPREADSHEET_EXT.test(file.name ?? "") || text.startsWith("PK\u0003\u0004")) throw unprocessable("tax_return_format", "Upload the GSTR-1 as a JSON file; spreadsheets aren't accepted.");
+  let parsed: { fp?: unknown; gstin?: unknown } | null = null;
   try {
-    parsed = JSON.parse(text) as { fp?: string; gstin?: string };
+    parsed = JSON.parse(text) as { fp?: unknown; gstin?: unknown };
   } catch {
-    throw mockError(422, "The file couldn't be read.", { code: "tax_return_unreadable", reason: "not valid JSON" }, "Unprocessable");
+    throw unprocessable("tax_return_unreadable", "The file isn't valid JSON.", { reason: "unreadable" });
   }
-  const fp = typeof parsed?.fp === "string" && /^\d{6}$/.test(parsed.fp) ? `${parsed.fp.slice(2)}-${parsed.fp.slice(0, 2)}` : null;
-  const period = fp ?? previousMonth(dayKey(Date.now()));
-  const gstin = typeof parsed?.gstin === "string" ? parsed.gstin : MOCK_GSTIN;
-  if (gstin !== MOCK_GSTIN) throw mockError(422, "This GSTIN isn't registered on any of your companies. Add it under Settings → Company → Registrations.", { code: "tax_return_tax_id_unknown" }, "Unprocessable");
+  const fp = typeof parsed?.fp === "string" && /^(0[1-9]|1[0-2])\d{4}$/.test(parsed.fp) ? `${parsed.fp.slice(2)}-${parsed.fp.slice(0, 2)}` : null;
+  const gstin = typeof parsed?.gstin === "string" ? parsed.gstin : null;
+  if (!fp || !gstin) throw unprocessable("tax_return_unreadable", "This doesn't look like a GSTR-1: it has no filing period or GSTIN.", { reason: "not_gstr1" });
+  if (!KNOWN_GSTINS.includes(gstin)) throw unprocessable("tax_return_tax_id_unknown", `The GSTIN ${gstin} isn't registered on any of your companies.`, { tax_id: gstin });
+  const period = fp;
   const sha256 = hashText(text);
-  const current = store.uploads.find((u) => u.period === period && !u.superseded_at);
+  const current = store.uploads.find((u) => u.period === period && u.tax_id === gstin && !u.superseded_at);
   if (current?.sha256 === sha256) return { upload: structuredClone(current), alreadyCurrent: true };
   const now = new Date().toISOString();
   if (current) current.superseded_at = now;
@@ -130,7 +145,7 @@ async function uploadFile(file: Blob & { name?: string }, kind: string) {
     kind_code: GSTR1_KIND,
     tax_id: gstin,
     period,
-    version: Math.max(0, ...store.uploads.filter((u) => u.period === period).map((u) => u.version)) + 1,
+    version: Math.max(0, ...store.uploads.filter((u) => u.period === period && u.tax_id === gstin).map((u) => u.version)) + 1,
     superseded_at: null,
     filename: file.name ?? "gstr1.json",
     sha256,

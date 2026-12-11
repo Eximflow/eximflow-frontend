@@ -507,7 +507,7 @@
     "alreadyCurrent": "This file is already the current version.",
     "otherMonth": "That file is for {month}, so that month is shown now.",
     "earlierVersions": "Earlier versions ({count})",
-    "earlierItem": "Version {version} · {filename} · uploaded {when}",
+    "earlierItem": "Version {version} · {gstin} · {filename} · uploaded {when}",
     "status": {
       "matched": "Matched",
       "mismatch": "Mismatch",
@@ -560,9 +560,12 @@
       "unreadable": "The file couldn't be read as a GSTR-1.",
       "unreadableReason": "The file couldn't be read as a GSTR-1: {reason}",
       "kindUnknown": "This kind of return isn't supported.",
-      "taxIdUnknown": "This GSTIN isn't registered on any of your companies. Add it under Settings → Company → Registrations.",
-      "taxIdAmbiguous": "This GSTIN is registered on more than one of your companies, so we can't tell which one the return belongs to.",
-      "generic": "The upload didn't go through. Try again."
-    }
+      "taxIdUnknown": "The GSTIN {taxId} isn't registered on any of your companies. Add it under Settings → Registrations.",
+      "taxIdAmbiguous": "The GSTIN {taxId} is registered on more than one of your companies, so we can't tell which one the return belongs to.",
+      "generic": "The upload didn't go through. Try again.",
+      "conflict": "Someone uploaded a GSTR-1 for this month at the same moment. Try again."
+    },
+    "alreadyCurrentMonth": "This file is already the current version for {month}.",
+    "openRegistrations": "Open registrations"
   }
 }

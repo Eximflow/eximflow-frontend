@@ -507,7 +507,7 @@
     "alreadyCurrent": "このファイルはすでに現在のバージョンです。",
     "otherMonth": "このファイルは{month}分のため、その月を表示しています。",
     "earlierVersions": "以前のバージョン ({count})",
-    "earlierItem": "バージョン {version} · {filename} · {when}にアップロード",
+    "earlierItem": "バージョン {version} · {gstin} · {filename} · {when}にアップロード",
     "status": {
       "matched": "一致",
       "mismatch": "不一致",
@@ -560,9 +560,12 @@
       "unreadable": "ファイルを GSTR-1 として読み取れませんでした。",
       "unreadableReason": "ファイルを GSTR-1 として読み取れませんでした: {reason}",
       "kindUnknown": "この種類の申告書には対応していません。",
-      "taxIdUnknown": "この GSTIN は、どの会社にも登録されていません。設定 → 会社 → 登録情報 で追加してください。",
-      "taxIdAmbiguous": "この GSTIN は複数の会社に登録されているため、どの会社の申告書か判断できません。",
-      "generic": "アップロードできませんでした。もう一度お試しください。"
-    }
+      "taxIdUnknown": "GSTIN {taxId} は、どの会社にも登録されていません。設定 → 登録情報 で追加してください。",
+      "taxIdAmbiguous": "GSTIN {taxId} は複数の会社に登録されているため、どの会社の申告書か判断できません。",
+      "generic": "アップロードできませんでした。もう一度お試しください。",
+      "conflict": "同じタイミングで他の人がこの月の GSTR-1 をアップロードしました。もう一度お試しください。"
+    },
+    "alreadyCurrentMonth": "このファイルはすでに{month}の現在のバージョンです。",
+    "openRegistrations": "登録情報を開く"
   }
 }

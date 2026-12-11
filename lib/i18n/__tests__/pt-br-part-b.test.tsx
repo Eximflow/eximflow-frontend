@@ -255,9 +255,6 @@ const SHARED_WORD_OK = new Set<string>([
   "gstr",
   "gstin",
   "json",
-  "shipping",
-  "bill",
-  "bills",
   "veritas",
   "intertek",
   "bureau",
@@ -352,6 +349,20 @@ const SHARED_WORD_BY_KEY: Record<string, string[]> = {
   "products.plan.subtitle": ["pallets"],
   // IGST refund check (#355): "Status" is the same Brazilian Portuguese word
   "proceeds.igstCheck.col.status": ["status"],
+  // IGST refund check (#355): the pack's own document name 'shipping bill' stays English in pt-BR (as in filing.shipping_bill_number)
+
+  // IGST refund check (#355): the pack's own document name 'shipping bill' stays English in pt-BR (as in filing.shipping_bill_number)
+  "proceeds.igstCheck.noun": ["bills", "shipping"],
+  "proceeds.igstCheck.noUploadHint": ["bills", "shipping"],
+  "proceeds.igstCheck.col.shippingBill": ["bill", "shipping"],
+  "proceeds.igstCheck.emptyTitle": ["bills", "shipping"],
+  "proceeds.igstCheck.panelTitle": ["bill", "shipping"],
+  "proceeds.igstCheck.field.declarationNumber": ["bill", "shipping"],
+  "proceeds.igstCheck.field.declarationDate": ["bill", "shipping"],
+  "proceeds.igstCheck.noDiffs.mismatch": ["bill", "shipping"],
+  "proceeds.igstCheck.noDiffs.missing_from_return": ["bill", "shipping"],
+  "proceeds.igstCheck.noDiffs.not_in_records": ["bill", "shipping"],
+  "proceeds.igstCheck.noDiffs.no_return_uploaded": ["bill", "shipping"],
 };
 
 /** The shared words allowed for `ns.key`: the catalogue-wide list plus the key's own entries. */

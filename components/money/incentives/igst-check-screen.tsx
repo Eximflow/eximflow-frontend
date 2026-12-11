@@ -7,17 +7,17 @@ import { DataTable, DateText, ErrorPanel, ListPage, NoAccess, useListState, type
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { Button, EmptyState, Skeleton } from "@/components/ui";
+import { isApiError } from "@/lib/api/core/errors";
 import type { TaxReturnCheckRow, TaxReturnMatchStatus } from "@/lib/api/tax-returns/api";
 import { useTaxReturnCheck } from "@/lib/api/tax-returns/hooks";
-import { isPeriod, ourIgst, previousMonth, returnIgst, rowDeclarationDate, rowDeclarationNumber, rowInvoiceNumber, shiftMonth, STATUS_TONE } from "@/lib/api/tax-returns/logic";
-import { formatDate } from "@/lib/format";
-import { Drawer, Figure, IGST_REFUND, IncentiveTabs, StatusPill, TableMoney, useFittedColumns, useHomePack, useMoneyAccess, useProceedsT, useSetParams, useWorkspaceDay } from "../shared";
+import { countRows, IGST_REFUND, monthText, ourIgst, periodFromUrl, returnIgst, rowDeclarationDate, rowDeclarationNumber, rowInvoiceNumber, rowKey, shiftMonth, STATUS_TONE } from "@/lib/api/tax-returns/logic";
+import { Drawer, Figure, IncentiveTabs, StatusPill, TableMoney, useFittedColumns, useHomePack, useMoneyAccess, useProceedsT, useSetParams, useWorkspaceDay } from "../shared";
 import { RowDetail, UploadCard } from "./igst-check-parts";
 
 type Row = TaxReturnCheckRow & { key: string };
 
-const STATUSES: TaxReturnMatchStatus[] = ["mismatch", "missing_from_return", "not_in_records", "matched"];
-const monthText = (period: string) => formatDate(`${period}-01`, { month: "long", year: "numeric" }, "UTC");
+/** The backend's order; `no_return_uploaded` is offered only when the month has such rows. */
+const STATUSES: TaxReturnMatchStatus[] = ["mismatch", "missing_from_return", "no_return_uploaded", "not_in_records", "matched"];
 
 export function IgstCheckScreen() {
   const t = useProceedsT();
@@ -31,6 +31,8 @@ export function IgstCheckScreen() {
     </div>
   );
   if (pack.loading) return shell(<Skeleton className="h-40 w-full" />);
+  // A country without a pack is simply "not available"; any other failure is an error to retry, not an answer.
+  if (pack.error && !isApiError(pack.error, "not_found")) return shell(<ErrorPanel error={pack.error} />);
   if (!pack.programmes.some((p) => p.code === IGST_REFUND))
     return shell(
       <EmptyState drawing="doc" title={t("igstCheck.notAvailableTitle")}>
@@ -47,23 +49,24 @@ function Check() {
   const { today } = useWorkspaceDay();
   const params = useSearchParams();
   const setParams = useSetParams();
-  const asked = params.get("period");
-  const period = isPeriod(asked) ? asked : previousMonth(today);
+  const period = periodFromUrl(params.get("period"), today);
   const month = monthText(period);
   const q = useTaxReturnCheck(period);
   const check = q.data;
   const [openKey, setOpenKey] = useState<string | null>(null);
 
-  const rows = useMemo<Row[]>(() => (check?.rows ?? []).map((r, i) => ({ ...r, key: `${i}-${r.status}-${r.claim_id ?? r.line?.id ?? ""}` })), [check]);
-  const counts = check?.counts;
+  const rows = useMemo<Row[]>(() => (check?.rows ?? []).map((r) => ({ ...r, key: rowKey(r) })), [check]);
+  // The API's counts leave out `no_return_uploaded` on purpose: count it from the rows.
+  const counts = useMemo(() => (check ? { ...countRows(rows), ...check.counts } : undefined), [check, rows]);
+  const hasUpload = !!check?.upload;
 
   const fields = useMemo<FilterField<Row>[]>(
-    () => [{ id: "status", label: t("igstCheck.col.status"), type: "enum", options: STATUSES.map((s) => ({ value: s, label: t(`igstCheck.status.${s}`) })), value: (r) => r.status }],
-    [t],
+    () => (hasUpload ? [{ id: "status", label: t("igstCheck.col.status"), type: "enum" as const, options: STATUSES.map((s) => ({ value: s, label: t(`igstCheck.status.${s}`) })), value: (r: Row) => r.status }] : []),
+    [t, hasUpload],
   );
   const quick = useMemo<QuickFilter[]>(
-    () => STATUSES.map((s) => ({ id: s, label: t(`igstCheck.status.${s}`), count: counts?.[s as keyof typeof counts], clauses: [{ field: "status", op: "in", values: [s] }] })),
-    [t, counts],
+    () => (hasUpload ? STATUSES.filter((s) => s !== "no_return_uploaded" || (counts?.no_return_uploaded ?? 0) > 0).map((s) => ({ id: s, label: t(`igstCheck.status.${s}`), count: counts?.[s as keyof typeof counts], clauses: [{ field: "status", op: "in", values: [s] }] })) : []),
+    [t, counts, hasUpload],
   );
   const list = useListState<Row>({ page: "igst-check", fields, quickFilters: quick });
   const shown = useMemo(() => list.apply(rows, { search: (r) => [rowDeclarationNumber(r), rowInvoiceNumber(r)].join(" ") }), [list, rows]);
@@ -135,10 +138,11 @@ function Check() {
             <EmptyState drawing="doc" title={t("igstCheck.emptyTitle")} />
           ) : (
             <>
-              <section aria-label={t("igstCheck.summary")} className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <section aria-label={t("igstCheck.summary")} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                 <Figure label={t("igstCheck.status.matched")}>{counts?.matched ?? 0}</Figure>
                 <Figure label={t("igstCheck.status.mismatch")}>{counts?.mismatch ?? 0}</Figure>
                 <Figure label={t("igstCheck.status.missing_from_return")}>{counts?.missing_from_return ?? 0}</Figure>
+                {(counts?.no_return_uploaded ?? 0) > 0 && <Figure label={t("igstCheck.status.no_return_uploaded")}>{counts?.no_return_uploaded}</Figure>}
                 <Figure label={t("igstCheck.status.not_in_records")}>{counts?.not_in_records ?? 0}</Figure>
               </section>
               <DataTable

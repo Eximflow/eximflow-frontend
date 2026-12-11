@@ -316,8 +316,8 @@ const LOANWORDS = new Set([
   "premium", "proforma", "purser", "quantity", "quote", "reach", "receipt", "record", "report", "rodtep", "schedule",
   "seco", "service", "spot", "standard", "standby", "status", "swift", "terminal", "tiff", "total", "tracking",
   "transit", "unit", "vendor", "video", "virus", "whatsapp", "word",
-  // IGST refund check (#355): the names of the Indian return, the tax registration and the file format, and the country
-  "gstr", "gstin", "json", "india",
+  // IGST refund check (#355): the names of the Indian return, the tax registration and the file format
+  "gstr", "gstin", "json",
 ]);
 
 /** ICU keywords and branch names, which are structure rather than words. */

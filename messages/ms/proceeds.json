@@ -489,7 +489,7 @@
     "prevMonth": "Bulan sebelumnya",
     "nextMonth": "Bulan seterusnya",
     "notAvailableTitle": "Semakan bayaran balik IGST tidak tersedia di negara anda",
-    "notAvailableBody": "Ia membandingkan GSTR-1 anda dengan bayaran balik IGST untuk eksport dari India.",
+    "notAvailableBody": "Ia membandingkan GSTR-1 anda dengan bayaran balik IGST untuk eksport anda.",
     "summary": "Ringkasan padanan",
     "uploadTitle": "GSTR-1 untuk {month}",
     "noUpload": "Tiada GSTR-1 dimuat naik untuk {month}",
@@ -507,7 +507,7 @@
     "alreadyCurrent": "Fail ini sudah menjadi versi semasa.",
     "otherMonth": "Fail itu untuk {month}, jadi bulan itu dipaparkan sekarang.",
     "earlierVersions": "Versi terdahulu ({count})",
-    "earlierItem": "Versi {version} · {filename} · dimuat naik {when}",
+    "earlierItem": "Versi {version} · {gstin} · {filename} · dimuat naik {when}",
     "status": {
       "matched": "Sepadan",
       "mismatch": "Tidak sepadan",
@@ -560,9 +560,12 @@
       "unreadable": "Fail tidak dapat dibaca sebagai GSTR-1.",
       "unreadableReason": "Fail tidak dapat dibaca sebagai GSTR-1: {reason}",
       "kindUnknown": "Jenis penyata ini tidak disokong.",
-      "taxIdUnknown": "GSTIN ini tidak didaftarkan pada mana-mana syarikat anda. Tambahkannya di Tetapan → Syarikat → Pendaftaran.",
-      "taxIdAmbiguous": "GSTIN ini didaftarkan pada lebih daripada satu syarikat anda, jadi kami tidak dapat menentukan syarikat mana pemilik penyata ini.",
-      "generic": "Muat naik tidak berjaya. Cuba lagi."
-    }
+      "taxIdUnknown": "GSTIN {taxId} tidak didaftarkan pada mana-mana syarikat anda. Tambahkannya di Tetapan → Pendaftaran.",
+      "taxIdAmbiguous": "GSTIN {taxId} didaftarkan pada lebih daripada satu syarikat anda, jadi kami tidak dapat menentukan syarikat mana pemilik penyata ini.",
+      "generic": "Muat naik tidak berjaya. Cuba lagi.",
+      "conflict": "Seseorang memuat naik GSTR-1 bulan ini pada masa yang sama. Cuba lagi."
+    },
+    "alreadyCurrentMonth": "Fail ini sudah menjadi versi semasa untuk {month}.",
+    "openRegistrations": "Buka pendaftaran"
   }
 }

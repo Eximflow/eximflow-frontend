@@ -113,7 +113,7 @@ const SAME_AS_ENGLISH_ALLOWED = new Set<string>([
  * software). Any other 4+ letter word shared with the English value of the same key must be listed for that key in
  * SHARED_WORD_BY_KEY below, with a reason in the PR. A pasted English term (e.g. "letter of credit") therefore fails.
  */
-const GLOBAL_LOANWORDS = new Set<string>(["status", "total", "bank", "margin", "data", "email", "whatsapp", "incoterm", "swift", "iban", "eximflow", "purser", "excel", "gstr", "gstin", "igst", "json", "file", "portal", "india"]);
+const GLOBAL_LOANWORDS = new Set<string>(["status", "total", "bank", "margin", "data", "email", "whatsapp", "incoterm", "swift", "iban", "eximflow", "purser", "excel", "gstr", "gstin", "igst", "json"]);
 
 /**
  * Per-key exceptions: the 4+ letter words an Indonesian value keeps from its English source for that key. Each is a
@@ -421,6 +421,9 @@ const SHARED_WORD_BY_KEY: Record<string, string[]> = {
   "proceeds.igstCheck.noDiffs.missing_from_return": ["bill", "shipping"],
   "proceeds.igstCheck.noDiffs.not_in_records": ["bill", "shipping"],
   "proceeds.igstCheck.noDiffs.no_return_uploaded": ["bill", "shipping"],
+  // IGST refund check (#355): 'portal GST' is the tax portal's name, written as the id catalogue writes portal
+  "proceeds.igstCheck.dropHint": ["portal"],
+  "proceeds.igstCheck.error.format": ["portal"],
 };
 
 const TODO_MARKER = /\b(TODO|FIXME|TBD)\b/i;

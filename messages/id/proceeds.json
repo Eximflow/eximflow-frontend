@@ -489,7 +489,7 @@
     "prevMonth": "Bulan sebelumnya",
     "nextMonth": "Bulan berikutnya",
     "notAvailableTitle": "Pemeriksaan pengembalian IGST tidak tersedia di negara Anda",
-    "notAvailableBody": "Fitur ini membandingkan GSTR-1 Anda dengan pengembalian IGST atas ekspor dari India.",
+    "notAvailableBody": "Fitur ini membandingkan GSTR-1 Anda dengan pengembalian IGST atas ekspor Anda.",
     "summary": "Ringkasan pencocokan",
     "uploadTitle": "GSTR-1 untuk {month}",
     "noUpload": "Belum ada GSTR-1 yang diunggah untuk {month}",
@@ -504,10 +504,10 @@
     "uploadButton": "Unggah GSTR-1",
     "uploading": "Mengunggah GSTR-1…",
     "uploaded": "GSTR-1 diunggah sebagai versi {version}.",
-    "alreadyCurrent": "File ini sudah menjadi versi saat ini.",
-    "otherMonth": "File itu untuk {month}, jadi bulan tersebut ditampilkan sekarang.",
+    "alreadyCurrent": "Berkas ini sudah menjadi versi saat ini.",
+    "otherMonth": "Berkas itu untuk {month}, jadi bulan tersebut ditampilkan sekarang.",
     "earlierVersions": "Versi sebelumnya ({count})",
-    "earlierItem": "Versi {version} · {filename} · diunggah {when}",
+    "earlierItem": "Versi {version} · {gstin} · {filename} · diunggah {when}",
     "status": {
       "matched": "Cocok",
       "mismatch": "Tidak cocok",
@@ -555,14 +555,17 @@
     "openShipment": "Buka pengiriman",
     "openClaim": "Buka klaim",
     "error": {
-      "tooLarge": "File terlalu besar untuk diunggah.",
-      "format": "Hanya JSON GSTR-1 dari portal GST yang dapat diunggah; file Excel tidak diterima.",
-      "unreadable": "File tidak dapat dibaca sebagai GSTR-1.",
-      "unreadableReason": "File tidak dapat dibaca sebagai GSTR-1: {reason}",
+      "tooLarge": "Berkas terlalu besar untuk diunggah.",
+      "format": "Hanya JSON GSTR-1 dari portal GST yang dapat diunggah; berkas Excel tidak diterima.",
+      "unreadable": "Berkas tidak dapat dibaca sebagai GSTR-1.",
+      "unreadableReason": "Berkas tidak dapat dibaca sebagai GSTR-1: {reason}",
       "kindUnknown": "Jenis pengembalian pajak ini tidak didukung.",
-      "taxIdUnknown": "GSTIN ini tidak terdaftar di perusahaan Anda mana pun. Tambahkan di Pengaturan → Perusahaan → Registrasi.",
-      "taxIdAmbiguous": "GSTIN ini terdaftar di lebih dari satu perusahaan Anda, sehingga kami tidak dapat menentukan perusahaan mana pemilik laporan ini.",
-      "generic": "Pengunggahan tidak berhasil. Coba lagi."
-    }
+      "taxIdUnknown": "GSTIN {taxId} tidak terdaftar di perusahaan Anda mana pun. Tambahkan di Pengaturan → Registrasi.",
+      "taxIdAmbiguous": "GSTIN {taxId} terdaftar di lebih dari satu perusahaan Anda, sehingga kami tidak dapat menentukan perusahaan mana pemilik laporan ini.",
+      "generic": "Pengunggahan tidak berhasil. Coba lagi.",
+      "conflict": "Seseorang mengunggah GSTR-1 bulan ini pada saat yang sama. Coba lagi."
+    },
+    "alreadyCurrentMonth": "Berkas ini sudah menjadi versi saat ini untuk {month}.",
+    "openRegistrations": "Buka registrasi"
   }
 }

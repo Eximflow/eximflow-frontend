@@ -507,7 +507,7 @@
     "alreadyCurrent": "Ce fichier est déjà la version actuelle.",
     "otherMonth": "Ce fichier concerne {month}, ce mois est donc affiché maintenant.",
     "earlierVersions": "Versions précédentes ({count})",
-    "earlierItem": "Version {version} · {filename} · importé {when}",
+    "earlierItem": "Version {version} · {gstin} · {filename} · importé {when}",
     "status": {
       "matched": "Concordant",
       "mismatch": "Écart",
@@ -560,9 +560,12 @@
       "unreadable": "Le fichier n'a pas pu être lu comme un GSTR-1.",
       "unreadableReason": "Le fichier n'a pas pu être lu comme un GSTR-1 : {reason}",
       "kindUnknown": "Ce type de déclaration n'est pas pris en charge.",
-      "taxIdUnknown": "Ce GSTIN n'est enregistré dans aucune de vos sociétés. Ajoutez-le dans Paramètres → Société → Enregistrements.",
-      "taxIdAmbiguous": "Ce GSTIN est enregistré dans plusieurs de vos sociétés ; impossible de savoir à laquelle la déclaration appartient.",
-      "generic": "L'import n'a pas abouti. Réessayez."
-    }
+      "taxIdUnknown": "Le GSTIN {taxId} n'est enregistré dans aucune de vos sociétés. Ajoutez-le dans Paramètres → Enregistrements.",
+      "taxIdAmbiguous": "Le GSTIN {taxId} est enregistré dans plusieurs de vos sociétés ; impossible de savoir à laquelle la déclaration appartient.",
+      "generic": "L'import n'a pas abouti. Réessayez.",
+      "conflict": "Quelqu'un a importé un GSTR-1 pour ce mois au même moment. Réessayez."
+    },
+    "alreadyCurrentMonth": "Ce fichier est déjà la version actuelle de {month}.",
+    "openRegistrations": "Ouvrir les enregistrements"
   }
 }

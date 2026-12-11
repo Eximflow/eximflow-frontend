@@ -507,7 +507,7 @@
     "alreadyCurrent": "Diese Datei ist bereits die aktuelle Version.",
     "otherMonth": "Die Datei gehört zu {month}, daher wird jetzt dieser Monat angezeigt.",
     "earlierVersions": "Frühere Versionen ({count})",
-    "earlierItem": "Version {version} · {filename} · hochgeladen {when}",
+    "earlierItem": "Version {version} · {gstin} · {filename} · hochgeladen {when}",
     "status": {
       "matched": "Übereinstimmung",
       "mismatch": "Abweichung",
@@ -560,9 +560,12 @@
       "unreadable": "Die Datei konnte nicht als GSTR-1 gelesen werden.",
       "unreadableReason": "Die Datei konnte nicht als GSTR-1 gelesen werden: {reason}",
       "kindUnknown": "Diese Art von Steuererklärung wird nicht unterstützt.",
-      "taxIdUnknown": "Diese GSTIN ist bei keiner Ihrer Firmen registriert. Fügen Sie sie unter Einstellungen → Firma → Registrierungen hinzu.",
-      "taxIdAmbiguous": "Diese GSTIN ist bei mehr als einer Ihrer Firmen registriert, daher lässt sich nicht bestimmen, zu welcher die Erklärung gehört.",
-      "generic": "Der Upload ist fehlgeschlagen. Versuchen Sie es erneut."
-    }
+      "taxIdUnknown": "Die GSTIN {taxId} ist bei keiner Ihrer Firmen registriert. Fügen Sie sie unter Einstellungen → Registrierungen hinzu.",
+      "taxIdAmbiguous": "Die GSTIN {taxId} ist bei mehr als einer Ihrer Firmen registriert, daher lässt sich nicht bestimmen, zu welcher die Erklärung gehört.",
+      "generic": "Der Upload ist fehlgeschlagen. Versuchen Sie es erneut.",
+      "conflict": "Jemand hat im selben Moment eine GSTR-1 für diesen Monat hochgeladen. Versuchen Sie es erneut."
+    },
+    "alreadyCurrentMonth": "Diese Datei ist bereits die aktuelle Version für {month}.",
+    "openRegistrations": "Registrierungen öffnen"
   }
 }

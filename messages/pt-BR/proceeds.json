@@ -507,7 +507,7 @@
     "alreadyCurrent": "Este arquivo já é a versão atual.",
     "otherMonth": "Esse arquivo é de {month}, então esse mês é exibido agora.",
     "earlierVersions": "Versões anteriores ({count})",
-    "earlierItem": "Versão {version} · {filename} · enviado {when}",
+    "earlierItem": "Versão {version} · {gstin} · {filename} · enviado {when}",
     "status": {
       "matched": "Conferido",
       "mismatch": "Divergente",
@@ -560,9 +560,12 @@
       "unreadable": "Não foi possível ler o arquivo como um GSTR-1.",
       "unreadableReason": "Não foi possível ler o arquivo como um GSTR-1: {reason}",
       "kindUnknown": "Este tipo de declaração não é compatível.",
-      "taxIdUnknown": "Este GSTIN não está registrado em nenhuma das suas empresas. Adicione-o em Configurações → Empresa → Registros.",
-      "taxIdAmbiguous": "Este GSTIN está registrado em mais de uma das suas empresas, então não é possível saber a qual a declaração pertence.",
-      "generic": "O envio não foi concluído. Tente novamente."
-    }
+      "taxIdUnknown": "O GSTIN {taxId} não está registrado em nenhuma das suas empresas. Adicione-o em Configurações → Registros.",
+      "taxIdAmbiguous": "O GSTIN {taxId} está registrado em mais de uma das suas empresas, então não é possível saber a qual a declaração pertence.",
+      "generic": "O envio não foi concluído. Tente novamente.",
+      "conflict": "Alguém enviou um GSTR-1 deste mês no mesmo instante. Tente novamente."
+    },
+    "alreadyCurrentMonth": "Este arquivo já é a versão atual de {month}.",
+    "openRegistrations": "Abrir registros"
   }
 }

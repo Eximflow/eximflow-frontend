@@ -507,7 +507,7 @@
     "alreadyCurrent": "Bu dosya zaten geçerli sürüm.",
     "otherMonth": "Bu dosya {month} dönemine ait, bu yüzden şimdi o ay gösteriliyor.",
     "earlierVersions": "Önceki sürümler ({count})",
-    "earlierItem": "Sürüm {version} · {filename} · yüklenme: {when}",
+    "earlierItem": "Sürüm {version} · {gstin} · {filename} · yüklenme: {when}",
     "status": {
       "matched": "Eşleşti",
       "mismatch": "Uyuşmuyor",
@@ -560,9 +560,12 @@
       "unreadable": "Dosya GSTR-1 olarak okunamadı.",
       "unreadableReason": "Dosya GSTR-1 olarak okunamadı: {reason}",
       "kindUnknown": "Bu tür beyanname desteklenmiyor.",
-      "taxIdUnknown": "Bu GSTIN şirketlerinizin hiçbirinde kayıtlı değil. Ayarlar → Şirket → Kayıtlar bölümünden ekleyin.",
-      "taxIdAmbiguous": "Bu GSTIN birden fazla şirketinizde kayıtlı olduğundan beyannamenin hangisine ait olduğu anlaşılamıyor.",
-      "generic": "Yükleme tamamlanamadı. Tekrar deneyin."
-    }
+      "taxIdUnknown": "{taxId} GSTIN'i şirketlerinizin hiçbirinde kayıtlı değil. Ayarlar → Kayıtlar bölümünden ekleyin.",
+      "taxIdAmbiguous": "{taxId} GSTIN'i birden fazla şirketinizde kayıtlı olduğundan beyannamenin hangisine ait olduğu anlaşılamıyor.",
+      "generic": "Yükleme tamamlanamadı. Tekrar deneyin.",
+      "conflict": "Başka biri aynı anda bu ayın GSTR-1 dosyasını yükledi. Tekrar deneyin."
+    },
+    "alreadyCurrentMonth": "Bu dosya zaten {month} için geçerli sürüm.",
+    "openRegistrations": "Kayıtları aç"
   }
 }

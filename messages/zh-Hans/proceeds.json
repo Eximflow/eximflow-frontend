@@ -507,7 +507,7 @@
     "alreadyCurrent": "此文件已是当前版本。",
     "otherMonth": "该文件属于{month}，因此现在显示该月份。",
     "earlierVersions": "以前的版本（{count}）",
-    "earlierItem": "版本 {version} · {filename} · 上传于 {when}",
+    "earlierItem": "版本 {version} · {gstin} · {filename} · 上传于 {when}",
     "status": {
       "matched": "相符",
       "mismatch": "不符",
@@ -560,9 +560,12 @@
       "unreadable": "无法将该文件读取为 GSTR-1。",
       "unreadableReason": "无法将该文件读取为 GSTR-1：{reason}",
       "kindUnknown": "不支持这种申报表。",
-      "taxIdUnknown": "您的任何公司都未注册此 GSTIN。请在 设置 → 公司 → 注册信息 中添加。",
-      "taxIdAmbiguous": "此 GSTIN 注册在您的多家公司名下，无法判断申报表属于哪一家。",
-      "generic": "上传未完成。请重试。"
-    }
+      "taxIdUnknown": "您的任何公司都未注册 GSTIN {taxId}。请在 设置 → 注册信息 中添加。",
+      "taxIdAmbiguous": "GSTIN {taxId} 注册在您的多家公司名下，无法判断申报表属于哪一家。",
+      "generic": "上传未完成。请重试。",
+      "conflict": "有人在同一时刻上传了本月的 GSTR-1。请重试。"
+    },
+    "alreadyCurrentMonth": "此文件已是{month}的当前版本。",
+    "openRegistrations": "打开注册信息"
   }
 }

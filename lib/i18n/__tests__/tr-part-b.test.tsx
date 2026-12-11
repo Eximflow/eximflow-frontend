@@ -258,9 +258,7 @@ const LOANWORD_GLOBAL = new Map<string, string>([
   ["notify", "Notify party, the shipping term used as written"],
   ["gstr", "GSTR-1, the Indian goods and services tax return form name (IGST refund check)"],
   ["gstın", "GSTIN, the Indian goods and services tax registration number name (IGST refund check)"],
-  ["bill", "shipping bill, the Indian customs document kept as written (TRANSLATION_GUIDE §7)"],
   ["json", "JSON, the file format name of the downloaded return (IGST refund check)"],
-  ["shipping", "shipping bill, the Indian customs document kept as written with the SB abbreviation (TRANSLATION_GUIDE §7)"],
 ]);
 
 /**
@@ -291,6 +289,17 @@ const LOANWORD_SCOPED = new Map<string, { reason: string; keys: Set<string> }>([
     {
       reason: "shipping bill, the official customs document name",
       keys: new Set([
+    "proceeds.igstCheck.noDiffs.no_return_uploaded", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.noDiffs.not_in_records", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.noDiffs.missing_from_return", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.noDiffs.mismatch", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.field.declarationDate", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.field.declarationNumber", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.panelTitle", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.emptyTitle", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.col.shippingBill", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.noUploadHint", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.noun", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
     "customs.register.paletteKeywords",
     "money.rules.remittance_needs_target",
     "money.rules.request_needs_declarations",
@@ -306,6 +315,14 @@ const LOANWORD_SCOPED = new Map<string, { reason: string; keys: Set<string> }>([
     {
       reason: "shipping bill and bill of entry, the official customs document names",
       keys: new Set([
+    "proceeds.igstCheck.noDiffs.no_return_uploaded", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.noDiffs.not_in_records", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.noDiffs.missing_from_return", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.noDiffs.mismatch", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.field.declarationDate", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.field.declarationNumber", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.panelTitle", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
+    "proceeds.igstCheck.col.shippingBill", // IGST refund check (#355): India-specific document name kept (TRANSLATION_GUIDE §7)
     "customs.register.paletteKeywords",
     "money.rules.remittance_needs_target",
     "money.rules.request_needs_declarations",

@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import "@/components/ui/__tests__/helpers";
@@ -9,14 +9,16 @@ import { mockError } from "@/lib/api/core/mock";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { taxReturnsApi, taxReturnsHttp, taxReturnsMock, type TaxReturnCheck } from "@/lib/api/tax-returns";
+import { MOCK_GSTIN, MOCK_GSTIN_2 } from "@/lib/api/tax-returns/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { dayKey } from "@/lib/dates";
 import { IgstCheckScreen } from "../igst-check-screen";
 import { IncentiveTabs } from "../../shared";
-import { previousMonth } from "@/lib/api/tax-returns/logic";
+import { monthText, previousMonth, shiftMonth } from "@/lib/api/tax-returns/logic";
 
 const perms = vi.hoisted(() => ({ value: ["finance:read", "finance:write"] as string[] }));
-const nav = vi.hoisted(() => ({ search: "", replace: vi.fn() }));
+/** `replace` is the router: it changes the URL and, like Next, renders the screen again. */
+const nav = vi.hoisted(() => ({ search: "", onChange: null as null | (() => void), replace: vi.fn((url: string) => { nav.search = url.split("?")[1] ?? ""; nav.onChange?.(); }) }));
 vi.mock("@/lib/permissions", async (orig) => ({ ...(await orig<typeof import("@/lib/permissions")>()), usePermission: (p: string | string[]) => [p].flat().every((x) => perms.value.includes(x)) }));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/payments/incentives/igst-check",
@@ -25,7 +27,9 @@ vi.mock("next/navigation", () => ({
 }));
 
 const PERIOD = previousMonth(dayKey(Date.now()));
-const json = (body: object = { gstin: "24AAACE1234F1Z5" }) => JSON.stringify(body);
+const fp = (period: string) => `${period.slice(5)}${period.slice(0, 4)}`;
+/** A GSTR-1 as the mock reads it: the filing period and the GSTIN. */
+const json = (body: object = {}, period = PERIOD, gstin = MOCK_GSTIN) => JSON.stringify({ fp: fp(period), gstin, ...body });
 const gstr1 = (content = json(), name = "gstr1.json") => new File([content], name, { type: "application/json" });
 
 let qc: QueryClient;
@@ -49,7 +53,8 @@ beforeEach(() => {
   resetSetupMocks();
   perms.value = ["finance:read", "finance:write"];
   nav.search = "";
-  nav.replace.mockReset();
+  nav.replace.mockClear();
+  nav.onChange = null;
   window.history.replaceState(null, "", "/payments/incentives/igst-check");
   qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
 });
@@ -65,9 +70,10 @@ describe("upload (AC1)", () => {
     const { container } = open();
     await screen.findByText(/Version 1/);
     const upload = vi.spyOn(taxReturnsMock, "upload");
+    const check = vi.spyOn(taxReturnsMock, "check");
     const button = screen.getByRole("button", { name: "Upload GSTR-1" }) as HTMLButtonElement;
     expect(button.disabled).toBe(true);
-    choose(container, gstr1(json({ gstin: "24AAACE1234F1Z5", note: "second file" })));
+    choose(container, gstr1(json({ note: "second file" })));
     expect(screen.getByText(/Selected: gstr1\.json/)).toBeTruthy();
     expect(screen.getByText("Replaces version 1; the earlier version is kept.")).toBeTruthy();
     fireEvent.click(button);
@@ -76,7 +82,8 @@ describe("upload (AC1)", () => {
     await screen.findByText("GSTR-1 uploaded as version 2.");
     expect(upload).toHaveBeenCalledTimes(1);
     expect(upload.mock.calls[0]![1]).toBe("IN_GSTR1");
-    // the card shows the new version and the earlier one is listed
+    // the match is read again after the upload, and the card shows the new version
+    await waitFor(() => expect(check).toHaveBeenCalled());
     await screen.findByText(/Version 2/);
     expect(screen.getByText("Earlier versions (1)")).toBeTruthy();
   });
@@ -103,7 +110,7 @@ describe("upload (AC1)", () => {
   it("same file is already current", async () => {
     const { container } = open();
     await screen.findByText(/Version 1/);
-    const file = json({ gstin: "24AAACE1234F1Z5", note: "same" });
+    const file = json({ note: "same" });
     choose(container, gstr1(file));
     fireEvent.click(screen.getByRole("button", { name: "Upload GSTR-1" }));
     await screen.findByText("GSTR-1 uploaded as version 2.");
@@ -120,17 +127,22 @@ describe("upload (AC1)", () => {
     const cases: [string, Record<string, unknown>, string][] = [
       ["tax_return_too_large", {}, "That file is too large to upload."],
       ["tax_return_format", {}, "Only the GSTR-1 JSON from the GST portal can be uploaded; Excel files aren't accepted."],
-      ["tax_return_unreadable", { reason: "missing fp" }, "The file couldn't be read as a GSTR-1: missing fp"],
+      // the machine code in `reason` never reaches the user: the localised sentence is the problem's detail
+      ["tax_return_unreadable", { reason: "not_gstr1" }, "The file couldn't be read as a GSTR-1: backend text"],
       ["tax_return_kind_unknown", {}, "This kind of return isn't supported."],
-      ["tax_return_tax_id_unknown", {}, "This GSTIN isn't registered on any of your companies. Add it under Settings → Company → Registrations."],
-      ["tax_return_tax_id_ambiguous", {}, "This GSTIN is registered on more than one of your companies, so we can't tell which one the return belongs to."],
+      ["tax_return_tax_id_unknown", { tax_id: "27AAACE9999F1Z2" }, "The GSTIN 27AAACE9999F1Z2 isn't registered on any of your companies. Add it under Settings → Registrations.Open registrations"],
+      ["tax_return_tax_id_ambiguous", { tax_id: "27AAACE9999F1Z2" }, "The GSTIN 27AAACE9999F1Z2 is registered on more than one of your companies, so we can't tell which one the return belongs to."],
+      ["upload_conflict", {}, "Someone uploaded a GSTR-1 for this month at the same moment. Try again."],
     ];
     const upload = vi.spyOn(taxReturnsMock, "upload");
     for (const [code, details, text] of cases) {
       upload.mockRejectedValueOnce(mockError(422, "backend text", { code, ...details }));
       choose(container, gstr1());
       fireEvent.click(screen.getByRole("button", { name: "Upload GSTR-1" }));
-      expect((await screen.findByRole("alert", {}, { timeout: 2000 })).textContent).toBe(text);
+      const alert = await screen.findByRole("alert", {}, { timeout: 2000 });
+      expect(alert.textContent).toBe(text);
+      expect(alert.textContent).not.toContain("not_gstr1");
+      if (code === "tax_return_tax_id_unknown") expect(within(alert).getByRole("link", { name: "Open registrations" }).getAttribute("href")).toBe("/settings/registrations");
     }
     // an unknown code shows the backend's own detail, and nothing else changed (still version 1)
     upload.mockRejectedValueOnce(mockError(422, "The backend says no.", { code: "brand_new_code" }));
@@ -150,6 +162,63 @@ describe("upload (AC1)", () => {
     expect((screen.getByRole("button", { name: "Upload GSTR-1" }) as HTMLButtonElement).disabled).toBe(true);
     expect(upload).not.toHaveBeenCalled();
   });
+
+  it("a refused drop does not keep the earlier pick ready to send", async () => {
+    const { container } = open();
+    await screen.findByText(/Version 1/);
+    choose(container, gstr1());
+    expect(screen.getByText(/Selected: gstr1\.json/)).toBeTruthy();
+    choose(container, new File(["x"], "gstr1.xlsx", { type: "application/vnd.ms-excel" }));
+    await screen.findByRole("alert");
+    expect(screen.queryByText(/Selected:/)).toBeNull();
+    expect((screen.getByRole("button", { name: "Upload GSTR-1" }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("switches to the file's month, also when the file is already the current one", async () => {
+    const other = shiftMonth(PERIOD, -1);
+    const first = open();
+    nav.onChange = () => first.rerender(<IgstCheckScreen />);
+    const { container } = { container: first.container };
+    await screen.findByText(/Version 1/);
+    const file = gstr1(json({ note: "october" }, other));
+    choose(container, file);
+    fireEvent.click(screen.getByRole("button", { name: "Upload GSTR-1" }));
+    await screen.findByText(`That file is for ${monthText(other)}, so that month is shown now.`);
+    expect(nav.replace.mock.calls.at(-1)![0]).toContain(`period=${other}`);
+    expect(screen.getByText(`GSTR-1 for ${monthText(other)}`)).toBeTruthy();
+    // back on the first month, the same file is "already current" for its own month, and the screen follows it again
+    nav.search = `period=${PERIOD}`;
+    first.rerender(<IgstCheckScreen />);
+    choose(container, gstr1(json({ note: "october" }, other)));
+    fireEvent.click(screen.getByRole("button", { name: "Upload GSTR-1" }));
+    await screen.findByText(`This file is already the current version for ${monthText(other)}.`);
+    expect(nav.replace.mock.calls.at(-1)![0]).toContain(`period=${other}`);
+  });
+
+  it("clears the notice when the month changes", async () => {
+    const view = open();
+    await screen.findByText(/Version 1/);
+    choose(view.container, gstr1(json({ note: "x" })));
+    fireEvent.click(screen.getByRole("button", { name: "Upload GSTR-1" }));
+    await screen.findByText("GSTR-1 uploaded as version 2.");
+    nav.search = `period=${shiftMonth(PERIOD, -1)}`;
+    view.rerender(<IgstCheckScreen />);
+    await screen.findByText(`GSTR-1 for ${monthText(shiftMonth(PERIOD, -1))}`);
+    expect(screen.queryByText("GSTR-1 uploaded as version 2.")).toBeNull();
+  });
+
+  it("lists every GSTIN's current upload and does not claim to replace one when there are two", async () => {
+    const { container } = open();
+    await screen.findByText(/Version 1/);
+    choose(container, gstr1(json({ note: "second gstin" }, PERIOD, MOCK_GSTIN_2)));
+    fireEvent.click(screen.getByRole("button", { name: "Upload GSTR-1" }));
+    await screen.findByText("GSTR-1 uploaded as version 1.");
+    await waitFor(() => expect(screen.getAllByText(/^GSTIN 2[49]AAACE/).length).toBe(2));
+    expect(screen.getByText(new RegExp(`GSTIN ${MOCK_GSTIN_2}`))).toBeTruthy();
+    expect(screen.getByText(new RegExp(`GSTIN ${MOCK_GSTIN} `))).toBeTruthy();
+    choose(container, gstr1(json({ note: "third" })));
+    expect(screen.queryByText(/^Replaces version/)).toBeNull();
+  });
 });
 
 describe("match table (AC2)", () => {
@@ -158,7 +227,7 @@ describe("match table (AC2)", () => {
     await screen.findByText("7801234");
     const table = screen.getByRole("table");
     const bodyRows = within(table).getAllByRole("row").slice(1);
-    expect(bodyRows.map((r) => within(r).queryByText(/^(Matched|Mismatch|Missing from GSTR-1|Not in records)$/)?.textContent)).toEqual(["Mismatch", "Missing from GSTR-1", "Not in records", "Matched", "Matched"]);
+    expect(bodyRows.map((r) => within(r).queryByText(/^(Matched|Mismatch|Missing from GSTR-1|No GSTR-1 uploaded|Not in records)$/)?.textContent)).toEqual(["Mismatch", "Missing from GSTR-1", "No GSTR-1 uploaded", "Not in records", "Matched", "Matched"]);
     expect(within(table).getByText("EXP/26-27/041")).toBeTruthy();
     // "1 problem" and the GSTR-1 IGST with Indian grouping
     expect(within(table).getByText("1 problem")).toBeTruthy();
@@ -166,6 +235,31 @@ describe("match table (AC2)", () => {
     const summary = screen.getByRole("region", { name: "Match summary" });
     expect(within(summary).getByText("Matched").nextSibling?.textContent).toBe("2");
     expect(within(summary).getByText("Mismatch").nextSibling?.textContent).toBe("1");
+    // not in the API's counts: counted from the rows, and offered as a figure and a chip only when there are some
+    expect(within(summary).getByText("No GSTR-1 uploaded").nextSibling?.textContent).toBe("1");
+    expect(screen.getByRole("button", { name: /^No GSTR-1 uploaded/ })).toBeTruthy();
+  });
+
+  it("a shipping bill whose GSTIN has no return says which GSTIN", async () => {
+    open();
+    fireEvent.click((await screen.findByText("7801250")).closest('[role="row"]')!);
+    const panel = await screen.findByRole("dialog");
+    expect(within(panel).getByText("GSTIN 27AAACE9999F1Z2")).toBeTruthy();
+    expect(within(panel).getByText("Upload the GSTR-1 for this month to check this shipping bill.")).toBeTruthy();
+    expect(within(panel).getByRole("link", { name: "Open shipment" })).toBeTruthy();
+    expect(within(panel).getByRole("link", { name: "Open claim" })).toBeTruthy();
+    // the filter chip narrows to it
+    cleanup();
+    open(`period=${PERIOD}&qf=no_return_uploaded`);
+    await screen.findByText("7801250");
+    expect(screen.queryByText("7801234")).toBeNull();
+  });
+
+  it("our IGST is shown only where the amounts differ", async () => {
+    open();
+    await screen.findByText("7801230");
+    const matched = screen.getByText("7801230").closest('[role="row"]')!;
+    expect(within(matched as HTMLElement).getAllByText(/95,000\.00/).length).toBe(1);
   });
 
   it("filters by status", async () => {
@@ -194,6 +288,10 @@ describe("match table (AC2)", () => {
     expect(cells.textContent).toContain("EXP/26-27/041");
     expect(cells.textContent).toContain("SB005");
     expect(cells.textContent).toContain("Amend the invoice number in GSTR-1 Table 9A");
+    // explicit roles keep the table a table when the phone layout restyles it
+    expect(diff.querySelector('thead[role="rowgroup"]')).toBeTruthy();
+    expect(within(diff).getAllByRole("columnheader").length).toBe(5);
+    expect(within(cells).getAllByRole("cell").length).toBe(4);
     expect(within(panel).getByRole("link", { name: "Open shipment" }).getAttribute("href")).toMatch(/^\/shipments\/.+/);
     expect(within(panel).getByRole("link", { name: "Open claim" }).getAttribute("href")).toMatch(/^\/payments\/incentives\?id=.+/);
   });
@@ -213,11 +311,11 @@ describe("versions (AC3)", () => {
     const { container } = open();
     await screen.findByText(/Version 1/);
     expect(screen.queryByText(/^Earlier versions/)).toBeNull();
-    choose(container, gstr1(json({ gstin: "24AAACE1234F1Z5", n: 2 })));
+    choose(container, gstr1(json({ n: 2 })));
     fireEvent.click(screen.getByRole("button", { name: "Upload GSTR-1" }));
     const summary = await screen.findByText("Earlier versions (1)");
     fireEvent.click(summary);
-    expect(screen.getByText(new RegExp(`^Version 1 · GSTR1_24AAACE1234F1Z5_.*\\.json · uploaded `))).toBeTruthy();
+    expect(screen.getByText(new RegExp(`^Version 1 · 24AAACE1234F1Z5 · GSTR1_24AAACE1234F1Z5_.*\\.json · uploaded `))).toBeTruthy();
   });
 });
 
@@ -233,6 +331,8 @@ describe("states (AC4)", () => {
     // no upload for the month
     open("period=2020-03");
     expect(await screen.findByText("No GSTR-1 uploaded for March 2020")).toBeTruthy();
+    // nothing to filter in a month without an upload
+    expect(screen.queryByRole("button", { name: /^Mismatch/ })).toBeNull();
     expect(screen.getByRole("button", { name: "Upload GSTR-1" })).toBeTruthy();
     expect(screen.queryByRole("table")).toBeNull();
     view_cleanup();
@@ -280,6 +380,26 @@ describe("states (AC4)", () => {
     // the tab is not offered either
     expect(screen.getByRole("link", { name: "Scrips" })).toBeTruthy();
     expect(screen.queryByRole("link", { name: "IGST refund check" })).toBeNull();
+  });
+
+  it("a future month in the URL falls back to the default month", async () => {
+    open("period=2999-01");
+    expect(await screen.findByText(`GSTR-1 for ${monthText(PERIOD)}`)).toBeTruthy();
+  });
+
+  it("a failed pack request is an error, not 'not available in your country'", async () => {
+    setApiMode("http");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ title: "Server error", status: 500 }), { status: 500, headers: { "content-type": "application/problem+json" } })));
+    open();
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(screen.queryByText("The IGST refund check isn't available in your country")).toBeNull();
+  });
+
+  it("keeps the tab while the pack loads, so it does not pop in", async () => {
+    setCurrentDemo("demo_owner", "org_demo_harbourline");
+    render(<IncentiveTabs />, { wrapper: Providers });
+    expect(screen.getByRole("link", { name: "IGST refund check" })).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole("link", { name: "IGST refund check" })).toBeNull());
   });
 
   it("offers the tab in India", async () => {

@@ -507,7 +507,7 @@
     "alreadyCurrent": "Tệp này đã là phiên bản hiện tại.",
     "otherMonth": "Tệp đó thuộc {month}, nên tháng đó được hiển thị.",
     "earlierVersions": "Các phiên bản trước ({count})",
-    "earlierItem": "Phiên bản {version} · {filename} · tải lên {when}",
+    "earlierItem": "Phiên bản {version} · {gstin} · {filename} · tải lên {when}",
     "status": {
       "matched": "Khớp",
       "mismatch": "Không khớp",
@@ -560,9 +560,12 @@
       "unreadable": "Không đọc được tệp này như một GSTR-1.",
       "unreadableReason": "Không đọc được tệp này như một GSTR-1: {reason}",
       "kindUnknown": "Loại tờ khai thuế này chưa được hỗ trợ.",
-      "taxIdUnknown": "GSTIN này chưa được đăng ký ở công ty nào của bạn. Hãy thêm tại Cài đặt → Công ty → Đăng ký.",
-      "taxIdAmbiguous": "GSTIN này được đăng ký ở nhiều hơn một công ty của bạn, nên không thể xác định tờ khai thuộc công ty nào.",
-      "generic": "Tải lên chưa hoàn tất. Hãy thử lại."
-    }
+      "taxIdUnknown": "GSTIN {taxId} chưa được đăng ký ở công ty nào của bạn. Hãy thêm tại Cài đặt → Đăng ký.",
+      "taxIdAmbiguous": "GSTIN {taxId} được đăng ký ở nhiều hơn một công ty của bạn, nên không thể xác định tờ khai thuộc công ty nào.",
+      "generic": "Tải lên chưa hoàn tất. Hãy thử lại.",
+      "conflict": "Có người vừa tải lên GSTR-1 của tháng này cùng lúc. Hãy thử lại."
+    },
+    "alreadyCurrentMonth": "Tệp này đã là phiên bản hiện tại của {month}.",
+    "openRegistrations": "Mở mục đăng ký"
   }
 }
