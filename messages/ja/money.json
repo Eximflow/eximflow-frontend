@@ -560,6 +560,21 @@
       "fx": "為替差益・差損",
       "incentives": "輸出インセンティブ",
       "other": "その他"
+    },
+    "reasons": {
+      "money_track_open": "入金がまだ完了していません",
+      "invoice_unpaid": "未払いの請求書があります",
+      "incentive_not_credited": "請求済みでまだ入金されていないインセンティブがあります",
+      "actual_missing": "まだ請求されていない費用があります",
+      "other": "ほかにも未完了の項目があります"
+    },
+    "fxGain": "為替差益",
+    "fxLoss": "為替差損",
+    "unconverted": "為替レートがまだない金額があり、これらの数値から除外しています。",
+    "summary": {
+      "title": "利益率",
+      "openFull": "利益率の詳細を開く",
+      "empty": "出荷を請求すると、利益率が表示されます。"
     }
   },
   "rules": {

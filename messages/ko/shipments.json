@@ -412,7 +412,8 @@
       "gross": "총중량",
       "volume": "부피",
       "value": "금액",
-      "marks": "화인 및 번호"
+      "marks": "화인 및 번호",
+      "taxRate": "세율"
     },
     "totals": {
       "title": "합계",
@@ -440,8 +441,12 @@
       "net_over_gross": "순중량이 총중량보다 큽니다.",
       "negative": "음수일 수 없습니다.",
       "not_a_number": "숫자를 입력하세요.",
-      "hs_code_format": "HS 코드는 3204.17 또는 32041700처럼 6~10자리 숫자입니다."
-    }
+      "hs_code_format": "HS 코드는 3204.17 또는 32041700처럼 6~10자리 숫자입니다.",
+      "tax_rate_range": "0에서 100 사이의 세율을 소수점 4자리까지 입력하세요"
+    },
+    "taxRateLabel": "세율 %",
+    "taxRateHint": "귀하의 국가에서 이 물품에 적용되는 GST, 부가가치세 또는 판매세율",
+    "taxRateNotStated": "기재되지 않음"
   },
   "milestones": {
     "addTitle": "마일스톤 추가",
@@ -1021,7 +1026,6 @@
     },
     "marginCosted": "원가 기준 마진",
     "marginActual": "현재까지 마진",
-    "needsRate": "환율 필요",
     "importNote": "수입 미지급금은 구매 미지급 내역이 도입될 때까지 직접 기록합니다. 금액은 {state} 상태입니다. 상태 변경에서 옮기세요.",
     "scroll": "표, 좌우로 스크롤"
   },

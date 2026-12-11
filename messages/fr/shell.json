@@ -129,7 +129,8 @@
     "onHold": "Suspendu",
     "create": "Créer un espace de travail",
     "switched": "Vous êtes passé à {name}",
-    "switchFailed": "Impossible de passer à {name}. Réessayez."
+    "switchFailed": "Impossible de passer à {name}. Réessayez.",
+    "demoFallback": "Connecté en tant que propriétaire : le rôle {role} n'existe pas dans cet espace de travail de démonstration"
   },
   "topbar": {
     "breadcrumb": "Fil d’Ariane",

@@ -129,7 +129,8 @@
     "onHold": "일시 중지됨",
     "create": "워크스페이스 만들기",
     "switched": "{name}(으)로 전환했습니다",
-    "switchFailed": "{name}(으)로 전환하지 못했습니다. 다시 시도하세요."
+    "switchFailed": "{name}(으)로 전환하지 못했습니다. 다시 시도하세요.",
+    "demoFallback": "소유자로 로그인했습니다. 이 데모 워크스페이스에는 {role} 역할이 없습니다"
   },
   "topbar": {
     "breadcrumb": "위치 경로",

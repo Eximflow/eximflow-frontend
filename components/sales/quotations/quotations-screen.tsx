@@ -3,6 +3,7 @@
 // QUO-01 Quotations — every live quotation by status, buyer and validity; what's expiring.
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { AiMark } from "@/components/ai";
 import { Board, type BoardColumn } from "@/components/views";
 import { ListPage, DataTable, DateText, NotStated, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { useShortcut } from "@/components/shell/shortcuts";
@@ -60,7 +61,12 @@ export function QuotationsScreen() {
   usePaletteAction(access.canWrite ? { id: "sales-new-quotation", label: t("actions.newQuotation"), keywords: t("palette.newQuotationKw"), icon: "plus", run: newQuotation } : null);
 
   const columns: TableColumn<QuotationRow>[] = [
-    { id: "ref", header: t("cols.ref"), kind: "ref", value: (r) => r.ref, cell: (r) => <span className="mono text-[12.5px] font-medium text-ink">{refOf(r)}</span>, card: "title", hideable: false },
+    { id: "ref", header: t("cols.ref"), kind: "ref", value: (r) => r.ref, cell: (r) => (
+        <span className="inline-flex items-center gap-1.5">
+          <span className="mono text-[12.5px] font-medium text-ink">{refOf(r)}</span>
+          {r.source_approval_id && <AiMark size={14} title={t("quotation.fromPurserMark")} />}
+        </span>
+      ), card: "title", hideable: false },
     { id: "buyer", header: t("fields.buyer"), kind: "party", value: (r) => r.customer_name, cell: (r) => <BuyerChip id={r.customer_id} name={r.customer_name} size="sm" />, card: "subtitle" },
     { id: "status", header: t("cols.status"), kind: "status", value: (r) => r.status, cell: (r) => <SalesStatus status={r.status} />, card: "badge" },
     { id: "total", header: t("fields.total"), kind: "money", value: (r) => r.total_amount, cell: (r) => (r.total_amount ? <Amount amount={r.total_amount} currency={r.currency} size="sm" /> : <span className="text-[12.5px] text-warn-ink">{t("quotation.pricingIncomplete")}</span>), card: "meta" },
@@ -134,7 +140,10 @@ export function QuotationsScreen() {
               renderCard={(r) => (
                 <>
                   <span className="flex items-center justify-between gap-2">
-                    <span className="mono text-[12px] font-medium text-ink-3">{refOf(r)}</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="mono text-[12px] font-medium text-ink-3">{refOf(r)}</span>
+                      {r.source_approval_id && <AiMark size={13} title={t("quotation.fromPurserMark")} />}
+                    </span>
                     {r.total_amount ? <Amount amount={r.total_amount} currency={r.currency} size="sm" /> : <span className="text-[11.5px] text-warn-ink">{t("quotation.pricingIncomplete")}</span>}
                   </span>
                   <span className="line-clamp-2 text-[13px] font-medium leading-tight">{r.customer_name}</span>

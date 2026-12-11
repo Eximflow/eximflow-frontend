@@ -240,6 +240,7 @@ const IDENTICAL: Record<string, string> = {
   "money.forward.statusLabel": "Status",
   "money.costs.vendor": "Vendor",
   "money.margin.margin": "Margin",
+  "money.margin.summary.title": "Margin",
   "money.licences.create.itemUnit": "Unit",
   "money.supplierBills.statusLabel": "Status",
   "proceeds.realisation.statusLabel": "Status",

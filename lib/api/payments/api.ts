@@ -48,6 +48,7 @@ export interface PaymentsApi {
   // --- #79
   transitionVendorBill(id: string, body: VendorBillTransitionInput, version: number): Promise<VendorBill>;
   // --- end #79
-  // MRG-01 `// MOCK: GET /shipments/{id}/margin`
+  // MRG-01 / SHP-03i / SO-02f
   shipmentMargin(shipmentId: string): Promise<ShipmentMargin>;
+  salesOrderMargin(salesOrderId: string): Promise<ShipmentMargin>;
 }

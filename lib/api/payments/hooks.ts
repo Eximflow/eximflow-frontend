@@ -33,6 +33,7 @@ export const paymentKeys = {
   vendorBills: (q: VendorBillQuery) => ["money", "vendor-bills", q] as const,
   vendorBill: (id: string) => ["money", "vendor-bills", "detail", id] as const,
   margin: (shipmentId: string) => ["money", "margin", shipmentId] as const,
+  orderMargin: (salesOrderId: string) => ["money", "margin", "order", salesOrderId] as const,
 };
 
 /** PAY-01. */
@@ -138,8 +139,12 @@ export function useTransitionVendorBill() {
 }
 // --- end #79
 
-// ---------------------------------------------------------------- MRG-01 shipment margin (MOCK endpoint)
+// ---------------------------------------------------------------- MRG-01 margin (shipment and sales order)
 
-export function useShipmentMargin(shipmentId: string | null | undefined) {
-  return useQuery({ queryKey: paymentKeys.margin(shipmentId ?? ""), queryFn: () => paymentsApi.shipmentMargin(shipmentId as string), enabled: !!shipmentId });
+export function useShipmentMargin(shipmentId: string | null | undefined, opts?: { enabled?: boolean }) {
+  return useQuery({ queryKey: paymentKeys.margin(shipmentId ?? ""), queryFn: () => paymentsApi.shipmentMargin(shipmentId as string), enabled: !!shipmentId && opts?.enabled !== false });
+}
+
+export function useSalesOrderMargin(salesOrderId: string | null | undefined, opts?: { enabled?: boolean }) {
+  return useQuery({ queryKey: paymentKeys.orderMargin(salesOrderId ?? ""), queryFn: () => paymentsApi.salesOrderMargin(salesOrderId as string), enabled: !!salesOrderId && opts?.enabled !== false });
 }

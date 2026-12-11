@@ -14,12 +14,16 @@ import { useT } from "@/lib/i18n";
 import { Pill } from "@/components/ui";
 import { LogoMark } from "@/components/shell/logo";
 import { opsKeys } from "@/lib/api/ops/insights";
+import { usePendingSignups } from "@/lib/api/ops/signups";
 import { OperatorGate, useLeaveConsole, useOperator } from "./operator-gate";
 
 type NavKey = "insights" | "credits" | "signups" | "workspaces";
 
 /** Console sections, in nav order. Add a row when its screen lands. */
-export const OPS_NAV: readonly { key: NavKey; href: string }[] = [{ key: "insights", href: "/ops/insights" }];
+export const OPS_NAV: readonly { key: NavKey; href: string }[] = [
+  { key: "insights", href: "/ops/insights" },
+  { key: "signups", href: "/ops/signups" },
+];
 
 export function OpsConsole({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
@@ -58,6 +62,7 @@ function ConsoleFrame({ children }: { children: ReactNode }) {
                   )}
                 >
                   {t(`console.nav.${item.key}`)}
+                  {item.key === "signups" && <PendingBadge />}
                 </Link>
               );
             })}
@@ -71,6 +76,20 @@ function ConsoleFrame({ children }: { children: ReactNode }) {
       </header>
       <main className="mx-auto w-full max-w-[1320px] px-4 py-6 shell:px-8">{children}</main>
     </div>
+  );
+}
+
+/** Pending sign-ups waiting for a decision (nothing while loading, failed or zero). */
+function PendingBadge() {
+  const t = useT("ops");
+  const pending = usePendingSignups();
+  const n = pending.data?.length ?? 0;
+  if (n === 0) return null;
+  return (
+    <span data-testid="ops-signups-badge" className="ms-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-warn-tint px-1.5 text-[11.5px] font-semibold tabular-nums text-warn-ink">
+      <span aria-hidden="true">{n}</span>
+      <span className="sr-only">{t("console.nav.signupsPending", { count: n })}</span>
+    </span>
   );
 }
 

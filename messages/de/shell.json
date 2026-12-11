@@ -129,7 +129,8 @@
     "onHold": "Angehalten",
     "create": "Arbeitsbereich anlegen",
     "switched": "Zu {name} gewechselt",
-    "switchFailed": "Wechsel zu {name} nicht möglich. Versuchen Sie es erneut."
+    "switchFailed": "Wechsel zu {name} nicht möglich. Versuchen Sie es erneut.",
+    "demoFallback": "Als Inhaber angemeldet: Die Rolle {role} gibt es in diesem Demo-Arbeitsbereich nicht"
   },
   "topbar": {
     "breadcrumb": "Navigationspfad",
