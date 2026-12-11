@@ -291,6 +291,7 @@
     "done": "Message taken back. Nothing was sent."
   },
   "composer": {
+    "outOfDate": "{name} is out of date. Reissue it first, or send as is.",
     "title": "New message",
     "replyTitle": "Reply",
     "channel": "Channel",

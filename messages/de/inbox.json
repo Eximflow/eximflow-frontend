@@ -291,6 +291,7 @@
     "done": "Nachricht zurückgenommen. Nichts wurde gesendet."
   },
   "composer": {
+    "outOfDate": "{name} ist veraltet. Stellen Sie es zuerst neu aus oder senden Sie es unverändert.",
     "title": "Neue Nachricht",
     "replyTitle": "Antworten",
     "channel": "Kanal",

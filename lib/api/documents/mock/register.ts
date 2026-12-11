@@ -92,6 +92,9 @@ export function registerDocumentsMockOps(): void {
   def("get_generated_document", ({ path }) => ok(m.generated(path!.generated_document_id)));
   def("generated_document_html", ({ path }) => ok(m.generatedHtml(path!.generated_document_id)));
   def("export_generated_document", ({ path, query }) => ok(m.exportGenerated(path!.generated_document_id, query!.format)));
+  // #229 out-of-date start
+  def("reissue_generated_document", ({ path, body, ifMatch, idempotencyKey }) => ok(m.reissue(path!.generated_document_id, body ?? {}, { ifMatch, idempotencyKey: idempotencyKey || undefined })));
+  // #229 out-of-date end
   def("get_document_data", ({ path }) => ok(m.data(path!.document_id)));
   def("update_document_data", ({ path, body, ifMatch }) => ok(m.updateData(path!.document_id, body!, { ifMatch })));
   def("finalize_document", ({ path }) => ok(m.finalize(path!.document_id)));

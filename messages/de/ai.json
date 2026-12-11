@@ -315,6 +315,7 @@
     "on": "Plant und schlägt vor; alles, was nach außen geht, wartet auf Freigabe, sofern Sie es nicht erlaubt haben."
   },
   "approvals": {
+    "outOfDate": "Veraltet",
     "title": "Wartet auf Sie",
     "empty": "Nichts wartet auf Sie.",
     "emptyHint": "Neue Vorschläge der KI erscheinen hier, sobald sie eingehen.",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation}: „{action}“ fragt vor dem Senden jetzt immer nach",
       "reported": "Danke, als falsch gemeldet.",
       "demotedToastTo": "{automation}: „{action}“ an {recipient} fragt vor dem Senden jetzt immer nach"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {# Dokument in einem angehängten Satz ist veraltet} other {# Dokumente in einem angehängten Satz sind veraltet}}"
   },
   "runs": {
     "title": "KI-Läufe",

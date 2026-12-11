@@ -380,6 +380,22 @@
       "declined": "Pedido recusado",
       "readyReported": "Carga pronta informada",
       "changed": "Este pedido mudou. Recarregue para ver a versão mais recente."
+    },
+    "notInvitedTitle": "Esta conta não tem acesso ao portal",
+    "notInvited": "Entre com o endereço de e-mail para o qual seu convite foi enviado ou peça à empresa que convidou você para enviar um novo convite.",
+    "signInAgainTitle": "Entre novamente",
+    "signInAgain": "Não foi possível confirmar seu login. Saia e entre novamente com o endereço de e-mail para o qual seu convite foi enviado.",
+    "chooser": {
+      "title": "Portal de qual empresa?",
+      "body": "Mais de uma empresa convidou você. Escolha de quem abrir os embarques e pedidos; você pode trocar depois no menu da sua conta.",
+      "listLabel": "Empresas que convidaram você",
+      "switch": "Trocar de empresa"
+    },
+    "signIn": {
+      "title": "Entrar no portal",
+      "body": "Use o endereço de e-mail para o qual seu convite foi enviado. É novo por aqui? Você pode criar sua conta na mesma etapa.",
+      "unavailableTitle": "O login não está disponível aqui",
+      "unavailable": "Esta cópia do EximFlow não tem login para pessoas de fora. Abra o link do e-mail de convite."
     }
   },
   "common": {

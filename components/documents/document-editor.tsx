@@ -42,6 +42,10 @@ import { useLanguageName } from "./generate-dialog";
 import { FinalizeDialog, ReviseDialog } from "./lifecycle-dialogs";
 import { GeneratedStatusText, HtmlSheet, docTitle, guardText, useDocT, useErrorCopy, usePerms, useTypeNames, VersionChip } from "./shared";
 import { VersionDiff, VersionHistory } from "./versions";
+// #229 out-of-date
+import { REISSUE_NOT_SUPPORTED } from "@/lib/api/documents/logic";
+import { DroppedChangesNote, OutOfDateBanner, ReissueDialog } from "./out-of-date";
+import { usePermission } from "@/lib/permissions";
 
 type Kind = "text" | "lines" | "long" | "date" | "number";
 interface FieldDef {
@@ -156,7 +160,7 @@ function Editor({ doc, data }: { doc: DocumentDetail; data: DocumentData }) {
   const [conflict, setConflict] = useState(false);
   const [tab, setTab] = useState<"edit" | "changes" | "versions" | "compare">("edit");
   const [pane, setPane] = useState<"data" | "preview">("data");
-  const [dialog, setDialog] = useState<"finalize" | "revise" | null>(null);
+  const [dialog, setDialog] = useState<"finalize" | "revise" | "reissue" | null>(null);
   const [focusPath, setFocusPath] = useState<string | null>(null);
   const [aiSuggested, setAiSuggested] = useState<Record<string, string>>({});
   const form = useRef<HTMLDivElement>(null);
@@ -175,6 +179,12 @@ function Editor({ doc, data }: { doc: DocumentDetail; data: DocumentData }) {
   const readOnly = !editGuard.ok;
   const finalizeGuard: Guard = canFinalize(doc, { generated: { findings: data.findings, status: data.status }, permissions: perms });
   const reviseGuard = canRevise(doc, perms);
+  // #229 out-of-date start: Reissue is for any issued, current version (not labels); the banner needs the flag
+  const canWriteDocs = usePermission("documents:write");
+  const g229 = generated.data;
+  const canReissue = canWriteDocs && !!g229 && g229.status === "issued" && doc.is_current && !doc.archived_at && !REISSUE_NOT_SUPPORTED.has(g229.document_type_code);
+  const outOfDate = !!g229 && g229.out_of_date && g229.status === "issued" && doc.is_current;
+  // #229 out-of-date end
   const blocking = data.findings.filter((f) => f.severity === "blocking");
   const changed = new Set(Object.keys(overrides));
   useUnsavedWork(`document-data-${doc.id}`, dirty ? { overrides, reason } : null);
@@ -246,6 +256,8 @@ function Editor({ doc, data }: { doc: DocumentDetail; data: DocumentData }) {
   const exportFormats = EXPORTABLE[data.document_type_code] ?? [];
   const more: MenuEntry[] = [
     { key: "viewer", label: t("editor.openViewer"), icon: <IconEye size={14} />, onSelect: () => router.push(`/documents/${doc.id}`) },
+    // #229 out-of-date: in the menu unless the banner already offers it as the primary action
+    ...(canReissue && !outOfDate ? [{ key: "reissue", label: t("outOfDate.reissue"), icon: <IconUndo size={14} />, onSelect: () => setDialog("reissue") }] : []),
     ...exportFormats.map((f) => ({
       key: f,
       label: t(`editor.export.${f}`),
@@ -468,6 +480,10 @@ function Editor({ doc, data }: { doc: DocumentDetail; data: DocumentData }) {
           )}
         </div>
       )}
+      {/* #229 out-of-date start */}
+      {outOfDate && g229 && <OutOfDateBanner generated={g229} onReissue={canReissue ? () => setDialog("reissue") : undefined} />}
+      <DroppedChangesNote key={doc.id} documentId={doc.id} />
+      {/* #229 out-of-date end */}
       {generated.data?.ai_explanation && (
         <p className="m-0 flex items-start gap-2 border-b border-line-soft bg-ai-tint px-4 py-2 text-[12.5px] leading-[18px] text-ink-2 md:px-5">
           <AiMark size={13} className="mt-0.5 shrink-0" />
@@ -492,6 +508,8 @@ function Editor({ doc, data }: { doc: DocumentDetail; data: DocumentData }) {
 
       {dialog === "finalize" && <FinalizeDialog doc={doc} title={title} guard={finalizeGuard} onClose={() => setDialog(null)} onDone={() => router.push(`/documents/${doc.id}`)} onShowFindings={() => setTab("edit")} />}
       {dialog === "revise" && <ReviseDialog doc={doc} title={title} onClose={() => setDialog(null)} />}
+      {/* #229 out-of-date */}
+      {dialog === "reissue" && g229 && <ReissueDialog generated={g229} title={title} onClose={() => setDialog(null)} />}
       {conflict && (
         <Dialog
           open

@@ -315,6 +315,7 @@
     "on": "Lập kế hoạch và đề xuất; việc gửi ra ngoài chờ phê duyệt trừ khi bạn đã cho phép."
   },
   "approvals": {
+    "outOfDate": "Đã lỗi thời",
     "title": "Đang chờ bạn",
     "empty": "Không có gì đang chờ bạn.",
     "emptyHint": "Đề xuất mới từ AI sẽ hiện ở đây khi có.",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation}: “{action}” giờ sẽ luôn hỏi trước khi gửi",
       "reported": "Cảm ơn, đã báo là sai.",
       "demotedToastTo": "{automation}: “{action}” gửi đến {recipient} giờ sẽ luôn hỏi trước khi gửi"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {# chứng từ trong bộ đính kèm đã lỗi thời} other {# chứng từ trong bộ đính kèm đã lỗi thời}}"
   },
   "runs": {
     "title": "Các lần chạy AI",

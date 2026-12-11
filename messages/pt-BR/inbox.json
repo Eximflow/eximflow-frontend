@@ -291,6 +291,7 @@
     "done": "Mensagem retirada. Nada foi enviado."
   },
   "composer": {
+    "outOfDate": "{name} está desatualizado. Reemita-o primeiro ou envie assim mesmo.",
     "title": "Nova mensagem",
     "replyTitle": "Responder",
     "channel": "Canal",

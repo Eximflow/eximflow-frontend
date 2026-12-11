@@ -4,6 +4,8 @@ import { setRiskMockActor } from "@/lib/api/risk";
 import { resetShareLinksMock, shareLinksApi, DEMO_SHARE_TOKENS } from "@/lib/api/share-links";
 import { PARTIES, SHIPMENTS } from "@/lib/api/risk/mock/world";
 import { EXTERNAL_USER_IDS, portalsApi, resetPortalsMock, setPortalMockViewer } from "../index";
+import { PORTAL_MOCK_SCENARIOS, PORTAL_MOCK_WORKSPACES } from "../mock/state";
+import { setPortalWorkspace, workspacesFrom } from "../portal-workspace";
 
 async function fails(p: Promise<unknown>): Promise<ApiError> {
   try {
@@ -92,10 +94,38 @@ describe("the portal (outside person)", () => {
   });
 
   it("suspended and revoked accounts are refused", async () => {
+    // The API's codes (backend app/core/portal.py): paused and removed accounts both read "access paused".
     setPortalMockViewer(EXTERNAL_USER_IDS.supplierPe);
-    expect((await fails(portalsApi.me())).code).toBe("portal_suspended");
+    expect((await fails(portalsApi.me())).code).toBe("portal_access_suspended");
     setPortalMockViewer(EXTERNAL_USER_IDS.archived);
-    expect((await fails(portalsApi.me())).kind).toBe("unauthenticated");
+    const removed = await fails(portalsApi.me());
+    expect(removed.code).toBe("portal_access_suspended");
+    expect(removed.status).toBe(403);
+  });
+
+  it("demo scenarios: no portal access, and a choice between two companies (#95)", async () => {
+    window.history.pushState({}, "", "/portal");
+    setPortalMockViewer(PORTAL_MOCK_SCENARIOS.notInvited);
+    expect((await fails(portalsApi.me())).code).toBe("portal_not_invited");
+
+    setPortalMockViewer(PORTAL_MOCK_SCENARIOS.severalWorkspaces);
+    const choose = await fails(portalsApi.me());
+    expect(choose.status).toBe(409);
+    expect(choose.code).toBe("portal_workspace_required");
+    expect(workspacesFrom(choose.problem.details)).toEqual(PORTAL_MOCK_WORKSPACES.map((w) => ({ id: w.id, name: w.name })));
+    try {
+      setPortalWorkspace(PORTAL_MOCK_WORKSPACES[1].id);
+      const me = await portalsApi.me();
+      expect(me.workspace.name).toBe("Nordhafen Handel (demo)");
+      expect(me.user.id).toBe(EXTERNAL_USER_IDS.forwarderDe);
+      expect((await portalsApi.listShipments({})).items.map((x) => x.ref)).toEqual(["EXP-2026-0412"]);
+      setPortalWorkspace(PORTAL_MOCK_WORKSPACES[0].id);
+      expect((await portalsApi.me()).workspace.name).toBe("Meridian Exports (demo)");
+      setPortalWorkspace("0190f0d4-9300-7000-9000-0000000000ff");
+      expect((await fails(portalsApi.me())).code).toBe("portal_not_invited");
+    } finally {
+      setPortalWorkspace(null);
+    }
   });
 
   it("an invited person becomes active on first visit", async () => {

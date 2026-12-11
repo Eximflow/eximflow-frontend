@@ -42,6 +42,9 @@ export const mockDocumentsApi: DocumentsApi = {
   generatedList: (filters, opts = {}) => run(() => s.listGenerated(filters, opts.cursor, opts.limit)),
   generated: (id) => run(() => s.getGenerated(id)),
   generatedHtml: (id) => run(() => s.generatedHtml(id)),
+  // #229 out-of-date start
+  reissue: (id, body, opts) => run(() => s.reissueGenerated(id, body, opts.ifMatch, opts.idempotencyKey)),
+  // #229 out-of-date end
   exportGenerated: (id, format) => run(() => s.exportGenerated(id, format)),
   data: (id) => run(() => s.getData(id)),
   updateData: (id, body, opts) => run(() => s.updateData(id, body, opts.ifMatch)),
