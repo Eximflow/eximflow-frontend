@@ -16,24 +16,34 @@ export function safeRedirect(url: string | null | undefined): string | null {
   return url && /^https:\/\//i.test(url) ? url : null;
 }
 
-/** The connections a save can go to: active and with a root folder chosen. */
+/** Active connections (the shipment folder may still be missing: the save dialog says so). */
 export const savable = (providers: readonly DriveProviderStatus[]): DriveConnection[] =>
   providers.flatMap((p) => (p.connection && p.connection.status === "active" ? [p.connection] : []));
 
-export type SyncView = "none" | "waiting" | "saved" | "scheduled";
+/** Connections that still exist. The backend keeps a shipment's sync records after a disconnect or reconnect. */
+export const liveConnectionIds = (providers: readonly DriveProviderStatus[]): Set<string> =>
+  new Set(providers.flatMap((p) => (p.connection && p.connection.status !== "disconnected" ? [p.connection.id] : [])));
 
-/** The state the shipment documents tab shows: nothing yet, waiting for approval, saved (with time) or queued. */
-export function syncView(sync: ShipmentDriveSync | null | undefined): SyncView {
+export type SyncView = "none" | "waiting" | "saved" | "scheduled" | "empty";
+
+/**
+ * The state the shipment documents tab shows: nothing yet, waiting for approval, saved (with time), uploading, or
+ * "nothing to save" (a save that found no final documents: `up_to_date` with no sync time yet).
+ * `justScheduled` is the answer to the save that was just made (`scheduled` before any upload row exists).
+ */
+export function syncView(sync: ShipmentDriveSync | null | undefined, justScheduled = false): SyncView {
   if (!sync) return "none";
   if (sync.pending_approval_ids.length > 0) return "waiting";
-  return sync.last_synced_at ? "saved" : "scheduled";
+  if (sync.uploads.some((u) => u.status === "uploading")) return "scheduled";
+  if (sync.last_synced_at) return "saved";
+  return justScheduled ? "scheduled" : "empty";
 }
 
 export const failedUploads = (sync: ShipmentDriveSync) => sync.uploads.filter((u) => u.status === "failed");
 
-/** The first sync a shipment has, preferring one that is waiting. */
-export function pickSync(syncs: readonly ShipmentDriveSync[], connectionId?: string | null): ShipmentDriveSync | null {
-  const own = connectionId ? syncs.filter((s) => s.connection_id === connectionId) : [...syncs];
+/** The shipment's sync on a connection that still exists (a record of a disconnected one is dead), preferring one that is waiting. */
+export function pickSync(syncs: readonly ShipmentDriveSync[], live: ReadonlySet<string>, connectionId?: string | null): ShipmentDriveSync | null {
+  const own = syncs.filter((s) => live.has(s.connection_id) && (!connectionId || s.connection_id === connectionId));
   return own.find((s) => s.pending_approval_ids.length > 0) ?? own[0] ?? null;
 }
 

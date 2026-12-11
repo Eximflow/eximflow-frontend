@@ -67,7 +67,7 @@ describe("drives http adapter", () => {
   });
 
   it("ac3_import: sends the file and the upload form's metadata", async () => {
-    await drivesApi().importFile({ connection_id: "c1", file_id: "file-po", document_type_code: "PO", doc_number: "4471", shipment_id: "s1" });
-    expect(last()).toMatchObject({ url: `${BASE}/documents/import-from-drive`, method: "POST", body: { connection_id: "c1", file_id: "file-po", document_type_code: "PO", doc_number: "4471", shipment_id: "s1", source: "received" } });
+    await drivesApi().importFile({ connection_id: "c1", file_id: "file-po", file_name: "Meridian_PO_4471.pdf", document_type_code: "PO", doc_number: "4471", shipment_id: "s1" });
+    expect(last()).toMatchObject({ url: `${BASE}/documents/import-from-drive`, method: "POST", body: { connection_id: "c1", file_id: "file-po", file_name: "Meridian_PO_4471.pdf", document_type_code: "PO", doc_number: "4471", shipment_id: "s1", source: "received" } });
   });
 });

@@ -2030,7 +2030,7 @@
     },
     "tileHelp": "Salva i documenti finali delle tue spedizioni su {name} e scegli i file da lì quando carichi.",
     "connect": "Collega {name}",
-    "openAgain": "Riapri l'accesso",
+    "openAgain": "Riavvia l'accesso",
     "reconnect": "Ricollega",
     "finishHint": "Completa l'accesso a {name} nella nuova scheda. Questa pagina si aggiorna da sola.",
     "reconnectHint": "{name} non risponde più. Ricollega per continuare a salvare i documenti.",
@@ -2061,7 +2061,6 @@
       "description": "Documenti finali di questa spedizione, salvati sulla tua unità.",
       "action": "Salva sull'unità",
       "none": "Ancora nulla salvato su un'unità.",
-      "noDrive": "Nessuna unità collegata.",
       "openIntegrations": "Apri integrazioni",
       "openApprovals": "Apri approvazioni",
       "waiting": "In attesa di approvazione",
@@ -2080,12 +2079,16 @@
       "where": "Vanno su {provider}: {folder} / anno / riferimento della spedizione.",
       "rootMissing": "Scegli prima in Integrazioni la cartella per le spedizioni.",
       "submit": "Il primo salvataggio di una spedizione richiede un'approvazione.",
-      "approvalNote": "Salva"
+      "approvalNote": "Salva",
+      "again": "Salva di nuovo",
+      "nothingToSave": "Ancora nessun documento finale da salvare.",
+      "upToDateToast": "Tutto ciò che è finale è già sulla tua unità."
     },
     "picker": {
       "none": "Nessuna unità collegata.",
       "error": "Non siamo riusciti a caricare le tue unità. Riprova.",
       "hint": "Scegli un file. Viene copiato in EximFlow solo il file; l'unità non cambia."
-    }
+    },
+    "continue": "Continua su {name}"
   }
 }

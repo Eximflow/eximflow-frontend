@@ -2030,7 +2030,7 @@
     },
     "tileHelp": "Save your shipments' final documents to {name}, and pick files from it when you upload.",
     "connect": "Connect {name}",
-    "openAgain": "Open sign-in again",
+    "openAgain": "Start sign-in again",
     "reconnect": "Reconnect",
     "finishHint": "Finish signing in to {name} in the new tab. This page updates by itself.",
     "reconnectHint": "{name} stopped answering. Reconnect to keep saving documents.",
@@ -2061,7 +2061,6 @@
       "description": "Final documents of this shipment, saved to your own drive.",
       "action": "Save to drive",
       "none": "Nothing saved to a drive yet.",
-      "noDrive": "No drive is connected yet.",
       "openIntegrations": "Open integrations",
       "openApprovals": "Open approvals",
       "waiting": "Waiting for approval",
@@ -2080,12 +2079,16 @@
       "where": "They go to {provider}: {folder} / year / shipment reference.",
       "rootMissing": "Choose the folder for shipments in Integrations first.",
       "submit": "Save",
-      "approvalNote": "The first save of a shipment needs an approval."
+      "approvalNote": "The first save of a shipment needs an approval.",
+      "again": "Save again",
+      "nothingToSave": "No final documents to save yet.",
+      "upToDateToast": "Everything final is already on your drive."
     },
     "picker": {
       "none": "No drive is connected yet.",
       "error": "We couldn't load your drives. Try again.",
       "hint": "Pick one file. Only the file is copied into EximFlow; the drive is not changed."
-    }
+    },
+    "continue": "Continue to {name}"
   }
 }

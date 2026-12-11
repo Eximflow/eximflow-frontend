@@ -5,7 +5,7 @@
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { Button, ConfirmDialog, Pill, Skeleton } from "@/components/ui";
-import { IconFile } from "@/components/ui/icons";
+import { IconExternal, IconFile } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/patterns";
 import { Panel, StatusLabel, useRun } from "@/components/settings/kit";
 import { useConnectDrive, useDisconnectDrive, useDrives } from "@/lib/api/drives/hooks";
@@ -63,10 +63,12 @@ export function DriveTile({ status, canManage }: { status: DriveProviderStatus; 
   const state = driveTileState(status);
   const name = PROVIDER_NAMES[status.provider] ?? status.label;
   const c = status.connection;
+  // The consent address arrives after the request: a popup opened now would be blocked, so the person clicks it.
+  const [consentUrl, setConsentUrl] = useState<string | null>(null);
   const start = async () => {
     const r = await run(() => connect.mutateAsync(status.provider));
     const url = safeRedirect(r?.redirect_url);
-    if (url) window.open(url, "_blank", "noopener");
+    if (url) setConsentUrl(url);
   };
   return (
     <Panel as="article" data-testid={`drive-${status.provider}`} className={cn("flex h-full flex-col gap-3 p-4", state === "unavailable" && "bg-subtle/60 shadow-none")}>
@@ -88,11 +90,17 @@ export function DriveTile({ status, canManage }: { status: DriveProviderStatus; 
         </p>
       )}
       {state === "connecting" && <p className="m-0 text-[12.5px] text-ink-3">{t("drives.finishHint", { name })}</p>}
+      {consentUrl && state !== "connected" && state !== "unavailable" && canManage && (
+        <a href={consentUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1.5 self-start rounded-control bg-ink px-3 text-[13px] font-medium text-on-ink hover:bg-ink-2 touch:h-11">
+          {t("drives.continue", { name })}
+          <IconExternal size={13} />
+        </a>
+      )}
       {state === "needs_attention" && <p className="m-0 text-[12.5px] text-warn-ink">{t("drives.reconnectHint", { name })}</p>}
       {canManage && state !== "unavailable" && (
         <div className="mt-auto flex flex-wrap gap-2">
-          {(state === "not_connected" || state === "connecting" || state === "needs_attention") && (
-            <Button size="sm" variant="primary" loading={connect.isPending} onClick={start}>
+          {(state === "not_connected" || state === "connecting" || state === "needs_attention") && !consentUrl && (
+            <Button size="sm" variant={state === "not_connected" ? "primary" : "secondary"} loading={connect.isPending} onClick={start}>
               {state === "not_connected" ? t("drives.connect", { name }) : state === "connecting" ? t("drives.openAgain") : t("drives.reconnect")}
             </Button>
           )}
@@ -108,7 +116,7 @@ export function DriveTile({ status, canManage }: { status: DriveProviderStatus; 
           )}
         </div>
       )}
-      {c && state === "connected" && <ChooseFolderDialog open={choosing} onClose={() => setChoosing(false)} connection={c} name={name} />}
+      {c && state === "connected" && <ChooseFolderDialog key={choosing ? "open" : "closed"} open={choosing} onClose={() => setChoosing(false)} connection={c} name={name} />}
       <ConfirmDialog
         open={confirming}
         onClose={() => setConfirming(false)}
@@ -117,6 +125,7 @@ export function DriveTile({ status, canManage }: { status: DriveProviderStatus; 
         confirmLabel={t("drives.disconnect")}
         onConfirm={async () => {
           setConfirming(false);
+          setConsentUrl(null); // an old consent link must not come back with the next "Not connected"
           if (c) await run(() => disconnect.mutateAsync(c.id), { success: t("drives.disconnected", { name }) });
         }}
       >

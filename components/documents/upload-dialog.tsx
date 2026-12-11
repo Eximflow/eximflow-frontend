@@ -7,7 +7,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
-import { isApiError } from "@/lib/api/core/errors";
+import { ApiError, isApiError } from "@/lib/api/core/errors";
 import { useAiFeature } from "@/lib/api/me";
 import { Button, Checkbox, Combobox, DateInput, Dialog, FileDrop, Segmented, Select, TextInput, formatBytes, type Option } from "@/components/ui";
 import { IconClose, IconFile } from "@/components/ui/icons";
@@ -19,7 +19,11 @@ import { docTitle, reviewHref, useDocT, useErrorCopy, useTypeNames } from "./sha
 // #151 cloud drives: the "From drive" tab
 import { DriveFilePicker, type DrivePick } from "@/components/drives/drive-file-picker";
 import { useDrives, useImportFromDrive } from "@/lib/api/drives/hooks";
+import { savable } from "@/lib/api/drives/logic";
 // #151 end
+
+/** The upload checks refuse a file with 413, 415 or 422 and a sentence for people (the catalogue has none for 415). */
+const refusal = (e: unknown) => (e instanceof ApiError && [413, 415, 422].includes(e.status) ? e.problem.detail : undefined); // #151
 
 type LinkKind = Exclude<RecordKind, "quotation">;
 const LINK_KINDS: LinkKind[] = ["shipment", "sales_order", "purchase_order"];
@@ -63,7 +67,7 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
   const [source, setSource] = useState<"upload" | "drive">("upload");
   const [drivePick, setDrivePick] = useState<DrivePick | null>(null);
   const [driveError, setDriveError] = useState<string | null>(null);
-  const showDriveTab = (drives.data?.providers.length ?? 0) > 0;
+  const showDriveTab = savable(drives.data?.providers ?? []).length > 0; // only with a connected drive
   const fromDrive = source === "drive" && showDriveTab;
   const busy = upload.isPending || importDrive.isPending;
   const hasSource = fromDrive ? !!drivePick : !!file;
@@ -149,7 +153,7 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
       // #151 cloud drives: the same metadata, the file comes from the drive
       const doc =
         fromDrive && drivePick
-          ? (await importDrive.mutateAsync({ connection_id: drivePick.connectionId, file_id: drivePick.file.id, ...meta })).document
+          ? (await importDrive.mutateAsync({ connection_id: drivePick.connectionId, file_id: drivePick.file.id, file_name: drivePick.file.name, ...meta })).document
           : await upload.mutateAsync({ file: file!, filename: file!.name, ...meta });
       // #151 end
       const party = partyOptions.find((p) => p.value === issuer);
@@ -164,7 +168,7 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
       else onClose();
     } catch (e) {
       if (isApiError(e, "validation")) setFieldErrors(e.fieldErrors);
-      if (fromDrive && !(isApiError(e, "validation") && Object.keys(e.fieldErrors).length > 0)) setDriveError(errorText(e)); // #151 refusals (size, type, virus) show on the file
+      if (fromDrive && !(isApiError(e, "validation") && Object.keys(e.fieldErrors).length > 0)) setDriveError(refusal(e) ?? errorText(e)); // #151 refusals (size, type, virus) show on the file, in the server's words
       else setServerError(errorText(e));
     }
   };

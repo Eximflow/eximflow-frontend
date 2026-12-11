@@ -2030,7 +2030,7 @@
     },
     "tileHelp": "Speichern Sie die endgültigen Dokumente Ihrer Sendungen in {name} und wählen Sie beim Hochladen Dateien daraus.",
     "connect": "{name} verbinden",
-    "openAgain": "Anmeldung erneut öffnen",
+    "openAgain": "Anmeldung neu starten",
     "reconnect": "Neu verbinden",
     "finishHint": "Schließen Sie die Anmeldung bei {name} im neuen Tab ab. Diese Seite aktualisiert sich selbst.",
     "reconnectHint": "{name} antwortet nicht mehr. Verbinden Sie neu, um weiter Dokumente zu speichern.",
@@ -2061,7 +2061,6 @@
       "description": "Endgültige Dokumente dieser Sendung, gespeichert auf Ihrem eigenen Laufwerk.",
       "action": "Auf Laufwerk speichern",
       "none": "Noch nichts auf einem Laufwerk gespeichert.",
-      "noDrive": "Noch kein Laufwerk verbunden.",
       "openIntegrations": "Integrationen öffnen",
       "openApprovals": "Freigaben öffnen",
       "waiting": "Wartet auf Freigabe",
@@ -2080,12 +2079,16 @@
       "where": "Sie landen in {provider}: {folder} / Jahr / Sendungsnummer.",
       "rootMissing": "Wählen Sie zuerst in den Integrationen den Ordner für Sendungen.",
       "submit": "Das erste Speichern einer Sendung braucht eine Freigabe.",
-      "approvalNote": "Speichern"
+      "approvalNote": "Speichern",
+      "again": "Erneut speichern",
+      "nothingToSave": "Noch keine endgültigen Dokumente zum Speichern.",
+      "upToDateToast": "Alles Endgültige liegt schon auf Ihrem Laufwerk."
     },
     "picker": {
       "none": "Noch kein Laufwerk verbunden.",
       "error": "Wir konnten Ihre Laufwerke nicht laden. Versuchen Sie es erneut.",
       "hint": "Wählen Sie eine Datei. Nur die Datei wird nach EximFlow kopiert; das Laufwerk bleibt unverändert."
-    }
+    },
+    "continue": "Weiter zu {name}"
   }
 }

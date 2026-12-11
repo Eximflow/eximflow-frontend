@@ -8,6 +8,6 @@ export { DRIVE_PROVIDERS } from "./types";
 export * from "./logic";
 export { driveKeys } from "./keys";
 export { drivesHttp, drivesMock };
-export { resetDrivesMock, approveMockDriveSync } from "./mock";
+export { resetDrivesMock, approveMockDriveSync, addMockFinalDocument, setMockFinalDocuments, setMockConsentDelay, setMockDriveAutoApprove, setMockDriveProviders } from "./mock";
 export { drivesApi } from "./adapter";
 export * from "./hooks";

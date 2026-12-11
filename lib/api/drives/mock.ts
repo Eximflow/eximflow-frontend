@@ -1,10 +1,13 @@
 /**
- * Cloud drives in mock mode, with the backend's rules (backend #332): only verified providers are listed (Dropbox is
- * listed but `available: false`, as when the workspace has no sign-in set up for it); connecting returns a consent URL
- * and the connection turns active when the list is next read (the person finished in the other tab); one live
- * connection per provider (`already_connected`); the root folder is written with the connection's version
- * (If-Match); a shipment's first save waits for approval (`pending_approval`) and needs the root folder first
- * (`root_not_set`); a file import goes through the normal upload checks (size, type, virus scan).
+ * Cloud drives in mock mode, with the backend's rules (backend #332): only verified providers are listed (today only
+ * Google Drive; tests widen it with `setMockDriveProviders`); connecting returns a consent URL and the connection
+ * turns active once the person is back (`MOCK_CONSENT_MS` after connecting, then the next list read); one live
+ * connection per provider (`already_connected`), connecting again after a disconnect starts a NEW connection; the
+ * root folder is written with the connection's version (If-Match); a save waits for approval (`pending_approval`)
+ * when there are final documents not yet covered, answers `up_to_date` when there are none, and needs the root folder
+ * first (`root_not_set`); a disconnect KEEPS the shipment's sync records (the backend does not filter them by live
+ * connection); a file import goes through the upload checks (size, type, virus scan) and stores the file under
+ * `file_name`, or `document.<ext>` when none is sent (the backend's fallback).
  * Backend permissions: list `tenant:read`, connect/update/disconnect `integrations:manage`, browse `integrations:manage`
  * or `documents:write`, save and import `documents:write`, sync state `trade:read`.
  */
@@ -15,19 +18,47 @@ import type { DrivesApi } from "./api";
 import type { DriveBrowse, DriveConnection, DriveFile, DriveFolder, DriveProvider, DriveProviderStatus, ShipmentDriveSync } from "./types";
 
 const LABELS: Record<DriveProvider, string> = { google_drive: "Google Drive", onedrive: "OneDrive", dropbox: "Dropbox" };
-const AVAILABLE: Record<DriveProvider, boolean> = { google_drive: true, onedrive: true, dropbox: false };
+let listed: DriveProvider[] = ["google_drive"];
+/** How long after connecting the person "finishes" the consent screen in the mock. Tests set 0. */
+let consentMs = 3000;
+let autoApprove = false;
+const outstanding = new Map<string, number>();
+
+/** Test and demo helpers. */
+export function setMockDriveProviders(providers: DriveProvider[]): void {
+  listed = providers;
+}
+export function setMockConsentDelay(ms: number): void {
+  consentMs = ms;
+}
+/** Saves go straight to the drive (an auto-approved route): the answer is `scheduled` with an upload under way. */
+export function setMockDriveAutoApprove(on: boolean): void {
+  autoApprove = on;
+}
+/** How many final documents of the shipment are not on the drive yet (default 1, so a first save has something to save). */
+export function setMockFinalDocuments(shipmentId: string, n: number): void {
+  outstanding.set(shipmentId, n);
+}
+/** A document of the shipment became final and is not on the drive yet. */
+export function addMockFinalDocument(shipmentId: string): void {
+  outstanding.set(shipmentId, (outstanding.get(shipmentId) ?? 1) + 1);
+}
 /** How many files one page of a folder holds in the mock (so "Load more" can be exercised). */
 export const MOCK_PAGE_SIZE = 4;
 
 let connections: DriveConnection[] = [];
 let syncs: ShipmentDriveSync[] = [];
-const started = new Map<string, unknown>();
+const started = new Map<string, { body: string; result: unknown }>();
 let seq = 0;
 
 export function resetDrivesMock(): void {
   connections = [];
   syncs = [];
   started.clear();
+  outstanding.clear();
+  listed = ["google_drive"];
+  consentMs = 3000;
+  autoApprove = false;
   seq = 0;
 }
 onMockReset(resetDrivesMock);
@@ -78,7 +109,9 @@ function active(id: string): DriveConnection {
 
 /** The person came back from the consent screen: pending connections turn active. */
 function settleConnections() {
-  for (const c of connections) if (c.status === "pending") Object.assign(c, { status: "active", updated_at: new Date().toISOString(), version: c.version + 1 });
+  for (const c of connections) {
+    if (c.status === "pending" && Date.now() - Date.parse(c.created_at) >= consentMs) Object.assign(c, { status: "active", updated_at: new Date().toISOString(), version: c.version + 1 });
+  }
 }
 
 const live = (provider: DriveProvider) => connections.find((c) => c.provider === provider && c.status !== "disconnected") ?? null;
@@ -87,16 +120,17 @@ export const drivesMock: DrivesApi = {
   list: async () => {
     await respond(undefined);
     settleConnections();
-    const providers: DriveProviderStatus[] = (Object.keys(LABELS) as DriveProvider[]).map((provider) => ({ provider, label: LABELS[provider], available: AVAILABLE[provider], connection: live(provider) }));
+    const providers: DriveProviderStatus[] = listed.map((provider) => ({ provider, label: LABELS[provider], available: true, connection: live(provider) }));
     return structuredClone({ providers });
   },
   connect: (provider) =>
     act(() => {
       requirePermission("integrations:manage");
-      if (!AVAILABLE[provider]) throw problem(400, "This drive isn't available yet. Contact support to turn it on.", { code: "not_configured" });
+      if (!listed.includes(provider)) throw problem(422, "This drive can't be connected yet.", { code: "provider_unsupported" });
       if (live(provider)?.status === "active") throw problem(409, "This drive is already connected. Disconnect it first to use another account.", { code: "already_connected" });
       const now = new Date().toISOString();
-      connections = connections.filter((c) => !(c.provider === provider && c.status !== "disconnected"));
+      // The backend archives an unfinished or broken connection and starts a new one.
+      for (const old of connections) if (old.provider === provider && old.status !== "disconnected") old.status = "disconnected";
       const c: DriveConnection = { id: nextId(), provider, status: "pending", root_folder_id: null, root_folder_name: null, version: 1, created_at: now, updated_at: now };
       connections.push(c);
       return { connection_id: c.id, provider, status: "pending" as const, redirect_url: `https://consent.example.test/${provider}?connection=${c.id}` };
@@ -115,8 +149,7 @@ export const drivesMock: DrivesApi = {
     act(() => {
       requirePermission("integrations:manage");
       const c = find(connectionId);
-      c.status = "disconnected";
-      syncs = syncs.filter((s) => s.connection_id !== connectionId);
+      c.status = "disconnected"; // the shipments' sync records stay, as on the backend
     }),
   browse: async (connectionId, opts = {}) => {
     await respond(undefined);
@@ -134,25 +167,39 @@ export const drivesMock: DrivesApi = {
     act(() => {
       requirePermission("documents:write");
       const key = opts.idempotencyKey;
-      if (key && started.has(key)) return started.get(key) as never;
+      const bodyKey = JSON.stringify(body);
+      const seen = key ? started.get(key) : undefined;
+      if (seen && seen.body === bodyKey) return structuredClone(seen.result) as never; // same key, same body: the same answer
       const c = active(body.connection_id);
       if (!c.root_folder_id) throw problem(409, "Choose the drive folder for shipments in Integrations first.", { code: "root_not_set" });
       const keep = body.keep_in_sync ?? false;
+      // One record per shipment and connection: a NEW connection (after a reconnect) starts a new record.
       let sync = syncs.find((s) => s.shipment_id === shipmentId && s.connection_id === c.id);
-      let status: "pending_approval" | "scheduled" | "up_to_date";
-      let approvalId: string | null = null;
       if (!sync) {
-        approvalId = mockUuid();
-        sync = { id: nextId(), shipment_id: shipmentId, connection_id: c.id, provider: c.provider, folder_id: null, keep_in_sync: keep, last_synced_at: null, uploads: [], pending_approval_ids: [approvalId] };
+        sync = { id: nextId(), shipment_id: shipmentId, connection_id: c.id, provider: c.provider, folder_id: null, keep_in_sync: keep, last_synced_at: null, uploads: [], pending_approval_ids: [] };
         syncs.push(sync);
-        status = "pending_approval";
-      } else {
-        sync.keep_in_sync = keep;
-        status = sync.pending_approval_ids.length ? "pending_approval" : sync.last_synced_at ? "up_to_date" : "scheduled";
-        approvalId = sync.pending_approval_ids[0] ?? null;
       }
-      const result = { status, approval_id: approvalId, document_ids: [], sync };
-      if (key) started.set(key, result);
+      sync.keep_in_sync = keep;
+      const docs = outstanding.get(shipmentId) ?? 1;
+      let status: "pending_approval" | "scheduled" | "up_to_date";
+      let approvalId: string | null = sync.pending_approval_ids[0] ?? null;
+      let documentIds: string[] = [];
+      if (sync.pending_approval_ids.length > 0 || docs === 0) {
+        status = sync.pending_approval_ids.length > 0 ? "pending_approval" : "up_to_date";
+      } else {
+        documentIds = Array.from({ length: docs }, () => mockUuid());
+        outstanding.set(shipmentId, 0);
+        approvalId = mockUuid();
+        if (autoApprove) {
+          status = "scheduled";
+          sync.uploads.push(...documentIds.map((id) => ({ id: mockUuid(), document_id: id, document_version: 1, drive_file_id: null, status: "uploading" as const, error: null, created_at: new Date().toISOString() })));
+        } else {
+          status = "pending_approval";
+          sync.pending_approval_ids = [approvalId];
+        }
+      }
+      const result = { status, approval_id: status === "scheduled" ? approvalId : sync.pending_approval_ids[0] ?? null, document_ids: documentIds, sync };
+      if (key) started.set(key, { body: bodyKey, result: structuredClone(result) });
       return result;
     }),
   getSync: async (shipmentId) => {
@@ -164,27 +211,31 @@ export const drivesMock: DrivesApi = {
     await respond(undefined);
     requirePermission("documents:write");
     active(body.connection_id);
-    {
-      const f = Object.values(TREE).flatMap((n) => n.files).find((x) => x.id === body.file_id);
-      if (!f) throw problem(422, "We couldn't fetch that file from the drive.", { code: "file_unavailable" });
-      if ((f.size ?? 0) > 25 * 2 ** 20) throw problem(413, "This file is too large. The limit is 25 MB.", { code: "too_large" });
-      if (/\.(mov|mp4|exe)$/i.test(f.name)) throw problem(415, "This file type isn't accepted. Use PDF, an image or an Office file.", { code: "unsupported_type" });
-      if (/infected/i.test(f.name)) throw problem(422, "The virus scan refused this file.", { code: "virus_found" });
-      const { documentsApi } = await import("@/lib/api/documents/adapter");
-      const document = await documentsApi.upload(
-        { file: new Blob([`mock ${f.name}`], { type: f.mime ?? "application/octet-stream" }), filename: body.file_name ?? f.name, document_type_code: body.document_type_code ?? null, doc_number: body.doc_number ?? null, issued_on: body.issued_on ?? null, shipment_id: body.shipment_id ?? null, sales_order_id: body.sales_order_id ?? null, purchase_order_id: body.purchase_order_id ?? null, replaces_document_id: body.replaces_document_id ?? null, source: body.source },
-        { idempotencyKey: opts.idempotencyKey },
-      );
-      return { document, created: true };
-    }
+    const f = Object.values(TREE).flatMap((n) => n.files).find((x) => x.id === body.file_id);
+    if (!f) throw problem(422, "We couldn't fetch that file from the drive.", { code: "file_unavailable" });
+    // The backend's own upload checks and words (documents copy): size cap, accepted types, virus scan.
+    if ((f.size ?? 0) > 25 * 2 ** 20) throw problem(413, "The file is larger than 25 MB. Split it or compress it and try again.", { code: "too_large" });
+    const ext = EXTENSIONS[f.mime ?? ""];
+    if (!ext) throw problem(415, "Upload a PDF, PNG, JPEG or TIFF file.", { code: "unsupported_type" });
+    if (/infected/i.test(f.name)) throw problem(422, "This file was blocked by the virus scan.", { code: "rejected" });
+    const { documentsApi } = await import("@/lib/api/documents/adapter");
+    const document = await documentsApi.upload(
+      // No file_name: the backend stores it as `document.<ext>`, not under the drive's name.
+      { file: new Blob([`mock ${f.name}`], { type: f.mime! }), filename: body.file_name || `document.${ext}`, document_type_code: body.document_type_code ?? null, doc_number: body.doc_number ?? null, issued_on: body.issued_on ?? null, shipment_id: body.shipment_id ?? null, sales_order_id: body.sales_order_id ?? null, purchase_order_id: body.purchase_order_id ?? null, replaces_document_id: body.replaces_document_id ?? null, source: body.source },
+      { idempotencyKey: opts.idempotencyKey },
+    );
+    return { document, created: true };
   },
 };
+
+const EXTENSIONS: Record<string, string> = { "application/pdf": "pdf", "image/png": "png", "image/jpeg": "jpg", "image/tiff": "tif" };
 
 /** Test and demo helper: the approval for a shipment's first save came through; the files are saved. */
 export function approveMockDriveSync(shipmentId: string): void {
   for (const s of syncs) {
     if (s.shipment_id !== shipmentId) continue;
     s.pending_approval_ids = [];
+    s.uploads = s.uploads.map((u) => ({ ...u, status: "uploaded" as const }));
     s.last_synced_at = new Date().toISOString();
     s.folder_id = `shipment-${shipmentId.slice(0, 8)}`;
   }

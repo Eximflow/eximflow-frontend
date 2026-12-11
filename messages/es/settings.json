@@ -2030,7 +2030,7 @@
     },
     "tileHelp": "Guarda los documentos finales de tus envíos en {name} y elige archivos de ahí al subir.",
     "connect": "Conectar {name}",
-    "openAgain": "Abrir de nuevo el inicio de sesión",
+    "openAgain": "Reiniciar el inicio de sesión",
     "reconnect": "Reconectar",
     "finishHint": "Termina de iniciar sesión en {name} en la pestaña nueva. Esta página se actualiza sola.",
     "reconnectHint": "{name} dejó de responder. Reconecta para seguir guardando documentos.",
@@ -2061,7 +2061,6 @@
       "description": "Documentos finales de este envío, guardados en tu propia unidad.",
       "action": "Guardar en la unidad",
       "none": "Todavía no se ha guardado nada en una unidad.",
-      "noDrive": "Aún no hay ninguna unidad conectada.",
       "openIntegrations": "Abrir integraciones",
       "openApprovals": "Abrir aprobaciones",
       "waiting": "Esperando aprobación",
@@ -2080,12 +2079,16 @@
       "where": "Van a {provider}: {folder} / año / referencia del envío.",
       "rootMissing": "Primero elige en Integraciones la carpeta para los envíos.",
       "submit": "El primer guardado de un envío necesita aprobación.",
-      "approvalNote": "Guardar"
+      "approvalNote": "Guardar",
+      "again": "Guardar de nuevo",
+      "nothingToSave": "Aún no hay documentos finales que guardar.",
+      "upToDateToast": "Todo lo final ya está en tu unidad."
     },
     "picker": {
       "none": "Aún no hay ninguna unidad conectada.",
       "error": "No pudimos cargar tus unidades. Inténtalo de nuevo.",
       "hint": "Elige un archivo. Solo se copia el archivo a EximFlow; la unidad no cambia."
-    }
+    },
+    "continue": "Continuar con {name}"
   }
 }

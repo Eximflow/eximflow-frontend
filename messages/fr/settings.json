@@ -2030,7 +2030,7 @@
     },
     "tileHelp": "Enregistrez les documents définitifs de vos expéditions dans {name} et choisissez-y des fichiers lors du téléversement.",
     "connect": "Connecter {name}",
-    "openAgain": "Rouvrir la connexion",
+    "openAgain": "Relancer la connexion",
     "reconnect": "Reconnecter",
     "finishHint": "Terminez la connexion à {name} dans le nouvel onglet. Cette page se met à jour toute seule.",
     "reconnectHint": "{name} ne répond plus. Reconnectez-le pour continuer à enregistrer des documents.",
@@ -2061,7 +2061,6 @@
       "description": "Documents définitifs de cette expédition, enregistrés sur votre propre lecteur.",
       "action": "Enregistrer sur le lecteur",
       "none": "Rien n'est encore enregistré sur un lecteur.",
-      "noDrive": "Aucun lecteur n'est encore connecté.",
       "openIntegrations": "Ouvrir les intégrations",
       "openApprovals": "Ouvrir les approbations",
       "waiting": "En attente d'approbation",
@@ -2080,12 +2079,16 @@
       "where": "Ils vont dans {provider} : {folder} / année / référence de l'expédition.",
       "rootMissing": "Choisissez d'abord le dossier des expéditions dans Intégrations.",
       "submit": "Le premier enregistrement d'une expédition nécessite une approbation.",
-      "approvalNote": "Enregistrer"
+      "approvalNote": "Enregistrer",
+      "again": "Enregistrer à nouveau",
+      "nothingToSave": "Aucun document définitif à enregistrer pour l'instant.",
+      "upToDateToast": "Tout ce qui est définitif est déjà sur votre lecteur."
     },
     "picker": {
       "none": "Aucun lecteur n'est encore connecté.",
       "error": "Nous n'avons pas pu charger vos lecteurs. Réessayez.",
       "hint": "Choisissez un fichier. Seul le fichier est copié dans EximFlow ; le lecteur n'est pas modifié."
-    }
+    },
+    "continue": "Continuer vers {name}"
   }
 }

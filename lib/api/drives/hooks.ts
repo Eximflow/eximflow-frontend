@@ -71,8 +71,11 @@ export function useStartShipmentDriveSync(shipmentId: string) {
   const idem = useIdempotencyKey();
   return useMutation({
     mutationFn: (body: { connection_id: string; keep_in_sync: boolean }) => drivesApi().startSync(shipmentId, body, { idempotencyKey: idem.key() }),
-    onSuccess: () => idem.reset(),
-    onSettled: () => qc.invalidateQueries({ queryKey: driveKeys.sync(shipmentId) }),
+    // A new key after any answer, success or not: the next call may carry another body.
+    onSettled: () => {
+      idem.reset();
+      return qc.invalidateQueries({ queryKey: driveKeys.sync(shipmentId) });
+    },
   });
 }
 
@@ -81,6 +84,7 @@ export function useImportFromDrive() {
   const idem = useIdempotencyKey();
   return useMutation({
     mutationFn: (body: DriveImport) => drivesApi().importFile(body, { idempotencyKey: idem.key() }),
+    onError: () => idem.reset(),
     onSuccess: () => {
       idem.reset();
       void qc.invalidateQueries({ queryKey: ["documents"] });

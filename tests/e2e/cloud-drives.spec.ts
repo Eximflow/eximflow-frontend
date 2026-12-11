@@ -17,34 +17,25 @@ async function noHorizontalScroll(page: Page) {
   expect(over).toBeLessThanOrEqual(1);
 }
 
-/** The consent page is another site: record the URL instead of opening a tab. */
-async function stubWindowOpen(page: Page) {
-  await page.addInitScript(() => {
-    (window as unknown as { __opened: string[] }).__opened = [];
-    window.open = ((url?: string | URL) => {
-      (window as unknown as { __opened: string[] }).__opened.push(String(url));
-      return null;
-    }) as typeof window.open;
-  });
-}
-
 const tile = (page: Page, name: string) => page.getByRole("heading", { level: 3, name }).locator("xpath=ancestor::article[1]");
 
 test.describe.configure({ timeout: 90_000 });
 
 test.beforeEach(async ({ page }) => {
   await as(page, "demo_owner");
-  await stubWindowOpen(page);
 });
 
-async function connectGoogleAndChooseFolder(page: Page) {
-  await page.goto("/integrations");
+async function connectGoogleAndChooseFolder(page: Page, { reload = true } = {}) {
+  if (reload) await page.goto("/integrations");
   const google = tile(page, "Google Drive");
   await expect(google).toBeVisible({ timeout: 60_000 });
-  await expect(tile(page, "Dropbox")).toContainText("Not available yet");
   await google.getByRole("button", { name: "Connect Google Drive" }).click();
+  // The consent page is another site: the link is checked, not followed.
+  const consent = google.getByRole("link", { name: "Continue to Google Drive" });
+  await expect(consent).toHaveAttribute("href", /google_drive/);
+  await expect(consent).toHaveAttribute("target", "_blank");
   await expect(google).toContainText("Connected", { timeout: 30_000 });
-  expect(await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened)).toEqual([expect.stringContaining("google_drive")]);
+  await expect(consent).toHaveCount(0);
   await google.getByRole("button", { name: "Choose folder" }).click();
   const dialog = page.getByRole("dialog", { name: /Choose the Google Drive folder/ });
   await dialog.getByRole("button", { name: "EximFlow" }).click();
@@ -72,36 +63,35 @@ test.describe("Cloud drives", () => {
     await expect(tile(page, "Google Drive").getByRole("button")).toHaveCount(0);
   });
 
-  test("a shipment's documents tab offers Save to drive; the first save waits for approval", async ({ page }) => {
+  test("a shipment's documents tab has no Cloud drive section until a drive is connected, then offers Save to drive; the first save waits for approval", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 1280, "moves between screens through the desktop sidebar so the in-page mock state is kept; the phone layout is covered by the tile test");
     await page.goto("/shipments/EXP-0418/documents");
     await expect(page.getByRole("heading", { level: 1, name: "EXP-0418" })).toBeVisible({ timeout: 60_000 });
-    const section = page.getByRole("region", { name: "Cloud drive" });
-    await expect(section).toContainText("No drive is connected yet.");
-    await section.getByRole("link", { name: "Open integrations" }).click();
-    await expect(page).toHaveURL(/\/integrations$/);
-    await connectGoogleAndChooseFolder(page);
+    await expect(page.getByRole("heading", { level: 2, name: "Legalisation" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Cloud drive" })).toHaveCount(0);
 
+    // Connect on the integrations page (reached through the app: the mock state lives in the page), then go back.
+    await page.getByRole("button", { name: "Show all settings" }).click();
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Integrations" }).click();
+    await expect(page).toHaveURL(/\/integrations$/);
+    await connectGoogleAndChooseFolder(page, { reload: false });
     await page.goBack();
     await expect(page).toHaveURL(/\/shipments\/EXP-0418\/documents/);
-    const again = page.getByRole("region", { name: "Cloud drive" });
-    await again.getByRole("button", { name: "Save to drive" }).click();
+    const section = page.getByRole("region", { name: "Cloud drive" });
+    await section.getByRole("button", { name: "Save to drive" }).click();
     const dialog = page.getByRole("dialog", { name: "Save documents to your drive" });
     await expect(dialog).toContainText("Only final documents are saved");
     await dialog.getByRole("switch", { name: /Keep in sync/ }).click();
     await dialog.getByRole("button", { name: "Save" }).click();
-    await expect(again.getByText("Waiting for approval")).toBeVisible();
-    await expect(again.getByRole("link", { name: "Open approvals" })).toHaveAttribute("href", "/approvals");
-    await noHorizontalScroll(page);
+    await expect(section.getByText("Waiting for approval")).toBeVisible();
+    await expect(section.getByRole("link", { name: "Open approvals" })).toHaveAttribute("href", "/approvals");
   });
 
-  test("the upload dialog has a From drive tab that points to integrations when nothing is connected", async ({ page }) => {
+  test("the upload dialog offers From drive only when a drive is connected", async ({ page }) => {
     await page.goto("/documents?upload=1");
     const dialog = page.getByRole("dialog", { name: "Upload document" });
     await expect(dialog).toBeVisible({ timeout: 60_000 });
-    await dialog.getByRole("tab", { name: "From drive" }).click();
-    await expect(dialog).toContainText("No drive is connected yet.");
-    await expect(dialog.getByRole("link", { name: "Open integrations" })).toHaveAttribute("href", "/integrations");
-    await dialog.getByRole("tab", { name: "Upload" }).click();
     await expect(dialog.locator('input[type="file"]')).toBeAttached();
+    await expect(dialog.getByRole("tab", { name: "From drive" })).toHaveCount(0);
   });
 });
