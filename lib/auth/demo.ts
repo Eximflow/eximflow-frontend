@@ -1,6 +1,7 @@
 /**
  * Demo sign-in (development and mock mode). Subjects match the backend's seeded demo workspace
- * (`app/seed/demo_data.py`); the bearer is the backend's fake-auth token `fake:<org>:<subject>`.
+ * (`app/seed/demo_data.py`); the bearer is the backend's fake-auth token `fake:<org>:<prefix><person>`
+ * (each workspace has its own subject prefix, see `DEMO_WORKSPACE_ACCESS`).
  * All names and emails are invented.
  */
 import type { Schema } from "@/lib/api/core/typed";
@@ -8,8 +9,8 @@ import { DEMO_ORG, demoToken } from "./token";
 
 export type Role = Schema<"Role">;
 
-import { isDemoSubject, type DemoSubject } from "./demo-subjects";
-export { DEMO_SUBJECTS, DEMO_SUBJECT_COOKIE, DEMO_ORG_COOKIE, isDemoSubject, type DemoSubject } from "./demo-subjects";
+import { DEMO_WORKSPACE_ACCESS, isDemoSubject, type DemoSubject } from "./demo-subjects";
+export { DEMO_SUBJECTS, DEMO_SUBJECT_COOKIE, DEMO_ORG_COOKIE, isDemoSubject, resolveDemoSubject, type DemoSubject } from "./demo-subjects";
 
 export interface DemoIdentity {
   subject: DemoSubject;
@@ -33,15 +34,23 @@ export const DEMO_IDENTITIES: Record<DemoSubject, DemoIdentity> = {
 };
 
 export const DEMO_WORKSPACES = [
-  { tenantId: "0190f0d4-7c1a-7000-9000-000000000001", org: DEMO_ORG, name: "Meridian Exports", slug: "meridian-exports-demo", country: "IN", timezone: "Asia/Kolkata", currency: "INR", locale: "en-IN" },
-  { tenantId: "0190f0d4-7c1a-7000-9000-000000000002", org: "org_demo_nordhafen", name: "Nordhafen Handel", slug: "nordhafen-handel-demo", country: "DE", timezone: "Europe/Berlin", currency: "EUR", locale: "de-DE" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000001", org: DEMO_ORG, ...DEMO_WORKSPACE_ACCESS.org_demo_meridian, name: "Meridian Exports", legalName: "Meridian Exports Private Limited", fiscalYearStart: 4, tradeRoles: ["exporter"] as readonly string[], slug: "meridian-exports-demo", country: "IN", timezone: "Asia/Kolkata", currency: "INR", locale: "en-IN" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000002", org: "org_demo_nordhafen", ...DEMO_WORKSPACE_ACCESS.org_demo_nordhafen, name: "Nordhafen Handel", legalName: "Nordhafen Handel GmbH", fiscalYearStart: 1, tradeRoles: ["importer"] as readonly string[], slug: "nordhafen-handel-demo", country: "DE", timezone: "Europe/Berlin", currency: "EUR", locale: "de-DE" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000003", org: "org_demo_harbourline", ...DEMO_WORKSPACE_ACCESS.org_demo_harbourline, name: "Harbourline Trading", legalName: "Harbourline Trading Ltd", fiscalYearStart: 4, tradeRoles: ["trader"] as readonly string[], slug: "harbourline-trading-demo", country: "HK", timezone: "Asia/Hong_Kong", currency: "HKD", locale: "en-HK" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000004", org: "org_demo_lakeshore", ...DEMO_WORKSPACE_ACCESS.org_demo_lakeshore, name: "Lakeshore Industrial Supply", legalName: "Lakeshore Industrial Supply Inc.", fiscalYearStart: 1, tradeRoles: ["importer"] as readonly string[], slug: "lakeshore-industrial-demo", country: "US", timezone: "America/Chicago", currency: "USD", locale: "en-US" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000005", org: "org_demo_gulfgate", ...DEMO_WORKSPACE_ACCESS.org_demo_gulfgate, name: "Gulfgate General Trading", legalName: "Gulfgate General Trading LLC", fiscalYearStart: 1, tradeRoles: ["exporter", "importer"] as readonly string[], slug: "gulfgate-trading-demo", country: "AE", timezone: "Asia/Dubai", currency: "AED", locale: "en-AE" },
 ] as const;
 
 
-/** The subject in a demo token, or null. */
+/** The subject (`demo_<person>`) in a demo token, whatever the workspace prefix, or null. */
 export function subjectOfToken(token: string | null | undefined): DemoSubject | null {
   const parts = (token ?? "").split(":");
-  return parts.length === 3 && parts[0] === "fake" && isDemoSubject(parts[2]) ? parts[2] : null;
+  if (parts.length !== 3 || parts[0] !== "fake") return null;
+  const ws = (DEMO_WORKSPACE_ACCESS as Record<string, { prefix: string }>)[parts[1]!];
+  const prefix = ws?.prefix ?? "demo_";
+  if (!parts[2]!.startsWith(prefix)) return null;
+  const subject = `demo_${parts[2]!.slice(prefix.length)}`;
+  return isDemoSubject(subject) ? subject : null;
 }
 
 let current: { subject: DemoSubject; org: string } | null = null;

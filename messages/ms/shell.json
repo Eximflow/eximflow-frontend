@@ -129,7 +129,8 @@
     "onHold": "Ditangguhkan",
     "create": "Cipta ruang kerja",
     "switched": "Beralih ke {name}",
-    "switchFailed": "Tidak dapat beralih ke {name}. Cuba lagi."
+    "switchFailed": "Tidak dapat beralih ke {name}. Cuba lagi.",
+    "demoFallback": "Log masuk sebagai pemilik: peranan {role} tiada dalam ruang kerja demo ini"
   },
   "topbar": {
     "breadcrumb": "Laluan navigasi",

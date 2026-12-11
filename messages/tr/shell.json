@@ -129,7 +129,8 @@
     "onHold": "Askıda",
     "create": "Çalışma alanı oluştur",
     "switched": "{name} çalışma alanına geçildi",
-    "switchFailed": "{name} çalışma alanına geçilemedi. Yeniden deneyin."
+    "switchFailed": "{name} çalışma alanına geçilemedi. Yeniden deneyin.",
+    "demoFallback": "Sahip olarak giriş yapıldı: {role} rolü bu demo çalışma alanında yok"
   },
   "topbar": {
     "breadcrumb": "Gezinme yolu",
