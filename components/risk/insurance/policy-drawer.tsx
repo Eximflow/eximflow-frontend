@@ -7,11 +7,11 @@ import { Button, Checkbox, Combobox, CurrencyPicker, DateInput, Drawer, Flag, Mo
 import { IconPlus, IconTrash } from "@/components/ui/icons";
 import { usePhone } from "@/components/patterns";
 import { useT } from "@/lib/i18n";
-import { useErrorText } from "@/lib/i18n/errors";
 import { useCreatePolicy, useUpdatePolicy, type BuyerLimitStatus, type CoverClause, type InsurancePolicy, type PolicyCreate, type PolicyKind, type TransportMode } from "@/lib/api/risk";
 import { validatePolicy } from "@/lib/api/risk/logic";
 import { usePartySearch } from "@/lib/api/risk/lookups";
 import { fieldErrorsOf, useResetOnOpen } from "../kit";
+import { useInsuranceError } from "./errors";
 
 const CLAUSES: CoverClause[] = ["icc_a", "icc_b", "icc_c", "icc_air", "war", "strikes"];
 const MODES: TransportMode[] = ["sea", "air", "road", "rail", "multimodal"];
@@ -166,18 +166,20 @@ function LimitRow({ value, onChange, onRemove, currency, index }: { value: Limit
 export function PolicyDrawer({ open, onClose, policy }: { open: boolean; onClose: () => void; policy: InsurancePolicy | null }) {
   const t = useT("risk");
   const toast = useToast();
-  const errorText = useErrorText();
+  const ie = useInsuranceError();
   const phone = usePhone();
   const create = useCreatePolicy();
   const update = useUpdatePolicy(policy?.id ?? "");
   const [f, setF] = useState<Form>(() => fromPolicy(policy));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [summary, setSummary] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
   const busy = create.isPending || update.isPending;
   useResetOnOpen(open, () => {
       setF(fromPolicy(policy));
       setErrors({});
       setSummary(null);
+      setStale(false);
   });
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((s) => ({ ...s, [k]: v }));
   const toggle = <V extends string>(list: V[], v: V, on: boolean) => (on ? [...new Set([...list, v])] : list.filter((x) => x !== v));
@@ -208,7 +210,8 @@ export function PolicyDrawer({ open, onClose, policy }: { open: boolean; onClose
       onClose();
     } catch (err) {
       setErrors(fieldErrorsOf(err));
-      setSummary(errorText(err));
+      setSummary(ie.text(err));
+      setStale(ie.stale(err));
     }
   };
 
@@ -226,6 +229,18 @@ export function PolicyDrawer({ open, onClose, policy }: { open: boolean; onClose
             <span role="alert" className="me-auto text-[12.5px] text-block-ink">
               {summary}
             </span>
+          )}
+          {stale && (
+            <Button
+              variant="secondary"
+              onClick={async () => {
+                await ie.reload();
+                onClose();
+              }}
+              size={phone ? "lg" : "md"}
+            >
+              {t("insurance.reload")}
+            </Button>
           )}
           <Button variant="ghost" onClick={onClose} disabled={busy} size={phone ? "lg" : "md"}>
             {t("kit.cancel")}

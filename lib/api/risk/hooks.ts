@@ -155,6 +155,17 @@ export function useArchivePolicy() {
   });
 }
 
+export function useRestorePolicy() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id }: { id: string }) => riskApi.restorePolicy(id),
+    onSuccess: (p) => {
+      qc.setQueryData(riskKeys.policy(p.id), p);
+      return invalidate(qc, riskKeys.policies);
+    },
+  });
+}
+
 /* ---------------- declarations ---------------- */
 
 export function useDeclarations(filters: DeclarationFilters = {}, options: { limit?: number; enabled?: boolean } = {}) {
@@ -206,7 +217,7 @@ export function useArchiveDeclaration() {
   });
 }
 
-/** Declare (sends to the insurer; the person's click is the approval), certify or cancel. Optimistic status. */
+/** Declare (records it; EximFlow sends nothing to the insurer), certify or cancel. Optimistic status. */
 export function useTransitionDeclaration(id: string) {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();

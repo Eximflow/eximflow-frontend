@@ -123,7 +123,7 @@ export function useAsk(conversationId: string | null) {
   useEffect(() => (getApiMode() === "mock" ? subscribeMockStream(onEvent) : undefined), [onEvent]);
 
   const mutation = useMutation({
-    mutationFn: ({ id, content }: { id: string; content: string }) => purserApi.ask(id, content, { idempotencyKey: idem.key() }),
+    mutationFn: ({ id, content, answerLanguage }: { id: string; content: string; answerLanguage?: string | null }) => purserApi.ask(id, content, { idempotencyKey: idem.key(), answerLanguage }),
     onMutate: async ({ id, content }) => {
       const key = purserKeys.conversation(id);
       await qc.cancelQueries({ queryKey: key });
@@ -166,15 +166,15 @@ export function useAsk(conversationId: string | null) {
   });
 
   const sendTo = useCallback(
-    (id: string, content: string) => {
+    (id: string, content: string, answerLanguage?: string | null) => {
       if (validateQuestion(content)) return false;
-      mutation.mutate({ id, content: content.trim() });
+      mutation.mutate({ id, content: content.trim(), answerLanguage });
       return true;
     },
     [mutation],
   );
 
-  const send = useCallback((content: string) => (conversationId ? sendTo(conversationId, content) : false), [conversationId, sendTo]);
+  const send = useCallback((content: string, answerLanguage?: string | null) => (conversationId ? sendTo(conversationId, content, answerLanguage) : false), [conversationId, sendTo]);
 
   const stop = useCallback(() => {
     listening.current = null;

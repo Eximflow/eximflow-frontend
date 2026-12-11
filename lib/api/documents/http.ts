@@ -93,6 +93,9 @@ export const httpDocumentsApi: DocumentsApi = {
   generatedList: (filters, opts = {}) => api.get("/generated-documents", { query: { ...filters, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }),
   generated: (id, opts = {}) => api.get("/generated-documents/{generated_document_id}", { path: { generated_document_id: id }, signal: opts.signal }),
   generatedHtml: (id, opts = {}) => html(`/generated-documents/${enc(id)}/html`, { signal: opts.signal }),
+  // #229 out-of-date start
+  reissue: (id, body, opts) => api.post("/generated-documents/{generated_document_id}/reissue", { path: { generated_document_id: id }, body, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey }),
+  // #229 out-of-date end
   exportGenerated: async (id, format) => (await raw(`/generated-documents/${enc(id)}/export`, { query: { format }, as: "blob" })).blob(),
   data: (id, opts = {}) => api.get("/documents/{document_id}/data", { path: { document_id: id }, signal: opts.signal }),
   updateData: (id, body, opts) => api.put("/documents/{document_id}/data", { path: { document_id: id }, body, ifMatch: opts.ifMatch }),

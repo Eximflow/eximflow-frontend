@@ -340,6 +340,75 @@
         "expired": "備註已過期",
         "cancelled": "備註已撤銷"
       }
+    },
+    "check": {
+      "loading": "正在檢查核對清單",
+      "reading": {
+        "title": "仍在讀取核對清單",
+        "body": "我們仍在讀取該檔案，請稍後再試。"
+      },
+      "retry": "重試",
+      "notCompared": "尚未比對",
+      "compareAgain": "重新比對",
+      "manualHint": "對未能讀取的值，請輸入核對清單上的內容；檢查會重新執行。",
+      "viewOnly": "你可以檢視此核對清單；由具備交易寫入權限的人員作出決定。",
+      "empty": {
+        "title": "暫無可比對的內容",
+        "body": "核對清單中沒有任何欄位能與我方資料比對。"
+      },
+      "filterLabel": "顯示",
+      "filterEmpty": "此篩選條件下沒有內容。",
+      "filters": {
+        "needs": "需要決定",
+        "all": "全部",
+        "changes": "自第 {n} 版以來的變更"
+      },
+      "results": {
+        "match": "相符",
+        "blocking": "阻擋",
+        "check": "建議查核",
+        "not_read": "未讀取",
+        "no_reference": "無可比對"
+      },
+      "rounds": {
+        "fixed": "已更正",
+        "still_open": "已要求，仍未解決",
+        "changed_unasked": "未經要求而變更"
+      },
+      "since": "自第 {n} 版以來",
+      "sources": {
+        "CI": "發票",
+        "PL": "裝箱單",
+        "MASTER": "貨運",
+        "declaration": "申報",
+        "registration": "登記：{name}",
+        "incentive": "獎勵措施：{name}",
+        "rule": "規則"
+      },
+      "aiUnchecked": "AI 已讀取，尚未查核",
+      "save": "儲存",
+      "saved": "已儲存",
+      "decide": "決定",
+      "decideFor": "決定{field}",
+      "actions": {
+        "ask_broker": "要求報關行更正",
+        "broker_right": "報關行正確",
+        "dismissed": "不重要"
+      },
+      "decisions": {
+        "ask_broker": "已向報關行要求更正",
+        "broker_right": "報關行正確",
+        "dismissed": "不重要"
+      },
+      "decisionNote": "備註",
+      "saveDecision": "儲存決定",
+      "changed": "其他人已變更；請重新審閱",
+      "errors": {
+        "finding_not_decidable": "只有阻擋性差異或建議查核的值才能作出決定。",
+        "checklist_decided": "此版本已作決定。"
+      },
+      "blocked": "{count, plural, other {仍有 # 項阻擋性差異未處理：請先逐一作出決定}}",
+      "returnNone": "請先要求報關行更正至少一項差異"
     }
   },
   "errors": {

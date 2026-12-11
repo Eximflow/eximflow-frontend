@@ -132,8 +132,8 @@
       "description": "Đăng nhập hai bước, phiên làm việc, phương thức đăng nhập, vùng dữ liệu"
     },
     "billing": {
-      "label": "Thanh toán và gói dịch vụ",
-      "description": "Gói dịch vụ, số ghế, mức sử dụng và hóa đơn thanh toán dịch vụ"
+      "label": "Mức sử dụng và tín dụng",
+      "description": "Tín dụng AI, mức sử dụng tháng này và các yêu cầu"
     },
     "purchasing": {
       "label": "Mua hàng",
@@ -324,7 +324,8 @@
       "scope": "Áp dụng cho",
       "valid": "Hiệu lực",
       "status": "Trạng thái",
-      "print": "Trên tài liệu"
+      "print": "Trên tài liệu",
+      "entity": "Pháp nhân"
     },
     "status": {
       "active": "Đang hiệu lực",
@@ -341,13 +342,15 @@
       "issuer": "Cấp bởi",
       "scope": "Áp dụng cho",
       "print": "In trên proforma và hóa đơn",
-      "notes": "Ghi chú"
+      "notes": "Ghi chú",
+      "entity": "Pháp nhân"
     },
     "help": {
       "country": "Thường là quốc gia nơi bạn đặt trụ sở; thêm quốc gia khác cho chi nhánh và kho ở nước ngoài.",
       "number": "Đúng như trên giấy chứng nhận. Dấu cách sẽ bị xóa.",
       "scope": "Một cảng, chi nhánh hoặc nhóm sản phẩm, nếu không áp dụng cho toàn công ty.",
-      "print": "Được hiển thị trong khối người bán trên chứng từ thương mại khi còn hiệu lực."
+      "print": "Được hiển thị trong khối người bán trên chứng từ thương mại khi còn hiệu lực.",
+      "entity": "Công ty mà đăng ký này thuộc về."
     },
     "placeholders": {
       "issuer": "DGFT, IRS, FTA…",
@@ -368,7 +371,8 @@
       "title": "Chưa có đăng ký nào",
       "body": "Gói quốc gia của bạn yêu cầu các mã như {names}. Thêm chúng để tài liệu in ra đầy đủ.",
       "yourIds": "mã số thuế và mã thương mại của bạn"
-    }
+    },
+    "addRex": "Thêm số REX"
   },
   "bank": {
     "intro": "Các tài khoản mà người mua thanh toán vào. Mỗi loại tiền tệ có một tài khoản mặc định, được in trên proforma và hóa đơn bằng tiền tệ đó.",
@@ -2226,6 +2230,75 @@
       "enabled": "Đã bật nguồn khách hàng tiềm năng",
       "disabled": "Đã tắt nguồn khách hàng tiềm năng",
       "archived": "Đã lưu trữ nguồn khách hàng tiềm năng"
+    }
+  },
+  "credits": {
+    "intro": "Tín dụng AI của không gian làm việc này: còn bao nhiêu, đã dùng ra sao và cách xin thêm.",
+    "earlyAccess": "Miễn phí trong thời gian truy cập sớm",
+    "amount": "{count, plural, one {{value} tín dụng} other {{value} tín dụng}}",
+    "balance": {
+      "title": "Số dư",
+      "left": "Còn {amount}",
+      "cycle": "trong tổng {amount} tháng này · đặt lại vào {date}"
+    },
+    "state": {
+      "ok": "Còn nhiều",
+      "low": "Sắp hết",
+      "exhausted": "Đã hết: AI tạm dừng cho đến khi có thêm tín dụng. Bạn vẫn có thể làm việc thủ công.",
+      "exhaustedContinues": "Đã hết: AI vẫn chạy nhưng phần dùng thêm không được chi trả. Hãy xin thêm tín dụng để chi trả.",
+      "notMetered": "Tín dụng chưa được bật cho không gian làm việc này."
+    },
+    "request": {
+      "button": "Xin thêm tín dụng",
+      "waiting": "Yêu cầu {reference} đang chờ xem xét"
+    },
+    "usage": {
+      "title": "Mức sử dụng tháng này",
+      "used": "Đã dùng {amount}",
+      "byFeature": "Theo tính năng",
+      "byMeter": "Theo bộ đếm",
+      "share": "{percent} mức sử dụng",
+      "colMeter": "Bộ đếm",
+      "colUsed": "Đã dùng",
+      "colCredits": "Tín dụng",
+      "empty": "Tháng này chưa dùng AI.",
+      "unfunded": "{amount} chưa được chi trả"
+    },
+    "rates": {
+      "title": "Cách tính tín dụng",
+      "body": "Mỗi việc AI làm tiêu tốn tín dụng theo các mức giá này.",
+      "perUnit": {
+        "page": "{amount} mỗi trang",
+        "message": "{amount} mỗi tin nhắn",
+        "draft": "{amount} mỗi bản nháp",
+        "action": "{amount} mỗi thao tác",
+        "question": "{amount} mỗi câu hỏi",
+        "minute": "{amount} mỗi phút",
+        "record_month": "{amount} mỗi bản ghi mỗi tháng",
+        "call": "{amount} mỗi lượt gọi",
+        "container_month": "{amount} mỗi container mỗi tháng"
+      }
+    },
+    "history": {
+      "title": "Lịch sử",
+      "label": "Lịch sử tín dụng",
+      "colDate": "Ngày",
+      "colWhat": "Nội dung",
+      "colChange": "Thay đổi",
+      "colBalance": "Số dư sau đó",
+      "empty": "Chưa có thay đổi tín dụng nào.",
+      "loadMore": "Tải thêm"
+    },
+    "dialog": {
+      "title": "Xin thêm tín dụng",
+      "body": "Hãy cho đội ngũ EximFlow biết bạn cần tín dụng để làm gì. Đội ngũ xem xét từng yêu cầu và gửi email cho bạn.",
+      "reason": "Bạn cần tín dụng để làm gì?",
+      "send": "Gửi yêu cầu",
+      "cancel": "Hủy",
+      "sent": "Đã gửi yêu cầu. Đội ngũ EximFlow sẽ xem xét và gửi email cho bạn.",
+      "open": "Bạn đã có một yêu cầu đang chờ xem xét.",
+      "notEnabled": "Tín dụng chưa được bật cho không gian làm việc này.",
+      "required": "Hãy cho chúng tôi biết bạn cần tín dụng để làm gì."
     }
   }
 }
