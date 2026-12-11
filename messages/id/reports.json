@@ -1,0 +1,973 @@
+{
+  "catalogue": {
+    "title": "Laporan",
+    "subtitle": "Setiap angka dari catatan yang sudah Anda simpan. Saring, kelompokkan, bagankan, ekspor, simpan, dan jadwalkan.",
+    "search": "Cari laporan",
+    "categories": {
+      "sales": "Penjualan",
+      "shipments": "Pengiriman",
+      "money": "Keuangan",
+      "compliance": "Kepatuhan"
+    },
+    "savedViews": "{count, plural, =0 {Belum ada tampilan tersimpan} one {# tampilan tersimpan} other {# tampilan tersimpan}}",
+    "schedules": "{count, plural, =0 {Belum dijadwalkan} one {Dikirim sesuai # jadwal} other {Dikirim sesuai # jadwal}}",
+    "unavailable": {
+      "forbidden": "Peran Anda tidak dapat membuka laporan ini",
+      "pack_not_enabled": "Tidak digunakan dalam paket negara Anda"
+    },
+    "hiddenColumns": "{count, plural, one {# kolom disembunyikan untuk peran Anda} other {# kolom disembunyikan untuk peran Anda}}",
+    "dashboards": "Dasbor",
+    "schedulesLink": "Laporan terjadwal",
+    "ask": "Tanya dengan kata-kata",
+    "allReports": "Semua laporan",
+    "allSchedules": "Semua laporan terjadwal",
+    "noMatch": "Tidak ada laporan yang cocok dengan “{q}”.",
+    "noSchedules": "Belum ada yang dijadwalkan. Buka laporan lalu pilih Jadwalkan laporan ini.",
+    "noViews": "Simpan tampilan dari laporan mana pun untuk menemukannya di sini.",
+    "openReport": "Buka laporan: {name}",
+    "pausedCount": "{count, plural, one {# jadwal dijeda} other {# jadwal dijeda}}",
+    "scheduled": "Akan datang",
+    "subtitleShort": "Angka dari catatan yang sudah Anda simpan",
+    "waitingApproval": "{count, plural, one {# jadwal menunggu persetujuan} other {# jadwal menunggu persetujuan}}"
+  },
+  "reports": {
+    "order-book": {
+      "title": "Buku pesanan",
+      "description": "Pesanan penjualan terbuka per baris: jumlah dipesan, dikirim, dan saldo, beserta keterlambatan terhadap tanggal yang dijanjikan."
+    },
+    "shipment-register": {
+      "title": "Daftar pengiriman",
+      "description": "Setiap pengiriman dengan tanggalnya, keempat jalur status, dan pengecualian yang masih terbuka."
+    },
+    "pending-documents": {
+      "title": "Dokumen tertunda",
+      "description": "Dokumen yang diperlukan tetapi belum siap, menurut pengiriman, pemilik, dan tenggat."
+    },
+    "ageing": {
+      "title": "Umur piutang",
+      "description": "Jumlah yang harus dibayar setiap pembeli, dalam kelompok umur, dalam mata uang faktur dan mata uang dasar Anda."
+    },
+    "realisation": {
+      "title": "Realisasi tertunda",
+      "description": "Pemberitahuan ekspor barang yang hasil ekspornya belum diterima seluruhnya, menurut tanggal jatuh tempo."
+    },
+    "incentives": {
+      "title": "Insentif tertunda",
+      "description": "Klaim insentif ekspor menurut skema dan status, beserta yang masih akan masuk."
+    },
+    "export-register": {
+      "title": "Daftar ekspor",
+      "description": "Setiap faktur ekspor beserta pemberitahuannya, pelabuhan, pembeli, kode HS, nilai FOB, konosemen (B/L), dan hasil ekspornya."
+    },
+    "lc": {
+      "title": "Daftar surat kredit berdokumen (L/C)",
+      "description": "Surat kredit berdokumen (L/C) beserta sisa yang belum ditarik dan tenggat yang penting: kedaluwarsa, batas pengiriman, dan penyerahan dokumen."
+    },
+    "sales": {
+      "title": "Analisis penjualan",
+      "description": "Pesanan menurut produk, negara, pembeli, tenaga penjual, atau periode, dibandingkan dengan periode sebelumnya."
+    },
+    "margin": {
+      "title": "Margin per pengiriman",
+      "description": "Margin yang dihitung dibandingkan dengan margin aktual per pengiriman, dan asal selisihnya."
+    },
+    "freight": {
+      "title": "Biaya angkut dan logistik",
+      "description": "Biaya memindahkan barang menurut jalur, pengangkut, dan forwarder: per kontainer, waktu transit, dan tingkat ketepatan waktu."
+    },
+    "licences": {
+      "title": "Kewajiban lisensi",
+      "description": "Kewajiban ekspor terhadap lisensi impor bebas bea: yang diwajibkan, yang dipenuhi, sisanya, dan batas waktunya."
+    }
+  },
+  "columns": {
+    "order-book": {
+      "order": "Pesanan",
+      "buyer": "Pembeli",
+      "product": "Produk",
+      "ordered": "Dipesan",
+      "shipped": "Dikirim",
+      "balance": "Saldo",
+      "fulfilment": "Dikirim %",
+      "balance_value": "Nilai saldo",
+      "balance_value_base": "Nilai saldo (dasar)",
+      "promised": "Tanggal kirim yang dijanjikan",
+      "delay_days": "Keterlambatan",
+      "salesperson": "Tenaga penjual",
+      "status": "Status",
+      "order_date": "Tanggal pesanan"
+    },
+    "shipment-register": {
+      "shipment": "Pengiriman",
+      "buyer": "Pembeli",
+      "phase": "Tahap",
+      "tracks": "Jalur",
+      "pol": "Pelabuhan muat",
+      "pod": "Pelabuhan bongkar",
+      "mode": "Moda",
+      "carrier": "Pengangkut",
+      "etd": "ETD",
+      "eta": "ETA",
+      "atd": "Berangkat",
+      "containers": "Kontainer",
+      "exceptions": "Pengecualian",
+      "value": "Nilai",
+      "value_base": "Nilai (dasar)",
+      "owner": "Pemilik"
+    },
+    "pending-documents": {
+      "shipment": "Pengiriman",
+      "document": "Dokumen",
+      "status": "Status",
+      "owner": "Pemilik",
+      "due": "Tenggat",
+      "blocking": "Menghambat pengiriman",
+      "buyer": "Pembeli",
+      "etd": "ETD"
+    },
+    "ageing": {
+      "buyer": "Pembeli",
+      "currency": "Mata uang",
+      "invoices": "Faktur",
+      "current": "Belum jatuh tempo",
+      "1_30": "1–30 hari",
+      "31_60": "31–60 hari",
+      "61_90": "61–90 hari",
+      "90_plus": "Lebih dari 90 hari",
+      "total": "Jumlah",
+      "total_base": "Jumlah (dasar)",
+      "secured": "Dijamin L/C"
+    },
+    "realisation": {
+      "declaration": "Pemberitahuan",
+      "declaration_date": "Tanggal pemberitahuan",
+      "shipment": "Pengiriman",
+      "buyer": "Pembeli",
+      "invoice_value": "Nilai faktur",
+      "realised": "Diterima",
+      "outstanding": "Belum diterima",
+      "outstanding_base": "Belum diterima (dasar)",
+      "due": "Jatuh tempo",
+      "status": "Status",
+      "certificate": "Sertifikat"
+    },
+    "incentives": {
+      "declaration": "Pemberitahuan",
+      "shipment": "Pengiriman",
+      "scheme": "Skema",
+      "amount": "Jumlah",
+      "status": "Status",
+      "claimed_on": "Diajukan",
+      "credited_on": "Dikreditkan",
+      "age_days": "Hari sejak pengiriman"
+    },
+    "export-register": {
+      "invoice": "Faktur",
+      "invoice_date": "Tanggal faktur",
+      "declaration": "Pemberitahuan",
+      "declaration_date": "Tanggal pemberitahuan",
+      "port": "Pelabuhan",
+      "buyer": "Pembeli",
+      "country": "Tujuan",
+      "hs_code": "Kode HS",
+      "fob": "FOB",
+      "fob_base": "FOB (dasar)",
+      "bl": "Konosemen (B/L)",
+      "realisation": "Hasil ekspor",
+      "certificate": "Sertifikat"
+    },
+    "lc": {
+      "lc": "L/C",
+      "buyer": "Pemohon",
+      "bank": "Bank penerbit",
+      "amount": "Jumlah",
+      "utilised": "Sudah ditarik",
+      "balance": "Saldo",
+      "balance_base": "Saldo (dasar)",
+      "latest_shipment": "Batas pengiriman",
+      "expiry": "Kedaluwarsa",
+      "presentation_days": "Hari penyerahan",
+      "status": "Status"
+    },
+    "sales": {
+      "dimension": "Nama",
+      "orders": "Pesanan",
+      "quantity": "Kuantitas",
+      "value_base": "Nilai (dasar)",
+      "previous_base": "Periode sebelumnya",
+      "change": "Perubahan",
+      "share": "Porsi"
+    },
+    "margin": {
+      "shipment": "Pengiriman",
+      "buyer": "Pembeli",
+      "revenue_base": "Pendapatan",
+      "costed_cost_base": "Biaya yang dihitung",
+      "costed_margin": "Margin yang dihitung",
+      "actual_cost_base": "Biaya aktual",
+      "actual_margin": "Margin aktual",
+      "variance_base": "Selisih",
+      "variance_driver": "Penyebab utama",
+      "etd": "ETD"
+    },
+    "freight": {
+      "shipment": "Pengiriman",
+      "lane": "Jalur",
+      "carrier": "Pengangkut",
+      "forwarder": "Forwarder",
+      "teu": "TEU",
+      "freight_base": "Biaya angkut",
+      "local_base": "Biaya lokal",
+      "per_teu_base": "Per TEU",
+      "transit_days": "Hari transit",
+      "on_time": "Tepat waktu",
+      "etd": "ETD"
+    },
+    "licences": {
+      "licence": "Lisensi",
+      "type": "Jenis",
+      "issued": "Diterbitkan",
+      "eo_required_base": "Kewajiban",
+      "eo_fulfilled_base": "Dipenuhi",
+      "eo_balance_base": "Sisa untuk diekspor",
+      "fulfilled": "Dipenuhi %",
+      "eo_deadline": "Kewajiban berakhir",
+      "status": "Status"
+    }
+  },
+  "filters": {
+    "order-book": {
+      "buyer": "Pembeli",
+      "country": "Negara pembeli",
+      "salesperson": "Tenaga penjual",
+      "status": "Status",
+      "promised": "Tanggal kirim yang dijanjikan",
+      "delayed": "Terlambat saja",
+      "currency": "Mata uang"
+    },
+    "shipment-register": {
+      "phase": "Tahap",
+      "etd": "ETD",
+      "buyer": "Pembeli",
+      "country": "Negara tujuan",
+      "carrier": "Pengangkut",
+      "mode": "Moda",
+      "has_exceptions": "Dengan pengecualian"
+    },
+    "pending-documents": {
+      "owner": "Pemilik",
+      "document": "Dokumen",
+      "status": "Status",
+      "due": "Tenggat",
+      "overdue": "Terlambat saja",
+      "blocking": "Menghambat saja"
+    },
+    "ageing": {
+      "currency": "Mata uang",
+      "overdue_only": "Terlambat saja"
+    },
+    "realisation": {
+      "due": "Jatuh tempo",
+      "status": "Status",
+      "buyer": "Pembeli",
+      "currency": "Mata uang",
+      "overdue": "Terlambat saja"
+    },
+    "incentives": {
+      "scheme": "Skema",
+      "status": "Status",
+      "shipped": "Dikirim"
+    },
+    "export-register": {
+      "invoice_date": "Tanggal faktur",
+      "buyer": "Pembeli",
+      "country": "Tujuan",
+      "port": "Pelabuhan",
+      "currency": "Mata uang",
+      "hs_code": "Kode HS diawali dengan",
+      "realisation": "Hasil ekspor"
+    },
+    "lc": {
+      "status": "Status",
+      "expiry": "Kedaluwarsa",
+      "buyer": "Pemohon",
+      "currency": "Mata uang"
+    },
+    "sales": {
+      "period": "Periode",
+      "compare": "Bandingkan dengan",
+      "country": "Negara pembeli",
+      "category": "Kategori produk",
+      "salesperson": "Tenaga penjual"
+    },
+    "margin": {
+      "etd": "ETD",
+      "buyer": "Pembeli",
+      "below_costed": "Di bawah margin yang dihitung"
+    },
+    "freight": {
+      "etd": "ETD",
+      "carrier": "Pengangkut",
+      "forwarder": "Forwarder",
+      "mode": "Moda"
+    },
+    "licences": {
+      "type": "Jenis",
+      "status": "Status",
+      "eo_deadline": "Kewajiban berakhir"
+    },
+    "ui": {
+      "any": "Apa saja",
+      "clearOne": "Hapus {name}",
+      "contains": "Mengandung…",
+      "filters": "Filter",
+      "filtersCount": "Filter ({count})",
+      "find": "Cari",
+      "from": "dari {date}",
+      "noChoices": "Tidak ada pilihan",
+      "openSheet": "{count, plural, =0 {Buka filter} one {Buka filter, # set} other {Buka filter, # set}}",
+      "showResults": "Tampilkan hasil",
+      "startsWith": "Diawali dengan…",
+      "until": "sampai {date}"
+    }
+  },
+  "groupBy": {
+    "order-book": {
+      "buyer": "Pembeli",
+      "product": "Produk",
+      "salesperson": "Tenaga penjual",
+      "country": "Negara pembeli",
+      "promised_month": "Bulan yang dijanjikan"
+    },
+    "shipment-register": {
+      "phase": "Tahap",
+      "buyer": "Pembeli",
+      "carrier": "Pengangkut",
+      "country": "Negara tujuan",
+      "etd_month": "Bulan ETD"
+    },
+    "pending-documents": {
+      "shipment": "Pengiriman",
+      "owner": "Pemilik",
+      "document": "Dokumen",
+      "status": "Status"
+    },
+    "ageing": {
+      "currency": "Mata uang"
+    },
+    "realisation": {
+      "due_month": "Bulan jatuh tempo",
+      "buyer": "Pembeli",
+      "currency": "Mata uang",
+      "status": "Status"
+    },
+    "incentives": {
+      "scheme": "Skema",
+      "status": "Status",
+      "shipped_month": "Bulan pengiriman"
+    },
+    "export-register": {
+      "invoice_month": "Bulan faktur",
+      "buyer": "Pembeli",
+      "country": "Tujuan",
+      "port": "Pelabuhan",
+      "hs_chapter": "Bab HS"
+    },
+    "lc": {
+      "buyer": "Pemohon",
+      "bank": "Bank penerbit",
+      "currency": "Mata uang",
+      "status": "Status",
+      "expiry_month": "Bulan kedaluwarsa"
+    },
+    "sales": {
+      "product": "Produk",
+      "category": "Kategori",
+      "country": "Negara",
+      "buyer": "Pembeli",
+      "salesperson": "Tenaga penjual",
+      "month": "Bulan",
+      "quarter": "Kuartal"
+    },
+    "margin": {
+      "buyer": "Pembeli",
+      "etd_month": "Bulan ETD",
+      "variance_driver": "Penyebab utama"
+    },
+    "freight": {
+      "lane": "Jalur",
+      "carrier": "Pengangkut",
+      "forwarder": "Forwarder",
+      "etd_month": "Bulan ETD"
+    },
+    "licences": {
+      "type": "Jenis",
+      "status": "Status"
+    }
+  },
+  "status": {
+    "planning": "Perencanaan",
+    "pre_shipment": "Sebelum pengiriman",
+    "in_transit": "Dalam perjalanan",
+    "post_shipment": "Setelah pengiriman",
+    "closed": "Ditutup",
+    "on_hold": "Ditahan",
+    "confirmed": "Dikonfirmasi",
+    "part_shipped": "Sebagian dikirim",
+    "missing": "Belum ada",
+    "draft": "Draf",
+    "in_review": "Dalam tinjauan",
+    "rejected": "Ditolak",
+    "open": "Terbuka",
+    "part_realised": "Sebagian diterima",
+    "overdue": "Terlambat",
+    "extension_requested": "Perpanjangan diminta",
+    "realised": "Diterima",
+    "not_claimed": "Belum diklaim",
+    "claimed": "Diklaim",
+    "sanctioned": "Disetujui",
+    "credited": "Dikreditkan",
+    "advised": "Diberitahukan",
+    "partly_utilised": "Sebagian ditarik",
+    "fully_utilised": "Seluruhnya ditarik",
+    "expired": "Kedaluwarsa",
+    "eo_fulfilled": "Kewajiban terpenuhi",
+    "redeemed": "Ditebus",
+    "lapsed": "Gugur",
+    "sea_fcl": "Laut, kontainer penuh (FCL)",
+    "sea_lcl": "Laut, kontainer bersama (LCL)",
+    "air": "Udara",
+    "freight": "Biaya angkut",
+    "purchase": "Biaya pembelian",
+    "fx": "Kurs",
+    "duties": "Bea",
+    "other": "Lainnya",
+    "none": "Tidak ada perubahan"
+  },
+  "documents": {
+    "commercial_invoice": "Faktur komersial",
+    "packing_list": "Daftar kemasan",
+    "certificate_of_origin": "Surat keterangan asal",
+    "bill_of_lading": "Konosemen (B/L)",
+    "insurance_certificate": "Sertifikat asuransi",
+    "phytosanitary": "Sertifikat fitosanitari",
+    "inspection_certificate": "Sertifikat inspeksi",
+    "shipping_instructions": "Instruksi pengiriman",
+    "vgm": "Berat kotor terverifikasi (VGM)"
+  },
+  "schemes": {
+    "rodtep": "RoDTEP",
+    "drawback": "Pengembalian bea (duty drawback)",
+    "rosctl": "RoSCTL"
+  },
+  "licenceTypes": {
+    "advance_authorisation": "Otorisasi Advance (Advance Authorisation)",
+    "epcg": "EPCG"
+  },
+  "buckets": {
+    "current": "Belum jatuh tempo",
+    "1_30": "1–30 hari",
+    "31_60": "31–60 hari",
+    "61_90": "61–90 hari",
+    "90_plus": "Lebih dari 90 hari"
+  },
+  "compare": {
+    "previous_period": "Periode sebelumnya",
+    "previous_year": "Periode yang sama tahun lalu",
+    "none": "Tanpa perbandingan"
+  },
+  "presets": {
+    "today": "Hari ini",
+    "last_7": "7 hari terakhir",
+    "last_30": "30 hari terakhir",
+    "last_90": "90 hari terakhir",
+    "next_30": "30 hari ke depan",
+    "this_month": "Bulan ini",
+    "last_month": "Bulan lalu",
+    "this_quarter": "Kuartal ini",
+    "last_quarter": "Kuartal lalu",
+    "this_fy": "Tahun anggaran ini",
+    "last_fy": "Tahun anggaran lalu",
+    "ytd": "Sejak awal tahun",
+    "custom": "Rentang kustom"
+  },
+  "viewer": {
+    "asOf": "Per {date} · {zone}",
+    "rows": "{count, plural, =0 {Tidak ada baris} one {# baris} other {# baris}}",
+    "groupBy": "Kelompokkan menurut",
+    "noGrouping": "Tanpa pengelompokan",
+    "sort": "Urutkan",
+    "columns": "Kolom",
+    "show": {
+      "table": "Tabel",
+      "chart": "Bagan",
+      "both": "Bagan dan tabel",
+      "bothShort": "Keduanya"
+    },
+    "total": "Jumlah",
+    "subtotal": "Subtotal",
+    "other": "Lainnya",
+    "baseNote": "Angka dalam mata uang dasar pada kurs {source} tanggal {date}",
+    "notes": "Catatan atas angka ini",
+    "chartPartial": "Bagan mencakup {count} baris pertama. Persempit filter untuk melihat semuanya.",
+    "missingRates": "Tidak ada kurs untuk {currencies}. Jumlah tersebut tidak dihitung dalam jumlah mata uang dasar.",
+    "hiddenForRole": "Disembunyikan untuk peran Anda",
+    "loadMore": "Tampilkan baris lainnya",
+    "empty": {
+      "title": "Tidak ada yang cocok dengan filter ini",
+      "body": "Hapus satu filter atau perlebar tanggalnya.",
+      "clear": "Hapus filter",
+      "nothing": "Belum ada apa pun di laporan ini."
+    },
+    "notAvailable": {
+      "forbidden": "Laporan ini memerlukan izin yang tidak dimiliki peran Anda.",
+      "pack": "Laporan ini hanya berlaku untuk {packs}.",
+      "packTitle": "Tidak digunakan di ruang kerja ini"
+    },
+    "openRecord": "Buka {ref}",
+    "days": "{count, plural, one {# hari} other {# hari}}",
+    "late": "{count, plural, one {# hari terlambat} other {# hari terlambat}}",
+    "left": "{count, plural, one {# hari tersisa} other {# hari tersisa}}",
+    "rate": "{rate} pada {date}",
+    "addRate": "Tambah kurs",
+    "agg": {
+      "avg": "rata-rata",
+      "max": "terlama"
+    },
+    "analyseBy": "Analisis menurut",
+    "backToReports": "Kembali ke laporan",
+    "chartLabel": "Bagan",
+    "copyLink": "Salin tautan",
+    "inTime": "dalam {when}",
+    "linkCopied": "Tautan disalin",
+    "linkFailed": "Tautan tidak dapat disalin",
+    "matching": "Baris",
+    "missed": "{when} terlambat",
+    "more": "Tindakan lainnya",
+    "no": "Tidak",
+    "yes": "Ya",
+    "notStated": "Belum dicantumkan",
+    "print": "Cetak",
+    "rateItem": "1 {currency} = {rate} {base}",
+    "rateSource": "Kurs",
+    "resetColumns": "Kembali ke bawaan",
+    "rowsOf": "{count} dari {total} baris",
+    "search": "Cari di laporan ini",
+    "searchPlaceholder": "Cari",
+    "showLabel": "Tampilkan",
+    "tableLabel": "Baris",
+    "today": "Jatuh tempo hari ini",
+    "tryAgain": "Coba lagi",
+    "updated": "Diperbarui barusan",
+    "lanes": {
+      "ops": "Operasional",
+      "documents": "Dokumen",
+      "money": "Keuangan",
+      "regulatory": "Regulasi"
+    },
+    "trackState": {
+      "done": "selesai",
+      "active": "sedang berjalan",
+      "waiting": "menunggu",
+      "blocked": "terhambat",
+      "not_started": "belum dimulai"
+    },
+    "salesPeriodHint": "Pilih periode untuk membandingkan setiap angka dengan periode sebelumnya.",
+    "salesCompareFy": "Tahun anggaran ini vs tahun lalu"
+  },
+  "views": {
+    "title": "Tampilan tersimpan",
+    "save": "Simpan tampilan",
+    "saveChanges": "Simpan perubahan",
+    "saveAs": "Simpan sebagai tampilan baru",
+    "rename": "Ganti nama",
+    "delete": "Hapus tampilan",
+    "name": "Nama tampilan",
+    "scope": {
+      "user": "Hanya saya",
+      "team": "Semua orang di ruang kerja"
+    },
+    "deleteConfirm": "Hapus “{name}”?",
+    "inUse": "Laporan terjadwal atau dasbor masih memakai tampilan ini. Ubah itu terlebih dahulu.",
+    "saved": "Tampilan disimpan",
+    "deleted": "Tampilan dihapus",
+    "unsaved": "Perubahan belum disimpan",
+    "cancel": "Batal",
+    "default": "Tampilan bawaan",
+    "deleteHelp": "Semua orang yang dibagi akan kehilangannya. Laporan dan datanya tidak berubah.",
+    "gotIt": "Mengerti",
+    "inUseTitle": "Tampilan ini masih digunakan",
+    "menuLabel": "Tampilan tersimpan: {name}",
+    "nameRequired": "Beri nama tampilan",
+    "teamRestricted": "Tampilan tim tidak boleh memuat kolom jumlah atau biaya",
+    "saveHelp": "Menyimpan filter, pengelompokan, urutan, kolom, dan bagan.",
+    "saveTitle": "Simpan tampilan ini",
+    "teamShort": "Tim",
+    "updatedAgo": "diperbarui {when}",
+    "who": "Siapa yang melihat"
+  },
+  "export": {
+    "action": "Ekspor",
+    "format": {
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "pdf": "PDF"
+    },
+    "preparing": "Menyiapkan {name}…",
+    "ready": "{name} siap",
+    "download": "Unduh",
+    "failed": "Ekspor belum selesai. Coba lagi.",
+    "scope": "Kolom sesuai tampilan, filter diterapkan",
+    "errors": {
+      "formatNotAllowed": "Laporan ini tidak dapat diekspor dalam format tersebut.",
+      "tooManyRowsForPdf": "PDF memuat paling banyak 2.000 baris. Ekspor ke Excel sebagai gantinya.",
+      "tooManyColumnsForPdf": "PDF memuat paling banyak 14 kolom. Sembunyikan sebagian, atau ekspor ke Excel.",
+      "nothingToExport": "Tidak ada baris untuk diekspor."
+    },
+    "short": {
+      "formatNotAllowed": "Tidak untuk laporan ini",
+      "tooManyRowsForPdf": "Terlalu banyak baris",
+      "tooManyColumnsForPdf": "Terlalu banyak kolom",
+      "nothingToExport": "Tidak ada baris"
+    }
+  },
+  "schedule": {
+    "title": "Jadwalkan laporan",
+    "list": "Laporan terjadwal",
+    "new": "Jadwalkan laporan ini",
+    "edit": "Ubah jadwal",
+    "name": "Nama",
+    "report": "Laporan",
+    "view": "Tampilan tersimpan",
+    "dashboard": "Dasbor",
+    "frequency": {
+      "daily": "Setiap hari",
+      "weekly": "Setiap minggu",
+      "monthly": "Setiap bulan"
+    },
+    "weekdays": "Pada",
+    "dayOfMonth": "Pada tanggal",
+    "lastDay": "Hari terakhir bulan",
+    "time": "Pukul",
+    "timezone": "Zona waktu",
+    "format": "Kirim sebagai",
+    "recipients": "Kirim kepada",
+    "addRecipient": "Tambah orang atau surel",
+    "subject": "Subjek",
+    "message": "Pesan",
+    "skipIfEmpty": "Jangan kirim jika laporan kosong",
+    "external": "Di luar perusahaan",
+    "needsApproval": "Surel ke luar perusahaan memerlukan persetujuan sebelum pengiriman pertama.",
+    "create": "Jadwalkan laporan",
+    "createForApproval": "Jadwalkan dan minta persetujuan",
+    "saveChanges": "Simpan perubahan",
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "sendNow": "Kirim sekarang",
+    "archive": "Arsipkan",
+    "restore": "Pulihkan",
+    "approve": "Setujui jadwal",
+    "reject": "Tolak",
+    "rejectReason": "Mengapa ditolak?",
+    "nextRun": "Berikutnya: {when}",
+    "lastRun": "Terakhir dikirim {when}",
+    "never": "Belum pernah dikirim",
+    "status": {
+      "pending_approval": "Menunggu persetujuan",
+      "active": "Aktif",
+      "paused": "Dijeda",
+      "rejected": "Ditolak",
+      "archived": "Diarsipkan"
+    },
+    "runStatus": {
+      "sent": "Terkirim",
+      "skipped_empty": "Dilewati (tanpa baris)",
+      "failed": "Gagal"
+    },
+    "runs": "Pengiriman terakhir",
+    "trigger": {
+      "schedule": "Sesuai jadwal",
+      "manual": "Dikirim manual"
+    },
+    "sent": "Dikirim kepada {count, plural, one {# orang} other {# orang}}",
+    "errors": {
+      "nameRequired": "Beri nama",
+      "nameTooLong": "Persingkat nama",
+      "targetRequired": "Pilih laporan atau dasbor",
+      "cadenceRequired": "Pilih kapan dikirim",
+      "timeInvalid": "Gunakan waktu seperti 08:30",
+      "timezoneInvalid": "Pilih zona waktu",
+      "weekdaysRequired": "Pilih minimal satu hari",
+      "weekdaysInvalid": "Pilih hari dalam seminggu",
+      "dayOfMonthInvalid": "Pilih tanggal 1 sampai 28, atau hari terakhir",
+      "frequencyInvalid": "Pilih harian, mingguan, atau bulanan",
+      "formatNotAllowed": "Laporan ini tidak dapat dikirim dalam format tersebut",
+      "recipientsRequired": "Tambahkan minimal satu penerima",
+      "tooManyRecipients": "Paling banyak 20 penerima",
+      "emailInvalid": "Masukkan alamat surel",
+      "emailDuplicate": "Alamat ini sudah ada dalam daftar",
+      "subjectTooLong": "Persingkat subjek",
+      "messageTooLong": "Persingkat pesan"
+    },
+    "actionsFor": "Tindakan untuk {name}",
+    "approved": "Disetujui. Sekarang dikirim sesuai jadwal.",
+    "archived": "Jadwal diarsipkan",
+    "cadence": {
+      "daily": "Setiap hari pukul {time}",
+      "weekly": "{days} pukul {time}",
+      "monthly": "Tanggal {day} setiap bulan pukul {time}",
+      "monthlyLast": "Hari terakhir setiap bulan pukul {time}"
+    },
+    "chooseReport": "Pilih laporan",
+    "cols": {
+      "name": "Nama",
+      "what": "Dikirim",
+      "when": "Waktu",
+      "to": "Kepada",
+      "status": "Status",
+      "next": "Pengiriman berikutnya",
+      "last": "Terakhir dikirim",
+      "actions": "Tindakan"
+    },
+    "days": {
+      "1": "Senin",
+      "2": "Selasa",
+      "3": "Rabu",
+      "4": "Kamis",
+      "5": "Jumat",
+      "6": "Sabtu",
+      "7": "Minggu"
+    },
+    "daysShort": {
+      "1": "Sen",
+      "2": "Sel",
+      "3": "Rab",
+      "4": "Kam",
+      "5": "Jum",
+      "6": "Sab",
+      "7": "Min"
+    },
+    "defaultView": "Laporan sebagaimana saat dibuka",
+    "editAndAsk": "Ubah dan minta lagi",
+    "help": "Laporan dikirim sebagai berkas dengan filter dari tampilan yang Anda pilih.",
+    "insideOnly": "Hanya orang di ruang kerja Anda yang menerimanya.",
+    "listMeta": "Laporan dan dasbor yang dikirim lewat surel sesuai jadwal",
+    "namePlaceholder": "mis. Buku pesanan Senin",
+    "noNextRun": "Pilih kapan dikirim untuk melihat pengiriman berikutnya.",
+    "none": "Belum ada yang dijadwalkan",
+    "noneMatch": "Tidak ada jadwal yang cocok",
+    "noneBody": "Kirim laporan atau dasbor lewat surel setiap hari, minggu, atau bulan. Alamat di luar perusahaan memerlukan persetujuan terlebih dahulu.",
+    "outsideCount": "{count, plural, one {# di luar} other {# di luar}}",
+    "paused": "Jadwal dijeda",
+    "pendingBanner": "Menunggu peninjau. Tidak ada yang dikirim sampai disetujui.",
+    "quick": {
+      "all": "Semua",
+      "mine": "Milik saya",
+      "archived": "Diarsipkan",
+      "label": "Tampilkan"
+    },
+    "recipientsHint": "Orang di ruang kerja Anda, atau alamat surel apa pun. Tekan Enter setelah setiap alamat.",
+    "rejectTitle": "Tolak “{name}”?",
+    "rejected": "Jadwal ditolak",
+    "rejectedBanner": "Ditolak: {reason}",
+    "removeRecipient": "Hapus {name}",
+    "reopens": "Anda menambahkan alamat di luar perusahaan. Jadwal menunggu persetujuan lagi sebelum dikirim.",
+    "restored": "Jadwal dipulihkan. Dijeda sampai Anda melanjutkannya.",
+    "resumed": "Jadwal dilanjutkan",
+    "saveForApproval": "Simpan dan minta persetujuan",
+    "saved": "Laporan dijadwalkan",
+    "savedPending": "Dijadwalkan. Menunggu persetujuan sebelum pengiriman pertama.",
+    "search": "Cari jadwal",
+    "sendBlocked": "Menunggu persetujuan",
+    "short": "Jadwal",
+    "unsavedView": "Perubahan Anda pada tampilan ini belum termasuk dalam jadwal. Simpan tampilan terlebih dahulu agar yang dikirim sama persis dengan yang Anda lihat.",
+    "what": "Yang dikirim",
+    "when": "Waktu",
+    "whenEmpty": "Jika kosong",
+    "yourTime": "{when} waktu Anda",
+    "noneMatchBody": "Coba filter lain, atau hapus pencarian.",
+    "showAll": "Tampilkan semua jadwal"
+  },
+  "dashboard": {
+    "title": "Dasbor",
+    "new": "Dasbor baru",
+    "edit": "Ubah dasbor",
+    "done": "Selesai",
+    "addWidget": "Tambah widget",
+    "removeWidget": "Hapus widget",
+    "moveUp": "Pindah ke atas",
+    "moveDown": "Pindah ke bawah",
+    "makeDefault": "Jadikan bawaan tim",
+    "default": "Bawaan tim",
+    "scope": {
+      "user": "Hanya saya",
+      "team": "Semua orang di ruang kerja"
+    },
+    "kinds": {
+      "kpi": "Angka",
+      "chart": "Bagan",
+      "table": "Tabel"
+    },
+    "sizes": {
+      "s": "Kecil",
+      "m": "Sedang",
+      "l": "Lebar"
+    },
+    "measure": "Tampilkan",
+    "groupBy": "Menurut",
+    "compare": "Bandingkan dengan periode sebelumnya",
+    "vsPrevious": "{change} dibandingkan periode sebelumnya",
+    "archive": "Arsipkan dasbor",
+    "archived": "Dasbor diarsipkan",
+    "inUse": "Laporan terjadwal masih mengirim dasbor ini lewat surel. Ubah itu terlebih dahulu.",
+    "empty": {
+      "title": "Belum ada widget",
+      "body": "Tambahkan angka, bagan, dan tabel dari laporan mana pun."
+    },
+    "errors": {
+      "nameRequired": "Beri nama",
+      "nameTooLong": "Persingkat nama",
+      "nameTaken": "Sudah ada dasbor dengan nama ini",
+      "tooManyWidgets": "Satu dasbor memuat paling banyak 12 widget",
+      "unknownReport": "Pilih laporan",
+      "kindInvalid": "Pilih jenis widget",
+      "measureInvalid": "Pilih angka yang akan ditampilkan",
+      "groupByInvalid": "Laporan ini tidak dapat dikelompokkan dengan cara itu",
+      "groupByRequired": "Pilih apa yang akan dibagankan",
+      "teamNotAllowed": "Hanya admin ruang kerja yang dapat membuat dasbor untuk semua orang.",
+      "defaultNotAllowed": "Hanya admin ruang kerja yang dapat menetapkan dasbor bawaan tim."
+    },
+    "add": "Tambah widget",
+    "addHelp": "Pilih laporan, apa yang ditampilkan, dan ukurannya.",
+    "all": "Semua dasbor",
+    "anyTime": "Kapan saja",
+    "archiveConfirm": "Arsipkan “{name}”?",
+    "archiveHelp": "Dasbor hilang dari daftar untuk semua orang. Anda dapat memulihkannya nanti.",
+    "archivedBanner": "Dasbor ini diarsipkan. Pulihkan untuk memakainya lagi.",
+    "compareNeedsPeriod": "Pilih periode terlebih dahulu.",
+    "copyOf": "Salinan dari {name}",
+    "count": "Jumlah baris",
+    "create": "Buat dasbor",
+    "defaultSet": "Sekarang menjadi dasbor bawaan tim",
+    "duplicate": "Duplikat",
+    "editHelp": "{count, plural, one {# widget} other {# widget}} · perubahan tersimpan otomatis. Tombol Alt + panah untuk memindahkan widget.",
+    "inUseTitle": "Masih dikirim lewat surel sesuai jadwal",
+    "kind": "Tampilkan sebagai",
+    "moveDownNamed": "Pindahkan {name} ke bawah",
+    "moveUpNamed": "Pindahkan {name} ke atas",
+    "name": "Nama",
+    "noPrevious": "Tidak ada angka untuk periode sebelumnya",
+    "none": "Belum ada dasbor",
+    "notAvailable": "Laporan ini tidak tersedia di ruang kerja ini.",
+    "openFull": "Buka dasbor",
+    "openReport": "Buka laporan",
+    "openReportFor": "Buka laporan di balik {name}",
+    "period": "Periode",
+    "removeNamed": "Hapus {name}",
+    "rename": "Ganti nama",
+    "restored": "Dasbor dipulihkan",
+    "schedule": "Jadwalkan",
+    "showArchived": "Tampilkan yang diarsipkan",
+    "size": "Ukuran",
+    "subtitle": "Angka, bagan, dan tabel dari laporan mana pun, sekilas pandang",
+    "switch": "Dasbor",
+    "teamNeedsManage": "Hanya admin ruang kerja yang dapat membagikan dasbor kepada semua orang.",
+    "updated": "Diperbarui {when}",
+    "widgetActions": "Atur {name}",
+    "widgetCount": "{count, plural, =0 {Tidak ada widget} one {# widget} other {# widget}}",
+    "widgetFailed": "Widget ini tidak dapat dimuat.",
+    "widgetTitle": "Judul",
+    "explain": "Jelaskan dengan Purser",
+    "explainQuestion": "Jelaskan dasbor {name}: apa yang berubah dan apa yang perlu diperhatikan?",
+    "byTitle": "{report} menurut {by}",
+    "moreRows": "{count, plural, one {# baris lagi} other {# baris lagi}} dalam laporan",
+    "widgetInvalid": "Widget ini bermasalah. Ubah atau hapus, lalu simpan lagi.",
+    "staleTitle": "Dasbor ini telah berubah",
+    "staleBody": "Seseorang menyimpan versi yang lebih baru. Muat ulang untuk melihatnya, lalu buat perubahan Anda lagi.",
+    "reload": "Muat ulang"
+  },
+  "ai": {
+    "ask": "Tanya dengan kata-kata",
+    "askPlaceholder": "mis. Pembeli di Jerman mana yang sudah jatuh tempo?",
+    "askAction": "Cari laporannya",
+    "readAs": "Dibaca sebagai: {explanation}",
+    "open": "Buka laporan ini",
+    "notWhatIMeant": "Pembacaan lain",
+    "summary": "Temuan utama",
+    "summarise": "Ringkas dengan AI",
+    "suggested": "Disarankan oleh AI",
+    "evidence": "Tampilkan {count, plural, one {baris ini} other {# baris}}",
+    "off": "AI nonaktif untuk ruang kerja ini. Pilih laporan dari daftar.",
+    "askHelp": "Ajukan pertanyaan tentang angka Anda. Laporan yang tepat akan terbuka dengan filter terisi; tidak ada yang lain yang dijalankan.",
+    "hide": "Sembunyikan",
+    "hideEvidence": "Sembunyikan baris",
+    "nothing": "Tidak ada yang menonjol dalam baris ini.",
+    "question": "Pertanyaan Anda",
+    "unsupported": "Belum ada laporan yang menjawab pertanyaan itu.",
+    "closest": "Laporan terdekat: {title}",
+    "tryInstead": "Laporan lain yang dapat dicoba",
+    "dropped": "Tidak diterapkan: {items}"
+  },
+  "chart": {
+    "abovePlan": "Lebih baik dari yang dihitung",
+    "belowPlan": "Lebih buruk dari yang dihitung",
+    "category": "Kategori",
+    "empty": "Tidak ada yang dapat dibagankan dengan filter ini",
+    "failed": "Bagan tidak dapat dimuat. Tabel di bawah tetap memuat semua baris.",
+    "filterTo": "Saring ke {name}",
+    "of": "dari",
+    "open": "Buka {name}",
+    "previousPeriod": "Periode sebelumnya",
+    "showChart": "Tampilkan bagan",
+    "showTable": "Tampilkan tabel",
+    "thisPeriod": "Periode ini",
+    "value": "Nilai"
+  },
+  "charts": {
+    "order-book": "Nilai saldo menurut pembeli",
+    "shipment-register": "Pengiriman menurut bulan ETD dan tahap",
+    "pending-documents": "Dokumen menurut pemilik dan status",
+    "ageing": "Piutang menurut pembeli dan umur",
+    "realisation": "Belum diterima menurut bulan jatuh tempo",
+    "incentives": "Insentif menurut skema dan status",
+    "export-register": "Nilai FOB menurut bulan faktur",
+    "lc": "Saldo yang belum ditarik menurut bulan kedaluwarsa",
+    "sales": "Nilai penjualan",
+    "margin": "Selisih terhadap margin yang dihitung",
+    "freight": "Biaya per TEU menurut jalur",
+    "licences": "Kewajiban yang dipenuhi"
+  },
+  "facts": {
+    "balance_value_base": "Nilai saldo"
+  },
+  "packs": {
+    "IN": "India",
+    "BD": "Bangladesh",
+    "LK": "Sri Lanka",
+    "PK": "Pakistan",
+    "NG": "Nigeria",
+    "EG": "Mesir",
+    "EU": "Uni Eropa",
+    "US": "Amerika Serikat"
+  },
+  "rates": {
+    "reference": "Referensi",
+    "bank": "Bank",
+    "manual": "Manual"
+  },
+  "shortcuts": {
+    "export": "Ekspor laporan",
+    "filters": "Buka filter",
+    "group": "Ubah pengelompokan",
+    "rows": "Pindah antar baris (J / K)",
+    "save": "Simpan tampilan",
+    "search": "Cari di laporan"
+  },
+  "productCategories": {
+    "spices": "Rempah-rempah",
+    "food": "Makanan",
+    "textiles": "Tekstil",
+    "chemicals": "Bahan kimia",
+    "engineering": "Barang teknik"
+  }
+}

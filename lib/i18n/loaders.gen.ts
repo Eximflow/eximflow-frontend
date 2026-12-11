@@ -184,6 +184,14 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     webhooks: () => import("@/messages/fr/webhooks.json"),
   },
   id: {
+    ai: () => import("@/messages/id/ai.json"),
+    documents: () => import("@/messages/id/documents.json"),
+    portals: () => import("@/messages/id/portals.json"),
+    print: () => import("@/messages/id/print.json"),
+    purser: () => import("@/messages/id/purser.json"),
+    reports: () => import("@/messages/id/reports.json"),
+    "shipment-ops": () => import("@/messages/id/shipment-ops.json"),
+    shipments: () => import("@/messages/id/shipments.json"),
   },
   it: {
     ai: () => import("@/messages/it/ai.json"),
