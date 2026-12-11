@@ -11,6 +11,9 @@ import { MobileNav } from "@/components/shell/mobile-nav";
 import { SettingsHome } from "@/components/settings/home/settings-home";
 import { I18nProvider, useT } from "@/lib/i18n/provider";
 import type { Messages } from "@/lib/i18n/messages";
+import { scriptFont } from "@/lib/i18n/config";
+import { scriptFontClass } from "@/lib/i18n/fonts";
+import { parse, TYPE } from "@formatjs/icu-messageformat-parser";
 import enAuth from "@/messages/en/auth.json";
 import enCommon from "@/messages/en/common.json";
 import enData from "@/messages/en/data.json";
@@ -41,6 +44,13 @@ vi.mock("next/navigation", () => ({
   useParams: () => ({}),
   useServerInsertedHTML: () => {},
 }));
+
+// next/font/google only runs inside Next; give each face the class name the real build would produce.
+vi.mock("next/font/google", () => {
+  const face = (name: string) => () => ({ variable: `font-${name}`, className: `cls-${name}` });
+  const names = ["Noto_Sans_Arabic", "Noto_Sans_Devanagari", "Noto_Sans_Hebrew", "Noto_Sans_JP", "Noto_Sans_KR", "Noto_Sans_SC", "Noto_Sans_TC", "Noto_Sans_Thai"];
+  return Object.fromEntries(names.map((n) => [n, face(n)]));
+});
 
 type Tree = { [key: string]: unknown };
 type Ns = "auth" | "common" | "data" | "home" | "onboarding" | "tasks" | "ui" | "inbox" | "shell" | "patterns" | "settings";
@@ -123,6 +133,109 @@ const LATIN_ALLOWED = new Set([
   // Example addresses in placeholders
   "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
   "you@company.com",
+  "name@company.com",
+  "lena@rhein-chemie.example",
+  // Codes, identifiers and standard names that Thai readers see as-is
+  "usance",
+  "at sight",
+  "Open account",
+  "e-Tax Invoice",
+  "sort code",
+  "UN/ECE Recommendation",
+  "Incoterms 2020",
+  "ISO 6346",
+  "UN/LOCODE",
+  "PKCS#12",
+  "SHA-256",
+  "HMAC-SHA256",
+  "X-EximFlow-Signature",
+  "Idempotency-Key",
+  "POST /ai/drafts",
+  "*fail*",
+  "float",
+  "(chapter)",
+  "(heading)",
+  "SKU",
+  "JSON",
+  "XML",
+  "XML server",
+  "FCL",
+  "FCA",
+  "CPT",
+  "UTC",
+  "TEU",
+  "TT-BNNPTNT",
+  "Gmail",
+  "Outlook",
+  "Google Drive",
+  "Drive",
+  "QuickBooks Online",
+  "Xero",
+  "Zoho Books",
+  "Microsoft",
+  "Google",
+  "SAML",
+  "SSO",
+  "IANA",
+  "Asia/Kolkata",
+  "Citibank N.A.",
+  "Citi",
+  "USD",
+  "EEFC",
+  "CFS",
+  "ICD",
+  "IFSC",
+  "ABA",
+  "GSTIN",
+  "Deutsche Handelsbank, Hamburg",
+  "Rhein Chemie",
+  "Nhava Sheva",
+  "Meridian Exports",
+  "Mundra (INMUN1)",
+  "IndiaMART",
+  "Excel (.xlsx)",
+  "Office",
+  "Word",
+  "Sheets",
+  "PNG",
+  "JPEG",
+  "PDF",
+  "CSV",
+  "zip",
+  "Enter",
+  "Escape",
+  "Space",
+  "Tab",
+  "Ctrl",
+  "Mac",
+  "if / else",
+  "⌘",
+  "API",
+  "ISO",
+  "WCO",
+  "POST",
+  "URL",
+  "https",
+  "de-DE",
+  "pt-BR",
+  "EXP-",
+  "INNSA",
+  "GCC",
+  "ASEAN",
+  "USMCA",
+  "EU",
+  "pfx",
+  "es-MX",
+  "KYC",
+  "YYYY-MM-DD",
+  "SWIFT",
+  "gstin",
+  "invite",
+  "indiamart",
+  "alibaba",
+  "country",
+  "currency",
+  "ETD {date}",
 ]);
 
 const THAI_SCRIPT = /[\u0E00-\u0E7F]/;
@@ -276,5 +389,95 @@ describe("AC3 the shell navigation and the settings home render Thai", () => {
     expect(screen.getByRole("textbox", { name: "ค้นหาการตั้งค่า" })).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\bhome\.[a-zA-Z]+/);
     expectNoStrayLatin(container.textContent ?? "");
+  });
+});
+
+/**
+ * Thai catalogue text with ICU syntax and tags removed: what is left is the words a reader sees. Select and plural
+ * branch keys (before {..}, one {..}, =0 {..}) go; `v{version}` keeps its letters around the removed argument.
+ */
+function visibleText(value: string): string {
+  let s = value.replace(/<[^>]*>/g, " ");
+  s = s.replace(/\{\s*\w+\s*,\s*(plural|select|selectordinal|number|date|time)\s*,/g, " ");
+  s = s.replace(/=\d+\s*\{|(^|[\s}])(one|other|zero|two|few|many)\s*\{/g, "$1 ");
+  s = s.replace(/(^|[\s}])[A-Za-z_]\w*\s+\{(?![\w\s]*\})/g, "$1 ");
+  s = s.replace(/\{[^{}]*\}/g, " ");
+  return s.replace(/[{}]/g, " ");
+}
+
+/** Words of three letters or more that stay Latin after the allow-lists above are removed. Small by design. */
+const TOKEN_ALLOW = new Set(["AI", "EximFlow", "Purser", "Tally", "WhatsApp", "Excel", "Esc", "else"]);
+
+describe("AC2 no stray Latin words in the visible Thai text", () => {
+  for (const ns of NAMESPACES) {
+    it(`${ns}: after ICU, tags and allow-listed terms are removed, no word of 3+ letters remains`, () => {
+      const offenders: string[] = [];
+      for (const [key, value] of leaves(thai[ns])) {
+        if (value === "") continue;
+        let text = visibleText(value);
+        for (const term of [...LATIN_ALLOWED].sort((a, b) => b.length - a.length)) text = text.split(term).join(" ");
+        // Identifiers and codes: a word joined to _ / @ or a dot, or to digits (merge fields, paths, addresses, sha256).
+        text = text.replace(/\S*[_/@]\S*/g, " ").replace(/[A-Za-z]+\.[A-Za-z]+\S*/g, " ").replace(/[A-Za-z]+\d\S*/g, " ");
+        const words = text.match(/[A-Za-z][A-Za-z'.-]*/g) ?? [];
+        const stray = words.filter((w) => w.replace(/[^A-Za-z]/g, "").length >= 3 && !TOKEN_ALLOW.has(w));
+        if (stray.length) offenders.push(`${key}: ${stray.join(", ")}`);
+      }
+      expect(offenders).toEqual([]);
+    });
+  }
+});
+
+describe("AC2 no unfinished markers in the Thai catalogues", () => {
+  for (const ns of NAMESPACES) {
+    it(`${ns}: no TODO, FIXME or TBD`, () => {
+      const hits = leaves(thai[ns]).filter(([, v]) => /TODO|FIXME|TBD/.test(v)).map(([k]) => k);
+      expect(hits).toEqual([]);
+    });
+  }
+});
+
+/** Every plural argument's "=N" selectors, as "argument=N" strings, found by parsing the ICU message. */
+function exactSelectors(message: string): string[] {
+  const out: string[] = [];
+  const walk = (nodes: ReturnType<typeof parse>) => {
+    for (const node of nodes) {
+      if (node.type === TYPE.plural) {
+        for (const [sel, branch] of Object.entries(node.options)) {
+          if (sel.startsWith("=")) out.push(`${node.value}${sel}`);
+          walk(branch.value);
+        }
+      } else if (node.type === TYPE.select) {
+        for (const branch of Object.values(node.options)) walk(branch.value);
+      }
+    }
+  };
+  walk(parse(message));
+  return out.sort();
+}
+
+describe("AC2 ICU structure: each plural's =N branches match English", () => {
+  for (const ns of NAMESPACES) {
+    it(`${ns}: same exact-value selectors per plural argument, and the Thai message parses`, () => {
+      const en = new Map(leaves(english[ns]));
+      const problems: string[] = [];
+      for (const [key, value] of leaves(thai[ns])) {
+        const source = en.get(key) ?? "";
+        if (!source.includes("{") && !value.includes("{")) continue;
+        try {
+          const want = exactSelectors(source);
+          const got = exactSelectors(value);
+          if (JSON.stringify(want) !== JSON.stringify(got)) problems.push(`${key}: want ${want.join(" ")} got ${got.join(" ")}`);
+        } catch (e) {
+          problems.push(`${key}: does not parse (${(e as Error).message})`);
+        }
+      }
+      expect(problems).toEqual([]);
+    });
+  }
+});
+
+describe("AC3 the Thai font class is loaded for the th locale", () => {
+  it("scriptFont(th) resolves to the Noto Sans Thai font class", () => {
+    expect(scriptFontClass(scriptFont("th"))).toBe("font-Noto_Sans_Thai");
   });
 });

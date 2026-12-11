@@ -16,13 +16,13 @@
   },
   "decisions": {
     "cta": "{count, plural, other {# รายการรอการตัดสินใจจากคุณ}}",
-    "line": "{count, plural, other {# รายการรอการตัดสินใจจากคุณ}}.",
+    "line": "{count, plural, other {# รายการรอการตัดสินใจจากคุณ}}",
     "none": "ไม่มีรายการรอการตัดสินใจจากคุณ",
     "review": "ตรวจสอบ",
     "oldest": "เก่าที่สุด"
   },
   "overnight": {
-    "done": "{count, plural, other {# งานเสร็จข้ามคืน}}.",
+    "done": "{count, plural, other {# งานเสร็จข้ามคืน}}",
     "by": "{name} · {count}"
   },
   "cutoff": {
