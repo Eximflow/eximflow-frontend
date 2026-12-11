@@ -384,7 +384,8 @@ describe("review fixes (#229)", () => {
         <GenerateDialog open onClose={() => {}} initial={{ type: "CI", recordId: ids.shipment("EXP-0409") }} />
       </Providers>,
     );
-    expect(await screen.findByText("Pick a forwarder on the shipment first.")).toBeTruthy();
+    // #249 gave the generate dialog its own catalogue sentence for forwarder_required.
+    expect(await screen.findByText(/neither a forwarder nor a booked carrier/)).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/then reissue/i);
   });
 
