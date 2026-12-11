@@ -65,4 +65,20 @@ export const httpProductsApi: ProductsApi = {
   removeSupplier: async (product_id, product_supplier_id, version) => {
     await api.delete("/products/{product_id}/suppliers/{product_supplier_id}", { path: { product_id, product_supplier_id }, ifMatch: etagFor(version) });
   },
+
+  // The ETag of a bill of materials is its active revision (`W/"<revision>"`).
+  bom: async (product_id, signal) => {
+    try {
+      return await api.get("/products/{product_id}/bom", { path: { product_id }, signal });
+    } catch (err) {
+      // 404 `bom_not_found` = the product has no active bill of materials; any other 404 is a real error.
+      if (isApiError(err, "not_found") && err.code === "bom_not_found") return null;
+      throw err;
+    }
+  },
+  saveBom: (product_id, body, revision) => api.put("/products/{product_id}/bom", { path: { product_id }, body, ifMatch: revision === null ? undefined : etagFor(revision) }),
+  retireBom: async (product_id, revision) => {
+    await api.delete("/products/{product_id}/bom", { path: { product_id }, ifMatch: etagFor(revision) });
+  },
+  bomRevisions: (product_id, signal) => api.get("/products/{product_id}/bom/revisions", { path: { product_id }, signal }),
 };

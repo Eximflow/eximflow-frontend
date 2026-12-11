@@ -516,7 +516,7 @@
     "save": "Fahrt speichern",
     "created": "Fahrt hinzugefügt",
     "saved": "Fahrt gespeichert",
-    "empty": "Noch kein Lkw-Transport geplant.",
+    "empty": "Noch keine Binnenfahrten",
     "leg": "Abschnitt",
     "legs": {
       "pre_carriage": "Zum Hafen (Vorlauf)",
@@ -559,7 +559,11 @@
       "transporter_name": "Wählen oder benennen Sie das Transportunternehmen.",
       "from_place": "Wo beginnt die Fahrt?",
       "to_place": "Wo endet die Fahrt?"
-    }
+    },
+    "cancelReason": "Grund der Stornierung",
+    "cancelReasonNeeded": "Geben Sie an, warum die Fahrt storniert wird.",
+    "conflict": "Jemand anderes hat diese Fahrt geändert",
+    "conflictBody": "Laden Sie neu, um die Änderungen zu sehen, und versuchen Sie es dann erneut."
   },
   "share": {
     "title": "{ref} teilen",

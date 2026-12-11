@@ -16,18 +16,14 @@ export const paymentsHttp: PaymentsApi = {
   settings: () => callOp("get_payment_settings"),
   updateSettings: (body, version) => callOp("update_payment_settings", { body, ifMatch: version === undefined ? undefined : etagFor(version) }),
 
-  // MOCK: GET /fx-contracts not in openapi.json (API_PLAN §11 FX-02, status "new").
-  forwards: (query) => request<Page<ForwardContract>>("/fx-contracts", { query: q(query) }),
-  // MOCK: GET /fx-contracts/{id} not in openapi.json.
-  forward: (fid) => request<ForwardContract>(`/fx-contracts/${id(fid)}`),
-  // MOCK: POST /fx-contracts not in openapi.json.
-  bookForward: (body, opts) => request<ForwardContract>("/fx-contracts", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: POST /fx-contracts/{id}/utilise not in openapi.json.
-  utiliseForward: (fid, body, version) => request<ForwardContract>(`/fx-contracts/${id(fid)}/utilise`, { method: "POST", body, ifMatch: etagFor(version) }),
-  // MOCK: POST /fx-contracts/{id}/rollover not in openapi.json.
-  rolloverForward: (fid, body, version) => request<ForwardContract>(`/fx-contracts/${id(fid)}/rollover`, { method: "POST", body, ifMatch: etagFor(version) }),
-  // MOCK: POST /fx-contracts/{id}/cancel not in openapi.json.
-  cancelForward: (fid, body, version) => request<ForwardContract>(`/fx-contracts/${id(fid)}/cancel`, { method: "POST", body, ifMatch: etagFor(version) }),
+  forwards: (query) => callOp("list_fx_contracts", { query }) as Promise<Page<ForwardContract>>,
+  forward: (fid) => callOp("get_fx_contract", { path: { fx_contract_id: fid } }),
+  bookForward: (body, opts) => callOp("create_fx_contract", { body, idempotencyKey: opts?.idempotencyKey }),
+  utiliseForward: (fid, body, version) => callOp("utilise_fx_contract", { path: { fx_contract_id: fid }, body, ifMatch: etagFor(version) }),
+  rolloverForward: (fid, body, version) => callOp("rollover_fx_contract", { path: { fx_contract_id: fid }, body, ifMatch: etagFor(version) }),
+  cancelForward: (fid, body, version) => callOp("cancel_fx_contract", { path: { fx_contract_id: fid }, body, ifMatch: etagFor(version) }),
+  undoForwardUtilisation: (fid, utilisationId, reason, version) =>
+    callOp("undo_fx_contract_utilisation", { path: { fx_contract_id: fid, utilisation_id: utilisationId }, query: { reason }, ifMatch: etagFor(version) }),
 
   // The list maps the backend's real bill rows (no lines or allocations on a list row).
   vendorBills: (query) => {

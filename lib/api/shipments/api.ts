@@ -204,11 +204,11 @@ export interface ShipmentsApi {
   merge(body: ShipmentMergeRequest, opts?: WriteOpts): Promise<ShipmentMergeResult>;
   /** MOCK: POST /shipments/{id}/duplicate (SHP-22). */
   duplicate(id: string, body: ShipmentDuplicateRequest, opts?: WriteOpts): Promise<Shipment>;
-  /** MOCK: GET /shipments/{id}/trips (SHP-18). */
+  /** GET /shipments/{id}/trips (SHP-18). */
   listTrips(id: string, opts?: ReadOpts): Promise<InlandTrip[]>;
-  /** MOCK: POST /shipments/{id}/trips. */
+  /** POST /shipments/{id}/trips. */
   createTrip(id: string, body: InlandTripCreate, opts?: WriteOpts): Promise<InlandTrip>;
-  /** MOCK: PATCH /shipments/{id}/trips/{trip_id}. */
+  /** PATCH /shipments/{id}/trips/{trip_id}. */
   updateTrip(id: string, tripId: string, body: InlandTripUpdate, opts: WriteOpts): Promise<InlandTrip>;
   /** MOCK: GET /share-links?subject_type=shipment&subject_id= (SHP-21). */
   listShareLinks(id: string, opts?: ReadOpts): Promise<ShareLink[]>;

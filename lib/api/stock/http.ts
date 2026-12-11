@@ -1,13 +1,15 @@
 /**
- * HTTP adapter for stock. None of these endpoints are in openapi.json yet (API_PLAN §6, P1): every call is MOCK,
- * on the paths the plan names, with the same conventions (cursor pages, If-Match, Idempotency-Key).
+ * HTTP adapter for stock. Lot and stock reads (GET /stock, /lots, /lots/{id}) use the typed client and return the
+ * backend's schema types as they are. Receipt writes, lot writes and inspections are still MOCK (not wired to the
+ * contract yet): the paths the plan names, with the same conventions (cursor pages, If-Match, Idempotency-Key).
  */
 import { etagFor } from "@/lib/api/core/etag";
 import { request } from "@/lib/api/core/http";
+import { api } from "@/lib/api/core/typed";
 import { ApiError } from "@/lib/api/core/errors";
 import type { StockApi } from "./api";
-import { locationNames, type LocationNames, lotDetailFromApi, lotFromApi, receiptFromApi, warehouseFromApi, type RealLocation, type RealLot, type RealLotDetail, type RealReceipt } from "./real";
-import type { GoodsReceipt, Inspection, LotDetail, Page, StockRow } from "./types";
+import { locationNames, type LocationNames, receiptFromApi, warehouseFromApi, type RealLocation, type RealReceipt } from "./real";
+import type { GoodsReceipt, Inspection, LotCoa, LotDetail, Page } from "./types";
 
 const enc = encodeURIComponent;
 
@@ -58,17 +60,20 @@ export const httpStockApi: StockApi = {
   updateReceipt: (id, body, version) => request<GoodsReceipt>(`/goods-receipts/${enc(id)}`, { method: "PATCH", body, ifMatch: etagFor(version) }),
   // MOCK: POST /goods-receipts/{id}/reverse not in openapi.json
   reverseReceipt: (id, reason, version) => request<GoodsReceipt>(`/goods-receipts/${enc(id)}/reverse`, { method: "POST", body: { reason }, ifMatch: etagFor(version), idempotencyKey: false }),
-  // MOCK: GET /stock not in openapi.json
-  stock: (query = {}, signal) => request<{ items: StockRow[] }>("/stock", { query: { ...query }, signal }).then((p) => p.items),
-  lots: (query = {}, signal) =>
-    request<Page<RealLot>>("/lots", {
-      query: { q: query.q, product_id: query.product_id, location_id: query.warehouse_id, expiring_within_days: query.expiring_within_days, with_stock: query.include_empty ? undefined : true, cursor: query.cursor, limit: query.limit },
+  locationNames: () => names(),
+  stock: (query = {}, signal) =>
+    api.get("/stock", {
+      query: { group_by: query.group_by ?? "product", product_id: query.product_id, location_id: query.location_id, expiring_within_days: query.expiring_within_days, include_empty: query.include_empty, cursor: query.cursor, limit: query.limit },
       signal,
-    }).then(async (p) => {
-      const n = await names();
-      return { ...p, items: p.items.map((l) => lotFromApi(l, n)) };
     }),
-  lot: (id, signal) => Promise.all([request<RealLotDetail>(`/lots/${enc(id)}`, { signal }), names()]).then(([l, n]) => lotDetailFromApi(l, n)),
+  lots: (query = {}, signal) =>
+    api.get("/lots", {
+      query: { q: query.q, product_id: query.product_id, location_id: query.location_id, status: query.status ? [query.status] : undefined, expiring_within_days: query.expiring_within_days, with_stock: query.include_empty ? undefined : true, cursor: query.cursor, limit: query.limit },
+      signal,
+    }),
+  lot: (lot_id, signal) => api.get("/lots/{lot_id}", { path: { lot_id }, signal }),
+  // TRANSITIONAL: removed by the QC-02 follow-up. The backend keeps results on inspections, so the lot has none.
+  lotCoa: async (lotId): Promise<LotCoa> => ({ lot_id: lotId, results: [], coa_document_id: null }),
   // MOCK: POST /lots not in openapi.json
   createLot: (body, opts) => request<LotDetail>("/lots", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
   // MOCK: PATCH /lots/{id} not in openapi.json

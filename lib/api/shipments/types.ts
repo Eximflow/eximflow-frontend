@@ -186,41 +186,13 @@ export interface ShipmentDuplicateRequest {
   etd?: string | null;
 }
 
-export type InlandTripStatus = "planned" | "dispatched" | "in_transit" | "delivered" | "cancelled";
-export type InlandTripLeg = "pre_carriage" | "on_carriage";
-
-/** MOCK: GET /shipments/{id}/trips item (SHP-18). The vehicle document fields follow the country pack. */
-export interface InlandTrip {
-  id: string;
-  shipment_id: string;
-  leg: InlandTripLeg;
-  transporter_party_id: string | null;
-  transporter_name: string | null;
-  vehicle_number: string | null;
-  driver_name: string | null;
-  driver_phone: string | null;
-  /** Consignment note / lorry receipt number (LR in India, CMR in Europe). */
-  consignment_note_no: string | null;
-  /** Pack-specific transport permit, e.g. India's e-way bill; null where the pack has none. */
-  transport_permit_no: string | null;
-  transport_permit_valid_until: string | null;
-  container_ids: string[];
-  from_place: string;
-  to_place: string;
-  planned_departure_at: string | null;
-  departed_at: string | null;
-  arrived_at: string | null;
-  status: InlandTripStatus;
-  notes: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-}
-
-export type InlandTripCreate = Omit<InlandTrip, "id" | "shipment_id" | "status" | "version" | "created_at" | "updated_at" | "departed_at" | "arrived_at"> & {
-  status?: InlandTripStatus;
-};
-export type InlandTripUpdate = Partial<Omit<InlandTrip, "id" | "shipment_id" | "version" | "created_at" | "updated_at">>;
+export type InlandTripStatus = Schema<"TripStatus">;
+export type InlandTripLeg = Schema<"TripLeg">;
+/** One inland trip. The vehicle document fields follow the country pack (LR / CMR, e-way bill). */
+export type InlandTrip = Schema<"InlandTripRead">;
+/** A trip is always created `planned`; later statuses come from the update. */
+export type InlandTripCreate = Schema<"InlandTripCreate">;
+export type InlandTripUpdate = Schema<"InlandTripUpdate">;
 
 export type ShareScope = "shipment" | "document_set";
 

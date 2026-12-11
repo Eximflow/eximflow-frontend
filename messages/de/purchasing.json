@@ -134,7 +134,8 @@
     "supplier_not_invited": "Dieser Lieferant wurde nicht zur Angebotsabgabe aufgefordert.",
     "exceeds_purchase_order": "Das ist mehr, als noch zu zahlen ist ({left}).",
     "payee_not_supplier": "Der Zahlungsempfänger muss der Lieferant dieser Bestellung sein.",
-    "outgoing_payment_locked": "Eine erfasste Zahlung nimmt nur Notizen und Referenzen an. Stornieren Sie sie und erfassen Sie sie erneut."
+    "outgoing_payment_locked": "Eine erfasste Zahlung nimmt nur Notizen und Referenzen an. Stornieren Sie sie und erfassen Sie sie erneut.",
+    "lot_on_hold": "Dieses Los ist gesperrt und kann nicht reserviert werden."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -482,7 +483,13 @@
     "showLots": "Lose anzeigen",
     "emptyTitle": "Noch kein Bestand",
     "emptyBody": "Bestand erscheint, wenn Ware zu Bestellungen angenommen wird, oder fügen Sie einen Anfangsbestand hinzu.",
-    "cardOnHand": "{qty} {unit} auf Lager · {lots, plural, one {# Los} other {# Lose}}"
+    "cardOnHand": "{qty} {unit} auf Lager · {lots, plural, one {# Los} other {# Lose}}",
+    "status": "Status",
+    "allocated": "Zugeteilt",
+    "available": "Verfügbar",
+    "blocked": "Blockiert",
+    "metaHold": "{expiring, plural, =0 {Nichts läuft bald ab} one {# läuft bald ab} other {# laufen bald ab}} · {held, plural, =0 {nichts gesperrt} one {# gesperrt} other {# gesperrt}}",
+    "metaBlocked": "{expiring, plural, =0 {Nichts läuft bald ab} one {# läuft bald ab} other {# laufen bald ab}} · {blocked, plural, =0 {nichts blockiert} one {# Produkt mit blockiertem Bestand} other {# Produkte mit blockiertem Bestand}}"
   },
   "lot": {
     "noun": "Los",
@@ -516,7 +523,9 @@
     "noInspections": "Keine Prüfungen erfasst.",
     "noSpecs": "Das Produkt hat noch keine Spezifikation.",
     "files": "Dateien",
-    "receipt": "Wareneingang"
+    "receipt": "Wareneingang",
+    "unitCost": "Stückkosten",
+    "received": "Eingegangen"
   },
   "allocate": {
     "title": "Bestand reservieren",
@@ -587,7 +596,8 @@
     "limit": "Spezifikation",
     "result": "Ergebnis",
     "conforms": "Das Los entspricht der Spezifikation.",
-    "notConforms": "Das Los erfüllt die Spezifikation noch nicht."
+    "notConforms": "Das Los erfüllt die Spezifikation noch nicht.",
+    "movesToInspections": "Ergebnisse werden bei den Prüfungen erfasst. Dieser Bildschirm zieht bald dorthin um."
   },
   "preview": {
     "title": "Bestellung {ref}",
@@ -704,5 +714,14 @@
       "quote_not_found": "Dieses Angebot finden wir zu dieser Anfrage nicht.",
       "reason_required": "Geben Sie einen Grund für die Stornierung dieser Anfrage an."
     }
+  },
+  "lotStatus": {
+    "available": "Verfügbar",
+    "on_hold": "Gesperrt",
+    "reversed": "Storniert"
+  },
+  "draftAi": {
+    "button": "Mit KI entwerfen",
+    "suggested": "Von KI vorgeschlagen: {fields}. Vor dem Speichern prüfen."
   }
 }

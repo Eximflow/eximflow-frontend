@@ -104,6 +104,13 @@ function invalid(issues: readonly Pick<Issue, "field" | "message">[], detail = "
   throw apiErrorFrom({ title: "Validation failed", status: 422, detail, errors: issues.map((i) => ({ loc: ["body", ...i.field.split(".")], msg: i.message, type: "value_error" })) });
 }
 
+/** 422 `trip_container_foreign`: a trip may only carry containers of its own shipment. */
+function foreignContainers(r: ShipmentRecord, ids: readonly string[] | null | undefined): void {
+  if (ids?.some((c) => !r.containers.some((x) => x.id === c))) {
+    throw mockError(422, "A container on this trip doesn't belong to this shipment.", { code: "trip_container_foreign" }, "Unprocessable");
+  }
+}
+
 function conflict(detail: string, details: Record<string, unknown> = {}): never {
   throw mockError(409, detail, { code: "conflict", ...details }, "Conflict");
 }
@@ -1244,10 +1251,34 @@ export const mockShipmentsApi: ShipmentsApi = {
   createTrip: (id, body) => {
     const issues = validateTrip(body, { permitRequired: recordOf(id).row.origin_country === "IN", permitLabel: "The e-way bill" });
     if (issues.length) invalid(issues);
+    foreignContainers(recordOf(id), body.container_ids);
     return ok(
       mutateShipment(id, { event: "shipment.trip_added" }, (r) => {
         const at = nowIso();
-        const trip: InlandTrip = { ...body, id: newId("trip"), shipment_id: id, status: body.status ?? "planned", departed_at: null, arrived_at: null, version: 1, created_at: at, updated_at: at };
+        const trip: InlandTrip = {
+          id: newId("trip"),
+          shipment_id: id,
+          leg: body.leg,
+          transporter_party_id: body.transporter_party_id ?? null,
+          transporter_name: body.transporter_name ?? null,
+          vehicle_number: body.vehicle_number ?? null,
+          driver_name: body.driver_name ?? null,
+          driver_phone: body.driver_phone ?? null,
+          consignment_note_no: body.consignment_note_no ?? null,
+          transport_permit_no: body.transport_permit_no ?? null,
+          transport_permit_valid_until: body.transport_permit_valid_until ?? null,
+          container_ids: body.container_ids ?? [],
+          from_place: body.from_place,
+          to_place: body.to_place,
+          planned_departure_at: body.planned_departure_at ?? null,
+          departed_at: null,
+          arrived_at: null,
+          status: "planned",
+          notes: body.notes ?? null,
+          version: 1,
+          created_at: at,
+          updated_at: at,
+        };
         r.trips.push(trip);
         return structuredClone(trip);
       }),
@@ -1256,13 +1287,22 @@ export const mockShipmentsApi: ShipmentsApi = {
   updateTrip: (id, tripId, body, opts) => {
     const r = recordOf(id);
     const trip = r.trips.find((t) => t.id === tripId) ?? mockNotFound("Inland trip");
+    // Status before version, as the backend does; only a status in the request is a move, and the same status on a
+    // trip that can still move is a no-op (a final trip refuses any status).
+    const final = trip.status === "delivered" || trip.status === "cancelled";
+    if (body.status && (body.status !== trip.status || final) && !(body.status !== trip.status && canMoveTrip(trip.status, body.status))) {
+      conflict(`A ${trip.status.replace("_", " ")} trip can't move to ${body.status.replace("_", " ")}.`, { code: "trip_transition_invalid" });
+    }
     if (opts.ifMatch && versionOf(opts.ifMatch) !== trip.version) throw mockError(412, "Someone changed this trip after you loaded it.", { current_version: trip.version }, "The record changed since you loaded it");
-    if (body.status && !canMoveTrip(trip.status, body.status)) conflict(`A ${trip.status.replace("_", " ")} trip can't move to ${body.status.replace("_", " ")}.`, { code: "illegal_transition" });
     const next = { ...trip, ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)) } as InlandTrip;
+    if (body.status === "cancelled" && trip.status !== "cancelled" && !next.notes?.trim()) {
+      throw mockError(422, "Say why this trip is cancelled.", { code: "trip_cancel_reason_missing" }, "Unprocessable");
+    }
     if (body.status === "dispatched" && !next.departed_at) next.departed_at = nowIso();
     if (body.status === "delivered" && !next.arrived_at) next.arrived_at = nowIso();
     const issues = validateTrip(next, { permitRequired: r.row.origin_country === "IN", permitLabel: "The e-way bill" });
     if (issues.length) invalid(issues);
+    foreignContainers(r, body.container_ids);
     return ok(
       mutateShipment(id, { event: "shipment.trip_updated", payload: { trip_id: tripId } }, (rec) => {
         const saved = { ...next, version: trip.version + 1, updated_at: nowIso() };

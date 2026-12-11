@@ -34,6 +34,7 @@ import webhooks from "./webhooks.json"; // SET-20 (#167)
 import purchasingSettings from "./purchasing-settings.json"; // SET-01 Purchasing (#168)
 import entities from "./entities.json";
 import realisedFx from "./realised-fx.json"; // #169
+import ops from "./ops.json"; // OPS-01/OPS-02 platform console (#263)
 
 const ar = {
   common,
@@ -69,6 +70,7 @@ const ar = {
   "purchasing-settings": purchasingSettings, // SET-01 Purchasing (#168)
   entities,
   "realised-fx": realisedFx,
+  ops, // OPS-01/OPS-02 platform console (#263)
 };
 
 export default ar;

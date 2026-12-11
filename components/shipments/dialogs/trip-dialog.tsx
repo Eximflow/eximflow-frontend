@@ -3,14 +3,16 @@
 // SHP-18 Inland trip (P1): pre-carriage to the port or on-carriage from it. Transporter (party or name), vehicle,
 // driver, the consignment note (its local name: LR in India, CMR in Europe), the transport permit where the country
 // requires one before dispatch, containers, places and departure; status planned → dispatched → in transit →
-// delivered. MOCK: GET/POST /shipments/{id}/trips and PATCH …/trips/{trip_id} are not in openapi.json yet.
+// delivered. list_trips / create_trip / update_trip (If-Match). The status picker offers only the valid next
+// statuses; cancelling asks for a reason, kept in the notes.
 import { useEffect, useId, useState } from "react";
-import { Checkbox, DateTimeInput, Dialog, PartyPicker, PhoneInput, Select, TextInput, Textarea, useToast } from "@/components/ui";
-import { useCreateTrip, useUpdateTrip, type InlandTrip, type InlandTripLeg, type InlandTripStatus } from "@/lib/api/shipments";
-import { canMoveTrip, inlandPaperwork, portTimeZone, validateTrip } from "@/lib/api/shipments/logic";
+import { Button, Callout, Checkbox, DateTimeInput, Dialog, PartyPicker, PhoneInput, Select, TextInput, Textarea, useToast } from "@/components/ui";
+import { isApiError } from "@/lib/api/core/errors";
+import { useCreateTrip, useShipmentTrips, useUpdateTrip, type InlandTrip, type InlandTripLeg, type InlandTripStatus } from "@/lib/api/shipments";
+import { inlandPaperwork, portTimeZone, TRIP_FLOW, validateTrip } from "@/lib/api/shipments/logic";
 import { looseT, useShipT } from "../i18n";
 import type { ShipmentRecordCtx } from "../record/context";
-import { DialogActions, DialogError, useResetOnOpen } from "./common";
+import { DialogActions, DialogError, fieldErrorsOf, useResetOnOpen } from "./common";
 
 interface Form {
   leg: InlandTripLeg;
@@ -30,6 +32,33 @@ interface Form {
   notes: string;
 }
 
+function initForm(trip: InlandTrip): Form {
+  return { leg: trip.leg, transporter_party_id: trip.transporter_party_id ?? "", transporter_name: trip.transporter_name ?? "", vehicle_number: trip.vehicle_number ?? "", driver_name: trip.driver_name ?? "", driver_phone: trip.driver_phone ?? "", consignment_note_no: trip.consignment_note_no ?? "", transport_permit_no: trip.transport_permit_no ?? "", transport_permit_valid_until: trip.transport_permit_valid_until, container_ids: trip.container_ids, from_place: trip.from_place, to_place: trip.to_place, planned_departure_at: trip.planned_departure_at, status: trip.status, notes: trip.notes ?? "" };
+}
+
+/** The request fields of a form (what create sends, and what an update is compared on). */
+function toBody(f: Form) {
+  return {
+    leg: f.leg,
+    transporter_party_id: f.transporter_party_id || null,
+    transporter_name: f.transporter_name || null,
+    vehicle_number: f.vehicle_number.trim().toUpperCase() || null,
+    driver_name: f.driver_name || null,
+    driver_phone: f.driver_phone || null,
+    consignment_note_no: f.consignment_note_no || null,
+    transport_permit_no: f.transport_permit_no || null,
+    transport_permit_valid_until: f.transport_permit_valid_until,
+    container_ids: f.container_ids,
+    from_place: f.from_place,
+    to_place: f.to_place,
+    planned_departure_at: f.planned_departure_at,
+    notes: f.notes || null,
+  };
+}
+
+/** Fields the dialog shows an error under; a server error on any other field goes in the form-level message. */
+const INLINE_FIELDS = new Set(["transporter_name", "vehicle_number", "transport_permit_no", "transport_permit_valid_until", "from_place", "to_place", "notes"]);
+
 export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCtx; open: boolean; onClose: () => void; trip?: InlandTrip }) {
   const t = useShipT();
   const l = looseT(t);
@@ -39,10 +68,12 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
   const exportSide = d.trade_direction === "export";
   const init = (): Form =>
     trip
-      ? { leg: trip.leg, transporter_party_id: trip.transporter_party_id ?? "", transporter_name: trip.transporter_name ?? "", vehicle_number: trip.vehicle_number ?? "", driver_name: trip.driver_name ?? "", driver_phone: trip.driver_phone ?? "", consignment_note_no: trip.consignment_note_no ?? "", transport_permit_no: trip.transport_permit_no ?? "", transport_permit_valid_until: trip.transport_permit_valid_until, container_ids: trip.container_ids, from_place: trip.from_place, to_place: trip.to_place, planned_departure_at: trip.planned_departure_at, status: trip.status, notes: trip.notes ?? "" }
+      ? initForm(trip)
       : { leg: exportSide ? "pre_carriage" : "on_carriage", transporter_party_id: "", transporter_name: "", vehicle_number: "", driver_name: "", driver_phone: "", consignment_note_no: "", transport_permit_no: "", transport_permit_valid_until: null, container_ids: d.containers.map((c) => c.id), from_place: exportSide ? (d.place_of_receipt ?? "") : (d.pod ?? ""), to_place: exportSide ? (d.pol ?? "") : (d.place_of_delivery ?? ""), planned_departure_at: null, status: "planned", notes: "" };
   const [f, setF] = useState<Form>(init);
   const [tried, setTried] = useState(false);
+  const trips = useShipmentTrips(ctx.id, { enabled: open });
+  const fresh = trip ? trips.data?.find((x) => x.id === trip.id) : undefined;
   const create = useCreateTrip(ctx.id);
   const update = useUpdateTrip(ctx.id);
   const busy = create.isPending || update.isPending;
@@ -66,7 +97,13 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
   const noteLabel = l(`trip.noteLabel.${paper.noteKey}`, t("trip.noteLabel.default"));
   const zone = portTimeZone(f.leg === "pre_carriage" ? d.pol : d.pod) ?? undefined;
   const issues = validateTrip({ ...f, transporter_party_id: f.transporter_party_id || null, transport_permit_valid_until: f.transport_permit_valid_until }, { permitRequired: paper.permitRequired, permitLabel });
+  const cancelling = !!trip && f.status === "cancelled" && trip.status !== "cancelled";
+  const reasonMissing = cancelling && !f.notes.trim();
+  const apiError = create.error ?? update.error;
+  const serverFields = fieldErrorsOf(apiError);
+  const hiddenFields = Object.keys(serverFields).filter((k) => !INLINE_FIELDS.has(k));
   const err = (field: string) => {
+    if (serverFields[field]) return serverFields[field];
     if (!tried) return undefined;
     const i = issues.find((x) => x.field === field);
     if (!i) return undefined;
@@ -76,43 +113,37 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setTried(true);
-    if (issues.length) return;
-    const body = {
-      leg: f.leg,
-      transporter_party_id: f.transporter_party_id || null,
-      transporter_name: f.transporter_name || null,
-      vehicle_number: f.vehicle_number.trim().toUpperCase() || null,
-      driver_name: f.driver_name || null,
-      driver_phone: f.driver_phone || null,
-      consignment_note_no: f.consignment_note_no || null,
-      transport_permit_no: f.transport_permit_no || null,
-      transport_permit_valid_until: f.transport_permit_valid_until,
-      container_ids: f.container_ids,
-      from_place: f.from_place,
-      to_place: f.to_place,
-      planned_departure_at: f.planned_departure_at,
-      notes: f.notes || null,
-    };
+    if (issues.length || reasonMissing) return;
+    const body = toBody(f);
     const done = () => {
       toast(trip ? t("trip.saved") : t("trip.created"), { tone: "ok" });
       onClose();
     };
-    if (trip) update.mutate({ trip, body: { ...body, status: f.status } }, { onSuccess: done });
-    else create.mutate({ ...body, status: f.status }, { onSuccess: done });
+    if (trip) {
+      // Only what changed (so a reload keeps someone else's edits to the other fields); the status only when it
+      // moves: the backend treats any status on a delivered or cancelled trip as a move.
+      const before = toBody(initForm(trip));
+      const changed = Object.fromEntries(Object.entries(body).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(before[k as keyof typeof before])));
+      const sent = f.status !== trip.status ? { ...changed, status: f.status } : changed;
+      update.mutate({ trip: fresh ?? trip, body: sent }, { onSuccess: done });
+    }
+    else create.mutate(body, { onSuccess: done });
   };
 
-  const statuses: InlandTripStatus[] = ["planned", "dispatched", "in_transit", "delivered", "cancelled"];
+  // A new trip is always planned; an existing one can stay as it is or move to a later status.
+  const statuses: InlandTripStatus[] = trip ? [trip.status, ...TRIP_FLOW[trip.status]] : ["planned"];
+  // The list refetches when a save settles; Reload clears the notice and keeps the edits, and the next save uses the fresh version.
+  const reload = () => {
+    void trips.refetch();
+    update.reset();
+  };
+  const conflict = isApiError(apiError, "precondition_failed");
   return (
     <Dialog open={open} onClose={onClose} dismissible={!busy} size="lg" title={trip ? t("trip.editTitle") : t("trip.addTitle")} description={t("trip.description", { ref: d.ref })} footer={<DialogActions form={formId} onCancel={onClose} busy={busy} primary={trip ? t("trip.save") : t("trip.add")} />}>
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4 px-5 py-4" data-screen="SHP-18">
         <div className="grid gap-3 sm:grid-cols-2">
           <Select label={t("trip.leg")} value={f.leg} onChange={(x) => set("leg", x as InlandTripLeg)} options={[{ value: "pre_carriage", label: t("trip.legs.pre_carriage") }, { value: "on_carriage", label: t("trip.legs.on_carriage") }]} />
-          <Select
-            label={t("trip.status")}
-            value={f.status}
-            onChange={(x) => set("status", x as InlandTripStatus)}
-            options={statuses.map((s) => ({ value: s, label: t(`trip.statuses.${s}`), disabled: trip ? !canMoveTrip(trip.status, s) : s !== "planned" && s !== "dispatched" }))}
-          />
+          {trip && <Select label={t("trip.status")} value={f.status} onChange={(x) => set("status", x as InlandTripStatus)} options={statuses.map((s) => ({ value: s, label: t(`trip.statuses.${s}`) }))} />}
           <PartyPicker label={t("trip.transporter")} value={f.transporter_party_id} onChange={(x, o) => setF((p) => ({ ...p, transporter_party_id: x, transporter_name: o?.label ?? p.transporter_name }))} role="trucker" error={err("transporter_name")} />
           <TextInput label={t("trip.transporterName")} value={f.transporter_name} onChange={(x) => set("transporter_name", x)} hint={t("trip.transporterHint")} />
           <TextInput label={t("trip.vehicle")} value={f.vehicle_number} onChange={(x) => set("vehicle_number", x)} mono error={err("vehicle_number")} />
@@ -140,8 +171,27 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
             </div>
           </fieldset>
         )}
-        <Textarea label={t("trip.notes")} optional value={f.notes} onChange={(x) => set("notes", x)} rows={2} maxLength={500} />
-        <DialogError error={create.error ?? update.error} />
+        <Textarea
+          label={cancelling ? t("trip.cancelReason") : t("trip.notes")}
+          optional={!cancelling}
+          required={cancelling}
+          value={f.notes}
+          onChange={(x) => set("notes", x)}
+          rows={2}
+          maxLength={500}
+          error={tried && reasonMissing ? t("trip.cancelReasonNeeded") : err("notes")}
+        />
+        {conflict ? (
+          <Callout tone="warn" title={t("trip.conflict")} action={<Button size="sm" variant="secondary" onClick={reload}>{t("dialogs.reload")}</Button>}>
+            {t("trip.conflictBody")}
+          </Callout>
+        ) : (
+          <DialogError error={hiddenFields.length || !Object.keys(serverFields).length ? apiError : null}>
+            {hiddenFields.map((k) => (
+              <div key={k}>{serverFields[k]}</div>
+            ))}
+          </DialogError>
+        )}
       </form>
     </Dialog>
   );
