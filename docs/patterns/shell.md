@@ -135,7 +135,7 @@ const saved = takeSavedDraft<Draft>(`quote-${id}`);
 
 ## PWA
 
-`app/manifest.ts` (installable, shortcuts to Approvals, Shipments, Inbox, Tasks), icons in `public/icons/` (from the logo), `public/sw.js` (cache-first static assets, network-first pages with `/offline.html` fallback, push + notification click), registered in production (`NEXT_PUBLIC_SW=1` in dev). Push: `subscribeToPush()` / `unsubscribeFromPush()` in `components/shell/pwa.tsx`, using `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (endpoint `POST /me/push-subscriptions` is a `// MOCK:` until the backend stores subscriptions).
+`app/manifest.ts` (installable, shortcuts to Approvals, Shipments, Inbox, Tasks), icons in `public/icons/` (from the logo), `public/sw.js` (cache-first static assets, network-first pages with `/offline.html` fallback, push + notification click), registered in production (`NEXT_PUBLIC_SW=1` in dev). Push: `subscribeToPush()` / `unsubscribeFromPush()` in `components/shell/pwa.tsx`, using the public key from `get_push_config` (`lib/api/push/`; `create_push_subscription` / `delete_push_subscription`; no build-time key).
 
 ## Responsive behaviour
 
