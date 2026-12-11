@@ -1,0 +1,973 @@
+{
+  "catalogue": {
+    "title": "Raporlar",
+    "subtitle": "Zaten tuttuğunuz kayıtlardaki her rakam. Filtreleyin, gruplayın, grafiğe dökün, dışa aktarın, kaydedin ve zamanlayın.",
+    "search": "Rapor bulun",
+    "categories": {
+      "sales": "Satış",
+      "shipments": "Sevkiyatlar",
+      "money": "Para",
+      "compliance": "Uygunluk"
+    },
+    "savedViews": "{count, plural, =0 {Kayıtlı görünüm yok} one {# kayıtlı görünüm} other {# kayıtlı görünüm}}",
+    "schedules": "{count, plural, =0 {Zamanlanmamış} one {# zamanlamayla gönderiliyor} other {# zamanlamayla gönderiliyor}}",
+    "unavailable": {
+      "forbidden": "Rolünüz bu raporu açamaz",
+      "pack_not_enabled": "Ülke paketlerinizde kullanılmıyor"
+    },
+    "hiddenColumns": "{count, plural, one {Rolünüz için # sütun gizli} other {Rolünüz için # sütun gizli}}",
+    "dashboards": "Panolar",
+    "schedulesLink": "Zamanlanmış raporlar",
+    "ask": "Sözlerle sor",
+    "allReports": "Tüm raporlar",
+    "allSchedules": "Tüm zamanlanmış raporlar",
+    "noMatch": "“{q}” ile eşleşen rapor yok.",
+    "noSchedules": "Henüz zamanlanmış bir şey yok. Bir rapor açın ve Bu raporu zamanla seçeneğini seçin.",
+    "noViews": "Herhangi bir raporda kayıtlı görünüm oluşturun; burada görünür.",
+    "openReport": "Raporu aç: {name}",
+    "pausedCount": "{count, plural, one {# zamanlama duraklatıldı} other {# zamanlama duraklatıldı}}",
+    "scheduled": "Yaklaşanlar",
+    "subtitleShort": "Zaten tuttuğunuz kayıtlardaki rakamlar",
+    "waitingApproval": "{count, plural, one {# zamanlama onay bekliyor} other {# zamanlama onay bekliyor}}"
+  },
+  "reports": {
+    "order-book": {
+      "title": "Sipariş defteri",
+      "description": "Açık satış siparişleri kalem kalem: sipariş edilen, sevk edilen ve bakiye; söz verilen tarihe göre gecikmeler."
+    },
+    "shipment-register": {
+      "title": "Sevkiyat defteri",
+      "description": "Her sevkiyat; tarihleri, dört takip durumu ve açık istisnalarıyla."
+    },
+    "pending-documents": {
+      "title": "Bekleyen belgeler",
+      "description": "Henüz hazır olmayan zorunlu belgeler; sevkiyata, sorumluya ve son tarihe göre."
+    },
+    "ageing": {
+      "title": "Alacak yaşlandırması",
+      "description": "Her alıcının borcu; yaş dilimlerinde, fatura para biriminde ve temel para biriminizde."
+    },
+    "realisation": {
+      "title": "Bekleyen bedel tahsili",
+      "description": "Bedeli tam olarak alınmamış ihracat beyannameleri; vade tarihine göre."
+    },
+    "incentives": {
+      "title": "Bekleyen teşvikler",
+      "description": "Program ve duruma göre ihracat teşvik talepleri; hâlâ gelecek olan tutarlarla."
+    },
+    "export-register": {
+      "title": "İhracat defteri",
+      "description": "Her ihracat faturası; beyannamesi, limanı, alıcısı, HS kodu, FOB değeri, konşimentosu ve bedeliyle."
+    },
+    "lc": {
+      "title": "Akreditif defteri",
+      "description": "Akreditifler; kullanılmamış kalan tutar ve önemli son tarihlerle: son geçerlilik, en geç yükleme, ibraz."
+    },
+    "sales": {
+      "title": "Satış analizi",
+      "description": "Siparişler; ürüne, ülkeye, alıcıya, satış temsilcisine ya da döneme göre, bir önceki dönemle karşılaştırmalı."
+    },
+    "margin": {
+      "title": "Sevkiyata göre marj",
+      "description": "Sevkiyat başına maliyetlendirilmiş marj ile gerçekleşen marj ve farkın kaynağı."
+    },
+    "freight": {
+      "title": "Navlun ve lojistik maliyeti",
+      "description": "Malın taşınmasının hat, armatör ve nakliye komisyoncusuna göre maliyeti: konteyner başına, transit süresi ve zamanında teslim oranı."
+    },
+    "licences": {
+      "title": "Lisans yükümlülükleri",
+      "description": "Gümrük vergisiz ithalat lisanslarına karşı ihracat yükümlülükleri: gerekli, yerine getirilen, kalan ve son tarih."
+    }
+  },
+  "columns": {
+    "order-book": {
+      "order": "Sipariş",
+      "buyer": "Alıcı",
+      "product": "Ürün",
+      "ordered": "Sipariş edilen",
+      "shipped": "Sevk edilen",
+      "balance": "Bakiye",
+      "fulfilment": "Sevk %",
+      "balance_value": "Bakiye değeri",
+      "balance_value_base": "Bakiye değeri (temel)",
+      "promised": "Söz verilen sevk tarihi",
+      "delay_days": "Gecikme",
+      "salesperson": "Satış temsilcisi",
+      "status": "Durum",
+      "order_date": "Sipariş tarihi"
+    },
+    "shipment-register": {
+      "shipment": "Sevkiyat",
+      "buyer": "Alıcı",
+      "phase": "Evre",
+      "tracks": "Takipler",
+      "pol": "Yükleme limanı",
+      "pod": "Boşaltma limanı",
+      "mode": "Taşıma şekli",
+      "carrier": "Armatör",
+      "etd": "ETD",
+      "eta": "ETA",
+      "atd": "Kalkış yaptı",
+      "containers": "Konteynerler",
+      "exceptions": "İstisnalar",
+      "value": "Değer",
+      "value_base": "Değer (temel)",
+      "owner": "Sorumlu"
+    },
+    "pending-documents": {
+      "shipment": "Sevkiyat",
+      "document": "Belge",
+      "status": "Durum",
+      "owner": "Sorumlu",
+      "due": "Son tarih",
+      "blocking": "Sevkiyatı engeller",
+      "buyer": "Alıcı",
+      "etd": "ETD"
+    },
+    "ageing": {
+      "buyer": "Alıcı",
+      "currency": "Para birimi",
+      "invoices": "Faturalar",
+      "current": "Vadesi gelmemiş",
+      "1_30": "1–30 gün",
+      "31_60": "31–60 gün",
+      "61_90": "61–90 gün",
+      "90_plus": "90 günden fazla",
+      "total": "Toplam",
+      "total_base": "Toplam (temel)",
+      "secured": "Akreditifle teminatlı"
+    },
+    "realisation": {
+      "declaration": "Beyanname",
+      "declaration_date": "Beyanname tarihi",
+      "shipment": "Sevkiyat",
+      "buyer": "Alıcı",
+      "invoice_value": "Fatura değeri",
+      "realised": "Alınan",
+      "outstanding": "Kalan",
+      "outstanding_base": "Kalan (temel)",
+      "due": "Son tarih",
+      "status": "Durum",
+      "certificate": "Sertifika"
+    },
+    "incentives": {
+      "declaration": "Beyanname",
+      "shipment": "Sevkiyat",
+      "scheme": "Program",
+      "amount": "Tutar",
+      "status": "Durum",
+      "claimed_on": "Talep edildi",
+      "credited_on": "Hesaba geçti",
+      "age_days": "Sevkiyattan bu yana gün"
+    },
+    "export-register": {
+      "invoice": "Fatura",
+      "invoice_date": "Fatura tarihi",
+      "declaration": "Beyanname",
+      "declaration_date": "Beyanname tarihi",
+      "port": "Liman",
+      "buyer": "Alıcı",
+      "country": "Varış yeri",
+      "hs_code": "HS kodu",
+      "fob": "FOB",
+      "fob_base": "FOB (temel)",
+      "bl": "Konşimento",
+      "realisation": "Bedel",
+      "certificate": "Sertifika"
+    },
+    "lc": {
+      "lc": "Akreditif",
+      "buyer": "Amir",
+      "bank": "Amir banka",
+      "amount": "Tutar",
+      "utilised": "Kullanılan",
+      "balance": "Bakiye",
+      "balance_base": "Bakiye (temel)",
+      "latest_shipment": "En geç yükleme",
+      "expiry": "Son geçerlilik (tarihi)",
+      "presentation_days": "İbraz günleri",
+      "status": "Durum"
+    },
+    "sales": {
+      "dimension": "Ad",
+      "orders": "Siparişler",
+      "quantity": "Miktar",
+      "value_base": "Değer (temel)",
+      "previous_base": "Önceki dönem",
+      "change": "Değişim",
+      "share": "Pay"
+    },
+    "margin": {
+      "shipment": "Sevkiyat",
+      "buyer": "Alıcı",
+      "revenue_base": "Gelir",
+      "costed_cost_base": "Maliyetlendirilmiş maliyet",
+      "costed_margin": "Maliyetlendirilmiş marj",
+      "actual_cost_base": "Gerçekleşen maliyet",
+      "actual_margin": "Gerçekleşen marj",
+      "variance_base": "Fark",
+      "variance_driver": "Ana etken",
+      "etd": "ETD"
+    },
+    "freight": {
+      "shipment": "Sevkiyat",
+      "lane": "Hat",
+      "carrier": "Armatör",
+      "forwarder": "Nakliye komisyoncusu",
+      "teu": "TEU",
+      "freight_base": "Navlun",
+      "local_base": "Yerel masraflar",
+      "per_teu_base": "TEU başına",
+      "transit_days": "Transit günleri",
+      "on_time": "Zamanında",
+      "etd": "ETD"
+    },
+    "licences": {
+      "licence": "Lisans",
+      "type": "Tür",
+      "issued": "Düzenlendi",
+      "eo_required_base": "Yükümlülük",
+      "eo_fulfilled_base": "Yerine getirilen",
+      "eo_balance_base": "İhraç edilecek kalan",
+      "fulfilled": "Yerine getirilen %",
+      "eo_deadline": "Yükümlülüğün bitişi",
+      "status": "Durum"
+    }
+  },
+  "filters": {
+    "order-book": {
+      "buyer": "Alıcı",
+      "country": "Alıcının ülkesi",
+      "salesperson": "Satış temsilcisi",
+      "status": "Durum",
+      "promised": "Söz verilen sevk tarihi",
+      "delayed": "Yalnızca gecikenler",
+      "currency": "Para birimi"
+    },
+    "shipment-register": {
+      "phase": "Evre",
+      "etd": "ETD",
+      "buyer": "Alıcı",
+      "country": "Varış ülkesi",
+      "carrier": "Armatör",
+      "mode": "Taşıma şekli",
+      "has_exceptions": "İstisnalı olanlar"
+    },
+    "pending-documents": {
+      "owner": "Sorumlu",
+      "document": "Belge",
+      "status": "Durum",
+      "due": "Son tarih",
+      "overdue": "Yalnızca gecikmiş olanlar",
+      "blocking": "Yalnızca engelleyenler"
+    },
+    "ageing": {
+      "currency": "Para birimi",
+      "overdue_only": "Yalnızca gecikmiş olanlar"
+    },
+    "realisation": {
+      "due": "Son tarih",
+      "status": "Durum",
+      "buyer": "Alıcı",
+      "currency": "Para birimi",
+      "overdue": "Yalnızca gecikmiş olanlar"
+    },
+    "incentives": {
+      "scheme": "Program",
+      "status": "Durum",
+      "shipped": "Sevk edilen"
+    },
+    "export-register": {
+      "invoice_date": "Fatura tarihi",
+      "buyer": "Alıcı",
+      "country": "Varış yeri",
+      "port": "Liman",
+      "currency": "Para birimi",
+      "hs_code": "HS kodu şu ile başlar",
+      "realisation": "Bedel"
+    },
+    "lc": {
+      "status": "Durum",
+      "expiry": "Son geçerlilik (tarihi)",
+      "buyer": "Amir",
+      "currency": "Para birimi"
+    },
+    "sales": {
+      "period": "Dönem",
+      "compare": "Şununla karşılaştır",
+      "country": "Alıcının ülkesi",
+      "category": "Ürün kategorisi",
+      "salesperson": "Satış temsilcisi"
+    },
+    "margin": {
+      "etd": "ETD",
+      "buyer": "Alıcı",
+      "below_costed": "Maliyetlendirilmiş marjın altında"
+    },
+    "freight": {
+      "etd": "ETD",
+      "carrier": "Armatör",
+      "forwarder": "Nakliye komisyoncusu",
+      "mode": "Taşıma şekli"
+    },
+    "licences": {
+      "type": "Tür",
+      "status": "Durum",
+      "eo_deadline": "Yükümlülüğün bitişi"
+    },
+    "ui": {
+      "any": "Herhangi",
+      "clearOne": "{name} filtresini temizle",
+      "contains": "İçerir…",
+      "filters": "Filtreler",
+      "filtersCount": "Filtreler ({count})",
+      "find": "Bul",
+      "from": "{date} tarihinden itibaren",
+      "noChoices": "Seçilecek bir şey yok",
+      "openSheet": "{count, plural, =0 {Filtreleri aç} one {Filtreleri aç, # ayar} other {Filtreleri aç, # ayar}}",
+      "showResults": "Sonuçları göster",
+      "startsWith": "İle başlar…",
+      "until": "{date} tarihine kadar"
+    }
+  },
+  "groupBy": {
+    "order-book": {
+      "buyer": "Alıcı",
+      "product": "Ürün",
+      "salesperson": "Satış temsilcisi",
+      "country": "Alıcının ülkesi",
+      "promised_month": "Söz verilen ay"
+    },
+    "shipment-register": {
+      "phase": "Evre",
+      "buyer": "Alıcı",
+      "carrier": "Armatör",
+      "country": "Varış ülkesi",
+      "etd_month": "ETD ayı"
+    },
+    "pending-documents": {
+      "shipment": "Sevkiyat",
+      "owner": "Sorumlu",
+      "document": "Belge",
+      "status": "Durum"
+    },
+    "ageing": {
+      "currency": "Para birimi"
+    },
+    "realisation": {
+      "due_month": "Vade ayı",
+      "buyer": "Alıcı",
+      "currency": "Para birimi",
+      "status": "Durum"
+    },
+    "incentives": {
+      "scheme": "Program",
+      "status": "Durum",
+      "shipped_month": "Sevk ayı"
+    },
+    "export-register": {
+      "invoice_month": "Fatura ayı",
+      "buyer": "Alıcı",
+      "country": "Varış yeri",
+      "port": "Liman",
+      "hs_chapter": "HS bölümü"
+    },
+    "lc": {
+      "buyer": "Amir",
+      "bank": "Amir banka",
+      "currency": "Para birimi",
+      "status": "Durum",
+      "expiry_month": "Son geçerlilik ayı"
+    },
+    "sales": {
+      "product": "Ürün",
+      "category": "Kategori",
+      "country": "Ülke",
+      "buyer": "Alıcı",
+      "salesperson": "Satış temsilcisi",
+      "month": "Ay",
+      "quarter": "Çeyrek"
+    },
+    "margin": {
+      "buyer": "Alıcı",
+      "etd_month": "ETD ayı",
+      "variance_driver": "Ana etken"
+    },
+    "freight": {
+      "lane": "Hat",
+      "carrier": "Armatör",
+      "forwarder": "Nakliye komisyoncusu",
+      "etd_month": "ETD ayı"
+    },
+    "licences": {
+      "type": "Tür",
+      "status": "Durum"
+    }
+  },
+  "status": {
+    "planning": "Planlama",
+    "pre_shipment": "Sevk öncesi",
+    "in_transit": "Yolda",
+    "post_shipment": "Sevk sonrası",
+    "closed": "Kapatıldı",
+    "on_hold": "Beklemede",
+    "confirmed": "Onaylandı",
+    "part_shipped": "Kısmen sevk edildi",
+    "missing": "Eksik",
+    "draft": "Taslak",
+    "in_review": "İncelemede",
+    "rejected": "Reddedildi",
+    "open": "Açık",
+    "part_realised": "Kısmen tahsil edildi",
+    "overdue": "Gecikmiş",
+    "extension_requested": "Uzatma istendi",
+    "realised": "Tahsil edildi",
+    "not_claimed": "Talep edilmedi",
+    "claimed": "Talep edildi",
+    "sanctioned": "Onaylandı",
+    "credited": "Hesaba geçti",
+    "advised": "Bildirildi",
+    "partly_utilised": "Kısmen kullanıldı",
+    "fully_utilised": "Tamamen kullanıldı",
+    "expired": "Süresi doldu",
+    "eo_fulfilled": "Yükümlülük karşılandı",
+    "redeemed": "Kullanıldı",
+    "lapsed": "Süresi doldu",
+    "sea_fcl": "Deniz, tam konteyner (FCL)",
+    "sea_lcl": "Deniz, paylaşımlı konteyner (LCL)",
+    "air": "Hava",
+    "freight": "Navlun",
+    "purchase": "Satın alma maliyeti",
+    "fx": "Döviz kuru",
+    "duties": "Gümrük vergileri",
+    "other": "Diğer",
+    "none": "Değişiklik yok"
+  },
+  "documents": {
+    "commercial_invoice": "Ticari fatura",
+    "packing_list": "Çeki listesi",
+    "certificate_of_origin": "Menşe şahadetnamesi",
+    "bill_of_lading": "Konşimento",
+    "insurance_certificate": "Sigorta sertifikası",
+    "phytosanitary": "Fitosanitar sertifika",
+    "inspection_certificate": "Muayene sertifikası",
+    "shipping_instructions": "Yükleme talimatı",
+    "vgm": "Doğrulanmış brüt kütle"
+  },
+  "schemes": {
+    "rodtep": "RoDTEP",
+    "drawback": "Gümrük vergisi iadesi (drawback)",
+    "rosctl": "RoSCTL"
+  },
+  "licenceTypes": {
+    "advance_authorisation": "Advance Authorisation",
+    "epcg": "EPCG"
+  },
+  "buckets": {
+    "current": "Vadesi gelmemiş",
+    "1_30": "1–30 gün",
+    "31_60": "31–60 gün",
+    "61_90": "61–90 gün",
+    "90_plus": "90 günden fazla"
+  },
+  "compare": {
+    "previous_period": "Önceki dönem",
+    "previous_year": "Geçen yılın aynı dönemi",
+    "none": "Karşılaştırma yok"
+  },
+  "presets": {
+    "today": "Bugün",
+    "last_7": "Son 7 gün",
+    "last_30": "Son 30 gün",
+    "last_90": "Son 90 gün",
+    "next_30": "Sonraki 30 gün",
+    "this_month": "Bu ay",
+    "last_month": "Geçen ay",
+    "this_quarter": "Bu çeyrek",
+    "last_quarter": "Geçen çeyrek",
+    "this_fy": "Bu mali yıl",
+    "last_fy": "Geçen mali yıl",
+    "ytd": "Yılbaşından bugüne",
+    "custom": "Özel aralık"
+  },
+  "viewer": {
+    "asOf": "{date} itibarıyla · {zone}",
+    "rows": "{count, plural, =0 {Satır yok} one {# satır} other {# satır}}",
+    "groupBy": "Şuna göre grupla",
+    "noGrouping": "Gruplama yok",
+    "sort": "Sırala",
+    "columns": "Sütunlar",
+    "show": {
+      "table": "Tablo",
+      "chart": "Grafik",
+      "both": "Grafik ve tablo",
+      "bothShort": "İkisi"
+    },
+    "total": "Toplam",
+    "subtotal": "Ara toplam",
+    "other": "Diğer",
+    "baseNote": "Temel para birimi rakamları, {date} tarihli {source} kurlarıyla",
+    "notes": "Bu rakamlara ilişkin notlar",
+    "chartPartial": "Grafik ilk {count} satırı kapsar. Hepsini görmek için filtreleri daraltın.",
+    "missingRates": "{currencies} için döviz kuru yok. Bu tutarlar temel para birimi toplamlarının dışında bırakılır.",
+    "hiddenForRole": "Rolünüz için gizli",
+    "loadMore": "Daha fazla satır göster",
+    "empty": {
+      "title": "Bu filtrelerle eşleşen bir şey yok",
+      "body": "Bir filtreyi temizleyin ya da tarihleri genişletin.",
+      "clear": "Filtreleri temizle",
+      "nothing": "Bu raporda henüz bir şey yok."
+    },
+    "notAvailable": {
+      "forbidden": "Bu rapor, rolünüzün sahip olmadığı bir yetki gerektirir.",
+      "pack": "Bu rapor yalnızca {packs} için geçerlidir.",
+      "packTitle": "Bu çalışma alanında kullanılmıyor"
+    },
+    "openRecord": "{ref} aç",
+    "days": "{count, plural, one {# gün} other {# gün}}",
+    "late": "{count, plural, one {# gün gecikmiş} other {# gün gecikmiş}}",
+    "left": "{count, plural, one {# gün kaldı} other {# gün kaldı}}",
+    "rate": "{date} tarihinde {rate}",
+    "addRate": "Kur ekle",
+    "agg": {
+      "avg": "ortalama",
+      "max": "en uzun"
+    },
+    "analyseBy": "Şuna göre analiz et",
+    "backToReports": "Raporlara dön",
+    "chartLabel": "Grafik",
+    "copyLink": "Bağlantıyı kopyala",
+    "inTime": "{when} içinde",
+    "linkCopied": "Bağlantı kopyalandı",
+    "linkFailed": "Bağlantı kopyalanamadı",
+    "matching": "Satırlar",
+    "missed": "{when} gecikmeyle",
+    "more": "Diğer işlemler",
+    "no": "Hayır",
+    "yes": "Evet",
+    "notStated": "Belirtilmemiş",
+    "print": "Yazdır",
+    "rateItem": "1 {currency} = {rate} {base}",
+    "rateSource": "Kurlar",
+    "resetColumns": "Varsayılana dön",
+    "rowsOf": "{total} satırın {count} tanesi",
+    "search": "Bu raporda ara",
+    "searchPlaceholder": "Ara",
+    "showLabel": "Göster",
+    "tableLabel": "Satırlar",
+    "today": "Bugün vadesi dolan",
+    "tryAgain": "Yeniden dene",
+    "updated": "Az önce güncellendi",
+    "lanes": {
+      "ops": "Operasyon",
+      "documents": "Belgeler",
+      "money": "Para",
+      "regulatory": "Mevzuat"
+    },
+    "trackState": {
+      "done": "tamamlandı",
+      "active": "devam ediyor",
+      "waiting": "bekliyor",
+      "blocked": "engellendi",
+      "not_started": "başlamadı"
+    },
+    "salesPeriodHint": "Her rakamı bir önceki dönemle karşılaştırmak için bir dönem seçin.",
+    "salesCompareFy": "Bu mali yıl ile geçen yıl"
+  },
+  "views": {
+    "title": "Kayıtlı görünümler",
+    "save": "Görünümü kaydet",
+    "saveChanges": "Değişiklikleri kaydet",
+    "saveAs": "Yeni görünüm olarak kaydet",
+    "rename": "Yeniden adlandır",
+    "delete": "Görünümü sil",
+    "name": "Görünüm adı",
+    "scope": {
+      "user": "Yalnızca ben",
+      "team": "Çalışma alanındaki herkes"
+    },
+    "deleteConfirm": "“{name}” silinsin mi?",
+    "inUse": "Zamanlanmış raporlar ya da panolar hâlâ bu görünümü kullanıyor. Önce onları değiştirin.",
+    "saved": "Görünüm kaydedildi",
+    "deleted": "Görünüm silindi",
+    "unsaved": "Kaydedilmemiş değişiklikler",
+    "cancel": "İptal",
+    "default": "Varsayılan görünüm",
+    "deleteHelp": "Onunla paylaşılan herkes onu kaybeder. Raporlar ve verileri değişmez.",
+    "gotIt": "Anladım",
+    "inUseTitle": "Bu görünüm hâlâ kullanılıyor",
+    "menuLabel": "Kayıtlı görünümler: {name}",
+    "nameRequired": "Görünüme bir ad verin",
+    "teamRestricted": "Ekip görünümleri tutar ya da maliyet sütunlarını içeremez",
+    "saveHelp": "Filtreleri, gruplamayı, sıralamayı, sütunları ve grafiği korur.",
+    "saveTitle": "Bu görünümü kaydet",
+    "teamShort": "Ekip",
+    "updatedAgo": "{when} güncellendi",
+    "who": "Kimler görür"
+  },
+  "export": {
+    "action": "Dışa aktar",
+    "format": {
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "pdf": "PDF"
+    },
+    "preparing": "{name} hazırlanıyor…",
+    "ready": "{name} hazır",
+    "download": "İndir",
+    "failed": "Dışa aktarma tamamlanamadı. Yeniden deneyin.",
+    "scope": "Gösterildiği gibi sütunlar, uygulanan filtrelerle",
+    "errors": {
+      "formatNotAllowed": "Bu rapor o biçimde dışa aktarılamaz.",
+      "tooManyRowsForPdf": "PDF en fazla 2.000 satır alır. Bunun yerine Excel’e aktarın.",
+      "tooManyColumnsForPdf": "PDF en fazla 14 sütun alır. Bazılarını gizleyin ya da Excel’e aktarın.",
+      "nothingToExport": "Dışa aktarılacak satır yok."
+    },
+    "short": {
+      "formatNotAllowed": "Bu rapor için değil",
+      "tooManyRowsForPdf": "Çok fazla satır",
+      "tooManyColumnsForPdf": "Çok fazla sütun",
+      "nothingToExport": "Satır yok"
+    }
+  },
+  "schedule": {
+    "title": "Raporu zamanla",
+    "list": "Zamanlanmış raporlar",
+    "new": "Bu raporu zamanla",
+    "edit": "Zamanlamayı düzenle",
+    "name": "Ad",
+    "report": "Rapor",
+    "view": "Kayıtlı görünüm",
+    "dashboard": "Pano",
+    "frequency": {
+      "daily": "Her gün",
+      "weekly": "Her hafta",
+      "monthly": "Her ay"
+    },
+    "weekdays": "Günler",
+    "dayOfMonth": "Ayın günü",
+    "lastDay": "Ayın son günü",
+    "time": "Saat",
+    "timezone": "Saat dilimi",
+    "format": "Şu biçimde gönder",
+    "recipients": "Gönderilecekler",
+    "addRecipient": "Bir kişi ya da e-posta ekleyin",
+    "subject": "Konu",
+    "message": "Mesaj",
+    "skipIfEmpty": "Rapor boşsa gönderme",
+    "external": "Şirket dışı",
+    "needsApproval": "Şirket dışındaki e-postalar, ilk gönderimden önce onay gerektirir.",
+    "create": "Raporu zamanla",
+    "createForApproval": "Zamanla ve onay iste",
+    "saveChanges": "Değişiklikleri kaydet",
+    "pause": "Duraklat",
+    "resume": "Devam ettir",
+    "sendNow": "Şimdi gönder",
+    "archive": "Arşivle",
+    "restore": "Geri yükle",
+    "approve": "Zamanlamayı onayla",
+    "reject": "Reddet",
+    "rejectReason": "Neden uygun değil?",
+    "nextRun": "Sonraki: {when}",
+    "lastRun": "Son gönderim {when}",
+    "never": "Henüz gönderilmedi",
+    "status": {
+      "pending_approval": "Onay bekliyor",
+      "active": "Etkin",
+      "paused": "Duraklatıldı",
+      "rejected": "Reddedildi",
+      "archived": "Arşivlendi"
+    },
+    "runStatus": {
+      "sent": "Gönderildi",
+      "skipped_empty": "Atlandı (satır yok)",
+      "failed": "Başarısız"
+    },
+    "runs": "Son gönderimler",
+    "trigger": {
+      "schedule": "Zamanlamaya göre",
+      "manual": "Elle gönderildi"
+    },
+    "sent": "{count, plural, one {# kişiye} other {# kişiye}} gönderildi",
+    "errors": {
+      "nameRequired": "Bir ad verin",
+      "nameTooLong": "Adı kısaltın",
+      "targetRequired": "Bir rapor ya da pano seçin",
+      "cadenceRequired": "Ne zaman gönderileceğini seçin",
+      "timeInvalid": "08:30 gibi bir saat kullanın",
+      "timezoneInvalid": "Bir saat dilimi seçin",
+      "weekdaysRequired": "En az bir gün seçin",
+      "weekdaysInvalid": "Haftanın günlerini seçin",
+      "dayOfMonthInvalid": "1 ile 28 arasında bir gün ya da ayın son günü seçin",
+      "frequencyInvalid": "Günlük, haftalık ya da aylık seçin",
+      "formatNotAllowed": "Bu rapor bu biçimde gönderilemez",
+      "recipientsRequired": "En az bir alıcı ekleyin",
+      "tooManyRecipients": "En fazla 20 alıcı",
+      "emailInvalid": "Bir e-posta adresi girin",
+      "emailDuplicate": "Bu adres zaten listede",
+      "subjectTooLong": "Konuyu kısaltın",
+      "messageTooLong": "Mesajı kısaltın"
+    },
+    "actionsFor": "{name} için işlemler",
+    "approved": "Onaylandı. Artık zamanlamaya göre gönderilecek.",
+    "archived": "Zamanlama arşivlendi",
+    "cadence": {
+      "daily": "Her gün saat {time}",
+      "weekly": "{days}, {time}",
+      "monthly": "Her ayın {day}. günü, {time}",
+      "monthlyLast": "Her ayın son günü, {time}"
+    },
+    "chooseReport": "Bir rapor seçin",
+    "cols": {
+      "name": "Ad",
+      "what": "Gönderilen",
+      "when": "Ne zaman",
+      "to": "Kime",
+      "status": "Durum",
+      "next": "Sonraki gönderim",
+      "last": "Son gönderim",
+      "actions": "İşlemler"
+    },
+    "days": {
+      "1": "Pazartesi",
+      "2": "Salı",
+      "3": "Çarşamba",
+      "4": "Perşembe",
+      "5": "Cuma",
+      "6": "Cumartesi",
+      "7": "Pazar"
+    },
+    "daysShort": {
+      "1": "Pzt",
+      "2": "Sal",
+      "3": "Çar",
+      "4": "Per",
+      "5": "Cum",
+      "6": "Cmt",
+      "7": "Paz"
+    },
+    "defaultView": "Rapor açıldığı gibi",
+    "editAndAsk": "Düzenle ve yeniden iste",
+    "help": "Rapor, seçtiğiniz görünümün filtreleriyle bir dosya olarak gönderilir.",
+    "insideOnly": "Yalnızca çalışma alanınızdaki kişiler alır.",
+    "listMeta": "Zamanlanarak e-postayla gönderilen raporlar ve panolar",
+    "namePlaceholder": "ör. Pazartesi sipariş defteri",
+    "noNextRun": "Bir sonraki gönderimi görmek için ne zaman gönderileceğini seçin.",
+    "none": "Henüz zamanlanmış bir şey yok",
+    "noneMatch": "Eşleşen zamanlama yok",
+    "noneBody": "Bir raporu ya da panoyu her gün, hafta ya da ay e-postayla gönderin. Dış adresler için önce onay gerekir.",
+    "outsideCount": "{count, plural, one {# dış adres} other {# dış adres}}",
+    "paused": "Zamanlama duraklatıldı",
+    "pendingBanner": "Bir onaylayıcı bekleniyor. Bu zamana kadar hiçbir şey gönderilmez.",
+    "quick": {
+      "all": "Tümü",
+      "mine": "Benimkiler",
+      "archived": "Arşivlenenler",
+      "label": "Göster"
+    },
+    "recipientsHint": "Çalışma alanınızdaki kişiler ya da herhangi bir e-posta adresi. Her birinden sonra Enter’a basın.",
+    "rejectTitle": "“{name}” reddedilsin mi?",
+    "rejected": "Zamanlama reddedildi",
+    "rejectedBanner": "Reddedildi: {reason}",
+    "removeRecipient": "{name} kaldır",
+    "reopens": "Şirket dışından bir adres eklediniz. Zamanlama, göndermeden önce yeniden onay bekler.",
+    "restored": "Zamanlama geri yüklendi. Devam ettirene kadar duraklatılmış kalır.",
+    "resumed": "Zamanlama devam ettirildi",
+    "saveForApproval": "Kaydet ve onay iste",
+    "saved": "Rapor zamanlandı",
+    "savedPending": "Zamanlandı. İlk gönderimden önce onay bekler.",
+    "search": "Zamanlama bulun",
+    "sendBlocked": "Onay bekliyor",
+    "short": "Zamanlama",
+    "unsavedView": "Bu görünümdeki kaydedilmemiş değişiklikleriniz zamanlamaya dahil değil. Gördüğünüzün aynısını göndermek için önce görünümü kaydedin.",
+    "what": "Gönderilen",
+    "when": "Ne zaman",
+    "whenEmpty": "Rapor boşsa",
+    "yourTime": "Sizin saatinizle {when}",
+    "noneMatchBody": "Başka bir filtre deneyin ya da aramayı temizleyin.",
+    "showAll": "Tüm zamanlamaları göster"
+  },
+  "dashboard": {
+    "title": "Panolar",
+    "new": "Yeni pano",
+    "edit": "Panoyu düzenle",
+    "done": "Bitti",
+    "addWidget": "Bileşen ekle",
+    "removeWidget": "Bileşeni kaldır",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "makeDefault": "Ekibin varsayılanı yap",
+    "default": "Ekip varsayılanı",
+    "scope": {
+      "user": "Yalnızca ben",
+      "team": "Çalışma alanındaki herkes"
+    },
+    "kinds": {
+      "kpi": "Sayı",
+      "chart": "Grafik",
+      "table": "Tablo"
+    },
+    "sizes": {
+      "s": "Küçük",
+      "m": "Orta",
+      "l": "Geniş"
+    },
+    "measure": "Göster",
+    "groupBy": "Göre",
+    "compare": "Bir önceki dönemle karşılaştır",
+    "vsPrevious": "Bir önceki döneme göre {change}",
+    "archive": "Panoyu arşivle",
+    "archived": "Pano arşivlendi",
+    "inUse": "Zamanlanmış raporlar hâlâ bu panoyu e-postayla gönderiyor. Önce onları değiştirin.",
+    "empty": {
+      "title": "Henüz bileşen yok",
+      "body": "Herhangi bir rapordan sayı, grafik ve tablo ekleyin."
+    },
+    "errors": {
+      "nameRequired": "Bir ad verin",
+      "nameTooLong": "Adı kısaltın",
+      "nameTaken": "Bu adla zaten bir pano var",
+      "tooManyWidgets": "Bir pano en fazla 12 bileşen içerebilir",
+      "unknownReport": "Bir rapor seçin",
+      "kindInvalid": "Bir bileşen türü seçin",
+      "measureInvalid": "Gösterilecek bir sayı seçin",
+      "groupByInvalid": "Bu rapor bu şekilde gruplanamaz",
+      "groupByRequired": "Grafiğin neye göre çizileceğini seçin",
+      "teamNotAllowed": "Herkes için pano yalnızca çalışma alanı yöneticileri oluşturabilir.",
+      "defaultNotAllowed": "Ekibin varsayılan panosunu yalnızca çalışma alanı yöneticileri belirleyebilir."
+    },
+    "add": "Bileşen ekle",
+    "addHelp": "Bir rapor, neyin gösterileceği ve boyutu seçin.",
+    "all": "Tüm panolar",
+    "anyTime": "Herhangi bir zaman",
+    "archiveConfirm": "“{name}” arşivlensin mi?",
+    "archiveHelp": "Herkes için listeden kalkar. Daha sonra geri yükleyebilirsiniz.",
+    "archivedBanner": "Bu pano arşivlendi. Yeniden kullanmak için geri yükleyin.",
+    "compareNeedsPeriod": "Önce bir dönem seçin.",
+    "copyOf": "{name} kopyası",
+    "count": "Satır sayısı",
+    "create": "Pano oluştur",
+    "defaultSet": "Artık ekibin varsayılan panosu",
+    "duplicate": "Çoğalt",
+    "editHelp": "{count, plural, one {# bileşen} other {# bileşen}} · değişiklikler yaptıkça kaydedilir. Alt + ok tuşları bir bileşeni taşır.",
+    "inUseTitle": "Hâlâ zamanlanarak e-postayla gönderiliyor",
+    "kind": "Şu şekilde göster",
+    "moveDownNamed": "{name} aşağı taşı",
+    "moveUpNamed": "{name} yukarı taşı",
+    "name": "Ad",
+    "noPrevious": "Önceki dönem için rakam yok",
+    "none": "Henüz pano yok",
+    "notAvailable": "Bu rapor bu çalışma alanında kullanılamıyor.",
+    "openFull": "Panoyu aç",
+    "openReport": "Raporu aç",
+    "openReportFor": "{name} bileşeninin arkasındaki raporu aç",
+    "period": "Dönem",
+    "removeNamed": "{name} kaldır",
+    "rename": "Yeniden adlandır",
+    "restored": "Pano geri yüklendi",
+    "schedule": "Zamanla",
+    "showArchived": "Arşivlenenleri göster",
+    "size": "Boyut",
+    "subtitle": "Herhangi bir rapordan sayılar, grafikler ve tablolar, bir bakışta",
+    "switch": "Pano",
+    "teamNeedsManage": "Panoları herkesle yalnızca çalışma alanı yöneticileri paylaşabilir.",
+    "updated": "{when} güncellendi",
+    "widgetActions": "{name} düzenle",
+    "widgetCount": "{count, plural, =0 {Bileşen yok} one {# bileşen} other {# bileşen}}",
+    "widgetFailed": "Bu bileşen yüklenemedi.",
+    "widgetTitle": "Başlık",
+    "explain": "Purser ile açıkla",
+    "explainQuestion": "{name} panosunu açıklayın: neler değişti ve neye dikkat edilmesi gerekiyor?",
+    "byTitle": "{report} · {by} bazında",
+    "moreRows": "Raporda {count, plural, one {# satır daha} other {# satır daha}} var",
+    "widgetInvalid": "Bu bileşende bir sorun var. Değiştirin ya da kaldırın, sonra yeniden kaydedin.",
+    "staleTitle": "Bu pano değişti",
+    "staleBody": "Biri daha yeni bir sürümü kaydetti. Görmek için yeniden yükleyin, sonra değişikliğinizi yeniden yapın.",
+    "reload": "Yeniden yükle"
+  },
+  "ai": {
+    "ask": "Sözlerle sor",
+    "askPlaceholder": "ör. Almanya’daki hangi alıcıların ödemesi gecikti?",
+    "askAction": "Raporu bul",
+    "readAs": "Şöyle okunuyor: {explanation}",
+    "open": "Bu raporu aç",
+    "notWhatIMeant": "Diğer okumalar",
+    "summary": "Temel bulgular",
+    "summarise": "YZ ile özetle",
+    "suggested": "YZ önerisi",
+    "evidence": "{count, plural, one {Satırı göster} other {# satırı göster}}",
+    "off": "Bu çalışma alanında YZ kapalı. Bunun yerine listeden bir rapor seçin.",
+    "askHelp": "Rakamlarınız hakkında bir soru sorun. Doğru rapor, filtreleri doldurularak açılır; başka bir şey çalışmaz.",
+    "hide": "Gizle",
+    "hideEvidence": "Satırları gizle",
+    "nothing": "Bu satırlarda öne çıkan bir şey yok.",
+    "question": "Sorunuz",
+    "unsupported": "Bu soruyu henüz yanıtlayan bir rapor yok.",
+    "closest": "En yakın rapor: {title}",
+    "tryInstead": "Denenebilecek diğer raporlar",
+    "dropped": "Uygulanmadı: {items}"
+  },
+  "chart": {
+    "abovePlan": "Maliyetlendirilenden iyi",
+    "belowPlan": "Maliyetlendirilenden kötü",
+    "category": "Kategori",
+    "empty": "Bu filtreler için grafiğe dökülecek bir şey yok",
+    "failed": "Grafik yüklenemedi. Aşağıdaki tabloda yine her satır var.",
+    "filterTo": "{name} ile filtrele",
+    "of": "Toplam",
+    "open": "{name} aç",
+    "previousPeriod": "Önceki dönem",
+    "showChart": "Grafiği göster",
+    "showTable": "Tabloyu göster",
+    "thisPeriod": "Bu dönem",
+    "value": "Değer"
+  },
+  "charts": {
+    "order-book": "Alıcıya göre bakiye değeri",
+    "shipment-register": "ETD ayı ve evreye göre sevkiyatlar",
+    "pending-documents": "Sorumluya ve duruma göre belgeler",
+    "ageing": "Alıcıya ve yaşa göre alacaklar",
+    "realisation": "Vade ayına göre kalan",
+    "incentives": "Programa ve duruma göre teşvikler",
+    "export-register": "Fatura ayına göre FOB değeri",
+    "lc": "Son geçerlilik ayına göre kullanılacak bakiye",
+    "sales": "Satış değeri",
+    "margin": "Maliyetlendirilmiş marja karşı fark",
+    "freight": "Hatlara göre TEU başına maliyet",
+    "licences": "Karşılanan yükümlülük"
+  },
+  "facts": {
+    "balance_value_base": "Bakiye değeri"
+  },
+  "packs": {
+    "IN": "Hindistan",
+    "BD": "Bangladeş",
+    "LK": "Sri Lanka",
+    "PK": "Pakistan",
+    "NG": "Nijerya",
+    "EG": "Mısır",
+    "EU": "AB",
+    "US": "ABD"
+  },
+  "rates": {
+    "reference": "Referans",
+    "bank": "Banka",
+    "manual": "Elle"
+  },
+  "shortcuts": {
+    "export": "Raporu dışa aktar",
+    "filters": "Filtreleri aç",
+    "group": "Gruplamayı değiştir",
+    "rows": "Satırlar arasında geç (J / K)",
+    "save": "Görünümü kaydet",
+    "search": "Raporda ara"
+  },
+  "productCategories": {
+    "spices": "Baharatlar",
+    "food": "Gıda",
+    "textiles": "Tekstil",
+    "chemicals": "Kimyasallar",
+    "engineering": "Mühendislik ürünleri"
+  }
+}
