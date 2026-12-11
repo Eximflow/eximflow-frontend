@@ -45,6 +45,7 @@
     "returns": "Devoluciones",
     "purchaseOrders": "Órdenes de compra",
     "goodsReceipts": "Recepciones de mercancía",
+    "jobWork": "Trabajo por encargo",
     "rfqs": "Solicitudes de cotización",
     "stock": "Inventario",
     "shipments": "Embarques",
@@ -677,6 +678,10 @@
     "pushOn": "Las notificaciones push están activadas en este dispositivo",
     "pushOff": "Las notificaciones push están desactivadas en este dispositivo",
     "pushDenied": "Las notificaciones están bloqueadas para este sitio",
+    "pushUnavailable": "Las notificaciones push aún no están disponibles para este espacio de trabajo.",
+    "pushColumn": "Push",
+    "pushFor": "Push: {what}",
+    "pushStateError": "Tu navegador conservó una suscripción push anterior. Inténtalo de nuevo o restablece las notificaciones en los ajustes del sitio.",
     "kinds": {
       "task_assigned": "Tareas que me asignan",
       "task_reminder": "Recordatorios de tareas",
