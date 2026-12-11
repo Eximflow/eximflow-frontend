@@ -21,7 +21,7 @@ async function create(page: Page, name: string, task: string) {
 test.describe("playbooks", () => {
   test("create a playbook and see it in the list", async ({ page }) => {
     await create(page, "Reefer export e2e", "Pre-cool the container");
-    await expect(page.getByRole("button", { name: /Reefer export e2e/ }).filter({ visible: true })).toBeVisible();
+    await expect(page.getByRole("listitem").filter({ hasText: "Reefer export e2e" }).filter({ visible: true })).toHaveCount(1);
   });
 
   test("a duplicate name is flagged on the name field", async ({ page }) => {
