@@ -412,7 +412,8 @@
       "gross": "Brüt ağırlık",
       "volume": "Hacim",
       "value": "Değer",
-      "marks": "İşaretler ve numaralar"
+      "marks": "İşaretler ve numaralar",
+      "taxRate": "Vergi oranı"
     },
     "totals": {
       "title": "Toplamlar",
@@ -440,8 +441,12 @@
       "net_over_gross": "Net ağırlık brüt ağırlıktan fazla.",
       "negative": "Bu negatif olamaz.",
       "not_a_number": "Bir sayı girin.",
-      "hs_code_format": "Bir HS kodu 6 ila 10 rakamdan oluşur, örneğin 3204.17 ya da 32041700."
-    }
+      "hs_code_format": "Bir HS kodu 6 ila 10 rakamdan oluşur, örneğin 3204.17 ya da 32041700.",
+      "tax_rate_range": "0 ile 100 arasında, en fazla 4 ondalık basamaklı bir oran girin"
+    },
+    "taxRateLabel": "Vergi oranı %",
+    "taxRateHint": "Ülkenizde bu mallara uygulanan GST, KDV veya satış vergisi oranı",
+    "taxRateNotStated": "Belirtilmedi"
   },
   "milestones": {
     "addTitle": "Aşama ekle",

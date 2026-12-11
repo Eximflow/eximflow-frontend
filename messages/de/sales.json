@@ -159,7 +159,11 @@
     "destinationCountry": "Bestimmungsland",
     "destinationPort": "Löschhafen",
     "notes": "Notizen",
-    "source": "Quelle"
+    "source": "Quelle",
+    "taxRate": "Steuersatz",
+    "taxRatePct": "Steuersatz %",
+    "taxRateNotStated": "Nicht angegeben",
+    "taxRateRange": "Geben Sie einen Satz von 0 bis 100 mit höchstens 4 Dezimalstellen ein"
   },
   "tabs": {
     "overview": "Übersicht",

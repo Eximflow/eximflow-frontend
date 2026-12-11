@@ -159,7 +159,11 @@
     "destinationCountry": "目的国",
     "destinationPort": "卸货港",
     "notes": "备注",
-    "source": "来源"
+    "source": "来源",
+    "taxRate": "税率",
+    "taxRatePct": "税率 %",
+    "taxRateNotStated": "未填写",
+    "taxRateRange": "请输入 0 到 100 之间的税率，最多 4 位小数"
   },
   "tabs": {
     "overview": "概览",

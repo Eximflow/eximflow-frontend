@@ -159,7 +159,11 @@
     "destinationCountry": "目的地國家",
     "destinationPort": "卸貨港",
     "notes": "備註",
-    "source": "來源"
+    "source": "來源",
+    "taxRate": "稅率",
+    "taxRatePct": "稅率 %",
+    "taxRateNotStated": "未有註明",
+    "taxRateRange": "請輸入 0 到 100 之間的稅率，最多 4 位小數"
   },
   "tabs": {
     "overview": "概覽",
