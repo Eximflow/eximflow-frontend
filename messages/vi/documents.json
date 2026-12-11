@@ -410,6 +410,20 @@
       "failed": "Không gửi được cho {recipient}: {error}",
       "cancelled": "Đã hủy. Không có gì được gửi cho {recipient}.",
       "failedNoReason": "hộp thư gửi báo lỗi"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# chứng từ trong bộ này đã lỗi thời.} other {# chứng từ trong bộ này đã lỗi thời.}}",
+      "action": "Phát hành lại các chứng từ lỗi thời",
+      "title": "Phát hành lại các chứng từ lỗi thời",
+      "body": "{count, plural, one {# chứng từ sẽ được soạn lại thành bản nháp từ dữ liệu hôm nay. Các thay đổi thủ công của bạn trên chứng từ đó sẽ không được chuyển sang. Bộ chứng từ quay về dạng nháp.} other {# chứng từ sẽ được soạn lại thành bản nháp từ dữ liệu hôm nay. Các thay đổi thủ công của bạn trên chứng từ đó sẽ không được chuyển sang. Bộ chứng từ quay về dạng nháp.}}",
+      "listLabel": "Chứng từ sẽ được soạn lại",
+      "notSent": "Thao tác này không gửi gì đi.",
+      "confirm": "Phát hành lại chứng từ",
+      "done": "{count, plural, one {Đã soạn lại # chứng từ} other {Đã soạn lại # chứng từ}}",
+      "newDraft": "Bản nháp mới: hãy chốt trước khi gộp",
+      "nothing": "Không có chứng từ nào trong bộ này bị lỗi thời",
+      "itemFailed": "Không soạn lại được {item}: {reason}",
+      "stale": "Bộ chứng từ này đã thay đổi kể từ khi bạn mở. Hãy tải lại để xem bản mới nhất."
     }
   },
   "courier": {

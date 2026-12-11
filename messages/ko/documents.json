@@ -410,6 +410,20 @@
       "failed": "{recipient}에게 발송하지 못했습니다: {error}",
       "cancelled": "취소되었습니다. {recipient}에게는 아무것도 발송되지 않았습니다.",
       "failedNoReason": "발송함에서 오류를 보고했습니다"
+    },
+    "reissue": {
+      "summary": "{count, plural, other {이 세트의 문서 #건이 최신이 아닙니다.}}",
+      "action": "최신 아님 문서 재발행",
+      "title": "최신 아님 문서 재발행",
+      "body": "{count, plural, other {문서 #건을 오늘의 데이터로 초안으로 다시 만듭니다. 직접 수정한 내용은 반영되지 않습니다. 세트는 초안으로 돌아갑니다.}}",
+      "listLabel": "다시 만들 문서",
+      "notSent": "이 작업으로는 아무것도 발송되지 않습니다.",
+      "confirm": "문서 재발행",
+      "done": "{count, plural, other {문서 #건을 다시 만들었습니다}}",
+      "newDraft": "새 초안: 병합하기 전에 확정하세요",
+      "nothing": "이 세트에는 최신이 아닌 문서가 없습니다",
+      "itemFailed": "{item}을(를) 다시 만들지 못했습니다: {reason}",
+      "stale": "세트를 연 이후 내용이 바뀌었습니다. 새로고침해서 최신 내용을 확인하세요."
     }
   },
   "courier": {

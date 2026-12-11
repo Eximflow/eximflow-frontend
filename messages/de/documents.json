@@ -410,6 +410,20 @@
       "failed": "Senden an {recipient} fehlgeschlagen: {error}",
       "cancelled": "Abgebrochen. An {recipient} wurde nichts gesendet.",
       "failedNoReason": "der Postausgang meldete einen Fehler"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# Dokument in diesem Satz ist veraltet.} other {# Dokumente in diesem Satz sind veraltet.}}",
+      "action": "Veraltete Dokumente neu ausstellen",
+      "title": "Veraltete Dokumente neu ausstellen",
+      "body": "{count, plural, one {# Dokument wird aus den heutigen Daten neu als Entwurf erstellt. Ihre manuellen Änderungen daran werden nicht übernommen. Der Satz wird wieder zum Entwurf.} other {# Dokumente werden aus den heutigen Daten neu als Entwurf erstellt. Ihre manuellen Änderungen daran werden nicht übernommen. Der Satz wird wieder zum Entwurf.}}",
+      "listLabel": "Dokumente, die neu erstellt werden",
+      "notSent": "Diese Aktion sendet nichts.",
+      "confirm": "Dokumente neu ausstellen",
+      "done": "{count, plural, one {# Dokument neu erstellt} other {# Dokumente neu erstellt}}",
+      "newDraft": "Neuer Entwurf: vor dem Zusammenführen finalisieren",
+      "nothing": "Nichts in diesem Satz ist veraltet",
+      "itemFailed": "{item} wurde nicht neu erstellt: {reason}",
+      "stale": "Dieser Satz hat sich geändert, seit Sie ihn geöffnet haben. Laden Sie neu, um den aktuellen Stand zu sehen."
     }
   },
   "courier": {

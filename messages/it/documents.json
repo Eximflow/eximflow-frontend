@@ -374,6 +374,20 @@
         "email": "Email",
         "portal": "Link al portale clienti"
       }
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# documento di questo set non è aggiornato.} other {# documenti di questo set non sono aggiornati.}}",
+      "action": "Riemetti i documenti non aggiornati",
+      "title": "Riemetti i documenti non aggiornati",
+      "body": "{count, plural, one {# documento verrà redatto di nuovo in bozza con i dati di oggi. Le Sue modifiche manuali non vengono riportate. Il set torna in bozza.} other {# documenti verranno redatti di nuovo in bozza con i dati di oggi. Le Sue modifiche manuali non vengono riportate. Il set torna in bozza.}}",
+      "listLabel": "Documenti da redigere di nuovo",
+      "notSent": "Questa azione non invia nulla.",
+      "confirm": "Riemetti i documenti",
+      "done": "{count, plural, one {# documento redatto di nuovo} other {# documenti redatti di nuovo}}",
+      "newDraft": "Nuova bozza: finalizzala prima di unire",
+      "nothing": "Nulla in questo set è non aggiornato",
+      "itemFailed": "{item} non è stato redatto di nuovo: {reason}",
+      "stale": "Questo set è cambiato da quando l'ha aperto. Ricarichi per vedere l'ultima versione."
     }
   },
   "courier": {

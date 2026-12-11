@@ -410,6 +410,20 @@
       "failed": "No se pudo enviar a {recipient}: {error}",
       "cancelled": "Cancelado. No se envió nada a {recipient}.",
       "failedNoReason": "la bandeja de salida informó de un error"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# documento de este juego está desactualizado.} other {# documentos de este juego están desactualizados.}}",
+      "action": "Reemitir documentos desactualizados",
+      "title": "Reemitir documentos desactualizados",
+      "body": "{count, plural, one {Se volverá a redactar # documento como borrador con los datos de hoy. Tus cambios manuales en él no se trasladan. El juego vuelve a borrador.} other {Se volverán a redactar # documentos como borrador con los datos de hoy. Tus cambios manuales en ellos no se trasladan. El juego vuelve a borrador.}}",
+      "listLabel": "Documentos que se redactarán de nuevo",
+      "notSent": "Esta acción no envía nada.",
+      "confirm": "Reemitir documentos",
+      "done": "{count, plural, one {# documento redactado de nuevo} other {# documentos redactados de nuevo}}",
+      "newDraft": "Nuevo borrador: finalízalo antes de unir",
+      "nothing": "Nada en este juego está desactualizado",
+      "itemFailed": "No se redactó de nuevo {item}: {reason}",
+      "stale": "Este juego cambió desde que lo abriste. Recarga para ver lo más reciente."
     }
   },
   "courier": {

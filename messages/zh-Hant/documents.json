@@ -410,6 +410,20 @@
       "failed": "無法發送予 {recipient}：{error}",
       "cancelled": "已取消。未有發送予 {recipient}。",
       "failedNoReason": "發件箱回報錯誤"
+    },
+    "reissue": {
+      "summary": "{count, plural, other {此文件組中有 # 份文件已過時。}}",
+      "action": "重新簽發已過時的文件",
+      "title": "重新簽發已過時的文件",
+      "body": "{count, plural, other {將依今天的資料把 # 份文件重新產生為草稿。您對它們手動做的修改不會沿用。文件組將回到草稿狀態。}}",
+      "listLabel": "將重新產生的文件",
+      "notSent": "此操作不會發送任何內容。",
+      "confirm": "重新簽發文件",
+      "done": "{count, plural, other {已重新產生 # 份文件}}",
+      "newDraft": "新草稿：合併前請先定稿",
+      "nothing": "此文件組中沒有已過時的文件",
+      "itemFailed": "無法重新產生{item}：{reason}",
+      "stale": "自您開啟後，此文件組已有變動。請重新載入以查看最新內容。"
     }
   },
   "courier": {
