@@ -110,7 +110,7 @@
       "eta": "ETA",
       "bl": "선하증권",
       "booking": "부킹 번호",
-      "carrier": "선사",
+      "carrier": "운송사",
       "countryOfOrigin": "원산지국",
       "countryOfDestination": "목적지국",
       "currency": "통화",
@@ -185,7 +185,7 @@
       "account": "계좌 번호",
       "routing": "라우팅 코드",
       "intermediary": "중개 은행",
-      "advisingBank": "통지 은행"
+      "advisingBank": "통지은행"
     },
     "sign": {
       "for": "{company} 대표",
@@ -213,7 +213,7 @@
       "bl": {
         "original": "선하증권 원본",
         "seaway": "해상화물운송장",
-        "telex": "전신 인도"
+        "telex": "서렌더(Telex release)"
       },
       "originals": "원본 및 사본",
       "originalsCopies": "원본 {originals}부, 사본 {copies}부",
@@ -246,7 +246,7 @@
     "advice": {
       "subject": "송장 {invoice}에 대한 선적 통지",
       "subjectInsurer": "포괄보험증권 {policy}에 따른 선적 신고, 송장 {invoice}",
-      "body": "송장 {invoice}의 화물을 아래와 같이 선적했음을 알려드립니다. 선적 문서는 합의된 경로로 이어서 보내드리겠습니다.",
+      "body": "송장 {invoice}의 화물을 아래와 같이 선적했음을 알려드립니다. 선적서류는 합의된 경로로 이어서 보내드리겠습니다.",
       "bodyInsurer": "포괄보험증권 {policy}에 따라 선적일부터 보험 적용을 받을 아래 선적을 신고합니다. 송장 {invoice}을(를) 첨부합니다.",
       "goods": "화물",
       "invoiceValue": "송장 금액",
@@ -264,30 +264,30 @@
       "firstOf": "제1 환어음",
       "secondOf": "제2 환어음",
       "exchangeFor": "환어음 금액",
-      "body": "{tenor} 본 {copy}를 대가로 {payee}의 지시인에게 {amount}을(를) 지급하시기 바랍니다.",
+      "body": "{tenor} 본 {copy}에 대하여 {payee} 또는 그 지시인에게 {amount}을(를) 지급하여 주십시오.",
       "value": "대가를 받았습니다.",
       "drawnUnder": "{bank}이(가) 발행한 {date}자 신용장 {lc}에 따라 발행됨.",
       "invoice": "송장 {invoice}에 대하여.",
       "drawee": "지급인",
       "tenor": "만기",
-      "drawer": "{company}을(를) 대표하여 발행인",
+      "drawer": "발행인: {company}",
       "footnote": "두 장을 한 세트로 발행하며, 한 장만 지급합니다."
     },
     "collection": {
       "lc": "신용장에 따른 매입",
-      "dp": "지급 인도 문서(D/P)",
-      "da": "인수 인도 문서(D/A)"
+      "dp": "지급인도(D/P)",
+      "da": "인수인도(D/A)"
     },
     "cover": {
       "subject": "{route}: 송장 {invoice} ({amount})",
-      "bodyLc": "신용장 {lc}에 따라 발행된 아래 문서를 동봉하오니, 매입하시고 지시에 따라 대금을 입금해 주시기 바랍니다.",
-      "bodyCollection": "{route} 방식의 추심을 위해 아래 문서를 동봉하오니, 이하 지시에 따라 추심은행에 송부해 주시기 바랍니다.",
+      "bodyLc": "신용장 {lc}에 따라 발행된 아래 서류를 동봉하오니, 매입하시고 지시에 따라 대금을 입금해 주시기 바랍니다.",
+      "bodyCollection": "{route} 방식의 추심을 위해 아래 서류를 동봉하오니, 이하 지시에 따라 추심은행에 송부해 주시기 바랍니다.",
       "collectingBank": "추심은행",
       "creditAccount": "입금 계좌",
-      "document": "문서",
+      "document": "서류",
       "originals": "원본",
       "copies": "사본",
-      "totalDocs": "{count, plural, other {문서 #건}}",
+      "totalDocs": "{count, plural, other {서류 #건}}",
       "instructions": "지시 사항",
       "rules": "규칙",
       "ucp": "신용장통일규칙(UCP, ICC 간행물 제600호)에 따릅니다.",
@@ -304,9 +304,9 @@
       "certificateOfAnalysis": "분석성적서"
     },
     "instr": {
-      "negotiate": "신용장 조건에 따라 문서를 매입하고, 그 조건대로 상환을 청구하십시오.",
-      "discrepancies": "하자를 발견하면 문서를 보내기 전에 저희에게 연락하십시오. 저희 동의 없이 유보부로 매입하지 마십시오.",
-      "release-dp": "대금을 지급받은 후에만 지급인에게 문서를 인도하십시오.",
+      "negotiate": "신용장 조건에 따라 서류를 매입하고, 그 조건대로 상환을 청구하십시오.",
+      "discrepancies": "하자를 발견하면 서류를 보내기 전에 저희에게 연락하십시오. 저희 동의 없이 유보부로 매입하지 마십시오.",
+      "release-dp": "대금을 지급받은 후에만 지급인에게 서류를 인도하십시오.",
       "protest-no": "미지급 시 거절 증서를 작성하지 마십시오. 사유와 함께 SWIFT로 알려주십시오.",
       "advise-swift": "지급 또는 미지급 여부를 SWIFT로 알려주십시오.",
       "storage": "도착 시 저희 지시 없이 화물을 창고에 보관하거나 보험에 가입하지 마십시오.",
@@ -320,7 +320,7 @@
       "applicant": "개설의뢰인",
       "lcDate": "발행일",
       "issuingBank": "개설은행",
-      "docs-sent": "선적 후 {days}일 이내에 불가양도 선적 문서 원본 1세트를 택배로 {applicant}에게 발송하였습니다.",
+      "docs-sent": "선적 후 {days}일 이내에 비유통 선적서류 1부를 특송으로 {applicant}에게 발송하였습니다.",
       "origin": "화물은 {country} 원산지입니다.",
       "packing": "화물은 해상 운송에 적합한 새롭고 수출에 알맞은 포장재로 포장되어 있습니다.",
       "advice-insurer": "선적 후 {days}일 이내에 선적 통지를 개설의뢰인의 보험사에 보냈습니다.",
@@ -332,7 +332,7 @@
       "field": "항목",
       "from": "현재 내용",
       "to": "다음으로 정정 요청",
-      "enclosures": "첨부 문서",
+      "enclosures": "첨부 서류",
       "closing": "조속한 처리를 요청드리며, 협조에 감사드립니다.",
       "realisation-extension": {
         "title": "수출대금 수취 기간 연장 요청",
@@ -346,7 +346,7 @@
         "title": "미수취 금액 대손 처리 요청",
         "ref": "수출신고서 및 송장",
         "subject": "{sb}에 따른 미수취 금액 {amount}의 대손 처리, 송장 {invoice}",
-        "body": "{sbDate}자 {sb}에 따른 송장 {invoice}(총액 {total}) 중 바이어 {buyer}가 {amount}({percent}%)를 제외하고 지급했습니다. 이 금액의 대손 처리를 요청드립니다.",
+        "body": "{sbDate}자 {sb}에 따른 송장 {invoice}(총액 {total}) 중 바이어 {buyer}이(가) {amount}({percent}%)를 제외하고 지급했습니다. 이 금액의 대손 처리를 요청드립니다.",
         "reason": "부족분은 바이어와 합의한 품질 클레임에서 발생했으며, 합의서와 증빙 문서를 첨부합니다.",
         "enclosures": "수출신고서 및 송장 사본; 품질 클레임 및 합의서; 수취 금액에 대한 은행 수출대금 수취 증명서."
       },
@@ -374,7 +374,7 @@
       "product": "제품",
       "cas": "CAS 번호",
       "packing": "포장",
-      "statement1": "이 화물은 IMDG Code, IATA 위험물 규정 또는 ADR에 따른 위험물로 분류되지 않으며, 해당 규정의 적용을 받지 않습니다.",
+      "statement1": "이 화물은 IMDG 코드, IATA 위험물 규정 또는 ADR에 따른 위험물로 분류되지 않으며, 해당 규정의 적용을 받지 않습니다.",
       "statement2": "이 화물은 인화성, 독성, 부식성, 방사성, 폭발성 또는 산화성이 없으며, 일반적인 취급과 운송에 안전합니다.",
       "statement3": "안전보건자료는 요청 시 제공합니다. 이 선언에 대한 책임은 저희에게 있습니다."
     },
@@ -394,11 +394,11 @@
       "examine": "화물 검사에 참석하고 검사 보고서에 서명합니다.",
       "duty": "관세, 부과금 및 비용을 납부하며, 저희가 영수증과 함께 상환합니다.",
       "drawback": "관세 환급 및 수출 인센티브를 청구합니다.",
-      "liaise": "선사, 터미널 및 항만 당국과 연락을 맡습니다.",
-      "collect": "수출신고필증 사본과 수출 허가 지시서를 수령합니다."
+      "liaise": "운송사, 터미널 및 항만 당국과 연락을 맡습니다.",
+      "collect": "수출신고필증 사본과 수출 허가(LEO) 지시서를 수령합니다."
     },
     "dg": {
-      "subtitle": "복합운송 위험물 신고서 (IMDG Code 5.4)",
+      "subtitle": "복합운송 위험물 신고서 (IMDG 코드 5.4)",
       "un": "UN 번호",
       "properName": "정식 운송명",
       "class": "등급",
@@ -411,7 +411,7 @@
       "shipperDeclaration": "송하인 선언",
       "shipperText": "본 화물의 내용은 위에 정식 운송명으로 완전하고 정확하게 기재되어 있으며, 적용되는 국제 및 국내 정부 규정에 따라 분류, 포장, 표시 및 라벨링이 되어 있고 운송에 적합한 상태임을 선언합니다.",
       "packingCertificate": "컨테이너 적입 증명서",
-      "packingText": "위에 기재된 화물은 IMDG Code의 규정에 따라 컨테이너에 포장 또는 적재되었음을 선언합니다.",
+      "packingText": "위에 기재된 화물은 IMDG 코드의 규정에 따라 컨테이너에 포장 또는 적재되었음을 선언합니다.",
       "handling": "취급",
       "handlingText": "열 및 발화원에서 멀리 두십시오. IMDG 분리 기준표에 따라 적재하십시오."
     },

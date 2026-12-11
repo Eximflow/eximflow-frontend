@@ -408,7 +408,7 @@
     "DISCHARGED": "양하 완료",
     "IMPORT_CLEARED": "수입 통관 완료",
     "DELIVERED": "인도 완료",
-    "DOCS_TO_BANK": "은행에 문서 제출",
+    "DOCS_TO_BANK": "은행에 서류 제출",
     "PAYMENT_RECEIVED": "대금 수금 완료"
   },
   "people": {

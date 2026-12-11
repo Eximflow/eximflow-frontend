@@ -1,10 +1,11 @@
 /**
  * #100 (Korean part C): the eight Korean namespaces (shipments, shipment-ops, documents, reports, ai, purser, portals,
- * print) have the same keys in the same order as English, their ICU arguments and selectors match English, every
- * non-empty value is Korean unless it is a code, unit, brand or scheme name, no value carries a TODO/FIXME/TBD
- * placeholder, every key resolves through the real provider with no "[i18n]" warning, the shipment record renders its
- * tabs in Korean, and the commercial invoice's print labels resolve in Korean once the ko print catalogue is merged
- * over English (a DocLang slot for ko is a follow-up: lib/print/i18n.ts DOC_LANGS does not list ko yet).
+ * print) have the same keys in the same order as English, their ICU structure matches English (typed arguments,
+ * plural =N branches, select options), every non-empty value is Korean unless it is a code, unit, brand or scheme name,
+ * no value carries a TODO/FIXME/TBD placeholder, every key resolves through the real provider with no "[i18n]"
+ * warning, values identical to English are exactly the listed AC2 keys, the shipment record renders its tabs in
+ * Korean, the print gallery renders in Korean, and the commercial invoice labels resolve once the ko print catalogue
+ * is merged over English (ko is not in lib/print/i18n.ts DOC_LANGS yet, so the print layout itself is a follow-up).
  */
 import { cleanup, render, screen } from "@testing-library/react";
 import { createTranslator } from "next-intl";
@@ -74,13 +75,54 @@ const NAMESPACES = Object.keys(english) as PartCNs[];
 const HANGUL = /[가-힣]/;
 
 /**
- * Latin tokens (two letters or more) that may stand in a Korean value: codes, units, brands, scheme names and format
- * examples. docs/i18n/TRANSLATION_GUIDE.md keeps these in Latin. Anything else without Hangul fails the check below.
+ * AC2: the only Korean values that are identical to English. Each is a code, unit, brand, scheme name or a pure
+ * format/placeholder string. The test below fails if a key appears here that is no longer identical, or if an
+ * identical key is missing from this list.
+ */
+const AC2_IDENTICAL = new Set([
+  "shipments.load.fcl", "shipments.load.lcl", "shipments.route.etd", "shipments.route.eta", "shipments.record.facts.etd",
+  "shipments.record.facts.eta", "shipments.record.actions.next", "shipments.parties.etd", "shipments.parties.eta",
+  "shipments.cargo.inKg", "shipments.cargo.col.no", "shipments.milestones.editTitle", "shipments.tracking.source.ai",
+  "shipments.messages.whatsapp", "shipments.list.col.etd", "shipments.list.col.eta", "shipments.list.timeline.row",
+  "shipment-ops.si.vgm", "shipment-ops.si.whatsapp", "shipment-ops.si.hs", "shipment-ops.si.paperVgm", "shipment-ops.booking.etd",
+  "shipment-ops.booking.eta", "shipment-ops.booking.imo", "shipment-ops.td.awb", "shipment-ops.containerForm.numberPlaceholder",
+  "shipment-ops.packingForm.suggestion", "shipment-ops.packingForm.col.l", "shipment-ops.packingForm.col.w",
+  "shipment-ops.packingForm.col.h", "shipment-ops.packingForm.col.m3", "shipment-ops.dgForm.ems",
+  "documents.editor.fields.swift", "documents.courier.names.dhl", "documents.courier.names.fedex", "documents.courier.names.ups",
+  "documents.courier.names.aramex", "documents.courier.names.tnt", "documents.courier.names.bluedart", "documents.list.size.B",
+  "documents.list.size.KB", "documents.list.size.MB", "documents.list.size.GB", "documents.required.description",
+  "documents.dispatch.titleExisting", "documents.versions.diffTitle", "documents.templates.copyName",
+  "documents.templates.sourceHint", "documents.origin.row.issuedOn", "documents.signatures.fingerprint",
+  "reports.columns.shipment-register.etd", "reports.columns.shipment-register.eta", "reports.columns.pending-documents.etd",
+  "reports.columns.export-register.fob", "reports.columns.margin.etd", "reports.columns.freight.teu", "reports.columns.freight.etd",
+  "reports.filters.shipment-register.etd", "reports.filters.margin.etd", "reports.filters.freight.etd", "reports.schemes.rodtep",
+  "reports.schemes.rosctl", "reports.licenceTypes.epcg", "reports.viewer.rateItem", "reports.export.format.xlsx",
+  "reports.export.format.csv", "reports.export.format.pdf", "ai.automationNames.purser", "ai.desks.modeSet",
+  "ai.desks.caseHeading", "ai.approvals.moreRisks", "ai.approvals.decidedByAt", "ai.runs.duration.ms", "ai.channels.whatsapp",
+  "purser.page.title", "purser.composer.counter", "purser.voice.origin.owner_whatsapp", "purser.external.ms",
+  "purser.exceptions.eta", "purser.exceptions.etd", "purser.switches.group.assistant", "portals.portal.shipments.dates",
+  "portals.portal.shipments.etd", "portals.portal.shipments.eta", "print.ui.paperSize.A4", "print.ui.paperSize.Letter",
+  "print.doc.unit.kg", "print.doc.label.etd", "print.doc.label.eta", "print.doc.col.cbm", "print.doc.sign.placeDate",
+  "print.doc.vgm.vgm",
+]);
+
+/**
+ * Latin tokens (two letters or more) that may stand in a Korean value: codes, units, brands, scheme names, forms and
+ * format examples (docs/i18n/TRANSLATION_GUIDE.md). Tokens are read outside {...} and <...>. Anything else without
+ * Hangul fails the check below.
  */
 const LATIN_TOKENS = new Set([
-  "ETD", "ETA", "FCL", "LCL", "VGM", "HS", "IMO", "BL", "AWB", "EmS", "CBM", "TEU", "FOB", "ABCU",
-  "kg", "ms", "KB", "MB", "GB", "A4", "Letter", "PDF", "CSV", "Excel", "PDF", "XLSX",
-  "AI", "WhatsApp", "Purser", "EPCG", "RoDTEP", "RoSCTL", "SWIFT", "BIC", "DHL", "Express", "FedEx", "UPS", "Aramex", "TNT", "Blue", "Dart", "SHA", "IN",
+  // shipping and trade codes
+  "ETD", "ETA", "FCL", "LCL", "VGM", "HS", "IMO", "IMDG", "ADR", "IATA", "SOLAS", "BL", "AWB", "EmS", "CBM", "TEU", "FOB",
+  "ABCU", "LEO", "Telex", "release", "Code", "SWIFT", "BIC", "ICC", "UCP", "AI", "PO", "LC", "SKU", "ISO", "GST",
+  // units and sizes
+  "kg", "ms", "KB", "MB", "GB", "A4", "Letter",
+  // file formats
+  "PDF", "CSV", "Excel", "XLSX",
+  // product and brand names
+  "WhatsApp", "Purser", "EPCG", "RoDTEP", "RoSCTL", "DHL", "Express", "FedEx", "UPS", "Aramex", "TNT", "Blue", "Dart",
+  // keyboard and format examples
+  "SHA", "IN",
 ]);
 
 /** A value made only of placeholders, digits, spaces and punctuation has no words to translate. */
@@ -98,6 +140,78 @@ function leaves(tree: Tree, prefix = ""): [string, string][] {
 
 function valueOf(tree: Tree, key: string): string | undefined {
   return leaves(tree).find(([k]) => k === key)?.[1];
+}
+
+/**
+ * A structural read of an ICU message: every argument with its type, and for plural and select arguments the selector
+ * list with each branch's own arguments. It follows the brace nesting, so =N branches are read from the branch
+ * structure rather than by searching the text.
+ */
+type IcuArg = { name: string; type: string; selectors: string[]; branches: Record<string, IcuArg[]> };
+
+function parseIcu(s: string, pos = 0, nested = false): { args: IcuArg[]; end: number } {
+  const args: IcuArg[] = [];
+  let i = pos;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === "'") {
+      // ICU apostrophe quoting: a quote before a brace, hash or pipe quotes the text up to the next quote.
+      if (/[{}#|]/.test(s[i + 1] ?? "")) {
+        const j = s.indexOf("'", i + 1);
+        i = j === -1 ? s.length : j + 1;
+      } else i++;
+      continue;
+    }
+    if (c === "}") {
+      if (nested) return { args, end: i };
+      i++;
+      continue;
+    }
+    if (c !== "{") {
+      i++;
+      continue;
+    }
+    const head = /^\{\s*([A-Za-z_]\w*)\s*(?:,\s*(\w+)\s*)?/.exec(s.slice(i));
+    if (!head) {
+      i++;
+      continue;
+    }
+    const [whole, name, type = "simple"] = head;
+    let j = i + whole.length;
+    if (type === "plural" || type === "select" || type === "selectordinal") {
+      const arg: IcuArg = { name, type, selectors: [], branches: {} };
+      j = s.indexOf(",", i + whole.length - 1) + 1 || j;
+      // Skip to the first selector (after "plural,").
+      while (j < s.length) {
+        while (/\s/.test(s[j] ?? "")) j++;
+        if (s[j] === "}") {
+          j++;
+          break;
+        }
+        const sel = /^[^\s{}]+/.exec(s.slice(j));
+        if (!sel) break;
+        j += sel[0].length;
+        while (/\s/.test(s[j] ?? "")) j++;
+        if (s[j] !== "{") break;
+        const sub = parseIcu(s, j + 1, true);
+        arg.selectors.push(sel[0]);
+        arg.branches[sel[0]] = sub.args;
+        j = sub.end + 1;
+      }
+      args.push(arg);
+      i = j;
+      continue;
+    }
+    // A simple or typed argument: read its nested content to the matching brace, then move on.
+    const sub = parseIcu(s, i + whole.length, true);
+    args.push({ name, type, selectors: [], branches: {} });
+    i = sub.end + 1;
+  }
+  return { args, end: i };
+}
+
+function flatten(args: IcuArg[]): IcuArg[] {
+  return args.flatMap((a) => [a, ...Object.values(a.branches).flatMap((b) => flatten(b))]);
 }
 
 const koMessages = Object.fromEntries(NAMESPACES.map((ns) => [ns, korean[ns]])) as unknown as Messages;
@@ -153,22 +267,32 @@ describe("the Korean part C catalogues have the same keys in the same order as E
   }
 });
 
-describe("ICU arguments and selectors match English", () => {
-  const TYPED = /\{\s*([A-Za-z_]\w*)\s*,\s*(?:plural|select|selectordinal|number|date|time)\b/g;
-  const EXACT = /=\d+\s*\{/g;
+describe("ICU structure matches English (parsed from the brace nesting)", () => {
   for (const ns of NAMESPACES) {
-    it(`${ns}: the same typed arguments, the same =N selectors, and the same select arguments`, () => {
+    it(`${ns}: same typed arguments, same select options, and every English =N branch exists in Korean`, () => {
       const problems: string[] = [];
       for (const [key, en] of leaves(english[ns])) {
         const ko = valueOf(korean[ns], key) ?? "";
-        const enArgs = [...new Set([...en.matchAll(TYPED)].map((m) => m[1]))].sort();
-        const koArgs = [...new Set([...ko.matchAll(TYPED)].map((m) => m[1]))].sort();
-        if (enArgs.join() !== koArgs.join()) problems.push(`${key}: arguments ${enArgs.join()} vs ${koArgs.join()}`);
-        for (const sel of en.match(EXACT) ?? []) {
-          const selector = sel.replace(/\s*\{$/, "");
-          if (!ko.includes(selector)) problems.push(`${key}: ${selector}`);
+        const enArgs = flatten(parseIcu(en).args);
+        const koArgs = flatten(parseIcu(ko).args);
+        const koByName = new Map(koArgs.map((a) => [`${a.name}:${a.type}`, a]));
+        for (const a of enArgs) {
+          if (a.type === "simple") continue;
+          const match = koByName.get(`${a.name}:${a.type}`);
+          if (!match) {
+            problems.push(`${key}: argument ${a.name} (${a.type}) missing in Korean`);
+            continue;
+          }
+          if (a.type === "select" && a.selectors.join() !== match.selectors.join()) {
+            problems.push(`${key}: select ${a.name} options ${a.selectors.join()} vs ${match.selectors.join()}`);
+          }
+          if (a.type === "plural") {
+            for (const sel of a.selectors.filter((s) => /^=\d+$/.test(s))) {
+              if (!match.selectors.includes(sel)) problems.push(`${key}: ${a.name} ${sel} missing in Korean`);
+            }
+            if (!match.selectors.includes("other")) problems.push(`${key}: ${a.name} has no other branch in Korean`);
+          }
         }
-        if (/,\s*select\s*,/.test(en) && !/,\s*select\s*,/.test(ko)) problems.push(`${key}: select`);
       }
       expect(problems).toEqual([]);
     });
@@ -215,6 +339,17 @@ describe("every non-empty Korean value is Korean unless it is a code, unit, bran
       }
     }
   });
+
+  it("values identical to English are exactly the AC2 list", () => {
+    const identical: string[] = [];
+    for (const ns of NAMESPACES) {
+      for (const [key, value] of leaves(english[ns])) {
+        if (value !== "" && valueOf(korean[ns], key) === value) identical.push(`${ns}.${key}`);
+      }
+    }
+    expect(identical.filter((k) => !AC2_IDENTICAL.has(k))).toEqual([]);
+    expect([...AC2_IDENTICAL].filter((k) => !identical.includes(k))).toEqual([]);
+  });
 });
 
 describe("no placeholder text left in any Korean value", () => {
@@ -229,7 +364,7 @@ describe("no placeholder text left in any Korean value", () => {
 
 describe("every Korean part C key renders through useT", () => {
   for (const ns of NAMESPACES) {
-    it(`${ns}: every leaf key resolves to its Korean text, no [i18n] warnings, no raw keys`, () => {
+    it(`${ns}: every leaf key resolves to its Korean text, no [i18n] warnings, no raw keys, no English render`, () => {
       const pairs = leaves(korean[ns]);
       const keys = pairs.map(([k]) => k);
       const { out, warnings } = resolveAll(ns, keys);
@@ -237,10 +372,13 @@ describe("every Korean part C key renders through useT", () => {
       for (const [key] of pairs) {
         const rendered = out.get(key);
         const source = valueOf(english[ns], key) ?? "";
+        const ko = valueOf(korean[ns], key) ?? "";
         expect(rendered, key).toBeTypeOf("string");
         if (source !== "") expect(rendered, key).not.toBe("");
         expect(rendered, key).not.toBe(key);
         expect(rendered, key).not.toMatch(/\{[A-Za-z_]\w*\}/);
+        // An English render is only allowed for the AC2 identical keys.
+        if (source !== "" && ko === source) expect(AC2_IDENTICAL.has(`${ns}.${key}`), key).toBe(true);
       }
     });
   }
@@ -272,12 +410,12 @@ describe("the shipment record renders its tabs in Korean", () => {
         ),
       );
       expect(await screen.findByRole("navigation", { name: "선적 섹션" })).toBeTruthy();
-      for (const label of [valueOf(korean.shipments, "record.tabs.cargo"), valueOf(korean.shipments, "record.tabs.documents"), valueOf(korean.shipments, "record.tabs.customs")]) {
-        expect(screen.getAllByText(label as string).length).toBeGreaterThan(0);
+      for (const label of ["화물", "문서", "통관"]) {
+        expect(screen.getAllByText(label).length).toBeGreaterThan(0);
       }
       const text = container.textContent ?? "";
-      for (const key of ["record.tabs.plan", "record.tabs.cargo", "record.tabs.documents", "record.tabs.customs", "record.tabs.tasks"]) {
-        expect(text).not.toContain(valueOf(english.shipments, key) as string);
+      for (const english of ["Plan", "Cargo", "Documents", "Customs", "Tasks"]) {
+        expect(text).not.toContain(english);
       }
       const i18nWarnings = warn.mock.calls.map((c: unknown[]) => String(c[0])).filter((m: string) => m.startsWith("[i18n]") && /shipments|shipment-ops/.test(m));
       expect(i18nWarnings).toEqual([]);
@@ -287,8 +425,29 @@ describe("the shipment record renders its tabs in Korean", () => {
   });
 });
 
-describe("the commercial invoice print labels resolve in Korean", () => {
-  it("merges the ko print catalogue over English and resolves the invoice labels", () => {
+describe("the print gallery renders in Korean", () => {
+  it("the heading is 인쇄 양식, the commercial invoice card is 상업송장, and no English gallery label is left", async () => {
+    setApiMode("mock");
+    const { PrintGalleryScreen } = await import("@/components/print/print-gallery-screen");
+    const Gallery = PrintGalleryScreen as unknown as ComponentType;
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const { container } = renderWithProviders(createElement(Provide, { locale: "ko", messages: koMessages }, createElement(Suspense, { fallback: null }, createElement(Gallery))));
+      expect(await screen.findByRole("heading", { level: 1, name: "인쇄 양식" })).toBeTruthy();
+      expect(screen.getAllByText("상업송장").length).toBeGreaterThan(0);
+      const text = container.textContent ?? "";
+      expect(text).not.toContain("Commercial invoice");
+      expect(text).not.toContain("Print layouts");
+      const i18nWarnings = warn.mock.calls.map((c: unknown[]) => String(c[0])).filter((m: string) => m.startsWith("[i18n]") && /print/.test(m));
+      expect(i18nWarnings).toEqual([]);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+});
+
+describe("the commercial invoice print key paths resolve in Korean", () => {
+  it("merges the ko print catalogue over English and resolves the invoice key paths", () => {
     const merged = mergeMessages(PRINT_CATALOGUES.en, koPrint as unknown as Messages);
     const t = createTranslator({ locale: "ko", messages: merged, onError: () => {}, getMessageFallback: ({ key }) => key }) as unknown as (key: string) => string;
     expect(t("doc.label.shipper")).toBe("송하인");

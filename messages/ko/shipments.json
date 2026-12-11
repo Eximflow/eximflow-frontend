@@ -100,7 +100,7 @@
     "DISCHARGED": "양하 완료",
     "IMPORT_CLEARED": "수입 통관 완료",
     "DELIVERED": "인도 완료",
-    "DOCS_TO_BANK": "은행에 문서 제출",
+    "DOCS_TO_BANK": "은행에 서류 제출",
     "PAYMENT_RECEIVED": "대금 수금 완료"
   },
   "cutoff": {
@@ -149,14 +149,14 @@
       "document_due": "문서 기한",
       "invoice_due": "송장 기한",
       "realisation_due": "수취 기한",
-      "task_due": "작업 기한"
+      "task_due": "업무 기한"
     },
     "overdue": "기한 초과",
     "none": "다가오는 일정이 없습니다.",
     "title": "다음 기한"
   },
   "route": {
-    "title": "구간",
+    "title": "경로",
     "etd": "ETD",
     "eta": "ETA",
     "notSet": "설정 안 됨",
@@ -167,12 +167,12 @@
     "late": "처음 계획보다 {hours}시간 늦음"
   },
   "payment": {
-    "advance": "선불",
+    "advance": "선급금",
     "lc_sight": "일람출급 신용장",
     "lc_usance": "기한부 신용장",
-    "cad": "문서 상환 결제(CAD)",
-    "dp": "지급 인도(D/P)",
-    "da": "인수 인도(D/A)",
+    "cad": "서류 상환 지급(CAD)",
+    "dp": "지급인도(D/P)",
+    "da": "인수인도(D/A)",
     "open_account": "외상 거래",
     "mixed": "혼합"
   },
@@ -183,7 +183,7 @@
   },
   "insurance": {
     "seller": "판매자 부보",
-    "buyer": "구매자 부보"
+    "buyer": "바이어 부보"
   },
   "packing": {
     "wood_ispm15": "목재 (ISPM 15)",
@@ -205,7 +205,7 @@
     "cargoMore": "{first} 외 {count}건",
     "noCargo": "아직 화물이 없습니다",
     "facts": {
-      "route": "구간",
+      "route": "경로",
       "vessel": "선박",
       "etd": "ETD",
       "eta": "ETA",
@@ -258,7 +258,7 @@
       "freight": "운임",
       "money": "금액",
       "compliance": "수취",
-      "tasks": "작업",
+      "tasks": "업무",
       "messages": "메시지",
       "history": "이력"
     },
@@ -337,7 +337,7 @@
     "saved": "거래처 및 조건을 저장했습니다",
     "partiesTitle": "거래처",
     "termsTitle": "조건",
-    "routeTitle": "구간 및 취급",
+    "routeTitle": "경로 및 취급",
     "shipper": "송하인",
     "shipperSupplier": "송하인 (공급업체)",
     "shipperUs": "송하인 (당사)",
@@ -348,7 +348,7 @@
     "textHint": "신용장 또는 바이어가 다르게 표기한 경우에 사용하세요.",
     "forwarder": "포워더",
     "broker": "관세사",
-    "carrier": "선사",
+    "carrier": "운송사",
     "carrierFromBooking": "부킹 정보에서",
     "customer": "바이어",
     "supplier": "공급업체",
@@ -605,7 +605,7 @@
     "done": "{ref}을(를) 만들었습니다",
     "parties": "거래처",
     "partiesHint": "송하인, 수하인, 통지처, 포워더와 관세사입니다.",
-    "route": "구간",
+    "route": "경로",
     "routeHint": "{route}과(와) 수취지 및 인도지입니다.",
     "lines": "화물 품목",
     "linesHint": "{count, plural, =0 {복사할 품목이 없습니다.} other {수량과 금액이 포함된 품목 #개입니다.}}",
@@ -627,7 +627,7 @@
         "booking": "부킹 열기",
         "tracking": "추적 열기",
         "money": "금액 열기",
-        "tasks": "작업 열기",
+        "tasks": "업무 열기",
         "documents": "문서 열기"
       },
       "recoveryTitle": "복구 방법이 준비되었습니다.",
@@ -698,7 +698,7 @@
       "supplier": "공급업체 제공",
       "buyer": "바이어 제공",
       "forwarder": "포워더 제공",
-      "carrier": "선사 제공",
+      "carrier": "운송사 제공",
       "broker": "관세사 제공",
       "authority": "기관 제공",
       "inspection_agency": "검사 기관 제공",
@@ -790,12 +790,12 @@
     "source": {
       "manual": "직접 입력",
       "email": "이메일에서",
-      "carrier_api": "선사",
+      "carrier_api": "운송사",
       "ai": "AI",
       "system": "시스템"
     },
-    "events": "선사 이벤트",
-    "noEvents": "선사로부터 받은 이벤트가 아직 없습니다.",
+    "events": "운송사 이벤트",
+    "noEvents": "운송사로부터 받은 이벤트가 아직 없습니다.",
     "position": "{vessel}, {lat}, {lon} · {when}",
     "freeKind": {
       "demurrage": "체선료",
@@ -818,17 +818,17 @@
       "cost": "비용",
       "noCost": "없음",
       "drafts": "초안",
-      "task": "작업",
+      "task": "업무",
       "recipient": {
         "customer": "바이어",
-        "booked_carrier": "선사",
+        "booked_carrier": "운송사",
         "quote_provider": "포워더"
       },
       "choose": "이 방법 선택",
       "chosen": "선택됨",
       "inApprovals": "승인 화면에서 대기 중인 메시지",
       "chosenToast": "{count, plural, other {방법을 선택했습니다. 메시지 #건이 승인 화면에서 대기 중입니다.}}",
-      "chosenNoMessages": "방법을 선택했습니다. 관련 작업이 만들어졌습니다.",
+      "chosenNoMessages": "방법을 선택했습니다. 관련 업무이 만들어졌습니다.",
       "openApprovals": "승인 열기",
       "what": "발생한 내용",
       "note": "메모",
@@ -896,8 +896,8 @@
     "enterDescription": "{lane}, {equipment} {count}개. 별도로 명시하지 않으면 금액은 컨테이너당입니다.",
     "forwarder": "포워더",
     "forwarderNeeded": "포워더를 선택하세요.",
-    "carrier": "선사",
-    "carrierUnknown": "선사 미기재",
+    "carrier": "운송사",
+    "carrierUnknown": "운송사 미기재",
     "transit": "운송 기간",
     "daysUnit": "일",
     "validUntil": "유효 기한",
@@ -1074,16 +1074,16 @@
     }
   },
   "tasks": {
-    "title": "작업",
+    "title": "업무",
     "playbook": "플레이북 적용",
-    "newTitle": "새 작업",
-    "newPlaceholder": "이 선적의 작업 추가",
+    "newTitle": "새 업무",
+    "newPlaceholder": "이 선적의 업무 추가",
     "due": "기한",
     "assignee": "담당자",
-    "add": "작업 추가",
-    "added": "작업을 추가했습니다",
+    "add": "업무 추가",
+    "added": "업무을 추가했습니다",
     "done": "완료: {title}",
-    "changed": "다른 사용자가 이 작업을 변경했습니다. 새로 불러왔습니다.",
+    "changed": "다른 사용자가 이 업무을 변경했습니다. 새로 불러왔습니다.",
     "complete": "{title} 완료 표시",
     "reopen": "{title} 다시 열기",
     "unassigned": "미지정",
@@ -1101,11 +1101,11 @@
       "ai": "AI 제안",
       "tracking": "추적에서"
     },
-    "empty": "이 선적에 작업이 없습니다",
-    "emptyBody": "해야 할 일을 추가하세요. 기한이 지난 작업은 선적의 위험을 높입니다.",
-    "allDone": "모든 작업이 완료되었습니다.",
-    "showDone": "{count, plural, other {완료된 작업 #건 보기}}",
-    "hideDone": "완료된 작업 숨기기",
+    "empty": "이 선적에 업무이 없습니다",
+    "emptyBody": "해야 할 일을 추가하세요. 기한이 지난 업무은 선적의 위험을 높입니다.",
+    "allDone": "모든 업무이 완료되었습니다.",
+    "showDone": "{count, plural, other {완료된 업무 #건 보기}}",
+    "hideDone": "완료된 업무 숨기기",
     "more": "더 불러오기"
   },
   "messages": {
@@ -1113,7 +1113,7 @@
     "description": "이 선적에 관한 이메일과 WhatsApp을 최신순으로 보여줍니다.",
     "compose": "메시지 작성",
     "empty": "아직 메시지가 없습니다",
-    "emptyBody": "이 선적과 관련해 바이어, 포워더, 선사와 주고받은 메시지가 여기에 표시됩니다.",
+    "emptyBody": "이 선적과 관련해 바이어, 포워더, 운송사와 주고받은 메시지가 여기에 표시됩니다.",
     "sent": "보냄",
     "received": "받음",
     "email": "이메일",
@@ -1186,7 +1186,7 @@
     "col": {
       "ref": "선적",
       "customer": "바이어 또는 공급업체",
-      "route": "구간",
+      "route": "경로",
       "tracks": "상태",
       "risk": "위험",
       "etd": "ETD",
@@ -1234,11 +1234,11 @@
         "cutoff": "마감",
         "sailing": "출항",
         "arrival": "도착",
-        "task_due": "작업 기한"
+        "task_due": "업무 기한"
       }
     },
     "map": {
-      "title": "구간별 선적",
+      "title": "경로별 선적",
       "unplaced": "{count, plural, other {항구 정보가 없는 선적 #건}}",
       "count": "{count, plural, other {선적 #건}}"
     },
@@ -1247,7 +1247,7 @@
       "label": "{ref} 미리보기",
       "title": "미리보기",
       "deadlines": "다음 기한",
-      "tasks": "{count, plural, other {진행 중 작업 #건}}",
+      "tasks": "{count, plural, other {진행 중 업무 #건}}",
       "overdue": "{count}건 기한 초과",
       "open": "{ref} 열기"
     }
@@ -1297,7 +1297,7 @@
       "merge_has_children": "{ref}에는 아직 남게 될 {kinds}이(가) 있습니다. 먼저 삭제하세요."
     },
     "field": {
-      "customer": "바이어",
+      "customer": "고객",
       "consignee": "수하인",
       "trade_direction": "무역 방향",
       "currency": "통화",
@@ -1308,7 +1308,7 @@
       "booking": "부킹",
       "container": "컨테이너",
       "document": "문서",
-      "task": "진행 중인 작업",
+      "task": "진행 중인 업무",
       "licence_drawdown": "수출 면허 사용분"
     },
     "kind": {

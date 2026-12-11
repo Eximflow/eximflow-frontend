@@ -162,13 +162,13 @@
       "empty": "저장할 내용을 입력하세요."
     },
     "kind": {
-      "task": "작업",
+      "task": "업무",
       "memory": "확인할 사실",
       "record_note": "기록 메모",
       "reply_draft": "답장 초안"
     },
     "outcome": {
-      "task": "작업 생성됨",
+      "task": "업무 생성됨",
       "approval": "승인 화면에서 대기 중",
       "comment": "기록에 추가됨"
     },
@@ -216,7 +216,7 @@
     "language": "언어",
     "languageHint": "녹음에서 언어를 자동으로 감지하려면 그대로 두세요.",
     "micBlocked": "마이크를 사용할 수 없습니다. 브라우저에서 허용하거나 대신 녹음 파일을 업로드하세요.",
-    "neverAutomatic": "여기서는 어떤 것도 스스로 실행되지 않습니다. 작업은 저장할 때 만들어지고, 사실과 답장은 승인 화면에서 기다립니다.",
+    "neverAutomatic": "여기서는 어떤 것도 스스로 실행되지 않습니다. 업무은 저장할 때 만들어지고, 사실과 답장은 승인 화면에서 기다립니다.",
     "noMic": "이 브라우저에서는 녹음할 수 없습니다. 대신 녹음 파일을 업로드하세요.",
     "notBilledYet": "전사가 끝나면 음성 사용량에서 {minutes}분 차감됩니다",
     "noTranscript": "아직 전사문이 없습니다",
@@ -244,7 +244,7 @@
     "restore": "메모 복원",
     "restored": "메모를 복원했습니다",
     "saveNote": "메모 저장",
-    "saveTask": "작업 만들기",
+    "saveTask": "업무 만들기",
     "search": "전사문과 제안 검색",
     "sendToApprovals": "승인 화면으로 보내기",
     "someone": "팀원",
@@ -602,7 +602,7 @@
     "buyerLabel": "바이어",
     "chooseShipment": "선적 선택",
     "chosenTag": "선택됨",
-    "chosenToast": "{count, plural, =0 {계획을 선택했습니다. 작업과 후속 조치가 설정되었습니다.} other {계획을 선택했습니다. 메시지 #건이 승인 화면에서 대기 중입니다.}}",
+    "chosenToast": "{count, plural, =0 {계획을 선택했습니다. 업무과 후속 조치가 설정되었습니다.} other {계획을 선택했습니다. 메시지 #건이 승인 화면에서 대기 중입니다.}}",
     "closedTitle": "해결되었거나 닫힌 건",
     "confirmTitle": "“{option}”(으)로 진행할까요?",
     "continue": "계속",
@@ -636,12 +636,12 @@
     "shift": "{days, plural, =0 {정시} other {+#일}}",
     "shipment": "선적",
     "shipmentClosed": "이 선적은 종료되어 복구할 내용이 없습니다.",
-    "tasks": "{count, plural, other {작업 #건}}",
+    "tasks": "{count, plural, other {업무 #건}}",
     "timers": "{count, plural, other {후속 조치 #건 설정}}",
     "whatHappened": "발생한 내용",
     "willApprovals": "{count, plural, =0 {보낼 메시지 없음} other {메시지 #건 작성, 승인 화면에서 대기}}",
     "willFollowUps": "{count, plural, =0 {후속 조치 없음} other {후속 조치 알림 #건}}",
-    "willTasks": "{count, plural, =0 {작업 없음} other {팀을 위한 작업 #건}}",
+    "willTasks": "{count, plural, =0 {업무 없음} other {팀을 위한 업무 #건}}",
     "recipient": {
       "customer": "바이어에게",
       "booked_carrier": "운송사에게",
@@ -760,7 +760,7 @@
     "extended": {
       "voice_notes": {
         "name": "음성 메모",
-        "description": "녹음을 전사하고, 확인할 작업과 사실을 읽어 줍니다.",
+        "description": "녹음을 전사하고, 확인할 업무과 사실을 읽어 줍니다.",
         "manual": "녹음을 듣고 메모를 직접 입력"
       },
       "external_agents": {

@@ -73,7 +73,7 @@
     },
     "freight": {
       "title": "운임 및 물류 비용",
-      "description": "구간, 선사, 포워더별 화물 운송 비용을 보여줍니다. 컨테이너당 비용, 운송 기간과 정시 도착률을 포함합니다."
+      "description": "구간, 운송사, 포워더별 화물 운송 비용을 보여줍니다. 컨테이너당 비용, 운송 기간과 정시 도착률을 포함합니다."
     },
     "licences": {
       "title": "면허 의무",
@@ -105,7 +105,7 @@
       "pol": "선적항",
       "pod": "양하항",
       "mode": "운송 방식",
-      "carrier": "선사",
+      "carrier": "운송사",
       "etd": "ETD",
       "eta": "ETA",
       "atd": "출항",
@@ -213,7 +213,7 @@
     "freight": {
       "shipment": "선적",
       "lane": "구간",
-      "carrier": "선사",
+      "carrier": "운송사",
       "forwarder": "포워더",
       "teu": "TEU",
       "freight_base": "운임",
@@ -250,7 +250,7 @@
       "etd": "ETD",
       "buyer": "바이어",
       "country": "목적지 국가",
-      "carrier": "선사",
+      "carrier": "운송사",
       "mode": "운송 방식",
       "has_exceptions": "예외 사항 있음"
     },
@@ -307,7 +307,7 @@
     },
     "freight": {
       "etd": "ETD",
-      "carrier": "선사",
+      "carrier": "운송사",
       "forwarder": "포워더",
       "mode": "운송 방식"
     },
@@ -342,7 +342,7 @@
     "shipment-register": {
       "phase": "단계",
       "buyer": "바이어",
-      "carrier": "선사",
+      "carrier": "운송사",
       "country": "목적지 국가",
       "etd_month": "ETD 월"
     },
@@ -396,7 +396,7 @@
     },
     "freight": {
       "lane": "구간",
-      "carrier": "선사",
+      "carrier": "운송사",
       "forwarder": "포워더",
       "etd_month": "ETD 월"
     },
