@@ -50,7 +50,7 @@ test.describe("new product (PRD-02)", () => {
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(page.getByText(/fields? filled by AI/)).toBeVisible();
     await expect(dialog.getByRole("textbox", { name: /^Name/ })).toHaveValue("Sorbitol 70% Solution");
-    await expect(dialog.getByRole("combobox", { name: "HS code" })).toHaveValue("29054400");
+    await expect(dialog.getByRole("combobox", { name: "HS code", exact: true })).toHaveValue("29054400");
     await expect(dialog.getByTestId("product-draft-suggested")).toContainText("Suggested by AI");
     await noHorizontalScroll(page);
     // Nothing is saved yet: the dialog is still open and no product was created.
