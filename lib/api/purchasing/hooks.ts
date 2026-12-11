@@ -6,6 +6,7 @@ import { useCursorList } from "@/lib/api/core/pagination";
 import { productKeys } from "@/lib/api/products";
 import { useOptimisticMutation } from "@/lib/api/products/optimistic";
 import { purchasingApi, purchasingKeys } from "./index";
+import { demandApi, demandKeys, type DemandComponent, type DemandPage, type DemandPurchaseOrderCreate, type DemandPurchaseOrderResult, type DemandQuery, type DemandRow, type SalesOrderProcurement } from "./demand";
 import { STATUS_LABEL } from "./logic";
 import type { PurchaseOrderBoardParams, PurchaseOrderListParams } from "./api";
 import type {
@@ -168,5 +169,45 @@ export function useCancelSupplierPayment(purchaseOrderId: string) {
     mutationFn: ({ id, reason, version }) => purchasingApi().transitionPayment(id, { to: "cancelled", reason }, version),
     optimistic: ({ id, reason }) => [{ key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: "cancelled", status_label: "Cancelled", cancel_reason: reason } : p)) }],
     invalidate: () => [purchasingKeys.payments(purchaseOrderId)],
+  });
+}
+
+/* ---------------- PO-01 open demand (FE #242) ---------------- */
+
+/** Open component demand, one page of components at a time (`next_cursor`). */
+export function useOpenDemand(query: DemandQuery = {}, options: { enabled?: boolean } = {}) {
+  return useCursorList<DemandComponent, DemandPage>({
+    queryKey: demandKeys.list(query),
+    fetchPage: (cursor, signal) => demandApi().page({ ...query, cursor }, signal),
+    enabled: options.enabled,
+  });
+}
+
+/** A sales order's component rows and procurement coverage (SO-07). */
+export function useSalesOrderProcurement(salesOrderId: string | null | undefined) {
+  return useQuery<SalesOrderProcurement>({
+    queryKey: demandKeys.procurement(salesOrderId ?? ""),
+    queryFn: ({ signal }) => demandApi().procurement(salesOrderId!, signal),
+    enabled: !!salesOrderId,
+    retry: false,
+  });
+}
+
+/** Suggestions aren't stored: every write refetches demand, coverage, the PO lists and the sales order. */
+const demandInvalidate = () => [demandKeys.all, demandKeys.procurementAll, purchasingKeys.all, demandKeys.salesOrders];
+
+/** Raise one draft purchase order for the selected rows. The Idempotency-Key is kept until it succeeds. */
+export function useRaiseDemandPo() {
+  return useOptimisticMutation<DemandPurchaseOrderResult, DemandPurchaseOrderCreate>({
+    mutationFn: (body, idempotencyKey) => demandApi().raisePo(body, { idempotencyKey }),
+    invalidate: () => [...demandInvalidate(), productKeys.all],
+  });
+}
+
+/** "Mark reviewed": clears the row's flag (no purchase order changes). */
+export function useClearDemandReview() {
+  return useOptimisticMutation<DemandRow, { id: string; note?: string | null }>({
+    mutationFn: ({ id, note }) => demandApi().clearReview(id, note),
+    invalidate: demandInvalidate,
   });
 }
