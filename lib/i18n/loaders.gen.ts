@@ -217,6 +217,14 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
     ui: () => import("@/messages/it/ui.json"),
   },
   ja: {
+    ai: () => import("@/messages/ja/ai.json"),
+    documents: () => import("@/messages/ja/documents.json"),
+    portals: () => import("@/messages/ja/portals.json"),
+    print: () => import("@/messages/ja/print.json"),
+    purser: () => import("@/messages/ja/purser.json"),
+    reports: () => import("@/messages/ja/reports.json"),
+    "shipment-ops": () => import("@/messages/ja/shipment-ops.json"),
+    shipments: () => import("@/messages/ja/shipments.json"),
   },
   ko: {
   },
