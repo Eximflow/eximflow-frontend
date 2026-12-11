@@ -3,12 +3,21 @@
 
 import auth from "./auth.json";
 import common from "./common.json";
+import customs from "./customs.json";
 import data from "./data.json";
 import entities from "./entities.json";
 import home from "./home.json";
 import inbox from "./inbox.json";
+import lc from "./lc.json";
+import money from "./money.json";
 import onboarding from "./onboarding.json";
+import parties from "./parties.json";
 import patterns from "./patterns.json";
+import proceeds from "./proceeds.json";
+import products from "./products.json";
+import purchasing from "./purchasing.json";
+import risk from "./risk.json";
+import sales from "./sales.json";
 import settings from "./settings.json";
 import shell from "./shell.json";
 import tasks from "./tasks.json";
@@ -17,12 +26,21 @@ import ui from "./ui.json";
 const catalogue = {
   auth,
   common,
+  customs,
   data,
   entities,
   home,
   inbox,
+  lc,
+  money,
   onboarding,
+  parties,
   patterns,
+  proceeds,
+  products,
+  purchasing,
+  risk,
+  sales,
   settings,
   shell,
   tasks,
