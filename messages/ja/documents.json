@@ -1513,7 +1513,9 @@
       "criterionRequired": "この明細の原産性の基準を選択してください。",
       "addRex": "REX番号を追加",
       "changed": "他の人がこの証明書を変更しました。再読み込みして最新版を確認してください。",
-      "reload": "証明書を再読み込み"
+      "reload": "証明書を再読み込み",
+      "hsHeading": "HS項目",
+      "criterionLine": "原産性の基準（明細{no}）"
     }
   },
   "signatures": {

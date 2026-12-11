@@ -1468,7 +1468,9 @@
       "criterionRequired": "Scelga il criterio di origine per questa riga.",
       "addRex": "Aggiungi il numero REX",
       "changed": "Qualcun altro ha modificato questo certificato. Ricarichi per vedere l'ultima versione.",
-      "reload": "Ricarica certificato"
+      "reload": "Ricarica certificato",
+      "hsHeading": "Voce SA (HS)",
+      "criterionLine": "Criterio (riga {no})"
     }
   },
   "signatures": {

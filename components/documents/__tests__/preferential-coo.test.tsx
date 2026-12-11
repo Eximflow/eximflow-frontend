@@ -7,6 +7,7 @@ import { setCurrentDemo } from "@/lib/auth/demo";
 import { mockError } from "@/lib/api/core/mock";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { ENTITY_IN } from "@/lib/api/entities/fixtures";
+import { entitiesTable } from "@/lib/api/entities/mock";
 import { originCertificatesApi, resetOriginCertificatesMock, type OriginCertificate, type OriginFormSpec } from "@/lib/api/origin-certificates";
 import { shipmentId } from "@/lib/api/shipments/mock/ids";
 import { OriginCertificateDrawer } from "../origin-certificate-drawer";
@@ -104,7 +105,7 @@ describe("preferential certificate of origin (#227)", () => {
     render(drawer(null));
     await waitFor(() => expect(screen.getByRole("combobox", { name: /^Form$/ }).textContent).toContain(KR.name));
     fireEvent.click((await screen.findAllByRole("checkbox"))[0]);
-    const criterion = await screen.findByRole("combobox", { name: "Criterion" });
+    const criterion = await screen.findByRole("combobox", { name: /^Criterion/ });
     expect(criterion.textContent).toContain("Leave for the origin worksheet");
     fireEvent.click(criterion);
     await screen.findAllByRole("option");
@@ -118,7 +119,7 @@ describe("preferential certificate of origin (#227)", () => {
     fireEvent.click(screen.getByRole("combobox", { name: /^Form$/ }));
     fireEvent.click(await screen.findByRole("option", { name: new RegExp(APTA.name) }));
     expect(await screen.findByRole("textbox", { name: "Criterion" })).toBeTruthy();
-    expect(screen.queryByRole("combobox", { name: "Criterion" })).toBeNull();
+    expect(screen.queryByRole("combobox", { name: /^Criterion/ })).toBeNull();
   });
 
   it("ac3_statement_on_origin: every line needs a criterion first, rex_number_required links to the REX registration, the saved row drafts the invoice", async () => {
@@ -133,7 +134,7 @@ describe("preferential certificate of origin (#227)", () => {
     expect(screen.queryByRole("combobox", { name: /Issuing body/ })).toBeNull();
     fireEvent.click((await screen.findAllByRole("checkbox"))[0]);
     // no "leave for the worksheet" option on a statement, and nothing is sent before every line has its criterion
-    const criterion = await screen.findByRole("combobox", { name: "Criterion" });
+    const criterion = await screen.findByRole("combobox", { name: /^Criterion/ });
     fireEvent.click(screen.getByRole("button", { name: "Create certificate" }));
     expect(await screen.findByText("Choose the origin criterion for this line.")).toBeTruthy();
     expect(create).not.toHaveBeenCalled();
@@ -144,7 +145,8 @@ describe("preferential certificate of origin (#227)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Create certificate" }));
     await waitFor(() => expect(create).toHaveBeenCalledWith(SID, expect.objectContaining({ form_code: "REX-EU", issuing_body_party_id: null, lines: [expect.objectContaining({ origin_criterion: "P" })] }), expect.anything()));
     const link = await screen.findByRole("link", { name: "Add the REX number" });
-    await waitFor(() => expect(link.getAttribute("href")).toBe(`/settings/registrations?new=REX&entity=${ENTITY_IN}`));
+    // the shipment's own entity isn't exposed yet: with several legal entities the person picks it on the next screen
+    await waitFor(() => expect(link.getAttribute("href")).toBe("/settings/registrations?new=REX"));
     unmount();
 
     vi.spyOn(originCertificatesApi, "list").mockResolvedValue([cert({ form_code: "REX-EU", form_name: REX.name, agreement_code: "EU-GSP" })]);
@@ -209,7 +211,7 @@ describe("preferential certificate of origin (#227)", () => {
     setCurrentDemo("demo_ops");
     const ops = render(drawer(cert({ form_code: "REX-EU", form_name: REX.name, agreement_code: "EU-GSP", lines: [] })));
     fireEvent.click((await screen.findAllByRole("checkbox"))[0]);
-    const criterion = await screen.findByRole("combobox", { name: "Criterion" });
+    const criterion = await screen.findByRole("combobox", { name: /^Criterion/ });
     fireEvent.click(criterion);
     fireEvent.click(await screen.findByRole("option", { name: "P" }));
     vi.spyOn(originCertificatesApi, "update").mockRejectedValue(mockError(422, "x", { code: "rex_number_required", form_code: "REX-EU" }));
@@ -226,5 +228,71 @@ describe("preferential certificate of origin (#227)", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Save certificate" }));
     expect(await screen.findByText(/Someone else changed this certificate/)).toBeTruthy();
     expect(screen.getByRole("button", { name: "Reload certificate" })).toBeTruthy();
+  });
+  it("fix round: the REX link prefills the entity only when there is exactly one", async () => {
+    entitiesTable.replaceAll(entitiesTable.all().filter((e) => e.id === ENTITY_IN));
+    vi.spyOn(originCertificatesApi, "forms").mockResolvedValue([REX]);
+    vi.spyOn(originCertificatesApi, "update").mockRejectedValue(mockError(422, "x", { code: "rex_number_required", form_code: "REX-EU" }));
+    render(drawer(cert({ form_code: "REX-EU", form_name: REX.name, agreement_code: "EU-GSP", lines: [] })));
+    fireEvent.click((await screen.findAllByRole("checkbox"))[0]);
+    fireEvent.click(await screen.findByRole("combobox", { name: /^Criterion/ }));
+    fireEvent.click(await screen.findByRole("option", { name: "P" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save certificate" }));
+    const link = await screen.findByRole("link", { name: "Add the REX number" });
+    await waitFor(() => expect(link.getAttribute("href")).toBe(`/settings/registrations?new=REX&entity=${ENTITY_IN}`));
+  });
+
+  it("fix round: switching form flips the kind and clears the agreement; a W criterion carries its HS heading; a line error goes when the line changes", async () => {
+    vi.spyOn(originCertificatesApi, "forms").mockResolvedValue([NONPREF, KR, REX]);
+    const create = vi.spyOn(originCertificatesApi, "create").mockRejectedValue(mockError(422, "x", { code: "origin_criterion_unknown", line_no: 1, criterion: "ZZ", allowed: ["WO"] }));
+    render(drawer(null));
+    const picker = await screen.findByRole("combobox", { name: /^Form$/ });
+    await waitFor(() => expect(picker.textContent).toContain(KR.name));
+    expect((screen.getByLabelText("Agreement") as HTMLInputElement).value).toBe("IN-KR-CEPA");
+    fireEvent.click(picker);
+    fireEvent.click(await screen.findByRole("option", { name: new RegExp(NONPREF.name.replace(/[()]/g, "\\$&")) }));
+    expect((await screen.findByTestId("origin-kind-locked")).textContent).toBe("Non-preferential");
+    expect(screen.queryByLabelText("Agreement")).toBeNull();
+    fireEvent.click(screen.getByRole("combobox", { name: /^Form$/ }));
+    fireEvent.click(await screen.findByRole("option", { name: new RegExp(KR.name) }));
+    expect((await screen.findByTestId("origin-kind-locked")).textContent).toBe("Preferential");
+    expect((screen.getByLabelText("Agreement") as HTMLInputElement).value).toBe("IN-KR-CEPA");
+
+    // a refusal sits on its line and goes when the line changes
+    fireEvent.click((await screen.findAllByRole("checkbox"))[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Create certificate" }));
+    expect(await screen.findByText("Use one of: WO")).toBeTruthy();
+    fireEvent.click(screen.getByRole("combobox", { name: /^Criterion/ }));
+    fireEvent.click(await screen.findByRole("option", { name: "CTH" }));
+    expect(screen.queryByText("Use one of: WO")).toBeNull();
+    // a refusal naming no line on screen shows once, above the actions
+    create.mockRejectedValue(mockError(422, "x", { code: "origin_criterion_unknown", line_no: 99, criterion: "ZZ", allowed: ["WO"] }));
+    fireEvent.click(screen.getByRole("button", { name: "Create certificate" }));
+    expect((await screen.findByText("That criterion is not on this form. Pick one from the list.")).tagName).toBe("SPAN");
+
+    // GSP W: the HS heading is sent with it
+    fireEvent.click(screen.getByRole("combobox", { name: /^Form$/ }));
+    fireEvent.click(await screen.findByRole("option", { name: new RegExp(REX.name.replace(/[()]/g, "\\$&")) }));
+    fireEvent.click(await screen.findByRole("combobox", { name: /^Criterion/ }));
+    fireEvent.click(await screen.findByRole("option", { name: "W" }));
+    fireEvent.change(await screen.findByLabelText(/HS heading/), { target: { value: "6109" } });
+    create.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: "Create certificate" }));
+    await waitFor(() => expect(create).toHaveBeenCalled());
+    expect(create.mock.calls[0][1].lines[0]).toMatchObject({ origin_criterion: "W 6109" });
+  });
+
+  it("fix round: a saved statement drafts the invoice from its drawer, and no Draft button shows while the forms load", async () => {
+    vi.spyOn(originCertificatesApi, "forms").mockResolvedValue([KR, REX]);
+    const first = render(drawer(cert({ form_code: "REX-EU", form_name: REX.name, agreement_code: "EU-GSP" })));
+    fireEvent.click(await screen.findByRole("button", { name: "Draft commercial invoice" }));
+    expect((await screen.findByTestId("generate-dialog")).dataset).toMatchObject({ type: "CI", record: SID });
+    first.unmount();
+
+    vi.spyOn(originCertificatesApi, "forms").mockReturnValue(new Promise(() => {}));
+    vi.spyOn(originCertificatesApi, "list").mockResolvedValue([cert({ form_code: "REX-EU", form_name: REX.name })]);
+    render(section());
+    expect(await screen.findByTestId("origin-row")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Draft / })).toBeNull();
   });
 });

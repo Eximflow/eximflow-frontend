@@ -1513,7 +1513,9 @@
       "criterionRequired": "Choose the origin criterion for this line.",
       "addRex": "Add the REX number",
       "changed": "Someone else changed this certificate. Reload to see the latest version.",
-      "reload": "Reload certificate"
+      "reload": "Reload certificate",
+      "hsHeading": "HS heading",
+      "criterionLine": "Criterion (line {no})"
     }
   },
   "signatures": {

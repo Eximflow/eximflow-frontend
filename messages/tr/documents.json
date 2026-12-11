@@ -1513,7 +1513,9 @@
       "criterionRequired": "Bu satır için menşe kriterini seçin.",
       "addRex": "REX numarasını ekle",
       "changed": "Başka biri bu şahadetnameyi değiştirdi. En son sürümü görmek için yeniden yükleyin.",
-      "reload": "Şahadetnameyi yeniden yükle"
+      "reload": "Şahadetnameyi yeniden yükle",
+      "hsHeading": "HS pozisyonu",
+      "criterionLine": "Kriter (satır {no})"
     }
   },
   "signatures": {

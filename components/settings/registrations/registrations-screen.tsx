@@ -43,13 +43,18 @@ export function RegistrationsScreen() {
   // BEGIN #227 REX: "Add REX number" links here with ?new=<type>&entity=<id>; the drawer opens prefilled.
   const prefill = useMemo(() => {
     const type = params.get("new");
-    return type ? { type: type.toUpperCase(), entity: params.get("entity") ?? "" } : null;
-  }, [params]);
+    // A person who can't manage settings can't add a registration: the link's prefill is ignored.
+    return type && canEdit ? { type: type.toUpperCase(), entity: params.get("entity") ?? "" } : null;
+  }, [params, canEdit]);
   const entities = useEntities();
   const liveEntities = useMemo(() => (entities.data?.items ?? []).filter((e) => !e.archived_at), [entities.data]);
-  const [editing, setEditing] = useState<Registration | "new" | null>(() => (prefill ? "new" : null));
+  const [picked, setEditing] = useState<Registration | "new" | null>(null);
+  const [dismissed, setDismissed] = useState(false);
+  // permissions load after the first render, so the prefill opens the drawer as soon as it applies
+  const editing = picked ?? (prefill && !dismissed ? "new" : null);
   const closeDrawer = () => {
     setEditing(null);
+    setDismissed(true);
     if (prefill) router.replace("/settings/registrations");
   };
   // END #227 REX
@@ -68,7 +73,9 @@ export function RegistrationsScreen() {
         ? t("registrations.status.expiring", { days: r.days_to_expiry ?? 0 })
         : tx(`registrations.status.${r.status}`);
 
+  // BEGIN #227 REX
   const entityCode = (id: string | null | undefined) => liveEntities.find((e) => e.id === id)?.code ?? "";
+  // END #227 REX
   const columns: TableColumn<Registration>[] = [
     {
       id: "type",
@@ -302,7 +309,8 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
   // BEGIN #227 REX: with one legal entity there is nothing to choose (entity_id is omitted).
   const multi = entities.length > 1;
   const preEntity = prefill ? entities.find((e) => e.id === prefill.entity) : undefined;
-  const defaultEntity = preEntity ?? entities.find((e) => e.is_default) ?? entities[0];
+  // a link that names no entity leaves the choice to the person (the shipment's entity isn't exposed yet)
+  const startEntity = preEntity ?? (prefill ? undefined : (entities.find((e) => e.is_default) ?? entities[0]));
   const entityField: FieldSpec[] = multi
     ? [
         {
@@ -318,8 +326,12 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
               value={p.value}
               onChange={(v) => {
                 p.onChange(v);
-                p.setValue("country", entities.find((e) => e.id === v)?.country ?? home);
-                p.setValue("type_code", "");
+                // the registration's country follows the entity's; the type is kept while that stays the same
+                const country = entities.find((e) => e.id === v)?.country ?? home;
+                if (country !== String(p.values.country ?? "")) {
+                  p.setValue("country", country);
+                  p.setValue("type_code", "");
+                }
               }}
               options={entities.map((e) => ({ value: e.id, label: e.legal_name, hint: e.code }))}
               disabled={p.disabled}
@@ -332,7 +344,9 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
   // END #227 REX
 
   const fields: FieldSpec[] = [
+    // BEGIN #227 REX
     ...entityField,
+    // END #227 REX
     {
       name: "country",
       label: t("registrations.fields.country"),
@@ -423,7 +437,9 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
       initial={
         r
           ? {
+              // BEGIN #227 REX
               entity_id: r.entity_id ?? "",
+              // END #227 REX
               country: r.country,
               type_code: r.type_code,
               number: r.number,
@@ -435,9 +451,11 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
               notes: r.notes ?? "",
             }
           : {
-              entity_id: multi ? (defaultEntity?.id ?? "") : "",
-              country: (multi && defaultEntity?.country) || home,
+              // BEGIN #227 REX
+              entity_id: multi ? (startEntity?.id ?? "") : "",
+              country: (multi && startEntity?.country) || home,
               type_code: prefill?.type ?? "",
+              // END #227 REX
               number: "",
               print_on_documents: true,
             }
@@ -445,7 +463,9 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
       onSave={async (v: FormValues) => {
         const country = str(v.country) || home;
         const body: RegistrationCreate = {
+          // BEGIN #227 REX
           ...(multi && str(v.entity_id) ? { entity_id: str(v.entity_id) } : {}),
+          // END #227 REX
           country,
           type_code: str(v.type_code),
           number: str(v.number).toUpperCase().replace(/\s+/g, ""),
@@ -468,12 +488,15 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
           ),
         );
         if (r) {
-          const { country: _c, type_code: _t, entity_id: _e, ...patch } = body;
+          const { country: _c, type_code: _t, entity_id: _e, ...patch } = body; // #227 REX: entity_id
           void _c;
           void _t;
-          void _e;
+          void _e; // #227 REX
           await update.mutateAsync({ registration: r, patch });
         } else await create.mutateAsync(body);
+        // BEGIN #227 REX: the entity detail lists its registrations ("Add REX number" goes away once one is live)
+        void client.invalidateQueries({ queryKey: ["entities"] });
+        // END #227 REX
       }}
     />
   );

@@ -1513,7 +1513,9 @@
       "criterionRequired": "Pilih kriteria asal untuk baris ini.",
       "addRex": "Tambah nombor REX",
       "changed": "Orang lain telah menukar sijil ini. Muat semula untuk melihat versi terkini.",
-      "reload": "Muat semula sijil"
+      "reload": "Muat semula sijil",
+      "hsHeading": "Tajuk HS",
+      "criterionLine": "Kriteria (baris {no})"
     }
   },
   "signatures": {

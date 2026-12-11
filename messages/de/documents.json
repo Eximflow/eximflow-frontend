@@ -1513,7 +1513,9 @@
       "criterionRequired": "Wählen Sie das Ursprungskriterium für diese Position.",
       "addRex": "REX-Nummer hinzufügen",
       "changed": "Jemand anderes hat dieses Zeugnis geändert. Laden Sie neu, um die aktuelle Version zu sehen.",
-      "reload": "Zeugnis neu laden"
+      "reload": "Zeugnis neu laden",
+      "hsHeading": "HS-Position",
+      "criterionLine": "Kriterium (Position {no})"
     }
   },
   "signatures": {

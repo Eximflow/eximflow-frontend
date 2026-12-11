@@ -145,6 +145,15 @@ describe("registrations with a legal entity (#227)", () => {
     // with a live REX registration it is listed like any other and the link is gone
     const base = REGISTRATIONS[ENTITY_IN];
     const rex = { ...base[0], id: "00000000-0000-4000-8000-000000000999", type_code: "REX", type_name: REX_NAME, number: "INREX00000123" };
+    // an expired REX is not live: the link stays
+    REGISTRATIONS[ENTITY_IN] = [...base, { ...rex, status: "expired" as const }];
+    try {
+      const expired = render(view());
+      expect(await screen.findByRole("link", { name: "Add REX number" })).toBeTruthy();
+      expired.unmount();
+    } finally {
+      REGISTRATIONS[ENTITY_IN] = base;
+    }
     REGISTRATIONS[ENTITY_IN] = [...base, rex];
     try {
       render(view());
@@ -154,5 +163,36 @@ describe("registrations with a legal entity (#227)", () => {
     } finally {
       REGISTRATIONS[ENTITY_IN] = base;
     }
+  });
+  it("fix round: seeded registrations belong to the default entity, and the single-type rule is per entity", async () => {
+    expect((await registrationsMock.list()).items.every((r) => r.entity_id === ENTITY_IN)).toBe(true);
+    // the default entity already holds its one IEC (an omitted entity means the default one) ...
+    await expect(registrationsMock.create({ type_code: "IEC", number: "AAACM5678C", country: "IN", print_on_documents: true })).rejects.toMatchObject({ code: "registration_single" });
+    // ... another legal entity can hold its own
+    const other = await registrationsMock.create({ type_code: "IEC", number: "AAACM5678C", country: "IN", entity_id: ENTITY_HK, print_on_documents: true });
+    expect(other.entity_id).toBe(ENTITY_HK);
+  });
+
+  it("fix round: ?new=REX is ignored without settings:manage, and without an entity in the link the person picks it", async () => {
+    nav.search = "new=REX";
+    setCurrentDemo("demo_viewer");
+    const viewer = render(
+      <Providers>
+        <RegistrationsScreen />
+      </Providers>,
+    );
+    await screen.findByText("Owners and admins add and change registrations.");
+    expect(screen.queryByRole("dialog", { name: "Add registration" })).toBeNull();
+    viewer.unmount();
+
+    setCurrentDemo("demo_owner");
+    render(
+      <Providers>
+        <RegistrationsScreen />
+      </Providers>,
+    );
+    const drawer = await screen.findByRole("dialog", { name: "Add registration" });
+    expect(within(drawer).getByRole("combobox", { name: /Legal entity/ }).textContent).not.toContain("Synthetic");
+    expect(within(drawer).getByRole("combobox", { name: /^Type/ }).textContent).toContain(REX_NAME);
   });
 });

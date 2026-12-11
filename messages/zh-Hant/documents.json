@@ -1513,7 +1513,9 @@
       "criterionRequired": "請為此行選擇原產地標準。",
       "addRex": "新增 REX 編號",
       "changed": "其他人已變更此證明書。請重新載入以查看最新版本。",
-      "reload": "重新載入證明書"
+      "reload": "重新載入證明書",
+      "hsHeading": "HS 品目號",
+      "criterionLine": "標準（第 {no} 行）"
     }
   },
   "signatures": {

@@ -1513,7 +1513,9 @@
       "criterionRequired": "Pilih kriteria asal untuk baris ini.",
       "addRex": "Tambah nomor REX",
       "changed": "Orang lain telah mengubah sertifikat ini. Muat ulang untuk melihat versi terbaru.",
-      "reload": "Muat ulang sertifikat"
+      "reload": "Muat ulang sertifikat",
+      "hsHeading": "Pos HS",
+      "criterionLine": "Kriteria (baris {no})"
     }
   },
   "signatures": {

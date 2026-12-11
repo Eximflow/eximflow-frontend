@@ -1,12 +1,14 @@
 import { defineMockOp } from "@/lib/api/core/ops";
 import { act, audit, checkIfMatch, checkIncludeArchived, diffOf, invalidField, mockHome, mockTable, mockUuid, nowIso, pageOf, problem, requirePermission, respond, todayIso } from "@/lib/api/setup/mock-kit";
+import { ENTITY_IN } from "@/lib/api/entities/fixtures";
+import { entitiesTable } from "@/lib/api/entities/mock";
 import { mockRegistrationTypes } from "@/lib/api/me/packs-fixtures";
 import type { RegistrationsApi } from "./api";
 import { REGISTRATION_TYPES, registrationFixtures } from "./fixtures";
 import { checkRegistrationNumber, packFor, registrationStatus, type Registration, type RegistrationType } from "./logic";
 
 type Row = Omit<Registration, "status" | "days_to_expiry">;
-export const registrationsTable = mockTable<Row>(registrationFixtures, "Registration");
+export const registrationsTable = mockTable<Row>(() => registrationFixtures().map((r) => ({ ...r, entity_id: r.entity_id ?? ENTITY_IN })), "Registration");
 const SUBJECT = "company_registration";
 
 // BEGIN #227 REX (synthetic type: the backend's pack lists it for India once its registration-type change merges)
@@ -83,11 +85,13 @@ export const registrationsMock: RegistrationsApi = {
       const { value, warning } = validated(country, type, body.number);
       if (type.expires && !body.valid_to) throw invalidField("valid_to", `${type.name} expires: add its expiry date.`, "registration_expiry_required");
       if (body.valid_from && body.valid_to && body.valid_to < body.valid_from) throw invalidField("valid_to", "The expiry date can't be before the start date.", "registration_dates");
-      checkUnique(country, type, value, null, body.entity_id ?? null);
+      // an omitted entity means the default legal entity, as on the backend
+      const entityId = body.entity_id ?? entitiesTable.all().find((e) => e.is_default && !e.archived_at)?.id ?? null;
+      checkUnique(country, type, value, null, entityId);
       const now = nowIso();
       const row: Row = {
         id: mockUuid(),
-        entity_id: body.entity_id ?? null,
+        entity_id: entityId,
         country,
         type_code: type.code,
         type_name: type.name,

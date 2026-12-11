@@ -1513,7 +1513,9 @@
       "criterionRequired": "이 품목의 원산지 기준을 선택하세요.",
       "addRex": "REX 번호 추가",
       "changed": "다른 사람이 이 증명서를 변경했습니다. 다시 불러와 최신 버전을 확인하세요.",
-      "reload": "증명서 다시 불러오기"
+      "reload": "증명서 다시 불러오기",
+      "hsHeading": "HS 호",
+      "criterionLine": "기준(품목 {no})"
     }
   },
   "signatures": {

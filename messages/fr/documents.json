@@ -1513,7 +1513,9 @@
       "criterionRequired": "Choisissez le critère d'origine de cette ligne.",
       "addRex": "Ajouter le numéro REX",
       "changed": "Quelqu'un d'autre a modifié ce certificat. Rechargez pour voir la dernière version.",
-      "reload": "Recharger le certificat"
+      "reload": "Recharger le certificat",
+      "hsHeading": "Position SH (HS)",
+      "criterionLine": "Critère (ligne {no})"
     }
   },
   "signatures": {

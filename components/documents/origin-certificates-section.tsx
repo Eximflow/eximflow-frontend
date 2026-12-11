@@ -70,7 +70,7 @@ export function OriginCertificatesSection({ shipmentId, canWrite: shipmentWritab
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
               {/* The certificate layout is drafted while the certificate is a draft (before it is applied for); a statement prints on the invoice whenever it stands. */}
-              {canWrite && c.kind === "preferential" && (selfCertified(c) ? c.status !== "cancelled" && c.status !== "rejected" : c.status === "draft") && (
+              {canWrite && forms.isSuccess && c.kind === "preferential" && (selfCertified(c) ? c.status !== "cancelled" && c.status !== "rejected" : c.status === "draft") && (
                 <Button size="sm" variant="secondary" onClick={() => setDraft(selfCertified(c) ? "CI" : "COO")}>
                   {selfCertified(c) ? t("origin.preferential.draftInvoice") : t("origin.preferential.draftCertificate")}
                 </Button>

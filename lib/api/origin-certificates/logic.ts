@@ -93,3 +93,12 @@ export const isRexRequired = (err: unknown) => originErrorCode(err) === "rex_num
 
 /** Where the person adds the REX number: Settings > Registrations with the type and the legal entity filled in. */
 export const rexRegistrationHref = (entityId?: string | null) => `/settings/registrations?new=REX${entityId ? `&entity=${encodeURIComponent(entityId)}` : ""}`;
+
+/** A criterion may carry a qualifier after its code: GSP "W" names the HS heading ("W 6109"). */
+export function splitCriterion(value: string): { code: string; qualifier: string } {
+  const [code = "", ...rest] = value.trim().split(/\s+/);
+  return { code, qualifier: rest.join(" ") };
+}
+export const joinCriterion = (code: string, qualifier: string) => (qualifier.trim() ? `${code} ${qualifier.trim()}` : code);
+/** The criterion that takes an HS heading (GSP "W"). */
+export const takesHeading = (code: string) => code.toUpperCase() === "W";

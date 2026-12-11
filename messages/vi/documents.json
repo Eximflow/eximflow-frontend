@@ -1513,7 +1513,9 @@
       "criterionRequired": "Chọn tiêu chí xuất xứ cho dòng này.",
       "addRex": "Thêm số REX",
       "changed": "Người khác đã thay đổi giấy chứng nhận này. Hãy tải lại để xem phiên bản mới nhất.",
-      "reload": "Tải lại giấy chứng nhận"
+      "reload": "Tải lại giấy chứng nhận",
+      "hsHeading": "Nhóm HS",
+      "criterionLine": "Tiêu chí (dòng {no})"
     }
   },
   "signatures": {

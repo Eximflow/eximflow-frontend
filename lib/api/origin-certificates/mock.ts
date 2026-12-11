@@ -5,24 +5,36 @@ import { versionOf } from "@/lib/api/core/etag";
 import { shipmentsApi } from "@/lib/api/shipments/client";
 import { shipmentId as demoShipment } from "@/lib/api/shipments/mock/ids";
 import type { OriginCertificate, OriginCertificateLine, OriginFormSpec } from "./types";
-import { NEXT_STEPS } from "./logic";
+import { NEXT_STEPS, joinCriterion, splitCriterion, takesHeading } from "./logic";
 import { DEMO_ISSUING_BODIES, demoIssuingBodyName } from "./fixtures";
 import { registrationsTable } from "@/lib/api/registrations/mock";
+import { registrationStatus } from "@/lib/api/registrations/logic";
+import { todayIso } from "@/lib/api/setup/mock-kit";
+import { entitiesTable } from "@/lib/api/entities/mock";
 
 const store = new Map<string, OriginCertificate[]>();
 const seeded = new Set<string>();
 
-/** Demo forms by exporting country (a pack with none returns []). */
-const FORMS: Record<string, OriginFormSpec[]> = {
-  IN: [
-    { code: "COO-NP", name: "Certificate of Origin (chamber of commerce)", kind: "non_preferential", agreement_code: null, issuing_body_kind: "chamber_of_commerce", criteria: [], self_certified: false, verified: true },
-    { code: "IN-KR-CEPA", name: "Certificate of origin, India-Korea CEPA", kind: "preferential", agreement_code: "IN-KR-CEPA", issuing_body_kind: "export_inspection_council", criteria: ["WO", "CTH", "RVC35"], self_certified: false, verified: false },
-    { code: "APTA", name: "Certificate of origin, APTA", kind: "preferential", agreement_code: "APTA", issuing_body_kind: "export_inspection_council", criteria: [], self_certified: false, verified: true },
-    { code: "FTA-EFTA", name: "EUR.1 movement certificate", kind: "preferential", agreement_code: "TEPA", issuing_body_kind: "export_inspection_council", criteria: ["WO", "PE", "RVC"], self_certified: false, verified: false },
-    // A statement on origin by a REX-registered exporter (synthetic wording; the real list is the API's).
-    { code: "REX-EU", name: "Statement on origin (EU GSP)", kind: "preferential", agreement_code: "EU-GSP", issuing_body_kind: "self_certified", criteria: ["P", "W"], self_certified: true, verified: false },
-  ],
-};
+/** Demo forms by exporting and importing country (India only; a pack with none returns []): IN -> KR lists the Korea CEPA forms, IN -> DE the EUR.1 and a REX statement. */
+const F = {
+  np: { code: "COO-NP", name: "Certificate of Origin (chamber of commerce)", kind: "non_preferential", agreement_code: null, issuing_body_kind: "chamber_of_commerce", criteria: [], self_certified: false, verified: true },
+  kr: { code: "IN-KR-CEPA", name: "Certificate of origin, India-Korea CEPA", kind: "preferential", agreement_code: "IN-KR-CEPA", issuing_body_kind: "export_inspection_council", criteria: ["WO", "CTH", "RVC35"], self_certified: false, verified: false },
+  apta: { code: "APTA", name: "Certificate of origin, APTA", kind: "preferential", agreement_code: "APTA", issuing_body_kind: "export_inspection_council", criteria: [], self_certified: false, verified: true },
+  eur1: { code: "FTA-EFTA", name: "EUR.1 movement certificate", kind: "preferential", agreement_code: "TEPA", issuing_body_kind: "export_inspection_council", criteria: ["WO", "PE", "RVC"], self_certified: false, verified: false },
+  // A statement on origin by a REX-registered exporter (synthetic wording; the real list is the API's).
+  rex: { code: "REX-EU", name: "Statement on origin (EU GSP)", kind: "preferential", agreement_code: "EU-GSP", issuing_body_kind: "self_certified", criteria: ["P", "W"], self_certified: true, verified: false },
+} satisfies Record<string, OriginFormSpec>;
+function listForms(exporting: string, importing: string): OriginFormSpec[] {
+  if (exporting !== "IN") return [];
+  if (importing === "KR") return [F.np, F.kr, F.apta];
+  if (importing === "DE") return [F.np, F.apta, F.eur1, F.rex];
+  return [F.np];
+}
+/** The pair the API uses: the one asked for, else the shipment's own destination. */
+async function formsFor(shipmentId: string, exporting?: string | null, importing?: string | null): Promise<OriginFormSpec[]> {
+  const dest = importing ?? (await shipmentsApi.get(shipmentId).then((s) => s.destination_country).catch(() => "DE"));
+  return listForms(exporting ?? "IN", dest ?? "DE");
+}
 
 async function linesOf(id: string): Promise<OriginCertificateLine[]> {
   const lines = await shipmentsApi.listLines(id).catch(() => []);
@@ -85,12 +97,23 @@ const refuse = (code: string, detail: string) => mockError(409, detail, { code }
 type LineIn = { shipment_line_id: string; origin_criterion?: string | null };
 type Own = { shipment_line_id: string; line_no: number };
 
-/** The form's criteria rules (#686/#685): a code outside the list is refused (a different case is stored in the form's spelling); a statement needs a REX registration and a criterion on every line. */
-function checkCriteria(form: OriginFormSpec | undefined, lines: LineIn[], own: Own[]): Map<string, string> {
+/** A REX registration that stands for this statement: the exporting country, the default legal entity (or none recorded), and valid today. */
+function hasLiveRex(country: string): boolean {
+  const entity = entitiesTable.all().find((e) => e.is_default && !e.archived_at)?.id ?? null;
+  return registrationsTable.all().some((r) => {
+    if (r.archived_at || r.type_code !== "REX" || r.country !== country) return false;
+    if (r.entity_id && entity && r.entity_id !== entity) return false;
+    const { status } = registrationStatus(r.valid_from, r.valid_to, todayIso());
+    return status === "active" || status === "expiring";
+  });
+}
+
+/** The form's criteria rules (#686/#685): a code outside the list is refused (a different case is stored in the form's spelling; a GSP "W" may carry its HS heading, "W 6109"); a statement needs a live REX registration and a criterion on every line. */
+function checkCriteria(form: OriginFormSpec | undefined, lines: LineIn[], own: Own[], country: string): Map<string, string> {
   const fixed = new Map<string, string>();
   if (!form) return fixed;
   const lineNoOf = (id: string) => own.find((o) => o.shipment_line_id === id)?.line_no ?? 0;
-  if (form.self_certified && !registrationsTable.all().some((r) => !r.archived_at && r.type_code === "REX")) {
+  if (form.self_certified && !hasLiveRex(country)) {
     throw mockError(422, "Add the company's REX number (company setup) before making a statement on origin.", { code: "rex_number_required", form_code: form.code }, "Unprocessable");
   }
   for (const l of lines) {
@@ -100,26 +123,28 @@ function checkCriteria(form: OriginFormSpec | undefined, lines: LineIn[], own: O
       continue;
     }
     if (form.criteria.length === 0) continue;
-    const hit = form.criteria.find((c) => c.toLowerCase() === given.toLowerCase());
-    if (!hit) throw mockError(422, "That criterion is not on this form.", { code: "origin_criterion_unknown", line_no: lineNoOf(l.shipment_line_id), criterion: given, allowed: form.criteria }, "Unprocessable");
-    fixed.set(l.shipment_line_id, hit);
+    const { code, qualifier } = splitCriterion(given);
+    const hit = form.criteria.find((c) => c.toLowerCase() === code.toLowerCase());
+    const qualifierOk = !qualifier || (takesHeading(hit ?? "") && /^\d{2,6}$/.test(qualifier));
+    if (!hit || !qualifierOk) throw mockError(422, "That criterion is not on this form.", { code: "origin_criterion_unknown", line_no: lineNoOf(l.shipment_line_id), criterion: given, allowed: form.criteria }, "Unprocessable");
+    fixed.set(l.shipment_line_id, joinCriterion(hit, qualifier));
   }
   return fixed;
 }
 
 export function registerOriginCertificateMocks() {
   defineMockOp("list_origin_certificates", async ({ path }) => mockResponse(await rows(path!.shipment_id)));
-  defineMockOp("list_origin_forms", ({ query }) => mockResponse(FORMS[query?.exporting_country ?? "IN"] ?? []));
+  defineMockOp("list_origin_forms", async ({ path, query }) => mockResponse(await formsFor(path!.shipment_id, query?.exporting_country, query?.importing_country)));
 
   defineMockOp("create_origin_certificate", async ({ path: p, body: b }) => {
     const path = p!;
     const body = b!;
     const list = await rows(path.shipment_id);
-    const forms = FORMS[body.exporting_country ?? "IN"] ?? [];
+    const forms = await formsFor(path.shipment_id, body.exporting_country, body.importing_country);
     if (forms.length > 0 && !forms.some((f) => f.code === body.form_code)) throw mockError(422, "That form is not in the country pack.", { code: "form_unknown" });
     if (body.kind === "preferential" && !body.agreement_code) throw mockError(422, "A preferential certificate needs its agreement.", { code: "agreement_required" });
     const own = await linesOf(path.shipment_id);
-    const spelled = checkCriteria(forms.find((f) => f.code === body.form_code), body.lines, own);
+    const spelled = checkCriteria(forms.find((f) => f.code === body.form_code), body.lines, own, body.exporting_country ?? "IN");
     const lines = body.lines.map((l, i) => {
       const line = own.find((x) => x.shipment_line_id === l.shipment_line_id);
       if (!line) throw mockError(422, "That line is not on this shipment.", { code: "certificate_line_foreign" });
@@ -142,8 +167,8 @@ export function registerOriginCertificateMocks() {
     const kind = body.kind ?? c.kind;
     if (kind === "preferential" && !(body.agreement_code ?? c.agreement_code)) throw mockError(422, "A preferential certificate needs its agreement.", { code: "agreement_required" });
     if (body.lines) {
-      const forms = FORMS[c.exporting_country ?? "IN"] ?? [];
-      const spelled = checkCriteria(forms.find((f) => f.code === (body.form_code ?? c.form_code)), body.lines, await linesOf(path.shipment_id));
+      const forms = await formsFor(path.shipment_id, c.exporting_country, c.importing_country);
+      const spelled = checkCriteria(forms.find((f) => f.code === (body.form_code ?? c.form_code)), body.lines, await linesOf(path.shipment_id), c.exporting_country ?? "IN");
       c.lines = body.lines.map((l, i) => {
         const prev = c.lines.find((x) => x.shipment_line_id === l.shipment_line_id);
         if (!prev) throw mockError(422, "That line is not on this shipment.", { code: "certificate_line_foreign" });
