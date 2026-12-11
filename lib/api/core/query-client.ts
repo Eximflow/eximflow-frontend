@@ -1,5 +1,6 @@
 import { MutationCache, QueryCache, QueryClient, type Query } from "@tanstack/react-query";
 import { ApiError, isRetryable } from "./errors";
+import { opKey } from "./ops";
 
 /** The 403 codes a held workspace answers (backend #714); other `workspace_*` codes mean something else. */
 export const WORKSPACE_HOLD_CODES: ReadonlySet<string> = new Set(["workspace_pending_approval", "workspace_suspended", "workspace_declined"]);
@@ -8,6 +9,14 @@ export const WORKSPACE_HOLD_CODES: ReadonlySet<string> = new Set(["workspace_pen
 export function isWorkspaceHoldError(err: unknown): boolean {
   return err instanceof ApiError && err.status === 403 && WORKSPACE_HOLD_CODES.has(err.code ?? "");
 }
+
+// --- #264 AI paused: an AI call answering 409 `ai_feature_disabled` with reason `credits_exhausted` refetches the credit
+// status at once, so the shell's "AI is paused" banner appears without a reload.
+/** True for the 409 an AI call answers when the workspace's credits are used up (backend #709). */
+export function isCreditsExhaustedError(err: unknown): boolean {
+  return err instanceof ApiError && err.status === 409 && err.problem.details?.reason === "credits_exhausted";
+}
+// --- end #264
 
 /**
  * The app's QueryClient defaults (one per browser tab, made in app/providers.tsx).
@@ -30,9 +39,22 @@ export function makeQueryClient(): QueryClient {
     void client.invalidateQueries({ queryKey: ["workspace", "get_workspace_access"] }, { cancelRefetch: false });
   };
   // --- end #268
+  // --- #264
+  const onCreditsExhausted = (err: unknown) => {
+    if (isCreditsExhaustedError(err)) void client.invalidateQueries({ queryKey: opKey("get_credit_status") });
+  };
+  // --- end #264
   const client: QueryClient = new QueryClient({
-    queryCache: new QueryCache({ onError: (err, query) => onHold(err, query) }),
-    mutationCache: new MutationCache({ onError: (err) => onHold(err) }),
+    queryCache: new QueryCache({ onError: (err, query) => {
+        onHold(err, query);
+        onCreditsExhausted(err);
+      },
+    }),
+    mutationCache: new MutationCache({ onError: (err) => {
+        onHold(err);
+        onCreditsExhausted(err);
+      },
+    }),
     defaultOptions: {
       queries: {
         staleTime: 15_000,

@@ -24,6 +24,9 @@ import { ConnectionBanner, UnsavedWorkKeeper } from "./system-banners";
 import { TopBar } from "./top-bar";
 import { useT } from "./i18n";
 import { HoldGate } from "./hold-gate";
+// --- #264
+import { CreditBanner } from "./credit-banner";
+// --- end #264
 
 /** Routes the demo billing/admin hold can still open (to fix billing or change your own settings). EximFlow's holds close every route. */
 const SUSPENDED_OK = ["/settings/billing", "/settings/profile"];
@@ -76,6 +79,8 @@ function Chrome({ children }: { children: ReactNode }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar />
           <ConnectionBanner />
+          {/* #264 */}
+          <CreditBanner />
           <div className="flex min-w-0 flex-1 items-start gap-2 shell:pb-2 shell:pe-2">
             <main
               id="main"

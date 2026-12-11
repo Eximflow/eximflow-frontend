@@ -346,6 +346,16 @@
     "approve": "Ausgewählten Eintrag freigeben",
     "reject": "Mit Begründung ablehnen"
   },
+  "credits": {
+    "earlyAccess": "Kostenlos im Early Access. Wir kündigen den Start kostenpflichtiger Tarife mindestens 30 Tage vorher an.",
+    "low": "Die KI-Credits werden knapp: {amount} übrig in diesem Monat.",
+    "seeUsage": "Nutzung ansehen",
+    "askMore": "Mehr anfragen",
+    "paused": "Die KI pausiert: Die Credits dieses Monats sind aufgebraucht. Sie können von Hand weiterarbeiten.",
+    "requestMore": "Mehr Credits anfragen",
+    "requestSent": "Anfrage gesendet, wartet auf Prüfung",
+    "dismiss": "Diesen Hinweis schließen"
+  },
   "connection": {
     "offline": "Sie sind offline. Was Sie eingeben, bleibt auf dieser Seite und wird gespeichert, sobald die Verbindung zurückkehrt.",
     "reconnecting": "Verbindung wird wiederhergestellt…",

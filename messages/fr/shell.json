@@ -346,6 +346,16 @@
     "approve": "Approuver l’élément sélectionné",
     "reject": "Rejeter avec un motif"
   },
+  "credits": {
+    "earlyAccess": "Gratuit pendant l’accès anticipé. Nous vous préviendrons au moins 30 jours avant le début des offres payantes.",
+    "low": "Les crédits d’IA s’épuisent : il en reste {amount} ce mois-ci.",
+    "seeUsage": "Voir l’utilisation",
+    "askMore": "En demander plus",
+    "paused": "L’IA est en pause : les crédits de ce mois sont épuisés. Vous pouvez continuer à travailler à la main.",
+    "requestMore": "Demander plus de crédits",
+    "requestSent": "Demande envoyée, en attente de validation",
+    "dismiss": "Fermer ce message"
+  },
   "connection": {
     "offline": "Vous êtes hors ligne. Ce que vous saisissez reste sur cette page et sera enregistré au retour de la connexion.",
     "reconnecting": "Reconnexion…",
