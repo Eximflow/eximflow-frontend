@@ -129,7 +129,8 @@
   "onHold": "Tạm dừng",
   "create": "Tạo không gian làm việc",
   "switched": "Đã chuyển sang {name}",
-  "switchFailed": "Không chuyển được sang {name}. Thử lại."
+  "switchFailed": "Không chuyển được sang {name}. Thử lại.",
+  "demoFallback": "Đã đăng nhập với vai trò chủ sở hữu: không có vai trò {role} trong không gian làm việc demo này"
  },
  "topbar": {
   "breadcrumb": "Đường dẫn",

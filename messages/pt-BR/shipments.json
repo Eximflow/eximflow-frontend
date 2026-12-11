@@ -1021,7 +1021,6 @@
     },
     "marginCosted": "Margem orçada",
     "marginActual": "Margem até agora",
-    "needsRate": "Precisa de uma taxa de câmbio",
     "importNote": "As contas a pagar de importações são registradas manualmente até chegarem as contas a pagar de compras. O dinheiro está em {state}; altere-o em Alterar situação.",
     "scroll": "Tabela, rola para os lados"
   },

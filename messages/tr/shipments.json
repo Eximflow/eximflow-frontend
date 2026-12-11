@@ -1021,7 +1021,6 @@
     },
     "marginCosted": "Maliyetlendirildiği gibi marj",
     "marginActual": "Şimdiye kadarki marj",
-    "needsRate": "Döviz kuru gerekiyor",
     "importNote": "İthalatlardaki borçlar, satın alma borçları gelene kadar elle kaydedilir. Para {state} durumunda; Durumu değiştir bölümünden taşıyın.",
     "scroll": "Tablo, yanlara kayar"
   },

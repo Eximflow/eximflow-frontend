@@ -1021,7 +1021,6 @@
     },
     "marginCosted": "Margin sesuai hitungan",
     "marginActual": "Margin sejauh ini",
-    "needsRate": "Perlu kurs",
     "importNote": "Utang impor dicatat secara manual sampai utang pembelian tiba. Keuangan berada di {state}; pindahkan dari Ubah status.",
     "scroll": "Tabel, dapat digeser ke samping"
   },
