@@ -2090,5 +2090,142 @@
       "hint": "Pick one file. Only the file is copied into EximFlow; the drive is not changed."
     },
     "continue": "Continue to {name}"
+  },
+  "leadSources": {
+    "title": "Lead sources",
+    "intro": "Connect your website form or a marketplace such as IndiaMART. Each lead arrives as an enquiry marked with its source. Lead details are not verified until a member picks the buyer.",
+    "create": "Add lead source",
+    "showArchived": "Show archived",
+    "tableLabel": "Lead sources",
+    "col": {
+      "name": "Name",
+      "kind": "Source",
+      "status": "Status",
+      "lastLead": "Last lead"
+    },
+    "kind": {
+      "website": "Website",
+      "marketplace": "Marketplace",
+      "other": "Other"
+    },
+    "marketplaceName": "Marketplace · {name}",
+    "state": {
+      "active": "Active",
+      "disabled": "Disabled",
+      "archived": "Archived"
+    },
+    "values": {
+      "never": "No leads yet",
+      "unassigned": "Unassigned"
+    },
+    "empty": {
+      "title": "No lead sources yet",
+      "body": "Add your website form or a marketplace, and its leads will show up as enquiries."
+    },
+    "actions": {
+      "details": "Details",
+      "edit": "Edit",
+      "enable": "Switch on",
+      "disable": "Switch off",
+      "rotate": "Rotate secret",
+      "archive": "Archive"
+    },
+    "form": {
+      "createTitle": "Add a lead source",
+      "editTitle": "Edit lead source",
+      "createBody": "Name the source, choose how it proves a lead is genuine and say which of its fields we should read.",
+      "name": "Name",
+      "namePlaceholder": "Website contact form",
+      "kind": "Type",
+      "marketplace": "Marketplace name",
+      "marketplaceHelp": "A short lowercase code, for example indiamart or alibaba.",
+      "authMode": "How leads are checked",
+      "auth": {
+        "hmac": "Signed (recommended)",
+        "token": "Token in the URL (weaker)"
+      },
+      "authHelp": "A signed source sends a signature made with a secret only you and the source know.",
+      "tokenWarning": "Weaker security: anyone who learns the intake URL can send leads. Use this only when the source cannot sign its requests, and archive the source if the URL leaks.",
+      "preset": "Start from",
+      "presets": {
+        "generic": "Generic form",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Fills the field mapping below. You can still change every key.",
+      "mapTitle": "Field mapping",
+      "mapHelp": "For each of our fields, type the key the source sends it under. Leave a field empty to ignore it.",
+      "theirKey": "Their key",
+      "keyPlaceholder": "Not mapped",
+      "ownerHelp": "New enquiries from this source are assigned to this person.",
+      "enabled": "Accept leads from this source",
+      "cancel": "Cancel",
+      "save": "Save",
+      "submitCreate": "Add source",
+      "conflict": "Someone changed this source while you were editing. Reload it to see their changes.",
+      "reload": "Reload"
+    },
+    "field": {
+      "contact_name": "Contact name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "country": "Country",
+      "message": "Message",
+      "product": "Product",
+      "quantity": "Quantity",
+      "source_ref": "Reference"
+    },
+    "issues": {
+      "name_required": "Enter a name for this source.",
+      "name_long": "Use at most {max} characters.",
+      "marketplace_format": "Use lowercase letters, numbers, dashes and underscores, up to {max} characters.",
+      "map_empty": "Map at least one field.",
+      "key_long": "Keys can be at most {max} characters."
+    },
+    "detail": {
+      "facts": "Facts about this lead source",
+      "intakeUrl": "Intake URL",
+      "intakeHelp": "Your form or marketplace posts each lead to this address.",
+      "copy": "Copy URL",
+      "authMode": "Checked by",
+      "owner": "Default owner",
+      "lastLead": "Last lead",
+      "created": "Added",
+      "mapping": "Field mapping",
+      "ours": "Our field",
+      "theirs": "Their key",
+      "secretNote": "The signing secret is not shown again. Rotate it to get a new one.",
+      "tokenNote": "This source is checked by the token in its URL, so it has no signing secret."
+    },
+    "secret": {
+      "createdTitle": "Lead source added",
+      "rotatedTitle": "New signing secret",
+      "warning": "Copy the secret now. It is shown only once and cannot be recovered; if you lose it, rotate it.",
+      "label": "Signing secret",
+      "urlLabel": "Intake URL",
+      "copy": "Copy",
+      "copyUrl": "Copy URL",
+      "copyFailed": "Could not copy. Select the text and copy it by hand.",
+      "done": "I've saved it",
+      "howTo": "Sign each request: send the header X-EximFlow-Signature with the value sha256= followed by the HMAC-SHA256 of the raw request body, keyed with this secret.",
+      "tokenOnly": "This source is checked by the token in its URL, so there is no signing secret to keep. Keep the URL private."
+    },
+    "rotate": {
+      "title": "Rotate the signing secret?",
+      "body": "A new secret is made and the old one stops working at once. Update it wherever the source signs its requests.",
+      "confirm": "Rotate secret"
+    },
+    "archive": {
+      "title": "Archive this lead source?",
+      "body": "Its intake URL stops answering. Enquiries it already made stay as they are.",
+      "confirm": "Archive"
+    },
+    "toast": {
+      "copied": "Copied",
+      "saved": "Saved",
+      "enabled": "Lead source switched on",
+      "disabled": "Lead source switched off",
+      "archived": "Lead source archived"
+    }
   }
 }

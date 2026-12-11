@@ -38,7 +38,7 @@ function issue(code: string, label: string, severity: "mismatch" | "within_toler
 }
 
 /** Build a bill from its input and the PO it bills; the match is a pure function of both. */
-function build(id: string, base: { ref: string; version: number; created_at: string; status: SupplierBillStatus; settled: string; approval?: Partial<SupplierBillDetail> }, input: Input): SupplierBillDetail {
+function build(id: string, base: { ref: string; version: number; created_at: string; status: SupplierBillStatus; settled: string; kind?: "goods" | "service"; approval?: Partial<SupplierBillDetail> }, input: Input): SupplierBillDetail {
   const po = mockPurchaseOrder(input.purchase_order_id);
   if (!po) throw fieldError("purchase_order_id", "Choose a purchase order that exists.");
   const currency = po.currency;
@@ -92,7 +92,7 @@ function build(id: string, base: { ref: string; version: number; created_at: str
   return {
     id,
     ref: base.ref,
-    kind: "goods",
+    kind: base.kind ?? "goods",
     status: base.status,
     status_label: STATUS_LABEL[base.status],
     supplier_id: po.supplier_id,
@@ -133,14 +133,14 @@ function build(id: string, base: { ref: string; version: number; created_at: str
 
 function seedBills(): SupplierBillDetail[] {
   const out: SupplierBillDetail[] = [];
-  const add1 = (n: number, no: string, status: SupplierBillStatus, qtyFactor: number, due: number, settled = "0") => {
+  const add1 = (n: number, no: string, status: SupplierBillStatus, qtyFactor: number, due: number, settled = "0", kind: "goods" | "service" = "goods") => {
     const po = mockPurchaseOrder(poId(n));
     if (!po) return;
     out.push(
-      build(`vb_mock_${out.length + 1}`, { ref: `VB-26-${String(out.length + 1).padStart(4, "0")}`, version: 1, created_at: fromNow(-(10 - out.length) * DAY), status, settled }, {
+      build(`vb_mock_${out.length + 1}`, { ref: `VB-26-${String(out.length + 1).padStart(4, "0")}`, version: 1, created_at: fromNow(-(10 - out.length) * DAY), status, settled, kind }, {
         purchase_order_id: po.id,
         supplier_bill_number: no,
-        bill_date: dayFromNow(-8 + out.length),
+        bill_date: dayFromNow((kind === "service" ? -30 : -8) + out.length),
         due_date: dayFromNow(due),
         lines: po.lines.map((l) => ({ purchase_order_line_id: l.id, quantity: toPlain(mul(l.quantity, qtyFactor)), unit: l.unit, unit_price: l.unit_price ?? "1" })),
       }),
@@ -149,6 +149,9 @@ function seedBills(): SupplierBillDetail[] {
   add1(6, "NB-8812", "approved", 1, 14);
   add1(3, "CW-2291", "draft", 1.05, 21);
   add1(2, "KS-0457", "draft", 1, 30);
+  // Job workers bill their processing as service bills (job work, #148): one each for the Kerala and Coimbatore workers.
+  add1(2, "KS-0462", "draft", 0.1, 30, "0", "service");
+  add1(3, "CW-2307", "draft", 0.1, 30, "0", "service");
   return out;
 }
 
@@ -184,7 +187,7 @@ function inputOf(b: SupplierBillDetail): Input {
 
 /** Rewrite a stored bill from fresh input, keeping its identity and bumping the version through the store. */
 function rewrite(old: SupplierBillDetail, input: Input, ifMatch: string | undefined, patch: Partial<SupplierBillDetail> = {}): SupplierBillDetail {
-  const next = build(old.id, { ref: old.ref, version: old.version, created_at: old.created_at, status: old.status, settled: old.settled_amount, approval: { status_reason: old.status_reason, approved_at: old.approved_at, approved_by: old.approved_by, approval_note: old.approval_note } }, input);
+  const next = build(old.id, { ref: old.ref, version: old.version, created_at: old.created_at, status: old.status, settled: old.settled_amount, kind: old.kind, approval: { status_reason: old.status_reason, approved_at: old.approved_at, approved_by: old.approved_by, approval_note: old.approval_note } }, input);
   return bills().update(old.id, { ...next, ...patch } as Partial<SupplierBillDetail>, ifMatch);
 }
 

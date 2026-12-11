@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import ui from "@/messages/en/ui.json";
+import contract from "@/contracts/openapi.json";
 
 type Tree = { [k: string]: string | Tree };
 
@@ -22,6 +23,14 @@ function files(dir: string): string[] {
   });
 }
 
+/** Every string a contract enum lists (PartyRole "agent" is an API value, not UI wording). */
+const enumValues = new Set<string>(Object.values(contract.components.schemas as Record<string, { enum?: unknown[] }>).flatMap((x) => (x.enum ?? []).filter((v): v is string => typeof v === "string")));
+
+/** The catalogue with key names that are exactly an enum value replaced, so only wording is checked. */
+function withoutEnumKeys(tree: Tree): Tree {
+  return Object.fromEntries(Object.entries(tree).map(([k, v]) => [enumValues.has(k) ? "_" : k, typeof v === "string" ? v : withoutEnumKeys(v)]));
+}
+
 describe("ui message catalogue", () => {
   it("has every literal key the primitives use", () => {
     const missing: string[] = [];
@@ -39,6 +48,16 @@ describe("ui message catalogue", () => {
     for (const k of ["pending", "approved", "edited", "rejected", "sent", "undone"]) expect(has(`ai.outcome.${k}`)).toBe(true);
   });
   it("uses the approved AI vocabulary (wording rule 1)", () => {
-    expect(JSON.stringify(ui)).not.toMatch(/\bagents?\b/i);
+    expect(JSON.stringify(withoutEnumKeys(ui))).not.toMatch(/\bagents?\b/i);
+  });
+  it("lets a key that is exactly a contract enum value through (a PartyRole), but not text", () => {
+    expect(enumValues.has("agent")).toBe(true);
+    expect(JSON.stringify(withoutEnumKeys({ pickers: { role: { agent: "Sales representative" } } }))).not.toMatch(/\bagents?\b/i);
+    expect(JSON.stringify(withoutEnumKeys({ pickers: { role: { agent: "Sales agent" } } }))).toMatch(/\bagents?\b/i);
+    expect(JSON.stringify(withoutEnumKeys({ pickers: { "agent-desk": "Desk" } }))).toMatch(/\bagents?\b/i);
+  });
+  it("has the role label for every contract PartyRole", () => {
+    const roles = (contract.components.schemas as unknown as Record<string, { enum: string[] }>).PartyRole.enum;
+    expect(roles.filter((r) => !has(`pickers.role.${r}`))).toEqual([]);
   });
 });

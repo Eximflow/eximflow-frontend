@@ -67,6 +67,7 @@ export const NAV: NavGroup[] = [
     items: [
       { id: "purchaseOrders", href: "/purchasing/orders", icon: "po", permission: "trade:read", screens: ["PO-01"] },
       { id: "goodsReceipts", href: "/purchasing/receipts", icon: "receipt", permission: "trade:read", screens: ["GRN-01"] },
+      { id: "jobWork", href: "/purchasing/job-work", icon: "po", permission: "trade:read", screens: ["JW-01"] }, // #148
       { id: "rfqs", href: "/purchasing/rfqs", icon: "rfq", permission: "trade:read", screens: ["RFQ-01"] },
       { id: "stock", href: "/stock", icon: "stock", permission: "trade:read", screens: ["STK-01"] },
     ],
@@ -162,6 +163,7 @@ export const NAV: NavGroup[] = [
       { id: "aiFeatures", href: "/settings/ai", icon: "sparkle", screens: ["AIA-06"] },
       { id: "aiSkills", href: "/settings/ai/skills", icon: "rules", screens: ["AIA-05"] },
       { id: "externalSystems", href: "/settings/external-systems", icon: "external", permission: "integrations:manage", screens: ["AIA-04"] },
+      { id: "leadSources", href: "/settings/lead-sources", icon: "plug", permission: "settings:manage", screens: ["LEAD-01"] }, // #150
       { id: "bankFacilities", href: "/settings/bank-facilities", icon: "lc", permission: "finance:read", screens: ["BNK-05"] },
       { id: "insurance", href: "/settings/insurance", icon: "customs", permission: "settings:manage", screens: ["INS-01"] },
       { id: "data", href: "/settings/data", icon: "download", permission: "workspace:data", screens: ["IMX-01", "IMX-02"] },

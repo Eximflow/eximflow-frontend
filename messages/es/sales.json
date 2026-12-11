@@ -1214,5 +1214,57 @@
         "exceeds": "Solo pueden volver {available} {unit}."
       }
     }
+  },
+  "lead": {
+    "title": "Del lead (no verificado)",
+    "note": "Esto es lo que escribió el remitente. Nada de esto se ha comprobado y no se le envía nada automáticamente. Elija al comprador antes de continuar.",
+    "via": "Recibido a través de {source}",
+    "duplicates": "Duplicados: {count}",
+    "duplicatesHint": "Se ignoraron {count} envíos repetidos de este lead.",
+    "marketplaceName": "Marketplace · {name}",
+    "field": {
+      "contact_name": "Nombre de contacto",
+      "company": "Empresa",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "country": "País",
+      "message": "Mensaje",
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "source_ref": "Referencia"
+    },
+    "setBuyer": "Definir comprador",
+    "createParty": "Crear tercero a partir de este lead",
+    "pickTitle": "Definir el comprador",
+    "pickBody": "Elija el tercero del que procede este lead. La consulta mostrará entonces a ese tercero como comprador.",
+    "pickLabel": "Comprador",
+    "pickConfirm": "Definir comprador",
+    "pickCancel": "Cancelar",
+    "linked": "Comprador definido: {name}",
+    "stale": "Alguien cambió esta consulta. Vuelva a cargarla e inténtelo de nuevo.",
+    "reload": "Volver a cargar",
+    "confirmTitle": "Compruebe los datos del lead",
+    "confirmBody": "No se copia nada al nuevo tercero por usted, salvo el nombre de la empresa como punto de partida. Compruebe usted mismo cada dato de abajo y escriba los que considere fiables.",
+    "confirmCheck": "He comprobado estos datos yo mismo",
+    "confirmOpen": "Abrir el formulario de nuevo tercero",
+    "confirmCancel": "Cancelar",
+    "linkedPlain": "Comprador definido"
+  },
+  "rep": {
+    "label": "Representante de ventas",
+    "choose": "Elegir un representante",
+    "agreement": "Acuerdo: {name}",
+    "noAgreement": "Sin acuerdo",
+    "noMatch": "Ningún acuerdo activo coincide con este pedido; no se calculará la comisión.",
+    "saved": "Representante asignado a {ref}.",
+    "removed": "Representante quitado de {ref}.",
+    "chooserTitle": "¿Qué acuerdo se aplica?",
+    "chooserBody": "{name} tiene más de un acuerdo que cubre este pedido. Elige el que se usará.",
+    "candidate": "{name} · desde el {from}",
+    "candidateUntil": "{name} · del {from} al {to}",
+    "useAgreement": "Usar este acuerdo",
+    "conflict": "Alguien cambió este pedido mientras lo editabas. Vuelve a cargarlo e inténtalo de nuevo.",
+    "reload": "Recargar pedido",
+    "editLabel": "Representante de ventas de {ref}"
   }
 }

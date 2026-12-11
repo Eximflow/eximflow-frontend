@@ -2090,5 +2090,142 @@
       "hint": "Wählen Sie eine Datei. Nur die Datei wird nach EximFlow kopiert; das Laufwerk bleibt unverändert."
     },
     "continue": "Weiter zu {name}"
+  },
+  "leadSources": {
+    "title": "Lead-Quellen",
+    "intro": "Verbinden Sie Ihr Website-Formular oder einen Marktplatz wie IndiaMART. Jeder Lead kommt als Anfrage mit seiner Quelle an. Die Angaben eines Leads sind nicht geprüft, bis ein Mitglied den Käufer auswählt.",
+    "create": "Lead-Quelle hinzufügen",
+    "showArchived": "Archivierte anzeigen",
+    "tableLabel": "Lead-Quellen",
+    "col": {
+      "name": "Name",
+      "kind": "Quelle",
+      "status": "Status",
+      "lastLead": "Letzter Lead"
+    },
+    "kind": {
+      "website": "Website",
+      "marketplace": "Marktplatz",
+      "other": "Andere"
+    },
+    "marketplaceName": "Marktplatz · {name}",
+    "state": {
+      "active": "Aktiv",
+      "disabled": "Deaktiviert",
+      "archived": "Archiviert"
+    },
+    "values": {
+      "never": "Noch keine Leads",
+      "unassigned": "Nicht zugewiesen"
+    },
+    "empty": {
+      "title": "Noch keine Lead-Quellen",
+      "body": "Fügen Sie Ihr Website-Formular oder einen Marktplatz hinzu, dann erscheinen seine Leads als Anfragen."
+    },
+    "actions": {
+      "details": "Details",
+      "edit": "Bearbeiten",
+      "enable": "Einschalten",
+      "disable": "Ausschalten",
+      "rotate": "Geheimnis erneuern",
+      "archive": "Archivieren"
+    },
+    "form": {
+      "createTitle": "Lead-Quelle hinzufügen",
+      "editTitle": "Lead-Quelle bearbeiten",
+      "createBody": "Benennen Sie die Quelle, wählen Sie, wie sie die Echtheit eines Leads belegt, und legen Sie fest, welche Felder wir lesen sollen.",
+      "name": "Name",
+      "namePlaceholder": "Kontaktformular der Website",
+      "kind": "Art",
+      "marketplace": "Name des Marktplatzes",
+      "marketplaceHelp": "Ein kurzer Code in Kleinbuchstaben, zum Beispiel indiamart oder alibaba.",
+      "authMode": "Wie Leads geprüft werden",
+      "auth": {
+        "hmac": "Signiert (empfohlen)",
+        "token": "Token in der URL (schwächer)"
+      },
+      "authHelp": "Eine signierte Quelle sendet eine Signatur, die mit einem Geheimnis erstellt wird, das nur Sie und die Quelle kennen.",
+      "tokenWarning": "Geringere Sicherheit: Jeder, der die Eingangs-URL kennt, kann Leads senden. Nutzen Sie dies nur, wenn die Quelle ihre Anfragen nicht signieren kann, und archivieren Sie die Quelle, falls die URL bekannt wird.",
+      "preset": "Vorlage",
+      "presets": {
+        "generic": "Allgemeines Formular",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Füllt die Feldzuordnung unten. Sie können jeden Schlüssel weiterhin ändern.",
+      "mapTitle": "Feldzuordnung",
+      "mapHelp": "Geben Sie für jedes unserer Felder den Schlüssel ein, unter dem die Quelle es sendet. Lassen Sie ein Feld leer, um es zu ignorieren.",
+      "theirKey": "Ihr Schlüssel",
+      "keyPlaceholder": "Nicht zugeordnet",
+      "ownerHelp": "Neue Anfragen dieser Quelle werden dieser Person zugewiesen.",
+      "enabled": "Leads dieser Quelle annehmen",
+      "cancel": "Abbrechen",
+      "save": "Speichern",
+      "submitCreate": "Quelle hinzufügen",
+      "conflict": "Jemand hat diese Quelle geändert, während Sie sie bearbeitet haben. Laden Sie sie neu, um die Änderungen zu sehen.",
+      "reload": "Neu laden"
+    },
+    "field": {
+      "contact_name": "Ansprechpartner",
+      "company": "Firma",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "country": "Land",
+      "message": "Nachricht",
+      "product": "Produkt",
+      "quantity": "Menge",
+      "source_ref": "Referenz"
+    },
+    "issues": {
+      "name_required": "Geben Sie einen Namen für diese Quelle ein.",
+      "name_long": "Höchstens {max} Zeichen.",
+      "marketplace_format": "Nur Kleinbuchstaben, Ziffern, Bindestriche und Unterstriche, höchstens {max} Zeichen.",
+      "map_empty": "Ordnen Sie mindestens ein Feld zu.",
+      "key_long": "Schlüssel dürfen höchstens {max} Zeichen lang sein."
+    },
+    "detail": {
+      "facts": "Angaben zu dieser Lead-Quelle",
+      "intakeUrl": "Eingangs-URL",
+      "intakeHelp": "Ihr Formular oder Marktplatz sendet jeden Lead an diese Adresse.",
+      "copy": "URL kopieren",
+      "authMode": "Geprüft durch",
+      "owner": "Standardverantwortlicher",
+      "lastLead": "Letzter Lead",
+      "created": "Hinzugefügt",
+      "mapping": "Feldzuordnung",
+      "ours": "Unser Feld",
+      "theirs": "Ihr Schlüssel",
+      "secretNote": "Das Signaturgeheimnis wird nicht erneut angezeigt. Erneuern Sie es, um ein neues zu erhalten.",
+      "tokenNote": "Diese Quelle wird über das Token in ihrer URL geprüft und hat daher kein Signaturgeheimnis."
+    },
+    "secret": {
+      "createdTitle": "Lead-Quelle hinzugefügt",
+      "rotatedTitle": "Neues Signaturgeheimnis",
+      "warning": "Kopieren Sie das Geheimnis jetzt. Es wird nur einmal angezeigt und lässt sich nicht wiederherstellen; bei Verlust erneuern Sie es.",
+      "label": "Signaturgeheimnis",
+      "urlLabel": "Eingangs-URL",
+      "copy": "Kopieren",
+      "copyUrl": "URL kopieren",
+      "copyFailed": "Kopieren nicht möglich. Markieren Sie den Text und kopieren Sie ihn von Hand.",
+      "done": "Ich habe es gespeichert",
+      "howTo": "Signieren Sie jede Anfrage: Senden Sie den Header X-EximFlow-Signature mit dem Wert sha256= gefolgt vom HMAC-SHA256 des unveränderten Anfragetexts, mit diesem Geheimnis als Schlüssel.",
+      "tokenOnly": "Diese Quelle wird über das Token in ihrer URL geprüft, daher gibt es kein Signaturgeheimnis aufzubewahren. Halten Sie die URL privat."
+    },
+    "rotate": {
+      "title": "Signaturgeheimnis erneuern?",
+      "body": "Es wird ein neues Geheimnis erstellt, und das alte funktioniert sofort nicht mehr. Aktualisieren Sie es überall dort, wo die Quelle ihre Anfragen signiert.",
+      "confirm": "Geheimnis erneuern"
+    },
+    "archive": {
+      "title": "Diese Lead-Quelle archivieren?",
+      "body": "Ihre Eingangs-URL antwortet nicht mehr. Bereits erstellte Anfragen bleiben unverändert.",
+      "confirm": "Archivieren"
+    },
+    "toast": {
+      "copied": "Kopiert",
+      "saved": "Gespeichert",
+      "enabled": "Lead-Quelle eingeschaltet",
+      "disabled": "Lead-Quelle ausgeschaltet",
+      "archived": "Lead-Quelle archiviert"
+    }
   }
 }

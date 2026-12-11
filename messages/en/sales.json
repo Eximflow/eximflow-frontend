@@ -1214,5 +1214,57 @@
         "exceeds": "Only {available} {unit} can still come back."
       }
     }
+  },
+  "lead": {
+    "title": "From the lead (not verified)",
+    "note": "This is what the sender typed. Nothing here has been checked, and nothing is sent back to them automatically. Choose the buyer before you go further.",
+    "via": "Received through {source}",
+    "duplicates": "Duplicates: {count}",
+    "duplicatesHint": "{count} repeat deliveries of this lead were ignored.",
+    "marketplaceName": "Marketplace · {name}",
+    "field": {
+      "contact_name": "Contact name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "country": "Country",
+      "message": "Message",
+      "product": "Product",
+      "quantity": "Quantity",
+      "source_ref": "Reference"
+    },
+    "setBuyer": "Set buyer",
+    "createParty": "Create party from this lead",
+    "pickTitle": "Set the buyer",
+    "pickBody": "Pick the party this lead is from. The enquiry then shows that party as its buyer.",
+    "pickLabel": "Buyer",
+    "pickConfirm": "Set buyer",
+    "pickCancel": "Cancel",
+    "linked": "Buyer set to {name}",
+    "stale": "Someone changed this enquiry. Reload it and try again.",
+    "reload": "Reload",
+    "confirmTitle": "Check the lead's details",
+    "confirmBody": "Nothing is copied into the new party for you except the company name as a starting point. Check each detail below yourself and type the ones you trust.",
+    "confirmCheck": "I have checked these details myself",
+    "confirmOpen": "Open the new party form",
+    "confirmCancel": "Cancel",
+    "linkedPlain": "Buyer set"
+  },
+  "rep": {
+    "label": "Sales representative",
+    "choose": "Choose a representative",
+    "agreement": "Agreement: {name}",
+    "noAgreement": "No agreement",
+    "noMatch": "No active agreement matches this order; commission won't be calculated.",
+    "saved": "Representative set on {ref}.",
+    "removed": "Representative removed from {ref}.",
+    "chooserTitle": "Which agreement applies?",
+    "chooserBody": "{name} has more than one agreement that covers this order. Choose the one to use.",
+    "candidate": "{name} · from {from}",
+    "candidateUntil": "{name} · {from} to {to}",
+    "useAgreement": "Use this agreement",
+    "conflict": "Someone changed this order while you were editing. Reload it and try again.",
+    "reload": "Reload order",
+    "editLabel": "Sales representative of {ref}"
   }
 }

@@ -22,7 +22,7 @@ describe("pipeline (SAL-01)", () => {
     const p = await pipelineApi.get();
     expect(p.base_currency).toBe("USD");
     expect(p.groups.map((g) => [g.kind, g.count])).toEqual([
-      ["requirement", 9],
+      ["requirement", 11], // #150: +2 lead enquiries
       ["quotation", 7],
       ["sales_order", 7],
     ]);

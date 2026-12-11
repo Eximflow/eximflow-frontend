@@ -1,0 +1,536 @@
+{
+  "field": {
+    "optional": "選填",
+    "hiddenForRole": "因你的身份而隱藏",
+    "notStated": "未有註明"
+  },
+  "dialog": {
+    "close": "關閉",
+    "cancel": "取消"
+  },
+  "confirm": {
+    "typeToConfirm": "請輸入 {text} 以確認"
+  },
+  "button": {
+    "moreOptions": "更多選項"
+  },
+  "toast": {
+    "undo": "復原",
+    "dismiss": "關閉"
+  },
+  "input": {
+    "clear": "清除",
+    "emailInvalid": "請輸入電郵地址，例如 name@company.com",
+    "tooManyDecimals": "{scale, plural, =0 {只可輸入整數} other {最多 # 位小數}}",
+    "between": "請輸入 {min} 至 {max} 之間的數值",
+    "atLeast": "請輸入 {min} 或以上的數值",
+    "atMost": "請輸入 {max} 或以下的數值",
+    "increase": "增加",
+    "decrease": "減少"
+  },
+  "ai": {
+    "label": "人工智能",
+    "confident": "信心度 {pct}%",
+    "checkThis": "請核對",
+    "page": "第 {page} 頁",
+    "unverified": "未經核實",
+    "openEvidence": "開啟證據：{source}",
+    "why": "原因？",
+    "whyTitle": "此數值的原因",
+    "noReasoning": "未有記錄任何說明。",
+    "sources": "來源",
+    "details": "詳情",
+    "model": "模型",
+    "prompt": "提示",
+    "run": "執行紀錄",
+    "suggested": "人工智能建議",
+    "suggestedValue": "人工智能建議：{value}",
+    "editedSuggestion": "人工智能建議，已編輯",
+    "accept": "接受",
+    "reject": "拒絕",
+    "draft": {
+      "button": "由人工智能擬稿",
+      "drafting": "擬稿中…",
+      "nothing": "沒有可加入的內容：表格已與人工智能的發現一致",
+      "failed": "無法為此表格擬稿",
+      "applied": "{count, plural, other {人工智能已填寫 # 個欄位}}",
+      "reviewThenSave": "請檢閱表格，然後照常儲存。",
+      "reviewTitle": "由人工智能擬稿",
+      "reviewDescription": "{count, plural, other {人工智能建議 # 個欄位。}} 請選擇要採用的內容；在你儲存表格前，不會儲存任何內容。",
+      "nothingSaved": "在你儲存表格前，不會儲存任何內容",
+      "discard": "捨棄草稿",
+      "apply": "{count, plural, =0 {請選擇要採用的欄位} other {採用 # 個欄位}}",
+      "selectAll": "全選",
+      "selected": "已選取 {n}／{total}",
+      "useField": "採用建議的{label}",
+      "busy": "目前擬稿服務繁忙。請於數分鐘後再試。",
+      "unverifiedNote": "此內容由掃描圖像讀取，並未在文件文字中找到。使用前請與原始資料核對。",
+      "missing": {
+        "unsupported_fact": "已略去：內容提及的數字或連結不見於來源",
+        "invalid_value": "已找到，但並非有效的數值",
+        "no_catalogue_match": "產品目錄中沒有相符的產品",
+        "no_list_price": "沒有適用的標價",
+        "tax_id_invalid": "已找到，但未能通過登記核對",
+        "supplier_required": "尚未選擇供應商",
+        "no_cost_price": "銷售訂單沒有成本價"
+      },
+      "source": {
+        "description": "請選擇擬稿的依據。只會填寫空白欄位，在你儲存表格前不會儲存任何內容。",
+        "label": "擬稿依據",
+        "enquiry": "查詢 {ref}",
+        "message": "你正在回覆的電郵",
+        "document": "一份文件",
+        "documentPlaceholder": "搜尋文件",
+        "text": "貼上的文字",
+        "textLabel": "用作擬稿的文字",
+        "textHint": "貼上電郵、電郵簽名或訂單。最多 20,000 個字元。",
+        "submit": "擬稿",
+        "cancel": "取消"
+      }
+    },
+    "autonomy": {
+      "always_ask": "一律先問",
+      "ask_if_unsure": "不確定時先問",
+      "act_then_tell": "先行處理，然後告知我",
+      "never": "絕不自動處理",
+      "hint": {
+        "always_ask": "人工智能會先擬備此項；每次都須由人員批准。",
+        "ask_if_unsure": "人工智能有把握時會自行處理，不確定時會先問。",
+        "act_then_tell": "人工智能會處理此項，事後告知你。你可以復原。",
+        "never": "一律由人員處理：發送款項、更改銀行資料、首次聯絡、政府申報。"
+      }
+    },
+    "activity": {
+      "read": "已閱讀",
+      "checked": "已核對",
+      "decided": "已決定",
+      "proposed": "已提議",
+      "drafted": "已擬稿",
+      "acted": "已處理"
+    },
+    "outcome": {
+      "pending": "等待你處理",
+      "approved": "已批准",
+      "edited": "已編輯",
+      "rejected": "已拒絕",
+      "sent": "已代你發送",
+      "undone": "已復原"
+    },
+    "outcomeBy": "{outcome}，由 {by}",
+    "approval": {
+      "to": "收件人",
+      "risks": "風險提示",
+      "approve": "批准並發送",
+      "edit": "編輯",
+      "reject": "拒絕",
+      "rejectConfirm": "拒絕建議",
+      "reasonLabel": "拒絕的原因？",
+      "reasonPlaceholder": "例如：聯絡人有誤，請改用漢堡辦事處",
+      "reasonHint": "人工智能會從你的原因中學習。",
+      "sendingIn": "將於 {time} 後發送",
+      "sent": "已代你發送",
+      "rejected": "已拒絕。人工智能不會發送此內容。",
+      "risk": {
+        "first_contact": "首次聯絡",
+        "bank_change": "銀行資料已更改",
+        "above_limit": "超出你的限額",
+        "new_recipient": "新收件人"
+      }
+    }
+  },
+  "party": {
+    "outside": "在貴公司以外"
+  },
+  "route": {
+    "label": "{pol} 至 {pod}，已完成航程 {pct}%"
+  },
+  "docs": {
+    "notStarted": "未開始",
+    "awaited": "等待中",
+    "verified": "已核實",
+    "mismatch": "不符"
+  },
+  "error": {
+    "title": "無法載入此內容",
+    "generic": "發生錯誤。請稍後再試。",
+    "retry": "再試一次"
+  },
+  "combobox": {
+    "choose": "選擇",
+    "loading": "載入中…",
+    "noMatches": "沒有相符項目",
+    "nothingToChoose": "沒有可選擇的項目",
+    "search": "搜尋"
+  },
+  "multiselect": {
+    "more": "另有 {count} 項",
+    "remove": "移除 {label}"
+  },
+  "countdown": {
+    "dh": "{d} 日 {h} 小時",
+    "hm": "{h} 小時 {m} 分鐘",
+    "m": "{m} 分鐘",
+    "missed": "已逾時 · {ago}",
+    "yourTime": "你的時間"
+  },
+  "date": {
+    "anyDate": "任何日期",
+    "invalid": "請輸入日期，例如 2026 年 12 月 2 日",
+    "invalidTime": "請輸入時間，例如 14:30",
+    "last7": "過去 7 日",
+    "last30": "過去 30 日",
+    "thisMonth": "本月",
+    "lastMonth": "上月",
+    "next14": "未來 14 日",
+    "prevMonth": "上個月",
+    "nextMonth": "下個月",
+    "openCalendar": "開啟月曆",
+    "outOfRange": "此日期超出可選範圍",
+    "placeholder": "日期",
+    "time": "時間",
+    "timeZone": "時區",
+    "today": "今日",
+    "yourTime": "= 你的時間 {time}，{date}"
+  },
+  "diff": {
+    "caption": "已更改的欄位",
+    "field": "欄位",
+    "before": "更改前",
+    "after": "更改後"
+  },
+  "files": {
+    "drop": "將檔案拖放至此處，或",
+    "browse": "瀏覽",
+    "rejected": "{count, plural, one {無法新增 {names}} other {無法新增 # 個檔案：{names}}}。請檢查檔案類型及大小。",
+    "maxSize": "每個檔案最大 {max}。"
+  },
+  "lanes": {
+    "ops": "營運",
+    "documents": "文件",
+    "money": "款項",
+    "regulatory": "法規",
+    "summary": "{name}：已完成 {steps} 個步驟中的 {done} 個。{status}"
+  },
+  "money": {
+    "baseEquivalent": "約 {amount} {currency}，匯率 {rate}，日期 {date}",
+    "currency": "貨幣",
+    "noNegative": "請輸入零或以上的金額",
+    "tooPrecise": "{currency} 的小數位數為 {scale, plural, =0 {零} other {# 位}}。請刪除多餘的數字。"
+  },
+  "phone": {
+    "country": "國家或地區區號",
+    "invalid": "請輸入包括國家或地區區號的完整電話號碼，例如 +852 2555 0142",
+    "placeholder": "電話號碼"
+  },
+  "quantity": {
+    "converted": "由 {from} 換算",
+    "unit": "單位"
+  },
+  "ref": {
+    "copied": "已複製 {value}",
+    "copy": "複製",
+    "copyLabel": "複製 {value}",
+    "openLabel": "開啟 {value}"
+  },
+  "slider": {
+    "min": "最小{label}",
+    "max": "最大{label}"
+  },
+  "phase": {
+    "planning": "規劃",
+    "pre_shipment": "裝運前",
+    "in_transit": "運送中",
+    "post_shipment": "裝運後",
+    "closed": "已結束",
+    "on_hold": "暫停"
+  },
+  "unit": {
+    "XBX": "{count, plural, other {箱}}",
+    "XCT": "{count, plural, other {紙箱}}",
+    "XCS": "{count, plural, other {箱}}",
+    "XCR": "{count, plural, other {板條箱}}",
+    "XPK": "{count, plural, other {包裝}}",
+    "XPX": "{count, plural, other {卡板}}",
+    "XBG": "{count, plural, other {袋}}",
+    "XSA": "{count, plural, other {麻袋}}",
+    "XBA": "{count, plural, other {桶}}",
+    "XDR": "{count, plural, other {圓桶}}",
+    "XBE": "{count, plural, other {捆}}",
+    "XRO": "{count, plural, other {卷}}",
+    "NAR": "{count, plural, other {件}}",
+    "PR": "{count, plural, other {對}}",
+    "CEN": "{count, plural, other {百}}",
+    "MIL": "{count, plural, other {千}}",
+    "SET": "{count, plural, other {套}}"
+  },
+  "kbd": {
+    "then": "，然後 "
+  },
+  "pickers": {
+    "country": "國家或地區",
+    "currency": "貨幣",
+    "common": "常用",
+    "allCurrencies": "所有貨幣",
+    "minorUnits": "{n, plural, =0 {沒有小數} other {# 位小數}}",
+    "port": "港口、城市或 UN/LOCODE",
+    "noPorts": "沒有相符的港口。請試試城市名稱或五位字母的 UN/LOCODE。",
+    "portFn": {
+      "seaport": "海港",
+      "rail": "鐵路",
+      "road": "公路",
+      "airport": "機場",
+      "icd": "內陸貨站"
+    },
+    "incoterm": {
+      "placeholder": "Incoterm",
+      "risk": "風險：",
+      "cost": "費用：",
+      "seaOnly": "僅適用於海運及內河水道。若屬貨櫃運輸，通常以 FCA 或 CPT 較為合適。",
+      "groupSea": "海運及內河水道",
+      "groupAny": "任何運輸方式",
+      "place": {
+        "place_of_delivery": "指定交貨地點",
+        "place_of_destination": "指定目的地",
+        "port_of_shipment": "指定裝運港",
+        "port_of_destination": "指定目的港"
+      }
+    },
+    "hs": {
+      "placeholder": "HS 編碼或描述",
+      "wco": "HS（世界海關組織）",
+      "national": "{country} · {schedule}",
+      "unit": "單位 {unit}",
+      "level": {
+        "section": "類",
+        "chapter": "章",
+        "heading": "項"
+      }
+    },
+    "unit": "單位",
+    "unitKind": {
+      "weight": "重量",
+      "volume": "體積",
+      "length": "長度",
+      "area": "面積",
+      "count": "數量",
+      "packaging": "包裝"
+    },
+    "package": "包裝類型",
+    "container": "貨櫃類型",
+    "teu": "{teu} 個標準貨櫃",
+    "containerGroup": {
+      "general": "通用",
+      "reefer": "冷藏",
+      "open_top": "開頂",
+      "flat_rack": "平板",
+      "tank": "罐裝",
+      "ventilated": "通風",
+      "bulk": "散裝"
+    },
+    "paymentTerm": "付款條款",
+    "party": "按名稱或稅務編號搜尋",
+    "createParty": "將「{name}」新增為{role}",
+    "role": {
+      "party": "夥伴",
+      "customer": "客戶",
+      "supplier": "供應商",
+      "shipping_line": "船公司",
+      "freight_forwarder": "貨運代理",
+      "customs_broker": "報關行",
+      "certifying_body": "認證機構",
+      "inspection_agency": "檢驗機構",
+      "bank": "銀行",
+      "insurer": "保險公司",
+      "notify_party": "通知人",
+      "consignee": "收貨人",
+      "trucker": "貨車營辦商",
+      "other": "其他",
+      "agent": "銷售代表"
+    },
+    "newParty": {
+      "title": "新增客戶及夥伴",
+      "description": "請先填寫基本資料；稅務編號及聯絡人可稍後補充。",
+      "create": "建立 {name}",
+      "legalName": "法定名稱",
+      "country": "國家或地區",
+      "role": "身份",
+      "nameRequired": "請輸入法定名稱",
+      "countryRequired": "請選擇國家或地區"
+    },
+    "primary": "主要",
+    "contact": "聯絡人",
+    "contactNeedsParty": "請先選擇客戶或夥伴",
+    "noContacts": "暫時沒有聯絡人",
+    "product": "產品、貨品編號或 HS 編碼",
+    "dg": "危險品",
+    "user": "人員",
+    "users": "新增人員",
+    "memberRole": {
+      "owner": "擁有人",
+      "admin": "管理員",
+      "sales": "銷售",
+      "operations": "營運",
+      "purchasing": "採購",
+      "finance": "財務",
+      "viewer": "檢視者"
+    },
+    "record": "編號或名稱",
+    "recordHint": "請輸入編號（例如 EXP-0418）或名稱"
+  },
+  "chart": {
+    "category": "類別",
+    "value": "數值",
+    "total": "總計",
+    "showTable": "顯示表格",
+    "showChart": "顯示圖表"
+  },
+  "map": {
+    "keys": "方向鍵平移，加號及減號縮放，0 重設。",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "reset": "符合標記範圍",
+    "port": "{name}（{code}）",
+    "vessel": "{name}，由 {from} 至 {to}，已完成航程 {pct}%。{label}"
+  },
+  "pdf": {
+    "prevPage": "上一頁",
+    "nextPage": "下一頁",
+    "pageOf": "第 {page} 頁，共 {total} 頁",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "fitWidth": "符合寬度",
+    "fit": "符合頁面",
+    "download": "下載 PDF",
+    "failed": "無法開啟此 PDF。請下載後檢視，或再試一次。",
+    "pageLabel": "第 {page} 頁，共 {total} 頁，{title}"
+  },
+  "paper": {
+    "draft": "草稿",
+    "billTo": "付款人",
+    "date": "日期",
+    "description": "描述",
+    "hs": "HS 編碼",
+    "qty": "數量",
+    "price": "單價",
+    "amount": "金額（{currency}）"
+  },
+  "fields": {
+    "title": "人工智能讀取",
+    "needReview": "{count, plural, other {# 項待檢閱}}",
+    "allGood": "所有欄位均已核對",
+    "mismatch": "不相符",
+    "matches": "與記錄相符",
+    "save": "儲存",
+    "edit": "編輯{label}",
+    "expected": "記錄顯示 {value}"
+  },
+  "upload": {
+    "hint": "PDF、圖像、Office 檔案或電郵，每個最大 {max}",
+    "listLabel": "已上載的檔案",
+    "progress": "正在上載 {name}",
+    "failed": "上載失敗。請檢查網絡連線後重試。",
+    "cancelled": "已取消上載",
+    "type": "類型",
+    "typeFor": "{name} 的文件類型",
+    "cancel": "取消上載 {name}",
+    "retry": "重試 {name}",
+    "remove": "移除 {name}",
+    "done": "已上載",
+    "kind": {
+      "commercial_invoice": "商業發票",
+      "packing_list": "裝箱單",
+      "bill_of_lading": "提單",
+      "certificate_of_origin": "產地證明書",
+      "purchase_order": "採購訂單",
+      "letter_of_credit": "信用證",
+      "insurance": "保險證明書",
+      "shipping_bill": "出口報關單",
+      "other": "其他文件"
+    }
+  },
+  "catalogue": {
+    "title": "元件目錄",
+    "subtitle": "每個基本元件及其狀態 · 切換主題、密度、方向及人工智能",
+    "theme": "主題",
+    "light": "淺色",
+    "dark": "深色",
+    "system": "跟隨系統",
+    "density": "密度",
+    "comfortable": "寬鬆",
+    "compact": "緊湊",
+    "direction": "方向",
+    "ai": "開啟人工智能",
+    "jump": "跳至群組",
+    "groupsNav": "群組",
+    "groups": {
+      "actions": "操作",
+      "inputs": "輸入",
+      "pickers": "專用選擇器",
+      "display": "顯示",
+      "overlays": "浮層",
+      "charts": "圖表",
+      "map": "地圖",
+      "documents": "文件",
+      "ai": "人工智能"
+    },
+    "desc": {
+      "actions": "以動詞開頭、說明結果的標籤。每個畫面只設一個主要按鈕；人工智能版本只用於人工智能工作。",
+      "inputs": "精確的數值：金額及數量以十進位字串表示，日期須清楚註明其時區。",
+      "pickers": "來自 API 的參考數據（示範中為模擬數據集）：ISO 國家或地區及貨幣、UN/LOCODE 港口、Incoterms 2020、HS、單位、ISO 6346 貨櫃。",
+      "display": "顏色只表達意義。缺少的數值顯示「未有註明」；被隱藏的數值顯示「因你的身份而隱藏」。",
+      "overlays": "按 Esc 關閉，焦點返回觸發元件；手機上以全寬面板顯示。",
+      "charts": "細線條、單一座標軸；兩個或以上數列時附圖例；每個圖表均可切換為表格檢視。延遲載入。",
+      "map": "港口及船隻位於平靜的點狀世界地圖上。延遲載入。",
+      "documents": "附證據框的文件檢視、白紙上的生成預覽，以及附進度顯示的上載功能。",
+      "ai": "漸變色只標示人工智能工作。每個人工智能數值都附有證據及信心度；不會自行儲存或發送任何內容。"
+    },
+    "states": {
+      "variants": "樣式",
+      "sizes": "尺寸",
+      "states": "狀態"
+    },
+    "notes": {
+      "iconButton": "附標籤及提示",
+      "split": "主要操作加其他選項",
+      "buttonLink": "導覽",
+      "kbd": "Mac 上為 ⌘，其他平台為 Ctrl",
+      "exact": "十進位字串，絕不使用浮點數",
+      "money": "ISO 4217 最小單位",
+      "quantity": "精確換算",
+      "dates": "鍵盤月曆 · 時區",
+      "combobox": "輸入以篩選 · 可建立新項目",
+      "slider": "少用",
+      "fileDrop": "拖放、瀏覽或貼上",
+      "party": "按名稱或稅務編號搜尋 · 可即時建立",
+      "port": "約 300 個主要港口",
+      "incoterm": "風險及費用提示",
+      "hs": "WCO 加各國稅則",
+      "tracks": "營運 · 文件 · 款項 · 法規",
+      "moneyText": "精確數值，貨幣代碼列於其後",
+      "countdown": "超過 48 小時為墨色 · 48 小時內為警示色 · 6 小時內為封鎖色",
+      "kv": "未有註明 · 因你的身份而隱藏",
+      "diff": "欄位 舊值 → 新值",
+      "dialog": "不可復原的操作須輸入文字確認",
+      "menus": "方向鍵、輸入即搜尋、子選單",
+      "toast": "附復原倒數",
+      "chartTable": "懸停、← → 鍵，或顯示表格",
+      "map": "拖曳、+／−、方向鍵",
+      "pdf": "點按欄位或方框",
+      "paper": "一律為白色",
+      "uploader": "將檔案命名為 *fail* 以查看錯誤",
+      "suggestion": "Tab 接受 · Esc 拒絕",
+      "draft": "POST /ai/drafts · 不會自動儲存",
+      "approval": "聚焦卡片後：A · E · R"
+    }
+  },
+  "find": {
+    "search": "搜尋",
+    "clear": "清除搜尋",
+    "bar": "在此頁尋找",
+    "previous": "上一個結果",
+    "next": "下一個結果",
+    "close": "關閉搜尋",
+    "position": "第 {current} 個，共 {total} 個",
+    "none": "沒有相符結果"
+  }
+}
