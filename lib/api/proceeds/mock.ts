@@ -1,7 +1,8 @@
 /** Proceeds mock adapter over the shared money mock database, plus typed-operation handlers for mock mode. */
 import { defineMockOp } from "@/lib/api/core/ops";
-import { fileText, mocked, switchable } from "@/lib/api/payments/adapter";
+import { fileText, mocked, switchable, unprocessable } from "@/lib/api/payments/adapter";
 import * as m from "@/lib/api/payments/mock";
+import { onApprovalChanged } from "@/lib/api/approvals/mock/state";
 import type { ProceedsApi } from "./api";
 import { proceedsHttp } from "./http";
 
@@ -18,10 +19,22 @@ export const proceedsMock: ProceedsApi = {
     const text = await fileText(file);
     return mocked(() => m.importCertificates(text));
   },
-  requests: () => mocked(() => m.listRequests()),
+  requests: (q) => mocked(() => m.listRequests(q)),
   createRequest: (body) => mocked(() => m.createRequest(body)),
   updateRequest: (id, body, version) => mocked(() => m.updateRequest(id, body, version)),
+  draftRequestLetter: (id) => mocked(() => m.draftRequestLetter(id)),
+  sendRequest: async (id, body, version) => {
+    await requireBank(body.bank_party_id);
+    return mocked(() => m.sendRequest(id, body, version));
+  },
 };
+
+/** 422 `bank_party_role`: the party chosen must have the bank role (read through the parties adapter, loaded on demand). */
+async function requireBank(partyId: string): Promise<void> {
+  const { partiesApi } = await import("@/lib/api/parties");
+  const party = await partiesApi.get(partyId).catch(() => null);
+  if (!party || !party.roles.includes("bank")) throw unprocessable("bank_party_role", undefined, "bank_party_id");
+}
 
 export const proceedsApi: ProceedsApi = switchable({ mock: proceedsMock, http: proceedsHttp });
 
@@ -38,6 +51,19 @@ export function registerProceedsMockOps(): void {
   defineMockOp("allocate_irm", ({ path, body, ifMatch }) => mocked(() => m.allocateIrm(path!.irm_id, body!, ifMatch)));
   defineMockOp("undo_irm_allocation", ({ path, query, ifMatch }) => mocked(() => m.undoIrmAllocation(path!.irm_id, path!.allocation_id, query?.reason, ifMatch)));
   defineMockOp("list_ebrcs", ({ query }) => mocked(() => m.listCertificates(query)));
+  defineMockOp("list_realisation_requests", ({ query }) => mocked(() => m.listRequests(query)));
+  defineMockOp("create_realisation_request", ({ body }) => mocked(() => m.createRequest(body!)));
+  defineMockOp("get_realisation_request", ({ path }) => mocked(() => m.getRequest(path!.realisation_request_id)));
+  defineMockOp("update_realisation_request", ({ path, body, ifMatch }) => mocked(() => m.updateRequest(path!.realisation_request_id, body!, ifMatch)));
+  defineMockOp("draft_realisation_request_letter", ({ path }) => mocked(() => m.draftRequestLetter(path!.realisation_request_id)));
+  defineMockOp("send_realisation_request", async ({ path, body, ifMatch }) => {
+    await requireBank(body!.bank_party_id);
+    return mocked(() => m.sendRequest(path!.realisation_request_id, body!, ifMatch));
+  });
+  // Approvals decides the letter's approval: approved sends the email (the request becomes `sent`).
+  onApprovalChanged((a, change) => {
+    if (change === "approved" || change === "rejected") m.settleRequestApproval(a.id, change);
+  });
   defineMockOp("import_ebrcs", async ({ form }) => {
     const file = form?.get("file");
     const text = file instanceof Blob ? await fileText(file) : String(file ?? "");

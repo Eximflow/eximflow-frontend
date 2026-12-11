@@ -27,5 +27,7 @@ export const AFFECTS: Readonly<Record<string, readonly QueryKey[]>> = {
   incentive: [MONEY_DOMAINS.incentives, MONEY_DOMAINS.payments, ["approvals"]],
   settings: [MONEY_DOMAINS.payments, MONEY_DOMAINS.reminders],
   p1: [MONEY_DOMAINS.p1, MONEY_DOMAINS.realisations, MONEY_DOMAINS.incentives],
+  /** RLS-05 requests (the list under "money"); a decision also changes the records (`realisation`). */
+  realisation_request: [["money", "realisation-requests"]],
 };
 

@@ -11,7 +11,7 @@ import type {
   CertificateMatch,
   Realisation,
   RealisationRequest,
-  RealisationRequestCreate,
+  RealisationRequestForm,
   RealisationRequestKind,
   RealisationRequestStatus,
   RealisationStage,
@@ -485,7 +485,7 @@ export const REQUEST_TRANSITIONS: Readonly<Record<RealisationRequestStatus, read
   withdrawn: [],
 };
 
-export function realisationRequestProblem(body: RealisationRequestCreate, targets: readonly Pick<Realisation, "id" | "status" | "deadline" | "currency" | "amount">[]): RuleProblem | null {
+export function realisationRequestProblem(body: RealisationRequestForm, targets: readonly Pick<Realisation, "id" | "status" | "deadline" | "currency" | "amount">[]): RuleProblem | null {
   if (!body.realisation_ids.length || !targets.length) return problem("request_needs_declarations", undefined, "realisation_ids");
   if (!body.reason?.trim()) return problem("request_reason_required", undefined, "reason");
   if (body.kind === "extension") {
