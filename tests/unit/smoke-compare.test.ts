@@ -202,7 +202,7 @@ describe("AC3 the smoke CI job", () => {
 
   it("is valid YAML: the workflow parses and the smoke job is gated, bounded and uploads its results", () => {
     const wf = parse(yml, { strict: true, uniqueKeys: true });
-    expect(Object.keys(wf.jobs).sort()).toEqual(["changes", "check", "ci", "e2e", "e2e-build", "e2e-shard", "smoke"]);
+    expect(Object.keys(wf.jobs).sort()).toEqual(["changes", "check", "ci", "e2e", "e2e-build", "e2e-shard", "perf", "smoke"]);
     // `e2e` stays the single e2e result: it needs the one build and the whole shard matrix, and fails unless both
     // passed (or `changes` found no spec to run).
     const e2e = wf.jobs.e2e;
