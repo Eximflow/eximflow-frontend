@@ -58,8 +58,8 @@
     "validation": "部分字段需要您检查。",
     "too_large": "文件过大。",
     "rate_limited": "请求过于频繁，请稍候再试。",
-    "unavailable": "已连接的服务暂无响应，请稍后一分钟再试。",
-    "server": "EximFlow 服务端出现问题，请稍后一分钟再试。",
+    "unavailable": "已连接的服务暂无响应，请一分钟后再试。",
+    "server": "EximFlow 服务端出现问题，请一分钟后再试。",
     "unknown": "出错了，请重试。",
     "reference": "参考编号 {traceId}",
     "conflictVersion": "版本 {version} 为最新版本。"

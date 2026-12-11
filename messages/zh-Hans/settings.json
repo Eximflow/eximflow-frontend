@@ -429,7 +429,7 @@
       "holder": "须与银行记录完全一致；买方的银行会据此核对。",
       "iban": "输入时会自动核验（国家、长度、校验位）。",
       "swift": "8 或 11 个字符；须与银行所在国家一致。",
-      "routing": "印度为 IFSC，美国为 ABA，英国为 sort code。",
+      "routing": "印度为 IFSC，美国为 ABA，英国为银行分类代码（sort code）。",
       "adCode": "您的授权经销商银行为海关提供的代码。",
       "isDefault": "某货币的第一个账户将自动成为其默认账户。"
     }
@@ -1534,7 +1534,7 @@
       "from": "起运地",
       "to": "目的地",
       "mode": "运输方式",
-      "incoterm": "贸易术语",
+      "incoterm": "Incoterm",
       "payment": "付款方式",
       "hs": "HS 编码",
       "flags": "产品标记",
@@ -1575,7 +1575,7 @@
         "hs": "HS 编码开头为",
         "categories": "产品类别",
         "flagsAny": "产品属于",
-        "incoterms": "贸易术语",
+        "incoterms": "Incoterms",
         "payments": "付款方式",
         "modes": "运输方式",
         "packing": "包装",

@@ -100,6 +100,8 @@ const ALLOW_WITHOUT_CJK = new Set([
   "Google",
   "HS（WCO）",
   "IBAN",
+  "Incoterm",
+  "Incoterms",
   "INZAK",
   "IndiaMART",
   "Microsoft",
@@ -217,6 +219,19 @@ describe("AC3 every zh-Hans platform value is Simplified Chinese, with no ICU or
         expect(rendered, key).toBeTypeOf("string");
         expect(rendered, key).not.toBe(key);
         expect(rendered, key).not.toMatch(/\{[A-Za-z_]\w*\}/);
+      }
+    });
+  }
+});
+
+describe("AC2 no Traditional-only characters in the zh-Hans platform files", () => {
+  // Traditional-only forms that a copied or machine-converted string would carry. Checked per character.
+  const TRADITIONAL_ONLY = [..."們這個與為對於會從來時後說還檔設資訊裡麼價單據號碼帳戶"];
+  for (const ns of NAMESPACES) {
+    it(`${ns}: no Traditional-only character`, () => {
+      for (const [key, value] of leaves(simplified[ns])) {
+        const hit = TRADITIONAL_ONLY.find((ch) => value.includes(ch));
+        expect(hit, `${key}: "${value}" contains Traditional "${hit}"`).toBeUndefined();
       }
     });
   }

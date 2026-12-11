@@ -221,7 +221,7 @@
     "purserTitle": "Purser",
     "purserSub": "基于贵公司数据作答，并附来源",
     "tryAsking": "试着问",
-    "purserRule": "Purser 负责起草和解释。它从不发送、付款、归档或删除：任何离开公司的内容都需等待人员审批。",
+    "purserRule": "Purser 负责起草和解释。它从不发送、付款、申报或删除：任何离开公司的内容都需等待人员审批。",
     "askLabel": "咨询 Purser",
     "askPlaceholder": "询问此页面相关的问题…",
     "ask": "提问",
@@ -444,7 +444,7 @@
     "aside": {
       "title": "从询价到收款，所有贸易环节集中在一处，井然有序。",
       "approvalTitle": "没有人工确认，任何内容都不会离开",
-      "approvalBody": "AI 负责阅读、核查和起草。您需批准任何发送、归档或付款的内容。",
+      "approvalBody": "AI 负责阅读、核查和起草。您需批准任何发送、申报或付款的内容。",
       "globalTitle": "任何国家，任何货币",
       "globalBody": "国家规则包提供各市场的单证和规则；金额以其自身货币精确计算。",
       "historyTitle": "记录中的每一次变更",

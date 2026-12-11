@@ -33,7 +33,7 @@
     "noneBody": "您订舱中的截止时间会显示在此处，并附实时倒计时。"
   },
   "documents": {
-    "title": "待发货的单证",
+    "title": "单证就绪情况",
     "all": "单证",
     "ringLabel": "{pct}% 的单证已就绪",
     "mismatches": "阻碍性不符",

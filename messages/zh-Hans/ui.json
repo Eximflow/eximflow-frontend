@@ -282,7 +282,7 @@
       "icd": "内陆堆场"
     },
     "incoterm": {
-      "placeholder": "贸易术语",
+      "placeholder": "Incoterm",
       "risk": "风险转移：",
       "cost": "费用承担：",
       "seaOnly": "仅适用于海运和内河水运。集装箱运输通常更适合使用 FCA 或 CPT。",
@@ -343,7 +343,7 @@
       "insurer": "保险公司",
       "notify_party": "通知方",
       "consignee": "收货人",
-      "trucker": "货车司机",
+      "trucker": "陆运公司",
       "other": "其他"
     },
     "newParty": {

@@ -155,7 +155,7 @@
     "product": "产品",
     "hs": "HS 章",
     "destination": "目的地",
-    "incoterm": "贸易术语",
+    "incoterm": "Incoterm",
     "mode": "运输方式",
     "remove": "删除线路 {n}",
     "add": "添加线路",
