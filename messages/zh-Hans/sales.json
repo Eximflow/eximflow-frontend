@@ -159,7 +159,11 @@
     "destinationCountry": "目的国",
     "destinationPort": "卸货港",
     "notes": "备注",
-    "source": "来源"
+    "source": "来源",
+    "taxRate": "税率",
+    "taxRatePct": "税率 %",
+    "taxRateNotStated": "未填写",
+    "taxRateRange": "请输入 0 到 100 之间的税率，最多 4 位小数"
   },
   "tabs": {
     "overview": "概览",
@@ -627,6 +631,9 @@
     "toConfirm": "待确认"
   },
   "quotation": {
+    "fromApproval": "由 Purser 起草，并已在审批中批准",
+    "fromPurserMark": "由 Purser 起草",
+    "openApproval": "打开审批",
     "revision": "修订 {n}",
     "addLines": "添加明细行以便为报价单定价。",
     "byAmount": "金额",

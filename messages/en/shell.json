@@ -129,7 +129,8 @@
     "onHold": "On hold",
     "create": "Create a workspace",
     "switched": "Switched to {name}",
-    "switchFailed": "Couldn't switch to {name}. Try again."
+    "switchFailed": "Couldn't switch to {name}. Try again.",
+    "demoFallback": "Signed in as the owner: {role} isn't in this demo workspace"
   },
   "topbar": {
     "breadcrumb": "Breadcrumb",

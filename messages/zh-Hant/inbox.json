@@ -291,6 +291,7 @@
     "done": "已收回訊息。未有發送任何內容。"
   },
   "composer": {
+    "outOfDate": "{name} 已過時。請先重新簽發，或照原樣傳送。",
     "title": "新訊息",
     "replyTitle": "回覆",
     "channel": "渠道",

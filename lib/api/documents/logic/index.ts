@@ -5,6 +5,8 @@
 export * from "./guards";
 export * from "./overrides";
 export * from "./status";
+// new document types
+export * from "./offered";
 export * from "./fields";
 export * from "./templates";
 export * from "./layout";
@@ -13,4 +15,6 @@ export * from "./sets";
 export * from "./courier";
 export * from "./requirements";
 export * from "./upload";
+// #229 out-of-date
+export * from "./staleness";
 export * as decimal from "./decimal";

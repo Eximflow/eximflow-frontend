@@ -27,6 +27,9 @@ import { Section, SectionState, TabTitle } from "./section";
 // BEGIN DOC-15 legalisation (#132)
 import { LegalisationsSection } from "@/components/documents/legalisations-section";
 // END DOC-15 legalisation (#132)
+// #229 out-of-date
+import { OutOfDateBadge, useOutOfDateFlags } from "@/components/documents/out-of-date";
+import { usePermission } from "@/lib/permissions";
 // #151 cloud drives
 import { SaveToDriveSection } from "@/components/drives/save-to-drive";
 // #151 end
@@ -141,6 +144,8 @@ export function DocumentsTab() {
   const ctx = useShipmentRecord();
   const req = useShipmentRequirements(ctx.id);
   const docs = useShipmentDocuments(ctx.id);
+  // #229 out-of-date: one extra query for this shipment's flagged documents; never blocks the list
+  const { flags } = useOutOfDateFlags(ctx.id, usePermission("trade:read"));
   const refresh = useRefreshRequirements(ctx.id);
   const check = useRunShipmentCheck(ctx.id);
   const aiCheck = useAiFeature("document_check");
@@ -220,6 +225,7 @@ export function DocumentsTab() {
                     {doc.doc_number ?? doc.original_filename}
                   </Link>
                   <span className="shrink-0 text-[12px] text-ink-4">v{doc.version}</span>
+                  {doc.is_current && flags.has(doc.id) && <OutOfDateBadge />}
                   <span className="w-24 shrink-0 truncate text-end text-[12px] text-ink-3">{l(`documents.docStatus.${doc.status}`, doc.status)}</span>
                 </li>
               ))}

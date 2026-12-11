@@ -124,6 +124,7 @@ const SHARED_WORD_BY_KEY: Record<string, string[]> = {
   "customs.facts.rodtep_claimed": ["rodtep"],
   "customs.flags.drawback_claimed": ["drawback"],
   "customs.flags.igst_status": ["igst"],
+  "customs.sbImport.holdsIgst": ["igst"],
   "customs.flags.rodtep_claimed": ["rodtep"],
   "customs.register.paletteKeywords": ["shipping", "bill"],
   "customs.via.portal": ["portal"],
@@ -249,6 +250,8 @@ const SHARED_WORD_BY_KEY: Record<string, string[]> = {
   "proceeds.filing.fira_number": ["fira"],
   "proceeds.filing.shipping_bill_date": ["shipping", "bill"],
   "proceeds.filing.shipping_bill_number": ["shipping", "bill"],
+  "proceeds.incentive.source.declaration": ["shipping", "bill"], // India-specific document name kept (TRANSLATION_GUIDE §7)
+  "proceeds.incentive.source.replaceHint": ["shipping", "bill"], // India-specific document name kept (TRANSLATION_GUIDE §7)
   "proceeds.incentive.fields.drawback_claimed": ["drawback"],
   "proceeds.incentive.fields.drawback_sr_no": ["drawback"],
   "proceeds.incentive.fields.rodtep_claimed": ["rodtep"],

@@ -464,5 +464,76 @@
     "egm_filed": "Salida presentada (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Levante concedido"
+  },
+  "sbImport": {
+    "action": "Importar {doc} presentada",
+    "title": "Importar {doc} presentada",
+    "description": "Sube la {doc} tal como se presentó (el PDF del despachante de aduanas o la impresión de ICEGATE). La leemos y proponemos la declaración. No se registra nada hasta que guardes.",
+    "drop": "Suelta aquí la {doc} (PDF o imagen)",
+    "dropHint": "Hasta 25 MB",
+    "uploading": "Subiendo {name}…",
+    "reading": "Leyendo la {doc}…",
+    "readingHint": "Tarda unos segundos. Deja esto abierto o escribe tú mismo los valores.",
+    "typeValues": "Escribir los valores en su lugar",
+    "manualTitle": "Escribe los valores en el documento y vuelve para proponer",
+    "manualHint": "La lectura de documentos está desactivada en este espacio de trabajo. Abre el documento en una pestaña nueva, escribe los campos de la {doc} y vuelve aquí.",
+    "propose": "Proponer la declaración",
+    "proposing": "Preparando la propuesta…",
+    "tryAgain": "Reintentar",
+    "chooseAnother": "Elegir otro archivo",
+    "stale": "La declaración cambió; revisa de nuevo la {doc}",
+    "bannerCreate": "Valores leídos de la {doc}",
+    "bannerUpdate": "Cambios de la {doc}: {n, plural, one {# campo} other {# campos}}",
+    "bannerHint": "Compáralos con la copia presentada. No se registra nada hasta que guardes.",
+    "errors": {
+      "document_not_export_declaration": "Este documento no es la {doc} presentada. Elige la {doc} tal como se presentó.",
+      "document_without_shipment": "Este documento aún no está vinculado a un envío. Vincúlalo al envío y vuelve a proponer.",
+      "no_export_declaration_type": "El país de origen de este envío aún no tiene un tipo de declaración de exportación en EximFlow. Registra la declaración a mano."
+    },
+    "sections": {
+      "values": "Valores propuestos",
+      "items": "Artículos",
+      "notRead": "No leído",
+      "issues": "Comprobaciones para {country}",
+      "mismatches": "Comparado con la factura"
+    },
+    "forDocument": "Leído de {name}",
+    "changesFor": "Cambios en la declaración registrada ({name})",
+    "was": "antes {value}",
+    "item": "Artículo {n}",
+    "itemTitle": "Artículo {n}: {description}",
+    "marker": {
+      "ai": "Leído por IA",
+      "checked": "Revisado"
+    },
+    "source": "«{quote}»",
+    "sourcePage": "página {page}",
+    "notRead": "No leído: {list}",
+    "nothingNotRead": "Se leyeron todos los valores.",
+    "noIssues": "No hay nada que corregir antes de guardar.",
+    "issue": {
+      "error": "Corregir antes de guardar",
+      "warning": "Revisar"
+    },
+    "matches": "Coincide con la factura",
+    "mismatchRow": "{label} — {doc} {declared} · Factura {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Bloqueante",
+      "check": "Revisar"
+    },
+    "holdsIgst": "Retrasa la devolución del IGST",
+    "noValue": "no indicado",
+    "nothingToChange": "La {doc} registrada ya coincide con este archivo",
+    "nothingToChangeHint": "No hay nada que guardar. Cierra esto o elige otro archivo.",
+    "record": "Revisar y registrar",
+    "recorded": "{doc} {number} registrada",
+    "recordedNoNumber": "{doc} registrada",
+    "incentives": "Los incentivos se actualizan a partir de la {doc} registrada",
+    "seeIncentives": "Ver reclamaciones de incentivos",
+    "done": "Listo",
+    "documentLink": "Abrir el documento",
+    "stillReading": "La {doc} aún se está leyendo. Inténtalo de nuevo en un momento.",
+    "useExisting": "O usar una {doc} ya subida",
+    "readFailed": "No pudimos leer este archivo"
   }
 }

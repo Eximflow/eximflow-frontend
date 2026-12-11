@@ -464,5 +464,76 @@
     "egm_filed": "Keluar diajukan (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Izin keluar (OOC)"
+  },
+  "sbImport": {
+    "action": "Impor {doc} yang sudah diajukan",
+    "title": "Impor {doc} yang sudah diajukan",
+    "description": "Unggah {doc} sebagaimana diajukan (PDF dari agen bea cukai atau cetakan portal bea cukai). Kami membacanya dan mengusulkan deklarasi. Tidak ada yang dicatat sampai Anda menyimpan.",
+    "drop": "Letakkan {doc} di sini (PDF atau gambar)",
+    "dropHint": "Hingga 25 MB",
+    "uploading": "Mengunggah {name}…",
+    "reading": "Membaca {doc}…",
+    "readingHint": "Ini butuh beberapa detik. Biarkan jendela ini terbuka, atau ketik sendiri nilainya.",
+    "typeValues": "Ketik nilainya sendiri",
+    "manualTitle": "Ketik nilai di dokumen, lalu kembali untuk mengusulkan",
+    "manualHint": "Pembacaan dokumen nonaktif untuk ruang kerja ini. Buka dokumen di tab baru, ketik kolom {doc}, lalu kembali ke sini.",
+    "propose": "Usulkan deklarasi",
+    "proposing": "Menyiapkan usulan…",
+    "tryAgain": "Coba lagi",
+    "chooseAnother": "Pilih berkas lain",
+    "stale": "Deklarasi berubah; tinjau {doc} sekali lagi",
+    "bannerCreate": "Nilai yang dibaca dari {doc}",
+    "bannerUpdate": "Perubahan dari {doc}: {n, plural, one {# kolom} other {# kolom}}",
+    "bannerHint": "Periksa dengan salinan yang diajukan. Tidak ada yang dicatat sampai Anda menyimpan.",
+    "errors": {
+      "document_not_export_declaration": "Dokumen ini bukan {doc} yang diajukan. Pilih {doc} sebagaimana diajukan.",
+      "document_without_shipment": "Dokumen ini belum ditautkan ke pengiriman. Tautkan ke pengiriman, lalu usulkan lagi.",
+      "no_export_declaration_type": "Negara asal pengiriman ini belum memiliki jenis deklarasi ekspor di EximFlow. Catat deklarasi secara manual."
+    },
+    "sections": {
+      "values": "Nilai yang diusulkan",
+      "items": "Barang",
+      "notRead": "Tidak terbaca",
+      "issues": "Pemeriksaan untuk {country}",
+      "mismatches": "Dibandingkan dengan faktur"
+    },
+    "forDocument": "Dibaca dari {name}",
+    "changesFor": "Perubahan pada deklarasi yang dicatat ({name})",
+    "was": "sebelumnya {value}",
+    "item": "Butir {n}",
+    "itemTitle": "Butir {n}: {description}",
+    "marker": {
+      "ai": "Dibaca oleh AI",
+      "checked": "Sudah diperiksa"
+    },
+    "source": "Teks: “{quote}”",
+    "sourcePage": "halaman {page}",
+    "notRead": "Tidak terbaca: {list}",
+    "nothingNotRead": "Semua nilai terbaca.",
+    "noIssues": "Tidak ada yang perlu diperbaiki sebelum menyimpan.",
+    "issue": {
+      "error": "Perbaiki sebelum menyimpan",
+      "warning": "Periksa"
+    },
+    "matches": "Sesuai dengan faktur",
+    "mismatchRow": "{label} — {doc} {declared} · Faktur {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Memblokir",
+      "check": "Periksa"
+    },
+    "holdsIgst": "Menahan pengembalian IGST",
+    "noValue": "tidak dinyatakan",
+    "nothingToChange": "{doc} yang dicatat sudah sesuai dengan berkas ini",
+    "nothingToChangeHint": "Tidak ada yang perlu disimpan. Tutup ini atau pilih berkas lain.",
+    "record": "Periksa dan catat",
+    "recorded": "{doc} {number} dicatat",
+    "recordedNoNumber": "{doc} dicatat",
+    "incentives": "Klaim insentif diperbarui dari {doc} yang dicatat",
+    "seeIncentives": "Lihat klaim insentif",
+    "done": "Selesai",
+    "documentLink": "Buka dokumen",
+    "stillReading": "{doc} masih dibaca. Coba lagi sebentar lagi.",
+    "useExisting": "Atau gunakan {doc} yang sudah diunggah",
+    "readFailed": "Kami tidak dapat membaca berkas ini"
   }
 }

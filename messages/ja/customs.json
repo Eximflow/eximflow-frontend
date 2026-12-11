@@ -464,5 +464,76 @@
     "egm_filed": "輸出完了報告（EGM）提出済み",
     "igst_status": "IGST",
     "ooc_granted": "通関完了"
+  },
+  "sbImport": {
+    "action": "提出済みの{doc}を取り込む",
+    "title": "提出済みの{doc}を取り込む",
+    "description": "提出済みの{doc}（通関業者のPDFまたは税関ポータルの印刷物）をアップロードしてください。内容を読み取り、申告を提案します。保存するまで何も記録されません。",
+    "drop": "{doc}をここにドロップ（PDFまたは画像）",
+    "dropHint": "最大25 MB",
+    "uploading": "{name}をアップロード中…",
+    "reading": "{doc}を読み取り中…",
+    "readingHint": "数秒かかります。この画面を開いたままにするか、値を自分で入力してください。",
+    "typeValues": "代わりに値を入力する",
+    "manualTitle": "書類に値を入力してから、戻って提案してください",
+    "manualHint": "このワークスペースでは書類の読み取りがオフです。書類を新しいタブで開いて{doc}の項目を入力し、ここに戻ってください。",
+    "propose": "申告を提案",
+    "proposing": "提案を作成中…",
+    "tryAgain": "もう一度試す",
+    "chooseAnother": "別のファイルを選ぶ",
+    "stale": "申告が変更されました。{doc}をもう一度確認してください",
+    "bannerCreate": "{doc}から読み取った値",
+    "bannerUpdate": "{doc}からの変更：{n, plural, one {# 項目} other {# 項目}}",
+    "bannerHint": "提出済みの控えと照らして確認してください。保存するまで何も記録されません。",
+    "errors": {
+      "document_not_export_declaration": "この書類は提出済みの{doc}ではありません。提出済みの{doc}を選んでください。",
+      "document_without_shipment": "この書類はまだ貨物に紐づいていません。貨物に紐づけてから、もう一度提案してください。",
+      "no_export_declaration_type": "この貨物の出発国には、EximFlowにまだ輸出申告の種類がありません。申告は手作業で記録してください。"
+    },
+    "sections": {
+      "values": "提案された値",
+      "items": "明細",
+      "notRead": "読み取れなかった項目",
+      "issues": "{country}のチェック",
+      "mismatches": "インボイスとの照合"
+    },
+    "forDocument": "{name}から読み取り",
+    "changesFor": "記録済みの申告への変更（{name}）",
+    "was": "変更前：{value}",
+    "item": "明細{n}",
+    "itemTitle": "明細{n}：{description}",
+    "marker": {
+      "ai": "AIが読み取り",
+      "checked": "確認済み"
+    },
+    "source": "原文：「{quote}」",
+    "sourcePage": "{page}ページ",
+    "notRead": "読み取れなかった項目：{list}",
+    "nothingNotRead": "すべての値を読み取りました。",
+    "noIssues": "保存前に修正する点はありません。",
+    "issue": {
+      "error": "保存前に修正が必要",
+      "warning": "要確認"
+    },
+    "matches": "インボイスと一致しています",
+    "mismatchRow": "{label} — {doc} {declared} · インボイス {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "保存不可",
+      "check": "要確認"
+    },
+    "holdsIgst": "IGST還付を止める",
+    "noValue": "記載なし",
+    "nothingToChange": "記録済みの{doc}はすでにこのファイルと一致しています",
+    "nothingToChangeHint": "保存するものはありません。閉じるか、別のファイルを選んでください。",
+    "record": "確認して記録",
+    "recorded": "{doc} {number} を記録しました",
+    "recordedNoNumber": "{doc}を記録しました",
+    "incentives": "記録した{doc}をもとにインセンティブ請求が更新されます",
+    "seeIncentives": "インセンティブ請求を見る",
+    "done": "完了",
+    "documentLink": "書類を開く",
+    "stillReading": "{doc}はまだ読み取り中です。しばらくしてからもう一度お試しください。",
+    "useExisting": "またはアップロード済みの{doc}を使う",
+    "readFailed": "このファイルを読み取れませんでした"
   }
 }

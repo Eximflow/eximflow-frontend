@@ -312,6 +312,11 @@
       "invoice_value": "Beyan edilen fatura değeri",
       "invoice_currency": "Beyan edilen fatura para birimi",
       "drawback_sr_no": "Drawback seri numarası"
+    },
+    "source": {
+      "declaration": "Shipping bill (SB) {ref} kaynaklı",
+      "person": "Elle girildi",
+      "replaceHint": "Tutar girmek, shipping bill (SB) tutarının ({amount}) yerine geçer; shipping bill'de sonradan yapılan değişiklikler bu tutarı güncellemez."
     }
   },
   "scrip": {

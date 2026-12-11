@@ -155,16 +155,18 @@ interface GenSpec {
   current?: boolean;
   reason?: string;
   subject?: "quotation" | "purchase_order";
+  // #229 out-of-date: the source data changed after issue (paths as the API sends them)
+  stale?: string[];
 }
 
 const GENERATED: GenSpec[] = [
   { key: "0409-pi", ship: "EXP-0409", type: "PI", status: "issued", days: -40, number: "PI/2026/0141" },
   { key: "0409-ci", ship: "EXP-0409", type: "CI", status: "blocked", days: -1, number: "INV/0409/26", template: "ci-en", overrides: { "master.consignee_lines": ["Rhein Chemie Handel GmbH", "Am Sandtorkai 41, 20457 Hamburg, Germany"] } },
-  { key: "0409-pl", ship: "EXP-0409", type: "PL", status: "issued", days: -2, number: "PL/0409/26", template: "pl-en" },
+  { key: "0409-pl", ship: "EXP-0409", type: "PL", status: "issued", days: -2, number: "PL/0409/26", template: "pl-en", stale: ["master.lines.1.quantity", "master.lines"] },
   { key: "0409-si", ship: "EXP-0409", type: "SI", status: "issued", days: -4, number: "SI/0409/26" },
   { key: "0409-vgm", ship: "EXP-0409", type: "VGM", status: "issued", days: -4, number: "VGM/0409/26" },
   { key: "0409-ins", ship: "EXP-0409", type: "INS", status: "proposed", days: -1, number: "INS/0409/26" },
-  { key: "0415-ci", ship: "EXP-0415", type: "CI", status: "issued", days: -13, number: "INV/0415/26", template: "ci-en" },
+  { key: "0415-ci", ship: "EXP-0415", type: "CI", status: "issued", days: -13, number: "INV/0415/26", template: "ci-en", stale: ["master.consignee_lines.0", "master.lines.0.quantity", "master.payment_terms"] },
   { key: "0415-pl", ship: "EXP-0415", type: "PL", status: "issued", days: -13, number: "PL/0415/26", template: "pl-en" },
   { key: "0415-si", ship: "EXP-0415", type: "SI", status: "issued", days: -15, number: "SI/0415/26" },
   { key: "0415-vgm", ship: "EXP-0415", type: "VGM", status: "issued", days: -14, number: "VGM/0415/26" },
@@ -189,13 +191,13 @@ const GENERATED: GenSpec[] = [
     reason: "Buyer asked for their PO number with the amendment suffix on the invoice",
     overrides: { "master.customer_po_number": "SAS/PO/2026/118-A" },
   },
-  { key: "0421-pl", ship: "EXP-0421", type: "PL", status: "issued", days: -8, number: "PL/0421/26", template: "pl-en" },
+  { key: "0421-pl", ship: "EXP-0421", type: "PL", status: "issued", days: -8, number: "PL/0421/26", template: "pl-en", stale: ["master.notify_lines.0"] },
   { key: "0421-ins", ship: "EXP-0421", type: "INS", status: "issued", days: -7, number: "INS/0421/26" },
-  { key: "0402-ci", ship: "EXP-0402", type: "CI", status: "issued", days: -31, number: "INV/0402/26", template: "ci-en" },
+  { key: "0402-ci", ship: "EXP-0402", type: "CI", status: "issued", days: -31, number: "INV/0402/26", template: "ci-en", stale: ["master.pol_name"] },
   { key: "0402-pl", ship: "EXP-0402", type: "PL", status: "issued", days: -31, number: "PL/0402/26", template: "pl-en" },
   { key: "0402-draft", ship: "EXP-0402", type: "DRAFT", status: "issued", days: -28, number: "BOE/0402/26" },
   { key: "0402-cover", ship: "EXP-0402", type: "LC_COVER", status: "issued", days: -28, number: "CVR/0402/26" },
-  { key: "0425-ci", ship: "EXP-0425", type: "CI", status: "issued", days: -1, number: "INV/0425/26", template: "ci-en" },
+  { key: "0425-ci", ship: "EXP-0425", type: "CI", status: "issued", days: -1, number: "INV/0425/26", template: "ci-en", stale: ["master.customer_po_number"] },
   { key: "0425-pl", ship: "EXP-0425", type: "PL", status: "proposed", days: 0, number: "PL/0425/26", template: "pl-en" },
   { key: "0430-ci", ship: "EXP-0430", type: "CI", status: "proposed", days: 0, number: "INV/0430/26", template: "ci-es", locale: "es" },
   { key: "0430-pl", ship: "EXP-0430", type: "PL", status: "proposed", days: 0, number: "PL/0430/26", template: "pl-en" },
@@ -555,8 +557,9 @@ export function buildSeed(now = Date.now()): Seed {
       ai_run_id: null,
       ai_explanation: null,
       issued_at: locked,
-      changed_fields: [],
-      out_of_date: false,
+      changed_fields: g.stale ?? [],
+      out_of_date: !!g.stale,
+      staleness_checked_at: g.stale ? new Date(now - 120_000).toISOString() : null,
       version: 1,
       created_at: created,
     };

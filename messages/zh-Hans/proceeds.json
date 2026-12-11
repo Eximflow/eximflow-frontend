@@ -312,6 +312,11 @@
       "invoice_value": "已申报发票金额",
       "invoice_currency": "已申报发票币种",
       "drawback_sr_no": "出口退还关税序号"
+    },
+    "source": {
+      "declaration": "来自出口报关单 {ref}",
+      "person": "手动输入",
+      "replaceHint": "输入金额将替换报关单上的金额（{amount}）；报关单之后的变更不会更新该金额。"
     }
   },
   "scrip": {

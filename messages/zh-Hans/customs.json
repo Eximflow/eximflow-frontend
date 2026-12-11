@@ -464,5 +464,76 @@
     "egm_filed": "已申报出境（EGM）",
     "igst_status": "IGST",
     "ooc_granted": "已解除监管"
+  },
+  "sbImport": {
+    "action": "导入已提交的{doc}",
+    "title": "导入已提交的{doc}",
+    "description": "上传已提交的{doc}（报关行的 PDF 或海关门户的打印件）。我们会读取并建议报关单内容。在你保存之前不会记录任何内容。",
+    "drop": "将{doc}拖放到此处（PDF 或图片）",
+    "dropHint": "最大 25 MB",
+    "uploading": "正在上传 {name}…",
+    "reading": "正在读取{doc}…",
+    "readingHint": "需要几秒钟。请保持此窗口打开，或自己输入各项值。",
+    "typeValues": "改为自己输入各项值",
+    "manualTitle": "在文档中输入各项值，然后回来提出建议",
+    "manualHint": "此工作区已关闭文档读取。请在新标签页中打开文档，输入{doc}的各个字段，然后回到这里。",
+    "propose": "建议报关单",
+    "proposing": "正在准备建议…",
+    "tryAgain": "重试",
+    "chooseAnother": "选择其他文件",
+    "stale": "报关单已变化；请再次核对{doc}",
+    "bannerCreate": "从{doc}读取的值",
+    "bannerUpdate": "{doc}带来的更改：{n, plural, one {# 个字段} other {# 个字段}}",
+    "bannerHint": "请与已提交的副本核对。在你保存之前不会记录任何内容。",
+    "errors": {
+      "document_not_export_declaration": "此文档不是已提交的{doc}。请选择已提交的{doc}。",
+      "document_without_shipment": "此文档尚未关联到货件。请先关联到货件，再重新提出建议。",
+      "no_export_declaration_type": "此货件的起运国在 EximFlow 中还没有出口报关单类型。请手动记录报关单。"
+    },
+    "sections": {
+      "values": "建议的值",
+      "items": "项目",
+      "notRead": "未读取",
+      "issues": "{country} 的检查",
+      "mismatches": "与发票对比"
+    },
+    "forDocument": "读取自 {name}",
+    "changesFor": "对已记录报关单的更改（{name}）",
+    "was": "原为 {value}",
+    "item": "第 {n} 项",
+    "itemTitle": "第 {n} 项：{description}",
+    "marker": {
+      "ai": "由 AI 读取",
+      "checked": "已核对"
+    },
+    "source": "原文: “{quote}”",
+    "sourcePage": "第 {page} 页",
+    "notRead": "未读取：{list}",
+    "nothingNotRead": "所有值均已读取。",
+    "noIssues": "保存前没有需要修正的内容。",
+    "issue": {
+      "error": "保存前请修正",
+      "warning": "需核对"
+    },
+    "matches": "与发票一致",
+    "mismatchRow": "{label} — {doc} {declared} · 发票 {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "阻止",
+      "check": "需核对"
+    },
+    "holdsIgst": "会延误 IGST 退税",
+    "noValue": "未注明",
+    "nothingToChange": "已记录的{doc}与此文件一致",
+    "nothingToChangeHint": "没有需要保存的内容。请关闭此窗口或选择其他文件。",
+    "record": "核对并记录",
+    "recorded": "已记录{doc} {number}",
+    "recordedNoNumber": "已记录{doc}",
+    "incentives": "激励申请将根据已记录的{doc}更新",
+    "seeIncentives": "查看激励申请",
+    "done": "完成",
+    "documentLink": "打开文档",
+    "stillReading": "{doc}仍在读取中。请稍后再试。",
+    "useExisting": "或使用已上传的{doc}",
+    "readFailed": "无法读取此文件"
   }
 }

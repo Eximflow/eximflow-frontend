@@ -412,7 +412,8 @@
       "gross": "Trọng lượng cả bì",
       "volume": "Thể tích",
       "value": "Giá trị",
-      "marks": "Ký mã hiệu và số hiệu"
+      "marks": "Ký mã hiệu và số hiệu",
+      "taxRate": "Thuế suất"
     },
     "totals": {
       "title": "Tổng cộng",
@@ -440,8 +441,12 @@
       "net_over_gross": "Trọng lượng tịnh lớn hơn trọng lượng cả bì.",
       "negative": "Giá trị này không được âm.",
       "not_a_number": "Nhập một số.",
-      "hs_code_format": "Mã HS có 6 đến 10 chữ số, ví dụ 3204.17 hoặc 32041700."
-    }
+      "hs_code_format": "Mã HS có 6 đến 10 chữ số, ví dụ 3204.17 hoặc 32041700.",
+      "tax_rate_range": "Nhập thuế suất từ 0 đến 100, tối đa 4 chữ số thập phân"
+    },
+    "taxRateLabel": "Thuế suất %",
+    "taxRateHint": "Thuế suất GST, VAT hoặc thuế bán hàng áp dụng cho hàng hóa này tại nước của bạn",
+    "taxRateNotStated": "Chưa nêu"
   },
   "milestones": {
     "addTitle": "Thêm mốc thời gian",
@@ -1021,7 +1026,6 @@
     },
     "marginCosted": "Lợi nhuận theo chi phí đã tính",
     "marginActual": "Lợi nhuận tính đến nay",
-    "needsRate": "Cần tỷ giá",
     "importNote": "Các khoản phải trả của lô nhập khẩu được ghi bằng tay cho đến khi có khoản phải trả từ mua hàng. Tiền đang ở {state}; chuyển từ Đổi trạng thái.",
     "scroll": "Bảng, cuộn ngang"
   },

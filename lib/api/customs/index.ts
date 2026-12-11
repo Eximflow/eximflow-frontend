@@ -16,3 +16,25 @@ export { draftCorrectionNote, resetCorrectionNotes, useDraftCorrectionNote, type
 // --- #228 checklist check
 export * from "./checklist-check";
 export { resetChecklistChecks } from "./checklist-check-mock";
+// --- #253 import the filed shipping bill
+export {
+  EXPORT_DECLARATION_DOCUMENT_TYPE,
+  applyDeclarationPrefill,
+  documentName,
+  lineSourceOf,
+  proposalChangeCount,
+  listUploadedDeclarations,
+  proposeDeclaration,
+  rememberUpload,
+  uploadShipmentId,
+  sourceChecked,
+  sourceOf,
+  useProposeDeclaration,
+  useUploadedDeclarations,
+  type UploadedShippingBill,
+  type DeclarationPrefill,
+  type DeclarationProposal,
+  type DeclarationProposalIssue,
+  type DeclarationProposalMismatch,
+  type DeclarationProposalSource,
+} from "./declaration-proposal";

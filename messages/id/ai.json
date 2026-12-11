@@ -315,6 +315,7 @@
     "on": "Merencanakan dan mengusulkan; apa pun yang keluar menunggu persetujuan kecuali Anda mengizinkannya."
   },
   "approvals": {
+    "outOfDate": "Tidak mutakhir",
     "title": "Menunggu Anda",
     "empty": "Tidak ada yang menunggu Anda.",
     "emptyHint": "Saran baru dari AI muncul di sini saat masuk.",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation}: \"{action}\" kini akan selalu bertanya sebelum mengirim",
       "reported": "Terima kasih, dilaporkan sebagai salah.",
       "demotedToastTo": "{automation}: \"{action}\" kepada {recipient} kini akan selalu bertanya sebelum mengirim"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {# dokumen dalam set terlampir tidak mutakhir} other {# dokumen dalam set terlampir tidak mutakhir}}"
   },
   "runs": {
     "title": "Proses AI",

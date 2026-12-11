@@ -291,6 +291,7 @@
     "done": "Mensaje recuperado. No se envió nada."
   },
   "composer": {
+    "outOfDate": "{name} está desactualizado. Reemítelo primero o envíalo tal cual.",
     "title": "Nuevo mensaje",
     "replyTitle": "Responder",
     "channel": "Canal",

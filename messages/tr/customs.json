@@ -464,5 +464,76 @@
     "egm_filed": "Çıkış bildirildi (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Gümrük yükümlülüğü kalktı"
+  },
+  "sbImport": {
+    "action": "Verilen {doc} belgesini içe aktar",
+    "title": "Verilen {doc} belgesini içe aktar",
+    "description": "{doc} belgesini verildiği haliyle yükleyin (gümrük müşavirinin PDF'i veya gümrük portalı çıktısı). Biz okuyup beyannameyi öneririz. Siz kaydedene kadar hiçbir şey kaydedilmez.",
+    "drop": "{doc} belgesini buraya bırakın (PDF veya görsel)",
+    "dropHint": "En fazla 25 MB",
+    "uploading": "{name} yükleniyor…",
+    "reading": "{doc} okunuyor…",
+    "readingHint": "Birkaç saniye sürer. Bunu açık tutun veya değerleri kendiniz yazın.",
+    "typeValues": "Bunun yerine değerleri yazın",
+    "manualTitle": "Değerleri belgeye yazın, sonra öneri için geri dönün",
+    "manualHint": "Bu çalışma alanında belge okuma kapalı. Belgeyi yeni sekmede açın, {doc} alanlarını yazın, sonra buraya dönün.",
+    "propose": "Beyannameyi öner",
+    "proposing": "Öneri hazırlanıyor…",
+    "tryAgain": "Yeniden dene",
+    "chooseAnother": "Başka bir dosya seç",
+    "stale": "Beyanname değişti; {doc} belgesini yeniden inceleyin",
+    "bannerCreate": "{doc} belgesinden okunan değerler",
+    "bannerUpdate": "{doc} belgesinden gelen değişiklikler: {n, plural, one {# alan} other {# alan}}",
+    "bannerHint": "Verilen nüsha ile karşılaştırın. Siz kaydedene kadar hiçbir şey kaydedilmez.",
+    "errors": {
+      "document_not_export_declaration": "Bu belge verilen {doc} değil. Verilen {doc} belgesini seçin.",
+      "document_without_shipment": "Bu belge henüz bir sevkiyata bağlı değil. Sevkiyata bağlayın, sonra yeniden önerin.",
+      "no_export_declaration_type": "Bu sevkiyatın çıkış ülkesi için EximFlow'da henüz bir ihracat beyannamesi türü yok. Beyannameyi elle kaydedin."
+    },
+    "sections": {
+      "values": "Önerilen değerler",
+      "items": "Kalemler",
+      "notRead": "Okunmadı",
+      "issues": "{country} için kontroller",
+      "mismatches": "Faturayla karşılaştırma"
+    },
+    "forDocument": "{name} dosyasından okundu",
+    "changesFor": "Kayıtlı beyannamedeki değişiklikler ({name})",
+    "was": "önceki değer {value}",
+    "item": "Kalem {n}",
+    "itemTitle": "Kalem {n}: {description}",
+    "marker": {
+      "ai": "Yapay zekâ okudu",
+      "checked": "Kontrol edildi"
+    },
+    "source": "Metin: “{quote}”",
+    "sourcePage": "sayfa {page}",
+    "notRead": "Okunmadı: {list}",
+    "nothingNotRead": "Tüm değerler okundu.",
+    "noIssues": "Kaydetmeden önce düzeltilecek bir şey yok.",
+    "issue": {
+      "error": "Kaydetmeden önce düzeltin",
+      "warning": "Kontrol edin"
+    },
+    "matches": "Faturayla uyuşuyor",
+    "mismatchRow": "{label} — {doc} {declared} · Fatura {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Engelliyor",
+      "check": "Kontrol edin"
+    },
+    "holdsIgst": "IGST iadesini geciktirir",
+    "noValue": "belirtilmemiş",
+    "nothingToChange": "Kayıtlı {doc} bu dosyayla zaten uyuşuyor",
+    "nothingToChangeHint": "Kaydedilecek bir şey yok. Bunu kapatın veya başka bir dosya seçin.",
+    "record": "Kontrol et ve kaydet",
+    "recorded": "{doc} {number} kaydedildi",
+    "recordedNoNumber": "{doc} kaydedildi",
+    "incentives": "Teşvik talepleri kaydedilen {doc} belgesinden güncellenir",
+    "seeIncentives": "Teşvik taleplerini gör",
+    "done": "Tamam",
+    "documentLink": "Belgeyi aç",
+    "stillReading": "{doc} hâlâ okunuyor. Birazdan yeniden deneyin.",
+    "useExisting": "Veya daha önce yüklenmiş bir {doc} kullanın",
+    "readFailed": "Bu dosya okunamadı"
   }
 }

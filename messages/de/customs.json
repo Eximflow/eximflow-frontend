@@ -464,5 +464,76 @@
     "egm_filed": "Ausgang angemeldet (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Zollamtlich freigegeben"
+  },
+  "sbImport": {
+    "action": "{doc} (abgegeben) importieren",
+    "title": "Abgegebene {doc} importieren",
+    "description": "Laden Sie die {doc} so hoch, wie sie abgegeben wurde (PDF des Zollagenten oder ICEGATE-Ausdruck). Wir lesen sie und schlagen die Anmeldung vor. Erst mit Ihrem Speichern wird etwas erfasst.",
+    "drop": "{doc} hier ablegen (PDF oder Bild)",
+    "dropHint": "Bis 25 MB",
+    "uploading": "{name} wird hochgeladen…",
+    "reading": "{doc} wird gelesen…",
+    "readingHint": "Das dauert einige Sekunden. Lassen Sie dieses Fenster offen oder tippen Sie die Werte selbst ein.",
+    "typeValues": "Stattdessen Werte eintippen",
+    "manualTitle": "Tippen Sie die Werte im Dokument ein und kommen Sie dann zum Vorschlag zurück",
+    "manualHint": "Die Dokumentenerkennung ist für diesen Arbeitsbereich aus. Öffnen Sie das Dokument in einem neuen Tab, tippen Sie die Felder der {doc} ein und kommen Sie dann hierher zurück.",
+    "propose": "Anmeldung vorschlagen",
+    "proposing": "Vorschlag wird erstellt…",
+    "tryAgain": "Erneut versuchen",
+    "chooseAnother": "Andere Datei wählen",
+    "stale": "Die Anmeldung hat sich geändert; prüfen Sie die {doc} noch einmal",
+    "bannerCreate": "Aus der {doc} gelesene Werte",
+    "bannerUpdate": "Änderungen aus der {doc}: {n, plural, one {# Feld} other {# Felder}}",
+    "bannerHint": "Prüfen Sie sie anhand der abgegebenen Kopie. Erst mit Ihrem Speichern wird etwas erfasst.",
+    "errors": {
+      "document_not_export_declaration": "Dieses Dokument ist nicht die abgegebene {doc}. Wählen Sie die {doc} wie abgegeben.",
+      "document_without_shipment": "Dieses Dokument ist noch keiner Sendung zugeordnet. Ordnen Sie es der Sendung zu und schlagen Sie dann erneut vor.",
+      "no_export_declaration_type": "Für das Abgangsland dieser Sendung gibt es in EximFlow noch keinen Typ für die Ausfuhranmeldung. Erfassen Sie die Anmeldung von Hand."
+    },
+    "sections": {
+      "values": "Vorgeschlagene Werte",
+      "items": "Positionen",
+      "notRead": "Nicht gelesen",
+      "issues": "Prüfungen für {country}",
+      "mismatches": "Abgleich mit der Rechnung"
+    },
+    "forDocument": "Gelesen aus {name}",
+    "changesFor": "Änderungen an der erfassten Anmeldung ({name})",
+    "was": "war {value}",
+    "item": "Position {n}",
+    "itemTitle": "Position {n}: {description}",
+    "marker": {
+      "ai": "Von KI gelesen",
+      "checked": "Geprüft"
+    },
+    "source": "„{quote}“",
+    "sourcePage": "Seite {page}",
+    "notRead": "Nicht gelesen: {list}",
+    "nothingNotRead": "Alle Werte wurden gelesen.",
+    "noIssues": "Vor dem Speichern ist nichts zu beheben.",
+    "issue": {
+      "error": "Vor dem Speichern beheben",
+      "warning": "Prüfen"
+    },
+    "matches": "Stimmt mit der Rechnung überein",
+    "mismatchRow": "{label} — {doc} {declared} · Rechnung {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Blockierend",
+      "check": "Prüfen"
+    },
+    "holdsIgst": "Hält die IGST-Erstattung auf",
+    "noValue": "nicht angegeben",
+    "nothingToChange": "Die erfasste {doc} stimmt bereits mit dieser Datei überein",
+    "nothingToChangeHint": "Es gibt nichts zu speichern. Schließen Sie dieses Fenster oder wählen Sie eine andere Datei.",
+    "record": "Prüfen und erfassen",
+    "recorded": "{doc} {number} erfasst",
+    "recordedNoNumber": "{doc} erfasst",
+    "incentives": "Die Anreize werden aus der erfassten {doc} aktualisiert",
+    "seeIncentives": "Anreizansprüche ansehen",
+    "done": "Fertig",
+    "documentLink": "Dokument öffnen",
+    "stillReading": "Die {doc} wird noch gelesen. Versuchen Sie es gleich noch einmal.",
+    "useExisting": "Oder eine bereits hochgeladene {doc} verwenden",
+    "readFailed": "Diese Datei konnte nicht gelesen werden"
   }
 }

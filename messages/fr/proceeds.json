@@ -312,6 +312,11 @@
       "invoice_value": "Valeur de facture déclarée",
       "invoice_currency": "Devise de facture déclarée",
       "drawback_sr_no": "Numéro de série drawback"
+    },
+    "source": {
+      "declaration": "D'après le shipping bill {ref}",
+      "person": "Saisi",
+      "replaceHint": "Saisir un montant remplace celui du shipping bill ({amount}) ; les modifications ultérieures du shipping bill ne le mettront pas à jour."
     }
   },
   "scrip": {

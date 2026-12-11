@@ -129,7 +129,8 @@
     "onHold": "Ditahan",
     "create": "Buat ruang kerja",
     "switched": "Beralih ke {name}",
-    "switchFailed": "Tidak dapat beralih ke {name}. Coba lagi."
+    "switchFailed": "Tidak dapat beralih ke {name}. Coba lagi.",
+    "demoFallback": "Masuk sebagai pemilik: peran {role} tidak ada di ruang kerja demo ini"
   },
   "topbar": {
     "breadcrumb": "Navigasi remah roti",

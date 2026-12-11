@@ -159,7 +159,11 @@
     "destinationCountry": "仕向国",
     "destinationPort": "荷揚港",
     "notes": "メモ",
-    "source": "取得元"
+    "source": "取得元",
+    "taxRate": "税率",
+    "taxRatePct": "税率 %",
+    "taxRateNotStated": "未記載",
+    "taxRateRange": "0〜100の税率を、小数点以下4桁まで入力してください"
   },
   "tabs": {
     "overview": "概要",
@@ -627,6 +631,9 @@
     "toConfirm": "確定待ち"
   },
   "quotation": {
+    "fromApproval": "Purserで下書きし、承認画面で承認済み",
+    "fromPurserMark": "Purserで下書き",
+    "openApproval": "承認を開く",
     "revision": "改定 {n}",
     "addLines": "見積の価格を設定するため、明細を追加してください。",
     "byAmount": "金額",

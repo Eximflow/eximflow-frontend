@@ -464,5 +464,76 @@
     "egm_filed": "قُدّم الخروج (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "خارج الرقابة الجمركية"
+  },
+  "sbImport": {
+    "action": "استيراد {doc} المُقدَّم",
+    "title": "استيراد {doc} المُقدَّم",
+    "description": "ارفع {doc} كما قُدِّم (ملف PDF من المخلّص الجمركي أو نسخة مطبوعة من بوابة الجمارك). نقرؤه ونقترح البيان الجمركي. لا يُسجَّل شيء حتى تحفظ.",
+    "drop": "أفلت {doc} هنا (PDF أو صورة)",
+    "dropHint": "حتى 25 ميغابايت",
+    "uploading": "جارٍ رفع {name}…",
+    "reading": "جارٍ قراءة {doc}…",
+    "readingHint": "يستغرق ذلك بضع ثوانٍ. أبقِ هذه النافذة مفتوحة، أو اكتب القيم بنفسك.",
+    "typeValues": "اكتب القيم بدلًا من ذلك",
+    "manualTitle": "اكتب القيم في المستند، ثم عُد للاقتراح",
+    "manualHint": "قراءة المستندات متوقفة في مساحة العمل هذه. افتح المستند في علامة تبويب جديدة، واكتب حقول {doc}، ثم عُد إلى هنا.",
+    "propose": "اقترح البيان",
+    "proposing": "جارٍ تجهيز الاقتراح…",
+    "tryAgain": "أعد المحاولة",
+    "chooseAnother": "اختر ملفًا آخر",
+    "stale": "تغيّر البيان؛ راجع {doc} مرة أخرى",
+    "bannerCreate": "قيم قُرئت من {doc}",
+    "bannerUpdate": "التغييرات من {doc}: {n, plural, one {حقل واحد} two {حقلان} few {# حقول} many {# حقلًا} other {# حقل}}",
+    "bannerHint": "قارنها بالنسخة المُقدَّمة. لا يُسجَّل شيء حتى تحفظ.",
+    "errors": {
+      "document_not_export_declaration": "هذا المستند ليس {doc} المُقدَّم. اختر {doc} كما قُدِّم.",
+      "document_without_shipment": "هذا المستند غير مرتبط بشحنة بعد. اربطه بالشحنة ثم اقترح مرة أخرى.",
+      "no_export_declaration_type": "بلد انطلاق هذه الشحنة ليس لديه نوع بيان تصدير في EximFlow بعد. سجّل البيان يدويًا."
+    },
+    "sections": {
+      "values": "القيم المقترحة",
+      "items": "البنود",
+      "notRead": "لم يُقرأ",
+      "issues": "فحوصات {country}",
+      "mismatches": "المقارنة مع الفاتورة"
+    },
+    "forDocument": "مقروء من {name}",
+    "changesFor": "تغييرات على البيان المسجَّل ({name})",
+    "was": "كان {value}",
+    "item": "البند {n}",
+    "itemTitle": "البند {n}: {description}",
+    "marker": {
+      "ai": "قرأه الذكاء الاصطناعي",
+      "checked": "تمت المراجعة"
+    },
+    "source": "«{quote}»",
+    "sourcePage": "الصفحة {page}",
+    "notRead": "لم يُقرأ: {list}",
+    "nothingNotRead": "قُرئت كل القيم.",
+    "noIssues": "لا شيء يحتاج إلى تصحيح قبل الحفظ.",
+    "issue": {
+      "error": "صحّح قبل الحفظ",
+      "warning": "للمراجعة"
+    },
+    "matches": "يطابق الفاتورة",
+    "mismatchRow": "{label} — {doc} {declared} · الفاتورة {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "مانع",
+      "check": "للمراجعة"
+    },
+    "holdsIgst": "يعطّل استرداد IGST",
+    "noValue": "غير مذكور",
+    "nothingToChange": "{doc} المسجَّل يطابق هذا الملف بالفعل",
+    "nothingToChangeHint": "لا يوجد ما يُحفظ. أغلق هذه النافذة أو اختر ملفًا آخر.",
+    "record": "راجع وسجّل",
+    "recorded": "سُجّل {doc} {number}",
+    "recordedNoNumber": "سُجّل {doc}",
+    "incentives": "تُحدَّث مطالبات الحوافز من {doc} المسجَّل",
+    "seeIncentives": "عرض مطالبات الحوافز",
+    "done": "تم",
+    "documentLink": "افتح المستند",
+    "stillReading": "ما زال {doc} قيد القراءة. حاول مرة أخرى بعد قليل.",
+    "useExisting": "أو استخدم {doc} مرفوعًا من قبل",
+    "readFailed": "تعذّرت قراءة هذا الملف"
   }
 }
