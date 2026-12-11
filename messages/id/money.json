@@ -562,10 +562,10 @@
       "other": "Lainnya"
     },
     "reasons": {
+      "money_track_open": "Pembayaran belum diterima sepenuhnya",
       "invoice_unpaid": "Faktur belum dibayar",
       "incentive_not_credited": "Insentif sudah diklaim, belum dikreditkan",
-      "costs_not_billed": "Biaya belum ditagihkan",
-      "shipment_open": "Pengiriman belum ditutup",
+      "actual_missing": "Biaya belum ditagihkan",
       "other": "Item lain yang masih terbuka"
     },
     "fxGain": "Laba kurs",

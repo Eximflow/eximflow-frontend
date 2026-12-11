@@ -562,10 +562,10 @@
       "other": "Khác"
     },
     "reasons": {
+      "money_track_open": "Chưa thu đủ tiền",
       "invoice_unpaid": "Hóa đơn chưa được thanh toán",
       "incentive_not_credited": "Ưu đãi đã yêu cầu, chưa được ghi có",
-      "costs_not_billed": "Chi phí chưa được lập hóa đơn",
-      "shipment_open": "Lô hàng chưa đóng",
+      "actual_missing": "Chi phí chưa được lập hóa đơn",
       "other": "Các mục khác vẫn còn mở"
     },
     "fxGain": "Lãi tỷ giá",

@@ -562,10 +562,10 @@
       "other": "أخرى"
     },
     "reasons": {
+      "money_track_open": "لم يُستلم المبلغ كاملاً بعد",
       "invoice_unpaid": "فواتير لم تُسدَّد بعد",
       "incentive_not_credited": "حوافز تمت المطالبة بها ولم تُقيَّد بعد",
-      "costs_not_billed": "تكاليف لم تُفوتَر بعد",
-      "shipment_open": "الشحنة لم تُغلق",
+      "actual_missing": "تكاليف لم تُفوتَر بعد",
       "other": "بنود أخرى لا تزال مفتوحة"
     },
     "fxGain": "ربح الصرف",

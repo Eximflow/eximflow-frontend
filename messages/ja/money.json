@@ -562,10 +562,10 @@
       "other": "その他"
     },
     "reasons": {
+      "money_track_open": "入金がまだ完了していません",
       "invoice_unpaid": "未払いの請求書があります",
       "incentive_not_credited": "請求済みでまだ入金されていないインセンティブがあります",
-      "costs_not_billed": "まだ請求されていない費用があります",
-      "shipment_open": "出荷がまだ完了していません",
+      "actual_missing": "まだ請求されていない費用があります",
       "other": "ほかにも未完了の項目があります"
     },
     "fxGain": "為替差益",

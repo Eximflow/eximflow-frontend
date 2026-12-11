@@ -562,17 +562,17 @@
       "other": "Lain-lain"
     },
     "reasons": {
+      "money_track_open": "Wang belum diterima sepenuhnya",
       "invoice_unpaid": "Invois masih belum dibayar",
       "incentive_not_credited": "Insentif telah dituntut, belum dikreditkan",
-      "costs_not_billed": "Kos belum dibilkan",
-      "shipment_open": "Penghantaran belum ditutup",
+      "actual_missing": "Kos belum dibilkan",
       "other": "Perkara lain yang masih terbuka"
     },
     "fxGain": "Untung pertukaran",
     "fxLoss": "Rugi pertukaran",
     "unconverted": "Sesetengah jumlah belum ada kadar pertukaran dan tidak dimasukkan dalam angka ini.",
     "summary": {
-      "title": "Margin untung",
+      "title": "Margin",
       "openFull": "Buka margin penuh",
       "empty": "Margin muncul sebaik sahaja penghantaran diinvois."
     }

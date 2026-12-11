@@ -543,10 +543,10 @@
       "other": "Altro"
     },
     "reasons": {
+      "money_track_open": "Incasso non ancora completo",
       "invoice_unpaid": "Fatture ancora non pagate",
       "incentive_not_credited": "Incentivi richiesti, non ancora accreditati",
-      "costs_not_billed": "Costi non ancora fatturati",
-      "shipment_open": "Spedizione non chiusa",
+      "actual_missing": "Costi non ancora fatturati",
       "other": "Altre voci ancora aperte"
     },
     "fxGain": "Utile su cambi",

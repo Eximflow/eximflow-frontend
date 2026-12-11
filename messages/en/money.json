@@ -562,10 +562,10 @@
       "other": "Other"
     },
     "reasons": {
+      "money_track_open": "Money not fully received yet",
       "invoice_unpaid": "Invoices still unpaid",
       "incentive_not_credited": "Incentives claimed, not yet credited",
-      "costs_not_billed": "Costs not billed yet",
-      "shipment_open": "Shipment not closed",
+      "actual_missing": "Costs not billed yet",
       "other": "Other items still open"
     },
     "fxGain": "Exchange gain",

@@ -562,10 +562,10 @@
       "other": "Diğer"
     },
     "reasons": {
+      "money_track_open": "Tahsilat henüz tamamlanmadı",
       "invoice_unpaid": "Hâlâ ödenmemiş faturalar",
       "incentive_not_credited": "Talep edilen, henüz hesaba geçmemiş teşvikler",
-      "costs_not_billed": "Henüz faturalanmamış maliyetler",
-      "shipment_open": "Sevkiyat kapatılmadı",
+      "actual_missing": "Henüz faturalanmamış maliyetler",
       "other": "Hâlâ açık olan diğer kalemler"
     },
     "fxGain": "Kur kazancı",

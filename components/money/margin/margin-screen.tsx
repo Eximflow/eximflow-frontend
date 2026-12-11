@@ -5,12 +5,11 @@ import { useBreadcrumb } from "@/components/shell/shell-context";
 import Link from "next/link";
 import { ErrorPanel } from "@/components/patterns";
 import { PageBody, PageHeader } from "@/components/shell/panel";
-import { Banner, Card, EmptyState, HiddenForRole, MoneyText, Select, Skeleton } from "@/components/ui";
+import { Banner, Callout, Card, EmptyState, HiddenForRole, MoneyText, Select, Skeleton } from "@/components/ui";
 import { marginVariance, useSalesOrderMargin, useShipmentMargin, useShipmentRefs, type MarginLine, type MarginRead } from "@/lib/api/payments";
 import * as D from "@/lib/api/payments/decimal";
 import { cn } from "@/lib/cn";
 import { formatNumber } from "@/lib/format";
-import { Callout } from "@/components/ui";
 import { MoneyTabs, useMoneyAccess, useMoneyT, useSetParams, useUrlFlag } from "../shared";
 
 export function MarginScreen() {
@@ -54,7 +53,7 @@ export function MarginScreen() {
 /** The margin panel (also linkable from the shipment's Money tab by URL: /payments/margin?shipment=<id>). */
 export function ShipmentMarginPanel({ shipmentId }: { shipmentId: string }) {
   const { canRead } = useMoneyAccess();
-  const q = useShipmentMargin(shipmentId);
+  const q = useShipmentMargin(shipmentId, { enabled: canRead });
   return <MarginView q={q} canRead={canRead} />;
 }
 
@@ -63,9 +62,15 @@ type MarginQuery = { data: MarginRead | undefined; error: unknown; refetch: () =
 function MarginView({ q, canRead }: { q: MarginQuery; canRead: boolean }) {
   const t = useMoneyT();
   const m = q.data;
+  if (!canRead)
+    return (
+      <Card className="flex items-center justify-center p-10">
+        <HiddenForRole />
+      </Card>
+    );
   if (q.error) return <ErrorPanel error={q.error as Error} onRetry={() => q.refetch()} />;
   if (!m) return <Skeleton className="h-80 w-full" />;
-  if (!m.amounts_visible || !canRead)
+  if (!m.amounts_visible)
     return (
       <Card className="flex items-center justify-center p-10">
         <HiddenForRole />
@@ -84,7 +89,15 @@ function MarginView({ q, canRead }: { q: MarginQuery; canRead: boolean }) {
   );
 }
 
-const REASONS = ["invoice_unpaid", "incentive_not_credited", "costs_not_billed", "shipment_open"] as const;
+/** The codes the API sends (backend MARGIN_PROVISIONAL_REASONS); older names map onto them. */
+const REASON_KEY: Record<string, "money_track_open" | "invoice_unpaid" | "incentive_not_credited" | "actual_missing"> = {
+  money_track_open: "money_track_open",
+  shipment_open: "money_track_open",
+  invoice_unpaid: "invoice_unpaid",
+  incentive_not_credited: "incentive_not_credited",
+  actual_missing: "actual_missing",
+  costs_not_billed: "actual_missing",
+};
 
 /** The warn banner (why "actual" is not final) and the note for amounts that have no exchange rate yet. */
 function MarginNotes({ m }: { m: MarginRead }) {
@@ -97,8 +110,8 @@ function MarginNotes({ m }: { m: MarginRead }) {
             <p className="m-0">{t("margin.provisional")}</p>
             {m.provisional_reasons.length > 0 && (
               <ul className="m-0 mt-1 list-disc ps-5">
-                {m.provisional_reasons.map((r) => (
-                  <li key={r}>{(REASONS as readonly string[]).includes(r) ? t(`margin.reasons.${r as (typeof REASONS)[number]}`) : t("margin.reasons.other")}</li>
+                {[...new Set(m.provisional_reasons.map((r) => REASON_KEY[r] ?? "other"))].map((k) => (
+                  <li key={k}>{t(`margin.reasons.${k}`)}</li>
                 ))}
               </ul>
             )}
@@ -110,17 +123,22 @@ function MarginNotes({ m }: { m: MarginRead }) {
   );
 }
 
-/** One line's name: the exchange line is a gain or a loss by its kind. */
+/** One line's name: the exchange line is a gain or a loss by its kind, and neutral until it has an amount. */
 function useLineLabel() {
   const t = useMoneyT();
-  return (l: Pick<MarginLine, "key" | "kind">) => (l.key === "fx" ? t(l.kind === "income" ? "margin.fxGain" : "margin.fxLoss") : t(`margin.lines.${l.key}`));
+  return (l: Pick<MarginLine, "key" | "kind" | "actual">) => {
+    if (l.key !== "fx") return t(`margin.lines.${l.key}`);
+    if (l.actual === null || D.isZero(l.actual)) return t("margin.lines.fx");
+    return t(l.kind === "income" ? "margin.fxGain" : "margin.fxLoss");
+  };
 }
 
 /**
  * The margin at a glance for the shipment's Money tab (SHP-03i) and the sales order's Payments tab (SO-02f):
  * costed and actual margin as the API worked them out, why it is provisional, and a link to the full screen.
+ * `hideUnconverted`: the host already shows its own no-exchange-rate warning.
  */
-export function MarginSummary({ subject, id, enabled = true }: { subject: "shipment" | "sales_order"; id: string; enabled?: boolean }) {
+export function MarginSummary({ subject, id, enabled = true, bare = false, hideUnconverted = false }: { subject: "shipment" | "sales_order"; id: string; enabled?: boolean; bare?: boolean; hideUnconverted?: boolean }) {
   const t = useMoneyT();
   const { canRead } = useMoneyAccess();
   const shipmentQ = useShipmentMargin(subject === "shipment" ? id : null, { enabled: enabled && canRead });
@@ -129,8 +147,8 @@ export function MarginSummary({ subject, id, enabled = true }: { subject: "shipm
   const m = q.data;
   return (
     <section aria-label={t("margin.summary.title")} data-testid="margin-summary" className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="m-0 text-[14px] font-semibold text-ink">{t("margin.summary.title")}</h3>
+      <div className={cn("flex flex-wrap items-center justify-between gap-2", bare && "justify-end empty:hidden")}>
+        {!bare && <h3 className="m-0 text-[14px] font-semibold text-ink">{t("margin.summary.title")}</h3>}
         {subject === "shipment" && canRead && (
           <Link href={`/payments/margin?shipment=${encodeURIComponent(id)}`} className="hit-y inline-flex h-9 items-center text-[13px] font-medium text-action hover:underline touch:h-11">
             {t("margin.summary.openFull")}
@@ -145,11 +163,11 @@ export function MarginSummary({ subject, id, enabled = true }: { subject: "shipm
         <Skeleton className="h-24 w-full" />
       ) : !m.amounts_visible ? (
         <HiddenForRole />
-      ) : m.lines.length === 0 ? (
+      ) : m.costed_margin === null && m.actual_margin === null ? (
         <p className="m-0 text-[13px] text-ink-4">{t("margin.summary.empty")}</p>
       ) : (
         <>
-          <MarginNotes m={m} />
+          <MarginNotes m={hideUnconverted ? { ...m, unconverted: false } : m} />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <MarginTile label={t("margin.costedMargin")} amount={m.costed_margin_pct} money={m.costed_margin} currency={m.currency} />
             <MarginTile label={t("margin.actualMargin")} amount={m.actual_margin_pct} money={m.actual_margin} currency={m.currency} compare={m.costed_margin_pct} />
@@ -166,8 +184,8 @@ function MarginTile({ label, amount, money, currency, compare }: { label: string
   return (
     <Card className="flex flex-col gap-1 p-4">
       <span className="text-[12.5px] font-medium text-ink-4">{label}</span>
-      <span className="text-[24px] font-semibold tabular-nums tracking-[-0.015em]">{amount ? `${formatNumber(amount, 2)}%` : "—"}</span>
-      {money && <MoneyText amount={money} currency={currency} size="sm" className="text-ink-3" />}
+      <span className={cn("text-[24px] font-semibold tabular-nums tracking-[-0.015em]", amount && D.isNegative(amount) && "text-block-ink")}>{amount ? `${formatNumber(amount, 2)}%` : "—"}</span>
+      {money && <MoneyText amount={money} currency={currency} size="sm" className={D.isNegative(money) ? "text-block-ink" : "text-ink-3"} />}
       {delta && !D.isZero(delta) && (
         <span className={cn("text-[12px] font-medium tabular-nums", D.isNegative(delta) ? "text-block-ink" : "text-ok-ink")}>
           {t("margin.vsCosted", { points: `${D.isNegative(delta) ? "" : "+"}${formatNumber(delta, 2)}` })}

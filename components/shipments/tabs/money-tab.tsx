@@ -12,6 +12,7 @@ import { moneyTab, relatedHref, useShipmentCosts, useShipmentInvoices } from "@/
 import { dec } from "@/lib/api/shipments/logic";
 import { looseT, useShipLabels, useShipT } from "../i18n";
 import { useShipmentRecord } from "../record/context";
+import { useMoneyT as useMarginT } from "@/components/money/shared";
 import { MarginSummary } from "@/components/money/margin/margin-screen";
 import { Section, SectionState, TabTitle } from "./section";
 
@@ -30,6 +31,7 @@ function Totals({ items, empty, tone }: { items: M[]; empty: string; tone?: "war
 
 export function MoneyTab() {
   const t = useShipT();
+  const tm = useMarginT();
   const L = useShipLabels();
   const l = looseT(t);
   const ctx = useShipmentRecord();
@@ -206,9 +208,9 @@ export function MoneyTab() {
       </Section>
 
       {!isImport && (
-        <div className="rounded-card border border-hairline bg-panel p-4 shadow-raise md:p-5">
-          <MarginSummary subject="shipment" id={ctx.id} />
-        </div>
+        <Section title={tm("margin.summary.title")}>
+          <MarginSummary subject="shipment" id={ctx.id} bare hideUnconverted />
+        </Section>
       )}
     </div>
   );

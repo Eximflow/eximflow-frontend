@@ -6,6 +6,8 @@ import { setApiMode } from "@/lib/api/core/config";
 import type { Schema } from "@/lib/api/core/typed";
 import { paymentsApi } from "@/lib/api/payments";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
+import * as D from "@/lib/api/payments/decimal";
+import { combineMargins } from "@/lib/api/payments/mock/p1";
 import { SALES_ORDERS, SHIPMENTS } from "@/lib/api/payments/mock/directory";
 import { MarginScreen, MarginSummary, ShipmentMarginPanel } from "../margin-screen";
 
@@ -89,13 +91,37 @@ describe("ac1 http mode: the margin screen reads get_shipment_margin", () => {
   });
 });
 
+describe("fx label and negative margin", () => {
+  it("uses the neutral exchange label until the line has an amount", async () => {
+    reply = margin({ lines: [{ key: "fx", label: "FX", kind: "cost", costed: "0.00", actual: null }] });
+    renderIt(<ShipmentMarginPanel shipmentId="s1" />);
+    await waitFor(() => expect(screen.getAllByText("Exchange gain or loss").length).toBeGreaterThan(0));
+    expect(screen.queryByText("Exchange loss")).toBeNull();
+  });
+
+  it("shows a negative margin in the block colour", async () => {
+    reply = margin({ actual_margin_pct: "-3.50", actual_margin: "-1500.00" });
+    renderIt(<ShipmentMarginPanel shipmentId="s1" />);
+    const pct = await screen.findByText(/3\.50%/);
+    expect(pct.className).toContain("text-block-ink");
+  });
+
+  it("without finance access the full screen asks for nothing and reads Hidden for your role", async () => {
+    perms.value = [];
+    renderIt(<ShipmentMarginPanel shipmentId="s1" />);
+    expect(await screen.findByText(/Hidden for your role/)).toBeTruthy();
+    expect(requests).toHaveLength(0);
+  });
+});
+
 describe("ac2 provisional results list the reasons in plain words", () => {
-  it("shows a warn banner with a label per reason code", async () => {
-    reply = margin({ provisional: true, provisional_reasons: ["invoice_unpaid", "incentive_not_credited", "costs_not_billed", "shipment_open"] });
+  it("shows a warn banner with a label per backend reason code, and the fallback once for unknown codes", async () => {
+    reply = margin({ provisional: true, provisional_reasons: ["money_track_open", "invoice_unpaid", "incentive_not_credited", "actual_missing", "foo", "bar"] });
     renderIt(<ShipmentMarginPanel shipmentId="s1" />);
     const banner = await screen.findByTestId("margin-provisional");
-    for (const label of ["Invoices still unpaid", "Incentives claimed, not yet credited", "Costs not billed yet", "Shipment not closed"]) expect(banner.textContent).toContain(label);
-    expect(banner.textContent).not.toContain("invoice_unpaid");
+    for (const label of ["Money not fully received yet", "Invoices still unpaid", "Incentives claimed, not yet credited", "Costs not billed yet"]) expect(banner.textContent).toContain(label);
+    expect(banner.textContent).not.toContain("actual_missing");
+    expect(banner.textContent?.split("Other items still open").length).toBe(2);
   });
 
   it("shows no banner when the result is final", async () => {
@@ -122,7 +148,8 @@ describe("ac3 a sales order shows the order margin from get_sales_order_margin",
   });
 
   it("says so when there is nothing to work out yet", async () => {
-    reply = margin({ subject_type: "sales_order", lines: [], costed_margin: null, actual_margin: null, costed_margin_pct: null, actual_margin_pct: null, provisional: true, provisional_reasons: ["shipment_open"] });
+    const keys = ["revenue", "product_cost", "freight", "customs_broker", "inland", "insurance", "inspection", "bank_charges", "fx", "incentives", "other"] as const;
+    reply = margin({ subject_type: "sales_order", lines: keys.map((key) => ({ key, label: key, kind: "cost" as const, costed: null, actual: null })), costed_margin: null, actual_margin: null, costed_margin_pct: null, actual_margin_pct: null, provisional: true, provisional_reasons: ["money_track_open"] });
     renderIt(<MarginSummary subject="sales_order" id="o1" />);
     expect(await screen.findByText("The margin appears once a shipment is invoiced.")).toBeTruthy();
   });
@@ -170,7 +197,25 @@ describe("ac5 mock mode returns the generated shape", () => {
     const m = await paymentsApi.salesOrderMargin(order.id);
     expect(m.subject_type).toBe("sales_order");
     expect(m.subject_id).toBe(order.id);
-    expect(m.lines.length).toBeGreaterThan(0);
+    expect(m.lines.map((l) => l.key)).toHaveLength(11);
+    const parts = await Promise.all(SHIPMENTS.filter((x) => x.sales_order_id === order.id).map((x) => paymentsApi.shipmentMargin(x.id)));
+    const sum = (key: string) => D.sum(parts.map((p) => p.lines.find((l) => l.key === key)!.actual!));
+    expect(m.lines.find((l) => l.key === "revenue")!.actual).toBe(D.roundMoney(sum("revenue"), m.currency));
+  });
+
+  it("an order without shipments answers every line with no amounts", async () => {
+    const order = SALES_ORDERS.find((o) => !SHIPMENTS.some((s) => s.sales_order_id === o.id))!;
+    const m = await paymentsApi.salesOrderMargin(order.id);
+    expect(m.lines).toHaveLength(11);
+    expect(m.lines.every((l) => l.costed === null && l.actual === null)).toBe(true);
+    expect(m.actual_margin).toBeNull();
+  });
+
+  it("adds the exchange line signed: a gain on one shipment against a loss on another", () => {
+    const part = (kind: "income" | "cost", actual: string): Margin => margin({ lines: [{ key: "fx", label: "FX", kind, costed: "0.00", actual }] });
+    const net = (a: Margin[]) => combineMargins("o1", a).lines.find((l) => l.key === "fx")!;
+    expect(net([part("income", "90.00"), part("cost", "120.00")])).toMatchObject({ kind: "cost", actual: "30.00" });
+    expect(net([part("income", "100.00"), part("cost", "40.00")])).toMatchObject({ kind: "income", actual: "60.00" });
   });
 
   it("the screen shows the first shipment's margin", async () => {

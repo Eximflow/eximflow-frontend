@@ -562,10 +562,10 @@
       "other": "Outro"
     },
     "reasons": {
+      "money_track_open": "Recebimento ainda não concluído",
       "invoice_unpaid": "Faturas ainda não pagas",
       "incentive_not_credited": "Incentivos solicitados, ainda não creditados",
-      "costs_not_billed": "Custos ainda não faturados",
-      "shipment_open": "Embarque não encerrado",
+      "actual_missing": "Custos ainda não faturados",
       "other": "Outros itens ainda em aberto"
     },
     "fxGain": "Ganho cambial",

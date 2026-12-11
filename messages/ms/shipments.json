@@ -1021,7 +1021,6 @@
     },
     "marginCosted": "Margin seperti yang dikira",
     "marginActual": "Margin setakat ini",
-    "needsRate": "Perlukan kadar pertukaran",
     "importNote": "Akaun boleh bayar bagi import direkodkan secara manual sehingga akaun boleh bayar belian tiba. Wang berada pada {state}; alihkannya dari Tukar status.",
     "scroll": "Jadual, boleh tatal ke sisi"
   },
