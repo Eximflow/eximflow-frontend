@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "Lưu thay đổi",
+    "saving": "Đang lưu…",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "back": "Quay lại",
+    "edit": "Sửa",
+    "create": "Tạo",
+    "archive": "Lưu trữ",
+    "restore": "Khôi phục",
+    "delete": "Xóa",
+    "retry": "Thử lại",
+    "reload": "Tải lại",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "open": "Mở",
+    "more": "Thêm",
+    "showMore": "Xem thêm",
+    "showLess": "Thu gọn",
+    "loadMore": "Tải thêm",
+    "clearFilters": "Xóa bộ lọc",
+    "discard": "Hủy thay đổi",
+    "keepEditing": "Tiếp tục chỉnh sửa",
+    "signOut": "Đăng xuất"
+  },
+  "values": {
+    "notStated": "Chưa nêu",
+    "hiddenForRole": "Ẩn với vai trò của bạn",
+    "none": "Không có",
+    "yes": "Có",
+    "no": "Không",
+    "unknown": "Không rõ"
+  },
+  "states": {
+    "loading": "Đang tải…",
+    "empty": "Chưa có gì ở đây",
+    "noResults": "Không có kết quả khớp với bộ lọc này",
+    "offline": "Bạn đang ngoại tuyến. Thay đổi sẽ được đồng bộ khi bạn kết nối lại.",
+    "reconnecting": "Đang kết nối lại…",
+    "live": "Trực tiếp",
+    "archived": "Đã lưu trữ",
+    "aiOff": "AI đang tắt cho không gian làm việc này"
+  },
+  "errors": {
+    "title": "Đã xảy ra lỗi",
+    "network": "Không thể kết nối tới EximFlow. Kiểm tra kết nối và thử lại.",
+    "unauthenticated": "Phiên làm việc đã kết thúc. Đăng nhập lại để tiếp tục.",
+    "forbidden": "Vai trò của bạn không cho phép thao tác này. Hãy yêu cầu quản trị viên cấp quyền truy cập.",
+    "costs_hidden": "Vai trò của bạn không xem được chi phí nhà cung cấp.",
+    "not_found": "Bản ghi này không tồn tại hoặc đã bị xóa.",
+    "has_dependents": "Mục này vẫn đang được dùng trong công việc còn mở. Hãy đóng hoặc chuyển công việc đó trước.",
+    "archived": "Bản ghi này đã được lưu trữ. Khôi phục để thay đổi.",
+    "ai_disabled": "Tính năng AI này đã bị tắt cho không gian làm việc của bạn.",
+    "conflict": "Điều này mâu thuẫn với trạng thái hiện tại của bản ghi. Tải lại và thử lại.",
+    "precondition_failed": "Có người khác vừa thay đổi nội dung này khi bạn đang chỉnh sửa. Hãy xem lại phiên bản của họ, rồi lưu lại.",
+    "precondition_required": "Tải lại bản ghi trước khi thay đổi.",
+    "validation": "Một số trường cần được xem lại.",
+    "too_large": "Tệp này quá lớn.",
+    "rate_limited": "Quá nhiều yêu cầu. Chờ một lát rồi thử lại.",
+    "unavailable": "Một dịch vụ được kết nối không phản hồi. Thử lại sau một phút.",
+    "server": "EximFlow gặp sự cố ở phía hệ thống. Thử lại sau một phút.",
+    "unknown": "Đã xảy ra lỗi. Thử lại.",
+    "reference": "Mã tham chiếu {traceId}",
+    "conflictVersion": "Phiên bản {version} là mới nhất."
+  },
+  "time": {
+    "now": "vừa xong",
+    "overdue": "Quá hạn",
+    "missed": "Trễ {duration}",
+    "inDuration": "còn {duration}",
+    "agoDuration": "{duration} trước"
+  },
+  "count": {
+    "items": "{count, plural, =0 {Chưa có mục nào} one {# mục} other {# mục}}",
+    "selected": "{count, plural, one {# đã chọn} other {# đã chọn}}"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "system": "Theo hệ thống",
+    "light": "Sáng",
+    "dark": "Tối"
+  },
+  "density": {
+    "label": "Mật độ dòng",
+    "comfortable": "Thoáng",
+    "compact": "Gọn"
+  },
+  "language": {
+    "label": "Ngôn ngữ"
+  },
+  "permission": {
+    "hidden": "Ẩn với vai trò của bạn",
+    "noAccess": "Bạn không có quyền truy cập mục này",
+    "askAdmin": "Hãy nhờ quản trị viên không gian làm việc thay đổi vai trò của bạn."
+  },
+  "stream": {
+    "connected": "Đang bật cập nhật trực tiếp",
+    "connecting": "Đang kết nối…",
+    "reconnecting": "Đang kết nối lại…",
+    "offline": "Đã tạm dừng cập nhật trực tiếp",
+    "attention": {
+      "approval": "Có phê duyệt mới đang chờ: {title}",
+      "approvalGeneric": "Có phê duyệt mới đang chờ",
+      "reset": "Cập nhật trực tiếp đã đồng bộ. Trang đã được làm mới."
+    },
+    "view": "Xem"
+  },
+  "format": {
+    "confident": "Độ tin cậy {percent}%",
+    "baseEquivalent": "{amount} theo tỷ giá {rate} ngày {date}",
+    "overdue": "quá hạn {duration}",
+    "duration": {
+      "dh": "{d} ngày {h} giờ",
+      "d": "{d} ngày",
+      "hm": "{h} giờ {m} phút",
+      "m": "{m} phút"
+    },
+    "greeting": {
+      "morning": "Chào buổi sáng",
+      "afternoon": "Chào buổi chiều",
+      "evening": "Chào buổi tối"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "{time} theo giờ của bạn",
+    "fiscalYear": "Năm tài chính {year}",
+    "fiscalYearSpan": "Năm tài chính {start}–{end}"
+  }
+}
