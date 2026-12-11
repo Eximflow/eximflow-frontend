@@ -1,0 +1,507 @@
+{
+  "ui": {
+    "gallery": {
+      "title": "Bố cục in",
+      "subtitle": "Hai mươi chứng từ thương mại, mỗi chứng từ in được trên khổ A4 hoặc Letter bằng bảy ngôn ngữ.",
+      "search": "Tìm bố cục hoặc mã PRN",
+      "searchLabel": "Tìm bố cục",
+      "previewIn": "Xem trước bằng",
+      "all": "Tất cả",
+      "count": "{count, plural, one {# bố cục} other {# bố cục}}",
+      "samples": "{count, plural, one {# mẫu} other {# mẫu}}",
+      "open": "Mở {title}",
+      "emptyTitle": "Không có bố cục nào khớp với “{query}”",
+      "emptyBody": "Thử tên chứng từ như “invoice” hoặc “hóa đơn”, mã màn hình như PRN-04, hoặc tên quốc gia.",
+      "clear": "Xóa tìm kiếm",
+      "pages": "Các trang lặp lại tiêu đề và chuyển tổng sang trang sau",
+      "back": "Chứng từ",
+      "groupLabel": "Nhóm chứng từ"
+    },
+    "group": {
+      "sales": "Bán hàng",
+      "shipping": "Vận chuyển",
+      "bank": "Ngân hàng",
+      "compliance": "Tuân thủ"
+    },
+    "preview": {
+      "back": "Tất cả bố cục",
+      "language": "Ngôn ngữ chứng từ",
+      "paper": "Khổ giấy",
+      "zoom": "Thu phóng",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ",
+      "fit": "Vừa chiều rộng",
+      "print": "In hoặc lưu PDF",
+      "printShort": "In",
+      "sample": "Mẫu",
+      "pages": "{count, plural, one {# trang} other {# trang}}",
+      "buyerLanguage": "Ngôn ngữ của người mua",
+      "loading": "Đang chuẩn bị chứng từ…",
+      "notFoundTitle": "Chứng từ này không tồn tại",
+      "notFoundBody": "Có thể đã được thay bằng phiên bản mới hơn. Mở danh sách bố cục để chọn chứng từ khác.",
+      "forbiddenTitle": "Ẩn với vai trò của bạn",
+      "forbiddenBody": "Vai trò của bạn không thể mở chứng từ này. Hãy hỏi quản trị viên không gian làm việc để được cấp quyền xem chứng từ.",
+      "errorTitle": "Không tải được chứng từ",
+      "errorBody": "Dịch vụ chứng từ không phản hồi. Kiểm tra kết nối và thử lại.",
+      "retry": "Thử lại",
+      "unknownKindTitle": "Không có bố cục in nào tên là “{kind}”",
+      "shortcuts": "Phím tắt: + và − để thu phóng, 0 để vừa chiều rộng, P để in",
+      "rtl": "Phải sang trái"
+    },
+    "paperSize": {
+      "A4": "A4",
+      "Letter": "Letter"
+    }
+  },
+  "kinds": {
+    "quotation": "Báo giá",
+    "proforma-invoice": "Hóa đơn proforma (PI)",
+    "purchase-order": "Đơn đặt hàng",
+    "commercial-invoice": "Hóa đơn thương mại",
+    "packing-list": "Phiếu đóng gói",
+    "shipping-instructions": "Chỉ dẫn vận chuyển (SI)",
+    "vgm": "Khai báo VGM",
+    "bill-of-exchange": "Hối phiếu",
+    "bank-covering-letter": "Thư kèm chứng từ gửi ngân hàng",
+    "beneficiary-certificate": "Giấy chứng nhận của người thụ hưởng",
+    "shipment-advice": "Thông báo lô hàng",
+    "certificate-of-origin": "Dữ liệu Giấy chứng nhận xuất xứ (C/O)",
+    "non-hazardous-declaration": "Khai báo không nguy hiểm",
+    "cha-authority": "Giấy ủy quyền cho đại lý hải quan",
+    "dg-declaration": "Khai báo hàng nguy hiểm",
+    "insurance-declaration": "Khai báo bảo hiểm",
+    "certificate-of-analysis": "Giấy chứng nhận phân tích",
+    "customs-invoice": "Hóa đơn hải quan",
+    "labels": "Nhãn và ký mã hiệu vận chuyển",
+    "bank-letter": "Thư ngân hàng"
+  },
+  "doc": {
+    "page": "Trang {page} trên {pages}",
+    "yes": "Có",
+    "no": "Không",
+    "unit": {
+      "kg": "kg"
+    },
+    "label": {
+      "number": "Số",
+      "date": "Ngày",
+      "buyer": "Người mua",
+      "supplier": "Nhà cung cấp",
+      "consignee": "Người nhận hàng",
+      "notify": "Bên được thông báo",
+      "sameAsConsignee": "Giống người nhận hàng",
+      "shipper": "Người gửi hàng",
+      "preparedFor": "Lập cho",
+      "deliverTo": "Giao đến",
+      "deliveryDate": "Ngày giao",
+      "vendor": "Người bán (nhà xuất khẩu)",
+      "purchaser": "Người mua hàng",
+      "terms": "Điều khoản",
+      "incoterm": "Incoterm",
+      "payment": "Điều khoản thanh toán",
+      "validUntil": "Có hiệu lực đến",
+      "leadTime": "Thời gian giao hàng",
+      "mode": "Phương thức vận chuyển",
+      "pol": "Cảng xếp hàng",
+      "pod": "Cảng dỡ hàng",
+      "finalDestination": "Điểm đến cuối cùng",
+      "vessel": "Tàu / chuyến",
+      "etd": "ETD",
+      "eta": "ETA",
+      "bl": "Vận đơn (B/L)",
+      "booking": "Số đặt chỗ",
+      "carrier": "Hãng vận chuyển",
+      "countryOfOrigin": "Nước xuất xứ",
+      "countryOfDestination": "Nước đến",
+      "currency": "Tiền tệ",
+      "packages": "Số kiện",
+      "netWeight": "Trọng lượng tịnh",
+      "grossWeight": "Trọng lượng cả bì",
+      "marks": "Ký mã hiệu và số hiệu",
+      "containers": "Container",
+      "amount": "Thành tiền",
+      "amountInWords": "Số tiền bằng chữ",
+      "bankDetails": "Thông tin ngân hàng để thanh toán",
+      "lcBeneficiary": "Để mở thư tín dụng",
+      "termsConditions": "Điều khoản và điều kiện",
+      "declarations": "Khai báo"
+    },
+    "ref": {
+      "buyerPo": "Đơn đặt hàng của người mua",
+      "enquiry": "Yêu cầu của bạn",
+      "shippingBill": "Tờ khai hải quan xuất khẩu",
+      "lc": "Thư tín dụng",
+      "policy": "Hợp đồng bảo hiểm mở",
+      "supplierQuote": "Báo giá của bạn",
+      "commercialInvoice": "Hóa đơn thương mại",
+      "shipment": "Lô hàng"
+    },
+    "mode": {
+      "sea": "Đường biển",
+      "air": "Đường hàng không",
+      "road": "Đường bộ",
+      "rail": "Đường sắt"
+    },
+    "col": {
+      "description": "Mô tả hàng hóa",
+      "hs": "Mã HS",
+      "origin": "Xuất xứ",
+      "quantity": "Số lượng",
+      "unitPrice": "Đơn giá {currency}",
+      "amount": "Thành tiền {currency}",
+      "packages": "Số kiện",
+      "batch": "Lô",
+      "netKg": "Tịnh kg",
+      "grossKg": "Cả bì kg",
+      "cbm": "CBM",
+      "container": "Container",
+      "type": "Loại",
+      "seal": "Niêm phong"
+    },
+    "table": {
+      "carriedForward": "Chuyển sang trang sau",
+      "broughtForward": "Chuyển từ trang trước",
+      "continued": "tiếp theo",
+      "empty": "Không có dòng nào trên chứng từ này"
+    },
+    "charge": {
+      "freight": "Cước",
+      "insurance": "Bảo hiểm",
+      "packing": "Đóng gói",
+      "discount": "Chiết khấu",
+      "handling": "Xếp dỡ",
+      "tax": "Thuế",
+      "advance": "Khoản trả trước phải thanh toán"
+    },
+    "total": {
+      "subtotal": "Tạm tính",
+      "total": "Tổng{incoterm}",
+      "balance": "Số còn lại thanh toán khi giao hàng",
+      "quantity": "Tổng số lượng"
+    },
+    "bank": {
+      "beneficiary": "Người thụ hưởng",
+      "bank": "Ngân hàng",
+      "account": "Số tài khoản",
+      "routing": "Mã định tuyến",
+      "intermediary": "Ngân hàng trung gian",
+      "advisingBank": "Ngân hàng thông báo"
+    },
+    "sign": {
+      "for": "Đại diện {company}",
+      "seal": "Con dấu công ty",
+      "placeDate": "{place}, {date}",
+      "placeDateLabel": "Địa điểm và ngày"
+    },
+    "note": {
+      "quotation": "Báo giá này có hiệu lực đến {date}. Giá áp dụng theo các điều khoản nêu trên.",
+      "proforma": "Hóa đơn proforma để thanh toán trước và làm thủ tục nhập khẩu; có hiệu lực đến {date}. Không phải thông báo thu thuế.",
+      "purchaseOrder": "Vui lòng ghi số {number} trên hóa đơn, phiếu giao hàng và mọi kiện hàng."
+    },
+    "letter": {
+      "to": "Kính gửi",
+      "attn": "Người nhận: {name}",
+      "salutation": "Kính gửi Quý công ty,"
+    },
+    "pl": {
+      "packagesTotal": "{count, plural, one {# kiện} other {# kiện}}"
+    },
+    "si": {
+      "subtitle": "Gửi {carrier}",
+      "blInstructions": "Chỉ dẫn lập vận đơn (B/L)",
+      "blType": "Chứng từ",
+      "bl": {
+        "original": "Vận đơn gốc (B/L)",
+        "seaway": "Giấy gửi hàng đường biển (sea waybill)",
+        "telex": "Điện giao hàng (telex release)"
+      },
+      "originals": "Bản gốc và bản sao",
+      "originalsCopies": "{originals} bản gốc, {copies} bản sao",
+      "freight": "Cước",
+      "freightPrepaid": "Trả trước",
+      "freightCollect": "Cước trả sau",
+      "payableAt": "Thanh toán tại",
+      "goods": "Số lượng và loại kiện; mô tả hàng hóa",
+      "special": "Chỉ dẫn đặc biệt",
+      "note": "Vui lòng in đúng các ô như đã hiển thị. Gửi bản nháp vận đơn để phê duyệt trước khi phát hành bản gốc."
+    },
+    "vgm": {
+      "subtitle": "Khối lượng toàn bộ đã xác minh theo Chương VI, Quy định 2 của SOLAS",
+      "method": "Phương pháp cân",
+      "method1": "Phương pháp 1",
+      "method2": "Phương pháp 2",
+      "method1Detail": "Container đã đóng hàng được cân bằng thiết bị đã hiệu chuẩn.",
+      "method2Detail": "Mọi kiện và hàng hóa được cân rồi cộng với trọng lượng bì của container.",
+      "cargo": "Hàng kg",
+      "tare": "Bì kg",
+      "vgm": "VGM kg",
+      "maxGross": "Tổng tối đa kg",
+      "weighbridge": "Cân",
+      "station": "Trạm cân",
+      "certificate": "Giấy chứng nhận trạm cân",
+      "weighed": "Cân ngày",
+      "statement": "{company} khai báo rằng khối lượng toàn bộ đã xác minh nêu trên được xác định theo Chương VI, Quy định 2 của SOLAS, và là chính xác.",
+      "signatory": "Người ký được ủy quyền của người gửi hàng"
+    },
+    "advice": {
+      "subject": "Thông báo lô hàng cho hóa đơn {invoice}",
+      "subjectInsurer": "Khai báo lô hàng theo hợp đồng bảo hiểm mở {policy}, hóa đơn {invoice}",
+      "body": "Chúng tôi trân trọng thông báo hàng hóa theo hóa đơn {invoice} đã được gửi đi như chi tiết dưới đây. Chứng từ vận chuyển sẽ được gửi qua kênh đã thỏa thuận.",
+      "bodyInsurer": "Chúng tôi khai báo lô hàng sau theo hợp đồng bảo hiểm mở {policy} để được bảo hiểm từ ngày xếp hàng. Hóa đơn {invoice} được đính kèm.",
+      "goods": "Hàng hóa",
+      "invoiceValue": "Giá trị hóa đơn",
+      "closing": "Vui lòng sắp xếp thủ tục thông quan và báo cho chúng tôi biết nếu có bất kỳ điểm bất thường nào khi hàng đến. Trân trọng cảm ơn quý khách."
+    },
+    "tenor": {
+      "sight": "Trả ngay khi xuất trình",
+      "days-after-sight": "{days} ngày sau khi xuất trình",
+      "days-after-bl": "{days} ngày sau ngày vận đơn (B/L)",
+      "days-after-invoice": "{days} ngày sau ngày hóa đơn"
+    },
+    "boe": {
+      "first": "Bản thứ nhất (bản thứ hai chưa thanh toán)",
+      "second": "Bản thứ hai (bản thứ nhất chưa thanh toán)",
+      "firstOf": "Bản thứ nhất của hối phiếu",
+      "secondOf": "Bản thứ hai của hối phiếu",
+      "exchangeFor": "Hối phiếu cho",
+      "body": "{copy} này được thanh toán theo kỳ hạn: {tenor}. Trả theo lệnh của {payee} số tiền {amount}, bằng chữ:",
+      "value": "Giá trị đã nhận.",
+      "drawnUnder": "Lập theo thư tín dụng {lc} ngày {date} do {bank} phát hành.",
+      "invoice": "Theo hóa đơn {invoice}.",
+      "drawee": "Kính gửi (bên bị ký phát)",
+      "tenor": "Kỳ hạn",
+      "drawer": "Thay mặt và đại diện cho {company} (bên ký phát)",
+      "footnote": "Lập hai bản trong một bộ; chỉ thanh toán một bản."
+    },
+    "collection": {
+      "lc": "Chiết khấu bộ chứng từ theo thư tín dụng",
+      "dp": "Nhờ thu trả tiền đổi chứng từ (D/P)",
+      "da": "Nhờ thu chấp nhận đổi chứng từ (D/A)"
+    },
+    "cover": {
+      "subject": "{route}: hóa đơn {invoice} trị giá {amount}",
+      "bodyLc": "Chúng tôi gửi kèm các chứng từ dưới đây lập theo thư tín dụng {lc} và đề nghị quý ngân hàng chiết khấu bộ chứng từ và ghi có số tiền theo chỉ dẫn.",
+      "bodyCollection": "Chúng tôi gửi kèm các chứng từ dưới đây theo phương thức {route} và đề nghị quý ngân hàng chuyển chứng từ cho ngân hàng thu hộ kèm các chỉ dẫn bên dưới.",
+      "collectingBank": "Ngân hàng thu hộ",
+      "creditAccount": "Ghi có vào tài khoản",
+      "document": "Chứng từ",
+      "originals": "Bản gốc",
+      "copies": "Bản sao",
+      "totalDocs": "{count, plural, one {# chứng từ} other {# chứng từ}}",
+      "instructions": "Chỉ dẫn",
+      "rules": "Quy tắc",
+      "ucp": "Tuân theo Quy tắc và thực hành thống nhất về tín dụng chứng từ (UCP 600) của ICC, Ấn phẩm số 600.",
+      "urc": "Tuân theo Quy tắc thống nhất về nhờ thu (URC 522) của ICC, Ấn phẩm số 522."
+    },
+    "docs": {
+      "billOfExchange": "Hối phiếu",
+      "commercialInvoice": "Hóa đơn thương mại",
+      "packingList": "Phiếu đóng gói",
+      "billOfLading": "Vận đơn (B/L)",
+      "certificateOfOrigin": "Giấy chứng nhận xuất xứ (C/O)",
+      "insuranceCertificate": "Giấy chứng nhận bảo hiểm",
+      "beneficiaryCertificate": "Giấy chứng nhận của người thụ hưởng",
+      "certificateOfAnalysis": "Giấy chứng nhận phân tích"
+    },
+    "instr": {
+      "negotiate": "Chiết khấu bộ chứng từ theo thư tín dụng và yêu cầu hoàn trả theo đúng điều khoản của thư tín dụng.",
+      "discrepancies": "Nếu phát hiện điểm bất hợp lệ, hãy liên hệ chúng tôi trước khi gửi chứng từ; không chiết khấu có bảo lưu khi chưa có sự đồng ý của chúng tôi.",
+      "release-dp": "Chỉ giao chứng từ cho bên bị ký phát khi đã thanh toán.",
+      "protest-no": "Không kháng nghị khi bị từ chối thanh toán; hãy thông báo cho chúng tôi qua SWIFT kèm lý do.",
+      "advise-swift": "Thông báo việc thanh toán hoặc không thanh toán qua SWIFT.",
+      "storage": "Không lưu kho hoặc mua bảo hiểm cho hàng hóa khi đến nếu chưa có chỉ dẫn của chúng tôi.",
+      "charges-drawee": "Các khoản phí phát sinh ngoài nước chúng tôi do bên bị ký phát chịu.",
+      "charges-drawer": "Mọi khoản phí do chúng tôi chịu.",
+      "credit": "Ghi có số tiền vào tài khoản của chúng tôi {account}."
+    },
+    "cert": {
+      "heading": "Giấy chứng nhận của người thụ hưởng",
+      "intro": "Chúng tôi, {company}, là người thụ hưởng thư tín dụng {lc}, xin chứng nhận rằng:",
+      "applicant": "Người yêu cầu mở thư tín dụng",
+      "lcDate": "Ngày phát hành",
+      "issuingBank": "Ngân hàng phát hành",
+      "docs-sent": "Một bộ chứng từ vận tải không chuyển nhượng đã được gửi cho {applicant} qua chuyển phát trong vòng {days} ngày kể từ khi giao hàng.",
+      "origin": "Hàng hóa có xuất xứ từ {country}.",
+      "packing": "Hàng hóa được đóng trong bao bì mới, đạt tiêu chuẩn xuất khẩu và phù hợp vận chuyển đường biển.",
+      "advice-insurer": "Thông báo lô hàng đã được gửi cho công ty bảo hiểm của người yêu cầu trong vòng {days} ngày kể từ khi giao hàng.",
+      "vessel-age": "Tàu chở hàng không quá {years} năm tuổi.",
+      "labels": "Mỗi kiện được dán nhãn ghi số đơn hàng, trọng lượng tịnh và trọng lượng cả bì."
+    },
+    "bankLetter": {
+      "account": "Tài khoản của chúng tôi",
+      "field": "Trường",
+      "from": "Hiện ghi",
+      "to": "Đề nghị sửa thành",
+      "enclosures": "Tài liệu đính kèm",
+      "closing": "Chúng tôi đề nghị quý ngân hàng xử lý sớm và trân trọng cảm ơn sự hỗ trợ của quý ngân hàng.",
+      "realisation-extension": {
+        "title": "Đề nghị gia hạn thời hạn thu ngoại tệ",
+        "ref": "Tờ khai hải quan xuất khẩu và hóa đơn",
+        "subject": "Gia hạn thời hạn thu ngoại tệ xuất khẩu: {sb}, hóa đơn {invoice}",
+        "body": "Số tiền xuất khẩu {amount} theo {sb} ngày {sbDate} (hóa đơn {invoice}, người mua {buyer}) đến hạn thu ngoại tệ vào ngày {due}. Chúng tôi đề nghị gia hạn đến {newDate}.",
+        "reason": "Người mua đã xác nhận thanh toán nhưng cần thêm thời gian do chậm trễ tại cảng đến; xác nhận của người mua được gửi kèm.",
+        "enclosures": "Bản sao tờ khai hải quan xuất khẩu và hóa đơn; thư của người mua xác nhận thanh toán; bảng kê hóa đơn còn nợ."
+      },
+      "write-off": {
+        "title": "Đề nghị xóa khoản chưa thu ngoại tệ",
+        "ref": "Tờ khai hải quan xuất khẩu và hóa đơn",
+        "subject": "Xóa khoản {amount} chưa thu ngoại tệ theo {sb}, hóa đơn {invoice}",
+        "body": "Theo hóa đơn {invoice} trị giá {total} theo {sb} ngày {sbDate}, người mua {buyer} đã thanh toán tất cả trừ {amount} ({percent}% giá trị hóa đơn). Chúng tôi đề nghị xóa khoản tiền này.",
+        "reason": "Khoản thiếu hụt do khiếu nại về chất lượng đã được giải quyết với người mua; biên bản giải quyết và chứng từ hỗ trợ được gửi kèm.",
+        "enclosures": "Bản sao tờ khai hải quan xuất khẩu và hóa đơn; khiếu nại chất lượng và biên bản giải quyết; giấy chứng nhận thu ngoại tệ của ngân hàng đối với số tiền đã nhận."
+      },
+      "lc-amendment": {
+        "title": "Đề nghị sửa đổi thư tín dụng",
+        "ref": "Thư tín dụng",
+        "subject": "Sửa đổi thư tín dụng {lc}, người yêu cầu {applicant}",
+        "body": "Đề nghị quý ngân hàng yêu cầu ngân hàng phát hành sửa đổi thư tín dụng {lc} như nêu trong bảng. Các điều khoản khác giữ nguyên.",
+        "reason": "Lịch tàu đã thay đổi; người yêu cầu đã đồng ý với ngày mới.",
+        "enclosures": "Sự đồng ý của người yêu cầu đối với việc sửa đổi; lịch tàu đã điều chỉnh."
+      }
+    },
+    "coo": {
+      "subtitle": "{scheme} · để nộp cho {body}",
+      "exporter": "Nhà xuất khẩu",
+      "scheme": "Chương trình",
+      "issuingBody": "Cơ quan cấp",
+      "criterion": "Tiêu chí xuất xứ",
+      "invoice": "Hóa đơn",
+      "declaration": "Người ký dưới đây khai báo rằng hàng hóa nêu trên có xuất xứ từ {origin} và đáp ứng các yêu cầu về xuất xứ để xuất khẩu sang {destination}.",
+      "note": "Bảng dữ liệu để nộp cho {body}. Đây không phải giấy chứng nhận xuất xứ."
+    },
+    "nonhaz": {
+      "intro": "{company} khai báo đối với hàng hóa dưới đây:",
+      "product": "Sản phẩm",
+      "cas": "Số CAS",
+      "packing": "Đóng gói",
+      "statement1": "Hàng hóa không được phân loại là hàng nguy hiểm theo Bộ luật IMDG, Quy định hàng nguy hiểm của IATA hoặc ADR, và không thuộc đối tượng áp dụng các quy định đó.",
+      "statement2": "Hàng hóa không dễ cháy, độc hại, ăn mòn, phóng xạ, nổ hoặc oxy hóa, và an toàn khi xếp dỡ và vận chuyển thông thường.",
+      "statement3": "Phiếu an toàn hóa chất có sẵn theo yêu cầu. Chúng tôi chịu hoàn toàn trách nhiệm đối với khai báo này."
+    },
+    "cha": {
+      "licence": "Giấy phép đại lý hải quan",
+      "station": "Chi cục hải quan",
+      "subject": "Ủy quyền làm thủ tục hải quan thay chúng tôi cho lô hàng {shipment}",
+      "body": "Chúng tôi, {company}, ủy quyền cho {broker} thay mặt chúng tôi làm việc với cơ quan hải quan tại {station} đối với lô hàng nêu trên, và thực hiện các việc sau:",
+      "scope": "Các việc được ủy quyền",
+      "validity": "Ủy quyền này có hiệu lực đến {date}, trừ khi được rút lại bằng văn bản trước đó.",
+      "responsibility": "Chúng tôi xác nhận các chứng từ và thông tin chúng tôi cung cấp cho quý đại lý là đúng và đầy đủ, và chúng tôi tiếp tục chịu trách nhiệm đối với chúng.",
+      "accepted": "Được {broker} chấp nhận",
+      "brokerSign": "Chữ ký và con dấu của đại lý hải quan"
+    },
+    "scope": {
+      "file": "Nộp tờ khai xuất khẩu và chứng từ kèm theo thay mặt chúng tôi.",
+      "examine": "Có mặt khi kiểm tra hàng hóa và ký biên bản kiểm tra.",
+      "duty": "Nộp thuế, phí và lệ phí, chúng tôi sẽ hoàn trả theo biên lai.",
+      "drawback": "Nộp đề nghị hoàn thuế nhập khẩu và ưu đãi xuất khẩu.",
+      "liaise": "Làm việc với hãng vận chuyển, bến bãi và cơ quan cảng.",
+      "collect": "Nhận bản sao tờ khai xuất khẩu và lệnh cho phép xuất khẩu."
+    },
+    "dg": {
+      "subtitle": "Mẫu khai báo hàng nguy hiểm đa phương thức (Bộ luật IMDG 5.4)",
+      "un": "Số UN",
+      "properName": "Tên vận chuyển đúng",
+      "class": "Loại",
+      "pg": "PG",
+      "flashPoint": "Điểm chớp cháy",
+      "weights": "Tịnh / cả bì kg",
+      "marinePollutant": "Chất gây ô nhiễm biển",
+      "limitedQuantity": "Số lượng hạn chế",
+      "emergency": "Liên hệ khẩn cấp 24 giờ",
+      "shipperDeclaration": "Khai báo của người gửi hàng",
+      "shipperText": "Tôi xin khai báo rằng nội dung của lô hàng này được mô tả đầy đủ và chính xác ở trên theo tên vận chuyển đúng, được phân loại, đóng gói, ghi ký hiệu và dán nhãn/biển báo, và trong mọi phương diện đều ở tình trạng phù hợp để vận chuyển theo các quy định quốc tế và quốc gia hiện hành.",
+      "packingCertificate": "Giấy chứng nhận đóng gói container",
+      "packingText": "Tôi xin khai báo rằng hàng hóa nêu trên đã được đóng hoặc xếp vào container theo đúng quy định của Bộ luật IMDG.",
+      "handling": "Xếp dỡ",
+      "handlingText": "Tránh xa nhiệt và nguồn gây cháy. Xếp theo bảng phân tách của Bộ luật IMDG."
+    },
+    "ins": {
+      "subtitle": "Khai báo theo hợp đồng bảo hiểm mở {policy}",
+      "insurer": "Công ty bảo hiểm",
+      "policy": "Hợp đồng bảo hiểm mở",
+      "declaration": "Số khai báo",
+      "insured": "Người được bảo hiểm",
+      "subject": "Đối tượng được bảo hiểm",
+      "invoiceValue": "Giá trị hóa đơn",
+      "sumInsured": "Số tiền bảo hiểm (hóa đơn + {uplift}%)",
+      "clauses": "Điều kiện",
+      "claimsPayable": "Bồi thường thanh toán tại",
+      "statement": "Khai báo này được lập theo hợp đồng bảo hiểm mở {policy} và tuân theo các điều khoản, điều kiện của hợp đồng đó."
+    },
+    "coa": {
+      "product": "Sản phẩm",
+      "manufactured": "Ngày sản xuất",
+      "expiry": "Ngày kiểm tra lại / hạn dùng",
+      "parameter": "Chỉ tiêu",
+      "method": "Phương pháp",
+      "unit": "Đơn vị",
+      "spec": "Tiêu chuẩn",
+      "result": "Kết quả",
+      "verdict": "Kết luận",
+      "pass": "Đạt",
+      "fail": "Ngoài tiêu chuẩn",
+      "conforms": "Phù hợp",
+      "deviates": "Không phù hợp",
+      "statement": "Lô {batch} đã được kiểm tra theo tiêu chuẩn nêu trên và phù hợp ở mọi phương diện.",
+      "statementFail": "Lô {batch} không phù hợp với tiêu chuẩn đối với các chỉ tiêu đánh dấu ngoài tiêu chuẩn. Để xuất giao cần người mua chấp nhận bằng văn bản.",
+      "analyst": "Phân tích bởi",
+      "qc": "Kiểm soát chất lượng",
+      "approved": "Được phê duyệt xuất giao"
+    },
+    "customs": {
+      "titleCA": "Hóa đơn hải quan Canada",
+      "subtitle": "Khai báo trị giá để nhập khẩu vào {country}",
+      "valuation": "Định giá",
+      "relatedParties": "Người bán và người mua có liên quan với nhau không?",
+      "includedInPrice": "Đã bao gồm trong giá đã thanh toán",
+      "transport": "Vận chuyển đến địa điểm nhập khẩu",
+      "insurance": "Bảo hiểm",
+      "commissions": "Hoa hồng khác ngoài hoa hồng mua hàng",
+      "royalties": "Tiền bản quyền và phí giấy phép",
+      "certify": "Chúng tôi xác nhận hóa đơn này thể hiện đúng giá thực tế đã thanh toán hoặc phải thanh toán, và mọi chi tiết đều đúng và chính xác."
+    },
+    "labels": {
+      "subtitle": "{count, plural, one {# kiện} other {# kiện}} trong lô hàng",
+      "package": "Kiện",
+      "product": "Sản phẩm",
+      "net": "Tịnh",
+      "gross": "Cả bì",
+      "dims": "Kích thước",
+      "handling": {
+        "fragile": "Dễ vỡ",
+        "this-way-up": "Chiều này lên trên",
+        "keep-dry": "Giữ khô",
+        "no-hooks": "Không dùng móc"
+      }
+    }
+  },
+  "decl": {
+    "gen": {
+      "true-correct": "Chúng tôi xác nhận hóa đơn này thể hiện đúng giá thực tế của hàng hóa được mô tả, và mọi chi tiết đều đúng và chính xác."
+    },
+    "in": {
+      "lut": "Cung ứng để xuất khẩu theo Thư cam kết (LUT) (ARN {arn}, ngày {lutDate}) không nộp thuế tổng hợp (IGST).",
+      "igst": "Cung ứng để xuất khẩu khi đã nộp thuế tổng hợp (IGST); sẽ đề nghị hoàn IGST.",
+      "rodtep": "Chúng tôi dự kiến đề nghị hưởng ưu đãi theo chương trình Hoàn thuế, phí đối với sản phẩm xuất khẩu (RoDTEP)."
+    },
+    "eu": {
+      "vat-export": "Cung ứng xuất khẩu được miễn VAT theo Điều 146 của Chỉ thị 2006/112/EC.",
+      "origin-rex": "Nhà xuất khẩu các sản phẩm được nêu trong chứng từ này (số nhà xuất khẩu đã đăng ký {rex}) khai báo rằng, trừ khi có ghi khác rõ ràng, các sản phẩm này có xuất xứ ưu đãi từ {origin}."
+    },
+    "us": {
+      "ear": "Các mặt hàng này do Chính phủ Hoa Kỳ kiểm soát và chỉ được phép xuất khẩu đến quốc gia đích cuối cùng để người nhận hàng cuối cùng sử dụng. Không được bán lại, chuyển nhượng hoặc chuyển giao cho bất kỳ quốc gia hoặc người nào khác khi chưa có giấy phép, theo yêu cầu của luật Hoa Kỳ (EAR)."
+    },
+    "ae": {
+      "zero-rated": "Xuất khẩu hàng hóa thuế suất 0% theo luật VAT của UAE. Mã số thuế của nhà cung cấp (TRN) {trn}."
+    },
+    "vn": {
+      "vat-zero": "Hàng xuất khẩu chịu thuế GTGT 0%. Mã số thuế (MST) {mst}."
+    },
+    "br": {
+      "export-exempt": "Hoạt động xuất khẩu được miễn IPI, PIS và COFINS, và nằm ngoài phạm vi ICMS."
+    },
+    "ke": {
+      "zero-rated": "Cung ứng xuất khẩu thuế suất 0% theo Đạo luật VAT. Mã PIN của KRA {pin}."
+    }
+  }
+}
