@@ -573,7 +573,7 @@ test("AC5 · finance records the acceptance with its maturity date; the LC utili
   const row = drawings.getByRole("row").filter({ hasText: bill.ref });
   await expect(row.getByText("Accepted")).toBeVisible();
   await expect(row.locator(`time[datetime="${bill.maturity_date}"]`)).toBeVisible();
-  await expect(page.getByText("83.33% utilised").first()).toBeVisible();
+  await expect(page.getByText(`${util.utilised_pct}% utilised`, { exact: true }).first()).toBeVisible();
 
   // The bank bill's own page shows the maturity too.
   await page.goto(`/bank-submissions/${bill.id}`);
