@@ -2,6 +2,7 @@ import { mockPage } from "@/lib/api/core/mock";
 import { defineMockOp, type OpResult } from "@/lib/api/core/ops";
 import { checkIfMatch, mockUuid, nowIso, onMockReset, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import { mockAiFeatures } from "@/lib/api/me/mock";
+import { UNFINISHED_IMPORT_ID } from "@/lib/api/data-imports/fixtures";
 import { batchFixtures, mimeOf, mockFile, REASON_MESSAGES, sourceKindOf, type MockBatch, type MockFileState } from "./fixtures";
 import { MAX_FILES_PER_BATCH, FILES_PER_REQUEST, PROPOSAL_KINDS, type FileReason, type OnboardingFile, type OnboardingImport, type ProposalCounts } from "./types";
 
@@ -34,12 +35,17 @@ function read(b: MockBatch): OnboardingImport {
   const files = b.files.map((f) => f.file);
   const count = (s: OnboardingFile["status"]) => files.filter((f) => f.status === s).length;
   const feature = mockAiFeatures().features.find((f) => f.key === "onboarding_import");
-  const byKind = Object.fromEntries(PROPOSAL_KINDS.map((k) => [k, noCounts()])) as Record<(typeof PROPOSAL_KINDS)[number], ProposalCounts>;
+  // Like the backend: only kinds that have something to review are listed.
+  const byKind: Partial<Record<(typeof PROPOSAL_KINDS)[number], ProposalCounts>> = {};
   for (const f of b.files) {
     if (f.file.status !== "read") continue;
-    for (const [k, n] of Object.entries(f.kinds)) byKind[k as keyof typeof byKind].proposed += n ?? 0;
+    for (const [k, n] of Object.entries(f.kinds)) {
+      if (!n) continue;
+      const key = k as (typeof PROPOSAL_KINDS)[number];
+      byKind[key] = { ...noCounts(), ...byKind[key], proposed: (byKind[key]?.proposed ?? 0) + n };
+    }
   }
-  const proposed = PROPOSAL_KINDS.reduce((sum, k) => sum + byKind[k].proposed, 0);
+  const proposed = Object.values(byKind).reduce((sum, c) => sum + (c?.proposed ?? 0), 0);
   return {
     id: b.id,
     name: b.name,
@@ -47,7 +53,7 @@ function read(b: MockBatch): OnboardingImport {
     reading: count("queued") + count("reading") > 0,
     files: { queued: count("queued"), reading: count("reading"), read: count("read"), needs_manual: count("needs_manual"), failed: count("failed"), total: files.length },
     proposals: { ...noCounts(), proposed },
-    proposals_by_kind: byKind,
+    proposals_by_kind: byKind as OnboardingImport["proposals_by_kind"],
     home_country: "IN",
     budget_usd: "5.0000",
     cost_usd: "0.0000",
@@ -71,7 +77,7 @@ function advance(b: MockBatch): void {
     const done = { read_at: nowIso() };
     if (f.source_kind === "spreadsheet") {
       if (/unclear/i.test(f.filename)) return { ...s, file: { ...f, ...done, status: "needs_manual", reason: "spreadsheet_kind_unclear", message: REASON_MESSAGES.spreadsheet_kind_unclear } };
-      return { ...s, file: { ...f, ...done, status: "read", import_id: mockUuid() } };
+      return { ...s, file: { ...f, ...done, status: "read", import_id: UNFINISHED_IMPORT_ID } };
     }
     if (f.source_kind === "tally_xml") {
       const total = Object.values(s.kinds).reduce((a, n) => a + (n ?? 0), 0);
@@ -130,10 +136,15 @@ export const onboardingImportMock = {
     requirePermission("master:write");
     const b = find(id);
     const files = (form?.getAll("files") ?? []).filter((x): x is File => x instanceof Blob);
-    if (!files.length) throw problem(422, "Choose at least one file to upload.", { code: "no_files" });
+    // The backend's order: closed, no files, too many in one request, only empty files, too many in the batch.
     if (b.status === "closed") throw problem(409, "This import is finished. Start a new one to add more files.", { code: "onboarding_import_closed" });
-    if (files.length > FILES_PER_REQUEST) throw problem(422, `Upload at most ${FILES_PER_REQUEST} files at a time.`, { code: "too_many_files" });
-    if (b.files.length + files.length > MAX_FILES_PER_BATCH) throw problem(422, `An import takes at most ${MAX_FILES_PER_BATCH} files. Nothing from this batch was stored.`, { code: "onboarding_import_too_many_files" });
+    if (!files.length) throw problem(422, "Choose at least one file to upload.", { code: "no_files" });
+    if (files.length > FILES_PER_REQUEST) throw problem(422, `Upload at most ${FILES_PER_REQUEST} files at a time.`, { code: "onboarding_import_too_many_files_in_request", details: { limit: FILES_PER_REQUEST } });
+    if (files.every((f) => f.size === 0)) {
+      const names = files.map((f) => f.name);
+      throw problem(422, `These files are empty: ${names.join(", ")}.`, { code: "empty_file", details: { filenames: names } });
+    }
+    if (b.files.length + files.filter((f) => f.size > 0).length > MAX_FILES_PER_BATCH) throw problem(422, `An import takes at most ${MAX_FILES_PER_BATCH} files.`, { code: "onboarding_import_too_many_files", details: { limit: MAX_FILES_PER_BATCH } });
     const items: OnboardingFile[] = [];
     const skipped: { filename: string; reason: FileReason; message: string }[] = [];
     for (const f of files) {
@@ -149,9 +160,10 @@ export const onboardingImportMock = {
   close: (id: string, ifMatch: string | undefined) => {
     requirePermission("master:write");
     const b = find(id);
-    checkIfMatch(b.version, ifMatch);
-    if (b.status === "closed") return respond(read(b));
+    // The backend's order: closed, still reading, then the version.
+    if (b.status === "closed") throw problem(409, "This import is finished.", { code: "onboarding_import_closed" });
     if (read(b).reading) throw problem(409, "Some files are still being read. Finish when reading is done.", { code: "onboarding_import_reading" });
+    checkIfMatch(b.version, ifMatch);
     b.status = "closed";
     b.closed_at = nowIso();
     b.version += 1;
@@ -163,7 +175,7 @@ export const onboardingImportMock = {
 export async function mockOnboardingFileContent(importId: string, fileId: string): Promise<Blob> {
   requirePermission("master:write");
   const s = find(importId).files.find((x) => x.file.id === fileId);
-  if (!s) throw problem(404, "This file wasn't found.", { code: "onboarding_file_not_found" });
+  if (!s) throw problem(404, "This file wasn't found.", { code: "file_not_found" });
   if (!s.stored) throw problem(404, "This file wasn't kept.", { code: "file_not_stored" });
   return blobs.get(fileId) ?? new Blob([`Synthetic copy of ${s.file.filename}`], { type: s.file.mime_type });
 }

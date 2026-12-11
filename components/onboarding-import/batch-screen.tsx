@@ -5,6 +5,7 @@ import { useState } from "react";
 import { isApiError } from "@/lib/api/core/errors";
 import { usePermissions } from "@/lib/permissions";
 import { FocusBar } from "@/components/shell/focus-shell";
+import Link from "next/link";
 import { ErrorPanel } from "@/components/patterns";
 import { Segmented } from "@/components/ui";
 import { BATCHES_HREF, useOnboardingImport } from "@/lib/api/onboarding-import";
@@ -30,6 +31,14 @@ export function BatchScreen({ id }: { id: string }) {
           <div className="skeleton h-40 rounded-card" aria-busy="true" />
         ) : forbidden ? (
           <ImportNoAccess />
+        ) : isApiError(batch.error) && batch.error.code === "onboarding_import_not_found" ? (
+          <div role="status" data-testid="onboarding-import-not-found" className="flex flex-col items-center gap-2 px-6 py-16 text-center">
+            <div className="text-[15px] font-semibold text-ink">{tx("batch.notFoundTitle")}</div>
+            <p className="m-0 max-w-sm text-[13px] text-ink-4">{tx("batch.notFoundBody")}</p>
+            <Link href={BATCHES_HREF} className="hit-y text-[13px] font-medium text-action hover:underline">
+              {tx("batch.done")}
+            </Link>
+          </div>
         ) : batch.error ? (
           <ErrorPanel error={batch.error} onRetry={() => batch.refetch()} />
         ) : !batch.data ? (
@@ -46,7 +55,13 @@ export function BatchScreen({ id }: { id: string }) {
                 { key: "review", label: tx("tabs.review"), count: batch.data.proposals.proposed },
               ]}
             />
-            {tab === "files" ? <FilesPanel id={id} /> : <ReviewPanel batch={batch.data} />}
+            {/* Both panels stay mounted (the hidden one is not shown), so reading keeps being followed on the Review tab. */}
+            <div role="tabpanel" aria-label={tx("tabs.files")} hidden={tab !== "files"}>
+              <FilesPanel id={id} />
+            </div>
+            <div role="tabpanel" aria-label={tx("tabs.review")} hidden={tab !== "review"}>
+              <ReviewPanel batch={batch.data} />
+            </div>
             {/* --- slot: suggested templates (sibling ticket #251) renders here --- */}
             <div data-slot="onboarding-import-templates" />
             {/* --- end slot --- */}

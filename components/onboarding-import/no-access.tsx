@@ -7,7 +7,7 @@ import { useOiT } from "./reasons";
 export function ImportNoAccess() {
   const { tx } = useOiT();
   return (
-    <div role="alert" data-testid="onboarding-import-no-access" className="flex flex-col items-center gap-2 px-6 py-16 text-center">
+    <div role="status" data-testid="onboarding-import-no-access" className="flex flex-col items-center gap-2 px-6 py-16 text-center">
       <LineDrawing name="doc" className="mb-2" />
       <div className="text-[15px] font-semibold text-ink">{tx("noAccess.title")}</div>
       <p className="m-0 max-w-sm text-[13px] text-ink-4">{tx("noAccess.body")}</p>

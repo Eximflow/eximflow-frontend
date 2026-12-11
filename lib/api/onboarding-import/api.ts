@@ -1,4 +1,5 @@
 import { getApiMode } from "@/lib/api/core/config";
+import { isApiError } from "@/lib/api/core/errors";
 import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
 import { fetchOnboardingFileContent } from "./http";
@@ -32,7 +33,8 @@ export interface ChunkedUpload {
 
 /**
  * Upload dropped files in sequential requests of 20, each with its own result list. A failed request stops the run
- * (the later chunks wouldn't be accepted either: closed batch, too many files); what was stored stays.
+ * (the later chunks wouldn't be accepted either: closed batch, too many files); what was stored stays. A chunk of only
+ * empty files is the exception: its files are listed as skipped and the next chunk is sent.
  */
 export async function uploadInChunks(importId: string, files: readonly File[], onChunk?: (result: OnboardingUploadResult, sent: number) => void): Promise<ChunkedUpload> {
   const out: ChunkedUpload = { items: [], skipped: [], error: null, notSent: 0 };
@@ -50,6 +52,15 @@ export async function uploadInChunks(importId: string, files: readonly File[], o
       sent += part.length;
       onChunk?.(res, sent);
     } catch (err) {
+      // A request of empty files only is refused (422 `empty_file`): they are "not added" lines, and the run goes on.
+      if (isApiError(err) && err.code === "empty_file") {
+        const named = err.problem.details?.filenames;
+        const names = Array.isArray(named) ? named.map(String) : part.map((f) => f.name);
+        out.skipped.push(...names.map((filename) => ({ filename, reason: "empty" as const, message: err.message })));
+        sent += part.length;
+        onChunk?.({ items: [], skipped: [] }, sent);
+        continue;
+      }
       out.error = err;
       out.notSent = files.length - sent;
       return out;

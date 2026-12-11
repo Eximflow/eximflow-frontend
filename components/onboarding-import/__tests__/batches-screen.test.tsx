@@ -43,7 +43,7 @@ describe("IMX-05 batches (AC1, AC2)", () => {
     const rows = within(list).getAllByRole("link");
     expect(rows).toHaveLength(2);
     expect(rows[0]).toHaveTextContent("Old Expodite documents");
-    expect(rows[0]).toHaveTextContent("1 of 5 files read");
+    expect(rows[0]).toHaveTextContent("0 of 5 files read");
     expect(rows[0]).toHaveTextContent("Reading files");
     expect(rows[0]).toHaveAttribute("href", `/settings/data/onboarding-import/${OPEN_BATCH_ID}`);
     expect(rows[1]).toHaveTextContent("First import");
@@ -137,6 +137,41 @@ describe("IMX-05 batches (AC1, AC2)", () => {
     expect(screen.getByText("Products 3 to review")).toBeInTheDocument();
     expect(screen.queryByText("Registrations 0 to review")).toBeNull();
     expect(container.querySelector("[data-slot=onboarding-import-templates]")).toBeTruthy();
+  });
+
+  it("the batch screen keeps both tabpanels mounted (so reading is followed on the Review tab); only the chosen one shows", async () => {
+    renderWithProviders(<BatchScreen id={OPEN_BATCH_ID} />);
+    const tabs = await screen.findByRole("tablist", { name: "Import sections" });
+    const files = await screen.findByRole("tabpanel", { name: "Files" });
+    const review = screen.getAllByRole("tabpanel", { hidden: true }).find((p) => p.getAttribute("aria-label") === "Review")!;
+    expect(files).toBeVisible();
+    expect(review).not.toBeVisible();
+    fireEvent.click(within(tabs).getAllByRole("tab")[1]!);
+    expect(review).toBeVisible();
+    expect(files).not.toBeVisible();
+    expect(within(files).getByText("INV-2025-118.pdf")).toBeInTheDocument();
+  });
+
+  it("an import that doesn't exist says so and links back to the list", async () => {
+    defineMockOp("get_onboarding_import", () => {
+      throw problem(404, "This import wasn't found.", { code: "onboarding_import_not_found" });
+    });
+    renderWithProviders(<BatchScreen id="00000000-0000-4000-8000-0000000000aa" />);
+    const note = await screen.findByTestId("onboarding-import-not-found");
+    expect(note).toHaveTextContent("This import doesn't exist");
+    expect(within(note).getByRole("link", { name: "All imports" })).toHaveAttribute("href", "/settings/data/onboarding-import");
+    expect(screen.queryByRole("button", { name: /try again/i })).toBeNull();
+  });
+
+  it("the no-access state is a status, not an alert that re-announces on every load", async () => {
+    h.perms = ["tenant:read"];
+    renderWithProviders(<BatchesScreen />);
+    expect(await screen.findByTestId("onboarding-import-no-access")).toHaveAttribute("role", "status");
+  });
+
+  it("the Settings > Data entry is a 44 px target on phones", () => {
+    renderWithProviders(<OnboardingImportEntry variant="link" />);
+    expect(screen.getByRole("link", { name: "Bring your old documents" }).className).toContain("max-md:min-h-11");
   });
 
   it("with master:write the entries link to the batches page", () => {

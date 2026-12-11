@@ -13,6 +13,9 @@ async function asRole(page: Page, subject: string) {
   await page.context().addCookies([{ name: "ef_demo_subject", value: subject, url }]);
 }
 
+/** The Files (0) and Review (1) tabs: their names carry counts, so they are picked by position inside the exact tablist. */
+const tab = (page: Page, i: 0 | 1) => page.getByRole("tablist", { name: "Import sections", exact: true }).getByRole("tab").nth(i);
+
 const file = (name: string, mimeType: string, body: string) => ({ name, mimeType, buffer: Buffer.from(body) });
 
 async function noSidewaysScroll(page: Page) {
@@ -47,23 +50,23 @@ test("start, upload, reading finishes, Map columns opens the wizard, finish", as
   await expect(page.getByRole("button", { name: "Finish this import", exact: true })).toBeDisabled();
 
   // Polling: the mock finishes reading after two polls.
-  await expect(rows.nth(1).getByRole("link", { name: "Map columns", exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(rows.nth(1).getByRole("link", { name: "Map columns of buyers.xlsx", exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(rows.nth(0)).toContainText("Add by hand");
   await expect(rows.nth(0)).toContainText("Reading PDFs is off — add these by hand");
   await expect(page.getByRole("button", { name: "Finish this import", exact: true })).toBeEnabled();
 
   if (phone) {
     await noSidewaysScroll(page);
-    await expect(page.getByRole("tab", { name: /Files/ })).toBeVisible();
-    await expect(page.getByRole("tab", { name: /Review/ })).toBeVisible();
-    for (const target of [rows.nth(1).getByRole("link", { name: "Map columns", exact: true }), rows.nth(0).getByRole("button", { name: "Open file", exact: true })]) {
+    await expect(tab(page, 0)).toBeVisible();
+    await expect(tab(page, 1)).toBeVisible();
+    for (const target of [rows.nth(1).getByRole("link", { name: "Map columns of buyers.xlsx", exact: true }), rows.nth(0).getByRole("button", { name: "Open file INV-2025-118.pdf", exact: true })]) {
       const box = await target.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);
     }
   }
 
   const here = new URL(page.url()).pathname;
-  await rows.nth(1).getByRole("link", { name: "Map columns", exact: true }).click();
+  await rows.nth(1).getByRole("link", { name: "Map columns of buyers.xlsx", exact: true }).click();
   await expect(page).toHaveURL(/\/settings\/data\/import\?import=[0-9a-f-]{36}&return=/);
   expect(new URL(page.url()).searchParams.get("return")).toBe(here);
 });
@@ -71,18 +74,18 @@ test("start, upload, reading finishes, Map columns opens the wizard, finish", as
 test("the review tab and finishing a batch", async ({ page }, info) => {
   await asRole(page, "demo_owner");
   await page.goto("/settings/data/onboarding-import");
-  await page.getByRole("link", { name: /Old Expodite documents/ }).click();
+  await page.getByRole("link").filter({ has: page.getByText("Old Expodite documents", { exact: true }) }).click();
   await expect(page.getByTestId("onboarding-file")).toHaveCount(5);
-  await page.getByRole("tab", { name: /Review/ }).click();
-  await expect(page.getByText("Review opens when reading finishes.")).toBeVisible();
-  await page.getByRole("tab", { name: /Files/ }).click();
+  await tab(page, 1).click();
+  await expect(page.getByText("Review opens when reading finishes.", { exact: true })).toBeVisible();
+  await tab(page, 0).click();
   await expect(page.getByTestId("onboarding-file").filter({ hasText: "tally-masters.xml" })).toContainText("Read · 12 records", { timeout: 30_000 });
-  await page.getByRole("tab", { name: /Review/ }).click();
-  await expect(page.getByText("Parties 8 to review")).toBeVisible();
-  await expect(page.getByText("Products 4 to review")).toBeVisible();
-  await page.getByRole("tab", { name: /Files/ }).click();
+  await tab(page, 1).click();
+  await expect(page.getByText("Parties 8 to review", { exact: true })).toBeVisible();
+  await expect(page.getByText("Products 4 to review", { exact: true })).toBeVisible();
+  await tab(page, 0).click();
   await page.getByRole("button", { name: "Finish this import", exact: true }).click();
-  await expect(page.getByText("This import is finished. Start a new one to add more files.")).toBeVisible();
+  await expect(page.getByText("This import is finished. Start a new one to add more files.", { exact: true })).toBeVisible();
   await expect(page.locator("input[type=file]")).toHaveCount(0);
   if (info.project.name === "phone") await noSidewaysScroll(page);
 });
@@ -90,6 +93,6 @@ test("the review tab and finishing a batch", async ({ page }, info) => {
 test("without master:write the imports show the no-access state", async ({ page }) => {
   await asRole(page, "demo_viewer");
   await page.goto("/settings/data/onboarding-import");
-  await expect(page.getByText("Ask someone who can edit master data")).toBeVisible();
+  await expect(page.getByText("Ask someone who can edit master data", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Start an import", exact: true })).toHaveCount(0);
 });

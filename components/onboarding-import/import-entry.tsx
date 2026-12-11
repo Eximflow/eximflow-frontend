@@ -13,7 +13,7 @@ export function OnboardingImportEntry({ variant = "card" }: { variant?: "card" |
   if (!permissions.includes("master:write")) return null;
   if (variant === "link")
     return (
-      <Link href={BATCHES_HREF} className="inline-flex h-8 items-center gap-1.5 rounded-control px-2.5 text-[12.5px] font-medium text-action hover:bg-subtle touch:h-11">
+      <Link href={BATCHES_HREF} className="inline-flex h-8 items-center gap-1.5 rounded-control px-2.5 text-[12.5px] font-medium text-action hover:bg-subtle touch:h-11 max-md:min-h-11">
         <IconUpload size={13} />
         {tx("entry.title")}
       </Link>

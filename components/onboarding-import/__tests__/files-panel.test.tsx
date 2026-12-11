@@ -22,6 +22,7 @@ vi.mock("@/lib/permissions", async (orig) => {
 
 const { FilesPanel } = await import("../files-panel");
 const oi = en.onboardingImport;
+const withLimit = (text: string, limit: number) => text.replace("{limit}", String(limit));
 
 vi.setConfig({ testTimeout: 30_000 });
 
@@ -49,13 +50,15 @@ function drop(container: HTMLElement, files: File[]) {
 
 /** Wrap the real mock operations so a test can count calls and still get the mock's answers. */
 function spy() {
-  const calls = { batch: 0, files: 0, upload: [] as number[], close: [] as (string | undefined)[] };
+  const calls = { batch: 0, files: 0, upload: [] as number[], close: [] as (string | undefined)[], events: [] as string[] };
   defineMockOp("get_onboarding_import", ({ path }) => {
     calls.batch++;
+    calls.events.push("batch");
     return onboardingImportMock.get(path!.onboarding_import_id);
   });
   defineMockOp("list_onboarding_files", ({ path, query }) => {
     calls.files++;
+    calls.events.push("files");
     return onboardingImportMock.files(path!.onboarding_import_id, query);
   });
   defineMockOp("upload_onboarding_files", ({ path, form }) => {
@@ -100,19 +103,65 @@ describe("IMX-05 files: upload (AC3)", () => {
       throw problem(422, "backend english", { code: "onboarding_import_too_many_files" });
     });
     drop(container, [pdf("a.pdf")]);
-    expect(await screen.findByText(oi.upload.error.onboarding_import_too_many_files)).toBeInTheDocument();
+    expect(await screen.findByText(withLimit(oi.upload.error.onboarding_import_too_many_files, 200))).toBeInTheDocument();
     defineMockOp("upload_onboarding_files", () => {
       throw problem(409, "backend english", { code: "onboarding_import_closed" });
     });
     drop(container, [pdf("b.pdf")]);
     expect(await screen.findByText(oi.upload.error.onboarding_import_closed)).toBeInTheDocument();
-    expect(screen.queryByText(oi.upload.error.onboarding_import_too_many_files)).toBeNull();
+    expect(screen.queryByText(withLimit(oi.upload.error.onboarding_import_too_many_files, 200))).toBeNull();
     defineMockOp("upload_onboarding_files", () => {
       throw problem(422, "backend english", { code: "no_files" });
     });
     drop(container, [pdf("c.pdf")]);
     expect(await screen.findByText(oi.upload.error.no_files)).toBeInTheDocument();
     expect(screen.getByText("1 file was not uploaded.")).toBeInTheDocument();
+  });
+
+  it("ac3_upload_errors_in_words: when the second request is refused, the first 20 stay and the other 3 are reported as not uploaded", async () => {
+    let n = 0;
+    defineMockOp("upload_onboarding_files", ({ path, form }) => {
+      n++;
+      if (n === 2) throw problem(422, "backend english", { code: "onboarding_import_too_many_files", details: { limit: 22 } });
+      return onboardingImportMock.upload(path!.onboarding_import_id, form);
+    });
+    const { container } = renderWithProviders(<FilesPanel id={OPEN_BATCH_ID} />);
+    await screen.findByText("INV-2025-118.pdf");
+    drop(container, Array.from({ length: 23 }, (_, i) => pdf(`part-${String(i).padStart(2, "0")}.pdf`)));
+    expect(await screen.findByText("An import takes at most 22 files.")).toBeInTheDocument();
+    expect(screen.getByText("3 files were not uploaded.")).toBeInTheDocument();
+    expect(screen.queryByText(/Nothing from this upload/)).toBeNull();
+    await waitFor(() => expect(rows()).toHaveLength(5 + 20));
+    expect(screen.queryByText("part-20.pdf")).toBeNull();
+  });
+
+  it("ac3_upload_errors_in_words: a request over the per-request limit and a request of only empty files show in words", async () => {
+    const { container } = renderWithProviders(<FilesPanel id={OPEN_BATCH_ID} />);
+    await screen.findByText("INV-2025-118.pdf");
+    defineMockOp("upload_onboarding_files", () => {
+      throw problem(422, "backend english", { code: "onboarding_import_too_many_files_in_request", details: { limit: 20 } });
+    });
+    drop(container, [pdf("a.pdf")]);
+    expect(await screen.findByText("Upload at most 20 files at a time.")).toBeInTheDocument();
+    registerOnboardingImportMockOps();
+    drop(container, [pdf("e1.pdf", ""), pdf("e2.pdf", "")]);
+    expect(await screen.findByText(`e1.pdf was not added: ${oi.reason.empty}`)).toBeInTheDocument();
+    expect(screen.getByText(`e2.pdf was not added: ${oi.reason.empty}`)).toBeInTheDocument();
+    expect(screen.queryByText("Upload at most 20 files at a time.")).toBeNull();
+  });
+
+  it("ac3_upload_errors_in_words: a file that comes back as its existing row is not counted as added", async () => {
+    const calls = spy();
+    const { container } = renderWithProviders(<FilesPanel id={OPEN_BATCH_ID} />);
+    await screen.findByText("INV-2025-118.pdf");
+    drop(container, [pdf("once.pdf", "same bytes")]);
+    expect(await screen.findByText("1 file added")).toBeInTheDocument();
+    await waitFor(() => expect(rowOf("once.pdf")).toBeTruthy());
+    drop(container, [pdf("once.pdf", "same bytes"), pdf("fresh.pdf", "other bytes")]);
+    await waitFor(() => expect(calls.upload).toEqual([1, 2]));
+    expect(await screen.findByText("1 file added")).toBeInTheDocument();
+    await waitFor(() => expect(rows().filter((r) => within(r).queryByText("once.pdf"))).toHaveLength(1));
+    expect(rows()).toHaveLength(5 + 2);
   });
 
   it("the picker offers the readable types, a dropped file of another type is still sent", async () => {
@@ -150,6 +199,23 @@ describe("IMX-05 files: reading progress (AC4)", () => {
     await act(() => vi.advanceTimersByTimeAsync(POLL_MS * 4));
     expect(calls.batch).toBe(settled.batch);
     expect(calls.files).toBe(settled.files);
+    // When the batch said reading was over, the files were read once more after it.
+    expect(calls.events.lastIndexOf("files")).toBeGreaterThan(calls.events.lastIndexOf("batch"));
+  });
+
+  it("ac4_polls_while_reading: nothing is fetched while the tab is in the background", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const calls = spy();
+    renderWithProviders(<FilesPanel id={OPEN_BATCH_ID} />);
+    await screen.findByText("INV-2025-118.pdf");
+    const seen = { batch: calls.batch, files: calls.files };
+    const hidden = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    await act(() => vi.advanceTimersByTimeAsync(POLL_MS * 3));
+    expect({ batch: calls.batch, files: calls.files }).toEqual(seen);
+    hidden.mockReturnValue("visible");
+    await act(() => vi.advanceTimersByTimeAsync(POLL_MS + 200));
+    await waitFor(() => expect(calls.files).toBeGreaterThan(seen.files));
+    hidden.mockRestore();
   });
 
   it("ac4_polls_while_reading: each file shows its status, the record count and its reason", async () => {
@@ -210,31 +276,42 @@ describe("IMX-05 files: spreadsheets and files (AC6)", () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     renderWithProviders(<FilesPanel id={OPEN_BATCH_ID} />);
     await screen.findByText("buyers.xlsx");
-    expect(within(rowOf("buyers.xlsx")).queryByRole("link", { name: "Map columns" })).toBeNull();
+    expect(within(rowOf("buyers.xlsx")).queryByRole("link", { name: "Map columns of buyers.xlsx" })).toBeNull();
     await act(() => vi.advanceTimersByTimeAsync(POLL_MS + 200));
-    const link = await within(rowOf("buyers.xlsx")).findByRole("link", { name: "Map columns" });
+    const link = await within(rowOf("buyers.xlsx")).findByRole("link", { name: "Map columns of buyers.xlsx" });
     const url = new URL(link.getAttribute("href")!, "http://x");
     expect(url.pathname).toBe("/settings/data/import");
     expect(url.searchParams.get("import")).toMatch(/^[0-9a-f-]{36}$/);
     expect(url.searchParams.get("return")).toBe(`/settings/data/onboarding-import/${OPEN_BATCH_ID}`);
-    expect(within(rowOf("tally-masters.xml")).queryByRole("link", { name: "Map columns" })).toBeNull();
+    expect(within(rowOf("tally-masters.xml")).queryByRole("link", { name: /^Map columns/ })).toBeNull();
   });
 
-  it("ac6_spreadsheet_links_to_wizard: Open file downloads through the content route as a blob; a file that wasn't kept says so", async () => {
+  it("ac6_spreadsheet_links_to_wizard: Open file downloads through the content route as a blob, named for its file", async () => {
     const created: Blob[] = [];
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: (b: Blob) => (created.push(b), "blob:mock"), revokeObjectURL: () => {} }));
     renderWithProviders(<FilesPanel id={OPEN_BATCH_ID} />);
     await screen.findByText("INV-2025-118.pdf");
-    fireEvent.click(within(rowOf("INV-2025-118.pdf")).getByRole("button", { name: "Open file" }));
+    // Every row's action has its own accessible name.
+    expect(screen.getAllByRole("button", { name: /^Open file / }).map((b) => b.getAttribute("aria-label"))).toEqual(["Open file INV-2025-118.pdf", "Open file PL-2025-118.pdf", "Open file buyers.xlsx", "Open file tally-masters.xml"]);
+    fireEvent.click(screen.getByRole("button", { name: "Open file INV-2025-118.pdf" }));
     await waitFor(() => expect(click).toHaveBeenCalledTimes(1));
     expect(created).toHaveLength(1);
-    expect(created[0]).toBeInstanceOf(Blob);
+    expect(created[0]!.type).toBe("application/pdf");
+    expect(created[0]!.size).toBeGreaterThan(0);
     expect(within(rowOf("INV-2025-118.pdf")).queryByRole("alert")).toBeNull();
-    fireEvent.click(within(rowOf("notes.docx")).getByRole("button", { name: "Open file" }));
-    expect(await within(rowOf("notes.docx")).findByText("This file wasn't kept")).toBeInTheDocument();
-    expect(click).toHaveBeenCalledTimes(1);
     click.mockRestore();
+  });
+
+  it("ac6_spreadsheet_links_to_wizard: a file the backend never kept has no Open file button; a kept row whose bytes are gone says so", async () => {
+    renderWithProviders(<FilesPanel id={OPEN_BATCH_ID} />);
+    await screen.findByText("notes.docx");
+    expect(within(rowOf("notes.docx")).queryByRole("button")).toBeNull();
+    cleanup();
+    renderWithProviders(<FilesPanel id={CLOSED_BATCH_ID} />);
+    await screen.findByText("products.xlsx");
+    fireEvent.click(screen.getByRole("button", { name: "Open file products.xlsx" }));
+    expect(await within(rowOf("products.xlsx")).findByText("This file wasn't kept")).toBeInTheDocument();
   });
 });
 
@@ -274,6 +351,39 @@ describe("IMX-05 files: finish (AC7)", () => {
     fireEvent.click(screen.getByRole("button", { name: oi.batch.finish }));
     expect(await screen.findByText(oi.batch.closeChanged)).toBeInTheDocument();
     expect(screen.queryByText(oi.batch.closeReading)).toBeNull();
+  });
+
+  it("ac7_close_if_match_and_states: a batch finished elsewhere says so, and a refused close reloads the batch so the retry sends its new version", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const sent: (string | undefined)[] = [];
+    let version = 1;
+    let gets = 0;
+    defineMockOp("get_onboarding_import", async ({ path }) => {
+      gets++;
+      return { ...(await onboardingImportMock.get(path!.onboarding_import_id)), version };
+    });
+    renderWithProviders(<FilesPanel id={OPEN_BATCH_ID} />);
+    await screen.findByText("INV-2025-118.pdf");
+    await act(() => vi.advanceTimersByTimeAsync(POLL_MS * 2 + 400));
+    await waitFor(() => expect(screen.getByRole("button", { name: oi.batch.finish })).toBeEnabled());
+    await act(() => vi.advanceTimersByTimeAsync(POLL_MS * 2));
+    defineMockOp("close_onboarding_import", ({ ifMatch }) => {
+      sent.push(ifMatch);
+      if (sent.length === 1) {
+        version = 7;
+        throw problem(412, "backend english", { code: "version_mismatch" });
+      }
+      if (sent.length === 2) throw problem(409, "backend english", { code: "onboarding_import_closed" });
+      return onboardingImportMock.close(OPEN_BATCH_ID, undefined);
+    });
+    const before = gets;
+    fireEvent.click(screen.getByRole("button", { name: oi.batch.finish }));
+    expect(await screen.findByText(oi.batch.closeChanged)).toBeInTheDocument();
+    await waitFor(() => expect(gets).toBeGreaterThan(before));
+    await waitFor(() => expect(screen.getByRole("button", { name: oi.batch.finish })).toBeEnabled());
+    fireEvent.click(screen.getByRole("button", { name: oi.batch.finish }));
+    expect(await screen.findByText(oi.batch.finishedNote)).toBeInTheDocument();
+    expect(sent).toEqual(['W/"1"', 'W/"7"']);
   });
 
   it("ac7_close_if_match_and_states: a finished batch from the list is read-only: Finished, no drop zone, no Finish button", async () => {

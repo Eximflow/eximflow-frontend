@@ -47,10 +47,10 @@ function Loaded({ id }: { id: string }) {
           </Callout>
         </div>
       )}
-      {closed ? <Callout tone="info">{tx("batch.finishedNote")}</Callout> : <UploadPanel batchId={id} />}
+      {closed ? <Callout tone="info">{tx("batch.finishedNote")}</Callout> : <UploadPanel batchId={id} knownIds={new Set(files.items.map((f) => f.id))} />}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="m-0 text-[14px] font-semibold text-ink">
-          {tx("files.heading")} <span className="font-normal text-ink-4">{tx("list.filesRead", { read: batch.files.read + batch.files.needs_manual + batch.files.failed, total: batch.files.total })}</span>
+          {tx("files.heading")} <span className="font-normal text-ink-4">{tx("list.filesRead", { read: batch.files.read, total: batch.files.total })}</span>
         </h2>
         <FinishControl batch={batch} />
       </div>
@@ -93,7 +93,9 @@ function FinishControl({ batch }: { batch: { id: string; version: number; status
       await closer.close(batch);
     } catch (err) {
       const code = isApiError(err) ? err.code : undefined;
-      setError(code === "onboarding_import_reading" ? tx("batch.closeReading") : isApiError(err) && err.status === 412 ? tx("batch.closeChanged") : errorText(err));
+      setError(
+        code === "onboarding_import_reading" ? tx("batch.closeReading") : code === "onboarding_import_closed" ? tx("batch.finishedNote") : isApiError(err) && err.status === 412 ? tx("batch.closeChanged") : errorText(err),
+      );
     }
   };
   return (
@@ -136,6 +138,8 @@ function FileRow({ file, batchId }: { file: OnboardingFile; batchId: string }) {
       setOpening(false);
     }
   };
+  // The backend keeps no bytes for these, so there is nothing to open.
+  const neverKept = file.status === "failed" && (file.reason === "unsupported_type" || file.reason === "too_large" || file.reason === "virus_found");
   const unclearSheet = file.source_kind === "spreadsheet" && file.reason === "spreadsheet_kind_unclear";
   return (
     <li data-testid="onboarding-file" data-status={file.status} className="flex flex-col gap-2 px-4 py-3 md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-x-4">
@@ -163,18 +167,20 @@ function FileRow({ file, batchId }: { file: OnboardingFile; batchId: string }) {
       </span>
       <span className="flex flex-wrap items-center gap-2 md:justify-end">
         {file.import_id && (
-          <Link href={mapColumnsHref(file.import_id, back)} className="inline-flex h-8 items-center rounded-control border border-control bg-panel px-3 text-[12.5px] font-medium text-ink-2 shadow-raise hover:bg-subtle touch:h-11 max-md:min-h-11">
+          <Link href={mapColumnsHref(file.import_id, back)} aria-label={tx("file.mapColumnsNamed", { name: file.filename })} className="inline-flex h-8 items-center rounded-control border border-control bg-panel px-3 text-[12.5px] font-medium text-ink-2 shadow-raise hover:bg-subtle touch:h-11 max-md:min-h-11">
             {tx("file.mapColumns")}
           </Link>
         )}
         {unclearSheet && !file.import_id && (
-          <Link href={`/settings/data/import?return=${encodeURIComponent(back)}`} className="inline-flex h-8 items-center rounded-control border border-control bg-panel px-3 text-[12.5px] font-medium text-ink-2 shadow-raise hover:bg-subtle touch:h-11 max-md:min-h-11">
+          <Link href={`/settings/data/import?return=${encodeURIComponent(back)}`} aria-label={tx("file.openWizardNamed", { name: file.filename })} className="inline-flex h-8 items-center rounded-control border border-control bg-panel px-3 text-[12.5px] font-medium text-ink-2 shadow-raise hover:bg-subtle touch:h-11 max-md:min-h-11">
             {tx("file.openWizard")}
           </Link>
         )}
-        <Button size="sm" variant="ghost" className="max-md:min-h-11" loading={opening} onClick={() => void open()}>
-          {tx("file.open")}
-        </Button>
+        {!neverKept && (
+          <Button size="sm" variant="ghost" className="max-md:min-h-11" loading={opening} aria-label={tx("file.openNamed", { name: file.filename })} onClick={() => void open()}>
+            {tx("file.open")}
+          </Button>
+        )}
       </span>
     </li>
   );

@@ -38,7 +38,10 @@ export function useOnboardingFiles(id: string | null | undefined, reading: boole
   }, [reading, id, client]);
   useEffect(() => {
     if (!reading || !id) return;
-    const timer = setInterval(() => void client.invalidateQueries({ queryKey: onboardingImportKeys.files(id) }), POLL_MS);
+    // Like `refetchInterval` on the batch: nothing is fetched while the tab is in the background.
+    const timer = setInterval(() => {
+      if (document.visibilityState !== "hidden") void client.invalidateQueries({ queryKey: onboardingImportKeys.files(id) });
+    }, POLL_MS);
     return () => clearInterval(timer);
   }, [reading, id, client]);
   return list;
@@ -50,7 +53,15 @@ export function useCreateOnboardingImport() {
 
 /** Finish a batch (`If-Match` = its version). */
 export function useCloseOnboardingImport() {
-  const close = useOpMutation("close_onboarding_import", { invalidate: [onboardingImportKeys.all] });
+  const client = useQueryClient();
+  const close = useOpMutation("close_onboarding_import", {
+    invalidate: [onboardingImportKeys.all],
+    // A refused close (412 stale version, 409 closed or still reading) says the batch isn't what the screen shows: reload it, so a retry sends the current version.
+    onError: (_err, vars) => {
+      const id = vars.path?.onboarding_import_id;
+      if (id) void client.invalidateQueries({ queryKey: onboardingImportKeys.detail(id) });
+    },
+  });
   return { ...close, close: (batch: Pick<OnboardingImport, "id" | "version">) => close.mutateAsync(closeInit(batch)) };
 }
 

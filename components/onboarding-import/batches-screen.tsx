@@ -92,7 +92,7 @@ function Batches() {
                     <span className="block truncate text-[13.5px] font-medium text-ink">{title(b)}</span>
                     <span className="block text-[12px] text-ink-4">{tx("list.created", { when: formatRelative(b.created_at) })}</span>
                   </span>
-                  <span className="text-[12.5px] text-ink-3">{tx("list.filesRead", { read: b.files.read + b.files.needs_manual + b.files.failed, total: b.files.total })}</span>
+                  <span className="text-[12.5px] text-ink-3">{tx("list.filesRead", { read: b.files.read, total: b.files.total })}</span>
                   <span className="text-[12.5px] text-ink-3">{tx("list.toReview", { count: formatNumber(b.proposals.proposed) })}</span>
                   <StatusLabel tone={b.status === "closed" ? "ok" : b.reading ? "info" : "neutral"} live={b.reading}>
                     {b.status === "closed" ? tx("status.closed") : b.reading ? tx("status.reading") : tx("status.open")}

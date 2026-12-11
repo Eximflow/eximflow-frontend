@@ -6,6 +6,7 @@ import { callOp, defineMockOp } from "@/lib/api/core/ops";
 import { setTokenSource } from "@/lib/auth/token";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { CLOSED_BATCH_ID, OPEN_BATCH_ID } from "../fixtures";
+import { UNFINISHED_IMPORT_ID } from "@/lib/api/data-imports/fixtures";
 import { FILE_REASONS, PROPOSAL_KINDS, chunk, mapColumnsHref, onboardingFileContent, onboardingImportMock, registerOnboardingImportMockOps, uploadInChunks } from "..";
 
 /** The text of a Blob from either realm: Node's has `text()`, jsdom's only a FileReader. */
@@ -117,6 +118,51 @@ describe("onboarding import content", () => {
   });
 });
 
+describe("onboarding import: the mock behaves like the backend", () => {
+  it("ac3_upload_chunks_of_20: a chunk of only empty files (422 empty_file) becomes skipped rows and the run goes on", async () => {
+    const empties = Array.from({ length: 20 }, (_, i) => file(`blank-${i}.pdf`, ""));
+    const real = Array.from({ length: 3 }, (_, i) => file(`real-${i}.pdf`, `real ${i}`));
+    const sent: number[] = [];
+    defineMockOp("upload_onboarding_files", ({ path, form }) => {
+      sent.push(form!.getAll("files").length);
+      return onboardingImportMock.upload(path!.onboarding_import_id, form);
+    });
+    const res = await uploadInChunks(OPEN_BATCH_ID, [...empties, ...real]);
+    expect(sent).toEqual([20, 3]);
+    expect(res.error).toBeNull();
+    expect(res.skipped.map((s) => s.filename)).toEqual(empties.map((f) => f.name));
+    expect(res.skipped.every((s) => s.reason === "empty")).toBe(true);
+    expect(res.items.map((r) => r.filename)).toEqual(real.map((f) => f.name));
+  });
+
+  it("upload errors come in the backend's order and with its codes and limits", async () => {
+    const form = (n: number, size = 4) => {
+      const f = new FormData();
+      for (let i = 0; i < n; i++) f.append("files", file(`o-${i}.pdf`, "x".repeat(size)));
+      return f;
+    };
+    // Closed beats no_files.
+    await expect(callOp("upload_onboarding_files", { path: { onboarding_import_id: CLOSED_BATCH_ID }, form: new FormData() })).rejects.toMatchObject({ status: 409, code: "onboarding_import_closed" });
+    await expect(callOp("upload_onboarding_files", { path: { onboarding_import_id: OPEN_BATCH_ID }, form: form(21) })).rejects.toMatchObject({ status: 422, code: "onboarding_import_too_many_files_in_request", problem: { details: { limit: 20 } } });
+    await expect(callOp("upload_onboarding_files", { path: { onboarding_import_id: OPEN_BATCH_ID }, form: form(2, 0) })).rejects.toMatchObject({ status: 422, code: "empty_file", problem: { details: { filenames: ["o-0.pdf", "o-1.pdf"] } } });
+  });
+
+  it("close: closed (409) comes before reading (409) before the version (412), and a repeated close is a 409", async () => {
+    const close = (id: string, ifMatch: string) => callOp("close_onboarding_import", { path: { onboarding_import_id: id }, ifMatch });
+    await expect(close(CLOSED_BATCH_ID, 'W/"99"')).rejects.toMatchObject({ status: 409, code: "onboarding_import_closed" });
+    await expect(close(OPEN_BATCH_ID, 'W/"99"')).rejects.toMatchObject({ status: 409, code: "onboarding_import_reading" });
+    const id = OPEN_BATCH_ID;
+    for (let i = 0; i < 2; i++) await callOp("list_onboarding_files", { path: { onboarding_import_id: id } });
+    await expect(close(id, 'W/"99"')).rejects.toMatchObject({ status: 412 });
+    await close(id, 'W/"1"');
+    await expect(close(id, 'W/"2"')).rejects.toMatchObject({ status: 409, code: "onboarding_import_closed" });
+  });
+
+  it("the content route's 404 for an unknown file is file_not_found", async () => {
+    await expect(onboardingFileContent(OPEN_BATCH_ID, "00000000-0000-4000-8000-00000000dead")).rejects.toMatchObject({ status: 404, code: "file_not_found" });
+  });
+});
+
 // ---- schema agreement ------------------------------------------------------
 
 type Schema = { properties?: Record<string, unknown>; required?: string[]; $ref?: string; enum?: string[]; items?: Schema; anyOf?: Schema[]; type?: string; additionalProperties?: Schema | boolean };
@@ -166,7 +212,9 @@ describe("onboarding import mock and http adapters", () => {
     const done = await callOp("get_onboarding_import", { path: { onboarding_import_id: created.id } });
     expect(misfits(done, { $ref: "#/components/schemas/OnboardingImportRead" })).toEqual([]);
     expect(done.reading).toBe(false);
-    expect(Object.keys(done.proposals_by_kind).sort()).toEqual([...PROPOSAL_KINDS].sort());
+    // Like the backend, only kinds with something to review are listed.
+    expect(Object.keys(done.proposals_by_kind).every((k) => (PROPOSAL_KINDS as readonly string[]).includes(k))).toBe(true);
+    expect(Object.keys(done.proposals_by_kind)).toEqual(["party", "product"]);
     const page = await callOp("list_onboarding_imports");
     expect(misfits(page, { $ref: "#/components/schemas/Page_OnboardingImportRead_" })).toEqual([]);
     const upload = await callOp("upload_onboarding_files", { path: { onboarding_import_id: created.id }, form: (() => { const f = new FormData(); f.append("files", file("e.pdf", "5")); f.append("files", file("empty.pdf", "")); return f; })() });
@@ -188,7 +236,8 @@ describe("onboarding import mock and http adapters", () => {
     expect(batch).toMatchObject({ reading: false, ai: { enabled: false }, files: { read: 2, needs_manual: 2, failed: 1, total: 5 } });
     expect(batch.proposals_by_kind.party.proposed).toBe(8);
     const sheet = (await callOp("list_onboarding_files", { path: { onboarding_import_id: id } })).items.find((f) => f.filename === "buyers.xlsx")!;
-    expect(sheet.import_id).toMatch(/[0-9a-f-]{36}/);
+    // The import the data-imports mock really holds, so "Map columns" opens a wizard that finds it.
+    expect(sheet.import_id).toBe(UNFINISHED_IMPORT_ID);
   });
 
   it("ac8_mock_matches_schema: http mode sends each operation to the contract's method and path, with Idempotency-Key and If-Match", async () => {
