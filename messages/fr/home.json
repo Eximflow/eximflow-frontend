@@ -327,6 +327,21 @@
       "line": "{currency} {rate} (au {date}, {basis})",
       "none": "Aucune conversion nécessaire ; tous les montants sont en {base}.",
       "missing": "Aucun taux enregistré pour {currencies} : ces montants ne sont pas convertis."
+    },
+    "profit": {
+      "title": "Rentabilité des expéditions",
+      "loading": "Chargement de la rentabilité des expéditions",
+      "revenue": "Chiffre d’affaires",
+      "margin": "Marge réelle",
+      "marginPct": "Marge %",
+      "counts": "{shipments, plural, one {# expédition} other {# expéditions}} · {provisional} provisoires",
+      "provisional": "Provisoire",
+      "best": "Meilleures expéditions",
+      "worst": "Moins bonnes expéditions",
+      "hiddenList": "Les montants des expéditions sont masqués pour votre rôle",
+      "excluded": "{count} écartées (pas encore de chiffre d’affaires ou taux manquant)",
+      "truncated": "Affichage des 200 expéditions les plus récentes",
+      "empty": "Aucune expédition facturée sur {period}"
     }
   },
   "moneyAtRisk": {

@@ -23,3 +23,7 @@ export type DashboardAlert = Schema<"Alert">;
 export type FxRateUsed = Schema<"FxRateUsed">;
 
 export const PERIODS: readonly DashboardPeriod[] = ["month", "quarter", "year"];
+
+/** Shipment profit card (#246): its own read, `GET /dashboards/owner/profit`. */
+export type OwnerProfit = Schema<"OwnerProfit">;
+export type ShipmentProfitRow = Schema<"ShipmentProfitRow">;

@@ -327,6 +327,21 @@
       "line": "{currency} {rate} (setakat {date}, {basis})",
       "none": "Tiada penukaran diperlukan; semua jumlah dalam {base}.",
       "missing": "Tiada kadar tersenarai untuk {currencies}: jumlah itu tidak ditukar."
+    },
+    "profit": {
+      "title": "Keuntungan penghantaran",
+      "loading": "Memuatkan keuntungan penghantaran",
+      "revenue": "Hasil",
+      "margin": "Margin sebenar",
+      "marginPct": "Peratusan margin",
+      "counts": "{shipments, plural, one {# penghantaran} other {# penghantaran}} · {provisional} sementara",
+      "provisional": "Sementara",
+      "best": "Penghantaran terbaik",
+      "worst": "Penghantaran terlemah",
+      "hiddenList": "Jumlah penghantaran disembunyikan untuk peranan anda",
+      "excluded": "{count} ditinggalkan (belum ada hasil atau kadar tiada)",
+      "truncated": "Memaparkan 200 penghantaran terkini",
+      "empty": "Tiada penghantaran yang diinvoiskan dalam {period}"
     }
   },
   "moneyAtRisk": {

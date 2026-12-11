@@ -327,6 +327,21 @@
       "line": "{currency} {rate} (as of {date}, {basis})",
       "none": "No conversion was needed; every amount is in {base}.",
       "missing": "No listed rate for {currencies}: those amounts are not converted."
+    },
+    "profit": {
+      "title": "Shipment profit",
+      "loading": "Loading shipment profit",
+      "revenue": "Revenue",
+      "margin": "Actual margin",
+      "marginPct": "Margin %",
+      "counts": "{shipments, plural, one {# shipment} other {# shipments}} · {provisional} provisional",
+      "provisional": "Provisional",
+      "best": "Best shipments",
+      "worst": "Worst shipments",
+      "hiddenList": "Shipment amounts are hidden for your role",
+      "excluded": "{count} left out (no revenue yet or a missing rate)",
+      "truncated": "Showing the 200 most recent shipments",
+      "empty": "No shipments invoiced in {period}"
     }
   },
   "moneyAtRisk": {

@@ -327,6 +327,21 @@
       "line": "{currency} {rate} (tính đến {date}, {basis})",
       "none": "Không cần quy đổi; mọi số tiền đều bằng {base}.",
       "missing": "Chưa có tỷ giá niêm yết cho {currencies}: các khoản này không được quy đổi."
+    },
+    "profit": {
+      "title": "Lợi nhuận lô hàng",
+      "loading": "Đang tải lợi nhuận lô hàng",
+      "revenue": "Doanh thu",
+      "margin": "Biên lợi nhuận thực tế",
+      "marginPct": "Biên lợi nhuận %",
+      "counts": "{shipments, plural, one {# lô hàng} other {# lô hàng}} · {provisional} tạm tính",
+      "provisional": "Tạm tính",
+      "best": "Lô hàng tốt nhất",
+      "worst": "Lô hàng kém nhất",
+      "hiddenList": "Số tiền của lô hàng bị ẩn với vai trò của bạn",
+      "excluded": "{count} bị loại (chưa có doanh thu hoặc thiếu tỷ giá)",
+      "truncated": "Đang hiển thị 200 lô hàng gần nhất",
+      "empty": "Không có lô hàng nào đã xuất hóa đơn trong {period}"
     }
   },
   "moneyAtRisk": {
