@@ -1,5 +1,5 @@
-import { test, type Locator, type Page } from "@playwright/test";
-import { aiOff, api, E2eApiError, expect, expectToast, headerAction, signIn, uniq, type E2eApi } from "./support";
+import { test, type Locator } from "@playwright/test";
+import { aiOff, api, dismissToasts, E2eApiError, expect, expectToast, headerAction, signIn, uniq, type E2eApi } from "./support";
 
 /**
  * Customs, letters of credit and bank bills on the real backend (acceptance steps 8-9): an export declaration with
@@ -12,10 +12,18 @@ import { aiOff, api, E2eApiError, expect, expectToast, headerAction, signIn, uni
  * mode): each step leaves the state the next one needs, as in the acceptance flow.
  *
  * The declaration type and its event kinds are read from the workspace's pack (`GET /customs-declaration-types`, Meridian
- * is India: the shipping bill with LEO and EGM), never typed in as labels. Dates are typed relative to the workspace day
- * ("-3", "+30") and compared with what the API stored, never with the UTC day of this process.
+ * is India: the shipping bill with LEO and EGM), never typed in as labels. The declaration date is typed as an ISO day (the
+ * declaration editor is a generic RecordForm with a native date input, which takes no relative text); the maturity date
+ * is typed relative to the workspace day ("+30"). Both are compared with what the API stored, never with the UTC day
+ * of this process.
+ *
+ * Three app bugs are worked around below and each workaround is marked TODO with its ticket: FE #511 (a declaration
+ * saved from the shortcut link does not open its record; the register's picker finds no pack) and FE #513 (the
+ * utilisation shows "83.3300% utilised"; the bank-submission shipment prefill reads only the first 30 shipments).
  */
 test.describe.configure({ mode: "serial", timeout: 120_000 });
+// A missing locator should fail in 30 s with its own name, not burn the whole test timeout.
+test.use({ actionTimeout: 30_000 });
 
 const ops = () => api("meridian", "ops");
 const owner = () => api("meridian", "owner");
@@ -46,6 +54,7 @@ interface DeclarationType {
   value_basis_label: string;
   base_currency: string;
   events: EventKind[];
+  fields: { key: string; label: string; kind: string; required: boolean; choices: { value: string; label: string }[] }[];
 }
 interface Declaration {
   id: string;
@@ -101,6 +110,7 @@ interface Bill {
   acceptance_ref: string | null;
   open_discrepancies: number;
   shipments: { shipment_id: string; ref: string }[];
+  documents: { document_id: string; document_type_code: string }[];
   discrepancies: { id: string; description: string; status: string; resolution_note: string | null; resolved_on: string | null }[];
 }
 interface Utilisation {
@@ -134,11 +144,20 @@ async function typeDate(field: Locator, text: string) {
 // ---------------------------------------------------------------- what the tests share
 
 const buyerName = uniq("Buyer");
-const lcNumber = `E2E${Date.now().toString(36).toUpperCase()}`;
+/** A short unique token from `uniq`, for references that must not clash between runs. */
+const token = (label: string) => uniq(label).split(" ").pop()!.toUpperCase();
+const lcNumber = `E2E${token("lc")}`;
+/** The declaration number: digits only, as the India shipping bill number is. */
+const sbNumber = String(7_000_000 + (parseInt(token("sb"), 36) % 1_000_000));
+const bankRef = `FBN${token("bank")}`;
+const acceptanceRef = `ACC${token("acc")}`;
+const egmRef = `EGM${token("egm")}`;
 const FOB = "12500.00";
 const LC_AMOUNT = "15000.00";
 const BILL_AMOUNT = FOB;
 const TENOR_DAYS = 30;
+/** The MT700 tolerance (:39A:) as +/- percent: the credit may be drawn up to this much over its amount. */
+const TOL_PLUS = 5;
 
 const expiry = swiftDay(120);
 const latestShipment = swiftDay(60);
@@ -151,7 +170,6 @@ let shipment = { id: "", ref: "" };
 let declarationType: DeclarationType;
 let leo: EventKind;
 let egm: EventKind;
-let sbNumber = "";
 let declarationId = "";
 let lc: LetterOfCredit;
 let bank = "";
@@ -165,7 +183,7 @@ const mt700 = () =>
     `:31D:${expiry}SEOUL`,
     ":50:HANGANG TEXTILE CO LTD\nSEOUL",
     `:32B:USD${LC_AMOUNT.replace(".", ",")}`,
-    ":39A:5/5",
+    `:39A:${TOL_PLUS}/5`,
     ":43P:ALLOWED",
     ":43T:ALLOWED",
     ":44E:NHAVA SHEVA",
@@ -250,25 +268,34 @@ test.afterAll(async () => {
 // ---------------------------------------------------------------- AC1: customs
 
 test("AC1 · ops records the export declaration on the shipment and adds its two pack events; the declaration and the API agree", async ({ page }) => {
-  sbNumber = String(7_000_000 + (Date.now() % 1_000_000));
+  const declDate = isoDay(new Date(Date.now() - 3 * 86_400_000));
   await signIn(page, { workspace: "meridian", person: "ops" });
-  // The shortcut link: the register's picker lists shipments without their origin country, so it cannot find the pack.
+  // The shortcut link. TODO(FE #511): the register's "New declaration" picker cannot open this form (shipment search
+  // returns no origin country, so no pack is found); use the picker once that is fixed.
   await page.goto(`/customs?new=1&shipment=${shipment.id}`);
+  // The options of the two selects come from the pack's field spec, not from typed-in values.
+  const choiceOf = (label: string) => {
+    const field = declarationType.fields.find((f) => f.label.startsWith(label));
+    if (!field?.choices.length) throw new Error(`${declarationType.name} has no choices for "${label}": ${JSON.stringify(declarationType.fields)}`);
+    return field.choices[0].value;
+  };
   const form = page.getByRole("form", { name: declarationType.name });
   await expect(form).toBeVisible();
   // Three days back, in ISO form: always in the past in any zone the workspace uses.
-  await typeDate(form.getByRole("textbox", { name: /^Date/ }), isoDay(new Date(Date.now() - 3 * 86_400_000)));
+  await typeDate(form.getByRole("textbox", { name: /^Date/ }), declDate);
   await form.getByRole("textbox", { name: new RegExp(`^${escapeRe(declarationType.number_label)}`) }).fill(sbNumber);
   await form.getByRole("textbox", { name: new RegExp(`^${escapeRe(declarationType.office_label)}`) }).fill("INNSA1");
   await typeNumber(form.getByRole("textbox", { name: new RegExp(`^${escapeRe(declarationType.value_basis_label)}`) }), FOB);
   await form.getByRole("textbox", { name: /^Exchange rate/ }).fill("84.10");
-  await form.getByRole("combobox", { name: /^Shipping bill type/ }).selectOption("free");
-  await form.getByRole("combobox", { name: /^IGST/ }).selectOption("bond");
+  await form.getByRole("combobox", { name: /^Shipping bill type/ }).selectOption(choiceOf("Shipping bill type"));
+  await form.getByRole("combobox", { name: /^IGST/ }).selectOption(choiceOf("IGST"));
   // With a number and a date the form files it ("Save declaration"); without them it would only save a draft.
   await expect(form.getByRole("button", { name: "Save declaration" })).toBeVisible();
   await form.getByRole("button", { name: "Save declaration" }).click();
   await expectToast(page, `${declarationType.name} recorded as Filed`);
-  // This shortcut sends the page back to /customs after saving (app code, out of this ticket's scope), so open the record by id.
+  // TODO(FE #511): this shortcut sends the page back to /customs after saving instead of opening the record (onSaved
+  // pushes the record, then onClose replaces the URL). Assert what happens today; open the record by id.
+  await expect(page).toHaveURL(/\/customs$/);
   const filed = (await call<{ items: Declaration[] }>(ops(), "GET", "/customs-declarations", { query: { shipment_id: shipment.id } })).body.items;
   expect(filed).toHaveLength(1);
   declarationId = filed[0].id;
@@ -279,6 +306,7 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
   expect(saved.shipment_id).toBe(shipment.id);
   expect(saved.number).toBe(sbNumber);
   expect(saved.customs_office).toBe("INNSA1");
+  expect(saved.declaration_date).toBe(declDate);
   expect(saved.status).toBe("filed");
   expect(saved.currency).toBe("USD");
   expect(Number(saved.value)).toBe(Number(FOB));
@@ -287,6 +315,7 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
 
   // The first event: clearance (India: LEO). The dialog lists only the kinds that still apply.
   await expect(page.getByText(declarationType.name).first()).toBeVisible();
+  await expect(page.locator(`time[datetime="${declDate}"]`).first()).toBeVisible();
   await headerAction(page, `Record ${leo.name}`);
   const first = page.getByRole("dialog", { name: "Record what customs did" });
   await expect(first).toBeVisible();
@@ -301,7 +330,6 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
   expect(saved.events.map((e) => e.kind)).toEqual([leo.code]);
 
   // The second: the goods leaving (India: EGM), which needs its reference.
-  const egmRef = `EGM${sbNumber}`;
   await headerAction(page, `Record ${egm.name}`);
   const second = page.getByRole("dialog", { name: "Record what customs did" });
   await expect(second).toBeVisible();
@@ -323,10 +351,11 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
   expect(listed.map((d) => d.id)).toEqual([declarationId]);
 
   // The declaration shows both events.
-  await page.goto(`/customs/${declarationId}?tab=events`);
-  await expect(page.getByText(leo.name).first()).toBeVisible();
-  await expect(page.getByText(egm.name).first()).toBeVisible();
-  await expect(page.getByText(egmRef).first()).toBeVisible();
+  await page.getByRole("tab", { name: /^Customs events/ }).click();
+  const panel = page.getByRole("tabpanel");
+  await expect(panel.getByText(leo.name, { exact: true })).toBeVisible();
+  await expect(panel.getByText(egm.name, { exact: true })).toBeVisible();
+  await expect(panel.getByText(egmRef)).toBeVisible();
 });
 
 // ---------------------------------------------------------------- AC2: LC from MT700
@@ -366,7 +395,7 @@ test("AC2 · an LC entered from MT700 text shows the parsed fields and is linked
   await expect(page.getByText(/15,000\.00/).first()).toBeVisible();
   await expect(page.locator(`time[datetime="${isoOfSwift(expiry)}"]`).first()).toBeVisible();
   await expect(page.locator(`time[datetime="${isoOfSwift(latestShipment)}"]`).first()).toBeVisible();
-  await expect(page.locator(`a[href="/sales/orders/${order.id}"]`).first()).toBeAttached();
+  await expect(page.getByRole("link", { name: order.ref }).first()).toBeVisible();
 });
 
 // ---------------------------------------------------------------- AC3: amendments
@@ -377,7 +406,7 @@ test("AC3 · one amendment is accepted and one rejected; the LC reflects only th
   await expect(page.getByText("No amendments recorded.")).toBeVisible();
 
   for (const no of [1, 2]) {
-    await dismissAll(page);
+    await dismissToasts(page);
     await page.getByRole("button", { name: "Record amendment", exact: true }).first().click();
     const dialog = page.getByRole("dialog", { name: "Record amendment" });
     await expect(dialog).toBeVisible();
@@ -387,7 +416,7 @@ test("AC3 · one amendment is accepted and one rejected; the LC reflects only th
     await expect(dialog).toBeHidden();
   }
   const recorded = (await call<Amendment[]>(ops(), "GET", `/letters-of-credit/${lc.id}/amendments`)).body;
-  expect(recorded.map((a) => [a.amendment_no, a.status])).toEqual(expect.arrayContaining([[1, "pending"], [2, "pending"]]));
+  expect(recorded.map((a) => [a.amendment_no, a.status]).sort()).toEqual([[1, "pending"], [2, "pending"]]);
   expect(Object.keys(recorded.find((a) => a.amendment_no === 1)!.changes)).toEqual(["expiry_date"]);
   expect(Object.keys(recorded.find((a) => a.amendment_no === 2)!.changes).sort()).toEqual(["amount", "latest_shipment_date"]);
 
@@ -395,7 +424,7 @@ test("AC3 · one amendment is accepted and one rejected; the LC reflects only th
   await card(1).getByRole("button", { name: "Accept amendment" }).click();
   await expectToast(page, "Amendment 1 accepted; the terms are updated");
 
-  await dismissAll(page);
+  await dismissToasts(page);
   await card(2).getByRole("button", { name: "Reject amendment" }).click();
   const reject = page.getByRole("dialog", { name: "Reject amendment 2?" });
   await expect(reject).toBeVisible();
@@ -423,11 +452,6 @@ test("AC3 · one amendment is accepted and one rejected; the LC reflects only th
   await expect(page.getByText(/15,000\.00/).first()).toBeVisible();
   await expect(page.getByText(/17,500\.00/)).toHaveCount(0);
 });
-
-async function dismissAll(page: Page) {
-  const dismiss = page.locator("[aria-live=polite]").getByRole("button", { name: "Dismiss" });
-  for (let i = await dismiss.count(); i > 0; i--) await dismiss.first().click().catch(() => {});
-}
 
 // ---------------------------------------------------------------- AC4: scrutiny, presentation, discrepancy
 
@@ -461,20 +485,26 @@ test("AC4 · the scrutiny checklist is saved, the documents are presented to the
   await expectToast(page, "Moved to Accepted");
   expect((await getLc()).status).toBe("accepted");
 
-  // Present the documents: a draft bill under the LC, covering the shipment.
+  // The documents to present: a commercial invoice generated for the shipment (AI off), so the bill carries one.
+  const invoice = (await call<{ document_id: string }>(ops(), "POST", "/documents/generate", { body: { type: "CI", shipment_id: shipment.id, ai_assist: false } })).body;
+
+  // Present the documents: a draft bill under the LC, covering the shipment and the invoice.
   await page.goto(`/bank-submissions?new=1&lc=${lc.id}&shipment=${shipment.id}`);
   const dialog = page.getByRole("dialog", { name: "New bank submission" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText(/left to draw/)).toBeVisible();
-  // The shipment comes from the LC's links; pick it by hand if the list did not offer it.
+  // The shipment comes from the LC's links and the link's ?shipment=. TODO(FE #513): the prefill only searches the
+  // first 30 shipments, so on a busy workspace it can miss; pick by hand then, but say so in the report.
   const chip = dialog.getByRole("button", { name: `Remove ${shipment.ref}` });
   if (!(await chip.waitFor({ state: "attached", timeout: 5_000 }).then(() => true, () => false))) {
+    test.info().annotations.push({ type: "warning", description: "FE #513: the bank-submission shipment prefill did not offer the linked shipment; picked by hand" });
     await dialog.getByRole("combobox", { name: /^Shipments/ }).fill(shipment.ref);
     await page.getByRole("option", { name: new RegExp(escapeRe(shipment.ref)) }).first().click();
     await expect(chip).toBeAttached();
   }
   await dialog.getByRole("combobox", { name: /^Our bank/ }).fill(bank);
   await page.getByRole("option", { name: new RegExp(escapeRe(bank)) }).first().click();
+  await expect(dialog.getByText(/^Commercial invoice$/).first()).toBeVisible();
   await typeNumber(dialog.getByRole("textbox", { name: /^Amount/ }).first(), BILL_AMOUNT);
   await typeNumber(dialog.getByRole("textbox", { name: "Days", exact: true }), String(TENOR_DAYS));
   await dialog.getByRole("button", { name: "Save draft", exact: true }).click();
@@ -487,12 +517,13 @@ test("AC4 · the scrutiny checklist is saved, the documents are presented to the
   expect(Number(bill.amount)).toBe(Number(BILL_AMOUNT));
   expect(bill.tenor_days).toBe(TENOR_DAYS);
   expect(bill.shipments.map((s) => s.shipment_id)).toEqual([shipment.id]);
+  expect(bill.documents.map((d) => d.document_id)).toEqual([invoice.document_id]);
 
   // Lodge it with the bank: it now counts as drawn on the LC.
   await headerAction(page, "Lodge with the bank");
   const lodge = page.getByRole("dialog", { name: "Lodge with the bank" });
   await expect(lodge).toBeVisible();
-  await lodge.getByRole("textbox", { name: /^Bank's reference/ }).fill(`FBN${sbNumber}`);
+  await lodge.getByRole("textbox", { name: /^Bank's reference/ }).fill(bankRef);
   await lodge.getByRole("button", { name: "Lodge with the bank", exact: true }).click();
   await expectToast(page, "Moved to Submitted to bank");
   await expect(lodge).toBeHidden();
@@ -505,7 +536,9 @@ test("AC4 · the scrutiny checklist is saved, the documents are presented to the
 
   // The bank finds a discrepancy; it is recorded, then resolved with a note.
   const finding = "Packing list quantity differs from the commercial invoice.";
-  await page.goto(`/bank-submissions/${bill.id}?tab=discrepancies`);
+  await page.goto(`/bank-submissions/${bill.id}`);
+  await dismissToasts(page);
+  await page.getByRole("tab", { name: /^Discrepancies/ }).click();
   await page.getByRole("button", { name: "Record discrepancy", exact: true }).first().click();
   const add = page.getByRole("dialog", { name: "Record discrepancy" });
   await expect(add).toBeVisible();
@@ -519,7 +552,7 @@ test("AC4 · the scrutiny checklist is saved, the documents are presented to the
   await expect(page.getByText("1 discrepancy open").first()).toBeVisible();
 
   const note = "The buyer's bank accepted a corrected packing list.";
-  await dismissAll(page);
+  await dismissToasts(page);
   await page.getByRole("button", { name: "Record resolution" }).first().click();
   const resolve = page.getByRole("dialog", { name: "Record resolution" });
   await expect(resolve).toBeVisible();
@@ -546,14 +579,14 @@ test("AC5 · finance records the acceptance with its maturity date; the LC utili
   const dialog = page.getByRole("dialog", { name: "Acceptance and maturity" });
   await expect(dialog).toBeVisible();
   await typeDate(dialog.getByRole("textbox", { name: /^Matures on/ }), `+${TENOR_DAYS}`);
-  await dialog.getByRole("textbox", { name: /^Acceptance reference/ }).fill(`ACC${sbNumber}`);
+  await dialog.getByRole("textbox", { name: /^Acceptance reference/ }).fill(acceptanceRef);
   await dialog.getByRole("button", { name: "Record acceptance", exact: true }).click();
   await expectToast(page, "Acceptance recorded");
   await expect(dialog).toBeHidden();
 
   bill = await getBill();
   expect(bill.status).toBe("accepted");
-  expect(bill.acceptance_ref).toBe(`ACC${sbNumber}`);
+  expect(bill.acceptance_ref).toBe(acceptanceRef);
   expect(bill.acceptance_date).toBeTruthy();
   // The maturity is what was typed: the tenor after the acceptance date the screen defaulted to.
   expect(bill.maturity_date).toBe(addDays(bill.acceptance_date!, TENOR_DAYS));
@@ -562,7 +595,7 @@ test("AC5 · finance records the acceptance with its maturity date; the LC utili
   // The LC's utilisation: the bill still counts as drawn, now as an accepted usance bill with its maturity.
   const util = (await call<Utilisation>(finance(), "GET", `/letters-of-credit/${lc.id}/utilisation`)).body;
   expect(Number(util.drawn_amount)).toBe(Number(BILL_AMOUNT));
-  expect(Number(util.balance)).toBe(Number(LC_AMOUNT) * 1.05 - Number(BILL_AMOUNT));
+  expect(Number(util.balance)).toBe(Number(LC_AMOUNT) * (1 + TOL_PLUS / 100) - Number(BILL_AMOUNT));
   expect(Number(util.utilised_pct)).toBeCloseTo((Number(BILL_AMOUNT) / Number(LC_AMOUNT)) * 100, 1);
   expect(util.drawings).toHaveLength(1);
   expect(util.drawings[0]).toMatchObject({ id: bill.id, status: "accepted", counts_as_drawn: true, maturity_date: bill.maturity_date });
@@ -573,9 +606,12 @@ test("AC5 · finance records the acceptance with its maturity date; the LC utili
   const row = drawings.getByRole("row").filter({ hasText: bill.ref });
   await expect(row.getByText("Accepted")).toBeVisible();
   await expect(row.locator(`time[datetime="${bill.maturity_date}"]`)).toBeVisible();
+  // TODO(FE #513): the screen prints the API's 4-decimal string ("83.3300% utilised"); it should read
+  // `${Number(util.utilised_pct).toFixed(2)}% utilised`. Assert what is shown today.
   await expect(page.getByText(`${util.utilised_pct}% utilised`, { exact: true }).first()).toBeVisible();
 
-  // The bank bill's own page shows the maturity too.
+  // The bank bill's own page shows the status and the maturity too.
   await page.goto(`/bank-submissions/${bill.id}`);
-  await expect(page.getByText("Accepted").first()).toBeVisible();
+  await expect(page.locator("main header").getByText("Accepted", { exact: true })).toBeVisible();
+  await expect(page.locator(`time[datetime="${bill.maturity_date}"]`).first()).toBeVisible();
 });
