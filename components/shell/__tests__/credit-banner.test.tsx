@@ -12,7 +12,8 @@ import { mockMe } from "@/lib/api/me/mock";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { setCurrentDemo } from "@/lib/auth/demo";
 
-const session = vi.hoisted(() => ({ value: { signedIn: true, ready: true, workspace: { hold: undefined as string | undefined }, can: (_p: unknown) => true } }));
+type FakeSession = { signedIn: boolean; ready: boolean; workspace: { hold: string | undefined }; can: () => boolean };
+const session = vi.hoisted(() => ({ value: { signedIn: true, ready: true, workspace: { hold: undefined }, can: () => true } as FakeSession }));
 vi.mock("../session", () => ({ useShellSession: () => session.value }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/shipments", useSearchParams: () => new URLSearchParams() }));
 
