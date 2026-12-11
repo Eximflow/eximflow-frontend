@@ -26,6 +26,7 @@ const ROUTE: Partial<Record<SubjectType | "approval", (id: string) => string>> =
   customs_declaration: (id) => `/customs?id=${id}`,
   bank_submission: (id) => `/bank-submissions?id=${id}`,
   price_list: (id) => `/price-lists/${id}`,
+  bank_guarantee: (id) => `/guarantees/${id}`,
   approval: (id) => `/approvals?id=${id}`,
 };
 
@@ -53,4 +54,5 @@ export const SUBJECT_ICON: Partial<Record<SubjectType, ShellIconName>> = {
   message_thread: "inbox",
   task: "tasks",
   bank_submission: "bank",
+  bank_guarantee: "bank",
 };
