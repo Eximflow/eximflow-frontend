@@ -20,7 +20,9 @@
     "api:check": "node scripts/api-check.mjs",
     "e2e:matrix": "playwright test --project=tablet-portrait --project=tablet-landscape --project=monitor --project=tv",
     "gen:locales": "node scripts/gen-locales.mjs",
-    "check:catalogues": "node scripts/gen-locales.mjs --check && node scripts/check-catalogues.mjs"
+    "check:catalogues": "node scripts/gen-locales.mjs --check && node scripts/check-catalogues.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "lhci": "pnpm dlx @lhci/cli@0.16.1 autorun"
   },
   "dependencies": {
     "@clerk/nextjs": "7.10.11",
