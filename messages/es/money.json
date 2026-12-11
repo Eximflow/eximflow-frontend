@@ -729,6 +729,83 @@
     "transferredDiscount": "Scrip transferido · descuento {amount}",
     "credited": "Acreditado por reclamaciones"
   },
+  "licences": {
+    "new": "Nueva licencia",
+    "programme": "Programa",
+    "status": {
+      "active": "Activa",
+      "obligation_fulfilled": "Obligación cumplida",
+      "closure_applied": "Cierre solicitado",
+      "closed": "Cerrada",
+      "expired": "Plazo de la obligación vencido"
+    },
+    "obligationProgress": "{done} de {required}",
+    "nextDue": {
+      "import_validity": "Siguiente: termina la validez de importación el {date}",
+      "obligation_due": "Siguiente: vence la obligación el {date}",
+      "closing_due": "Siguiente: vence el cierre el {date}"
+    },
+    "nextDueHeader": "Próximo vencimiento",
+    "nothingDue": "Nada pendiente",
+    "overEntitlement": "Por encima del derecho",
+    "dutySaved": "Derechos ahorrados",
+    "closingDue": "Vencimiento del cierre",
+    "source": {
+      "manual": "Añadido a mano",
+      "claim": "De una reclamación",
+      "declaration": "De una declaración"
+    },
+    "claimReadOnly": "Este vínculo sigue a su reclamación. Cámbielo en la reclamación.",
+    "removeLink": {
+      "action": "Quitar vínculo",
+      "title": "¿Quitar este vínculo?",
+      "body": "La línea {line} de {ref} deja de contar contra {number}.",
+      "confirm": "Quitar vínculo",
+      "removed": "Vínculo quitado"
+    },
+    "create": {
+      "description": "Registre una autorización de exención de derechos que tenga. Los programas vienen de los países que ha activado.",
+      "noProgrammes": "Ninguno de sus países tiene aún un régimen de exención de derechos.",
+      "closesWith": "Se cierra con: {closing}",
+      "number": "Número de {label}",
+      "items": "Artículos que cubre la licencia",
+      "itemDescription": "Descripción",
+      "itemHs": "Código SA",
+      "itemUnit": "Unidad",
+      "addItem": "Añadir artículo",
+      "removeItem": "Quitar artículo",
+      "confirm": "Crear licencia",
+      "created": "Licencia registrada",
+      "eoRequired": "Obligación de exportación (valor)"
+    },
+    "fromDeclaration": {
+      "title": "Vincular desde una declaración aduanera",
+      "description": "Las líneas de una declaración presentada se vinculan a {number}, cada una con su propio valor.",
+      "declaration": "Declaración",
+      "none": "No hay declaraciones presentadas para vincular.",
+      "lines": "Líneas",
+      "allLines": "Todas las líneas",
+      "someLines": "{count, plural, one {# línea elegida} other {# líneas elegidas}}",
+      "confirm": "Vincular líneas",
+      "linked": "Líneas de la declaración vinculadas"
+    },
+    "closure": {
+      "apply": "Registrar solicitud de cierre",
+      "close": "Registrar cierre",
+      "applyTitle": "Registrar la solicitud de cierre",
+      "closeTitle": "Registrar cierre",
+      "description": "Preséntela usted ante la autoridad y registre aquí la referencia y la fecha. EximFlow no envía nada.",
+      "reference": "Referencia",
+      "on": "Fecha",
+      "confirmApply": "Registrar solicitud",
+      "confirmClose": "Registrar cierre",
+      "appliedToast": "Solicitud de cierre registrada",
+      "closedToast": "Cierre registrado",
+      "closing": "Cierre: {closing}",
+      "recorded": "Referencia {ref}",
+      "closedOn": "Cerrada el {date}"
+    }
+  },
   "supplierBills": {
     "segmentLabel": "Tipo de factura",
     "segmentSupplier": "Facturas de proveedor",
