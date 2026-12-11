@@ -270,7 +270,9 @@
       "finishedNote": "Dieser Import ist abgeschlossen. Starten Sie einen neuen, um weitere Dateien hinzuzufügen.",
       "finishWait": "Sie können abschließen, wenn das Lesen beendet ist.",
       "closeReading": "Einige Dateien werden noch gelesen. Schließen Sie diesen Import ab, wenn das Lesen beendet ist.",
-      "closeChanged": "Dieser Import wurde geändert, nachdem Sie ihn geöffnet haben. Laden Sie die Seite neu und versuchen Sie es erneut."
+      "closeChanged": "Dieser Import wurde geändert, nachdem Sie ihn geöffnet haben. Wir haben die neueste Version geladen; versuchen Sie es erneut.",
+      "notFoundTitle": "Diesen Import gibt es nicht",
+      "notFoundBody": "Er wurde möglicherweise entfernt, oder der Link ist falsch."
     },
     "ai": {
       "off": "Das Lesen von PDFs und Scans ist vorerst aus. Tabellen und Tally-Exporte funktionieren weiterhin; PDFs werden zum manuellen Erfassen aufgelistet.",
@@ -290,9 +292,10 @@
       "skipped": "{name} wurde nicht hinzugefügt: {reason}",
       "notSent": "{count, plural, one {# Datei wurde nicht hochgeladen.} other {# Dateien wurden nicht hochgeladen.}}",
       "error": {
-        "onboarding_import_too_many_files": "Ein Import nimmt höchstens 200 Dateien auf. Aus diesem Upload wurde nichts gespeichert.",
+        "onboarding_import_too_many_files": "Ein Import nimmt höchstens {limit} Dateien auf.",
         "onboarding_import_closed": "Dieser Import ist abgeschlossen. Starten Sie einen neuen, um weitere Dateien hinzuzufügen.",
-        "no_files": "Wählen Sie mindestens eine Datei zum Hochladen aus."
+        "no_files": "Wählen Sie mindestens eine Datei zum Hochladen aus.",
+        "onboarding_import_too_many_files_in_request": "Laden Sie höchstens {limit} Dateien auf einmal hoch."
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "Spalten zuordnen",
       "openWizard": "Import-Assistent öffnen",
       "open": "Datei öffnen",
-      "notKept": "Diese Datei wurde nicht aufbewahrt"
+      "notKept": "Diese Datei wurde nicht aufbewahrt",
+      "openNamed": "Datei {name} öffnen",
+      "mapColumnsNamed": "Spalten von {name} zuordnen",
+      "openWizardNamed": "Import-Assistent für {name} öffnen"
     },
     "reason": {
       "ai_off": "Das Lesen von PDFs ist aus – bitte manuell erfassen",

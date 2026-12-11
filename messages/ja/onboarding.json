@@ -270,7 +270,9 @@
       "finishedNote": "この取り込みは完了しています。ファイルを追加するには新しい取り込みを開始してください。",
       "finishWait": "読み取りが終わると完了できます。",
       "closeReading": "まだ読み取り中のファイルがあります。読み取りが終わってからこの取り込みを完了してください。",
-      "closeChanged": "この取り込みは、開いた後に変更されました。ページを再読み込みして、もう一度お試しください。"
+      "closeChanged": "この取り込みは、開いた後に変更されました。最新の状態を読み込みました。もう一度完了してください。",
+      "notFoundTitle": "この取り込みは存在しません",
+      "notFoundBody": "削除されたか、リンクが間違っている可能性があります。"
     },
     "ai": {
       "off": "PDFとスキャンの読み取りは現在オフです。スプレッドシートとTallyのエクスポートは引き続き利用できます。PDFは手入力用に一覧表示されます。",
@@ -290,9 +292,10 @@
       "skipped": "{name}は追加されませんでした：{reason}",
       "notSent": "{count, plural, other {#件のファイルはアップロードされませんでした。}}",
       "error": {
-        "onboarding_import_too_many_files": "1回の取り込みは最大200ファイルです。今回のアップロードは何も保存されていません。",
+        "onboarding_import_too_many_files": "1回の取り込みは最大{limit}ファイルです。",
         "onboarding_import_closed": "この取り込みは完了しています。ファイルを追加するには新しい取り込みを開始してください。",
-        "no_files": "アップロードするファイルを1つ以上選択してください。"
+        "no_files": "アップロードするファイルを1つ以上選択してください。",
+        "onboarding_import_too_many_files_in_request": "一度にアップロードできるのは最大{limit}ファイルです。"
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "列を対応付ける",
       "openWizard": "取り込みウィザードを開く",
       "open": "ファイルを開く",
-      "notKept": "このファイルは保存されていません"
+      "notKept": "このファイルは保存されていません",
+      "openNamed": "ファイル「{name}」を開く",
+      "mapColumnsNamed": "「{name}」の列を対応付ける",
+      "openWizardNamed": "「{name}」の取り込みウィザードを開く"
     },
     "reason": {
       "ai_off": "PDFの読み取りはオフです。手入力で追加してください",

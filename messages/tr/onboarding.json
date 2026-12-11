@@ -270,7 +270,9 @@
       "finishedNote": "Bu içe aktarma tamamlandı. Daha fazla dosya eklemek için yeni bir tane başlatın.",
       "finishWait": "Okuma bittiğinde tamamlayabilirsiniz.",
       "closeReading": "Bazı dosyalar hâlâ okunuyor. Okuma bittiğinde bu içe aktarmayı tamamlayın.",
-      "closeChanged": "Bu içe aktarma siz açtıktan sonra değişti. Sayfayı yenileyip tekrar deneyin."
+      "closeChanged": "Bu içe aktarma siz açtıktan sonra değişti. En son sürümü yükledik; tekrar tamamlamayı deneyin.",
+      "notFoundTitle": "Böyle bir içe aktarma yok",
+      "notFoundBody": "Kaldırılmış olabilir veya bağlantı yanlış."
     },
     "ai": {
       "off": "PDF ve tarama okuma şimdilik kapalı. Elektronik tablolar ve Tally dışa aktarımları çalışmaya devam eder; PDF’ler elle eklemeniz için listelenir.",
@@ -290,9 +292,10 @@
       "skipped": "{name} eklenmedi: {reason}",
       "notSent": "{count, plural, one {# dosya yüklenmedi.} other {# dosya yüklenmedi.}}",
       "error": {
-        "onboarding_import_too_many_files": "Bir içe aktarma en fazla 200 dosya alır. Bu yüklemeden hiçbir şey kaydedilmedi.",
+        "onboarding_import_too_many_files": "Bir içe aktarma en fazla {limit} dosya alır.",
         "onboarding_import_closed": "Bu içe aktarma tamamlandı. Daha fazla dosya eklemek için yeni bir tane başlatın.",
-        "no_files": "Yüklemek için en az bir dosya seçin."
+        "no_files": "Yüklemek için en az bir dosya seçin.",
+        "onboarding_import_too_many_files_in_request": "Aynı anda en fazla {limit} dosya yükleyin."
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "Sütunları eşle",
       "openWizard": "İçe aktarma sihirbazını aç",
       "open": "Dosyayı aç",
-      "notKept": "Bu dosya saklanmadı"
+      "notKept": "Bu dosya saklanmadı",
+      "openNamed": "{name} dosyasını aç",
+      "mapColumnsNamed": "{name} sütunlarını eşle",
+      "openWizardNamed": "{name} için içe aktarma sihirbazını aç"
     },
     "reason": {
       "ai_off": "PDF okuma kapalı — bunları elle ekleyin",

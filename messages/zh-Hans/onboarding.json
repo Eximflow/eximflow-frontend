@@ -270,7 +270,9 @@
       "finishedNote": "此次导入已完成。如需添加更多文件，请开始新的导入。",
       "finishWait": "读取完成后即可完成导入。",
       "closeReading": "仍有文件在读取中。读取完成后再完成此次导入。",
-      "closeChanged": "此次导入在您打开后发生了变化。请刷新页面后重试。"
+      "closeChanged": "此次导入在您打开后发生了变化。我们已加载最新版本，请再试一次完成。",
+      "notFoundTitle": "此次导入不存在",
+      "notFoundBody": "它可能已被删除，或链接有误。"
     },
     "ai": {
       "off": "读取 PDF 和扫描件目前已关闭。表格和 Tally 导出文件仍可使用；PDF 将列出，供您手动添加。",
@@ -290,9 +292,10 @@
       "skipped": "未添加 {name}：{reason}",
       "notSent": "{count, plural, other {# 个文件未上传。}}",
       "error": {
-        "onboarding_import_too_many_files": "每次导入最多 200 个文件。本次上传没有保存任何内容。",
+        "onboarding_import_too_many_files": "每次导入最多 {limit} 个文件。",
         "onboarding_import_closed": "此次导入已完成。如需添加更多文件，请开始新的导入。",
-        "no_files": "请至少选择一个要上传的文件。"
+        "no_files": "请至少选择一个要上传的文件。",
+        "onboarding_import_too_many_files_in_request": "每次最多上传 {limit} 个文件。"
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "映射列",
       "openWizard": "打开导入向导",
       "open": "打开文件",
-      "notKept": "此文件未保留"
+      "notKept": "此文件未保留",
+      "openNamed": "打开文件 {name}",
+      "mapColumnsNamed": "映射 {name} 的列",
+      "openWizardNamed": "打开 {name} 的导入向导"
     },
     "reason": {
       "ai_off": "PDF 读取已关闭——请手动添加",

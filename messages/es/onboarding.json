@@ -270,7 +270,9 @@
       "finishedNote": "Esta importación está finalizada. Empieza una nueva para añadir más archivos.",
       "finishWait": "Podrás finalizarla cuando termine la lectura.",
       "closeReading": "Algunos archivos aún se están leyendo. Finaliza esta importación cuando termine la lectura.",
-      "closeChanged": "Esta importación cambió después de que la abrieras. Recarga la página e inténtalo de nuevo."
+      "closeChanged": "Esta importación cambió después de que la abrieras. Hemos cargado la última versión; intenta finalizarla de nuevo.",
+      "notFoundTitle": "Esta importación no existe",
+      "notFoundBody": "Puede que se haya eliminado, o que el enlace sea incorrecto."
     },
     "ai": {
       "off": "La lectura de PDF y escaneos está desactivada por ahora. Las hojas de cálculo y las exportaciones de Tally siguen funcionando; los PDF aparecerán en la lista para añadirlos a mano.",
@@ -290,9 +292,10 @@
       "skipped": "{name} no se añadió: {reason}",
       "notSent": "{count, plural, one {# archivo no se subió.} other {# archivos no se subieron.}}",
       "error": {
-        "onboarding_import_too_many_files": "Una importación admite como máximo 200 archivos. No se guardó nada de esta subida.",
+        "onboarding_import_too_many_files": "Una importación admite como máximo {limit} archivos.",
         "onboarding_import_closed": "Esta importación está finalizada. Empieza una nueva para añadir más archivos.",
-        "no_files": "Elige al menos un archivo para subir."
+        "no_files": "Elige al menos un archivo para subir.",
+        "onboarding_import_too_many_files_in_request": "Sube como máximo {limit} archivos a la vez."
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "Asignar columnas",
       "openWizard": "Abrir el asistente de importación",
       "open": "Abrir archivo",
-      "notKept": "Este archivo no se conservó"
+      "notKept": "Este archivo no se conservó",
+      "openNamed": "Abrir archivo {name}",
+      "mapColumnsNamed": "Asignar columnas de {name}",
+      "openWizardNamed": "Abrir el asistente de importación para {name}"
     },
     "reason": {
       "ai_off": "La lectura de PDF está desactivada: añádelos a mano",

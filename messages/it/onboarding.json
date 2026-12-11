@@ -270,7 +270,9 @@
       "finishedNote": "Questa importazione è conclusa. Avviane una nuova per aggiungere altri file.",
       "finishWait": "Potrai concluderla quando la lettura sarà terminata.",
       "closeReading": "Alcuni file sono ancora in lettura. Concludi questa importazione quando la lettura sarà terminata.",
-      "closeChanged": "Questa importazione è cambiata dopo che l’hai aperta. Ricarica la pagina e riprova."
+      "closeChanged": "Questa importazione è cambiata dopo che l’hai aperta. Abbiamo caricato l’ultima versione; prova a concluderla di nuovo.",
+      "notFoundTitle": "Questa importazione non esiste",
+      "notFoundBody": "Potrebbe essere stata rimossa, oppure il link non è corretto."
     },
     "ai": {
       "off": "La lettura di PDF e scansioni è disattivata per ora. I fogli di calcolo e le esportazioni di Tally funzionano ancora; i PDF verranno elencati per essere aggiunti a mano.",
@@ -290,9 +292,10 @@
       "skipped": "{name} non è stato aggiunto: {reason}",
       "notSent": "{count, plural, one {# file non è stato caricato.} other {# file non sono stati caricati.}}",
       "error": {
-        "onboarding_import_too_many_files": "Un’importazione accetta al massimo 200 file. Nulla di questo caricamento è stato salvato.",
+        "onboarding_import_too_many_files": "Un’importazione accetta al massimo {limit} file.",
         "onboarding_import_closed": "Questa importazione è conclusa. Avviane una nuova per aggiungere altri file.",
-        "no_files": "Scegli almeno un file da caricare."
+        "no_files": "Scegli almeno un file da caricare.",
+        "onboarding_import_too_many_files_in_request": "Carica al massimo {limit} file alla volta."
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "Associa le colonne",
       "openWizard": "Apri la procedura guidata di importazione",
       "open": "Apri file",
-      "notKept": "Questo file non è stato conservato"
+      "notKept": "Questo file non è stato conservato",
+      "openNamed": "Apri il file {name}",
+      "mapColumnsNamed": "Associa le colonne di {name}",
+      "openWizardNamed": "Apri la procedura guidata di importazione per {name}"
     },
     "reason": {
       "ai_off": "La lettura dei PDF è disattivata: aggiungili a mano",

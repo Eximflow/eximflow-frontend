@@ -270,7 +270,9 @@
       "finishedNote": "Lần nhập này đã hoàn tất. Hãy bắt đầu lần nhập mới để thêm tệp.",
       "finishWait": "Bạn có thể hoàn tất khi việc đọc xong.",
       "closeReading": "Một số tệp vẫn đang được đọc. Hãy hoàn tất lần nhập này khi việc đọc xong.",
-      "closeChanged": "Lần nhập này đã thay đổi sau khi bạn mở. Hãy tải lại trang và thử lại."
+      "closeChanged": "Lần nhập này đã thay đổi sau khi bạn mở. Chúng tôi đã tải phiên bản mới nhất; hãy thử hoàn tất lại.",
+      "notFoundTitle": "Lần nhập này không tồn tại",
+      "notFoundBody": "Có thể nó đã bị xóa, hoặc đường dẫn không đúng."
     },
     "ai": {
       "off": "Tính năng đọc PDF và bản quét đang tắt. Bảng tính và tệp xuất từ Tally vẫn dùng được; các tệp PDF sẽ được liệt kê để bạn thêm thủ công.",
@@ -290,9 +292,10 @@
       "skipped": "{name} chưa được thêm: {reason}",
       "notSent": "{count, plural, one {# tệp chưa được tải lên.} other {# tệp chưa được tải lên.}}",
       "error": {
-        "onboarding_import_too_many_files": "Mỗi lần nhập nhận tối đa 200 tệp. Không có gì từ lần tải lên này được lưu.",
+        "onboarding_import_too_many_files": "Mỗi lần nhập nhận tối đa {limit} tệp.",
         "onboarding_import_closed": "Lần nhập này đã hoàn tất. Hãy bắt đầu lần nhập mới để thêm tệp.",
-        "no_files": "Hãy chọn ít nhất một tệp để tải lên."
+        "no_files": "Hãy chọn ít nhất một tệp để tải lên.",
+        "onboarding_import_too_many_files_in_request": "Mỗi lần tải lên tối đa {limit} tệp."
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "Ghép cột",
       "openWizard": "Mở trình hướng dẫn nhập",
       "open": "Mở tệp",
-      "notKept": "Tệp này không được lưu giữ"
+      "notKept": "Tệp này không được lưu giữ",
+      "openNamed": "Mở tệp {name}",
+      "mapColumnsNamed": "Ghép cột của {name}",
+      "openWizardNamed": "Mở trình hướng dẫn nhập cho {name}"
     },
     "reason": {
       "ai_off": "Tính năng đọc PDF đang tắt — hãy thêm thủ công",

@@ -270,7 +270,9 @@
       "finishedNote": "Import ini telah selesai. Mulakan import baharu untuk menambah lebih banyak fail.",
       "finishWait": "Anda boleh menyelesaikannya apabila pembacaan tamat.",
       "closeReading": "Sesetengah fail masih dibaca. Selesaikan import ini apabila pembacaan tamat.",
-      "closeChanged": "Import ini berubah selepas anda membukanya. Muat semula halaman dan cuba lagi."
+      "closeChanged": "Import ini berubah selepas anda membukanya. Kami telah memuatkan versi terkini; cuba selesaikan sekali lagi.",
+      "notFoundTitle": "Import ini tidak wujud",
+      "notFoundBody": "Ia mungkin telah dialih keluar, atau pautan salah."
     },
     "ai": {
       "off": "Pembacaan PDF dan imbasan dimatikan buat masa ini. Hamparan dan eksport Tally masih berfungsi; PDF akan disenaraikan untuk ditambah secara manual.",
@@ -290,9 +292,10 @@
       "skipped": "{name} tidak ditambah: {reason}",
       "notSent": "{count, plural, one {# fail tidak dimuat naik.} other {# fail tidak dimuat naik.}}",
       "error": {
-        "onboarding_import_too_many_files": "Satu import menerima paling banyak 200 fail. Tiada apa-apa daripada muat naik ini disimpan.",
+        "onboarding_import_too_many_files": "Satu import menerima paling banyak {limit} fail.",
         "onboarding_import_closed": "Import ini telah selesai. Mulakan import baharu untuk menambah lebih banyak fail.",
-        "no_files": "Pilih sekurang-kurangnya satu fail untuk dimuat naik."
+        "no_files": "Pilih sekurang-kurangnya satu fail untuk dimuat naik.",
+        "onboarding_import_too_many_files_in_request": "Muat naik paling banyak {limit} fail pada satu masa."
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "Petakan lajur",
       "openWizard": "Buka pembantu import",
       "open": "Buka fail",
-      "notKept": "Fail ini tidak disimpan"
+      "notKept": "Fail ini tidak disimpan",
+      "openNamed": "Buka fail {name}",
+      "mapColumnsNamed": "Petakan lajur {name}",
+      "openWizardNamed": "Buka pembantu import untuk {name}"
     },
     "reason": {
       "ai_off": "Pembacaan PDF dimatikan — tambah secara manual",

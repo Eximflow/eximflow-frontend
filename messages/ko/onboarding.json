@@ -270,7 +270,9 @@
       "finishedNote": "이 가져오기는 완료되었습니다. 파일을 더 추가하려면 새 가져오기를 시작하세요.",
       "finishWait": "읽기가 끝나면 완료할 수 있습니다.",
       "closeReading": "아직 읽는 중인 파일이 있습니다. 읽기가 끝나면 이 가져오기를 완료하세요.",
-      "closeChanged": "이 가져오기가 열어 본 뒤에 변경되었습니다. 페이지를 새로 고친 뒤 다시 시도하세요."
+      "closeChanged": "이 가져오기가 열어 본 뒤에 변경되었습니다. 최신 상태를 불러왔으니 다시 완료해 보세요.",
+      "notFoundTitle": "이 가져오기는 존재하지 않습니다",
+      "notFoundBody": "삭제되었거나 링크가 잘못되었을 수 있습니다."
     },
     "ai": {
       "off": "PDF와 스캔본 읽기는 현재 꺼져 있습니다. 스프레드시트와 Tally 내보내기는 계속 사용할 수 있으며, PDF는 직접 추가할 수 있도록 목록에 표시됩니다.",
@@ -290,9 +292,10 @@
       "skipped": "{name}은(는) 추가되지 않았습니다: {reason}",
       "notSent": "{count, plural, other {파일 #개가 업로드되지 않았습니다.}}",
       "error": {
-        "onboarding_import_too_many_files": "가져오기 한 번에 최대 200개 파일을 넣을 수 있습니다. 이번 업로드는 아무것도 저장되지 않았습니다.",
+        "onboarding_import_too_many_files": "가져오기 한 번에 최대 {limit}개 파일을 넣을 수 있습니다.",
         "onboarding_import_closed": "이 가져오기는 완료되었습니다. 파일을 더 추가하려면 새 가져오기를 시작하세요.",
-        "no_files": "업로드할 파일을 하나 이상 선택하세요."
+        "no_files": "업로드할 파일을 하나 이상 선택하세요.",
+        "onboarding_import_too_many_files_in_request": "한 번에 최대 {limit}개 파일을 업로드하세요."
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "열 매핑",
       "openWizard": "가져오기 마법사 열기",
       "open": "파일 열기",
-      "notKept": "이 파일은 보관되지 않았습니다"
+      "notKept": "이 파일은 보관되지 않았습니다",
+      "openNamed": "{name} 파일 열기",
+      "mapColumnsNamed": "{name}의 열 매핑",
+      "openWizardNamed": "{name}의 가져오기 마법사 열기"
     },
     "reason": {
       "ai_off": "PDF 읽기가 꺼져 있습니다 — 직접 추가하세요",

@@ -270,7 +270,9 @@
       "finishedNote": "此次匯入已完成。如要加入更多檔案，請開始新的匯入。",
       "finishWait": "讀取完成後即可完成匯入。",
       "closeReading": "仍有檔案在讀取中。讀取完成後再完成此次匯入。",
-      "closeChanged": "此次匯入在你開啟後有所更改。請重新整理頁面後再試。"
+      "closeChanged": "此次匯入在你開啟後有所更改。我們已載入最新版本，請再試一次完成。",
+      "notFoundTitle": "此次匯入不存在",
+      "notFoundBody": "它可能已被移除，或連結有誤。"
     },
     "ai": {
       "off": "讀取 PDF 和掃描檔目前已關閉。試算表和 Tally 匯出檔仍可使用；PDF 會列出，供你手動加入。",
@@ -290,9 +292,10 @@
       "skipped": "未加入 {name}：{reason}",
       "notSent": "{count, plural, other {# 個檔案未上載。}}",
       "error": {
-        "onboarding_import_too_many_files": "每次匯入最多 200 個檔案。今次上載沒有儲存任何內容。",
+        "onboarding_import_too_many_files": "每次匯入最多 {limit} 個檔案。",
         "onboarding_import_closed": "此次匯入已完成。如要加入更多檔案，請開始新的匯入。",
-        "no_files": "請至少選擇一個要上載的檔案。"
+        "no_files": "請至少選擇一個要上載的檔案。",
+        "onboarding_import_too_many_files_in_request": "每次最多上載 {limit} 個檔案。"
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "對應欄位",
       "openWizard": "開啟匯入精靈",
       "open": "開啟檔案",
-      "notKept": "此檔案未保留"
+      "notKept": "此檔案未保留",
+      "openNamed": "開啟檔案 {name}",
+      "mapColumnsNamed": "對應 {name} 的欄位",
+      "openWizardNamed": "開啟 {name} 的匯入精靈"
     },
     "reason": {
       "ai_off": "PDF 讀取已關閉——請手動加入",

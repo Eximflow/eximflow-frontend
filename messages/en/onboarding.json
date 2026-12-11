@@ -270,7 +270,9 @@
       "finishedNote": "This import is finished. Start a new one to add more files.",
       "finishWait": "You can finish when reading is done.",
       "closeReading": "Some files are still being read. Finish this import when reading is done.",
-      "closeChanged": "This import changed after you opened it. Reload the page and try again."
+      "closeChanged": "This import changed after you opened it. We've loaded the latest version; try finishing again.",
+      "notFoundTitle": "This import doesn't exist",
+      "notFoundBody": "It may have been removed, or the link is wrong."
     },
     "ai": {
       "off": "Reading PDFs and scans is off for now. Spreadsheets and Tally exports still work; PDFs will be listed for adding by hand.",
@@ -290,9 +292,10 @@
       "skipped": "{name} was not added: {reason}",
       "notSent": "{count, plural, one {# file was not uploaded.} other {# files were not uploaded.}}",
       "error": {
-        "onboarding_import_too_many_files": "An import takes at most 200 files. Nothing from this upload was stored.",
+        "onboarding_import_too_many_files": "An import takes at most {limit} files.",
         "onboarding_import_closed": "This import is finished. Start a new one to add more files.",
-        "no_files": "Choose at least one file to upload."
+        "no_files": "Choose at least one file to upload.",
+        "onboarding_import_too_many_files_in_request": "Upload at most {limit} files at a time."
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "Map columns",
       "openWizard": "Open the import wizard",
       "open": "Open file",
-      "notKept": "This file wasn't kept"
+      "notKept": "This file wasn't kept",
+      "openNamed": "Open file {name}",
+      "mapColumnsNamed": "Map columns of {name}",
+      "openWizardNamed": "Open the import wizard for {name}"
     },
     "reason": {
       "ai_off": "Reading PDFs is off — add these by hand",

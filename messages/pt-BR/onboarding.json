@@ -270,7 +270,9 @@
       "finishedNote": "Esta importação foi concluída. Inicie uma nova para adicionar mais arquivos.",
       "finishWait": "Você poderá concluir quando a leitura terminar.",
       "closeReading": "Alguns arquivos ainda estão sendo lidos. Conclua esta importação quando a leitura terminar.",
-      "closeChanged": "Esta importação mudou depois que você a abriu. Recarregue a página e tente de novo."
+      "closeChanged": "Esta importação mudou depois que você a abriu. Carregamos a versão mais recente; tente concluir de novo.",
+      "notFoundTitle": "Esta importação não existe",
+      "notFoundBody": "Ela pode ter sido removida, ou o link está incorreto."
     },
     "ai": {
       "off": "A leitura de arquivos PDF e digitalizações está desativada por enquanto. Planilhas e exportações do Tally continuam funcionando; os arquivos PDF serão listados para você adicionar manualmente.",
@@ -290,9 +292,10 @@
       "skipped": "{name} não foi adicionado: {reason}",
       "notSent": "{count, plural, one {# arquivo não foi enviado.} other {# arquivos não foram enviados.}}",
       "error": {
-        "onboarding_import_too_many_files": "Uma importação aceita no máximo 200 arquivos. Nada deste envio foi salvo.",
+        "onboarding_import_too_many_files": "Uma importação aceita no máximo {limit} arquivos.",
         "onboarding_import_closed": "Esta importação foi concluída. Inicie uma nova para adicionar mais arquivos.",
-        "no_files": "Escolha pelo menos um arquivo para enviar."
+        "no_files": "Escolha pelo menos um arquivo para enviar.",
+        "onboarding_import_too_many_files_in_request": "Envie no máximo {limit} arquivos por vez."
       }
     },
     "files": {
@@ -314,7 +317,10 @@
       "mapColumns": "Mapear colunas",
       "openWizard": "Abrir o assistente de importação",
       "open": "Abrir arquivo",
-      "notKept": "Este arquivo não foi guardado"
+      "notKept": "Este arquivo não foi guardado",
+      "openNamed": "Abrir o arquivo {name}",
+      "mapColumnsNamed": "Mapear colunas de {name}",
+      "openWizardNamed": "Abrir o assistente de importação para {name}"
     },
     "reason": {
       "ai_off": "A leitura de arquivos PDF está desativada: adicione manualmente",
