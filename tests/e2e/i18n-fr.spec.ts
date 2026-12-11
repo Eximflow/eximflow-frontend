@@ -43,8 +43,24 @@ test.describe("French UI", () => {
       await page.waitForLoadState("networkidle");
       const body = await page.locator("body").innerText();
       expect(body).not.toMatch(/\bagents?\b/i);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow, "no sideways page scroll").toBeLessThanOrEqual(1);
+      // The queue loads after the heading: measure once its first card or row is on screen, not on an empty skeleton.
+      if (route === "/approvals") await expect(page.locator("[data-swipe-card], [data-approval-row]").first()).toBeVisible({ timeout: 15_000 });
+      const { overflow, offenders } = await page.evaluate(() => {
+        const root = document.documentElement;
+        const clipped = (el: Element) => {
+          for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+            const o = getComputedStyle(p);
+            if (o.overflowX !== "visible" || o.position === "fixed") return true;
+          }
+          return false;
+        };
+        const found = [...document.querySelectorAll("body *")]
+          .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 && el.getBoundingClientRect().width > 0 && !clipped(el))
+          .slice(0, 6)
+          .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 80)} right=${Math.round(el.getBoundingClientRect().right)} "${(el.textContent ?? "").slice(0, 40)}"`);
+        return { overflow: root.scrollWidth - root.clientWidth, offenders: found };
+      });
+      expect(overflow, `no sideways page scroll; wider than the screen: ${offenders.join(" | ")}`).toBeLessThanOrEqual(1);
       const dir = process.env.SHOT_DIR;
       if (dir) {
         const name = `${test.info().project.name}${route.replace(/\//g, "_") || "_home"}.png`;
