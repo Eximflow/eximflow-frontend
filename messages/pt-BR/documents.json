@@ -410,6 +410,21 @@
       "failed": "Não foi possível enviar para {recipient}: {error}",
       "cancelled": "Cancelado. Nada foi enviado para {recipient}.",
       "failedNoReason": "a caixa de saída informou um erro"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# documento deste conjunto está desatualizado.} other {# documentos deste conjunto estão desatualizados.}}",
+      "action": "Reemitir documentos desatualizados",
+      "title": "Reemitir documentos desatualizados",
+      "body": "{count, plural, one {# documento será refeito como rascunho com os dados de hoje. As suas alterações manuais nele não são aproveitadas. O conjunto volta a ser rascunho.} other {# documentos serão refeitos como rascunho com os dados de hoje. As suas alterações manuais neles não são aproveitadas. O conjunto volta a ser rascunho.}}",
+      "listLabel": "Documentos que serão refeitos",
+      "notSent": "Esta ação não envia nada.",
+      "confirm": "Reemitir documentos",
+      "done": "{count, plural, one {# documento refeito} other {# documentos refeitos}}",
+      "newDraft": "Novo rascunho: finalize antes de unificar",
+      "nothing": "Nada neste conjunto está desatualizado",
+      "itemFailed": "{item} não foi refeito: {reason}",
+      "stale": "Este conjunto mudou desde que você o abriu. Recarregue para ver a versão mais recente.",
+      "unchanged": "Nada mudou nestes documentos desde a emissão, então não há nada para refazer"
     }
   },
   "courier": {

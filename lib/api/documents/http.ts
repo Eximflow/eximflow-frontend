@@ -9,7 +9,7 @@ import { apiErrorFrom, ApiError, type Problem } from "@/lib/api/core/errors";
 import { api } from "@/lib/api/core/typed";
 import { getLocaleContext } from "@/lib/locale-context";
 import type { DocumentsApi } from "./api";
-import type { CourierDispatch, DocumentSet, TemplateVariant } from "./types";
+import type { CourierDispatch, DocumentSet, DocumentSetReissue, TemplateVariant } from "./types";
 
 const enc = encodeURIComponent;
 // `body: body as never` below: our inputs leave server-defaulted fields optional (`WithDefaults` in types.ts);
@@ -152,6 +152,9 @@ export const httpDocumentsApi: DocumentsApi = {
   updateDocumentSet: async (id, body, opts) => (await api.patch("/document-sets/{set_id}", { path: { set_id: id }, body: body as never, ifMatch: opts.ifMatch })) as DocumentSet,
   mergeDocumentSet: async (id, opts = {}) => (await api.post("/document-sets/{set_id}/merge", { path: { set_id: id }, ifMatch: opts.ifMatch })) as DocumentSet,
   sendDocumentSet: (id, body, opts = {}) => api.post("/document-sets/{set_id}/send", { path: { set_id: id }, body: body as never, idempotencyKey: opts.idempotencyKey }),
+  // set reissue start
+  reissueDocumentSet: async (id, opts) => (await api.post("/document-sets/{set_id}/reissue", { path: { set_id: id }, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey })) as DocumentSetReissue,
+  // set reissue end
   archiveDocumentSet: async (id, opts) => {
     await api.delete("/document-sets/{set_id}", { path: { set_id: id }, ifMatch: opts.ifMatch });
   },
