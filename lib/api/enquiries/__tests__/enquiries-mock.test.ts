@@ -27,7 +27,7 @@ afterEach(() => setApiMode(null));
 describe("enquiries mock: reads", () => {
   it("lists newest first, filters by status, customer and text", async () => {
     const all = await enquiriesApi.list({});
-    expect(all.items.length).toBe(14);
+    expect(all.items.length).toBe(16); // #150: +2 lead enquiries
     expect(all.items[0].received_at >= all.items[1].received_at).toBe(true);
     expect("lines" in all.items[0]).toBe(false);
 
@@ -46,7 +46,7 @@ describe("enquiries mock: reads", () => {
   it("boards by stage without totals and by customer with 'No customer' last", async () => {
     const byStage = await enquiriesApi.board({ group_by: "stage" });
     expect(byStage.groups.map((g) => g.key)).toEqual(["new", "analysing", "quoted", "won", "lost", "cancelled"]);
-    expect(byStage.groups.find((g) => g.key === "new")!.count).toBe(3);
+    expect(byStage.groups.find((g) => g.key === "new")!.count).toBe(5); // #150: +2 lead enquiries
     expect(byStage.groups.every((g) => g.totals.length === 0)).toBe(true);
 
     const byCustomer = await enquiriesApi.board({ group_by: "customer" });
