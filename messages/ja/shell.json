@@ -45,6 +45,7 @@
     "returns": "返品",
     "purchaseOrders": "発注書",
     "goodsReceipts": "入荷",
+    "jobWork": "外注加工",
     "rfqs": "仕入先への見積依頼",
     "stock": "在庫",
     "shipments": "出荷",
@@ -677,6 +678,10 @@
     "pushOn": "この端末のプッシュ通知はオンです",
     "pushOff": "この端末のプッシュ通知はオフです",
     "pushDenied": "このサイトの通知はブロックされています",
+    "pushUnavailable": "このワークスペースではプッシュ通知はまだ利用できません。",
+    "pushColumn": "プッシュ",
+    "pushFor": "プッシュ：{what}",
+    "pushStateError": "ブラウザに以前のプッシュ購読が残っています。もう一度お試しいただくか、サイト設定で通知をリセットしてください。",
     "kinds": {
       "task_assigned": "自分に割り当てられたタスク",
       "task_reminder": "タスクのリマインダー",
