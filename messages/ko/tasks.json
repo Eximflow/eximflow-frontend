@@ -1,0 +1,309 @@
+{
+  "title": "내 업무",
+  "noun": "업무",
+  "search": "업무 검색",
+  "loadMore": "업무 더 불러오기",
+  "actions": {
+    "new": "새 업무",
+    "newKw": "추가 업무 할 일 알림 후속 조치"
+  },
+  "scopes": {
+    "label": "담당 범위",
+    "mine": "내 업무",
+    "team": "팀",
+    "unassigned": "담당자 없음",
+    "overdue": "기한 초과",
+    "done": "완료"
+  },
+  "groupBy": {
+    "due": "마감일",
+    "record": "기록",
+    "status": "상태"
+  },
+  "groups": {
+    "noRecord": "기록 없음"
+  },
+  "buckets": {
+    "overdue": "기한 초과",
+    "today": "오늘",
+    "tomorrow": "내일",
+    "this_week": "이번 주",
+    "later": "나중",
+    "no_date": "마감일 없음",
+    "closed": "종료됨"
+  },
+  "status": {
+    "open": "진행 전",
+    "in_progress": "진행 중",
+    "waiting_external": "타 부서 대기 중",
+    "blocked": "차단됨",
+    "done": "완료",
+    "cancelled": "취소됨"
+  },
+  "priority": {
+    "urgent": "긴급",
+    "high": "높음",
+    "normal": "보통",
+    "low": "낮음"
+  },
+  "source": {
+    "ai": "AI 추천",
+    "aiCreated": "후속 조치에서 만들어짐",
+    "timer": "마감 타이머에서 만들어짐",
+    "tracking": "실시간 추적에서 만들어짐"
+  },
+  "sources": {
+    "manual": "사용자",
+    "ai": "AI",
+    "timer": "마감 타이머",
+    "tracking": "실시간 추적"
+  },
+  "recordTypes": {
+    "shipment": "선적",
+    "sales_order": "수주",
+    "purchase_order": "발주서",
+    "quotation": "견적",
+    "invoice": "송장",
+    "party": "거래처",
+    "letter_of_credit": "신용장",
+    "document": "문서"
+  },
+  "quick": {
+    "urgent": "긴급 및 높음",
+    "week": "이번 주 마감",
+    "blocked": "차단됨 또는 대기 중",
+    "ai": "AI 추천"
+  },
+  "fields": {
+    "title": "업무",
+    "status": "상태",
+    "priority": "우선순위",
+    "assignee": "담당자",
+    "due": "마감",
+    "remind": "알림 받기",
+    "remindDone": "완료된 업무는 알림을 보내지 않습니다.",
+    "detail": "상세 내용",
+    "detailPlaceholder": "해야 할 일, 링크, 문의할 사람",
+    "noDate": "날짜 없음",
+    "record": "기록",
+    "recordType": "기록 유형",
+    "source": "작성자"
+  },
+  "row": {
+    "complete": "“{title}” 완료",
+    "reopen": "“{title}” 다시 열기",
+    "select": "“{title}” 선택",
+    "overdue": "기한 초과 · {when}",
+    "checklistLabel": "체크리스트 {total}개 중 {done}개 완료",
+    "archived": "보관됨",
+    "aiOwner": "AI가 처리 중",
+    "unassigned": "담당자 없음",
+    "swipeHint": "완료",
+    "noDue": "마감일 없음"
+  },
+  "keys": {
+    "next": "다음 업무",
+    "prev": "이전 업무",
+    "complete": "업무 완료 또는 다시 열기",
+    "open": "업무 열기",
+    "assign": "업무 배정",
+    "due": "마감일 변경",
+    "select": "업무 선택",
+    "short": {
+      "move": "이동",
+      "complete": "완료",
+      "open": "열기",
+      "assign": "배정",
+      "due": "마감일",
+      "select": "선택",
+      "new": "새 업무"
+    },
+    "label": "키보드 단축키"
+  },
+  "toast": {
+    "completed": "“{title}” 완료",
+    "reload": "새로고침",
+    "bulkCompleted": "{count, plural, other {업무 #건 완료}}",
+    "bulkAssigned": "{count, plural, other {업무 #건 담당자 변경}}",
+    "bulkRescheduled": "{count, plural, other {업무 #건 마감일 변경}}",
+    "bulkPriority": "{count, plural, other {업무 #건의 우선순위 설정}}",
+    "bulkArchived": "{count, plural, other {업무 #건 보관}}",
+    "bulkPartial": "{ok}건 완료 · {failed, plural, other {#건은 변경하지 못했습니다(다른 사용자가 변경함). 선택 상태가 유지됩니다.}}"
+  },
+  "bulk": {
+    "complete": "완료",
+    "allDone": "이 업무들은 이미 완료되었습니다",
+    "assign": "담당자 변경…",
+    "reschedule": "마감일 변경…",
+    "priority": "우선순위 설정…",
+    "archive": "보관",
+    "assignTitle": "{count, plural, other {업무 #건 담당자 변경}}",
+    "rescheduleTitle": "{count, plural, other {업무 #건 마감일 변경}}",
+    "priorityTitle": "{count, plural, other {업무 #건의 우선순위 설정}}",
+    "assignApply": "{count, plural, other {업무 담당자 변경}}",
+    "rescheduleApply": "{count, plural, other {업무 마감일 변경}}",
+    "priorityApply": "{count, plural, other {우선순위 설정}}"
+  },
+  "board": {
+    "label": "상태별 업무",
+    "empty": "업무 없음",
+    "readOnly": "현재 역할로는 업무를 변경할 수 없습니다."
+  },
+  "empty": {
+    "filtered": "이 필터와 일치하는 업무가 없습니다",
+    "mine": {
+      "title": "목록에 업무가 없습니다",
+      "body": "내가 만들었거나 나에게 배정된 업무가 마감일순으로 여기에 표시됩니다."
+    },
+    "team": {
+      "title": "팀에 진행 중인 업무가 없습니다",
+      "body": "모든 선적, 수주 및 거래처의 진행 중인 업무가 여기에 표시됩니다."
+    },
+    "unassigned": {
+      "title": "모든 업무에 담당자가 있습니다",
+      "body": "아직 아무도 맡지 않은 업무가 여기에 표시됩니다."
+    },
+    "overdue": {
+      "title": "기한 초과 업무가 없습니다",
+      "body": "마감일이 지난 진행 중 업무가 여기에 표시됩니다."
+    },
+    "done": {
+      "title": "완료된 업무가 아직 없습니다",
+      "body": "완료한 업무가 여기로 이동합니다."
+    }
+  },
+  "drawer": {
+    "title": "업무",
+    "noun": "업무",
+    "notFound": "이 업무가 없거나 삭제되었습니다.",
+    "loadFailed": "이 업무를 불러오지 못했습니다. 다시 시도하세요.",
+    "more": "업무 추가 작업",
+    "copyLink": "링크 복사",
+    "linkCopied": "업무 링크를 복사했습니다",
+    "archive": "업무 보관",
+    "archived": "“{title}” 보관됨",
+    "restore": "복원",
+    "archivedBanner": "{when}에 보관되었습니다. 수정하려면 복원하세요.",
+    "tabsLabel": "댓글 및 이력",
+    "comments": "댓글",
+    "history": "이력",
+    "created": "{when} 생성",
+    "completedAt": "{when} 완료",
+    "overdue": "기한 초과",
+    "close": "닫기",
+    "complete": "업무 완료",
+    "reopen": "업무 다시 열기"
+  },
+  "checklist": {
+    "title": "체크리스트",
+    "progress": "{total}개 중 {done}개 완료",
+    "remove": "“{label}” 삭제",
+    "add": "새 체크리스트 항목",
+    "addPlaceholder": "항목을 입력하고 Enter를 누르세요",
+    "addButton": "항목 추가"
+  },
+  "create": {
+    "title": "새 업무",
+    "titlePlaceholder": "바이어에게 신용장 수정 건 전화하기",
+    "recordPlaceholder": "선적, 주문, 거래처…",
+    "checklistHint": "한 줄에 항목 하나",
+    "another": "다른 업무 만들기",
+    "cancel": "취소",
+    "submit": "업무 만들기",
+    "created": "“{title}” 만들었습니다"
+  },
+  "errors": {
+    "titleRequired": "업무 이름을 입력하세요",
+    "recordRequired": "이 업무와 관련된 기록을 선택하세요",
+    "remindPast": "앞으로의 알림 시간을 선택하세요",
+    "checklistFull": "체크리스트는 최대 {max}개 항목까지 가능합니다"
+  },
+  "anchors": {
+    "booking_confirmed": "부킹 확정",
+    "si_cutoff": "SI 마감",
+    "vgm_cutoff": "VGM 마감",
+    "cy_cutoff": "CY 마감",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "인도 완료"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "부킹",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "인도"
+  },
+  "playbooks": {
+    "title": "플레이북",
+    "meta": "선적용 업무 템플릿",
+    "intro": "플레이북은 적용되는 모든 선적에 같은 업무를 추가하며, 기한은 선적 일정에 맞춰 계산됩니다. 예: VGM 마감 하루 전의 VGM 업무.",
+    "new": "새 플레이북",
+    "showArchived": "보관된 항목 표시",
+    "empty": "아직 플레이북이 없습니다",
+    "emptyBody": "모든 선적에서 반복하는 단계를 위해 하나 만드세요.",
+    "steps": "{count, plural, other {단계 #개}}",
+    "updated": "{when} 수정됨",
+    "archived": "보관됨",
+    "actions": "{name} 작업",
+    "apply": "선적에 적용…",
+    "archive": "보관",
+    "archiveTitle": "“{name}”을(를) 보관할까요?",
+    "archiveBody": "이미 만든 업무는 선적에 그대로 남습니다. 보관된 플레이북은 적용할 수 없습니다.",
+    "archiveConfirm": "플레이북 보관",
+    "archivedToast": "“{name}” 보관됨",
+    "timeline": "단계 순서",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count}일",
+    "editorHint": "기한은 작업 공간 시간대 기준으로 선적 일정에서 계산됩니다.",
+    "name": "이름",
+    "appliesTo": "적용 대상",
+    "appliesToPlaceholder": "수출 · FCL",
+    "description": "설명",
+    "stepsTitle": "단계",
+    "stepTitle": "업무",
+    "anchor": "기준",
+    "offset": "일수",
+    "hour": "시간",
+    "shipmentOwner": "선적 담당자",
+    "removeStep": "{n}단계 삭제",
+    "addStep": "단계 추가",
+    "stepSummary": "{anchor} {count, plural, =0 {당일} other {#일 {direction, select, before {전} other {후}}}}, {hour}:00",
+    "save": "플레이북 저장",
+    "create": "플레이북 만들기",
+    "saved": "“{name}” 저장됨",
+    "created": "“{name}” 만들었습니다",
+    "errors": {
+      "name": "플레이북 이름을 입력하세요",
+      "nameTaken": "같은 이름의 플레이북이 이미 있습니다",
+      "stepTitle": "업무 이름을 입력하세요",
+      "offset": "−365일에서 365일 사이로 입력하세요",
+      "hour": "0시에서 23시 사이로 입력하세요",
+      "noSteps": "단계를 한 개 이상 추가하세요"
+    }
+  },
+  "apply": {
+    "title": "플레이북 적용",
+    "description": "선적과 플레이북을 고르면 추가될 업무를 미리 볼 수 있습니다.",
+    "descriptionFor": "{ref}에 플레이북이 추가할 업무를 미리 봅니다.",
+    "shipment": "선적",
+    "shipmentPlaceholder": "선적 검색",
+    "playbook": "플레이북",
+    "playbookPlaceholder": "플레이북 선택",
+    "previewCaption": "플레이북이 만들 업무",
+    "colTask": "업무",
+    "colDue": "마감",
+    "colOwner": "담당자",
+    "checklist": "{count, plural, other {체크리스트 항목 #개}}",
+    "inPast": "이미 지남",
+    "whenKnown": "{anchor}이(가) 확정되면",
+    "summary": "{count, plural, =0 {아직 날짜를 정할 수 있는 업무가 없습니다.} other {업무 #건이 만들어집니다.}}",
+    "waitingNote": "{count, plural, other {#건은 기한이 정해질 때까지 기다립니다.}}",
+    "alreadyNote": "{count, plural, other {#건은 이미 적용되었습니다.}}",
+    "pastNote": "일부 마감일이 이미 지났습니다. 기한 초과로 표시됩니다.",
+    "submit": "{count, plural, =0 {업무 만들기} other {업무 #건 만들기}}",
+    "done": "{count, plural, =0 {새 업무가 추가되지 않았습니다} other {업무 #건 추가됨}}",
+    "readOnly": "현재 역할로는 선적에 업무를 추가할 수 없습니다."
+  }
+}
