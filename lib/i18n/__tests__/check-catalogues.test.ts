@@ -1,8 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkCatalogues, icuSignature, samePlaceholders } from "@/scripts/check-catalogues.mjs";
+import { COVERED, checkCatalogues, icuSignature, samePlaceholders } from "@/scripts/check-catalogues.mjs";
 
 const FIXTURES = join(process.cwd(), "lib/i18n/__tests__/fixtures");
 const run = (...args: string[]) => spawnSync(process.execPath, ["scripts/check-catalogues.mjs", ...args], { encoding: "utf8" });
@@ -50,6 +50,53 @@ describe("AC5 check-catalogues", () => {
     expect(offered.failures).toEqual(
       expect.arrayContaining([expect.stringContaining("ja/common.json actions.cancel: missing"), expect.stringContaining("ja/print.json: missing namespace")]),
     );
+  });
+});
+
+describe("covered namespaces (coverage tests)", () => {
+  const dir = join(FIXTURES, "covered/messages");
+
+  it("fails a missing key in a covered namespace with one block, and the CLI exits 1", () => {
+    const { failures, reports } = checkCatalogues({ dir });
+    const block = failures.find((f) => f.startsWith("de/shipments.json:"));
+    expect(block).toBe(
+      [
+        "de/shipments.json: 2 key(s) missing (covered by lib/i18n/__tests__/de-ship.test.tsx)",
+        "    record.header.subtitle",
+        "    tabs.history",
+        "  Fix: add the keys to messages/de/shipments.json (same names as messages/en/shipments.json),",
+        "  keep ICU placeholders ({count}, plural/select cases) identical, see docs/i18n/TRANSLATION_GUIDE.md.",
+      ].join("\n"),
+    );
+    // A covered namespace with no file is listed once.
+    expect(failures.filter((f) => f.startsWith("de/customs.json:"))).toEqual([
+      expect.stringContaining("namespace file missing (covered by lib/i18n/__tests__/de-trade.test.tsx)"),
+    ]);
+    // An uncovered namespace only counts.
+    expect(failures.join("\n")).not.toContain("notes.json");
+    expect(reports).toEqual([expect.stringMatching(/^de: 5 key\(s\) still in English/)]);
+    const cli = run("--dir", dir);
+    expect(cli.status).toBe(1);
+    expect(cli.stderr).toContain("de/shipments.json: 2 key(s) missing");
+  });
+
+  it("still fails a stray key in a covered locale", () => {
+    const stray = checkCatalogues({ dir: join(FIXTURES, "broken/messages") });
+    expect(stray.failures.join("\n")).toMatch(/stray key/);
+  });
+
+  it("matches the namespaces the coverage tests import", () => {
+    for (const [locale, tests] of Object.entries(COVERED)) {
+      for (const [file, list] of Object.entries(tests)) {
+        const src = readFileSync(join(process.cwd(), "lib/i18n/__tests__", file), "utf8");
+        const imported = [...src.matchAll(new RegExp(`from "@/messages/${locale}/([\\w-]+)\\.json"`, "g"))].map((m) => m[1]);
+        expect([...list].sort(), file).toEqual([...imported].sort());
+      }
+    }
+    for (const locale of Object.keys(COVERED)) {
+      const files = readdirSync(join(process.cwd(), "lib/i18n/__tests__")).filter((f) => f.startsWith(`${locale}-`) && f.endsWith(".test.tsx"));
+      expect(files.sort(), locale).toEqual(Object.keys(COVERED[locale as keyof typeof COVERED]).sort());
+    }
   });
 });
 

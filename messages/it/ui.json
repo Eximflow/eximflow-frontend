@@ -70,7 +70,9 @@
         "invalid_value": "Trovato, ma non è un valore valido",
         "no_catalogue_match": "Nessun prodotto corrispondente nel Suo catalogo",
         "no_list_price": "Nessun prezzo di listino applicabile",
-        "tax_id_invalid": "Trovato, ma non supera il controllo dell'iscrizione"
+        "tax_id_invalid": "Trovato, ma non supera il controllo dell'iscrizione",
+        "supplier_required": "Nessun fornitore ancora scelto",
+        "no_cost_price": "Nessun prezzo di costo sull’ordine di vendita"
       },
       "source": {
         "description": "Scelga da cosa redigere. Vengono compilati solo i campi vuoti, e non si salva nulla finché non salva il modulo.",

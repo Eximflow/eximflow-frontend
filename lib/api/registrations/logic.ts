@@ -8,7 +8,8 @@ import type { Schema } from "@/lib/api/core/typed";
 import { tSetup } from "@/lib/api/setup/copy";
 
 export type Registration = Schema<"RegistrationRead">;
-export type RegistrationCreate = Schema<"RegistrationCreate">;
+/** `is_primary` has a backend default (false), so callers may leave it out. */
+export type RegistrationCreate = Omit<Schema<"RegistrationCreate">, "is_primary"> & { is_primary?: boolean };
 export type RegistrationUpdate = Schema<"RegistrationUpdate">;
 export type RegistrationType = Schema<"RegistrationTypeRead">;
 export type RegistrationTypes = Schema<"RegistrationTypes">;

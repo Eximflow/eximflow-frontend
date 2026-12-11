@@ -773,6 +773,23 @@
         "description": "Nachrichten, Notizen und Dokumente in die und aus der Workspace-Sprache übersetzen.",
         "manual": "in der Originalsprache lesen"
       }
+    },
+    "purserRoles": {
+      "title": "Wer Purser nutzen darf",
+      "description": "Legen Sie fest, welche Rollen Purser Fragen stellen dürfen. Frühere Unterhaltungen bleiben für alle lesbar.",
+      "everyone": "Alle",
+      "everyoneHint": "Alle Mitglieder des Arbeitsbereichs dürfen Purser nutzen.",
+      "chosen": "Nur diese Rollen",
+      "chosenHint": "Mitglieder, deren Rolle nicht angehakt ist, können ihre früheren Unterhaltungen lesen, aber keine neuen Fragen stellen.",
+      "fixedLabel": "Rollen",
+      "customLabel": "Eigene Rollen",
+      "ownerHint": "Der Inhaber darf Purser immer nutzen",
+      "save": "Speichern, wer Purser nutzen darf",
+      "saved": "Gespeichert",
+      "readOnly": "Das können nur Administratoren ändern",
+      "roleGone": "Diese Rolle gibt es nicht mehr",
+      "remove": "Entfernen",
+      "noun": "Einstellung"
     }
   },
   "usage": {
@@ -877,5 +894,8 @@
     "reload": "Neueste laden",
     "staleTitle": "Jemand hat dies geändert",
     "staleBody": "Dieser {noun} wurde nach dem Öffnen geändert. Laden Sie die neueste Version und entscheiden Sie erneut."
+  },
+  "access": {
+    "notForRole": "Purser ist für Ihre Rolle nicht eingeschaltet. Ein Administrator kann es unter Einstellungen > KI einschalten."
   }
 }

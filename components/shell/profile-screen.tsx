@@ -44,11 +44,11 @@ function Switch({ checked, onChange, label, disabled }: { checked: boolean; onCh
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full transition-colors duration-200 disabled:opacity-40 max-md:scale-110 touch:after:absolute touch:after:-inset-y-3 touch:after:-inset-x-1.5 touch:after:content-['']",
+        "relative inline-flex h-[22px] w-[38px] touch:h-6 touch:w-10 shrink-0 items-center rounded-full transition-colors duration-200 disabled:opacity-40 max-md:scale-110 touch:after:absolute touch:after:-inset-y-3 touch:after:-inset-x-1.5 touch:after:content-['']",
         checked ? "bg-action" : "bg-control",
       )}
     >
-      <span className={cn("absolute top-[3px] size-4 rounded-full bg-paper shadow-raise transition-[inset-inline-start] duration-200", checked ? "start-[19px]" : "start-[3px]")} />
+      <span className={cn("absolute top-[3px] touch:top-1 size-4 rounded-full bg-paper shadow-raise transition-[inset-inline-start] duration-200", checked ? "start-[19px] touch:start-[21px]" : "start-[3px]")} />
     </button>
   );
 }

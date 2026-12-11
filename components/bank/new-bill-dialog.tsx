@@ -20,7 +20,7 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
   const errorText = useErrorText();
   const toast = useToast();
   const create = useCreateBankSubmission();
-  const lcs = useLettersOfCredit({ limit: 200 });
+  const lcs = useLettersOfCredit({ limit: 200, role: "beneficiary" });
   const accounts = useBankAccounts();
   const [route, setRoute] = useState<BankRoute>(lcId ? "lc" : "dp");
   const [lc, setLc] = useState(lcId ?? "");

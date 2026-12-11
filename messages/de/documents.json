@@ -368,7 +368,43 @@
       "channels": {
         "email": "E-Mail",
         "portal": "Link zum Kundenportal"
-      }
+      },
+      "staleMerge": "Seit dem letzten Zusammenführen geändert - erneut zusammenführen",
+      "sendTo": "Set an {recipient} senden",
+      "sendNeedsMerge": "Führen Sie das Set zuerst zusammen. Senden ist danach möglich.",
+      "sendResultTitle": "Ergebnis des Versands",
+      "sendResultRecipient": "Empfänger: {recipient}",
+      "sendResultStatus": "Status: {status}",
+      "sendResultClose": "Fertig",
+      "recipientUnknown": "den Empfänger",
+      "contactsRequired": "Wählen Sie mindestens einen Kontakt.",
+      "firstContactTitle": "Erste Nachricht an diese Kontakte",
+      "firstContactBody": "EximFlow hat ihnen noch nie geschrieben. Prüfen Sie die Adressen und senden Sie dann.",
+      "firstContactConfirm": "Trotzdem senden"
+    },
+    "errors": {
+      "set_document_foreign": "Eines dieser Dokumente gehört zu einer anderen Sendung. Entfernen Sie es und versuchen Sie es erneut.",
+      "set_item_duplicate": "Ein Dokument ist zweimal im Set. Behalten Sie es nur einmal.",
+      "set_not_merged": "Führen Sie das Set vor dem Senden zu einer PDF zusammen.",
+      "set_has_drafts": "Bankpräsentationen brauchen endgültige Dokumente. Finalisieren Sie: {list}.",
+      "set_item_outdated": "Für diese gibt es eine neuere Version: {list}. Aktualisieren Sie das Set und führen Sie es erneut zusammen.",
+      "set_item_not_pdf": "Diese Dokumente sind keine PDFs und können nicht zusammengeführt werden: {list}.",
+      "set_document_cost_bearing": "Dokumente mit Lieferantenkosten können nicht in ein Set.",
+      "set_archived": "Dieses Set ist archiviert. Stellen Sie es wieder her, bevor Sie es ändern, zusammenführen oder senden.",
+      "set_merge_failed": "Die PDF konnte nicht erstellt werden. Versuchen Sie es erneut.",
+      "pdf_unavailable": "Der PDF-Dienst ist gerade nicht verfügbar. Versuchen Sie es gleich noch einmal.",
+      "channel_unavailable": "Dieser Versandweg ist noch nicht verfügbar. Senden Sie per E-Mail.",
+      "set_sent": "Dieses Set wurde zur Freigabe gesendet. Legen Sie ein neues Set an, um etwas zu ändern.",
+      "someDocuments": "einige Dokumente"
+    },
+    "sendState": {
+      "scheduled": "Für {recipient} geplant. Noch ist nichts verschickt.",
+      "queued": "Für {recipient} eingereiht. Es geht raus, sobald der Postausgang es sendet.",
+      "sending": "Wird jetzt an {recipient} gesendet.",
+      "sent": "An {recipient} gesendet.",
+      "failed": "Senden an {recipient} fehlgeschlagen: {error}",
+      "cancelled": "Abgebrochen. An {recipient} wurde nichts gesendet.",
+      "failedNoReason": "der Postausgang meldete einen Fehler"
     }
   },
   "courier": {
@@ -661,6 +697,15 @@
       "delivered": "Als zugestellt markiert",
       "returned": "Als zurückgesendet markiert",
       "prepared": "Als vorbereitet markiert"
+    },
+    "contentsRequired": "Fügen Sie dem Versand mindestens ein Dokument oder eine Zeile hinzu.",
+    "errors": {
+      "dispatch_document_foreign": "Eines dieser Dokumente gehört zu einer anderen Sendung.",
+      "dispatch_set_foreign": "Dieses Dokumentenset gehört zu einer anderen Sendung.",
+      "courier_name_required": "Geben Sie den Namen des Kuriers an.",
+      "dispatch_transition_invalid": "Ein Versand mit Status {current} kann nicht zu {target} werden. Er geht Schritt für Schritt voran.",
+      "dispatch_archived": "Dieser Versand ist archiviert.",
+      "dispatch_dates_invalid": "Diese Daten passen nicht: gesendet vor zugestellt, keines in der Zukunft."
     }
   },
   "strip": {

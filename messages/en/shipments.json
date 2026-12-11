@@ -516,7 +516,7 @@
     "save": "Save trip",
     "created": "Trip added",
     "saved": "Trip saved",
-    "empty": "No trucking planned yet.",
+    "empty": "No inland trips yet",
     "leg": "Leg",
     "legs": {
       "pre_carriage": "To the port (pre-carriage)",
@@ -559,7 +559,11 @@
       "transporter_name": "Choose or name the transporter.",
       "from_place": "Where does the trip start?",
       "to_place": "Where does the trip end?"
-    }
+    },
+    "cancelReason": "Reason for cancelling",
+    "cancelReasonNeeded": "Say why this trip is cancelled.",
+    "conflict": "Someone else changed this trip",
+    "conflictBody": "Reload to see their changes, then try again."
   },
   "share": {
     "title": "Share {ref}",
@@ -970,6 +974,8 @@
     "noCosts": "No costs recorded yet.",
     "notCosted": "Not costed",
     "notBilled": "Not billed",
+    "totalsBase": "Total in {currency}",
+    "unconverted": "Some amounts have no exchange rate and aren't in the totals",
     "over": "Over",
     "under": "Under",
     "same": "As costed",
@@ -982,7 +988,10 @@
       "insurance": "Insurance",
       "inspection": "Inspection",
       "bank_charges": "Bank charges",
-      "other": "Other"
+      "other": "Other",
+      "port": "Port charges",
+      "transport": "Transport",
+      "product_cost": "Product cost"
     },
     "marginCosted": "Margin as costed",
     "marginActual": "Margin so far",

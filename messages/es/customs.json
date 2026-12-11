@@ -306,7 +306,41 @@
     "review": "Revisar",
     "typeInstead": "Escribir otro valor",
     "uploaded": "Se añadió la versión {n} de la lista de control",
-    "versions": "Versiones de la lista de control"
+    "versions": "Versiones de la lista de control",
+    "correctionNote": {
+      "draft": "Redactar nota al representante",
+      "title": "Redactar la nota al representante",
+      "description": "Rellenamos las correcciones de esta checklist y la adjuntamos. La nota espera en Aprobaciones; no se envía nada hasta que una persona la apruebe.",
+      "closingLine": "Frase final",
+      "closingHint": "Opcional, por ejemplo «Envíe hoy la checklist corregida».",
+      "cancel": "Cancelar",
+      "submit": "Redactar nota",
+      "drafted": "Nota de corrección redactada para aprobación",
+      "alreadyDrafted": "La nota ya estaba redactada",
+      "open": "Abrir la nota en Aprobaciones",
+      "status": "Estado de la nota: {status}",
+      "to": {
+        "email": "Al representante por correo electrónico, tras la aprobación",
+        "whatsapp": "Al representante por WhatsApp, tras la aprobación",
+        "phone": "Al representante por teléfono, tras la aprobación",
+        "portal": "Al representante a través de su portal, tras la aprobación"
+      },
+      "errors": {
+        "broker_missing": "Añada primero el representante aduanero en la pestaña Trabajo.",
+        "broker_contact_missing": "El representante no tiene correo ni contacto de WhatsApp. Añada uno en su ficha de tercero.",
+        "checklist_not_returned": "Devuelva primero la checklist.",
+        "correction_note_too_long": "La frase final es demasiado larga. Manténgala por debajo de 2000 caracteres."
+      },
+      "goToJob": "Ir a la pestaña Trabajo",
+      "openBroker": "Abrir la ficha del representante",
+      "statusLine": {
+        "approved": "Nota aprobada",
+        "edited_and_approved": "Nota aprobada con cambios",
+        "rejected": "Nota rechazada",
+        "expired": "Nota caducada",
+        "cancelled": "Nota deshecha"
+      }
+    }
   },
   "errors": {
     "declaration_invalid": "Algunos campos requieren atención.",

@@ -7,7 +7,7 @@ import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { lettersOfCreditApi } from "./adapter";
 import { invalidateAll, patchInPages, rollback, snapshot, type Snapshot } from "./query";
-import type { LCAmendment, LCCreateInput, LCLinkCreate, LCListQuery, LCPage, LCTransitionIn, LCUpdate, LetterOfCredit, Scrutiny, ScrutinyDecision, ScrutinyUpdate } from "./types";
+import type { LCAmendment, LCCreateInput, LCFromPurchaseOrder, LCLinkCreate, LCListQuery, LCPage, LCTransitionIn, LCUpdate, LetterOfCredit, PresentationDecision, PresentationReceived, PresentationReceivedCreate, Scrutiny, ScrutinyDecision, ScrutinyUpdate } from "./types";
 
 export const LC_DOMAIN = ["letters-of-credit"] as const;
 const BANK_DOMAIN = ["bank-submissions"] as const;
@@ -19,7 +19,9 @@ export const lcKeys = {
   amendments: (id: string) => opKey("list_lc_amendments", { path: { letter_of_credit_id: id } }),
   scrutiny: (id: string) => opKey("get_lc_scrutiny", { path: { letter_of_credit_id: id } }),
   utilisation: (id: string) => opKey("get_lc_utilisation", { path: { letter_of_credit_id: id } }),
+  presentationsReceived: (id: string) => opKey("list_lc_presentations_received", { path: { letter_of_credit_id: id } }),
 };
+const PRESENTATION_DOMAIN = ["lc-presentations-received"] as const;
 
 /* ------------------------------------------------------------------ */
 /* queries                                                             */
@@ -191,5 +193,68 @@ export function useUnlinkLetterOfCredit(id: string) {
     },
     onError: (_e, _v, snap) => rollback(client, snap),
     onSettled: () => invalidateAll(client, [LC_DOMAIN, BANK_DOMAIN, ["shipments"], ["sales-orders"]]),
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* import LCs (we are the applicant)                                   */
+/* ------------------------------------------------------------------ */
+
+/** "Apply for an LC" from an import purchase order: drafts the application and returns it (the screen opens it). */
+export function useApplyImportLc(purchaseOrderId: string) {
+  const client = useQueryClient();
+  const idem = useIdempotencyKey();
+  return useMutation({
+    mutationFn: (body: LCFromPurchaseOrder) => lettersOfCreditApi.applyFromPurchaseOrder(purchaseOrderId, body, { idempotencyKey: idem.key() }),
+    onSuccess: async (lc) => {
+      idem.reset();
+      client.setQueryData(lcKeys.detail(lc.id), lc);
+      await invalidateAll(client, [LC_DOMAIN]);
+    },
+  });
+}
+
+/** Submit the application: 202 with the approval (the LC moves to `applied` when it is approved). */
+export function useSubmitLcApplication(id: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (version: number) => lettersOfCreditApi.submitApplication(id, version),
+    onSettled: () => invalidateAll(client, [LC_DOMAIN]),
+  });
+}
+
+/** Presentations our bank notified us of under an import LC. */
+export function usePresentationsReceived(id: string | null | undefined, opts: { enabled?: boolean } = {}) {
+  return useQuery({ queryKey: lcKeys.presentationsReceived(id ?? ""), queryFn: () => lettersOfCreditApi.presentationsReceived(id as string), enabled: !!id && opts.enabled !== false });
+}
+
+export function useRecordPresentationReceived(id: string) {
+  const client = useQueryClient();
+  const idem = useIdempotencyKey();
+  return useMutation({
+    mutationFn: (body: PresentationReceivedCreate) => lettersOfCreditApi.recordPresentationReceived(id, body, { idempotencyKey: idem.key() }),
+    onSuccess: async () => {
+      idem.reset();
+      await invalidateAll(client, [LC_DOMAIN]);
+    },
+  });
+}
+
+/** Accept or refuse; accepting discrepant documents answers 202 with the approval (never automatic). */
+export function useDecidePresentationReceived(id: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ presentation, decision, reason }: { presentation: PresentationReceived; decision: PresentationDecision; reason?: string | null }) =>
+      lettersOfCreditApi.decidePresentationReceived(presentation.id, { decision, reason: reason ?? null }, presentation.version),
+    onSettled: () => invalidateAll(client, [LC_DOMAIN, PRESENTATION_DOMAIN, [...lcKeys.presentationsReceived(id)]]),
+  });
+}
+
+/** Accepted documents become payable on a due date: drafts the payment to the supplier. */
+export function useMakePresentationPayable(id: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ presentation, dueDate }: { presentation: PresentationReceived; dueDate: string | null }) => lettersOfCreditApi.makePresentationPayable(presentation.id, dueDate, presentation.version),
+    onSettled: () => invalidateAll(client, [LC_DOMAIN, PRESENTATION_DOMAIN, ["outgoing-payments"], [...lcKeys.presentationsReceived(id)]]),
   });
 }

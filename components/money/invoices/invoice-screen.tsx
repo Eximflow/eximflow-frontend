@@ -42,6 +42,8 @@ import { CancelNoteDialog, NoteDialog } from "./note-dialog";
 import { FinalizeProblems } from "./finalize-problems";
 import { TaxTreatmentField } from "./tax-treatment-field";
 import { NextStepsPanel } from "@/components/ai-ops/next-steps";
+// BM-180 government files (#162)
+import { GovFilesPanel } from "@/components/gov-files";
 
 export function InvoiceScreen({ id }: { id: string }) {
   const t = useMoneyT();
@@ -255,6 +257,8 @@ export function InvoiceScreen({ id }: { id: string }) {
                 extra: (
                   <>
                     <NextStepsPanel subjectType="invoice" subjectId={inv.id} className="border-b border-line-soft px-4 py-4" />
+                    {/* BM-180 government files (#162) */}
+                    <GovFilesPanel recordType="invoice" records={[{ id: inv.id }]} canWrite={canWrite} />
                     <section className="flex flex-col gap-1.5 border-b border-line-soft px-4 py-4">
                       <h2 className="m-0 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-ink-4">{t("invoice.pattern")}</h2>
                       <p className="m-0 text-[13px] text-ink-2">{inv.payment_pattern.sample_size > 0 ? inv.payment_pattern.label : t("invoice.patternUnknown")}</p>
