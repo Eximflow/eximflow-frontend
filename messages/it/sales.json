@@ -159,7 +159,11 @@
     "destinationCountry": "Paese di destinazione",
     "destinationPort": "Porto di scarico",
     "notes": "Note",
-    "source": "Fonte"
+    "source": "Fonte",
+    "taxRate": "Aliquota",
+    "taxRatePct": "Aliquota %",
+    "taxRateNotStated": "Non indicato",
+    "taxRateRange": "Inserisca un'aliquota da 0 a 100 con al massimo 4 decimali"
   },
   "tabs": {
     "overview": "Panoramica",

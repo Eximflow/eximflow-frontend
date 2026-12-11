@@ -412,7 +412,8 @@
       "gross": "Berat kotor",
       "volume": "Volume",
       "value": "Nilai",
-      "marks": "Tanda dan nomor"
+      "marks": "Tanda dan nomor",
+      "taxRate": "Tarif pajak"
     },
     "totals": {
       "title": "Jumlah keseluruhan",
@@ -440,8 +441,12 @@
       "net_over_gross": "Berat bersih lebih besar dari berat kotor.",
       "negative": "Tidak boleh negatif.",
       "not_a_number": "Masukkan angka.",
-      "hs_code_format": "Kode HS terdiri dari 6 sampai 10 digit, misalnya 3204.17 atau 32041700."
-    }
+      "hs_code_format": "Kode HS terdiri dari 6 sampai 10 digit, misalnya 3204.17 atau 32041700.",
+      "tax_rate_range": "Masukkan tarif dari 0 sampai 100 dengan maksimal 4 desimal"
+    },
+    "taxRateLabel": "Tarif pajak %",
+    "taxRateHint": "Tarif pajak barang dan jasa, PPN, atau pajak penjualan atas barang ini di negara Anda",
+    "taxRateNotStated": "Belum dicantumkan"
   },
   "milestones": {
     "addTitle": "Tambahkan tonggak",

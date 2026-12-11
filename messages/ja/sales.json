@@ -159,7 +159,11 @@
     "destinationCountry": "仕向国",
     "destinationPort": "荷揚港",
     "notes": "メモ",
-    "source": "取得元"
+    "source": "取得元",
+    "taxRate": "税率",
+    "taxRatePct": "税率 %",
+    "taxRateNotStated": "未記載",
+    "taxRateRange": "0〜100の税率を、小数点以下4桁まで入力してください"
   },
   "tabs": {
     "overview": "概要",

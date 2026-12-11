@@ -159,7 +159,11 @@
     "destinationCountry": "Varış ülkesi",
     "destinationPort": "Boşaltma limanı",
     "notes": "Notlar",
-    "source": "Kaynak"
+    "source": "Kaynak",
+    "taxRate": "Vergi oranı",
+    "taxRatePct": "Vergi oranı %",
+    "taxRateNotStated": "Belirtilmemiş",
+    "taxRateRange": "0 ile 100 arasında, en fazla 4 ondalık basamaklı bir oran girin"
   },
   "tabs": {
     "overview": "Genel bakış",

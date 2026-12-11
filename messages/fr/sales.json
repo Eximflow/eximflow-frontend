@@ -159,7 +159,11 @@
     "destinationCountry": "Pays de destination",
     "destinationPort": "Port de déchargement",
     "notes": "Notes",
-    "source": "Origine"
+    "source": "Origine",
+    "taxRate": "Taux de taxe",
+    "taxRatePct": "Taux de taxe %",
+    "taxRateNotStated": "Non renseigné",
+    "taxRateRange": "Saisissez un taux de 0 à 100 avec au plus 4 décimales"
   },
   "tabs": {
     "overview": "Vue d’ensemble",

@@ -412,7 +412,8 @@
       "gross": "毛重",
       "volume": "體積",
       "value": "金額",
-      "marks": "嘜頭及編號"
+      "marks": "嘜頭及編號",
+      "taxRate": "稅率"
     },
     "totals": {
       "title": "總計",
@@ -440,8 +441,12 @@
       "net_over_gross": "淨重超過毛重。",
       "negative": "不可以是負數。",
       "not_a_number": "請輸入數字。",
-      "hs_code_format": "HS 編碼須為 6 至 10 位數字，例如 3204.17 或 32041700。"
-    }
+      "hs_code_format": "HS 編碼須為 6 至 10 位數字，例如 3204.17 或 32041700。",
+      "tax_rate_range": "請輸入 0 到 100 之間的稅率，最多 4 位小數"
+    },
+    "taxRateLabel": "稅率 %",
+    "taxRateHint": "貴國對這些貨物適用的貨物及服務稅、增值稅或銷售稅稅率",
+    "taxRateNotStated": "未有註明"
   },
   "milestones": {
     "addTitle": "新增里程碑",
