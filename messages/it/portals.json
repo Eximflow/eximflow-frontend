@@ -380,6 +380,22 @@
       "declined": "Ordine rifiutato",
       "readyReported": "Merce pronta segnalata",
       "changed": "Questo ordine è cambiato. Ricarichi per vedere l'ultima versione."
+    },
+    "notInvitedTitle": "Questo account non ha accesso al portale",
+    "notInvited": "Accedi con l'indirizzo email a cui è stato inviato l'invito, oppure chiedi all'azienda che ti ha invitato di inviarne uno nuovo.",
+    "signInAgainTitle": "Accedi di nuovo",
+    "signInAgain": "Non è stato possibile confermare l'accesso. Esci, poi accedi di nuovo con l'indirizzo email del tuo invito.",
+    "chooser": {
+      "title": "Il portale di quale azienda?",
+      "body": "Ti hanno invitato più aziende. Scegli di quale aprire spedizioni e ordini; potrai cambiare in seguito dal menu del tuo account.",
+      "listLabel": "Aziende che ti hanno invitato",
+      "switch": "Cambia azienda"
+    },
+    "signIn": {
+      "title": "Accedi al portale",
+      "body": "Usa l'indirizzo email a cui è stato inviato l'invito. Sei nuovo? Puoi creare il tuo account nello stesso passaggio.",
+      "unavailableTitle": "Accesso non disponibile qui",
+      "unavailable": "Questa copia di EximFlow non offre l'accesso alle persone esterne. Apri invece il link nella tua email di invito."
     }
   },
   "common": {

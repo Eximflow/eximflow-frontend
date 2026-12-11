@@ -1,10 +1,14 @@
 /**
  * The portals http adapter. API_PLAN §15 plans `/workspace/external-users` CRUD and five `/portal/*` endpoints;
  * none is in openapi.json yet. Everything else here is inferred from the portal screens (marked "inferred").
- * The outside person's session is a separate sign-in (not designed yet; see the module spec's open questions).
+ * The outside person's session (`get_portal_me`, #95) signs in with Clerk at /portal/sign-in; the request layer adds
+ * X-Portal-Workspace to `/portal/*` calls when they chose a workspace (./portal-workspace.ts).
  */
 import type { Query } from "@/lib/api/core/config";
 import { request } from "@/lib/api/core/http";
+import { callOp } from "@/lib/api/core/ops";
+import { isApiError } from "@/lib/api/core/errors";
+import { readPortalWorkspace, setPortalWorkspace } from "./portal-workspace";
 import type { PortalsApi } from "./api";
 import type { PortalUploadInput } from "./types";
 
@@ -41,8 +45,19 @@ export const httpPortalsApi: PortalsApi = {
   // MOCK: POST /portal-uploads/{upload_id}/review not in openapi.json (inferred)
   reviewUpload: (id, body) => request(`/portal-uploads/${enc(id)}/review`, { method: "POST", body }),
 
-  // MOCK: GET /portal/me not in openapi.json (inferred)
-  me: (opts = {}) => request(`/portal/me`, { signal: opts.signal }),
+  // A workspace remembered in this browser that the server no longer accepts for this person (`portal_not_invited`
+  // with X-Portal-Workspace sent) is forgotten and the call repeated once without it: the person gets the chooser,
+  // their only workspace, or the real refusal.
+  me: async (opts = {}) => {
+    const sent = readPortalWorkspace();
+    try {
+      return await callOp("get_portal_me", { signal: opts.signal });
+    } catch (err) {
+      if (!sent || !isApiError(err) || err.code !== "portal_not_invited") throw err;
+      setPortalWorkspace(null);
+      return callOp("get_portal_me", { signal: opts.signal });
+    }
+  },
   // MOCK: GET /portal/shipments not in openapi.json
   listShipments: (filters, opts = {}) => request(`/portal/shipments`, { query: { ...(filters as Query), ...page(opts) }, signal: opts.signal }),
   // MOCK: GET /portal/shipments/{shipment_id} not in openapi.json (inferred)
