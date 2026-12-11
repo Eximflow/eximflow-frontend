@@ -356,9 +356,10 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
   // The declaration shows both events.
   await page.getByRole("tab", { name: /^Customs events/ }).click();
   const panel = page.getByRole("tabpanel");
-  await expect(panel.getByText(leo.name, { exact: true })).toBeVisible();
-  await expect(panel.getByText(egm.name, { exact: true })).toBeVisible();
-  await expect(panel.getByText(egmRef)).toBeVisible();
+  // The title is the event name followed by its reference in a span, so match the name by substring and the ref apart.
+  await expect(panel.getByText(leo.name).first()).toBeVisible();
+  await expect(panel.getByText(egm.name).first()).toBeVisible();
+  await expect(panel.getByText(egmRef).first()).toBeVisible();
 });
 
 // ---------------------------------------------------------------- AC2: LC from MT700
