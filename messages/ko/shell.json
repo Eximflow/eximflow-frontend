@@ -44,6 +44,7 @@
     "salesOrders": "수주",
     "returns": "반품",
     "purchaseOrders": "발주서",
+    "openDemand": "미충족 소요량",
     "goodsReceipts": "입고",
     "jobWork": "외주 가공",
     "rfqs": "공급업체 견적 요청",

@@ -1273,5 +1273,21 @@
     "conflict": "Seseorang mengubah pesanan ini semasa anda mengeditnya. Muat semula dan cuba lagi.",
     "reload": "Muat semula pesanan",
     "editLabel": "Wakil jualan bagi {ref}"
+  },
+  "procurement": {
+    "coverage": "Liputan perolehan {pct}%",
+    "coverageLabel": "Liputan perolehan",
+    "none": "Tiada komponen untuk dibeli bagi pesanan ini",
+    "openDemand": "Permintaan terbuka",
+    "component": "Komponen",
+    "required": "Diperlukan",
+    "covered": "Diliputi",
+    "open": "Terbuka",
+    "needBy": "Diperlukan pada",
+    "noShipDate": "Tiada tarikh penghantaran",
+    "line": "Baris pesanan {n}",
+    "rows": "Baris komponen",
+    "markReviewed": "Tandakan telah disemak",
+    "componentFor": "Komponen untuk {sku}"
   }
 }

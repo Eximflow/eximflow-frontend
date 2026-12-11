@@ -44,6 +44,7 @@
     "salesOrders": "销售订单",
     "returns": "退货",
     "purchaseOrders": "采购订单",
+    "openDemand": "未满足需求",
     "goodsReceipts": "收货单",
     "jobWork": "委外加工",
     "rfqs": "供应商询价",

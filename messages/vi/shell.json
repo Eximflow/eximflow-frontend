@@ -44,6 +44,7 @@
   "salesOrders": "Đơn bán hàng",
   "returns": "Hàng trả lại",
   "purchaseOrders": "Đơn mua hàng",
+  "openDemand": "Nhu cầu còn mở",
   "goodsReceipts": "Phiếu nhập kho",
   "jobWork": "Gia công",
   "rfqs": "Yêu cầu báo giá nhà cung cấp",
