@@ -1,0 +1,233 @@
+{
+  "title": "Configurar {name}",
+  "subtitle": "Cerca de 15 minutos",
+  "finishLater": "Concluir depois",
+  "stepsLabel": "Etapas de configuração",
+  "stepOf": "Etapa {n} de {total}",
+  "percent": "{pct}% concluído",
+  "optional": "Opcional",
+  "required": "Necessário para documentos",
+  "lastStep": "Tudo pronto",
+  "help": "Tudo aqui pode ser alterado depois, em Configurações.",
+  "loading": "Carregando",
+  "back": "Voltar",
+  "skip": "Pular por enquanto",
+  "continue": "Continuar",
+  "cancel": "Cancelar",
+  "stepDone": "Concluído",
+  "status": {
+    "done": "Concluído",
+    "skipped": "Pulado",
+    "todo": "A fazer"
+  },
+  "finishStep": "Concluir esta etapa",
+  "checklistTitle": "Depois que você entrar",
+  "requiredLeft": "Os dados da empresa e uma conta bancária são necessários antes que você possa emitir documentos.",
+  "open": "Abrir meu espaço de trabalho",
+  "steps": {
+    "company": {
+      "short": "Dados da empresa",
+      "title": "Sua empresa",
+      "body": "Os dados que todo documento imprime: razão social, endereço, os números de identificação que o seu país exige e como o dinheiro e o tempo são contados.",
+      "needed": "Salve primeiro os dados da sua empresa."
+    },
+    "bank": {
+      "short": "Conta bancária",
+      "title": "Para onde os compradores pagam você",
+      "body": "A conta impressa em propostas e faturas. Adicione uma por moeda em que você recebe.",
+      "needed": "Adicione primeiro uma conta bancária."
+    },
+    "team": {
+      "short": "Equipe",
+      "title": "Convide a sua equipe",
+      "body": "Cada pessoa recebe um perfil que define o que ela pode ver e aprovar. Você pode fazer isto depois.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Importar dados",
+      "title": "Traga seus parceiros e produtos",
+      "body": "Envie as planilhas que você já mantém. As colunas são relacionadas para você; nada é criado até você confirmar.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "E-mail e WhatsApp",
+      "title": "Conecte onde os embarques acontecem",
+      "body": "Conecte seu e-mail e WhatsApp para que as mensagens caiam no comércio certo. Nada é enviado sem a sua aprovação.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Rotas comerciais",
+      "title": "O que você embarca, e para onde",
+      "body": "Seus principais produtos e destinos definem quais documentos cada embarque precisa e quais pacotes de país são ativados.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Pronto",
+      "title": "Você está pronto",
+      "body": "Aqui está o que foi configurado. O que foi pulado pode ser concluído em Configurações.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Cadastros"
+    }
+  },
+  "company": {
+    "title": "Dados da empresa",
+    "legalName": "Razão social",
+    "legalNameHelp": "Exatamente como cadastrada; impressa nos documentos.",
+    "name": "Nome pelo qual as pessoas conhecem você",
+    "tradeName": "Nome fantasia",
+    "howYouTrade": "Como você atua",
+    "roles": {
+      "exporter": "Exportador",
+      "importer": "Importador",
+      "trader": "Trading"
+    },
+    "address": "Endereço cadastrado",
+    "country": "País",
+    "line1": "Logradouro",
+    "city": "Cidade",
+    "postalCode": "CEP",
+    "moneyTime": "Dinheiro e tempo",
+    "baseCurrency": "Moeda base",
+    "fyStart": "O exercício fiscal começa em",
+    "timezone": "Fuso horário",
+    "badZone": "Escolha um fuso horário da lista.",
+    "save": "Salvar dados da empresa",
+    "saved": "Dados da empresa salvos",
+    "noPermission": "Proprietários e administradores preenchem os dados da empresa. Você pode consultar e continuar quando eles terminarem.",
+    "preview": "Como fica impresso",
+    "previewDoc": "Fatura proforma",
+    "previewFy": "Exercício {fy} · valores em {currency}",
+    "registrations": "Cadastros",
+    "registrationsMeta": "O que o pacote do país {country} exige. Os números são verificados enquanto você digita.",
+    "saveRegistrations": "Salvar cadastros"
+  },
+  "bank": {
+    "added": "{count, plural, one {# conta adicionada} other {# contas adicionadas}}",
+    "default": "Padrão",
+    "another": "Adicionar outra moeda",
+    "formTitle": "Conta bancária",
+    "formMeta": "A primeira conta em uma moeda se torna a padrão automaticamente.",
+    "save": "Adicionar conta bancária",
+    "saved": "Conta bancária adicionada",
+    "noPermission": "Financeiro ou o proprietário adiciona contas bancárias. Compartilhe esta etapa com eles: eles podem abrir Configurar espaço de trabalho no menu."
+  },
+  "team": {
+    "invite": "Convidar pessoas",
+    "inviteMeta": "Cole os endereços e escolha um perfil para eles.",
+    "already": "{count, plural, one {# pessoa} other {# pessoas}} até agora",
+    "invited": "Convidado",
+    "noPermission": "Proprietários e administradores convidam pessoas."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Parceiros",
+      "products": "Produtos",
+      "contacts": "Contatos"
+    },
+    "kindHelp": {
+      "parties": "Compradores, fornecedores, agentes de cargas e bancos.",
+      "products": "SKUs com códigos NCM, unidades e origem.",
+      "contacts": "Pessoas dos seus parceiros, com e-mail e telefone."
+    },
+    "start": "Iniciar importação",
+    "planned": "Em breve: {list}.",
+    "help": "Precisa de ajuda? Nossa equipe pode importar seus dados para você.",
+    "done": "Importado até agora",
+    "plannedKinds": {
+      "price_lists": "tabelas de preços",
+      "open_orders": "pedidos em aberto",
+      "open_shipments": "embarques em aberto",
+      "open_invoices": "faturas em aberto",
+      "open_realisation_entries": "lançamentos de câmbio em aberto",
+      "open_lcs": "cartas de crédito em aberto"
+    }
+  },
+  "connect": {
+    "note": "Cada pessoa pode conectar a sua própria caixa de e-mail depois, em Configurações. Usa o Tally?",
+    "tally": "Configurar a ponte Tally",
+    "noPermission": "Proprietários e administradores conectam serviços."
+  },
+  "lanes": {
+    "suggested": "Sugerido pela IA",
+    "suggestedBody": "A partir dos embarques que você importou. Altere o que estiver errado.",
+    "product": "Produto",
+    "hs": "Capítulo NCM",
+    "destination": "Destino",
+    "incoterm": "Incoterm",
+    "mode": "Transporte",
+    "remove": "Remover rota {n}",
+    "add": "Adicionar rota",
+    "save": "Salvar rotas",
+    "saveWithPacks": "{count, plural, one {Salvar rotas e ativar # pacote de país} other {Salvar rotas e ativar # pacotes de país}}",
+    "saved": "{count, plural, =0 {Rotas salvas} one {Rotas salvas; # pacote de país ativo} other {Rotas salvas; # pacotes de país ativos}}",
+    "packs": "Pacotes de país que estas rotas exigem:",
+    "categories": {
+      "chemicals": "Químicos",
+      "pharma": "Farmacêutico",
+      "textiles": "Têxteis",
+      "agri": "Agro",
+      "food": "Alimentos",
+      "engineering": "Engenharia",
+      "ceramics": "Cerâmica",
+      "electronics": "Eletrônicos",
+      "other": "Outros"
+    },
+    "modes": {
+      "sea": "Marítimo",
+      "air": "Aéreo",
+      "road": "Rodoviário",
+      "rail": "Ferroviário"
+    },
+    "stages": {
+      "planning": "Planejamento",
+      "booking": "Reserva",
+      "docs": "Documentos",
+      "customs": "Alfândega",
+      "at_sea": "Em trânsito",
+      "arrived": "Chegou",
+      "payment": "Pagamento"
+    },
+    "errors": {
+      "hs": "De 2 a 8 dígitos.",
+      "destination": "Escolha para onde vai."
+    },
+    "previewTitle": "Documentos que esta rota exige",
+    "previewMeta": "De {from} para {to}",
+    "previewEmpty": "Escolha um destino",
+    "pickDestination": "Escolha um destino para ver os documentos.",
+    "previewFoot": "{count, plural, one {# documento} other {# documentos}} de {packs}",
+    "apply": "Ativar as regras destas rotas",
+    "applyWithPacks": "{count, plural, one {Instalar as regras e ativar # pacote de país} other {Instalar as regras e ativar # pacotes de país}}",
+    "applied": "{count, plural, =0 {Regras instaladas} one {Regras instaladas; # pacote de país ativo} other {Regras instaladas; # pacotes de país ativos}}",
+    "guide": "Estas rotas são um guia: mostram os documentos que cada uma exige. Elas ainda não são guardadas. As regras e os pacotes de país que elas ativam, sim."
+  },
+  "checklist": {
+    "title": "Primeiros passos",
+    "progress": "{done} de {total} concluídos",
+    "dismiss": "Ocultar a lista de verificação",
+    "resume": "Concluir a configuração",
+    "first_quote": "Envie sua primeira cotação",
+    "first_shipment": "Abra seu primeiro embarque",
+    "first_document": "Gere seu primeiro documento",
+    "invite_team": "Convide sua equipe",
+    "showAgain": "Mostrar a lista de primeiros passos na Página inicial",
+    "restored": "A lista de primeiros passos voltou para a Página inicial."
+  },
+  "requiredCompany": "Os dados da sua empresa são necessários antes que você possa emitir documentos.",
+  "missing": {
+    "company": {
+      "legal_name": "Adicione a razão social da empresa.",
+      "address": "Adicione o endereço cadastrado.",
+      "country": "Escolha o país da empresa.",
+      "currency": "Escolha a moeda base."
+    },
+    "registrations": "Adicione pelo menos um cadastro (CNPJ, inscrição estadual, licença de exportação…).",
+    "bank": "Adicione a conta bancária em que os compradores pagam.",
+    "team": "Convide um colega.",
+    "data_import": "Importe ou adicione seus parceiros e produtos.",
+    "channels": "Conecte uma conta de e-mail ou WhatsApp.",
+    "trade_lanes": "Instale as regras de documentos para suas rotas comerciais."
+  }
+}

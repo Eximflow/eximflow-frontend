@@ -245,7 +245,18 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
   ms: {
   },
   "pt-BR": {
+    auth: () => import("@/messages/pt-BR/auth.json"),
+    common: () => import("@/messages/pt-BR/common.json"),
+    data: () => import("@/messages/pt-BR/data.json"),
+    home: () => import("@/messages/pt-BR/home.json"),
+    inbox: () => import("@/messages/pt-BR/inbox.json"),
+    onboarding: () => import("@/messages/pt-BR/onboarding.json"),
+    patterns: () => import("@/messages/pt-BR/patterns.json"),
     print: () => import("@/messages/pt-BR/print.json"),
+    settings: () => import("@/messages/pt-BR/settings.json"),
+    shell: () => import("@/messages/pt-BR/shell.json"),
+    tasks: () => import("@/messages/pt-BR/tasks.json"),
+    ui: () => import("@/messages/pt-BR/ui.json"),
   },
   th: {
   },

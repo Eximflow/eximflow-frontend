@@ -1,0 +1,309 @@
+{
+  "title": "Minhas tarefas",
+  "noun": "tarefas",
+  "search": "Pesquisar tarefas",
+  "loadMore": "Carregar mais tarefas",
+  "actions": {
+    "new": "Nova tarefa",
+    "newKw": "adicionar tarefa pendência lembrete acompanhamento"
+  },
+  "scopes": {
+    "label": "De quem são as tarefas",
+    "mine": "Minhas",
+    "team": "Equipe",
+    "unassigned": "Sem responsável",
+    "overdue": "Atrasadas",
+    "done": "Concluídas"
+  },
+  "groupBy": {
+    "due": "Data de vencimento",
+    "record": "Registro",
+    "status": "Situação"
+  },
+  "groups": {
+    "noRecord": "Sem registro"
+  },
+  "buckets": {
+    "overdue": "Atrasadas",
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "this_week": "Esta semana",
+    "later": "Mais tarde",
+    "no_date": "Sem data de vencimento",
+    "closed": "Finalizadas"
+  },
+  "status": {
+    "open": "Aberta",
+    "in_progress": "Em andamento",
+    "waiting_external": "Aguardando terceiros",
+    "blocked": "Bloqueada",
+    "done": "Concluída",
+    "cancelled": "Cancelada"
+  },
+  "priority": {
+    "urgent": "Urgente",
+    "high": "Alta",
+    "normal": "Normal",
+    "low": "Baixa"
+  },
+  "source": {
+    "ai": "Sugerida pela IA",
+    "aiCreated": "Criada pelos Acompanhamentos",
+    "timer": "Criada por um cronômetro de prazo",
+    "tracking": "Criada pelo Rastreamento ao vivo"
+  },
+  "sources": {
+    "manual": "Pessoas",
+    "ai": "IA",
+    "timer": "Cronômetros de prazo",
+    "tracking": "Rastreamento ao vivo"
+  },
+  "recordTypes": {
+    "shipment": "Embarque",
+    "sales_order": "Pedido de venda",
+    "purchase_order": "Pedido de compra",
+    "quotation": "Cotação",
+    "invoice": "Fatura",
+    "party": "Parceiro",
+    "letter_of_credit": "Carta de crédito",
+    "document": "Documento"
+  },
+  "quick": {
+    "urgent": "Urgentes e altas",
+    "week": "Vencem esta semana",
+    "blocked": "Bloqueadas ou aguardando",
+    "ai": "Da IA"
+  },
+  "fields": {
+    "title": "Tarefa",
+    "status": "Situação",
+    "priority": "Prioridade",
+    "assignee": "Responsável",
+    "due": "Vencimento",
+    "remind": "Me lembrar",
+    "remindDone": "Tarefas concluídas não enviam lembretes.",
+    "detail": "Detalhes",
+    "detailPlaceholder": "O que precisa ser feito, links, a quem perguntar",
+    "noDate": "Sem data",
+    "record": "Registro",
+    "recordType": "Tipo de registro",
+    "source": "Criada por"
+  },
+  "row": {
+    "complete": "Concluir “{title}”",
+    "reopen": "Reabrir “{title}”",
+    "select": "Selecionar “{title}”",
+    "overdue": "Atrasada · {when}",
+    "checklistLabel": "Lista de verificação: {done} de {total} concluídos",
+    "archived": "Arquivada",
+    "aiOwner": "Tratada pela IA",
+    "unassigned": "Sem responsável",
+    "swipeHint": "Concluir",
+    "noDue": "Sem data de vencimento"
+  },
+  "keys": {
+    "next": "Próxima tarefa",
+    "prev": "Tarefa anterior",
+    "complete": "Concluir ou reabrir a tarefa",
+    "open": "Abrir a tarefa",
+    "assign": "Atribuir a tarefa",
+    "due": "Alterar a data de vencimento",
+    "select": "Selecionar a tarefa",
+    "short": {
+      "move": "mover",
+      "complete": "concluir",
+      "open": "abrir",
+      "assign": "atribuir",
+      "due": "vencimento",
+      "select": "selecionar",
+      "new": "nova tarefa"
+    },
+    "label": "Atalhos de teclado"
+  },
+  "toast": {
+    "completed": "“{title}” concluída",
+    "reload": "Recarregar",
+    "bulkCompleted": "{count, plural, one {# tarefa concluída} other {# tarefas concluídas}}",
+    "bulkAssigned": "{count, plural, one {# tarefa reatribuída} other {# tarefas reatribuídas}}",
+    "bulkRescheduled": "{count, plural, one {# tarefa reagendada} other {# tarefas reagendadas}}",
+    "bulkPriority": "{count, plural, one {Prioridade definida em # tarefa} other {Prioridade definida em # tarefas}}",
+    "bulkArchived": "{count, plural, one {# tarefa arquivada} other {# tarefas arquivadas}}",
+    "bulkPartial": "{ok} concluídas · {failed, plural, one {# não pôde ser alterada (outra pessoa a alterou). Ela continua selecionada.} other {# não puderam ser alteradas (outra pessoa as alterou). Elas continuam selecionadas.}}"
+  },
+  "bulk": {
+    "complete": "Concluir",
+    "allDone": "Estas tarefas já estão concluídas",
+    "assign": "Reatribuir…",
+    "reschedule": "Reagendar…",
+    "priority": "Definir prioridade…",
+    "archive": "Arquivar",
+    "assignTitle": "{count, plural, one {Reatribuir # tarefa} other {Reatribuir # tarefas}}",
+    "rescheduleTitle": "{count, plural, one {Reagendar # tarefa} other {Reagendar # tarefas}}",
+    "priorityTitle": "{count, plural, one {Definir prioridade em # tarefa} other {Definir prioridade em # tarefas}}",
+    "assignApply": "{count, plural, one {Reatribuir tarefa} other {Reatribuir # tarefas}}",
+    "rescheduleApply": "{count, plural, one {Reagendar tarefa} other {Reagendar # tarefas}}",
+    "priorityApply": "{count, plural, one {Definir prioridade} other {Definir prioridade em # tarefas}}"
+  },
+  "board": {
+    "label": "Tarefas por situação",
+    "empty": "Nenhuma tarefa",
+    "readOnly": "Seu perfil não pode alterar tarefas."
+  },
+  "empty": {
+    "filtered": "Nenhuma tarefa corresponde a estes filtros",
+    "mine": {
+      "title": "Nada na sua lista",
+      "body": "As tarefas que você cria ou que são atribuídas a você aparecem aqui, ordenadas pela data de vencimento."
+    },
+    "team": {
+      "title": "A equipe não tem tarefas abertas",
+      "body": "Tarefas abertas em todos os embarques, pedidos e parceiros aparecem aqui."
+    },
+    "unassigned": {
+      "title": "Todas as tarefas têm um responsável",
+      "body": "Tarefas que ninguém assumiu ainda aparecem aqui."
+    },
+    "overdue": {
+      "title": "Nada está atrasado",
+      "body": "Tarefas abertas além da data de vencimento aparecem aqui."
+    },
+    "done": {
+      "title": "Nenhuma tarefa concluída ainda",
+      "body": "As tarefas que você concluir são movidas para cá."
+    }
+  },
+  "drawer": {
+    "title": "Tarefa",
+    "noun": "tarefa",
+    "notFound": "Esta tarefa não existe ou foi removida.",
+    "loadFailed": "Não foi possível carregar esta tarefa. Tente novamente.",
+    "more": "Mais ações da tarefa",
+    "copyLink": "Copiar link",
+    "linkCopied": "Link da tarefa copiado",
+    "archive": "Arquivar tarefa",
+    "archived": "“{title}” arquivada",
+    "restore": "Restaurar",
+    "archivedBanner": "Arquivada em {when}. Restaure-a para alterá-la.",
+    "tabsLabel": "Comentários e histórico",
+    "comments": "Comentários",
+    "history": "Histórico",
+    "created": "Criada {when}",
+    "completedAt": "concluída {when}",
+    "overdue": "Atrasada",
+    "close": "Fechar",
+    "complete": "Concluir tarefa",
+    "reopen": "Reabrir tarefa"
+  },
+  "checklist": {
+    "title": "Lista de verificação",
+    "progress": "{done} de {total} concluídos",
+    "remove": "Remover “{label}”",
+    "add": "Novo item da lista de verificação",
+    "addPlaceholder": "Adicione um item e pressione Enter",
+    "addButton": "Adicionar item"
+  },
+  "create": {
+    "title": "Nova tarefa",
+    "titlePlaceholder": "Ligar para o comprador sobre a alteração da carta de crédito",
+    "recordPlaceholder": "Embarque, pedido, parceiro…",
+    "checklistHint": "Um item por linha",
+    "another": "Criar outra",
+    "cancel": "Cancelar",
+    "submit": "Criar tarefa",
+    "created": "“{title}” criada"
+  },
+  "errors": {
+    "titleRequired": "Dê um nome à tarefa",
+    "recordRequired": "Escolha o registro ao qual esta tarefa se refere",
+    "remindPast": "Escolha um horário de lembrete no futuro",
+    "checklistFull": "Uma lista de verificação pode ter até {max} itens"
+  },
+  "anchors": {
+    "booking_confirmed": "Reserva confirmada",
+    "si_cutoff": "Prazo da SI",
+    "vgm_cutoff": "Prazo do VGM",
+    "cy_cutoff": "Prazo do CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Entregue"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "Reserva",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Entrega"
+  },
+  "playbooks": {
+    "title": "Roteiros",
+    "meta": "Modelos de tarefas para embarques",
+    "intro": "Um roteiro adiciona as mesmas tarefas a todo embarque em que se aplica, com vencimento relativo às datas do embarque, por exemplo VGM um dia antes do prazo do VGM.",
+    "new": "Novo roteiro",
+    "showArchived": "Mostrar arquivados",
+    "empty": "Nenhum roteiro ainda",
+    "emptyBody": "Crie um para as etapas que você repete em todo embarque.",
+    "steps": "{count, plural, one {# etapa} other {# etapas}}",
+    "updated": "Atualizado {when}",
+    "archived": "Arquivado",
+    "actions": "Ações para {name}",
+    "apply": "Aplicar a um embarque…",
+    "archive": "Arquivar",
+    "archiveTitle": "Arquivar “{name}”?",
+    "archiveBody": "As tarefas que ele já criou permanecem nos embarques. Roteiros arquivados não podem ser aplicados.",
+    "archiveConfirm": "Arquivar roteiro",
+    "archivedToast": "“{name}” arquivado",
+    "timeline": "Etapas em ordem",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count}d",
+    "editorHint": "Os vencimentos contam a partir das datas do embarque, no fuso horário do espaço de trabalho.",
+    "name": "Nome",
+    "appliesTo": "Aplica-se a",
+    "appliesToPlaceholder": "Exportação · FCL",
+    "description": "Descrição",
+    "stepsTitle": "Etapas",
+    "stepTitle": "Tarefa",
+    "anchor": "Conta a partir de",
+    "offset": "Dias",
+    "hour": "Hora",
+    "shipmentOwner": "Responsável pelo embarque",
+    "removeStep": "Remover etapa {n}",
+    "addStep": "Adicionar etapa",
+    "stepSummary": "{count, plural, =0 {No dia de} one {# dia {direction, select, before {antes do} other {depois do}}} other {# dias {direction, select, before {antes do} other {depois do}}}} {anchor}, às {hour}:00",
+    "save": "Salvar roteiro",
+    "create": "Criar roteiro",
+    "saved": "“{name}” salvo",
+    "created": "“{name}” criado",
+    "errors": {
+      "name": "Dê um nome ao roteiro",
+      "nameTaken": "Outro roteiro já tem este nome",
+      "stepTitle": "Dê um nome à tarefa",
+      "offset": "Entre −365 e 365 dias",
+      "hour": "Uma hora de 0 a 23",
+      "noSteps": "Adicione pelo menos uma etapa"
+    }
+  },
+  "apply": {
+    "title": "Aplicar um roteiro",
+    "description": "Escolha um embarque e um roteiro para ver a prévia das tarefas que ele adiciona.",
+    "descriptionFor": "Veja a prévia das tarefas que o roteiro adiciona a {ref}.",
+    "shipment": "Embarque",
+    "shipmentPlaceholder": "Pesquisar embarques",
+    "playbook": "Roteiro",
+    "playbookPlaceholder": "Escolha um roteiro",
+    "previewCaption": "Tarefas que o roteiro vai criar",
+    "colTask": "Tarefa",
+    "colDue": "Vencimento",
+    "colOwner": "Responsável",
+    "checklist": "{count, plural, one {# item da lista de verificação} other {# itens da lista de verificação}}",
+    "inPast": "Já passou",
+    "whenKnown": "Quando {anchor} for conhecido",
+    "summary": "{count, plural, =0 {Nenhuma tarefa pode ter data ainda.} one {# tarefa será criada.} other {# tarefas serão criadas.}}",
+    "waitingNote": "{count, plural, one {# aguarda a sua data.} other {# aguardam suas datas.}}",
+    "alreadyNote": "{count, plural, one {# já foi aplicada.} other {# já foram aplicadas.}}",
+    "pastNote": "Alguns vencimentos já passaram; eles aparecerão como atrasados.",
+    "submit": "{count, plural, =0 {Criar tarefas} one {Criar # tarefa} other {Criar # tarefas}}",
+    "done": "{count, plural, =0 {Nenhuma tarefa nova adicionada} one {# tarefa adicionada} other {# tarefas adicionadas}}",
+    "readOnly": "Seu perfil não pode adicionar tarefas aos embarques."
+  }
+}
