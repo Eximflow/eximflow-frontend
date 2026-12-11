@@ -132,8 +132,8 @@
       "description": "二段階認証、セッション、サインイン方法、データの保管地域"
     },
     "billing": {
-      "label": "請求とプラン",
-      "description": "プラン、席数、利用状況、請求書"
+      "label": "利用状況とクレジット",
+      "description": "AIクレジット、今月の利用状況、依頼"
     },
     "purchasing": {
       "label": "購買",
@@ -2230,6 +2230,75 @@
       "enabled": "リードの獲得元をオンにしました",
       "disabled": "リードの獲得元をオフにしました",
       "archived": "リードの獲得元をアーカイブしました"
+    }
+  },
+  "credits": {
+    "intro": "このワークスペースのAIクレジット：残り、使い道、追加の依頼方法をご確認いただけます。",
+    "earlyAccess": "アーリーアクセス期間中は無料",
+    "amount": "{count, plural, other {{value}クレジット}}",
+    "balance": {
+      "title": "残高",
+      "left": "残り{amount}",
+      "cycle": "今月の{amount}のうち · {date}にリセット"
+    },
+    "state": {
+      "ok": "十分に残っています",
+      "low": "残りわずかです",
+      "exhausted": "使い切りました：クレジットが追加されるまでAIは一時停止します。手作業で作業を続けられます。",
+      "exhaustedContinues": "使い切りました：AIは動き続けますが、超過分は対象外です。対象にするには、クレジットの追加を依頼してください。",
+      "notMetered": "このワークスペースではクレジットがまだ有効になっていません。"
+    },
+    "request": {
+      "button": "クレジットの追加を依頼",
+      "waiting": "依頼{reference}は審査待ちです"
+    },
+    "usage": {
+      "title": "今月の利用状況",
+      "used": "{amount}を使用",
+      "byFeature": "機能別",
+      "byMeter": "メーター別",
+      "share": "利用の{percent}",
+      "colMeter": "メーター",
+      "colUsed": "使用量",
+      "colCredits": "クレジット",
+      "empty": "今月はまだAIを利用していません。",
+      "unfunded": "{amount}は対象外"
+    },
+    "rates": {
+      "title": "クレジットの数え方",
+      "body": "AIの作業ごとに、次のレートでクレジットを使用します。",
+      "perUnit": {
+        "page": "1ページあたり{amount}",
+        "message": "1メッセージあたり{amount}",
+        "draft": "1下書きあたり{amount}",
+        "action": "1アクションあたり{amount}",
+        "question": "1質問あたり{amount}",
+        "minute": "1分あたり{amount}",
+        "record_month": "1レコードあたり月{amount}",
+        "call": "1回の呼び出しあたり{amount}",
+        "container_month": "1コンテナあたり月{amount}"
+      }
+    },
+    "history": {
+      "title": "履歴",
+      "label": "クレジット履歴",
+      "colDate": "日付",
+      "colWhat": "内容",
+      "colChange": "増減",
+      "colBalance": "変更後の残高",
+      "empty": "クレジットの変更はまだありません。",
+      "loadMore": "さらに読み込む"
+    },
+    "dialog": {
+      "title": "クレジットの追加を依頼",
+      "body": "クレジットが必要な理由をEximFlowチームにお知らせください。チームが依頼を確認し、メールでご連絡します。",
+      "reason": "クレジットは何に必要ですか？",
+      "send": "依頼を送信",
+      "cancel": "キャンセル",
+      "sent": "依頼を送信しました。EximFlowチームが確認し、メールでご連絡します。",
+      "open": "審査待ちの依頼がすでにあります。",
+      "notEnabled": "このワークスペースではクレジットがまだ有効になっていません。",
+      "required": "クレジットが必要な理由をご入力ください。"
     }
   }
 }

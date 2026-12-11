@@ -132,8 +132,8 @@
       "description": "Inicio de sesión en dos pasos, sesiones, métodos de inicio de sesión, región de datos"
     },
     "billing": {
-      "label": "Facturación y plan",
-      "description": "Plan, puestos, uso y facturas"
+      "label": "Uso y créditos",
+      "description": "Créditos de IA, uso de este mes y solicitudes"
     },
     "purchasing": {
       "label": "Compras",
@@ -2230,6 +2230,75 @@
       "enabled": "Fuente de leads activada",
       "disabled": "Fuente de leads desactivada",
       "archived": "Fuente de leads archivada"
+    }
+  },
+  "credits": {
+    "intro": "Los créditos de IA de este espacio de trabajo: lo que queda, lo que se usó y cómo pedir más.",
+    "earlyAccess": "Gratis durante el acceso anticipado",
+    "amount": "{count, plural, one {{value} crédito} other {{value} créditos}}",
+    "balance": {
+      "title": "Saldo",
+      "left": "Quedan {amount}",
+      "cycle": "de {amount} este mes · se restablece el {date}"
+    },
+    "state": {
+      "ok": "Queda de sobra",
+      "low": "Queda poco",
+      "exhausted": "Agotados: la IA queda en pausa hasta que se añadan más créditos. Puedes seguir trabajando a mano.",
+      "exhaustedContinues": "Agotados: la IA sigue funcionando, pero el uso adicional no está cubierto. Pide más créditos para cubrirlo.",
+      "notMetered": "Los créditos aún no están activados en este espacio de trabajo."
+    },
+    "request": {
+      "button": "Pedir más créditos",
+      "waiting": "Solicitud {reference} pendiente de revisión"
+    },
+    "usage": {
+      "title": "Uso de este mes",
+      "used": "{amount} usados",
+      "byFeature": "Por función",
+      "byMeter": "Por medidor",
+      "share": "{percent} del uso",
+      "colMeter": "Medidor",
+      "colUsed": "Usado",
+      "colCredits": "Créditos",
+      "empty": "Todavía no hay uso de IA este mes.",
+      "unfunded": "{amount} sin cubrir"
+    },
+    "rates": {
+      "title": "Cómo se cuentan los créditos",
+      "body": "Cada tarea de la IA consume créditos con estas tarifas.",
+      "perUnit": {
+        "page": "{amount} por página",
+        "message": "{amount} por mensaje",
+        "draft": "{amount} por borrador",
+        "action": "{amount} por acción",
+        "question": "{amount} por pregunta",
+        "minute": "{amount} por minuto",
+        "record_month": "{amount} por registro al mes",
+        "call": "{amount} por llamada",
+        "container_month": "{amount} por contenedor al mes"
+      }
+    },
+    "history": {
+      "title": "Historial",
+      "label": "Historial de créditos",
+      "colDate": "Fecha",
+      "colWhat": "Qué",
+      "colChange": "Cambio",
+      "colBalance": "Saldo después",
+      "empty": "Todavía no hay cambios de créditos.",
+      "loadMore": "Cargar más"
+    },
+    "dialog": {
+      "title": "Pedir más créditos",
+      "body": "Cuéntale al equipo de EximFlow para qué necesitas los créditos. Revisa cada solicitud y te escribe por correo.",
+      "reason": "¿Para qué necesitas los créditos?",
+      "send": "Enviar solicitud",
+      "cancel": "Cancelar",
+      "sent": "Solicitud enviada. El equipo de EximFlow la revisará y te escribirá por correo.",
+      "open": "Ya tienes una solicitud pendiente de revisión.",
+      "notEnabled": "Los créditos aún no están activados en este espacio de trabajo.",
+      "required": "Cuéntanos para qué necesitas los créditos."
     }
   }
 }

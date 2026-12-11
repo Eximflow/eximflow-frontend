@@ -49,7 +49,19 @@
     "counter": "{count} / 4.000",
     "hint": "Invio per chiedere · Maiusc+Invio per andare a capo",
     "label": "La Sua domanda per Purser",
-    "offline": "È offline. Riprovi quando torna online."
+    "offline": "È offline. Riprovi quando torna online.",
+    "voice": {
+      "start": "Detti la sua domanda",
+      "listening": "In ascolto",
+      "stopped": "Interrotto",
+      "blocked": "L'accesso al microfono è bloccato. Lo consenta nel browser per dettare la domanda.",
+      "failed": "Non è stato possibile sentire bene. Riprovi o scriva la domanda."
+    },
+    "language": {
+      "label": "Rispondi in",
+      "automatic": "Automatica",
+      "unsupported": "Purser non può ancora rispondere in questa lingua."
+    }
   },
   "answer": {
     "thinking": "Sto elaborando…",

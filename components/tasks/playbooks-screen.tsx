@@ -3,6 +3,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { ApiError } from "@/lib/api/core/errors";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { formatRelative } from "@/lib/format";
@@ -11,14 +12,14 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { Button, ConfirmDialog, Drawer, DropdownMenu, EmptyState, ErrorState, IconButton, NumberInput, Select, Switch, TextInput, Textarea, useToast, type MenuEntry } from "@/components/ui";
 import { IconArchive, IconMore, IconPlay, IconPlus, IconTrash } from "@/components/ui/icons";
-import { sortSteps, stepIssues, type Playbook, type PlaybookAnchor, type PlaybookCreate, type PlaybookStep, type TaskPriority } from "@/lib/api/operations";
+import { sortSteps, stepIssues, type Playbook, type PlaybookAnchor, type PlaybookCreate, type PlaybookStep, type PlaybookUpdate, type TaskPriority } from "@/lib/api/operations";
 import { useArchivePlaybook, useCreatePlaybook, usePlaybooks, useUpdatePlaybook, useWorkspacePeople } from "@/lib/api/operations/hooks";
 import { ApplyPlaybookDialog } from "./apply-playbook-dialog";
 
 const ANCHORS: PlaybookAnchor[] = ["booking_confirmed", "si_cutoff", "vgm_cutoff", "cy_cutoff", "etd", "eta", "delivered"];
 const PRIORITIES: TaskPriority[] = ["urgent", "high", "normal", "low"];
 
-type DraftStep = Omit<PlaybookStep, "id" | "offset_days" | "at_hour"> & { key: string; id?: string; offset: string; hour: string };
+type DraftStep = Omit<PlaybookStep, "id" | "offset_days" | "at_hour" | "assignee" | "checklist"> & { key: string; id?: string; offset: string; hour: string; assignee: string | null; checklist: string[] };
 interface Draft {
   name: string;
   description: string;
@@ -30,7 +31,7 @@ let keySeq = 0;
 const newStep = (): DraftStep => ({ key: `s${++keySeq}`, title: "", anchor: "etd", offset: "-1", hour: "10", priority: "normal", assignee: "owner", checklist: [] });
 const parsed = (s: DraftStep): Omit<PlaybookStep, "id"> => ({ title: s.title, anchor: s.anchor, offset_days: s.offset.trim() === "" ? Number.NaN : Number(s.offset), at_hour: s.hour.trim() === "" ? Number.NaN : Number(s.hour), priority: s.priority, assignee: s.assignee, checklist: s.checklist });
 const draftOf = (p: Playbook | null): Draft =>
-  p ? { name: p.name, description: p.description ?? "", applies_to: p.applies_to ?? "", steps: sortSteps(p.steps).map(({ offset_days, at_hour, ...s }) => ({ ...s, key: s.id, offset: String(offset_days), hour: String(at_hour) })) } : { name: "", description: "", applies_to: "", steps: [newStep()] };
+  p ? { name: p.name, description: p.description ?? "", applies_to: p.applies_to ?? "", steps: sortSteps(p.steps).map(({ offset_days, at_hour, assignee, checklist, ...s }) => ({ ...s, assignee: assignee ?? null, checklist: checklist ?? [], key: s.id, offset: String(offset_days), hour: String(at_hour) })) } : { name: "", description: "", applies_to: "", steps: [newStep()] };
 
 export function PlaybooksScreen() {
   const t = useT("tasks");
@@ -54,6 +55,7 @@ export function PlaybooksScreen() {
     const qs = next.toString();
     router.replace(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
   };
+  const [reloadKey, setReloadKey] = useState(0);
   const items = list.data?.items ?? [];
   const current = editing && editing !== "new" ? (items.find((p) => p.id === editing) ?? null) : null;
 
@@ -120,12 +122,21 @@ export function PlaybooksScreen() {
 
       {editing && (editing === "new" || current) && (
         <PlaybookEditor
-          key={editing}
+          key={`${editing}:${reloadKey}`}
           playbook={current}
           readOnly={!canManage || !!current?.archived_at}
           takenNames={items.filter((p) => p.id !== current?.id && !p.archived_at).map((p) => p.name)}
           people={people.data ?? []}
           onClose={() => set("playbook", null)}
+          onReload={async () => {
+            const fresh = await list.refetch();
+            if (editing !== "new" && !fresh.data?.items.some((p) => p.id === editing)) {
+              toast(t("playbooks.errors.gone"), { tone: "warn" });
+              set("playbook", null);
+              return;
+            }
+            setReloadKey((k) => k + 1);
+          }}
         />
       )}
       <ConfirmDialog
@@ -171,7 +182,7 @@ function StepStrip({ steps }: { steps: Pick<PlaybookStep, "anchor" | "offset_day
   );
 }
 
-function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose }: { playbook: Playbook | null; readOnly: boolean; takenNames: string[]; people: { id: string; name: string; canTrade: boolean }[]; onClose: () => void }) {
+function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose, onReload }: { playbook: Playbook | null; readOnly: boolean; takenNames: string[]; people: { id: string; name: string; canTrade: boolean }[]; onClose: () => void; onReload: () => Promise<void> }) {
   const t = useT("tasks");
   const toast = useToast();
   const errorText = useErrorText();
@@ -180,29 +191,52 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose }: { p
   const [draft, setDraft] = useState<Draft>(() => draftOf(playbook));
   const [tried, setTried] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  // The version the person started from. The list refetches while they edit; sending the live version would let a second Save overwrite someone else's change.
+  const [baseVersion] = useState(() => playbook?.version);
+  const [stale, setStale] = useState(false);
+  const [reloading, setReloading] = useState(false);
+  const [serverNameTaken, setServerNameTaken] = useState<string | null>(null);
+  const [assigneeErrors, setAssigneeErrors] = useState<Record<string, string>>({});
 
-  const nameError = !draft.name.trim() ? t("playbooks.errors.name") : takenNames.some((n) => n.trim().toLowerCase() === draft.name.trim().toLowerCase()) ? t("playbooks.errors.nameTaken") : null;
+  const nameError = !draft.name.trim() ? t("playbooks.errors.name") : takenNames.some((n) => n.trim().toLowerCase() === draft.name.trim().toLowerCase()) || serverNameTaken === draft.name.trim().toLowerCase() ? t("playbooks.errors.nameTaken") : null;
   const issues = useMemo(() => draft.steps.map((s) => stepIssues(parsed(s))), [draft.steps]);
   const invalid = !!nameError || draft.steps.length === 0 || issues.some((x) => x.length > 0);
   const setStep = (key: string, patch: Partial<DraftStep>) => setDraft((d) => ({ ...d, steps: d.steps.map((s) => (s.key === key ? { ...s, ...patch } : s)) }));
   const assigneeOptions = [{ value: "", label: t("row.unassigned") }, { value: "owner", label: t("playbooks.shipmentOwner") }, ...people.filter((p) => p.canTrade).map((p) => ({ value: p.id, label: p.name }))];
 
   const save = () => {
+    if (stale) return;
     setTried(true);
     setServerError(null);
+    setStale(false);
+    setAssigneeErrors({});
     if (invalid) return;
+    const stepBody = (s: DraftStep) => ({ ...parsed(s), title: s.title.trim(), checklist: s.checklist.map((c) => c.trim()).filter(Boolean) });
     const body: PlaybookCreate = {
       name: draft.name.trim(),
       description: draft.description.trim() || null,
       applies_to: draft.applies_to.trim() || null,
-      steps: draft.steps.map((s) => ({ ...parsed(s), title: s.title.trim(), checklist: s.checklist.map((c) => c.trim()).filter(Boolean) })),
+      steps: draft.steps.map(stepBody),
     };
+    // An edit sends each kept step's id, so the server keeps its identity (applied tasks stay matched to their steps).
+    const patch: PlaybookUpdate = { ...body, steps: draft.steps.map((s) => ({ ...stepBody(s), id: s.id ?? null })) };
     const done = () => {
       toast(playbook ? t("playbooks.saved", { name: body.name }) : t("playbooks.created", { name: body.name }), { tone: "ok" });
       onClose();
     };
-    const fail = (e: unknown) => setServerError(errorText(e));
-    if (playbook) update.mutate({ id: playbook.id, version: playbook.version, body }, { onSuccess: done, onError: fail });
+    const fail = (e: unknown) => {
+      if (e instanceof ApiError) {
+        if (e.kind === "precondition_failed") return setStale(true);
+        if (e.kind === "conflict" && e.code === "playbook_name_taken") return setServerNameTaken(body.name.toLowerCase());
+        if (e.kind === "validation" && e.code === "assignee_not_member") {
+          // The server names no step: mark every step whose assignee is no longer a member who can take tasks.
+          const bad = draft.steps.filter((x) => notAMember(x.assignee, people));
+          if (bad.length) return setAssigneeErrors(Object.fromEntries(bad.map((x) => [x.key, t("playbooks.errors.assigneeNotMember")])));
+        }
+      }
+      setServerError(errorText(e));
+    };
+    if (playbook && baseVersion !== undefined) update.mutate({ id: playbook.id, version: baseVersion, body: patch }, { onSuccess: done, onError: fail });
     else create.mutate(body, { onSuccess: done, onError: fail });
   };
 
@@ -219,7 +253,7 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose }: { p
             <Button variant="ghost" onClick={onClose}>
               {t("create.cancel")}
             </Button>
-            <Button variant="primary" onClick={save} loading={create.isPending || update.isPending}>
+            <Button variant="primary" onClick={save} loading={create.isPending || update.isPending} disabled={stale}>
               {playbook ? t("playbooks.save") : t("playbooks.create")}
             </Button>
           </div>
@@ -240,6 +274,26 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose }: { p
         }}
         className="flex flex-col gap-5 px-5 py-4"
       >
+        {stale && (
+          <div role="alert" className="flex items-center justify-between gap-3 rounded-control border border-warn-line bg-warn-tint px-3 py-2 text-[13px] text-warn-ink">
+            <span>{t("playbooks.errors.stale")}</span>
+            <Button
+              variant="secondary"
+              size="sm"
+              loading={reloading}
+              onClick={async () => {
+                setReloading(true);
+                try {
+                  await onReload();
+                } finally {
+                  setReloading(false);
+                }
+              }}
+            >
+              {t("playbooks.errors.reload")}
+            </Button>
+          </div>
+        )}
         {serverError && <p role="alert" className="m-0 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[13px] text-block-ink">{serverError}</p>}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <TextInput label={t("playbooks.name")} required value={draft.name} onChange={(v) => setDraft((d) => ({ ...d, name: v }))} error={tried ? (nameError ?? undefined) : undefined} disabled={readOnly} />
@@ -267,7 +321,7 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose }: { p
                       <NumberInput label={t("playbooks.offset")} value={s.offset} onChange={(v) => setStep(s.key, { offset: v })} min="-365" max="365" error={errs.includes("offset_range") ? t("playbooks.errors.offset") : undefined} disabled={readOnly} />
                       <NumberInput label={t("playbooks.hour")} value={s.hour} onChange={(v) => setStep(s.key, { hour: v })} min="0" max="23" error={errs.includes("hour_range") ? t("playbooks.errors.hour") : undefined} disabled={readOnly} />
                       <Select label={t("fields.priority")} value={s.priority} onChange={(v) => setStep(s.key, { priority: v as TaskPriority })} options={PRIORITIES.map((p) => ({ value: p, label: t(`priority.${p}`) }))} disabled={readOnly} />
-                      <Select label={t("fields.assignee")} value={s.assignee ?? ""} onChange={(v) => setStep(s.key, { assignee: v || null })} options={assigneeOptions} disabled={readOnly} className="md:col-span-1" />
+                      <Select label={t("fields.assignee")} value={s.assignee ?? ""} onChange={(v) => setStep(s.key, { assignee: v || null })} options={assigneeOptions} error={assigneeErrors[s.key]} disabled={readOnly} className="md:col-span-1" />
                       <Textarea label={t("checklist.title")} optional value={s.checklist.join("\n")} onChange={(v) => setStep(s.key, { checklist: v.split("\n") })} rows={1} hint={t("create.checklistHint")} disabled={readOnly} className="col-span-2" />
                     </div>
                     {!readOnly && (
@@ -295,4 +349,9 @@ function PlaybookEditor({ playbook, readOnly, takenNames, people, onClose }: { p
       </form>
     </Drawer>
   );
+}
+
+/** A named assignee who isn't (any longer) a workspace member who can take tasks. */
+function notAMember(assignee: string | null, people: { id: string; canTrade: boolean }[]): boolean {
+  return !!assignee && assignee !== "owner" && !people.some((p) => p.id === assignee && p.canTrade);
 }

@@ -49,7 +49,19 @@
     "counter": "{count} / 4.000",
     "hint": "Enter để hỏi · Shift+Enter để xuống dòng",
     "label": "Câu hỏi của bạn cho Purser",
-    "offline": "Bạn đang ngoại tuyến. Hỏi lại khi có mạng."
+    "offline": "Bạn đang ngoại tuyến. Hỏi lại khi có mạng.",
+    "voice": {
+      "start": "Nói câu hỏi của bạn",
+      "listening": "Đang nghe",
+      "stopped": "Đã dừng",
+      "blocked": "Quyền truy cập micrô đang bị chặn. Hãy cho phép trong trình duyệt để nói câu hỏi của bạn.",
+      "failed": "Không nghe rõ. Hãy thử lại hoặc nhập câu hỏi của bạn."
+    },
+    "language": {
+      "label": "Trả lời bằng",
+      "automatic": "Tự động",
+      "unsupported": "Purser chưa thể trả lời bằng ngôn ngữ đó."
+    }
   },
   "answer": {
     "thinking": "Đang xử lý…",

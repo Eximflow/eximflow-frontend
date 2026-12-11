@@ -229,5 +229,127 @@
     "data_import": "Carilerinizi ve ürünlerinizi içe aktarın ya da ekleyin.",
     "channels": "Bir e-posta ya da WhatsApp hesabı bağlayın.",
     "trade_lanes": "Ticaret hatlarınız için belge kurallarını kurun."
+  },
+  "onboardingImport": {
+    "title": "Verilerinizi getirin",
+    "entry": {
+      "title": "Eski belgelerinizi getirin",
+      "body": "Eski faturaları, çeki listelerini, Excel listelerini veya bir Tally dışa aktarımını yükleyin. Alıcılarınızı, tedarikçilerinizi ve ürünlerinizi kontrol etmeniz için öneririz.",
+      "open": "Başlat"
+    },
+    "list": {
+      "intro": "Eski belgelerinizi yükleyin ve herhangi bir şey eklenmeden önce bulduklarımızı kontrol edin.",
+      "start": "İçe aktarma başlat",
+      "heading": "İçe aktarmalarınız",
+      "emptyTitle": "Henüz içe aktarma yok",
+      "emptyBody": "Eski faturalarınızı, listelerinizi veya bir Tally dışa aktarımını yükleyin; alıcılarınızı, tedarikçilerinizi ve ürünlerinizi önerelim",
+      "untitled": "{date} tarihli içe aktarma",
+      "filesRead": "{total} dosyanın {read} tanesi okundu",
+      "toReview": "{count} kontrol bekliyor",
+      "created": "{when} başladı",
+      "more": "Daha fazla göster"
+    },
+    "status": {
+      "reading": "Dosyalar okunuyor",
+      "open": "Açık",
+      "closed": "Tamamlandı"
+    },
+    "noAccess": {
+      "title": "İçe aktarmalara erişim yok",
+      "body": "Ana verileri düzenleyebilen birine sorun"
+    },
+    "tabs": {
+      "label": "İçe aktarma bölümleri",
+      "files": "Dosyalar",
+      "review": "Kontrol"
+    },
+    "batch": {
+      "done": "Tüm içe aktarmalar",
+      "finish": "Bu içe aktarmayı tamamla",
+      "finished": "Tamamlandı",
+      "finishedNote": "Bu içe aktarma tamamlandı. Daha fazla dosya eklemek için yeni bir tane başlatın.",
+      "finishWait": "Okuma bittiğinde tamamlayabilirsiniz.",
+      "closeReading": "Bazı dosyalar hâlâ okunuyor. Okuma bittiğinde bu içe aktarmayı tamamlayın.",
+      "closeChanged": "Bu içe aktarma siz açtıktan sonra değişti. En son sürümü yükledik; tekrar tamamlamayı deneyin.",
+      "notFoundTitle": "Böyle bir içe aktarma yok",
+      "notFoundBody": "Kaldırılmış olabilir veya bağlantı yanlış."
+    },
+    "ai": {
+      "off": "PDF ve tarama okuma şimdilik kapalı. Elektronik tablolar ve Tally dışa aktarımları çalışmaya devam eder; PDF’ler elle eklemeniz için listelenir.",
+      "reason": {
+        "ai_off_for_deployment": "Yapay zekâ ile okuma EximFlow için henüz açılmadı.",
+        "feature_off_for_deployment": "Eski belgeleri okuma EximFlow için henüz açılmadı.",
+        "ai_off_for_workspace": "Yapay zekâ çalışma alanınız için kapalı.",
+        "feature_off_for_workspace": "Eski belgeleri okuma çalışma alanınız için kapalı.",
+        "allowance_exhausted": "Yapay zekâ okuma hakkı doldu."
+      }
+    },
+    "upload": {
+      "title": "Eski dosyalarınızı buraya bırakın veya dosya seçin",
+      "hint": "PDF, görsel, Excel, CSV veya Tally XML dışa aktarımı. Her içe aktarmada en fazla 200 dosya.",
+      "progress": "{total} dosyanın {sent} tanesi yükleniyor",
+      "added": "{count, plural, one {# dosya eklendi} other {# dosya eklendi}}",
+      "skipped": "{name} eklenmedi: {reason}",
+      "notSent": "{count, plural, one {# dosya yüklenmedi.} other {# dosya yüklenmedi.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Bir içe aktarma en fazla {limit} dosya alır.",
+        "onboarding_import_closed": "Bu içe aktarma tamamlandı. Daha fazla dosya eklemek için yeni bir tane başlatın.",
+        "no_files": "Yüklemek için en az bir dosya seçin.",
+        "onboarding_import_too_many_files_in_request": "Aynı anda en fazla {limit} dosya yükleyin."
+      }
+    },
+    "files": {
+      "heading": "Dosyalar",
+      "emptyTitle": "Henüz dosya yok",
+      "emptyBody": "Eski belgelerinizi yukarıya bırakın, okumaya başlayalım.",
+      "pages": "{count, plural, one {# sayfa} other {# sayfa}}"
+    },
+    "file": {
+      "status": {
+        "queued": "Sırada",
+        "reading": "Okunuyor…",
+        "read": "Okundu",
+        "readCount": "Okundu · {count, plural, one {# kayıt} other {# kayıt}}",
+        "needs_manual": "Elle ekleyin",
+        "failed": "Başarısız"
+      },
+      "needsManualHint": "Bunları elle ekleyin veya bir elektronik tablo yükleyin.",
+      "mapColumns": "Sütunları eşle",
+      "openWizard": "İçe aktarma sihirbazını aç",
+      "open": "Dosyayı aç",
+      "notKept": "Bu dosya saklanmadı",
+      "openNamed": "{name} dosyasını aç",
+      "mapColumnsNamed": "{name} sütunlarını eşle",
+      "openWizardNamed": "{name} için içe aktarma sihirbazını aç"
+    },
+    "reason": {
+      "ai_off": "PDF okuma kapalı — bunları elle ekleyin",
+      "budget_reached": "Bu içe aktarmanın okuma hakkı doldu; kalanları elle ekleyin veya yeni bir içe aktarma başlatın",
+      "no_text": "Bu dosyada metin bulunamadı",
+      "render_failed": "Bu dosya okumak için açılamadı",
+      "too_large": "Bu dosya okunamayacak kadar büyük",
+      "too_many_pages": "Bu dosya okunamayacak kadar çok sayfa içeriyor",
+      "unsupported_type": "Bu dosya türü okunamıyor. PDF, görsel, Excel, CSV veya Tally XML dışa aktarımı yükleyin.",
+      "virus_found": "Bu dosya virüs taramasında engellendi ve saklanmadı",
+      "empty": "Bu dosya boş",
+      "spreadsheet_kind_unclear": "Bu elektronik tablonun neyi listelediğini anlayamadık. İçe aktarma sihirbazını açıp seçin.",
+      "spreadsheet_unreadable": "Bu elektronik tablo okunamadı",
+      "tally_unreadable": "Bu Tally dışa aktarımı okunamadı",
+      "read_failed": "Bu dosya okunamadı. Tekrar yüklemeyi deneyin.",
+      "not_supported_yet": "Bu dosya türünü okuma henüz kullanılamıyor",
+      "unknown": "Bu dosya okunamadı"
+    },
+    "review": {
+      "empty": "Henüz kontrol edilecek bir şey yok.",
+      "reading": "Kontrol, okuma bittiğinde açılır.",
+      "line": "{kind}: {count} kontrol bekliyor",
+      "kind": {
+        "party": "Cariler",
+        "product": "Ürünler",
+        "company_registration": "Kayıtlar",
+        "company_bank_account": "Banka hesapları",
+        "numbering_series": "Numaralandırma serileri"
+      }
+    }
   }
 }

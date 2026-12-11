@@ -28,11 +28,18 @@ const AI_FEATURES: [AiFeatureKey, string, string, string][] = [
   ["import_mapping", "Import mapping", "Maps columns of your spreadsheets to EximFlow fields.", "Map columns by hand in the import wizard."],
   ["form_drafts", "Draft with AI", "Fills a form from an email, a document or pasted text for you to check.", "Fill in the form yourself."],
   ["report_questions", "Questions answered as reports", "Answers a question by opening the right report with its filters set.", "Open the report and set its filters yourself."],
+  // --- #239 onboarding import (off for the deployment until the accuracy gate passes, so the mock starts off too)
+  ["onboarding_import", "Read old documents", "Reads your old invoices, packing lists and shipping bills and proposes your buyers, suppliers and products.", "Add your buyers, suppliers and products by hand, or upload a spreadsheet."],
+  // --- end #239
 ];
+
+/** Features that start off in the demo workspace (the deployment hasn't switched them on yet). */
+const OFF_BY_DEFAULT: ReadonlySet<AiFeatureKey> = new Set<AiFeatureKey>(["onboarding_import"]);
+const initialFeatures = () => new Map<AiFeatureKey, boolean>(AI_FEATURES.map(([k]) => [k, !OFF_BY_DEFAULT.has(k)]));
 
 const state = {
   workspaceAi: true,
-  features: new Map<AiFeatureKey, boolean>(AI_FEATURES.map(([k]) => [k, true])),
+  features: initialFeatures(),
   /** Enabled packs per home pack (each demo workspace keeps its own). */
   enabledPacks: new Map<string, string[]>(),
   profile: new Map<string, { full_name?: string; phone?: string | null; timezone?: string | null; language?: string | null }>(),
@@ -52,7 +59,7 @@ export function setMockWorkspaceAi(enabled: boolean): void {
 /** Reset mock gate state (tests). */
 export function resetMockGates(): void {
   state.workspaceAi = true;
-  state.features = new Map(AI_FEATURES.map(([k]) => [k, true]));
+  state.features = initialFeatures();
   state.enabledPacks.clear();
   state.profile.clear();
 }

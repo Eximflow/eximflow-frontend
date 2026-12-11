@@ -362,6 +362,8 @@ export function declarationsSeed(policies: readonly InsurancePolicy[]): Insuranc
       declared_at: declared ? fromNow(-(late ? 1 : 14) * DAY) : null,
       declared_by_name: declared ? ops.name : null,
       late,
+      over_limit: false,
+      over_limit_kind: null,
       cancel_reason: null,
       version: declared ? 3 : 1,
       archived_at: null,

@@ -32,6 +32,7 @@
       "settings": "設定"
     },
     "operations": "オペレーション",
+    "ownerDashboard": "オーナーダッシュボード",
     "tasks": "マイタスク",
     "inbox": "受信箱",
     "cases": "案件",
@@ -44,6 +45,7 @@
     "salesOrders": "受注",
     "returns": "返品",
     "purchaseOrders": "発注書",
+    "openDemand": "未充足の所要量",
     "goodsReceipts": "入荷",
     "jobWork": "外注加工",
     "rfqs": "仕入先への見積依頼",
@@ -346,6 +348,16 @@
     "recordSave": "保存",
     "approve": "選択した項目を承認",
     "reject": "理由を添えて却下"
+  },
+  "credits": {
+    "earlyAccess": "アーリーアクセス期間中は無料です。有料プランの開始の30日以上前にお知らせします。",
+    "low": "AIクレジットが残りわずかです：今月の残りは{amount}です。",
+    "seeUsage": "利用状況を見る",
+    "askMore": "追加を依頼",
+    "paused": "AIは一時停止中です：今月のクレジットを使い切りました。手作業で作業を続けられます。",
+    "requestMore": "クレジットの追加を依頼",
+    "requestSent": "依頼を送信しました。確認をお待ちください",
+    "dismiss": "このメッセージを閉じる"
   },
   "connection": {
     "offline": "オフラインです。入力内容はこのページに残り、接続が戻ると保存されます。",

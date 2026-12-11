@@ -12,7 +12,8 @@
     "requests": "延期及撇賬",
     "incentivesLabel": "獎勵計劃及許可證",
     "claims": "索償",
-    "calendar": "合規日曆"
+    "calendar": "合規日曆",
+    "countdown": "倒數"
   },
   "realisation": {
     "title": "收匯",
@@ -243,7 +244,8 @@
       "source": "來源",
       "newTab": "（於新分頁開啟）",
       "detail": "申請 {actual} {unit}；上限 {limit} {unit}"
-    }
+    },
+    "openedOne": "正在顯示你開啟的申請。"
   },
   "incentive": {
     "title": "獎勵計劃",
@@ -480,5 +482,168 @@
     "fira_number": "IRM / FIRA 編號",
     "buyer_name": "買家",
     "buyer_country": "買家所在國家"
+  },
+  "igstCheck": {
+    "tab": "IGST 退稅核對",
+    "title": "IGST 退稅核對",
+    "noun": "出口報關單",
+    "monthLabel": "月份",
+    "prevMonth": "上個月",
+    "nextMonth": "下個月",
+    "notAvailableTitle": "您所在的國家暫不提供 IGST 退稅核對",
+    "notAvailableBody": "將您的 GSTR-1 與印度出口的 IGST 退稅進行比對。",
+    "summary": "比對摘要",
+    "uploadTitle": "{month}的 GSTR-1",
+    "noUpload": "尚未上傳{month}的 GSTR-1",
+    "noUploadHint": "上傳本月的 GSTR-1，在海關核查退稅前先看看哪些出口報關單相符。",
+    "gstin": "GSTIN {gstin}",
+    "version": "版本 {version}",
+    "lineCount": "{count, plural, other {# 行}}",
+    "uploadedAt": "上傳於 {when}",
+    "dropHint": "從 GST 入口網站下載 GSTR-1 的 JSON 檔案",
+    "chosen": "已選擇：{name}",
+    "replaces": "將取代版本 {version}；先前的版本會保留。",
+    "uploadButton": "上傳 GSTR-1",
+    "uploading": "正在上傳 GSTR-1…",
+    "uploaded": "GSTR-1 已上傳為版本 {version}。",
+    "alreadyCurrent": "此檔案已是目前的版本。",
+    "otherMonth": "該檔案屬於{month}，因此現在顯示該月份。",
+    "earlierVersions": "先前的版本（{count}）",
+    "earlierItem": "版本 {version} · {gstin} · {filename} · 上傳於 {when}",
+    "status": {
+      "matched": "相符",
+      "mismatch": "不符",
+      "missing_from_return": "GSTR-1 中缺少",
+      "not_in_records": "記錄中沒有",
+      "no_return_uploaded": "未上傳 GSTR-1"
+    },
+    "col": {
+      "status": "狀態",
+      "shippingBill": "出口報關單",
+      "invoice": "發票號碼",
+      "returnIgst": "GSTR-1 中的 IGST",
+      "ourIgst": "我方 IGST",
+      "problems": "問題"
+    },
+    "problems": "{count, plural, other {# 個問題}}",
+    "emptyTitle": "本月沒有已繳 IGST 的出口報關單，GSTR-1 中也沒有出口明細",
+    "panelTitle": "出口報關單 {number}",
+    "diff": {
+      "field": "欄位",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "可能出現的退稅錯誤",
+      "fix": "處理方式"
+    },
+    "field": {
+      "declarationNumber": "出口報關單編號",
+      "declarationDate": "出口報關單日期",
+      "portCode": "港口代碼",
+      "invoiceNumber": "發票號碼",
+      "invoiceDate": "發票日期",
+      "taxAmount": "IGST 金額",
+      "taxPaid": "已繳 IGST",
+      "other": "其他"
+    },
+    "yes": "是",
+    "no": "否",
+    "noDiffs": {
+      "matched": "所有核對的欄位在您的 GSTR-1 和 EximFlow 中都一致。",
+      "mismatch": "這張出口報關單沒有回報任何欄位差異。",
+      "missing_from_return": "這張出口報關單在 EximFlow 中已繳 IGST，但不在您本月的 GSTR-1 中。在申報之前，海關很可能會暫緩退稅。",
+      "not_in_records": "這筆出口在您的 GSTR-1 中，但 EximFlow 中沒有對應的出口報關單。請檢查報關單編號和日期，或在此新增該報關單。",
+      "no_return_uploaded": "上傳本月的 GSTR-1 以核對這張出口報關單。"
+    },
+    "openShipment": "開啟貨運",
+    "openClaim": "開啟索償",
+    "error": {
+      "tooLarge": "檔案太大，無法上傳。",
+      "format": "只能上傳來自 GST 入口網站的 GSTR-1 JSON 檔案，不接受 Excel 檔案。",
+      "unreadable": "無法將該檔案讀取為 GSTR-1。",
+      "unreadableReason": "無法將該檔案讀取為 GSTR-1：{reason}",
+      "kindUnknown": "不支援這種申報表。",
+      "taxIdUnknown": "您的任何公司都未登記 GSTIN {taxId}。請在 設定 → 登記資料 中新增。",
+      "taxIdAmbiguous": "GSTIN {taxId} 登記在您的多家公司名下，無法判斷申報表屬於哪一家。",
+      "generic": "上傳未完成。請再試一次。",
+      "conflict": "有人在同一時刻上傳了本月的 GSTR-1。請再試一次。"
+    },
+    "alreadyCurrentMonth": "此檔案已是{month}的目前版本。",
+    "openRegistrations": "開啟登記資料"
+  },
+  "countdown": {
+    "title": "出口收匯倒數",
+    "asOf": "截至 {date}",
+    "customer": "客戶",
+    "bankCode": "銀行代碼",
+    "bankAdvice": "銀行通知",
+    "outstanding": "尚欠",
+    "invoiced": "已開發票",
+    "received": "已收到",
+    "awaitingProof": "待補憑證",
+    "due": "收匯限期",
+    "nextStep": "下一步",
+    "risk": "風險",
+    "missing": "缺少：{step}",
+    "none": "暫無",
+    "daysLeft": "{count, plural, other {剩餘 # 天}}",
+    "daysOverdue": "{count, plural, other {已過 # 天}}",
+    "band": {
+      "ok": "正常",
+      "due_soon": "即將到期",
+      "overdue": "逾期",
+      "caution": "有列入關注名單的風險",
+      "no_due_date": "尚無到期日"
+    },
+    "bandFilter": "按風險等級篩選",
+    "clearFilters": "清除篩選",
+    "next": {
+      "add_invoice": "新增發票",
+      "collect_payment": "追收款項",
+      "get_bank_advice": "取得銀行通知",
+      "complete_stage": "完成下一步",
+      "request_extension": "請銀行給予更多時間"
+    },
+    "mapAdvice": "關聯{advice}（{term}）",
+    "openDetails": "開啟詳情",
+    "drawerTitle": "{term} {number} 詳情",
+    "openShippingBill": "開啟{term}",
+    "chain": "流程鏈",
+    "step": {
+      "done": "已完成",
+      "partial": "部分完成",
+      "missing": "缺少",
+      "not_yet": "尚未開始"
+    },
+    "basis": {
+      "extension": "到期日來自銀行的延期",
+      "realisation_record": "到期日來自收匯記錄",
+      "invoice_date": "到期日來自發票日期"
+    },
+    "realisationRecord": "收匯記錄",
+    "requests": "申請",
+    "requestKind": {
+      "extension": "延期",
+      "write_off": "撇賬",
+      "reduction": "減值"
+    },
+    "draft": {
+      "extension": "草擬延期申請",
+      "write_off": "草擬撇賬申請",
+      "reduction": "草擬減值申請"
+    },
+    "openRequest": "開啟申請 {ref}",
+    "emptyTitle": "沒有未結的{term}記錄",
+    "emptyBody": "所有{term}均已收匯。",
+    "noMatchTitle": "沒有符合的{term}記錄",
+    "noMatchBody": "清除篩選即可查看所有未結的{term}記錄。",
+    "truncated": "顯示最早的 2,000 筆未結{term}記錄",
+    "noCautionRule": "你所在國家的規則包尚無已確認的關注名單門檻，因此逾期單據只顯示為逾期。",
+    "ruleSource": "規則來源",
+    "newTab": "（在新分頁中開啟）",
+    "notVerified": "尚未經專家確認",
+    "completeStage": "完成{stage}",
+    "invoiceDraftNote": "{count, plural, other {此草稿涉及該單據的 # 張發票。}}",
+    "missingStepSr": "下一個缺少的步驟",
+    "applyFilters": "套用篩選"
   }
 }

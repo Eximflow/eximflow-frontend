@@ -49,7 +49,19 @@
     "counter": "{count} / 4,000",
     "hint": "Enter to ask · Shift+Enter for a new line",
     "label": "Your question for Purser",
-    "offline": "You're offline. Ask again when you're back online."
+    "offline": "You're offline. Ask again when you're back online.",
+    "voice": {
+      "start": "Speak your question",
+      "listening": "Listening",
+      "stopped": "Stopped",
+      "blocked": "Microphone access is blocked. Allow it in your browser to speak your question.",
+      "failed": "Couldn't hear that. Try again or type your question."
+    },
+    "language": {
+      "label": "Answer in",
+      "automatic": "Automatic",
+      "unsupported": "Purser can't answer in that language yet."
+    }
   },
   "answer": {
     "thinking": "Working on it…",

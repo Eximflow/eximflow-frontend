@@ -132,8 +132,8 @@
       "description": "Two-step sign-in, sessions, sign-in methods, data region"
     },
     "billing": {
-      "label": "Billing and plan",
-      "description": "Plan, seats, usage and invoices"
+      "label": "Usage & credits",
+      "description": "AI credits, usage this month and requests"
     },
     "purchasing": {
       "label": "Purchasing",
@@ -2230,6 +2230,75 @@
       "enabled": "Lead source switched on",
       "disabled": "Lead source switched off",
       "archived": "Lead source archived"
+    }
+  },
+  "credits": {
+    "intro": "The AI credits for this workspace: what is left, what was used and how to ask for more.",
+    "earlyAccess": "Free during early access",
+    "amount": "{count, plural, one {{value} credit} other {{value} credits}}",
+    "balance": {
+      "title": "Balance",
+      "left": "{amount} left",
+      "cycle": "of {amount} this month · resets {date}"
+    },
+    "state": {
+      "ok": "Plenty left",
+      "low": "Running low",
+      "exhausted": "Used up: AI is paused until more credits are added. You can keep working by hand.",
+      "exhaustedContinues": "Used up: AI keeps running, but the extra use is not covered. Ask for more credits to cover it.",
+      "notMetered": "Credits aren't switched on for this workspace yet."
+    },
+    "request": {
+      "button": "Request more credits",
+      "waiting": "Request {reference} waiting for review"
+    },
+    "usage": {
+      "title": "Usage this month",
+      "used": "{amount} used",
+      "byFeature": "By feature",
+      "byMeter": "By meter",
+      "share": "{percent} of use",
+      "colMeter": "Meter",
+      "colUsed": "Used",
+      "colCredits": "Credits",
+      "empty": "No AI use yet this month.",
+      "unfunded": "{amount} not covered"
+    },
+    "rates": {
+      "title": "How credits are counted",
+      "body": "Each piece of AI work uses credits at these rates.",
+      "perUnit": {
+        "page": "{amount} per page",
+        "message": "{amount} per message",
+        "draft": "{amount} per draft",
+        "action": "{amount} per action",
+        "question": "{amount} per question",
+        "minute": "{amount} per minute",
+        "record_month": "{amount} per record each month",
+        "call": "{amount} per call",
+        "container_month": "{amount} per container each month"
+      }
+    },
+    "history": {
+      "title": "History",
+      "label": "Credit history",
+      "colDate": "Date",
+      "colWhat": "What",
+      "colChange": "Change",
+      "colBalance": "Balance after",
+      "empty": "No credit changes yet.",
+      "loadMore": "Load more"
+    },
+    "dialog": {
+      "title": "Request more credits",
+      "body": "Tell the EximFlow team what you need the credits for. They review each request and email you.",
+      "reason": "What do you need the credits for?",
+      "send": "Send request",
+      "cancel": "Cancel",
+      "sent": "Request sent. The EximFlow team will review it and email you.",
+      "open": "You already have a request waiting for review.",
+      "notEnabled": "Credits aren't switched on for this workspace yet.",
+      "required": "Tell us what you need the credits for."
     }
   }
 }

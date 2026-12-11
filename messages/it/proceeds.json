@@ -12,7 +12,8 @@
     "requests": "Proroghe e stralci",
     "incentivesLabel": "Incentivi e licenze",
     "claims": "Richieste",
-    "calendar": "Calendario di conformità"
+    "calendar": "Calendario di conformità",
+    "countdown": "Conto alla rovescia"
   },
   "realisation": {
     "title": "Incasso valutario",
@@ -217,7 +218,8 @@
       "rejected": "La banca ha respinto la richiesta.",
       "withdrawn": "Ferma la richiesta. Non si può annullare.",
       "draft": "Torni a una bozza che può ancora modificare."
-    }
+    },
+    "openedOne": "Viene mostrata la richiesta aperta."
   },
   "incentive": {
     "title": "Incentivi",
@@ -454,5 +456,168 @@
     "fira_number": "Numero IRM / FIRA",
     "buyer_name": "Acquirente",
     "buyer_country": "Paese dell'acquirente"
+  },
+  "igstCheck": {
+    "tab": "Verifica rimborso IGST",
+    "title": "Verifica rimborso IGST",
+    "noun": "dichiarazioni di esportazione (SB)",
+    "monthLabel": "Mese",
+    "prevMonth": "Mese precedente",
+    "nextMonth": "Mese successivo",
+    "notAvailableTitle": "La verifica del rimborso IGST non è disponibile nel tuo paese",
+    "notAvailableBody": "Confronta il tuo GSTR-1 con i rimborsi IGST sulle esportazioni dall'India.",
+    "summary": "Riepilogo della corrispondenza",
+    "uploadTitle": "GSTR-1 di {month}",
+    "noUpload": "Nessun GSTR-1 caricato per {month}",
+    "noUploadHint": "Carica il GSTR-1 di questo mese per vedere quali dichiarazioni di esportazione corrispondono prima che la dogana controlli il rimborso.",
+    "gstin": "GSTIN {gstin}",
+    "version": "Versione {version}",
+    "lineCount": "{count, plural, one {# riga} other {# righe}}",
+    "uploadedAt": "Caricato {when}",
+    "dropHint": "Scarica il JSON del GSTR-1 dal portale GST",
+    "chosen": "Selezionato: {name}",
+    "replaces": "Sostituisce la versione {version}; la versione precedente viene conservata.",
+    "uploadButton": "Carica GSTR-1",
+    "uploading": "Caricamento del GSTR-1…",
+    "uploaded": "GSTR-1 caricato come versione {version}.",
+    "alreadyCurrent": "Questo file è già la versione corrente.",
+    "otherMonth": "Quel file riguarda {month}, quindi ora viene mostrato quel mese.",
+    "earlierVersions": "Versioni precedenti ({count})",
+    "earlierItem": "Versione {version} · {gstin} · {filename} · caricato {when}",
+    "status": {
+      "matched": "Corrisponde",
+      "mismatch": "Discrepanza",
+      "missing_from_return": "Assente dal GSTR-1",
+      "not_in_records": "Non nei tuoi dati",
+      "no_return_uploaded": "Nessun GSTR-1 caricato"
+    },
+    "col": {
+      "status": "Stato",
+      "shippingBill": "Dichiarazione di esportazione (SB)",
+      "invoice": "N. fattura",
+      "returnIgst": "IGST nel GSTR-1",
+      "ourIgst": "IGST da noi",
+      "problems": "Problemi"
+    },
+    "problems": "{count, plural, one {# problema} other {# problemi}}",
+    "emptyTitle": "Questo mese nessuna dichiarazione di esportazione con IGST pagata né esportazioni nel GSTR-1",
+    "panelTitle": "Dichiarazione di esportazione {number}",
+    "diff": {
+      "field": "Campo",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "Probabile errore di rimborso",
+      "fix": "Correzione"
+    },
+    "field": {
+      "declarationNumber": "Numero della dichiarazione di esportazione",
+      "declarationDate": "Data della dichiarazione di esportazione",
+      "portCode": "Codice porto",
+      "invoiceNumber": "Numero fattura",
+      "invoiceDate": "Data fattura",
+      "taxAmount": "Importo IGST",
+      "taxPaid": "IGST pagata",
+      "other": "Altro"
+    },
+    "yes": "Sì",
+    "no": "No",
+    "noDiffs": {
+      "matched": "Tutti i campi controllati sono uguali nel tuo GSTR-1 e in EximFlow.",
+      "mismatch": "Per questa dichiarazione di esportazione non sono state segnalate differenze nei campi.",
+      "missing_from_return": "Questa dichiarazione di esportazione ha IGST pagata in EximFlow ma non è nel tuo GSTR-1 del mese. È probabile che la dogana trattenga il rimborso finché non viene dichiarata.",
+      "not_in_records": "Questa esportazione è nel tuo GSTR-1 ma EximFlow non ha una dichiarazione di esportazione corrispondente. Controlla numero e data della dichiarazione, oppure aggiungila qui.",
+      "no_return_uploaded": "Carica il GSTR-1 di questo mese per verificare questa dichiarazione di esportazione."
+    },
+    "openShipment": "Apri spedizione",
+    "openClaim": "Apri richiesta",
+    "error": {
+      "tooLarge": "Il file è troppo grande per essere caricato.",
+      "format": "Si può caricare solo il JSON del GSTR-1 dal portale GST; i file Excel non sono accettati.",
+      "unreadable": "Non è stato possibile leggere il file come GSTR-1.",
+      "unreadableReason": "Non è stato possibile leggere il file come GSTR-1: {reason}",
+      "kindUnknown": "Questo tipo di dichiarazione non è supportato.",
+      "taxIdUnknown": "Il GSTIN {taxId} non è registrato in nessuna delle tue aziende. Aggiungilo in Impostazioni → Registrazioni.",
+      "taxIdAmbiguous": "Il GSTIN {taxId} è registrato in più di una delle tue aziende, quindi non possiamo capire a quale appartenga la dichiarazione.",
+      "generic": "Il caricamento non è andato a buon fine. Riprova.",
+      "conflict": "Qualcuno ha caricato un GSTR-1 per questo mese nello stesso momento. Riprova."
+    },
+    "alreadyCurrentMonth": "Questo file è già la versione corrente di {month}.",
+    "openRegistrations": "Apri le registrazioni"
+  },
+  "countdown": {
+    "title": "Conto alla rovescia dei proventi export",
+    "asOf": "Al {date}",
+    "customer": "Cliente",
+    "bankCode": "Codice banca",
+    "bankAdvice": "avviso della banca",
+    "outstanding": "Ancora dovuto",
+    "invoiced": "Fatturato",
+    "received": "Ricevuto",
+    "awaitingProof": "In attesa di prova",
+    "due": "Da incassare entro",
+    "nextStep": "Prossimo passo",
+    "risk": "Rischio",
+    "missing": "Manca: {step}",
+    "none": "Ancora nessuno",
+    "daysLeft": "{count, plural, one {# giorno rimasto} other {# giorni rimasti}}",
+    "daysOverdue": "{count, plural, one {# giorno di ritardo} other {# giorni di ritardo}}",
+    "band": {
+      "ok": "In regola",
+      "due_soon": "In scadenza",
+      "overdue": "Scaduto",
+      "caution": "Rischio lista di attenzione",
+      "no_due_date": "Ancora senza scadenza"
+    },
+    "bandFilter": "Filtra per livello di rischio",
+    "clearFilters": "Azzera i filtri",
+    "next": {
+      "add_invoice": "Aggiungi la fattura",
+      "collect_payment": "Incassa il pagamento",
+      "get_bank_advice": "Ottieni l'avviso della banca",
+      "complete_stage": "Completa il passo successivo",
+      "request_extension": "Chiedi più tempo alla banca"
+    },
+    "mapAdvice": "Abbina {advice} ({term})",
+    "openDetails": "Apri i dettagli",
+    "drawerTitle": "Dettagli di {term} {number}",
+    "openShippingBill": "Apri {term}",
+    "chain": "Catena",
+    "step": {
+      "done": "Fatto",
+      "partial": "Fatto in parte",
+      "missing": "Mancante",
+      "not_yet": "Non ancora"
+    },
+    "basis": {
+      "extension": "Scadenza dalla proroga della banca",
+      "realisation_record": "Scadenza dal record di incasso",
+      "invoice_date": "Scadenza dalla data della fattura"
+    },
+    "realisationRecord": "Record di incasso",
+    "requests": "Richieste",
+    "requestKind": {
+      "extension": "Proroga",
+      "write_off": "Stralcio",
+      "reduction": "Riduzione del valore"
+    },
+    "draft": {
+      "extension": "Prepara proroga",
+      "write_off": "Prepara stralcio",
+      "reduction": "Prepara riduzione del valore"
+    },
+    "openRequest": "Apri la richiesta {ref}",
+    "emptyTitle": "Nessun record aperto per {term}",
+    "emptyBody": "Ogni {term} è incassato.",
+    "noMatchTitle": "Nessun record di {term} corrisponde",
+    "noMatchBody": "Azzera i filtri per vedere tutti i record aperti di {term}.",
+    "truncated": "Sono mostrati i 2.000 record aperti di {term} più vecchi",
+    "noCautionRule": "Il Suo pacchetto paese non ha ancora una soglia confermata per la lista di attenzione, quindi le pratiche scadute risultano come scadute.",
+    "ruleSource": "Fonte della regola",
+    "newTab": "(si apre in una nuova scheda)",
+    "notVerified": "Non ancora confermato da un esperto",
+    "completeStage": "Completa: {stage}",
+    "invoiceDraftNote": "{count, plural, one {Questa bozza riguarda # fattura della pratica.} other {Questa bozza riguarda # fatture della pratica.}}",
+    "missingStepSr": "Prossimo passo mancante",
+    "applyFilters": "Applica i filtri"
   }
 }

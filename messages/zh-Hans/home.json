@@ -217,5 +217,116 @@
     "empty": "没有记录的通话或会议",
     "emptyBody": "您在记录上记录的通话和会议会显示在此处。",
     "utcHint": "UTC 日期"
+  },
+  "owner": {
+    "title": "负责人仪表板",
+    "loading": "正在加载负责人仪表板",
+    "period": {
+      "label": "周期",
+      "month": "月",
+      "quarter": "季度",
+      "year": "年"
+    },
+    "errors": {
+      "needs": "查看此页面需要 {first} 或 {second} 权限。"
+    },
+    "figure": {
+      "converted": "≈ {amount}（按登记汇率）",
+      "notConverted": "未折算：缺少 {currencies} 的汇率",
+      "none": "无"
+    },
+    "turnover": {
+      "title": "出口营业额",
+      "fiscalYear": "自 {date} 起的财政年度",
+      "empty": {
+        "month": "本月没有出口发票",
+        "quarter": "本季度没有出口发票",
+        "year": "本财务年度没有出口发票",
+        "fiscalYear": "本财政年度没有出口发票"
+      }
+    },
+    "buyers": {
+      "title": "主要买家",
+      "empty": "本财政年度没有出口发票",
+      "share": "占营业额的 {pct}%"
+    },
+    "incentives": {
+      "title": "待领取的出口激励",
+      "view": "查看出口激励",
+      "empty": "没有待领取的出口激励",
+      "claims": "{count, plural, other {# 笔申请}}"
+    },
+    "pipeline": {
+      "title": "销售管道"
+    },
+    "attention": {
+      "title": "需要关注",
+      "none": "没有需要关注的事项",
+      "critical": "{count} 项严重",
+      "warning": "{count} 项警告",
+      "info": "{count} 项提示",
+      "assigned": "{count} 项分配给你",
+      "view": "查看提醒"
+    },
+    "orderBook": {
+      "title": "在手订单",
+      "view": "销售订单",
+      "empty": "没有未结订单",
+      "open": "{count, plural, other {# 个未结订单}}",
+      "delayed": "{count} 个延误",
+      "unpriced": "{count} 个未定价",
+      "value": "订单金额",
+      "invoiced": "已开票",
+      "balance": "待开票余额"
+    },
+    "cash": {
+      "title": "现金",
+      "view": "收款",
+      "empty": "此期间没有资金往来",
+      "received": "已收款",
+      "expected": "未来 30 天预计收款",
+      "advances": "代管预收款",
+      "unmatched": "未核销的收款"
+    },
+    "overdue": {
+      "title": "逾期",
+      "view": "发票",
+      "empty": "没有逾期发票",
+      "count": "{count, plural, other {# 张逾期发票}}",
+      "invoices": "{count, plural, other {# 张发票}}"
+    },
+    "proceeds": {
+      "title": "出口收汇期限",
+      "view": "收汇",
+      "empty": "未来 {days} 天内没有收汇期限",
+      "passed": "{count} 笔已超期",
+      "near": "{count} 笔即将到期",
+      "overdue": "{count, plural, other {逾期 # 天}}",
+      "left": "{count, plural, =0 {今天} other {# 天后}}"
+    },
+    "atRisk": {
+      "title": "存在风险的货运",
+      "view": "货运",
+      "empty": "没有存在风险的货运",
+      "blocking": "{count} 项阻塞",
+      "watch": "{count} 项需关注"
+    },
+    "approvals": {
+      "title": "待审批",
+      "view": "查看",
+      "empty": "没有待审批事项",
+      "count": "{count, plural, other {# 项审批}}",
+      "overDay": "{count} 项已等待超过一天"
+    },
+    "alerts": {
+      "title": "提醒",
+      "empty": "没有提醒"
+    },
+    "rates": {
+      "title": "使用的汇率",
+      "line": "{currency} {rate}（截至 {date}，{basis}）",
+      "none": "无需折算；所有金额均为 {base}。",
+      "missing": "{currencies} 没有登记汇率：这些金额未折算。"
+    }
   }
 }

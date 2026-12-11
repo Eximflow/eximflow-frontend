@@ -1273,5 +1273,21 @@
     "conflict": "Có người vừa thay đổi đơn hàng này khi bạn đang chỉnh sửa. Tải lại và thử lại.",
     "reload": "Tải lại đơn hàng",
     "editLabel": "Đại diện bán hàng của {ref}"
+  },
+  "procurement": {
+    "coverage": "Mức đáp ứng mua sắm {pct}%",
+    "coverageLabel": "Mức đáp ứng mua sắm",
+    "none": "Đơn hàng này không có linh kiện cần mua",
+    "openDemand": "Nhu cầu còn mở",
+    "component": "Linh kiện",
+    "required": "Cần",
+    "covered": "Đã đáp ứng",
+    "open": "Còn mở",
+    "needBy": "Cần trước",
+    "noShipDate": "Không có ngày giao hàng",
+    "line": "Dòng đơn hàng {n}",
+    "rows": "Các dòng linh kiện",
+    "markReviewed": "Đánh dấu đã xem lại",
+    "componentFor": "Linh kiện của {sku}"
   }
 }

@@ -132,8 +132,8 @@
       "description": "Accesso in due passaggi, sessioni, metodi di accesso, area dei dati"
     },
     "billing": {
-      "label": "Fatturazione e piano",
-      "description": "Piano, postazioni, utilizzo e fatture"
+      "label": "Utilizzo e crediti",
+      "description": "Crediti IA, utilizzo di questo mese e richieste"
     },
     "purchasing": {
       "label": "Acquisti",
@@ -2230,6 +2230,75 @@
       "enabled": "Fonte di lead attivata",
       "disabled": "Fonte di lead disattivata",
       "archived": "Fonte di lead archiviata"
+    }
+  },
+  "credits": {
+    "intro": "I crediti IA di questo workspace: quanti ne restano, come sono stati usati e come chiederne altri.",
+    "earlyAccess": "Gratis durante l'accesso anticipato",
+    "amount": "{count, plural, one {{value} credito} other {{value} crediti}}",
+    "balance": {
+      "title": "Saldo",
+      "left": "{amount} rimasti",
+      "cycle": "su {amount} questo mese · si azzera il {date}"
+    },
+    "state": {
+      "ok": "Ne restano molti",
+      "low": "Stanno per finire",
+      "exhausted": "Esauriti: l'IA è in pausa finché non vengono aggiunti altri crediti. Può continuare a lavorare a mano.",
+      "exhaustedContinues": "Esauriti: l'IA continua a funzionare, ma l'uso aggiuntivo non è coperto. Chieda altri crediti per coprirlo.",
+      "notMetered": "I crediti non sono ancora attivi per questo workspace."
+    },
+    "request": {
+      "button": "Richiedi altri crediti",
+      "waiting": "Richiesta {reference} in attesa di revisione"
+    },
+    "usage": {
+      "title": "Utilizzo di questo mese",
+      "used": "{amount} usati",
+      "byFeature": "Per funzione",
+      "byMeter": "Per contatore",
+      "share": "{percent} dell'utilizzo",
+      "colMeter": "Contatore",
+      "colUsed": "Usato",
+      "colCredits": "Crediti",
+      "empty": "Nessun utilizzo dell'IA questo mese.",
+      "unfunded": "{amount} non coperti"
+    },
+    "rates": {
+      "title": "Come vengono conteggiati i crediti",
+      "body": "Ogni lavoro dell'IA consuma crediti a queste tariffe.",
+      "perUnit": {
+        "page": "{amount} per pagina",
+        "message": "{amount} per messaggio",
+        "draft": "{amount} per bozza",
+        "action": "{amount} per azione",
+        "question": "{amount} per domanda",
+        "minute": "{amount} per minuto",
+        "record_month": "{amount} per record al mese",
+        "call": "{amount} per chiamata",
+        "container_month": "{amount} per container al mese"
+      }
+    },
+    "history": {
+      "title": "Cronologia",
+      "label": "Cronologia dei crediti",
+      "colDate": "Data",
+      "colWhat": "Cosa",
+      "colChange": "Variazione",
+      "colBalance": "Saldo dopo",
+      "empty": "Ancora nessuna variazione di crediti.",
+      "loadMore": "Carica altro"
+    },
+    "dialog": {
+      "title": "Richiedi altri crediti",
+      "body": "Indichi al team di EximFlow per cosa le servono i crediti. Esamina ogni richiesta e le scrive via e-mail.",
+      "reason": "Per cosa le servono i crediti?",
+      "send": "Invia richiesta",
+      "cancel": "Annulla",
+      "sent": "Richiesta inviata. Il team di EximFlow la esaminerà e le scriverà via e-mail.",
+      "open": "Ha già una richiesta in attesa di revisione.",
+      "notEnabled": "I crediti non sono ancora attivi per questo workspace.",
+      "required": "Ci indichi per cosa le servono i crediti."
     }
   }
 }

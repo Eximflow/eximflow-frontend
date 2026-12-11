@@ -229,5 +229,127 @@
     "data_import": "Nhập hoặc thêm đối tác và sản phẩm của bạn.",
     "channels": "Kết nối tài khoản email hoặc WhatsApp.",
     "trade_lanes": "Cài đặt quy tắc tài liệu cho các tuyến hàng của bạn."
+  },
+  "onboardingImport": {
+    "title": "Đưa dữ liệu của bạn vào",
+    "entry": {
+      "title": "Đưa chứng từ cũ của bạn vào",
+      "body": "Tải lên hóa đơn cũ, phiếu đóng gói, danh sách Excel hoặc tệp xuất từ Tally. Chúng tôi đề xuất khách hàng, nhà cung cấp và sản phẩm để bạn kiểm tra.",
+      "open": "Bắt đầu"
+    },
+    "list": {
+      "intro": "Tải lên chứng từ cũ và kiểm tra những gì chúng tôi tìm thấy trước khi thêm bất cứ thứ gì.",
+      "start": "Bắt đầu nhập",
+      "heading": "Các lần nhập của bạn",
+      "emptyTitle": "Chưa có lần nhập nào",
+      "emptyBody": "Tải lên hóa đơn cũ, danh sách hoặc tệp xuất từ Tally và chúng tôi sẽ đề xuất khách hàng, nhà cung cấp và sản phẩm của bạn",
+      "untitled": "Lần nhập ngày {date}",
+      "filesRead": "Đã đọc {read}/{total} tệp",
+      "toReview": "{count} cần kiểm tra",
+      "created": "Bắt đầu {when}",
+      "more": "Hiển thị thêm"
+    },
+    "status": {
+      "reading": "Đang đọc tệp",
+      "open": "Đang mở",
+      "closed": "Đã hoàn tất"
+    },
+    "noAccess": {
+      "title": "Không có quyền truy cập các lần nhập",
+      "body": "Hãy nhờ người có thể chỉnh sửa dữ liệu gốc"
+    },
+    "tabs": {
+      "label": "Các phần của lần nhập",
+      "files": "Tệp",
+      "review": "Kiểm tra"
+    },
+    "batch": {
+      "done": "Tất cả lần nhập",
+      "finish": "Hoàn tất lần nhập này",
+      "finished": "Đã hoàn tất",
+      "finishedNote": "Lần nhập này đã hoàn tất. Hãy bắt đầu lần nhập mới để thêm tệp.",
+      "finishWait": "Bạn có thể hoàn tất khi việc đọc xong.",
+      "closeReading": "Một số tệp vẫn đang được đọc. Hãy hoàn tất lần nhập này khi việc đọc xong.",
+      "closeChanged": "Lần nhập này đã thay đổi sau khi bạn mở. Chúng tôi đã tải phiên bản mới nhất; hãy thử hoàn tất lại.",
+      "notFoundTitle": "Lần nhập này không tồn tại",
+      "notFoundBody": "Có thể nó đã bị xóa, hoặc đường dẫn không đúng."
+    },
+    "ai": {
+      "off": "Tính năng đọc PDF và bản quét đang tắt. Bảng tính và tệp xuất từ Tally vẫn dùng được; các tệp PDF sẽ được liệt kê để bạn thêm thủ công.",
+      "reason": {
+        "ai_off_for_deployment": "Tính năng đọc bằng AI chưa được bật cho EximFlow.",
+        "feature_off_for_deployment": "Tính năng đọc chứng từ cũ chưa được bật cho EximFlow.",
+        "ai_off_for_workspace": "AI đang tắt cho không gian làm việc của bạn.",
+        "feature_off_for_workspace": "Tính năng đọc chứng từ cũ đang tắt cho không gian làm việc của bạn.",
+        "allowance_exhausted": "Hạn mức đọc bằng AI đã hết."
+      }
+    },
+    "upload": {
+      "title": "Thả tệp cũ của bạn vào đây, hoặc chọn tệp",
+      "hint": "PDF, hình ảnh, Excel, CSV hoặc tệp xuất XML từ Tally. Tối đa 200 tệp cho mỗi lần nhập.",
+      "progress": "Đang tải lên {sent}/{total} tệp",
+      "added": "{count, plural, one {Đã thêm # tệp} other {Đã thêm # tệp}}",
+      "skipped": "{name} chưa được thêm: {reason}",
+      "notSent": "{count, plural, one {# tệp chưa được tải lên.} other {# tệp chưa được tải lên.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Mỗi lần nhập nhận tối đa {limit} tệp.",
+        "onboarding_import_closed": "Lần nhập này đã hoàn tất. Hãy bắt đầu lần nhập mới để thêm tệp.",
+        "no_files": "Hãy chọn ít nhất một tệp để tải lên.",
+        "onboarding_import_too_many_files_in_request": "Mỗi lần tải lên tối đa {limit} tệp."
+      }
+    },
+    "files": {
+      "heading": "Tệp",
+      "emptyTitle": "Chưa có tệp nào",
+      "emptyBody": "Hãy thả chứng từ cũ vào phía trên và chúng tôi sẽ bắt đầu đọc.",
+      "pages": "{count, plural, one {# trang} other {# trang}}"
+    },
+    "file": {
+      "status": {
+        "queued": "Đang chờ",
+        "reading": "Đang đọc…",
+        "read": "Đã đọc",
+        "readCount": "Đã đọc · {count, plural, one {# bản ghi} other {# bản ghi}}",
+        "needs_manual": "Thêm thủ công",
+        "failed": "Không thành công"
+      },
+      "needsManualHint": "Hãy thêm các mục này thủ công, hoặc tải lên một bảng tính.",
+      "mapColumns": "Ghép cột",
+      "openWizard": "Mở trình hướng dẫn nhập",
+      "open": "Mở tệp",
+      "notKept": "Tệp này không được lưu giữ",
+      "openNamed": "Mở tệp {name}",
+      "mapColumnsNamed": "Ghép cột của {name}",
+      "openWizardNamed": "Mở trình hướng dẫn nhập cho {name}"
+    },
+    "reason": {
+      "ai_off": "Tính năng đọc PDF đang tắt — hãy thêm thủ công",
+      "budget_reached": "Hạn mức đọc của lần nhập này đã hết; hãy thêm phần còn lại thủ công hoặc bắt đầu lần nhập mới",
+      "no_text": "Không tìm thấy văn bản nào trong tệp này",
+      "render_failed": "Không mở được tệp này để đọc",
+      "too_large": "Tệp này quá lớn để đọc",
+      "too_many_pages": "Tệp này có quá nhiều trang để đọc",
+      "unsupported_type": "Không đọc được loại tệp này. Hãy tải lên PDF, hình ảnh, Excel, CSV hoặc tệp xuất XML từ Tally.",
+      "virus_found": "Tệp này bị chặn bởi bước kiểm tra vi-rút và không được lưu giữ",
+      "empty": "Tệp này trống",
+      "spreadsheet_kind_unclear": "Chúng tôi không xác định được bảng tính này liệt kê gì. Hãy mở trình hướng dẫn nhập và chọn.",
+      "spreadsheet_unreadable": "Không đọc được bảng tính này",
+      "tally_unreadable": "Không đọc được tệp xuất từ Tally này",
+      "read_failed": "Đọc tệp này không thành công. Hãy thử tải lên lại.",
+      "not_supported_yet": "Chưa hỗ trợ đọc loại tệp này",
+      "unknown": "Không đọc được tệp này"
+    },
+    "review": {
+      "empty": "Chưa có gì để kiểm tra.",
+      "reading": "Phần kiểm tra mở ra khi việc đọc xong.",
+      "line": "{kind}: {count} cần kiểm tra",
+      "kind": {
+        "party": "Đối tác",
+        "product": "Sản phẩm",
+        "company_registration": "Đăng ký",
+        "company_bank_account": "Tài khoản ngân hàng",
+        "numbering_series": "Chuỗi đánh số"
+      }
+    }
   }
 }

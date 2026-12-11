@@ -428,6 +428,7 @@ export function buildSeed(now = Date.now()): Seed {
     is_active: t.is_active ?? true,
     letterhead_lines: LETTERHEAD,
     logo_document_id: null,
+    source_generated: false,
     source: t.layout ? layoutSource(t.layout()) : builtinSource(t.type, t.locale.slice(0, 2)),
     version: t.version ?? 1,
     created_at: iso(now, -200),

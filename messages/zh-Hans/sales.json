@@ -1273,5 +1273,21 @@
     "conflict": "您编辑期间，他人已更改此订单。请重新加载后再试。",
     "reload": "重新加载订单",
     "editLabel": "{ref} 的销售代表"
+  },
+  "procurement": {
+    "coverage": "采购覆盖率 {pct}%",
+    "coverageLabel": "采购覆盖率",
+    "none": "此订单没有需要采购的组件",
+    "openDemand": "未满足需求",
+    "component": "组件",
+    "required": "需求量",
+    "covered": "已满足",
+    "open": "未满足",
+    "needBy": "需要日期",
+    "noShipDate": "无发货日期",
+    "line": "订单行 {n}",
+    "rows": "组件行",
+    "markReviewed": "标记为已复核",
+    "componentFor": "{sku} 的组件"
   }
 }

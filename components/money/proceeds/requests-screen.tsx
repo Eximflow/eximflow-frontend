@@ -1,6 +1,7 @@
 "use client";
 
 // RLS-05 Extension or write-off request — ask the bank for more time, or to write off / reduce an unrealised amount.
+import Link from "next/link";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -31,6 +32,7 @@ function Requests() {
   const [creating] = useUrlFlag("new");
   const [preselect] = useUrlFlag("realisation");
   const [initialKind] = useUrlFlag("kind");
+  const [openedId] = useUrlFlag("id"); // #353: the Countdown lands here on the request it opened or created
   const setParams = useSetParams();
   const router = useRouter();
   const toast = useToast();
@@ -63,7 +65,7 @@ function Requests() {
     [t],
   );
   const list = useListState<RealisationRequest>({ page: "realisation-requests", fields, defaults: { sort: [{ id: "created_at", desc: true }] } });
-  const rows = useMemo(() => list.apply(q.data?.items ?? [], { search: (r) => [r.ref, r.reason, ...r.declaration_refs].join(" ") }), [list, q.data]);
+  const rows = useMemo(() => list.apply((q.data?.items ?? []).filter((r) => !openedId || r.id === openedId), { search: (r) => [r.ref, r.reason, ...r.declaration_refs].join(" ") }), [list, q.data, openedId]);
 
   const columns = useMemo<TableColumn<RealisationRequest>[]>(
     () => [
@@ -103,6 +105,11 @@ function Requests() {
         empty={{ title: t("request.emptyTitle"), body: noRules ? t("request.noRules") : t("request.emptyBody"), primary: canRaise ? { label: t("request.new"), onClick: () => setParams({ new: "1" }) } : null }}
       >
         <div className="flex flex-col gap-3">
+          {openedId && (
+            <Banner tone="info" action={<Link href="/payments/realisation/requests" className="text-[13px] font-medium text-ink underline underline-offset-2 hover:text-action">{t("realisation.showAll")}</Link>}>
+              {t("request.openedOne")}
+            </Banner>
+          )}
           <Banner tone="info">{noRules ? t("request.noRules") : t("request.letterNote")}</Banner>
           <DataTable
             label={t("request.title")}

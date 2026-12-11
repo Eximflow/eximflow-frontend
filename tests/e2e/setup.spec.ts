@@ -54,7 +54,7 @@ test.describe("settings home (SET-01)", () => {
     const screen = page.locator('[data-screen="SET-01"]');
     await expect(screen.getByRole("link", { name: /Registrations/ })).toBeVisible();
     await expect(screen.getByRole("link", { name: /locations/i })).toBeVisible();
-    await expect(screen.getByRole("link", { name: /Billing and plan/ })).toHaveCount(0);
+    await expect(screen.getByRole("link", { name: /Usage & credits/ })).toHaveCount(0);
     await screen.getByRole("link", { name: /Registrations/ }).focus();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/settings\/registrations/);
@@ -80,7 +80,7 @@ test.describe("settings home (SET-01)", () => {
     await page.goto("/settings");
     const screen = page.locator('[data-screen="SET-01"]');
     await expect(screen.getByRole("link", { name: /Registrations/ })).toBeVisible();
-    await expect(screen.getByRole("link", { name: /Billing and plan/ })).toHaveCount(0);
+    await expect(screen.getByRole("link", { name: /Usage & credits/ })).toHaveCount(0);
     await expect(screen.getByRole("link", { name: /Audit log/ })).toHaveCount(0);
   });
 
@@ -434,10 +434,10 @@ test.describe("audit, security, billing (SET-14, SET-15, SET-16, SET-17)", () =>
     await noHorizontalScroll(page);
   });
 
-  test("billing shows usage against the plan", async ({ page }) => {
+  test("usage and credits shows the balance (SET-16; the full flows are in settings-credits.spec.ts)", async ({ page }) => {
     await page.goto("/settings/billing");
-    await expect(page.getByRole("meter", { name: /Seats/ })).toBeVisible();
-    await expect(page.getByText("1 seat above your plan")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Usage & credits" })).toBeVisible();
+    await expect(page.getByText("1,240 credits left")).toBeVisible();
   });
 });
 

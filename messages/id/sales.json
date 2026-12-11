@@ -1273,5 +1273,21 @@
     "conflict": "Orang lain mengubah pesanan ini saat Anda mengubahnya. Muat ulang dan coba lagi.",
     "reload": "Muat ulang pesanan",
     "editLabel": "Perwakilan penjualan {ref}"
+  },
+  "procurement": {
+    "coverage": "Cakupan pengadaan {pct}%",
+    "coverageLabel": "Cakupan pengadaan",
+    "none": "Tidak ada komponen yang perlu dibeli untuk pesanan ini",
+    "openDemand": "Permintaan terbuka",
+    "component": "Komponen",
+    "required": "Dibutuhkan",
+    "covered": "Tercakup",
+    "open": "Terbuka",
+    "needBy": "Dibutuhkan paling lambat",
+    "noShipDate": "Tanpa tanggal pengiriman",
+    "line": "Baris pesanan {n}",
+    "rows": "Baris komponen",
+    "markReviewed": "Tandai sudah ditinjau",
+    "componentFor": "Komponen untuk {sku}"
   }
 }
