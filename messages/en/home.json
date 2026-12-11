@@ -328,5 +328,36 @@
       "none": "No conversion was needed; every amount is in {base}.",
       "missing": "No listed rate for {currencies}: those amounts are not converted."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Money at risk",
+    "loading": "Loading money at risk",
+    "total": "Total at risk",
+    "recovered": "Recovered since {date}",
+    "recoveredCard": "Recovered this year",
+    "asOf": "As of {date}",
+    "lastChecked": "Last checked {when}",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "seeAll": "See all",
+    "checkAgain": "Check again",
+    "checking": "Checking…",
+    "checked": "Checked again",
+    "kindsLabel": "Filter by kind",
+    "kindsAll": "All",
+    "nothingTitle": "Nothing at risk right now",
+    "nothingBody": "Last checked {when}.",
+    "nothingKindTitle": "Nothing of this kind",
+    "nothingKindClear": "Show all kinds",
+    "due": {
+      "overdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+      "today": "Due today",
+      "upcoming": "{count, plural, one {In # day} other {In # days}}"
+    },
+    "firstFlagged": "First flagged {date}",
+    "next": "Next step: {action}",
+    "notConverted": "Not converted",
+    "record": "Open record",
+    "truncated": "Showing the 200 largest items",
+    "listLabel": "Items at risk"
   }
 }
