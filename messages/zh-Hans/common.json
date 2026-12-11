@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "保存更改",
+    "saving": "正在保存…",
+    "cancel": "取消",
+    "close": "关闭",
+    "back": "返回",
+    "edit": "编辑",
+    "create": "新建",
+    "archive": "归档",
+    "restore": "恢复",
+    "delete": "删除",
+    "retry": "重试",
+    "reload": "重新加载",
+    "copy": "复制",
+    "copied": "已复制",
+    "open": "打开",
+    "more": "更多",
+    "showMore": "展开",
+    "showLess": "收起",
+    "loadMore": "加载更多",
+    "clearFilters": "清除筛选",
+    "discard": "放弃更改",
+    "keepEditing": "继续编辑",
+    "signOut": "退出登录"
+  },
+  "values": {
+    "notStated": "未填写",
+    "hiddenForRole": "您的角色无法查看",
+    "none": "无",
+    "yes": "是",
+    "no": "否",
+    "unknown": "未知"
+  },
+  "states": {
+    "loading": "加载中…",
+    "empty": "暂无内容",
+    "noResults": "没有符合这些筛选条件的结果",
+    "offline": "您已离线。重新联网后，更改将自动同步。",
+    "reconnecting": "正在重新连接…",
+    "live": "实时",
+    "archived": "已归档",
+    "aiOff": "本工作区已关闭 AI 功能"
+  },
+  "errors": {
+    "title": "出错了",
+    "network": "无法连接 EximFlow，请检查网络后重试。",
+    "unauthenticated": "您的会话已结束，请重新登录后继续。",
+    "forbidden": "您的角色无权执行此操作，请联系管理员申请权限。",
+    "costs_hidden": "您的角色无法查看供应商成本。",
+    "not_found": "该记录不存在或已被删除。",
+    "has_dependents": "该记录仍被未完成的工作使用，请先关闭或转移这些工作。",
+    "archived": "该记录已归档，请先恢复后再修改。",
+    "ai_disabled": "本工作区已关闭此 AI 功能。",
+    "conflict": "与记录的当前状态冲突，请重新加载后重试。",
+    "precondition_failed": "您编辑时，该记录已被他人修改。请查看对方的版本，然后再次保存。",
+    "precondition_required": "修改前请先重新加载该记录。",
+    "validation": "部分字段需要您检查。",
+    "too_large": "文件过大。",
+    "rate_limited": "请求过于频繁，请稍候再试。",
+    "unavailable": "已连接的服务暂无响应，请一分钟后再试。",
+    "server": "EximFlow 服务端出现问题，请一分钟后再试。",
+    "unknown": "出错了，请重试。",
+    "reference": "参考编号 {traceId}",
+    "conflictVersion": "版本 {version} 为最新版本。"
+  },
+  "time": {
+    "now": "刚刚",
+    "overdue": "已逾期",
+    "missed": "逾期 {duration}",
+    "inDuration": "{duration}后",
+    "agoDuration": "{duration}前"
+  },
+  "count": {
+    "items": "{count, plural, =0 {暂无项目} other {# 项}}",
+    "selected": "{count, plural, other {已选 # 项}}"
+  },
+  "theme": {
+    "label": "主题",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "density": {
+    "label": "行密度",
+    "comfortable": "宽松",
+    "compact": "紧凑"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "permission": {
+    "hidden": "您的角色无法查看",
+    "noAccess": "您无权访问此内容",
+    "askAdmin": "请让工作区管理员为您调整角色。"
+  },
+  "stream": {
+    "connected": "实时更新已开启",
+    "connecting": "正在连接…",
+    "reconnecting": "正在重新连接…",
+    "offline": "实时更新已暂停",
+    "attention": {
+      "approval": "有新的审批待处理：{title}",
+      "approvalGeneric": "有新的审批待处理",
+      "reset": "实时更新已同步，页面已刷新。"
+    },
+    "view": "查看"
+  },
+  "format": {
+    "confident": "置信度 {percent}%",
+    "baseEquivalent": "{date} 按汇率 {rate} 折合 {amount}",
+    "overdue": "逾期 {duration}",
+    "duration": {
+      "dh": "{d} 天 {h} 小时",
+      "d": "{d} 天",
+      "hm": "{h} 小时 {m} 分钟",
+      "m": "{m} 分钟"
+    },
+    "greeting": {
+      "morning": "早上好",
+      "afternoon": "下午好",
+      "evening": "晚上好"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "您当地时间 {time}",
+    "fiscalYear": "财年 {year}",
+    "fiscalYearSpan": "财年 {start}–{end}"
+  }
+}
