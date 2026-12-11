@@ -610,7 +610,11 @@
     "lines": "بنود البضاعة",
     "linesHint": "{count, plural, =0 {لا بنود للنسخ.} one {بند واحد، بالكميات والقيم.} two {بندان، بالكميات والقيم.} few {# بنود، بالكميات والقيم.} many {# بندًا، بالكميات والقيم.} other {# بند، بالكميات والقيم.}}",
     "etd": "موعد المغادرة المتوقع الجديد",
-    "never": "لا تُنسخ أبدًا التواريخ، والاعتماد المستندي، وأمر البيع، والحجوزات، والحالات."
+    "never": "لا تُنسخ أبدًا التواريخ، والاعتماد المستندي، وأمر البيع، والحجوزات، والحالات.",
+    "skipped": "تم استبعادها لأنها مؤرشفة: {items}.",
+    "skippedHint": "أضفها مجدداً إلى الشحنة الجديدة إذا كنت لا تزال بحاجة إليها.",
+    "skippedParties": "{count, plural, one {# طرف} other {# أطراف}}",
+    "skippedProducts": "{count, plural, one {# منتج} other {# منتجات}}"
   },
   "plan": {
     "edit": "تعديل",
@@ -1268,5 +1272,48 @@
     "action": "أنشئ الشحنة",
     "created": "تم إنشاء {ref}",
     "useOrder": "ابدأ من أمر بيع بدلًا من ذلك"
+  },
+  "splitMerge": {
+    "error": {
+      "shipment_not_splittable": "لا يمكن تقسيم هذه الشحنة أو دمجها.",
+      "not_splittable_closed": "{ref} مغلقة أو ملغاة، لذا لا يمكن تقسيمها أو دمجها.",
+      "not_splittable_sailed": "{ref} تجاوزت مرحلة جاهزية البضاعة، لذا لم يعد ممكناً تقسيمها أو دمجها.",
+      "not_splittable_final_document": "{ref} لديها مستند نهائي، لذا لم يعد ممكناً تقسيمها أو دمجها.",
+      "line_packed": "البند {line} معبأ في {containers}. أخرجه من التعبئة أولاً.",
+      "line_packed_listed": "البند {line} مدرج في قائمة التعبئة. أخرجه من التعبئة أولاً.",
+      "line_reserved": "البند {line} ما زال لديه {kinds}. حرّر ذلك أولاً.",
+      "line_reserved_on": "البند {line} في {ref} ما زال لديه {kinds}. حرّر ذلك أولاً.",
+      "onLine": "البند {line}: {message}",
+      "quantity_not_positive": "انقل كمية أكبر من صفر.",
+      "quantity_above_line": "لا يمكنك نقل أكثر مما يحتويه البند.",
+      "quantity_precision": "للكمية منازل عشرية أكثر مما تسمح به وحدتها.",
+      "quantity_packages": "يجب أن يكون عدد الطرود عدداً صحيحاً من 0 إلى عدد طرود البند.",
+      "quantity_unknown_line": "أحد البنود ليس في هذه الشحنة.",
+      "quantity_duplicate_line": "اذكر كل بند مرة واحدة.",
+      "split_quantity_invalid": "تحقق من الكميات المراد نقلها.",
+      "split_takes_everything": "هذا سينقل كل البنود. اترك على الأقل جزءاً من بند في هذه الشحنة.",
+      "merge_source_not_planning": "{ref} تجاوزت مرحلة التخطيط أو لم تعد مفتوحة، لذا لا يمكن دمجها في شحنة أخرى.",
+      "merge_incompatible": "لا يمكن دمج هذه الشحنات: تختلف في {fields}.",
+      "merge_has_children": "{ref} ما زال لديها {kinds} وستبقى خلفها. أزلها أولاً."
+    },
+    "field": {
+      "customer": "العميل",
+      "consignee": "المستلم",
+      "trade_direction": "اتجاه التجارة",
+      "currency": "العملة",
+      "incoterm": "شرط الإنكوتيرمز",
+      "entity": "الكيان القانوني"
+    },
+    "child": {
+      "booking": "حجز",
+      "container": "حاويات",
+      "document": "مستندات",
+      "task": "مهام مفتوحة",
+      "licence_drawdown": "خصومات من رخصة التصدير"
+    },
+    "kind": {
+      "lot_allocation": "مخزون محجوز من دفعة",
+      "licence_drawdown": "خصم من رخصة التصدير"
+    }
   }
 }
