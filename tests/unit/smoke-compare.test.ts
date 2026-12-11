@@ -219,6 +219,12 @@ describe("AC3 the smoke CI job", () => {
     // `ci` is the one result for the whole run: every job that ran must have passed.
     expect(wf.jobs.ci.needs).toEqual(["changes", "check", "e2e", "smoke", "perf"]);
     expect(wf.jobs.ci.if).toBe("always()");
+    // `perf` follows `check`, reuses the e2e build, and its result is part of the `ci` verdict.
+    expect(wf.jobs.perf.needs).toEqual(["changes", "check", "e2e-build"]);
+    expect(wf.jobs.perf.if).toBe(
+      "${{ !cancelled() && needs.changes.outputs.mode != 'none' && needs.check.result == 'success' && contains(fromJSON('[\"success\",\"skipped\"]'), needs.e2e-build.result) }}",
+    );
+    expect(wf.jobs.ci.steps.at(-1).run).toContain("needs.perf.result");
     const smoke = wf.jobs.smoke;
     expect(smoke["timeout-minutes"]).toBe(40);
     expect(smoke.if).toBe("needs.changes.outputs.full_run == 'true'");

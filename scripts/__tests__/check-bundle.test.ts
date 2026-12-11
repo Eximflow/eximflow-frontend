@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -36,10 +36,10 @@ function fixtureBuild(): string {
   const c = (n: string) => `static/chunks/${n}`;
   writeFileSync(
     join(dir, "build-manifest.json"),
-    JSON.stringify({ rootMainFiles: [c("boot.js")], polyfillFiles: [] }),
+    JSON.stringify({ rootMainFiles: [c("boot.js")], polyfillFiles: [c("style.css"), c("auth.js")] }),
   );
   const pages = {
-    "/(app)/page": { "[project]/app/(app)/layout": [c("boot.js"), c("shell.js")], "[project]/app/(app)/error": [c("auth.js")] },
+    "/(app)/page": { "[project]/app/(app)/layout": [c("boot.js"), c("shell.js")], "[project]/app/(app)/error": [c("auth.js")], "[project]/node_modules/next/dist/client/components/builtin/global-error": [c("list.js")] },
     "/(app)/shipments/page": {
       "[project]/app/(app)/layout": [c("boot.js"), c("shell.js")],
       "[project]/app/(app)/shipments/page": [c("boot.js"), c("shell.js"), c("list.js"), c("style.css")],
@@ -69,12 +69,12 @@ describe("parsePageKey", () => {
 });
 
 describe("measure", () => {
-  it("sums the gzip size of the unique JS chunks per route (shared chunks once, CSS and error entries ignored)", () => {
+  it("sums the gzip size of the unique JS chunks per route (shared chunks once; CSS, polyfillFiles and global-error ignored; error entries counted)", () => {
     const dir = fixtureBuild();
     const size = (n: string) => gzipSync(Buffer.from(payload({ "boot.js": 1, "shell.js": 2, "list.js": 3, "auth.js": 4 }[n]!, { "boot.js": 4000, "shell.js": 6000, "list.js": 8000, "auth.js": 2000 }[n]!))).length;
     const by = Object.fromEntries(measure(dir).map((r: { route: string; bytes: number }) => [r.route, r.bytes]));
     expect(Object.keys(by).sort()).toEqual(["/", "/shipments", "/sign-in"]);
-    expect(by["/"]).toBe(size("boot.js") + size("shell.js"));
+    expect(by["/"]).toBe(size("boot.js") + size("shell.js") + size("auth.js"));
     expect(by["/shipments"]).toBe(size("boot.js") + size("shell.js") + size("list.js"));
     expect(by["/sign-in"]).toBe(size("boot.js") + size("auth.js"));
   });
@@ -111,6 +111,26 @@ describe("check-bundle CLI", () => {
     const res = run(fixtureBuild(), { groups: { "(app)": 100, "(auth)": 100 }, routes: { "/shipments": 1 } });
     expect(res.status).toBe(1);
     expect(res.stdout).toContain("OVER BUDGET");
+  });
+
+  it("exits 1 for a route group without a budget", () => {
+    const res = run(fixtureBuild(), { groups: { "(app)": 100 }, routes: {} });
+    expect(res.status).toBe(1);
+    expect(res.stdout).toContain("NO BUDGET");
+  });
+
+  it("exits 1 when a page's client reference manifest is missing", () => {
+    const dir = fixtureBuild();
+    unlinkSync(join(dir, "server/app/(app)/shipments/page_client-reference-manifest.js"));
+    const res = run(dir, { groups: { "(app)": 100, "(auth)": 100 }, routes: {} });
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain("production build");
+  });
+
+  it("exits 1 when rootMainFiles is empty", () => {
+    const dir = fixtureBuild();
+    writeFileSync(join(dir, "build-manifest.json"), JSON.stringify({ rootMainFiles: [] }));
+    expect(run(dir, { groups: { "(app)": 100, "(auth)": 100 }, routes: {} }).status).toBe(1);
   });
 
   it("exits 1 when there is no build", () => {

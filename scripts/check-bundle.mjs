@@ -1,17 +1,22 @@
 #!/usr/bin/env node
 /**
- * #137: per-route first-load JavaScript budget, read from the production build (no terminal-table parsing).
+ * #137: per-route JavaScript budget, read from the production build (no terminal-table parsing).
  *
- * Next 16 (Turbopack) writes no size table, but every page has `.next/server/app/<route>/page_client-reference-manifest.js`
- * whose `entryJSFiles` lists the client chunks of the page entry and of each layout above it (a server-only page has no
- * entry of its own, only its layouts). First-load JS = gzip size of those chunks plus the shared bootstrap (`rootMainFiles` + `polyfillFiles`
- * from `.next/build-manifest.json`). A chunk shared by several entries is counted once.
+ * Next 16 removed "First Load JS" from the build output, so this script defines its own measure:
+ *   route JS = gzip size of the UNIQUE .js chunks in the union of
+ *     - every `entryJSFiles` entry of the route's `page_client-reference-manifest.js` (page, layouts, error, not-found;
+ *       all but the global-error entry), and
+ *     - `rootMainFiles` of `.next/build-manifest.json` (the shared bootstrap).
+ *   `polyfillFiles` (nomodule only) are not counted. A chunk shared by several entries is counted once. Sizes are gzip
+ *   (zlib default level) of the file bytes, so the number is stable for the same build. It is an upper bound on what a
+ *   page loads at first paint (error/not-found chunks load only on failure), which is what a budget should guard.
  *
  *   node scripts/check-bundle.mjs [--dir .next] [--budgets perf/budgets.json]   # table, exit 1 when over budget
  *   node scripts/check-bundle.mjs --measure                                     # JSON of the measured sizes (for budgets.json)
  *
  * Budget lookup per route: `routes[route]` (stricter, e.g. "/" and "/shipments"), else `groups[<route group>]`.
- * A route in a group with no budget fails, so a new route group cannot ship unbudgeted. Deterministic: file reads only.
+ * A route in a group with no budget fails, so a new route group cannot ship unbudgeted. A missing manifest, an empty
+ * `rootMainFiles` or zero measured routes fails too. Deterministic: file reads only.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -29,24 +34,24 @@ export function parsePageKey(key) {
   return { route, group };
 }
 
-function readManifest(file, pageKey) {
+function readManifest(file) {
   const sandbox = { globalThis: {} };
   sandbox.globalThis.__RSC_MANIFEST = {};
   runInNewContext(readFileSync(file, "utf8"), sandbox);
-  const all = Object.values(sandbox.globalThis.__RSC_MANIFEST)[0];
-  const entries = all?.entryJSFiles;
-  if (!entries) return null;
-  // The page's own entry (absent for a server-only page) plus every layout above it; error/not-found load only on failure.
-  return Object.entries(entries)
-    .filter(([name]) => name === `[project]/app${pageKey}` || name.endsWith("/layout"))
-    .flatMap(([, files]) => files);
+  return Object.values(sandbox.globalThis.__RSC_MANIFEST)[0]?.entryJSFiles ?? null;
 }
+
+const NEED_BUILD = "run a production build first (pnpm build)";
 
 /** Measure every page route of a build. Returns [{ route, group, files, bytes }] sorted by route. */
 export function measure(buildDir) {
-  const routes = JSON.parse(readFileSync(join(buildDir, "app-path-routes-manifest.json"), "utf8"));
-  const build = JSON.parse(readFileSync(join(buildDir, "build-manifest.json"), "utf8"));
-  const shared = [...(build.rootMainFiles ?? []), ...(build.polyfillFiles ?? [])];
+  const need = (file) => {
+    if (!existsSync(file)) throw new Error(`${file} not found: ${NEED_BUILD}`);
+    return JSON.parse(readFileSync(file, "utf8"));
+  };
+  const routes = need(join(buildDir, "app-path-routes-manifest.json"));
+  const shared = need(join(buildDir, "build-manifest.json")).rootMainFiles ?? [];
+  if (!shared.length) throw new Error(`rootMainFiles is missing or empty in ${buildDir}/build-manifest.json: ${NEED_BUILD}`);
   const sizes = new Map();
   const size = (rel) => {
     if (!sizes.has(rel)) sizes.set(rel, gzipSync(readFileSync(join(buildDir, rel))).length);
@@ -57,12 +62,16 @@ export function measure(buildDir) {
     const parsed = parsePageKey(key);
     if (!parsed) continue;
     const manifest = join(buildDir, "server/app", `${key}_client-reference-manifest.js`);
-    if (!existsSync(manifest)) continue;
-    const entry = readManifest(manifest, key);
-    if (!entry) throw new Error(`check-bundle: no entryJSFiles for ${key} in ${manifest}`);
-    const files = [...new Set([...shared, ...entry])].filter((f) => f.endsWith(".js"));
+    if (!existsSync(manifest)) throw new Error(`no client reference manifest for ${key} (${manifest}): ${NEED_BUILD}`);
+    const entries = readManifest(manifest);
+    if (!entries) throw new Error(`no entryJSFiles in ${manifest}`);
+    const chunks = Object.entries(entries)
+      .filter(([name]) => !name.endsWith("/global-error"))
+      .flatMap(([, files]) => files);
+    const files = [...new Set([...shared, ...chunks])].filter((f) => f.endsWith(".js"));
     out.push({ ...parsed, files: files.length, bytes: files.reduce((n, f) => n + size(f), 0) });
   }
+  if (!out.length) throw new Error(`no page routes measured in ${buildDir}: ${NEED_BUILD}`);
   return out.sort((a, b) => a.route.localeCompare(b.route));
 }
 
@@ -92,7 +101,13 @@ function main(argv) {
     console.error(`check-bundle: ${dir}/build-manifest.json not found (run a production build first)`);
     process.exit(1);
   }
-  const results = measure(dir);
+  let results;
+  try {
+    results = measure(dir);
+  } catch (e) {
+    console.error(`check-bundle: ${e.message}`);
+    process.exit(1);
+  }
   if (argv.includes("--measure")) {
     console.log(JSON.stringify(results.map((r) => ({ ...r, kb: Number((r.bytes / KB).toFixed(1)) })), null, 1));
     return;
