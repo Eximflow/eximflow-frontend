@@ -256,5 +256,133 @@
     "running": "Un export est déjà en préparation. Attendez qu’il se termine.",
     "listsNote": "Besoin d’une seule liste ?",
     "listsLink": "Utilisez Exporter sur cette liste."
+  },
+  "accounting": {
+    "intro": "Les factures, avoirs, notes de débit, clients et reçus sont envoyés à {provider} une fois définitifs. Tout ce qui est envoyé figure ci-dessous.",
+    "readOnly": "Vous pouvez voir comment c'est configuré. Connecter, associer et renvoyer exigent la permission de gérer les intégrations.",
+    "connect": "Connecter {provider}",
+    "disconnect": "Déconnecter",
+    "disconnectTitle": "Déconnecter {provider} ?",
+    "disconnectBody": "La synchronisation s'arrête et la connexion est oubliée. Le journal de synchronisation reste, et ce qui figure déjà dans votre comptabilité ne change pas.",
+    "disconnected": "{provider} déconnecté",
+    "state": {
+      "not_connected": "Non connecté",
+      "connected": "Connecté",
+      "needs_reconnect": "Reconnexion nécessaire"
+    },
+    "status": {
+      "title": "Connexion",
+      "lastSuccess": "Dernier envoi {when}",
+      "neverSent": "Rien n'a encore été envoyé",
+      "organisation": "Organisation",
+      "notConnected": "Non connecté",
+      "connectedSince": "Connecté",
+      "queued": "En file d'attente",
+      "waiting": "En attente d'une association",
+      "failed": "En échec",
+      "doneToday": "Envoyés aujourd'hui"
+    },
+    "reconnect": {
+      "title": "Reconnectez {provider} pour continuer la synchronisation",
+      "body": "{provider} vous demande de vous reconnecter. Les écritures attendent et sont envoyées après la reconnexion.",
+      "action": "Reconnecter {provider}"
+    },
+    "blocked": {
+      "title": "Déconnectez d'abord {current}",
+      "open": "Ouvrir {current}"
+    },
+    "return": {
+      "connected": "{provider} connecté",
+      "errorTitle": "{provider} n'a pas été connecté",
+      "errors": {
+        "oauth_state_invalid": "Le lien de connexion a expiré ou a déjà été utilisé. Reconnectez-vous.",
+        "oauth_denied": "L'accès n'a pas été autorisé sur la page de connexion. Reconnectez-vous et autorisez l'accès.",
+        "oauth_exchange_failed": "La page de connexion du fournisseur n'a pas accepté la connexion. Reconnectez-vous.",
+        "oauth_failed": "La connexion n'a pas pu être terminée. Essayez de vous connecter à nouveau.",
+        "accounting_already_connected": "Déconnectez d'abord l'autre comptabilité, puis connectez celle-ci.",
+        "unknown_provider": "Ce n'est pas un service de comptabilité auquel EximFlow se connecte.",
+        "other": "Un problème est survenu lors de la connexion. Réessayez."
+      }
+    },
+    "map": {
+      "title": "Association",
+      "meta": "Choisissez le nom que porte chaque compte, taxe et article EximFlow dans {provider}.",
+      "groups": {
+        "accounts": "Comptes",
+        "taxes": "Taxes",
+        "items": "Articles",
+        "bank_accounts": "Comptes bancaires"
+      },
+      "accountKeys": {
+        "export_sales": "Ventes à l'export",
+        "domestic_sales": "Ventes nationales",
+        "credit_notes": "Avoirs",
+        "debit_notes": "Notes de débit",
+        "bank_charges": "Frais bancaires"
+      },
+      "itemKeys": {
+        "sales": "Marchandises vendues sur facture"
+      },
+      "taxDefault": "Factures sans traitement fiscal",
+      "bankDefault": "Tout autre compte bancaire",
+      "choose": "Choisir dans {provider}",
+      "noOptions": "Rien à choisir dans {provider}",
+      "missingTitle": "Reste à associer",
+      "waitingNote": "{count, plural, one {# écriture attend une association et sera envoyée dès l'enregistrement.} other {# écritures attendent une association et seront envoyées dès l'enregistrement.}}",
+      "save": "Enregistrer l'association",
+      "saveWaiting": "Enregistrer et envoyer {count, plural, one {# écriture en attente} other {# écritures en attente}}",
+      "saved": "Association enregistrée",
+      "conflict": "Quelqu'un a modifié cette association après votre chargement. Rechargez pour voir sa version.",
+      "reload": "Recharger",
+      "optionsFailed": "La liste des comptes {provider} n'a pas pu être chargée.",
+      "optionsRetry": "Réessayer"
+    },
+    "log": {
+      "title": "Journal de synchronisation",
+      "meta": "Tout ce qui est envoyé ou en attente d'envoi, du plus récent au plus ancien.",
+      "filter": "Filtrer par statut",
+      "filters": {
+        "all": "Tous",
+        "waiting": "En attente",
+        "failed": "En échec",
+        "pending": "En file d'attente",
+        "done": "Envoyés"
+      },
+      "empty": "Rien n'a encore été envoyé.",
+      "emptyFiltered": "Aucune écriture avec ce statut.",
+      "more": "Charger plus",
+      "retry": "Réessayer",
+      "retried": "Nouvel envoi de {ref}",
+      "notRetryable": "Cette écriture ne peut pas être renvoyée. Elle est peut-être déjà envoyée ou annulée.",
+      "attempts": "{count} tentatives",
+      "recordTypes": {
+        "contact": "Client",
+        "invoice": "Facture",
+        "credit_note": "Avoir",
+        "debit_note": "Note de débit",
+        "payment": "Reçu"
+      },
+      "actions": {
+        "create": "Création",
+        "update": "Mise à jour",
+        "void": "Annulation"
+      },
+      "statuses": {
+        "pending": "En file d'attente",
+        "waiting": "En attente",
+        "sending": "Envoi en cours",
+        "done": "Envoyé",
+        "failed": "En échec",
+        "cancelled": "Annulé"
+      }
+    },
+    "card": {
+      "about": "Envoyez factures, avoirs et reçus vers {provider}.",
+      "setUp": "Configurer {provider}",
+      "open": "Ouvrir",
+      "doneToday": "{count, plural, one {# synchronisé aujourd'hui} other {# synchronisés aujourd'hui}}",
+      "waiting": "{count, plural, one {# en attente d'une association} other {# en attente d'une association}}",
+      "failed": "{count} en échec"
+    }
   }
 }
