@@ -96,6 +96,14 @@ const enLeaves = (ns: Ns) => new Map(leaves(english[ns]));
  * and values that are only placeholders (docs/i18n/TRANSLATION_GUIDE.md §3). Each entry is "ns.key".
  */
 const EQUAL_TO_ENGLISH_OK = new Set<string>([
+  // IGST refund check (#355): the pack's own document name "shipping bill" (as in filing.shipping_bill_number), a status head, the GSTIN label and two source heads
+  "proceeds.igstCheck.noun",
+  "proceeds.igstCheck.gstin",
+  "proceeds.igstCheck.col.status",
+  "proceeds.igstCheck.col.shippingBill",
+  "proceeds.igstCheck.panelTitle",
+  "proceeds.igstCheck.diff.returnValue",
+  "proceeds.igstCheck.diff.ourValue",
   "customs.facts.igst_status",
   "customs.flags.drawback_claimed",
   "customs.flags.igstValue.lut",
@@ -243,6 +251,13 @@ const EQUAL_TO_ENGLISH_OK = new Set<string>([
  */
 const SHARED_WORD_OK = new Set<string>([
   "eximflow",
+  // IGST refund check (#355): the Indian return, tax registration, file format and customs document names
+  "gstr",
+  "gstin",
+  "json",
+  "shipping",
+  "bill",
+  "bills",
   "veritas",
   "intertek",
   "bureau",
@@ -335,6 +350,8 @@ const SHARED_WORD_BY_KEY: Record<string, string[]> = {
   "products.plan.pallets": ["pallets"],
   "products.packing.loading": ["pallets"],
   "products.plan.subtitle": ["pallets"],
+  // IGST refund check (#355): "Status" is the same Brazilian Portuguese word
+  "proceeds.igstCheck.col.status": ["status"],
 };
 
 /** The shared words allowed for `ns.key`: the catalogue-wide list plus the key's own entries. */

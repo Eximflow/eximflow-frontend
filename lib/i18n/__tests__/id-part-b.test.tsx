@@ -104,6 +104,8 @@ const SAME_AS_ENGLISH_ALLOWED = new Set<string>([
   "{label} · {currency} · {bank}", "{regime} · {code}", "Marketplace · {name}", "Total {incoterm}", "Total {amount}",
   "Total {currency}", "per {unit}", "{rate}%", "{value}%", "spot {rate}", "1 {from} = ? {to}", "1 {base} = ? {quote}",
   "“{quote}”", "{status}. {reason}", "IGST: {value}", "IGST", "{name} {number}", "{from} → {to}", "CIF/CIP × (1 + {pct}%)",
+  // The IGST refund check (#355): the GSTIN label, the pack's own name for the document, and the two column heads that name a source
+  "GSTIN {gstin}", "Shipping bill", "Shipping bill {number}", "GSTR-1", "EximFlow",
 ]);
 
 /**
@@ -111,7 +113,7 @@ const SAME_AS_ENGLISH_ALLOWED = new Set<string>([
  * software). Any other 4+ letter word shared with the English value of the same key must be listed for that key in
  * SHARED_WORD_BY_KEY below, with a reason in the PR. A pasted English term (e.g. "letter of credit") therefore fails.
  */
-const GLOBAL_LOANWORDS = new Set<string>(["status", "total", "bank", "margin", "data", "email", "whatsapp", "incoterm", "swift", "iban", "eximflow", "purser", "excel"]);
+const GLOBAL_LOANWORDS = new Set<string>(["status", "total", "bank", "margin", "data", "email", "whatsapp", "incoterm", "swift", "iban", "eximflow", "purser", "excel", "gstr", "gstin", "igst", "json", "file", "portal", "india"]);
 
 /**
  * Per-key exceptions: the 4+ letter words an Indonesian value keeps from its English source for that key. Each is a
@@ -407,6 +409,18 @@ const SHARED_WORD_BY_KEY: Record<string, string[]> = {
   "sales.source.portal": ["portal"],
   "sales.titles.proforma": ["proforma"],
   "sales.titles.proformaPreview": ["proforma"],
+  // IGST refund check (#355): the pack's own document name 'shipping bill' stays English in id (TRANSLATION_GUIDE §3)
+  "proceeds.igstCheck.noun": ["shipping"],
+  "proceeds.igstCheck.noUploadHint": ["shipping"],
+  "proceeds.igstCheck.col.shippingBill": ["bill", "shipping"],
+  "proceeds.igstCheck.emptyTitle": ["shipping"],
+  "proceeds.igstCheck.panelTitle": ["bill", "shipping"],
+  "proceeds.igstCheck.field.declarationNumber": ["bill", "shipping"],
+  "proceeds.igstCheck.field.declarationDate": ["bill", "shipping"],
+  "proceeds.igstCheck.noDiffs.mismatch": ["bill", "shipping"],
+  "proceeds.igstCheck.noDiffs.missing_from_return": ["bill", "shipping"],
+  "proceeds.igstCheck.noDiffs.not_in_records": ["bill", "shipping"],
+  "proceeds.igstCheck.noDiffs.no_return_uploaded": ["bill", "shipping"],
 };
 
 const TODO_MARKER = /\b(TODO|FIXME|TBD)\b/i;

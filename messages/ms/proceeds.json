@@ -480,5 +480,89 @@
     "fira_number": "Nombor IRM / FIRA",
     "buyer_name": "Pembeli",
     "buyer_country": "Negara pembeli"
+  },
+  "igstCheck": {
+    "tab": "Semakan bayaran balik IGST",
+    "title": "Semakan bayaran balik IGST",
+    "noun": "bil pengapalan",
+    "monthLabel": "Bulan",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan seterusnya",
+    "notAvailableTitle": "Semakan bayaran balik IGST tidak tersedia di negara anda",
+    "notAvailableBody": "Ia membandingkan GSTR-1 anda dengan bayaran balik IGST untuk eksport dari India.",
+    "summary": "Ringkasan padanan",
+    "uploadTitle": "GSTR-1 untuk {month}",
+    "noUpload": "Tiada GSTR-1 dimuat naik untuk {month}",
+    "noUploadHint": "Muat naik GSTR-1 bulan ini untuk melihat bil pengapalan yang sepadan sebelum kastam menyemak bayaran balik.",
+    "gstin": "GSTIN {gstin}",
+    "version": "Versi {version}",
+    "lineCount": "{count, plural, one {# baris} other {# baris}}",
+    "uploadedAt": "Dimuat naik {when}",
+    "dropHint": "Muat turun JSON GSTR-1 daripada portal GST",
+    "chosen": "Dipilih: {name}",
+    "replaces": "Menggantikan versi {version}; versi terdahulu disimpan.",
+    "uploadButton": "Muat naik GSTR-1",
+    "uploading": "Memuat naik GSTR-1…",
+    "uploaded": "GSTR-1 dimuat naik sebagai versi {version}.",
+    "alreadyCurrent": "Fail ini sudah menjadi versi semasa.",
+    "otherMonth": "Fail itu untuk {month}, jadi bulan itu dipaparkan sekarang.",
+    "earlierVersions": "Versi terdahulu ({count})",
+    "earlierItem": "Versi {version} · {filename} · dimuat naik {when}",
+    "status": {
+      "matched": "Sepadan",
+      "mismatch": "Tidak sepadan",
+      "missing_from_return": "Tiada dalam GSTR-1",
+      "not_in_records": "Tiada dalam rekod",
+      "no_return_uploaded": "GSTR-1 belum dimuat naik"
+    },
+    "col": {
+      "status": "Status",
+      "shippingBill": "Bil pengapalan",
+      "invoice": "No. invois",
+      "returnIgst": "IGST dalam GSTR-1",
+      "ourIgst": "IGST kami",
+      "problems": "Masalah"
+    },
+    "problems": "{count, plural, one {# masalah} other {# masalah}}",
+    "emptyTitle": "Bulan ini tiada bil pengapalan dengan IGST dibayar dan tiada eksport dalam GSTR-1",
+    "panelTitle": "Bil pengapalan {number}",
+    "diff": {
+      "field": "Medan",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "Kemungkinan ralat bayaran balik",
+      "fix": "Pembetulan"
+    },
+    "field": {
+      "declarationNumber": "Nombor bil pengapalan",
+      "declarationDate": "Tarikh bil pengapalan",
+      "portCode": "Kod pelabuhan",
+      "invoiceNumber": "Nombor invois",
+      "invoiceDate": "Tarikh invois",
+      "taxAmount": "Jumlah IGST",
+      "taxPaid": "IGST dibayar",
+      "other": "Lain-lain"
+    },
+    "yes": "Ya",
+    "no": "Tidak",
+    "noDiffs": {
+      "matched": "Semua medan yang disemak adalah sama dalam GSTR-1 anda dan dalam EximFlow.",
+      "mismatch": "Tiada perbezaan medan dilaporkan untuk bil pengapalan ini.",
+      "missing_from_return": "Bil pengapalan ini mempunyai IGST dibayar dalam EximFlow tetapi tiada dalam GSTR-1 anda untuk bulan ini. Kastam berkemungkinan menahan bayaran balik sehingga ia dilaporkan.",
+      "not_in_records": "Eksport ini ada dalam GSTR-1 anda tetapi EximFlow tidak mempunyai bil pengapalan untuknya. Semak nombor dan tarikh bil pengapalan, atau tambah bil pengapalan di sini.",
+      "no_return_uploaded": "Muat naik GSTR-1 bulan ini untuk menyemak bil pengapalan ini."
+    },
+    "openShipment": "Buka penghantaran",
+    "openClaim": "Buka tuntutan",
+    "error": {
+      "tooLarge": "Fail terlalu besar untuk dimuat naik.",
+      "format": "Hanya JSON GSTR-1 daripada portal GST boleh dimuat naik; fail Excel tidak diterima.",
+      "unreadable": "Fail tidak dapat dibaca sebagai GSTR-1.",
+      "unreadableReason": "Fail tidak dapat dibaca sebagai GSTR-1: {reason}",
+      "kindUnknown": "Jenis penyata ini tidak disokong.",
+      "taxIdUnknown": "GSTIN ini tidak didaftarkan pada mana-mana syarikat anda. Tambahkannya di Tetapan → Syarikat → Pendaftaran.",
+      "taxIdAmbiguous": "GSTIN ini didaftarkan pada lebih daripada satu syarikat anda, jadi kami tidak dapat menentukan syarikat mana pemilik penyata ini.",
+      "generic": "Muat naik tidak berjaya. Cuba lagi."
+    }
   }
 }

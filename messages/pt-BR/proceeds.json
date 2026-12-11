@@ -480,5 +480,89 @@
     "fira_number": "Número IRM / FIRA",
     "buyer_name": "Comprador",
     "buyer_country": "País do comprador"
+  },
+  "igstCheck": {
+    "tab": "Verificação de reembolso de IGST",
+    "title": "Verificação de reembolso de IGST",
+    "noun": "shipping bills",
+    "monthLabel": "Mês",
+    "prevMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
+    "notAvailableTitle": "A verificação de reembolso de IGST não está disponível no seu país",
+    "notAvailableBody": "Ela compara seu GSTR-1 com os reembolsos de IGST das exportações a partir da Índia.",
+    "summary": "Resumo da conciliação",
+    "uploadTitle": "GSTR-1 de {month}",
+    "noUpload": "Nenhum GSTR-1 enviado para {month}",
+    "noUploadHint": "Envie o GSTR-1 deste mês para ver quais shipping bills conferem antes que a alfândega verifique o reembolso.",
+    "gstin": "GSTIN {gstin}",
+    "version": "Versão {version}",
+    "lineCount": "{count, plural, one {# linha} other {# linhas}}",
+    "uploadedAt": "Enviado {when}",
+    "dropHint": "Baixe o JSON do GSTR-1 no portal GST",
+    "chosen": "Selecionado: {name}",
+    "replaces": "Substitui a versão {version}; a versão anterior é mantida.",
+    "uploadButton": "Enviar GSTR-1",
+    "uploading": "Enviando o GSTR-1…",
+    "uploaded": "GSTR-1 enviado como versão {version}.",
+    "alreadyCurrent": "Este arquivo já é a versão atual.",
+    "otherMonth": "Esse arquivo é de {month}, então esse mês é exibido agora.",
+    "earlierVersions": "Versões anteriores ({count})",
+    "earlierItem": "Versão {version} · {filename} · enviado {when}",
+    "status": {
+      "matched": "Conferido",
+      "mismatch": "Divergente",
+      "missing_from_return": "Ausente do GSTR-1",
+      "not_in_records": "Fora dos registros",
+      "no_return_uploaded": "Nenhum GSTR-1 enviado"
+    },
+    "col": {
+      "status": "Status",
+      "shippingBill": "Shipping bill",
+      "invoice": "N.º da fatura",
+      "returnIgst": "IGST no GSTR-1",
+      "ourIgst": "IGST no EximFlow",
+      "problems": "Problemas"
+    },
+    "problems": "{count, plural, one {# problema} other {# problemas}}",
+    "emptyTitle": "Neste mês não há shipping bills com IGST paga nem exportações no GSTR-1",
+    "panelTitle": "Shipping bill {number}",
+    "diff": {
+      "field": "Campo",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "Provável erro de reembolso",
+      "fix": "Correção"
+    },
+    "field": {
+      "declarationNumber": "Número do shipping bill",
+      "declarationDate": "Data do shipping bill",
+      "portCode": "Código do porto",
+      "invoiceNumber": "Número da fatura",
+      "invoiceDate": "Data da fatura",
+      "taxAmount": "Valor do IGST",
+      "taxPaid": "IGST pago",
+      "other": "Outro"
+    },
+    "yes": "Sim",
+    "no": "Não",
+    "noDiffs": {
+      "matched": "Todos os campos verificados são iguais no seu GSTR-1 e no EximFlow.",
+      "mismatch": "Nenhuma diferença de campos foi informada para este shipping bill.",
+      "missing_from_return": "Este shipping bill tem IGST paga no EximFlow, mas não está no seu GSTR-1 do mês. É provável que a alfândega retenha o reembolso até que ele seja informado.",
+      "not_in_records": "Esta exportação está no seu GSTR-1, mas o EximFlow não tem um shipping bill para ela. Confira o número e a data do shipping bill ou adicione-o aqui.",
+      "no_return_uploaded": "Envie o GSTR-1 deste mês para verificar este shipping bill."
+    },
+    "openShipment": "Abrir embarque",
+    "openClaim": "Abrir pedido",
+    "error": {
+      "tooLarge": "O arquivo é grande demais para ser enviado.",
+      "format": "Só é possível enviar o JSON do GSTR-1 do portal GST; arquivos Excel não são aceitos.",
+      "unreadable": "Não foi possível ler o arquivo como um GSTR-1.",
+      "unreadableReason": "Não foi possível ler o arquivo como um GSTR-1: {reason}",
+      "kindUnknown": "Este tipo de declaração não é compatível.",
+      "taxIdUnknown": "Este GSTIN não está registrado em nenhuma das suas empresas. Adicione-o em Configurações → Empresa → Registros.",
+      "taxIdAmbiguous": "Este GSTIN está registrado em mais de uma das suas empresas, então não é possível saber a qual a declaração pertence.",
+      "generic": "O envio não foi concluído. Tente novamente."
+    }
   }
 }

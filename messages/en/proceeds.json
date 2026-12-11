@@ -480,5 +480,89 @@
     "fira_number": "IRM / FIRA number",
     "buyer_name": "Buyer",
     "buyer_country": "Buyer's country"
+  },
+  "igstCheck": {
+    "tab": "IGST refund check",
+    "title": "IGST refund check",
+    "noun": "shipping bills",
+    "monthLabel": "Month",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "notAvailableTitle": "The IGST refund check isn't available in your country",
+    "notAvailableBody": "It compares your GSTR-1 with the IGST refunds on exports from India.",
+    "summary": "Match summary",
+    "uploadTitle": "GSTR-1 for {month}",
+    "noUpload": "No GSTR-1 uploaded for {month}",
+    "noUploadHint": "Upload this month's GSTR-1 to see which shipping bills match before customs checks the refund.",
+    "gstin": "GSTIN {gstin}",
+    "version": "Version {version}",
+    "lineCount": "{count, plural, one {# line} other {# lines}}",
+    "uploadedAt": "Uploaded {when}",
+    "dropHint": "Download the GSTR-1 JSON from the GST portal",
+    "chosen": "Selected: {name}",
+    "replaces": "Replaces version {version}; the earlier version is kept.",
+    "uploadButton": "Upload GSTR-1",
+    "uploading": "Uploading the GSTR-1…",
+    "uploaded": "GSTR-1 uploaded as version {version}.",
+    "alreadyCurrent": "This file is already the current version.",
+    "otherMonth": "That file is for {month}, so that month is shown now.",
+    "earlierVersions": "Earlier versions ({count})",
+    "earlierItem": "Version {version} · {filename} · uploaded {when}",
+    "status": {
+      "matched": "Matched",
+      "mismatch": "Mismatch",
+      "missing_from_return": "Missing from GSTR-1",
+      "not_in_records": "Not in records",
+      "no_return_uploaded": "No GSTR-1 uploaded"
+    },
+    "col": {
+      "status": "Status",
+      "shippingBill": "Shipping bill",
+      "invoice": "Invoice no.",
+      "returnIgst": "GSTR-1 IGST",
+      "ourIgst": "Our IGST",
+      "problems": "Problems"
+    },
+    "problems": "{count, plural, one {# problem} other {# problems}}",
+    "emptyTitle": "No IGST-paid shipping bills or GSTR-1 exports this month",
+    "panelTitle": "Shipping bill {number}",
+    "diff": {
+      "field": "Field",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "Likely refund error",
+      "fix": "Fix"
+    },
+    "field": {
+      "declarationNumber": "Shipping bill number",
+      "declarationDate": "Shipping bill date",
+      "portCode": "Port code",
+      "invoiceNumber": "Invoice number",
+      "invoiceDate": "Invoice date",
+      "taxAmount": "IGST amount",
+      "taxPaid": "IGST paid",
+      "other": "Other"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "noDiffs": {
+      "matched": "Every checked field is the same in your GSTR-1 and in EximFlow.",
+      "mismatch": "No field differences were reported for this shipping bill.",
+      "missing_from_return": "This shipping bill has IGST paid in EximFlow but isn't in your GSTR-1 for the month. Customs is likely to hold the refund until it is reported.",
+      "not_in_records": "This export is in your GSTR-1 but EximFlow has no shipping bill for it. Check the shipping bill number and date, or add the shipping bill here.",
+      "no_return_uploaded": "Upload the GSTR-1 for this month to check this shipping bill."
+    },
+    "openShipment": "Open shipment",
+    "openClaim": "Open claim",
+    "error": {
+      "tooLarge": "That file is too large to upload.",
+      "format": "Only the GSTR-1 JSON from the GST portal can be uploaded; Excel files aren't accepted.",
+      "unreadable": "The file couldn't be read as a GSTR-1.",
+      "unreadableReason": "The file couldn't be read as a GSTR-1: {reason}",
+      "kindUnknown": "This kind of return isn't supported.",
+      "taxIdUnknown": "This GSTIN isn't registered on any of your companies. Add it under Settings → Company → Registrations.",
+      "taxIdAmbiguous": "This GSTIN is registered on more than one of your companies, so we can't tell which one the return belongs to.",
+      "generic": "The upload didn't go through. Try again."
+    }
   }
 }

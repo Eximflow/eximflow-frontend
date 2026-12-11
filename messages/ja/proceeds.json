@@ -480,5 +480,89 @@
     "fira_number": "IRM / FIRA番号",
     "buyer_name": "買主",
     "buyer_country": "買主の国"
+  },
+  "igstCheck": {
+    "tab": "IGST還付チェック",
+    "title": "IGST還付チェック",
+    "noun": "輸出申告",
+    "monthLabel": "月",
+    "prevMonth": "前の月",
+    "nextMonth": "次の月",
+    "notAvailableTitle": "IGST還付チェックはお住まいの国では利用できません",
+    "notAvailableBody": "GSTR-1 とインドからの輸出に対する IGST の還付を照合します。",
+    "summary": "照合の概要",
+    "uploadTitle": "{month}の GSTR-1",
+    "noUpload": "{month}の GSTR-1 はアップロードされていません",
+    "noUploadHint": "税関が還付を確認する前に、この月の GSTR-1 をアップロードして、どの輸出申告が一致するかを確認します。",
+    "gstin": "GSTIN 番号 {gstin}",
+    "version": "バージョン {version}",
+    "lineCount": "{count, plural, other {# 行}}",
+    "uploadedAt": "{when}にアップロード",
+    "dropHint": "GST ポータルから GSTR-1 の JSON をダウンロードしてください",
+    "chosen": "選択中: {name}",
+    "replaces": "バージョン {version} を置き換えます。以前のバージョンは保持されます。",
+    "uploadButton": "GSTR-1 をアップロード",
+    "uploading": "GSTR-1 をアップロード中…",
+    "uploaded": "GSTR-1 をバージョン {version} としてアップロードしました。",
+    "alreadyCurrent": "このファイルはすでに現在のバージョンです。",
+    "otherMonth": "このファイルは{month}分のため、その月を表示しています。",
+    "earlierVersions": "以前のバージョン ({count})",
+    "earlierItem": "バージョン {version} · {filename} · {when}にアップロード",
+    "status": {
+      "matched": "一致",
+      "mismatch": "不一致",
+      "missing_from_return": "GSTR-1 に記載なし",
+      "not_in_records": "記録になし",
+      "no_return_uploaded": "GSTR-1 未アップロード"
+    },
+    "col": {
+      "status": "ステータス",
+      "shippingBill": "輸出申告",
+      "invoice": "インボイス番号",
+      "returnIgst": "GSTR-1 の IGST",
+      "ourIgst": "当社の IGST",
+      "problems": "問題"
+    },
+    "problems": "{count, plural, other {# 件の問題}}",
+    "emptyTitle": "今月は IGST 納付済みの輸出申告も GSTR-1 の輸出明細もありません",
+    "panelTitle": "輸出申告 {number}",
+    "diff": {
+      "field": "項目",
+      "returnValue": "GSTR-1 の値",
+      "ourValue": "EximFlow の値",
+      "refundError": "想定される還付エラー",
+      "fix": "対処"
+    },
+    "field": {
+      "declarationNumber": "輸出申告番号",
+      "declarationDate": "輸出申告日",
+      "portCode": "港コード",
+      "invoiceNumber": "インボイス番号",
+      "invoiceDate": "インボイス日付",
+      "taxAmount": "IGST 額",
+      "taxPaid": "IGST 納付",
+      "other": "その他"
+    },
+    "yes": "はい",
+    "no": "いいえ",
+    "noDiffs": {
+      "matched": "確認したすべての項目が GSTR-1 と EximFlow で同じです。",
+      "mismatch": "この輸出申告について、項目の相違は報告されていません。",
+      "missing_from_return": "この輸出申告は EximFlow では IGST 納付済みですが、当月の GSTR-1 に記載がありません。報告されるまで、税関が還付を保留する可能性があります。",
+      "not_in_records": "この輸出は GSTR-1 にありますが、対応する輸出申告が EximFlow にありません。輸出申告番号と日付を確認するか、ここに輸出申告を追加してください。",
+      "no_return_uploaded": "この輸出申告を確認するには、この月の GSTR-1 をアップロードしてください。"
+    },
+    "openShipment": "出荷を開く",
+    "openClaim": "申請を開く",
+    "error": {
+      "tooLarge": "ファイルが大きすぎてアップロードできません。",
+      "format": "アップロードできるのは GST ポータルの GSTR-1 JSON のみです。Excel ファイルは受け付けません。",
+      "unreadable": "ファイルを GSTR-1 として読み取れませんでした。",
+      "unreadableReason": "ファイルを GSTR-1 として読み取れませんでした: {reason}",
+      "kindUnknown": "この種類の申告書には対応していません。",
+      "taxIdUnknown": "この GSTIN は、どの会社にも登録されていません。設定 → 会社 → 登録情報 で追加してください。",
+      "taxIdAmbiguous": "この GSTIN は複数の会社に登録されているため、どの会社の申告書か判断できません。",
+      "generic": "アップロードできませんでした。もう一度お試しください。"
+    }
   }
 }

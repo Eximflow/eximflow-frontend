@@ -202,14 +202,20 @@ export function ProceedsTabs() {
   );
 }
 
+/** The pack programme the GSTR-1 check (INC-04) belongs to. */
+export const IGST_REFUND = "IGST_REFUND";
+
 export function IncentiveTabs() {
   const t = useProceedsT();
+  const { programmes } = useHomePack();
   return (
     <SectionTabs
       label={t("nav.incentivesLabel")}
       tabs={[
         { href: "/payments/incentives", label: t("nav.claims"), prefix: false },
         { href: "/payments/incentives/scrips", label: t("nav.scrips") },
+        // --- #355 the IGST refund check: only where the home pack has the IGST refund programme
+        { href: "/payments/incentives/igst-check", label: t("igstCheck.tab"), hidden: !programmes.some((p) => p.code === IGST_REFUND) },
         { href: "/licences", label: t("nav.licences") },
         { href: "/compliance", label: t("nav.calendar"), prefix: false },
       ]}

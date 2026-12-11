@@ -480,5 +480,89 @@
     "fira_number": "Nomor IRM / FIRA",
     "buyer_name": "Pembeli",
     "buyer_country": "Negara pembeli"
+  },
+  "igstCheck": {
+    "tab": "Pemeriksaan pengembalian IGST",
+    "title": "Pemeriksaan pengembalian IGST",
+    "noun": "shipping bill",
+    "monthLabel": "Bulan",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "notAvailableTitle": "Pemeriksaan pengembalian IGST tidak tersedia di negara Anda",
+    "notAvailableBody": "Fitur ini membandingkan GSTR-1 Anda dengan pengembalian IGST atas ekspor dari India.",
+    "summary": "Ringkasan pencocokan",
+    "uploadTitle": "GSTR-1 untuk {month}",
+    "noUpload": "Belum ada GSTR-1 yang diunggah untuk {month}",
+    "noUploadHint": "Unggah GSTR-1 bulan ini untuk melihat shipping bill mana yang cocok sebelum bea cukai memeriksa pengembalian.",
+    "gstin": "GSTIN {gstin}",
+    "version": "Versi {version}",
+    "lineCount": "{count, plural, other {# baris}}",
+    "uploadedAt": "Diunggah {when}",
+    "dropHint": "Unduh JSON GSTR-1 dari portal GST",
+    "chosen": "Dipilih: {name}",
+    "replaces": "Menggantikan versi {version}; versi sebelumnya tetap disimpan.",
+    "uploadButton": "Unggah GSTR-1",
+    "uploading": "Mengunggah GSTR-1…",
+    "uploaded": "GSTR-1 diunggah sebagai versi {version}.",
+    "alreadyCurrent": "File ini sudah menjadi versi saat ini.",
+    "otherMonth": "File itu untuk {month}, jadi bulan tersebut ditampilkan sekarang.",
+    "earlierVersions": "Versi sebelumnya ({count})",
+    "earlierItem": "Versi {version} · {filename} · diunggah {when}",
+    "status": {
+      "matched": "Cocok",
+      "mismatch": "Tidak cocok",
+      "missing_from_return": "Tidak ada di GSTR-1",
+      "not_in_records": "Tidak ada di catatan",
+      "no_return_uploaded": "GSTR-1 belum diunggah"
+    },
+    "col": {
+      "status": "Status",
+      "shippingBill": "Shipping bill",
+      "invoice": "No. faktur",
+      "returnIgst": "IGST di GSTR-1",
+      "ourIgst": "IGST kami",
+      "problems": "Masalah"
+    },
+    "problems": "{count, plural, other {# masalah}}",
+    "emptyTitle": "Bulan ini tidak ada shipping bill dengan IGST yang dibayar maupun ekspor di GSTR-1",
+    "panelTitle": "Shipping bill {number}",
+    "diff": {
+      "field": "Kolom",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "Kemungkinan kesalahan pengembalian",
+      "fix": "Perbaikan"
+    },
+    "field": {
+      "declarationNumber": "Nomor shipping bill",
+      "declarationDate": "Tanggal shipping bill",
+      "portCode": "Kode pelabuhan",
+      "invoiceNumber": "Nomor faktur",
+      "invoiceDate": "Tanggal faktur",
+      "taxAmount": "Jumlah IGST",
+      "taxPaid": "IGST dibayar",
+      "other": "Lainnya"
+    },
+    "yes": "Ya",
+    "no": "Tidak",
+    "noDiffs": {
+      "matched": "Semua kolom yang diperiksa sama di GSTR-1 Anda dan di EximFlow.",
+      "mismatch": "Tidak ada perbedaan kolom yang dilaporkan untuk shipping bill ini.",
+      "missing_from_return": "Shipping bill ini punya IGST yang dibayar di EximFlow tetapi tidak ada di GSTR-1 Anda untuk bulan ini. Bea cukai kemungkinan menahan pengembalian sampai shipping bill ini dilaporkan.",
+      "not_in_records": "Ekspor ini ada di GSTR-1 Anda tetapi EximFlow tidak punya shipping bill untuknya. Periksa nomor dan tanggal shipping bill, atau tambahkan shipping bill di sini.",
+      "no_return_uploaded": "Unggah GSTR-1 bulan ini untuk memeriksa shipping bill ini."
+    },
+    "openShipment": "Buka pengiriman",
+    "openClaim": "Buka klaim",
+    "error": {
+      "tooLarge": "File terlalu besar untuk diunggah.",
+      "format": "Hanya JSON GSTR-1 dari portal GST yang dapat diunggah; file Excel tidak diterima.",
+      "unreadable": "File tidak dapat dibaca sebagai GSTR-1.",
+      "unreadableReason": "File tidak dapat dibaca sebagai GSTR-1: {reason}",
+      "kindUnknown": "Jenis pengembalian pajak ini tidak didukung.",
+      "taxIdUnknown": "GSTIN ini tidak terdaftar di perusahaan Anda mana pun. Tambahkan di Pengaturan → Perusahaan → Registrasi.",
+      "taxIdAmbiguous": "GSTIN ini terdaftar di lebih dari satu perusahaan Anda, sehingga kami tidak dapat menentukan perusahaan mana pemilik laporan ini.",
+      "generic": "Pengunggahan tidak berhasil. Coba lagi."
+    }
   }
 }

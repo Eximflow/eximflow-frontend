@@ -110,6 +110,9 @@ afterEach(() => {
  * Turkish catalogues are listed: units, codes, brands, format strings, and Turkish words spelled the same way.
  */
 const IDENTICAL_OK = new Map<string, string>([
+  ["proceeds.igstCheck.gstin", "GSTIN, the Indian tax registration number name, with its value"],
+  ["proceeds.igstCheck.diff.returnValue", "GSTR-1, the Indian return form name used as a column head"],
+  ["proceeds.igstCheck.diff.ourValue", "EximFlow, the product name used as a column head"],
   ["parties.channels.whatsapp", "WhatsApp product name"],
   ["parties.channels.portal", "Portal, the Turkish word for a web portal"],
   ["parties.bank.fields.iban", "IBAN, the bank account number standard"],
@@ -253,6 +256,11 @@ const LOANWORD_GLOBAL = new Map<string, string>([
   ["purser", "named assistant"],
   ["challan", "challan, the dispatch note used as written"],
   ["notify", "Notify party, the shipping term used as written"],
+  ["gstr", "GSTR-1, the Indian goods and services tax return form name (IGST refund check)"],
+  ["gstın", "GSTIN, the Indian goods and services tax registration number name (IGST refund check)"],
+  ["bill", "shipping bill, the Indian customs document kept as written (TRANSLATION_GUIDE §7)"],
+  ["json", "JSON, the file format name of the downloaded return (IGST refund check)"],
+  ["shipping", "shipping bill, the Indian customs document kept as written with the SB abbreviation (TRANSLATION_GUIDE §7)"],
 ]);
 
 /**

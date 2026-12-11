@@ -293,6 +293,11 @@ const IDENTICAL: Record<string, string> = {
   "risk.claims.history.moved": "{from} → {to}",
   "risk.exportLicences.kind.global": "Global",
   "risk.exportLicences.statusLabel": "Status",
+  // IGST refund check (#355): the GSTIN label, the status column head, and the two source column heads (a form name and the product name)
+  "proceeds.igstCheck.gstin": "GSTIN {gstin}",
+  "proceeds.igstCheck.col.status": "Status",
+  "proceeds.igstCheck.diff.returnValue": "GSTR-1",
+  "proceeds.igstCheck.diff.ourValue": "EximFlow",
 };
 
 /**
@@ -311,6 +316,8 @@ const LOANWORDS = new Set([
   "premium", "proforma", "purser", "quantity", "quote", "reach", "receipt", "record", "report", "rodtep", "schedule",
   "seco", "service", "spot", "standard", "standby", "status", "swift", "terminal", "tiff", "total", "tracking",
   "transit", "unit", "vendor", "video", "virus", "whatsapp", "word",
+  // IGST refund check (#355): the names of the Indian return, the tax registration and the file format, and the country
+  "gstr", "gstin", "json", "india",
 ]);
 
 /** ICU keywords and branch names, which are structure rather than words. */
