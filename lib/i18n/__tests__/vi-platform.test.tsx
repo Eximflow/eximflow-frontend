@@ -1,9 +1,10 @@
 /**
  * #108 AC1/AC2/AC3: the eleven Vietnamese platform namespaces have the same keys as English, in the same order, with the
  * same ICU arguments, plural and select keys, exact `=N` selectors, `#` counts and rich-text tags. Every non-empty value
- * is Vietnamese (diacritics) unless it is an allow-listed brand, code or format, no value uses an English function word,
- * no value carries a TODO/FIXME/TBD marker, every key resolves through the real provider and useT with no "[i18n]"
- * warning, and the shell navigation and the settings home render Vietnamese.
+ * has a Vietnamese diacritic or uses only words that appear in other Vietnamese values (or is allow-listed or format-only),
+ * no value is copied from English, no visible text uses an English function word, no value carries a TODO/FIXME/TBD
+ * marker, every key resolves through the real provider and useT with no "[i18n]" warning, and the shell navigation and
+ * the settings home render Vietnamese.
  */
 import { cleanup, render, screen } from "@testing-library/react";
 import { createElement, type ComponentType, type ReactNode } from "react";
@@ -78,25 +79,25 @@ const vietnamese: Record<Ns, Tree> = {
 const NAMESPACES = Object.keys(english) as Ns[];
 
 /**
- * Values that stay Latin on purpose: a code, a product or a component name, a brand, or a keyboard key. Anything else
- * without Vietnamese diacritics fails the check below. Values identical to English must be listed here.
+ * Values that stay Latin on purpose: a code, a product or a component name, a brand, or a keyboard key. Only whole values
+ * are matched. A value that is identical to English must be listed here, and a value with no Vietnamese diacritic must
+ * use only words that appear in other Vietnamese values (see the AC2 checks).
  */
 const LATIN_ALLOWED = new Set([
   // Codes and identifiers
+  "D/P",
+  "D/A",
   "ETD {date}",
   "HS (WCO)",
   "{teu} TEU",
   "IBAN",
   "SWIFT / BIC",
   "UN/LOCODE",
-  "D/P",
-  "D/A",
   "BG25",
   "EPL",
   "INZAK",
   "DGFT, IRS, FTA…",
   "Mundra (INMUN1)",
-  "Circular 15/2018/TT-BNNPTNT",
   "Esc",
   "CSV",
   "Excel",
@@ -105,19 +106,7 @@ const LATIN_ALLOWED = new Set([
   "SI",
   "VGM",
   "CY",
-  "BL",
-  "L/C",
-  "LC",
   "AI",
-  "PDF",
-  "PI",
-  "CI",
-  "B/L",
-  "C/O",
-  "EXP-0418",
-  "SO-26-0142",
-  "INNSA",
-  "POST",
   // Product, brand and organisation names
   "EximFlow",
   "Purser",
@@ -129,18 +118,13 @@ const LATIN_ALLOWED = new Set([
   "Deutsche Handelsbank, Hamburg",
   "Google",
   "Microsoft",
-  "Gmail",
-  "Outlook",
-  "Rhein Chemie",
   // Example addresses and placeholders
+  "Thu USD – Citi",
+  "ban@congty.com",
   "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
-  "you@company.com",
-  "ten@congty.com",
-  "Arjun",
   // Loanwords used as-is in Vietnamese UI labels (listed in PR.md glossary proposals)
   "Email",
   "email",
-  "Cc",
   "Cc {list}",
   "Email {email}",
   "Email: {what}",
@@ -148,12 +132,8 @@ const LATIN_ALLOWED = new Set([
   "Incoterm",
   "Incoterms",
   "Flat rack",
-  "Website",
   "Webhook",
   "Logo",
-  "SWIFT",
-  "pallet",
-  "PDF",
 ]);
 
 /** English function words and UI verbs that must not survive into a Vietnamese value (case-sensitive, whole word). */
@@ -289,6 +269,8 @@ function hashCount(value: string): number {
 const RENDER_LATIN_ALLOWED = new Set(["EximFlow", "AI", "WhatsApp", "Google", "Microsoft", "CSV", "Excel", "PDF", "Purser", "Tally", "Esc", "Enter", "Tab", "Ctrl", "Mac"]);
 
 const ASCII_WORD = /(?<![\p{L}\p{M}])[A-Za-z][A-Za-z.-]*(?![\p{L}\p{M}])/gu;
+/** Vietnamese letters with a tone or a letter mark (Latin-1 accents, Ă Đ Ơ Ư and the tone block). */
+const VI_DIACRITIC = /[\u00C0-\u00FF\u0102\u0103\u0110\u0111\u01A0\u01A1\u01AF\u01B0\u1EA0-\u1EF9]/;
 /** ASCII words that occur in the English catalogue, and those that occur in the Vietnamese catalogue. */
 const ENGLISH_CATALOGUE_WORDS = new Set(NAMESPACES.flatMap((ns) => leaves(english[ns]).flatMap(([, v]) => v.match(ASCII_WORD) ?? [])));
 const VIETNAMESE_CATALOGUE_WORDS = new Set(NAMESPACES.flatMap((ns) => leaves(vietnamese[ns]).flatMap(([, v]) => v.match(ASCII_WORD) ?? [])));
@@ -389,7 +371,28 @@ describe("AC1 ICU structure matches English in every value", () => {
   }
 });
 
-describe("AC2 every non-empty Vietnamese value is Vietnamese, a brand, a code or a format", () => {
+describe("AC2 Vietnamese values are Vietnamese, or allow-listed brands, codes and loanwords", () => {
+  it("every value has a Vietnamese diacritic, or uses only words that appear in other Vietnamese values", () => {
+    const valueCount = new Map<string, number>();
+    for (const ns of NAMESPACES) {
+      for (const [, value] of leaves(vietnamese[ns])) {
+        for (const word of new Set((visibleText(value).match(ASCII_WORD) ?? []).map((w) => w.toLowerCase()))) {
+          valueCount.set(word, (valueCount.get(word) ?? 0) + 1);
+        }
+      }
+    }
+    const offenders: string[] = [];
+    for (const ns of NAMESPACES) {
+      for (const [key, value] of leaves(vietnamese[ns])) {
+        if (value === "" || isFormatOnly(value) || LATIN_ALLOWED.has(value) || VI_DIACRITIC.test(value)) continue;
+        const words = (visibleText(value).match(ASCII_WORD) ?? []).map((w) => w.toLowerCase());
+        const onlyHere = words.filter((w) => (valueCount.get(w) ?? 0) < 2);
+        if (onlyHere.length) offenders.push(`${ns}.${key}: ${value} (${[...new Set(onlyHere)].join(", ")})`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it("no value is copied from English unless it is allow-listed", () => {
     const offenders: string[] = [];
     for (const ns of NAMESPACES) {

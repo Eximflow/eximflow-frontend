@@ -80,7 +80,7 @@
       "description": "Hạn mức theo vai trò, mức biên lợi nhuận tối thiểu, các khoản thanh toán do chủ sở hữu phê duyệt"
     },
     "numbering": {
-      "label": "Đánh số",
+      "label": "Đánh số chứng từ",
       "description": "Dãy số tham chiếu theo từng tài liệu, có thể đặt lại theo năm tài chính"
     },
     "templates": {
@@ -133,7 +133,7 @@
     },
     "billing": {
       "label": "Thanh toán và gói dịch vụ",
-      "description": "Gói, số ghế, mức sử dụng và hóa đơn thanh toán dịch vụ"
+      "description": "Gói dịch vụ, số ghế, mức sử dụng và hóa đơn thanh toán dịch vụ"
     },
     "purchasing": {
       "label": "Mua hàng",
@@ -446,7 +446,7 @@
   "roleDescriptions": {
     "owner": "Toàn quyền, bao gồm thanh toán dịch vụ, xuất toàn bộ không gian làm việc và xóa.",
     "admin": "Điều hành không gian làm việc: cài đặt, người dùng, tự động hóa. Không chuyển tiền và không xem đầy đủ số tài khoản ngân hàng.",
-    "sales": "Yêu cầu, báo giá, đơn bán hàng và các tài liệu đi kèm.",
+    "sales": "Yêu cầu báo giá, báo giá, đơn bán hàng và các tài liệu đi kèm.",
     "operations": "Lô hàng, đặt chỗ, tài liệu và hải quan.",
     "purchasing": "Nhà cung cấp, đơn mua hàng và thông tin ngân hàng của nhà cung cấp (do tài chính xác minh).",
     "finance": "Hóa đơn, thanh toán, tài khoản ngân hàng, phê duyệt các khoản tiền và kiểm tra thông tin ngân hàng.",
@@ -613,7 +613,7 @@
     "hiddenHelp": {
       "cost": "Giá mua và chi phí nhập kho hiển thị là bị ẩn.",
       "margin": "Số liệu biên lợi nhuận và lợi nhuận hiển thị là bị ẩn.",
-      "supplier": "Tên nhà cung cấp hiển thị là bị ẩn.",
+      "supplier": "Tên nhà cung cấp được hiển thị dưới dạng ẩn.",
       "bank": "Số tài khoản ngân hàng đầy đủ tiếp tục bị che.",
       "costs": "Giá mua và chi phí nhập kho hiển thị là bị ẩn.",
       "margins": "Số liệu biên lợi nhuận và lợi nhuận hiển thị là bị ẩn.",
@@ -712,7 +712,7 @@
     "series": {
       "shipment": "Lô hàng xuất khẩu",
       "import_shipment": "Lô hàng nhập khẩu",
-      "rfq": "Yêu cầu",
+      "rfq": "Yêu cầu báo giá",
       "quotation": "Báo giá",
       "proforma": "Hóa đơn proforma",
       "sales_order": "Đơn bán hàng",
@@ -789,7 +789,7 @@
     "col": {
       "name": "Tên",
       "wording": "In như",
-      "advance": "Ứng trước",
+      "advance": "Trả trước",
       "credit": "Tín dụng"
     },
     "days": "{count, plural, one {# ngày} other {# ngày}}",
@@ -821,11 +821,11 @@
     "addPart": "Thêm một phần",
     "removePart": "Xóa phần {n}",
     "kinds": {
-      "advance": "Ứng trước",
+      "advance": "Trả trước",
       "lc_sight": "L/C trả ngay",
       "lc_usance": "L/C trả chậm",
-      "dp": "Chứng từ đổi tiền (D/P)",
-      "da": "Chứng từ đổi chấp nhận (D/A)",
+      "dp": "Nhờ thu trả tiền đổi chứng từ (D/P)",
+      "da": "Nhờ thu chấp nhận đổi chứng từ (D/A)",
       "open_account": "Ghi sổ",
       "milestone": "Mốc thanh toán"
     },
@@ -1074,13 +1074,13 @@
     "readOnly": "Chủ sở hữu và quản trị viên bật hoặc tắt gói.",
     "search": "Tìm gói",
     "searchPlaceholder": "Quốc gia hoặc mã",
-    "enabledCount": "{count, plural, =0 {Chỉ có gói quốc gia nhà của bạn} one {# gói điểm đến đang bật} other {# gói điểm đến đang bật}}",
+    "enabledCount": "{count, plural, =0 {Chỉ có quốc gia sở tại của bạn} one {# gói quốc gia điểm đến đang bật} other {# gói quốc gia điểm đến đang bật}}",
     "noMatch": "Không có gói nào khớp với tìm kiếm này.",
     "home": "Nhà",
     "realises": "theo dõi thu ngoại tệ xuất khẩu",
     "summary": "{currency} · {params, plural, =0 {không có quy tắc có ngày} one {# quy tắc có ngày} other {# quy tắc có ngày}} · {programmes, plural, =0 {không có chương trình ưu đãi} one {# chương trình ưu đãi} other {# chương trình ưu đãi}}",
     "toggle": "Dùng gói {name}",
-    "homeLocked": "{name} là gói quốc gia nhà của bạn và luôn bật",
+    "homeLocked": "{name} là quốc gia sở tại của bạn và luôn bật",
     "turnedOn": "Đã bật gói {name}: tài liệu và kiểm tra của gói này giờ được áp dụng",
     "turnedOff": "Đã tắt gói {name}",
     "drawerBody": "Gói này thêm gì: mã số, tờ khai, chương trình ưu đãi và các quy tắc thay đổi theo thời gian.",
@@ -1318,8 +1318,8 @@
     "sessionsManagedElsewhere": "Thiết bị và phiên đăng nhập của bạn được quản lý trong cài đặt tài khoản."
   },
   "billing": {
-    "intro": "Gói của bạn, mức sử dụng trong kỳ này, và hóa đơn thanh toán dịch vụ của bạn.",
-    "currentPlan": "Gói hiện tại",
+    "intro": "Gói dịch vụ của bạn, mức sử dụng trong kỳ này và hóa đơn thanh toán dịch vụ của bạn.",
+    "currentPlan": "Gói dịch vụ hiện tại",
     "status": {
       "trialing": "Dùng thử",
       "active": "Đang hoạt động",
@@ -1338,19 +1338,19 @@
     "paymentMethod": "Phương thức thanh toán",
     "card": "{brand} kết thúc bằng {last4}, hết hạn {expires}",
     "email": "Email thanh toán",
-    "changePlan": "Để đổi gói hoặc phương thức thanh toán, hãy liên hệ chúng tôi. Tự thanh toán sẽ sớm có.",
+    "changePlan": "Tính năng tự quản lý thanh toán sẽ sớm ra mắt.",
     "usage": "Mức sử dụng trong kỳ này",
     "period": "từ {from} đến {to}",
     "seats": "Số ghế",
     "shipments": "Lô hàng đang hoạt động",
     "aiRuns": "Lượt chạy AI",
     "ofIncluded": "{used} / {included}",
-    "extraSeats": "{count, plural, one {# ghế} other {# ghế}} vượt gói của bạn",
-    "aiNote": "Gói của bạn không tính phí theo token.",
+    "extraSeats": "{count, plural, one {# ghế} other {# ghế}} vượt gói dịch vụ của bạn",
+    "aiNote": "Gói dịch vụ của bạn không tính phí theo token.",
     "invoices": "Hóa đơn thanh toán dịch vụ",
     "noInvoices": "Chưa có hóa đơn thanh toán dịch vụ nào.",
-    "olderInvoices": "Hiện hóa đơn cũ hơn",
-    "downloadInvoice": "Tải hóa đơn {number}",
+    "olderInvoices": "Hiện hóa đơn thanh toán dịch vụ cũ hơn",
+    "downloadInvoice": "Tải hóa đơn thanh toán dịch vụ {number}",
     "invoiceStatus": {
       "paid": "Đã thanh toán",
       "open": "Chưa thanh toán",
@@ -1414,7 +1414,7 @@
       "seller": "Người bán",
       "buyer": "Người mua",
       "supplier": "Nhà cung cấp",
-      "forwarder": "Forwarder (giao nhận)",
+      "forwarder": "Công ty giao nhận",
       "carrier": "Hãng vận chuyển",
       "broker": "Đại lý hải quan",
       "authority": "Cơ quan nhà nước",
@@ -1469,7 +1469,7 @@
       "temperature_controlled": "Kiểm soát nhiệt độ"
     },
     "payments": {
-      "advance": "Ứng trước",
+      "advance": "Trả trước",
       "lc_sight": "L/C trả ngay",
       "lc_usance": "L/C trả chậm",
       "dp": "D/P",
@@ -1793,7 +1793,7 @@
       "base": "Chọn loại tiền tệ bạn quy đổi từ.",
       "quote": "Chọn loại tiền tệ bạn quy đổi sang.",
       "same": "Chọn hai loại tiền tệ khác nhau.",
-      "rate": "Nhập tỷ lệ, như 83.33.",
+      "rate": "Nhập tỷ giá, ví dụ 83.33.",
       "rate_positive": "Tỷ giá {pair} phải lớn hơn 0.",
       "date": "Chọn ngày mà tỷ giá áp dụng.",
       "date_format": "Ghi ngày theo dạng YYYY-MM-DD."
@@ -1801,7 +1801,7 @@
     "numbering": {
       "too_short": "Mẫu cần ít nhất 6 ký tự, như EXP-'{seq:4}'.",
       "too_long": "Giữ mẫu dưới 80 ký tự.",
-      "unknown": "Trường thay thế không hợp lệ: {tokens}.",
+      "unknown": "Không xác định trường thay thế: {tokens}.",
       "one_seq": "Mẫu cần đúng một trường '{seq:N}'.",
       "width": "Đặt độ rộng của dãy số từ 1 đến 9, như '{seq:4}'.",
       "braces": "Dấu ngoặc nhọn chỉ được dùng quanh các trường thay thế.",
@@ -1926,7 +1926,7 @@
     "readOnly": "Chủ sở hữu và quản trị viên thay đổi ngày nghỉ.",
     "country": "Quốc gia",
     "year": "Năm",
-    "noCountries": "Không gian làm việc của bạn chưa có quốc gia nào. Hãy chọn quốc gia nhà trong Công ty trước.",
+    "noCountries": "Không gian làm việc của bạn chưa có quốc gia nào. Hãy chọn quốc gia sở tại trong Công ty trước.",
     "noCalendar": {
       "title": "Chưa có lịch nghỉ cho {country}",
       "body": "Chỉ thứ Bảy và Chủ nhật được tính là ngày không làm việc cho đến khi bạn thêm ngày nghỉ. Hãy thêm những ngày cảng hoặc văn phòng của bạn đóng cửa."
@@ -2093,7 +2093,7 @@
   },
   "leadSources": {
     "title": "Nguồn khách hàng tiềm năng",
-    "intro": "Kết nối form trên website hoặc sàn thương mại như IndiaMART. Mỗi khách hàng tiềm năng đến dưới dạng yêu cầu được gắn nguồn. Thông tin khách chưa được xác minh cho đến khi một thành viên chọn người mua.",
+    "intro": "Kết nối biểu mẫu trên trang web hoặc sàn thương mại như IndiaMART. Mỗi khách hàng tiềm năng đến dưới dạng yêu cầu được gắn nguồn. Thông tin khách chưa được xác minh cho đến khi một thành viên chọn người mua.",
     "create": "Thêm nguồn khách hàng tiềm năng",
     "showArchived": "Hiện đã lưu trữ",
     "tableLabel": "Nguồn khách hàng tiềm năng",
@@ -2104,7 +2104,7 @@
       "lastLead": "Khách hàng tiềm năng gần nhất"
     },
     "kind": {
-      "website": "Website",
+      "website": "Trang web",
       "marketplace": "Sàn thương mại",
       "other": "Khác"
     },
@@ -2120,7 +2120,7 @@
     },
     "empty": {
       "title": "Chưa có nguồn khách hàng tiềm năng nào",
-      "body": "Thêm form trên website hoặc một sàn thương mại; khách hàng tiềm năng của nó sẽ hiện thành yêu cầu."
+      "body": "Thêm biểu mẫu trên trang web hoặc một sàn thương mại; khách hàng tiềm năng của nó sẽ hiện thành yêu cầu."
     },
     "actions": {
       "details": "Chi tiết",
@@ -2135,7 +2135,7 @@
       "editTitle": "Sửa nguồn khách hàng tiềm năng",
       "createBody": "Đặt tên cho nguồn, chọn cách xác minh khách hàng tiềm năng là thật và cho biết các trường nào chúng tôi nên đọc.",
       "name": "Tên",
-      "namePlaceholder": "Form liên hệ trên website",
+      "namePlaceholder": "Biểu mẫu liên hệ trên trang web",
       "kind": "Loại",
       "marketplace": "Tên sàn thương mại",
       "marketplaceHelp": "Một mã ngắn viết thường, ví dụ indiamart hoặc alibaba.",
@@ -2148,7 +2148,7 @@
       "tokenWarning": "Bảo mật yếu hơn: bất kỳ ai biết URL tiếp nhận đều có thể gửi khách hàng tiềm năng. Chỉ dùng khi nguồn không thể ký yêu cầu, và lưu trữ nguồn nếu URL bị lộ.",
       "preset": "Bắt đầu từ",
       "presets": {
-        "generic": "Form thông thường",
+        "generic": "Biểu mẫu thông thường",
         "indiamart": "IndiaMART"
       },
       "presetHelp": "Điền sẵn ánh xạ trường bên dưới. Bạn vẫn có thể đổi mọi khóa.",
@@ -2185,7 +2185,7 @@
     "detail": {
       "facts": "Thông tin về nguồn khách hàng tiềm năng này",
       "intakeUrl": "URL tiếp nhận",
-      "intakeHelp": "Form hoặc sàn của bạn gửi mỗi khách hàng tiềm năng tới địa chỉ này.",
+      "intakeHelp": "Biểu mẫu hoặc sàn của bạn gửi mỗi khách hàng tiềm năng tới địa chỉ này.",
       "copy": "Sao chép URL",
       "authMode": "Kiểm tra bằng",
       "owner": "Người phụ trách mặc định",

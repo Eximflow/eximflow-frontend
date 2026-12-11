@@ -26,7 +26,7 @@
    "buy": "Mua hàng",
    "ship": "Vận chuyển",
    "money": "Tiền",
-   "masters": "Danh mục gốc",
+   "masters": "Dữ liệu gốc",
    "insights": "Phân tích",
    "ai": "AI",
    "settings": "Cài đặt"
@@ -39,7 +39,7 @@
   "calendar": "Lịch",
   "activity": "Hoạt động",
   "pipeline": "Phễu bán hàng",
-  "enquiries": "Yêu cầu",
+  "enquiries": "Yêu cầu báo giá",
   "quotations": "Báo giá",
   "salesOrders": "Đơn bán hàng",
   "returns": "Hàng trả lại",
@@ -96,7 +96,7 @@
   "data": "Nhập và xuất dữ liệu",
   "audit": "Nhật ký kiểm tra",
   "security": "Bảo mật",
-  "billing": "Thanh toán dịch vụ và gói",
+  "billing": "Thanh toán và gói dịch vụ",
   "search": "Tìm kiếm",
   "tabHome": "Trang chủ",
   "tabTasks": "Công việc",
@@ -314,7 +314,7 @@
   "bank_write": "Thay đổi thông tin ngân hàng",
   "bank_verify": "Xác minh thay đổi thông tin ngân hàng",
   "records_archived": "Xem bản ghi đã lưu trữ",
-  "documents_finalize": "Hoàn tất tài liệu"
+  "documents_finalize": "Chốt tài liệu"
  },
  "shortcuts": {
   "title": "Phím tắt",
@@ -580,7 +580,7 @@
    "demo_owner": "Giám đốc",
    "demo_admin": "Quản lý văn phòng",
    "demo_ops": "Trưởng bộ phận chứng từ",
-   "demo_ops2": "Điều hành logistics",
+   "demo_ops2": "Nhóm vận hành thứ hai",
    "demo_sales": "Kinh doanh xuất khẩu",
    "demo_purchasing": "Nhân viên mua hàng",
    "demo_finance": "Kế toán",
@@ -606,7 +606,7 @@
  "subjects": {
   "party": "Đối tác",
   "product": "Sản phẩm",
-  "requirement": "Yêu cầu",
+  "requirement": "Yêu cầu báo giá",
   "quotation": "Báo giá",
   "sales_order": "Đơn bán hàng",
   "purchase_order": "Đơn mua hàng",
@@ -698,7 +698,7 @@
    "lead_received": "Khách hàng tiềm năng mới",
    "automation_demoted": "Tự động hóa được đặt lại thành luôn hỏi",
    "autonomy_digest": "Tóm tắt những việc đã tự chạy",
-   "enquiry_assigned": "Yêu cầu được giao cho tôi",
+   "enquiry_assigned": "Yêu cầu báo giá được giao cho tôi",
    "alert_assigned": "Cảnh báo được giao cho tôi"
   },
   "weekStart": "Ngày đầu tuần",

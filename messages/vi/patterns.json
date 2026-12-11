@@ -628,7 +628,7 @@
   },
   "unavailable": {
    "title": "Chưa thể mở lần nhập này ở đây",
-   "body": "{file} nhập các bản ghi mà màn hình này chưa xử lý. Không có gì trong đó đã bị thay đổi."
+   "body": "{file} nhập các bản ghi mà màn hình này chưa xử lý. Chưa có gì bị thay đổi."
   },
   "title": "Nhập {noun}",
   "steps": "Các bước nhập",

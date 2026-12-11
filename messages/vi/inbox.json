@@ -73,7 +73,7 @@
  },
  "empty": {
   "noInbox": "Chưa kết nối hộp thư nào",
-  "noInboxBody": "Kết nối Gmail, Outlook hoặc WhatsApp, các cuộc trò chuyện với người mua, nhà cung cấp và forwarder (giao nhận) sẽ hiển thị ở đây, sắp xếp theo giao dịch.",
+  "noInboxBody": "Kết nối Gmail, Outlook hoặc WhatsApp, các cuộc trò chuyện với người mua, nhà cung cấp và công ty giao nhận sẽ hiển thị ở đây, sắp xếp theo giao dịch.",
   "connect": "Kết nối hộp thư",
   "all": "Không có cuộc trò chuyện nào",
   "needs_linking": "Không có mục nào cần liên kết",
