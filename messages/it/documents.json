@@ -1468,7 +1468,26 @@
       "agreement_on_non_preferential": "L'accordo si applica solo ai certificati preferenziali. Lo tolga o cambi il tipo.",
       "origin_country_required": "Ogni riga richiede il suo paese di origine.",
       "issued_before_applied": "La data di emissione non può precedere la data di richiesta.",
-      "exporting_country_required": "La spedizione non ha un paese di esportazione. Lo imposti prima sulla spedizione."
+      "exporting_country_required": "La spedizione non ha un paese di esportazione. Lo imposti prima sulla spedizione.",
+      "origin_criterion_unknown": "Quel criterio non è su questo modulo. Ne scelga uno dall'elenco.",
+      "origin_criterion_required": "Ogni riga di una dichiarazione di origine richiede il suo criterio di origine.",
+      "rex_number_required": "Aggiunga il numero REX dell'azienda prima di fare una dichiarazione di origine."
+    },
+    "preferential": {
+      "statementGroup": "Dichiarazione di origine (REX)",
+      "printsOnInvoice": "Si stampa sulla fattura commerciale",
+      "draftInvoice": "Prepara la fattura commerciale",
+      "draftCertificate": "Prepara il certificato",
+      "leaveForWorksheet": "Lascia per il foglio di origine",
+      "chooseCriterion": "Scelga un criterio",
+      "worksheetLink": "Foglio di origine",
+      "criterionAllowed": "Usi uno tra: {allowed}",
+      "criterionRequired": "Scelga il criterio di origine per questa riga.",
+      "addRex": "Aggiungi il numero REX",
+      "changed": "Qualcun altro ha modificato questo certificato. Ricarichi per vedere l'ultima versione.",
+      "reload": "Ricarica certificato",
+      "hsHeading": "Voce SA (HS)",
+      "criterionLine": "Criterio (riga {no})"
     }
   },
   "signatures": {

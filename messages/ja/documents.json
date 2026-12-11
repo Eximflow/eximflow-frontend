@@ -1513,7 +1513,26 @@
       "agreement_on_non_preferential": "協定は特恵の証明書にのみ適用されます。解除するか、種類を変更してください。",
       "origin_country_required": "すべての明細に原産国が必要です。",
       "issued_before_applied": "発行日は申請日より前にはできません。",
-      "exporting_country_required": "この出荷には輸出国がありません。先に出荷で設定してください。"
+      "exporting_country_required": "この出荷には輸出国がありません。先に出荷で設定してください。",
+      "origin_criterion_unknown": "その基準はこの様式にありません。一覧から選択してください。",
+      "origin_criterion_required": "原産地申告のすべての明細に原産性の基準が必要です。",
+      "rex_number_required": "原産地申告を行う前に、会社のREX番号を追加してください。"
+    },
+    "preferential": {
+      "statementGroup": "原産地申告（REX）",
+      "printsOnInvoice": "商業インボイスに印刷されます",
+      "draftInvoice": "商業インボイスの下書きを作成",
+      "draftCertificate": "証明書の下書きを作成",
+      "leaveForWorksheet": "原産地ワークシートに任せる",
+      "chooseCriterion": "基準を選択",
+      "worksheetLink": "原産地ワークシート",
+      "criterionAllowed": "次のいずれかを使用してください：{allowed}",
+      "criterionRequired": "この明細の原産性の基準を選択してください。",
+      "addRex": "REX番号を追加",
+      "changed": "他の人がこの証明書を変更しました。再読み込みして最新版を確認してください。",
+      "reload": "証明書を再読み込み",
+      "hsHeading": "HS項目",
+      "criterionLine": "原産性の基準（明細{no}）"
     }
   },
   "signatures": {
