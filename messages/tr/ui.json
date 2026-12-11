@@ -29,8 +29,8 @@
     "decrease": "Azalt"
   },
   "ai": {
-    "label": "AI",
-    "confident": "%{pct} emin",
+    "label": "YZ",
+    "confident": "%{pct} güven",
     "checkThis": "Bunu kontrol edin",
     "page": "s. {page}",
     "unverified": "Doğrulanmadı",
@@ -118,7 +118,7 @@
     },
     "outcomeBy": "{outcome} · {by}",
     "approval": {
-      "to": "Alıcı",
+      "to": "Kime",
       "risks": "Risk işaretleri",
       "approve": "Onayla ve gönder",
       "edit": "Düzenle",
@@ -134,7 +134,7 @@
         "first_contact": "İlk temas",
         "bank_change": "Banka bilgileri değişti",
         "above_limit": "Limitinizin üzerinde",
-        "new_recipient": "Yeni alıcı"
+        "new_recipient": "Yeni muhatap"
       }
     }
   },
@@ -164,7 +164,7 @@
   },
   "multiselect": {
     "more": "+{count} daha",
-    "remove": "{label} kaldır"
+    "remove": "Kaldır: {label}"
   },
   "countdown": {
     "dh": "{d} g {h} sa",
@@ -229,8 +229,8 @@
   "ref": {
     "copied": "{value} kopyalandı",
     "copy": "Kopyala",
-    "copyLabel": "{value} kopyala",
-    "openLabel": "{value} aç"
+    "copyLabel": "Kopyala: {value}",
+    "openLabel": "Aç: {value}"
   },
   "slider": {
     "min": "En düşük {label}",
@@ -289,10 +289,10 @@
       "groupSea": "Deniz ve iç suyolu",
       "groupAny": "Her taşıma türü",
       "place": {
-        "place_of_delivery": "Adı verilen teslim yeri",
-        "place_of_destination": "Adı verilen varış yeri",
-        "port_of_shipment": "Adı verilen yükleme limanı",
-        "port_of_destination": "Adı verilen boşaltma limanı"
+        "place_of_delivery": "Belirtilen teslim yeri",
+        "place_of_destination": "Belirtilen varış yeri",
+        "port_of_shipment": "Belirtilen yükleme limanı",
+        "port_of_destination": "Belirtilen boşaltma limanı"
       }
     },
     "hs": {
@@ -329,28 +329,28 @@
     },
     "paymentTerm": "Ödeme koşulları",
     "party": "Ada ya da vergi numarasına göre ara",
-    "createParty": "“{name}” kişisini {role} olarak ekle",
+    "createParty": "“{name}” kaydını {role} olarak ekle",
     "role": {
       "party": "cari",
       "customer": "Müşteri",
       "supplier": "Tedarikçi",
-      "shipping_line": "Denizyolu hattı",
+      "shipping_line": "Armatör",
       "freight_forwarder": "Nakliye komisyoncusu",
       "customs_broker": "Gümrük müşaviri",
       "certifying_body": "Sertifikalandırma kuruluşu",
       "inspection_agency": "Denetim kuruluşu",
       "bank": "Banka",
       "insurer": "Sigortacı",
-      "notify_party": "Bildirilecek taraf",
+      "notify_party": "Notify (ihbar tarafı)",
       "consignee": "Alıcı",
-      "trucker": "Kamyoncu",
+      "trucker": "Kara nakliyecisi",
       "other": "Diğer",
       "agent": "Satış temsilcisi"
     },
     "newParty": {
       "title": "Yeni cari",
       "description": "Şimdilik temel bilgileri ekleyin; vergi numaralarını ve kişileri daha sonra doldurun.",
-      "create": "{name} oluştur",
+      "create": "Oluştur: {name}",
       "legalName": "Resmî ünvan",
       "country": "Ülke",
       "role": "Rol",
@@ -421,8 +421,8 @@
     "mismatch": "Uyuşmuyor",
     "matches": "Kayıtla eşleşiyor",
     "save": "Kaydet",
-    "edit": "{label} düzenle",
-    "expected": "Kayıt {value} diyor"
+    "edit": "Düzenle: {label}",
+    "expected": "Kayıttaki değer: {value}"
   },
   "upload": {
     "hint": "PDF, görüntü, Office dosyaları ya da e-postalar; her biri en fazla {max}",
@@ -433,8 +433,8 @@
     "type": "Tür",
     "typeFor": "{name} için belge türü",
     "cancel": "{name} yüklemesini iptal et",
-    "retry": "{name} yeniden dene",
-    "remove": "{name} kaldır",
+    "retry": "{name} için yeniden dene",
+    "remove": "Kaldır: {name}",
     "done": "Yüklendi",
     "kind": {
       "commercial_invoice": "Ticari fatura",
@@ -530,7 +530,7 @@
     "previous": "Önceki eşleşme",
     "next": "Sonraki eşleşme",
     "close": "Aramayı kapat",
-    "position": "{total} içinde {current}",
+    "position": "{current} / {total}",
     "none": "Eşleşme yok"
   }
 }

@@ -107,13 +107,13 @@
     "view": "Görüntüle"
   },
   "format": {
-    "confident": "%{percent} emin",
+    "confident": "%{percent} güven",
     "baseEquivalent": "{amount}, kur: {rate}, tarih: {date}",
     "overdue": "{duration} gecikmiş",
     "duration": {
-      "dh": "{d}g {h}s",
+      "dh": "{d}g {h}sa",
       "d": "{d}g",
-      "hm": "{h}s {m}dk",
+      "hm": "{h}sa {m}dk",
       "m": "{m}dk"
     },
     "greeting": {

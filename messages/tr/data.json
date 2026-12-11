@@ -1,7 +1,7 @@
 {
   "tally": {
     "title": "Tally",
-    "intro": "Faturalar, kredi notları ve tahsilat makbuzları, Tally'yi çalıştıran bilgisayardaki küçük bir program olan Tally köprüsü üzerinden Tally'ye gider. Bir kayıt kesinleştiğinde Tally sırasına kendiliğinden girer.",
+    "intro": "Faturalar, alacak dekontları ve tahsilat makbuzları, Tally'yi çalıştıran bilgisayardaki küçük bir program olan Tally köprüsü üzerinden Tally'ye gider. Bir kayıt kesinleştiğinde Tally sırasına kendiliğinden girer.",
     "readOnly": "Tally kurulumunu görebilirsiniz. Eşlemeyi değiştirmek için para ayarlarını değiştirme yetkisi gerekir.",
     "connection": {
       "not_set_up": "Kurulmadı",
@@ -33,8 +33,8 @@
     },
     "kinds": {
       "sales_invoice": "Ticari fatura",
-      "credit_note": "Kredi notu",
-      "debit_note": "Borç notu",
+      "credit_note": "Alacak dekontu",
+      "debit_note": "Borç dekontu",
       "receipt": "Tahsilat makbuzu",
       "bank_charges": "Banka masrafları",
       "forex_gain_loss": "Kur farkı kârı ya da zararı",
@@ -58,8 +58,8 @@
         "ledger": "Müşteri defterleri",
         "sales_voucher": "Satış fişleri",
         "receipt_voucher": "Tahsilat fişleri",
-        "credit_note_voucher": "Kredi notu fişleri",
-        "debit_note_voucher": "Borç notu fişleri",
+        "credit_note_voucher": "Alacak dekontu fişleri",
+        "debit_note_voucher": "Borç dekontu fişleri",
         "cancel_voucher": "İptaller",
         "export_masters": "Tally'den adlar"
       },
@@ -94,11 +94,11 @@
       "syncFrom": "Şu tarihten itibaren tarihli kayıtları gönder",
       "syncFromHelp": "Tüm kayıtları göndermek için boş bırakın.",
       "salesLedger": "Satış defteri",
-      "creditNoteLedger": "Kredi notu defteri",
-      "debitNoteLedger": "Borç notu defteri",
+      "creditNoteLedger": "Alacak dekontu defteri",
+      "debitNoteLedger": "Borç dekontu defteri",
       "salesVoucher": "Satış fişi türü",
-      "creditNoteVoucher": "Kredi notu fişi türü",
-      "debitNoteVoucher": "Borç notu fişi türü",
+      "creditNoteVoucher": "Alacak dekontu fişi türü",
+      "debitNoteVoucher": "Borç dekontu fişi türü",
       "receiptVoucher": "Tahsilat fişi türü",
       "bankLedger": "Banka defteri",
       "bankCharges": "Banka masrafları defteri",
@@ -258,9 +258,9 @@
     "listsLink": "O listede Dışa aktar seçeneğini kullanın."
   },
   "accounting": {
-    "intro": "Faturalar, kredi notları, borç notları, müşteriler ve tahsilat makbuzları kesinleştiğinde {provider} hesabına gönderilir. Gönderilen her şey aşağıda listelenir.",
+    "intro": "Faturalar, alacak dekontları, borç dekontları, müşteriler ve tahsilat makbuzları kesinleştiğinde {provider} hesabına gönderilir. Gönderilen her şey aşağıda listelenir.",
     "readOnly": "Bunun nasıl kurulduğunu görebilirsiniz. Bağlanmak, eşlemek ve yeniden göndermek için entegrasyonları yönetme yetkisi gerekir.",
-    "connect": "{provider} bağla",
+    "connect": "{provider} hesabını bağla",
     "disconnect": "Bağlantıyı kes",
     "disconnectTitle": "{provider} bağlantısı kesilsin mi?",
     "disconnectBody": "Senkronizasyon durur ve oturum açma bilgisi unutulur. Senkronizasyon günlüğü kalır; muhasebe kayıtlarınızdaki mevcut veriler değişmez.",
@@ -289,7 +289,7 @@
     },
     "blocked": {
       "title": "Önce {current} bağlantısını kesin",
-      "open": "{current} aç"
+      "open": "Aç: {current}"
     },
     "return": {
       "connected": "{provider} bağlandı",
@@ -316,8 +316,8 @@
       "accountKeys": {
         "export_sales": "İhracat satışları",
         "domestic_sales": "Yurt içi satışlar",
-        "credit_notes": "Kredi notları",
-        "debit_notes": "Borç notları",
+        "credit_notes": "Alacak dekontları",
+        "debit_notes": "Borç dekontları",
         "bank_charges": "Banka masrafları"
       },
       "itemKeys": {
@@ -358,8 +358,8 @@
       "recordTypes": {
         "contact": "Müşteri",
         "invoice": "Fatura",
-        "credit_note": "Kredi notu",
-        "debit_note": "Borç notu",
+        "credit_note": "Alacak dekontu",
+        "debit_note": "Borç dekontu",
         "payment": "Tahsilat makbuzu"
       },
       "actions": {
@@ -377,8 +377,8 @@
       }
     },
     "card": {
-      "about": "Faturaları, kredi notlarını ve tahsilat makbuzlarını {provider} hesabına işleyin.",
-      "setUp": "{provider} kur",
+      "about": "Faturaları, alacak dekontlarını ve tahsilat makbuzlarını {provider} hesabına işleyin.",
+      "setUp": "{provider} bağlantısını kur",
       "open": "Aç",
       "doneToday": "{count, plural, one {# bugün senkronize edildi} other {# bugün senkronize edildi}}",
       "waiting": "{count, plural, one {# eşleme bekliyor} other {# eşleme bekliyor}}",

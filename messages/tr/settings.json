@@ -204,7 +204,7 @@
     "addSignatory": "İmza yetkilisi ekle",
     "saveSignatories": "İmza yetkililerini kaydet",
     "defaultSignatory": "Varsayılan imza yetkilisi",
-    "removeSignatory": "{name} kaldır",
+    "removeSignatory": "Kaldır: {name}",
     "thisSignatory": "bu imza yetkilisi",
     "designationPlaceholder": "Müdür, İhracat müdürü…",
     "notLinked": "Bir kullanıcıyla bağlı değil",
@@ -223,7 +223,7 @@
       "tradeRoles": "Nasıl ticaret yaparsınız",
       "country": "Ülke",
       "line1": "Cadde adresi",
-      "line2": "Adres satırı 2",
+      "line2": "Açık adres 2",
       "city": "Şehir",
       "region": "Eyalet ya da bölge",
       "postalCode": "Posta kodu",
@@ -246,11 +246,11 @@
     "roles": {
       "exporter": "İhracatçı",
       "importer": "İthalatçı",
-      "trader": "Toptan tüccar"
+      "trader": "Transit ticaret"
     },
     "roleHelp": {
       "exporter": "Mallarınızı yurt dışına satarsınız.",
-      "importer": "Mallarınızı yurt dışından satın alırsınız.",
+      "importer": "Yurt dışından mal satın alırsınız.",
       "trader": "Yurt dışından satın alır, malların ülkenizden geçmeden yurt dışına satarsınız."
     },
     "months": {
@@ -270,7 +270,7 @@
     "errors": {
       "required": "{field} alanını girin.",
       "timezone": "{zone} bildiğimiz bir saat dilimi değil. Listeden birini seçin.",
-      "tradeRoles": "En az birini seçin: ihracatçı, ithalatçı ya da toptan tüccar.",
+      "tradeRoles": "En az birini seçin: ihracatçı, ithalatçı ya da toptan transit ticaret.",
       "signatoryFields": "Her imza yetkilisinin bir adı ve unvanı olmalı.",
       "signatoryDefault": "Tam olarak bir imza yetkilisini varsayılan olarak işaretleyin."
     },
@@ -283,7 +283,7 @@
     },
     "confirmMoney": {
       "title": "Temel para birimi ya da mali yıl değiştirilsin mi?",
-      "body": "Şimdiye kadar düzenlenmiş numaralar mali yıl etiketlerini ve tutarları kendi para birimlerinde korur. Yeni raporlar, limitler ve seriler yeni ayarı izler.",
+      "body": "Daha önce düzenlenmiş numaralar mali yıl etiketlerini ve tutarların para birimlerini korur. Yeni raporlar, limitler ve seriler yeni ayarı izler.",
       "confirm": "Değiştir"
     },
     "brand": {
@@ -309,7 +309,7 @@
     "add": "Kayıt ekle",
     "addConfirm": "Kayıt ekle",
     "fillFromPack": "Ülke paketinden doldur",
-    "editTitle": "{name} düzenle",
+    "editTitle": "Düzenle: {name}",
     "count": "{count, plural, =0 {Kayıt yok} one {# kayıt} other {# kayıt}}",
     "attention": "{count, plural, one {# kayıt dikkat gerektiriyor} other {# kayıt dikkat gerektiriyor}}",
     "renew": "Yenile",
@@ -375,7 +375,7 @@
     "readOnly": "Finans ve sahip banka hesaplarını ekler ve değiştirir. Tam numaralar yalnızca görmeye yetkili rollere gösterilir.",
     "add": "Banka hesabı ekle",
     "addConfirm": "Hesap ekle",
-    "editTitle": "{name} düzenle",
+    "editTitle": "Düzenle: {name}",
     "currencyMeta": "{count, plural, one {# hesap} other {# hesap}}",
     "noDefault": "{currencies} için varsayılan hesap yok. Bu para birimlerindeki belgeler, siz bir tane seçene kadar banka bilgilerini göstermez.",
     "nowDefault": "{name} artık varsayılan {currency} hesabı",
@@ -394,8 +394,8 @@
       "body": "Alıcıların ödeme yaptığı hesabı ekleyin. Bir para birimindeki ilk hesap varsayılan olur."
     },
     "kinds": {
-      "current": "Cari",
-      "savings": "Vadesiz / tasarruf",
+      "current": "Vadesiz",
+      "savings": "Tasarruf",
       "foreign_currency": "Yabancı para",
       "eefc": "EEFC (Hindistan)",
       "other": "Diğer"
@@ -430,7 +430,7 @@
       "iban": "Siz yazarken denetlenir (ülke, uzunluk, denetim rakamları).",
       "swift": "8 ya da 11 karakter; bankanın ülkesiyle eşleşmeli.",
       "routing": "Hindistan'da IFSC, ABD'de ABA, İngiltere'de sort code.",
-      "adCode": "Gümrük için bankanızın size verdiği yetkili satıcı kodu.",
+      "adCode": "Gümrük için bankanızın size verdiği yetkili banka (AD) kodu.",
       "isDefault": "Bir para birimindeki ilk hesap otomatik olarak varsayılan olur."
     }
   },
@@ -470,8 +470,8 @@
     "settings_manage": "Şirket ayarlarını değiştir",
     "workspace_data": "Çalışma alanını dışa aktar ya da sil",
     "bank_reveal": "Tam banka hesap numaralarını gör",
-    "bank_write": "Cari banka hesapları ekle ve değiştir",
-    "bank_verify": "Cari banka hesaplarını doğrula",
+    "bank_write": "Carilerin banka hesaplarını ekleyin ve değiştirin",
+    "bank_verify": "Carilerin banka hesaplarını doğrulayın",
     "records_archived": "Arşivlenmiş kayıtları gör ve geri yükle",
     "documents_finalize": "Belgeleri kesinleştir"
   },
@@ -545,7 +545,7 @@
     "loses": "Kaybeder",
     "nothing": "Hiçbiri",
     "refusals": {
-      "lastOwner": "Bir çalışma alanında en az bir sahip olmalıdır. Önce birini başka bir sahip yapın.",
+      "lastOwner": "Bir çalışma alanında en az bir sahip olmalı. Önce başka birini sahip yapın.",
       "ownerOnly": "Yalnızca bir sahip, sahip yapabilir ya da değiştirebilir."
     },
     "resend": "Yeniden gönder",
@@ -571,7 +571,7 @@
     "intro": "Roller, her kişinin neyi görebileceğini, değiştirebileceğini ve onaylayabileceğini belirler. Sunucu her birini uygular; yapay zekâ, çalıştığı kişinin yetkileriyle hareket eder.",
     "newRole": "Yeni özel rol",
     "create": "Rol oluştur",
-    "editTitle": "{name} düzenle",
+    "editTitle": "Düzenle: {name}",
     "members": "{count, plural, =0 {Kimse yok} one {# kişi} other {# kişi}}",
     "seesBank": "Tam banka numaralarını görür",
     "matrixTitle": "Her rolün neler yapabildiği",
@@ -611,11 +611,11 @@
       "bank_details": "banka bilgileri"
     },
     "hiddenHelp": {
-      "cost": "Satın alma fiyatları ve indiş maliyeti gizli görünür.",
+      "cost": "Satın alma fiyatları ve varış maliyeti gizli görünür.",
       "margin": "Marj ve kâr rakamları gizli görünür.",
       "supplier": "Tedarikçi adları gizli görünür.",
       "bank": "Tam banka numaraları maskeli kalır.",
-      "costs": "Satın alma fiyatları ve indiş maliyeti gizli görünür.",
+      "costs": "Satın alma fiyatları ve varış maliyeti gizli görünür.",
       "margins": "Marj ve kâr rakamları gizli görünür.",
       "supplier_identity": "Tedarikçi adları bir kodla değiştirilir.",
       "bank_details": "Banka numaraları maskeli kalır."
@@ -652,7 +652,7 @@
       "sales_order": "Satış siparişleri",
       "purchase_order": "Satın alma siparişleri",
       "cost_sheet": "Maliyet tabloları",
-      "freight": "Navlun teklifleri ve indiş maliyeti",
+      "freight": "Navlun teklifleri ve varış maliyeti",
       "customs_job": "Gümrük müşaviri işleri",
       "document": "Belgeler",
       "approval": "Onaylar",
@@ -712,23 +712,23 @@
     "series": {
       "shipment": "İhracat sevkiyatları",
       "import_shipment": "İthalat sevkiyatları",
-      "rfq": "Sorgular",
+      "rfq": "Talepler",
       "quotation": "Teklifler",
       "proforma": "Proforma faturalar",
       "sales_order": "Satış siparişleri",
       "purchase_order": "Satın alma siparişleri",
       "invoice": "Ticari faturalar",
-      "credit_note": "Kredi notları",
-      "debit_note": "Borç notları",
+      "credit_note": "Alacak dekontları",
+      "debit_note": "Borç dekontları",
       "packing_list": "Çeki listeleri",
       "shipping_instructions": "Gönderim talimatları",
       "vgm_declaration": "VGM beyanları",
       "coo_application": "Menşe şahadetnamesi başvuruları",
       "dg_declaration": "Tehlikeli madde beyanları",
       "insurance_declaration": "Sigorta beyanları",
-      "lc_presentation": "Akreditif sunumları",
+      "lc_presentation": "Akreditif ibrazları",
       "bill_of_exchange": "Poliçeler",
-      "bank_submission": "Banka sunumları",
+      "bank_submission": "Banka ibrazları",
       "price_list": "Fiyat listeleri"
     },
     "intro": "Her belgenin referansı nasıl oluşturulur. Numaralar asla tekrarlanmaz; bir seri her takvim ya da mali yılda yeniden başlayabilir.",
@@ -745,7 +745,7 @@
       "fiscal_year": "Her mali yıl"
     },
     "edit": "Seriyi düzenle",
-    "editTitle": "{name} numaralandırması",
+    "editTitle": "Numaralandırma: {name}",
     "drawerBody": "Yeni numaralar için desen değiştirin. Daha önce verilmiş numaralar olduğu gibi kalır.",
     "fields": {
       "template": "Şablon",
@@ -797,7 +797,7 @@
     "addCommon": "Yaygın bir koşul ekle",
     "newTerm": "Yeni ödeme koşulu",
     "create": "Ödeme koşulu oluştur",
-    "editTitle": "{name} düzenle",
+    "editTitle": "Düzenle: {name}",
     "drawerBody": "Ödemeyi toplamı %100 eden bölümlere ayırın. Cariler bir koşulu varsayılan olarak kullanır; belgeler bunu kopyalar.",
     "fields": {
       "name": "Ad",
@@ -872,7 +872,7 @@
       "base": "Temel birim",
       "restore": "Geri yükle",
       "restored": "{code} geri yüklendi",
-      "editTitle": "{code} düzenle",
+      "editTitle": "Düzenle: {code}",
       "archiveTitle": "{code} · {name} arşivlensin mi?",
       "archiveConfirm": "Girdiyi arşivle",
       "archiveBody": "Seçicilerde sunulmaz. Onu zaten kullanan kayıtlar bunu korur.",
@@ -1070,7 +1070,7 @@
     "imported": "{count, plural, one {# kur kaydedildi} other {# kur kaydedildi}}"
   },
   "packs": {
-    "intro": "Bir ülke paketi, bir ülkenin kimliklerini, beyannamelerini, teşvik programlarını ve tarihli kurallarını tutar. Ana paketiniz her zaman açıktır; gönderdiğiniz ülkelerin paketlerini açın.",
+    "intro": "Bir ülke paketi, bir ülkenin kimliklerini, beyannamelerini, teşvik programlarını ve tarihli kurallarını tutar. Ana paketiniz her zaman açıktır; sevkiyat yaptığınız ülkelerin paketlerini açın.",
     "readOnly": "Paketleri sahipler ve yöneticiler açar ya da kapatır.",
     "search": "Paketlerde ara",
     "searchPlaceholder": "Ülke ya da kod",
@@ -1116,7 +1116,7 @@
     "readOnly": "Tesisleri sahipler ve yöneticiler yönetir.",
     "add": "Tesis ekle",
     "addConfirm": "Tesis ekle",
-    "editTitle": "{name} düzenle",
+    "editTitle": "Düzenle: {name}",
     "actionsFor": "{name} için işlemler",
     "kinds": {
       "head_office": "Merkez ofis",
@@ -1407,7 +1407,7 @@
       "docs": "Belgeler",
       "customs": "Gümrük",
       "at_sea": "Denizde",
-      "arrived": "Varış yaptı",
+      "arrived": "Vardı",
       "payment": "Ödeme"
     },
     "providers": {
@@ -1430,7 +1430,7 @@
       "conditional": "Duruma göre"
     },
     "sides": {
-      "any": "Her iki taraf",
+      "any": "Herhangi bir taraf",
       "origin": "Çıkış tarafı",
       "destination": "Varış tarafı"
     },
@@ -1447,7 +1447,7 @@
     },
     "categories": {
       "chemicals": "Kimyasallar",
-      "pharma": "Eczacılık",
+      "pharma": "İlaç",
       "textiles": "Tekstil",
       "agri": "Tarım",
       "food": "Gıda",
@@ -1463,7 +1463,7 @@
       "plant_origin": "Bitkisel menşeli",
       "animal_origin": "Hayvansal menşeli",
       "food": "Gıda",
-      "pharma_api": "Eczacılık etken maddesi",
+      "pharma_api": "İlaç etken maddesi",
       "childrens_product": "Çocuk ürünü",
       "metal_scrap": "Metal hurda",
       "temperature_controlled": "Sıcaklık kontrollü"
@@ -1519,7 +1519,7 @@
       "removed": "Kaldırıldı"
     },
     "publish": {
-      "title": "Sürüm {version} yayımla",
+      "title": "Yayımla: sürüm {version}",
       "body": "Yeni ve açık sevkiyatlar bundan sonra bu sürümü kullanır. Önceden düzenlenmiş belgeler değişmez.",
       "changes": "v{from} sonrasındaki değişiklikler",
       "notes": "Ne değişti ve neden",
@@ -1552,7 +1552,7 @@
     },
     "rule": {
       "newTitle": "Yeni kural",
-      "editTitle": "{name} kuralını düzenle",
+      "editTitle": "Düzenle: {name}",
       "description": "Koşullar bir sevkiyatla eşleştiğinde bu belge gerekli olur.",
       "save": "Taslağa kaydet",
       "fields": {
@@ -1674,7 +1674,7 @@
     },
     "pendingAccount": "Hesap henüz onaylanmadı",
     "synced": "{when} senkronize edildi",
-    "connect": "{name} bağla",
+    "connect": "Bağla: {name}",
     "finish": "Bağlantıyı tamamla",
     "reconnect": "Yeniden bağla",
     "sync": "Şimdi senkronize et",
@@ -1712,13 +1712,13 @@
       "unlocode": "Limanın UN/LOCODE kodunu kullanın, ör. INNSA."
     },
     "company": {
-      "signatory_fields": "Her imzacının adı ve unvanı olmalı.",
-      "one_default": "Tam olarak bir imzacıyı varsayılan olarak işaretleyin.",
+      "signatory_fields": "Her imza yetkilisinin adı ve unvanı olmalı.",
+      "one_default": "Tam olarak bir imza yetkilisini varsayılan olarak işaretleyin.",
       "name": "İnsanların şirketi tanıdığı adı girin.",
       "legal_name": "Kayıtlı yasal adı girin.",
       "timezone": "{zone} tanıdığımız bir saat dilimi değil (Asia/Kolkata gibi bir IANA adı kullanın).",
       "fy_month": "Mali yılınızın başladığı ayı seçin.",
-      "trade_roles": "En az birini seçin: ihracatçı, ithalatçı ya da tüccar.",
+      "trade_roles": "En az birini seçin: ihracatçı, ithalatçı ya da transit ticaret.",
       "image_type": "Bir PNG ya da JPEG görsel yükleyin.",
       "image_size": "Görsel {kb} KB sınırını aşıyor."
     },
@@ -1868,8 +1868,8 @@
     "title": "Veri bölgesi",
     "meta": "Çalışma alanı barındırma bölgesi: {region}",
     "metaNone": "Verilerinizin barındırıldığı yer",
-    "empty": "Henüz yasal kuruluş yok.",
-    "entity": "Yasal kuruluş, ülke: {country}",
+    "empty": "Henüz tüzel kişilik yok.",
+    "entity": "Tüzel kişilik, ülke: {country}",
     "suggested": "Önerilen bölgeler: {regions}",
     "noSuggestion": "Bu ülke için önerilen bölge yok.",
     "mismatch": "Çalışma alanı barındırma bölgesi: {region}. Bu, önerilen bölgelerden ({regions}) biri değil. Yerel kurallarınızın farklı bir bölge gerektirip gerektirmediğini kontrol edin.",
@@ -1880,7 +1880,7 @@
   },
   "signing": {
     "title": "İmza sertifikası",
-    "help": "Bu imzacının anahtarını ve sertifikasını içeren bir PKCS#12 dosyası (.p12 veya .pfx). \"Dijital imzala\" ile sonlandırılan belgeler bununla imzalanır.",
+    "help": "Bu imza yetkilisinin anahtarını ve sertifikasını içeren bir PKCS#12 dosyası (.p12 veya .pfx). \"Dijital imzala\" ile kesinleştirilen belgeler bununla imzalanır.",
     "none": "İmza sertifikası yok",
     "loading": "İmza sertifikası yükleniyor…",
     "subject": "Konu",
@@ -1908,15 +1908,15 @@
     "saved": "İmza sertifikası kaydedildi",
     "readOnly": "Yalnızca ayarları yönetebilen kişiler imza sertifikalarını değiştirebilir.",
     "noAccess": "İmza sertifikalarına erişiminiz yok.",
-    "saveFirst": "Önce bu imzacıyı kaydedin, sonra imza sertifikası ekleyin.",
+    "saveFirst": "Önce bu imza yetkilisini kaydedin, sonra imza sertifikası ekleyin.",
     "errors": {
       "fileRequired": ".p12 veya .pfx dosyası seçin.",
       "fileType": "PKCS#12 dosyası seçin (.p12 veya .pfx).",
       "certificate_invalid": "Bu sertifika açılamadı - dosyayı ve parolayı kontrol edin",
       "certificate_expired": "Bu sertifikanın süresi dolmuş. Hâlâ geçerli olan bir sertifika yükleyin.",
-      "not_signatory": "Yalnızca bu imzacı ya da bir sahip onun adına imzalayabilir.",
-      "sign_requires_final": "Yalnızca sonlandırılmış bir belge imzalanabilir.",
-      "no_certificate": "Bu imzacının imza sertifikası yok."
+      "not_signatory": "Yalnızca bu imza yetkilisi ya da bir sahip onun adına imzalayabilir.",
+      "sign_requires_final": "Yalnızca kesinleştirilmiş bir belge imzalanabilir.",
+      "no_certificate": "Bu imza yetkilisinin imza sertifikası yok."
     },
     "summary": "İmza sertifikası: {holder} · geçerlilik sonu {date}",
     "unavailable": "İmza sertifikası kullanılamıyor"
@@ -1946,24 +1946,24 @@
     "restore": "Geri yükle",
     "restoreAria": "{name} ({day}) tatilini geri yükle",
     "source": {
-      "library": "Kütüphane",
+      "library": "Hazır takvim",
       "workspace": "Çalışma alanınız",
       "removed": "Çalışma alanınız tarafından kaldırıldı"
     },
     "added": "{day} tatil olarak eklendi",
     "removed": "{name} takvimden kaldırıldı",
-    "undone": "{day} kütüphane ayarına geri döndü",
+    "undone": "{day} hazır takvim ayarına geri döndü",
     "undoTitle": "{name} için bu değişiklik geri alınsın mı?",
-    "undoBody": "Gün kütüphane takvimine geri döner. Bunu kullanan son tarihler yeniden hesaplanır.",
+    "undoBody": "Gün hazır takvime geri döner. Bunu kullanan son tarihler yeniden hesaplanır.",
     "undoConfirm": "Değişikliği geri al",
     "restoreTitle": "{name} geri yüklensin mi?",
     "restoreBody": "Gün yeniden tatil sayılır. Bunu kullanan son tarihler yeniden hesaplanır.",
     "restoreConfirm": "Tatili geri yükle",
     "dialog": {
       "addTitle": "Tatil ekle",
-      "addBody": "{country} için. Duyurulmuş ya da kütüphanenin bilmediği bir tatili ekleyin.",
+      "addBody": "{country} için. Duyurulmuş ya da hazır takvimin bilmediği bir tatili ekleyin.",
       "addConfirm": "Tatili ekle",
-      "removeTitle": "{name} çalışma günü olarak işaretle",
+      "removeTitle": "Çalışma günü olarak işaretle: {name}",
       "removeBody": "{day}, çalışma alanınız için artık tatil sayılmaz. Gerekçe denetim günlüğünde tutulur.",
       "removeConfirm": "Takvimden kaldır",
       "day": "Tarih",
@@ -1995,7 +1995,7 @@
     "intro": "Her kuruluşun ülkesinin hangi e-fatura şemalarının geçerli olduğunu ve hangi tarihten itibaren geçerli olduğunu belirtin. Fatura kontrolleri ve son tarihler cevabınızı kullanır.",
     "readOnly": "Sahipler ve yöneticiler e-fatura cevaplarını değiştirir.",
     "noAccess": "E-faturayı görmek için çalışma alanı ayarlarına erişmeniz gerekir.",
-    "noEntities": "Henüz yasal kuruluş yok.",
+    "noEntities": "Henüz tüzel kişilik yok.",
     "noSchemes": "{country} için henüz e-fatura şeması yok.",
     "list": "{name} e-fatura şemaları",
     "issuedThrough": "Düzenlenme aracısı: {name}",
@@ -2020,7 +2020,7 @@
   },
   "drives": {
     "empty": "Bu çalışma alanı için henüz bulut sürücü yok.",
-    "cancel": "Vazgeç",
+    "cancel": "İptal",
     "states": {
       "connected": "Bağlı",
       "connecting": "Bağlantının tamamlanması bekleniyor",
@@ -2028,8 +2028,8 @@
       "not_connected": "Bağlı değil",
       "unavailable": "Henüz kullanılamıyor"
     },
-    "tileHelp": "Sevkiyatlarınızın son belgelerini şuraya kaydedin: {name}. Yükleme yaparken dosyaları oradan seçebilirsiniz.",
-    "connect": "{name} bağla",
+    "tileHelp": "Sevkiyatlarınızın kesinleşmiş belgelerini şuraya kaydedin: {name}. Yükleme yaparken dosyaları oradan seçebilirsiniz.",
+    "connect": "Bağla: {name}",
     "openAgain": "Oturum açmayı yeniden başlat",
     "reconnect": "Yeniden bağla",
     "finishHint": "Yeni sekmede {name} oturumunu tamamlayın. Bu sayfa kendiliğinden güncellenir.",
@@ -2058,7 +2058,7 @@
     },
     "save": {
       "title": "Bulut sürücü",
-      "description": "Bu sevkiyatın son belgeleri, kendi sürücünüze kaydedilir.",
+      "description": "Bu sevkiyatın kesinleşmiş belgeleri, kendi sürücünüze kaydedilir.",
       "action": "Sürücüye kaydet",
       "none": "Henüz bir sürücüye kaydedilmiş bir şey yok.",
       "openIntegrations": "Entegrasyonları aç",
@@ -2069,19 +2069,19 @@
       "scheduled": "Kaydediliyor: {provider}",
       "saved": "Kaydedildi: {provider} · senkronize edildi {when}",
       "keep": "Senkron tut",
-      "keepHint": "Bu sevkiyatın yeni son belgelerini otomatik olarak kaydet.",
+      "keepHint": "Bu sevkiyatın yeni kesinleşmiş belgelerini otomatik olarak kaydet.",
       "keepOn": "Senkronize tutuluyor",
       "keepOff": "Senkronizasyon kapalı",
       "failed": "{count, plural, one {# belge} other {# belge}} kaydedilemedi",
       "dialogTitle": "Belgeleri sürücünüze kaydedin",
-      "dialogDescription": "Yalnızca son belgeler kaydedilir. Sürücüdeki hiçbir şey değiştirilmez ya da silinmez.",
+      "dialogDescription": "Yalnızca kesinleşmiş belgeler kaydedilir. Sürücüdeki hiçbir şey değiştirilmez ya da silinmez.",
       "drive": "Sürücü",
       "where": "Belgeler şuraya gider: {provider}, {folder} / yıl / sevkiyat referansı.",
       "rootMissing": "Önce Entegrasyonlar bölümünde sevkiyatlar için klasörü seçin.",
       "submit": "Kaydet",
       "approvalNote": "Bir sevkiyatın ilk kaydı için onay gerekir.",
       "again": "Yeniden kaydet",
-      "nothingToSave": "Henüz kaydedilecek son belge yok.",
+      "nothingToSave": "Henüz kaydedilecek kesinleşmiş belge yok.",
       "upToDateToast": "Son belgelerin tümü zaten sürücünüzde."
     },
     "picker": {
@@ -2158,7 +2158,7 @@
       "keyPlaceholder": "Eşlenmedi",
       "ownerHelp": "Bu kaynaktan gelen yeni talepler bu kişiye atanır.",
       "enabled": "Bu kaynaktan potansiyel müşteri kabul et",
-      "cancel": "Vazgeç",
+      "cancel": "İptal",
       "save": "Kaydet",
       "submitCreate": "Kaynak ekle",
       "conflict": "Düzenlerken bu kaynak başka biri tarafından değiştirildi. Değişiklikleri görmek için yeniden yükleyin.",
@@ -2212,7 +2212,7 @@
     },
     "rotate": {
       "title": "İmza sırrı yenilensin mi?",
-      "body": "Yeni bir sır oluşturulur ve eski sır hemen çalışmaz. Kaynağın isteklerini imzaladığı her yerde güncelleyin.",
+      "body": "Yeni bir sır oluşturulur ve eski sır hemen geçersiz olur. Kaynağın isteklerini imzaladığı her yerde güncelleyin.",
       "confirm": "Sırrı yenile"
     },
     "archive": {

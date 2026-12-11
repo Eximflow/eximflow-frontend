@@ -52,7 +52,7 @@
     "connect": {
       "short": "E-posta ve WhatsApp",
       "title": "Sevkiyatların yaşadığı yerleri bağlayın",
-      "body": "Mesajların doğru ticarete düşmesi için e-posta kutunuzu ve WhatsApp'ınızı bağlayın. Onayınız olmadan hiçbir şey gönderilmez.",
+      "body": "Mesajların doğru ticari işleme düşmesi için e-posta kutunuzu ve WhatsApp'ınızı bağlayın. Onayınız olmadan hiçbir şey gönderilmez.",
       "needed": ""
     },
     "lanes": {
@@ -68,7 +68,7 @@
       "needed": ""
     },
     "registrations": {
-      "short": "Kayıtlar"
+      "short": "Tesciller"
     }
   },
   "company": {
@@ -81,7 +81,7 @@
     "roles": {
       "exporter": "İhracatçı",
       "importer": "İthalatçı",
-      "trader": "Toptan tüccar"
+      "trader": "Transit ticaret"
     },
     "address": "Kayıtlı adres",
     "country": "Ülke",
@@ -99,9 +99,9 @@
     "preview": "Nasıl yazdırılır",
     "previewDoc": "Proforma fatura",
     "previewFy": "Mali yıl {fy} · tutarlar {currency} cinsinden",
-    "registrations": "Kayıtlar",
+    "registrations": "Tescil kayıtları",
     "registrationsMeta": "{country} paketinin istediği bilgiler. Numaralar siz yazarken denetlenir.",
-    "saveRegistrations": "Kayıtları kaydet"
+    "saveRegistrations": "Tescilleri kaydet"
   },
   "bank": {
     "added": "{count, plural, one {# hesap eklendi} other {# hesap eklendi}}",
@@ -165,7 +165,7 @@
     "packs": "Bu hatların ihtiyaç duyduğu ülke paketleri:",
     "categories": {
       "chemicals": "Kimyasallar",
-      "pharma": "Eczacılık",
+      "pharma": "İlaç",
       "textiles": "Tekstil",
       "agri": "Tarım",
       "food": "Gıda",
@@ -186,7 +186,7 @@
       "docs": "Belgeler",
       "customs": "Gümrük",
       "at_sea": "Denizde",
-      "arrived": "Varış yaptı",
+      "arrived": "Vardı",
       "payment": "Ödeme"
     },
     "errors": {

@@ -29,7 +29,7 @@
   "row": {
     "unread": "Okunmamış",
     "messages": "{count, plural, one {# mesaj} other {# mesaj}}",
-    "held": "Tutuldu",
+    "held": "Bekletildi",
     "needsLinking": "Bağlanması gerekiyor",
     "archived": "Arşivlendi",
     "noSubject": "Konu yok",
@@ -68,12 +68,12 @@
     "payment_advice": "Ödeme bildirimi",
     "query": "Soru",
     "commitment": "Söz",
-    "complaint": "Şikayet",
+    "complaint": "Şikâyet",
     "other": "Diğer"
   },
   "empty": {
     "noInbox": "Henüz bir gelen kutusu bağlanmadı",
-    "noInboxBody": "Gmail, Outlook ya da WhatsApp bağlayın; alıcılar, tedarikçiler ve nakliye komisyoncularıyla yazışmalar ticarete göre sıralanmış olarak burada görünür.",
+    "noInboxBody": "Gmail, Outlook ya da WhatsApp bağlayın; alıcılar, tedarikçiler ve nakliye komisyoncularıyla yazışmalar ticari işlemlere göre sıralanmış olarak burada görünür.",
     "connect": "Bir gelen kutusu bağlayın",
     "all": "Yazışma yok",
     "needs_linking": "Bağlanması gereken bir şey yok",
@@ -99,7 +99,7 @@
     "link": "Bir sevkiyata ya da siparişe bağla",
     "reply": "Yanıtla",
     "short": {
-      "move": "taşı",
+      "move": "gezin",
       "archive": "arşivle",
       "read": "oku",
       "assign": "ata",
@@ -143,7 +143,7 @@
     "you": "Siz"
   },
   "held": {
-    "title": "Tutuldu: olası dolandırıcılık",
+    "title": "Bekletildi: olası dolandırıcılık",
     "body": "Bu yazışmada bir şey tutarsız olduğu için EximFlow onu tuttu.",
     "verify": "Telefonla doğrulayın",
     "openParty": "Cariyi aç",
@@ -153,7 +153,7 @@
     "noContact": "Bu cari için kayıtlı telefon numarası yok."
   },
   "message": {
-    "to": "Alıcı: {list}",
+    "to": "Kime: {list}",
     "cc": "Bilgi: {list}",
     "forwarded": "{by} tarafından iletildi · asıl gönderen {from}",
     "showFull": "Tüm mesajı göster",
@@ -170,7 +170,7 @@
     "recordPlaceholder": "Bir sevkiyat ya da sipariş seçin",
     "type": "Belge türü",
     "typeAuto": "EximFlow'un algılamasına izin verin",
-    "risky": "Tutuldu: {reason}",
+    "risky": "Bekletildi: {reason}",
     "notStored": "Saklanmadı, kaydedilemez"
   },
   "docTypes": {
@@ -204,10 +204,10 @@
       "completed": "Okundu",
       "needs_review": "İnceleme gerekiyor",
       "deferred": "Ertelendi: daha fazla bağlam bekleniyor",
-      "held": "Tutuldu"
+      "held": "Bekletildi"
     },
     "riskTitle": "Dolandırıcılık sinyalleri",
-    "heldTitle": "Tutuldu: bu yazışmadan hiçbir şey gönderilmez ya da kaydedilmez",
+    "heldTitle": "Bekletildi: bu yazışmadan hiçbir şey gönderilmez ya da kaydedilmez",
     "facts": "Söylediği şeyler",
     "showEvidence": "Mesajın bunu nerede söylediğini göster",
     "unverified": "Bunu mesajda bulamadı. Kontrol edin",
@@ -231,7 +231,7 @@
   },
   "promise": {
     "open": "Açık",
-    "fulfilled": "Tutuldu",
+    "fulfilled": "Yerine getirildi",
     "follow_up_proposed": "Takip önerildi",
     "overdue": "Geç",
     "cancelled": "İptal edildi"
@@ -277,7 +277,7 @@
   },
   "assign": {
     "title": "Yazışmayı ata",
-    "person": "Şuna ata",
+    "person": "Atanacak kişi",
     "nobody": "Kimse",
     "toMe": "Bana ata",
     "submit": "Ata",
@@ -294,7 +294,7 @@
     "title": "Yeni mesaj",
     "replyTitle": "Yanıtla",
     "channel": "Kanal",
-    "to": "Alıcı",
+    "to": "Kime",
     "noContacts": "Bu carinin henüz kişisi yok. Cari sayfasından bir kişi ekleyin.",
     "noAddress": "adres yok",
     "firstContact": "İlk mesaj",
@@ -309,7 +309,7 @@
     "fillRecord": "Kayıtta doldurun",
     "attachments": "Kayıttaki ekler",
     "noFiles": "Bu kayıtta belge yok.",
-    "size": "{max} içinden {used}",
+    "size": "{used} / {max}",
     "schedule": "Sonraya planla",
     "sendAt": "Gönderim zamanı",
     "scheduleHint": "En fazla 30 gün sonrası için.",
@@ -383,7 +383,7 @@
     "nextAtHint": "Bir hatırlatma alacaksınız.",
     "recent": "Bu kayıttaki son işlemler",
     "noRecord": "Bu yazışmanın henüz carisi ya da kaydı yok. Önce bağlayın.",
-    "submit": "{kind} kaydet",
+    "submit": "Kaydet: {kind}",
     "done": "{kind} kaydedildi",
     "reminderNote": "Bir takip hatırlatması ayarlandı.",
     "kinds": {
@@ -405,8 +405,8 @@
       "note": "Not"
     },
     "directions": {
-      "outbound": "Biz aradık",
-      "inbound": "Onlar aradı",
+      "outbound": "Biz ulaştık",
+      "inbound": "Onlar ulaştı",
       "internal": "Dahili"
     },
     "errors": {
@@ -469,7 +469,7 @@
     "previewMissing": "Örnek kayıtta yok: {fields}",
     "previewNote": "Örnek veriler. Yazma alanında kaydın kendi ayrıntıları doldurulur.",
     "realRecord": "Gerçek bir kayıtla önizleme",
-    "realRecordHint": "Tam olarak neyin taslaklanacağını görmek için bir kayıt seçin.",
+    "realRecordHint": "Taslağının nasıl hazırlanacağını tam olarak görmek için bir kayıt seçin.",
     "save": "Şablonu kaydet",
     "create": "Şablon oluştur",
     "saved": "“{name}” kaydedildi",
@@ -507,8 +507,8 @@
   },
   "searchShort": "Ara",
   "cases": {
-    "title": "Talepler",
-    "noun": "talep",
+    "title": "Destek kayıtları",
+    "noun": "destek kaydı",
     "search": "Numara ya da konuyla ara",
     "unassigned": "Atanmamış",
     "status": {
@@ -534,7 +534,7 @@
       "other": "Diğer"
     },
     "col": {
-      "ref": "Talep",
+      "ref": "Destek kaydı",
       "subject": "Konu",
       "party": "Cari",
       "category": "Kategori",
@@ -550,14 +550,14 @@
       "open": "Açık"
     },
     "list": {
-      "emptyTitle": "Henüz talep yok",
-      "emptyBody": "Bir talebi ya da şikayeti çözülene kadar izlemek için Gelen Kutusu'ndaki bir yazışmadan talep açın.",
+      "emptyTitle": "Henüz destek kaydı yok",
+      "emptyBody": "Bir talebi ya da şikâyeti çözülene kadar izlemek için Gelen Kutusu'ndaki bir yazışmadan destek kaydı açın.",
       "openInbox": "Gelen Kutusu'na git"
     },
     "open": {
       "action": "Talep aç",
       "title": "Talep aç",
-      "description": "Bu yazışmayı bir sahip, öncelik ve vade zamanıyla bir talep olarak izleyin.",
+      "description": "Bu yazışmayı bir sahip, öncelik ve vade zamanıyla bir destek kaydı olarak izleyin.",
       "category": "Kategori",
       "priority": "Öncelik",
       "subject": "Konu",
@@ -570,8 +570,8 @@
       "chipLabel": "{ref} talebini aç"
     },
     "record": {
-      "screen": "Talep",
-      "noun": "talep",
+      "screen": "Destek kaydı",
+      "noun": "destek kaydı",
       "overview": "Genel bakış",
       "tasks": "Görevler",
       "files": "Dosyalar",
@@ -584,10 +584,10 @@
       "due": "Vade",
       "category": "Kategori",
       "opened": "Açıldı",
-      "closedBanner": "Bu talep kapatıldı. Değiştirmek için yeniden açın.",
-      "readOnly": "Rolünüz talepleri görebilir ama değiştiremez.",
+      "closedBanner": "Bu destek kaydı kapatıldı. Değiştirmek için yeniden açın.",
+      "readOnly": "Rolünüz destek kayıtlarını görebilir ama değiştiremez.",
       "moved": "{ref} artık {status}",
-      "back": "Talepler"
+      "back": "Destek kayıtları"
     },
     "move": {
       "waiting_on_party": "Cariyi bekle",
@@ -599,7 +599,7 @@
     },
     "resolve": {
       "title": "{ref} talebini çöz",
-      "description": "Ne yapıldığını yazın. Not talepte kalır.",
+      "description": "Ne yapıldığını yazın. Not destek kaydıte kalır.",
       "note": "Ne yapıldı",
       "placeholder": "Düzeltilmiş konşimento taslağı v2 alıcıya gönderildi",
       "required": "Çözmeden önce ne yapıldığını yazın",
@@ -625,20 +625,20 @@
       },
       "conversation": "Bağlı yazışma",
       "openConversation": "Yazışmayı aç",
-      "noConversation": "Bu talep bir yazışmadan açılmadı."
+      "noConversation": "Bu destek kaydı bir yazışmadan açılmadı."
     },
     "settings": {
-      "tab": "Talepler",
+      "tab": "Destek kayıtları",
       "title": "Yanıt hedefleri",
       "description": "Ekibin, önceliğe göre bir talebe yanıt vermek için kaç saati olduğu. Yeni bir talebin vadesi bunlardan belirlenir.",
       "hours": "Saat",
-      "hoursFor": "{priority} talepler için yanıt hedefi, saat olarak",
+      "hoursFor": "{priority} destek kayıtları için yanıt hedefi, saat olarak",
       "save": "Hedefleri kaydet",
       "saved": "Yanıt hedefleri kaydedildi",
       "readOnly": "Yanıt hedeflerini yalnızca ayarları yöneten kişiler değiştirebilir.",
       "range": "1 ile 1.440 arasında tam saatler kullanın",
       "required": "Saati girin",
-      "hint": "Bundan sonra açılan ya da yeniden önceliklendirilen talepler için geçerlidir."
+      "hint": "Bundan sonra açılan ya da yeniden önceliklendirilen destek kayıtları için geçerlidir."
     }
   },
   "interaction": {
@@ -649,7 +649,7 @@
     "archivedToast": "{kind} arşivlendi",
     "saved": "{kind} güncellendi",
     "save": "Değişiklikleri kaydet",
-    "editTitle": "{kind} düzenle",
+    "editTitle": "Düzenle: {kind}",
     "showArchived": "Arşivlenenleri göster",
     "outcome": "Sonuç: {outcome}",
     "next": "Sonraki adım: {step}",
@@ -661,11 +661,11 @@
       "changed": "Siz açtıktan sonra biri bunu değiştirdi. Kapatıp yeniden deneyin.",
       "archived": "Bu kaldırıldı. Hakkında hiçbir şey değiştirilemez."
     },
-    "editLabel": "{kind} düzenle ({date})",
-    "archiveLabel": "{kind} arşivle ({date})",
+    "editLabel": "Düzenle: {kind} ({date})",
+    "archiveLabel": "Arşivle: {kind} ({date})",
     "openRecordLabel": "{kind} ({date}) için {record} aç",
     "confirmTitle": "Bu {kind} arşivlensin mi?",
     "confirmBody": "Her listeden çıkar ve geri getirilemez. Varsa takip görevi olduğu gibi kalır.",
-    "confirmAction": "{kind} arşivle"
+    "confirmAction": "Arşivle: {kind}"
   }
 }

@@ -36,7 +36,7 @@
     "open": "Açık",
     "in_progress": "Devam ediyor",
     "waiting_external": "Başkalarını bekliyor",
-    "blocked": "Engelli",
+    "blocked": "Engellendi",
     "done": "Tamamlandı",
     "cancelled": "İptal edildi"
   },
@@ -71,7 +71,7 @@
   "quick": {
     "urgent": "Acil ve yüksek",
     "week": "Bu hafta vadesi dolan",
-    "blocked": "Engelli ya da bekleyen",
+    "blocked": "Engellenen ya da bekleyen",
     "ai": "Yapay zekâdan"
   },
   "fields": {
@@ -110,7 +110,7 @@
     "due": "Vade tarihini değiştir",
     "select": "Görevi seç",
     "short": {
-      "move": "taşı",
+      "move": "gezin",
       "complete": "tamamla",
       "open": "aç",
       "assign": "ata",
@@ -145,7 +145,7 @@
     "priorityApply": "{count, plural, one {Önceliği ayarla} other {# görevin önceliğini ayarla}}"
   },
   "board": {
-    "label": "Göreve göre görevler",
+    "label": "Duruma göre görevler",
     "empty": "Görev yok",
     "readOnly": "Rolünüz görevleri değiştiremez."
   },
@@ -229,7 +229,7 @@
   },
   "anchorsShort": {
     "booking_confirmed": "Rezervasyon",
-    "si_cutoff": "SI",
+    "si_cutoff": "Yükleme talimatı (SI)",
     "vgm_cutoff": "VGM",
     "cy_cutoff": "CY",
     "etd": "ETD",
@@ -263,7 +263,7 @@
     "description": "Açıklama",
     "stepsTitle": "Adımlar",
     "stepTitle": "Görev",
-    "anchor": "Şuradan sayılır",
+    "anchor": "Referans tarih",
     "offset": "Gün",
     "hour": "Saat",
     "shipmentOwner": "Sevkiyat sahibi",
