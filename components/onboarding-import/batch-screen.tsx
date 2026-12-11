@@ -34,7 +34,7 @@ export function BatchScreen({ id }: { id: string }) {
         ) : isApiError(batch.error) && batch.error.code === "onboarding_import_not_found" ? (
           <div role="status" data-testid="onboarding-import-not-found" className="flex flex-col items-center gap-2 px-6 py-16 text-center">
             <div className="text-[15px] font-semibold text-ink">{tx("batch.notFoundTitle")}</div>
-            <p className="m-0 max-w-sm text-[13px] text-ink-4">{tx("batch.notFoundBody")}</p>
+            <p className="m-0 max-w-sm text-[13px] text-ink-3">{tx("batch.notFoundBody")}</p>
             <Link href={BATCHES_HREF} className="hit-y text-[13px] font-medium text-action hover:underline">
               {tx("batch.done")}
             </Link>

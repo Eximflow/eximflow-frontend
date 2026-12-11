@@ -90,7 +90,7 @@ function Batches() {
                 <Link href={batchHref(b.id)} className="grid items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-subtle md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.8fr)_120px]">
                   <span className="min-w-0">
                     <span className="block truncate text-[13.5px] font-medium text-ink">{title(b)}</span>
-                    <span className="block text-[12px] text-ink-4">{tx("list.created", { when: formatRelative(b.created_at) })}</span>
+                    <span className="block text-[12px] text-ink-3">{tx("list.created", { when: formatRelative(b.created_at) })}</span>
                   </span>
                   <span className="text-[12.5px] text-ink-3">{tx("list.filesRead", { read: b.files.read, total: b.files.total })}</span>
                   <span className="text-[12.5px] text-ink-3">{tx("list.toReview", { count: formatNumber(b.proposals.proposed) })}</span>

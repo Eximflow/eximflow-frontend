@@ -43,14 +43,14 @@ function Loaded({ id }: { id: string }) {
         <div data-testid="onboarding-import-ai-off">
           <Callout tone="info">
             <p className="m-0">{tx("ai.off")}</p>
-            {why && <p className="m-0 mt-0.5 text-ink-4">{why}</p>}
+            {why && <p className="m-0 mt-0.5 text-ink-3">{why}</p>}
           </Callout>
         </div>
       )}
       {closed ? <Callout tone="info">{tx("batch.finishedNote")}</Callout> : <UploadPanel batchId={id} knownIds={new Set(files.items.map((f) => f.id))} />}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="m-0 text-[14px] font-semibold text-ink">
-          {tx("files.heading")} <span className="font-normal text-ink-4">{tx("list.filesRead", { read: batch.files.read, total: batch.files.total })}</span>
+          {tx("files.heading")} <span className="font-normal text-ink-3">{tx("list.filesRead", { read: batch.files.read, total: batch.files.total })}</span>
         </h2>
         <FinishControl batch={batch} />
       </div>
@@ -101,7 +101,7 @@ function FinishControl({ batch }: { batch: { id: string; version: number; status
   return (
     <div className="flex flex-col items-end gap-1">
       <div className="flex items-center gap-2.5">
-        {batch.reading && <span className="text-[12.5px] text-ink-4">{tx("batch.finishWait")}</span>}
+        {batch.reading && <span className="text-[12.5px] text-ink-3">{tx("batch.finishWait")}</span>}
         <Button size="sm" variant="secondary" disabled={batch.reading} loading={closer.isPending} onClick={() => void finish()}>
           {tx("batch.finish")}
         </Button>
@@ -147,7 +147,7 @@ function FileRow({ file, batchId }: { file: OnboardingFile; batchId: string }) {
         <Icon size={15} className="shrink-0 text-ink-4" />
         <span className="min-w-0">
           <span className="block truncate text-[13.5px] font-medium text-ink">{file.filename}</span>
-          <span className="block text-[12px] text-ink-4">
+          <span className="block text-[12px] text-ink-3">
             {formatBytes(file.size_bytes, locale)}
             {file.page_count ? ` · ${tx("files.pages", { count: file.page_count })}` : ""}
           </span>
@@ -158,7 +158,7 @@ function FileRow({ file, batchId }: { file: OnboardingFile; batchId: string }) {
           {label}
         </StatusLabel>
         {sentence && <span className="text-[12.5px] leading-[18px] text-ink-3">{sentence}</span>}
-        {file.status === "needs_manual" && !unclearSheet && file.reason !== "ai_off" && file.reason !== "budget_reached" && <span className="text-[12.5px] leading-[18px] text-ink-4">{tx("file.needsManualHint")}</span>}
+        {file.status === "needs_manual" && !unclearSheet && file.reason !== "ai_off" && file.reason !== "budget_reached" && <span className="text-[12.5px] leading-[18px] text-ink-3">{tx("file.needsManualHint")}</span>}
         {openError && (
           <span role="alert" className="text-[12.5px] text-block-ink">
             {openError}

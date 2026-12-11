@@ -24,7 +24,7 @@ export function OnboardingImportEntry({ variant = "card" }: { variant?: "card" |
         <IconUpload size={16} />
       </span>
       <span className="text-[14px] font-semibold text-ink">{tx("entry.title")}</span>
-      <span className="text-[12.5px] leading-[18px] text-ink-4">{tx("entry.body")}</span>
+      <span className="text-[12.5px] leading-[18px] text-ink-3">{tx("entry.body")}</span>
       <span className="mt-auto inline-flex items-center gap-1 text-[12.5px] font-medium text-action">
         {tx("entry.open")}
         <IconArrowRight size={12} className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />

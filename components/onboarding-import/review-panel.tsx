@@ -20,7 +20,7 @@ export function ReviewPanel({ batch }: { batch: OnboardingImport }) {
           ))}
         </ul>
       )}
-      {batch.reading && <p className="m-0 text-[12.5px] text-ink-4">{tx("review.reading")}</p>}
+      {batch.reading && <p className="m-0 text-[12.5px] text-ink-3">{tx("review.reading")}</p>}
     </section>
   );
 }
