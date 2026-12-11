@@ -4,16 +4,25 @@
 import ai from "./ai.json";
 import auth from "./auth.json";
 import common from "./common.json";
+import customs from "./customs.json";
 import data from "./data.json";
 import documents from "./documents.json";
 import home from "./home.json";
 import inbox from "./inbox.json";
+import lc from "./lc.json";
+import money from "./money.json";
 import onboarding from "./onboarding.json";
+import parties from "./parties.json";
 import patterns from "./patterns.json";
 import portals from "./portals.json";
 import print from "./print.json";
+import proceeds from "./proceeds.json";
+import products from "./products.json";
+import purchasing from "./purchasing.json";
 import purser from "./purser.json";
 import reports from "./reports.json";
+import risk from "./risk.json";
+import sales from "./sales.json";
 import settings from "./settings.json";
 import shell from "./shell.json";
 import shipmentOps from "./shipment-ops.json";
@@ -25,16 +34,25 @@ const catalogue = {
   ai,
   auth,
   common,
+  customs,
   data,
   documents,
   home,
   inbox,
+  lc,
+  money,
   onboarding,
+  parties,
   patterns,
   portals,
   print,
+  proceeds,
+  products,
+  purchasing,
   purser,
   reports,
+  risk,
+  sales,
   settings,
   shell,
   "shipment-ops": shipmentOps,
