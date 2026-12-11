@@ -231,6 +231,7 @@ const LOANWORD_GLOBAL = new Map<string, string>([
   ["swıft", "SWIFT, the bank identifier standard"],
   ["solas", "SOLAS, the safety of life at sea convention"],
   ["ıspm", "ISPM 15, the wood packing standard"],
+  ["edpms", "EDPMS, the Reserve Bank of India export data system code"],
   ["ıncoterm", "Incoterms, the trade term used as written"],
   ["abcu", "container number example, ABCU 123456 5"],
   ["whatsapp", "WhatsApp product name"],

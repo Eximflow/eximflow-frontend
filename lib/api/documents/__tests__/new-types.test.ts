@@ -8,7 +8,7 @@ import { COMPOSE_TYPES, PACK_DOC_TYPES, composeSubject, fixHref, offeredTypes, p
 
 const IN_ONLY = ["EVD", "CB_AUTH", "AD_LETTER"];
 const EVERYWHERE = ["CUSTOMS_INV", "SLI", "NON_HAZ", "NWPD"];
-const types = (list: { type: string }[]) => list.map((c) => c.type);
+const types = (list: readonly { type: string }[]) => list.map((c) => c.type);
 
 beforeEach(() => {
   setApiMode("mock");

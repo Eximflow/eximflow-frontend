@@ -289,6 +289,7 @@ const ALLOWED_LATIN_WORDS = new Set<string>([
   "IATA",
   "SOLAS",
   "ISPM",
+  "EDPMS",
   "SWIFT",
   "IGST",
   "COFINS",

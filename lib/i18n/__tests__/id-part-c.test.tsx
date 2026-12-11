@@ -340,6 +340,8 @@ const SHARED_WORDS: Record<string, string> = {
   "IATA": "air transport code",
   "SOLAS": "safety convention code",
   "ISPM": "wood packing standard",
+  "IRM": "inward remittance code used by Indian banks",
+  "EDPMS": "the Reserve Bank of India export data system, a code",
   "EmS": "dangerous goods code",
   "PG": "packing group code",
   "ABCU": "container number prefix",

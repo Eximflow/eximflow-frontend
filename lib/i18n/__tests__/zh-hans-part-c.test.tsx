@@ -244,7 +244,7 @@ function structure(nodes: IcuNode[]): string[] {
 const LATIN_ALLOWED = new Set([
   // Shipping and trade codes
   "AI", "AWB", "BIC", "BL", "CBM", "CIM", "CIF", "CMR", "CSC", "CY", "DG", "DGD", "EC", "EmS", "ETA", "ETD", "FCL",
-  "FOB", "HC", "HS", "IGST", "IMDG", "IMO", "ISO", "ISPM", "KRA", "LCL", "LR", "PIN", "PRN", "PG", "SDS", "SI",
+  "FOB", "HC", "HS", "IGST", "IMDG", "IMO", "IRM", "EDPMS", "ISO", "ISPM", "KRA", "LCL", "LR", "PIN", "PRN", "PG", "SDS", "SI",
   "SOLAS", "TEU", "UN", "VGM", "ARN", "CAS", "ADR", "IPI", "PIS", "COFINS", "ICMS", "MST", "RoDTEP", "RoSCTL",
   "EPCG", "II", "III", "Incoterm", "Incoterms", "KYC", "ABCU", "Advance", "Authorisation", "Duty", "drawback",
   "Apostille", "MCP", "Rheinwerk", "E-way", "way", "bill", "VI", "R1", "G1",
