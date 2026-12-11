@@ -35,12 +35,41 @@ import {
   type DocumentSet,
   type DocumentSetItem,
   type DocumentSetPurpose,
+  type DocumentSetSendResult,
 } from "@/lib/api/documents";
 import { lcCoverage, moveItem, notFinal, renumber, setActions, setTotals, suggestedOrder, validateItems } from "@/lib/api/documents/logic";
+import { rememberUndo, UndoChip } from "@/components/messages/undo";
 import { docTitle, useDocT, useErrorCopy, useTypeNames } from "./shared";
 
 const PURPOSES: DocumentSetPurpose[] = ["bank_presentation", "buyer", "customs_broker", "insurer", "other"];
 const SET_TONE = { draft: "neutral", merged: "info", awaiting_approval: "warn", sent: "ok" } as const;
+
+/** Codes the backend answers set writes with; each has its own sentence in `sets.errors.*`. */
+const SET_ERROR_CODES = ["set_document_foreign", "set_item_duplicate", "set_not_merged", "set_has_drafts", "set_item_outdated", "set_item_not_pdf", "set_document_cost_bearing", "set_archived", "set_merge_failed", "pdf_unavailable", "channel_unavailable", "set_sent"] as const;
+type SetErrorCode = (typeof SET_ERROR_CODES)[number];
+/** Older mock spellings that existing mock tests still pin (follow-up: move the mock to the backend codes). */
+const SET_CODE_ALIAS: Record<string, SetErrorCode> = { not_merged: "set_not_merged", documents_not_final: "set_has_drafts" };
+
+/**
+ * One sentence for a failed set call: our own words for each code (`set_has_drafts` and friends name the documents
+ * the server lists in `document_ids`), else the shared error copy.
+ */
+function useSetErrorText(label: (documentId: string) => string = () => ""): (e: unknown) => string {
+  const t = useDocT();
+  const errorText = useErrorCopy();
+  return (e) => {
+    let raw = isApiError(e) ? e.code : undefined;
+    if (raw === "invalid_items") {
+      const problems = isApiError(e) && Array.isArray(e.problem.details?.items) ? (e.problem.details.items as { problem?: string }[]) : [];
+      raw = problems.some((p) => p.problem === "duplicate") ? "set_item_duplicate" : "set_document_foreign";
+    }
+    const code = raw ? (SET_CODE_ALIAS[raw] ?? raw) : undefined;
+    if (!code || !(SET_ERROR_CODES as readonly string[]).includes(code)) return errorText(e);
+    const ids = isApiError(e) && Array.isArray(e.problem.details?.document_ids) ? (e.problem.details.document_ids as string[]) : [];
+    const list = ids.map(label).filter(Boolean).join(", ");
+    return t(`sets.errors.${code as SetErrorCode}`, { list: list || t("sets.errors.someDocuments") });
+  };
+}
 
 export function DocumentSetScreen({ id }: { id: string }) {
   const t = useDocT();
@@ -86,7 +115,6 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const t = useDocT();
   const router = useRouter();
   const toast = useToast();
-  const errorText = useErrorCopy();
   const typeName = useTypeNames();
   const canWrite = usePermission("documents:write");
   const docs = useDocuments({ shipment_id: shipmentId }, { limit: 100 });
@@ -108,13 +136,25 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const [archiving, setArchiving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<number | null>(null);
+  // Items changed after the set was merged: the merged file shows the old list until it is merged again.
+  const [changedAfterMerge, setChangedAfterMerge] = useState(false);
 
   const title = name || t("sets.screen.title");
   useBreadcrumb(title);
   const actions = set ? setActions({ ...set, items }) : { edit: true, merge: false, send: false, archive: false };
-  const editable = canWrite && actions.edit;
+  // The backend lets a sent set change (it goes back to draft); only an archived set or one held for approval is locked.
+  const canEdit = !set || (!set.archived_at && set.status !== "awaiting_approval");
+  const editable = canWrite && canEdit;
   const current = docs.items.filter((d) => d.is_current && !d.archived_at && d.document_type_code !== "OTHER");
   const docById = useMemo(() => new Map(docs.items.map((d) => [d.id, d])), [docs.items]);
+  const labelOf = (id: string) => {
+    const d = docById.get(id);
+    if (d) return docTitle(typeName(d.document_type_code), d);
+    const it = set?.items.find((i) => i.document_id === id);
+    return it ? docTitle(typeName(it.document_type_code), { doc_number: it.doc_number, original_filename: "" }) : "";
+  };
+  const errorText = useSetErrorText(labelOf);
+  const stale = changedAfterMerge || (!!set && set.status === "draft" && !!set.merged_at) || items.some((i) => i.out_of_date);
   const pending = notFinal(items);
   const totals = setTotals(items);
   const coverage = lcRequired ? lcCoverage(items, lcRequired) : null;
@@ -124,11 +164,12 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const change = (next: Item[]) => {
     setItems(renumber(next));
     setDirty(true);
+    if (set?.status === "merged" || set?.status === "sent") setChangedAfterMerge(true);
   };
   const toggle = (d: DocumentRead) => {
     if (!editable) return;
     if (items.some((i) => i.document_id === d.id)) change(items.filter((i) => i.document_id !== d.id));
-    else change([...items, { document_id: d.id, document_type_code: d.document_type_code, doc_number: d.doc_number, position: items.length + 1, originals: 1, copies: 0, page_count: d.page_count, final: !!d.locked_at }]);
+    else change([...items, { document_id: d.id, document_type_code: d.document_type_code, doc_number: d.doc_number, position: items.length + 1, originals: 1, copies: 0, page_count: d.page_count, final: !!d.locked_at, changed_fields: [], out_of_date: false }]);
   };
   const move = (from: number, to: number) => {
     if (to < 0 || to >= items.length || from === to) return;
@@ -161,13 +202,15 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   };
 
   const doMerge = async () => {
-    if (dirty && !(await save())) return;
+    let target = set;
+    if (dirty) target = await save();
+    if (!target) return;
     try {
-      await merge.mutateAsync();
+      await merge.mutateAsync(target.version);
+      setChangedAfterMerge(false);
       toast(t("sets.screen.merged", { name }), { tone: "ok" });
     } catch (e) {
-      const ids = isApiError(e) ? ((e.problem.details?.document_ids as string[] | undefined) ?? []) : [];
-      setProblem(ids.length ? t("sets.screen.notFinal", { list: ids.map((x) => docTitle(typeName(docById.get(x)?.document_type_code), docById.get(x) ?? { doc_number: null, original_filename: "" })).join(", ") }) : errorText(e));
+      setProblem(errorText(e));
     }
   };
 
@@ -200,14 +243,22 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
               {t("sets.screen.archive")}
             </Button>
           )}
-          {set && canWrite && (set.status === "draft" || set.status === "merged") && (
-            <Button variant={set.status === "merged" && !dirty ? "secondary" : "primary"} onClick={doMerge} loading={merge.isPending} disabled={!items.length || pending.length > 0} title={pending.length ? t("sets.screen.mergeBlocked", { count: pending.length }) : undefined}>
-              {set.status === "merged" && !dirty ? t("sets.screen.mergeAgain") : t("sets.screen.merge")}
+          {set && canWrite && canEdit && (
+            <Button variant={set.status === "merged" && !stale && !dirty ? "secondary" : "primary"} onClick={doMerge} loading={merge.isPending || create.isPending || update.isPending} disabled={!items.length || (purpose === "bank_presentation" && pending.length > 0)} title={purpose === "bank_presentation" && pending.length ? t("sets.screen.mergeBlocked", { count: pending.length }) : undefined}>
+              {set.status === "merged" && !stale && !dirty ? t("sets.screen.mergeAgain") : t("sets.screen.merge")}
             </Button>
           )}
-          {set && canWrite && actions.send && !dirty && (
-            <Button variant="primary" icon={<IconSend size={14} />} onClick={() => setSending(true)}>
-              {t("sets.screen.send")}
+          {set && canWrite && canEdit && (
+            <Button
+              variant="primary"
+              icon={<IconSend size={14} />}
+              onClick={() => setSending(true)}
+              disabled={(set.status !== "merged" && set.status !== "sent") || dirty || stale}
+              title={(set.status !== "merged" && set.status !== "sent") || dirty || stale ? t("sets.screen.sendNeedsMerge") : undefined}
+              aria-label={t("sets.screen.sendTo", { recipient: set.recipient_name ?? t("sets.screen.recipientUnknown") })}
+              className="max-w-full"
+            >
+              <span className="block max-w-[16rem] truncate max-sm:max-w-[10rem]">{t("sets.screen.sendTo", { recipient: set.recipient_name ?? t("sets.screen.recipientUnknown") })}</span>
             </Button>
           )}
           {set?.status === "awaiting_approval" && (
@@ -217,10 +268,16 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
           )}
         </span>
       </div>
-      {set && !actions.edit && (
+      {set && !canEdit && (
         <p role="status" className="m-0 flex items-center gap-2 border-b border-warn-line bg-warn-tint px-4 py-2 text-[13px] text-warn-ink md:px-5">
           <IconLock size={13} />
           {set.archived_at ? t("guards.archived") : t("sets.screen.locked")}
+        </p>
+      )}
+      {set && stale && (
+        <p role="status" className="m-0 flex items-center gap-2 border-b border-warn-line bg-warn-tint px-4 py-2 text-[13px] text-warn-ink md:px-5">
+          <IconAlert size={13} />
+          {t("sets.screen.staleMerge")}
         </p>
       )}
       {problem && (
@@ -379,11 +436,11 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
               </ul>
             </section>
           )}
-          <MergedPanel set={set} pending={pending.map((x) => docTitle(typeName(docById.get(x)?.document_type_code), docById.get(x) ?? { doc_number: null, original_filename: "" }))} dirty={dirty} />
+          <MergedPanel set={set} pending={purpose === "bank_presentation" ? pending.map((x) => docTitle(typeName(docById.get(x)?.document_type_code), docById.get(x) ?? { doc_number: null, original_filename: "" })) : []} dirty={dirty || stale} />
         </aside>
       </main>
 
-      {sending && set && <SendSetDialog set={set} defaultParty={recipient} onClose={() => setSending(false)} />}
+      {sending && set && <SendSetDialog set={set} defaultParty={set.recipient_party_id ?? recipient} onClose={() => setSending(false)} />}
       {archiving && set && (
         <ArchiveDialog
           open
@@ -411,7 +468,7 @@ function MergedPanel({ set, pending, dirty }: { set: DocumentSet | null; pending
   return (
     <section aria-label={t("sets.screen.mergedTitle")} className="flex flex-col gap-3 rounded-card border border-hairline bg-panel p-4 shadow-raise">
       <h2 className="m-0 text-[13.5px] font-semibold">{t("sets.screen.mergedTitle")}</h2>
-      {set?.merged_document_id && !dirty ? (
+      {set?.merged_document_id && set.status !== "draft" && !dirty ? (
         merged.data ? (
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3 rounded-control border border-line-soft bg-subtle p-3">
@@ -459,30 +516,64 @@ function MergedPanel({ set, pending, dirty }: { set: DocumentSet | null; pending
 
 function SendSetDialog({ set, defaultParty, onClose }: { set: DocumentSet; defaultParty: string; onClose: () => void }) {
   const t = useDocT();
-  const toast = useToast();
-  const router = useRouter();
-  const errorText = useErrorCopy();
+  const errorText = useSetErrorText();
   const send = useSendDocumentSet(set.id);
   const [q, setQ] = useState("");
   const parties = useParties(q);
   const [party, setParty] = useState(defaultParty);
   const contacts = useContacts(party || null);
   const [picked, setPicked] = useState<string[] | null>(null);
-  const [channel, setChannel] = useState<"email" | "portal">("email");
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<DocumentSetSendResult | null>(null);
+  const [firstContact, setFirstContact] = useState<{ id: string; name: string }[] | null>(null);
   const chosen = picked ?? (contacts.data ?? []).filter((c) => c.is_primary).map((c) => c.id);
   const options = useMemo<Option[]>(() => (parties.data ?? []).map((p) => ({ value: p.id, label: p.name, hint: p.country ?? undefined })), [parties.data]);
-  const run = async () => {
+  const partyName = options.find((o) => o.value === party)?.label ?? (party === set.recipient_party_id ? set.recipient_name : null);
+  const run = async (confirm = false) => {
+    setError(null);
     if (!party) return setError(t("findings.recipientRequired"));
+    if (chosen.length === 0) return setError(t("sets.screen.contactsRequired"));
     try {
-      await send.mutateAsync({ recipient_party_id: party, recipient_contact_ids: chosen, channel, note: note.trim() || null });
-      toast(t("sets.screen.sentForApproval", { name: set.name }), { tone: "ok", action: { label: t("findings.openApprovals"), onClick: () => router.push("/approvals") } });
-      onClose();
+      // Email only: the customer-portal channel isn't available yet.
+      const sent = await send.mutateAsync({ recipient_party_id: party, recipient_contact_ids: chosen, channel: "email", note: note.trim() || null, confirm_first_contact: confirm });
+      rememberUndo(sent.outbox_item_id, sent.undo_until);
+      setFirstContact(null);
+      setResult(sent);
     } catch (e) {
-      setError(errorText(e));
+      // The backend has never written to these contacts: show who, and send again once the person confirms.
+      if (isApiError(e) && e.code === "first_contact_unconfirmed") setFirstContact(((e.problem.details?.contacts as { id: string; name: string }[] | undefined) ?? []).map((c) => ({ id: c.id, name: c.name })));
+      else setError(errorText(e));
     }
   };
+  if (result) {
+    const recipient = result.party_name ?? partyName ?? t("sets.screen.recipientUnknown");
+    return (
+      <Dialog
+        open
+        onClose={onClose}
+        size="md"
+        title={t("sets.screen.sendResultTitle")}
+        footer={
+          <Button variant="primary" onClick={onClose}>
+            {t("sets.screen.sendResultClose")}
+          </Button>
+        }
+      >
+        <div role="status" className="flex flex-col gap-2 px-5 py-4 text-[13.5px]">
+          <p className="m-0 font-medium text-ink">{t(`sets.sendState.${result.status}`, { recipient, error: result.error ?? t("sets.sendState.failedNoReason") })}</p>
+          <p className="m-0 text-ink-3">{t("sets.screen.sendResultRecipient", { recipient })}</p>
+          <p className="m-0 text-ink-3">{t("sets.screen.sendResultStatus", { status: result.status_label })}</p>
+          <UndoChip outboxItemId={result.outbox_item_id} status={result.status} />
+          {result.approval_id && (
+            <Link href="/approvals" className="self-start font-medium text-action hover:underline">
+              {t("findings.openApprovals")}
+            </Link>
+          )}
+        </div>
+      </Dialog>
+    );
+  }
   return (
     <Dialog
       open
@@ -495,8 +586,8 @@ function SendSetDialog({ set, defaultParty, onClose }: { set: DocumentSet; defau
           <Button variant="secondary" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" onClick={run} loading={send.isPending}>
-            {t("sets.screen.sendConfirm")}
+          <Button variant="primary" onClick={() => void run()} loading={send.isPending}>
+            {t("sets.screen.sendTo", { recipient: partyName ?? t("sets.screen.recipientUnknown") })}
           </Button>
         </>
       }
@@ -509,7 +600,7 @@ function SendSetDialog({ set, defaultParty, onClose }: { set: DocumentSet; defau
           void run();
         }}
       >
-        <Combobox label={t("sets.screen.recipient")} value={party} onChange={(v) => (setParty(v), setPicked(null))} options={options} onQueryChange={setQ} serverFiltered placeholder={t("sets.screen.recipientPlaceholder")} />
+        <Combobox label={t("sets.screen.recipient")} value={party} onChange={(v) => (setParty(v), setPicked(null))} options={options} onQueryChange={setQ} serverFiltered selectedOption={party && !options.some((o) => o.value === party) && partyName ? { value: party, label: partyName } : undefined} placeholder={t("sets.screen.recipientPlaceholder")} />
         {party && (
           <fieldset className="m-0 flex flex-col gap-1.5 border-0 p-0">
             <legend className="mb-1 p-0 text-[13px] font-medium text-ink-2">{t("findings.contacts")}</legend>
@@ -519,8 +610,33 @@ function SendSetDialog({ set, defaultParty, onClose }: { set: DocumentSet; defau
             {!contacts.isLoading && (contacts.data ?? []).length === 0 && <p className="m-0 text-[12.5px] text-ink-4">{t("findings.noContacts")}</p>}
           </fieldset>
         )}
-        <Select label={t("sets.screen.channel")} value={channel} onChange={(v) => setChannel(v as "email" | "portal")} options={[{ value: "email", label: t("sets.screen.channels.email") }, { value: "portal", label: t("sets.screen.channels.portal") }]} />
+        <Select label={t("sets.screen.channel")} value="email" onChange={() => {}} options={[{ value: "email", label: t("sets.screen.channels.email") }]} />
         <Textarea label={t("findings.message")} value={note} onChange={setNote} rows={3} />
+        {firstContact && (
+          <section role="alertdialog" aria-labelledby="set-first-contact" className="flex flex-col gap-3 rounded-card border border-warn-line bg-warn-tint p-4">
+            <div>
+              <h3 id="set-first-contact" className="m-0 text-[14px] font-semibold">
+                {t("sets.screen.firstContactTitle")}
+              </h3>
+              <p className="m-0 mt-0.5 text-[13px] text-ink-2">{t("sets.screen.firstContactBody")}</p>
+            </div>
+            <ul className="m-0 flex list-none flex-col gap-1 p-0">
+              {firstContact.map((c) => (
+                <li key={c.id} className="text-[13.5px] font-medium">
+                  {c.name}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button size="sm" variant="secondary" onClick={() => setFirstContact(null)}>
+                {t("common.cancel")}
+              </Button>
+              <Button size="sm" variant="primary" loading={send.isPending} onClick={() => void run(true)}>
+                {t("sets.screen.firstContactConfirm")}
+              </Button>
+            </div>
+          </section>
+        )}
         {error && (
           <p role="alert" className="m-0 text-[13px] text-block-ink">
             {error}

@@ -368,7 +368,43 @@
       "channels": {
         "email": "Email",
         "portal": "Customer portal link"
-      }
+      },
+      "staleMerge": "Changed since the last merge - merge again",
+      "sendTo": "Send set to {recipient}",
+      "sendNeedsMerge": "Merge the set first. Send is available once it is merged.",
+      "sendResultTitle": "Send result",
+      "sendResultRecipient": "Recipient: {recipient}",
+      "sendResultStatus": "Status: {status}",
+      "sendResultClose": "Done",
+      "recipientUnknown": "the recipient",
+      "contactsRequired": "Pick at least one contact to send to.",
+      "firstContactTitle": "First message to these contacts",
+      "firstContactBody": "EximFlow hasn't written to them before. Check the addresses are right, then send.",
+      "firstContactConfirm": "Send anyway"
+    },
+    "errors": {
+      "set_document_foreign": "One of these documents belongs to a different shipment. Remove it and try again.",
+      "set_item_duplicate": "A document is in the set twice. Keep it once.",
+      "set_not_merged": "Merge the set into one PDF before sending it.",
+      "set_has_drafts": "Bank presentations need final documents. Finalise: {list}.",
+      "set_item_outdated": "A newer version exists for: {list}. Update the set, then merge again.",
+      "set_item_not_pdf": "These documents aren't PDFs, so they can't be merged: {list}.",
+      "set_document_cost_bearing": "Documents that show supplier costs can't go in a set.",
+      "set_archived": "This set is archived. Restore it before changing, merging or sending it.",
+      "set_merge_failed": "The PDF couldn't be put together. Try again.",
+      "pdf_unavailable": "The PDF service isn't available right now. Try again in a moment.",
+      "channel_unavailable": "That way of sending isn't available yet. Send by email.",
+      "set_sent": "This set was sent for approval. Make a new set to change it.",
+      "someDocuments": "some documents"
+    },
+    "sendState": {
+      "scheduled": "Scheduled for {recipient}. Nothing has left yet.",
+      "queued": "Queued for {recipient}. It leaves when the outbox sends it.",
+      "sending": "Sending to {recipient} now.",
+      "sent": "Sent to {recipient}.",
+      "failed": "Couldn't send to {recipient}: {error}",
+      "cancelled": "Cancelled. Nothing was sent to {recipient}.",
+      "failedNoReason": "the outbox reported an error"
     }
   },
   "courier": {
@@ -661,6 +697,15 @@
       "delivered": "Marked delivered",
       "returned": "Marked returned",
       "prepared": "Marked prepared"
+    },
+    "contentsRequired": "Add at least one document or line to the dispatch.",
+    "errors": {
+      "dispatch_document_foreign": "One of these documents belongs to a different shipment.",
+      "dispatch_set_foreign": "That document set belongs to a different shipment.",
+      "courier_name_required": "Give the courier's name.",
+      "dispatch_transition_invalid": "A dispatch that is {current} can't become {target}. It moves forward one step at a time.",
+      "dispatch_archived": "This dispatch is archived.",
+      "dispatch_dates_invalid": "Those dates don't fit: sent before delivered, neither in the future."
     }
   },
   "strip": {
