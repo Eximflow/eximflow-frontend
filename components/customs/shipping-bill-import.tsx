@@ -10,14 +10,14 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useT } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
 import { usePermission } from "@/lib/permissions";
-import { useAiFeature } from "@/lib/api/me";
+import { useAiFeature } from "@/lib/api/me/ai-features";
 import { AiLabel } from "@/components/ai";
 import { Badge, Button, ButtonLink, Callout, Drawer, FileDrop, Skeleton } from "@/components/ui";
 import { countryName } from "@/components/ui/display";
 import { DateText } from "@/components/patterns";
 import { IconPlus } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format";
-import { useExtraction, useUploadDocument } from "@/lib/api/documents";
+import { useExtraction, useUploadDocument } from "@/lib/api/documents/hooks";
 import {
   EXPORT_DECLARATION_DOCUMENT_TYPE,
   lineSourceOf,

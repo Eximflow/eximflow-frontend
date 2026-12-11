@@ -399,7 +399,7 @@
   "sbImport": {
     "action": "Importar {doc} presentada",
     "title": "Importar {doc} presentada",
-    "description": "Sube la {doc} tal como se presentó (el PDF del agente de aduanas o la impresión de ICEGATE). La leemos y proponemos la declaración. No se registra nada hasta que guardes.",
+    "description": "Sube la {doc} tal como se presentó (el PDF del despachante de aduanas o la impresión de ICEGATE). La leemos y proponemos la declaración. No se registra nada hasta que guardes.",
     "drop": "Suelta aquí la {doc} (PDF o imagen)",
     "dropHint": "Hasta 25 MB",
     "uploading": "Subiendo {name}…",
