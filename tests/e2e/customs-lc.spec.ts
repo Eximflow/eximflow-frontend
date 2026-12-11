@@ -123,7 +123,10 @@ test.describe("customs declarations (CUS-01)", () => {
     await page.getByRole("button", { name: "Review checklist v1" }).click();
     const dlg = page.getByRole("dialog", { name: "Review the broker's checklist" });
     await expect(dlg.getByText("45200.00").first()).toBeVisible();
-    await expect(dlg.getByText("Differs")).toBeVisible();
+    await expect(dlg.getByText("Blocking", { exact: true }).first()).toBeVisible();
+    await dlg.getByRole("button", { name: "Decide Invoice value" }).click();
+    await page.getByRole("menuitem", { name: "Ask the broker to correct" }).click();
+    await page.getByRole("dialog", { name: "Ask the broker to correct" }).getByRole("button", { name: "Save decision" }).click();
     await dlg.getByRole("button", { name: "Return with 1 correction" }).click();
     await expect(dlg).toBeHidden();
     await page.getByRole("tab", { name: /Checklist/ }).click();
@@ -327,7 +330,8 @@ test.describe("states, roles and AI off (J, K)", () => {
     await page.getByRole("button", { name: "Review checklist v1" }).click();
     const dlg = page.getByRole("dialog", { name: "Review the broker's checklist" });
     await expect(dlg).toBeVisible();
-    await expect(dlg.getByText("Compared by AI")).toHaveCount(0);
+    await expect(dlg.getByText(/Read by AI/)).toHaveCount(0);
+    await dlg.getByRole("button", { name: /^Not read/ }).click();
     await expect(dlg.getByRole("textbox", { name: /What the checklist says for/ }).first()).toBeVisible();
     await dlg.getByRole("button", { name: "Cancel" }).click();
     await page.goto(`/customs/${ID.sb0409}`);

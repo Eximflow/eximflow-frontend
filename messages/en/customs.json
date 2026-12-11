@@ -340,6 +340,73 @@
         "expired": "Note expired",
         "cancelled": "Note undone"
       }
+    },
+    "check": {
+      "loading": "Checking the checklist",
+      "reading": {
+        "title": "Still reading the checklist",
+        "body": "We are still reading the file. Try again in a moment."
+      },
+      "retry": "Try again",
+      "notCompared": "Not compared yet",
+      "compareAgain": "Compare again",
+      "manualHint": "Type what the checklist says for any value we could not read; the check runs again.",
+      "viewOnly": "You can view this checklist; a person with trade write access decides it",
+      "empty": {
+        "title": "Nothing to compare yet",
+        "body": "No fields of the checklist could be compared with our records."
+      },
+      "filterLabel": "Show",
+      "filterEmpty": "Nothing here with this filter.",
+      "filters": {
+        "needs": "Needs a decision",
+        "all": "All",
+        "changes": "Changes since version {n}"
+      },
+      "results": {
+        "match": "Match",
+        "blocking": "Blocking",
+        "check": "Worth a check",
+        "not_read": "Not read",
+        "no_reference": "Nothing to compare with"
+      },
+      "rounds": {
+        "fixed": "Fixed",
+        "still_open": "Asked for, still open",
+        "changed_unasked": "Changed without being asked"
+      },
+      "since": "Since version {n}",
+      "sources": {
+        "CI": "Invoice",
+        "PL": "Packing list",
+        "MASTER": "Shipment",
+        "declaration": "Declaration",
+        "registration": "Registration: {name}"
+      },
+      "aiUnchecked": "Read by AI, not checked yet",
+      "save": "Save",
+      "saved": "Saved",
+      "decide": "Decide",
+      "decideFor": "Decide {field}",
+      "actions": {
+        "ask_broker": "Ask the broker to correct",
+        "broker_right": "Broker is right",
+        "dismissed": "Not important"
+      },
+      "decisions": {
+        "ask_broker": "Asked of the broker",
+        "broker_right": "Broker is right",
+        "dismissed": "Not important"
+      },
+      "decisionNote": "Note",
+      "saveDecision": "Save decision",
+      "changed": "Changed by someone else; review again",
+      "errors": {
+        "finding_not_decidable": "Only a blocking difference or a value worth a check can be decided.",
+        "checklist_decided": "This version is already decided."
+      },
+      "blocked": "{count, plural, one {# blocking difference still open: decide each one first} other {# blocking differences still open: decide each one first}}",
+      "returnNone": "Ask the broker to correct at least one difference first"
     }
   },
   "errors": {
