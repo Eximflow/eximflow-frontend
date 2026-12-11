@@ -30,7 +30,11 @@ for (const size of [{ name: "desktop", width: 1440, height: 900 }, { name: "390 
 
     test("pick Hindi, ask, the answer shows in that language", async ({ page }) => {
       await page.goto("/purser?c=new");
-      await language(page).selectOption("hi");
+      // the page may not be hydrated yet when the first change event fires: retry until the pick is stored
+      await expect(async () => {
+        await language(page).selectOption("hi");
+        expect(await page.evaluate(() => window.localStorage.getItem("eximflow.purser.answerLanguage"))).toBe("hi");
+      }).toPass();
       await composer(page).fill("What could miss the vessel this week?");
       await noHorizontalScroll(page);
       await composer(page).press("Enter");
