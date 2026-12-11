@@ -19,7 +19,7 @@
     },
     "group": {
       "sales": "銷售",
-      "shipping": "付運",
+      "shipping": "裝運",
       "bank": "銀行",
       "compliance": "合規"
     },
@@ -35,12 +35,12 @@
       "printShort": "列印",
       "sample": "樣本",
       "pages": "{count, plural, other {# 頁}}",
-      "buyerLanguage": "買方語言",
+      "buyerLanguage": "買家語言",
       "loading": "正在準備文件…",
       "notFoundTitle": "此文件不存在",
       "notFoundBody": "此文件可能已被較新的版本取代。請開啟版面，選擇其他文件。",
-      "forbiddenTitle": "因閣下的角色而隱藏",
-      "forbiddenBody": "閣下的角色無法開啟此文件。請向工作區管理員申請文件存取權限。",
+      "forbiddenTitle": "因你的角色而隱藏",
+      "forbiddenBody": "你的角色無法開啟此文件。請向工作區管理員申請文件存取權限。",
       "errorTitle": "無法載入文件",
       "errorBody": "文件服務沒有回應。請檢查網絡連線後重試。",
       "retry": "重試",
@@ -60,7 +60,7 @@
     "commercial-invoice": "商業發票",
     "packing-list": "裝箱單",
     "shipping-instructions": "裝運指示",
-    "vgm": "核實貨櫃總重聲明",
+    "vgm": "VGM 聲明",
     "bill-of-exchange": "匯票",
     "bank-covering-letter": "銀行函件",
     "beneficiary-certificate": "受益人證明書",
@@ -72,7 +72,7 @@
     "insurance-declaration": "保險申報書",
     "certificate-of-analysis": "分析證明書",
     "customs-invoice": "報關發票",
-    "labels": "標籤及付運標記",
+    "labels": "標籤及裝運標記",
     "bank-letter": "銀行信函"
   },
   "doc": {
@@ -88,7 +88,7 @@
       "buyer": "買方",
       "supplier": "供應商",
       "consignee": "收貨人",
-      "notify": "通知方",
+      "notify": "通知人",
       "sameAsConsignee": "與收貨人相同",
       "shipper": "付貨人",
       "preparedFor": "擬備予",
@@ -97,7 +97,7 @@
       "vendor": "賣方（出口商）",
       "purchaser": "買方",
       "terms": "條款",
-      "incoterm": "貿易術語",
+      "incoterm": "Incoterm",
       "payment": "付款條款",
       "validUntil": "有效期至",
       "leadTime": "交貨期",
@@ -127,12 +127,12 @@
       "declarations": "聲明"
     },
     "ref": {
-      "buyerPo": "買方訂單",
-      "enquiry": "閣下的查詢",
+      "buyerPo": "買家訂單",
+      "enquiry": "你的查詢",
       "shippingBill": "出口報關單",
       "lc": "信用證",
       "policy": "開放式保單",
-      "supplierQuote": "閣下的報價",
+      "supplierQuote": "你的報價",
       "commercialInvoice": "商業發票",
       "shipment": "貨運"
     },
@@ -176,13 +176,13 @@
     "total": {
       "subtotal": "小計",
       "total": "總計{incoterm}",
-      "balance": "付運時結付的餘額",
+      "balance": "裝運時應付結餘",
       "quantity": "總數量"
     },
     "bank": {
       "beneficiary": "收款人",
       "bank": "銀行",
-      "account": "帳號",
+      "account": "賬號",
       "routing": "路由代碼",
       "intermediary": "中轉銀行",
       "advisingBank": "通知行"
@@ -196,7 +196,7 @@
     "note": {
       "quotation": "此報價單有效至 {date}。價格受以上條款約束。",
       "proforma": "用作預付款及進口手續的形式發票；有效至 {date}。並非關稅的繳款通知。",
-      "purchaseOrder": "請於閣下的發票、送貨單及每件包裝上註明 {number}。"
+      "purchaseOrder": "請於你的發票、送貨單及每件包裝上註明 {number}。"
     },
     "letter": {
       "to": "致",
@@ -231,26 +231,26 @@
       "method1": "方法 1",
       "method2": "方法 2",
       "method1Detail": "已裝箱貨櫃以經校正的設備稱重。",
-      "method2Detail": "所有件數及貨物均經稱重，並與貨櫃空箱重量相加。",
+      "method2Detail": "所有件數及貨物均經稱重，並與貨櫃皮重量相加。",
       "cargo": "貨物公斤",
       "tare": "空箱公斤",
-      "vgm": "核實貨櫃總重公斤",
+      "vgm": "VGM 公斤",
       "maxGross": "最大總重公斤",
       "weighbridge": "稱重",
       "station": "稱重站",
       "certificate": "地磅證明書",
       "weighed": "稱重日期",
-      "statement": "{company} 聲明，上述核實貨櫃總重乃根據 SOLAS 公約第 VI 章第 2 條取得，並屬正確。",
+      "statement": "{company} 聲明，上述 VGM 乃根據 SOLAS 公約第 VI 章第 2 條取得，並屬正確。",
       "signatory": "付貨人授權簽署人"
     },
     "advice": {
       "subject": "發票 {invoice} 的貨運通知書",
       "subjectInsurer": "開放式保單 {policy} 下的貨運申報，發票 {invoice}",
-      "body": "謹此通知，發票 {invoice} 項下的貨物已按以下詳情付運。付運文件將按協定途徑寄出。",
+      "body": "謹此通知，發票 {invoice} 項下的貨物已按以下詳情裝運。裝運文件將按協定途徑寄出。",
       "bodyInsurer": "我們特此根據開放式保單 {policy} 申報以下貨運，由裝載日期起承保。發票 {invoice} 已隨附。",
       "goods": "貨物",
       "invoiceValue": "發票金額",
-      "closing": "請安排報關，並於抵達時告知我們任何不符之處。感謝閣下惠顧。"
+      "closing": "請安排報關，並於抵達時告知我們任何不符之處。感謝你惠顧。"
     },
     "tenor": {
       "sight": "見票即付",
@@ -280,10 +280,10 @@
     },
     "cover": {
       "subject": "{route}：發票 {invoice}，金額 {amount}",
-      "bodyLc": "隨函附上以下根據信用證 {lc} 出具的文件，請議付並按指示將款項記入帳戶。",
-      "bodyCollection": "隨函附上以下文件，以 {route} 方式托收，請將其轉交代收行，並遵照隨後的指示辦理。",
+      "bodyLc": "隨函附上以下根據信用證 {lc} 出具的文件，請議付並按指示將款項記入賬戶。",
+      "bodyCollection": "隨函附上以下文件，以 {route} 方式託收，請將其轉交代收行，並遵照隨後的指示辦理。",
       "collectingBank": "代收行",
-      "creditAccount": "收款入帳戶",
+      "creditAccount": "收款入賬戶",
       "document": "文件",
       "originals": "正本",
       "copies": "副本",
@@ -291,7 +291,7 @@
       "instructions": "指示",
       "rules": "適用規則",
       "ucp": "受《跟單信用證統一慣例》（國際商會第 600 號出版物）約束。",
-      "urc": "受《托收統一規則》（國際商會第 522 號出版物）約束。"
+      "urc": "受《託收統一規則》（國際商會第 522 號出版物）約束。"
     },
     "docs": {
       "billOfExchange": "匯票",
@@ -312,7 +312,7 @@
       "storage": "貨物抵達後，未經我們指示，請勿存倉或投保。",
       "charges-drawee": "在我們國家以外產生的費用，由付款人承擔。",
       "charges-drawer": "所有費用由我們承擔。",
-      "credit": "請將款項存入我們的帳戶 {account}。"
+      "credit": "請將款項存入我們的賬戶 {account}。"
     },
     "cert": {
       "heading": "受益人證明書",
@@ -320,34 +320,34 @@
       "applicant": "申請人",
       "lcDate": "開立日期",
       "issuingBank": "開證行",
-      "docs-sent": "一套不可轉讓的付運文件已於付運後 {days} 日內以速遞送交 {applicant}。",
+      "docs-sent": "一套不可轉讓的裝運文件已於裝運後 {days} 日內以速遞送交 {applicant}。",
       "origin": "貨物產地為 {country}。",
       "packing": "貨物以適合海運的全新出口包裝包妥。",
-      "advice-insurer": "貨運通知書已於付運後 {days} 日內送交申請人的保險公司。",
+      "advice-insurer": "貨運通知書已於裝運後 {days} 日內送交申請人的保險公司。",
       "vessel-age": "運載船隻的船齡不超過 {years} 年。",
       "labels": "每件包裝均已標明訂單編號及淨重與毛重。"
     },
     "bankLetter": {
-      "account": "我們的帳戶",
+      "account": "我們的賬戶",
       "field": "欄位",
       "from": "現時內容",
       "to": "請改為",
       "enclosures": "隨附文件",
-      "closing": "請儘早處理，謝謝閣下的支持。",
+      "closing": "請儘早處理，謝謝你的支持。",
       "realisation-extension": {
         "title": "申請延長收匯期限",
         "ref": "出口報關單及發票",
         "subject": "延長出口收匯期限：{sb}，發票 {invoice}",
-        "body": "根據 {sbDate} 的 {sb}（發票 {invoice}，買方 {buyer}），金額 {amount} 的出口收匯將於 {due} 到期。我們申請延長至 {newDate}。",
-        "reason": "買方已確認付款，但因目的港延誤而需要更多時間；其確認書已隨附。",
-        "enclosures": "出口報關單及發票副本；買方確認付款的函件；未結清賬單結單。"
+        "body": "根據 {sbDate} 的 {sb}（發票 {invoice}，買家 {buyer}），金額 {amount} 的出口收匯將於 {due} 到期。我們申請延長至 {newDate}。",
+        "reason": "買家已確認付款，但因目的港延誤而需要更多時間；其確認書已隨附。",
+        "enclosures": "出口報關單及發票副本；買家確認付款的函件；未結清賬單結單。"
       },
       "write-off": {
         "title": "申請撇銷未收妥款項",
         "ref": "出口報關單及發票",
         "subject": "撇銷 {sb} 項下未收妥的 {amount}，發票 {invoice}",
-        "body": "就 {sbDate} 的 {sb} 項下發票 {invoice}（總額 {total}），買方 {buyer} 已支付除 {amount}（佔發票金額 {percent}%）以外的全數款項。我們申請撇銷此金額。",
-        "reason": "差額源於與買方和解的品質索賠；和解文件及證明文件已隨附。",
+        "body": "就 {sbDate} 的 {sb} 項下發票 {invoice}（總額 {total}），買家 {buyer} 已支付除 {amount}（佔發票金額 {percent}%）以外的全數款項。我們申請撇銷此金額。",
+        "reason": "差額源於與買家和解的品質索賠；和解文件及證明文件已隨附。",
         "enclosures": "出口報關單及發票副本；品質索賠及和解文件；已收款項的銀行收匯證明書。"
       },
       "lc-amendment": {
@@ -379,13 +379,13 @@
       "statement3": "安全資料表可應要求提供。我們對此聲明承擔全部責任。"
     },
     "cha": {
-      "licence": "報關行牌照",
+      "licence": "報關行許可證",
       "station": "報關站",
       "subject": "就貨運 {shipment} 的清關事宜授權代我們辦理",
       "body": "我們 {company} 授權 {broker} 就上述貨運在 {station} 的海關機關代表我們，並辦理以下事項：",
       "scope": "獲授權事項",
       "validity": "除非提前以書面撤銷，此授權有效至 {date}。",
-      "responsibility": "我們確認，我們向閣下提供的文件及資料屬真實及完整，我們仍須就此負責。",
+      "responsibility": "我們確認，我們向你提供的文件及資料屬真實及完整，我們仍須就此負責。",
       "accepted": "{broker} 已接受",
       "brokerSign": "報關行簽署及印章"
     },
@@ -443,7 +443,7 @@
       "conforms": "符合",
       "deviates": "不符合",
       "statement": "批次 {batch} 已按上述規格測試，各方面均符合規定。",
-      "statementFail": "批次 {batch} 在標示為超出規格的項目上不符合規格。放行須取得買方的書面同意。",
+      "statementFail": "批次 {batch} 在標示為超出規格的項目上不符合規格。放行須取得買家的書面同意。",
       "analyst": "分析人員",
       "qc": "品質控制",
       "approved": "批准放行"
@@ -452,7 +452,7 @@
       "titleCA": "加拿大報關發票",
       "subtitle": "進口至 {country} 的價值申報",
       "valuation": "估價",
-      "relatedParties": "賣方與買方是否有關聯？",
+      "relatedParties": "賣方與買家是否有關聯？",
       "includedInPrice": "已包括於所付價格內",
       "transport": "運送至進口地點",
       "insurance": "保險",

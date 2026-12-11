@@ -44,7 +44,7 @@
         "not_started": "未開始",
         "filed": "已申報報關單",
         "cleared": "已放行",
-        "post_shipment": "付運後待辦",
+        "post_shipment": "裝運後待辦",
         "complete": "已完成",
         "not_applicable": "不適用"
       },
@@ -63,9 +63,9 @@
   },
   "phase": {
     "planning": "籌劃中",
-    "pre_shipment": "付運前",
+    "pre_shipment": "裝運前",
     "in_transit": "運輸中",
-    "post_shipment": "付運後",
+    "post_shipment": "裝運後",
     "ready_to_close": "可以結案",
     "on_hold": "暫停",
     "closed": "已結案",
@@ -88,7 +88,7 @@
     "EMPTY_PICKUP": "已提取空貨櫃",
     "STUFFED": "貨櫃已裝貨",
     "SI_SUBMITTED": "已提交裝運指示",
-    "VGM_SUBMITTED": "已提交核實貨櫃總重",
+    "VGM_SUBMITTED": "已提交 VGM",
     "DG_SUBMITTED": "已提交危險品申報",
     "DOCS_SUBMITTED": "已提交文件",
     "GATE_IN": "已於港口進閘",
@@ -104,8 +104,8 @@
     "PAYMENT_RECEIVED": "已收到付款"
   },
   "cutoff": {
-    "si": "裝運指示截止時間",
-    "vgm": "核實貨櫃總重截止時間",
+    "si": "SI 截止",
+    "vgm": "VGM 截止",
     "dg": "危險品截止時間",
     "cy": "進閘截止時間",
     "doc": "文件截止時間"
@@ -161,15 +161,15 @@
     "eta": "預計抵達",
     "notSet": "未設定",
     "placeTime": "港口時間：{time}",
-    "yourTime": "閣下的時間：{time}",
+    "yourTime": "你的時間：{time}",
     "transitDays": "{days, plural, other {# 日}}",
     "portUnknown": "未列明港口",
     "late": "較首次計劃遲 {hours} 小時"
   },
   "payment": {
     "advance": "預付",
-    "lc_sight": "信用證即期",
-    "lc_usance": "信用證遠期",
+    "lc_sight": "即期信用證",
+    "lc_usance": "遠期信用證",
     "cad": "交單付款",
     "dp": "付款交單",
     "da": "承兌交單",
@@ -183,7 +183,7 @@
   },
   "insurance": {
     "seller": "賣方投保",
-    "buyer": "買方投保"
+    "buyer": "買家投保"
   },
   "packing": {
     "wood_ispm15": "木材（ISPM 15）",
@@ -221,7 +221,7 @@
       "changeStatus": "更改狀態",
       "share": "分享",
       "more": "更多操作",
-      "editTerms": "編輯對象及條款",
+      "editTerms": "編輯客戶、夥伴及條款",
       "duplicate": "複製貨運",
       "split": "拆分貨運",
       "merge": "合併貨運",
@@ -242,13 +242,13 @@
       "closed": "已結案。此處所有內容均為唯讀。",
       "cancelled": "已取消：{reason}",
       "cancelledNoReason": "已取消。此處所有內容均為唯讀。",
-      "viewOnly": "閣下可以查看此貨運。如要更改，須由具備貿易存取權限的人員處理。",
-      "conflict": "此貨運在閣下查看期間已有更改，現已更新。"
+      "viewOnly": "你可以查看此貨運。如要更改，須由具備貿易存取權限的人員處理。",
+      "conflict": "此貨運在你查看期間已有更改，現已更新。"
     },
     "tabs": {
       "label": "貨運各部分",
       "plan": "計劃",
-      "parties": "對象",
+      "parties": "客戶及夥伴",
       "cargo": "貨物",
       "booking": "訂艙",
       "containers": "貨櫃",
@@ -267,8 +267,8 @@
       "show": "顯示側欄",
       "hide": "隱藏側欄",
       "deadlines": "下一個期限",
-      "ai": "AI 對此貨運的處理",
-      "aiEmpty": "AI 暫時未有處理此貨運。",
+      "ai": "人工智能對此貨運的處理",
+      "aiEmpty": "人工智能暫時未有處理此貨運。",
       "related": "相關",
       "relatedEmpty": "暫時未有連結項目。",
       "comments": "備註",
@@ -299,13 +299,13 @@
     "moved": "{track}已推進至{state}",
     "next": "推進至{state}",
     "supplier": "供應商",
-    "buyer": "買方"
+    "buyer": "買家"
   },
   "dialogs": {
     "cancel": "取消",
     "reload": "重新載入",
     "conflict": "此貨運已有更改",
-    "conflictBody": "閣下開啟後，其他人已更改此貨運。請重新載入以查看其更改，然後重試。",
+    "conflictBody": "你開啟後，其他人已更改此貨運。請重新載入以查看其更改，然後重試。",
     "status": {
       "title": "更改狀態",
       "description": "推進 {ref} 的其中一條狀態軌跡，或將整個貨運暫停。",
@@ -329,30 +329,30 @@
     }
   },
   "parties": {
-    "title": "對象及條款",
-    "editTitle": "編輯對象及條款",
+    "title": "客戶、夥伴及條款",
+    "editTitle": "編輯客戶、夥伴及條款",
     "editDescription": "更改將適用於 {ref} 及由其製作的文件。",
     "edit": "編輯",
     "save": "儲存更改",
-    "saved": "已儲存對象及條款",
-    "partiesTitle": "對象",
+    "saved": "已儲存客戶、夥伴及條款",
+    "partiesTitle": "客戶及夥伴",
     "termsTitle": "條款",
     "routeTitle": "航線及處理",
     "shipper": "付貨人",
     "shipperSupplier": "付貨人（供應商）",
-    "shipperUs": "付貨人（閣下的公司）",
+    "shipperUs": "付貨人（你的公司）",
     "consignee": "收貨人",
     "consigneeText": "按原文列出的收貨人",
-    "notify": "通知方",
-    "notifyText": "按原文列出的通知方",
-    "textHint": "當信用證或買方的文字與此不同時使用。",
+    "notify": "通知人",
+    "notifyText": "按原文列出的通知人",
+    "textHint": "當信用證或買家的文字與此不同時使用。",
     "forwarder": "貨運代理",
     "broker": "報關行",
     "carrier": "承運人",
     "carrierFromBooking": "以訂艙資料為準",
-    "customer": "買方",
+    "customer": "買家",
     "supplier": "供應商",
-    "incoterm": "貿易術語",
+    "incoterm": "Incoterm",
     "incotermPlace": "指定地點",
     "freightTerms": "運費",
     "insurance": "保險",
@@ -373,7 +373,7 @@
     "packing": "包裝材料",
     "owner": "負責人",
     "notes": "備註",
-    "sameAsCustomer": "與買方相同",
+    "sameAsCustomer": "與買家相同",
     "notSet": "未列明"
   },
   "cargo": {
@@ -426,7 +426,7 @@
     },
     "empty": {
       "title": "暫時沒有貨物",
-      "body": "請新增付運的貨物：文件、裝箱單及金額均來自這些項目。"
+      "body": "請新增裝運的貨物：文件、裝箱單及金額均來自這些項目。"
     },
     "packed": "已裝入貨櫃",
     "openContainers": "開啟貨櫃",
@@ -475,8 +475,8 @@
     "merge": "合併",
     "splitTitle": "拆分 {ref}",
     "mergeTitle": "合併至 {ref}",
-    "splitDescription": "把項目（或項目的一部分）移至新貨運，對象、航線及條款與原貨運相同。",
-    "mergeDescription": "把同一買方及同一航線的其他貨運併入此貨運。被併入的貨運會取消，並指向此貨運。",
+    "splitDescription": "把項目（或項目的一部分）移至新貨運，客戶及夥伴、航線及條款與原貨運相同。",
+    "mergeDescription": "把同一買家及同一航線的其他貨運併入此貨運。被併入的貨運會取消，並指向此貨運。",
     "splitAction": "拆分為新貨運",
     "mergeAction": "{count, plural, =0 {合併貨運} other {將 # 個貨運合併至 {ref}}}",
     "moveLine": "移動項目 {no}",
@@ -532,7 +532,7 @@
     },
     "transporter": "運輸商",
     "transporterName": "運輸商名稱",
-    "transporterHint": "如運輸商不在閣下的對象之中，請直接輸入名稱。",
+    "transporterHint": "如運輸商不在你的客戶及夥伴之中，請直接輸入名稱。",
     "vehicle": "車輛號碼",
     "driver": "司機",
     "driverPhone": "司機電話",
@@ -567,23 +567,23 @@
   },
   "share": {
     "title": "分享 {ref}",
-    "description": "唯讀連結。建立連結時不會發送任何內容：由閣下決定誰可以取得連結。",
+    "description": "唯讀連結。建立連結時不會發送任何內容：由你決定誰可以取得連結。",
     "scope": "連結顯示的內容",
     "scopeShipment": "整個貨運",
     "scopeShipmentHint": "狀態軌跡、里程碑及文件清單。",
     "scopeDocs": "部分文件",
-    "scopeDocsHint": "只顯示閣下選擇的文件。",
+    "scopeDocsHint": "只顯示你選擇的文件。",
     "pickDocs": "文件",
     "noDocs": "此貨運暫時沒有文件。",
     "expires": "到期日",
     "expiresHint": "由今日起最多 {days} 日。",
     "label": "標籤",
-    "labelPlaceholder": "供買方物流團隊使用",
+    "labelPlaceholder": "供買家物流團隊使用",
     "amounts": "顯示金額",
     "amountsHint": "發票金額及貨物金額。預設為關閉。",
     "create": "建立並複製連結",
     "created": "已建立並複製連結",
-    "createdNote": "並未發送任何內容。請貼至閣下希望分享的地方。",
+    "createdNote": "並未發送任何內容。請貼至你希望分享的地方。",
     "copy": "複製",
     "copied": "已複製連結",
     "revoke": "撤銷",
@@ -603,8 +603,8 @@
     "description": "以此貨運為基礎開始新貨運。",
     "action": "建立副本",
     "done": "已建立 {ref}",
-    "parties": "對象",
-    "partiesHint": "付貨人、收貨人、通知方、貨運代理及報關行。",
+    "parties": "客戶及夥伴",
+    "partiesHint": "付貨人、收貨人、通知人、貨運代理及報關行。",
     "route": "航線",
     "routeHint": "{route}，以及收貨及交貨地點。",
     "lines": "貨物項目",
@@ -613,7 +613,7 @@
     "never": "日期、信用證、銷售訂單、訂艙及狀態永不會被複製。",
     "skipped": "因已封存而略過：{items}。",
     "skippedHint": "如仍需要，請於新貨運中重新新增。",
-    "skippedParties": "{count, plural, other {# 個對象}}",
+    "skippedParties": "{count, plural, other {# 個客戶及夥伴}}",
     "skippedProducts": "{count, plural, other {# 項產品}}"
   },
   "plan": {
@@ -631,7 +631,7 @@
         "documents": "開啟文件"
       },
       "recoveryTitle": "復原方案已備妥。",
-      "recoveryBody": "AI 已準備 {count, plural, other {# 個方案}}：{summary}",
+      "recoveryBody": "人工智能已準備 {count, plural, other {# 個方案}}：{summary}",
       "recoveryAction": "審閱方案"
     },
     "cutoffs": {
@@ -666,7 +666,7 @@
     "refresh": "重新整理",
     "refreshed": "已重新計算所需文件",
     "runCheck": "執行文件檢查",
-    "aiChecks": "AI 會於文件送達時進行檢查",
+    "aiChecks": "人工智能會於文件送達時進行檢查",
     "checkClean": "文件檢查：沒有需要修正的項目",
     "checkFound": "文件檢查：{blocking} 項受阻，{warnings} 項需要查看",
     "openCheck": "開啟檢查",
@@ -678,25 +678,25 @@
     "actions": "{name} 的操作",
     "open": "開啟文件",
     "generate": "製作",
-    "upload": "上傳已收到的文件",
+    "upload": "上載已收到的文件",
     "waive": "豁免…",
     "unwaive": "撤回豁免",
     "unwaived": "{name} 重新列為所需文件",
     "waiveTitle": "豁免 {name}？",
     "waiveDescription": "文件追蹤會把此文件視為已處理。原因會保留於歷史記錄中。",
     "waiveReason": "原因",
-    "waiveHint": "例如：買方已書面確認無需此文件。",
+    "waiveHint": "例如：買家已書面確認無需此文件。",
     "waiveReasonNeeded": "請用幾個字說明原因。",
     "waiveAction": "豁免文件",
     "waived": "已豁免 {name}",
-    "generated": "由閣下製作",
+    "generated": "由你製作",
     "received": "已收到",
     "generatedEmpty": "暫時未有製作任何文件。",
     "receivedEmpty": "暫時未收到任何文件。",
     "provider": {
       "us": "由我們提供",
       "supplier": "由供應商提供",
-      "buyer": "由買方提供",
+      "buyer": "由買家提供",
       "forwarder": "由貨運代理提供",
       "carrier": "由承運人提供",
       "broker": "由報關行提供",
@@ -791,7 +791,7 @@
       "manual": "人手記錄",
       "email": "來自電郵",
       "carrier_api": "承運人",
-      "ai": "AI",
+      "ai": "人工智能",
       "system": "系統"
     },
     "events": "承運人事件",
@@ -809,8 +809,8 @@
     },
     "planner": {
       "title": "復原方案",
-      "description": "當船期中斷時：列出各方案的延誤、成本及將會發出的內容。在閣下批准前，不會發出任何內容。",
-      "prepared": "由 AI 準備",
+      "description": "當船期中斷時：列出各方案的延誤、成本及將會發出的內容。在你批准前，不會發出任何內容。",
+      "prepared": "由人工智能準備",
       "none": "目前一切正常。如有問題，請在下方要求方案。",
       "delay": "延誤",
       "days": "{count, plural, =0 {無} other {# 日}}",
@@ -820,22 +820,22 @@
       "drafts": "草稿",
       "task": "任務",
       "recipient": {
-        "customer": "買方",
+        "customer": "買家",
         "booked_carrier": "承運人",
         "quote_provider": "貨運代理"
       },
       "choose": "選擇此方案",
       "chosen": "已選擇",
-      "inApprovals": "等待於批核中處理的訊息",
-      "chosenToast": "{count, plural, other {已選擇方案。# 則訊息等待於批核中處理。}}",
+      "inApprovals": "等待於審批中處理的訊息",
+      "chosenToast": "{count, plural, other {已選擇方案。# 則訊息等待於審批中處理。}}",
       "chosenNoMessages": "已選擇方案，相關任務已建立。",
-      "openApprovals": "開啟批核",
+      "openApprovals": "開啟審批",
       "what": "發生的情況",
       "note": "備註",
       "plan": "取得復原方案",
       "planned": "復原方案已備妥",
       "manualTitle": "復原方案已關閉",
-      "manualBody": "請記錄經修訂的預計抵達時間，然後在訊息中告知買方。"
+      "manualBody": "請記錄經修訂的預計抵達時間，然後在訊息中告知買家。"
     },
     "subs": {
       "title": "即時追蹤",
@@ -878,18 +878,18 @@
   },
   "freight": {
     "title": "運費報價",
-    "lane": "{lane}・{count} × {equipment}",
+    "lane": "{lane} · {count} × {equipment}",
     "noLane": "請設定裝貨港及卸貨港，才能要求報價。",
     "request": "要求報價",
     "requestTitle": "要求運費報價",
-    "requestDescription": "{lane}，{count} × {equipment}。每項要求均會先於批核中等待，才會發出。",
+    "requestDescription": "{lane}，{count} × {equipment}。每項要求均會先於審批中等待，才會發出。",
     "requestAction": "{count, plural, =0 {向常用的貨運代理查詢} other {向 # 間貨運代理查詢}}",
     "addForwarder": "新增貨運代理",
-    "forwardersHint": "留空即會向閣下在此航線慣常使用的貨運代理查詢。",
+    "forwardersHint": "留空即會向你在此航線慣常使用的貨運代理查詢。",
     "removeForwarder": "移除貨運代理",
     "cargoReady": "貨物備妥日期",
     "skipped": "未查詢",
-    "requested": "{count, plural, other {# 項要求等待於批核中處理}}",
+    "requested": "{count, plural, other {# 項要求等待於審批中處理}}",
     "enterQuote": "輸入報價",
     "editQuote": "編輯報價",
     "enterReply": "輸入回覆",
@@ -945,25 +945,25 @@
       "no_ocean_freight": "沒有海運運費",
       "needs_review": "數字需要核對"
     },
-    "readByAi": "由 AI 閱讀・請核對數字",
-    "readReply": "由 AI 閱讀回覆",
+    "readByAi": "由人工智能閱讀 · 請核對數字",
+    "readReply": "由人工智能閱讀回覆",
     "read": "已閱讀回覆。請核對數字，然後確認。",
     "confirm": "確認數字",
     "confirmed": "已確認數字",
     "choose": "選擇",
-    "choiceSent": "選擇已於批核中等待處理",
-    "choiceWaiting": "選擇已於批核中等待處理",
+    "choiceSent": "選擇已於審批中等待處理",
+    "choiceWaiting": "選擇已於審批中等待處理",
     "chosen": "已選擇",
     "askBooking": "要求訂艙",
-    "bookingSent": "訂艙申請已於批核中等待處理",
+    "bookingSent": "訂艙申請已於審批中等待處理",
     "bookingWaiting": "訂艙申請等待中",
     "recommended": "建議：",
     "perDiem": "假設的每日費用",
     "perDiemHint": "在比較中計算目的地的免費日數。",
     "empty": "暫時沒有報價",
-    "emptyBody": "向貨運代理要求報價，或輸入閣下已收到的報價。",
+    "emptyBody": "向貨運代理要求報價，或輸入你已收到的報價。",
     "waiting": "等待回覆",
-    "rfqWaiting": "要求已於批核中等待處理",
+    "rfqWaiting": "要求已於審批中等待處理",
     "asked": "於 {date} 查詢"
   },
   "money": {
@@ -973,7 +973,7 @@
     "received": "已收妥",
     "outstanding": "未收",
     "overdueTitle": "{count, plural, other {# 張發票已逾期}}",
-    "overdueItem": "{ref}・逾期 {days} 日",
+    "overdueItem": "{ref} · 逾期 {days} 日",
     "invoices": "發票",
     "noInvoices": "暫時沒有發票",
     "noInvoicesBody": "為此貨運開立的發票會顯示於此。",
@@ -1027,7 +1027,7 @@
   },
   "compliance": {
     "importTitle": "進口沒有需要收匯的項目",
-    "importBody": "付運後責任適用於出口。此進口的應付款項位於「款項」分頁。",
+    "importBody": "裝運後責任適用於出口。此進口的應付款項位於「款項」分頁。",
     "realisation": "收匯",
     "realisationDone": "已完成 {done}／{total}",
     "due": "到期",
@@ -1053,7 +1053,7 @@
       "stage": {
         "planning": "籌劃",
         "booking": "訂艙",
-        "docs": "備妥付運",
+        "docs": "備妥裝運",
         "customs": "報關",
         "at_sea": "海上運輸",
         "arrived": "抵達時",
@@ -1067,7 +1067,7 @@
       "held": "已持有",
       "missing": "缺少",
       "openRegistrations": "開啟我們的登記資料",
-      "openKyc": "開啟對象的 KYC",
+      "openKyc": "開啟客戶及夥伴的 KYC",
       "willPrint": "將會列印",
       "openToast": "仍有一項目的地要求未完成。請將其記錄，貨運方可推進。",
       "openToastAction": "開啟合規"
@@ -1088,7 +1088,7 @@
     "reopen": "重新開啟 {title}",
     "unassigned": "未指派",
     "checklist": "已核對 {done}／{total}",
-    "fromAi": "來自 AI",
+    "fromAi": "來自人工智能",
     "priority": {
       "low": "低",
       "normal": "一般",
@@ -1098,7 +1098,7 @@
     "source": {
       "manual": "人手新增",
       "timer": "來自提醒",
-      "ai": "來自 AI",
+      "ai": "來自人工智能",
       "tracking": "來自追蹤"
     },
     "empty": "此貨運沒有任務",
@@ -1113,12 +1113,12 @@
     "description": "此貨運的電郵及 WhatsApp 訊息，最新的在前。",
     "compose": "撰寫訊息",
     "empty": "暫時沒有訊息",
-    "emptyBody": "與此貨運有關、來自或發送予買方、貨運代理及承運人的訊息會顯示於此。",
+    "emptyBody": "與此貨運有關、來自或發送予買家、貨運代理及承運人的訊息會顯示於此。",
     "sent": "已發送",
     "received": "已收到",
     "email": "電郵",
     "whatsapp": "WhatsApp",
-    "you": "閣下",
+    "you": "你",
     "unknownSender": "未知寄件人",
     "attachments": "{count, plural, other {# 個附件}}",
     "openThread": "在收件箱中開啟",
@@ -1135,15 +1135,15 @@
     "noChanges": "暫時沒有狀態變更。",
     "noActivity": "此貨運暫時沒有任何活動。",
     "byPerson": "由 {name} 更改",
-    "byAi": "由 AI 建議，並由人員批准",
+    "byAi": "由人工智能建議，並由人員批准",
     "someone": "某人",
     "derived": "根據已記錄的資料推進：",
-    "aiNote": "由 AI 作出的更改會帶有此標記，並連結至其所執行的內容。"
+    "aiNote": "由人工智能作出的更改會帶有此標記，並連結至其所執行的內容。"
   },
   "list": {
     "title": "貨運",
     "new": "新增貨運",
-    "search": "以參考編號、買方、船隻或港口搜尋",
+    "search": "以參考編號、買家、船隻或港口搜尋",
     "notStated": "未列明",
     "askPurser": "本週哪些貨可能趕不上船？",
     "meta": {
@@ -1161,7 +1161,7 @@
       "phase": "階段",
       "tracks": "狀態軌跡",
       "risk": "風險",
-      "customer": "買方或供應商",
+      "customer": "買家或供應商",
       "cargo": "貨物",
       "direction": "方向",
       "owner": "負責人"
@@ -1180,12 +1180,12 @@
     "group": {
       "phase": "階段",
       "risk": "風險",
-      "customer": "買方或供應商",
-      "noCustomer": "沒有買方"
+      "customer": "買家或供應商",
+      "noCustomer": "沒有買家"
     },
     "col": {
       "ref": "貨運",
-      "customer": "買方或供應商",
+      "customer": "買家或供應商",
       "route": "航線",
       "tracks": "狀態",
       "risk": "風險",
@@ -1209,10 +1209,10 @@
     },
     "empty": {
       "title": "暫時沒有貨運",
-      "body": "由已確認的銷售訂單開始新貨運，或匯入閣下進行中的貨運。"
+      "body": "由已確認的銷售訂單開始新貨運，或匯入你進行中的貨運。"
     },
     "board": {
-      "viewOnly": "閣下可以查看貨運；如要移動，須具備貿易存取權限。",
+      "viewOnly": "你可以查看貨運；如要移動，須具備貿易存取權限。",
       "computed": "按一條狀態軌跡分組，即可在欄位之間移動貨運。",
       "notAState": "此軌跡沒有該步驟。",
       "open": "開啟 {ref}",
@@ -1254,15 +1254,15 @@
   },
   "create": {
     "title": "新增貨運",
-    "fromOrderDescription": "對象、條款及貨物均來自訂單。",
+    "fromOrderDescription": "客戶及夥伴、條款及貨物均來自訂單。",
     "blankDescription": "由零開始，可作出口或進口。",
     "source": "開始方式",
     "fromOrder": "由銷售訂單開始",
     "blank": "空白",
     "order": "銷售訂單",
-    "orderHint": "已確認或部分已付運的訂單。",
+    "orderHint": "已確認或部分已出貨的訂單。",
     "copyLines": "複製訂單的項目",
-    "copyLinesHint": "仍待付運的數量會成為貨物項目。",
+    "copyLinesHint": "仍待裝運的數量會成為貨物項目。",
     "direction": "方向",
     "destinationCountry": "目的國家",
     "originCountry": "起運國家",
@@ -1297,11 +1297,11 @@
       "merge_has_children": "{ref} 仍有 {kinds}，這些會被留下。請先移除。"
     },
     "field": {
-      "customer": "買方",
+      "customer": "買家",
       "consignee": "收貨人",
       "trade_direction": "貿易方向",
       "currency": "貨幣",
-      "incoterm": "貿易術語",
+      "incoterm": "Incoterm",
       "entity": "法律實體"
     },
     "child": {
@@ -1309,11 +1309,11 @@
       "container": "貨櫃",
       "document": "文件",
       "task": "未完成任務",
-      "licence_drawdown": "出口牌照提取"
+      "licence_drawdown": "出口許可證提取"
     },
     "kind": {
       "lot_allocation": "從批次預留的存貨",
-      "licence_drawdown": "出口牌照提取"
+      "licence_drawdown": "出口許可證提取"
     }
   }
 }

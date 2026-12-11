@@ -22,7 +22,7 @@
   "source": {
     "generated": "於此製作",
     "received": "已收到",
-    "extracted": "由 AI 讀取",
+    "extracted": "由人工智能讀取",
     "manual": "人手輸入"
   },
   "board": {
@@ -57,19 +57,19 @@
     "queued": "等待讀取",
     "running": "讀取中…",
     "succeeded": "已讀取",
-    "needs_review": "已讀取・需要閣下審閱",
+    "needs_review": "已讀取 · 需要你審閱",
     "deferred": "稍後讀取",
     "failed": "無法讀取",
-    "skipped": "AI 未有讀取"
+    "skipped": "人工智能未有讀取"
   },
   "fieldStatus": {
-    "auto_accepted": "AI 建議",
+    "auto_accepted": "人工智能建議",
     "needs_review": "請核對",
     "confirmed": "已確認",
     "corrected": "已更正"
   },
   "fieldGroups": {
-    "parties": "對象",
+    "parties": "客戶及夥伴",
     "references": "參考編號",
     "commercial": "商業",
     "goods": "貨物",
@@ -105,13 +105,13 @@
     "archived": "此文件已封存。請還原後才可更改。",
     "locked": "此文件已定稿。請修訂以建立新版本。",
     "not_current": "此文件已有較新版本。請開啟最新版本。",
-    "not_generated": "此文件是已收到的文件，並非於此製作。請將更正後的檔案以新版本上傳。",
+    "not_generated": "此文件是已收到的文件，並非於此製作。請將更正後的檔案以新版本上載。",
     "not_finalized": "只有已定稿的文件可以修訂。請改為編輯此草稿的資料。",
     "blocking_open": "請先解決或接受阻礙性檢查結果：{rules}。",
     "generated_field": "這是製作所得的文件：如要更改 {fields}，請透過其資料或記錄處理。",
     "reason_required": "請說明原因。",
     "not_open": "此不符之處已作出決定。",
-    "permission": "閣下的角色無法進行此操作。",
+    "permission": "你的角色無法進行此操作。",
     "rendering": "頁面仍在準備中。",
     "superseded": "此文件已有較新版本。請定稿該版本。",
     "ai_off": "此工作區已關閉文件讀取功能。請自行輸入各欄位。"
@@ -120,7 +120,7 @@
     "locked": {
       "identity": "文件的類型及編號在製作時已設定。",
       "company": "我們的公司資料取自「設定 › 公司」。",
-      "bank": "文件上的銀行資料永不會更改。請在「設定 › 銀行帳戶」中更改。",
+      "bank": "文件上的銀行資料永不會更改。請在「設定 › 銀行賬戶」中更改。",
       "lc": "信用證條款取自信用證。請改為記錄修改。",
       "money": "價格、金額及貨幣取自訂單，以確保所有文件一致。請更改訂單。",
       "record": "記錄編號不能更改。",
@@ -128,7 +128,7 @@
     },
     "backToMaster": "還原為主資料",
     "title": "文件編輯器",
-    "barTitle": "編輯・{title}",
+    "barTitle": "編輯 · {title}",
     "openViewer": "開啟文件",
     "data": "資料",
     "preview": "預覽",
@@ -150,28 +150,28 @@
     "reason": "原因（將與更改一併記錄）",
     "reasonPlaceholder": "信用證要求如此",
     "save": "儲存更改",
-    "aiSuggestion": "AI 建議：{value}",
+    "aiSuggestion": "人工智能建議：{value}",
     "aiAccept": "採用",
     "aiReject": "略過",
-    "aiReason": "AI 根據信用證作出的建議",
+    "aiReason": "人工智能根據信用證作出的建議",
     "export": {
       "docx": "下載為 Word",
       "xlsx": "下載為 Excel"
     },
     "blocking": "{count, plural, other {# 項阻礙性檢查結果}}",
-    "language": "以 {language} 列印・{template}",
+    "language": "以 {language} 列印 · {template}",
     "finalizeHint": "將此版本鎖定為正式版本",
     "conflictTitle": "有人更改了此文件的資料",
-    "conflictBody": "對方的版本已經儲存。保留閣下的版本，即會覆蓋對方的版本；採用對方的版本，則會失去閣下未儲存的編輯。",
+    "conflictBody": "對方的版本已經儲存。保留你的版本，即會覆蓋對方的版本；採用對方的版本，則會失去你未儲存的更改。",
     "takeTheirs": "採用對方的版本",
     "keepMine": "保留我的版本",
     "findings": "文件檢查",
-    "proposed": "可以定稿：正在批核中等待有人定稿。",
+    "proposed": "可以定稿：正在審批中等待有人定稿。",
     "noChanges": "與主資料相比，暫時沒有任何更改。",
     "value": "數值",
     "because": "原因：{reason}",
     "sectionsList": {
-      "parties": "對象",
+      "parties": "客戶及夥伴",
       "references": "參考編號",
       "terms": "條款",
       "transport": "運輸",
@@ -180,18 +180,18 @@
       "bank": "銀行"
     },
     "fields": {
-      "buyer": "買方",
-      "buyerAddress": "買方地址",
+      "buyer": "買家",
+      "buyerAddress": "買家地址",
       "consignee": "收貨人",
-      "notify": "通知方",
+      "notify": "通知人",
       "seller": "賣方",
       "docNumber": "文件編號",
       "docDate": "文件日期",
-      "buyerPo": "買方訂單編號",
-      "buyerPoDate": "買方訂單日期",
+      "buyerPo": "買家訂單編號",
+      "buyerPoDate": "買家訂單日期",
       "piNumber": "形式發票編號",
-      "incoterm": "貿易術語",
-      "incotermPlace": "貿易術語地點",
+      "incoterm": "Incoterm",
+      "incotermPlace": "Incoterm 地點",
       "paymentTerms": "付款條款",
       "currency": "貨幣",
       "total": "總額",
@@ -201,42 +201,42 @@
       "voyage": "航次",
       "origin": "原產國",
       "goodsDescription": "貨物描述（按列印內容）",
-      "lineDescription": "項目 {n}・描述",
-      "lineHs": "項目 {n}・HS 編碼",
-      "lineMarks": "項目 {n}・嘜頭",
-      "linePackages": "項目 {n}・件數",
-      "linePackageType": "項目 {n}・包裝類型",
-      "lineNet": "項目 {n}・淨重（公斤）",
-      "lineGross": "項目 {n}・毛重（公斤）",
-      "linePrice": "項目 {n}・單價",
-      "lineAmount": "項目 {n}・金額",
+      "lineDescription": "項目 {n} · 描述",
+      "lineHs": "項目 {n} · HS 編碼",
+      "lineMarks": "項目 {n} · 嘜頭",
+      "linePackages": "項目 {n} · 件數",
+      "linePackageType": "項目 {n} · 包裝類型",
+      "lineNet": "項目 {n} · 淨重（公斤）",
+      "lineGross": "項目 {n} · 毛重（公斤）",
+      "linePrice": "項目 {n} · 單價",
+      "lineAmount": "項目 {n} · 金額",
       "lcNumber": "信用證編號",
       "lcBank": "開證行",
       "lcGoods": "信用證的貨物描述（45A）",
-      "lcLatest": "最遲付運日期",
+      "lcLatest": "最遲裝運日期",
       "bankName": "銀行",
       "swift": "SWIFT/BIC",
-      "account": "帳戶"
+      "account": "賬戶"
     }
   },
   "upload": {
     "problems": {
-      "type": "請上傳 PDF、PNG、JPEG 或 TIFF 檔案。",
+      "type": "請上載 PDF、PNG、JPEG 或 TIFF 檔案。",
       "size": "檔案超過 25 MB。",
       "empty": "此檔案是空的。",
       "subject_pair": "請選擇記錄類型及記錄。",
       "subject_and_link": "請選擇一項記錄，或一個貨運、訂單或採購訂單。"
     },
-    "title": "上傳文件",
+    "title": "上載文件",
     "titleVersion": "{title} 的新版本",
-    "description": "別人寄給閣下的文件：訂艙、提單、證明書或發票。",
-    "descriptionVersion": "上傳的檔案會成為版本 {version}；現有版本會保持不變，並為唯讀。",
+    "description": "別人寄給你的文件：訂艙、提單、證明書或發票。",
+    "descriptionVersion": "上載的檔案會成為版本 {version}；現有版本會保持不變，並為唯讀。",
     "drop": "把檔案拖曳至此，或選擇檔案",
     "dropHint": "PDF、PNG、JPEG 或 TIFF，最大 25 MB",
     "removeFile": "移除此檔案",
     "type": "文件類型",
     "typePlaceholder": "選擇類型",
-    "typeHint": "如不確定，請留空：AI 可從頁面判斷。",
+    "typeHint": "如不確定，請留空：人工智能可從頁面判斷。",
     "typeGuessed": "根據檔案名稱推測。如不正確，請更改。",
     "categories": {
       "commercial": "商業",
@@ -255,26 +255,26 @@
       "sales_order": "銷售訂單",
       "purchase_order": "採購訂單"
     },
-    "recordPlaceholder": "以參考編號或對象搜尋",
+    "recordPlaceholder": "以參考編號或客戶及夥伴搜尋",
     "recordEmpty": "沒有符合的記錄",
     "number": "文件編號",
     "issued": "簽發日期",
     "issuer": "簽發人",
-    "issuerPlaceholder": "搜尋閣下的對象",
-    "aiNote": "AI 會讀取主要欄位，並標示每項資料所在的頁面位置。閣下只須核對 AI 不確定的部分。",
-    "manualNote": "文件讀取功能已關閉，因此上傳後，請在文件頁面人手輸入主要欄位。",
-    "another": "再上傳一份",
-    "submit": "上傳文件",
-    "submitVersion": "上傳為版本 {version}",
-    "done": "已上傳 {title}",
-    "doneVersion": "已將 {title} 上傳為版本 {version}",
-    "reading": "正在讀取。完成後會請閣下核對 AI 不確定的內容。",
+    "issuerPlaceholder": "搜尋你的客戶及夥伴",
+    "aiNote": "人工智能會讀取主要欄位，並標示每項資料所在的頁面位置。你只須核對人工智能不確定的部分。",
+    "manualNote": "文件讀取功能已關閉，因此上載後，請在文件頁面人手輸入主要欄位。",
+    "another": "再上載一份",
+    "submit": "上載文件",
+    "submitVersion": "上載為版本 {version}",
+    "done": "已上載 {title}",
+    "doneVersion": "已將 {title} 上載為版本 {version}",
+    "reading": "正在讀取。完成後會請你核對人工智能不確定的內容。",
     "typeFields": "請於文件頁面輸入其主要欄位。",
     "openReview": "審閱",
     "open": "開啟",
     "source": {
       "label": "檔案來源",
-      "upload": "上傳",
+      "upload": "上載",
       "drive": "來自雲端硬碟"
     }
   },
@@ -293,7 +293,7 @@
   "sets": {
     "purpose": {
       "bank_presentation": "交予銀行",
-      "buyer": "交予買方",
+      "buyer": "交予買家",
       "customs_broker": "交予報關行",
       "insurer": "交予保險公司",
       "other": "其他"
@@ -332,7 +332,7 @@
       "mergeAgain": "重新合併",
       "mergeBlocked": "{count, plural, other {# 份文件尚未定稿}}",
       "send": "提交批准",
-      "openApproval": "開啟批核",
+      "openApproval": "開啟審批",
       "locked": "已提交批准：此文件組不能更改。如需不同的交付方式，請新增文件組。",
       "available": "貨運文件",
       "availableHint": "{ref} 的現行版本",
@@ -342,7 +342,7 @@
       "name": "名稱",
       "purpose": "用途",
       "recipient": "收件人",
-      "recipientPlaceholder": "銀行、買方、報關行或保險公司",
+      "recipientPlaceholder": "銀行、買家、報關行或保險公司",
       "bankOrder": "採用銀行的指示次序",
       "emptySet": "請在左側勾選文件，以加入文件組。",
       "order": "合併 PDF 內的次序",
@@ -364,8 +364,8 @@
       "finaliseFirst": "合併前所有文件必須已定稿：",
       "mergeToSee": "請合併文件組以製作 PDF。",
       "saveFirst": "請先建立文件組，然後再合併。",
-      "sendNote": "發送會在批核中等待；在有人批准前，不會發出任何內容。",
-      "sentForApproval": "{name} 正在批核中等待處理",
+      "sendNote": "發送會在審批中等待；在有人批准前，不會發出任何內容。",
+      "sentForApproval": "{name} 正在審批中等待處理",
       "sendTitle": "發送 {name}",
       "sendDescription": "合併後的 PDF 會在有人批准後發送予收件人。",
       "sendConfirm": "提交批准",
@@ -441,7 +441,7 @@
     }
   },
   "stream": {
-    "readyForReview": "有文件已讀取，需要閣下審閱"
+    "readyForReview": "有文件已讀取，需要你審閱"
   },
   "common": {
     "cancel": "取消",
@@ -462,7 +462,7 @@
     "title": "文件",
     "noun": "文件",
     "meta": "{review, plural, =0 {沒有需要審閱的項目} other {# 項需要審閱}} · {blocked, plural, =0 {沒有受阻項目} other {# 項被檢查阻礙}}",
-    "upload": "上傳文件",
+    "upload": "上載文件",
     "uploadKeywords": "新增 檔案 附件 PDF 掃描 已收到",
     "generate": "製作文件",
     "generateKeywords": "草擬 發票 裝箱單 建立",
@@ -472,7 +472,7 @@
       "status": "狀態",
       "source": "來源",
       "shipment": "貨運",
-      "party": "對象",
+      "party": "客戶及夥伴",
       "received": "收到日期",
       "issued": "簽發日期",
       "dates": "日期"
@@ -486,7 +486,7 @@
     "cols": {
       "document": "文件",
       "shipment": "貨運",
-      "party": "對象",
+      "party": "客戶及夥伴",
       "source": "來源",
       "status": "狀態",
       "issuer": "簽發人",
@@ -502,14 +502,14 @@
     },
     "actions": {
       "open": "開啟",
-      "review": "審閱 AI 讀取的內容",
+      "review": "審閱人工智能讀取的內容",
       "editData": "編輯資料",
       "download": "下載",
       "archive": "封存"
     },
     "empty": {
       "title": "暫時沒有文件",
-      "body": "閣下上傳或製作的文件會顯示於此，並標示哪些項目需要人員先行處理。"
+      "body": "你上載或製作的文件會顯示於此，並標示哪些項目需要人員先行處理。"
     },
     "hideOlder": "隱藏較舊的版本"
   },
@@ -517,7 +517,7 @@
     "noun": "文件",
     "allVersions": "{count, plural, other {其 # 個版本亦會一併封存}}",
     "reasons": {
-      "duplicate": "重複上傳",
+      "duplicate": "重複上載",
       "wrongShipment": "屬於另一個貨運",
       "notNeeded": "已無須使用"
     },
@@ -525,7 +525,7 @@
   },
   "generate": {
     "title": "製作文件",
-    "description": "根據閣下的記錄草擬。草稿須待有人定稿；在此之前不會發出任何內容。",
+    "description": "根據你的記錄草擬。草稿須待有人定稿；在此之前不會發出任何內容。",
     "type": "文件",
     "groups": {
       "shipment": "由貨運製作",
@@ -540,12 +540,12 @@
       "purchase_order": "採購訂單"
     },
     "recordHint": {
-      "shipment": "發票、裝箱單、裝運指示、核實貨櫃總重及證明書均來自貨運。",
+      "shipment": "發票、裝箱單、SI、VGM 及證明書均來自貨運。",
       "sales_order": "形式發票來自銷售訂單。",
       "quotation": "報價文件來自報價單。",
       "purchase_order": "供應商的採購訂單來自採購訂單。"
     },
-    "recordPlaceholder": "以參考編號或對象搜尋",
+    "recordPlaceholder": "以參考編號或客戶及夥伴搜尋",
     "recordEmpty": "沒有符合的記錄",
     "template": "範本",
     "templateAuto": "自動",
@@ -555,16 +555,16 @@
     "printsIn": "列印語言",
     "languageVariant": "{party} 的文件設定",
     "languageBuyer": "{party} 的語言",
-    "languageWorkspace": "閣下工作區的語言",
+    "languageWorkspace": "你工作區的語言",
     "templateWorkspace": "範本「{name}」",
     "templateBuiltin": "EximFlow 標準範本",
     "exists": "{number} v{version} 已存在。再次草擬會建立 v{next}，編號相同。",
     "existsFinal": "{number} v{version} 已定稿。請修訂以建立下一個版本。",
     "openExisting": "開啟",
-    "aiAssist": "AI 協助",
+    "aiAssist": "人工智能協助",
     "aiAssistHint": "在記錄允許的情況下，使用信用證本身的用字，例如貨物描述。每項建議均會引述其來源。",
-    "aiOff": "AI 草擬文件功能已關閉：草稿只會根據閣下的記錄製作。",
-    "aiPreviewNote": "預覽顯示根據閣下記錄製作的草稿；AI 建議會連同其來源顯示於編輯器中。",
+    "aiOff": "人工智能草擬文件功能已關閉：草稿只會根據你的記錄製作。",
+    "aiPreviewNote": "預覽顯示根據你記錄製作的草稿；人工智能建議會連同其來源顯示於編輯器中。",
     "missingTitle": "請先補充缺少的資料",
     "failedTitle": "無法草擬此文件",
     "fixIn": {
@@ -585,7 +585,7 @@
   },
   "required": {
     "title": "所需文件",
-    "description": "{ref}・{party}",
+    "description": "{ref} · {party}",
     "refresh": "根據規則重新整理",
     "refreshed": "已重新檢查規則",
     "counts": {
@@ -605,7 +605,7 @@
     "providers": {
       "us": "由我們提供",
       "supplier": "由供應商提供",
-      "buyer": "由買方提供",
+      "buyer": "由買家提供",
       "forwarder": "由貨運代理提供",
       "carrier": "由承運人提供",
       "broker": "由報關行提供",
@@ -634,7 +634,7 @@
     "note": "備註",
     "waive": "標示為無須提供",
     "waiveReason": "為何無須提供？",
-    "waivePlaceholder": "買方接受以電郵發送副本",
+    "waivePlaceholder": "買家接受以電郵發送副本",
     "waiveConfirm": "標示為無須提供",
     "waived": "已將 {name} 標示為無須提供",
     "unwaive": "改為需要提供",
@@ -651,7 +651,7 @@
   },
   "dispatch": {
     "title": "速遞寄件",
-    "titleExisting": "{courier}・{awb}",
+    "titleExisting": "{courier} · {awb}",
     "description": "{ref} 的正本",
     "courier": "速遞公司",
     "courierName": "速遞公司名稱",
@@ -669,7 +669,7 @@
     },
     "checkTracking": "請在該速遞公司的網站核對",
     "recipient": "收件人",
-    "recipientPlaceholder": "對象，或直接輸入名稱",
+    "recipientPlaceholder": "客戶及夥伴，或直接輸入名稱",
     "recipientRequired": "誰會收取文件？",
     "useName": "使用「{name}」",
     "country": "國家",
@@ -728,7 +728,7 @@
     "couriers": "速遞",
     "couriersEmpty": "沒有以速遞寄出的文件",
     "newDispatch": "記錄寄件",
-    "dispatchMeta": "{recipient}・{date} 寄出"
+    "dispatchMeta": "{recipient} · {date} 寄出"
   },
   "viewer": {
     "title": "文件",
@@ -749,14 +749,14 @@
     "approvedHint": "貨運所需文件已更新。",
     "editDetails": "編輯詳情",
     "versions": "版本歷史",
-    "uploadVersion": "上傳新版本",
+    "uploadVersion": "上載新版本",
     "copyLink": "複製連結",
     "linkCopied": "已複製連結",
     "archive": "封存文件",
     "revise": "修訂",
     "editData": "編輯資料",
     "finalize": "定稿",
-    "reviewAi": "審閱 AI 讀取的內容",
+    "reviewAi": "審閱人工智能讀取的內容",
     "sendBack": "退回",
     "approve": "批准",
     "archivedBanner": "已於 {date} 封存。此文件會保留作記錄，不能更改。",
@@ -779,7 +779,7 @@
       "shipment": "貨運",
       "salesOrder": "銷售訂單",
       "purchaseOrder": "採購訂單",
-      "party": "對象",
+      "party": "客戶及夥伴",
       "issuer": "簽發人",
       "message": "收到於",
       "openMessage": "開啟訊息",
@@ -813,7 +813,7 @@
     "add": "新增",
     "added": "已新增 {field}",
     "corrected": "已更正 {field}",
-    "lineLabel": "{label}・項目 {line}",
+    "lineLabel": "{label} · 項目 {line}",
     "highStakes": "重要",
     "empty": "未列明",
     "confirm": "確認",
@@ -822,11 +822,11 @@
     "editField": "更正 {field}",
     "correctedBy": "由人員於 {when} 更正",
     "typedBy": "由人員於 {when} 輸入",
-    "confirmedAi": "由 AI 讀取・於 {when} 確認",
+    "confirmedAi": "由人工智能讀取 · 於 {when} 確認",
     "confirmed": "已確認",
-    "readByAi": "由 AI 讀取",
+    "readByAi": "由人工智能讀取",
     "why": "{field} 為何如此讀取？",
-    "autoAccepted": "所有檢查均一致：該數值位於 AI 所指的頁面位置，格式正確，且第二次閱讀結果相同。",
+    "autoAccepted": "所有檢查均一致：該數值位於人工智能所指的頁面位置，格式正確，且第二次閱讀結果相同。",
     "evidenceSource": "本文件第 {page} 頁",
     "quote": "頁面上的文字：",
     "secondOpinion": {
@@ -867,19 +867,19 @@
     "dismissConfirm": "略過檢查結果",
     "correctionNote": "請寄出更正後的文件：{rule}。{fix}",
     "recipientRequired": "請選擇誰負責簽發更正後的文件。",
-    "correctionQueued": "更正要求已於批核中等待處理",
+    "correctionQueued": "更正要求已於審批中等待處理",
     "correctionQueuedHint": "發送前須由人員批准。",
-    "openApprovals": "開啟批核",
+    "openApprovals": "開啟審批",
     "correctionTitle": "要求更正文件",
-    "correctionDescription": "草擬一則致簽發人的訊息。訊息會在批核中等待；在有人批准前不會發出任何內容。",
+    "correctionDescription": "草擬一則致簽發人的訊息。訊息會在審批中等待；在有人批准前不會發出任何內容。",
     "correctionConfirm": "草擬以供批准",
     "recipient": "要求對象",
-    "recipientPlaceholder": "簽發文件的對象",
+    "recipientPlaceholder": "簽發文件的客戶及夥伴",
     "contacts": "聯絡人",
     "loadingContacts": "正在載入聯絡人…",
-    "noContacts": "此對象暫時沒有聯絡人。",
+    "noContacts": "此客戶及夥伴暫時沒有聯絡人。",
     "message": "訊息",
-    "approvalNote": "閣下會在批核中看到此訊息，並附上該檢查結果。"
+    "approvalNote": "你會在審批中看到此訊息，並附上該檢查結果。"
   },
   "versions": {
     "title": "版本歷史",
@@ -911,27 +911,27 @@
       "lock": "此版本成為唯讀。",
       "issued": "狀態將改為已簽發，並計入貨運所需文件。",
       "approved": "狀態將改為已批准，並計入貨運所需文件。",
-      "approval": "等待此文件的批核將會結束。",
+      "approval": "等待此文件的審批將會結束。",
       "revise": "其後的更改須附上原因，另行建立新版本。"
     },
     "attached": "附於",
     "done": "已定稿 {title}",
-    "closedApprovals": "{count, plural, other {已結束 # 項批核}}"
+    "closedApprovals": "{count, plural, other {已結束 # 項審批}}"
   },
   "revise": {
     "title": "將 {title} 修訂為 v{version}",
     "description": "版本 {version} 維持不變，為唯讀。新版本會從相同資料開始，並重新檢查。",
     "reason": "修訂原因",
-    "placeholder": "買方訂單編號已更改",
+    "placeholder": "買家訂單編號已更改",
     "reasonRequired": "請用幾個字說明原因。",
-    "note": "閣下對主資料所作的更改，在仍然適用的情況下會保留。",
+    "note": "你對主資料所作的更改，在仍然適用的情況下會保留。",
     "confirm": "建立版本 {version}",
     "done": "已製作 {title} v{version}",
     "dropped": "已捨棄不再適用的更改：{list}"
   },
   "review": {
     "title": "文件審閱",
-    "barTitle": "審閱・{title}",
+    "barTitle": "審閱 · {title}",
     "done": "完成",
     "approvePending": "{count, plural, other {# 個欄位仍待核對}}",
     "generatedNote": "於此製作：其數值來自資料，而非讀取結果。",
@@ -940,11 +940,11 @@
     "nothingToCheck": "沒有待核對的項目",
     "readAgain": "重新讀取",
     "readAgainHint": "重新讀取頁面。人員已確認或更正的數值會保留。",
-    "readingAgain": "正在重新讀取。閣下已確認的內容會保留。",
-    "checkWithAi": "由 AI 檢查",
+    "readingAgain": "正在重新讀取。你已確認的內容會保留。",
+    "checkWithAi": "由人工智能檢查",
     "runCheck": "執行文件檢查",
     "aiChecked": "已檢查貨運：{open, plural, =0 {沒有需要修正的項目} other {# 項檢查結果}}",
-    "aiDrafted": "已為批核草擬 {count, plural, other {# 項更正要求}}",
+    "aiDrafted": "已為審批草擬 {count, plural, other {# 項更正要求}}",
     "checked": "已檢查：{count, plural, =0 {沒有需要修正的項目} other {# 項檢查結果}}",
     "paneFields": "欄位",
     "panel": "審閱",
@@ -960,9 +960,9 @@
   "thresholds": {
     "open": "讀取門檻",
     "title": "讀取門檻",
-    "description": "低於門檻的 AI 讀取數值會等待人員處理。",
+    "description": "低於門檻的人工智能讀取數值會等待人員處理。",
     "empty": "暫時沒有門檻：所有欄位均使用 0.85。",
-    "calibrated": "根據 {support} 個已審閱數值校準・精確度 {precision}",
+    "calibrated": "根據 {support} 個已審閱數值校準 · 精確度 {precision}",
     "manual": "人手設定",
     "value": "門檻",
     "range": "0.50 至 1.00",
@@ -973,9 +973,9 @@
     "note": "只有當把握度超過門檻，且所有其他檢查均一致時，數值才會在無人員介入下獲接受。"
   },
   "consistency": {
-    "title": "比較文件・{ref}",
+    "title": "比較文件 · {ref}",
     "titlePlain": "比較文件",
-    "crumb": "比較・{ref}",
+    "crumb": "比較 · {ref}",
     "counts": {
       "mismatch": "不同",
       "missing": "缺少",
@@ -1001,11 +1001,11 @@
       "info": "檢查"
     },
     "sources": {
-      "master": "閣下的記錄",
+      "master": "你的記錄",
       "lc": "信用證"
     },
     "rules": {
-      "tenant": "閣下的檢查規則",
+      "tenant": "你的檢查規則",
       "starter": "入門規則"
     },
     "asOf": "截至 {date}",
@@ -1023,25 +1023,25 @@
     "cols": {
       "type": "文件",
       "languages": "語言",
-      "variants": "買方版本",
+      "variants": "買家版本",
       "updated": "上次更改"
     },
     "standardOnly": "EximFlow 標準",
     "standard": "EximFlow 標準",
     "off": "已關閉",
     "on": "已開啟",
-    "variantCount": "{count, plural, =0 {沒有} other {# 位買方}}",
+    "variantCount": "{count, plural, =0 {沒有} other {# 位買家}}",
     "archived": "已封存的範本",
     "noArchived": "沒有已封存的範本。",
     "archivedWhen": "於 {when} 封存",
     "restore": "還原",
     "restored": "已還原 {name}",
-    "footnote": "文件會以買方的語言列印：先看買方設定，其次為對象的語言，最後為閣下工作區的語言。粗體語言使用閣下自訂的範本；虛線則使用 EximFlow 標準範本。",
+    "footnote": "文件會以買家的語言列印：先看買家設定，其次為客戶及夥伴的語言，最後為你工作區的語言。粗體語言使用你自訂的範本；虛線則使用 EximFlow 標準範本。",
     "typeTitle": "{type} 範本",
     "openDesigner": "開啟設計工具",
     "new": "新增範本",
     "list": "範本",
-    "yours": "閣下的範本",
+    "yours": "你的範本",
     "noneYet": "暫時沒有：文件會使用 EximFlow 標準範本。",
     "default": "預設",
     "standards": "EximFlow 標準",
@@ -1050,7 +1050,7 @@
     "customise": "複製標準範本",
     "copyName": "{type}（{language}）",
     "newTitle": "新增範本",
-    "version": "v{version}・更改於 {when}",
+    "version": "v{version} · 更改於 {when}",
     "fromStandard": "複製自 {language} 的 EximFlow 標準範本",
     "archive": "封存",
     "name": "名稱",
@@ -1061,7 +1061,7 @@
     "description": "描述",
     "clash": "「{name}」已使用此語言及版本。請選擇其他版本名稱。",
     "makeDefault": "設為 {language} 的預設",
-    "makeDefaultHint": "以此語言製作的文件會使用此範本，除非買方設定另有指定。設為預設後，將取消另一個範本的預設狀態。",
+    "makeDefaultHint": "以此語言製作的文件會使用此範本，除非買家設定另有指定。設為預設後，將取消另一個範本的預設狀態。",
     "active": "已開啟",
     "activeHint": "已關閉的範本會保留於此，但不會用於新文件。",
     "letterhead": "信頭行",
@@ -1073,9 +1073,9 @@
     "brand": {
       "logo": "標誌",
       "letterhead": "信頭圖片",
-      "logoAlt": "閣下工作區的標誌",
-      "letterheadAlt": "閣下工作區的信頭",
-      "upload": "上傳圖片",
+      "logoAlt": "你工作區的標誌",
+      "letterheadAlt": "你工作區的信頭",
+      "upload": "上載圖片",
       "replace": "取代圖片",
       "logoHint": "PNG 或 JPEG，最大 512 KB",
       "letterheadHint": "PNG 或 JPEG，最大 2 MB，闊度為 A4"
@@ -1117,22 +1117,22 @@
     "checkedByPreview": "此範本使用了編輯器在此無法檢查的功能。下方預覽會顯示結果。"
   },
   "variants": {
-    "title": "買方版本",
-    "meta": "為一位買方設定語言、用字及版面",
-    "add": "新增買方",
-    "empty": "暫時沒有買方為此文件設定專屬選項。",
+    "title": "買家版本",
+    "meta": "為一位買家設定語言、用字及版面",
+    "add": "新增買家",
+    "empty": "暫時沒有買家為此文件設定專屬選項。",
     "wordingCount": "{count, plural, other {# 項用字更改}}",
-    "newTitle": "為買方設定",
+    "newTitle": "為買家設定",
     "editTitle": "{party} 的設定",
-    "description": "此設定只適用於此買方此類文件。",
-    "party": "買方",
-    "partyPlaceholder": "搜尋閣下的對象",
-    "partyRequired": "請選擇買方。",
+    "description": "此設定只適用於此買家此類文件。",
+    "party": "買家",
+    "partyPlaceholder": "搜尋你的客戶及夥伴",
+    "partyRequired": "請選擇買家。",
     "hasVariant": "已有設定",
     "language": "列印語言",
-    "partyLanguage": "買方的語言（{language}）",
-    "workspaceLanguage": "閣下工作區的語言",
-    "languageHint": "就此文件而言，優先於對象的語言。",
+    "partyLanguage": "買家的語言（{language}）",
+    "workspaceLanguage": "你工作區的語言",
+    "languageHint": "就此文件而言，優先於客戶及夥伴的語言。",
     "languageMissing": "暫時沒有 {language} 的範本：將以最接近的範本列印。",
     "template": "起始範本",
     "defaultTemplate": "預設範本",
@@ -1142,7 +1142,7 @@
       "show_net_weight": "淨重",
       "show_origin_per_line": "每個項目顯示產地",
       "show_unit_prices": "價格（裝箱單）",
-      "show_buyer_po": "買方訂單編號",
+      "show_buyer_po": "買家訂單編號",
       "amount_in_words": "金額大寫"
     },
     "wording": "用字",
@@ -1154,11 +1154,11 @@
     },
     "placeholders": {
       "declaration": "我們聲明此發票所示為所述貨物的實際價格……",
-      "payment_note": "請以電匯付款至我們的帳戶，並註明發票編號",
+      "payment_note": "請以電匯付款至我們的賬戶，並註明發票編號",
       "marks_note": "嘜頭與紙箱上所示相同",
-      "footer": "感謝閣下惠顧"
+      "footer": "感謝你惠顧"
     },
-    "notes": "給閣下團隊的備註",
+    "notes": "給你團隊的備註",
     "save": "儲存設定",
     "create": "儲存設定",
     "saved": "已儲存 {party} 的設定",
@@ -1166,34 +1166,34 @@
     "archive": "移除設定",
     "archived": "已移除 {party} 的設定",
     "printsIn": "以 {language} 列印",
-    "preview": "以買方的語言預覽",
-    "previewNote": "示範資料；買方自身的文件會使用其記錄。",
-    "helper": "除非製作時另行選擇範本或語言，否則為此買方製作的文件會依照這些選項。",
+    "preview": "以買家的語言預覽",
+    "previewNote": "示範資料；買家自身的文件會使用其記錄。",
+    "helper": "除非製作時另行選擇範本或語言，否則為此買家製作的文件會依照這些選項。",
     "errors": {
       "language_unavailable": "文件暫時無法以 {language} 列印。可用語言：{available}。",
       "language_unavailableNone": "文件暫時無法以 {language} 列印。",
       "variant_party_invalid": "請選擇客戶或收貨人",
-      "variant_exists": "此買方已有此文件的版本",
+      "variant_exists": "此買家已有此文件的版本",
       "variant_wording_invalid": "請從用字中移除 '{{' 或 '{%'",
       "variant_template_mismatch": "請選擇同一文件類型的範本"
     }
   },
   "designer": {
-    "title": "{type}・設計工具",
+    "title": "{type} · 設計工具",
     "titlePlain": "範本設計工具",
     "standardSubtitle": "取自 EximFlow 標準（{language}）",
     "createdDescription": "在設計工具中編排",
     "save": "儲存版面",
-    "saveNew": "儲存為閣下的範本",
+    "saveNew": "儲存為你的範本",
     "saveShortcut": "儲存版面",
     "undo": "復原",
     "redo": "重做",
     "added": "已新增{block}",
     "removed": "已移除{block}",
-    "readOnlyNote": "閣下可以查看此版面。更改範本需要設定權限。",
+    "readOnlyNote": "你可以查看此版面。更改範本需要設定權限。",
     "archivedNote": "此範本已封存。請於文件範本中還原後才可更改。",
-    "previewStatus": "示範貨運・已選取的區塊以外框標示",
-    "validUnsaved": "已能於示範貨運中顯示・尚未儲存",
+    "previewStatus": "示範貨運 · 已選取的區塊以外框標示",
+    "validUnsaved": "已能於示範貨運中顯示 · 尚未儲存",
     "panes": "設計工具面板",
     "pane": {
       "page": "頁面",
@@ -1226,11 +1226,11 @@
     "goodsNote": "只有當信用證提供貨物描述（45A 欄位）時才會列印，並按銀行要求的原文照錄。",
     "restart": "從標準版面重新開始",
     "restartTitle": "從標準版面重新開始？",
-    "restartBody": "頁面會還原為此語言的 EximFlow 標準區塊及用字。在閣下儲存前不會生效；復原可還原閣下的版面。",
+    "restartBody": "頁面會還原為此語言的 EximFlow 標準區塊及用字。在你儲存前不會生效；復原可還原你的版面。",
     "restartConfirm": "重新開始",
     "groups": {
       "header": "標題",
-      "parties": "對象及路線",
+      "parties": "客戶、夥伴及路線",
       "goods": "貨物及金額",
       "closing": "條款及簽署"
     },
@@ -1252,12 +1252,12 @@
       "footer": "頁尾文字",
       "textHint": "按所輸入的內容列印。空白行會開始新段落。",
       "align": "對齊",
-      "columns": "對象並排顯示",
+      "columns": "客戶及夥伴並排顯示",
       "stamp": "印章位置",
       "stampHint": "簽署人姓名上方的虛線框，供公司印章使用。",
       "items": "列印內容",
       "columnsList": "欄",
-      "itemsHint": "勾選即列印・拖曳可重新排序・可更改標籤名稱"
+      "itemsHint": "勾選即列印 · 拖曳可重新排序 · 可更改標籤名稱"
     },
     "blocks": {
       "letterhead": {
@@ -1266,19 +1266,19 @@
       },
       "title": {
         "name": "標題",
-        "hint": "文件名稱，或閣下自訂的名稱"
+        "hint": "文件名稱，或你自訂的名稱"
       },
       "meta": {
         "name": "編號及日期",
         "hint": "文件編號及日期"
       },
       "parties": {
-        "name": "對象",
-        "hint": "賣方、買方、收貨人、通知方"
+        "name": "客戶及夥伴",
+        "hint": "賣方、買家、收貨人、通知人"
       },
       "references": {
         "name": "參考編號",
-        "hint": "貨運、訂單、買方訂單、信用證"
+        "hint": "貨運、訂單、買家訂單、信用證"
       },
       "route": {
         "name": "航線",
@@ -1290,7 +1290,7 @@
       },
       "lines": {
         "name": "項目",
-        "hint": "貨物表格，按閣下選擇的欄位列出"
+        "hint": "貨物表格，按你選擇的欄位列出"
       },
       "totals": {
         "name": "總計",
@@ -1306,7 +1306,7 @@
       },
       "declaration": {
         "name": "聲明",
-        "hint": "以閣下的用字撰寫、置於方框內的聲明"
+        "hint": "以你的用字撰寫、置於方框內的聲明"
       },
       "note": {
         "name": "備註",
@@ -1325,13 +1325,13 @@
       "number": "文件編號",
       "date": "文件日期",
       "seller": "賣方",
-      "buyer": "買方",
+      "buyer": "買家",
       "consignee": "收貨人",
-      "notify": "通知方",
+      "notify": "通知人",
       "shipment": "貨運參考編號",
       "order": "訂單參考編號",
       "pi": "形式發票編號",
-      "buyer_po": "買方訂單編號",
+      "buyer_po": "買家訂單編號",
       "lc": "信用證編號",
       "pol": "裝貨港",
       "pod": "卸貨港",
@@ -1374,11 +1374,11 @@
       "blocks": "區塊",
       "required": "必須保留",
       "noneRequired": "沒有：所有區塊均可移除",
-      "languageNote": "標籤以範本的語言開始。其他語言買方的文件會使用該語言的範本，或買方版本。"
+      "languageNote": "標籤以範本的語言開始。其他語言買家的文件會使用該語言的範本，或買家版本。"
     },
     "start": {
       "handTitle": "此範本為人手撰寫",
-      "handBody": "其 {lines} 行範本原始碼並非來自設計工具，因此設計工具無法將其顯示為區塊。閣下可從 EximFlow 標準區塊開始編排版面；儲存後會取代人手撰寫的原始碼。",
+      "handBody": "其 {lines} 行範本原始碼並非來自設計工具，因此設計工具無法將其顯示為區塊。你可從 EximFlow 標準區塊開始編排版面；儲存後會取代人手撰寫的原始碼。",
       "editedTitle": "設計工具儲存後，原始碼已被編輯",
       "editedBody": "自版面上次於此儲存後，有人以人手更改了範本原始碼。重新開啟版面會還原區塊，而儲存後則會捨棄那些人手編輯。",
       "openLayout": "開啟設計工具的版面",
@@ -1392,7 +1392,7 @@
     "title": "原產地證明書",
     "add": "新增原產地證明書",
     "empty": "暫時沒有原產地證明書。",
-    "emptyHint": "當買方或銀行要求證明貨物產地時，請在此記錄。",
+    "emptyHint": "當買家或銀行要求證明貨物產地時，請在此記錄。",
     "kind": {
       "non_preferential": "非優惠",
       "preferential": "優惠"
@@ -1437,13 +1437,13 @@
       "form": "表格",
       "formPlaceholder": "選擇表格",
       "formName": "表格名稱",
-      "formNameHint": "閣下的國家套件並未列出此路線的表格。請按簽發機構的名稱輸入表格。",
+      "formNameHint": "你的國家套件並未列出此路線的表格。請按簽發機構的名稱輸入表格。",
       "toVerify": "待核實",
       "agreement": "協定",
-      "agreementHint": "買方據以申請關稅寬減的貿易協定。",
+      "agreementHint": "買家據以申請關稅寬減的貿易協定。",
       "issuingBody": "簽發機構",
       "issuingBodyPlaceholder": "搜尋認證機構",
-      "issuingBodyEmpty": "找不到認證機構。請在「對象」中新增角色為「認證機構」的對象。",
+      "issuingBodyEmpty": "找不到認證機構。請在「客戶及夥伴」中新增角色為「認證機構」的客戶及夥伴。",
       "lines": "涵蓋的項目",
       "linesEmpty": "此貨運暫時沒有貨物項目。",
       "lineOrigin": "產地",
@@ -1465,7 +1465,7 @@
       "reason": "原因",
       "file": "已簽發的證明書",
       "openFile": "開啟證明書檔案",
-      "noFile": "未上傳檔案"
+      "noFile": "未上載檔案"
     },
     "transition": {
       "applied": "標示為已申請",
@@ -1487,7 +1487,7 @@
       "agreement_required": "優惠證明書需要註明其協定。",
       "criterion_on_non_preferential": "標準只適用於優惠證明書。請清除或更改類別。",
       "certificate_line_foreign": "其中一個項目不在此貨運中。請重新載入並重新選擇項目。",
-      "issuing_body_invalid": "該對象不能簽發證明書。請選擇認證機構。",
+      "issuing_body_invalid": "該客戶及夥伴不能簽發證明書。請選擇認證機構。",
       "form_unknown": "該表格不在國家套件內。請從清單中選擇。",
       "certificate_transition_invalid": "以證明書目前的狀態，無法進行該步驟。請重新載入以查看其狀況。",
       "certificate_issued_locked": "已簽發的證明書不能更改。",
@@ -1503,7 +1503,7 @@
     "title": "數碼簽署",
     "loading": "正在檢查簽署…",
     "empty": "此檔案沒有數碼簽署。",
-    "noAccess": "閣下無權查看此文件的簽署。",
+    "noAccess": "你無權查看此文件的簽署。",
     "unknownSigner": "未知簽署人",
     "wholeDocument": "整份文件",
     "partOfDocument": "文件的一部分",
@@ -1542,11 +1542,11 @@
   },
   "legalisation": {
     "title": "認證",
-    "description": "買方所在國家在接受文件前所要求的印章及認證。",
+    "description": "買家所在國家在接受文件前所要求的印章及認證。",
     "start": "開始認證",
     "empty": "暫時沒有認證",
-    "emptyBody": "當買方所在國家要求商會、部門或大使館為文件蓋章時，請開始一項認證工作。",
-    "jobTitle": "認證・{country}",
+    "emptyBody": "當買家所在國家要求商會、部門或大使館為文件蓋章時，請開始一項認證工作。",
+    "jobTitle": "認證 · {country}",
     "jobTitleNone": "認證",
     "open": "開啟 {name}",
     "documentsCount": "{count, plural, other {# 份文件}}",
@@ -1578,11 +1578,11 @@
     },
     "drawer": {
       "createTitle": "開始認證",
-      "createDescription": "請選擇文件。步驟會根據買方的規則填入；在第一個步驟開始前，閣下可以更改。",
+      "createDescription": "請選擇文件。步驟會根據買家的規則填入；在第一個步驟開始前，你可以更改。",
       "close": "關閉",
       "cancel": "取消",
       "create": "開始",
-      "readOnly": "閣下可以查看此工作，但不能更改。"
+      "readOnly": "你可以查看此工作，但不能更改。"
     },
     "fields": {
       "documents": "需要認證的文件",
@@ -1611,7 +1611,7 @@
       "reset": "捨棄更改",
       "saveFirst": "記錄進度前，請先儲存步驟的更改。",
       "none": "暫時沒有步驟。",
-      "required": "買方對這些文件沒有規則。請自行新增步驟。"
+      "required": "買家對這些文件沒有規則。請自行新增步驟。"
     },
     "step": {
       "submit": "標示為已提交",
@@ -1644,9 +1644,9 @@
       "step_transition_invalid": "該步驟不能如此轉換。步驟須按次序進行：請先完成前一個步驟。",
       "steps_locked": "步驟一旦開始，便不能更改。",
       "reason_required": "請說明被拒的原因。",
-      "conflict": "閣下開啟後，有人更改了此工作。請重新載入以查看其更改。",
+      "conflict": "你開啟後，有人更改了此工作。請重新載入以查看其更改。",
       "reload": "重新載入",
-      "legalisation_steps_required": "這些文件在買方規則中都沒有認證規則，因此請自行新增步驟。",
+      "legalisation_steps_required": "這些文件在買家規則中都沒有認證規則，因此請自行新增步驟。",
       "step_dates_invalid": "日期與步驟狀態不符，或步驟在提交前已完成。",
       "legalisation_fee": "該費用的小數位數超出貨幣所容許的範圍。",
       "fee_precision": "該費用的小數位數超出貨幣所容許的範圍。",

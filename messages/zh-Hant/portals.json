@@ -42,10 +42,10 @@
       "documents": "文件",
       "timeline": "貨運進度",
       "late": "較原定時間延遲",
-      "title": "貨運狀況",
+      "title": "貨運狀態",
       "loading": "正在載入貨運資料",
       "sharedWith": "已與 {name} 分享",
-      "yourPo": "閣下的採購訂單 {ref}",
+      "yourPo": "你的採購訂單 {ref}",
       "etd": "開航",
       "eta": "抵達",
       "departed": "已開航",
@@ -76,7 +76,7 @@
       "document_not_final": "只可分享正式文件，不可分享草稿。",
       "commercial_not_allowed": "如要分享商業文件，請開啟「顯示價格及金額」。"
     },
-    "help": "供沒有帳戶的外部人士閱覽的唯讀頁面，只會顯示正式文件。",
+    "help": "供沒有賬戶的外部人士閱覽的唯讀頁面，只會顯示正式文件。",
     "createdTitle": "連結已備妥",
     "createdFor": "供 {name} 使用，有效至 {date}。",
     "linkLabel": "分享連結",
@@ -93,7 +93,7 @@
     "commercialNote": "如要加入此文件，請開啟「顯示價格及金額」",
     "commercialHelp": "包括商業發票、保險證明書及發票金額。",
     "recipientPlaceholder": "Rheinwerk 物流部",
-    "emailHelp": "僅供閣下記錄，我們不會發送任何電郵。",
+    "emailHelp": "僅供你記錄，我們不會發送任何電郵。",
     "existing": "{ref} 的連結",
     "expiresIn": "{when} 到期",
     "revoked": "已關閉 {name} 的連結",
@@ -103,7 +103,7 @@
     "new": "新增分享連結",
     "newForShipment": "為 {ref} 新增連結",
     "emptyTitle": "沒有分享連結",
-    "empty": "向買方、報關行或銀行提供貨運或指定文件的唯讀連結。",
+    "empty": "向買家、報關行或銀行提供貨運或指定文件的唯讀連結。",
     "docCount": "{count, plural, other {# 份文件}}",
     "withValues": "連同金額",
     "col": {
@@ -119,7 +119,7 @@
     "kind": {
       "cha": "報關行",
       "forwarder": "貨運代理",
-      "buyer": "買方",
+      "buyer": "買家",
       "supplier": "供應商"
     },
     "userStatus": {
@@ -146,15 +146,15 @@
       "rejected": "需要修改"
     },
     "requestState": {
-      "open": "等待閣下回應",
+      "open": "等待你回應",
       "pending_review": "審閱中",
       "done": "已完成"
     },
     "orderStatus": {
       "confirmed": "已確認",
       "in_production": "生產中",
-      "partly_shipped": "部分已付運",
-      "shipped": "已付運",
+      "partly_shipped": "部分已出貨",
+      "shipped": "已出貨",
       "completed": "已完成"
     },
     "invoiceStatus": {
@@ -164,11 +164,11 @@
       "overdue": "逾期"
     },
     "poStatus": {
-      "sent": "等待閣下回覆",
+      "sent": "等待你回覆",
       "acknowledged": "已接受",
       "declined": "已拒絕",
       "cargo_ready": "貨物已備妥",
-      "shipped": "已付運",
+      "shipped": "已出貨",
       "closed": "已結案"
     },
     "nav": {
@@ -179,7 +179,7 @@
       "documents": "文件"
     },
     "actions": {
-      "upload": "上傳文件",
+      "upload": "上載文件",
       "recordMilestone": "更新里程碑",
       "accept": "接受訂單",
       "decline": "拒絕訂單",
@@ -193,10 +193,10 @@
       "rejectUpload": "要求修改"
     },
     "promisedLate": "較所需日期延遲",
-    "suspended": "閣下的存取權限已暫停，請聯絡邀請閣下的公司。",
-    "ended": "閣下對此入口網站的存取權限已結束。",
+    "suspended": "你的存取權限已暫停，請聯絡邀請你的公司。",
+    "ended": "你對此入口網站的存取權限已結束。",
     "empty": {
-      "shipments": "暫時沒有與閣下分享的貨運。",
+      "shipments": "暫時沒有與你分享的貨運。",
       "orders": "暫時沒有訂單。",
       "invoices": "暫時沒有發票。",
       "purchaseOrders": "暫時沒有採購訂單。"
@@ -206,22 +206,22 @@
         "email_invalid": "請檢查電郵地址。",
         "name_required": "請輸入此人的姓名。",
         "party_required": "請選擇其所屬公司。",
-        "party_role_mismatch": "該公司未設定此類存取權限（請在該對象的資料中檢查其角色）。",
+        "party_role_mismatch": "該公司未設定此類存取權限（請在該客戶及夥伴的資料中檢查其角色）。",
         "access_required": "請至少選擇一項其可以閱覽的記錄。",
-        "records_not_for_kind": "此類帳戶不能閱覽這些記錄。"
+        "records_not_for_kind": "此類賬戶不能閱覽這些記錄。"
       },
       "upload": {
-        "kind_not_allowed": "此處不能上傳此類文件。",
+        "kind_not_allowed": "此處不能上載此類文件。",
         "file_required": "請選擇檔案。",
         "file_too_large": "檔案最大為 25 MB。",
-        "file_type": "請上傳 PDF、相片、試算表或 Word 文件。"
+        "file_type": "請上載 PDF、相片、試算表或 Word 文件。"
       },
       "milestone": {
         "code_not_allowed": "不能記錄此里程碑。",
         "time_required": "請輸入發生的時間。",
         "time_in_future": "時間不可以是未來時間。",
         "out_of_order": "該時間與運輸流程的次序不符，請檢查日期及時區。",
-        "correction_note_required": "此里程碑已有記錄，請註明您要更正的內容。"
+        "correction_note_required": "此里程碑已有記錄，請註明你要更正的內容。"
       },
       "po": {
         "not_open": "此訂單已經回覆。",
@@ -230,37 +230,37 @@
         "reason_required": "請以至少 10 個字元說明原因。",
         "not_acknowledged": "通報貨物已備妥前，請先接受訂單。",
         "ready_date_required": "請輸入貨物備妥的時間。",
-        "ready_before_ack": "貨物不可以在閣下接受訂單之前已備妥。",
+        "ready_before_ack": "貨物不可以在你接受訂單之前已備妥。",
         "ready_too_far": "請於 120 日內通報貨物已備妥。",
-        "coa_required": "請先上傳分析證明書。",
+        "coa_required": "請先上載分析證明書。",
         "packages_invalid": "件數須為大於零的整數。",
         "weight_invalid": "請以公斤輸入毛重。"
       },
-      "shipmentClosed": "此貨運已結案，不再接受上傳。"
+      "shipmentClosed": "此貨運已結案，不再接受上載。"
     },
     "subtitle": "{kind}入口網站 · {company}",
     "viewAs": "以以下身分檢視入口網站",
     "viewAsKind": "以{kind}身分檢視",
-    "account": "閣下的帳戶",
-    "accountOf": "{name} 的帳戶",
+    "account": "你的賬戶",
+    "accountOf": "{name} 的賬戶",
     "signOut": "登出",
-    "signedOutTitle": "閣下已登出",
+    "signedOutTitle": "你已登出",
     "signedOutBody": "請使用邀請電郵中的連結重新登入。",
     "suspendedTitle": "存取權限已暫停",
     "endedTitle": "存取權限已結束",
     "navLabel": "入口網站各部分",
-    "greeting": "您好，{name}",
+    "greeting": "你好，{name}",
     "intro": {
-      "cha": "{company} 與閣下分享的貨運，以及閣下需為報關提供的資料。",
-      "forwarder": "{company} 與閣下分享的貨運。請在此更新里程碑，並上傳訂艙及提單文件。",
-      "buyer": "閣下與 {company} 的訂單：目前狀況、文件及發票。",
+      "cha": "{company} 與你分享的貨運，以及你需為報關提供的資料。",
+      "forwarder": "{company} 與你分享的貨運。請在此更新里程碑，並上載訂艙及提單文件。",
+      "buyer": "你與 {company} 的訂單：目前狀況、文件及發票。",
       "supplier": "來自 {company} 的採購訂單。請接受訂單、提交分析證明書，並告知我們貨物何時備妥。"
     },
     "phase": {
       "planning": "籌劃中",
-      "pre_shipment": "付運前",
+      "pre_shipment": "裝運前",
       "in_transit": "運輸中",
-      "post_shipment": "付運後",
+      "post_shipment": "裝運後",
       "closed": "已結案"
     },
     "shipments": {
@@ -275,25 +275,25 @@
       "latest": "最新",
       "etd": "開航 {date}",
       "eta": "抵達 {date}",
-      "waiting": "{count, plural, other {# 項等待閣下處理}}",
+      "waiting": "{count, plural, other {# 項等待你處理}}",
       "inReview": "{count, plural, other {# 項審閱中}}",
-      "yourPo": "閣下的採購訂單 {ref}",
+      "yourPo": "你的採購訂單 {ref}",
       "requests": "{count, plural, other {# 項要求}}"
     },
     "shipment": {
       "loading": "正在載入貨運資料",
       "back": "所有貨運",
       "goods": "貨物",
-      "requests": "需要閣下提供",
+      "requests": "需要你提供",
       "due": "截止日期 {date}",
-      "uploadThis": "上傳",
-      "yourUploads": "閣下上傳的文件",
-      "noUploads": "尚未上傳任何文件。",
+      "uploadThis": "上載",
+      "yourUploads": "你上載的文件",
+      "noUploads": "尚未上載任何文件。",
       "notFoundTitle": "找不到",
-      "notFound": "此記錄不存在，或未與閣下分享。"
+      "notFound": "此記錄不存在，或未與你分享。"
     },
     "upload": {
-      "title": "為 {ref} 上傳文件",
+      "title": "為 {ref} 上載文件",
       "body": "文件會顯示為「已收到，待審閱」。公司職員會在使用前檢查。",
       "kind": "文件類別",
       "drop": "把檔案拖曳至此，或選擇檔案",
@@ -305,7 +305,7 @@
     },
     "milestone": {
       "title": "更新 {ref} 的里程碑",
-      "body": "請告知付貨人發生了什麼事，以及發生的時間。買方的追蹤頁面亦會同步更新。",
+      "body": "請告知付貨人發生了什麼事，以及發生的時間。買家的追蹤頁面亦會同步更新。",
       "which": "里程碑",
       "next": "下一步",
       "corrections": "已記錄（可更正）",
@@ -313,7 +313,7 @@
       "when": "發生時間",
       "where": "地點",
       "note": "備註",
-      "correctionNote": "閣下要更正的內容",
+      "correctionNote": "你要更正的內容",
       "record": "記錄里程碑",
       "correct": "更正里程碑",
       "sent": "已記錄里程碑"
@@ -324,9 +324,9 @@
     },
     "orders": {
       "title": "{count, plural, other {# 張訂單}}",
-      "yourPo": "閣下的採購訂單",
+      "yourPo": "你的採購訂單",
       "ourRef": "我方參考編號 {ref}",
-      "shipped": "已付運 {pct}%",
+      "shipped": "已出貨 {pct}%",
       "nextEta": "下一班抵達 {date}"
     },
     "invoices": {
@@ -346,7 +346,7 @@
       "title": "{count, plural, other {# 張採購訂單}}",
       "ordered": "下單日期 {date}",
       "requiredBy": "需要日期 {date}",
-      "promised": "閣下承諾的日期 {date}"
+      "promised": "你承諾的日期 {date}"
     },
     "po": {
       "loading": "正在載入採購訂單",
@@ -355,7 +355,7 @@
       "notFoundTitle": "找不到",
       "orderDate": "下單日期",
       "requiredByLabel": "需要日期",
-      "promisedDate": "閣下的交貨日期",
+      "promisedDate": "你的交貨日期",
       "delivery": "交貨",
       "readyOn": "貨物備妥日期",
       "packages": "件數",
@@ -368,15 +368,15 @@
       "total": "總計",
       "coaNeeded": "此訂單在貨物備妥前需要分析證明書。",
       "note": "備註",
-      "reason": "閣下無法接受此訂單的原因",
+      "reason": "你無法接受此訂單的原因",
       "acceptTitle": "接受 {ref}",
-      "acceptBody": "請告知我們閣下可以交貨的日期，我們需要於 {date} 前收貨。",
+      "acceptBody": "請告知我們你可以交貨的日期，我們需要於 {date} 前收貨。",
       "declineTitle": "拒絕 {ref}",
-      "declineBody": "訂單會連同閣下的原因退回買方的採購部門。",
+      "declineBody": "訂單會連同你的原因退回買家的採購部門。",
       "readyTitle": "通報 {ref} 的貨物已備妥",
       "readyBody": "貨物可以提取的時間，以及包裝方式。",
       "accepted": "已接受訂單",
-      "acceptedLate": "已接受訂單，但交貨日期遲於所需日期。已通知買方。",
+      "acceptedLate": "已接受訂單，但交貨日期遲於所需日期。已通知買家。",
       "declined": "已拒絕訂單",
       "readyReported": "已通報貨物已備妥",
       "changed": "此訂單已更改，請重新載入以查看最新資料。"
@@ -396,7 +396,7 @@
     "EMPTY_PICKUP": "已提取空貨櫃",
     "STUFFED": "貨櫃已裝貨",
     "SI_SUBMITTED": "已提交裝運指示",
-    "VGM_SUBMITTED": "已提交核實貨櫃總重",
+    "VGM_SUBMITTED": "已提交 VGM",
     "DG_SUBMITTED": "已申報危險品",
     "DOCS_SUBMITTED": "已提交報關文件",
     "GATE_IN": "已於港口閘口進場",
@@ -413,13 +413,13 @@
   },
   "people": {
     "title": "外部人員",
-    "subtitle": "具備入口網站存取權限的報關行、貨運代理、買方及供應商",
+    "subtitle": "具備入口網站存取權限的報關行、貨運代理、買家及供應商",
     "noun": "入口網站存取權限",
     "tabs": "外部人員各部分",
     "tabPeople": "人員",
-    "tabUploads": "待審閱的上傳文件",
+    "tabUploads": "待審閱的上載文件",
     "inviteTitle": "邀請外部人員",
-    "inviteHelp": "對方會收到電郵，以設定入口網站的登入方式。發送邀請即代表閣下批准。",
+    "inviteHelp": "對方會收到電郵，以設定入口網站的登入方式。發送邀請即代表你批准。",
     "sendInvite": "發送邀請",
     "invited": "已向 {email} 發送邀請",
     "resent": "已再次向 {email} 發送邀請",
@@ -427,9 +427,9 @@
     "restored": "已恢復 {name} 的存取權限",
     "kind": "存取權限類別",
     "kindHelp": {
-      "cha": "報關行：貨運、報關上傳文件",
+      "cha": "報關行：貨運、報關上載文件",
       "forwarder": "貨運代理：貨運、里程碑、訂艙及提單",
-      "buyer": "買方：其訂單、貨運、文件、發票",
+      "buyer": "買家：其訂單、貨運、文件、發票",
       "supplier": "供應商：採購訂單、分析證明書、貨物已備妥"
     },
     "role": {
@@ -441,7 +441,7 @@
     "email": "電郵",
     "name": "姓名",
     "company": "公司",
-    "companyHelp": "具有{role}角色的對象。",
+    "companyHelp": "具有{role}角色的客戶及夥伴。",
     "access": "可閱覽的內容",
     "shipments": "貨運",
     "language": "入口網站語言",
@@ -468,22 +468,22 @@
     "selectedCount": "{count, plural, other {# 項記錄}}",
     "inviteExpired": "邀請已過期",
     "emptyTitle": "外部暫時沒有人員",
-    "empty": "邀請閣下的報關行、貨運代理、買方或供應商，以查看與其分享的內容。",
+    "empty": "邀請你的報關行、貨運代理、買家或供應商，以查看與其分享的內容。",
     "emptyFiltered": "沒有符合的人員。",
     "uploads": {
-      "title": "待審閱的上傳文件",
-      "filter": "上傳狀態",
+      "title": "待審閱的上載文件",
+      "filter": "上載狀態",
       "file": "檔案",
       "record": "記錄",
       "from": "來自",
       "when": "收到時間",
       "note": "備註",
       "noneTitle": "沒有待審閱的項目",
-      "none": "合作夥伴的上傳文件會以「已收到，待審閱」的狀態顯示於此。",
-      "noneOther": "此狀態下沒有上傳文件",
+      "none": "合作夥伴的上載文件會以「已收到，待審閱」的狀態顯示於此。",
+      "noneOther": "此狀態下沒有上載文件",
       "accepted": "已接受 {name}。該文件現已成為記錄中審閱中的文件。",
-      "rejected": "已連同閣下的備註退回",
-      "rejectHelp": "{company} 會看到閣下的備註，並可上傳新版本。",
+      "rejected": "已連同你的備註退回",
+      "rejectHelp": "{company} 會看到你的備註，並可上載新版本。",
       "whatToChange": "需要更改的內容"
     }
   }

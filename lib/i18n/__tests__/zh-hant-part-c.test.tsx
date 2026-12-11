@@ -10,6 +10,8 @@ import { createElement, type ComponentType, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { ShipmentRecord } from "@/components/shipments/record/shipment-record";
+import { PrintDocument } from "@/components/print/print-document";
+import { findSample } from "@/lib/print/samples";
 import { mockShipmentsApi } from "@/lib/api/shipments";
 import { shipmentId } from "@/lib/api/shipments/mock/ids";
 import { I18nProvider, useT } from "@/lib/i18n/provider";
@@ -30,6 +32,13 @@ import zhPurser from "@/messages/zh-Hant/purser.json";
 import zhReports from "@/messages/zh-Hant/reports.json";
 import zhShipmentOps from "@/messages/zh-Hant/shipment-ops.json";
 import zhShipments from "@/messages/zh-Hant/shipments.json";
+
+vi.mock("@/lib/permissions", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/permissions")>()),
+  usePermission: () => true,
+}));
+
+vi.mock("@/messages/zh-Hans/print.json", async () => await import("@/messages/zh-Hant/print.json"));
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
@@ -72,11 +81,18 @@ const ALLOWED_NON_CJK = new Set<string>([
   "shipments.record.actions.next",
   "shipments.cargo.col.no",
   "shipments.milestones.editTitle",
-  "shipments.tracking.source.ai",
+  "shipments.parties.incoterm",
+  "shipments.splitMerge.field.incoterm",
   "shipments.freight.lane",
   "shipments.messages.whatsapp",
   "shipments.list.timeline.row",
   "shipment-ops.si.whatsapp",
+  "shipment-ops.si.vgm",
+  "shipment-ops.si.paperVgm",
+  "shipment-ops.vgmForm.vgm",
+  "documents.editor.fields.incoterm",
+  "print.doc.label.incoterm",
+  "reports.documents.vgm",
   "shipment-ops.si.hs",
   "shipment-ops.booking.imo",
   "shipment-ops.allocate.linePackages",
@@ -212,19 +228,41 @@ describe("AC1 every zh-Hant part C key renders Traditional Chinese through useT"
 });
 
 describe("AC3 the shipment record header renders Traditional Chinese", () => {
-  it("renders the shipment record header with zh-Hant messages and no raw keys", async () => {
-    const detail = await mockShipmentsApi.get(shipmentId(2));
-    const { container } = render(
-      <Providers>
-        <Provide locale="zh-Hant" messages={zhMessages}>
-          <ShipmentRecord routeKey={detail.ref}>
-            <div />
-          </ShipmentRecord>
-        </Provide>
-      </Providers>,
-    );
-    expect(await screen.findByText("貨運", { exact: false })).toBeInTheDocument();
-    expect(container.textContent).toMatch(/[一-鿿]/);
-    expect(container.textContent).not.toMatch(/\b(record|kinds|print|ui|shipments)\.[a-zA-Z]+\.[a-zA-Z]+/);
+  it("renders the header with zh-Hant messages, no [i18n] warnings and no raw keys", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const detail = await mockShipmentsApi.get(shipmentId(2));
+      const { container } = render(
+        <Providers>
+          <Provide locale="zh-Hant" messages={zhMessages}>
+            <ShipmentRecord routeKey={detail.ref}>
+              <div />
+            </ShipmentRecord>
+          </Provide>
+        </Providers>,
+      );
+      expect((await screen.findAllByText("更改狀態")).length).toBeGreaterThan(0);
+      expect(screen.getAllByText("客戶及夥伴").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("更改狀態").length).toBeGreaterThan(0);
+      expect(container.textContent).toMatch(/[\u4e00-\u9fff]/);
+      expect(container.textContent).not.toMatch(/\b(record|kinds|print|ui|shipments)\.[a-zA-Z]+\.[a-zA-Z]+/);
+      expect(warn.mock.calls.filter((call) => String(call[0]).includes("[i18n]"))).toEqual([]);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+});
+
+describe("AC3 the commercial invoice renders in Traditional Chinese", () => {
+  it("renders ci-in-sa-0047 in zh with the zh-Hant print catalogue and no English labels", () => {
+    const sample = findSample("commercial-invoice", "ci-in-sa-0047");
+    if (!sample) throw new Error("sample ci-in-sa-0047 is missing");
+    const { container } = render(<PrintDocument data={sample.data} lang="zh" paper="A4" id="ci-in-sa-0047" />);
+    expect(container.querySelector("h1")).toHaveTextContent("商業發票");
+    const text = container.textContent ?? "";
+    for (const label of ["買方", "收貨人", "通知人"]) expect(text, label).toContain(label);
+    for (const english of ["Shipper", "Consignee", "Notify party", "Bill of lading", "Marks and numbers", "Commercial invoice"]) {
+      expect(text, english).not.toContain(english);
+    }
   });
 });
