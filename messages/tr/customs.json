@@ -395,5 +395,74 @@
     "egm_filed": "Çıkış bildirildi (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Gümrük yükümlülüğü kalktı"
+  },
+  "sbImport": {
+    "action": "Verilen ihracat beyannamesini içe aktar",
+    "title": "Verilen ihracat beyannamesini içe aktar",
+    "description": "İhracat beyannamesini verildiği haliyle yükleyin (gümrük müşavirinin PDF'i veya gümrük portalı çıktısı). Biz okuyup beyannameyi öneririz. Siz kaydedene kadar hiçbir şey kaydedilmez.",
+    "drop": "İhracat beyannamesini buraya bırakın (PDF veya görsel)",
+    "dropHint": "En fazla 25 MB",
+    "uploading": "{name} yükleniyor…",
+    "reading": "İhracat beyannamesi okunuyor…",
+    "readingHint": "Birkaç saniye sürer. Bunu açık tutun veya değerleri kendiniz yazın.",
+    "typeValues": "Bunun yerine değerleri yazın",
+    "manualTitle": "Değerleri belgeye yazın, sonra öneri için geri dönün",
+    "manualHint": "Bu çalışma alanında belge okuma kapalı. Belgeyi açın, ihracat beyannamesinin alanlarını yazın, sonra buraya dönün.",
+    "propose": "Beyannameyi öner",
+    "proposing": "Öneri hazırlanıyor…",
+    "tryAgain": "Yeniden dene",
+    "chooseAnother": "Başka bir dosya seç",
+    "stale": "Beyanname değişti; ihracat beyannamesini yeniden inceleyin",
+    "bannerCreate": "İhracat beyannamesinden okunan değerler",
+    "bannerUpdate": "İhracat beyannamesinden gelen değişiklikler: {n, plural, one {# alan} other {# alan}}",
+    "bannerHint": "Verilen nüsha ile karşılaştırın. Siz kaydedene kadar hiçbir şey kaydedilmez.",
+    "errors": {
+      "document_not_export_declaration": "Bu belge bir ihracat beyannamesi değil. Verilen ihracat beyannamesini seçin.",
+      "document_without_shipment": "Bu belge henüz bir sevkiyata bağlı değil. Sevkiyata bağlayın, sonra yeniden önerin.",
+      "no_export_declaration_type": "Bu sevkiyatın çıkış ülkesi için EximFlow'da henüz bir ihracat beyannamesi türü yok. Beyannameyi elle kaydedin."
+    },
+    "sections": {
+      "values": "Önerilen değerler",
+      "items": "Kalemler",
+      "notRead": "Okunmadı",
+      "issues": "{country} için kontroller",
+      "mismatches": "Faturayla karşılaştırma"
+    },
+    "forDocument": "{name} dosyasından okundu",
+    "changesFor": "Kayıtlı beyannamedeki değişiklikler ({name})",
+    "was": "önceki değer {value}",
+    "item": "Kalem {n}",
+    "itemTitle": "Kalem {n}: {description}",
+    "marker": {
+      "ai": "Yapay zekâ okudu",
+      "checked": "Kontrol edildi"
+    },
+    "source": "Metin: “{quote}”",
+    "sourcePage": "sayfa {page}",
+    "notRead": "Okunmadı: {list}",
+    "nothingNotRead": "Tüm değerler okundu.",
+    "noIssues": "Ülke paketinin kontrolleri düzeltilecek bir şey bulmadı.",
+    "issue": {
+      "error": "Kaydetmeden önce düzeltin",
+      "warning": "Kontrol edin"
+    },
+    "matches": "Faturayla uyuşuyor",
+    "mismatchRow": "{label} — İhracat beyannamesi {declared} · Fatura {invoiced} · {result}",
+    "mismatchRowItem": "Kalem {n}: {label} — İhracat beyannamesi {declared} · Fatura {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Engelliyor",
+      "check": "Kontrol edin"
+    },
+    "holdsIgst": "IGST iadesini geciktirir",
+    "noValue": "belirtilmemiş",
+    "nothingToChange": "Kayıtlı ihracat beyannamesi bu dosyayla zaten uyuşuyor",
+    "nothingToChangeHint": "Kaydedilecek bir şey yok. Bunu kapatın veya başka bir dosya seçin.",
+    "record": "Kontrol et ve kaydet",
+    "recorded": "İhracat beyannamesi {number} kaydedildi",
+    "recordedNoNumber": "İhracat beyannamesi kaydedildi",
+    "incentives": "Teşvik talepleri kaydedilen ihracat beyannamesinden güncellenir",
+    "seeIncentives": "Teşvik taleplerini gör",
+    "done": "Tamam",
+    "documentLink": "Belgeyi aç"
   }
 }

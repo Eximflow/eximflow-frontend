@@ -395,5 +395,74 @@
     "egm_filed": "Sortie déclarée (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Mainlevée"
+  },
+  "sbImport": {
+    "action": "Importer la déclaration d'exportation déposée (shipping bill)",
+    "title": "Importer la déclaration d'exportation déposée (shipping bill)",
+    "description": "Importez la déclaration d'exportation telle qu'elle a été déposée (le PDF du transitaire ou l'impression ICEGATE). Nous la lisons et proposons la déclaration. Rien n'est enregistré avant que vous sauvegardiez.",
+    "drop": "Déposez ici la déclaration d'exportation (PDF ou image)",
+    "dropHint": "Jusqu'à 25 Mo",
+    "uploading": "Envoi de {name}…",
+    "reading": "Lecture de la déclaration d'exportation…",
+    "readingHint": "Cela prend quelques secondes. Laissez cette fenêtre ouverte ou saisissez vous-même les valeurs.",
+    "typeValues": "Saisir les valeurs à la place",
+    "manualTitle": "Saisissez les valeurs sur le document, puis revenez pour proposer",
+    "manualHint": "La lecture des documents est désactivée pour cet espace de travail. Ouvrez le document, saisissez les champs de la déclaration d'exportation, puis revenez ici.",
+    "propose": "Proposer la déclaration",
+    "proposing": "Préparation de la proposition…",
+    "tryAgain": "Réessayer",
+    "chooseAnother": "Choisir un autre fichier",
+    "stale": "La déclaration a changé ; vérifiez à nouveau la déclaration d'exportation",
+    "bannerCreate": "Valeurs lues dans la déclaration d'exportation",
+    "bannerUpdate": "Modifications issues de la déclaration d'exportation : {n, plural, one {# champ} other {# champs}}",
+    "bannerHint": "Vérifiez-les avec la copie déposée. Rien n'est enregistré avant que vous sauvegardiez.",
+    "errors": {
+      "document_not_export_declaration": "Ce document n'est pas une déclaration d'exportation (shipping bill). Choisissez la déclaration d'exportation déposée.",
+      "document_without_shipment": "Ce document n'est pas encore lié à un envoi. Liez-le à l'envoi, puis proposez à nouveau.",
+      "no_export_declaration_type": "Le pays de départ de cet envoi n'a pas encore de type de déclaration d'exportation dans EximFlow. Enregistrez la déclaration à la main."
+    },
+    "sections": {
+      "values": "Valeurs proposées",
+      "items": "Articles",
+      "notRead": "Non lu",
+      "issues": "Contrôles pour {country}",
+      "mismatches": "Comparé à la facture"
+    },
+    "forDocument": "Lu dans {name}",
+    "changesFor": "Modifications de la déclaration enregistrée ({name})",
+    "was": "était {value}",
+    "item": "Article {n}",
+    "itemTitle": "Article {n} : {description}",
+    "marker": {
+      "ai": "Lu par l'IA",
+      "checked": "Vérifié"
+    },
+    "source": "« {quote} »",
+    "sourcePage": "page {page}",
+    "notRead": "Non lu : {list}",
+    "nothingNotRead": "Toutes les valeurs ont été lues.",
+    "noIssues": "Les contrôles du pack pays n'ont rien trouvé à corriger.",
+    "issue": {
+      "error": "À corriger avant d'enregistrer",
+      "warning": "À vérifier"
+    },
+    "matches": "Concorde avec la facture",
+    "mismatchRow": "{label} — Déclaration d'exportation {declared} · Facture {invoiced} · {result}",
+    "mismatchRowItem": "Article {n} : {label} — Déclaration d'exportation {declared} · Facture {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Bloquant",
+      "check": "À vérifier"
+    },
+    "holdsIgst": "Retarde le remboursement de l'IGST",
+    "noValue": "non indiqué",
+    "nothingToChange": "La déclaration d'exportation enregistrée correspond déjà à ce fichier",
+    "nothingToChangeHint": "Il n'y a rien à enregistrer. Fermez cette fenêtre ou choisissez un autre fichier.",
+    "record": "Vérifier et enregistrer",
+    "recorded": "Déclaration d'exportation {number} enregistrée",
+    "recordedNoNumber": "Déclaration d'exportation enregistrée",
+    "incentives": "Les incitations se mettent à jour à partir de la déclaration d'exportation enregistrée",
+    "seeIncentives": "Voir les demandes d'incitation",
+    "done": "Terminé",
+    "documentLink": "Ouvrir le document"
   }
 }

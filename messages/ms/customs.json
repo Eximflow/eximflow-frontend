@@ -395,5 +395,74 @@
     "egm_filed": "Keluar difailkan (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Pelepasan diberikan (out of charge)"
+  },
+  "sbImport": {
+    "action": "Import pengisytiharan eksport yang telah difailkan",
+    "title": "Import pengisytiharan eksport yang telah difailkan",
+    "description": "Muat naik pengisytiharan eksport seperti yang difailkan (PDF daripada ejen kastam atau cetakan portal kastam). Kami membacanya dan mencadangkan pengisytiharan. Tiada apa-apa direkodkan sehingga anda menyimpan.",
+    "drop": "Lepaskan pengisytiharan eksport di sini (PDF atau imej)",
+    "dropHint": "Sehingga 25 MB",
+    "uploading": "Memuat naik {name}…",
+    "reading": "Membaca pengisytiharan eksport…",
+    "readingHint": "Ini mengambil beberapa saat. Biarkan tetingkap ini terbuka, atau taip sendiri nilainya.",
+    "typeValues": "Taip nilai sendiri",
+    "manualTitle": "Taip nilai pada dokumen, kemudian kembali untuk mencadangkan",
+    "manualHint": "Pembacaan dokumen dimatikan untuk ruang kerja ini. Buka dokumen, taip medan pengisytiharan eksport, kemudian kembali ke sini.",
+    "propose": "Cadangkan pengisytiharan",
+    "proposing": "Menyediakan cadangan…",
+    "tryAgain": "Cuba lagi",
+    "chooseAnother": "Pilih fail lain",
+    "stale": "Pengisytiharan telah berubah; semak pengisytiharan eksport sekali lagi",
+    "bannerCreate": "Nilai yang dibaca daripada pengisytiharan eksport",
+    "bannerUpdate": "Perubahan daripada pengisytiharan eksport: {n, plural, one {# medan} other {# medan}}",
+    "bannerHint": "Semak dengan salinan yang difailkan. Tiada apa-apa direkodkan sehingga anda menyimpan.",
+    "errors": {
+      "document_not_export_declaration": "Dokumen ini bukan pengisytiharan eksport. Pilih pengisytiharan eksport yang telah difailkan.",
+      "document_without_shipment": "Dokumen ini belum dipautkan kepada penghantaran. Pautkan kepada penghantaran, kemudian cadangkan semula.",
+      "no_export_declaration_type": "Negara asal penghantaran ini belum mempunyai jenis pengisytiharan eksport dalam EximFlow. Rekodkan pengisytiharan secara manual."
+    },
+    "sections": {
+      "values": "Nilai yang dicadangkan",
+      "items": "Item",
+      "notRead": "Tidak dibaca",
+      "issues": "Semakan untuk {country}",
+      "mismatches": "Dibandingkan dengan invois"
+    },
+    "forDocument": "Dibaca daripada {name}",
+    "changesFor": "Perubahan pada pengisytiharan yang direkodkan ({name})",
+    "was": "sebelum ini {value}",
+    "item": "Butiran {n}",
+    "itemTitle": "Butiran {n}: {description}",
+    "marker": {
+      "ai": "Dibaca oleh AI",
+      "checked": "Telah disemak"
+    },
+    "source": "Teks: “{quote}”",
+    "sourcePage": "halaman {page}",
+    "notRead": "Tidak dibaca: {list}",
+    "nothingNotRead": "Semua nilai telah dibaca.",
+    "noIssues": "Semakan pakej negara tidak menemui apa-apa untuk dibetulkan.",
+    "issue": {
+      "error": "Betulkan sebelum menyimpan",
+      "warning": "Semak"
+    },
+    "matches": "Sepadan dengan invois",
+    "mismatchRow": "{label} — Pengisytiharan eksport {declared} · Invois {invoiced} · {result}",
+    "mismatchRowItem": "Butiran {n}: {label} — Pengisytiharan eksport {declared} · Invois {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Menghalang",
+      "check": "Semak"
+    },
+    "holdsIgst": "Menahan bayaran balik IGST",
+    "noValue": "tidak dinyatakan",
+    "nothingToChange": "Pengisytiharan eksport yang direkodkan sudah sepadan dengan fail ini",
+    "nothingToChangeHint": "Tiada apa-apa untuk disimpan. Tutup ini atau pilih fail lain.",
+    "record": "Semak dan rekod",
+    "recorded": "Pengisytiharan eksport {number} direkodkan",
+    "recordedNoNumber": "Pengisytiharan eksport direkodkan",
+    "incentives": "Tuntutan insentif dikemas kini daripada pengisytiharan eksport yang direkodkan",
+    "seeIncentives": "Lihat tuntutan insentif",
+    "done": "Selesai",
+    "documentLink": "Buka dokumen"
   }
 }

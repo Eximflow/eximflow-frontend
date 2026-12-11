@@ -395,5 +395,74 @@
     "egm_filed": "Ausgang angemeldet (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Zollamtlich freigegeben"
+  },
+  "sbImport": {
+    "action": "Abgegebene Ausfuhranmeldung (Shipping Bill) importieren",
+    "title": "Abgegebene Ausfuhranmeldung (Shipping Bill) importieren",
+    "description": "Laden Sie die Ausfuhranmeldung so hoch, wie sie abgegeben wurde (PDF des Zollagenten oder ICEGATE-Ausdruck). Wir lesen sie und schlagen die Anmeldung vor. Erst mit Ihrem Speichern wird etwas erfasst.",
+    "drop": "Ausfuhranmeldung hier ablegen (PDF oder Bild)",
+    "dropHint": "Bis 25 MB",
+    "uploading": "{name} wird hochgeladen…",
+    "reading": "Ausfuhranmeldung wird gelesen…",
+    "readingHint": "Das dauert einige Sekunden. Lassen Sie dieses Fenster offen oder tippen Sie die Werte selbst ein.",
+    "typeValues": "Stattdessen Werte eintippen",
+    "manualTitle": "Tippen Sie die Werte im Dokument ein und kommen Sie dann zum Vorschlag zurück",
+    "manualHint": "Die Dokumentenerkennung ist für diesen Arbeitsbereich aus. Öffnen Sie das Dokument, tippen Sie die Felder der Ausfuhranmeldung ein und kommen Sie dann hierher zurück.",
+    "propose": "Anmeldung vorschlagen",
+    "proposing": "Vorschlag wird erstellt…",
+    "tryAgain": "Erneut versuchen",
+    "chooseAnother": "Andere Datei wählen",
+    "stale": "Die Anmeldung hat sich geändert; prüfen Sie die Ausfuhranmeldung noch einmal",
+    "bannerCreate": "Aus der Ausfuhranmeldung gelesene Werte",
+    "bannerUpdate": "Änderungen aus der Ausfuhranmeldung: {n, plural, one {# Feld} other {# Felder}}",
+    "bannerHint": "Prüfen Sie sie anhand der abgegebenen Kopie. Erst mit Ihrem Speichern wird etwas erfasst.",
+    "errors": {
+      "document_not_export_declaration": "Dieses Dokument ist keine Ausfuhranmeldung (Shipping Bill). Wählen Sie die abgegebene Ausfuhranmeldung.",
+      "document_without_shipment": "Dieses Dokument ist noch keiner Sendung zugeordnet. Ordnen Sie es der Sendung zu und schlagen Sie dann erneut vor.",
+      "no_export_declaration_type": "Für das Abgangsland dieser Sendung gibt es in EximFlow noch keinen Typ für die Ausfuhranmeldung. Erfassen Sie die Anmeldung von Hand."
+    },
+    "sections": {
+      "values": "Vorgeschlagene Werte",
+      "items": "Positionen",
+      "notRead": "Nicht gelesen",
+      "issues": "Prüfungen für {country}",
+      "mismatches": "Abgleich mit der Rechnung"
+    },
+    "forDocument": "Gelesen aus {name}",
+    "changesFor": "Änderungen an der erfassten Anmeldung ({name})",
+    "was": "war {value}",
+    "item": "Position {n}",
+    "itemTitle": "Position {n}: {description}",
+    "marker": {
+      "ai": "Von KI gelesen",
+      "checked": "Geprüft"
+    },
+    "source": "„{quote}“",
+    "sourcePage": "Seite {page}",
+    "notRead": "Nicht gelesen: {list}",
+    "nothingNotRead": "Alle Werte wurden gelesen.",
+    "noIssues": "Die Prüfungen des Länderpakets haben nichts zu beanstanden.",
+    "issue": {
+      "error": "Vor dem Speichern beheben",
+      "warning": "Prüfen"
+    },
+    "matches": "Stimmt mit der Rechnung überein",
+    "mismatchRow": "{label} — Ausfuhranmeldung {declared} · Rechnung {invoiced} · {result}",
+    "mismatchRowItem": "Position {n}: {label} — Ausfuhranmeldung {declared} · Rechnung {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Blockierend",
+      "check": "Prüfen"
+    },
+    "holdsIgst": "Hält die IGST-Erstattung auf",
+    "noValue": "nicht angegeben",
+    "nothingToChange": "Die erfasste Ausfuhranmeldung stimmt bereits mit dieser Datei überein",
+    "nothingToChangeHint": "Es gibt nichts zu speichern. Schließen Sie dieses Fenster oder wählen Sie eine andere Datei.",
+    "record": "Prüfen und erfassen",
+    "recorded": "Ausfuhranmeldung {number} erfasst",
+    "recordedNoNumber": "Ausfuhranmeldung erfasst",
+    "incentives": "Die Anreize werden aus der erfassten Ausfuhranmeldung aktualisiert",
+    "seeIncentives": "Anreizansprüche ansehen",
+    "done": "Fertig",
+    "documentLink": "Dokument öffnen"
   }
 }
