@@ -177,7 +177,7 @@
       "roles": "Trade roles",
       "creator": "Created by",
       "created": "Created",
-      "deletion": "Deleted on",
+      "deletion": "Deletion date",
       "actions": "Actions"
     },
     "role": {
@@ -204,7 +204,7 @@
       "confirm": "Decline",
       "done": "{name} declined."
     },
-    "deletesOn": "Deleted on {date}",
+    "deletesOn": "Deletes on {date}",
     "reason": "Reason: {reason}",
     "alreadyDecided": "This sign-up was already decided.",
     "decisionFailed": "Couldn't save the decision."

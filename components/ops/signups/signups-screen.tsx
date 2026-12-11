@@ -11,10 +11,9 @@ import { useState } from "react";
 import { ApiError } from "@/lib/api/core/errors";
 import { formatDateTime } from "@/lib/format";
 import { useT } from "@/lib/i18n";
-import { signupKeys, useApproveSignup, useDeclineSignup, usePendingSignups, useSetSignupApproval, useSignupApproval, useSignups } from "@/lib/api/ops/signups";
+import { useApproveSignup, useDeclineSignup, usePendingSignups, useSetSignupApproval, useSignupApproval, useSignups } from "@/lib/api/ops/signups";
 import { SIGNUP_STATUSES, type OpsSignup, type SignupStatus } from "@/lib/api/ops/types";
 import { Button, Card, ConfirmDialog, countryName, Dialog, DialogBody, EmptyState, ErrorState, Pill, Segmented, Skeleton, Switch, Textarea, useToast } from "@/components/ui";
-import { useQueryClient } from "@tanstack/react-query";
 import { useOperator } from "../operator-gate";
 import { browserTimeZone, formatOpsDate } from "../insights/shared";
 
@@ -80,6 +79,10 @@ function ApprovalSwitch({ canChange }: { canChange: boolean }) {
   const setting = useSignupApproval();
   const save = useSetSignupApproval();
   const [asking, setAsking] = useState<boolean | null>(null);
+  // the last question stays put while the dialog animates closed (the title must not flip)
+  const [last, setLast] = useState(true);
+  if (asking !== null && asking !== last) setLast(asking);
+  const target = asking ?? last;
   const on = setting.data?.required ?? false;
 
   const changedBy = setting.data?.updated_at
@@ -110,8 +113,8 @@ function ApprovalSwitch({ canChange }: { canChange: boolean }) {
       <ConfirmDialog
         open={asking !== null}
         onClose={() => setAsking(null)}
-        title={asking ? t("signups.setting.turnOnTitle") : t("signups.setting.turnOffTitle")}
-        confirmLabel={asking ? t("signups.setting.turnOn") : t("signups.setting.turnOff")}
+        title={target ? t("signups.setting.turnOnTitle") : t("signups.setting.turnOffTitle")}
+        confirmLabel={target ? t("signups.setting.turnOn") : t("signups.setting.turnOff")}
         busy={save.isPending}
         onConfirm={async () => {
           const next = asking === true;
@@ -124,7 +127,7 @@ function ApprovalSwitch({ canChange }: { canChange: boolean }) {
           }
         }}
       >
-        <p className="m-0">{asking ? t("signups.setting.turnOnBody") : t("signups.setting.turnOffBody")}</p>
+        <p className="m-0">{target ? t("signups.setting.turnOnBody") : t("signups.setting.turnOffBody")}</p>
       </ConfirmDialog>
     </Card>
   );
@@ -211,18 +214,29 @@ function SignupsList({ rows, status, canDecide, onDecide }: { rows: OpsSignup[];
 
 /* ------------------------------------------------------------------ decisions */
 
-/** Shared outcome handling: 409 `signup_not_pending` gets its own message; the lists are refetched either way. */
+/**
+ * Shared failure handling: 409 `signup_not_pending` (someone decided first) closes the dialog with its own message (the
+ * lists refetch after every decision); any other failure keeps the dialog open, with what was typed, and shows the error.
+ */
 function useDecisionFailure(onClose: () => void) {
   const t = useT("ops");
   const toast = useToast();
-  const qc = useQueryClient();
-  return (err: unknown) => {
-    onClose();
-    void qc.invalidateQueries({ queryKey: signupKeys.all });
-    if (err instanceof ApiError && err.status === 409 && err.code === NOT_PENDING) toast(t("signups.alreadyDecided"), { tone: "warn" });
-    else toast(t("signups.decisionFailed"), { tone: "block", description: err instanceof Error ? err.message : undefined });
+  const [error, setError] = useState<string | null>(null);
+  const onError = (err: unknown) => {
+    if (err instanceof ApiError && err.status === 409 && err.code === NOT_PENDING) {
+      onClose();
+      toast(t("signups.alreadyDecided"), { tone: "warn" });
+    } else setError(err instanceof Error && err.message ? err.message : t("signups.decisionFailed"));
   };
+  return { error, onError, clear: () => setError(null) };
 }
+
+const InlineError = ({ error }: { error: string | null }) =>
+  error ? (
+    <p role="alert" className="m-0 mt-2 text-[12.5px] text-block-ink">
+      {error}
+    </p>
+  ) : null;
 
 function ApproveDialog({ row, onClose }: { row: OpsSignup; onClose: () => void }) {
   const t = useT("ops");
@@ -230,7 +244,8 @@ function ApproveDialog({ row, onClose }: { row: OpsSignup; onClose: () => void }
   const approve = useApproveSignup();
   const [note, setNote] = useState("");
   const fail = useDecisionFailure(onClose);
-  const submit = () =>
+  const submit = () => {
+    fail.clear();
     approve.mutate(
       { tenantId: row.tenant_id, note: note.trim() || null },
       {
@@ -238,9 +253,10 @@ function ApproveDialog({ row, onClose }: { row: OpsSignup; onClose: () => void }
           onClose();
           toast(t("signups.approve.done", { name: row.name }), { tone: "ok" });
         },
-        onError: fail,
+        onError: fail.onError,
       },
     );
+  };
   return (
     <Dialog
       open
@@ -262,6 +278,7 @@ function ApproveDialog({ row, onClose }: { row: OpsSignup; onClose: () => void }
     >
       <DialogBody>
         <Textarea label={t("signups.approve.note")} optional value={note} onChange={setNote} maxLength={MAX_TEXT} rows={3} />
+        <InlineError error={fail.error} />
       </DialogBody>
     </Dialog>
   );
@@ -280,6 +297,7 @@ function DeclineDialog({ row, onClose }: { row: OpsSignup; onClose: () => void }
       setTouched(true);
       return;
     }
+    fail.clear();
     decline.mutate(
       { tenantId: row.tenant_id, reason: reason.trim() },
       {
@@ -287,7 +305,7 @@ function DeclineDialog({ row, onClose }: { row: OpsSignup; onClose: () => void }
           onClose();
           toast(t("signups.decline.done", { name: row.name }), { tone: "ok" });
         },
-        onError: fail,
+        onError: fail.onError,
       },
     );
   };
@@ -312,6 +330,7 @@ function DeclineDialog({ row, onClose }: { row: OpsSignup; onClose: () => void }
     >
       <DialogBody>
         <Textarea label={t("signups.decline.reason")} required value={reason} onChange={setReason} maxLength={MAX_TEXT} rows={3} error={touched && missing ? t("signups.decline.reasonRequired") : undefined} />
+        <InlineError error={fail.error} />
       </DialogBody>
     </Dialog>
   );

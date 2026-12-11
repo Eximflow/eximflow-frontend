@@ -4,7 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core/config";
-import { decideSignupBehindBack, resetOpsMock, resetSignupsMock, setOpsMock, setSignupsMock, signupsMockCalls } from "@/lib/api/ops/mock";
+import { ApiError } from "@/lib/api/core/errors";
+import { decideSignupBehindBack, signupsMock, resetOpsMock, resetSignupsMock, setOpsMock, setSignupsMock, signupsMockCalls } from "@/lib/api/ops/mock";
 import { signupFixtures } from "@/lib/api/ops/signups-fixtures";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { OpsConsole } from "../../console-shell";
@@ -100,7 +101,7 @@ describe("platform console sign-ups (#266)", () => {
     // Declined shows the deletion date
     await user.click(tab("Declined"));
     await waitFor(() => expect(rowIds()).toEqual([SPAM.tenant_id]));
-    expect(within(table()).getByRole("columnheader", { name: "Deleted on" })).toBeVisible();
+    expect(within(table()).getByRole("columnheader", { name: "Deletion date" })).toBeVisible();
     expect(row(SPAM.tenant_id)).toHaveTextContent("Reason: Looks like a bulk sign-up.");
     expect(row(SPAM.tenant_id).cells).toHaveLength(6);
     expect(row(SPAM.tenant_id).cells[5].textContent).toMatch(/\d/);
@@ -154,6 +155,24 @@ describe("platform console sign-ups (#266)", () => {
     await waitFor(() => expect(rowIds()).toEqual([HARBOUR.tenant_id]));
   });
 
+  it("a failed decline keeps the dialog and the reason", async () => {
+    const user = userEvent.setup();
+    inConsole();
+    await screen.findByRole("table", { name: "Sign-ups" });
+    const spy = vi.spyOn(signupsMock, "decline").mockRejectedValueOnce(new ApiError({ title: "Service unavailable", status: 500, detail: "Try again in a minute." }));
+    await user.click(within(row(HARBOUR.tenant_id)).getByRole("button", { name: "Decline Harbour Lane Imports Synthetic" }));
+    const dialog = await screen.findByRole("dialog");
+    await user.type(within(dialog).getByRole("textbox", { name: /Reason/ }), "Not a trading business");
+    await user.click(within(dialog).getByRole("button", { name: "Decline" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("Something went wrong on our side. Try again.");
+    expect(screen.getByRole("dialog")).toBeVisible();
+    expect(within(dialog).getByRole("textbox", { name: /Reason/ })).toHaveValue("Not a trading business");
+    // retrying works
+    await user.click(within(dialog).getByRole("button", { name: "Decline" }));
+    expect(await screen.findByText("Harbour Lane Imports Synthetic declined.")).toBeVisible();
+    spy.mockRestore();
+  });
+
   it("reviewer read only", async () => {
     setOpsMock({ me: "reviewer" });
     inConsole();
@@ -169,7 +188,8 @@ describe("platform console sign-ups (#266)", () => {
   it("non-operators never reach the page", async () => {
     setCurrentDemo("demo_viewer");
     inConsole();
-    await waitFor(() => expect(screen.queryByTestId("ops-signup-setting")).toBeNull());
+    expect(await screen.findByTestId("ops-not-found")).toBeTruthy();
+    expect(screen.queryByTestId("ops-signup-setting")).toBeNull();
     expect(screen.queryByRole("table", { name: "Sign-ups" })).toBeNull();
   });
 

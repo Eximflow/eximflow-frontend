@@ -177,7 +177,7 @@
       "roles": "Rôles commerciaux",
       "creator": "Créé par",
       "created": "Créé",
-      "deletion": "Supprimé le",
+      "deletion": "Date de suppression",
       "actions": "Actions"
     },
     "role": {
@@ -204,7 +204,7 @@
       "confirm": "Refuser",
       "done": "{name} refusée."
     },
-    "deletesOn": "Supprimé le {date}",
+    "deletesOn": "Suppression le {date}",
     "reason": "Motif : {reason}",
     "alreadyDecided": "Cette inscription a déjà fait l'objet d'une décision.",
     "decisionFailed": "Impossible d'enregistrer la décision."

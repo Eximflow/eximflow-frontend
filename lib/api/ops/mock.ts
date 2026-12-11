@@ -257,7 +257,8 @@ export const signupsMock = {
     return mockResponse({ ...approval });
   },
   async putApproval(required: boolean): Promise<SignupApprovalSetting> {
-    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_role_required");
+    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_only");
+    signupsUnavailable();
     signupsMockCalls.push({ op: "put_approval", body: { required } });
     approval = { required, updated_at: fromNow(0), updated_by_email: MOCK_OPERATORS.operator.email ?? null };
     return mockResponse({ ...approval });
@@ -269,12 +270,14 @@ export const signupsMock = {
     return mockResponse([...rows].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)));
   },
   async approve(tenantId: string, note?: string | null): Promise<OpsSignup> {
-    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_role_required");
+    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_only");
+    signupsUnavailable();
     signupsMockCalls.push({ op: "approve", tenantId, body: note ? { note } : {} });
     return mockResponse(decide(tenantId, (r) => ({ ...r, status: "active", decided_at: fromNow(0), decision_note: note || null })));
   },
   async decline(tenantId: string, reason: string): Promise<OpsSignup> {
-    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_role_required");
+    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_only");
+    signupsUnavailable();
     signupsMockCalls.push({ op: "decline", tenantId, body: { reason } });
     return mockResponse(decide(tenantId, (r) => ({ ...r, status: "declined", decided_at: fromNow(0), decision_note: reason, deletion_scheduled_for: fromNow(14 * 24 * HOUR) })));
   },

@@ -75,7 +75,7 @@ test.describe("Platform console sign-ups (OPS-05)", () => {
 
     // they moved tabs
     await page.getByRole("tab", { name: /^Declined/ }).click();
-    await expect(page.getByText("Harbour Lane Imports Synthetic").locator("visible=true").first()).toBeVisible();
+    await expect(page.locator('[data-screen="OPS-05"] [data-signup]:visible').filter({ hasText: "Harbour Lane Imports Synthetic" })).toHaveCount(1);
     await noHorizontalScroll(page);
     await noSeriousA11y(page);
   });

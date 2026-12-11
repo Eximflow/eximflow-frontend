@@ -23,7 +23,7 @@ export interface SignupsApi {
 export const signupsHttp: SignupsApi = {
   getApproval: () => opsRequest<SignupApprovalSetting>(opsPath("get_signup_approval")),
   putApproval: (required) => opsRequest<SignupApprovalSetting>(opsPath("put_signup_approval"), { method: "PUT", body: { required } }),
-  list: (status) => opsRequest<OpsSignup[]>(opsPath("list_signups"), { query: { status } }),
+  list: (status) => opsRequest<OpsSignup[]>(opsPath("list_signups"), { query: { status, limit: 500 } }),
   approve: (tenantId, note) => opsRequest<OpsSignup>(opsPath("approve_signup", { tenant_id: tenantId }), { method: "POST", body: note ? { note } : {} }),
   decline: (tenantId, reason) => opsRequest<OpsSignup>(opsPath("decline_signup", { tenant_id: tenantId }), { method: "POST", body: { reason } }),
 };
@@ -52,7 +52,7 @@ export function useSignups(status: SignupStatus, options: { enabled?: boolean } 
   return useQuery({ queryKey: signupKeys.list(status), queryFn: () => signupsApi().list(status), enabled: options.enabled ?? true });
 }
 
-/** Pending sign-ups (the nav badge and the Pending tab share this query). */
+/** Pending sign-ups (the nav badge and the Pending tab share this query). Lists ask for the API's maximum (500), so the badge counts up to 500. */
 export function usePendingSignups() {
   return useSignups("pending");
 }
