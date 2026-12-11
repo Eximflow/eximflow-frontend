@@ -215,6 +215,7 @@
     "to": "Au",
     "clear": "Effacer les filtres",
     "empty": "Aucun appel ni réunion enregistré",
-    "emptyBody": "Les appels et réunions enregistrés sur une fiche apparaissent ici."
+    "emptyBody": "Les appels et réunions enregistrés sur une fiche apparaissent ici.",
+    "utcHint": "Jour UTC"
   }
 }

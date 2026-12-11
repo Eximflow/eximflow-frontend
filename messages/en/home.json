@@ -215,6 +215,7 @@
     "to": "To",
     "clear": "Clear filters",
     "empty": "No calls or meetings logged",
-    "emptyBody": "Calls and meetings you log on a record show up here."
+    "emptyBody": "Calls and meetings you log on a record show up here.",
+    "utcHint": "UTC day"
   }
 }

@@ -419,8 +419,9 @@
     "createTask": "Crea un'attività di follow-up",
     "createTaskHint": "Aggiunge un'attività con scadenza all'orario del passo successivo.",
     "createTaskNeedsDate": "Imposta una data per il passo successivo per attivarlo.",
-    "doneWithTask": "{kind} registrata. Attività aggiunta: {step}",
-    "viewTask": "Vedi attività"
+    "doneWithTask": "{kind} registrata. Attività aggiunta: {step} ({when})",
+    "viewTask": "Vedi attività",
+    "followUpTitle": "Follow-up: {kind}"
   },
   "templates": {
     "title": "Modelli di messaggio",
@@ -657,7 +658,14 @@
     "errors": {
       "notAuthor": "Solo chi l'ha registrata può modificarla.",
       "windowClosed": "Si può modificare solo nei 7 giorni successivi alla registrazione.",
-      "changed": "Qualcuno l'ha modificata dopo che l'hai aperta. Chiudila e riprova."
-    }
+      "changed": "Qualcuno l'ha modificata dopo che l'hai aperta. Chiudila e riprova.",
+      "archived": "È stata rimossa. Non si può più cambiare nulla."
+    },
+    "editLabel": "Modifica {kind} del {date}",
+    "archiveLabel": "Archivia {kind} del {date}",
+    "openRecordLabel": "Apri {record} per {kind} del {date}",
+    "confirmTitle": "Archiviare questa voce ({kind})?",
+    "confirmBody": "Esce da tutti gli elenchi e non può essere ripristinata. L'eventuale attività di follow-up resta com'è.",
+    "confirmAction": "Archivia {kind}"
   }
 }

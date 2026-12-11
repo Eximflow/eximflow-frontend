@@ -419,8 +419,9 @@
     "createTask": "Créer une tâche de suivi",
     "createTaskHint": "Ajoute une tâche échéant à l'heure de la prochaine étape.",
     "createTaskNeedsDate": "Indiquez une date pour la prochaine étape afin d'activer cette option.",
-    "doneWithTask": "{kind} enregistré. Tâche ajoutée : {step}",
-    "viewTask": "Voir la tâche"
+    "doneWithTask": "{kind} enregistré. Tâche ajoutée : {step} ({when})",
+    "viewTask": "Voir la tâche",
+    "followUpTitle": "Relance : {kind}"
   },
   "templates": {
     "title": "Modèles de messages",
@@ -657,7 +658,14 @@
     "errors": {
       "notAuthor": "Seule la personne qui l'a enregistré peut le modifier.",
       "windowClosed": "Modifiable uniquement pendant les 7 jours suivant son enregistrement.",
-      "changed": "Quelqu'un l'a modifié après votre ouverture. Fermez-le et réessayez."
-    }
+      "changed": "Quelqu'un l'a modifié après votre ouverture. Fermez-le et réessayez.",
+      "archived": "Cette entrée a été supprimée. Plus rien ne peut changer."
+    },
+    "editLabel": "Modifier {kind} du {date}",
+    "archiveLabel": "Archiver {kind} du {date}",
+    "openRecordLabel": "Ouvrir {record} pour {kind} du {date}",
+    "confirmTitle": "Archiver cette entrée ({kind}) ?",
+    "confirmBody": "Elle disparaît de toutes les listes et ne peut pas être restaurée. La tâche de suivi, s'il y en a une, reste telle quelle.",
+    "confirmAction": "Archiver {kind}"
   }
 }

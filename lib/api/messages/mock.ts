@@ -3,10 +3,10 @@
  * backend's rules (app/services/message_service.py, message_template_service.py, approval_service.py undo,
  * interaction_service.py). Mutations change module state, so the UI reacts; `resetMessagesMock()` for tests.
  */
-import { mockError, mockResponse, type Subject, type SubjectType } from "@/lib/api/core";
+import { callOp, etagFor, mockError, mockResponse, type Subject, type SubjectType } from "@/lib/api/core";
 import { badRequest, byNewest, checkIfMatch, conflict, emitMock, invalid, memberById, mockSession, newUid, notFound, pageOf, requirePermission } from "@/lib/api/operations/mock-kit";
 import type { MessagesApi, WriteOpts } from "./api";
-import { MAX_ATTACHMENT_BYTES, MAX_SCHEDULE_DAYS, MERGE_CATALOGUE, SUBJECT_GROUPS, WHATSAPP_CAPTION_MAX, WHATSAPP_MEDIA, hasMissingMarker, renderTemplate, statusAt, syntaxError, undoUntil, unknownFields, type MergeValues } from "./logic";
+import { INTERACTION_EDIT_DAYS, MAX_ATTACHMENT_BYTES, MAX_SCHEDULE_DAYS, MERGE_CATALOGUE, SUBJECT_GROUPS, WHATSAPP_CAPTION_MAX, WHATSAPP_MEDIA, hasMissingMarker, renderTemplate, statusAt, syntaxError, undoUntil, unknownFields, type MergeValues } from "./logic";
 import { baseValues, documentsSeed, interactionsSeed, partiesSeed, receivedSeed, sentSeed, subjectsSeed, templatesSeed, type SeedContact, type SeedDocument, type SeedParty, type SeedSubject } from "./seed";
 import type {
   AttachmentOption,
@@ -22,8 +22,7 @@ import type {
 } from "./types";
 
 const STATUS_LABEL: Record<OutboundStatus, string> = { scheduled: "Scheduled", queued: "Waiting to send", sending: "Sending", sent: "Sent", failed: "Not sent", cancelled: "Undone" };
-/** An interaction can be edited by its author for this many days (backend rule). */
-const INTERACTION_EDIT_DAYS = 7;
+const archivedError = () => mockError(409, "This log was removed. Nothing about it can change.", { code: "interaction_archived" }, "Conflict");
 const KIND_LABEL: Record<Interaction["kind"], string> = { call: "Call", meeting: "Meeting", visit: "Visit", email: "Email", whatsapp: "WhatsApp", follow_up: "Follow-up", note: "Note" };
 const PURPOSE_LABEL: Record<MessageTemplate["purpose"], string> = {
   quote_cover: "Quotation cover",
@@ -418,6 +417,7 @@ export const messagesMock: MessagesApi = {
   },
 
   listInteractions: async (q) => {
+    if (q.include_archived) requirePermission("records:archived");
     const who = q.created_by === "me" ? mockSession.meId : q.created_by;
     const day = (iso: string) => iso.slice(0, 10);
     const list = state.interactions
@@ -438,6 +438,7 @@ export const messagesMock: MessagesApi = {
     const row = state.interactions.find((i) => i.id === id);
     if (!row) throw notFound("We couldn't find that call or meeting.");
     if (row.created_by !== mockSession.meId) throw mockError(403, "Only the person who logged this can change it.", { code: "interaction_not_author" }, "Forbidden");
+    if (row.archived_at) throw archivedError();
     if (Date.now() - Date.parse(row.created_at) > INTERACTION_EDIT_DAYS * 86_400_000) throw mockError(409, "This can only be edited for 7 days after it was logged.", { code: "interaction_edit_window_closed" }, "Conflict");
     checkIfMatch(ifMatch, row.version);
     if (body.summary !== undefined && !body.summary?.trim()) throw invalid("Write what was discussed.", { field: "summary" });
@@ -445,12 +446,22 @@ export const messagesMock: MessagesApi = {
     if (body.duration_minutes != null && (body.duration_minutes < 0 || body.duration_minutes > 1440)) throw invalid("Duration is 0 to 1,440 minutes.", { field: "duration_minutes" });
     const next: Interaction = { ...row, ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)), summary: body.summary?.trim() || row.summary, version: row.version + 1 };
     state.interactions = state.interactions.map((i) => (i.id === id ? next : i));
+    if (row.task_id && body.next_step_at && body.next_step_at !== row.next_step_at) {
+      // The backend moves the follow-up task's due date with the next step (while the task is open).
+      try {
+        const task = await callOp("get_task", { path: { task_id: row.task_id } });
+        if (!["done", "cancelled"].includes(task.status)) await callOp("update_task", { path: { task_id: row.task_id }, body: { due_at: body.next_step_at }, ifMatch: etagFor(task.version) });
+      } catch {
+        /* a task that is gone or closed stays as it is */
+      }
+    }
     return mockResponse(next);
   },
   archiveInteraction: async (id, ifMatch) => {
     const row = state.interactions.find((i) => i.id === id);
     if (!row) throw notFound("We couldn't find that call or meeting.");
     if (row.created_by !== mockSession.meId && !mockSession.can("settings:manage")) throw mockError(403, "Only the person who logged this or a settings manager can archive it.", { code: "interaction_not_author" }, "Forbidden");
+    if (row.archived_at) throw archivedError();
     checkIfMatch(ifMatch, row.version);
     const now = new Date().toISOString();
     state.interactions = state.interactions.map((i) => (i.id === id ? { ...i, archived_at: now, version: i.version + 1 } : i));
@@ -463,6 +474,12 @@ export const messagesMock: MessagesApi = {
     if (Date.parse(body.occurred_at) > Date.now() + 86_400_000) throw badRequest("An interaction can't be logged more than a day ahead.");
     if (body.duration_minutes != null && (body.duration_minutes < 0 || body.duration_minutes > 1440)) throw invalid("Duration is 0 to 1,440 minutes.", { field: "duration_minutes" });
     if (body.contact_id && !state.parties.some((p) => p.contacts.some((c) => c.id === body.contact_id))) throw badRequest("We couldn't find that contact.");
+    if (body.create_task && !body.next_step_at) throw mockError(422, "Pick a date for the next step to create a follow-up task.", { code: "next_step_at_required" }, "Unprocessable");
+    let taskId: string | null = null;
+    if (body.create_task && body.next_step_at) {
+      const task = await callOp("create_task", { body: { subject_type: body.subject_type, subject_id: body.subject_id, title: body.next_step?.trim() || `Follow up: ${KIND_LABEL[body.kind]}`, assignee_user_id: mockSession.meId, due_at: body.next_step_at, priority: "normal" } });
+      taskId = task.id;
+    }
     const now = new Date().toISOString();
     const row: Interaction = {
       id: newUid("int"),
@@ -482,7 +499,7 @@ export const messagesMock: MessagesApi = {
       created_by: mockSession.meId,
       created_by_name: memberById(mockSession.meId)?.name ?? null,
       archived_at: null,
-      task_id: body.create_task && body.next_step_at && body.next_step?.trim() ? newUid("tsk") : null,
+      task_id: taskId,
       version: 1,
     };
     state.interactions = [row, ...state.interactions];

@@ -4,6 +4,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useT } from "@/lib/i18n";
+import { formatDateTime } from "@/lib/format";
+import { usePermission } from "@/lib/permissions";
 import { getLocaleContext } from "@/lib/locale-context";
 import { useErrorText } from "@/lib/i18n/errors";
 import type { ApiError, SubjectType } from "@/lib/api/core";
@@ -31,6 +33,7 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
   const [showArchived, setShowArchived] = useState(false);
   const recent = useInteractions(subject, 50, showArchived);
   const router = useRouter();
+  const canSeeArchived = usePermission("records:archived");
   const log = useLogInteraction();
   const tz = getLocaleContext().timeZone;
   const [kind, setKind] = useState<InteractionKind>("call");
@@ -63,7 +66,8 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
           const done = t("log.done", { kind: t(`log.kindLabels.${kind}`) });
           if (saved.task_id) {
             const taskId = saved.task_id;
-            toast(t("log.doneWithTask", { kind: t(`log.kindLabels.${kind}`), step: next.trim() }), { tone: "ok", action: { label: t("log.viewTask"), onClick: () => router.push(`/tasks?task=${encodeURIComponent(taskId)}`) } });
+            const step = saved.next_step || t("log.followUpTitle", { kind: saved.kind_label });
+            toast(t("log.doneWithTask", { kind: t(`log.kindLabels.${kind}`), step, when: saved.next_step_at ? formatDateTime(saved.next_step_at) : "" }), { tone: "ok", action: { label: t("log.viewTask"), onClick: () => router.push(`/tasks?task=${encodeURIComponent(taskId)}`) } });
           } else toast(done, { tone: "ok", description: nextAt ? t("log.reminderNote") : undefined });
           onClose();
         },
@@ -122,14 +126,17 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
         <TextInput label={t("log.outcome")} optional value={outcome} onChange={setOutcome} placeholder={t("log.outcomePlaceholder")} />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextInput label={t("log.next")} optional value={next} onChange={setNext} error={errors.next_step} placeholder={t("log.nextPlaceholder")} />
-          <DateTimeInput label={t("log.nextAt")} value={nextAt} onChange={setNextAt} timeZone={tz} hint={t("log.nextAtHint")} />
+          <DateTimeInput label={t("log.nextAt")} value={nextAt} onChange={(v) => {
+              setNextAt(v);
+              if (!v) setCreateTask(false);
+            }} timeZone={tz} hint={t("log.nextAtHint")} />
         </div>
         <Checkbox checked={createTask && !!nextAt} onChange={setCreateTask} disabled={!nextAt} label={t("log.createTask")} description={nextAt ? t("log.createTaskHint") : t("log.createTaskNeedsDate")} />
         {(recent.items.length > 0 || showArchived) && (
           <section className="flex flex-col gap-1.5 border-t border-line-soft pt-3">
             <div className="flex items-center justify-between gap-2">
               <h3 className="eyebrow m-0">{t("log.recent")}</h3>
-              <Checkbox checked={showArchived} onChange={setShowArchived} label={t("interaction.showArchived")} />
+              {canSeeArchived && <Checkbox checked={showArchived} onChange={setShowArchived} label={t("interaction.showArchived")} />}
             </div>
             <ul className="m-0 flex list-none flex-col gap-1 p-0">
               {recent.items.slice(0, 3).map((i) => (

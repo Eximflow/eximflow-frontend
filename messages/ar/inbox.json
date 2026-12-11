@@ -419,8 +419,9 @@
     "createTask": "إنشاء مهمة متابعة",
     "createTaskHint": "تضيف مهمة تستحق في موعد الخطوة التالية.",
     "createTaskNeedsDate": "حدّد تاريخًا للخطوة التالية لتفعيل هذا الخيار.",
-    "doneWithTask": "تم تسجيل {kind}. أُضيفت المهمة: {step}",
-    "viewTask": "عرض المهمة"
+    "doneWithTask": "تم تسجيل {kind}. أُضيفت المهمة: {step} ({when})",
+    "viewTask": "عرض المهمة",
+    "followUpTitle": "متابعة: {kind}"
   },
   "templates": {
     "title": "قوالب الرسائل",
@@ -657,7 +658,14 @@
     "errors": {
       "notAuthor": "لا يستطيع تعديله إلا الشخص الذي سجّل هذا.",
       "windowClosed": "يمكن تعديله فقط خلال 7 أيام من تسجيله.",
-      "changed": "غيّر شخص ما هذا بعد أن فتحته. أغلقه وحاول مرة أخرى."
-    }
+      "changed": "غيّر شخص ما هذا بعد أن فتحته. أغلقه وحاول مرة أخرى.",
+      "archived": "تمت إزالة هذا. لا يمكن تغيير أي شيء فيه."
+    },
+    "editLabel": "تعديل {kind} بتاريخ {date}",
+    "archiveLabel": "أرشفة {kind} بتاريخ {date}",
+    "openRecordLabel": "فتح {record} الخاص بـ {kind} بتاريخ {date}",
+    "confirmTitle": "أرشفة هذا السجل ({kind})؟",
+    "confirmBody": "يختفي من كل القوائم ولا يمكن استرجاعه. تبقى مهمة المتابعة، إن وُجدت، كما هي.",
+    "confirmAction": "أرشفة {kind}"
   }
 }

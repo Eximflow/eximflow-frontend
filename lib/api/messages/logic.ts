@@ -13,6 +13,8 @@ export const MAX_ATTACHMENT_BYTES = 20 * 2 ** 20;
 export const MAX_ATTACHMENTS = 20;
 export const WHATSAPP_CAPTION_MAX = 1024;
 export const MAX_SCHEDULE_DAYS = 30;
+/** The author may edit a logged call or meeting for this many days (backend `EDIT_WINDOW`; then `interaction_edit_window_closed`). */
+export const INTERACTION_EDIT_DAYS = 7;
 /** The outbox's undo window for a person's send (backend `outbox_undo_window_s`). */
 export const UNDO_WINDOW_MS = 30_000;
 /** WhatsApp media types and their byte limits (backend WHATSAPP_MEDIA). */

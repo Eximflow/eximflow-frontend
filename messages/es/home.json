@@ -215,6 +215,7 @@
     "to": "Hasta",
     "clear": "Borrar filtros",
     "empty": "No hay llamadas ni reuniones registradas",
-    "emptyBody": "Las llamadas y reuniones que registres en un registro aparecen aquí."
+    "emptyBody": "Las llamadas y reuniones que registres en un registro aparecen aquí.",
+    "utcHint": "Día UTC"
   }
 }

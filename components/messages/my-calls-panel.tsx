@@ -3,6 +3,7 @@
 // "My calls and meetings": what I logged across every record, with kind and date filters (tab on /activity, HOM-03).
 import { useMemo, useState, type ReactNode } from "react";
 import { useT } from "@/lib/i18n";
+import { usePermission } from "@/lib/permissions";
 import type { InteractionKind } from "@/lib/api/messages";
 import { useInteractionList } from "@/lib/api/messages/hooks";
 import { Button, Checkbox, DateInput, EmptyState, ErrorState, Select, Skeleton } from "@/components/ui";
@@ -17,7 +18,8 @@ export function MyCallsPanel({ tabs }: { tabs: ReactNode }) {
   const [from, setFrom] = useState<string | null>(null);
   const [to, setTo] = useState<string | null>(null);
   const [archived, setArchived] = useState(false);
-  const filter = useMemo(() => ({ created_by: "me", kind: kind ? [kind as InteractionKind] : undefined, from: from ?? undefined, to: to ?? undefined, include_archived: archived || undefined }), [kind, from, to, archived]);
+  const canSeeArchived = usePermission("records:archived");
+  const filter = useMemo(() => ({ created_by: "me", kind: kind ? [kind as InteractionKind] : undefined, from: from ?? undefined, to: to ?? undefined, include_archived: (canSeeArchived && archived) || undefined }), [kind, from, to, archived, canSeeArchived]);
   const list = useInteractionList(filter);
 
   return (
@@ -29,16 +31,17 @@ export function MyCallsPanel({ tabs }: { tabs: ReactNode }) {
       <div className="flex flex-wrap items-end justify-between gap-3">{tabs}</div>
       <div className="flex flex-wrap items-end gap-3">
         <Select label={t("myCalls.kind")} value={kind} onChange={setKind} options={[{ value: "", label: t("myCalls.allKinds") }, ...KINDS.map((k) => ({ value: k, label: inbox(`log.kindLabels.${k}`) }))]} />
-        <DateInput label={t("myCalls.from")} value={from} onChange={setFrom} max={to ?? undefined} />
-        <DateInput label={t("myCalls.to")} value={to} onChange={setTo} min={from ?? undefined} />
-        <Checkbox checked={archived} onChange={setArchived} label={inbox("interaction.showArchived")} />
-        {(kind || from || to) && (
+        <DateInput label={t("myCalls.from")} value={from} onChange={setFrom} max={to ?? undefined} hint={t("myCalls.utcHint")} />
+        <DateInput label={t("myCalls.to")} value={to} onChange={setTo} min={from ?? undefined} hint={t("myCalls.utcHint")} />
+        {canSeeArchived && <Checkbox checked={archived} onChange={setArchived} label={inbox("interaction.showArchived")} />}
+        {(kind || from || to || archived) && (
           <Button
             variant="ghost"
             onClick={() => {
               setKind("");
               setFrom(null);
               setTo(null);
+              setArchived(false);
             }}
           >
             {t("myCalls.clear")}

@@ -1,9 +1,13 @@
+import { useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useOp } from "@/lib/api/core/hooks";
+import "@/lib/api/operations";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { ActivityScreen } from "@/components/operations/activity-screen";
-import { ApiError, etagFor, setApiMode } from "@/lib/api/core";
+import { ApiError, callOp, etagFor, setApiMode } from "@/lib/api/core";
 import { resetMockGates } from "@/lib/api/me";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { messagesApi, messagesMock, resetMessagesMock } from "@/lib/api/messages";
@@ -36,13 +40,29 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const openLog = () => render(<LogInteractionDialog subject={{ type: "party", id: PARTY.nairobi }} onClose={() => {}} />, { wrapper: Providers });
+let client: QueryClient | null = null;
+function Probe() {
+  const qc = useQueryClient();
+  useEffect(() => {
+    client = qc;
+  }, [qc]);
+  const me = useOp("me", undefined, { staleTime: 60_000 });
+  return <span data-testid="who">{me.data?.user_id ?? ""}</span>;
+}
+const openLog = () => render(
+    <>
+      <Probe />
+      <LogInteractionDialog subject={{ type: "party", id: PARTY.nairobi }} onClose={() => {}} />
+    </>,
+    { wrapper: Providers },
+  );
 
 describe("interactions", () => {
   it("ac1_follow_up_task: ticking the box with a next-step date sends create_task and the toast links to the task", async () => {
     const user = userEvent.setup();
     const log = vi.spyOn(messagesMock, "logInteraction");
     openLog();
+    const invalidate = vi.spyOn(client!, "invalidateQueries");
     const box = await screen.findByRole("checkbox", { name: /Create a follow-up task/ });
     expect(box).toBeDisabled();
     await user.type(screen.getByLabelText(/What was discussed/), "Agreed revised price");
@@ -53,9 +73,13 @@ describe("interactions", () => {
     await user.click(screen.getByRole("button", { name: "Log call" }));
     await waitFor(() => expect(log).toHaveBeenCalled());
     expect(log.mock.calls[0][0]).toMatchObject({ create_task: true, next_step: "Send revised quote", kind: "call" });
-    expect(await screen.findByText("Call logged. Task added: Send revised quote")).toBeInTheDocument();
+    expect(await screen.findByText(/^Call logged\. Task added: Send revised quote \(.+\)$/)).toBeInTheDocument();
     const saved = await log.mock.results[0].value;
     expect(saved.task_id).toBeTruthy();
+    const keys = invalidate.mock.calls.map((c) => JSON.stringify((c[0] as { queryKey: unknown[] }).queryKey));
+    for (const k of ["tasks", "operations", "calendar"]) expect(keys).toContain(JSON.stringify([k]));
+    const task = await callOp("get_task", { path: { task_id: saved.task_id } });
+    expect(task).toMatchObject({ title: "Send revised quote", due_at: saved.next_step_at });
     await user.click(screen.getByRole("button", { name: "View task" }));
     expect(nav.push).toHaveBeenCalledWith(`/tasks?task=${encodeURIComponent(saved.task_id)}`);
   });
@@ -64,7 +88,7 @@ describe("interactions", () => {
     const user = userEvent.setup();
     const upd = vi.spyOn(messagesMock, "updateInteraction");
     openLog();
-    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    await user.click(await screen.findByRole("button", { name: /^Edit Call/ }));
     const dlg = await screen.findByRole("dialog", { name: /Edit Call/ });
     const summary = within(dlg).getByLabelText(/What was discussed/);
     await user.clear(summary);
@@ -86,9 +110,9 @@ describe("interactions", () => {
     setCurrentDemo("demo_ops");
     openLog();
     await screen.findByText(/Discussed sesame seed specs/);
-    await new Promise((r) => setTimeout(r, 400));
-    expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Archive" })).toBeNull();
+    await waitFor(() => expect(screen.getByTestId("who").textContent).not.toBe(""));
+    expect(screen.queryByRole("button", { name: /^Edit/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Archive/ })).toBeNull();
   });
 
   it("ac3_archive: the row leaves the list (back with Show archived) and the linked task is untouched", async () => {
@@ -98,7 +122,9 @@ describe("interactions", () => {
     openLog();
     await screen.findByText("Plant visit planned");
     const row = screen.getByText("Plant visit planned").closest("li") as HTMLElement;
-    await user.click(await within(row).findByRole("button", { name: "Archive" }));
+    await user.click(await within(row).findByRole("button", { name: /^Archive Meeting from/ }));
+    const confirm = await screen.findByRole("dialog", { name: "Archive this meeting?" });
+    await user.click(within(confirm).getByRole("button", { name: "Archive meeting" }));
     await waitFor(() => expect(screen.queryByText("Plant visit planned")).toBeNull());
     expect(await screen.findByText(/Discussed sesame seed specs/)).toBeInTheDocument();
     await user.click(screen.getByRole("checkbox", { name: "Show archived" }));
@@ -117,7 +143,7 @@ describe("interactions", () => {
     expect(await screen.findByText(/Discussed sesame seed specs/)).toBeInTheDocument();
     expect(screen.getByText(/Quarterly review with Rhein Chemie/)).toBeInTheDocument();
     expect(screen.getByText(/Omar confirmed balance payment/)).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Open record" }).length).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByRole("link", { name: /^Open the .+ for the .+ from/ }).length).toBeGreaterThanOrEqual(3);
     expect(screen.getByRole("tab", { name: "My calls and meetings" })).toHaveAttribute("aria-selected", "true");
     await user.click(screen.getByRole("combobox", { name: "Kind" }));
     await user.click(await screen.findByRole("option", { name: "Meeting" }));
@@ -155,9 +181,29 @@ describe("interactions", () => {
     const user = userEvent.setup();
     vi.spyOn(messagesMock, "updateInteraction").mockRejectedValueOnce(stale);
     openLog();
-    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    await user.click(await screen.findByRole("button", { name: /^Edit Call/ }));
     const dlg = await screen.findByRole("dialog", { name: /Edit Call/ });
     await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
     expect(await screen.findByText("Someone changed this after you opened it. Close it and try again.")).toBeInTheDocument();
+  });
+
+  it("mock rules: next_step_at_required, archived-only-with-permission, interaction_archived, task follows the next step", async () => {
+    const base = { subject_type: "party", subject_id: PARTY.nairobi, kind: "call", direction: "outbound", occurred_at: new Date().toISOString(), summary: "Rules check" } as const;
+    const fail = async (p: Promise<unknown>) => (await p.then(() => null, (e: unknown) => e)) as ApiError;
+    expect(await fail(messagesApi.logInteraction({ ...base, create_task: true }))).toMatchObject({ status: 422, code: "next_step_at_required" });
+
+    const due = new Date(Date.now() + 86_400_000).toISOString();
+    const blank = await messagesApi.logInteraction({ ...base, create_task: true, next_step_at: due });
+    expect((await callOp("get_task", { path: { task_id: blank.task_id! } })).title).toBe("Follow up: Call");
+    const later = new Date(Date.now() + 3 * 86_400_000).toISOString();
+    await messagesApi.updateInteraction(blank.id, { next_step_at: later }, etagFor(blank.version));
+    expect((await callOp("get_task", { path: { task_id: blank.task_id! } })).due_at).toBe(later);
+
+    await messagesApi.archiveInteraction(blank.id, etagFor(blank.version + 1));
+    expect(await fail(messagesApi.updateInteraction(blank.id, { summary: "x" }, etagFor(blank.version + 2)))).toMatchObject({ status: 409, code: "interaction_archived" });
+    expect(await fail(messagesApi.archiveInteraction(blank.id, etagFor(blank.version + 2)))).toMatchObject({ status: 409, code: "interaction_archived" });
+
+    setCurrentDemo("demo_viewer");
+    expect(await fail(messagesApi.listInteractions({ include_archived: true }))).toMatchObject({ status: 403 });
   });
 });

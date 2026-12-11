@@ -215,6 +215,7 @@
     "to": "Bis",
     "clear": "Filter zurücksetzen",
     "empty": "Keine Anrufe oder Meetings protokolliert",
-    "emptyBody": "Anrufe und Meetings, die du an einem Datensatz protokollierst, erscheinen hier."
+    "emptyBody": "Anrufe und Meetings, die du an einem Datensatz protokollierst, erscheinen hier.",
+    "utcHint": "UTC-Tag"
   }
 }

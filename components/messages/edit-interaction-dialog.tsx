@@ -35,7 +35,7 @@ export function EditInteractionDialog({ interaction: i, onClose }: { interaction
     setErrors(e);
     if (Object.keys(e).length || !when) return;
     update.mutate(
-      { id: i.id, version: i.version, body: { occurred_at: when, duration_minutes: mins, summary: summary.trim(), outcome: outcome.trim() || null, next_step: next.trim() || null, next_step_at: nextAt } },
+      { id: i.id, version: i.version, body: { occurred_at: when, duration_minutes: mins, summary: summary.trim(), outcome: outcome.trim() || null, next_step: next.trim() || null, ...(nextAt !== (i.next_step_at ?? null) ? { next_step_at: nextAt } : {}) } },
       {
         onSuccess: () => {
           toast(t("interaction.saved", { kind: i.kind_label }), { tone: "ok" });

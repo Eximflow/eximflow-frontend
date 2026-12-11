@@ -419,8 +419,9 @@
     "createTask": "Create a follow-up task",
     "createTaskHint": "Adds a task due at the next-step time.",
     "createTaskNeedsDate": "Set a next-step date to enable this.",
-    "doneWithTask": "{kind} logged. Task added: {step}",
-    "viewTask": "View task"
+    "doneWithTask": "{kind} logged. Task added: {step} ({when})",
+    "viewTask": "View task",
+    "followUpTitle": "Follow up: {kind}"
   },
   "templates": {
     "title": "Message templates",
@@ -657,7 +658,14 @@
     "errors": {
       "notAuthor": "Only the person who logged this can change it.",
       "windowClosed": "This can only be edited for 7 days after it was logged.",
-      "changed": "Someone changed this after you opened it. Close it and try again."
-    }
+      "changed": "Someone changed this after you opened it. Close it and try again.",
+      "archived": "This was removed. Nothing about it can change."
+    },
+    "editLabel": "Edit {kind} from {date}",
+    "archiveLabel": "Archive {kind} from {date}",
+    "openRecordLabel": "Open the {record} for the {kind} from {date}",
+    "confirmTitle": "Archive this {kind}?",
+    "confirmBody": "It leaves every list and can't be brought back. The follow-up task, if there is one, stays as it is.",
+    "confirmAction": "Archive {kind}"
   }
 }

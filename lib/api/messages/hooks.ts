@@ -26,6 +26,9 @@ import type {
   TemplateRenderRequest,
 } from "./types";
 
+/** Query domains a follow-up task shows up in. */
+const taskKeys = ["tasks", "operations", "calendar"] as const;
+
 export const messagesKeys = {
   templates: (q?: TemplateListQuery) => opKey("list_message_templates", { query: q }),
   template: (id: string) => opKey("get_message_template", { path: { message_template_id: id } }),
@@ -193,7 +196,9 @@ export function useUpdateInteraction() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ id, version, body }: { id: string; version: number; body: InteractionUpdate }) => messagesApi.updateInteraction(id, body, etagFor(version)),
-    onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: ["interactions"] }), qc.invalidateQueries({ queryKey: ["activity"] })]),
+    // The backend moves the follow-up task's due date with the next step, so task lists and the calendar refresh too.
+    onSuccess: (_saved, { body }) =>
+      Promise.all([qc.invalidateQueries({ queryKey: ["interactions"] }), qc.invalidateQueries({ queryKey: ["activity"] }), ...(body.next_step_at !== undefined ? taskKeys.map((k) => qc.invalidateQueries({ queryKey: [k] })) : [])]),
   });
 }
 
@@ -211,9 +216,9 @@ export function useLogInteraction() {
   const idem = useIdempotencyKey();
   return useMutation({
     mutationFn: (body: InteractionCreate) => messagesApi.logInteraction(body, { idempotencyKey: idem.key() }),
-    onSuccess: () => {
+    onSuccess: (saved) => {
       idem.reset();
-      return Promise.all([qc.invalidateQueries({ queryKey: ["interactions"] }), qc.invalidateQueries({ queryKey: ["activity"] })]);
+      return Promise.all([qc.invalidateQueries({ queryKey: ["interactions"] }), qc.invalidateQueries({ queryKey: ["activity"] }), ...(saved.task_id ? taskKeys.map((k) => qc.invalidateQueries({ queryKey: [k] })) : [])]);
     },
   });
 }
