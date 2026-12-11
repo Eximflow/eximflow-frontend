@@ -6,15 +6,17 @@
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useToast } from "@/components/ui/toast";
 import { errorMessage, isApiError } from "@/lib/api/core";
+import { contactEmail, isAppHold, isPlatformHold, useWorkspaceAccess } from "@/lib/api/me/workspace-access";
 import { accessPath, accessWhat, errorReference, errorReportMessage, supportPage, useCreateAccessRequest, useCreateSupportRequest } from "@/lib/api/support";
 import { itemForPath } from "./nav";
 import { ShellIcon, type ShellIconName } from "./nav-icons";
 import { useShell } from "./shell-context";
-import { adminsFor, useShellSession as useSession, type Permission } from "./session";
+import { adminsFor, useShellSession as useSession, useSignOut, type Permission } from "./session";
 import { Avatar } from "./user-menu";
 import { useT } from "./i18n";
 
@@ -237,6 +239,74 @@ export function NoAccess({ permission, what }: { permission: Permission; what?: 
 
 /** ST-04 Workspace suspended: billing or admin hold. The person can still switch workspaces or sign out. */
 export function WorkspaceSuspended() {
+  const session = useSession();
+  const hold = session.workspace.hold;
+  if (isAppHold(hold)) return <WorkspaceHeld hold={hold} />;
+  return <DemoHold />;
+}
+
+/**
+ * ST-04 for EximFlow's holds (#268): sign-up under review, paused or declined. Title, message and contact come from
+ * `GET /workspace/access` (one place for the copy); if that read fails the catalogue's fallback shows with the
+ * support email. Sign out always works; Switch workspace when the person has others.
+ */
+export function WorkspaceHeld({ hold }: { hold: string }) {
+  const t = useT("shell");
+  const session = useSession();
+  const shell = useShell();
+  const signOut = useSignOut();
+  const client = useQueryClient();
+  const access = useWorkspaceAccess();
+  const data = access.data && access.data.hold ? access.data : null;
+  // A hold this build doesn't know yet reads as "paused" until the API's own copy arrives.
+  const known = isPlatformHold(hold) ? hold : "suspended";
+  const title = data?.title || t(`states.hold.${known}.title`);
+  const message = data?.message || t(`states.hold.${known}.body`);
+  const email = contactEmail(data?.contact_email);
+  const lifted = access.isSuccess && !access.data?.hold;
+  const refreshMe = () => client.invalidateQueries({ queryKey: ["me", "me"] }, { cancelRefetch: false });
+  // EximFlow lifted the hold: /me drops workspace_hold and the page comes back.
+  useEffect(() => {
+    if (lifted) void refreshMe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lifted, access.dataUpdatedAt]);
+  const checkAgain = () => {
+    void access.refetch();
+    void refreshMe();
+  };
+  return (
+    <StateScreen
+      icon="pause"
+      tone={hold === "pending_approval" ? "action" : "warn"}
+      eyebrow={t("states.hold.eyebrow")}
+      title={title}
+      actions={
+        <>
+          <a href={`mailto:${email}`} className={primaryBtn}>
+            {t("states.hold.email", { email })}
+          </a>
+          {session.workspaces.length > 1 && (
+            <button type="button" onClick={() => shell.open("workspaces")} className={secondaryBtn}>
+              {t("states.suspended.switch")}
+            </button>
+          )}
+          <button type="button" onClick={checkAgain} className={secondaryBtn}>
+            {t("states.hold.checkAgain")}
+          </button>
+          <button type="button" onClick={signOut} className={secondaryBtn}>
+            {t("states.hold.signOut")}
+          </button>
+        </>
+      }
+    >
+      <p className="m-0 break-words">{message}</p>
+      {known === "suspended" && <p className="m-0 mt-2 text-[13px] text-ink-4">{t("states.suspended.safe")}</p>}
+    </StateScreen>
+  );
+}
+
+/** The demo's billing or admin hold (`?workspace=suspended`). */
+function DemoHold() {
   const t = useT("shell");
   const session = useSession();
   const shell = useShell();

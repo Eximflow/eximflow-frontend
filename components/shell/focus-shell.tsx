@@ -23,6 +23,7 @@ import { ShellContextProvider, useShell } from "./shell-context";
 import { ShortcutsDialog } from "./shortcuts-dialog";
 import { Keys, useShortcut, useShortcutListener } from "./shortcuts";
 import { ConnectionBanner, UnsavedWorkKeeper } from "./system-banners";
+import { HoldGate } from "./hold-gate";
 import { useT } from "./i18n";
 
 export type SaveState =
@@ -140,7 +141,9 @@ function Chrome({ children }: { children: ReactNode }) {
 export function FocusShell({ children }: { children: ReactNode }) {
   return (
     <ShellContextProvider focus>
-      <Chrome>{children}</Chrome>
+      <HoldGate>
+        <Chrome>{children}</Chrome>
+      </HoldGate>
     </ShellContextProvider>
   );
 }
