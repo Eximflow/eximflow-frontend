@@ -51,6 +51,15 @@ const EVERY_UPDATE_KEY: Record<keyof MappingsUpdate, true> = {
   currency_mode: true,
   rate_source: true,
   rate_max_age_days: true,
+  purchase_ledger: true,
+  expense_ledger: true,
+  input_tax_ledger: true,
+  input_igst_ledger: true,
+  input_cgst_ledger: true,
+  input_sgst_ledger: true,
+  purchase_voucher_type: true,
+  payment_voucher_type: true,
+  supplier_group: true,
 };
 
 describe("tally logic", () => {
