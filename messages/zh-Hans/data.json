@@ -1,0 +1,388 @@
+{
+  "tally": {
+    "title": "Tally",
+    "intro": "发票、贷项通知单和收款单通过 Tally 桥接程序发送到 Tally。桥接程序是运行 Tally 的电脑上的一个小程序。记录定稿后会自动排队等待发送到 Tally。",
+    "readOnly": "您可以查看 Tally 设置。更改对应关系需要有修改资金设置的权限。",
+    "connection": {
+      "not_set_up": "未设置",
+      "waiting_for_bridge": "等待桥接程序",
+      "offline": "离线",
+      "online": "在线"
+    },
+    "status": {
+      "title": "连接",
+      "connection": "连接",
+      "company": "Tally 公司",
+      "notSet": "未设置",
+      "lastSeen": "最近在线 {when}",
+      "lastSuccess": "最近发送 {when}",
+      "neverSent": "尚未发送任何内容",
+      "waiting": "等待发送",
+      "attention": "需要处理",
+      "failed": "失败",
+      "succeeded": "已入 Tally",
+      "missingTitle": "部分记录暂时无法发送"
+    },
+    "bridges": {
+      "title": "桥接程序",
+      "version": "桥接程序 {version}",
+      "tallyUnknown": "未报告 Tally 版本",
+      "seen": "最近在线 {when}",
+      "companyClosed": "该公司未在这台电脑的 Tally 中打开。请在 Tally 中打开它，以便发送记录。",
+      "none": "尚无 Tally 桥接程序连接。"
+    },
+    "kinds": {
+      "sales_invoice": "商业发票",
+      "credit_note": "贷项通知单",
+      "debit_note": "借项通知单",
+      "receipt": "收款单",
+      "bank_charges": "银行费用",
+      "forex_gain_loss": "汇兑损益",
+      "ledger": "分类账",
+      "party": "往来单位分类账"
+    },
+    "log": {
+      "title": "同步记录",
+      "meta": "发送到 Tally 的每条记录，按最新排序",
+      "filter": "显示",
+      "kind": "类型",
+      "filters": {
+        "all": "全部",
+        "needs_attention": "需要处理",
+        "failed": "失败",
+        "pending": "等待中",
+        "succeeded": "已入 Tally"
+      },
+      "kinds": {
+        "all": "全部类型",
+        "ledger": "客户分类账",
+        "sales_voucher": "销售凭证",
+        "receipt_voucher": "收款凭证",
+        "credit_note_voucher": "贷项通知单凭证",
+        "debit_note_voucher": "借项通知单凭证",
+        "cancel_voucher": "作废",
+        "export_masters": "来自 Tally 的名称"
+      },
+      "empty": "尚未向 Tally 发送任何内容",
+      "emptyFiltered": "没有符合这些筛选条件的记录。",
+      "more": "加载更早的记录",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, other {# 次尝试}}",
+      "retry": "重试",
+      "retried": "已重新排队：{ref}",
+      "inTally": "已在 Tally 中",
+      "confirmTitle": "将 {ref} 标记为已在 Tally 中？",
+      "confirmBody": "仅当您在 Tally 的日记账中找到该记录时才这样做。EximFlow 不会再次发送它。",
+      "confirm": "标记为已入 Tally",
+      "confirmed": "已标记为已入 Tally"
+    },
+    "map": {
+      "title": "对应关系",
+      "meta": "名称须与 Tally 中的完全一致",
+      "groups": {
+        "company": "公司和开始日期",
+        "sales": "销售和备注",
+        "receipts": "收款和银行",
+        "tax": "税费和舍入",
+        "customers": "客户",
+        "rates": "汇率"
+      },
+      "enabled": "向 Tally 发送记录",
+      "enabledHelp": "定稿的发票、备注和收款单会自动排队等待发送到 Tally。",
+      "company": "Tally 公司",
+      "companyRequired": "开启发送前，请先选择 Tally 公司。",
+      "syncFrom": "发送以下日期起的记录",
+      "syncFromHelp": "留空则发送所有记录。",
+      "salesLedger": "销售分类账",
+      "creditNoteLedger": "贷项通知单分类账",
+      "debitNoteLedger": "借项通知单分类账",
+      "salesVoucher": "销售凭证类型",
+      "creditNoteVoucher": "贷项通知单凭证类型",
+      "debitNoteVoucher": "借项通知单凭证类型",
+      "receiptVoucher": "收款凭证类型",
+      "bankLedger": "银行分类账",
+      "bankCharges": "银行费用分类账",
+      "forex": "汇兑损益分类账",
+      "roundOff": "舍入分类账",
+      "customerGroup": "客户组",
+      "template": "客户分类账名称",
+      "templateHelp": "由客户信息组成，可使用花括号包裹的 legal_name、display_name、country 或 currency。",
+      "overrides": "{banks, plural, other {# 个银行账户}}和{parties, plural, other {# 位客户}}分别记入各自的分类账。",
+      "currency": "以 {currency} 记账",
+      "rateSource": "使用的汇率",
+      "rateSources": {
+        "any": "任何已存档的汇率",
+        "reference": "参考汇率",
+        "bank": "银行汇率",
+        "manual": "手动输入的汇率"
+      },
+      "rateMaxAge": "可使用的最早汇率",
+      "days": "天",
+      "noNames": "尚未从 Tally 读取名称。在此之前，请按 Tally 中的样子逐一输入名称。",
+      "namesRead": "{when} 从 Tally 读取的名称",
+      "refresh": "从 Tally 刷新名称",
+      "refreshed": "已向桥接程序请求名称",
+      "typed": "使用“{name}”",
+      "save": "保存对应关系",
+      "saved": "对应关系已保存",
+      "discard": "放弃更改",
+      "conflict": "对应关系已被他人修改。请重新加载查看，然后再次进行更改。",
+      "reload": "重新加载"
+    },
+    "keys": {
+      "title": "桥接程序密钥",
+      "meta": "每个 Tally 桥接程序使用各自的密钥登录",
+      "new": "新建密钥",
+      "createTitle": "新建桥接程序密钥",
+      "label": "名称",
+      "labelHelp": "说明该密钥的用途，例如“会计电脑”。",
+      "create": "创建密钥",
+      "empty": "暂无密钥",
+      "more": "显示更多密钥",
+      "lastUsed": "最近使用 {when}",
+      "neverUsed": "从未使用",
+      "expires": "{when}失效",
+      "states": {
+        "active": "有效",
+        "expiring": "即将过期",
+        "expired": "已过期",
+        "revoked": "已撤销"
+      },
+      "replace": "替换",
+      "replaceTitle": "替换 {label}？",
+      "replaceBody": "您将获得新密钥。旧密钥仍可使用 24 小时，方便您在 Tally 电脑上更新密钥文件并重启桥接程序。",
+      "replaceConfirm": "替换密钥",
+      "revoke": "撤销",
+      "revokeTitle": "撤销 {label}？",
+      "revokeBody": "使用此密钥的桥接程序将立即停止向 Tally 发送。",
+      "revokeConfirm": "撤销密钥",
+      "revoked": "密钥已撤销",
+      "tokenTitle": "您的新桥接程序密钥",
+      "tokenOnce": "请立即复制：此后将无法再次查看。请将其保存到 Tally 电脑上的密钥文件中。",
+      "copy": "复制密钥",
+      "copied": "已复制",
+      "done": "完成"
+    },
+    "setup": {
+      "title": "设置 Tally 桥接程序",
+      "meta": "每台 Tally 电脑设置一次",
+      "step1": "在 Tally 中开启端口 9000 的 XML 服务器，并保持要发送到的公司处于打开状态。",
+      "step2": "在“桥接程序密钥”下创建密钥，并将其保存到 Tally 电脑上的文件中。",
+      "step3": "在桥接程序的设置中填写 EximFlow 地址并运行检测。桥接程序会在一分钟内显示在此处。"
+    },
+    "tile": {
+      "attention": "{count, plural, other {# 项需要查看}}"
+    }
+  },
+  "title": "导入和导出",
+  "intro": "从您现有的表格中导入数据，并可随时导出。每个列表还有各自的“导出”功能。",
+  "importButton": "从 Excel 导入",
+  "show": "显示",
+  "more": "显示更早的记录",
+  "cancel": "取消",
+  "imports": {
+    "title": "导入",
+    "meta": "只有确认已勾选的行后，才会创建记录",
+    "rows": "{count, plural, other {# 行}}",
+    "kinds": {
+      "parties": "往来单位",
+      "products": "产品",
+      "contacts": "联系人"
+    },
+    "status": {
+      "mapping_proposed": "待匹配的列",
+      "validated": "已检查的行",
+      "completed": "已导入",
+      "failed": "失败"
+    },
+    "summaryDone": "已导入 {created} 条，{invalid} 条需修正，{duplicate} 条已存在",
+    "summaryOpen": "{valid} 条可导入，{invalid} 条需修正，{duplicate} 条已存在",
+    "continue": "继续",
+    "otherKind": "其他记录",
+    "unavailable": "此处暂不可用",
+    "empty": {
+      "title": "暂无导入记录",
+      "body": "从您现有的表格中导入往来单位和产品。可下载模板，或上传您自己的文件。"
+    },
+    "importFailedAgain": "{count, plural, other {重新导入 # 条失败的行}}"
+  },
+  "exports": {
+    "title": "导出",
+    "meta": "您导出的列表；下载链接有效期为一天",
+    "formats": {
+      "csv": "CSV",
+      "xlsx": "Excel 表格"
+    },
+    "status": {
+      "queued": "排队中",
+      "running": "准备中",
+      "ready": "就绪",
+      "failed": "失败",
+      "expired": "已过期"
+    },
+    "size": "{rows} 行 · {size}",
+    "preparing": "正在准备文件…",
+    "download": "下载",
+    "linkExpired": "链接已过期，请重新导出",
+    "empty": {
+      "title": "暂无导出记录",
+      "body": "在任意列表（往来单位、货运、发票）中使用“导出”即可下载。导出的文件会显示在此处。"
+    }
+  },
+  "workspace": {
+    "button": "导出全部数据",
+    "title": "整个工作区的导出",
+    "meta": "全部记录、文件和审计记录",
+    "requested": "申请于 {when}",
+    "status": {
+      "queued": "排队中",
+      "scheduled": "已计划",
+      "running": "准备中",
+      "ready": "就绪",
+      "retaining": "为留存记录而保留",
+      "completed": "已完成",
+      "cancelled": "已取消",
+      "failed": "失败",
+      "expired": "已过期"
+    },
+    "download": "下载（{size}）",
+    "dialogTitle": "导出整个工作区",
+    "dialogBody": "生成一个包含全部内容的压缩包，准备好后将通过邮件发送给您。",
+    "point1": "记录以 CSV 和 JSON 格式导出，文件保持原始格式，并附完整的审计日志。",
+    "point2": "下载链接将通过邮件发送给所有者，有效期 7 天。",
+    "point3": "数据量大的工作区可能需要长达一小时。",
+    "confirm": "开始全量导出",
+    "started": "导出已开始。准备好后我们会通过邮件发送链接。",
+    "running": "已有导出正在准备中，请等待其完成。",
+    "listsNote": "只需要一个列表？",
+    "listsLink": "请在该列表中使用“导出”。"
+  },
+  "accounting": {
+    "intro": "发票、贷项通知单、借项通知单、客户和收款单定稿后，会发送到 {provider}。所有已发送的内容都列在下方。",
+    "readOnly": "您可以查看此处的设置方式。连接、对应和重新发送需要有管理集成的权限。",
+    "connect": "连接 {provider}",
+    "disconnect": "断开连接",
+    "disconnectTitle": "断开 {provider} 的连接？",
+    "disconnectBody": "同步将停止，登录信息将被清除。同步记录会保留，您账簿中已有的内容不会被更改。",
+    "disconnected": "已断开 {provider} 的连接",
+    "state": {
+      "not_connected": "未连接",
+      "connected": "已连接",
+      "needs_reconnect": "需要重新连接"
+    },
+    "status": {
+      "title": "连接",
+      "lastSuccess": "最近发送 {when}",
+      "neverSent": "尚未发送任何内容",
+      "organisation": "机构",
+      "notConnected": "未连接",
+      "connectedSince": "已连接",
+      "queued": "排队中",
+      "waiting": "等待对应关系",
+      "failed": "失败",
+      "doneToday": "今日已发送"
+    },
+    "reconnect": {
+      "title": "重新连接 {provider} 以继续同步",
+      "body": "{provider} 需要您重新登录。在您重新连接之前，记录会一直等待，之后再发送。",
+      "action": "重新连接 {provider}"
+    },
+    "blocked": {
+      "title": "请先断开 {current}",
+      "open": "打开 {current}"
+    },
+    "return": {
+      "connected": "已连接 {provider}",
+      "errorTitle": "未能连接 {provider}",
+      "errors": {
+        "oauth_state_invalid": "登录链接已过期或已被使用，请重新连接。",
+        "oauth_denied": "登录页面未允许访问，请重新连接并授权访问。",
+        "oauth_exchange_failed": "服务商的登录页面未接受此连接，请重新连接。",
+        "oauth_failed": "无法完成连接，请重试。",
+        "accounting_already_connected": "请先断开其他账簿的连接，再连接这些账簿。",
+        "unknown_provider": "这不是 EximFlow 支持连接的记账服务。",
+        "other": "连接时出错，请重试。"
+      }
+    },
+    "map": {
+      "title": "对应关系",
+      "meta": "请选择每个 EximFlow 账户、税项和商品在 {provider} 中的名称。",
+      "groups": {
+        "accounts": "账户",
+        "taxes": "税项",
+        "items": "商品",
+        "bank_accounts": "银行账户"
+      },
+      "accountKeys": {
+        "export_sales": "出口销售",
+        "domestic_sales": "内销",
+        "credit_notes": "贷项通知单",
+        "debit_notes": "借项通知单",
+        "bank_charges": "银行费用"
+      },
+      "itemKeys": {
+        "sales": "发票上的销售货物"
+      },
+      "taxDefault": "没有税务处理方式的发票",
+      "bankDefault": "其他任何银行账户",
+      "choose": "在 {provider} 中选择",
+      "noOptions": "{provider} 中没有可选项",
+      "missingTitle": "待对应",
+      "waitingNote": "{count, plural, other {# 条记录正在等待对应，保存后将开始发送。}}",
+      "save": "保存对应关系",
+      "saveWaiting": "保存并发送 {count, plural, other {# 条等待中的记录}}",
+      "saved": "对应关系已保存",
+      "conflict": "您加载后，此对应关系已被他人更改。请重新加载查看对方的版本。",
+      "reload": "重新加载",
+      "optionsFailed": "无法加载 {provider} 的账户列表。",
+      "optionsRetry": "重试"
+    },
+    "log": {
+      "title": "同步记录",
+      "meta": "所有已发送或等待发送的内容，按最新排序。",
+      "filter": "按状态筛选",
+      "filters": {
+        "all": "全部",
+        "waiting": "等待中",
+        "failed": "失败",
+        "pending": "排队中",
+        "done": "已发送"
+      },
+      "empty": "尚未发送任何内容。",
+      "emptyFiltered": "没有此状态的记录。",
+      "more": "加载更多",
+      "retry": "重试",
+      "retried": "正在重新发送 {ref}",
+      "notRetryable": "此记录无法重新发送，它可能已发送或已取消。",
+      "attempts": "{count} 次尝试",
+      "recordTypes": {
+        "contact": "客户",
+        "invoice": "发票",
+        "credit_note": "贷项通知单",
+        "debit_note": "借项通知单",
+        "payment": "收款单"
+      },
+      "actions": {
+        "create": "新建",
+        "update": "更新",
+        "void": "作废"
+      },
+      "statuses": {
+        "pending": "排队中",
+        "waiting": "等待中",
+        "sending": "发送中",
+        "done": "已发送",
+        "failed": "失败",
+        "cancelled": "已取消"
+      }
+    },
+    "card": {
+      "about": "将发票、贷项通知单和收款单过账到 {provider}。",
+      "setUp": "设置 {provider}",
+      "open": "打开",
+      "doneToday": "{count, plural, other {今日已同步 # 条}}",
+      "waiting": "{count, plural, other {# 条等待对应}}",
+      "failed": "{count} 条失败"
+    }
+  }
+}
