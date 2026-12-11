@@ -309,14 +309,14 @@
     "versions": "Versões da lista de conferência",
     "correctionNote": {
       "draft": "Rascunho da observação ao despachante",
-      "title": "Redigir a observação ao despachante",
+      "title": "Rascunhar a observação ao despachante",
       "description": "Preenchemos as correções desta lista de conferência e anexamos. A observação fica em Aprovações; nada é enviado até uma pessoa aprovar.",
       "closingLine": "Frase de encerramento",
       "closingHint": "Opcional, por exemplo: \"Envie a lista revisada hoje, por favor.\"",
       "cancel": "Cancelar",
-      "submit": "Redigir observação",
-      "drafted": "Observação de correção redigida para aprovação",
-      "alreadyDrafted": "A observação já havia sido redigida",
+      "submit": "Rascunhar observação",
+      "drafted": "Observação de correção rascunhada para aprovação",
+      "alreadyDrafted": "A observação já havia sido rascunhada",
       "open": "Abrir observação em Aprovações",
       "status": "Situação da observação: {status}",
       "to": {
@@ -360,7 +360,7 @@
     "shipmentPlaceholder": "Pesquise por referência ou comprador",
     "noShipments": "Nenhum embarque corresponde",
     "chooseShipment": "Escolha o embarque ao qual a declaração se refere.",
-    "newHelp": "O pacote do país do embarque define o tipo de declaração e seus campos.",
+    "newHelp": "O pacote de país do embarque define o tipo de declaração e seus campos.",
     "continue": "Continuar",
     "direction": "Embarque de {direction}"
   },

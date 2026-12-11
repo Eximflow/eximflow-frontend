@@ -16,7 +16,7 @@
   },
   "realisation": {
     "title": "Ingresso de divisas",
-    "noScheme": "Seu pacote do país não controla o ingresso de divisas de exportação.",
+    "noScheme": "Seu pacote de país não controla o ingresso de divisas de exportação.",
     "deadline": "Ingressar até",
     "deadlinePassed": "Prazo vencido",
     "recordStep": "Registrar {stage}",
@@ -66,7 +66,7 @@
     "mapped": "Vinculado",
     "purpose": "Finalidade",
     "eligible": "Pode respaldar um comprovante",
-    "notInPack": "Seu pacote do país não tem mensagens de remessa recebida.",
+    "notInPack": "Seu pacote de país não tem mensagens de remessa recebida.",
     "status": {
       "unallocated": "Ainda não vinculada",
       "partially_allocated": "Parcialmente vinculada",
@@ -93,7 +93,7 @@
     },
     "emptyTitle": "Nenhuma {short} registrada",
     "emptyBody": "Registre aqui as mensagens de remessa recebida do banco e vincule-as às faturas.",
-    "recordDescription": "Como o banco informou. Os formatos seguem o pacote do seu país.",
+    "recordDescription": "Como o banco informou. Os formatos seguem o pacote de país.",
     "forPayment": "Para o pagamento que você acabou de registrar.",
     "recordConfirm": "Registrar remessa",
     "notEligibleHint": "Este código de finalidade não pode respaldar um comprovante de ingresso.",
@@ -134,7 +134,7 @@
     "titleNamed": "Comprovantes de {name}",
     "number": "Número de {name}",
     "issued": "Emitido",
-    "bill": "Declaração de exportação",
+    "bill": "Shipping bill",
     "realised": "Ingressado",
     "realisedOn": "Ingressado em",
     "matchLabel": "Conciliação",
@@ -220,7 +220,7 @@
     },
     "waiting": "Aguardando aprovação",
     "warningsLabel": "Observações",
-    "noRules": "Seu pacote do país ainda não tem regras de solicitação",
+    "noRules": "Seu pacote de país ainda não tem regras de solicitação",
     "askBank": "Pedir ao banco: {kind}",
     "letterDrafted": "Carta de {ref} preparada",
     "draftLetterAction": "Preparar carta",
@@ -247,7 +247,7 @@
   },
   "incentive": {
     "title": "Incentivos",
-    "noProgrammes": "Nenhum programa de incentivo à exportação no pacote do seu país.",
+    "noProgrammes": "Nenhum programa de incentivo à exportação no seu pacote de país.",
     "update": "Atualizar pedido",
     "expected": "Previsto",
     "claimed": "Solicitado",
@@ -447,7 +447,7 @@
     "daysAgo": "{count, plural, one {# dia atrás} other {# dias atrás}}",
     "inDays": "{count, plural, one {em # dia} other {em # dias}}",
     "emptyTitle": "Nada vencendo",
-    "empty": "Renovações, datas de licença e prazos do seu pacote do país aparecem aqui."
+    "empty": "Renovações, datas de licença e prazos do seu pacote de país aparecem aqui."
   },
   "common": {
     "cancel": "Cancelar",

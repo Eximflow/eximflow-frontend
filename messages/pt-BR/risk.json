@@ -208,7 +208,7 @@
   "insurance": {
     "title": "Apólices de seguro",
     "kind": {
-      "marine_open": "Cobertura aberta marítima",
+      "marine_open": "Apólice aberta de transporte marítimo",
       "marine_single": "Marítima de viagem única",
       "credit": "Seguro de crédito"
     },
@@ -264,7 +264,7 @@
     },
     "late": "Averbada com atraso",
     "usage": "{used}% do limite anual utilizado",
-    "empty": "Nenhuma apólice ainda. Adicione sua apólice de cobertura aberta marítima ou de seguro de crédito.",
+    "empty": "Nenhuma apólice ainda. Adicione sua apólice aberta de transporte marítimo ou sua apólice de seguro de crédito.",
     "issues": {
       "policy": {
         "policy_no_required": "Digite o número da apólice.",
@@ -293,7 +293,7 @@
         "uplift_out_of_range": "O acréscimo fica entre 0 e 100 por cento."
       },
       "transition": {
-        "not_allowed": "A averbação não pode passar para esse status a partir daqui.",
+        "not_allowed": "A averbação não pode passar para essa situação a partir daqui.",
         "certificate_required": "Digite o número do certificado emitido pela seguradora.",
         "reason_required": "Diga o motivo com pelo menos 10 caracteres.",
         "already_departed": "As mercadorias já saíram: uma averbação certificada não pode ser cancelada após a saída."
@@ -391,7 +391,7 @@
       "saveDraft": "Salvar rascunho",
       "created": "Averbação {ref} salva como rascunho",
       "saved": "Averbação {ref} salva",
-      "policy": "Cobertura aberta",
+      "policy": "Apólice aberta",
       "allPolicies": "Todas as apólices",
       "allStatuses": "Todas as situações",
       "search": "Pesquisar averbações",
@@ -433,7 +433,7 @@
       "deletedToast": "Averbação {ref} excluída",
       "print": "Imprimir",
       "emptyTitle": "Nenhuma averbação",
-      "empty": "Averbe os embarques sob sua cobertura aberta antes da saída.",
+      "empty": "Averbe os embarques na sua apólice aberta antes da saída.",
       "emptyFiltered": "Nenhuma averbação corresponde a estes filtros."
     }
   },
@@ -570,7 +570,7 @@
     "empty": "Nenhuma reclamação. Registre uma quando um comprador reclamar ou quando as mercadorias chegarem danificadas.",
     "issues": {
       "transition": {
-        "not_allowed": "A reclamação não pode passar para esse status a partir daqui.",
+        "not_allowed": "A reclamação não pode passar para essa situação a partir daqui.",
         "claimed_required": "Digite o valor reclamado.",
         "incident_date_required": "Digite quando a perda aconteceu.",
         "counterparty_required": "Diga com quem é a reclamação.",

@@ -29,7 +29,7 @@
   "addressKinds": {
     "registered": "Sede registrada",
     "billing": "Cobrança",
-    "shipping": "Embarque / consignatário",
+    "shipping": "Entrega / consignatário",
     "pickup": "Retirada / fábrica",
     "other": "Outro"
   },
@@ -356,7 +356,7 @@
     "payments": {
       "advance": "Antecipado",
       "lc_sight": "L/C à vista",
-      "lc_usance": "L/C a prazo",
+      "lc_usance": "L/C a prazo contado da vista",
       "dp": "Documentos contra pagamento (D/P)",
       "da": "Documentos contra aceite (D/A)",
       "open_account": "Conta aberta",
@@ -518,7 +518,7 @@
   "list": {
     "title": "Parceiros",
     "noun": "parceiros",
-    "meta": "Todos com quem você negocia ou trabalha por meio de",
+    "meta": "Todos com quem você negocia ou por meio de quem você trabalha",
     "add": "Adicionar parceiro",
     "search": "Nome, identificação fiscal ou domínio",
     "boardLabel": "Parceiros por {group}",
@@ -591,7 +591,7 @@
     "title": "Todos com quem você negocia, em um só lugar",
     "body": "Adicione uma vez cada comprador, fornecedor, banco e agente de carga; cada cotação, pedido e documento os puxa daqui.",
     "filteredTitle": "Nenhum parceiro corresponde",
-    "filteredBody": "Tente outra busca ou limpe os filtros."
+    "filteredBody": "Tente outra pesquisa ou limpe os filtros."
   },
   "archive": {
     "reasons": {
@@ -643,7 +643,7 @@
   },
   "create": {
     "title": "Adicionar parceiro",
-    "description": "Compradores, fornecedores, agente de carga, despachantes, armadores, bancos: qualquer pessoa com quem você negocia ou por meio de quem você trabalha.",
+    "description": "Compradores, fornecedores, agentes de carga, despachantes, armadores, bancos: qualquer pessoa com quem você negocia ou por meio de quem você trabalha.",
     "intro": "As inscrições seguem o país do parceiro.",
     "fillFromDocument": "Preencher a partir de um documento ou e-mail",
     "submit": "Adicionar parceiro",
@@ -786,7 +786,7 @@
   "documentTypes": {
     "PI": "Fatura proforma",
     "CI": "Fatura comercial",
-    "PL": "Romaneio de embalagem",
+    "PL": "Romaneio de embarque",
     "SI": "Instruções de embarque",
     "VGM": "Declaração de massa bruta verificada (VGM)",
     "LC_COVER": "Carta de apresentação do banco (apresentação de L/C ou cobrança)",

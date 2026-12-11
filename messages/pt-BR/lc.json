@@ -24,7 +24,7 @@
       "balance": "Saldo",
       "latestShipment": "Embarque até",
       "expiry": "Validade",
-      "status": "Status",
+      "status": "Situação",
       "currency": "Moeda",
       "links": "Vinculada a",
       "phase": "Fase",
@@ -38,7 +38,7 @@
     },
     "total": "Totais por moeda",
     "nounPlural": "cartas de crédito",
-    "search": "Buscar nº da L/C, ordenante, banco ou embarque",
+    "search": "Pesquisar nº da L/C, ordenante, banco ou embarque",
     "meta": "{expiring} vencendo em breve · {review} em análise",
     "balanceIn": "Saldo em {currency}",
     "emptyFiltered": "Nenhuma L/C corresponde a estes filtros",
@@ -181,7 +181,7 @@
       "transhipment": "Transbordo",
       "transhipment_text": "Transbordo (texto)",
       "place_of_receipt": "Local de recebimento",
-      "port_of_loading": "Porto de carregamento",
+      "port_of_loading": "Porto de embarque",
       "port_of_discharge": "Porto de descarga",
       "final_destination": "Destino final",
       "latest_shipment_date": "Data limite de embarque",
@@ -194,7 +194,7 @@
       "presentation_text": "Prazo de apresentação (texto)",
       "confirmation": "Confirmação",
       "reimbursing_bank": "Banco reembolsador",
-      "advise_through": "Notificada por",
+      "advise_through": "Avisada por meio de",
       "instructions": "Instruções ao banco",
       "sender_to_receiver": "Do remetente ao destinatário"
     }
@@ -330,7 +330,7 @@
     "remove": "Desvincular",
     "salesOrder": "Pedido de venda",
     "shipment": "Embarque",
-    "inUse": "Uma fatura sob esta L/C cobre esse embarque; cancele-a ou recuse-a primeiro.",
+    "inUse": "Um saque sob esta L/C cobre esse embarque; cancele-o ou recuse-o primeiro.",
     "help": "Faturas sob {number} podem cobrir os embarques vinculados aqui.",
     "none": "Ainda não vinculada a um pedido ou embarque.",
     "chooseOne": "Escolha um pedido de venda ou um embarque.",
@@ -345,7 +345,7 @@
     "maximum": "Máximo com tolerância",
     "minimumFull": "Menor saque completo",
     "drawn": "Sacado",
-    "settled": "Liquidado",
+    "settled": "Quitado",
     "balance": "Saldo",
     "utilised": "{pct}% utilizado",
     "drawings": "Saques",
@@ -356,7 +356,7 @@
     "noDrawings": "Nenhum saque feito sob esta L/C ainda.",
     "countsAsDrawn": "Conta como sacado",
     "notCounted": "Ainda não conta como sacado",
-    "settledOn": "Liquidado"
+    "settledOn": "Quitado"
   },
   "transitions": {
     "to": {
@@ -422,7 +422,7 @@
         "with_bank": "Com o banco",
         "accepted": "Aceitos",
         "overdue": "Atrasados",
-        "settled": "Liquidados",
+        "settled": "Quitados",
         "closed": "Recusados ou cancelados"
       },
       "columns": {
@@ -436,13 +436,13 @@
         "submitted": "Enviado em",
         "bankRef": "Ref. do banco",
         "maturity": "Vencimento",
-        "status": "Status",
+        "status": "Situação",
         "bucket": "Etapa"
       },
       "outstanding": "Em aberto",
       "overdueTotal": "Atrasado",
       "nounPlural": "saques",
-      "search": "Buscar referência, banco, sacado, L/C ou embarque",
+      "search": "Pesquisar referência, banco, sacado, L/C ou embarque",
       "emptyFiltered": "Nenhum saque corresponde a estes filtros",
       "boardLocked": "Um saque muda de etapa quando você registra o que o banco fez na página dele.",
       "open": "Abrir saque"
@@ -464,7 +464,7 @@
       "submitted": "Enviado ao banco",
       "forwarded": "Repassado pelo banco",
       "accepted": "Aceito",
-      "settled": "Liquidado",
+      "settled": "Quitado",
       "refused": "Recusado",
       "cancelled": "Cancelado"
     },
@@ -606,7 +606,7 @@
       "lodgeNote": "Registre isto quando o banco tiver os documentos; nada é enviado daqui.",
       "terms": "Condições",
       "parties": "Banco e partes",
-      "settledOn": "Liquidado em",
+      "settledOn": "Quitado em",
       "letterHint": "O que a carta de remessa diz; o módulo de documentos gera e assina o PDF.",
       "generateLetter": "Gerar carta de remessa",
       "noDocuments": "Nenhum documento neste conjunto ainda.",
@@ -635,8 +635,8 @@
       "pre_shipment": "Crédito pré-embarque",
       "pre_shipment_fc": "Crédito pré-embarque em moeda estrangeira",
       "bill_discounting": "Desconto de títulos",
-      "bill_negotiation": "Negociação de saques",
-      "overdraft": "Cheque especial",
+      "bill_negotiation": "Negociação de desembolsos",
+      "overdraft": "Conta garantida",
       "import_loan": "Empréstimo para importação",
       "trade_loan": "Empréstimo de comércio exterior"
     },
@@ -645,8 +645,8 @@
     "available": "Disponível",
     "utilised": "{pct}% usado",
     "review": "Revisão até {date}",
-    "drawdowns": "Saques",
-    "draw": "Registrar saque",
+    "drawdowns": "Desembolsos",
+    "draw": "Registrar desembolso",
     "repay": "Marcar como quitado",
     "drawdownStatus": {
       "outstanding": "Em aberto",
@@ -656,9 +656,9 @@
     "issues": {
       "limit_exceeded": "Mais do que o disponível nesta linha.",
       "amount_positive": "Digite um valor acima de zero.",
-      "due_before_drawn": "O vencimento não pode ser anterior ao saque.",
+      "due_before_drawn": "O vencimento não pode ser anterior ao desembolso.",
       "facility_archived": "Esta linha está arquivada.",
-      "repaid_before_drawn": "Um saque não pode ser quitado antes de ser feito.",
+      "repaid_before_drawn": "Um desembolso não pode ser quitado antes de ser feito.",
       "already_repaid": "Já quitado.",
       "currency_mismatch": "Esta linha é em {currency}. Digite o valor em {currency}."
     },
@@ -680,15 +680,15 @@
     "archive": "Arquivar",
     "archived": "Arquivada",
     "archiveTitle": "Arquivar {name}?",
-    "archiveBody": "Ela some da lista; os saques precisam ser quitados antes.",
+    "archiveBody": "Ela some da lista; os desembolsos precisam ser quitados antes.",
     "archivedToast": "{name} arquivada",
     "cantArchive": "Esta linha ainda não pode ser arquivada",
     "noDrawdowns": "Nada sacado.",
     "drawnOn": "Sacado em",
     "dueOn": "Vence em",
     "reference": "Financiado",
-    "referenceHint": "O pedido, embarque ou saque que este dinheiro financiou.",
-    "drawn_toast": "Saque registrado",
+    "referenceHint": "O pedido, embarque ou desembolso que este dinheiro financiou.",
+    "drawn_toast": "Desembolso registrado",
     "repaidOn": "Quitado em",
     "repaidToast": "Marcado como quitado",
     "saved": "Linha salva",
@@ -710,7 +710,7 @@
   },
   "docType": {
     "CI": "Fatura comercial",
-    "PL": "Lista de embalagem",
+    "PL": "Romaneio de embarque",
     "BL": "Conhecimento de embarque (B/L)",
     "AWB": "Conhecimento aéreo (AWB)",
     "COO": "Certificado de origem",
@@ -724,8 +724,8 @@
     "HALAL": "Certificado halal",
     "DGD": "Declaração de mercadorias perigosas",
     "SDS": "Ficha de dados de segurança",
-    "DRAFT": "Saque (letra de câmbio)",
-    "BC": "Declaração do beneficiário",
+    "DRAFT": "Letra de câmbio (saque)",
+    "BC": "Certificado do beneficiário",
     "SHIPPING_ADVICE": "Aviso de embarque",
     "OTHER": "Outro documento"
   },
@@ -755,7 +755,7 @@
     "copied": "Copiado",
     "openComposer": "Abrir no compositor",
     "markRequested": "Marcar alteração solicitada",
-    "aiDraft": "Redigido no idioma do comprador",
+    "aiDraft": "Rascunhado no idioma do comprador",
     "approvalNote": "Nada é enviado daqui: valem a aprovação e a janela para desfazer do compositor."
   },
   "presentations": {
@@ -768,7 +768,7 @@
     "noun": "L/C",
     "readOnly": "Seu perfil pode ver cartas de crédito, mas não alterá-las.",
     "ended": "{status}. {reason}",
-    "reviewFirst": "Decida cada cláusula na aba Análise primeiro.",
+    "reviewFirst": "Decida antes cada cláusula na aba Análise de cláusulas.",
     "decideAmendment": "Decidir a alteração",
     "cancelReasons": {
       "buyerCancelled": "O comprador cancelou o pedido",
@@ -872,12 +872,12 @@
       "nounPlural": "garantias",
       "new": "Nova garantia",
       "open": "Abrir",
-      "search": "Buscar garantias",
+      "search": "Pesquisar garantias",
       "expiring": "Vencendo em até 30 dias",
       "emptyFiltered": "Nenhuma garantia corresponde a estes filtros.",
       "empty": {
         "title": "Nenhuma garantia ainda",
-        "body": "Registre uma garantia bancária ou stand-by L/C, dada ou recebida, para ver aqui a contagem regressiva de validade e do prazo de reclamação."
+        "body": "Registre uma garantia bancária ou L/C stand-by, dada ou recebida, para ver aqui a contagem regressiva de validade e do prazo de reclamação."
       }
     },
     "columns": {
@@ -888,7 +888,7 @@
       "counterparty": "Contraparte",
       "amount": "Valor atual",
       "expiry": "Validade",
-      "status": "Status"
+      "status": "Situação"
     },
     "direction": {
       "issued": "Dada",
@@ -896,7 +896,7 @@
     },
     "instrument": {
       "guarantee": "Garantia",
-      "standby_lc": "Stand-by L/C"
+      "standby_lc": "L/C stand-by"
     },
     "purpose": {
       "advance_payment": "Adiantamento",
@@ -937,7 +937,7 @@
     },
     "create": {
       "title": "Nova garantia",
-      "description": "Registre uma garantia bancária ou stand-by L/C. Ela começa como rascunho; ative-a quando o banco a tiver emitido.",
+      "description": "Registre uma garantia bancária ou L/C stand-by. Ela começa como rascunho; ative-a quando o banco a tiver emitido.",
       "direction": "Sentido",
       "directionHint": {
         "issued": "Nosso banco a emitiu para nós, em favor de um beneficiário.",

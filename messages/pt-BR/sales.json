@@ -48,7 +48,7 @@
   "paymentMethod": {
     "advance": "Pagamento antecipado",
     "lc_sight": "L/C à vista",
-    "lc_usance": "L/C a prazo",
+    "lc_usance": "L/C a prazo contado da vista",
     "cad": "Pagamento contra documentos",
     "dp": "Documentos contra pagamento (D/P)",
     "da": "Documentos contra aceite (D/A)",
@@ -547,7 +547,7 @@
     "leftToShip": "Faltam {qty} {unit} para embarcar",
     "shipQty": "Quantidade a embarcar na linha {n}",
     "mode": "Modal",
-    "pol": "Porto de carregamento",
+    "pol": "Porto de embarque",
     "pod": "Porto de descarga",
     "etd": "ETD",
     "eta": "ETA",
@@ -564,10 +564,10 @@
     "purchasedNote": "{lines, plural, =0 {Nenhuma linha está em um PO de fornecedor ainda.} one {# linha está em um PO de fornecedor.} other {# linhas estão em POs de fornecedores.}}",
     "unconverted": "Embarcado em outras unidades ({units}); não contado aqui.",
     "toleranceNote": "Tolerância, inspeção e marcação ficam nas observações até que o pedido tenha campos para isso.",
-    "invoicesLink": "Faturas e recibos deste pedido",
+    "invoicesLink": "Faturas e recebimentos deste pedido",
     "lcLink": "Carta de crédito (L/C)",
-    "packsUsed": "Das regras dos packs: {packs}",
-    "noDocuments": "Nenhum documento exigido pelos packs para este pedido.",
+    "packsUsed": "Das regras dos pacotes: {packs}",
+    "noDocuments": "Nenhum documento exigido pelos pacotes de país para este pedido.",
     "conditional": "se aplicável",
     "neededBy": "Necessário até {stage}",
     "leadTime": "{days, plural, one {# dia de prazo} other {# dias de prazo}}",
@@ -602,8 +602,8 @@
     "newQuotationKw": "cotação oferta preço nova orçamento"
   },
   "pickers": {
-    "buyer": "Buscar compradores",
-    "product": "Buscar produtos por nome ou SKU",
+    "buyer": "Pesquisar compradores",
+    "product": "Pesquisar produtos por nome ou SKU",
     "prospect": "Usar “{name}” como novo potencial cliente"
   },
   "kindShort": {
@@ -738,7 +738,7 @@
     "to": "Para",
     "rateValue": "Taxa",
     "removeRate": "Remover taxa",
-    "incentives": "Incentivos à exportação (do seu pack de país)",
+    "incentives": "Incentivos à exportação (do seu pacote de país)",
     "ladder": "Escada de Incoterm",
     "ladderHint": "Totais em {currency}",
     "price": "Preço",
@@ -780,11 +780,11 @@
     "pack": {
       "howLabel": "Taxa para {programme}",
       "manual": "Digitar uma taxa",
-      "pack": "Taxa do pack do seu país",
+      "pack": "Taxa do seu pacote de país",
       "asOf": "Taxas vigentes em {date} para mercadorias destinadas a {country}",
       "asOfNoDestination": "Taxas vigentes em {date}. O comprador não tem país, por isso só se aplicam taxas sem limite de destino.",
-      "loadFailed": "As taxas do pack do seu país não puderam ser carregadas. Você ainda pode digitar uma taxa.",
-      "noLongerInPack": "O pack do seu país não tem mais taxas para {programme}. Digite uma taxa.",
+      "loadFailed": "As taxas do seu pacote de país não puderam ser carregadas. Você ainda pode digitar uma taxa.",
+      "noLongerInPack": "O seu pacote de país não tem mais taxas para {programme}. Digite uma taxa.",
       "matched": "corresponde a {prefix}",
       "fromHs": "Código HS: o produto não tem código nacional de exportação",
       "notified": "notificado {rate}%",
@@ -806,10 +806,10 @@
       "undoConfirm": "Não usar",
       "confirmedPending": "Você confirmou esta taxa. Ela conta quando você salvar a planilha de custos.",
       "confirmedSaved": "Aplicada: você confirmou esta taxa",
-      "ladderPending": "As taxas do pack do seu país são somadas em \"Com incentivos\" quando você salvar a planilha de custos.",
+      "ladderPending": "As taxas do seu pacote de país são somadas em \"Com incentivos\" quando você salvar a planilha de custos.",
       "capPer": "por {unit}",
       "rate": "{rate}%",
-      "packKept": "{programme} continua na taxa do pack do seu país, e a planilha a mantém ao salvar."
+      "packKept": "{programme} continua na taxa do seu pacote de país, e a planilha a mantém ao salvar."
     }
   },
   "marginDialog": {
@@ -981,7 +981,7 @@
     "lcAmount": "Valor da L/C",
     "lcBalance": "Não utilizado",
     "lcExpiry": "Vence em",
-    "lcLatestShipment": "Último embarque",
+    "lcLatestShipment": "Embarque até",
     "lcStatus": {
       "draft_received": "Rascunho recebido",
       "received": "Recebida",

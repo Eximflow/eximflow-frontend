@@ -103,21 +103,17 @@ const EQUAL_TO_ENGLISH_OK = new Set<string>([
   "customs.flags.rodtep_claimed",
   "customs.form.titleEdit",
   "customs.via.portal",
-  "lc.bank.register.columns.status",
   "lc.bank.route.da",
   "lc.bank.route.dp",
-  "lc.guarantees.columns.status",
   "lc.guarantees.rules.isp98",
   "lc.guarantees.rules.ucp600",
   "lc.guarantees.rules.urdg_758",
   "lc.record.ended",
-  "lc.register.columns.status",
   "lc.scrutiny.decision.ok",
   "money.ageing.total",
   "money.costs.subtotal",
   "money.costs.total",
   "money.forward.rateHint",
-  "money.forward.spot",
   "money.invoice.finalizeAmount",
   "money.invoice.kindShort.proforma",
   "money.invoice.total",
@@ -126,7 +122,6 @@ const EQUAL_TO_ENGLISH_OK = new Set<string>([
   "money.receipt.rateHint",
   "money.supplierBills.dialog.total",
   "money.supplierBills.total",
-  "money.taxTreatment.effect.reverse_charge",
   "parties.bank.fields.iban",
   "parties.bank.fields.swift",
   "parties.channels.portal",
@@ -185,33 +180,24 @@ const EQUAL_TO_ENGLISH_OK = new Set<string>([
   "products.units.MMT",
   "products.units.MTR",
   "purchasing.advance.methodCheque",
-  "purchasing.bills.status",
   "purchasing.bills.total",
   "purchasing.docs.version",
-  "purchasing.grnList.status",
   "purchasing.inspect.agencyPlaceholder",
   "purchasing.jobWork.balance.material",
-  "purchasing.jobWork.bills.status",
   "purchasing.jobWork.bills.total",
   "purchasing.jobWork.columns.balance",
-  "purchasing.jobWork.columns.status",
-  "purchasing.jobWork.filters.status",
   "purchasing.jobWork.issue.lotOption",
   "purchasing.jobWork.record.overview",
   "purchasing.jobWork.transition.title",
   "purchasing.lines.subtotal",
   "purchasing.lines.total",
-  "purchasing.list.byStatus",
-  "purchasing.list.status",
   "purchasing.list.total",
   "purchasing.lot.qcTab",
   "purchasing.movement.qc",
   "purchasing.record.total",
-  "purchasing.rfq.status",
   "purchasing.send.whatsapp",
   "purchasing.stock.qc",
   "purchasing.stock.sku",
-  "purchasing.stock.status",
   "purchasing.terms.incoterm",
   "risk.claims.history.moved",
   "risk.exportLicences.kind.global",
@@ -251,100 +237,114 @@ const EQUAL_TO_ENGLISH_OK = new Set<string>([
 ]);
 
 /**
- * Latin words of four or more letters that a Portuguese value may share with its English source: loanwords, codes,
- * product and standard names, and words that are the same in both languages (item, volume, total, zero, legal).
+ * Latin words of four or more letters that a pt-BR value may share with its English source, for the whole catalogue:
+ * product, brand, code and standard names, and Portuguese words spelled the same way (item, volume, zero, base, final).
+ * Keep this list short: a word that only fits one key goes in SHARED_WORD_BY_KEY instead.
  */
 const SHARED_WORD_OK = new Set<string>([
+  "eximflow",
+  "veritas",
+  "intertek",
+  "bureau",
+  "tiff",
+  "jpeg",
+  "imdg",
+  "astm",
+  "hdpe",
+  "cnpj",
+  "ifsc",
+  "urdg",
+  "pcfc",
+  "eodc",
+  "epcg",
+  "fira",
+  "rodtep",
+  "igst",
+  "reach",
+  "halal",
+  "kosher",
+  "purser",
+  "seco",
+  "ctsh",
+  "drawback",
+  "incoterm",
+  "incoterms",
+  "proforma",
+  "ispm",
+  "postal",
+  "minimis",
+  "material",
+  "zero",
+  "base",
+  "item",
+  "volume",
+  "original",
+  "legal",
+  "local",
+  "multimodal",
+  "final",
+  "subtotal",
+  "terminal",
+  "regional",
+  "reserve",
+  "usual",
+  "compare",
+  "revise",
+  "capital",
+  "individual",
+  "global",
+  "agenda",
+  "cheque",
   "excel",
   "total",
   "portal",
   "whatsapp",
   "swift",
-  "status",
-  "email",
-  "pdf",
-  "online",
   "iban",
-  "tracking",
-  "login",
-  "link",
-  "chat",
-  "webhook",
-  "advance",
-  "agenda",
-  "astm",
-  "authorisation",
-  "base",
-  "bill",
-  "bureau",
-  "capital",
-  "charge",
-  "cheque",
-  "cnpj",
-  "command",
-  "compare",
-  "control",
-  "courier",
-  "ctsh",
-  "drawback",
-  "editor",
-  "enter",
-  "eodc",
-  "epcg",
-  "eximflow",
-  "final",
-  "fira",
-  "global",
-  "halal",
-  "hdpe",
-  "ifsc",
-  "igst",
-  "imdg",
-  "incoterm",
-  "incoterms",
-  "individual",
-  "intertek",
-  "ispm",
-  "item",
-  "jpeg",
-  "kosher",
-  "lead",
-  "legal",
-  "local",
-  "marketplace",
-  "material",
-  "minimis",
-  "multimodal",
-  "original",
-  "pack",
-  "packs",
-  "pallets",
-  "pcfc",
-  "postal",
-  "proforma",
-  "purser",
-  "reach",
-  "regional",
-  "reserve",
-  "reverse",
-  "revise",
-  "rodtep",
-  "scrip",
-  "scroll",
-  "seco",
-  "shipping",
-  "spot",
-  "subtotal",
-  "terminal",
-  "tiff",
-  "urdg",
-  "usual",
-  "veritas",
-  "volume",
-  "waybill",
-  "word",
-  "zero",
 ]);
+
+/**
+ * Shared words that are right for one key only: a loanword or English name that fits that screen's text (for example
+ * "Shipping bill", "Enter" on a key shortcut). Keys ending in `.*` cover every key under that prefix.
+ */
+const SHARED_WORD_BY_KEY: Record<string, string[]> = {
+  "proceeds.licence.schemes.advance_authorisation": ["advance", "authorisation"],
+  "customs.register.paletteKeywords": ["shipping", "bill"],
+  "money.rules.remittance_needs_target": ["shipping", "bill"],
+  "money.rules.request_needs_declarations": ["shipping", "bill"],
+  "proceeds.filing.shipping_bill_date": ["shipping", "bill"],
+  "proceeds.filing.shipping_bill_number": ["shipping", "bill"],
+  "proceeds.certificate.bill": ["shipping", "bill"],
+  "lc.scrutiny.keys.spoken": ["command", "control"],
+  "money.taxTreatment.doc.SWB": ["waybill"],
+  "proceeds.incentive.scrip": ["scroll"],
+  "lc.bank.instructions.send_by_courier": ["courier"],
+  "money.note.reasonDebitPlaceholder": ["courier"],
+  "money.forward.*": ["spot"],
+  "sales.lead.*": ["lead"],
+  "purchasing.create.saveHint": ["enter"],
+  "products.pl.newHint": ["editor"],
+  "sales.preview.backToEditor": ["editor"],
+  "risk.claims.evidence.badType": ["word"],
+  "risk.claims.evidence.limits": ["word"],
+  "money.taxTreatment.effect.reverse_charge": ["reverse", "charge"],
+  "sales.lead.marketplaceName": ["marketplace"],
+  "sales.source.marketplace": ["marketplace"],
+  "products.plan.pallets": ["pallets"],
+  "products.packing.loading": ["pallets"],
+  "products.plan.subtitle": ["pallets"],
+};
+
+/** The shared words allowed for `ns.key`: the catalogue-wide list plus the key's own entries. */
+function sharedWordsAllowed(id: string): Set<string> {
+  const allowed = new Set<string>(SHARED_WORD_OK);
+  for (const [pattern, list] of Object.entries(SHARED_WORD_BY_KEY)) {
+    const hit = pattern.endsWith(".*") ? id.startsWith(pattern.slice(0, -1)) : id === pattern;
+    if (hit) for (const w of list) allowed.add(w);
+  }
+  return allowed;
+}
+
 
 /** Words that are European Portuguese and must not appear in pt-BR text (docs/i18n/TRANSLATION_GUIDE.md §2). */
 const EUROPEAN_PT = /\b(ficheiros?|ecr[ãa]s?|utilizadores?|registos?|equipas?|contactos?|actualiz\w*|factura[s]?|telem[óo]vel|frigor[íi]fico|autocarros?|comboios?|tens|podes|queres|clica)\b/i;
@@ -472,6 +472,46 @@ describe("AC2 ICU structure: each value parses and keeps the English arguments, 
   }
 });
 
+/** Every plural option of a message, keyed "argument[option]", with whether its own text contains `#`. */
+function poundBranches(elements: MessageFormatElement[], path = "", out = new Map<string, boolean>()): Map<string, boolean> {
+  for (const el of elements) {
+    if (el.type === TYPE.plural || el.type === TYPE.select) {
+      for (const [option, branch] of Object.entries(el.options)) {
+        const id = `${path}${el.value}[${option}]`;
+        if (el.type === TYPE.plural) out.set(id, directlyHasPound(branch.value));
+        poundBranches(branch.value, `${id}/`, out);
+      }
+    } else if (el.type === TYPE.tag) {
+      poundBranches(el.children, path, out);
+    }
+  }
+  return out;
+}
+
+/** True when `#` appears in these elements, outside any nested plural or select. */
+function directlyHasPound(elements: MessageFormatElement[]): boolean {
+  return elements.some((el) => el.type === TYPE.pound || (el.type === TYPE.tag && directlyHasPound(el.children)));
+}
+
+describe("AC2 plural '#': every English plural option that shows the count keeps it", () => {
+  for (const ns of NAMESPACES) {
+    it(`${ns}: each option with # in English has # in pt-BR`, () => {
+      const enMap = enLeaves(ns);
+      const problems: string[] = [];
+      for (const [key, value] of leaves(portuguese[ns])) {
+        const source = enMap.get(key) ?? "";
+        if (source.trim() === "") continue;
+        const enPounds = poundBranches(parsed(source));
+        const ptPounds = poundBranches(parsed(value));
+        for (const [id, hasPound] of enPounds) {
+          if (hasPound && ptPounds.get(id) !== true) problems.push(`${ns}.${key}: ${id} lost #`);
+        }
+      }
+      expect(problems).toEqual([]);
+    });
+  }
+});
+
 describe("AC2 no English copies: a value equals English only on the justified list", () => {
   for (const ns of NAMESPACES) {
     it(`${ns}: every value that equals its English source is on EQUAL_TO_ENGLISH_OK`, () => {
@@ -495,7 +535,7 @@ describe("AC2 shared words: 4+ letter words shared with the English source are o
         if (source.trim() === "") continue;
         const enWords = words(literalText(parsed(source)));
         for (const w of words(literalText(parsed(value)))) {
-          if (enWords.has(w) && !SHARED_WORD_OK.has(w)) problems.push(`${ns}.${key}: "${w}"`);
+          if (enWords.has(w) && !sharedWordsAllowed(`${ns}.${key}`).has(w)) problems.push(`${ns}.${key}: "${w}"`);
         }
       }
       expect(problems).toEqual([]);
@@ -573,7 +613,14 @@ describe("AC3 a parties screen and an LC record render Brazilian Portuguese, wit
       </Provide>,
     );
     expect((await screen.findAllByRole("link", { name: "Cartas de crédito (L/C)" })).length).toBeGreaterThan(0);
-    expect(screen.queryByRole("link", { name: "Letters of credit" })).toBeNull();
+    const body = document.body.textContent ?? "";
+    for (const text of ["Banco emissor", "Valor", "Saldo", "Utilizado"]) {
+      expect(body, text).toContain(text);
+    }
+    expect(screen.getAllByRole("tab", { name: "Condições" }).length).toBeGreaterThan(0);
+    for (const english of ["Letters of credit", "Issuing bank", "Balance", "Terms"]) {
+      expect(screen.queryAllByText(english), english).toHaveLength(0);
+    }
     expect(document.body.textContent).not.toContain("Letters of credit");
   });
 });
