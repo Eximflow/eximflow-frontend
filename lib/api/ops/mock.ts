@@ -1,0 +1,206 @@
+/**
+ * Mock adapter of the platform console (demo and tests). The operator gate passes for `demo_owner` (as an
+ * `operator`); every other demo person gets 403 `operator_only`. Tests force a state with `setOpsMock()`.
+ */
+import { HOUR, fromNow, mockResponse } from "@/lib/api/core/mock";
+import { ApiError } from "@/lib/api/core/errors";
+import { currentDemo } from "@/lib/auth/demo";
+import { MOCK_OPERATORS, OPS_WORKSPACES, dayOf, daysBetween, funnelOf, utcDay, type WorkspaceFixture } from "./fixtures";
+import { OPERATOR_ONLY, STEP_UP_REQUIRED, emitStepUpRequired } from "./http";
+import type { InsightsQuery, OperatorRole, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, WeekCount, WorkspaceInsightsQuery } from "./types";
+
+export type OpsMockMe = "auto" | OperatorRole | "operator_only" | "step_up";
+export interface OpsMockState {
+  /** Who `/ops/v1/me` says you are ("auto": operator for demo_owner, else 403). */
+  me: OpsMockMe;
+  /** "empty": no snapshots yet; "error": the insights calls fail with a 503. */
+  insights: "data" | "empty" | "error";
+}
+
+const DEFAULT_STATE: OpsMockState = { me: "auto", insights: "data" };
+let state: OpsMockState = { ...DEFAULT_STATE };
+let refreshes = 0;
+
+export function setOpsMock(next: Partial<OpsMockState>): void {
+  state = { ...state, ...next };
+}
+
+export function resetOpsMock(): void {
+  state = { ...DEFAULT_STATE };
+  refreshes = 0;
+}
+
+/** How many times "Refresh now" ran (tests). */
+export function opsMockRefreshes(): number {
+  return refreshes;
+}
+
+const tenths = (n: number) => `${Math.floor(n / 10)}${n % 10 ? `.${n % 10}` : ""}`;
+const cents = (n: number) => `${Math.floor(n / 100)}.${String(n % 100).padStart(2, "0")}`;
+
+function problem(status: number, title: string, code: string): ApiError {
+  return new ApiError({ title, status, detail: title, details: { code } });
+}
+
+/** `gate`: the operator gate's own `/me` (like `quiet401` over http, it doesn't signal a step-up). */
+function currentRole(gate = false): OperatorRole {
+  if (state.me === "step_up") {
+    const err = new ApiError({ title: "Confirm it's you", status: 401, detail: "Confirm it's you with your second factor.", details: { code: STEP_UP_REQUIRED, max_age_minutes: 15 } });
+    if (!gate) emitStepUpRequired(err);
+    throw err;
+  }
+  if (state.me === "operator_only") throw problem(403, "Your role doesn't allow this.", OPERATOR_ONLY);
+  if (state.me !== "auto") return state.me;
+  if (currentDemo()?.identity.subject === "demo_owner") return "operator";
+  throw problem(403, "Your role doesn't allow this.", OPERATOR_ONLY);
+}
+
+function insightsUnavailable(): void {
+  if (state.insights === "error") throw new ApiError({ title: "Service unavailable", status: 503, detail: null });
+}
+
+function rangeOf(q: { from?: string | null; to?: string | null }): { from: string; to: string } {
+  const to = q.to ?? utcDay(0);
+  const from = q.from ?? utcDay(daysBetween(utcDay(0), to) - 29);
+  return { from, to };
+}
+
+/** Days ago (0 = today) of every UTC day in the range. */
+function agesIn(range: { from: string; to: string }): number[] {
+  const today = utcDay(0);
+  const out: number[] = [];
+  for (let ago = daysBetween(range.to, today); ago <= daysBetween(range.from, today); ago++) if (ago >= 0) out.push(ago);
+  return out;
+}
+
+function rowOf(w: WorkspaceFixture, range: { from: string; to: string }): OpsInsightsRow {
+  let credits = 0;
+  let cost = 0;
+  let events = 0;
+  for (const ago of agesIn(range)) {
+    const d = dayOf(w, ago);
+    credits += d.creditsTenths;
+    cost += d.costCents;
+    events += d.aiEvents;
+  }
+  const alerts: OpsInsightsRow["alerts"] = [...w.creditAlerts];
+  if (w.lastActiveHoursAgo === null || w.lastActiveHoursAgo >= 7 * 24) alerts.push("inactive_7d");
+  if (w.createdDaysAgo >= 7 && w.funnel_reached < 3) alerts.push("stalled_onboarding");
+  return {
+    workspace_id: w.workspace_id,
+    name: w.name,
+    slug: w.slug,
+    country: w.country,
+    plan_code: w.plan_code,
+    created_at: fromNow(-w.createdDaysAgo * 24 * HOUR),
+    members: w.members,
+    active_members_7d: w.active_members_7d,
+    last_active_at: w.lastActiveHoursAgo === null ? null : fromNow(-w.lastActiveHoursAgo * HOUR),
+    funnel_reached: w.funnel_reached,
+    credits_balance: w.balanceTenths === null ? null : tenths(w.balanceTenths),
+    credit_state: w.credit_state,
+    credits_used_range: tenths(credits),
+    credits_unfunded_range: "0",
+    cost_usd_range: cents(cost),
+    ai_events_range: events,
+    open_credit_requests: w.open_credit_requests,
+    alerts,
+  };
+}
+
+const num = (s: string | null) => (s === null ? -Infinity : Number(s));
+
+function sortRows(rows: OpsInsightsRow[], sort: InsightsQuery["sort"] = "last_active", order: InsightsQuery["order"] = "desc"): OpsInsightsRow[] {
+  const key = (r: OpsInsightsRow): number | string => {
+    switch (sort) {
+      case "name":
+        return r.name.toLowerCase();
+      case "created":
+        return Date.parse(r.created_at);
+      case "credits_used":
+        return num(r.credits_used_range);
+      case "cost":
+        return num(r.cost_usd_range);
+      default:
+        return r.last_active_at ? Date.parse(r.last_active_at) : -Infinity;
+    }
+  };
+  const dir = order === "asc" ? 1 : -1;
+  return [...rows].sort((a, b) => {
+    const x = key(a);
+    const y = key(b);
+    return (x < y ? -1 : x > y ? 1 : 0) * dir;
+  });
+}
+
+/** Monday (UTC) of the ISO week of a date. */
+function weekOf(iso: string): string {
+  const d = new Date(iso);
+  const back = (d.getUTCDay() + 6) % 7;
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - back)).toISOString().slice(0, 10);
+}
+
+/** The list the API would answer, without latency (tests compare against it). */
+export function insightsListMock(query: InsightsQuery = {}): OpsInsightsList {
+  const range = rangeOf(query);
+  if (state.insights === "empty")
+    return { as_of: null, items: [], range_from: range.from, range_to: range.to, totals: { workspaces: 0, active_7d: 0, credits_used_range: "0", cost_usd_range: "0.00", signups_by_week: [] } };
+  const all = OPS_WORKSPACES.map((w) => rowOf(w, range));
+  const items = sortRows(query.alert ? all.filter((r) => r.alerts.includes(query.alert!)) : all, query.sort, query.order);
+  const weeks = new Map<string, number>();
+  for (const r of all) {
+    const day = r.created_at.slice(0, 10);
+    if (day >= range.from && day <= range.to) weeks.set(weekOf(r.created_at), (weeks.get(weekOf(r.created_at)) ?? 0) + 1);
+  }
+  const signups: WeekCount[] = [...weeks].sort(([a], [b]) => a.localeCompare(b)).map(([week, count]) => ({ week, count }));
+  const sumTenths = all.reduce((s, r) => s + Math.round(Number(r.credits_used_range) * 10), 0);
+  const sumCents = all.reduce((s, r) => s + Math.round(Number(r.cost_usd_range) * 100), 0);
+  return {
+    as_of: fromNow(-5 * HOUR),
+    items,
+    range_from: range.from,
+    range_to: range.to,
+    totals: { workspaces: all.length, active_7d: all.filter((r) => r.active_members_7d > 0).length, credits_used_range: tenths(sumTenths), cost_usd_range: cents(sumCents), signups_by_week: signups },
+  };
+}
+
+export function workspaceInsightsMock(workspaceId: string, query: WorkspaceInsightsQuery = {}): OpsInsightsDetail {
+  const w = OPS_WORKSPACES.find((x) => x.workspace_id === workspaceId);
+  if (!w) throw new ApiError({ title: "Not found", status: 404, detail: "This workspace doesn't exist.", details: { code: "workspace_not_found" } });
+  const range = rangeOf(query);
+  const days = agesIn(range)
+    .reverse()
+    .map((ago) => {
+      const d = dayOf(w, ago);
+      return { day: utcDay(-ago), active_members: d.active, ai_events: d.aiEvents, credits_used: tenths(d.creditsTenths), events_by_family: {} };
+    });
+  return {
+    workspace: rowOf(w, range),
+    funnel: funnelOf(w),
+    days,
+    meters_mtd: w.meters.map((m) => ({ meter: m.meter, quantity: m.quantity, credits: tenths(m.creditsTenths), cost_usd: cents(m.costCents) })),
+    cost_usd_mtd: cents(w.meters.reduce((s, m) => s + m.costCents, 0)),
+  };
+}
+
+export const opsMock = {
+  async me(): Promise<OpsOperator> {
+    const role = currentRole(true);
+    return mockResponse({ ...MOCK_OPERATORS[role] });
+  },
+  async listInsights(query: InsightsQuery = {}): Promise<OpsInsightsList> {
+    currentRole();
+    insightsUnavailable();
+    return mockResponse(insightsListMock(query));
+  },
+  async getInsights(workspaceId: string, query: WorkspaceInsightsQuery = {}): Promise<OpsInsightsDetail> {
+    currentRole();
+    insightsUnavailable();
+    return mockResponse(workspaceInsightsMock(workspaceId, query));
+  },
+  async refreshInsights(): Promise<OpsInsightsRefreshed> {
+    if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", "operator_role_required");
+    refreshes += 1;
+    return mockResponse({ enqueued: OPS_WORKSPACES.length });
+  },
+};
