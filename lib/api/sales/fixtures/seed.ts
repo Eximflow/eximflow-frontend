@@ -283,6 +283,7 @@ interface QuoteSpec {
   validDays?: number | null;
   supersedes?: string | null;
   revisionReason?: string;
+  sourceApproval?: string;
   salesOrder?: string;
   marginApproval?: Quotation["margin_approval"];
   createdBy?: string;
@@ -347,6 +348,7 @@ function quotation(s: QuoteSpec): Quotation {
     decision_reason: s.decisionReason ?? null,
     supersedes_id: s.supersedes ?? null,
     revision_reason: s.revisionReason ?? null,
+    source_approval_id: s.sourceApproval ?? null,
     sales_order_id: s.salesOrder ?? null,
     margin_approval: s.marginApproval ?? null,
     margin_approval_status: s.marginApproval?.status ?? null,
@@ -385,7 +387,7 @@ const QUOTES: QuoteSpec[] = [
   { id: Q(3), ref: "QT-26-0121", status: "superseded", req: 3, customer: 3, currency: "USD", incoterm: "FOB", place: "Nhava Sheva", lines: [{ product: 3, qty: "12000" }], createdAgo: 8 * DAY, sentAgo: 8 * DAY, validDays: 22 },
   { id: Q(4), ref: "QT-26-0121", revision: 2, status: "sent", req: 3, customer: 3, currency: "USD", incoterm: "FOB", place: "Nhava Sheva", lines: [{ product: 3, qty: "12000", price: "3.7500" }], createdAgo: 5 * DAY, sentAgo: 5 * DAY, validDays: 25, supersedes: Q(3), revisionReason: "Buyer's counter-offer on the towel price" },
   // Draft from the AI analysis, priced, waiting to be sent.
-  { id: Q(5), ref: "QT-26-0125", status: "draft", req: 5, customer: 5, currency: "USD", incoterm: "DAP", place: "Ho Chi Minh City", lines: [{ product: 6, qty: "3000" }], freight: "1850.00", createdAgo: 1 * DAY, validDays: 29 },
+  { id: Q(5), ref: "QT-26-0125", status: "draft", req: 5, customer: 5, currency: "USD", incoterm: "DAP", place: "Ho Chi Minh City", lines: [{ product: 6, qty: "3000" }], freight: "1850.00", createdAgo: 1 * DAY, validDays: 29, sourceApproval: sid("appr", 5) },
   { id: Q(6), ref: "QT-26-0097", status: "accepted", req: 6, customer: 6, currency: "USD", incoterm: "FCA", place: "Nhava Sheva", lines: [{ product: 2, qty: "75000" }], createdAgo: 44 * DAY, sentAgo: 43 * DAY, decidedAgo: 38 * DAY, validDays: -10, salesOrder: SO(2) },
   // Margin below the floor: approval requested by a colleague.
   {

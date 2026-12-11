@@ -627,6 +627,9 @@
     "toConfirm": "To confirm"
   },
   "quotation": {
+    "fromApproval": "Drafted with Purser and approved in Approvals",
+    "fromPurserMark": "Drafted with Purser",
+    "openApproval": "Open approval",
     "revision": "Revision {n}",
     "addLines": "Add lines to price the quotation.",
     "byAmount": "Amount",

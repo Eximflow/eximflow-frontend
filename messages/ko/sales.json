@@ -627,6 +627,9 @@
     "toConfirm": "확정 필요"
   },
   "quotation": {
+    "fromApproval": "Purser로 초안을 작성하고 승인에서 승인됨",
+    "fromPurserMark": "Purser로 초안 작성",
+    "openApproval": "승인 열기",
     "revision": "견적서 {n}차 수정",
     "addLines": "견적서의 가격을 정하려면 줄을 추가하세요.",
     "byAmount": "금액",
