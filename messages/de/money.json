@@ -560,6 +560,21 @@
       "fx": "Kursgewinn oder -verlust",
       "incentives": "Exportförderungen",
       "other": "Sonstige"
+    },
+    "reasons": {
+      "invoice_unpaid": "Rechnungen noch unbezahlt",
+      "incentive_not_credited": "Beantragte Förderungen, noch nicht gutgeschrieben",
+      "costs_not_billed": "Kosten noch nicht abgerechnet",
+      "shipment_open": "Sendung nicht abgeschlossen",
+      "other": "Weitere offene Posten"
+    },
+    "fxGain": "Kursgewinn",
+    "fxLoss": "Kursverlust",
+    "unconverted": "Für einige Beträge liegt noch kein Wechselkurs vor; sie sind in diesen Zahlen nicht enthalten.",
+    "summary": {
+      "title": "Marge",
+      "openFull": "Ganze Marge öffnen",
+      "empty": "Die Marge erscheint, sobald eine Sendung fakturiert ist."
     }
   },
   "rules": {

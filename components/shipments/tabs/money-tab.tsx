@@ -8,11 +8,11 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Callout, EmptyState, HiddenForRole, IconLock, MoneyText } from "@/components/ui";
 import { formatDate } from "@/lib/format";
-import { useMe } from "@/lib/api/me";
-import { marginInBase, moneyTab, relatedHref, useShipmentCosts, useShipmentInvoices } from "@/lib/api/shipments";
+import { moneyTab, relatedHref, useShipmentCosts, useShipmentInvoices } from "@/lib/api/shipments";
 import { dec } from "@/lib/api/shipments/logic";
 import { looseT, useShipLabels, useShipT } from "../i18n";
 import { useShipmentRecord } from "../record/context";
+import { MarginSummary } from "@/components/money/margin/margin-screen";
 import { Section, SectionState, TabTitle } from "./section";
 
 type M = { amount: string; currency: string };
@@ -34,10 +34,8 @@ export function MoneyTab() {
   const l = looseT(t);
   const ctx = useShipmentRecord();
   const d = ctx.detail;
-  const me = useMe();
   const invoices = useShipmentInvoices(ctx.id, { enabled: ctx.canFinance });
   const costs = useShipmentCosts(ctx.id, { enabled: ctx.canFinance });
-  const base = me.data?.tenant.base_currency ?? "USD";
   const isImport = d.trade_direction === "import";
 
   if (!ctx.canFinance)
@@ -57,10 +55,6 @@ export function MoneyTab() {
   const list = invoices.data?.items ?? [];
   const items = costs.data?.items ?? [];
   const vm = moneyTab(list, items);
-  const valueRate = d.value_currency && d.value_currency !== base ? (costs.data?.value_fx_rate ?? items.find((c) => (c.costed?.currency ?? c.actual?.currency) === d.value_currency)?.fx_rate ?? null) : null;
-  const value = d.value_amount && d.value_currency ? { amount: d.value_amount, currency: d.value_currency, rate: valueRate } : null;
-  const marginCosted = marginInBase(value, items, base, "costed");
-  const marginActual = marginInBase(value, items, base, "actual");
 
   return (
     <div className="flex flex-col gap-4" data-screen="SHP-03i">
@@ -207,22 +201,15 @@ export function MoneyTab() {
                 <Callout tone="warn">{t("money.unconverted")}</Callout>
               </div>
             )}
-            {!isImport && (
-              <dl className="m-0 grid grid-cols-2 gap-x-6 border-t border-line bg-subtle/50 px-4 py-3 md:px-5">
-                {[
-                  { k: "costed", label: t("money.marginCosted"), v: marginCosted },
-                  { k: "actual", label: t("money.marginActual"), v: marginActual },
-                ].map((m) => (
-                  <div key={m.k}>
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-4">{m.label}</dt>
-                    <dd className="m-0 mt-0.5">{m.v ? <MoneyText amount={m.v} currency={base} size="lg" className={cn(m.v.startsWith("-") && "text-block-ink")} /> : <span className="text-[13px] text-warn-ink">{t("money.needsRate")}</span>}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
           </>
         )}
       </Section>
+
+      {!isImport && (
+        <div className="rounded-card border border-hairline bg-panel p-4 shadow-raise md:p-5">
+          <MarginSummary subject="shipment" id={ctx.id} />
+        </div>
+      )}
     </div>
   );
 }

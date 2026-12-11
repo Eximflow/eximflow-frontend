@@ -5,7 +5,7 @@ import { request } from "@/lib/api/core/http";
 import type { Query } from "@/lib/api/core/config";
 import type { PaymentsApi } from "./api";
 import { lineAllocationEdits, serviceBillCreateToApi, serviceBillHeaderToApi, vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "./real-bills";
-import type { ForwardContract, Page, ShipmentMargin, VendorBill } from "./types";
+import type { ForwardContract, Page, VendorBill } from "./types";
 
 const id = (v: string) => encodeURIComponent(v);
 const q = (o: object | undefined) => o as Query | undefined;
@@ -60,6 +60,6 @@ export const paymentsHttp: PaymentsApi = {
   },
   // --- end #79
 
-  // MOCK: GET /shipments/{id}/margin not in openapi.json (API_PLAN §11 MRG-01, status "new").
-  shipmentMargin: (sid) => request<ShipmentMargin>(`/shipments/${id(sid)}/margin`),
+  shipmentMargin: (sid) => callOp("get_shipment_margin", { path: { shipment_id: sid } }),
+  salesOrderMargin: (oid) => callOp("get_sales_order_margin", { path: { sales_order_id: oid } }),
 };

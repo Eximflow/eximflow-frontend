@@ -560,6 +560,21 @@
       "fx": "Kur kazancı ya da kaybı",
       "incentives": "İhracat teşvikleri",
       "other": "Diğer"
+    },
+    "reasons": {
+      "invoice_unpaid": "Hâlâ ödenmemiş faturalar",
+      "incentive_not_credited": "Talep edilen, henüz hesaba geçmemiş teşvikler",
+      "costs_not_billed": "Henüz faturalanmamış maliyetler",
+      "shipment_open": "Sevkiyat kapatılmadı",
+      "other": "Hâlâ açık olan diğer kalemler"
+    },
+    "fxGain": "Kur kazancı",
+    "fxLoss": "Kur kaybı",
+    "unconverted": "Bazı tutarların henüz kuru yok ve bu rakamlara dahil edilmedi.",
+    "summary": {
+      "title": "Marj",
+      "openFull": "Marjın tamamını aç",
+      "empty": "Marj, bir sevkiyat faturalandığında görünür."
     }
   },
   "rules": {

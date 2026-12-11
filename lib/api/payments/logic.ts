@@ -544,7 +544,7 @@ export interface MarginTotals {
   actualPct: string | null;
 }
 
-function marginOf(lines: readonly MarginLine[], pick: "costed" | "actual"): { margin: string | null; pct: string | null } {
+function marginOf(lines: readonly MarginLine[], pick: "costed" | "actual", digits: number): { margin: string | null; pct: string | null } {
   if (lines.some((l) => l[pick] === null && l.key === "revenue")) return { margin: null, pct: null };
   let income = "0";
   let cost = "0";
@@ -557,13 +557,13 @@ function marginOf(lines: readonly MarginLine[], pick: "costed" | "actual"): { ma
     else cost = D.add(cost, v);
   }
   const margin = D.sub(income, cost);
-  return { margin, pct: D.isZero(revenue) ? null : D.share(margin, revenue, 1) };
+  return { margin, pct: D.isZero(revenue) ? null : D.share(margin, revenue, digits) };
 }
 
 /** Costed and actual margin (income − costs) and margin % of revenue. */
-export function marginTotals(lines: readonly MarginLine[], currency: string): MarginTotals {
-  const c = marginOf(lines, "costed");
-  const a = marginOf(lines, "actual");
+export function marginTotals(lines: readonly MarginLine[], currency: string, digits = 1): MarginTotals {
+  const c = marginOf(lines, "costed", digits);
+  const a = marginOf(lines, "actual", digits);
   return {
     costed: c.margin === null ? null : D.roundMoney(c.margin, currency),
     actual: a.margin === null ? null : D.roundMoney(a.margin, currency),

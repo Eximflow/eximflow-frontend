@@ -560,6 +560,21 @@
       "fx": "汇兑盈亏",
       "incentives": "出口奖励",
       "other": "其他"
+    },
+    "reasons": {
+      "invoice_unpaid": "仍有未付款的发票",
+      "incentive_not_credited": "已申请但尚未入账的奖励",
+      "costs_not_billed": "尚未开票的费用",
+      "shipment_open": "货件尚未关闭",
+      "other": "其他仍未完成的事项"
+    },
+    "fxGain": "汇兑收益",
+    "fxLoss": "汇兑损失",
+    "unconverted": "部分金额暂无汇率，未计入这些数字。",
+    "summary": {
+      "title": "利润率",
+      "openFull": "打开完整利润率",
+      "empty": "货件开票后会显示利润率。"
     }
   },
   "rules": {

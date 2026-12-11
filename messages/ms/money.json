@@ -560,6 +560,21 @@
       "fx": "Untung atau rugi pertukaran",
       "incentives": "Insentif eksport",
       "other": "Lain-lain"
+    },
+    "reasons": {
+      "invoice_unpaid": "Invois masih belum dibayar",
+      "incentive_not_credited": "Insentif telah dituntut, belum dikreditkan",
+      "costs_not_billed": "Kos belum dibilkan",
+      "shipment_open": "Penghantaran belum ditutup",
+      "other": "Perkara lain yang masih terbuka"
+    },
+    "fxGain": "Untung pertukaran",
+    "fxLoss": "Rugi pertukaran",
+    "unconverted": "Sesetengah jumlah belum ada kadar pertukaran dan tidak dimasukkan dalam angka ini.",
+    "summary": {
+      "title": "Margin untung",
+      "openFull": "Buka margin penuh",
+      "empty": "Margin muncul sebaik sahaja penghantaran diinvois."
     }
   },
   "rules": {

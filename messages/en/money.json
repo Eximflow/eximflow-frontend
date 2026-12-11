@@ -560,6 +560,21 @@
       "fx": "Exchange gain or loss",
       "incentives": "Export incentives",
       "other": "Other"
+    },
+    "reasons": {
+      "invoice_unpaid": "Invoices still unpaid",
+      "incentive_not_credited": "Incentives claimed, not yet credited",
+      "costs_not_billed": "Costs not billed yet",
+      "shipment_open": "Shipment not closed",
+      "other": "Other items still open"
+    },
+    "fxGain": "Exchange gain",
+    "fxLoss": "Exchange loss",
+    "unconverted": "Some amounts have no exchange rate yet and are left out of these figures.",
+    "summary": {
+      "title": "Margin",
+      "openFull": "Open full margin",
+      "empty": "The margin appears once a shipment is invoiced."
     }
   },
   "rules": {

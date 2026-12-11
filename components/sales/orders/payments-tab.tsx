@@ -7,6 +7,7 @@ import { usePermission } from "@/lib/permissions";
 import type { Tone } from "@/lib/api/core/types";
 import { DateText, ErrorPanel, StatusText } from "@/components/patterns";
 import { Skeleton } from "@/components/ui";
+import { MarginSummary } from "@/components/money/margin/margin-screen";
 import type { SalesOrder } from "@/lib/api/sales";
 import { orderPaymentsSummary, useOrderPayments, type OrderInvoice, type OrderLc } from "@/lib/api/sales-orders";
 import { Amount, Facts, ScrollX, Section, useSalesT, useSalesTx } from "../shared";
@@ -170,6 +171,10 @@ export function PaymentsTab({ so }: { so: SalesOrder }) {
           <p className="m-0 text-[13px] text-ink-4">{t("payments.noInvoices")}</p>
         )}
       </Section>
+
+      <div className="rounded-card border border-line-soft bg-panel p-4 shadow-raise md:p-5">
+        <MarginSummary subject="sales_order" id={so.id} />
+      </div>
     </div>
   );
 }

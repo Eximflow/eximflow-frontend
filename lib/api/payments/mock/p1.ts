@@ -36,7 +36,7 @@ import type {
   MarginLine,
   Page,
   ReceiptForwardUtilisation,
-  ShipmentMargin,
+  MarginRead,
   VendorBill,
   VendorBillCreate,
   VendorBillQuery,
@@ -63,7 +63,7 @@ import {
 } from "@/lib/api/incentives/logic";
 import { mockReliefProgramme } from "@/lib/api/me/packs-fixtures";
 import { amountsVisible, checkVersion, db, emit, invoiceRecs, incentiveRecs, newId, realisationRecs, requireRead, requireWrite, setForwardUtilisationLookup, today } from "./db";
-import { KIND, SHIPMENTS, VENDORS, WORKSPACE, shipment, uid } from "./directory";
+import { KIND, SHIPMENTS, VENDORS, WORKSPACE, salesOrder, shipment, uid } from "./directory";
 
 const day = (n: number) => dayFromNow(n);
 const at = (n: number) => `${day(n)}T10:00:00.000Z`;
@@ -451,7 +451,7 @@ function toBase(amount: string, currency: string): string | null {
   return r ? D.convert(amount, r.rate, WORKSPACE.baseCurrency) : null;
 }
 
-export function shipmentMargin(shipmentId: string): ShipmentMargin {
+export function shipmentMargin(shipmentId: string): MarginRead {
   requireRead();
   const ship = shipment(shipmentId);
   if (!ship) throw notFound("shipment_not_found");
@@ -507,10 +507,15 @@ export function shipmentMargin(shipmentId: string): ShipmentMargin {
     line("fx", fxKind, "0", D.abs(fx)),
     line("incentives", "income", share("1.8"), incentives),
   ];
-  const t = marginTotals(lines, base);
+  const t = marginTotals(lines, base, 2);
   const visible = amountsVisible();
   const open = invoices.some((i) => i.status === "open" || i.status === "partially_paid");
+  const incentivesPending = incentiveRecs().some((c) => c.shipment_id === shipmentId && c.currency === base && !c.received_amount);
+  const costsMissing = lines.some((l) => l.kind === "cost" && l.key !== "fx" && l.costed !== null && D.isZero(l.actual ?? "0") && !D.isZero(l.costed) && l.key !== "product_cost");
+  const provisional_reasons = [open || !invoices.length ? "invoice_unpaid" : null, incentivesPending ? "incentive_not_credited" : null, costsMissing ? "costs_not_billed" : null].filter((r): r is string => r !== null);
   return {
+    subject_type: "shipment",
+    subject_id: shipmentId,
     shipment_id: shipmentId,
     currency: base,
     lines: visible ? lines : lines.map((l) => ({ ...l, costed: null, actual: null })),
@@ -519,7 +524,45 @@ export function shipmentMargin(shipmentId: string): ShipmentMargin {
     costed_margin_pct: visible ? t.costedPct : null,
     actual_margin_pct: visible ? t.actualPct : null,
     amounts_visible: visible,
-    provisional: open || !invoices.length,
+    provisional: provisional_reasons.length > 0,
+    provisional_reasons,
+    unconverted: invoices.some((i) => toBase(i.total, i.currency) === null),
+  };
+}
+
+/** SO-02f: the order's margin is its shipments' lines added up (an order with no shipment yet has no lines). */
+export function salesOrderMargin(orderId: string): MarginRead {
+  requireRead();
+  if (!salesOrder(orderId)) throw notFound("sales_order_not_found");
+  const base = WORKSPACE.baseCurrency;
+  const parts = SHIPMENTS.filter((x) => x.sales_order_id === orderId).map((x) => shipmentMargin(x.id));
+  const visible = amountsVisible();
+  const keys: MarginLine["key"][] = ["revenue", "product_cost", "freight", "customs_broker", "inland", "insurance", "inspection", "bank_charges", "fx", "incentives"];
+  const lines: MarginLine[] = parts.length
+    ? keys.map((key) => {
+        const rows = parts.map((p) => p.lines.find((l) => l.key === key)).filter((l): l is MarginLine => !!l);
+        const kind = key === "fx" ? (rows.find((l) => l.kind === "cost") ? "cost" : "income") : (rows[0]?.kind ?? "cost");
+        const sum = (pick: "costed" | "actual") => (rows.some((l) => l[pick] === null) ? null : D.roundMoney(D.sum(rows.map((l) => l[pick] as string)), base));
+        return { key, label: MARGIN_LABELS[key], kind, costed: sum("costed"), actual: sum("actual") };
+      })
+    : [];
+  const t = marginTotals(lines, base, 2);
+  const reasons = [...new Set(parts.flatMap((p) => p.provisional_reasons))];
+  if (!parts.length) reasons.push("shipment_open");
+  return {
+    subject_type: "sales_order",
+    subject_id: orderId,
+    shipment_id: null,
+    currency: base,
+    lines,
+    costed_margin: visible && parts.length ? t.costed : null,
+    actual_margin: visible && parts.length ? t.actual : null,
+    costed_margin_pct: visible && parts.length ? t.costedPct : null,
+    actual_margin_pct: visible && parts.length ? t.actualPct : null,
+    amounts_visible: visible,
+    provisional: reasons.length > 0,
+    provisional_reasons: reasons,
+    unconverted: parts.some((p) => p.unconverted),
   };
 }
 

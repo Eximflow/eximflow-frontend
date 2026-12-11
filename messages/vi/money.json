@@ -560,6 +560,21 @@
       "fx": "Lãi hoặc lỗ tỷ giá",
       "incentives": "Ưu đãi xuất khẩu",
       "other": "Khác"
+    },
+    "reasons": {
+      "invoice_unpaid": "Hóa đơn chưa được thanh toán",
+      "incentive_not_credited": "Ưu đãi đã yêu cầu, chưa được ghi có",
+      "costs_not_billed": "Chi phí chưa được lập hóa đơn",
+      "shipment_open": "Lô hàng chưa đóng",
+      "other": "Các mục khác vẫn còn mở"
+    },
+    "fxGain": "Lãi tỷ giá",
+    "fxLoss": "Lỗ tỷ giá",
+    "unconverted": "Một số khoản chưa có tỷ giá nên chưa được tính vào các con số này.",
+    "summary": {
+      "title": "Biên lợi nhuận",
+      "openFull": "Mở biên lợi nhuận đầy đủ",
+      "empty": "Biên lợi nhuận hiển thị khi lô hàng đã được lập hóa đơn."
     }
   },
   "rules": {

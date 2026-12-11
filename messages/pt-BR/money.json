@@ -560,6 +560,21 @@
       "fx": "Ganho ou perda cambial",
       "incentives": "Incentivos à exportação",
       "other": "Outro"
+    },
+    "reasons": {
+      "invoice_unpaid": "Faturas ainda não pagas",
+      "incentive_not_credited": "Incentivos solicitados, ainda não creditados",
+      "costs_not_billed": "Custos ainda não faturados",
+      "shipment_open": "Embarque não encerrado",
+      "other": "Outros itens ainda em aberto"
+    },
+    "fxGain": "Ganho cambial",
+    "fxLoss": "Perda cambial",
+    "unconverted": "Alguns valores ainda não têm taxa de câmbio e ficaram fora destes números.",
+    "summary": {
+      "title": "Margem",
+      "openFull": "Abrir a margem completa",
+      "empty": "A margem aparece quando um embarque é faturado."
     }
   },
   "rules": {

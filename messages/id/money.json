@@ -560,6 +560,21 @@
       "fx": "Laba atau rugi kurs",
       "incentives": "Insentif ekspor",
       "other": "Lainnya"
+    },
+    "reasons": {
+      "invoice_unpaid": "Faktur belum dibayar",
+      "incentive_not_credited": "Insentif sudah diklaim, belum dikreditkan",
+      "costs_not_billed": "Biaya belum ditagihkan",
+      "shipment_open": "Pengiriman belum ditutup",
+      "other": "Item lain yang masih terbuka"
+    },
+    "fxGain": "Laba kurs",
+    "fxLoss": "Rugi kurs",
+    "unconverted": "Beberapa jumlah belum punya kurs dan tidak dihitung dalam angka ini.",
+    "summary": {
+      "title": "Margin",
+      "openFull": "Buka margin lengkap",
+      "empty": "Margin muncul setelah pengiriman difakturkan."
     }
   },
   "rules": {

@@ -560,6 +560,21 @@
       "fx": "Gain ou perte de change",
       "incentives": "Incitations à l’export",
       "other": "Autre"
+    },
+    "reasons": {
+      "invoice_unpaid": "Factures encore impayées",
+      "incentive_not_credited": "Incitations demandées, pas encore créditées",
+      "costs_not_billed": "Coûts pas encore facturés",
+      "shipment_open": "Expédition non clôturée",
+      "other": "Autres éléments encore ouverts"
+    },
+    "fxGain": "Gain de change",
+    "fxLoss": "Perte de change",
+    "unconverted": "Certains montants n'ont pas encore de taux de change et sont exclus de ces chiffres.",
+    "summary": {
+      "title": "Marge",
+      "openFull": "Ouvrir la marge complète",
+      "empty": "La marge apparaît dès qu'une expédition est facturée."
     }
   },
   "rules": {
