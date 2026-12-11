@@ -32,6 +32,7 @@
       "settings": "設定"
     },
     "operations": "營運",
+    "ownerDashboard": "負責人儀表板",
     "tasks": "我的任務",
     "inbox": "收件箱",
     "cases": "個案",
@@ -44,6 +45,7 @@
     "salesOrders": "銷售訂單",
     "returns": "退貨",
     "purchaseOrders": "採購訂單",
+    "openDemand": "未滿足需求",
     "goodsReceipts": "收貨記錄",
     "jobWork": "外發加工",
     "rfqs": "供應商報價邀請",
@@ -345,6 +347,16 @@
     "recordSave": "儲存",
     "approve": "批准所選項目",
     "reject": "附上原因拒絕"
+  },
+  "credits": {
+    "earlyAccess": "早期體驗期間免費。付費方案開始前，我們至少會提前 30 天通知您。",
+    "low": "AI 額度偏低：本月尚餘 {amount}。",
+    "seeUsage": "查看用量",
+    "askMore": "申請更多",
+    "paused": "AI 已暫停：本月額度已用完。您仍可手動繼續工作。",
+    "requestMore": "申請更多額度",
+    "requestSent": "申請已送出，等待審核",
+    "dismiss": "關閉此訊息"
   },
   "connection": {
     "offline": "你已離線。你輸入的內容會留在此頁面，待連線恢復後便會儲存。",

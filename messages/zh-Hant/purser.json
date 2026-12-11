@@ -49,7 +49,19 @@
     "counter": "{count} / 4,000",
     "hint": "按 Enter 提問 · 按 Shift+Enter 換行",
     "label": "你向 Purser 提出的問題",
-    "offline": "你目前沒有連線。請在恢復連線後再提問。"
+    "offline": "你目前沒有連線。請在恢復連線後再提問。",
+    "voice": {
+      "start": "語音提問",
+      "listening": "正在收聽",
+      "stopped": "已停止",
+      "blocked": "麥克風存取已被封鎖。請在瀏覽器中允許後，再用語音提問。",
+      "failed": "沒有聽清楚。請再試一次，或直接輸入問題。"
+    },
+    "language": {
+      "label": "回答語言",
+      "automatic": "自動",
+      "unsupported": "Purser 目前還不能用該語言回答。"
+    }
   },
   "answer": {
     "thinking": "處理中…",

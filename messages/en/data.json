@@ -61,7 +61,9 @@
         "credit_note_voucher": "Credit note vouchers",
         "debit_note_voucher": "Debit note vouchers",
         "cancel_voucher": "Cancellations",
-        "export_masters": "Names from Tally"
+        "export_masters": "Names from Tally",
+        "purchase_voucher": "Purchase vouchers",
+        "payment_voucher": "Payment vouchers"
       },
       "empty": "Nothing sent to Tally yet",
       "emptyFiltered": "Nothing matches these filters.",
@@ -127,7 +129,19 @@
       "saved": "Mapping saved",
       "discard": "Discard changes",
       "conflict": "Someone else changed the mapping. Reload to see it, then make your change again.",
-      "reload": "Reload"
+      "reload": "Reload",
+      "purchases": {
+        "title": "Purchases and payments",
+        "purchaseLedger": "Purchases ledger",
+        "expenseLedger": "Expenses ledger (service bills)",
+        "inputIgst": "Input IGST ledger",
+        "inputCgst": "Input CGST ledger",
+        "inputSgst": "Input SGST ledger",
+        "inputTax": "Input tax ledger",
+        "supplierGroup": "Supplier group",
+        "purchaseVoucher": "Purchase voucher type",
+        "paymentVoucher": "Payment voucher type"
+      }
     },
     "keys": {
       "title": "Bridge keys",
@@ -172,6 +186,48 @@
     },
     "tile": {
       "attention": "{count, plural, one {# needs a look} other {# need a look}}"
+    },
+    "reviews": {
+      "title": "Matches to review ({count})",
+      "heading": "Matches to review",
+      "meta": "Tally names EximFlow couldn't match on its own",
+      "showResolved": "Show resolved",
+      "empty": "Nothing to review. Tally names match your records.",
+      "more": "Load more",
+      "kind": {
+        "ledger": "Ledger",
+        "stock_item": "Stock item"
+      },
+      "reason": {
+        "ambiguous": "Several possible matches",
+        "missing": "No longer in Tally"
+      },
+      "status": {
+        "linked": "Linked",
+        "ignored": "Ignored"
+      },
+      "parent": "In {group}",
+      "candidateCount": "{count, plural, one {# candidate} other {# candidates}}",
+      "ignoreOnly": "EximFlow can't list your Tally stock items yet, so this one can only be ignored.",
+      "link": "Link",
+      "ignore": "Ignore",
+      "cancel": "Cancel",
+      "linkTitle": "Link “{name}”",
+      "candidates": "Possible matches",
+      "searchParty": "Or search for another customer or supplier",
+      "searchProduct": "Or search for another product",
+      "missingHelp": "This name is no longer in Tally. Pick the name it has there now.",
+      "refreshFirst": "Refresh names from Tally first",
+      "tallyName": "Name in Tally",
+      "linkedTo": "Linked to {name}",
+      "ignoredToast": "Ignored",
+      "errors": {
+        "noPermission": "You don't have permission to link or ignore Tally names.",
+        "closed": "Someone already resolved this",
+        "alreadyLinked": "That record is already linked to another Tally name",
+        "nameTaken": "That Tally name is already linked to another record",
+        "nameUnknown": "That name isn't in the latest names from Tally: refresh names first"
+      }
     }
   },
   "title": "Import and export",

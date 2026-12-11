@@ -49,6 +49,7 @@ const SEEDS: PackSeed[] = [
     programmes: [
       ["RODTEP", "RoDTEP", ["rodtep_claimed"]],
       ["DBK", "Duty drawback", ["drawback_sr_no"]],
+      ["IGST_REFUND", "IGST refund on exports", []],
       ["ADVANCE_AUTHORISATION", "Advance Authorisation", [], { authorisation_label: "Advance Authorisation", authorisation_fact: "authorisation_no", debit: "Bill of entry lines debit the item they import.", discharge: "Shipping bill lines discharge the export obligation.", closing: "Export obligation discharge certificate (EODC)", sources: [] }],
       ["EPCG", "EPCG (capital goods)", [], { authorisation_label: "EPCG authorisation", authorisation_fact: "authorisation_no", debit: "Bill of entry lines debit the capital goods they import.", discharge: "Shipping bill lines discharge the export obligation.", closing: "Export obligation discharge certificate (EODC)", sources: [] }],
     ],

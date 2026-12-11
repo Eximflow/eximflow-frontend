@@ -340,6 +340,75 @@
         "expired": "Ghi chú đã hết hạn",
         "cancelled": "Ghi chú đã hoàn tác"
       }
+    },
+    "check": {
+      "loading": "Đang kiểm tra bản nháp tờ khai (checklist)",
+      "reading": {
+        "title": "Vẫn đang đọc bản nháp tờ khai (checklist)",
+        "body": "Chúng tôi vẫn đang đọc tệp. Hãy thử lại sau giây lát."
+      },
+      "retry": "Thử lại",
+      "notCompared": "Chưa so sánh",
+      "compareAgain": "So sánh lại",
+      "manualHint": "Nhập nội dung bản nháp tờ khai (checklist) ghi cho những giá trị chưa đọc được; hệ thống sẽ kiểm tra lại.",
+      "viewOnly": "Bạn có thể xem bản nháp này; người có quyền ghi giao dịch sẽ quyết định.",
+      "empty": {
+        "title": "Chưa có gì để so sánh",
+        "body": "Không có trường nào của bản nháp tờ khai (checklist) so sánh được với dữ liệu của chúng tôi."
+      },
+      "filterLabel": "Hiển thị",
+      "filterEmpty": "Không có mục nào với bộ lọc này.",
+      "filters": {
+        "needs": "Cần quyết định",
+        "all": "Tất cả",
+        "changes": "Thay đổi từ phiên bản {n}"
+      },
+      "results": {
+        "match": "Khớp",
+        "blocking": "Chặn",
+        "check": "Nên kiểm tra",
+        "not_read": "Chưa đọc được",
+        "no_reference": "Không có gì để so sánh"
+      },
+      "rounds": {
+        "fixed": "Đã sửa",
+        "still_open": "Đã yêu cầu, vẫn còn mở",
+        "changed_unasked": "Thay đổi ngoài yêu cầu"
+      },
+      "since": "Từ phiên bản {n}",
+      "sources": {
+        "CI": "Hóa đơn",
+        "PL": "Phiếu đóng gói",
+        "MASTER": "Lô hàng",
+        "declaration": "Tờ khai",
+        "registration": "Đăng ký: {name}",
+        "incentive": "Ưu đãi: {name}",
+        "rule": "Quy tắc"
+      },
+      "aiUnchecked": "AI đã đọc, chưa kiểm tra",
+      "save": "Lưu",
+      "saved": "Đã lưu",
+      "decide": "Quyết định",
+      "decideFor": "Quyết định {field}",
+      "actions": {
+        "ask_broker": "Yêu cầu đại lý sửa",
+        "broker_right": "Đại lý đúng",
+        "dismissed": "Không quan trọng"
+      },
+      "decisions": {
+        "ask_broker": "Đã yêu cầu đại lý",
+        "broker_right": "Đại lý đúng",
+        "dismissed": "Không quan trọng"
+      },
+      "decisionNote": "Ghi chú",
+      "saveDecision": "Lưu quyết định",
+      "changed": "Người khác đã thay đổi; hãy xem lại",
+      "errors": {
+        "finding_not_decidable": "Chỉ có thể quyết định một khác biệt chặn hoặc một giá trị nên kiểm tra.",
+        "checklist_decided": "Phiên bản này đã được quyết định."
+      },
+      "blocked": "{count, plural, other {Còn # khác biệt chặn chưa xử lý: hãy quyết định từng mục trước}}",
+      "returnNone": "Hãy yêu cầu đại lý sửa ít nhất một khác biệt trước"
     }
   },
   "errors": {

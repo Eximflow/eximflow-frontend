@@ -15,7 +15,7 @@ export interface PurserApi {
   messages(conversationId: string, query?: { cursor?: string | null; limit?: number }): Promise<PurserMessagePage>;
   create(body: ConversationCreate, idempotencyKey?: string): Promise<ConversationRead>;
   /** Ask a question; live frames arrive on `/stream`, the promise resolves with the stored answer. */
-  ask(conversationId: string, content: string, opts?: { signal?: AbortSignal; idempotencyKey?: string }): Promise<PurserMessageRead>;
+  ask(conversationId: string, content: string, opts?: { signal?: AbortSignal; idempotencyKey?: string; answerLanguage?: string | null }): Promise<PurserMessageRead>;
   archive(conversationId: string): Promise<ConversationRead>;
   restore(conversationId: string): Promise<ConversationRead>;
 }
@@ -27,8 +27,8 @@ const contract = {
   messages: (conversation_id: string, query: { cursor?: string | null; limit?: number } = {}) =>
     callOp("list_messages", { path: { conversation_id }, query: { cursor: query.cursor ?? undefined, limit: query.limit } }),
   create: (body: ConversationCreate, idempotencyKey?: string) => callOp("create_conversation", { body, idempotencyKey }),
-  ask: (conversation_id: string, content: string, opts: { signal?: AbortSignal; idempotencyKey?: string } = {}) =>
-    callOp("ask", { path: { conversation_id }, body: { content }, signal: opts.signal, idempotencyKey: opts.idempotencyKey }),
+  ask: (conversation_id: string, content: string, opts: { signal?: AbortSignal; idempotencyKey?: string; answerLanguage?: string | null } = {}) =>
+    callOp("ask", { path: { conversation_id }, body: opts.answerLanguage ? { content, answer_language: opts.answerLanguage } : { content }, signal: opts.signal, idempotencyKey: opts.idempotencyKey }),
 };
 
 /** Archive and restore are idempotent on the backend: repeating either returns the conversation unchanged. */

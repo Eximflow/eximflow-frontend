@@ -32,6 +32,7 @@
       "settings": "Ayarlar"
     },
     "operations": "Operasyon",
+    "ownerDashboard": "Sahip panosu",
     "tasks": "Görevlerim",
     "inbox": "Gelen kutusu",
     "cases": "Destek kayıtları",
@@ -44,6 +45,7 @@
     "salesOrders": "Satış siparişleri",
     "returns": "İadeler",
     "purchaseOrders": "Satın alma siparişleri",
+    "openDemand": "Açık talep",
     "goodsReceipts": "Mal kabulleri",
     "jobWork": "Fason işler",
     "rfqs": "Tedarikçi teklif talepleri",
@@ -345,6 +347,16 @@
     "recordSave": "Kaydet",
     "approve": "Seçili öğeyi onayla",
     "reject": "Nedenini yazarak reddet"
+  },
+  "credits": {
+    "earlyAccess": "Erken erişim sırasında ücretsiz. Ücretli planlar başlamadan en az 30 gün önce haber vereceğiz.",
+    "low": "Yapay zekâ kredileri azalıyor: bu ay {amount} kaldı.",
+    "seeUsage": "Kullanımı gör",
+    "askMore": "Daha fazlasını iste",
+    "paused": "Yapay zekâ duraklatıldı: bu ayın kredileri tükendi. Elle çalışmaya devam edebilirsiniz.",
+    "requestMore": "Daha fazla kredi iste",
+    "requestSent": "İstek gönderildi, inceleme bekleniyor",
+    "dismiss": "Bu iletiyi kapat"
   },
   "connection": {
     "offline": "Çevrimdışısınız. Yazdıklarınız bu sayfada kalır ve bağlantı geri geldiğinde kaydedilir.",

@@ -32,6 +32,7 @@
       "settings": "Tetapan"
     },
     "operations": "Operasi",
+    "ownerDashboard": "Papan pemuka pemilik",
     "tasks": "Tugasan saya",
     "inbox": "Peti masuk",
     "cases": "Kes",
@@ -44,6 +45,7 @@
     "salesOrders": "Pesanan jualan",
     "returns": "Pulangan",
     "purchaseOrders": "Pesanan belian",
+    "openDemand": "Permintaan terbuka",
     "goodsReceipts": "Penerimaan barang",
     "jobWork": "Kerja upah",
     "rfqs": "RFQ pembekal",
@@ -345,6 +347,16 @@
     "recordSave": "Simpan",
     "approve": "Luluskan item yang dipilih",
     "reject": "Tolak dengan sebab"
+  },
+  "credits": {
+    "earlyAccess": "Percuma semasa akses awal. Kami akan memberi notis sekurang-kurangnya 30 hari sebelum pelan berbayar bermula.",
+    "low": "Kredit AI hampir habis: baki {amount} bulan ini.",
+    "seeUsage": "Lihat penggunaan",
+    "askMore": "Mohon tambahan",
+    "paused": "AI dijeda: kredit bulan ini telah habis. Anda masih boleh bekerja secara manual.",
+    "requestMore": "Mohon tambahan kredit",
+    "requestSent": "Permohonan dihantar, menunggu semakan",
+    "dismiss": "Tutup mesej ini"
   },
   "connection": {
     "offline": "Anda luar talian. Apa yang anda taip kekal pada halaman ini dan disimpan apabila sambungan kembali.",

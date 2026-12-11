@@ -480,5 +480,92 @@
     "fira_number": "เลขที่ IRM / FIRA",
     "buyer_name": "ผู้ซื้อ",
     "buyer_country": "ประเทศของผู้ซื้อ"
+  },
+  "igstCheck": {
+    "tab": "ตรวจสอบการคืน IGST",
+    "title": "ตรวจสอบการคืน IGST",
+    "noun": "ใบแจ้งส่งของออก",
+    "monthLabel": "เดือน",
+    "prevMonth": "เดือนก่อนหน้า",
+    "nextMonth": "เดือนถัดไป",
+    "notAvailableTitle": "การตรวจสอบการคืน IGST ไม่มีให้ใช้ในประเทศของคุณ",
+    "notAvailableBody": "ระบบจะเทียบ GSTR-1 ของคุณกับการคืน IGST จากการส่งออกจากอินเดีย",
+    "summary": "สรุปผลการจับคู่",
+    "uploadTitle": "GSTR-1 ของ{month}",
+    "noUpload": "ยังไม่ได้อัปโหลด GSTR-1 ของ{month}",
+    "noUploadHint": "อัปโหลด GSTR-1 ของเดือนนี้เพื่อดูว่าใบแจ้งส่งของออกใบใดตรงกัน ก่อนที่ศุลกากรจะตรวจสอบการคืนเงิน",
+    "gstin": "GSTIN {gstin}",
+    "version": "เวอร์ชัน {version}",
+    "lineCount": "{count, plural, one {# บรรทัด} other {# บรรทัด}}",
+    "uploadedAt": "อัปโหลดเมื่อ {when}",
+    "dropHint": "ดาวน์โหลดไฟล์ JSON ของ GSTR-1 จากพอร์ทัล GST",
+    "chosen": "เลือกแล้ว: {name}",
+    "replaces": "จะแทนที่เวอร์ชัน {version} และเก็บเวอร์ชันก่อนหน้าไว้",
+    "uploadButton": "อัปโหลด GSTR-1",
+    "uploading": "กำลังอัปโหลด GSTR-1…",
+    "uploaded": "อัปโหลด GSTR-1 เป็นเวอร์ชัน {version} แล้ว",
+    "alreadyCurrent": "ไฟล์นี้เป็นเวอร์ชันปัจจุบันอยู่แล้ว",
+    "otherMonth": "ไฟล์นั้นเป็นของ{month} จึงแสดงเดือนนั้นแทน",
+    "earlierVersions": "เวอร์ชันก่อนหน้า ({count})",
+    "earlierItem": "เวอร์ชัน {version} · {gstin} · {filename} · อัปโหลดเมื่อ {when}",
+    "status": {
+      "matched": "ตรงกัน",
+      "mismatch": "ไม่ตรงกัน",
+      "missing_from_return": "ไม่มีใน GSTR-1",
+      "not_in_records": "ไม่มีในบันทึก",
+      "no_return_uploaded": "ยังไม่ได้อัปโหลด GSTR-1"
+    },
+    "col": {
+      "status": "สถานะ",
+      "shippingBill": "ใบแจ้งส่งของออก",
+      "invoice": "เลขที่ใบแจ้งหนี้",
+      "returnIgst": "IGST ใน GSTR-1",
+      "ourIgst": "IGST ของเรา",
+      "problems": "ปัญหา"
+    },
+    "problems": "{count, plural, one {# ปัญหา} other {# ปัญหา}}",
+    "emptyTitle": "เดือนนี้ไม่มีใบแจ้งส่งของออกที่ชำระ IGST และไม่มีรายการส่งออกใน GSTR-1",
+    "panelTitle": "ใบแจ้งส่งของออก {number}",
+    "diff": {
+      "field": "ฟิลด์",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "ข้อผิดพลาดการคืนเงินที่น่าจะเกิดขึ้น",
+      "fix": "วิธีแก้"
+    },
+    "field": {
+      "declarationNumber": "เลขที่ใบแจ้งส่งของออก",
+      "declarationDate": "วันที่ใบแจ้งส่งของออก",
+      "portCode": "รหัสท่า",
+      "invoiceNumber": "เลขที่ใบแจ้งหนี้",
+      "invoiceDate": "วันที่ใบแจ้งหนี้",
+      "taxAmount": "จำนวน IGST",
+      "taxPaid": "ชำระ IGST แล้ว",
+      "other": "อื่น ๆ"
+    },
+    "yes": "ใช่",
+    "no": "ไม่ใช่",
+    "noDiffs": {
+      "matched": "ทุกฟิลด์ที่ตรวจสอบเหมือนกันทั้งใน GSTR-1 และใน EximFlow",
+      "mismatch": "ไม่มีรายงานความแตกต่างของฟิลด์สำหรับใบแจ้งส่งของออกนี้",
+      "missing_from_return": "ใบแจ้งส่งของออกนี้ชำระ IGST แล้วใน EximFlow แต่ไม่อยู่ใน GSTR-1 ของเดือนนี้ ศุลกากรมีแนวโน้มจะระงับการคืนเงินจนกว่าจะมีการรายงาน",
+      "not_in_records": "รายการส่งออกนี้อยู่ใน GSTR-1 แต่ EximFlow ไม่มีใบแจ้งส่งของออกที่ตรงกัน ตรวจสอบเลขที่และวันที่ของใบแจ้งส่งของออก หรือเพิ่มใบแจ้งส่งของออกที่นี่",
+      "no_return_uploaded": "อัปโหลด GSTR-1 ของเดือนนี้เพื่อตรวจสอบใบแจ้งส่งของออกนี้"
+    },
+    "openShipment": "เปิดการจัดส่ง",
+    "openClaim": "เปิดคำขอรับสิทธิ",
+    "error": {
+      "tooLarge": "ไฟล์ใหญ่เกินกว่าจะอัปโหลดได้",
+      "format": "อัปโหลดได้เฉพาะไฟล์ JSON ของ GSTR-1 จากพอร์ทัล GST เท่านั้น ไม่รับไฟล์ Excel",
+      "unreadable": "ไม่สามารถอ่านไฟล์นี้เป็น GSTR-1 ได้",
+      "unreadableReason": "ไม่สามารถอ่านไฟล์นี้เป็น GSTR-1 ได้: {reason}",
+      "kindUnknown": "ไม่รองรับแบบแสดงรายการภาษีประเภทนี้",
+      "taxIdUnknown": "GSTIN {taxId} ไม่ได้ลงทะเบียนกับบริษัทใดของคุณ เพิ่มได้ที่ การตั้งค่า → การจดทะเบียน",
+      "taxIdAmbiguous": "GSTIN {taxId} ลงทะเบียนกับบริษัทของคุณมากกว่าหนึ่งแห่ง จึงไม่สามารถระบุได้ว่าแบบแสดงรายการภาษีนี้เป็นของบริษัทใด",
+      "generic": "อัปโหลดไม่สำเร็จ โปรดลองอีกครั้ง",
+      "conflict": "มีคนอัปโหลด GSTR-1 ของเดือนนี้ในเวลาเดียวกัน โปรดลองอีกครั้ง"
+    },
+    "alreadyCurrentMonth": "ไฟล์นี้เป็นเวอร์ชันปัจจุบันของ{month}อยู่แล้ว",
+    "openRegistrations": "เปิดการจดทะเบียน"
   }
 }

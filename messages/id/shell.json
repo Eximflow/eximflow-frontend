@@ -32,6 +32,7 @@
       "settings": "Pengaturan"
     },
     "operations": "Operasional",
+    "ownerDashboard": "Dasbor pemilik",
     "tasks": "Tugas saya",
     "inbox": "Kotak masuk",
     "cases": "Kasus",
@@ -44,6 +45,7 @@
     "salesOrders": "Pesanan penjualan",
     "returns": "Retur",
     "purchaseOrders": "Pesanan pembelian",
+    "openDemand": "Permintaan terbuka",
     "goodsReceipts": "Penerimaan barang",
     "jobWork": "Maklon",
     "rfqs": "Permintaan penawaran pemasok",
@@ -345,6 +347,16 @@
     "recordSave": "Simpan",
     "approve": "Setujui item yang dipilih",
     "reject": "Tolak dengan alasan"
+  },
+  "credits": {
+    "earlyAccess": "Gratis selama akses awal. Kami akan memberi pemberitahuan setidaknya 30 hari sebelum paket berbayar dimulai.",
+    "low": "Kredit AI hampir habis: sisa {amount} bulan ini.",
+    "seeUsage": "Lihat penggunaan",
+    "askMore": "Minta tambahan",
+    "paused": "AI dijeda: kredit bulan ini sudah habis. Anda tetap bisa bekerja secara manual.",
+    "requestMore": "Minta tambahan kredit",
+    "requestSent": "Permintaan terkirim, menunggu peninjauan",
+    "dismiss": "Tutup pesan ini"
   },
   "connection": {
     "offline": "Anda sedang luring. Yang Anda ketik tetap ada di halaman ini dan tersimpan saat koneksi kembali.",

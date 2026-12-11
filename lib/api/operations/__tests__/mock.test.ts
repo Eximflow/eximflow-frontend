@@ -183,12 +183,12 @@ describe("operations home, activity, calendar, playbooks (mock adapter)", () => 
     expect(partial.skipped.some((s) => s.reason === "anchor_unknown")).toBe(true);
 
     const created = await operationsApi.createPlaybook({ name: "LCL export", description: null, applies_to: "LCL", steps: [{ title: "Book CFS slot", anchor: "etd", offset_days: -4, at_hour: 11, priority: "normal", assignee: null, checklist: [] }] });
-    expect((await rejects(operationsApi.createPlaybook({ name: "lcl export", description: null, applies_to: null, steps: created.steps }))).code).toBe("name_taken");
+    expect((await rejects(operationsApi.createPlaybook({ name: "lcl export", description: null, applies_to: null, steps: created.steps }))).code).toBe("playbook_name_taken");
     expect((await rejects(operationsApi.createPlaybook({ name: "Bad", description: null, applies_to: null, steps: [] }))).kind).toBe("validation");
     const renamed = await operationsApi.updatePlaybook(created.id, { name: "LCL export, sea" }, etagFor(created.version));
     expect(renamed.version).toBe(2);
     expect((await rejects(operationsApi.updatePlaybook(created.id, { name: "x" }, etagFor(1)))).kind).toBe("precondition_failed");
     await operationsApi.archivePlaybook(created.id, etagFor(renamed.version));
-    expect((await rejects(operationsApi.applyPlaybook(SHIPMENT.exp0418, created.id))).kind).toBe("archived");
+    expect((await rejects(operationsApi.applyPlaybook(SHIPMENT.exp0418, created.id))).kind).toBe("not_found");
   });
 });

@@ -32,6 +32,7 @@
       "settings": "Settings"
     },
     "operations": "Operations",
+    "ownerDashboard": "Owner dashboard",
     "tasks": "My tasks",
     "inbox": "Inbox",
     "cases": "Cases",
@@ -44,6 +45,7 @@
     "salesOrders": "Sales orders",
     "returns": "Returns",
     "purchaseOrders": "Purchase orders",
+    "openDemand": "Open demand",
     "goodsReceipts": "Goods receipts",
     "jobWork": "Job work",
     "rfqs": "Supplier RFQs",
@@ -345,6 +347,16 @@
     "recordSave": "Save",
     "approve": "Approve the selected item",
     "reject": "Reject with a reason"
+  },
+  "credits": {
+    "earlyAccess": "Free during early access. We’ll give at least 30 days’ notice before paid plans start.",
+    "low": "AI credits are running low: {amount} left this month.",
+    "seeUsage": "See usage",
+    "askMore": "Ask for more",
+    "paused": "AI is paused: this month’s credits are used up. You can keep working by hand.",
+    "requestMore": "Request more credits",
+    "requestSent": "Request sent, waiting for review",
+    "dismiss": "Dismiss this message"
   },
   "connection": {
     "offline": "You’re offline. What you type stays on this page and saves when the connection returns.",

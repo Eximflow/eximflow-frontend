@@ -1513,7 +1513,26 @@
       "agreement_on_non_preferential": "Das Abkommen gilt nur für präferenzielle Zeugnisse. Leeren Sie es oder ändern Sie die Art.",
       "origin_country_required": "Jede Position braucht ihr Ursprungsland.",
       "issued_before_applied": "Das Ausstellungsdatum darf nicht vor dem Antragsdatum liegen.",
-      "exporting_country_required": "Die Sendung hat kein Ausfuhrland. Legen Sie es zuerst an der Sendung fest."
+      "exporting_country_required": "Die Sendung hat kein Ausfuhrland. Legen Sie es zuerst an der Sendung fest.",
+      "origin_criterion_unknown": "Dieses Kriterium steht nicht auf diesem Formular. Wählen Sie eines aus der Liste.",
+      "origin_criterion_required": "Jede Position einer Ursprungserklärung braucht ihr Ursprungskriterium.",
+      "rex_number_required": "Hinterlegen Sie die REX-Nummer des Unternehmens, bevor Sie eine Ursprungserklärung abgeben."
+    },
+    "preferential": {
+      "statementGroup": "Ursprungserklärung (REX)",
+      "printsOnInvoice": "Wird auf der Handelsrechnung gedruckt",
+      "draftInvoice": "Handelsrechnung entwerfen",
+      "draftCertificate": "Zeugnis entwerfen",
+      "leaveForWorksheet": "Für das Ursprungsarbeitsblatt offen lassen",
+      "chooseCriterion": "Kriterium wählen",
+      "worksheetLink": "Ursprungsarbeitsblatt",
+      "criterionAllowed": "Verwenden Sie eines von: {allowed}",
+      "criterionRequired": "Wählen Sie das Ursprungskriterium für diese Position.",
+      "addRex": "REX-Nummer hinzufügen",
+      "changed": "Jemand anderes hat dieses Zeugnis geändert. Laden Sie neu, um die aktuelle Version zu sehen.",
+      "reload": "Zeugnis neu laden",
+      "hsHeading": "HS-Position",
+      "criterionLine": "Kriterium (Position {no})"
     }
   },
   "signatures": {

@@ -280,7 +280,11 @@
       "stepTitle": "请为任务命名",
       "offset": "须在 −365 至 365 天之间",
       "hour": "须为 0 至 23 的整点小时",
-      "noSteps": "请至少添加一个步骤"
+      "noSteps": "请至少添加一个步骤",
+      "stale": "有人修改了此操作手册。请重新加载以查看其更改。",
+      "reload": "重新加载",
+      "assigneeNotMember": "此人不是该工作区的成员",
+      "gone": "此操作手册已被其他人归档或删除。"
     }
   },
   "apply": {
@@ -304,6 +308,13 @@
     "pastNote": "部分到期日期已过；它们将显示为已逾期。",
     "submit": "{count, plural, =0 {创建任务} other {创建 # 项任务}}",
     "done": "{count, plural, =0 {未添加新任务} other {已添加 # 项任务}}",
-    "readOnly": "您的角色无法为货运添加任务。"
+    "readOnly": "您的角色无法为货运添加任务。",
+    "skippedTitle": "已跳过的步骤",
+    "skipped": {
+      "anchor_unknown": "{step}等待其日期（{anchor}尚未确定）",
+      "already_applied": "{step}：已应用于此货运"
+    },
+    "archived": "此操作手册已归档，无法应用。",
+    "close": "完成"
   }
 }

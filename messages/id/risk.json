@@ -306,7 +306,6 @@
       "declarations": "Deklarasi"
     },
     "showArchived": "Tampilkan yang diarsipkan",
-    "readOnly": "Hanya pemilik atau admin yang dapat menambah atau mengubah polis.",
     "emptyTitle": "Belum ada polis",
     "added": "Polis {no} ditambahkan",
     "saved": "Polis {no} disimpan",
@@ -435,7 +434,32 @@
       "emptyTitle": "Belum ada deklarasi",
       "empty": "Deklarasikan pengiriman berdasarkan polis terbuka (open cover) Anda sebelum berangkat.",
       "emptyFiltered": "Tidak ada deklarasi yang sesuai dengan filter ini."
-    }
+    },
+    "readOnlyFinance": "Hanya orang dengan akses keuangan yang dapat menambah atau mengubah polis dan deklarasi.",
+    "estimate": "Perkiraan",
+    "estimateNote": "Ini perkiraan. Angka dari EximFlow akan menggantikannya saat Anda menyimpan.",
+    "restorePolicy": "Pulihkan polis",
+    "restoredToast": "Polis {no} dipulihkan",
+    "reload": "Muat ulang",
+    "staleNote": "Orang lain mengubah deklarasi ini. Muat ulang untuk melihat versi mereka.",
+    "errors": {
+      "policy_terms_mismatch": "Ketentuan pertanggungan tidak sesuai dengan jenis polis: polis pengangkutan laut memerlukan ketentuan laut dan polis kredit memerlukan ketentuan kredit.",
+      "policy_currency_mismatch": "Gunakan mata uang polis.",
+      "policy_no_taken": "Polis lain sudah memakai nomor polis ini.",
+      "policy_in_use": "Deklarasi atau klaim yang masih terbuka memakai polis ini, sehingga tidak dapat diarsipkan.",
+      "declaration_exists": "Pengiriman ini sudah dideklarasikan di bawah polis ini.",
+      "policy_not_marine": "Deklarasi hanya dibuat berdasarkan polis terbuka pengangkutan laut.",
+      "policy_not_valid_on_date": "Tanggal keberangkatan di luar periode polis.",
+      "freight_required": "Masukkan biaya angkut: Incoterm tidak mencakupnya.",
+      "declaration_currency_mismatch": "Deklarasikan dalam mata uang polis.",
+      "certificate_no_required": "Masukkan nomor sertifikat yang diterbitkan penanggung.",
+      "declaration_transition_invalid": "Deklarasi tidak dapat berpindah ke status tersebut dari sini."
+    },
+    "overLimit": {
+      "per_shipment": "Melebihi batas per pengiriman",
+      "annual": "Melebihi batas tahunan"
+    },
+    "stalePolicyNote": "Orang lain mengubah polis ini. Muat ulang untuk melihat versi mereka."
   },
   "claims": {
     "title": "Klaim",

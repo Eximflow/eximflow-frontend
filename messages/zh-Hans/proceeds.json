@@ -480,5 +480,92 @@
     "fira_number": "IRM / FIRA 编号",
     "buyer_name": "买家",
     "buyer_country": "买家所在国家"
+  },
+  "igstCheck": {
+    "tab": "IGST 退税核对",
+    "title": "IGST 退税核对",
+    "noun": "报关单",
+    "monthLabel": "月份",
+    "prevMonth": "上个月",
+    "nextMonth": "下个月",
+    "notAvailableTitle": "您所在的国家暂不提供 IGST 退税核对",
+    "notAvailableBody": "将您的 GSTR-1 与印度出口的 IGST 退税进行比对。",
+    "summary": "比对汇总",
+    "uploadTitle": "{month}的 GSTR-1",
+    "noUpload": "尚未上传{month}的 GSTR-1",
+    "noUploadHint": "上传本月的 GSTR-1，在海关核查退税前先看看哪些报关单相符。",
+    "gstin": "GSTIN {gstin}",
+    "version": "版本 {version}",
+    "lineCount": "{count, plural, other {# 行}}",
+    "uploadedAt": "上传于 {when}",
+    "dropHint": "从 GST 门户下载 GSTR-1 的 JSON 文件",
+    "chosen": "已选择：{name}",
+    "replaces": "将替换版本 {version}；之前的版本会保留。",
+    "uploadButton": "上传 GSTR-1",
+    "uploading": "正在上传 GSTR-1…",
+    "uploaded": "GSTR-1 已上传为版本 {version}。",
+    "alreadyCurrent": "此文件已是当前版本。",
+    "otherMonth": "该文件属于{month}，因此现在显示该月份。",
+    "earlierVersions": "以前的版本（{count}）",
+    "earlierItem": "版本 {version} · {gstin} · {filename} · 上传于 {when}",
+    "status": {
+      "matched": "相符",
+      "mismatch": "不符",
+      "missing_from_return": "GSTR-1 中缺失",
+      "not_in_records": "记录中没有",
+      "no_return_uploaded": "未上传 GSTR-1"
+    },
+    "col": {
+      "status": "状态",
+      "shippingBill": "报关单",
+      "invoice": "发票号",
+      "returnIgst": "GSTR-1 中的 IGST",
+      "ourIgst": "我方 IGST",
+      "problems": "问题"
+    },
+    "problems": "{count, plural, other {# 个问题}}",
+    "emptyTitle": "本月没有已缴 IGST 的报关单，GSTR-1 中也没有出口明细",
+    "panelTitle": "报关单 {number}",
+    "diff": {
+      "field": "字段",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "可能出现的退税错误",
+      "fix": "处理办法"
+    },
+    "field": {
+      "declarationNumber": "报关单号",
+      "declarationDate": "报关单日期",
+      "portCode": "港口代码",
+      "invoiceNumber": "发票号码",
+      "invoiceDate": "发票日期",
+      "taxAmount": "IGST 金额",
+      "taxPaid": "已缴 IGST",
+      "other": "其他"
+    },
+    "yes": "是",
+    "no": "否",
+    "noDiffs": {
+      "matched": "所有核对的字段在您的 GSTR-1 和 EximFlow 中都一致。",
+      "mismatch": "这张报关单没有报告任何字段差异。",
+      "missing_from_return": "这张报关单在 EximFlow 中已缴 IGST，但不在您本月的 GSTR-1 中。在申报之前，海关很可能会暂缓退税。",
+      "not_in_records": "这笔出口在您的 GSTR-1 中，但 EximFlow 中没有对应的报关单。请检查报关单号和日期，或在此添加该报关单。",
+      "no_return_uploaded": "上传本月的 GSTR-1 以核对这张报关单。"
+    },
+    "openShipment": "打开货运",
+    "openClaim": "打开申请",
+    "error": {
+      "tooLarge": "文件太大，无法上传。",
+      "format": "只能上传来自 GST 门户的 GSTR-1 JSON 文件，不接受 Excel 文件。",
+      "unreadable": "无法将该文件读取为 GSTR-1。",
+      "unreadableReason": "无法将该文件读取为 GSTR-1：{reason}",
+      "kindUnknown": "不支持这种申报表。",
+      "taxIdUnknown": "您的任何公司都未注册 GSTIN {taxId}。请在 设置 → 注册信息 中添加。",
+      "taxIdAmbiguous": "GSTIN {taxId} 注册在您的多家公司名下，无法判断申报表属于哪一家。",
+      "generic": "上传未完成。请重试。",
+      "conflict": "有人在同一时刻上传了本月的 GSTR-1。请重试。"
+    },
+    "alreadyCurrentMonth": "此文件已是{month}的当前版本。",
+    "openRegistrations": "打开注册信息"
   }
 }

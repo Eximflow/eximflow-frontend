@@ -280,7 +280,11 @@
       "stepTitle": "Hãy đặt tên cho công việc",
       "offset": "Từ −365 đến 365 ngày",
       "hour": "Một giờ từ 0 đến 23",
-      "noSteps": "Thêm ít nhất một bước"
+      "noSteps": "Thêm ít nhất một bước",
+      "stale": "Có người đã thay đổi bộ mẫu này. Hãy tải lại để xem thay đổi của họ.",
+      "reload": "Tải lại",
+      "assigneeNotMember": "Người này không phải là thành viên của không gian làm việc này",
+      "gone": "Có người khác đã lưu trữ hoặc xóa bộ mẫu này."
     }
   },
   "apply": {
@@ -304,6 +308,13 @@
     "pastNote": "Một số ngày đến hạn đã qua; các công việc này sẽ hiển thị là quá hạn.",
     "submit": "{count, plural, =0 {Tạo công việc} one {Tạo # công việc} other {Tạo # công việc}}",
     "done": "{count, plural, =0 {Chưa thêm công việc mới} one {Đã thêm # công việc} other {Đã thêm # công việc}}",
-    "readOnly": "Vai trò của bạn không thể thêm công việc vào lô hàng."
+    "readOnly": "Vai trò của bạn không thể thêm công việc vào lô hàng.",
+    "skippedTitle": "Các bước đã bỏ qua",
+    "skipped": {
+      "anchor_unknown": "{step} đang chờ đến ngày của mình (chưa biết {anchor})",
+      "already_applied": "{step}: đã được áp dụng cho lô hàng này"
+    },
+    "archived": "Bộ mẫu này đã được lưu trữ nên không thể áp dụng.",
+    "close": "Xong"
   }
 }

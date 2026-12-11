@@ -49,7 +49,19 @@
     "counter": "{count} / 4 000",
     "hint": "Entrée pour demander · Maj+Entrée pour une nouvelle ligne",
     "label": "Votre question pour Purser",
-    "offline": "Vous êtes hors ligne. Posez à nouveau votre question une fois reconnecté."
+    "offline": "Vous êtes hors ligne. Posez à nouveau votre question une fois reconnecté.",
+    "voice": {
+      "start": "Dicter votre question",
+      "listening": "Écoute en cours",
+      "stopped": "Arrêté",
+      "blocked": "L’accès au micro est bloqué. Autorisez-le dans votre navigateur pour dicter votre question.",
+      "failed": "Ce n’était pas audible. Réessayez ou saisissez votre question."
+    },
+    "language": {
+      "label": "Répondre en",
+      "automatic": "Automatique",
+      "unsupported": "Purser ne peut pas encore répondre dans cette langue."
+    }
   },
   "answer": {
     "thinking": "Recherche en cours…",
