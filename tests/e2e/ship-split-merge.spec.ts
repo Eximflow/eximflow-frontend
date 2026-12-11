@@ -32,7 +32,12 @@ test.describe("Split, merge and duplicate", () => {
     const dialog = page.getByRole("dialog", { name: /Split EXP-0431/ });
     await expect(dialog).toBeVisible();
     await dialog.getByRole("checkbox", { name: /Move line 1/ }).click();
-    await dialog.getByRole("textbox", { name: "Quantity to move" }).fill("1000");
+    // The field formats as you type: select what is there and type over it.
+    const quantity = dialog.getByRole("textbox", { name: "Quantity to move" });
+    await quantity.click();
+    await quantity.press("ControlOrMeta+a");
+    await quantity.pressSequentially("1000");
+    await expect(quantity).toHaveValue("1,000");
     await dialog.getByRole("button", { name: "Split into a new shipment" }).click();
     const open = page.getByRole("button", { name: /^Open EXP-\d+/ });
     await expect(open).toBeVisible();
