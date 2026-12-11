@@ -208,5 +208,335 @@
     "reason": "Motif : {reason}",
     "alreadyDecided": "Cette inscription a déjà fait l'objet d'une décision.",
     "decisionFailed": "Impossible d'enregistrer la décision."
+  },
+  "credits": {
+    "title": "Crédits",
+    "intro": "Demandes de recharge des espaces de travail et solde de crédits d’IA de chacun.",
+    "ratesLink": "Comment les crédits sont comptés",
+    "cancel": "Annuler",
+    "tabs": {
+      "label": "Statut de la demande",
+      "open": "Ouvertes",
+      "granted": "Accordées",
+      "declined": "Refusées"
+    },
+    "empty": {
+      "open": "Aucune demande en attente.",
+      "granted": "Aucune demande accordée.",
+      "declined": "Aucune demande refusée."
+    },
+    "error": "Impossible de charger les demandes de crédits.",
+    "table": {
+      "label": "Demandes de crédits",
+      "reference": "Référence",
+      "workspace": "Espace de travail",
+      "reason": "Motif",
+      "balances": "Solde alors / maintenant",
+      "requestedBy": "Demandée par",
+      "when": "Demandée",
+      "actions": "Actions",
+      "resolution": "Résultat"
+    },
+    "balances": "{then} alors / {now} maintenant",
+    "outcome": {
+      "granted": "{amount} accordés le {date}",
+      "declined": "Refusée le {date}",
+      "note": "Note : {note}"
+    },
+    "grant": {
+      "button": "Accorder",
+      "open": "Accorder des crédits à {name}",
+      "title": "Accorder des crédits à {name} ?",
+      "body": "Les crédits sont ajoutés au solde immédiatement.",
+      "amount": "Montant",
+      "amountHint": "Jusqu’à {max}, avec 4 décimales au plus.",
+      "amountInvalid": "Saisissez un montant supérieur à 0, jusqu’à {max}, avec 4 décimales au plus.",
+      "note": "Note",
+      "confirm": "Accorder",
+      "done": "{count, plural, one {{amount} crédit ajouté} other {{amount} crédits ajoutés}} à {name}."
+    },
+    "decline": {
+      "button": "Refuser",
+      "open": "Refuser la demande de {name}",
+      "title": "Refuser la demande de {name} ?",
+      "body": "Votre note est enregistrée avec la demande.",
+      "note": "Note",
+      "noteRequired": "Saisissez une note.",
+      "confirm": "Refuser",
+      "done": "Demande {reference} de {name} refusée."
+    },
+    "conflict": {
+      "closed": "Quelqu’un a déjà traité cette demande.",
+      "stale": "Cette demande a changé. Rechargez et réessayez.",
+      "failed": "Impossible d’enregistrer la décision."
+    },
+    "workspace": {
+      "back": "Toutes les demandes de crédits",
+      "title": "Crédits",
+      "balance": "Solde",
+      "state": "État",
+      "cycle": "Ce cycle",
+      "cycleStarted": "Depuis le {date}",
+      "credited": "Crédités",
+      "used": "Utilisés",
+      "add": "Ajouter des crédits",
+      "deduct": "Retirer des crédits",
+      "ledger": "Derniers mouvements",
+      "ledgerEmpty": "Aucun mouvement de crédits pour l’instant.",
+      "notMetered": "Cet espace de travail n’est pas encore mesuré : il n’a donc pas de solde.",
+      "notFound": "Cet espace de travail n’existe pas ou a été supprimé.",
+      "error": "Impossible de charger les crédits de cet espace de travail.",
+      "table": {
+        "label": "Journal des crédits",
+        "when": "Quand",
+        "kind": "Mouvement",
+        "amount": "Crédits",
+        "balanceAfter": "Solde après",
+        "detail": "Détail",
+        "by": "Par"
+      },
+      "kind": {
+        "grant": "Crédits offerts",
+        "top_up": "Recharge",
+        "usage": "Utilisation",
+        "adjustment": "Ajustement",
+        "expiry": "Expiration"
+      },
+      "unfunded": "{amount} non couverts",
+      "system": "Système",
+      "byOperator": "Équipe EximFlow"
+    },
+    "state": {
+      "not_metered": "Non mesuré",
+      "ok": "Crédits disponibles",
+      "low": "Bientôt épuisés",
+      "exhausted": "Épuisés"
+    },
+    "change": {
+      "addTitle": "Ajouter des crédits à {name}",
+      "deductTitle": "Retirer des crédits à {name}",
+      "addBody": "Les crédits sont ajoutés au solde immédiatement.",
+      "deductBody": "Les crédits sont retirés du solde immédiatement. Le solde ne peut pas passer sous 0.",
+      "amount": "Montant",
+      "amountInvalid": "Saisissez un montant supérieur à 0, jusqu’à {max}, avec 4 décimales au plus.",
+      "reason": "Motif",
+      "reasonRequired": "Saisissez un motif.",
+      "addConfirm": "Ajouter des crédits",
+      "deductConfirm": "Retirer des crédits",
+      "negative": "Cela ferait passer le solde sous 0.",
+      "failed": "Impossible de modifier les crédits.",
+      "added": "{count, plural, one {{amount} crédit ajouté} other {{amount} crédits ajoutés}} à {name}.",
+      "deducted": "{count, plural, one {{amount} crédit retiré} other {{amount} crédits retirés}} à {name}.",
+      "amountHint": "Jusqu’à {max}, avec 4 décimales au plus."
+    },
+    "rates": {
+      "title": "Comment les crédits sont comptés",
+      "back": "Crédits",
+      "intro": "Chaque action d’IA consomme des crédits selon son compteur. Ici, les tarifs sont en lecture seule.",
+      "label": "Tarifs des crédits",
+      "meter": "Compteur",
+      "perUnit": "Crédits par unité",
+      "effective": "En vigueur depuis",
+      "error": "Impossible de charger les tarifs des crédits.",
+      "empty": "Aucun tarif pour l’instant."
+    },
+    "showingLatest": "Affichage des {count} plus récents."
+  },
+  "workspaces": {
+    "title": "Espaces de travail",
+    "intro": "Tous les espaces de travail d'EximFlow : formule, statut et personnes. Suspendez-le ou reprenez-le, coupez l'IA et fixez des limites d'usage. Aucune donnée métier n'est affichée.",
+    "search": "Rechercher par nom",
+    "filter": {
+      "label": "Statut",
+      "any": "Tous",
+      "none": "Actifs",
+      "pending_approval": "En attente d'approbation",
+      "suspended": "En pause",
+      "declined": "Refusés"
+    },
+    "hold": {
+      "none": "Actif",
+      "pending_approval": "En attente d'approbation",
+      "suspended": "En pause chez EximFlow",
+      "declined": "Refusé",
+      "suspend": {
+        "button": "Suspendre",
+        "title": "Suspendre {name} ?",
+        "body": "Ses membres peuvent se connecter mais ne peuvent pas utiliser EximFlow tant que vous ne le reprenez pas. Leurs données sont conservées.",
+        "reason": "Motif (interne)",
+        "reasonHint": "Les membres ne le voient pas.",
+        "reasonRequired": "Saisissez un motif.",
+        "confirm": "Suspendre",
+        "done": "{name} suspendu."
+      },
+      "resume": {
+        "button": "Reprendre",
+        "title": "Reprendre {name} ?",
+        "body": "Ses membres pourront de nouveau utiliser EximFlow tout de suite.",
+        "note": "Note (facultative)",
+        "confirm": "Reprendre",
+        "done": "{name} repris."
+      },
+      "decideOnSignups": "Décider dans Inscriptions",
+      "cancel": "Annuler",
+      "conflict": "Le statut de cet espace de travail a changé. Rechargez."
+    },
+    "holdSince": {
+      "pending_approval": "En attente d'approbation depuis le {date}",
+      "suspended": "En pause chez EximFlow depuis le {date}",
+      "declined": "Refusé depuis le {date}"
+    },
+    "holdReason": "Motif (interne) : {reason}",
+    "table": {
+      "label": "Espaces de travail",
+      "workspace": "Espace de travail",
+      "country": "Pays",
+      "created": "Créé",
+      "plan": "Formule",
+      "status": "Statut",
+      "members": "Membres",
+      "credits": "Crédits",
+      "open": "Ouvrir {name}"
+    },
+    "noPlan": "Sans formule",
+    "empty": "Aucun espace de travail pour l'instant.",
+    "emptyFilter": "Aucun espace de travail ne correspond.",
+    "error": "Impossible de charger les espaces de travail.",
+    "back": "Tous les espaces de travail",
+    "notFound": "Cet espace de travail n'existe pas ou a été supprimé.",
+    "detailError": "Impossible de charger cet espace de travail.",
+    "created": "Créé le {date}",
+    "section": {
+      "status": "Formule et statut",
+      "members": "Membres",
+      "credits": "Crédits",
+      "usage": "Usage de l'IA ce mois-ci",
+      "controls": "Contrôles"
+    },
+    "status": {
+      "plan": "Formule",
+      "state": "Statut",
+      "country": "Pays",
+      "created": "Créé"
+    },
+    "members": {
+      "label": "Membres de cet espace de travail",
+      "name": "Nom",
+      "email": "E-mail",
+      "role": "Rôle",
+      "lastActive": "Dernière activité",
+      "never": "Jamais",
+      "none": "Aucun membre."
+    },
+    "role": {
+      "owner": "Propriétaire",
+      "admin": "Administrateur",
+      "sales": "Ventes",
+      "operations": "Opérations",
+      "purchasing": "Achats",
+      "finance": "Finance",
+      "viewer": "Lecteur"
+    },
+    "credits": {
+      "balance": "Solde",
+      "amount": "{amount} crédits",
+      "usedCycle": "Utilisé sur ce cycle",
+      "request": "Demande de crédits ouverte",
+      "manage": "Gérer les crédits"
+    },
+    "usage": {
+      "period": "Mois : {period}",
+      "meter": "Compteur",
+      "quantity": "Quantité",
+      "credits": "Crédits",
+      "cost": "Coût de l'IA ce mois-ci (interne)",
+      "none": "Aucun usage de l'IA ce mois-ci."
+    },
+    "ai": {
+      "title": "Dérogation IA",
+      "hint": "Coupez l'IA pour cet espace de travail, au-dessus de ses propres réglages d'IA. Le travail manuel continue.",
+      "mode": {
+        "label": "Mode de dérogation IA",
+        "none": "Aucune dérogation",
+        "all_off": "Toute l'IA coupée",
+        "features_off": "Fonctions choisies coupées"
+      },
+      "features": "Fonctions à couper",
+      "featuresRequired": "Choisissez au moins une fonction.",
+      "reason": "Motif (interne)",
+      "reasonRequired": "Saisissez un motif.",
+      "save": "Enregistrer la dérogation",
+      "saved": "Dérogation IA enregistrée.",
+      "cleared": "Dérogation IA supprimée.",
+      "setBy": "Définie par {who} le {time}"
+    },
+    "limits": {
+      "title": "Limites mensuelles",
+      "hint": "Laissez une limite vide pour ne pas en avoir. Une limite ne fait qu'alerter, sauf si vous cochez « Mettre en pause à l'atteinte ».",
+      "label": "Limites d'usage",
+      "meter": "Compteur",
+      "used": "Utilisé ce mois-ci",
+      "limit": "Limite",
+      "limitFor": "Limite pour {name}",
+      "pause": "Mettre en pause à l'atteinte",
+      "paused": "En pause",
+      "unlimited": "Sans limite",
+      "source": {
+        "workspace": "Défini pour cet espace de travail",
+        "plan": "Selon sa formule",
+        "platform": "Valeur par défaut de la plateforme"
+      },
+      "useDefault": "Utiliser la valeur par défaut",
+      "useDefaultFor": "Utiliser la valeur par défaut de {name}",
+      "willUseDefault": "Utilisera la valeur par défaut",
+      "undo": "Annuler",
+      "reason": "Motif (interne)",
+      "reasonRequired": "Saisissez un motif.",
+      "invalid": "Corrigez d'abord les limites marquées en rouge.",
+      "save": "Enregistrer les limites",
+      "saved": "Limites enregistrées.",
+      "nothingChanged": "Rien à enregistrer : aucune limite n'a changé.",
+      "error": "Impossible de charger les limites.",
+      "name": {
+        "seats": "Postes"
+      },
+      "unit": {
+        "page": "pages",
+        "message": "messages",
+        "draft": "brouillons",
+        "action": "actions",
+        "question": "questions",
+        "minute": "minutes",
+        "record_month": "fiches par mois",
+        "call": "appels",
+        "container_month": "conteneurs par mois",
+        "member": "personnes"
+      }
+    },
+    "feature": {
+      "smart_inbox": "Boîte de réception intelligente",
+      "document_reading": "Lecture de documents",
+      "document_check": "Vérification de documents",
+      "document_drafting": "Rédaction de documents",
+      "follow_ups": "Relances",
+      "freight_quotes": "Offres de fret",
+      "live_tracking": "Suivi en direct",
+      "collections": "Recouvrement",
+      "purser": "Purser",
+      "memory": "Mémoire",
+      "skills": "Compétences",
+      "import_mapping": "Correspondance des colonnes à l'import",
+      "documentation_desk": "Poste documentation",
+      "logistics_desk": "Poste logistique",
+      "collections_desk": "Poste recouvrement",
+      "sales_desk": "Poste ventes",
+      "form_drafts": "Brouillons de formulaires",
+      "report_questions": "Questions sur les rapports",
+      "voice_notes": "Notes vocales",
+      "translation": "Traduction",
+      "external_agents": "IA connectée",
+      "onboarding_import": "Import à l'inscription",
+      "compliance_assist": "Aide à la conformité"
+    }
   }
 }

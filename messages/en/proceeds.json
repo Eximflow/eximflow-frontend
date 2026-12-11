@@ -12,7 +12,8 @@
     "requests": "Extensions and write-offs",
     "incentivesLabel": "Incentives and licences",
     "claims": "Claims",
-    "calendar": "Compliance calendar"
+    "calendar": "Compliance calendar",
+    "countdown": "Countdown"
   },
   "realisation": {
     "title": "Realisation",
@@ -243,7 +244,8 @@
       "source": "source",
       "newTab": "(opens in a new tab)",
       "detail": "Asked {actual} {unit}; limit {limit} {unit}"
-    }
+    },
+    "openedOne": "Showing the request you opened."
   },
   "incentive": {
     "title": "Incentives",
@@ -567,5 +569,81 @@
     },
     "alreadyCurrentMonth": "This file is already the current version for {month}.",
     "openRegistrations": "Open registrations"
+  },
+  "countdown": {
+    "title": "Export proceeds countdown",
+    "asOf": "As of {date}",
+    "customer": "Customer",
+    "bankCode": "Bank code",
+    "bankAdvice": "bank advice",
+    "outstanding": "Outstanding",
+    "invoiced": "Invoiced",
+    "received": "Received",
+    "awaitingProof": "Awaiting proof",
+    "due": "Realise by",
+    "nextStep": "Next step",
+    "risk": "Risk",
+    "missing": "Missing: {step}",
+    "none": "None yet",
+    "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+    "daysOverdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+    "band": {
+      "ok": "On track",
+      "due_soon": "Due soon",
+      "overdue": "Overdue",
+      "caution": "Caution-list risk",
+      "no_due_date": "No due date yet"
+    },
+    "bandFilter": "Filter by risk band",
+    "clearFilters": "Clear filters",
+    "next": {
+      "add_invoice": "Add the invoice",
+      "collect_payment": "Collect the payment",
+      "get_bank_advice": "Get the bank's advice",
+      "complete_stage": "Complete the next step",
+      "request_extension": "Ask the bank for more time"
+    },
+    "mapAdvice": "Map the {advice} to this {term}",
+    "openDetails": "Open details",
+    "drawerTitle": "{term} {number} details",
+    "openShippingBill": "Open {term}",
+    "chain": "Chain",
+    "step": {
+      "done": "Done",
+      "partial": "Partly done",
+      "missing": "Missing",
+      "not_yet": "Not yet"
+    },
+    "basis": {
+      "extension": "Due date from the bank's extension",
+      "realisation_record": "Due date from the realisation record",
+      "invoice_date": "Due date from the invoice date"
+    },
+    "realisationRecord": "Realisation record",
+    "requests": "Requests",
+    "requestKind": {
+      "extension": "Extension",
+      "write_off": "Write-off",
+      "reduction": "Reduction"
+    },
+    "draft": {
+      "extension": "Draft extension",
+      "write_off": "Draft write-off",
+      "reduction": "Draft reduction"
+    },
+    "openRequest": "Open request {ref}",
+    "emptyTitle": "No open {term} records",
+    "emptyBody": "Every {term} is realised.",
+    "noMatchTitle": "No {term} records match",
+    "noMatchBody": "Clear the filters to see every open {term} record.",
+    "truncated": "Showing the 2,000 oldest open {term} records",
+    "noCautionRule": "Your country pack has no confirmed caution-list threshold yet, so overdue bills show as overdue.",
+    "ruleSource": "Rule source",
+    "newTab": "(opens in a new tab)",
+    "notVerified": "Not yet confirmed by an expert",
+    "completeStage": "Complete {stage}",
+    "invoiceDraftNote": "{count, plural, one {This draft covers # invoice of the bill.} other {This draft covers # invoices of the bill.}}",
+    "missingStepSr": "Next missing step",
+    "applyFilters": "Apply filters"
   }
 }

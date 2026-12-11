@@ -114,6 +114,11 @@ function settleConnections() {
   }
 }
 
+/** A record's drive counts as live while its connection exists (disconnected and replaced ones are archived). */
+function refreshLive() {
+  for (const s of syncs) s.connection_live = connections.some((c) => c.id === s.connection_id && c.status !== "disconnected");
+}
+
 const live = (provider: DriveProvider) => connections.find((c) => c.provider === provider && c.status !== "disconnected") ?? null;
 
 export const drivesMock: DrivesApi = {
@@ -173,12 +178,14 @@ export const drivesMock: DrivesApi = {
       const c = active(body.connection_id);
       if (!c.root_folder_id) throw problem(409, "Choose the drive folder for shipments in Integrations first.", { code: "root_not_set" });
       const keep = body.keep_in_sync ?? false;
+      refreshLive();
       // One record per shipment and connection: a NEW connection (after a reconnect) starts a new record.
       let sync = syncs.find((s) => s.shipment_id === shipmentId && s.connection_id === c.id);
       if (!sync) {
         sync = { id: nextId(), shipment_id: shipmentId, connection_id: c.id, provider: c.provider, folder_id: null, keep_in_sync: keep, last_synced_at: null, uploads: [], pending_approval_ids: [], version: 1, connection_live: true };
         syncs.push(sync);
       }
+      if (sync.keep_in_sync !== keep) sync.version += 1; // a start that flips the flag bumps the version, so an older PATCH gets 412
       sync.keep_in_sync = keep;
       const docs = outstanding.get(shipmentId) ?? 1;
       let status: "pending_approval" | "scheduled" | "up_to_date";
@@ -202,9 +209,24 @@ export const drivesMock: DrivesApi = {
       if (key) started.set(key, { body: bodyKey, result: structuredClone(result) });
       return result;
     }),
+  updateSync: (shipmentId, syncId, body, ifMatch) =>
+    act(() => {
+      requirePermission("documents:write");
+      refreshLive();
+      const sync = syncs.find((s) => s.id === syncId && s.shipment_id === shipmentId);
+      if (!sync) throw notFound("Drive sync");
+      checkIfMatch(sync.version, ifMatch);
+      if (sync.keep_in_sync === body.keep_in_sync) return sync; // the value it already has: a no-op, same version
+      // Turning on needs a drive that is still connected; turning off is always allowed. Nothing is proposed or uploaded.
+      if (body.keep_in_sync && !sync.connection_live) throw problem(409, "This drive is no longer connected.", { code: "not_connected" });
+      sync.keep_in_sync = body.keep_in_sync;
+      sync.version += 1;
+      return sync;
+    }),
   getSync: async (shipmentId) => {
     await respond(undefined);
     requirePermission("trade:read");
+    refreshLive();
     return structuredClone({ syncs: syncs.filter((s) => s.shipment_id === shipmentId) });
   },
   importFile: async (body, opts = {}) => {
@@ -251,6 +273,7 @@ export function registerDriveMockOps(): void {
   });
   defineMockOp("browse_drive", ({ path, query }) => drivesMock.browse(path!.connection_id, { folderId: query?.folder_id, pageToken: query?.page_token }));
   defineMockOp("start_shipment_drive_sync", ({ path, body, idempotencyKey }) => drivesMock.startSync(path!.shipment_id, body!, { idempotencyKey: idempotencyKey || undefined }));
+  defineMockOp("update_shipment_drive_sync", ({ path, body, ifMatch }) => drivesMock.updateSync(path!.shipment_id, path!.sync_id, body!, ifMatch ?? ""));
   defineMockOp("get_shipment_drive_sync", ({ path }) => drivesMock.getSync(path!.shipment_id));
   defineMockOp("import_document_from_drive", ({ body, idempotencyKey }) => drivesMock.importFile(body!, { idempotencyKey: idempotencyKey || undefined }));
 }

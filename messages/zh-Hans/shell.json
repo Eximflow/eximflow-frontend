@@ -118,7 +118,8 @@
     "screening": "筛查",
     "shareLinks": "分享链接",
     "outsidePeople": "外部人员",
-    "guarantees": "担保"
+    "guarantees": "担保",
+    "commissions": "佣金"
   },
   "mobile": {
     "tabs": "手机主导航",
@@ -347,6 +348,16 @@
     "recordSave": "保存",
     "approve": "批准所选事项",
     "reject": "附原因拒绝"
+  },
+  "credits": {
+    "earlyAccess": "早期体验期间免费。付费方案开始前，我们至少会提前 30 天通知您。",
+    "low": "AI 额度偏低：本月剩余 {amount}。",
+    "seeUsage": "查看用量",
+    "askMore": "申请更多",
+    "paused": "AI 已暂停：本月额度已用完。您仍可手动继续工作。",
+    "requestMore": "申请更多额度",
+    "requestSent": "申请已发送，等待审核",
+    "dismiss": "关闭此消息"
   },
   "connection": {
     "offline": "您已离线。您输入的内容将保留在此页面，并在网络恢复后保存。",

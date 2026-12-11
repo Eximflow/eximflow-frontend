@@ -181,7 +181,7 @@ describe("mock_same_shape_and_effects", () => {
     expect(page.items.map((c) => c.component_sku)).toEqual(["DYE-RR-195", "TEX-CPW-58"]);
     const dye = page.items[0];
     expect(dye.rows.map((r) => r.sales_order_ref)).toEqual(["SO-26-0042", "SO-26-0040"]); // SO-26-0042's first 40 are covered, so left out
-    expect(Object.keys(dye.rows[0]).sort()).toEqual(["bom_id", "bom_revision", "covered_qty", "id", "line_no", "need_by", "needs_review", "open_qty", "product_id", "product_sku", "required_qty", "review_reason", "reviewed_at", "sales_order_id", "sales_order_line_id", "sales_order_ref", "suggested_qty", "unit"]);
+    expect(Object.keys(dye.rows[0]).sort()).toEqual(["bom_id", "bom_revision", "component_name", "component_product_id", "component_sku", "covered_qty", "id", "line_no", "need_by", "needs_review", "open_qty", "product_id", "product_sku", "required_qty", "review_reason", "reviewed_at", "sales_order_id", "sales_order_line_id", "sales_order_ref", "suggested_qty", "unit"]);
     expect((await demandApi().page({ include_covered: true })).items[0].rows).toHaveLength(3);
     expect((await demandApi().page({ needs_review: true })).items.flatMap((c) => c.rows).every((r) => r.needs_review)).toBe(true);
     const first = await demandApi().page({ limit: 1 });

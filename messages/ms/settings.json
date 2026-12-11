@@ -2086,7 +2086,10 @@
       "approvalNote": "Simpanan pertama bagi penghantaran memerlukan kelulusan.",
       "again": "Simpan semula",
       "nothingToSave": "Belum ada dokumen muktamad untuk disimpan.",
-      "upToDateToast": "Semua yang muktamad sudah ada dalam pemacu anda."
+      "upToDateToast": "Semua yang muktamad sudah ada dalam pemacu anda.",
+      "staleToast": "Ini diubah di tempat lain. Tab ini kini menunjukkan tetapan semasa.",
+      "notConnected": "Pemacu ini tidak lagi disambungkan. Sambungkannya semula dalam Integrasi, kemudian simpan penghantaran ini sekali lagi.",
+      "disconnectedNote": "Disimpan ke {provider} · pemacu itu telah diputuskan"
     },
     "picker": {
       "none": "Belum ada pemacu disambungkan.",

@@ -12,7 +12,8 @@
     "requests": "Prórrogas y castigos",
     "incentivesLabel": "Incentivos y licencias",
     "claims": "Solicitudes",
-    "calendar": "Calendario de cumplimiento"
+    "calendar": "Calendario de cumplimiento",
+    "countdown": "Cuenta atrás"
   },
   "realisation": {
     "title": "Realización",
@@ -243,7 +244,8 @@
       "source": "fuente",
       "newTab": "(se abre en una pestaña nueva)",
       "detail": "Solicitado {actual} {unit}; límite {limit} {unit}"
-    }
+    },
+    "openedOne": "Se muestra la solicitud que abriste."
   },
   "incentive": {
     "title": "Incentivos",
@@ -567,5 +569,81 @@
     },
     "alreadyCurrentMonth": "Este archivo ya es la versión actual de {month}.",
     "openRegistrations": "Abrir registros"
+  },
+  "countdown": {
+    "title": "Cuenta atrás de los ingresos de exportación",
+    "asOf": "Al {date}",
+    "customer": "Cliente",
+    "bankCode": "Código del banco",
+    "bankAdvice": "aviso del banco",
+    "outstanding": "Pendiente",
+    "invoiced": "Facturado",
+    "received": "Recibido",
+    "awaitingProof": "Pendiente de comprobante",
+    "due": "Realizar antes del",
+    "nextStep": "Siguiente paso",
+    "risk": "Riesgo",
+    "missing": "Falta: {step}",
+    "none": "Aún no hay",
+    "daysLeft": "{count, plural, one {Queda # día} other {Quedan # días}}",
+    "daysOverdue": "{count, plural, one {# día de retraso} other {# días de retraso}}",
+    "band": {
+      "ok": "En plazo",
+      "due_soon": "Vence pronto",
+      "overdue": "Vencido",
+      "caution": "Riesgo de lista de precaución",
+      "no_due_date": "Aún sin fecha de vencimiento"
+    },
+    "bandFilter": "Filtrar por nivel de riesgo",
+    "clearFilters": "Quitar filtros",
+    "next": {
+      "add_invoice": "Añadir la factura",
+      "collect_payment": "Cobrar el pago",
+      "get_bank_advice": "Obtener el aviso del banco",
+      "complete_stage": "Completar el siguiente paso",
+      "request_extension": "Pedir más plazo al banco"
+    },
+    "mapAdvice": "Vincular el {advice} ({term})",
+    "openDetails": "Abrir detalles",
+    "drawerTitle": "Detalles de {term} {number}",
+    "openShippingBill": "Abrir {term}",
+    "chain": "Cadena",
+    "step": {
+      "done": "Hecho",
+      "partial": "Hecho en parte",
+      "missing": "Falta",
+      "not_yet": "Aún no"
+    },
+    "basis": {
+      "extension": "Vencimiento según la prórroga del banco",
+      "realisation_record": "Vencimiento según el registro de realización",
+      "invoice_date": "Vencimiento según la fecha de la factura"
+    },
+    "realisationRecord": "Registro de realización",
+    "requests": "Solicitudes",
+    "requestKind": {
+      "extension": "Prórroga",
+      "write_off": "Castigo",
+      "reduction": "Reducción de valor"
+    },
+    "draft": {
+      "extension": "Preparar prórroga",
+      "write_off": "Preparar castigo",
+      "reduction": "Preparar reducción de valor"
+    },
+    "openRequest": "Abrir la solicitud {ref}",
+    "emptyTitle": "No hay registros abiertos de {term}",
+    "emptyBody": "Todo {term} está realizado.",
+    "noMatchTitle": "Ningún registro de {term} coincide",
+    "noMatchBody": "Quita los filtros para ver todos los registros abiertos de {term}.",
+    "truncated": "Se muestran los 2.000 registros abiertos de {term} más antiguos",
+    "noCautionRule": "Tu paquete de país aún no tiene un umbral confirmado para la lista de precaución, así que los vencidos aparecen como vencidos.",
+    "ruleSource": "Fuente de la regla",
+    "newTab": "(se abre en una pestaña nueva)",
+    "notVerified": "Aún sin confirmar por un experto",
+    "completeStage": "Completar {stage}",
+    "invoiceDraftNote": "{count, plural, one {Este borrador cubre # factura del documento.} other {Este borrador cubre # facturas del documento.}}",
+    "missingStepSr": "Siguiente paso que falta",
+    "applyFilters": "Aplicar filtros"
   }
 }

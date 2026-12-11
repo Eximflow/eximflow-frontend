@@ -22,4 +22,8 @@ export const proceedsHttp: ProceedsApi = {
   updateRequest: (id, body, version) => callOp("update_realisation_request", { path: { realisation_request_id: id }, body, ifMatch: etagFor(version) }),
   draftRequestLetter: (id) => callOp("draft_realisation_request_letter", { path: { realisation_request_id: id } }),
   sendRequest: (id, body, version) => callOp("send_realisation_request", { path: { realisation_request_id: id }, body, ifMatch: etagFor(version) }),
+  // --- #353 countdown
+  exportProceeds: (query) => callOp("list_export_proceeds", { query }),
+  exportProceedsDetail: (id) => callOp("get_export_proceeds", { path: { declaration_id: id } }),
+  // --- end #353
 };

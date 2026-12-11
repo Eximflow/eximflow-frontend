@@ -328,5 +328,38 @@
       "none": "Không cần quy đổi; mọi số tiền đều bằng {base}.",
       "missing": "Chưa có tỷ giá niêm yết cho {currencies}: các khoản này không được quy đổi."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Tiền đang có rủi ro",
+    "loading": "Đang tải tiền đang có rủi ro",
+    "total": "Tổng số tiền có rủi ro",
+    "totalSelected": "Tổng của các loại đã chọn",
+    "recovered": "Đã thu hồi từ {date}",
+    "recoveredSelected": "Đã thu hồi từ {date} (các loại đã chọn)",
+    "recoveredCard": "Đã thu hồi trong năm nay",
+    "asOf": "Tính đến {date}",
+    "lastChecked": "Kiểm tra lần cuối {when}",
+    "items": "{count, plural, one {# mục} other {# mục}}",
+    "seeAll": "Xem tất cả",
+    "checkAgain": "Kiểm tra lại",
+    "checking": "Đang kiểm tra…",
+    "checked": "Đã kiểm tra lại",
+    "kindsLabel": "Lọc theo loại",
+    "kindsAll": "Tất cả",
+    "nothingTitle": "Hiện không có khoản nào có rủi ro",
+    "nothingBody": "Kiểm tra lần cuối {when}.",
+    "nothingKindTitle": "Không có mục nào thuộc loại này",
+    "nothingKindClear": "Hiện tất cả các loại",
+    "due": {
+      "overdue": "{count, plural, one {Quá hạn # ngày} other {Quá hạn # ngày}}",
+      "today": "Đến hạn hôm nay",
+      "upcoming": "{count, plural, one {Còn # ngày} other {Còn # ngày}}"
+    },
+    "firstFlagged": "Được đánh dấu lần đầu {date}",
+    "next": "Bước tiếp theo: {action}",
+    "notConverted": "Chưa quy đổi",
+    "record": "Mở bản ghi",
+    "truncated": "Đang hiển thị {shown} mục lớn nhất trong {count} mục",
+    "listLabel": "Các mục có rủi ro"
   }
 }

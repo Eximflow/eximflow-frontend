@@ -118,7 +118,8 @@
   "screening": "Sàng lọc",
   "shareLinks": "Liên kết chia sẻ",
   "outsidePeople": "Người bên ngoài",
-  "guarantees": "Bảo lãnh"
+  "guarantees": "Bảo lãnh",
+  "commissions": "Hoa hồng"
  },
  "mobile": {
   "tabs": "Thanh điều hướng chính trên điện thoại",
@@ -347,6 +348,16 @@
   "recordSave": "Lưu",
   "approve": "Phê duyệt mục đã chọn",
   "reject": "Từ chối và nêu lý do"
+ },
+ "credits": {
+  "earlyAccess": "Miễn phí trong thời gian truy cập sớm. Chúng tôi sẽ báo trước ít nhất 30 ngày trước khi các gói trả phí bắt đầu.",
+  "low": "Tín dụng AI sắp hết: tháng này còn {amount}.",
+  "seeUsage": "Xem mức sử dụng",
+  "askMore": "Xin thêm",
+  "paused": "AI đang tạm dừng: tín dụng của tháng này đã hết. Bạn vẫn có thể làm việc thủ công.",
+  "requestMore": "Xin thêm tín dụng",
+  "requestSent": "Đã gửi yêu cầu, đang chờ xem xét",
+  "dismiss": "Đóng thông báo này"
  },
  "connection": {
   "offline": "Bạn đang ngoại tuyến. Những gì bạn nhập sẽ được giữ trên trang này và lưu khi kết nối trở lại.",
