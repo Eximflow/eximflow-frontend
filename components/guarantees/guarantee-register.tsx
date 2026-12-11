@@ -38,12 +38,14 @@ export function GuaranteeRegister() {
   // `guarantees` is not in the contract's ViewPage enum yet, so saved views stay hidden on this page (savedViewsSupported).
   const listOptions = {
     page: "guarantees",
-    fields: [...fields, { id: "expiring", label: t("guarantees.register.expiring"), type: "enum" as const, options: [{ value: "30", label: t("guarantees.register.expiring") }], value: (g: BankGuarantee) => (isLive(g.status) && g.days_to_expiry <= 30 ? "30" : "") }],
+    fields: [...fields, { id: "expiring", label: t("guarantees.register.expiring"), type: "enum" as const, options: [{ value: "30", label: t("guarantees.register.expiring") }], value: (g: BankGuarantee) => (isLive(g.status) && g.days_to_expiry >= 0 && g.days_to_expiry <= 30 ? "30" : "") }],
     quickFilters: quick,
     defaults: { sort: [{ id: "expiry", desc: false }] },
   };
   const list = useListState<BankGuarantee>(listOptions);
-  const q = useBankGuarantees({ limit: 200 });
+  // Expiring soon is also asked of the server (still in force, expiry from today to 30 days out), like the backend's rule.
+  const expiringOnly = list.quick.includes("expiring");
+  const q = useBankGuarantees({ limit: 200, ...(expiringOnly ? { expiring_within_days: 30 } : {}) });
   const rows = useMemo(() => list.apply(q.items, { search: (g) => [g.our_ref, g.bank_ref, counterpartyOf(g), g.issuing_bank_name, g.notes].filter(Boolean).join(" ") }), [list, q.items]);
 
   const columns = useMemo<TableColumn<BankGuarantee>[]>(
@@ -111,7 +113,7 @@ export function GuaranteeRegister() {
                   <MoneyText value={{ amount: g.current_amount, currency: g.currency }} className="shrink-0 text-[13px]" />
                 </span>
                 <span className="truncate text-[13px] text-ink-2">
-                  {t(`guarantees.direction.${g.direction}`)} · {t(`guarantees.purpose.${g.purpose}`)} · {counterpartyOf(g)}
+                  {[t(`guarantees.direction.${g.direction}`), t(`guarantees.purpose.${g.purpose}`), counterpartyOf(g)].filter(Boolean).join(" · ")}
                 </span>
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12.5px] text-ink-3">
                   <StatusText tone={STATUS_TONE[g.status]}>{t(`guarantees.status.${g.status}`)}</StatusText>

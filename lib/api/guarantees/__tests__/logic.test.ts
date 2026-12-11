@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { allowedEventKinds, allowedTransitions, countdownTone, createIssues, linkFields, transitionNeedsReason } from "../logic";
+import type { GuaranteeEvent } from "../types";
+import { allowedEventKinds, pendingClaims, allowedTransitions, countdownTone, createIssues, linkFields, transitionNeedsReason } from "../logic";
 
 describe("guarantee logic", () => {
   it("tones the countdown: warn within 30 days, block within 7, only while in force", () => {
@@ -19,6 +20,16 @@ describe("guarantee logic", () => {
     expect(allowedEventKinds({ status: "active", events: [] })).toEqual(["reduction", "claim", "extension", "release"]);
     expect(allowedEventKinds({ status: "draft", events: [] })).toEqual([]);
     expect(allowedEventKinds({ status: "expired", events: [] })).toEqual([]);
+  });
+
+  it("counts pending claims net of settled ones, never below zero", () => {
+    const claim = (result: "pending" | "paid" | "refused") => ({ kind: "claim", result }) as GuaranteeEvent;
+    expect(pendingClaims([claim("pending"), claim("pending")])).toBe(2);
+    expect(pendingClaims([claim("pending"), claim("paid")])).toBe(0);
+    expect(pendingClaims([claim("pending"), claim("pending"), claim("refused")])).toBe(1);
+    expect(pendingClaims([claim("paid"), claim("refused")])).toBe(0);
+    expect(allowedEventKinds({ status: "expired", events: [claim("pending"), claim("paid")] })).toEqual([]);
+    expect(allowedEventKinds({ status: "expired", events: [claim("pending")] })).toEqual(["claim"]);
   });
 
   it("flags what is missing on the new form, and sends one link only", () => {

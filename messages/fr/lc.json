@@ -947,7 +947,7 @@
       "issueDate": "Date d'émission",
       "expiryDate": "Date d'échéance",
       "claimEnd": "Fin du délai de réclamation",
-      "claimEndHint": "Le dernier jour où une réclamation peut être faite, s'il est postérieur à l'échéance.",
+      "claimEndHint": "Le dernier jour où une réclamation peut être faite.",
       "weApplicant": "Donneur d'ordre (nous)",
       "theirBeneficiary": "Bénéficiaire",
       "theirApplicant": "Donneur d'ordre",
@@ -963,6 +963,7 @@
       "draftHint": "L'activation est une étape distincte sur la garantie, une fois la banque l'a émise.",
       "save": "Enregistrer en brouillon",
       "created": "Garantie {ref} enregistrée",
+      "createdNoRef": "Garantie enregistrée",
       "amount": "Montant"
     },
     "issues": {

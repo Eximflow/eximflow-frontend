@@ -947,7 +947,7 @@
       "issueDate": "Ausstellungsdatum",
       "expiryDate": "Ablaufdatum",
       "claimEnd": "Anspruchsfrist endet",
-      "claimEndHint": "Der letzte Tag, an dem ein Anspruch erhoben werden kann, falls nach dem Ablauf.",
+      "claimEndHint": "Der letzte Tag, an dem ein Anspruch erhoben werden kann.",
       "weApplicant": "Auftraggeber (wir)",
       "theirBeneficiary": "Begünstigter",
       "theirApplicant": "Auftraggeber",
@@ -963,6 +963,7 @@
       "draftHint": "Das Aktivieren ist ein eigener Schritt an der Garantie, sobald die Bank sie ausgestellt hat.",
       "save": "Als Entwurf speichern",
       "created": "Garantie {ref} erfasst",
+      "createdNoRef": "Garantie erfasst",
       "amount": "Betrag"
     },
     "issues": {

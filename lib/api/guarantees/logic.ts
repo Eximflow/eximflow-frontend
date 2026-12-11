@@ -30,7 +30,12 @@ export const allowedTransitions = (s: GuaranteeStatus): readonly GuaranteeTransi
 export const transitionNeedsReason = (to: GuaranteeTransition) => to === "cancelled";
 
 /** Claims on a guarantee that haven't been settled yet (a lapsed guarantee takes only their result). */
-export const pendingClaims = (events: readonly GuaranteeEvent[] = []) => events.filter((e) => e.kind === "claim" && e.result === "pending").length;
+export const pendingClaims = (events: readonly GuaranteeEvent[] = []) => {
+  const claims = events.filter((e) => e.kind === "claim");
+  const pending = claims.filter((e) => e.result === "pending").length;
+  const settled = claims.filter((e) => e.result === "paid" || e.result === "refused").length;
+  return Math.max(pending - settled, 0);
+};
 
 /** What the person can record now. */
 export function allowedEventKinds(g: { status: GuaranteeStatus; events?: readonly GuaranteeEvent[] }): GuaranteeEventKind[] {

@@ -6,6 +6,7 @@ import { Providers } from "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core/config";
 import { ApiError } from "@/lib/api/core/errors";
 import { setCurrentDemo } from "@/lib/auth/demo";
+import { callOp } from "@/lib/api/core/ops";
 import { guaranteesMock, resetGuaranteeDb } from "@/lib/api/guarantees";
 
 let search = "";
@@ -135,48 +136,98 @@ describe("GTE-02 guarantee record (#146)", () => {
 
   it("ac4_files_and_comments_use_the_bank_guarantee_subject", async () => {
     search = "tab=files";
+    const user = userEvent.setup();
     const id = await open("BG-ADV-0007");
     await screen.findAllByText("BG-ADV-0007");
     expect(await screen.findByText(/Drop files here or choose files/)).toBeTruthy();
-    expect(await screen.findByPlaceholderText(/Add a note/)).toBeTruthy();
-    expect(id).toBeTruthy();
+    const box = await screen.findByPlaceholderText(/Add a note/);
+    await user.type(box, "Bank asked for the signed draft");
+    await user.click(screen.getByRole("button", { name: "Post" }));
+    const forSubject = async (subject_id: string) => ((await callOp("list_comments", { query: { subject_type: "bank_guarantee", subject_id } })) as { items: { body: string; subject_type: string; subject_id: string }[] }).items;
+    await waitFor(async () => expect(await forSubject(id)).toContainEqual(expect.objectContaining({ body: "Bank asked for the signed draft", subject_type: "bank_guarantee", subject_id: id })));
+    expect((await forSubject(id)).every((c) => c.subject_type === "bank_guarantee" && c.subject_id === id)).toBe(true);
+    const files = (await callOp("list_files", { query: { subject_type: "bank_guarantee", subject_id: id } })) as { items: unknown[] };
+    expect(files.items.every((f) => (f as { subject_type: string; subject_id: string }).subject_type === "bank_guarantee" && (f as { subject_id: string }).subject_id === id)).toBe(true);
   });
 
-  it("ac5_unknown_id_shows_an_error_and_loading_precedes_the_record", async () => {
+  it("ac5_shows_loading_then_the_record", async () => {
+    let release: () => void = () => {};
+    const real = guaranteesMock.get;
+    vi.spyOn(guaranteesMock, "get").mockImplementation((gid) => new Promise((resolve) => (release = () => resolve(real(gid)))));
+    const id = await idOf("BG-ADV-0007");
+    render(<Providers><GuaranteeRecord id={id} /></Providers>);
+    expect(await screen.findByRole("status", { name: /loading/i })).toBeTruthy();
+    expect(screen.queryByText("Terms")).toBeNull();
+    release();
+    expect(await screen.findByText("Terms")).toBeTruthy();
+  });
+
+  it("ac5_unknown_id_shows_the_not_found_message", async () => {
     render(<Providers><GuaranteeRecord id="00000000-0000-4000-8000-000000000000" /></Providers>);
-    expect(await screen.findByText(/couldn't find that bank guarantee|Not found/i)).toBeTruthy();
+    expect(await screen.findByText(/We couldn't find that bank guarantee/)).toBeTruthy();
   });
 
   it("ac5_no_access_without_finance_read", async () => {
-    vi.spyOn(guaranteesMock, "get").mockRejectedValueOnce(new ApiError({ title: "Forbidden", status: 403, detail: "Your role doesn't allow this." }));
+    vi.spyOn(guaranteesMock, "get").mockRejectedValueOnce(new ApiError({ title: "Forbidden", status: 403, detail: "raw server detail that must not show" }));
     render(<Providers><GuaranteeRecord id="g" /></Providers>);
-    expect(await screen.findByText(/access|allow/i)).toBeTruthy();
+    expect(await screen.findByText(/You don't have access to this/i)).toBeTruthy();
+    expect(screen.queryByText(/raw server detail/)).toBeNull();
   });
 });
 
 describe("GTE-01 create drawer maps server errors to fields (#146)", () => {
-  it("ac2_linked_record_invalid_lands_on_the_link_field", async () => {
+  async function fillDrawer(dates: { issue: string; expiry: string; claimEnd?: string }, withLink = true) {
     search = "new=1";
     const user = userEvent.setup();
-    vi.spyOn(guaranteesMock, "create").mockRejectedValueOnce(problem(422, "linked_record_invalid", "Link the guarantee to at most one order, letter of credit or customs record, and pick one that exists."));
     render(<Providers><GuaranteeRegister /></Providers>);
     const dlg = await screen.findByRole("dialog");
     await user.type(within(dlg).getByRole("textbox", { name: /Amount/ }), "5000");
-    const pick = async (label: RegExp, option: string, query?: string) => {
-      const box = within(dlg).getByRole("combobox", { name: label });
-      await user.click(box);
-      if (query) await user.type(box, query);
+    const pick = async (label: RegExp, option: string) => {
+      await user.click(within(dlg).getByRole("combobox", { name: label }));
       await user.click(await screen.findByRole("option", { name: new RegExp(option) }));
     };
-    await pick(/Applicant \(us\)/, "Meridian");
+    await pick(/Applicant \(us\)/, "Synthetic Exports");
     await pick(/^Beneficiary/, "Savannah");
     await pick(/Issuing bank/, "Harbour");
-    await pick(/Secures/, "Letter of credit");
-    await pick(/Linked record/, "GPB");
+    if (withLink) {
+      await pick(/Secures/, "Letter of credit");
+      await pick(/Linked record/, "GPB");
+    }
     const date = (label: RegExp, v: string) => user.type(within(dlg).getByLabelText(label), v);
-    await date(/Issue date/, "2026-12-01");
-    await date(/^Expiry date/, "2027-03-31");
+    await date(/Issue date/, dates.issue);
+    await date(/^Expiry date/, dates.expiry);
+    if (dates.claimEnd) await date(/Claim period ends/, dates.claimEnd);
+    return { user, dlg };
+  }
+
+  it("ac2_linked_record_invalid_lands_on_the_link_field", async () => {
+    vi.spyOn(guaranteesMock, "create").mockRejectedValueOnce(problem(422, "linked_record_invalid", "Link the guarantee to at most one order, letter of credit or customs record, and pick one that exists."));
+    const { user, dlg } = await fillDrawer({ issue: "2026-12-01", expiry: "2027-03-31" });
     await user.click(within(dlg).getByRole("button", { name: "Save as draft" }));
     expect(await within(dlg).findByText(/at most one order, letter of credit or customs record/)).toBeTruthy();
+  });
+
+  it("ac2_claim_period_before_issue_lands_on_the_claim_period_field", async () => {
+    vi.spyOn(guaranteesMock, "create").mockRejectedValueOnce(problem(422, "claim_period_before_issue", "The claim period can't end before the issue date."));
+    const { user, dlg } = await fillDrawer({ issue: "2026-12-01", expiry: "2027-03-31", claimEnd: "2027-04-30" }, false);
+    await user.click(within(dlg).getByRole("button", { name: "Save as draft" }));
+    const msg = await within(dlg).findByText("The claim period can't end before the issue date.");
+    const field = within(dlg).getByLabelText(/Claim period ends/).closest("[data-field], div")!.parentElement as HTMLElement;
+    expect(field.contains(msg) || within(dlg).getByLabelText(/Claim period ends/).getAttribute("aria-describedby")?.includes(msg.id)).toBe(true);
+  });
+
+  it("ac2_an_expiry_before_the_issue_date_is_caught_in_the_form_before_any_request", async () => {
+    const create = vi.spyOn(guaranteesMock, "create");
+    const { user, dlg } = await fillDrawer({ issue: "2026-12-01", expiry: "2026-11-01" }, false);
+    await user.click(within(dlg).getByRole("button", { name: "Save as draft" }));
+    expect(await within(dlg).findByText("The expiry date can't be before the issue date.")).toBeTruthy();
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it("ac2_a_guarantee_saved_without_a_reference_says_so_in_the_toast", async () => {
+    const { user, dlg } = await fillDrawer({ issue: "2026-12-01", expiry: "2027-03-31" }, false);
+    await user.click(within(dlg).getByRole("button", { name: "Save as draft" }));
+    expect(await screen.findByText("Guarantee recorded")).toBeTruthy();
+    expect(screen.queryByText(/Guarantee BG-/)).toBeNull();
   });
 });

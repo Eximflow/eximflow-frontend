@@ -88,9 +88,16 @@ export function resetGuaranteeDb(): void {
 
 const fmt = (n: number | string) => Number(n).toFixed(2);
 
+/** What a claim may still draw, like the backend's outstanding_amount: replay the events oldest first; a reduction sets the new amount, a paid claim draws from it. */
 const amountNow = (r: Rec): string => {
-  const lows = r.events.filter((e) => e.kind === "reduction" && e.amount).map((e) => Number(e.amount));
-  return lows.length ? fmt(Math.min(...lows)) : fmt(r.g.amount);
+  let now = Number(r.g.amount);
+  const ordered = [...r.events].sort((a, b) => a.on_date.localeCompare(b.on_date) || a.created_at.localeCompare(b.created_at));
+  for (const e of ordered) {
+    if (e.amount == null) continue;
+    if (e.kind === "reduction") now = Math.min(now, Number(e.amount));
+    else if (e.kind === "claim" && e.result === "paid") now = Math.max(now - Number(e.amount), 0);
+  }
+  return fmt(now);
 };
 
 function linkOf(g: Rec["g"]): BankGuarantee["linked"] {
@@ -176,7 +183,7 @@ export const guaranteesMock: GuaranteesApi = {
       let rows = state.map(read);
       if (query.direction) rows = rows.filter((g) => g.direction === query.direction);
       if (query.status) rows = rows.filter((g) => g.status === query.status);
-      if (query.expiring_within_days != null) rows = rows.filter((g) => isLive(g.status) && g.days_to_expiry <= query.expiring_within_days!);
+      if (query.expiring_within_days != null) rows = rows.filter((g) => isLive(g.status) && g.days_to_expiry >= 0 && g.days_to_expiry <= query.expiring_within_days!);
       if (query.linked_record) rows = rows.filter((g) => g.linked?.id === query.linked_record);
       rows.sort((a, b) => b.created_at.localeCompare(a.created_at));
       return mockPage(rows, { cursor: query.cursor, limit: query.limit ?? undefined });
@@ -204,7 +211,7 @@ export const guaranteesMock: GuaranteesApi = {
         applicant_id: body.applicant_id,
         beneficiary_id: body.beneficiary_id,
         issuing_bank_id: body.issuing_bank_id,
-        our_ref: body.our_ref ?? `BG-${String(SEQ.n + 100).padStart(4, "0")}`,
+        our_ref: body.our_ref || null,
         bank_ref: body.bank_ref ?? null,
         sales_order_id: body.sales_order_id ?? null,
         purchase_order_id: body.purchase_order_id ?? null,

@@ -947,7 +947,7 @@
       "issueDate": "Issue date",
       "expiryDate": "Expiry date",
       "claimEnd": "Claim period ends",
-      "claimEndHint": "The last day a claim can be made, if later than expiry.",
+      "claimEndHint": "The last day a claim can be made.",
       "weApplicant": "Applicant (us)",
       "theirBeneficiary": "Beneficiary",
       "theirApplicant": "Applicant",
@@ -963,6 +963,7 @@
       "draftHint": "Activating it is a separate step on the guarantee, once the bank has issued it.",
       "save": "Save as draft",
       "created": "Guarantee {ref} recorded",
+      "createdNoRef": "Guarantee recorded",
       "amount": "Amount"
     },
     "issues": {

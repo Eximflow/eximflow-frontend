@@ -947,7 +947,7 @@
       "issueDate": "Fecha de emisión",
       "expiryDate": "Fecha de vencimiento",
       "claimEnd": "Fin del plazo de reclamación",
-      "claimEndHint": "El último día en que se puede reclamar, si es posterior al vencimiento.",
+      "claimEndHint": "El último día en que se puede reclamar.",
       "weApplicant": "Ordenante (nosotros)",
       "theirBeneficiary": "Beneficiario",
       "theirApplicant": "Ordenante",
@@ -963,6 +963,7 @@
       "draftHint": "Activarla es un paso aparte en la garantía, una vez que el banco la haya emitido.",
       "save": "Guardar como borrador",
       "created": "Garantía {ref} registrada",
+      "createdNoRef": "Garantía registrada",
       "amount": "Importe"
     },
     "issues": {

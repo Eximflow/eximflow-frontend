@@ -29,5 +29,13 @@ test.describe("bank guarantees", () => {
     await expect(dialog).toHaveCount(0);
     await expect(page.getByText("Reduced").first()).toBeVisible();
     await expect(page.getByText(/15,000/).first()).toBeVisible();
+    await page.getByRole("button", { name: "Cancel guarantee" }).click();
+    const cancel = page.getByRole("dialog", { name: "Cancel guarantee" });
+    await cancel.getByRole("button", { name: "Cancel guarantee" }).click();
+    await expect(cancel.getByText("Say why.")).toBeVisible();
+    await cancel.getByRole("textbox", { name: /Reason/ }).fill("Order cancelled");
+    await cancel.getByRole("button", { name: "Cancel guarantee" }).click();
+    await expect(cancel).toHaveCount(0);
+    await expect(page.getByText("Cancelled").first()).toBeVisible();
   });
 });

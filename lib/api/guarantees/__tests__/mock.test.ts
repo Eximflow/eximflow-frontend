@@ -48,7 +48,19 @@ describe("guarantees mock follows the backend's rules", () => {
     expect((await api.list({ direction: "received" })).items.every((g) => g.direction === "received")).toBe(true);
     const soon = await api.list({ expiring_within_days: 30 });
     expect(soon.items.length).toBeGreaterThan(0);
-    expect(soon.items.every((g) => (g.status === "active" || g.status === "reduced") && g.days_to_expiry <= 30)).toBe(true);
+    expect(soon.items.every((g) => (g.status === "active" || g.status === "reduced") && g.days_to_expiry >= 0 && g.days_to_expiry <= 30)).toBe(true);
+  });
+
+  it("the expiring filter leaves out a guarantee that is already past its expiry", async () => {
+    const g = await api.create({ ...base(), issue_date: "2020-01-01", expiry_date: "2020-06-30" });
+    await api.transition(g.id, { to: "active" }, g.version);
+    expect((await api.list({})).items.find((x) => x.id === g.id)!.days_to_expiry).toBeLessThan(0);
+    expect((await api.list({ expiring_within_days: 30 })).items.some((x) => x.id === g.id)).toBe(false);
+  });
+
+  it("keeps our reference empty when none is given", async () => {
+    expect((await api.create(base())).our_ref).toBeNull();
+    expect((await api.create({ ...base(), our_ref: "BG-MINE" })).our_ref).toBe("BG-MINE");
   });
 
   it("creates a draft; linked_record_invalid for two links or an unknown one", async () => {
@@ -57,6 +69,20 @@ describe("guarantees mock follows the backend's rules", () => {
     expect(g.linked).toMatchObject({ type: "lc" });
     expect(await code(api.create({ ...base(), lc_id: LINK_DIRECTORY.lc_id[0]!.id, sales_order_id: LINK_DIRECTORY.sales_order_id[0]!.id }))).toBe("linked_record_invalid");
     expect(await code(api.create({ ...base(), purchase_order_id: "00000000-0000-4000-8000-000000000000" }))).toBe("linked_record_invalid");
+  });
+
+  it("a paid claim draws down the current amount, and later claims and reductions are checked against it", async () => {
+    const g = await active();
+    const c = await api.addEvent(g.id, { kind: "claim", on_date: "2027-01-10", amount: "10000", result: "paid" }, g.version);
+    expect(c.status).toBe("claimed");
+    expect(c.current_amount).toBe("20000.00");
+    expect(await code(api.addEvent(g.id, { kind: "claim", on_date: "2027-01-11", amount: "25000", result: "paid" }, c.version))).toBe("claim_exceeds_amount");
+    expect(await code(api.addEvent(g.id, { kind: "reduction", on_date: "2027-01-12", amount: "25000" }, c.version))).toBe("event_not_allowed");
+    const d = await active();
+    const r = await api.addEvent(d.id, { kind: "reduction", on_date: "2027-01-05", amount: "25000" }, d.version);
+    const p = await api.addEvent(d.id, { kind: "claim", on_date: "2027-01-10", amount: "5000", result: "paid" }, r.version);
+    expect(p.current_amount).toBe("20000.00");
+    expect(await code(api.addEvent(d.id, { kind: "claim", on_date: "2027-01-11", amount: "21000", result: "pending" }, p.version))).toBe("claim_exceeds_amount");
   });
 
   it("validates dates and parties like the API", async () => {

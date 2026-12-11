@@ -98,7 +98,8 @@ export function NewGuaranteeDrawer({ onClose, onCreated }: { onClose: () => void
         notes: notes.trim() || null,
         ...linkFields(linkKind || null, linkId),
       });
-      toast(t("guarantees.create.created", { ref: g.our_ref ?? g.bank_ref ?? "" }), { tone: "ok" });
+      const ref = g.our_ref ?? g.bank_ref;
+      toast(ref ? t("guarantees.create.created", { ref }) : t("guarantees.create.createdNoRef"), { tone: "ok" });
       onCreated(g);
     } catch (err) {
       const field = FIELD_OF_CODE[errorCode(err) ?? ""];
