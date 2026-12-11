@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "Simpan perubahan",
+    "saving": "Menyimpan…",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "back": "Kembali",
+    "edit": "Ubah",
+    "create": "Buat",
+    "archive": "Arsipkan",
+    "restore": "Pulihkan",
+    "delete": "Hapus",
+    "retry": "Coba lagi",
+    "reload": "Muat ulang",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "open": "Buka",
+    "more": "Lainnya",
+    "showMore": "Tampilkan lainnya",
+    "showLess": "Tampilkan lebih sedikit",
+    "loadMore": "Muat lainnya",
+    "clearFilters": "Hapus filter",
+    "discard": "Buang perubahan",
+    "keepEditing": "Lanjutkan mengedit",
+    "signOut": "Keluar"
+  },
+  "values": {
+    "notStated": "Belum dicantumkan",
+    "hiddenForRole": "Disembunyikan untuk peran Anda",
+    "none": "Tidak ada",
+    "yes": "Ya",
+    "no": "Tidak",
+    "unknown": "Tidak diketahui"
+  },
+  "states": {
+    "loading": "Memuat…",
+    "empty": "Belum ada apa-apa di sini",
+    "noResults": "Tidak ada hasil yang cocok dengan filter ini",
+    "offline": "Anda sedang luring. Perubahan akan disinkronkan saat koneksi kembali.",
+    "reconnecting": "Menyambung ulang…",
+    "live": "Langsung",
+    "archived": "Diarsipkan",
+    "aiOff": "AI dinonaktifkan untuk ruang kerja ini"
+  },
+  "errors": {
+    "title": "Terjadi kesalahan",
+    "network": "EximFlow tidak dapat dijangkau. Periksa koneksi Anda lalu coba lagi.",
+    "unauthenticated": "Sesi Anda telah berakhir. Masuk lagi untuk melanjutkan.",
+    "forbidden": "Peran Anda tidak mengizinkan ini. Minta akses kepada admin.",
+    "costs_hidden": "Peran Anda tidak dapat melihat biaya pemasok.",
+    "not_found": "Data ini tidak ada atau sudah dihapus.",
+    "has_dependents": "Data ini masih dipakai oleh pekerjaan yang terbuka. Selesaikan atau pindahkan pekerjaan itu terlebih dahulu.",
+    "archived": "Data ini sudah diarsipkan. Pulihkan untuk mengubahnya.",
+    "ai_disabled": "Fitur AI ini dinonaktifkan untuk ruang kerja Anda.",
+    "conflict": "Ini bertentangan dengan status data saat ini. Muat ulang lalu coba lagi.",
+    "precondition_failed": "Orang lain mengubah data ini saat Anda sedang mengedit. Tinjau versi mereka, lalu simpan lagi.",
+    "precondition_required": "Muat ulang data ini sebelum mengubahnya.",
+    "validation": "Ada beberapa kolom yang perlu diperiksa.",
+    "too_large": "Berkas ini terlalu besar.",
+    "rate_limited": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
+    "unavailable": "Layanan yang terhubung tidak merespons. Coba lagi dalam satu menit.",
+    "server": "EximFlow mengalami gangguan di sisi kami. Coba lagi dalam satu menit.",
+    "unknown": "Terjadi kesalahan. Coba lagi.",
+    "reference": "Referensi {traceId}",
+    "conflictVersion": "Versi {version} adalah yang terbaru."
+  },
+  "time": {
+    "now": "sekarang",
+    "overdue": "Terlambat",
+    "missed": "Terlewat {duration}",
+    "inDuration": "dalam {duration}",
+    "agoDuration": "{duration} yang lalu"
+  },
+  "count": {
+    "items": "{count, plural, =0 {Tidak ada item} other {# item}}",
+    "selected": "{count, plural, other {# dipilih}}"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistem",
+    "light": "Terang",
+    "dark": "Gelap"
+  },
+  "density": {
+    "label": "Kerapatan baris",
+    "comfortable": "Longgar",
+    "compact": "Ringkas"
+  },
+  "language": {
+    "label": "Bahasa"
+  },
+  "permission": {
+    "hidden": "Disembunyikan untuk peran Anda",
+    "noAccess": "Anda tidak memiliki akses ke ini",
+    "askAdmin": "Minta admin ruang kerja untuk mengubah peran Anda."
+  },
+  "stream": {
+    "connected": "Pembaruan langsung aktif",
+    "connecting": "Menghubungkan…",
+    "reconnecting": "Menyambung ulang…",
+    "offline": "Pembaruan langsung dijeda",
+    "attention": {
+      "approval": "Persetujuan baru menunggu: {title}",
+      "approvalGeneric": "Persetujuan baru menunggu",
+      "reset": "Pembaruan langsung sudah terkini. Halaman telah dimuat ulang."
+    },
+    "view": "Lihat"
+  },
+  "format": {
+    "confident": "keyakinan {percent}%",
+    "baseEquivalent": "{amount} pada {rate} tanggal {date}",
+    "overdue": "terlambat {duration}",
+    "duration": {
+      "dh": "{d} hari {h} jam",
+      "d": "{d} hari",
+      "hm": "{h} jam {m} menit",
+      "m": "{m} menit"
+    },
+    "greeting": {
+      "morning": "Selamat pagi",
+      "afternoon": "Selamat siang",
+      "evening": "Selamat malam"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "{time} waktu Anda",
+    "fiscalYear": "TA {year}",
+    "fiscalYearSpan": "TA {start}–{end}"
+  }
+}
