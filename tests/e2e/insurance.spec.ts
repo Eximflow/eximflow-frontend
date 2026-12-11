@@ -17,7 +17,7 @@ test.describe("INS-01 insurance on the real API", () => {
     await as(page, "demo_finance");
     await page.goto("/settings/insurance?tab=declarations");
     await page.getByText("DEC-2026-0304").first().click();
-    const drawer = page.getByRole("dialog");
+    const drawer = page.getByRole("dialog", { name: /DEC-2026-0304/ });
     await expect(drawer).toContainText("34.63");
     await drawer.getByRole("button", { name: "Declare to insurer" }).click();
     await expect(drawer.getByRole("button", { name: "Record certificate" })).toBeVisible();
@@ -35,10 +35,11 @@ test.describe("INS-01 insurance on the real API", () => {
     await expect(page.getByRole("dialog", { name: "Declare a shipment" }).getByText("Estimate", { exact: true })).toBeVisible();
   });
 
-  test("a role without finance access sees Hidden for your role", async ({ page }) => {
+  test("a role without finance access cannot open insurance", async ({ page }) => {
     await as(page, "demo_viewer");
     await page.goto("/settings/insurance");
-    await expect(page.getByText("Hidden for your role")).toBeVisible();
+    // The shell's route guard (nav: finance:read) stops the role first; the screen's own state covers a direct embed.
+    await expect(page.getByText("Your role can’t open this page")).toBeVisible();
     await expect(page.getByRole("button", { name: "Add policy" })).toHaveCount(0);
   });
 
