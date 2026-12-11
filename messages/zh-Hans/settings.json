@@ -132,8 +132,8 @@
       "description": "两步验证、会话、登录方式、数据区域"
     },
     "billing": {
-      "label": "账单与套餐",
-      "description": "套餐、席位、用量和发票"
+      "label": "用量与额度",
+      "description": "AI 额度、本月用量和申请"
     },
     "purchasing": {
       "label": "采购",
@@ -324,7 +324,8 @@
       "scope": "适用范围",
       "valid": "有效期",
       "status": "状态",
-      "print": "印在单证上"
+      "print": "印在单证上",
+      "entity": "法人实体"
     },
     "status": {
       "active": "有效",
@@ -341,13 +342,15 @@
       "issuer": "签发机构",
       "scope": "适用范围",
       "print": "印在形式发票和发票上",
-      "notes": "备注"
+      "notes": "备注",
+      "entity": "法人实体"
     },
     "help": {
       "country": "通常为您的所在国；如在境外有分支机构或仓库，可添加其他国家。",
       "number": "请按证书上的样子填写。空格会被移除。",
       "scope": "如不适用于全公司，请填写某个港口、分支机构或产品组。",
-      "print": "有效期内，显示在贸易单证的卖方信息栏中。"
+      "print": "有效期内，显示在贸易单证的卖方信息栏中。",
+      "entity": "此登记备案所属的公司。"
     },
     "placeholders": {
       "issuer": "DGFT、IRS、FTA……",
@@ -368,7 +371,8 @@
       "title": "暂无登记备案",
       "body": "您的国家规则包要求填写 {names} 等编号。请添加它们，以便单证上打印这些编号。",
       "yourIds": "您的税号和贸易编号"
-    }
+    },
+    "addRex": "添加 REX 编号"
   },
   "bank": {
     "intro": "买方付款所用的账户。每种货币有一个默认账户，并印在该货币的形式发票和发票上。",
@@ -2226,6 +2230,75 @@
       "enabled": "线索来源已开启",
       "disabled": "线索来源已关闭",
       "archived": "线索来源已归档"
+    }
+  },
+  "credits": {
+    "intro": "本工作区的 AI 额度：剩余多少、如何使用，以及如何申请更多。",
+    "earlyAccess": "早期体验期间免费",
+    "amount": "{count, plural, other {{value} 点额度}}",
+    "balance": {
+      "title": "余额",
+      "left": "剩余 {amount}",
+      "cycle": "本月共 {amount} · {date}重置"
+    },
+    "state": {
+      "ok": "额度充足",
+      "low": "额度偏低",
+      "exhausted": "已用完：补充额度之前，AI 将暂停。您仍可手动继续工作。",
+      "exhaustedContinues": "已用完：AI 仍会继续运行，但超出的部分不在覆盖范围内。请申请更多额度来覆盖。",
+      "notMetered": "本工作区尚未开通额度。"
+    },
+    "request": {
+      "button": "申请更多额度",
+      "waiting": "申请 {reference} 等待审核"
+    },
+    "usage": {
+      "title": "本月用量",
+      "used": "已用 {amount}",
+      "byFeature": "按功能",
+      "byMeter": "按计量项",
+      "share": "占用量的 {percent}",
+      "colMeter": "计量项",
+      "colUsed": "用量",
+      "colCredits": "额度",
+      "empty": "本月还没有使用 AI。",
+      "unfunded": "{amount} 未覆盖"
+    },
+    "rates": {
+      "title": "额度如何计算",
+      "body": "AI 的每项工作按以下费率消耗额度。",
+      "perUnit": {
+        "page": "每页 {amount}",
+        "message": "每条消息 {amount}",
+        "draft": "每份草稿 {amount}",
+        "action": "每次操作 {amount}",
+        "question": "每个问题 {amount}",
+        "minute": "每分钟 {amount}",
+        "record_month": "每条记录每月 {amount}",
+        "call": "每次调用 {amount}",
+        "container_month": "每个集装箱每月 {amount}"
+      }
+    },
+    "history": {
+      "title": "历史记录",
+      "label": "额度历史",
+      "colDate": "日期",
+      "colWhat": "内容",
+      "colChange": "变动",
+      "colBalance": "变动后余额",
+      "empty": "暂无额度变动。",
+      "loadMore": "加载更多"
+    },
+    "dialog": {
+      "title": "申请更多额度",
+      "body": "请告诉 EximFlow 团队您需要额度的用途。团队会审核每项申请，并通过电子邮件联系您。",
+      "reason": "您需要额度来做什么？",
+      "send": "发送申请",
+      "cancel": "取消",
+      "sent": "申请已发送。EximFlow 团队将进行审核，并通过电子邮件联系您。",
+      "open": "您已有一项申请正在等待审核。",
+      "notEnabled": "本工作区尚未开通额度。",
+      "required": "请告诉我们您需要额度的用途。"
     }
   }
 }

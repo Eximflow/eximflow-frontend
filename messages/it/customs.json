@@ -306,7 +306,76 @@
     "review": "Verifica",
     "typeInstead": "Digita un valore diverso",
     "uploaded": "Versione {n} della checklist aggiunta",
-    "versions": "Versioni della checklist"
+    "versions": "Versioni della checklist",
+    "check": {
+      "loading": "Controllo della checklist in corso",
+      "reading": {
+        "title": "La checklist è ancora in lettura",
+        "body": "Stiamo ancora leggendo il file. Riprova tra un momento."
+      },
+      "retry": "Riprova",
+      "notCompared": "Non ancora confrontata",
+      "compareAgain": "Confronta di nuovo",
+      "manualHint": "Digita quanto dice la checklist per i valori non letti; il controllo viene rieseguito.",
+      "viewOnly": "Puoi vedere questa checklist; la decide chi ha il permesso di scrittura sulle operazioni.",
+      "empty": {
+        "title": "Ancora niente da confrontare",
+        "body": "Nessun campo della checklist è stato confrontato con i nostri dati."
+      },
+      "filterLabel": "Mostra",
+      "filterEmpty": "Niente con questo filtro.",
+      "filters": {
+        "needs": "Da decidere",
+        "all": "Tutte",
+        "changes": "Modifiche dalla versione {n}"
+      },
+      "results": {
+        "match": "Corrisponde",
+        "blocking": "Bloccante",
+        "check": "Da verificare",
+        "not_read": "Non letto",
+        "no_reference": "Niente con cui confrontare"
+      },
+      "rounds": {
+        "fixed": "Corretto",
+        "still_open": "Richiesto, ancora aperto",
+        "changed_unasked": "Modificato senza richiesta"
+      },
+      "since": "Dalla versione {n}",
+      "sources": {
+        "CI": "Fattura",
+        "PL": "Packing list",
+        "MASTER": "Spedizione",
+        "declaration": "Dichiarazione",
+        "registration": "Registrazione: {name}",
+        "incentive": "Incentivo: {name}",
+        "rule": "Regola"
+      },
+      "aiUnchecked": "Letto dall’IA, non ancora verificato",
+      "save": "Salva",
+      "saved": "Salvato",
+      "decide": "Decidi",
+      "decideFor": "Decidi {field}",
+      "actions": {
+        "ask_broker": "Chiedi allo spedizioniere di correggere",
+        "broker_right": "Lo spedizioniere ha ragione",
+        "dismissed": "Non importante"
+      },
+      "decisions": {
+        "ask_broker": "Chiesto allo spedizioniere",
+        "broker_right": "Lo spedizioniere ha ragione",
+        "dismissed": "Non importante"
+      },
+      "decisionNote": "Nota",
+      "saveDecision": "Salva la decisione",
+      "changed": "Modificato da qualcun altro; verifica di nuovo",
+      "errors": {
+        "finding_not_decidable": "Si può decidere solo una differenza bloccante o un valore da verificare.",
+        "checklist_decided": "Questa versione è già stata decisa."
+      },
+      "blocked": "{count, plural, one {# differenza bloccante ancora aperta: decidi prima ciascuna} other {# differenze bloccanti ancora aperte: decidi prima ciascuna}}",
+      "returnNone": "Chiedi prima allo spedizioniere di correggere almeno una differenza"
+    }
   },
   "errors": {
     "declaration_invalid": "Alcuni campi richiedono attenzione.",

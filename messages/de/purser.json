@@ -49,7 +49,19 @@
     "counter": "{count} / 4.000",
     "hint": "Enter zum Fragen · Umschalt+Enter für eine neue Zeile",
     "label": "Ihre Frage an Purser",
-    "offline": "Sie sind offline. Fragen Sie erneut, wenn Sie wieder online sind."
+    "offline": "Sie sind offline. Fragen Sie erneut, wenn Sie wieder online sind.",
+    "voice": {
+      "start": "Frage einsprechen",
+      "listening": "Hört zu",
+      "stopped": "Angehalten",
+      "blocked": "Der Zugriff auf das Mikrofon ist gesperrt. Erlauben Sie ihn im Browser, um Ihre Frage einzusprechen.",
+      "failed": "Das war nicht zu verstehen. Versuchen Sie es erneut oder tippen Sie Ihre Frage."
+    },
+    "language": {
+      "label": "Antwort auf",
+      "automatic": "Automatisch",
+      "unsupported": "Purser kann noch nicht in dieser Sprache antworten."
+    }
   },
   "answer": {
     "thinking": "Wird bearbeitet…",

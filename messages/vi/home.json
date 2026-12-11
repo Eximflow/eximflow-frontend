@@ -217,5 +217,116 @@
     "empty": "Chưa ghi lại cuộc gọi hoặc cuộc họp nào",
     "emptyBody": "Cuộc gọi và cuộc họp bạn ghi lại trên một bản ghi sẽ hiển thị ở đây.",
     "utcHint": "Ngày UTC"
+  },
+  "owner": {
+    "title": "Bảng điều khiển chủ doanh nghiệp",
+    "loading": "Đang tải bảng điều khiển chủ doanh nghiệp",
+    "period": {
+      "label": "Kỳ",
+      "month": "Tháng",
+      "quarter": "Quý",
+      "year": "Năm"
+    },
+    "errors": {
+      "needs": "Bạn cần quyền {first} hoặc {second} để xem trang này."
+    },
+    "figure": {
+      "converted": "≈ {amount} theo tỷ giá đã niêm yết",
+      "notConverted": "Chưa quy đổi: không có tỷ giá cho {currencies}",
+      "none": "Không có"
+    },
+    "turnover": {
+      "title": "Doanh thu xuất khẩu",
+      "fiscalYear": "Năm tài chính từ {date}",
+      "empty": {
+        "month": "Tháng này chưa có hóa đơn xuất khẩu",
+        "quarter": "Quý này chưa có hóa đơn xuất khẩu",
+        "year": "Năm tài chính này chưa có hóa đơn xuất khẩu",
+        "fiscalYear": "Năm tài chính này chưa có hóa đơn xuất khẩu"
+      }
+    },
+    "buyers": {
+      "title": "Người mua hàng đầu",
+      "empty": "Năm tài chính này chưa có hóa đơn xuất khẩu",
+      "share": "{pct}% doanh thu"
+    },
+    "incentives": {
+      "title": "Ưu đãi đang chờ",
+      "view": "Xem ưu đãi",
+      "empty": "Không có ưu đãi đang chờ",
+      "claims": "{count, plural, one {# yêu cầu} other {# yêu cầu}}"
+    },
+    "pipeline": {
+      "title": "Phễu bán hàng"
+    },
+    "attention": {
+      "title": "Cần chú ý",
+      "none": "Không có gì cần chú ý",
+      "critical": "{count} nghiêm trọng",
+      "warning": "{count} cảnh báo",
+      "info": "{count} thông tin",
+      "assigned": "{count} giao cho bạn",
+      "view": "Xem cảnh báo"
+    },
+    "orderBook": {
+      "title": "Sổ đơn hàng",
+      "view": "Đơn bán hàng",
+      "empty": "Không có đơn hàng đang mở",
+      "open": "{count, plural, one {# đơn hàng đang mở} other {# đơn hàng đang mở}}",
+      "delayed": "{count} bị trễ",
+      "unpriced": "{count} chưa có giá",
+      "value": "Giá trị đơn hàng",
+      "invoiced": "Đã xuất hóa đơn",
+      "balance": "Còn phải xuất hóa đơn"
+    },
+    "cash": {
+      "title": "Tiền mặt",
+      "view": "Phiếu thu",
+      "empty": "Kỳ này không có biến động tiền",
+      "received": "Đã nhận",
+      "expected": "Dự kiến trong 30 ngày tới",
+      "advances": "Tiền ứng trước đang giữ",
+      "unmatched": "Khoản thu chưa khớp"
+    },
+    "overdue": {
+      "title": "Quá hạn",
+      "view": "Hóa đơn",
+      "empty": "Không có hóa đơn quá hạn",
+      "count": "{count, plural, one {# hóa đơn quá hạn} other {# hóa đơn quá hạn}}",
+      "invoices": "{count, plural, one {# hóa đơn} other {# hóa đơn}}"
+    },
+    "proceeds": {
+      "title": "Hạn thu tiền xuất khẩu",
+      "view": "Thu hồi tiền",
+      "empty": "Không có hạn thu tiền trong {days} ngày tới",
+      "passed": "{count} đã quá hạn",
+      "near": "{count} sắp đến hạn",
+      "overdue": "{count, plural, one {quá hạn # ngày} other {quá hạn # ngày}}",
+      "left": "{count, plural, =0 {hôm nay} one {sau # ngày} other {sau # ngày}}"
+    },
+    "atRisk": {
+      "title": "Lô hàng có rủi ro",
+      "view": "Lô hàng",
+      "empty": "Không có lô hàng có rủi ro",
+      "blocking": "{count} bị chặn",
+      "watch": "{count} cần theo dõi"
+    },
+    "approvals": {
+      "title": "Phê duyệt đang chờ",
+      "view": "Xem xét",
+      "empty": "Không có phê duyệt đang chờ",
+      "count": "{count, plural, one {# phê duyệt} other {# phê duyệt}}",
+      "overDay": "{count} đã chờ hơn một ngày"
+    },
+    "alerts": {
+      "title": "Cảnh báo",
+      "empty": "Không có cảnh báo"
+    },
+    "rates": {
+      "title": "Tỷ giá đã dùng",
+      "line": "{currency} {rate} (tính đến {date}, {basis})",
+      "none": "Không cần quy đổi; mọi số tiền đều bằng {base}.",
+      "missing": "Chưa có tỷ giá niêm yết cho {currencies}: các khoản này không được quy đổi."
+    }
   }
 }

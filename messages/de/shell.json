@@ -32,6 +32,7 @@
       "settings": "Einstellungen"
     },
     "operations": "Betrieb",
+    "ownerDashboard": "Inhaber-Dashboard",
     "tasks": "Meine Aufgaben",
     "inbox": "Posteingang",
     "cases": "Vorgänge",
@@ -44,6 +45,7 @@
     "salesOrders": "Verkaufsaufträge",
     "returns": "Retouren",
     "purchaseOrders": "Bestellungen",
+    "openDemand": "Offener Bedarf",
     "goodsReceipts": "Wareneingänge",
     "jobWork": "Lohnfertigung",
     "rfqs": "Lieferantenanfragen",

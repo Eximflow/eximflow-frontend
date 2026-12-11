@@ -229,5 +229,127 @@
     "data_import": "取引先と製品を取り込むか、追加してください。",
     "channels": "メールまたはWhatsAppのアカウントを接続してください。",
     "trade_lanes": "貿易ルートに必要な書類ルールをインストールしてください。"
+  },
+  "onboardingImport": {
+    "title": "データを取り込む",
+    "entry": {
+      "title": "過去の書類を取り込む",
+      "body": "過去の請求書、パッキングリスト、Excelの一覧、またはTallyのエクスポートをアップロードしてください。取引先（買い手・仕入先）と製品の候補を提案しますので、確認してください。",
+      "open": "開始"
+    },
+    "list": {
+      "intro": "過去の書類をアップロードし、何かが追加される前に見つかった内容を確認してください。",
+      "start": "取り込みを開始",
+      "heading": "取り込み一覧",
+      "emptyTitle": "取り込みはまだありません",
+      "emptyBody": "過去の請求書や一覧、またはTallyのエクスポートをアップロードすると、買い手・仕入先・製品の候補を提案します",
+      "untitled": "{date}の取り込み",
+      "filesRead": "{total}件中{read}件のファイルを読み取り済み",
+      "toReview": "確認待ち{count}件",
+      "created": "{when}に開始",
+      "more": "さらに表示"
+    },
+    "status": {
+      "reading": "ファイルを読み取り中",
+      "open": "進行中",
+      "closed": "完了"
+    },
+    "noAccess": {
+      "title": "取り込みにアクセスできません",
+      "body": "マスターデータを編集できる人に依頼してください"
+    },
+    "tabs": {
+      "label": "取り込みのセクション",
+      "files": "ファイル",
+      "review": "確認"
+    },
+    "batch": {
+      "done": "すべての取り込み",
+      "finish": "この取り込みを完了",
+      "finished": "完了",
+      "finishedNote": "この取り込みは完了しています。ファイルを追加するには新しい取り込みを開始してください。",
+      "finishWait": "読み取りが終わると完了できます。",
+      "closeReading": "まだ読み取り中のファイルがあります。読み取りが終わってからこの取り込みを完了してください。",
+      "closeChanged": "この取り込みは、開いた後に変更されました。最新の状態を読み込みました。もう一度完了してください。",
+      "notFoundTitle": "この取り込みは存在しません",
+      "notFoundBody": "削除されたか、リンクが間違っている可能性があります。"
+    },
+    "ai": {
+      "off": "PDFとスキャンの読み取りは現在オフです。スプレッドシートとTallyのエクスポートは引き続き利用できます。PDFは手入力用に一覧表示されます。",
+      "reason": {
+        "ai_off_for_deployment": "AIによる読み取りは、EximFlowではまだオンになっていません。",
+        "feature_off_for_deployment": "過去の書類の読み取りは、EximFlowではまだオンになっていません。",
+        "ai_off_for_workspace": "このワークスペースではAIがオフです。",
+        "feature_off_for_workspace": "このワークスペースでは過去の書類の読み取りがオフです。",
+        "allowance_exhausted": "AIの読み取り枠を使い切りました。"
+      }
+    },
+    "upload": {
+      "title": "過去のファイルをここにドロップするか、ファイルを選択してください",
+      "hint": "PDF、画像、Excel、CSV、またはTally XMLのエクスポート。1回の取り込みにつき最大200ファイル。",
+      "progress": "{total}件中{sent}件のファイルをアップロード中",
+      "added": "{count, plural, other {#件のファイルを追加しました}}",
+      "skipped": "{name}は追加されませんでした：{reason}",
+      "notSent": "{count, plural, other {#件のファイルはアップロードされませんでした。}}",
+      "error": {
+        "onboarding_import_too_many_files": "1回の取り込みは最大{limit}ファイルです。",
+        "onboarding_import_closed": "この取り込みは完了しています。ファイルを追加するには新しい取り込みを開始してください。",
+        "no_files": "アップロードするファイルを1つ以上選択してください。",
+        "onboarding_import_too_many_files_in_request": "一度にアップロードできるのは最大{limit}ファイルです。"
+      }
+    },
+    "files": {
+      "heading": "ファイル",
+      "emptyTitle": "ファイルはまだありません",
+      "emptyBody": "過去の書類を上にドロップすると、読み取りを始めます。",
+      "pages": "{count, plural, other {#ページ}}"
+    },
+    "file": {
+      "status": {
+        "queued": "待機中",
+        "reading": "読み取り中…",
+        "read": "読み取り済み",
+        "readCount": "読み取り済み · {count, plural, other {#件の記録}}",
+        "needs_manual": "手入力",
+        "failed": "失敗"
+      },
+      "needsManualHint": "手入力で追加するか、スプレッドシートをアップロードしてください。",
+      "mapColumns": "列を対応付ける",
+      "openWizard": "取り込みウィザードを開く",
+      "open": "ファイルを開く",
+      "notKept": "このファイルは保存されていません",
+      "openNamed": "ファイル「{name}」を開く",
+      "mapColumnsNamed": "「{name}」の列を対応付ける",
+      "openWizardNamed": "「{name}」の取り込みウィザードを開く"
+    },
+    "reason": {
+      "ai_off": "PDFの読み取りはオフです。手入力で追加してください",
+      "budget_reached": "この取り込みの読み取り枠を使い切りました。残りは手入力で追加するか、新しい取り込みを開始してください",
+      "no_text": "このファイルにはテキストが見つかりませんでした",
+      "render_failed": "このファイルは読み取りのために開けませんでした",
+      "too_large": "このファイルは大きすぎて読み取れません",
+      "too_many_pages": "このファイルはページ数が多すぎて読み取れません",
+      "unsupported_type": "この種類のファイルは読み取れません。PDF、画像、Excel、CSV、またはTally XMLのエクスポートをアップロードしてください。",
+      "virus_found": "このファイルはウイルスチェックでブロックされ、保存されていません",
+      "empty": "このファイルは空です",
+      "spreadsheet_kind_unclear": "このスプレッドシートの内容を判別できませんでした。取り込みウィザードを開いて選択してください。",
+      "spreadsheet_unreadable": "このスプレッドシートは読み取れませんでした",
+      "tally_unreadable": "このTallyのエクスポートは読み取れませんでした",
+      "read_failed": "このファイルの読み取りに失敗しました。もう一度アップロードしてください。",
+      "not_supported_yet": "この種類のファイルの読み取りにはまだ対応していません",
+      "unknown": "このファイルは読み取れませんでした"
+    },
+    "review": {
+      "empty": "確認するものはまだありません。",
+      "reading": "読み取りが終わると確認が開きます。",
+      "line": "{kind} 確認待ち{count}件",
+      "kind": {
+        "party": "取引先",
+        "product": "製品",
+        "company_registration": "登録番号",
+        "company_bank_account": "銀行口座",
+        "numbering_series": "採番"
+      }
+    }
   }
 }

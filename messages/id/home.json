@@ -217,5 +217,116 @@
     "empty": "Tidak ada panggilan atau rapat yang dicatat",
     "emptyBody": "Panggilan dan rapat yang Anda catat pada suatu data muncul di sini.",
     "utcHint": "Hari UTC"
+  },
+  "owner": {
+    "title": "Dasbor pemilik",
+    "loading": "Memuat dasbor pemilik",
+    "period": {
+      "label": "Periode",
+      "month": "Bulan",
+      "quarter": "Kuartal",
+      "year": "Tahun"
+    },
+    "errors": {
+      "needs": "Anda memerlukan {first} atau {second} untuk melihat halaman ini."
+    },
+    "figure": {
+      "converted": "≈ {amount} dengan kurs terdaftar",
+      "notConverted": "Belum dikonversi: tidak ada kurs untuk {currencies}",
+      "none": "Tidak ada"
+    },
+    "turnover": {
+      "title": "Omzet ekspor",
+      "fiscalYear": "Tahun fiskal sejak {date}",
+      "empty": {
+        "month": "Belum ada faktur ekspor bulan ini",
+        "quarter": "Belum ada faktur ekspor kuartal ini",
+        "year": "Belum ada faktur ekspor di tahun keuangan ini",
+        "fiscalYear": "Belum ada faktur ekspor di tahun fiskal ini"
+      }
+    },
+    "buyers": {
+      "title": "Pembeli teratas",
+      "empty": "Belum ada faktur ekspor di tahun fiskal ini",
+      "share": "{pct}% dari omzet"
+    },
+    "incentives": {
+      "title": "Insentif tertunda",
+      "view": "Lihat insentif",
+      "empty": "Tidak ada insentif tertunda",
+      "claims": "{count, plural, other {# klaim}}"
+    },
+    "pipeline": {
+      "title": "Alur penjualan"
+    },
+    "attention": {
+      "title": "Perlu perhatian",
+      "none": "Tidak ada yang perlu diperhatikan",
+      "critical": "{count} kritis",
+      "warning": "{count} peringatan",
+      "info": "{count} informasi",
+      "assigned": "{count} ditugaskan kepada Anda",
+      "view": "Lihat peringatan"
+    },
+    "orderBook": {
+      "title": "Buku pesanan",
+      "view": "Pesanan penjualan",
+      "empty": "Tidak ada pesanan terbuka",
+      "open": "{count, plural, other {# pesanan terbuka}}",
+      "delayed": "{count} terlambat",
+      "unpriced": "{count} belum berharga",
+      "value": "Nilai pesanan",
+      "invoiced": "Sudah difakturkan",
+      "balance": "Belum difakturkan"
+    },
+    "cash": {
+      "title": "Kas",
+      "view": "Penerimaan",
+      "empty": "Tidak ada pergerakan kas pada periode ini",
+      "received": "Diterima",
+      "expected": "Diharapkan dalam 30 hari ke depan",
+      "advances": "Uang muka ditahan",
+      "unmatched": "Penerimaan belum dicocokkan"
+    },
+    "overdue": {
+      "title": "Terlambat",
+      "view": "Faktur",
+      "empty": "Tidak ada faktur terlambat",
+      "count": "{count, plural, other {# faktur terlambat}}",
+      "invoices": "{count, plural, other {# faktur}}"
+    },
+    "proceeds": {
+      "title": "Tenggat penerimaan hasil ekspor",
+      "view": "Realisasi",
+      "empty": "Tidak ada tenggat penerimaan hasil ekspor dalam {days} hari ke depan",
+      "passed": "{count} melewati tenggat",
+      "near": "{count} segera jatuh tempo",
+      "overdue": "{count, plural, other {terlambat # hari}}",
+      "left": "{count, plural, =0 {hari ini} other {dalam # hari}}"
+    },
+    "atRisk": {
+      "title": "Pengiriman berisiko",
+      "view": "Pengiriman",
+      "empty": "Tidak ada pengiriman berisiko",
+      "blocking": "{count} menghambat",
+      "watch": "{count} perlu dipantau"
+    },
+    "approvals": {
+      "title": "Persetujuan menunggu",
+      "view": "Tinjau",
+      "empty": "Tidak ada persetujuan menunggu",
+      "count": "{count, plural, other {# persetujuan}}",
+      "overDay": "{count} menunggu lebih dari sehari"
+    },
+    "alerts": {
+      "title": "Peringatan",
+      "empty": "Tidak ada peringatan"
+    },
+    "rates": {
+      "title": "Kurs yang dipakai",
+      "line": "{currency} {rate} (per {date}, {basis})",
+      "none": "Tidak perlu konversi; semua jumlah dalam {base}.",
+      "missing": "Tidak ada kurs terdaftar untuk {currencies}: jumlah tersebut tidak dikonversi."
+    }
   }
 }

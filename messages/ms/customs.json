@@ -340,6 +340,75 @@
         "expired": "Nota tamat tempoh",
         "cancelled": "Nota dibatalkan"
       }
+    },
+    "check": {
+      "loading": "Menyemak senarai semak",
+      "reading": {
+        "title": "Senarai semak masih dibaca",
+        "body": "Kami masih membaca fail itu. Cuba lagi sebentar nanti."
+      },
+      "retry": "Cuba lagi",
+      "notCompared": "Belum dibandingkan",
+      "compareAgain": "Bandingkan semula",
+      "manualHint": "Taip apa yang dinyatakan oleh senarai semak bagi sebarang nilai yang tidak dapat dibaca; semakan dijalankan semula.",
+      "viewOnly": "Anda boleh melihat senarai semak ini; keputusan dibuat oleh orang yang mempunyai akses tulis perdagangan.",
+      "empty": {
+        "title": "Belum ada apa-apa untuk dibandingkan",
+        "body": "Tiada medan senarai semak yang dapat dibandingkan dengan rekod kami."
+      },
+      "filterLabel": "Papar",
+      "filterEmpty": "Tiada apa-apa dengan penapis ini.",
+      "filters": {
+        "needs": "Perlu keputusan",
+        "all": "Semua",
+        "changes": "Perubahan sejak versi {n}"
+      },
+      "results": {
+        "match": "Sepadan",
+        "blocking": "Menghalang",
+        "check": "Wajar disemak",
+        "not_read": "Tidak dibaca",
+        "no_reference": "Tiada perbandingan"
+      },
+      "rounds": {
+        "fixed": "Dibetulkan",
+        "still_open": "Diminta, masih terbuka",
+        "changed_unasked": "Diubah tanpa diminta"
+      },
+      "since": "Sejak versi {n}",
+      "sources": {
+        "CI": "Invois",
+        "PL": "Senarai pembungkusan",
+        "MASTER": "Penghantaran",
+        "declaration": "Perisytiharan",
+        "registration": "Pendaftaran: {name}",
+        "incentive": "Insentif: {name}",
+        "rule": "Peraturan"
+      },
+      "aiUnchecked": "Dibaca oleh AI, belum disemak",
+      "save": "Simpan",
+      "saved": "Disimpan",
+      "decide": "Putuskan",
+      "decideFor": "Putuskan {field}",
+      "actions": {
+        "ask_broker": "Minta ejen kastam membetulkan",
+        "broker_right": "Ejen kastam betul",
+        "dismissed": "Tidak penting"
+      },
+      "decisions": {
+        "ask_broker": "Diminta daripada ejen kastam",
+        "broker_right": "Ejen kastam betul",
+        "dismissed": "Tidak penting"
+      },
+      "decisionNote": "Nota",
+      "saveDecision": "Simpan keputusan",
+      "changed": "Diubah oleh orang lain; semak semula",
+      "errors": {
+        "finding_not_decidable": "Hanya perbezaan yang menghalang atau nilai yang wajar disemak boleh diputuskan.",
+        "checklist_decided": "Versi ini telah diputuskan."
+      },
+      "blocked": "{count, plural, one {# perbezaan yang menghalang masih terbuka: putuskan setiap satu dahulu} other {# perbezaan yang menghalang masih terbuka: putuskan setiap satu dahulu}}",
+      "returnNone": "Minta ejen kastam membetulkan sekurang-kurangnya satu perbezaan dahulu"
     }
   },
   "errors": {
