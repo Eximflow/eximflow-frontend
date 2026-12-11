@@ -160,6 +160,7 @@ export const NAV: NavGroup[] = [
       { id: "aiFeatures", href: "/settings/ai", icon: "sparkle", screens: ["AIA-06"] },
       { id: "aiSkills", href: "/settings/ai/skills", icon: "rules", screens: ["AIA-05"] },
       { id: "externalSystems", href: "/settings/external-systems", icon: "external", permission: "integrations:manage", screens: ["AIA-04"] },
+      { id: "leadSources", href: "/settings/lead-sources", icon: "plug", permission: "settings:manage", screens: ["LEAD-01"] }, // #150
       { id: "bankFacilities", href: "/settings/bank-facilities", icon: "lc", permission: "finance:read", screens: ["BNK-05"] },
       { id: "insurance", href: "/settings/insurance", icon: "customs", permission: "settings:manage", screens: ["INS-01"] },
       { id: "data", href: "/settings/data", icon: "download", permission: "workspace:data", screens: ["IMX-01", "IMX-02"] },

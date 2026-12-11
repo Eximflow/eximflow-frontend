@@ -20,7 +20,7 @@ import { useStageMoves } from "../stage-moves";
 import { BuyerChip, PlaceName, SalesStatus, useSalesAccess, useSalesT, useSalesTx, useToday } from "../shared";
 
 const STATUSES = ["new", "analysing", "quoted", "won", "lost", "cancelled"] as const;
-const SOURCES = ["email", "whatsapp", "phone", "portal", "manual"] as const;
+const SOURCES = ["email", "whatsapp", "phone", "portal", "manual", "website", "marketplace"] as const; // #150
 
 /** AI state of a row from its per-field analysis: needs review when a field is missing or under 85% confident. */
 export function aiState(r: Pick<RequirementRow, "analysis">): "none" | "read" | "review" {
@@ -41,6 +41,7 @@ function ownerQuery(list: { clauses: { field: string; op: string; values: string
 export function EnquiriesScreen() {
   const t = useSalesT();
   const tx = useSalesTx();
+  const sourceText = useSourceText(); // #150
   const toast = useToast();
   const errorText = useErrorText();
   const params = useSearchParams();
@@ -113,7 +114,7 @@ export function EnquiriesScreen() {
       },
       card: "meta",
     },
-    { id: "source", header: t("fields.source"), value: (r) => r.source_channel, cell: (r) => <span className="text-[12.5px] text-ink-3">{tx(`source.${r.source_channel}`)}</span>, card: "hidden" },
+    { id: "source", header: t("fields.source"), value: (r) => sourceText(r), cell: (r) => <SourceCell r={r} />, card: "hidden" }, // #150
     { id: "received", header: t("cols.received"), kind: "date", value: (r) => r.received_at, cell: (r) => <DateText value={r.received_at} mode="relative" />, card: "meta" },
     { id: "terms", header: t("cols.terms"), value: (r) => r.incoterm, cell: (r) => (r.incoterm ? <span className="text-[12.5px]">{[r.incoterm, r.incoterm_place].filter(Boolean).join(" ")}</span> : <NotStated />), card: "hidden" },
     { id: "destination", header: t("fields.destinationCountry"), value: (r) => r.destination_port ?? r.destination_country, cell: (r) => <PlaceName port={r.destination_port} country={r.destination_country} className="text-[12.5px] text-ink-3" />, card: "hidden" },
@@ -282,5 +283,23 @@ export function EnquiriesScreen() {
       <NewEnquiryDialog open={creating} onClose={() => setCreating(false)} />
       {moves.dialog}
     </>
+  );
+}
+
+/** #150: "Website", "Marketplace · <name>" or the channel; leads add a "Duplicates: n" pill. */
+function useSourceText() {
+  const t = useSalesT();
+  const tx = useSalesTx();
+  return (r: Pick<RequirementRow, "source_channel" | "lead_source_name">) => (r.source_channel === "marketplace" && r.lead_source_name ? t("lead.marketplaceName", { name: r.lead_source_name }) : tx(`source.${r.source_channel}`));
+}
+
+function SourceCell({ r }: { r: RequirementRow }) {
+  const t = useSalesT();
+  const text = useSourceText()(r);
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-ink-3">
+      {text}
+      {r.lead_duplicates > 0 && <span className="rounded-full bg-subtle px-2 py-0.5 text-[11.5px] font-medium text-ink-3">{t("lead.duplicates", { count: r.lead_duplicates })}</span>}
+    </span>
   );
 }

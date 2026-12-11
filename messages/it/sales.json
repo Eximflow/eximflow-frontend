@@ -1054,5 +1054,39 @@
       "save": "Salva decisione",
       "saved": "Decisione salvata per la riga {n}"
     }
+  },
+  "lead": {
+    "title": "Dal lead (non verificato)",
+    "note": "Questo è ciò che ha digitato il mittente. Nulla è stato verificato e nulla gli viene inviato automaticamente. Scegli l'acquirente prima di andare avanti.",
+    "via": "Ricevuto tramite {source}",
+    "duplicates": "Duplicati: {count}",
+    "duplicatesHint": "{count} invii ripetuti di questo lead sono stati ignorati.",
+    "marketplaceName": "Marketplace · {name}",
+    "field": {
+      "contact_name": "Nome del contatto",
+      "company": "Azienda",
+      "email": "Email",
+      "phone": "Telefono",
+      "country": "Paese",
+      "message": "Messaggio",
+      "product": "Prodotto",
+      "quantity": "Quantità",
+      "source_ref": "Riferimento"
+    },
+    "setBuyer": "Imposta acquirente",
+    "createParty": "Crea controparte da questo lead",
+    "pickTitle": "Imposta l'acquirente",
+    "pickBody": "Scegli la controparte da cui proviene questo lead. La richiesta mostrerà poi quella controparte come acquirente.",
+    "pickLabel": "Acquirente",
+    "pickConfirm": "Imposta acquirente",
+    "pickCancel": "Annulla",
+    "linked": "Acquirente impostato: {name}",
+    "stale": "Qualcuno ha modificato questa richiesta. Ricaricala e riprova.",
+    "reload": "Ricarica",
+    "confirmTitle": "Controlla i dati del lead",
+    "confirmBody": "Nella nuova controparte non viene copiato nulla al posto tuo, tranne il nome dell'azienda come punto di partenza. Controlla tu stesso ogni dato qui sotto e inserisci quelli di cui ti fidi.",
+    "confirmCheck": "Ho controllato io stesso questi dati",
+    "confirmOpen": "Apri il modulo per la nuova controparte",
+    "confirmCancel": "Annulla"
   }
 }

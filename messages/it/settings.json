@@ -2017,5 +2017,142 @@
     "save": "Salva",
     "saved": "{name} salvato",
     "sinceRequired": "Indichi da quando questa entità rientra nell'ambito."
+  },
+  "leadSources": {
+    "title": "Fonti dei lead",
+    "intro": "Collega il modulo del tuo sito o un marketplace come IndiaMART. Ogni lead arriva come richiesta contrassegnata dalla sua fonte. I dati di un lead non sono verificati finché un membro non sceglie l'acquirente.",
+    "create": "Aggiungi fonte di lead",
+    "showArchived": "Mostra archiviate",
+    "tableLabel": "Fonti dei lead",
+    "col": {
+      "name": "Nome",
+      "kind": "Fonte",
+      "status": "Stato",
+      "lastLead": "Ultimo lead"
+    },
+    "kind": {
+      "website": "Sito web",
+      "marketplace": "Marketplace",
+      "other": "Altro"
+    },
+    "marketplaceName": "Marketplace · {name}",
+    "state": {
+      "active": "Attiva",
+      "disabled": "Disattivata",
+      "archived": "Archiviata"
+    },
+    "values": {
+      "never": "Ancora nessun lead",
+      "unassigned": "Non assegnata"
+    },
+    "empty": {
+      "title": "Ancora nessuna fonte di lead",
+      "body": "Aggiungi il modulo del tuo sito o un marketplace e i suoi lead compariranno come richieste."
+    },
+    "actions": {
+      "details": "Dettagli",
+      "edit": "Modifica",
+      "enable": "Attiva",
+      "disable": "Disattiva",
+      "rotate": "Rinnova il segreto",
+      "archive": "Archivia"
+    },
+    "form": {
+      "createTitle": "Aggiungi una fonte di lead",
+      "editTitle": "Modifica fonte di lead",
+      "createBody": "Dai un nome alla fonte, scegli come dimostra che un lead è autentico e indica quali campi dobbiamo leggere.",
+      "name": "Nome",
+      "namePlaceholder": "Modulo di contatto del sito",
+      "kind": "Tipo",
+      "marketplace": "Nome del marketplace",
+      "marketplaceHelp": "Un codice breve in minuscolo, ad esempio indiamart o alibaba.",
+      "authMode": "Come vengono verificati i lead",
+      "auth": {
+        "hmac": "Firmato (consigliato)",
+        "token": "Token nell'URL (più debole)"
+      },
+      "authHelp": "Una fonte firmata invia una firma creata con un segreto che conoscete solo tu e la fonte.",
+      "tokenWarning": "Sicurezza ridotta: chiunque conosca l'URL di ricezione può inviare lead. Usalo solo se la fonte non può firmare le sue richieste e archivia la fonte se l'URL viene divulgato.",
+      "preset": "Parti da",
+      "presets": {
+        "generic": "Modulo generico",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Compila la mappatura dei campi qui sotto. Puoi comunque modificare ogni chiave.",
+      "mapTitle": "Mappatura dei campi",
+      "mapHelp": "Per ciascuno dei nostri campi, digita la chiave con cui la fonte lo invia. Lascia vuoto un campo per ignorarlo.",
+      "theirKey": "Loro chiave",
+      "keyPlaceholder": "Non mappato",
+      "ownerHelp": "Le nuove richieste di questa fonte sono assegnate a questa persona.",
+      "enabled": "Accetta lead da questa fonte",
+      "cancel": "Annulla",
+      "save": "Salva",
+      "submitCreate": "Aggiungi fonte",
+      "conflict": "Qualcuno ha modificato questa fonte mentre la modificavi. Ricaricala per vedere le sue modifiche.",
+      "reload": "Ricarica"
+    },
+    "field": {
+      "contact_name": "Nome del contatto",
+      "company": "Azienda",
+      "email": "Email",
+      "phone": "Telefono",
+      "country": "Paese",
+      "message": "Messaggio",
+      "product": "Prodotto",
+      "quantity": "Quantità",
+      "source_ref": "Riferimento"
+    },
+    "issues": {
+      "name_required": "Inserisci un nome per questa fonte.",
+      "name_long": "Usa al massimo {max} caratteri.",
+      "marketplace_format": "Usa lettere minuscole, numeri, trattini e trattini bassi, fino a {max} caratteri.",
+      "map_empty": "Mappa almeno un campo.",
+      "key_long": "Le chiavi possono avere al massimo {max} caratteri."
+    },
+    "detail": {
+      "facts": "Informazioni su questa fonte di lead",
+      "intakeUrl": "URL di ricezione",
+      "intakeHelp": "Il tuo modulo o marketplace invia ogni lead a questo indirizzo.",
+      "copy": "Copia URL",
+      "authMode": "Verificata tramite",
+      "owner": "Responsabile predefinito",
+      "lastLead": "Ultimo lead",
+      "created": "Aggiunta",
+      "mapping": "Mappatura dei campi",
+      "ours": "Nostro campo",
+      "theirs": "Loro chiave",
+      "secretNote": "Il segreto di firma non viene mostrato di nuovo. Rinnovalo per ottenerne uno nuovo.",
+      "tokenNote": "Questa fonte è verificata dal token nel suo URL, quindi non ha un segreto di firma."
+    },
+    "secret": {
+      "createdTitle": "Fonte di lead aggiunta",
+      "rotatedTitle": "Nuovo segreto di firma",
+      "warning": "Copia il segreto adesso. Viene mostrato una sola volta e non può essere recuperato; se lo perdi, rinnovalo.",
+      "label": "Segreto di firma",
+      "urlLabel": "URL di ricezione",
+      "copy": "Copia",
+      "copyUrl": "Copia URL",
+      "copyFailed": "Impossibile copiare. Seleziona il testo e copialo a mano.",
+      "done": "L'ho salvato",
+      "howTo": "Firma ogni richiesta: invia l'intestazione X-EximFlow-Signature con il valore sha256= seguito dall'HMAC-SHA256 del corpo grezzo della richiesta, con questo segreto come chiave.",
+      "tokenOnly": "Questa fonte è verificata dal token nel suo URL, quindi non c'è alcun segreto di firma da conservare. Mantieni l'URL riservato."
+    },
+    "rotate": {
+      "title": "Rinnovare il segreto di firma?",
+      "body": "Viene creato un nuovo segreto e il vecchio smette di funzionare subito. Aggiornalo ovunque la fonte firmi le sue richieste.",
+      "confirm": "Rinnova il segreto"
+    },
+    "archive": {
+      "title": "Archiviare questa fonte di lead?",
+      "body": "Il suo URL di ricezione smette di rispondere. Le richieste già create restano come sono.",
+      "confirm": "Archivia"
+    },
+    "toast": {
+      "copied": "Copiato",
+      "saved": "Salvato",
+      "enabled": "Fonte di lead attivata",
+      "disabled": "Fonte di lead disattivata",
+      "archived": "Fonte di lead archiviata"
+    }
   }
 }
