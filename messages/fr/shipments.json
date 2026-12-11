@@ -1021,7 +1021,6 @@
     },
     "marginCosted": "Marge prévisionnelle",
     "marginActual": "Marge à ce jour",
-    "needsRate": "Nécessite un taux de change",
     "importNote": "Les dettes sur les importations sont saisies manuellement en attendant les dettes fournisseurs des achats. L’axe Argent est à {state} ; faites-le avancer depuis Changer le statut.",
     "scroll": "Tableau, défilement horizontal"
   },

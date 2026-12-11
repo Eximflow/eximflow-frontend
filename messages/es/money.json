@@ -560,6 +560,21 @@
       "fx": "Diferencia de cambio",
       "incentives": "Incentivos a la exportación",
       "other": "Otros"
+    },
+    "reasons": {
+      "money_track_open": "Cobro aún no completo",
+      "invoice_unpaid": "Facturas aún sin pagar",
+      "incentive_not_credited": "Incentivos reclamados, aún sin abonar",
+      "actual_missing": "Costes aún sin facturar",
+      "other": "Otros conceptos aún abiertos"
+    },
+    "fxGain": "Ganancia por tipo de cambio",
+    "fxLoss": "Pérdida por tipo de cambio",
+    "unconverted": "Algunos importes aún no tienen tipo de cambio y se han dejado fuera de estas cifras.",
+    "summary": {
+      "title": "Margen",
+      "openFull": "Abrir el margen completo",
+      "empty": "El margen aparece cuando se factura un envío."
     }
   },
   "rules": {

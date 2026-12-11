@@ -1021,7 +1021,6 @@
     },
     "marginCosted": "Margen presupuestado",
     "marginActual": "Margen hasta ahora",
-    "needsRate": "Necesita un tipo de cambio",
     "importNote": "Las cuentas por pagar de importaciones se registran a mano hasta que lleguen las cuentas por pagar de compras. Dinero está en {state}; muévelo desde Cambiar estado.",
     "scroll": "Tabla, se desplaza en horizontal"
   },
