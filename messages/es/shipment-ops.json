@@ -913,5 +913,42 @@
       "package_range_invalid": "El rango de bultos no es válido. Usa números de la lista de empaque, como 1-20 o 1-20,25."
     },
     "noDraftRole": "Tu rol no puede preparar documentos, así que las etiquetas solo se pueden previsualizar."
+  },
+  "loadPlan": {
+    "title": "Plan de carga",
+    "loading": "Cargando el plan de carga",
+    "loadFailed": "No se pudo cargar el plan de carga.",
+    "noAccess": "No tiene acceso al plan de carga.",
+    "emptyTitle": "Aún no hay nada que planificar",
+    "emptyBody": "Añada contenedores y bultos para ver cómo encaja la carga.",
+    "print": "Imprimir plan de carga",
+    "printSaveFirst": "Guarde primero una lista de empaque",
+    "printed": "Plan de carga redactado ({number})",
+    "printFailed": "No se pudo redactar el plan de carga.",
+    "packages": "{count, plural, one {# bulto} other {# bultos}}",
+    "numberNeeded": "Sin número de contenedor",
+    "typeUnknown": "Tipo sin indicar",
+    "payload": "Carga útil",
+    "volume": "Volumen",
+    "of": "{used} de {capacity} ({pct} %)",
+    "capacityUnknown": "Capacidad desconocida",
+    "typicalHint": "Capacidad típica de este tipo de contenedor - confírmela con el transportista",
+    "lines": "Líneas en este contenedor",
+    "noLines": "No hay nada cargado en este contenedor.",
+    "linePackages": "{count, plural, one {# bulto} other {# bultos}}",
+    "dgClass": "Clase {imdg}",
+    "warnings": "Avisos",
+    "shipmentWarnings": "Avisos del embarque",
+    "generatedAt": "Calculado {time}",
+    "warning": {
+      "over_payload": "Supera la carga útil",
+      "near_payload": "Más del 95 % de la carga útil",
+      "over_volume": "Más de lo que cabe por volumen",
+      "missing_dimensions": "Algunos bultos no tienen dimensiones",
+      "missing_weight": "Algunos bultos no tienen peso",
+      "dg_mixed_classes": "Clases de mercancías peligrosas distintas en un contenedor - revise la segregación",
+      "unassigned_packages": "{count, plural, one {# bulto no está en un contenedor} other {# bultos no están en un contenedor}}"
+    },
+    "volumeUnknown": "Volumen desconocido"
   }
 }

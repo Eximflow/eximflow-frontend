@@ -1,0 +1,22 @@
+{
+  "_comment": "First-load JS budgets in KB per route, measured by scripts/check-bundle.mjs: gzip size of the unique .js chunks in the union of every entryJSFiles entry (all but global-error) of the route client-reference manifest and build-manifest rootMainFiles; polyfillFiles not counted. Next 16 prints no First Load JS, so this is our own definition. Group budget = largest route of the group at the baseline +10%, rounded up to the next 10 KB; / and /shipments = baseline +5%, rounded up to 10 KB. Build env as CI e2e-build (mock, latency 250, dev catalogue). Re-measure: pnpm build && node scripts/check-bundle.mjs --measure",
+  "measuredAt": {
+    "commit": "1239848f",
+    "date": "2026-12-11",
+    "note": "after FE #133; next 16.4.6; NEXT_PUBLIC_API_MODE=mock NEXT_PUBLIC_MOCK_LATENCY_MS=250 NEXT_PUBLIC_DEV_CATALOGUE=1"
+  },
+  "unit": "KB gzip",
+  "groups": {
+    "(app)": 1070,
+    "(focus)": 1000,
+    "(auth)": 440,
+    "(public)": 660,
+    "(print)": 500,
+    "(ops)": 460,
+    "(dev)": 560
+  },
+  "routes": {
+    "/": 1020,
+    "/shipments": 780
+  }
+}

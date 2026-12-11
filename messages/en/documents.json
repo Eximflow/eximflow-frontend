@@ -271,7 +271,12 @@
     "reading": "Reading it now. It will ask you to check what the AI wasn't sure about.",
     "typeFields": "Type its key fields on the document page.",
     "openReview": "Review",
-    "open": "Open"
+    "open": "Open",
+    "source": {
+      "label": "Where the file comes from",
+      "upload": "Upload",
+      "drive": "From drive"
+    }
   },
   "requirements": {
     "problems": {

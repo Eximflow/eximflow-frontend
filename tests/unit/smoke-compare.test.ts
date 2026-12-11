@@ -202,7 +202,7 @@ describe("AC3 the smoke CI job", () => {
 
   it("is valid YAML: the workflow parses and the smoke job is gated, bounded and uploads its results", () => {
     const wf = parse(yml, { strict: true, uniqueKeys: true });
-    expect(Object.keys(wf.jobs).sort()).toEqual(["changes", "check", "ci", "e2e", "e2e-build", "e2e-shard", "smoke"]);
+    expect(Object.keys(wf.jobs).sort()).toEqual(["changes", "check", "ci", "e2e", "e2e-build", "e2e-shard", "perf", "smoke"]);
     // `e2e` stays the single e2e result: it needs the one build and the whole shard matrix, and fails unless both
     // passed (or `changes` found no spec to run).
     const e2e = wf.jobs.e2e;
@@ -217,8 +217,14 @@ describe("AC3 the smoke CI job", () => {
     expect(result).toContain("needs.e2e-build.result }}\" = success");
     expect(result).toContain("needs.e2e-shard.result }}\" = success");
     // `ci` is the one result for the whole run: every job that ran must have passed.
-    expect(wf.jobs.ci.needs).toEqual(["changes", "check", "e2e", "smoke"]);
+    expect(wf.jobs.ci.needs).toEqual(["changes", "check", "e2e", "smoke", "perf"]);
     expect(wf.jobs.ci.if).toBe("always()");
+    // `perf` follows `check`, reuses the e2e build, and its result is part of the `ci` verdict.
+    expect(wf.jobs.perf.needs).toEqual(["changes", "check", "e2e-build"]);
+    expect(wf.jobs.perf.if).toBe(
+      "${{ !cancelled() && needs.changes.outputs.mode != 'none' && needs.check.result == 'success' && contains(fromJSON('[\"success\",\"skipped\"]'), needs.e2e-build.result) }}",
+    );
+    expect(wf.jobs.ci.steps.at(-1).run).toContain("needs.perf.result");
     const smoke = wf.jobs.smoke;
     expect(smoke["timeout-minutes"]).toBe(40);
     expect(smoke.if).toBe("needs.changes.outputs.full_run == 'true'");

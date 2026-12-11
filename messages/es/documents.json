@@ -271,7 +271,12 @@
     "reading": "Leyéndolo ahora. Te pedirá que revises aquello de lo que la IA no estaba segura.",
     "typeFields": "Escribe sus campos clave en la página del documento.",
     "openReview": "Revisar",
-    "open": "Abrir"
+    "open": "Abrir",
+    "source": {
+      "label": "De dónde viene el archivo",
+      "upload": "Subir",
+      "drive": "Desde la unidad"
+    }
   },
   "requirements": {
     "problems": {

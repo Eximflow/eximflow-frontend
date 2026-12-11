@@ -42,6 +42,7 @@
     "enquiries": "Enquiries",
     "quotations": "Quotations",
     "salesOrders": "Sales orders",
+    "returns": "Returns",
     "purchaseOrders": "Purchase orders",
     "goodsReceipts": "Goods receipts",
     "jobWork": "Job work",
@@ -111,9 +112,11 @@
     "aiFeatures": "AI features",
     "aiSkills": "Skills",
     "externalSystems": "External systems",
+    "leadSources": "Lead sources",
     "screening": "Screening",
     "shareLinks": "Share links",
-    "outsidePeople": "Outside people"
+    "outsidePeople": "Outside people",
+    "guarantees": "Guarantees"
   },
   "mobile": {
     "tabs": "Primary mobile",

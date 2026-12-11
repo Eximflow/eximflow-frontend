@@ -42,6 +42,7 @@
     "enquiries": "Consultas",
     "quotations": "Cotizaciones",
     "salesOrders": "Pedidos de venta",
+    "returns": "Devoluciones",
     "purchaseOrders": "Órdenes de compra",
     "goodsReceipts": "Recepciones de mercancía",
     "jobWork": "Trabajo por encargo",
@@ -111,9 +112,11 @@
     "aiFeatures": "Funciones de IA",
     "aiSkills": "Habilidades",
     "externalSystems": "Sistemas externos",
+    "leadSources": "Fuentes de leads",
     "screening": "Verificación",
     "shareLinks": "Enlaces compartidos",
-    "outsidePeople": "Personas externas"
+    "outsidePeople": "Personas externas",
+    "guarantees": "Garantías"
   },
   "mobile": {
     "tabs": "Navegación principal móvil",

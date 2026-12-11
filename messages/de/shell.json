@@ -42,6 +42,7 @@
     "enquiries": "Anfragen",
     "quotations": "Angebote",
     "salesOrders": "Verkaufsaufträge",
+    "returns": "Retouren",
     "purchaseOrders": "Bestellungen",
     "goodsReceipts": "Wareneingänge",
     "jobWork": "Lohnfertigung",
@@ -111,9 +112,11 @@
     "aiFeatures": "KI-Funktionen",
     "aiSkills": "Fähigkeiten",
     "externalSystems": "Externe Systeme",
+    "leadSources": "Lead-Quellen",
     "screening": "Prüfung",
     "shareLinks": "Freigabelinks",
-    "outsidePeople": "Externe Personen"
+    "outsidePeople": "Externe Personen",
+    "guarantees": "Garantien"
   },
   "mobile": {
     "tabs": "Mobile Hauptnavigation",
