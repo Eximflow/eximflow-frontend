@@ -1,8 +1,8 @@
-/** Proceeds over the typed operations; extension / write-off requests call the API_PLAN §12 path (not in openapi.json yet). */
+/** Proceeds over the typed operations (realisation, remittances, certificates, extension / write-off requests). */
 import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
-import { request } from "@/lib/api/core/http";
-import type { ProceedsApi, RealisationRequest } from "./api";
+import type { Schema } from "@/lib/api/core/typed";
+import type { ProceedsApi } from "./api";
 
 export const proceedsHttp: ProceedsApi = {
   realisations: (query) => callOp("list_realisations", { query }),
@@ -18,10 +18,9 @@ export const proceedsHttp: ProceedsApi = {
     form.append("file", file);
     return callOp("import_ebrcs", { form, idempotencyKey: opts?.idempotencyKey });
   },
-  // MOCK: GET /realisation-requests not in openapi.json (API_PLAN §12 RLS-05, status "new").
-  requests: () => request<{ items: RealisationRequest[]; next_cursor: string | null }>("/realisation-requests"),
-  // MOCK: POST /realisation-requests not in openapi.json.
-  createRequest: (body, opts) => request<RealisationRequest>("/realisation-requests", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /realisation-requests/{id} not in openapi.json.
-  updateRequest: (id, body, version) => request<RealisationRequest>(`/realisation-requests/${encodeURIComponent(id)}`, { method: "PATCH", body, ifMatch: etagFor(version) }),
+  requests: (query) => callOp("list_realisation_requests", { query }),
+  createRequest: (body, opts) => callOp("create_realisation_request", { body: body as Schema<"RealisationRequestCreate-Input">, idempotencyKey: opts?.idempotencyKey }),
+  updateRequest: (id, body, version) => callOp("update_realisation_request", { path: { realisation_request_id: id }, body, ifMatch: etagFor(version) }),
+  draftRequestLetter: (id) => callOp("draft_realisation_request_letter", { path: { realisation_request_id: id } }),
+  sendRequest: (id, body, version) => callOp("send_realisation_request", { path: { realisation_request_id: id }, body, ifMatch: etagFor(version) }),
 };

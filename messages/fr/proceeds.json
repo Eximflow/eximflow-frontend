@@ -217,6 +217,31 @@
       "rejected": "La banque a refusé la demande.",
       "withdrawn": "Arrêter la demande. Action irréversible.",
       "draft": "Revenir à un brouillon encore modifiable."
+    },
+    "waiting": "En attente d'approbation",
+    "warningsLabel": "Remarques",
+    "noRules": "Votre pack pays n'a pas encore de règles de demande",
+    "askBank": "Demander à la banque : {kind}",
+    "letterDrafted": "Lettre de {ref} rédigée",
+    "draftLetterAction": "Rédiger la lettre",
+    "redraftLetter": "Rédiger à nouveau la lettre",
+    "sendAction": "Envoyer pour approbation",
+    "sendTitle": "Envoyer {ref} à la banque",
+    "sendDescription": "Choisissez la banque et les destinataires. La lettre passe par les Approbations avant tout envoi.",
+    "bank": "Banque",
+    "bankRequired": "Choisissez la banque",
+    "contacts": "Envoyer à",
+    "contactsRequired": "Choisissez au moins un contact",
+    "message": "Message d'accompagnement",
+    "sentToast": "Envoyé pour approbation",
+    "sentToastBody": "La lettre part chez la banque une fois approuvée.",
+    "bankReferenceRequired": "Saisissez la référence de la banque",
+    "decisionNote": "Note",
+    "warn": {
+      "above_pack_limit": "Au-dessus de la limite que la banque accepte habituellement",
+      "limit_not_checked": "Nous n'avons pas pu comparer avec la limite de la banque",
+      "source": "source",
+      "detail": "Demandé {actual} {unit} ; limite {limit} {unit}"
     }
   },
   "incentive": {

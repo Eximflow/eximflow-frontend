@@ -437,8 +437,14 @@ describe("P1 resources (MOCK endpoints)", () => {
     const asked = addDays(r.deadline!, 90);
     const req = await proceedsApi.createRequest({ kind: "extension", realisation_ids: [r.id], reason: "Buyer's bank is reconciling", requested_date: asked });
     expect(req).toMatchObject({ status: "draft", kind_label: "Extension of time" });
-    expect(req.approval_id).not.toBeNull();
-    const sent = await proceedsApi.updateRequest(req.id, { status: "sent" }, req.version);
+    // As on the real API (#98): nothing is proposed until the letter is drafted and sent for approval.
+    expect(req.approval_id).toBeNull();
+    const drafted = await proceedsApi.draftRequestLetter(req.id);
+    expect(drafted.letter_document_id).not.toBeNull();
+    const proposed = await proceedsApi.sendRequest(req.id, { bank_party_id: "bank-1", contact_ids: ["c-1"] }, drafted.version);
+    expect(proposed.approval_id).not.toBeNull();
+    expect(proposed.status).toBe("draft");
+    const sent = await proceedsApi.updateRequest(req.id, { status: "sent" }, proposed.version);
     const approved = await proceedsApi.updateRequest(req.id, { status: "approved", bank_reference: "HDFC/EXT/2611" }, sent.version);
     expect(approved.status).toBe("approved");
     expect(db().realisations.find((x) => x.id === r.id)?.deadline).toBe(asked);

@@ -217,6 +217,31 @@
       "rejected": "رفض البنك الطلب.",
       "withdrawn": "أوقف الطلب. لا يمكن التراجع عن ذلك.",
       "draft": "عُد إلى مسودة يمكنك تغييرها."
+    },
+    "waiting": "في انتظار الموافقة",
+    "warningsLabel": "ملاحظات",
+    "noRules": "حزمة بلدك لا تتضمن قواعد للطلبات بعد",
+    "askBank": "اطلب من البنك: {kind}",
+    "letterDrafted": "تمت صياغة خطاب {ref}",
+    "draftLetterAction": "صياغة الخطاب",
+    "redraftLetter": "إعادة صياغة الخطاب",
+    "sendAction": "إرسال للموافقة",
+    "sendTitle": "إرسال {ref} إلى البنك",
+    "sendDescription": "اختر البنك ومن يستلم الخطاب. يمر الخطاب عبر الموافقات قبل إرسال أي شيء.",
+    "bank": "البنك",
+    "bankRequired": "اختر البنك",
+    "contacts": "إرسال إلى",
+    "contactsRequired": "اختر جهة اتصال واحدة على الأقل",
+    "message": "ملاحظة مرافقة",
+    "sentToast": "أُرسل للموافقة",
+    "sentToastBody": "يصل الخطاب إلى البنك بعد الموافقة عليه.",
+    "bankReferenceRequired": "أدخل مرجع البنك",
+    "decisionNote": "ملاحظة",
+    "warn": {
+      "above_pack_limit": "أعلى من الحد الذي يسمح به البنك عادةً",
+      "limit_not_checked": "تعذّرت مقارنته بحد البنك",
+      "source": "المصدر",
+      "detail": "المطلوب {actual} {unit}؛ الحد {limit} {unit}"
     }
   },
   "incentive": {

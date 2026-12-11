@@ -217,6 +217,31 @@
       "rejected": "Die Bank hat den Antrag abgelehnt.",
       "withdrawn": "Den Antrag beenden. Das kann nicht rückgängig gemacht werden.",
       "draft": "Zurück zu einem Entwurf, den Sie noch ändern können."
+    },
+    "waiting": "Wartet auf Freigabe",
+    "warningsLabel": "Hinweise",
+    "noRules": "Ihr Länderpaket enthält noch keine Antragsregeln",
+    "askBank": "Bank anfragen: {kind}",
+    "letterDrafted": "Schreiben für {ref} entworfen",
+    "draftLetterAction": "Schreiben entwerfen",
+    "redraftLetter": "Schreiben neu entwerfen",
+    "sendAction": "Zur Freigabe senden",
+    "sendTitle": "{ref} an die Bank senden",
+    "sendDescription": "Wählen Sie die Bank und die Empfänger. Das Schreiben geht zuerst in die Freigaben, bevor etwas gesendet wird.",
+    "bank": "Bank",
+    "bankRequired": "Bank auswählen",
+    "contacts": "Senden an",
+    "contactsRequired": "Mindestens einen Kontakt auswählen",
+    "message": "Begleittext",
+    "sentToast": "Zur Freigabe gesendet",
+    "sentToastBody": "Das Schreiben geht an die Bank, sobald es freigegeben ist.",
+    "bankReferenceRequired": "Referenz der Bank eingeben",
+    "decisionNote": "Notiz",
+    "warn": {
+      "above_pack_limit": "Über der Grenze, die die Bank üblicherweise erlaubt",
+      "limit_not_checked": "Dies konnte nicht mit der Grenze der Bank abgeglichen werden",
+      "source": "Quelle",
+      "detail": "Beantragt {actual} {unit}; Grenze {limit} {unit}"
     }
   },
   "incentive": {

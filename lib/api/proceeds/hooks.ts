@@ -15,6 +15,8 @@ import type {
   RealisationQuery,
   RealisationRequest,
   RealisationRequestCreate,
+  RealisationRequestQuery,
+  RealisationRequestSend,
   RealisationRequestUpdate,
   Remittance,
   RemittanceAllocate,
@@ -111,9 +113,9 @@ export function useImportCertificates() {
   });
 }
 
-/** RLS-05 (MOCK endpoints). */
-export function useRealisationRequests() {
-  return useQuery({ queryKey: proceedsKeys.requests(), queryFn: () => proceedsApi.requests() });
+/** RLS-05. */
+export function useRealisationRequests(query: RealisationRequestQuery = {}, opts: { enabled?: boolean } = {}) {
+  return useQuery({ queryKey: [...proceedsKeys.requests(), query] as const, queryFn: () => proceedsApi.requests(query), enabled: opts.enabled });
 }
 
 export function useCreateRealisationRequest() {
@@ -124,11 +126,24 @@ export function useCreateRealisationRequest() {
   });
 }
 
+/** Record a status or the bank's decision; an approval moves deadlines or credits invoices, so the records refetch. */
 export function useUpdateRealisationRequest() {
   return useMoneyMutation<{ id: string; version: number; body: RealisationRequestUpdate }, RealisationRequest>({
     mutationFn: ({ id, body, version }) => proceedsApi.updateRequest(id, body, version),
+    affects: ["p1", "realisation"],
+  });
+}
+
+export function useDraftRealisationRequestLetter() {
+  return useMoneyMutation<{ id: string }, RealisationRequest>({
+    mutationFn: ({ id }) => proceedsApi.draftRequestLetter(id),
     affects: ["p1"],
-    optimistic: (qc, { id, body }) =>
-      patchQueries<{ items: RealisationRequest[] }>(qc, proceedsKeys.requests(), (d) => ({ ...d, items: d.items.map((r) => (r.id === id && body.status ? { ...r, status: body.status } : r)) })),
+  });
+}
+
+export function useSendRealisationRequest() {
+  return useMoneyMutation<{ id: string; version: number; body: RealisationRequestSend }, RealisationRequest>({
+    mutationFn: ({ id, body, version }) => proceedsApi.sendRequest(id, body, version),
+    affects: ["p1"],
   });
 }

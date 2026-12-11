@@ -43,7 +43,7 @@ import type {
   VendorBillTransitionInput,
   VendorBillUpdate,
 } from "../types";
-import type { RealisationRequest, RealisationRequestCreate, RealisationRequestUpdate } from "@/lib/api/proceeds/api";
+import type { RealisationRequest, RealisationRequestCreate, RealisationRequestPage, RealisationRequestSend, RealisationRequestUpdate } from "@/lib/api/proceeds/api";
 import { REQUEST_KIND_LABELS, REQUEST_STATUS_LABELS, realisationRequestProblem, requestTransitionProblem } from "@/lib/api/proceeds/logic";
 import type { ComplianceItem, ComplianceQuery, Licence, LicenceCreate, LicenceLinkCreate, Scrip, ScripCreate, ScripTransfer, ScripUpdate, ScripUtilise } from "@/lib/api/incentives/api";
 import {
@@ -522,17 +522,52 @@ function findRequest(id: string): RealisationRequest {
   return r;
 }
 
-export function listRequests(): { items: RealisationRequest[]; next_cursor: string | null } {
+export function getRequest(id: string): RealisationRequest {
   requireRead();
-  return mockPage(s().requests, { limit: 200 });
+  return structuredClone(findRequest(id));
+}
+
+export function listRequests(query?: { kind?: string | null; status?: string[] | null; realisation_id?: string | null }): RealisationRequestPage {
+  requireRead();
+  const items = s().requests.filter((r) => (!query?.kind || r.kind === query.kind) && (!query?.status?.length || query.status.includes(r.status)) && (!query?.realisation_id || r.realisation_ids.includes(query.realisation_id)));
+  return mockPage(items, { limit: 200 });
+}
+
+/** The pack's limit for a request kind, as the backend warns about it (advisory). Only an extension longer than a year is above it. */
+function requestWarnings(kind: string, asked: string | null, deadline: string | null): RealisationRequest["warnings"] {
+  if (kind !== "extension" || !asked || !deadline) return [];
+  const months = (Number(asked.slice(0, 4)) - Number(deadline.slice(0, 4))) * 12 + Number(asked.slice(5, 7)) - Number(deadline.slice(5, 7));
+  if (months <= 12) return [];
+  return [
+    {
+      code: "above_pack_limit",
+      message: "Above the limit the bank usually allows",
+      limit: "extension_months",
+      label: "Extension the bank can grant without RBI",
+      measure: "months",
+      limit_value: "12",
+      unit: "months",
+      actual: String(months),
+      invoice_ref: null,
+      sources: ["https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11264"],
+      accessed_on: "2026-12-01",
+      verified: true,
+    },
+  ];
 }
 
 export function createRequest(body: RealisationRequestCreate): RealisationRequest {
   requireWrite();
-  const targets = realisationRecs().filter((r) => body.realisation_ids.includes(r.id));
-  if (targets.length !== body.realisation_ids.length) throw notFound("realisation_not_found");
-  const p = realisationRequestProblem(body, targets);
+  const invoiceIds = body.invoice_ids ?? [];
+  const wanted = body.realisation_ids ?? [];
+  const targets = realisationRecs().filter((r) => wanted.includes(r.id) || (!wanted.length && invoiceIds.includes(r.invoice_id)));
+  if (!targets.length || (wanted.length && targets.length !== wanted.length)) throw notFound("realisation_not_found");
+  const form = { kind: body.kind, realisation_ids: targets.map((t) => t.id), reason: body.reason, requested_date: body.requested_date, amount: body.amount == null ? null : String(body.amount) };
+  const p = realisationRequestProblem(form, targets);
   if (p) raise(p);
+  const outstanding = D.sum(targets.filter((r) => r.status === "open").map((r) => r.amount ?? "0"));
+  const latest = targets.reduce<string | null>((acc, r) => (r.deadline && (!acc || r.deadline > acc) ? r.deadline : acc), null);
+  const stamp = now();
   const req: RealisationRequest = {
     id: newId(KIND.request),
     ref: `RRQ-2026-${String(s().requests.length + 1).padStart(3, "0")}`,
@@ -540,23 +575,59 @@ export function createRequest(body: RealisationRequestCreate): RealisationReques
     kind_label: REQUEST_KIND_LABELS[body.kind],
     status: "draft",
     status_label: REQUEST_STATUS_LABELS.draft,
-    realisation_ids: body.realisation_ids,
+    entity_id: uid(KIND.request, 900),
+    pack_code: targets[0].pack_code,
+    authority: "Authorised dealer bank",
+    invoice_ids: [...new Set(targets.map((t) => t.invoice_id))],
+    invoices: targets.map((t) => ({ invoice_id: t.invoice_id, invoice_ref: t.invoice_ref, outstanding_at_request: t.amount ?? "0", credit_note_id: null, credit_note_ref: null, credited_amount: null })),
+    credit_note_ids: [],
+    realisation_ids: targets.map((t) => t.id),
     declaration_refs: targets.map((t) => t.declaration_ref ?? "").filter(Boolean),
     reason: body.reason,
     requested_date: body.kind === "extension" ? (body.requested_date ?? null) : null,
-    amount: body.kind === "extension" ? null : D.roundMoney(body.amount!, targets[0].currency),
-    currency: body.kind === "extension" ? null : targets[0].currency,
-    letter_document_id: uid(KIND.document, 100 + s().requests.length),
-    approval_id: newId(KIND.approval),
+    extended_deadline: null,
+    amount: body.kind === "extension" || body.amount == null ? null : D.roundMoney(String(body.amount), targets[0].currency),
+    currency: targets[0].currency,
+    outstanding,
+    letter_document_id: null,
+    approval_id: null,
     bank_reference: null,
     decided_on: null,
+    decision_note: null,
+    warnings: requestWarnings(body.kind, body.requested_date ?? null, latest),
     version: 1,
-    created_at: now(),
+    created_at: stamp,
+    updated_at: stamp,
   };
   s().requests.unshift(req);
-  emit("realisation_request.drafted", "realisation_request", req.id, { approval_id: req.approval_id });
-  emit("approval.created", "realisation_request", req.id, { approval_id: req.approval_id, action_type: "bank_letter" });
+  emit("realisation_request.drafted", "realisation_request", req.id, {});
   return structuredClone(req);
+}
+
+/** Draft the letter to the bank: the request gets its document (a redraft keeps the same one). */
+export function draftRequestLetter(id: string): RealisationRequest {
+  requireWrite();
+  const r = findRequest(id);
+  if (r.status !== "draft") throw conflict("request_closed", { status: r.status_label.toLowerCase() });
+  if (!r.letter_document_id) r.letter_document_id = uid(KIND.document, 100 + s().requests.indexOf(r));
+  r.version += 1;
+  r.updated_at = now();
+  emit("realisation_request.letter_drafted", "realisation_request", r.id, { document_id: r.letter_document_id });
+  return structuredClone(r);
+}
+
+/** Propose sending the letter: one pending approval; the request stays a draft until the email is delivered. */
+export function sendRequest(id: string, body: RealisationRequestSend, ifMatch?: string | number | null): RealisationRequest {
+  requireWrite();
+  const r = findRequest(id);
+  checkVersion(r.version, ifMatch, true);
+  if (r.status !== "draft") throw conflict("request_closed", { status: r.status_label.toLowerCase() });
+  if (!r.letter_document_id || !body.bank_party_id) throw notFound("request_not_found");
+  r.approval_id = newId(KIND.approval);
+  r.version += 1;
+  r.updated_at = now();
+  emit("approval.created", "realisation_request", r.id, { approval_id: r.approval_id, action_type: "send_document" });
+  return structuredClone(r);
 }
 
 export function updateRequest(id: string, body: RealisationRequestUpdate, ifMatch?: string | number | null): RealisationRequest {
@@ -567,13 +638,14 @@ export function updateRequest(id: string, body: RealisationRequestUpdate, ifMatc
     const p = requestTransitionProblem(r, body.status);
     if (p) raise(p);
   }
-  if (r.status !== "draft" && (body.reason || body.amount !== undefined || body.requested_date !== undefined)) throw conflict("request_closed", { status: r.status_label.toLowerCase() });
+  if (r.status !== "draft" && (body.reason || body.amount != null || body.requested_date != null)) throw conflict("request_closed", { status: r.status_label.toLowerCase() });
   Object.assign(r, {
     reason: body.reason ?? r.reason,
     requested_date: body.requested_date !== undefined ? body.requested_date : r.requested_date,
-    amount: body.amount !== undefined ? body.amount : r.amount,
+    amount: body.amount !== undefined ? (body.amount == null ? null : String(body.amount)) : r.amount,
     bank_reference: body.bank_reference !== undefined ? body.bank_reference : r.bank_reference,
     decided_on: body.decided_on !== undefined ? body.decided_on : r.decided_on,
+    decision_note: body.decision_note !== undefined ? body.decision_note : r.decision_note,
   });
   if (body.status && body.status !== r.status) {
     r.status = body.status;
@@ -581,6 +653,7 @@ export function updateRequest(id: string, body: RealisationRequestUpdate, ifMatc
     if ((body.status === "approved" || body.status === "rejected") && !r.decided_on) r.decided_on = today();
     // An approved extension moves the realisation deadline.
     if (body.status === "approved" && r.kind === "extension" && r.requested_date) {
+      r.extended_deadline = r.requested_date;
       for (const rec of db().realisations.filter((x) => r.realisation_ids.includes(x.id))) {
         rec.deadline = r.requested_date;
         rec.version += 1;
@@ -588,6 +661,7 @@ export function updateRequest(id: string, body: RealisationRequestUpdate, ifMatc
     }
   }
   r.version += 1;
+  r.updated_at = now();
   emit("realisation_request.updated", "realisation_request", r.id, { status: r.status });
   return structuredClone(r);
 }

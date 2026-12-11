@@ -217,6 +217,31 @@
       "rejected": "The bank refused the request.",
       "withdrawn": "Stop the request. This can't be undone.",
       "draft": "Back to a draft you can still change."
+    },
+    "waiting": "Waiting for approval",
+    "warningsLabel": "Notes",
+    "noRules": "Your country pack has no request rules yet",
+    "askBank": "Ask the bank: {kind}",
+    "letterDrafted": "Letter for {ref} drafted",
+    "draftLetterAction": "Draft letter",
+    "redraftLetter": "Draft the letter again",
+    "sendAction": "Send for approval",
+    "sendTitle": "Send {ref} to the bank",
+    "sendDescription": "Choose the bank and who gets the letter. It goes to Approvals before anything is sent.",
+    "bank": "Bank",
+    "bankRequired": "Choose the bank",
+    "contacts": "Send to",
+    "contactsRequired": "Choose at least one contact",
+    "message": "Covering note",
+    "sentToast": "Sent for approval",
+    "sentToastBody": "The letter goes to the bank once it is approved.",
+    "bankReferenceRequired": "Enter the bank's reference",
+    "decisionNote": "Note",
+    "warn": {
+      "above_pack_limit": "Above the limit the bank usually allows",
+      "limit_not_checked": "We couldn't check this against the bank's limit",
+      "source": "source",
+      "detail": "Asked {actual} {unit}; limit {limit} {unit}"
     }
   },
   "incentive": {

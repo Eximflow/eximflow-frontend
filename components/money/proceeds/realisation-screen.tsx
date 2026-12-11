@@ -12,6 +12,7 @@ import { cn } from "@/lib/cn";
 import { useErrorText } from "@/lib/i18n/errors";
 import { formatDate } from "@/lib/format";
 import { Drawer, Dialog, ProceedsTabs, TableMoney, StagePips, StatusPill, inValues, useHomePack, useMoneyAccess, useProceedsT, useUrlFlag, useWorkspaceDay, useFittedColumns } from "../shared";
+import { useAllowedRequestKinds } from "./request-dialogs";
 
 const tone = (s: Realisation["status"]) => (s === "complete" ? "ok" : s === "cancelled" ? "neutral" : "info");
 
@@ -42,6 +43,7 @@ function Register() {
   const pack = useHomePack();
   const { canWrite } = useMoneyAccess();
   const { today } = useWorkspaceDay();
+  const { kinds: requestKinds } = useAllowedRequestKinds();
   const [invoiceId] = useUrlFlag("invoice");
   const [recording, setRecording] = useState<Realisation | null>(null);
   const [filing, setFiling] = useState<Realisation | null>(null);
@@ -177,7 +179,11 @@ function Register() {
                 ...(canWrite && next && next.recorded_by !== "payment" ? [{ id: "record", label: t("realisation.recordStep", { stage: next.name }), onSelect: () => setRecording(r) }] : []),
                 ...(r.filing_draft ? [{ id: "filing", label: t("realisation.filingDraft", { name: r.filing_name ?? "" }), onSelect: () => setFiling(r) }] : []),
                 { id: "invoice", label: t("realisation.openInvoice"), href: `/payments/invoices/${r.invoice_id}` },
-                ...(canWrite && r.status === "open" ? [{ id: "request", label: t("request.new"), href: `/payments/realisation/requests?new=1&realisation=${r.id}` }] : []),
+                ...(canWrite && r.status === "open"
+                  ? requestKinds.length
+                    ? requestKinds.map((k, i) => ({ id: `ask-${k}`, label: t("request.askBank", { kind: t(`request.kind.${k}`) }), separator: i === 0, href: `/payments/realisation/requests?new=1&realisation=${r.id}&kind=${k}` }))
+                    : [{ id: "ask-none", label: t("request.noRules"), disabled: true, separator: true }]
+                  : []),
               ];
             }}
             hasMore={q.hasMore}
