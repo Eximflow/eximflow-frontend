@@ -60,6 +60,12 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+/* Only paths inside the app may be opened from a notification: a pushed payload never sends people elsewhere. */
+function inAppUrl(value) {
+  if (typeof value !== "string" || value[0] !== "/" || value[1] === "/" || value[1] === "\\") return "/";
+  return value;
+}
+
 self.addEventListener("push", (event) => {
   if (!event.data) return;
   let data = {};
@@ -74,14 +80,14 @@ self.addEventListener("push", (event) => {
       icon: "/icons/icon-192.png",
       badge: "/icons/badge-72.png",
       tag: data.tag,
-      data: { url: data.url || "/" },
+      data: { url: inAppUrl(data.url) },
     }),
   );
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || "/";
+  const url = inAppUrl(event.notification.data && event.notification.data.url);
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((wins) => {
       for (const w of wins) {

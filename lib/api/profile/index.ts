@@ -45,7 +45,7 @@ function seedPrefs(): NotificationPreferences {
     daily_digest: true,
     digest_hour: 8,
     email_available: true,
-    push_available: false,
+    push_available: true,
     kinds: kinds.map((kind) => ({ kind, label: KIND_LABEL[kind], in_app: true, push: false, email: ["approval_waiting", "cutoff_near", "payment_overdue", "mention"].includes(kind) })),
   };
 }
@@ -108,7 +108,7 @@ export function useSaveNotificationPreferences() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (next: NotificationPreferences): Promise<NotificationPreferences> => {
-      const channels = Object.fromEntries(next.kinds.map((k) => [k.kind, { in_app: k.in_app, email: k.email }]));
+      const channels = Object.fromEntries(next.kinds.map((k) => [k.kind, { in_app: k.in_app, email: k.email, ...(next.push_available ? { push: k.push } : {}) }]));
       if (mock) {
         mockPrefs = { ...next, version: next.version + 1 };
         return mockResponse(mockPrefs);

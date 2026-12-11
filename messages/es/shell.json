@@ -675,6 +675,9 @@
     "pushOn": "Las notificaciones push están activadas en este dispositivo",
     "pushOff": "Las notificaciones push están desactivadas en este dispositivo",
     "pushDenied": "Las notificaciones están bloqueadas para este sitio",
+    "pushUnavailable": "Las notificaciones push aún no están disponibles para este espacio de trabajo.",
+    "pushColumn": "Push",
+    "pushFor": "Push: {what}",
     "kinds": {
       "task_assigned": "Tareas que me asignan",
       "task_reminder": "Recordatorios de tareas",
