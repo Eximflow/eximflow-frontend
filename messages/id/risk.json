@@ -85,7 +85,7 @@
       "confirmHelp": "Ini adalah pihak yang terdaftar. Tidak ada yang dilaporkan atau ditolak secara otomatis; Anda memutuskan tindakan terhadap transaksi.",
       "clearTitle": "Bersihkan kecocokan ini",
       "confirmTitle": "Konfirmasi kecocokan ini",
-      "clearedToast": "Kecocokan dibersihkan. {party} tidak lagi ditahan karenanya.",
+      "clearedToast": "Kecocokan dinyatakan bukan sasaran ({party}).",
       "confirmedToast": "Kecocokan dikonfirmasi untuk {party}. Putuskan tindakan terhadap transaksi.",
       "authoriseTitle": "Izinkan transaksi ini",
       "authoriseHelp": "Ini adalah pihak yang terdaftar, tetapi transaksi ini diperbolehkan (lisensi, lisensi umum, atau barang di luar cakupan sanksi). Penahanan terhadap mitra ini dilepas.",
@@ -208,7 +208,7 @@
   "insurance": {
     "title": "Polis asuransi",
     "kind": {
-      "marine_open": "Open cover pengangkutan laut",
+      "marine_open": "Polis terbuka (open cover) pengangkutan laut",
       "marine_single": "Pengangkutan laut satu pelayaran",
       "credit": "Asuransi kredit"
     },
@@ -264,7 +264,7 @@
     },
     "late": "Dideklarasikan terlambat",
     "usage": "{used}% batas tahunan terpakai",
-    "empty": "Belum ada polis. Tambahkan polis open cover pengangkutan laut atau asuransi kredit Anda.",
+    "empty": "Belum ada polis. Tambahkan polis terbuka (open cover) pengangkutan laut atau asuransi kredit Anda.",
     "issues": {
       "policy": {
         "policy_no_required": "Masukkan nomor polis.",
@@ -279,7 +279,7 @@
         "uplift_out_of_range": "Uplift antara 0 dan 100 persen."
       },
       "declaration": {
-        "policy_not_open": "Deklarasi dibuat di bawah open cover pengangkutan laut.",
+        "policy_not_open": "Deklarasi dibuat berdasarkan polis terbuka (open cover) pengangkutan laut.",
         "policy_archived": "Polis ini diarsipkan.",
         "outside_validity": "Tanggal keberangkatan di luar periode polis.",
         "mode_not_covered": "Polis tidak menanggung moda angkutan ini.",
@@ -391,7 +391,7 @@
       "saveDraft": "Simpan draf",
       "created": "{ref} disimpan sebagai draf",
       "saved": "{ref} disimpan",
-      "policy": "Open cover (pertanggungan terbuka)",
+      "policy": "Polis terbuka (open cover)",
       "allPolicies": "Semua polis",
       "allStatuses": "Semua status",
       "search": "Cari deklarasi",
@@ -433,7 +433,7 @@
       "deletedToast": "{ref} dihapus",
       "print": "Cetak",
       "emptyTitle": "Belum ada deklarasi",
-      "empty": "Deklarasikan pengiriman di bawah open cover Anda sebelum berangkat.",
+      "empty": "Deklarasikan pengiriman berdasarkan polis terbuka (open cover) Anda sebelum berangkat.",
       "emptyFiltered": "Tidak ada deklarasi yang sesuai dengan filter ini."
     }
   },
@@ -632,13 +632,13 @@
     "shipmentHelp": "Menautkan klaim ke pengiriman, pesanan, dan fakturnya.",
     "policyPlaceholder": "Pilih polis",
     "policyHelp": "Diperlukan sebelum klaim asuransi dapat diajukan.",
-    "dueDateHelp": "Tanggal jatuh tempo semula faktur yang belum dibayar. Menetapkan tenggat waktu pemberitahuan.",
+    "dueDateHelp": "Tanggal jatuh tempo semula faktur yang belum dibayar. Menetapkan tenggat pemberitahuan.",
     "conflict": "Seseorang mengubah klaim ini. Klaim telah dimuat ulang.",
     "moved": "Klaim dipindahkan ke {status}",
     "toLodge": "Sebelum Anda dapat mengajukan klaim ini",
     "railLabel": "Kemajuan klaim",
-    "deadlinesTitle": "Tenggat waktu",
-    "noDeadlines": "Tidak ada tenggat waktu terbuka.",
+    "deadlinesTitle": "Tenggat",
+    "noDeadlines": "Tidak ada tenggat terbuka.",
     "daysLeft": "{count, plural, =0 {Hari ini} other {Sisa # hari}}",
     "daysPast": "{count, plural, other {Lewat # hari}}",
     "timeBarredBanner": "Batas kedaluwarsa klaim telah lewat. Klaim ini tidak dapat diajukan lagi; tarik atau arsipkan.",

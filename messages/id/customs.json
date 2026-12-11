@@ -54,7 +54,7 @@
     "groups": {
       "dates": "Tanggal"
     },
-    "paletteKeywords": "deklarasi kepabeanan pemberitahuan ekspor barang PEB PIB impor ekspor bea cukai"
+    "paletteKeywords": "deklarasi kepabeanan shipping bill EEI MRN PEB PIB ekspor impor bea cukai"
   },
   "status": {
     "draft": "Draf",
@@ -140,14 +140,14 @@
     "recorded": "{name} dicatat sebagai {status}"
   },
   "events": {
-    "title": "Catat tindakan Bea Cukai",
+    "title": "Catat tindakan bea cukai",
     "kind": "Peristiwa",
     "date": "Tanggal",
     "ref": "Referensi",
     "note": "Catatan",
     "save": "Catat peristiwa",
     "none": "Belum ada yang dapat dicatat sampai deklarasi diajukan.",
-    "allDone": "Pelepasan dan keluarnya barang sudah dicatat. Perubahan dicatat dari deklarasi setelah Bea Cukai menyetujuinya.",
+    "allDone": "Pelepasan dan keluarnya barang sudah dicatat. Perubahan dicatat dari deklarasi setelah bea cukai menyetujuinya.",
     "clearedHint": "Pelepasan memajukan tahap kepabeanan pengiriman; keluarnya barang (EGM atau yang setara) menyusul setelah barang berangkat.",
     "dateRequired": "Isi tanggalnya.",
     "progress": "Kemajuan",
@@ -175,7 +175,7 @@
     "event_kind_unknown": "Itu bukan peristiwa dari deklarasi ini.",
     "event_ref_required": "Isi {label}.",
     "event_before_declaration": "Peristiwa tidak boleh bertanggal sebelum deklarasi.",
-    "event_before_clearance": "Barang tidak dapat keluar sebelum dilepas oleh Bea Cukai.",
+    "event_before_clearance": "Barang tidak dapat keluar sebelum dilepas oleh bea cukai.",
     "event_in_future": "Peristiwa tidak boleh bertanggal di masa depan.",
     "shipment_closed": "Pengiriman ini sudah ditutup; catatan kepabeanannya tidak dapat diubah."
   },
@@ -377,7 +377,7 @@
     "valueBasis": "Dasar nilai",
     "facts": "Arti deklarasi ini bagi insentif",
     "factsHint": "Diturunkan dari aturan paket negara; pengembalian dan insentif membaca data ini.",
-    "noEvents": "Belum ada catatan dari Bea Cukai.",
+    "noEvents": "Belum ada catatan dari bea cukai.",
     "noLines": "Tidak ada baris pada deklarasi ini.",
     "tabs": {
       "overview": "Ringkasan",

@@ -3,7 +3,7 @@
     "customer": "Pelanggan",
     "supplier": "Pemasok",
     "shipping_line": "Perusahaan pelayaran",
-    "freight_forwarder": "Perusahaan freight forwarder",
+    "freight_forwarder": "Freight forwarder",
     "customs_broker": "PPJK",
     "certifying_body": "Lembaga sertifikasi",
     "inspection_agency": "Lembaga inspeksi",
@@ -110,7 +110,7 @@
     },
     "fields": {
       "label": "Label rekening",
-      "labelHint": "Penerimaan EUR",
+      "labelHint": "Penerimaan pembayaran EUR",
       "currency": "Mata uang",
       "country": "Negara bank",
       "holder": "Pemilik rekening",
@@ -306,8 +306,8 @@
       "from": "dari {list}",
       "paidBy": "dibayar oleh {list}",
       "hs": "HS {list}",
-      "lc": "dengan LC",
-      "noLc": "tanpa LC",
+      "lc": "dengan L/C",
+      "noLc": "tanpa L/C",
       "preference": "saat preferensi diklaim",
       "flags": "untuk barang {list}",
       "notFlags": "kecuali barang {list}",
@@ -331,8 +331,8 @@
       "hs": "Kode HS yang diawali",
       "hsInvalid": "Gunakan digit HS yang dipisahkan koma, seperti 2933, 3204.",
       "lc": "Surat kredit berdokumen (L/C)",
-      "lcYes": "Hanya dengan LC",
-      "lcNo": "Hanya tanpa LC",
+      "lcYes": "Hanya dengan L/C",
+      "lcNo": "Hanya tanpa L/C",
       "any": "Keduanya",
       "preference": "Hanya bila asal preferensial diklaim",
       "stage": "Diperlukan pada",
@@ -355,8 +355,8 @@
     },
     "payments": {
       "advance": "Pembayaran di muka",
-      "lc_sight": "LC at sight (saat dilihat)",
-      "lc_usance": "LC usance (berjangka)",
+      "lc_sight": "L/C atas unjuk (sight)",
+      "lc_usance": "L/C berjangka (usance)",
       "dp": "Dokumen atas pembayaran (D/P)",
       "da": "Dokumen atas akseptasi (D/A)",
       "open_account": "Pembayaran open account",
@@ -535,12 +535,12 @@
     "role": "Peran",
     "country": "Negara",
     "status": "Status",
-    "currency": "Mata uang bawaan",
-    "incoterm": "Incoterm bawaan",
+    "currency": "Mata uang utama",
+    "incoterm": "Incoterm utama",
     "channel": "Saluran pilihan",
     "paymentTerms": "Ketentuan pembayaran (hari)",
     "registrations": "Pendaftaran",
-    "groupDefaults": "Bawaan"
+    "groupDefaults": "Utama"
   },
   "groups": {
     "role": "Peran",
@@ -589,7 +589,7 @@
   },
   "empty": {
     "title": "Semua rekan dagang Anda, di satu tempat",
-    "body": "Tambahkan pembeli, pemasok, freight forwarder, dan bank Anda satu kali; setiap penawaran, pesanan, dan dokumen mengambilnya dari sini.",
+    "body": "Tambahkan pembeli, pemasok, forwarder, dan bank Anda satu kali; setiap penawaran, pesanan, dan dokumen mengambilnya dari sini.",
     "filteredTitle": "Tidak ada mitra yang sesuai",
     "filteredBody": "Coba pencarian lain atau hapus filter."
   },
@@ -606,7 +606,7 @@
       "identity": "Identitas",
       "registrations": "Pendaftaran",
       "contactPoints": "Kontak",
-      "defaults": "Bawaan"
+      "defaults": "Utama"
     },
     "saveHint": "⌘↵ untuk menyimpan",
     "saveChanges": "Simpan perubahan",
@@ -621,16 +621,16 @@
     "displayName": "Nama singkat",
     "displayNameHelp": "Sebutan yang digunakan tim Anda.",
     "roles": "Peran",
-    "rolesHelp": "Satu mitra dapat memiliki beberapa peran: freight forwarder yang juga PPJK Anda.",
+    "rolesHelp": "Satu mitra dapat memiliki beberapa peran: forwarder yang juga PPJK Anda.",
     "rolesPlaceholder": "Pilih peran",
     "country": "Negara",
     "website": "Situs web",
     "emailDomains": "Domain email",
     "emailDomainsHelp": "Pesan dari domain ini ditautkan ke mitra ini. Pisahkan dengan koma.",
-    "currency": "Mata uang bawaan",
+    "currency": "Mata uang utama",
     "paymentTerms": "Ketentuan pembayaran",
     "days": "hari",
-    "incoterm": "Incoterm bawaan",
+    "incoterm": "Incoterm utama",
     "incotermPlace": "Tempat Incoterm",
     "incotermPlaceHint": "Pelabuhan atau tempat, mis. Hamburg",
     "channel": "Saluran pilihan",
@@ -643,7 +643,7 @@
   },
   "create": {
     "title": "Tambah mitra",
-    "description": "Pembeli, pemasok, freight forwarder, PPJK, perusahaan pelayaran, bank: siapa pun yang menjadi rekan dagang atau perantara kerja Anda.",
+    "description": "Pembeli, pemasok, forwarder, PPJK, perusahaan pelayaran, bank: siapa pun yang menjadi rekan dagang atau perantara kerja Anda.",
     "intro": "Pendaftaran mengikuti negara mitra.",
     "fillFromDocument": "Isi dari dokumen atau email",
     "submit": "Tambah mitra",
@@ -740,7 +740,7 @@
     "doneBody": "Pembayaran dapat dikirim ke rekening ini setelah masa tunggu 72 jam sejak perubahan terakhir berlalu."
   },
   "terms": {
-    "defaults": "Bawaan",
+    "defaults": "Utama",
     "defaultsHelp": "Penawaran, pesanan, dan dokumen baru untuk mitra ini dimulai dari nilai ini."
   },
   "activity": {
@@ -789,13 +789,13 @@
     "PL": "Daftar kemasan",
     "SI": "Instruksi pengiriman",
     "VGM": "Deklarasi massa kotor terverifikasi (VGM)",
-    "LC_COVER": "Surat pengantar bank (penyerahan LC atau inkaso)",
+    "LC_COVER": "Surat pengantar bank (penyerahan L/C atau inkaso)",
     "QUOTATION": "Penawaran",
     "SUPPLIER_PO": "Pesanan pembelian ke pemasok",
     "BKG": "Konfirmasi pemesanan",
-    "BL_DRAFT": "Konosemen (B/L) draf",
+    "BL_DRAFT": "Draf konosemen (B/L)",
     "BL": "Konosemen (B/L)",
-    "AWB": "Air waybill (AWB)",
+    "AWB": "Surat muatan udara (AWB)",
     "CMR": "Surat muatan jalan raya (CMR)",
     "CIM": "Surat muatan kereta api (CIM)",
     "COO": "Surat keterangan asal (SKA) non-preferensial",
@@ -813,20 +813,20 @@
     "BC": "Sertifikat penerima manfaat",
     "EXPORT_DECL": "Pemberitahuan Ekspor Barang (PEB)",
     "IMPORT_DECL": "Pemberitahuan Impor Barang (PIB)",
-    "ENS": "Entry summary declaration (ENS, ICS2)",
-    "ISF": "Importer security filing (ISF, 10+2)",
+    "ENS": "Deklarasi ringkas kedatangan (ENS, ICS2)",
+    "ISF": "Pengajuan keamanan importir (ISF, 10+2)",
     "REACH_CONF": "Konfirmasi pendaftaran REACH",
     "API_WC": "Konfirmasi tertulis untuk zat aktif",
     "GMP_CERT": "Sertifikat GMP",
     "ORGANIC_COI": "Sertifikat inspeksi organik",
     "HALAL": "Sertifikat halal",
     "KC_CERT": "Konfirmasi keselamatan KC",
-    "MILL_CERT": "Sertifikat uji pabrik (melt and pour)",
+    "MILL_CERT": "Sertifikat uji pabrik (negara peleburan dan penuangan)",
     "SHIPPING_ADVICE": "Pemberitahuan pengiriman",
     "OTHER": "Dokumen lainnya"
   },
   "palette": {
-    "addKeywords": "mitra baru pelanggan pemasok pembeli freight forwarder PPJK"
+    "addKeywords": "mitra baru pelanggan pemasok pembeli forwarder PPJK"
   },
   "files": {
     "description": "Sertifikat pendaftaran, lisensi, dan dokumen KYC untuk mitra ini."

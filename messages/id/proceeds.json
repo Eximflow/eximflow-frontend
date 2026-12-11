@@ -18,7 +18,7 @@
     "title": "Realisasi",
     "noScheme": "Paket negara Anda tidak melacak realisasi hasil ekspor.",
     "deadline": "Realisasikan paling lambat",
-    "deadlinePassed": "Tenggat waktu terlewati",
+    "deadlinePassed": "Tenggat terlewati",
     "recordStep": "Catat {stage}",
     "filingDraft": "Siapkan data {name}",
     "filingNote": "Data {name} disiapkan sebagai draf untuk Anda periksa; data ini tidak pernah diajukan secara otomatis.",
@@ -29,8 +29,8 @@
     },
     "quick": {
       "open": "Terbuka",
-      "dueSoon": "Tenggat waktu dalam 30 hari",
-      "passed": "Lewat tenggat waktu",
+      "dueSoon": "Tenggat dalam 30 hari",
+      "passed": "Lewat tenggat",
       "complete": "Selesai"
     },
     "noun": "realisasi",
@@ -195,7 +195,7 @@
     "draftLetter": "Susun surat",
     "declarations": "{term}",
     "deadlineHint": "Realisasikan paling lambat {date}",
-    "newDeadline": "Tenggat waktu baru yang diminta",
+    "newDeadline": "Tenggat baru yang diminta",
     "writeOffAmount": "Jumlah yang dihapus",
     "reductionAmount": "Jumlah pengurangan",
     "reason": "Alasan",
@@ -213,7 +213,7 @@
     },
     "toHint": {
       "sent": "Setelah persetujuan mengirim surat ke bank.",
-      "approved": "Bank menyetujui. Perpanjangan yang disetujui memajukan tenggat waktu.",
+      "approved": "Bank menyetujui. Perpanjangan yang disetujui memperpanjang tenggat.",
       "rejected": "Bank menolak permintaan.",
       "withdrawn": "Hentikan permintaan. Tindakan ini tidak dapat dibatalkan.",
       "draft": "Kembali ke draf yang masih dapat diubah."
@@ -430,9 +430,9 @@
       "registration_renewal": "Perpanjangan registrasi",
       "licence_expiry": "Masa berlaku impor lisensi berakhir",
       "eo_due": "Kewajiban ekspor jatuh tempo",
-      "realisation_deadline": "Tenggat waktu realisasi",
+      "realisation_deadline": "Tenggat realisasi",
       "scrip_expiry": "Scrip kedaluwarsa",
-      "claim_deadline": "Tenggat waktu klaim",
+      "claim_deadline": "Tenggat klaim",
       "certificate_expiry": "Sertifikat kedaluwarsa"
     },
     "subtitle": "Perpanjangan dan kewajiban, beserta hal yang terkait",
@@ -447,7 +447,7 @@
     "daysAgo": "{count, plural, other {# hari lalu}}",
     "inDays": "{count, plural, other {dalam # hari}}",
     "emptyTitle": "Tidak ada yang jatuh tempo",
-    "empty": "Perpanjangan, tanggal lisensi, dan tenggat waktu dari paket negara Anda ditampilkan di sini."
+    "empty": "Perpanjangan, tanggal lisensi, dan tenggat dari paket negara Anda ditampilkan di sini."
   },
   "common": {
     "cancel": "Batal",
