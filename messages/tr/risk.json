@@ -1,7 +1,7 @@
 {
   "screening": {
     "title": "Tarama kaydı",
-    "subtitle": "Taraflar ve sevkiyatlar genelinde yaptırım ve yasaklı taraf kontrolleri",
+    "subtitle": "Cariler ve sevkiyatlar genelinde yaptırım ve yasaklı cari kontrolleri",
     "lists": {
       "us_csl": "ABD Birleşik Tarama Listesi",
       "uk_sl": "Birleşik Krallık Yaptırım Listesi",
@@ -81,7 +81,7 @@
       "title": "Bu eşleşmeye karar ver",
       "reasonLabel": "Gerekçe",
       "reasonHelp": "Bir inceleyici bunu daha sonra okur. Neyi kontrol ettiğinizi yazın (sicil numarası, adres, yönetim kurulu üyeleri).",
-      "clearHelp": "Listelenen taraf değil. Bu tarafın siparişleri ve belgeleri ilerleyebilir.",
+      "clearHelp": "Bu cari, listelenen taraf değil. Bu carinin siparişleri ve belgeleri ilerleyebilir.",
       "confirmHelp": "Bu, listelenen taraf. Hiçbir şey otomatik olarak bildirilmez ya da reddedilmez; ticaretle ne yapılacağına siz karar verirsiniz.",
       "clearTitle": "Bu eşleşmeyi temizle",
       "confirmTitle": "Bu eşleşmeyi onayla",
@@ -108,14 +108,14 @@
       "pending": "{count, plural, one {# eşleşme karar bekliyor} other {# eşleşme karar bekliyor}}",
       "held": "{count, plural, one {# cari beklemede} other {# cari beklemede}}",
       "pendingLabel": "Karar bekleyen eşleşmeler",
-      "pendingHint": "Bu tarafların siparişleri ve belgeleri beklemede",
+      "pendingHint": "Bu carilerin siparişleri ve belgeleri beklemede",
       "noneHint": "Hiçbir şey beklemede değil",
-      "heldLabel": "Beklemedeki taraflar",
+      "heldLabel": "Beklemedeki cariler",
       "heldHint": "Her eşleşme temizlenene ya da onaylanana kadar",
       "monthLabel": "Son 30 gündeki taramalar",
       "monthHint": "Kayıtta {clear} temiz"
     },
-    "empty": "Henüz tarama yok. Taraflar eklendiklerinde ve bir liste güncellendiğinde taranır.",
+    "empty": "Henüz tarama yok. Cariler eklendiğinde ve bir liste güncellendiğinde taranır.",
     "noPermission": "Eşleşmelere yalnızca bir sahip ya da finans yetkilisi karar verebilir.",
     "issues": {
       "decision_required": "Bunun listelenen taraf olup olmadığını seçin.",
@@ -157,7 +157,7 @@
       "partyRequired": "Taranacak cariyi seçin.",
       "placeholder": "Carilerde ara",
       "clearToast": "{party} her listede temiz",
-      "matchToast": "{party}: {count, plural, =0 {olası eşleşme yok, zaten karara bağlandı} one {# eşleşme karar bekliyor} other {# eşleşme karar bekliyor}}"
+      "matchToast": "{party}: {count, plural, =0 {olası eşleşmeler zaten karara bağlandı} one {# eşleşme karar bekliyor} other {# eşleşme karar bekliyor}}"
     },
     "matchLabel": "{name}, %{score} benzer",
     "compare": {
@@ -198,7 +198,7 @@
     },
     "tab": {
       "title": "Taramalar",
-      "empty": "Henüz taranmadı. Taraflar eklendiklerinde, değiştiklerinde ve bir liste güncellendiğinde taranır.",
+      "empty": "Henüz taranmadı. Cariler eklendiklerinde, değiştiklerinde ve bir liste güncellendiğinde taranır.",
       "latest": "En son",
       "open": "Taramayı aç",
       "state": "Tarama",
@@ -318,7 +318,7 @@
     "via": "aracı: {broker}",
     "period": "Dönem",
     "pct": "%{value}",
-    "pctOfInsured": "sigortalanan değerin %{value}'i",
+    "pctOfInsured": "sigortalanan değere oranı: %{value}",
     "days": "{count, plural, one {# gün} other {# gün}}",
     "daysAfterDeparture": "{count, plural, one {çıkıştan sonra # gün} other {çıkıştan sonra # gün}}",
     "beforeDeparture": "Çıkıştan önce",
@@ -727,7 +727,7 @@
       "title": "Tutarlar",
       "expectedInsurer": "Sigortacıdan beklenen",
       "marineNote": "Sigortalanan değer olan {insured} tutarına kadar kayıp, muafiyet düşülerek",
-      "creditNote": "Kaybın %{pct}'i, alıcının limitine kadar",
+      "creditNote": "Kayba oranı %{pct}, alıcının limitine kadar",
       "netReceived": "Bize net maliyet",
       "netFiled": "Geri kazanılmayan net kayıp"
     },
@@ -754,9 +754,9 @@
       "auto": "Dosyadan anla",
       "drop": "Dosyaları buraya bırakın ya da dosya seçin",
       "uploading": "Yükleniyor…",
-      "limits": "PDF, fotoğraf, tablolama dosyaları, Word belgeleri ya da e-postalar, en fazla 25 MB",
+      "limits": "PDF, fotoğraf, elektronik tablo, Word belgeleri ya da e-postalar, en fazla 25 MB",
       "tooLarge": "Dosyalar en fazla 25 MB olabilir.",
-      "badType": "Bir PDF, fotoğraf, tablolama dosyası, Word belgesi ya da e-posta yükleyin.",
+      "badType": "Bir PDF, fotoğraf, elektronik tablo, Word belgesi ya da e-posta yükleyin.",
       "added": "{name} eklendi",
       "none": "Henüz kanıt yok.",
       "remove": "{name} dosyasını kaldır",
@@ -803,7 +803,7 @@
     }
   },
   "kit": {
-    "cancel": "Vazgeç",
+    "cancel": "İptal",
     "reasonCount": "En az {min} karakterden {count} tanesi",
     "reasonShort": "En az {min} karakterle nedenini yazın.",
     "clearFilters": "Filtreleri temizle",
@@ -823,7 +823,7 @@
     "kindLabel": "Tür",
     "kind": {
       "individual": "Bireysel",
-      "global": "Global",
+      "global": "Genel",
       "general": "Genel"
     },
     "statusLabel": "Durum",
@@ -877,7 +877,7 @@
       "drop": "İmzalı beyanı buraya bırakın ya da sürükleyin",
       "dropHint": "PDF ya da görsel, en fazla 25 MB",
       "save": "Yükle ve ekle",
-      "cancel": "Vazgeç",
+      "cancel": "İptal et",
       "fileRequired": "İmzalı beyanı seçin.",
       "partyRequired": "Son kullanıcıyı seçin.",
       "added": "Beyan eklendi",

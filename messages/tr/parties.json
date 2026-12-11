@@ -3,7 +3,7 @@
     "customer": "Müşteri",
     "supplier": "Tedarikçi",
     "shipping_line": "Armatör",
-    "freight_forwarder": "Navlun acentesi",
+    "freight_forwarder": "Nakliye komisyoncusu",
     "customs_broker": "Gümrük müşaviri",
     "certifying_body": "Sertifikalandırma kuruluşu",
     "inspection_agency": "Denetim kuruluşu",
@@ -261,7 +261,7 @@
       "seller": "Satıcı (siz)",
       "buyer": "Alıcı",
       "supplier": "Tedarikçi",
-      "forwarder": "Navlun acentesi",
+      "forwarder": "Nakliye komisyoncusu",
       "carrier": "Taşıyıcı",
       "broker": "Gümrük müşaviri",
       "authority": "Kurum",
@@ -355,10 +355,10 @@
     },
     "payments": {
       "advance": "Avans",
-      "lc_sight": "Görüldüğünde akreditif",
+      "lc_sight": "Görüldüğünde ödemeli akreditif",
       "lc_usance": "Vadeli akreditif",
-      "dp": "Ödeme karşılığı belgeler (D/P)",
-      "da": "Kabul karşılığı belgeler (D/A)",
+      "dp": "Vesaik mukabili ödeme (D/P)",
+      "da": "Kabul karşılığı vesaik (D/A)",
       "open_account": "Açık hesap",
       "mixed": "Karma"
     },
@@ -474,13 +474,13 @@
       "provider_required": "Bu limiti belirleyen sigortacıyı, kurumu ya da bankayı adlandırın."
     },
     "title": "Kredi limiti",
-    "description": "Bir siparişin onay gerektirmeden önce açık siparişlerin ve ödenmemiş faturaların toplamı ne kadar olabilir.",
+    "description": "Bir siparişin onay gerektirmesinden önce açık siparişler ve ödenmemiş faturaların toplamının ulaşabileceği tutar.",
     "set": "Kredi limiti belirle",
     "setTitle": "Kredi limiti belirle",
     "setDescription": "Bugün başlayan yeni bir limit, aktif olanın yerine geçer.",
     "exposureTitle": "Risk",
     "utilisation": "Kullanılan kredi",
-    "used": "Limitin %{pct}'i kullanıldı",
+    "used": "Kullanılan limit: %{pct}",
     "limit": "Limit",
     "openOrders": "Açık siparişler",
     "receivables": "Ödenmemiş faturalar",
@@ -589,7 +589,7 @@
   },
   "empty": {
     "title": "Ticaret yaptığınız herkes, tek yerde",
-    "body": "Alıcılarınızı, tedarikçilerinizi, navlun acentelerinizi ve bankalarınızı bir kez ekleyin; her teklif, sipariş ve belge onları buradan alır.",
+    "body": "Alıcılarınızı, tedarikçilerinizi, nakliye komisyoncularınızı ve bankalarınızı bir kez ekleyin; her teklif, sipariş ve belge onları buradan alır.",
     "filteredTitle": "Eşleşen cari yok",
     "filteredBody": "Başka bir arama deneyin ya da filtreleri temizleyin."
   },
@@ -610,7 +610,7 @@
     },
     "saveHint": "⌘↵ ile kaydedilir",
     "saveChanges": "Değişiklikleri kaydet",
-    "cancel": "Vazgeç",
+    "cancel": "İptal",
     "discardQuestion": "Değişiklikleriniz atılsın mı?",
     "keepEditing": "Düzenlemeye devam et",
     "discard": "At"
@@ -621,7 +621,7 @@
     "displayName": "Kısa ad",
     "displayNameHelp": "Ekibiniz onlara ne diyor.",
     "roles": "Roller",
-    "rolesHelp": "Bir carinin birden fazla rolü olabilir: aynı zamanda gümrük müşaviriniz olan bir navlun acentesi gibi.",
+    "rolesHelp": "Bir carinin birden fazla rolü olabilir: aynı zamanda gümrük müşaviriniz olan bir nakliye komisyoncusu gibi.",
     "rolesPlaceholder": "Roller seçin",
     "country": "Ülke",
     "website": "Web sitesi",
@@ -643,7 +643,7 @@
   },
   "create": {
     "title": "Cari ekle",
-    "description": "Alıcılar, tedarikçiler, navlun acenteleri, gümrük müşavirleri, armatörler, bankalar: ticaret yaptığınız ya da aracılığıyla çalıştığınız herkes.",
+    "description": "Alıcılar, tedarikçiler, nakliye komisyoncuları, gümrük müşavirleri, armatörler, bankalar: ticaret yaptığınız ya da aracılığıyla çalıştığınız herkes.",
     "intro": "Kayıtlar carinin ülkesini izler.",
     "fillFromDocument": "Bir belgeden ya da e-postadan doldur",
     "submit": "Cari ekle",
@@ -810,7 +810,7 @@
     "INS": "Sigorta sertifikası",
     "INSP": "Denetim sertifikası",
     "DRAFT": "Poliçe (draft)",
-    "BC": "Lehdar sertifikası",
+    "BC": "Lehtar sertifikası",
     "EXPORT_DECL": "İhracat gümrük beyannamesi",
     "IMPORT_DECL": "İthalat gümrük beyannamesi",
     "ENS": "Giriş özet beyannamesi (ICS2)",
@@ -826,7 +826,7 @@
     "OTHER": "Diğer belge"
   },
   "palette": {
-    "addKeywords": "yeni cari müşteri tedarikçi alıcı navlun acentesi gümrük müşaviri"
+    "addKeywords": "yeni cari müşteri tedarikçi alıcı nakliye komisyoncusu gümrük müşaviri"
   },
   "files": {
     "description": "Bu cariye ait kayıt belgeleri, lisanslar ve KYC belgeleri."

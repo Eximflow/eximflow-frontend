@@ -10,7 +10,7 @@
     "cancelled": "İptal edildi"
   },
   "actions": {
-    "issued": "Tedarikçiye ver",
+    "issued": "Tedarikçiye ilet",
     "acknowledge": "Teyidi kaydet",
     "in_production": "Üretimde olarak işaretle",
     "ready": "Yük hazır olarak işaretle",
@@ -138,7 +138,7 @@
     "lot_on_hold": "Bu parti beklemede, bu yüzden rezerve edilemez."
   },
   "common": {
-    "cancel": "Vazgeç",
+    "cancel": "İptal",
     "loading": "Yükleniyor…",
     "notSet": "Ayarlanmadı",
     "today": "bugün",
@@ -349,7 +349,7 @@
     "add": "Avans ekle",
     "none": "Bu siparişte avans ya da ödeme yok.",
     "noun": "ödeme",
-    "cancel": "İptal et",
+    "cancel": "İptal",
     "cancelReason": "Neden: {reason}",
     "edit": "Düzenle",
     "record": "Kaydet"
@@ -529,7 +529,7 @@
   },
   "allocate": {
     "title": "Stoku rezerve et",
-    "description": "Serbest bırakılmış partileri bir satış siparişine ya da sevkiyata rezerve edin. Partileri öner, önce en erken son kullanma tarihini doldurur.",
+    "description": "Serbest bırakılmış partileri bir satış siparişine ya da sevkiyata rezerve edin. «Partileri öner» önce son kullanma tarihi en yakın partileri doldurur.",
     "product": "Ürün",
     "pickProduct": "Bir ürün seçin",
     "for": "Şunun için rezerve et",
@@ -865,7 +865,7 @@
       "goodsClass": "Sınıf"
     },
     "issue": {
-      "title": "{worker} işine malzeme ver",
+      "title": "Fasoncuya malzeme ver: {worker}",
       "hint": "Malzemenin çıkacağı partiyi seçin; verdiğinizde partinin stoku düşer.",
       "lot": "Partiden",
       "lotNone": "Stokta izlenmiyor",

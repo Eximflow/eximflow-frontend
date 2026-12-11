@@ -23,7 +23,7 @@
       "utilised": "Kullanılan",
       "balance": "Bakiye",
       "latestShipment": "En geç yükleme",
-      "expiry": "Geçerlilik",
+      "expiry": "Son geçerlilik (tarihi)",
       "status": "Durum",
       "currency": "Para birimi",
       "links": "Bağlı olduğu",
@@ -85,7 +85,7 @@
   "countdown": {
     "latest_shipment": "En geç yükleme",
     "presentation": "Belgeleri şu tarihe kadar ibraz edin",
-    "expiry": "Geçerlilik",
+    "expiry": "Son geçerlilik (tarihi)",
     "days": "{days, plural, =0 {bugün} one {# gün içinde} other {# gün içinde}}",
     "missed": "{days, plural, one {# gün önce} other {# gün önce}}"
   },
@@ -142,7 +142,7 @@
     "staleWarning": "Belgeler ya da şartlar değiştirilirse maddeler yeniden okunur; değişen maddelere ilişkin kararların yeniden gözden geçirilmesi gerekir.",
     "issues": {
       "required": "Gerekli",
-      "lc_dates": "Geçerlilik tarihinden sonra olamaz",
+      "lc_dates": "Son geçerlilik tarihinden sonra olamaz",
       "not_a_number": "Bir tutar girin",
       "tolerance_range": "0 ile 99 arasında olmalı",
       "presentation_range": "1 ile 999 gün arasında olmalı"
@@ -161,8 +161,8 @@
       "form": "Akreditif türü",
       "issue_date": "Düzenleme tarihi",
       "applicable_rules": "Geçerli kurallar",
-      "expiry_date": "Geçerlilik tarihi",
-      "expiry_place": "Geçerlilik yeri",
+      "expiry_date": "Son geçerlilik (tarihi)",
+      "expiry_place": "Son geçerlilik yeri",
       "issuing_bank": "Amir banka",
       "applicant": "Amir",
       "beneficiary": "Lehtar",
@@ -171,13 +171,13 @@
       "tolerance_plus_pct": "Üst tolerans (%)",
       "tolerance_minus_pct": "Alt tolerans (%)",
       "additional_amounts": "Ek tutarlar",
-      "available_with_by": "Şurada, şu yoluyla kullanılabilir",
+      "available_with_by": "Kullanılabileceği banka / şekli",
       "draft_terms": "Poliçeler",
       "drawee": "Muhatap",
       "mixed_payment": "Karma ödeme",
       "deferred_payment": "Vadeli ödeme",
-      "partial_shipments": "Kısmi sevkiyat",
-      "partial_shipments_text": "Kısmi sevkiyat (ifade)",
+      "partial_shipments": "Kısmi yükleme",
+      "partial_shipments_text": "Kısmi yükleme (ifade)",
       "transhipment": "Aktarma",
       "transhipment_text": "Aktarma (ifade)",
       "place_of_receipt": "Teslim alma yeri",
@@ -193,7 +193,7 @@
       "presentation_days": "İbraz süresi",
       "presentation_text": "İbraz süresi (ifade)",
       "confirmation": "Teyit",
-      "reimbursing_bank": "Karşılayan banka",
+      "reimbursing_bank": "Rambursman bankası",
       "advise_through": "İhbar bankası",
       "instructions": "Bankaya talimatlar",
       "sender_to_receiver": "Gönderenden alıcıya"
@@ -227,7 +227,7 @@
       "soft_clause": "Alıcı kontrolünde (yumuşak madde): değişiklik istemeyi düşünün",
       "presentation_period_short": "İbraz süresi 21 günden kısa",
       "presentation_window_short": "En geç yükleme ile geçerlilik arasındaki süre, ibraz süresinden kısa",
-      "expiry_passed": "Geçerlilik tarihi geçti",
+      "expiry_passed": "Son geçerlilik tarihi geçti",
       "latest_shipment_passed": "En geç yükleme tarihi geçti",
       "transhipment_prohibited": "Aktarmaya izin verilmiyor: rotayı taşıyıcıyla kontrol edin"
     },
@@ -266,9 +266,9 @@
       "softWording": "Bu maddeyi silin; sertifika bağımsız bir denetim kuruluşu tarafından düzenlenmeli.",
       "softWhy": "Bu belgeyi yalnızca alıcı üretebilir; bu nedenle ödemenizin alınıp alınmayacağını alıcı belirler.",
       "periodWording": "Belgeler, sevkiyat tarihinden sonra 21 gün içinde ama akreditifin geçerlilik süresi içinde ibraz edilmelidir.",
-      "periodWhy": "UCP 600'ün izin verdiğinden daha kısa süre belgeleri toplayıp ibraz etmek için.",
+      "periodWhy": "Belgeleri toplayıp ibraz etmek için UCP 600'ün tanıdığından daha kısa süre.",
       "transhipWhy": "Olağan rota bir aktarma merkezine uğrar; taşıyıcıyla kontrol edin ya da aktarmaya izin verilmesini isteyin.",
-      "extendWording": "En geç yükleme ve geçerlilik tarihlerini 30 gün uzatın.",
+      "extendWording": "En geç yükleme ve son geçerlilik tarihlerini 30 gün uzatın.",
       "extendWhy": "Tarih geçti ya da mallar gönderilebilmeden önce geçecek."
     }
   },
@@ -352,7 +352,7 @@
     "amount": "Akreditif tutarı",
     "tolerance": "Tolerans",
     "figures": "Bakiye nasıl hesaplanıyor",
-    "minimumHint": "Kısmi sevkiyata izin verilmiyor: %5'e kadar eksik kalan bir kullanım yine de tam sayılır (UCP 600 md. 30(c)).",
+    "minimumHint": "Kısmi yüklemeye izin verilmiyor: %5'e kadar eksik kalan bir kullanım yine de tam sayılır (UCP 600 md. 30(c)).",
     "noDrawings": "Bu akreditif altında henüz poliçe kullanılmadı.",
     "countsAsDrawn": "Kullanılmış sayılır",
     "notCounted": "Henüz kullanılmış sayılmıyor",
@@ -389,9 +389,9 @@
       "lc_closed": "Akreditif sona erdi.",
       "lc_currency": "Bu akreditif altındaki poliçeler {currency} cinsinden kullanılır.",
       "lc_amount_exceeded": "Kullanılabilecek yalnızca {available} {currency} kaldı.",
-      "below_minimum_full_drawing": "En az tam kullanımın ({minimum} {currency}) altında; kısmi sevkiyata izin verilmiyor.",
+      "below_minimum_full_drawing": "En az tam kullanımın ({minimum} {currency}) altında; kısmi yüklemeye izin verilmiyor.",
       "late_shipment": "En geç yükleme tarihinden ({latest}) sonra yüklendi.",
-      "presented_after_expiry": "Geçerlilik tarihinden ({expiry}) sonra ibraz edildi.",
+      "presented_after_expiry": "Son geçerlilik tarihinden ({expiry}) sonra ibraz edildi.",
       "late_presentation": "Yüklemeden sonra {days} günden ({deadline}) daha geç ibraz edildi.",
       "document_missing": "Eksik: {document_type_code} (46A maddesi {position}).",
       "originals_short": "{document_type_code}: {required} asıldan {given} tanesi var.",
@@ -411,10 +411,10 @@
   "bank": {
     "register": {
       "title": "Banka ibrazları",
-      "noun": "{count, plural, one {# poliçe} other {# poliçe}}",
+      "noun": "{count, plural, one {# vesaik} other {# vesaik}}",
       "new": "Yeni banka ibrazı",
       "empty": {
-        "title": "Henüz bankada poliçe yok",
+        "title": "Henüz bankada vesaik yok",
         "body": "Bir akreditif altında ya da tahsil için bankaya verdiğiniz her belge setini kaydedin ve ödemeye kadar izleyin."
       },
       "buckets": {
@@ -441,11 +441,11 @@
       },
       "outstanding": "Ödenecek",
       "overdueTotal": "Gecikmiş",
-      "nounPlural": "poliçeler",
+      "nounPlural": "vesaikler",
       "search": "Referans, banka, muhatap, akreditif ya da sevkiyat ara",
-      "emptyFiltered": "Bu filtrelerle eşleşen poliçe yok",
-      "boardLocked": "Poliçe, sayfasında bankanın ne yaptığını kaydettiğinizde ilerler.",
-      "open": "Poliçeyi aç"
+      "emptyFiltered": "Bu filtrelerle eşleşen vesaik yok",
+      "boardLocked": "Vesaik, sayfasında bankanın ne yaptığını kaydettiğinizde ilerler.",
+      "open": "Vesaiki aç"
     },
     "route": {
       "lc": "Akreditif altında",
@@ -455,8 +455,8 @@
     },
     "routeLong": {
       "lc": "Bir akreditif altında",
-      "dp": "Ödemeye karşı belgeler",
-      "da": "Kabule karşı belgeler",
+      "dp": "Vesaik mukabili ödeme (D/P)",
+      "da": "Kabul karşılığı vesaik (D/A)",
       "direct": "Doğrudan alıcıya"
     },
     "status": {
@@ -489,7 +489,7 @@
       "saved": "Kabul kaydedildi",
       "taskNote": "Vade tarihinde bir görev oluşur.",
       "refusals": {
-        "acceptance_not_applicable": "Yalnızca bankada bulunan vadeli poliçeler (D/A ya da görüntüden sonra bir vade) kabul edilebilir.",
+        "acceptance_not_applicable": "Yalnızca bankada bulunan vadeli poliçeler (D/A ya da görüldükten sonra vadeli) kabul edilebilir.",
         "acceptance_before_submission": "Poliçe ibraz edilmeden önce kabul edilemez.",
         "future_date": "Tarih gelecekte olamaz.",
         "maturity_before_acceptance": "Vade tarihi kabul tarihinden önce olamaz.",
@@ -543,7 +543,7 @@
       "amount": "Tutar",
       "tenor": "Vade",
       "tenorDays": "Gün",
-      "coveringLetter": "Kapak yazısı",
+      "coveringLetter": "Ön yazı",
       "save": "Taslağı kaydet",
       "description": "Bankaya ibraz ettiğiniz belge setini kaydedin. Taslak olarak kaydedilir; ibraz ayrı bir adımdır.",
       "route": "Yol",
@@ -558,7 +558,7 @@
       "tenorPlaceholder": "örn. B/L tarihinden itibaren 60 gün",
       "notes": "Notlar",
       "created": "Poliçe {ref} taslak olarak kaydedildi",
-      "lodgeHint": "Poliçeden kapak yazısını oluşturun, sonra bankaya ibraz edin."
+      "lodgeHint": "Poliçeden ön yazıyı oluşturun, sonra bankaya ibraz edin."
     },
     "issues": {
       "lc_required": "Akreditifi seçin.",
@@ -571,7 +571,7 @@
       "document_twice": "Her belge bir kez.",
       "tenor_range": "0 ile 720 gün arasında.",
       "drawee_required": "Tahsil için muhatabı seçin.",
-      "submission_locked": "Bu poliçe bankada: yalnızca referansı, karşı taraf bankasını, notları ve belgeleri değiştirilebilir.",
+      "submission_locked": "Bu poliçe bankada: yalnızca referansı, karşı taraf bankası, notlar ve belgeler değiştirilebilir.",
       "open_discrepancies": "Önce açık uygunsuzlukları çözün."
     },
     "instructions": {
@@ -597,7 +597,7 @@
     "record": {
       "title": "Banka ibrazı",
       "noun": "poliçe",
-      "atSight": "Görüldüğünde",
+      "atSight": "Görüldüğünde ödemeli",
       "received": "Alındı",
       "shortfall": "{amount} eksik ödendi (masraflar ya da uygunsuzluk ücretleri).",
       "dateRequired": "Tarihi girin.",
@@ -607,8 +607,8 @@
       "terms": "Koşullar",
       "parties": "Banka ve taraflar",
       "settledOn": "Tahsil edildiği tarih",
-      "letterHint": "Kapak yazısının söyledikleri; belgeler modülü PDF'i oluşturup imzalar.",
-      "generateLetter": "Kapak yazısı oluştur",
+      "letterHint": "Ön yazının söyledikleri; belgeler modülü PDF'i oluşturup imzalar.",
+      "generateLetter": "Ön yazı oluştur",
       "noDocuments": "Bu sette henüz belge yok.",
       "document": "Belge",
       "type": "Tür",
@@ -636,7 +636,7 @@
       "pre_shipment_fc": "Döviz cinsinden yükleme öncesi kredi",
       "bill_discounting": "Poliçe iskontosu",
       "bill_negotiation": "Poliçe iştirası",
-      "overdraft": "Hesap azaltma (overdraft)",
+      "overdraft": "Kredili mevduat hesabı (KMH)",
       "import_loan": "İthalat kredisi",
       "trade_loan": "Ticari kredi"
     },
@@ -700,7 +700,7 @@
   },
   "shared": {
     "reasonRequired": "Bir neden yazın.",
-    "cancel": "Vazgeç",
+    "cancel": "İptal",
     "close": "Kapat",
     "discard": "Değişiklikleri at",
     "yes": "Evet",
@@ -786,12 +786,12 @@
     "purchaseOrder": "İthalat satın alma siparişi",
     "noImportOrders": "İthalat satın alma siparişi yok",
     "required": "Gerekli",
-    "expiryDate": "İstenen geçerlilik tarihi",
-    "expiryPlace": "Geçerlilik yeri",
+    "expiryDate": "İstenen son geçerlilik tarihi",
+    "expiryPlace": "Son geçerlilik yeri",
     "latestShipment": "En geç yükleme tarihi",
-    "latestShipmentHint": "İsteğe bağlı. Geçerlilik tarihinde ya da öncesinde.",
+    "latestShipmentHint": "İsteğe bağlı. Son geçerlilik tarihinde ya da öncesinde.",
     "fromPo": "Tutar, tedarikçi, mallar ve limanlar satın alma siparişinden alınır.",
-    "latestAfterExpiry": "En geç yükleme tarihi, geçerlilik tarihinde ya da öncesinde olmalı.",
+    "latestAfterExpiry": "En geç yükleme tarihi, son geçerlilik tarihinde ya da öncesinde olmalı.",
     "refusals": {
       "purchase_order_not_import": "Akreditif başvurusu yalnızca bir ithalat satın alma siparişi içindir.",
       "purchase_order_not_priced": "Önce satın alma siparişinin her satırına fiyat verin.",

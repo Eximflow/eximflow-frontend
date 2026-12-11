@@ -54,7 +54,7 @@
     "groups": {
       "dates": "Tarihler"
     },
-    "paletteKeywords": "gümrük beyannamesi shipping bill EEI MRN ihracat ithalat"
+    "paletteKeywords": "gümrük beyannamesi shipping bill (SB) EEI MRN ihracat ithalat"
   },
   "status": {
     "draft": "Taslak",
@@ -131,7 +131,7 @@
     "linesTotal": "Kalemler toplamı",
     "yes": "Evet",
     "no": "Hayır",
-    "cancel": "Vazgeç",
+    "cancel": "İptal",
     "close": "Kapat",
     "reload": "En son sürümü yükle",
     "conflictTitle": "Bu beyannameyi başka biri değiştirdi",
@@ -265,7 +265,7 @@
       "pending": "İncelenecek",
       "approved": "Onaylandı",
       "returned": "Geri gönderildi",
-      "superseded": "Yerine geçildi"
+      "superseded": "Yenisiyle değiştirildi"
     },
     "notLatest": "Daha yeni bir sürüm var; onu inceleyin.",
     "aiCompare": "YZ tarafından karşılaştırıldı",
@@ -313,7 +313,7 @@
       "description": "Düzeltmeleri bu kontrol listesinden doldurup ekleriz. Not, Onaylar bölümünde bekler; bir kişi onaylayana kadar hiçbir şey gönderilmez.",
       "closingLine": "Kapanış cümlesi",
       "closingHint": "İsteğe bağlı, örneğin \"Lütfen revize kontrol listesini bugün gönderin.\"",
-      "cancel": "Vazgeç",
+      "cancel": "İptal",
       "submit": "Not taslağı oluştur",
       "drafted": "Düzeltme notu onay için taslak olarak hazırlandı",
       "alreadyDrafted": "Not zaten taslak olarak hazırlanmıştı",

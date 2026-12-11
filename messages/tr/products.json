@@ -173,7 +173,7 @@
     "bom_scrap_places": "Fire için en fazla 2 ondalık basamak kullanın."
   },
   "form": {
-    "cancel": "Vazgeç",
+    "cancel": "İptal",
     "discardConfirm": "Yazdıklarınız atılsın mı?",
     "retry": "Yeniden dene"
   },
@@ -842,7 +842,7 @@
       "title": "Yeni menşe çalışma sayfası",
       "hint": "Anlaşmayı ve değer içeriğinin ölçüleceği fiyatı seçin. Malzeme listesini sonra ekleyeceksiniz.",
       "create": "Çalışma sayfası oluştur",
-      "cancel": "Vazgeç",
+      "cancel": "İptal",
       "agreementPlaceholder": "Bir anlaşma seçin",
       "toVerify": "{name} (kurallar henüz doğrulanmadı)",
       "agreementRequired": "Bir anlaşma seçin.",
@@ -909,7 +909,7 @@
       "title": "Bu çalışma sayfası onaylansın mı?",
       "body": "Menşe şahadetnamesi için kanıt olarak kilitlenir. Daha sonra değiştirmek yeni bir sürüm oluşturur ve bu sürümü arşivler.",
       "yes": "Onayla",
-      "cancel": "Vazgeç",
+      "cancel": "İptal",
       "done": "Çalışma sayfası onaylandı",
       "needsPass": "Yalnızca uygun bir çalışma sayfası onaylanabilir.",
       "unsaved": "Onaylamadan önce sonucun güncellenmesini bekleyin."
@@ -986,7 +986,7 @@
       "evidenceHint": "PDF ya da görsel, en fazla 25 MB",
       "notes": "Notlar",
       "save": "Sınıflandırmayı kaydet",
-      "cancel": "Vazgeç",
+      "cancel": "İptal",
       "codeRequired": "Kontrol kodunu girin ya da Listede yok seçeneğini işaretleyin.",
       "evidenceLabel": "{regime} sınıflandırması"
     },
@@ -1037,7 +1037,7 @@
     "retry": "Yeniden dene",
     "saved": "Malzeme listesi {revision}. revizyon olarak kaydedildi",
     "save": "{revision}. revizyon olarak kaydet",
-    "cancel": "Vazgeç",
+    "cancel": "İptal",
     "addLine": "Bileşen ekle",
     "removeLine": "{line} kalemini kaldır",
     "changeComponent": "Bileşeni değiştir",
