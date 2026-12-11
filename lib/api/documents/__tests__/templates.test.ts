@@ -108,6 +108,7 @@ const T = (id: string, o: Partial<DocumentTemplate>): DocumentTemplate => ({
   letterhead_lines: [],
   logo_document_id: null,
   source: "",
+  source_generated: false,
   version: 1,
   created_at: "",
   updated_at: "",

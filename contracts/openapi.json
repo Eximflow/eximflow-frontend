@@ -6858,6 +6858,166 @@
         "title": "BankAccountKind",
         "type": "string"
       },
+      "BankChargeDisputeCreate": {
+        "additionalProperties": false,
+        "description": "`refunded` with the amount the bank refunded (in the receipt's currency, at most its bank\ncharges); `declined` with none. `answered_on` is the date of the refund credit or refusal.",
+        "properties": {
+          "answered_on": {
+            "format": "date",
+            "title": "Answered On",
+            "type": "string"
+          },
+          "bank_reference": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Reference"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/ChargeDisputeOutcome"
+          },
+          "refunded_amount": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "decimal_places": 4,
+                "gt": 0,
+                "max_digits": 18
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refunded Amount"
+          }
+        },
+        "required": [
+          "outcome",
+          "answered_on"
+        ],
+        "title": "BankChargeDisputeCreate",
+        "type": "object"
+      },
+      "BankChargeDisputeRead": {
+        "properties": {
+          "answered_on": {
+            "format": "date",
+            "title": "Answered On",
+            "type": "string"
+          },
+          "archived_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          },
+          "bank_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Reference"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/ChargeDisputeOutcome"
+          },
+          "payment_id": {
+            "format": "uuid",
+            "title": "Payment Id",
+            "type": "string"
+          },
+          "refunded_amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refunded Amount"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "payment_id",
+          "outcome",
+          "currency",
+          "refunded_amount",
+          "answered_on",
+          "bank_reference",
+          "notes",
+          "archived_at",
+          "version",
+          "created_at"
+        ],
+        "title": "BankChargeDisputeRead",
+        "type": "object"
+      },
       "BankChargeTariffCreate": {
         "additionalProperties": false,
         "description": "What the bank may deduct from one inward remittance on the account: `flat_amount` plus\n`percent` of the remitted sum, kept within `min_amount`..`max_amount`, plus `tax_percent`.",
@@ -9597,6 +9757,36 @@
           "sea_waybill"
         ],
         "title": "BlForm",
+        "type": "string"
+      },
+      "BlockAlign": {
+        "enum": [
+          "start",
+          "center",
+          "end"
+        ],
+        "title": "BlockAlign",
+        "type": "string"
+      },
+      "BlockKind": {
+        "enum": [
+          "letterhead",
+          "title",
+          "meta",
+          "parties",
+          "references",
+          "route",
+          "goods",
+          "lines",
+          "totals",
+          "packing",
+          "terms",
+          "declaration",
+          "note",
+          "signature",
+          "footer"
+        ],
+        "title": "BlockKind",
         "type": "string"
       },
       "BlockerAction": {
@@ -16102,6 +16292,15 @@
         "title": "ChargeCode",
         "type": "string"
       },
+      "ChargeDisputeOutcome": {
+        "description": "The bank's answer to a request to refund bank charges above the agreed tariff.",
+        "enum": [
+          "refunded",
+          "declined"
+        ],
+        "title": "ChargeDisputeOutcome",
+        "type": "string"
+      },
       "ChargeIn": {
         "additionalProperties": false,
         "properties": {
@@ -21192,6 +21391,13 @@
             "title": "Attachment Count",
             "type": "integer"
           },
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/LogAttachment"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
           "channel": {
             "$ref": "#/components/schemas/MessageChannel"
           },
@@ -21672,6 +21878,33 @@
           "masked": {
             "title": "Masked",
             "type": "boolean"
+          },
+          "refund_account_checked_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refund Account Checked On"
+          },
+          "refund_account_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refund Account Note"
+          },
+          "refund_account_status": {
+            "$ref": "#/components/schemas/RefundAccountStatus",
+            "default": "none"
           },
           "routing_code": {
             "anyOf": [
@@ -36974,6 +37207,16 @@
             "title": "Is Default",
             "type": "boolean"
           },
+          "layout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TemplateLayout"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "letterhead_lines": {
             "items": {
               "maxLength": 300,
@@ -37009,10 +37252,17 @@
             "type": "string"
           },
           "source": {
-            "maxLength": 200000,
-            "minLength": 1,
-            "title": "Source",
-            "type": "string"
+            "anyOf": [
+              {
+                "maxLength": 200000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
           },
           "variant": {
             "default": "standard",
@@ -37023,8 +37273,7 @@
         },
         "required": [
           "document_type_code",
-          "name",
-          "source"
+          "name"
         ],
         "title": "DocumentTemplateCreate",
         "type": "object"
@@ -37102,6 +37351,27 @@
             "title": "Is Default",
             "type": "boolean"
           },
+          "layout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TemplateLayout"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "layout_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layout Version"
+          },
           "letterhead_lines": {
             "items": {
               "type": "string"
@@ -37132,6 +37402,11 @@
           "source": {
             "title": "Source",
             "type": "string"
+          },
+          "source_generated": {
+            "default": false,
+            "title": "Source Generated",
+            "type": "boolean"
           },
           "updated_at": {
             "format": "date-time",
@@ -37202,6 +37477,16 @@
               }
             ],
             "title": "Is Default"
+          },
+          "layout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TemplateLayout"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "letterhead_lines": {
             "anyOf": [
@@ -63668,6 +63953,232 @@
         "title": "Lane",
         "type": "object"
       },
+      "LayoutBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "align": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BlockAlign"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9_-]{1,40}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutItem"
+            },
+            "maxItems": 40,
+            "title": "Items",
+            "type": "array"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/BlockKind"
+          },
+          "options": {
+            "$ref": "#/components/schemas/LayoutOptions"
+          }
+        },
+        "required": [
+          "id",
+          "kind"
+        ],
+        "title": "LayoutBlock",
+        "type": "object"
+      },
+      "LayoutBlockSpecRead": {
+        "properties": {
+          "aligns": {
+            "items": {
+              "$ref": "#/components/schemas/BlockAlign"
+            },
+            "title": "Aligns",
+            "type": "array"
+          },
+          "default_align": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BlockAlign"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutItemSpecRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/BlockKind"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "unique": {
+            "title": "Unique",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "unique",
+          "default_align",
+          "aligns",
+          "items",
+          "options"
+        ],
+        "title": "LayoutBlockSpecRead",
+        "type": "object"
+      },
+      "LayoutItem": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 200,
+            "title": "Label",
+            "type": "string"
+          },
+          "on": {
+            "default": true,
+            "title": "On",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "title": "LayoutItem",
+        "type": "object"
+      },
+      "LayoutItemSpecRead": {
+        "properties": {
+          "default_labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Default Labels",
+            "type": "object"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "legacy_key": {
+            "title": "Legacy Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "default_labels",
+          "legacy_key"
+        ],
+        "title": "LayoutItemSpecRead",
+        "type": "object"
+      },
+      "LayoutOptions": {
+        "additionalProperties": false,
+        "description": "Per-kind settings; a kind takes only the ones its spec lists (`layout_invalid` otherwise).",
+        "properties": {
+          "columns": {
+            "anyOf": [
+              {
+                "enum": [
+                  2,
+                  4
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Columns"
+          },
+          "heading": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heading"
+          },
+          "stamp": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stamp"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "title": "LayoutOptions",
+        "type": "object"
+      },
+      "LayoutPage": {
+        "additionalProperties": false,
+        "properties": {
+          "margins_mm": {
+            "default": 15,
+            "maximum": 40.0,
+            "minimum": 5.0,
+            "title": "Margins Mm",
+            "type": "integer"
+          },
+          "size": {
+            "default": "A4",
+            "enum": [
+              "A4",
+              "Letter"
+            ],
+            "title": "Size",
+            "type": "string"
+          }
+        },
+        "title": "LayoutPage",
+        "type": "object"
+      },
       "LcTermsSheetCreate": {
         "additionalProperties": false,
         "description": "Prepare (or prepare again) the order's terms sheet; everything else comes from the order,\nthe rule packs and UCP 600 defaults.",
@@ -68087,6 +68598,32 @@
           }
         },
         "title": "LocationUpdate",
+        "type": "object"
+      },
+      "LogAttachment": {
+        "description": "A file sent with a logged message.",
+        "properties": {
+          "document_id": {
+            "format": "uuid",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "out_of_date_when_sent": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Out Of Date When Sent"
+          }
+        },
+        "required": [
+          "document_id"
+        ],
+        "title": "LogAttachment",
         "type": "object"
       },
       "LogDirection": {
@@ -91046,6 +91583,83 @@
         "title": "PaymentsSummary",
         "type": "object"
       },
+      "PayoutAccountRuleRead": {
+        "description": "A programme whose refund is paid only into a registered, validated account.",
+        "properties": {
+          "accessed_on": {
+            "format": "date",
+            "title": "Accessed On",
+            "type": "string"
+          },
+          "authority": {
+            "title": "Authority",
+            "type": "string"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "programme_code": {
+            "title": "Programme Code",
+            "type": "string"
+          },
+          "programme_name": {
+            "title": "Programme Name",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "verify": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verify"
+          },
+          "where_to_check": {
+            "title": "Where To Check",
+            "type": "string"
+          }
+        },
+        "required": [
+          "programme_code",
+          "programme_name",
+          "label",
+          "authority",
+          "where_to_check",
+          "currency",
+          "sources",
+          "accessed_on",
+          "verified",
+          "verify"
+        ],
+        "title": "PayoutAccountRuleRead",
+        "type": "object"
+      },
       "Permission": {
         "enum": [
           "tenant:read",
@@ -91289,6 +91903,88 @@
           "border"
         ],
         "title": "PlaceKind",
+        "type": "string"
+      },
+      "PlaceRead": {
+        "properties": {
+          "code": {
+            "description": "UN/LOCODE (5 characters) or the workspace's own code (up to 16).",
+            "title": "Code",
+            "type": "string"
+          },
+          "country_code": {
+            "title": "Country Code",
+            "type": "string"
+          },
+          "functions": {
+            "description": "UN/LOCODE only; empty for own places.",
+            "items": {
+              "$ref": "#/components/schemas/PortFunction"
+            },
+            "title": "Functions",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "nearest_port": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Own places only; null for UN/LOCODE.",
+            "title": "Nearest Port"
+          },
+          "place_kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaceKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Own places only; null for UN/LOCODE."
+          },
+          "source": {
+            "$ref": "#/components/schemas/PlaceSource"
+          },
+          "subdivision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subdivision"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "country_code",
+          "subdivision",
+          "source",
+          "place_kind",
+          "functions",
+          "nearest_port"
+        ],
+        "title": "PlaceRead",
+        "type": "object"
+      },
+      "PlaceSource": {
+        "enum": [
+          "unlocode",
+          "custom"
+        ],
+        "title": "PlaceSource",
         "type": "string"
       },
       "PlatformHold": {
@@ -104250,6 +104946,55 @@
           "value"
         ],
         "title": "ReferenceRequest",
+        "type": "object"
+      },
+      "RefundAccountStatus": {
+        "description": "`none`: not registered for refunds (the default). `registered`: registered on the portal,\nvalidation unknown. Only an explicit `not_validated` blocks claims.",
+        "enum": [
+          "none",
+          "registered",
+          "validated",
+          "not_validated"
+        ],
+        "title": "RefundAccountStatus",
+        "type": "string"
+      },
+      "RefundAccountStatusUpdate": {
+        "additionalProperties": false,
+        "description": "What the person saw on the authority's portal (IN: ICEGATE, PFMS validation).",
+        "properties": {
+          "checked_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked On"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RefundAccountStatus"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "RefundAccountStatusUpdate",
         "type": "object"
       },
       "RegistrationCreate": {
@@ -122210,6 +122955,18 @@
             "title": "Destination Country",
             "type": "string"
           },
+          "entity_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id"
+          },
           "eta": {
             "anyOf": [
               {
@@ -122688,6 +123445,10 @@
             "title": "Connection Id",
             "type": "string"
           },
+          "connection_live": {
+            "title": "Connection Live",
+            "type": "boolean"
+          },
           "folder_id": {
             "anyOf": [
               {
@@ -122742,6 +123503,10 @@
             },
             "title": "Uploads",
             "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
           }
         },
         "required": [
@@ -122753,7 +123518,9 @@
           "keep_in_sync",
           "last_synced_at",
           "uploads",
-          "pending_approval_ids"
+          "pending_approval_ids",
+          "version",
+          "connection_live"
         ],
         "title": "ShipmentDriveSyncRead",
         "type": "object"
@@ -122814,6 +123581,21 @@
           "sync"
         ],
         "title": "ShipmentDriveSyncStarted",
+        "type": "object"
+      },
+      "ShipmentDriveSyncUpdate": {
+        "additionalProperties": false,
+        "description": "Change only the keep-in-sync flag; nothing is proposed or uploaded.",
+        "properties": {
+          "keep_in_sync": {
+            "title": "Keep In Sync",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "keep_in_sync"
+        ],
+        "title": "ShipmentDriveSyncUpdate",
         "type": "object"
       },
       "ShipmentDriveSyncsRead": {
@@ -124467,6 +125249,18 @@
             "title": "Destination Country",
             "type": "string"
           },
+          "entity_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id"
+          },
           "eta": {
             "anyOf": [
               {
@@ -124994,6 +125788,18 @@
           "destination_country": {
             "title": "Destination Country",
             "type": "string"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id"
           },
           "eta": {
             "anyOf": [
@@ -126108,6 +126914,18 @@
           "destination_country": {
             "title": "Destination Country",
             "type": "string"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id"
           },
           "eta": {
             "anyOf": [
@@ -134207,12 +135025,97 @@
         "title": "TemplateCandidates",
         "type": "object"
       },
+      "TemplateLayout": {
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutBlock"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "page": {
+            "$ref": "#/components/schemas/LayoutPage"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "blocks"
+        ],
+        "title": "TemplateLayout",
+        "type": "object"
+      },
+      "TemplateLayoutSchemaRead": {
+        "properties": {
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutBlockSpecRead"
+            },
+            "title": "Blocks",
+            "type": "array"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
+          "margins_mm_max": {
+            "title": "Margins Mm Max",
+            "type": "integer"
+          },
+          "margins_mm_min": {
+            "title": "Margins Mm Min",
+            "type": "integer"
+          },
+          "page_sizes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Page Sizes",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "languages",
+          "page_sizes",
+          "margins_mm_min",
+          "margins_mm_max",
+          "blocks"
+        ],
+        "title": "TemplateLayoutSchemaRead",
+        "type": "object"
+      },
       "TemplatePreviewRequest": {
         "additionalProperties": false,
         "description": "Render a template source against synthetic data, without saving anything.",
         "properties": {
           "document_type_code": {
             "$ref": "#/components/schemas/ComposeDocType"
+          },
+          "layout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TemplateLayout"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "letterhead_lines": {
             "items": {
@@ -134231,15 +135134,21 @@
             "type": "string"
           },
           "source": {
-            "maxLength": 200000,
-            "minLength": 1,
-            "title": "Source",
-            "type": "string"
+            "anyOf": [
+              {
+                "maxLength": 200000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
           }
         },
         "required": [
-          "document_type_code",
-          "source"
+          "document_type_code"
         ],
         "title": "TemplatePreviewRequest",
         "type": "object"
@@ -152586,6 +153495,154 @@
         ]
       }
     },
+    "/api/v1/bank-accounts/{bank_account_id}/refund-status": {
+      "put": {
+        "description": "Records what you saw on the authority's portal (India: whether PFMS validated the account\nregistered on ICEGATE for IGST refunds). `not_validated` blocks the entity's open refund\nclaims while no account is `validated`; `none` and `registered` never block.",
+        "operationId": "set_bank_account_refund_status",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bank_account_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Bank Account Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundAccountStatusUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyBankAccountRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set a company bank account's refund status",
+        "tags": [
+          "bank-accounts"
+        ],
+        "x-screens": [
+          "SET-04"
+        ]
+      }
+    },
     "/api/v1/bank-facilities": {
       "get": {
         "operationId": "list_bank_facilities",
@@ -168256,6 +169313,68 @@
         "x-screens": [
           "TPL-01",
           "TPL-02"
+        ]
+      }
+    },
+    "/api/v1/document-templates/layout-schema": {
+      "get": {
+        "description": "Every block kind the designer offers, the values each may print and their default labels.",
+        "operationId": "get_template_layout_schema",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateLayoutSchemaRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Template Layout Schema",
+        "tags": [
+          "document drafting"
+        ],
+        "x-screens": [
+          "TPL-01",
+          "TPL-02",
+          "TPL-04"
         ]
       }
     },
@@ -226031,6 +227150,362 @@
         ]
       }
     },
+    "/api/v1/payments/{payment_id}/charge-disputes": {
+      "get": {
+        "description": "Newest first; at most one is live.",
+        "operationId": "list_charge_disputes",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_archived",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Include Archived",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BankChargeDisputeRead"
+                  },
+                  "title": "Response List Charge Disputes",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the bank's answers to a bank-charge dispute on a receipt",
+        "tags": [
+          "payments"
+        ],
+        "x-screens": [
+          "RCP-01"
+        ]
+      },
+      "post": {
+        "description": "409 `no_bank_charges` (the receipt has none), `refund_above_charges` (the refund is more\nthan the receipt's bank charges), `dispute_exists` (a live answer is recorded).",
+        "operationId": "create_charge_dispute",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BankChargeDisputeCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankChargeDisputeRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Record the bank's answer to a bank-charge dispute",
+        "tags": [
+          "payments"
+        ],
+        "x-screens": [
+          "RCP-01"
+        ]
+      }
+    },
+    "/api/v1/payments/{payment_id}/charge-disputes/{dispute_id}": {
+      "delete": {
+        "operationId": "archive_charge_dispute",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Archive the bank's answer to a bank-charge dispute",
+        "tags": [
+          "payments"
+        ],
+        "x-screens": [
+          "RCP-01"
+        ]
+      }
+    },
     "/api/v1/payments/{payment_id}/suggestions": {
       "get": {
         "operationId": "payment_suggestions",
@@ -226179,6 +227654,132 @@
         ],
         "x-screens": [
           "SET-07"
+        ]
+      }
+    },
+    "/api/v1/places": {
+      "get": {
+        "operationId": "search_places",
+        "parameters": [
+          {
+            "description": "Name contains, or code starts with.",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Name contains, or code starts with.",
+              "title": "Q"
+            }
+          },
+          {
+            "description": "ISO 3166-1 alpha-2.",
+            "in": "query",
+            "name": "country",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Za-z]{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 3166-1 alpha-2.",
+              "title": "Country"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlaceRead"
+                  },
+                  "title": "Response Search Places",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Find a place: UN/LOCODE locations and your own places",
+        "tags": [
+          "reference"
+        ],
+        "x-screens": [
+          "SET-10",
+          "SHP-02"
         ]
       }
     },
@@ -238296,6 +239897,99 @@
         ],
         "x-api-scope": "reference:read",
         "x-public": true
+      }
+    },
+    "/api/v1/refund-account-rules": {
+      "get": {
+        "description": "Empty when the entity's country pack pays no refund into a registered account.",
+        "operationId": "list_refund_account_rules",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "entity_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Entity Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PayoutAccountRuleRead"
+                  },
+                  "title": "Response List Refund Account Rules",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the refund account rules of an entity's country",
+        "tags": [
+          "bank-accounts"
+        ],
+        "x-screens": [
+          "SET-04"
+        ]
       }
     },
     "/api/v1/registration-types": {
@@ -254131,6 +255825,163 @@
           }
         ],
         "summary": "Save the shipment's final documents to a drive (proposed in Approvals)",
+        "tags": [
+          "shipments"
+        ],
+        "x-screens": [
+          "SHP-03"
+        ]
+      }
+    },
+    "/api/v1/shipments/{shipment_id}/drive-sync/{sync_id}": {
+      "patch": {
+        "operationId": "update_shipment_drive_sync",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Shipment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sync_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sync Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentDriveSyncUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShipmentDriveSyncRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Turn keep in sync on or off for a shipment's drive folder (proposes nothing)",
         "tags": [
           "shipments"
         ],
