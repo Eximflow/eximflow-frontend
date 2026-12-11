@@ -1074,5 +1074,144 @@
   "poDraft": {
     "button": "Mit KI entwerfen",
     "suggested": "Von KI vorgeschlagen: Bestellnummer und Datum des Käufers. Prüfen, dann anhängen."
+  },
+  "returns": {
+    "title": "Retouren",
+    "one": "Retoure",
+    "noun": "Retouren",
+    "returnGoods": "Ware zurücknehmen",
+    "emptyTitle": "Noch keine Retouren",
+    "emptyBody": "Lehnt ein Käufer Ware ab, eröffnen Sie die Retoure über das Mehr-Menü der Sendung. Sie erscheint dann hier.",
+    "emptyAction": "Sendungen öffnen",
+    "cols": {
+      "ref": "Retoure",
+      "buyer": "Käufer",
+      "shipment": "Sendung",
+      "resolution": "Lösung",
+      "value": "Wert",
+      "created": "Eröffnet",
+      "status": "Status"
+    },
+    "quick": {
+      "open": "Nicht abgeschlossen",
+      "coming": "Ware kommt zurück"
+    },
+    "status": {
+      "open": "Offen",
+      "agreed": "Vereinbart",
+      "in_transit": "Unterwegs",
+      "received": "Eingegangen",
+      "closed": "Abgeschlossen",
+      "cancelled": "Storniert"
+    },
+    "reason": {
+      "quality": "Qualität",
+      "damage": "Beschädigung",
+      "wrong_item": "Falscher Artikel",
+      "short_shelf_life": "Zu kurze Haltbarkeit",
+      "excess": "Überzählige Menge",
+      "other": "Sonstiges"
+    },
+    "resolution": {
+      "credit_note": "Gutschrift",
+      "replacement": "Ersatzlieferung",
+      "repair": "Reparatur",
+      "discount_kept": "Käufer behält die Ware mit Preisnachlass",
+      "write_off": "Abschreibung"
+    },
+    "tabs": {
+      "resolution": "Lösung",
+      "lines": "Positionen"
+    },
+    "lines": {
+      "product": "Produkt",
+      "quantity": "Menge",
+      "reason": "Grund",
+      "value": "Wert",
+      "total": "Summe"
+    },
+    "panel": {
+      "physical": "Ware kommt zurück",
+      "physicalYes": "Ja, die Ware wird an uns zurückgesendet",
+      "physicalNo": "Nein, der Käufer behält oder entsorgt sie",
+      "reason": "Grund",
+      "creditNote": "Gutschrift",
+      "onInvoice": "Rechnung {number}",
+      "noCreditNote": "Wird mit der Vereinbarung der Retoure erstellt",
+      "reimport": "Wiedereinfuhr-Sendung",
+      "noReimport": "Noch nicht erstellt",
+      "replacementTitle": "Ersatzlieferung",
+      "replacementAction": "Ersatzauftrag anlegen",
+      "replacementBody": "Aufträge beginnen mit einem Angebot. Starten Sie eines für {buyer} mit denselben Produkten; es wird nichts vorausgefüllt.",
+      "repair": "Ware reparieren und an den Käufer zurücksenden.",
+      "stock": "Zurückerhaltene Ware wird noch nicht automatisch ins Lager gebucht. Erfassen Sie sie von Hand als Charge, gesperrt bis zur Prüfung."
+    },
+    "agree": {
+      "action": "Vereinbaren",
+      "needsFinance": "Für die Vereinbarung einer Gutschrift ist Finanzzugriff nötig. Bitten Sie jemanden aus der Buchhaltung, diese Retoure zu vereinbaren.",
+      "needsTrade": "Für die Vereinbarung einer Retoure ist Handelszugriff nötig."
+    },
+    "reimport": {
+      "action": "Wiedereinfuhr-Sendung erstellen"
+    },
+    "move": {
+      "in_transit": "Als unterwegs erfassen",
+      "received": "Als eingegangen markieren",
+      "closed": "Retoure abschließen",
+      "cancelled": "Retoure stornieren",
+      "done": {
+        "in_transit": "Retoure ist unterwegs",
+        "received": "Retoure eingegangen",
+        "closed": "Retoure abgeschlossen",
+        "cancelled": "Retoure storniert"
+      }
+    },
+    "record": {
+      "creditNoteCreated": "Gutschrift {number} erstellt",
+      "agreed": "Retoure vereinbart",
+      "reimportCreated": "Wiedereinfuhr-Sendung {ref} erstellt",
+      "working": "Wird ausgeführt…",
+      "conflictTitle": "Von jemand anderem geändert",
+      "conflictBody": "Diese Retoure wurde geändert, nachdem Sie sie geöffnet haben. Laden Sie neu, um den aktuellen Stand zu sehen, und versuchen Sie es erneut.",
+      "reload": "Neu laden"
+    },
+    "invoice": {
+      "label": "Rechnung für die Gutschrift",
+      "hint": "Die Gutschrift wird zu dieser Rechnung erstellt.",
+      "none": "Zu dieser Sendung gibt es noch keine Rechnung. Erstellen Sie zuerst die Rechnung.",
+      "placeholder": "Keine Rechnung gewählt",
+      "save": "Rechnung speichern",
+      "saved": "Rechnung gespeichert"
+    },
+    "cancel": {
+      "title": "Diese Retoure stornieren?",
+      "description": "Eine stornierte Retoure kann nicht wieder geöffnet werden.",
+      "keep": "Retoure behalten",
+      "confirm": "Retoure stornieren",
+      "reason": "Warum wird storniert?",
+      "required": "Nennen Sie den Grund für die Stornierung dieser Retoure."
+    },
+    "drawer": {
+      "title": "Ware von {ref} zurücknehmen",
+      "description": "Wählen Sie, was zurückkommt, warum und wie es abgewickelt wird.",
+      "cancel": "Abbrechen",
+      "submit": "Retoure eröffnen",
+      "loading": "Prüfe, was noch zurückgegeben werden kann…",
+      "nothing": "Von dieser Sendung kann nichts mehr zurückgegeben werden.",
+      "lines": "Sendungspositionen",
+      "lineFact": "Geliefert {shipped} {unit} · retournierbar {returnable}",
+      "quantity": "Menge",
+      "reason": "Grund",
+      "note": "Notiz",
+      "resolution": "Lösung",
+      "physical": "Ware kommt zurück",
+      "physicalHint": "Einschalten, wenn die Ware an Sie zurückgesendet wird. Danach können Sie die Wiedereinfuhr-Sendung erstellen.",
+      "created": "Retoure {ref} eröffnet",
+      "errors": {
+        "noLines": "Wählen Sie mindestens eine Position zur Rückgabe.",
+        "quantity": "Geben Sie eine Menge zwischen 0 und {available} {unit} ein.",
+        "exceeds": "Nur {available} {unit} können noch zurückkommen."
+      }
+    }
   }
 }
