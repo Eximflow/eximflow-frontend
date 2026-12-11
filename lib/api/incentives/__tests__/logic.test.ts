@@ -101,7 +101,7 @@ describe("totals and deadlines", () => {
 });
 
 describe("scrips", () => {
-  const s = (o: Partial<Scrip> = {}): Scrip => ({ id: "s", number: "S1", pack_code: "IN", programme_code: "RODTEP", programme_name: "RoDTEP", currency: "INR", face_value: "26850.00", issued_on: "2026-07-15", expires_on: "2027-07-15", utilised_amount: "12000.00", transferred_amount: "0.00", balance_amount: "14850.00", status: "partly_used", status_label: "", incentive_ids: [], movements: [], amounts_visible: true, credited_total: null, transfer_discount: "0", notes: null, version: 1, created_at: "", ...o });
+  const s = (o: Partial<Scrip> = {}): Scrip => ({ id: "s", number: "S1", pack_code: "IN", programme_code: "RODTEP", programme_name: "RoDTEP", currency: "INR", face_value: "26850.00", issued_on: "2026-07-15", expires_on: "2027-07-15", utilised_amount: "12000.00", transferred_amount: "0.00", balance_amount: "14850.00", status: "partly_used", status_label: "", incentive_ids: [], movements: [], amounts_visible: true, credited_total: null, transfer_discount: "0", sale_outstanding: "0", notes: null, version: 1, created_at: "", ...o });
   it("tracks balance and status", () => {
     expect(scripBalance(s())).toBe("14850");
     expect(scripStatus(s(), T)).toBe("partly_used");
