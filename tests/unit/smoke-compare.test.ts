@@ -217,7 +217,7 @@ describe("AC3 the smoke CI job", () => {
     expect(result).toContain("needs.e2e-build.result }}\" = success");
     expect(result).toContain("needs.e2e-shard.result }}\" = success");
     // `ci` is the one result for the whole run: every job that ran must have passed.
-    expect(wf.jobs.ci.needs).toEqual(["changes", "check", "e2e", "smoke"]);
+    expect(wf.jobs.ci.needs).toEqual(["changes", "check", "e2e", "smoke", "perf"]);
     expect(wf.jobs.ci.if).toBe("always()");
     const smoke = wf.jobs.smoke;
     expect(smoke["timeout-minutes"]).toBe(40);
