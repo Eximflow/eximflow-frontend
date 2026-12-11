@@ -48,6 +48,7 @@ jobs:
           if [[ "$GATE_MESSAGE" == *$'\n'"http: "* ]]; then http="${GATE_MESSAGE#*$'\n'http: }"; http="${http%%$'\n'*}"; fi
           smoke=""
           if [[ "$GATE_MESSAGE" == *$'\n'"smoke: "* ]]; then smoke="${GATE_MESSAGE#*$'\n'smoke: }"; smoke="${smoke%%$'\n'*}"; fi
+          [ "$smoke" = yes ] || smoke=""   # only the exact value `yes` turns it on
           echo "vitest args: ${vitest:-none}"; echo "e2e args: ${e2e:-none}"; echo "http args: ${http:-none}"; echo "smoke: ${smoke:-no}"
           { echo "smoke<<EOF"; echo "$smoke"; echo "EOF"; } >> "$GITHUB_OUTPUT"
           { echo "vitest<<EOF"; echo "$vitest"; echo "EOF"; echo "e2e<<EOF"; echo "$e2e"; echo "EOF"; echo "http<<EOF"; echo "$http"; echo "EOF"; } >> "$GITHUB_OUTPUT"
@@ -108,8 +109,8 @@ jobs:
           nohup uv run uvicorn app.main:app --port 8000 > ../backend.log 2>&1 &
           for i in $(seq 1 60); do curl -fs http://localhost:8000/api/v1/readyz && exit 0; sleep 2; done
           cat ../backend.log; exit 1
-      - name: e2e http (real backend; Playwright builds the http-mode app itself)
-        if: ${{ !cancelled() && steps.args.outputs.http != '' }}
+      - name: e2e http (real backend; Playwright builds the http-mode app itself; skipped when smoke is set, which runs alone)
+        if: ${{ !cancelled() && steps.args.outputs.http != '' && steps.args.outputs.smoke == '' }}
         env:
           ARGS: ${{ steps.args.outputs.http }}
         run: printf '%s' "$ARGS" | xargs pnpm e2e:http --reporter=line,github
@@ -151,6 +152,7 @@ jobs:
             smoke-out/
             backend.log
             web.log
+            build.log
           retention-days: 7
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4

@@ -2,7 +2,7 @@
 # Run a ticket's verification gate on GitHub's runners instead of this Mac (#240, backend #664).
 #
 # Usage, from the ticket's worktree after committing:
-#   scripts/agents/cloud-gate.sh "<vitest args>" ["<playwright args>"]
+#   scripts/agents/cloud-gate.sh "<vitest args>" ["<playwright args>" ["<http args>" ["yes"]]]
 #   e.g. scripts/agents/cloud-gate.sh "components/money/forwards lib/api/payments" "tests/e2e/money/forwards.spec.ts"
 #        scripts/agents/cloud-gate.sh "" "tests/e2e/routes.spec.ts -g settings"     # e2e only
 #        scripts/agents/cloud-gate.sh "" "" "tests/e2e/http/masters.spec.ts"         # http e2e on the real backend
@@ -27,11 +27,12 @@ fi
 vitest="${1:-}"
 e2e="${2:-}"
 http="${3:-}"
-smoke="${4:-}"   # any text (e.g. "yes"): also run CI's smoke job (http smoke as owner and viewer, compare with the baseline)
+smoke="${4:-}"   # only the exact value "yes" also runs CI's smoke job (http smoke as owner and viewer, compare with the baseline)
+[ "$smoke" = yes ] || smoke=""
 message="gate: ${vitest}"
 if [ -n "$e2e" ]; then message="${message}"$'\n'"e2e: ${e2e}"; fi
 if [ -n "$http" ]; then message="${message}"$'\n'"http: ${http}"; fi
-if [ -n "$smoke" ]; then message="${message}"$'\n'"smoke: ${smoke}"; fi
+if [ "$smoke" = yes ]; then message="${message}"$'\n'"smoke: ${smoke}"; fi
 
 sha=$(git rev-parse HEAD)
 slug=$(git rev-parse --abbrev-ref HEAD | tr '/' '-')
@@ -56,7 +57,7 @@ done
 if [ -z "$id" ]; then echo "cloud-gate: no run started for $gate" >&2; exit 3; fi
 
 url="https://github.com/$(gh repo view --json nameWithOwner --jq .nameWithOwner)/actions/runs/${id}"
-echo "cloud-gate: running ${url} (vitest: ${vitest:-none}; e2e: ${e2e:-none}; http: ${http:-none})"
+echo "cloud-gate: running ${url} (vitest: ${vitest:-none}; e2e: ${e2e:-none}; http: ${http:-none}; smoke: ${smoke:-none})"
 sleep 120
 result=""
 while :; do
