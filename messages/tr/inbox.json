@@ -291,6 +291,7 @@
     "done": "Mesaj geri alındı. Hiçbir şey gönderilmedi."
   },
   "composer": {
+    "outOfDate": "{name} güncel değil. Önce yeniden düzenleyin ya da olduğu gibi gönderin.",
     "title": "Yeni mesaj",
     "replyTitle": "Yanıtla",
     "channel": "Kanal",

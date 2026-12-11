@@ -412,7 +412,8 @@
       "gross": "Poids brut",
       "volume": "Volume",
       "value": "Valeur",
-      "marks": "Marques et numéros"
+      "marks": "Marques et numéros",
+      "taxRate": "Taux de taxe"
     },
     "totals": {
       "title": "Totaux",
@@ -440,8 +441,12 @@
       "net_over_gross": "Le poids net dépasse le poids brut.",
       "negative": "Ne peut pas être négatif.",
       "not_a_number": "Saisissez un nombre.",
-      "hs_code_format": "Un code SH comporte de 6 à 10 chiffres, comme 3204.17 ou 32041700."
-    }
+      "hs_code_format": "Un code SH comporte de 6 à 10 chiffres, comme 3204.17 ou 32041700.",
+      "tax_rate_range": "Saisissez un taux de 0 à 100 avec au plus 4 décimales"
+    },
+    "taxRateLabel": "Taux de taxe %",
+    "taxRateHint": "Taux de GST, de TVA ou de taxe de vente applicable à ces marchandises dans votre pays",
+    "taxRateNotStated": "Non renseigné"
   },
   "milestones": {
     "addTitle": "Ajouter une étape",

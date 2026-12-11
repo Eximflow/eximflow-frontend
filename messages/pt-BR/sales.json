@@ -159,7 +159,11 @@
     "destinationCountry": "País de destino",
     "destinationPort": "Porto de descarga",
     "notes": "Observações",
-    "source": "Origem"
+    "source": "Origem",
+    "taxRate": "Alíquota",
+    "taxRatePct": "Alíquota %",
+    "taxRateNotStated": "Não informado",
+    "taxRateRange": "Informe uma alíquota de 0 a 100 com até 4 casas decimais"
   },
   "tabs": {
     "overview": "Visão geral",

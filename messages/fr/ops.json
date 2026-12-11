@@ -7,7 +7,8 @@
       "insights": "Indicateurs",
       "credits": "Crédits",
       "signups": "Inscriptions",
-      "workspaces": "Espaces de travail"
+      "workspaces": "Espaces de travail",
+      "signupsPending": "{count, plural, one {# inscription en attente} other {# inscriptions en attente}}"
     },
     "role": {
       "operator": "Opérateur",
@@ -136,5 +137,76 @@
       "external_agent_calls": "Appels de systèmes connectés",
       "tracked_containers": "Conteneurs suivis"
     }
+  },
+  "signups": {
+    "title": "Inscriptions",
+    "intro": "Approuvez ou refusez les nouveaux espaces de travail et choisissez si les nouvelles inscriptions exigent votre approbation.",
+    "cancel": "Annuler",
+    "tabs": {
+      "label": "Statut des inscriptions",
+      "pending": "En attente",
+      "active": "Actives",
+      "declined": "Refusées"
+    },
+    "empty": {
+      "pending": "Aucune inscription en attente.",
+      "active": "Aucune inscription active.",
+      "declined": "Aucune inscription refusée."
+    },
+    "error": "Impossible de charger les inscriptions.",
+    "setting": {
+      "label": "Exiger une approbation pour les nouvelles inscriptions",
+      "hint": "Désactivé par défaut : chacun peut s'inscrire et commencer tout de suite.",
+      "on": "Activée",
+      "off": "Désactivée",
+      "changedBy": "Modifié par {who} le {time}",
+      "changedAt": "Modifié le {time}",
+      "error": "Impossible de charger le réglage d'approbation.",
+      "turnOnTitle": "Exiger une approbation pour les nouvelles inscriptions ?",
+      "turnOffTitle": "Ne plus exiger d'approbation ?",
+      "turnOn": "Exiger l'approbation",
+      "turnOff": "Ne plus exiger d'approbation",
+      "turnOnBody": "Les nouvelles inscriptions attendront votre approbation avant de pouvoir utiliser EximFlow. Les espaces de travail existants ne sont pas concernés.",
+      "turnOffBody": "Les nouvelles inscriptions pourront commencer tout de suite. Les inscriptions déjà en attente le restent jusqu'à ce que vous les approuviez ou les refusiez.",
+      "saveFailed": "Impossible d'enregistrer le réglage."
+    },
+    "table": {
+      "label": "Inscriptions",
+      "workspace": "Espace de travail",
+      "country": "Pays",
+      "roles": "Rôles commerciaux",
+      "creator": "Créé par",
+      "created": "Créé",
+      "deletion": "Date de suppression",
+      "actions": "Actions"
+    },
+    "role": {
+      "exporter": "Exportateur",
+      "importer": "Importateur",
+      "trader": "Négociant international"
+    },
+    "approve": {
+      "button": "Approuver",
+      "open": "Approuver {name}",
+      "title": "Approuver {name} ?",
+      "body": "Ils reçoivent 1 500 crédits d'IA et un e-mail de bienvenue.",
+      "note": "Note (facultatif)",
+      "confirm": "Approuver",
+      "done": "{name} approuvée."
+    },
+    "decline": {
+      "button": "Refuser",
+      "open": "Refuser {name}",
+      "title": "Refuser {name} ?",
+      "body": "Ils reçoivent un e-mail avec ce motif, et l'espace de travail est fermé à la fin du délai de grâce.",
+      "reason": "Motif",
+      "reasonRequired": "Saisissez un motif.",
+      "confirm": "Refuser",
+      "done": "{name} refusée."
+    },
+    "deletesOn": "Suppression le {date}",
+    "reason": "Motif : {reason}",
+    "alreadyDecided": "Cette inscription a déjà fait l'objet d'une décision.",
+    "decisionFailed": "Impossible d'enregistrer la décision."
   }
 }

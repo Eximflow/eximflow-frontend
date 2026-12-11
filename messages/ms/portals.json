@@ -380,6 +380,22 @@
       "declined": "Pesanan ditolak",
       "readyReported": "Kargo sedia dilaporkan",
       "changed": "Pesanan ini telah berubah. Muat semula untuk melihat yang terkini."
+    },
+    "notInvitedTitle": "Akaun ini tiada akses portal",
+    "notInvited": "Log masuk dengan alamat e-mel tempat jemputan anda dihantar, atau minta syarikat yang menjemput anda menghantar jemputan baharu.",
+    "signInAgainTitle": "Log masuk semula",
+    "signInAgain": "Log masuk anda tidak dapat disahkan. Log keluar, kemudian log masuk semula dengan alamat e-mel tempat jemputan anda dihantar.",
+    "chooser": {
+      "title": "Portal syarikat yang mana?",
+      "body": "Lebih daripada satu syarikat telah menjemput anda. Pilih penghantaran dan pesanan milik siapa yang hendak dibuka; anda boleh bertukar kemudian daripada menu akaun anda.",
+      "listLabel": "Syarikat yang menjemput anda",
+      "switch": "Tukar syarikat"
+    },
+    "signIn": {
+      "title": "Log masuk ke portal",
+      "body": "Gunakan alamat e-mel tempat jemputan anda dihantar. Baharu di sini? Anda boleh membuat akaun dalam langkah yang sama.",
+      "unavailableTitle": "Log masuk tidak tersedia di sini",
+      "unavailable": "Salinan EximFlow ini tidak mempunyai log masuk untuk pihak luar. Sebaliknya, buka pautan dalam e-mel jemputan anda."
     }
   },
   "common": {

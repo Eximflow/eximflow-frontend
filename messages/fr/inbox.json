@@ -291,6 +291,7 @@
     "done": "Message repris. Rien n’a été envoyé."
   },
   "composer": {
+    "outOfDate": "{name} est obsolète. Réémettez-le d'abord, ou envoyez-le tel quel.",
     "title": "Nouveau message",
     "replyTitle": "Répondre",
     "channel": "Canal",

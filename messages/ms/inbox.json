@@ -291,6 +291,7 @@
     "done": "Mesej ditarik balik. Tiada apa dihantar."
   },
   "composer": {
+    "outOfDate": "{name} tidak terkini. Keluarkan semula dahulu, atau hantar seadanya.",
     "title": "Mesej baharu",
     "replyTitle": "Balas",
     "channel": "Saluran",

@@ -5,6 +5,9 @@
  */
 import type { Money, Tone } from "@/lib/api/core/types";
 import { Dec, dec, sum } from "@/lib/api/sales/decimal";
+import { isTaxRate } from "@/lib/api/core/tax-rate";
+
+export { isTaxRate, taxRateText } from "@/lib/api/core/tax-rate";
 import { minorUnits } from "@/lib/api/sales/currency";
 import { validateIncoterm } from "@/lib/api/sales/incoterms";
 import { missingText } from "@/lib/api/sales/pricing";
@@ -238,7 +241,7 @@ const HEADER_KEYS: (keyof SalesOrderAmendChanges & keyof SalesOrder)[] = [
   "notes",
 ];
 
-const LINE_KEYS = ["product_id", "description", "quantity", "unit", "packing", "unit_price", "discount_pct", "unit_cost", "supplier_id"] as const;
+const LINE_KEYS = ["product_id", "description", "quantity", "unit", "packing", "unit_price", "discount_pct", "unit_cost", "supplier_id", "tax_rate_pct"] as const;
 
 function sameValue(a: unknown, b: unknown): boolean {
   if ((a ?? null) === (b ?? null)) return true;
@@ -298,6 +301,7 @@ export function validateAmend(so: SalesOrder, f: Fulfilment | undefined, body: S
   const lines = body.changes.lines;
   if (lines) {
     lines.forEach((l, i) => {
+      if (l.tax_rate_pct !== null && l.tax_rate_pct !== undefined && String(l.tax_rate_pct) !== "" && !isTaxRate(String(l.tax_rate_pct))) e[`lines.${i}.tax_rate_pct`] = "Enter a rate from 0 to 100 with up to 4 decimals.";
       if (!l.id) return;
       const before = so.lines.find((x) => x.id === l.id);
       const fl = floors.get(l.id);
@@ -316,7 +320,7 @@ export function validateAmend(so: SalesOrder, f: Fulfilment | undefined, body: S
 
 /** Amendment lines from the current order (the editor's starting point). */
 export function amendLinesFrom(so: SalesOrder): AmendLineDraft[] {
-  return so.lines.map((l) => ({ id: l.id, product_id: l.product_id, description: l.description, quantity: l.quantity, unit: l.unit, packing: l.packing, unit_price: l.unit_price, discount_pct: l.discount_pct, unit_cost: l.unit_cost ?? null, supplier_id: l.supplier_id ?? null }));
+  return so.lines.map((l) => ({ id: l.id, product_id: l.product_id, description: l.description, quantity: l.quantity, unit: l.unit, packing: l.packing, unit_price: l.unit_price, discount_pct: l.discount_pct, unit_cost: l.unit_cost ?? null, supplier_id: l.supplier_id ?? null, tax_rate_pct: l.tax_rate_pct ?? null }));
 }
 
 /* ------------------------------------------------------------------ shipments (SO-06) */

@@ -380,6 +380,22 @@
       "declined": "Đã từ chối đơn hàng",
       "readyReported": "Đã báo hàng sẵn sàng",
       "changed": "Đơn hàng này đã thay đổi. Tải lại để xem bản mới nhất."
+    },
+    "notInvitedTitle": "Tài khoản này không có quyền truy cập cổng",
+    "notInvited": "Hãy đăng nhập bằng địa chỉ email mà lời mời được gửi tới, hoặc nhờ công ty đã mời bạn gửi lại lời mời mới.",
+    "signInAgainTitle": "Đăng nhập lại",
+    "signInAgain": "Không thể xác nhận phiên đăng nhập của bạn. Hãy đăng xuất, rồi đăng nhập lại bằng địa chỉ email mà lời mời được gửi tới.",
+    "chooser": {
+      "title": "Cổng của công ty nào?",
+      "body": "Có nhiều công ty đã mời bạn. Hãy chọn mở lô hàng và đơn hàng của công ty nào; bạn có thể chuyển đổi sau từ menu tài khoản.",
+      "listLabel": "Các công ty đã mời bạn",
+      "switch": "Chuyển công ty"
+    },
+    "signIn": {
+      "title": "Đăng nhập vào cổng",
+      "body": "Dùng địa chỉ email mà lời mời được gửi tới. Lần đầu đến đây? Bạn có thể tạo tài khoản ngay trong cùng bước này.",
+      "unavailableTitle": "Không thể đăng nhập tại đây",
+      "unavailable": "Bản EximFlow này không có tính năng đăng nhập cho người ngoài. Hãy mở liên kết trong email lời mời của bạn."
     }
   },
   "common": {
