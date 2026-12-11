@@ -1,0 +1,309 @@
+{
+  "title": "マイタスク",
+  "noun": "タスク",
+  "search": "タスクを検索",
+  "loadMore": "さらにタスクを読み込む",
+  "actions": {
+    "new": "新規タスク",
+    "newKw": "タスク 追加 ToDo リマインダー フォローアップ"
+  },
+  "scopes": {
+    "label": "担当範囲",
+    "mine": "自分",
+    "team": "チーム",
+    "unassigned": "未割当",
+    "overdue": "期限超過",
+    "done": "完了"
+  },
+  "groupBy": {
+    "due": "期限日",
+    "record": "対象の記録",
+    "status": "状態"
+  },
+  "groups": {
+    "noRecord": "対象の記録なし"
+  },
+  "buckets": {
+    "overdue": "期限超過",
+    "today": "今日",
+    "tomorrow": "明日",
+    "this_week": "今週",
+    "later": "それ以降",
+    "no_date": "期限日なし",
+    "closed": "完了済み"
+  },
+  "status": {
+    "open": "未着手",
+    "in_progress": "対応中",
+    "waiting_external": "他者の対応待ち",
+    "blocked": "保留中",
+    "done": "完了",
+    "cancelled": "取消"
+  },
+  "priority": {
+    "urgent": "緊急",
+    "high": "高",
+    "normal": "通常",
+    "low": "低"
+  },
+  "source": {
+    "ai": "AIの提案",
+    "aiCreated": "フォローアップにより作成",
+    "timer": "期限タイマーにより作成",
+    "tracking": "リアルタイム追跡により作成"
+  },
+  "sources": {
+    "manual": "担当者による作成",
+    "ai": "AI",
+    "timer": "期限タイマー",
+    "tracking": "リアルタイム追跡"
+  },
+  "recordTypes": {
+    "shipment": "出荷",
+    "sales_order": "受注",
+    "purchase_order": "発注書",
+    "quotation": "見積",
+    "invoice": "請求書",
+    "party": "取引先",
+    "letter_of_credit": "信用状",
+    "document": "書類"
+  },
+  "quick": {
+    "urgent": "緊急・高",
+    "week": "今週期限",
+    "blocked": "保留・待機中",
+    "ai": "AIから"
+  },
+  "fields": {
+    "title": "タスク",
+    "status": "状態",
+    "priority": "優先度",
+    "assignee": "担当者",
+    "due": "期限",
+    "remind": "リマインド",
+    "remindDone": "完了したタスクはリマインドを送信しません。",
+    "detail": "詳細",
+    "detailPlaceholder": "必要な作業、リンク、確認先",
+    "noDate": "日付なし",
+    "record": "対象の記録",
+    "recordType": "記録の種類",
+    "source": "作成元"
+  },
+  "row": {
+    "complete": "「{title}」を完了",
+    "reopen": "「{title}」を再開",
+    "select": "「{title}」を選択",
+    "overdue": "期限超過 · {when}",
+    "checklistLabel": "チェックリスト 完了 {done}/{total}",
+    "archived": "アーカイブ済み",
+    "aiOwner": "AIが対応中",
+    "unassigned": "未割当",
+    "swipeHint": "完了",
+    "noDue": "期限日なし"
+  },
+  "keys": {
+    "next": "次のタスク",
+    "prev": "前のタスク",
+    "complete": "タスクを完了または再開",
+    "open": "タスクを開く",
+    "assign": "担当者を割り当て",
+    "due": "期限日を変更",
+    "select": "タスクを選択",
+    "short": {
+      "move": "移動",
+      "complete": "完了",
+      "open": "開く",
+      "assign": "担当者",
+      "due": "期限日",
+      "select": "選択",
+      "new": "新規タスク"
+    },
+    "label": "キーボードショートカット"
+  },
+  "toast": {
+    "completed": "「{title}」を完了しました",
+    "reload": "再読み込み",
+    "bulkCompleted": "{count, plural, other {# 件のタスクを完了しました}}",
+    "bulkAssigned": "{count, plural, other {# 件のタスクの担当者を変更しました}}",
+    "bulkRescheduled": "{count, plural, other {# 件のタスクの期限日を変更しました}}",
+    "bulkPriority": "{count, plural, other {# 件のタスクの優先度を設定しました}}",
+    "bulkArchived": "{count, plural, other {# 件のタスクをアーカイブしました}}",
+    "bulkPartial": "{ok} 件完了 · {failed, plural, other {# 件は変更できませんでした（他の方が変更済みです）。選択したままになります。}}"
+  },
+  "bulk": {
+    "complete": "完了",
+    "allDone": "これらのタスクはすでに完了しています",
+    "assign": "担当者を変更…",
+    "reschedule": "期限日を変更…",
+    "priority": "優先度を設定…",
+    "archive": "アーカイブ",
+    "assignTitle": "{count, plural, other {# 件のタスクの担当者を変更}}",
+    "rescheduleTitle": "{count, plural, other {# 件のタスクの期限日を変更}}",
+    "priorityTitle": "{count, plural, other {# 件のタスクの優先度を設定}}",
+    "assignApply": "{count, plural, other {担当者を変更（# 件）}}",
+    "rescheduleApply": "{count, plural, other {期限日を変更（# 件）}}",
+    "priorityApply": "{count, plural, other {優先度を設定（# 件）}}"
+  },
+  "board": {
+    "label": "状態別のタスク",
+    "empty": "タスクはありません",
+    "readOnly": "お使いの役割ではタスクを変更できません。"
+  },
+  "empty": {
+    "filtered": "条件に一致するタスクはありません",
+    "mine": {
+      "title": "一覧にタスクはありません",
+      "body": "自分が作成したタスクや割り当てられたタスクは、期限日順にここに表示されます。"
+    },
+    "team": {
+      "title": "チームに未完了のタスクはありません",
+      "body": "すべての出荷、受注、取引先にまたがる未完了のタスクがここに表示されます。"
+    },
+    "unassigned": {
+      "title": "すべてのタスクに担当者がいます",
+      "body": "まだ誰も担当していないタスクがここに表示されます。"
+    },
+    "overdue": {
+      "title": "期限超過のタスクはありません",
+      "body": "期限日を過ぎた未完了のタスクがここに表示されます。"
+    },
+    "done": {
+      "title": "完了したタスクはまだありません",
+      "body": "完了したタスクはここに移動します。"
+    }
+  },
+  "drawer": {
+    "title": "タスク",
+    "noun": "タスク",
+    "notFound": "このタスクは存在しないか、削除されています。",
+    "loadFailed": "このタスクを読み込めませんでした。もう一度お試しください。",
+    "more": "その他のタスク操作",
+    "copyLink": "リンクをコピー",
+    "linkCopied": "タスクへのリンクをコピーしました",
+    "archive": "タスクをアーカイブ",
+    "archived": "「{title}」をアーカイブしました",
+    "restore": "復元",
+    "archivedBanner": "{when}にアーカイブされました。変更するには復元してください。",
+    "tabsLabel": "コメントと履歴",
+    "comments": "コメント",
+    "history": "履歴",
+    "created": "{when}に作成",
+    "completedAt": "{when}に完了",
+    "overdue": "期限超過",
+    "close": "閉じる",
+    "complete": "タスクを完了",
+    "reopen": "タスクを再開"
+  },
+  "checklist": {
+    "title": "チェックリスト",
+    "progress": "{done}/{total} 完了",
+    "remove": "「{label}」を削除",
+    "add": "新しいチェックリスト項目",
+    "addPlaceholder": "項目を入力して Enter を押してください",
+    "addButton": "項目を追加"
+  },
+  "create": {
+    "title": "新規タスク",
+    "titlePlaceholder": "買主に信用状の修正を確認する",
+    "recordPlaceholder": "出荷、受注、取引先…",
+    "checklistHint": "1行に1項目",
+    "another": "続けて作成",
+    "cancel": "キャンセル",
+    "submit": "タスクを作成",
+    "created": "「{title}」を作成しました"
+  },
+  "errors": {
+    "titleRequired": "タスク名を入力してください",
+    "recordRequired": "このタスクの対象となる記録を選択してください",
+    "remindPast": "未来のリマインド時刻を選択してください",
+    "checklistFull": "チェックリストは最大{max}項目までです"
+  },
+  "anchors": {
+    "booking_confirmed": "ブッキング確定",
+    "si_cutoff": "SI締切",
+    "vgm_cutoff": "VGM締切",
+    "cy_cutoff": "CY締切",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "引渡し"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "ブッキング",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "引渡し"
+  },
+  "playbooks": {
+    "title": "プレイブック",
+    "meta": "出荷向けのタスク テンプレート",
+    "intro": "プレイブックは、適用できるすべての出荷に同じタスクを追加します。期限日は出荷の日付を基準に設定されます（例：VGM締切の1日前にVGM確認）。",
+    "new": "新規プレイブック",
+    "showArchived": "アーカイブ済みを表示",
+    "empty": "プレイブックはまだありません",
+    "emptyBody": "出荷のたびに繰り返す手順を、プレイブックとして作成できます。",
+    "steps": "{count, plural, other {# 件の手順}}",
+    "updated": "{when}に更新",
+    "archived": "アーカイブ済み",
+    "actions": "{name}の操作",
+    "apply": "出荷に適用…",
+    "archive": "アーカイブ",
+    "archiveTitle": "「{name}」をアーカイブしますか？",
+    "archiveBody": "すでに作成されたタスクは出荷に残ります。アーカイブ済みのプレイブックは適用できません。",
+    "archiveConfirm": "プレイブックをアーカイブ",
+    "archivedToast": "「{name}」をアーカイブしました",
+    "timeline": "手順（順番どおり）",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count}日",
+    "editorHint": "期限日は、出荷の日付を基準に、ワークスペースのタイムゾーンで計算されます。",
+    "name": "名称",
+    "appliesTo": "対象",
+    "appliesToPlaceholder": "輸出 · FCL",
+    "description": "説明",
+    "stepsTitle": "手順",
+    "stepTitle": "タスク",
+    "anchor": "基準",
+    "offset": "日数",
+    "hour": "時刻",
+    "shipmentOwner": "出荷の担当者",
+    "removeStep": "手順{n}を削除",
+    "addStep": "手順を追加",
+    "stepSummary": "{anchor}の{count, plural, =0 {当日} other {# 日{direction, select, before {前} other {後}}}}、{hour}:00",
+    "save": "プレイブックを保存",
+    "create": "プレイブックを作成",
+    "saved": "「{name}」を保存しました",
+    "created": "「{name}」を作成しました",
+    "errors": {
+      "name": "プレイブック名を入力してください",
+      "nameTaken": "同じ名称のプレイブックがすでにあります",
+      "stepTitle": "タスク名を入力してください",
+      "offset": "−365日から365日の間で指定してください",
+      "hour": "0時から23時の間で指定してください",
+      "noSteps": "手順を1つ以上追加してください"
+    }
+  },
+  "apply": {
+    "title": "プレイブックを適用",
+    "description": "出荷とプレイブックを選ぶと、追加されるタスクのプレビューを表示します。",
+    "descriptionFor": "{ref}に、プレイブックで追加されるタスクをプレビューします。",
+    "shipment": "出荷",
+    "shipmentPlaceholder": "出荷を検索",
+    "playbook": "プレイブック",
+    "playbookPlaceholder": "プレイブックを選択",
+    "previewCaption": "プレイブックで作成されるタスク",
+    "colTask": "タスク",
+    "colDue": "期限日",
+    "colOwner": "担当者",
+    "checklist": "{count, plural, other {チェックリスト # 項目}}",
+    "inPast": "すでに期限を過ぎています",
+    "whenKnown": "{anchor}が確定したとき",
+    "summary": "{count, plural, =0 {まだ期限日を設定できるタスクはありません。} other {# 件のタスクが作成されます。}}",
+    "waitingNote": "{count, plural, other {# 件は期限日の確定を待っています。}}",
+    "alreadyNote": "{count, plural, other {# 件は適用済みです。}}",
+    "pastNote": "期限日を過ぎているものがあります。期限超過として表示されます。",
+    "submit": "{count, plural, =0 {タスクを作成} other {# 件のタスクを作成}}",
+    "done": "{count, plural, =0 {新しいタスクは追加されませんでした} other {# 件のタスクを追加しました}}",
+    "readOnly": "お使いの役割では出荷にタスクを追加できません。"
+  }
+}
