@@ -7,8 +7,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useT } from "@/lib/i18n";
 import { cmp } from "@/lib/api/products/decimal";
 import { SALES_ORDERS, SHIPMENTS } from "@/lib/api/purchasing";
-import { allocationIssue, stockApi, stockKeys, suggestFefo, type AllocationSubject } from "@/lib/api/stock";
-import { useLots } from "@/lib/api/stock/hooks";
+import { allocationIssue, placeName, stockApi, stockKeys, suggestFefo, type AllocationSubject } from "@/lib/api/stock";
+import { useLocationNames, useLots } from "@/lib/api/stock/hooks";
 import { useApiErrorText, useIssueText, useToday } from "@/components/products/shared";
 import { ExpiryText, Qty } from "./common";
 
@@ -26,9 +26,10 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
   const today = useToday();
   const client = useQueryClient();
   const lots = useLots({ limit: 200 });
+  const names = useLocationNames();
   const products = useMemo(() => {
     const m = new Map<string, string>();
-    for (const l of lots.items) if (l.qc_status === "passed") m.set(l.product_id, `${l.sku} · ${l.product_name}`);
+    for (const l of lots.items) if (l.status === "available") m.set(l.product_id, `${l.product_sku} · ${l.product_name}`);
     return [...m].map(([value, label]) => ({ value, label }));
   }, [lots.items]);
   const fixedLot = lots.items.find((l) => l.id === lotId);
@@ -41,7 +42,7 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const productId_ = product || fixedLot?.product_id || "";
-  const candidates = lots.items.filter((l) => l.product_id === productId_ && cmp(l.quantity_on_hand, 0) > 0).sort((a, b) => (a.expiry_date ?? "9999").localeCompare(b.expiry_date ?? "9999"));
+  const candidates = lots.items.filter((l) => l.product_id === productId_ && cmp(l.on_hand_qty, 0) > 0).sort((a, b) => (a.expires_on ?? "9999").localeCompare(b.expires_on ?? "9999"));
   const unit = candidates[0]?.unit ?? "";
   const subjects = kind === "sales_order" ? SALES_ORDERS.map((s) => ({ value: s.id, label: `${s.ref} · ${s.buyer}` })) : SHIPMENTS.map((s) => ({ value: s.id, label: s.ref }));
 
@@ -130,18 +131,18 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
                   return (
                     <tr key={l.id} className="border-t border-line-soft">
                       <td data-stack="title" className="px-3 py-2">
-                        <span className="mono text-ink">{l.lot_no}</span>
-                        <span className="ms-2 text-[12px] text-ink-4">{l.warehouse_name}</span>
+                        <span className="mono text-ink">{l.ref}</span>
+                        <span className="ms-2 text-[12px] text-ink-4">{placeName(l.location_id, l.location_label, names.data)}</span>
                       </td>
                       <td data-label={t("stock.expiry")} className="px-3 py-2">
-                        <ExpiryText date={l.expiry_date} today={today} />
+                        <ExpiryText date={l.expires_on} state={l.expiry_state} />
                       </td>
                       <td data-label={t("stock.free")} className="px-3 py-2 text-end">
-                        <Qty value={l.quantity_free} unit={l.unit} />
+                        <Qty value={l.available_qty} unit={l.unit} />
                       </td>
                       <td data-label={t("allocate.reserve")} className="w-[180px] px-3 py-1.5">
                         <div className="max-md:inline-block max-md:w-44 max-md:text-start max-md:align-middle">
-                          <NumberInput label={t("allocate.reserveFrom", { lot: l.lot_no })} labelHidden value={pick?.quantity ?? ""} onChange={(v) => setPick(l.id, v)} scale={3} min="0" error={issue ? issueText(issue) : undefined} />
+                          <NumberInput label={t("allocate.reserveFrom", { lot: l.ref })} labelHidden value={pick?.quantity ?? ""} onChange={(v) => setPick(l.id, v)} scale={3} min="0" error={issue ? issueText(issue) : undefined} />
                         </div>
                       </td>
                     </tr>

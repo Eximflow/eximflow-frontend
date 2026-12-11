@@ -34,6 +34,8 @@ import {
   useUpdateSalesOrder,
 } from "@/lib/api/sales-orders";
 import { supplierName } from "@/lib/api/sales/directory";
+import { orderExportControlKey, unresolvedProblems, type UnresolvedProblem } from "@/lib/api/export-controls";
+import { ExportControlPanel } from "./export-control-panel";
 import { AttachPoDialog, CancelLinesDialog, PurchaseOrdersDialog } from "./order-dialogs";
 import { AmendDialog } from "./amend-dialog";
 import { ShipmentDialog } from "./shipment-dialog";
@@ -105,9 +107,15 @@ export function SalesOrderScreen({ id }: { id: string }) {
   // Confirming over the buyer's limit comes back as a credit hold (202 with a pending hold): keep the
   // dialog open and show the backend's live exposure for this buyer.
   const [held, setHeld] = useState(false);
+  const [ecProblems, setEcProblems] = useState<UnresolvedProblem[] | null>(null);
+  const [ecAttention, setEcAttention] = useState(0);
   const showHold = () => {
     setHeld(true);
     void qc.invalidateQueries({ queryKey: salesOrderKeys.credit(so?.customer_id ?? "") });
+  };
+  const clearExportControl = () => {
+    setEcProblems(null);
+    setEcAttention(0);
   };
   const confirmOrder = () =>
     transition
@@ -115,9 +123,18 @@ export function SalesOrderScreen({ id }: { id: string }) {
       .then((res) => {
         if (creditHeld(res)) return showHold();
         toast(t("pipeline.moved", { ref: so?.ref ?? "", status: tx("status.confirmed") }), { tone: "ok" });
+        clearExportControl();
         setDialog(null);
       })
-      .catch((err) => toast(errorText(err), { tone: "block" }));
+      .catch((err) => {
+        // Export control refused it (409 export_control_unresolved): show the panel with the lines the server listed.
+        const unresolved = unresolvedProblems(err);
+        if (!unresolved) return toast(errorText(err), { tone: "block" });
+        setEcProblems(unresolved);
+        setEcAttention((n) => n + 1);
+        setDialog(null);
+        void qc.invalidateQueries({ queryKey: orderExportControlKey(id) });
+      });
 
   const issuePi = () =>
     issue.mutate(
@@ -212,6 +229,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
           so ? (
             <div className="flex flex-col gap-2">
               <ChainStrip links={chain} />
+              <ExportControlPanel so={so} problems={ecProblems} attention={ecAttention} onClear={clearExportControl} />
               {(so.status === "closed" || so.status === "cancelled") && <Banner tone="neutral">{so.status_reason ? t("order.closedWithReason", { status: tx(`status.${so.status}`), reason: so.status_reason }) : t("order.closedBanner", { status: tx(`status.${so.status}`) })}</Banner>}
               {so.status !== "draft" && actions?.amend.allowed && <Banner tone="neutral">{t("order.amendHint")}</Banner>}
             </div>

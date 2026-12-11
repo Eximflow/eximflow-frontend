@@ -1,5 +1,11 @@
 /** Letters of credit (LC-01…LC-06): the interface both adapters implement. Screens use the hooks, not this. */
 import type {
+  LCApplicationSubmitted,
+  LCFromPurchaseOrder,
+  PresentationDecision,
+  PresentationReceived,
+  PresentationReceivedCreate,
+  PresentationUnderReview,
   LCAmendment,
   LCAmendmentCreate,
   LCCreateInput,
@@ -43,4 +49,16 @@ export interface LettersOfCreditApi {
   unlink(id: string, linkId: string): Promise<void>;
   /** LC-03e: `GET …/utilisation`. */
   utilisation(id: string): Promise<Utilisation>;
+  /** LC-02 import: draft an LC application (`application_draft`) from an import purchase order: `POST /letters-of-credit/from-purchase-order/{id}`. */
+  applyFromPurchaseOrder(purchaseOrderId: string, body: LCFromPurchaseOrder, opts?: WriteOptions): Promise<LetterOfCredit>;
+  /** Import LC `application_draft` → `applied`: 202 with the approval; the LC moves when it is approved. */
+  submitApplication(id: string, version: number): Promise<LCApplicationSubmitted>;
+  /** LC-03f (applicant): `GET …/presentations-received`. */
+  presentationsReceived(id: string): Promise<PresentationReceived[]>;
+  /** LC-03f (applicant): record a presentation our bank notified us of. */
+  recordPresentationReceived(id: string, body: PresentationReceivedCreate, opts?: WriteOptions): Promise<PresentationReceived>;
+  /** Accept (202 + approval when discrepant, never automatic) or refuse (reason required); only from `received`. */
+  decidePresentationReceived(presentationId: string, body: { decision: PresentationDecision; reason?: string | null }, version: number): Promise<PresentationReceived | PresentationUnderReview>;
+  /** Accepted documents become payable: drafts the payment out to the supplier on `dueDate`. */
+  makePresentationPayable(presentationId: string, dueDate: string | null, version: number): Promise<PresentationReceived>;
 }

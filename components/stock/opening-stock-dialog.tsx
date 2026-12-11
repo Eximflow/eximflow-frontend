@@ -52,7 +52,7 @@ export function OpeningStockDialog({ onClose }: { onClose: () => void }) {
               if (Object.keys(local).length) return;
               try {
                 const lot = await create.mutateAsync({ product_id: f.product_id, warehouse_id: f.warehouse_id, lot_no: f.lot_no.trim(), batch_no: f.batch_no || null, quantity: f.quantity, unit: unit || null, mfg_date: f.mfg_date || null, expiry_date: f.expiry_date || null, qc_status: f.qc_status });
-                toast(t("opening.done", { lot: lot.lot_no }), { tone: "ok" });
+                toast(t("opening.done", { lot: lot.ref }), { tone: "ok" });
                 onClose();
               } catch (err) {
                 const fe = fieldErrorsOf(err);

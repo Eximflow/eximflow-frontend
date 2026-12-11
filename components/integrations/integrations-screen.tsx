@@ -8,6 +8,7 @@ import { useConnectIntegration, useDisconnectIntegration, useIntegrations, useSy
 import { connectionTone } from "@/lib/api/tally";
 import { useTallyStatus } from "@/lib/api/tally/hooks";
 import { useT } from "@/lib/i18n";
+import { AccountingCard } from "./accounting-screen";
 import { ErrorPanel } from "@/components/patterns";
 import { Button, ConfirmDialog, Pill } from "@/components/ui";
 import { IconChevronRight, IconMail, IconChat, IconCash, IconRefresh, IconPlug, IconFile, IconShip } from "@/components/ui/icons";
@@ -42,7 +43,15 @@ export function IntegrationsScreen() {
               </h2>
               <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2 ultra:grid-cols-3">
                 {entries.map((e) => (
-                  <li key={e.key}>{q.isPending && e.via === "integrations" ? <div className="skeleton h-[148px] rounded-card" /> : <ProviderCard entry={e} status={providers.find((p) => p.provider === e.key)} canManage={canManage} />}</li>
+                  <li key={e.key}>
+                    {e.via === "accounting" ? (
+                      <AccountingCard entry={e} hasRead={has("finance:read")} />
+                    ) : q.isPending && e.via === "integrations" ? (
+                      <div className="skeleton h-[148px] rounded-card" />
+                    ) : (
+                      <ProviderCard entry={e} status={providers.find((p) => p.provider === e.key)} canManage={canManage} />
+                    )}
+                  </li>
                 ))}
               </ul>
             </section>

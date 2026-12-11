@@ -1,13 +1,12 @@
 "use client";
 
-/** TanStack Query hooks for goods receipts, stock, lots, allocations and inspections (all MOCK endpoints). */
+/** TanStack Query hooks for goods receipts, stock, lots, allocations and inspections. Lot and stock reads are the real API. */
 import { useQuery } from "@tanstack/react-query";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { useOptimisticMutation } from "@/lib/api/products/optimistic";
 import { purchasingKeys } from "@/lib/api/purchasing";
 import { stockApi, stockKeys } from "./index";
-import { qcFromInspection } from "./logic";
-import type { AllocationCreate, GoodsReceipt, GoodsReceiptCreate, Inspection, InspectionCreate, Lot, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery } from "./types";
+import type { AllocationCreate, GoodsReceipt, GoodsReceiptCreate, Inspection, InspectionCreate, Lot, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery, StockRow } from "./types";
 
 const PO_DETAILS = ["orders", "get_purchase_order"] as const;
 
@@ -53,8 +52,17 @@ export function useReverseGoodsReceipt(id: string) {
 }
 
 /** STK-01. */
-export function useStock(query: StockQuery = {}) {
-  return useQuery({ queryKey: stockKeys.summary(query), queryFn: ({ signal }) => stockApi().stock(query, signal) });
+export function useStock(query: StockQuery = {}, options: { enabled?: boolean } = {}) {
+  return useCursorList<StockRow, Page<StockRow>>({
+    queryKey: stockKeys.summary(query),
+    fetchPage: (cursor, signal) => stockApi().stock({ ...query, cursor }, signal),
+    enabled: options.enabled,
+  });
+}
+
+/** Warehouse (location) names for the places shown on lots: `placeName(lot.location_id, lot.location_label, names.data)`. */
+export function useLocationNames() {
+  return useQuery({ queryKey: stockKeys.locationNames, queryFn: ({ signal }) => stockApi().locationNames(signal), staleTime: 60_000 });
 }
 
 export function useLots(query: LotQuery = {}, options: { enabled?: boolean } = {}) {
@@ -70,6 +78,11 @@ export function useLot(id: string | null | undefined) {
   return useQuery({ queryKey: stockKeys.lot(id ?? ""), queryFn: ({ signal }) => stockApi().lot(id!, signal), enabled: !!id });
 }
 
+// TRANSITIONAL: removed by the QC-02 follow-up
+export function useLotCoa(id: string | null | undefined) {
+  return useQuery({ queryKey: stockKeys.coa(id ?? ""), queryFn: ({ signal }) => stockApi().lotCoa(id!, signal), enabled: !!id });
+}
+
 export function useCreateLot() {
   return useOptimisticMutation<LotDetail, LotCreate>({
     mutationFn: (body, idempotencyKey) => stockApi().createLot(body, { idempotencyKey }),
@@ -77,11 +90,10 @@ export function useCreateLot() {
   });
 }
 
-/** QC status, dates, CoA results (QC-02). Optimistic on the lot. */
+/** QC status, dates, CoA results (QC-02). The lot is replaced by the server's answer (its status and quantities are derived). */
 export function useUpdateLot(id: string) {
   return useOptimisticMutation<LotDetail, { body: LotUpdate; version: number }>({
     mutationFn: ({ body, version }) => stockApi().updateLot(id, body, version),
-    optimistic: ({ body }) => [{ key: stockKeys.lot(id), apply: (old) => ({ ...(old as LotDetail), ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)) }) }],
     onData: (data, _v, set) => set(stockKeys.lot(id), data),
     invalidate: () => [stockKeys.all],
   });
@@ -117,11 +129,10 @@ export function useInspections(lotId?: string | null) {
   return useQuery({ queryKey: stockKeys.inspections(lotId), queryFn: ({ signal }) => stockApi().inspections({ lot_id: lotId ?? null }, signal) });
 }
 
-/** QC-01: the result sets each lot's QC status. */
+/** QC-01: the result sets each lot's status (refetched, not guessed). */
 export function useCreateInspection() {
   return useOptimisticMutation<Inspection, InspectionCreate>({
     mutationFn: (body, idempotencyKey) => stockApi().createInspection(body, { idempotencyKey }),
-    optimistic: (body) => body.lot_ids.map((id) => ({ key: stockKeys.lot(id), apply: (old: unknown) => ({ ...(old as LotDetail), qc_status: qcFromInspection(body.result) }) })),
     invalidate: () => [stockKeys.all],
   });
 }

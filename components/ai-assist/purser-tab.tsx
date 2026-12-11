@@ -6,11 +6,12 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { useT } from "@/lib/i18n";
 import { useAiFeature } from "@/lib/api/me";
-import { useSuggestedPrompts } from "@/lib/api/purser";
 import { IconButton } from "@/components/ui";
 import { IconExternal, IconPlus, IconSearch } from "@/components/ui/icons";
 import { useAssistTab } from "@/components/shell/assist-panel";
 import { useShell } from "@/components/shell/shell-context";
+import { isNotForRoleError, usePurserAllowed, useSuggestedPrompts } from "@/lib/api/purser";
+import { PurserNotForRole } from "./ai-settings/purser-not-for-role";
 import { Composer, type ComposerHandle } from "@/components/purser/composer";
 import { PurserIntro, Thread } from "@/components/purser/thread";
 import { usePurserChat } from "@/components/purser/use-purser-chat";
@@ -69,6 +70,7 @@ export function PurserTab() {
   const t = useT("purser");
   const pathname = usePathname();
   const ai = useAiFeature("purser");
+  const access = usePurserAllowed();
   const conversationId = usePanelConversation();
   const recordRef = useRecordRef();
   const prompts = useSuggestedPrompts(pathname, recordRef, 3);
@@ -76,6 +78,7 @@ export function PurserTab() {
   const chat = usePurserChat(conversationId, { onCreated: setPanelConversation });
   const missing = !!conversationId && chat.thread.isError;
   const archived = chat.conversation?.status === "archived";
+  const notForRole = !access.allowed || isNotForRoleError(chat.error);
 
   // A conversation that no longer exists (another device archived and cleared it, a new workspace) starts over.
   useEffect(() => {
@@ -118,14 +121,16 @@ export function PurserTab() {
       </div>
       <div data-purser-scroll className="shell-scroll min-h-0 flex-1 overflow-y-auto px-4 py-5">
         {missing ? (
-          <PurserIntro prompts={prompts} onPick={(text) => void chat.ask(text)} compact />
+          <PurserIntro prompts={prompts} onPick={notForRole ? undefined : (text) => void chat.ask(text)} compact />
         ) : (
-          <Thread chat={chat} compact showSources empty={<PurserIntro prompts={prompts} onPick={(text) => void chat.ask(text)} compact />} />
+          <Thread chat={chat} compact showSources empty={<PurserIntro prompts={prompts} onPick={notForRole ? undefined : (text) => void chat.ask(text)} compact />} />
         )}
       </div>
       <div className="shrink-0 border-t border-line-soft bg-panel px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-3">
         {archived ? (
           <p className="m-0 px-1 pb-2 text-[12.5px] text-ink-4">{t("page.archivedNote")}</p>
+        ) : notForRole ? (
+          <PurserNotForRole compact />
         ) : (
           <Composer ref={composer} id="assist-purser-composer" compact onAsk={(text) => chat.ask(text)} onStop={chat.stop} streaming={chat.streaming && !chat.stopping} />
         )}

@@ -3493,6 +3493,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/export-proceeds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Open shipping bills: realisation chain, due date and risk band */
+        get: operations["list_export_proceeds"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/export-proceeds/{declaration_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One shipping bill's realisation chain with the records behind each step */
+        get: operations["get_export_proceeds"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/exports": {
         parameters: {
             query?: never;
@@ -6939,6 +6973,49 @@ export interface paths {
          *     with an undo window (`POST /outbox/{id}/undo`), or until `send_at`.
          */
         post: operations["send_message"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/money-at-risk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Money about to be lost or left unclaimed
+         * @description One line per record with the amount, due date, a plain sentence and the next step, largest
+         *     first in the base currency; totals per kind and overall, and what was recovered this fiscal
+         *     year.
+         */
+        get: operations["money_at_risk"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/money-at-risk/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh the money-at-risk snapshot now
+         * @description Runs the nightly snapshot for this workspace now (what was recovered or lost since the
+         *     last one), then returns the list.
+         */
+        post: operations["refresh_money_at_risk"];
         delete?: never;
         options?: never;
         head?: never;
@@ -13290,6 +13367,81 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tax-returns/checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check the open refund claims against the tax return
+         * @description Each open refund claim of the entity (default: your current entity) and period matched to
+         *     the current upload's line: matched, mismatch (both values, the likely refund error, the fix)
+         *     or missing from the return; and return lines with tax paid that match no claim. Nothing
+         *     uploaded for the period: no rows.
+         *
+         *     An entity with several tax ids (a GSTIN per state): each claim is checked against the upload
+         *     of its own exporter tax id (`gstin`, `gstin_source` on each row); a claim whose tax id has no
+         *     upload is `no_return_uploaded`; `tax_id` limits the check to one and leaves out pooled claims
+         *     (claims whose GSTIN is unknown).
+         */
+        get: operations["get_tax_return_check"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax-returns/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List tax return uploads
+         * @description Uploads, newest first; only current versions unless `include_superseded`; `tax_id` limits
+         *     them to one GSTIN.
+         */
+        get: operations["list_tax_return_uploads"];
+        put?: never;
+        /**
+         * Upload a tax return
+         * @description Store the return's export lines as the new version for its tax id and period (the
+         *     previous version is kept, superseded). The same file as the current version: 200 with it,
+         *     nothing stored. Nothing is filed anywhere.
+         */
+        post: operations["upload_tax_return"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax-returns/uploads/{upload_id}/lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List a tax return upload's export lines
+         * @description The upload's export lines in file order.
+         */
+        get: operations["list_tax_return_lines"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/templates/{doc_type}/variants": {
         parameters: {
             query?: never;
@@ -16802,6 +16954,21 @@ export interface components {
             rejected_total: number;
             to_level: components["schemas"]["AutonomyLevel"];
         };
+        /** BandOutstanding */
+        BandOutstanding: {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
+        };
+        /** BandTotal */
+        BandTotal: {
+            band: components["schemas"]["ProceedsBand"];
+            /** Count */
+            count: number;
+            /** Outstanding */
+            outstanding: components["schemas"]["BandOutstanding"][];
+        };
         /**
          * BankAccountKind
          * @enum {string}
@@ -17371,7 +17538,7 @@ export interface components {
             document_id?: string | null;
             /**
              * File
-             * @description PDF, PNG, JPEG or TIFF
+             * @description PDF, PNG, JPEG, TIFF, HEIC, DOCX, XLSX, MSG or EML
              */
             file?: string | null;
             kind: components["schemas"]["ClaimEvidenceKind"];
@@ -17458,7 +17625,7 @@ export interface components {
             document_type_code?: string | null;
             /**
              * File
-             * @description PDF, PNG, JPEG or TIFF
+             * @description PDF, PNG, JPEG, TIFF, HEIC, DOCX, XLSX, MSG or EML
              */
             file: string;
             /** Issued On */
@@ -17488,7 +17655,7 @@ export interface components {
             document_type_code?: string | null;
             /**
              * File
-             * @description PDF, PNG, JPEG or TIFF
+             * @description PDF, PNG, JPEG, TIFF, HEIC, DOCX, XLSX, MSG or EML
              */
             file: string;
             /** Label */
@@ -17518,6 +17685,13 @@ export interface components {
              * @default
              */
             password: string;
+        };
+        /** Body_upload_tax_return */
+        Body_upload_tax_return: {
+            /** File */
+            file: string;
+            /** Kind Code */
+            kind_code: string;
         };
         /** BomLineIn */
         BomLineIn: {
@@ -19045,6 +19219,21 @@ export interface components {
             /** Wmd Concern */
             wmd_concern: boolean;
         };
+        /** CautionRuleRead */
+        CautionRuleRead: {
+            /** Accessed On */
+            accessed_on: string | null;
+            /** After Days Overdue */
+            after_days_overdue: number | null;
+            /** Label */
+            label: string;
+            /** Sources */
+            sources: string[];
+            /** Verified */
+            verified: boolean;
+            /** Verify */
+            verify: string | null;
+        };
         /** CertificateCreate */
         CertificateCreate: {
             certificate_type: components["schemas"]["CertificateType"];
@@ -19191,6 +19380,14 @@ export interface components {
             valid_from?: string | null;
             /** Valid To */
             valid_to?: string | null;
+        };
+        /** ChainStep */
+        ChainStep: {
+            /** Label */
+            label: string;
+            status: components["schemas"]["ProceedsStepStatus"];
+            /** Step */
+            step: string;
         };
         /**
          * Channel
@@ -25204,7 +25401,7 @@ export interface components {
          * DraftKind
          * @enum {string}
          */
-        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order";
+        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product";
         /** DraftKindFieldRead */
         DraftKindFieldRead: {
             /** Label */
@@ -25222,7 +25419,7 @@ export interface components {
              * Reason
              * @enum {string}
              */
-            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price";
+            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price" | "no_valid_hs_code" | "hs_suggest_unavailable";
         };
         /** DraftRunRead */
         DraftRunRead: {
@@ -25534,6 +25731,11 @@ export interface components {
             /** Providers */
             providers: components["schemas"]["DriveProviderStatus"][];
         };
+        /**
+         * DueDateBasis
+         * @enum {string}
+         */
+        DueDateBasis: "extension" | "realisation_record" | "invoice_date";
         /**
          * DutySource
          * @description Where a PO's expected duty came from: typed by a person, or an import declaration
@@ -26465,6 +26667,133 @@ export interface components {
             valid_from: string | null;
             /** Valid To */
             valid_to: string | null;
+        };
+        /** ExportProceedsDetail */
+        ExportProceedsDetail: {
+            /** Amounts */
+            amounts: components["schemas"]["ProceedsAmount"][];
+            band: components["schemas"]["ProceedsBand"];
+            /** Bank Code */
+            bank_code: string | null;
+            /** Customer Id */
+            customer_id: string | null;
+            /** Customer Name */
+            customer_name: string | null;
+            /** Days Left */
+            days_left: number | null;
+            /**
+             * Declaration Id
+             * Format: uuid
+             */
+            declaration_id: string;
+            /** Due Date */
+            due_date: string | null;
+            due_date_basis: components["schemas"]["DueDateBasis"] | null;
+            /** Invoices */
+            invoices: components["schemas"]["ProceedsInvoice"][];
+            /** Missing Step */
+            missing_step: string | null;
+            next_action: components["schemas"]["NextAction"];
+            /** Next Stage */
+            next_stage: string | null;
+            /** Open */
+            open: boolean;
+            /** Open Requests */
+            open_requests: components["schemas"]["OpenRequestRef"][];
+            /** Port Code */
+            port_code: string | null;
+            /** Realisations */
+            realisations: components["schemas"]["ProceedsRealisation"][];
+            /** Remittance Allocations */
+            remittance_allocations: components["schemas"]["ProceedsRemittanceAllocation"][];
+            /** Request Drafts */
+            request_drafts: components["schemas"]["RequestDraft"][];
+            /** Requests */
+            requests: components["schemas"]["OpenRequestRef"][];
+            /** Shared Shipment */
+            shared_shipment: boolean;
+            /**
+             * Shipment Id
+             * Format: uuid
+             */
+            shipment_id: string;
+            /** Shipping Bill Date */
+            shipping_bill_date: string | null;
+            /** Shipping Bill Number */
+            shipping_bill_number: string;
+            /** Steps */
+            steps: components["schemas"]["ChainStep"][];
+        };
+        /** ExportProceedsPage */
+        ExportProceedsPage: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            caution_rule: components["schemas"]["CautionRuleRead"] | null;
+            /** Items */
+            items: components["schemas"]["ExportProceedsRow"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+            /** Step Labels */
+            step_labels: {
+                [key: string]: string;
+            };
+            /** Totals */
+            totals: components["schemas"]["BandTotal"][];
+            /** Tracked */
+            tracked: boolean;
+            /** Truncated */
+            truncated: boolean;
+        };
+        /** ExportProceedsRow */
+        ExportProceedsRow: {
+            /** Amounts */
+            amounts: components["schemas"]["ProceedsAmount"][];
+            band: components["schemas"]["ProceedsBand"];
+            /** Bank Code */
+            bank_code: string | null;
+            /** Customer Id */
+            customer_id: string | null;
+            /** Customer Name */
+            customer_name: string | null;
+            /** Days Left */
+            days_left: number | null;
+            /**
+             * Declaration Id
+             * Format: uuid
+             */
+            declaration_id: string;
+            /** Due Date */
+            due_date: string | null;
+            due_date_basis: components["schemas"]["DueDateBasis"] | null;
+            /** Missing Step */
+            missing_step: string | null;
+            next_action: components["schemas"]["NextAction"];
+            /** Next Stage */
+            next_stage: string | null;
+            /** Open */
+            open: boolean;
+            /** Open Requests */
+            open_requests: components["schemas"]["OpenRequestRef"][];
+            /** Port Code */
+            port_code: string | null;
+            /** Request Drafts */
+            request_drafts: components["schemas"]["RequestDraft"][];
+            /** Shared Shipment */
+            shared_shipment: boolean;
+            /**
+             * Shipment Id
+             * Format: uuid
+             */
+            shipment_id: string;
+            /** Shipping Bill Date */
+            shipping_bill_date: string | null;
+            /** Shipping Bill Number */
+            shipping_bill_number: string;
+            /** Steps */
+            steps: components["schemas"]["ChainStep"][];
         };
         /** ExportRead */
         ExportRead: {
@@ -27497,6 +27826,8 @@ export interface components {
             fx_contract_id: string;
             /** Gain Loss */
             gain_loss: string;
+            /** Quote */
+            quote: string;
             /** Rate */
             rate: string;
             /** Ref */
@@ -28850,6 +29181,12 @@ export interface components {
             /** Totals */
             totals: components["schemas"]["CurrencyTotal"][];
         };
+        /**
+         * GstinSource
+         * @description Where a claim's exporter GSTIN came from (#919), in order of preference.
+         * @enum {string}
+         */
+        GstinSource: "shipping_bill" | "invoice_location" | "only_registration" | "pooled";
         /**
          * GuaranteeDirection
          * @description `issued`: our bank issued it for us in favour of someone; `received`: in our favour.
@@ -34407,8 +34744,18 @@ export interface components {
              * @default false
              */
             enabled: boolean;
+            /** Expense Ledger */
+            expense_ledger?: string | null;
             /** Forex Gain Loss Ledger */
             forex_gain_loss_ledger?: string | null;
+            /** Input Cgst Ledger */
+            input_cgst_ledger?: string | null;
+            /** Input Igst Ledger */
+            input_igst_ledger?: string | null;
+            /** Input Sgst Ledger */
+            input_sgst_ledger?: string | null;
+            /** Input Tax Ledger */
+            input_tax_ledger?: string | null;
             /** Masters Synced At */
             masters_synced_at: string | null;
             /**
@@ -34420,6 +34767,18 @@ export interface components {
             party_ledgers?: {
                 [key: string]: string;
             };
+            /**
+             * Payment Voucher Type
+             * @default Payment
+             */
+            payment_voucher_type: string;
+            /** Purchase Ledger */
+            purchase_ledger?: string | null;
+            /**
+             * Purchase Voucher Type
+             * @default Purchase
+             */
+            purchase_voucher_type: string;
             /**
              * Rate Max Age Days
              * @default 31
@@ -34441,6 +34800,11 @@ export interface components {
              * @default Sales
              */
             sales_voucher_type: string;
+            /**
+             * Supplier Group
+             * @default Sundry Creditors
+             */
+            supplier_group: string;
             /** Sync From */
             sync_from?: string | null;
             tally: components["schemas"]["TallyMasterNames"];
@@ -34491,8 +34855,18 @@ export interface components {
              * @default false
              */
             enabled: boolean;
+            /** Expense Ledger */
+            expense_ledger?: string | null;
             /** Forex Gain Loss Ledger */
             forex_gain_loss_ledger?: string | null;
+            /** Input Cgst Ledger */
+            input_cgst_ledger?: string | null;
+            /** Input Igst Ledger */
+            input_igst_ledger?: string | null;
+            /** Input Sgst Ledger */
+            input_sgst_ledger?: string | null;
+            /** Input Tax Ledger */
+            input_tax_ledger?: string | null;
             /**
              * Party Ledger Template
              * @default {legal_name}
@@ -34502,6 +34876,18 @@ export interface components {
             party_ledgers?: {
                 [key: string]: string;
             };
+            /**
+             * Payment Voucher Type
+             * @default Payment
+             */
+            payment_voucher_type: string;
+            /** Purchase Ledger */
+            purchase_ledger?: string | null;
+            /**
+             * Purchase Voucher Type
+             * @default Purchase
+             */
+            purchase_voucher_type: string;
             /**
              * Rate Max Age Days
              * @default 31
@@ -34523,6 +34909,11 @@ export interface components {
              * @default Sales
              */
             sales_voucher_type: string;
+            /**
+             * Supplier Group
+             * @default Sundry Creditors
+             */
+            supplier_group: string;
             /** Sync From */
             sync_from?: string | null;
             /** Tax Ledger */
@@ -35641,6 +36032,101 @@ export interface components {
             /** Currency */
             currency: string;
         };
+        /** MoneyAtRisk */
+        MoneyAtRisk: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Base Currency */
+            base_currency: string;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /** Items */
+            items: components["schemas"]["MoneyAtRiskLine"][];
+            /** Kinds */
+            kinds: components["schemas"]["MoneyAtRiskKindTotal"][];
+            /** Missing Rates */
+            missing_rates: string[];
+            /** Rates */
+            rates: components["schemas"]["FxRateUsed"][];
+            recovered: components["schemas"]["MoneyFigure"] | null;
+            /**
+             * Recovered Since
+             * Format: date
+             */
+            recovered_since: string;
+            total: components["schemas"]["MoneyFigure"];
+            /** Truncated */
+            truncated: boolean;
+        };
+        /**
+         * MoneyAtRiskAction
+         * @description The next step, as a code and a label (nothing is drafted or sent here).
+         */
+        MoneyAtRiskAction: {
+            code: components["schemas"]["SuggestedActionCode"];
+            /** Label */
+            label: string;
+        };
+        /**
+         * MoneyAtRiskBlock
+         * @description The same total and recovered figure as `GET /money-at-risk`.
+         */
+        MoneyAtRiskBlock: {
+            /** Count */
+            count: number;
+            /** Href */
+            href: string;
+            recovered: components["schemas"]["MoneyFigure"] | null;
+            total: components["schemas"]["MoneyFigure"];
+        };
+        /**
+         * MoneyAtRiskKind
+         * @description In this order everywhere (the `kinds` totals of the response).
+         * @enum {string}
+         */
+        MoneyAtRiskKind: "incentive_unclaimed" | "incentive_not_credited" | "scrip_expiring" | "proceeds_deadline" | "ebrc_missing" | "forward_cover_unused" | "lc_presentation_closing";
+        /** MoneyAtRiskKindTotal */
+        MoneyAtRiskKindTotal: {
+            /** Count */
+            count: number;
+            kind: components["schemas"]["MoneyAtRiskKind"];
+            /** Label */
+            label: string;
+            total: components["schemas"]["MoneyFigure"];
+        };
+        /** MoneyAtRiskLine */
+        MoneyAtRiskLine: {
+            /** Amount */
+            amount: string;
+            /** Base Amount */
+            base_amount: string | null;
+            /** Currency */
+            currency: string;
+            /** Days Left */
+            days_left: number | null;
+            /** Due On */
+            due_on: string | null;
+            /** Explanation */
+            explanation: string;
+            /**
+             * First Seen On
+             * Format: date
+             */
+            first_seen_on: string;
+            /** Key */
+            key: string;
+            kind: components["schemas"]["MoneyAtRiskKind"];
+            /** Kind Label */
+            kind_label: string;
+            subject: components["schemas"]["AlertSubject"];
+            suggested_action: components["schemas"]["MoneyAtRiskAction"];
+        };
         /**
          * MoneyFigure
          * @description A figure per currency (never summed across currencies) and in the base currency at the
@@ -35757,6 +36243,11 @@ export interface components {
              */
             tasks: number;
         };
+        /**
+         * NextAction
+         * @enum {string}
+         */
+        NextAction: "add_invoice" | "collect_payment" | "get_bank_advice" | "complete_stage" | "request_extension" | "none";
         /** NextStepItemRead */
         NextStepItemRead: {
             /** Approval Id */
@@ -36246,6 +36737,20 @@ export interface components {
          * @enum {string}
          */
         OpenItemState: "done" | "waiting_for_you" | "scheduled" | "in_progress" | "blocked" | "open";
+        /** OpenRequestRef */
+        OpenRequestRef: {
+            /** Extended Deadline */
+            extended_deadline: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["RealisationRequestKind"];
+            /** Ref */
+            ref: string;
+            status: components["schemas"]["RealisationRequestStatus"];
+        };
         /** OperationsSummary */
         OperationsSummary: {
             /** Ai Feed */
@@ -37057,6 +37562,8 @@ export interface components {
             incoterm: string | null;
             /** Lc Present */
             lc_present: boolean | null;
+            /** On Date */
+            on_date?: string | null;
             /** Origin Country */
             origin_country: string;
             /** Payment Method */
@@ -37098,10 +37605,18 @@ export interface components {
              * Format: date
              */
             effective_from: string;
+            /** Fob Rvc Uplift Pct */
+            fob_rvc_uplift_pct: string;
             /** Name */
             name: string;
             /** Parties */
             parties: string[];
+            /** Party Entry Into Force */
+            party_entry_into_force: {
+                [key: string]: string | null;
+            };
+            /** Price Bases */
+            price_bases: components["schemas"]["PriceBasis"][];
             rvc_method: components["schemas"]["RvcMethod"];
             status: components["schemas"]["FactStatus"];
         };
@@ -37379,8 +37894,12 @@ export interface components {
         OriginWorksheetCreate: {
             /** Agreement Code */
             agreement_code: string;
+            /** Exporting Country */
+            exporting_country?: string | null;
             /** Hs Code */
             hs_code?: string | null;
+            /** Importing Country */
+            importing_country?: string | null;
             /** Inputs */
             inputs?: components["schemas"]["OriginInput"][];
             /** Price Amount */
@@ -37412,6 +37931,8 @@ export interface components {
             created_by: string | null;
             /** Decided By */
             decided_by: string | null;
+            /** Exporting Country */
+            exporting_country: string | null;
             /** Hs Code */
             hs_code: string;
             /**
@@ -37419,6 +37940,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Importing Country */
+            importing_country: string | null;
             /** Inputs */
             inputs: components["schemas"]["OriginInputRead"][];
             /** Locked */
@@ -37459,13 +37982,18 @@ export interface components {
         /**
          * OriginWorksheetUpdate
          * @description PATCH: only the fields sent change (`inputs` replaces the whole list); the result is
-         *     recomputed. Only `valid_to` can be cleared with null.
+         *     recomputed. Only `valid_to`, `exporting_country` and `importing_country` can be cleared with
+         *     null.
          */
         OriginWorksheetUpdate: {
             /** Agreement Code */
             agreement_code?: string | null;
+            /** Exporting Country */
+            exporting_country?: string | null;
             /** Hs Code */
             hs_code?: string | null;
+            /** Importing Country */
+            importing_country?: string | null;
             /** Inputs */
             inputs?: components["schemas"]["OriginInput"][] | null;
             /** Price Amount */
@@ -37865,6 +38393,7 @@ export interface components {
             incentives_pending: components["schemas"]["IncentivesPendingBlock"];
             /** Missing Rates */
             missing_rates: string[];
+            money_at_risk?: components["schemas"]["MoneyAtRiskBlock"] | null;
             order_book: components["schemas"]["OrderBook"];
             overdue: components["schemas"]["OverdueBlock"];
             /** Pipeline */
@@ -38963,6 +39492,20 @@ export interface components {
         Page_TaskRead_: {
             /** Items */
             items: components["schemas"]["app__schemas__records__TaskRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[TaxReturnLineRead] */
+        Page_TaxReturnLineRead_: {
+            /** Items */
+            items: components["schemas"]["TaxReturnLineRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[TaxReturnUploadRead] */
+        Page_TaxReturnUploadRead_: {
+            /** Items */
+            items: components["schemas"]["TaxReturnUploadRead"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -41004,6 +41547,24 @@ export interface components {
              */
             type: string;
         };
+        /** ProceedsAmount */
+        ProceedsAmount: {
+            /** Awaiting Proof */
+            awaiting_proof: string;
+            /** Currency */
+            currency: string;
+            /** Invoiced */
+            invoiced: string;
+            /** Outstanding */
+            outstanding: string;
+            /** Received */
+            received: string;
+        };
+        /**
+         * ProceedsBand
+         * @enum {string}
+         */
+        ProceedsBand: "ok" | "due_soon" | "overdue" | "caution" | "no_due_date";
         /** ProceedsBlock */
         ProceedsBlock: {
             /** Applies */
@@ -41016,6 +41577,32 @@ export interface components {
             passed: number;
             /** Window Days */
             window_days: number;
+        };
+        /** ProceedsInvoice */
+        ProceedsInvoice: {
+            /** Currency */
+            currency: string;
+            /** Due Date */
+            due_date: string | null;
+            due_date_basis: components["schemas"]["DueDateBasis"] | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Issue Date
+             * Format: date
+             */
+            issue_date: string;
+            /** Outstanding Amount */
+            outstanding_amount: string;
+            /** Ref */
+            ref: string | null;
+            /** Status */
+            status: string;
+            /** Total Amount */
+            total_amount: string;
         };
         /** ProceedsItem */
         ProceedsItem: {
@@ -41049,12 +41636,70 @@ export interface components {
             /** Source Label */
             source_label: string;
         };
+        /** ProceedsRealisation */
+        ProceedsRealisation: {
+            /** Amount */
+            amount: string;
+            /** Certificate Id */
+            certificate_id: string | null;
+            /** Currency */
+            currency: string;
+            /** Current Stage */
+            current_stage: string;
+            /** Deadline */
+            deadline: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Invoice Id
+             * Format: uuid
+             */
+            invoice_id: string;
+            /** Payment Id */
+            payment_id: string | null;
+            /**
+             * Realised On
+             * Format: date
+             */
+            realised_on: string;
+            /** Status */
+            status: string;
+        };
+        /** ProceedsRemittanceAllocation */
+        ProceedsRemittanceAllocation: {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
+            /** Invoice Id */
+            invoice_id: string | null;
+            /** Reference */
+            reference: string;
+            /**
+             * Remittance Date
+             * Format: date
+             */
+            remittance_date: string;
+            /**
+             * Remittance Id
+             * Format: uuid
+             */
+            remittance_id: string;
+        };
         /**
          * ProceedsSource
          * @description Why an export's proceeds deadline is at risk.
          * @enum {string}
          */
         ProceedsSource: "invoice" | "realisation";
+        /**
+         * ProceedsStepStatus
+         * @enum {string}
+         */
+        ProceedsStepStatus: "done" | "partial" | "missing" | "not_yet";
         /** ProductBoard */
         ProductBoard: {
             group_by: components["schemas"]["ProductGroupBy"];
@@ -42939,9 +43584,23 @@ export interface components {
             version: number;
         };
         /** RealisationRequestCreate */
-        RealisationRequestCreate: {
+        "RealisationRequestCreate-Input": {
             /** Amount */
             amount?: (number | string) | null;
+            /** Invoice Ids */
+            invoice_ids: string[];
+            kind: components["schemas"]["RealisationRequestKind"];
+            /** Realisation Ids */
+            realisation_ids?: string[];
+            /** Reason */
+            reason: string;
+            /** Requested Date */
+            requested_date?: string | null;
+        };
+        /** RealisationRequestCreate */
+        "RealisationRequestCreate-Output": {
+            /** Amount */
+            amount?: string | null;
             /** Invoice Ids */
             invoice_ids: string[];
             kind: components["schemas"]["RealisationRequestKind"];
@@ -43437,6 +44096,11 @@ export interface components {
             document_id?: string | null;
             /** Entity Id */
             entity_id?: string | null;
+            /**
+             * Is Primary
+             * @default false
+             */
+            is_primary: boolean;
             /** Issuer */
             issuer?: string | null;
             /** Location Id */
@@ -43478,6 +44142,11 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /**
+             * Is Primary
+             * @default false
+             */
+            is_primary: boolean;
             /** Issuer */
             issuer: string | null;
             /** Location Id */
@@ -43547,6 +44216,8 @@ export interface components {
         RegistrationUpdate: {
             /** Document Id */
             document_id?: string | null;
+            /** Is Primary */
+            is_primary?: boolean | null;
             /** Issuer */
             issuer?: string | null;
             /** Notes */
@@ -44309,7 +44980,7 @@ export interface components {
          * @description The P0 reports (C7). P1 adds lc, sales, margin, freight and licences.
          * @enum {string}
          */
-        ReportKey: "order-book" | "shipment-register" | "pending-documents" | "receivables-ageing" | "realisation-pending" | "incentives-pending" | "export-register" | "lc" | "sales";
+        ReportKey: "order-book" | "shipment-register" | "pending-documents" | "receivables-ageing" | "realisation-pending" | "incentives-pending" | "export-register" | "lc" | "sales" | "margin" | "freight";
         /** ReportOption */
         ReportOption: {
             /** Code */
@@ -44545,6 +45216,16 @@ export interface components {
             policy_id: string | null;
             reason_code: components["schemas"]["RejectReasonCode"];
         };
+        /**
+         * RequestDraft
+         * @description A ready-to-POST body for `POST /realisation-requests` (the person reviews it first).
+         */
+        RequestDraft: {
+            body: components["schemas"]["RealisationRequestCreate-Output"];
+            /** Currency */
+            currency: string;
+            kind: components["schemas"]["RealisationRequestKind"];
+        };
         /** RequestInvoiceRead */
         RequestInvoiceRead: {
             /** Credit Note Id */
@@ -44670,6 +45351,8 @@ export interface components {
         RequiredDocumentsPreview: {
             /** Documents */
             documents: components["schemas"]["RequiredDocument"][];
+            /** On Date */
+            on_date?: string | null;
             /** Packs */
             packs: components["schemas"]["PackUsed"][];
             /**
@@ -50550,6 +51233,11 @@ export interface components {
          */
         SubscriptionStatus: "pending" | "awaiting" | "active" | "failed" | "stopping" | "stopped";
         /**
+         * SuggestedActionCode
+         * @enum {string}
+         */
+        SuggestedActionCode: "file_claim" | "clear_blocker" | "follow_up_claim" | "use_or_transfer_scrip" | "request_extension" | "chase_buyer" | "chase_bank_certificate" | "use_or_roll_over_cover" | "present_documents";
+        /**
          * SuggestedActionKind
          * @enum {string}
          */
@@ -51184,7 +51872,7 @@ export interface components {
          * @description What a sync item does in Tally.
          * @enum {string}
          */
-        SyncKind: "ledger" | "sales_voucher" | "receipt_voucher" | "credit_note_voucher" | "debit_note_voucher" | "cancel_voucher" | "export_masters";
+        SyncKind: "ledger" | "sales_voucher" | "receipt_voucher" | "credit_note_voucher" | "debit_note_voucher" | "cancel_voucher" | "purchase_voucher" | "payment_voucher" | "export_masters";
         /** SyncLogPage */
         SyncLogPage: {
             /** Items */
@@ -51203,7 +51891,7 @@ export interface components {
          * @description The EximFlow record a sync item comes from (`source_type`).
          * @enum {string}
          */
-        SyncSource: "party" | "invoice" | "invoice_note" | "payment_allocation" | "workspace";
+        SyncSource: "party" | "invoice" | "invoice_note" | "payment_allocation" | "workspace" | "vendor_bill" | "outgoing_payment";
         /** TabCounts */
         TabCounts: {
             /** All */
@@ -51482,6 +52170,159 @@ export interface components {
          * @enum {string}
          */
         TaxIdStatus: "verified" | "format_checked" | "unverified" | "invalid";
+        /** TaxReturnCheckCounts */
+        TaxReturnCheckCounts: {
+            /** Matched */
+            matched: number;
+            /** Mismatch */
+            mismatch: number;
+            /** Missing From Return */
+            missing_from_return: number;
+            /** Not In Records */
+            not_in_records: number;
+        };
+        /** TaxReturnCheckRead */
+        TaxReturnCheckRead: {
+            counts: components["schemas"]["TaxReturnCheckCounts"];
+            /**
+             * Entity Id
+             * Format: uuid
+             */
+            entity_id: string;
+            /** Gstin */
+            gstin?: string | null;
+            gstin_source?: components["schemas"]["GstinSource"] | null;
+            /** Kind Code */
+            kind_code: string;
+            /** Period */
+            period: string;
+            /** Rows */
+            rows: components["schemas"]["TaxReturnCheckRow"][];
+            /** Tax Id */
+            tax_id: string | null;
+            upload: components["schemas"]["TaxReturnUploadRead"] | null;
+            /**
+             * Uploads
+             * @default []
+             */
+            uploads: components["schemas"]["TaxReturnUploadRead"][];
+        };
+        /** TaxReturnCheckRow */
+        TaxReturnCheckRow: {
+            /** Claim Id */
+            claim_id: string | null;
+            /** Declaration Date */
+            declaration_date: string | null;
+            /** Declaration Id */
+            declaration_id: string | null;
+            /** Declaration Number */
+            declaration_number: string | null;
+            /** Diffs */
+            diffs: components["schemas"]["TaxReturnFieldDiff"][];
+            /** Gstin */
+            gstin?: string | null;
+            gstin_source?: components["schemas"]["GstinSource"] | null;
+            /** Invoice Id */
+            invoice_id: string | null;
+            /** Invoice Number */
+            invoice_number: string | null;
+            line: components["schemas"]["TaxReturnLineRead"] | null;
+            /** Shipment Id */
+            shipment_id: string | null;
+            status: components["schemas"]["TaxReturnMatchStatus"];
+        };
+        /**
+         * TaxReturnField
+         * @enum {string}
+         */
+        TaxReturnField: "declaration_number" | "declaration_date" | "port_code" | "invoice_number" | "invoice_date" | "tax_amount" | "tax_paid";
+        /** TaxReturnFieldDiff */
+        TaxReturnFieldDiff: {
+            field: components["schemas"]["TaxReturnField"];
+            /** Fix */
+            fix: string;
+            /** Our Value */
+            our_value: string | null;
+            /** Refund Error */
+            refund_error: string | null;
+            /** Return Value */
+            return_value: string | null;
+        };
+        /** TaxReturnLineRead */
+        TaxReturnLineRead: {
+            /** Cess Amount */
+            cess_amount: string | null;
+            /** Currency */
+            currency: string;
+            /** Declaration Date */
+            declaration_date: string | null;
+            /** Declaration Number */
+            declaration_number: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Invoice Date */
+            invoice_date: string | null;
+            /** Invoice Number */
+            invoice_number: string;
+            /** Invoice Value */
+            invoice_value: string | null;
+            /** Line No */
+            line_no: number;
+            /** Port Code */
+            port_code: string | null;
+            /** Tax Amount */
+            tax_amount: string | null;
+            /** Tax Paid */
+            tax_paid: boolean;
+            /** Taxable Value */
+            taxable_value: string | null;
+        };
+        /**
+         * TaxReturnMatchStatus
+         * @enum {string}
+         */
+        TaxReturnMatchStatus: "matched" | "mismatch" | "missing_from_return" | "not_in_records" | "no_return_uploaded";
+        /** TaxReturnUploadRead */
+        TaxReturnUploadRead: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string | null;
+            /**
+             * Entity Id
+             * Format: uuid
+             */
+            entity_id: string;
+            /** Filename */
+            filename: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind Code */
+            kind_code: string;
+            /** Line Count */
+            line_count: number;
+            /** Pack Code */
+            pack_code: string;
+            /** Period */
+            period: string;
+            /** Sha256 */
+            sha256: string;
+            /** Superseded At */
+            superseded_at: string | null;
+            /** Tax Id */
+            tax_id: string;
+            /** Version */
+            version: number;
+        };
         /** TaxTreatmentOption */
         TaxTreatmentOption: {
             /** Applicable */
@@ -53571,7 +54412,7 @@ export interface components {
          * @description Pages whose layout, grouping and filters are remembered per user.
          * @enum {string}
          */
-        ViewPage: "shipments" | "orders" | "payments" | "parties" | "inbox" | "approvals" | "report:order-book" | "report:shipment-register" | "report:pending-documents" | "report:receivables-ageing" | "report:realisation-pending" | "report:incentives-pending" | "report:export-register" | "activity" | "bank-submissions" | "certificates" | "claims" | "customs-declarations" | "documents" | "forwards" | "goods-receipts" | "incentives" | "invoices" | "letters-of-credit" | "licences" | "price-lists" | "products" | "purchase-orders" | "realisation-requests" | "realisations" | "receipts" | "reminders" | "remittances" | "rfqs" | "sales-enquiries" | "sales-orders" | "sales-pipeline" | "sales-quotations" | "screening" | "scrips" | "share-links" | "stock" | "tasks" | "vendor-bills" | "voice-notes" | "report:lc" | "report:sales";
+        ViewPage: "shipments" | "orders" | "payments" | "parties" | "inbox" | "approvals" | "report:order-book" | "report:shipment-register" | "report:pending-documents" | "report:receivables-ageing" | "report:realisation-pending" | "report:incentives-pending" | "report:export-register" | "activity" | "bank-submissions" | "certificates" | "claims" | "customs-declarations" | "documents" | "forwards" | "goods-receipts" | "incentives" | "invoices" | "letters-of-credit" | "licences" | "price-lists" | "products" | "purchase-orders" | "realisation-requests" | "realisations" | "receipts" | "reminders" | "remittances" | "rfqs" | "sales-enquiries" | "sales-orders" | "sales-pipeline" | "sales-quotations" | "screening" | "scrips" | "share-links" | "stock" | "tasks" | "vendor-bills" | "voice-notes" | "report:lc" | "report:sales" | "report:margin" | "report:freight" | "cases";
         /** ViewPreferenceRead */
         ViewPreferenceRead: {
             /** Filters */
@@ -72080,6 +72921,137 @@ export interface operations {
             };
             /** @description Conflicts with the record's current state. */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_export_proceeds: {
+        parameters: {
+            query?: {
+                /** @description Repeatable */
+                band?: components["schemas"]["ProceedsBand"][] | null;
+                customer_id?: string | null;
+                bank_code?: string | null;
+                shipment_id?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportProceedsPage"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_export_proceeds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                declaration_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportProceedsDetail"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -90965,6 +91937,133 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OutboundMessageRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    money_at_risk: {
+        parameters: {
+            query?: {
+                /** @description Only these kinds */
+                kind?: components["schemas"]["MoneyAtRiskKind"][] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoneyAtRisk"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    refresh_money_at_risk: {
+        parameters: {
+            query?: {
+                /** @description Only these kinds */
+                kind?: components["schemas"]["MoneyAtRiskKind"][] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoneyAtRisk"];
                 };
             };
             /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
@@ -110945,7 +112044,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["RealisationRequestCreate"];
+                "application/json": components["schemas"]["RealisationRequestCreate-Input"];
             };
         };
         responses: {
@@ -128153,6 +129252,297 @@ export interface operations {
             };
             /** @description Conflicts with the record's current state. */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_tax_return_check: {
+        parameters: {
+            query: {
+                kind_code: string;
+                period: string;
+                entity_id?: string | null;
+                tax_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxReturnCheckRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_tax_return_uploads: {
+        parameters: {
+            query?: {
+                kind_code?: string | null;
+                period?: string | null;
+                entity_id?: string | null;
+                tax_id?: string | null;
+                include_superseded?: boolean;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_TaxReturnUploadRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    upload_tax_return: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_tax_return"];
+            };
+        };
+        responses: {
+            /** @description Same file as the current */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxReturnUploadRead"];
+                };
+            };
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxReturnUploadRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The file is too large. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description This kind of file isn't supported. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_tax_return_lines: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                upload_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_TaxReturnLineRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

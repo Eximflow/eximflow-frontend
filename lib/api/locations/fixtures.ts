@@ -29,7 +29,7 @@ export function locationFixtures(): Location[] {
 
 const reg = (n: number, location_id: string, type_code: string, type_name: string, number: string, country: string): LocationRegistration => ({
   id: fixtureId(45, n), location_id, entity_id: null, type_code, type_name, number, country, issuer: null, notes: null, scope: null, document_id: null,
-  print_on_documents: true, status: "active", valid_from: null, valid_to: null, archived_at: null, created_at: at, updated_at: at, version: 1,
+  print_on_documents: true, is_primary: false, status: "active", valid_from: null, valid_to: null, archived_at: null, created_at: at, updated_at: at, version: 1,
 });
 
 /** Tax registrations that belong to a site (read-only here; the registrations screen edits them). */

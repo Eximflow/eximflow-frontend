@@ -70,7 +70,9 @@
         "invalid_value": "Gefunden, aber kein gültiger Wert",
         "no_catalogue_match": "Kein passendes Produkt in Ihrem Katalog",
         "no_list_price": "Kein Listenpreis anwendbar",
-        "tax_id_invalid": "Gefunden, besteht aber nicht die Registrierungsprüfung"
+        "tax_id_invalid": "Gefunden, besteht aber nicht die Registrierungsprüfung",
+        "supplier_required": "Noch kein Lieferant gewählt",
+        "no_cost_price": "Kein Einstandspreis im Kundenauftrag"
       },
       "source": {
         "description": "Wählen Sie, woraus entworfen werden soll. Nur leere Felder werden ausgefüllt; nichts wird gespeichert, bevor Sie das Formular speichern.",

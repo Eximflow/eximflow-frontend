@@ -10,3 +10,4 @@ export { purserApi, httpPurser, mockPurser, type PurserApi } from "./api";
 export * from "./hooks";
 export { resetPurserMock, mockConversations, chunkText } from "./mock";
 export { planAnswer, scenarioFor, SCENARIOS } from "./fixtures";
+export * from "./access";

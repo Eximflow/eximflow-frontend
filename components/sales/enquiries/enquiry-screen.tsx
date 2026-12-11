@@ -9,6 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useErrorText } from "@/lib/i18n/errors";
 import { notFound } from "next/navigation";
 import { isApiError } from "@/lib/api/core/errors";
+import { OwnerField } from "./owner-field";
 import { AiMark } from "@/components/ai";
 import { Banner, CommentsPanel, DateText, FieldList, FilesPanel, HistoryList, InlineField, NotStated, RecordPage, useRecordWrite } from "@/components/patterns";
 import { Button, EmptyState, IconPlus, useToast } from "@/components/ui";
@@ -25,6 +26,9 @@ import {
   useDraftQuotationFromEnquiry,
   useEnquiry,
   useEnquiryFollowUps,
+  canChangeOwner,
+  ownerState,
+  useChangeEnquiryOwner,
   useRestoreEnquiry,
   useTransitionEnquiry,
   useUpdateEnquiry,
@@ -52,6 +56,8 @@ export function EnquiryScreen({ id }: { id: string }) {
   const restore = useRestoreEnquiry();
   const draft = useDraftQuotationFromEnquiry();
   const analyse = useAnalyseEnquiry();
+  const changeOwner = useChangeEnquiryOwner(id);
+  const [ownerError, setOwnerError] = useState<{ text: string; stale: boolean } | null>(null);
   const [dialog, setDialog] = useState<null | "lost" | "cancel" | "followUp">(null);
   const r = enquiry.data;
   useBreadcrumb(r ? `${r.ref}${r.customer_name ? ` · ${r.customer_name}` : ""}` : null);
@@ -121,6 +127,22 @@ export function EnquiryScreen({ id }: { id: string }) {
   })();
 
   const readOnly = !r || !actions?.edit.allowed;
+  const ownerEditable = !!r && canChangeOwner(r, access.canWrite);
+  const saveOwner = (userId: string | null) => {
+    if (!r) return;
+    setOwnerError(null);
+    changeOwner.mutate(
+      { ownerUserId: userId, version: r.version },
+      {
+        onSuccess: (saved) => toast(saved.owner_user_id ? t("enquiry.owner.changed", { name: saved.owner_name ?? t("enquiry.owner.former") }) : t("enquiry.owner.cleared"), { tone: "ok" }),
+        onError: (err) => {
+          if (isApiError(err) && err.code === "owner_not_member") setOwnerError({ text: t("enquiry.owner.notMember"), stale: false });
+          else if (isApiError(err, "precondition_failed")) setOwnerError({ text: t("enquiry.owner.stale"), stale: true });
+          else setOwnerError({ text: errorText(err), stale: false });
+        },
+      },
+    );
+  };
   const value = r ? indicativeValue(r) : null;
   const subject = { type: "requirement" as const, id };
 
@@ -143,6 +165,7 @@ export function EnquiryScreen({ id }: { id: string }) {
                 facts: [
                   { label: t("cols.received"), value: <DateText value={r.received_at} mode="relative" /> },
                   { label: t("fields.source"), value: tx(`source.${r.source_channel}`) },
+                  { label: t("enquiry.owner.label"), value: ownerState(r).kind === "member" ? ownerState(r).name : ownerState(r).kind === "former" ? t("enquiry.owner.former") : <NotStated /> },
                   { label: t("fields.destination"), value: <PlaceName port={r.destination_port} country={r.destination_country} /> },
                   { label: t("fields.incoterm"), value: r.incoterm ? `${r.incoterm}${r.incoterm_place ? ` ${r.incoterm_place}` : ""}` : <NotStated /> },
                   { label: t("fields.requiredBy"), value: r.delivery_to ? <DateText value={r.delivery_to} /> : <NotStated /> },
@@ -189,6 +212,32 @@ export function EnquiryScreen({ id }: { id: string }) {
                   label: t("tabs.overview"),
                   content: (
                     <div className="flex flex-col gap-5">
+                      <div className="flex flex-col gap-2" data-testid="enquiry-owner">
+                        <OwnerField
+                          className="w-full md:max-w-sm"
+                          value={r.owner_user_id ?? null}
+                          currentName={r.owner_name}
+                          readOnly={!ownerEditable}
+                          disabled={changeOwner.isPending}
+                          onChange={saveOwner}
+                          error={ownerError && !ownerError.stale ? ownerError.text : null}
+                        />
+                        {ownerError?.stale && (
+                          <p role="alert" className="m-0 flex flex-wrap items-center gap-2 text-[12.5px] text-block-ink">
+                            {ownerError.text}
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => {
+                                setOwnerError(null);
+                                void enquiry.refetch();
+                              }}
+                            >
+                              {t("enquiry.owner.reload")}
+                            </Button>
+                          </p>
+                        )}
+                      </div>
                       <Section title={t("fields.lines")} description={readOnly ? undefined : t("enquiry.linesHint")}>
                         <EnquiryLines r={r} />
                       </Section>
