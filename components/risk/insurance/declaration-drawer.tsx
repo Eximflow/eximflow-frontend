@@ -7,13 +7,15 @@ import { Button, ButtonLink, Callout, ConfirmDialog, Dialog, DialogBody, Drawer,
 import { IconPrint } from "@/components/ui/icons";
 import { ErrorPanel, usePhone, StatusText } from "@/components/patterns";
 import { useT } from "@/lib/i18n";
-import { useErrorText } from "@/lib/i18n/errors";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { isApiError } from "@/lib/api/core/errors";
 import { useArchiveDeclaration, useDeclaration, useTransitionDeclaration, type DeclarationStatus, type InsurancePolicy } from "@/lib/api/risk";
 import { declarationTransitionRefusal } from "@/lib/api/risk/logic";
 import { ReasonDialog } from "../kit";
+import { insuranceErrorCode, useInsuranceError } from "./errors";
 import { Calculation } from "./declaration-form";
+
+const TRANSITION_CODES = new Set(["not_allowed", "certificate_required", "reason_required", "already_departed"]);
 
 export function declarationTone(s: DeclarationStatus) {
   return s === "certified" ? "ok" : s === "declared" ? "info" : "neutral";
@@ -22,7 +24,7 @@ export function declarationTone(s: DeclarationStatus) {
 export function DeclarationDrawer({ id, onClose, onEdit, policies, canWrite }: { id: string | null; onClose: () => void; onEdit: (id: string) => void; policies: InsurancePolicy[]; canWrite: boolean }) {
   const t = useT("risk");
   const toast = useToast();
-  const errorText = useErrorText();
+  const ie = useInsuranceError();
   const phone = usePhone();
   const q = useDeclaration(id);
   const move = useTransitionDeclaration(id ?? "");
@@ -32,6 +34,7 @@ export function DeclarationDrawer({ id, onClose, onEdit, policies, canWrite }: {
   const [certError, setCertError] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [stale, setStale] = useState(false);
   const d = q.data;
   const policy = policies.find((p) => p.id === d?.policy_id) ?? null;
   const refusalText = (code: string) => t(`insurance.issues.transition.${code as "not_allowed"}`);
@@ -42,7 +45,8 @@ export function DeclarationDrawer({ id, onClose, onEdit, policies, canWrite }: {
       await move.mutateAsync({ body: { to: "declared" }, version: d.version });
       toast(t("insurance.declaration.declaredToast", { ref: d.ref, insurer: policy?.insurer_name ?? "" }), { tone: "ok" });
     } catch (err) {
-      toast(isApiError(err) && err.code ? refusalText(err.code) : errorText(err), { tone: "block" });
+      if (ie.stale(err)) setStale(true);
+      toast(isApiError(err) && err.code && !insuranceErrorCode(err) && TRANSITION_CODES.has(err.code) ? refusalText(err.code) : ie.text(err), { tone: "block" });
     }
   };
   const certify = async () => {
@@ -54,7 +58,8 @@ export function DeclarationDrawer({ id, onClose, onEdit, policies, canWrite }: {
       setCertifying(false);
       toast(t("insurance.declaration.certifiedToast", { no: cert.trim() }), { tone: "ok" });
     } catch (err) {
-      setCertError(errorText(err));
+      if (ie.stale(err)) setStale(true);
+      setCertError(ie.text(err));
     }
   };
 
@@ -128,6 +133,22 @@ export function DeclarationDrawer({ id, onClose, onEdit, policies, canWrite }: {
             <ErrorPanel error={q.error} onRetry={() => q.refetch()} />
           ) : (
             <>
+              {stale && (
+                <Callout tone="warn">
+                  <span className="flex flex-wrap items-center gap-3">
+                    {t("insurance.staleNote")}
+                    <Button
+                      size="sm"
+                      onClick={async () => {
+                        await ie.reload();
+                        setStale(false);
+                      }}
+                    >
+                      {t("insurance.reload")}
+                    </Button>
+                  </span>
+                </Callout>
+              )}
               <div className="flex flex-wrap items-center gap-2">
                 <StatusText tone={declarationTone(d.status)}>{t(`insurance.declarationStatus.${d.status}`)}</StatusText>
                 {d.late && <Pill tone="warn">{t("insurance.late")}</Pill>}
@@ -193,7 +214,12 @@ export function DeclarationDrawer({ id, onClose, onEdit, policies, canWrite }: {
           confirmLabel={t("insurance.actions.cancel")}
           onConfirm={async (reason) => {
             if (!d) return;
-            await move.mutateAsync({ body: { to: "cancelled", reason }, version: d.version });
+            try {
+              await move.mutateAsync({ body: { to: "cancelled", reason }, version: d.version });
+            } catch (err) {
+              if (ie.stale(err)) setStale(true);
+              throw ie.present(err);
+            }
             toast(t("insurance.declaration.cancelledToast", { ref: d.ref }), { tone: "warn" });
           }}
         />
@@ -212,7 +238,8 @@ export function DeclarationDrawer({ id, onClose, onEdit, policies, canWrite }: {
               onClose();
               toast(t("insurance.declaration.deletedToast", { ref: d.ref }));
             } catch (err) {
-              toast(errorText(err), { tone: "block" });
+              if (ie.stale(err)) setStale(true);
+              toast(ie.text(err), { tone: "block" });
             }
           }}
         >

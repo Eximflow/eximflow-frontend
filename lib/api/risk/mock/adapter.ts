@@ -32,6 +32,7 @@ export const mockRiskApi: RiskApi = {
   createPolicy: (body, opts = {}) => run(() => s.createPolicy(body, opts.idempotencyKey)),
   updatePolicy: (id, body, opts) => run(() => s.updatePolicy(id, body, opts.ifMatch)),
   archivePolicy: (id, opts) => run(() => s.archivePolicy(id, opts.ifMatch)),
+  restorePolicy: (id) => run(() => s.restorePolicy(id)),
 
   listDeclarations: (filters, opts = {}) => run(() => s.listDeclarations(filters, opts)),
   getDeclaration: (id) => run(() => s.getDeclaration(id)),

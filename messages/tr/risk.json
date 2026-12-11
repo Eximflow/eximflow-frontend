@@ -435,6 +435,27 @@
       "emptyTitle": "Bildirim yok",
       "empty": "Sevkiyatlar yola çıkmadan önce açık teminatınız altında bildirin.",
       "emptyFiltered": "Bu filtrelerle eşleşen bildirim yok."
+    },
+    "readOnlyFinance": "Poliçeleri ve bildirimleri yalnızca finans erişimi olanlar ekleyebilir veya değiştirebilir.",
+    "hiddenForRole": "Rolünüz için gizli",
+    "estimate": "Tahmin",
+    "estimateNote": "Bu bir tahmindir. Kaydettiğinizde EximFlow'un rakamları bunun yerine geçer.",
+    "restorePolicy": "Poliçeyi geri yükle",
+    "restoredToast": "{no} poliçesi geri yüklendi",
+    "reload": "Yeniden yükle",
+    "staleNote": "Başka biri bu bildirimi değiştirdi. Onun sürümünü görmek için yeniden yükleyin.",
+    "errors": {
+      "policy_terms_mismatch": "Teminat koşulları poliçe türüyle uyuşmuyor: deniz poliçeleri deniz koşullarını, kredi poliçeleri kredi koşullarını gerektirir.",
+      "policy_currency_mismatch": "Poliçenin para birimini kullanın.",
+      "policy_no_taken": "Başka bir poliçe bu poliçe numarasını zaten kullanıyor.",
+      "policy_in_use": "Açık bildirimler veya hasar talepleri bu poliçeyi hâlâ kullanıyor, bu yüzden bu şekilde değiştirilemez ya da arşivlenemez.",
+      "declaration_exists": "Bu sevkiyat bu poliçe altında zaten bildirildi.",
+      "policy_not_marine": "Bildirimler açık deniz teminatı altında yapılır.",
+      "policy_not_valid_on_date": "Çıkış tarihi poliçe süresinin dışında.",
+      "freight_required": "Navlunu girin: Incoterm bunu içermiyor.",
+      "declaration_currency_mismatch": "Poliçenin para biriminde bildirin.",
+      "certificate_no_required": "Sigortacının düzenlediği sertifika numarasını girin.",
+      "declaration_transition_invalid": "Bildirim bulunduğu durumdan bu duruma geçemez."
     }
   },
   "claims": {

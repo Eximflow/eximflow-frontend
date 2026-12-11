@@ -435,6 +435,27 @@
       "emptyTitle": "暂无申报",
       "empty": "货物启运前，请在您的预约保险项下申报。",
       "emptyFiltered": "没有符合这些筛选条件的申报。"
+    },
+    "readOnlyFinance": "只有具备财务权限的人才能添加或更改保险单和申报。",
+    "hiddenForRole": "您的角色无法查看",
+    "estimate": "估算",
+    "estimateNote": "这是估算值。保存后将由 EximFlow 的数值替代。",
+    "restorePolicy": "恢复保险单",
+    "restoredToast": "已恢复保单 {no}",
+    "reload": "重新加载",
+    "staleNote": "他人已更改此申报。请重新加载以查看对方的版本。",
+    "errors": {
+      "policy_terms_mismatch": "保障条款与保险单类型不符：海运保险单需要海运条款，信用保险单需要信用条款。",
+      "policy_currency_mismatch": "请使用保单的币种。",
+      "policy_no_taken": "另一份保险单已使用此保单号。",
+      "policy_in_use": "仍有未结申报或索赔在使用此保险单，因此无法以这种方式更改或归档。",
+      "declaration_exists": "此货运已在该保单项下申报。",
+      "policy_not_marine": "申报须在预约海运保险项下进行。",
+      "policy_not_valid_on_date": "启运日期不在保单期限内。",
+      "freight_required": "请填写运费：该 Incoterm 不包含运费。",
+      "declaration_currency_mismatch": "请以保单币种申报。",
+      "certificate_no_required": "请填写保险公司签发的保险证书编号。",
+      "declaration_transition_invalid": "申报无法从当前状态变更为该状态。"
     }
   },
   "claims": {

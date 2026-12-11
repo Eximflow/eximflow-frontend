@@ -155,6 +155,17 @@ export function useArchivePolicy() {
   });
 }
 
+export function useRestorePolicy() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id }: { id: string }) => riskApi.restorePolicy(id),
+    onSuccess: (p) => {
+      qc.setQueryData(riskKeys.policy(p.id), p);
+      return invalidate(qc, riskKeys.policies);
+    },
+  });
+}
+
 /* ---------------- declarations ---------------- */
 
 export function useDeclarations(filters: DeclarationFilters = {}, options: { limit?: number; enabled?: boolean } = {}) {

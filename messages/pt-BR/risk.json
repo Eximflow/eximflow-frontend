@@ -435,6 +435,27 @@
       "emptyTitle": "Nenhuma averbação",
       "empty": "Averbe os embarques na sua apólice aberta antes da saída.",
       "emptyFiltered": "Nenhuma averbação corresponde a estes filtros."
+    },
+    "readOnlyFinance": "Só quem tem acesso a finanças pode adicionar ou alterar apólices e averbações.",
+    "hiddenForRole": "Oculto para seu perfil",
+    "estimate": "Estimativa",
+    "estimateNote": "Esta é uma estimativa. Os valores do EximFlow a substituem quando você salva.",
+    "restorePolicy": "Restaurar apólice",
+    "restoredToast": "Apólice {no} restaurada",
+    "reload": "Recarregar",
+    "staleNote": "Outra pessoa alterou esta averbação. Recarregue para ver a versão dela.",
+    "errors": {
+      "policy_terms_mismatch": "As condições de cobertura não correspondem ao tipo de apólice: apólices de transporte exigem condições de transporte e as de crédito, condições de crédito.",
+      "policy_currency_mismatch": "Use a moeda da apólice.",
+      "policy_no_taken": "Outra apólice já usa este número de apólice.",
+      "policy_in_use": "Averbações ou sinistros em aberto ainda usam esta apólice, então ela não pode ser alterada nem arquivada assim.",
+      "declaration_exists": "Este embarque já está averbado sob esta apólice.",
+      "policy_not_marine": "As averbações são feitas sob uma cobertura marítima aberta.",
+      "policy_not_valid_on_date": "A data de saída está fora do período da apólice.",
+      "freight_required": "Digite o frete: o Incoterm não o inclui.",
+      "declaration_currency_mismatch": "Averbe na moeda da apólice.",
+      "certificate_no_required": "Digite o número do certificado emitido pela seguradora.",
+      "declaration_transition_invalid": "A averbação não pode passar para essa situação a partir daqui."
     }
   },
   "claims": {

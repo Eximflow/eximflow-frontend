@@ -1,8 +1,7 @@
 /**
  * The risk data interface (Group R: SCR-01 screening log, INS-01 insurance policies and declarations). One method
  * per backend operation; the http adapter calls the backend, the mock adapter serves the in-memory demo with the
- * same rules. Screening calls the generated operations; insurance is still missing from openapi.json (see http.ts
- * `// MOCK:` lines).
+ * same rules. Both call the generated operations by id.
  */
 import type {
   DeclarationCreate,
@@ -47,6 +46,8 @@ export interface RiskApi {
   updatePolicy(policyId: string, body: PolicyUpdate, opts: WriteOpts): Promise<InsurancePolicy>;
   /** DELETE archives; 409 has_dependents while live declarations or open claims use it. */
   archivePolicy(policyId: string, opts: WriteOpts): Promise<void>;
+  /** restore_insurance_policy: POST /insurance-policies/{policy_id}/restore — brings an archived policy back (no If-Match). */
+  restorePolicy(policyId: string, opts?: WriteOpts): Promise<InsurancePolicy>;
 
   /* per-shipment declarations (INS-01, SHP insurance panel, PRN-16) */
   listDeclarations(filters: DeclarationFilters, opts?: ListOpts): Promise<Page<InsuranceDeclaration>>;

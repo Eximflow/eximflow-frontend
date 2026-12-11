@@ -435,6 +435,27 @@
       "emptyTitle": "No hay declaraciones",
       "empty": "Declara los embarques bajo tu póliza flotante antes de que salgan.",
       "emptyFiltered": "Ninguna declaración coincide con estos filtros."
+    },
+    "readOnlyFinance": "Solo las personas con acceso a finanzas pueden añadir o modificar pólizas y declaraciones.",
+    "hiddenForRole": "Oculto para tu rol",
+    "estimate": "Estimación",
+    "estimateNote": "Es una estimación. Las cifras de EximFlow la sustituyen al guardar.",
+    "restorePolicy": "Restaurar póliza",
+    "restoredToast": "Póliza {no} restaurada",
+    "reload": "Recargar",
+    "staleNote": "Otra persona modificó esta declaración. Recarga para ver su versión.",
+    "errors": {
+      "policy_terms_mismatch": "Las condiciones de cobertura no coinciden con el tipo de póliza: las pólizas de transporte necesitan condiciones de transporte y las de crédito, condiciones de crédito.",
+      "policy_currency_mismatch": "Usa la moneda de la póliza.",
+      "policy_no_taken": "Otra póliza ya usa este número de póliza.",
+      "policy_in_use": "Hay declaraciones o reclamaciones abiertas que usan esta póliza, así que no se puede modificar ni archivar así.",
+      "declaration_exists": "Este embarque ya está declarado bajo esta póliza.",
+      "policy_not_marine": "Las declaraciones se hacen bajo una póliza flotante de transporte.",
+      "policy_not_valid_on_date": "La fecha de salida está fuera del periodo de la póliza.",
+      "freight_required": "Introduce el flete: el Incoterm no lo incluye.",
+      "declaration_currency_mismatch": "Declara en la moneda de la póliza.",
+      "certificate_no_required": "Introduce el número de certificado que emitió la aseguradora.",
+      "declaration_transition_invalid": "La declaración no puede pasar a ese estado desde aquí."
     }
   },
   "claims": {

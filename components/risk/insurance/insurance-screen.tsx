@@ -5,17 +5,18 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { usePaletteAction } from "@/components/shell/palette-actions";
-import { ArchiveDialog, DataTable, DateText, ErrorPanel, StatusText, type TableColumn } from "@/components/patterns";
-import { Button, DropdownMenu, EmptyState, IconButton, MoneyText, PartyChip, Pill, RefChip, Segmented, Select, Skeleton, Switch, Tag, TextInput } from "@/components/ui";
-import { IconArchive, IconEdit, IconMore, IconPlus, IconSearch } from "@/components/ui/icons";
+import { ArchiveDialog, DataTable, DateText, ErrorPanel, NoAccess, StatusText, type TableColumn } from "@/components/patterns";
+import { Button, DropdownMenu, EmptyState, IconButton, MoneyText, PartyChip, Pill, RefChip, Segmented, Select, Skeleton, Switch, Tag, TextInput, useToast } from "@/components/ui";
+import { IconArchive, IconEdit, IconMore, IconPlus, IconRefresh, IconSearch } from "@/components/ui/icons";
 import { useT } from "@/lib/i18n";
 import { usePermission } from "@/lib/permissions";
 import { formatDate, formatMoney, formatMoneyCompact } from "@/lib/format";
-import { useArchivePolicy, useDeclarations, usePolicies, type DeclarationStatus, type InsuranceDeclaration, type InsurancePolicy } from "@/lib/api/risk";
+import { useArchivePolicy, useDeclarations, useRestorePolicy, usePolicies, type DeclarationStatus, type InsuranceDeclaration, type InsurancePolicy } from "@/lib/api/risk";
 import { limitTone, remainingCapacity, usagePct } from "@/lib/api/risk/logic";
 import { useSetUrlParams, useUrlParam } from "../kit";
 import { DeclarationDrawer, declarationTone } from "./declaration-drawer";
 import { DeclarationForm } from "./declaration-form";
+import { insuranceErrorCode, useInsuranceError } from "./errors";
 import { PolicyDrawer } from "./policy-drawer";
 
 const STATUS_TONE = { upcoming: "info", active: "ok", expiring: "warn", expired: "neutral" } as const;
@@ -32,7 +33,7 @@ function Fact({ label, children, wide }: { label: string; children: React.ReactN
   );
 }
 
-function PolicyCard({ p, canManage, onEdit, onArchive, onDeclare }: { p: InsurancePolicy; canManage: boolean; onEdit: () => void; onArchive: () => void; onDeclare?: () => void }) {
+function PolicyCard({ p, canManage, onEdit, onArchive, onRestore, onDeclare }: { p: InsurancePolicy; canManage: boolean; onEdit: () => void; onArchive: () => void; onRestore: () => void; onDeclare?: () => void }) {
   const t = useT("risk");
   const m = p.marine;
   const c = p.credit;
@@ -56,6 +57,11 @@ function PolicyCard({ p, canManage, onEdit, onArchive, onDeclare }: { p: Insuran
             {p.broker_name ? ` · ${t("insurance.via", { broker: p.broker_name })}` : ""}
           </p>
         </div>
+        {canManage && p.archived_at && (
+          <Button size="sm" variant="ghost" icon={<IconRefresh size={13} />} onClick={onRestore} aria-label={`${t("insurance.restorePolicy")} ${p.policy_no}`}>
+            {t("insurance.restorePolicy")}
+          </Button>
+        )}
         {canManage && !p.archived_at && (
           <DropdownMenu
             label={t("insurance.policyActions", { no: p.policy_no })}
@@ -149,8 +155,12 @@ function PolicyCard({ p, canManage, onEdit, onArchive, onDeclare }: { p: Insuran
 
 export function InsuranceScreen() {
   const t = useT("risk");
-  const canManage = usePermission("settings:manage");
-  const canWrite = usePermission("trade:write");
+  const toast = useToast();
+  const ie = useInsuranceError();
+  // Finance owns insurance: reading needs finance:read, adding and changing needs finance:write.
+  const canRead = usePermission("finance:read");
+  const canManage = usePermission("finance:write");
+  const canWrite = canManage;
   const canArchived = usePermission("records:archived");
   const [tab, setTab] = useUrlParam("tab");
   const [declOpen, setDeclOpen] = useUrlParam("declaration");
@@ -164,9 +174,18 @@ export function InsuranceScreen() {
   const [statusFilter, setStatusFilter] = useState("");
   const current = tab === "declarations" ? "declarations" : "policies";
 
-  const policies = usePolicies({ include_archived: showArchived || undefined }, { limit: 100 });
-  const declarations = useDeclarations({ q: q || undefined, policy_id: policyFilter || undefined, status: (statusFilter || undefined) as DeclarationStatus | undefined }, { limit: 200 });
+  const policies = usePolicies({ include_archived: showArchived || undefined }, { limit: 100, enabled: canRead });
+  const declarations = useDeclarations({ q: q || undefined, policy_id: policyFilter || undefined, status: (statusFilter || undefined) as DeclarationStatus | undefined }, { limit: 200, enabled: canRead });
   const archive = useArchivePolicy();
+  const restore = useRestorePolicy();
+  const restorePolicy = async (p: InsurancePolicy) => {
+    try {
+      await restore.mutateAsync({ id: p.id });
+      toast(t("insurance.restoredToast", { no: p.policy_no }), { tone: "ok" });
+    } catch (err) {
+      toast(ie.text(err), { tone: "block" });
+    }
+  };
   const sorted = useMemo(() => {
     const rank = (p: InsurancePolicy) => (p.archived_at ? 20 : p.status === "expired" ? 10 : 0) + KIND_ORDER[p.kind];
     return [...policies.items].sort((a, b) => rank(a) - rank(b));
@@ -215,6 +234,20 @@ export function InsuranceScreen() {
     </Button>
   ) : null;
 
+  if (!canRead) {
+    return (
+      <div data-screen="INS-01" className="flex min-w-0 flex-col">
+        <PageHeader title={t("insurance.title")} meta={t("insurance.subtitle")} />
+        <PageBody>
+          <div className="rounded-card border border-hairline bg-panel">
+            <NoAccess permission="finance:read" />
+            <p className="m-0 pb-8 text-center text-[13px] text-ink-4">{t("insurance.hiddenForRole")}</p>
+          </div>
+        </PageBody>
+      </div>
+    );
+  }
+
   return (
     <div data-screen="INS-01" className="flex min-w-0 flex-col">
       <PageHeader title={t("insurance.title")} meta={t("insurance.subtitle")} actions={current === "policies" ? addPolicy : declare} />
@@ -231,7 +264,7 @@ export function InsuranceScreen() {
           />
           {current === "policies" && canArchived && <Switch size="sm" checked={showArchived} onChange={setShowArchived} label={t("insurance.showArchived")} />}
         </div>
-        {!canManage && current === "policies" && <p className="m-0 -mt-2 text-[12.5px] text-ink-4">{t("insurance.readOnly")}</p>}
+        {!canManage && current === "policies" && <p className="m-0 -mt-2 text-[12.5px] text-ink-4">{t("insurance.readOnlyFinance")}</p>}
 
         {current === "policies" ? (
           policies.query.isLoading ? (
@@ -251,7 +284,7 @@ export function InsuranceScreen() {
           ) : (
             <div className="grid items-start gap-4 wide:grid-cols-2">
               {sorted.map((p) => (
-                <PolicyCard key={p.id} p={p} canManage={canManage} onEdit={() => setEditing(p)} onArchive={() => setArchiving(p)} onDeclare={canWrite ? () => setDeclForm({ declaration: null, policyId: p.id }) : undefined} />
+                <PolicyCard key={p.id} p={p} canManage={canManage} onEdit={() => setEditing(p)} onArchive={() => setArchiving(p)} onRestore={() => void restorePolicy(p)} onDeclare={canWrite ? () => setDeclForm({ declaration: null, policyId: p.id }) : undefined} />
               ))}
             </div>
           )
@@ -296,7 +329,13 @@ export function InsuranceScreen() {
           onClose={() => setArchiving(null)}
           label={archiving.policy_no}
           noun={t("insurance.policyNoun")}
-          onConfirm={() => archive.mutateAsync({ id: archiving.id, version: archiving.version })}
+          onConfirm={async () => {
+            try {
+              await archive.mutateAsync({ id: archiving.id, version: archiving.version });
+            } catch (err) {
+              throw insuranceErrorCode(err) ? ie.present(err) : err;
+            }
+          }}
           dependentHref={(d) => (d.subject_type === "claim" ? "/claims" : "/settings/insurance?tab=declarations")}
           onDone={() => setArchiving(null)}
         />

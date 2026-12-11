@@ -59,7 +59,7 @@ import type {
   ScreeningMatch,
 } from "../types";
 import { declarationsSeed, ENTRIES, entryFields, listsSeed, LISTS_NOTICE, policiesSeed, screenedLists, screeningsSeed } from "./fixtures";
-import { partyById } from "./world";
+import { partyById, shipmentById } from "./world";
 
 /* ---------------- state ---------------- */
 
@@ -344,6 +344,19 @@ export function archivePolicy(id: string, ifMatch?: string): void {
   emit("insurance_policy.archived", "insurance_policy", id);
 }
 
+export function restorePolicy(id: string): InsurancePolicy {
+  need("settings:manage", "Only owners and admins manage insurance policies.");
+  const p = db.policies.find((x) => x.id === id) ?? notFound("Insurance policy");
+  if (!p.archived_at) return withUsage(p);
+  if (db.policies.some((x) => x.id !== id && !x.archived_at && x.policy_no.trim().toLowerCase() === p.policy_no.trim().toLowerCase())) {
+    refuse("policy_no_taken", `Policy ${p.policy_no} is already recorded.`);
+  }
+  const next: InsurancePolicy = { ...p, archived_at: null, version: p.version + 1, updated_at: nowIso() };
+  db.policies = db.policies.map((x) => (x.id === id ? next : x));
+  emit("insurance_policy.restored", "insurance_policy", id);
+  return withUsage(next);
+}
+
 /* ---------------- declarations ---------------- */
 
 export function listDeclarations(filters: DeclarationFilters = {}, opts: { cursor?: string | null; limit?: number } = {}): Page<InsuranceDeclaration> {
@@ -386,7 +399,8 @@ export function createDeclaration(body: DeclarationCreate, key?: string): Insura
       policy_id: policy.id,
       policy_no: policy.policy_no,
       shipment_id: body.shipment_id,
-      shipment_ref: body.shipment_ref,
+      // The server derives it from the shipment; the demo does the same from its world.
+      shipment_ref: shipmentById(body.shipment_id)?.ref ?? body.shipment_ref ?? "",
       buyer_name: body.buyer_name,
       origin: body.origin,
       destination: body.destination,
@@ -402,6 +416,8 @@ export function createDeclaration(body: DeclarationCreate, key?: string): Insura
       declared_at: null,
       declared_by_name: null,
       late: false,
+      over_limit: false,
+      over_limit_kind: null,
       cancel_reason: null,
       version: 1,
       archived_at: null,

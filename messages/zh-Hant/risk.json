@@ -435,6 +435,27 @@
       "emptyTitle": "沒有申報",
       "empty": "貨運離港前，請先在你的開口保單下申報。",
       "emptyFiltered": "沒有申報符合這些篩選條件。"
+    },
+    "readOnlyFinance": "只有具備財務權限的人才能新增或更改保單和申報。",
+    "hiddenForRole": "因你的角色而隱藏",
+    "estimate": "估算",
+    "estimateNote": "這是估算值。儲存後將由 EximFlow 的數值取代。",
+    "restorePolicy": "還原保單",
+    "restoredToast": "已還原保單 {no}",
+    "reload": "重新載入",
+    "staleNote": "他人已更改此申報。請重新載入以檢視他人的版本。",
+    "errors": {
+      "policy_terms_mismatch": "保障條款與保單類型不符：海運保單需要海運條款，信用保單需要信用條款。",
+      "policy_currency_mismatch": "請使用保單貨幣。",
+      "policy_no_taken": "另一份保單已使用此保單號。",
+      "policy_in_use": "仍有未結申報或索賠在使用此保單，因此無法以這種方式更改或封存。",
+      "declaration_exists": "此貨運已在此保單下申報。",
+      "policy_not_marine": "申報須在開口海運保險下進行。",
+      "policy_not_valid_on_date": "啟運日期不在保單期限之內。",
+      "freight_required": "請輸入運費：此貿易條款不包括運費。",
+      "declaration_currency_mismatch": "請以保單貨幣申報。",
+      "certificate_no_required": "請輸入保險公司發出的證明書編號。",
+      "declaration_transition_invalid": "此申報目前不可轉為該狀態。"
     }
   },
   "claims": {
