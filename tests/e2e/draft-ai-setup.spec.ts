@@ -43,7 +43,7 @@ test.describe("new product (PRD-02)", () => {
     const dialog = page.getByRole("dialog", { name: "New product" });
     await expect(dialog).toBeVisible();
     const review = await draftFromText(page, dialog.getByRole("button", { name: "Draft with AI", exact: true }), "Sorbitol 70% Solution, technical grade, made in India");
-    const hs = review.getByRole("checkbox", { name: "Use the suggested HS code" });
+    const hs = review.getByRole("checkbox", { name: "Use the suggested HS code", exact: true });
     await expect(hs).not.toBeChecked();
     await expect(review.getByText("2905.44.00 — D-glucitol (sorbitol)")).toBeVisible();
     await hs.check();
@@ -90,6 +90,9 @@ test.describe("company profile (SET-02)", () => {
     await expect(drawer).toBeVisible();
     await drawer.getByRole("textbox", { name: /^Street address/ }).fill("");
     await drawer.getByRole("textbox", { name: /^City/ }).fill("");
+    // Leave the field first: its error banner appears on blur and would move the button between mouse down and up.
+    await drawer.getByRole("textbox", { name: /^City/ }).blur();
+    await expect(drawer.getByRole("alert").filter({ hasText: "need attention" })).toBeVisible();
     const review = await draftFromText(page, drawer.getByRole("button", { name: "Draft with AI", exact: true }), "Plot 14, GIDC Estate, Vadodara 390010");
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(drawer.getByRole("textbox", { name: /^Street address/ })).toHaveValue("Plot 14, GIDC Estate");
