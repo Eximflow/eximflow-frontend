@@ -78,7 +78,7 @@ export function WorkspaceList({ onDone }: { onDone?: () => void }) {
     // Everything cached belongs to the old workspace.
     client.removeQueries();
     // Demo: a person who is not in the other workspace signs in as its owner; say so.
-    const wanted = auth.kind === "demo" && auth.subject && ws.org ? auth.subject : null;
+    const wanted = auth.kind === "demo" && ws.org ? auth.subject : null;
     const fell = wanted && ws.org ? resolveDemoSubject(wanted, ws.org).fellBack : false;
     switchWorkspace(ws);
     router.push("/");

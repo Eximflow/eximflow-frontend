@@ -1,13 +1,31 @@
 /** #60: demo sign-in works for every demo workspace (per-workspace subject prefixes). */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { act, render } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { createElement, useContext } from "react";
 import { afterEach, describe, expect, it } from "vitest";
+import { SessionContext, type SessionValue } from "../session-context";
+import { DemoSession } from "../demo-session";
+import { subjectOfToken } from "../demo";
+import { getAccessToken } from "../token";
+import { readCookie } from "@/lib/theme/config";
 import { mockMe } from "@/lib/api/me/mock";
 import { DEMO_WORKSPACES, currentDemo, setCurrentDemo } from "../demo";
 import { DEMO_SUBJECTS, fakeSubject, resolveDemoSubject } from "../demo-subjects";
 import { demoToken } from "../token";
 
-afterEach(() => setCurrentDemo(null));
+afterEach(() => {
+  setCurrentDemo(null);
+  document.cookie.split(";").forEach((c) => (document.cookie = `${c.split("=")[0]!.trim()}=; path=/; max-age=0`));
+});
+
+function mount(initial?: { subject: null; org: string | null }) {
+  let ctx: SessionValue | null = null;
+  const Probe = () => ((ctx = useContext(SessionContext)), null);
+  render(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(DemoSession, { initial } as { initial: undefined; children: never }, createElement(Probe))));
+  return () => ctx!;
+}
 
 describe("demo workspaces (#60)", () => {
   it("ac1_eu_prefix: Nordhafen owner signs in as demo_eu_owner", () => {
@@ -56,5 +74,45 @@ describe("demo workspaces (#60)", () => {
     expect(DEMO_SUBJECTS).toContain("demo_owner");
     const proxy = readFileSync(join(process.cwd(), "proxy.ts"), "utf8");
     expect(proxy).not.toMatch(/from "react"/);
+  });
+
+  it("signInDemo_resolves_absent_person: cookie, identity and token all agree on the owner", async () => {
+    const session = mount();
+    act(() => session().signInDemo("demo_sales", "org_demo_lakeshore"));
+    expect(readCookie("ef_demo_subject")).toBe("demo_owner");
+    expect(currentDemo()?.identity.subject).toBe("demo_owner");
+    expect(await getAccessToken()).toBe("fake:org_demo_lakeshore:demo_us_owner");
+    expect(session().subject).toBe("demo_owner");
+  });
+
+  it("initial_normalises_cookies: a viewer cookie in Nordhafen becomes the owner everywhere", async () => {
+    document.cookie = "ef_demo_subject=demo_viewer; path=/";
+    document.cookie = "ef_demo_org=org_demo_nordhafen; path=/";
+    const session = mount();
+    expect(session().subject).toBe("demo_owner");
+    expect(readCookie("ef_demo_subject")).toBe("demo_owner");
+    expect(currentDemo()?.identity.subject).toBe("demo_owner");
+    expect(await getAccessToken()).toBe("fake:org_demo_nordhafen:demo_eu_owner");
+  });
+
+  it("mock_me_legal_names: each workspace has its own legal name and fiscal year", () => {
+    const got = DEMO_WORKSPACES.map((w) => {
+      setCurrentDemo("demo_owner", w.org);
+      const t = mockMe().tenant;
+      return [t.legal_name, t.fiscal_year_start_month];
+    });
+    expect(got).toEqual([
+      ["Meridian Exports Private Limited", 4],
+      ["Nordhafen Handel GmbH", 1],
+      ["Harbourline Trading Ltd", 4],
+      ["Lakeshore Industrial Supply Inc.", 1],
+      ["Gulfgate General Trading LLC", 1],
+    ]);
+  });
+
+  it("subjectOfToken is prefix-aware", () => {
+    expect(subjectOfToken("fake:org_demo_nordhafen:demo_eu_ops")).toBe("demo_ops");
+    expect(subjectOfToken("fake:org_demo_meridian:demo_owner")).toBe("demo_owner");
+    expect(subjectOfToken("fake:org_demo_lakeshore:demo_owner")).toBeNull();
   });
 });
