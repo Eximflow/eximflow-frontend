@@ -471,6 +471,8 @@ function recordPresentation(lcId: string, body: PresentationReceivedCreate): Pre
     discrepant: discrepancies.length > 0,
     status: "received",
     approval_id: null,
+    available_balance: null,
+    exceeds_available: false,
     decided_at: null,
     decision_reason: null,
     due_date: null,
