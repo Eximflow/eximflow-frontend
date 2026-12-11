@@ -37,6 +37,12 @@ for (const size of [{ name: "desktop", width: 1440, height: 900 }, { name: "390 
       }).toPass();
       await composer(page).fill("What could miss the vessel this week?");
       await noHorizontalScroll(page);
+      // targets are at least 44 px tall on a phone
+      if (size.width < 768) {
+        for (const target of [language(page).locator(".."), page.getByRole("button", { name: "Ask", exact: true })]) {
+          expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        }
+      }
       await composer(page).press("Enter");
       await expect(page.getByText("[Answer in Hindi]").first()).toBeVisible();
       await noHorizontalScroll(page);
@@ -61,6 +67,7 @@ for (const size of [{ name: "desktop", width: 1440, height: 900 }, { name: "390 
       await page.goto("/purser?c=new");
       await page.getByRole("button", { name: "Speak your question", exact: true }).filter({ visible: true }).click();
       await expect(composer(page)).toHaveValue("Where is EXP-0418");
+      if (size.width < 768) expect((await page.getByRole("button", { name: "Speak your question", exact: true }).boundingBox())!.height).toBeGreaterThanOrEqual(44);
       await expect(page.getByRole("link", { name: /Open EXP-/ })).toHaveCount(0);
       await noHorizontalScroll(page);
     });

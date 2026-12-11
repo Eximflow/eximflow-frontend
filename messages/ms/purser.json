@@ -52,7 +52,6 @@
     "offline": "Anda luar talian. Tanya semula apabila anda kembali dalam talian.",
     "voice": {
       "start": "Sebut soalan anda",
-      "stop": "Berhenti mendengar",
       "listening": "Sedang mendengar",
       "stopped": "Dihentikan",
       "blocked": "Akses mikrofon disekat. Benarkannya dalam pelayar anda untuk menyebut soalan anda.",

@@ -52,7 +52,6 @@
     "offline": "Você está offline. Pergunte de novo quando voltar a se conectar.",
     "voice": {
       "start": "Fale sua pergunta",
-      "stop": "Parar de ouvir",
       "listening": "Ouvindo",
       "stopped": "Parado",
       "blocked": "O acesso ao microfone está bloqueado. Permita no navegador para falar sua pergunta.",

@@ -52,7 +52,6 @@
     "offline": "Estás sin conexión. Vuelve a preguntar cuando recuperes la conexión.",
     "voice": {
       "start": "Di tu pregunta",
-      "stop": "Dejar de escuchar",
       "listening": "Escuchando",
       "stopped": "Detenido",
       "blocked": "El acceso al micrófono está bloqueado. Permítelo en tu navegador para dictar tu pregunta.",

@@ -152,10 +152,11 @@ export function registerPurserMocks(): void {
     if (problem === "empty") throw validationError({ content: "Ask a question." });
     if (problem === "tooLong" || content.length > 4000) throw validationError({ content: "Keep questions under 4,000 characters." });
     let c = find(path!.conversation_id);
-    if (c.status === "archived") throw conflict("conversation_archived", "This conversation is archived. Restore it to keep asking.");
+    // backend order: not-for-role 403 (not modelled here) → unsupported language 422 → archived 409
     if (language && !isAnswerLanguage(language)) {
-      throw mockError(422, "Purser can't answer in that language yet.", { code: "answer_language_unsupported", supported: ANSWER_LANGUAGE_CODES }, "Unprocessable");
+      throw mockError(422, "Purser can't answer in that language yet.", { code: "answer_language_unsupported", supported: [...ANSWER_LANGUAGE_CODES].sort() }, "Unprocessable");
     }
+    if (c.status === "archived") throw conflict("conversation_archived", "This conversation is archived. Restore it to keep asking.");
     const allowlist = activeAllowlist(c.skill_id);
     const actor = mockActor();
     const now = new Date().toISOString();

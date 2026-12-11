@@ -182,7 +182,7 @@ export function useAsk(conversationId: string | null) {
     setLive(null);
   }, []);
 
-  return { send, sendTo, stop, live, stopped, pending: mutation.isPending, error: mutation.error, reset: mutation.reset, asking: mutation.isPending ? (mutation.variables ?? null) : null, lastAsked: mutation.variables?.content ?? null, lastAnswerLanguage: mutation.variables?.answerLanguage ?? null };
+  return { send, sendTo, stop, live, stopped, pending: mutation.isPending, error: mutation.error, reset: mutation.reset, asking: mutation.isPending ? (mutation.variables ?? null) : null, lastAsked: mutation.variables?.content ?? null };
 }
 
 /** The thread as view models: stored messages (detail) merged with the optimistic question. */

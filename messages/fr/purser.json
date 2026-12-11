@@ -52,7 +52,6 @@
     "offline": "Vous êtes hors ligne. Posez à nouveau votre question une fois reconnecté.",
     "voice": {
       "start": "Dicter votre question",
-      "stop": "Arrêter l’écoute",
       "listening": "Écoute en cours",
       "stopped": "Arrêté",
       "blocked": "L’accès au micro est bloqué. Autorisez-le dans votre navigateur pour dicter votre question.",

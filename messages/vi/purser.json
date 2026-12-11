@@ -52,7 +52,6 @@
     "offline": "Bạn đang ngoại tuyến. Hỏi lại khi có mạng.",
     "voice": {
       "start": "Nói câu hỏi của bạn",
-      "stop": "Dừng nghe",
       "listening": "Đang nghe",
       "stopped": "Đã dừng",
       "blocked": "Quyền truy cập micrô đang bị chặn. Hãy cho phép trong trình duyệt để nói câu hỏi của bạn.",

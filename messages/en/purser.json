@@ -52,7 +52,6 @@
     "offline": "You're offline. Ask again when you're back online.",
     "voice": {
       "start": "Speak your question",
-      "stop": "Stop listening",
       "listening": "Listening",
       "stopped": "Stopped",
       "blocked": "Microphone access is blocked. Allow it in your browser to speak your question.",

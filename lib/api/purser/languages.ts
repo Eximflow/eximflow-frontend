@@ -58,6 +58,7 @@ export function toAnswerLanguage(tag: string | null | undefined): AnswerLanguage
 
 /** The tag for `SpeechRecognition.lang`: `hi-IN`, `gu-IN`… for Indian languages, the plain code otherwise. */
 export function speechTag(code: AnswerLanguage): string {
+  if (code === "zh") return "zh-CN";
   return INDIAN.has(code) ? `${code}-IN` : code;
 }
 
@@ -118,9 +119,14 @@ export function resetAnswerLanguageCache(): void {
   listeners.forEach((l) => l());
 }
 
-/** The speech tag when no answer language is picked: the UI (profile) language, else the browser's. */
-export function fallbackSpeechTag(locale: string | null | undefined, browser?: string | null): string {
-  const tag = locale?.trim();
+/** Languages written without spaces between words: transcripts are joined as they are. */
+export function isSpacelessLanguage(tag: string): boolean {
+  return /^(zh|ja|th)(-|$)/i.test(tag);
+}
+
+/** The speech tag when no answer language is picked: the profile language, else the UI language, else the browser's. */
+export function fallbackSpeechTag(profile: string | null | undefined, locale: string | null | undefined, browser?: string | null): string {
+  const tag = profile?.trim() || locale?.trim();
   if (tag === "zh-Hans") return "zh-CN";
   if (tag === "zh-Hant") return "zh-TW";
   if (tag) {

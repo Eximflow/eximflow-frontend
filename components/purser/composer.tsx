@@ -5,7 +5,8 @@ import { cn } from "@/lib/cn";
 import { formatNumber } from "@/lib/format";
 import { useLocale, useT } from "@/lib/i18n";
 import { MAX_QUESTION_LENGTH, validateQuestion } from "@/lib/api/purser";
-import { fallbackSpeechTag, speechTag } from "@/lib/api/purser/languages";
+import { useOp } from "@/lib/api/core/hooks";
+import { fallbackSpeechTag, isSpacelessLanguage, speechTag } from "@/lib/api/purser/languages";
 import { IconArrowUp } from "@/components/ui/icons";
 import { AnswerLanguagePicker, onAnswerLanguageRejected, useAnswerLanguage } from "./answer-language";
 import { useSpeechInput } from "./voice-input";
@@ -17,7 +18,7 @@ const IconMic = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
-const join = (text: string, more: string) => (text && !/\s$/.test(text) ? `${text} ${more}` : `${text}${more}`);
+const join = (text: string, more: string, spaceless = false) => (text && !spaceless && !/\s$/.test(text) ? `${text} ${more}` : `${text}${more}`);
 
 export interface ComposerHandle {
   focus: () => void;
@@ -57,14 +58,16 @@ export const Composer = forwardRef<ComposerHandle, { onAsk: (text: string) => bo
     const locale = useLocale();
     const [language] = useAnswerLanguage();
     const [languageNote, setLanguageNote] = useState(false);
-    const lang = language ? speechTag(language) : fallbackSpeechTag(locale, typeof navigator === "undefined" ? null : navigator.language);
-    const speech = useSpeechInput({ lang, onFinal: useCallback((heard: string) => setText((cur) => join(cur, heard)), []) });
+    const me = useOp("me", undefined, { staleTime: 5 * 60_000 });
+    const lang = language ? speechTag(language) : fallbackSpeechTag(me.data?.language, locale, typeof navigator === "undefined" ? null : navigator.language);
+    const spaceless = isSpacelessLanguage(lang);
+    const speech = useSpeechInput({ lang, onFinal: useCallback((heard: string) => setText((cur) => join(cur, heard, spaceless)), [spaceless]) });
     const micOff = !!blocked || !!streaming;
-    const { listening, stop: stopSpeech, clearProblem } = speech;
+    const { listening, cancel: cancelSpeech, clearProblem } = speech;
 
     useEffect(() => {
-      if (micOff && listening) stopSpeech();
-    }, [micOff, listening, stopSpeech]);
+      if (micOff && listening) cancelSpeech();
+    }, [micOff, listening, cancelSpeech]);
 
     useImperativeHandle(ref, () => ({
       focus: () => area.current?.focus(),
@@ -92,16 +95,21 @@ export const Composer = forwardRef<ComposerHandle, { onAsk: (text: string) => bo
 
     const submit = async () => {
       if (streaming || blocked) return;
-      stopSpeech();
+      // Words still grey (not final) are part of the question; then nothing more may arrive from the recognition.
+      const full = speech.interim ? join(text, speech.interim, spaceless) : text;
+      cancelSpeech();
       setLanguageNote(false);
-      const p = validateQuestion(text);
+      const p = validateQuestion(full);
       setProblem(p);
-      if (p) return;
-      const ok = await onAsk(text.trim());
+      if (p) {
+        setText(full);
+        return;
+      }
+      const ok = await onAsk(full.trim());
       if (ok !== false) setText("");
     };
 
-    const shown = speech.interim ? join(text, speech.interim) : text;
+    const shown = speech.interim ? join(text, speech.interim, spaceless) : text;
     const near = text.length > MAX_QUESTION_LENGTH * 0.8;
     const hintId = `${id}-hint`;
     return (
@@ -159,7 +167,7 @@ export const Composer = forwardRef<ComposerHandle, { onAsk: (text: string) => bo
                 speech.toggle();
               }}
               disabled={micOff}
-              aria-label={listening ? t("composer.voice.stop") : t("composer.voice.start")}
+              aria-label={t("composer.voice.start")}
               aria-pressed={listening}
               className={cn(
                 "press flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-line bg-panel text-ink-2 hover:bg-subtle disabled:opacity-40 max-md:size-11 pointer-coarse:size-11",
@@ -182,7 +190,7 @@ export const Composer = forwardRef<ComposerHandle, { onAsk: (text: string) => bo
           ) : (
             <button
               type="submit"
-              disabled={!text.trim() || !!blocked}
+              disabled={!shown.trim() || !!blocked}
               aria-label={t("composer.send")}
               className="press flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-ink text-on-ink transition-opacity hover:bg-ink-2 disabled:opacity-30 max-md:size-11 pointer-coarse:size-11"
             >

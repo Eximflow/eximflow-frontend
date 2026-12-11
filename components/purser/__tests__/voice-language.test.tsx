@@ -7,6 +7,9 @@ import { resetMockGates } from "@/lib/api/me";
 import { isNotForRoleError, purserApi, resetPurserMock } from "@/lib/api/purser";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { ANSWER_LANGUAGE_STORAGE_KEY, getAnswerLanguage, resetAnswerLanguageCache, setAnswerLanguage } from "@/lib/api/purser/languages";
+import { PurserNotForRole } from "@/components/ai-assist/ai-settings/purser-not-for-role";
+import { opKey } from "@/lib/api/core/ops";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Composer } from "../composer";
 import { usePurserChat } from "../use-purser-chat";
 
@@ -24,6 +27,9 @@ class FakeRecognition {
   continuous = true;
   started = 0;
   stopped = 0;
+  aborted = 0;
+  /** What a real engine may still deliver when asked to stop: a final result for the words it was hearing. */
+  finalOnStop: string | null = null;
   onresult: ((e: unknown) => void) | null = null;
   onerror: ((e: { error: string }) => void) | null = null;
   onend: (() => void) | null = null;
@@ -35,9 +41,12 @@ class FakeRecognition {
   }
   stop() {
     this.stopped += 1;
+    if (this.finalOnStop) this.say({ transcript: this.finalOnStop, isFinal: true });
     this.onend?.();
   }
-  abort() {}
+  abort() {
+    this.aborted += 1;
+  }
   say(...heard: Heard[]) {
     const results = heard.map((h) => Object.assign([{ transcript: h.transcript }], { isFinal: h.isFinal }));
     this.onresult?.({ resultIndex: 0, results });
@@ -83,7 +92,7 @@ describe("voice input", () => {
     expect(rec.lang).toBe("en");
     expect(rec.interimResults).toBe(true);
     expect(rec.continuous).toBe(false);
-    expect(screen.getByRole("button", { name: "Stop listening" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "Speak your question" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("status").textContent).toBe("Listening");
 
     act(() => rec.say({ transcript: "where is EXP-04", isFinal: false }));
@@ -95,7 +104,7 @@ describe("voice input", () => {
     expect(box().className).not.toMatch(/(^| )text-ink-4/);
     expect(onAsk).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Stop listening" }));
+    fireEvent.click(screen.getByRole("button", { name: "Speak your question" }));
     expect(rec.stopped).toBe(1);
     expect(screen.getByRole("button", { name: "Speak your question" }).getAttribute("aria-pressed")).toBe("false");
     expect(screen.getByRole("status").textContent).toBe("Stopped");
@@ -111,6 +120,53 @@ describe("voice input", () => {
     renderComposer();
     fireEvent.click(await screen.findByRole("button", { name: "Speak your question" }));
     expect(FakeRecognition.last!.lang).toBe("hi-IN");
+  });
+
+  it("Ask while listening sends the grey words too and nothing arrives afterwards", async () => {
+    withSpeech();
+    const onAsk = renderComposer();
+    fireEvent.click(await screen.findByRole("button", { name: "Speak your question" }));
+    const rec = FakeRecognition.last!;
+    rec.finalOnStop = "where is EXP-0418 now";
+    act(() => rec.say({ transcript: "where is EXP-0418", isFinal: false }));
+    fireEvent.click(screen.getByRole("button", { name: "Ask" }));
+    await waitFor(() => expect(onAsk).toHaveBeenCalledWith("where is EXP-0418"));
+    expect(rec.aborted).toBe(1);
+    expect(rec.stopped).toBe(0);
+    // a late result from the engine is ignored: the box stays empty
+    act(() => rec.say({ transcript: "late words", isFinal: true }));
+    await waitFor(() => expect(box().value).toBe(""));
+    expect(screen.getByRole("button", { name: "Speak your question" }).getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("listens in the profile language when Automatic, then the UI language", async () => {
+    withSpeech();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    qc.setQueryData(opKey("me"), { language: "hi" });
+    render(
+      <QueryClientProvider client={qc}>
+        <Composer onAsk={() => true} />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Speak your question" }));
+    expect(FakeRecognition.last!.lang).toBe("hi-IN");
+  });
+
+  it("ac2_mic_disabled_offline", async () => {
+    withSpeech();
+    Object.defineProperty(window.navigator, "onLine", { configurable: true, get: () => false });
+    renderComposer();
+    act(() => {
+      window.dispatchEvent(new Event("offline"));
+    });
+    try {
+      expect((await screen.findByRole("button", { name: "Speak your question" })).hasAttribute("disabled")).toBe(true);
+    } finally {
+      delete (window.navigator as unknown as Record<string, unknown>).onLine;
+      act(() => {
+        window.dispatchEvent(new Event("online"));
+      });
+    }
   });
 
   it("ac2_mic_hidden_or_blocked", async () => {
@@ -178,10 +234,10 @@ function Harness() {
       <Composer onAsk={(text) => chat.ask(text)} onStop={chat.stop} streaming={chat.streaming} />
       {chat.error ? (
         <p data-testid="failure">
-          {isNotForRoleError(chat.error) ? "role: " : ""}
           {(chat.error as Error).message}
         </p>
       ) : null}
+      {isNotForRoleError(chat.error) ? <PurserNotForRole /> : null}
     </>
   );
 }
@@ -260,7 +316,8 @@ describe("answer language", () => {
     render(<Harness />, { wrapper: Providers });
     fireEvent.change(box(), { target: { value: "hello" } });
     fireEvent.click(screen.getByRole("button", { name: "Ask" }));
-    await waitFor(() => expect(screen.getByTestId("failure").textContent).toContain("role: "));
+    await waitFor(() => expect(screen.getByTestId("failure").textContent).toBe("Purser isn't turned on for your role."));
+    expect(screen.getByTestId("purser-not-for-role")).toBeTruthy();
     await new Promise((r) => setTimeout(r, 50));
     expect(posts(calls)).toHaveLength(1);
   });

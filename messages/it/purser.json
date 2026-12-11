@@ -52,7 +52,6 @@
     "offline": "È offline. Riprovi quando torna online.",
     "voice": {
       "start": "Detti la sua domanda",
-      "stop": "Interrompi l'ascolto",
       "listening": "In ascolto",
       "stopped": "Interrotto",
       "blocked": "L'accesso al microfono è bloccato. Lo consenta nel browser per dettare la domanda.",

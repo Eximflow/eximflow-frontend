@@ -52,7 +52,6 @@
     "offline": "Çevrimdışısınız. Yeniden çevrimiçi olduğunuzda tekrar sorun.",
     "voice": {
       "start": "Sorunuzu söyleyin",
-      "stop": "Dinlemeyi durdur",
       "listening": "Dinleniyor",
       "stopped": "Durduruldu",
       "blocked": "Mikrofon erişimi engellendi. Sorunuzu sesli söylemek için tarayıcınızda izin verin.",

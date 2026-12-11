@@ -50,6 +50,8 @@ export interface SpeechInput {
   status: "" | "listening" | "stopped";
   start: () => void;
   stop: () => void;
+  /** Drop the recognition at once: nothing more is delivered (after Ask, or when the mic is switched off). */
+  cancel: () => void;
   toggle: () => void;
   clearProblem: () => void;
 }
@@ -132,8 +134,19 @@ export function useSpeechInput({ lang, onFinal }: { lang: string; onFinal: (text
     rec.current?.stop();
   }, []);
 
+  const cancel = useCallback(() => {
+    const r = rec.current;
+    if (!r) return;
+    r.onresult = r.onerror = r.onend = null;
+    rec.current = null;
+    r.abort();
+    setListening(false);
+    setInterim("");
+    setStatus("stopped");
+  }, []);
+
   const toggle = useCallback(() => (rec.current ? stop() : start()), [start, stop]);
   const clearProblem = useCallback(() => setProblem(null), []);
 
-  return { supported, listening, interim, problem, status, start, stop, toggle, clearProblem };
+  return { supported, listening, interim, problem, status, start, stop, cancel, toggle, clearProblem };
 }

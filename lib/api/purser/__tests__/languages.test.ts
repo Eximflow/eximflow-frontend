@@ -21,10 +21,14 @@ describe("answer languages", () => {
     expect(speechTag("hi")).toBe("hi-IN");
     expect(speechTag("gu")).toBe("gu-IN");
     expect(speechTag("de")).toBe("de");
-    expect(fallbackSpeechTag("hi", "en-GB")).toBe("hi-IN");
-    expect(fallbackSpeechTag("pt-BR", "en-GB")).toBe("pt-BR");
-    expect(fallbackSpeechTag("zh-Hans")).toBe("zh-CN");
-    expect(fallbackSpeechTag(null, "en-GB")).toBe("en-GB");
+    expect(speechTag("zh")).toBe("zh-CN");
+    // profile language first, then the UI language, then the browser's
+    expect(fallbackSpeechTag("hi", "en", "en-GB")).toBe("hi-IN");
+    expect(fallbackSpeechTag(null, "hi", "en-GB")).toBe("hi-IN");
+    expect(fallbackSpeechTag(null, "pt-BR", "en-GB")).toBe("pt-BR");
+    expect(fallbackSpeechTag(null, "zh-Hans")).toBe("zh-CN");
+    expect(fallbackSpeechTag(null, null, "en-GB")).toBe("en-GB");
+    expect(fallbackSpeechTag(null, null, null)).toBe("en");
     expect(toAnswerLanguage("hi-IN")).toBe("hi");
     expect(toAnswerLanguage("xx")).toBeNull();
   });

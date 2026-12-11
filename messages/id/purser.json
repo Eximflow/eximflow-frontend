@@ -52,7 +52,6 @@
     "offline": "Anda sedang luring. Tanyakan lagi saat Anda sudah tersambung.",
     "voice": {
       "start": "Ucapkan pertanyaan Anda",
-      "stop": "Berhenti mendengarkan",
       "listening": "Mendengarkan",
       "stopped": "Dihentikan",
       "blocked": "Akses mikrofon diblokir. Izinkan di peramban Anda untuk mengucapkan pertanyaan.",
