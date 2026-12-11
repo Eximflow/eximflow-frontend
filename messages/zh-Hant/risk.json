@@ -73,7 +73,7 @@
       "screenNow": "立即篩查",
       "clear": "排除相符項目",
       "confirm": "確認相符項目",
-      "viewEntry": "查看名單紀錄",
+      "viewEntry": "查看名單記錄",
       "screenParty": "篩查客戶及夥伴",
       "authorise": "批准交易"
     },
@@ -88,10 +88,10 @@
       "clearedToast": "已排除相符項目。{party} 不再因此被扣留。",
       "confirmedToast": "已為 {party} 確認相符項目。請決定交易如何處理。",
       "authoriseTitle": "批准此交易",
-      "authoriseHelp": "此即名單所列的客戶及夥伴，但此交易獲准進行（持有牌照、一般牌照，或貨物不受有關措施限制）。此客戶及夥伴的扣留將被解除。",
+      "authoriseHelp": "此即名單所列的客戶及夥伴，但此交易獲准進行（持有許可證、一般許可證，或貨物不受有關措施限制）。此客戶及夥伴的扣留將被解除。",
       "authorisedToast": "已為 {party} 批准交易。扣留已解除。",
-      "referenceLabel": "牌照或法律依據",
-      "referenceHelp": "准許此交易的牌照編號、一般牌照或法律意見。"
+      "referenceLabel": "許可證或法律依據",
+      "referenceHelp": "准許此交易的許可證編號、一般許可證或法律意見。"
     },
     "hold": {
       "title": "因篩查而扣留",
@@ -105,23 +105,23 @@
       "latestOnly": "每個客戶及夥伴的最新篩查"
     },
     "summary": {
-      "pending": "{count, plural, one {# 項相符項目待決定} other {# 項相符項目待決定}}",
-      "held": "{count, plural, one {# 個客戶及夥伴被扣留} other {# 個客戶及夥伴被扣留}}",
+      "pending": "{count, plural, other {# 項相符項目待決定}}",
+      "held": "{count, plural, other {# 個客戶及夥伴被扣留}}",
       "pendingLabel": "待決定的相符項目",
       "pendingHint": "這些客戶及夥伴的訂單及文件已被扣留",
       "noneHint": "沒有扣留中的項目",
       "heldLabel": "被扣留的客戶及夥伴",
       "heldHint": "直至每項相符項目被排除或確認為止",
       "monthLabel": "最近 30 天的篩查",
-      "monthHint": "紀錄中有 {clear} 項無匹配"
+      "monthHint": "記錄中有 {clear} 項無匹配"
     },
-    "empty": "尚未有篩查紀錄。新增客戶及夥伴時，以及名單每次更新時，都會進行篩查。",
+    "empty": "尚未有篩查記錄。新增客戶及夥伴時，以及名單每次更新時，都會進行篩查。",
     "noPermission": "只有擁有人或財務人員可以決定相符項目。",
     "issues": {
       "decision_required": "請選擇此項是否為名單所列的客戶及夥伴。",
       "reason_too_short": "請至少以 10 個字元說明原因，以便覆核人員日後跟進。",
       "already_decided": "此相符項目已有人作出決定。",
-      "authorisation_reference_required": "請輸入准許此交易的牌照或法律依據。"
+      "authorisation_reference_required": "請輸入准許此交易的許可證或法律依據。"
     },
     "noun": "篩查",
     "col": {
@@ -137,7 +137,7 @@
       "by": "篩查人",
       "confirmed": "已確認"
     },
-    "listsCount": "{count, plural, one {# 份名單} other {# 份名單}}",
+    "listsCount": "{count, plural, other {# 份名單}}",
     "noMatches": "沒有相符項目",
     "noMatchesLong": "所有名單上均沒有可能的相符項目。",
     "pendingOf": "{count} 項中有 {pending} 項待決定",
@@ -149,7 +149,7 @@
     },
     "allClearTitle": "沒有待決定的項目",
     "allClearBody": "所有可能的相符項目均已排除或確認。新增客戶及夥伴或名單更新時，新的相符項目會在此顯示。",
-    "emptyFiltered": "沒有篩查紀錄符合這些篩選條件。",
+    "emptyFiltered": "沒有篩查記錄符合這些篩選條件。",
     "listsUpdated": "名單最近更新",
     "screenDialog": {
       "title": "篩查客戶及夥伴",
@@ -157,7 +157,7 @@
       "partyRequired": "請選擇要篩查的客戶及夥伴。",
       "placeholder": "搜尋客戶及夥伴",
       "clearToast": "{party} 在所有名單上均無匹配",
-      "matchToast": "{party}：{count, plural, =0 {可能的相符項目，已決定} one {# 項相符項目待決定} other {# 項相符項目待決定}}"
+      "matchToast": "{party}：{count, plural, =0 {可能的相符項目，已決定} other {# 項相符項目待決定}}"
     },
     "matchLabel": "{name}，相似度 {score}%",
     "compare": {
@@ -173,7 +173,7 @@
     "decidedBy": "{status}，由 {name} 決定 · {when}",
     "namesScreened": "已篩查名稱",
     "matchesTitle": "可能的相符項目",
-    "matchesCount": "{count, plural, one {# 項可能的相符項目} other {# 項可能的相符項目}}",
+    "matchesCount": "{count, plural, other {# 項可能的相符項目}}",
     "drawerTitle": "篩查",
     "drawerSubtitle": "篩查於 {when}",
     "decidingFor": "決定：{name}",
@@ -184,15 +184,15 @@
       "title": "已確認相符",
       "body": "{party} 為已確認的相符項目。在擁有人批准交易前，訂單及文件會繼續被扣留。"
     },
-    "confirmedOf": "{count, plural, one {# 項已確認} other {# 項已確認}}",
-    "entryRef": "名單紀錄編號",
+    "confirmedOf": "{count, plural, other {# 項已確認}}",
+    "entryRef": "名單記錄編號",
     "subList": "子名單",
     "listsPanel": {
       "title": "已用作篩查的名單",
       "on": "開",
       "off": "關",
-      "licenceUnverified": "牌照未經核實",
-      "version": "版本 {version} · {count, plural, one {# 項紀錄} other {# 項紀錄}}",
+      "licenceUnverified": "許可證未經核實",
+      "version": "版本 {version} · {count, plural, other {# 項記錄}}",
       "noVersion": "尚未載入",
       "source": "發布機構檔案"
     },
@@ -319,14 +319,14 @@
     "period": "期間",
     "pct": "{value}%",
     "pctOfInsured": "投保價值的 {value}%",
-    "days": "{count, plural, one {# 天} other {# 天}}",
-    "daysAfterDeparture": "{count, plural, one {啟運後 # 天} other {啟運後 # 天}}",
+    "days": "{count, plural, other {# 天}}",
+    "daysAfterDeparture": "{count, plural, other {啟運後 # 天}}",
     "beforeDeparture": "啟運前",
     "declareWithinLabel": "申報期限",
     "none": "無",
     "usageLabel": "已用全年限額",
     "remainingLine": "本期尚餘保額 {amount}",
-    "counts": "{declarations, plural, =0 {沒有申報} one {# 項申報} other {# 項申報}} · {claims, plural, =0 {沒有未決索償} one {# 項未決索償} other {# 項未決索償}}",
+    "counts": "{declarations, plural, =0 {沒有申報} other {# 項申報}} · {claims, plural, =0 {沒有未決索償} other {# 項未決索償}}",
     "lateShort": "逾期",
     "kindHelp": {
       "marine_open": "涵蓋你在期間內申報的每批貨運，直至其限額為止。",
@@ -639,8 +639,8 @@
     "railLabel": "索償進度",
     "deadlinesTitle": "期限",
     "noDeadlines": "沒有未完成的期限。",
-    "daysLeft": "{count, plural, =0 {今天} one {尚餘 # 天} other {尚餘 # 天}}",
-    "daysPast": "{count, plural, one {已逾 # 天} other {已逾 # 天}}",
+    "daysLeft": "{count, plural, =0 {今天} other {尚餘 # 天}}",
+    "daysPast": "{count, plural, other {已逾 # 天}}",
     "timeBarredBanner": "已超過時效。此索償不可再提交；請撤回或封存。",
     "settlementApproved": "賠付已批准。索償已結清。",
     "settlementRejected": "賠付已拒絕。索償回復為已達成協議。",
@@ -681,13 +681,13 @@
       "currency": "貨幣"
     },
     "summary": {
-      "againstUs": "{count, plural, =0 {針對我方的未決索償} one {# 項針對我方的未決索償} other {# 項針對我方的未決索償}}",
-      "filedByUs": "{count, plural, =0 {未決，由我方提出} one {# 項未決，由我方提出} other {# 項未決，由我方提出}}",
+      "againstUs": "{count, plural, =0 {針對我方的未決索償} other {# 項針對我方的未決索償}}",
+      "filedByUs": "{count, plural, =0 {未決，由我方提出} other {# 項未決，由我方提出}}",
       "exposureHint": "按貨幣列出，可能令我方蒙受的損失",
       "receivableHint": "按貨幣列出，可能收回的款項",
       "recovered": "今年已追回",
       "recoveredHint": "來自保險公司、承運人及供應商",
-      "timeBarSoon": "{count, plural, one {# 項時效於 30 天內屆滿} other {# 項時效於 30 天內屆滿}}",
+      "timeBarSoon": "{count, plural, other {# 項時效於 30 天內屆滿}}",
       "none": "無"
     },
     "agree": {
@@ -808,16 +808,16 @@
     "reasonShort": "請至少以 {min} 個字元說明原因。",
     "clearFilters": "清除篩選條件",
     "downloadCsv": "下載 CSV",
-    "fixFields": "{count, plural, one {# 個欄位需要處理} other {# 個欄位需要處理}}"
+    "fixFields": "{count, plural, other {# 個欄位需要處理}}"
   },
   "exportLicences": {
-    "title": "出口牌照",
-    "subtitle": "受管制貨品的牌照：結餘、有效期、准許的國家及最終用戶。",
-    "noun": "出口牌照",
-    "one": "出口牌照",
-    "emptyTitle": "尚未有出口牌照",
-    "emptyBody": "為受管制貨品記錄的牌照會在此顯示，並列出每份牌照的剩餘額度。",
-    "number": "牌照",
+    "title": "出口許可證",
+    "subtitle": "受管制貨品的許可證：結餘、有效期、准許的國家及最終用戶。",
+    "noun": "出口許可證",
+    "one": "出口許可證",
+    "emptyTitle": "尚未有出口許可證",
+    "emptyBody": "為受管制貨品記錄的許可證會在此顯示，並列出每份許可證的剩結餘度。",
+    "number": "許可證",
     "regime": "管制清單",
     "authority": "發牌機構",
     "kindLabel": "類別",
@@ -853,7 +853,7 @@
     "anyEndUser": "不限指定最終用戶",
     "tabs": {
       "overview": "概覽",
-      "drawdowns": "動用紀錄",
+      "drawdowns": "動用記錄",
       "statements": "最終用戶聲明"
     },
     "drawdown": {
@@ -864,8 +864,8 @@
       "source": "來源",
       "reversed": "已撤銷：{reason}",
       "emptyTitle": "尚未動用任何額度",
-      "emptyBody": "使用此牌照的貨運會列於此處。",
-      "caption": "此牌照的動用紀錄"
+      "emptyBody": "使用此許可證的貨運會列於此處。",
+      "caption": "此許可證的動用記錄"
     },
     "statement": {
       "add": "新增聲明",
@@ -887,15 +887,15 @@
       "until": "有效至 {date}",
       "document": "已簽署聲明",
       "emptyTitle": "沒有最終用戶聲明",
-      "emptyBody": "請為此牌照涵蓋的每位最終用戶上載簽署的聲明。",
+      "emptyBody": "請為此許可證涵蓋的每位最終用戶上載簽署的聲明。",
       "expired": "已過期",
       "uploadLabel": "最終用戶聲明 {number}",
       "removeTitle": "移除此聲明？",
-      "removeBody": "聲明會與牌照分離。文件會保留於最終用戶的記錄內。",
+      "removeBody": "聲明會與許可證分離。文件會保留於最終用戶的記錄內。",
       "removeConfirm": "移除聲明"
     },
     "linkCard": {
-      "title": "出口牌照",
+      "title": "出口許可證",
       "body": "受管制貨品的結餘、有效期及最終用戶聲明。"
     }
   }

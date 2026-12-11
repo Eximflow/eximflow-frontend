@@ -7,7 +7,7 @@
     "scrips": "關稅抵免憑證",
     "licences": "許可證",
     "compliance": "合規日曆",
-    "label": "收益",
+    "label": "出口收匯",
     "register": "登記冊",
     "requests": "延期及撇賬",
     "incentivesLabel": "獎勵計劃及許可證",
@@ -42,11 +42,11 @@
     "realisedOn": "收匯日期",
     "progress": "進度",
     "next": "下一步：{stage}",
-    "daysLeft": "{count, plural, one {剩餘 # 天} other {剩餘 # 天}}",
-    "daysPast": "{count, plural, one {已過 # 天} other {已過 # 天}}",
+    "daysLeft": "{count, plural, other {剩餘 # 天}}",
+    "daysPast": "{count, plural, other {已過 # 天}}",
     "emptyTitle": "沒有待收匯項目",
     "emptyBody": "付款與出口發票配對後，便會開始收匯。",
-    "forOneInvoice": "顯示一張發票的收匯紀錄。",
+    "forOneInvoice": "顯示一張發票的收匯記錄。",
     "showAll": "顯示全部",
     "openInvoice": "開啟發票",
     "recordFor": "發票 {invoice}",
@@ -111,11 +111,11 @@
     "port": "港口",
     "removeLine": "移除此行",
     "addLine": "新增一行",
-    "leftToMap": "待配對餘額",
+    "leftToMap": "待配對結餘",
     "mapConfirm": "配對匯款",
     "mappedToast": "已配對匯款",
     "unmapTitle": "撤銷與{target}的配對？",
-    "unmapBody": "金額會回到匯款的可用餘額。",
+    "unmapBody": "金額會回到匯款的可用結餘。",
     "unmapReason": "你為何撤銷配對？"
   },
   "certificate": {
@@ -154,7 +154,7 @@
     "formats": "簽發機構提供的 CSV 或 Excel 匯出檔",
     "change": "選擇其他檔案",
     "uploadConfirm": "上載並配對",
-    "resultRows": "{rows, plural, one {已讀取 # 行} other {已讀取 # 行}}",
+    "resultRows": "{rows, plural, other {已讀取 # 行}}",
     "needsPerson": "留給人手處理",
     "line": "第 {n} 行",
     "enterTitle": "輸入{name}編號",
@@ -272,7 +272,7 @@
     "shipment": "貨運",
     "openShipment": "開啟貨運",
     "blockers": "阻礙因素",
-    "moreBlockers": "{count, plural, one {另有 # 項} other {另有 # 項}}",
+    "moreBlockers": "{count, plural, other {另有 # 項}}",
     "drafted": "已草擬",
     "quick": {
       "waiting": "等待收款"
@@ -294,7 +294,7 @@
     "updateTitle": "{programme} · {ref}",
     "save": "儲存索償",
     "saved": "索償已儲存：{status}",
-    "blockersTitle": "{count, plural, one {# 項因素令此索償受阻} other {# 項因素令此索償受阻}}",
+    "blockersTitle": "{count, plural, other {# 項因素令此索償受阻}}",
     "openAmendment": "開啟更正申請",
     "askBrokerHint": "請報關行修改報關單，然後更新以下資料。",
     "statusComputedHint": "可索償及受阻狀態，會按阻礙因素自動判斷。",
@@ -307,11 +307,11 @@
     "notes": "備註",
     "fields": {
       "rodtep_claimed": "已提交 RoDTEP 申報",
-      "drawback_claimed": "已按退稅提交",
+      "drawback_claimed": "已按退還關稅申報",
       "egm_filed": "已提交出口總艙單",
       "invoice_value": "已申報發票價值",
       "invoice_currency": "已申報發票貨幣",
-      "drawback_sr_no": "退稅序號"
+      "drawback_sr_no": "退還關稅序號"
     }
   },
   "scrip": {
@@ -335,7 +335,7 @@
     "utilised": "已使用",
     "transferred": "已轉讓",
     "statusLabel": "狀態",
-    "daysLeft": "{count, plural, one {剩餘 # 天} other {剩餘 # 天}}",
+    "daysLeft": "{count, plural, other {剩餘 # 天}}",
     "expired": "已過期",
     "quick": {
       "usable": "可使用",
@@ -386,8 +386,8 @@
     "eoFulfilled": "已履行責任",
     "eoRemaining": "尚餘責任",
     "eoRequired": "所需",
-    "daysLeft": "{count, plural, one {剩餘 # 天} other {剩餘 # 天}}",
-    "overdueBy": "{count, plural, one {逾期 # 天} other {逾期 # 天}}",
+    "daysLeft": "{count, plural, other {剩餘 # 天}}",
+    "overdueBy": "{count, plural, other {逾期 # 天}}",
     "quick": {
       "eoSoon": "90 天內出口責任到期"
     },
@@ -444,8 +444,8 @@
     "caption": "到期日按工作區的時區計算",
     "nothing": "此處沒有項目",
     "today": "今天",
-    "daysAgo": "{count, plural, one {# 天前} other {# 天前}}",
-    "inDays": "{count, plural, one {# 天後} other {# 天後}}",
+    "daysAgo": "{count, plural, other {# 天前}}",
+    "inDays": "{count, plural, other {# 天後}}",
     "emptyTitle": "沒有到期項目",
     "empty": "你所在國家規則包中的續新、許可證日期及限期會在此顯示。"
   },

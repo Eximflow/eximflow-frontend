@@ -28,7 +28,7 @@
   },
   "addressKinds": {
     "registered": "註冊辦事處",
-    "billing": "帳單",
+    "billing": "賬單",
     "shipping": "送貨／收貨人",
     "pickup": "提貨／工廠",
     "other": "其他"
@@ -48,7 +48,7 @@
       "cooling": "近期有變更",
       "payable": "已核實"
     },
-    "coolingUntil": "{hours, plural, one {# 小時前變更} other {# 小時前變更}}。{time} 起可付款。",
+    "coolingUntil": "{hours, plural, other {# 小時前變更}}。{time} 起可付款。",
     "secondPerson": "必須由另一人核實這些資料，才可把款項匯入此賬戶。",
     "methods": {
       "call_back": "致電已知號碼回撥核實",
@@ -210,7 +210,7 @@
       "postal_invalid": "此郵遞區號與該國家不符（例如 {example}）。",
       "region_required": "請選擇州、省或地區。"
     },
-    "description": "註冊辦事處、帳單、送貨及提貨地址。每類只可有一個預設地址。",
+    "description": "註冊辦事處、賬單、送貨及提貨地址。每類只可有一個預設地址。",
     "add": "新增地址",
     "addTitle": "新增地址",
     "editTitle": "編輯地址",
@@ -270,7 +270,7 @@
       "bank": "銀行",
       "us": "我們"
     },
-    "refreshed": "{count, plural, =0 {沒有須更新的未完成貨運} one {已更新 # 批未完成貨運} other {已更新 # 批未完成貨運}}",
+    "refreshed": "{count, plural, =0 {沒有須更新的未完成貨運} other {已更新 # 批未完成貨運}}",
     "issues": {
       "type_required": "請選擇文件。",
       "type_taken": "此客戶已有該文件的規則。請改為修改現有規則。",
@@ -295,9 +295,9 @@
     "hasRule": "已有規則",
     "emptyTitle": "未有文件規則",
     "emptyBody": "新增此客戶所需的文件，例如經認證的產地證明，或發票上的指定字句。",
-    "originals": "{count, plural, one {# 份正本} other {# 份正本}}",
-    "copies": "{count, plural, one {# 份副本} other {# 份副本}}",
-    "leadTime": "{count, plural, one {提前 # 天} other {提前 # 天}}",
+    "originals": "{count, plural, other {# 份正本}}",
+    "copies": "{count, plural, other {# 份副本}}",
+    "leadTime": "{count, plural, other {提前 # 天}}",
     "labelling": "標籤：{text}",
     "when": {
       "only": "僅限 {list}",
@@ -323,7 +323,7 @@
       "customName": "客戶的稱呼",
       "customNameHelp": "選填，例如「每批的分析證書」。",
       "level": "需要程度",
-      "incoterms": "貿易條款",
+      "incoterms": "Incoterms",
       "destinations": "目的地國家",
       "modes": "運輸方式",
       "payments": "付款條款",
@@ -378,7 +378,7 @@
     "title": "從你的往來記錄中學習所得",
     "suggested": "人工智能建議",
     "confident": "{percent}% 把握",
-    "pending": "{count, plural, =0 {沒有待審核的資料} one {# 項待審核資料} other {# 項待審核資料}}",
+    "pending": "{count, plural, =0 {沒有待審核的資料} other {# 項待審核資料}}",
     "confirm": "確認資料",
     "reject": "忘記此項",
     "statuses": {
@@ -391,13 +391,13 @@
       "not_proposed": "只可確認或拒絕人工智能建議的資料。",
       "no_permission": "你的角色無權確認或拒絕已學習的資料。"
     },
-    "pendingNote": "{count, plural, one {# 項等待你確認} other {# 項等待你確認}}。只有已確認的資料會被採用。",
+    "pendingNote": "{count, plural, other {# 項等待你確認}}。只有已確認的資料會被採用。",
     "allDecided": "沒有等待處理的項目。只有已確認的資料會被採用。",
     "confirmLabel": "確認：{text}",
     "rejectLabel": "忘記：{text}",
     "confirmed": "已確認，即日起採用。",
     "forgotten": "已忘記，之後不會再建議。",
-    "conflict": "{count, plural, one {與 # 項其他資料有衝突} other {與 # 項其他資料有衝突}}",
+    "conflict": "{count, plural, other {與 # 項其他資料有衝突}}",
     "evidence": "學習自",
     "reviewBy": "決定期限",
     "addNote": "新增備註",
@@ -437,11 +437,11 @@
     "taxClash": "兩筆記錄的 {types} 不同。合併前請確認哪一項正確。",
     "submit": "將 {from} 合併至 {into}",
     "submitEmpty": "合併",
-    "done": "已合併。已轉移 {contacts, plural, one {# 位聯絡人} other {# 位聯絡人}} 及 {records, plural, one {# 筆記錄} other {# 筆記錄}}。",
+    "done": "已合併。已轉移 {contacts, plural, other {# 位聯絡人}} 及 {records, plural, other {# 筆記錄}}。",
     "movesTitle": "由 {name} 轉移的項目",
     "noMoves": "沒有其他項目需要轉移。",
     "reverifyBank": "需重新核實 {count, plural, one {已轉移的銀行賬戶} other {# 個已轉移的銀行賬戶}}",
-    "doneMoved": "已合併。{records, plural, one {# 筆記錄} other {# 筆記錄}} 已轉移至 {name}。",
+    "doneMoved": "已合併。{records, plural, other {# 筆記錄}} 已轉移至 {name}。",
     "irreversible": "合併後無法復原。重複項目會被封存，其記錄會永久轉移至保留的客戶及夥伴。"
   },
   "credit": {
@@ -561,7 +561,7 @@
     "status": "狀態"
   },
   "values": {
-    "days": "{count, plural, one {# 天} other {# 天}}"
+    "days": "{count, plural, other {# 天}}"
   },
   "actions": {
     "open": "開啟",
@@ -577,7 +577,7 @@
     "export": "匯出所選項目",
     "archive": "封存",
     "alreadyArchived": "其中部分已封存",
-    "archived": "{count, plural, =0 {沒有封存任何項目} one {已封存 # 個客戶及夥伴} other {已封存 # 個客戶及夥伴}}",
+    "archived": "{count, plural, =0 {沒有封存任何項目} other {已封存 # 個客戶及夥伴}}",
     "archiveBlocked": "仍在使用中，因此未封存：{names}。請逐一開啟以查看其使用情況。"
   },
   "board": {
@@ -631,7 +631,7 @@
     "paymentTerms": "付款期限",
     "days": "天",
     "incoterm": "預設貿易條款",
-    "incotermPlace": "貿易條款地點",
+    "incotermPlace": "Incoterm 地點",
     "incotermPlaceHint": "港口或地點，例如漢堡",
     "channel": "首選聯絡途徑",
     "language": "語言",
@@ -679,7 +679,7 @@
   },
   "keyFacts": {
     "currency": "貨幣",
-    "incoterm": "貿易條款",
+    "incoterm": "Incoterm",
     "paymentTerms": "付款期限",
     "creditLimit": "信貸額",
     "lastContact": "最近聯絡"
@@ -700,8 +700,8 @@
   },
   "overview": {
     "attention": "需要跟進",
-    "unverifiedBank": "{count, plural, one {# 個銀行賬戶} other {# 個銀行賬戶}}須由另一人核實，之後才可向{count, plural, one {該賬戶} other {這些賬戶}}付款",
-    "overdueInvoices": "{count, plural, one {# 張發票} other {# 張發票}}已逾期",
+    "unverifiedBank": "{count, plural, other {# 個銀行賬戶}}須由另一人核實，之後才可向{count, plural, one {該賬戶} other {這些賬戶}}付款",
+    "overdueInvoices": "{count, plural, other {# 張發票}}已逾期",
     "openQuotations": "未完成報價",
     "openSalesOrders": "未完成銷售訂單",
     "openPurchaseOrders": "未完成採購訂單",
@@ -749,7 +749,7 @@
     "purchaseOrders": "採購訂單",
     "shipments": "貨運",
     "viewAll": "查看全部",
-    "openList": "{count, plural, one {# 項未完成：查看清單} other {# 項未完成：查看清單}}",
+    "openList": "{count, plural, other {# 項未完成：查看清單}}",
     "seeList": "在清單中查看",
     "noEnquiries": "暫時沒有來自對方的查詢。",
     "noQuotations": "暫時沒有給對方的報價。",
@@ -775,7 +775,7 @@
     "writeHelp": "訊息須遵循你的審批規則：未經批准不會發出。",
     "compose": "新訊息",
     "noRecipients": "暫時沒有可用電郵或電話的聯絡人。",
-    "log": "通訊紀錄",
+    "log": "通訊記錄",
     "received": "已收到",
     "sent": "已發出",
     "more": "顯示較早的訊息",
@@ -828,7 +828,7 @@
     "addKeywords": "新增 客戶 夥伴 供應商 買家 貨運代理 報關行"
   },
   "files": {
-    "description": "此客戶及夥伴的登記證書、牌照及 KYC 文件。"
+    "description": "此客戶及夥伴的登記證書、許可證及 KYC 文件。"
   },
   "history": {
     "description": "客戶及夥伴的每項更改，包括其聯絡人、地址、銀行賬戶及文件規則，以及進行更改的人士。"

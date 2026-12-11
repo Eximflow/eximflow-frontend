@@ -45,6 +45,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+// The "[i18n]" fallback warning is de-duplicated by the module-level `warned` Set in lib/i18n/translator.ts (line 27):
+// each message is logged once per module load, so a regression shows up as a warning on first use. The warn spy
+// below only proves that no fallback was logged during these renders; it cannot see warnings skipped by that Set.
+
 /** Raw catalogue keys look like `list.title` or `tabs.terms`; none may reach the page. */
 function expectNoRawKeys() {
   const text = document.body.textContent ?? "";
@@ -64,9 +68,17 @@ describe("AC3 zh-Hant trade namespaces (#76)", () => {
   it("renders the LC record header and tabs with Traditional Chinese labels", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     renderZh(createElement(LcRecord, { id: LC_IDS.alNoor }));
+    // Header and tabs in Traditional Chinese: the back link (信用證), the status (已接受), the amount (金額), and the
+    // tab labels. The issuing bank label (開證行) is not in the header; it appears only once the Terms tab shows fields.
     await waitFor(() => expect(screen.getAllByText("條款").length).toBeGreaterThan(0));
+    expect(screen.getAllByText("信用證").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("金額").length).toBeGreaterThan(0);
     expect(screen.getAllByText("所需單據").length).toBeGreaterThan(0);
     expect(screen.getAllByText("歷史記錄").length).toBeGreaterThan(0);
+    // English labels from the header and Terms tab must not reach the page.
+    for (const english of ["Issuing bank", "Terms", "Parties", "Letters of credit", "Amount", "Required documents"]) {
+      expect(screen.queryAllByText(english, { exact: true })).toEqual([]);
+    }
     expectNoRawKeys();
     expect(warn.mock.calls.map((c) => String(c[0])).filter((m) => m.startsWith("[i18n]"))).toEqual([]);
   });

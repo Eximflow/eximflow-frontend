@@ -1,11 +1,11 @@
 {
   "register": {
     "title": "信用證",
-    "noun": "{count, plural, one {# 張信用證} other {# 張信用證}}",
+    "noun": "{count, plural, other {# 張信用證}}",
     "new": "新增信用證",
     "empty": {
       "title": "暫時沒有信用證",
-      "body": "貼上買家的 MT700，即可閱讀條款、逐條審查，並按餘額追蹤交單。"
+      "body": "貼上買家的 MT700，即可閱讀條款、逐條審查，並按結餘追蹤交單。"
     },
     "filters": {
       "active": "有效",
@@ -21,7 +21,7 @@
       "issuingBank": "開證行",
       "amount": "金額",
       "utilised": "已動用",
-      "balance": "餘額",
+      "balance": "結餘",
       "latestShipment": "最遲裝運日",
       "expiry": "到期日",
       "status": "狀態",
@@ -40,7 +40,7 @@
     "nounPlural": "信用證",
     "search": "搜尋信用證編號、申請人、銀行或貨運",
     "meta": "{expiring} 張即將到期 · {review} 張審核中",
-    "balanceIn": "餘額 {currency}",
+    "balanceIn": "結餘 {currency}",
     "emptyFiltered": "沒有符合這些篩選條件的信用證",
     "exportCsv": "匯出 CSV",
     "boardLocked": "信用證會在你於其頁面審核、接受或結束時移動。",
@@ -86,8 +86,8 @@
     "latest_shipment": "最遲裝運日",
     "presentation": "交單期限",
     "expiry": "到期日",
-    "days": "{days, plural, =0 {今天} one {# 天後} other {# 天後}}",
-    "missed": "{days, plural, one {# 天前} other {# 天前}}"
+    "days": "{days, plural, =0 {今天} other {# 天後}}",
+    "missed": "{days, plural, other {# 天前}}"
   },
   "create": {
     "title": "新增信用證",
@@ -96,7 +96,7 @@
     "manual": "手動輸入",
     "preview": "從 MT700 讀取",
     "unreadable": "無法讀取此 MT700：{reason}",
-    "riskyFound": "{count, plural, one {# 項條款由買家控制} other {# 項條款由買家控制}}",
+    "riskyFound": "{count, plural, other {# 項條款由買家控制}}",
     "link": "連結至訂單或貨運",
     "save": "新增信用證",
     "description": "大部分買家的銀行會以 SWIFT MT700 文字發出信用證；貼上後，我們會讀取條款及條件。",
@@ -105,10 +105,10 @@
     "previewEmpty": "在左方貼上 MT700，即可在此查看其條款、單據及條件。",
     "pasteFirst": "請先貼上 MT700。",
     "clauseHint": "每行一項條款，以 + 開頭。",
-    "documents": "{count, plural, one {需要 # 份單據} other {需要 # 份單據}}",
-    "conditions": "{count, plural, one {# 項條件} other {# 項條件}}",
+    "documents": "{count, plural, other {需要 # 份單據}}",
+    "conditions": "{count, plural, other {# 項條件}}",
     "tolerance": "容差",
-    "days": "{n, plural, one {# 天} other {# 天}}",
+    "days": "{n, plural, other {# 天}}",
     "warnings": "需要核對的欄位",
     "created": "已新增信用證 {number}",
     "numberTaken": "已有此編號的信用證。",
@@ -130,7 +130,7 @@
   },
   "terms": {
     "groups": {
-      "parties": "各方",
+      "parties": "客戶及夥伴",
       "amount": "金額及容差",
       "dates": "日期",
       "shipment": "貨運",
@@ -200,15 +200,15 @@
     }
   },
   "documents": {
-    "originals": "{n, plural, one {# 份正本} other {# 份正本}}",
-    "copies": "{n, plural, one {# 份副本} other {# 份副本}}",
+    "originals": "{n, plural, other {# 份正本}}",
+    "copies": "{n, plural, other {# 份副本}}",
     "fullSet": "全套",
     "issuer": "由 {issuer} 簽發",
     "conditions": "適用的條件",
     "softClause": "由買家控制",
     "pushToChecklist": "加入貨運核對清單",
     "none": "此信用證沒有列明所需單據（46A）。",
-    "summary": "{count, plural, one {需要 # 份單據} other {需要 # 份單據}}{risky, plural, =0 {} one {，# 份由買家控制} other {，# 份由買家控制}}",
+    "summary": "{count, plural, other {需要 # 份單據}}{risky, plural, =0 {} other {，# 份由買家控制}}",
     "pushTo": "加入 {ref} 核對清單",
     "linkFirst": "連結貨運，即可將這些單據加入其單據核對清單。",
     "allDocuments": "適用於所有單據的條件"
@@ -238,7 +238,7 @@
       "risk_needs_comment": "請說明為何可以接受此風險。"
     },
     "save": "儲存決定",
-    "requestAmendment": "要求修改 {count, plural, one {# 項條款} other {# 項條款}}",
+    "requestAmendment": "要求修改 {count, plural, other {# 項條款}}",
     "aiSuggested": "人工智能建議",
     "counts": "{ok} 項符合 · {amend} 項待修改 · {risk} 項已接受風險 · {stale} 項其後已更改",
     "filter": "顯示",
@@ -260,7 +260,7 @@
     "nothingHere": "此篩選條件下沒有可顯示的內容。",
     "saved": "已儲存決定",
     "conflict": "其他人已儲存此信用證的決定。請重新載入頁面查看後，再作決定。",
-    "unsaved": "{count, plural, one {# 項決定未儲存} other {# 項決定未儲存}}",
+    "unsaved": "{count, plural, other {# 項決定未儲存}}",
     "allSaved": "所有決定已儲存",
     "ai": {
       "softWording": "刪除此條款；證明書須由獨立檢驗機構簽發。",
@@ -276,7 +276,7 @@
     "done": "以 {pct}% 信心度讀取。在你儲存信用證前，不會儲存任何內容；請先核對文字。",
     "doneAmendment": "以 {pct}% 信心度讀取。在你記錄修改前，不會儲存任何內容；請先核對文字。",
     "notParsed": "文字暫時無法解析。請於方格內修正後再儲存。",
-    "checkHeading": "{count, plural, one {# 行需要核對} other {# 行需要核對}}",
+    "checkHeading": "{count, plural, other {# 行需要核對}}",
     "checkThis": "請核對此項",
     "notFound": "文字中找不到。如單據上有此項，請手動新增。",
     "evidence": "讀取位置",
@@ -334,7 +334,7 @@
     "help": "{number} 下的交單可涵蓋此處連結的貨運。",
     "none": "尚未連結任何訂單或貨運。",
     "chooseOne": "請選擇銷售訂單或貨運。",
-    "exists": "此信用證已連結該紀錄。",
+    "exists": "此信用證已連結該記錄。",
     "save": "連結",
     "added": "已連結",
     "removed": "已取消連結 {ref}",
@@ -346,12 +346,12 @@
     "minimumFull": "最低足額交單金額",
     "drawn": "已交單",
     "settled": "已清繳",
-    "balance": "餘額",
+    "balance": "結餘",
     "utilised": "已動用 {pct}%",
     "drawings": "交單",
     "amount": "信用證金額",
     "tolerance": "容差",
-    "figures": "餘額的計算方式",
+    "figures": "結餘的計算方式",
     "minimumHint": "不允許分批裝運：短少最多 5% 的交單仍視為足額（UCP 600 第 30(c) 條）。",
     "noDrawings": "此信用證下尚未有交單。",
     "countsAsDrawn": "計入已交單",
@@ -395,8 +395,8 @@
       "late_presentation": "交單日較裝運日晚超過 {days} 天（{deadline}）。",
       "document_missing": "缺少：{document_type_code}（46A 第 {position} 項）。",
       "originals_short": "{document_type_code}：正本 {given} / {required} 份。",
-      "soft_clause_open": "{count, plural, one {仍有 # 項由買家控制的條款未決} other {仍有 # 項由買家控制的條款未決}}",
-      "scrutiny_incomplete": "{count, plural, one {尚有 # 項條款未審核} other {尚有 # 項條款未審核}}"
+      "soft_clause_open": "{count, plural, other {仍有 # 項由買家控制的條款未決}}",
+      "scrutiny_incomplete": "{count, plural, other {尚有 # 項條款未審核}}"
     },
     "help": "交付整套單據前，銀行會就日期、金額及單據作出的檢查。",
     "shippedOn": "裝運日期（提單日期）",
@@ -411,7 +411,7 @@
   "bank": {
     "register": {
       "title": "銀行交單",
-      "noun": "{count, plural, one {# 份交單} other {# 份交單}}",
+      "noun": "{count, plural, other {# 份交單}}",
       "new": "新增銀行交單",
       "empty": {
         "title": "暫時沒有交由銀行處理的交單",
@@ -512,7 +512,7 @@
         "waived": "已豁免",
         "refused": "已拒絕"
       },
-      "openCount": "{count, plural, one {# 項不符之處未決} other {# 項不符之處未決}}",
+      "openCount": "{count, plural, other {# 項不符之處未決}}",
       "none": "銀行並未提出任何不符之處。",
       "fees": "費用",
       "resolve": "記錄處理結果",
@@ -535,7 +535,7 @@
       "title": "新增銀行交單",
       "lc": "信用證",
       "bank": "本行",
-      "account": "存入戶口",
+      "account": "存入賬戶",
       "drawee": "付款人",
       "counterpartyBank": "代收行或開證行",
       "shipments": "貨運",
@@ -550,7 +550,7 @@
       "chooseLc": "選擇信用證",
       "lcBalance": "尚可動用 {balance}",
       "bankRequired": "請選擇你提交單據的銀行。",
-      "chooseAccount": "選擇戶口",
+      "chooseAccount": "選擇賬戶",
       "noDocuments": "這些貨運暫時沒有單據。",
       "originals": "正本",
       "copies": "副本",
@@ -575,14 +575,14 @@
       "open_discrepancies": "請先解決未決的不符之處。"
     },
     "instructions": {
-      "negotiate_under_lc": "請根據信用證議付單據，並將款項存入我方戶口。",
+      "negotiate_under_lc": "請根據信用證議付單據，並將款項存入我方賬戶。",
       "send_by_courier": "請以速遞將單據寄交開證行或代收行。",
       "deliver_against_payment": "只可付款交單。",
       "deliver_against_acceptance": "只可承兌交單（承兌匯票）。",
       "advise_acceptance_and_maturity": "請將承兌及到期日告知我方。",
       "charges_for_drawee": "你的費用由付款人負擔。",
       "protest_waived": "如未付款或未承兌，請勿作拒付證書。",
-      "credit_account": "請將款項存入你行內的我方戶口。"
+      "credit_account": "請將款項存入你行內的我方賬戶。"
     },
     "warnings": {
       "presented_after_expiry": "信用證到期後才交單。",
@@ -605,7 +605,7 @@
       "referenceHint": "銀行就此交單的參考編號（FBN、託收編號）。",
       "lodgeNote": "銀行已取得單據後再記錄；此處不會送出任何內容。",
       "terms": "條款",
-      "parties": "銀行及各方",
+      "parties": "銀行與客戶及夥伴",
       "settledOn": "清繳日期",
       "letterHint": "附函的內容；單據模組會生成並簽署 PDF。",
       "generateLetter": "生成附函",
@@ -645,7 +645,7 @@
     "available": "可用額",
     "utilised": "已使用 {pct}%",
     "review": "覆核日期 {date}",
-    "drawdowns": "提用紀錄",
+    "drawdowns": "提用記錄",
     "draw": "記錄提用",
     "repay": "標示為已還款",
     "drawdownStatus": {
@@ -795,7 +795,7 @@
     "refusals": {
       "purchase_order_not_import": "信用證申請只適用於進口採購訂單。",
       "purchase_order_not_priced": "請先為採購訂單每行訂價。",
-      "beneficiary_not_supplier": "此訂單的供應商暫時不能作為受益人。請於其各方紀錄中核對供應商的角色。"
+      "beneficiary_not_supplier": "此訂單的供應商暫時不能作為受益人。請於其客戶及夥伴記錄中核對供應商的角色。"
     }
   },
   "application": {
@@ -818,7 +818,7 @@
     "none": "此信用證下暫時未收到交單。",
     "retry": "再試一次",
     "notified": "已通知",
-    "discrepancies": "{count, plural, one {# 項不符之處} other {# 項不符之處}}",
+    "discrepancies": "{count, plural, other {# 項不符之處}}",
     "decideBy": "須於以下日期前決定",
     "payableOn": "應付日期",
     "reason": "原因：{reason}",
@@ -957,8 +957,8 @@
       "bankRef": "銀行參考編號",
       "linkKind": "保障",
       "linkNone": "未連結",
-      "linkHint": "最多一項紀錄。請選擇已存在的紀錄。",
-      "link": "所連結紀錄",
+      "linkHint": "最多一項記錄。請選擇已存在的記錄。",
+      "link": "所連結記錄",
       "notes": "備註",
       "draftHint": "啟用是保證書上的另一步驟，待銀行開立後進行。",
       "save": "儲存草稿",
@@ -971,7 +971,7 @@
       "positive": "請輸入大於零的金額。",
       "expiry_before_issue": "到期日不可早於開立日期。",
       "claim_period_before_issue": "索償期不可於開立日期前結束。",
-      "linked_record_invalid": "請選擇要連結的紀錄，或不選擇。",
+      "linked_record_invalid": "請選擇要連結的記錄，或不選擇。",
       "reasonRequired": "請說明原因。"
     },
     "record": {
@@ -982,8 +982,8 @@
       "terms": "條款",
       "applicant": "申請人",
       "beneficiary": "受益人",
-      "linked": "所連結紀錄",
-      "linkedNone": "此保證書未連結任何紀錄。",
+      "linked": "所連結記錄",
+      "linkedNone": "此保證書未連結任何記錄。",
       "secures": "保障",
       "events": "事件",
       "eventsNone": "暫時沒有減額、索償、延期或解除。",
@@ -995,7 +995,7 @@
       "activeLocked": "啟用後，金額、貨幣及開立日期即被固定。請改為記錄減額或延期。",
       "notSaved": "未儲存。",
       "changed": "此保證書已更改。我們已重新載入；請核對後再試。",
-      "expiresSoon": "{days, plural, =0 {今天到期} one {# 天後到期} other {# 天後到期}}",
+      "expiresSoon": "{days, plural, =0 {今天到期} other {# 天後到期}}",
       "pastExpiry": "此保證書已過到期日。"
     },
     "event": {

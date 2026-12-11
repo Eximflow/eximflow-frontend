@@ -142,8 +142,8 @@
     "loading": "載入中…",
     "notSet": "未設定",
     "today": "今天",
-    "inDays": "{count, plural, one {# 天後} other {# 天後}}",
-    "overdueDays": "{count, plural, one {逾期 # 天} other {逾期 # 天}}"
+    "inDays": "{count, plural, other {# 天後}}",
+    "overdueDays": "{count, plural, other {逾期 # 天}}"
   },
   "list": {
     "title": "採購訂單",
@@ -210,7 +210,7 @@
     "reasonSupplierCantSupply": "供應商無法供貨",
     "reasonDuplicate": "重複訂單",
     "reasonMistake": "誤建立",
-    "titleMore": "{first} + {count, plural, one {另有 # 行} other {另有 # 行}}"
+    "titleMore": "{first} + {count, plural, other {另有 # 行}}"
   },
   "tabs": {
     "lines": "行項目",
@@ -245,7 +245,7 @@
     "linkedTo": "已連結至 {buyer} 的 {ref}。",
     "readOnlyRole": "你的角色可以查看此訂單，但無權更改行項目。",
     "readOnlyIssued": "訂單發出後，行項目及價格即被鎖定。如需更改，請取消後重新發出。",
-    "fixFirst": "{count, plural, one {# 個格需要在儲存前處理} other {# 個格需要在儲存前處理}}",
+    "fixFirst": "{count, plural, other {# 個格需要在儲存前處理}}",
     "unsaved": "未儲存的更改",
     "hint": "直接輸入、從 Excel 貼上，或在最後按 Tab 即可新增行項目。",
     "discard": "放棄",
@@ -257,7 +257,7 @@
     "title": "條款",
     "hint": "運費及保險會按貿易條款而定：貿易條款不容許的欄位會被隱藏。",
     "lockedHint": "發出後即被鎖定。",
-    "incoterm": "貿易條款",
+    "incoterm": "Incoterm",
     "noIncoterm": "無貿易條款（本地）",
     "place": "地點",
     "paymentTerms": "付款條款",
@@ -334,7 +334,7 @@
     "kindAdvance": "預付款",
     "kindPayment": "付款",
     "method": "方式",
-    "methodBankTransfer": "銀行轉帳",
+    "methodBankTransfer": "銀行轉賬",
     "methodCheque": "支票",
     "methodCard": "信用卡",
     "methodCash": "現金",
@@ -403,7 +403,7 @@
     "rejected": "已拒收",
     "outstanding": "未收",
     "state": "狀態",
-    "lineCount": "{count, plural, one {# 行} other {# 行}}",
+    "lineCount": "{count, plural, other {# 行}}",
     "reverse": "撤銷",
     "reverseTitle": "撤銷 {ref}？",
     "reverseHint": "其批次將離開庫存。如其中任何批次已被預留或使用，則無法撤銷。",
@@ -434,7 +434,7 @@
     "expiry": "有效期至",
     "tolerance": "可接受超出訂購數量最多 5% 的貨品。",
     "nothingIncluded": "請至少選取一行來收貨。",
-    "post": "{count, plural, one {過賬收貨（# 行）} other {過賬收貨（# 行）}}",
+    "post": "{count, plural, other {過賬收貨（# 行）}}",
     "posted": "已過賬 {ref}",
     "postedHint": "批次正等待品質控制。"
   },
@@ -454,7 +454,7 @@
     "title": "庫存",
     "nounProducts": "產品",
     "nounLots": "批次",
-    "meta": "{expiring, plural, =0 {90 天內沒有即將到期的批次} one {90 天內有 # 個批次即將到期} other {90 天內有 # 個批次即將到期}} · {waiting, plural, =0 {沒有等待品質控制的批次} one {# 個批次等待品質控制} other {# 個批次等待品質控制}}",
+    "meta": "{expiring, plural, =0 {90 天內沒有即將到期的批次} other {90 天內有 # 個批次即將到期}} · {waiting, plural, =0 {沒有等待品質控制的批次} other {# 個批次等待品質控制}}",
     "receive": "收貨",
     "opening": "新增期初庫存",
     "allocate": "預留庫存",
@@ -483,13 +483,13 @@
     "showLots": "顯示批次",
     "emptyTitle": "暫時沒有庫存",
     "emptyBody": "按採購訂單收貨，或新增期初庫存後，庫存便會在此顯示。",
-    "cardOnHand": "現存 {qty} {unit} · {lots, plural, one {# 個批次} other {# 個批次}}",
+    "cardOnHand": "現存 {qty} {unit} · {lots, plural, other {# 個批次}}",
     "status": "狀態",
     "allocated": "已分配",
     "available": "可用",
     "blocked": "已凍結",
-    "metaHold": "{expiring, plural, =0 {沒有即將到期的批次} one {# 個即將到期} other {# 個即將到期}} · {held, plural, =0 {沒有扣留的批次} one {# 個扣留中} other {# 個扣留中}}",
-    "metaBlocked": "{expiring, plural, =0 {沒有即將到期的批次} one {# 個即將到期} other {# 個即將到期}} · {blocked, plural, =0 {沒有凍結的庫存} one {# 個產品的庫存已凍結} other {# 個產品的庫存已凍結}}"
+    "metaHold": "{expiring, plural, =0 {沒有即將到期的批次} other {# 個即將到期}} · {held, plural, =0 {沒有扣留的批次} other {# 個扣留中}}",
+    "metaBlocked": "{expiring, plural, =0 {沒有即將到期的批次} other {# 個即將到期}} · {blocked, plural, =0 {沒有凍結的庫存} other {# 個產品的庫存已凍結}}"
   },
   "lot": {
     "noun": "批次",
@@ -541,8 +541,8 @@
     "shortfall": "短缺 {qty} {unit}：已放行的庫存不足。",
     "reserve": "預留",
     "reserveFrom": "從 {lot} 預留",
-    "confirm": "{count, plural, =0 {預留} one {從 # 個批次預留} other {從 # 個批次預留}}",
-    "done": "已為 {ref} 從 {count, plural, one {# 個批次} other {# 個批次}} 預留"
+    "confirm": "{count, plural, =0 {預留} other {從 # 個批次預留}}",
+    "done": "已為 {ref} 從 {count, plural, other {# 個批次}} 預留"
   },
   "opening": {
     "title": "新增期初庫存",
@@ -682,13 +682,13 @@
     "productRequired": "請選擇產品",
     "quantityRequired": "請輸入數量",
     "suppliersRequired": "請至少選擇一個供應商",
-    "send": "{count, plural, =0 {發送詢價單} one {發送給 # 個供應商} other {發送給 # 個供應商}}",
+    "send": "{count, plural, =0 {發送詢價單} other {發送給 # 個供應商}}",
     "createdDraft": "{ref} 已儲存為草稿",
     "saveDraft": "儲存草稿",
     "sendNow": "立即發送",
     "sendNowHint": "每個供應商的訊息須先獲批准；獲批准前不會以電郵發出。",
     "sendAction": "提交批准",
-    "sentForApproval": "已提交批准：{count, plural, one {# 則訊息} other {# 則訊息}}",
+    "sentForApproval": "已提交批准：{count, plural, other {# 則訊息}}",
     "openApprovals": "查看待批准事項",
     "readOnly": "你可以查看詢價單，但無權更改。",
     "close": "結束詢價",
