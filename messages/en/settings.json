@@ -2086,7 +2086,10 @@
       "approvalNote": "The first save of a shipment needs an approval.",
       "again": "Save again",
       "nothingToSave": "No final documents to save yet.",
-      "upToDateToast": "Everything final is already on your drive."
+      "upToDateToast": "Everything final is already on your drive.",
+      "staleToast": "This changed somewhere else. The tab now shows the current setting.",
+      "notConnected": "This drive is no longer connected. Connect it again in Integrations, then save this shipment again.",
+      "disconnectedNote": "Saved to {provider} · that drive was disconnected"
     },
     "picker": {
       "none": "No drive is connected yet.",
