@@ -532,6 +532,15 @@ const TYPE_ROWS: TypeRow[] = [
   ["EXPORT_DECL", "Export customs declaration", "customs", "authority", false, []],
   ["IMPORT_DECL", "Import customs declaration", "customs", "authority", false, []],
   ["SHIPPING_ADVICE", "Shipping advice", "commercial", "seller", false, []],
+  // new document types
+  ["CUSTOMS_INV", "Customs invoice", "customs", "seller", true, []],
+  ["SLI", "Shipper's letter of instruction", "transport", "seller", true, []],
+  ["NON_HAZ", "Non-hazardous cargo declaration", "transport", "seller", true, []],
+  ["NWPD", "Wood packaging declaration", "regulatory", "seller", true, []],
+  ["EVD", "Export value declaration", "customs", "seller", true, []],
+  ["CB_AUTH", "Letter of authority to the customs broker", "customs", "seller", true, []],
+  ["AD_LETTER", "Letter to the AD bank", "financial", "seller", true, []],
+  // end new document types
   ["OTHER", "Other document", "internal", null, false, []],
 ];
 
@@ -546,6 +555,9 @@ export const DOCUMENT_TYPES: DocumentType[] = TYPE_ROWS.map(([code, name, catego
   pack_code: "CORE",
   we_generate,
 }));
+// new document types
+for (const t of DOCUMENT_TYPES) if (t.code === "EVD" || t.code === "CB_AUTH" || t.code === "AD_LETTER") t.pack_code = "IN";
+// end new document types
 
 export const typeName = (code: string) => DOCUMENT_TYPES.find((t) => t.code === code)?.name ?? code;
 

@@ -23,7 +23,7 @@ const day = (d: number, now = new Date()) => new Date(now.getTime() + d * 86_400
 export const LETTERHEAD = ["Meridian Exports Private Limited", "Lotus Corporate Park, Goregaon (E), Mumbai 400063, India", "IEC 0316928471 · GSTIN 27AAJCM4821K1Z7 · exports@meridian-exports.example"];
 
 /** The data a generated document of `type` prints for this shipment (ComposeContext as JSON). */
-export function composeContext(s: ShipmentSpec, type: ComposeDocType, docNumber: string, docDate: string, now = new Date()): Record<string, Json> {
+export function composeContext(s: ShipmentSpec, type: ComposeDocType, docNumber: string, docDate: string, now = new Date(), purpose?: string): Record<string, Json> {
   const subject = type === "PI" ? "sales_order" : type === "QUOTATION" ? "quotation" : type === "SUPPLIER_PO" ? "purchase_order" : "shipment";
   const lc = s.lc;
   const master: Record<string, Json> = {
@@ -124,6 +124,8 @@ export function composeContext(s: ShipmentSpec, type: ComposeDocType, docNumber:
       advance: s.payment_method === "advance" ? goodsTotal(s) : null,
     },
   };
+  // new document types: what an AD bank letter is for
+  if (purpose) master.pack_form = { purpose };
   return {
     doc_type: type,
     doc_number: docNumber,
@@ -338,11 +340,15 @@ export function builtinSource(type: ComposeDocType, lang: string): string {
   ].join("\n");
 }
 
-const COMPOSE_LIST: ComposeDocType[] = ["PI", "CI", "PL", "SI", "VGM", "COO", "DGD", "INS", "LC_COVER", "DRAFT", "QUOTATION", "SUPPLIER_PO"];
+// new document types
+const COMPOSE_LIST: ComposeDocType[] = ["PI", "CI", "PL", "SI", "VGM", "COO", "DGD", "INS", "LC_COVER", "DRAFT", "QUOTATION", "SUPPLIER_PO", "CUSTOMS_INV", "SLI", "NON_HAZ", "NWPD", "EVD", "CB_AUTH", "AD_LETTER"];
+/** Pack documents only some countries are offered (`BuiltinTemplateRead.countries`); every other type is for all. */
+const COUNTRIES_FOR: Partial<Record<ComposeDocType, string[]>> = { EVD: ["IN"], CB_AUTH: ["IN"], AD_LETTER: ["IN"] };
+// end new document types
 const LANGS_FOR: Partial<Record<ComposeDocType, string[]>> = { CI: BUILTIN_LANGUAGES, PL: BUILTIN_LANGUAGES, PI: BUILTIN_LANGUAGES, QUOTATION: BUILTIN_LANGUAGES, COO: ["en", "ar", "es"] };
 
 export const BUILTIN_TEMPLATES: BuiltinTemplate[] = COMPOSE_LIST.flatMap((type) =>
-  (LANGS_FOR[type] ?? ["en"]).map((locale) => ({ document_type_code: type, variant: "standard", locale, name: `${typeName(type)} — standard (${locale})`, ref: `builtin:${type.toLowerCase()}:standard:${locale}`, source: builtinSource(type, locale) })),
+  (LANGS_FOR[type] ?? ["en"]).map((locale) => ({ document_type_code: type, variant: "standard", locale, name: `${typeName(type)} — standard (${locale})`, ref: `builtin:${type.toLowerCase()}:standard:${locale}`, source: builtinSource(type, locale), countries: COUNTRIES_FOR[type] ?? null })), // new document types: countries
 );
 
 const STYLE = `<style>body{font:13px/1.45 system-ui,sans-serif;color:#1d1d1b;margin:0;padding:32px}.lh{font-size:11px;color:#55554f}h1{font-size:20px;margin:16px 0 4px}h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6b6b63;margin:0 0 4px}.meta{color:#55554f}.parties{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:16px 0}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e4e4de;padding:6px 4px;text-align:start;vertical-align:top}td.n{text-align:end;font-variant-numeric:tabular-nums}.total{text-align:end;font-weight:600}.draft{position:fixed;top:40%;left:0;right:0;text-align:center;font-size:72px;color:rgba(180,40,40,.12);transform:rotate(-20deg)}</style>`;

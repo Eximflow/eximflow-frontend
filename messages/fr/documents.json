@@ -573,6 +573,22 @@
       "quotation": "Ouvrir le devis",
       "purchase_order": "Ouvrir le bon de commande"
     },
+    "purpose": {
+      "label": "Objet",
+      "placeholder": "Choisissez à quoi sert la lettre",
+      "hint": "Chaque objet est conservé comme une lettre distincte.",
+      "options": {
+        "bill_submission": "Remise des documents",
+        "irm_realisation": "Réalisation du transfert IRM",
+        "edpms_closure": "Clôture dans l’EDPMS"
+      }
+    },
+    "fix": {
+      "parties": "Ouvrir les parties de l’expédition",
+      "cargo": "Ouvrir la cargaison de l’expédition",
+      "customs": "Ouvrir la douane de l’expédition",
+      "receipts": "Ouvrir les encaissements"
+    },
     "preview": "Aperçu",
     "previewLabel": "Aperçu du brouillon",
     "previewEmpty": "Choisissez l’enregistrement pour voir le brouillon.",
@@ -1655,5 +1671,18 @@
     },
     "started": "Légalisation lancée.",
     "notFound": "Ce dossier de légalisation n'est plus sur l'expédition."
+  },
+  "errors": {
+    "forwarder_required": "Cette expédition n’a ni transitaire ni transporteur réservé. Ajoutez-en un dans les parties de l’expédition, puis rédigez de nouveau la lettre.",
+    "unvalued_lines": "Une ligne n’a pas de montant, la facture douanière ne peut donc pas être rédigée. Saisissez un montant sur chaque ligne, puis rédigez-la de nouveau.",
+    "packing_material_required": "Le matériau d’emballage de l’expédition n’est pas renseigné. Renseignez-le dans la cargaison (bois traité selon la NIMP 15, ou sans bois), puis rédigez de nouveau la déclaration.",
+    "dangerous_goods_present": "Une ligne de cette expédition porte des données de marchandises dangereuses : une déclaration de cargaison non dangereuse ne peut pas être rédigée. Vérifiez les lignes de la cargaison.",
+    "customs_broker_required": "Cette expédition n’a pas de commissionnaire en douane. Ajoutez-en un dans les parties de l’expédition, puis rédigez de nouveau la lettre d’autorisation.",
+    "shipping_bill_required": "Cette expédition n’a pas encore de numéro de shipping bill. Saisissez-le dans l’onglet Douane, puis rédigez de nouveau la lettre.",
+    "no_remittance_allocated": "Aucun transfert reçu n’est encore affecté à cette expédition. Affectez-en un dans les encaissements, puis rédigez de nouveau la lettre.",
+    "doc_type_not_offered": "Ce document n’est pas proposé pour le pays de votre entreprise.",
+    "purpose_required": "Choisissez à quoi sert la lettre.",
+    "purpose_unknown": "Cet objet n’est pas disponible. Choisissez-en un dans la liste.",
+    "purpose_not_supported": "Ce document n’a pas d’objet. Choisissez un autre type de document ou rechargez la page."
   }
 }

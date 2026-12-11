@@ -537,6 +537,22 @@
       "quotation": "Apra il preventivo",
       "purchase_order": "Apra l'ordine di acquisto"
     },
+    "purpose": {
+      "label": "Finalità",
+      "placeholder": "Scelga a cosa serve la lettera",
+      "hint": "Ogni finalità viene conservata come lettera a sé.",
+      "options": {
+        "bill_submission": "Presentazione dei documenti",
+        "irm_realisation": "Realizzo della rimessa IRM",
+        "edpms_closure": "Chiusura in EDPMS"
+      }
+    },
+    "fix": {
+      "parties": "Apra i soggetti della spedizione",
+      "cargo": "Apra il carico della spedizione",
+      "customs": "Apra la dogana della spedizione",
+      "receipts": "Apra gli incassi"
+    },
     "preview": "Anteprima",
     "previewLabel": "Anteprima della bozza",
     "previewEmpty": "Scelga il record per vedere la bozza.",
@@ -1610,5 +1626,18 @@
     },
     "started": "Legalizzazione avviata.",
     "notFound": "Questa pratica di legalizzazione non è più sulla spedizione."
+  },
+  "errors": {
+    "forwarder_required": "Questa spedizione non ha né uno spedizioniere né un vettore prenotato. Ne aggiunga uno nei soggetti della spedizione, poi rediga di nuovo la lettera.",
+    "unvalued_lines": "Una riga non ha importo, quindi la fattura doganale non può essere redatta. Inserisca un importo su ogni riga, poi la rediga di nuovo.",
+    "packing_material_required": "Il materiale d'imballaggio della spedizione non è impostato. Lo imposti nel carico (legno trattato secondo ISPM 15, oppure senza legno), poi rediga di nuovo la dichiarazione.",
+    "dangerous_goods_present": "Una riga di questa spedizione riporta dati di merci pericolose, quindi non si può redigere una dichiarazione di carico non pericoloso. Controlli le righe del carico.",
+    "customs_broker_required": "Questa spedizione non ha uno spedizioniere doganale. Ne aggiunga uno nei soggetti della spedizione, poi rediga di nuovo la lettera di delega.",
+    "shipping_bill_required": "Questa spedizione non ha ancora il numero della dichiarazione di esportazione (SB). Lo inserisca nella scheda Dogana, poi rediga di nuovo la lettera.",
+    "no_remittance_allocated": "A questa spedizione non è ancora assegnata alcuna rimessa in entrata. Ne assegni una negli incassi, poi rediga di nuovo la lettera.",
+    "doc_type_not_offered": "Questo documento non è offerto per il paese della sua azienda.",
+    "purpose_required": "Scelga a cosa serve la lettera.",
+    "purpose_unknown": "Questa finalità non è disponibile. Ne scelga una dall'elenco.",
+    "purpose_not_supported": "Questo documento non ha una finalità. Scelga un altro tipo di documento o ricarichi la pagina."
   }
 }

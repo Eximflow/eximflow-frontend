@@ -573,6 +573,22 @@
       "quotation": "Abrir a cotação",
       "purchase_order": "Abrir o pedido de compra"
     },
+    "purpose": {
+      "label": "Finalidade",
+      "placeholder": "Escolha para que serve a carta",
+      "hint": "Cada finalidade é guardada como uma carta própria.",
+      "options": {
+        "bill_submission": "Entrega de documentos",
+        "irm_realisation": "Realização da remessa IRM",
+        "edpms_closure": "Encerramento no EDPMS"
+      }
+    },
+    "fix": {
+      "parties": "Abrir as partes do embarque",
+      "cargo": "Abrir a carga do embarque",
+      "customs": "Abrir a alfândega do embarque",
+      "receipts": "Abrir os recebimentos"
+    },
     "preview": "Prévia",
     "previewLabel": "Prévia do rascunho",
     "previewEmpty": "Escolha o registro para ver o rascunho.",
@@ -1655,5 +1671,18 @@
     },
     "started": "Legalização iniciada.",
     "notFound": "Este processo de legalização não está mais no embarque."
+  },
+  "errors": {
+    "forwarder_required": "Este embarque não tem agente de carga nem transportadora reservada. Adicione um nas partes do embarque e rascunhe a carta de novo.",
+    "unvalued_lines": "Uma linha está sem valor, então a fatura aduaneira não pode ser rascunhada. Informe o valor em cada linha e rascunhe de novo.",
+    "packing_material_required": "O material de embalagem do embarque não está definido. Defina-o na carga (madeira tratada conforme a NIMF 15, ou sem madeira) e rascunhe a declaração de novo.",
+    "dangerous_goods_present": "Uma linha deste embarque tem dados de mercadorias perigosas, então não é possível rascunhar uma declaração de carga não perigosa. Confira as linhas da carga.",
+    "customs_broker_required": "Este embarque não tem despachante aduaneiro. Adicione um nas partes do embarque e rascunhe a carta de autorização de novo.",
+    "shipping_bill_required": "Este embarque ainda não tem número de shipping bill. Informe-o na aba de alfândega e rascunhe a carta de novo.",
+    "no_remittance_allocated": "Nenhuma remessa recebida foi alocada a este embarque ainda. Aloque uma nos recebimentos e rascunhe a carta de novo.",
+    "doc_type_not_offered": "Este documento não é oferecido para o país da sua empresa.",
+    "purpose_required": "Escolha para que serve a carta.",
+    "purpose_unknown": "Essa finalidade não está disponível. Escolha uma da lista.",
+    "purpose_not_supported": "Este documento não tem finalidade. Escolha outro tipo de documento ou recarregue a página."
   }
 }

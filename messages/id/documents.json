@@ -573,6 +573,22 @@
       "quotation": "Buka penawaran",
       "purchase_order": "Buka pesanan pembelian"
     },
+    "purpose": {
+      "label": "Tujuan",
+      "placeholder": "Pilih untuk apa surat ini",
+      "hint": "Setiap tujuan disimpan sebagai surat tersendiri.",
+      "options": {
+        "bill_submission": "Penyerahan dokumen",
+        "irm_realisation": "Realisasi remitansi IRM",
+        "edpms_closure": "Penutupan EDPMS"
+      }
+    },
+    "fix": {
+      "parties": "Buka mitra pengiriman",
+      "cargo": "Buka kargo pengiriman",
+      "customs": "Buka kepabeanan pengiriman",
+      "receipts": "Buka penerimaan"
+    },
     "preview": "Pratinjau",
     "previewLabel": "Pratinjau draf",
     "previewEmpty": "Pilih datanya untuk melihat draf.",
@@ -1655,5 +1671,18 @@
     },
     "started": "Legalisasi dimulai.",
     "notFound": "Pekerjaan legalisasi ini tidak lagi ada di pengiriman."
+  },
+  "errors": {
+    "forwarder_required": "Pengiriman ini tidak punya forwarder maupun pengangkut yang sudah dipesan. Tambahkan salah satunya di mitra pengiriman, lalu buat draf surat lagi.",
+    "unvalued_lines": "Ada baris tanpa jumlah, sehingga faktur bea cukai tidak dapat dibuat. Isi jumlah di setiap baris, lalu buat drafnya lagi.",
+    "packing_material_required": "Bahan kemasan pengiriman belum diatur. Atur di kargo (kayu yang diberi perlakuan sesuai ISPM 15, atau tanpa kayu), lalu buat draf deklarasinya lagi.",
+    "dangerous_goods_present": "Ada baris pada pengiriman ini yang memuat data barang berbahaya, sehingga deklarasi kargo tidak berbahaya tidak dapat dibuat. Periksa baris kargo.",
+    "customs_broker_required": "Pengiriman ini tidak punya PPJK. Tambahkan di mitra pengiriman, lalu buat draf surat kuasa lagi.",
+    "shipping_bill_required": "Pengiriman ini belum punya nomor shipping bill. Isi di tab kepabeanan, lalu buat draf suratnya lagi.",
+    "no_remittance_allocated": "Belum ada remitansi masuk yang dialokasikan ke pengiriman ini. Alokasikan di penerimaan, lalu buat draf suratnya lagi.",
+    "doc_type_not_offered": "Dokumen ini tidak tersedia untuk negara perusahaan Anda.",
+    "purpose_required": "Pilih untuk apa surat ini.",
+    "purpose_unknown": "Tujuan itu tidak tersedia. Pilih salah satu dari daftar.",
+    "purpose_not_supported": "Dokumen ini tidak punya tujuan. Pilih jenis dokumen lain atau muat ulang halaman."
   }
 }
