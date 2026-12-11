@@ -52,7 +52,7 @@ test.describe("JW-02 job work record", () => {
     await expect(balance).toContainText("3.8");
     await expect(page.getByTestId("jw-receipt")).toHaveCount(1);
     const bill = page.getByTestId("jw-bill").first();
-    await expect(bill).toContainText("KS-0457");
+    await expect(bill).toContainText("KS-0462");
     await expect(bill.getByRole("link").first()).toHaveAttribute("href", /\/payments\/costs\?segment=supplier&id=/);
     await noHorizontalScroll(page);
   });
@@ -62,6 +62,8 @@ test.describe("JW-02 job work record", () => {
     await page.goto(`/purchasing/job-work/${draft}`);
     await act(page, "Issue material");
     const drawer = page.getByRole("dialog");
+    await drawer.getByRole("combobox", { name: /^Product/ }).fill("Black pepper");
+    await page.getByRole("option", { name: /Black pepper 550 GL/ }).first().click();
     await drawer.getByRole("combobox", { name: /From lot/ }).click();
     await page.getByRole("option", { name: /free/ }).first().click();
     await drawer.getByLabel(/Quantity/).fill("99999999");
@@ -80,5 +82,22 @@ test.describe("JW-02 job work record", () => {
     await dialog.getByRole("textbox").fill("Job worker closed");
     await dialog.getByRole("button", { name: "Cancel order" }).click();
     await expect(page.getByText("Cancelled").first()).toBeVisible();
+  });
+});
+
+test.describe("job work at phone width", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("the list and the record fit the screen and keep their actions reachable", async ({ page }) => {
+    await as(page, "demo_owner");
+    await page.goto("/purchasing/job-work");
+    await expect(page.getByText("JW-26-0002").first()).toBeVisible();
+    await noHorizontalScroll(page);
+    await page.goto(`/purchasing/job-work/${partly}`);
+    await expect(page.getByTestId("jw-balance")).toHaveAttribute("data-result", "warn");
+    await noHorizontalScroll(page);
+    await act(page, "Issue material");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await noHorizontalScroll(page);
   });
 });

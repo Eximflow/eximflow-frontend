@@ -880,7 +880,9 @@
       "goodsClass": "Classe de biens",
       "submit": "Émettre la matière",
       "done": "{quantity} émis à {worker}",
-      "noLots": "Aucun lot en stock."
+      "noLots": "Aucun lot en stock.",
+      "lotSearch": "Rechercher des lots",
+      "moreLots": "Afficher plus de lots"
     },
     "receipts": {
       "title": "Réceptions",
@@ -918,7 +920,11 @@
       "removeLine": "Supprimer la ligne {n}",
       "submit": "Enregistrer la réception",
       "done": "Réception enregistrée sur {ref}",
-      "nothingOpen": "Toute la matière envoyée est soldée."
+      "nothingOpen": "Toute la matière envoyée est soldée.",
+      "location": "Réceptionner dans",
+      "locationHint": "Où la marchandise est stockée. Facultatif si la matière est sortie d'un lot : la réception retourne dans cet entrepôt.",
+      "locationPlaceholder": "Choisir un entrepôt",
+      "locationDefault": "D'où venait la matière"
     },
     "bills": {
       "title": "Factures du sous-traitant",
@@ -977,7 +983,15 @@
       "bill_not_service": "Seule une facture de service peut être liée.",
       "bill_supplier_mismatch": "Cette facture provient d'un autre fournisseur que le sous-traitant.",
       "bill_cancelled": "Une facture annulée ne peut pas être liée.",
-      "order_not_found": "Cet ordre de sous-traitance n'existe pas ou a été supprimé."
+      "order_not_found": "Cet ordre de sous-traitance n'existe pas ou a été supprimé.",
+      "lot_not_found": "Ce lot n'existe pas.",
+      "lot_product_mismatch": "Le lot {lot} est d'un autre produit.",
+      "lot_entity_mismatch": "Le lot {lot} appartient à une autre entité juridique.",
+      "lot_reversed": "Le lot {lot} a été annulé et ne peut pas être utilisé.",
+      "lot_on_hold": "Le lot {lot} est bloqué et ne peut pas être sorti.",
+      "lot_expired": "Le lot {lot} est périmé et ne peut pas être sorti.",
+      "location_invalid": "Cet emplacement n'est pas disponible pour cette entité juridique.",
+      "charge_negative": "Le tarif ne peut pas être négatif."
     }
   }
 }

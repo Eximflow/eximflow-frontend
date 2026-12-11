@@ -3,8 +3,8 @@ import { setApiMode } from "@/lib/api/core";
 import { isApiError } from "@/lib/api/core/errors";
 import { setMockPermissions } from "@/lib/api/products/mock-kit";
 import { setCurrentDemo } from "@/lib/auth/demo";
-import { lotId } from "@/lib/api/stock/fixtures";
-import { jobWorkApi } from "../api";
+import { lotId, whId } from "@/lib/api/stock/fixtures";
+import { jobWorkApi, searchJobWorkers } from "../api";
 import { registerJobWorkMockOps, resetJobWorkMock } from "../mock";
 
 const ids = { draft: "0000007a-0000-7000-8000-000000000001", partly: "0000007a-0000-7000-8000-000000000002", issued: "0000007a-0000-7000-8000-000000000003" };
@@ -30,7 +30,7 @@ describe("mock matches the API rules", () => {
     expect(o.balance).toMatchObject({ sent: "5000", unit: "KGM", loss: "190", loss_pct: "3.8000", result: "warn", received_output: "4750" });
     expect(o.issues[0]).toMatchObject({ open_quantity: "0", scrap_quantity: "60", consumed_quantity: "4750" });
     expect(o.sales_order_ref).toBe("SO-26-0038");
-    expect(o.bills.map((b) => b.supplier_bill_number)).toEqual(["KS-0457"]);
+    expect(o.bills.map((b) => b.supplier_bill_number)).toEqual(["KS-0462"]);
   });
 
   it("ac1: creating an order and issuing from a lot works; more than the lot has free names the free quantity", async () => {
@@ -102,13 +102,15 @@ describe("mock matches the API rules", () => {
     expect(cancelled).toMatchObject({ status: "cancelled", status_reason: "Buyer cancelled", allowed_transitions: [] });
   });
 
-  it("ac3: a bill from the job worker links and unlinks; another supplier's bill is refused", async () => {
+  it("ac3: a service bill from the job worker links and unlinks; a goods bill and another supplier's bill are refused", async () => {
     const o = await jobWorkApi.get(ids.issued);
-    const linked = await jobWorkApi.linkBill(o.id, "vb_mock_2", o.version);
-    expect(linked.bills.map((b) => b.ref)).toEqual(["VB-26-0002"]);
-    const wrong = await failure(jobWorkApi.linkBill(o.id, "vb_mock_1", linked.version));
+    const linked = await jobWorkApi.linkBill(o.id, "vb_mock_5", o.version);
+    expect(linked.bills.map((b) => b.supplier_bill_number)).toEqual(["CW-2307"]);
+    const goods = await failure(jobWorkApi.linkBill(o.id, "vb_mock_2", linked.version));
+    expect(isApiError(goods) && goods.code).toBe("bill_not_service");
+    const wrong = await failure(jobWorkApi.linkBill(o.id, "vb_mock_4", linked.version));
     expect(isApiError(wrong) && wrong.code).toBe("bill_supplier_mismatch");
-    const gone = await jobWorkApi.unlinkBill(o.id, "vb_mock_2", linked.version);
+    const gone = await jobWorkApi.unlinkBill(o.id, "vb_mock_5", linked.version);
     expect(gone.bills).toEqual([]);
   });
 
@@ -120,5 +122,44 @@ describe("mock matches the API rules", () => {
     expect(o).toMatchObject({ costs_visible: false, charge_amount: null, bills: [] });
     const denied = await failure(jobWorkApi.issue(o.id, { product_id: o.output_product_id, quantity: "1", unit: "KGM", goods_class: "input", issued_on: "2020-01-01" }, o.version));
     expect(isApiError(denied) && denied.status).toBe(403);
+  });
+
+  it("ac2: a zero material used is a 422 on the consumption's quantity, loss may be zero", async () => {
+    const before = await jobWorkApi.get(ids.issued);
+    const issue = before.issues[0];
+    const line = (quantity: string) => ({ kind: "output" as const, product_id: before.output_product_id, quantity: "10", unit: "MTR", consumptions: [{ issue_id: issue.id, quantity, unit: "MTR", loss_quantity: "0" }] });
+    const err = await failure(jobWorkApi.receive(ids.issued, { received_on: "2020-01-01", lines: [line("0")] }, before.version));
+    expect(isApiError(err) && err.status).toBe(422);
+    expect(isApiError(err) && Object.keys(err.fieldErrors)).toEqual(["lines.0.consumptions.0.quantity"]);
+    const ok = await jobWorkApi.receive(ids.issued, { received_on: "2020-01-01", lines: [line("10")] }, before.version);
+    expect(ok.receipts.length).toBe(1);
+  });
+
+  it("ac2: location_required unless a location is given or the material left from a lot; output, stocked scrap and returned-from-lot make lots", async () => {
+    const base = await jobWorkApi.get(ids.partly);
+    const o = await jobWorkApi.create({ job_worker_id: base.job_worker_id, process: "Cleaning", output_product_id: base.output_product_id, output_quantity: "100", output_unit: "KGM", allowed_loss_pct: "5" });
+    const loose = await jobWorkApi.issue(o.id, { product_id: o.output_product_id, quantity: "100", unit: "KGM", goods_class: "input", issued_on: "2020-01-01" }, o.version);
+    const issue = loose.issues[0];
+    const out = { kind: "output" as const, product_id: o.output_product_id, quantity: "40", unit: "KGM", consumptions: [{ issue_id: issue.id, quantity: "40", unit: "KGM", loss_quantity: "0" }] };
+    const refused = await failure(jobWorkApi.receive(o.id, { received_on: "2020-01-01", lines: [out] }, loose.version));
+    expect(isApiError(refused) && refused.code).toBe("location_required");
+    const done = await jobWorkApi.receive(o.id, { received_on: "2020-01-01", location_id: whId(1), lines: [out, { ...out, kind: "scrap", quantity: "5", consumptions: [{ ...out.consumptions[0], quantity: "5" }] }, { ...out, kind: "returned_material", quantity: "10", consumptions: [{ ...out.consumptions[0], quantity: "10" }] }] }, loose.version);
+    const [outLine, scrapLine, returnedLine] = done.receipts[0].lines;
+    expect(outLine.lot_id).toBeTruthy();
+    expect(scrapLine.lot_id).toBeTruthy();
+    // Returned material only becomes stock again when it left from a lot; this issue was not from a lot.
+    expect(returnedLine.lot_id).toBeNull();
+    expect(done.receipts[0].location_id).toBe(whId(1));
+    // A lot-sourced issue needs no location: the lot's own warehouse is used.
+    const fromLot = await jobWorkApi.get(ids.issued);
+    const viaLot = await jobWorkApi.receive(ids.issued, { received_on: "2020-01-01", lines: [{ ...out, product_id: fromLot.output_product_id, unit: "MTR", consumptions: [{ issue_id: fromLot.issues[0].id, quantity: "10", unit: "MTR", loss_quantity: "0" }] }] }, fromLot.version);
+    expect(viaLot.receipts[0].location_id).toBeTruthy();
+  });
+
+  it("filters job workers by name for the list filter", async () => {
+    const all = await searchJobWorkers("");
+    expect(all.length).toBeGreaterThan(0);
+    const some = await searchJobWorkers(all[0].label.slice(0, 4));
+    expect(some.some((x) => x.value === all[0].value)).toBe(true);
   });
 });

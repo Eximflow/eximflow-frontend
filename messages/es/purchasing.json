@@ -880,7 +880,9 @@
       "goodsClass": "Clase de bienes",
       "submit": "Emitir material",
       "done": "{quantity} emitidos a {worker}",
-      "noLots": "No hay lotes con stock."
+      "noLots": "No hay lotes con stock.",
+      "lotSearch": "Buscar lotes",
+      "moreLots": "Mostrar más lotes"
     },
     "receipts": {
       "title": "Recepciones",
@@ -918,7 +920,11 @@
       "removeLine": "Quitar la línea {n}",
       "submit": "Registrar recepción",
       "done": "Recepción registrada en {ref}",
-      "nothingOpen": "Todo el material enviado está saldado."
+      "nothingOpen": "Todo el material enviado está saldado.",
+      "location": "Recibir en",
+      "locationHint": "Dónde se almacena la mercancía. Opcional si el material salió de un lote: la recepción vuelve a ese almacén.",
+      "locationPlaceholder": "Elige un almacén",
+      "locationDefault": "De donde salió el material"
     },
     "bills": {
       "title": "Facturas del subcontratista",
@@ -977,7 +983,15 @@
       "bill_not_service": "Solo se puede vincular una factura de servicios.",
       "bill_supplier_mismatch": "Esa factura es de un proveedor distinto al subcontratista.",
       "bill_cancelled": "No se puede vincular una factura cancelada.",
-      "order_not_found": "Esta orden de trabajo por encargo no existe o fue eliminada."
+      "order_not_found": "Esta orden de trabajo por encargo no existe o fue eliminada.",
+      "lot_not_found": "Ese lote no existe.",
+      "lot_product_mismatch": "El lote {lot} es de otro producto.",
+      "lot_entity_mismatch": "El lote {lot} pertenece a otra entidad legal.",
+      "lot_reversed": "El lote {lot} fue revertido y no se puede usar.",
+      "lot_on_hold": "El lote {lot} está retenido y no se puede entregar.",
+      "lot_expired": "El lote {lot} ha caducado y no se puede entregar.",
+      "location_invalid": "Esa ubicación no está disponible para esta entidad legal.",
+      "charge_negative": "El cargo no puede ser negativo."
     }
   }
 }

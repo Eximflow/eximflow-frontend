@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { Button, Callout, CurrencyPicker, DateInput, Dialog, DialogBody, NumberInput, PartyPicker, ProductPicker, Select, Textarea, UnitPicker, useToast } from "@/components/ui";
 import { issuesByField, useLooseT } from "@/components/products/shared";
+import { isConflictError } from "@/lib/api/core/errors";
 import { useT } from "@/lib/i18n";
 import { checkOrderForm } from "@/lib/api/job-work/logic";
 import { useCreateJobWork, useUpdateJobWork } from "@/lib/api/job-work/hooks";
@@ -43,7 +44,7 @@ const fromOrder = (o: JobWorkOrder): Values => ({
 });
 
 /** Create a job work order, or (with `order`) edit a draft one. */
-export function JobWorkFormDialog({ order, onClose, onSaved }: { order?: JobWorkOrder; onClose: () => void; onSaved?: (order: JobWorkOrder) => void }) {
+export function JobWorkFormDialog({ order, onClose, onSaved, onConflict }: { order?: JobWorkOrder; onClose: () => void; onSaved?: (order: JobWorkOrder) => void; onConflict?: () => void }) {
   const t = useT("purchasing");
   const lt = useLooseT("purchasing");
   const toast = useToast();
@@ -92,6 +93,12 @@ export function JobWorkFormDialog({ order, onClose, onSaved }: { order?: JobWork
       onSaved?.(saved);
       onClose();
     } catch (err) {
+      // Someone saved the order first: close and let the record show its refreshed figures with the conflict banner.
+      if (onConflict && isConflictError(err)) {
+        onConflict();
+        onClose();
+        return;
+      }
       const fields = fieldErrorsOf(err);
       setServer(fields);
       setError(Object.keys(fields).length ? null : errorText(err));
@@ -123,7 +130,7 @@ export function JobWorkFormDialog({ order, onClose, onSaved }: { order?: JobWork
         <Textarea label={t("jobWork.form.process")} required rows={2} value={v.process} onChange={(x) => set("process", x)} placeholder={t("jobWork.form.processPlaceholder")} error={show("process")} />
         <div className="grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <ProductPicker label={t("jobWork.form.outputProduct")} required value={v.output_product_id} onChange={(id) => set("output_product_id", id)} error={show("output_product_id")} />
-          <NumberInput label={t("jobWork.form.outputQuantity")} required value={v.output_quantity} onChange={(x) => set("output_quantity", x)} scale={3} min="0" error={show("output_quantity")} />
+          <NumberInput label={t("jobWork.form.outputQuantity")} required value={v.output_quantity} onChange={(x) => set("output_quantity", x)} scale={4} min="0" error={show("output_quantity")} />
           <UnitPicker label={t("jobWork.form.outputUnit")} required value={unit} onChange={(x) => set("output_unit", x)} error={show("output_unit")} />
         </div>
         <div className="grid gap-3 md:grid-cols-3">

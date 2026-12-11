@@ -880,7 +880,9 @@
       "goodsClass": "Güterklasse",
       "submit": "Material ausgeben",
       "done": "{quantity} an {worker} ausgegeben",
-      "noLots": "Keine Chargen mit Bestand."
+      "noLots": "Keine Chargen mit Bestand.",
+      "lotSearch": "Chargen suchen",
+      "moreLots": "Weitere Chargen anzeigen"
     },
     "receipts": {
       "title": "Wareneingänge",
@@ -918,7 +920,11 @@
       "removeLine": "Position {n} entfernen",
       "submit": "Wareneingang erfassen",
       "done": "Wareneingang auf {ref} erfasst",
-      "nothingOpen": "Das gesamte gesendete Material ist ausgeglichen."
+      "nothingOpen": "Das gesamte gesendete Material ist ausgeglichen.",
+      "location": "Einlagern in",
+      "locationHint": "Wo die Ware eingelagert wird. Optional, wenn das Material aus einer Charge kam: Der Eingang geht zurück in dieses Lager.",
+      "locationPlaceholder": "Lager wählen",
+      "locationDefault": "Woher das Material kam"
     },
     "bills": {
       "title": "Rechnungen des Lohnfertigers",
@@ -977,7 +983,15 @@
       "bill_not_service": "Nur eine Dienstleistungsrechnung kann verknüpft werden.",
       "bill_supplier_mismatch": "Diese Rechnung stammt von einem anderen Lieferanten als dem Lohnfertiger.",
       "bill_cancelled": "Eine stornierte Rechnung kann nicht verknüpft werden.",
-      "order_not_found": "Dieser Lohnfertigungsauftrag existiert nicht oder wurde entfernt."
+      "order_not_found": "Dieser Lohnfertigungsauftrag existiert nicht oder wurde entfernt.",
+      "lot_not_found": "Diese Charge existiert nicht.",
+      "lot_product_mismatch": "Charge {lot} gehört zu einem anderen Produkt.",
+      "lot_entity_mismatch": "Charge {lot} gehört zu einer anderen Rechtseinheit.",
+      "lot_reversed": "Charge {lot} wurde storniert und kann nicht verwendet werden.",
+      "lot_on_hold": "Charge {lot} ist gesperrt und kann nicht ausgegeben werden.",
+      "lot_expired": "Charge {lot} ist abgelaufen und kann nicht ausgegeben werden.",
+      "location_invalid": "Dieser Lagerort ist für diese Rechtseinheit nicht verfügbar.",
+      "charge_negative": "Die Vergütung darf nicht negativ sein."
     }
   }
 }

@@ -9,9 +9,10 @@ import { Qty } from "@/components/stock/common";
 import { useShortcut } from "@/components/shell/shortcuts";
 import { useLooseT, usePermSet } from "@/components/products/shared";
 import { useT } from "@/lib/i18n";
-import { JOB_WORK_STATUSES, pctText } from "@/lib/api/job-work/logic";
+import { JOB_WORK_STATUSES, JOB_WORK_TONE, pctText } from "@/lib/api/job-work/logic";
+import { searchJobWorkers } from "@/lib/api/job-work/api";
 import { useJobWorkOrders } from "@/lib/api/job-work/hooks";
-import type { JobWorkOrder } from "@/lib/api/job-work/types";
+import type { JobWorkOrder, JobWorkStatus } from "@/lib/api/job-work/types";
 import { JobWorkStatusText } from "./common";
 import { JobWorkFormDialog } from "./job-work-form";
 
@@ -28,8 +29,6 @@ function BalanceCell({ order }: { order: JobWorkOrder }) {
   );
 }
 
-const LIST_PAGE = "job-work";
-
 export function JobWorkScreen() {
   const t = useT("purchasing");
   const lt = useLooseT("purchasing");
@@ -37,22 +36,23 @@ export function JobWorkScreen() {
   const { perms, ready } = usePermSet();
   const canWrite = perms.has("trade:write");
   const [creating, setCreating] = useState(false);
-  const orders = useJobWorkOrders({});
-  const workers = useMemo(() => {
-    const seen = new Map<string, string>();
-    for (const o of orders.items) seen.set(o.job_worker_id, o.job_worker_name ?? "");
-    return [...seen].map(([value, label]) => ({ value, label }));
-  }, [orders.items]);
   const fields = useMemo<FilterField<JobWorkOrder>[]>(
     () => [
-      { id: "status", label: t("jobWork.filters.status"), type: "enum", options: JOB_WORK_STATUSES.map((s) => ({ value: s, label: lt(`jobWork.statuses.${s}`) })), value: (o) => o.status },
-      { id: "worker", label: t("jobWork.filters.jobWorker"), type: "enum", options: workers, value: (o) => o.job_worker_id },
+      { id: "status", label: t("jobWork.filters.status"), type: "enum", options: JOB_WORK_STATUSES.map((s) => ({ value: s, label: lt(`jobWork.statuses.${s}`), tone: JOB_WORK_TONE[s] })), value: (o) => o.status },
+      { id: "worker", label: t("jobWork.filters.jobWorker"), type: "ref", param: "job_worker_id", loadOptions: searchJobWorkers, value: (o) => o.job_worker_id },
       { id: "due", label: t("jobWork.columns.due"), type: "date", value: (o) => o.due_on },
     ],
-    [t, lt, workers],
+    [t, lt],
   );
-  // Saved views don't know this page yet (the contract's ViewPage lacks "job-work"), so the list keeps its filters in the URL only.
-  const list = useListState<JobWorkOrder>({ page: LIST_PAGE, fields, defaults: { sort: [{ id: "ref", desc: true }] }, sortToQuery: () => ({}) });
+  // Saved views don't know this page yet (the contract's ViewPage lacks "job-work", backend#979), so the list keeps its filters in the URL only.
+  const list = useListState<JobWorkOrder>({ page: "job-work", fields, defaults: { sort: [{ id: "ref", desc: true }] }, sortToQuery: () => ({}) });
+  // The list endpoint filters on one status and one job worker; every filter also runs on the loaded rows (`list.apply`).
+  const statusClause = list.clauses.find((c) => c.field === "status" && c.op === "in");
+  const workerClause = list.clauses.find((c) => c.field === "worker" && (c.op === "in" || c.op === "eq"));
+  const orders = useJobWorkOrders({
+    status: statusClause?.values.length === 1 ? (statusClause.values[0] as JobWorkStatus) : undefined,
+    job_worker_id: workerClause?.values.length === 1 ? workerClause.values[0] : undefined,
+  });
   const rows = useMemo(() => list.apply(orders.items, { search: (o) => `${o.ref} ${o.job_worker_name ?? ""} ${o.process} ${o.output_product_name ?? ""}` }), [list, orders.items]);
   useShortcut(canWrite ? { id: "jw-new", keys: "n", group: "lists", label: t("jobWork.new"), run: () => setCreating(true) } : null);
 

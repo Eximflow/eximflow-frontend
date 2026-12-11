@@ -9,6 +9,7 @@ import { useBreadcrumb } from "@/components/shell/shell-context";
 import { Qty } from "@/components/stock/common";
 import { useLooseT, usePermSet } from "@/components/products/shared";
 import { isConflictError } from "@/lib/api/core/errors";
+import { cmp } from "@/lib/api/products/decimal";
 import { canEditJobWork, canIssueMaterial, canReceive, pctText } from "@/lib/api/job-work/logic";
 import { useJobWorkOrder, useTransitionJobWork } from "@/lib/api/job-work/hooks";
 import type { JobWorkTransitionTarget } from "@/lib/api/job-work/types";
@@ -45,7 +46,7 @@ export function JobWorkRecord({ id }: { id: string }) {
     setConflict(true);
     void query.refetch();
   };
-  const hasOpen = order.issues.some((i) => Number(i.open_quantity) > 0);
+  const hasOpen = order.issues.some((i) => cmp(i.open_quantity, 0) > 0);
   const subject = { type: "job_work_order" as const, id: order.id };
   const move = (to: JobWorkTransitionTarget): RecordAction => ({
     label: t(`jobWork.transition.${to}`),
@@ -128,7 +129,7 @@ export function JobWorkRecord({ id }: { id: string }) {
       />
       {dialog === "issue" && <IssueDrawer order={order} onClose={() => setDialog(null)} onConflict={onConflict} />}
       {dialog === "receive" && <ReceiveDrawer order={order} onClose={() => setDialog(null)} onConflict={onConflict} />}
-      {dialog === "edit" && <JobWorkFormDialog order={order} onClose={() => setDialog(null)} />}
+      {dialog === "edit" && <JobWorkFormDialog order={order} onClose={() => setDialog(null)} onConflict={onConflict} />}
       {to && (
         <ConfirmDialog
           open

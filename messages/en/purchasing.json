@@ -880,7 +880,9 @@
       "goodsClass": "Goods class",
       "submit": "Issue material",
       "done": "{quantity} issued to {worker}",
-      "noLots": "No lots with stock."
+      "noLots": "No lots with stock.",
+      "lotSearch": "Search lots",
+      "moreLots": "Show more lots"
     },
     "receipts": {
       "title": "Receipts",
@@ -918,7 +920,11 @@
       "removeLine": "Remove line {n}",
       "submit": "Record receipt",
       "done": "Receipt recorded on {ref}",
-      "nothingOpen": "All the material sent has been settled."
+      "nothingOpen": "All the material sent has been settled.",
+      "location": "Receive into",
+      "locationHint": "Where the goods are stocked. Optional when the material left from a lot: the receipt goes back to that warehouse.",
+      "locationPlaceholder": "Choose a warehouse",
+      "locationDefault": "Where the material came from"
     },
     "bills": {
       "title": "Job worker bills",
@@ -977,7 +983,15 @@
       "bill_not_service": "Only a service bill can be linked.",
       "bill_supplier_mismatch": "That bill is from a different supplier than the job worker.",
       "bill_cancelled": "A cancelled bill can't be linked.",
-      "order_not_found": "This job work order doesn't exist or was removed."
+      "order_not_found": "This job work order doesn't exist or was removed.",
+      "lot_not_found": "That lot doesn't exist.",
+      "lot_product_mismatch": "Lot {lot} is a different product.",
+      "lot_entity_mismatch": "Lot {lot} belongs to another legal entity.",
+      "lot_reversed": "Lot {lot} was reversed and can't be used.",
+      "lot_on_hold": "Lot {lot} is on hold and can't be issued.",
+      "lot_expired": "Lot {lot} has expired and can't be issued.",
+      "location_invalid": "That location isn't available for this legal entity.",
+      "charge_negative": "The charge can't be negative."
     }
   }
 }

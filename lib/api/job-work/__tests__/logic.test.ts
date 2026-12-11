@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { balanceOf, checkIssueForm, checkOrderForm, checkReceiptLines, lossPct, pctText, statusAfterReceipt, type Settlement } from "../logic";
+import { balanceOf, checkIssueForm, checkOrderForm, checkReceiptLines, lossPct, pctText, receiptNeedsLocation, statusAfterReceipt, type Settlement } from "../logic";
 import type { JobWorkIssue } from "../types";
 
 const issueFact = { id: "i1", product_id: "p1", unit: "KGM", quantity: "5000" };
@@ -65,5 +65,29 @@ describe("ac1_checks", () => {
     expect(checkReceiptLines([line], [issue], "2026-01-01", "2026-01-02")).toEqual([]);
     const two = checkReceiptLines([line, { ...line, used: "30", loss: "20" }], [issue], "2026-01-01", "2026-01-02");
     expect(two).toEqual([{ code: "issue_balance_exceeded", field: "lines.1.used", params: { open: "40", asked: "50", unit: "KGM" } }]);
+  });
+
+  it("requires a positive material used (the API refuses zero) but allows zero loss", () => {
+    const issue = { id: "i1", open_quantity: "100", unit: "KGM" } as JobWorkIssue;
+    const line = { kind: "output" as const, product_id: "p", quantity: "10", unit: "KGM", issue_id: "i1", used: "", loss: "" };
+    expect(checkReceiptLines([line], [issue], "2026-01-01", "2026-01-02").map((p) => [p.code, p.field])).toEqual([["quantity_positive", "lines.0.used"]]);
+    expect(checkReceiptLines([{ ...line, used: "0" }], [issue], "2026-01-01", "2026-01-02").map((p) => p.field)).toEqual(["lines.0.used"]);
+    expect(checkReceiptLines([{ ...line, used: "5", loss: "0" }], [issue], "2026-01-01", "2026-01-02")).toEqual([]);
+  });
+
+  it("needs a location for output unless the material left from a lot", () => {
+    const line = { kind: "output" as const, product_id: "p", quantity: "10", unit: "KGM", issue_id: "i1", used: "5", loss: "0" };
+    const loose = { id: "i1", open_quantity: "100", unit: "KGM", lot_id: null } as JobWorkIssue;
+    const lotted = { ...loose, lot_id: "lot-1" } as JobWorkIssue;
+    expect(receiptNeedsLocation([line], [loose])).toBe(true);
+    expect(receiptNeedsLocation([line], [lotted])).toBe(false);
+    expect(checkReceiptLines([line], [loose], "2026-01-01", "2026-01-02", { location: "" }).map((p) => p.code)).toEqual(["location_required"]);
+    expect(checkReceiptLines([line], [loose], "2026-01-01", "2026-01-02", { location: "w1" })).toEqual([]);
+  });
+
+  it("accepts a zero charge and refuses a negative one", () => {
+    const ok = { job_worker_id: "w", process: "Dyeing", output_product_id: "p", output_quantity: "10", output_unit: "MTR", allowed_loss_pct: "3", charge_amount: "0", charge_basis: "lump_sum", currency: "INR" };
+    expect(checkOrderForm(ok)).toEqual([]);
+    expect(checkOrderForm({ ...ok, charge_amount: "-1" }).map((p) => p.code)).toEqual(["charge_negative"]);
   });
 });

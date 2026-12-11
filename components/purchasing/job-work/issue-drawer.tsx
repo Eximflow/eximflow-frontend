@@ -11,10 +11,13 @@ import { checkIssueForm } from "@/lib/api/job-work/logic";
 import { useIssueMaterial } from "@/lib/api/job-work/hooks";
 import type { JobWorkGoodsClass, JobWorkOrder } from "@/lib/api/job-work/types";
 import { useLots } from "@/lib/api/stock/hooks";
+import type { Lot } from "@/lib/api/stock/types";
+import { cmp } from "@/lib/api/products/decimal";
 import { useProduct } from "@/lib/api/products/hooks";
 import { useJobWorkError, useJobWorkFieldErrors, useJobWorkProblemText } from "./common";
 
 const NO_LOT = "";
+const LOT_CODES = ["lot_not_found", "lot_product_mismatch", "lot_entity_mismatch", "lot_reversed", "lot_on_hold", "lot_expired"];
 
 export function IssueDrawer({ order, onClose, onConflict }: { order: JobWorkOrder; onClose: () => void; onConflict: () => void }) {
   const t = useT("purchasing");
@@ -25,8 +28,9 @@ export function IssueDrawer({ order, onClose, onConflict }: { order: JobWorkOrde
   const errorText = useJobWorkError();
   const fieldErrorsOf = useJobWorkFieldErrors();
   const issue = useIssueMaterial(order.id);
-  const lots = useLots({});
   const [lotId, setLotId] = useState(NO_LOT);
+  const [lotSearch, setLotSearch] = useState("");
+  const [picked, setPicked] = useState<Lot | null>(null);
   const [productId, setProductId] = useState("");
   const [quantity, setQuantity] = useState("");
   const [unit, setUnit] = useState("");
@@ -37,9 +41,11 @@ export function IssueDrawer({ order, onClose, onConflict }: { order: JobWorkOrde
   const [server, setServer] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
 
-  const lot = lots.items.find((l) => l.id === lotId) ?? null;
+  // Lots of the chosen product that still have stock (the lots list leaves empty lots out unless asked).
+  const lots = useLots({ product_id: productId || null, q: lotSearch.trim() || null }, { enabled: !!productId });
+  const lot = picked && picked.id === lotId ? picked : (lots.items.find((l) => l.id === lotId) ?? null);
   const product = useProduct(!lot && productId ? productId : null);
-  const effProduct = lot ? lot.product_id : productId;
+  const effProduct = productId;
   const effUnit = lot ? lot.unit : unit || product.data?.unit || "";
   const problems = useMemo(
     () => checkIssueForm({ product_id: effProduct, quantity, unit: effUnit, issued_on: issuedOn }, today, lot ? { ref: lot.ref, available: lot.available_qty, unit: lot.unit } : null),
@@ -47,6 +53,19 @@ export function IssueDrawer({ order, onClose, onConflict }: { order: JobWorkOrde
   );
   const errs = { ...issuesByField(problems, problemText), ...server };
   const show = (k: string) => (submitted ? errs[k] : server[k]);
+  const chooseProduct = (id: string) => {
+    setProductId(id);
+    setLotId(NO_LOT);
+    setPicked(null);
+    setLotSearch("");
+    setUnit("");
+    setServer({});
+  };
+  const chooseLot = (id: string) => {
+    setLotId(id);
+    setPicked(lots.items.find((l) => l.id === id) ?? null);
+    setServer({});
+  };
 
   const submit = async () => {
     setSubmitted(true);
@@ -67,8 +86,8 @@ export function IssueDrawer({ order, onClose, onConflict }: { order: JobWorkOrde
       }
       const fields = fieldErrorsOf(err);
       const code = isApiError(err) ? err.code : undefined;
-      // The lot's free quantity and a unit that can't convert belong on their fields.
-      const own = code === "lot_insufficient" ? "quantity" : code === "unit_not_convertible" ? "unit" : null;
+      // The lot's free quantity, a lot that can't be used and a unit that can't convert belong on their fields.
+      const own = code === "lot_insufficient" ? "quantity" : code === "unit_not_convertible" ? "unit" : code && LOT_CODES.includes(code) ? "lot_id" : null;
       if (own) setServer({ ...fields, [own]: errorText(err) });
       else {
         setServer(fields);
@@ -98,24 +117,37 @@ export function IssueDrawer({ order, onClose, onConflict }: { order: JobWorkOrde
     >
       <div className="flex flex-col gap-4 p-4 md:p-5">
         {error && <Callout tone="block">{error}</Callout>}
-        <Select
-          label={t("jobWork.issue.lot")}
-          value={lotId}
-          onChange={setLotId}
-          placeholder={lots.query.isLoading ? t("common.loading") : t("jobWork.issue.lotPlaceholder")}
-          options={[
-            { value: NO_LOT, label: t("jobWork.issue.lotNone") },
-            ...lots.items.map((l) => ({ value: l.id, label: t("jobWork.issue.lotOption", { ref: l.ref, product: l.product_name ?? "" }), description: t("jobWork.issue.lotAvailable", { quantity: `${qtyText(l.available_qty)} ${l.unit}` }) })),
-          ]}
-        />
-        {lot && (
-          <p className="m-0 flex items-center gap-2 text-[12.5px] text-ink-3">
-            {lot.product_name} <Qty value={lot.available_qty} unit={lot.unit} strong />
-          </p>
+        <ProductPicker label={t("jobWork.issue.product")} required value={productId} onChange={chooseProduct} error={show("product_id")} />
+        {productId && (
+          <div className="flex flex-col gap-2">
+            <TextInput label={t("jobWork.issue.lotSearch")} optional value={lotSearch} onChange={setLotSearch} />
+            <Select
+              label={t("jobWork.issue.lot")}
+              value={lotId}
+              onChange={chooseLot}
+              placeholder={lots.query.isLoading ? t("common.loading") : t("jobWork.issue.lotPlaceholder")}
+              error={show("lot_id")}
+              options={[
+                { value: NO_LOT, label: t("jobWork.issue.lotNone") },
+                ...lots.items.filter((l) => cmp(l.available_qty, 0) > 0).map((l) => ({ value: l.id, label: t("jobWork.issue.lotOption", { ref: l.ref, product: l.product_name ?? "" }), description: t("jobWork.issue.lotAvailable", { quantity: `${qtyText(l.available_qty)} ${unitLabel(l.unit)}` }) })),
+              ]}
+            />
+            {lots.hasMore && (
+              <div>
+                <Button size="sm" variant="ghost" loading={lots.isLoadingMore} onClick={() => void lots.loadMore()}>
+                  {t("jobWork.issue.moreLots")}
+                </Button>
+              </div>
+            )}
+            {lot && (
+              <p className="m-0 flex items-center gap-2 text-[12.5px] text-ink-3">
+                {lot.product_name} <Qty value={lot.available_qty} unit={lot.unit} strong />
+              </p>
+            )}
+          </div>
         )}
-        {!lot && <ProductPicker label={t("jobWork.issue.product")} required value={productId} onChange={setProductId} error={show("product_id")} />}
         <div className="grid grid-cols-2 gap-3">
-          <NumberInput label={t("jobWork.issue.quantity")} required value={quantity} onChange={setQuantity} scale={3} min="0" error={show("quantity")} />
+          <NumberInput label={t("jobWork.issue.quantity")} required value={quantity} onChange={setQuantity} scale={4} min="0" error={show("quantity")} />
           {lot ? <TextInput label={t("jobWork.issue.unit")} value={unitLabel(lot.unit)} onChange={() => undefined} disabled /> : <UnitPicker label={t("jobWork.issue.unit")} required value={effUnit} onChange={setUnit} error={show("unit")} />}
         </div>
         <div className="grid grid-cols-2 gap-3">

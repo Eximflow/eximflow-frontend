@@ -10,7 +10,7 @@
 import { defineMockOp } from "@/lib/api/core/ops";
 import { DAY, dayFromNow, fromNow, mockResponse } from "@/lib/api/core/mock";
 import { add, cmp, sub, sum, toPlain, tryDec } from "@/lib/api/products/decimal";
-import { checkVersion, conflict, fieldError, fixtureId, forbidden, mockCostsVisible, newId, notFound, nowIso, pageOf, requirePermission, unprocessable } from "@/lib/api/products/mock-kit";
+import { checkVersion, conflict, fieldError, fixtureId, mockCostsVisible, newId, notFound, nowIso, pageOf, requirePermission, unprocessable } from "@/lib/api/products/mock-kit";
 import { pid } from "@/lib/api/products/fixtures";
 import { mockProduct } from "@/lib/api/products/mock";
 import { partyById, SUPPLIERS } from "@/lib/api/products/parties";
@@ -139,7 +139,7 @@ function fixtures(): Rec[] {
           ],
         },
       ],
-      bill_ids: ["vb_mock_3"],
+      bill_ids: ["vb_mock_4"],
       created_at: fromNow(-16 * DAY),
     },
     {
@@ -404,6 +404,7 @@ const mock = {
     const settlements: Settlement[] = r.receipts.flatMap((rc) => rc.lines.flatMap((l) => l.consumptions.map((c) => ({ issue_id: c.issue_id, kind: l.kind, quantity: c.issue_quantity, loss: c.issue_loss }))));
     const used = new Map<string, string>([...issueTotals(settlements)].map(([k, t]) => [k, t.settled]));
     const lines: JobWorkReceipt["lines"] = [];
+    const pending: { n: number; kind: string; product_id: string; quantity: string; unit: string; batch: string | null; consumptions: JobWorkConsumption[] }[] = [];
     let receivedNow = "0";
     for (const [n, x] of b.lines.entries()) {
       if (!productUnit(x.product_id)) throw unprocessable("product_not_found", "That product doesn't exist.");
@@ -416,7 +417,11 @@ const mock = {
       }
       let returned = "0";
       const consumptions: JobWorkConsumption[] = [];
-      for (const c of x.consumptions) {
+      for (const [m, c] of x.consumptions.entries()) {
+        const cq = tryDec(String(c.quantity));
+        if (!cq || cmp(cq, 0) <= 0) throw fieldError(`lines.${n}.consumptions.${m}.quantity`, "quantity_positive", "quantity_positive");
+        const cl = tryDec(String(c.loss_quantity ?? "0"));
+        if (!cl || cmp(cl, 0) < 0) throw fieldError(`lines.${n}.consumptions.${m}.loss_quantity`, "quantity_positive", "quantity_positive");
         const issue = r.issues.find((i) => i.id === c.issue_id);
         if (!issue) throw unprocessable("issue_not_found", "That issue doesn't belong to this order.");
         if (x.kind === "returned_material") {
@@ -432,11 +437,10 @@ const mock = {
         consumptions.push({ id: newId(K + 4), issue_id: issue.id, quantity: String(c.quantity), unit: c.unit, loss_quantity: loss, issue_quantity: String(c.quantity), issue_loss: loss });
       }
       if (x.kind === "returned_material" && cmp(returned, String(x.quantity)) !== 0) throw unprocessable("returned_quantity_mismatch", "Returned material must settle exactly its quantity.", { quantity: String(x.quantity), unit: x.unit });
-      let lot: { id: string; ref: string } | null = null;
-      if (x.kind !== "scrap" && mockProduct(x.product_id)) {
-        const created = await mockStockApi.createLot({ product_id: x.product_id, warehouse_id: whId(1), lot_no: `${r.ref}-${seq + 1}-${n + 1}`, batch_no: x.batch_number ?? null, quantity: toPlain(qty), unit: x.unit, qc_status: "pending" });
-        lot = { id: created.id, ref: created.ref };
-      }
+      // Output always becomes a lot; returned material only when it was sent from a lot; scrap when its product is stocked.
+      const fromLot = consumptions.some((c) => r.issues.find((i) => i.id === c.issue_id)?.lot_id);
+      const makesLot = x.kind === "output" || (x.kind === "returned_material" ? fromLot : !!mockProduct(x.product_id));
+      if (makesLot) pending.push({ n, kind: x.kind, product_id: x.product_id, quantity: toPlain(qty), unit: x.unit, batch: x.batch_number ?? null, consumptions });
       seq += 1;
       lines.push({
         id: newId(K + 3),
@@ -448,15 +452,33 @@ const mock = {
         quantity: toPlain(qty),
         unit: x.unit,
         batch_number: x.batch_number ?? null,
-        lot_id: lot?.id ?? null,
-        lot_ref: lot?.ref ?? null,
+        lot_id: null,
+        lot_ref: null,
         unit_cost: null,
         cost_currency: null,
         cost_incomplete: false,
         consumptions,
       });
     }
-    const receipt: JobWorkReceipt = { id: newId(K + 2), received_on: b.received_on, return_ref: b.return_ref ?? null, return_date: b.return_date ?? null, location_id: b.location_id ?? whId(1), notes: b.notes ?? null, lines, created_at: nowIso() };
+    // Where the lots go: the location given, else the warehouse the consumed material left from; 422 when neither is known.
+    let location: string | null = b.location_id ?? null;
+    if (pending.length && !location) {
+      for (const p of pending) {
+        for (const c of p.consumptions) {
+          const lotId = r.issues.find((i) => i.id === c.issue_id)?.lot_id;
+          if (lotId && !location) location = (await mockStockApi.lot(lotId).catch(() => null))?.location_id ?? null;
+        }
+      }
+      if (!location) throw unprocessable("location_required", "Choose where the goods are received.");
+    }
+    for (const p of pending) {
+      if (!mockProduct(p.product_id)) continue;
+      const created = await mockStockApi.createLot({ product_id: p.product_id, warehouse_id: location!, lot_no: `${r.ref}-${seq + 1}-${p.n + 1}`, batch_no: p.batch, quantity: p.quantity, unit: p.unit, qc_status: "pending" });
+      const line = lines[p.n];
+      line.lot_id = created.id;
+      line.lot_ref = created.ref;
+    }
+    const receipt: JobWorkReceipt = { id: newId(K + 2), received_on: b.received_on, return_ref: b.return_ref ?? null, return_date: b.return_date ?? null, location_id: location, notes: b.notes ?? null, lines, created_at: nowIso() };
     const receivedBefore = sum(r.receipts.flatMap((rc) => rc.lines).filter((l) => l.kind === "output").map((l) => l.quantity));
     const materialOpen = r.issues.some((i) => cmp(sub(i.quantity, used.get(i.id) ?? "0"), 0) > 0);
     const status = statusAfterReceipt(r.status, toPlain(add(receivedBefore, receivedNow)), r.output_quantity, materialOpen);
@@ -484,11 +506,11 @@ const mock = {
     const r = find(id);
     if (r.status === "cancelled") throw conflict("not_editable", "A cancelled order's bills can't be changed.", { status: r.status });
     checkVersion(r.version, ifMatch, false);
-    if (!mockCostsVisible()) throw forbidden("Your role can't see supplier bills.", "costs_hidden");
     registerSupplierBillMockOps();
+    // Like the API: the bill is read here without the viewer's costs permission (the bills read hides them for a role without it).
     const bill = await callOp("get_vendor_bill", { path: { vendor_bill_id: vendorBillId } }).catch(() => null);
     if (!bill) throw notFound("Vendor bill");
-    // MOCK: the supplier-bills fixtures only hold goods bills, so the real rule (a service bill) is not checked here.
+    if (bill.kind !== "service") throw unprocessable("bill_not_service", "Only a service bill can be linked.");
     if (bill.supplier_id !== r.job_worker_id) throw unprocessable("bill_supplier_mismatch", "That bill is from a different supplier.");
     if (bill.status === "cancelled") throw unprocessable("bill_cancelled", "A cancelled bill can't be linked.");
     if (r.bill_ids.includes(bill.id)) return mockResponse(await read(r));
@@ -504,10 +526,8 @@ const mock = {
   },
 };
 
-let registered = false;
+/** Registers (or re-registers, after a test overrode an op) the job work mock handlers. */
 export function registerJobWorkMockOps(): void {
-  if (registered) return;
-  registered = true;
   defineMockOp("list_job_work_orders", ({ query }) => mock.list(query ?? {}));
   defineMockOp("get_job_work_order", ({ path }) => mock.get(path!.order_id));
   defineMockOp("create_job_work_order", ({ body }) => mock.create(body!));

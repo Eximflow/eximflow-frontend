@@ -3,10 +3,11 @@
 // JW-02 sections: material balance, issues, receipts
 import Link from "next/link";
 import { DateText } from "@/components/patterns";
-import { Callout } from "@/components/ui";
+import { Callout, unitLabel } from "@/components/ui";
 import { Qty } from "@/components/stock/common";
 import { Section, useLooseT } from "@/components/products/shared";
 import { useT } from "@/lib/i18n";
+import { dayText } from "./common";
 import { pctText } from "@/lib/api/job-work/logic";
 import type { JobWorkOrder } from "@/lib/api/job-work/types";
 import { qtyText } from "@/components/stock/common";
@@ -25,10 +26,10 @@ export function BalanceSection({ order }: { order: JobWorkOrder }) {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[13px] text-ink-3">
               <span>
                 {t("jobWork.balance.outputReceived")}:{" "}
-                <span className="mono tabular text-ink">{t("jobWork.balance.outputOf", { received: qtyText(b.received_output), expected: `${qtyText(b.expected_output)} ${b.output_unit}` })}</span>
+                <span className="mono tabular text-ink">{t("jobWork.balance.outputOf", { received: qtyText(b.received_output), expected: `${qtyText(b.expected_output)} ${unitLabel(b.output_unit)}` })}</span>
               </span>
               {b.unit && b.loss !== null && (
-                <span className={warn ? "font-medium text-warn-ink" : ""}>{t("jobWork.balance.lossLine", { loss: `${qtyText(b.loss)} ${b.unit}`, pct: pctText(b.loss_pct), allowed: pctText(b.allowed_loss_pct) })}</span>
+                <span className={warn ? "font-medium text-warn-ink" : ""}>{t("jobWork.balance.lossLine", { loss: `${qtyText(b.loss)} ${unitLabel(b.unit)}`, pct: pctText(b.loss_pct), allowed: pctText(b.allowed_loss_pct) })}</span>
               )}
             </div>
             {warn ? (
@@ -159,7 +160,7 @@ export function ReceiptsSection({ order, actions }: { order: JobWorkOrder; actio
           {order.receipts.map((rc) => (
             <li key={rc.id} className="px-4 py-3 md:px-5" data-testid="jw-receipt">
               <p className="m-0 mb-2 flex flex-wrap items-center gap-x-3 text-[12.5px] text-ink-3">
-                <span className="font-medium text-ink">{t("jobWork.receipts.receivedOn", { date: rc.received_on })}</span>
+                <span className="font-medium text-ink">{t("jobWork.receipts.receivedOn", { date: dayText(rc.received_on) })}</span>
                 {rc.return_ref && <span className="mono">{t("jobWork.receipts.returnRef", { ref: rc.return_ref })}</span>}
                 <span>{t("jobWork.receipts.lines", { count: rc.lines.length })}</span>
               </p>
@@ -181,7 +182,7 @@ export function ReceiptsSection({ order, actions }: { order: JobWorkOrder; actio
                       <Qty value={l.quantity} unit={l.unit} strong />
                       {l.consumptions.map((c) => (
                         <span key={c.id} className="text-[12px] text-ink-4">
-                          {t("jobWork.receipts.settlesText", { used: `${qtyText(c.issue_quantity)} ${c.unit}`, loss: qtyText(c.issue_loss) })}
+                          {t("jobWork.receipts.settlesText", { used: `${qtyText(c.issue_quantity)} ${unitLabel(order.issues.find((i) => i.id === c.issue_id)?.unit ?? c.unit)}`, loss: qtyText(c.issue_loss) })}
                         </span>
                       ))}
                     </span>

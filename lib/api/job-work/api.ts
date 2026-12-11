@@ -1,6 +1,7 @@
 /** Job work over the typed operations (`callOp`): the real API in http mode, `./mock` handlers in mock mode. */
 import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
+import { registerPartiesMockOps } from "@/lib/api/parties/mock/register";
 import { DEFAULT_PAGE_SIZE } from "@/lib/api/core/pagination";
 import type { JobWorkCreate, JobWorkIssueCreate, JobWorkOrder, JobWorkPage, JobWorkQuery, JobWorkReceiptCreate, JobWorkTransitionTarget, JobWorkUpdate, WriteOptions } from "./types";
 
@@ -21,3 +22,11 @@ export const jobWorkApi = {
   unlinkBill: (id: string, vendorBillId: string, version: number): Promise<JobWorkOrder> =>
     callOp("unlink_job_work_bill", { path: { order_id: id, vendor_bill_id: vendorBillId }, ifMatch: etagFor(version) }),
 };
+
+/** Job workers are suppliers: the filter's options, searched by name. */
+export async function searchJobWorkers(q: string): Promise<{ value: string; label: string; hint?: string }[]> {
+  registerPartiesMockOps();
+  const page = await callOp("list_parties", { query: { q: q.trim() || undefined, role: "supplier", limit: 25 } });
+  const items = "items" in page ? page.items : [];
+  return items.map((p) => ({ value: p.id, label: p.display_name ?? p.legal_name, hint: p.country ?? undefined }));
+}

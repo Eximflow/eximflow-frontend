@@ -7,18 +7,20 @@ import { StatusText } from "@/components/patterns";
 import { Button, Callout, Dialog, DialogBody, HiddenForRole, Select, useToast } from "@/components/ui";
 import { Amount } from "@/components/purchasing/common";
 import { Section } from "@/components/products/shared";
-import { getApiMode } from "@/lib/api/core/config";
 import { isConflictError } from "@/lib/api/core/errors";
 import { useInfiniteOp } from "@/lib/api/core/hooks";
 import { useLinkJobWorkBill, useUnlinkJobWorkBill } from "@/lib/api/job-work/hooks";
 import type { JobWorkOrder } from "@/lib/api/job-work/types";
+import { useLooseT } from "@/components/products/shared";
 import { useT } from "@/lib/i18n";
 import { useJobWorkError } from "./common";
 
+const STATUS_TONE: Record<string, "ok" | "warn" | "info" | "neutral"> = { draft: "neutral", approved: "info", partially_paid: "warn", paid: "ok", cancelled: "neutral" };
 const open = (id: string) => `/payments/costs?segment=supplier&id=${encodeURIComponent(id)}`;
 
 export function BillsSection({ order, canWrite, onConflict }: { order: JobWorkOrder; canWrite: boolean; onConflict: () => void }) {
   const t = useT("purchasing");
+  const lt = useLooseT("purchasing");
   const toast = useToast();
   const errorText = useJobWorkError();
   const unlink = useUnlinkJobWorkBill(order.id);
@@ -62,7 +64,7 @@ export function BillsSection({ order, canWrite, onConflict }: { order: JobWorkOr
                 <span className="text-[12.5px] text-ink-3">
                   {t("jobWork.bills.number")}: <span className="mono">{b.supplier_bill_number}</span>
                 </span>
-                <StatusText tone={b.status === "paid" ? "ok" : b.status === "cancelled" ? "neutral" : "info"}>{b.status.replace(/_/g, " ")}</StatusText>
+                <StatusText tone={STATUS_TONE[b.status] ?? "neutral"}>{lt(`bills.statuses.${b.status}`)}</StatusText>
               </span>
               <span className="flex items-center gap-3">
                 <Amount amount={b.total_amount} currency={b.currency} />
@@ -96,10 +98,9 @@ function LinkBillDialog({ order, onClose, run }: { order: JobWorkOrder; onClose:
   const toast = useToast();
   const link = useLinkJobWorkBill(order.id);
   const [pick, setPick] = useState("");
-  // MOCK: the demo bills are all goods bills, so the demo lists every bill of the job worker; the API takes service bills only.
-  const kind = getApiMode() === "http" ? "service" : undefined;
-  const bills = useInfiniteOp("list_vendor_bills", { query: { supplier_id: order.job_worker_id, ...(kind ? { kind } : {}), limit: 100 } });
-  const options = bills.items.filter((b) => b.status !== "cancelled" && !order.vendor_bill_ids.includes(b.id)).map((b) => ({ value: b.id, label: `${b.ref} · ${b.supplier_bill_number}`, hint: b.status.replace(/_/g, " ") }));
+  const lt = useLooseT("purchasing");
+  const bills = useInfiniteOp("list_vendor_bills", { query: { supplier_id: order.job_worker_id, kind: "service", limit: 100 } });
+  const options = bills.items.filter((b) => b.status !== "cancelled" && !order.vendor_bill_ids.includes(b.id)).map((b) => ({ value: b.id, label: `${b.ref} · ${b.supplier_bill_number}`, hint: lt(`bills.statuses.${b.status}`) }));
   return (
     <Dialog
       open

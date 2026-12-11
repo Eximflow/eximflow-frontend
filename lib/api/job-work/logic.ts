@@ -169,6 +169,10 @@ export interface Problem {
   params?: Record<string, string>;
 }
 
+const nonNegative = (v: string | null | undefined): boolean => {
+  const d = tryDec(v ?? "");
+  return !!d && cmp(d, 0) >= 0;
+};
 const positive = (v: string | null | undefined): boolean => {
   const d = tryDec(v ?? "");
   return !!d && cmp(d, 0) > 0;
@@ -190,7 +194,7 @@ export function checkOrderForm(f: { job_worker_id: string; process: string; outp
   }
   const hasAmount = f.charge_amount !== "";
   if (hasAmount !== !!f.charge_basis || (hasAmount && !f.currency)) out.push({ code: "charge_incomplete", field: "charge_amount" });
-  else if (hasAmount && !positive(f.charge_amount)) out.push({ code: "quantity_positive", field: "charge_amount" });
+  else if (hasAmount && !nonNegative(f.charge_amount)) out.push({ code: "charge_negative", field: "charge_amount" });
   return out;
 }
 
@@ -222,8 +226,9 @@ export interface ReceiptLineDraft {
  * The receive drawer: each line needs a product and quantity, and settles an issue; what all lines settle of one
  * issue (used + lost) can't exceed what is still open on it. Returned material settles exactly its quantity.
  */
-export function checkReceiptLines(lines: readonly ReceiptLineDraft[], issues: readonly JobWorkIssue[], receivedOn: string, today: string): Problem[] {
+export function checkReceiptLines(lines: readonly ReceiptLineDraft[], issues: readonly JobWorkIssue[], receivedOn: string, today: string, where: { location: string } | null = null): Problem[] {
   const out: Problem[] = [];
+  if (where && !where.location && receiptNeedsLocation(lines, issues)) out.push({ code: "location_required", field: "location_id" });
   if (!receivedOn) out.push({ code: "date_required", field: "received_on" });
   else if (receivedOn > today) out.push({ code: "future_date", field: "received_on" });
   if (!lines.length) out.push({ code: "lines_required", field: "lines" });
@@ -239,10 +244,15 @@ export function checkReceiptLines(lines: readonly ReceiptLineDraft[], issues: re
     }
     const issue = issues.find((i) => i.id === l.issue_id);
     if (!issue) return;
-    const used = l.used === "" ? "0" : l.used;
+    // The API takes the material used as a positive quantity (loss may be zero), so blank or zero is refused here.
+    const used = l.kind === "returned_material" ? l.quantity : l.used;
     const loss = l.loss === "" ? "0" : l.loss;
-    if (!tryDec(used) || !tryDec(loss) || cmp(used, 0) < 0 || cmp(loss, 0) < 0) {
+    if (!positive(used)) {
       out.push({ code: "quantity_positive", field: at("used") });
+      return;
+    }
+    if (!tryDec(loss) || cmp(loss, 0) < 0) {
+      out.push({ code: "quantity_positive", field: at("loss") });
       return;
     }
     if (l.kind === "returned_material" && cmp(used, l.quantity) !== 0) out.push({ code: "returned_quantity_mismatch", field: at("used"), params: { quantity: l.quantity, unit: l.unit } });
@@ -252,6 +262,16 @@ export function checkReceiptLines(lines: readonly ReceiptLineDraft[], issues: re
     else left.set(issue.id, toPlain(sub(open, asked)));
   });
   return out;
+}
+
+/**
+ * Whether a receipt needs a location: it makes a lot (output always; returned material and scrap are taken as
+ * stocked) and no material it settles left from a lot, whose warehouse the API would otherwise use.
+ */
+export function receiptNeedsLocation(lines: readonly ReceiptLineDraft[], issues: readonly JobWorkIssue[]): boolean {
+  const settled = lines.map((l) => issues.find((i) => i.id === l.issue_id)).filter((i): i is JobWorkIssue => !!i);
+  if (settled.some((i) => !!i.lot_id)) return false;
+  return lines.some((l) => l.kind === "output");
 }
 
 /** Loss text for a balance card: "Loss 190 KGM · 3.8% (allowed 3%)". Numbers only; the screen adds the words. */
