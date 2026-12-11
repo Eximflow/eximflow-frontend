@@ -1,21 +1,26 @@
-/** Home and work over the real API: typed client and real paths; untyped `request()` only for MOCK endpoints. */
-import { api, request } from "@/lib/api/core";
+/** Home and work over the real API: typed client and real paths. */
+import { api } from "@/lib/api/core";
 import type { NotificationsApi, OperationsApi, TasksApi } from "./api";
-import type { Playbook, PlaybookApplyResult, ShipmentPlan } from "./types";
+import type { Playbook, ShipmentPlan } from "./types";
 
 export const operationsHttp: OperationsApi = {
   summary: (q, signal) => api.get("/operations/summary", { query: q, signal }),
   activity: (q, signal) => api.get("/activity", { query: q, signal }),
   calendar: (q, signal) => api.get("/calendar", { query: { from: q.from, to: q.to, kind: q.kinds }, signal }),
-  // MOCK: GET /playbooks not in openapi.json (TSK-03, P1).
-  listPlaybooks: (q, signal) => request<{ items: Playbook[] }>("/playbooks", { query: { include_archived: q?.include_archived }, signal }),
-  // MOCK: POST /playbooks not in openapi.json.
-  createPlaybook: (body, opts) => request<Playbook>("/playbooks", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /playbooks/{id} not in openapi.json.
-  updatePlaybook: (id, body, ifMatch) => request<Playbook>(`/playbooks/${encodeURIComponent(id)}`, { method: "PATCH", body, ifMatch }),
-  // MOCK: DELETE /playbooks/{id} not in openapi.json.
+  listPlaybooks: async (q, signal) => {
+    const items: Playbook[] = [];
+    let cursor: string | null = null;
+    do {
+      const page: { items: Playbook[]; next_cursor?: string | null } = await api.get("/playbooks", { query: { include_archived: q?.include_archived, cursor, limit: 100 }, signal });
+      items.push(...page.items);
+      cursor = page.next_cursor ?? null;
+    } while (cursor);
+    return { items };
+  },
+  createPlaybook: (body, opts) => api.post("/playbooks", { body, idempotencyKey: opts?.idempotencyKey }),
+  updatePlaybook: (id, body, ifMatch) => api.patch("/playbooks/{playbook_id}", { path: { playbook_id: id }, body, ifMatch }),
   archivePlaybook: async (id, ifMatch) => {
-    await request(`/playbooks/${encodeURIComponent(id)}`, { method: "DELETE", ifMatch });
+    await api.delete("/playbooks/{playbook_id}", { path: { playbook_id: id }, ifMatch });
   },
   shipmentPlan: async (shipmentId, signal): Promise<ShipmentPlan> => {
     const s = await api.get("/shipments/{shipment_id}", { path: { shipment_id: shipmentId }, signal });
@@ -27,9 +32,8 @@ export const operationsHttp: OperationsApi = {
       dates: { booking_confirmed: b?.confirmed_at ?? null, si_cutoff: b?.si_cutoff ?? null, vgm_cutoff: b?.vgm_cutoff ?? null, cy_cutoff: b?.cy_cutoff ?? null, etd: b?.etd ?? s.etd ?? null, eta: b?.eta ?? s.eta ?? null, delivered: null },
     };
   },
-  // MOCK: POST /shipments/{id}/playbooks/{pid}/apply not in openapi.json (TSK-04).
   applyPlaybook: (shipmentId, playbookId, opts) =>
-    request<PlaybookApplyResult>(`/shipments/${encodeURIComponent(shipmentId)}/playbooks/${encodeURIComponent(playbookId)}/apply`, { method: "POST", idempotencyKey: opts?.idempotencyKey }),
+    api.post("/shipments/{shipment_id}/playbooks/{playbook_id}/apply", { path: { shipment_id: shipmentId, playbook_id: playbookId }, idempotencyKey: opts?.idempotencyKey }),
 };
 
 export const tasksHttp: TasksApi = {

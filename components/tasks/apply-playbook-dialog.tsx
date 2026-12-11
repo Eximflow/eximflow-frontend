@@ -9,15 +9,15 @@ import { formatDateTime } from "@/lib/format";
 import { getLocaleContext } from "@/lib/locale-context";
 import { usePermission } from "@/lib/permissions";
 import { useErrorText } from "@/lib/i18n/errors";
-import { Banner, Button, Combobox, Dialog, useToast } from "@/components/ui";
+import { Banner, Button, Combobox, Dialog } from "@/components/ui";
 import { IconAlert, IconClock } from "@/components/ui/icons";
-import { planPlaybook, sortSteps } from "@/lib/api/operations";
+import { planPlaybook, sortSteps, type PlaybookApplyResult } from "@/lib/api/operations";
+import { ApiError } from "@/lib/api/core/errors";
 import { personName, useApplyPlaybook, usePlaybooks, useShipmentPlan, useWorkspacePeople } from "@/lib/api/operations/hooks";
 import { useLinkTargets } from "@/lib/api/inbox/hooks";
 
 export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: initialPlaybook, onClose }: { shipmentId?: string | null; playbookId?: string | null; onClose: () => void }) {
   const t = useT("tasks");
-  const toast = useToast();
   const errorText = useErrorText();
   const canWrite = usePermission("trade:write");
   const people = useWorkspacePeople();
@@ -28,6 +28,8 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
   const [playbookId, setPlaybookId] = useState(initialPlaybook ?? "");
   const plan = useShipmentPlan(shipmentId || null);
   const apply = useApplyPlaybook();
+  const [result, setResult] = useState<PlaybookApplyResult | null>(null);
+  const [applyError, setApplyError] = useState<string | null>(null);
   const tz = (getLocaleContext().workspaceTimeZone ?? getLocaleContext().timeZone);
 
   const pb = playbooks.data?.items.find((p) => p.id === playbookId) ?? null;
@@ -35,22 +37,21 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
   const dated = preview.filter((p) => p.due_at);
   const waiting = preview.filter((p) => !p.due_at);
 
-  const submit = () =>
+  const submit = () => {
+    setApplyError(null);
     apply.mutate(
       { shipmentId, playbookId },
       {
         onSuccess: (r) => {
-          const later = r.skipped.filter((s) => s.reason === "anchor_unknown").length;
-          const already = r.skipped.filter((s) => s.reason === "already_applied").length;
-          toast(t("apply.done", { count: r.created.length }), {
-            tone: "ok",
-            description: [later ? t("apply.waitingNote", { count: later }) : null, already ? t("apply.alreadyNote", { count: already }) : null].filter(Boolean).join(" · ") || undefined,
-          });
-          onClose();
+          setResult(r);
         },
-        onError: (e) => toast(errorText(e), { tone: "block" }),
+        // 404: the playbook was archived (or removed) since the list loaded.
+        onError: (e) => setApplyError(e instanceof ApiError && e.status === 404 ? t("apply.archived") : errorText(e)),
       },
     );
+  };
+  const stepTitle = (id: string) => pb?.steps.find((x) => x.id === id)?.title ?? "";
+  const stepAnchor = (id: string) => pb?.steps.find((x) => x.id === id)?.anchor ?? "etd";
 
   return (
     <Dialog
@@ -60,19 +61,41 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
       title={t("apply.title")}
       description={plan.data ? t("apply.descriptionFor", { ref: plan.data.ref }) : t("apply.description")}
       footer={
-        <>
-          <Button variant="ghost" onClick={onClose}>
-            {t("create.cancel")}
+        result ? (
+          <Button variant="primary" onClick={onClose}>
+            {t("apply.close")}
           </Button>
-          <Button variant="primary" onClick={submit} loading={apply.isPending} disabled={!canWrite || !pb || !plan.data || dated.length === 0}>
-            {t("apply.submit", { count: dated.length })}
-          </Button>
-        </>
+        ) : (
+          <>
+            <Button variant="ghost" onClick={onClose}>
+              {t("create.cancel")}
+            </Button>
+            <Button variant="primary" onClick={submit} loading={apply.isPending} disabled={!canWrite || !pb || !plan.data || dated.length === 0}>
+              {t("apply.submit", { count: dated.length })}
+            </Button>
+          </>
+        )
       }
     >
       <div data-screen="TSK-04" className="flex flex-col gap-4 px-5 py-4">
         {!canWrite && <Banner tone="warn">{t("apply.readOnly")}</Banner>}
-        <div className="flex flex-col gap-3">
+        {applyError && <Banner tone="block">{applyError}</Banner>}
+        {result && (
+          <div data-testid="apply-result" className="flex flex-col gap-2">
+            <p role="status" className="m-0 text-[14px] font-medium text-ink">{t("apply.done", { count: result.created.length })}</p>
+            {result.skipped.length > 0 && (
+              <>
+                <h3 className="m-0 text-[13px] font-semibold text-ink">{t("apply.skippedTitle")}</h3>
+                <ul className="m-0 flex list-none flex-col gap-1 p-0 text-[13px] text-ink-3">
+                  {result.skipped.map((x) => (
+                    <li key={x.step_id}>{x.reason === "anchor_unknown" ? t("apply.skipped.anchor_unknown", { step: stepTitle(x.step_id), anchor: t(`anchors.${stepAnchor(x.step_id)}`) }) : t("apply.skipped.already_applied", { step: stepTitle(x.step_id) })}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        )}
+        <div className={cn("flex flex-col gap-3", result && "hidden")}>
           {!initialShipment && (
             <Combobox
               label={t("apply.shipment")}
@@ -123,8 +146,8 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
             )}
           </fieldset>
         </div>
-        {plan.isError && <Banner tone="block">{errorText(plan.error)}</Banner>}
-        {pb && plan.data && (
+        {!result && plan.isError && <Banner tone="block">{errorText(plan.error)}</Banner>}
+        {!result && pb && plan.data && (
           <div className="overflow-hidden rounded-card border border-hairline">
             <table className="w-full border-collapse text-[13px]">
               <caption className="sr-only">{t("apply.previewCaption")}</caption>
@@ -163,7 +186,7 @@ export function ApplyPlaybookDialog({ shipmentId: initialShipment, playbookId: i
             </table>
           </div>
         )}
-        {pb && plan.data && (
+        {!result && pb && plan.data && (
           <p className="m-0 text-[12.5px] text-ink-3">
             {t("apply.summary", { count: dated.length })}
             {waiting.length > 0 && ` ${t("apply.waitingNote", { count: waiting.length })}`}

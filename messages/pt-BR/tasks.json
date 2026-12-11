@@ -280,7 +280,10 @@
       "stepTitle": "Dê um nome à tarefa",
       "offset": "Entre −365 e 365 dias",
       "hour": "Uma hora de 0 a 23",
-      "noSteps": "Adicione pelo menos uma etapa"
+      "noSteps": "Adicione pelo menos uma etapa",
+      "stale": "Alguém alterou este roteiro. Recarregue para ver as alterações.",
+      "reload": "Recarregar",
+      "assigneeNotMember": "Esta pessoa não é membro deste espaço de trabalho"
     }
   },
   "apply": {
@@ -304,6 +307,13 @@
     "pastNote": "Alguns vencimentos já passaram; eles aparecerão como atrasados.",
     "submit": "{count, plural, =0 {Criar tarefas} one {Criar # tarefa} other {Criar # tarefas}}",
     "done": "{count, plural, =0 {Nenhuma tarefa nova adicionada} one {# tarefa adicionada} other {# tarefas adicionadas}}",
-    "readOnly": "Seu perfil não pode adicionar tarefas aos embarques."
+    "readOnly": "Seu perfil não pode adicionar tarefas aos embarques.",
+    "skippedTitle": "Etapas ignoradas",
+    "skipped": {
+      "anchor_unknown": "{step} aguarda sua data ({anchor} ainda não é conhecido)",
+      "already_applied": "{step}: já aplicada a este embarque"
+    },
+    "archived": "Este roteiro está arquivado e não pode ser aplicado.",
+    "close": "Concluir"
   }
 }

@@ -280,7 +280,10 @@
       "stepTitle": "Benennen Sie die Aufgabe",
       "offset": "Zwischen −365 und 365 Tagen",
       "hour": "Eine Stunde von 0 bis 23",
-      "noSteps": "Fügen Sie mindestens einen Schritt hinzu"
+      "noSteps": "Fügen Sie mindestens einen Schritt hinzu",
+      "stale": "Jemand hat dieses Playbook geändert. Laden Sie neu, um die Änderungen zu sehen.",
+      "reload": "Neu laden",
+      "assigneeNotMember": "Diese Person gehört nicht zu diesem Arbeitsbereich"
     }
   },
   "apply": {
@@ -304,6 +307,13 @@
     "pastNote": "Einige Fälligkeiten liegen bereits in der Vergangenheit; sie werden als überfällig angezeigt.",
     "submit": "{count, plural, =0 {Aufgaben anlegen} one {# Aufgabe anlegen} other {# Aufgaben anlegen}}",
     "done": "{count, plural, =0 {Keine neuen Aufgaben hinzugefügt} one {# Aufgabe hinzugefügt} other {# Aufgaben hinzugefügt}}",
-    "readOnly": "Ihre Rolle kann keine Aufgaben zu Sendungen hinzufügen."
+    "readOnly": "Ihre Rolle kann keine Aufgaben zu Sendungen hinzufügen.",
+    "skippedTitle": "Übersprungene Schritte",
+    "skipped": {
+      "anchor_unknown": "{step} wartet auf sein Datum ({anchor} steht noch nicht fest)",
+      "already_applied": "{step}: bereits auf diese Sendung angewendet"
+    },
+    "archived": "Dieses Playbook ist archiviert und kann nicht angewendet werden.",
+    "close": "Fertig"
   }
 }

@@ -280,7 +280,10 @@
       "stepTitle": "Dia un nome all'attività",
       "offset": "Tra −365 e 365 giorni",
       "hour": "Un'ora da 0 a 23",
-      "noSteps": "Aggiunga almeno un passaggio"
+      "noSteps": "Aggiunga almeno un passaggio",
+      "stale": "Qualcuno ha modificato questo playbook. Ricarichi per vedere le modifiche.",
+      "reload": "Ricarica",
+      "assigneeNotMember": "Questa persona non è un membro di questo spazio di lavoro"
     }
   },
   "apply": {
@@ -304,6 +307,13 @@
     "pastNote": "Alcune scadenze sono già passate; compariranno come in ritardo.",
     "submit": "{count, plural, =0 {Crea attività} one {Crea # attività} other {Crea # attività}}",
     "done": "{count, plural, =0 {Nessuna nuova attività aggiunta} one {# attività aggiunta} other {# attività aggiunte}}",
-    "readOnly": "Il Suo ruolo non può aggiungere attività alle spedizioni."
+    "readOnly": "Il Suo ruolo non può aggiungere attività alle spedizioni.",
+    "skippedTitle": "Passaggi saltati",
+    "skipped": {
+      "anchor_unknown": "{step} attende la sua data ({anchor} non è ancora noto)",
+      "already_applied": "{step}: già applicata a questa spedizione"
+    },
+    "archived": "Questo playbook è archiviato, quindi non può essere applicato.",
+    "close": "Fatto"
   }
 }

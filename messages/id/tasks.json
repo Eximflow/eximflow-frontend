@@ -280,7 +280,10 @@
       "stepTitle": "Beri nama tugas",
       "offset": "Antara −365 dan 365 hari",
       "hour": "Jam dari 0 sampai 23",
-      "noSteps": "Tambahkan setidaknya satu langkah"
+      "noSteps": "Tambahkan setidaknya satu langkah",
+      "stale": "Seseorang telah mengubah panduan kerja ini. Muat ulang untuk melihat perubahannya.",
+      "reload": "Muat ulang",
+      "assigneeNotMember": "Orang ini bukan anggota ruang kerja ini"
     }
   },
   "apply": {
@@ -304,6 +307,13 @@
     "pastNote": "Beberapa tanggal jatuh tempo sudah lewat; tugas tersebut akan ditampilkan sebagai terlambat.",
     "submit": "{count, plural, =0 {Buat tugas} other {Buat # tugas}}",
     "done": "{count, plural, =0 {Tidak ada tugas baru ditambahkan} other {# tugas ditambahkan}}",
-    "readOnly": "Peran Anda tidak dapat menambahkan tugas ke pengiriman."
+    "readOnly": "Peran Anda tidak dapat menambahkan tugas ke pengiriman.",
+    "skippedTitle": "Langkah yang dilewati",
+    "skipped": {
+      "anchor_unknown": "{step} menunggu tanggalnya ({anchor} belum diketahui)",
+      "already_applied": "{step}: sudah diterapkan pada pengiriman ini"
+    },
+    "archived": "Panduan kerja ini diarsipkan, sehingga tidak dapat diterapkan.",
+    "close": "Selesai"
   }
 }

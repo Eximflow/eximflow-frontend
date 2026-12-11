@@ -280,7 +280,10 @@
       "stepTitle": "Name the task",
       "offset": "Between −365 and 365 days",
       "hour": "An hour from 0 to 23",
-      "noSteps": "Add at least one step"
+      "noSteps": "Add at least one step",
+      "stale": "Someone changed this playbook. Reload to see their changes.",
+      "reload": "Reload",
+      "assigneeNotMember": "This person isn't a member of this workspace"
     }
   },
   "apply": {
@@ -304,6 +307,13 @@
     "pastNote": "Some due dates are already past; they'll show as overdue.",
     "submit": "{count, plural, =0 {Create tasks} one {Create # task} other {Create # tasks}}",
     "done": "{count, plural, =0 {No new tasks added} one {# task added} other {# tasks added}}",
-    "readOnly": "Your role can't add tasks to shipments."
+    "readOnly": "Your role can't add tasks to shipments.",
+    "skippedTitle": "Skipped steps",
+    "skipped": {
+      "anchor_unknown": "{step} waits for its date ({anchor} isn't known yet)",
+      "already_applied": "{step}: already applied to this shipment"
+    },
+    "archived": "This playbook is archived, so it can't be applied.",
+    "close": "Done"
   }
 }

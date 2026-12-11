@@ -35,17 +35,17 @@ export interface OperationsApi {
   activity(q?: ActivityQuery, signal?: AbortSignal): Promise<ActivityPage>;
   /** CAL-01: `list_calendar_events` (`GET /calendar`). */
   calendar(q: CalendarQuery, signal?: AbortSignal): Promise<CalendarRange>;
-  /** TSK-03. MOCK: `GET /playbooks`. */
+  /** TSK-03. `GET /playbooks`, every page. */
   listPlaybooks(q?: { include_archived?: boolean }, signal?: AbortSignal): Promise<{ items: Playbook[] }>;
-  /** TSK-03. MOCK: `POST /playbooks`. */
+  /** TSK-03. `POST /playbooks`. */
   createPlaybook(body: PlaybookCreate, opts?: CreateOpts): Promise<Playbook>;
-  /** TSK-03. MOCK: `PATCH /playbooks/{id}` with If-Match. */
+  /** TSK-03. `PATCH /playbooks/{id}` with If-Match. */
   updatePlaybook(id: string, body: PlaybookUpdate, ifMatch: string): Promise<Playbook>;
-  /** TSK-03. MOCK: `DELETE /playbooks/{id}` with If-Match (archive). */
+  /** TSK-03. `DELETE /playbooks/{id}` with If-Match (archive). */
   archivePlaybook(id: string, ifMatch: string): Promise<void>;
   /** TSK-04 preview: a shipment's reference, owner and the dates playbook steps count from (`GET /shipments/{id}`). */
   shipmentPlan(shipmentId: string, signal?: AbortSignal): Promise<ShipmentPlan>;
-  /** TSK-04. MOCK: `POST /shipments/{id}/playbooks/{pid}/apply`. */
+  /** TSK-04. `POST /shipments/{id}/playbooks/{pid}/apply`. */
   applyPlaybook(shipmentId: string, playbookId: string, opts?: CreateOpts): Promise<PlaybookApplyResult>;
 }
 

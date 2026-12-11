@@ -434,11 +434,12 @@ export function planPlaybook(
   const now = ctx.now ?? Date.now();
   return steps.map((s) => {
     const anchor = dates[s.anchor];
-    const assignee = s.assignee === "owner" ? ctx.ownerId : s.assignee;
-    if (!anchor) return { step_id: s.id, title: s.title, due_at: null, unresolved_anchor: s.anchor, in_past: false, priority: s.priority, assignee_user_id: assignee, checklist: s.checklist };
+    const assignee = s.assignee === "owner" ? ctx.ownerId : (s.assignee ?? null);
+    const checklist = s.checklist ?? [];
+    if (!anchor) return { step_id: s.id, title: s.title, due_at: null, unresolved_anchor: s.anchor, in_past: false, priority: s.priority, assignee_user_id: assignee, checklist };
     const day = addDaysTo(dayIn(anchor, ctx.timeZone), s.offset_days);
     const due = zonedInstant(day, s.at_hour, ctx.timeZone);
-    return { step_id: s.id, title: s.title, due_at: due, unresolved_anchor: null, in_past: Date.parse(due) < now, priority: s.priority, assignee_user_id: assignee, checklist: s.checklist };
+    return { step_id: s.id, title: s.title, due_at: due, unresolved_anchor: null, in_past: Date.parse(due) < now, priority: s.priority, assignee_user_id: assignee, checklist };
   });
 }
 
@@ -455,7 +456,7 @@ export function stepIssues(s: Omit<PlaybookStep, "id">): ("title_required" | "of
   if (!s.title.trim()) out.push("title_required");
   if (!Number.isInteger(s.offset_days) || Math.abs(s.offset_days) > 365) out.push("offset_range");
   if (!Number.isInteger(s.at_hour) || s.at_hour < 0 || s.at_hour > 23) out.push("hour_range");
-  if (s.checklist.length > 100) out.push("checklist_too_long");
+  if ((s.checklist?.length ?? 0) > 100) out.push("checklist_too_long");
   return out;
 }
 
