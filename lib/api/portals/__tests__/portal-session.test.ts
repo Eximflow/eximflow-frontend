@@ -123,4 +123,41 @@ describe("portal session (#95)", () => {
     await expect(httpPortalsApi.me()).rejects.toMatchObject({ code: "portal_not_invited" });
     expect(calls).toHaveLength(1);
   });
+
+  it("forgets a remembered workspace when the call gets no answer (network / CORS) and asks once without it", async () => {
+    setPortalWorkspace(WS_A);
+    const fetchMock = vi.fn(async (url: string, init: RequestInit) => {
+      calls.push({ url: String(url), headers: { ...(init.headers as Record<string, string>) } });
+      if ((init.headers as Record<string, string>)["X-Portal-Workspace"]) throw new TypeError("Failed to fetch");
+      return json(200, me("forwarder", { shipments: true }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const s = await httpPortalsApi.me();
+    expect(s.user.kind).toBe("forwarder");
+    expect(calls.map((c) => c.headers["X-Portal-Workspace"])).toEqual([WS_A, undefined]);
+    expect(readPortalWorkspace()).toBeNull();
+  });
+
+  it("a network failure without a remembered workspace is not retried, and the retry never loops", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init: RequestInit) => {
+        calls.push({ url: String(url), headers: { ...(init.headers as Record<string, string>) } });
+        throw new TypeError("Failed to fetch");
+      }),
+    );
+    await expect(httpPortalsApi.me()).rejects.toMatchObject({ kind: "network" });
+    expect(calls).toHaveLength(1);
+    setPortalWorkspace(WS_A);
+    await expect(httpPortalsApi.me()).rejects.toMatchObject({ kind: "network" });
+    expect(calls).toHaveLength(3);
+  });
+
+  it("a malformed workspace cookie reads as no choice", () => {
+    document.cookie = `${PORTAL_WORKSPACE_COOKIE}=%E0%A4; path=/portal`;
+    expect(readPortalWorkspace()).toBeNull();
+    const h: Record<string, string> = {};
+    applyPortalWorkspace("/portal/me", h);
+    expect(h).toEqual({});
+  });
 });

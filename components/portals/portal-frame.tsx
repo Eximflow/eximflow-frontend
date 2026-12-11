@@ -60,11 +60,11 @@ function ViewAs({ kind }: { kind: ExternalUserKind }) {
   );
 }
 
-/** Problem codes from `GET /portal/me` (backend app/core/portal.py) and the mock's stand-ins. */
+/** Problem codes from `GET /portal/me` (backend app/core/portal.py; the mock answers the same). */
 const SIGN_IN_REQUIRED = "portal_sign_in_required";
 const NOT_INVITED = "portal_not_invited";
 const WORKSPACE_REQUIRED = "portal_workspace_required";
-const SUSPENDED = new Set(["portal_access_suspended", "portal_suspended"]);
+const SUSPENDED = "portal_access_suspended";
 
 export function PortalFrame({ active: activeProp, children, title }: { active?: PortalTab | "auto"; children: (session: PortalSession) => ReactNode; title?: string }) {
   const t = useT("portals");
@@ -83,14 +83,21 @@ export function PortalFrame({ active: activeProp, children, title }: { active?: 
   useViewerFormat(s?.user.language);
 
   const code = q.error && isApiError(q.error) ? q.error.code : undefined;
-  const unauthenticated = !mock && !!q.error && (code === SIGN_IN_REQUIRED || (isApiError(q.error, "unauthenticated") && code !== "portal_access_ended"));
+  const unauthenticated = !mock && !!q.error && (code === SIGN_IN_REQUIRED || isApiError(q.error, "unauthenticated"));
   // Signed out → the portal's own sign-in, then back here. If Clerk still says signed in, the API refused the token:
-  // offer "sign in again" instead of bouncing between the two pages.
-  const stuck = unauthenticated && clerk && clerkApi?.isSignedIn === true;
-  const redirect = unauthenticated && !stuck && (!clerk || clerkApi !== null);
+  // offer "sign in again" instead of bouncing between the two pages. Clerk's own state is read through the bridge,
+  // not `useSession().status`: the session provider's `expired` flag is set by any 401 and never cleared, so after
+  // the first refusal it says "expired" even once the person has signed in again. Neither decision is taken while
+  // the session is being fetched again (a cached 401 from before signing in must not flash "Sign in again").
+  const settled = unauthenticated && !q.isFetching;
+  const stuck = settled && clerk && clerkApi?.isSignedIn === true;
+  const redirect = settled && !stuck && (!clerk || clerkApi !== null);
   useEffect(() => {
-    if (redirect) router.replace(portalSignInUrl(pathname + window.location.search));
-  }, [redirect, router, pathname]);
+    if (!redirect) return;
+    // Forget the refusal so the page we come back to after signing in asks again instead of showing it.
+    qc.removeQueries({ queryKey: portalsKeys.me() });
+    router.replace(portalSignInUrl(pathname + window.location.search));
+  }, [redirect, router, pathname, qc]);
 
   const signOut = async () => {
     setPortalWorkspace(null);
@@ -99,7 +106,8 @@ export function PortalFrame({ active: activeProp, children, title }: { active?: 
       setSignedOut(true);
       return;
     }
-    qc.removeQueries({ queryKey: portalsKeys.portal });
+    // Nothing of this person's stays in the cache (as the session provider's own sign-out).
+    qc.clear();
     if (clerk && clerkApi) return clerkApi.signOut(PORTAL_SIGN_IN_PATH);
     await auth.signOut();
     setSignedOut(true);
@@ -109,17 +117,27 @@ export function PortalFrame({ active: activeProp, children, title }: { active?: 
     void qc.resetQueries({ queryKey: portalsKeys.portal });
   };
   const bridge = clerk && !mock ? <ClerkOrgBridge onReady={onReady} /> : null;
-  const signOutButton = (
-    <button type="button" onClick={() => void signOut()} className="press inline-flex h-10 items-center justify-center self-center rounded-control border border-control bg-panel px-4 text-[13.5px] font-medium text-ink-2 hover:bg-subtle hover:text-ink touch:h-11">
-      {t("portal.signOut")}
-    </button>
+  // A company was chosen in this browser: the person may be refused by that one and invited by another.
+  const chosen = readPortalWorkspace() !== null;
+  const actionClass = "press inline-flex h-10 items-center justify-center rounded-control border border-control bg-panel px-4 text-[13.5px] font-medium text-ink-2 hover:bg-subtle hover:text-ink touch:h-11";
+  const stateActions = (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      {chosen && (
+        <button type="button" onClick={() => choose(null)} className={actionClass}>
+          {t("portal.chooser.switch")}
+        </button>
+      )}
+      <button type="button" onClick={() => void signOut()} className={actionClass}>
+        {t("portal.signOut")}
+      </button>
+    </div>
   );
   const stateWith = (state: ReactNode) => (
     <div className="flex min-h-dvh flex-col" data-screen="POR-02">
       {bridge}
       <main className="flex flex-1 flex-col items-center pb-6">
         {state}
-        {signOutButton}
+        {stateActions}
       </main>
       <PoweredBy />
     </div>
@@ -146,18 +164,15 @@ export function PortalFrame({ active: activeProp, children, title }: { active?: 
         );
     }
     if (code === NOT_INVITED) return stateWith(<GoneState inline icon={<IconLock size={20} />} title={t("portal.notInvitedTitle")} body={t("portal.notInvited")} />);
-    if (code && SUSPENDED.has(code)) return stateWith(<GoneState inline icon={<IconClock size={20} />} title={t("portal.suspendedTitle")} body={t("portal.suspended")} />);
+    if (code === SUSPENDED) return stateWith(<GoneState inline icon={<IconClock size={20} />} title={t("portal.suspendedTitle")} body={t("portal.suspended")} />);
     return (
       <div className="flex min-h-dvh flex-col" data-screen="POR-02">
         {bridge}
-        {code === "portal_access_ended" ? (
-          <GoneState icon={<IconLock size={20} />} title={t("portal.endedTitle")} body={t("portal.ended")} />
-        ) : (
-          <main className="mx-auto w-full max-w-[720px] px-4 py-16">
-            <h1 className="sr-only">{t("portal.title")}</h1>
-            <ErrorPanel error={q.error} onRetry={() => q.refetch()} />
-          </main>
-        )}
+        <main className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 py-16">
+          <h1 className="sr-only">{t("portal.title")}</h1>
+          <ErrorPanel error={q.error} onRetry={() => q.refetch()} />
+          {stateActions}
+        </main>
         <PoweredBy />
       </div>
     );
@@ -181,7 +196,6 @@ export function PortalFrame({ active: activeProp, children, title }: { active?: 
   const tabs = tabsFor(s);
   const requested = params.get("tab") as PortalTab | null;
   const active = activeProp === "auto" ? (requested && tabs.includes(requested) ? requested : tabs[0]) : activeProp;
-  const chosen = !mock && readPortalWorkspace() !== null;
   return (
     <div className="flex min-h-dvh flex-col">
       {bridge}

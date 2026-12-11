@@ -1,9 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * #95 portal sign-in and session (POR-02…06 frame) in mock mode. The real Clerk sign-in, the workspace chooser and the
- * refusal states run against the API in the unit tests (components/portals/__tests__/portal-frame.test.tsx); here the
- * route exists, returns only to portal pages, keeps the "view as" switcher (mock only) and never shows member navigation.
+ * #95 portal sign-in and session (POR-02…06 frame) in mock mode. The real Clerk sign-in and the API's refusals run in
+ * the unit tests (components/portals/__tests__/portal-frame.test.tsx); here the route returns only to portal pages, the
+ * "view as" switcher stays (mock only), the mock's scenarios drive the workspace chooser and the no-access state, and
+ * member navigation never shows.
  */
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 1440) < 768;
@@ -54,6 +55,33 @@ test.describe("#95 portal sign-in", () => {
     await expect(page.getByRole("heading", { name: "You're signed out" })).toBeVisible();
     await expect(page.getByRole("navigation")).toHaveCount(0);
     await expect(page.getByText("EXP-2026-0418")).toHaveCount(0);
+    await noHorizontalScroll(page);
+  });
+
+  test("invited by two companies: choose one, then switch from the account menu", async ({ page }) => {
+    await as(page, { ef_portal_viewer: "several_workspaces" });
+    await page.goto("/portal");
+    await expect(page.getByRole("heading", { name: "Which company's portal?" })).toBeVisible();
+    await expect(page.getByRole("navigation")).toHaveCount(0);
+    await noHorizontalScroll(page);
+    await page.getByRole("button", { name: /Nordhafen Handel \(demo\)/ }).click();
+    await expect(page.getByRole("heading", { name: "1 shipment" })).toBeVisible();
+    await expect(page.getByText("Nordhafen Handel (demo)").first()).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "1 shipment" })).toBeVisible();
+    await page.getByRole("button", { name: /^Account of / }).click();
+    await page.getByRole("menuitem", { name: "Switch company" }).click();
+    await expect(page.getByRole("heading", { name: "Which company's portal?" })).toBeVisible();
+    await page.getByRole("button", { name: /Meridian Exports/ }).click();
+    await expect(page.getByRole("heading", { name: "4 shipments" })).toBeVisible();
+  });
+
+  test("an account with no portal access sees why, with sign-out and no data", async ({ page }) => {
+    await as(page, { ef_portal_viewer: "not_invited" });
+    await page.goto("/portal");
+    await expect(page.getByRole("heading", { name: "This account has no portal access" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    await expect(page.getByRole("navigation")).toHaveCount(0);
     await noHorizontalScroll(page);
   });
 });

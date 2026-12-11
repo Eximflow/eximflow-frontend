@@ -45,15 +45,16 @@ export const httpPortalsApi: PortalsApi = {
   // MOCK: POST /portal-uploads/{upload_id}/review not in openapi.json (inferred)
   reviewUpload: (id, body) => request(`/portal-uploads/${enc(id)}/review`, { method: "POST", body }),
 
-  // A workspace remembered in this browser that the server no longer accepts for this person (`portal_not_invited`
-  // with X-Portal-Workspace sent) is forgotten and the call repeated once without it: the person gets the chooser,
-  // their only workspace, or the real refusal.
+  // A workspace remembered in this browser that the call can't use is forgotten and the call repeated once without it
+  // (never more: the cookie is gone, so the retry can't loop): the person gets the chooser, their only workspace, or
+  // the real refusal. "Can't use": the server no longer accepts it for this person (`portal_not_invited`), or the
+  // request never got an answer (status 0: e.g. an API on another origin whose CORS doesn't allow X-Portal-Workspace).
   me: async (opts = {}) => {
     const sent = readPortalWorkspace();
     try {
       return await callOp("get_portal_me", { signal: opts.signal });
     } catch (err) {
-      if (!sent || !isApiError(err) || err.code !== "portal_not_invited") throw err;
+      if (!sent || !isApiError(err) || (err.code !== "portal_not_invited" && err.kind !== "network")) throw err;
       setPortalWorkspace(null);
       return callOp("get_portal_me", { signal: opts.signal });
     }

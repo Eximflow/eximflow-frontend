@@ -33,7 +33,13 @@ export function isPortalApiPath(path: string): boolean {
 export function readPortalWorkspace(): string | null {
   if (typeof document === "undefined") return null;
   const m = new RegExp(`(?:^|;\\s*)${PORTAL_WORKSPACE_COOKIE}=([^;]*)`).exec(document.cookie);
-  const v = m ? decodeURIComponent(m[1]!) : null;
+  if (!m) return null;
+  let v: string;
+  try {
+    v = decodeURIComponent(m[1]!);
+  } catch {
+    return null; // malformed percent-encoding: no choice
+  }
   return isWorkspaceId(v) ? v : null;
 }
 

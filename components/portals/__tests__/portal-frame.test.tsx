@@ -2,8 +2,10 @@ import "@/components/ui/__tests__/helpers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useEffect, type ReactNode } from "react";
-import { setApiMode } from "@/lib/api/core";
-import { resetPortalsMock, setPortalMockViewer } from "@/lib/api/portals";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ApiError, setApiMode } from "@/lib/api/core";
+import { portalsKeys, resetPortalsMock, setPortalMockViewer } from "@/lib/api/portals";
+import { PORTAL_MOCK_SCENARIOS } from "@/lib/api/portals/mock/state";
 import { readPortalWorkspace, setPortalWorkspace } from "@/lib/api/portals/portal-workspace";
 import type { PortalSession } from "@/lib/api/portals";
 import { SessionContext, type SessionValue } from "@/lib/auth/session-context";
@@ -53,15 +55,16 @@ const problem = (status: number, code: string, extra: Record<string, unknown> = 
   new Response(JSON.stringify({ title: "Refused", status, details: { code, ...extra } }), { status, headers: { "Content-Type": "application/problem+json" } });
 const ok = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
 
-function renderFrame(value: SessionValue = session(), child: ReactNode = <p>Portal content</p>) {
-  return render(
-    <Providers>
-      <SessionContext.Provider value={value}>
-        <PortalFrame active="auto">{() => child}</PortalFrame>
-      </SessionContext.Provider>
-    </Providers>,
+function renderFrame(value: SessionValue = session(), child: ReactNode = <p>Portal content</p>, client?: QueryClient) {
+  const frame = (
+    <SessionContext.Provider value={value}>
+      <PortalFrame active="auto">{() => child}</PortalFrame>
+    </SessionContext.Provider>
   );
+  return render(client ? <QueryClientProvider client={client}>{frame}</QueryClientProvider> : <Providers>{frame}</Providers>);
 }
+
+const newClient = () => new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
 beforeEach(() => {
   window.history.pushState({}, "", "/portal");
@@ -195,5 +198,105 @@ describe("portal frame on the real API (#95)", () => {
     renderFrame(session({ kind: "demo" }));
     expect(await screen.findByText("Portal content")).toBeTruthy();
     expect(screen.getAllByText(/View the portal as|View as Forwarder/).length).toBeGreaterThan(0);
+  });
+
+  it("refusal_states_offer_switch_company_when_one_was_chosen", async () => {
+    setPortalWorkspace(WS_A);
+    responses.push(problem(403, "portal_access_suspended"));
+    renderFrame();
+    expect(await screen.findByRole("heading", { name: "Access paused" })).toBeTruthy();
+    expect(calls[0]!.headers["X-Portal-Workspace"]).toBe(WS_A);
+    fireEvent.click(screen.getByRole("button", { name: "Switch company" }));
+    expect(await screen.findByText("Portal content")).toBeTruthy();
+    expect(readPortalWorkspace()).toBeNull();
+    expect(calls.at(-1)!.headers["X-Portal-Workspace"]).toBeUndefined();
+  });
+
+  it("refusal_states_without_a_choice_offer_only_sign_out", async () => {
+    responses.push(problem(403, "portal_access_suspended"));
+    renderFrame();
+    expect(await screen.findByRole("heading", { name: "Access paused" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Switch company" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy();
+  });
+
+  it("generic_error_offers_sign_out_and_switch_company", async () => {
+    setPortalWorkspace(WS_A);
+    responses.push(new Response(JSON.stringify({ title: "Server error", status: 500 }), { status: 500, headers: { "Content-Type": "application/problem+json" } }));
+    renderFrame(session(), <p>Secret portal data</p>);
+    expect(await screen.findByRole("button", { name: "Switch company" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy();
+    expect(screen.queryByText("Secret portal data")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    await waitFor(() => expect(clerk.signOut).toHaveBeenCalledWith("/portal/sign-in"));
+    expect(readPortalWorkspace()).toBeNull();
+  });
+
+  it("sign_out_clears_the_whole_cache", async () => {
+    const client = newClient();
+    client.setQueryData(["shipments", "list"], [{ id: "member-only" }]);
+    responses.push(problem(403, "portal_not_invited"));
+    renderFrame(session(), undefined, client);
+    fireEvent.click(await screen.findByRole("button", { name: "Sign out" }));
+    await waitFor(() => expect(clerk.signOut).toHaveBeenCalledWith("/portal/sign-in"));
+    expect(client.getQueryData(["shipments", "list"])).toBeUndefined();
+    expect(client.getQueryCache().getAll()).toHaveLength(0);
+  });
+
+  it("ac1_redirect_forgets_the_refusal_so_the_return_does_not_flash_sign_in_again", async () => {
+    clerk.isSignedIn = false;
+    const client = newClient();
+    responses.push(problem(401, "portal_sign_in_required"));
+    const first = renderFrame(session({ status: "signed-out" }), undefined, client);
+    await waitFor(() => expect(nav.replace).toHaveBeenCalledWith("/portal/sign-in"));
+    expect(client.getQueryState(portalsKeys.me())).toBeUndefined();
+    first.unmount();
+  });
+
+  it("ac1_a_cached_refusal_being_fetched_again_shows_no_sign_in_again", async () => {
+    // Signed in again, back on /portal with a 401 from before still cached (the session provider says "expired").
+    const client = newClient();
+    await client.prefetchQuery({
+      queryKey: portalsKeys.me(),
+      queryFn: () => {
+        throw new ApiError({ title: "Signed out", status: 401, details: { code: "portal_sign_in_required" } });
+      },
+    });
+    expect(client.getQueryState(portalsKeys.me())?.status).toBe("error");
+    let answer: (r: Response) => void = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init: RequestInit) => {
+        calls.push({ url: String(url), headers: { ...(init.headers as Record<string, string>) } });
+        return new Promise<Response>((resolve) => (answer = resolve));
+      }),
+    );
+    renderFrame(session({ status: "expired" }), undefined, client);
+    await waitFor(() => expect(calls).toHaveLength(1));
+    await new Promise((r) => setTimeout(r, 30)); // the Clerk bridge has reported "signed in" by now
+    expect(screen.queryByRole("heading", { name: "Sign in again" })).toBeNull();
+    expect(nav.replace).not.toHaveBeenCalled();
+    answer(ok(ME));
+    expect(await screen.findByText("Portal content")).toBeTruthy();
+  });
+
+  it("ac3_mock_chooser_scenario", async () => {
+    setApiMode("mock");
+    resetPortalsMock();
+    setPortalMockViewer(PORTAL_MOCK_SCENARIOS.severalWorkspaces);
+    renderFrame(session({ kind: "demo" }));
+    expect(await screen.findByRole("heading", { name: "Which company's portal?" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Nordhafen Handel \(demo\)/ }));
+    expect(await screen.findByText("Portal content")).toBeTruthy();
+    expect(screen.getByText("Nordhafen Handel (demo)")).toBeTruthy();
+  });
+
+  it("ac4_mock_not_invited_scenario", async () => {
+    setApiMode("mock");
+    resetPortalsMock();
+    setPortalMockViewer(PORTAL_MOCK_SCENARIOS.notInvited);
+    renderFrame(session({ kind: "demo" }));
+    expect(await screen.findByRole("heading", { name: "This account has no portal access" })).toBeTruthy();
+    expect(screen.queryAllByRole("navigation")).toHaveLength(0);
   });
 });
