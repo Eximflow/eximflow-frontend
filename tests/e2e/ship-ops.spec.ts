@@ -192,6 +192,24 @@ test.describe("Closed shipment", () => {
 });
 
 test.describe("SHP-03e Containers and packing", () => {
+  test.describe("load plan at 390px", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+    test("EXP-0418: the load plan fits the phone and Print load plan is visible", async ({ page, isMobile }) => {
+      test.skip(!isMobile, "phone project only (the desktop project keeps its desktop layout)");
+      await ready(page, "/shipments/EXP-0418/containers", "Load plan");
+      const panel = page.getByTestId("load-plan-panel");
+      await expect(panel.getByTestId("load-plan-container").first()).toBeVisible();
+      await expect(panel.getByRole("button", { name: "Print load plan" })).toBeVisible();
+      // noHorizontalScroll is blind on a phone (an overflowing page widens innerWidth too), so measure the panel itself.
+      const spill = await panel.evaluate((el) => {
+        const right = el.getBoundingClientRect().right;
+        return Math.max(...[...el.querySelectorAll("*")].map((n) => n.getBoundingClientRect().right)) - right;
+      });
+      expect(spill).toBeLessThanOrEqual(1);
+      await noHorizontalScroll(page);
+    });
+  });
+
   test("EXP-0418: two 20′ GP, VGM states, removing a used container lists dependents", async ({ page }) => {
     await ready(page, "/shipments/EXP-0418/containers", "2 containers · 2 TEU");
     const cards = page.getByTestId("container-card");

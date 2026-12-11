@@ -29917,6 +29917,225 @@
         "title": "DeclarationCreate",
         "type": "object"
       },
+      "DeclarationDutiesResult": {
+        "description": "`duty_payable` sums every levy; `recoverable_tax` the part the pack marks creditable as\ninput tax (a levy it doesn't say about is not counted, and is cost in landed cost).",
+        "examples": [
+          {
+            "basis": "CIF",
+            "currency": "INR",
+            "declaration_id": "0193a7c2-6f00-7000-8000-0000000000d1",
+            "duty_payable": "277350.0000",
+            "fact_status": "verified",
+            "lines": [
+              {
+                "customs_value": "1000000.0000",
+                "duties": [],
+                "line_id": "0193a7c2-6f00-7000-8000-0000000000c0",
+                "line_no": 1
+              }
+            ],
+            "recoverable_tax": "194850.0000",
+            "totals": [
+              {
+                "amount": "75000.0000",
+                "levy_code": "BCD",
+                "recoverable": false
+              },
+              {
+                "amount": "7500.0000",
+                "levy_code": "SWS",
+                "recoverable": false
+              },
+              {
+                "amount": "194850.0000",
+                "levy_code": "IGST",
+                "recoverable": true
+              }
+            ],
+            "value_total": "1000000.0000"
+          }
+        ],
+        "properties": {
+          "basis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Basis"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "declaration_id": {
+            "format": "uuid",
+            "title": "Declaration Id",
+            "type": "string"
+          },
+          "duty_payable": {
+            "title": "Duty Payable",
+            "type": "string"
+          },
+          "fact_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FactStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineDuties"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "recoverable_tax": {
+            "title": "Recoverable Tax",
+            "type": "string"
+          },
+          "totals": {
+            "items": {
+              "$ref": "#/components/schemas/LevyTotal"
+            },
+            "title": "Totals",
+            "type": "array"
+          },
+          "value_total": {
+            "title": "Value Total",
+            "type": "string"
+          }
+        },
+        "required": [
+          "declaration_id",
+          "currency",
+          "basis",
+          "value_total",
+          "lines",
+          "totals",
+          "duty_payable",
+          "recoverable_tax",
+          "fact_status"
+        ],
+        "title": "DeclarationDutiesResult",
+        "type": "object"
+      },
+      "DeclarationDutyLine": {
+        "description": "One levy on one declaration line. `rate` is a percentage of `base_amount`; null for an\namount a person entered. `source` is `pack` (computed) or `entered`. (The #78 read of the same\nrow types `source` as the enum shared with buying, whose schema name collides in OpenAPI.)",
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "base_amount": {
+            "title": "Base Amount",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "declaration_line_id": {
+            "format": "uuid",
+            "title": "Declaration Line Id",
+            "type": "string"
+          },
+          "fact_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FactStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "levy_code": {
+            "title": "Levy Code",
+            "type": "string"
+          },
+          "levy_name": {
+            "title": "Levy Name",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          },
+          "recoverable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recoverable"
+          },
+          "source": {
+            "enum": [
+              "pack",
+              "entered"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "declaration_line_id",
+          "levy_code",
+          "levy_name",
+          "position",
+          "base_amount",
+          "rate",
+          "amount",
+          "currency",
+          "recoverable",
+          "source",
+          "fact_status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "DeclarationDutyLine",
+        "type": "object"
+      },
       "DeclarationEventIn": {
         "additionalProperties": false,
         "properties": {
@@ -30629,6 +30848,14 @@
               "type": "string"
             },
             "title": "Not Read",
+            "type": "array"
+          },
+          "notes": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
             "type": "array"
           },
           "shipment_id": {
@@ -38461,6 +38688,38 @@
         ],
         "title": "DueDateBasis",
         "type": "string"
+      },
+      "DutyOverride": {
+        "additionalProperties": false,
+        "description": "A person's amount for one levy on one line (an exemption, a licence debit): it replaces\nthe computed amount and survives a recompute.",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "decimal_places": 4,
+            "ge": 0,
+            "max_digits": 18,
+            "title": "Amount"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "reason"
+        ],
+        "title": "DutyOverride",
+        "type": "object"
       },
       "DutySource": {
         "description": "Where a PO's expected duty came from: typed by a person, or an import declaration\n(import-core).",
@@ -64850,6 +65109,37 @@
         "title": "LevelSuggestionRead",
         "type": "object"
       },
+      "LevyTotal": {
+        "description": "One levy summed over the lines. `recoverable` null: the pack doesn't say.",
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "levy_code": {
+            "title": "Levy Code",
+            "type": "string"
+          },
+          "recoverable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recoverable"
+          }
+        },
+        "required": [
+          "levy_code",
+          "amount",
+          "recoverable"
+        ],
+        "title": "LevyTotal",
+        "type": "object"
+      },
       "LicenceCreate": {
         "additionalProperties": false,
         "properties": {
@@ -66006,6 +66296,46 @@
         ],
         "title": "LineDirection",
         "type": "string"
+      },
+      "LineDuties": {
+        "description": "One declaration line: its customs value on the pack's basis and its levies, in order.\n`customs_value` is null when the declaration can no longer state it (a missing addition).",
+        "properties": {
+          "customs_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customs Value"
+          },
+          "duties": {
+            "items": {
+              "$ref": "#/components/schemas/DeclarationDutyLine"
+            },
+            "title": "Duties",
+            "type": "array"
+          },
+          "line_id": {
+            "format": "uuid",
+            "title": "Line Id",
+            "type": "string"
+          },
+          "line_no": {
+            "title": "Line No",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "line_id",
+          "line_no",
+          "customs_value",
+          "duties"
+        ],
+        "title": "LineDuties",
+        "type": "object"
       },
       "LineIgnore": {
         "additionalProperties": false,
@@ -90212,6 +90542,30 @@
         "title": "PlaybookAnchor",
         "type": "string"
       },
+      "PlaybookApplyResult": {
+        "properties": {
+          "created": {
+            "items": {
+              "$ref": "#/components/schemas/app__schemas__records__TaskRead"
+            },
+            "title": "Created",
+            "type": "array"
+          },
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/PlaybookSkippedStep"
+            },
+            "title": "Skipped",
+            "type": "array"
+          }
+        },
+        "required": [
+          "created",
+          "skipped"
+        ],
+        "title": "PlaybookApplyResult",
+        "type": "object"
+      },
       "PlaybookCreate": {
         "additionalProperties": false,
         "properties": {
@@ -90340,6 +90694,32 @@
           "updated_at"
         ],
         "title": "PlaybookRead",
+        "type": "object"
+      },
+      "PlaybookSkipReason": {
+        "enum": [
+          "anchor_unknown",
+          "already_applied"
+        ],
+        "title": "PlaybookSkipReason",
+        "type": "string"
+      },
+      "PlaybookSkippedStep": {
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/PlaybookSkipReason"
+          },
+          "step_id": {
+            "format": "uuid",
+            "title": "Step Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "step_id",
+          "reason"
+        ],
+        "title": "PlaybookSkippedStep",
         "type": "object"
       },
       "PlaybookStepCreate": {
@@ -91237,6 +91617,677 @@
           "logo_url"
         ],
         "title": "PortalWorkspaceRead",
+        "type": "object"
+      },
+      "PreAlertCreated": {
+        "description": "The pre-alert as stored, and the follow-up tasks this request created.",
+        "examples": [
+          {
+            "created_at": "2026-12-01T09:31:00Z",
+            "created_by": "0193a7c2-6f00-7000-8000-000000000004",
+            "documents": [
+              {
+                "document_id": "0193a7c2-6f00-7000-8000-000000000003",
+                "document_type": "CI",
+                "received": true
+              },
+              {
+                "document_type": "PL",
+                "received": false
+              }
+            ],
+            "eta": "2026-12-20T00:00:00Z",
+            "etd": "2026-12-02T00:00:00Z",
+            "from_party_id": "0193a7c2-6f00-7000-8000-000000000002",
+            "id": "0193a7c2-6f00-7000-8000-0000000000a1",
+            "received_at": "2026-12-01T09:30:00Z",
+            "shipment_id": "0193a7c2-6f00-7000-8000-000000000001",
+            "transport_doc_no": "SYNU1234567",
+            "updated_at": "2026-12-01T09:31:00Z",
+            "updated_by": "0193a7c2-6f00-7000-8000-000000000004",
+            "vessel_or_flight": "SYNTHETIC STAR 612W"
+          }
+        ],
+        "properties": {
+          "archived_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/PreAlertDocument-Output"
+            },
+            "title": "Documents",
+            "type": "array"
+          },
+          "eta": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta"
+          },
+          "etd": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Etd"
+          },
+          "from_party_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Party Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "shipment_id": {
+            "format": "uuid",
+            "title": "Shipment Id",
+            "type": "string"
+          },
+          "tasks_created": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Tasks Created",
+            "type": "array"
+          },
+          "transport_doc_no": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport Doc No"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated By"
+          },
+          "vessel_or_flight": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vessel Or Flight"
+          }
+        },
+        "required": [
+          "id",
+          "shipment_id",
+          "received_at",
+          "from_party_id",
+          "transport_doc_no",
+          "etd",
+          "eta",
+          "vessel_or_flight",
+          "documents",
+          "notes",
+          "archived_at",
+          "created_at",
+          "updated_at",
+          "created_by",
+          "updated_by"
+        ],
+        "title": "PreAlertCreated",
+        "type": "object"
+      },
+      "PreAlertDocument-Input": {
+        "additionalProperties": false,
+        "description": "A document the pre-alert announced, and whether we have it (linked when uploaded).",
+        "properties": {
+          "document_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Id"
+          },
+          "document_type": {
+            "title": "Document Type",
+            "type": "string"
+          },
+          "received": {
+            "default": false,
+            "title": "Received",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "document_type"
+        ],
+        "title": "PreAlertDocument",
+        "type": "object"
+      },
+      "PreAlertDocument-Output": {
+        "additionalProperties": false,
+        "description": "A document the pre-alert announced, and whether we have it (linked when uploaded).",
+        "properties": {
+          "document_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Id"
+          },
+          "document_type": {
+            "pattern": "^[A-Z][A-Z0-9_]{0,47}$",
+            "title": "Document Type",
+            "type": "string"
+          },
+          "received": {
+            "default": false,
+            "title": "Received",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "document_type"
+        ],
+        "title": "PreAlertDocument",
+        "type": "object"
+      },
+      "PreAlertInput": {
+        "additionalProperties": false,
+        "description": "A pre-alert recorded by hand on an import shipment.",
+        "properties": {
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/PreAlertDocument-Input"
+            },
+            "maxItems": 50,
+            "title": "Documents",
+            "type": "array"
+          },
+          "eta": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta"
+          },
+          "etd": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Etd"
+          },
+          "from_party_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Party Id"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "transport_doc_no": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport Doc No"
+          },
+          "vessel_or_flight": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vessel Or Flight"
+          }
+        },
+        "required": [
+          "received_at"
+        ],
+        "title": "PreAlertInput",
+        "type": "object"
+      },
+      "PreAlertList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PreAlertRead"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PreAlertList",
+        "type": "object"
+      },
+      "PreAlertRead": {
+        "examples": [
+          {
+            "created_at": "2026-12-01T09:31:00Z",
+            "created_by": "0193a7c2-6f00-7000-8000-000000000004",
+            "documents": [
+              {
+                "document_id": "0193a7c2-6f00-7000-8000-000000000003",
+                "document_type": "CI",
+                "received": true
+              },
+              {
+                "document_type": "PL",
+                "received": false
+              }
+            ],
+            "eta": "2026-12-20T00:00:00Z",
+            "etd": "2026-12-02T00:00:00Z",
+            "from_party_id": "0193a7c2-6f00-7000-8000-000000000002",
+            "id": "0193a7c2-6f00-7000-8000-0000000000a1",
+            "received_at": "2026-12-01T09:30:00Z",
+            "shipment_id": "0193a7c2-6f00-7000-8000-000000000001",
+            "transport_doc_no": "SYNU1234567",
+            "updated_at": "2026-12-01T09:31:00Z",
+            "updated_by": "0193a7c2-6f00-7000-8000-000000000004",
+            "vessel_or_flight": "SYNTHETIC STAR 612W"
+          }
+        ],
+        "properties": {
+          "archived_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/PreAlertDocument-Output"
+            },
+            "title": "Documents",
+            "type": "array"
+          },
+          "eta": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta"
+          },
+          "etd": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Etd"
+          },
+          "from_party_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Party Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "shipment_id": {
+            "format": "uuid",
+            "title": "Shipment Id",
+            "type": "string"
+          },
+          "transport_doc_no": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport Doc No"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated By"
+          },
+          "vessel_or_flight": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vessel Or Flight"
+          }
+        },
+        "required": [
+          "id",
+          "shipment_id",
+          "received_at",
+          "from_party_id",
+          "transport_doc_no",
+          "etd",
+          "eta",
+          "vessel_or_flight",
+          "documents",
+          "notes",
+          "archived_at",
+          "created_at",
+          "updated_at",
+          "created_by",
+          "updated_by"
+        ],
+        "title": "PreAlertRead",
+        "type": "object"
+      },
+      "PreAlertUpdate": {
+        "additionalProperties": false,
+        "description": "Changes to a pre-alert; only the fields sent change. `documents` replaces the list.",
+        "properties": {
+          "documents": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PreAlertDocument-Input"
+                },
+                "maxItems": 50,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documents"
+          },
+          "eta": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta"
+          },
+          "etd": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Etd"
+          },
+          "from_party_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Party Id"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received At"
+          },
+          "transport_doc_no": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport Doc No"
+          },
+          "vessel_or_flight": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vessel Or Flight"
+          }
+        },
+        "title": "PreAlertUpdate",
         "type": "object"
       },
       "PresentationDecision": {
@@ -161564,6 +162615,402 @@
         "x-screens": [
           "CUS-04",
           "CUS-06",
+          "CUS-07"
+        ]
+      }
+    },
+    "/api/v1/customs-declarations/{customs_declaration_id}/duties": {
+      "get": {
+        "operationId": "get_declaration_duties",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customs_declaration_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Customs Declaration Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeclarationDutiesResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get an import declaration's stored duties and taxes",
+        "tags": [
+          "customs"
+        ],
+        "x-screens": [
+          "CUS-07"
+        ]
+      }
+    },
+    "/api/v1/customs-declarations/{customs_declaration_id}/duties/compute": {
+      "post": {
+        "description": "Customs value per line on the pack's basis, then every levy in the pack's order. Amounts a\nperson entered stay; the computed ones are replaced. 422 `customs_value_rule_missing`,\n`customs_value_addition_missing`, `levy_rate_missing`; 409 `declaration_not_import`,\n`declaration_locked`.",
+        "operationId": "compute_declaration_duties",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customs_declaration_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Customs Declaration Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeclarationDutiesResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Compute an import declaration's duties and taxes",
+        "tags": [
+          "customs"
+        ],
+        "x-screens": [
+          "CUS-07"
+        ]
+      }
+    },
+    "/api/v1/customs-declarations/{customs_declaration_id}/duties/{line_id}/{levy_code}": {
+      "put": {
+        "description": "The amount replaces the computed one, with the reason kept in the audit trail, and\nsurvives a recompute.",
+        "operationId": "override_declaration_duty",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customs_declaration_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Customs Declaration Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "line_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Line Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "levy_code",
+            "required": true,
+            "schema": {
+              "title": "Levy Code",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DutyOverride"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeclarationDutiesResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set one levy's amount on a declaration line (an exemption or licence debit)",
+        "tags": [
+          "customs"
+        ],
+        "x-screens": [
           "CUS-07"
         ]
       }
@@ -254646,6 +256093,577 @@
         ],
         "x-screens": [
           "SHP-11"
+        ]
+      }
+    },
+    "/api/v1/shipments/{shipment_id}/playbooks/{playbook_id}/apply": {
+      "post": {
+        "operationId": "apply_playbook",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Shipment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "playbook_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Playbook Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaybookApplyResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Apply a playbook: its steps become tasks on this shipment",
+        "tags": [
+          "playbooks"
+        ],
+        "x-screens": [
+          "TSK-03",
+          "TSK-04"
+        ]
+      }
+    },
+    "/api/v1/shipments/{shipment_id}/pre-alerts": {
+      "get": {
+        "description": "Archived pre-alerts left out, newest first. The first one is the current one.",
+        "operationId": "list_pre_alerts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Shipment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreAlertList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List the supplier pre-alerts of a shipment",
+        "tags": [
+          "shipments"
+        ],
+        "x-screens": [
+          "SHP-23"
+        ]
+      },
+      "post": {
+        "description": "Moves the shipment's ETD/ETA to the pre-alert's and adds one follow-up task for each document not yet received (none twice). Import shipments only. Takes an `Idempotency-Key`.",
+        "operationId": "create_pre_alert",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Shipment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreAlertInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreAlertCreated"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Record a supplier pre-alert on an import shipment",
+        "tags": [
+          "shipments"
+        ],
+        "x-screens": [
+          "SHP-23"
+        ]
+      }
+    },
+    "/api/v1/shipments/{shipment_id}/pre-alerts/{pre_alert_id}": {
+      "delete": {
+        "description": "The record is kept; it no longer shows in the list.",
+        "operationId": "archive_pre_alert",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Shipment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "pre_alert_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Pre Alert Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Archive a supplier pre-alert",
+        "tags": [
+          "shipments"
+        ],
+        "x-screens": [
+          "SHP-23"
+        ]
+      },
+      "patch": {
+        "description": "Only the fields sent change; `documents` replaces the list. No `If-Match`.",
+        "operationId": "update_pre_alert",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Shipment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "pre_alert_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Pre Alert Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreAlertUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreAlertRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Change a supplier pre-alert",
+        "tags": [
+          "shipments"
+        ],
+        "x-screens": [
+          "SHP-23"
         ]
       }
     },
