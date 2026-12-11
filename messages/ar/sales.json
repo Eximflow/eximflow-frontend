@@ -627,6 +627,9 @@
     "toConfirm": "للتأكيد"
   },
   "quotation": {
+    "fromApproval": "صيغ بمساعدة Purser وتمت الموافقة عليه في الموافقات",
+    "fromPurserMark": "صيغ بمساعدة Purser",
+    "openApproval": "افتح الموافقة",
     "revision": "المراجعة {n}",
     "addLines": "أضف بنودًا لتسعير عرض السعر.",
     "byAmount": "المبلغ",

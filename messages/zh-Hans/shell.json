@@ -129,7 +129,8 @@
     "onHold": "已暂停",
     "create": "创建工作区",
     "switched": "已切换到 {name}",
-    "switchFailed": "无法切换到 {name}，请重试。"
+    "switchFailed": "无法切换到 {name}，请重试。",
+    "demoFallback": "已以所有者身份登录：此演示工作区中没有{role}角色"
   },
   "topbar": {
     "breadcrumb": "面包屑导航",

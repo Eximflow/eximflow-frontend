@@ -1021,7 +1021,6 @@
     },
     "marginCosted": "Margin as costed",
     "marginActual": "Margin so far",
-    "needsRate": "Needs an exchange rate",
     "importNote": "Payables on imports are recorded by hand until purchasing payables arrive. Money is at {state}; move it from Change status.",
     "scroll": "Table, scrolls sideways"
   },

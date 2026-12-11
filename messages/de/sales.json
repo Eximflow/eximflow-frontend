@@ -627,6 +627,9 @@
     "toConfirm": "Zu bestätigen"
   },
   "quotation": {
+    "fromApproval": "Mit Purser entworfen und in den Freigaben freigegeben",
+    "fromPurserMark": "Mit Purser entworfen",
+    "openApproval": "Freigabe öffnen",
     "revision": "Revision {n}",
     "addLines": "Fügen Sie Positionen hinzu, um das Angebot zu bepreisen.",
     "byAmount": "Betrag",
