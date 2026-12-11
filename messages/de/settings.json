@@ -132,8 +132,8 @@
       "description": "Zweistufige Anmeldung, Sitzungen, Anmeldemethoden, Datenregion"
     },
     "billing": {
-      "label": "Abrechnung und Tarif",
-      "description": "Tarif, Plätze, Nutzung und Rechnungen"
+      "label": "Nutzung und Credits",
+      "description": "KI-Credits, Nutzung in diesem Monat und Anfragen"
     },
     "purchasing": {
       "label": "Einkauf",
@@ -2226,6 +2226,75 @@
       "enabled": "Lead-Quelle eingeschaltet",
       "disabled": "Lead-Quelle ausgeschaltet",
       "archived": "Lead-Quelle archiviert"
+    }
+  },
+  "credits": {
+    "intro": "Die KI-Credits dieses Workspace: was noch übrig ist, was verbraucht wurde und wie Sie mehr anfragen.",
+    "earlyAccess": "Kostenlos im Early Access",
+    "amount": "{count, plural, one {{value} Credit} other {{value} Credits}}",
+    "balance": {
+      "title": "Guthaben",
+      "left": "{amount} übrig",
+      "cycle": "von {amount} in diesem Monat · wird am {date} zurückgesetzt"
+    },
+    "state": {
+      "ok": "Noch reichlich",
+      "low": "Wird knapp",
+      "exhausted": "Aufgebraucht: Die KI pausiert, bis weitere Credits hinzukommen. Sie können von Hand weiterarbeiten.",
+      "exhaustedContinues": "Aufgebraucht: Die KI läuft weiter, aber die zusätzliche Nutzung ist nicht gedeckt. Fragen Sie mehr Credits an, um sie abzudecken.",
+      "notMetered": "Credits sind für diesen Workspace noch nicht aktiviert."
+    },
+    "request": {
+      "button": "Mehr Credits anfragen",
+      "waiting": "Anfrage {reference} wartet auf Prüfung"
+    },
+    "usage": {
+      "title": "Nutzung in diesem Monat",
+      "used": "{amount} verbraucht",
+      "byFeature": "Nach Funktion",
+      "byMeter": "Nach Zähler",
+      "share": "{percent} der Nutzung",
+      "colMeter": "Zähler",
+      "colUsed": "Verbraucht",
+      "colCredits": "Credits",
+      "empty": "In diesem Monat noch keine KI-Nutzung.",
+      "unfunded": "{amount} nicht gedeckt"
+    },
+    "rates": {
+      "title": "So werden Credits gezählt",
+      "body": "Jede KI-Arbeit verbraucht Credits zu diesen Sätzen.",
+      "perUnit": {
+        "page": "{amount} pro Seite",
+        "message": "{amount} pro Nachricht",
+        "draft": "{amount} pro Entwurf",
+        "action": "{amount} pro Aktion",
+        "question": "{amount} pro Frage",
+        "minute": "{amount} pro Minute",
+        "record_month": "{amount} pro Datensatz und Monat",
+        "call": "{amount} pro Aufruf",
+        "container_month": "{amount} pro Container und Monat"
+      }
+    },
+    "history": {
+      "title": "Verlauf",
+      "label": "Credit-Verlauf",
+      "colDate": "Datum",
+      "colWhat": "Was",
+      "colChange": "Änderung",
+      "colBalance": "Guthaben danach",
+      "empty": "Noch keine Credit-Änderungen.",
+      "loadMore": "Mehr laden"
+    },
+    "dialog": {
+      "title": "Mehr Credits anfragen",
+      "body": "Teilen Sie dem EximFlow-Team mit, wofür Sie die Credits brauchen. Es prüft jede Anfrage und schreibt Ihnen per E-Mail.",
+      "reason": "Wofür brauchen Sie die Credits?",
+      "send": "Anfrage senden",
+      "cancel": "Abbrechen",
+      "sent": "Anfrage gesendet. Das EximFlow-Team prüft sie und schreibt Ihnen per E-Mail.",
+      "open": "Sie haben bereits eine Anfrage, die auf Prüfung wartet.",
+      "notEnabled": "Credits sind für diesen Workspace noch nicht aktiviert.",
+      "required": "Teilen Sie uns mit, wofür Sie die Credits brauchen."
     }
   }
 }

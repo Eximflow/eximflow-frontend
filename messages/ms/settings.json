@@ -132,8 +132,8 @@
       "description": "Log masuk dua langkah, sesi, kaedah log masuk, rantau data"
     },
     "billing": {
-      "label": "Bil dan pelan langganan",
-      "description": "Pelan, bilangan pengguna, penggunaan dan invois langganan"
+      "label": "Penggunaan dan kredit",
+      "description": "Kredit AI, penggunaan bulan ini dan permohonan"
     },
     "purchasing": {
       "label": "Perolehan",
@@ -2226,6 +2226,75 @@
       "enabled": "Sumber prospek dihidupkan",
       "disabled": "Sumber prospek dimatikan",
       "archived": "Sumber prospek diarkibkan"
+    }
+  },
+  "credits": {
+    "intro": "Kredit AI untuk ruang kerja ini: baki, cara ia digunakan dan cara memohon tambahan.",
+    "earlyAccess": "Percuma semasa akses awal",
+    "amount": "{count, plural, other {{value} kredit}}",
+    "balance": {
+      "title": "Baki",
+      "left": "Baki {amount}",
+      "cycle": "daripada {amount} bulan ini · ditetapkan semula pada {date}"
+    },
+    "state": {
+      "ok": "Masih banyak",
+      "low": "Hampir habis",
+      "exhausted": "Habis: AI dijeda sehingga lebih banyak kredit ditambah. Anda masih boleh bekerja secara manual.",
+      "exhaustedContinues": "Habis: AI terus berjalan, tetapi penggunaan tambahan tidak dilindungi. Mohon tambahan kredit untuk melindunginya.",
+      "notMetered": "Kredit belum dihidupkan untuk ruang kerja ini."
+    },
+    "request": {
+      "button": "Mohon tambahan kredit",
+      "waiting": "Permohonan {reference} menunggu semakan"
+    },
+    "usage": {
+      "title": "Penggunaan bulan ini",
+      "used": "{amount} digunakan",
+      "byFeature": "Mengikut ciri",
+      "byMeter": "Mengikut pengukur",
+      "share": "{percent} daripada penggunaan",
+      "colMeter": "Pengukur",
+      "colUsed": "Digunakan",
+      "colCredits": "Kredit",
+      "empty": "Belum ada penggunaan AI bulan ini.",
+      "unfunded": "{amount} tidak dilindungi"
+    },
+    "rates": {
+      "title": "Cara kredit dikira",
+      "body": "Setiap kerja AI menggunakan kredit pada kadar ini.",
+      "perUnit": {
+        "page": "{amount} setiap halaman",
+        "message": "{amount} setiap mesej",
+        "draft": "{amount} setiap draf",
+        "action": "{amount} setiap tindakan",
+        "question": "{amount} setiap soalan",
+        "minute": "{amount} setiap minit",
+        "record_month": "{amount} setiap rekod sebulan",
+        "call": "{amount} setiap panggilan",
+        "container_month": "{amount} setiap kontena sebulan"
+      }
+    },
+    "history": {
+      "title": "Sejarah",
+      "label": "Sejarah kredit",
+      "colDate": "Tarikh",
+      "colWhat": "Apa",
+      "colChange": "Perubahan",
+      "colBalance": "Baki selepas itu",
+      "empty": "Belum ada perubahan kredit.",
+      "loadMore": "Muat lagi"
+    },
+    "dialog": {
+      "title": "Mohon tambahan kredit",
+      "body": "Beritahu pasukan EximFlow untuk apa anda memerlukan kredit. Pasukan menyemak setiap permohonan dan menghantar e-mel kepada anda.",
+      "reason": "Untuk apa anda memerlukan kredit?",
+      "send": "Hantar permohonan",
+      "cancel": "Batal",
+      "sent": "Permohonan dihantar. Pasukan EximFlow akan menyemaknya dan menghantar e-mel kepada anda.",
+      "open": "Anda sudah mempunyai permohonan yang menunggu semakan.",
+      "notEnabled": "Kredit belum dihidupkan untuk ruang kerja ini.",
+      "required": "Beritahu kami untuk apa anda memerlukan kredit."
     }
   }
 }

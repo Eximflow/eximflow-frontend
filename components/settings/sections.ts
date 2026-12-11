@@ -46,7 +46,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   { id: "IMX-01", key: "data", label: "Import and export", description: "Bring data in from Excel; past imports and exports", href: "/settings/data", group: "data", keywords: ["import", "export", "excel", "csv", "upload"], phase: "C7" },
   { id: "SET-14", key: "audit", label: "Audit log", description: "Every change: who, when, what", href: "/settings/audit", group: "data", anyOf: ["audit:read"], keywords: ["history", "log", "changes", "who changed"], phase: "C0" },
   { id: "SET-15", key: "security", label: "Security", description: "Two-step sign-in, sessions, sign-in methods, data region", href: "/settings/security", group: "account", keywords: ["2fa", "two factor", "sessions", "sso", "password", "region"], phase: "C0" },
-  { id: "SET-16", key: "billing", label: "Billing and plan", description: "Plan, seats, usage and invoices", href: "/settings/billing", group: "account", anyOf: ["workspace:data"], keywords: ["plan", "invoice", "seats", "subscription", "payment method"], phase: "C0" },
+  { id: "SET-16", key: "billing", label: "Usage & credits", description: "AI credits, usage this month and requests", href: "/settings/billing", group: "account", anyOf: ["settings:manage"], keywords: ["plan", "invoice", "seats", "subscription", "payment method", "credits", "usage", "top up"], phase: "C0" },
 ];
 
 /** Old URLs that redirect to the new routes (the pre-rework screens used tabs on /settings). */

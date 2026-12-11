@@ -434,10 +434,10 @@ test.describe("audit, security, billing (SET-14, SET-15, SET-16, SET-17)", () =>
     await noHorizontalScroll(page);
   });
 
-  test("billing shows usage against the plan", async ({ page }) => {
+  test("usage and credits shows the balance (SET-16; the full flows are in settings-credits.spec.ts)", async ({ page }) => {
     await page.goto("/settings/billing");
-    await expect(page.getByRole("meter", { name: /Seats/ })).toBeVisible();
-    await expect(page.getByText("1 seat above your plan")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Usage & credits" })).toBeVisible();
+    await expect(page.getByText("1,240 credits left")).toBeVisible();
   });
 });
 

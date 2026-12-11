@@ -1,0 +1,122 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { setApiMode } from "@/lib/api/core/config";
+import { ApiError } from "@/lib/api/core/errors";
+import { callOp, hasMockOp } from "@/lib/api/core/ops";
+import { setCurrentDemo } from "@/lib/auth/demo";
+import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
+import { formatChange, formatCredits, pluralCount, resetDate, setCreditsScenario, shareOf } from "@/lib/api/credits";
+
+const OPS = ["get_credits", "list_credit_ledger", "get_credit_status", "request_credits", "get_credit_request"] as const;
+
+async function code(p: Promise<unknown>): Promise<string | number | undefined> {
+  try {
+    await p;
+    return 200;
+  } catch (e) {
+    return (e as ApiError).code ?? (e as ApiError).status;
+  }
+}
+
+beforeEach(() => {
+  resetSetupMocks();
+  setCurrentDemo("demo_owner");
+});
+afterEach(() => {
+  setCurrentDemo(null);
+  setApiMode(null);
+  vi.unstubAllGlobals();
+});
+
+describe("credits display rules", () => {
+  it("shows at most two decimals and none when whole", () => {
+    expect(formatCredits("1240.0000")).toBe("1,240");
+    expect(formatCredits("212.5000")).toBe("212.5");
+    expect(formatCredits("0.5")).toBe("0.5");
+    expect(formatCredits("0.3333")).toBe("0.33");
+    expect(formatCredits(null)).toBe("0");
+  });
+  it("signs ledger changes", () => {
+    expect(formatChange("1500.0000")).toBe("+1,500");
+    expect(formatChange("-3.0000")).toBe("−3");
+    expect(formatChange("-259.5000")).toBe("−259.5");
+  });
+  it("picks the plural from the number shown", () => {
+    expect(pluralCount("1.0000")).toBe(1);
+    expect(pluralCount("212.5")).toBe(212.5);
+  });
+  it("resets one month after the cycle started", () => {
+    expect(resetDate("2027-01-01T12:00:00Z", "en-GB")).toBe("1 Feb");
+    expect(resetDate("2026-12-01T12:00:00Z", "en-GB")).toBe("1 Jan");
+    expect(resetDate(null)).toBeNull();
+  });
+  it("works out a share of use", () => {
+    expect(shareOf("140", "260")).toBeCloseTo(0.538, 3);
+    expect(shareOf("1", "0")).toBe(0);
+  });
+});
+
+describe("credits http adapter", () => {
+  it("calls each operation's contract path", async () => {
+    setApiMode("http");
+    const calls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init: RequestInit = {}) => {
+        const u = new URL(url, "http://x");
+        calls.push(`${init.method ?? "GET"} ${u.pathname.replace(/^\/api\/v1/, "")}${u.search}`);
+        return new Response(JSON.stringify({ items: [], next_cursor: null }), { status: init.method === "POST" ? 201 : 200, headers: { "content-type": "application/json" } });
+      }),
+    );
+    await callOp("get_credits");
+    await callOp("list_credit_ledger", { query: { cursor: "50" } });
+    await callOp("get_credit_status");
+    await callOp("request_credits", { body: { reason: "More please" } });
+    await callOp("get_credit_request", { path: { request_id: "r1" } });
+    expect(calls).toEqual(["GET /billing/credits", "GET /billing/credits/ledger?cursor=50", "GET /billing/credits/status", "POST /billing/credits/requests", "GET /billing/credits/requests/r1"]);
+  });
+});
+
+describe("credits mock handlers", () => {
+  it("registers every operation", () => {
+    for (const op of OPS) expect(hasMockOp(op), op).toBe(true);
+  });
+  it("answers each state", async () => {
+    for (const s of ["ok", "low", "exhausted", "not_metered"] as const) {
+      setCreditsScenario(s);
+      const status = await callOp("get_credit_status");
+      expect(status.state).toBe(s);
+    }
+    setCreditsScenario("low");
+    expect((await callOp("get_credit_status")).balance).toBe("212.5000");
+    setCreditsScenario("not_metered");
+    expect((await callOp("get_credits")).balance).toBeNull();
+    expect((await callOp("list_credit_ledger", { query: {} })).items).toEqual([]);
+  });
+  it("pages the ledger by cursor", async () => {
+    const first = await callOp("list_credit_ledger", { query: {} });
+    expect(first.items).toHaveLength(50);
+    expect(first.next_cursor).toBe("50");
+    const second = await callOp("list_credit_ledger", { query: { cursor: first.next_cursor } });
+    expect(second.items).toHaveLength(6);
+    expect(second.next_cursor).toBeNull();
+    expect(second.items.map((e) => e.kind)).toEqual(expect.arrayContaining(["grant", "top_up", "usage", "expiry"]));
+  });
+  it("takes one open request at a time and refuses when credits are off", async () => {
+    expect(await code(callOp("request_credits", { body: { reason: "  " } }))).toBe("invalid");
+    const r = await callOp("request_credits", { body: { reason: "Onboarding a team" } });
+    expect(r.reference).toMatch(/^CR-[0-9A-F]{8}$/);
+    expect((await callOp("get_credit_status")).open_request?.reference).toBe(r.reference);
+    expect(await code(callOp("request_credits", { body: { reason: "Again" } }))).toBe("credit_request_open");
+    expect((await callOp("get_credit_request", { path: { request_id: r.id } })).status).toBe("open");
+    resetSetupMocks();
+    setCreditsScenario("not_metered");
+    expect(await code(callOp("request_credits", { body: { reason: "Hi" } }))).toBe("credits_not_enabled");
+  });
+  it("keeps the page, ledger and requests to settings:manage but the status open to every member", async () => {
+    setCurrentDemo("demo_viewer");
+    expect(await code(callOp("get_credits"))).toBe("permission_denied");
+    expect(await code(callOp("list_credit_ledger", { query: {} }))).toBe("permission_denied");
+    expect(await code(callOp("request_credits", { body: { reason: "x" } }))).toBe("permission_denied");
+    expect((await callOp("get_credit_status")).state).toBe("ok");
+  });
+});

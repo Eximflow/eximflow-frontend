@@ -132,8 +132,8 @@
       "description": "兩步驟登入、工作階段、登入方式、數據所在地區"
     },
     "billing": {
-      "label": "收費及方案",
-      "description": "方案、席位、用量及賬單"
+      "label": "用量及額度",
+      "description": "人工智能額度、本月用量及申請"
     },
     "purchasing": {
       "label": "採購",
@@ -2226,6 +2226,75 @@
       "enabled": "已開啟潛在客戶來源",
       "disabled": "已關閉潛在客戶來源",
       "archived": "已封存潛在客戶來源"
+    }
+  },
+  "credits": {
+    "intro": "此工作區的人工智能額度：尚餘多少、如何使用，以及如何申請更多。",
+    "earlyAccess": "早期體驗期間免費",
+    "amount": "{count, plural, other {{value} 點額度}}",
+    "balance": {
+      "title": "結餘",
+      "left": "尚餘 {amount}",
+      "cycle": "本月共 {amount} · {date}重設"
+    },
+    "state": {
+      "ok": "額度充足",
+      "low": "額度偏低",
+      "exhausted": "已用完：補充額度之前，人工智能將暫停。您仍可手動繼續工作。",
+      "exhaustedContinues": "已用完：人工智能仍會繼續運作，但超出的部分不在涵蓋範圍內。請申請更多額度來涵蓋。",
+      "notMetered": "此工作區尚未開通額度。"
+    },
+    "request": {
+      "button": "申請更多額度",
+      "waiting": "申請 {reference} 等待審核"
+    },
+    "usage": {
+      "title": "本月用量",
+      "used": "已用 {amount}",
+      "byFeature": "按功能",
+      "byMeter": "按計量項目",
+      "share": "佔用量的 {percent}",
+      "colMeter": "計量項目",
+      "colUsed": "用量",
+      "colCredits": "額度",
+      "empty": "本月尚未使用人工智能。",
+      "unfunded": "{amount} 未涵蓋"
+    },
+    "rates": {
+      "title": "額度如何計算",
+      "body": "人工智能的每項工作按以下費率消耗額度。",
+      "perUnit": {
+        "page": "每頁 {amount}",
+        "message": "每則訊息 {amount}",
+        "draft": "每份草稿 {amount}",
+        "action": "每次操作 {amount}",
+        "question": "每個問題 {amount}",
+        "minute": "每分鐘 {amount}",
+        "record_month": "每筆記錄每月 {amount}",
+        "call": "每次呼叫 {amount}",
+        "container_month": "每個貨櫃每月 {amount}"
+      }
+    },
+    "history": {
+      "title": "歷史記錄",
+      "label": "額度歷史",
+      "colDate": "日期",
+      "colWhat": "內容",
+      "colChange": "變動",
+      "colBalance": "變動後結餘",
+      "empty": "暫無額度變動。",
+      "loadMore": "載入更多"
+    },
+    "dialog": {
+      "title": "申請更多額度",
+      "body": "請告訴 EximFlow 團隊您需要額度的用途。團隊會審核每項申請，並以電郵聯絡您。",
+      "reason": "您需要額度來做甚麼？",
+      "send": "傳送申請",
+      "cancel": "取消",
+      "sent": "申請已傳送。EximFlow 團隊將進行審核，並以電郵聯絡您。",
+      "open": "您已有一項申請正在等待審核。",
+      "notEnabled": "此工作區尚未開通額度。",
+      "required": "請告訴我們您需要額度的用途。"
     }
   }
 }
