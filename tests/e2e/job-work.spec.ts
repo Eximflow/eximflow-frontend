@@ -18,6 +18,7 @@ async function noHorizontalScroll(page: Page) {
 
 /** A record action is a header button, or an item of "More actions" when it doesn't fit (phone). */
 async function act(page: Page, name: string) {
+  await expect(page.getByTestId("jw-balance")).toBeVisible();
   const direct = page.getByRole("button", { name, exact: true });
   if (await direct.count()) {
     await direct.first().click();
