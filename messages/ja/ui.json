@@ -113,7 +113,7 @@
       "approved": "承認済み",
       "edited": "編集済み",
       "rejected": "却下",
-      "sent": "送信済み（代行）",
+      "sent": "自動送信済み",
       "undone": "取り消し済み"
     },
     "outcomeBy": "{by}により{outcome}",
@@ -128,7 +128,7 @@
       "reasonPlaceholder": "例：買主の連絡先が違います。ハンブルク事務所を使用してください",
       "reasonHint": "AIは却下理由から学習します。",
       "sendingIn": "{time}後に送信",
-      "sent": "送信済み（代行）",
+      "sent": "自動送信済み",
       "rejected": "却下しました。AIはこの内容を送信しません。",
       "risk": {
         "first_contact": "初回の連絡",
@@ -436,7 +436,7 @@
     "remove": "{name}を削除",
     "done": "アップロード済み",
     "kind": {
-      "commercial_invoice": "商業送り状",
+      "commercial_invoice": "コマーシャルインボイス",
       "packing_list": "パッキングリスト",
       "bill_of_lading": "船荷証券",
       "certificate_of_origin": "原産地証明書",
@@ -475,7 +475,7 @@
     "desc": {
       "actions": "結果を示す動詞で始まるラベル。1画面に主要な操作は1つだけ。AI用の操作はAIの作業にのみ使います。",
       "inputs": "正確な値：金額と数量は小数の文字列、日付はタイムゾーンを明示します。",
-      "pickers": "APIの参照データ（デモではモックデータ）：ISOの国と通貨、UN/LOCODEの港、Incoterms 2020、HS、単位、ISO 6346のコンテナ。",
+      "pickers": "APIの参照データ（デモではモックデータ）：ISOの国と通貨、UN/LOCODEの港、インコタームズ 2020、HS、単位、ISO 6346のコンテナ。",
       "display": "色は意味のみを伝えます。値がない場合は「未記載」、非表示の場合は「お使いの役割では非表示」と表示します。",
       "overlays": "Escで閉じ、フォーカスは開いたボタンに戻ります。スマートフォンでは全幅のシートで表示します。",
       "charts": "細い線、1つの軸、2系列以上の場合は凡例、すべてのグラフに表形式の表示があります。遅延読み込みです。",

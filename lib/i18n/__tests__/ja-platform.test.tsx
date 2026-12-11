@@ -84,7 +84,6 @@ const ALLOWED_IDENTICAL = new Set([
   "%",
   "1 {base} = ? {quote}",
   "1 {quote} = {rate} {base}",
-  "AD code",
   "AI",
   "BG25",
   "CSV",
@@ -226,6 +225,7 @@ describe("AC3 every Japanese key renders through useT with no warnings or raw ke
         if (value !== "") expect(rendered, key).not.toBe("");
         expect(rendered, key).not.toBe(key);
         expect(rendered, key).not.toMatch(/\{[A-Za-z_]\w*\}/);
+        if (value !== "") expect(JAPANESE_SCRIPT.test(rendered as string) || ALLOWED_IDENTICAL.has(value), key).toBe(true);
       }
     });
   }

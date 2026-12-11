@@ -63,7 +63,7 @@
     "rfq": "見積依頼",
     "purchase_order": "発注書",
     "booking_confirmation": "ブッキング確認",
-    "bl_draft": "B/L 草案",
+    "bl_draft": "B/L草案",
     "certificate": "証明書",
     "payment_advice": "入金通知",
     "query": "質問",
@@ -161,20 +161,20 @@
     "loading": "読み込み中…"
   },
   "attachment": {
-    "filed": "提出済み",
+    "filed": "保存済み",
     "save": "記録に保存",
     "saveTitle": "添付ファイルを記録に保存",
     "saveSubmit": "添付ファイルを保存",
-    "saved": "{label}に {name} を提出しました",
+    "saved": "{label}に {name} を保存しました",
     "record": "記録",
     "recordPlaceholder": "出荷または受注を選択",
     "type": "書類の種類",
     "typeAuto": "EximFlowに自動判別させる",
     "risky": "保留中：{reason}",
-    "notStored": "保存されていないため、提出できません"
+    "notStored": "保存されていないため、記録に追加できません"
   },
   "docTypes": {
-    "commercial_invoice": "商業送り状",
+    "commercial_invoice": "コマーシャルインボイス",
     "packing_list": "パッキングリスト",
     "bill_of_lading": "船荷証券",
     "certificate_of_origin": "原産地証明書",
@@ -241,7 +241,7 @@
     "title": "AIで返信を下書き",
     "description": "下書きは承認画面で待機します。承認するまで送信されません。",
     "instruction": "返信で何を伝えますか？",
-    "placeholder": "12月12日までに18MTを出荷できることを確認し、信用状の下書きを依頼する",
+    "placeholder": "12月12日までに18MTを出荷できることを確認し、信用状の草案を依頼する",
     "hint": "空欄のままにすると、AIが会話内容から返信を提案します。",
     "submit": "返信を下書き",
     "done": "下書きを承認画面に保存しました",

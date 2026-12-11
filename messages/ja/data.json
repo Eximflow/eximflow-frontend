@@ -32,7 +32,7 @@
       "none": "Tallyブリッジはまだ接続されていません。"
     },
     "kinds": {
-      "sales_invoice": "商業送り状",
+      "sales_invoice": "コマーシャルインボイス",
       "credit_note": "貸方票",
       "debit_note": "借方票",
       "receipt": "領収書",
@@ -284,7 +284,7 @@
     },
     "reconnect": {
       "title": "同期を続けるには{provider}を再接続してください",
-      "body": "{provider}で再度サインインが必要です。項目は待機し、再接続後に送信されます。",
+      "body": "{provider}でもう一度サインインが必要です。項目は待機し、再接続後に送信されます。",
       "action": "{provider}を再接続"
     },
     "blocked": {

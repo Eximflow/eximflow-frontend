@@ -255,7 +255,7 @@
     "archiveConfirm": "プレイブックをアーカイブ",
     "archivedToast": "「{name}」をアーカイブしました",
     "timeline": "手順（順番どおり）",
-    "offsetChip": "{anchor} {direction, select, before {の何日前} other {の何日後}}{count}日",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count}日",
     "editorHint": "期限日は、出荷の日付を基準に、ワークスペースのタイムゾーンで計算されます。",
     "name": "名称",
     "appliesTo": "対象",

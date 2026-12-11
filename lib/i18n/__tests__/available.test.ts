@@ -12,7 +12,7 @@ vi.mock("@/components/shell/session", () => ({
   }),
   useSignOut: () => () => {},
 }));
-// A locale still being translated: Japanese with two of the 28 namespaces (one lazy catalogue file each, #133).
+// Test double for the lazy loaders (#133): a ja fixture with two namespace files. The shipped ja catalogue (#83) is tested in ja-platform.test.tsx.
 vi.mock("@/lib/i18n/loaders.gen", async (importOriginal) => {
   const { LOADERS } = await importOriginal<typeof import("@/lib/i18n/loaders.gen")>();
   const ja = { common: { actions: { save: "変更を保存" } }, shell: { userMenu: { language: "言語" } } };
@@ -81,6 +81,8 @@ describe("AC3 the picker offers English and complete locales only", () => {
     expect(ja.common.actions.save).toBe("変更を保存");
     expect(ja.common.actions.cancel).toBe("キャンセル");
     expect(ja.shipments).toEqual(enMessages.shipments);
+    // A namespace ja does not ship falls back to English through the translator too.
+    expect((makeTranslator("shipments", "ja", ja) as unknown as (key: string, values?: Record<string, unknown>) => string)("paymentDays", { method: "X", days: 1 })).toBe("X, 1 days");
     const t = makeTranslator("common", "ja", ja);
     expect(t("actions.save")).toBe("変更を保存");
     expect(t("actions.cancel")).toBe("キャンセル");
