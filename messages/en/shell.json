@@ -678,6 +678,10 @@
     "pushOn": "Push notifications are on for this device",
     "pushOff": "Push notifications are off for this device",
     "pushDenied": "Notifications are blocked for this site",
+    "pushUnavailable": "Push isn’t available for this workspace yet.",
+    "pushColumn": "Push",
+    "pushFor": "Push: {what}",
+    "pushStateError": "Your browser kept an older push subscription. Try again, or reset notifications in the site settings.",
     "kinds": {
       "task_assigned": "Tasks assigned to me",
       "task_reminder": "Task reminders",

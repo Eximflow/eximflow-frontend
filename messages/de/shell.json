@@ -678,6 +678,10 @@
     "pushOn": "Push-Benachrichtigungen sind für dieses Gerät aktiv",
     "pushOff": "Push-Benachrichtigungen sind für dieses Gerät deaktiviert",
     "pushDenied": "Benachrichtigungen sind für diese Website blockiert",
+    "pushUnavailable": "Push ist für diesen Arbeitsbereich noch nicht verfügbar.",
+    "pushColumn": "Push",
+    "pushFor": "Push: {what}",
+    "pushStateError": "Ihr Browser hat ein älteres Push-Abonnement behalten. Versuchen Sie es erneut oder setzen Sie die Benachrichtigungen in den Website-Einstellungen zurück.",
     "kinds": {
       "task_assigned": "Mir zugewiesene Aufgaben",
       "task_reminder": "Aufgabenerinnerungen",
